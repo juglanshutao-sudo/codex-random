@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <title>潮汐邮局 · Tidepost</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 48 35"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22h33l-6 5H13zM16 21V8l15 12H16M20 7l7 1-7 4M2 30q4-3 8 0t8 0 8 0 8 0 8 0"/><path d="M2 16h8m-7 4h6"/></g></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M3 5.5q5-2 9 1 4-3 9-1V19q-5-2-9 1-4-3-9-1zM12 6.5V20"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></symbol>
+    <symbol id="change" viewBox="0 0 24 24"><path d="M3 7h15m-4-4 4 4-4 4M21 17H6m4 4-4-4 4-4"/></symbol>
+    <symbol id="helm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 1v8m0 6v8M1 12h8m6 0h8M4.2 4.2 10 10m4 4 5.8 5.8m0-15.6L14 10m-4 4-5.8 5.8"/></symbol>
+    <symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14m-4-11h8M3 14l1 4 3-1m10 0 3 1 1-4M4 17q8 9 16 0"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M4 10h9a7 7 0 0 1 0 14" transform="translate(0 -2)"/></symbol>
+    <symbol id="beacon" viewBox="0 0 24 24"><path d="m7 21 2-12h6l2 12M5 21h14M9 9V5h6v4M7.5 5 12 2l4.5 3M2 8l4-1m12 0 4 1M10 14l5-2"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M2.5 5h19v14h-19zM3 6l9 7 9-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="tides" viewBox="0 0 24 24"><path d="M2 9q3-4 6 0t6 0 6 0M2 15q3-4 6 0t6 0 6 0"/></symbol>
+  </svg>
+  <header class="topbar"><div class="top-inner">
+    <div class="brand"><svg class="brandmark" aria-hidden="true"><use href="#mark"/></svg><b>群岛邮政</b><span lang="en">ARCHIPELAGO POST</span></div>
+    <nav aria-label="航行工具">
+      <button id="rules"><svg class="icon"><use href="#book"/></svg>玩法</button>
+      <button id="print"><svg class="icon"><use href="#printer"/></svg>打印航次单</button>
+    </nav>
+  </div></header>
+  <main class="page">
+    <div class="masthead">
+      <div><div class="wordmark"><h1>潮汐邮局</h1><span lang="en">Tidepost</span></div><p class="mission">顺着潮水，把两封信送到收件人手里。</p></div>
+      <button id="voyage" class="voyage-ticket" aria-label="更换航次"><span class="ticket-meta">航次编号 <small lang="en">VOYAGE</small></span><span class="ticket-number" id="voyage-code">FOG-017</span><svg class="icon"><use href="#change"/></svg></button>
+    </div>
+    <div class="desk">
+      <section class="chart-column" aria-labelledby="chart-title">
+        <div class="section-top"><h2 id="chart-title">群岛航图</h2><div class="legend"><span><i class="route-key"></i>通航</span><span><i class="route-key shut"></i>封航</span><span><svg class="icon key-mail"><use href="#mail"/></svg>投递地</span></div></div>
+        <div class="chart-frame"><div id="chart"></div></div>
+        <div class="almanac">
+          <div class="clock-title"><svg class="icon"><use href="#tides"/></svg><div><h3>潮汐表</h3><small>点潮位查航线</small></div></div>
+          <div id="phases" class="phases" aria-label="四阶段潮汐循环"></div>
+        </div>
+      </section>
+      <aside class="dispatch" aria-label="航行与投递">
+        <section class="steering" aria-labelledby="location">
+          <div class="dispatch-meta"><span><svg class="icon"><use href="#helm"/></svg>当前停泊</span><span id="turn"></span></div>
+          <h2 id="location" class="location"></h2>
+          <div id="feedback" role="status" aria-live="polite"></div>
+          <div id="moves" class="moves"></div>
+          <div class="small-actions"><button id="wait"><svg class="icon"><use href="#anchor"/></svg>等一班潮</button><button id="undo"><svg class="icon"><use href="#icon-undo"/></svg>撤一步</button><button id="hint"><svg class="icon"><use href="#beacon"/></svg>领航提示</button></div>
+        </section>
+        <section class="mailbag" aria-labelledby="bag-title"><div class="section-top"><h2 id="bag-title">随船邮袋</h2><span id="count"></span></div><div id="letters"></div></section>
+      </aside>
+    </div>
+    <details id="log"><summary><span>航行日志</span><span id="log-count"></span></summary><ol id="log-list"></ol></details>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-bar"><span id="modal-type" class="ticket-meta"></span><button id="dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div><h2 id="modal-title"></h2><div id="modal-content"></div></dialog>
+  <section id="print-sheet" hidden aria-label="纸上航次单"></section>
+  <noscript>请启用 JavaScript 以启动海图和潮汐表。</noscript>
+  <script src="./engine.js"></script>
+  <script src="./chart.js"></script>
+  <script src="./letters.js"></script>
+  <script src="./stamps.js"></script>
+  <script src="./print.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
