@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e7">
+  <meta name="description" content="转动镜片，点亮夜里的收件窗口。八份路单，八枚原创邮票，一间离线营业的折光邮局。">
+  <title>折光邮局 · Light Post</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23bb432c'/%3E%3Cpath d='M5 9h22v15H5z M5 9l11 9 11-9' fill='none' stroke='%23fff2d7' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./board.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./levels.js"></script>
+  <script defer src="./art.js"></script>
+  <script defer src="./board.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <a href="#desk" id="brand" class="brand" aria-label="折光邮局分拣台">
+        <svg class="brand-mark" viewBox="0 0 60 38" aria-hidden="true"><g fill="currentColor"><path d="M1 6h28l-4 5H7zM7 14h16l-4 5h-6zM13 22h5l-2 3z"/><path fill-rule="evenodd" d="M30 5h28L44 32H16zm2 4 5 12 15-12zm-2 3L22 28h19l7-13-12 10z"/></g></svg>
+        <span class="wordmark">LIGHT POST</span>
+      </a>
+      <nav aria-label="主导航">
+        <button id="nav-desk" class="nav-link" aria-current="page">分拣台</button>
+        <button id="nav-album" class="nav-link">集邮册</button>
+        <button id="help" class="manual-link"><span data-icon="manual"></span><span>操作手册</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <div class="hero">
+      <div>
+        <div class="hero-head"><h1 id="page-title">折光邮局</h1><span class="shift-mark" id="shift"><i></i>夜班专递<i></i></span></div>
+        <p id="subtitle">转动镜片，让光沿着邮路抵达收件窗口。</p>
+      </div>
+      <div class="run-counter" aria-label="本班投递进度">
+        <span class="counter-label">本班已投递 <span>DISPATCH LOG</span></span>
+        <div class="counter-value"><strong id="total-done">00</strong><span>/ 08</span><div id="ticks" class="ticks" aria-hidden="true"></div></div>
+      </div>
+    </div>
+    <section id="desk-view" aria-label="分拣台">
+      <div class="desk-layout">
+        <section class="machine" aria-label="光路分拣盘">
+          <div class="machine-head"><div class="instrument-label"><span class="crosshair" aria-hidden="true"></span><h2>光路分拣盘</h2><span class="mono auxiliary">ROUTING GRID</span></div><span class="signal"><i></i><span id="signal-text">光源接通</span></span></div>
+          <div id="board"></div>
+          <div class="machine-foot"><div class="legend"><span><i class="sender-key"></i>发信器</span><span><i class="mirror-key"></i>镜片</span><span><i class="receiver-key"></i>收件窗</span></div><span id="grid-id" class="mono">LP / 01</span></div>
+        </section>
+        <aside class="waybill" aria-labelledby="bill-title">
+          <div class="bill-head"><span>投递路单</span><span id="bill-number" class="mono">NO. 001</span></div>
+          <div class="bill-body">
+            <div class="stamp-stage" aria-hidden="true"><div id="stamp-art"></div><div id="cancel-art"></div></div>
+            <div class="destination-line"><span class="overline">寄往 <i></i> TO</span><h2 id="bill-title">雾港灯塔</h2><span id="bill-en" class="mono"></span></div>
+            <p id="letter"></p>
+          </div>
+          <div class="bill-foot">
+            <div class="meters"><span>已接通 <strong id="targets">0 / 1</strong></span><span>已转动 <strong id="moves">00</strong> 次</span></div>
+            <button class="dispatch" id="dispatch"><span data-icon="send"></span><span id="dispatch-label">投递光信</span></button>
+            <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </aside>
+        <div class="tools" aria-label="分拣工具">
+          <button id="undo" disabled><span data-icon="undo"></span>撤销</button>
+          <button id="reset" disabled><span data-icon="reset"></span>复位</button>
+          <button id="hint"><span data-icon="hint"></span>路线提示</button>
+        </div>
+      </div>
+    </section>
+    <section id="album-view" aria-label="路单与集邮册" hidden>
+      <div class="album-actions"><button id="print-sheet" disabled><span data-icon="download"></span>保存邮票小版张</button></div>
+      <div class="album-grid" id="album-grid"></div>
+    </section>
+    <noscript>请在浏览器中启用 JavaScript 以操作分拣盘。</noscript>
+  </main>
+  <dialog id="handbook" aria-labelledby="help-title">
+    <div class="dialog-head"><span class="mono">LIGHT POST / MANUAL</span><button id="close-help" aria-label="关闭手册"><span data-icon="close"></span></button></div>
+    <h2 id="help-title">夜班操作手册</h2>
+    <ol class="instructions">
+      <li><strong>找收件窗</strong><p>从发信器出发，沿亮线找到光信当前抵达的位置。</p></li>
+      <li><strong>转动镜片</strong><p>点击带转轴的镜片切换斜向，光线每次转弯 90°。也可以用 Tab 选中镜片，按回车或空格转动。</p></li>
+      <li><strong>对色投递</strong><p>挡板会截断光路。分光镜让光同时直行与转弯，滤色片改变光的颜色。让每个窗口收到同色光，再按「投递光信」领取邮票。</p></li>
+    </ol>
+    <p class="manual-note">路线提示会标出一面值得转动的镜片。集邮册可以随时换路单，当前进度保存在这台设备的浏览器中。</p>
+    <button class="dialog-ok" id="help-ok">回到值班台</button>
+  </dialog>
+</body>
+</html>
