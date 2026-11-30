@@ -1,0 +1,104 @@
+/* The freight office shares the yard's paper, wagon badges and dispatch controls. */
+#dialog:has(.yard-studio) {
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100dvh - 28px);
+  overscroll-behavior: contain;
+}
+#dialog:has(.yard-studio) .dialog-body {padding: 24px clamp(16px, 4vw, 31px);}
+#dialog:has(.yard-studio) .dialog-close {width: 44px; height: 44px; top: 15px; right: 14px;}
+.yard-studio h2 {margin: 0 44px 13px 0;}
+.yard-studio h3, .yard-studio label {font-size: 15px; line-height: 1.45; font-weight: 700;}
+.yard-studio button, .yard-studio input {min-height: 44px;}
+.studio-tabs {display: flex; gap: 6px; border-bottom: 1px solid var(--ink); margin-bottom: 16px;}
+.studio-tabs button {
+  padding: 7px 20px; border: 0; border-bottom: 3px solid transparent;
+  background: transparent; color: var(--muted); font-size: 15px;
+}
+.studio-tabs button[aria-selected=true] {color: var(--rust); border-color: var(--rust); font-weight: 700;}
+.studio-tabs button:hover {background: #e8e3d6;}
+.studio-head {display: flex; align-items: baseline; justify-content: space-between; gap: 7px; margin-bottom: 7px;}
+.studio-head > span {font-size: 12px; color: var(--muted);}
+.studio-formation {
+  display: grid; gap: 5px; padding: 9px 11px; margin-bottom: 16px;
+  background: #e7e8dd; border: 1px solid #b4b8a7;
+}
+.studio-track {
+  display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 9px; align-items: center;
+}
+.studio-track-letter {font: 700 13px/1 var(--mono); color: #455644;}
+.studio-rail {
+  --capacity: 5;
+  width: calc(100% * var(--capacity) / 5); justify-self: end;
+  display: grid; grid-template-columns: repeat(var(--capacity), minmax(0, 1fr)); justify-items: center;
+  background: linear-gradient(transparent calc(100% - 4px), #a6ad99 calc(100% - 4px), #a6ad99 calc(100% - 3px), transparent calc(100% - 3px));
+  border-right: 2px solid #839079;
+}
+.studio-car-tag, .studio-placeholder {
+  display: inline-grid; place-items: center; width: 32px; height: 23px;
+  border: 1px solid #0004; border-radius: 2px;
+  box-shadow: inset 2px 0 0 #fffa, inset -2px 0 0 #0002;
+  font: 700 14px/1 var(--mono);
+}
+.studio-rail .studio-car-tag {width: 24px; height: 19px; font-size: 12px;}
+.studio-empty-bay {color: #6a7362; height: 19px; line-height: 16px;}
+.studio-target {
+  display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); padding: 0; margin: 0;
+  border: 1px solid #b4ad96; background: #f6efda; list-style: none;
+}
+.studio-slot {
+  display: grid; gap: 4px; justify-items: center; align-content: start;
+  min-width: 0; padding: 6px 1px; border-left: 1px dotted #aba68e;
+}
+.studio-slot:first-child {border-left: 0;}
+.studio-position {font: 500 11px/1 var(--mono); color: #625d50;}
+.studio-fixed {background: #e9e4cd;}
+.studio-placeholder {box-shadow: none; border-style: dashed; border-color: #aaa48b; color: #746e60;}
+.studio-slot-caption {color: #575a49; font-size: 12px; line-height: 1.25;}
+.yard-studio p.studio-note {font-size: 12px; line-height: 1.5; color: var(--muted); margin: 6px 0 14px;}
+.studio-picker {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px;}
+.studio-car-option {
+  display: flex; justify-content: center; align-items: center; gap: 6px;
+  min-width: 0; padding: 4px; font-size: 13px; border: 1px solid #a6ac9e;
+  background: #f6f3e9; border-radius: 2px;
+}
+.studio-car-option:hover:not([aria-disabled=true]) {border-color: var(--ink); background: #e1e6d9;}
+.studio-car-option[aria-pressed=true] {background: #e0e6d6; border-color: #4a644b; box-shadow: inset 0 -2px #4a644b;}
+.studio-car-option[aria-disabled=true] {cursor: default;}
+.studio-car-option[aria-disabled=true][aria-pressed=false] {background: transparent; color: var(--muted);}
+.studio-edit {display: flex; align-items: center; column-gap: 9px; border-bottom: 1px dotted #a9ad9e;}
+.studio-link {border: 0; background: transparent; font-size: 13px; color: var(--rust); padding: 6px 3px;}
+.studio-link:hover:enabled {text-decoration: underline;}
+.studio-link:disabled {color: #666c60;}
+#studio-pick-count {margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap;}
+.yard-studio p.studio-status {margin: 9px 0; font-size: 14px; font-weight: 550; color: #36553d; line-height: 1.5;}
+.yard-studio p.studio-status:empty {margin: 0;}
+.yard-studio p.studio-error {color: #923b27;}
+.studio-issued label, .studio-panel > label {display: block; margin: 0 0 6px;}
+.studio-code-row {display: flex; gap: 6px;}
+.studio-code-row .tool {min-width: 54px;}
+.yard-studio input {
+  min-width: 0; width: 100%; font: 500 16px/1.4 var(--mono);
+  color: var(--ink); background: #faf7ed; border: 1px solid #8b9482; border-radius: 2px; padding: 7px 9px;
+}
+.yard-studio input::placeholder {font: 400 14px var(--sans); color: #656c60;}
+.yard-studio input:focus-visible {outline: 3px solid #2474a0; outline-offset: 2px;}
+.yard-studio input[aria-invalid=true] {border-color: var(--rust);}
+.studio-code-row input {flex: 1;}
+.studio-play {margin-top: 10px; min-width: 98px;}
+.studio-play:disabled {background: transparent; color: var(--muted);}
+#studio-import-preview {margin-top: 16px;}
+@media (max-width: 450px) {
+  #dialog:has(.yard-studio) .dialog-body {padding: 19px 15px;}
+  #dialog:has(.yard-studio) .dialog-close {top: 11px; right: 8px;}
+  .studio-tabs {margin-bottom: 13px;}
+  .studio-formation {margin-bottom: 12px;}
+  .studio-car-option {gap: 4px;}
+  .studio-car-option .studio-car-tag {width: 25px;}
+}
+@media (max-width: 360px) {
+  .studio-code-row input {font-size: 14px; padding-inline: 5px;}
+  .studio-code-row .tool {min-width: 46px;}
+  .studio-car-option {flex-direction: column; gap: 2px; line-height: 1.15;}
+  .studio-car-option .studio-car-tag {height: 19px; font-size: 12px;}
+  .studio-slot-caption {font-size: 11px;}
+}

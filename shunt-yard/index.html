@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eeeae0">
+  <meta name="description" content="一款离线铁路调车谜题。驾驶调车机车，在三条股道之间编组货车，挑战最短步数。">
+  <title>折返货场 · 铁路调车谜题</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="engine.js"></script>
+  <script defer src="yard.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5h6.2c1.1 0 1.8.7 1.8 1.5 0-.8.7-1.5 1.8-1.5H20v14h-6.3c-1 0-1.7.5-1.7 1.2 0-.7-.7-1.2-1.7-1.2H4zM12 6v13"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9c2 1.4 2 4.6 0 6M18.5 6c4.3 3.1 4.3 8.9 0 12"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 10l4 4m0-4-4 4"/></symbol>
+      <symbol id="i-switch" viewBox="0 0 24 24"><path d="M5 5v12a3 3 0 0 0 3 3h10M5 11h4c4 0 4-6 8-6h2"/><circle cx="19" cy="5" r="1.7"/><circle cx="19" cy="20" r="1.7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 1 1 0 12h-3"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v5h5M4.5 9a8 8 0 1 1-.4 5"/></symbol>
+      <symbol id="i-hint" viewBox="0 0 24 24"><path d="M8.5 15.5C8 13 5.5 12.3 5.5 8.9a6.5 6.5 0 1 1 13 0c0 3.4-2.5 4.1-3 6.6zM9 18.5h6M10 21h4"/></symbol>
+      <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM15 3v4h4M8 10h8M8 14h8M8 18h5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-log" viewBox="0 0 24 24"><path d="M5 5h14v15H5zM8 9h8M8 13h8M8 17h4"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast">
+    <div class="brand"><img src="mark.svg" alt="" width="42" height="36"><span>折返铁路<small>SWITCHBACK RAILWAY</small></span></div>
+    <nav aria-label="游戏工具">
+      <button id="sound" class="nav-btn" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-mute"/></svg><span>音效关</span></button>
+      <button id="manual" class="nav-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>值班手册</span></button>
+      <button id="studio" class="studio-launch" type="button" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg><span>制单室</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-type"><div class="eyebrow"><i aria-hidden="true"></i>SHUNT YARD</div><h1 id="page-title">折返货场</h1><p>把指定的五节车厢，按编组单顺序送入 A 股道。</p></div>
+      <img class="yard-print" src="yard-print.svg" alt="" draggable="false">
+    </section>
+    <div class="desk">
+      <section class="console" aria-label="调车操作">
+        <div class="board">
+          <header class="board-head">
+            <h2><span class="signal" aria-hidden="true"></span>股道调度盘</h2>
+            <button id="shifts" class="shift-btn" type="button" aria-haspopup="dialog"><span id="shift-id"></span><span id="shift-name">选择班次</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+          </header>
+          <div id="diagram" aria-label="货场股道示意图"></div>
+          <div class="instruction"><svg class="ico" aria-hidden="true"><use href="#i-switch"/></svg><span id="dispatch-message" role="status"></span><div id="destinations" aria-label="可调入股道"></div></div>
+        </div>
+        <div class="bench">
+          <div class="counter"><span class="counter-label">调车次数</span><strong id="steps">00</strong></div>
+          <div class="best"><span>最短解</span><b id="optimum">—</b><span>步</span></div>
+          <div class="actions">
+            <button class="tool" id="undo" type="button" disabled><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg>撤销</button>
+            <button class="tool" id="reset" type="button" disabled><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>重开</button>
+            <button class="tool hint" id="hint" type="button"><svg class="ico" aria-hidden="true"><use href="#i-hint"/></svg>提示</button>
+          </div>
+        </div>
+      </section>
+      <aside class="ticket" aria-labelledby="ticket-title">
+        <div class="ticket-top"><span class="micro">FREIGHT MANIFEST</span><span id="ticket-no" class="serial"></span></div>
+        <header class="ticket-title"><h2 id="ticket-title">编组单</h2><span class="track-stamp">A 股道</span></header>
+        <div class="ticket-caption"><span>目标顺序</span><span>道岔端 → 车挡端</span></div>
+        <ol id="ticket-list"></ol>
+        <footer class="ticket-foot"><div class="punch" id="punch" aria-hidden="true"></div><div>已就位 <strong id="placed">0</strong><span> / 5</span></div></footer>
+      </aside>
+    </div>
+    <section class="log"><button id="history-toggle" class="log-toggle" type="button" aria-expanded="false" aria-controls="history"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg><b>调车记录</b><span id="history-count">00</span><svg class="ico chevron" aria-hidden="true"><use href="#i-down"/></svg></button><ol id="history" hidden></ol></section>
+    <noscript>请开启 JavaScript 以操作调度盘。</noscript>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-body"><button id="close-dialog" class="dialog-close" type="button" aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button><div id="dialog-content"></div></div></dialog>
+</body>
+</html>
