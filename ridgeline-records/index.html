@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <meta name="description" content="在程序生成的群岛、火山和山脉上画一条路线，把沿途的海拔变成一段可以带走的旋律。">
+  <title>山脊唱片 · Ridgeline Records</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%23263831'/%3E%3Cpath d='M4 28l10-11 5 4 8-13 9 20M6 32l9-9 5 4 7-12 7 17' fill='none' stroke='%23def69a' stroke-width='2.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./terrain.js" defer></script>
+  <script src="./music.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 44 40"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 27 13 13l6 5L28 3l14 24M3 32l11-13 6 6 8-14 12 21M5 37l10-11 6 6 7-12 10 17"/></g></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M9.8 9.5a2.25 2.25 0 0 1 4.4.5c0 1.5-2.2 1.6-2.2 3.5m0 2.4v.1"/></g></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3.5 16V5.5h6l2 2H20v3M3.5 19h15l2.8-8H6.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v4.5h16V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor"><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4.5h4v15H6zm8 0h4v15h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="m16 3 3.5 3.5L16 10M4 11v-1a3.5 3.5 0 0 1 3.5-3.5H19M8 21l-3.5-3.5L8 14m12-1v1a3.5 3.5 0 0 1-3.5 3.5H5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12 4.2 4.2 8.8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
+        <span class="brand-zh">山脊唱片</span>
+        <span class="brand-en" lang="en">RIDGELINE<br>RECORDS</span>
+      </div>
+      <nav class="tools" aria-label="作品工具">
+        <button type="button" id="help" class="help-button"><svg aria-hidden="true"><use href="#i-help"/></svg><span>使用说明</span></button>
+        <button type="button" id="open-record" class="help-button" title="从山脊唱片 WAV 恢复作品"><svg aria-hidden="true"><use href="#i-open"/></svg><span>打开唱片</span></button>
+        <input type="file" id="record-file" accept=".wav,audio/wav,audio/x-wav" hidden>
+        <button type="button" id="export-wav" class="export"><svg aria-hidden="true"><use href="#i-save"/></svg><span>导出 WAV</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <div class="kicker"><span class="score-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span lang="en">TOPOGRAPHIC SCORE</span></div>
+        <h1><span id="title-zh">雾汐群岛</span><em id="title-en" lang="en">Mist Isles</em></h1>
+        <p>拖动地图上的 A、B 两点，把沿途的海拔谱成旋律。</p>
+      </div>
+      <div class="seed-control">
+        <label for="seed">地形种子 <span lang="en">SEED</span></label>
+        <div class="seed-box"><span aria-hidden="true">#</span><input id="seed" type="text" value="004817" inputmode="numeric" maxlength="6" pattern="[0-9]{1,6}" autocomplete="off" spellcheck="false" aria-label="地形种子，输入 1 至 999999"><button id="random-seed" type="button" title="随机生成地形" aria-label="随机生成地形"><svg aria-hidden="true"><use href="#i-dice"/></svg></button></div>
+      </div>
+    </div>
+
+    <div class="workbench">
+      <figure class="map-figure">
+        <div class="map" id="terrain-map" role="group" aria-label="地形图与路线端点">
+          <canvas id="terrain-art" aria-hidden="true"></canvas>
+          <svg id="route-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <line id="route-line" x1="180" y1="680" x2="820" y2="300"/>
+            <g id="route-ticks"></g>
+          </svg>
+          <div class="map-folio"><span class="map-cross" aria-hidden="true"></span><span id="map-id">RG / 004817</span></div>
+          <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 20 30"><path d="M10 1 3 26l7-7Z" fill="currentColor"/><path d="m10 1 7 25-7-7Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+          <button type="button" id="pin-a" class="pin" aria-label="路线起点 A，使用方向键移动"><span>A</span></button>
+          <button type="button" id="pin-b" class="pin" aria-label="路线终点 B，使用方向键移动"><span>B</span></button>
+          <span id="needle" hidden aria-hidden="true"></span>
+          <div class="map-scale" aria-label="水平比例尺一千米"><i></i><span>1 km</span></div>
+        </div>
+        <figcaption>
+          <span><i class="line-symbol" aria-hidden="true"></i>等高距 50 m</span>
+          <span><i class="route-symbol" aria-hidden="true"></i>A–B 采样路线</span>
+        </figcaption>
+      </figure>
+
+      <section class="console" aria-labelledby="profile-title">
+        <div class="profile-block">
+        <div class="profile-head"><h2 id="profile-title">路线剖面</h2><span class="instrument-tag" lang="en">A — B</span></div>
+        <div class="profile-plot">
+          <canvas id="chart" role="img" aria-label="从 A 到 B 的地形高程剖面"></canvas>
+        </div>
+        <div class="altitudes"><span>最高 <b id="chart-max">—</b></span><span>最低 <b id="chart-min">—</b></span></div>
+        <div class="sequence-head">
+          <label for="seek">采样音符</label>
+          <div class="readouts"><span title="采样点" id="step-readout">01 / 32</span><b title="当前音高" id="note-readout">D4</b></div>
+        </div>
+        <div class="sequence">
+          <canvas id="score-strip" aria-hidden="true"></canvas>
+          <input type="range" id="seek" min="0" max="31" step="1" value="0" aria-label="选择起奏音符" title="选择起奏音符">
+        </div>
+        </div>
+        <div class="playback-block">
+        <div class="transport">
+          <div class="time"><span id="elapsed">00:00</span><span class="time-total"> / <span id="duration">00:11</span></span></div>
+          <div class="play-row">
+            <button class="play" id="play-toggle" type="button" aria-pressed="false"><svg class="play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="pause-icon" aria-hidden="true"><use href="#i-pause"/></svg><span data-play-label>试听路线</span></button>
+            <button class="loop" id="loop-toggle" type="button" aria-label="循环播放" title="循环播放" aria-pressed="false"><svg aria-hidden="true"><use href="#i-loop"/></svg></button>
+          </div>
+        </div>
+        <div class="sound-settings">
+          <div class="scale-row">
+            <label for="scale">音阶</label>
+            <div class="select-wrap"><select id="scale"><option value="pentatonic">五声音阶</option><option value="minor">自然小调</option><option value="lydian">利底亚调式</option></select><svg aria-hidden="true"><use href="#i-chevron"/></svg></div>
+          </div>
+          <div class="tempo-row"><label for="bpm">速度</label><span><output id="bpm-value" for="bpm">84</output> BPM</span></div>
+          <input type="range" id="bpm" min="48" max="150" step="1" value="84">
+        </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="landforms" aria-labelledby="landforms-title">
+      <div class="library-heading"><h2 id="landforms-title">地貌档案</h2><span lang="en">LANDFORM LIBRARY</span></div>
+      <div class="presets">
+        <button type="button" class="preset" data-preset="archipelago" aria-pressed="true"><canvas aria-hidden="true"></canvas><span class="preset-type"><strong>雾汐群岛</strong><em lang="en">Mist Isles</em></span><span class="radio"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        <button type="button" class="preset" data-preset="caldera" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="preset-type"><strong>月环火山</strong><em lang="en">Lunar Caldera</em></span><span class="radio"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        <button type="button" class="preset" data-preset="ridge" aria-pressed="false"><canvas aria-hidden="true"></canvas><span class="preset-type"><strong>折石山脉</strong><em lang="en">Folded Range</em></span><span class="radio"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+      </div>
+    </section>
+    <noscript><p>请启用 JavaScript 以绘制地形和生成声音。</p></noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-head"><h2 id="guide-title">如何演奏一座山</h2><button id="close-guide" type="button" aria-label="关闭说明"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <ol>
+      <li><strong>选一张地形。</strong>从地貌档案里挑选群岛、火山或山脉。骰子可以生成新地形，也可以输入种子并按回车，找回同一种地貌。</li>
+      <li><strong>画一条路线。</strong>拖动 A、B 两端。用键盘时，按 Tab 选中端点，再用方向键移动，按住 Shift 可大步移动。</li>
+      <li><strong>听山脊的起伏。</strong>从 A 到 B 依次采样 32 个高程，位置越高，映射的音符越高。点选音符序列能指定起奏位置。也可以切换音阶、改变速度，或开启循环播放。</li>
+      <li><strong>带走这段声音。</strong>导出 WAV 会保存当前路线的一次完整演奏，包括最后一个音的余韵。文件里也保存了地形和编曲设置，用「打开唱片」选回这份 WAV，就能接着改。</li>
+    </ol>
+    <p>地形由种子在这台设备上生成。每张虚构地图的水平图幅设为 10 km，等高距为 50 m。</p>
+  </dialog>
+  <div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>
