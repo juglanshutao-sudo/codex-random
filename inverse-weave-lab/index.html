@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="description" content="画一张经纬交织图，反推出穿综、绑综和踏序，再试织成布。梭间可以离线使用。">
+  <title>梭间 · 纹样反推工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23953d23'/%3E%3Cpath stroke='%23fff4d9' stroke-width='3' d='M8 12h32M8 20h32M8 28h32M8 36h32M12 8v32M20 8v32M28 8v32M36 8v32'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="inverse.css">
+  <script defer src="loom.js"></script>
+  <script defer src="wif.js"></script>
+  <script defer src="fabric.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="compiler.js"></script>
+  <script defer src="inverse.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#workbench" class="skip">跳到工作台</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand" aria-label="梭间 Shuttle Loom">
+        <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square">
+            <path d="M5 19 19 5m-14 22L27 5M5 35 35 5M13 35l22-22m-14 22 14-14m-6 14 6-6"/>
+            <path d="m5 11 26 26M5 3l32 32M14 4l23 23m-15-23 15 15m-7-15 7 7M5 20l16 16M5 28l8 8" stroke="var(--paper)" stroke-width="6"/>
+            <path d="m5 11 26 26M5 3l32 32M14 4l23 23m-15-23 15 15m-7-15 7 7M5 20l16 16M5 28l8 8" stroke-width="2.6"/>
+          </g>
+        </svg>
+        <span class="brand-name">梭间</span><span class="brand-latin" lang="en">Shuttle Loom</span>
+      </div>
+      <div class="mast-actions">
+        <button class="quiet guide-btn" id="guide-open"><i data-i="book"></i><span>织样指南</span></button>
+        <button class="primary" id="export-open"><i data-i="download"></i>导出织样</button>
+      </div>
+    </div>
+  </header>
+  <main class="page" id="workbench">
+    <div class="work-grid">
+      <section class="specimen" aria-labelledby="draft-name">
+        <div class="sheet-id"><span class="short-rule"></span><span id="sheet-code">织样 01 / 06</span><button type="button" class="inverse-shortcut" id="mobile-inverse-open"><i data-i="inverse"></i>从图案反推织谱</button></div>
+        <div class="title-line"><h1 id="draft-name">山形斜纹</h1><span class="title-en" id="draft-en" lang="en">Chevron Twill</span></div>
+        <div class="stage">
+          <canvas id="cloth" role="img" aria-label="当前织样的模拟布面"></canvas>
+          <div class="mode-switch" aria-label="预览模式">
+            <button type="button" id="cloth-mode" aria-pressed="true"><i data-i="fabric"></i>布样</button>
+            <button type="button" id="grid-mode" aria-pressed="false"><i data-i="grid"></i>组织图</button>
+          </div>
+          <div class="zoom-controls" aria-label="预览缩放">
+            <button id="zoom-out" aria-label="缩小预览"><i data-i="minus"></i></button>
+            <output id="zoom-value">100%</output>
+            <button id="zoom-in" aria-label="放大预览"><i data-i="plus"></i></button>
+          </div>
+        </div>
+        <div class="probe-note" id="probe-note" hidden><output id="probe-result" aria-live="polite"></output><span id="probe-hint">点选交点可定位提综格。键盘可用方向键和回车。</span></div>
+        <dl class="readouts">
+          <div><dt>组织循环</dt><dd id="repeat-value">6 经 × 4 纬</dd></div>
+          <div><dt>最长经浮线</dt><dd id="warp-float">2 格</dd></div>
+          <div><dt>最长纬浮线</dt><dd id="weft-float">3 格</dd></div>
+          <div><dt>正面经线占比</dt><dd id="warp-share">50%</dd></div>
+        </dl>
+      </section>
+      <aside class="settings" aria-labelledby="settings-title">
+        <div class="settings-heading">
+          <h2 id="settings-title">织机设置</h2>
+          <div class="history">
+            <button class="icon-button" id="undo" aria-label="撤销" title="撤销（Ctrl / ⌘ Z）" disabled><i data-i="undo"></i></button>
+            <button class="icon-button" id="redo" aria-label="重做" title="重做（Ctrl / ⌘ Shift Z）" disabled><i data-i="redo"></i></button>
+          </div>
+        </div>
+        <div id="draft-editor"></div>
+        <section class="yarn" aria-labelledby="yarn-heading">
+          <div class="row-heading"><h3 id="yarn-heading">纱线配色</h3><button id="swap" class="quiet small"><i data-i="swap"></i>交换</button></div>
+          <div class="yarn-pair">
+            <label class="yarn-field"><span class="color-chip" id="warp-chip"><input id="warp" aria-label="经线颜色" type="color" value="#263f69"></span><span>经线<output id="warp-hex">#263F69</output></span></label>
+            <label class="yarn-field"><span class="color-chip" id="weft-chip"><input id="weft" aria-label="纬线颜色" type="color" value="#eee0bf"></span><span>纬线<output id="weft-hex">#EEE0BF</output></span></label>
+          </div>
+        </section>
+        <button id="inverse-open" class="inverse-launch">
+          <i data-i="inverse"></i><span><strong>从图案反推织谱</strong><small>画出交织点，计算所需综框和踏板。</small></span>
+        </button>
+      </aside>
+    </div>
+    <section class="library" id="library" aria-labelledby="library-title">
+      <div class="library-heading"><div><h2 id="library-title">织样册</h2><span lang="en">Pattern Library</span></div><button id="import-open" class="quiet"><i data-i="upload"></i>导入织谱</button><input type="file" accept=".wif,text/plain" id="import-file" hidden></div>
+      <div id="samples" class="samples"></div>
+    </section>
+    <footer><span>梭间 <span aria-hidden="true">/</span> 纹样反推工作台</span><span id="save-state" role="status"></span></footer>
+  </main>
+  <dialog id="inverse-dialog" aria-labelledby="inverse-title"></dialog>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-head"><h2 id="guide-title">织样指南</h2><button class="icon-button close" aria-label="关闭指南"><i data-i="x"></i></button></div>
+    <p class="dialog-intro">从「山形斜纹」开始。试着点一下提综表里的格子，看看哪几根线浮到了布面上。</p>
+    <dl class="guide-list">
+      <div><dt>穿综</dt><dd>决定每根经线穿过哪一片综框。按从左到右的顺序重复排列。</dd></div>
+      <div><dt>踏序</dt><dd>编辑表从左到右的每一列，对应布面从上到下的一纬。点选这一纬踩下的踏板。</dd></div>
+      <div><dt>提综</dt><dd>每块踏板牵动一组综框。选中的格子会提起对应的经线，让它盖在纬线上。</dd></div>
+      <div><dt>浮线</dt><dd>一根线连续跨过的格数，取正反两面最长的一段。「无交织」表示某根线在整个循环内始终处于同一面。</dd></div>
+    </dl>
+    <p class="guide-foot">使用「从图案反推织谱」可以先画布面。经线的起落规律相同，就能穿在同一综框；纬线需要提起的经线相同，就能共用一块踏板。</p>
+    <p class="guide-foot">切到「组织图」可逐格辨认经纬。点一个交点，即可找到控制它的提综格。当前织谱自动保存在此浏览器，也可以导出 WIF 文件留存。</p>
+  </dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="dialog-head"><h2 id="export-title">导出织样</h2><button class="icon-button close" aria-label="关闭导出"><i data-i="x"></i></button></div>
+    <label class="name-label" for="export-name">织样名称</label>
+    <input type="text" id="export-name" maxlength="40" required>
+    <div class="export-choices">
+      <button data-export="cloth"><i data-i="fabric"></i><span><strong>布样纹理</strong><small>可平铺的经纬纹理 · PNG</small></span><i data-i="download"></i></button>
+      <button data-export="diagram"><i data-i="grid"></i><span><strong>组织图</strong><small>单个循环的经纬交织图 · PNG</small></span><i data-i="download"></i></button>
+      <button data-export="wif"><i data-i="file"></i><span><strong>可编辑织谱</strong><small>保留穿综、提综、踏序和配色 · WIF</small></span><i data-i="download"></i></button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript，以便在浏览器中模拟四综织机。</noscript>
+</body>
+</html>
