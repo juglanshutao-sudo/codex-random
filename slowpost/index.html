@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4eb">
+  <meta name="description" content="一间离线慢扫描电视邮局。把图像编码为 Martin M1 声音明信片，再从 WAV 文件中还原画面。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ad3928'/%3E%3Cpath d='M5 9h22v15H5zM5 9l11 9L27 9' fill='none' stroke='%23fff4d7' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <title>慢波邮局 · Slowpost</title>
+  <script defer src="./codec.js"></script>
+  <script defer src="./postcards.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-mode="send">
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-mark" viewBox="0 0 52 34">
+        <g fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="square" stroke-linejoin="round">
+          <path d="M2 11h11m-8 6h7m-5 6h4M20 5h29l-7 24H13z"/>
+          <path d="m20 6 10 13L48 7M15 27l10-9m17 9-7-9"/>
+        </g>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 4.8a.8.8 0 0 1 1.2-.7l12 7.2a.8.8 0 0 1 0 1.4l-12 7.2a.8.8 0 0 1-1.2-.7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4.5 14v5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-5"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4.5 15v4a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-4"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M3 5c3.3-1 6.1-.6 9 1.3 2.9-1.9 5.7-2.3 9-1.3v14c-3.3-.9-6.1-.4-9 1.4-2.9-1.8-5.7-2.3-9-1.4zM12 7v13"/></symbol>
+      <symbol id="icon-envelope" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="icon-wave" viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 12 4-15 3 11 2-3h3"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand" aria-label="慢波邮局 Slowpost">
+        <svg class="brand-mark" aria-hidden="true"><use href="#icon-mark"/></svg>
+        <span class="brand-cn">慢波邮局</span><span class="brand-en" lang="en">Slowpost</span>
+      </div>
+      <nav aria-label="工作台">
+        <button id="nav-send" class="nav-tab is-active" aria-pressed="true">发信台</button>
+        <button id="nav-receive" class="nav-tab" aria-pressed="false">收信台</button>
+        <button id="guide-open" class="guide-btn"><svg class="icon"><use href="#icon-book"/></svg><span>使用手册</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="intro-text">
+        <div class="title-line"><h1 id="page-title">发信工作台</h1><span class="english-title" id="page-english" lang="en">Transmission desk</span></div>
+        <p id="page-desc">把一张明信片编码成声音，寄给另一双耳朵。</p>
+      </div>
+      <svg class="postmark" viewBox="0 0 176 74" fill="none" aria-hidden="true">
+        <g transform="rotate(-10 125 38)" stroke="currentColor">
+          <path d="M5 18c14-7 20 6 33 0s18 5 31 0 15 4 25 0M5 27c14-7 20 6 33 0s18 5 31 0 15 4 25 0M5 36c14-7 20 6 33 0s18 5 31 0 15 4 25 0M5 45c14-7 20 6 33 0s18 5 31 0 15 4 25 0" stroke-width="1.4"/>
+          <circle cx="128" cy="36" r="32" stroke-width="2"/><circle cx="128" cy="36" r="28.7" stroke-width=".8"/>
+          <path id="stamp-arc" d="M106 32a23 23 0 0 1 44 0" stroke="none"/>
+          <text fill="currentColor" stroke="none" font-size="7.8" font-weight="bold" letter-spacing="1.5" font-family="monospace"><textPath href="#stamp-arc" startOffset="50%" text-anchor="middle">SLOWPOST</textPath></text>
+          <path d="M100 30.5h56M100 43.5h56" stroke-width=".8"/>
+          <text x="128" y="40.5" fill="currentColor" stroke="none" text-anchor="middle" font-size="11" font-family="monospace" font-weight="bold" letter-spacing="2">SSTV</text>
+          <text x="128" y="55" fill="currentColor" stroke="none" text-anchor="middle" font-size="6.7" font-family="monospace" letter-spacing=".5">MARTIN M1</text>
+        </g>
+      </svg>
+    </div>
+    <div class="desk">
+      <section class="proof" aria-label="明信片图像校样">
+        <div class="stage">
+          <div class="stage-label"><span class="registration"></span> 图像校样 <span class="label-slash">/</span> IMAGE PROOF</div>
+          <div class="stage-sign" aria-hidden="true"></div>
+          <figure id="plate" class="plate">
+            <div id="picture-area">
+              <canvas id="picture" width="800" height="640" role="img" aria-label="明信片画面"></canvas>
+              <div id="scan" hidden></div><div id="scanline" hidden></div>
+              <div id="picture-empty" hidden><svg class="empty-envelope"><use href="#icon-mark"/></svg><strong>等待来信</strong><span>导入 WAV 或试收一张明信片</span></div>
+            </div>
+            <figcaption><div class="caption-title"><strong id="card-cn">群山来信</strong><span id="card-en" lang="en">Alpine Relay</span></div><span id="card-id">SP–001</span></figcaption>
+          </figure>
+          <div class="stage-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="stage-format">5:4</div>
+          <a class="stage-pick" href="#pick-heading">更换明信片</a>
+        </div>
+      </section>
+      <section class="console" aria-label="信件设置与播放">
+        <div id="send-controls">
+          <div class="section-title"><h2 id="pick-heading" tabindex="-1">选择明信片</h2></div>
+          <div class="picker" aria-label="内置明信片">
+            <button data-card="0" class="choice is-selected" aria-pressed="true"><canvas width="175" height="140" aria-hidden="true"></canvas><span>群山来信</span></button>
+            <button data-card="1" class="choice" aria-pressed="false"><canvas width="175" height="140" aria-hidden="true"></canvas><span>潮汐灯塔</span></button>
+            <button data-card="2" class="choice" aria-pressed="false"><canvas width="175" height="140" aria-hidden="true"></canvas><span>夜航天线</span></button>
+          </div>
+          <input type="file" id="image-file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button id="choose-image" class="file-btn"><svg class="icon"><use href="#icon-upload"/></svg>导入自己的图片</button>
+        </div>
+        <div id="receive-controls" hidden>
+          <div class="section-title"><h2>打开声音来信</h2><span class="mono">WAV</span></div>
+          <input type="file" id="wav-file" accept=".wav,.wave,audio/wav,audio/x-wav" hidden>
+          <button id="choose-wav" class="rx-file"><svg class="icon"><use href="#icon-upload"/></svg><strong>选择 WAV 文件</strong><span>Martin M1 声音明信片</span></button>
+          <button id="demo-receive" class="file-btn"><svg class="icon"><use href="#icon-envelope"/></svg>试收当前明信片</button>
+          <p id="receive-meta" class="rx-meta"></p>
+        </div>
+        <div class="transport">
+          <div class="section-title"><h2>信号控制</h2><span class="station-status"><i></i><span id="status" role="status">就绪</span></span></div>
+          <div class="specs"><div><span>编码模式</span><strong lang="en">Martin M1</strong></div><div><span>图像尺寸</span><strong>320 × 256 <small>px</small></strong></div></div>
+          <div id="mobile-trace-slot"></div>
+          <div class="actions">
+            <button id="play" class="primary"><svg class="icon"><use data-play-icon href="#icon-play"/></svg><span data-play-label>试听信号</span></button>
+            <button id="export-audio" class="secondary"><svg class="icon"><use href="#icon-download"/></svg>导出 WAV</button>
+            <button id="export-image" class="secondary" hidden><svg class="icon"><use href="#icon-download"/></svg>保存完整 PNG</button>
+          </div>
+        </div>
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+    <div id="desktop-trace-slot">
+    <section id="trace-panel" class="trace-panel" aria-labelledby="trace-heading">
+      <div class="trace-name"><h2 id="trace-heading"><svg class="icon"><use href="#icon-wave"/></svg>信号轨迹</h2><span>FREQUENCY TRACE</span></div>
+      <div class="trace-body">
+        <div class="plot"><canvas id="trace" width="640" height="54" aria-hidden="true"></canvas>
+          <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="信号播放位置">
+        </div>
+        <div class="scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      </div>
+      <div class="time"><div><strong id="clock">00:00</strong><span> / </span><span id="duration">01:55</span></div><small>扫描行 <b id="line-count">000 / 256</b></small></div>
+    </section>
+    </div>
+  </main>
+  <footer class="wrap"><span><i></i> 本地运行 <span class="footer-divider">/</span> <span lang="en">OFFLINE STATION</span></span><span lang="en">SLOWPOST <span class="footer-divider">·</span> SLOW-SCAN TELEVISION</span></footer>
+  <dialog id="guide" aria-labelledby="guide-heading">
+    <div class="guide-head"><span class="mono">SLOWPOST / FIELD MANUAL</span><button id="guide-close" aria-label="关闭使用手册" class="close-btn"><svg class="icon"><use href="#icon-close"/></svg></button></div>
+    <h2 id="guide-heading">使用手册</h2>
+    <section><h3>寄出一张声音明信片</h3><p>在发信台选一张版画，或导入自己的 JPG、PNG、WebP 图片。邮局会居中裁切为 5:4。你可以先试听，再导出 WAV，把这个声音文件发给朋友。</p></section>
+    <section><h3>从声音里收图</h3><p>在收信台打开完整的 Martin M1 WAV，等画面还原后存为 PNG。点「试收当前明信片」可就地体验一次编码和解码。回放时拖动信号轨迹，可以跳到任意扫描行。</p></section>
+    <section><h3>为什么要等近两分钟？</h3><p>慢扫描电视用音调表示亮度。Martin M1 按绿、蓝、红的顺序传输每一行的三个色彩分量，一张 320 × 256 的图片连报头约长 115.2 秒。试听前可先调低设备音量。</p></section>
+  </dialog>
+  <noscript>请启用 JavaScript 以使用慢波邮局。</noscript>
+</body>
+</html>
