@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>孔谱 Punch Tape · MIDI 纸带改编台</title>
+  <meta name="description" content="把 MIDI 改编为十五音八音盒纸带，也可以亲手打孔作曲、手摇试听，导出 MIDI 与定尺纸样。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23b83c23'/%3E%3Cpath d='M8 13 30 7v18l-22 7z' fill='%23fff4da'/%3E%3Cpath d='M12 22l3-1m3-4 3-1m3 5 3-1' stroke='%23b83c23' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./editor.css">
+  <link rel="stylesheet" href="./midi-ui.css">
+  <script defer src="./music.js"></script>
+  <script defer src="./library.js"></script>
+  <script defer src="./editor.js"></script>
+  <script defer src="./midi-import.js"></script>
+  <script defer src="./midi-ui.js"></script>
+  <script defer src="./studio.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5 20 12 7 19.5Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 10v-1a3 3 0 0 1 3-3h13m-4-4 4 4-4 4M21 14v1a3 3 0 0 1-3 3H5m4 4-4-4 4-4"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 10l6 5M4 10h10a6 6 0 0 1 6 6v2"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 6 5-6 5m5-5H10a6 6 0 0 0-6 6v2"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-5L16 4a1.5 1.5 0 0 1 2 0l2 2a1.5 1.5 0 0 1 0 2L9 19ZM14 6l4 4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m3 12 5 5L20 5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4h6c2 0 3 1 3 2 0-1 1-2 3-2h6v15h-6c-1.4 0-2.4.5-3 1.5-.6-1-1.6-1.5-3-1.5H3ZM12 7v11"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Zm8 0v5h4M9 13h6m-6 4h6"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M10 17V6l9-2v11M10 9l9-2"/><ellipse cx="7" cy="17" rx="3" ry="2"/><ellipse cx="16" cy="15" rx="3" ry="2"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3V9h18v8h-4M7 14h10v7H7Z"/></symbol>
+      <symbol id="i-strip" viewBox="0 0 24 24"><path d="M2 6h20v12H2Z"/><path d="M6 9v1m4 3v1m4-5v1m4 2v1" stroke-width="2.5"/></symbol>
+      <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 15v5h16v-5"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 5v14m13-14L7 12l11 7Z"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="studio">
+    <header class="masthead">
+      <div class="brand" aria-label="孔谱 Punch Tape">
+        <svg class="brand-mark" viewBox="0 0 46 38" aria-hidden="true"><path d="M2 13 40 3v22L2 35z" fill="currentColor"/><g fill="#f6f3eb" transform="skewY(-15)"><path d="M7 17h4v2H7zm7 1h4v2h-4zm7-4h4v2h-4zm7 7h4v2h-4zm6-4h3v2h-3zM7 29h3v1H7zm8 0h3v1h-3zm8 0h3v1h-3zm8 0h3v1h-3z"/></g></svg>
+        <span class="brand-cn">孔谱</span><span class="brand-en">PUNCH<br>TAPE</span>
+      </div>
+      <nav aria-label="工作台"><a class="current-nav" href="#studio">制谱台</a><button class="text-nav" id="midi-open">MIDI 转谱</button><button class="text-nav" id="help-open" aria-label="使用说明"><svg class="icon compact-help"><use href="#i-book"/></svg><span>使用说明</span></button></nav>
+      <div class="header-actions"><span class="save-state" id="save-state"></span><button class="dark-button" id="export-open"><svg class="icon"><use href="#i-export"/></svg>导出<span class="wide-only">纸带</span></button></div>
+    </header>
+    <main>
+      <div class="overview">
+        <section class="sleeve" aria-labelledby="score-title">
+          <div class="sleeve-art"></div>
+          <div class="sleeve-type">
+            <div class="sleeve-kicker"><span class="cover-rule"></span><span id="sleeve-kicker">原创曲目</span><span class="kicker-index" id="sleeve-index">PT—01</span></div>
+            <div class="sleeve-heading"><h1 id="score-title">雨停以后</h1><p id="score-title-en" lang="en">After the Rain</p></div>
+            <div class="sleeve-foot"><button id="hero-play" class="sleeve-play" aria-label="播放纸带"><svg class="icon"><use href="#i-play"/></svg><span>播放纸带</span></button><span class="sleeve-duration" id="sleeve-duration"></span></div>
+          </div>
+        </section>
+        <section class="shelf" aria-labelledby="shelf-heading">
+          <div class="shelf-head"><div class="section-heading"><span lang="en" class="section-tag">LIBRARY</span><h2 id="shelf-heading">曲目架</h2></div><button class="mini-action" id="new-score"><svg class="icon"><use href="#i-plus"/></svg>新纸带</button></div>
+          <div id="library-list" class="library-list"></div>
+          <div class="shelf-foot"><span id="library-count"></span><button id="import-open" class="quiet-button"><svg class="icon"><use href="#i-import"/></svg>导入曲谱</button></div>
+        </section>
+      </div>
+
+      <section class="editor-section" aria-labelledby="editor-title">
+        <div class="editor-heading"><div class="section-heading"><span lang="en" class="section-tag">PUNCH ROLL</span><h2 id="editor-title">纸带编辑器</h2></div>
+          <span class="edit-hint"><i class="example-hole"></i>点格打孔，再点抹去<span id="scroll-hint" hidden>左右滑动纸带</span></span><div class="edit-tools"><button id="rename-score" class="quiet-button"><svg class="icon"><use href="#i-pencil"/></svg><span>曲名</span></button><span class="tool-rule"></span><button class="icon-button" id="undo" aria-label="撤销" title="撤销"><svg class="icon"><use href="#i-undo"/></svg></button><button class="icon-button" id="redo" aria-label="重做" title="重做"><svg class="icon"><use href="#i-redo"/></svg></button><span class="tool-rule"></span><button id="add-bar" class="quiet-button"><svg class="icon"><use href="#i-plus"/></svg>加一小节</button></div>
+        </div>
+        <div class="transport" aria-label="播放控制">
+          <div class="transport-group transport-left">
+            <button class="transport-play" id="transport-play" aria-label="播放"><svg class="icon"><use href="#i-play"/></svg></button>
+            <button class="icon-button" id="rewind" title="回到开头" aria-label="回到开头"><svg class="icon"><use href="#i-back"/></svg></button>
+            <button class="icon-button" id="toggle-loop" aria-pressed="false" title="循环播放" aria-label="循环播放"><svg class="icon"><use href="#i-loop"/></svg></button>
+            <span class="transport-sep"></span><output id="position" aria-label="当前格与总格数">01 <small>/ 32</small></output><span class="position-unit">格</span>
+          </div>
+          <div class="transport-group tempo-group"><label for="tempo">速度</label><input type="range" id="tempo" min="40" max="200" step="1" value="78"><output for="tempo" id="tempo-value">78</output><span class="unit">BPM</span></div>
+          <button class="hand-crank" id="hand-crank" title="从当前位置逐格试听，也可绕圈拖动旋钮" aria-label="手摇试听，从当前位置开始，左右方向键可逐格试听"><span class="crank-wheel" aria-hidden="true"><i></i></span><span>手摇</span></button>
+        </div>
+        <div id="editor"></div>
+        <div class="roll-caption"><span>C 大调 · 4/4 拍</span><span id="roll-info"></span></div>
+      </section>
+    </main>
+    <footer class="colophon"><span>PUNCH TAPE</span><span>十五音纸带八音盒</span></footer>
+    <div class="toast" role="status" id="message"></div>
+    <input type="file" id="import-input" accept=".mid,.midi,audio/midi,audio/x-midi,application/json,.json" hidden>
+  </div>
+
+  <dialog id="help-dialog"><div class="dialog-head"><h2>使用说明</h2><button class="icon-button" data-close aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <dl class="help-list">
+      <dt>打孔作曲</dt><dd>横向每两格一拍，八格一小节。纵向从 C4 到 C6，同一列的孔会同时发声。点左侧音名可试听单音。</dd>
+      <dt>自动播放与手摇</dt><dd>点播放或按空格开始。点上方小节尺可定位。轻点「手摇」试听当前格，再点逐格前进，按住旋钮绕圈拖动，可前后试奏。</dd>
+      <dt>键盘编辑</dt><dd>聚焦纸带后，用方向键选格，按空格或回车打孔。用 Ctrl / ⌘ + Z 撤销，加 Shift 重做。</dd>
+      <dt>MIDI 转谱</dt><dd>打开 MIDI 文件，选择音轨与起始小节，预览怎样把原曲放进十五个自然音。确认后会在曲目架建立一份独立纸带。</dd>
+      <dt>带走旋律</dt><dd>修改会保存在当前浏览器。JSON 保留整份可编辑曲谱，MIDI 可带进音乐软件。「打印纸样」可分段输出，动手打孔前请按实物校准。</dd>
+    </dl>
+  </dialog>
+  <dialog id="name-dialog"><form id="name-form"><div class="dialog-head"><h2 id="name-heading">新纸带</h2><button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <label class="input-label" for="name-input">曲名</label><input id="name-input" maxlength="60" required autocomplete="off" placeholder="给这段旋律起个名字"><div class="dialog-actions"><button type="button" class="quiet-button manage-score" id="manage-score" hidden></button><button type="button" class="mini-action" data-close>取消</button><button class="dark-button" id="name-save">建立纸带</button></div></form>
+  </dialog>
+  <dialog id="export-dialog"><div class="dialog-head"><h2>导出纸带</h2><button class="icon-button" data-close aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p id="export-summary" class="dialog-summary"></p>
+    <div class="export-options">
+      <button id="export-midi"><svg class="icon"><use href="#i-note"/></svg><span><b>MIDI 音序</b><small>在音乐软件中继续编曲</small></span><em>.mid</em></button>
+      <button id="export-print"><svg class="icon"><use href="#i-print"/></svg><span><b>打印纸样</b><small>A4 横向分段排版，可另存 PDF</small></span><em>A4</em></button>
+      <button id="export-svg"><svg class="icon"><use href="#i-strip"/></svg><span><b>矢量纸带</b><small>完整的毫米尺寸图纸</small></span><em>.svg</em></button>
+      <button id="export-json"><svg class="icon"><use href="#i-file"/></svg><span><b>可编辑曲谱</b><small>备份后可随时导入孔谱</small></span><em>.json</em></button>
+    </div>
+    <p class="print-note">纸宽 41 mm，音轨间距 2 mm。以 100% 原尺寸打印，先核对标尺与机芯音位。</p>
+  </dialog>
+  <div id="print-pages"></div>
+</body>
+</html>
