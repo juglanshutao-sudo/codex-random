@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>幕间 · 皮影排演室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='3' fill='%23993123'/%3E%3Cpath d='M6 6h28v5H6zM7 14h9l-9 13zm26 0h-9l9 13zM7 32h26' fill='%23ffecd0' stroke='%23ffecd0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="puppets.js" defer></script>
+  <script src="scenery.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="export.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><svg class="seal" viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" d="M3 2 40 1l2 3-1 37-38 1-2-4z"/><g fill="none" stroke="#fff1d6" stroke-width="1.6" stroke-linejoin="round"><path d="m7 7 30-.5.4 5.5H7zM8 10h28M9 15v18l7-12 3-6zM35 15v18l-7-12-3-6zM8 36h28M12 15l-3 9m24-9 2 8M19 20l3-4 3 4-3 5z"/></g></svg><span class="brand-name">幕间</span><span class="brand-sub">皮影排演室</span></div>
+      <div class="mast-actions"><button id="guide-open" class="quiet"><i data-icon="book"></i><span>使用指南</span></button><button id="export-open" class="button red"><i data-icon="export"></i><span>导出作品</span></button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="scene-heading" aria-labelledby="scene-title">
+      <div><div class="work-source"><span class="little-rule"></span>西游记<span class="small-dot">·</span>皮影折子戏</div><div class="title-line"><h1 id="scene-title">蕉荫借扇</h1><span id="act-seal" class="act-seal">壹折</span></div><p id="synopsis"></p></div>
+      <button id="scenes-open" class="button outlined"><i data-icon="layers"></i>切换折目</button>
+    </section>
+
+    <div class="desk">
+      <section class="theatre" id="theatre" aria-label="影戏舞台">
+        <div class="screen" id="screen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490" id="stage" role="img" aria-label="皮影戏台，行者与铁扇公主，可拖动人物调度站位"><g id="backdrop"></g><g id="actors"></g></svg></div>
+        <div class="transport">
+          <button id="play" class="play" aria-label="播放" title="播放（空格键）"><i data-icon="play"></i></button>
+          <span class="timecode"><b id="time-now">0.0</b><span> / </span><span id="time-end">6.0 s</span></span>
+          <input id="scrubber" type="range" min="0" max="6" step=".1" value="0" aria-label="舞台播放进度（秒）">
+          <button class="icon-btn transport-btn" id="loop" aria-pressed="true" aria-label="循环播放" title="循环播放"><i data-icon="loop"></i></button>
+          <button class="icon-btn transport-btn" id="fullscreen" aria-label="舞台全屏" title="舞台全屏"><i data-icon="expand"></i></button>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-labelledby="pose-title">
+        <div class="panel-title"><h2 id="pose-title">角色身段</h2><i data-icon="joint"></i></div>
+        <div class="actor-pick" role="group" aria-label="选择角色">
+          <button data-actor="monkey" aria-pressed="true"><span class="portrait monkey" aria-hidden="true"></span><span>孙行者</span></button>
+          <button data-actor="princess" aria-pressed="false"><span class="portrait princess" aria-hidden="true"></span><span>铁扇公主</span></button>
+        </div>
+        <div class="control-list" id="pose-controls"></div>
+        <p class="pose-note"><i data-icon="drag"></i>拖动幕上角色，可调整站位。</p>
+      </aside>
+    </div>
+
+    <section class="timeline" aria-labelledby="frames-title">
+      <div class="timeline-head">
+        <div class="timeline-title"><i data-icon="film"></i><h2 id="frames-title">排演时间线</h2><span id="frame-count"></span></div>
+        <div class="timeline-actions">
+          <div class="history-actions"><button id="undo" class="icon-btn" aria-label="撤销" title="撤销"><i data-icon="undo"></i></button><button id="redo" class="icon-btn" aria-label="重做" title="重做"><i data-icon="redo"></i></button></div>
+          <button id="add-frame" class="button outlined slim"><i data-icon="addframe"></i>加关键帧</button>
+          <button id="delete-frame" class="icon-btn" aria-label="删除当前关键帧" title="删除当前关键帧"><i data-icon="trash"></i></button>
+        </div>
+      </div>
+      <div id="frame-list" class="frame-list" role="group" aria-label="选择关键帧"></div>
+    </section>
+    <footer class="desk-footer"><span class="local-save" id="save-status"><i data-icon="disk"></i><span>本机保存</span></span><span class="keyboard-tip"><kbd>Space</kbd> 播放 / 暂停 <span class="tip-gap"></span><kbd>←</kbd> <kbd>→</kbd> 切换关键帧</span></footer>
+  </main>
+
+  <dialog id="scene-dialog" aria-labelledby="scene-dialog-title"><div class="dialog-in"><div class="dialog-head"><div><div class="work-source">西游记 · 火焰山</div><h2 id="scene-dialog-title">选一折戏</h2></div><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="scene-list"></div><button class="quiet reset-scene" id="reset-scene"><i data-icon="undo"></i>恢复当前折目的原谱</button></div></dialog>
+  <dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-in"><div class="dialog-head"><h2 id="guide-title">怎么排一折戏</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div><ol class="guide">
+    <li><strong>择一刻</strong><p>点击关键帧，或拖动戏台下方的进度条，找到想改的时刻。</p></li>
+    <li><strong>摆身段</strong><p>拖动幕上的人物，或在「角色身段」中调节关节。改动会写入当前时刻；两帧之间会自动添一帧。</p></li>
+    <li><strong>连成戏</strong><p>按空格试看。首尾两帧固定，中间的帧可删。每折戏分别保存在当前浏览器。</p></li>
+    <li><strong>把戏带走</strong><p>点「导出作品」，可以留一张剧照，也可以把整折戏保存为循环 GIF。</p></li>
+  </ol></div></dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title"><div class="dialog-in"><div class="dialog-head"><div><div class="work-source" id="export-scene-name"></div><h2 id="export-title">导出作品</h2></div><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <fieldset class="formats"><legend>选择导出格式</legend><label><input type="radio" name="format" value="png" checked><span><strong>当前剧照</strong><small>PNG · 1000 × 490</small></span><i data-icon="picture"></i></label><label><input type="radio" name="format" value="gif"><span><strong>整折动图</strong><small>GIF · 循环播放</small></span><i data-icon="film"></i></label></fieldset>
+    <progress id="export-progress" max="1" value="0" hidden></progress><p id="export-status" role="status"></p><button class="button red export-start" id="export-start"><i data-icon="export"></i><span>导出剧照</span></button><a class="button outlined download" id="download-again" hidden download>再次下载</a>
+  </div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以打开皮影排演室。</noscript>
+</body>
+</html>

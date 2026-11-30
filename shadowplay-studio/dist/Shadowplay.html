@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>幕间 · 皮影排演室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='3' fill='%23993123'/%3E%3Cpath d='M6 6h28v5H6zM7 14h9l-9 13zm26 0h-9l9 13zM7 32h26' fill='%23ffecd0' stroke='%23ffecd0'/%3E%3C/svg%3E">
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f7f4ec;
+  --ink: #2b261f;
+  --muted: #6a6154;
+  --line: #cfc7b7;
+  --red: #963423;
+  --dark: #29251f;
+  --serif: "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --sans: "Instrument Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); }
+button, input, a { font: inherit; }
+button, a.button { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button { border: 0; border-radius: 0; padding: 0; background: none; }
+button:disabled { cursor: default; opacity: .37; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #b24530; outline-offset: 4px; }
+button:focus:not(:focus-visible) { outline: none; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--serif); }
+h2 { font-size: 1.23rem; line-height: 1.4; letter-spacing: .055em; }
+.icon { display: inline-block; flex: 0 0 auto; width: 1.15rem; height: 1.15rem; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+[hidden] { display: none !important; }
+.masthead { border-bottom: 1px solid var(--line); background: #faf8f1; }
+.mast-inner, main { width: min(1280px, calc(100% - clamp(44px, 8vw, 144px))); margin-inline: auto; }
+.mast-inner, .brand, .mast-actions, .button, .quiet, .icon-btn, .scene-heading, .work-source, .title-line, .panel-title, .timeline-head, .timeline-actions, .timeline-title, .history-actions, .desk-footer, .local-save, .pose-note, .keyboard-tip, .dialog-head { display: flex; align-items: center; }
+.mast-inner { min-height: 73px; justify-content: space-between; gap: 15px; }
+.brand { gap: 11px; white-space: nowrap; }
+.seal { width: 37px; height: 37px; color: var(--red); }
+.brand-name { font: 800 1.8rem/1 var(--serif); letter-spacing: .07em; }
+.brand-sub { border-left: 1px solid var(--line); padding-left: 15px; margin-left: 3px; font-family: var(--serif); font-size: .94rem; letter-spacing: .16em; }
+.mast-actions { gap: 25px; }
+.button, .quiet, .icon-btn, a.button { justify-content: center; gap: 8px; text-decoration: none; font-size: .89rem; font-weight: 520; }
+.button { min-height: 40px; padding: 0 17px; border-radius: 3px; white-space: nowrap; }
+.quiet { min-height: 40px; color: #51483e; }
+.quiet:hover, .icon-btn:not(:disabled):hover { color: var(--red); }
+.red { background: var(--red); border: 1px solid var(--red); color: #fff6e5; }
+.red:hover { background: #7e281a; }
+.outlined { border: 1px solid #b8ae9c; background: #fbf8f1; }
+.outlined:not(:disabled):hover { border-color: var(--red); color: var(--red); }
+.icon-btn { min-width: 36px; min-height: 36px; border-radius: 3px; }
+.scene-heading { align-items: flex-end; justify-content: space-between; gap: 16px; padding: 29px 0 23px; }
+.work-source { gap: 9px; color: var(--red); font: 600 .79rem/1.25 var(--sans); letter-spacing: .12em; }
+.little-rule { width: 23px; height: 2px; background: var(--red); }
+.small-dot { margin: 0 -3px; }
+.title-line { gap: 12px; margin: 5px 0; }
+h1 { font-size: clamp(2.35rem, 3.3vw, 3.15rem); font-weight: 850; line-height: 1.25; letter-spacing: .065em; }
+.act-seal { border: 1px solid #a44736; color: var(--red); font: 700 .71rem/1.04 var(--serif); width: 18px; text-align: center; padding: 3px 1px 4px; transform: rotate(3deg); }
+#synopsis { color: var(--muted); font-size: .93rem; letter-spacing: .035em; }
+#scenes-open { margin-bottom: 2px; }
+.desk { display: grid; grid-template-columns: minmax(0,1fr) clamp(258px, 23vw, 304px); gap: clamp(18px,2.05vw,32px); align-items: stretch; }
+.theatre { overflow: hidden; background: var(--dark); color: #f8e8c8; border-radius: 4px; align-self: start; box-shadow: 0 2px 5px #36251124; }
+.screen { display: flex; width: 100%; background: #e6c389; aspect-ratio: 1000 / 490; overflow: hidden; }
+#stage { width: 100%; height: 100%; display: block; }
+#actors [data-figure] { cursor: grab; touch-action: none; }
+#stage.dragging, #stage.dragging * { cursor: grabbing; }
+.transport { min-height: 51px; padding: 6px 15px; display: flex; align-items: center; gap: 12px; background: #302a23; }
+.play { width: 33px; height: 33px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #f3e8ce; color: #352b20; }
+.play:hover { background: white; }
+.play .icon { width: 15px; height: 15px; }
+.timecode { white-space: nowrap; font: .82rem/1.2 var(--mono); color: #d9c8af; }
+.timecode b { font-weight: 600; color: #f7ecd7; }
+input[type=range] { --fill: 0%; appearance: none; -webkit-appearance: none; background: transparent; height: 18px; margin: 0; cursor: pointer; display: block; width: 100%; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, var(--range-color, #994633) 0 var(--fill), var(--range-rest, #d8cdb9) var(--fill) 100%); }
+input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: var(--range-rest, #d8cdb9); }
+input[type=range]::-moz-range-progress { height: 3px; background: var(--range-color, #994633); }
+input[type=range]::-webkit-slider-thumb { appearance: none; background: var(--thumb-color, #934431); width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--thumb-border, #f8eee0); margin-top: -4.5px; box-shadow: 0 0 0 1px var(--thumb-color, #934431); }
+input[type=range]::-moz-range-thumb { background: var(--thumb-color, #934431); width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--thumb-border, #f8eee0); box-shadow: 0 0 0 1px var(--thumb-color, #934431); }
+#scrubber { flex: 1; min-width: 30px; --range-color:#edc685; --range-rest:#736454; --thumb-color:#f6e5be; --thumb-border:#f6e5be; }
+#scrubber::-webkit-slider-thumb { width: 9px; height: 9px; margin-top: -3px; }
+.transport-btn { color: #d6c9b5; min-width: 29px; min-height: 33px; }
+.transport-btn:not(:disabled):hover { color: white; }
+.transport-btn[aria-pressed=true] { color: #f4cd8b; background: #584a37; }
+.theatre:fullscreen, .theatre.expanded { display: flex; flex-direction: column; justify-content: center; background: #17140f; width: 100%; height: 100%; border-radius: 0; }
+.theatre.expanded { position: fixed; inset: 0; z-index: 10; }
+.theatre:fullscreen .screen, .theatre.expanded .screen { min-height: 0; flex: 1; aspect-ratio: auto; background: transparent; }
+.inspector { display: flex; flex-direction: column; min-width: 0; padding: 16px 19px 10px; border: 1px solid var(--line); border-top: 3px solid #58493b; border-radius: 2px; background: #f1ecdf; }
+.panel-title { justify-content: space-between; margin-bottom: 13px; }
+.panel-title>.icon { color: #826e54; width: 22px; height: 22px; }
+.actor-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.actor-pick button { min-width: 0; display: flex; align-items: center; white-space: nowrap; justify-content: center; gap: 6px; height: 48px; border: 1px solid #c7beab; border-radius: 2px; background: #f8f4eb; color: #544d3f; font: 600 .89rem/1.2 var(--serif); }
+.actor-pick button[aria-pressed=true] { color: #842c1e; border-color: #a24a35; background: #f5e2cf; box-shadow: inset 0 -2px #a24a35; }
+.portrait { width: 28px; height: 34px; overflow: hidden; flex-shrink: 0; }
+.portrait svg { display: block; width: 100%; height: 100%; }
+.control-list { display: flex; flex-direction: column; justify-content: space-evenly; flex: 1; padding: 9px 0; gap: 4px; }
+.parameter { display: block; margin: 0; }
+.param-head { display: flex; justify-content: space-between; align-items: baseline; font-size: .86rem; color: #453c30; }
+.param-head output { font: .77rem var(--mono); color: #6b5946; }
+.pose-note { flex-wrap: nowrap; gap: 6px; padding-top: 9px; border-top: 1px solid var(--line); font-size: .77rem; color: #675e50; }
+.pose-note .icon { width: 15px; height: 15px; }
+.timeline { margin-top: 24px; border-top: 1.5px solid #867969; padding-top: 13px; }
+.timeline-head { justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.timeline-title, .timeline-actions { gap: 9px; }
+.timeline-title>.icon { width: 21px; height: 21px; color: var(--red); }
+#frame-count { font-size: .77rem; color: var(--muted); margin-left: 3px; }
+.history-actions { gap: 1px; border-right: 1px solid var(--line); padding-right: 9px; }
+.slim { min-height: 33px; padding: 0 10px; font-size: .81rem; }
+.frame-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(112px, 1fr); overflow-x: auto; gap: 12px; padding: 3px 3px 6px; margin: -3px -3px 0; scrollbar-width: thin; scrollbar-color: #a4967e transparent; }
+.frame { text-align: left; min-width: 0; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: #f3ede1; }
+.frame img { width: 100%; height: clamp(49px,5vw,69px); display: block; object-fit: cover; object-position: 50% 55%; filter: saturate(.74); border-bottom: 1px solid #d2c4ab; }
+.frame[aria-current=true] { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+.frame[aria-current=true] img { filter: none; }
+.frame:hover { border-color: #9c7960; }
+.frame-meta { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 4px 8px; font: .74rem/1.35 var(--mono); color: #615648; }
+.frame[aria-current=true] .frame-meta { color: #882d20; background: #f3e3d3; }
+.frame-diamond { width: 6px; height: 6px; border: 1px solid currentColor; transform: rotate(45deg); }
+.frame[aria-current=true] .frame-diamond { background: currentColor; }
+.desk-footer { justify-content: space-between; gap: 12px; color: var(--muted); font-size: .75rem; margin: 9px 0 24px; }
+.local-save, .keyboard-tip { gap: 6px; }
+.local-save .icon { width: 14px; height: 14px; }
+kbd { padding: 1px 4px; border: 1px solid var(--line); border-radius: 3px; font: .68rem/1.3 var(--mono); background: #f1ecdf; }
+.tip-gap { width: 5px; }
+dialog { border: 1px solid #9c8b70; border-top: 4px solid var(--red); border-radius: 4px; padding: 0; background: var(--paper); color: var(--ink); width: min(470px,calc(100% - 28px)); max-height: calc(100dvh - 32px); box-shadow: 0 18px 90px #22180d48; }
+dialog::backdrop { background: #21190e84; }
+.dialog-in { padding: 25px; }
+.dialog-head { justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.dialog-head h2 { font-size: 1.52rem; }
+.dialog-head .work-source { margin-bottom: 6px; }
+#scene-list { display: grid; gap: 10px; }
+.scene-option { display: flex; align-items: center; gap: 13px; border: 1px solid var(--line); border-radius: 2px; padding: 8px; text-align: left; }
+.scene-option img { width: 94px; aspect-ratio: 1000/490; object-fit: cover; }
+.scene-option strong, .formats strong, .guide strong { font-family: var(--serif); font-weight: 700; }
+.scene-option small, .formats small { display: block; font-size: .78rem; color: var(--muted); }
+.scene-option[aria-current=true] { border-color: var(--red); background: #f4e5d4; }
+.scene-option>.icon { margin-left: auto; margin-right: 5px; color: var(--red); }
+.guide { margin: 0; padding: 0 0 0 1.6em; }
+.guide li { padding-left: 4px; margin-top: 12px; }
+.guide li::marker { font: .85rem var(--mono); color: var(--red); }
+.guide p { font-size: .91rem; color: var(--muted); line-height: 1.7; margin-top: 2px; }
+.formats { margin: 0; padding: 0; border: none; }
+.formats legend { font-size: .87rem; color: var(--muted); margin-bottom: 8px; }
+.formats label { display: flex; align-items: center; gap: 11px; border: 1px solid var(--line); padding: 12px; margin-bottom: 9px; cursor: pointer; }
+.formats label:has(:checked) { border-color: var(--red); background: #f4e6d3; }
+.formats input { accent-color: var(--red); }
+.formats .icon { margin-left: auto; color: var(--muted); }
+#export-progress { width: 100%; accent-color: var(--red); }
+#export-status { font-size: .86rem; margin: 6px 0 13px; color: var(--muted); }
+.export-start, .download { width: 100%; }
+.download { margin-top: 9px; }
+#notice { position: fixed; z-index: 9; bottom: 19px; left: 50%; transform: translateX(-50%); padding: 10px 17px; background: #322a21; color: #fff1d7; border-radius: 3px; font-size: .87rem; pointer-events: none; opacity: 0; }
+#notice.show { opacity: 1; }
+@media (min-width: 1600px) { .scene-heading { padding-top: 34px; padding-bottom: 27px; } }
+@media (max-width: 1000px) and (min-width: 771px) {
+  .desk { grid-template-columns: minmax(0,1fr) 233px; gap: 16px; }
+  .inspector { padding: 10px 12px 8px; }
+  .actor-pick button { height: 37px; }
+  .panel-title { margin-bottom: 8px; }
+  .control-list { padding-block: 5px; gap: 0; }
+  .parameter input { height: 14px; }
+  .pose-note { padding-top: 5px; }
+  .theatre { align-self: center; }
+}
+@media (max-width: 770px) {
+  .mast-inner, main { width: calc(100% - 36px); }
+  .mast-inner { min-height: 63px; }
+  .desk { grid-template-columns: 1fr; gap: 17px; }
+  .inspector { padding: 13px 16px 12px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 9px 15px; }
+  .panel-title { margin: 0; }
+  .panel-title>.icon { display: none; }
+  .actor-pick button { height: 39px; }
+  .control-list { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; padding: 2px 0; }
+  .pose-note { grid-column: 1/-1; }
+  .frame-list { grid-auto-columns: minmax(108px,1fr); }
+  .scene-heading { padding: 22px 0 17px; }
+  .timeline { margin-top: 18px; }
+}
+@media (max-width: 560px) {
+  .mast-inner, main { width: calc(100% - 26px); }
+  .brand { gap: 7px; }
+  .brand-name { font-size: 1.4rem; }
+  .seal { width: 30px; height: 30px; }
+  .brand-sub { font-size: .77rem; letter-spacing: .06em; padding-left: 8px; margin: 0; }
+  .mast-actions { gap: 11px; }
+  #guide-open { width: 32px; }
+  #guide-open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%); }
+  .button { padding: 0 10px; min-height: 36px; font-size: .8rem; gap: 5px; }
+  .work-source { font-size: .74rem; }
+  h1 { font-size: 2.2rem; }
+  .scene-heading { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
+  #synopsis { font-size: .81rem; }
+  #scenes-open { align-self: start; margin-top: 22px; }
+  .panel-title h2, .timeline h2 { font-size: 1.09rem; }
+  .transport { gap: 6px; padding: 6px 8px; min-height: 42px; }
+  .play { width: 29px; height: 29px; }
+  .transport-btn { min-width: 26px; min-height: 30px; }
+  .timecode { font-size: .71rem; }
+  .inspector { grid-template-columns: 1fr auto; }
+  .actor-pick { gap: 5px; }
+  .actor-pick button { padding-inline: 8px; font-size: .8rem; }
+  .portrait { width: 20px; height: 29px; }
+  .timeline-actions, .timeline-title { gap: 3px; }
+  .timeline-title>.icon { display: none; }
+  #frame-count { font-size: .72rem; }
+  .history-actions { gap: 0; padding-right: 3px; }
+  .timeline-actions .icon-btn { min-width: 29px; min-height: 33px; }
+  .timeline-actions .slim { padding: 0 5px; font-size: .75rem; }
+  .timeline-head { gap: 4px; }
+  .timeline .icon { width: 16px; }
+  .keyboard-tip { display: none; }
+  .frame-list { gap: 8px; }
+}
+@media (max-width: 350px) { .brand-sub { display: none; } .transport .icon { width: 16px; } .history-actions { border: 0; } }
+.reset-scene { margin: 13px auto -7px; font-size: .83rem; }
+@media (max-width: 560px) {
+  .scene-heading { grid-template-areas: "source source" "title switch" "synopsis synopsis"; row-gap: 2px; }
+  .scene-heading>div { display: contents; }
+  .scene-heading .work-source { grid-area: source; }
+  .scene-heading .title-line { grid-area: title; }
+  #scenes-open { grid-area: switch; align-self: center; margin: 0; }
+  #synopsis { grid-area: synopsis; }
+  .timeline-head { flex-wrap: wrap; row-gap: 4px; }
+  .timeline-title { gap: 5px; white-space: nowrap; }
+  .timeline-actions .icon-btn { min-width: 36px; min-height: 40px; }
+  .timeline .slim { min-height: 36px; }
+  .frame-meta { font-size: .77rem; }
+}
+@media (max-width: 375px) {
+  .timeline-head { display: grid; grid-template-columns: 1fr; }
+  .timeline-actions { justify-content: flex-end; }
+  .timeline-actions .icon-btn { min-width: 44px; min-height: 42px; }
+}
+
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><svg class="seal" viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" d="M3 2 40 1l2 3-1 37-38 1-2-4z"/><g fill="none" stroke="#fff1d6" stroke-width="1.6" stroke-linejoin="round"><path d="m7 7 30-.5.4 5.5H7zM8 10h28M9 15v18l7-12 3-6zM35 15v18l-7-12-3-6zM8 36h28M12 15l-3 9m24-9 2 8M19 20l3-4 3 4-3 5z"/></g></svg><span class="brand-name">幕间</span><span class="brand-sub">皮影排演室</span></div>
+      <div class="mast-actions"><button id="guide-open" class="quiet"><i data-icon="book"></i><span>使用指南</span></button><button id="export-open" class="button red"><i data-icon="export"></i><span>导出作品</span></button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="scene-heading" aria-labelledby="scene-title">
+      <div><div class="work-source"><span class="little-rule"></span>西游记<span class="small-dot">·</span>皮影折子戏</div><div class="title-line"><h1 id="scene-title">蕉荫借扇</h1><span id="act-seal" class="act-seal">壹折</span></div><p id="synopsis"></p></div>
+      <button id="scenes-open" class="button outlined"><i data-icon="layers"></i>切换折目</button>
+    </section>
+
+    <div class="desk">
+      <section class="theatre" id="theatre" aria-label="影戏舞台">
+        <div class="screen" id="screen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490" id="stage" role="img" aria-label="皮影戏台，行者与铁扇公主，可拖动人物调度站位"><g id="backdrop"></g><g id="actors"></g></svg></div>
+        <div class="transport">
+          <button id="play" class="play" aria-label="播放" title="播放（空格键）"><i data-icon="play"></i></button>
+          <span class="timecode"><b id="time-now">0.0</b><span> / </span><span id="time-end">6.0 s</span></span>
+          <input id="scrubber" type="range" min="0" max="6" step=".1" value="0" aria-label="舞台播放进度（秒）">
+          <button class="icon-btn transport-btn" id="loop" aria-pressed="true" aria-label="循环播放" title="循环播放"><i data-icon="loop"></i></button>
+          <button class="icon-btn transport-btn" id="fullscreen" aria-label="舞台全屏" title="舞台全屏"><i data-icon="expand"></i></button>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-labelledby="pose-title">
+        <div class="panel-title"><h2 id="pose-title">角色身段</h2><i data-icon="joint"></i></div>
+        <div class="actor-pick" role="group" aria-label="选择角色">
+          <button data-actor="monkey" aria-pressed="true"><span class="portrait monkey" aria-hidden="true"></span><span>孙行者</span></button>
+          <button data-actor="princess" aria-pressed="false"><span class="portrait princess" aria-hidden="true"></span><span>铁扇公主</span></button>
+        </div>
+        <div class="control-list" id="pose-controls"></div>
+        <p class="pose-note"><i data-icon="drag"></i>拖动幕上角色，可调整站位。</p>
+      </aside>
+    </div>
+
+    <section class="timeline" aria-labelledby="frames-title">
+      <div class="timeline-head">
+        <div class="timeline-title"><i data-icon="film"></i><h2 id="frames-title">排演时间线</h2><span id="frame-count"></span></div>
+        <div class="timeline-actions">
+          <div class="history-actions"><button id="undo" class="icon-btn" aria-label="撤销" title="撤销"><i data-icon="undo"></i></button><button id="redo" class="icon-btn" aria-label="重做" title="重做"><i data-icon="redo"></i></button></div>
+          <button id="add-frame" class="button outlined slim"><i data-icon="addframe"></i>加关键帧</button>
+          <button id="delete-frame" class="icon-btn" aria-label="删除当前关键帧" title="删除当前关键帧"><i data-icon="trash"></i></button>
+        </div>
+      </div>
+      <div id="frame-list" class="frame-list" role="group" aria-label="选择关键帧"></div>
+    </section>
+    <footer class="desk-footer"><span class="local-save" id="save-status"><i data-icon="disk"></i><span>本机保存</span></span><span class="keyboard-tip"><kbd>Space</kbd> 播放 / 暂停 <span class="tip-gap"></span><kbd>←</kbd> <kbd>→</kbd> 切换关键帧</span></footer>
+  </main>
+
+  <dialog id="scene-dialog" aria-labelledby="scene-dialog-title"><div class="dialog-in"><div class="dialog-head"><div><div class="work-source">西游记 · 火焰山</div><h2 id="scene-dialog-title">选一折戏</h2></div><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="scene-list"></div><button class="quiet reset-scene" id="reset-scene"><i data-icon="undo"></i>恢复当前折目的原谱</button></div></dialog>
+  <dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-in"><div class="dialog-head"><h2 id="guide-title">怎么排一折戏</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div><ol class="guide">
+    <li><strong>择一刻</strong><p>点击关键帧，或拖动戏台下方的进度条，找到想改的时刻。</p></li>
+    <li><strong>摆身段</strong><p>拖动幕上的人物，或在「角色身段」中调节关节。改动会写入当前时刻；两帧之间会自动添一帧。</p></li>
+    <li><strong>连成戏</strong><p>按空格试看。首尾两帧固定，中间的帧可删。每折戏分别保存在当前浏览器。</p></li>
+    <li><strong>把戏带走</strong><p>点「导出作品」，可以留一张剧照，也可以把整折戏保存为循环 GIF。</p></li>
+  </ol></div></dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title"><div class="dialog-in"><div class="dialog-head"><div><div class="work-source" id="export-scene-name"></div><h2 id="export-title">导出作品</h2></div><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <fieldset class="formats"><legend>选择导出格式</legend><label><input type="radio" name="format" value="png" checked><span><strong>当前剧照</strong><small>PNG · 1000 × 490</small></span><i data-icon="picture"></i></label><label><input type="radio" name="format" value="gif"><span><strong>整折动图</strong><small>GIF · 循环播放</small></span><i data-icon="film"></i></label></fieldset>
+    <progress id="export-progress" max="1" value="0" hidden></progress><p id="export-status" role="status"></p><button class="button red export-start" id="export-start"><i data-icon="export"></i><span>导出剧照</span></button><a class="button outlined download" id="download-again" hidden download>再次下载</a>
+  </div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以打开皮影排演室。</noscript>
+<script>
+/* Articulated, pierced-leather shadow figures. Geometry is in stage units, with
+   the origin between each figure's feet. All colors and strokes travel in the SVG. */
+(() => {
+  "use strict";
+
+  const ink = "#37271e";
+  const red = "#973f35";
+  const scarlet = "#b65843";
+  const oxblood = "#69352c";
+  const honey = "#d5a04f";
+  const ochre = "#ba7d37";
+  const skin = "#e5b875";
+  const jade = "#567960";
+  const deepJade = "#364f43";
+  const lightJade = "#89956b";
+  const umber = "#51372b";
+
+  // A light passing through unevenly dyed leather brightens the thin center of a piece.
+  const pigments = {
+    [red]: ["#612f29", "#ad5140", "#934332", "#562f28"],
+    [scarlet]: ["#863c32", "#c67454", "#af563e", "#754032"],
+    [oxblood]: ["#4f3027", "#814437", "#69362e", "#493027"],
+    [honey]: ["#b37938", "#e3b66b", "#d6a055", "#9e6e36"],
+    [ochre]: ["#975f30", "#ce984c", "#b77c39", "#8d5d31"],
+    [skin]: ["#c18a51", "#edd198", "#dfb17a", "#b47a4b"],
+    [jade]: ["#3d5846", "#729073", "#567760", "#344d40"],
+    [deepJade]: ["#2f443a", "#526b50", "#3c5947", "#293c34"],
+    [lightJade]: ["#637b57", "#a3ad78", "#849468", "#526d51"],
+    [umber]: ["#3c2b21", "#624231", "#4e3529", "#362821"]
+  };
+  let copies = 0;
+  const fieldTemplate = Object.entries(pigments).map(([hex, tones]) =>
+    `<linearGradient id="PIGMENT-${hex.slice(1)}" x1="0" y1="0" x2="1" y2=".64">${tones.map((tone,i) =>
+      `<stop offset="${[0,.36,.72,1][i]}" stop-color="${tone}"/>`).join("")}</linearGradient>`).join("");
+  function dyed(art) {
+    const prefix = `shadow-hide-${++copies}-`;
+    const defs = fieldTemplate.replaceAll("PIGMENT-", prefix);
+    const pieces = art.replace(/fill="(#[0-9a-f]{6})"/g, (attr, color) =>
+      Object.hasOwn(pigments,color) ? `fill="url(#${prefix}${color.slice(1)})"` : attr);
+    return `<defs>${defs}</defs><g opacity=".965">${pieces}</g>`;
+  }
+
+  const part = (d, fill, w = 2, edge = ink) =>
+    `<path d="${d}" fill="${fill}" fill-rule="evenodd" stroke="${edge}" stroke-width="${w}"/>`;
+  const stroke = (d, width = 1.3, color = ink) =>
+    `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"/>`;
+  const disc = (x, y, r, color, edge = ink, width = 1) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="${edge}" stroke-width="${width}"/>`;
+  const put = (x, y, art, angle = 0, scale = 1) =>
+    `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})">${art}</g>`;
+  const rotate = (art, angle, x, y, joint) =>
+    `<g${joint ? ` data-joint="${joint}"` : ""} transform="rotate(${angle} ${x} ${y})">${art}</g>`;
+  const rounded = n => Number(n.toFixed(2));
+  const n = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+
+  // Closed cuts use the even-odd rule so light actually passes through the hide.
+  function almond(x, y, rx, ry, degrees = 0) {
+    const a = degrees * Math.PI / 180;
+    const p = (u, v) => `${rounded(x + u * Math.cos(a) - v * Math.sin(a))} ${rounded(y + u * Math.sin(a) + v * Math.cos(a))}`;
+    return `M${p(-rx, 0)}Q${p(0, -2 * ry)} ${p(rx, 0)}Q${p(0, 2 * ry)} ${p(-rx, 0)}Z`;
+  }
+  function flowerCuts(x, y, radius, size = 1) {
+    return Array.from({ length: 6 }, (_, i) => {
+      const a = i * Math.PI / 3;
+      return almond(x + radius * Math.cos(a), y + radius * Math.sin(a), 2.6 * size, 1.2 * size, i * 60);
+    }).join(" ");
+  }
+  function pin(x, y, radius = 3.4) {
+    return disc(x, y, radius, honey, ink, 1.25) + disc(x, y, Math.max(.65, radius * .32), ink, "none");
+  }
+  function rosette(x, y, scale = 1, petals = honey, center = red) {
+    const bloom = Array.from({ length: 8 }, (_, i) =>
+      rotate(part("M0 -2 Q-4 -5 -1 -9 Q3 -9 3 -6 Q3 -3 0 -2Z", petals, 1), i * 45, 0, 0)).join("");
+    return put(x, y, bloom + disc(0, 0, 3.2, center), 0, scale);
+  }
+  const cloud = stroke("M-10 3 Q-6 6 -2 2 Q0 -1 -2 -2 Q-5 -3 -5 0 Q-5 2 -3 1 M-1 2 Q0 -6 5 -6 Q9 -6 8 -2 Q7 1 4 -1 M2 3 Q7 0 11 3 Q14 5 17 1", 1.35);
+  function feather(x, y, angle, scale, color) {
+    const barbs = Array.from({length: 8}, (_, i) => {
+      const k = i * 6;
+      const lift = 1 - i / 13;
+      return stroke(`M${-8-k} ${rounded(-2-k*.52)}q-4 ${rounded(-4*lift)} -5 ${rounded(-8*lift)} m4 6 q-6 0 -9 -3`, 1.15);
+    }).join("");
+    return put(x, y,
+      part("M1 3 Q-26 -7 -46 -24 Q-56 -32 -70 -34 Q-56 -35 -50 -29 Q-46 -30 -39 -24 L-42 -28 Q-32 -22 -28 -16 L-30 -21 Q-20 -18 -16 -10 L-17 -14 Q-5 -8 1 0Z", color, 1.15) +
+      barbs + stroke("M2 4Q-32 -15 -49 -28Q-64 -40 -77 -33", 1.25), angle, scale);
+  }
+  function rotatedPoint(point, pivot, degrees) {
+    const angle = degrees * Math.PI / 180;
+    const dx = point[0] - pivot[0], dy = point[1] - pivot[1];
+    return [pivot[0] + dx * Math.cos(angle) - dy * Math.sin(angle),
+      pivot[1] + dx * Math.sin(angle) + dy * Math.cos(angle)];
+  }
+  function rodPaths(geometry, pose) {
+    const { waist, shoulder, elbow, wrist, neck, anchors } = geometry;
+    const hand = rotatedPoint(rotatedPoint(rotatedPoint(wrist, elbow, pose.elbow), shoulder, pose.arm), waist, pose.body);
+    const collar = rotatedPoint(neck, waist, pose.body);
+    const pathFor = (p, bottom) => `M${rounded(p[0])} ${rounded(p[1])}L${bottom} 230`;
+    return [pathFor(collar, anchors[0]), pathFor(hand, anchors[1])];
+  }
+  function rods(geometry, pose) {
+    const [support, hand] = rodPaths(geometry, pose);
+    return `<g opacity=".69" data-puppet-rods="">${stroke(support,1.45,"#4d3e30")}${stroke(hand,1.25,"#4d3e30")}</g>`;
+  }
+
+  // Sun Wukong — swept pheasant plumes, a simian mask, cloud collar,
+  // lamellar cuirass, tiger-skin kilt and a gold-banded iron staff.
+  const monkeyRig = {
+    waist: [-4,-105], shoulder: [1,-175], elbow: [33,-148],
+    wrist: [62,-166], neck: [-8,-205], anchors: [-100, 5]
+  };
+  function monkeyLegs() {
+    return (
+      // Far thigh and upturned embroidered shoe.
+      part("M-14 -111Q-25 -97 -34 -85L-54 -65Q-62 -60 -63 -53Q-64 -46 -58 -43Q-49 -43 -43 -50L-17 -69Q-4 -81 4 -98Z", oxblood) +
+      part("M-60 -58Q-67 -53 -69 -40L-75 -17L-69 -12L-59 -18L-52 -40Q-47 -50 -52 -56Z", red) +
+      part("M-66 -48L-54 -44L-58 -34L-69 -37ZM-70 -33L-59 -30L-62 -23L-72 -25Z", ochre, 1.4) +
+      stroke("M-66 -46l10 6m-13 1l12 7m-14 2l10 6",1.1) +
+      part("M-73 -23Q-69 -18 -61 -19Q-62 -13 -58 -10Q-54 -7 -49 -9Q-48 -5 -54 -3Q-63 -1 -72 -6L-83 -9Q-87 -11 -84 -16Q-79 -21 -80 -25Q-76 -28 -73 -23Z", umber, 2) +
+      stroke("M-84 -13Q-73 -12 -65 -7Q-59 -4 -52 -6", 1.7, honey) +
+      pin(-56,-52,3.3) +
+      stroke("M-50 -59q13 -10 19 -17m-22 16q8 -6 14 -13m-6 1q9 -6 16 -16",.9,ochre) +
+      put(-35,-75,cloud,-38,.45) +
+      // Near leg reaches forwards in a low opera stance.
+      part("M-8 -108Q10 -103 21 -91L49 -66Q55 -60 54 -53Q53 -45 45 -43Q38 -43 34 -49L16 -63L-9 -75Q-21 -84 -18 -96Z", red) +
+      part("M-9 -93Q15 -82 35 -60L43 -62Q23 -87 0 -99Z", scarlet, 1.25) +
+      stroke("M-2 -82Q11 -78 24 -64M11 -86Q28 -76 37 -63", 1.7) +
+      put(15,-77,cloud,35,.59) +
+      stroke("M25 -70q6 3 10 9m-8 -11q6 3 10 9m-7 -10q5 2 9 8",.8,honey) +
+      part("M39 -59Q46 -65 52 -58Q57 -53 52 -42L42 -22L45 -14L36 -11L29 -17L28 -22L35 -47Z", red) +
+      part("M39 -48L52 -43L49 -36L36 -41ZM35 -37L47 -32L44 -25L32 -30ZM32 -27L43 -22L42 -17L30 -19Z", honey, 1.3) +
+      stroke("M40 -45l10 8m-14 -3l9 9m-13 -1l9 8",1.05) +
+      part("M29 -21Q35 -17 43 -19L46 -13Q52 -11 57 -15Q61 -17 62 -13Q61 -7 54 -4Q44 0 35 -2L25 -2Q21 -4 24 -10Z", umber) +
+      stroke("M24 -7Q36 -8 42 -6Q53 -6 60 -13",1.8,honey) +
+      put(47,-12,cloud,0,.43) + pin(46,-54,3.7)
+    );
+  }
+  function monkeyBackArm() {
+    return (
+      part("M-20 -186Q-31 -186 -42 -175L-58 -164Q-62 -157 -57 -152Q-52 -149 -45 -154L-21 -166L-12 -174Z", red) +
+      part("M-32 -181L-44 -173L-40 -163L-29 -170Z", honey, 1.4) +
+      part("M-60 -164Q-66 -175 -72 -194L-65 -198Q-57 -183 -50 -168Q-48 -161 -53 -157Q-58 -155 -60 -164Z", skin) +
+      part("M-70 -193L-64 -198L-58 -184L-65 -180Z", ochre, 1.3) +
+      stroke("M-69 -188l7 -4m-5 8l7 -4",1) +
+      part("M-71 -192Q-77 -195 -79 -200L-85 -206Q-87 -208 -85 -209Q-83 -210 -77 -205L-84 -216Q-85 -219 -83 -219L-74 -208L-80 -221Q-80 -223 -78 -223L-69 -209L-71 -217Q-71 -220 -69 -219L-64 -206L-60 -207Q-60 -204 -63 -200L-65 -194Z",skin,1.55) +
+      stroke("M-76 -206Q-70 -205 -69 -199",.95) + pin(-55,-160)
+    );
+  }
+  function monkeyHead() {
+    const plumes =
+      feather(-3,-252,-5,1.14,honey) + feather(-9,-252,21,1.14,red) +
+      stroke("M-15 -248Q-61 -291 -95 -283Q-104 -280 -105 -273Q-87 -290 -68 -276",1.6) +
+      stroke("M-11 -250Q-45 -309 -78 -307Q-89 -306 -90 -298Q-79 -309 -65 -300",1.55) +
+      part("M-88 -282Q-96 -285 -103 -280Q-107 -276 -105 -274Q-103 -274 -102 -277Q-98 -280 -96 -277Q-92 -279 -88 -282Z",oxblood,1) +
+      part("M-73 -304Q-81 -309 -88 -304Q-92 -300 -89 -298Q-88 -303 -83 -301Q-79 -303 -73 -304Z",ochre,1);
+    return (
+      plumes +
+      part("M-15 -216Q-13 -204 -21 -198L-9 -188L10 -193L14 -205L4 -219Z",honey,1.8) +
+      stroke("M-8 -211Q-7 -203 2 -198M-2 -212Q0 -208 6 -206",1.35) +
+      // Dark bristling jaw and ear are seen through the lighter face pieces.
+      part("M-21 -237Q-23 -227 -19 -221L-24 -218L-18 -215L-21 -212L-13 -212L-12 -207L-7 -210L-4 -204L0 -208L7 -202L11 -207L18 -204L20 -210L27 -213Q30 -217 25 -226L10 -244Z",umber) +
+      part("M-15 -239Q-8 -250 5 -246Q17 -247 20 -238L21 -234Q22 -231 28 -230L34 -227Q37 -223 33 -221L27 -220Q29 -217 26 -215L30 -213Q28 -209 23 -208Q19 -207 19 -204Q12 -201 6 -207L3 -211Q-3 -216 -9 -218Q-14 -220 -18 -227Z",skin,1.8) +
+      part("M-11 -237Q-5 -245 4 -243Q10 -241 14 -243L18 -239Q13 -239 12 -236Q8 -238 5 -234Q0 -229 3 -224Q7 -218 13 -217Q15 -222 21 -222L26 -220Q18 -220 17 -214Q10 -213 3 -217Q-3 -221 -8 -222Q-13 -224 -13 -229Z",scarlet,1.1) +
+      part("M1 -234Q7 -237 16 -235Q11 -229 4 -230Q2 -231 1 -234Z","#eac88a",1.3) +
+      disc(10,-233,1.9,ink,"none") + stroke("M0 -237Q7 -243 15 -239Q18 -239 20 -242",2.5) +
+      stroke("M17 -236Q17 -231 22 -229L30 -227M30 -224q3 -1 3 1m-16 10q3 -3 8 -2m-12 4q2 4 7 4",1.2) +
+      part("M-12 -235Q-21 -241 -23 -234Q-25 -227 -16 -224Q-11 -223 -9 -226Z",ochre,1.5) +
+      stroke("M-18 -234Q-22 -235 -20 -230Q-19 -228 -15 -228Q-18 -230 -16 -232",1.25) +
+      stroke("M-8 -233q-2 5 3 9m-2 -2q1 5 6 7m-7 -4q0 3 4 6m-2 0q2 3 5 4m0 -3q4 4 8 4m9 2q1 2 4 2m-13 -8q3 3 6 3",.79) +
+      stroke("M-12 -218l3 3m-5 -2l3 3m2 -1l3 4m2 -2l3 4",.85,ochre) +
+      disc(29,-225,1.15,ink,"none") +
+      stroke("M22 -225q2 -2 4 -1m-6 7q2 -2 4 -2",.9) +
+      // Jeweled opera coronet, with the gilt hoop running across the brow.
+      part("M-23 -238Q-27 -243 -26 -250L-30 -255Q-26 -256 -21 -252L-24 -263Q-18 -263 -13 -254L-13 -267Q-9 -268 -5 -257L-1 -271Q4 -269 4 -259L10 -266Q15 -263 11 -253L18 -258Q22 -254 16 -247L19 -244L13 -239Q-1 -246 -15 -239Z", red,1.9) +
+      part("M-23 -245Q-9 -254 15 -246L17 -242Q2 -246 -12 -241L-21 -237Z",honey,1.5) +
+      stroke("M-20 -247q5 -3 7 -2q4 -3 7 -3q5 -2 9 0q4 1 9 2",1.5,honey) +
+      rosette(-12,-251,.65,honey,red) + rosette(3,-253,.71,honey,jade) +
+      disc(-2,-264,2.6,honey) + disc(-23,-252,2.3,honey) +
+      part("M-20 -239Q-28 -239 -30 -230L-26 -233L-28 -226Q-21 -229 -18 -235Z",red,1.1)
+    );
+  }
+  function monkeyTorso() {
+    const scaleRows = [];
+    for (let r = 0; r < 4; r++) {
+      const count = r < 2 ? 5 : 4;
+      for (let c = 0; c < count; c++) {
+        const x = -19 + c * 6 + (r % 2) * 3, y = -166 + r * 6;
+        scaleRows.push(put(x,y,part("M-3 -2Q0 -3 3 -2L2.6 1.5L0 4L-2.5 2Z", r%2 ? ochre : honey,.8) + stroke("M0 -1v3",.65),-8));
+      }
+    }
+    return (
+      // Fluttering ribbons emerge behind the armor.
+      part("M-20 -120Q-41 -125 -54 -112Q-68 -100 -88 -105Q-74 -94 -59 -101Q-73 -88 -88 -91Q-62 -79 -43 -99Q-33 -109 -16 -108Z",red,1.7) +
+      stroke("M-26 -117Q-45 -117 -55 -107Q-65 -97 -75 -99M-79 -90q14 6 26 -6",1.3,honey) +
+      part("M-17 -119Q-34 -103 -48 -94Q-58 -86 -65 -88Q-62 -81 -53 -82Q-47 -82 -38 -89L-47 -78Q-40 -78 -30 -85L-6 -107Z",ochre,1.4) +
+      // Skirt of cuirass plates, individually pierced.
+      part("M-19 -127Q-32 -116 -48 -105L-45 -101L-49 -96L-43 -91L-44 -87L-37 -83L-35 -79Q-20 -82 -3 -98L4 -112Z " +
+        almond(-36,-102,6,2,-35)+" "+almond(-30,-96,6,2,-38)+" "+almond(-21,-94,6,1.8,-45),honey,1.35) +
+      part("M-13 -128Q2 -125 18 -119Q18 -107 24 -96L20 -95L22 -89L16 -89L15 -82L12 -85L7 -79L3 -82L-2 -76L-6 -83L-12 -78L-15 -84L-21 -81L-24 -87L-29 -84Q-27 -105 -13 -128Z "+
+        flowerCuts(-6,-96,5.1,.89),ochre,1.6) +
+      stroke("M-18 -118l-7 17l9 -9l-6 14M-10 -118l-6 14l9 -9l-3 8M4 -117l2 10l3 -8l4 13M13 -112q3 9 4 15M-22 -91l-2 6m32 -4l4 5",1.7) +
+      part("M9 -126Q21 -125 24 -114Q27 -100 39 -92Q32 -88 27 -91L25 -88L21 -91L16 -89Q8 -99 3 -118Z "+
+        almond(18,-107,5,1.8,58)+" "+almond(24,-99,4,1.5,47),honey,1.4) +
+      stroke("M-42 -103q9 -5 17 -12m-17 20q7 -2 12 -7m-8 11q7 -3 11 -8m12 -15q10 -4 16 -2m-15 7q7 -5 11 -4m9 9q4 5 5 11m-7 -6l4 7m19 -3q6 6 10 7",.9) +
+      put(-4,-110,cloud,-14,.5) +
+      // Torso and curved cloud collar.
+      part("M-15 -203Q-27 -198 -31 -183Q-31 -166 -24 -145L-19 -123Q-4 -113 15 -124L19 -147L15 -167L14 -190L4 -199Z",red) +
+      part("M-18 -180Q-7 -184 8 -182L14 -165L14 -146Q2 -139 -18 -139L-25 -160Z",ochre,1.4) +
+      scaleRows.join("") +
+      part("M-25 -147Q-6 -141 15 -148L15 -139Q1 -133 -22 -137Z",oxblood,1.2) +
+      part("M-23 -137Q-12 -133 14 -140L16 -128Q0 -123 -21 -125Z",honey,1.45) +
+      put(-11,-131,cloud,0,.5) + disc(8,-132,2.5,red) +
+      part("M-22 -127Q-9 -122 14 -129L16 -123Q0 -117 -20 -120Z",red,1.3) +
+      part("M-21 -197Q-19 -201 -15 -202Q-8 -196 1 -198L8 -202Q13 -197 13 -191Q18 -192 24 -183Q16 -184 14 -178Q5 -175 -1 -180Q-5 -175 -10 -179L-15 -174Q-20 -184 -27 -179Q-25 -184 -29 -186Q-26 -192 -21 -192Z "+
+        almond(-19,-190,3.7,1.5,-32)+" "+almond(-9,-186,4,1.6,36)+" "+almond(2,-185,4,1.6,-25),honey,1.4) +
+      stroke("M-17 -199Q-5 -188 8 -199M-14 -199Q-3 -193 5 -198",1.45) +
+      stroke("M-24 -185l4 -2m1 2l4 4m4 -2l4 3m8 -1l5 -2m2 2l5 1",.8) +
+      disc(-4,-188,2.5,red)
+    );
+  }
+  function monkeyArm(pose) {
+    const staff =
+      put(63,-166,part("M-2.5 -112Q0 -115 2.5 -112L2.5 133Q0 137 -2.5 133Z",oxblood,1.35) +
+        part("M-2.8 -111Q0 -115 2.8 -111L2.8 -86L-2.8 -86ZM-2.8 109L2.8 109L2.8 133Q0 137 -2.8 133Z",honey,1.05) +
+        stroke("M-2.7 -105h5.4m-5.4 4h5.4m-5.4 10h5.4m-5.4 3h5.4m-5.4 201h5.4m-5.4 3h5.4m-5.4 11h5.4m-5.4 3h5.4",.9),23);
+    const lower =
+      staff +
+      part("M28 -151Q31 -158 40 -157L54 -166L60 -164L62 -157Q50 -149 39 -143Q30 -140 28 -151Z",skin,1.8) +
+      part("M42 -158L54 -166L60 -157L47 -149Z",ochre,1.4) +
+      stroke("M45 -157l5 6m-3 -8l5 6m-1 -8l5 6",1) +
+      part("M55 -166Q54 -170 58 -172L64 -173Q67 -173 67 -170Q72 -170 72 -167Q72 -165 69 -164Q70 -160 67 -158Q63 -155 60 -157L56 -158L53 -161Z",skin,1.5) +
+      stroke("M59 -167q2 -3 7 -3m-5 6l7 -3m-6 6l6 -2",.85) + pin(33,-148,3.2);
+    const upper =
+      part("M-4 -183Q4 -187 12 -180L20 -169L31 -158Q39 -156 39 -150Q39 -144 34 -142Q29 -139 24 -145L11 -153L-3 -164Q-9 -171 -4 -183Z",red,1.85) +
+      part("M10 -173Q15 -173 21 -166L18 -159Q12 -157 7 -161L3 -164Z "+
+        almond(13,-166,3.2,1.4,36),honey,1.25) +
+      part("M19 -165L31 -155L25 -146L15 -154Z",oxblood,1.15) +
+      stroke("M20 -162l8 7m-10 -4l8 7",1.15,honey) +
+      part("M-8 -182Q-5 -190 4 -188Q10 -188 16 -182Q20 -177 17 -174L12 -175L11 -170L6 -172L3 -167L-1 -171L-6 -168Q-12 -174 -8 -182Z "+
+        almond(0,-181,3.5,1.6,-39)+" "+almond(9,-180,3.5,1.6,36),ochre,1.35) +
+      rotate(lower,pose.elbow,33,-148,"elbow") + pin(1,-175,3.9);
+    return rotate(upper,pose.arm,1,-175,"arm");
+  }
+  const monkeyFixed = monkeyLegs();
+  const monkeyUpper = monkeyBackArm() + monkeyHead() + monkeyTorso();
+
+  // The Princess wears a phoenix crown and a long cloud-and-flower robe.
+  // Her banana-leaf fan is carved right through along the lateral veins.
+  const princessRig = {
+    waist: [3,-110], shoulder: [-3,-182], elbow: [-36,-153],
+    wrist: [-64,-172], neck: [4,-207], anchors: [105, -16]
+  };
+  function princessSkirt() {
+    const trainCuts = [
+      almond(29,-83,6.4,2.2,60),almond(34,-71,7,2.4,57),
+      flowerCuts(47,-45,6,1.05),almond(53,-31,6,2.2,41),
+      almond(62,-24,5.3,2,32),almond(71,-20,4,1.6,14)
+    ].join(" ");
+    const frontCuts = [
+      flowerCuts(-15,-48,6,1.02),flowerCuts(-11,-74,4.9,.87),
+      almond(-20,-30,5.8,2.25,-60),almond(-23,-21,4,1.8,-34)
+    ].join(" ");
+    const reeds = stroke("M-1 -96Q-2 -74 2 -60Q7 -42 8 -24M0 -89Q5 -77 4 -69M1 -72Q-5 -66 -2 -58M4 -60Q11 -63 9 -72M5 -51Q-2 -48 1 -40M8 -36Q14 -39 14 -46",1.15);
+    return (
+      // Two fine, slightly curled slippers show below the long hem.
+      part("M-10 -20Q-17 -18 -22 -12Q-27 -9 -32 -13Q-35 -16 -36 -13Q-37 -7 -31 -5Q-22 -1 -10 -3L-4 -4L-3 -13Z",red,1.7) +
+      stroke("M-34 -10Q-30 -3 -12 -6",1.25,honey) +
+      part("M14 -17Q12 -11 6 -8Q1 -8 -1 -10Q-4 -12 -5 -9Q-5 -4 2 -2Q8 0 17 -2L24 -4L24 -13Z",oxblood,1.6) +
+      stroke("M-3 -7Q2 -2 17 -5",1.15,honey) +
+      // A trailing back panel. Its arabesque holes are clear against the screen.
+      part("M4 -126Q21 -125 25 -107Q32 -87 46 -68Q60 -49 65 -36Q71 -22 88 -19Q76 -10 58 -16Q64 -11 70 -10Q49 -4 34 -14Q20 -20 10 -40L-6 -109Z "+trainCuts,red,1.6) +
+      stroke("M18 -111Q30 -83 47 -62Q58 -48 66 -31Q72 -21 80 -20M28 -70Q33 -43 55 -24",1.8,honey) +
+      stroke("M57 -18Q65 -15 77 -17M40 -62Q43 -56 45 -54",1.1) +
+      part("M-9 -123Q9 -129 17 -114Q29 -87 38 -57Q48 -27 62 -15Q53 -12 46 -15Q37 -10 29 -14Q24 -9 15 -13Q6 -8 -2 -13Q-10 -9 -18 -14L-35 -15Q-23 -37 -22 -59Q-22 -83 -9 -123Z",oxblood,1.9) +
+      // Wrapped garnet underskirt, gold hems and moving pleat lines.
+      part("M-5 -118Q6 -119 11 -109Q15 -83 25 -53Q32 -30 44 -17Q33 -13 27 -18Q20 -13 11 -16Q2 -14 -7 -16L-26 -16Q-20 -41 -19 -68Z",scarlet,1.4) +
+      stroke("M3 -109Q4 -66 21 -23M10 -97Q15 -55 29 -27M-3 -81Q-3 -53 4 -29M-9 -67Q-12 -45 -8 -27",1.4) +
+      part("M-12 -121Q2 -119 7 -109Q7 -90 14 -69Q24 -43 29 -22L25 -17Q17 -18 13 -16Q2 -14 -6 -19L-18 -19L-24 -25Q-18 -48 -17 -71Q-17 -97 -12 -121Z",honey,1.55) +
+      part("M-11 -117Q-3 -116 2 -109Q2 -90 9 -66Q19 -40 22 -23Q16 -19 9 -22Q3 -19 -5 -23L-16 -23L-19 -27Q-12 -53 -13 -77Z "+
+        flowerCuts(0,-45,5.8,1)+" "+almond(-5,-64,4,1.65,-60)+" "+almond(2,-78,4.3,1.7,57),jade,1.1) +
+      reeds +
+      stroke("M-16 -30q3 -4 3 -8m-4 11q4 -4 5 -7m-3 9q4 -2 6 -6m23 6q2 -4 -1 -9m3 8q1 -4 -2 -10m5 8q0 -5 -4 -10",.83,honey) +
+      put(2,-33,cloud,1,.67) + put(0,-98,cloud,75,.54) +
+      // Long loose overgown on the left and curled outside edges.
+      part("M-15 -121Q-24 -108 -24 -90Q-22 -69 -31 -49Q-37 -30 -48 -21Q-41 -21 -35 -24L-40 -17Q-32 -17 -24 -23L-25 -16Q-17 -17 -11 -25Q-5 -41 -5 -66Q-3 -94 -4 -118Z "+frontCuts,jade,1.6) +
+      stroke("M-18 -109Q-21 -81 -24 -68Q-28 -43 -38 -29M-8 -104Q-9 -91 -9 -82",1.25,honey) +
+      stroke("M-19 -89Q-15 -87 -14 -82M-18 -55Q-22 -53 -24 -47M-10 -48Q-6 -53 -8 -58",1.05) +
+      // The diagonal green back panel and scalloped end distinguish the train.
+      part("M9 -118Q24 -113 29 -95Q32 -75 42 -52Q50 -31 63 -21Q56 -19 50 -23Q52 -18 57 -16Q48 -13 41 -22Q42 -17 45 -14Q34 -12 27 -27Q17 -44 13 -68L3 -111Z "+
+        flowerCuts(24,-78,4.8,.81)+" "+flowerCuts(35,-49,5.1,.86)+" "+almond(42,-32,6,1.7,56),deepJade,1.4) +
+      stroke("M15 -106Q23 -93 24 -86M28 -70Q28 -61 33 -57M39 -43Q40 -35 46 -30",1.45,honey) +
+      stroke("M18 -92q0 -7 -4 -11m6 8q0 -7 -4 -12m6 9q-1 -6 -5 -11m16 41q-2 -9 -6 -12m8 16q-2 -8 -6 -12m9 17q-2 -8 -7 -13m13 37q-2 -6 -6 -11m8 13q-1 -6 -5 -11",.85,ochre) +
+      put(14,-103,cloud,63,.48) + put(45,-25,cloud,44,.47)
+    );
+  }
+  function princessHairAndCrown() {
+    // A built-up chignon and long silk ties form the back edge of the silhouette.
+    const tresses =
+      part("M8 -244Q28 -250 34 -230Q41 -206 30 -188Q26 -177 34 -167Q40 -160 41 -148Q36 -152 31 -154Q40 -145 38 -136Q29 -149 21 -150Q16 -153 14 -161Q13 -147 22 -138Q11 -141 6 -150Q2 -159 7 -173Q16 -190 10 -208L-1 -223Z",umber,1.7) +
+      stroke("M23 -231Q32 -209 23 -186Q16 -172 26 -159M28 -223Q33 -207 26 -194M17 -197Q19 -183 14 -169Q10 -155 18 -149",1.2,ochre) +
+      part("M23 -228Q41 -207 38 -184Q34 -162 45 -148Q54 -137 52 -125Q58 -134 54 -143Q49 -154 48 -167Q48 -176 52 -186Q58 -203 43 -225L32 -239Z",red,1.5) +
+      stroke("M33 -229Q49 -209 46 -192Q38 -173 44 -158",1.35,honey);
+    const phoenix =
+      part("M6 -255Q11 -269 26 -273Q17 -269 16 -265Q27 -272 45 -272Q33 -267 23 -260Q39 -265 53 -261Q38 -259 26 -254L39 -255Q33 -249 21 -248L13 -246Z "+
+        almond(23,-264,4.2,1.45,-31)+" "+almond(31,-257,5.4,1.3,-13),ochre,1.2) +
+      part("M1 -256Q6 -265 4 -277Q2 -285 -6 -288L0 -289L-2 -293Q9 -291 13 -283Q18 -272 12 -258Z",jade,1.4) +
+      stroke("M5 -286Q12 -275 8 -264",1.25,honey) +
+      part("M10 -257Q14 -275 29 -287Q40 -297 47 -311Q50 -299 40 -287Q49 -293 55 -302Q52 -290 39 -282Q46 -283 51 -286Q47 -280 36 -277Q25 -270 21 -257Z "+
+        almond(25,-277,5,1.5,-42)+" "+almond(35,-286,5,1.4,-48),deepJade,1.25) +
+      stroke("M14 -257Q22 -273 36 -283Q44 -292 47 -302",1.06,honey) +
+      feather(12,-260,124,.59,scarlet);
+    return tresses + phoenix;
+  }
+  function princessHead() {
+    const beads = (x,y,count) => Array.from({length:count},(_,i) =>
+      disc(x+(i%2)*.25,y+i*3.9,1.6, i%2 ? honey : scarlet,ink,.6)).join("");
+    return (
+      princessHairAndCrown() +
+      part("M-9 -218L9 -219Q10 -207 15 -201L12 -191Q0 -186 -12 -193L-10 -201Q-2 -207 -9 -218Z",skin,1.6) +
+      stroke("M-5 -208Q-1 -206 4 -207M1 -204Q4 -202 8 -202",1.15) +
+      // Narrow flat brow, ink eye, high bridge and a red lacquer lip.
+      part("M-15 -244Q-7 -252 5 -249Q19 -246 22 -232Q23 -223 16 -218L4 -215Q-1 -209 -7 -207Q-11 -205 -17 -207Q-20 -208 -20 -212Q-25 -211 -26 -214L-23 -216L-27 -217L-25 -221Q-32 -221 -33 -224Q-33 -226 -29 -228L-24 -234Q-22 -241 -15 -244Z",skin,1.7) +
+      part("M-24 -233Q-19 -235 -12 -234Q-16 -231 -19 -230Q-22 -229 -24 -233Z","#f1cd95",1.1) +
+      disc(-20,-232,1.45,ink,"none") +
+      stroke("M-24 -236Q-19 -242 -11 -237M-26 -232q-1 6 -5 7m3 2l3 1m2 13q3 1 6 -1",1.05) +
+      part("M-25 -217Q-22 -218 -19 -216Q-20 -214 -24 -214L-27 -215Z",red,.7) +
+      part("M-17 -244Q-10 -253 1 -254Q14 -257 23 -247Q34 -237 27 -222Q24 -217 15 -214L11 -210L8 -216Q15 -218 14 -224Q13 -231 7 -228Q3 -225 5 -220Q-2 -221 -2 -228Q-1 -234 -5 -238Q-8 -243 -17 -244Z",umber,1.6) +
+      stroke("M-10 -245Q-1 -245 5 -235M-4 -246Q6 -245 10 -237M3 -247Q16 -244 18 -234",1.05,ochre) +
+      part("M10 -227Q15 -230 16 -224Q17 -218 10 -217Q6 -217 6 -221",skin,1.15) +
+      stroke("M10 -225q5 -2 3 3q-1 2 -3 2",.85) +
+      disc(10,-216,2.6,honey,ink,.95) + stroke("M10 -214v8",.85) + disc(10,-205,2.5,red,ink,.8) +
+      // Gilt crown, peonies, kingfisher ornaments and pendant pearls.
+      part("M-24 -241Q-25 -246 -22 -250L-27 -254Q-23 -257 -17 -253L-21 -263Q-15 -264 -11 -256L-12 -270Q-8 -270 -5 -260Q-1 -267 2 -272Q7 -268 4 -260L14 -266L17 -263L14 -257L24 -260L26 -254L18 -248Q24 -248 25 -244L16 -240Q-1 -250 -20 -240Z "+
+        almond(-12,-253,3.2,1.2,48)+" "+almond(1,-256,3,1.25,-60)+" "+almond(15,-251,3,1.2,-30),honey,1.4) +
+      part("M-24 -244Q-6 -255 14 -248L18 -243Q-3 -249 -20 -239Z",jade,1.25) +
+      rosette(-16,-250,.71,scarlet,honey) + rosette(-2,-254,.88,honey,red) + rosette(15,-251,.94,scarlet,honey) +
+      rosette(27,-242,.73,honey,jade) +
+      part("M21 -239Q30 -232 35 -235Q33 -229 24 -231L28 -226Q21 -225 17 -233Z",jade,1.2) +
+      stroke("M-21 -247q-10 1 -10 8m20 -16q-5 -11 -14 -12",1.25) +
+      disc(-31,-239,1.85,honey,ink,.65) + disc(-26,-267,2.1,red,ink,.8) +
+      stroke("M21 -246Q24 -239 22 -232v14M26 -240q4 3 3 10v15M32 -239q5 4 4 10v8",.9) +
+      beads(22,-229,4) + beads(29,-225,4) + beads(36,-225,3) +
+      disc(22,-212,2.5,red,ink,.8) + disc(29,-209,2.3,jade,ink,.8) + disc(36,-212,1.8,red,ink,.7)
+    );
+  }
+  function princessBackSleeve() {
+    return (
+      part("M15 -192Q33 -190 39 -172Q43 -157 49 -150Q57 -133 56 -117Q54 -103 65 -92Q72 -83 70 -72Q64 -86 55 -88Q64 -76 60 -62Q55 -76 47 -79Q41 -82 39 -88Q39 -78 44 -71Q34 -76 32 -85Q27 -101 35 -114Q43 -128 34 -140Q22 -153 11 -170Z "+
+        almond(41,-157,4,1.4,61)+" "+almond(46,-144,5,1.8,60)+" "+flowerCuts(47,-105,4.5,.8),red,1.7) +
+      stroke("M23 -178Q31 -174 34 -160Q38 -150 46 -140Q53 -128 47 -116Q40 -102 46 -92",1.55,honey) +
+      stroke("M49 -100Q49 -88 61 -82M44 -92Q41 -86 46 -81",1.05) +
+      part("M25 -168Q35 -162 41 -152Q47 -139 38 -131L28 -125L17 -129Q25 -140 21 -149L15 -157Z",jade,1.4) +
+      part("M18 -141L34 -134Q37 -130 33 -125L21 -118L12 -126Z",honey,1.2) +
+      part("M18 -128Q9 -126 3 -131Q0 -135 -3 -136Q-5 -135 -2 -130L2 -125L-6 -128Q-9 -128 -8 -126L1 -121Q7 -117 14 -119L21 -121Z",skin,1.25) +
+      stroke("M2 -125l7 2m-6 0l6 2",.85)
+    );
+  }
+  function princessTorso() {
+    return (
+      part("M-6 -204Q-4 -198 7 -201L13 -205Q21 -198 25 -190Q33 -179 27 -165Q23 -151 24 -135L20 -112Q4 -103 -16 -111Q-16 -130 -19 -146Q-25 -160 -22 -175Q-20 -190 -10 -196Z",jade,1.8) +
+      part("M-7 -202Q-3 -195 8 -199L12 -203L17 -195Q4 -186 -7 -188L-17 -182Q-15 -193 -7 -202Z",honey,1.35) +
+      stroke("M-8 -198Q0 -190 12 -198",1.25) +
+      part("M13 -195Q23 -194 27 -183Q26 -161 8 -141L-12 -119L-18 -128Q-4 -148 7 -165Q16 -182 13 -195Z",red,1.4) +
+      stroke("M17 -189Q20 -169 5 -152L-11 -132",1.35,honey) +
+      part("M-14 -183Q-3 -182 -1 -172Q0 -159 -10 -151Q-17 -156 -20 -166Q-22 -176 -14 -183Z "+
+        flowerCuts(-10,-167,4,.71),deepJade,1.1) +
+      put(18,-150,cloud,97,.54) + put(15,-133,cloud,99,.52) +
+      part("M-18 -129Q0 -124 22 -131L23 -119Q3 -111 -16 -116Z",honey,1.55) +
+      stroke("M-15 -126Q0 -121 21 -128M-15 -119Q5 -114 20 -121",.95) +
+      rosette(4,-123,.58,scarlet,honey) +
+      part("M7 -118Q17 -117 17 -107L13 -93L9 -96L6 -91Q5 -103 7 -118ZM5 -117Q6 -107 1 -101L-1 -104L-5 -101Q-3 -112 3 -117Z",red,1.15) +
+      disc(6,-116,2.9,honey)
+    );
+  }
+  function fan() {
+    const holes = [
+      [-3,-22,6.9,1.35,61],[8,-22,5.8,1.3,-43],
+      [-9,-35,9,1.7,56],[10,-36,9,1.75,-45],
+      [-11,-48,11,1.75,52],[11,-49,11,1.9,-49],
+      [-12,-62,10.3,1.8,48],[10,-63,10,1.8,-50],
+      [-10,-75,8,1.5,50],[7,-77,7.5,1.5,-58],
+      [-7,-87,5.8,1.35,49],[4,-88,4.7,1.15,-59]
+    ].map(c=>almond(...c)).join(" ");
+    const veins = stroke("M0 -9Q1 -39 -1 -61Q-2 -84 -5 -104M-1 -17Q-9 -22 -14 -31M2 -20Q13 -23 19 -34M-1 -31Q-15 -39 -22 -53M1 -36Q17 -42 23 -57M-1 -47Q-16 -56 -26 -72M1 -51Q13 -58 20 -74M-2 -62Q-17 -69 -23 -82M0 -64Q12 -73 15 -87M-3 -78Q-13 -83 -17 -91M-1 -82Q7 -89 7 -95",1.02);
+    // The unequal, partly torn edges and long midrib are characteristic of banana leaves.
+    return put(-64,-171,
+      part("M-1.8 15Q0 18 1.8 15L2 -16L-2 -16Z",ochre,1.15) +
+      part("M0 -13Q-11 -13 -14 -22Q-20 -30 -21 -39L-17 -37Q-25 -46 -26 -60L-20 -55Q-27 -63 -29 -76L-25 -74Q-24 -85 -18 -92Q-10 -100 -6 -107Q-5 -111 -6 -114Q4 -108 11 -97L9 -91L13 -95Q20 -86 21 -77L17 -74L22 -75Q26 -65 26 -54L22 -50L26 -51Q26 -39 20 -30Q14 -18 3 -13Z "+holes,lightJade,1.35) +
+      veins +
+      stroke("M-12 -27l-4 -3m6 1l-5 -5m5 -9l-8 -8m10 8l-8 -9m4 -8l-9 -9m11 8l-8 -9m6 -7l-8 -9m9 7l-6 -8m18 54l5 -6m-6 2l7 -8m-4 -6l7 -10m-8 7l6 -9m-3 -10l6 -9m-7 7l5 -9m-4 -7l4 -6",.83,"#596e4e") +
+      stroke("M-1 -12Q2 -46 -2 -79Q-3 -94 -5 -104",1.8,honey) +
+      stroke("M-2 11h4m-4 -4h4m-4 -22h4",.9),-39);
+  }
+  function princessArm(pose) {
+    const lower =
+      fan() +
+      part("M-39 -147Q-47 -149 -53 -155L-63 -164L-63 -170L-57 -172Q-46 -166 -35 -158Q-30 -152 -35 -148Z",skin,1.55) +
+      part("M-41 -149Q-49 -147 -58 -153Q-62 -159 -64 -162L-61 -164L-60 -169Q-50 -167 -39 -160Q-35 -155 -35 -151Z "+
+        almond(-51,-158,4.5,1.45,37),honey,1.35) +
+      part("M-58 -166Q-64 -165 -68 -170L-71 -174Q-74 -179 -73 -181Q-71 -182 -69 -178L-65 -176Q-67 -182 -65 -184Q-63 -183 -62 -178L-60 -176L-59 -177Q-56 -178 -57 -174L-55 -170Z",skin,1.3) +
+      stroke("M-68 -174l4 3m-2 -6l4 3",.82) + pin(-36,-153,3.2);
+    const upper =
+      part("M3 -189Q-9 -196 -18 -183L-31 -164Q-36 -159 -40 -157Q-45 -146 -39 -139Q-35 -136 -35 -129Q-28 -134 -22 -134L-18 -130Q-14 -142 -13 -149Q-3 -163 5 -169Q11 -180 3 -189Z "+
+        flowerCuts(-22,-154,4.2,.72),jade,1.7) +
+      part("M-34 -160Q-38 -153 -36 -147L-32 -145Q-27 -146 -22 -141L-23 -134L-29 -136L-34 -132L-37 -138Q-44 -138 -44 -147Q-45 -155 -40 -160Z",scarlet,1.3) +
+      stroke("M-40 -157Q-43 -147 -37 -142L-31 -140",1.2,honey) +
+      put(-15,-172,cloud,-58,.64) +
+      part("M-10 -190Q0 -197 8 -186Q11 -181 9 -176Q6 -179 4 -174Q0 -174 -3 -171Q-6 -175 -11 -173Q-12 -178 -16 -179Q-16 -185 -10 -190Z "+
+        almond(-8,-183,3.7,1.25,-45)+" "+almond(2,-185,3.5,1.3,46),honey,1.35) +
+      rotate(lower,pose.elbow,-36,-153,"elbow") + pin(-3,-182,3.5);
+    return rotate(upper,pose.arm,-3,-182,"arm");
+  }
+  const princessFixed = princessSkirt();
+  const princessUpper = princessHead() + princessBackSleeve() + princessTorso();
+
+  function render(id, input = {}) {
+    if (id !== "monkey" && id !== "princess") return "";
+    const monkey = id === "monkey";
+    const pose = { body: n(input.body), arm: n(input.arm), elbow: n(input.elbow) };
+    const geometry = monkey ? monkeyRig : princessRig;
+    const fixed = monkey ? monkeyFixed : princessFixed;
+    const upper = monkey ? monkeyUpper + monkeyArm(pose) : princessUpper + princessArm(pose);
+    const x = n(input.x, monkey ? 340 : 675), y = n(input.y, 415);
+    return `<g data-shadow-puppet="${id}" transform="translate(${x} ${y})" stroke-linecap="round" stroke-linejoin="round">${rods(geometry,pose)}${dyed(fixed + rotate(upper,pose.body,...geometry.waist,"body"))}</g>`;
+  }
+  // Keep the live SVG tree intact while scrubbing or playing a performance.
+  const liveParts = new WeakMap();
+  function update(element, id, input = {}) {
+    const monkey = id === "monkey";
+    if (!element || (!monkey && id !== "princess")) return;
+    let parts = liveParts.get(element);
+    if (!parts || parts.id !== id || !element.contains(parts.figure)) {
+      const figure = element.matches('[data-shadow-puppet="' + id + '"]')
+        ? element : element.querySelector('[data-shadow-puppet="' + id + '"]');
+      if (!figure) return;
+      parts = {
+        id, figure,
+        body: figure.querySelector('[data-joint="body"]'),
+        arm: figure.querySelector('[data-joint="arm"]'),
+        elbow: figure.querySelector('[data-joint="elbow"]'),
+        rods: figure.querySelectorAll('[data-puppet-rods] > path')
+      };
+      liveParts.set(element, parts);
+    }
+    const geometry = monkey ? monkeyRig : princessRig;
+    const pose = { body: n(input.body), arm: n(input.arm), elbow: n(input.elbow) };
+    const x = n(input.x, monkey ? 340 : 675), y = n(input.y, 415);
+    const joint = (node, angle, [px,py]) => node.setAttribute("transform", `rotate(${angle} ${px} ${py})`);
+    parts.figure.setAttribute("transform", `translate(${x} ${y})`);
+    joint(parts.body,pose.body,geometry.waist);
+    joint(parts.arm,pose.arm,geometry.shoulder);
+    joint(parts.elbow,pose.elbow,geometry.elbow);
+    rodPaths(geometry,pose).forEach((d,i) => parts.rods[i].setAttribute("d",d));
+  }
+  window.ShadowPuppets = Object.freeze({ render, update });
+})();
+
+</script>
+<script>
+/* Self-contained, scalable scenery for the three acts. */
+(() => {
+  "use strict";
+
+  const palettes = {
+    borrow: {
+      middle: "#ffeac0", honey: "#f3cd8e", edge: "#d59c60",
+      bottom: "#e0b17b", distant: "#a77b53", rock: "#986641",
+      ink: "#674a34", pine: "#604934", air: "#fff0ce"
+    },
+    gale: {
+      middle: "#ffe7af", honey: "#edc180", edge: "#c68a52",
+      bottom: "#cba16e", distant: "#947455", rock: "#896443",
+      ink: "#614832", pine: "#554933", air: "#fff0cd"
+    },
+    farewell: {
+      middle: "#ffedc2", honey: "#f5c68c", edge: "#cd8c67",
+      bottom: "#d6a279", distant: "#b07e68", rock: "#9d6d54",
+      ink: "#75513e", pine: "#655039", air: "#fff2d5"
+    }
+  };
+
+  const token = "__scenery__";
+  const ref = name => 'url(#' + token + name + ')';
+  const id = name => token + name;
+  const path = (d, attributes = "") => '<path d="' + d + '" ' + attributes + '/>';
+  const fmt = number => Number(number.toFixed(2));
+  const point = (x, y) => fmt(x) + " " + fmt(y);
+  const cache = new Map();
+  let sequence = 0;
+
+  function seeded(seed) {
+    let state = seed >>> 0;
+    return () => {
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      return state / 4294967296;
+    };
+  }
+
+  // A short dash and occasional warmer fiber give the screen a rough paper surface.
+  function paper() {
+    const random = seeded(73845);
+    const dark = [], light = [];
+    for (let i = 0; i < 165; i++) {
+      const x = random() * 90, y = random() * 73;
+      const run = .4 + random() * 2.2, slope = random() * 1.2 - .6;
+      (i % 3 ? dark : light).push("M" + point(x, y) + "l" + point(run, slope));
+    }
+    return '<pattern id="' + id("paper") + '" width="90" height="73" patternUnits="userSpaceOnUse">' +
+      path(dark.join(""), 'stroke="#814d2a" stroke-opacity=".085" stroke-width=".66" stroke-linecap="round"') +
+      path(light.join(""), 'stroke="#fff8df" stroke-opacity=".26" stroke-width=".65" stroke-linecap="round"') + '</pattern>';
+  }
+
+  function definitions(p) {
+    return '<defs>' +
+      '<radialGradient id="' + id("glow") + '" cx=".53" cy=".46" r=".76" gradientTransform="translate(0 .045) scale(1 .92)">' +
+      '<stop stop-color="' + p.middle + '"/><stop offset=".47" stop-color="' + p.honey + '"/><stop offset="1" stop-color="' + p.edge + '"/></radialGradient>' +
+      '<linearGradient id="' + id("veil") + '" x2="0" y2="1"><stop stop-color="#fff3ce" stop-opacity=".02"/><stop offset=".58" stop-color="#fff0ca" stop-opacity=".12"/><stop offset="1" stop-color="' + p.bottom + '" stop-opacity=".5"/></linearGradient>' +
+      '<linearGradient id="' + id("stone") + '" x1="0" y1="0" x2=".32" y2="1"><stop stop-color="' + p.rock + '" stop-opacity=".43"/><stop offset=".72" stop-color="' + p.rock + '" stop-opacity=".24"/><stop offset="1" stop-color="' + p.rock + '" stop-opacity=".09"/></linearGradient>' +
+      '<linearGradient id="' + id("ground") + '" x2="0" y2="1"><stop stop-color="#95663f" stop-opacity=".05"/><stop offset="1" stop-color="#765037" stop-opacity=".32"/></linearGradient>' +
+      '<linearGradient id="' + id("carving") + '" x2=".5" y2="1"><stop stop-color="#4a251f"/><stop offset=".4" stop-color="#683129"/><stop offset="1" stop-color="#85442e"/></linearGradient>' +
+      '<radialGradient id="' + id("haze") + '"><stop stop-color="' + p.air + '" stop-opacity=".68"/><stop offset=".56" stop-color="' + p.air + '" stop-opacity=".46"/><stop offset="1" stop-color="' + p.air + '" stop-opacity="0"/></radialGradient>' +
+      '<clipPath id="' + id("screen") + '"><rect width="1000" height="490"/></clipPath>' + paper() + '</defs>';
+  }
+
+  // Interrupt long slopes with fine ledges. The outline and its wash share the same edge.
+  function ridge(points, seed, rough) {
+    const random = seeded(seed);
+    let d = "M" + point(...points[0]);
+    for (let i = 1; i < points.length; i++) {
+      const [x0, y0] = points[i - 1], [x, y] = points[i];
+      const distance = Math.hypot(x - x0, y - y0);
+      const steps = Math.max(1, Math.floor(distance / 6));
+      for (let j = 1; j <= steps; j++) {
+        const t = j / steps;
+        const off = j === steps ? 0 : (random() - .5) * rough;
+        d += "L" + point(x0 + (x - x0) * t - (y - y0) / distance * off, y0 + (y - y0) * t + (x - x0) / distance * off);
+      }
+    }
+    return d;
+  }
+
+  function distanceLayer(points, p, seed, opacity) {
+    const d = ridge(points, seed, 3.2);
+    return path(d + 'V492H-8Z', 'fill="' + p.distant + '" fill-opacity="' + opacity + '"') +
+      path(d, 'fill="none" stroke="' + p.distant + '" stroke-opacity="' + (opacity + .085) + '" stroke-width="1.1"');
+  }
+
+  // Hand-placed rock faces follow the mountain shape. Their broken strokes show the grain.
+  function rocks(coords, faces, name, p, width, seed) {
+    const silhouette = ridge(coords, seed, 4.1);
+    const closed = silhouette + "q27 5 52 21t71 44q44 25 84 40H-50Z";
+    let marks = "";
+    faces.forEach((face, idx) => {
+      const center = ridge(face, seed + idx, 2.6);
+      marks += path(center, 'stroke-width="1.35" opacity=".56"');
+      const random = seeded(seed + idx * 298);
+      const fibers = [];
+      for (let i = 0; i < face.length - 1; i++) {
+        const [x0, y0] = face[i], [x1, y1] = face[i + 1];
+        const dx = x1 - x0, dy = y1 - y0;
+        const n = Math.max(3, Math.round(Math.hypot(dx, dy) / 3.5));
+        for (let j = 0; j < n; j++) {
+          const t = (j + .15 + random() * .7) / n;
+          const x = x0 + dx * t + random() * 2, y = y0 + dy * t;
+          const h = (4 + random() * 20) * width;
+          const bend = (1 + random() * 5) * width;
+          fibers.push('M' + point(x, y) + 'q' + point(-bend, h * .52) + ' ' + point(-bend * 1.8, h));
+        }
+      }
+      marks += path(fibers.join(''), 'stroke-width=".77" opacity=".54"');
+    });
+    return '<defs><clipPath id="' + id(name) + '">' + path(closed) + '</clipPath></defs>' +
+      path(closed, 'fill="' + ref("stone") + '"') +
+      path(silhouette, 'stroke="' + p.ink + '" fill="none" stroke-width="1.7" opacity=".64" stroke-linejoin="round"') +
+      '<g clip-path="' + ref(name) + '" fill="none" stroke="' + p.ink + '" stroke-linecap="round" stroke-linejoin="round">' + marks + '</g>';
+  }
+
+  const cliff = [[-36,225],[-10,217],[5,198],[12,202],[22,185],[28,176],[34,177],[38,185],[48,178],[55,181],[62,211],[72,223],[77,218],[89,242],[95,247],[103,235],[110,239],[118,268],[127,278],[134,292],[144,292],[155,310],[158,326],[170,330],[180,351],[183,343],[194,349],[205,365],[219,373],[233,388],[248,393],[265,406],[286,409],[305,418],[323,420]];
+  const cliffFaces = [
+    [[35,177],[36,195],[30,205],[27,219],[21,228]],
+    [[52,182],[48,194],[47,204],[39,215],[40,224],[32,239]],
+    [[55,190],[59,215],[57,224],[64,231],[58,246],[61,256],[54,274]],
+    [[76,220],[73,241],[78,254],[72,266],[70,278],[60,293]],
+    [[91,245],[85,256],[87,267],[79,289],[79,305]],
+    [[104,236],[103,258],[96,271],[98,283],[93,294],[88,304]],
+    [[113,254],[116,275],[110,285],[111,297],[102,314],[97,322]],
+    [[135,294],[130,300],[129,310],[118,324],[119,333],[112,339]],
+    [[145,296],[148,318],[146,332],[137,347]],
+    [[160,326],[157,338],[158,345],[149,360]],
+    [[184,346],[183,356],[175,366],[173,374]],
+    [[200,361],[201,368],[197,381],[191,390]],
+    [[217,373],[211,383],[212,389],[204,399]],
+    [[243,392],[242,400],[230,408]]
+  ];
+
+  const shoulder = [[-28,275],[5,260],[17,264],[23,254],[28,255],[35,242],[45,239],[52,244],[61,242],[65,255],[80,266],[85,281],[95,284],[103,300],[115,306],[121,318],[131,317],[142,328],[146,344],[155,346],[166,359],[178,359],[193,374],[211,382],[231,400],[243,400],[260,411],[286,420]];
+  const shoulderFaces = [
+    [[46,240],[47,252],[40,264],[39,278],[30,294]],
+    [[60,244],[60,259],[56,269],[58,276],[46,294]],
+    [[81,267],[78,278],[78,288],[65,307],[60,320]],
+    [[94,284],[94,298],[83,314],[82,324],[74,338]],
+    [[116,309],[115,321],[109,327],[101,341]],
+    [[133,320],[131,333],[135,340],[127,350],[121,360]],
+    [[145,346],[144,356],[135,368]],
+    [[164,357],[161,367],[151,379]],
+    [[193,375],[188,386],[179,395]],
+    [[226,396],[219,405],[213,410]]
+  ];
+
+  function pineNeedles(x, y, width, seed) {
+    // The clusters form the flat, lifted fans of a windswept Chinese pine.
+    const rand = seeded(seed);
+    let lines = '', twigs = '';
+    for (let i = 0; i < 8; i++) {
+      const t = i / 7, spread = (t - .5) * width;
+      const rootX = x + spread * .9, rootY = y - 4 * Math.sin(Math.PI * t) + rand() * 2;
+      const startX = x + spread * .55;
+      twigs += 'M' + point(x, y + width * .11) + 'Q' + point(startX, rootY + 4.5) + ' ' + point(rootX, rootY);
+      twigs += 'M' + point(rootX-2.2,rootY+.1) + 'q1-2.1 2.4-2q1.2-1.9 2.5-.5q2.1-.4 2.1 2q-2 1.3-7 .5Z';
+      const n = 12;
+      for (let j = 0; j < n; j++) {
+        const a = (-168 + j * 151 / (n - 1) + rand() * 8) * Math.PI / 180;
+        const r = width * (.09 + rand() * .12) * (.68 + .32 * Math.sin(t * Math.PI));
+        const tipX = rootX + Math.cos(a) * r, tipY = rootY + Math.sin(a) * r;
+        lines += 'M' + point(rootX, rootY) + 'Q' + point((rootX + tipX) / 2 - .4, (rootY + tipY) / 2 - 1.4) + ' ' + point(tipX, tipY);
+      }
+    }
+    return path(twigs, 'stroke-width="1.06"') + path(lines, 'stroke-width=".8"');
+  }
+
+  function pine(p, seed) {
+    const boughs = [
+      [-1,207,65],[22,201,47],[45,211,44],[72,192,37],[84,187,38],
+      [59,172,37],[75,167,34],[112,152,42],[130,147,42],
+      [150,155,38],[175,142,41],[191,138,29],[104,181,36],[127,177,41],
+      [193,157,34],[221,155,31],[16,154,40],[36,149,33]
+    ];
+    const branches =
+      'M-5 311C15 304 38 289 46 270C50 258 46 246 51 236C59 223 75 221 85 211C99 196 108 187 129 182C142 178 156 179 169 169C150 177 145 174 129 177C106 180 91 191 80 203C66 215 49 215 43 228C36 243 41 258 32 269C24 280 13 285-5 290Z ' +
+      'M70 221C75 209 78 196 77 188C75 177 70 172 62 167C72 169 79 175 81 185L82 197C88 183 102 175 110 164C117 154 121 151 126 147C120 154 121 160 115 167C108 179 94 186 88 201L83 213Z ' +
+      'M103 183Q122 164 149 163Q162 163 170 153Q179 145 191 140Q175 149 174 155Q164 166 149 167Q123 168 113 182Z ' +
+      'M155 163Q162 150 159 146Q165 151 162 159Q168 160 175 153Q181 151 190 152Q180 155 173 159L164 165Z ' +
+      'M166 169Q181 157 193 159Q206 161 221 154Q211 163 197 163Q184 161 172 170Z ' +
+      'M-9 226Q7 214 22 215Q38 218 57 209Q43 222 25 222Q11 220-6 234Z ' +
+      'M12 218Q26 205 21 193Q30 202 24 214Q35 214 44 207Q40 217 27 219Z ' +
+      'M48 235Q56 217 65 204Q71 195 72 189Q74 200 68 211L58 230Z ' +
+      'M-3 173Q11 167 15 159Q22 151 37 150Q23 156 19 162Q11 175-3 177Z';
+    return '<g fill="' + p.pine + '" opacity=".92">' + path(branches) +
+      '<g fill="none" stroke="' + p.pine + '" stroke-linecap="round">' +
+      boughs.map(([x,y,w],i) => pineNeedles(x,y,w,seed + i)).join('') + '</g>' +
+      path('M-3 303Q28 290 39 269Q44 259 44 248M48 235Q53 225 64 221M88 202Q98 186 111 184', 'fill="none" stroke="' + p.honey + '" opacity=".68" stroke-width="1.3"') + '</g>';
+  }
+
+  const farBorrow = [[-8,327],[48,285],[73,292],[109,251],[124,246],[139,225],[154,228],[163,239],[178,235],[201,262],[220,268],[237,259],[260,276],[270,274],[297,298],[318,304],[338,329],[364,334],[404,348],[444,345],[466,332],[481,336],[499,319],[518,323],[543,306],[556,309],[581,284],[593,287],[613,268],[625,269],[641,253],[652,257],[665,246],[681,252],[695,273],[709,267],[732,291],[751,302],[777,295],[799,304],[835,285],[849,286],[867,259],[879,260],[897,246],[916,250],[938,270],[962,260],[988,274],[1010,266]];
+  const nearBorrow = [[-8,361],[32,338],[69,343],[112,328],[154,340],[185,324],[206,319],[223,308],[240,312],[264,328],[289,337],[305,335],[330,349],[361,357],[389,348],[404,350],[426,336],[441,335],[459,320],[471,324],[502,354],[518,353],[555,367],[577,357],[596,359],[618,339],[632,341],[646,322],[662,325],[685,343],[717,352],[740,342],[750,345],[767,331],[779,332],[793,310],[810,312],[823,294],[841,299],[860,282],[872,266],[884,269],[901,252],[917,264],[926,261],[945,281],[969,286],[992,272],[1010,278]];
+  const lowerRight = [[-35,348],[-6,320],[15,309],[37,273],[49,273],[62,259],[71,261],[81,249],[87,256],[91,272],[105,276],[115,294],[128,297],[139,310],[145,309],[166,334],[182,344],[198,348],[216,367],[231,371],[254,386],[271,389],[291,404],[311,410],[333,416]];
+  const rightFaces = [
+    [[80,251],[78,265],[70,275],[69,283],[56,301]],
+    [[86,257],[86,278],[82,286],[76,301],[68,312]],
+    [[104,277],[101,287],[102,294],[90,311],[84,326]],
+    [[127,297],[121,305],[122,317],[112,329],[108,341]],
+    [[145,311],[144,325],[134,339],[133,350]],
+    [[164,333],[161,346],[149,364]],
+    [[193,349],[188,360],[190,365],[180,377]],
+    [[225,370],[223,380],[215,389]],[[251,386],[246,398]]
+  ];
+
+  function haze(y, width, height, x) {
+    return '<ellipse cx="' + (x + width / 2) + '" cy="' + y + '" rx="' + width / 2 + '" ry="' + height + '" fill="' + ref("haze") + '"/>';
+  }
+
+  // Outlined cloud scrolls from traditional painted theatre scenery.
+  function cloud(x,y,scale,ink,opacity,mirror = false) {
+    const outer = 'M0 13C14 12 26 14 40 10C30 12 25 11 20 8C14 3 24-2 35 0C33-7 45-11 53-6C54-17 70-17 75-7C85-10 95-6 95 0C107-1 116 4 112 8C110 13 101 12 91 11C111 18 126 12 142 13';
+    const inner = 'M20 8Q26 3 38 5C39-5 48-6 55-1C57-9 66-11 71-5C73-1 69 2 65 2C67 5 73 5 78 1C86-3 93 0 92 4C100 2 110 5 105 7M39 11Q58 6 69 8Q80 10 88 7';
+    return '<g transform="translate(' + point(x,y) + ') scale(' + (mirror ? -scale : scale) + ' ' + scale + ')" fill="none" stroke="' + ink + '" opacity="' + opacity + '" stroke-linecap="round" stroke-linejoin="round">' +
+      path(outer, 'stroke-width="1.25"') + path(inner, 'stroke-width=".92"') + '</g>';
+  }
+
+  function foothills(p) {
+    const lines = [
+      'M-6 404Q50 376 99 393T211 411Q246 409 277 418T351 424',
+      'M-8 413Q44 390 91 397Q119 401 139 408M171 412Q214 422 249 417',
+      'M662 419Q743 416 796 393T903 371Q952 372 1005 357',
+      'M765 408Q820 390 858 389T943 376M947 370Q978 369 1005 361',
+      'M823 401Q859 390 913 387Q957 383 987 371'
+    ];
+    const silhouette = 'M-8 405Q63 377 119 399T241 415Q298 422 340 424Q447 429 548 426Q636 427 702 417Q757 416 798 397Q859 368 904 371Q953 373 1008 354V490H-8Z';
+    let striae = '';
+    const random = seeded(142);
+    for (let i=0; i<83; i++) {
+      const x = 724 + random()*280, y=416-(x-724)*.17 + random()*5;
+      const length = 1.5+random()*7;
+      striae += 'M'+point(x,y)+'l'+point(length,-length*(.25+random()*.3));
+    }
+    return path(silhouette,'fill="' + p.rock + '" opacity=".14"') +
+      '<g fill="none" stroke="' + p.ink + '" stroke-width="1.05" opacity=".42">' + lines.map(d => path(d)).join('') + path(striae,'stroke-width=".84"')+'</g>';
+  }
+
+  function shore(p) {
+    const low = 'M-3 439C60 433 104 435 151 440S236 451 296 449C249 455 211 455 199 458C222 459 251 462 263 464C211 464 160 456 123 454C79 451 45 451-4 457Z';
+    return '<g fill="none" stroke="' + p.ink + '" stroke-width="1.02" opacity=".37" stroke-linecap="round">' +
+      path('M-5 427Q50 423 85 426T159 433Q214 435 225 440Q205 440 183 439M-4 432Q49 427 77 429M106 431l25 3M147 436l17 1M226 450Q258 454 289 450M253 459q30 3 57 1M741 445q27-3 53-3M760 447q19-1 30-1M866 433q45-4 77-4M928 424q37-1 66-8M347 468q22 2 48 0M415 455l21-1') + '</g>' +
+      path(low, 'fill="' + p.ink + '" opacity=".12"') +
+      path('M0 451Q87 439 168 453Q221 465 259 466Q195 467 147 461Q97 457 67 462Q29 468 0 466Z', 'fill="' + p.ink + '" opacity=".17"');
+  }
+
+  function ferry(p) {
+    return '<g transform="translate(174 419)" fill="' + p.ink + '" opacity=".77">' +
+      path('M-4 13Q9 20 32 18Q55 18 70 11C66 17 55 21 44 23H17Q3 21-4 13Z') +
+      path('M17 16Q21 1 31 1Q40 1 45 15L42 16Q38 3 31 3Q23 4 20 16Z') +
+      path('M22 16Q25 5 30 4Q36 3 42 15Q32 15 22 16Z','opacity=".57"') +
+      path('M52 7q-3-2-2-4q1-2 3-1q2 2 0 4l5 4l3 1l-1 2l-5-2l-1 5h-4l2-8Z') +
+      path('M58 9l14 18M-5 26q21 3 34 1M36 26l19-1','fill="none" stroke="' + p.ink + '" stroke-width="1.15" stroke-linecap="round"')+'</g>';
+  }
+
+  function reeds(p) {
+    const random = seeded(74018);
+    let stems = '', leaves = '', tassels = '';
+    for (let i=0; i<34; i++) {
+      const root = 978 + (random()-.5)*94;
+      const bottom = 469 + (random()-.5)*8;
+      const h = 10 + random()*43;
+      const lean = -4 - random()*18;
+      const topX = root + lean, topY = bottom-h;
+      stems += 'M'+point(root,bottom)+'Q'+point(root+lean*.17,bottom-h*.58)+' '+point(topX,topY);
+      const direction = i%3 ? -1 : 1, length = 4+random()*10;
+      const x = root+lean*.3, y = bottom-h*.42;
+      leaves += 'M'+point(x,y)+'q'+point(direction*length*.3,-length*.96)+' '+point(direction*length,-length*1.2)+'q'+point(-direction*length*.3,length*.94)+' '+point(-direction*length,length*1.2)+'Z';
+      if(i%5===0) {
+        tassels += 'M'+point(topX,topY)+'q-4-4.2-7.5-4.3q1.4 4.3 7.5 4.3Z';
+      }
+    }
+    return '<g opacity=".69" fill="'+p.pine+'">' +
+      path(stems,'fill="none" stroke="'+p.pine+'" stroke-width=".93" stroke-linecap="round"') +
+      path(leaves+tassels) +
+      path('M923 468q20-3 37-1q19-4 40-3v4q-28 5-58 2Z', 'opacity=".56"')+'</g>';
+  }
+
+  function breeze(p) {
+    const gusts = [
+      'M17 109C100 125 167 103 195 78C216 60 241 59 235 71C232 78 219 80 218 74C216 66 236 57 254 60',
+      'M63 119C148 121 180 103 210 87C229 77 244 79 263 74',
+      'M649 116C730 149 785 143 830 123C864 107 892 104 903 112C912 121 891 131 887 122C885 118 891 114 898 115',
+      'M737 151C796 162 843 142 875 134C909 126 927 132 941 144',
+      'M844 197C881 202 916 207 945 193S983 174 1003 180'
+    ];
+    return '<g fill="none" stroke="' + p.ink + '" opacity=".38" stroke-width="1.15" stroke-linecap="round">' +
+      gusts.map(d=>path(d)).join('') + '</g>' +
+      '<g fill="' + p.ink + '" opacity=".6">' + path('M189 119q12-8 18-6q-5 5-18 6M225 104q8-8 13-8q-1 5-13 8M786 171q12-1 17 4q-10 1-17-4M815 164q8 1 12 5q-9 0-12-5M901 162q11-5 15-3q-6 5-15 3') + '</g>';
+  }
+
+  function birds(p) {
+    return '<g fill="' + p.ink + '" opacity=".67">' +
+      path('M586 141q8-4 17 1q6-10 18-10q-11 3-17 13q-10-5-18-4M626 124q8-2 12 2q5-6 12-5q-8 2-11 8q-6-4-13-5M555 145q5-1 11 1q4-6 10-5q-6 2-9 8q-6-3-12-4') + '</g>';
+  }
+
+  function landscape(scene,p) {
+    const gale = scene === 'gale', farewell = scene === 'farewell';
+    const far = farBorrow.map(([x,y])=>[x,y + (gale ? 12*Math.sin(x*.012)-9 : farewell ? 13*Math.sin(x*.015)+14 : 0)]);
+    const near = nearBorrow.map(([x,y])=>[x,y + (gale ? -11*Math.cos(x*.012)+5 : farewell ? 10*Math.cos(x*.014)+7 : 0)]);
+    const leftTransform = gale ? 'translate(-28 21) scale(1.08 .95)' : farewell ? 'translate(-20 51) scale(.96 .89)' : 'translate(-5 16) scale(.95 .98)';
+    const pineTransform = gale ? 'translate(-34 5) skewX(-4) scale(1.14 1.02)' : farewell ? 'translate(1019 59) scale(-.86 .88)' : 'translate(-10 1)';
+    const sky = farewell ? '<circle cx="790" cy="142" r="35" fill="#d97d49" opacity=".37"/>' + birds(p) : '';
+    const clouds = cloud(750,88,1.03,p.ink,.36) + cloud(913,170,.62,p.ink,.3) + cloud(151,92,.56,p.ink,.25) + (!gale ? cloud(493,165,.57,p.ink,.20,true) : '');
+    return sky + clouds + (gale ? breeze(p) : '') +
+      distanceLayer(far,p,313, .10) + haze(318,950,38,20) + distanceLayer(near,p,114, .12) +
+      haze(348,945,23,12) +
+      '<g transform="translate(1014 68) scale(-.85 .83)" opacity=".65">' + rocks(lowerRight,rightFaces,"rightcliff",p,.85,73) + '</g>' +
+      '<g transform="' + leftTransform + '">' + rocks(cliff,cliffFaces,"cliff",p,1.28,325) +
+        '<g transform="translate(-7 23)">' + rocks(shoulder,shoulderFaces,"shoulder",p,1.3,445) + '</g></g>' +
+      haze(400,820,20,171) + foothills(p) + '<g transform="' + pineTransform + '">' + pine(p,122) + '</g>' +
+      '<rect y="424" width="1000" height="68" fill="' + ref("ground") + '"/>' + shore(p) + reeds(p) + (farewell ? ferry(p) : '');
+  }
+
+  function corner() {
+    const silhouette = 'M0 0H177V5H160L155 13H145L143 20Q139 29 127 29H120Q121 36 113 41Q107 45 99 42L91 49Q92 58 83 62Q77 65 73 63L62 74Q65 83 58 90Q52 94 45 93L34 104Q37 112 29 119Q23 124 15 122L13 137H6L5 151H0Z';
+    const line = 'M4 138V116H16Q28 119 30 108Q29 103 25 102M34 98l10-11q10 4 15-5q2-6-3-9M64 66l9-9q9 6 15-2q3-6-1-10M96 40l4-4q11 4 16-4q2-5-2-8M122 24q14 4 18-8l1-3h9l3-7h19';
+    const flourishes = [
+      'M12 97V79Q12 67 22 65Q31 63 33 70Q34 76 29 77Q24 78 24 74Q24 70 28 71',
+      'M17 96Q20 87 26 84Q40 80 38 69Q36 61 30 59Q23 57 19 60Q15 62 15 67',
+      'M36 55Q37 45 47 43Q57 42 59 48Q61 54 56 58Q49 62 45 57Q42 53 47 50Q52 48 52 52Q52 55 49 55',
+      'M37 64Q44 65 50 65Q60 63 65 53Q68 48 66 43',
+      'M61 37Q62 29 72 27Q81 26 84 33Q86 39 80 42Q73 45 70 40Q69 36 73 34Q77 33 78 36',
+      'M85 34Q96 32 99 24Q97 18 90 20Q86 21 87 25Q88 28 92 27',
+      'M103 23Q113 22 113 16Q112 11 107 12Q102 14 106 18',
+      'M6 107Q11 100 16 101Q22 101 22 107Q20 112 16 111Q13 110 14 107'
+    ];
+    return path(silhouette, 'fill="' + ref("carving") + '"') +
+      '<g fill="none" stroke="#d6965d" stroke-linecap="round" stroke-linejoin="round">' +
+      path(line, 'stroke-width="1.1" opacity=".9"') + flourishes.map(d=>path(d,'stroke-width="2.6"')).join('') +
+      path('M8 50V9H65M15 45V16H46M20 40V21H36M23 34V25H30', 'stroke-width="1.25" opacity=".72"') +
+      '</g><g fill="#eba969">' + path('M17 53q2-9 8-12q-1 7-8 12M28 45q3-11 11-14q-4 9-11 14M48 32q5-10 14-11q-4 7-14 11M68 21q7-6 16-5q-7 5-16 5') + '</g>';
+  }
+
+  function proscenium() {
+    const c = corner();
+    const frets = Array.from({length:32}, (_,i)=>'M' + (i*32) + ' 6h24v8H' + (i*32+9) + 'V9h11v2h-7m11-5h8').join('');
+    let beads = '';
+    for (let x=8; x<1000; x+=16) beads += '<circle cx="' + x + '" cy="20.6" r=".85"/>';
+    return '<g>' + '<g transform="translate(0 11)">' + c + '</g><g transform="translate(1000 11) scale(-1 1)">' + c + '</g>' +
+      '<rect width="1000" height="18" fill="#592c24"/><rect width="1000" height="2.5" fill="#41241f"/>' +
+      path(frets, 'fill="none" stroke="#cc8954" stroke-width="1.3" stroke-linejoin="round"') +
+      path('M0 3.9H1000M0 16.2H1000', 'stroke="#c8864f" stroke-width=".9"') +
+      '<rect y="18" width="1000" height="4" fill="#783c2b"/><g fill="#e2a666">' + beads + '</g>' +
+      path('M0 22.8H1000', 'stroke="#925637" stroke-width="1.4"') +
+      '<rect y="481" width="1000" height="9" fill="#734530"/><rect y="484" width="1000" height="2.5" fill="#ad7749"/>' +
+      path('M0 481h1000', 'stroke="#986240" stroke-width="1.1"') + '</g>';
+  }
+
+  function backdrop(sceneId = "borrow") {
+    const scene = Object.hasOwn(palettes, sceneId) ? sceneId : "borrow";
+    if (!cache.has(scene)) {
+      const p = palettes[scene];
+      const art = definitions(p) + '<g clip-path="' + ref("screen") + '"><rect width="1000" height="490" fill="' + ref("glow") + '"/>' +
+        '<rect width="1000" height="490" fill="' + ref("veil") + '"/>' + landscape(scene,p) +
+        '<rect width="1000" height="490" fill="' + ref("paper") + '"/>' + proscenium() + '</g>';
+      cache.set(scene, art);
+    }
+    return cache.get(scene).replaceAll(token, "shadow-scenery-" + scene + "-" + (++sequence) + "-");
+  }
+  window.ShadowScenery = Object.freeze({backdrop});
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const scenes = [
+    { id: 'borrow', name: '蕉荫借扇', synopsis: '悟空趋前作揖，铁扇公主把芭蕉扇轻轻一收。' },
+    { id: 'gale', name: '风起翠云', synopsis: '公主振袖挥扇，一阵疾风把悟空掀得连退数步。' },
+    { id: 'farewell', name: '拜别西行', synopsis: '悟空低身拜谢，回望翠云山，踏上西行路。' }
+  ];
+
+  // Each beat gives the time, then the foot position and three joint angles
+  // for Wukong and the Princess. Repeated poses let a gesture read on stage.
+  const scores = {
+    borrow: [
+      [0,   [340, 410,  0,   0,   0], [675, 410,  0,   0,   0]],
+      [0.8, [363, 399, -3,   9, -10], [675, 410,  0,   0,   0]],
+      [1.5, [401, 410,  5,  -9, -12], [675, 410, -3,   4,   6]],
+      [2.3, [409, 420, 20, -32, -22], [675, 410, -3,   4,   6]],
+      [3,   [409, 420, 20, -32, -22], [681, 409,  5,  18,  20]],
+      [3.8, [409, 417, 13, -38, -12], [697, 410, 10,  35,  32]],
+      [4.6, [402, 410,  2, -23,  -5], [697, 410, 10,  35,  32]],
+      [6,   [400, 410,  4, -16,  -8], [693, 410,  5,  23,  27]]
+    ],
+    gale: [
+      [0,   [345, 410,  3,  -6,  -5], [675, 410,   0,  10,  13]],
+      [0.8, [360, 409,  9, -15, -12], [683, 412,  12,  49,  24]],
+      [1.3, [360, 412, 10, -16, -12], [690, 416,  17,  57,  34]],
+      [1.6, [344, 391, -9, -38, -20], [653, 402, -19, -24, -15]],
+      [2.1, [290, 358,-22, -61, -33], [650, 406, -15, -29, -19]],
+      [2.7, [255, 423,-16, -34,  15], [654, 410,  -7, -12,  -6]],
+      [3.2, [239, 395, -8, -28,   4], [661, 409,  -3,   0,   5]],
+      [3.8, [228, 414, 10, -14, -12], [665, 410,   0,  14,  16]],
+      [5,   [237, 410,  4, -12, -19], [665, 410,   0,  14,  16]]
+    ],
+    farewell: [
+      [0,   [344, 410,  0,   0,   0], [675, 410,   0,   0,   0]],
+      [1,   [368, 409,  5, -19, -15], [670, 409,  -6,  10,   9]],
+      [1.9, [377, 425, 23, -33, -18], [666, 414, -13,  23,  13]],
+      [2.6, [377, 425, 23, -33, -18], [666, 414, -13,  23,  13]],
+      [3.4, [365, 410,  5, -18,  -9], [672, 410,  -4,  35,  17]],
+      [4.2, [320, 397, -9,   8, -17], [672, 410,  -4,  35,  17]],
+      [4.9, [285, 410,  5, -24, -10], [672, 410,  -3,  23,   7]],
+      [5.6, [285, 410,  5, -24, -10], [672, 410,  -3,  12,   5]],
+      [6.3, [249, 395,-12,   5, -15], [673, 410,  -2,   7,   4]],
+      [7,   [211, 410, -4,   2,  -4], [673, 410,  -2,   7,   4]]
+    ]
+  };
+
+  const ranges = {
+    x: [150, 850], y: [350, 445],
+    body: [-24, 24], arm: [-65, 65], elbow: [-70, 70]
+  };
+  const channels = Object.keys(ranges);
+  const cast = ['monkey', 'princess'];
+  const storageVersion = 1;
+  const storageKey = id => 'shadowplay-studio:scene:' + id;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const snap = time => Math.round(time * 10) / 10;
+
+  function pose([x, y, body, arm, elbow]) {
+    return { x, y, body, arm, elbow };
+  }
+
+  function newScene(id) {
+    if (!Object.hasOwn(scores, id)) throw new RangeError('未知场次');
+    const frames = scores[id].map(([time, monkey, princess]) => ({
+      time, monkey: pose(monkey), princess: pose(princess)
+    }));
+    return { id, duration: frames[frames.length - 1].time, frames };
+  }
+
+  function copyPoses(frame) {
+    return { monkey: { ...frame.monkey }, princess: { ...frame.princess } };
+  }
+
+  function sample(scene, time) {
+    const frames = scene.frames;
+    const t = clamp(Number.isFinite(time) ? time : 0, 0, scene.duration);
+    const rightIndex = frames.findIndex(frame => frame.time >= t);
+    const right = frames[rightIndex];
+    if (right.time === t) return copyPoses(right);
+    const left = frames[rightIndex - 1];
+    const progress = (t - left.time) / (right.time - left.time);
+    const eased = progress * progress * (3 - 2 * progress);
+    const result = { monkey: {}, princess: {} };
+    for (const actor of cast) {
+      for (const channel of channels) {
+        const start = left[actor][channel];
+        result[actor][channel] = start + (right[actor][channel] - start) * eased;
+      }
+    }
+    return result;
+  }
+
+  function upsertFrame(scene, time, poses) {
+    if (!Number.isFinite(time)) return -1;
+    const target = snap(clamp(time, 0, scene.duration));
+    const frame = { time: target, monkey: {}, princess: {} };
+    for (const actor of cast) {
+      for (const channel of channels) {
+        const value = poses?.[actor]?.[channel];
+        if (!Number.isFinite(value)) return -1;
+        frame[actor][channel] = clamp(value, ...ranges[channel]);
+      }
+    }
+    const index = scene.frames.findIndex(existing => existing.time >= target);
+    const replace = scene.frames[index].time === target;
+    scene.frames.splice(index, replace ? 1 : 0, frame);
+    return index;
+  }
+
+  function deleteFrame(scene, time) {
+    const index = scene.frames.findIndex(frame => frame.time === snap(time));
+    if (index <= 0 || index === scene.frames.length - 1) return false;
+    scene.frames.splice(index, 1);
+    return true;
+  }
+
+  function validPose(value) {
+    return channels.every(channel => {
+      const [min, max] = ranges[channel];
+      const number = value?.[channel];
+      return Number.isFinite(number) && number >= min && number <= max;
+    });
+  }
+
+  function validScene(scene, id) {
+    if (!Object.hasOwn(scores, id) || scene?.id !== id) return false;
+    const score = scores[id];
+    const duration = score[score.length - 1][0];
+    const frames = scene.frames;
+    if (scene.duration !== duration || !Array.isArray(frames) || frames.length < 2 ||
+        frames.length > duration * 10 + 1 || frames[0]?.time !== 0 ||
+        frames[frames.length - 1]?.time !== duration) return false;
+    return frames.every((frame, i) => {
+      const time = frame?.time;
+      return Number.isFinite(time) && time === snap(time) &&
+        (i === 0 || time > frames[i - 1].time) && cast.every(actor => validPose(frame[actor]));
+    });
+  }
+
+  function saveScene(scene) {
+    try {
+      if (!validScene(scene, scene?.id)) return false;
+      const entry = JSON.stringify({ version: storageVersion, scene });
+      globalThis.localStorage.setItem(storageKey(scene.id), entry);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function loadScene(id) {
+    try {
+      const entry = JSON.parse(globalThis.localStorage.getItem(storageKey(id)));
+      if (entry?.version === storageVersion && validScene(entry.scene, id)) return entry.scene;
+    } catch {
+      // Some browsers disable storage for file URLs or private windows.
+    }
+    return newScene(id);
+  }
+
+  globalThis.ShadowMotion = { scenes, newScene, sample, upsertFrame, deleteFrame, saveScene, loadScene };
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const stageWidth = 1000;
+  const stageHeight = 490;
+  const gifWidth = 600;
+  const gifHeight = 294;
+  const framesPerSecond = 8;
+  const yieldToBrowser = () => new Promise(resolve => setTimeout(resolve, 0));
+
+  function surface(width, height, readPixels) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: readPixels });
+    if (!ctx) throw new Error('浏览器无法创建画布。');
+    return ctx;
+  }
+
+  async function paint(ctx, svgText, background) {
+    const { width, height } = ctx.canvas;
+    const url = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' }));
+    try {
+      const img = new Image();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(new Error('无法读取幕布图像。'));
+        img.src = url;
+      });
+      ctx.clearRect(0, 0, width, height);
+      if (background) {
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, width, height);
+      }
+      ctx.drawImage(img, 0, 0, width, height);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function png(svgText) {
+    const ctx = surface(stageWidth, stageHeight, false);
+    await paint(ctx, svgText);
+    return new Promise((resolve, reject) => {
+      ctx.canvas.toBlob(blob => {
+        if (blob) resolve(blob);
+        else reject(new Error('PNG 导出失败。'));
+      }, 'image/png');
+    });
+  }
+
+  // Six bits per channel retain the small changes in the backlit paper.
+  function colorKey(r, g, b) {
+    return (r >> 2) << 12 | (g >> 2) << 6 | (b >> 2);
+  }
+
+  function sampleColors(histogram, pixels) {
+    for (let p = 0; p < pixels.length; p += 4) {
+      const r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
+      const key = colorKey(r, g, b);
+      let bin = histogram.get(key);
+      if (!bin) {
+        bin = { count: 0, rgb: [0, 0, 0] };
+        histogram.set(key, bin);
+      }
+      bin.count++;
+      bin.rgb[0] += r;
+      bin.rgb[1] += g;
+      bin.rgb[2] += b;
+    }
+  }
+
+  function colorBox(colors) {
+    const sums = [0, 0, 0], squares = [0, 0, 0];
+    let weight = 0;
+    for (const color of colors) {
+      weight += color.weight;
+      for (let c = 0; c < 3; c++) {
+        const value = color.rgb[c];
+        sums[c] += value * color.weight;
+        squares[c] += value * value * color.weight;
+      }
+    }
+    const variance = sums.map((sum, c) => squares[c] - sum * sum / weight);
+    const axis = variance.indexOf(Math.max(...variance));
+    return { colors, axis, weight, score: colors.length > 1 ? variance[axis] : -1 };
+  }
+
+  function buildPalette(histogram) {
+    const colors = Array.from(histogram.values());
+    for (const color of colors) {
+      color.rgb = color.rgb.map(sum => sum / color.count);
+      // Keep small costume details visible against the much larger paper backdrop.
+      color.weight = Math.sqrt(color.count);
+    }
+    const boxes = [colorBox(colors)];
+    while (boxes.length < 256) {
+      let best = 0;
+      for (let i = 1; i < boxes.length; i++) {
+        if (boxes[i].score > boxes[best].score) best = i;
+      }
+      const box = boxes[best];
+      if (box.colors.length === 1) break;
+      box.colors.sort((a, b) => a.rgb[box.axis] - b.rgb[box.axis]);
+      let cut = 0, weight = 0;
+      while (cut < box.colors.length - 1 && weight < box.weight / 2) {
+        weight += box.colors[cut++].weight;
+      }
+      boxes[best] = colorBox(box.colors.slice(0, cut));
+      boxes.push(colorBox(box.colors.slice(cut)));
+    }
+    return boxes.map(box => {
+      const sum = [0, 0, 0];
+      let count = 0;
+      for (const color of box.colors) {
+        count += color.count;
+        for (let c = 0; c < 3; c++) sum[c] += color.rgb[c] * color.count;
+      }
+      return sum.map(value => Math.round(value / count));
+    });
+  }
+
+  function paletteMapper(palette, histogram) {
+    const lookup = new Uint16Array(1 << 18);
+    return pixels => {
+      const indices = new Uint8Array(pixels.length / 4);
+      for (let i = 0; i < indices.length; i++) {
+        const p = i * 4;
+        const key = colorKey(pixels[p], pixels[p + 1], pixels[p + 2]);
+        if (!lookup[key]) {
+          const rgb = histogram.get(key)?.rgb ||
+            [(key >> 12) * 4 + 1.5, (key >> 6 & 63) * 4 + 1.5, (key & 63) * 4 + 1.5];
+          let closest = 0, smallest = Infinity;
+          for (let j = 0; j < palette.length; j++) {
+            const dr = rgb[0] - palette[j][0];
+            const dg = rgb[1] - palette[j][1];
+            const db = rgb[2] - palette[j][2];
+            const distance = 3 * dr * dr + 4 * dg * dg + 2 * db * db;
+            if (distance < smallest) { closest = j; smallest = distance; }
+          }
+          lookup[key] = closest + 1;
+        }
+        indices[i] = lookup[key] - 1;
+      }
+      return indices;
+    };
+  }
+
+  function changedArea(current, previous) {
+    if (!previous) return { x: 0, y: 0, width: gifWidth, height: gifHeight };
+    let left = gifWidth, right = -1, top = gifHeight, bottom = -1;
+    for (let y = 0, i = 0; y < gifHeight; y++) {
+      for (let x = 0; x < gifWidth; x++, i++) {
+        if (current[i] === previous[i]) continue;
+        if (x < left) left = x;
+        if (x > right) right = x;
+        if (y < top) top = y;
+        bottom = y;
+      }
+    }
+    if (right < left) return { x: 0, y: 0, width: 1, height: 1 };
+    return { x: left, y: top, width: right - left + 1, height: bottom - top + 1 };
+  }
+
+  function compress(indices, area) {
+    const bytes = new Uint8Array(area.width * area.height * 2 + 16);
+    const dictionary = new Map();
+    const clear = 256, stop = 257;
+    let codeSize = 9, nextCode = 258, bits = 0, pending = 0, length = 0;
+    function write(code) {
+      pending |= code << bits;
+      bits += codeSize;
+      while (bits >= 8) {
+        bytes[length++] = pending & 255;
+        pending >>>= 8;
+        bits -= 8;
+      }
+    }
+    function writePrefix(prefix) {
+      write(prefix);
+      // The decoder creates its dictionary entry one emitted code later.
+      if (nextCode === 1 << codeSize && codeSize < 12) codeSize++;
+    }
+    write(clear);
+    let prefix = -1;
+    for (let y = area.y; y < area.y + area.height; y++) {
+      const start = y * gifWidth + area.x;
+      for (let i = start; i < start + area.width; i++) {
+        const pixel = indices[i];
+        if (prefix < 0) { prefix = pixel; continue; }
+        const key = prefix << 8 | pixel;
+        const code = dictionary.get(key);
+        if (code !== undefined) { prefix = code; continue; }
+        writePrefix(prefix);
+        if (nextCode < 4096) {
+          dictionary.set(key, nextCode++);
+        } else {
+          write(clear);
+          dictionary.clear();
+          codeSize = 9;
+          nextCode = 258;
+        }
+        prefix = pixel;
+      }
+    }
+    writePrefix(prefix);
+    write(stop);
+    if (bits) bytes[length++] = pending & 255;
+    return bytes.subarray(0, length);
+  }
+
+  const short = value => [value & 255, value >> 8 & 255];
+  const ascii = text => Array.from(text, char => char.charCodeAt(0));
+
+  function gifHeader(palette) {
+    const table = new Uint8Array(256 * 3);
+    palette.forEach((rgb, i) => table.set(rgb, i * 3));
+    return Uint8Array.from([
+      ...ascii('GIF89a'), ...short(gifWidth), ...short(gifHeight), 0xf7, 0, 0,
+      ...table, 0x21, 0xff, 11, ...ascii('NETSCAPE2.0'), 3, 1, 0, 0, 0
+    ]);
+  }
+
+  function gifFrame(indices, previous, delay) {
+    const area = changedArea(indices, previous);
+    const codes = compress(indices, area);
+    const header = [
+      0x21, 0xf9, 4, 4, ...short(delay), 0, 0,
+      0x2c, ...short(area.x), ...short(area.y), ...short(area.width), ...short(area.height), 0, 8
+    ];
+    const frame = new Uint8Array(header.length + codes.length + Math.ceil(codes.length / 255) + 1);
+    frame.set(header);
+    let offset = header.length;
+    for (let i = 0; i < codes.length; i += 255) {
+      const block = codes.subarray(i, i + 255);
+      frame[offset++] = block.length;
+      frame.set(block, offset);
+      offset += block.length;
+    }
+    return frame;
+  }
+
+  async function gif({ renderAt, duration, onProgress = () => {} }) {
+    if (!Number.isFinite(duration) || duration <= 0) throw new Error('演出时长必须大于零。');
+    const count = Math.max(1, Math.round(duration * framesPerSecond));
+    const sampleFrames = new Set([0, Math.floor(count / 3), Math.floor(2 * count / 3), count - 1]);
+    const ctx = surface(gifWidth, gifHeight, true);
+    const histogram = new Map(), samples = new Map();
+    const total = count + sampleFrames.size;
+    let done = 0;
+    onProgress(0);
+    async function pixelsAt(frame) {
+      // Preserve the closing pose even when the final keyframes are less than 1/8 s apart.
+      const time = count > 1 && frame === count - 1 ? duration : frame * duration / count;
+      await paint(ctx, renderAt(time), '#e7c58a');
+      return ctx.getImageData(0, 0, gifWidth, gifHeight).data;
+    }
+    for (const i of sampleFrames) {
+      const pixels = await pixelsAt(i);
+      sampleColors(histogram, pixels);
+      samples.set(i, pixels);
+      onProgress(++done / total);
+      await yieldToBrowser();
+    }
+    const palette = buildPalette(histogram);
+    const mapPixels = paletteMapper(palette, histogram);
+    const chunks = [gifHeader(palette)];
+    let previous;
+    for (let i = 0; i < count; i++) {
+      const pixels = samples.get(i) || await pixelsAt(i);
+      samples.delete(i);
+      const indices = mapPixels(pixels);
+      const centiseconds = n => Math.round(n * duration * 100 / count);
+      const delay = Math.max(1, centiseconds(i + 1) - centiseconds(i));
+      chunks.push(gifFrame(indices, previous, delay));
+      previous = indices;
+      onProgress(++done / total);
+      await yieldToBrowser();
+    }
+    chunks.push(Uint8Array.of(0x3b));
+    return new Blob(chunks, { type: 'image/gif' });
+  }
+
+  window.ShadowExport = Object.freeze({ png, gif });
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const motion = window.ShadowMotion;
+  const figures = window.ShadowPuppets;
+  const art = window.ShadowScenery;
+  const icons = {
+    book: '<path d="M3 5.5c3.5-1.3 6.2-.9 9 1 2.8-1.9 5.5-2.3 9-1v13c-3.5-1.1-6.1-.8-9 1.1-2.9-1.9-5.5-2.2-9-1.1zM12 6.5v13"/>',
+    export: '<path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/>',
+    layers: '<path d="M3 7.5 12 3l9 4.5-9 4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/>',
+    play: '<path d="M7 3.8v16.4L20 12Z" fill="currentColor" stroke="none"/>',
+    pause: '<path d="M7.5 5v14M16.5 5v14" stroke-width="4"/>',
+    loop: '<path d="M4.5 11V8.5A2.5 2.5 0 0 1 7 6h12m-3-3 3 3-3 3M19.5 13v2.5A2.5 2.5 0 0 1 17 18H5m3 3-3-3 3-3"/>',
+    expand: '<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
+    collapse: '<path d="M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5"/>',
+    joint: '<circle cx="6" cy="17" r="3"/><circle cx="12" cy="7" r="2.7"/><circle cx="20" cy="11" r="1.8"/><path d="m7.5 14.4 3.3-5.2m3.7-.8 3.9 1.8M7.6 19.4 11 22"/>',
+    drag: '<path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/>',
+    film: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/>',
+    undo: '<path d="m8 5-5 5 5 5m-5-5h10a6 6 0 0 1 6 6v2"/>',
+    redo: '<path d="m16 5 5 5-5 5m5-5H11a6 6 0 0 0-6 6v2"/>',
+    addframe: '<path d="m10 3 8 8-8 8-8-8zM18 15v7m-3.5-3.5h7"/>',
+    trash: '<path d="M4 6h16M8 6V3h8v3m-10 0 1 15h10l1-15M10 10v7m4-7v7"/>',
+    disk: '<path d="M3.5 4h14l3 3v13.5h-17zM7 4v5h9V4m-9 16v-7h10v7"/>',
+    close: '<path d="m5 5 14 14M19 5 5 19"/>',
+    picture: '<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 6-6 3 3 3-5 5 7"/>',
+    check: '<path d="m4 12 5 5L20 6"/>'
+  };
+  function icon(name) {
+    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + icons[name] + '</svg>';
+  }
+  document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
+
+  const cast = ['monkey', 'princess'];
+  const acts = ['壹折', '贰折', '叁折'];
+  const parameters = [
+    ['x', '左右站位', 150, 850, ''], ['y', '上下站位', 350, 445, ''],
+    ['body', '俯仰', -24, 24, '°'], ['arm', '扬臂', -65, 65, '°'], ['elbow', '屈肘', -70, 70, '°']
+  ];
+  const backgrounds = new Map();
+  const sessionScenes = new Map();
+  const histories = new Map();
+  const saveResults = new Map();
+  let scene;
+  let actor = 'monkey';
+  let time = 0;
+  let playing = false;
+  let looping = true;
+  let animation = 0;
+  let startClock = 0;
+  let editBefore = null;
+  let undoStack = [];
+  let redoStack = [];
+  let drag = null;
+  let toastTimer;
+  let downloadURL = '';
+  let exporting = false;
+  let exportSelection;
+  let frameThumbs = new Map();
+  let optionURLs = [];
+  const neutral = { x: 0, y: 0, body: 0, arm: 0, elbow: 0 };
+  const clamp = (value, min, max) => Math.min(max, Math.max(min,value));
+  const roundTime = t => Math.round(t * 10) / 10;
+  const sceneInfo = id => motion.scenes.find(item => item.id === id);
+  const currentIndex = () => scene.frames.findIndex(f => Math.abs(f.time - time) < .001);
+
+  function notice(message) {
+    $('notice').textContent = message;
+    $('notice').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('notice').classList.remove('show'), 1800);
+  }
+  function background(id) {
+    if (!backgrounds.has(id)) backgrounds.set(id,art.backdrop(id));
+    return backgrounds.get(id);
+  }
+  function sceneSVG(doc, t, detail = false) {
+    const poses = motion.sample(doc,t);
+    let viewBox = '0 0 1000 490';
+    if (detail) {
+      // A closer shot makes small joint changes legible on the contact sheet.
+      const left = Math.min(poses.monkey.x, poses.princess.x) - 142;
+      const right = Math.max(poses.monkey.x, poses.princess.x) + 142;
+      const width = Math.min(1000,Math.max(725,right - left));
+      const height = width * .49;
+      const x = clamp((left + right - width) / 2,0,1000 - width);
+      const y = clamp(Math.max(poses.monkey.y,poses.princess.y) + 10 - height,0,490 - height);
+      viewBox = [x,y,width,height].join(' ');
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="' + viewBox + '">' +
+      background(doc.id) + cast.map(id => figures.render(id,poses[id])).join('') + '</svg>';
+  }
+  function imageURL(doc,t,detail = false) {
+    return URL.createObjectURL(new Blob([sceneSVG(doc,t,detail)],{type:'image/svg+xml;charset=utf-8'}));
+  }
+  function rangeFill(input) {
+    const percentage = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min));
+    input.style.setProperty('--fill', (percentage * 100) + '%');
+  }
+
+  const fields = parameters.map(([key, label, min, max, unit]) => {
+    const wrap = document.createElement('label');
+    wrap.className = 'parameter';
+    wrap.htmlFor = 'pose-' + key;
+    wrap.innerHTML = '<span class="param-head"><span>' + label + '</span><output aria-hidden="true"></output></span>' +
+      '<input type="range" id="pose-' + key + '" aria-label="' + label + '" step="1" min="' + min + '" max="' + max + '">';
+    $('pose-controls').append(wrap);
+    const input = wrap.querySelector('input');
+    input.addEventListener('input', () => {
+      const value = Number(input.value);
+      beginEdit();
+      const poses = motion.sample(scene,time);
+      poses[actor][key] = value;
+      motion.upsertFrame(scene,time,poses);
+      paint();
+    });
+    input.addEventListener('change', finishEdit);
+    input.addEventListener('blur', finishEdit);
+    return {key, unit, input, output:wrap.querySelector('output')};
+  });
+
+  const liveFigures = {};
+  for (const id of cast) {
+    const group = document.createElementNS('http://www.w3.org/2000/svg','g');
+    group.dataset.figure = id;
+    group.innerHTML = figures.render(id, neutral);
+    liveFigures[id] = group;
+    $('actors').append(group);
+    const crop = id === 'monkey' ? '-50 -278 95 95' : '-54 -295 100 100';
+    document.querySelector('.portrait.' + id).innerHTML = '<svg viewBox="' + crop + '" aria-hidden="true">' + figures.render(id,neutral) + '</svg>';
+  }
+  function paint() {
+    const poses = motion.sample(scene,time);
+    for (const id of cast) figures.update(liveFigures[id], id, poses[id]);
+    for (const {key,unit,input,output} of fields) {
+      const value = Math.round(poses[actor][key]);
+      input.value = value;
+      output.textContent = (value > 0 && unit ? '+' : '') + value + unit;
+      rangeFill(input);
+    }
+    $('time-now').textContent = time.toFixed(1);
+    $('scrubber').value = time;
+    rangeFill($('scrubber'));
+    const at = currentIndex();
+    [...$('frame-list').children].forEach((el,i) => el.setAttribute('aria-current', String(i === at)));
+    $('delete-frame').disabled = playing || at <= 0 || at === scene.frames.length - 1;
+    $('add-frame').disabled = playing || at >= 0;
+    $('add-frame').title = at >= 0 ? '此刻已有关键帧' : '在当前时刻插入关键帧';
+  }
+
+  function refreshFrames() {
+    const next = new Map();
+    const row = document.createDocumentFragment();
+    for (const f of scene.frames) {
+      const key = scene.id + ':' + JSON.stringify(f);
+      const url = frameThumbs.get(key) || imageURL(scene,f.time,true);
+      next.set(key,url);
+      const b = document.createElement('button');
+      b.className = 'frame';
+      b.title = f.time.toFixed(1) + ' 秒';
+      b.setAttribute('aria-label', b.title + '关键帧');
+      b.dataset.time = f.time;
+      b.innerHTML = '<img alt="" draggable="false"><span class="frame-meta"><span>' + f.time.toFixed(1) + ' s</span><span class="frame-diamond"></span></span>';
+      b.firstChild.src = url;
+      row.append(b);
+    }
+    const focusedTime = document.activeElement?.closest('.frame')?.dataset.time;
+    $('frame-list').replaceChildren(row);
+    if (focusedTime !== undefined) {
+      $('frame-list').querySelector('[data-time="' + focusedTime + '"]')?.focus({preventScroll:true});
+    }
+    for (const [key,url] of frameThumbs) if (!next.has(key)) URL.revokeObjectURL(url);
+    frameThumbs = next;
+    $('frame-count').textContent = scene.frames.length + ' 帧';
+    $('undo').disabled = !undoStack.length;
+    $('redo').disabled = !redoStack.length;
+    paint();
+  }
+  function persist() {
+    sessionScenes.set(scene.id, scene);
+    const ok = motion.saveScene(scene);
+    saveResults.set(scene.id,ok);
+    $('save-status').lastElementChild.textContent = ok ? '已保存到本机' : '浏览器存储不可用 · 仅本次保留';
+  }
+  function snapshot() {
+    return { json:JSON.stringify(scene), time };
+  }
+  function beginEdit() {
+    if (editBefore) return;
+    pause();
+    time = roundTime(time);
+    editBefore = snapshot();
+  }
+  function finishEdit() {
+    if (!editBefore) return;
+    if (JSON.stringify(scene) !== editBefore.json) {
+      undoStack.push(editBefore);
+      if (undoStack.length > 80) undoStack.shift();
+      redoStack = [];
+      persist();
+    }
+    editBefore = null;
+    refreshFrames();
+  }
+  function restore(from,to) {
+    if (!from.length) return;
+    pause();
+    const saved = from.pop();
+    to.push(snapshot());
+    scene = JSON.parse(saved.json);
+    time = saved.time;
+    persist();
+    refreshFrames();
+  }
+  $('undo').onclick = () => restore(undoStack,redoStack);
+  $('redo').onclick = () => restore(redoStack,undoStack);
+  $('add-frame').onclick = () => {
+    beginEdit();
+    motion.upsertFrame(scene,time,motion.sample(scene,time));
+    finishEdit();
+    notice('已加入关键帧');
+  };
+  $('delete-frame').onclick = () => {
+    beginEdit();
+    motion.deleteFrame(scene,time);
+    finishEdit();
+    notice('已删除关键帧');
+  };
+  function seek(t) {
+    pause();
+    time = clamp(roundTime(t),0,scene.duration);
+    paint();
+  }
+  $('frame-list').onclick = e => {
+    const b = e.target.closest('[data-time]');
+    if (b) seek(Number(b.dataset.time));
+  };
+  $('scrubber').oninput = () => seek(Number($('scrubber').value));
+
+  function selectActor(id) {
+    actor = id;
+    for (const el of document.querySelectorAll('[data-actor]')) el.setAttribute('aria-pressed',String(el.dataset.actor === id));
+    paint();
+  }
+  document.querySelectorAll('[data-actor]').forEach(el => el.onclick = () => selectActor(el.dataset.actor));
+  function stagePoint(e) {
+    return new DOMPoint(e.clientX,e.clientY).matrixTransform($('stage').getScreenCTM().inverse());
+  }
+  $('stage').addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const target = e.target.closest('[data-figure]');
+    if (!target) return;
+    pause();
+    time = roundTime(time);
+    selectActor(target.dataset.figure);
+    const point = stagePoint(e);
+    drag = { pointer:e.pointerId, point, pose:motion.sample(scene,time)[actor] };
+    $('stage').setPointerCapture(e.pointerId);
+    $('stage').classList.add('dragging');
+    e.preventDefault();
+  });
+  $('stage').addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    const point = stagePoint(e);
+    const dx = point.x - drag.point.x;
+    const dy = point.y - drag.point.y;
+    if (!editBefore && Math.hypot(dx,dy) < 2) return;
+    beginEdit();
+    const poses = motion.sample(scene,time);
+    poses[actor].x = Math.round(drag.pose.x + dx);
+    poses[actor].y = Math.round(drag.pose.y + dy);
+    motion.upsertFrame(scene,time,poses);
+    paint();
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    drag = null;
+    $('stage').classList.remove('dragging');
+    finishEdit();
+  }
+  for (const event of ['pointerup','pointercancel','lostpointercapture']) $('stage').addEventListener(event,endDrag);
+
+  function playButton() {
+    const label = playing ? '暂停' : '播放';
+    $('play').innerHTML = icon(playing ? 'pause' : 'play');
+    $('play').setAttribute('aria-label',label);
+    $('play').title = label + '（空格键）';
+  }
+  function pause() {
+    if (!playing) return;
+    playing = false;
+    cancelAnimationFrame(animation);
+    time = roundTime(time);
+    playButton();
+    paint();
+  }
+  function tick(now) {
+    if (!playing) return;
+    time = (now - startClock)/1000;
+    if (time >= scene.duration) {
+      if (!looping) { time = scene.duration; pause(); return; }
+      time %= scene.duration;
+      startClock = now - time * 1000;
+    }
+    paint();
+    animation = requestAnimationFrame(tick);
+  }
+  function togglePlay() {
+    if (playing) { pause(); return; }
+    finishEdit();
+    if (time >= scene.duration) time = 0;
+    startClock = performance.now() - time * 1000;
+    playing = true;
+    playButton();
+    animation = requestAnimationFrame(tick);
+  }
+  $('play').onclick = togglePlay;
+  $('loop').onclick = () => {
+    looping = !looping;
+    $('loop').setAttribute('aria-pressed',String(looping));
+    notice(looping ? '已开启循环' : '播放至末帧后停止');
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  window.addEventListener('pagehide',finishEdit);
+
+  function expanded() { return !!document.fullscreenElement || $('theatre').classList.contains('expanded'); }
+  function showExpandIcon() {
+    const label = expanded() ? '退出全屏' : '舞台全屏';
+    $('fullscreen').setAttribute('aria-label',label);
+    $('fullscreen').title = label;
+    $('fullscreen').innerHTML = icon(expanded() ? 'collapse' : 'expand');
+  }
+  $('fullscreen').onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if ($('theatre').classList.contains('expanded')) $('theatre').classList.remove('expanded');
+      else if ($('theatre').requestFullscreen) await $('theatre').requestFullscreen();
+      else $('theatre').classList.add('expanded');
+    } catch { $('theatre').classList.toggle('expanded'); }
+    showExpandIcon();
+  };
+  document.addEventListener('fullscreenchange',showExpandIcon);
+
+  function openScene(id) {
+    if (scene) {
+      finishEdit();
+      pause();
+      histories.set(scene.id, {undoStack, redoStack});
+    }
+    scene = sessionScenes.get(id) || motion.loadScene(id);
+    const meta = sceneInfo(id);
+    time = 0;
+    undoStack = histories.get(id)?.undoStack || [];
+    redoStack = histories.get(id)?.redoStack || [];
+    $('scene-title').textContent = meta.name;
+    $('synopsis').textContent = meta.synopsis;
+    $('act-seal').textContent = acts[motion.scenes.indexOf(meta)];
+    $('time-end').textContent = scene.duration.toFixed(1) + ' s';
+    $('scrubber').max = scene.duration;
+    $('backdrop').innerHTML = background(id);
+    $('save-status').lastElementChild.textContent = saveResults.has(id)
+      ? (saveResults.get(id) ? '已保存到本机' : '浏览器存储不可用 · 仅本次保留')
+      : '改动自动保存到本机';
+    refreshFrames();
+  }
+  function showDialog(id) { pause(); $(id).showModal(); }
+  $('guide-open').onclick = () => showDialog('guide-dialog');
+  $('scenes-open').onclick = () => {
+    const list = $('scene-list');
+    list.replaceChildren();
+    motion.scenes.forEach((meta,i) => {
+      const doc = sessionScenes.get(meta.id) || motion.loadScene(meta.id);
+      const url = imageURL(doc,0);
+      optionURLs.push(url);
+      const b = document.createElement('button');
+      b.className = 'scene-option';
+      b.setAttribute('aria-current', String(meta.id === scene.id));
+      b.innerHTML = '<img alt=""><span><strong>' + meta.name + '</strong><small>' + acts[i] + ' · ' + doc.duration.toFixed(1) + ' 秒</small></span>' + (meta.id === scene.id ? icon('check') : '');
+      b.firstChild.src = url;
+      b.onclick = () => { $('scene-dialog').close(); if (meta.id !== scene.id) openScene(meta.id); };
+      list.append(b);
+    });
+    $('reset-scene').disabled = JSON.stringify(scene) === JSON.stringify(motion.newScene(scene.id));
+    showDialog('scene-dialog');
+  };
+  $('reset-scene').onclick = () => {
+    beginEdit();
+    scene = motion.newScene(scene.id);
+    time = 0;
+    finishEdit();
+    $('scene-dialog').close();
+    notice('已恢复本折原谱，可撤销');
+  };
+  $('scene-dialog').addEventListener('close', () => {
+    optionURLs.forEach(url => URL.revokeObjectURL(url));
+    optionURLs = [];
+  });
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.querySelector('.close').onclick = () => dialog.close();
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  });
+
+  function format() { return document.querySelector('input[name=format]:checked').value; }
+  function clearDownload() {
+    if (downloadURL) URL.revokeObjectURL(downloadURL);
+    downloadURL = '';
+    $('download-again').hidden = true;
+    $('download-again').removeAttribute('href');
+    $('export-status').textContent = '';
+    $('export-start').lastElementChild.textContent = format() === 'gif' ? '导出动图' : '导出剧照';
+  }
+  $('export-open').onclick = () => {
+    pause();
+    if (!exporting) {
+      exportSelection = { doc:JSON.parse(JSON.stringify(scene)), time };
+      $('export-scene-name').textContent = sceneInfo(exportSelection.doc.id).name;
+      clearDownload();
+    }
+    showDialog('export-dialog');
+  };
+  document.querySelectorAll('input[name=format]').forEach(el => el.onchange = clearDownload);
+  $('export-start').onclick = async () => {
+    if (exporting) return;
+    clearDownload();
+    const type = format();
+    const { doc, time:stillTime } = exportSelection;
+    const progress = $('export-progress');
+    exporting = true;
+    $('export-start').disabled = true;
+    document.querySelector('.formats').disabled = true;
+    progress.value = 0;
+    progress.hidden = type !== 'gif';
+    $('export-status').textContent = type === 'gif' ? '正在逐帧制作用于循环播放的动图…' : '正在制作剧照…';
+    try {
+      const blob = type === 'gif' ? await window.ShadowExport.gif({
+        duration:doc.duration, renderAt:t => sceneSVG(doc,t), onProgress:n => { progress.value = n; }
+      }) : await window.ShadowExport.png(sceneSVG(doc,stillTime));
+      downloadURL = URL.createObjectURL(blob);
+      const link = $('download-again');
+      link.href = downloadURL;
+      link.download = '幕间-' + sceneInfo(doc.id).name + (type === 'png' ? '-' + stillTime.toFixed(1) + 's' : '') + '.' + type;
+      link.hidden = false;
+      link.click();
+      $('export-status').textContent = '文件已生成，可再次下载。';
+    } catch {
+      $('export-status').textContent = '这次导出失败，可重试。';
+    } finally {
+      exporting = false;
+      progress.hidden = true;
+      $('export-start').disabled = false;
+      document.querySelector('.formats').disabled = false;
+    }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
+    if (e.key === 'Escape' && $('theatre').classList.contains('expanded')) {
+      $('theatre').classList.remove('expanded'); showExpandIcon(); return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) restore(redoStack,undoStack); else restore(undoStack,redoStack);
+      return;
+    }
+    const range = e.target.matches('input[type=range]');
+    if (e.code === 'Space' && (range || e.target.closest('.frame') || !e.target.closest('input,textarea,select,button,a'))) {
+      e.preventDefault();
+      if (!e.repeat) togglePlay();
+      return;
+    }
+    if (e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const frames = e.key === 'ArrowLeft' ? [...scene.frames].reverse() : scene.frames;
+      const frame = frames.find(f => e.key === 'ArrowLeft' ? f.time < time - .001 : f.time > time + .001);
+      if (frame) {
+        seek(frame.time);
+        $('frame-list').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      }
+    }
+  });
+  openScene('borrow');
+})();
+
+</script>
+</body>
+</html>
