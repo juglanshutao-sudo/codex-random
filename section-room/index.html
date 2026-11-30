@@ -1,0 +1,1985 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <title>透物室 · Section Room</title>
+    <style>:root {
+  color-scheme: light;
+  --paper: #f5f2e9;
+  --ink: #202820;
+  --muted: #5c6357;
+  --rule: #c7c8b9;
+  --accent: #9c4428;
+  --scope: #141d1c;
+  --mono: "IBM Plex Mono", "Liberation Mono", Consolas, monospace;
+  --serif: "STIX Two Text", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif;
+  --sans: "Instrument Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ca713e;
+  outline-offset: 4px;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button svg,
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+
+.page {
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
+}
+
+.mast {
+  border-bottom: 1px solid var(--rule);
+}
+
+.mast-inner,
+.brand,
+.header-actions,
+.text-button,
+.outline-button,
+.view-label,
+.view-switch,
+.scope-foot,
+.scope-foot > div,
+.section-heading,
+.scan-actions button,
+.record-head,
+.record-foot,
+.minor-button,
+.intro-title,
+.dialog-heading,
+.profile-caption {
+  display: flex;
+  align-items: center;
+}
+
+.mast-inner {
+  height: 68px;
+  justify-content: space-between;
+}
+
+.brand {
+  font: 700 17px/1 var(--serif);
+  letter-spacing: .1em;
+  gap: 10px;
+}
+
+.brand-seal {
+  width: 33px;
+  height: 35px;
+  color: var(--accent);
+}
+
+.header-actions {
+  gap: 24px;
+}
+
+.text-button,
+.outline-button,
+.minor-button {
+  gap: 8px;
+  font-size: 13px;
+}
+
+.outline-button {
+  border: 1px solid #898e80;
+  padding: 6px 15px;
+  border-radius: 3px;
+  min-height: 35px;
+}
+
+.outline-button:hover,
+.secondary:hover:not(:disabled) {
+  background: #e4e3d8;
+}
+
+.text-button:hover,
+.minor-button:hover {
+  color: var(--accent);
+}
+
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0 25px;
+}
+
+.intro-title {
+  gap: 22px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.intro h1 {
+  font: 650 clamp(46px, 4.3vw, 66px)/1.22 var(--serif);
+  letter-spacing: .01em;
+}
+
+.intro-title > span {
+  font: italic 32px/1.1 Georgia, "Times New Roman", serif;
+  color: #7e4c33;
+  letter-spacing: -.035em;
+}
+
+.intro p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 4px;
+  text-wrap: balance;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(302px, 1fr);
+  column-gap: 32px;
+  align-items: stretch;
+}
+
+.observation {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  color: #eee7ce;
+  background: var(--scope);
+  border: 1px solid #222e29;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.scope-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 20px;
+  background: #202a25;
+  border-bottom: 1px solid #3f473d;
+}
+
+.view-label {
+  gap: 9px;
+}
+
+.amber-dot {
+  width: 7px;
+  height: 7px;
+  background: #edb963;
+  border-radius: 100%;
+}
+
+.scope-head h2 {
+  font-size: 14px;
+  letter-spacing: .08em;
+  font-weight: 600;
+}
+
+.view-switch {
+  border: 1px solid #505548;
+  border-radius: 3px;
+  padding: 2px;
+}
+
+.view-switch button {
+  font-size: 12px;
+  color: #c7caba;
+  padding: 4px 12px;
+  border-radius: 1px;
+}
+
+.view-switch button[aria-pressed=true] {
+  background: #e6dfc8;
+  color: #263025;
+}
+
+.view-switch button:hover:not([aria-pressed=true]) {
+  background: #344337;
+}
+
+.scope-stage {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 310px;
+}
+
+canvas {
+  display: block;
+}
+
+.scope-stage canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.scope-stamp,
+.window-code {
+  position: absolute;
+  top: 20px;
+  z-index: 1;
+  pointer-events: none;
+  font: 10px/1.5 var(--mono);
+  letter-spacing: .09em;
+  color: #acb2a1;
+}
+
+.scope-stamp {
+  left: 22px;
+  display: grid;
+  gap: 1px;
+}
+
+.scope-stamp span:first-child {
+  color: #e9bc76;
+}
+
+.window-code {
+  right: 22px;
+}
+
+.scope-foot {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 20px;
+  background: #202a25;
+  border-top: 1px solid #3f473d;
+  line-height: 1.25;
+}
+
+.scope-foot > div {
+  gap: 10px;
+}
+
+#spec-en {
+  font: italic 19px/1 Georgia, serif;
+  color: #e1dcc5;
+}
+
+.spec-title {
+  font: 600 15px var(--serif);
+  color: #eee7ce;
+  border-right: 1px solid #576154;
+  padding-right: 12px;
+}
+
+.scale {
+  font-size: 10px;
+  color: #c0c3b5;
+}
+
+.scale i {
+  width: 51px;
+  height: 5px;
+  background: linear-gradient(to right, #26302a, #946132, #f9dca3);
+}
+
+.empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-size: 15px;
+  color: #ddd9c2;
+  letter-spacing: .06em;
+}
+
+.acquisition {
+  border-top: 2px solid var(--ink);
+  min-width: 0;
+  padding: 12px 0 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-heading,
+.record-head,
+.profile-caption,
+.record-foot,
+.angle-label,
+.dialog-heading {
+  justify-content: space-between;
+}
+
+.section-heading h2,
+.cabinet h2,
+.dialog-heading+h2 {
+  font: 700 24px/1.5 var(--serif);
+  letter-spacing: .045em;
+}
+
+.section-heading > span,
+.cabinet-label > span,
+.classification {
+  font: 10px/1.4 var(--mono);
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.angle-label {
+  display: flex;
+  align-items: baseline;
+  margin-top: 9px;
+}
+
+.angle-label label,
+.record-head h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.angle-label output {
+  font: 34px/1.25 var(--mono);
+  color: var(--accent);
+  letter-spacing: -.075em;
+}
+
+input[type=range] {
+  --position: 15%;
+  appearance: none;
+  background: linear-gradient(to right, var(--accent) 0 var(--position), #c7c9ba var(--position) 100%) center/100% 2px no-repeat;
+  width: 100%;
+  height: 22px;
+  margin: 1px 0 0;
+  cursor: pointer;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 17px;
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  outline: 1px solid var(--accent);
+  border-radius: 2px;
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 10px;
+  height: 13px;
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  outline: 1px solid var(--accent);
+  border-radius: 2px;
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  font: 10px var(--mono);
+  color: var(--muted);
+}
+
+.profile-caption {
+  font-size: 12px;
+  margin: 14px 0 5px;
+  color: var(--muted);
+}
+
+#measured {
+  font-size: 11px;
+  color: #695d4b;
+}
+
+.profile-box,
+.sino-row {
+  background: var(--scope);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.profile-box canvas {
+  height: 62px;
+  width: 100%;
+}
+
+.scan-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 14px 0 16px;
+}
+
+.scan-actions button {
+  justify-content: center;
+  gap: 8px;
+  border-radius: 3px;
+  font-size: 14px;
+  min-height: 40px;
+  font-weight: 600;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff6e4;
+}
+
+.primary:hover:not(:disabled) {
+  background: #80371f;
+}
+
+.primary:disabled {
+  background: #626957;
+}
+
+.secondary {
+  border: 1px solid #959986;
+  background: transparent;
+}
+
+.secondary:disabled {
+  color: #656d60;
+  border-color: #b9bcad;
+}
+
+.record-head {
+  border-top: 1px solid var(--rule);
+  padding: 13px 0 7px;
+  align-items: baseline;
+}
+
+.record-head > span {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+
+.record-head strong {
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.sino-row {
+  display: flex;
+  align-items: stretch;
+  padding: 4px 7px 4px 6px;
+}
+
+.sino-row canvas {
+  width: 100%;
+  height: 106px;
+}
+
+.record-foot {
+  min-height: 29px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.minor-button {
+  font-size: 12px;
+  padding: 6px 0 6px 10px;
+}
+
+.minor-button svg {
+  width: 13px;
+  height: 13px;
+}
+
+.feedback {
+  font-size: 12px;
+  color: #72503d;
+  min-height: 18px;
+  margin-top: auto;
+}
+
+.cabinet {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 0 28px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+}
+
+.cabinet-label > span {
+  display: block;
+  margin-top: 1px;
+}
+
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.specimen {
+  position: relative;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 8px 10px;
+  min-height: 70px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.specimen[aria-pressed=true] {
+  border-color: var(--accent);
+  background: #eee7d6;
+}
+
+.specimen:hover {
+  border-color: #908777;
+}
+
+.specimen canvas {
+  width: 51px;
+  height: 51px;
+  flex-shrink: 0;
+}
+
+.specimen .caption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.specimen b {
+  font: 650 17px var(--serif);
+}
+
+.specimen small {
+  font: italic 13px Georgia, serif;
+  color: #666857;
+}
+
+.specimen .num {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  font: 10px var(--mono);
+  color: #777c69;
+}
+
+.specimen[aria-pressed=true] .num {
+  color: var(--accent);
+}
+
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(480px, calc(100% - 32px));
+  padding: 24px 28px 27px;
+  border: 1px solid #626857;
+  border-radius: 5px;
+  box-shadow: 0 22px 80px #10181340;
+}
+
+dialog::backdrop {
+  background: #0f1814aa;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+}
+
+.dialog-heading {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 16px;
+}
+
+dialog h2 {
+  margin-bottom: 12px;
+}
+
+dialog p,
+dialog li {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+dialog ol {
+  padding-left: 1.4em;
+}
+
+dialog li {
+  padding-left: 3px;
+  margin: .6em 0;
+}
+
+.guide-note {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (min-width: 1450px) {
+  .scope-stage {
+    min-height: 390px;
+  }
+
+  .acquisition {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 1100px) {
+  .page {
+    width: calc(100% - 64px);
+  }
+
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 23px 0 18px;
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .workbench {
+    column-gap: 22px;
+    grid-template-columns: minmax(0, 1.65fr) minmax(275px, 1fr);
+  }
+
+  .cabinet {
+    grid-template-columns: 95px 1fr;
+  }
+
+  .specimens {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: calc(100% - 32px);
+  }
+
+  .mast-inner {
+    height: 53px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 15px;
+    gap: 6px;
+  }
+
+  .brand-seal {
+    width: 26px;
+    height: 31px;
+  }
+
+  .text-button,
+  .outline-button {
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .outline-button {
+    padding: 4px 9px;
+  }
+
+  .intro {
+    gap: 7px;
+    padding: 20px 0 16px;
+  }
+
+  .intro-title {
+    gap: 13px;
+  }
+
+  .intro-title > span {
+    font-size: 25px;
+  }
+
+  .intro h1 {
+    font-size: 43px;
+  }
+
+  .intro p {
+    font-size: 13px;
+  }
+
+  .workbench {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .scope-stage {
+    flex: none;
+    height: clamp(250px, 64vw, 370px);
+    min-height: 0;
+  }
+
+  .scope-head {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .scope-head h2 {
+    font-size: 13px;
+  }
+
+  .scope-foot {
+    padding: 9px 12px;
+  }
+
+  .scope-stamp,
+  .window-code {
+    top: 10px;
+    font-size: 8px;
+  }
+
+  .scope-stamp {
+    left: 11px;
+  }
+
+  .window-code {
+    right: 11px;
+  }
+
+  .view-switch button {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .acquisition {
+    padding-top: 8px;
+  }
+
+  .angle-label {
+    margin-top: 4px;
+  }
+
+  .section-heading h2,
+  .cabinet h2 {
+    font-size: 21px;
+  }
+
+  .profile-box canvas {
+    height: 55px;
+  }
+
+  .cabinet {
+    grid-template-columns: 1fr;
+    margin-top: 18px;
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .cabinet-label {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .specimen {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 7px 8px 9px;
+  }
+
+  .specimen canvas {
+    width: 44px;
+    height: 44px;
+  }
+
+  .specimen b {
+    font-size: 15px;
+  }
+
+  .specimen small {
+    font-size: 11px;
+  }
+
+  .specimens {
+    gap: 6px;
+  }
+
+  .scope-foot #spec-en {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 370px) {
+  .page {
+    width: calc(100% - 24px);
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .intro-title > span {
+    font-size: 22px;
+  }
+
+  .view-switch button {
+    padding-inline: 6px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+}
+
+.window-code {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  font-size: 10px;
+}
+
+.window-code strong {
+  font: 16px/1 var(--mono);
+  color: #e4ba7d;
+  letter-spacing: .02em;
+}
+
+.section-heading .progress-count {
+  letter-spacing: 0;
+  font: 12px var(--sans);
+}
+
+.progress-count strong {
+  font: 500 19px var(--mono);
+  color: var(--accent);
+}
+
+.record-head > span {
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+button:disabled.outline-button,
+button:disabled.minor-button {
+  opacity: .5;
+}
+
+@media (max-width: 760px) {
+  .scope-stage canvas {
+    top: 25px;
+    height: calc(100% - 25px);
+  }
+
+  .scope-stamp,
+  .window-code {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    top: 8px;
+  }
+
+  .window-code {
+    font-size: 9px;
+  }
+
+  .window-code strong {
+    font-size: 12px;
+  }
+
+  .scope-stage {
+    height: clamp(270px, 70vw, 385px);
+  }
+
+  .header-actions button {
+    min-height: 38px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-guide" viewBox="0 0 24 24">
+          <path d="M3 5.5c3-1.2 6-.7 9 1.2 3-1.9 6-2.4 9-1.2V19c-3-1.3-6-.8-9 1-3-1.8-6-2.3-9-1zM12 7v13"/>
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </symbol>
+        <symbol id="i-rotate" viewBox="0 0 24 24">
+          <path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/>
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14"/>
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/>
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <path d="M8 5v14M16 5v14" stroke-width="3"/>
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="m5 5 14 14M5 19 19 5"/>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m4 12 5 5L20 6" stroke-width="2"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="mast">
+      <div class="page mast-inner">
+        <div class="brand">
+          <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2.35">
+              <ellipse cx="20" cy="20" rx="12" ry="16" transform="rotate(34 20 20)"/>
+              <ellipse cx="20" cy="20" rx="7.5" ry="12.5" transform="rotate(34 20 20)"/>
+              <ellipse cx="20" cy="20" rx="3.2" ry="8.5" transform="rotate(34 20 20)"/>
+              <path d="M3 29 37 11" stroke-width="2.8"/>
+            </g>
+          </svg>
+          <span>切面档案馆</span>
+        </div>
+        <div class="header-actions">
+          <button id="guide-open" class="text-button"><svg><use href="#i-guide"/></svg>操作手册</button>
+          <button id="save" class="outline-button"><svg><use href="#i-save"/></svg>导出切片</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="title">
+        <div class="intro-title">
+          <h1 id="title">透物室</h1>
+          <span lang="en">Section Room</span>
+        </div>
+        <p>旋转探测器，采集不同角度的投影，<wbr>重建标本内部的切面。</p>
+      </section>
+
+      <div class="workbench">
+        <section class="observation" aria-label="切面观察窗">
+          <div class="scope-head">
+            <div class="view-label">
+              <span class="amber-dot"></span>
+              <h2>切面观察窗</h2>
+            </div>
+            <div class="view-switch" role="group" aria-label="显示方式">
+              <button id="recon-view" aria-pressed="true">重建切面</button>
+              <button id="model-view" aria-pressed="false">模型原貌</button>
+            </div>
+          </div>
+          <div class="scope-stage">
+            <div class="scope-stamp" aria-hidden="true">
+              <span id="plate-code"></span>
+              <span>192 × 192</span>
+            </div>
+            <div class="window-code">
+              <span>重建误差</span>
+              <strong id="rmse">—</strong>
+            </div>
+            <canvas id="scope" role="img" aria-label="当前二维切面"></canvas>
+            <div id="empty" class="empty" hidden>等待第一束投影</div>
+          </div>
+          <div class="scope-foot">
+            <div>
+              <strong class="spec-title" id="spec-name"></strong>
+              <span id="spec-en" lang="en"></span>
+            </div>
+            <div class="scale">
+              <span>低密度</span>
+              <i></i>
+              <span>高</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="acquisition" aria-labelledby="acq-title">
+          <div class="section-heading">
+            <h2 id="acq-title">投影采集</h2>
+            <span class="progress-count">已采集 <strong id="count">0</strong> / 90 个角度</span>
+          </div>
+          <div class="angle-label">
+            <label for="angle">探测角度</label>
+            <output for="angle" id="angle-value" aria-live="off"></output>
+          </div>
+          <input
+            id="angle"
+            type="range"
+            min="0"
+            max="178"
+            value="26"
+            step="2"
+            aria-label="探测角度"
+          >
+          <div class="range-ends">
+            <span>0°</span>
+            <span>90°</span>
+            <span>178°</span>
+          </div>
+          <div class="profile-caption">
+            <span>当前角度的投影</span>
+            <span id="measured"></span>
+          </div>
+          <div class="profile-box">
+            <canvas id="profile" role="img" aria-label="当前角度的一维探测器读数曲线"></canvas>
+          </div>
+          <div class="scan-actions">
+            <button class="primary" id="scan">
+              <svg><use id="scan-icon" href="#i-play"/></svg>
+              <span id="scan-label">连续扫描</span>
+            </button>
+            <button id="capture" class="secondary">
+              <svg><use href="#i-plus"/></svg>
+              <span id="capture-label">采集此角度</span>
+            </button>
+          </div>
+          <div class="record-head">
+            <h3>角度投影图</h3>
+            <span lang="en">SINOGRAM</span>
+          </div>
+          <div class="sino-row">
+            <canvas id="sinogram" role="img" aria-label="已采集的投影，每行对应一个角度"></canvas>
+          </div>
+          <div class="record-foot">
+            <span>每一行对应一次采集</span>
+            <button id="reset" class="minor-button"><svg><use href="#i-rotate"/></svg>清空采集</button>
+          </div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="cabinet" aria-labelledby="cabinet-title">
+        <div class="cabinet-label">
+          <h2 id="cabinet-title">标本柜</h2>
+          <span lang="en">SPECIMENS</span>
+        </div>
+        <div id="specimens" class="specimens" role="group" aria-label="选择合成标本"></div>
+      </section>
+    </main>
+
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="dialog-heading">
+        <span class="classification">FIELD MANUAL</span>
+        <button aria-label="关闭手册" class="icon-btn" id="guide-close">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <h2 id="guide-title">怎样看见内部？</h2>
+      <p>每条平行射线记录沿途累积的密度。一组射线只给出一条投影曲线。转动探测器，可以从另一侧测量同一个标本。</p>
+      <ol>
+        <li><strong>取一组投影。</strong>点「清空采集」，选择角度后点「采集此角度」。只有一个角度时，你会看见平行的条纹。</li>
+        <li><strong>补齐视角。</strong>点「连续扫描」逐步填满 90 个方向。观察放射状条纹逐渐减弱，再次点击可以暂停。</li>
+        <li><strong>核对内部。</strong>在观察窗切换「模型原貌」，与重建切面对照。「导出切片」保存当前显示的图像和采集信息。</li>
+      </ol>
+      <p class="guide-note">三件标本均为数学构造。实验采用无噪声的二维平行束和 Ram-Lak 滤波反投影。角度图从上到下排列，亮度代表投影强度。重建误差为所有像素与已知模型的均方根误差（RMSE），越接近零，整体越吻合。</p>
+    </dialog>
+
+    <script>(function () {
+  'use strict';
+
+  // Detector coordinates are measured in pixels along the detector normal.
+  // The same starting coordinate and steps keep projection and backprojection adjoint.
+  function geometry(n, bins, degrees) {
+    const radians = degrees * Math.PI / 180;
+    const cos = Math.cos(radians);
+    const sin = Math.sin(radians);
+    const dx = Math.abs(cos) < Number.EPSILON ? 0 : cos;
+    const dy = Math.abs(sin) < Number.EPSILON ? 0 : sin;
+    const origin = (bins - 1) / 2 - (n - 1) / 2 * (dx + dy);
+    return { dx, dy, origin };
+  }
+
+  function project(pixels, n, degrees) {
+    const minimum = Math.ceil(n * Math.SQRT2) + 2;
+    const bins = minimum % 2 ? minimum : minimum + 1;
+    const projection = new Float64Array(bins);
+    const { dx, dy, origin } = geometry(n, bins, degrees);
+    for (let y = 0; y < n; y++) {
+      const row = origin + y * dy;
+      for (let x = 0; x < n; x++) {
+        const position = row + x * dx;
+        const left = Math.floor(position);
+        const fraction = position - left;
+        const value = pixels[y * n + x];
+        projection[left] += value * (1 - fraction);
+        projection[left + 1] += value * fraction;
+      }
+    }
+    return projection;
+  }
+
+  function filter(projection) {
+    const bins = projection.length;
+    const filtered = Float64Array.from(projection, value => value * 0.25);
+    // Each pair of bins contributes both symmetric taps. Samples beyond the
+    // detector are zero, so a ray near the edge never wraps to the other side.
+    for (let k = 1; k < bins; k += 2) {
+      const weight = -1 / (Math.PI * k) ** 2;
+      for (let left = 0; left + k < bins; left++) {
+        const right = left + k;
+        filtered[left] += weight * projection[right];
+        filtered[right] += weight * projection[left];
+      }
+    }
+    return filtered;
+  }
+
+  function accumulate(sum, n, filtered, degrees) {
+    const { dx, dy, origin } = geometry(n, filtered.length, degrees);
+    for (let y = 0; y < n; y++) {
+      const row = origin + y * dy;
+      for (let x = 0; x < n; x++) {
+        const position = row + x * dx;
+        const left = Math.floor(position);
+        const fraction = position - left;
+        const a = filtered[left] ?? 0;
+        const b = filtered[left + 1] ?? 0;
+        sum[y * n + x] += a * (1 - fraction) + b * fraction;
+      }
+    }
+  }
+
+  function image(sum, count) {
+    if (count === 0) return new Float32Array(sum.length);
+    const scale = Math.PI / count;
+    return Float32Array.from(sum, value => value * scale);
+  }
+
+  function nextAngle(degrees) {
+    const measured = Array.from(degrees, degree => ((degree % 180) + 180) % 180);
+    let bestAngle = null;
+    let bestDistance = 0;
+    for (let candidate = 0; candidate < 180; candidate += 2) {
+      let nearest = 180;
+      for (const angle of measured) {
+        const separation = Math.abs(candidate - angle);
+        nearest = Math.min(nearest, separation, 180 - separation);
+      }
+      if (nearest > bestDistance) {
+        bestDistance = nearest;
+        bestAngle = candidate;
+      }
+    }
+    return bestAngle;
+  }
+
+  const api = { project, filter, accumulate, image, nextAngle };
+  globalThis.Tomo = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})();
+</script>
+    <script>(() => {
+  "use strict";
+
+  const TAU = 2 * Math.PI;
+  const items = [
+    { id: "nautilus", name: "鹦鹉螺", en: "Nautilus", note: "弯曲的隔壁沿螺旋排列，外圈留下宽大的住室。" },
+    { id: "agate", name: "条带玛瑙", en: "Banded agate", note: "深浅矿物带层层包围偏心的晶洞，纹路随岩壁起伏。" },
+    { id: "lotus", name: "莲蓬", en: "Lotus pod", note: "椭圆籽室散布在海绵组织里，部分籽室仍藏着莲子。" }
+  ];
+
+  const clamp = value => Math.max(0, Math.min(1, value));
+  function smooth(a, b, x) {
+    const t = clamp((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  }
+  function ridge(distance, width) {
+    return Math.exp(-((distance / width) ** 2));
+  }
+  function hash(x, y) {
+    let h = Math.imul(x, 0x1f1f1f1f) ^ Math.imul(y, 0x5a3c8969);
+    h = Math.imul(h ^ (h >>> 16), 0x45d9f3b);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  function noise(x, y) {
+    const i = Math.floor(x), j = Math.floor(y);
+    const u = smooth(0, 1, x - i), v = smooth(0, 1, y - j);
+    const top = hash(i, j) * (1 - u) + hash(i + 1, j) * u;
+    const bottom = hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u;
+    return top + (bottom - top) * v;
+  }
+
+  function nautilus(x, y) {
+    const dx = (x + 0.18) / 1.01, dy = y + 0.052;
+    const r = Math.hypot(dx, dy);
+    if (r < 0.012) return 0.66;
+    if (r > 1.13) return 0;
+
+    // Unwrap a logarithmic spiral. Every radius belongs to exactly one whorl.
+    const growth = 0.165, end = 0.91, outermost = 1.105;
+    const radialAngle = Math.log(r / outermost) / growth;
+    const angle = Math.atan2(dy, dx) - end;
+    const outerAngle = angle + TAU * Math.ceil((radialAngle - angle) / TAU);
+    const outer = outermost * Math.exp(growth * outerAngle);
+    const inner = outer * Math.exp(-TAU * growth);
+    const span = outer - inner;
+    const v = clamp((r - inner) / span);
+    const lip = -0.085 * Math.sin(Math.PI * v) + 0.044 * Math.sin(TAU * v);
+    const fromLip = (lip - outerAngle) * r;
+    if (fromLip < -0.008) return 0;
+
+    // The septa meet the spiral walls obliquely. Their spacing grows with the shell.
+    const arch = 0.42 * Math.sin(Math.PI * v) - 0.16 * (1 - v);
+    const chamber = (outerAngle + 1.13 - arch + 0.055 * Math.sin(outerAngle * 1.7)) / 0.34;
+    const lastWall = Math.min(0, Math.round(chamber));
+    const fromSeptum = (chamber - lastWall) * 0.34 * r;
+    const outerThickness = 0.009 + outer * 0.011;
+    const innerThickness = 0.007 + inner * 0.014;
+    const grain = noise(dx * 37, dy * 37);
+    const nacre = 0.5 + 0.5 * Math.cos(outerAngle * 43 + v * 10 + grain * 0.75);
+    let val = 0.115 + 0.095 * grain + 0.04 * nacre + 0.06 * (1 - v);
+    val += 0.10 * ridge(r - inner, span * 0.21 + 0.002);
+    val += 0.05 * ridge(r - outer, span * 0.16 + 0.002);
+    val += 0.15 * ridge(fromSeptum + 0.009, 0.013 + r * 0.021);
+    val += 0.58 * ridge(fromSeptum, 0.0045 + r * 0.012);
+    val += 0.53 * ridge(r - outer, outerThickness);
+    val += 0.52 * ridge(r - inner, innerThickness);
+    val += 0.16 * ridge(r - outer + outerThickness * 1.7, outerThickness * 0.46);
+    val += 0.58 * ridge(fromLip, 0.014);
+    const core = smooth(0.030, 0.073, r);
+    return clamp((val * core + 0.64 * (1 - core)) * smooth(-0.008, 0.002, fromLip));
+  }
+
+  function agate(x, y) {
+    const dx = (x + 0.012 + (y - 0.06) * 0.105) / 0.774, dy = (y - 0.052) / 0.669;
+    const a = Math.atan2(dy, dx), r = Math.hypot(dx, dy);
+    const edge = 1 + 0.065 * Math.sin(3 * a + 0.26) + 0.043 * Math.cos(5 * a + 0.7)
+      + 0.025 * Math.sin(7 * a - 0.8);
+    const d = r / edge;
+    if (d > 1) return 0;
+
+    // Trace the inner lacing around an off-centre, angular quartz pocket.
+    const cx = dx + 0.22, cy = dy + 0.10, ca = Math.atan2(cy, cx);
+    const crystalRadius = Math.hypot(cx, cy) / (1 + 0.16 * Math.sin(3 * ca + 0.7)
+      + 0.11 * Math.cos(5 * ca) + 0.055 * Math.sin(8 * ca - 0.2));
+    const blend = smooth(0.32, 0.98, d);
+    const fine = noise(42 * x, 42 * y);
+    const waviness = (noise(10 * x + 4, 10 * y) - 0.5) * 0.025;
+    const level = crystalRadius * (1 - blend) + d * blend + waviness * (1 - blend * 0.7);
+    const phase = level * 11.1 + 0.17 * Math.sin(level * 28) + 0.17 * Math.sin(level * 16 + 1);
+    const band = Math.cos(TAU * phase);
+    const thin = ridge(Math.sin(Math.PI * (phase + 0.16)), 0.29);
+    const veil = Math.cos(phase * 2.63 + 0.4);
+    let val = 0.36 + 0.16 * band + 0.10 * veil + 0.26 * thin
+      + 0.065 * Math.cos(phase * 3.1 * TAU) + 0.10 * fine;
+    // Small planar quartz faces end along straight Voronoi boundaries.
+    if (level < 0.43) {
+      const qx = (cx + cy * 0.35) * 14, qy = cy * 11;
+      let near = 5, next = 5, facet = 0;
+      for (let j = -1; j <= 1; j++) {
+        for (let i = -1; i <= 1; i++) {
+          const u = Math.floor(qx) + i, v = Math.floor(qy) + j;
+          const fx = qx - u - 0.18 - 0.64 * hash(u, v);
+          const fy = qy - v - 0.18 - 0.64 * hash(v, u + 36);
+          const dist = fx * fx + fy * fy;
+          if (dist < near) {
+            next = near;
+            near = dist;
+            facet = 0.18 + 0.37 * hash(u + 42, v) + 0.18 * fx - 0.22 * fy;
+          } else if (dist < next) next = dist;
+        }
+      }
+      const crystals = facet + 0.24 * ridge(next - near, 0.075)
+        + 0.12 * fine + 0.32 * ridge(level - 0.34, 0.085);
+      const transition = smooth(0.31, 0.43, level);
+      val = crystals * (1 - transition) + val * transition;
+    }
+    const rind = smooth(0.915, 0.955, d);
+    val = val * (1 - rind) + rind * (0.20 + 0.31 * fine + 0.15 * noise(x * 84, y * 84));
+    val += 0.34 * ridge(d - 0.934, 0.012) + 0.18 * ridge(d - 0.98, 0.010);
+    return clamp(val * smooth(1, 0.988, d));
+  }
+
+  // Position, semiaxes, rotation, and seed occupancy of the individual receptacles.
+  const sockets = [
+    [-0.37,-0.35,0.115,0.095,-0.65,0], [-0.07,-0.45,0.115,0.092,0.21,1],
+    [0.24,-0.40,0.108,0.095,0.72,1], [0.48,-0.22,0.087,0.123,-0.64,0],
+    [-0.54,-0.12,0.108,0.128,0.22,1], [-0.22,-0.15,0.103,0.122,0.88,1],
+    [0.065,-0.18,0.099,0.114,-0.68,0], [0.30,-0.075,0.089,0.116,-0.40,1],
+    [0.58,0.06,0.094,0.113,0.23,1], [-0.53,0.17,0.096,0.113,-0.62,0],
+    [-0.27,0.13,0.100,0.117,0.24,0], [0.015,0.09,0.112,0.112,-0.58,1],
+    [0.32,0.22,0.099,0.126,0.62,0], [-0.34,0.41,0.108,0.094,0.51,1],
+    [-0.06,0.36,0.102,0.120,0.15,1], [0.18,0.48,0.093,0.083,-0.42,1]
+  ].map(([x, y, rx, ry, angle, seed]) => ({ x, y, rx, ry, c: Math.cos(angle), s: Math.sin(angle), seed }));
+
+  function lotus(x, y) {
+    const dx = (x + 0.018 - y * 0.08) / 0.76, dy = (y - 0.012) / 0.68;
+    const a = Math.atan2(dy, dx), r = Math.hypot(dx, dy);
+    const edge = 1 + 0.050 * Math.sin(3 * a + 0.35) + 0.035 * Math.cos(5 * a + 0.6)
+      + 0.022 * Math.sin(7 * a - 0.5);
+    const d = r / edge;
+    if (d > 1) return 0;
+    const fine = noise(80 * x, 80 * y), spongy = noise(34 * x, 34 * y);
+    const veins = ridge(Math.sin(a * 16 + r * 1.2 + 2 * noise(x * 5, y * 5)), 0.18);
+    let val = 0.42 + 0.12 * fine + 0.18 * spongy + 0.095 * veins * r;
+    val -= 0.15 * smooth(0.58, 0.8, spongy);
+    val += 0.21 * ridge(d - 0.955, 0.02) - 0.15 * ridge(d - 0.99, 0.02);
+    for (const p of sockets) {
+      const sx = x - p.x, sy = y - p.y;
+      if (Math.abs(sx) > 0.17 || Math.abs(sy) > 0.17) continue;
+      const u = (sx * p.c + sy * p.s) / p.rx, v = (sy * p.c - sx * p.s) / p.ry;
+      const z = Math.hypot(u * (1 + 0.09 * v), v);
+      if (z > 1.3) continue;
+      val += 0.22 * ridge(z - 1.03, 0.115) - 0.12 * ridge(z - 1.19, 0.085);
+      const interior = smooth(1.01, 0.87, z);
+      let cavity = 0.065 + 0.085 * spongy + 0.15 * smooth(0.5, 0.98, z);
+      if (p.seed) {
+        const seed = Math.hypot((u + 0.08 + 0.08 * v * v) / 0.63, (v - 0.115) / 0.72);
+        cavity += 0.34 * smooth(1.06, 0.90, seed) + 0.17 * ridge(seed - 0.88, 0.12);
+        cavity -= 0.13 * ridge(u + 0.14 + 0.20 * v * v, 0.105) * smooth(0.83, 0.5, seed);
+      }
+      val = val * (1 - interior) + cavity * interior;
+    }
+    return clamp(val * smooth(1, 0.985, d));
+  }
+
+  const fields = { nautilus, agate, lotus };
+  function make(id, n) {
+    if (!Object.prototype.hasOwnProperty.call(fields, id)) throw new RangeError("Unknown specimen: " + id);
+    if (!Number.isInteger(n) || n < 1) throw new RangeError("Resolution must be a positive integer.");
+    const field = fields[id], pixels = new Float32Array(n * n);
+    // Average over the pixel footprint so thin walls survive acquisition at low resolution.
+    const offset = 0.5 / n;
+    for (let row = 0; row < n; row++) {
+      const y = 2 * (row + 0.5) / n - 1;
+      for (let col = 0; col < n; col++) {
+        const x = 2 * (col + 0.5) / n - 1;
+        pixels[row * n + col] = 0.25 * (field(x - offset, y - offset) + field(x + offset, y - offset)
+          + field(x - offset, y + offset) + field(x + offset, y + offset));
+      }
+    }
+    return pixels;
+  }
+
+  globalThis.Specimens = { items, make };
+  if (typeof module !== "undefined" && module.exports) module.exports = globalThis.Specimens;
+})();
+</script>
+    <script>(function () {
+  'use strict';
+
+  const charcoal = '#141d1c';
+  const gridInk = '#34423d';
+  const labelInk = '#9da99a';
+  const amber = '#e7b36b';
+  const buffers = new WeakMap();
+
+  // Use the same transfer function for every specimen and every exposure.
+  // Negative filter lobes are cool, zero is charcoal, and densities above one
+  // have a short ivory shoulder before saturation.
+  const density = palette([
+    [-0.40, 58, 75, 72], [-0.06, 35, 49, 46], [0, 20, 29, 28],
+    [0.035, 40, 46, 36], [0.12, 87, 78, 49], [0.30, 158, 125, 73],
+    [0.55, 210, 167, 99], [0.78, 240, 204, 143], [1, 251, 231, 190],
+    [1.40, 255, 249, 224]
+  ]);
+  // A projection value divided by the model width is in density units.
+  const integral = palette([
+    [0, 40, 48, 41], [0.025, 61, 63, 45], [0.09, 107, 88, 54],
+    [0.20, 157, 116, 65], [0.36, 213, 163, 93], [0.55, 248, 214, 151],
+    [1, 255, 244, 210]
+  ]);
+
+  function palette(stops) {
+    const steps = 1024;
+    const low = stops[0][0];
+    const scale = steps / (stops[stops.length - 1][0] - low);
+    const colors = new Uint8ClampedArray((steps + 1) * 4);
+    let segment = 0;
+    for (let i = 0; i <= steps; i++) {
+      const value = low + i / scale;
+      while (segment < stops.length - 2 && value > stops[segment + 1][0]) segment++;
+      const a = stops[segment], b = stops[segment + 1];
+      const t = (value - a[0]) / (b[0] - a[0]);
+      for (let c = 0; c < 3; c++) colors[i * 4 + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * t;
+      colors[i * 4 + 3] = 255;
+    }
+    return { colors, low, scale, steps };
+  }
+
+  function colorAt(map, value) {
+    return Math.max(0, Math.min(map.steps, Math.round(((Number.isFinite(value) ? value : 0) - map.low) * map.scale))) * 4;
+  }
+
+  function prepare(canvas) {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (w < 2 || h < 2) return null;
+    const dpr = Math.min(globalThis.devicePixelRatio || 1, 2);
+    const width = Math.round(w * dpr), height = Math.round(h * dpr);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(width / w, 0, 0, height / h, 0, 0);
+    ctx.fillStyle = charcoal;
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 1;
+    ctx.font = '9px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    return { ctx, w, h, dpr };
+  }
+
+  function buffer(canvas, width, height) {
+    let b = buffers.get(canvas);
+    if (!b || b.surface.width !== width || b.surface.height !== height) {
+      const surface = canvas.ownerDocument.createElement('canvas');
+      surface.width = width;
+      surface.height = height;
+      const ctx = surface.getContext('2d');
+      b = { surface, ctx, image: ctx.createImageData(width, height) };
+      buffers.set(canvas, b);
+    }
+    return b;
+  }
+
+  function stroke(ctx, x1, y1, x2, y2) {
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+  }
+
+  function scope(canvas, pixels, n, angle, mode) {
+    const view = prepare(canvas);
+    if (!view) return;
+    const { ctx, w, h } = view;
+    const pad = Math.max(4, Math.min(21, Math.round(Math.min(w, h) * 0.055)));
+    const size = Math.max(1, Math.min(w, h) - pad * 2);
+    const left = (w - size) / 2, top = (h - size) / 2;
+    if (n > 0 && pixels && pixels.length === n * n) {
+      const b = buffer(canvas, n, n);
+      const rgba = b.image.data;
+      for (let i = 0; i < pixels.length; i++) {
+        const c = colorAt(density, pixels[i]), p = i * 4;
+        rgba[p] = density.colors[c];
+        rgba[p + 1] = density.colors[c + 1];
+        rgba[p + 2] = density.colors[c + 2];
+        rgba[p + 3] = 255;
+      }
+      b.ctx.putImageData(b.image, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(b.surface, left, top, size, size);
+    }
+
+    ctx.strokeStyle = gridInk;
+    ctx.strokeRect(left - 0.5, top - 0.5, size + 1, size + 1);
+    ctx.beginPath();
+    for (let i = 1; i < 16; i++) {
+      const pos = i * size / 16;
+      const len = i % 4 === 0 ? 5 : 2;
+      stroke(ctx, left + pos, top - 1, left + pos, top - len - 1);
+      stroke(ctx, left + pos, top + size + 1, left + pos, top + size + len + 1);
+      stroke(ctx, left - 1, top + pos, left - len - 1, top + pos);
+      stroke(ctx, left + size + 1, top + pos, left + size + len + 1, top + pos);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = mode === 'model' ? '#c4c6ae' : '#8f9a85';
+    ctx.beginPath();
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        const x = w / 2 + sx * (size / 2 + 2), y = h / 2 + sy * (size / 2 + 2);
+        ctx.moveTo(x - sx * 8, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y - sy * 8);
+      }
+    }
+    ctx.stroke();
+
+    if (Number.isFinite(angle)) {
+      const rad = angle * Math.PI / 180;
+      const dx = Math.cos(rad), dy = Math.sin(rad);
+      const r = (size / 2 + 3) / Math.max(Math.abs(dx), Math.abs(dy));
+      const x = w / 2 + r * dx, y = h / 2 + r * dy;
+      ctx.strokeStyle = amber;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      stroke(ctx, x, y, x + dx * 8, y + dy * 8);
+      ctx.stroke();
+    }
+  }
+
+  // The projector reserves two guard bins and rounds up to an odd detector size.
+  function modelWidth(bins) {
+    return Math.max(1, Math.round((bins - 3) / Math.SQRT2));
+  }
+
+  function sinogram(canvas, byAngle, activeAngle) {
+    const view = prepare(canvas);
+    if (!view) return;
+    const { ctx, w, h, dpr } = view;
+    const left = 33, top = 6, width = w - left - 10, height = h - top * 2;
+    if (width < 1 || height < 1) return;
+    const rows = Math.max(1, Math.round(height * dpr));
+    const first = byAngle && byAngle.values().next().value;
+    if (first && first.length) {
+      const bins = first.length, n = modelWidth(bins);
+      const b = buffer(canvas, bins, rows);
+      const rgba = b.image.data;
+      // Missing angles are transparent, revealing the charcoal field. Rasterize
+      // collected angles individually so even a single exposure survives downsampling.
+      rgba.fill(0);
+      for (const [degrees, projection] of byAngle) {
+        if (degrees < 0 || degrees >= 180 || !projection || projection.length !== bins) continue;
+        const y = Math.min(rows - 1, Math.floor(degrees / 180 * rows));
+        const end = Math.min(rows, Math.max(y + 1, Math.floor((degrees + 2) / 180 * rows)));
+        for (let x = 0; x < bins; x++) {
+          const c = colorAt(integral, projection[x] / n), p = (y * bins + x) * 4;
+          rgba[p] = integral.colors[c];
+          rgba[p + 1] = integral.colors[c + 1];
+          rgba[p + 2] = integral.colors[c + 2];
+          rgba[p + 3] = 255;
+        }
+        for (let row = y + 1; row < end; row++) {
+          rgba.copyWithin(row * bins * 4, y * bins * 4, (y + 1) * bins * 4);
+        }
+      }
+      b.ctx.putImageData(b.image, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(b.surface, left, top, width, height);
+    }
+    ctx.strokeStyle = gridInk;
+    ctx.strokeRect(left - 0.5, top - 0.5, width + 1, height + 1);
+    ctx.fillStyle = labelInk;
+    ctx.fillText('0°', 4, top + 5);
+    ctx.fillText('178°', 4, top + height - 4);
+    if (Number.isFinite(activeAngle) && activeAngle >= 0 && activeAngle < 180) {
+      const y = top + (activeAngle + 1) * height / 180;
+      ctx.fillStyle = amber;
+      ctx.beginPath();
+      ctx.moveTo(left - 1, y);
+      ctx.lineTo(left - 6, y - 2.5);
+      ctx.lineTo(left - 6, y + 2.5);
+      ctx.fill();
+      ctx.fillRect(left + width + 2, y - 0.5, 4, 1);
+    }
+  }
+
+  function profile(canvas, projection) {
+    const view = prepare(canvas);
+    if (!view) return;
+    const { ctx, w, h } = view;
+    const left = 33, right = w - 10, top = 9, bottom = h - 10;
+    const width = right - left, height = bottom - top;
+    if (width < 1 || height < 1) return;
+    const bins = projection ? projection.length : 0;
+    let peak = 0;
+    for (let i = 0; i < bins; i++) {
+      if (Number.isFinite(projection[i])) peak = Math.max(peak, projection[i]);
+    }
+    const n = bins ? modelWidth(bins) : 192;
+    const step = Math.max(1, Math.round(n / 16));
+    const ceiling = Math.max(10, Math.ceil(peak / step)) * step;
+    ctx.strokeStyle = gridInk;
+    ctx.beginPath();
+    for (let i = 0; i <= 4; i++) {
+      const x = left + width * i / 4;
+      stroke(ctx, x, top, x, bottom + 2);
+    }
+    for (let i = 0; i <= 2; i++) {
+      const y = top + height * i / 2;
+      stroke(ctx, left - 2, y, right, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = labelInk;
+    ctx.fillText(String(ceiling), 4, top + 1);
+    ctx.fillText('0', 4, bottom - 1);
+    if (bins < 2) return;
+    const path = new Path2D();
+    for (let i = 0; i < bins; i++) {
+      const x = left + i * width / (bins - 1);
+      const value = Number.isFinite(projection[i]) ? Math.max(0, projection[i]) : 0;
+      const y = bottom - height * value / ceiling;
+      if (i === 0) path.moveTo(x, y);
+      else path.lineTo(x, y);
+    }
+    const area = new Path2D(path);
+    area.lineTo(right, bottom);
+    area.lineTo(left, bottom);
+    area.closePath();
+    ctx.fillStyle = 'rgba(222, 173, 103, 0.09)';
+    ctx.fill(area);
+    ctx.strokeStyle = amber;
+    ctx.lineWidth = 1.4;
+    ctx.lineJoin = 'round';
+    ctx.stroke(path);
+  }
+
+  globalThis.ScopeRender = { scope, sinogram, profile };
+})();
+</script>
+    <script>(() => {
+  'use strict';
+  const n = 192;
+  const totalViews = 90;
+  const $ = id => document.getElementById(id);
+  const initialStep = 4;
+  const sessions = new Map();
+  let samples;
+  const models = new Map();
+  let specimen, model, sum, reconstruction, preview;
+  let errorText;
+  let angle = 26;
+  let mode = 'recon';
+  let timer = null;
+  let renderFrame = 0;
+  let feedback = '';
+
+  function currentModel(item) {
+    if (!models.has(item.id)) models.set(item.id, Specimens.make(item.id, n));
+    return models.get(item.id);
+  }
+
+  function collect(deg) {
+    if (samples.has(deg)) return;
+    const projection = deg === angle && preview ? preview : Tomo.project(model, n, deg);
+    samples.set(deg, projection);
+    Tomo.accumulate(sum, n, Tomo.filter(projection), deg);
+  }
+
+  function refreshImage() {
+    reconstruction = Tomo.image(sum, samples.size);
+    if (samples.size === 0) {
+      errorText = '—';
+      return;
+    }
+    let squaredError = 0;
+    for (let i = 0; i < model.length; i++) squaredError += (reconstruction[i] - model[i]) ** 2;
+    errorText = Math.sqrt(squaredError / model.length).toFixed(3);
+  }
+
+  function setAngle(deg) {
+    angle = deg;
+    $('angle').value = String(angle);
+    $('angle').style.setProperty('--position', (angle / 178 * 100) + '%');
+    preview = samples.get(angle) || Tomo.project(model, n, angle);
+  }
+
+  function pause() {
+    if (timer !== null) clearInterval(timer);
+    timer = null;
+  }
+
+  function paint() {
+    const viewingModel = mode === 'model';
+    $('empty').hidden = samples.size > 0 || viewingModel;
+    $('scope').setAttribute('aria-label', specimen.name + (viewingModel ? '数学模型原貌' : '重建切面，已采集' + samples.size + '个角度'));
+    ScopeRender.scope($('scope'), viewingModel ? model : reconstruction, n, angle, mode);
+    ScopeRender.profile($('profile'), preview);
+    ScopeRender.sinogram($('sinogram'), samples, angle);
+  }
+
+  function schedulePaint() {
+    if (renderFrame) return;
+    renderFrame = requestAnimationFrame(() => {
+      renderFrame = 0;
+      paint();
+    });
+  }
+
+  function update() {
+    const running = timer !== null;
+    const complete = samples.size === totalViews;
+    const acquired = samples.has(angle);
+    $('angle-value').textContent = angle + '°';
+    $('measured').textContent = acquired ? '已采集' : '待采集';
+    $('capture').disabled = acquired || running;
+    $('capture-label').textContent = acquired ? '此角度已采集' : '采集此角度';
+    $('scan').disabled = complete;
+    $('scan-label').textContent = complete ? '扫描完成' : running ? '暂停扫描' : '连续扫描';
+    $('scan-icon').setAttribute('href', complete ? '#i-check' : running ? '#i-pause' : '#i-play');
+    $('reset').disabled = samples.size === 0 && !running;
+    $('save').disabled = mode === 'recon' && samples.size === 0;
+    $('count').textContent = samples.size;
+    $('recon-view').setAttribute('aria-pressed', mode === 'recon');
+    $('model-view').setAttribute('aria-pressed', mode === 'model');
+    $('rmse').textContent = errorText;
+    if ($('feedback').textContent !== feedback) $('feedback').textContent = feedback;
+    schedulePaint();
+  }
+
+  function choose(item) {
+    pause();
+    if (specimen) sessions.set(specimen.id, { samples, sum, mode, angle });
+    specimen = item;
+    model = currentModel(item);
+    const previous = sessions.get(item.id);
+    preview = null;
+    if (previous) {
+      samples = previous.samples;
+      sum = previous.sum;
+      mode = previous.mode;
+      setAngle(previous.angle);
+      feedback = '已恢复这件标本的采集记录。';
+    } else {
+      sum = new Float64Array(n * n);
+      samples = new Map();
+      mode = 'recon';
+      // Start halfway around the 2° grid, with 45 actual evenly spaced projections.
+      for (let deg = 0; deg < 180; deg += initialStep) collect(deg);
+      setAngle(26);
+      feedback = '已载入 45 个角度，可继续扫描。';
+    }
+    refreshImage();
+    const number = String(Specimens.items.indexOf(item) + 1).padStart(2, '0');
+    $('plate-code').textContent = 'PLATE ' + number;
+    $('spec-name').textContent = item.name;
+    $('spec-en').textContent = item.en;
+    document.querySelectorAll('.specimen').forEach(button => {
+      button.setAttribute('aria-pressed', button.dataset.specimen === item.id);
+    });
+    update();
+  }
+
+  function scanStep() {
+    const next = Tomo.nextAngle(samples.keys());
+    if (next !== null) {
+      setAngle(next);
+      collect(next);
+      refreshImage();
+    }
+    if (samples.size === totalViews) {
+      pause();
+      feedback = '90 个角度已齐，可与模型原貌对照。';
+    }
+    update();
+  }
+
+  function beginOrPause() {
+    if (timer !== null) {
+      pause();
+      feedback = '扫描暂停，可调整角度或继续扫描。';
+      update();
+      return;
+    }
+    if (samples.size === totalViews) return;
+    mode = 'recon';
+    feedback = '正在补齐不同方向的投影。';
+    timer = setInterval(scanStep, 110);
+    scanStep();
+  }
+
+  $('scan').addEventListener('click', beginOrPause);
+  $('capture').addEventListener('click', () => {
+    collect(angle);
+    refreshImage();
+    mode = 'recon';
+    feedback = samples.size === totalViews ? '90 个角度已齐，可与模型原貌对照。' : '已加入 ' + angle + '° 投影，切面已更新。';
+    update();
+  });
+  $('angle').addEventListener('input', event => {
+    pause();
+    setAngle(Number(event.target.value));
+    feedback = samples.has(angle) ? '这个角度的投影已记入切面。' : '当前曲线为预览，采集后将计入切面。';
+    update();
+  });
+  $('reset').addEventListener('click', () => {
+    pause();
+    samples.clear();
+    sum.fill(0);
+    refreshImage();
+    mode = 'recon';
+    setAngle(angle);
+    feedback = '记录已清空。先采一个角度，观察条纹。';
+    update();
+  });
+  for (const [id, value] of [['recon-view', 'recon'], ['model-view', 'model']]) {
+    $(id).addEventListener('click', () => {
+      mode = value;
+      if (value === 'model') {
+        pause();
+        feedback = specimen.note;
+      } else {
+        feedback = samples.size ? '当前切面由 ' + samples.size + ' 个方向的投影重建。' : '采一个角度，开始重建。';
+      }
+      update();
+    });
+  }
+
+  function makeSwatch(item) {
+    const size = 96;
+    const data = Specimens.make(item.id, size);
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    const out = ctx.createImageData(size, size);
+    for (let i = 0; i < data.length; i++) {
+      const val = data[i];
+      if (val <= 0) continue;
+      const offset = 4 * i;
+      out.data[offset] = 78;
+      out.data[offset + 1] = 61;
+      out.data[offset + 2] = 41;
+      out.data[offset + 3] = Math.min(240, 46 + 220 * Math.sqrt(val));
+    }
+    ctx.putImageData(out, 0, 0);
+    return canvas;
+  }
+
+  for (const [index, item] of Specimens.items.entries()) {
+    const button = document.createElement('button');
+    button.className = 'specimen';
+    button.dataset.specimen = item.id;
+    button.setAttribute('aria-label', '选择标本：' + item.name);
+    const label = document.createElement('span');
+    label.className = 'caption';
+    const cn = document.createElement('b'), en = document.createElement('small');
+    cn.textContent = item.name;
+    en.textContent = item.en;
+    en.lang = 'en';
+    label.append(cn, en);
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(index + 1).padStart(2, '0');
+    button.append(makeSwatch(item), label, num);
+    button.addEventListener('click', () => {
+      if (specimen.id !== item.id) choose(item);
+    });
+    $('specimens').append(button);
+  }
+
+  function exportPlate() {
+    const viewingModel = mode === 'model';
+    if (!viewingModel && samples.size === 0) return;
+    pause();
+    const canvas = document.createElement('canvas');
+    canvas.width = 960;
+    canvas.height = 900;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#f5f2e9';
+    ctx.fillRect(0, 0, 960, 900);
+    ctx.fillStyle = '#263026';
+    ctx.font = 'bold 36px serif';
+    ctx.fillText('透物室  /  ' + specimen.name, 40, 58);
+    ctx.font = '19px monospace';
+    ctx.fillText('SECTION ROOM   /   ' + specimen.en.toUpperCase(), 40, 92);
+    const field = document.createElement('canvas');
+    field.style.cssText = 'position:fixed;left:-2000px;top:0;width:880px;height:642px;visibility:hidden';
+    document.body.append(field);
+    try {
+      ScopeRender.scope(field, viewingModel ? model : reconstruction, n, angle, mode);
+      ctx.drawImage(field, 40, 116, 880, 642);
+    } finally {
+      field.remove();
+    }
+    ctx.fillStyle = '#263026';
+    ctx.font = '20px sans-serif';
+    ctx.fillText((viewingModel ? '模型原貌' : '重建切面') + '   /   ' + samples.size + ' 个角度   /   当前探测角 ' + angle + '°', 40, 799);
+    ctx.textAlign = 'right';
+    ctx.fillText('RMSE   ' + errorText, 920, 799);
+    ctx.textAlign = 'left';
+    ctx.font = '16px monospace';
+    ctx.fillText('0°', 40, 863);
+    ctx.fillText('178°', 876, 863);
+    for (let i = 0; i < totalViews; i++) {
+      ctx.fillStyle = samples.has(i * 2) ? '#a3532f' : '#d8d7ca';
+      ctx.fillRect(40 + i * 9.8, 817, 7.4, 17);
+    }
+    const fileName = 'section-room-' + specimen.id + '-' + mode + '-' + samples.size + 'views.png';
+    canvas.toBlob(blob => {
+      if (!blob) {
+        feedback = '图像保存失败，请重试。';
+      } else {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        feedback = '切片已生成，可在浏览器下载记录中查看。';
+      }
+      update();
+    }, 'image/png');
+    update();
+  }
+  $('save').addEventListener('click', exportPlate);
+  $('guide-open').addEventListener('click', () => {
+    if (timer !== null) {
+      pause();
+      feedback = '扫描已暂停。';
+      update();
+    }
+    $('guide').showModal();
+  });
+  $('guide-close').addEventListener('click', () => $('guide').close());
+  $('guide').addEventListener('click', event => {
+    const box = $('guide').getBoundingClientRect();
+    if (event.target === $('guide') && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) $('guide').close();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && timer !== null) {
+      pause();
+      feedback = '扫描已暂停。';
+      update();
+    }
+  });
+  choose(Specimens.items[0]);
+  const resize = new ResizeObserver(schedulePaint);
+  for (const id of ['scope', 'profile', 'sinogram']) resize.observe($(id));
+})();
+</script>
+  </body>
+</html>

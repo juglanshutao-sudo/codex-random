@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <title>透物室 · Section Room</title>
+    <style>/*__STYLE__*/</style>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-guide" viewBox="0 0 24 24">
+          <path d="M3 5.5c3-1.2 6-.7 9 1.2 3-1.9 6-2.4 9-1.2V19c-3-1.3-6-.8-9 1-3-1.8-6-2.3-9-1zM12 7v13"/>
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </symbol>
+        <symbol id="i-rotate" viewBox="0 0 24 24">
+          <path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/>
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14"/>
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/>
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <path d="M8 5v14M16 5v14" stroke-width="3"/>
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="m5 5 14 14M5 19 19 5"/>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m4 12 5 5L20 6" stroke-width="2"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="mast">
+      <div class="page mast-inner">
+        <div class="brand">
+          <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2.35">
+              <ellipse cx="20" cy="20" rx="12" ry="16" transform="rotate(34 20 20)"/>
+              <ellipse cx="20" cy="20" rx="7.5" ry="12.5" transform="rotate(34 20 20)"/>
+              <ellipse cx="20" cy="20" rx="3.2" ry="8.5" transform="rotate(34 20 20)"/>
+              <path d="M3 29 37 11" stroke-width="2.8"/>
+            </g>
+          </svg>
+          <span>切面档案馆</span>
+        </div>
+        <div class="header-actions">
+          <button id="guide-open" class="text-button"><svg><use href="#i-guide"/></svg>操作手册</button>
+          <button id="save" class="outline-button"><svg><use href="#i-save"/></svg>导出切片</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="title">
+        <div class="intro-title">
+          <h1 id="title">透物室</h1>
+          <span lang="en">Section Room</span>
+        </div>
+        <p>旋转探测器，采集不同角度的投影，<wbr>重建标本内部的切面。</p>
+      </section>
+
+      <div class="workbench">
+        <section class="observation" aria-label="切面观察窗">
+          <div class="scope-head">
+            <div class="view-label">
+              <span class="amber-dot"></span>
+              <h2>切面观察窗</h2>
+            </div>
+            <div class="view-switch" role="group" aria-label="显示方式">
+              <button id="recon-view" aria-pressed="true">重建切面</button>
+              <button id="model-view" aria-pressed="false">模型原貌</button>
+            </div>
+          </div>
+          <div class="scope-stage">
+            <div class="scope-stamp" aria-hidden="true">
+              <span id="plate-code"></span>
+              <span>192 × 192</span>
+            </div>
+            <div class="window-code">
+              <span>重建误差</span>
+              <strong id="rmse">—</strong>
+            </div>
+            <canvas id="scope" role="img" aria-label="当前二维切面"></canvas>
+            <div id="empty" class="empty" hidden>等待第一束投影</div>
+          </div>
+          <div class="scope-foot">
+            <div>
+              <strong class="spec-title" id="spec-name"></strong>
+              <span id="spec-en" lang="en"></span>
+            </div>
+            <div class="scale">
+              <span>低密度</span>
+              <i></i>
+              <span>高</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="acquisition" aria-labelledby="acq-title">
+          <div class="section-heading">
+            <h2 id="acq-title">投影采集</h2>
+            <span class="progress-count">已采集 <strong id="count">0</strong> / 90 个角度</span>
+          </div>
+          <div class="angle-label">
+            <label for="angle">探测角度</label>
+            <output for="angle" id="angle-value" aria-live="off"></output>
+          </div>
+          <input
+            id="angle"
+            type="range"
+            min="0"
+            max="178"
+            value="26"
+            step="2"
+            aria-label="探测角度"
+          >
+          <div class="range-ends">
+            <span>0°</span>
+            <span>90°</span>
+            <span>178°</span>
+          </div>
+          <div class="profile-caption">
+            <span>当前角度的投影</span>
+            <span id="measured"></span>
+          </div>
+          <div class="profile-box">
+            <canvas id="profile" role="img" aria-label="当前角度的一维探测器读数曲线"></canvas>
+          </div>
+          <div class="scan-actions">
+            <button class="primary" id="scan">
+              <svg><use id="scan-icon" href="#i-play"/></svg>
+              <span id="scan-label">连续扫描</span>
+            </button>
+            <button id="capture" class="secondary">
+              <svg><use href="#i-plus"/></svg>
+              <span id="capture-label">采集此角度</span>
+            </button>
+          </div>
+          <div class="record-head">
+            <h3>角度投影图</h3>
+            <span lang="en">SINOGRAM</span>
+          </div>
+          <div class="sino-row">
+            <canvas id="sinogram" role="img" aria-label="已采集的投影，每行对应一个角度"></canvas>
+          </div>
+          <div class="record-foot">
+            <span>每一行对应一次采集</span>
+            <button id="reset" class="minor-button"><svg><use href="#i-rotate"/></svg>清空采集</button>
+          </div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="cabinet" aria-labelledby="cabinet-title">
+        <div class="cabinet-label">
+          <h2 id="cabinet-title">标本柜</h2>
+          <span lang="en">SPECIMENS</span>
+        </div>
+        <div id="specimens" class="specimens" role="group" aria-label="选择合成标本"></div>
+      </section>
+    </main>
+
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="dialog-heading">
+        <span class="classification">FIELD MANUAL</span>
+        <button aria-label="关闭手册" class="icon-btn" id="guide-close">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <h2 id="guide-title">怎样看见内部？</h2>
+      <p>每条平行射线记录沿途累积的密度。一组射线只给出一条投影曲线。转动探测器，可以从另一侧测量同一个标本。</p>
+      <ol>
+        <li><strong>取一组投影。</strong>点「清空采集」，选择角度后点「采集此角度」。只有一个角度时，你会看见平行的条纹。</li>
+        <li><strong>补齐视角。</strong>点「连续扫描」逐步填满 90 个方向。观察放射状条纹逐渐减弱，再次点击可以暂停。</li>
+        <li><strong>核对内部。</strong>在观察窗切换「模型原貌」，与重建切面对照。「导出切片」保存当前显示的图像和采集信息。</li>
+      </ol>
+      <p class="guide-note">三件标本均为数学构造。实验采用无噪声的二维平行束和 Ram-Lak 滤波反投影。角度图从上到下排列，亮度代表投影强度。重建误差为所有像素与已知模型的均方根误差（RMSE），越接近零，整体越吻合。</p>
+    </dialog>
+
+    <script>/*__ENGINE__*/</script>
+    <script>/*__SPECIMENS__*/</script>
+    <script>/*__RENDER__*/</script>
+    <script>/*__APP__*/</script>
+  </body>
+</html>
