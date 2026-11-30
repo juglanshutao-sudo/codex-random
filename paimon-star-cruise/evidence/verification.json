@@ -1,0 +1,140 @@
+{
+  "recorded_at": "2026-11-30T15:51:36.369840+00:00",
+  "reconstructed": true,
+  "files": {
+    "assets/project.save.json": "f183db9b1e190afacc215f1775525183b2d879a5cdff91b6e96eb5bd01611b3e",
+    "exports/element-flight.lua": "cd074b334130e57db1e0c7473ab23e6fb140ab510405e606c84e25d391157732",
+    "package-lock.json": "ba8cf9c77b119b294fd90a482d15e630fc6215e768e25dea7e7ad6ced60dbeff",
+    "package.json": "00948587d92fa660878f73fd2575be310f25bd6f154e4d1e898dbd9eeba8e155",
+    "scripts/build-candidate-setup.py": "58b827ff8dc36018879dfd98397f9152ad40d68290ac291b440fdba4dd3ec7a9",
+    "scripts/build-candidate.mjs": "9b810653fa185d28de6c164bc41727fff827cdc0070ae57b8607281eb3eeeca5",
+    "scripts/build-game.py": "6bc2e16ddd2560fd53e2cb8982606fa844aa077782b3f6fcfb5edb6ce8b9c2d8",
+    "scripts/intake.py": "ed8c79a57cf073dcd735bd0bdfc87c7591e07341ac91c3895d27aecc8663f1ea",
+    "scripts/package_handoff.py": "1f9240e1fe228fa42a556b0e5fa7406434f9d7418ea52fbdb3449cfb4084d886",
+    "scripts/paimon_art.py": "67a7365368a2fd1f7544a1f09b82115c35bb5525dd8c5e68fa367025fbb12b4f",
+    "scripts/simulator-client.mjs": "2698e73b07fdbb21fc92a699a1fb13c1459c3422dc9cbab7d148b0985f6ad45e",
+    "scripts/simulator-verify.mjs": "6add3fdbc2b518a251c7b1f269742938689d2f7a422a5ecc82c4de6246471ba5",
+    "scripts/verify.py": "013c070a2d5f92a693815a547cf42cf3610d532afda378c24096b956e6ff6ef6",
+    "spec/BRIEF.md": "4e4c47f022fd5df70b1f69a9eb69e1c89e51abd6778c825203025c822f7a3df7",
+    "src/client-ui.lua": "115ad10183f416630e63bfc31478f9a726541f770f719f622bcf7cbf681dc838",
+    "src/combat.lua": "37f4d0aed3169e56a0217123e7118437ab23c373a200d7710e97cd79ca13b313",
+    "src/game-core.lua": "c5eb9bd676887d4c9e26ca7d27361b8682b8a87f56edca3aa8b5406e8792ee25",
+    "tests/game.test.mjs": "b3586a5717386fcf3d43209b952f337d0942eba82368b743628be5076fe63a28"
+  },
+  "candidate": {
+    "path": "exports/candidate/5ebcf70f3b9210ce/element-flight.gil",
+    "sha256": "5ebcf70f3b9210ce0376ee832c8b8482ab2c881bb4322c73f5bd613bcbd5fe92",
+    "bytes": 622164
+  },
+  "rule_tests": 21,
+  "simulator_checks": 25,
+  "simulator_requests": 457,
+  "screenshots": [
+    {
+      "path": "evidence/simulator-ready.png",
+      "sha256": "5316bfe8ef0d4f999e3852d10a39f6fe8a2454a1b696ffad642657e0e7869d07",
+      "bytes": 304670,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-defeat.png",
+      "sha256": "059826f6f445d2f6aa18b94d6b522af33f3b643bcff7b5087740c23eec934c02",
+      "bytes": 324947,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-overload.png",
+      "sha256": "ac9f7d13bedd19532c98f5a85e2cb70e21c8a4816bb17d4f4c78efe5afa7965b",
+      "bytes": 380378,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-freeze.png",
+      "sha256": "4fb1ab8c07d28f408b9559877bf8795533c24abad0298255af31b35c6ffaf419",
+      "bytes": 382759,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-bloom.png",
+      "sha256": "1d3aa40945738bd631f6673feacaebf7d4bf407fed3b8d0e0cab6d2adb652519",
+      "bytes": 378628,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-hyperbloom.png",
+      "sha256": "584a422a212a5877f0837125b8ee754f70579e6fac19c62cea8c8961b3a3cc68",
+      "bytes": 381311,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-melt.png",
+      "sha256": "212f72f7481f28d6d0617074f687485a9258a13b27e145667937116875cd547a",
+      "bytes": 377175,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-victory.png",
+      "sha256": "6765b81e5d602b3368bb7021bec2a0cdd934d6ced76a6b40cd1bee2aac9a792f",
+      "bytes": 323594,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-mobile.png",
+      "sha256": "e4fa7ba9d78a345e8f0ffe3925445bf148548e4bbb25158adc735e21c50922de",
+      "bytes": 295752,
+      "width": 1280,
+      "height": 720,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-mobile-19.5-9.png",
+      "sha256": "1bcf73659bc3067ac3dcb51f8d81021e8a1dd8fe200d8d85ae4fe40557120cdc",
+      "bytes": 315165,
+      "width": 1560,
+      "height": 720,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-mobile-4-3.png",
+      "sha256": "0ac222fd7f633dabf9ba14c29b36a71387b831d9e3dcd306b19f801f552a99cb",
+      "bytes": 299862,
+      "width": 1280,
+      "height": 960,
+      "assetWarnings": []
+    }
+  ],
+  "victory": {
+    "phase": "victory",
+    "x": 170,
+    "y": 65,
+    "hp": 3000,
+    "kills": 12,
+    "reactions": 11
+  },
+  "source_sha256": "f183db9b1e190afacc215f1775525183b2d879a5cdff91b6e96eb5bd01611b3e",
+  "validation": {
+    "static_and_rules": "passed",
+    "simulator": "passed",
+    "gil_readback": "passed",
+    "official_editor": "not_run",
+    "windows_playtest": "not_run",
+    "published": "no"
+  },
+  "release_eligible": false
+}

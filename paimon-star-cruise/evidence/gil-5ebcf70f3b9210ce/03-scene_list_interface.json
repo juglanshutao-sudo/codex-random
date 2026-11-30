@@ -1,0 +1,211 @@
+{
+  "name": "scene_list_interface",
+  "arguments": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/base.gil"
+  },
+  "result": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/base.gil",
+    "layouts": [
+      {
+        "layoutId": 1073741825,
+        "name": "默认布局",
+        "controls": [
+          {
+            "id": 1073741826,
+            "name": "小地图",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741827,
+            "name": "技能区",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741828,
+            "name": "队伍信息",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741829,
+            "name": "角色生命值条",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741830,
+            "name": "摇杆",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741831,
+            "name": "造物生命值条",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741832,
+            "name": "退出按钮",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741833,
+            "name": "语音",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741834,
+            "name": "选项卡",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741835,
+            "name": "聊天按钮",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741836,
+            "name": "网络状态",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741837,
+            "name": "挣扎按钮",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741838,
+            "name": "语音聊天按钮",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741839,
+            "name": "语音聊天提示队列",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741847,
+            "name": "HU_bar_a",
+            "kind": "progressBar"
+          },
+          {
+            "id": 1073741850,
+            "name": "HU_bar_b",
+            "kind": "progressBar"
+          },
+          {
+            "id": 1073741853,
+            "name": "HU_bar_c",
+            "kind": "progressBar"
+          },
+          {
+            "id": 1073741856,
+            "name": "HU_image",
+            "kind": "image"
+          },
+          {
+            "id": 1073741859,
+            "name": "HU_clock_shown",
+            "kind": "timer"
+          },
+          {
+            "id": 1073741862,
+            "name": "HU_button",
+            "kind": "button"
+          }
+        ]
+      }
+    ],
+    "cardSelectors": [],
+    "clientInterfaces": [],
+    "clientTemplates": [],
+    "knownImages": [
+      {
+        "id": 100001,
+        "shows": "a plain rectangle: with a colour and an opacity, a panel or a mark"
+      },
+      {
+        "id": 106025,
+        "shows": "a plain disc (a round mark, a dot of a row of lives)"
+      },
+      {
+        "id": 106029,
+        "shows": "a plain disc, slightly softer at the edge"
+      },
+      {
+        "id": 107045,
+        "shows": "a dark purple pentagon with rounded corners (a badge behind an icon)"
+      },
+      {
+        "id": 107171,
+        "shows": "a blue scroll lying on its side (the base of a bar)"
+      },
+      {
+        "id": 105163,
+        "shows": "a blue arrow pointing right"
+      },
+      {
+        "id": 101075,
+        "shows": "a question mark, gold on blue"
+      },
+      {
+        "id": 101077,
+        "shows": "a note of paper with lines, gold on blue (a task)"
+      },
+      {
+        "id": 102029,
+        "shows": "a sword across a shield, pale"
+      },
+      {
+        "id": 109069,
+        "shows": "the letter B of a rank, purple"
+      },
+      {
+        "id": 105068,
+        "shows": "a yellow fruit"
+      },
+      {
+        "id": 105069,
+        "shows": "a green fruit"
+      },
+      {
+        "id": 111119,
+        "shows": "a plate of food"
+      },
+      {
+        "id": 105312,
+        "shows": "a burning chest with a face, red"
+      },
+      {
+        "id": 105313,
+        "shows": "a green gift box with a face"
+      },
+      {
+        "id": 105314,
+        "shows": "a blue gift box with a face"
+      },
+      {
+        "id": 105142,
+        "shows": "a round orange bird"
+      },
+      {
+        "id": 105143,
+        "shows": "a round red bird"
+      },
+      {
+        "id": 105144,
+        "shows": "a round green monkey"
+      },
+      {
+        "id": 105145,
+        "shows": "a round grey bird"
+      },
+      {
+        "id": 105167,
+        "shows": "a chick in a speech bubble, calm"
+      },
+      {
+        "id": 105168,
+        "shows": "a chick in a speech bubble, angry"
+      }
+    ],
+    "note": "scene_add_progress_bar puts a bar on the screen that follows a player custom variable. On an account whose 奇匠 level is 1, text boxes show nothing in play (measured), bars do. scene_add_image puts a picture or a coloured rectangle on the screen; knownImages are the picture ids the official samples use. clientInterfaces are the trees of client controls (scene_add_client_ui) and the Lua script each carries."
+  }
+}

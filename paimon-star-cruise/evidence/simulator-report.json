@@ -1,0 +1,393 @@
+{
+  "source": {
+    "path": "assets/project.save.json",
+    "sha256": "f183db9b1e190afacc215f1775525183b2d879a5cdff91b6e96eb5bd01611b3e"
+  },
+  "startedAt": "2026-11-30T15:50:53.645Z",
+  "transport": "cloud-local-stdio",
+  "checks": [
+    {
+      "name": "stdio_handshake",
+      "detail": 12
+    },
+    {
+      "name": "ready_and_paimon_native_controls",
+      "detail": true
+    },
+    {
+      "name": "start_with_game_button",
+      "detail": true
+    },
+    {
+      "name": "keyboard_movement",
+      "detail": true
+    },
+    {
+      "name": "pause_and_resume",
+      "detail": true
+    },
+    {
+      "name": "central_action_from_paused",
+      "detail": true
+    },
+    {
+      "name": "seven_native_element_selectors",
+      "detail": [
+        "pyro",
+        "cryo",
+        "hydro",
+        "electro",
+        "anemo",
+        "geo",
+        "dendro"
+      ]
+    },
+    {
+      "name": "no_fire_defeat",
+      "detail": {
+        "phase": "defeat",
+        "x": 320,
+        "y": 65,
+        "hp": 0,
+        "kills": 0,
+        "reactions": 0
+      }
+    },
+    {
+      "name": "defeat_settlement_signal_received",
+      "detail": true
+    },
+    {
+      "name": "central_action_from_defeat",
+      "detail": true
+    },
+    {
+      "name": "restart_resets_round",
+      "detail": true
+    },
+    {
+      "name": "overload_projectiles_and_actual_damage",
+      "detail": {
+        "phase": "running",
+        "x": 320,
+        "y": 65,
+        "hp": 3000,
+        "kills": 1,
+        "reactions": 1
+      }
+    },
+    {
+      "name": "overload_damage_typography",
+      "detail": {
+        "primarySize": 36,
+        "normalSize": 23
+      }
+    },
+    {
+      "name": "freeze_stops_enemy_motion",
+      "detail": true
+    },
+    {
+      "name": "bloom_spawns_core",
+      "detail": true
+    },
+    {
+      "name": "hyperbloom_consumes_core_and_hits_enemy",
+      "detail": true
+    },
+    {
+      "name": "victory_settlement_signal_received",
+      "detail": true
+    },
+    {
+      "name": "no_lua_runtime_errors_in_full_round",
+      "detail": true
+    },
+    {
+      "name": "twelve_kills_and_melt_victory",
+      "detail": {
+        "phase": "victory",
+        "x": 170,
+        "y": 65,
+        "hp": 3000,
+        "kills": 12,
+        "reactions": 11
+      }
+    },
+    {
+      "name": "central_action_from_victory",
+      "detail": true
+    },
+    {
+      "name": "mobile_canvas_start",
+      "detail": true
+    },
+    {
+      "name": "touch_hud_and_pointer_actions_mobile-16-9",
+      "detail": {
+        "width": 1280,
+        "height": 720,
+        "elements": [
+          "pyro",
+          "cryo",
+          "hydro",
+          "electro",
+          "anemo",
+          "geo",
+          "dendro"
+        ],
+        "screenshot": "evidence/simulator-mobile.png"
+      }
+    },
+    {
+      "name": "touch_hud_and_pointer_actions_mobile-19.5-9",
+      "detail": {
+        "width": 1560,
+        "height": 720,
+        "elements": [
+          "pyro",
+          "cryo",
+          "hydro",
+          "electro",
+          "anemo",
+          "geo",
+          "dendro"
+        ],
+        "screenshot": "evidence/simulator-mobile-19.5-9.png"
+      }
+    },
+    {
+      "name": "touch_hud_and_pointer_actions_mobile-4-3",
+      "detail": {
+        "width": 1280,
+        "height": 960,
+        "elements": [
+          "pyro",
+          "cryo",
+          "hydro",
+          "electro",
+          "anemo",
+          "geo",
+          "dendro"
+        ],
+        "screenshot": "evidence/simulator-mobile-4-3.png"
+      }
+    },
+    {
+      "name": "combined_component_export",
+      "detail": "37de313f0148272ce70c253dde30892336b8ae12e693b5632969a61c9c730eb9"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "evidence/simulator-ready.png",
+      "sha256": "5316bfe8ef0d4f999e3852d10a39f6fe8a2454a1b696ffad642657e0e7869d07",
+      "bytes": 304670,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-defeat.png",
+      "sha256": "059826f6f445d2f6aa18b94d6b522af33f3b643bcff7b5087740c23eec934c02",
+      "bytes": 324947,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-overload.png",
+      "sha256": "ac9f7d13bedd19532c98f5a85e2cb70e21c8a4816bb17d4f4c78efe5afa7965b",
+      "bytes": 380378,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-freeze.png",
+      "sha256": "4fb1ab8c07d28f408b9559877bf8795533c24abad0298255af31b35c6ffaf419",
+      "bytes": 382759,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-bloom.png",
+      "sha256": "1d3aa40945738bd631f6673feacaebf7d4bf407fed3b8d0e0cab6d2adb652519",
+      "bytes": 378628,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-hyperbloom.png",
+      "sha256": "584a422a212a5877f0837125b8ee754f70579e6fac19c62cea8c8961b3a3cc68",
+      "bytes": 381311,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-melt.png",
+      "sha256": "212f72f7481f28d6d0617074f687485a9258a13b27e145667937116875cd547a",
+      "bytes": 377175,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-victory.png",
+      "sha256": "6765b81e5d602b3368bb7021bec2a0cdd934d6ced76a6b40cd1bee2aac9a792f",
+      "bytes": 323594,
+      "width": 1600,
+      "height": 900,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-mobile.png",
+      "sha256": "e4fa7ba9d78a345e8f0ffe3925445bf148548e4bbb25158adc735e21c50922de",
+      "bytes": 295752,
+      "width": 1280,
+      "height": 720,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-mobile-19.5-9.png",
+      "sha256": "1bcf73659bc3067ac3dcb51f8d81021e8a1dd8fe200d8d85ae4fe40557120cdc",
+      "bytes": 315165,
+      "width": 1560,
+      "height": 720,
+      "assetWarnings": []
+    },
+    {
+      "path": "evidence/simulator-mobile-4-3.png",
+      "sha256": "0ac222fd7f633dabf9ba14c29b36a71387b831d9e3dcd306b19f801f552a99cb",
+      "bytes": 299862,
+      "width": 1280,
+      "height": 960,
+      "assetWarnings": []
+    }
+  ],
+  "status": "passed",
+  "officialGameTested": false,
+  "server": {
+    "name": "beyond-simulator-mcp",
+    "version": "0.6.1"
+  },
+  "tools": [
+    "qxqy_studio_export",
+    "qxqy_script_sync",
+    "qxqy_project_open",
+    "qxqy_project_save",
+    "qxqy_studio_get",
+    "qxqy_studio_patch",
+    "qxqy_studio_play",
+    "qxqy_studio_ui_screenshot",
+    "qxqy_studio_play_screenshot",
+    "qxqy_studio_load",
+    "qxqy_preview_status",
+    "qxqy_preview_open"
+  ],
+  "victory": {
+    "phase": "victory",
+    "x": 170,
+    "y": 65,
+    "hp": 3000,
+    "kills": 12,
+    "reactions": 11
+  },
+  "gia": {
+    "path": "exports/element-flight-f183db9b1e19-37de313f0148.gia",
+    "bytes": 615076,
+    "sha256": "37de313f0148272ce70c253dde30892336b8ae12e693b5632969a61c9c730eb9",
+    "warnings": [
+      "整合包把服务端 UIControlGroup 与客户端 UIControlTemplate 并排写入同一 GIA 的 Root.graph；导入时拆回两类资产，模板边界、脚本映射与控件挂载关系会保留。",
+      "客户端控件模板为空，整合包只包含服务端控件与脚本。",
+      "ElementFlightUI: 新服务端控件模板写入显式空 Info.related，避免跨沙箱复用伴生资源 GUID 产生无法加载的索引。",
+      "Damage1: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt1: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage2: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt2: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage3: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt3: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage4: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt4: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage5: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt5: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage6: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt6: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage7: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt7: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage8: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt8: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage9: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt9: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage10: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt10: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage11: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt11: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage12: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt12: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage13: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt13: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage14: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt14: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage15: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt15: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage16: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt16: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage17: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt17: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage18: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt18: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage19: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt19: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage20: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt20: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage21: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt21: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage22: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt22: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage23: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt23: 垂直居中按推定值导出，尚待实机确认。",
+      "Damage24: 垂直居中按推定值导出，尚待实机确认。",
+      "Melt24: 垂直居中按推定值导出，尚待实机确认。",
+      "Title: 垂直居中按推定值导出，尚待实机确认。",
+      "StageTitle: 垂直居中按推定值导出，尚待实机确认。",
+      "GoalTitle: 垂直居中按推定值导出，尚待实机确认。",
+      "QuestVerb: 垂直居中按推定值导出，尚待实机确认。",
+      "Hud: 垂直居中按推定值导出，尚待实机确认。",
+      "RestartKey: 垂直居中按推定值导出，尚待实机确认。",
+      "PauseKey: 垂直居中按推定值导出，尚待实机确认。",
+      "ElementCaption: 垂直居中按推定值导出，尚待实机确认。",
+      "Element: 垂直居中按推定值导出，尚待实机确认。",
+      "Element_pyroLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "Element_cryoLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "Element_hydroLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "Element_electroLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "Element_anemoLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "Element_geoLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "Element_dendroLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "SkillHint: 垂直居中按推定值导出，尚待实机确认。",
+      "TouchHint: 垂直居中按推定值导出，尚待实机确认。",
+      "ReactionHint: 垂直居中按推定值导出，尚待实机确认。",
+      "FireHint: 垂直居中按推定值导出，尚待实机确认。",
+      "MoveHint: 垂直居中按推定值导出，尚待实机确认。",
+      "LevelLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "HealthText: 垂直居中按推定值导出，尚待实机确认。",
+      "ShieldText: 垂直居中按推定值导出，尚待实机确认。",
+      "Overlay: 垂直居中按推定值导出，尚待实机确认。",
+      "OverlayHint: 垂直居中按推定值导出，尚待实机确认。",
+      "StartLabel: 垂直居中按推定值导出，尚待实机确认。",
+      "StateLabel: 垂直居中按推定值导出，尚待实机确认。"
+    ],
+    "officialImportTested": false
+  },
+  "finishedAt": "2026-11-30T15:51:27.125Z",
+  "mcpRequestCount": 457,
+  "archive": {
+    "path": "evidence/simulator-transcript.jsonl.gz",
+    "sha256": "1162117db28b8aac6e36ed5621741dc52085f60332b6fe34850e61f3106d625a",
+    "format": "gzip-jsonl-request-and-response"
+  }
+}

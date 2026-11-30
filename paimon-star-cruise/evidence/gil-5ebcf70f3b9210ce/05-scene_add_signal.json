@@ -1,0 +1,19 @@
+{
+  "name": "scene_add_signal",
+  "arguments": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/base-signal.gil",
+    "name": "EV_lose"
+  },
+  "result": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/base-signal-signal.gil",
+    "source": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/base-signal.gil",
+    "name": "EV_lose",
+    "definitionIds": [
+      1610612741,
+      1610612742,
+      1610612743,
+      1610612744
+    ],
+    "next": "Use mapPath in later calls. A graph sends it with f.sendSignal('EV_lose') and any graph hears it with .onSignal('EV_lose', (evt, f) => {...}). This is how one thing tells many: the sender does not know who listens. To the client scripts (Lua) of one player a graph sends it with f.sendSignal('client:EV_lose', player), and a script hears it with script:RegisterServerSignalHandler(\"EV_lose\", function(name, params) ... end)."
+  }
+}

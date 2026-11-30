@@ -1,0 +1,297 @@
+{
+  "name": "inspect_map",
+  "arguments": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/base.gil"
+  },
+  "result": {
+    "path": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/base.gil",
+    "modifiedAt": "2026-11-30T15:51:27.458Z",
+    "bytes": 39643,
+    "sha256": "262f2c7832ff27d4bb49ab47e3c93e46d5c0121e263c4b89ba1e4231e53097c0",
+    "schema": 1,
+    "graphs": [],
+    "signals": [],
+    "prefabTemplates": [],
+    "battleConfigurations": [
+      {
+        "gameId": 1090519041,
+        "name": "自定义职业",
+        "recordKind": 4,
+        "inspection": "observed-cn-7.0-config-paths",
+        "gameplay": "not_run",
+        "resourceType": "profession",
+        "activeSkillConfigurations": [
+          {
+            "activeSkillCount": null,
+            "slots": []
+          }
+        ]
+      }
+    ],
+    "uiConfigurations": [],
+    "signalInspection": {
+      "scope": "Pinned backend signal definition node IDs and matching graph references; parameter schema and runtime not verified"
+    },
+    "entities": [
+      {
+        "id": 1094713345,
+        "name": "关卡实体",
+        "templateId": 10003004,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324737,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1090519041,
+        "name": "默认模版(角色编辑)",
+        "templateId": 1000001,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324738,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324739,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324740,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324741,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324742,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324743,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324744,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324745,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "warnings": [
+      {
+        "code": "MISSING_GRAPH",
+        "message": "Create and save a server entity node graph named _GSTS_MCP_Test in the editor, and attach it to the stage entity."
+      }
+    ]
+  }
+}

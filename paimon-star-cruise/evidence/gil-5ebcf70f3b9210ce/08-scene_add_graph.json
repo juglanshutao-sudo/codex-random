@@ -1,0 +1,15 @@
+{
+  "name": "scene_add_graph",
+  "arguments": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/simmx3g42bj-2.gil",
+    "name": "ElementFlightStage"
+  },
+  "result": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/simmx3g42bj-2-graph.gil",
+    "source": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/simmx3g42bj-2.gil",
+    "graphId": 1073741825,
+    "name": "_GSTS_ElementFlightStage",
+    "attachedTo": "stage",
+    "next": "write_graphs {mapPath: this mapPath, graphs: [{graphId: 1073741825, code}]}; the graph source starts with g.server({id:1073741825, name:'_GSTS_ElementFlightStage', ...}). Add every graph the level needs first, then write all their sources in one write_graphs call. In the graph, events are those of the entity it is attached to (evt.eventSourceEntity is that entity; on a prefab, each created copy runs its own instance), and whenEntityIsCreated fires when that entity appears (for the stage entity: when the level starts)."
+  }
+}

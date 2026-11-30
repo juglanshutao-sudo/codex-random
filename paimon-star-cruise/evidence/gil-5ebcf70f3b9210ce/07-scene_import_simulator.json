@@ -1,0 +1,48 @@
+{
+  "name": "scene_import_simulator",
+  "arguments": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/base-signal-signal-players.gil",
+    "save": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/import.save.json"
+  },
+  "result": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/simmx3g42bj-2.gil",
+    "simulatorSave": "派蒙的星海巡航 · 七元素",
+    "written": {
+      "signals": [],
+      "variables": [],
+      "scripts": [
+        "element-flight"
+      ],
+      "templates": [],
+      "interface": {
+        "name": "ElementFlightUI",
+        "containerId": 1073741863,
+        "controls": 691
+      },
+      "graph": null
+    },
+    "templateNumbersChangedInLua": 0,
+    "notes": [],
+    "check": {
+      "errors": 0,
+      "warnings": 2,
+      "problems": [
+        {
+          "script": "element-flight",
+          "line": 724,
+          "severity": "warning",
+          "kind": "SIGNAL_NOT_HEARD",
+          "message": "No graph of this save listens for \"EV_win\" yet (.onSignal('EV_win', ...))."
+        },
+        {
+          "script": "element-flight",
+          "line": 725,
+          "severity": "warning",
+          "kind": "SIGNAL_NOT_HEARD",
+          "message": "No graph of this save listens for \"EV_lose\" yet (.onSignal('EV_lose', ...))."
+        }
+      ]
+    },
+    "next": "Use mapPath in later calls. Play it: playtest_start {mapPath}. Look at editor_preview_interface {mapPath} for the phone and the console. notes lists what the simulator had and the save was not given; check lists names in the scripts that the save does not have."
+  }
+}

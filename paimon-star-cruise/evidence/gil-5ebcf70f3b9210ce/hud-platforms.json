@@ -1,0 +1,807 @@
+{
+  "candidate": "exports/candidate/5ebcf70f3b9210ce/element-flight.gil",
+  "sha256": "5ebcf70f3b9210ce0376ee832c8b8482ab2c881bb4322c73f5bd613bcbd5fe92",
+  "source": "f183db9b1e190afacc215f1775525183b2d879a5cdff91b6e96eb5bd01611b3e",
+  "method": "Deserialized the GIL with getClientUi and matched the native authoring tree and four serialized device transforms. Canvas bounds sum the stored ancestor scales and offsets on supported centred HUD paths.",
+  "measurements": "Initial authored layout. Runtime Lua, physical device safe areas, game chrome, official editor import and real gameplay rendering are outside this report.",
+  "decoder_commit": "bcc75795ebf17271612332fc81645336686bd94c",
+  "viewport_origin": "top-left, pixels",
+  "controls": 691,
+  "platform_rects": 2764,
+  "device_specific_controls": 2,
+  "errors": 0,
+  "examples": [],
+  "samples": {
+    "/FlightDeck/Arena/Player": {
+      "keyboard": {
+        "position": [
+          0,
+          -235
+        ],
+        "size": [
+          76,
+          84
+        ],
+        "scale": [
+          0.8196721076965332,
+          1
+        ]
+      },
+      "mobile": {
+        "position": [
+          0,
+          -235
+        ],
+        "size": [
+          76,
+          84
+        ],
+        "scale": [
+          0.8196721076965332,
+          1
+        ]
+      },
+      "console": {
+        "position": [
+          0,
+          -235
+        ],
+        "size": [
+          76,
+          84
+        ],
+        "scale": [
+          0.8196721076965332,
+          1
+        ]
+      },
+      "mobileGamepad": {
+        "position": [
+          0,
+          -235
+        ],
+        "size": [
+          76,
+          84
+        ],
+        "scale": [
+          0.8196721076965332,
+          1
+        ]
+      }
+    },
+    "/FlightDeck/Loadout/Element": {
+      "keyboard": {
+        "position": [
+          535,
+          202
+        ],
+        "size": [
+          253,
+          55
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobile": {
+        "position": [
+          535,
+          202
+        ],
+        "size": [
+          253,
+          55
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "console": {
+        "position": [
+          535,
+          202
+        ],
+        "size": [
+          253,
+          55
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobileGamepad": {
+        "position": [
+          535,
+          202
+        ],
+        "size": [
+          253,
+          55
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "/FlightDeck/Loadout/Element_electroButton": {
+      "keyboard": {
+        "position": [
+          619,
+          74
+        ],
+        "size": [
+          82,
+          94
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobile": {
+        "position": [
+          619,
+          74
+        ],
+        "size": [
+          82,
+          94
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "console": {
+        "position": [
+          619,
+          74
+        ],
+        "size": [
+          82,
+          94
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobileGamepad": {
+        "position": [
+          619,
+          74
+        ],
+        "size": [
+          82,
+          94
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "/FlightDeck/FireButton": {
+      "keyboard": {
+        "position": [
+          639,
+          -265
+        ],
+        "size": [
+          102,
+          102
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobile": {
+        "position": [
+          639,
+          -265
+        ],
+        "size": [
+          102,
+          102
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "console": {
+        "position": [
+          639,
+          -265
+        ],
+        "size": [
+          102,
+          102
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobileGamepad": {
+        "position": [
+          639,
+          -265
+        ],
+        "size": [
+          102,
+          102
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "/FlightDeck/HealthFill": {
+      "keyboard": {
+        "position": [
+          -137,
+          -389
+        ],
+        "size": [
+          353,
+          10
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobile": {
+        "position": [
+          -137,
+          -389
+        ],
+        "size": [
+          353,
+          10
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "console": {
+        "position": [
+          -137,
+          -389
+        ],
+        "size": [
+          353,
+          10
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobileGamepad": {
+        "position": [
+          -137,
+          -389
+        ],
+        "size": [
+          353,
+          10
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    "/FlightDeck/Briefing/StartButton": {
+      "keyboard": {
+        "position": [
+          0,
+          -174
+        ],
+        "size": [
+          266,
+          65
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobile": {
+        "position": [
+          0,
+          -174
+        ],
+        "size": [
+          266,
+          65
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "console": {
+        "position": [
+          0,
+          -174
+        ],
+        "size": [
+          266,
+          65
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "mobileGamepad": {
+        "position": [
+          0,
+          -174
+        ],
+        "size": [
+          266,
+          65
+        ],
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "viewport_failures": [],
+  "viewport_bounds": {
+    "pc16:9": {
+      "RestartButton": [
+        1413.5,
+        30,
+        1478.5,
+        96
+      ],
+      "PauseButton": [
+        1487.5,
+        30,
+        1552.5,
+        96
+      ],
+      "Element": [
+        1243.5,
+        220.5,
+        1496.5,
+        275.5
+      ],
+      "Element_pyroButton": [
+        1149,
+        329,
+        1231,
+        423
+      ],
+      "Element_cryoButton": [
+        1237,
+        329,
+        1319,
+        423
+      ],
+      "Element_hydroButton": [
+        1325,
+        329,
+        1407,
+        423
+      ],
+      "Element_electroButton": [
+        1413,
+        329,
+        1495,
+        423
+      ],
+      "Element_anemoButton": [
+        1193,
+        428,
+        1275,
+        522
+      ],
+      "Element_geoButton": [
+        1281,
+        428,
+        1363,
+        522
+      ],
+      "Element_dendroButton": [
+        1369,
+        428,
+        1451,
+        522
+      ],
+      "LeftButton": [
+        18,
+        681,
+        82,
+        745
+      ],
+      "RightButton": [
+        138,
+        681,
+        202,
+        745
+      ],
+      "UpButton": [
+        78,
+        623,
+        142,
+        687
+      ],
+      "DownButton": [
+        78,
+        739,
+        142,
+        803
+      ],
+      "FireButton": [
+        1388,
+        664,
+        1490,
+        766
+      ],
+      "HealthFill": [
+        486.5,
+        834,
+        839.5,
+        844
+      ],
+      "HealthText": [
+        493,
+        845.5,
+        833,
+        886.5
+      ],
+      "StartButton": [
+        530,
+        591.5,
+        796,
+        656.5
+      ]
+    },
+    "mobile16:9": {
+      "RestartButton": [
+        1130.8,
+        24,
+        1182.8,
+        76.8
+      ],
+      "PauseButton": [
+        1190,
+        24,
+        1242,
+        76.8
+      ],
+      "Element": [
+        990.8,
+        279.6,
+        1193.2,
+        323.6
+      ],
+      "Element_pyroButton": [
+        915.2,
+        366.4,
+        980.8,
+        441.6
+      ],
+      "Element_cryoButton": [
+        985.6,
+        366.4,
+        1051.2,
+        441.6
+      ],
+      "Element_hydroButton": [
+        1056,
+        366.4,
+        1121.6,
+        441.6
+      ],
+      "Element_electroButton": [
+        1126.4,
+        366.4,
+        1192,
+        441.6
+      ],
+      "Element_anemoButton": [
+        950.4,
+        445.6,
+        1016,
+        520.8
+      ],
+      "Element_geoButton": [
+        1020.8,
+        445.6,
+        1086.4,
+        520.8
+      ],
+      "Element_dendroButton": [
+        1091.2,
+        445.6,
+        1156.8,
+        520.8
+      ],
+      "LeftButton": [
+        14.4,
+        544.8,
+        65.6,
+        596
+      ],
+      "RightButton": [
+        110.4,
+        544.8,
+        161.6,
+        596
+      ],
+      "UpButton": [
+        62.4,
+        498.4,
+        113.6,
+        549.6
+      ],
+      "DownButton": [
+        62.4,
+        591.2,
+        113.6,
+        642.4
+      ],
+      "FireButton": [
+        1110.4,
+        531.2,
+        1192,
+        612.8
+      ],
+      "HealthFill": [
+        389.2,
+        667.2,
+        671.6,
+        675.2
+      ],
+      "HealthText": [
+        394.4,
+        676.4,
+        666.4,
+        709.2
+      ],
+      "StartButton": [
+        424,
+        473.2,
+        636.8,
+        525.2
+      ]
+    },
+    "mobile19.5:9": {
+      "RestartButton": [
+        1270.8,
+        24,
+        1322.8,
+        76.8
+      ],
+      "PauseButton": [
+        1330,
+        24,
+        1382,
+        76.8
+      ],
+      "Element": [
+        1130.8,
+        279.6,
+        1333.2,
+        323.6
+      ],
+      "Element_pyroButton": [
+        1055.2,
+        366.4,
+        1120.8,
+        441.6
+      ],
+      "Element_cryoButton": [
+        1125.6,
+        366.4,
+        1191.2,
+        441.6
+      ],
+      "Element_hydroButton": [
+        1196,
+        366.4,
+        1261.6,
+        441.6
+      ],
+      "Element_electroButton": [
+        1266.4,
+        366.4,
+        1332,
+        441.6
+      ],
+      "Element_anemoButton": [
+        1090.4,
+        445.6,
+        1156,
+        520.8
+      ],
+      "Element_geoButton": [
+        1160.8,
+        445.6,
+        1226.4,
+        520.8
+      ],
+      "Element_dendroButton": [
+        1231.2,
+        445.6,
+        1296.8,
+        520.8
+      ],
+      "LeftButton": [
+        154.4,
+        544.8,
+        205.6,
+        596
+      ],
+      "RightButton": [
+        250.4,
+        544.8,
+        301.6,
+        596
+      ],
+      "UpButton": [
+        202.4,
+        498.4,
+        253.6,
+        549.6
+      ],
+      "DownButton": [
+        202.4,
+        591.2,
+        253.6,
+        642.4
+      ],
+      "FireButton": [
+        1250.4,
+        531.2,
+        1332,
+        612.8
+      ],
+      "HealthFill": [
+        529.2,
+        667.2,
+        811.6,
+        675.2
+      ],
+      "HealthText": [
+        534.4,
+        676.4,
+        806.4,
+        709.2
+      ],
+      "StartButton": [
+        564,
+        473.2,
+        776.8,
+        525.2
+      ]
+    },
+    "mobile4:3": {
+      "RestartButton": [
+        1130.8,
+        144,
+        1182.8,
+        196.8
+      ],
+      "PauseButton": [
+        1190,
+        144,
+        1242,
+        196.8
+      ],
+      "Element": [
+        990.8,
+        399.6,
+        1193.2,
+        443.6
+      ],
+      "Element_pyroButton": [
+        915.2,
+        486.4,
+        980.8,
+        561.6
+      ],
+      "Element_cryoButton": [
+        985.6,
+        486.4,
+        1051.2,
+        561.6
+      ],
+      "Element_hydroButton": [
+        1056,
+        486.4,
+        1121.6,
+        561.6
+      ],
+      "Element_electroButton": [
+        1126.4,
+        486.4,
+        1192,
+        561.6
+      ],
+      "Element_anemoButton": [
+        950.4,
+        565.6,
+        1016,
+        640.8
+      ],
+      "Element_geoButton": [
+        1020.8,
+        565.6,
+        1086.4,
+        640.8
+      ],
+      "Element_dendroButton": [
+        1091.2,
+        565.6,
+        1156.8,
+        640.8
+      ],
+      "LeftButton": [
+        14.4,
+        664.8,
+        65.6,
+        716
+      ],
+      "RightButton": [
+        110.4,
+        664.8,
+        161.6,
+        716
+      ],
+      "UpButton": [
+        62.4,
+        618.4,
+        113.6,
+        669.6
+      ],
+      "DownButton": [
+        62.4,
+        711.2,
+        113.6,
+        762.4
+      ],
+      "FireButton": [
+        1110.4,
+        651.2,
+        1192,
+        732.8
+      ],
+      "HealthFill": [
+        389.2,
+        787.2,
+        671.6,
+        795.2
+      ],
+      "HealthText": [
+        394.4,
+        796.4,
+        666.4,
+        829.2
+      ],
+      "StartButton": [
+        424,
+        593.2,
+        636.8,
+        645.2
+      ]
+    }
+  }
+}

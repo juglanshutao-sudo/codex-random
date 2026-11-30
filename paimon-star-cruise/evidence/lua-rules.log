@@ -1,0 +1,29 @@
+✔ seven elements cycle; fired projectiles retain launch element (80.681334ms)
+✔ ordinary damage and crit use ATK, talent, defense and resistance (34.783957ms)
+✔ standard application ICD allows first, fourth and timed-reset hits, per target and element (12.649313ms)
+✔ both directions of Melt and Vaporize use asymmetric multipliers and consume aura units (11.49874ms)
+✔ all transformative coefficients use level base, elemental mastery and target resistance (14.392215ms)
+✔ Overload damages nearby enemies, knocks back and excludes distant enemies (21.030118ms)
+✔ Freeze stops motion and has no independent damage; it expires or shatters (31.538738ms)
+✔ Superconduct reduces only physical resistance for twelve seconds and boosts Shatter (13.40392ms)
+✔ Electro-Charged pulses twice and arcs only to nearby wet enemies (39.662966ms)
+✔ Pyro Swirl spreads damage and aura, Hydro Swirl only spreads Wet to neighbors (39.794544ms)
+✔ Crystallize requires shard pickup; shields refresh and transfer excess collision damage (52.700945ms)
+✔ Burning ticks in a bounded area for two seconds (24.500513ms)
+✔ Bloom cores expire after six seconds and a sixth core explodes the oldest (26.179321ms)
+✔ Hyperbloom creates a moving seeker and deals Dendro damage without applying Dendro (7.022639ms)
+✔ Burgeon consumes the core, hits nearby enemies, and excludes distant ones (11.086957ms)
+✔ Swirled Pyro and Electro trigger Bloom cores (9.008325ms)
+✔ Quicken enables additive Aggravate and Spread with crit and application ICD (7.461497ms)
+✔ unsupported combinations retain existing aura; Geo and Anemo cannot supply one (6.238555ms)
+✔ pool limits, one kill per enemy, pause and restart (15.505382ms)
+✔ lethal Bloom self-damage terminates frame and stops later damage (11.434618ms)
+✔ no-shot defeat and input-only full victory with all twelve kills (157.512052ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 890.814011

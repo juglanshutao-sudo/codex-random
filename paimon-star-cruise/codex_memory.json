@@ -1,0 +1,96 @@
+{
+  "kind": "reconstructed_project_context",
+  "source": "对话里的实际命令、截图、规则规格与本次实测",
+  "project": "派蒙的星海巡航",
+  "goal": "从中文需求和素材到可在千星编辑器验收的真实候选，官方发布由用户操作",
+  "github_account": "juglanshutao-sudo",
+  "sync_policy": "本次由用户明确授权保存到 codex-random/paimon-star-cruise。后续改动在用户同意时同步。",
+  "history": {
+    "original_commit_prefix": "15b4523",
+    "former_source_recovered": "Seven-element final Lua verified by original SHA-256. Final seven-element project JSON, GIL and Git object still missing.",
+    "transcribed_context": [
+      "docs/recovery/AGENTS-2026-11-14.md",
+      "docs/recovery/REACTIONS-2026-11-14.md"
+    ],
+    "verified_recovery": {
+      "final_lua": "9bd093eb4a5eed029eccf1e2f12dbdf239b993862ce1e0aac846162426471b56",
+      "paimon_two_element_project": "e2aa2052e3779250cb59edbba4ce9c04cbca177449425954f9ec5a178bb6af57",
+      "early_two_element_project": "b1bb47eba6f64bddeb78971c6b52920cbc2628bcd2a1261884df34665cc7ad06",
+      "where": "archive/",
+      "method": "从原子任务还可读取的实际工具输入和返回值提取、应用补丁并与历史构建哈希交叉核对，未改动重建游戏源码。"
+    }
+  },
+  "tools": {
+    "ui_design": {
+      "repository": "https://github.com/juglanshutao-sudo/codex-designer",
+      "commit": "30fd4480cece26d14b5951741f4b0d47048d07bc",
+      "practice": "已有 HUD 使用 ui,ux 和 critique，原生关卡实测截图供独立盲评。",
+      "last_preview": {
+        "candidate": "5ebcf70f3b9210ce",
+        "scores": [
+          5.5,
+          6.5,
+          8.2,
+          8.5
+        ],
+        "pending": "用户预览。手机方向键的上下箭头偏小，双指操作的真机手感待验。"
+      }
+    },
+    "simulator": "beyond-simulator-mcp 0.6.1",
+    "real_map_builder": {
+      "commit": "bcc75795ebf17271612332fc81645336686bd94c",
+      "tools": 87,
+      "live_write": false,
+      "transport": "cloud-local-stdio"
+    }
+  },
+  "player": "派蒙",
+  "elements": [
+    "火",
+    "冰",
+    "水",
+    "雷",
+    "风",
+    "岩",
+    "草"
+  ],
+  "choice_notation": "选项i",
+  "damage_model": "原神公式和反应类别，自设派蒙面板与关卡参数",
+  "limitations": [
+    "二维固定范围和时长",
+    "单主要附着与状态计时器",
+    "仅查证90级反应曲线",
+    "派蒙由原生图元重绘",
+    "Windows官方加载与游戏实测待执行"
+  ],
+  "verification": {
+    "recorded_at": "2026-11-30T15:51:36.369840+00:00",
+    "candidate": {
+      "path": "exports/candidate/5ebcf70f3b9210ce/element-flight.gil",
+      "sha256": "5ebcf70f3b9210ce0376ee832c8b8482ab2c881bb4322c73f5bd613bcbd5fe92",
+      "bytes": 622164
+    },
+    "rule_tests": 21,
+    "simulator_checks": 25,
+    "simulator_requests": 457,
+    "victory": {
+      "phase": "victory",
+      "x": 170,
+      "y": 65,
+      "hp": 3000,
+      "kills": 12,
+      "reactions": 11
+    },
+    "source_sha256": "f183db9b1e190afacc215f1775525183b2d879a5cdff91b6e96eb5bd01611b3e",
+    "validation": {
+      "static_and_rules": "passed",
+      "simulator": "passed",
+      "gil_readback": "passed",
+      "official_editor": "not_run",
+      "windows_playtest": "not_run",
+      "published": "no"
+    },
+    "release_eligible": false
+  },
+  "repository": "https://github.com/juglanshutao-sudo/codex-random/tree/main/paimon-star-cruise"
+}

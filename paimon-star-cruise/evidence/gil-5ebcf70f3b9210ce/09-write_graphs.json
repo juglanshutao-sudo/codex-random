@@ -1,0 +1,30 @@
+{
+  "name": "write_graphs",
+  "arguments": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/scenes/saves/simmx3g42bj-2-graph.gil",
+    "graphs": [
+      {
+        "graphId": 1073741825,
+        "code": "/// <reference types=\"genshin-ts\" />\nimport { g } from 'genshin-ts/runtime/core'\nimport { SettlementStatus, UIControlGroupStatus } from 'genshin-ts/definitions/enum'\ng.server({id:1073741825,name:\"_GSTS_ElementFlightStage\"})\n.on('whenEntityIsCreated',(evt,f)=>{\n  f.printString('EV_STAGE_READY');\n  for(const player of f.getListOfPlayerEntitiesOnTheField()){\n    f.modifyUiControlStatusWithinTheInterfaceLayout(player,1073741847n,UIControlGroupStatus.Off);\n    f.modifyUiControlStatusWithinTheInterfaceLayout(player,1073741850n,UIControlGroupStatus.Off);\n    f.modifyUiControlStatusWithinTheInterfaceLayout(player,1073741853n,UIControlGroupStatus.Off);\n    f.modifyUiControlStatusWithinTheInterfaceLayout(player,1073741856n,UIControlGroupStatus.Off);\n    f.modifyUiControlStatusWithinTheInterfaceLayout(player,1073741859n,UIControlGroupStatus.Off);\n    f.modifyUiControlStatusWithinTheInterfaceLayout(player,1073741862n,UIControlGroupStatus.Off);\n  }\n})\n.onSignal('EV_win',(evt,f)=>{\n  f.printString('EV_win');\n  for(const player of f.getListOfPlayerEntitiesOnTheField()){\n    f.setPlayerSettlementSuccessStatus(player,SettlementStatus.Victory);\n  }\n  f.settleStage();\n})\n.onSignal('EV_lose',(evt,f)=>{\n  f.printString('EV_lose');\n  for(const player of f.getListOfPlayerEntitiesOnTheField()){\n    f.setPlayerSettlementSuccessStatus(player,SettlementStatus.Defeat);\n  }\n  f.settleStage();\n})\n"
+      }
+    ]
+  },
+  "result": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/wmx3g42yb-0/working.gil",
+    "written": [
+      {
+        "graphId": 1073741825,
+        "projectId": "wmx3g42yb-0",
+        "limits": {
+          "nodeCount": 22,
+          "editorCount": 79,
+          "maxNodes": 3000,
+          "counting": "The editor refuses a graph when nodeCount or editorCount is above maxNodes. editorCount counts each read or write of a graph variable as 4, each loop over a list as 20, each counting loop (finiteLoop) as 15, everything else as 1 (measured; local variables count 1).",
+          "runtime": "The server ends a level when, each second, nodes run plus about 20 for every round of a loop go above roughly 1400 (measured; aim for under 1000; see miliastra://platform-rules). playtest_status reports it as serverMessage."
+        },
+        "warnings": []
+      }
+    ],
+    "next": "All written. Play it: playtest_start {mapPath: this mapPath, graphNames: the graphs whose prints you want}."
+  }
+}

@@ -1,0 +1,3700 @@
+{
+  "name": "scene_list_interface",
+  "arguments": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/wmx3g42yb-0/working.gil"
+  },
+  "result": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/wmx3g42yb-0/working.gil",
+    "layouts": [
+      {
+        "layoutId": 1073741825,
+        "name": "默认布局",
+        "controls": [
+          {
+            "id": 1073741826,
+            "name": "小地图",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741827,
+            "name": "技能区",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741828,
+            "name": "队伍信息",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741829,
+            "name": "角色生命值条",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741830,
+            "name": "摇杆",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741831,
+            "name": "造物生命值条",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741832,
+            "name": "退出按钮",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741833,
+            "name": "语音",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741834,
+            "name": "选项卡",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741835,
+            "name": "聊天按钮",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741836,
+            "name": "网络状态",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741837,
+            "name": "挣扎按钮",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741838,
+            "name": "语音聊天按钮",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741839,
+            "name": "语音聊天提示队列",
+            "kind": "builtIn"
+          },
+          {
+            "id": 1073741847,
+            "name": "HU_bar_a",
+            "kind": "progressBar"
+          },
+          {
+            "id": 1073741850,
+            "name": "HU_bar_b",
+            "kind": "progressBar"
+          },
+          {
+            "id": 1073741853,
+            "name": "HU_bar_c",
+            "kind": "progressBar"
+          },
+          {
+            "id": 1073741856,
+            "name": "HU_image",
+            "kind": "image"
+          },
+          {
+            "id": 1073741859,
+            "name": "HU_clock_shown",
+            "kind": "timer"
+          },
+          {
+            "id": 1073741862,
+            "name": "HU_button",
+            "kind": "button"
+          },
+          {
+            "id": 1073741863,
+            "name": "ElementFlightUI",
+            "kind": "clientContainer"
+          }
+        ]
+      }
+    ],
+    "cardSelectors": [],
+    "clientInterfaces": [
+      {
+        "containerId": 1073741863,
+        "name": "ElementFlightUI",
+        "root": {
+          "controlId": 1073741864,
+          "name": "容器节点",
+          "kind": "container",
+          "scripts": [
+            "element-flight"
+          ],
+          "children": [
+            {
+              "controlId": 1073741865,
+              "name": "FlightDeck",
+              "kind": "container",
+              "children": [
+                {
+                  "controlId": 1073741866,
+                  "name": "Background",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741867,
+                  "name": "Horizon",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741868,
+                  "name": "EasternHaze",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741869,
+                  "name": "DistantStar0",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741870,
+                  "name": "DistantStar1",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741871,
+                  "name": "DistantStar2",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741872,
+                  "name": "DistantStar3",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741873,
+                  "name": "DistantStar4",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741874,
+                  "name": "DistantStar5",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741875,
+                  "name": "DistantStar6",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741876,
+                  "name": "DistantStar7",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741877,
+                  "name": "DistantStar8",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741878,
+                  "name": "DistantStar9",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741879,
+                  "name": "DistantStar10",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741880,
+                  "name": "DistantStar11",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741881,
+                  "name": "DistantStar12",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741882,
+                  "name": "DistantStar13",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741883,
+                  "name": "DistantStar14",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741884,
+                  "name": "DistantStar15",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741885,
+                  "name": "DistantStar16",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741886,
+                  "name": "DistantStar17",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741887,
+                  "name": "DistantStar18",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741888,
+                  "name": "DistantStar19",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741889,
+                  "name": "DistantStar20",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741890,
+                  "name": "DistantStar21",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741891,
+                  "name": "DistantStar22",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741892,
+                  "name": "DistantStar23",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741893,
+                  "name": "DistantStar24",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741894,
+                  "name": "DistantStar25",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741895,
+                  "name": "DistantStar26",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741896,
+                  "name": "DistantStar27",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741897,
+                  "name": "DistantStar28",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741898,
+                  "name": "DistantStar29",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741899,
+                  "name": "DistantStar30",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741900,
+                  "name": "DistantStar31",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741901,
+                  "name": "DistantStar32",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741902,
+                  "name": "DistantStar33",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741903,
+                  "name": "DistantStar34",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741904,
+                  "name": "DistantStar35",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741905,
+                  "name": "DistantPeak0",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741906,
+                  "name": "DistantPeak1",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741907,
+                  "name": "DistantPeak2",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741908,
+                  "name": "DistantPeak3",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741909,
+                  "name": "DistantPeak4",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741910,
+                  "name": "DistantPeak5",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741911,
+                  "name": "DistantPeak6",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741912,
+                  "name": "DistantPeak7",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741913,
+                  "name": "DistantPeak8",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741914,
+                  "name": "DistantPeak9",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741915,
+                  "name": "DistantPeak10",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741916,
+                  "name": "NearPeak0",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741917,
+                  "name": "NearPeak1",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741918,
+                  "name": "NearPeak2",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741919,
+                  "name": "NearPeak3",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741920,
+                  "name": "NearPeak4",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741921,
+                  "name": "NearPeak5",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741922,
+                  "name": "NearPeak6",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741923,
+                  "name": "NearPeak7",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741924,
+                  "name": "NearPeak8",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741925,
+                  "name": "NearPeak9",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741926,
+                  "name": "NearPeak10",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741927,
+                  "name": "NearPeak11",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741928,
+                  "name": "ValleyFloor",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741929,
+                  "name": "OuterWestStar0",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741930,
+                  "name": "OuterWestStar1",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741931,
+                  "name": "OuterWestLine1",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741932,
+                  "name": "OuterWestStar2",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741933,
+                  "name": "OuterWestLine2",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741934,
+                  "name": "OuterWestStar3",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741935,
+                  "name": "OuterWestLine3",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741936,
+                  "name": "OuterEastStar0",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741937,
+                  "name": "OuterEastStar1",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741938,
+                  "name": "OuterEastLine1",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741939,
+                  "name": "OuterEastStar2",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741940,
+                  "name": "OuterEastLine2",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741941,
+                  "name": "OuterEastStar3",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741942,
+                  "name": "OuterEastLine3",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073741943,
+                  "name": "Arena",
+                  "kind": "container",
+                  "children": [
+                    {
+                      "controlId": 1073741944,
+                      "name": "Field",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741945,
+                      "name": "NightSky",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741946,
+                      "name": "SkyStar0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741947,
+                      "name": "SkyStar1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741948,
+                      "name": "SkyStar2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741949,
+                      "name": "SkyStar3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741950,
+                      "name": "SkyStar4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741951,
+                      "name": "SkyStar5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741952,
+                      "name": "SkyStar6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741953,
+                      "name": "SkyStar7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741954,
+                      "name": "SkyStar8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741955,
+                      "name": "SkyStar9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741956,
+                      "name": "SkyStar10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741957,
+                      "name": "SkyStar11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741958,
+                      "name": "SkyStar12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741959,
+                      "name": "SkyStar13",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741960,
+                      "name": "SkyStar14",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741961,
+                      "name": "SkyStar15",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741962,
+                      "name": "SkyStar16",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741963,
+                      "name": "SkyStar17",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741964,
+                      "name": "SkyStar18",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741965,
+                      "name": "SkyStar19",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741966,
+                      "name": "SkyStar20",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741967,
+                      "name": "SkyStar21",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741968,
+                      "name": "SkyStar22",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741969,
+                      "name": "SkyStar23",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741970,
+                      "name": "SkyStar24",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741971,
+                      "name": "SkyStar25",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741972,
+                      "name": "SkyStar26",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741973,
+                      "name": "SkyStar27",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741974,
+                      "name": "SkyStar28",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741975,
+                      "name": "SkyStar29",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741976,
+                      "name": "SkyStar30",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741977,
+                      "name": "SkyStar31",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741978,
+                      "name": "SkyStar32",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741979,
+                      "name": "SkyStar33",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741980,
+                      "name": "SkyStar34",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741981,
+                      "name": "SkyStar35",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741982,
+                      "name": "SkyStar36",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741983,
+                      "name": "SkyStar37",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741984,
+                      "name": "SkyStar38",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741985,
+                      "name": "SkyStar39",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741986,
+                      "name": "SkyStar40",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741987,
+                      "name": "SkyStar41",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741988,
+                      "name": "SkyStar42",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741989,
+                      "name": "SkyStar43",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741990,
+                      "name": "SkyStar44",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741991,
+                      "name": "SkyStar45",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741992,
+                      "name": "SkyStar46",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741993,
+                      "name": "WesternChartStar0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741994,
+                      "name": "WesternChartStar1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741995,
+                      "name": "WesternChartLine1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741996,
+                      "name": "WesternChartStar2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741997,
+                      "name": "WesternChartLine2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741998,
+                      "name": "WesternChartStar3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073741999,
+                      "name": "WesternChartLine3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742000,
+                      "name": "EasternChartStar0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742001,
+                      "name": "EasternChartStar1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742002,
+                      "name": "EasternChartLine1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742003,
+                      "name": "EasternChartStar2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742004,
+                      "name": "EasternChartLine2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742005,
+                      "name": "EasternChartStar3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742006,
+                      "name": "EasternChartLine3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742007,
+                      "name": "WesternRuinIsland",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742008,
+                      "name": "WesternRuinDrop",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742009,
+                      "name": "WesternRuinGlint",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742010,
+                      "name": "WesternRuinBase",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742011,
+                      "name": "WesternRuinStep",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742012,
+                      "name": "WesternRuinColumn0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742013,
+                      "name": "WesternRuinFoot0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742014,
+                      "name": "WesternRuinCapital0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742015,
+                      "name": "WesternRuinColumn1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742016,
+                      "name": "WesternRuinFoot1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742017,
+                      "name": "WesternRuinCapital1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742018,
+                      "name": "WesternRuinColumn2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742019,
+                      "name": "WesternRuinFoot2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742020,
+                      "name": "WesternRuinCapital2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742021,
+                      "name": "WesternRuinColumn3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742022,
+                      "name": "WesternRuinFoot3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742023,
+                      "name": "WesternRuinCapital3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742024,
+                      "name": "WesternRuinLintel",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742025,
+                      "name": "WesternRuinArchL",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742026,
+                      "name": "WesternRuinArchR",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742027,
+                      "name": "EasternRuinIsland",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742028,
+                      "name": "EasternRuinDrop",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742029,
+                      "name": "EasternRuinGlint",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742030,
+                      "name": "EasternRuinBase",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742031,
+                      "name": "EasternRuinStep",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742032,
+                      "name": "EasternRuinColumn0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742033,
+                      "name": "EasternRuinFoot0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742034,
+                      "name": "EasternRuinCapital0",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742035,
+                      "name": "EasternRuinColumn1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742036,
+                      "name": "EasternRuinFoot1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742037,
+                      "name": "EasternRuinCapital1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742038,
+                      "name": "EasternRuinColumn2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742039,
+                      "name": "EasternRuinFoot2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742040,
+                      "name": "EasternRuinCapital2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742041,
+                      "name": "EasternRuinColumn3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742042,
+                      "name": "EasternRuinFoot3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742043,
+                      "name": "EasternRuinCapital3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742044,
+                      "name": "EasternRuinLintel",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742045,
+                      "name": "EasternRuinArchL",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742046,
+                      "name": "EasternRuinArchR",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742047,
+                      "name": "Side-325",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742048,
+                      "name": "Side325",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742049,
+                      "name": "Edge-305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742050,
+                      "name": "Cap-307_-305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742051,
+                      "name": "Pin-307_-305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742052,
+                      "name": "Cap307_-305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742053,
+                      "name": "Pin307_-305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742054,
+                      "name": "Edge305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742055,
+                      "name": "Cap-307_305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742056,
+                      "name": "Pin-307_305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742057,
+                      "name": "Cap307_305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742058,
+                      "name": "Pin307_305",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742059,
+                      "name": "Effect1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742060,
+                      "name": "EffectMark1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742061,
+                      "name": "ImpactStar1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742062,
+                      "name": "ImpactCross1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742063,
+                      "name": "Effect2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742064,
+                      "name": "EffectMark2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742065,
+                      "name": "ImpactStar2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742066,
+                      "name": "ImpactCross2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742067,
+                      "name": "Effect3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742068,
+                      "name": "EffectMark3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742069,
+                      "name": "ImpactStar3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742070,
+                      "name": "ImpactCross3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742071,
+                      "name": "Effect4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742072,
+                      "name": "EffectMark4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742073,
+                      "name": "ImpactStar4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742074,
+                      "name": "ImpactCross4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742075,
+                      "name": "Effect5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742076,
+                      "name": "EffectMark5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742077,
+                      "name": "ImpactStar5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742078,
+                      "name": "ImpactCross5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742079,
+                      "name": "Effect6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742080,
+                      "name": "EffectMark6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742081,
+                      "name": "ImpactStar6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742082,
+                      "name": "ImpactCross6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742083,
+                      "name": "Effect7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742084,
+                      "name": "EffectMark7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742085,
+                      "name": "ImpactStar7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742086,
+                      "name": "ImpactCross7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742087,
+                      "name": "Effect8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742088,
+                      "name": "EffectMark8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742089,
+                      "name": "ImpactStar8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742090,
+                      "name": "ImpactCross8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742091,
+                      "name": "Effect9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742092,
+                      "name": "EffectMark9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742093,
+                      "name": "ImpactStar9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742094,
+                      "name": "ImpactCross9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742095,
+                      "name": "Effect10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742096,
+                      "name": "EffectMark10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742097,
+                      "name": "ImpactStar10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742098,
+                      "name": "ImpactCross10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742099,
+                      "name": "Effect11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742100,
+                      "name": "EffectMark11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742101,
+                      "name": "ImpactStar11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742102,
+                      "name": "ImpactCross11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742103,
+                      "name": "Effect12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742104,
+                      "name": "EffectMark12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742105,
+                      "name": "ImpactStar12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742106,
+                      "name": "ImpactCross12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742107,
+                      "name": "Effect13",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742108,
+                      "name": "EffectMark13",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742109,
+                      "name": "ImpactStar13",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742110,
+                      "name": "ImpactCross13",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742111,
+                      "name": "Effect14",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742112,
+                      "name": "EffectMark14",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742113,
+                      "name": "ImpactStar14",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742114,
+                      "name": "ImpactCross14",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742115,
+                      "name": "Effect15",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742116,
+                      "name": "EffectMark15",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742117,
+                      "name": "ImpactStar15",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742118,
+                      "name": "ImpactCross15",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742119,
+                      "name": "Effect16",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742120,
+                      "name": "EffectMark16",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742121,
+                      "name": "ImpactStar16",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742122,
+                      "name": "ImpactCross16",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742123,
+                      "name": "Effect17",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742124,
+                      "name": "EffectMark17",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742125,
+                      "name": "ImpactStar17",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742126,
+                      "name": "ImpactCross17",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742127,
+                      "name": "Effect18",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742128,
+                      "name": "EffectMark18",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742129,
+                      "name": "ImpactStar18",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742130,
+                      "name": "ImpactCross18",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742131,
+                      "name": "Effect19",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742132,
+                      "name": "EffectMark19",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742133,
+                      "name": "ImpactStar19",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742134,
+                      "name": "ImpactCross19",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742135,
+                      "name": "Effect20",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742136,
+                      "name": "EffectMark20",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742137,
+                      "name": "ImpactStar20",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742138,
+                      "name": "ImpactCross20",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742139,
+                      "name": "Effect21",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742140,
+                      "name": "EffectMark21",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742141,
+                      "name": "ImpactStar21",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742142,
+                      "name": "ImpactCross21",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742143,
+                      "name": "Effect22",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742144,
+                      "name": "EffectMark22",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742145,
+                      "name": "ImpactStar22",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742146,
+                      "name": "ImpactCross22",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742147,
+                      "name": "Effect23",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742148,
+                      "name": "EffectMark23",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742149,
+                      "name": "ImpactStar23",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742150,
+                      "name": "ImpactCross23",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742151,
+                      "name": "Effect24",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742152,
+                      "name": "EffectMark24",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742153,
+                      "name": "ImpactStar24",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742154,
+                      "name": "ImpactCross24",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742155,
+                      "name": "Frozen1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742156,
+                      "name": "IceEdge1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742157,
+                      "name": "Enemy1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742158,
+                      "name": "EnemyTrack1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742159,
+                      "name": "EnemyHP1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742160,
+                      "name": "Aura1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742161,
+                      "name": "Frozen2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742162,
+                      "name": "IceEdge2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742163,
+                      "name": "Enemy2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742164,
+                      "name": "EnemyTrack2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742165,
+                      "name": "EnemyHP2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742166,
+                      "name": "Aura2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742167,
+                      "name": "Frozen3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742168,
+                      "name": "IceEdge3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742169,
+                      "name": "Enemy3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742170,
+                      "name": "EnemyTrack3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742171,
+                      "name": "EnemyHP3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742172,
+                      "name": "Aura3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742173,
+                      "name": "Frozen4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742174,
+                      "name": "IceEdge4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742175,
+                      "name": "Enemy4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742176,
+                      "name": "EnemyTrack4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742177,
+                      "name": "EnemyHP4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742178,
+                      "name": "Aura4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742179,
+                      "name": "Frozen5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742180,
+                      "name": "IceEdge5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742181,
+                      "name": "Enemy5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742182,
+                      "name": "EnemyTrack5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742183,
+                      "name": "EnemyHP5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742184,
+                      "name": "Aura5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742185,
+                      "name": "Frozen6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742186,
+                      "name": "IceEdge6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742187,
+                      "name": "Enemy6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742188,
+                      "name": "EnemyTrack6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742189,
+                      "name": "EnemyHP6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742190,
+                      "name": "Aura6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742191,
+                      "name": "Frozen7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742192,
+                      "name": "IceEdge7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742193,
+                      "name": "Enemy7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742194,
+                      "name": "EnemyTrack7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742195,
+                      "name": "EnemyHP7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742196,
+                      "name": "Aura7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742197,
+                      "name": "Frozen8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742198,
+                      "name": "IceEdge8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742199,
+                      "name": "Enemy8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742200,
+                      "name": "EnemyTrack8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742201,
+                      "name": "EnemyHP8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742202,
+                      "name": "Aura8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742203,
+                      "name": "Frozen9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742204,
+                      "name": "IceEdge9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742205,
+                      "name": "Enemy9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742206,
+                      "name": "EnemyTrack9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742207,
+                      "name": "EnemyHP9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742208,
+                      "name": "Aura9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742209,
+                      "name": "Frozen10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742210,
+                      "name": "IceEdge10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742211,
+                      "name": "Enemy10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742212,
+                      "name": "EnemyTrack10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742213,
+                      "name": "EnemyHP10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742214,
+                      "name": "Aura10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742215,
+                      "name": "Frozen11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742216,
+                      "name": "IceEdge11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742217,
+                      "name": "Enemy11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742218,
+                      "name": "EnemyTrack11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742219,
+                      "name": "EnemyHP11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742220,
+                      "name": "Aura11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742221,
+                      "name": "Frozen12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742222,
+                      "name": "IceEdge12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742223,
+                      "name": "Enemy12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742224,
+                      "name": "EnemyTrack12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742225,
+                      "name": "EnemyHP12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742226,
+                      "name": "Aura12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742227,
+                      "name": "Bullet1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742228,
+                      "name": "Bullet2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742229,
+                      "name": "Bullet3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742230,
+                      "name": "Bullet4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742231,
+                      "name": "Bullet5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742232,
+                      "name": "Bullet6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742233,
+                      "name": "Bullet7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742234,
+                      "name": "Bullet8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742235,
+                      "name": "Bullet9",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742236,
+                      "name": "Bullet10",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742237,
+                      "name": "Bullet11",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742238,
+                      "name": "Bullet12",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742239,
+                      "name": "Bullet13",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742240,
+                      "name": "Bullet14",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742241,
+                      "name": "Bullet15",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742242,
+                      "name": "Bullet16",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742243,
+                      "name": "Bullet17",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742244,
+                      "name": "Bullet18",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742245,
+                      "name": "Bullet19",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742246,
+                      "name": "Bullet20",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742247,
+                      "name": "Bullet21",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742248,
+                      "name": "Bullet22",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742249,
+                      "name": "Bullet23",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742250,
+                      "name": "Bullet24",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742251,
+                      "name": "Bullet25",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742252,
+                      "name": "Bullet26",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742253,
+                      "name": "Bullet27",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742254,
+                      "name": "Bullet28",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742255,
+                      "name": "Bullet29",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742256,
+                      "name": "Bullet30",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742257,
+                      "name": "Bullet31",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742258,
+                      "name": "Bullet32",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742259,
+                      "name": "Core1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742260,
+                      "name": "Core2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742261,
+                      "name": "Core3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742262,
+                      "name": "Core4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742263,
+                      "name": "Core5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742264,
+                      "name": "Shard1",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742265,
+                      "name": "Shard2",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742266,
+                      "name": "Shard3",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742267,
+                      "name": "Shard4",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742268,
+                      "name": "Shard5",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742269,
+                      "name": "Shard6",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742270,
+                      "name": "Shard7",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742271,
+                      "name": "Shard8",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742272,
+                      "name": "PlayerGlow",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742273,
+                      "name": "Player",
+                      "kind": "container",
+                      "children": [
+                        {
+                          "controlId": 1073742274,
+                          "name": "Pilot_BlueCape",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742275,
+                          "name": "Pilot_WingL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742276,
+                          "name": "Pilot_WingStarL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742277,
+                          "name": "Pilot_TightsL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742278,
+                          "name": "Pilot_BootL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742279,
+                          "name": "Pilot_BootStarL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742280,
+                          "name": "Pilot_WingR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742281,
+                          "name": "Pilot_WingStarR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742282,
+                          "name": "Pilot_TightsR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742283,
+                          "name": "Pilot_BootR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742284,
+                          "name": "Pilot_BootStarR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742285,
+                          "name": "Pilot_Body",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742286,
+                          "name": "Pilot_Skirt",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742287,
+                          "name": "Pilot_Belt",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742288,
+                          "name": "Pilot_BeltSpark",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742289,
+                          "name": "Pilot_Cloak",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742290,
+                          "name": "Pilot_CloakCollar",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742291,
+                          "name": "Pilot_CollarStar",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742292,
+                          "name": "Pilot_Hem",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742293,
+                          "name": "Pilot_SleeveL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742294,
+                          "name": "Pilot_CuffL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742295,
+                          "name": "Pilot_HandL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742296,
+                          "name": "Pilot_SleeveR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742297,
+                          "name": "Pilot_CuffR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742298,
+                          "name": "Pilot_HandR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742299,
+                          "name": "Pilot_Silhouette",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742300,
+                          "name": "Pilot_BackHair",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742301,
+                          "name": "Pilot_OuterWispL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742302,
+                          "name": "Pilot_LowerWispL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742303,
+                          "name": "Pilot_EarL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742304,
+                          "name": "Pilot_OuterWispR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742305,
+                          "name": "Pilot_LowerWispR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742306,
+                          "name": "Pilot_EarR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742307,
+                          "name": "Pilot_Chin",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742308,
+                          "name": "Pilot_Face",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742309,
+                          "name": "Pilot_CheekL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742310,
+                          "name": "Pilot_BrowL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742311,
+                          "name": "Pilot_EyeEdgeL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742312,
+                          "name": "Pilot_EyeL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742313,
+                          "name": "Pilot_LashL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742314,
+                          "name": "Pilot_EyeGlintL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742315,
+                          "name": "Pilot_CheekR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742316,
+                          "name": "Pilot_BrowR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742317,
+                          "name": "Pilot_EyeEdgeR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742318,
+                          "name": "Pilot_EyeR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742319,
+                          "name": "Pilot_LashR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742320,
+                          "name": "Pilot_EyeGlintR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742321,
+                          "name": "Pilot_Smile",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742322,
+                          "name": "Pilot_SmileCover",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742323,
+                          "name": "Pilot_Bangs",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742324,
+                          "name": "Pilot_Fringe0",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742325,
+                          "name": "Pilot_Fringe1",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742326,
+                          "name": "Pilot_Fringe2",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742327,
+                          "name": "Pilot_Fringe3",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742328,
+                          "name": "Pilot_Fringe4",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742329,
+                          "name": "Pilot_HairStar",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742330,
+                          "name": "Pilot_HairStarCut",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742331,
+                          "name": "Pilot_Halo",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742332,
+                          "name": "Pilot_HaloPoint",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742333,
+                          "name": "Pilot_HaloGlint",
+                          "kind": "image"
+                        }
+                      ]
+                    },
+                    {
+                      "controlId": 1073742334,
+                      "name": "Flame",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742335,
+                      "name": "ShieldRing",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742336,
+                      "name": "Damage1",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742337,
+                      "name": "Melt1",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742338,
+                      "name": "Damage2",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742339,
+                      "name": "Melt2",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742340,
+                      "name": "Damage3",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742341,
+                      "name": "Melt3",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742342,
+                      "name": "Damage4",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742343,
+                      "name": "Melt4",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742344,
+                      "name": "Damage5",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742345,
+                      "name": "Melt5",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742346,
+                      "name": "Damage6",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742347,
+                      "name": "Melt6",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742348,
+                      "name": "Damage7",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742349,
+                      "name": "Melt7",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742350,
+                      "name": "Damage8",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742351,
+                      "name": "Melt8",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742352,
+                      "name": "Damage9",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742353,
+                      "name": "Melt9",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742354,
+                      "name": "Damage10",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742355,
+                      "name": "Melt10",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742356,
+                      "name": "Damage11",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742357,
+                      "name": "Melt11",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742358,
+                      "name": "Damage12",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742359,
+                      "name": "Melt12",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742360,
+                      "name": "Damage13",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742361,
+                      "name": "Melt13",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742362,
+                      "name": "Damage14",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742363,
+                      "name": "Melt14",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742364,
+                      "name": "Damage15",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742365,
+                      "name": "Melt15",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742366,
+                      "name": "Damage16",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742367,
+                      "name": "Melt16",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742368,
+                      "name": "Damage17",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742369,
+                      "name": "Melt17",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742370,
+                      "name": "Damage18",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742371,
+                      "name": "Melt18",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742372,
+                      "name": "Damage19",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742373,
+                      "name": "Melt19",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742374,
+                      "name": "Damage20",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742375,
+                      "name": "Melt20",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742376,
+                      "name": "Damage21",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742377,
+                      "name": "Melt21",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742378,
+                      "name": "Damage22",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742379,
+                      "name": "Melt22",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742380,
+                      "name": "Damage23",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742381,
+                      "name": "Melt23",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742382,
+                      "name": "Damage24",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742383,
+                      "name": "Melt24",
+                      "kind": "text"
+                    }
+                  ]
+                },
+                {
+                  "controlId": 1073742384,
+                  "name": "TrialMark",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742385,
+                  "name": "Title",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742386,
+                  "name": "TitleRule",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742387,
+                  "name": "StageTitle",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742388,
+                  "name": "QuestMark",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742389,
+                  "name": "GoalTitle",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742390,
+                  "name": "QuestVerb",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742391,
+                  "name": "Hud",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742392,
+                  "name": "GoalTrack",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742393,
+                  "name": "GoalFill",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742394,
+                  "name": "RestartRing",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742395,
+                  "name": "RestartGlyph",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742396,
+                  "name": "RestartButton",
+                  "kind": "cursorArea"
+                },
+                {
+                  "controlId": 1073742397,
+                  "name": "PauseRing",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742398,
+                  "name": "PauseBarL",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742399,
+                  "name": "PauseBarR",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742400,
+                  "name": "PauseButton",
+                  "kind": "cursorArea"
+                },
+                {
+                  "controlId": 1073742401,
+                  "name": "RestartKey",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742402,
+                  "name": "PauseKey",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742403,
+                  "name": "Loadout",
+                  "kind": "container",
+                  "children": [
+                    {
+                      "controlId": 1073742404,
+                      "name": "ElementRing",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742405,
+                      "name": "ElementIcon",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742406,
+                      "name": "ElementCaption",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742407,
+                      "name": "Element",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742408,
+                      "name": "ElementRule",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742409,
+                      "name": "Element_pyroTouchWell",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742410,
+                      "name": "Element_pyroTouchEdge",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742411,
+                      "name": "Element_pyroSelected",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742412,
+                      "name": "Element_pyroIcon",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742413,
+                      "name": "Element_pyroLabel",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742414,
+                      "name": "Element_pyroButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742415,
+                      "name": "Element_cryoTouchWell",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742416,
+                      "name": "Element_cryoTouchEdge",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742417,
+                      "name": "Element_cryoSelected",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742418,
+                      "name": "Element_cryoIcon",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742419,
+                      "name": "Element_cryoLabel",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742420,
+                      "name": "Element_cryoButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742421,
+                      "name": "Element_hydroTouchWell",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742422,
+                      "name": "Element_hydroTouchEdge",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742423,
+                      "name": "Element_hydroSelected",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742424,
+                      "name": "Element_hydroIcon",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742425,
+                      "name": "Element_hydroLabel",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742426,
+                      "name": "Element_hydroButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742427,
+                      "name": "Element_electroTouchWell",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742428,
+                      "name": "Element_electroTouchEdge",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742429,
+                      "name": "Element_electroSelected",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742430,
+                      "name": "Element_electroIcon",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742431,
+                      "name": "Element_electroLabel",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742432,
+                      "name": "Element_electroButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742433,
+                      "name": "Element_anemoTouchWell",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742434,
+                      "name": "Element_anemoTouchEdge",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742435,
+                      "name": "Element_anemoSelected",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742436,
+                      "name": "Element_anemoIcon",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742437,
+                      "name": "Element_anemoLabel",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742438,
+                      "name": "Element_anemoButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742439,
+                      "name": "Element_geoTouchWell",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742440,
+                      "name": "Element_geoTouchEdge",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742441,
+                      "name": "Element_geoSelected",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742442,
+                      "name": "Element_geoIcon",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742443,
+                      "name": "Element_geoLabel",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742444,
+                      "name": "Element_geoButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742445,
+                      "name": "Element_dendroTouchWell",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742446,
+                      "name": "Element_dendroTouchEdge",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742447,
+                      "name": "Element_dendroSelected",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742448,
+                      "name": "Element_dendroIcon",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742449,
+                      "name": "Element_dendroLabel",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742450,
+                      "name": "Element_dendroButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742451,
+                      "name": "SkillHint",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742452,
+                      "name": "TouchHint",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742453,
+                      "name": "ReactionHint",
+                      "kind": "text"
+                    }
+                  ]
+                },
+                {
+                  "controlId": 1073742454,
+                  "name": "MovePad",
+                  "kind": "container",
+                  "children": [
+                    {
+                      "controlId": 1073742455,
+                      "name": "PadTrack",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742456,
+                      "name": "LeftDisk",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742457,
+                      "name": "LeftRing",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742458,
+                      "name": "LeftArrow",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742459,
+                      "name": "LeftButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742460,
+                      "name": "RightDisk",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742461,
+                      "name": "RightRing",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742462,
+                      "name": "RightArrow",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742463,
+                      "name": "RightButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742464,
+                      "name": "UpDisk",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742465,
+                      "name": "UpRing",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742466,
+                      "name": "UpArrow",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742467,
+                      "name": "UpButton",
+                      "kind": "cursorArea"
+                    },
+                    {
+                      "controlId": 1073742468,
+                      "name": "DownDisk",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742469,
+                      "name": "DownRing",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742470,
+                      "name": "DownArrow",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742471,
+                      "name": "DownButton",
+                      "kind": "cursorArea"
+                    }
+                  ]
+                },
+                {
+                  "controlId": 1073742472,
+                  "name": "FireRing",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742473,
+                  "name": "FireGlyph",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742474,
+                  "name": "FireHint",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742475,
+                  "name": "FireButton",
+                  "kind": "cursorArea"
+                },
+                {
+                  "controlId": 1073742476,
+                  "name": "MoveHint",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742477,
+                  "name": "HealthTrack",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742478,
+                  "name": "HealthFill",
+                  "kind": "image"
+                },
+                {
+                  "controlId": 1073742479,
+                  "name": "LevelLabel",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742480,
+                  "name": "HealthText",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742481,
+                  "name": "ShieldText",
+                  "kind": "text"
+                },
+                {
+                  "controlId": 1073742482,
+                  "name": "Briefing",
+                  "kind": "container",
+                  "children": [
+                    {
+                      "controlId": 1073742483,
+                      "name": "Veil",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742484,
+                      "name": "Compass",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742485,
+                      "name": "CompassPoint-102",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742486,
+                      "name": "CompassPoint102",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742487,
+                      "name": "PaimonPortrait",
+                      "kind": "container",
+                      "children": [
+                        {
+                          "controlId": 1073742488,
+                          "name": "Portrait_BlueCape",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742489,
+                          "name": "Portrait_WingL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742490,
+                          "name": "Portrait_WingStarL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742491,
+                          "name": "Portrait_TightsL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742492,
+                          "name": "Portrait_BootL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742493,
+                          "name": "Portrait_BootStarL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742494,
+                          "name": "Portrait_WingR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742495,
+                          "name": "Portrait_WingStarR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742496,
+                          "name": "Portrait_TightsR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742497,
+                          "name": "Portrait_BootR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742498,
+                          "name": "Portrait_BootStarR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742499,
+                          "name": "Portrait_Body",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742500,
+                          "name": "Portrait_Skirt",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742501,
+                          "name": "Portrait_Belt",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742502,
+                          "name": "Portrait_BeltSpark",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742503,
+                          "name": "Portrait_Cloak",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742504,
+                          "name": "Portrait_CloakCollar",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742505,
+                          "name": "Portrait_CollarStar",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742506,
+                          "name": "Portrait_Hem",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742507,
+                          "name": "Portrait_SleeveL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742508,
+                          "name": "Portrait_CuffL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742509,
+                          "name": "Portrait_HandL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742510,
+                          "name": "Portrait_SleeveR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742511,
+                          "name": "Portrait_CuffR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742512,
+                          "name": "Portrait_HandR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742513,
+                          "name": "Portrait_Silhouette",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742514,
+                          "name": "Portrait_BackHair",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742515,
+                          "name": "Portrait_OuterWispL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742516,
+                          "name": "Portrait_LowerWispL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742517,
+                          "name": "Portrait_EarL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742518,
+                          "name": "Portrait_OuterWispR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742519,
+                          "name": "Portrait_LowerWispR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742520,
+                          "name": "Portrait_EarR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742521,
+                          "name": "Portrait_Chin",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742522,
+                          "name": "Portrait_Face",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742523,
+                          "name": "Portrait_CheekL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742524,
+                          "name": "Portrait_BrowL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742525,
+                          "name": "Portrait_EyeEdgeL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742526,
+                          "name": "Portrait_EyeL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742527,
+                          "name": "Portrait_LashL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742528,
+                          "name": "Portrait_EyeGlintL",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742529,
+                          "name": "Portrait_CheekR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742530,
+                          "name": "Portrait_BrowR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742531,
+                          "name": "Portrait_EyeEdgeR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742532,
+                          "name": "Portrait_EyeR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742533,
+                          "name": "Portrait_LashR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742534,
+                          "name": "Portrait_EyeGlintR",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742535,
+                          "name": "Portrait_Smile",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742536,
+                          "name": "Portrait_SmileCover",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742537,
+                          "name": "Portrait_Bangs",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742538,
+                          "name": "Portrait_Fringe0",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742539,
+                          "name": "Portrait_Fringe1",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742540,
+                          "name": "Portrait_Fringe2",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742541,
+                          "name": "Portrait_Fringe3",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742542,
+                          "name": "Portrait_Fringe4",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742543,
+                          "name": "Portrait_HairStar",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742544,
+                          "name": "Portrait_HairStarCut",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742545,
+                          "name": "Portrait_Halo",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742546,
+                          "name": "Portrait_HaloPoint",
+                          "kind": "image"
+                        },
+                        {
+                          "controlId": 1073742547,
+                          "name": "Portrait_HaloGlint",
+                          "kind": "image"
+                        }
+                      ]
+                    },
+                    {
+                      "controlId": 1073742548,
+                      "name": "Overlay",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742549,
+                      "name": "OverlayHint",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742550,
+                      "name": "StartDisk",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742551,
+                      "name": "ButtonDiamondL",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742552,
+                      "name": "ButtonDiamondR",
+                      "kind": "image"
+                    },
+                    {
+                      "controlId": 1073742553,
+                      "name": "StartLabel",
+                      "kind": "text"
+                    },
+                    {
+                      "controlId": 1073742554,
+                      "name": "StartButton",
+                      "kind": "cursorArea"
+                    }
+                  ]
+                },
+                {
+                  "controlId": 1073742555,
+                  "name": "StateLabel",
+                  "kind": "text"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "clientTemplates": [],
+    "knownImages": [
+      {
+        "id": 100001,
+        "shows": "a plain rectangle: with a colour and an opacity, a panel or a mark"
+      },
+      {
+        "id": 106025,
+        "shows": "a plain disc (a round mark, a dot of a row of lives)"
+      },
+      {
+        "id": 106029,
+        "shows": "a plain disc, slightly softer at the edge"
+      },
+      {
+        "id": 107045,
+        "shows": "a dark purple pentagon with rounded corners (a badge behind an icon)"
+      },
+      {
+        "id": 107171,
+        "shows": "a blue scroll lying on its side (the base of a bar)"
+      },
+      {
+        "id": 105163,
+        "shows": "a blue arrow pointing right"
+      },
+      {
+        "id": 101075,
+        "shows": "a question mark, gold on blue"
+      },
+      {
+        "id": 101077,
+        "shows": "a note of paper with lines, gold on blue (a task)"
+      },
+      {
+        "id": 102029,
+        "shows": "a sword across a shield, pale"
+      },
+      {
+        "id": 109069,
+        "shows": "the letter B of a rank, purple"
+      },
+      {
+        "id": 105068,
+        "shows": "a yellow fruit"
+      },
+      {
+        "id": 105069,
+        "shows": "a green fruit"
+      },
+      {
+        "id": 111119,
+        "shows": "a plate of food"
+      },
+      {
+        "id": 105312,
+        "shows": "a burning chest with a face, red"
+      },
+      {
+        "id": 105313,
+        "shows": "a green gift box with a face"
+      },
+      {
+        "id": 105314,
+        "shows": "a blue gift box with a face"
+      },
+      {
+        "id": 105142,
+        "shows": "a round orange bird"
+      },
+      {
+        "id": 105143,
+        "shows": "a round red bird"
+      },
+      {
+        "id": 105144,
+        "shows": "a round green monkey"
+      },
+      {
+        "id": 105145,
+        "shows": "a round grey bird"
+      },
+      {
+        "id": 105167,
+        "shows": "a chick in a speech bubble, calm"
+      },
+      {
+        "id": 105168,
+        "shows": "a chick in a speech bubble, angry"
+      }
+    ],
+    "note": "scene_add_progress_bar puts a bar on the screen that follows a player custom variable. On an account whose 奇匠 level is 1, text boxes show nothing in play (measured), bars do. scene_add_image puts a picture or a coloured rectangle on the screen; knownImages are the picture ids the official samples use. clientInterfaces are the trees of client controls (scene_add_client_ui) and the Lua script each carries."
+  }
+}

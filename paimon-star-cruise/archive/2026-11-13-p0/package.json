@@ -1,0 +1,16 @@
+{
+  "name": "recovered-element-flight-p0-2026-11-13",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recovery-only runner metadata created on 2026-11-30; not an original historical package.json.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/game.test.mjs"
+  },
+  "devDependencies": {
+    "fengari": "0.1.5"
+  }
+}

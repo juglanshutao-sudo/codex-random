@@ -1,0 +1,48 @@
+{
+  "built_at": "2026-11-30T15:51:36.290Z",
+  "file": "exports/candidate/5ebcf70f3b9210ce/element-flight.gil",
+  "bytes": 622164,
+  "sha256": "5ebcf70f3b9210ce0376ee832c8b8482ab2c881bb4322c73f5bd613bcbd5fe92",
+  "source_project": "assets/project.save.json",
+  "source_project_sha256": "f183db9b1e190afacc215f1775525183b2d879a5cdff91b6e96eb5bd01611b3e",
+  "lua_sha256": "cd074b334130e57db1e0c7473ab23e6fb140ab510405e606c84e25d391157732",
+  "base": {
+    "kind": "pinned-upstream-editor-fixture",
+    "sha256": "262f2c7832ff27d4bb49ab47e3c93e46d5c0121e263c4b89ba1e4231e53097c0",
+    "unchanged": true
+  },
+  "upstream": {
+    "commit": "bcc75795ebf17271612332fc81645336686bd94c",
+    "tools": 87,
+    "live_write": false,
+    "transport": "cloud-local-stdio"
+  },
+  "verification": {
+    "lua_errors": 0,
+    "lua_warnings": 0,
+    "problems": [],
+    "game_controls": 691,
+    "paimon_parts": {
+      "PaimonPortrait": 60,
+      "Player": 60
+    },
+    "nested_layer_order_readback": true,
+    "lua_byte_readback": true,
+    "stage_graph_id": 1073741825,
+    "stage_graph_name": "_GSTS_ElementFlightStage",
+    "stage_graph_nodes": 22,
+    "hidden_fixture_controls": [
+      1073741847,
+      1073741850,
+      1073741853,
+      1073741856,
+      1073741859,
+      1073741862
+    ],
+    "official_editor_load": "not_run",
+    "official_game_playtest": "not_run",
+    "published": "no"
+  },
+  "import_notes": [],
+  "evidence": "evidence/gil-5ebcf70f3b9210ce"
+}

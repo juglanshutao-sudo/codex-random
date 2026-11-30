@@ -1,0 +1,33 @@
+{
+  "schema": "miliastra.native-image-selection.v1",
+  "source": "StaticReference",
+  "beyond_version": "0.6.1",
+  "beyond_catalog": "https://github.com/1475505/miliastra-beyond-simulator/blob/02a5ea2cd38bb5bcf7a7ce6dd745be3bb1ae655c/studio/assets/catalog.js",
+  "visual_index": "https://github.com/8itlab/genshin-miliastra-mcp/tree/bcc75795ebf17271612332fc81645336686bd94c/src/scene/image-library",
+  "official_editor_verified": false,
+  "images": {
+    "100001": "rectangle primitive",
+    "100002": "disc primitive",
+    "100003": "triangle primitive",
+    "100004": "four-point star primitive",
+    "100006": "ring primitive",
+    "100103": "right arrow",
+    "100104": "left arrow",
+    "100111": "down arrow",
+    "100112": "up arrow",
+    "100126": "refresh arrows",
+    "101046": "pause button",
+    "102029": "attack symbol",
+    "102034": "enemy skull",
+    "102036": "shield",
+    "103009": "Pyro symbol",
+    "103010": "Cryo symbol",
+    "103014": "Anemo symbol",
+    "106030": "thin ring",
+    "106033": "star ring ornament",
+    "106038": "decorated pill frame: Stretch",
+    "106051": "square-corner frame: Stretch",
+    "106057": "soft glow"
+  },
+  "excluded": {"101049": "Visible in upstream index sheet but absent from Beyond 0.6.1 whitelist"}
+}

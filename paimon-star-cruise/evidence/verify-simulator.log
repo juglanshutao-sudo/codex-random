@@ -1,0 +1,26 @@
+PASS stdio_handshake
+PASS ready_and_paimon_native_controls
+PASS start_with_game_button
+PASS keyboard_movement
+PASS pause_and_resume
+PASS central_action_from_paused
+PASS seven_native_element_selectors
+PASS no_fire_defeat
+PASS defeat_settlement_signal_received
+PASS central_action_from_defeat
+PASS restart_resets_round
+PASS overload_projectiles_and_actual_damage
+PASS overload_damage_typography
+PASS freeze_stops_enemy_motion
+PASS bloom_spawns_core
+PASS hyperbloom_consumes_core_and_hits_enemy
+PASS victory_settlement_signal_received
+PASS no_lua_runtime_errors_in_full_round
+PASS twelve_kills_and_melt_victory
+PASS central_action_from_victory
+PASS mobile_canvas_start
+PASS touch_hud_and_pointer_actions_mobile-16-9
+PASS touch_hud_and_pointer_actions_mobile-19.5-9
+PASS touch_hud_and_pointer_actions_mobile-4-3
+PASS combined_component_export
+{"status":"passed","checks":25,"requests":457,"source":"f183db9b1e190afacc215f1775525183b2d879a5cdff91b6e96eb5bd01611b3e","screenshots":11}

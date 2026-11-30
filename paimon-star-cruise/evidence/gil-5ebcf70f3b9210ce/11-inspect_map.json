@@ -1,0 +1,816 @@
+{
+  "name": "inspect_map",
+  "arguments": {
+    "mapPath": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/wmx3g42yb-0/working.gil"
+  },
+  "result": {
+    "path": "/workspace/work/miliastra-vibe/work/candidates/rebuild-j5BegH/wmx3g42yb-0/working.gil",
+    "modifiedAt": "2026-11-30T15:51:35.877Z",
+    "bytes": 622164,
+    "sha256": "5ebcf70f3b9210ce0376ee832c8b8482ab2c881bb4322c73f5bd613bcbd5fe92",
+    "schema": 1,
+    "graphs": [
+      {
+        "id": 1073741825,
+        "name": "_GSTS_ElementFlightStage",
+        "type": 20000,
+        "nodeCount": 22,
+        "editorCount": 79,
+        "nodePayloadHash": "1fca8327762de8026701cd16a2c3930d9c8173fe0fe72843f6fca534c932e003",
+        "topology": {
+          "version": 1,
+          "nodeCount": 22,
+          "connectionCount": 27,
+          "hash": "076907e3ce024cb759c93625a034f1decf68f92f2341218f4c0a61abcb61ef84",
+          "scope": "Node indices, generic/concrete IDs and directed pin connections only; excludes layout, literal values, pin types, graph variables, bindings and runtime"
+        },
+        "signalReferences": [
+          {
+            "name": "EV_win",
+            "role": "monitor",
+            "nodeIndex": 11,
+            "nodeId": 1610612738,
+            "signalVersion": null,
+            "resolution": "observed-definition-id-match",
+            "gameplay": "not_run"
+          },
+          {
+            "name": "EV_lose",
+            "role": "monitor",
+            "nodeIndex": 17,
+            "nodeId": 1610612742,
+            "signalVersion": null,
+            "resolution": "observed-definition-id-match",
+            "gameplay": "not_run"
+          }
+        ],
+        "writable": true
+      }
+    ],
+    "signals": [
+      {
+        "name": "EV_win",
+        "nodeIds": {
+          "send": {
+            "class": 10001,
+            "type": 20000,
+            "kind": 22001,
+            "nodeId": 1610612737
+          },
+          "monitor": {
+            "class": 10001,
+            "type": 20000,
+            "kind": 22001,
+            "nodeId": 1610612738
+          },
+          "sendServer": {
+            "class": 10001,
+            "type": 20002,
+            "kind": 22001,
+            "nodeId": 1610612739
+          }
+        },
+        "definitionFingerprints": {
+          "send": {
+            "status": "observed",
+            "sha256": "ae92119cfe8c8f49bb4b4bf21d46fa5a7c3291dc60388dcf09fb20049a01ae7b",
+            "bytes": 195,
+            "scope": "opaque composite definition bytes; full parameter schema not decoded",
+            "descriptor": {
+              "status": "partial",
+              "displayName": "发送信号",
+              "inputs": [],
+              "outputs": [],
+              "inflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "InFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 1
+                }
+              ],
+              "outflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "OutFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 2
+                }
+              ],
+              "opaqueFieldNumbers": [
+                106,
+                107,
+                204
+              ],
+              "source": "pinned genshin-ts 0.2.2 CompositeDef protocol",
+              "limitations": [
+                "Fields are saved pin descriptors, not inferred user parameters.",
+                "Listener outputs include engine event metadata.",
+                "Signal metadata and nested unknown fields remain opaque; generation and runtime are not certified."
+              ]
+            }
+          },
+          "monitor": {
+            "status": "observed",
+            "sha256": "ff89c48f1173f404bf0f5f0ffac7ec387b408f37fd14a198b6ea8064ea265b90",
+            "bytes": 291,
+            "scope": "opaque composite definition bytes; full parameter schema not decoded",
+            "descriptor": {
+              "status": "partial",
+              "displayName": "监听信号",
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "事件源实体",
+                  "visible": true,
+                  "index": {
+                    "kind": "OutParam"
+                  },
+                  "type": {
+                    "type1": "Entity",
+                    "type2": "Entity"
+                  },
+                  "pinIndex": 6
+                },
+                {
+                  "name": "事件源GUID",
+                  "visible": true,
+                  "index": {
+                    "kind": "OutParam",
+                    "index": 1
+                  },
+                  "type": {
+                    "class": "IdBase",
+                    "type1": "GUID",
+                    "type2": "GUID"
+                  },
+                  "pinIndex": 7
+                },
+                {
+                  "name": "信号来源实体",
+                  "visible": true,
+                  "index": {
+                    "kind": "OutParam",
+                    "index": 2
+                  },
+                  "type": {
+                    "type1": "Entity",
+                    "type2": "Entity"
+                  },
+                  "pinIndex": 8
+                }
+              ],
+              "inflows": [],
+              "outflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "OutFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 4
+                }
+              ],
+              "opaqueFieldNumbers": [
+                106,
+                107,
+                204
+              ],
+              "source": "pinned genshin-ts 0.2.2 CompositeDef protocol",
+              "limitations": [
+                "Fields are saved pin descriptors, not inferred user parameters.",
+                "Listener outputs include engine event metadata.",
+                "Signal metadata and nested unknown fields remain opaque; generation and runtime are not certified."
+              ]
+            }
+          },
+          "sendServer": {
+            "status": "observed",
+            "sha256": "1d4857a0e50f09e6c0095e5afb742ec24b64f11f8a55d0a2fbb59f5c908c1eaa",
+            "bytes": 253,
+            "scope": "opaque composite definition bytes; full parameter schema not decoded",
+            "descriptor": {
+              "status": "partial",
+              "displayName": "向服务器节点图发送信号",
+              "inputs": [],
+              "outputs": [],
+              "inflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "InFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 9
+                }
+              ],
+              "outflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "OutFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 10
+                }
+              ],
+              "opaqueFieldNumbers": [
+                106,
+                107,
+                204
+              ],
+              "source": "pinned genshin-ts 0.2.2 CompositeDef protocol",
+              "limitations": [
+                "Fields are saved pin descriptors, not inferred user parameters.",
+                "Listener outputs include engine event metadata.",
+                "Signal metadata and nested unknown fields remain opaque; generation and runtime are not certified."
+              ]
+            }
+          }
+        },
+        "parameterContract": {
+          "version": 1,
+          "scope": "Saved parameter descriptors cross-checked across all three roles; unknown fields and runtime semantics are not certified",
+          "generation": "not_verified",
+          "gameplay": "not_run",
+          "status": "observed-consistent",
+          "parameters": [],
+          "eventMetadata": [
+            {
+              "name": "事件源实体",
+              "visible": true,
+              "index": {
+                "kind": "OutParam"
+              },
+              "type": {
+                "type1": "Entity",
+                "type2": "Entity"
+              },
+              "pinIndex": 6
+            },
+            {
+              "name": "事件源GUID",
+              "visible": true,
+              "index": {
+                "kind": "OutParam",
+                "index": 1
+              },
+              "type": {
+                "class": "IdBase",
+                "type1": "GUID",
+                "type2": "GUID"
+              },
+              "pinIndex": 7
+            },
+            {
+              "name": "信号来源实体",
+              "visible": true,
+              "index": {
+                "kind": "OutParam",
+                "index": 2
+              },
+              "type": {
+                "type1": "Entity",
+                "type2": "Entity"
+              },
+              "pinIndex": 8
+            }
+          ],
+          "definitionHashes": {
+            "send": "ae92119cfe8c8f49bb4b4bf21d46fa5a7c3291dc60388dcf09fb20049a01ae7b",
+            "monitor": "ff89c48f1173f404bf0f5f0ffac7ec387b408f37fd14a198b6ea8064ea265b90",
+            "sendServer": "1d4857a0e50f09e6c0095e5afb742ec24b64f11f8a55d0a2fbb59f5c908c1eaa"
+          },
+          "issues": []
+        }
+      },
+      {
+        "name": "EV_lose",
+        "nodeIds": {
+          "send": {
+            "class": 10001,
+            "type": 20000,
+            "kind": 22001,
+            "nodeId": 1610612741
+          },
+          "monitor": {
+            "class": 10001,
+            "type": 20000,
+            "kind": 22001,
+            "nodeId": 1610612742
+          },
+          "sendServer": {
+            "class": 10001,
+            "type": 20002,
+            "kind": 22001,
+            "nodeId": 1610612743
+          }
+        },
+        "definitionFingerprints": {
+          "send": {
+            "status": "observed",
+            "sha256": "4c0868a3f5a823d08317ffd2062e4ec8463ac91b0e1cf6b099e6626c746f7625",
+            "bytes": 196,
+            "scope": "opaque composite definition bytes; full parameter schema not decoded",
+            "descriptor": {
+              "status": "partial",
+              "displayName": "发送信号",
+              "inputs": [],
+              "outputs": [],
+              "inflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "InFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 18
+                }
+              ],
+              "outflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "OutFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 19
+                }
+              ],
+              "opaqueFieldNumbers": [
+                106,
+                107,
+                204
+              ],
+              "source": "pinned genshin-ts 0.2.2 CompositeDef protocol",
+              "limitations": [
+                "Fields are saved pin descriptors, not inferred user parameters.",
+                "Listener outputs include engine event metadata.",
+                "Signal metadata and nested unknown fields remain opaque; generation and runtime are not certified."
+              ]
+            }
+          },
+          "monitor": {
+            "status": "observed",
+            "sha256": "a9f28a9c5d9a66a6145bf3218d53f24e445f15cf9fdcdca97628ed7cac3870d0",
+            "bytes": 292,
+            "scope": "opaque composite definition bytes; full parameter schema not decoded",
+            "descriptor": {
+              "status": "partial",
+              "displayName": "监听信号",
+              "inputs": [],
+              "outputs": [
+                {
+                  "name": "事件源实体",
+                  "visible": true,
+                  "index": {
+                    "kind": "OutParam"
+                  },
+                  "type": {
+                    "type1": "Entity",
+                    "type2": "Entity"
+                  },
+                  "pinIndex": 23
+                },
+                {
+                  "name": "事件源GUID",
+                  "visible": true,
+                  "index": {
+                    "kind": "OutParam",
+                    "index": 1
+                  },
+                  "type": {
+                    "class": "IdBase",
+                    "type1": "GUID",
+                    "type2": "GUID"
+                  },
+                  "pinIndex": 24
+                },
+                {
+                  "name": "信号来源实体",
+                  "visible": true,
+                  "index": {
+                    "kind": "OutParam",
+                    "index": 2
+                  },
+                  "type": {
+                    "type1": "Entity",
+                    "type2": "Entity"
+                  },
+                  "pinIndex": 25
+                }
+              ],
+              "inflows": [],
+              "outflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "OutFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 21
+                }
+              ],
+              "opaqueFieldNumbers": [
+                106,
+                107,
+                204
+              ],
+              "source": "pinned genshin-ts 0.2.2 CompositeDef protocol",
+              "limitations": [
+                "Fields are saved pin descriptors, not inferred user parameters.",
+                "Listener outputs include engine event metadata.",
+                "Signal metadata and nested unknown fields remain opaque; generation and runtime are not certified."
+              ]
+            }
+          },
+          "sendServer": {
+            "status": "observed",
+            "sha256": "4af1498af0256c7e4f87ba5e3c495c851d9365fe3829d449f67b9f8bc08ef839",
+            "bytes": 254,
+            "scope": "opaque composite definition bytes; full parameter schema not decoded",
+            "descriptor": {
+              "status": "partial",
+              "displayName": "向服务器节点图发送信号",
+              "inputs": [],
+              "outputs": [],
+              "inflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "InFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 26
+                }
+              ],
+              "outflows": [
+                {
+                  "visible": true,
+                  "index": {
+                    "kind": "OutFlow"
+                  },
+                  "description": "",
+                  "pinIndex": 27
+                }
+              ],
+              "opaqueFieldNumbers": [
+                106,
+                107,
+                204
+              ],
+              "source": "pinned genshin-ts 0.2.2 CompositeDef protocol",
+              "limitations": [
+                "Fields are saved pin descriptors, not inferred user parameters.",
+                "Listener outputs include engine event metadata.",
+                "Signal metadata and nested unknown fields remain opaque; generation and runtime are not certified."
+              ]
+            }
+          }
+        },
+        "parameterContract": {
+          "version": 1,
+          "scope": "Saved parameter descriptors cross-checked across all three roles; unknown fields and runtime semantics are not certified",
+          "generation": "not_verified",
+          "gameplay": "not_run",
+          "status": "observed-consistent",
+          "parameters": [],
+          "eventMetadata": [
+            {
+              "name": "事件源实体",
+              "visible": true,
+              "index": {
+                "kind": "OutParam"
+              },
+              "type": {
+                "type1": "Entity",
+                "type2": "Entity"
+              },
+              "pinIndex": 23
+            },
+            {
+              "name": "事件源GUID",
+              "visible": true,
+              "index": {
+                "kind": "OutParam",
+                "index": 1
+              },
+              "type": {
+                "class": "IdBase",
+                "type1": "GUID",
+                "type2": "GUID"
+              },
+              "pinIndex": 24
+            },
+            {
+              "name": "信号来源实体",
+              "visible": true,
+              "index": {
+                "kind": "OutParam",
+                "index": 2
+              },
+              "type": {
+                "type1": "Entity",
+                "type2": "Entity"
+              },
+              "pinIndex": 25
+            }
+          ],
+          "definitionHashes": {
+            "send": "4c0868a3f5a823d08317ffd2062e4ec8463ac91b0e1cf6b099e6626c746f7625",
+            "monitor": "a9f28a9c5d9a66a6145bf3218d53f24e445f15cf9fdcdca97628ed7cac3870d0",
+            "sendServer": "4af1498af0256c7e4f87ba5e3c495c851d9365fe3829d449f67b9f8bc08ef839"
+          },
+          "issues": []
+        }
+      }
+    ],
+    "prefabTemplates": [],
+    "battleConfigurations": [
+      {
+        "gameId": 1090519041,
+        "name": "自定义职业",
+        "recordKind": 4,
+        "inspection": "observed-cn-7.0-config-paths",
+        "gameplay": "not_run",
+        "resourceType": "profession",
+        "activeSkillConfigurations": [
+          {
+            "activeSkillCount": null,
+            "slots": []
+          }
+        ]
+      }
+    ],
+    "uiConfigurations": [],
+    "signalInspection": {
+      "scope": "Pinned backend signal definition node IDs and matching graph references; parameter schema and runtime not verified"
+    },
+    "entities": [
+      {
+        "id": 1094713345,
+        "name": "关卡实体",
+        "templateId": 10003004,
+        "graphMounts": [
+          {
+            "graphId": 1073741825,
+            "category": 20000,
+            "enabled": 1
+          }
+        ],
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324737,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1090519041,
+        "name": "默认模版(角色编辑)",
+        "templateId": 1000001,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324738,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324739,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324740,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324741,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324742,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324743,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324744,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": 1086324745,
+        "name": "默认模版",
+        "templateId": 1000000,
+        "graphMounts": [],
+        "transform": {
+          "position": [
+            0,
+            2000,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "warnings": []
+  }
+}
