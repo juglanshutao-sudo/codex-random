@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e7">
+  <title>孔谱工房 · 纸带音乐盒</title>
+  <meta name="description" content="在十五音纸带上打孔作曲，手摇试听，保存音频与可打印孔谱。可离线使用。">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./score.js"></script>
+  <script defer src="./instrument.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3.3-.9 6.2-.7 9 1.1 3-1.8 6.1-2 9-1.1v14c-3-.9-6.1-.7-9 1.1-2.9-1.8-5.8-2-9-1.1zM12 6v14"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-5 5 5 5M4 10h10c4.5 0 6 3 6 7"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10c-4.5 0-6 3-6 7"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><path d="m5 16-2-2 9-10 8 7-10 10H9zM8 9l8 7M10 21h11"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4m4-4H7a3 3 0 0 0-3 3v2m4 9-4-4 4-4m-4 4h13a3 3 0 0 0 3-3v-2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.6v16.8L20 12Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m5 15-1 5 5-1L20 8l-4-4zM14 6l4 4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<header class="topbar">
+  <div class="bound mast">
+    <div class="brand"><img src="./mark.svg" alt="" width="35" height="35"><span>孔谱工房</span><i></i><span class="brand-en">KONGPU STUDIO</span></div>
+    <nav aria-label="工作室工具">
+      <button id="help" class="nav-btn"><svg><use href="#i-book"/></svg><span>使用手册</span></button>
+      <button id="load" class="nav-btn"><svg><use href="#i-in"/></svg><span>导入纸带</span></button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+      <button id="export" class="export-btn"><svg><use href="#i-out"/></svg><span>导出作品</span></button>
+    </nav>
+  </div>
+</header>
+<main class="bound">
+  <section class="intro" aria-labelledby="main-title">
+    <div class="intro-copy">
+      <div class="model-line"><span class="rule"></span>十五音手摇乐器 <span class="divider">/</span> MODEL P–15</div>
+      <div class="title-line"><h1 id="main-title">纸带音乐盒</h1><span lang="en" class="english-title">Paper Pianola</span></div>
+      <p>点按纸带打孔，转动摇柄，让音符逐个响起。</p>
+    </div>
+    <figure class="engraving"><img src="./movement.png" width="920" height="376" alt="纸带绕过滚筒，机芯右侧伸出手摇曲柄"><figcaption>Fig. 1 <span>—</span> 手摇机芯</figcaption></figure>
+  </section>
+  <div class="workbench">
+    <section class="editor" aria-labelledby="board-title">
+      <div class="section-heading"><div class="heading-name"><h2 id="board-title">打孔台</h2><span>PUNCH BOARD</span></div>
+        <div class="editing-tools">
+          <button id="undo" class="icon-btn" title="撤销" aria-label="撤销"><svg><use href="#i-undo"/></svg></button>
+          <button id="redo" class="icon-btn" title="重做" aria-label="重做"><svg><use href="#i-redo"/></svg></button>
+          <span class="tool-divider"></span><button id="clear" class="clear-btn" title="清除纸带上的所有孔"><svg><use href="#i-erase"/></svg>清空</button>
+        </div>
+      </div>
+      <div class="chassis">
+        <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
+        <div class="paper">
+          <div class="leader upper"><span>FEED <b>⟶</b></span><div aria-hidden="true"></div><span>15-NOTE</span></div>
+          <div id="grid" class="note-grid" aria-label="打孔纸带"></div>
+          <div class="leader lower" aria-hidden="true"><div></div></div>
+        </div>
+        <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+      </div>
+      <div class="transport">
+        <div class="playback">
+          <button id="play" class="play"><svg class="play-icon"><use href="#i-play"/></svg><svg class="pause-icon"><use href="#i-pause"/></svg><span class="play-text">播放</span></button>
+          <button id="loop" class="loop" aria-pressed="true" title="切换循环播放"><svg><use href="#i-loop"/></svg>循环</button>
+        </div>
+        <div class="page-controls"><span id="measure-range">第 1–2 小节</span><button id="page-prev" class="icon-btn" title="上一页" aria-label="上一页"><svg><use href="#i-left"/></svg></button><span id="page-index">01 / 02</span><button id="page-next" class="icon-btn" title="下一页" aria-label="下一页"><svg><use href="#i-right"/></svg></button></div>
+      </div>
+    </section>
+    <aside class="controls" aria-labelledby="settings-title">
+      <div class="section-heading"><div class="heading-name"><h2 id="settings-title">机芯调校</h2><span>MECHANISM</span></div></div>
+      <div class="control-body">
+        <label class="field-label" for="score-title">曲名</label>
+        <div class="name-field"><input id="score-title" type="text" maxlength="40" value="夜行列车" autocomplete="off" spellcheck="false"><svg aria-hidden="true"><use href="#i-pencil"/></svg></div>
+        <div class="tempo-head"><label class="field-label" for="bpm">走带速度</label><div><output for="bpm" id="bpm-value">88</output><span> BPM</span></div></div>
+        <div class="range-wrap"><input id="bpm" aria-label="走带速度，每分钟拍数" type="range" min="50" max="180" step="1" value="88"></div>
+        <div class="limits"><span>50</span><span>180</span></div>
+        <div class="crank-panel">
+          <div class="crank-copy"><span class="field-label">手动摇柄</span><p>拖动转盘，逐格试听</p><div class="counter"><span id="transport-position">01 / 32</span><small>格</small></div></div>
+          <button id="crank" title="拖动、滚动或点按摇柄试听" aria-label="手动摇柄，点按前进一格">
+            <span class="dial-ticks"></span><span class="dial-face"><i></i><i></i><i></i><span class="dial-hub"></span></span><span class="dial-arm"></span>
+          </button>
+        </div>
+        <div class="readout"><span><b id="count">0</b> 个音孔</span><span>4/4 拍 <i></i> C 自然音阶</span></div>
+      </div>
+    </aside>
+  </div>
+  <section class="library" aria-labelledby="library-title">
+    <div class="section-heading"><div class="heading-name"><h2 id="library-title">纸带曲库</h2><span>STRIP LIBRARY</span></div></div>
+    <div id="presets" class="preset-list">
+      <button data-preset="night-train" class="preset selected" aria-pressed="true"><span class="cover train"></span><span class="preset-copy"><span class="preset-name">夜行列车</span><span class="song-en" lang="en">Night Train</span></span><span class="preset-index">01</span></button>
+      <button data-preset="rain" class="preset" aria-pressed="false"><span class="cover rain"></span><span class="preset-copy"><span class="preset-name">檐下听雨</span><span class="song-en" lang="en">Under the Eaves</span></span><span class="preset-index">02</span></button>
+      <button data-preset="kite" class="preset" aria-pressed="false"><span class="cover kite"></span><span class="preset-copy"><span class="preset-name">纸鸢</span><span class="song-en" lang="en">Paper Kite</span></span><span class="preset-index">03</span></button>
+    </div>
+  </section>
+  <footer><div class="footer-brand">孔谱工房 <i></i> KONGPU STUDIO</div><div><span class="save-dot"></span><span id="save-state">本机存档</span></div></footer>
+</main>
+<dialog id="export-dialog" aria-labelledby="export-heading"><div class="dialog-head"><h2 id="export-heading">导出作品</h2><button id="export-close" class="icon-btn" aria-label="关闭导出窗口"><svg><use href="#i-close"/></svg></button></div>
+  <div class="formats">
+    <button data-format="wav"><strong>音频录音</strong><span>WAV · 音乐盒音色</span><svg><use href="#i-out"/></svg></button>
+    <button data-format="midi"><strong>编曲文件</strong><span>MIDI · 可在音乐软件中编辑</span><svg><use href="#i-out"/></svg></button>
+    <button data-format="strip"><strong>打印孔谱</strong><span>SVG · A4 横向自制纸带</span><svg><use href="#i-out"/></svg></button>
+    <button data-format="json"><strong>可编辑纸带</strong><span>JSON · 可再次导入工房</span><svg><use href="#i-out"/></svg></button>
+  </div>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-heading"><div class="dialog-head"><h2 id="help-heading">使用手册</h2><button id="help-close" aria-label="关闭使用手册" class="icon-btn"><svg><use href="#i-close"/></svg></button></div>
+  <dl class="manual"><dt>在纸带上打孔</dt><dd>每列占半拍，每行对应一个音高。点一下打孔，再点一下补孔。同一列的孔会同时发声。整条纸带共四小节，可用左右翻页键查看。</dd>
+    <dt>摇一摇，听一听</dt><dd>点按摇柄前进一格，也可以沿边缘拖动，或用滚轮逐格试听。「播放」会按设定速度走完整条纸带。</dd>
+    <dt>用键盘作曲</dt><dd>用 Tab 进入纸带，以方向键选格，空格或回车打孔。焦点在页面空白处时，空格控制播放。Ctrl / ⌘ + Z 可撤销编辑。</dd>
+    <dt>带走你的乐谱</dt><dd>作品会保存在此浏览器中。要换一台设备续写，导出「可编辑纸带」并在新设备导入。打印孔谱可作手工模板。</dd></dl>
+</dialog>
+<div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript>请启用 JavaScript 来编辑和播放纸带。</noscript>
+</body>
+</html>
