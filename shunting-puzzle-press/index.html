@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeade">
+  <meta name="description" content="在像素货运站里调车，按发车作业单编组。六节货车、三条股道，还有每天更换的班次。">
+  <title>夜班调车场 · 北场铁路</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23233432'/%3E%3Cpath d='M12 47l17-30h8L20 47zm16 0l17-30h8L36 47z' fill='%23f4d19b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="engine.js" defer></script>
+  <script src="yard-art.js" defer></script>
+  <script src="guide.js" defer></script>
+  <script src="editor.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 48 36"><path fill="currentColor" d="M0 29h9l12-20H10L0 26zm13 0h7L32 9h-7zm11 0h7L43 9h-7zm11 0h8l5-9v-9z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6l2 1.5L14 4h6v15h-6l-2 1.5-2-1.5H4zm8 1.5v15"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm12-1q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0 5 6m0-6-5 6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h10a6 6 0 0 1 0 12" transform="translate(0 -2)"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 .6 6"/></symbol>
+    <symbol id="i-pull" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-push" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M3 19h3l4-7 5-7h6m-11 7h10M3 22l4-5m9-15 3 5m-3 2 3 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </defs>
+</svg>
+<header class="mast">
+  <div class="shell mast-inner">
+    <div class="rail-logo"><svg aria-hidden="true"><use href="#i-mark"/></svg><div><strong>北场铁路</strong><span>NORTH YARD RAILWAY</span></div></div>
+    <nav aria-label="工作区"><button id="console-tab" aria-current="page">调度台</button><button id="catalog-open">班次簿</button><button id="editor-open" aria-haspopup="dialog" aria-controls="editor">出题台</button></nav>
+    <button class="manual-link" id="manual-open"><svg class="ico"><use href="#i-book"/></svg>行车手册</button>
+  </div>
+</header>
+<main class="shell">
+  <div class="intro">
+    <div><div class="kicker"><i></i>NIGHT SHIFT <span>/</span> SHUNTING PUZZLE</div><h1>夜班调车场</h1><p>把指定车厢按发车单的顺序，编入 01 道。</p></div>
+    <div class="shift-tag"><span class="signal" aria-hidden="true"><i></i><i></i><i></i></span><strong>夜班值勤</strong><span>NIGHT DUTY</span></div>
+  </div>
+  <div class="station">
+    <section class="yard-block" aria-labelledby="yard-heading">
+      <div class="yard-frame">
+        <div class="frame-top"><h2 id="yard-heading"><span class="live-dot"></span>站场实况</h2><span>北场 <b>/</b> 西咽喉</span></div>
+        <canvas id="yard" width="800" height="400" aria-label="北场调车站场图"></canvas>
+        <div class="frame-bottom"><span><i class="pixel-lamp"></i><span id="scene-status">调度就绪</span></span><button id="sound" aria-pressed="false"><svg class="ico"><use href="#i-mute"/></svg><span>音效关</span></button></div>
+      </div>
+    </section>
+    <aside class="ticket" aria-labelledby="ticket-heading">
+      <div class="ticket-national"><span>北场铁路 · 货运段</span><span>NYR / F–07</span></div>
+      <div class="ticket-head"><div><p>DISPATCH ORDER</p><h2 id="ticket-heading">发车作业单</h2></div><div class="seal" aria-hidden="true">夜班</div></div>
+      <div class="job-id"><span id="job-number">班次 01</span><strong id="job-title">—</strong></div>
+      <div class="manifest-head"><span>01 道 · 目标编组</span><span>道岔端起 →</span></div>
+      <ol id="manifest" aria-label="车厢目标顺序"></ol>
+      <div class="current-consist"><span>01 道现有</span><b id="departure"></b></div>
+      <p class="empty-head-rule">发车时须清空牵出线。</p>
+      <div class="ticket-foot">
+        <div class="stat"><div><span>已用步数</span><strong id="moves">00</strong></div><div><span>最短步数</span><strong id="par">—</strong></div><div><span>个人最佳</span><strong id="record">—</strong></div></div>
+        <button id="hint" class="hint-link"><svg class="ico"><use href="#i-hint"/></svg>查看下一步提示<span aria-hidden="true">↗</span></button>
+        <div id="hint-message" class="hint-message" hidden></div>
+      </div>
+    </aside>
+    <section class="controls" aria-label="调车操作">
+      <div class="control-label"><h2>调车操纵台</h2><div class="history-tools"><button id="undo" title="撤销一步"><svg class="ico"><use href="#i-undo"/></svg>撤销</button><button id="restart"><svg class="ico"><use href="#i-reset"/></svg>重开</button></div></div>
+      <div class="console-row">
+        <div class="track-group"><span class="control-cap" id="track-label">股道选择</span><div id="tracks" role="group" aria-labelledby="track-label"></div></div>
+        <div class="count-group"><span class="control-cap" id="amount-label">调动车数</span><div class="stepper" role="group" aria-labelledby="amount-label"><button id="minus" aria-label="减少一节">−</button><b id="amount">1</b><button id="plus" aria-label="增加一节">+</button></div></div>
+        <div class="actions"><button id="pull"><svg class="ico"><use href="#i-pull"/></svg><span>牵出</span></button><button id="push"><span>推入</span><svg class="ico"><use href="#i-push"/></svg></button></div>
+      </div>
+      <div class="control-note" id="track-info"></div>
+    </section>
+  </div>
+  <footer><span>NORTH YARD <b>／</b> SHUNTING DIVISION</span><span>北场铁路 · 编组调度室</span></footer>
+  <p class="sr" id="announcement" aria-live="polite" role="status"></p>
+</main>
+<dialog id="manual"></dialog>
+<dialog id="editor"></dialog>
+<dialog id="catalog" class="paper-dialog" aria-labelledby="catalog-title">
+  <div class="dialog-head"><div><p>SHIFT REGISTER</p><h2 id="catalog-title">班次簿</h2></div><button class="icon-btn" data-close="catalog" aria-label="关闭班次簿"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="daily-strip"><div><span>每日班次</span><strong id="daily-date"></strong></div><button id="daily-play">进入班次 →</button></div>
+  <ol id="level-list" class="job-list"></ol>
+  <section id="custom-register" hidden><h3>最近自编班次</h3><ul id="custom-list" class="job-list"></ul></section>
+</dialog>
+<dialog id="finished" class="paper-dialog small-dialog" aria-labelledby="finished-title">
+  <p class="kicker">DISPATCH CLEARED</p><h2 id="finished-title">准予发车</h2><p id="finish-copy"></p><div class="dialog-actions"><button data-close="finished">返回站场</button><button id="next-level">下一班 →</button></div>
+</dialog>
+<dialog id="confirm-restart" class="paper-dialog small-dialog" aria-labelledby="restart-title">
+  <p class="kicker">RESTART SHIFT</p><h2 id="restart-title">从头调度这一班？</h2><p>本班将回到初始排列，个人最佳成绩会保留。</p><div class="dialog-actions"><button data-close="confirm-restart" autofocus>继续本班</button><button id="accept-restart">重新开班</button></div>
+</dialog>
+<noscript>请开启 JavaScript 以操作站场。</noscript>
+</body></html>
