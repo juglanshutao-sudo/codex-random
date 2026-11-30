@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efe3"><link rel="icon" href="data:,"><title>潮间检索簿 · Intertidal Key</title>
+<style>:root {
+  color-scheme: light;
+  --stock: #f3f0e6;
+  --card: #faf7ee;
+  --ink: #193b3d;
+  --muted: #58645c;
+  --rule: #c6c8b9;
+  --rule-dark: #96a194;
+  --orange: #a94429;
+  --plate: #193e43;
+  --serif: "Baskervville", "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+  --sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--sans);
+  font-synthesis: none;
+  color: var(--ink);
+  background: var(--stock);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { min-width: 0; margin: 0; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+button { font: inherit; color: inherit; background: transparent; cursor: pointer; }
+button:disabled { opacity: .43; cursor: default; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+[hidden] { display: none !important; }
+::selection { color: #fff9eb; background: #975338; }
+.shell { width: min(100%, 1512px); margin-inline: auto; padding-inline: clamp(19px, 4.4vw, 72px); }
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 83px; padding-block: 15px; border-bottom: 1px solid var(--rule-dark); }
+.brand, .mast-actions { display: flex; align-items: center; }
+.brand { min-width: 0; gap: 11px; }
+.brand-mark { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; color: #eee4c6; background: var(--ink); border-radius: 50%; }
+.brand-mark svg { display: block; width: 80%; height: 80%; }
+.brand h1 { font: 800 24px/1.25 var(--serif); letter-spacing: .005em; }
+.brand small, .eyebrow, .plate-meta, .plate-foot, .qcap, .section-heading small, .masthead-en {
+  font: 600 10px/1.4 var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
+.mast-actions { flex-wrap: wrap; gap: 5px; }
+.mast-actions button, .qbottom button, .tree-setup button, .trait {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 7px 13px; border: 1px solid var(--rule-dark); border-radius: 3px;
+  background: transparent; font-size: 13px; font-weight: 600; line-height: 1.5;
+}
+.mast-actions button:hover:enabled, .qbottom button:hover:enabled,
+.tree-setup button:hover:enabled, .trait:hover:enabled { border-color: var(--ink); background: #e7e8db; }
+.mast-actions [aria-pressed] { border-color: transparent; color: var(--muted); }
+.mast-actions [aria-pressed="true"] { background: #e0e5d8; border-color: #aebcab; color: var(--ink); }
+#print { margin-left: 8px; color: #fdf8e9; background: var(--ink); border-color: var(--ink); }
+.mast-actions #print:hover:enabled { color: #fff; background: #315352; }
+.ico, .icon { display: inline-block; width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.heading { padding-block: 24px 21px; }
+.eyebrow { display: flex; align-items: center; gap: 8px; color: var(--orange); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--orange); }
+.heading h2 { margin-block: 4px 5px; font: 800 clamp(33px, 3.25vw, 49px)/1.25 var(--serif); letter-spacing: -.055em; }
+.heading p, .tree-setup p { color: var(--muted); font-size: 14px; line-height: 1.75; }
+.field-grid { display: grid; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); gap: clamp(15px, 1.6vw, 26px); align-items: stretch; }
+.plate, .questions, .tree-setup, #chart { min-width: 0; }
+.plate {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; overflow: hidden;
+  min-height: clamp(365px, 42vh, 450px); color: #eef0d7; background-color: var(--plate); border: 1px solid #193739; border-radius: 3px;
+  background-image: linear-gradient(90deg, #cbe6cf10 1px, transparent 1px), linear-gradient(#cbe6cf10 1px, transparent 1px),
+    linear-gradient(90deg, #cbe6cf06 1px, transparent 1px), linear-gradient(#cbe6cf06 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px; background-position: center;
+  box-shadow: inset 0 0 45px #132a2c2a;
+}
+.plate::before {
+  content: ""; position: absolute; inset: 20px; z-index: -1; pointer-events: none;
+  background: linear-gradient(#b7d1c415, #b7d1c415) center / 1px 100% no-repeat,
+    linear-gradient(90deg, #b7d1c415, #b7d1c415) center / 100% 1px no-repeat,
+    radial-gradient(circle at center, transparent calc(26% - .7px), #c6ddcf12 26%, transparent calc(26% + 1px));
+}
+.plate-meta, .plate-foot { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 12px; margin-inline: 21px; color: #d4ddce; }
+.plate-meta { min-height: 44px; border-bottom: 1px solid #d3e2c433; }
+.plate-meta > :first-child { color: #eff1dd; }
+.plate-foot { min-height: 40px; border-top: 1px solid #d3e2c433; }
+.specimen { position: relative; display: grid; place-items: center; flex: 1 1 auto; min-height: 0; width: 100%; }
+.specimen svg, svg.specimen { display: block; width: min(80%, 605px); height: clamp(220px, 35vh, 335px); margin: auto; }
+.specimen::before, .specimen::after {
+  content: "";
+  position: absolute; width: 9px; height: 9px; opacity: .45;
+  background: linear-gradient(#acc3b5, #acc3b5) center / 1px 100% no-repeat,
+    linear-gradient(90deg, #acc3b5, #acc3b5) center / 100% 1px no-repeat;
+}
+.specimen::before { left: 25px; top: 15px; }
+.specimen::after { right: 25px; bottom: 15px; }
+.scale {
+  position: absolute; right: 23px; bottom: 50px; width: 50px; height: 6px; opacity: .76; pointer-events: none;
+  border-bottom: 1px solid #d2ddd0; background: repeating-linear-gradient(90deg, #d2ddd0 0 1px, transparent 1px 10px);
+}
+.questions { display: flex; flex-direction: column; align-items: stretch; padding: clamp(19px, 2vw, 31px); border: 1px solid var(--rule); border-top: 3px solid var(--ink); border-radius: 3px; background: var(--card); }
+.qcap { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--orange); }
+.questions h3 { max-width: 19em; margin: 19px 0 8px; font: 750 clamp(24px, 2.2vw, 34px)/1.45 var(--serif); letter-spacing: -.04em; }
+.hint { color: var(--muted); font-size: 14px; line-height: 1.75; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 20px 0 12px; }
+.answers button {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 12px;
+  border: 1px solid #8b9b8f; border-radius: 3px; background: #f5f5e9; color: var(--ink); font-size: 14px; font-weight: 650; line-height: 1.55;
+}
+.answers .yes { color: #fbf7e8; background: var(--ink); border-color: var(--ink); }
+.answers .yes:hover:enabled { background: #2e5150; }
+.answers .no:hover:enabled { background: #e5e8da; }
+.trail { display: flex; flex-wrap: wrap; align-content: start; gap: 5px 9px; margin: 0; padding: 0; list-style: none; }
+.trail li { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.trail li + li::before { content: "›"; margin-right: 7px; color: var(--orange); }
+.qbottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--rule); }
+.qbottom button { min-height: 30px; padding: 4px 9px; background: #f8f6ed; font-size: 12px; }
+
+.candidate-section { margin-block: 24px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 11px; }
+.section-heading h3, .tree-setup h3 { font: 750 22px/1.35 var(--serif); letter-spacing: -.035em; }
+#remaining, .section-heading small { color: var(--muted); font-size: 12px; }
+.candidate-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.candidate {
+  position: relative; display: grid; grid-template-columns: minmax(27px, 63px) minmax(0, 1fr); align-items: center; gap: 0 9px; min-width: 0; padding: 8px 10px;
+  border: 1px solid var(--rule); border-radius: 3px; background: var(--card); font-size: 13px; font-weight: 650;
+}
+.swatch { display: grid; grid-row: span 2; place-items: center; min-width: 0; }
+.candidate > span:nth-child(2) { align-self: end; }
+.candidate small { align-self: start; color: var(--muted); font: 500 10px/1.6 var(--sans); }
+.swatch svg, svg.swatch { display: block; width: 100%; height: 39px; }
+.candidate.out { background: transparent; color: #757a70; border-color: #cdd0c3; }
+.candidate.out .swatch { filter: grayscale(1); opacity: .43; }
+.candidate.matched { background: #e1e8d8; border-color: #77927e; box-shadow: inset 3px 0 #58755e; }
+
+.tree-setup { padding: 19px 22px; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--ink); }
+.tree-setup p { margin-block: 5px 12px; }
+#trait-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.trait[aria-pressed="true"] { border-color: #91a48f; background: #e3e9db; color: #23483c; }
+.trait[aria-pressed="false"] { color: var(--muted); }
+.metrics { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 0; color: var(--muted); font-size: 12px; }
+#chart { position: relative; background: #faf6e8; border: 1px solid var(--rule); border-radius: 3px; }
+#chart > svg { display: block; width: 100%; height: auto; }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 14px; padding: 12px 0 19px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 11px; }
+footer [lang="en"] { font: 600 10px/1.5 var(--mono); letter-spacing: .08em; }
+#print-sheet, .print-sheet { display: none; }
+
+
+.mast-actions nav { display: inline-flex; align-items: center; gap: 2px; }
+.utility { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 6px 12px; border: 1px solid var(--rule-dark); border-radius: 3px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.utility svg { display: block; flex: 0 0 auto; width: 17px; height: 17px; stroke-linecap: round; stroke-linejoin: round; }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 30px; }
+.heading > p { border-left: 2px solid #bbc5b3; padding-left: 13px; margin-bottom: 4px; }
+.plate-meta span:first-child, .plate-foot #plate-caption { font-family: var(--sans); font-weight: 550; letter-spacing: .07em; }
+.plate-meta i { display: inline-block; width: 7px; height: 7px; margin-right: 4px; border: 1px solid #e6a17f; border-radius: 50%; background: #dc8664; }
+.plate-foot b, footer b { padding-inline: 3px; font-weight: 400; color: #a6b2a2; }
+.plate-foot #plate-caption { font-size: 12px; }
+.plate-foot span:last-child { font-size: 9px; }
+.qcap #qstatus { font-family: var(--sans); font-weight: 700; }
+.qcap #step { color: #667166; font-family: var(--mono),var(--sans); }
+.answers button { justify-content: space-between; padding-inline: 14px; }
+.answers button span { font-family: var(--mono); font-size: 17px; font-weight: 400; }
+.pathbox { margin: 3px 0 16px; }
+.pathbox h4 { margin: 0 0 4px; font: 700 11px/1.55 var(--sans); letter-spacing: .05em; }
+.trail button { min-height: 27px; padding: 2px 7px; color: #344e44; border: 1px solid #b4c0af; border-radius: 2px; background: #f0f2e7; font-size: 12px; }
+.trail button:hover { color: var(--ink); border-color: var(--ink); }
+#decision[data-result="incorrect"] h3 { color: #9e432c; }
+#decision[data-result="correct"] h3 { color: #336346; }
+#decision:not([data-result="asking"]) { margin-bottom: 16px; }
+#empty-trail { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.tree-setup .section-heading { margin-bottom: 12px; }
+.tree-setup .text-button { min-height: 28px; padding: 3px 8px; font-size: 12px; }
+.tree-setup .metrics { padding-bottom: 0; margin-top: 2px; }
+.metrics b, .metrics strong { color: var(--ink); }
+.chart-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-block: 16px 9px; }
+.chart-toolbar > span { font: 700 18px/1.5 var(--serif); }
+.chart-toolbar small { font: 600 10px/1.4 var(--mono), var(--sans); margin-left: 8px; color: var(--muted); }
+.chart-toolbar button:hover { border-color: var(--ink); background: #e5e8da; }
+#chart { padding: clamp(9px, 2.8vw, 42px); background-color: #dfe3d7; background-image: radial-gradient(#a2b29c 0.7px, transparent 0.8px); background-size: 8px 8px; }
+#chart > svg { max-width: 1030px; margin-inline: auto; box-shadow: 0 4px 12px #1c353524; }
+.branch-list { margin: 12px 0 25px; border-bottom: 1px solid var(--rule); padding: 6px 0 10px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.branch-list summary { display: list-item; width: fit-content; cursor: pointer; color: var(--ink); font-weight: 600; }
+.branch-list summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.branch-list ol { padding-left: 23px; margin: 10px 0 0; }
+.branch-list li { margin-bottom: 3px; }
+
+@media (min-width: 1500px) {
+  .plate { min-height: 435px; }
+  .specimen svg, svg.specimen { height: 316px; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .shell { padding-inline: 24px; }
+  .field-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .candidate-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .candidate { padding-block: 5px; }
+}
+@media (max-width: 760px) {
+  .shell { padding-inline: clamp(12px, 4vw, 27px); }
+  .mast { gap: 9px 12px; min-height: 66px; padding-block: 11px; }
+  .brand { gap: 7px; }
+  .brand h1 { font-size: 21px; }
+  .brand small { font-size: 8px; }
+  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
+  .mast-actions { gap: 2px; }
+  .mast-actions button { min-height: 31px; padding: 4px 7px; font-size: 12px; }
+  #print { margin-left: 3px; }
+  .heading { display: block; padding-block: 17px 14px; }
+  .heading > p { margin: 0; padding: 0; border: 0; }
+  .wide { display: none; }
+  .pathbox { margin-bottom: 10px; }
+  .heading h2 { font-size: clamp(29px, 6vw, 36px); }
+  .heading p, .tree-setup p { font-size: 13px; line-height: 1.65; }
+  .field-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .plate { min-height: 0; }
+  .plate-meta, .plate-foot { min-height: 28px; margin-inline: 13px; font-size: 9px; }
+  .specimen svg, svg.specimen { width: min(76%, 405px); height: clamp(145px, 37vw, 225px); }
+  .scale { bottom: 36px; right: 15px; width: 30px; height: 4px; }
+  .questions { padding: 15px; }
+  .questions h3 { margin: 9px 0 5px; font-size: 23px; }
+  .hint { font-size: 13px; }
+  .answers { margin-block: 12px 11px; }
+  .qbottom { padding-top: 9px; }
+  .candidate-section { margin-block: 17px; }
+  .candidate-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .candidate { grid-template-columns: minmax(21px, 42%) minmax(0, 1fr); gap: 0 5px; padding: 5px; font-size: 12px; }
+  .swatch svg, svg.swatch { height: 27px; }
+  .tree-setup { padding: 15px; }
+}
+@media (max-width: 430px) {
+  .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding-bottom: 0; }
+  .mast-actions { display: contents; }
+  .mast-actions nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; gap: 8px; }
+  .mast-actions nav button { min-height: 29px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding-inline: 2px; }
+  .mast-actions nav button[aria-pressed="true"] { border-color: var(--ink); background: transparent; }
+  .mast-actions #print { grid-row: 1; grid-column: 2; align-self: center; margin: 0; }
+  .mast-actions button { padding-inline: 8px; font-size: 12px; }
+  .mast-actions .ico, .mast-actions .icon { width: 13px; height: 13px; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  :root, body { width: 297mm; height: 210mm; margin: 0; padding: 0; background: #fff; }
+  body > :not(#print-sheet) { display: none !important; }
+  #print-sheet { display: block !important; width: 297mm; height: 210mm; margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #print-sheet > svg { display: block; width: 297mm; height: 210mm; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="mast">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M5 29q7-7 15-1t15-1M5 32q7-5 15 0t15-1" stroke="currentColor" stroke-width="1.7"/><path d="M10 24a10 10 0 0 1 20 0Z" fill="currentColor"/><path d="M20 7v4m-11 2 3 3m16 0 3-3" stroke="currentColor" stroke-width="2"/></svg></span><div><h1>潮间检索簿</h1><small lang="en">INTERTIDAL KEY</small></div></div>
+  <div class="mast-actions"><nav aria-label="工作模式"><button id="field-tab" aria-pressed="true">标本鉴定台</button><button id="tree-tab" aria-pressed="false">检索图谱</button></nav><button id="print" class="utility"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6z"/></svg>打印图谱</button></div>
+</header>
+<main>
+<section id="field" aria-labelledby="field-title">
+  <div class="heading"><div><span class="eyebrow" lang="en">FIELD IDENTIFICATION</span><h2 id="field-title">这是谁的轮廓？</h2></div><p>看一幅潮池版画，用可见的特征<br class="wide">把六个候选逐一分开。</p></div>
+  <div class="field-grid">
+    <figure class="plate"><div class="plate-meta"><span><i></i> 潮间带观察图版</span><span id="specimen-code"></span></div>
+      <div class="specimen" id="specimen"></div>
+      <figcaption class="plate-foot"><span id="plate-caption">待鉴定标本</span><span lang="en">RELIEF PRINT <b>／</b> INTERTIDAL</span></figcaption>
+    </figure>
+    <div class="questions">
+      <div class="qcap"><span id="qstatus">观察问题</span><span id="step"></span></div>
+      <div id="decision" aria-live="polite" aria-atomic="true"><h3 id="question"></h3><p class="hint" id="hint"></p></div>
+      <div class="answers" id="answers"><button id="yes" class="yes">是，有这个特征 <span aria-hidden="true">↗</span></button><button id="no" class="no">否，没有 <span aria-hidden="true">↘</span></button></div>
+      <div class="pathbox"><h4>观察记录</h4><ol class="trail" id="trail"></ol><p id="empty-trail">第一个判断会记在这里。</p></div>
+      <div class="qbottom"><button id="back" disabled>↶ 回退一步</button><button id="next">下一件标本 →</button></div>
+    </div>
+  </div>
+  <section class="candidate-section" aria-labelledby="possible"><div class="section-heading"><h3 id="possible">候选标本</h3><span id="remaining" role="status"></span></div><div id="candidates" class="candidate-list"></div></section>
+</section>
+<section id="tree" hidden aria-labelledby="tree-title">
+  <div class="heading"><div><span class="eyebrow" lang="en">DICHOTOMOUS KEY</span><h2 id="tree-title">检索图谱</h2></div><p>试着只保留「帽状轮廓」。<br class="wide">哪些标本还会落在同一个终点？</p></div>
+  <div class="tree-setup"><div class="section-heading"><h3>可用特征</h3><div><button class="text-button" id="only-dome">仅用帽状轮廓</button> <button class="text-button" id="all">启用全部</button></div></div><div id="trait-options" aria-label="选择用于鉴定的特征"></div><div class="metrics" id="metrics" aria-live="polite"></div><p class="key-note">平均问数按六件标本等概率计算。更改特征后，鉴定台从第一问重新开始。</p></div>
+  <div class="chart-toolbar"><span>当前检索卡 <small>A4 / 横向</small></span><button class="utility" id="export">下载 SVG ↓</button></div>
+  <div id="chart"></div>
+  <details class="branch-list"><summary>按文字步骤阅读检索卡</summary><ol id="branches"></ol></details>
+</section>
+</main>
+<footer><span>潮间检索簿 <b>／</b> INTERTIDAL KEY</span><span>适用于本册六幅图版</span></footer>
+</div>
+<div id="print-sheet" aria-hidden="true"></div>
+<script>(() => {
+  "use strict";
+
+  const species = [
+    { id: "crab", name: "岸蟹", english: "Shore crab", note: "背甲宽而扁，两侧的步足各有几处弯折。最前面的一对螯像两把张开的钳子。" },
+    { id: "limpet", name: "笠贝", english: "Limpet", note: "贝壳像一顶扣在岩石上的斗笠。壳顶略偏向一侧，隆起的细棱从顶端一直延伸到壳缘。" },
+    { id: "jelly", name: "水母", english: "Jellyfish", note: "伞盖边缘呈波浪形。顺着边缘往下看，可以看见几条细长的触手，旁边还有较宽的带状口腕。" },
+    { id: "star", name: "海星", english: "Sea star", note: "从中央圆盘沿着纹路往外数，这只海星有五条腕。每条腕靠近中央的部分较宽，越往末端越尖。" },
+    { id: "anemone", name: "海葵", english: "Sea anemone", note: "柱状的身体附着在岩面上。顶部是一圈向外伸展的触手，中间围着口盘。" },
+    { id: "kelp", name: "海带", english: "Kelp", note: "图中几片带状的藻体向水流一侧弯曲。沿着叶片状的部分往下看，可以找到附着岩面的基部。" }
+  ];
+
+  const traits = [
+    { id: "appendages", label: "步足或触手", question: "能看见分节的步足，或一根根伸出的触手吗？", hint: "看看体缘有没有折成几段的脚，或从身体伸出的细软触手。海星的五条粗腕另算。", yes: ["crab", "jelly", "anemone"] },
+    { id: "dome", label: "帽状轮廓", question: "主体轮廓像一顶从侧面看的帽子吗？", hint: "沿着上缘看，帽顶高起，两侧向下展开，底部有一道清楚的帽檐。", yes: ["limpet", "jelly"] },
+    { id: "shell", label: "硬壳或背甲", question: "图中能辨认出坚硬的贝壳或背甲吗？", hint: "留意从壳顶散开的凸棱，或包住躯干、边缘带齿的硬甲。", yes: ["limpet", "crab"] },
+    { id: "arms", label: "五条粗腕", question: "有五条从中央向外伸展、逐渐变尖的粗腕吗？", hint: "绕中央数一圈。每条腕都从较宽的基部收成一个尖端。", yes: ["star"] },
+    { id: "claws", label: "成对的螯", question: "身体前方有一对带关节的大钳子吗？", hint: "顺着弯折的前肢看，末端各分成两个能合拢的钳尖。", yes: ["crab"] },
+    { id: "blades", label: "叶片状藻体", question: "能看见几片像长叶子一样宽扁的藻体吗？", hint: "从附着岩面的基部往上看，宽扁的藻体像几条随水弯曲的带子。", yes: ["kelp"] },
+    { id: "crown", label: "环状触手", question: "短而饱满的触手围着顶部中央排成一圈吗？", hint: "找找柱状身体的顶端。触手从中央小盘的四周向外弯曲，像花冠。", yes: ["anemone"] },
+    { id: "threads", label: "细丝下垂", question: "有几缕细丝从伞盖下方垂下来吗？", hint: "顺着伞盖下缘看，几根波浪形的细丝向下拖曳，长短各异。", yes: ["jelly"] }
+  ];
+
+  function build(activeIds = traits.map(trait => trait.id)) {
+    const enabled = new Set(activeIds);
+    const available = traits.filter(trait => enabled.has(trait.id));
+    const memo = new Map();
+
+    function solve(ids) {
+      const key = ids.join(",");
+      if (memo.has(key)) return memo.get(key);
+
+      // At a leaf, each specimen still has to be distinguished from k - 1 others.
+      let best = {
+        penalty: ids.length * (ids.length - 1),
+        questions: 0,
+        node: { ids, trait: null, yes: null, no: null }
+      };
+
+      for (const trait of available) {
+        const yesIds = ids.filter(id => trait.yes.includes(id));
+        const noIds = ids.filter(id => !trait.yes.includes(id));
+        if (!yesIds.length || !noIds.length) continue;
+
+        // A previously asked trait is constant in this group and cannot split it again.
+        const yes = solve(yesIds);
+        const no = solve(noIds);
+        const penalty = yes.penalty + no.penalty;
+        const questions = ids.length + yes.questions + no.questions;
+        if (penalty < best.penalty || (penalty === best.penalty && questions < best.questions)) {
+          best = { penalty, questions, node: { ids, trait: trait.id, yes: yes.node, no: no.node } };
+        }
+      }
+      memo.set(key, best);
+      return best;
+    }
+
+    return solve(species.map(specimen => specimen.id)).node;
+  }
+
+  function metrics(root) {
+    let questions = 0;
+    let depth = 0;
+    let unresolved = 0;
+
+    function visit(node, level) {
+      if (node.trait === null) {
+        const count = node.ids.length;
+        questions += count * level;
+        depth = Math.max(depth, level);
+        if (count > 1) unresolved += count;
+        return;
+      }
+      visit(node.yes, level + 1);
+      visit(node.no, level + 1);
+    }
+
+    visit(root, 0);
+    return { mean: questions / root.ids.length, depth, unresolved };
+  }
+
+  globalThis.TideKey = { species, traits, build, metrics };
+})();
+
+/* Original three-colour relief cuts. All coordinates refer to a 160 × 100 block. */
+(() => {
+  "use strict";
+
+  const path = (d, colour) => `<path fill="${colour}" d="${d}"/>`;
+  const lines = (d, colour, width = 1) =>
+    `<path fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+  const oval = (x, y, rx, ry, colour) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${colour}"/>`;
+  const n = value => Number(value.toFixed(2));
+  const point = (x, y) => `${n(x)},${n(y)}`;
+
+  function limpet({ ink, accent, paper }) {
+    let art = path("M4 83 12 77 25 74 42 75 61 71 88 75 115 69 139 71 151 77 136 78 145 81 137 84 112 83 94 88 62 88 41 93 24 92 36 87 13 88Z", accent) +
+      path("M12 82l17-4 19 .5-18 1Z M32 85l27-3-11 2.5Z M70 85l22-3-9 3Z M117 78l18-4-10 3.7Z M119 81l10-1-4 1.6Z", paper) +
+      path("M15 63C25 54 43 35 55 21q6-8 13-7c11 2 24 15 37 23l25 14 8 6 5 3-3 5 1 3-8 3-2 3-9 1-5 3-9 0-6 3-10-1-7 2-8-1-7 1-8-2-7 1-7-3-8 0-5-3-8-1-5-3-7-1-4-3-4-.5Z", ink);
+    const peak = [64, 17];
+    // Each fluted rib widens from the low, off-centre apex to the irregular lip.
+    for (let rib = 0; rib < 25; rib++) {
+      const angle = (rib + .4) / 25 * Math.PI;
+      const ex = 78 + 61 * Math.cos(angle);
+      const ey = 58 + 19 * Math.sin(angle);
+      const dx = ex - peak[0], dy = ey - peak[1];
+      const start = .06 + .065 * (1 + Math.sin(rib * 2.5));
+      const sx = peak[0] + dx * start, sy = peak[1] + dy * start;
+      const width = (1.05 + .85 * Math.sin(angle)) * (rib % 4 === 1 ? 1.7 : 1);
+      const bend = 4 * Math.sin(angle - .7);
+      const mx = peak[0] + dx * .47 + bend, my = peak[1] + dy * .45;
+      art += path(`M${point(sx,sy)}Q${point(mx,my)} ${point(ex,ey)}l${point(-width,-.1)}Q${point(mx-.7,my+1.4)} ${point(sx,sy)}Z`, rib % 5 === 2 ? accent : paper);
+      if (rib % 3 !== 0) {
+        const x = peak[0] + dx * .83 + bend * .3, y = peak[1] + dy * .83;
+        art += lines(`M${point(x+1.1,y-.3)}l${point(dx*.11,dy*.11)}`, paper, .65);
+      }
+    }
+    return art + path("M19 65q21 15 57 15 33 2 61-14-21 17-54 17-42 2-64-18Z", ink) +
+      lines("M25 68q6 4 11 5m3 1.4 10 2.4m4 1 6 1m5 .7 7 .6m4 .4 10 .1m9-1 8-1m7-1 6-1.7m5-1.8 6-1.9", paper, .85) +
+      path("M52 22q6-10 13-9 5-1 11 5l-10-3-5 2Z", ink) +
+      lines("M8 92l8-1m34 4 8-1m47-4 10-2m12-3 8-.5m11-4 6-.8", ink, .85);
+  }
+
+  function star({ ink, accent, paper }) {
+    const shape = "M99 6C102 4 101 10 99 16L94 34Q93 39 101 38L143 33Q151 32 147 36L116 52Q104 57 105 62L114 88Q115 94 110 91L84 71Q80 68 76 71L54 88Q48 92 50 86L60 61Q62 56 56 53L17 31Q12 27 20 28L64 37Q69 38 73 33Z";
+    let art = lines("M9 64q9-1 20 .3m4 .5 9 .4 M22 68q9 1 16 .6 M119 75q12 1 25-1m-18 4q9 1 16-.7 M6 44l6 .6m123-19 8-.8", ink, .75) +
+      `<g transform="translate(2 2)">${path(shape,accent)}</g>` + path(shape, ink);
+    const arms = [[99,8,8.2],[146,34,8.1],[112,89,8.8],[52,87,7.4],[17,29,8.7]];
+    for (const [tx,ty,half] of arms) {
+      const dx = tx-80, dy = ty-51, len = Math.hypot(dx,dy);
+      const px = -dy/len, py = dx/len;
+      const local = (t, o) => point(80+dx*t+px*o, 51+dy*t+py*o);
+      art += path(`M${local(.10,-half*.83)}Q${local(.46,-half*.64)} ${local(.95,0)}Q${local(.50,-half*.41)} ${local(.18,-half*.55)}Z`, paper);
+      for (let j=0; j<9; j++) {
+        const t = .16 + .088*j;
+        const w = (1-t)*half;
+        const size = (1-.47*t)*1.6;
+        art += path(`M${local(t-.022,0)}l0 0 L${local(t,-size)} ${local(t+.031,0)} ${local(t,size*.84)}Z`, j%4 === 0 ? accent : paper);
+        if (j<7) {
+          art += path(`M${local(t,w*.46)}Q${local(t+.018,w*.68)} ${local(t+.055,w*.64)}L${local(t+.036,w*.83)}Q${local(t+.006,w*.91)} ${local(t,w*.46)}Z`, paper);
+        }
+      }
+    }
+    art += path("M73 48l4-3 4 1 4-1 4 4-2 3 0 3-5 2-4-2-4 0Z", accent);
+    for (const [x,y] of [[78,48],[83,48],[80,52],[85,52],[76,51],[82,55]]) art += oval(x,y,1,.8,paper);
+    return art;
+  }
+
+  function jelly({ ink, accent, paper }) {
+    let art = lines("M16 60q-2 3-1 5m3-1q-.2 2 .8 3 M124 16q5-3 9-3m-5 5q4-2 8-1 M136 59q6-1 10-4 M10 51l3-2", ink, .8);
+    art += lines("M29 46c-9 13-8 22 3 27s15 7 13 14 M34 45c-10 22 2 21 12 31s-5 15 8 21 M40 48c-3 17 8 15 17 27s2 18 18 21 M53 48c2 15 10 20 23 23 13 4 16 16 24 19 M65 47c8 20 14 17 34 24s13 14 34 14 M80 42c8 20 21 10 37 17 11 5 13 15 26 11 M88 40c12 13 20 8 30 12s14 7 21 4", ink, 1.15);
+    art += path("M40 44c-4 10 1 16 3 17l2-2 1 5 4 0 2 5 7-1 0 4 5-1 4 5 5-2 3 4 4 0 2 5 5 1 2 4 5 1c-9-7-8-14-16-18l-6-4-6-1-3-4-4-2-2-5-4-3-1-7Z M58 43c3 14 13 21 23 22l6 3 5-1 7 5 4-1 6 5 5-1 3 4 6-.2 7 4-5-6-5-1-4-5-6-.7-6-5-7-.7-4-4-7-.7-3-4-6-.9-1-4-5-2-2-8Z", accent);
+    art += lines("M44 50q.5 7 4 10m3 4 3 2m4 2 4 2m8 2 4 2m6 3 3 3 M64 49q2 5 8 9m5 2 6 2m7 1 6 2m8 4 4 2", paper,.9);
+    const bell = "M22 47C19 37 23 26 34 18 47 8 65 5 77 7 88 9 97 17 101 27l2 9q-1 4-4 3l-3-2-3 5-4-2-5 4-4-2-5 4-4-2-5 4-4-2-5 4-5-2-6 3-4-2-5 3-4-3-3 2-3-3Z";
+    art += path(bell,ink) +
+      path("M25 42C24 24 45 11 66 10 43 15 33 24 25 42Z M30 43q3-21 24-28-16 10-20 26Z M37 40q4-18 19-25-11 10-16 24Z M45 37q4-13 13-19-6 8-10 18Z M56 33q1-10 6-16-3 8-3 14Z M72 13q12 3 17 13-8-8-17-10Z M78 12q13 2 19 15-9-10-19-13Z", paper) +
+      path("M22 44c18-5 27-5 42-10s28-10 37-4l1 4c-10-6-23-1-37 4S38 43 23 48Z", accent) +
+      lines("M25 48q10-4 20-5m4-1 8-2m4-1 8-3m5-1.9 9-2.6m4-1 7-.8m3 .1 3.5.8", paper,1);
+    return art +
+      lines("M27 44l1 4m5-5.5.9 3.2m5-4.1 1 3.3m5.2-4.6 1 3.1m5-4.2.9 2.7m6.1-5.1.9 3.9m5.6-5.6 1.2 3.4m5.8-6.3 1.1 3.7m5.2-5.8 1.4 3.7m5.9-5 1.1 3.4m5.5-3.8 1.6 3.6m5.3-2.4 1.6 3.2", ink,1.25);
+  }
+
+  function kelp({ ink, accent, paper }) {
+    let art = path("M9 90l10-4 17-.8 13-5 15 2.6 6 5-11 1-5 4-13 0-9 3-17-1 7-3Z",accent) +
+      lines("M25 92l9-2m2-1 9-2m3-1 6-.3 M70 94l11-1m6-1 6-1",ink,.8);
+    // Stipes bend together in the current and separate towards the light.
+    art += path("M37 90q12-12 16-29 2-8 0-18 8 15 .4 32 13-13 22-29-2 15-19 34 20-11 32-24-9 17-32 28 18-2 30-9-11 11-28 13l-10 2 14 1-16 1-9 3 5-4-12 2Z",ink);
+    const blades = [
+      ["M49 75C43 69 40 60 41 53c1-7-1-10-5-13-8-7-14-7-18-17 6 5 14 4 21 9 4 3 6 9 10 11-4-8-4-15-3-21 2 5 6 8 10 11 9 11 2 21-1 29Z",
+       "M49 68q5-15 1-22-3-7-9-12 10 4 13 13 1 9-5 21Z M41 43q-4-6-12-10 8 2 13 7Z",ink],
+      ["M53 69c6-16 7-23 6-34-1-9 2-16 11-22 4-2 7-6 8-10 2 6 1 12-3 17 5-2 10-4 15-3-3 3-8 6-10 10-3 5-2 9-5 13-4 8-13 12-15 19Z",
+       "M58 58q2-10 10-23c3-5 5-11 5-16-2 3-4 7-4 12-4 5-8 9-11 27Z M62 31q.4-9 8-14-6 6-8 14Z",accent],
+      ["M63 69c10-15 12-30 25-38 9-5 15-2 21-9 7-8 19-8 27-6-7 2-14 5-17 9-5 9-9 15-18 18-4 2-12 1-17 7 6-2 9-1 15-2-5 7-15 8-20 12Z",
+       "M68 65c9-14 17-23 29-28 9-3 16-7 21-14-4 8-10 13-19 17S78 52 68 65Z M86 38l13-6-8 5Z",ink],
+      ["M69 79c10-8 21-17 34-18 15-1 21 2 31-4 6-4 15-6 20-4-8 3-12 8-17 12-6 4-14 4-21 5 4 1 9 2 13 1-7 7-18 4-25 3-13-2-20 .7-35 5Z",
+       "M77 76q17-11 38-10 13 1 24-6-9 9-23 8-18-1-39 8Z",ink],
+      ["M56 83c10-2 21-2 27 2 6 5 15 4 26 1-10 8-17 13-29 7-9-5-16-7-24-6Z",
+       "M64 85q11-1 19 5 6 4 13 2-7 4-14 .5-9-6-18-7.5Z",accent]
+    ];
+    for (const [shape, cut, colour] of blades) art += path(shape,colour) + path(cut,paper);
+    return art +
+      lines("M23 25q-3-2-5-6m68-10 2-3m48 16 5-2m3-1 4-1m-31 63 3.5-1.2M7 77q5 1 9 0",ink,.8);
+  }
+
+  function crab({ ink, accent, paper }) {
+    function flank() {
+      return path("M58 54 42 53 28 45 12 49 21 44 28 42 45 48 58 47Z M57 58 37 61 23 55 8 64 13 58 23 51 39 55 56 52Z M58 63 40 70 25 65 13 78 18 68 25 61 41 64 55 56Z M60 66 46 79 33 77 22 90 27 80 32 73 44 73 56 60Z",ink) +
+        lines("M33 47l9 4m-17 3 11 3m-8 7 10 3m-4 9 8 .6 M18 57l3-2m-1 15 3-4m7 13 2-2.5",paper,.8) +
+        path("M57 52C45 54 34 50 33 44l2-10 8-2-2 10 13 2Z",ink) +
+        path("M37 44q-8-1-13-8-5-8-3-18 1-6 4-9-.3 10 4 13l1-3 3 4 1-5 3 4 3-3q2 4 .4 7 6-4 8-13 3 7 0 15-3 9-8 14Z",ink) +
+        path("M24 18q-1 9 4 15 5 5 8 6l-2 2q-12-6-10-23Z M44 29l3-6q0 6-4 10Z",accent) +
+        lines("M23 24q.7 7 3 9m4 2 3 2m2 6q3 4 8 5m2 1 4 .1",paper,.9);
+    }
+    let art = flank() + `<g transform="translate(162 8) scale(-1 .90)">${flank()}</g>`;
+    art += path("M51 48l1-6 5 .6 3-6 6 1 4-5 5 2 5-3 5 3 5-2 4 4 7-.1 2 4 6 1 1 4 4 2-1 4 3 2-3 3 2 2q-4 9-14 15c-12 7-33 5-43-3-8-6-13-14-13-18l4-.3-3-4Z",ink);
+    art += path("M52 48q8-8 17-9 5-1 8 .8-11 1-18 8l5-1-5 4 4 1-8 7-2-4 2-4Z M109 49q-5-8-16-10 9 0 15 5Z M64 67q14 7 28 4l9-3q-7 8-20 7-11 0-17-8Z",accent);
+    art += path("M57 47q6-7 14-8-6 3-9 6Z M70 45q6-5 13-4l3 1-5 1-3-.5Z M92 42q8 1 12 6l-7-4Z M58 56l4-3-2 3Z M64 59q6 7 13 8-9-.4-13-6Z M82 68q10 0 18-5-6 7-18 6Z M103 56l4-3-2 4Z",paper);
+    // Paired eye stalks sit above the serrated front of the carapace.
+    for (const [x,y] of [[66,33],[96,34]]) {
+      art += lines(`M${x+1} ${y+6}l-1-5`,ink,3);
+      art += oval(x,y,3,2.8,ink) + oval(x-.8,y-.7,.8,.7,paper);
+    }
+    for (const [x,y] of [[62,50],[65,48],[68,47],[93,49],[96,50],[100,50],[68,58],[71,60],[74,61],[89,59],[92,58],[96,56],[76,48],[81,47],[86,49]]) {
+      art += path(`M${x} ${y}l2.3-.8-1.2 1.7-1 .2Z`,paper);
+    }
+    return art + lines("M9 86l6.5-.8m29 3.4q8-1.5 13-1m47 .6 12 .8m22-4 7-1m3 0 4-.5",ink,.8);
+  }
+
+  function anemone({ ink, accent, paper }) {
+    let art = path("M10 87q13-6 26-5l16-5 24 3 13-4 22 2 21-4 14 5-11 3 9 .3-15 5-26-.6-20 6-21-2-15 2-12-3-21 1 9-3Z",accent) +
+      path("M23 86l13-2 12 .5-15 2Z M89 86l18-3 12 .5-16 2Z M126 79l8-.9-4 1.8Z",paper);
+    art += path("M47 49C48 61 58 73 54 80q-2 5-8 6 11 2 18-1 7 6 18 2 9 2 16-4l10-2q-8-2-7-9l7-24Z",ink) +
+      path("M55 61q7 12 6 20-4 4-9 5 5-3 5-7 1-6-2-18Z M64 63q7 10 8 20-4-4-5-12Z M80 64q2 11 0 20l-2-2 .5-12Z M96 59q-6 12-6 21l2 3q-.5-10 4-24Z",paper);
+    // Two crowns of tapering tentacles surround the oral disc. Each curls independently.
+    function tentacle(theta, reach, curl, front, index) {
+      const dx=Math.cos(theta), dy=Math.sin(theta);
+      const bx=80+dx*(front?31:26), by=47+dy*(front?10:7);
+      const tx=80+dx*reach+curl*.3, ty=46+dy*(front?23:32)-(front?0:6);
+      const bendX=tx-dx*11-dy*curl, bendY=ty-dy*7+dx*curl+6;
+      const tipX=tx+dx*4+dy*curl*.55, tipY=ty+(front?-7:-4)+dx*curl*.4;
+      const spine=[]; const left=[]; const right=[];
+      // Offset the curved centreline along its own normal to keep the tentacle fleshy at every angle.
+      for (let j=0;j<=14;j++) {
+        const t=j/14, u=1-t;
+        const x=u*u*u*bx+3*u*u*t*(bx+dx*8)+3*u*t*t*bendX+t*t*t*tipX;
+        const y=u*u*u*by+3*u*u*t*(by+dy*6)+3*u*t*t*bendY+t*t*t*tipY;
+        const vx=3*u*u*dx*8+6*u*t*(bendX-bx-dx*8)+3*t*t*(tipX-bendX);
+        const vy=3*u*u*dy*6+6*u*t*(bendY-by-dy*6)+3*t*t*(tipY-bendY);
+        const speed=Math.hypot(vx,vy)||1, r=(front?3.25:2.65)*(1-.80*t);
+        const nx=-vy/speed, ny=vx/speed;
+        left.push(point(x+nx*r,y+ny*r));
+        right.push(point(x-nx*r,y-ny*r));
+        if (j>1 && j<11) spine.push(point(x+nx*r*.38,y+ny*r*.38));
+      }
+      const colour=index%5===2 ? accent : ink;
+      return path(`M${left.join("L")}Q${point(tipX*1.001,tipY-.8)} ${right.reverse().join("L")}Z`,colour) +
+        lines(`M${spine.join("L")}`,paper,.75);
+    }
+    for (let i=0;i<22;i++) {
+      const a=Math.PI+i*Math.PI*2/22;
+      art += tentacle(a,47+7*Math.sin(i*1.62)+5*Math.cos(i*2.9),12*Math.sin(i*2.4),false,i);
+    }
+    art += path("M40 46c12-9 26-13 39-12 19-2 33 2 41 12-5 11-21 19-39 20-14 1-32-4-41-15Z",ink) +
+      path("M46 47c12-9 27-12 42-11 11 0 21 4 26 9-8 10-20 16-36 16-14 0-25-4-32-11Z",accent);
+    for (let i=0;i<22;i++) {
+      const angle=i*Math.PI*2/22;
+      const dx=Math.cos(angle),dy=Math.sin(angle);
+      art += path(`M${point(81+13*dx,47+5*dy)}Q${point(81+21*dx+dy,47+9*dy)} ${point(81+31*dx,47+11*dy)}Q${point(81+21*dx-dy,47+9*dy+1)} ${point(81+13*dx,47+5*dy)}Z`,paper);
+    }
+    art += path("M67 48q10-8 24-5l6 3q-14 7-30 2Z",ink) +
+      path("M72 47q9-4 18-3-10 2-15 4Z",paper);
+    for (let i=0;i<10;i++) {
+      const angle=.05+i*.337;
+      art += tentacle(angle,48+6*Math.sin(i*1.5),12*Math.cos(i*2),true,i+10);
+    }
+    return art;
+  }
+
+  const blocks = { limpet, star, jelly, kelp, crab, anemone };
+  globalThis.TideArt = Object.freeze({
+    draw(name, colours) {
+      return Object.hasOwn(blocks, name) ? blocks[name](colours) : "";
+    }
+  });
+})();
+
+(function () {
+  "use strict";
+
+  const colors = Object.freeze({ ink: "#163e42", accent: "#c65330", paper: "#f4edda" });
+  const muted = "#556b65";
+  const hairline = "#9aaba0";
+  const serif = "'Noto Serif CJK SC','Songti SC','Source Han Serif SC',SimSun,Georgia,serif";
+  const sans = "'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',Arial,sans-serif";
+  const roman = "Georgia,'Times New Roman',serif";
+  const mono = "'Courier New',monospace";
+
+  function esc(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+
+  function text(x, y, content, size, attrs = "") {
+    return `<text x="${x}" y="${y}" font-size="${size}" ${attrs}>${esc(content)}</text>`;
+  }
+
+  function line(d, color = hairline, width = 0.25, attrs = "") {
+    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${attrs}/>`;
+  }
+
+  function rectangle(x, y, w, h, fill, attrs = "") {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${attrs}/>`;
+  }
+
+  function number(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  // All questions in the reference dataset are Chinese. Keep punctuation
+  // attached to its preceding ideograph and balance multi-line labels.
+  function wrapQuestion(question, maxCharacters) {
+    const chars = Array.from(question);
+    const rows = Math.ceil(chars.length / maxCharacters);
+    const lines = [];
+    let start = 0;
+    for (let left = rows; left > 0; left--) {
+      let end = start + Math.ceil((chars.length - start) / left);
+      if (left > 1 && /^[，、。？；：！]$/u.test(chars[end]) && end - start < maxCharacters) end++;
+      else if (left > 1 && /^[，、。？；：！]$/u.test(chars[end]) && end - start > 1) end--;
+      lines.push(chars.slice(start, end).join(""));
+      start = end;
+    }
+    return lines;
+  }
+
+  function diagram(root, species, traits) {
+    const decisions = [], results = [], branches = [];
+    let maxDepth = 0;
+
+    function visit(node, depth) {
+      const mark = { node, depth, x: 0, y: 0 };
+      if (node.trait === null) {
+        mark.order = results.length;
+        results.push(mark);
+        maxDepth = Math.max(maxDepth, depth);
+      } else {
+        mark.index = decisions.length + 1;
+        decisions.push(mark);
+        mark.yes = visit(node.yes, depth + 1);
+        mark.no = visit(node.no, depth + 1);
+        branches.push([mark, mark.yes, true], [mark, mark.no, false]);
+      }
+      return mark;
+    }
+    const first = visit(root, 0);
+    if (!decisions.length) return singleResult(first, species);
+
+    const start = 10, terminal = 239;
+    const step = (terminal - start) / maxDepth;
+    const nodeWidth = Math.min(58, step - 13.5);
+    const top = 36, area = 105;
+    // Depth sets the column. An ancestor sits between its children while the
+    // ordered leaves occupy separate lanes, so orthogonal branches never cross.
+    for (const leaf of results) {
+      leaf.x = terminal;
+      leaf.y = top + (leaf.order + 0.5) * area / results.length;
+    }
+    for (let i = decisions.length - 1; i >= 0; i--) {
+      const mark = decisions[i];
+      mark.x = start + mark.depth * step;
+      mark.y = (mark.yes.y + mark.no.y) / 2;
+    }
+
+    const paths = branches.map(([from, to, yes]) => {
+      const begin = from.x + nodeWidth;
+      const knee = begin + Math.min(6, (to.x - begin) / 3);
+      const stroke = yes ? colors.ink : colors.accent;
+      const dash = yes ? "" : 'stroke-dasharray="1.4 0.9"';
+      return line(`M${begin} ${from.y}H${knee}V${to.y}H${to.x}`, stroke, 0.48, dash) +
+        rectangle(to.x - 6.4, to.y - 2.8, 4.8, 5.6, colors.paper) +
+        text(to.x - 4, to.y + 1.12, yes ? "是" : "否", 3, `text-anchor="middle" fill="${stroke}" font-weight="700"`);
+    }).join("");
+
+    const nodes = decisions.map(mark => {
+      const isRoot = mark === first;
+      const font = 3.5;
+      const lines = wrapQuestion(traits.get(mark.node.trait).question, Math.floor((nodeWidth - 6) / font));
+      const h = 10 + lines.length * 4.65;
+      const y = mark.y - h / 2;
+      const fg = isRoot ? colors.paper : colors.ink;
+      const bg = isRoot ? colors.ink : "#e8e6d3";
+      const label = isRoot ? "起点" : "检索";
+      return `<g data-trait="${esc(mark.node.trait)}" fill="${fg}">` +
+        rectangle(mark.x, y, nodeWidth, h, bg, `stroke="${colors.ink}" stroke-width="0.32"`) +
+        text(mark.x + 3, y + 4.75, label, 2.7, 'font-weight="700"') +
+        text(mark.x + nodeWidth - 3, y + 4.8, number(mark.index), 2.85, `font-family="${mono}" text-anchor="end"`) +
+        line(`M${mark.x + 3} ${y + 6.3}h${nodeWidth - 6}`, isRoot ? "#8da9a2" : hairline, 0.22) +
+        lines.map((s, i) => text(mark.x + 3, y + 11.3 + i * 4.65, s, font)).join("") +
+        "</g>";
+    }).join("");
+
+    return paths + nodes + results.map(mark => {
+      const members = mark.node.ids.map(id => species.get(id));
+      const h = members.length === 1 ? 11 : 8 + Math.ceil(members.length / 2) * 5.2;
+      const y = mark.y - h / 2;
+      let label;
+      if (members.length === 1) {
+        const item = members[0];
+        label = text(mark.x + 3, y + 7.25, item.plate, 3.5, `font-family="${mono}" fill="${colors.accent}" font-weight="700"`) +
+          text(mark.x + 12, y + 7.6, item.name, 4.45, `font-family="${serif}" font-weight="700"`);
+      } else {
+        label = text(mark.x + 3, y + 4.7, `仍有 ${members.length} 个候选`, 2.85, `fill="${muted}"`) +
+          members.map((item, i) => text(mark.x + 3 + (i % 2) * 23.5, y + 10.1 + Math.floor(i / 2) * 5.2,
+            `${item.plate}  ${item.name}`, 3.4)).join("");
+      }
+      return `<g data-result="${esc(mark.node.ids.join(" "))}">` +
+        rectangle(mark.x, y, 48, h, "#eee7d2", `stroke="${hairline}" stroke-width="0.26"`) +
+        rectangle(mark.x, y, 0.9, h, members.length === 1 ? colors.ink : colors.accent) + label + "</g>";
+    }).join("");
+  }
+
+  function singleResult(mark, species) {
+    const members = mark.node.ids.map(id => species.get(id));
+    const many = members.length > 1;
+    const ids = esc(mark.node.ids.join(" "));
+    const description = many ? "当前特征还无法分开这些图版。" : "这一组对应一幅图版。";
+    return rectangle(10, 69, 79, 34, colors.ink) +
+      text(15, 78, "起点", 3.2, `fill="${colors.paper}" font-weight="700"`) +
+      line("M15 81H84", "#8da9a2", 0.25) +
+      text(15, 91.5, description, 3.9, `fill="${colors.paper}"`) +
+      line("M89 86H126", colors.ink, 0.55) +
+      `<g data-result="${ids}">` + rectangle(126, 59, 147, 54, "#e8e6d3", `stroke="${hairline}" stroke-width="0.3"`) +
+      text(132, 70, many ? `仍有 ${members.length} 个候选` : "图版", 4.6, `font-family="${serif}" font-weight="700"`) +
+      line("M132 74H267") +
+      members.map((item, i) => {
+        const x = 133 + i % 3 * 45, y = 86 + Math.floor(i / 3) * 14;
+        return text(x, y, item.plate, 3.7, `fill="${colors.accent}" font-family="${mono}"`) +
+          text(x + 9, y, item.name, 4.7, `font-family="${serif}" font-weight="700"`);
+      }).join("") + "</g>";
+  }
+
+  function atlas(species) {
+    const tile = 277 / species.length;
+    return line("M10 145H287", colors.ink, 0.48) +
+      text(10, 152.3, "图版索引", 4.1, `font-family="${serif}" font-weight="700"`) +
+      text(287, 151.9, "REFERENCE PLATES", 2.7, `font-family="${mono}" text-anchor="end" letter-spacing="0.5" fill="${muted}"`) +
+      species.map((item, i) => {
+        const x = 10 + i * tile;
+        const center = x + tile / 2;
+        const art = globalThis.TideArt.draw(item.id, colors);
+        return `<g data-specimen="${esc(item.id)}">` +
+          (i ? line(`M${x} 155.8v38`, hairline, 0.22) : "") +
+          `<svg x="${x + 2.4}" y="156" width="${tile - 4.8}" height="25.3" viewBox="0 0 160 100" aria-hidden="true">${art}</svg>` +
+          text(center, 187.1, `${item.plate}  ${item.name}`, 4.4, `text-anchor="middle" font-family="${serif}" font-weight="700"`) +
+          text(center, 192.7, item.english, 3.5, `text-anchor="middle" font-family="${roman}" font-style="italic" fill="${muted}"`) + "</g>";
+      }).join("");
+  }
+
+  function svg(tree) {
+    const { species, traits } = globalThis.TideKey;
+    const indexed = species.map((item, index) => ({ ...item, plate: number(index + 1) }));
+    const chart = diagram(tree, new Map(indexed.map(s => [s.id, s])), new Map(traits.map(t => [t.id, t])));
+    const guide = tree.trait === null ? "从起点查看候选，按编号核对下方图版。" :
+      "沿实线「是 YES」或虚线「否 NO」前进，按编号核对图版。";
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-label="潮池二歧检索表" xml:lang="zh-CN">` +
+      `<title>潮池二歧检索表</title><desc>${guide}</desc>` +
+      rectangle(0, 0, 297, 210, colors.paper) +
+      `<g fill="${colors.ink}" font-family="${sans}">` +
+      text(10, 10, "TIDEPOOL FIELD STUDIES", 2.7, `font-family="${mono}" letter-spacing="0.62" fill="${muted}"`) +
+      text(10, 23.8, "潮池二歧检索表", 9.1, `font-family="${serif}" font-weight="700"`) +
+      text(287, 12.6, "仅适用于本册六幅图版", 3.9, 'text-anchor="end" font-weight="700"') +
+      text(287, 21.9, guide, 3.3, `text-anchor="end" fill="${muted}"`) +
+      line("M10 29H287", colors.ink, 0.7) + line("M10 30.6H287", colors.ink, 0.2) +
+      chart + atlas(indexed) + line("M10 198H287", colors.ink, 0.5) +
+      text(10, 204.2, "潮间检索簿", 2.9, `font-family="${serif}" font-weight="700"`) +
+      text(28.5, 204.2, "INTERTIDAL KEY", 2.6, `font-family="${roman}" font-style="italic" letter-spacing="0.38"`) +
+      text(287, 204.2, "PLATE  I", 2.6, `font-family="${mono}" text-anchor="end" letter-spacing="0.45"`) +
+      "</g></svg>";
+  }
+
+  globalThis.TideChart = Object.freeze({ svg });
+})();
+
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const {species, traits} = TideKey;
+  const specimens = new Map(species.map(s => [s.id, s]));
+  const characters = new Map(traits.map(t => [t.id, t]));
+  const deck = species.map(specimen => specimen.id);
+  const observations = {
+    crab:"扁圆的背甲两侧伸出多条分节的足，前方是一对有开合钳尖的大螯。",
+    star:"从中央向外辐射出五条宽腕，逐渐收成尖端；表面有纹点。",
+    jelly:"一顶圆拱状的伞盖，伞缘下有几条长短不一的丝状触手。",
+    limpet:"单个硬壳像斗笠，尖顶两侧向下延展，从顶端到宽阔底沿有突起的壳棱。",
+    anemone:"低矮的柱体顶部有一圈伸出的触手，围着中央口盘。",
+    kelp:"数片宽而扁长的叶片状藻体从同一处基部伸出，向一侧弯曲。"
+  };
+  const plateInk = {ink:"#f2e4c5", accent:"#dd7955", paper:"#193e43"};
+  const miniInk = {ink:"#204749", accent:"#ba5638", paper:"#eee7d6"};
+  let enabled = new Set(traits.map(t => t.id));
+  let root = TideKey.build(enabled);
+  let record = [];
+  let sample = 0;
+  let diagram = "";
+
+  function drawing(id, palette, label = "") {
+    const semantics = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" ${semantics}>${TideArt.draw(id,palette)}</svg>`;
+  }
+
+  const candidateElements = new Map();
+  for (const specimen of species) {
+    const card = document.createElement("div");
+    card.className = "candidate";
+    card.dataset.id = specimen.id;
+    const swatch = document.createElement("span");
+    swatch.className = "swatch";
+    swatch.innerHTML = drawing(specimen.id, miniInk);
+    const label = document.createElement("span");
+    label.textContent = specimen.name;
+    const state = document.createElement("small");
+    card.append(swatch, label, state);
+    $("candidates").append(card);
+    candidateElements.set(specimen.id, {card, state});
+  }
+
+  function showPlate() {
+    const id = deck[sample];
+    $("specimen-code").textContent = `PLATE ${String(sample + 1).padStart(2,"0")} / 06`;
+    $("specimen").dataset.specimen = id;
+    $("specimen").innerHTML = drawing(id, plateInk, observations[id]);
+  }
+
+  function renderTrail() {
+    const list = $("trail");
+    list.replaceChildren();
+    $("empty-trail").hidden = record.length > 0;
+    record.forEach(({trait, answer}, i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.textContent = `${characters.get(trait).label} · ${answer ? "是" : "否"}`;
+      b.title = "回到这个判断";
+      b.setAttribute("aria-label",`回到第 ${i+1} 问，${b.textContent}`);
+      b.onclick = () => { record = record.slice(0,i); renderField(); focusDecision(); };
+      li.append(b);
+      list.append(li);
+    });
+  }
+
+  const currentNode = () => record.reduce((node, entry) => entry.answer ? node.yes : node.no, root);
+
+  function focusDecision() {
+    $("question").focus({preventScroll:true});
+  }
+
+  function renderField() {
+    const target = specimens.get(deck[sample]);
+    const node = currentNode();
+    const trait = characters.get(node.trait);
+    const result = trait ? "asking" : !node.ids.includes(target.id) ? "incorrect" : node.ids.length === 1 ? "correct" : "ambiguous";
+    $("decision").dataset.result = result;
+    $("question").dataset.trait = node.trait || "";
+    $("answers").hidden = !trait;
+    $("back").disabled = record.length === 0;
+    $("plate-caption").textContent = trait ? "待鉴定标本" : result === "ambiguous" ? "特征不足，保留候选" : `${target.name}  /  ${target.english}`;
+    $("remaining").textContent = `${node.ids.length} / 6 件保留`;
+    $("step").textContent = trait ? `第 ${record.length + 1} 问` : `${record.length} 次判断`;
+
+    if (trait) {
+      $("qstatus").textContent = "观察问题";
+      $("question").textContent = trait.question;
+      $("hint").textContent = trait.hint;
+    } else if (result === "correct") {
+      $("qstatus").textContent = "鉴定吻合";
+      $("question").textContent = `这是${target.name}。`;
+      $("hint").textContent = target.note;
+    } else if (result === "incorrect") {
+      const mismatched = record.findIndex(r => characters.get(r.trait).yes.includes(target.id) !== r.answer);
+      $("qstatus").textContent = "需要复查";
+      $("question").textContent = "再看一次图版。";
+      const predicted = node.ids.map(id => specimens.get(id).name).join("、");
+      $("hint").textContent = `你的记录指向${predicted}，图中画的是${target.name}。点击下方第 ${mismatched+1} 条记录，再观察「${characters.get(record[mismatched].trait).label}」。`;
+    } else {
+      $("qstatus").textContent = "特征不足";
+      $("question").textContent = `还有 ${node.ids.length} 件无法区分。`;
+      $("hint").textContent = "所选特征在这些图版上的答案完全相同。到「检索图谱」增加可用特征，再从第一问观察。";
+    }
+    for (const {id} of species) {
+      const {card, state} = candidateElements.get(id);
+      const kept = node.ids.includes(id);
+      card.classList.toggle("out", !kept);
+      card.classList.toggle("matched", result === "correct" && kept);
+      state.textContent = !kept ? "排除" : result === "correct" ? "吻合" : "候选";
+    }
+    renderTrail();
+  }
+
+  function answer(value) {
+    const node = currentNode();
+    if (!node.trait) return;
+    record.push({trait:node.trait, answer:value});
+    renderField();
+    focusDecision();
+  }
+  $("question").tabIndex = -1;
+  $("yes").onclick = () => answer(true);
+  $("no").onclick = () => answer(false);
+  $("back").onclick = () => { record.pop(); renderField(); focusDecision(); };
+  $("next").onclick = () => {
+    sample = (sample + 1) % deck.length;
+    record = [];
+    showPlate();
+    renderField();
+    focusDecision();
+  };
+
+  // Assign step numbers in yes-first preorder for the screen-reader version.
+  function readableKey(node, items) {
+    if (!node.trait) return node.ids.map(id => specimens.get(id).name).join("、");
+    const number = items.length + 1;
+    const step = document.createElement("li");
+    items.push(step);
+    const yes = readableKey(node.yes,items);
+    const no = readableKey(node.no,items);
+    step.textContent = `${characters.get(node.trait).question} 是 → ${yes}。否 → ${no}。`;
+    return `第 ${number} 问`;
+  }
+
+  function renderTree() {
+    diagram = TideChart.svg(root);
+    $("chart").innerHTML = diagram;
+    const {mean,depth,unresolved} = TideKey.metrics(root);
+    const measures = [
+      ["可单独鉴定", `${species.length - unresolved} / 6 件`],
+      ["平均判断", `${Number(mean.toFixed(2))} 问`],
+      ["最长路径", `${depth} 问`]
+    ];
+    $("metrics").replaceChildren(...measures.map(([label,value]) => {
+      const item = document.createElement("span");
+      const b = document.createElement("b"); b.textContent = value;
+      item.append(label + " ",b);
+      return item;
+    }));
+    const items = [];
+    const result = readableKey(root,items);
+    if (!items.length) {
+      const item = document.createElement("li");
+      item.textContent = "没有可用的区分特征，保留 " + result + "。";
+      items.push(item);
+    }
+    $("branches").replaceChildren(...items);
+    for (const button of $("trait-options").children) button.setAttribute("aria-pressed", enabled.has(button.dataset.trait));
+    $("all").disabled = enabled.size === traits.length;
+    $("only-dome").disabled = enabled.size === 1 && enabled.has("dome");
+  }
+
+  function rebuild() {
+    root = TideKey.build(enabled);
+    record = [];
+    renderTree();
+    renderField();
+  }
+  for (const trait of traits) {
+    const b = document.createElement("button");
+    b.dataset.trait = trait.id;
+    b.className = "trait";
+    b.textContent = trait.label;
+    b.title = trait.question;
+    b.onclick = () => {
+      if (enabled.has(trait.id)) enabled.delete(trait.id);
+      else enabled.add(trait.id);
+      rebuild();
+    };
+    $("trait-options").append(b);
+  }
+  document.querySelector(".branch-list").open = window.matchMedia("(max-width: 760px)").matches;
+  $("only-dome").onclick = () => { enabled = new Set(["dome"]); rebuild(); };
+  $("all").onclick = () => { enabled = new Set(traits.map(t => t.id)); rebuild(); };
+  function switchMode(tree) {
+    $("tree").hidden = !tree;
+    $("field").hidden = tree;
+    $("field-tab").setAttribute("aria-pressed",!tree);
+    $("tree-tab").setAttribute("aria-pressed",tree);
+  }
+  $("field-tab").onclick = () => switchMode(false);
+  $("tree-tab").onclick = () => switchMode(true);
+  function preparePrint() { $("print-sheet").innerHTML = diagram; }
+  window.addEventListener("beforeprint",preparePrint);
+  $("print").onclick = () => { preparePrint(); window.print(); };
+  $("export").onclick = () => {
+    const url = URL.createObjectURL(new Blob([diagram],{type:"image/svg+xml;charset=utf-8"}));
+    const a = document.createElement("a");
+    a.href = url; a.download = `潮间检索簿-${enabled.size}项特征.svg`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url),2000);
+  };
+  showPlate();
+  rebuild();
+})();
+</script>
+</body>
+</html>
