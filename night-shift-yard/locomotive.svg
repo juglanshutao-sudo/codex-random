@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="100" viewBox="0 0 350 100" role="img" aria-labelledby="engine-title">
+  <title id="engine-title">中国调车内燃机车侧视图</title>
+  <defs>
+    <g id="wheel" stroke="#202922" stroke-linejoin="round">
+      <circle cy="0" r="8.1" fill="none" stroke-width="1.9"/>
+      <path d="M-6.2 3.3a7 7 0 0 0 12.4 0" fill="none" stroke-width="1"/>
+      <circle r="2.85" fill="#202922" stroke-width="1"/>
+    </g>
+    <g id="truck" fill="none" stroke="#202922" stroke-linejoin="round">
+      <use href="#wheel" x="0" y="0"/>
+      <use href="#wheel" x="22" y="0"/>
+      <use href="#wheel" x="44" y="0"/>
+      <path d="M-10-10h64l-2.4 5h-7L41-2H25l-3-3-3 3H3L0-5h-7z" fill="#202922" stroke-width="1"/>
+      <path d="M-7-2.6h7l4 3h13l5-3 5 3h13l4-3h7M-5-12.5h54" stroke-width="1.25"/>
+      <path d="M8-9.5v3m3-3v3m3-3v3m16-3v3m3-3v3m3-3v3" stroke="#ca492d" stroke-width=".85"/>
+    </g>
+    <g id="shutter" fill="none" stroke="#202922" stroke-linecap="round">
+      <path d="M0 0h19v13H0z" stroke-width="1.05"/>
+      <path d="M2.3 2.7h14.4M2.3 5.1h14.4M2.3 7.6h14.4M2.3 10.1h14.4" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <!-- Running gear, the suspended tank and the two three-axle bogies. -->
+  <g fill="none" stroke="#202922" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 90.5h314" stroke-width="1.35"/>
+    <path d="M28 68.5h289v4H28z" fill="#202922"/>
+    <path d="M113 72.5v5h5m82-5v5h-5m-73-5v7l3 3h61l5-3v-7" stroke-width="1.6"/>
+    <path d="M128 79.6h54m-56-6v8m57-8v8m14-8h11l3.5 2.3v2.8h-15z" stroke-width="1.1"/>
+    <use href="#truck" x="56" y="82"/>
+    <use href="#truck" x="237" y="82"/>
+  </g>
+
+  <!-- Single long bonnet with a raised radiator housing, and a short nose. -->
+  <g fill="none" stroke="#202922" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 63V38l3-4h10v-3h60v2.5h105l7 2.5h16m46 7h22l5 2.9V63" stroke-width="1.85"/>
+    <path d="M42 36.8h68m6.5-.6h115M52 28.8h52M140.5 31.8v-6.2l-1.5-.8v-1.6h7v1.6l-1.4.8v6.2m34.4.2v-2.6h13v2.6" stroke-width="1.2"/>
+    <path d="M36.7 54.7h192l11-6.6h42.7l10.5 6.6h16.5v4.7h-18l-10.2-6.2h-40.4l-10.6 6.2H36.7z" fill="#ca492d" stroke="none"/>
+    <use href="#shutter" x="48" y="39"/>
+    <use href="#shutter" x="70" y="39"/>
+    <use href="#shutter" x="92" y="39"/>
+    <path d="M117 38.5v15m0 6.5v3m18-24.5v15m0 6.5v3m21-24.5v15m0 6.5v3m21-24.5v15m0 6.5v3m21-24.5v15m0 6.5v3m18-24.5v15m0 6.5v3" stroke-width=".9"/>
+    <path d="M120.3 41.4h11m-11 2.2h11m-11 2.2h11m8.2-4.4h11.8m-11.8 2.2h11.8m-11.8 2.2h11.8m9.1-4.4h11.8m-11.8 2.2h11.8m-11.8 2.2h11.8m9.1-4.4h11.8m-11.8 2.2h11.8m-11.8 2.2h11.8m9.1-4.4h9.1m-9.1 2.2h9.1m-9.1 2.2h9.1" stroke-width=".85"/>
+    <path d="M123 49v2m18-2v2m21-2v2m21-2v2m21-2v2M294 46h10m-10 2.2h10M39 41.5h3m-3 2h3" stroke-width="1"/>
+  </g>
+
+  <!-- Offset driving cab, glazing and small roof fittings. -->
+  <g fill="none" stroke="#202922" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M236 63V34l-3-12 2-3h43l5 16v28M231 19.6l1.5-3h45.8l3.4 3z" stroke-width="1.8"/>
+    <path d="M238 22.7h16.2v12h-13.4zM257.4 22.7h17.2l3.2 12h-20.4z" fill="#202922" stroke-width=".85"/>
+    <path d="M266.8 22.6v12M240.2 23.8l1 3.9" stroke="#ca492d" stroke-width="1.15"/>
+    <path d="M240.3 37.9h13.9v24h-13.9zM257.7 38h20m-20 2.5h13M250.7 43.4v3.1" stroke-width=".95"/>
+    <path d="M278.7 23.2l3.5.3 1.7 6.2h-3.3M243.5 16v-2.3h10.3V16m11.6-.2v-2.6l6-1.9v2.5l-4.5.7" stroke-width="1.2"/>
+  </g>
+
+  <!-- Platforms, handrails, access steps and couplers at both ends. -->
+  <g fill="none" stroke="#202922" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 64h300v3.7H21z" stroke-width="1.65"/>
+    <path d="M23 63.4V43.7l2.5-2h7v21.7m-9.5-13.7h9.5M311.5 63.4v-18h6.2l2.5 2.4v15.6m-8.7-10.2h8.7" stroke-width="1.25"/>
+    <path d="M23 69v11.5h10l6.1-12m-15.5 4.1h13.1m-13.1 3.8h11.1m271.7-7.9 5.9 12h8.1V68.3m-11 4h10.4m-8.6 3.8h8.6" stroke-width="1.3"/>
+    <path d="M22.3 73.5h-5.8l-1.7-1.7h-3.9v4.4h2.8l1.9-1.1h6.7m298.5-2.2h5.3l1.2-1.9h4.4v4.3h-3.3l-1.4-.8h-6.2" fill="#202922" stroke-width=".9"/>
+    <path d="M30 67.7h278" stroke="#ca492d" stroke-width="1.35"/>
+  </g>
+</svg>

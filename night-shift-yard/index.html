@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta name="description" content="一款可回拨时钟的铁路调度解谜游戏。在五座虚构车站扳动道岔，送每趟夜车进站。">
+  <title>夜班调度室 · Night Shift</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23d94e2f'/%3E%3Cpath d='M9 32 22 8m-5 24 13-24M14 20h10m-13 6h10' fill='none' stroke='%23fff7e8' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="icons.js"></script>
+  <script defer src="levels.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="page-width topbar-inner">
+      <div class="identity" aria-label="Night Shift">
+        <span class="identity-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M6.5 29 18 7m-4.5 22L25 7M9.8 23h7.2m-4.2-6.3h7.6M22 20l3.6 9m.3-16.2L32 29" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg></span>
+        <span>NIGHT SHIFT</span>
+      </div>
+      <nav aria-label="游戏工具">
+        <button type="button" id="routes-open"><i data-icon="routes"></i><span>线路册</span></button>
+        <button type="button" id="help-open"><i data-icon="book"></i><span>操作手册</span></button>
+        <span class="nav-divider"></span>
+        <button type="button" class="icon-button" id="sound" aria-label="开启声音" title="开启声音"><i data-icon="mute"></i></button>
+      </nav>
+    </div>
+  </header>
+  <main class="page-width">
+    <section class="masthead" aria-labelledby="page-title">
+      <div class="masthead-type">
+        <p class="eyebrow"><span class="ink-rule"></span> RAIL DISPATCH SIMULATOR</p>
+        <h1 id="page-title">夜班调度室</h1>
+        <p class="deck">扳动道岔，送夜车进站。回拨时钟，试另一条路。</p>
+      </div>
+      <img class="locomotive" src="locomotive.svg" alt="" width="350" height="100">
+    </section>
+    <div class="workbench">
+      <section class="dispatch" aria-label="线路信号盘与调度控制">
+        <div class="instrument">
+          <div class="instrument-head">
+            <div class="line-title"><span class="line-id" aria-label="线路编号"><span class="route-word">线路</span> <b id="level-number">01</b></span><h2 id="level-title">白榆站</h2></div>
+            <div class="console-state"><span class="status-lamp"></span><span id="board-status">待命</span></div>
+          </div>
+          <div class="board-viewport" role="region" aria-label="可操作的线路图">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" id="board" preserveAspectRatio="xMidYMid meet" aria-label="当前线路图与道岔"></svg>
+          </div>
+          <div class="instrument-foot">
+            <span class="console-caption"><i data-icon="signal" data-size="16"></i> 点选 S 标记扳岔</span>
+            <span class="clock-group"><span>站内时钟</span><time id="clock">22:40</time></span>
+          </div>
+        </div>
+        <div class="outcome" id="outcome" hidden role="status"><div><strong id="outcome-title"></strong><p id="outcome-note"></p></div><button type="button" id="outcome-action"></button></div>
+        <div class="transport" aria-label="运行控制">
+          <button type="button" id="run" class="run"><i data-icon="play"></i><span>开始运行</span></button>
+          <button type="button" id="back" title="后退一分钟（←）" aria-label="后退一分钟"><i data-icon="rewind"></i><span>后退</span></button>
+          <button type="button" id="step" title="前进一步（→）" aria-label="前进一步"><i data-icon="step"></i><span>单步</span></button>
+          <span class="transport-spacer"></span>
+          <button type="button" id="speed" aria-label="切换运行速度">1×</button>
+          <button type="button" id="reset" title="重开本线" aria-label="重开本线"><i data-icon="reset"></i></button>
+        </div>
+        <div class="timeline-panel">
+          <div class="timeline-caption"><label for="timeline"><i data-icon="timeline" data-size="16"></i> 调度回放</label><output id="current-minute" for="timeline">22:40</output></div>
+          <input id="timeline" type="range" min="0" max="12" step="1" value="0" aria-label="跳至调度时刻">
+          <div class="timeline-labels"><span id="timeline-start">22:40</span><span id="timeline-end"></span></div>
+          <div id="record-note" hidden></div>
+        </div>
+      </section>
+      <aside class="desk" aria-label="调度台账">
+        <section class="logbook" aria-labelledby="schedule-heading">
+          <div class="section-heading"><span class="section-overline">TRAIN MANIFEST</span><div class="heading-row"><h2 id="schedule-heading">行车时刻表</h2><span class="counter"><b id="delivered">0 / 3</b> 到站</span></div></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">车次</th><th scope="col">发车</th><th scope="col">终到</th><th scope="col">状态</th></tr></thead><tbody id="schedule-body"></tbody></table></div>
+        </section>
+        <section class="points" aria-labelledby="switch-heading">
+          <div class="section-heading"><span class="section-overline">POINT CONTROL</span><div class="heading-row"><h2 id="switch-heading">道岔控制</h2><i data-icon="switch" class="section-icon"></i></div></div>
+          <div id="switches"></div>
+        </section>
+        <section class="mission-note"><i data-icon="pencil"></i><div><h2>交班便笺</h2><p id="mission"></p></div></section>
+      </aside>
+    </div>
+  </main>
+  <dialog id="route-dialog" aria-labelledby="routes-title">
+    <div class="dialog-body">
+      <div class="dialog-top"><p class="eyebrow"><span class="ink-rule"></span> ROUTE DIRECTORY</p><button type="button" data-close class="icon-button" aria-label="关闭线路册"><i data-icon="close"></i></button></div>
+      <h2 id="routes-title">线路册</h2>
+      <p class="dialog-intro">选择一座车站接班。每条线路独立保存调度进度。</p>
+      <div id="route-list"></div>
+    </div>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-body">
+      <div class="dialog-top"><p class="eyebrow"><span class="ink-rule"></span> OPERATOR MANUAL</p><button type="button" data-close class="icon-button" aria-label="关闭操作手册"><i data-icon="close"></i></button></div>
+      <h2 id="help-title">操作手册</h2>
+      <ol class="manual">
+        <li><strong>看时刻表</strong><p>车次旁列着发车时刻和目标站台。图上的 A、B、C 与表里的终到站一一对应。</p></li>
+        <li><strong>在列车离开道岔前选路</strong><p>点线路图上的 S1、S2，或在「道岔控制」里选择可达站台。每过一分钟，列车前进一段。道岔会保持当前方向，直到你再次扳动。</p></li>
+        <li><strong>回拨时钟，改写调度</strong><p>两车同时抢占同一节点、驶入错误站台或超时，都会结束本次运行。点「后退」或拖动调度回放，在先前的时刻改道。已记录的后续扳岔会重新执行。点击「扳岔记录」中的时刻可以定位或撤销操作。</p></li>
+      </ol>
+      <div class="shortcuts"><span><kbd>空格</kbd> 运行 / 暂停</span><span><kbd>←</kbd><kbd>→</kbd> 逐分回放</span><span><kbd>1</kbd>–<kbd>5</kbd> 扳岔</span></div>
+    </div>
+  </dialog>
+</body>
+</html>
