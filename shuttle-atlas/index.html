@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>梭谱 · 四综织物打样室</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"><path d="m3 25 19-19m-14 24 19-19m-14 24 19-19M5 14l6-6m18 24 6-6"/><path d="m5 17 6 6m3 3 6 6M10 12l6 6m3 3 6 6M15 7l6 6m3 3 6 6"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3.2-2-6-2.1-9-1v14c3-1.1 5.8-1 9 1 3.2-2 6-2.1 9-1V5c-3-1.1-5.8-1-9 1Zm0 0v14"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5h16v-5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-5 5 5 5M5 9h8a7 7 0 0 1 0 14" transform="translate(0 -1)"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 4 5 5-5 5m4-5h-8a7 7 0 0 0 0 14" transform="translate(0 -1)"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18m6-18v18"/></symbol>
+    <symbol id="i-cloth" viewBox="0 0 24 24"><path d="m2 10 8-8M2 16 16 2M3 21 21 3M9 21l12-12m-6 12 6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></symbol>
+  </svg>
+  <a class="skip" href="#draft-section">前往织谱编辑器</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand" aria-label="梭谱，四综织物打样室">
+        <svg class="brandmark" aria-hidden="true"><use href="#i-mark"/></svg>
+        <span class="brand-name">梭谱</span>
+        <span class="brand-sub"><b lang="en">SHUTTLE ATLAS</b><span>四综织物打样室</span></span>
+      </div>
+      <nav class="actions" aria-label="工作室工具">
+        <button id="guide-open" class="tool"><svg class="icon"><use href="#i-book"/></svg><span>指南</span></button>
+        <button id="import-open" class="tool"><svg class="icon"><use href="#i-in"/></svg><span>导入</span></button>
+        <button id="export-open" class="tool strong"><svg class="icon"><use href="#i-out"/></svg><span>导出</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="studio">
+      <section class="specimen" aria-labelledby="sample-name">
+        <div class="folio"><span class="line"></span><span id="folio-id">样布 01</span><span class="sep">/</span><span lang="en">WOVEN SPECIMEN</span></div>
+        <div class="title-row"><h1 id="sample-name">千鸟格</h1><i id="sample-en" lang="en">Houndstooth</i></div>
+        <div class="board" id="board" aria-label="织物打样台">
+          <div class="reg tl"></div><div class="reg tr"></div><div class="reg bl"></div><div class="reg br"></div>
+          <div class="board-top"><span id="face-label">织物正面</span><span>经向 ↑</span></div>
+          <div class="cloth-wrap"><canvas id="fabric" role="img" aria-label="当前样布的织物预览"></canvas></div>
+          <div class="board-bottom"><div class="ruler"><div id="ruler-ticks"></div><span id="ruler-title">8 根经线</span></div><span class="direction">纬向 →</span></div>
+        </div>
+        <div class="viewer-bar">
+          <div class="view-switch" role="group" aria-label="预览模式">
+            <button id="cloth-mode" aria-pressed="true"><svg class="icon"><use href="#i-cloth"/></svg>织物</button><button id="structure-mode" aria-pressed="false"><svg class="icon"><use href="#i-grid"/></svg>组织图</button>
+          </div>
+          <div class="zoom" role="group" aria-label="预览倍率"><button id="zoom-out" aria-label="缩小预览">−</button><output id="zoom-label" aria-live="polite">1×</output><button id="zoom-in" aria-label="放大预览">+</button></div>
+        </div>
+        <p class="structure-key" id="structure-key" hidden><b></b>经线在上 <i></i>纬线在上</p>
+      </section>
+      <aside class="library" aria-labelledby="library-title">
+        <div class="library-head"><h2 id="library-title">样布目录</h2><span class="count" id="catalog-count">01 — 06</span></div>
+        <div id="catalog" role="group" aria-label="选择样布"></div>
+        <a class="edit-link" href="#draft-section">编辑当前织谱<svg class="icon"><use href="#i-down"/></svg></a>
+      </aside>
+    </div>
+    <section class="draft" id="draft-section" aria-labelledby="draft-title">
+      <div class="draft-head">
+        <div><div class="folio"><span class="line"></span><span lang="en">WEAVING DRAFT</span></div><h2 id="draft-title">织谱编辑台</h2></div>
+        <div class="history"><button class="live-swatch" id="detail-open" aria-label="放大当前样布" title="放大当前样布"><canvas id="editor-swatch" width="160" height="88" aria-hidden="true"></canvas></button><span id="save-state" role="status"></span><button id="undo" aria-label="撤销" title="撤销 (Ctrl / ⌘ + Z)"><svg class="icon"><use href="#i-undo"/></svg></button><button id="redo" aria-label="重做" title="重做 (Ctrl / ⌘ + Shift + Z)"><svg class="icon"><use href="#i-redo"/></svg></button></div>
+      </div>
+      <div class="draft-layout"><div id="editor"></div><aside class="record">
+        <h3>样布记录</h3><p id="description"></p>
+        <dl><div><dt>织谱尺寸</dt><dd id="repeat"></dd></div><div><dt>最长经浮线</dt><dd id="warp-float"></dd></div><div><dt>最长纬浮线</dt><dd id="weft-float"></dd></div></dl><button class="restore" id="restore" hidden>恢复原样</button>
+      </aside></div>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-name"><div class="dialog-head"><h2 id="detail-name">样布细节</h2><button class="x" aria-label="关闭样布细节"><svg class="icon"><use href="#i-close"/></svg></button></div><canvas id="detail-fabric" width="960" height="580" role="img" aria-label="当前织谱的放大织物细节"></canvas></dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><h2 id="guide-title">打样指南</h2><button class="x" aria-label="关闭指南"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p>先挑一块样布，切到「组织图」。深格代表经线在上，浅格代表纬线在上。</p>
+    <ol class="guide-steps"><li><b>穿综</b><span>每一列是一根经线。点选它穿过的综框，查看竖向纹路的变化。</span></li><li><b>绑综</b><span>给四个踏板分配综框。一个踏板可以同时提起多个综框。</span></li><li><b>踩踏</b><span>每一列是一梭纬线。选择这一梭踩下的踏板，改变横向排列。</span></li></ol>
+    <p>想试个小实验？在「千鸟格」的穿综图中改动第一根经线，再放大样布看看。按 Ctrl / ⌘ + Z 可以撤销。</p>
+    <p class="dialog-note">修改会保存在当前浏览器。用 WIF 备份织谱，或导出 PNG 留下样布图像。</p>
+  </dialog>
+  <dialog id="exporter" aria-labelledby="export-title">
+    <div class="dialog-head"><h2 id="export-title">导出样布</h2><button class="x" aria-label="关闭导出"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p id="export-caption"></p>
+    <button class="export-option" id="png"><span><b>样布图像</b><small>PNG · 1600 × 1200 像素</small></span><svg class="icon"><use href="#i-out"/></svg></button>
+    <button class="export-option" id="wif"><span><b>可编辑织谱</b><small>WIF 1.1 · 含穿综、绑综、踩踏与纱线配色</small></span><svg class="icon"><use href="#i-out"/></svg></button>
+  </dialog>
+  <input hidden type="file" id="wif-file" accept=".wif,text/plain">
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="loom.js"></script>
+  <script src="cloth.js"></script>
+  <script src="editor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>梭谱 · 四综织物打样室</title>
+  <link rel="icon" href="data:,">
+  <style>
+:root{
+  --paper:#f6f3eb;--ink:#292820;--rule:#c8c3b5;--muted:#666253;--accent:#813c31;
+  --wash:#ede9dd;--serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"Instrument Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  font-family:var(--sans);color:var(--ink);background:var(--paper);font-synthesis:style;
+}
+*{box-sizing:border-box}
+body{margin:0;min-width:280px}
+button,a{touch-action:manipulation}
+button,input,select{font:inherit}
+button{color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible, [tabindex]:focus-visible{outline:2px solid #1b6e7a;outline-offset:3px}
+button{border-radius:0}
+[hidden],.icons{display:none!important}
+.skip{position:absolute;z-index:5;left:1rem;top:8px;transform:translateY(-180%);background:var(--ink);color:white;padding:.6rem}
+.skip:focus{transform:none}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;pointer-events:none}
+.mast{border-bottom:1px solid var(--rule)}
+.mast-inner,main{width:min(calc(100% - 9vw),1400px);margin:auto}
+.mast-inner{height:77px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand,.actions,.tool,.brand-sub,.folio,.title-row,.library-head,.viewer-bar,.zoom,.view-switch,.history,.draft-head,.dialog-head{display:flex;align-items:center}
+.brand{gap:10px}
+.brandmark{color:var(--accent);width:43px;height:43px;flex:none}
+.brand-name{font-family:var(--serif);font-size:31px;line-height:1;font-weight:800;letter-spacing:.015em}
+.brand-sub{align-items:flex-start;flex-direction:column;gap:3px;padding-left:15px;margin-left:5px;border-left:1px solid var(--rule);font-size:11px;letter-spacing:.12em;color:#514f44;line-height:1.3}
+.brand-sub b,.folio,.count,.item-no,.board-top,.board-bottom,.zoom output{font-family:var(--mono)}
+.brand-sub b{font-size:10px;letter-spacing:.13em;color:var(--ink)}
+.actions{gap:7px}.tool{gap:8px;background:none;border:0;padding:10px 14px;font-size:13px;font-weight:550;line-height:1.5}
+.tool.strong{color:var(--paper);background:var(--ink);padding-inline:19px;margin-left:5px}
+.tool:hover,.x:hover,.history button:enabled:hover,.zoom button:enabled:hover{background:var(--wash)}
+.tool.strong:hover,.edit-link:hover{background:var(--accent);color:white}
+.studio,.draft-layout{display:grid;grid-template-columns:minmax(0,2.23fr) minmax(250px,1fr);gap:clamp(32px,4.2vw,68px)}
+.studio{padding:34px 0 32px}
+.specimen,.library,.draft-layout>div{min-width:0}
+.folio{font-size:10px;font-weight:600;letter-spacing:.12em;gap:9px;color:var(--accent)}
+.folio .line{width:27px;height:2px;background:currentColor}
+.folio .sep{opacity:.55}.title-row{gap:18px;flex-wrap:wrap;margin:7px 0 18px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif)}
+h1{font-size:clamp(42px,4vw,64px);font-weight:700;line-height:1.23;letter-spacing:-.055em}
+.title-row i{font:italic clamp(23px,2.5vw,39px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.045em;color:#817a68;padding-top:10px}
+.board{isolation:isolate;position:relative;overflow:hidden;height:clamp(320px,27.9vw,440px);background-color:#30372f;background-image:linear-gradient(to right,#e2e5c209 1px,transparent 1px),linear-gradient(to bottom,#e2e5c209 1px,transparent 1px);background-size:26px 26px;color:#d9dbcb}
+.board:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 42% 28%,#68735930,transparent 74%);z-index:-1}
+.cloth-wrap{position:absolute;left:9%;right:9%;top:10%;bottom:12%;transform:rotate(-4deg);filter:drop-shadow(3px 6px 3px #11150f70);transition:transform .22s ease}
+.cloth-wrap canvas{width:100%;height:100%;display:block}
+.board.diagram .cloth-wrap{transform:none;filter:none}
+.board-top,.board-bottom{display:flex;position:absolute;left:22px;right:22px;justify-content:space-between;font-size:10px;letter-spacing:.1em;z-index:1;pointer-events:none}
+.board-top{top:13px}.board-bottom{bottom:11px;align-items:flex-end}
+.reg{position:absolute;width:9px;height:9px;border-color:#b9bfa57f;border-style:solid;border-width:0}
+.reg.tl{top:9%;left:3%;border-top-width:1px;border-left-width:1px}
+.reg.tr{top:9%;right:3%;border-top-width:1px;border-right-width:1px}
+.reg.bl{bottom:11%;left:3%;border-bottom-width:1px;border-left-width:1px}
+.reg.br{bottom:11%;right:3%;border-bottom-width:1px;border-right-width:1px}
+.ruler{display:flex;gap:8px;align-items:center}
+#ruler-ticks{width:62px;height:7px;border:1px solid #d9dbcb;border-top:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(12.5% - 1px),#d9dbcb calc(12.5% - 1px),#d9dbcb 12.5%) left bottom/100% 3px no-repeat}
+.viewer-bar{justify-content:space-between;padding:10px 0 0}
+.view-switch,.zoom{gap:2px}.view-switch{border:1px solid var(--rule);padding:2px}
+.view-switch button,.zoom button,.history button,.x{border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center}
+.view-switch button{gap:6px;padding:5px 11px;font-size:12px;min-height:30px}.view-switch .icon{width:14px;height:14px}
+.view-switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.view-switch button[aria-pressed=false]:hover{background:var(--wash)}
+.zoom button,.history button,.x{width:34px;height:34px;font-size:19px}
+.zoom button:disabled,.history button:disabled{opacity:.32}
+.zoom output{min-width:39px;text-align:center;font-size:13px}
+.structure-key{margin:9px 0 0;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px}
+.structure-key b,.structure-key i{width:11px;height:11px;display:inline-block;border:1px solid #615e52}
+.structure-key b{background:#322f29}.structure-key i{background:#eee5d4;margin-left:9px}
+.library{align-self:end}.library-head{justify-content:space-between;border-bottom:1.5px solid var(--ink);padding:0 0 12px}
+.library-head h2{font-size:24px;font-weight:650;line-height:1.3;letter-spacing:-.04em}.count{font-size:11px;color:var(--muted);letter-spacing:.035em}
+.catalog-item{width:100%;border:0;border-bottom:1px solid var(--rule);background:none;display:grid;grid-template-columns:auto 48px minmax(0,1fr) 16px;gap:13px;align-items:center;text-align:left;padding:8px 11px 8px 7px;min-height:52px;position:relative}
+.catalog-item:hover{background:#eee9dd}
+.catalog-item[aria-pressed=true]{background:#e8e2d5}
+.catalog-item[aria-pressed=true]:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.item-no{color:var(--muted);font-size:10px}
+.catalog-item canvas{width:48px;height:36px;background:#d4c6b1}
+.item-title{display:block;font-family:var(--serif);font-size:17px;font-weight:650;line-height:1.35}
+.item-en{font:12px/1.2 Georgia,"Times New Roman",serif;color:var(--muted);display:block;margin-top:2px}
+.catalog-item .icon{width:16px;color:var(--accent);visibility:hidden}
+.catalog-item[aria-pressed=true] .icon{visibility:visible}
+.edit-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px 8px;font-size:13px;color:var(--ink);font-weight:600;text-decoration:none;margin-top:10px}
+.edit-link .icon{width:15px}.edit-link:hover{padding-inline:9px}
+.draft{border-top:2px solid var(--ink);padding:23px 0 45px;scroll-margin-top:15px}
+.draft-head,.dialog-head{justify-content:space-between;gap:12px}
+.draft-head{margin-bottom:19px}.draft-head h2{font-size:clamp(27px,2.7vw,40px);margin-top:5px;line-height:1.3;letter-spacing:-.045em}
+.history{gap:2px}.history button{border:1px solid var(--rule)}#save-state{font-size:11px;color:var(--muted);margin-right:10px}
+.record h3{font-size:19px;border-bottom:1px solid var(--ink);padding:0 0 9px;letter-spacing:-.03em}
+.record p{font-size:13px;line-height:1.8;color:var(--muted);margin-top:12px}
+.record dl{font-size:13px;margin:13px 0}.record dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding:8px 0}.record dt{color:var(--muted)}.record dd{font-family:var(--mono);margin:0}
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--ink);width:min(460px,calc(100% - 28px));max-height:85vh;padding:24px;box-shadow:5px 7px 0 #29282025}
+dialog::backdrop{background:#272b235e}
+.dialog-head{padding-bottom:12px;border-bottom:1.5px solid var(--ink);margin-bottom:17px}
+.dialog-head h2{font-size:26px;letter-spacing:-.04em}.x .icon{width:20px}
+dialog p,.guide-steps{font-size:14px;line-height:1.8}
+.guide-steps{padding-left:25px}.guide-steps li{padding-left:3px;margin:9px 0}.guide-steps b{margin-right:9px}
+.dialog-note{border-top:1px solid var(--rule);padding-top:12px;margin-top:15px;font-size:12px;color:var(--muted)}
+.export-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;border-bottom:1px solid var(--rule);padding:16px 3px;text-align:left}.export-option:hover{background:var(--wash)}.export-option b,.export-option small{display:block}.export-option small{color:var(--muted);margin-top:5px;font-size:12px}
+#toast{position:fixed;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);width:max-content;color:var(--paper);background:var(--ink);font-size:13px;line-height:1.6;padding:9px 16px;pointer-events:none}#toast:empty{display:none}
+@media(min-width:1500px){.catalog-item{min-height:65px}}
+@media(max-width:900px){.mast-inner,main{width:calc(100% - 48px)}.studio,.draft-layout{gap:24px;grid-template-columns:minmax(0,1.9fr) minmax(210px,1fr)}.catalog-item{grid-template-columns:auto 36px minmax(0,1fr) 12px;gap:8px}.catalog-item canvas{width:36px;height:34px}.title-row{gap:13px}}
+@media(max-width:680px){.mast-inner,main{width:calc(100% - 36px)}.mast-inner{height:62px}.brand{gap:6px}.brandmark{width:32px;height:32px}.brand-name{font-size:25px}.brand-sub{padding-left:9px;margin-left:3px;font-size:9px;gap:1px}.brand-sub b{font-size:8px}.actions{gap:2px}.tool{padding:8px;gap:4px;font-size:12px}.tool.strong{padding:8px 10px;margin-left:2px}.tool .icon{width:15px}.studio,.draft-layout{grid-template-columns:minmax(0,1fr);gap:25px}.studio{padding:24px 0}.board{height:clamp(235px,65vw,350px)}.board-top,.board-bottom{left:13px;right:13px}.cloth-wrap{left:7%;right:7%;top:13%;bottom:14%}.title-row{margin:6px 0 14px}h1{font-size:clamp(38px,9vw,49px)}.title-row i{font-size:clamp(22px,6vw,30px);padding-top:6px}.library-head{padding-bottom:8px}.library-head h2{font-size:21px}#catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.catalog-item{grid-template-columns:34px minmax(0,1fr);gap:8px;padding:7px 5px 7px 8px}.item-no,.catalog-item .icon{display:none}.catalog-item canvas{width:34px;height:31px}.item-title{font-size:15px}.item-en{font-size:11px}.edit-link{margin-top:5px}.draft{padding-top:19px}.history button{width:31px;height:31px}#save-state{font-size:10px;margin-right:5px}.draft-head{margin-bottom:13px}.folio{font-size:9px}.draft-layout{gap:27px}.viewer-bar{padding-top:7px}}
+@media(max-width:400px){.tool:not(.strong){flex-direction:column;gap:0;min-width:34px;padding:5px}.brand-sub{border:none;padding-left:4px}.brandmark{width:29px}.history{flex-wrap:wrap;justify-content:flex-end}#save-state{margin-right:2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+.live-swatch{display:inline-flex;margin-right:9px;outline-offset:2px}
+.live-swatch canvas{width:64px;height:36px;display:block}
+#board{scroll-margin-top:12px}
+#catalog.extended{max-height:370px;overflow-y:auto}
+.title-row h1{overflow-wrap:anywhere}
+@media(max-width:680px){.draft-head{position:sticky;top:0;background:var(--paper);z-index:3;padding-block:6px;border-bottom:1px solid var(--rule)}.live-swatch{margin-right:4px}.live-swatch canvas{width:48px;height:32px}#save-state{max-width:4.5em}.history{flex-wrap:nowrap}.draft-head h2{font-size:26px}}
+.history .live-swatch{width:auto;height:auto;padding:0;border:0;background:transparent;cursor:zoom-in}
+.history .live-swatch:hover{outline:1px solid var(--accent);outline-offset:2px}
+.restore{background:transparent;border:0;border-bottom:1px solid var(--accent);color:var(--accent);font-size:12px;padding:5px 0}
+#detail{width:min(860px,calc(100% - 28px))}
+#detail-fabric{display:block;width:100%;height:auto}
+.item-text{min-width:0}.item-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:680px){#save-state{max-width:none;white-space:nowrap}.history .live-swatch{margin-right:4px}.zoom button{width:40px;height:40px}.history button:not(.live-swatch){width:34px;height:34px}}
+@media(max-width:358px){.history{gap:1px}.live-swatch canvas{width:38px}.history button:not(.live-swatch){width:28px}.draft-head h2{font-size:23px}}
+</style>
+  <style>
+.weave-editor {
+  --we-cell: 30px;
+  color: var(--ink, #29271f);
+  min-width: 0;
+  font-family: inherit;
+}
+
+.weave-editor button,
+.weave-editor input {
+  font: inherit;
+  color: inherit;
+}
+
+.weave-editor button {
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.weave-editor :is(button, input):focus-visible {
+  outline: 2px solid var(--accent, #893e34);
+  outline-offset: 2px;
+}
+
+.we-tabs {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule, #c9c2b4);
+}
+
+.weave-editor .we-tab {
+  padding: 12px 22px 10px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted, #675f50);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.weave-editor .we-tab[aria-selected="true"] {
+  color: var(--accent, #893e34);
+  border-bottom-color: currentColor;
+  font-weight: 650;
+}
+
+.we-tab:hover,
+.we-step:not(:disabled):hover,
+.we-custom:hover {
+  background: rgba(105, 82, 53, .07);
+}
+
+.we-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 18px 0;
+  min-height: 30px;
+}
+
+.we-help,
+.we-color-tip {
+  color: var(--muted, #675f50);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.weave-editor .we-help {
+  margin: 0;
+}
+
+.we-quantity,
+.we-palette,
+.we-swatches,
+.we-custom {
+  display: flex;
+  align-items: center;
+}
+
+.we-quantity {
+  font-size: 12px;
+}
+
+.we-quantity-label {
+  margin-right: 10px;
+  color: var(--muted, #675f50);
+}
+
+.weave-editor .we-step,
+.we-quantity-value {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--rule, #c9c2b4);
+  font-variant-numeric: tabular-nums;
+}
+
+.weave-editor .we-step {
+  font-size: 16px;
+}
+
+.weave-editor .we-step:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.we-quantity-value {
+  min-width: 34px;
+  border-inline: 0;
+}
+
+.we-grid-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 2px 3px 5px 0;
+  overscroll-behavior-x: contain;
+}
+
+.weave-editor .we-matrix {
+  width: max-content;
+  max-width: none;
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.we-matrix :is(th, td) {
+  padding: 0;
+  height: auto;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.we-matrix .we-axis {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  width: 65px;
+  min-width: 65px;
+  padding: 0 12px 0 0;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted, #675f50);
+  background: var(--paper, #f6f2e8);
+}
+
+.we-matrix .we-index {
+  min-width: var(--we-cell);
+  width: var(--we-cell);
+  height: 23px;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted, #675f50);
+}
+
+.we-matrix tbody td {
+  border-right: 1px solid var(--rule, #c9c2b4);
+  border-bottom: 1px solid var(--rule, #c9c2b4);
+}
+
+.we-matrix tbody tr:first-child td {
+  border-top: 1px solid var(--rule, #c9c2b4);
+}
+
+.we-matrix tbody td:nth-child(2) {
+  border-left: 1px solid var(--rule, #c9c2b4);
+}
+
+.weave-editor .we-site,
+.weave-editor .we-thread-color {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: calc(var(--we-cell) - 1px);
+  height: calc(var(--we-cell) - 1px);
+  margin: 0;
+  padding: 0;
+}
+
+.we-site:hover {
+  background: rgba(105, 82, 53, .09);
+}
+
+.we-site[aria-pressed="true"]::after {
+  content: "";
+  display: block;
+  width: 58%;
+  height: 58%;
+  background: var(--ink, #29271f);
+}
+
+.weave-editor .we-site:focus-visible,
+.weave-editor .we-thread-color:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -2px;
+}
+
+.we-matrix tfoot td,
+.we-matrix tfoot th {
+  padding-top: 4px;
+}
+
+.we-thread-color::after,
+.we-preset::after {
+  content: "";
+  box-sizing: border-box;
+  display: block;
+  background: var(--we-swatch);
+  border: 1px solid rgba(50, 42, 32, .23);
+}
+
+.we-thread-color::after {
+  width: 78%;
+  height: 13px;
+}
+
+.we-palette {
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  margin-top: 13px;
+  font-size: 12px;
+}
+
+.we-palette-label {
+  color: var(--muted, #675f50);
+}
+
+.we-swatches {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.weave-editor .we-preset {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  padding: 2px;
+  border: 1px solid transparent;
+}
+
+.weave-editor .we-preset[aria-pressed="true"] {
+  border-color: var(--ink, #29271f);
+}
+
+.we-preset::after {
+  width: 100%;
+  height: 100%;
+}
+
+.we-custom {
+  position: relative;
+  gap: 6px;
+  min-height: 28px;
+  padding-inline: 6px;
+  border: 1px solid var(--rule, #c9c2b4);
+  cursor: pointer;
+}
+
+.we-custom input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.we-custom input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.we-custom input::-webkit-color-swatch {
+  border: 1px solid rgba(50, 42, 32, .23);
+  border-radius: 0;
+}
+
+.we-color-tip {
+  font-size: 12px;
+}
+
+@media (max-width: 540px) {
+  .weave-editor { --we-cell: clamp(31px, 9vw, 36px); }
+  .weave-editor .we-tab { flex: 1; padding-inline: 10px; }
+  .we-matrix .we-axis { width: 55px; min-width: 55px; padding-right: 7px; }
+  .we-controls { margin-block: 14px; }
+  .we-color-tip { flex-basis: 100%; }
+  .weave-editor .we-step, .we-quantity-value { width: 36px; height: 36px; }
+  .weave-editor .we-preset { width: 34px; height: 36px; padding: 5px; }
+  .we-palette { gap: 5px 10px; }
+  .we-swatches { gap: 1px; }
+  .we-custom { min-height: 36px; }
+}
+</style>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"><path d="m3 25 19-19m-14 24 19-19m-14 24 19-19M5 14l6-6m18 24 6-6"/><path d="m5 17 6 6m3 3 6 6M10 12l6 6m3 3 6 6M15 7l6 6m3 3 6 6"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3.2-2-6-2.1-9-1v14c3-1.1 5.8-1 9 1 3.2-2 6-2.1 9-1V5c-3-1.1-5.8-1-9 1Zm0 0v14"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5h16v-5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-5 5 5 5M5 9h8a7 7 0 0 1 0 14" transform="translate(0 -1)"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 4 5 5-5 5m4-5h-8a7 7 0 0 0 0 14" transform="translate(0 -1)"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18m6-18v18"/></symbol>
+    <symbol id="i-cloth" viewBox="0 0 24 24"><path d="m2 10 8-8M2 16 16 2M3 21 21 3M9 21l12-12m-6 12 6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></symbol>
+  </svg>
+  <a class="skip" href="#draft-section">前往织谱编辑器</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand" aria-label="梭谱，四综织物打样室">
+        <svg class="brandmark" aria-hidden="true"><use href="#i-mark"/></svg>
+        <span class="brand-name">梭谱</span>
+        <span class="brand-sub"><b lang="en">SHUTTLE ATLAS</b><span>四综织物打样室</span></span>
+      </div>
+      <nav class="actions" aria-label="工作室工具">
+        <button id="guide-open" class="tool"><svg class="icon"><use href="#i-book"/></svg><span>指南</span></button>
+        <button id="import-open" class="tool"><svg class="icon"><use href="#i-in"/></svg><span>导入</span></button>
+        <button id="export-open" class="tool strong"><svg class="icon"><use href="#i-out"/></svg><span>导出</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="studio">
+      <section class="specimen" aria-labelledby="sample-name">
+        <div class="folio"><span class="line"></span><span id="folio-id">样布 01</span><span class="sep">/</span><span lang="en">WOVEN SPECIMEN</span></div>
+        <div class="title-row"><h1 id="sample-name">千鸟格</h1><i id="sample-en" lang="en">Houndstooth</i></div>
+        <div class="board" id="board" aria-label="织物打样台">
+          <div class="reg tl"></div><div class="reg tr"></div><div class="reg bl"></div><div class="reg br"></div>
+          <div class="board-top"><span id="face-label">织物正面</span><span>经向 ↑</span></div>
+          <div class="cloth-wrap"><canvas id="fabric" role="img" aria-label="当前样布的织物预览"></canvas></div>
+          <div class="board-bottom"><div class="ruler"><div id="ruler-ticks"></div><span id="ruler-title">8 根经线</span></div><span class="direction">纬向 →</span></div>
+        </div>
+        <div class="viewer-bar">
+          <div class="view-switch" role="group" aria-label="预览模式">
+            <button id="cloth-mode" aria-pressed="true"><svg class="icon"><use href="#i-cloth"/></svg>织物</button><button id="structure-mode" aria-pressed="false"><svg class="icon"><use href="#i-grid"/></svg>组织图</button>
+          </div>
+          <div class="zoom" role="group" aria-label="预览倍率"><button id="zoom-out" aria-label="缩小预览">−</button><output id="zoom-label" aria-live="polite">1×</output><button id="zoom-in" aria-label="放大预览">+</button></div>
+        </div>
+        <p class="structure-key" id="structure-key" hidden><b></b>经线在上 <i></i>纬线在上</p>
+      </section>
+      <aside class="library" aria-labelledby="library-title">
+        <div class="library-head"><h2 id="library-title">样布目录</h2><span class="count" id="catalog-count">01 — 06</span></div>
+        <div id="catalog" role="group" aria-label="选择样布"></div>
+        <a class="edit-link" href="#draft-section">编辑当前织谱<svg class="icon"><use href="#i-down"/></svg></a>
+      </aside>
+    </div>
+    <section class="draft" id="draft-section" aria-labelledby="draft-title">
+      <div class="draft-head">
+        <div><div class="folio"><span class="line"></span><span lang="en">WEAVING DRAFT</span></div><h2 id="draft-title">织谱编辑台</h2></div>
+        <div class="history"><button class="live-swatch" id="detail-open" aria-label="放大当前样布" title="放大当前样布"><canvas id="editor-swatch" width="160" height="88" aria-hidden="true"></canvas></button><span id="save-state" role="status"></span><button id="undo" aria-label="撤销" title="撤销 (Ctrl / ⌘ + Z)"><svg class="icon"><use href="#i-undo"/></svg></button><button id="redo" aria-label="重做" title="重做 (Ctrl / ⌘ + Shift + Z)"><svg class="icon"><use href="#i-redo"/></svg></button></div>
+      </div>
+      <div class="draft-layout"><div id="editor"></div><aside class="record">
+        <h3>样布记录</h3><p id="description"></p>
+        <dl><div><dt>织谱尺寸</dt><dd id="repeat"></dd></div><div><dt>最长经浮线</dt><dd id="warp-float"></dd></div><div><dt>最长纬浮线</dt><dd id="weft-float"></dd></div></dl><button class="restore" id="restore" hidden>恢复原样</button>
+      </aside></div>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-name"><div class="dialog-head"><h2 id="detail-name">样布细节</h2><button class="x" aria-label="关闭样布细节"><svg class="icon"><use href="#i-close"/></svg></button></div><canvas id="detail-fabric" width="960" height="580" role="img" aria-label="当前织谱的放大织物细节"></canvas></dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><h2 id="guide-title">打样指南</h2><button class="x" aria-label="关闭指南"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p>先挑一块样布，切到「组织图」。深格代表经线在上，浅格代表纬线在上。</p>
+    <ol class="guide-steps"><li><b>穿综</b><span>每一列是一根经线。点选它穿过的综框，查看竖向纹路的变化。</span></li><li><b>绑综</b><span>给四个踏板分配综框。一个踏板可以同时提起多个综框。</span></li><li><b>踩踏</b><span>每一列是一梭纬线。选择这一梭踩下的踏板，改变横向排列。</span></li></ol>
+    <p>想试个小实验？在「千鸟格」的穿综图中改动第一根经线，再放大样布看看。按 Ctrl / ⌘ + Z 可以撤销。</p>
+    <p class="dialog-note">修改会保存在当前浏览器。用 WIF 备份织谱，或导出 PNG 留下样布图像。</p>
+  </dialog>
+  <dialog id="exporter" aria-labelledby="export-title">
+    <div class="dialog-head"><h2 id="export-title">导出样布</h2><button class="x" aria-label="关闭导出"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p id="export-caption"></p>
+    <button class="export-option" id="png"><span><b>样布图像</b><small>PNG · 1600 × 1200 像素</small></span><svg class="icon"><use href="#i-out"/></svg></button>
+    <button class="export-option" id="wif"><span><b>可编辑织谱</b><small>WIF 1.1 · 含穿综、绑综、踩踏与纱线配色</small></span><svg class="icon"><use href="#i-out"/></svg></button>
+  </dialog>
+  <input hidden type="file" id="wif-file" accept=".wif,text/plain">
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+(function () {
+  'use strict';
+
+  const SHAFTS = 4;
+  const MAX_THREADS = 32;
+  const OXBLOOD = '#80372e';
+  const FLAX = '#e8d4b1';
+  const straight = [0, 1, 2, 3];
+  const point = [0, 1, 2, 3, 2, 1];
+  const twillTies = [[0, 1], [1, 2], [2, 3], [3, 0]];
+  const plainTies = [[0, 2], [1, 3], [0, 2], [1, 3]];
+
+  const repeat = (unit, count) => Array.from({length: count}, (_, i) => unit[i % unit.length]);
+  const matrix = rows => Array.from({length: SHAFTS}, (_, t) =>
+    Array.from({length: SHAFTS}, (_, s) => rows[t]?.includes(s) || false));
+
+  function sample(threads, picks, ties, warp, weft, ends, rows) {
+    return {
+      threading: repeat(threads, ends), treadling: repeat(picks, rows),
+      tieup: matrix(ties), warpColors: repeat(warp, ends), weftColors: repeat(weft, rows)
+    };
+  }
+
+  const pied = [OXBLOOD, OXBLOOD, OXBLOOD, OXBLOOD, FLAX, FLAX, FLAX, FLAX];
+  const PRESETS = [
+    {
+      id: 'houndstooth', title: '千鸟格', english: 'Houndstooth',
+      description: '深浅两色经纬纱各以四根为一组，在二上二下的斜纹中织出鸟足形格纹。',
+      draft: sample(straight, straight, twillTies, pied, pied, 8, 8)
+    },
+    {
+      id: 'herringbone', title: '人字纹', english: 'Herringbone',
+      description: '穿综方向在两组斜纹之间折返并错位，让左右斜线在交界处形成鱼骨纹。',
+      draft: sample([0, 1, 2, 3, 0, 1, 2, 3, 1, 0, 3, 2, 1, 0, 3, 2],
+        straight, twillTies, ['#4e6051'], ['#d3cbb3'], 16, 8)
+    },
+    {
+      id: 'diamond', title: '菱形斜纹', english: 'Diamond Twill',
+      description: '穿综与踏序同时往返，两个方向的斜线相遇，围出一圈圈菱形。',
+      draft: sample(point, point, twillTies, ['#43556c'], ['#e2d8bd'], 12, 12)
+    },
+    {
+      id: 'plain', title: '平纹', english: 'Plain Weave',
+      description: '经纱和纬纱一上一下交替，下一纬再错开一根，织面均匀紧密。',
+      draft: sample(straight, straight, plainTies, ['#947756'], ['#ecdfc7'], 8, 8)
+    },
+    {
+      id: 'basket', title: '方平纹', english: 'Basket Weave',
+      description: '相邻两根经纱和两根纬纱成组交织，在布面形成小方格。',
+      draft: sample([0, 0, 1, 1, 2, 2, 3, 3], [0, 0, 1, 1, 2, 2, 3, 3],
+        plainTies, ['#8f6050'], ['#dfc4a4'], 8, 8)
+    },
+    {
+      id: 'twill', title: '单向斜纹', english: 'Straight Twill',
+      description: '每投一纬，二上二下的交织点就移动一格，连成同向延伸的斜纹。',
+      draft: sample(straight, straight, twillTies, ['#566b72'], ['#d4d3bc'], 8, 8)
+    }
+  ];
+
+  function validList(list, length, accepts) {
+    return Array.isArray(list) && list.length === length && Array.from(list).every(accepts);
+  }
+
+  function validateDraft(draft) {
+    if (!draft || typeof draft !== 'object') return false;
+    const index = n => Number.isInteger(n) && n >= 0 && n < SHAFTS;
+    const color = value => typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
+    const validDirection = (sequence, colors) => Array.isArray(sequence) && sequence.length >= 1 &&
+      sequence.length <= MAX_THREADS && validList(sequence, sequence.length, index) &&
+      validList(colors, sequence.length, color);
+    return validDirection(draft.threading, draft.warpColors) &&
+      validDirection(draft.treadling, draft.weftColors) &&
+      validList(draft.tieup, SHAFTS, row => validList(row, SHAFTS, cell => typeof cell === 'boolean'));
+  }
+
+  function wrap(index, size) {
+    const remainder = index % size;
+    return remainder < 0 ? remainder + size : remainder;
+  }
+
+  function isWarpUp(draft, x, y) {
+    const shaft = draft.threading[wrap(x, draft.threading.length)];
+    const treadle = draft.treadling[wrap(y, draft.treadling.length)];
+    return draft.tieup[treadle][shaft];
+  }
+
+  function circularFloat(length, onTop) {
+    let current = 0;
+    let longest = 0;
+    for (let i = 0; i < 2 * length; i++) {
+      current = onTop(i % length) ? current + 1 : 0;
+      if (current === length) return Infinity;
+      longest = Math.max(longest, current);
+    }
+    return longest;
+  }
+
+  function stats(draft) {
+    const width = draft.threading.length;
+    const height = draft.treadling.length;
+    const warpFloat = Math.max(...draft.threading.map((_, x) =>
+      circularFloat(height, y => isWarpUp(draft, x, y))));
+    const weftFloat = Math.max(...draft.treadling.map((_, y) =>
+      circularFloat(width, x => !isWarpUp(draft, x, y))));
+    return {warpFloat, weftFloat};
+  }
+
+  function toWIF(draft, title = '未命名织谱') {
+    if (!validateDraft(draft)) throw new Error('织谱数据有误，请检查经纬数量、颜色和提综表。');
+    const warp = draft.warpColors.map(c => c.toLowerCase());
+    const weft = draft.weftColors.map(c => c.toLowerCase());
+    const palette = Array.from(new Set([...warp, ...weft]));
+    const colorNumber = color => palette.indexOf(color) + 1;
+    const numbered = list => list.map((value, i) => (i + 1) + '=' + value);
+    const rows = {
+      TEXT: ['Title=' + String(title).replace(/[\r\n]+/g, ' ').trim()],
+      WEAVING: ['Shafts=4', 'Treadles=4', 'Rising Shed=true'],
+      WARP: ['Threads=' + warp.length, 'Color=' + colorNumber(warp[0])],
+      WEFT: ['Threads=' + weft.length, 'Color=' + colorNumber(weft[0])],
+      'COLOR PALETTE': ['Entries=' + palette.length, 'Range=0,255'],
+      'COLOR TABLE': numbered(palette.map(color =>
+        color.slice(1).match(/../g).map(channel => parseInt(channel, 16)).join(','))),
+      THREADING: numbered(draft.threading.map(shaft => shaft + 1)),
+      TIEUP: numbered(draft.tieup.map(row => row.flatMap((up, s) => up ? [s + 1] : []).join(',') || '0')),
+      TREADLING: numbered(draft.treadling.map(treadle => treadle + 1)),
+      'WARP COLORS': numbered(warp.map(colorNumber)),
+      'WEFT COLORS': numbered(weft.map(colorNumber))
+    };
+    const sections = {
+      WIF: ['Version=1.1', 'Date=April 20, 1997', 'Developers=wif@mhsoft.com', 'Source Program=Shuttle Atlas'],
+      CONTENTS: Object.keys(rows).map(key => key + '=true'),
+      ...rows
+    };
+    return Object.entries(sections).map(([key, values]) =>
+      ['[' + key + ']', ...values].join('\r\n')).join('\r\n\r\n') + '\r\n';
+  }
+
+  function readSections(text) {
+    if (typeof text !== 'string') throw new Error('请选择 WIF 文本文件。');
+    const sections = new Map();
+    let current;
+    for (const raw of text.replace(/^\uFEFF/, '').split(/\r\n?|\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith(';')) continue;
+      const header = /^\[([^\]]+)\](?:\s*;.*)?$/.exec(line);
+      if (header) {
+        current = header[1].trim().toUpperCase();
+        if (!sections.has(current)) sections.set(current, new Map());
+        continue;
+      }
+      if (!current) throw new Error('未找到有效的 WIF 文件头。');
+      const equals = line.indexOf('=');
+      if (equals < 0) continue;
+      const key = line.slice(0, equals).trim().toUpperCase();
+      let value = line.slice(equals + 1).trim();
+      if (current !== 'TEXT' && current !== 'NOTES') value = value.split(';')[0].trim();
+      sections.get(current).set(key, value);
+    }
+    if (!sections.has('WIF')) throw new Error('未找到 [WIF] 文件头。');
+    return sections;
+  }
+
+  function integer(value) {
+    return /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) ? Number(value) : NaN;
+  }
+
+  function bounded(value, min, max, error) {
+    const number = integer(value);
+    if (!(number >= min && number <= max)) throw new Error(error);
+    return number;
+  }
+
+  function indexedRows(sections, name, length) {
+    const values = Array(length).fill(undefined);
+    for (const [key, value] of sections.get(name) || []) {
+      const row = bounded(key, 1, length, '[' + name + '] 的序号超出声明的数量范围。');
+      values[row - 1] = value;
+    }
+    return values;
+  }
+
+  function singleSeries(sections, name, count, upper, message) {
+    return indexedRows(sections, name, count).map(value => bounded(value, 1, upper, message) - 1);
+  }
+
+  function shaftList(value, shafts) {
+    if (value === undefined || value === '0' || value === '') return [];
+    return value.split(',').map(token => bounded(token.trim(), 1, shafts, '提综表中的综框编号超出范围。') - 1);
+  }
+
+  function controls(sections, shafts, treadles, picks) {
+    const direct = sections.has('LIFTPLAN') && (!sections.has('TREADLING') || treadles === 0);
+    if (direct) {
+      // Each distinct lift can be tied to one treadle without altering the cloth.
+      const ties = [];
+      const treadling = indexedRows(sections, 'LIFTPLAN', picks).map(value => {
+        const raised = Array.from(new Set(shaftList(value, shafts))).sort((a, b) => a - b);
+        const key = raised.join(',');
+        let treadle = ties.findIndex(row => row.join(',') === key);
+        if (treadle < 0) {
+          if (ties.length === SHAFTS) throw new Error('这份提综计划需要超过四种踏板联结，无法导入四踏板织机。');
+          treadle = ties.push(raised) - 1;
+        }
+        return treadle;
+      });
+      return {tieup: matrix(ties), treadling};
+    }
+    if (!sections.has('TIEUP') || !sections.has('TREADLING') || treadles === 0) {
+      throw new Error('织谱需要踏板联结表 [TIEUP] 与踏序 [TREADLING]，或提综计划 [LIFTPLAN]。');
+    }
+    const ties = indexedRows(sections, 'TIEUP', treadles).map(value => shaftList(value, shafts));
+    const treadling = singleSeries(sections, 'TREADLING', picks, treadles, '每一纬须指定一个有效的踏板编号。');
+    return {tieup: matrix(ties), treadling};
+  }
+
+  function yarnColors(sections, ends, picks) {
+    const range = (sections.get('COLOR PALETTE')?.get('RANGE') || '0,255').split(',').map(s => integer(s.trim()));
+    const [min, max] = range;
+    if (range.length !== 2 || !(max > min)) throw new Error('调色表的颜色范围有误。');
+    function rgb(values) {
+      if (values.length !== 3 || values.some(v => !Number.isFinite(v) || v < min || v > max)) {
+        throw new Error('调色表中的 RGB 颜色数值超出范围。');
+      }
+      return '#' + values.map(v => Math.round((v - min) / (max - min) * 255).toString(16).padStart(2, '0')).join('');
+    }
+    const palette = new Map();
+    for (const [key, entry] of sections.get('COLOR TABLE') || []) {
+      const id = bounded(key, 1, Number.MAX_SAFE_INTEGER, '调色表含有无效的色号。');
+      palette.set(id, rgb(entry.split(',').map(s => integer(s.trim()))));
+    }
+    function lookup(entry, fallback) {
+      if (entry === undefined || entry === '0') return fallback;
+      const [id, ...channels] = entry.split(',').map(s => integer(s.trim()));
+      if (palette.has(id)) return palette.get(id);
+      if (Number.isFinite(id) && channels.length === 3) return rgb(channels);
+      throw new Error('织谱引用了调色表中缺失的色号。');
+    }
+    function colors(name, length, fallback) {
+      const base = lookup(sections.get(name)?.get('COLOR'), fallback);
+      return indexedRows(sections, name + ' COLORS', length).map(value => lookup(value, base));
+    }
+    return {warpColors: colors('WARP', ends, OXBLOOD), weftColors: colors('WEFT', picks, FLAX)};
+  }
+
+  function fromWIF(text) {
+    const sections = readSections(text);
+    const version = sections.get('WIF').get('VERSION');
+    if (version !== '1.1' && version !== '1.0') throw new Error('请选择 WIF 1.0 或 1.1 格式的织谱。');
+    const weaving = sections.get('WEAVING');
+    const rising = (weaving?.get('RISING SHED') ?? 'true').toLowerCase();
+    if (!['true', 'yes', 'on', '1'].includes(rising)) throw new Error('此织谱须使用升综方式（Rising Shed=true）。');
+    const shafts = bounded(weaving?.get('SHAFTS'), 1, SHAFTS, '支持一至四片综框，请检查 [WEAVING] 中的 Shafts。');
+    const treadles = bounded(weaving?.get('TREADLES'), 0, SHAFTS, '这份织谱超出四踏板范围。');
+    const threadCount = name => bounded(sections.get(name)?.get('THREADS'), 1, MAX_THREADS,
+      '经线与纬线的数量各须为 1 至 32 根。');
+    const ends = threadCount('WARP');
+    const picks = threadCount('WEFT');
+    const threading = singleSeries(sections, 'THREADING', ends, shafts, '每根经线须穿过一片有效综框，请检查穿综表。');
+    const draft = {threading, ...controls(sections, shafts, treadles, picks), ...yarnColors(sections, ends, picks)};
+    return {draft, title: sections.get('TEXT')?.get('TITLE') || '导入织谱'};
+  }
+
+  const api = {PRESETS, isWarpUp, validateDraft, toWIF, fromWIF, stats};
+  globalThis.Loom = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})();
+</script>
+  <script>
+/* A four-shaft drawdown. Each lifted shaft puts the warp on the face of the cloth. */
+(function () {
+  'use strict';
+
+  const wave = new Float32Array(2048);
+  for (let i = 0; i < wave.length; i++) wave[i] = Math.sin(i * Math.PI / 1024);
+  const sin = (turns) => wave[Math.floor(turns * 2048) & 2047];
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+  function random(seed) {
+    let bits = Math.imul(seed ^ (seed >>> 16), 0x45d9f3b);
+    bits = Math.imul(bits ^ (bits >>> 16), 0x45d9f3b);
+    return ((bits ^ (bits >>> 16)) >>> 0) / 4294967296;
+  }
+
+  const grain = new Float32Array(128 * 128);
+  for (let i = 0; i < grain.length; i++) grain[i] = random(i + 7919) - 0.5;
+
+  function rgb(color) {
+    let hex = String(color || '').replace(/^#/, '');
+    if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
+    const value = parseInt(hex, 16) || 0;
+    return [value >> 16 & 255, value >> 8 & 255, value & 255];
+  }
+
+  function threads(count, palette, seed) {
+    const colors = palette.map(rgb);
+    return Array.from({ length: count }, (_, i) => {
+      const id = seed + i * 59;
+      return {
+        color: colors[i % colors.length],
+        phase: random(id + 1),
+        tint: 0.96 + random(id + 2) * 0.085,
+        lean: (random(id + 3) - 0.5) * 0.046,
+        gauge: 0.965 + random(id + 4) * 0.085,
+      };
+    });
+  }
+
+  function geometry(width, height, cols, fringe) {
+    const margin = fringe ? Math.min(width * 0.042, height * 0.056, width / cols * 1.85) : 0;
+    const pitchX = (width - 2 * margin) / cols;
+    const rows = Math.max(1, Math.round((height - 2 * margin) / pitchX));
+    const pitchY = (height - 2 * margin) / rows;
+    return { width, height, cols, rows, margin, pitchX, pitchY };
+  }
+
+  function axis(count, start, pitch, dimension) {
+    const edges = new Int32Array(count + 1);
+    const local = new Float32Array(dimension);
+    for (let i = 0; i <= count; i++) edges[i] = clamp(Math.ceil(start + i * pitch - 0.5), 0, dimension);
+    for (let i = 0; i < count; i++) {
+      for (let p = edges[i]; p < edges[i + 1]; p++) local[p] = (p + 0.5 - start) / pitch - i;
+    }
+    return { edges, local };
+  }
+
+  function clipEdges(length, margin, pitch, seed) {
+    const offsets = new Float32Array(length);
+    for (let i = 0; i < length; i++) {
+      const t = (i - margin) / pitch;
+      offsets[i] = pitch * (0.22 + sin(t * 0.043 + seed) * 0.09 + sin(t * 0.117 + seed * 0.31) * 0.07 + sin(t * 0.33 + seed * 0.8) * 0.03);
+    }
+    return offsets;
+  }
+
+  function makeFringe(ctx, g, warp, weft) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.lineCap = 'round';
+    function hem(yarns, vertical, end, seed) {
+      const pitch = vertical ? g.pitchX : g.pitchY;
+      const crossPitch = vertical ? g.pitchY : g.pitchX;
+      const edge = end ? (vertical ? g.height : g.width) - g.margin : g.margin;
+      const dir = end ? 1 : -1;
+      for (let i = 0; i < yarns.length; i++) {
+        const id = seed + i * 97;
+        const yarn = yarns[i];
+        const anchor = g.margin + (i + 0.5 + yarn.lean) * pitch;
+        const length = Math.min(g.margin * 0.84, crossPitch * (0.23 + random(id + 6) * 1.16));
+        const sway = pitch * ((random(id + 4) - 0.5) * 0.38 + sin(i * 0.073 + seed) * 0.19);
+        const root = edge - dir * 0.66 * crossPitch;
+        for (let fiber = 0; fiber < 7; fiber++) {
+          const f = id + fiber * 977;
+          const spread = ((fiber + 0.5) / 7 - 0.5) * pitch * 0.84;
+          const tip = edge + dir * Math.min(g.margin * 0.95, length * (0.5 + random(f + 1) * 0.76));
+          const loose = spread + sway + (random(f + 3) - 0.5) * pitch * 0.32;
+          const brightness = 0.76 + 0.34 * random(f + 5);
+          const [r, gr, b] = yarn.color.map((v) => Math.min(255, Math.round(v * brightness + 4)));
+          ctx.strokeStyle = `rgba(${r},${gr},${b},0.94)`;
+          ctx.lineWidth = Math.max(0.42, pitch * (0.065 + random(f + 9) * 0.077));
+          ctx.beginPath();
+          if (vertical) {
+            ctx.moveTo(anchor + spread * 0.8, root);
+            ctx.quadraticCurveTo(anchor + spread * 0.85, edge + dir * length * 0.33, anchor + loose, tip);
+          } else {
+            ctx.moveTo(root, anchor + spread * 0.8);
+            ctx.quadraticCurveTo(edge + dir * length * 0.33, anchor + spread * 0.85, tip, anchor + loose);
+          }
+          ctx.stroke();
+        }
+      }
+    }
+    hem(warp, true, false, 743);
+    hem(warp, true, true, 617);
+    hem(weft, false, false, 1367);
+    hem(weft, false, true, 941);
+    ctx.restore();
+  }
+
+  // The yarn's cross section and the self-shadow cast near a float's two ends.
+  const section = new Float32Array(1024);
+  const coverage = new Float32Array(1024);
+  for (let i = 0; i < section.length; i++) {
+    const cross = (i - 512) / 940;
+    const round = Math.sqrt(Math.max(0, 1 - (cross / 0.48) ** 2));
+    section[i] = 0.65 + 0.35 * round - 0.085 * cross + 0.035 * (1 - Math.min(1, Math.abs(cross + 0.2) * 4));
+    coverage[i] = clamp((0.484 - Math.abs(cross)) * 12, 0, 1);
+  }
+
+  function endShadow(t) {
+    const left = Math.max(0, 1 - t * 2.35);
+    return left * left * 0.19;
+  }
+
+  function paint(canvas, draft, options = {}) {
+    const ctx = canvas.getContext('2d');
+    const width = canvas.width, height = canvas.height;
+    if (!ctx || !width || !height) return;
+    const { columns = 64, mode = 'cloth', fringe = false } = options;
+    const g = geometry(width, height, Math.max(1, Math.round(columns) || 64), fringe);
+    const { cols, rows, margin, pitchX, pitchY } = g;
+    const warp = threads(cols, draft.warpColors?.length ? draft.warpColors : ['#803d3b'], 4271);
+    const weft = threads(rows, draft.weftColors?.length ? draft.weftColors : ['#dbbd95'], 2741);
+    const xs = axis(cols, margin, pitchX, width), ys = axis(rows, margin, pitchY, height);
+    const { threading, treadling, tieup } = draft;
+    const face = (row, col) => {
+      const treadle = treadling[(row % treadling.length + treadling.length) % treadling.length];
+      const shaft = threading[(col % threading.length + threading.length) % threading.length];
+      return Boolean(tieup[treadle][shaft]);
+    };
+
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    if (mode === 'structure') {
+      ctx.fillStyle = '#e8dfca';
+      ctx.fillRect(xs.edges[0], ys.edges[0], xs.edges[cols] - xs.edges[0], ys.edges[rows] - ys.edges[0]);
+      ctx.fillStyle = '#413b33';
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (face(r, c)) ctx.fillRect(xs.edges[c], ys.edges[r], xs.edges[c + 1] - xs.edges[c], ys.edges[r + 1] - ys.edges[r]);
+        }
+      }
+      ctx.restore();
+      return;
+    }
+
+    const raster = ctx.createImageData(width, height);
+    const data = raster.data;
+    const top = fringe && clipEdges(width, margin, pitchX, 31);
+    const bottom = fringe && clipEdges(width, margin, pitchX, 53);
+    const left = fringe && clipEdges(height, margin, pitchY, 17);
+    const right = fringe && clipEdges(height, margin, pitchY, 43);
+    // Reduce very fine relief below its sampling frequency on small previews.
+    const detail = clamp((Math.min(pitchX, pitchY) - 2) / 8, 0.12, 1);
+    const spinDetail = Math.min(1, detail + 0.26);
+    const grainScale = 10 / pitchX;
+    const grainX = Uint8Array.from({ length: width }, (_, x) => Math.floor(x * grainScale) & 127);
+    const xsBefore = Float32Array.from(xs.local, endShadow);
+    const xsAfter = Float32Array.from(xs.local, (t) => endShadow(1 - t));
+    const twistX = new Float32Array(width);
+    const overX = new Float32Array(width);
+    const lightX = new Float32Array(width);
+    const gaugeX = new Float32Array(width);
+
+    for (let r = 0; r < rows; r++) {
+      const pick = weft[r];
+      for (let c = 0; c < cols; c++) {
+        const end = warp[c];
+        const warpUp = face(r, c);
+        const start = warpUp ? !face(r - 1, c) : face(r, c - 1);
+        const stop = warpUp ? !face(r + 1, c) : face(r, c + 1);
+        const faceYarn = warpUp ? end : pick;
+        const underYarn = warpUp ? pick : end;
+        const [fr, fg, fb] = faceYarn.color;
+        const [ur, ug, ub] = underYarn.color;
+        const x0 = xs.edges[c], x1 = xs.edges[c + 1];
+        for (let x = x0; x < x1; x++) {
+          const t = c + xs.local[x];
+          twistX[x] = t * 0.83 + pick.phase;
+          overX[x] = pick.lean + 0.026 * sin(t * 0.139 + pick.phase) + 0.011 * sin(t * 0.61 + pick.phase);
+          gaugeX[x] = pick.gauge + 0.028 * sin(t * 0.18 + pick.phase);
+          lightX[x] = (start ? xsBefore[x] : 0) + (stop ? xsAfter[x] : 0);
+        }
+        for (let y = ys.edges[r]; y < ys.edges[r + 1]; y++) {
+          const v = ys.local[y], t = r + v;
+          const twistY = t * 0.83 + end.phase;
+          const overY = end.lean + 0.026 * sin(t * 0.139 + end.phase) + 0.011 * sin(t * 0.61 + end.phase);
+          const gaugeY = end.gauge + 0.028 * sin(t * 0.18 + end.phase);
+          const lightY = (start ? endShadow(v) : 0) + (stop ? endShadow(1 - v) : 0);
+          const noiseRow = (Math.floor(y * grainScale) & 127) << 7;
+          let p = (y * width + x0) * 4;
+          for (let x = x0; x < x1; x++, p += 4) {
+            let alpha = 255;
+            if (fringe) {
+              const distance = Math.min(y + 0.5 - margin - top[x], height - y - 0.5 - margin - bottom[x], x + 0.5 - margin - left[y], width - x - 0.5 - margin - right[y]);
+              if (distance < -0.5) continue;
+              alpha = clamp(distance + 0.5, 0, 1) * 255;
+            }
+            const u = xs.local[x];
+            const dx = u - 0.5 - overY, dy = v - 0.5 - overX[x];
+            const warpSection = clamp((512 + dx * 940 * gaugeY) | 0, 0, 1023);
+            const weftSection = clamp((512 + dy * 940 * gaugeX[x]) | 0, 0, 1023);
+            const front = warpUp ? warpSection : weftSection;
+            const back = warpUp ? weftSection : warpSection;
+            const cross = warpUp ? dx : dy;
+            const turn = warpUp ? twistY : twistX[x];
+            const bend = warpUp ? lightY : lightX[x];
+            const ply = sin(cross * 2.7 - turn);
+            const fibers = sin(cross * 8.5 - turn * 1.37 + 0.14 * ply);
+            const nap = grain[noiseRow + grainX[x]];
+            const light = faceYarn.tint * (section[front] - bend + 0.052 * spinDetail * ply + 0.035 * detail * fibers + 0.07 * detail * nap);
+            const under = underYarn.tint * (0.58 + 0.22 * section[back]);
+            const frontAmount = clamp(coverage[front] + (1 - coverage[front]) * 0.08 * (nap + 0.5), 0, 1);
+            const backAmount = (1 - frontAmount) * (0.57 + 0.43 * coverage[back]);
+            const shadeFront = frontAmount * light, shadeBack = backAmount * under;
+            const fluff = Math.max(0, nap * 11 + fibers * 1.5) * detail;
+            data[p] = fr * shadeFront + ur * shadeBack + fluff;
+            data[p + 1] = fg * shadeFront + ug * shadeBack + fluff;
+            data[p + 2] = fb * shadeFront + ub * shadeBack + fluff;
+            data[p + 3] = alpha;
+          }
+        }
+      }
+    }
+    ctx.putImageData(raster, 0, 0);
+    if (fringe) makeFringe(ctx, g, warp, weft);
+    ctx.restore();
+  }
+
+  globalThis.Cloth = { paint };
+})();
+</script>
+  <script>
+(() => {
+  "use strict";
+
+  const views = [
+    {
+      key: "threading", label: "穿综", help: "点击方格，为每根经纱选择一片综框。",
+      thread: "经纱", colors: "warpColors", row: "综框", column: "经纱序号", unit: "根"
+    },
+    {
+      key: "tieup", label: "绑综", help: "点击交点，切换踏板与综框之间的连接。",
+      row: "综框", column: "踏板"
+    },
+    {
+      key: "treadling", label: "踩踏", help: "点击方格，为每一纬选择要踩下的踏板。",
+      thread: "纬纱", colors: "weftColors", row: "踏板", column: "纬序", unit: "梭"
+    }
+  ];
+  const standardColors = ["#34434d", "#e8deca", "#963f35", "#b49250", "#66775a", "#393830"];
+  let nextId = 0;
+
+  function make(tag, className, content) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (content !== undefined) element.textContent = content;
+    return element;
+  }
+
+  function button(className, label, action, focusKey) {
+    const el = make("button", className);
+    el.type = "button";
+    el.dataset.action = action;
+    el.dataset.focus = focusKey;
+    el.setAttribute("aria-label", label);
+    el.title = label;
+    return el;
+  }
+
+  function mount(host, options = {}) {
+    const id = "weave-editor-" + (++nextId);
+    let tab = 0;
+    let draft;
+    const brushes = {};
+    const positions = {};
+    const chipPositions = {};
+    host.classList.add("weave-editor");
+
+    const view = () => views[tab];
+    const size = () => tab === 1 ? 4 : draft[view().key].length;
+    const brush = () => brushes[view().key] || draft[view().colors][0];
+    const modelRow = visible => tab === 2 ? visible : 3 - visible;
+
+    function tabBar() {
+      const bar = make("div", "we-tabs");
+      bar.setAttribute("role", "tablist");
+      bar.setAttribute("aria-label", "编辑项目");
+      views.forEach((item, index) => {
+        const el = button("we-tab", item.label, "tab", "tab-" + index);
+        el.textContent = item.label;
+        el.id = id + "-tab-" + index;
+        el.dataset.index = index;
+        el.setAttribute("role", "tab");
+        el.setAttribute("aria-selected", String(index === tab));
+        el.setAttribute("aria-controls", id + "-panel");
+        el.tabIndex = index === tab ? 0 : -1;
+        bar.append(el);
+      });
+      return bar;
+    }
+
+    function quantityControl() {
+      const item = view();
+      const quantity = make("div", "we-quantity");
+      quantity.setAttribute("role", "group");
+      quantity.setAttribute("aria-label", item.thread + "数量");
+      quantity.append(make("span", "we-quantity-label", item.thread + "数量"));
+      const minus = button("we-step", "减少一" + item.unit + item.thread, "shrink", "shrink");
+      minus.textContent = "−";
+      minus.disabled = size() <= 4;
+      const numeric = make("span", "we-quantity-value", size());
+      numeric.setAttribute("aria-live", "polite");
+      const plus = button("we-step", "增加一" + item.unit + item.thread, "grow", "grow");
+      plus.textContent = "+";
+      plus.disabled = size() >= 32;
+      quantity.append(minus, numeric, plus);
+      return quantity;
+    }
+
+    function grid() {
+      const item = view();
+      const count = size();
+      const wrapper = make("div", "we-grid-scroll");
+      const table = make("table", "we-matrix");
+      table.setAttribute("role", "grid");
+      table.setAttribute("aria-label", item.label + "编辑格");
+      const head = table.createTHead();
+      const labels = head.insertRow();
+      const corner = make("th", "we-axis", item.column);
+      corner.scope = "col";
+      labels.append(corner);
+      for (let col = 0; col < count; col++) {
+        const label = make("th", "we-index", col + 1);
+        label.scope = "col";
+        labels.append(label);
+      }
+
+      const body = table.createTBody();
+      const cursor = positions[item.key] || [0, 0];
+      const activeCol = Math.min(cursor[1], count - 1);
+      for (let row = 0; row < 4; row++) {
+        const tr = body.insertRow();
+        const shaft = modelRow(row);
+        const axis = make("th", "we-axis", item.row + " " + (shaft + 1));
+        axis.scope = "row";
+        tr.append(axis);
+        for (let col = 0; col < count; col++) {
+          const isOn = tab === 1 ? draft.tieup[col][shaft] : draft[item.key][col] === shaft;
+          const name = tab === 1 ? "踏板 " + (col + 1) : "第 " + (col + 1) + " " + item.unit + item.thread;
+          const el = button("we-site", name + "，" + item.row + " " + (shaft + 1), "cell", "cell-" + row + "-" + col);
+          el.dataset.row = row;
+          el.dataset.col = col;
+          el.setAttribute("aria-pressed", String(isOn));
+          el.tabIndex = row === cursor[0] && col === activeCol ? 0 : -1;
+          tr.insertCell().append(el);
+        }
+      }
+      if (tab !== 1) {
+        const tr = table.createTFoot().insertRow();
+        const axis = make("th", "we-axis", item.thread + "色");
+        axis.scope = "row";
+        tr.append(axis);
+        const activeChip = Math.min(chipPositions[item.key] || 0, count - 1);
+        draft[item.colors].forEach((color, col) => {
+          const chip = button("we-thread-color", "为第 " + (col + 1) + " " + item.unit + item.thread + "换色，当前 " + color,
+            "chip", "chip-" + col);
+          chip.dataset.col = col;
+          chip.style.setProperty("--we-swatch", color);
+          chip.tabIndex = col === activeChip ? 0 : -1;
+          tr.insertCell().append(chip);
+        });
+      }
+      wrapper.append(table);
+      return wrapper;
+    }
+
+    function palette() {
+      const current = brush().toLowerCase();
+      const form = make("div", "we-palette");
+      const item = view();
+      form.setAttribute("role", "group");
+      form.setAttribute("aria-label", item.thread + "画笔");
+      form.append(make("span", "we-palette-label", item.thread + "画笔"));
+      const colors = new Set([...draft[item.colors], ...standardColors].map(color => color.toLowerCase()));
+      const holder = make("div", "we-swatches");
+      for (const color of Array.from(colors).slice(0, 8)) {
+        const swatch = button("we-preset", "选择颜色 " + color, "preset", "preset-" + color);
+        swatch.style.setProperty("--we-swatch", color);
+        swatch.dataset.color = color;
+        swatch.setAttribute("aria-pressed", String(color === current));
+        holder.append(swatch);
+      }
+      const label = make("label", "we-custom");
+      const picker = make("input");
+      picker.type = "color";
+      picker.dataset.focus = "picker";
+      picker.setAttribute("aria-label", "自定义" + item.thread + "画笔颜色");
+      picker.value = current;
+      label.append(picker, document.createTextNode("自选色"));
+      form.append(holder, label, make("span", "we-color-tip", "选色后，点击上方色格涂色。"));
+      return form;
+    }
+
+    function focusKey(key, scroll = false) {
+      if (!key) return;
+      const cells = /^(cell-\d-|chip-)(\d+)$/.exec(key);
+      if (cells) key = cells[1] + Math.min(Number(cells[2]), size() - 1);
+      let target = Array.from(host.querySelectorAll("[data-focus]")).find(el => el.dataset.focus === key);
+      if (target?.disabled) {
+        const alternate = key === "grow" ? "shrink" : "grow";
+        target = host.querySelector('[data-focus="' + alternate + '"]');
+      }
+      if (!target) return;
+      target.focus({ preventScroll: true });
+      const scroller = target.closest(".we-grid-scroll");
+      if (scroll && scroller) {
+        const edge = scroller.getBoundingClientRect();
+        const rect = target.getBoundingClientRect();
+        const axisWidth = scroller.querySelector(".we-axis").offsetWidth;
+        if (rect.right > edge.right) scroller.scrollLeft += rect.right - edge.right;
+        else if (rect.left < edge.left + axisWidth) scroller.scrollLeft += rect.left - edge.left - axisWidth;
+      }
+    }
+
+    function redraw(key) {
+      if (!draft) return;
+      const focused = key || (host.contains(document.activeElement) && document.activeElement.dataset.focus);
+      const beforeScroll = host.querySelector(".we-grid-scroll")?.scrollLeft || 0;
+      const panel = make("div", "we-panel");
+      panel.id = id + "-panel";
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", id + "-tab-" + tab);
+      const controls = make("div", "we-controls");
+      controls.append(make("p", "we-help", view().help));
+      if (tab !== 1) controls.append(quantityControl());
+      panel.append(controls, grid());
+      if (tab !== 1) panel.append(palette());
+      host.replaceChildren(tabBar(), panel);
+      host.querySelector(".we-grid-scroll").scrollLeft = beforeScroll;
+      focusKey(focused);
+    }
+
+    function commit(changes, key) {
+      draft = { ...draft, ...changes };
+      redraw(key);
+      options.onChange?.(draft);
+    }
+
+    function activateTab(index) {
+      tab = index;
+      redraw("tab-" + tab);
+    }
+
+    host.addEventListener("click", event => {
+      const el = event.target.closest("button[data-action]");
+      if (!el || !host.contains(el) || el.disabled || !draft) return;
+      const action = el.dataset.action;
+      const item = view();
+      const col = Number(el.dataset.col);
+      const row = Number(el.dataset.row);
+      const key = el.dataset.focus;
+      if (action === "tab") {
+        activateTab(Number(el.dataset.index));
+      } else if (action === "preset") {
+        brushes[item.key] = el.dataset.color;
+        redraw(key);
+      } else if (action === "chip") {
+        chipPositions[item.key] = col;
+        if (draft[item.colors][col].toLowerCase() === brush().toLowerCase()) {
+          redraw(key);
+          return;
+        }
+        const colors = draft[item.colors].slice();
+        colors[col] = brush();
+        commit({ [item.colors]: colors }, key);
+      } else if (action === "cell") {
+        positions[item.key] = [row, col];
+        const shaft = modelRow(row);
+        if (tab === 1) {
+          const tieup = draft.tieup.map(pedals => pedals.slice());
+          tieup[col][shaft] = !tieup[col][shaft];
+          commit({ tieup }, key);
+        } else {
+          if (draft[item.key][col] === shaft) {
+            redraw(key);
+            return;
+          }
+          const sequence = draft[item.key].slice();
+          sequence[col] = shaft;
+          commit({ [item.key]: sequence }, key);
+        }
+      } else if (action === "shrink" || action === "grow") {
+        const seq = draft[item.key].slice();
+        const colors = draft[item.colors].slice();
+        if (action === "shrink") {
+          if (seq.length <= 4) return;
+          seq.pop();
+          colors.pop();
+        } else {
+          if (seq.length >= 32) return;
+          seq.push(seq[seq.length - 1]);
+          colors.push(colors[colors.length - 1]);
+        }
+        commit({ [item.key]: seq, [item.colors]: colors }, key);
+        options.onNotice?.(item.thread + "数量已调整为 " + seq.length + "。");
+      }
+    });
+
+    host.addEventListener("change", event => {
+      if (event.target.dataset.focus !== "picker") return;
+      brushes[view().key] = event.target.value;
+      redraw("picker");
+    });
+
+    host.addEventListener("keydown", event => {
+      const el = event.target;
+      const action = el.dataset.action;
+      if (!["tab", "cell", "chip"].includes(action)) return;
+      const key = event.key;
+      if (!["Home", "End", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(key)) return;
+      let row = Number(el.dataset.row) || 0;
+      let col = Number(el.dataset.col) || 0;
+      if (action === "tab") {
+        if (["ArrowUp", "ArrowDown"].includes(key)) return;
+        event.preventDefault();
+        let index = tab;
+        if (key === "Home") index = 0;
+        if (key === "End") index = 2;
+        if (key === "ArrowLeft") index = (tab + 2) % 3;
+        if (key === "ArrowRight") index = (tab + 1) % 3;
+        activateTab(index);
+        return;
+      }
+      event.preventDefault();
+      if (key === "Home") col = 0;
+      if (key === "End") col = size() - 1;
+      if (key === "ArrowLeft") col = Math.max(0, col - 1);
+      if (key === "ArrowRight") col = Math.min(size() - 1, col + 1);
+      let nextAction = action;
+      if (key === "ArrowUp") {
+        if (action === "chip") { nextAction = "cell"; row = 3; }
+        else row = Math.max(0, row - 1);
+      }
+      if (key === "ArrowDown" && action === "cell") {
+        if (row === 3 && tab !== 1) nextAction = "chip";
+        else row = Math.min(3, row + 1);
+      }
+      const selector = nextAction === "chip" ? "chip-" + col : "cell-" + row + "-" + col;
+      if (nextAction === "chip") chipPositions[view().key] = col;
+      else positions[view().key] = [row, col];
+      const last = host.querySelector('button[data-action="' + nextAction + '"][tabindex="0"]');
+      if (last) last.tabIndex = -1;
+      host.querySelector('[data-focus="' + selector + '"]').tabIndex = 0;
+      focusKey(selector, true);
+    });
+
+    return {
+      render(nextDraft) {
+        draft = nextDraft;
+        redraw();
+      }
+    };
+  }
+
+  globalThis.DraftEditor = { mount };
+})();
+</script>
+  <script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const storageKey = 'shuttle-atlas:studio:v1';
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const indexText = index => String(index + 1).padStart(2, '0');
+  const presets = Loom.PRESETS;
+  const entries = presets.map(preset => ({...preset, draft: copy(preset.draft)}));
+  const undoStacks = new Map();
+  let current = entries[0];
+  let mode = 'cloth';
+  const zooms = [0.75, 1, 1.5, 2, 3];
+  let zoom = 1;
+  let saveText = '本机草稿';
+  let timer;
+  let frame;
+  let initialMessage = '';
+
+  function notice(message) {
+    el('toast').textContent = message;
+    clearTimeout(timer);
+    timer = setTimeout(() => { el('toast').textContent = ''; }, 4000);
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data.version !== 1 || !Array.isArray(data.samples)) return;
+      mergeSamples(data.samples);
+      current = entries.find(entry => entry.id === data.active) || current;
+      saveText = '已存于本机';
+    } catch (_) {
+      saveText = '仅此会话';
+      initialMessage = '未能读取本机工作区。可用 WIF 备份当前设计。';
+    }
+  }
+
+  function mergeSamples(samples) {
+    let changed = false;
+    for (const sample of samples) {
+      if (!sample || !Loom.validateDraft(sample.draft)) continue;
+      const entry = entries.find(item => item.id === sample.id);
+      if (entry && JSON.stringify(entry.draft) !== JSON.stringify(sample.draft)) {
+        entry.draft = sample.draft;
+        undoStacks.delete(entry.id);
+        changed = true;
+      } else if (!entry && typeof sample.id === 'string' && /^import-[a-z0-9-]+$/.test(sample.id) && typeof sample.title === 'string') {
+        entries.push(imported(sample.id, sample.title, sample.draft));
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  function save(edited = false) {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      let previous;
+      try { previous = JSON.parse(raw); } catch (_) { /* Recover by saving a fresh workspace. */ }
+      const saved = new Map();
+      if (previous?.version === 1 && Array.isArray(previous.samples)) {
+        for (const sample of previous.samples) {
+          if (sample && typeof sample.id === 'string' && Loom.validateDraft(sample.draft)) saved.set(sample.id,sample);
+        }
+      }
+      for (const {id,title,draft} of entries) {
+        if (!saved.has(id) || (edited && id === current.id)) saved.set(id,{id,title,draft});
+      }
+      localStorage.setItem(storageKey,JSON.stringify({version:1, active:current.id, samples:[...saved.values()]}));
+      saveText = '已存于本机';
+    } catch (_) {
+      saveText = '仅此会话';
+      notice('浏览器未能保存本次修改。请导出 WIF 备份织谱。');
+    }
+    el('save-state').textContent = saveText;
+  }
+
+  function imported(id, title, draft) {
+    return {id, title: title.trim().slice(0,100) || '导入样布', english:'Imported draft', draft,
+      description:'这块样布来自导入的 WIF。穿综、踩踏顺序和纱线色彩均取自织谱。'};
+  }
+
+  function history() {
+    if (!undoStacks.has(current.id)) undoStacks.set(current.id,{back:[], forward:[]});
+    return undoStacks.get(current.id);
+  }
+
+  function paintMini(canvas, draft, columns) {
+    Cloth.paint(canvas,draft,{columns,mode:'cloth',fringe:false});
+  }
+
+  function refreshTile(entry) {
+    const button = document.getElementById('tile-' + entry.id);
+    paintMini(button.querySelector('canvas'),entry.draft,24);
+  }
+
+  function buildLibrary() {
+    const catalog = el('catalog');
+    catalog.replaceChildren();
+    catalog.classList.toggle('extended',entries.length > presets.length);
+    entries.forEach((entry,index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = 'tile-' + entry.id;
+      button.className = 'catalog-item';
+      button.setAttribute('aria-label','选择' + entry.title);
+      // All variable labels from imported files are assigned as text.
+      button.innerHTML = '<span class="item-no"></span><canvas width="96" height="72" aria-hidden="true"></canvas><span class="item-text"><b class="item-title"></b><span class="item-en" lang="en"></span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
+      button.querySelector('.item-no').textContent = indexText(index);
+      button.querySelector('.item-title').textContent = entry.title;
+      button.querySelector('.item-en').textContent = entry.english;
+      button.addEventListener('click',() => select(entry));
+      catalog.append(button);
+      refreshTile(entry);
+    });
+    el('catalog-count').textContent = '01 — ' + indexText(entries.length - 1);
+  }
+
+  function select(entry) {
+    if (entry === current) return;
+    current = entry;
+    save();
+    render();
+  }
+
+  function paintPreview() {
+    const canvas = el('fabric');
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const backingRatio = Math.min(devicePixelRatio || 1, 1.65, 1320 / w);
+    canvas.width = Math.round(w * backingRatio);
+    canvas.height = Math.round(h * backingRatio);
+    const columns = Math.round(64 / zooms[zoom]);
+    Cloth.paint(canvas,current.draft,{columns,mode,fringe:mode === 'cloth'});
+    // Scale the eight-end rule to the yarn pitch of the same drawdown.
+    const margin = mode === 'cloth' ? Math.min(w * .042, h * .056, w / columns * 1.85) : 0;
+    el('ruler-ticks').style.width = (w - 2 * margin) * 8 / columns + 'px';
+    el('ruler-title').textContent = '8 根经线';
+  }
+
+  function schedulePreview() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(paintPreview);
+  }
+
+  function renderViewer() {
+    const cloth = mode === 'cloth';
+    el('board').classList.toggle('diagram',!cloth);
+    el('cloth-mode').setAttribute('aria-pressed',String(cloth));
+    el('structure-mode').setAttribute('aria-pressed',String(!cloth));
+    el('structure-key').hidden = cloth;
+    el('face-label').textContent = cloth ? '织物正面' : '组织意匠图';
+    el('fabric').setAttribute('aria-label',current.title + (cloth ? '，纱线交织预览' : '，深色经面和浅色纬面的交织图'));
+    el('zoom-label').textContent = zooms[zoom] + '×';
+    el('zoom-in').disabled = zoom === zooms.length - 1;
+    el('zoom-out').disabled = zoom === 0;
+    schedulePreview();
+  }
+
+  function render() {
+    const index = entries.indexOf(current);
+    const draft = current.draft;
+    el('folio-id').textContent = '样布 ' + indexText(index);
+    el('sample-name').textContent = current.title;
+    el('sample-en').textContent = current.english;
+    for (const entry of entries) el('tile-' + entry.id).setAttribute('aria-pressed',String(entry === current));
+    const base = presets.find(preset => preset.id === current.id);
+    const changed = base && JSON.stringify(base.draft) !== JSON.stringify(draft);
+    el('restore').hidden = !changed;
+    el('description').textContent = (changed ? '原样说明：' : '') + current.description;
+    el('repeat').textContent = draft.threading.length + ' 经 × ' + draft.treadling.length + ' 纬';
+    const stats = Loom.stats(draft);
+    const floatText = (n,unit) => n === Infinity ? '∞ · 整个循环' : n + ' ' + unit;
+    el('warp-float').textContent = floatText(stats.warpFloat,'纬');
+    el('weft-float').textContent = floatText(stats.weftFloat,'经');
+    el('undo').disabled = !history().back.length;
+    el('redo').disabled = !history().forward.length;
+    el('save-state').textContent = saveText;
+    editor.render(draft);
+    paintMini(el('editor-swatch'),draft,26);
+    renderViewer();
+  }
+
+  function applyDraft(draft) {
+    current.draft = draft;
+    refreshTile(current);
+    save(true);
+    render();
+  }
+
+  function edit(draft) {
+    if (!Loom.validateDraft(draft)) return;
+    const {back,forward} = history();
+    back.push(current.draft);
+    if (back.length > 100) back.shift();
+    forward.length = 0;
+    applyDraft(draft);
+  }
+
+  function travel(redo) {
+    const {back,forward} = history();
+    const source = redo ? forward : back;
+    if (!source.length) return;
+    (redo ? back : forward).push(current.draft);
+    applyDraft(source.pop());
+  }
+
+  function download(blob, extension, title = current.title) {
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.download = (title.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_') || '样布') + '.' + extension;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),30000);
+    el('exporter').close();
+  }
+
+  async function importFile(file) {
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error('请选择小于 1 MB 的 WIF 织谱。');
+      const {draft,title} = Loom.fromWIF(await file.text());
+      const entry = imported('import-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8),title,draft);
+      entries.push(entry);
+      buildLibrary();
+      select(entry);
+      el('tile-' + entry.id).scrollIntoView({block:'nearest'});
+      notice('已导入「' + entry.title + '」。');
+    } catch (error) {
+      notice(error.message || '读取织谱失败，请检查 WIF 文件。');
+    }
+  }
+
+  const editor = DraftEditor.mount(el('editor'),{onChange:edit,onNotice:notice});
+  el('detail-open').onclick = () => {
+    el('detail-name').textContent = current.title + ' · 织物细节';
+    Cloth.paint(el('detail-fabric'),current.draft,{columns:28,mode:'cloth',fringe:false});
+    el('detail').showModal();
+  };
+  el('restore').onclick = () => {
+    const base = presets.find(preset => preset.id === current.id);
+    if (base) { edit(copy(base.draft)); el('undo').focus({preventScroll:true}); notice('已恢复原样，可撤销。'); }
+  };
+  el('cloth-mode').onclick = () => { mode = 'cloth'; renderViewer(); };
+  el('structure-mode').onclick = () => { mode = 'structure'; renderViewer(); };
+  el('zoom-in').onclick = () => { zoom++; renderViewer(); };
+  el('zoom-out').onclick = () => { zoom--; renderViewer(); };
+  el('undo').onclick = () => travel(false);
+  el('redo').onclick = () => travel(true);
+  document.addEventListener('keydown',event => {
+    if (event.defaultPrevented || document.querySelector('dialog[open]') || event.target.matches('input,textarea,[contenteditable=true]')) return;
+    if (!event.ctrlKey && !event.metaKey) return;
+    const key = event.key.toLowerCase();
+    if (key === 'z' || key === 'y') {
+      event.preventDefault();
+      travel(key === 'y' || event.shiftKey);
+    }
+  });
+
+  for (const dialog of document.querySelectorAll('dialog')) {
+    dialog.querySelector('.x').onclick = () => dialog.close();
+    dialog.addEventListener('click',event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+  }
+  el('guide-open').onclick = () => el('guide').showModal();
+  el('export-open').onclick = () => {
+    el('export-caption').textContent = current.title + ' · ' + el('repeat').textContent;
+    el('exporter').showModal();
+  };
+  el('import-open').onclick = () => el('wif-file').click();
+  el('wif-file').onchange = event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    importFile(file);
+  };
+  el('wif').onclick = () => download(new Blob([Loom.toWIF(current.draft,current.title)],{type:'text/plain;charset=utf-8'}),'wif');
+  el('png').onclick = async () => {
+    const {title,draft} = current;
+    const columns = Math.round(64 / zooms[zoom]);
+    const button = el('png');
+    button.disabled = true;
+    try {
+      await new Promise(resolve => setTimeout(resolve,30));
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600; canvas.height = 1200;
+      Cloth.paint(canvas,draft,{columns,mode:'cloth',fringe:false});
+      const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+      if (!blob) throw new Error('PNG 编码失败。');
+      download(blob,'png',title);
+    } catch (error) {
+      el('exporter').close();
+      notice(error.message || '导出 PNG 失败。');
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  window.addEventListener('storage',event => {
+    if (event.key !== storageKey || !event.newValue) return;
+    try {
+      const data = JSON.parse(event.newValue);
+      if (data.version === 1 && Array.isArray(data.samples) && mergeSamples(data.samples)) {
+        buildLibrary();
+        render();
+      }
+    } catch (_) { /* Keep the current session if another tab wrote invalid data. */ }
+  });
+
+  load();
+  buildLibrary();
+  render();
+  new ResizeObserver(schedulePreview).observe(el('fabric'));
+  if (initialMessage) notice(initialMessage);
+})();
+</script>
+</body>
+</html>
