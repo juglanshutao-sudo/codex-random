@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <meta name="description" content="找回五格胶片的顺序，听辨遗落的声轨，放映你修好的短片。" />
+    <title>倒片室 · Cutback Room</title>
+    <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./cases.js"></script>
+    <script defer src="./foley.js"></script>
+    <script defer src="./media.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-library" viewBox="0 0 24 24">
+        <path d="M3 4h4v16H3zM10 4h4v16h-4zM16 5l3-1 4 15-3 1z" />
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.5 9a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2-2.5 4M12 16.5v.3" />
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24">
+        <path d="M3 9v6h4l5 4V5L7 9zM16 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12" />
+      </symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9l6 6M22 9l-6 6" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M7 4.5 20 12 7 19.5Z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24">
+        <rect x="5" y="5" width="14" height="14" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24">
+        <path d="M8 5v2m0 4v2m0 4v2m7-14v2m0 4v2m0 4v2" stroke-width="2.6" />
+      </symbol>
+      <symbol id="i-notes" viewBox="0 0 24 24">
+        <path d="M6 5h14v16H6zM4 9h5m-5 4h5m-5 4h5M9 2v5m7-5v5m-4 5h5m-5 4h5" />
+      </symbol>
+      <symbol id="i-film" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="1" />
+        <path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4" /></symbol>
+    </svg>
+    <header class="masthead">
+      <div class="shell mast-inner">
+        <div class="brand">
+          <img src="./assets/mark.svg" width="39" height="33" alt="" /><strong>倒片室</strong
+          ><i>Cutback Room</i>
+        </div>
+        <nav aria-label="工作台工具">
+          <button class="nav-btn" id="library">
+            <svg><use href="#i-library" /></svg>胶片库
+          </button>
+          <span class="nav-rule"></span>
+          <button class="icon-btn" id="sound" aria-label="开启放映声音" title="开启放映声音">
+            <svg><use href="#i-mute" /></svg>
+          </button>
+          <button class="icon-btn" id="help" aria-label="操作指南" title="操作指南">
+            <svg><use href="#i-help" /></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <section aria-labelledby="case-title">
+        <div class="case-head">
+          <div>
+            <div class="accession">
+              <span class="signal"></span><span id="case-reel"></span><span class="sep">/</span
+              ><span>胶片修复档案</span>
+            </div>
+            <div class="title-line">
+              <h1 id="case-title"></h1>
+              <span id="case-english" lang="en"></span>
+            </div>
+          </div>
+          <div class="case-meta"><span id="case-year"></span><span id="case-place"></span></div>
+        </div>
+        <div class="desk">
+          <section class="viewer" aria-label="胶片监看器">
+            <div class="film">
+              <div class="film-edge">
+                <span class="holes"></span><span class="edge-code" id="stock"></span>
+              </div>
+              <div class="screen">
+                <img id="still" alt="" /><button
+                  id="enlarge"
+                  class="screen-hit"
+                  aria-label="放大观察镜头"
+                  title="放大观察镜头"
+                >
+                  <svg><use href="#i-expand" /></svg>
+                </button>
+                <div id="subtitle" hidden></div>
+              </div>
+              <div class="film-edge tail">
+                <span class="edge-code" id="edge-frame"></span><span class="holes"></span>
+              </div>
+            </div>
+            <div class="transport">
+              <button id="play" class="transport-play">
+                <svg><use href="#i-play" /></svg><span>试看剪辑</span>
+              </button>
+              <span class="transport-line"></span>
+              <span class="timecode" id="timecode"></span>
+              <div class="frame-nav">
+                <button id="prev" class="icon-btn" aria-label="上一个镜头">
+                  <svg><use href="#i-left" /></svg></button
+                ><span id="counter"></span
+                ><button id="next" class="icon-btn" aria-label="下一个镜头">
+                  <svg><use href="#i-right" /></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <aside class="log" aria-labelledby="notes-title">
+            <div class="log-head">
+              <div>
+                <span class="small-en">CONTINUITY NOTES</span>
+                <h2 id="notes-title">场记摘录</h2>
+              </div>
+              <div class="note-pager">
+                <button class="icon-btn" id="note-prev" aria-label="上一条场记">
+                  <svg><use href="#i-left" /></svg></button
+                ><span id="note-count"></span
+                ><button class="icon-btn" id="note-next" aria-label="下一条场记">
+                  <svg><use href="#i-right" /></svg>
+                </button>
+              </div>
+              <svg class="note-mark" aria-hidden="true"><use href="#i-notes" /></svg>
+            </div>
+            <p id="synopsis"></p>
+            <ol class="clues" id="clues"></ol>
+          </aside>
+        </div>
+      </section>
+      <section class="timeline" aria-labelledby="timeline-title">
+        <div class="timeline-top">
+          <div>
+            <div class="timeline-heading">
+              <h2 id="timeline-title">剪辑时间线</h2>
+              <span class="small-en">CUT SEQUENCE</span>
+            </div>
+            <p id="edit-hint">拖动镜头调整顺序，或选中后用移位键。</p>
+          </div>
+          <button id="verify" class="primary">
+            <span>核对剪辑</span><svg><use href="#i-next" /></svg>
+          </button>
+        </div>
+        <ol class="strip" id="strip" aria-label="镜头顺序"></ol>
+        <div class="edit-bottom">
+          <div class="move-group">
+            <span id="selection"></span
+            ><button id="move-back" class="move" aria-label="将选中镜头左移">
+              <svg><use href="#i-left" /></svg>左移</button
+            ><button id="move-forward" class="move" aria-label="将选中镜头右移">
+              右移<svg><use href="#i-right" /></svg>
+            </button>
+          </div>
+          <div id="feedback" role="status"></div>
+        </div>
+      </section>
+      <footer><span>CUTBACK ROOM</span><span id="footer-progress"></span></footer>
+    </main>
+    <dialog id="modal">
+      <div class="modal-inner">
+        <button id="dismiss" class="icon-btn dismiss" aria-label="关闭">
+          <svg><use href="#i-close" /></svg>
+        </button>
+        <div id="modal-body"></div>
+      </div>
+    </dialog>
+    <div class="sr" id="announce" role="status"></div>
+    <noscript>请开启 JavaScript 以使用剪辑台。</noscript>
+  </body>
+</html>
