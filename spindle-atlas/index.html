@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="一间离线诡盘动画工坊。给十二格原画排片，在镜窗中试转，再印一张自己的费纳奇镜纸盘。"
+    />
+    <title>转瞬印社 · Spindle Atlas</title>
+    <style>
+      :root {
+  --ink: #202f2a;
+  --muted: #5c6259;
+  --line: #cec9b9;
+  --paper: #f8f6ee;
+  --red: #a23e29;
+  --green: #193e35;
+  --sans: 'Inter', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --serif: 'Instrument Serif', Georgia, 'Noto Serif CJK SC', 'Songti SC', SimSun, serif;
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button {
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #b34c29;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+}
+button > i,
+i[data-icon] {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  flex: none;
+}
+i svg {
+  width: 17px;
+  height: 17px;
+}
+h1,
+h2,
+h3,
+p,
+fieldset {
+  margin: 0;
+}
+.page {
+  width: min(100% - 80px, 1180px);
+  margin: auto;
+}
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.mast {
+  height: 65px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand,
+.help,
+.export,
+.board-label,
+.board-foot > span:last-child,
+.restore {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+.brand-en {
+  font: italic 20px/1 var(--serif);
+  letter-spacing: -0.03em;
+  border-left: 1px solid #acae9e;
+  padding-left: 14px;
+}
+.brand svg {
+  width: 29px;
+  height: 29px;
+  display: block;
+}
+.help {
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 0 9px 12px;
+}
+.help:hover,
+.restore:hover {
+  color: var(--red);
+}
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0 24px;
+  gap: 16px;
+}
+.intro h1 {
+  font: 700 clamp(34px, 3.5vw, 50px) / 1.3 var(--serif);
+  letter-spacing: 0.015em;
+}
+.intro p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 7px;
+  letter-spacing: 0.03em;
+}
+.export {
+  background: var(--green);
+  color: #fff9e9;
+  border: 1px solid var(--green);
+  padding: 11px 18px;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 3px;
+}
+.export:hover,
+.play:hover {
+  filter: brightness(1.12);
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.2vw, 45px);
+  align-items: stretch;
+}
+.plate-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.board {
+  --mat: #e8e2cf;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(0deg, rgba(97, 96, 70, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(97, 96, 70, 0.07) 1px, transparent 1px);
+  background-size: 23px 23px;
+  border: 1px solid #c8c1aa;
+  border-radius: 3px;
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 375px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.board:before,
+.board:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #8f8d7269 0 1px, transparent 1px 11.5px);
+}
+.board:before {
+  top: 0;
+}
+.board:after {
+  bottom: 0;
+}
+.board-meta,
+.board-foot {
+  position: absolute;
+  left: 17px;
+  right: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+  color: #4d5146;
+}
+.board-meta {
+  top: 15px;
+}
+.board-foot {
+  bottom: 15px;
+}
+.board-label,
+.board-foot > span:last-child {
+  gap: 6px;
+  font-size: 12px;
+}
+.board .mono {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+.small-rule {
+  width: 14px;
+  height: 2px;
+  background: var(--red);
+}
+.board-foot i svg {
+  width: 15px;
+  height: 15px;
+}
+.disc-control {
+  position: relative;
+  width: min(81%, 407px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  border-radius: 50%;
+  margin: 16px 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.disc-control:active {
+  cursor: grabbing;
+}
+#disc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(1px 4px 2px #363c323b);
+  will-change: transform;
+}
+.collection {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0 0;
+}
+.collection-label {
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.plate-choices,
+.strides {
+  display: flex;
+  gap: 5px;
+}
+.plate-choices button {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  line-height: 1.3;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.plate-choices button:hover,
+.strides button:hover,
+.pose-tools button:hover,
+.step:hover {
+  background: #eae6d7;
+}
+.plate-choices button[aria-pressed='true'] {
+  border-color: var(--green);
+  color: var(--green);
+  background: #e7ebdb;
+  box-shadow: inset 0 0 0 0.5px var(--green);
+}
+.swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+}
+.plate-choices [data-plate='moth'] .swatch {
+  background: #527b65;
+}
+.plate-choices [data-plate='jelly'] .swatch {
+  background: #60778e;
+}
+.plate-choices [data-plate='hare'] .swatch {
+  background: #a36744;
+}
+.observer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.spec-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.plate-number {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--red);
+  font-weight: 700;
+}
+.spec-title h2 {
+  font: 700 30px/1.4 var(--serif);
+  margin-top: 2px;
+}
+.spec-title #spec-latin {
+  padding-bottom: 4px;
+  color: var(--muted);
+  font: italic 16px/1.2 var(--serif);
+}
+.glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  min-height: 160px;
+  height: clamp(157px, 13vw, 185px);
+  background: var(--green);
+  color: #fff8db;
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #fff5cb26;
+  pointer-events: none;
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, #07181040);
+  z-index: -1;
+  pointer-events: none;
+}
+.glass-label,
+.glass-count {
+  position: absolute;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.035em;
+}
+.glass-label {
+  left: 24px;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #eee7cc;
+}
+.lens-icon {
+  width: 11px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 45%;
+  display: grid;
+  place-items: center;
+}
+.lens-icon:after {
+  content: '';
+  width: 3px;
+  height: 3px;
+  border-radius: 100%;
+  background: currentColor;
+}
+.glass-count {
+  right: 24px;
+  bottom: 23px;
+  font-size: 12px;
+}
+.glass svg {
+  height: 90%;
+  width: 58%;
+  overflow: visible;
+}
+.transports {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 7px;
+  margin-top: 10px;
+}
+.transports button {
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+}
+.step {
+  border: 1px solid var(--line);
+}
+.play {
+  font-size: 15px;
+  font-weight: 650;
+  background: var(--red);
+  color: #fff9e9;
+  gap: 9px;
+}
+.play svg {
+  width: 15px;
+  height: 15px;
+}
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  margin: 15px 0 14px;
+}
+.speed label,
+.arrange legend {
+  font-weight: 650;
+}
+.speed input {
+  flex: 1;
+  min-width: 25px;
+  accent-color: var(--green);
+  height: 22px;
+  margin: 0;
+  cursor: pointer;
+}
+.speed output {
+  font: 13px var(--mono);
+  white-space: nowrap;
+  color: var(--green);
+}
+.arrange {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.arrange legend {
+  font-size: 14px;
+  padding: 0;
+  margin-bottom: 7px;
+}
+.strides {
+  gap: 0;
+  border: 1px solid #c6c5b4;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.strides button {
+  flex: 1;
+  font-size: 14px;
+  padding: 6px 0;
+  border-right: 1px solid var(--line);
+}
+.strides button:last-child {
+  border: 0;
+}
+.strides button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--paper);
+}
+.strides button:focus-visible {
+  outline-offset: -3px;
+}
+.arrange p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+  color: var(--muted);
+}
+.editing {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0 18px;
+}
+.strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.strip-head h2 {
+  font: 700 22px/1.3 var(--serif);
+}
+.restore {
+  gap: 6px;
+  font-size: 13px;
+  padding: 6px 0 6px 10px;
+}
+.restore:disabled {
+  opacity: 0.55;
+}
+.frames {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+}
+.frame {
+  position: relative;
+  border: 1px solid #c6c7b7;
+  border-radius: 2px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 3px 0;
+  line-height: 1;
+}
+.frame svg {
+  width: 100%;
+  height: clamp(31px, 4.2vw, 58px);
+  display: block;
+  border-radius: 1px;
+}
+.frame span {
+  font: 11px var(--mono);
+  padding: 4px 0;
+  color: var(--muted);
+}
+.frame[aria-current='true'] {
+  border-color: var(--red);
+  background: #f7e2ca;
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+.frame[aria-current='true'] span {
+  color: var(--red);
+  font-weight: bold;
+}
+.frame:hover {
+  border-color: var(--red);
+}
+.pose-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.pose-tools strong {
+  font-weight: 650;
+}
+.pose-tools button {
+  border: 1px solid var(--line);
+  width: 31px;
+  height: 28px;
+  line-height: 1;
+  border-radius: 2px;
+  font-size: 17px;
+}
+.pipe {
+  width: 1px;
+  height: 13px;
+  background: var(--line);
+  margin: 0 2px;
+}
+.pose-hint {
+  color: var(--muted);
+  margin-left: 3px;
+}
+dialog {
+  max-width: min(510px, calc(100% - 28px));
+  max-height: 88dvh;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  padding: 26px 30px;
+  box-shadow: 0 12px 60px #152a2090;
+}
+dialog::backdrop {
+  background: #1a2927a8;
+}
+.guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.guide-head h2 {
+  font: 700 25px var(--serif);
+}
+#help-close {
+  font-size: 24px;
+  line-height: 1;
+  border: 1px solid var(--line);
+  width: 32px;
+  height: 32px;
+}
+dialog h3 {
+  margin-top: 18px;
+  font-size: 16px;
+}
+dialog p {
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 9px 0;
+}
+.notice {
+  position: fixed;
+  bottom: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 3px;
+  font-size: 14px;
+  text-align: center;
+  width: max-content;
+  max-width: 90%;
+  box-shadow: 0 2px 7px #172a2329;
+  z-index: 3;
+}
+.notice:empty {
+  display: none;
+}
+@media (min-width: 1500px) {
+  .intro {
+    padding: 32px 0;
+  }
+  .disc-control {
+    width: 425px;
+  }
+  .board {
+    min-height: 455px;
+  }
+}
+@media (max-width: 960px) {
+  .page {
+    width: calc(100% - 48px);
+  }
+  .bench {
+    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  .collection {
+    gap: 8px;
+  }
+  .plate-choices {
+    gap: 3px;
+  }
+  .plate-choices button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .collection-label {
+    display: none;
+  }
+  .disc-control {
+    width: 92%;
+  }
+  .board-meta,
+  .board-foot {
+    left: 10px;
+    right: 10px;
+  }
+  .spec-title h2 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 680px) {
+  .page {
+    width: calc(100% - 32px);
+    max-width: 510px;
+  }
+  .mast {
+    height: 54px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .brand-en {
+    font-size: 17px;
+    padding-left: 9px;
+  }
+  .brand svg {
+    width: 23px;
+    height: 23px;
+  }
+  .help {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .intro {
+    padding: 20px 0 16px;
+    align-items: flex-start;
+  }
+  .intro h1 {
+    font-size: 31px;
+  }
+  .intro p {
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 5px;
+    letter-spacing: 0;
+  }
+  .export {
+    margin-top: 3px;
+    padding: 9px;
+    font-size: 12px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .export i svg {
+    width: 14px;
+    height: 14px;
+  }
+  .bench {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+  }
+  .board {
+    min-height: 0;
+    aspect-ratio: 1.23;
+  }
+  .disc-control {
+    width: 74%;
+    margin: 5px 0;
+  }
+  .board-meta {
+    top: 12px;
+  }
+  .board-foot {
+    bottom: 12px;
+  }
+  .board-foot > span:last-child {
+    font-size: 11px;
+  }
+  .collection {
+    gap: 10px;
+    padding-top: 9px;
+    justify-content: flex-start;
+  }
+  .collection-label {
+    display: block;
+    font-size: 12px;
+  }
+  .plate-choices {
+    gap: 4px;
+  }
+  .plate-choices button {
+    padding: 7px 8px;
+  }
+  .spec-title {
+    margin-bottom: 9px;
+  }
+  .plate-number {
+    font-size: 11px;
+  }
+  .glass {
+    height: 167px;
+  }
+  .transports button {
+    min-height: 42px;
+  }
+  .speed {
+    margin: 12px 0;
+  }
+  .editing {
+    margin-top: 18px;
+  }
+  .frames {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .frame svg {
+    height: 36px;
+  }
+  .pose-tools {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pose-hint {
+    margin-left: 0;
+    font-size: 12px;
+  }
+  .strides button {
+    padding: 8px 0;
+  }
+}
+@media (max-width: 380px) {
+  .page {
+    width: calc(100% - 24px);
+  }
+  .brand-en {
+    font-size: 15px;
+  }
+  .collection {
+    gap: 4px;
+  }
+  .plate-choices button {
+    padding: 7px;
+  }
+  .swatch {
+    width: 6px;
+    height: 6px;
+  }
+  .intro h1 {
+    font-size: 28px;
+  }
+  .pose-hint {
+    flex-basis: 100%;
+    margin-top: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.disc-control::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 4px);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 7px solid var(--red);
+}
+#mobile-transport:empty,
+#desk-transport:empty {
+  display: none;
+}
+@media (max-width: 680px) {
+  .pose-tools button {
+    width: 44px;
+    height: 44px;
+  }
+  .pose-hint {
+    flex-basis: 100%;
+    margin-top: 2px;
+  }
+  .transports {
+    margin-top: 8px;
+  }
+  .spec-title {
+    margin-top: 2px;
+  }
+  .speed {
+    margin-top: 10px;
+  }
+  .disc-control::before {
+    top: -1px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="mast">
+        <div class="brand">
+          <span id="printer-mark" aria-hidden="true"></span><span>转瞬印社</span
+          ><span class="brand-en" lang="en">Spindle Atlas</span>
+        </div>
+        <button type="button" id="help" class="help"><i data-icon="book"></i>运转原理</button>
+      </header>
+      <main>
+        <div class="intro">
+          <div>
+            <h1>诡盘动画工坊</h1>
+            <p>把十二个姿态排成一圈，在镜中看见动作。</p>
+          </div>
+          <button type="button" id="export" class="export">
+            <i data-icon="download"></i>导出 A4 纸盘
+          </button>
+        </div>
+        <div class="bench">
+          <section class="plate-section" aria-label="盘片工作台">
+            <div class="board" id="board">
+              <div class="board-meta">
+                <span class="board-label"><b class="small-rule"></b>盘面</span
+                ><span class="mono">Ø 180 MM</span>
+              </div>
+              <div
+                id="disc-control"
+                class="disc-control"
+                role="slider"
+                tabindex="0"
+                aria-label="转动盘面选择画格"
+                aria-valuemin="1"
+                aria-valuemax="12"
+                aria-valuenow="1"
+              >
+                <svg id="disc" viewBox="-250 -250 500 500" aria-hidden="true"></svg>
+              </div>
+              <div class="board-foot">
+                <span id="plate-catalog" class="mono"></span
+                ><span><i data-icon="rotate"></i>拖动转盘</span>
+              </div>
+            </div>
+            <div id="mobile-transport"></div>
+            <div class="collection" role="group" aria-label="选择盘片">
+              <span class="collection-label">盘片库</span>
+              <div class="plate-choices">
+                <button type="button" data-plate="moth"><span class="swatch"></span>月神蛾</button
+                ><button type="button" data-plate="jelly">
+                  <span class="swatch"></span>海月水母</button
+                ><button type="button" data-plate="hare">
+                  <span class="swatch"></span>奔跑的野兔
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="observer" aria-labelledby="spec-name">
+            <div class="spec-title">
+              <div>
+                <div class="plate-number mono" id="spec-number"></div>
+                <h2 id="spec-name"></h2>
+              </div>
+              <div id="spec-latin" lang="en"></div>
+            </div>
+            <div class="glass" id="glass">
+              <div class="glass-label"><span class="lens-icon"></span>镜中观察</div>
+              <svg id="sample" viewBox="-53 -48 106 96" aria-hidden="true"></svg>
+              <div class="glass-count mono"><span id="current-cell">01</span> / 12</div>
+            </div>
+            <div id="desk-transport">
+              <div class="transports">
+                <button type="button" id="prev" class="step" aria-label="上一格">
+                  <i data-icon="prev"></i></button
+                ><button type="button" id="play" class="play" aria-pressed="false">
+                  <i data-icon="play"></i><span>试转纸盘</span></button
+                ><button type="button" id="next" class="step" aria-label="下一格">
+                  <i data-icon="next"></i>
+                </button>
+              </div>
+            </div>
+            <div class="speed">
+              <label for="rpm">转速</label
+              ><input id="rpm" type="range" min="10" max="60" step="1" value="35" /><output
+                for="rpm"
+                id="rpm-out"
+              ></output>
+            </div>
+            <fieldset class="arrange">
+              <legend>排片方式</legend>
+              <div class="strides">
+                <button type="button" data-stride="1">顺行</button
+                ><button type="button" data-stride="2">跳格</button
+                ><button type="button" data-stride="11">逆行</button
+                ><button type="button" data-stride="12">定格</button>
+              </div>
+              <p id="rule-desc"></p>
+            </fieldset>
+          </section>
+        </div>
+        <section class="editing" aria-labelledby="frames-heading">
+          <div class="strip-head">
+            <h2 id="frames-heading">画格校样</h2>
+            <button type="button" id="restore" class="restore">
+              <i data-icon="reset"></i>恢复顺行
+            </button>
+          </div>
+          <div id="frames" class="frames" role="group" aria-label="选择要观察或修改的画格"></div>
+          <div class="pose-tools">
+            <span>第 <strong id="edit-cell" class="mono">01</strong> 格</span
+            ><span class="pipe"></span
+            ><span>姿态 <strong id="current-pose" class="mono">01</strong></span
+            ><button
+              type="button"
+              id="pose-prev"
+              aria-label="换成上一个姿态"
+              title="换成上一个姿态"
+            >
+              −</button
+            ><button
+              type="button"
+              id="pose-next"
+              aria-label="换成下一个姿态"
+              title="换成下一个姿态"
+            >
+              ＋</button
+            ><span class="pose-hint">选中一格，用 − 或 ＋ 更换姿态。</span>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="guide-head">
+        <h2 id="guide-title">纸盘怎样动起来？</h2>
+        <button type="button" id="help-close" aria-label="关闭说明">×</button>
+      </div>
+      <p>
+        诡盘也叫费纳奇镜。它把动作分成一圈静止的图像。每当一道狭缝掠过眼前，你便能在镜中短暂看见下一幅画。这里的镜窗把每次看到的姿态保留到下一次取样。
+      </p>
+      <h3>先试一次定格</h3>
+      <p>
+        选「定格」并试转。盘仍在转，镜中的姿态却保持不动。再选「逆行」并试转，盘沿同一方向转，动作的顺序变了。
+      </p>
+      <h3>把它做成纸玩具</h3>
+      <p>
+        导出 A4 纸盘，用浏览器打开 SVG，按实际大小（100%）打印。用印张上的 50
+        毫米标尺核对尺寸。将纸贴在不透光的薄卡上，剪出圆周和十二道狭缝，在中心装可自由转动的纸扣轴。
+      </p>
+      <p>
+        将印面朝向镜子，从盘背透过上方狭缝看镜中图案。从背面看顺时针转动，可得到预览中的姿态顺序。
+      </p>
+    </dialog>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <script>
+      (() => {
+  'use strict';
+
+  const cellCount = 12;
+
+  function wrap(index) {
+    return ((index % cellCount) + cellCount) % cellCount;
+  }
+
+  function sequence(stride) {
+    return Array.from({ length: cellCount }, (_, index) => wrap(index * stride));
+  }
+
+  function positionAfter(startPosition, elapsedMs, rpm) {
+    return startPosition + elapsedMs * rpm * cellCount / 60000;
+  }
+
+  // Integer positions put the middle of a printed sector at the top.
+  // The slit between two adjacent sectors crosses at the half-integer.
+  function cellAt(position) {
+    return wrap(Math.floor(position + 0.5));
+  }
+
+  function replacePose(sequence, cell, pose) {
+    const updated = sequence.slice();
+    updated[wrap(cell)] = wrap(pose);
+    return updated;
+  }
+
+  const model = { wrap, sequence, positionAfter, cellAt, replacePose };
+  globalThis.SA_Model = model;
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = model;
+  }
+})();
+
+(() => {
+  "use strict";
+
+  // The right wings are drawn at full extension. Each pair hinges independently
+  // at the thorax, so the hindwing and its long tail trail the forewing.
+  const ink = "#253d36";
+  const cream = "#eee0ae";
+  const gold = "#cbab6b";
+  const rose = "#c47e68";
+
+  function line(d, color, width) {
+    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
+  function area(d, color, outline, width) {
+    const edge = outline ? ` stroke="${outline}" stroke-width="${width}" stroke-linejoin="round"` : "";
+    return `<path d="${d}" fill="${color}"${edge}/>`;
+  }
+
+  // A crescent of pale scales wraps around each translucent wing spot.
+  function ocellus(x, y, size, angle) {
+    return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})">
+      ${area("M-4.05 .3C-3.85-2.3-1.8-4.05 .6-4.15C3.05-4.15 4.25-2.25 3.95 .05C3.55 2.65 1.05 4.05-1.35 3.4C-2.95 3-4.3 1.95-4.05 .3Z", gold, ink, .28)}
+      ${area("M-3.4 .25C-3.2-2.05-1.1-3.6 .8-3.48C2.83-3.42 3.55-1.6 3.15 .15C2.7 2.08 .9 3.08-1 2.7C-2.8 2.37-3.6 1.37-3.4 .25Z", ink)}
+      ${area("M-2.5 .25C-2.35-1.25-1.02-2.6 .46-2.55C1.75-2.5 2.37-1.4 2.12 .02C1.86 1.43 .56 2.44-.91 2.1C-2.08 1.81-2.68 1.08-2.5 .25Z", rose)}
+      ${area("M-1.63 .45C-1.59-.72-.63-1.88 .53-1.92C1.45-1.92 1.78-1.08 1.49-.02C1.1 1.23 .08 1.63-.75 1.48C-1.24 1.37-1.65 .95-1.63 .45Z", "#e3d9b1")}
+      ${line("M-2.54 .8Q-2.81-.97-1.26-2.3", "#f4e5bd", .38)}
+    </g>`;
+  }
+
+  const hindwing =
+    area("M1.5-3.8C7.5-8.5 21.1-8.2 30.8-5.8C34.2-3.5 34.2 2.4 31.8 7.5C30.1 11.5 27.3 14.9 23.9 17.4C19.5 20.7 17.4 25.9 17 31.2C16.6 36.1 17.5 40.9 19.25 43.2C15.5 42 12.4 36.3 12.2 31.2C12 26.7 13.2 21.7 12.2 20.8C11.6 20.1 10.6 21.25 9.25 20.8C7.55 20.3 7.6 19 6.45 18.6C3.45 17.5 2.1 13.45 1.8 9.1Z", "#9ebc8a", ink, .65) +
+    area("M2.25-3.3C10.6-7.9 23.8-6.95 30.3-5.05C30.7-.05 27.5 5.2 22.2 9.4C15.1 15.1 8.5 17.2 4.15 14.5C2.8 12.3 2.5 8.3 2.25-3.3Z", "#bfd19d") +
+    area("M32.2-3C33.2 2.6 29.8 10.1 23.4 15.3C18.9 19.1 16.4 23.1 15.8 30.9C15.6 34.9 16.2 38 17.5 40.2C15.1 37.6 14.15 34.55 14.25 30.75C14.4 25.1 15.8 19.1 19.2 16C14.7 18.75 10.2 20 6.9 17.5C12.2 18.25 18.2 14.8 23.45 10.5C27.7 7 30.7 2.7 32.2-3Z", "#d0c885") +
+    line("M5.15 15.95Q10.6 20.05 18.95 14.9Q26.8 10.2 30.7 2.6M14.62 30.3Q14.4 35.75 17.4 40.45", "#738c68", .55) +
+    line("M3.15 1Q12.2 4.15 24.2-.25M4.25 2.8Q12.85 5.75 30.4 2.5M4 3.7Q12.55 7.8 29 6.85M5.3 5.7Q14.8 10 26.3 10.55M5.1 6.65Q12.3 12.5 21.8 14.7M4.35 7.3Q9.1 14.75 15.55 17.45M4 8.35Q6.15 14.65 9.2 17.45", "#819d79", .38) +
+    line("M5.35 5.45Q15 9.55 25.7 10.05M4.6 7Q8.95 13.8 15.2 16.8M12.85 21.25Q14.05 23.75 13.5 27.8", "#e2dca0", .36) +
+    line("M10.3 18.1l-.1 1M11.5 17.9l.1 1M12.7 17.5l.25 .92M21.1 15.4l.65 .85M22.4 14.42l.7 .85M23.8 13.35l.7 .82M25 12.3l.8 .7M26.3 10.98l.82 .66M27.5 9.55l.78 .62M28.6 8.15l.76 .58", "#6d8061", .34) +
+    ocellus(18.75, 5.7, .98, 21);
+
+  const forewing =
+    area("M1.1-7.4C6.45-10.85 14.8-14.2 23.6-17.75C32.4-21.25 41.9-25.15 46.6-26C45.3-22.65 45.85-18.85 44.05-14.5C42.8-11.3 40.35-8.7 38-5.7C35.15-2.25 31.65 .55 28.3 2.6C25.65 4.12 23.7 4.03 21.45 3.63C18.55 4.85 16.62 3.7 14.9 3.62C12.05 3.92 10.37 2.78 8.45 2.2C5.3 1.25 3.35-.45 1.6-2.15Z", "#c4d0a2", ink, .75) +
+    area("M2.55-6.55C16.8-10.85 29.85-19 45.35-25.1C38.35-18.6 31.45-13.55 21.95-9.35C14.55-6.1 8.7-3.72 2.9-3.5Z", "#d7d9aa") +
+    area("M46.15-25.15C44.9-21.5 45.38-17.6 43.28-13.7C40.95-9.2 35.2-2.67 28.8 1.62C25.6 3.62 23.3 3.75 21.25 3.02C18.46 4.38 15.85 2.92 14.82 3.02C10.7 3.3 7.8 .75 4.85-.45C15.08 2.56 24.15 1.1 31.65-4.25C37.6-8.45 42.25-15.1 46.15-25.15Z", "#93a681") +
+    area("M2-7.2C15-15 35.3-23 46.35-25.95C43.2-24.18 39.1-22.4 35.4-20.75C24.35-16.3 14.85-11.35 3.15-5.6Z", "#554a43") +
+    line("M4.25-6.75C18.05-13.65 34.45-21.27 44.8-24.9", "#c68f75", .7) +
+    line("M6.03-.52Q17.2 4.4 28.85-1.5Q36.18-5.15 42.62-17.05", "#eee0aa", .74) +
+    line("M3.1-4.7Q15.1-8.25 23.15-14.3Q30-17.12 43.65-23.3M7-5Q20.55-8.5 30-13.7L44.7-21.4M5.1-4.3Q12.25-4.8 20.75-8.35Q29.75-9.4 43.9-18.05M19.6-7.85Q30.08-8.55 41.75-13.5M3.65-3.6Q10.2-4.5 17.85-3.72Q29.2-4.25 37.6-7.77M5.65-2.85Q14.25-3.12 22.2-.25Q27.35-.3 31.45-1.85M5.35-2.95Q13.7-.9 16.7 1.5", "#8b9a77", .41) +
+    line("M3.95-4.95Q13.55-7.25 20.7-12.2M18.9-3.2Q28.4-3.65 36.5-6.85M22.55-.83Q27.45-.68 31.15-2.32", "#e8dca9", .34) +
+    area("M16-12.55Q17.35-10.3 20.4-8.1L21-8.6Q18.9-11.26 18.55-13.65Z", "#827260") +
+    line("M17.7-12.65Q18.35-10.5 20.65-8.65", gold, .52) +
+    ocellus(20.5, -7.95, .67, 34) +
+    line("M21.2 1.9l.16 .62M22.4 1.55l.25 .7M23.6 1.28l.38 .82M24.95 .78l.4 .8M26.25 .28l.44 .82M27.55-.24l.49 .74M28.85-.85l.5 .72M30.25-1.65l.5 .7M31.45-2.45l.53 .67M32.55-3.23l.54 .6M33.7-4.2l.51 .55M34.85-5.3l.53 .56M36-6.5l.52 .56M37.15-7.85l.5 .5M38.2-9.15l.5 .46", "#667a64", .31);
+
+  // Pectinate antennae with leaflets on both sides of a curved central shaft.
+  const antenna =
+    area("M.75-10.55C4.4-15.15 8.1-21.4 14.1-23.7C11.15-21.2 11.2-17.62 7.4-15.6C4.55-14.05 2.85-12.45 1.45-10.45Z", "#aa8757") +
+    line("M.75-10.5Q7.2-20.05 14.25-23.75", "#d8bc83", .51) +
+    line("M3.25-14.05l.38-1.34M4.35-15.55l.52-1.65M5.55-17.07l.76-1.98M6.95-18.65l.72-1.73M8.45-20.05l.81-1.52M10.05-21.3l.95-1.35M3.55-14.24l1.6-.42M4.65-15.65l2.08-.67M5.85-17.1l2.75-.94M7.2-18.62l2.65-1.05M8.8-20.15l2.15-.83M10.3-21.53l1.85-.85", cream, .29);
+
+  const body =
+    area("M-2.1-.45Q-3.25 5.65-2.28 12.35Q-1.55 17.15 0 18.6Q2.25 16.35 2.62 11.1Q3.05 5.45 2.05-.45Z", "#d1b984", ink, .55) +
+    line("M-2.16 4.1Q-.5 5.27 2.32 4.45M-2.37 6.8Q-.37 8.05 2.35 7.15M-2.24 9.68Q-.33 10.8 2.2 9.97M-1.94 12.37Q-.27 13.5 1.85 12.75M-1.33 14.8Q.04 15.6 1.2 15.12", "#9b835b", .47) +
+    area("M-.2-11.55C-2.35-11.75-3.45-10.7-3.3-8.9L-4.58-7.48L-3.8-7.2L-4.65-5.4L-3.86-5.58L-4.4-3.5L-3.55-3.7L-3.85-1.6L-3.1-1.75L-2.8 .55L-2.05 .32L-1.52 2.05L-.8 1.6L.1 2.6L.9 1.48L1.55 1.85L2.13 .3L2.88 .55L3.15-1.62L3.8-1.4L3.57-3.65L4.25-3.55L3.85-5.52L4.45-5.35L3.78-7.15L4.35-7.38L3.03-8.95C3.05-10.75 1.9-11.72-.2-11.55Z", cream, "#574e40", .4) +
+    area("M-3.45-7.2Q0-9 3.5-7.2L3.92-6.15Q.25-7.68-3.9-6.12Z", "#b78169") +
+    line("M-2.7-5.46l.12 1.9M-1.56-5.08l.29 2.6M-.5-5.2l.3 2.5M.72-5.13l.17 2.8M1.85-5.31l-.17 2.28M2.96-5.17l-.35 1.78M-.82-1.5l.32 1.6M.68-1.6L.65.1", "#c7b589", .33) +
+    line("M-2.85-9.5l.32-.7M2.84-9.5l-.32-.7", ink, .75);
+
+  function render(frame) {
+    const phase = frame * Math.PI / 6;
+    const spread = (1 + Math.cos(phase)) / 2;
+    const back = (1 + Math.cos(phase - .38)) / 2;
+    const foreWidth = .255 + .745 * spread;
+    const hindWidth = .345 + .655 * back;
+    const foreSweep = -.18 * (1 - spread) + .185 * Math.sin(phase);
+    const hindSweep = -.085 * (1 - back) + .12 * Math.sin(phase - .38);
+    function pair(wing, width, sweep) {
+      const w = width.toFixed(4);
+      const s = sweep.toFixed(4);
+      return `<g transform="matrix(${w} ${s} 0 1 0 0)">${wing}</g><g transform="matrix(-${w} ${s} 0 1 0 0)">${wing}</g>`;
+    }
+    return `<g transform="translate(0 ${(-3 + .48 * Math.sin(phase)).toFixed(3)})">${pair(hindwing, hindWidth, hindSweep)}${pair(forewing, foreWidth, foreSweep)}${antenna}<g transform="scale(-1 1)">${antenna}</g>${body}</g>`;
+  }
+
+  const poses = Array.from({ length: 12 }, (_, frame) => render(frame));
+  globalThis.SA_moth = function (poseIndex) {
+    const index = Number.isFinite(poseIndex) ? Math.trunc(poseIndex) : 0;
+    return poses[((index % poses.length) + poses.length) % poses.length];
+  };
+})();
+
+(() => {
+  const round = value => Number(value.toFixed(2));
+  const point = ([x, y]) => round(x) + ',' + round(y);
+  const phase = value => ((Math.trunc(Number(value) || 0) % 12) + 12) % 12;
+  const path = (d, attributes = '') => '<path d="' + d + '" ' + attributes + '/>';
+  const line = (d, color, width) =>
+    path(d, 'fill="none" stroke="' + color + '" stroke-width="' + width + '"');
+
+  // Hip, shoulder, skull, two ear tips, then the joints of each visible leg.
+  // The feet remain on the same ground line through compression and toe-off.
+  const gallop = [
+    [[-17,7],[6,8],[15,0],[6,-29],[-5,-21],[-5,17],[-22,24],[-6,25],[6,16],[12,24],[20,25]],
+    [[-15,10],[5,11],[14,4],[1,-24],[-11,-15],[-4,19],[-21,24],[-3,25],[6,19],[13,25],[22,25]],
+    [[-15,8],[7,3],[17,-5],[0,-31],[-10,-22],[-7,17],[-25,21],[-14,25],[9,12],[17,16],[24,13]],
+    [[-14,0],[10,-6],[21,-11],[-1,-32],[-10,-24],[-14,9],[-32,15],[-40,21],[14,3],[24,0],[31,-3]],
+    [[-12,-5],[12,-7],[23,-10],[-1,-28],[-9,-20],[-20,0],[-35,7],[-46,10],[18,-1],[33,-5],[44,-7]],
+    [[-13,-6],[12,-4],[24,-6],[0,-25],[-7,-17],[-20,4],[-34,4],[-44,7],[18,2],[32,6],[42,8]],
+    [[-16,-6],[9,0],[20,-1],[-1,-24],[-10,-20],[-15,6],[-29,9],[-37,13],[14,8],[25,17],[34,19]],
+    [[-18,-5],[6,4],[17,4],[1,-24],[-9,-21],[-9,7],[-22,12],[-19,18],[10,13],[17,24],[26,25]],
+    [[-19,-3],[4,7],[15,6],[6,-23],[-4,-22],[-6,8],[-17,17],[-4,23],[6,15],[11,24],[20,25]],
+    [[-18,0],[3,8],[14,5],[10,-25],[0,-23],[-2,12],[-12,20],[4,24],[5,16],[5,23],[13,24]],
+    [[-16,3],[4,7],[14,2],[13,-29],[1,-24],[-2,14],[-14,23],[2,25],[4,15],[4,20],[11,20]],
+    [[-16,5],[5,7],[15,0],[11,-30],[-2,-23],[-3,16],[-19,24],[-3,25],[5,16],[8,22],[16,23]]
+  ];
+
+  const fur = {
+    ink: '#503128', shadow: '#ae6540', body: '#df9a58',
+    light: '#f5cf92', paper: '#ffe3ae', cut: '#925332'
+  };
+
+  function longEar(base, tip, width, front) {
+    const dx = tip[0] - base[0], dy = tip[1] - base[1];
+    const length = Math.hypot(dx, dy);
+    const nx = -dy / length, ny = dx / length;
+    const earPoint = (t, w) => point([base[0] + t*dx + w*nx, base[1] + t*dy + w*ny]);
+    const outline = 'M' + earPoint(0,-1.7) + 'Q' + earPoint(.52,-width) + ' ' +
+      earPoint(1,0) + 'Q' + earPoint(1.07,2) + ' ' + earPoint(.88,2.6) +
+      'Q' + earPoint(.35,width) + ' ' + earPoint(0,2.1) + 'Z';
+    const inside = 'M' + earPoint(.13,.1) + 'Q' + earPoint(.53,-1.5) + ' ' +
+      earPoint(.9,.3) + 'Q' + earPoint(.52,2.35) + ' ' + earPoint(.13,.1) + 'Z';
+    return path(outline, 'fill="' + (front ? fur.light : fur.shadow) + '"') +
+      path(inside, 'fill="' + (front ? fur.cut : fur.ink) + '" stroke="none"');
+  }
+
+  // A smooth tapered outline, articulated at the knee, hock and toes.
+  function limb(joints, widths, color, far) {
+    const spans=[];
+    for(let i=1;i<joints.length;i++) {
+      const a=joints[i-1], b=joints[i], ra=widths[i-1], rb=widths[i];
+      const dx=b[0]-a[0], dy=b[1]-a[1], length=Math.hypot(dx,dy) || 1;
+      const nx=-dy/length, ny=dx/length;
+      const edge=(p,r)=>point([p[0]+r*nx,p[1]+r*ny]);
+      spans.push('M'+edge(a,ra)+'L'+edge(b,rb)+'A'+rb+','+rb+' 0 0 0 '+edge(b,-rb)+
+        'L'+edge(a,-ra)+'A'+ra+','+ra+' 0 0 0 '+edge(a,ra)+'Z');
+    }
+    // Paint the outlined segments together, then cover their internal seams.
+    const outline=spans.map(d=>path(d)).join('');
+    return '<g fill="'+color+'" stroke-width="'+(far ? .8 : 1)+'">'+outline+
+      '<g stroke="none">'+outline+'</g></g>';
+  }
+
+  function bodyAt(hip, shoulder, content) {
+    const dx=shoulder[0]-hip[0], dy=shoulder[1]-hip[1], len=Math.hypot(dx,dy);
+    const transform = [dx/26,dy/26,-dy/len,dx/len,...hip].map(round).join(' ');
+    return '<g transform="matrix('+transform+')">'+content+'</g>';
+  }
+
+  globalThis.SA_hare = function SA_hare(poseIndex) {
+    const i=phase(poseIndex);
+    const [hip,shoulder,skull,ear,farEar,knee,hock,hindToe,elbow,wrist,foreToe]=gallop[i];
+    const [hx,hy]=hip, [sx,sy]=shoulder, [cx,cy]=skull;
+    const shift=([x,y],dx,dy)=>[x+dx,y+dy];
+    const next=gallop[(i+1)%12];
+    const farHind=[hip,shift(next[5],-2,-1),shift(next[6],1,-3),shift(next[7],3,-3)];
+    const farFore=[shoulder,shift(next[8],-2,-1),shift(next[9],-4,-2),shift(next[10],-4,-2)];
+    const torso=path('M-10,2C-12,-7 -7,-13 1,-13C10,-14 16,-8 23,-7Q29,-8 32,-4Q35,3 29,8Q26,12 19,9Q13,7 7,10C-2,14 -10,12 -10,2Z','fill="'+fur.body+'"')+
+      path('M-9,4Q-5,11 3,8Q10,4 15,6Q23,11 29,6Q27,12 19,9Q13,7 7,10Q-4,15 -9,6Z','fill="'+fur.light+'" stroke="none"')+
+      line('M-7,-4Q-3,-12 5,-10M-5,-3Q-1,-10 5,-8M7,-10l3,1.5M13,-8l2,1M16,-7l2,1',fur.cut,.7)+
+      line('M-5,-7Q-1,-12 3,-11M6,-8.9l2.6,1.2M11,-7.9l1.9,1M18,-6l2,1M7,6.5l1.7,-.9M11,5.8l1.8,-.5',fur.light,.75);
+    const tail=bodyAt(hip,shoulder,
+      path('M-7,1Q-12,0 -17,-4Q-19,-1 -17,2L-19,2Q-17,9 -8,8Z','fill="'+fur.paper+'"')+
+      line('M-16,3l4,2M-15,5l3,1',fur.cut,.65));
+    const neck=path('M'+point([sx-3,sy-5])+'Q'+point([sx+1,sy-6])+' '+point([cx-5,cy-6])+
+      'L'+point([cx+3,cy+3])+'Q'+point([sx+8,sy+3])+' '+point([sx+4,sy+7])+'Z','fill="'+fur.body+'"');
+    const face=path('M-7,-1Q-8,-7 -3,-8Q1,-10 5,-7Q8,-5 9,-2L12,0Q15,1 12,3L9,4Q6,7 2,6L-1,8Q-1,6 -4,6L-3,4Q-7,4 -7,-1Z','fill="'+fur.light+'"')+
+      path('M-6,2Q-1,5 3,2Q6,0 11,1L13,1Q13,4 9,4Q4,8 0,5L-2,6Z','fill="'+fur.paper+'" stroke="none"')+
+      path('M-3,-5Q1,-8 5,-5Q1,-6 -3,-3Z','fill="'+fur.cut+'" stroke="none"')+
+      path('M-.3,-3Q1,-5.4 3.5,-3.4Q2.6,-.7 .5,-1.5Z','fill="'+fur.ink+'" stroke="none"')+
+      '<circle cx="2.1" cy="-3.35" r=".5" fill="'+fur.paper+'" stroke="none"/>'+
+      path('M10.4,.15Q13,-.2 13.1,1Q13.1,2.1 11.9,2.5Z','fill="'+fur.ink+'" stroke="none"')+
+      line('M11.8,2.5Q11,4.6 8.4,4.1M-4,.4l2,-1M-3,1.6l1.9,-.9M6.8,1.8h.25M8.3,2.4h.25M7.2,3.1h.25',fur.cut,.64);
+    const haunchMarks = 'M'+point([hx-6,hy+1])+'Q'+point([hx-4,hy-6])+' '+point([hx+3,hy-5])+
+      'M'+point([hx-5,hy+3])+'Q'+point([hx-3,hy-3])+' '+point([hx+1,hy-3]);
+    return '<g stroke="'+fur.ink+'" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">'+
+      limb(farHind,[5.6,4,1.7,1.1],fur.shadow,true)+limb(farFore,[3.3,2.4,1.45,1],fur.shadow,true)+
+      longEar([cx-5,cy-4],farEar,4.2,false)+tail+neck+
+      limb([shoulder,elbow,wrist,foreToe],[3.5,2.4,1.35,.95],fur.light,false)+bodyAt(hip,shoulder,torso)+
+      limb([shift(hip,-3,1),knee,hock,hindToe],[6.5,4.6,1.55,.95],fur.body,false)+
+      path('M'+point([hx-7,hy-3])+'Q'+point([hx,hy-7])+' '+point([hx+4,hy+2])+'L'+point([hx+3,hy+5])+'Q'+point([hx-2,hy+5])+' '+point([hx-8,hy+2])+'Z','fill="'+fur.body+'" stroke="none"')+
+      line(haunchMarks,fur.cut,.85)+
+      line('M'+point([hx-3,hy+3])+'l2,-2m.2,2.6 1.5,-1.4m.7,2.2 1.3,-1.2',fur.light,.8)+
+      line('M'+point([sx-2,sy-2])+'q3,1 4,4m-6,-2 2,3',fur.cut,.75)+
+      longEar([cx-2,cy-5],ear,4.4,true)+'<g transform="translate('+cx+' '+cy+')">'+face+'</g></g>';
+  };
+
+  // The bell narrows and lengthens in its power stroke, then opens slowly.
+  // The arms lag behind the motion of the rim.
+  const pulse = [
+    [30,23,-1], [31,23,0], [32,22,1], [30,24,-2],
+    [26,27,-5], [22,28,-8], [19,28,-10], [20,27,-9],
+    [22,26,-7], [25,25,-5], [27,24,-3], [29,23,-2]
+  ];
+  const sea = { ink:'#563d45', shade:'#c07569', pink:'#e8a189', flesh:'#f6c4a5',
+    ivory:'#ffe3c4', ice:'#b9d9d6', blue:'#87aebd' };
+
+  function oralArm(rootX,rootY,length,spread,clock,thickness,color) {
+    const left=[],right=[],vein=[];
+    const steps=28;
+    for(let j=0;j<=steps;j++) {
+      const t=j/steps;
+      const ripple = Math.sin(t*8.8 + clock) - Math.sin(clock);
+      const x=rootX + spread*t + t*(4.1+t)*ripple;
+      const y=rootY+length*t;
+      const w=thickness * Math.pow(Math.sin(Math.PI*t),.72) * (1-.35*t);
+      const frill=(Math.sin(30*t+clock)+1)*.5;
+      left.push(point([x-w*(.65+.55*frill),y-.65*w*frill]));
+      right.push(point([x+w*(1.1-.5*frill),y+.45*w*frill]));
+      if(j%2===0) vein.push(point([x,y]));
+    }
+    return path('M'+left.join('L')+'L'+right.reverse().join('L')+'Z','fill="'+color+'" stroke="'+sea.ink+'" stroke-width=".75"')+
+      line('M'+vein.join('L'),sea.ivory,.7);
+  }
+
+  globalThis.SA_jelly = function SA_jelly(poseIndex) {
+    const i=phase(poseIndex), [w,h,y]=pulse[i], clock=i*Math.PI/6;
+    const parts=[];
+    // Fine marginal tentacles are attached in reflected pairs under the bell.
+    for(const offset of [-.89,-.68,-.42,.37,.65,.9]) {
+      const x=w*offset, swing=Math.sin(clock-offset*2), counter=Math.cos(clock+offset);
+      const endX=x+offset*4+swing*5;
+      const endY=y+31+4*Math.sin(clock+offset*3);
+      const d='M'+point([x,y-1])+'C'+point([x+4*offset,y+10])+' '+point([x-6*swing,y+12])+' '+point([x+3*counter,y+19])+
+        'S'+point([endX+4*swing,endY-5])+' '+point([endX,endY]);
+      parts.push(line(d,Math.abs(offset)>.8 ? sea.ice : sea.blue,Math.abs(offset)>.8 ? 1.1 : .85));
+    }
+    parts.push(oralArm(-w*.28,y-3,35,-5,clock+.9,4.2,sea.shade));
+    parts.push(oralArm(w*.31,y-3,37,4,clock+3.3,4,sea.pink));
+    parts.push(oralArm(-w*.11,y-2,41+1.5*Math.cos(clock),-2,clock+.15,4.5,sea.flesh));
+    parts.push(oralArm(w*.11,y-3,37,3,clock+2.7,3.9,sea.pink));
+    const at=(x,v)=>point([x*w,y+v*h]);
+    const dome='M'+at(-1,0)+'C'+at(-.97,-.3)+' '+at(-.94,-.62)+' '+at(-.67,-.84)+
+      'C'+at(-.43,-1.05)+' '+at(-.11,-1.06)+' '+at(.01,-1.04)+
+      'C'+at(.53,-1.06)+' '+at(.87,-.78)+' '+at(.97,-.28)+'L'+at(1,0)+
+      'Q'+at(.84,.15)+' '+at(.65,.02)+'Q'+at(.48,.17)+' '+at(.31,.04)+
+      'Q'+at(.14,.19)+' '+at(0,.06)+'Q'+at(-.19,.18)+' '+at(-.34,.04)+
+      'Q'+at(-.51,.16)+' '+at(-.67,.015)+'Q'+at(-.85,.13)+' '+at(-1,0)+'Z';
+    parts.push(path(dome,'fill="'+sea.flesh+'" stroke="'+sea.ink+'" stroke-width="1.3"'));
+    const under='M'+at(-1,0)+'Q'+at(-.56,-.26)+' '+at(0,-.16)+'Q'+at(.49,-.26)+' '+at(1,0)+
+      'Q'+at(.84,.15)+' '+at(.65,.02)+'Q'+at(.48,.17)+' '+at(.31,.04)+'Q'+at(.14,.19)+' '+at(0,.06)+
+      'Q'+at(-.19,.18)+' '+at(-.34,.04)+'Q'+at(-.51,.16)+' '+at(-.67,.015)+'Q'+at(-.85,.13)+' '+at(-1,0)+'Z';
+    parts.push(path(under,'fill="'+sea.shade+'" stroke="'+sea.ink+'" stroke-width=".85"'));
+    // Umbrella canals converge at the crown and divide the translucent lobes.
+    for(const side of [-1,1]) {
+      const s=(x,v)=>at(side*x,v);
+      const rib='M'+s(.06,-.98)+'C'+s(.28,-.94)+' '+s(.58,-.75)+' '+s(.65,-.24);
+      parts.push(line(rib,sea.shade,1.35));
+      parts.push(line('M'+s(.22,-.95)+'Q'+s(.77,-.82)+' '+s(.87,-.18),sea.shade,.75));
+      parts.push(line('M'+s(.08,-.93)+'Q'+s(.34,-.67)+' '+s(.34,-.23),sea.pink,.95));
+      parts.push(line('M'+s(.12,-.85)+'Q'+s(.24,-.68)+' '+s(.25,-.53),sea.ivory,1.35));
+      for(const fraction of [.22,.44,.71]) {
+        parts.push(line('M'+s(fraction,-.14)+'q1.3,1.2 .7,2.5',sea.flesh,.85));
+      }
+    }
+    for(const side of [-1,1]) {
+      for(let j=0;j<5;j++) {
+        const x=.39+j*.105, v=-.33+.04*Math.cos(j*1.3);
+        parts.push('<circle cx="'+round(side*x*w)+'" cy="'+round(y+v*h)+'" r="'+(j%2 ? .38 : .55)+'" fill="'+sea.shade+'"/>');
+      }
+    }
+    parts.push(line('M'+at(-.68,-.72)+'Q'+at(-.43,-1)+' '+at(-.09,-.97),sea.ivory,1.35));
+    parts.push(line('M'+at(-.07,-.79)+'Q'+at(.04,-.88)+' '+at(.14,-.76),sea.ivory,1));
+    return '<g stroke-linejoin="round" stroke-linecap="round">'+parts.join('')+'</g>';
+  };
+})();
+
+(() => {
+  "use strict";
+
+  const radius = 240;
+  const slotBottom = 209;
+  const slotHalfWidth = 2.15;
+  const brass = "#ceb787";
+  const paper = "#efdfb7";
+  const radians = Math.PI / 180;
+  const round = value => Number(value.toFixed(3));
+
+  // Angles start at the top of the page and increase clockwise.
+  function point(distance, angle, tangent = 0) {
+    const sine = Math.sin(angle * radians);
+    const cosine = Math.cos(angle * radians);
+    return [round(distance * sine + tangent * cosine), round(-distance * cosine + tangent * sine)].join(" ");
+  }
+
+  function arc(r, start, end) {
+    return `M${point(r, start)}A${r} ${r} 0 ${end - start > 180 ? 1 : 0} 1 ${point(r, end)}`;
+  }
+
+  // Each slit is part of the silhouette. Its parallel sides end at an actual
+  // opening to the paper, including in the individually interrupted rim rings.
+  function outline() {
+    const lip = Math.sqrt(radius * radius - slotHalfWidth * slotHalfWidth);
+    let path = `M${point(lip, -15, slotHalfWidth)}`;
+    for (let cell = 0; cell < 12; cell++) {
+      const angle = 15 + 30 * cell;
+      path += `A240 240 0 0 1 ${point(lip, angle, -slotHalfWidth)}`;
+      path += `L${point(slotBottom, angle, -slotHalfWidth)}L${point(slotBottom, angle, slotHalfWidth)}L${point(lip, angle, slotHalfWidth)}`;
+    }
+    return path + "Z";
+  }
+
+  function rimRing(r, clearance = 0.7) {
+    const gap = Math.asin((slotHalfWidth + clearance) / r) / radians;
+    return Array.from({ length: 12 }, (_, cell) => arc(r, 30 * cell - 15 + gap, 30 * cell + 15 - gap)).join("");
+  }
+
+  function linework(path, width, color = brass, opacity = 1) {
+    return `<path d="${path}" fill="none" stroke="${color}" stroke-width="${width}" opacity="${opacity}"/>`;
+  }
+
+  function ring(r, width, color = brass, opacity = 1) {
+    return `<circle r="${r}" fill="none" stroke="${color}" stroke-width="${width}" opacity="${opacity}"/>`;
+  }
+
+  function dot(r, angle, size, color, opacity = 1) {
+    const [x, y] = point(r, angle).split(" ");
+    return `<circle cx="${x}" cy="${y}" r="${size}" fill="${color}" opacity="${opacity}"/>`;
+  }
+
+  function radialTicks(count, inner, outer, include = () => true) {
+    let path = "";
+    for (let i = 0; i < count; i++) {
+      if (include(i)) {
+        const angle = 360 * i / count;
+        path += `M${point(inner, angle)}L${point(outer, angle)}`;
+      }
+    }
+    return path;
+  }
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+    })[character]);
+  }
+
+  function rim() {
+    const etching = [
+      linework(rimRing(238.4), 0.8, brass, 0.83),
+      linework(rimRing(235.9), 0.45, paper, 0.47),
+      linework(rimRing(221.2), 0.65, brass, 0.75),
+      linework(rimRing(219.1), 0.36, brass, 0.5),
+      ring(205.5, 0.55, brass, 0.46),
+      ring(202.9, 0.4, brass, 0.4)
+    ];
+    // A fine instrument scale with quarter and half divisions at every frame.
+    etching.push(linework(radialTicks(240, 228.8, 232.6, i => i % 5 !== 0), 0.57, brass, 0.81));
+    etching.push(linework(radialTicks(48, 225.3, 233, i => i % 2 !== 0), 0.85, brass, 0.94));
+    etching.push(linework(radialTicks(12, 223.4, 233.3), 1.15, paper, 0.96));
+    return etching.join("");
+  }
+
+  function ornaments(spec) {
+    const pieces = [
+      ring(118.5, 0.55, brass, 0.54),
+      ring(116.2, 0.85, brass, 0.76),
+      ring(109.3, 0.42, brass, 0.59),
+      linework(radialTicks(180, 112.4, 114.3), 0.47, brass, 0.65),
+      ring(99, 0.5, brass, 0.37),
+      ring(84.6, 0.55, brass, 0.56),
+      ring(52, 0.55, brass, 0.73),
+      ring(48.4, 0.42, brass, 0.65),
+      ring(35, 0.87, brass, 0.9),
+      ring(32.9, 0.46, brass, 0.61)
+    ];
+    for (let i = 0; i < 12; i++) {
+      const angle = 30 * i;
+      pieces.push(linework(arc(96.4, angle - 9, angle + 9), 0.55, brass, 0.47));
+      pieces.push(dot(96.4, angle + 15, 1.08, brass, 0.8));
+      pieces.push(dot(116.2, angle + 15, 1.18, brass));
+      pieces.push(`<g transform="rotate(${angle})"><path d="M0 -93.4l1.5 3.2L0 -87l-1.5 -3.2Z" fill="${brass}" opacity=".8"/></g>`);
+      pieces.push(linework(arc(44.7, angle - 9.5, angle + 9.5), 0.55, brass, 0.68));
+      pieces.push(dot(44.7, angle + 15, 0.78, brass, 0.96));
+    }
+
+    // Three intersecting orbits and their satellites form an armillary vignette.
+    for (const angle of [-64, 0, 64]) {
+      pieces.push(`<ellipse rx="76.5" ry="29.5" transform="rotate(${angle})" fill="none" stroke="${brass}" stroke-width=".8" opacity=".73"/>`);
+    }
+    pieces.push(dot(76.5, 90, 2.15, spec.accent), dot(76.5, 270, 1.6, brass));
+    pieces.push(dot(76.5, 26, 1.75, brass), dot(76.5, 206, 2.25, spec.accent));
+    pieces.push(dot(76.5, 154, 1.75, brass), dot(76.5, 334, 2.25, spec.accent));
+    pieces.push(`<circle r="35" fill="${spec.bg}" stroke="${brass}" stroke-width=".85"/>`, ring(32.9, 0.46, brass, 0.74));
+    pieces.push(linework("M-12 -5.6h7.2M4.8 -5.6H12M0 -15.8v5M-2 -12.8l2 -5 2 5", 0.58, brass, 0.87));
+    pieces.push(`<circle r="2.2" fill="none" stroke="${paper}" stroke-width=".75"/><circle r=".7" fill="${paper}"/>`);
+    pieces.push(`<text x="0" y="22" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="${paper}">${esc(spec.number)}</text>`);
+    return pieces.join("");
+  }
+
+  const plateOutline = outline();
+  const engravedRim = rim();
+
+  globalThis.SA_wheel = function SA_wheel(spec, sequence, { print = false } = {}) {
+    const specimens = Array.from({ length: 12 }, (_, cell) => {
+      const pose = sequence[cell];
+      // Even the limits of the 96 × 90 specimen box fit within a 30° sector.
+      const scaleX = print ? -0.72 : 0.72;
+      return `<g data-cell="${cell}" data-pose="${esc(pose)}" transform="rotate(${30 * cell}) translate(0 -165)"><g transform="scale(${scaleX} .72)">${spec.draw(pose)}</g></g>`;
+    }).join("");
+    return `<path d="${plateOutline}" fill="${spec.bg}"/>${engravedRim}${ornaments(spec)}${specimens}`;
+  };
+})();
+
+(() => {
+  const xmlText = value => String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+
+  globalThis.SA_printSheet = function printSheet(spec, sequence) {
+    const wheel = globalThis.SA_wheel(spec, sequence, { print: true });
+    const name = xmlText(spec.name);
+    const latin = xmlText(spec.latin);
+    const number = xmlText(spec.number);
+    // Each viewBox unit is one millimetre. The wheel has a 480-unit diameter.
+    const wheelScale = 180 / 480;
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-labelledby="plate-title plate-description">
+  <title id="plate-title">${name} · 动画盘印制图 / Spindle Atlas ${number}</title>
+  <desc id="plate-description">A4 装配图，圆盘直径 180 毫米。Printable 180 mm phenakistoscope with twelve viewing slots.</desc>
+  <style>@page { size: A4 portrait; margin: 0; }</style>
+  <rect width="210" height="297" fill="white"/>
+  <g fill="#25251f" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif">
+    <path d="M15 17.5H195 M15 33H195" fill="none" stroke="#737268" stroke-width=".25"/>
+    <text x="15" y="14" font-size="3">动画盘印制图</text>
+    <text x="44" y="14" font-size="2.9" letter-spacing=".45">SPINDLE ATLAS</text>
+    <text x="195" y="14" font-size="2.9" text-anchor="end" letter-spacing=".28">图版 / PLATE ${number}</text>
+    <text x="15" y="28.2" font-size="7.5" font-family="'Noto Serif CJK SC', 'Songti SC', SimSun, Georgia, serif">${name}</text>
+    <text x="195" y="27.5" text-anchor="end" font-size="5" font-family="Georgia, serif" font-style="italic">${latin}</text>
+  </g>
+  <g id="print-wheel" transform="translate(105 127) scale(${wheelScale})">${wheel}</g>
+  <g fill="#25251f" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif">
+    <path d="M15 222H195 M15 273H195" fill="none" stroke="#737268" stroke-width=".25"/>
+    <text x="15" y="230" font-size="4.2">装配与观察</text>
+    <text x="42" y="230" font-size="3.1" letter-spacing=".25">ASSEMBLY &amp; VIEWING</text>
+    <text x="195" y="230" text-anchor="end" font-size="3.1">A4　/　Ø 180 mm</text>
+    <g font-size="3.5">
+      <text x="15" y="238">用厚卡纸按 100% 原尺寸打印。沿外缘剪下圆盘，再剪开十二个槽口。</text>
+      <text x="15" y="251">在中心标记处穿孔，用两脚钉把圆盘装在硬纸手柄上，留一点转动余量。</text>
+      <text x="15" y="264">印刷面朝镜子。从背面看，顺时针转盘，透过上方槽口看镜中的图像。</text>
+    </g>
+    <g font-size="2.85" fill="#504f46">
+      <text x="15" y="243">Print on card at 100%. Cut around the disk and cut out all twelve rim slots.</text>
+      <text x="15" y="256">Pierce the center mark. Attach the disk to a card handle with a split pin, leaving room for it to turn.</text>
+      <text x="15" y="269">Face the print toward a mirror. From the back, spin clockwise and look through the top slots at the reflection.</text>
+    </g>
+    <text x="15" y="283" font-size="3.2">打印后用直尺核对</text>
+    <text x="48" y="283" font-size="2.95">Check the scale after printing.</text>
+    <text x="170" y="279" text-anchor="middle" font-size="3.15">50 mm</text>
+    <g fill="none" stroke="#25251f" stroke-width=".35">
+      <line id="scale-50mm" x1="145" y1="283" x2="195" y2="283"/>
+      <path d="M145 281v4 M155 282v2 M165 282v2 M175 282v2 M185 282v2 M195 281v4"/>
+    </g>
+  </g>
+</svg>`;
+  };
+})();
+
+(() => {
+  'use strict';
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => [...document.querySelectorAll(selector)];
+  const model = globalThis.SA_Model;
+  const pair = (n) => String(n).padStart(2, '0');
+  const plates = {
+    moth: {
+      id: 'moth',
+      name: '月神蛾',
+      latin: 'Actias luna',
+      number: '01',
+      bg: '#193e3b',
+      ink: '#f3e5b0',
+      accent: '#c98c61',
+      draw: SA_moth,
+    },
+    jelly: {
+      id: 'jelly',
+      name: '海月水母',
+      latin: 'Aurelia aurita',
+      number: '02',
+      bg: '#283d4e',
+      ink: '#f8d7bd',
+      accent: '#92bfc5',
+      draw: SA_jelly,
+    },
+    hare: {
+      id: 'hare',
+      name: '奔跑的野兔',
+      latin: 'Lepus europaeus',
+      number: '03',
+      bg: '#4a302a',
+      ink: '#ead5aa',
+      accent: '#d59c58',
+      draw: SA_hare,
+    },
+  };
+  const rules = {
+    1: '每一格前进一个姿态，十二格完成一次动作。',
+    2: '每一格前进两个姿态，转一圈会看到两轮动作。',
+    11: '每一格退回一个姿态，转向相同，动作倒放。',
+    12: '十二格保持同一个姿态。盘在转，镜中的图像静止。',
+    custom: '自定排片。纸盘将按下方十二格的顺序印制。',
+  };
+  const iconPaths = {
+    book: '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/>',
+    download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+    prev: '<path d="M6 5v14m12-13-10 6 10 6z"/>',
+    next: '<path d="M18 5v14M6 6l10 6-10 6z"/>',
+    play: '<path fill="currentColor" d="m6 4 13 8-13 8z"/>',
+    pause: '<path stroke-width="4" d="M8 4v16M16 4v16"/>',
+    reset: '<path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/>',
+    rotate: '<path d="M4 11a8 8 0 0 1 14-5l2 2m0-5v5h-5M20 13a8 8 0 0 1-14 5l-2-2m0 5v-5h5"/>',
+  };
+  function icon(name) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
+  }
+  $$('i[data-icon]').forEach((el) => {
+    el.innerHTML = icon(el.dataset.icon);
+  });
+  const spokes = Array.from(
+    { length: 12 },
+    (_, i) =>
+      `<path transform="rotate(${i * 30} 16 16)" d="M15.3 2.3c2.4 0 4.1 1.2 4.7 2.5L16.2 13l-2-.2z"/>`,
+  ).join('');
+  $('#printer-mark').innerHTML =
+    `<svg viewBox="0 0 32 32" fill="#a23e29">${spokes}<circle cx="16" cy="16" r="2.1"/></svg>`;
+
+  const layouts = new Map(
+    Object.keys(plates).map((id) => [id, { sequence: model.sequence(1), stride: 1, cell: 0 }]),
+  );
+  const galleries = new Map(
+    Object.values(plates).map((spec) => [
+      spec.id,
+      Array.from({ length: 12 }, (_, i) => spec.draw(i)),
+    ]),
+  );
+  let spec = plates.moth;
+  let playing = false;
+  let startPosition = 0;
+  let startTime = 0;
+  let rpm = Number($('#rpm').value);
+  let animation = 0;
+  let notification = 0;
+  let drag = null;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const layout = () => layouts.get(spec.id);
+  const poseArt = (index) => galleries.get(spec.id)[index];
+  const frames = [];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'frame';
+    el.dataset.cell = i;
+    el.innerHTML = `<svg viewBox="-58 -50 116 100" aria-hidden="true"></svg><span>${pair(i + 1)}</span>`;
+    el.addEventListener('click', () => selectCell(i));
+    $('#frames').append(el);
+    frames.push(el);
+  }
+  const play = $('#play'),
+    disc = $('#disc'),
+    sample = $('#sample'),
+    control = $('#disc-control');
+  const statusCell = $('#current-cell'),
+    statusPose = $('#current-pose'),
+    editCell = $('#edit-cell');
+  function setAngle(position) {
+    disc.style.transform = `rotate(${-30 * position}deg)`;
+  }
+  function showCell(index) {
+    const state = layout();
+    frames[state.cell].removeAttribute('aria-current');
+    state.cell = model.wrap(index);
+    const pose = state.sequence[state.cell];
+    frames[state.cell].setAttribute('aria-current', 'true');
+    sample.innerHTML = poseArt(pose);
+    statusCell.textContent = editCell.textContent = pair(state.cell + 1);
+    statusPose.textContent = pair(pose + 1);
+    control.setAttribute('aria-valuenow', state.cell + 1);
+    control.setAttribute('aria-valuetext', `第 ${state.cell + 1} 格，姿态 ${pose + 1}`);
+  }
+  function drawPlate() {
+    const state = layout();
+    disc.innerHTML = SA_wheel(spec, state.sequence);
+    frames.forEach((el, i) => {
+      el.removeAttribute('aria-current');
+      const svg = el.firstElementChild;
+      svg.style.backgroundColor = spec.bg;
+      svg.innerHTML = poseArt(state.sequence[i]);
+      el.setAttribute('aria-label', `第 ${i + 1} 格，姿态 ${state.sequence[i] + 1}`);
+    });
+    $('#glass').style.backgroundColor = spec.bg;
+    $('#spec-number').textContent = `PLATE ${spec.number} / 03`;
+    $('#spec-name').textContent = spec.name;
+    $('#spec-latin').textContent = spec.latin;
+    $('#plate-catalog').textContent = `SA · ${spec.number}`;
+    $$('[data-plate]').forEach((el) =>
+      el.setAttribute('aria-pressed', el.dataset.plate === spec.id),
+    );
+    $$('[data-stride]').forEach((el) =>
+      el.setAttribute('aria-pressed', Number(el.dataset.stride) === state.stride),
+    );
+    $('#rule-desc').textContent = rules[state.stride];
+    showCell(state.cell);
+    setAngle(state.cell);
+  }
+  function transport(on) {
+    playing = on;
+    play.setAttribute('aria-pressed', on);
+    play.firstElementChild.innerHTML = icon(on ? 'pause' : 'play');
+    play.lastElementChild.textContent = on ? '暂停转盘' : '试转纸盘';
+  }
+  function positionAt(now) {
+    return model.positionAfter(startPosition, now - startTime, rpm);
+  }
+  function advance(now) {
+    const position = positionAt(now);
+    const cell = model.cellAt(position);
+    if (cell !== layout().cell) showCell(cell);
+    if (!reduced.matches) setAngle(position);
+  }
+  function tick(now) {
+    if (!playing) return;
+    advance(now);
+    animation = requestAnimationFrame(tick);
+  }
+  function stop() {
+    if (!playing) return;
+    cancelAnimationFrame(animation);
+    advance(performance.now());
+    transport(false);
+    setAngle(layout().cell);
+  }
+  function toggle() {
+    if (playing) {
+      stop();
+      return;
+    }
+    startPosition = layout().cell;
+    startTime = performance.now();
+    transport(true);
+    animation = requestAnimationFrame(tick);
+  }
+  function selectCell(index) {
+    stop();
+    showCell(index);
+    setAngle(layout().cell);
+  }
+  function step(delta) {
+    stop();
+    selectCell(layout().cell + delta);
+  }
+  function arrange(stride) {
+    stop();
+    const state = layout();
+    state.sequence = model.sequence(stride);
+    state.stride = stride;
+    state.cell = 0;
+    drawPlate();
+  }
+  function editPose(delta) {
+    stop();
+    const state = layout();
+    state.sequence = model.replacePose(
+      state.sequence,
+      state.cell,
+      state.sequence[state.cell] + delta,
+    );
+    const preset = [1, 2, 11, 12].find((stride) =>
+      model.sequence(stride).every((pose, i) => pose === state.sequence[i]),
+    );
+    state.stride = preset ?? 'custom';
+    drawPlate();
+  }
+  play.addEventListener('click', toggle);
+  $('#prev').addEventListener('click', () => step(-1));
+  $('#next').addEventListener('click', () => step(1));
+  $('#pose-prev').addEventListener('click', () => editPose(-1));
+  $('#pose-next').addEventListener('click', () => editPose(1));
+  $$('[data-plate]').forEach((el) =>
+    el.addEventListener('click', () => {
+      stop();
+      spec = plates[el.dataset.plate];
+      drawPlate();
+    }),
+  );
+  $$('[data-stride]').forEach((el) =>
+    el.addEventListener('click', () => arrange(Number(el.dataset.stride))),
+  );
+  $('#restore').addEventListener('click', () => arrange(1));
+  function speedLabel() {
+    $('#rpm-out').textContent = `${rpm} RPM`;
+  }
+  $('#rpm').addEventListener('input', (e) => {
+    const now = performance.now();
+    if (playing) {
+      startPosition = positionAt(now);
+      startTime = now;
+    }
+    rpm = Number(e.target.value);
+    speedLabel();
+  });
+  function pointerAngle(e) {
+    const b = control.getBoundingClientRect(),
+      x = e.clientX - b.left - b.width / 2,
+      y = e.clientY - b.top - b.height / 2;
+    return Math.hypot(x, y) < b.width * 0.08 ? null : (Math.atan2(y, x) * 180) / Math.PI;
+  }
+  control.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const angle = pointerAngle(e);
+    if (angle === null) return;
+    stop();
+    drag = { id: e.pointerId, last: angle, position: layout().cell };
+    control.setPointerCapture(e.pointerId);
+  });
+  control.addEventListener('pointermove', (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const angle = pointerAngle(e);
+    if (angle === null) return;
+    const delta = ((angle - drag.last + 540) % 360) - 180;
+    drag.last = angle;
+    drag.position -= delta / 30;
+    const index = model.cellAt(drag.position);
+    if (index !== layout().cell) showCell(index);
+    setAngle(drag.position);
+  });
+  function endDrag(e) {
+    if (drag?.id === e.pointerId) {
+      drag = null;
+      setAngle(layout().cell);
+    }
+  }
+  control.addEventListener('pointerup', endDrag);
+  control.addEventListener('lostpointercapture', endDrag);
+  control.addEventListener('pointercancel', endDrag);
+  control.addEventListener('keydown', (e) => {
+    const moves = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
+    if (e.key in moves) {
+      e.preventDefault();
+      step(moves[e.key]);
+    }
+    if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      selectCell(e.key === 'Home' ? 0 : 11);
+    }
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      toggle();
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+  });
+  const guide = $('#guide');
+  $('#help').addEventListener('click', () => {
+    stop();
+    guide.showModal();
+  });
+  $('#help-close').addEventListener('click', () => guide.close());
+  function announce(message) {
+    clearTimeout(notification);
+    $('#notice').textContent = message;
+    notification = setTimeout(() => {
+      $('#notice').textContent = '';
+    }, 3000);
+  }
+  $('#export').addEventListener('click', () => {
+    const data = SA_printSheet(spec, layout().sequence);
+    const url = URL.createObjectURL(new Blob([data], { type: 'image/svg+xml;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `spindle-atlas-${spec.id}-A4.svg`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    announce('A4 纸盘已生成，请按 100% 比例打印。');
+  });
+  // Move the same controls so the first trial stays within reach on a phone.
+  const compact = matchMedia('(max-width: 680px)');
+  const transports = $('.transports');
+  function placeTransport() {
+    const mount = compact.matches ? $('#mobile-transport') : $('#desk-transport');
+    mount.append(transports);
+  }
+  compact.addEventListener('change', placeTransport);
+  placeTransport();
+  speedLabel();
+  drawPlate();
+})();
+
+    </script>
+  </body>
+</html>

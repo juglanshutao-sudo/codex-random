@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="一间离线诡盘动画工坊。给十二格原画排片，在镜窗中试转，再印一张自己的费纳奇镜纸盘。"
+    />
+    <title>转瞬印社 · Spindle Atlas</title>
+    <style>
+      /* INLINE_STYLES */
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="mast">
+        <div class="brand">
+          <span id="printer-mark" aria-hidden="true"></span><span>转瞬印社</span
+          ><span class="brand-en" lang="en">Spindle Atlas</span>
+        </div>
+        <button type="button" id="help" class="help"><i data-icon="book"></i>运转原理</button>
+      </header>
+      <main>
+        <div class="intro">
+          <div>
+            <h1>诡盘动画工坊</h1>
+            <p>把十二个姿态排成一圈，在镜中看见动作。</p>
+          </div>
+          <button type="button" id="export" class="export">
+            <i data-icon="download"></i>导出 A4 纸盘
+          </button>
+        </div>
+        <div class="bench">
+          <section class="plate-section" aria-label="盘片工作台">
+            <div class="board" id="board">
+              <div class="board-meta">
+                <span class="board-label"><b class="small-rule"></b>盘面</span
+                ><span class="mono">Ø 180 MM</span>
+              </div>
+              <div
+                id="disc-control"
+                class="disc-control"
+                role="slider"
+                tabindex="0"
+                aria-label="转动盘面选择画格"
+                aria-valuemin="1"
+                aria-valuemax="12"
+                aria-valuenow="1"
+              >
+                <svg id="disc" viewBox="-250 -250 500 500" aria-hidden="true"></svg>
+              </div>
+              <div class="board-foot">
+                <span id="plate-catalog" class="mono"></span
+                ><span><i data-icon="rotate"></i>拖动转盘</span>
+              </div>
+            </div>
+            <div id="mobile-transport"></div>
+            <div class="collection" role="group" aria-label="选择盘片">
+              <span class="collection-label">盘片库</span>
+              <div class="plate-choices">
+                <button type="button" data-plate="moth"><span class="swatch"></span>月神蛾</button
+                ><button type="button" data-plate="jelly">
+                  <span class="swatch"></span>海月水母</button
+                ><button type="button" data-plate="hare">
+                  <span class="swatch"></span>奔跑的野兔
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="observer" aria-labelledby="spec-name">
+            <div class="spec-title">
+              <div>
+                <div class="plate-number mono" id="spec-number"></div>
+                <h2 id="spec-name"></h2>
+              </div>
+              <div id="spec-latin" lang="en"></div>
+            </div>
+            <div class="glass" id="glass">
+              <div class="glass-label"><span class="lens-icon"></span>镜中观察</div>
+              <svg id="sample" viewBox="-53 -48 106 96" aria-hidden="true"></svg>
+              <div class="glass-count mono"><span id="current-cell">01</span> / 12</div>
+            </div>
+            <div id="desk-transport">
+              <div class="transports">
+                <button type="button" id="prev" class="step" aria-label="上一格">
+                  <i data-icon="prev"></i></button
+                ><button type="button" id="play" class="play" aria-pressed="false">
+                  <i data-icon="play"></i><span>试转纸盘</span></button
+                ><button type="button" id="next" class="step" aria-label="下一格">
+                  <i data-icon="next"></i>
+                </button>
+              </div>
+            </div>
+            <div class="speed">
+              <label for="rpm">转速</label
+              ><input id="rpm" type="range" min="10" max="60" step="1" value="35" /><output
+                for="rpm"
+                id="rpm-out"
+              ></output>
+            </div>
+            <fieldset class="arrange">
+              <legend>排片方式</legend>
+              <div class="strides">
+                <button type="button" data-stride="1">顺行</button
+                ><button type="button" data-stride="2">跳格</button
+                ><button type="button" data-stride="11">逆行</button
+                ><button type="button" data-stride="12">定格</button>
+              </div>
+              <p id="rule-desc"></p>
+            </fieldset>
+          </section>
+        </div>
+        <section class="editing" aria-labelledby="frames-heading">
+          <div class="strip-head">
+            <h2 id="frames-heading">画格校样</h2>
+            <button type="button" id="restore" class="restore">
+              <i data-icon="reset"></i>恢复顺行
+            </button>
+          </div>
+          <div id="frames" class="frames" role="group" aria-label="选择要观察或修改的画格"></div>
+          <div class="pose-tools">
+            <span>第 <strong id="edit-cell" class="mono">01</strong> 格</span
+            ><span class="pipe"></span
+            ><span>姿态 <strong id="current-pose" class="mono">01</strong></span
+            ><button
+              type="button"
+              id="pose-prev"
+              aria-label="换成上一个姿态"
+              title="换成上一个姿态"
+            >
+              −</button
+            ><button
+              type="button"
+              id="pose-next"
+              aria-label="换成下一个姿态"
+              title="换成下一个姿态"
+            >
+              ＋</button
+            ><span class="pose-hint">选中一格，用 − 或 ＋ 更换姿态。</span>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="guide-head">
+        <h2 id="guide-title">纸盘怎样动起来？</h2>
+        <button type="button" id="help-close" aria-label="关闭说明">×</button>
+      </div>
+      <p>
+        诡盘也叫费纳奇镜。它把动作分成一圈静止的图像。每当一道狭缝掠过眼前，你便能在镜中短暂看见下一幅画。这里的镜窗把每次看到的姿态保留到下一次取样。
+      </p>
+      <h3>先试一次定格</h3>
+      <p>
+        选「定格」并试转。盘仍在转，镜中的姿态却保持不动。再选「逆行」并试转，盘沿同一方向转，动作的顺序变了。
+      </p>
+      <h3>把它做成纸玩具</h3>
+      <p>
+        导出 A4 纸盘，用浏览器打开 SVG，按实际大小（100%）打印。用印张上的 50
+        毫米标尺核对尺寸。将纸贴在不透光的薄卡上，剪出圆周和十二道狭缝，在中心装可自由转动的纸扣轴。
+      </p>
+      <p>
+        将印面朝向镜子，从盘背透过上方狭缝看镜中图案。从背面看顺时针转动，可得到预览中的姿态顺序。
+      </p>
+    </dialog>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <script>
+      /* INLINE_SCRIPTS */
+    </script>
+  </body>
+</html>
