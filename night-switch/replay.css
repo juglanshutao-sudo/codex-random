@@ -1,0 +1,72 @@
+#dialog[open]:has(.ticket-replay) {
+  width: min(800px, calc(100% - 32px));
+  margin-block: min(5vh, 40px) auto;
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+.replay-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  background: var(--console);
+  color: var(--cream);
+}
+
+.replay-readout > div { display: flex; align-items: baseline; gap: 10px; }
+.replay-clock { color: var(--gold); font: 500 30px/1 var(--mono); letter-spacing: -.06em; }
+.replay-minute, .replay-arrivals { font-size: 13px; }
+.replay-map { pointer-events: none; background: var(--console); }
+
+.replay-timeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.replay-timeline button {
+  min-height: 44px;
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid var(--ink);
+  font: 650 14px/1.2 var(--sans);
+}
+
+.replay-timeline button:disabled { color: var(--sub); border-style: dashed; border-color: var(--rule); }
+.replay-timeline button:hover:enabled { background: #e2e3d4; }
+.replay-track { min-width: 0; }
+.replay-track input {
+  display: block;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--ink);
+}
+.replay-track input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.replay-bounds { display: flex; justify-content: space-between; color: var(--sub); font: 12px var(--mono); }
+.replay-log h3 { margin: 12px 0 6px; font-size: 15px; }
+.replay-log ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; padding: 0; margin: 0; }
+.replay-log li { display: flex; align-items: baseline; gap: 9px; font-size: 14px; overflow-wrap: anywhere; }
+.replay-log b { flex: none; font-family: var(--mono), var(--sans); }
+
+@media (max-width: 580px) {
+  #dialog[open]:has(.ticket-replay) {
+    width: calc(100% - 16px);
+    margin-block: 8px auto;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .dialog-inner:has(.ticket-replay) { padding: 14px; }
+  .dialog-head:has(+ #dialog-body .ticket-replay) h2 { font-size: 19px; }
+  .replay-timeline { gap: 8px; }
+  .replay-timeline button { font-size: 13px; padding-inline: 6px; }
+  .replay-readout { padding: 10px; }
+  .replay-clock { font-size: 26px; }
+  .replay-log ul { grid-template-columns: 1fr; }
+}

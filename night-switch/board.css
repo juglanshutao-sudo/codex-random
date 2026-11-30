@@ -1,0 +1,51 @@
+.night-rail-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: #162c27;
+  color: #eee7cb;
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.night-rail-map text { pointer-events: none; }
+.night-rail-map .map-code {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-weight: 700;
+}
+
+.night-rail-map .rail-bed,
+.night-rail-map .rail,
+.night-rail-map .blade { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.night-rail-map .rail-bed { stroke: #122720; stroke-width: 11; }
+.night-rail-map .rail { stroke: #708779; stroke-width: 6.5; stroke-dasharray: 5 10; }
+.night-rail-map .rail.is-live { stroke: #e9e5c9; stroke-dasharray: none; }
+.night-rail-map .rail,
+.night-rail-map .direction,
+.night-rail-map .station-rim { transition: stroke 150ms ease; }
+.night-rail-map .direction { fill: none; stroke: #243c33; stroke-width: 1.5; stroke-linecap: round; }
+.night-rail-map .blade { stroke: #e6b857; stroke-width: 7; }
+.night-rail-map .station-rim { stroke: #92a593; fill: #172c26; stroke-width: 3; }
+.night-rail-map .station-rim.is-live { stroke: #eee6ca; }
+.night-rail-map .place-name { fill: #e4e4cd; font-weight: 650; font-size: 17px; }
+.night-rail-map .entry-name { fill: #ccd5c0; font-size: 15px; }
+.night-rail-map .place-code { font-size: 12px; text-anchor: middle; }
+.night-rail-map .turnout { cursor: pointer; touch-action: manipulation; outline: none; }
+.night-rail-map .turnout[aria-disabled="true"] { cursor: default; }
+.night-rail-map .turnout .badge { fill: #e8b95b; stroke: #0f251e; stroke-width: 2.5; }
+.night-rail-map .turnout:hover .badge,
+.night-rail-map .turnout:focus-visible .badge { fill: #ffdc89; }
+.night-rail-map .turnout .focus-ring { display: none; fill: none; stroke: #fff5d8; stroke-width: 2; }
+.night-rail-map .turnout:focus-visible .focus-ring { display: block; }
+.night-rail-map .turnout .key-letter { fill: #1e3026; font-size: 17px; text-anchor: middle; }
+.night-rail-map .train-mark { pointer-events: none; }
+.night-rail-map .train-mark text { font-size: 13px; fill: #fff2d8; text-anchor: middle; }
+.night-rail-map .train-mark .train-destination { font-size: 12px; font-weight: 650; }
+.night-rail-map .train-mark .train-hull { fill: #bf503a; stroke: #1a3028; stroke-width: 2.7; }
+.night-rail-map .train-mark .headlamp { fill: #ffe9a9; }
+.night-rail-map .switch-hit { fill: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .night-rail-map .rail, .night-rail-map .station-rim { transition: none; }
+}
