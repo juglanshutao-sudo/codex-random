@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>回针 · 残谱修复室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='7' fill='%239c3c2b'/%3E%3Cpath d='M12 11v27m8-32v33m8-29v28m8-22v22' stroke='%23f7efdc' stroke-width='3'/%3E%3C/svg%3E">
+  <style>/* APP_STYLE */</style>
+  <style>/* ROLL_STYLE */</style>
+  <style>/* CASE_STYLE */</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-brand" viewBox="0 0 44 44"><path d="M5 6.5 35 4v26L5 33z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 36 30-3V9m-26 1v18m6-19v18m6-18v17m6-18v18" fill="none" stroke="currentColor" stroke-width="1.45"/><g fill="currentColor" stroke="var(--paper)" stroke-width="1.3"><circle cx="12" cy="20" r="3.1"/><circle cx="18" cy="15" r="3.1"/><circle cx="24" cy="22" r="3.1"/><circle cx="30" cy="12" r="3.1"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1.3 6-.9 9 1.1 3-2 6-2.4 9-1.1v14c-3-1.2-6-.8-9 1.1-3-1.9-6-2.3-9-1.1zM12 6.5V20"/></symbol>
+    <symbol id="i-shelf" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v12H3zM5 3h12l2 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.8v14.4l12-7.2z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14m13-14v14L7 12z"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="m15 3 3 3-3 3M5 12V9a3 3 0 0 1 3-3h10m-9 15-3-3 3-3m10-3v3a3 3 0 0 1-3 3H6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-5 5 5 5m-4-5h9a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m4-5h-9a6 6 0 0 0-6 6v2"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 11-11 4 4L8 20l-5 1zm9-9 4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M10 17V5l10-2v12m-10-6 10-2"/><ellipse cx="7" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H3V9h18v8h-3m-11-4h10v8H7zM17 11h1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></symbol>
+  </defs></svg>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#main" aria-label="回针工作室"><svg aria-hidden="true"><use href="#i-brand"/></svg><b>回针</b><span>PAPER CHIME</span></a>
+      <nav aria-label="工作室导航">
+        <button id="desk-nav" class="nav-current">修谱室</button>
+        <button id="shelf-nav"><svg class="icon"><use href="#i-shelf"/></svg>曲谱架</button>
+        <button id="help-nav"><svg class="icon"><use href="#i-book"/></svg>使用手册</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="score-cover" aria-labelledby="score-title">
+      <div class="cover-copy">
+        <div class="catalog"><span class="catalog-rule"></span><span id="catalog-label">馆藏曲谱</span><span class="catalog-id" id="catalog-id">Nº 01</span></div>
+        <div class="title-row"><h1 id="score-title">雨落在檐口</h1><button class="icon-btn pencil" id="rename" aria-label="修改曲名" title="修改曲名"><svg class="icon"><use href="#i-edit"/></svg></button></div>
+        <p id="subtitle" class="subtitle" lang="en">Rain on the Eaves</p>
+        <p id="song-description" class="song-description"></p>
+        <div class="transport">
+          <button class="primary" id="play" aria-label="播放纸带"><svg class="icon"><use href="#i-play"/></svg><span>播放纸带</span></button>
+          <button class="icon-btn" id="rewind" aria-label="回到开头" title="回到开头"><svg class="icon"><use href="#i-start"/></svg></button>
+          <button class="icon-btn" id="loop" aria-pressed="false" aria-label="循环播放" title="循环播放"><svg class="icon"><use href="#i-loop"/></svg></button>
+          <span class="timer"><span id="elapsed">0:00</span><span class="time-slash">/</span><span id="duration">0:10</span></span>
+        </div>
+        <div id="case-listen" class="transport" hidden></div>
+      </div>
+      <figure class="cover-art">
+        <img src="__MOVEMENT__" alt="木座上的手摇八音盒机芯，一条打孔纸带穿过黄铜滚轴。" width="1000" height="440">
+        <figcaption><i></i><span>十五音手摇机芯</span><span class="plate-range">C4 – C6</span></figcaption>
+      </figure>
+    </section>
+    <section id="case-docket" aria-label="本次修复委托" hidden></section>
+    <section class="workbench" aria-labelledby="desk-heading">
+      <div class="desk-bar">
+        <div class="desk-title"><h2 id="desk-heading">纸带工作台</h2><span class="wide-hint">点按格子打孔，再点一次补孔</span><span class="touch-hint">点格打孔，再点补孔 · 左右滑动</span></div>
+        <div class="desk-actions">
+          <div class="history"><button class="icon-btn" id="undo" title="撤销" aria-label="撤销"><svg class="icon"><use href="#i-undo"/></svg></button><button class="icon-btn" id="redo" title="重做" aria-label="重做"><svg class="icon"><use href="#i-redo"/></svg></button></div>
+          <button class="outline" id="export"><svg class="icon"><use href="#i-export"/></svg>导出曲谱</button>
+          <button class="outline" id="studio" hidden><svg class="icon"><use href="#i-edit"/></svg>自由作曲</button>
+        </div>
+      </div>
+      <div id="roll-host"></div>
+      <div class="bench-foot">
+        <span id="case-meta" hidden></span>
+        <label class="tempo" for="tempo"><span>速度</span><input id="tempo" type="range" min="40" max="180" step="1" value="92" aria-label="演奏速度"><output id="tempo-number" for="tempo">92</output><abbr title="每分钟拍数">BPM</abbr></label>
+        <label class="length" for="length"><span>长度</span><select id="length"><option value="32">4 小节</option><option value="64">8 小节</option></select></label>
+        <span class="meter">4/4 拍</span>
+        <span id="save-state" class="save-state"></span>
+      </div>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title"><div class="panel-head"><div><div id="panel-kicker" class="panel-kicker"></div><h2 id="panel-title"></h2></div><button class="icon-btn" id="close" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="panel-body"></div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript，以便播放和编辑纸带。</noscript>
+  <!-- SCRIPTS -->
+</body>
+</html>
