@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e5">
+  <title>枝问 · Forkleaf 植物检索室</title>
+  <style>/* STUDIO_CSS */</style>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <div class="brand"><i class="leaf-mark" aria-hidden="true"></i><strong>枝问</strong><em>Forkleaf</em></div>
+    <nav class="actions" aria-label="检索工具"><button id="open-matrix">特征表</button><button id="open-tree">查看检索树</button></nav>
+  </div></header>
+  <main>
+    <div class="intro">
+      <div><h1>植物检索室</h1><p id="intro-rule">你选问题，馆员总是留下最难辨的一组。能在三问内把候选逼到只剩一张吗？</p><a id="jump-probes" href="#question-title">去提问 ↓</a></div>
+      <div class="round-stats" aria-label="鉴别进度"><div><em id="asked">0</em><small>已经提问</small></div><div><em id="depth">3</em><small>最优策略最多还需</small></div></div>
+    </div>
+    <div class="workbench">
+      <section class="drawer" aria-labelledby="drawer-title">
+        <div class="section-head"><h2 id="drawer-title">图版标本柜</h2><div class="drawer-controls"><div class="mode-switch" role="group" aria-label="检索玩法"><button id="adversary-mode" aria-pressed="true">对抗馆员</button><button id="fixed-mode" aria-pressed="false">固定图版</button></div><span id="count" aria-live="polite"></span></div></div>
+        <div id="cabinet" role="group" aria-label="八幅图版，点选可查看档案"></div>
+        <div class="drawer-foot"><span id="round-state" role="status"></span><button id="new-round">换一张图版 ↻</button></div>
+      </section>
+      <section class="instrument" aria-labelledby="question-title">
+        <h2 id="question-title" tabindex="-1">鉴别提问</h2>
+        <p class="probe-intro" id="question-help">每个问题旁列出回答「有」或「无」后，会各剩几张图版。</p>
+        <p id="last-answer" class="answer-note" hidden></p>
+        <div id="result" tabindex="-1" hidden aria-live="polite"></div>
+        <button id="recommend" aria-describedby="question-help">采用最优提问 <span aria-hidden="true">→</span></button>
+        <div id="probes"></div>
+      </section>
+    </div>
+    <section class="history" aria-labelledby="trace-title">
+      <div class="section-head"><h2 id="trace-title">检索记录</h2><button id="undo" disabled>撤回上一步</button></div>
+      <ol id="trace"></ol>
+    </section>
+  </main>
+  <dialog id="specimen-dialog" aria-labelledby="specimen-name">
+    <div class="specimen-detail"><button id="close-specimen" class="close-dialog" aria-label="关闭图版档案">×</button>
+      <canvas id="specimen-art" role="img"></canvas><h2 id="specimen-name"></h2><p id="specimen-note"></p>
+      <h3>本表记录为「有」的特征</h3><ul class="facts" id="facts"></ul>
+    </div>
+  </dialog>
+  <dialog id="tree-dialog" aria-labelledby="tree-title"></dialog>
+  <dialog id="matrix-dialog" aria-labelledby="matrix-title"></dialog>
+  <script>/* STUDIO_JS */</script>
+</body>
+</html>
