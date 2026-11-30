@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172e2c">
+  <title>北岔调车场 · North Siding</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23172e2c'/%3E%3Cpath d='M6 24h8l11-16h-8z' fill='%23f6bd51'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="yard.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="brand-mark" viewBox="0 0 45 30"><path d="M1 26 13 4h7L8 26zm12 0L25 4h7L20 26zm12 0L37 4h7L32 26z" fill="currentColor"/><path d="m7 19 3-5h29l-3 5z" fill="currentColor"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6v14M3 4c4-1 6 0 9 2 3-2 5-3 9-2v14c-3.5-1-6 .2-9 2-3-1.8-5.5-3-9-2z"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+      <symbol id="i-yard" viewBox="0 0 24 24"><path d="M2 12h5c3 0 4-6 7-6h8M5 12h17M7 12c3 0 4 6 7 6h8"/></symbol>
+      <symbol id="i-control" viewBox="0 0 24 24"><path d="M4 6h8m4 0h4M4 12h2m4 0h10M4 18h10m4 0h2M12 3v6m-6 0v6m8 0v6"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-5 5 5 5M5 10h9.5a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 3v6h6M5 8a8 8 0 1 1-1 7"/></symbol>
+      <symbol id="i-pull" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+      <symbol id="i-push" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-hint" viewBox="0 0 24 24"><path d="M8.5 16c0-2.5-3-3.5-3-7a6.5 6.5 0 0 1 13 0c0 3.5-3 4.5-3 7zM9 19h6m-5 3h4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-slip" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM8 8h8M8 12h6"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="wordmark" aria-label="北岔铁路 North Branch Railway">
+        <svg class="brand" aria-hidden="true"><use href="#brand-mark"/></svg>
+        <span><strong>北岔铁路</strong><small lang="en">NORTH BRANCH RAILWAY</small></span>
+      </div>
+      <nav aria-label="调度导航">
+        <button id="levels" type="button"><svg class="icon"><use href="#i-list"/></svg>班次表</button>
+        <button id="rules" type="button"><svg class="icon"><use href="#i-book"/></svg>调车手册</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="identity">
+        <div class="station-name" lang="en"><span></span>NORTH SIDING</div>
+        <h1>北岔调车场</h1>
+        <p>按编组单排好 A 道的货车，再把牵出线腾空。</p>
+      </div>
+      <dl class="scoreboard" aria-label="本班调度成绩">
+        <div><dt>本班步数</dt><dd id="moves">00</dd></div>
+        <div><dt>最短解</dt><dd id="par">—</dd></div>
+        <div><dt>个人最佳</dt><dd id="best">—</dd></div>
+      </dl>
+    </div>
+    <div class="workbench">
+      <div class="work-main">
+        <section class="board" aria-labelledby="board-title">
+          <div class="board-head">
+            <h2 id="board-title"><svg class="icon"><use href="#i-yard"/></svg>站场图</h2>
+            <span class="board-en" lang="en">TRACK DIAGRAM</span>
+          </div>
+          <div id="yard" aria-label="可点选股道的站场示意图"></div>
+          <div class="board-key">
+            <span><i class="rail-swatch active"></i>已接通</span><span><i class="rail-swatch"></i>待接通</span>
+            <span class="yard-tip">点选线路可切换道岔</span>
+          </div>
+        </section>
+        <section class="console" aria-labelledby="console-title">
+          <div class="console-heading">
+            <h2 id="console-title"><svg class="icon"><use href="#i-control"/></svg>调车台</h2>
+            <div class="edit-actions">
+              <button id="undo" type="button"><svg class="icon"><use href="#i-undo"/></svg>撤销</button>
+              <button id="reset" type="button"><svg class="icon"><use href="#i-reset"/></svg>重开</button>
+            </div>
+          </div>
+          <div class="operations">
+            <div class="field"><span id="track-label">接通股道</span><div id="track-buttons" role="group" aria-labelledby="track-label">
+              <button data-track="0" type="button" aria-label="接通 A 道">A</button><button data-track="1" type="button" aria-label="接通 B 道">B</button><button data-track="2" type="button" aria-label="接通 C 道">C</button>
+            </div></div>
+            <div class="field"><span id="count-label">调动车数</span><div id="count-buttons" role="group" aria-labelledby="count-label">
+              <button data-count="1" type="button" aria-label="调动 1 节">1</button><button data-count="2" type="button" aria-label="调动 2 节">2</button><button data-count="3" type="button" aria-label="调动 3 节">3</button>
+            </div></div>
+            <div class="field action-field"><span id="action-label">机车指令</span><div class="move-actions" role="group" aria-labelledby="action-label">
+              <button type="button" id="pull"><svg class="icon"><use href="#i-pull"/></svg><span class="desktop-label">牵出</span><span class="mobile-label">牵至牵出线</span></button>
+              <button type="button" id="push"><span class="desktop-label">推入</span><span class="mobile-label">推入 <span id="push-track">A</span> 道</span><svg class="icon"><use href="#i-push"/></svg></button>
+            </div></div>
+          </div>
+          <div class="feedback"><span class="feedback-signal" aria-hidden="true"></span><div id="status" role="status" aria-live="polite"></div></div>
+        </section>
+      </div>
+      <aside class="paperwork" aria-label="调度文书">
+        <section class="ticket" aria-labelledby="ticket-title">
+          <header class="ticket-header">
+            <strong id="ticket-title"><svg class="icon"><use href="#i-slip"/></svg>货运编组单</strong>
+            <span lang="en">MANIFEST</span>
+          </header>
+          <div class="ticket-body">
+            <div class="ticket-code"><span id="level-code"></span><span id="level-phase"></span></div>
+            <h2 id="level-name"></h2>
+            <div class="ticket-meta"><span>作业等级</span><strong id="level-difficulty"></strong></div>
+            <div class="order-section">
+              <div class="order-label"><strong>发车顺序</strong><span>道岔端 → 车挡端</span></div>
+              <ol id="order" aria-label="A 道所需货车顺序"></ol>
+            </div>
+            <button type="button" id="hint"><svg class="icon"><use href="#i-hint"/></svg>调度提示<span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <section class="log" aria-labelledby="log-title">
+          <div class="log-head"><h2 id="log-title">调车记录</h2><span lang="en">LOG</span></div>
+          <ol id="history"></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <button type="button" id="dialog-close" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div id="dialog-body"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以操作道岔并运行谜题。</noscript>
+</body>
+</html>
