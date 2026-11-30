@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102723">
+<title>盲听群岛 · 夜航测绘游戏</title>
+<style>/* BASE_STYLE */</style>
+</head>
+<body>
+<div class="shell">
+<header class="mast">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="18.7" stroke="currentColor"/><path d="M5 23.5h6m20 0h6M7 16l8 1.5m12 0 8-1.5M16.1 29l2.2-10h5.4l2.2 10M17 18h8l-4-4-4 4Zm2 2h4M13 30h16m-18 3h20M20.9 8v3" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    <span class="brand-text">雾海航务所</span>
+  </div>
+  <nav class="tools" aria-label="游戏工具">
+    <button id="mute" class="text-button" type="button" aria-pressed="false"><span class="audio-icon" aria-hidden="true">◖))</span><span id="mute-text">声音开</span></button>
+    <button id="manual" class="text-button" type="button">航行手册</button>
+  </nav>
+</header>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <div class="eyebrow" lang="en">THE SOUNDING ISLES</div>
+    <h1 id="title">盲听群岛</h1>
+    <p>海雾遮住了三座灯塔。<br>听它们的雾号，把它们画回海图。</p>
+  </div>
+</section>
+<main class="workspace">
+  <section class="chart-panel" aria-labelledby="chart-title">
+    <div class="panel-head">
+      <div class="section-title"><h2 id="chart-title">航行海图</h2><small class="en" lang="en">SEA CHART</small></div>
+      <span class="meta" id="sheet-no" aria-label="海图编号"></span>
+    </div>
+    <div class="chart-frame"><canvas id="chart" tabindex="0" aria-label="航行海图。记下两条方位线后，可点交点，或在此按方向键移动标记，按回车定位。"></canvas></div>
+    <div class="chart-foot">
+      <div class="legend"><span><i class="ship-key" aria-hidden="true"></i>船位</span><span><i class="bearing-key" aria-hidden="true"></i>方位线</span><span><i class="track-key" aria-hidden="true"></i>航迹</span></div>
+      <button type="button" id="read-chart" class="text-button">读图尺</button>
+      <button type="button" id="confirm" class="secondary" hidden>确认塔位</button>
+    </div>
+    <p class="status" id="chart-hint" role="status" aria-live="polite"></p>
+  </section>
+  <aside class="receiver" aria-labelledby="radio-title">
+    <div class="panel-head">
+      <div class="section-title"><h2 id="radio-title">雾号接收机</h2><small class="en" lang="en">RECEIVER</small></div>
+    </div>
+    <section class="signal" aria-label="当前雾号">
+      <div class="signal-top"><div><span class="signal-label" id="signal-label">搜寻呼号</span><strong id="signal-id" class="signal-id"></strong></div><div class="frequency" id="frequency"></div></div>
+      <div class="wave-box"><canvas id="wave" aria-label="雾号节奏示意"></canvas></div>
+      <div class="signal-meta"><span class="signature" id="signature"></span><label class="visual-toggle"><input type="checkbox" id="visual" checked> 显示听感</label></div>
+      <p id="cue" class="cue" aria-live="polite"></p>
+      <div class="button-pair"><button type="button" class="primary" id="listen"><span aria-hidden="true">◖</span> 监听雾号</button><button type="button" class="secondary" id="record">记录方位</button></div>
+    </section>
+    <section class="helm" aria-labelledby="helm-title">
+      <div class="helm-top"><h3 id="helm-title">船舵</h3><span class="heading" id="heading"></span></div>
+      <div class="helm-controls"><button type="button" id="left" aria-label="左转十五度">↶ 左转</button><button type="button" id="sail">前进一程</button><button type="button" id="right" aria-label="右转十五度">右转 ↷</button></div>
+      <p id="step-note"></p>
+    </section>
+  </aside>
+</main>
+<footer class="logbar">
+  <button type="button" class="log-trigger" id="journal"><span aria-hidden="true">▤</span> 航海日志 <span class="log-count" id="log-count"></span></button>
+  <div class="progress-marks" id="progress-marks" aria-label="灯塔进度"></div>
+  <button type="button" class="text-button" id="restart">换一片海域</button>
+</footer>
+</div>
+<dialog class="sheet" id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="close" id="dialog-close" aria-label="关闭">×</button></div>
+  <div class="dialog-body" id="dialog-body"></div><div class="dialog-actions" id="dialog-actions"></div>
+</dialog>
+<script>/* MODEL_SCRIPT */</script>
+<script>/* RADIO_SCRIPT */</script>
+<script>/* CHART_SCRIPT */</script>
+<script>/* APP_SCRIPT */</script>
+</body></html>
