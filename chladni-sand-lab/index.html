@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2e9">
+<meta name="color-scheme" content="light">
+<title>鸣砂实验台 · 物理游艺室</title>
+<style>
+:root {
+  --paper:#f5f2e9; --ink:#262720; --muted:#63645a; --rule:#c7c5b8; --accent:#a64122;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif CJK SC","Songti SC",STSong,SimSun,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button:disabled{cursor:default;opacity:.4}
+button:active:not(:disabled){transform:translateY(1px)}
+button, input[type=range]{touch-action:manipulation}
+.wrap{width:min(1180px,calc(100% - 112px));margin-inline:auto}
+.mast{border-bottom:1px solid var(--rule)}
+.mast-inner,.identity,.mast nav,.nav-btn,.view-title,.spec-title,.utility,.sound-btn,.save-btn,.section-heading,.rowlabel,.digits,.steppers,.action,.status,.panel-title{display:flex;align-items:center}
+.mast-inner{height:68px;justify-content:space-between}
+.identity{gap:10px}.emblem{width:34px;height:34px;color:var(--accent)}.brand{font-size:20px;line-height:1;font-weight:730;letter-spacing:-.06em}
+.brand-en{margin-left:6px;padding-left:14px;border-left:1px solid #999a8d;font:600 9px/1.17 var(--mono);letter-spacing:.08em}
+.mast nav{gap:26px}.nav-btn{gap:7px;font-size:13px;font-weight:550;padding:8px 0}.nav-btn:hover,.sound-btn:hover,.save-btn:hover{color:var(--accent)}
+.ico{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
+.counter{font:11px var(--mono);padding:2px 5px;min-width:19px;background:#e7e3d7;text-align:center}
+.lead{padding:30px 0 25px;display:flex;align-items:center;justify-content:space-between}
+h1,h2,h3,p,figure{margin:0}
+h1{font:760 clamp(40px,4vw,58px)/1.22 var(--serif);letter-spacing:-.065em}
+.lead p{font-size:14px;color:#5b5c52;line-height:1.6;margin-top:9px;letter-spacing:.02em}
+.specimen-mark{display:flex;flex-direction:column;align-items:center;margin-right:3px;gap:1px;color:#645c4e}
+.specimen-mark svg{width:116px;height:27px;stroke:#9d4529;stroke-width:1.25;fill:none}
+.specimen-mark span{font:italic 21px/1.12 Georgia,"Times New Roman",serif}
+.bench{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(300px,1fr);gap:clamp(30px,3.5vw,56px);align-items:stretch}
+.instrument{background:#242623;color:#eae3d1;display:grid;grid-template-rows:38px minmax(0,1fr) 43px;min-width:0}
+.viewer-head,.viewer-foot{display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.viewer-head{border-bottom:1px solid #42443d}.viewer-foot{border-top:1px solid #42443d}
+.view-title{gap:8px;font-size:12px;letter-spacing:.045em;font-weight:540}.view-en,.fig-no,.mode-pair{font:10px var(--mono);letter-spacing:.095em}
+.view-en,.mode-pair{color:#bbb9a8}.sight{width:10px;height:10px;border:1.2px solid #c6c2ae;border-radius:50%;position:relative}.sight:after{content:"";position:absolute;inset:2px;border-radius:100%;background:#c5b995}
+.stage{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;padding:15px 38px;background-color:#20231f;background-image:radial-gradient(ellipse at 50% 42%,#35373177,transparent 67%),radial-gradient(#96978223 .65px,transparent .8px);background-size:auto,7px 7px}
+.stage-field{width:min(100%,clamp(325px,27.5vw,390px));aspect-ratio:1;position:relative;display:grid;place-items:center}
+.plate-mount{width:100%;aspect-ratio:1;position:relative;background:#32332e;box-shadow:1px 5px 9px #0809078c}
+#plate{display:block;width:100%;height:100%;aspect-ratio:1}
+.ruler{position:absolute;pointer-events:none;opacity:.7}
+.stage-x{left:0;right:0;bottom:-7px;height:3px;background:repeating-linear-gradient(90deg,#9b9c89 0 1px,transparent 1px 5%);}
+.stage-y{left:-7px;top:0;bottom:0;width:3px;background:repeating-linear-gradient(0deg,#9b9c89 0 1px,transparent 1px 5%)}
+.cross{position:absolute;width:8px;height:8px;opacity:.75}
+.cross:before,.cross:after{content:"";position:absolute;background:#9d9e8d}.cross:before{height:1px;width:8px;top:3.5px}.cross:after{width:1px;height:8px;left:3.5px}
+.tl,.bl{left:-17px}.tr,.br{right:-17px}.tl,.tr{top:-5px}.bl,.br{bottom:-5px}
+.fig-no{color:#d8b599;border-right:1px solid #626558;padding-right:12px;margin-right:12px}
+.figure-name{font:600 14px var(--serif);letter-spacing:.06em}.mode-pair{font-size:11px;letter-spacing:.035em}
+.panel{align-self:center;min-width:0}
+.panel-title{justify-content:space-between;padding:0 0 15px;border-bottom:1px solid var(--rule)}
+h2{font:700 23px/1.3 var(--serif);letter-spacing:-.045em}
+.status{font-size:12px;color:#465b42;gap:6px}.status i{width:7px;height:7px;border-radius:50%;background:#667449}.status.paused{color:var(--muted)}.status.paused i{background:#88877d}
+.frequency-block{padding:18px 0 16px;border-bottom:1px solid var(--rule)}
+.rowlabel{justify-content:space-between}.rowlabel label{font-size:14px;font-weight:620}
+.eng{font:10px/1.3 var(--mono);letter-spacing:.12em;color:var(--muted)}
+.freq-line{display:flex;align-items:center;justify-content:space-between;margin:2px 0 4px;gap:3px}
+.digits{color:var(--accent);gap:5px;align-items:baseline;min-width:0}
+.digits input{font:500 clamp(46px,4.3vw,65px)/1.1 var(--mono);letter-spacing:-.075em;font-variant-numeric:tabular-nums;border:none;background:transparent;padding:0;appearance:textfield;-moz-appearance:textfield;border-radius:0;color:inherit;width:var(--digit-width,2.84ch);min-width:0}
+.digits input::-webkit-inner-spin-button,.digits input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.digits input:focus-visible{outline-offset:1px}.digits span{font:italic 24px/1 Georgia,"Times New Roman",serif}
+.steppers{gap:6px}.step{border:1px solid var(--rule);width:32px;height:32px;display:inline-grid;place-items:center;padding:0;background:transparent}.step:hover,.secondary:hover{background:#e8e4d8;border-color:#98978c}.step .ico{width:15px;height:15px}
+input[type=range]{--fill:50%;--range-ink:var(--accent);display:block;appearance:none;-webkit-appearance:none;background:transparent;height:24px;margin:0;width:100%;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--range-ink) 0% var(--fill),#cbc8bb var(--fill) 100%)}
+input[type=range]::-moz-range-track{height:3px;background:#cbc8bb}input[type=range]::-moz-range-progress{height:3px;background:var(--range-ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:13px;height:17px;margin-top:-7px;background:var(--range-ink);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--range-ink);border-radius:1px}
+input[type=range]::-moz-range-thumb{height:13px;width:9px;background:var(--range-ink);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--range-ink);border-radius:1px}
+.scale{display:flex;justify-content:space-between;font:10px/1.1 var(--mono);letter-spacing:.025em;color:var(--muted);margin-top:3px}
+.amplitude-block{padding:15px 0 13px}
+#ampValue{font:13px var(--mono)}#amplitude{--range-ink:#44473a;margin-top:4px}
+.operation{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.action{justify-content:center;font-size:14px;line-height:1.4;font-weight:600;gap:8px;min-height:42px;border:1px solid var(--rule)}
+.drive{background:var(--ink);border-color:var(--ink);color:var(--paper)}.drive:hover{background:#414337}.action .ico{width:17px;height:17px}
+.utility{justify-content:space-between;gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid var(--rule)}
+.sound-btn,.save-btn{font-size:13px;gap:7px;min-height:32px;padding:2px 0}.utility .ico{width:16px;height:16px}.save-btn{color:var(--accent);font-weight:610}.sound-btn[aria-pressed=true]{color:var(--accent)}
+.presets{margin:25px 0 42px}
+.section-heading{gap:13px;margin:0 0 14px}.section-heading h2{font-size:23px}.section-heading:after{content:"";height:1px;flex:1;background:var(--rule);margin-left:1px}
+.patterns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pattern{position:relative;display:flex;align-items:center;gap:14px;min-width:0;padding:10px;text-align:left;background:transparent;border:1px solid var(--rule);transition:background .15s,border-color .15s}
+.pattern:hover{background:#edeadd;border-color:#8a897b}.pattern[aria-pressed=true]{border-color:var(--accent);background:#eee7da}
+.pattern canvas{width:60px;height:60px;display:block;flex:none;background:#292a26}
+.pattern-name{display:block;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.015em;line-height:1.4}
+.pattern-hz{display:block;color:var(--muted);font:11px/1 var(--mono);margin-top:7px}
+.p-index{position:absolute;right:7px;top:6px;font:9px var(--mono);color:#6d6b5d}.pattern[aria-pressed=true] .p-index{color:var(--accent)}.pattern[aria-pressed=true] .p-index:before{content:"";width:5px;height:5px;display:inline-block;background:currentColor;margin:0 4px 1px 0}
+.guide{color:var(--ink);width:min(480px,calc(100% - 28px));margin:auto;padding:25px 28px 27px;border:1px solid #89897c;background:var(--paper);max-height:85dvh}
+dialog::backdrop{background:#1c1d17a8}
+.guide-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.guide h2{margin-top:5px}.guide h3{font-size:16px;margin:18px 0 6px}.guide p,.guide li{font-size:14px;line-height:1.8;color:#4f5046}.guide ol{padding-left:1.4em;margin:0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,6px);background:#2a2d24;color:#f7f4ea;padding:11px 18px;font-size:13px;max-width:calc(100% - 24px);width:max-content;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;z-index:5}
+.toast.shown{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1450px){.lead{padding-block:39px 31px}}
+@media(max-width:1050px){.wrap{width:calc(100% - 64px)}.bench{grid-template-columns:minmax(0,1.42fr) minmax(285px,1fr);gap:27px}.stage-field{width:min(100%,324px)}.pattern{gap:9px;padding:8px}.pattern canvas{width:48px;height:48px}.pattern-name{font-size:15px}.pattern-hz{margin-top:5px}.pattern .p-index{font-size:8px}}
+@media(max-width:740px){.wrap{width:calc(100% - 36px)}.mast-inner{height:57px}.brand{font-size:17px}.emblem{width:28px;height:28px}.identity{gap:7px}.brand-en{display:none}.mast nav{gap:14px}.nav-btn{font-size:12px;gap:4px}.nav-btn .ico{width:16px;height:16px}.counter{font-size:10px;min-width:15px;padding:1px 3px}.lead{padding:21px 0 17px}.lead p{font-size:12px;margin-top:7px}.specimen-mark{margin:0}.specimen-mark svg{width:77px;height:20px}.specimen-mark span{font-size:14px}.bench{display:flex;flex-direction:column;gap:23px}.instrument{grid-template-rows:31px auto 35px}.viewer-head,.viewer-foot{padding:0 13px}.stage{padding:15px 28px}.stage-field{width:min(100%,325px)}.panel{width:100%}.panel-title{padding-bottom:10px}.frequency-block{padding:12px 0}.amplitude-block{padding:12px 0}.utility{margin-top:10px;padding-top:6px}.presets{margin:22px 0 28px}.patterns{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.section-heading{margin-bottom:10px}.pattern canvas{width:47px;height:47px}.pattern-name{font-size:15px}.digits input{font-size:47px}.status{font-size:11px}.eng{font-size:9px}.rowlabel label{font-size:13px}
+}
+@media(max-width:420px){.wrap{width:calc(100% - 28px)}.lead{padding:19px 0 15px}.lead h1{font-size:38px}.specimen-mark svg{width:64px}.specimen-mark span{font-size:12px}.stage-field{width:min(100%,275px)}.stage{padding:14px 24px}.brand-en{display:none}.bench{gap:18px}.p-index{right:4px;top:3px}.view-en,.fig-no{font-size:9px}.figure-name{font-size:12px}.mode-pair{font-size:10px}}
+@media(max-width:360px){.mast nav{gap:9px}.specimen-mark{display:none}.pattern canvas{width:38px;height:38px}.pattern{gap:7px}.pattern-name{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.response-plot{margin:4px 6px -5px;height:34px}
+.response-plot svg{width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y;overflow:visible}
+#responseFill{fill:#aa542719}#responseCurve{fill:none;stroke:#9b6946;stroke-width:1.1;vector-effect:non-scaling-stroke}
+#responsePin{stroke:var(--accent);stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+#resonanceCue{font:11px/1.1 var(--sans);color:var(--accent)}
+#mobileSaveSlot{display:none}
+@media(max-width:740px){
+ #mobileSaveSlot{display:block}.mode-pair{display:none}.viewer-foot .save-btn{color:#ecd3ab;font-size:12px;min-height:39px}.viewer-foot .save-btn .ico{width:14px;height:14px}
+ .instrument{grid-template-rows:31px auto 40px}.response-plot{height:26px}
+}
+
+@media(max-width:740px){.steppers .step{width:44px;height:44px}.nav-btn{min-height:44px}}
+
+dialog.sand-cabinet {
+  --cab-paper: #f5f2e8;
+  --cab-ink: #262922;
+  --cab-muted: #686a5e;
+  --cab-line: #d0cdbe;
+  --cab-rust: #a54725;
+  box-sizing: border-box;
+  width: min(690px, calc(100vw - 40px));
+  max-width: none;
+  max-height: min(760px, 88vh);
+  max-height: min(760px, 88dvh);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #68675c;
+  border-radius: 4px;
+  background: var(--cab-paper);
+  color: var(--cab-ink);
+  overflow: hidden;
+  box-shadow: 0 18px 65px #171b1840;
+  font-family: inherit;
+}
+
+dialog.sand-cabinet::backdrop {
+  background: rgb(26 28 24 / 56%);
+}
+
+.sand-cabinet *, .sand-cabinet *::before, .sand-cabinet *::after { box-sizing: border-box; }
+.sand-cabinet [hidden] { display: none !important; }
+.sand-cabinet button { font: inherit; color: inherit; cursor: pointer; }
+.sand-cabinet button:focus-visible { outline: 2px solid var(--cab-rust); outline-offset: 3px; }
+.sand-cabinet button:disabled { cursor: progress; opacity: .66; }
+.sand-cabinet .cab-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(758px, calc(88vh - 2px));
+  max-height: min(758px, calc(88dvh - 2px));
+}
+
+.sand-cabinet .cab-heading {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--cab-line);
+}
+.sand-cabinet .cab-heading h2, .sand-cabinet .cab-card h3, .sand-cabinet .cab-empty h3 {
+  margin: 0;
+  color: var(--cab-ink);
+  font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.sand-cabinet .cab-heading h2 { font-size: 28px; }
+.sand-cabinet .cab-count { margin: 6px 0 0; color: var(--cab-muted); font-size: 13px; }
+.sand-cabinet .cab-close {
+  display: grid;
+  place-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin-top: 1px;
+  padding: 0 0 2px;
+  border: 1px solid var(--cab-line);
+  border-radius: 50%;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+.sand-cabinet .cab-close:hover { background: #e9e4d6; }
+.sand-cabinet .cab-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sand-cabinet .cab-records { display: grid; gap: 14px; padding: 22px 28px; }
+.sand-cabinet .cab-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--cab-line);
+  border-radius: 2px;
+  background: #faf8ee;
+}
+.sand-cabinet .cab-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #202320;
+  border-radius: 1px;
+}
+.sand-cabinet .cab-detail { min-width: 0; }
+.sand-cabinet .cab-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-right: 32px;
+  color: var(--cab-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.sand-cabinet .cab-card-meta time {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.sand-cabinet .cab-card h3 { margin: 7px 0; font-size: 21px; line-height: 1.35; overflow-wrap: anywhere; }
+.sand-cabinet .cab-params { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; margin: 0; }
+.sand-cabinet .cab-params b { color: var(--cab-rust); font: 600 15px/1.4 "IBM Plex Mono", Consolas, monospace; }
+.sand-cabinet .cab-params span { color: var(--cab-muted); font-size: 12px; }
+.sand-cabinet .cab-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.sand-cabinet .cab-actions button {
+  padding: 5px 12px;
+  border: 1px solid var(--cab-line);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sand-cabinet .cab-actions button:first-child { border-color: #575a4d; }
+.sand-cabinet .cab-actions button:hover { background: #e9e5d7; }
+.sand-cabinet .cab-delete {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  display: grid;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  place-content: center;
+  color: var(--cab-muted);
+  border: 0;
+  background: transparent;
+}
+.sand-cabinet .cab-delete:hover { color: var(--cab-rust); }
+.sand-cabinet .cab-bin {
+  position: relative;
+  width: 10px;
+  height: 11px;
+  margin-top: 4px;
+  border: 1.5px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+}
+.sand-cabinet .cab-bin::before, .sand-cabinet .cab-bin::after {
+  position: absolute;
+  left: 50%;
+  height: 1.5px;
+  transform: translateX(-50%);
+  background: currentColor;
+  content: "";
+}
+.sand-cabinet .cab-bin::before { top: -2px; width: 14px; }
+.sand-cabinet .cab-bin::after { top: -4px; width: 5px; }
+.sand-cabinet .cab-empty { padding: 44px 8px 46px; text-align: center; }
+.sand-cabinet .cab-empty h3 { margin: 18px 0 7px; font-size: 22px; }
+.sand-cabinet .cab-empty p { margin: 0; color: var(--cab-muted); font-size: 14px; line-height: 1.7; }
+.sand-cabinet .cab-empty-icon {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 44px;
+  margin: 0 auto;
+  border: 1px solid #a49d85;
+  border-top: 7px double #a49d85;
+  background: #ede8d7;
+  transform: rotate(-4deg);
+}
+.sand-cabinet .cab-empty-icon::before {
+  position: absolute;
+  display: block;
+  width: 20px;
+  height: 7px;
+  top: 11px;
+  left: 15px;
+  border: 1px solid #a49d85;
+  content: "";
+}
+.sand-cabinet .cab-footer, .sand-cabinet .cab-undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+.sand-cabinet .cab-footer { border-top: 1px solid var(--cab-line); padding: 15px 28px; }
+.sand-cabinet .cab-footer span, .sand-cabinet .cab-undo span { color: var(--cab-muted); font-size: 12px; }
+.sand-cabinet .cab-save {
+  flex-shrink: 0;
+  padding: 8px 15px;
+  border: 1px solid var(--cab-rust);
+  border-radius: 2px;
+  background: var(--cab-rust);
+  color: #fffaf0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sand-cabinet .cab-save:hover { background: #883b20; }
+.sand-cabinet .cab-undo { background: #ece7d7; padding: 9px 28px; }
+.sand-cabinet .cab-undo button { border: none; background: transparent; color: var(--cab-rust); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 540px) {
+  dialog.sand-cabinet { width: calc(100vw - 20px); }
+  .sand-cabinet .cab-heading { padding: 17px 16px 14px; }
+  .sand-cabinet .cab-heading h2 { font-size: 24px; }
+  .sand-cabinet .cab-records { padding: 13px; gap: 10px; }
+  .sand-cabinet .cab-card { grid-template-columns: clamp(72px, 23vw, 118px) minmax(0, 1fr); padding: 9px; gap: 11px; }
+  .sand-cabinet .cab-card h3 { font-size: 18px; }
+  .sand-cabinet .cab-actions { gap: 5px; margin-top: 8px; }
+  .sand-cabinet .cab-actions button { padding: 4px 8px; min-height: 31px; }
+  .sand-cabinet .cab-footer, .sand-cabinet .cab-undo { padding: 12px 14px; }
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.3c-3.2-2-6-2.3-9-1v13.2c3-1.2 5.8-1.1 9 1 3.2-2.1 6-2.2 9-1V5.3c-3-1.3-5.8-1-9 1Zm0 0v13"/></symbol>
+ <symbol id="i-stack" viewBox="0 0 24 24"><rect x="7" y="6.7" width="13" height="13" rx=".7"/><path d="M4 16V4h12M10 15l2-2.4 2.3 1.7 2.7-3"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4.6 4.6 0 0 1 0 6m2-9a8.9 8.9 0 0 1 0 12"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.3 5v14M15.7 5v14" stroke-width="3.1"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="m7.5 5 11.3 7-11.3 7z" fill="currentColor" stroke-width="0"/></symbol>
+ <symbol id="i-scatter" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="7" r="1.25"/><circle cx="12" cy="4" r="1.3"/><circle cx="19" cy="6" r="1.1"/><circle cx="9" cy="12" r="1.45"/><circle cx="17" cy="12" r="1.2"/><circle cx="4" cy="16" r="1.1"/><circle cx="14" cy="18" r="1.3"/><circle cx="20" cy="19" r="1.15"/><circle cx="7" cy="21" r="1"/></g></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4zM9 8h6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header class="mast"><div class="mast-inner wrap">
+ <div class="identity"><svg class="emblem" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 20c5-17 9-17 17 0s12 17 17 0M3 20c5 17 9 17 17 0S32 3 37 20"/><path d="M20 3c17 5 17 9 0 17S3 32 20 37M20 3C3 8 3 12 20 20s17 12 0 17"/></svg>
+ <span class="brand">物理游艺室</span><span class="brand-en" lang="en">PHYSICS<br>AT PLAY</span></div>
+ <nav aria-label="实验资料"><button id="guideOpen" class="nav-btn"><svg class="ico"><use href="#i-book"/></svg><span>实验手册</span></button>
+ <button id="openCabinet" class="nav-btn"><svg class="ico"><use href="#i-stack"/></svg><span>我的图册</span><span class="counter" id="count">0</span></button></nav>
+</div></header>
+<main class="wrap">
+ <div class="lead"><div><h1>鸣砂实验台</h1><p>调节振动频率，看细砂在金属板上聚成纹样。</p></div>
+ <div class="specimen-mark" aria-hidden="true"><svg viewBox="0 0 170 39"><path id="waveMark" d=""/></svg><span lang="en">Chladni Plate</span></div></div>
+ <div class="bench">
+  <figure class="instrument">
+   <div class="viewer-head"><span class="view-title"><span class="sight" aria-hidden="true"></span> 振动板俯视</span><span class="view-en" lang="en">PLATE VIEW</span></div>
+   <div class="stage"><div class="stage-field"><span class="stage-x ruler"></span><span class="stage-y ruler"></span>
+    <div class="plate-mount"><canvas id="plate" width="640" height="640" aria-label="振动板上的实时砂纹">当前浏览器需要支持 Canvas 才能显示砂纹。</canvas></div>
+    <span class="cross tl"></span><span class="cross tr"></span><span class="cross bl"></span><span class="cross br"></span>
+   </div></div>
+   <figcaption class="viewer-foot"><div class="spec-title"><span class="fig-no" id="figNo" lang="en">FIG. 01</span><span class="figure-name" id="figureName"></span></div><span id="mobileSaveSlot"></span><span class="mode-pair" id="modePair" title="主振型阶数"></span></figcaption>
+  </figure>
+  <section class="panel" aria-labelledby="controlTitle">
+   <div class="panel-title"><h2 id="controlTitle">激振控制</h2><span class="status" id="status"><i></i><span>激振中</span></span></div>
+   <div class="frequency-block">
+    <div class="rowlabel"><label for="freqValue">驱动频率</label><span class="eng" lang="en">FREQUENCY</span></div>
+    <div class="freq-line"><div class="digits"><input id="freqValue" type="number" inputmode="numeric" min="100" max="1200" step="1" value="440" aria-label="输入驱动频率，单位赫兹"><span lang="en">Hz</span></div>
+    <div class="steppers"><button id="freqDown" class="step" title="降低 1 Hz" aria-label="降低 1 Hz"><svg class="ico"><use href="#i-minus"/></svg></button><button id="freqUp" class="step" title="提高 1 Hz" aria-label="提高 1 Hz"><svg class="ico"><use href="#i-plus"/></svg></button></div></div>
+    <div class="response-plot" title="点按或拖动曲线可调频；四个峰顶是图谱中的共振点">
+     <svg id="responsePlot" viewBox="0 0 1100 44" preserveAspectRatio="none" aria-hidden="true">
+      <path id="responseFill"/><path id="responseCurve"/><line id="responsePin" y1="2" y2="44"/>
+     </svg></div>
+    <input id="frequency" aria-label="调节驱动频率，单位赫兹" type="range" min="100" max="1200" value="440">
+    <div class="scale"><span>100 Hz</span><span id="resonanceCue"></span><span>1200 Hz</span></div>
+   </div>
+   <div class="amplitude-block"><div class="rowlabel"><label for="amplitude">振幅</label><output id="ampValue" for="amplitude">64%</output></div>
+    <input id="amplitude" type="range" min="0" max="100" value="64">
+   </div>
+   <div class="operation"><button class="drive action" id="run"><svg class="ico"><use href="#i-pause"/></svg><span>暂停激振</span></button><button class="secondary action" id="scatter"><svg class="ico"><use href="#i-scatter"/></svg>重新撒砂</button></div>
+   <div class="utility"><button id="audio" class="sound-btn" aria-pressed="false"><svg class="ico"><use href="#i-mute"/></svg><span>试听原音</span></button><button id="save" class="save-btn"><svg class="ico"><use href="#i-save"/></svg>收录到图册</button></div>
+  </section>
+ </div>
+ <section class="presets" aria-labelledby="presetTitle"><div class="section-heading"><h2 id="presetTitle">共振图谱</h2><span class="eng" lang="en">RESONANCE ATLAS</span></div><div id="patterns" class="patterns"></div></section>
+</main>
+<dialog id="guide" class="guide" aria-labelledby="guideTitle"><header class="guide-head"><div><span class="eng" lang="en">FIELD NOTES</span><h2 id="guideTitle">实验手册</h2></div><button class="step" id="guideClose" aria-label="关闭手册"><svg class="ico"><use href="#i-close"/></svg></button></header>
+ <h3>声音为什么有形状？</h3><p>金属板受激振动时，有些地方起伏大，有些位置几乎静止。砂粒从振动强的区域迁出，在近乎静止的“节线”上聚集，勾出克拉尼图形。</p>
+ <h3>试一次撒砂实验</h3><ol><li>选一张共振图谱，观察对应的节线。</li><li>暂停激振，重新撒砂，再恢复激振。改变振幅，比较砂粒归位的速度。</li><li>拖动频率，或点频率数字直接输入。曲线上的四座峰对应四个共振点，打开「试听原音」可以听到当前频率。</li></ol>
+ <h3>关于这个模型</h3><p>实验台混合方板驻波的对称模态，模拟砂粒向节线聚集。频率用于探索这块虚拟板，实际金属板的共振点还取决于尺寸、材质和固定方式。</p></dialog>
+<dialog id="cabinet"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 以操作振动板。</noscript>
+<script>
+/* Simply supported square plate, with x and y measured as fractions of its side. */
+(function () {
+  'use strict';
+
+  const frequencyMin = 100;
+  const frequencyMax = 1200;
+  const scaleHz = 16;
+  const presets = [
+    makePreset('rosette', '四叶花结', 'Quatrefoil', 1, 7),
+    makePreset('halo', '单环', 'Halo', 1, 3),
+    makePreset('wings', '蝶翼', 'Butterfly', 2, 5),
+    makePreset('lattice', '织锦', 'Brocade', 2, 8)
+  ];
+
+  function makePreset(id, name, english, m, n) {
+    return Object.freeze({ id, name, english, m, n, frequency: scaleHz * (m * m + n * n) });
+  }
+
+  // Store samples of the sine basis and its exact derivative. Linear
+  // interpolation avoids per-grain trigonometric calls during animation.
+  const resolution = 4096;
+  const sine = [];
+  const slope = [];
+  for (let k = 1; k <= 8; k++) {
+    const wave = new Float64Array(resolution + 1);
+    const deriv = new Float64Array(resolution + 1);
+    for (let i = 0; i <= resolution; i++) {
+      const angle = Math.PI * k * i / resolution;
+      wave[i] = Math.sin(angle);
+      deriv[i] = Math.PI * k * Math.cos(angle);
+    }
+    wave[resolution] = 0;
+    sine[k] = wave;
+    slope[k] = deriv;
+  }
+
+  // Geometry between resonances is a visual interpolation in mode space.
+  // The response readout uses a separate finite-width resonance envelope.
+  function field(input) {
+    const numeric = Number(input);
+    const frequency = Number.isFinite(numeric)
+      ? Math.max(frequencyMin, Math.min(frequencyMax, numeric))
+      : presets[0].frequency;
+    if (previous && frequency === previous.frequency) return previous;
+
+    let closest = presets[0];
+    for (const preset of presets) {
+      if (Math.abs(frequency - preset.frequency) < Math.abs(frequency - closest.frequency)) {
+        closest = preset;
+      }
+    }
+    const nearestDistance = Math.abs(frequency - closest.frequency);
+    const terms = [];
+    let totalCoefficient = 0;
+    let resonance = 0;
+
+    function addTerm(m, n, coefficient) {
+      terms.push({
+        sx: sine[m], sy: sine[n], dx: slope[m], dy: slope[n], coefficient
+      });
+      totalCoefficient += Math.abs(coefficient);
+    }
+
+    for (const preset of presets) {
+      const delta = frequency - preset.frequency;
+      const halfWidth = 9 + 0.026 * preset.frequency;
+      resonance = Math.max(resonance, 1 / Math.hypot(1, delta / halfWidth));
+      const weight = delta === 0 ? 1 : (nearestDistance / delta) ** 2;
+      if (weight === 0) continue;
+      const tilt = 0.23 * delta / Math.hypot(halfWidth, delta);
+      const pairSign = preset.id === 'wings' ? -1 : 1;
+      const clover = preset.id === 'rosette';
+      const unit = weight / (clover ? 2.6 : 2);
+      addTerm(preset.m, preset.n, unit * (1 + tilt));
+      addTerm(preset.n, preset.m, pairSign * unit * (1 - tilt));
+      // (5,5) has exactly the same m²+n² as (1,7) and (7,1).
+      if (clover) addTerm(5, 5, 0.6 * unit);
+    }
+    for (const term of terms) term.coefficient /= totalCoefficient;
+
+    function valueAt(x, y, out) {
+      const px = Math.max(0, Math.min(1, x)) * resolution;
+      const py = Math.max(0, Math.min(1, y)) * resolution;
+      const ix = Math.min(resolution - 1, Math.floor(px));
+      const iy = Math.min(resolution - 1, Math.floor(py));
+      const tx = px - ix;
+      const ty = py - iy;
+      let value = 0;
+      let dx = 0;
+      let dy = 0;
+      for (let i = 0; i < terms.length; i++) {
+        const term = terms[i];
+        const sx = term.sx[ix] + tx * (term.sx[ix + 1] - term.sx[ix]);
+        const sy = term.sy[iy] + ty * (term.sy[iy + 1] - term.sy[iy]);
+        value += term.coefficient * sx * sy;
+        if (out) {
+          const gx = term.dx[ix] + tx * (term.dx[ix + 1] - term.dx[ix]);
+          const gy = term.dy[iy] + ty * (term.dy[iy + 1] - term.dy[iy]);
+          dx += term.coefficient * gx * sy;
+          dy += term.coefficient * sx * gy;
+        }
+      }
+      if (out) {
+        out.value = value;
+        out.dx = dx;
+        out.dy = dy;
+      }
+      return value;
+    }
+
+    previous = {
+      frequency, preset: closest, mode: closest, m: closest.m, n: closest.n, resonance,
+      detuning: frequency - closest.frequency,
+      evaluate(x, y) { return valueAt(x, y, null); },
+      sample(x, y, out = {}) {
+        valueAt(x, y, out);
+        return out;
+      },
+      gradient(x, y) {
+        const point = {};
+        valueAt(x, y, point);
+        return { x: point.dx, y: point.dy, dx: point.dx, dy: point.dy };
+      }
+    };
+    return previous;
+  }
+
+  let previous = null;
+  window.SandModel = Object.freeze({
+    presets: Object.freeze(presets), frequencyMin, frequencyMax, field
+  });
+}());
+
+/* Chladni sand renderer. Coordinates and distances are fractions of the plate width. */
+(function () {
+  'use strict';
+
+  const palette = [
+    [94, 80, 55], [124, 103, 68], [153, 127, 83], [178, 149, 101],
+    [197, 169, 119], [212, 187, 139], [226, 205, 159], [238, 220, 181], [249, 235, 203]
+  ];
+  const wave = Float32Array.from({ length: 256 }, (_, i) => Math.sin(i * Math.PI / 128));
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+  function randomSeed(seed) {
+    let state = seed >>> 0;
+    return function () {
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      return state / 4294967296;
+    };
+  }
+
+  // Sorting grains and deposits along the same space-filling curve pairs nearby
+  // points when the plate is retuned, while conserving the whole bed of sand.
+  const spatialOrder = new Uint16Array(256 * 256);
+  for (let iy = 0; iy < 256; iy++) {
+    for (let ix = 0; ix < 256; ix++) {
+      let x = ix, y = iy, order = 0;
+      for (let bit = 128; bit; bit >>= 1) {
+        const rx = x & bit ? 1 : 0, ry = y & bit ? 1 : 0;
+        order += bit * bit * ((3 * rx) ^ ry);
+        if (!ry) {
+          if (rx) { x = 255 - x; y = 255 - y; }
+          const swap = x; x = y; y = swap;
+        }
+      }
+      spatialOrder[(iy << 8) + ix] = order;
+    }
+  }
+
+  function orderedIndices(x, y) {
+    const keys = new Uint16Array(x.length);
+    const order = new Uint32Array(x.length);
+    for (let i = 0; i < x.length; i++) {
+      keys[i] = spatialOrder[(clamp((y[i] * 256) | 0, 0, 255) << 8) + clamp((x[i] * 256) | 0, 0, 255)];
+      order[i] = i;
+    }
+    return order.sort((a, b) => keys[a] - keys[b]);
+  }
+
+  // Marching squares gives arc-length sampling of a mode's zero set. The paths
+  // are used only to locate individual grains. No contour lines are drawn.
+  function nodalSegments(field) {
+    const n = 104, stride = n + 1;
+    const edge = 0.0015, step = (1 - 2 * edge) / n;
+    const values = new Float64Array(stride * stride);
+    for (let j = 0; j <= n; j++) {
+      for (let i = 0; i <= n; i++) {
+        const v = field.evaluate(edge + i * step, edge + j * step);
+        values[j * stride + i] = Math.abs(v) < 1e-12 ? 1e-12 : v;
+      }
+    }
+    const segments = [];
+    let length = 0;
+    function add(a, b) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], span = Math.hypot(dx, dy);
+      if (span < 1e-8) return;
+      const midX = a[0] + dx / 2, midY = a[1] + dy / 2;
+      const packing = 1 + 0.15 * Math.sin(midX * 39 + midY * 17) * Math.sin(midY * 47 - midX * 8);
+      length += span * packing;
+      segments.push({ x: a[0], y: a[1], dx, dy, nx: -dy / span, ny: dx / span, end: length });
+    }
+    for (let j = 0; j < n; j++) {
+      const y = edge + j * step;
+      for (let i = 0; i < n; i++) {
+        const k = j * stride + i, a = values[k], b = values[k + 1];
+        const c = values[k + stride + 1], d = values[k + stride];
+        if ((a > 0) === (b > 0) && (a > 0) === (c > 0) && (a > 0) === (d > 0)) continue;
+        const x = edge + i * step, p = [];
+        if ((a > 0) !== (b > 0)) p.push([x + step * a / (a - b), y]);
+        if ((b > 0) !== (c > 0)) p.push([x + step, y + step * b / (b - c)]);
+        if ((d > 0) !== (c > 0)) p.push([x + step * d / (d - c), y + step]);
+        if ((a > 0) !== (d > 0)) p.push([x, y + step * a / (a - d)]);
+        if (p.length === 2) add(p[0], p[1]);
+        else if (p.length === 4) {
+          const centerPositive = a + b + c + d > 0;
+          if (centerPositive === (a > 0)) { add(p[0], p[1]); add(p[2], p[3]); }
+          else { add(p[0], p[3]); add(p[1], p[2]); }
+        }
+      }
+    }
+    return { segments, length };
+  }
+
+  function makeDeposits(hz, count, preview) {
+    const field = window.SandModel.field(hz);
+    const path = nodalSegments(field);
+    const x = new Float32Array(count), y = new Float32Array(count);
+    const random = randomSeed(757193), inset = preview ? 0.013 : 0.008;
+    const resonance = clamp(Number.isFinite(field.resonance) ? field.resonance : 1, 0, 1);
+    const looseFraction = 0.042 + (1 - resonance) * 0.16;
+    let k = 0;
+    for (let i = 0; i < count; i++) {
+      const distance = (i + random()) / count * path.length;
+      while (k < path.segments.length - 1 && distance > path.segments[k].end) k++;
+      const seg = path.segments[k];
+      const loose = random(), grainX = random(), grainY = random();
+      let px = grainX, py = grainY;
+      if (loose > looseFraction && seg) {
+        const last = k ? path.segments[k - 1].end : 0;
+        const along = (distance - last) / (seg.end - last);
+        px = seg.x + seg.dx * along;
+        py = seg.y + seg.dy * along;
+        const spread = random();
+        const normal = Math.sqrt(-2 * Math.log(Math.max(1e-7, random()))) * Math.cos(2 * Math.PI * random());
+        // A dense ridge, a thinner skirt of grains and occasional stray sand.
+        const radius = spread < 0.69 ? 0.00195 : spread < 0.90 ? 0.0048 : 0.014;
+        const width = 1 + 0.34 * Math.sin(27 * px + 38 * py) + (1 - resonance) * 0.64;
+        const roughness = 0.00057 * Math.sin(px * 311 + py * 199) * Math.cos(px * 121 - py * 173);
+        const offset = normal * radius * width + roughness;
+        px += seg.nx * offset;
+        py += seg.ny * offset;
+      }
+      x[i] = inset + clamp(px, 0, 1) * (1 - 2 * inset);
+      y[i] = inset + clamp(py, 0, 1) * (1 - 2 * inset);
+    }
+    return { x, y };
+  }
+
+  function coating(ctx, size, preview) {
+    const rng = randomSeed(86802), image = ctx.createImageData(size, size), pixels = image.data;
+    // Fine graphite stipple over a low-frequency, unevenly burnished finish.
+    for (let y = 0, k = 0; y < size; y++) {
+      const v = y / size, cy = (v - 0.37) / 0.84;
+      const brushed = (rng() - 0.5) * 0.95;
+      for (let x = 0; x < size; x++, k += 4) {
+        const u = x / size, cx = (u - 0.39) / 0.87;
+        const pore = rng(), speck = pore > 0.987 ? rng() * 12 : pore < 0.015 ? -rng() * 8 : 0;
+        const fine = (rng() + rng() - 1) * (preview ? 5 : 9.8);
+        const grain = 42.5 - 11 * (cx * cx + cy * cy) + brushed + fine + speck;
+        pixels[k] = grain - 3; pixels[k + 1] = grain - 2; pixels[k + 2] = grain - 3;
+        pixels[k + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    const edge = Math.max(1, size * 0.0029);
+    ctx.fillStyle = 'rgba(196,189,173,0.20)';
+    ctx.fillRect(0, 0, size, edge); ctx.fillRect(0, edge, edge, size - edge * 2);
+    ctx.fillStyle = 'rgba(2,4,3,0.60)';
+    ctx.fillRect(0, size - edge * 1.5, size, edge * 1.5); ctx.fillRect(size - edge, edge, edge, size - edge);
+    ctx.strokeStyle = 'rgba(147,149,139,0.08)';
+    ctx.lineWidth = Math.max(0.5, size * 0.0008);
+    ctx.strokeRect(edge * 1.7, edge * 1.7, size - edge * 3.4, size - edge * 3.4);
+    if (!preview) {
+      // Four very small countersunk corner seats catch the light on one rim.
+      const s = size * 0.0048, inset = size * 0.0235;
+      for (const xx of [inset, size - inset]) for (const yy of [inset, size - inset]) {
+        const rim = ctx.createLinearGradient(xx - s, yy - s, xx + s, yy + s);
+        rim.addColorStop(0, '#0a0c0b'); rim.addColorStop(0.5, '#121413'); rim.addColorStop(1, '#74736b');
+        ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(xx, yy, s * 1.12, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = '#30322f'; ctx.beginPath(); ctx.arc(xx, yy, s * 0.69, 0, 2 * Math.PI); ctx.fill();
+        ctx.lineWidth = Math.max(0.7, s * 0.37); ctx.strokeStyle = '#101210';
+        ctx.beginPath(); ctx.moveTo(xx - s * 0.48, yy + s * 0.29); ctx.lineTo(xx + s * 0.48, yy - s * 0.29); ctx.stroke();
+      }
+    }
+    return ctx.getImageData(0, 0, size, size);
+  }
+
+  // Small, subpixel antialiased grain stamps. Their varying size and aspect
+  // preserve granular detail on high-density displays without drawing strokes.
+  function stamps(size, preview) {
+    const sprites = [];
+    const scale = preview ? Math.max(0.49, size / 550) : size / 450;
+    for (let type = 0; type < 6; type++) {
+      const radii = [0.42, 0.51, 0.59, 0.70, 0.81, 0.93];
+      const r = Math.max(preview ? 0.36 : 0.28, radii[type] * scale);
+      const aspect = [0.91, 0.71, 0.87, 0.80, 0.69, 0.76][type];
+      const angle = [1.03, -0.56, 0.35, -1.13, 0.78, 0.12][type];
+      const cs = Math.cos(angle), sn = Math.sin(angle), reach = Math.ceil(r + 1);
+      for (let fy = 0; fy < 4; fy++) for (let fx = 0; fx < 4; fx++) {
+        const offsets = [], opacities = [];
+        for (let y = -reach; y <= reach; y++) for (let x = -reach; x <= reach; x++) {
+          let covered = 0;
+          for (let sy = 0; sy < 4; sy++) for (let sx = 0; sx < 4; sx++) {
+            const dx = x + (sx + 0.5) / 4 - (fx + 0.5) / 4;
+            const dy = y + (sy + 0.5) / 4 - (fy + 0.5) / 4;
+            const a = (dx * cs + dy * sn) / r, b = (dy * cs - dx * sn) / (r * aspect);
+            if (a * a + b * b <= 1) covered++;
+          }
+          if (covered) { offsets.push((y * size + x) * 4); opacities.push(covered / 16 * 0.98); }
+        }
+        sprites.push({ offset: Int32Array.from(offsets), alpha: Float32Array.from(opacities) });
+      }
+    }
+    return sprites;
+  }
+
+  function grainProperties(count) {
+    const random = randomSeed(657010), type = new Uint8Array(count), tint = new Uint8Array(count), phase = new Uint8Array(count);
+    for (let i = 0; i < count; i++) {
+      const n = random();
+      type[i] = n < 0.19 ? 0 : n < 0.51 ? 1 : n < 0.77 ? 2 : n < 0.91 ? 3 : n < 0.975 ? 4 : 5;
+      tint[i] = clamp(Math.floor((random() + random()) * 4.2 + 0.6), 0, palette.length - 1);
+      phase[i] = random() * 256;
+    }
+    return { type, tint, phase };
+  }
+
+  function getResolution(canvas, preview) {
+    const bounds = canvas.getBoundingClientRect();
+    const width = bounds.width || canvas.clientWidth || (preview ? 96 : 480);
+    return Math.round(clamp(width * Math.min(2, window.devicePixelRatio || 1), preview ? 40 : 96, preview ? 500 : 1200));
+  }
+
+  function prepareSurface(canvas, size, preview) {
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    return { size, ctx, base: coating(ctx, size, preview), frame: ctx.createImageData(size, size), sprites: stamps(size, preview) };
+  }
+
+  function paint(surface, props, x, y, jitter, tick) {
+    const { size, base, frame, sprites, ctx } = surface, data = frame.data;
+    data.set(base.data);
+    for (let i = 0; i < x.length; i++) {
+      const phase = props.phase[i];
+      const trembling = jitter && (phase & 7) === 0;
+      const sx = size * (x[i] + (trembling ? jitter * wave[(phase + tick) & 255] : 0));
+      const sy = size * (y[i] + (trembling ? jitter * wave[(phase * 3 + tick) & 255] : 0));
+      const ix = sx | 0, iy = sy | 0, origin = (iy * size + ix) * 4;
+      const sprite = sprites[props.type[i] * 16 + (((sy - iy) * 4) | 0) * 4 + (((sx - ix) * 4) | 0)];
+      const color = palette[props.tint[i]];
+      for (let j = 0; j < sprite.offset.length; j++) {
+        const pos = origin + sprite.offset[j], a = sprite.alpha[j];
+        data[pos] += (color[0] - data[pos]) * a;
+        data[pos + 1] += (color[1] - data[pos + 1]) * a;
+        data[pos + 2] += (color[2] - data[pos + 2]) * a;
+      }
+    }
+    ctx.putImageData(frame, 0, 0);
+  }
+
+  const previewStates = new WeakMap();
+
+  class SandPlate {
+    constructor(canvas, frequency, amplitude = 60) {
+      this.canvas = canvas;
+      this.frequency = Number(frequency);
+      this.amplitude = clamp(Number(amplitude) || 0, 0, 100);
+      this.running = true;
+      this.settled = true;
+      this.raf = 0;
+      this.idle = 0;
+      this.lastFrame = 0;
+      this.scatterCount = 0;
+      this.needsTarget = false;
+      this.count = 18500;
+      this.props = grainProperties(this.count);
+      this.surface = prepareSurface(canvas, getResolution(canvas, false), false);
+      const deposits = makeDeposits(this.frequency, this.count, false);
+      this.x = deposits.x.slice(); this.y = deposits.y.slice();
+      this.tx = deposits.x; this.ty = deposits.y;
+      this.tick = this.tick.bind(this);
+      this.redraw();
+      if ('ResizeObserver' in window) {
+        this.resizeObserver = new ResizeObserver(() => {
+          const size = getResolution(canvas, false);
+          if (size === this.surface.size) return;
+          this.surface = prepareSurface(canvas, size, false);
+          this.redraw();
+        });
+        this.resizeObserver.observe(canvas);
+      }
+      this.schedule();
+    }
+
+    redraw(jitter = 0, tick = 0) { paint(this.surface, this.props, this.x, this.y, jitter, tick); }
+
+    setFrequency(value) {
+      const hz = Number(value);
+      if (!Number.isFinite(hz) || hz === this.frequency) return;
+      this.frequency = hz;
+      this.needsTarget = true;
+      this.settled = false;
+      this.schedule();
+    }
+
+    setAmplitude(value) {
+      const amplitude = clamp(Number(value) || 0, 0, 100);
+      if (amplitude === this.amplitude) return;
+      const kick = Math.abs(this.amplitude - amplitude) * 0.000035;
+      this.amplitude = amplitude;
+      if (this.running && amplitude > 0 && this.settled) {
+        for (let i = 0; i < this.count; i++) {
+          const phase = this.props.phase[i];
+          this.x[i] = clamp(this.x[i] + wave[phase] * kick, 0.007, 0.993);
+          this.y[i] = clamp(this.y[i] + wave[(phase * 5) & 255] * kick, 0.007, 0.993);
+        }
+        this.settled = false;
+      }
+      this.schedule();
+    }
+
+    setRunning(value) {
+      this.running = Boolean(value);
+      this.lastFrame = 0;
+      this.schedule();
+    }
+
+    scatter() {
+      const random = randomSeed(71851 + ++this.scatterCount * 3167);
+      for (let i = 0; i < this.count; i++) {
+        this.x[i] = 0.008 + random() * 0.984;
+        this.y[i] = 0.008 + random() * 0.984;
+      }
+      this.needsTarget = true;
+      this.settled = false;
+      this.redraw();
+      this.schedule();
+    }
+
+    retarget() {
+      const deposits = makeDeposits(this.frequency, this.count, false);
+      const source = orderedIndices(this.x, this.y), dest = orderedIndices(deposits.x, deposits.y);
+      for (let j = 0; j < this.count; j++) {
+        this.tx[source[j]] = deposits.x[dest[j]];
+        this.ty[source[j]] = deposits.y[dest[j]];
+      }
+      this.needsTarget = false;
+    }
+
+    instant() {
+      if (this.needsTarget) this.retarget();
+      this.x.set(this.tx); this.y.set(this.ty);
+      this.settled = true;
+      this.redraw();
+      this.schedule();
+    }
+
+    schedule() {
+      if (this.idle) { clearTimeout(this.idle); this.idle = 0; }
+      if (!this.running || !this.amplitude) {
+        if (this.raf) cancelAnimationFrame(this.raf);
+        this.raf = 0; this.lastFrame = 0;
+        return;
+      }
+      if (!this.settled || this.needsTarget) {
+        if (!this.raf) this.raf = requestAnimationFrame(this.tick);
+      } else if (this.amplitude > 75) {
+        this.idle = setTimeout(() => { this.idle = 0; this.raf = requestAnimationFrame(this.tick); }, 240);
+      }
+    }
+
+    tick(now) {
+      this.raf = 0;
+      if (!this.running || !this.amplitude) return;
+      if (this.needsTarget) this.retarget();
+      const timeIndex = Math.floor(now * 0.091) & 255;
+      const power = this.amplitude / 100;
+      if (this.settled) {
+        if (power > 0.75) this.redraw((power - 0.75) * 0.004, timeIndex);
+        this.schedule(); return;
+      }
+      const elapsed = this.lastFrame ? (now - this.lastFrame) / 1000 : 1 / 30;
+      if (elapsed < 0.028) { this.schedule(); return; }
+      const dt = Math.min(0.085, elapsed);
+      this.lastFrame = now;
+      const distanceStep = 1 - Math.exp(-dt * (0.25 + 4.5 * power));
+      let maxGap = 0;
+      for (let i = 0; i < this.count; i++) {
+        const dx = this.tx[i] - this.x[i], dy = this.ty[i] - this.y[i], phase = this.props.phase[i];
+        const speed = distanceStep * (0.72 + phase / 550);
+        const drift = 0.39 * wave[(timeIndex + phase) & 255];
+        this.x[i] = clamp(this.x[i] + speed * (dx - drift * dy), 0.007, 0.993);
+        this.y[i] = clamp(this.y[i] + speed * (dy + drift * dx), 0.007, 0.993);
+        maxGap = Math.max(maxGap, Math.abs(dx), Math.abs(dy));
+      }
+      if (maxGap < 0.0006) { this.instant(); return; }
+      this.redraw(Math.min(0.003 * power, maxGap * 0.09), timeIndex);
+      this.schedule();
+    }
+
+    static preview(canvas, frequency) {
+      let state = previewStates.get(canvas);
+      if (!state) {
+        state = { size: 0, hz: null };
+        previewStates.set(canvas, state);
+        if ('ResizeObserver' in window) {
+          state.observer = new ResizeObserver(() => SandPlate.preview(canvas, state.hz));
+          state.observer.observe(canvas);
+        }
+      }
+      const size = getResolution(canvas, true), hz = Number(frequency);
+      if (!Number.isFinite(hz) || (state.hz === hz && state.size === size)) return;
+      state.hz = hz; state.size = size;
+      const count = Math.min(13000, Math.max(3100, Math.round(size * 40)));
+      const surface = prepareSurface(canvas, size, true), deposits = makeDeposits(hz, count, true);
+      paint(surface, grainProperties(count), deposits.x, deposits.y, 0, 0);
+    }
+  }
+
+  window.SandPlate = SandPlate;
+})();
+
+(() => {
+  'use strict';
+
+  const recordPrefix = 'chladni.archive.v1.';
+  const number = new Intl.NumberFormat('zh-CN', { useGrouping: false, maximumFractionDigits: 3 });
+  const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const numberText = value => number.format(value);
+  const dateText = value => dateFormat.format(new Date(value));
+  const dataImage = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
+
+  function getRecord(text, key) {
+    try {
+      const item = JSON.parse(text);
+      if (key !== recordPrefix + item.id || typeof item.name !== 'string' ||
+          !Number.isFinite(item.frequency) || !Number.isFinite(item.amplitude) ||
+          !Number.isFinite(item.createdAt) || Number.isNaN(new Date(item.createdAt).getTime()) ||
+          typeof item.snapshot !== 'string' || !dataImage.test(item.snapshot)) return null;
+      return item;
+    } catch {
+      return null;
+    }
+  }
+
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function action(text, name, className = '') {
+    const button = element('button', className, text);
+    button.type = 'button';
+    button.dataset.cabAction = name;
+    return button;
+  }
+
+  function capture(source) {
+    if (!(source?.width > 0 && source?.height > 0)) throw new Error();
+    const side = Math.min(source.width, source.height);
+    const output = document.createElement('canvas');
+    const size = Math.min(side, 960);
+    output.width = output.height = size;
+    const ctx = output.getContext('2d');
+    ctx.fillStyle = '#171918';
+    ctx.fillRect(0, 0, size, size);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(source, (source.width - side) / 2, (source.height - side) / 2, side, side, 0, 0, size, size);
+    return output.toDataURL('image/webp', 0.94);
+  }
+
+  function dateCode(ms) {
+    const d = new Date(ms);
+    return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('');
+  }
+
+  async function exportPlate(record) {
+    const photo = new Image();
+    const ready = new Promise((resolve, reject) => {
+      photo.onload = resolve;
+      photo.onerror = reject;
+    });
+    photo.src = record.snapshot;
+    await ready;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 1500;
+    const ctx = canvas.getContext('2d');
+    const ink = '#222722', muted = '#5d6256', rust = '#a44624';
+    const serif = '"Noto Serif CJK SC", "Songti SC", SimSun, serif';
+    const sans = '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+    const mono = '"IBM Plex Mono", "SFMono-Regular", Consolas, monospace';
+    function line(x1, y1, x2, y2, color = '#9c9b89', width = 1) {
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+    function write(content, x, y, font, color = ink, align = 'left', maxWidth) {
+      ctx.font = font;
+      ctx.textAlign = align;
+      ctx.fillStyle = color;
+      if (maxWidth) ctx.fillText(content, x, y, maxWidth);
+      else ctx.fillText(content, x, y);
+    }
+
+    ctx.fillStyle = '#f5f1e4';
+    ctx.fillRect(0, 0, 1200, 1500);
+    ctx.fillStyle = rust;
+    ctx.fillRect(64, 63, 9, 24);
+    write('鸣砂实验台', 90, 85, '600 27px ' + sans);
+    write('CHLADNI  /  PLATE STUDY', 1136, 83, '21px ' + mono, muted, 'right');
+    line(64, 117, 1136, 117, ink, 2);
+    write(record.name || '自定义纹样', 64, 196, '600 56px ' + serif, ink, 'left', 784);
+    write(dateText(record.createdAt), 1136, 190, '22px ' + mono, muted, 'right');
+
+    const frame = { x: 80, y: 244, side: 1040 };
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(photo, frame.x, frame.y, frame.side, frame.side);
+    for (const x of [frame.x, frame.x + frame.side]) {
+      for (const y of [frame.y, frame.y + frame.side]) {
+        const outwardX = x === frame.x ? -1 : 1;
+        const outwardY = y === frame.y ? -1 : 1;
+        line(x + 3 * outwardX, y, x + 16 * outwardX, y, ink);
+        line(x, y + 3 * outwardY, x, y + 16 * outwardY, ink);
+      }
+    }
+
+    line(64, 1324, 1136, 1324, ink, 2);
+    line(618, 1355, 618, 1438);
+    write('振动频率  /  FREQUENCY', 64, 1371, '21px ' + sans, muted);
+    write(numberText(record.frequency) + ' Hz', 64, 1435, '52px ' + mono, rust);
+    write('振幅  /  AMPLITUDE', 659, 1371, '21px ' + sans, muted);
+    write(numberText(record.amplitude) + '%', 659, 1435, '52px ' + mono);
+
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error();
+    const url = URL.createObjectURL(blob);
+    const link = element('a');
+    link.href = url;
+    link.download = '鸣砂实验图版-' + numberText(record.frequency) + 'Hz-' + numberText(record.amplitude) + '%-' + dateCode(record.createdAt) + '.png';
+    document.body.append(link);
+    try { link.click(); }
+    finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+  }
+
+  class SandCabinet {
+    constructor({ dialog, getExperiment, restore, onChange = () => {}, notify = () => {} }) {
+      this.dialog = dialog;
+      this.getExperiment = getExperiment;
+      this.restore = restore;
+      this.onChange = onChange;
+      this.notify = notify;
+      this.records = new Map();
+      this.sessionIds = new Set();
+      this.lastRemoved = null;
+
+      dialog.classList.add('sand-cabinet');
+      dialog.setAttribute('aria-labelledby', 'sand-cab-title');
+      dialog.innerHTML = `
+        <div class="cab-panel">
+          <header class="cab-heading">
+            <div><h2 id="sand-cab-title">我的图册</h2><p class="cab-count"></p></div>
+            <button type="button" class="cab-close" data-cab-action="close" aria-label="关闭图册" autofocus>×</button>
+          </header>
+          <div class="cab-scroll"><div class="cab-records"></div></div>
+          <div class="cab-undo" hidden><span role="status">图卡已移除</span><button type="button" data-cab-action="undo">撤销</button></div>
+          <footer class="cab-footer"><span>图卡保存在此浏览器中</span><button type="button" class="cab-save" data-cab-action="save">收录当前实验</button></footer>
+        </div>`;
+      this.grid = dialog.querySelector('.cab-records');
+      this.count = dialog.querySelector('.cab-count');
+      this.undoBar = dialog.querySelector('.cab-undo');
+      this.syncStorage();
+
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) {
+          const bounds = dialog.getBoundingClientRect();
+          if (event.clientX < bounds.left || event.clientX > bounds.right ||
+              event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+          return;
+        }
+        const button = event.target.closest('button[data-cab-action]');
+        if (button) this.handle(button);
+      });
+      window.addEventListener('storage', event => {
+        if (event.key === null || event.key.startsWith(recordPrefix)) this.syncStorage();
+      });
+    }
+
+    syncStorage() {
+      const read = new Map();
+      try {
+        const storage = window.localStorage;
+        for (let i = 0; i < storage.length; i++) {
+          const key = storage.key(i);
+          if (!key?.startsWith(recordPrefix)) continue;
+          const record = getRecord(storage.getItem(key), key);
+          if (record) read.set(record.id, record);
+        }
+      } catch {
+        this.refresh();
+        return;
+      }
+      for (const id of this.sessionIds) {
+        if (this.records.has(id)) read.set(id, this.records.get(id));
+      }
+      this.records = read;
+      this.refresh();
+    }
+
+    open() {
+      this.syncStorage();
+      if (!this.dialog.open) this.dialog.showModal();
+    }
+
+    save() {
+      const experiment = this.getExperiment();
+      const frequency = Number(experiment?.frequency);
+      const amplitude = Number(experiment?.amplitude);
+      if (experiment?.frequency == null || experiment?.amplitude == null ||
+          !Number.isFinite(frequency) || !Number.isFinite(amplitude)) {
+        this.notify('暂时无法读取实验参数');
+        return null;
+      }
+      const name = String(experiment.name || '自定义纹样');
+      const existing = [...this.records.values()].find(item =>
+        item.frequency === frequency && item.amplitude === amplitude && item.name === name);
+      if (existing) {
+        this.notify('这个实验已在图册中');
+        return existing;
+      }
+      let snapshot;
+      try { snapshot = capture(experiment.canvas); }
+      catch {
+        this.notify('暂时无法读取振动板图像');
+        return null;
+      }
+      const createdAt = Date.now();
+      const id = [frequency, amplitude, encodeURIComponent(name)].join('/');
+      const record = { id, name, frequency, amplitude, snapshot, createdAt };
+      this.persist(record);
+      this.notify(this.sessionIds.has(id) ? '图卡已保存在本次会话，可导出 PNG 留存' : '实验已收录到图册');
+      return record;
+    }
+
+    persist(record) {
+      try {
+        window.localStorage.setItem(recordPrefix + record.id, JSON.stringify(record));
+        this.sessionIds.delete(record.id);
+      } catch {
+        this.sessionIds.add(record.id);
+      }
+      this.records.set(record.id, record);
+      this.refresh();
+    }
+
+    refresh() {
+      const ordered = [...this.records.values()].sort((a, b) => b.createdAt - a.createdAt);
+      this.count.textContent = '已收录 ' + ordered.length + ' 张实验图卡';
+      this.grid.replaceChildren(...ordered.map(record => this.card(record)));
+      if (!ordered.length) {
+        const empty = element('div', 'cab-empty');
+        const icon = element('span', 'cab-empty-icon');
+        icon.setAttribute('aria-hidden', 'true');
+        empty.append(icon, element('h3', '', '图册还是空的'), element('p', '', '收录一组实验参数与砂纹，便可在这里回看。'));
+        this.grid.append(empty);
+      }
+      this.undoBar.hidden = !this.lastRemoved;
+      this.onChange(ordered.length);
+    }
+
+    card(record) {
+      const card = element('article', 'cab-card');
+      card.dataset.cabId = record.id;
+      const img = element('img', 'cab-thumb');
+      img.src = record.snapshot;
+      img.alt = record.name + '砂纹快照';
+      img.loading = 'lazy';
+      const body = element('div', 'cab-detail');
+      const meta = element('div', 'cab-card-meta');
+      const time = element('time', '', dateText(record.createdAt));
+      time.dateTime = new Date(record.createdAt).toISOString();
+      meta.append(time);
+      if (this.sessionIds.has(record.id)) meta.append(element('span', '', '仅本次会话'));
+      const title = element('h3', '', record.name);
+      const params = element('p', 'cab-params');
+      params.append(element('b', '', numberText(record.frequency) + ' Hz'),
+                    element('span', '', '振幅 ' + numberText(record.amplitude) + '%'));
+      const actions = element('div', 'cab-actions');
+      actions.append(action('载入实验', 'restore'), action('导出 PNG', 'export'));
+      const remove = action('', 'delete', 'cab-delete');
+      remove.setAttribute('aria-label', '移除“' + record.name + '”图卡');
+      remove.title = '移除图卡';
+      const bin = element('i', 'cab-bin');
+      bin.setAttribute('aria-hidden', 'true');
+      remove.append(bin);
+      body.append(meta, title, params, actions);
+      card.append(img, body, remove);
+      return card;
+    }
+
+    async handle(button) {
+      const kind = button.dataset.cabAction;
+      if (kind === 'close') { this.dialog.close(); return; }
+      if (kind === 'save') { this.save(); return; }
+      if (kind === 'undo') {
+        if (!this.lastRemoved) return;
+        const record = this.lastRemoved;
+        this.lastRemoved = null;
+        this.persist(record);
+        this.grid.querySelector('[data-cab-action="restore"]')?.focus();
+        this.notify(this.sessionIds.has(record.id) ? '图卡已恢复到本次会话' : '图卡已恢复');
+        return;
+      }
+      const record = this.records.get(button.closest('[data-cab-id]')?.dataset.cabId);
+      if (!record) return;
+      if (kind === 'restore') {
+        this.restore(record);
+        this.dialog.close();
+      } else if (kind === 'export') {
+        button.disabled = true;
+        try {
+          await exportPlate(record);
+          this.notify('PNG 图卡已生成');
+        } catch {
+          this.notify('图卡导出失败，请重试');
+        } finally {
+          button.disabled = false;
+        }
+      } else if (kind === 'delete') {
+        if (!this.sessionIds.has(record.id)) {
+          try { window.localStorage.removeItem(recordPrefix + record.id); }
+          catch { this.notify('浏览器暂时无法移除图卡'); return; }
+        }
+        this.sessionIds.delete(record.id);
+        this.records.delete(record.id);
+        this.lastRemoved = record;
+        this.refresh();
+        this.undoBar.querySelector('button').focus();
+      }
+    }
+  }
+
+  class SandTone {
+    constructor() {
+      this.enabled = false;
+      this.running = true;
+      this.frequency = 220;
+      this.context = null;
+      this.oscillator = null;
+      this.gain = null;
+      this.toggleId = 0;
+      document.addEventListener('visibilitychange', () => this.updateGain());
+      window.addEventListener('pagehide', () => this.fadeTo(0));
+      window.addEventListener('pageshow', () => this.updateGain());
+    }
+
+    async setEnabled(enabled, frequency = this.frequency) {
+      const toggleId = ++this.toggleId;
+      this.setFrequency(frequency);
+      if (!enabled) {
+        this.enabled = false;
+        this.updateGain();
+        return false;
+      }
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) throw new Error('当前浏览器不支持声音试听');
+      if (!this.context || this.context.state === 'closed') {
+        try {
+          this.context = new Context();
+          const ctx = this.context;
+          this.gain = ctx.createGain();
+          this.oscillator = ctx.createOscillator();
+          this.oscillator.type = 'sine';
+          this.oscillator.frequency.value = this.frequency;
+          this.gain.gain.value = 0;
+          this.oscillator.connect(this.gain);
+          this.gain.connect(ctx.destination);
+          this.oscillator.start();
+        } catch {
+          const oldContext = this.context;
+          this.context = this.oscillator = this.gain = null;
+          if (oldContext && oldContext.state !== 'closed') oldContext.close().catch(() => {});
+          throw new Error('无法启动声音试听，请重试');
+        }
+      }
+      try {
+        if (this.context.state !== 'running') await this.context.resume();
+      } catch {
+        if (toggleId === this.toggleId) {
+          this.enabled = false;
+          this.updateGain();
+        }
+        throw new Error('请点按声音按钮重新启用试听');
+      }
+      if (toggleId !== this.toggleId) return this.enabled;
+      this.enabled = true;
+      this.updateGain();
+      return true;
+    }
+
+    setFrequency(hz) {
+      const value = Number(hz);
+      if (!Number.isFinite(value) || value <= 0) return;
+      this.frequency = Math.max(1, Math.min(value, 20000));
+      if (this.oscillator) this.oscillator.frequency.setTargetAtTime(this.frequency, this.context.currentTime, 0.02);
+    }
+
+    setRunning(running) {
+      this.running = !!running;
+      this.updateGain();
+    }
+
+    fadeTo(value) {
+      if (!this.gain || this.context.state === 'closed') return;
+      const now = this.context.currentTime;
+      const gain = this.gain.gain;
+      if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(now);
+      else gain.cancelScheduledValues(now);
+      gain.setTargetAtTime(value, now, 0.015);
+    }
+
+    updateGain() {
+      this.fadeTo(this.enabled && this.running && !document.hidden ? 0.035 : 0);
+    }
+  }
+
+  window.SandCabinet = SandCabinet;
+  window.SandTone = new SandTone();
+})();
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const presets = SandModel.presets;
+  const frequencySlider = $('frequency');
+  const frequencyInput = $('freqValue');
+  const amplitudeSlider = $('amplitude');
+  const state = { frequency: presets[0].frequency, amplitude: Number(amplitudeSlider.value), running: true, audio: false };
+  const plate = new SandPlate($('plate'), state.frequency, state.amplitude);
+  const number = index => String(index + 1).padStart(2, '0');
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, Math.round(value)));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let toastTimer;
+  function notify(message) {
+    const toast = $('toast');
+    const host = document.querySelector('dialog[open]') || document.body;
+    if (toast.parentElement !== host) host.append(toast);
+    toast.textContent = message;
+    toast.classList.add('shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('shown');
+      toast.textContent = '';
+      document.body.append(toast);
+    }, 2600);
+  }
+  function setIcon(button, icon) {
+    button.querySelector('use').setAttribute('href', '#i-' + icon);
+  }
+  function fill(range) {
+    const fraction = (Number(range.value) - Number(range.min)) / (Number(range.max) - Number(range.min));
+    range.style.setProperty('--fill', (fraction * 100).toFixed(2) + '%');
+  }
+  const patternButtons = presets.map((preset, index) => {
+    const button = document.createElement('button');
+    button.className = 'pattern';
+    button.type = 'button';
+    button.setAttribute('aria-label', preset.name + '，' + preset.frequency + ' 赫兹');
+    button.innerHTML = '<canvas width="128" height="128" aria-hidden="true"></canvas><span><span class="pattern-name"></span><span class="pattern-hz"></span></span><span class="p-index" aria-hidden="true"></span>';
+    button.querySelector('.pattern-name').textContent = preset.name;
+    button.querySelector('.pattern-hz').textContent = preset.frequency + ' Hz';
+    button.querySelector('.p-index').textContent = number(index);
+    $('patterns').append(button);
+    SandPlate.preview(button.querySelector('canvas'), preset.frequency);
+    button.addEventListener('click', () => {
+      tune(preset.frequency);
+      if (!state.running || state.amplitude === 0) notify(state.running ? '提高振幅，砂粒就会开始移动' : '已选取纹样，恢复激振以观察变化');
+    });
+    return button;
+  });
+  function nameOfExperiment() {
+    const found = presets.find(p => p.frequency === state.frequency);
+    return found ? found.name : '自由调谐';
+  }
+  const responsePath = [];
+  for (let offset = 0; offset <= 1100; offset += 2) {
+    const response = SandModel.field(100 + offset).resonance;
+    responsePath.push((offset ? 'L' : 'M') + offset + ',' + (43 - 39 * response).toFixed(2));
+  }
+  const curve = responsePath.join(' ');
+  $('responseCurve').setAttribute('d', curve);
+  $('responseFill').setAttribute('d', curve + ' L1100,44 H0 Z');
+  function tune(value) {
+    const frequency = clamp(value, 100, 1200);
+    const changed = frequency !== state.frequency;
+    state.frequency = frequency;
+    frequencySlider.value = frequency;
+    frequencyInput.value = frequency;
+    frequencyInput.style.setProperty('--digit-width', (String(frequency).length * 0.91 + 0.06) + 'ch');
+    frequencySlider.setAttribute('aria-valuetext', frequency + ' 赫兹');
+    $('freqDown').disabled = frequency <= 100;
+    $('freqUp').disabled = frequency >= 1200;
+    fill(frequencySlider);
+    const selected = presets.findIndex(p => p.frequency === frequency);
+    patternButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === selected)));
+    $('figNo').textContent = selected < 0 ? 'VAR.' : 'FIG. ' + number(selected);
+    $('figureName').textContent = nameOfExperiment();
+    const model = SandModel.field(frequency);
+    $('modePair').textContent = 'm / n  ·  ' + model.m + ' / ' + model.n;
+    const pin = frequency - 100;
+    $('responsePin').setAttribute('x1', pin);
+    $('responsePin').setAttribute('x2', pin);
+    $('resonanceCue').textContent = selected >= 0 ? model.preset.name + ' · 共振峰' : '距 ' + model.preset.frequency + ' Hz 峰 ' + Math.abs(model.detuning) + ' Hz';
+    if (changed) {
+      plate.setFrequency(frequency);
+      if (reducedMotion.matches && state.running && state.amplitude > 0) plate.instant();
+      SandTone.setFrequency(frequency);
+    }
+  }
+  function syncStatus() {
+    const moving = state.running && state.amplitude > 0;
+    $('status').classList.toggle('paused', !moving);
+    $('status').querySelector('span').textContent = state.running ? (state.amplitude > 0 ? '激振中' : '零振幅') : '已暂停';
+    $('run').querySelector('span').textContent = state.running ? '暂停激振' : '恢复激振';
+    setIcon($('run'), state.running ? 'pause' : 'play');
+    SandTone.setRunning(moving);
+  }
+  function amplitude(value) {
+    state.amplitude = clamp(value, 0, 100);
+    amplitudeSlider.value = state.amplitude;
+    $('ampValue').textContent = state.amplitude + '%';
+    amplitudeSlider.setAttribute('aria-valuetext', state.amplitude + '%');
+    fill(amplitudeSlider);
+    plate.setAmplitude(state.amplitude);
+    syncStatus();
+  }
+  const cabinet = new SandCabinet({
+    dialog: $('cabinet'), notify,
+    getExperiment: () => ({ frequency: state.frequency, amplitude: state.amplitude, name: nameOfExperiment(), canvas: $('plate') }),
+    restore: record => {
+      tune(record.frequency);
+      amplitude(record.amplitude);
+      if (state.running && state.amplitude > 0) plate.instant();
+      setTimeout(() => notify('已载入 ' + record.frequency + ' Hz、振幅 ' + record.amplitude + '%'), 0);
+    },
+    onChange: count => { $('count').textContent = count; }
+  });
+
+  const wave = Array.from({length: 241}, (_, i) => {
+    const t = i / 240;
+    const envelope = Math.pow(Math.max(0, Math.sin(t * Math.PI)), 1.4);
+    return (i ? 'L' : 'M') + (2 + t * 166).toFixed(2) + ',' + (20 - 14 * envelope * Math.sin(t * Math.PI * 18)).toFixed(2);
+  }).join(' ');
+  $('waveMark').setAttribute('d', wave);
+  frequencySlider.addEventListener('input', () => tune(Number(frequencySlider.value)));
+  function enterFrequency() {
+    const value = frequencyInput.valueAsNumber;
+    tune(Number.isFinite(value) ? value : state.frequency);
+  }
+  frequencyInput.addEventListener('change', enterFrequency);
+  frequencyInput.addEventListener('focus', () => frequencyInput.select());
+  frequencyInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { enterFrequency(); frequencyInput.blur(); }
+    if (e.key === 'Escape') { tune(state.frequency); frequencyInput.blur(); }
+  });
+  $('freqUp').addEventListener('click', () => tune(state.frequency + 1));
+  $('freqDown').addEventListener('click', () => tune(state.frequency - 1));
+  amplitudeSlider.addEventListener('input', () => amplitude(Number(amplitudeSlider.value)));
+  $('run').addEventListener('click', () => {
+    state.running = !state.running;
+    plate.setRunning(state.running);
+    if (state.running && state.amplitude > 0 && reducedMotion.matches) plate.instant();
+    syncStatus();
+  });
+  $('scatter').addEventListener('click', () => {
+    plate.scatter();
+    if (reducedMotion.matches && state.running && state.amplitude > 0) plate.instant();
+    if (!state.running || state.amplitude === 0) notify(state.running ? '已撒砂，提高振幅可观察聚集' : '已撒砂，恢复激振可观察聚集');
+  });
+  $('audio').addEventListener('click', async () => {
+    const button = $('audio');
+    button.disabled = true;
+    try {
+      state.audio = await SandTone.setEnabled(!state.audio, state.frequency);
+      button.setAttribute('aria-pressed', String(state.audio));
+      button.querySelector('span').textContent = state.audio ? '关闭原音' : '试听原音';
+      setIcon(button, state.audio ? 'sound' : 'mute');
+      if (state.audio && (!state.running || state.amplitude === 0)) notify('激振有振幅时，试听才会发声');
+    } catch (error) { notify(error.message || '当前设备无法启用试听'); }
+    finally { button.disabled = false; }
+  });
+  const plot = $('responsePlot');
+  const tuneAtPoint = event => {
+    const bounds = plot.getBoundingClientRect();
+    const position = (event.clientX - bounds.left) / bounds.width;
+    const hz = 100 + 1100 * position;
+    const peak = presets.find(p => Math.abs(p.frequency - hz) * bounds.width / 1100 <= 4);
+    tune(peak ? peak.frequency : hz);
+  };
+  plot.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    plot.setPointerCapture(event.pointerId);
+    tuneAtPoint(event);
+  });
+  plot.addEventListener('pointermove', event => {
+    if (plot.hasPointerCapture(event.pointerId)) tuneAtPoint(event);
+  });
+  const smallScreen = matchMedia('(max-width:740px)');
+  function placeSave() {
+    const host = smallScreen.matches ? $('mobileSaveSlot') : document.querySelector('.utility');
+    host.append($('save'));
+  }
+  placeSave();
+  smallScreen.addEventListener('change', placeSave);
+  $('save').addEventListener('click', () => cabinet.save());
+  $('openCabinet').addEventListener('click', () => cabinet.open());
+  const guide = $('guide');
+  $('guideOpen').addEventListener('click', () => guide.showModal());
+  $('guideClose').addEventListener('click', () => guide.close());
+  guide.addEventListener('click', event => {
+    if (event.target !== guide) return;
+    const rect = guide.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) guide.close();
+  });
+  for (const dialog of [guide, $('cabinet')]) {
+    dialog.addEventListener('close', () => {
+      if (dialog.contains($('toast'))) { $('toast').classList.remove('shown'); document.body.append($('toast')); }
+    });
+  }
+  tune(state.frequency);
+  amplitude(state.amplitude);
+})();
+
+</script>
+</body></html>
