@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ef"><title>错综 · Mispick — 织物修复室</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="weave.js"></script><script defer src="textile.js"></script><script defer src="draft-editor.js"></script><script defer src="repair.js"></script><script defer src="repair-ui.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 36 36"><path d="m1 19 18-18m-16 24L25 3M4 31 31 4M10 33l23-23m-17 24 18-18" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="m2 16 18 18M3 10l23 23M6 5l25 25M12 3l21 21m-15-22 16 16" fill="none" stroke="currentColor" stroke-width="2.8"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3.5 3.5h17v17h-17zM9 4v16m6-16v16M4 9h16M4 15h16"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</defs></svg>
+<header class="mast"><div class="frame mast-in"><div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><b>错综</b><span lang="en">MISPICK</span></div><nav class="mode-nav" aria-label="工作模式"><button id="mode-case" aria-pressed="true">织物修复室</button><button id="mode-studio" aria-pressed="false">自由打样</button></nav><div class="mast-actions"><button id="import-open" class="bare"><svg><use href="#up"/></svg><span>导入织谱</span></button><button id="export-open" class="ink-button"><svg><use href="#down"/></svg><span>导出作品</span></button><input id="file" type="file" accept=".wif,text/plain" hidden></div></div></header>
+<main class="frame" id="case-room">
+<div class="headline case-head"><div class="identity"><div class="overline"><i></i><span id="case-number">修复档案 01 / 06</span></div><h1><span id="case-title">断开的人字纹</span><em lang="en" id="case-en">Broken chevron</em></h1></div>
+<label class="choose-case"><span>选择档案</span><select id="case-select" aria-label="选择修复档案"></select></label></div>
+<div class="workbench case-bench">
+<section aria-label="布样比对" class="specimen">
+<div id="compare-stage" class="comparison" style="--split:50%">
+<div class="comparison-cloth"><canvas id="before-cloth" aria-label="原样"></canvas><canvas id="after-cloth" aria-label="待修布样"></canvas><div class="scan-line" aria-hidden="true"><span>‹ ›</span></div></div>
+<span class="paper-tag tag-before">原样</span><span class="paper-tag tag-after">待修样</span>
+</div>
+<div class="scanbar"><label for="split">对照滑尺</label><input id="split" type="range" min="0" max="100" value="50" aria-label="原样与待修样的分界位置"><span aria-hidden="true">⇄</span></div>
+<div class="case-note"><span>档案记录</span><p id="case-brief"></p></div><div class="sequence-head"><b id="sequence-label">穿综记录</b><span>点选一项检查织机</span></div><div id="case-sequence" class="machine-sequence" role="group" aria-labelledby="sequence-label"></div>
+</section>
+<aside class="controls repair-panel" aria-label="检验与修复">
+<div class="section-heading"><h2>差异检验</h2><em lang="en">Inspection</em></div>
+<div class="analysis-row"><div class="mask-box"><span class="axis-x" aria-hidden="true"><i>1</i><i>4</i><i>8</i><i>12</i><i>16</i></span><span class="axis-y" aria-hidden="true"><i>1</i><i>4</i><i>8</i><i>12</i><i>16</i></span><canvas id="fault-grid" width="176" height="176" aria-label="16列经纱和16行纬纱中的错误交织点"></canvas></div><div class="scan-readout"><span>异常交织点</span><strong id="damage-count">—</strong><small>每循环 256 点</small></div></div>
+<p class="map-key"><i></i>标红处与原样不符，从左数经，从上数纬。</p>
+<div class="section-heading repair-title"><h2>调整织机</h2><em lang="en">Mend</em></div>
+<div class="adjust-fields"><label><span id="index-label">经纱序号</span><select id="field-index"></select></label><label><span id="value-label">调整目标</span><select id="field-value"></select></label></div>
+<div class="repair-actions"><button id="mend" class="ink-button">试织一遍</button><button id="rewind" class="outline">撤销</button></div>
+<div class="case-response" aria-live="polite" id="case-feedback"></div>
+<details id="case-hint"><summary>查看线索</summary><p></p></details>
+<button id="next-case" class="ink-button" hidden>下一份档案 →</button>
+<div class="case-foot"><span id="case-progress">已修复 0 / 6</span><button id="restart-case" class="bare">重开本案</button></div>
+</aside></div></main>
+<main class="frame" id="studio-room" hidden>
+<div class="headline"><div class="identity"><div class="overline"><i></i><span id="catalog">织物样本 01 / 04</span></div><h1><span id="title-zh">千鸟格</span><em id="title-en" lang="en">Houndstooth</em></h1></div><p id="description">两上两下的斜纹，与交替排列的深浅纱线织成折角。</p></div>
+<div class="workbench">
+<section class="specimen" aria-label="布样预览">
+<div class="mount" id="mount">
+<div class="topscale" aria-hidden="true"></div><div class="leftrule" aria-hidden="true"></div>
+<div class="warp-label" aria-hidden="true">WARP ↑</div>
+<div class="swatch" id="swatch"><canvas id="fabric" aria-label="由当前织谱逐个交织点渲染的布样"></canvas></div>
+<span class="edge-mark" aria-hidden="true">┼</span><span class="plate-id" id="plate">LS—01</span>
+</div>
+<div class="viewbar"><button id="mobile-edit" class="mobile-edit">编辑织谱</button><button id="replay" class="play-control"><svg><use href="#play"/></svg><span>逐纬试织</span></button><div class="viewtools"><button id="less" aria-label="缩小布纹">−</button><output id="zoom">1×</output><button id="more" aria-label="放大布纹">+</button><span class="divider"></span><button id="expand-view" title="放大预览" aria-label="放大预览"><svg><use href="#expand"/></svg></button></div></div>
+<div class="ledger"><div><span>织机</span><strong>4 <small>综</small> / 4 <small>踏板</small></strong></div><div><span>经纬循环</span><strong>16 × 16</strong></div><div><span>最长浮线 · 经 / 纬</span><strong id="floats">– / –</strong></div></div>
+</section>
+<aside class="controls" aria-label="打样工具">
+<div class="section-heading"><h2>纹样库</h2><em lang="en">Patterns</em></div><div id="patterns" role="group" aria-label="选择纹样"></div>
+<div class="palette-section"><div class="section-heading"><h2>纱线配色</h2><em lang="en">Yarns</em></div><div id="yarns"></div></div>
+<button id="edit" class="edit-control"><svg><use href="#grid"/></svg><span>编辑织谱</span><svg class="go-edit" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></button>
+</aside>
+</div>
+</main>
+<dialog id="editor-dialog" aria-labelledby="editor-heading"><div class="dialog-head"><div><small>WEAVING DRAFT</small><h2 id="editor-heading">编辑织谱</h2></div><div class="editor-meter"><canvas id="edit-preview" width="176" height="112" aria-label="编辑中的即时布样"></canvas><span id="edit-floats"></span></div><button data-close aria-label="关闭织谱编辑器">×</button></div><div id="editor"></div><div class="dialog-actions"><button id="reset-draft" class="outline">还原原始织谱</button><button id="undo-edit" class="outline">撤销上一步</button><button data-close class="ink-button">完成</button></div></dialog>
+<dialog id="export-dialog" aria-labelledby="export-heading"><div class="dialog-head"><div><small>EXPORT</small><h2 id="export-heading">导出作品</h2></div><button data-close aria-label="关闭导出窗口">×</button></div><div class="export-list"><button id="export-png"><b>布样图像</b><span>PNG · 2048 × 1536 像素</span><i>↓</i></button><button id="export-wif"><b>织谱文件</b><span>WIF 1.1 · 四综穿综、绑综与踩踏</span><i>↓</i></button></div></dialog>
+<dialog id="preview-dialog" aria-labelledby="preview-name"><div class="dialog-head"><div><small>TEXTILE SAMPLE</small><h2 id="preview-name">布样</h2></div><button data-close aria-label="关闭放大预览">×</button></div><canvas id="large-fabric" aria-label="放大布样"></canvas></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
