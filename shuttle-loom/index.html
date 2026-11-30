@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f3eb" />
+    <meta
+      name="description"
+      content="梭间是一间离线织物验布室。对照两块样布找出错纹，修复织造图，也可以自由打样并导出 WIF。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23a63e2f'/%3E%3Cpath d='M10 37 37 10 M10 49 49 10 M15 55 55 15 M27 55 55 27' stroke='%23fcf4e4' stroke-width='5'/%3E%3C/svg%3E"
+    />
+    <title>梭间 · 织物验布室</title>
+    <link rel="stylesheet" href="./studio.css" />
+    <link rel="stylesheet" href="./inspection.css" />
+    <link rel="stylesheet" href="./editor.css" />
+    <link rel="stylesheet" href="./yarns.css" />
+    <link rel="stylesheet" href="./playback.css" />
+    <script src="./engine.js" defer></script>
+    <script src="./cloth.js" defer></script>
+    <script src="./detective.js" defer></script>
+    <script src="./inspection.js" defer></script>
+    <script src="./editor.js" defer></script>
+    <script src="./yarns.js" defer></script>
+    <script src="./playback.js" defer></script>
+    <script src="./studio.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon-set" aria-hidden="true">
+      <symbol id="i-loom" viewBox="0 0 40 40">
+        <path
+          d="M3 18 18 3m-15 22L25 3M4 31 31 4M7 35 35 7M13 37l24-24m-17 17 17-17m-16 24 16-16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3.8"
+        />
+        <path d="m5 13 22 22m-10-29 18 18" fill="none" stroke="currentColor" stroke-width="2.3" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M3 5.4q5-1.7 9 1 4-2.7 9-1v13.4q-4.8-1.8-9 1-4.3-2.8-9-1zM12 6.4v13.2" />
+      </symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4.5 16v4h15v-4" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4.5 12 7.5-12 7.5z" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M6 18 18 6m-9 0h9v9" /></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="6.5" />
+        <path d="m15 15 5 5m-13-10h6m-3-3v6" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">跳到工作区</a>
+    <header class="mast">
+      <div class="mast-inner wrap">
+        <button class="wordmark" id="home" aria-label="梭间，返回验布室"
+          ><svg aria-hidden="true"><use href="#i-loom" /></svg><span>梭间</span
+          ><i lang="en">Shuttle Works</i></button
+        >
+        <nav class="tabs" aria-label="工作区"
+          ><button id="nav-inspection" aria-current="page">验布室</button><button id="nav-studio">织造台</button
+          ><button id="nav-library">样布册 <span id="book-count" class="count">00</span></button></nav
+        >
+        <button id="guide" class="guide"
+          ><svg class="icon"><use href="#i-book" /></svg>织造手册</button
+        >
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <section id="inspection-view" aria-label="验布室"></section>
+      <section id="studio-view" aria-label="织造工作区" hidden>
+        <div class="pagehead">
+          <div
+            ><div class="heading-pair"><h1>织造台</h1><i lang="en">Weaving Room</i></div
+            ><p>先选一块组织样本，再点色块调配经纬纱。</p></div
+          >
+          <div class="actions"
+            ><button class="btn" id="export-button"
+              ><svg class="icon"><use href="#i-down" /></svg>导出</button
+            ><button class="btn primary" id="save-button"
+              ><svg class="icon"><use href="#i-save" /></svg>存入样布册</button
+            ></div
+          >
+        </div>
+        <div class="workbench">
+          <section class="mounted" aria-label="成布预览">
+            <div class="mat-head"
+              ><span class="mat-caption"><span class="crossmark" aria-hidden="true">⌖</span> 成布预览</span
+              ><div class="face-switch" role="group" aria-label="织物朝向"
+                ><button data-face="front" aria-pressed="true">正面</button
+                ><button data-face="back" aria-pressed="false">反面</button></div
+              ></div
+            >
+            <div class="tabletop" id="tabletop">
+              <div class="axis-top" aria-hidden="true"></div><div class="axis-side" aria-hidden="true"></div>
+              <div class="swatch-shadow"
+                ><div class="swatch-edge"><canvas id="cloth" role="img" aria-label="织物模拟预览"></canvas></div
+                ><div class="fabric-tag" aria-hidden="true"
+                  ><span>SHUTTLE WORKS</span><strong id="tag-number">S.01</strong></div
+                ></div
+              >
+            </div>
+            <div class="mat-foot"
+              ><div class="magnification" role="group" aria-label="织物查看倍率"
+                ><svg class="icon"><use href="#i-zoom" /></svg><button data-zoom="1" aria-pressed="true">1×</button
+                ><button data-zoom="2" aria-pressed="false">2×</button
+                ><button data-zoom="4" aria-pressed="false">4×</button></div
+              ><button class="simulate" id="play"
+                ><svg class="icon"><use href="#i-play" /></svg>逐梭演示</button
+              ></div
+            >
+          </section>
+          <aside class="settings" aria-label="织造设置">
+            <div class="specimen-title"
+              ><div class="specimen-index"
+                ><span class="threadline"></span
+                ><span id="spec-num" lang="en">SPECIMEN &nbsp; / &nbsp; 01</span></div
+              ><h2 id="sample-title">朱砂斜纹</h2><i id="sample-english" lang="en">Vermilion Twill</i></div
+            >
+            <section class="setting-block"
+              ><div class="setting-head"
+                ><h3>组织样本</h3><button class="text-link" id="reset-work" hidden>还原样本</button></div
+              ><div id="presets"></div
+            ></section>
+            <section class="setting-block"
+              ><div class="setting-head"
+                ><h3>经纬配色</h3
+                ><button class="text-link" id="edit-yarns"
+                  >编辑纱序 <svg class="icon"><use href="#i-expand" /></svg></button></div
+              ><div id="yarn-colors"></div
+            ></section>
+            <section class="setting-block draft-block"
+              ><div class="setting-head"
+                ><h3>织造图纸</h3
+                ><button class="text-link" id="edit-draft"
+                  >编辑图纸 <svg class="icon"><use href="#i-expand" /></svg></button></div
+              ><div class="draft-summary"
+                ><canvas
+                  width="132"
+                  height="96"
+                  id="structure"
+                  role="img"
+                  aria-label="黑白组织图，深色格表示经纱在上"
+                ></canvas
+                ><dl
+                  ><div
+                    ><dt>经向循环</dt><dd><span id="warp-repeat"></span> 根</dd></div
+                  ><div
+                    ><dt>纬向循环</dt><dd><span id="weft-repeat"></span> 梭</dd></div
+                  ><div
+                    ><dt title="跨过几根纱才再次交织，计入正反两面">最大浮长</dt
+                    ><dd id="float-length"></dd></div></dl></div
+            ></section>
+          </aside>
+        </div>
+      </section>
+      <section id="library-view" hidden aria-label="已存样布">
+        <div class="pagehead"
+          ><div
+            ><div class="heading-pair"><h1 tabindex="-1">样布册</h1><i lang="en">Swatch Book</i></div
+            ><p>保存在这个浏览器里的织物样本。</p></div
+          ><button id="back-studio" class="btn"
+            >返回织造台 <svg class="icon"><use href="#i-arrow" /></svg></button
+        ></div>
+        <div id="library"></div>
+      </section>
+      <footer class="colophon"
+        ><span>梭间 <i lang="en">Shuttle Works</i></span
+        ><span lang="en">FOUR-SHAFT WEAVING STUDIO</span></footer
+      >
+    </main>
+    <dialog id="draft-dialog"></dialog><dialog id="yarn-dialog"></dialog><dialog id="play-dialog"></dialog>
+    <dialog id="guide-dialog" class="paper-dialog">
+      <button class="close" aria-label="关闭"
+        ><svg class="icon"><use href="#i-close" /></svg></button
+      ><i class="dialog-en" lang="en">Field Guide</i><h2>织造手册</h2>
+      <p
+        >竖向是经纱，横向是纬纱。每投一梭，踏板抬起一组经纱，让纬纱从中穿过。验布时先看错纹沿哪个方向重复，再去找对应的纱序或踏板。</p
+      >
+      <ol class="guide-steps"
+        ><li
+          ><strong>选一块组织样本</strong
+          ><span>从斜纹开始。点 4× 看纱线交错，切到反面，观察左右翻转后哪些纱线浮在上方。</span></li
+        ><li
+          ><strong>改一次纱序</strong
+          ><span>点经纱或纬纱的色块换色。在「编辑纱序」里给连续几根纱换上同色，就能试出条纹。</span></li
+        ><li
+          ><strong>试着改一梭</strong
+          ><span
+            >穿综决定每根经纱属于哪片综框，绑综决定每块踏板抬起哪些综框，踏序决定踩踏顺序。「逐梭演示」可以逐行核对结果。</span
+          ></li
+        ></ol
+      >
+      <p class="guide-note"
+        >图纸采用升综制。组织图的深色格表示经纱在上。最大浮长计入正反两面，∞ 表示有纱线在整个循环都没有交织。WIF
+        用于交换织造图纸，PNG 用于保存布面图像。</p
+      >
+    </dialog>
+    <dialog id="save-dialog" class="paper-dialog"
+      ><button class="close" aria-label="关闭"
+        ><svg class="icon"><use href="#i-close" /></svg></button
+      ><i class="dialog-en" lang="en">Swatch Book</i><h2>存入样布册</h2
+      ><form id="save-form"
+        ><label for="sample-name">样布名称</label
+        ><input id="sample-name" name="title" maxlength="40" required autocomplete="off" /><p class="form-help"
+          >在这个浏览器里保存一份当前图纸和配色。</p
+        ><button class="btn primary" type="submit">保存样布</button></form
+      ></dialog
+    >
+    <dialog id="export-dialog" class="paper-dialog"
+      ><button class="close" aria-label="关闭"
+        ><svg class="icon"><use href="#i-close" /></svg></button
+      ><i class="dialog-en" lang="en">Export</i><h2>导出样本</h2
+      ><div class="export-options"
+        ><button id="export-wif" aria-label="织造图纸 WIF"
+          ><span>织造图纸 <b lang="en">WIF</b></span
+          ><small>穿综、绑综、踏序与完整纱序</small><svg class="icon"><use href="#i-down" /></svg></button
+        ><button id="export-png" aria-label="织物图像 PNG"
+          ><span>织物图像 <b lang="en">PNG</b></span
+          ><small>1600 × 1600 像素，使用当前朝向与倍率</small
+          ><svg class="icon"><use href="#i-down" /></svg></button></div
+    ></dialog>
+    <dialog id="load-dialog" class="paper-dialog"
+      ><button class="close" aria-label="关闭"
+        ><svg class="icon"><use href="#i-close" /></svg></button
+      ><h2>保留手上的工作稿</h2><p id="load-text"></p
+      ><div class="actions"
+        ><button class="btn" id="cancel-load">取消</button
+        ><button class="btn primary" id="confirm-load">先存旧稿，再调入</button></div
+      ></dialog
+    >
+    <dialog id="reset-dialog" class="paper-dialog"
+      ><button class="close" aria-label="关闭"
+        ><svg class="icon"><use href="#i-close" /></svg></button
+      ><h2>还原样本</h2><p>将当前工作稿的图纸和配色还原为所选样本的原样。已存入样布册的版本会保留。</p
+      ><div class="actions"
+        ><button class="btn" id="cancel-reset">继续编辑</button
+        ><button class="btn primary" id="confirm-reset">还原</button></div
+      ></dialog
+    >
+    <dialog id="delete-dialog" class="paper-dialog"
+      ><button class="close" aria-label="关闭"
+        ><svg class="icon"><use href="#i-close" /></svg></button
+      ><h2>移除样布</h2><p id="delete-text"></p
+      ><div class="actions"
+        ><button class="btn" id="cancel-delete">保留</button
+        ><button class="btn primary" id="confirm-delete">移除</button></div
+      ></dialog
+    >
+    <div class="toast" id="notice" role="status"></div>
+    <noscript>请启用 JavaScript 运行织造台。</noscript>
+  </body></html
+>

@@ -1,0 +1,120 @@
+#play-dialog {
+  --pb-paper: #f3efe4;
+  --pb-ink: #262921;
+  --pb-accent: #a13926;
+  --pb-muted: #5d6056;
+  --pb-rule: #b6b4a5;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid var(--pb-ink);
+  border-radius: 0;
+  color: var(--pb-ink);
+  background: var(--pb-paper);
+  font-family: inherit;
+  box-shadow: 6px 6px 0 #26292144;
+}
+#play-dialog:not([open]) { display: none; }
+#play-dialog::backdrop { background: rgb(28 30 24 / 62%); }
+#play-dialog *, #play-dialog *::before, #play-dialog *::after { box-sizing: border-box; }
+#play-dialog .pb-panel { display: block; padding: 0; }
+#play-dialog .pb-header,
+#play-dialog .pb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+}
+#play-dialog .pb-header { border-bottom: 1px solid var(--pb-ink); }
+#play-dialog .pb-kicker {
+  margin: 0 0 4px;
+  color: var(--pb-accent);
+  font: 600 10px/1.2 ui-monospace, monospace;
+  letter-spacing: .14em;
+}
+#play-dialog h2 {
+  margin: 0;
+  color: var(--pb-ink);
+  font: 650 29px/1.18 "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  letter-spacing: .02em;
+}
+#play-dialog button {
+  appearance: none;
+  margin: 0;
+  padding: 7px 13px;
+  min-width: 0;
+  min-height: 38px;
+  cursor: pointer;
+  border: 1px solid var(--pb-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--pb-ink);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.2;
+}
+#play-dialog button:enabled:hover { background: #e4dfcf; }
+#play-dialog button:focus-visible { outline: 2px solid var(--pb-accent); outline-offset: 3px; }
+#play-dialog button:disabled { opacity: .42; cursor: default; }
+#play-dialog .pb-close { border: 0; width: 38px; padding: 0; font: 32px/1 sans-serif; }
+#play-dialog .pb-body { padding: 16px 24px; }
+#play-dialog .pb-meter { display: flex; align-items: baseline; gap: 9px; margin-bottom: 9px; }
+#play-dialog .pb-meter > span:first-child,
+#play-dialog .pb-readouts > div > span {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--pb-muted);
+}
+#play-dialog .pb-meter strong {
+  color: var(--pb-accent);
+  font: 600 32px/.95 ui-monospace, monospace;
+  letter-spacing: -.08em;
+}
+#play-dialog .pb-total { font: 13px/1 ui-monospace, monospace; color: var(--pb-muted); }
+#play-dialog .pb-cloth {
+  border-block: 1px solid var(--pb-rule);
+  background: #eee9db;
+}
+#play-dialog canvas { display: block; width: 100%; height: clamp(126px, 28vh, 224px); }
+#play-dialog .pb-caption { display: flex; gap: 14px; align-items: center; margin-top: 5px; color: var(--pb-muted); font-size: 11px; }
+#play-dialog .pb-caption > span:last-child { margin-left: auto; }
+#play-dialog .pb-readouts { display: flex; margin: 18px 0 11px; gap: 20px; }
+#play-dialog .pb-pedal,
+#play-dialog .pb-lift { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#play-dialog .pb-lift { border-left: 1px solid var(--pb-rule); padding-left: 20px; }
+#play-dialog .pb-pedal b { font: 600 19px/1 ui-monospace, monospace; color: var(--pb-ink); }
+#play-dialog .pb-shafts { display: flex; gap: 4px; }
+#play-dialog .pb-shafts > span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--pb-rule);
+  color: var(--pb-muted);
+  font: 600 12px/1 ui-monospace, monospace;
+}
+#play-dialog .pb-shafts > .pb-raised { background: var(--pb-ink); border-color: var(--pb-ink); color: var(--pb-paper); }
+#play-dialog .pb-note { margin: 0; color: var(--pb-muted); font-size: 12px; line-height: 1.65; }
+#play-dialog .pb-controls { border-top: 1px solid var(--pb-rule); }
+#play-dialog .pb-steps { display: flex; gap: 6px; }
+#play-dialog .pb-play,
+#play-dialog .pb-play:enabled:hover { min-width: 64px; background: var(--pb-accent); color: white; border-color: var(--pb-accent); }
+#play-dialog .pb-play:enabled:hover { background: #802e20; }
+#play-dialog [data-action="restart"] { padding-inline: 2px; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+#play-dialog .pb-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 460px) {
+  #play-dialog .pb-header, #play-dialog .pb-body, #play-dialog .pb-controls { padding: 13px 14px; }
+  #play-dialog .pb-readouts { gap: 12px; }
+  #play-dialog .pb-lift { padding-left: 12px; }
+  #play-dialog .pb-pedal, #play-dialog .pb-lift { gap: 5px; }
+  #play-dialog button { padding: 8px 10px; }
+}
