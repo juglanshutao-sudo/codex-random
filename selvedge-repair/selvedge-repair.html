@@ -1,0 +1,3193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="梭间织样修复所。对照留存的布样，找出旧织谱中穿错的经线、断开的系结和踩错的踏板。">
+  <title>梭间织样修复所 · Selvedge Repair</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f8f7f2;
+  --ink: #242823;
+  --muted: #66695e;
+  --line: #d2d1c6;
+  --indigo: #233f62;
+  --rust: #a5432a;
+  --serif: "Noto Serif CJK SC", "Songti SC", "STSong", SimSun, Georgia, serif;
+  --italic: "Baskerville", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, dl, dd { margin: 0; }
+  button, input { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+  a { color: inherit; text-decoration: none; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+}
+body { min-width: 280px; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { pointer-events: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.skip-link { position: fixed; z-index: 20; padding: 10px; top: -60px; left: 10px; background: white; }
+.skip-link:focus { top: 10px; }
+.shell, .mast-inner { width: min(1340px, 91.4%); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.mast-inner { height: 71px; display: flex; align-items: center; gap: clamp(28px, 4.5vw, 74px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items:center; background: var(--indigo); color: #faf6e9; }
+.brand-mark svg { width: 30px; height: 30px; }
+.brand-han { font-family: var(--serif); font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: .05em; }
+.brand-en { color: var(--indigo); border-left: 1px solid var(--line); margin-left: 2px; padding-left: 12px; font: 600 10px/1.35 var(--mono); letter-spacing: .12em; }
+.main-nav { display: flex; height: 100%; align-items: stretch; gap: 29px; }
+.main-nav a { display: grid; place-items: center; position: relative; font-size: 14px; color: var(--muted); }
+.main-nav [aria-current] { color: var(--ink); font-weight: 650; }
+.main-nav [aria-current]::after { content: ""; height: 3px; background: var(--indigo); position: absolute; bottom: -1px; width: 100%; }
+.mast-actions, .intro-actions { display: flex; align-items: center; gap: 18px; }
+.mast-actions { margin-left: auto; gap: 24px; }
+.text-btn, .icon-btn, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 0; padding: 0; }
+.text-btn, .btn { font-size: 14px; font-weight: 560; }
+.text-btn:hover { color: var(--rust); }
+.btn { padding: 9px 16px; min-height: 39px; border: 1px solid var(--line); border-radius: 3px; }
+.btn-primary { background: var(--indigo); color: white; border-color: var(--indigo); }
+.btn-primary:hover { background: #172f4e; }
+.secondary:hover, .icon-btn:not(:disabled):hover { background: #eae9e1; }
+.icon-btn { width: 35px; height: 35px; border-radius: 2px; }
+.icon-btn:disabled { color: #a6a79e; }
+.intro { padding-block: 25px 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.specimen-code { display:flex; align-items:center; gap:10px; color: var(--rust); font-size: 12px; font-weight: 650; letter-spacing: .06em; }
+.specimen-code i { width: 19px; height: 1px; background:currentColor; }
+.specimen-code b { font-weight:400; opacity:.55; }
+.specimen-code [lang] { font: 600 11px var(--mono); letter-spacing: .12em; }
+.title-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 17px; margin: 5px 0 6px; }
+.title-line h1 { min-width:0; overflow-wrap:anywhere; font: 700 clamp(36px,3.8vw,57px)/1.32 var(--serif); letter-spacing: -.055em; }
+.title-line [lang], .library-name [lang] { font-family: var(--italic); font-style: italic; color: #646958; }
+.title-line [lang] { font-size: clamp(21px,2vw,31px); line-height: 1.05; }
+.intro-caption { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.intro>div:first-child { min-width:0; }
+.intro-actions { gap: 12px; padding-bottom: 1px; flex-shrink: 0; }
+.history { display: flex; padding-right: 10px; border-right: 1px solid var(--line); }
+.work-grid { display: grid; grid-template-columns: minmax(0,2.03fr) minmax(298px,.97fr); gap: clamp(16px,1.6vw,27px); align-items:stretch; }
+.sample-board, .loom-panel { border: 1px solid var(--line); min-width:0; background:#fbfaf6; }
+.sample-board { display:flex; flex-direction:column; }
+.board-tools { display:flex; align-items:center; justify-content:space-between; padding: 0 14px; min-height:48px; border-bottom:1px solid var(--line); }
+.view-tools { display:flex; gap:4px; }
+.view-tools button, .lib-tabs button { display:inline-flex; align-items:center; gap:6px; background:transparent; border:0; font-size:14px; color:var(--muted); }
+.view-tools button { padding:5px 10px; border-radius:2px; min-height:32px; }
+.view-tools .icon { width:16px; height:16px; }
+.view-tools button[aria-pressed="true"] { color:var(--indigo); background:#e6e9e2; font-weight:650; }
+.view-tools button:not([aria-pressed="true"]):hover, .lib-tabs button:hover { color:var(--ink); }
+.zoom-tools { display:flex; align-items:center; }
+.zoom-tools .icon-btn { width:30px; height:32px; }
+.zoom-tools .icon { width:15px; height:15px; }
+.zoom-tools output { min-width:43px; text-align:center; font: 12px var(--mono); }
+.stage { flex:1; min-height: clamp(304px,26vw,390px); position:relative; background:#e4e0d5; isolation:isolate; overflow:hidden; }
+#hero-cloth, #drawdown, .stage-registration { position:absolute; inset:0; height:100%; width:100%; }
+.stage-registration { pointer-events:none; }
+.stage-registration i { position:absolute; width:10px; height:10px; border:0 solid #807b67; opacity:.55; }
+.stage-registration i:nth-child(1) { top:14px; left:14px; border-left-width:1px; border-top-width:1px; }
+.stage-registration i:nth-child(2) { top:14px; right:14px; border-right-width:1px; border-top-width:1px; }
+.stage-registration i:nth-child(3) { bottom:14px; left:14px; border-left-width:1px; border-bottom-width:1px; }
+.stage-registration i:nth-child(4) { bottom:14px; right:14px; border-right-width:1px; border-bottom-width:1px; }
+.specs { min-height:45px; padding:8px 19px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.specs div { display:flex; align-items:baseline; gap:9px; }
+.specs dt { font-size:12px; color:var(--muted); }
+.specs dd { font:500 14px var(--mono); white-space:nowrap; }
+.loom-panel { display:flex; flex-direction:column; padding:18px clamp(15px,1.65vw,26px) 20px; }
+.panel-title, .palette-heading, .library-head, .library-name { display:flex; align-items:center; }
+.panel-title { justify-content:space-between; margin-bottom:14px; }
+.panel-title h2, .library-name h2, .dialog-head h2 { font-family:var(--serif); font-weight:700; }
+.panel-title h2 { font-size:23px; line-height:1.35; }
+.live-swatch { display:none; }
+.panel-title .loom-en { color:var(--muted); font:11px var(--mono); letter-spacing:.16em; }
+.palette-section { margin-top:auto; padding-top:14px; border-top:1px solid var(--line); }
+#draft-editor { margin-bottom:16px; }
+.palette-heading { justify-content:space-between; margin-bottom:9px; }
+.palette-heading h3 { font-size:15px; font-weight:650; }
+.edit-order { color:var(--muted); font-size:13px; padding:3px 0 3px 5px; gap:4px; }
+.edit-order .icon { width:15px; height:15px; }
+.palette-list { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+.palette-group { display:flex; gap:6px; align-items:center; }
+.palette-group>span { font-size:12px; color:var(--muted); margin-right:2px; }
+.color-well { position:relative; width:25px; height:25px; display:block; border:1px solid #88897c; border-radius:50%; overflow:hidden; background:var(--yarn); }
+.color-well:focus-within { outline:2px solid var(--rust); outline-offset:2px; }
+.color-well input { cursor:pointer; position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+#library { padding:28px 0 30px; scroll-margin:16px; }
+.library-head { justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
+.library-name { gap:12px; align-items:baseline; }
+.library-name h2 { font-size:25px; letter-spacing:-.04em; }
+.library-name [lang] { font-size:18px; }
+.lib-tabs { display:flex; align-items:center; gap:16px; }
+.lib-tabs button { font-size:13px; padding:4px 0; border-bottom:2px solid transparent; }
+.lib-tabs button[aria-pressed="true"] { border-bottom-color:var(--indigo); color:var(--indigo); font-weight:650; }
+.lib-tabs span { font:11px var(--mono); }
+.cards { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(9px,1.2vw,19px); }
+.sample-card { min-width:0; position:relative; }
+.card-select { width:100%; display:block; text-align:left; padding:0; border:0; background:transparent; }
+.card-art { width:100%; aspect-ratio:2.35; position:relative; overflow:hidden; border:1px solid #77796d50; background:#e5e1d5; }
+.card-art canvas { display:block; width:100%; height:100%; }
+.card-select:hover .card-art { outline:1px solid var(--muted); outline-offset:2px; }
+.card-select[aria-pressed="true"] .card-art { outline:2px solid var(--indigo); outline-offset:2px; }
+.selected-tick { position:absolute; top:0; right:0; color:white; background:var(--indigo); display:grid; width:22px; height:22px; place-items:center; }
+.selected-tick .icon { width:14px; height:14px; stroke-width:2; }
+.card-label { display:flex; align-items:baseline; gap:8px; padding-top:9px; }
+.card-label small { font:11px var(--mono); color:var(--muted); }
+.card-label strong { font-size:14px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
+.cards-empty { grid-column:1/-1; padding:23px; border:1px dashed var(--line); color:var(--muted); font-size:14px; }
+.remove-save { margin-top:7px; padding:2px 0; font-size:12px; border:0; background:transparent; text-decoration:underline; color:var(--muted); }
+footer { display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; padding:17px 0 22px; }
+footer i { font:italic 14px var(--italic); margin-left:6px; }
+dialog { color:var(--ink); width:min(450px,calc(100% - 28px)); border:1px solid #97998a; border-radius:3px; background:var(--paper); padding:23px; max-height:calc(100% - 32px); box-shadow:0 9px 45px #1c251b30; }
+dialog::backdrop { background:#1a211b62; }
+.dialog-head { display:flex; align-items:center; justify-content:space-between; margin:0 0 13px; gap:10px; }
+.dialog-head h2 { font-size:24px; }
+#dialog-body { font-size:15px; line-height:1.65; }
+#dialog-body p { color:var(--muted); margin-bottom:14px; }
+.guide-list { margin:0; }
+.guide-list div { padding:10px 0; border-top:1px solid var(--line); }
+.guide-list dt { font-weight:700; margin-bottom:2px; }
+.guide-list dd, .modal-note { color:var(--muted); font-size:14px; }
+.menu-action { display:flex; text-align:left; align-items:center; gap:14px; width:100%; padding:15px 10px; border:0; border-top:1px solid var(--line); background:transparent; }
+.menu-action:hover { background:#edede5; }
+.menu-action .icon { width:24px; height:24px; color:var(--indigo); }
+.menu-action strong, .menu-action small { display:block; }
+.menu-action small { margin-top:3px; color:var(--muted); font-size:13px; }
+#save-name { background:white; width:100%; border:1px solid #949989; border-radius:2px; padding:9px 10px; margin:5px 0 13px; }
+.dialog-actions { margin-top:14px; display:flex; justify-content:flex-end; gap:8px; }
+.yarn-row { padding:10px 0 14px; }
+.yarn-row h3 { font-size:15px; margin-bottom:6px; }
+.strand-list { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px; }
+.strand-list button { display:grid; justify-items:center; gap:3px; border:1px solid var(--line); background:transparent; padding:6px 1px 3px; font:12px var(--mono); }
+.strand-list button:hover { border-color:var(--rust); }
+.strand-list i { width:20px; height:20px; border-radius:50%; background:var(--yarn); border:1px solid #85877d; }
+.toast { position:fixed; z-index:10; left:50%; bottom:20px; transform:translateX(-50%); background:var(--ink); color:white; padding:9px 17px; font-size:14px; border-radius:3px; pointer-events:none; max-width:90%; }
+.toast:empty { display:none; }
+@media(min-width:1100px) { .loom-panel .loom-editor .loom-editor-point { height:33px; } }
+@media(min-width:1600px) { .stage { min-height:385px; } }
+@media(max-width:1000px) {
+  .work-grid { grid-template-columns:minmax(0,1.65fr) minmax(274px,1fr); }
+  .shell,.mast-inner { width:93%; }
+  .specs { padding-inline:12px; }
+  .specs div { gap:5px; }
+  .cards { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:18px; }
+}
+@media(max-width:740px) {
+  .shell,.mast-inner { width:calc(100% - 32px); }
+  .mast-inner { height:60px; gap:18px; }
+  .main-nav { gap:15px; }
+  .mast-actions { gap:10px; }
+  .manual-btn span { display:none; }
+  .manual-btn { width:32px; height:34px; }
+  .brand-en { display:none; }
+  .brand-han { font-size:24px; }
+  .brand-mark { width:30px; height:30px; }
+  .brand-mark svg { width:25px; height:25px; }
+  .intro { padding:23px 0 16px; }
+  .intro-actions { gap:4px; }
+  .history { padding-right:3px; }
+  .work-grid { grid-template-columns:1fr; gap:15px; }
+  .stage { aspect-ratio:1.65; min-height:278px; flex:auto; }
+  .loom-panel { padding:17px 20px; }
+  .loom-panel .panel-title { position:sticky; top:0; z-index:2; min-height:57px; background:#fbfaf6; border-bottom:1px solid var(--line); margin:-5px 0 13px; padding:6px 0; }
+  .loom-en { display:none; }
+  .live-swatch { display:flex; align-items:center; gap:8px; }
+  .live-swatch span { color:var(--muted); font-size:12px; }
+  #live-cloth { width:78px; height:36px; display:block; border:1px solid var(--line); }
+  .loom-panel .loom-editor .loom-editor-point { height:39px; }
+  .palette-list { gap:18px; }
+  .palette-group { gap:0; }
+  .color-well { width:40px; height:40px; background:none; border:0; overflow:visible; }
+  .color-well::before { content:""; position:absolute; inset:5px; border-radius:50%; border:1px solid #88897c; background:var(--yarn); }
+  .color-well input { z-index:1; }
+  .zoom-tools .icon-btn { width:36px; height:39px; }
+  .manual-btn:focus-visible::after { content:"织法手册"; position:absolute; top:57px; font-size:12px; background:var(--paper); padding:3px; }
+
+  .library-name [lang] { display:none; }
+}
+@media(max-width:520px) {
+  .mast-inner { gap:12px; }
+  .main-nav { gap:13px; }
+  .main-nav a, .btn { font-size:13px; }
+  .brand { gap:5px; }
+  .mast-actions { gap:3px; }
+  .mast-actions .btn { padding:7px 10px; gap:5px; }
+  .manual-btn { width:30px; }
+  .intro { display:grid; gap:8px; }
+  .intro-actions { justify-self:end; }
+  .intro-actions .icon-btn { height:30px; width:30px; }
+  .intro-actions .btn { min-height:30px; padding:4px 8px; }
+  .title-line { gap:2px 11px; }
+  .title-line [lang] { font-size:20px; }
+  .title-line h1 { font-size:37px; }
+  .specs { padding:8px 10px; }
+  .specs dt { font-size:11px; }
+  .specs dd { font-size:12px; }
+  .board-tools { min-height:43px; padding:0 7px; }
+  .library-name h2 { font-size:23px; }
+  .lib-tabs { gap:9px; }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+  .card-art { aspect-ratio:2.2; }
+  #library { padding-top:21px; }
+}
+@media(max-width:360px) {
+  .main-nav { display:none; }
+  .specs div { display:block; }
+  .stage { min-height:265px; }
+  .library-head { align-items:flex-start; flex-direction:column; }
+}
+
+.main-nav button { padding:0; display:grid; place-items:center; position:relative; border:0; background:transparent; font-size:14px; color:var(--muted); white-space:nowrap; }
+.main-nav button[aria-pressed="true"] { color:var(--ink); font-weight:650; }
+.main-nav button[aria-pressed="true"]::after { content:""; height:3px; background:var(--indigo); position:absolute; bottom:-1px; width:100%; }
+.loom-editor .loom-editor-tab:disabled { color:#73756b; background:transparent; cursor:default; text-decoration:line-through; text-decoration-color:#8b8f7b; }
+.loom-editor .loom-editor-point.is-clue { outline:3px solid #ad4b2c; outline-offset:-3px; z-index:1; }
+#fault-ruler { border-top:1px solid var(--line); margin-top:auto; padding-top:12px; }
+#fault-ruler h3 { font-size:14px; display:inline; }
+#fault-ruler p { display:inline; font-size:12px; color:var(--muted); margin-left:7px; }
+#fault-columns { display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:3px; margin-top:7px; }
+#fault-columns span { font:13px var(--mono); text-align:center; padding:5px 0; background:#efeee6; border-bottom:2px solid #bfc5b8; }
+#fault-columns span[data-error] { background:#f4e4d9; border-color:#ac5c3b; color:#7e301b; }
+body[data-workspace="repair"] .intro { padding-bottom:15px; }
+@media(max-width:520px) {
+ .main-nav button { font-size:13px; }
+ body[data-workspace="repair"] .intro { padding:15px 0 10px; grid-template-columns:minmax(0,1fr) auto; align-items:end; }
+ body[data-workspace="repair"] .title-line { gap:4px; }
+ body[data-workspace="repair"] .title-line h1 { font-size:32px; }
+ body[data-workspace="repair"] .title-line [lang] { font-size:17px; }
+ body[data-workspace="repair"] .history { border:0; padding:0; }
+}
+@media(max-width:360px) {
+ .main-nav { display:flex; gap:8px; }
+ .mast-inner { gap:7px; }
+ .brand-han { font-size:20px; }
+ .brand-mark { width:24px; height:24px; }
+ .mast-actions .btn { padding:5px 7px; }
+ .mast-actions .btn .icon { display:none; }
+}
+#fault-columns {
+  --label-gutter:1.15rem;
+  margin-left:var(--label-gutter);
+  width:calc((100% - var(--label-gutter)) * var(--fault-cols, 8) / 8);
+  grid-template-columns:repeat(var(--fault-cols, 8),minmax(0,1fr)); gap:0;
+}
+#fault-columns span { margin-inline:1px; }
+#fault-ruler { padding-top:10px; }
+body[data-workspace="repair"] .history { border-right:0; padding-right:0; }
+
+</style>
+  <style>
+.loom-editor {
+  --loom-ink: #303b47;
+  --loom-rule: #c7c5b9;
+  --loom-paper: #fbf9f0;
+  --loom-focus: #a13d24;
+  min-width: 0;
+}
+.loom-editor .loom-editor-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--loom-rule);
+  border-radius: 3px;
+  padding: 2px;
+  background: #efeee5;
+}
+.loom-editor .loom-editor-tab {
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 3px 5px;
+  background: transparent;
+  color: #575950;
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.loom-editor .loom-editor-tab:hover { color: #232a2b; background: #e5e4dc; }
+.loom-editor .loom-editor-tab[aria-selected="true"] {
+  color: #fdfbf4;
+  background: var(--loom-ink);
+}
+.loom-editor .loom-editor-axis,
+.loom-editor .loom-editor-hint {
+  color: #5d6059;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+.loom-editor .loom-editor-axis { margin: 12px 0 1px; }
+.loom-editor .loom-editor-hint { margin: 10px 0 0; }
+.loom-editor .loom-editor-table {
+  --loom-label: 1.15rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: calc(var(--loom-label) + (100% - var(--loom-label)) * var(--loom-columns) / 8);
+  max-width: 100%;
+  margin: 0;
+  table-layout: fixed;
+  color: #555950;
+  font: 500 .75rem/1.2 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.loom-editor .loom-editor-table th,
+.loom-editor .loom-editor-table td {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.loom-editor .loom-editor-table th {
+  font-weight: 500;
+  text-align: center;
+  vertical-align: middle;
+}
+.loom-editor .loom-editor-corner,
+.loom-editor .loom-editor-row { width: var(--loom-label); }
+.loom-editor .loom-editor-table .loom-editor-row { padding-right: 5px; }
+.loom-editor .loom-editor-column { height: 22px; }
+.loom-editor .loom-editor-table .loom-editor-cell {
+  border-right: 1px solid var(--loom-rule);
+  border-bottom: 1px solid var(--loom-rule);
+  background: var(--loom-paper);
+}
+.loom-editor .loom-editor-table tr:first-child .loom-editor-cell { border-top: 1px solid var(--loom-rule); }
+.loom-editor .loom-editor-table .loom-editor-row + .loom-editor-cell { border-left: 1px solid var(--loom-rule); }
+.loom-editor .loom-editor-point {
+  position: relative;
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.loom-editor .loom-editor-point[aria-pressed="true"] {
+  background-color: var(--loom-ink);
+  background-image: repeating-linear-gradient(133deg, transparent 0 4px, rgb(255 255 255 / 14%) 4px 5px);
+}
+.loom-editor .loom-editor-point:enabled:hover { box-shadow: inset 0 0 0 2px var(--loom-focus); }
+.loom-editor .loom-editor-point:focus-visible,
+.loom-editor .loom-editor-tab:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--loom-focus);
+  outline-offset: 1px;
+}
+@media (pointer: coarse) {
+  .loom-editor .loom-editor-tab { min-height: 42px; }
+  .loom-editor .loom-editor-point { height: 34px; }
+}
+@media (forced-colors: active) {
+  .loom-editor .loom-editor-point[aria-pressed="true"]::after { content: "×"; color: ButtonText; }
+  .loom-editor .loom-editor-tab[aria-selected="true"] { outline: 2px solid Highlight; }
+}
+
+</style>
+  <style>
+.dd-host {
+  container-type: inline-size;
+  background: #ebe7dc;
+  color: #22251e;
+  width: 100%;
+  height: 100%;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.dd-layout {
+  --dd-cell: clamp(22px, 3.7cqw, 33px);
+  --dd-axis: 20px;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  gap: clamp(24px, 5.5cqw, 63px);
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.dd-grid { flex: none; }
+.dd-row {
+  display: grid;
+  grid-template-columns: var(--dd-axis) repeat(8, var(--dd-cell));
+  grid-auto-rows: var(--dd-cell);
+}
+.dd-row:first-child { grid-auto-rows: var(--dd-axis); }
+.dd-axis {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font: 11px/1 "IBM Plex Mono", ui-monospace, monospace;
+  color: #646155;
+}
+.dd-current { color: #8b351e; font-weight: 700; }
+.dd-cell {
+  appearance: none;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-right: 1px solid #615d5033;
+  border-bottom: 1px solid #615d5033;
+  box-sizing: border-box;
+  border-radius: 0;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.dd-row:nth-child(2) .dd-cell { border-top: 1px solid #615d5033; }
+.dd-cell:nth-child(2) { border-left: 1px solid #615d5033; }
+.dd-cell::before {
+  content: "";
+  position: absolute;
+  inset: 20% 39%;
+  border-inline: 1px solid currentColor;
+  opacity: .75;
+  pointer-events: none;
+}
+.dd-cell[data-top="weft"]::before {
+  inset: 39% 20%;
+  border: 0;
+  border-block: 1px solid currentColor;
+}
+.dd-cell[aria-selected="true"], .dd-cell:focus-visible {
+  z-index: 1;
+  outline: 2px solid #963b21;
+  outline-offset: -1px;
+  box-shadow: inset 0 0 0 3px #fffdf0;
+}
+.dd-cell:focus-visible { outline: 3px solid #702710; outline-offset: 0; }
+@media (hover: hover) {
+  .dd-cell:hover { box-shadow: inset 0 0 0 2px currentColor; }
+}
+.dd-inspector {
+  border-inline-start: 1px solid #bcb6a7;
+  padding-inline-start: clamp(16px, 3.5cqw, 36px);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.dd-label { color: #5e6055; font-size: 13px; }
+.dd-coordinate {
+  margin-top: 6px;
+  font: 600 clamp(18px, 2.5cqw, 23px)/1.5 "IBM Plex Mono", ui-monospace, "PingFang SC", monospace;
+  white-space: nowrap;
+}
+.dd-yarn { display: flex; align-items: center; gap: 7px; margin: 13px 0 3px; }
+.dd-chip { width: 13px; height: 13px; border: 1px solid #16171244; }
+.dd-mechanism { color: #53564a; white-space: nowrap; }
+.dd-key {
+  margin-top: 22px;
+  color: #56594e;
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+}
+.dd-key-item { display: inline-flex; align-items: center; gap: 7px; }
+.dd-key-item::before {
+  content: "";
+  width: 4px;
+  height: 12px;
+  border-inline: 1px solid currentColor;
+}
+.dd-key-item + .dd-key-item::before {
+  width: 12px;
+  height: 4px;
+  border: 0;
+  border-block: 1px solid currentColor;
+}
+@container (max-width: 490px) {
+  .dd-layout {
+    --dd-cell: 24px;
+    --dd-axis: 18px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7px;
+    gap: 8px;
+  }
+  .dd-inspector {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    gap: 1px 10px;
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+  }
+  .dd-label, .dd-key { display: none; }
+  .dd-coordinate { grid-row: span 2; align-self: center; font-size: 15px; margin: 0; }
+  .dd-yarn { margin: 0; }
+  .dd-chip { width: 9px; height: 9px; }
+}
+@media (forced-colors: active) {
+  .dd-cell { border: 1px solid CanvasText; }
+  .dd-cell[aria-selected="true"] { outline: 3px solid Highlight; }
+}
+
+</style>
+  <style>
+.case-desk[hidden], .case-btn[hidden], .case-clue[hidden] { display: none; }
+.case-desk {
+  margin: 0 0 16px;
+  background: #f0eee4;
+  border: 1px solid #c7c7b7;
+  border-left: 3px solid #995137;
+  color: #292c23;
+}
+.case-bar {
+  display: grid;
+  grid-template-columns: 68px minmax(160px, 1fr) minmax(90px, 135px) auto;
+  gap: clamp(12px, 2.3vw, 32px);
+  align-items: center;
+  padding: 11px 18px;
+}
+.case-target { position: relative; margin: 0; }
+.case-target canvas {
+  width: 100%; height: 41px; display: block;
+  box-shadow: 0 1px 3px #29241538;
+}
+.case-target figcaption {
+  text-align: center; font-size: 11px; margin-top: 3px;
+  color: #58584b; letter-spacing: .07em;
+}
+.case-brief { font-size: 15px; line-height: 1.5; font-weight: 650; margin: 0; }
+.case-instruction { font-size: 13px; line-height: 1.5; margin: 3px 0 0; color: #55594c; }
+.case-gauge { min-width: 0; }
+.case-status { font: 600 14px/1.5 var(--mono, ui-monospace), "PingFang SC", sans-serif; white-space: nowrap; }
+.case-meter {
+  display: block; height: 5px; width: 100%; background: #d9d7c9;
+  position: relative; margin-top: 7px;
+}
+.case-meter::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), #f0eee4 calc(12.5% - 1px) 12.5%);
+}
+.case-meter i { background: #53604a; height: 100%; display: block; }
+.case-solved .case-status { color: #335c3c; }
+.case-actions, .case-dialog-head, .case-dialog-actions, .case-library-head, .case-library-actions {
+  display: flex; align-items: center; gap: 8px;
+}
+.case-btn {
+  background: transparent; color: #33382c; border: 1px solid #adaf9f; border-radius: 2px;
+  min-height: 36px; padding: 5px 13px; font-size: 14px; font-weight: 550; line-height: 1.5;
+}
+.case-btn:hover { background: #e4e3d6; }
+.case-btn:focus-visible, .case-file:focus-visible { outline: 2px solid #9b4329; outline-offset: 3px; }
+.case-diff, .case-advance { color: #fffbee; background: #364236; border-color: #364236; }
+.case-diff:hover, .case-advance:hover { background: #273128; }
+.case-clue {
+  margin: 0 18px; border-top: 1px dashed #aba68e; padding: 8px 0;
+  color: #673820; font-size: 14px; line-height: 1.6;
+}
+.case-library { padding: 22px 0 27px; }
+.case-library-head { justify-content: space-between; margin-bottom: 13px; flex-wrap: wrap; }
+.case-library-head h2, .case-dialog h2, .case-map-notes h3 {
+  font-family: var(--serif, "Noto Serif CJK SC", serif); margin: 0;
+}
+.case-library-head h2 { font-size: 24px; }
+.case-library-actions { flex-wrap: wrap; gap: 14px; }
+.case-tally { white-space: nowrap; font: 13px/1.5 var(--mono, monospace); color: #5e6254; }
+.case-daily { border-color: #ad795c; color: #7f3f24; }
+.case-daily[aria-pressed="true"] { background: #f2e9db; }
+.case-shelf { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px; }
+.case-file {
+  position: relative; overflow: hidden; min-width: 0; padding: 0;
+  text-align: left; background: #f5f4eb; border: 1px solid #d0cfc0; border-radius: 0;
+}
+.case-file:hover { background: #eeeadd; border-color: #a4a794; }
+.case-file[aria-pressed="true"] { border-color: #984e32; box-shadow: inset 0 -2px #984e32; }
+.case-file-canvas { width: 100%; height: 43px; display: block; }
+.case-file-body { padding: 8px 9px 10px; }
+.case-file-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 3px; font-size: 11px; }
+.case-num { color: #636252; font-family: var(--mono, monospace); }
+.case-file-status { color: #737264; }
+.case-file[aria-pressed="true"] .case-file-status { color: #91442c; }
+.case-file-done .case-file-status { color: #396044; }
+.case-file h3 { font-size: 16px; line-height: 1.45; margin: 4px 0 0; color: #272b22; }
+.case-dialog {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 26px)); max-height: calc(100dvh - 32px);
+  border: 1px solid #a9aa98; padding: clamp(15px, 3vw, 25px);
+  color: #2b2e25; background: #f8f7ef;
+}
+.case-dialog::backdrop { background: #1b211c80; }
+.case-dialog-head { justify-content: space-between; margin-bottom: 18px; }
+.case-dialog-head h2 { font-size: 24px; }
+.case-dialog-head .case-btn { min-height: 34px; }
+.case-pair {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 178px));
+  justify-content: center; gap: clamp(12px, 3vw, 25px);
+}
+.case-compare-swatch { margin: 0; min-width: 0; }
+.case-repeat-frame { position: relative; aspect-ratio: 1; }
+.case-compare-swatch canvas { display: block; width: 100%; height: 100%; }
+.case-repeat-marker {
+  display: block; position: absolute; width: 12.5%; height: 12.5%; pointer-events: none;
+  box-sizing: border-box; border: 2px solid #fffbee; box-shadow: inset 0 0 0 2px #882f1c;
+}
+.case-compare-swatch figcaption { margin-top: 5px; font-size: 13px; color: #54584b; }
+.case-map-pair {
+  margin: 15px 0; border-top: 1px solid #cbc9ba; padding-top: 12px;
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px,4vw,35px);
+}
+.case-map { border-collapse: collapse; table-layout: fixed; flex: none; font: 12px/1 var(--mono,monospace); }
+.case-map td, .case-map th {
+  box-sizing: border-box; text-align: center; font-weight: 450; vertical-align: middle;
+  width: 24px; height: 24px; padding: 0;
+}
+.case-map th { font-size: 10px; color: #666854; }
+.case-map tbody td { border: 1px solid #faf8ef; }
+.case-map tbody .case-match { background: #dbdfd0; color: #53644a; }
+.case-map tbody .case-off { background: #95482e; color: white; font-weight: bold; }
+.case-map-cell {
+  display: block; width: 24px; height: 24px; min-width: 0; min-height: 0;
+  padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit;
+  font: inherit; cursor: pointer;
+}
+.case-map-cell[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #26332a, inset 0 0 0 3px #ffffee; }
+.case-map-cell:focus-visible { outline: 2px solid #252e25; outline-offset: 1px; position:relative; z-index:1; }
+.case-map-notes { font-size: 13px; color: #54574a; line-height: 1.55; }
+.case-map-notes h3 { font-size: 17px; color: #32382a; margin: 0 0 6px; }
+.case-map-notes p { margin: 2px 0; }
+.case-map-notes .case-crossing-readout { margin-top: 9px; color: #753e2a; }
+.case-dialog-actions { justify-content: space-between; border-top: 1px solid #cbc9ba; padding-top: 13px; margin-top: 12px; }
+.case-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media(max-width: 880px) {
+  .case-bar { grid-template-columns: 60px 1fr minmax(80px,105px) auto; padding: 10px 12px; gap: 12px; }
+  .case-actions { gap: 5px; }
+  .case-actions .case-btn { padding-inline: 9px; }
+  .case-shelf { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(max-width: 680px) {
+  .case-bar { grid-template-columns: 54px minmax(0,1fr) auto; gap: 8px 12px; }
+  .case-target, .case-copy { grid-row: 1; }
+  .case-copy { grid-column: 2 / 4; }
+  .case-gauge { grid-column: 1 / 3; max-width: 140px; }
+  .case-actions { justify-self: end; }
+  .case-brief { font-size: 14px; }
+  .case-instruction { font-size: 12px; }
+  .case-shelf { gap: 8px; }
+}
+@media(max-width: 460px) {
+  .case-shelf { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .case-library-head { align-items: baseline; }
+  .case-library-head h2 { font-size: 22px; }
+  .case-library-actions { gap: 4px; }
+  .case-library-actions .case-btn { padding-inline: 8px; font-size: 13px; }
+}
+@media(max-width: 460px) {
+  .case-map-pair { flex-direction: column-reverse; gap: 8px; }
+  .case-map-notes { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 1px 12px; }
+  .case-map-notes h3, .case-map-notes p, .case-map-notes .case-crossing-readout { margin: 0; }
+}
+@media(max-width: 355px) {
+  .case-map-notes { font-size: 12px; }
+  .case-file-body { padding: 6px; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#workbench">跳到织样工作台</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="m4 15 11-11m-11 19 19-19m-19 27 27-27m-19 27 19-19m-11 19 11-11"/><path d="m4 8 3-3m22 26 2-2"/></g></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.2q4.8-1.6 9 1.4 4.2-3 9-1.4v13q-4.8-1.6-9 1.4-4.2-3-9-1.4Zm9 1.4v13"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20Z"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 5-5 5 5 5m-4-5h10a6 6 0 0 1 6 6v2"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m4-5H10a6 6 0 0 0-6 6v2"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4Zm5.3 0v16m5.4-16v16M4 9.3h16M4 14.7h16"/></symbol>
+      <symbol id="i-fabric" viewBox="0 0 24 24"><path d="M5 5h14v14H5Zm2-2v2m4-2v2m4-2v2M7 19v2m4-2v2m4-2v2M3 8h2m-2 4h2m-2 4h2m14-8h2m-2 4h2m-2 4h2"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.4"/><circle cx="15.5" cy="17" r="2.4"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 7h16v13H4Zm-1-4h18v4H3Zm7 8h4"/></symbol>
+      <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="9" r="1.5"/><path d="m6 18 6-6 3 3 3-3 3 3"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5Zm9 0v5h5M8 12h8m-8 4h8"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="#workbench" aria-label="梭间工作台">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <span class="brand-han">梭间</span><span class="brand-en" lang="en">SELVEDGE<br>REPAIR</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <button type="button" aria-pressed="true" data-mode="repair">修复台</button>
+        <button type="button" aria-pressed="false" data-mode="free">自由织机</button>
+      </nav>
+      <div class="mast-actions">
+        <button class="text-btn manual-btn" id="guide-open" type="button" aria-label="织法手册"><svg class="icon"><use href="#i-book"/></svg><span>织法手册</span></button>
+        <button class="btn btn-primary" id="export-open" type="button"><svg class="icon"><use href="#i-export"/></svg><span>导出织样</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="workbench" aria-labelledby="draft-title">
+      <div class="intro">
+        <div>
+          <div class="specimen-code"><i></i><span id="desk-name">织样修复所</span><b>/</b><span id="sample-number" lang="en">DRAFT 01</span></div>
+          <div class="title-line"><h1 id="draft-title">山脊斜纹</h1><span lang="en" id="draft-en">Ridge Herringbone</span></div>
+          <p class="intro-caption" id="draft-description"></p>
+        </div>
+        <div class="intro-actions">
+          <div class="history"><button type="button" class="icon-btn" id="undo" disabled aria-label="撤销" title="撤销 (Ctrl/⌘ Z)"><svg class="icon"><use href="#i-undo"/></svg></button><button type="button" class="icon-btn" id="redo" disabled aria-label="重做" title="重做 (Ctrl/⌘ Shift Z)"><svg class="icon"><use href="#i-redo"/></svg></button></div>
+          <button type="button" class="btn secondary" id="save-open"><svg class="icon"><use href="#i-save"/></svg>收藏织样</button>
+        </div>
+      </div>
+      <div id="case-desk"></div>
+      <div class="work-grid">
+        <div class="sample-board">
+          <div class="board-tools">
+            <div class="view-tools" role="group" aria-label="预览模式">
+              <button type="button" data-view="fabric" aria-pressed="true"><svg class="icon"><use href="#i-fabric"/></svg><span id="fabric-label">试织</span></button>
+              <button type="button" data-view="target" aria-pressed="false">目标</button>
+              <button type="button" data-view="diagram" aria-pressed="false"><svg class="icon"><use href="#i-grid"/></svg>组织图</button>
+            </div>
+            <div id="zoom-tools" class="zoom-tools" role="group" aria-label="布面缩放">
+              <button type="button" id="zoom-out" class="icon-btn" aria-label="缩小" disabled><svg class="icon"><use href="#i-minus"/></svg></button>
+              <output id="zoom-value">100%</output>
+              <button type="button" id="zoom-in" class="icon-btn" aria-label="放大"><svg class="icon"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+          <div class="stage">
+            <canvas id="hero-cloth" role="img" aria-label="当前织样的正面布样"></canvas>
+            <div class="stage-registration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div id="drawdown" hidden></div>
+          </div>
+          <dl class="specs">
+            <div><dt>组织循环</dt><dd>8 × 8</dd></div>
+            <div><dt>最长经浮</dt><dd id="warp-float">–</dd></div>
+            <div><dt>最长纬浮</dt><dd id="weft-float">–</dd></div>
+          </dl>
+        </div>
+        <aside class="loom-panel" aria-labelledby="loom-title">
+          <div class="panel-title"><h2 id="loom-title">织机设置</h2><span class="loom-en" lang="en">LOOM</span>
+            <div class="live-swatch"><span>实时布面</span><canvas id="live-cloth" role="img" aria-label="当前织样的实时局部预览"></canvas></div>
+          </div>
+          <div id="draft-editor"></div>
+          <div id="fault-ruler" hidden><h3>逐经核对</h3><p>每根经线中错位的交点数</p><div id="fault-columns"></div></div>
+          <div class="palette-section">
+            <div class="palette-heading"><h3>纱线配色</h3><button id="order-open" class="text-btn edit-order" type="button"><svg class="icon"><use href="#i-sliders"/></svg>排色</button></div>
+            <div id="palette" class="palette-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="cases" aria-label="修复案卷"></section>
+    <section id="library" aria-labelledby="library-title">
+      <div class="library-head"><div class="library-name"><h2 id="library-title">织样样本册</h2><span lang="en">Pattern Library</span></div>
+        <div class="lib-tabs" role="group" aria-label="样本来源">
+          <button type="button" data-library="presets" aria-pressed="true">馆藏 <span>06</span></button>
+          <button type="button" data-library="saved" aria-pressed="false">我的收藏 <span id="saved-count">00</span></button>
+        </div>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+    <footer><span>梭间 <i>Selvedge Repair</i></span><span id="local-status">草稿保存在此浏览器</span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-btn" aria-label="关闭" value="close"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div class="toast" id="notice" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以运行交互织机。</noscript>
+  <script>
+(function () {
+  'use strict';
+
+  // Number the shafts and treadles from zero inside the studio.
+  // Each tie-up row lists the shafts lifted by one treadle, left to right.
+  const straight = [0, 1, 2, 3, 0, 1, 2, 3];
+  const point = [0, 1, 2, 3, 3, 2, 1, 0];
+  const twill = ['1100', '0110', '0011', '1001'];
+  const balanced = [0, 0, 0, 0, 1, 1, 1, 1];
+
+  function makePreset(id, name, en, description, threading, treadling, lifts,
+                      warpColors, weftColors, warpOrder, weftOrder) {
+    return {
+      id, name, en, description, threading: [...threading], treadling: [...treadling],
+      tieup: lifts.map(row => Array.from(row, bit => bit === '1')),
+      warpColors, weftColors, warpOrder: [...warpOrder], weftOrder: [...weftOrder],
+    };
+  }
+
+  const presets = [
+    makePreset(
+      'ridge-herringbone', '山脊斜纹', 'Ridge Herringbone',
+      '四根经线走一道斜坡，再错开两综折返，靛蓝与米白交织出一列列人字纹。',
+      [0, 1, 2, 3, 1, 0, 3, 2], straight, twill,
+      ['#294a82', '#36528a'], ['#eadfc5', '#f1e7d2'],
+      [0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 1, 0, 0, 0, 1, 0]
+    ),
+    makePreset(
+      'field-windowpane', '林地窗格', 'Field Windowpane',
+      '深绿平纹中，经纬每八根各掺入一根浅纱。两道细线相遇，就框出一个小窗格。',
+      straight, straight, ['1010', '0101', '1010', '0101'],
+      ['#304f42', '#dbd1a9'], ['#54705a', '#e7dbb8'],
+      [0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 1]
+    ),
+    makePreset(
+      'clay-houndstooth', '赤陶千鸟', 'Clay Houndstooth',
+      '四根深色、四根浅色的纱轮换铺开。二上二下的斜纹把方格拉出尖角。',
+      straight, straight, twill,
+      ['#a44737', '#f2dfbb'], ['#a44737', '#f2dfbb'], balanced, balanced
+    ),
+    makePreset(
+      'plum-diamond', '梅紫菱纹', 'Plum Diamond',
+      '穿综与踩踏同时在两端回折，尖端各停两步。梅紫色的斜线合拢成菱形。',
+      point, point, twill,
+      ['#633650', '#75405a'], ['#ebbbc0', '#e0a8b1'],
+      [0, 0, 0, 1, 1, 0, 0, 0], [0, 0, 0, 1, 1, 0, 0, 0]
+    ),
+    makePreset(
+      'dusk-basket', '暮色方平', 'Dusk Basket',
+      '两根经线并行，两根纬线同行，成对交错成篮筐般的方格。',
+      straight, straight, ['1100', '1100', '0011', '0011'],
+      ['#1c515d', '#27626a'], ['#a7c6c7', '#b9d3ca'],
+      balanced, balanced
+    ),
+    makePreset(
+      'ochre-twill', '赭金斜纹', 'Ochre Twill',
+      '每根经线浮过三根纬线，再沉入一根。金赭经纱铺满正面，深褐纬纱沿斜线露出。',
+      straight, straight, ['1110', '0111', '1011', '1101'],
+      ['#d7a44e', '#f0c97a'], ['#694332', '#8d6042'],
+      [0, 0, 0, 1, 0, 0, 0, 1], balanced
+    ),
+  ];
+
+  function cloneDraft(draft) {
+    return {
+      id: draft.id, name: draft.name, en: draft.en, description: draft.description,
+      threading: [...draft.threading], treadling: [...draft.treadling],
+      tieup: draft.tieup.map(row => [...row]),
+      warpColors: [...draft.warpColors], weftColors: [...draft.weftColors],
+      warpOrder: [...draft.warpOrder], weftOrder: [...draft.weftOrder],
+    };
+  }
+
+  // Array.prototype.every skips holes, which must count as invalid yarns.
+  function listOf(value, length, accepts) {
+    return Array.isArray(value) && value.length === length && [...value].every(accepts);
+  }
+
+  function indexes(value, limit) {
+    return listOf(value, 8, i => Number.isInteger(i) && i >= 0 && i < limit);
+  }
+
+  function palette(value) {
+    return Array.isArray(value) && value.length > 0 && value.length <= 16 &&
+      [...value].every(color => typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color));
+  }
+
+  function validDraft(draft) {
+    if (!draft || typeof draft !== 'object') return false;
+    const labels = [draft.id, draft.name, draft.en, draft.description];
+    return labels.every(s => typeof s === 'string' && s.trim().length > 0) &&
+      indexes(draft.threading, 4) && indexes(draft.treadling, 4) &&
+      listOf(draft.tieup, 4, row => listOf(row, 4, cell => typeof cell === 'boolean')) &&
+      palette(draft.warpColors) && palette(draft.weftColors) &&
+      indexes(draft.warpOrder, draft.warpColors.length) &&
+      indexes(draft.weftOrder, draft.weftColors.length);
+  }
+
+  function warpOnTop(draft, end, pick) {
+    const shaft = draft.threading[((end % 8) + 8) % 8];
+    const treadle = draft.treadling[((pick % 8) + 8) % 8];
+    return draft.tieup[treadle][shaft];
+  }
+
+  function longestCircularRun(line) {
+    const gap = line.indexOf(false);
+    if (gap === -1) return Infinity;
+    let best = 0;
+    let run = 0;
+    for (let step = 1; step <= line.length; step++) {
+      run = line[(gap + step) % line.length] ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    return best;
+  }
+
+  // Front-face floats in ends/picks. A fully exposed yarn spans infinite repeats.
+  function floatStats(draft) {
+    let warp = 0;
+    let weft = 0;
+    for (let i = 0; i < 8; i++) {
+      const column = Array.from({length: 8}, (_, pick) => warpOnTop(draft, i, pick));
+      const row = Array.from({length: 8}, (_, end) => !warpOnTop(draft, end, i));
+      warp = Math.max(warp, longestCircularRun(column));
+      weft = Math.max(weft, longestCircularRun(row));
+    }
+    return {warp, weft};
+  }
+
+  // WIF numbers shafts, treadles, yarns and palette entries starting at one.
+  function toWif(draft) {
+    if (!validDraft(draft)) throw new TypeError('Invalid weaving draft');
+    const colors = [...new Set([...draft.warpColors, ...draft.weftColors].map(c => c.toLowerCase()))];
+    const colorIndex = color => colors.indexOf(color.toLowerCase()) + 1;
+    const numbered = values => values.map((value, i) => (i + 1) + '=' + value);
+    const warp = draft.warpOrder.map(i => colorIndex(draft.warpColors[i]));
+    const weft = draft.weftOrder.map(i => colorIndex(draft.weftColors[i]));
+    const colorRows = colors.map(color =>
+      [1, 3, 5].map(start => parseInt(color.slice(start, start + 2), 16)).join(',')
+    );
+    const lifts = draft.tieup.map(row => {
+      const shafts = row.flatMap((raised, i) => raised ? [i + 1] : []);
+      return shafts.join(',') || '0';
+    });
+
+    const sections = {
+      'WEAVING': ['Shafts=4', 'Treadles=4', 'Rising Shed=true'],
+      'WARP': ['Threads=8', 'Color=' + warp[0], 'Units=Centimeters'],
+      'WEFT': ['Threads=8', 'Color=' + weft[0], 'Units=Centimeters'],
+      'COLOR PALETTE': ['Entries=' + colors.length, 'Range=0,255'],
+      'COLOR TABLE': numbered(colorRows),
+      'THREADING': numbered(draft.threading.map(i => i + 1)),
+      'TIEUP': numbered(lifts),
+      'TREADLING': numbered(draft.treadling.map(i => i + 1)),
+      'WARP COLORS': numbered(warp),
+      'WEFT COLORS': numbered(weft),
+    };
+    const lines = [
+      '[WIF]', 'Version=1.1', 'Date=April 20, 1997', 'Developers=wif@mhsoft.com',
+      'Source Program=Selvedge Studio', 'Source Version=1.0', '', '[CONTENTS]',
+      ...Object.keys(sections).map(name => name + '=true'),
+    ];
+    for (const [name, entries] of Object.entries(sections)) {
+      lines.push('', '[' + name + ']', ...entries);
+    }
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  const api = {presets, cloneDraft, validDraft, warpOnTop, floatStats, toWif};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.Weave = api;
+})();
+
+</script>
+  <script>
+/* The drawdown selects the upper yarn. The surface models its curved profile,
+   its twist and the shadow where a float dives under the next yarn. */
+(function (root) {
+  'use strict';
+
+  const TILE_THREADS = 24; // three complete eight-thread draft repeats
+  const TAU = Math.PI * 2;
+  const waves = Float32Array.from({ length: 1024 }, (_, i) => Math.sin(i * TAU / 1024));
+  const surfaces = new Map();
+  let paperGrain;
+
+  function random(index, salt) {
+    let value = Math.imul(index + 1, 0x85ebca6b) ^ Math.imul(salt + 31, 0xc2b2ae35);
+    value ^= value >>> 16;
+    value = Math.imul(value, 0x27d4eb2d);
+    return ((value ^ (value >>> 15)) >>> 0) / 4294967296;
+  }
+
+  function wave(turns) {
+    return waves[Math.floor(turns * 1024) & 1023];
+  }
+
+  function rgb(hex) {
+    const color = parseInt(hex.slice(1), 16);
+    return [color >> 16, (color >> 8) & 255, color & 255];
+  }
+
+  function tinted(color, light, ambient = 0) {
+    return 'rgb(' + color.map(c => Math.round(Math.min(255, c * light * (1 - ambient) + 235 * ambient))).join(',') + ')';
+  }
+
+  function yarns(colors, order, salt) {
+    return Array.from({ length: TILE_THREADS }, (_, i) => ({
+      color: rgb(colors[order[i % order.length]]),
+      dye: 0.95 + random(i, salt) * 0.074,
+      radius: 0.468 + random(i, salt + 1) * 0.049,
+      center: (random(i, salt + 2) - 0.5) * 0.051,
+      spin: random(i, salt + 3),
+    }));
+  }
+
+  function surfaceFor(draft, resolution) {
+    const key = JSON.stringify([resolution, draft.threading, draft.treadling, draft.tieup,
+      draft.warpColors, draft.weftColors, draft.warpOrder, draft.weftOrder]);
+    if (surfaces.has(key)) {
+      const cached = surfaces.get(key);
+      surfaces.delete(key);
+      surfaces.set(key, cached);
+      return cached;
+    }
+
+    const result = makeSurface(draft, resolution);
+    surfaces.set(key, result);
+    if (surfaces.size > 10) surfaces.delete(surfaces.keys().next().value);
+    return result;
+  }
+
+  function makeSurface(draft, resolution) {
+    const canvas = document.createElement('canvas');
+    const size = TILE_THREADS * resolution;
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.createImageData(size, size);
+    const data = pixels.data;
+    const warpYarns = yarns(draft.warpColors, draft.warpOrder, 17);
+    const weftYarns = yarns(draft.weftColors, draft.weftOrder, 43);
+    const crossings = Array.from({ length: TILE_THREADS }, (_, pick) =>
+      Array.from({ length: TILE_THREADS }, (_, end) => root.Weave.warpOnTop(draft, end, pick)));
+    const axes = Array.from({ length: size }, (_, i) => {
+      const p = (i + 0.5) / resolution;
+      const part = p % 1;
+      return {
+        thread: Math.floor(p),
+        part,
+        offset: part - 0.5,
+        drift: 0.024 * wave(p / 8) + 0.013 * wave(p / 3),
+        spin: p * 0.375,
+        // A yarn bends down at the two ends of its float.
+        nearStart: Math.max(0, 1 - part * 2.4) ** 2,
+        nearEnd: Math.max(0, 1 - (1 - part) * 2.4) ** 2,
+      };
+    });
+    let noise = 9121;
+    let offset = 0;
+
+    for (let y = 0; y < size; y++) {
+      const v = axes[y];
+      const pick = v.thread;
+      const weft = weftYarns[pick];
+      const crossing = crossings[pick];
+      const previous = crossings[(pick + TILE_THREADS - 1) % TILE_THREADS];
+      const next = crossings[(pick + 1) % TILE_THREADS];
+      for (let x = 0; x < size; x++) {
+        const u = axes[x];
+        const end = u.thread;
+        const warp = warpYarns[end];
+        const warpDip = (previous[end] ? 0 : v.nearStart) + (next[end] ? 0 : v.nearEnd);
+        const weftDip = (crossing[(end + TILE_THREADS - 1) % TILE_THREADS] ? u.nearStart : 0)
+                      + (crossing[(end + 1) % TILE_THREADS] ? u.nearEnd : 0);
+        // Tapering the tips of the exposed floats lets the other yarn show around them.
+        const acrossWarp = (u.offset - warp.center - v.drift - 0.035 * wave(v.spin / 3 + warp.spin))
+                         / (warp.radius * (1 - warpDip * 0.24));
+        const acrossWeft = (v.offset - weft.center - u.drift - 0.035 * wave(u.spin / 3 + weft.spin))
+                         / (weft.radius * (1 - weftDip * 0.24));
+        const warpFront = crossing[end];
+        const warpNormal = Math.sqrt(Math.max(0, 1 - acrossWarp * acrossWarp));
+        const weftNormal = Math.sqrt(Math.max(0, 1 - acrossWeft * acrossWeft));
+        const warpHeight = warpNormal === 0 ? -1 : 0.43 * warpNormal + (warpFront ? 0.28 : 0) - warpDip * 0.14;
+        const weftHeight = weftNormal === 0 ? -1 : 0.43 * weftNormal + (warpFront ? 0 : 0.28) - weftDip * 0.14;
+        const showWarp = warpHeight > weftHeight;
+        const yarn = showWarp ? warp : weft;
+        const across = showWarp ? acrossWarp : acrossWeft;
+        const top = showWarp === warpFront;
+        const normal = showWarp ? warpNormal : weftNormal;
+        const dip = showWarp ? warpDip : weftDip;
+
+        const along = showWarp ? v.spin : u.spin;
+        const twist = along + across * 1.18 + yarn.spin;
+        noise = (Math.imul(noise, 1664525) + 1013904223) | 0;
+        const fuzz = ((noise >>> 24) / 255 - 0.5) * 0.070;
+        const fiber = 0.032 * wave(twist) + 0.022 * wave(twist * 3 + across * 1.8)
+                    + 0.016 * wave(twist * 5 - across * 2.3);
+        let light = (0.755 + normal * 0.245 - across * 0.043 + fiber + fuzz) * yarn.dye;
+        light *= top ? (1 - dip * 0.105) : 0.88;
+        if (Math.abs(across) > 1) light *= 0.88;
+        // A halo of short staple fibers softens the meeting point of the two dyes.
+        const edgeMix = Math.max(0, 1 - Math.abs(warpHeight - weftHeight) / 0.23);
+        const scatter = 0.028 + (1 - normal) * 0.055 + edgeMix * 0.36;
+        const below = showWarp ? weft.color : warp.color;
+        for (let channel = 0; channel < 3; channel++) {
+          data[offset++] = yarn.color[channel] * light * (1 - scatter) + below[channel] * scatter;
+        }
+        data[offset++] = 255;
+      }
+    }
+    ctx.putImageData(pixels, 0, 0);
+    return canvas;
+  }
+
+  function prepare(canvas, opts) {
+    const box = canvas.getBoundingClientRect();
+    const width = opts.width || box.width || canvas.clientWidth || 300;
+    const height = opts.height || box.height || canvas.clientHeight || 150;
+    const ratio = Math.min(2, Math.max(0.5, opts.pixelRatio || root.devicePixelRatio || 1));
+    const w = Math.max(1, Math.round(width * ratio));
+    const h = Math.max(1, Math.round(height * ratio));
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(w / width, 0, 0, h / height, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    return { ctx, width, height, ratio };
+  }
+
+  function fillWeave(ctx, draft, width, height, pitch, pixelsPerThread, bleed = 0) {
+    const resolution = Math.max(16, Math.min(46, Math.ceil(pixelsPerThread * 0.75) * 2));
+    const pattern = ctx.createPattern(surfaceFor(draft, resolution), 'repeat');
+    const scale = pitch / resolution;
+    ctx.save();
+    ctx.scale(scale, scale);
+    ctx.fillStyle = pattern;
+    ctx.fillRect(-bleed / scale, -bleed / scale, (width + bleed * 2) / scale, (height + bleed * 2) / scale);
+    ctx.restore();
+  }
+
+  function drawPaper(ctx, width, height, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, width, height);
+    const wash = ctx.createLinearGradient(0, 0, width, height);
+    wash.addColorStop(0, 'rgba(255,254,247,.23)');
+    wash.addColorStop(0.57, 'rgba(255,255,255,0)');
+    wash.addColorStop(1, 'rgba(89,77,61,.07)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, width, height);
+    if (!paperGrain) {
+      paperGrain = document.createElement('canvas');
+      paperGrain.width = paperGrain.height = 128;
+      const p = paperGrain.getContext('2d');
+      const grain = p.createImageData(128, 128);
+      for (let i = 0; i < grain.data.length; i += 4) {
+        const tone = random(i, 94) > 0.48 ? 255 : 53;
+        grain.data[i] = grain.data[i + 1] = grain.data[i + 2] = tone;
+        grain.data[i + 3] = Math.round(2 + 9 * random(i, 97));
+      }
+      p.putImageData(grain, 0, 0);
+    }
+    ctx.fillStyle = ctx.createPattern(paperGrain, 'repeat');
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function clothOutline(width, height, pitch) {
+    const outline = new Path2D();
+    const nx = Math.round(width / pitch);
+    const ny = Math.round(height / pitch);
+    outline.moveTo(0, 0);
+    for (let x = 1; x <= nx; x++) outline.lineTo(width * x / nx, (random(x, 3) - 0.5) * pitch * 0.23);
+    for (let y = 1; y <= ny; y++) outline.lineTo(width + (random(y, 5) - 0.5) * pitch * 0.18, height * y / ny);
+    for (let x = nx - 1; x >= 0; x--) outline.lineTo(width * x / nx, height + (random(x, 7) - 0.5) * pitch * 0.26);
+    for (let y = ny - 1; y >= 1; y--) outline.lineTo((random(y, 9) - 0.5) * pitch * 0.22, height * y / ny);
+    outline.closePath();
+    return outline;
+  }
+
+  function drawFringe(ctx, length, pitch, colors, order, salt, longEdge) {
+    const count = Math.round(length / pitch);
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < count; i++) {
+      const color = rgb(colors[order[i % order.length]]);
+      const x = (i + 0.5) * pitch;
+      const group = Math.floor(i / 4);
+      const wear = 0.24 + random(group, salt) * 0.60 + random(i, salt + 1) ** 2 * 0.94;
+      const reach = pitch * wear * (longEdge ? 1.75 : 0.38);
+      const lean = ((random(group, salt + 3) - 0.5) * 1.05 + (random(i, salt + 5) - 0.5) * 0.97) * reach;
+      const strands = longEdge ? 5 : 3;
+      for (let j = 0; j < strands; j++) {
+        const seed = i * 11 + j;
+        const part = (j + 0.5) / strands - 0.5;
+        const start = x + part * pitch * 0.84;
+        const tip = reach * (0.51 + 0.85 * random(seed, salt + 8));
+        const end = x + lean + part * pitch * 1.50 + (random(seed, salt + 13) - 0.5) * pitch * 1.18;
+        const curl = (random(seed, salt + 17) - 0.5) * pitch * 1.26;
+        const mid = (start + end) * 0.5 + curl * 0.44;
+        // Distinct cut plies taper into loose hairs instead of converging into a sharp point.
+        ctx.beginPath();
+        ctx.moveTo(start, pitch * 0.22);
+        ctx.quadraticCurveTo(start + lean * 0.10 + curl, -tip * 0.33, mid, -tip * 0.63);
+        ctx.lineWidth = pitch * (0.075 + 0.060 * random(seed, salt + 16));
+        ctx.strokeStyle = tinted(color, 0.88 + 0.14 * random(seed, salt + 21), 0.11);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(mid, -tip * 0.63);
+        ctx.quadraticCurveTo(end - lean * 0.12 - curl * 0.4, -tip * 0.92, end, -tip);
+        ctx.lineWidth = pitch * (0.040 + 0.035 * random(seed, salt + 20));
+        ctx.strokeStyle = tinted(color, 0.94, 0.29);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function finishEdges(ctx, width, height, pitch, draft) {
+    const colors = [...draft.warpColors, ...draft.weftColors].map(rgb);
+    const luminance = c => 0.21 * c[0] + 0.72 * c[1] + 0.07 * c[2];
+    const pale = colors.reduce((a, b) => luminance(a) > luminance(b) ? a : b);
+    const picks = Math.round(height / pitch);
+    ctx.save();
+    // Two fine binder ends at each side of the specimen turn the weft back into the cloth.
+    for (const side of [0, 1]) {
+      ctx.save();
+      if (side) { ctx.translate(width, 0); ctx.scale(-1, 1); }
+      const shade = ctx.createLinearGradient(0, 0, 2.5 * pitch, 0);
+      shade.addColorStop(0, 'rgba(34,28,19,.24)');
+      shade.addColorStop(0.48, 'rgba(255,249,223,.10)');
+      shade.addColorStop(1, 'rgba(255,249,223,0)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(0, 0, 2.5 * pitch, height);
+      ctx.lineCap = 'round';
+      for (let j = 0; j < 2; j++) {
+        const x = (0.32 + j * 0.61) * pitch;
+        for (let row = j; row < picks; row += 2) {
+          const y = row * pitch;
+          ctx.beginPath();
+          ctx.moveTo(x, y + pitch * 0.12);
+          ctx.quadraticCurveTo(x + pitch * 0.073, y + pitch * 0.79, x, y + pitch * 1.26);
+          ctx.lineWidth = pitch * 0.48;
+          ctx.strokeStyle = tinted(pale, 0.70);
+          ctx.stroke();
+          ctx.lineWidth = pitch * 0.27;
+          ctx.strokeStyle = tinted(pale, 0.97);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    // A few loose projecting fibers break the mechanical regularity of the surface.
+    const count = Math.ceil(width * height / (pitch * pitch * 6));
+    for (let i = 0; i < count; i++) {
+      const x = random(i, 151) * width;
+      const y = random(i, 152) * height;
+      const end = Math.floor(x / pitch);
+      const pick = Math.floor(y / pitch);
+      const warp = root.Weave.warpOnTop(draft, end, pick);
+      const yarn = warp ? draft.warpColors[draft.warpOrder[end % draft.warpOrder.length]]
+                       : draft.weftColors[draft.weftOrder[pick % draft.weftOrder.length]];
+      const reach = pitch * (0.28 + random(i, 154) * 1.5);
+      const across = pitch * (random(i, 155) - 0.5) * 0.9;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + (warp ? across : reach * 0.76), y + (warp ? reach * 0.76 : across),
+        x + (warp ? across * 0.4 : reach), y + (warp ? reach : across * 0.4));
+      ctx.lineWidth = pitch * (0.026 + 0.027 * random(i, 156));
+      ctx.globalAlpha = 0.16 + 0.22 * random(i, 157);
+      ctx.strokeStyle = tinted(rgb(yarn), 1.14, 0.28);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function clothLight(ctx, width, height) {
+    const light = ctx.createLinearGradient(0, 0, width, height * 0.45);
+    light.addColorStop(0, 'rgba(255,245,224,.035)');
+    light.addColorStop(0.34, 'rgba(250,244,226,.018)');
+    light.addColorStop(0.57, 'rgba(28,23,19,.035)');
+    light.addColorStop(0.67, 'rgba(255,250,233,.020)');
+    light.addColorStop(1, 'rgba(34,28,24,.060)');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function drawScene(canvas, draft, opts = {}) {
+    const { ctx, width, height, ratio } = prepare(canvas, opts);
+    const zoom = Math.min(4, Math.max(0.6, opts.zoom || 1));
+    drawPaper(ctx, width, height, opts.paper || '#dedbd2');
+    const clothWidth = width * 0.825;
+    const ends = width < 460 ? 72 : width < 680 ? 104 : 120;
+    const pitch = clothWidth / ends;
+    const picks = Math.max(5, Math.round((height * 0.73 - clothWidth * 0.026) / pitch));
+    const clothHeight = picks * pitch;
+    const outline = clothOutline(clothWidth, clothHeight, pitch);
+    ctx.save();
+    ctx.translate(width * 0.5, height * 0.50);
+    ctx.scale(zoom, zoom);
+    ctx.rotate(-0.053);
+    ctx.translate(-clothWidth * 0.5, -clothHeight * 0.5);
+
+    ctx.save();
+    ctx.fillStyle = '#5d5547';
+    ctx.shadowColor = 'rgba(48,41,30,.21)';
+    ctx.shadowBlur = 7 * ratio * zoom;
+    ctx.shadowOffsetX = pitch * 0.48 * ratio * zoom;
+    ctx.shadowOffsetY = pitch * 0.82 * ratio * zoom;
+    ctx.fill(outline);
+    ctx.shadowColor = 'rgba(47,40,30,.17)';
+    ctx.shadowBlur = 2.5 * ratio * zoom;
+    ctx.shadowOffsetX = pitch * 0.12 * ratio * zoom;
+    ctx.shadowOffsetY = pitch * 0.34 * ratio * zoom;
+    ctx.fill(outline);
+    ctx.restore();
+
+    drawFringe(ctx, clothWidth, pitch, draft.warpColors, draft.warpOrder, 35, true);
+    ctx.save();
+    ctx.translate(0, clothHeight);
+    ctx.scale(1, -1);
+    drawFringe(ctx, clothWidth, pitch, draft.warpColors, draft.warpOrder, 64, true);
+    ctx.restore();
+    ctx.save();
+    ctx.transform(0, 1, 1, 0, 0, 0);
+    drawFringe(ctx, clothHeight, pitch, draft.weftColors, draft.weftOrder, 93, false);
+    ctx.restore();
+    ctx.save();
+    ctx.transform(0, 1, -1, 0, clothWidth, 0);
+    drawFringe(ctx, clothHeight, pitch, draft.weftColors, draft.weftOrder, 107, false);
+    ctx.restore();
+
+    ctx.clip(outline);
+    // Bleed a fraction of a pick beyond the raggedly cut outline.
+    const bleed = pitch * 0.16;
+    fillWeave(ctx, draft, clothWidth, clothHeight, pitch, pitch * ratio * zoom, bleed);
+    finishEdges(ctx, clothWidth, clothHeight, pitch, draft);
+    clothLight(ctx, clothWidth, clothHeight);
+    ctx.restore();
+  }
+
+  function drawTile(canvas, draft, opts = {}) {
+    const { ctx, width, height, ratio } = prepare(canvas, opts);
+    const pitch = Math.max(width / 40, height / 36) * (opts.zoom || 1);
+    fillWeave(ctx, draft, width, height, pitch, pitch * ratio);
+  }
+
+  function drawRepeat(canvas, draft, opts = {}) {
+    const {ctx, width, height, ratio} = prepare(canvas, opts);
+    const pitch = width / 8;
+    ctx.save();
+    ctx.scale(1, height / width);
+    fillWeave(ctx, draft, width, width, pitch, pitch * ratio);
+    ctx.restore();
+  }
+
+  function exportPng(draft) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 2048;
+    const ctx = canvas.getContext('2d');
+    // An integral number of repeats keeps downloaded samples tileable.
+    const pitch = 2048 / (TILE_THREADS * 3);
+    fillWeave(ctx, draft, 2048, 2048, pitch, pitch);
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG 编码失败')), 'image/png');
+    });
+  }
+
+  root.Fabric = { drawScene, drawTile, drawRepeat, exportPng };
+})(window);
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  const weave = typeof module !== 'undefined' && module.exports ? require('./weave.js') : window.Weave;
+  const currentKey = 'selvedge-studio.v1.current';
+  const savedPrefix = 'selvedge-studio.v1.swatch.';
+  const historyLimit = 64;
+  const libraryLimit = 60;
+
+  function readJson(text) {
+    try { return JSON.parse(text); }
+    catch { return null; }
+  }
+
+  function validName(value) {
+    return typeof value === 'string' && value.trim() !== '' && Array.from(value.trim()).length <= 48;
+  }
+
+  function create(storage) {
+    if (storage === undefined) {
+      try { storage = globalThis.localStorage; }
+      catch { storage = null; }
+    }
+    let storageOK = Boolean(storage);
+    let draft = weave.cloneDraft(weave.presets[0]);
+    let records = new Map();
+    const pending = new Map();
+    const past = [];
+    const future = [];
+
+    if (storage) {
+      try {
+        const restored = readJson(storage.getItem(currentKey));
+        if (weave.validDraft(restored)) draft = weave.cloneDraft(restored);
+      } catch { storageOK = false; }
+    }
+
+    // Each swatch has its own key so that another tab can add or delete a
+    // different swatch without replacing this tab's collection.
+    function refreshRecords() {
+      if (!storage || pending.size) return;
+      const fresh = new Map();
+      try {
+        for (let i = 0; i < storage.length; i++) {
+          const key = storage.key(i);
+          if (!key || !key.startsWith(savedPrefix)) continue;
+          const record = readJson(storage.getItem(key));
+          if (record && validName(record.name) && Number.isSafeInteger(record.time) &&
+              weave.validDraft(record.draft)) fresh.set(key.slice(savedPrefix.length), record);
+        }
+        records = fresh;
+      } catch { storageOK = false; }
+    }
+    refreshRecords();
+
+    function persist(key, value) {
+      if (!storage) return;
+      pending.set(key, value);
+      // Retry a failed save on the next operation. Deletions can free enough
+      // quota to finish earlier writes without dropping the in-memory draft.
+      const entries = Array.from(pending).sort((a, b) => Number(a[1] !== null) - Number(b[1] !== null));
+      for (const [entryKey, entryValue] of entries) {
+        try {
+          if (entryValue === null) storage.removeItem(entryKey);
+          else storage.setItem(entryKey, entryValue);
+          pending.delete(entryKey);
+        } catch { /* Pending entries still belong to this tab. */ }
+      }
+      storageOK = pending.size === 0;
+    }
+
+    function move(from, to) {
+      if (!from.length) return false;
+      to.push(draft);
+      draft = from.pop();
+      persist(currentKey, JSON.stringify(draft));
+      return true;
+    }
+
+    return {
+      get draft() { return weave.cloneDraft(draft); },
+      get saved() {
+        refreshRecords();
+        return Array.from(records).sort((a, b) => b[1].time - a[1].time || b[0].localeCompare(a[0]))
+          .map(([key, record]) => ({key, name: record.name, draft: weave.cloneDraft(record.draft)}));
+      },
+      get canUndo() { return past.length > 0; },
+      get canRedo() { return future.length > 0; },
+      get storageOK() { return storageOK; },
+      edit(nextDraft) {
+        if (!weave.validDraft(nextDraft)) return false;
+        const next = weave.cloneDraft(nextDraft);
+        const encoded = JSON.stringify(next);
+        if (encoded === JSON.stringify(draft)) return false;
+        past.push(draft);
+        if (past.length > historyLimit) past.shift();
+        future.length = 0;
+        draft = next;
+        persist(currentKey, encoded);
+        return true;
+      },
+      undo() { return move(past, future); },
+      redo() { return move(future, past); },
+      save(name) {
+        refreshRecords();
+        if (!validName(name) || records.size >= libraryLimit) return false;
+        const time = Math.max(Date.now(), ...Array.from(records.values(), record => record.time + 1));
+        const key = globalThis.crypto?.randomUUID?.() ?? time.toString(36) + '-' + Math.random().toString(36).slice(2);
+        const record = {name: name.trim(), time, draft: weave.cloneDraft(draft)};
+        records.set(key, record);
+        persist(savedPrefix + key, JSON.stringify(record));
+        return key;
+      },
+      remove(key) {
+        refreshRecords();
+        if (!records.delete(key)) return false;
+        persist(savedPrefix + key, null);
+        return true;
+      },
+    };
+  }
+
+  const api = {create};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.StudioState = api;
+})();
+
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  const modes = {
+    threading: {
+      name: '穿综', column: '经线', row: '综框', columns: 8,
+      hint: '每列是一根经线。点格选择它穿过的综框。'
+    },
+    tieup: {
+      name: '系结', column: '踏板', row: '综框', columns: 4,
+      hint: '每列是一块踏板。点格系上或解开对应的综框。'
+    },
+    treadling: {
+      name: '踩踏', column: '纬序', row: '踏板', columns: 8,
+      hint: '从左到右逐纬织入。点格选择这一纬踩下的踏板。'
+    }
+  };
+  const names = Object.keys(modes);
+  let instances = 0;
+
+  function make(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function mount(node, { onChange, onModeChange } = {}) {
+    const id = 'loom-editor-' + (++instances);
+    const tabs = make('div', 'loom-editor-tabs');
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', '组织草图视图');
+    const panel = make('div', 'loom-editor-panel');
+    panel.id = id + '-panel';
+    panel.setAttribute('role', 'tabpanel');
+    const axis = make('div', 'loom-editor-axis');
+    const table = make('table', 'loom-editor-table');
+    table.setAttribute('role', 'grid');
+    const hint = make('p', 'loom-editor-hint');
+    hint.id = id + '-hint';
+    table.setAttribute('aria-describedby', hint.id);
+    panel.append(axis, table, hint);
+    node.classList.add('loom-editor');
+    node.replaceChildren(tabs, panel);
+
+    let draft = null;
+    let mode = 'threading';
+    let allowed = names;
+    let clue = null;
+    let cells = [];
+    const positions = Object.fromEntries(names.map(key => [key, { row: 0, col: 0 }]));
+
+    const tabButtons = names.map((key, index) => {
+      const button = make('button', 'loom-editor-tab', modes[key].name);
+      button.type = 'button';
+      button.id = id + '-' + key;
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-controls', panel.id);
+      button.addEventListener('click', () => setMode(key));
+      button.addEventListener('keydown', event => {
+        const current = allowed.indexOf(key);
+        const next = {
+          ArrowLeft: (current + allowed.length - 1) % allowed.length,
+          ArrowRight: (current + 1) % allowed.length,
+          Home: 0, End: allowed.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        setMode(allowed[next]);
+        tabButtons[names.indexOf(allowed[next])].focus();
+      });
+      tabs.append(button);
+      return button;
+    });
+
+    // Point paper numbers the bottom shaft as 1. The visual row starts at the top.
+    function active(row, col) {
+      if (!draft) return false;
+      const shaftOrTreadle = 3 - row;
+      if (mode === 'tieup') return draft.tieup[col][shaftOrTreadle];
+      return draft[mode][col] === shaftOrTreadle;
+    }
+
+    function refresh() {
+      cells.forEach((line, row) => line.forEach((button, col) => {
+        button.disabled = !draft;
+        button.classList.toggle('is-clue', !!clue && clue.mode === mode && clue.column === col && clue.row === 3 - row);
+        button.setAttribute('aria-pressed', String(active(row, col)));
+      }));
+    }
+
+    function edit(row, col) {
+      if (!draft) return;
+      if (mode !== 'tieup' && active(row, col)) return;
+      const next = window.Weave.cloneDraft(draft);
+      const index = 3 - row;
+      if (mode === 'tieup') next.tieup[col][index] = !next.tieup[col][index];
+      else next[mode][col] = index;
+      draft = next;
+      refresh();
+      if (onChange) onChange(next);
+    }
+
+    function selectCell(row, col) {
+      const old = positions[mode];
+      cells[old.row][old.col].tabIndex = -1;
+      cells[row][col].tabIndex = 0;
+      positions[mode] = { row, col };
+    }
+
+    function navigate(event, row, col) {
+      const last = modes[mode].columns - 1;
+      const next = {
+        ArrowLeft: [row, Math.max(0, col - 1)],
+        ArrowRight: [row, Math.min(last, col + 1)],
+        ArrowUp: [Math.max(0, row - 1), col],
+        ArrowDown: [Math.min(3, row + 1), col],
+        Home: [event.ctrlKey ? 0 : row, 0],
+        End: [event.ctrlKey ? 3 : row, last]
+      }[event.key];
+      if (!next) return;
+      event.preventDefault();
+      cells[next[0]][next[1]].focus();
+    }
+
+    function renderGrid() {
+      const spec = modes[mode];
+      const position = positions[mode];
+      axis.textContent = spec.row + ' ↑　／　' + spec.column + ' →';
+      hint.textContent = spec.hint;
+      table.setAttribute('aria-label', spec.name + '图');
+      table.style.setProperty('--loom-columns', String(spec.columns));
+      const head = make('thead');
+      const headings = make('tr');
+      const corner = make('td', 'loom-editor-corner');
+      headings.append(corner);
+      for (let col = 0; col < spec.columns; col++) {
+        const label = make('th', 'loom-editor-column', col + 1);
+        label.scope = 'col';
+        headings.append(label);
+      }
+      head.append(headings);
+      const body = make('tbody');
+      cells = [];
+      for (let row = 0; row < 4; row++) {
+        const tr = make('tr');
+        const label = make('th', 'loom-editor-row', 4 - row);
+        label.scope = 'row';
+        tr.append(label);
+        const line = [];
+        for (let col = 0; col < spec.columns; col++) {
+          const td = make('td', 'loom-editor-cell');
+          const button = make('button', 'loom-editor-point');
+          button.type = 'button';
+          button.tabIndex = row === position.row && col === position.col ? 0 : -1;
+          button.setAttribute('aria-label', spec.column + ' ' + (col + 1) + '，' + spec.row + ' ' + (4 - row));
+          button.addEventListener('click', () => { selectCell(row, col); edit(row, col); });
+          button.addEventListener('focus', () => selectCell(row, col));
+          button.addEventListener('keydown', event => navigate(event, row, col));
+          line.push(button);
+          td.append(button);
+          tr.append(td);
+        }
+        cells.push(line);
+        body.append(tr);
+      }
+      table.replaceChildren(head, body);
+      refresh();
+    }
+
+    function showMode() {
+      const current = names.indexOf(mode);
+      panel.setAttribute('aria-labelledby', tabButtons[current].id);
+      tabButtons.forEach((button, index) => {
+        button.disabled = !allowed.includes(names[index]);
+        button.title = button.disabled ? '此工序已核对，保留原样' : '';
+        button.setAttribute('aria-selected', String(index === current));
+        button.tabIndex = index === current ? 0 : -1;
+      });
+      renderGrid();
+    }
+
+    function setMode(nextMode) {
+      if (mode === nextMode || !allowed.includes(nextMode)) return;
+      mode = nextMode;
+      showMode();
+      if (onModeChange) onModeChange(mode);
+    }
+
+    showMode();
+    return {
+      update(value) { draft = value; refresh(); },
+      setAllowed(keys) {
+        if (allowed.join() === keys.join()) return;
+        allowed = [...keys];
+        if (!allowed.includes(mode)) mode = allowed[0];
+        showMode();
+      },
+      markHint(next) {
+        clue = next;
+        if (clue) setMode(clue.mode);
+        refresh();
+      },
+      focusCell(column, row) {
+        const point = cells[3 - row]?.[column];
+        if (!point) return;
+        point.focus({preventScroll:true});
+        point.scrollIntoView({block:'nearest', inline:'nearest'});
+      },
+      setMode,
+      getMode() { return mode; }
+    };
+  }
+
+  window.DraftEditor = { mount };
+})();
+
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  const SIZE = 8;
+  const number = value => String(value + 1).padStart(2, '0');
+
+  function yarnInk(hex) {
+    const [r, g, b] = hex.slice(1).match(/../g).map(channel => {
+      const srgb = parseInt(channel, 16) / 255;
+      return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#161712' : '#fffdf4';
+  }
+
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function mount(host) {
+    host.classList.add('dd-host');
+    const layout = element('div', 'dd-layout');
+    const grid = element('div', 'dd-grid');
+    grid.setAttribute('role', 'grid');
+    grid.setAttribute('aria-label', '经纬组织图，方向键选择交织点');
+    const header = element('div', 'dd-row');
+    header.setAttribute('role', 'row');
+    const corner = element('span', 'dd-axis dd-corner');
+    corner.setAttribute('role', 'columnheader');
+    corner.setAttribute('aria-label', '纬线行，经线列');
+    header.append(corner);
+    const colLabels = [];
+    const rowLabels = [];
+    const cells = [];
+    for (let end = 0; end < SIZE; end++) {
+      const label = element('span', 'dd-axis', String(end + 1));
+      label.setAttribute('role', 'columnheader');
+      label.setAttribute('aria-label', '经线 ' + (end + 1));
+      colLabels.push(label);
+      header.append(label);
+    }
+    grid.append(header);
+    for (let pick = 0; pick < SIZE; pick++) {
+      const row = element('div', 'dd-row');
+      row.setAttribute('role', 'row');
+      const label = element('span', 'dd-axis', String(pick + 1));
+      label.setAttribute('role', 'rowheader');
+      label.setAttribute('aria-label', '纬线 ' + (pick + 1));
+      rowLabels.push(label);
+      row.append(label);
+      cells[pick] = [];
+      for (let end = 0; end < SIZE; end++) {
+        const cell = element('button', 'dd-cell');
+        cell.type = 'button';
+        cell.setAttribute('role', 'gridcell');
+        cell.dataset.end = end;
+        cell.dataset.pick = pick;
+        cell.tabIndex = -1;
+        cells[pick].push(cell);
+        row.append(cell);
+      }
+      grid.append(row);
+    }
+    const inspector = element('div', 'dd-inspector');
+    inspector.append(element('div', 'dd-label', '当前交织点'));
+    const coordinate = element('div', 'dd-coordinate');
+    const yarn = element('div', 'dd-yarn');
+    const chip = element('span', 'dd-chip');
+    chip.setAttribute('aria-hidden', 'true');
+    const yarnLabel = element('span', '');
+    yarn.append(chip, yarnLabel);
+    const mechanism = element('div', 'dd-mechanism');
+    const key = element('div', 'dd-key');
+    const warpKey = element('span', 'dd-key-item', '经浮');
+    const weftKey = element('span', 'dd-key-item', '纬浮');
+    key.append(warpKey, weftKey);
+    inspector.append(coordinate, yarn, mechanism, key);
+    layout.append(grid, inspector);
+    host.replaceChildren(layout);
+
+    let draft;
+    let end = 0;
+    let pick = 0;
+
+    function select(nextEnd, nextPick) {
+      if (!draft) return;
+      cells[pick][end].setAttribute('aria-selected', 'false');
+      cells[pick][end].tabIndex = -1;
+      colLabels[end].classList.remove('dd-current');
+      rowLabels[pick].classList.remove('dd-current');
+
+      end = nextEnd;
+      pick = nextPick;
+      const cell = cells[pick][end];
+      cell.tabIndex = 0;
+      cell.setAttribute('aria-selected', 'true');
+      colLabels[end].classList.add('dd-current');
+      rowLabels[pick].classList.add('dd-current');
+      coordinate.textContent = '经 ' + number(end) + ' × 纬 ' + number(pick);
+      const warp = cell.dataset.top === 'warp';
+      chip.style.backgroundColor = cell.style.backgroundColor;
+      yarnLabel.textContent = warp ? '经线在上' : '纬线在上';
+      mechanism.textContent = (draft.threading[end] + 1) + ' 号综框 · ' + (draft.treadling[pick] + 1) + ' 号踏板';
+    }
+
+    function selectTarget(event) {
+      const cell = event.target.closest('.dd-cell');
+      if (cell) select(Number(cell.dataset.end), Number(cell.dataset.pick));
+    }
+    grid.addEventListener('focusin', selectTarget);
+    grid.addEventListener('click', selectTarget);
+    grid.addEventListener('keydown', event => {
+      if (!draft || !event.target.matches('.dd-cell')) return;
+      let x = end;
+      let y = pick;
+      switch (event.key) {
+        case 'ArrowLeft': x--; break;
+        case 'ArrowRight': x++; break;
+        case 'ArrowUp': y--; break;
+        case 'ArrowDown': y++; break;
+        case 'Home': x = 0; if (event.ctrlKey) y = 0; break;
+        case 'End': x = SIZE - 1; if (event.ctrlKey) y = SIZE - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      cells[Math.min(SIZE - 1, Math.max(0, y))][Math.min(SIZE - 1, Math.max(0, x))].focus();
+    });
+
+    function update(nextDraft) {
+      draft = nextDraft;
+      for (let y = 0; y < SIZE; y++) {
+        for (let x = 0; x < SIZE; x++) {
+          const cell = cells[y][x];
+          const warp = window.Weave.warpOnTop(draft, x, y);
+          const color = warp ? draft.warpColors[draft.warpOrder[x]] : draft.weftColors[draft.weftOrder[y]];
+          cell.style.backgroundColor = color;
+          cell.style.color = yarnInk(color);
+          cell.dataset.top = warp ? 'warp' : 'weft';
+          cell.setAttribute('aria-label', '经线 ' + (x + 1) + '，纬线 ' + (y + 1) + '，' +
+            (warp ? '经线在上' : '纬线在上') + '，' + (draft.threading[x] + 1) + ' 号综框，' +
+            (draft.treadling[y] + 1) + ' 号踏板');
+          cell.setAttribute('aria-selected', String(x === end && y === pick));
+        }
+      }
+      select(end, pick);
+    }
+
+    return {update, focus: () => cells[pick][end].focus()};
+  }
+
+  window.Drawdown = {mount};
+})();
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  const Weave = typeof module !== 'undefined' && module.exports ? require('./weave.js') : window.Weave;
+  const allModes = ['threading', 'tieup', 'treadling'];
+  const four = [0, 1, 2, 3];
+
+  function setMove(draft, move) {
+    if (move.mode === 'tieup') draft.tieup[move.column][move.row] = move.value;
+    else draft[move.mode][move.column] = move.value;
+  }
+
+  function mission(id, title, brief, preset, allowed, faults) {
+    const target = Weave.cloneDraft(preset);
+    const broken = Weave.cloneDraft(target);
+    for (const [mode, column, row] of faults) {
+      const value = mode === 'tieup' ? !broken.tieup[column][row] : row;
+      setMove(broken, { mode, column, row, value });
+    }
+    return { id, title, brief, allowed, target, broken };
+  }
+
+  const missions = [
+    mission('case-ridge', '走偏的山脊', '围巾上的一道山脊断了。沿着错点找出穿错综框的那根经线。',
+      Weave.presets[0], ['threading'], [['threading', 5, 1]]),
+    mission('case-windowpane', '少一拍的窗格', '学徒把两纬的踏板记错了。对照旧桌布，找回平纹原有的节拍。',
+      Weave.presets[1], ['treadling'], [['treadling', 2, 1], ['treadling', 5, 0]]),
+    mission('case-houndstooth', '缺角的千鸟', '两处系结抄错，千鸟格的尖角织钝了。看哪些错点总随同一块踏板出现。',
+      Weave.presets[2], ['tieup'], [['tieup', 0, 2], ['tieup', 3, 0]]),
+    mission('case-diamond', '错位的菱心', '菱纹该在折返点合拢。穿综与踩踏各错了一处，两条折线都需要校正。',
+      Weave.presets[3], ['threading', 'treadling'], [['threading', 3, 0], ['treadling', 6, 3]]),
+    mission('case-basket', '松脱的方格', '提篮的衬布织出大小不一的方格。检查成对走的经线，再查看踏板背面的系绳。',
+      Weave.presets[4], ['threading', 'tieup'], [['threading', 1, 2], ['tieup', 1, 3], ['tieup', 3, 0]]),
+    mission('case-ochre', '金线失序', '旧样本只留下金赭斜纹的正面。经线、系绳与踏板记录各有一处需要校回。',
+      Weave.presets[5], allModes.slice(), [['threading', 2, 0], ['tieup', 2, 1], ['treadling', 7, 1]]),
+  ];
+
+  function score(draft, target) {
+    let matches = 0;
+    const wrong = Array.from({ length: 8 }, (_, pick) =>
+      Array.from({ length: 8 }, (_, end) => {
+        const same = Weave.warpOnTop(draft, end, pick) === Weave.warpOnTop(target, end, pick);
+        if (same) matches++;
+        return !same;
+      })
+    );
+    return { matches, total: 64, wrong };
+  }
+
+  // Count changed intersections only where the proposed loom edit would act.
+  function gain(draft, target, move) {
+    let delta = 0;
+    function count(end, pick, after) {
+      if (Weave.warpOnTop(draft, end, pick) !== after) {
+        delta += Weave.warpOnTop(target, end, pick) === after ? 1 : -1;
+      }
+    }
+    if (move.mode === 'threading') {
+      for (let pick = 0; pick < 8; pick++) count(move.column, pick, draft.tieup[draft.treadling[pick]][move.row]);
+    } else if (move.mode === 'treadling') {
+      for (let end = 0; end < 8; end++) count(end, move.column, draft.tieup[move.row][draft.threading[end]]);
+    } else {
+      for (let pick = 0; pick < 8; pick++) {
+        if (draft.treadling[pick] !== move.column) continue;
+        for (let end = 0; end < 8; end++) {
+          if (draft.threading[end] === move.row) count(end, pick, move.value);
+        }
+      }
+    }
+    return delta;
+  }
+
+  function possibleMoves(draft, allowed) {
+    const moves = [];
+    for (const mode of allowed) {
+      const columns = mode === 'tieup' ? 4 : 8;
+      for (let column = 0; column < columns; column++) {
+        for (const row of four) {
+          const value = mode === 'tieup' ? !draft.tieup[column][row] : row;
+          if (mode === 'tieup' || draft[mode][column] !== row) moves.push({ mode, column, row, value });
+        }
+      }
+    }
+    return moves;
+  }
+
+  function permutations(values) {
+    if (!values.length) return [[]];
+    return values.flatMap(n => permutations(values.filter(v => v !== n)).map(rest => [n, ...rest]));
+  }
+
+  const labels = permutations(four);
+  const goalCache = new WeakMap();
+  const bit = n => 1 << n;
+  const has = (mask, n) => (mask & bit(n)) !== 0;
+
+  function matrixBits(rows) {
+    let bits = 0;
+    for (const treadle of four) for (const shaft of four) {
+      if (rows[treadle][shaft]) bits |= bit(treadle * 4 + shaft);
+    }
+    return bits;
+  }
+
+  // A relabelling of shafts and treadles leaves the fabric unchanged. Shafts
+  // with identical lifts are freely interchangeable, as are equal treadles.
+  // Encode all such solutions as at most 24 × 24 sets of acceptable settings.
+  function goalFamilies(target) {
+    if (goalCache.has(target)) return goalCache.get(target);
+    const equivalentShafts = four.map(s => four.filter(k => four.every(t => target.tieup[t][s] === target.tieup[t][k])));
+    const equivalentTreadles = four.map(t => four.filter(k => four.every(s => target.tieup[t][s] === target.tieup[k][s])));
+    function options(assignments, equivalent, permutation) {
+      return assignments.map(n => equivalent[n].reduce((mask, i) => mask | bit(permutation[i]), 0));
+    }
+    const goals = new Map();
+    for (const shafts of labels) {
+      const threading = options(target.threading, equivalentShafts, shafts);
+      for (const treadles of labels) {
+        const treadling = options(target.treadling, equivalentTreadles, treadles);
+        let tieup = 0;
+        for (const t of four) for (const s of four) {
+          if (target.tieup[t][s]) tieup |= bit(treadles[t] * 4 + shafts[s]);
+        }
+        const key = [tieup, ...threading, ...treadling].join(',');
+        if (!goals.has(key)) goals.set(key, { threading, treadling, tieup });
+      }
+    }
+    const result = [...goals.values()];
+    goalCache.set(target, result);
+    return result;
+  }
+
+  function bitCount(mask) {
+    let count = 0;
+    while (mask) {
+      mask &= mask - 1;
+      count++;
+    }
+    return count;
+  }
+
+  function nearestGoal(draft, job) {
+    const currentTieup = matrixBits(draft.tieup);
+    const allowThreading = job.allowed.includes('threading');
+    const allowTreadling = job.allowed.includes('treadling');
+    const allowTieup = job.allowed.includes('tieup');
+    let nearest = null;
+    let best = Infinity;
+    for (const goal of goalFamilies(job.target)) {
+      const changedTies = goal.tieup ^ currentTieup;
+      if (changedTies && !allowTieup) continue;
+      let cost = bitCount(changedTies);
+      for (let i = 0; i < 8 && cost < best; i++) {
+        if (!has(goal.threading[i], draft.threading[i])) cost += allowThreading ? 1 : Infinity;
+        if (!has(goal.treadling[i], draft.treadling[i])) cost += allowTreadling ? 1 : Infinity;
+      }
+      if (cost < best) {
+        best = cost;
+        nearest = goal;
+      }
+    }
+    return nearest;
+  }
+
+  function advances(draft, goal, move) {
+    if (move.mode === 'tieup') return has(goal.tieup, move.column * 4 + move.row) === move.value;
+    const accepted = goal[move.mode][move.column];
+    return !has(accepted, draft[move.mode][move.column]) && has(accepted, move.row);
+  }
+
+  function explain(move) {
+    const column = move.column + 1;
+    const row = move.row + 1;
+    if (move.mode === 'threading') return '将第 ' + column + ' 根经线穿入第 ' + row + ' 综。';
+    if (move.mode === 'treadling') return '织第 ' + column + ' 纬时，改踩第 ' + row + ' 块踏板。';
+    return (move.value ? '系上' : '解开') + '第 ' + column + ' 块踏板与第 ' + row + ' 综之间的绳。';
+  }
+
+  function hint(draft, job) {
+    const remaining = 64 - score(draft, job.target).matches;
+    if (!remaining) return null;
+    const moves = possibleMoves(draft, job.allowed);
+    // Include one-move solutions outside the relabelling families, e.g. a
+    // treadle that became unused during play and may now carry any tie-up.
+    for (const move of moves) {
+      move.gain = gain(draft, job.target, move);
+      if (move.gain === remaining) return { mode: move.mode, column: move.column, row: move.row, value: move.value, why: explain(move) };
+    }
+    const goal = nearestGoal(draft, job);
+    if (!goal) throw new RangeError('Locked loom settings are incompatible with this commission.');
+    // Each selected edit reduces the distance to this exact solution by one.
+    // Prefer the edit with the strongest immediate improvement on the cloth.
+    let chosen = null;
+    for (const move of moves) {
+      if (advances(draft, goal, move) && (!chosen || move.gain > chosen.gain)) chosen = move;
+    }
+    return { mode: chosen.mode, column: chosen.column, row: chosen.row, value: chosen.value, why: explain(chosen) };
+  }
+
+  function randomFor(key) {
+    let seed = 2166136261;
+    for (const char of key) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619) >>> 0;
+    return length => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return Math.floor(seed / 4294967296 * length);
+    };
+  }
+
+  function daily(dateKey) {
+    if (typeof dateKey !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) throw new TypeError('Expected YYYY-MM-DD');
+    const time = Date.parse(dateKey + 'T00:00:00Z');
+    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== dateKey) throw new RangeError('Invalid date');
+    const roll = randomFor(dateKey);
+    const preset = Weave.presets[roll(Weave.presets.length)];
+    const job = mission('daily-' + dateKey, '每日委托 · ' + preset.name,
+      '对照留存的样布，找出今天这份织谱中的错处。', preset, allModes.slice(), []);
+    const count = 2 + roll(2);
+    // Independent, visible faults. Reject a combination if a shortcut would
+    // turn today's puzzle into a one-move repair.
+    for (let attempt = 0; attempt < 8; attempt++) {
+      job.broken = Weave.cloneDraft(job.target);
+      const touched = new Set();
+      for (let n = 0; n < count; n++) {
+        const available = possibleMoves(job.broken, allModes).filter(move => {
+          const key = move.mode + '/' + move.column + (move.mode === 'tieup' ? '/' + move.row : '');
+          return !touched.has(key) && gain(job.broken, job.target, move) < 0;
+        });
+        const selected = available[roll(available.length)];
+        touched.add(selected.mode + '/' + selected.column + (selected.mode === 'tieup' ? '/' + selected.row : ''));
+        setMove(job.broken, selected);
+      }
+      const remaining = 64 - score(job.broken, job.target).matches;
+      if (!possibleMoves(job.broken, allModes).some(move => gain(job.broken, job.target, move) === remaining)) return job;
+    }
+    // A pair of damaged ends with distinct shaft signatures is always visible.
+    job.broken = Weave.cloneDraft(job.target);
+    for (const column of [0, 5]) {
+      const options = possibleMoves(job.broken, ['threading']).filter(move =>
+        move.column === column && gain(job.broken, job.target, move) < 0);
+      setMove(job.broken, options[0]);
+    }
+    return job;
+  }
+
+  const api = { missions, score, hint, daily };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.Repair = api;
+})();
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  const commonJS = typeof module !== 'undefined' && module.exports;
+  const weave = commonJS ? require('./weave.js') : window.Weave;
+  const repair = commonJS ? require('./repair-engine.js') : window.Repair;
+  const prefix = 'selvedge-studio.repair.v1.';
+  const dailyWindow = 31;
+  const dayMs = 86400000;
+
+  function localDateKey() {
+    const now = new Date();
+    return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'),
+      String(now.getDate()).padStart(2, '0')].join('-');
+  }
+
+  function copyMission(mission) {
+    return {...mission, allowed: [...mission.allowed],
+      target: weave.cloneDraft(mission.target), broken: weave.cloneDraft(mission.broken)};
+  }
+
+  function allowedDraft(draft, mission) {
+    if (!weave.validDraft(draft)) return false;
+    return Object.keys(mission.broken).every(key => mission.allowed.includes(key) ||
+      JSON.stringify(mission.broken[key]) === JSON.stringify(draft[key]));
+  }
+
+  function create(storage) {
+    if (storage === undefined) {
+      try { storage = globalThis.localStorage; } catch { storage = null; }
+    }
+    let storageOK = Boolean(storage);
+    const pending = new Map();
+    const markers = new Map();
+    const progress = new Map();
+    const fixed = new Map(repair.missions.map(mission => [mission.id, mission]));
+    let today = localDateKey();
+    let daily = repair.daily(today);
+
+    function read(key) {
+      if (pending.has(key)) return pending.get(key);
+      if (!storage) return null;
+      let text;
+      try { text = storage.getItem(prefix + key); } catch { storageOK = false; return null; }
+      try { return JSON.parse(text); } catch { return null; }
+    }
+
+    function write(key, value) {
+      if (!storage) return;
+      pending.set(key, value);
+      for (const [entry, data] of pending) {
+        try {
+          storage.setItem(prefix + entry, JSON.stringify(data));
+          pending.delete(entry);
+        } catch { /* Keep the pending value available until the next write. */ }
+      }
+      storageOK = pending.size === 0;
+    }
+
+    const prefs = read('view');
+    let mode = prefs?.mode === 'free' ? 'free' : 'repair';
+    let selection = prefs?.selection === 'daily' || fixed.has(prefs?.selection)
+      ? prefs.selection : repair.missions[0].id;
+
+    function currentMission() {
+      const date = localDateKey();
+      if (date !== today) {
+        progress.delete(daily.id);
+        daily = repair.daily(date);
+        today = date;
+      }
+      return selection === 'daily' ? daily : fixed.get(selection);
+    }
+
+    // A daily completion occupies one of 31 rotating slots; reading a slot
+    // also checks its full date, so an older year's stamp cannot count today.
+    function stampKey(id) {
+      if (fixed.has(id)) return 'done.' + id;
+      const serial = Date.parse(id.slice(6) + 'T00:00:00Z') / dayMs;
+      return 'done.day.' + ((serial % dailyWindow + dailyWindow) % dailyWindow);
+    }
+
+    function recordCompletion(draft, mission) {
+      const result = repair.score(draft, mission.target);
+      if (result.matches !== 64 || result.total !== 64) return;
+      const key = stampKey(mission.id);
+      if (markers.get(key) === mission.id) return;
+      markers.set(key, mission.id);
+      write(key, mission.id);
+    }
+
+    function session(mission) {
+      if (!progress.has(mission.id)) {
+        const restored = read('draft.' + selection);
+        const valid = restored?.id === mission.id && allowedDraft(restored.draft, mission);
+        const draft = weave.cloneDraft(valid ? restored.draft : mission.broken);
+        progress.set(mission.id, {draft, past: [], future: []});
+        if (valid) recordCompletion(draft, mission);
+      }
+      return progress.get(mission.id);
+    }
+
+    function commit(entry, next, mission) {
+      entry.draft = next;
+      write('draft.' + selection, {id: mission.id, draft: next});
+      recordCompletion(next, mission);
+      return true;
+    }
+
+    function move(source, destination) {
+      if (mode !== 'repair') return false;
+      const mission = currentMission();
+      const entry = session(mission);
+      if (!entry[source].length) return false;
+      entry[destination].push(entry.draft);
+      return commit(entry, entry[source].pop(), mission);
+    }
+
+    function edit(draft) {
+      if (mode !== 'repair') return false;
+      const mission = currentMission();
+      if (!allowedDraft(draft, mission)) return false;
+      const entry = session(mission);
+      const next = weave.cloneDraft(draft);
+      if (JSON.stringify(entry.draft) === JSON.stringify(next)) return false;
+      entry.past.push(entry.draft);
+      if (entry.past.length > 64) entry.past.shift();
+      entry.future.length = 0;
+      return commit(entry, next, mission);
+    }
+
+    return {
+      get mode() { return mode; },
+      setMode(value) {
+        if ((value !== 'repair' && value !== 'free') || value === mode) return false;
+        mode = value;
+        write('view', {selection, mode});
+        return true;
+      },
+      get mission() { return copyMission(currentMission()); },
+      select(id) {
+        currentMission();
+        const key = id === daily.id ? 'daily' : id;
+        if (key !== 'daily' && !fixed.has(key)) return false;
+        if (selection === key && mode === 'repair') return false;
+        selection = key;
+        mode = 'repair';
+        write('view', {selection, mode});
+        return true;
+      },
+      get daily() { currentMission(); return copyMission(daily); },
+      get draft() { return weave.cloneDraft(session(currentMission()).draft); },
+      get completed() {
+        currentMission();
+        const todayMs = Date.parse(today + 'T00:00:00Z');
+        const ids = [...fixed.keys()];
+        for (let daysAgo = 0; daysAgo < dailyWindow; daysAgo++) {
+          const date = new Date(todayMs - dayMs * daysAgo).toISOString().slice(0, 10);
+          ids.push('daily-' + date);
+        }
+        return ids.filter(id => {
+          const key = stampKey(id);
+          return markers.get(key) === id || read(key) === id;
+        });
+      },
+      get canUndo() { return mode === 'repair' && session(currentMission()).past.length > 0; },
+      get canRedo() { return mode === 'repair' && session(currentMission()).future.length > 0; },
+      get storageOK() { return storageOK; },
+      edit,
+      undo() { return move('past', 'future'); },
+      redo() { return move('future', 'past'); },
+      reset() { return edit(currentMission().broken); },
+    };
+  }
+
+  const api = {create};
+  if (commonJS) module.exports = api;
+  if (typeof window !== 'undefined') window.RepairState = api;
+})();
+
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  function element(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(cls, label, action) {
+    const node = element('button', cls, label);
+    node.type = 'button';
+    node.addEventListener('click', action);
+    return node;
+  }
+
+  function thumbnail(label, cls) {
+    const figure = element('figure', cls);
+    const canvas = element('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    figure.append(canvas, element('figcaption', '', label));
+    return {figure, canvas};
+  }
+
+  function mount({desk, library, onSelect, onFree, onHint, onReset, onLocate}) {
+    let state;
+    let deskMission;
+    let dialogMode;
+    const cards = new Map();
+    desk.classList.add('case-desk');
+    const bar = element('div', 'case-bar');
+    const target = thumbnail('目标布样', 'case-target');
+    const copy = element('div', 'case-copy');
+    const brief = element('p', 'case-brief');
+    const instruction = element('p', 'case-instruction');
+    copy.append(brief, instruction);
+    const gauge = element('div', 'case-gauge');
+    const status = element('div', 'case-status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-atomic', 'true');
+    const meter = element('div', 'case-meter');
+    meter.setAttribute('aria-hidden', 'true');
+    const meterFill = element('i');
+    meter.append(meterFill);
+    gauge.append(status, meter);
+    const actions = element('div', 'case-actions');
+    const diff = button('case-btn case-diff', '查看差异', () => openDialog('compare'));
+    const hintBtn = button('case-btn', '线索', () => onHint());
+    const nextBtn = button('case-btn case-advance', '下一案', () => {
+      const next = nextCase();
+      if (next) onSelect(next);
+      else onFree();
+    });
+    actions.append(diff, hintBtn, nextBtn);
+    bar.append(target.figure, copy, gauge, actions);
+    const clue = element('p', 'case-clue');
+    clue.setAttribute('role', 'status');
+    clue.hidden = true;
+    desk.replaceChildren(bar, clue);
+
+    const libraryHead = element('div', 'case-library-head');
+    const title = element('h2', '', '修复案卷');
+    const dailyBtn = button('case-daily case-btn', '每日委托', () => onSelect(state.daily));
+    const tally = element('span', 'case-tally');
+    const libraryActions = element('div', 'case-library-actions');
+    libraryActions.append(tally, dailyBtn);
+    libraryHead.append(title, libraryActions);
+    const shelf = element('div', 'case-shelf');
+    library.classList.add('case-library');
+    library.replaceChildren(libraryHead, shelf);
+
+    const dialog = element('dialog', 'case-dialog');
+    const dialogHead = element('div', 'case-dialog-head');
+    const dialogTitle = element('h2');
+    dialogTitle.id = 'case-comparison-title';
+    dialog.setAttribute('aria-labelledby', dialogTitle.id);
+    const close = button('case-btn', '关闭', () => dialog.close());
+    dialogHead.append(dialogTitle, close);
+    const body = element('div', 'case-dialog-body');
+    dialog.append(dialogHead, body);
+    document.body.append(dialog);
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => { dialogMode = null; });
+
+    function nextCase() {
+      const list = window.Repair.missions;
+      return list.find(m => m.id !== state.mission.id && !state.completed.includes(m.id));
+    }
+
+    function draw(canvas, draft) {
+      if (canvas.clientWidth && canvas.clientHeight) window.Fabric.drawTile(canvas, draft);
+    }
+
+    function buildComparison() {
+      dialogTitle.textContent = '布样差异';
+      const pair = element('div', 'case-pair');
+      const views = [
+        {label: '当前', draft: state.draft},
+        {label: '目标', draft: state.mission.target}
+      ].map(({label, draft}) => {
+        const view = thumbnail(label + '布样', 'case-compare-swatch');
+        const frame = element('div', 'case-repeat-frame');
+        const marker = element('i', 'case-repeat-marker');
+        marker.setAttribute('aria-hidden', 'true');
+        frame.append(view.canvas, marker);
+        view.figure.prepend(frame);
+        pair.append(view.figure);
+        return {...view, frame, label, draft, marker};
+      });
+
+      const map = element('table', 'case-map');
+      map.setAttribute('aria-label', '交点差异。列为经线，行为纬线，可用方向键选择。');
+      const topRow = map.createTHead().insertRow();
+      topRow.append(element('td'));
+      for (let x = 1; x <= 8; x++) {
+        const head = element('th', '', String(x));
+        head.scope = 'col';
+        topRow.append(head);
+      }
+      const tableBody = map.createTBody();
+      const cells = [];
+      let firstError;
+      let selected;
+      for (let y = 0; y < 8; y++) {
+        const row = tableBody.insertRow();
+        const head = element('th', '', String(y + 1));
+        head.scope = 'row';
+        row.append(head);
+        cells[y] = [];
+        for (let x = 0; x < 8; x++) {
+          const wrong = state.progress.wrong[y][x];
+          const cell = element('td', wrong ? 'case-off' : 'case-match');
+          const pickCell = element('button', 'case-map-cell', wrong ? '×' : '·');
+          pickCell.type = 'button';
+          pickCell.dataset.end = x;
+          pickCell.dataset.pick = y;
+          pickCell.tabIndex = -1;
+          pickCell.setAttribute('aria-pressed', 'false');
+          pickCell.setAttribute('aria-label', '经 ' + (x + 1) + '，纬 ' + (y + 1) + (wrong ? '，待修复' : '，已吻合'));
+          cell.append(pickCell);
+          row.append(cell);
+          cells[y].push(pickCell);
+          if (wrong && !firstError) firstError = {end:x, pick:y};
+        }
+      }
+      const notes = element('div', 'case-map-notes');
+      const readout = element('p', 'case-crossing-readout');
+      readout.setAttribute('role', 'status');
+      notes.append(element('h3', '', '交点差异'),
+        element('p', '', '列为经线，行为纬线。'),
+        element('p', 'case-map-key', '× 待修复　· 已吻合'), readout);
+      const comparison = element('div', 'case-map-pair');
+      comparison.append(map, notes);
+
+      function select(end, pick) {
+        if (selected) {
+          const old = cells[selected.pick][selected.end];
+          old.tabIndex = -1;
+          old.setAttribute('aria-pressed', 'false');
+        }
+        selected = {end, pick};
+        const current = cells[pick][end];
+        current.tabIndex = 0;
+        current.setAttribute('aria-pressed', 'true');
+        const readings = [];
+        for (const view of views) {
+          view.marker.style.left = (end * 12.5) + '%';
+          view.marker.style.top = (pick * 12.5) + '%';
+          const onTop = window.Weave.warpOnTop(view.draft, end, pick) ? '经线在上' : '纬线在上';
+          view.figure.querySelector('figcaption').textContent = view.label + '布样 · ' + onTop;
+          readings.push(view.label + onTop);
+        }
+        const position = '经 ' + (end + 1) + ' × 纬 ' + (pick + 1);
+        const differences = state.progress.wrong[pick][end] ? '待修复' : '已吻合';
+        readout.textContent = position + ' · ' + differences;
+        readout.setAttribute('aria-label', position + '，' + differences + '。' + readings.join('，'));
+      }
+
+      function selectTarget(event) {
+        const button = event.target.closest('.case-map-cell');
+        if (button) select(Number(button.dataset.end), Number(button.dataset.pick));
+      }
+      map.addEventListener('click', selectTarget);
+      map.addEventListener('focusin', selectTarget);
+      map.addEventListener('keydown', event => {
+        if (!event.target.matches('.case-map-cell')) return;
+        let {end, pick} = selected;
+        switch (event.key) {
+          case 'ArrowLeft': end--; break;
+          case 'ArrowRight': end++; break;
+          case 'ArrowUp': pick--; break;
+          case 'ArrowDown': pick++; break;
+          case 'Home': end = 0; if (event.ctrlKey) pick = 0; break;
+          case 'End': end = 7; if (event.ctrlKey) pick = 7; break;
+          default: return;
+        }
+        event.preventDefault();
+        cells[Math.max(0, Math.min(7, pick))][Math.max(0, Math.min(7, end))].focus();
+      });
+      const controls = element('div', 'case-dialog-actions');
+      controls.append(button('case-btn', '重做本案', () => openDialog('reset')),
+        button('case-btn case-advance', firstError ? '定位到织谱' : '回到织机', () => {
+          dialog.close();
+          if (firstError) onLocate(selected);
+        }));
+      body.replaceChildren(pair, comparison, controls);
+      for (const view of views) window.Fabric.drawRepeat(view.canvas, view.draft);
+      const initial = firstError || {end:0, pick:0};
+      select(initial.end, initial.pick);
+    }
+
+    function openDialog(mode) {
+      dialogMode = mode;
+      if (!dialog.open) dialog.showModal();
+      if (mode === 'compare') {
+        buildComparison();
+      } else {
+        dialogTitle.textContent = '重做本案？';
+        const explanation = element('p', '', '恢复这份案卷最初的受损布样，已结案的记录会保留。');
+        const controls = element('div', 'case-dialog-actions');
+        controls.append(button('case-btn', '取消', () => openDialog('compare')),
+          button('case-btn case-advance', '恢复受损布样', () => { dialog.close(); onReset(); }));
+        body.replaceChildren(explanation, controls);
+      }
+    }
+
+    function updateLibrary() {
+      const done = state.completed;
+      for (const [index, mission] of window.Repair.missions.entries()) {
+        let parts = cards.get(mission.id);
+        if (!parts) {
+          const card = button('case-file', '', () => onSelect(mission));
+          const sample = element('canvas', 'case-file-canvas');
+          sample.setAttribute('aria-hidden', 'true');
+          const text = element('div', 'case-file-body');
+          const label = element('div', 'case-file-meta');
+          const num = element('span', 'case-num', '案 ' + String(index + 1).padStart(2, '0'));
+          const tag = element('span', 'case-file-status');
+          label.append(num, tag);
+          text.append(label, element('h3', '', mission.title));
+          card.append(sample, text);
+          shelf.append(card);
+          parts = {card, tag, sample, draft: mission.target};
+          cards.set(mission.id, parts);
+          draw(sample, mission.target);
+        }
+        const isActive = !state.free && state.mission && mission.id === state.mission.id;
+        parts.card.setAttribute('aria-pressed', String(Boolean(isActive)));
+        parts.tag.textContent = done.includes(mission.id) ? '已修复' : isActive ? '修复中' : '待修复';
+        parts.card.classList.toggle('case-file-done', done.includes(mission.id));
+      }
+      dailyBtn.hidden = !state.daily;
+      if (state.daily) {
+        const active = !state.free && state.mission && state.mission.id === state.daily.id;
+        dailyBtn.setAttribute('aria-pressed', String(Boolean(active)));
+        dailyBtn.textContent = done.includes(state.daily.id) ? '每日委托 · 已修复' : active ? '每日委托 · 修复中' : '每日委托';
+      }
+      const count = window.Repair.missions.filter(mission => done.includes(mission.id)).length;
+      tally.textContent = '已修复 ' + count + ' / ' + window.Repair.missions.length;
+    }
+
+    function update(next) {
+      state = next;
+      desk.hidden = Boolean(next.free || !next.mission);
+      updateLibrary();
+      if (desk.hidden) {
+        if (dialog.open) dialog.close();
+        deskMission = null;
+        return;
+      }
+      const {mission, progress, hint} = next;
+      const solved = progress.matches === progress.total;
+      const remaining = progress.total - progress.matches;
+      brief.textContent = mission.brief;
+      const modeNames = {threading:'穿综', tieup:'系结', treadling:'踩踏', palette:'配色', colors:'配色', warpOrder:'经线排色', weftOrder:'纬线排色'};
+      const modes = Array.isArray(mission.allowed) ? mission.allowed : [mission.allowed];
+      const section = modes.map(m => modeNames[m]).filter(Boolean).join('、');
+      instruction.textContent = solved ? '这块布样已经还原，可以结案。' :
+        '先查看差异，再点' + (section ? '「' + section + '」中的格子' : '织机上的格子') + '，让 64 个交点吻合。';
+      const score = solved ? '已修复 · 64 / 64' : '吻合 ' + progress.matches + ' / ' + progress.total;
+      if (status.textContent !== score) status.textContent = score;
+      meterFill.style.width = (progress.matches / progress.total * 100) + '%';
+      gauge.title = '待修复 ' + remaining + ' 个交点';
+      desk.classList.toggle('case-solved', solved);
+      nextBtn.hidden = !solved;
+      nextBtn.textContent = nextCase() ? '下一案' : '自由织造';
+      hintBtn.hidden = solved;
+      const hintText = solved ? '' : hint || '';
+      if (clue.textContent !== hintText) clue.textContent = hintText;
+      clue.hidden = !hintText;
+      if (deskMission !== mission.id) {
+        draw(target.canvas, mission.target);
+        deskMission = mission.id;
+      }
+      if (dialog.open && dialogMode === 'compare') openDialog('compare');
+    }
+
+    // A hidden archive can be revealed by the host after the initial render.
+    const observer = new ResizeObserver(entries => {
+      for (const {target: canvas, contentRect} of entries) {
+        if (!(contentRect.width && contentRect.height) || !state) continue;
+        if (canvas === target.canvas) {
+          if (state.mission) draw(canvas, state.mission.target);
+        } else {
+          const parts = [...cards.values()].find(c => c.sample === canvas);
+          if (parts) draw(canvas, parts.draft);
+        }
+      }
+    });
+    observer.observe(target.canvas);
+    return {
+      update(next) {
+        const previousCount = cards.size;
+        update(next);
+        if (cards.size !== previousCount) {
+          for (const {sample} of cards.values()) observer.observe(sample);
+        }
+      }
+    };
+  }
+
+  window.RepairUI = {mount};
+})();
+
+</script>
+  <script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => Array.from(document.querySelectorAll(selector));
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const freeState = StudioState.create();
+  const caseState = RepairState.create();
+  let state = caseState.mode === 'free' ? freeState : caseState;
+  const inRepair = () => state === caseState;
+  let clue = null;
+  let displayedCase = null;
+  let displayedDaily = null;
+  const dialog = $('#modal');
+  const dialogBody = $('#dialog-body');
+  const editor = DraftEditor.mount($('#draft-editor'), {
+    onChange: apply,
+    onModeChange: () => { if (inRepair()) drawFaultCounts(state.draft, Repair.score(state.draft, caseState.mission.target)); },
+  });
+  const drawdown = Drawdown.mount($('#drawdown'));
+  const caseUI = RepairUI.mount({
+    desk: $('#case-desk'), library: $('#cases'),
+    onSelect: mission => enterCase(mission.id),
+    onFree: () => switchMode('free'),
+    onHint: revealClue,
+    onLocate: locateCrossing,
+    onReset: () => {
+      if (caseState.reset()) { clue = null; render(); announce('已复原到受损织谱'); }
+    },
+  });
+  const zooms = [1, 1.6, 2.2];
+  let zoomIndex = 0;
+  let view = 'fabric';
+  let library = 'presets';
+  let frame = 0;
+  let toastTimer;
+  let cards = [];
+  let sampleObserver;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function icon(id) {
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(svgNS, 'use');
+    use.setAttribute('href', '#i-' + id);
+    svg.append(use);
+    return svg;
+  }
+
+  function button(label, className, action) {
+    const node = el('button', className, label);
+    node.type = 'button';
+    node.addEventListener('click', action);
+    return node;
+  }
+
+  function announce(message) {
+    clearTimeout(toastTimer);
+    $('#notice').textContent = message;
+    toastTimer = setTimeout(() => { $('#notice').textContent = ''; }, 3500);
+  }
+
+  const pad = value => String(value).padStart(2, '0');
+  function structure(draft) {
+    return JSON.stringify([draft.threading, draft.treadling, draft.tieup, draft.warpOrder,
+      draft.weftOrder, draft.warpColors, draft.weftColors]);
+  }
+
+  function scheduleFabric() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const draft = state.draft;
+      if (view !== 'diagram') {
+        const displayed = view === 'target' && inRepair() ? caseState.mission.target : draft;
+        Fabric.drawScene($('#hero-cloth'), displayed, {zoom: zooms[zoomIndex]});
+      }
+      if ($('#live-cloth').clientWidth) Fabric.drawTile($('#live-cloth'), draft, {});
+    });
+  }
+
+  function updateStats(draft) {
+    const floats = Weave.floatStats(draft);
+    const length = n => Number.isFinite(n) ? n + ' 格' : '∞';
+    $('#warp-float').textContent = length(floats.warp);
+    $('#weft-float').textContent = length(floats.weft);
+  }
+
+  function showView(next) {
+    view = next;
+    const cloth = view !== 'diagram';
+    updateStats(view === 'target' && inRepair() ? caseState.mission.target : state.draft);
+    $('#hero-cloth').hidden = !cloth;
+    $('.stage-registration').hidden = !cloth;
+    $('#drawdown').hidden = cloth;
+    $('#zoom-tools').hidden = !cloth;
+    $$('[data-view]').forEach(node => node.setAttribute('aria-pressed', node.dataset.view === view));
+    $('#hero-cloth').setAttribute('aria-label', view === 'target' ? '目标布样' : state.draft.name + '试织布样');
+    if (cloth) scheduleFabric();
+    else drawdown.update(state.draft);
+  }
+
+  function zoom(step) {
+    zoomIndex = Math.min(zooms.length - 1, Math.max(0, zoomIndex + step));
+    $('#zoom-value').textContent = Math.round(100 * zooms[zoomIndex]) + '%';
+    $('#zoom-out').disabled = zoomIndex === 0;
+    $('#zoom-in').disabled = zoomIndex === zooms.length - 1;
+    scheduleFabric();
+  }
+
+  const directions = [['warp', '经线'], ['weft', '纬线']];
+  function updatePalette(draft) {
+    const palette = $('#palette');
+    const changedSize = directions.some(([kind]) =>
+      palette.querySelectorAll('input[data-kind="' + kind + '"]').length !== draft[kind + 'Colors'].length);
+    if (changedSize) {
+      palette.replaceChildren();
+      for (const [kind, label] of directions) {
+        const group = el('div', 'palette-group');
+        group.append(el('span', '', label));
+        draft[kind + 'Colors'].forEach((_, i) => {
+          const well = el('label', 'color-well');
+          const input = el('input');
+          input.type = 'color';
+          input.setAttribute('aria-label', label + '颜色 ' + (i + 1));
+          input.dataset.kind = kind;
+          input.dataset.index = String(i);
+          input.addEventListener('change', () => {
+            const next = state.draft;
+            next[kind + 'Colors'][i] = input.value;
+            apply(next);
+          });
+          well.append(input);
+          group.append(well);
+        });
+        palette.append(group);
+      }
+    }
+    palette.querySelectorAll('input').forEach(input => {
+      const color = draft[input.dataset.kind + 'Colors'][Number(input.dataset.index)];
+      input.value = color;
+      input.parentNode.style.setProperty('--yarn', color);
+      input.parentNode.title = input.getAttribute('aria-label') + ' · ' + color.toUpperCase();
+    });
+  }
+
+  function highlightCards(draft) {
+    const pattern = structure(draft);
+    cards.forEach(card => {
+      const selected = card.pattern === pattern && card.name === draft.name;
+      card.select.setAttribute('aria-pressed', selected);
+      card.tick.hidden = !selected;
+    });
+  }
+
+  function render() {
+    const draft = state.draft;
+    const index = Weave.presets.findIndex(p => p.id === draft.id);
+    const origin = Weave.presets[index];
+    const edited = origin && structure(origin) !== structure(draft);
+    const repair = inRepair();
+    const mission = repair ? caseState.mission : null;
+    displayedCase = mission?.id || null;
+    const daily = caseState.daily;
+    displayedDaily = daily.id;
+    const progress = repair ? Repair.score(draft, mission.target) : null;
+    const missionIndex = mission && Repair.missions.findIndex(m => m.id === mission.id);
+    document.body.dataset.workspace = repair ? 'repair' : 'free';
+    $('#desk-name').textContent = repair ? '织样修复所' : '四综织机';
+    $('#sample-number').textContent = repair ? (missionIndex < 0 ? 'DAILY · ' + daily.id.slice(6) : 'CASE ' + pad(missionIndex + 1)) :
+      (index < 0 ? 'CUSTOM' : 'DRAFT ' + pad(index + 1)) + (edited ? ' · 改织' : '');
+    $('#draft-title').textContent = repair ? mission.title : draft.name;
+    $('#draft-en').textContent = draft.en;
+    $('#draft-description').hidden = repair;
+    $('#draft-description').textContent = edited && origin ?
+      '由「' + origin.name + '」改织。切换到组织图，可以逐格检查经纬的交叠。' : draft.description;
+    $('#hero-cloth').setAttribute('aria-label', view === 'target' ? '目标布样' : draft.name + '试织布样');
+    $('#save-open').hidden = repair;
+    $('.palette-section').hidden = repair;
+    $('#library').hidden = repair;
+    $('#cases').hidden = !repair;
+    $('#fault-ruler').hidden = !repair;
+    $('[data-view="target"]').hidden = !repair;
+    $('#fabric-label').textContent = repair ? '试织' : '布面';
+    $('#loom-title').textContent = repair ? '修复织谱' : '织机设置';
+    $('#case-desk').hidden = !repair;
+    editor.setAllowed(repair ? mission.allowed : ['threading', 'tieup', 'treadling']);
+    editor.markHint(repair ? clue : null);
+    caseUI.update({mission, draft, progress, completed:caseState.completed, daily, free:!repair,
+      hint:clue ? clue.why : ''});
+    if (repair) drawFaultCounts(draft, progress);
+    updateStats(view === 'target' && mission ? mission.target : draft);
+    $('#undo').disabled = !state.canUndo;
+    $('#redo').disabled = !state.canRedo;
+    $('#local-status').textContent = state.storageOK ? '草稿保存在此浏览器' : '本次草稿仅保存在内存中';
+    editor.update(draft);
+    if (!repair) { updatePalette(draft); highlightCards(draft); }
+    scheduleFabric();
+    if (view === 'diagram') drawdown.update(draft);
+  }
+
+  function apply(next) {
+    if (inRepair() && caseState.mission.id !== displayedCase) {
+      refreshDate();
+      announce('已切换到今天的委托');
+      return;
+    }
+    if (state.edit(next)) { clue = null; render(); }
+  }
+
+  function travel(direction) {
+    if (state[direction]()) {
+      clue = null;
+      render();
+      announce(direction === 'undo' ? '已撤销一步' : '已重做一步');
+    }
+  }
+
+  function openDialog(title) {
+    $('#dialog-title').textContent = title;
+    dialogBody.replaceChildren();
+    dialog.showModal();
+    return dialogBody;
+  }
+
+  function openGuide() {
+    const body = openDialog('织法手册');
+    body.append(el('p', '', '经线纵向张在织机上。每踩一次踏板，一组经线升起，梭子就从中间送过一根横向的纬线。'));
+    const list = el('dl', 'guide-list');
+    const items = [
+      ['穿综', '把每根经线穿进四片综框中的一片。点纸上的每一列是一根经线。'],
+      ['系结', '把踏板连到综框。一块踏板可以同时提起多片综框。'],
+      ['踩踏', '从左到右排出八次踩踏。每一步决定这一根纬线与哪些经线交叉。'],
+      ['读浮线', '一根纱连续露在布面的长度叫浮长。∞ 表示这根纱在相邻循环间持续浮起。'],
+      ['键盘操作', 'Tab 移到点纸，方向键选格，空格或回车改格。Ctrl 或 ⌘ 配合 Z 撤销，加 Shift 重做。']
+    ];
+    if (inRepair()) items.unshift(['接一张委托', '对照目标和试织，修改开放的工序。上下关系完全相同的 64 个交点就是修复成功。点「线索」可以在织谱上标出建议的一步。']);
+    for (const [term, explanation] of items) {
+      const row = el('div');
+      row.append(el('dt', '', term), el('dd', '', explanation));
+      list.append(row);
+    }
+    body.append(list);
+  }
+
+  function showOrder() {
+    const body = openDialog('经纬排色');
+    body.append(el('p', '', '每排是一个八根纱的循环。点一根纱，切换到同组的下一种颜色。'));
+    for (const [kind, label] of directions) {
+      const row = el('section', 'yarn-row');
+      row.append(el('h3', '', label));
+      const list = el('div', 'strand-list');
+      for (let i = 0; i < 8; i++) {
+        const strand = button('', '', () => {
+          const draft = state.draft;
+          const key = kind + 'Order';
+          draft[key][i] = (draft[key][i] + 1) % draft[kind + 'Colors'].length;
+          apply(draft);
+          colorStrand();
+        });
+        const swatch = el('i');
+        strand.append(swatch, el('span', '', i + 1));
+        function colorStrand() {
+          const draft = state.draft;
+          const choice = draft[kind + 'Order'][i];
+          const hex = draft[kind + 'Colors'][choice];
+          strand.style.setProperty('--yarn', hex);
+          strand.setAttribute('aria-label', label + '第 ' + (i + 1) + ' 根，颜色 ' + (choice + 1) + '，' + hex);
+          strand.title = hex.toUpperCase();
+        }
+        colorStrand();
+        list.append(strand);
+      }
+      row.append(list);
+      body.append(row);
+    }
+    const actions = el('div', 'dialog-actions');
+    actions.append(button('完成', 'btn btn-primary', () => dialog.close()));
+    body.append(actions);
+  }
+
+  function saveDialog() {
+    const body = openDialog('收藏织样');
+    const form = el('form');
+    const label = el('label', '', '织样名称');
+    const name = el('input');
+    name.id = 'save-name';
+    name.required = true;
+    name.maxLength = 48;
+    name.value = state.draft.name;
+    label.htmlFor = name.id;
+    const status = el('p', 'modal-note', '收藏会保留此刻的组织和配色。');
+    status.setAttribute('role', 'status');
+    const actions = el('div', 'dialog-actions');
+    const submit = el('button', 'btn btn-primary', '加入收藏');
+    submit.type = 'submit';
+    actions.append(submit);
+    form.append(label, name, status, actions);
+    body.append(form);
+    name.focus();
+    name.select();
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const key = state.save(name.value);
+      if (!key) {
+        status.textContent = name.value.trim() ? '收藏已达 60 份，请先移除一份。' : '请输入织样名称。';
+        return;
+      }
+      dialog.close();
+      renderLibrary();
+      render();
+      announce(state.storageOK ? '已加入「我的收藏」' : '已收藏到本次会话，请导出以长期保存');
+    });
+  }
+
+  function removeDialog(record, trigger) {
+    const body = openDialog('移除收藏');
+    body.append(el('p', '', '从此浏览器的收藏中移除「' + record.name + '」？'));
+    const actions = el('div', 'dialog-actions');
+    actions.append(button('取消', 'btn secondary', () => dialog.close()), button('移除', 'btn btn-primary', () => {
+      state.remove(record.key);
+      dialog.close();
+      renderLibrary();
+      if (!trigger.isConnected) $('[data-library="saved"]').focus();
+      announce('已移除收藏');
+    }));
+    body.append(actions);
+  }
+
+  function download(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const link = el('a');
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  function exportDialog() {
+    const body = openDialog('导出织样');
+    const draft = state.draft;
+    const safeName = draft.name.replace(/[\\/:*?"<>|]/g, '-').slice(0, 80) || '织样';
+    const entries = [
+      ['img', '布面纹理 PNG', '2048 × 2048 像素 · 可无缝平铺', 'png'],
+      ['file', '织造图稿 WIF', '四综升梭 · 含穿综、系结、踩踏及配色', 'wif'],
+    ];
+    for (const [glyph, title, info, ext] of entries) {
+      const action = button('', 'menu-action', async () => {
+        action.disabled = true;
+        try {
+          const blob = ext === 'wif' ? new Blob([Weave.toWif(draft)], {type:'text/plain;charset=us-ascii'}) : await Fabric.exportPng(draft);
+          download(blob, safeName + '.' + ext);
+          if (dialog.open && $('#dialog-title').textContent === '导出织样') dialog.close();
+          announce('已生成 ' + ext.toUpperCase() + ' 文件');
+        } catch {
+          action.disabled = false;
+          status.textContent = '文件生成失败，请重试。';
+        }
+      });
+      const text = el('span');
+      text.append(el('strong', '', title), el('small', '', info));
+      action.append(icon(glyph), text);
+      body.append(action);
+    }
+    const status = el('div', 'modal-note');
+    status.setAttribute('role', 'status');
+    body.append(status);
+  }
+
+  function renderLibrary() {
+    const saved = freeState.saved;
+    $('#saved-count').textContent = pad(saved.length);
+    $$('[data-library]').forEach(node => node.setAttribute('aria-pressed', node.dataset.library === library));
+    const list = $('#cards');
+    sampleObserver?.disconnect();
+    list.replaceChildren();
+    cards = [];
+    const entries = library === 'presets' ? Weave.presets.map(draft => ({name:draft.name, draft})) : saved;
+    sampleObserver = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const canvas = entry.target;
+        Fabric.drawTile(canvas, canvas.draft, {});
+      }
+    });
+    entries.forEach((entry, i) => {
+      const card = el('article', 'sample-card');
+      const select = button('', 'card-select', () => {
+        const next = Weave.cloneDraft(entry.draft);
+        next.name = entry.name;
+        apply(next);
+        if (window.scrollY > 120) {
+          history.replaceState(null, '', '#workbench');
+          $('#workbench').scrollIntoView({block:'start', behavior:'instant'});
+          $('#draft-title').focus({preventScroll:true});
+        }
+        announce('已打开「' + entry.name + '」');
+      });
+      select.setAttribute('aria-label', '打开' + entry.name);
+      const art = el('div', 'card-art');
+      const swatch = el('canvas');
+      swatch.setAttribute('aria-hidden','true');
+      swatch.draft = entry.draft;
+      sampleObserver.observe(swatch);
+      const tick = el('span', 'selected-tick');
+      tick.append(icon('check'));
+      art.append(swatch, tick);
+      const label = el('div', 'card-label');
+      label.append(el('small', '', pad(i + 1)), el('strong', '', entry.name));
+      select.append(art, label);
+      card.append(select);
+      if (library === 'saved') {
+        const remove = button('移除', 'remove-save', () => removeDialog(entry, remove));
+        remove.setAttribute('aria-label', '移除收藏' + entry.name);
+        card.append(remove);
+      }
+      list.append(card);
+      cards.push({select, tick, name:entry.name, pattern:structure(entry.draft)});
+    });
+    if (!entries.length) list.append(el('p','cards-empty','还没有收藏。用工作台上的「收藏织样」留下一份自己的样本。'));
+    highlightCards(state.draft);
+  }
+
+  function locateCrossing({end, pick}) {
+    if (!inRepair()) return;
+    const draft = state.draft;
+    const mode = editor.getMode();
+    const column = mode === 'threading' ? end : mode === 'treadling' ? pick : draft.treadling[pick];
+    const row = mode === 'treadling' ? draft.treadling[pick] : draft.threading[end];
+    editor.focusCell(column, row);
+  }
+
+  function drawFaultCounts(draft, progress) {
+    const mode = editor.getMode();
+    const isTieup = mode === 'tieup';
+    const counts = Array(isTieup ? 4 : 8).fill(0);
+    progress.wrong.forEach((row, pick) => row.forEach((wrong, end) => {
+      if (!wrong) return;
+      counts[mode === 'threading' ? end : isTieup ? draft.treadling[pick] : pick]++;
+    }));
+    const label = mode === 'threading' ? '经线' : isTieup ? '踏板' : '纬线';
+    $('#fault-ruler h3').textContent = mode === 'threading' ? '逐经核对' : isTieup ? '逐踏板核对' : '逐纬核对';
+    $('#fault-ruler p').textContent = '各' + label + '的错位交点数';
+    const strip = $('#fault-columns');
+    strip.style.setProperty('--fault-cols', counts.length);
+    strip.replaceChildren(...counts.map((count, i) => {
+      const cell = el('span', '', count);
+      if (count) cell.dataset.error = '';
+      cell.title = label + ' ' + (i + 1) + ' · 错位 ' + count + ' 格';
+      cell.setAttribute('aria-label', cell.title);
+      return cell;
+    }));
+  }
+
+  function revealClue() {
+    if (!inRepair()) return;
+    clue = Repair.hint(caseState.draft, caseState.mission);
+    render();
+    if (clue) {
+      const point = $('#draft-editor .is-clue');
+      if (point && window.matchMedia('(max-width:740px)').matches) {
+        point.focus({preventScroll:true});
+        point.scrollIntoView({block:'center', behavior:'instant'});
+      }
+    }
+  }
+
+  function updateNav() {
+    $$('[data-mode]').forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === caseState.mode));
+  }
+
+  function switchMode(mode) {
+    caseState.setMode(mode);
+    state = mode === 'repair' ? caseState : freeState;
+    clue = null;
+    updateNav();
+    if (!inRepair()) renderLibrary();
+    zoom(0 - zoomIndex);
+    showView('fabric');
+    render();
+    window.scrollTo(0,0);
+  }
+
+  function enterCase(id) {
+    caseState.select(id.startsWith('daily-') ? 'daily' : id);
+    switchMode('repair');
+    $('#draft-title').focus({preventScroll:true});
+  }
+
+  $('#draft-title').tabIndex = -1;
+  $('#guide-open').addEventListener('click', openGuide);
+  $('#order-open').addEventListener('click', showOrder);
+  $('#save-open').addEventListener('click', saveDialog);
+  $('#export-open').addEventListener('click', exportDialog);
+  $('#undo').addEventListener('click', () => travel('undo'));
+  $('#redo').addEventListener('click', () => travel('redo'));
+  $('#zoom-in').addEventListener('click', () => zoom(1));
+  $('#zoom-out').addEventListener('click', () => zoom(-1));
+  $$('[data-view]').forEach(node => node.addEventListener('click', () => showView(node.dataset.view)));
+  $$('[data-library]').forEach(node => node.addEventListener('click', () => {
+    library = node.dataset.library;
+    renderLibrary();
+  }));
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]') || e.altKey || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z' ||
+      e.target.closest('input,textarea,[contenteditable="true"]')) return;
+    e.preventDefault();
+    travel(e.shiftKey ? 'redo' : 'undo');
+  });
+  $$('[data-mode]').forEach(node => node.addEventListener('click', () => switchMode(node.dataset.mode)));
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key.startsWith('selvedge-studio.v1.swatch.')) renderLibrary();
+  });
+  function refreshDate() {
+    if (inRepair() && (caseState.mission.id !== displayedCase || caseState.daily.id !== displayedDaily)) {
+      clue = null;
+      render();
+    }
+  }
+  function nextDay() {
+    const now = new Date();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    setTimeout(() => { refreshDate(); nextDay(); }, midnight - now + 100);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDate(); });
+  window.addEventListener('focus', refreshDate);
+  nextDay();
+  new ResizeObserver(scheduleFabric).observe($('.stage'));
+  updateNav();
+  if (!inRepair()) renderLibrary();
+  render();
+})();
+
+</script>
+</body>
+</html>
