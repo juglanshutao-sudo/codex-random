@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>虫灯夜班 · Moth Census</title>
+<style>
+:root{
+  --paper:#f4f1e8;--surface:#fcfaf2;--ink:#213632;--muted:#526158;--line:#c1c2b3;--dark:#1c3434;
+  --rust:#a7422c;--orange:#bd573d;--serif:"STIX Two Text","Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --sans:"Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono","Liberation Mono",monospace;
+  font-family:var(--sans);color:var(--ink);background:var(--paper);font-synthesis:none;color-scheme:light;
+}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0;background:transparent}button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible{outline:3px solid #cf713f;outline-offset:3px}
+h1,h2,h3,p{margin:0}svg{display:block}button,input{touch-action:manipulation} [hidden]{display:none!important}
+.skip,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{clip-path:none;height:auto;width:auto;padding:8px;z-index:10;background:white}
+.mast{background:var(--dark);color:#f4edda;border-bottom:3px solid #bac7ad}
+.mast-inner,.wrap{width:min(calc(100% - 88px),1376px);margin:auto}
+.mast-inner{display:flex;align-items:center;justify-content:space-between;min-height:73px;gap:15px}
+.brand,.mast nav,.mast button,.record-progress>div:first-child,.brief,.obs-head,.archive-head,.obs-foot,.actions,.actions>div,.record-actions,.tile-caption,.dialog-head,.save,.btn,.align-toggle{display:flex;align-items:center}
+.brand{gap:12px}.brand>svg{color:#dfa77b;width:44px;height:auto}.brand>div{display:grid;gap:2px}
+.brand strong{font:750 24px/1.18 var(--serif);letter-spacing:.14em}.brand span{font:650 10px/1.2 var(--mono);letter-spacing:.19em}
+.mast nav{gap:18px}.mast button{justify-content:center;gap:7px;min-height:37px;font-size:13px;color:#fbf5e4}
+.mast-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.mast-link:hover,.mast-button:hover{color:#ffe1b9}.mast-button{border:1px solid #98a89a;border-radius:4px;padding-inline:12px}.mast-button span{font:20px/1 var(--sans)}
+.seed-readout{font-size:12px;color:#c5d0bf;border-right:1px solid #728779;padding-right:19px}.seed-readout b{font:600 13px/1 var(--mono);margin-left:6px}
+.wrap{padding-bottom:29px}.wrap:focus{outline:none}
+.brief{justify-content:space-between;gap:16px;padding:29px 0 24px}
+.pretitle,.kicker{font-size:12px;line-height:1.3;font-weight:650;letter-spacing:.1em}.pretitle{display:flex;align-items:center;gap:8px;color:#794a35}
+.pretitle span{width:15px;height:2px;background:#ae5337}
+.brief h1,.report-heading h1{font:760 clamp(31px,3.05vw,48px)/1.24 var(--serif);letter-spacing:-.055em;margin:6px 0 8px}
+.brief p,.report-heading p{color:var(--muted);font-size:14px;line-height:1.7}
+.record-progress{min-width:160px}.record-progress>div:first-child{justify-content:space-between;margin-bottom:6px;color:var(--muted);font-size:12px;font-weight:550}
+#logged{font:650 13px/1 var(--mono);color:var(--ink)}
+#dots{display:flex;gap:5px}#dots button{display:grid;place-items:center;min-width:29px;height:29px;border-radius:3px;border:1px solid #b9beb0;color:#59685f;font:12px/1 var(--mono);background:#f9f7ee}
+#dots button.done{background:#dfe8d8;color:#2c492f;border-color:#9fb190}#dots button.current{color:white;background:var(--ink);border-color:var(--ink)}
+.station{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.observation,.archive{border-radius:7px;min-width:0;overflow:hidden}
+.observation{background:var(--dark);color:#f7f0dc;display:flex;flex-direction:column;border:1px solid #243b38}
+.obs-head,.archive-head{justify-content:space-between;gap:12px;padding:21px 22px 17px}
+.obs-head h2,.archive-head h2,.report-details h2,.report-details h3{font:700 24px/1.4 var(--serif);letter-spacing:-.035em}
+.obs-head .kicker{color:#c2ccba}.obs-head h2{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+#current-id{font:500 21px/1 var(--mono);color:#e6b48b;letter-spacing:.015em}
+.align-toggle{gap:6px;white-space:nowrap;font-size:13px;cursor:pointer;color:#f1ecdb;min-height:36px}
+input[type=checkbox]{accent-color:#b65337;width:16px;height:16px}
+.comparison{
+  margin:0 14px;flex:1;min-height:310px;display:flex;align-items:center;justify-content:center;position:relative;
+  background-color:#ebe2ca;border:1px solid #d2c8ae;color:var(--ink);overflow:hidden;
+  background-image:linear-gradient(90deg,#6c785413 1px,transparent 1px),linear-gradient(#6c785413 1px,transparent 1px),radial-gradient(ellipse at 50% 45%,#faf4df 0%,#f2ead48a 52%,#d9d1ba88 100%);
+  background-size:24px 24px,24px 24px,100% 100%;
+}
+.comparison:before{content:"";position:absolute;inset:9px;border:1px solid #5c695641;pointer-events:none}
+.plate-wrap{width:92%;max-width:610px;text-align:center;min-width:0;position:relative}
+.plate{line-height:0}.plate svg{width:100%;height:auto;max-height:380px;overflow:visible}
+.ref-wrap,.pair-caption{display:none}
+.paired .ref-wrap,.paired .pair-caption{display:block}
+.paired .plate-wrap{width:48%}.paired .plate-wrap+.plate-wrap{border-left:1px dashed #91977f}
+.pair-caption{font:12px/1.5 var(--sans);color:#414e42;letter-spacing:.02em}.pair-caption b{font-family:var(--mono)}
+.obs-foot{justify-content:space-between;gap:10px;padding:14px 20px 16px;font-size:12px;color:#c4cfbf;min-height:47px}
+.obs-foot b{font:13px var(--mono);color:#f3ebd9;margin-left:5px}.obs-foot strong{color:#f4e4ca;font-weight:550}
+.archive{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line)}
+.archive-head{padding-bottom:14px}.archive-head .kicker{color:#65725f}.archive-head h2{margin-top:2px}.archive-head>p{color:var(--muted);font-size:12px}
+#archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:0 18px}
+.archive-card{border:1px solid #c5c5b4;border-radius:4px;text-align:left;padding:4px 4px 0;background:#f9f8ef;min-width:0}
+.archive-card:not(:disabled):hover{border-color:#8a8066;background:#f3eedf}
+.archive-card.selected{border-color:var(--rust);box-shadow:0 0 0 1px var(--rust);background:#faf2de}
+.archive-card:disabled{opacity:.57}
+.tile-art{display:block;background:#eee6cf;line-height:0;border-radius:1px;overflow:hidden}
+.tile-art svg{width:100%;height:auto}
+.tile-caption{justify-content:space-between;gap:2px;padding:6px 3px;color:#394a3f;font-size:11px;line-height:1.3;min-height:26px}
+.ref-id{font:700 12px/1 var(--mono);letter-spacing:.045em}.ref-state{font-size:10px;color:var(--muted);line-height:1.2}
+.archive-card.selected .ref-id,.archive-card.selected .ref-state{color:var(--rust)}
+.record-actions{gap:8px;margin-top:auto;padding:15px 18px 17px}
+.btn{display:inline-flex;justify-content:center;gap:6px;min-height:40px;padding:8px 15px;border-radius:4px;font-size:14px;font-weight:650;line-height:1.3;white-space:nowrap}
+.ink{background:#29433b;color:#fff9e7;border:1px solid #29433b}.ink:not(:disabled):hover{background:#345346}
+.outline{border:1px solid #a8ad99;color:var(--ink);background:#f6f5e9}.outline:not(:disabled):hover{background:#e7eadc}
+.rust{background:var(--rust);border:1px solid var(--rust);color:white}.rust:not(:disabled):hover{background:#8f3927}
+.plain{background:transparent;color:#526357;font-weight:550;padding-inline:9px}
+.actions{justify-content:space-between;gap:12px;padding:16px 0 0}.actions>div{gap:8px}.save{gap:7px;color:var(--muted);font-size:12px;line-height:1.45}
+.save>span:first-child{width:7px;height:7px;border:1px solid #54775c;border-radius:50%;background:#94a78b;flex:none}
+#report{padding:24px 0 0;line-height:1.65}
+.report-heading{margin-bottom:18px}.report-heading h1{font-size:clamp(30px,3.1vw,45px)}
+.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.report-stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--dark);color:#f6ebd0;margin:14px 0 19px;padding:18px 8px;border-radius:5px}
+.report-stats>div{padding:4px 20px;border-left:1px solid #9ba68e66}.report-stats>div:first-child{border:0}
+.report-stats span{display:block;font-size:13px;color:#dee1c9}.report-stats strong{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,42px);line-height:1.3;font-weight:650}
+.report-details{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}.report-details>div,.report-details>section{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:5px;min-width:0}
+.report-details h2,.report-details h3{font-size:21px;margin-bottom:8px}.report-details h3{font-size:16px;margin-top:12px}
+.report-details p,.report-details li{font-size:13px;margin:7px 0;line-height:1.65}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;border-bottom:1px solid #d1d1c2;padding:9px 4px}th{font-size:12px;font-weight:650;color:#596759}
+.sensitivity{display:flex;gap:6px;padding:0;list-style:none}.sensitivity li{padding:6px 9px;background:#e8eddf;border-radius:3px;display:grid;gap:2px}
+dialog{color:var(--ink);background:var(--surface);padding:24px;width:min(500px,calc(100% - 28px));border:1px solid #a7ae9b;border-radius:7px;box-shadow:0 20px 70px #0e262b55;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#182e2bc9}.dialog-head{align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.dialog-head .kicker{color:#7e4934}.dialog-head h2{font:700 24px/1.42 var(--serif);margin-top:3px}
+.dialog-close{font:25px/1 var(--sans);border:1px solid var(--line);width:34px;height:34px;border-radius:4px}
+dialog p{font-size:14px;line-height:1.65;color:var(--muted)}.instructions{margin:0;padding-left:24px}.instructions li{padding:6px 0 6px 3px}.instructions li::marker{font-family:var(--mono);color:#a65338}.instructions strong{font-size:15px}
+.seed-input{display:grid;gap:6px;font-weight:650;font-size:14px;margin-top:15px}.seed-input input{padding:9px 10px;color:var(--ink);background:#f3f3e9;border:1px solid #adb39e;border-radius:4px;width:100%;font:16px var(--mono)}
+#seed-error{color:var(--rust);margin:6px 0}#seed-error:empty{margin:0}#start-survey{margin-top:12px}
+@media(min-width:1550px){.comparison{min-height:370px}}
+@media(max-width:1020px){.mast-inner,.wrap{width:calc(100% - 44px)}.station{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.obs-head,.archive-head{padding:16px 15px 12px}#archive{padding:0 12px;gap:7px}.record-actions{padding:12px}.comparison{margin-inline:10px;min-height:250px}.brief{padding:23px 0 18px}}
+@media(max-width:730px){.mast-inner,.wrap{width:calc(100% - 26px)}.mast-inner{min-height:60px}.brand{gap:6px}.brand>svg{width:32px}.brand strong{font-size:19px}.brand span{font-size:8px}.mast nav{gap:8px}.mast nav button{min-height:40px;font-size:12px}.seed-readout{display:none}
+ .brief{align-items:flex-start;flex-direction:column;gap:13px;padding:18px 0 13px}.brief h1{font-size:30px;margin:4px 0}.brief p{font-size:13px}.pretitle,.kicker{font-size:11px}
+ .record-progress{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}.record-progress>div:first-child{gap:9px;margin:0}
+ #dots button{width:36px;height:34px}.station{grid-template-columns:1fr;gap:10px}.obs-head,.archive-head{padding:12px 14px 9px}.obs-head h2,.archive-head h2{font-size:20px;line-height:1.3}#current-id{font-size:18px}
+ .obs-head .kicker,.archive-head .kicker{display:inline-block}.comparison{min-height:134px;max-height:235px;margin:0 10px}.plate-wrap{width:79%}.plate svg{max-height:200px}.paired .plate-wrap{width:49%}.paired{padding-block:12px}.obs-foot{padding:8px 14px;min-height:32px}.archive-head>p{font-size:11px}
+ #archive{gap:6px}.archive-card{padding:2px 2px 0}.tile-caption{padding:4px;min-height:21px}.record-actions{padding:10px 12px}.btn{min-height:42px;font-size:13px;padding-inline:11px}
+ .actions{align-items:flex-end;padding-top:12px}.actions>div{gap:2px}.save{max-width:44%;font-size:11px}.report-details{grid-template-columns:1fr}.report-stats{padding:10px 2px;gap:0}.report-stats>div{padding:2px 8px}.report-stats span{font-size:11px}.report-stats strong{font-size:24px}.archive-card .ref-state{font-size:9px}
+}
+@media(max-width:350px){.mast nav{gap:4px}.mast-button{padding:0 6px}.brand>svg{width:28px}.brand strong{font-size:17px}.brief h1{font-size:26px}#dots{gap:3px}#dots button{min-width:26px;width:28px}.ref-state{max-width:53%;overflow-wrap:anywhere}.obs-head h2{gap:5px}.tile-caption{padding:3px 1px}}
+.report-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.report-stats>div:nth-child(2) strong{color:#eab48b}
+.sensitivity .current{outline:1px solid #879c80;background:#dde8d8}
+.equation{font-family:var(--mono),var(--sans);color:#833b2a;background:#f1e6cf;padding:9px;border-left:3px solid #b56544}
+tr[data-correct="false"]{background:#f7e7d8}
+tr[data-correct="false"] td:last-child{color:#8c3526;font-weight:750}
+@media(max-width:730px){
+  .mast-inner{position:relative}.brand>div>span{visibility:hidden}
+  .seed-readout{display:block;position:absolute;left:38px;top:36px;padding:0;border:0;color:#cdd6c7;font-size:9px;line-height:13px}
+  .seed-readout b{margin-left:3px;font-size:10px}
+  .report-heading{align-items:flex-start;flex-direction:column}.report-actions{margin-top:2px}
+}
+@media(max-width:350px){.seed-readout{left:34px}}
+
+</style>
+</head><body>
+<a class="skip" href="#main">跳至调查台</a>
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 48 40" width="43" height="40"><g fill="currentColor"><path d="M23 16C16 7 7 5 2 5c-.1 7 4 14 12 18l-6 4 5 6c4-1 7-4 10-8zM25 16C32 7 41 5 46 5c.1 7-4 14-12 18l6 4-5 6c-4-1-7-4-10-8z"/><ellipse cx="24" cy="22" rx="2" ry="10"/></g><g fill="none" stroke="#162f32" stroke-width="2"><path d="m5 10 14 10m24-10L29 20M12 27l6-3m18 3-6-3"/></g><path d="m24 16-4-8m4 8 4-8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div><strong>虫灯夜班</strong><span>MOTH CENSUS</span></div></div>
+  <nav aria-label="调查工具"><span class="seed-readout">调查种子 <b id="seed-label">—</b></span><button id="help" class="mast-link" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3.5 3 5v13q4-1.5 9 1t9-1V5q-4-1.5-9 1zm0 0v13"/></svg><span>辨认手册</span></button><button id="new-survey" type="button" class="mast-button"><span aria-hidden="true">↻</span> 新调查</button></nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<div id="work">
+  <section class="brief"><div><div class="pretitle"><span aria-hidden="true"></span>双夜重捕模拟</div><h1>找出重返灯下的飞蛾</h1><p>对照第一夜的 6 份档案，辨认第二夜的 5 只访客。每一次重逢都会改变种群估算。</p></div>
+  <div class="record-progress"><div><span>登记进度</span><strong id="logged">0 / 5</strong></div><div id="dots" aria-label="跳到观察记录"></div></div></section>
+  <div class="station">
+    <section class="observation" aria-labelledby="obs-heading"><div class="obs-head"><div><span class="kicker">第二夜</span><h2 id="obs-heading">灯下观察 <b id="current-id">B01</b></h2></div><label class="align-toggle"><input type="checkbox" id="align">摆正翅面</label></div>
+      <div id="comparison" class="comparison">
+        <div class="plate-wrap current-wrap"><div class="plate" id="current"></div><div class="pair-caption">本夜观察</div></div>
+        <div class="plate-wrap ref-wrap"><div class="plate" id="reference"></div><div class="pair-caption">第一夜档案 <b id="reference-label"></b></div></div>
+      </div>
+      <div class="obs-foot"><span>观察 <b id="progress">01 / 05</b></span><strong id="decision">尚未登记</strong></div>
+    </section>
+    <section class="archive" aria-labelledby="archive-heading"><div class="archive-head"><div><span class="kicker">第一夜</span><h2 id="archive-heading">观察档案</h2></div><p>点档案放大比对</p></div>
+      <div id="archive"></div>
+      <div class="record-actions"><button type="button" id="assign" class="btn ink" disabled>登记为重访</button><button type="button" class="btn outline" id="new">登记为初见</button></div>
+    </section>
+  </div>
+  <div class="actions"><span class="save"><span aria-hidden="true"></span><span id="save-state">进度保存在本标签页</span></span><div><button id="prev" type="button" class="btn plain" disabled>← 上一只</button><button id="next" type="button" class="btn rust" disabled>下一只 →</button></div></div>
+</div>
+<section id="report" aria-label="两夜调查报告" hidden></section>
+</main>
+<dialog id="guide-modal" aria-labelledby="guide-title"><div class="dialog-head"><div><span class="kicker">观察方法</span><h2 id="guide-title">从翅纹认出重访者</h2></div><button type="button" class="dialog-close" aria-label="关闭辨认手册">×</button></div>
+  <ol class="instructions"><li><strong>先看轮廓</strong><p>辨认前翅是圆、尖还是带齿，再看后翅的尾突长短。姿态不同的时候，勾选「摆正翅面」。</p></li><li><strong>再数纹样</strong><p>对照前翅上的眼斑数量、横带数量。每只模拟飞蛾有一组独特纹型。四项都相同才是同一个体。</p></li><li><strong>登记并估算</strong><p>找到对应档案就登记为重访，其余登记为初见。一夜内每只只出现一次。完成五条记录后，可以核对身份、查看估算并下载调查表。</p></li></ol>
+</dialog>
+<dialog id="seed-modal" aria-labelledby="seed-title"><div class="dialog-head"><div><span class="kicker">调查设置</span><h2 id="seed-title">开始另一场调查</h2></div><button class="dialog-close" aria-label="关闭调查设置" type="button">×</button></div><p>同一个种子会重现同一群飞蛾和两夜样本。开始后会替换本标签页的记录。</p>
+  <label class="seed-input" for="seed">调查种子<input type="text" autocomplete="off" inputmode="numeric" id="seed" aria-describedby="seed-error"></label><p id="seed-error" role="alert"></p><button id="start-survey" type="button" class="btn rust">开始调查 →</button>
+</dialog>
+<div class="sr-only" id="live" aria-live="polite" role="status"></div>
+<script>
+(() => {
+  'use strict';
+
+  const traits = {
+    lobes: ['圆翅', '尖翅', '波齿翅'],
+    band: ['无横带', '单横带', '双横带'],
+    spots: ['单眼斑', '双眼斑', '三眼斑'],
+    tail: ['短尾突', '长尾突']
+  };
+  const traitNames = Object.keys(traits);
+
+  function randomIndex(seed) {
+    // Mulberry32 provides a reproducible stream of unsigned 32-bit integers.
+    let state = seed >>> 0;
+    return size => {
+      const range = 0x100000000;
+      const limit = range - (range % size);
+      let draw;
+      do {
+        state = (state + 0x6d2b79f5) >>> 0;
+        let word = Math.imul(state ^ (state >>> 15), state | 1);
+        word ^= word + Math.imul(word ^ (word >>> 7), word | 61);
+        draw = (word ^ (word >>> 14)) >>> 0;
+      } while (draw >= limit);
+      return draw % size;
+    };
+  }
+
+  function sample(pool, count, draw) {
+    const available = pool.slice();
+    for (let i = 0; i < count; i++) {
+      const pick = i + draw(available.length - i);
+      [available[i], available[pick]] = [available[pick], available[i]];
+    }
+    return available.slice(0, count);
+  }
+
+  function generate(seed) {
+    if (!Number.isSafeInteger(seed)) throw new TypeError('Seed must be an integer');
+    const draw = randomIndex(seed);
+    const population = 15 + draw(10);
+    // Each integer indexes one of 3 × 3 × 3 × 2 distinct markings.
+    const phenotypes = Array.from({ length: 54 }, (_, index) => index);
+    const residents = sample(phenotypes, population, draw);
+    function observe(count, prefix) {
+      return sample(residents, count, draw).map((index, i) => ({
+        id: prefix + String(i + 1).padStart(2, '0'),
+        specimen: {
+          lobes: Math.floor(index / 18),
+          band: Math.floor(index / 6) % 3,
+          spots: Math.floor(index / 2) % 3,
+          tail: index % 2
+        },
+        angle: draw(25) - 12
+      }));
+    }
+    return { seed, population, first: observe(6, 'A'), second: observe(5, 'B') };
+  }
+
+  function fingerprint(specimen) {
+    if (!specimen) return null;
+    for (const trait of traitNames) {
+      const value = specimen[trait];
+      if (!Number.isInteger(value) || value < 0 || value >= traits[trait].length) return null;
+    }
+    return traitNames.map(trait => specimen[trait]).join(',');
+  }
+
+  function indexNight(night, count) {
+    if (!Array.isArray(night) || night.length !== count) return null;
+    const marks = new Map();
+    const ids = new Set();
+    for (const observation of night) {
+      if (!observation || typeof observation.id !== 'string' || !observation.id ||
+          observation.id === 'new' || ids.has(observation.id)) return null;
+      const key = fingerprint(observation.specimen);
+      if (key === null || marks.has(key)) return null;
+      marks.set(key, observation.id);
+      ids.add(observation.id);
+    }
+    return { marks, ids };
+  }
+
+  function estimate(n1, n2, matches) {
+    if (![n1, n2, matches].every(Number.isSafeInteger) || matches < 0 || matches > Math.min(n1, n2)) return null;
+    return Math.round(10 * (((n1 + 1) * (n2 + 1)) / (matches + 1) - 1)) / 10;
+  }
+
+  function evaluate(survey, answers) {
+    if (!Array.isArray(answers) || answers.length !== 5) return null;
+    const first = indexNight(survey?.first, 6);
+    const second = indexNight(survey?.second, 5);
+    if (!first || !second) return null;
+    const paired = new Set();
+    for (const answer of answers) {
+      if (answer === 'new') continue;
+      if (!first.ids.has(answer) || paired.has(answer)) return null;
+      paired.add(answer);
+    }
+    // Maps preserve observation order. Matching uses all four traits, independent of pose and ID.
+    const rows = Array.from(second.marks.keys(), (key, index) => {
+      const truth = first.marks.get(key) ?? 'new';
+      const answer = answers[index];
+      return { answer, truth, correct: answer === truth };
+    });
+    const matches = paired.size;
+    const trueMatches = rows.filter(row => row.truth !== 'new').length;
+    return {
+      matches, correct: rows.filter(row => row.correct).length, trueMatches,
+      estimate: estimate(first.ids.size, second.ids.size, matches),
+      trueEstimate: estimate(first.ids.size, second.ids.size, trueMatches),
+      rows
+    };
+  }
+
+  globalThis.MothEngine = { traits, generate, evaluate, estimate };
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const ink = '#23343c';
+  const paper = '#f5e9ce';
+  const vermilion = '#b44f35';
+
+  function path(d,fill,stroke='none',width=1) {
+    return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  function ellipse(x,y,rx,ry,fill) {
+    return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
+  }
+  function group(transform,content) {
+    return `<g transform="${transform}">${content}</g>`;
+  }
+
+  // Tip, outer margin, and trailing edge are separately drawn for each form.
+  const outlines = [
+    'M4 -7 C25 -24 63 -39 91 -45 C111 -49 122 -43 124 -29 C129 -7 115 13 94 20 C71 28 43 22 8 10Z',
+    'M4 -7 C27 -24 65 -42 95 -49 Q121 -54 139 -67 Q130 -37 122 -17 Q111 7 94 16 Q72 25 46 22 Q25 17 8 10Z',
+    'M4 -7 C27 -26 63 -40 91 -47 Q118 -53 130 -49 Q125 -42 119 -36 Q124 -31 130 -31 Q124 -21 115 -19 Q120 -12 125 -12 Q119 -1 107 0 Q110 7 114 9 Q106 17 95 13 Q95 20 98 23 Q86 28 78 21 Q74 26 67 25 Q39 22 8 10Z'
+  ];
+  const edgeCuts = [
+    'M13 -9 Q57 -36 94 -41 Q117 -45 119 -29 M119 -18 Q117 0 103 10 M100 12 Q83 22 63 19',
+    'M13 -9 Q56 -36 94 -45 Q116 -50 132 -59 M129 -52 Q119 -20 108 -5 M102 3 Q87 15 67 17',
+    'M13 -9 Q59 -38 94 -43 Q115 -48 124 -47 M119 -40 Q112 -35 116 -32 M118 -25 Q107 -19 112 -16 M114 -8 Q102 -1 105 3 M99 8 Q90 10 92 15 M81 18 Q74 22 67 20'
+  ];
+  const apicalCuts = [
+    'M103 -38 Q118 -39 118 -26 Q112 -32 103 -34Z',
+    'M105 -45 Q120 -49 130 -55 L123 -43 Q117 -45 105 -42Z',
+    'M102 -40 Q113 -44 119 -43 L113 -36 Q109 -40 102 -37Z'
+  ];
+
+  function hindwing(longTail) {
+    let art='';
+    if (longTail) {
+      art += path('M28 44 Q32 63 53 77 Q60 82 57 87 Q71 84 68 76 Q66 70 57 65 Q49 59 48 43Z',ink);
+      art += path('M37 50 Q40 64 55 73 Q62 77 63 80 Q63 74 57 70 Q46 62 45 50Z',vermilion);
+    } else {
+      art += path('M27 44 Q29 55 42 62 Q47 65 48 69 Q52 62 48 56 L47 44Z',ink);
+    }
+    art += path('M4 6 Q35 3 65 15 Q89 24 93 38 Q91 48 81 48 Q77 56 67 54 Q60 62 52 58 Q46 64 37 60 Q24 62 17 48 Q9 33 4 6Z',ink);
+    art += path('M12 18 Q46 18 80 35 Q84 37 86 39 Q66 41 52 51 Q38 59 29 54 Q21 45 19 35 Q27 45 34 47 Q40 49 48 44 Q63 35 72 34 Q42 24 12 18Z',vermilion);
+    art += path('M16 21 Q32 29 40 44 M21 24 Q46 31 55 39 M25 25 Q54 28 68 35 M17 25 Q23 39 27 46','none',paper,.85);
+    art += path('M27 52 Q37 58 46 55 M53 53 Q62 47 70 45 M75 43 Q82 40 87 40','none',paper,1);
+    for(const [x,y,angle] of [[35,57,-4],[47,55,-22],[60,50,-30],[71,46,-24],[81,43,-15]]) {
+      art+=group(`translate(${x} ${y}) rotate(${angle})`,ellipse(0,0,2.8,.85,paper));
+    }
+    return art;
+  }
+
+  function bands(number) {
+    if (number===0) return '';
+    const patterns = number===1 ? [
+      'M35 -24 Q39 -9 59 21 Q52 21 47 19 Q30 -3 25 -20Z'
+    ] : [
+      'M27 -20 Q31 -5 48 18 L40 17 Q24 -4 20 -16Z',
+      'M45 -29 Q50 -9 69 21 L61 21 Q44 -1 37 -25Z'
+    ];
+    return patterns.map(d => path(d,paper,ink,.7)).join('');
+  }
+
+  // The ring and its dark pupil both remain discernible at specimen-card size.
+  function eyespot(x,y,r) {
+    return group(`translate(${x} ${y}) rotate(-17)`,
+      ellipse(0,0,r,r*.91,paper)+ellipse(0,0,r*.8,r*.72,vermilion)+
+      ellipse(.2,.3,r*.42,r*.37,ink)+ellipse(-r*.12,-r*.16,r*.13,r*.10,paper));
+  }
+
+  const spotPositions = [
+    [[83,-14,12]],
+    [[73,-9,10.2],[95,-25,10.2]],
+    [[71,-16,9.3],[93,-27,9.3],[93,-3,9.3]]
+  ];
+
+  function wing(specimen) {
+    const form=specimen.lobes;
+    let art=hindwing(specimen.tail===1)+path(outlines[form],ink);
+    art+=path(edgeCuts[form],'none',paper,1.0)+path(apicalCuts[form],vermilion);
+    art+=path('M9 -5 Q31 -13 61 -29 M12 0 Q41 -6 63 -17 M13 6 Q39 7 61 3 M18 10 Q47 17 72 16','none',paper,.87);
+    // Small engraving cuts follow the direction of scales inside the wing.
+    for(const [x,y,tilt,n] of [[13,-5,-18,8],[47,-19,-23,8],[55,-24,-20,7],[24,5,4,9],[72,10,-7,11],[97,-34,-19,7]]) {
+      let marks='';
+      for(let i=0;i<n;i++) marks+=`M${(i*1.45).toFixed(2)} ${(.38*Math.sin(i)).toFixed(2)} q1.6 -.2 3.2 -1.4 `;
+      art+=group(`translate(${x} ${y}) rotate(${tilt})`,path(marks,'none',paper,.55));
+    }
+    art+=bands(specimen.band);
+    for(const [x,y,r] of spotPositions[specimen.spots]) art+=eyespot(x,y,r);
+    return art;
+  }
+
+  function body() {
+    let art=path('M-7 -1 Q-13 4 -22 5 M7 -1 Q14 3 21 7 M-7 6 Q-15 16 -17 26 M7 6 Q15 16 18 26 M-4 14 Q-11 25 -10 35 M4 14 Q11 24 11 35','none',ink,1.5);
+    art+=path('M-6 5 Q-9 22 -6 38 Q-4 48 0 53 Q5 48 7 35 Q9 21 6 5Z',ink,paper,.9);
+    for(let i=0;i<6;i++) {
+      const y=15+i*5, width=5.4-i*.62;
+      art+=path(`M${-width} ${y} Q0 ${y+2.7} ${width} ${y-.4}`,'none',paper,1.1);
+    }
+    let antenna=path('M3 -14 Q14 -39 39 -61','none',ink,1.5);
+    let barbs='';
+    for(let i=1;i<22;i++) {
+      const t=i/22, x=3+22*t+14*t*t, y=-14-50*t+3*t*t;
+      const span=.9+6.8*Math.pow(Math.sin(Math.PI*t),.7);
+      const f=n=>n.toFixed(2);
+      barbs+=`M${f(x)} ${f(y)} q${f(-span*.70)} ${f(-span*.42)} ${f(-span*.96)} ${f(-span*1.25)} M${f(x)} ${f(y)} q${f(span*.83)} ${f(span*.1)} ${f(span*1.32)} ${f(-span*.56)} `;
+    }
+    antenna+=path(barbs,'none',ink,.86);
+    art+=antenna+group('scale(-1 1)',antenna);
+    art+=path('M-6 -14 L-9 -10 L-8 -8 L-11 -6 L-9 -4 L-10 -1 L-8 1 L-9 4 L-6 6 L-6 9 L-3 9 L0 12 L3 9 L6 9 L6 6 L9 4 L8 1 L10 -1 L9 -4 L11 -6 L8 -8 L9 -10 L6 -14Z',ink,paper,1);
+    art+=ellipse(0,-14,6,5.5,ink)+ellipse(-4.6,-15,1,1,paper)+ellipse(4.6,-15,1,1,paper);
+    return art+path('M-4 -8 l1.2 4 M-1 -9 l.6 6 M2 -9 l-.4 5 M5 -8 l-1 4 M-3 -1 l1 5 M1 0 l-.4 5 M4 -1 l-1.1 5','none',paper,.8);
+  }
+
+  const torso=body();
+  function render(specimen,observation={}) {
+    const angle=Number.isFinite(observation.angle) ? Math.max(-12,Math.min(12,observation.angle)) : 0;
+    const half=wing(specimen);
+    const insect=group('scale(-1 1)',half)+half+torso;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" aria-hidden="true" focusable="false">${group(`translate(150 94) scale(.92) rotate(${angle})`,insect)}</svg>`;
+  }
+  globalThis.MothPlate={render};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const { generate, evaluate, estimate, traits } = MothEngine;
+  const get = id => document.getElementById(id);
+  const storageKey = 'moth-census.survey.v1';
+  const defaultSeed = 7;
+  const maxSeed = 4294967295;
+  const pad = n => String(n).padStart(2, '0');
+  const decisionName = value => value === 'new' ? '初见' : '重访 ' + value;
+  const say = message => { get('live').textContent = message; };
+  let survey;
+  let state;
+  let cards;
+  let dots;
+  let result;
+  let saveMessage = '';
+
+  function initialState(seed) {
+    return {
+      version: 1, seed, answers: Array(5).fill(null), cursor: 0,
+      complete: false, candidate: null, aligned: false
+    };
+  }
+
+  function validSeed(seed) {
+    return Number.isInteger(seed) && seed >= 0 && seed <= maxSeed;
+  }
+
+  function validDraft(value) {
+    if (!value || value.version !== 1 || !validSeed(value.seed) ||
+        !Number.isInteger(value.cursor) || value.cursor < 0 || value.cursor > 4 ||
+        !Array.isArray(value.answers) || value.answers.length !== 5 ||
+        typeof value.complete !== 'boolean') return false;
+    const used = new Set();
+    for (const answer of value.answers) {
+      if (answer === null || answer === 'new') continue;
+      if (typeof answer !== 'string' || !/^A0[1-6]$/.test(answer) || used.has(answer)) return false;
+      used.add(answer);
+    }
+    if (value.complete && value.answers.includes(null)) return false;
+    if (value.aligned !== undefined && typeof value.aligned !== 'boolean') return false;
+    const candidate = value.candidate;
+    return candidate == null || (typeof candidate === 'string' && /^A0[1-6]$/.test(candidate) &&
+      !value.answers.some((answer, i) => i !== value.cursor && answer === candidate));
+  }
+
+  function save() {
+    try {
+      // Each tab owns its survey. Reloading this tab restores its progress.
+      sessionStorage.setItem(storageKey, JSON.stringify(state));
+      saveMessage = '进度已保存在本标签页';
+    } catch {
+      saveMessage = '存储不可用，进度仅在当前页面保留';
+    }
+    get('save-state').textContent = saveMessage;
+  }
+
+  function restore() {
+    state = initialState(defaultSeed);
+    try {
+      const raw = sessionStorage.getItem(storageKey);
+      if (raw === null) {
+        save();
+        return;
+      }
+      let saved;
+      try { saved = JSON.parse(raw); } catch { /* Start a fresh survey below. */ }
+      if (validDraft(saved)) {
+        state = {
+          ...initialState(saved.seed), answers: saved.answers, cursor: saved.cursor, complete: saved.complete,
+          candidate: saved.candidate === undefined
+            ? (saved.answers[saved.cursor] === 'new' ? null : saved.answers[saved.cursor]) : saved.candidate,
+          aligned: saved.aligned ?? false
+        };
+        saveMessage = '进度已保存在本标签页';
+      } else {
+        saveMessage = '旧记录无法读取，已打开默认调查';
+      }
+    } catch {
+      saveMessage = '存储不可用，进度仅在当前页面保留';
+    }
+    get('save-state').textContent = saveMessage;
+  }
+
+  function traitsOf(observation) {
+    return Object.entries(traits)
+      .map(([name, labels]) => labels[observation.specimen[name]])
+      .join('、');
+  }
+
+  function plate(observation, aligned) {
+    return MothPlate.render(observation.specimen, { angle: aligned ? 0 : observation.angle });
+  }
+
+  function buildCards() {
+    cards = survey.first.map(observation => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'archive-card';
+      button.dataset.ref = observation.id;
+      button.innerHTML = '<span class="tile-art">' + plate(observation, false) + '</span>' +
+        '<span class="tile-caption"><b class="ref-id"></b><span class="ref-state"></span></span>';
+      button.querySelector('.ref-id').textContent = observation.id;
+      button.addEventListener('click', () => {
+        state.candidate = observation.id;
+        drawRecord();
+        save();
+        say('正在比对 ' + survey.second[state.cursor].id + ' 和 ' + observation.id);
+      });
+      return button;
+    });
+    get('archive').replaceChildren(...cards);
+    dots = survey.second.map((observation, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = pad(i + 1);
+      button.addEventListener('click', () => moveTo(i));
+      return button;
+    });
+    get('dots').replaceChildren(...dots);
+  }
+
+  function drawEnlargement(container, observation) {
+    if (!observation) {
+      container.replaceChildren();
+      container.removeAttribute('aria-label');
+      container.removeAttribute('role');
+      return;
+    }
+    container.innerHTML = plate(observation, state.aligned);
+    container.setAttribute('role', 'img');
+    container.setAttribute('aria-label', observation.id + '，' + traitsOf(observation));
+  }
+
+  function drawRecord() {
+    const { cursor, answers, candidate } = state;
+    const current = survey.second[cursor];
+    const confirmed = answers[cursor];
+    const chosen = survey.first.find(ref => ref.id === candidate);
+    const pending = !!chosen && chosen.id !== confirmed;
+    const logged = answers.filter(answer => answer !== null).length;
+    get('align').checked = state.aligned;
+    get('current-id').textContent = current.id;
+    get('progress').textContent = pad(cursor + 1) + ' / ' + pad(answers.length);
+    get('logged').textContent = logged + ' / ' + answers.length;
+    get('decision').textContent = pending
+      ? (confirmed === null ? '尚未登记' : '已登记 · ' + decisionName(confirmed)) + '，待确认 ' + candidate
+      : confirmed === null ? '尚未登记' : '已登记 · ' + decisionName(confirmed);
+    drawEnlargement(get('current'), current);
+    drawEnlargement(get('reference'), chosen);
+    get('reference-label').textContent = chosen?.id || '';
+    get('comparison').classList.toggle('paired', !!chosen);
+    const firstBlank = answers.indexOf(null);
+    for (const [i, button] of dots.entries()) {
+      const done = answers[i] !== null;
+      button.disabled = i !== cursor && !done && i !== firstBlank;
+      button.classList.toggle('current', i === cursor);
+      button.classList.toggle('done', done);
+      if (i === cursor) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+      button.setAttribute('aria-label',
+        '观察 ' + survey.second[i].id + '，' + (done ? '已登记' : '待登记'));
+    }
+    survey.first.forEach((ref, i) => {
+      const button = cards[i];
+      const owner = answers.indexOf(ref.id);
+      const elsewhere = owner !== -1 && owner !== cursor;
+      const annotation = elsewhere ? '已配 ' + survey.second[owner].id
+        : confirmed === ref.id ? '已登记' : ref.id === candidate ? '比对中' : '';
+      button.disabled = elsewhere;
+      button.classList.toggle('selected', ref.id === candidate);
+      button.setAttribute('aria-pressed', String(ref.id === candidate));
+      button.querySelector('.ref-state').textContent = annotation;
+      button.setAttribute('aria-label', ref.id + '，' + traitsOf(ref) + (annotation ? '，' + annotation : ''));
+    });
+    get('assign').disabled = !chosen;
+    get('assign').setAttribute('aria-pressed', String(!!chosen && chosen.id === confirmed));
+    get('new').setAttribute('aria-pressed', String(confirmed === 'new'));
+    get('prev').disabled = cursor === 0;
+    get('next').disabled = confirmed === null || pending;
+    get('next').textContent = logged === answers.length ? '查看报告 →' : '下一只 →';
+  }
+
+  function showWork() {
+    get('seed-label').textContent = String(state.seed);
+    get('work').hidden = false;
+    get('report').hidden = true;
+    drawRecord();
+  }
+
+  function focusRecord() {
+    const heading = get('obs-heading');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+
+  function moveTo(index) {
+    state.cursor = index;
+    const answer = state.answers[index];
+    state.candidate = answer === 'new' ? null : answer;
+    drawRecord();
+    save();
+    focusRecord();
+  }
+
+  function commit(answer) {
+    if (answer !== 'new' && (!survey.first.some(ref => ref.id === answer) ||
+        state.answers.some((value, i) => i !== state.cursor && value === answer))) return;
+    state.answers[state.cursor] = answer;
+    state.candidate = answer === 'new' ? null : answer;
+    drawRecord();
+    save();
+    say(survey.second[state.cursor].id + ' 已登记为' + decisionName(answer));
+  }
+
+  function sensitivity(n1, n2, matches) {
+    const values = [matches - 1, matches, matches + 1].filter(m => m >= 0 && m <= Math.min(n1, n2));
+    return values.map(m => '<li' + (m === matches ? ' class="current"' : '') + '><span>' +
+      (m === matches ? '当前记录' : m < matches ? '少认一只' : '多认一只') + ' · m = ' + m +
+      '</span><strong>' + estimate(n1, n2, m) + ' 只</strong></li>').join('');
+  }
+
+  function showReport(focus = false) {
+    result = evaluate(survey, state.answers);
+    if (!result) return;
+    const n1 = survey.first.length;
+    const n2 = survey.second.length;
+    const m = result.matches;
+    const difference = m - result.trueMatches;
+    let interpretation;
+    if (difference !== 0) {
+      const verb = difference > 0 ? '多认' : '少认';
+      const direction = difference > 0 ? '降到' : '升到';
+      interpretation = '你' + verb + '了 ' + Math.abs(difference) + ' 只重访，估计从 ' +
+        result.trueEstimate + ' 只' + direction + ' ' + result.estimate + ' 只。';
+    } else {
+      interpretation = result.correct === n2 ? '五次身份判定全部正确。' :
+        '有个体配错，但你登记的重访总数与真实重访数相同，估计值相同。';
+    }
+    interpretation += '按真实身份得到的估计为 ' + result.trueEstimate + ' 只，模拟种群实际有 ' +
+      survey.population + ' 只。' + (result.trueEstimate === survey.population ?
+        '这一次估计恰好命中真值。' : '这部分差异来自两夜抽样。');
+    const report = get('report');
+    get('work').hidden = true;
+    get('seed-label').textContent = String(state.seed);
+    report.hidden = false;
+    report.innerHTML =
+      '<div class="report-heading"><div><span class="kicker">双夜重捕模拟</span>' +
+      '<h1 id="report-title" tabindex="-1">两夜调查报告</h1><p>第一夜留下 ' + n1 +
+      ' 份档案，第二夜观察到 ' + n2 + ' 只。你登记了 ' + m + ' 次重访。</p></div>' +
+      '<div class="report-actions"><button type="button" id="review" class="btn outline">复核记录</button>' +
+      '<button type="button" id="csv" class="btn ink">下载 CSV</button></div></div>' +
+      '<div class="report-stats"><div><span>身份判定正确</span><strong>' + result.correct + ' / ' + n2 +
+      '</strong></div><div><span>按记录估算的种群</span><strong>' + result.estimate +
+      ' 只</strong></div><div><span>模拟种群真值</span><strong>' + survey.population + ' 只</strong></div></div>' +
+      '<div class="report-details"><section class="report-table"><h2>个体核对</h2>' +
+      '<table><thead><tr><th scope="col">观察</th><th scope="col">你的登记</th><th scope="col">真实身份</th>' +
+      '<th scope="col">结果</th></tr></thead><tbody id="result-rows"></tbody></table></section>' +
+      '<section class="report-model"><h2>种群估算</h2><p>Chapman 估计用两夜的样本数和重访数 m 推算种群大小。</p>' +
+      '<p class="equation">N̂ = (' + n1 + ' + 1) × (' + n2 + ' + 1) / (' + m +
+      ' + 1) − 1 ≈ ' + result.estimate + '</p><p>按真实身份核对，重访 ' + result.trueMatches +
+      ' 只。</p><p>' + interpretation + '</p>' +
+      (m === 0 ? '<p class="zero-note">零重访时公式给出 ' + result.estimate + '。若身份判定无误，两夜至少见到 ' +
+        (n1 + n2) + ' 只不同个体，仅凭这两次观察无法确定种群上限。</p>' : '') +
+      '<h3>重访数变动一只</h3><ul class="sensitivity">' + sensitivity(n1, n2, m) +
+      '</ul><h3>估计成立的条件</h3><p>两夜间种群封闭，个体标记稳定且辨认准确。每只个体被观察到的机会相同，两夜的抽样相互独立。</p>' +
+      '</section></div>';
+    const body = get('result-rows');
+    result.rows.forEach((row, i) => {
+      const tr = document.createElement('tr');
+      tr.dataset.correct = String(row.correct);
+      [survey.second[i].id, decisionName(row.answer), decisionName(row.truth), row.correct ? '正确' : '错误']
+        .forEach((value, column) => {
+          const cell = document.createElement(column === 0 ? 'th' : 'td');
+          if (column === 0) cell.scope = 'row';
+          cell.textContent = value;
+          tr.append(cell);
+        });
+      body.append(tr);
+    });
+    get('review').addEventListener('click', () => {
+      state.complete = false;
+      state.cursor = state.answers.length - 1;
+      state.candidate = state.answers[state.cursor] === 'new' ? null : state.answers[state.cursor];
+      showWork();
+      save();
+      focusRecord();
+    });
+    get('csv').addEventListener('click', downloadCsv);
+    if (focus) get('report-title').focus();
+  }
+
+  function downloadCsv() {
+    const rows = [['seed', 'observation', 'recorded', 'truth', 'correct', 'first_count',
+      'second_count', 'recorded_matches', 'estimate', 'true_population']];
+    result.rows.forEach((row, i) => rows.push([
+      state.seed, survey.second[i].id, row.answer, row.truth, row.correct ? '正确' : '错误',
+      survey.first.length, survey.second.length, result.matches, result.estimate, survey.population
+    ]));
+    const csv = '\ufeff' + rows.map(row => row.join(',')).join('\r\n') + '\r\n';
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'moth-census-' + state.seed + '.csv';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    say('调查表已生成');
+  }
+
+  get('align').addEventListener('change', event => {
+    state.aligned = event.target.checked;
+    drawRecord();
+    save();
+  });
+  get('assign').addEventListener('click', () => commit(state.candidate));
+  get('new').addEventListener('click', () => commit('new'));
+  get('prev').addEventListener('click', () => moveTo(state.cursor - 1));
+  get('next').addEventListener('click', () => {
+    const next = state.answers.indexOf(null);
+    if (next !== -1) {
+      moveTo(next);
+      return;
+    }
+    state.complete = true;
+    save();
+    showReport(true);
+  });
+
+  get('help').addEventListener('click', () => get('guide-modal').showModal());
+  for (const modal of document.querySelectorAll('dialog')) {
+    modal.querySelector('.dialog-close').addEventListener('click', () => modal.close());
+  }
+  get('new-survey').addEventListener('click', () => {
+    let random = crypto.getRandomValues(new Uint32Array(1))[0];
+    if (random === state.seed) random = (random + 1) >>> 0;
+    get('seed').value = random;
+    get('seed-error').textContent = '';
+    get('seed').removeAttribute('aria-invalid');
+    get('seed-modal').showModal();
+    get('seed').select();
+  });
+  function startSurvey() {
+    const field = get('seed');
+    const raw = field.value.trim();
+    const seed = Number(raw);
+    if (!/^\d+$/.test(raw) || !validSeed(seed)) {
+      get('seed-error').textContent = '请输入 0 到 4294967295 之间的整数。';
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      return;
+    }
+    state = initialState(seed);
+    survey = generate(seed);
+    result = null;
+    buildCards();
+    get('seed-modal').close();
+    showWork();
+    save();
+    focusRecord();
+    say('已开始新调查');
+  }
+  get('start-survey').addEventListener('click', startSurvey);
+  get('seed').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      startSurvey();
+    }
+  });
+
+  restore();
+  survey = generate(state.seed);
+  buildCards();
+  if (state.complete) showReport();
+  else showWork();
+})();
+
+</script>
+</body></html>
