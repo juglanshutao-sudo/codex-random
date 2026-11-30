@@ -1,0 +1,142 @@
+.pp-bench {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  line-height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pp-bench-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.pp-bench-axis,
+.pp-spec-label {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-bench-axis {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pp-spec-label {
+  font-weight: 700;
+  text-anchor: middle;
+  letter-spacing: -.2px;
+}
+
+.pp-mail-label {
+  font-size: 14px;
+}
+
+@container (max-width: 480px) {
+  .pp-bench-axis { font-size: var(--pp-small-axis, 17px); }
+  .pp-mail-label { font-size: 15px; }
+}
+
+.pp-bench-cells {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: repeat(var(--pp-rows), minmax(0, 1fr));
+}
+
+.pp-bench-row {
+  display: grid;
+  grid-template-columns: repeat(var(--pp-cols), minmax(0, 1fr));
+  min-height: 0;
+}
+
+button.pp-bench-cell {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  cursor: default;
+  outline: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease;
+}
+
+button.pp-bench-cell.pp-actionable {
+  cursor: pointer;
+}
+
+button.pp-bench-cell::after {
+  box-sizing: border-box;
+  content: "";
+  position: absolute;
+  inset: 5%;
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+button.pp-bench-cell.pp-hinted::after {
+  border: 2px dashed #ffd386;
+  background: #fcce7920;
+}
+
+@media (hover: hover) {
+  button.pp-bench-cell.pp-actionable:hover {
+    background-color: #ffe4ac12;
+  }
+
+  button.pp-bench-cell.pp-actionable:hover::after {
+    border: 1px solid #e6ca8d88;
+  }
+}
+
+button.pp-bench-cell:focus-visible::after {
+  outline: 2px solid #ffdea2;
+  outline-offset: -2px;
+  background-color: #fbe2a315;
+}
+
+button.pp-bench-cell.pp-actionable:active {
+  background-color: #ffda9329;
+}
+
+.pp-bench-pulse {
+  stroke-dasharray: 3 73;
+  stroke-width: 1.25;
+  opacity: .66;
+  animation: pp-propagate 2.3s linear infinite;
+}
+
+.pp-optic-turn {
+  animation: pp-turn .18s cubic-bezier(.2,.72,.25,1);
+}
+
+@keyframes pp-propagate {
+  to { stroke-dashoffset: -76; }
+}
+
+@keyframes pp-turn {
+  from { transform: rotate(var(--pp-turn-from)); }
+  to { transform: rotate(var(--pp-turn-to)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-bench-pulse { display: none; }
+  .pp-optic-turn, button.pp-bench-cell { animation: none; transition: none; }
+}

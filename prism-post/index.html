@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2efe5">
+<title>折光邮局 · Prism Post</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23193236'/%3E%3Cpath d='M7 33 24 8l17 25H7Zm6-3h22L24 14Z' fill='%23f1e8cf'/%3E%3Cpath d='m4 27 18-5 22 4v4l-22-5-18 5Z' fill='%23ed6147'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./board.css">
+<link rel="stylesheet" href="./workshop.css">
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="i-logo" viewBox="0 0 52 40"><path d="M5 32.5 23.5 4l19 28.5H5Zm7-4h23L23.5 11Z" fill="currentColor"/><path d="M1 22.5 22.4 18l28.6 1.5v3l-28.4-2L1 25.5Zm21.4-1.2 28.6 4.2v3.1L22.4 23ZM22.4 24.5 51 32v3.2L22.4 26Z" fill="#cc4f32"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c4-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1Zm9 1v14"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M4 10h9c5 0 7 3 7 7v2"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+<symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-2-3-3-3-7a6 6 0 0 1 12 0c0 4-3 5-3 7l-6 0Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="m5 3 3 16 3.5-4 4 6 3-2-4-6 6-1Z"/></symbol>
+<symbol id="i-stamp" viewBox="0 0 24 24"><path d="M3 3h3a2 2 0 0 0 4 0h4a2 2 0 0 0 4 0h3v3a2 2 0 0 0 0 4v4a2 2 0 0 0 0 4v3h-3a2 2 0 0 0-4 0h-4a2 2 0 0 0-4 0H3v-3a2 2 0 0 0 0-4v-4a2 2 0 0 0 0-4ZM7.5 16l4-8 5 8Z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M4 19h16V9h-4M12 15V3m-4 4 4-4 4 4"/></symbol>
+<symbol id="i-mirror" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5 19 19 5m-11 15L20 8"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="m12 2 10 10-10 10L2 12ZM6 18 18 6m-8 5 2 2m0 1 2 2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M3 6h13v12H3Zm13 3 5-2v10l-5-2Z"/><path d="m7 9 4 3-4 3Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-receive" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 16 0v1H4Zm2 1v9h12v-9M4 21h16M8 8h8"/></symbol>
+</defs></svg>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="#desk" aria-label="折光邮局，返回分拣台"><svg aria-hidden="true" viewBox="0 0 52 40"><use href="#i-logo"/></svg><span>Prism Post</span></a>
+<nav aria-label="主导航"><button type="button" class="desk-tab current" data-action="desk">分拣台</button><button type="button" data-action="archive">邮路册</button><button type="button" data-action="edit">制图室</button></nav>
+<button type="button" class="manual-link" data-action="guide"><svg class="icon"><use href="#i-book"/></svg><span>玩法手册</span></button>
+</div></header>
+<main id="desk" class="shell">
+<div class="masthead"><div><div class="section-no"><span></span>折光邮局 <b>/</b> OPTICAL DISPATCH</div><h1>光路分拣台</h1></div>
+<button type="button" class="collection-link" data-action="archive"><svg class="icon"><use href="#i-stamp"/></svg><span class="wide-count">已集邮票</span><span class="compact-count">邮票</span><strong id="collected">00 <small>/ 08</small></strong></button></div>
+<div class="desk-layout">
+<section class="bench-area" aria-label="光学游戏台">
+<div class="board-frame"><div class="bench-rail"><span class="bench-name"><i></i>光学台 <b>/</b> <em>OPTICAL BENCH</em></span><span id="mobile-goal" class="mobile-goal"></span><span id="board-size">8 × 6</span></div><div id="board"></div>
+<div class="bench-footer"><span class="board-instruction"><svg class="icon"><use href="#i-hand"/></svg>点击镜片旋转 90°</span>
+<button type="button" id="mobile-next" hidden>已签收 · 下一单</button><div class="bench-actions"><button type="button" id="undo" title="撤销上一步"><svg class="icon"><use href="#i-undo"/></svg>撤销</button><button type="button" id="reset" title="恢复本关起始光路"><svg class="icon"><use href="#i-reset"/></svg>重置</button></div></div></div>
+<div class="legend" aria-label="元件图例"><span><svg class="icon"><use href="#i-send"/></svg>发射器</span><span><svg class="icon"><use href="#i-mirror"/></svg>反射镜</span><span><svg class="icon"><use href="#i-split"/></svg>分光镜</span><span><svg class="icon"><use href="#i-receive"/></svg>收件口</span></div>
+</section>
+<aside class="waybill" aria-labelledby="route-title">
+<div class="air-stripe"></div>
+<div class="ticket-body">
+<div class="ticket-label"><span>本次邮单</span><span>WAYBILL</span></div>
+<div class="route-art"><div class="route-number"><span>邮路编号</span><strong id="route-number">01</strong></div><div class="stamp-art" id="route-stamp"></div></div>
+<h2 id="route-title"></h2><p id="brief"></p>
+<div class="perforation"></div>
+<div class="receive-title"><h3>收件清单</h3><span id="receiver-count"></span></div>
+<ul id="receivers" class="receivers"></ul>
+<div class="metrics"><span>已转动 <b id="moves">0</b> 步</span><span>最佳 <b id="best">—</b></span></div>
+<button type="button" id="primary" class="primary"><svg class="icon"><use href="#i-hint"/></svg><span>提示一步</span></button>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+<button type="button" id="share" class="share-button" hidden><svg class="icon"><use href="#i-share"/></svg>分享这份邮单</button>
+</div></aside></div>
+</main>
+<dialog id="archive" class="paper-dialog"><div class="dialog-head"><div><p>ROUTE REGISTER</p><h2>邮路册</h2></div><button type="button" class="close" aria-label="关闭邮路册" data-close><svg class="icon"><use href="#i-x"/></svg></button></div><p id="register-progress" class="dialog-intro"></p><div id="archive-list"></div><div class="dialog-foot"><button type="button" data-action="import">导入邮路码</button><button type="button" data-action="edit">去制图室</button></div></dialog>
+<dialog id="guide" class="paper-dialog"><div class="dialog-head"><div><p>FIELD MANUAL</p><h2>玩法手册</h2></div><button type="button" class="close" aria-label="关闭玩法手册" data-close><svg class="icon"><use href="#i-x"/></svg></button></div>
+<p class="dialog-intro">转动镜片，把指定颜色的光送进每一个收件口。</p>
+<div class="guide-row"><svg class="icon"><use href="#i-mirror"/></svg><div><h3>反射镜</h3><p>点击镜片可旋转 90°，让光线拐弯。带螺钉的固定镜无法转动。</p></div></div>
+<div class="guide-row"><svg class="icon"><use href="#i-split"/></svg><div><h3>分光镜</h3><p>一束光直行，另一束沿镜面反射。无元件处，两束光可交叉穿过。</p></div></div>
+<div class="guide-row"><svg class="icon"><use href="#i-receive"/></svg><div><h3>混色签收</h3><p>同一收件口收到的光会相加。红＋绿为黄，红＋蓝为品红，绿＋蓝为青。三色齐全为白，多一种或少一种都无法签收。</p></div></div>
+<p class="key-tip">键盘操作：Tab 选中光学台，方向键选格，回车或空格转动。撤销可用 Ctrl / ⌘ + Z。</p></dialog>
+<dialog id="transfer" class="paper-dialog"><div class="dialog-head"><div><p>POSTAL EXCHANGE</p><h2 id="transfer-title"></h2></div><button type="button" class="close" aria-label="关闭" data-close><svg class="icon"><use href="#i-x"/></svg></button></div>
+<p id="transfer-note" class="dialog-intro"></p><label for="mailcode">邮路码或链接</label><textarea id="mailcode" spellcheck="false" rows="4" maxlength="25000"></textarea><button type="button" id="transfer-action" class="primary"></button><p id="transfer-result" role="status"></p></dialog>
+<noscript>请启用 JavaScript 来操作光学台。</noscript>
+<script src="./engine.js"></script><script src="./levels.js"></script><script src="./board.js"></script><script src="./stamps.js"></script><script src="./workshop.js"></script><script src="./app.js"></script>
+</body></html>
