@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ec">
+<meta name="description" content="从日落前起飞，比较机上与地面的白昼，看看向西飞能把黄昏留住多久。">
+<title>暮航 · 追着日落飞</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23be502c'/%3E%3Cpath d='M10 39h44M15 46h33M21 52h20M15 34a17 17 0 0 1 34 0z' fill='%23fff5df' stroke='%23fff5df' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="symbol-bank" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-sunset" viewBox="0 0 40 40"><path d="M5 23.5h30M7.4 28h25.2M11.5 32.5h17M10.6 20.2a9.5 9.5 0 1 1 18.8 0z" fill="currentColor"/><path d="M5 23.5h30M7.4 28h25.2M11.5 32.5h17M20 3.3v2.1M7.3 8.3l2 1.9m23.2-1.9-2 1.9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3.5 5.2C6.2 4.1 9 4.3 12 6c2.9-1.7 5.8-1.9 8.5-.8v13.3c-2.7-1.1-5.6-.9-8.5.7-3-1.6-5.8-1.8-8.5-.7zM12 6v13" class="stroke"/></symbol>
+<symbol id="i-window" viewBox="0 0 24 24"><rect x="6.1" y="2.7" width="11.8" height="18.6" rx="5.5" class="stroke"/><path d="M8.5 15c2.2-2.2 4.6 1.2 7 0" class="stroke"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11" class="stroke"/><circle cx="12" cy="6" r="2" class="stroke"/><circle cx="17" cy="12" r="2" class="stroke"/><circle cx="8" cy="18" r="2" class="stroke"/></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M5 9a7.4 7.4 0 1 1 .3 6.5M5 4v5h5" class="stroke"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8a1 1 0 0 1 1.5-.85l11 7.2a1 1 0 0 1 0 1.7l-11 7.2A1 1 0 0 1 7 19.2z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zm7 0h4v14h-4z" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M18.6 9.5c0 5.1-6.6 11.1-6.6 11.1S5.4 14.6 5.4 9.5a6.6 6.6 0 0 1 13.2 0z" class="stroke"/><circle cx="12" cy="9.5" r="2.2" class="stroke"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="stroke"/><ellipse cx="12" cy="12" rx="3.8" ry="9" class="stroke"/><path d="M3 12h18" class="stroke"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 4v15.5H21M5.5 15.3c3-.3 4.9-8.1 8.1-7.7 2.9.3 3.9 3.2 7.4 2" class="stroke"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" class="stroke"/></symbol>
+</svg>
+<header class="site-header"><div class="frame mast">
+<a class="brand" href="#top" aria-label="暮航首页"><span class="brand-mark"><svg><use href="#i-sunset"/></svg></span><b>暮航</b><span class="brand-en">DUSK AIR</span></a>
+<nav aria-label="主导航"><a class="nav-main active" href="#top">飞行模拟器</a><a class="nav-main" href="#presets">航线手册</a><button class="help" id="show-help"><svg><use href="#i-book"/></svg>飞行原理</button></nav>
+</div></header>
+<main class="frame" id="top">
+<section class="intro" aria-labelledby="main-title"><div>
+<div class="eyebrow"><span class="rule"></span>SOLAR FLIGHT SIMULATOR</div>
+<h1 id="main-title">追着日落飞<span class="title-dot">。</span></h1>
+<p>黄昏起飞，一路向西。和留在原地的自己比一比，你能多留住多久的白昼？</p>
+</div><div class="forecast"><span id="gain-label">预计多留住的白昼</span><strong id="gain" aria-live="polite">—</strong></div></section>
+<div class="flight-deck">
+<section class="window-card" aria-label="模拟舷窗与飞行回放">
+<div class="window-scene" id="scene"><canvas id="sky" role="img" aria-label="飞机舷窗的天空与机翼模拟画面"></canvas><div class="view-overlay"></div>
+<div class="scene-top"><span class="window-label"><svg><use href="#i-window"/></svg>舷窗视野</span><span class="view-live" id="scene-state">等待起飞</span></div>
+<div class="scene-bottom"><div><span class="scene-kicker" id="city-eng"></span><h2 id="city-title">雷克雅未克</h2><span class="coordinate" id="position"></span></div>
+<div class="angle"><span>太阳高度</span><b id="sky-angle">—</b></div></div>
+</div>
+<div class="transport"><button class="play" id="play" aria-label="播放模拟" title="播放模拟"><svg><use href="#i-play"/></svg></button>
+<div class="timeline"><div class="time-heading"><label for="seek">飞行回放</label><span><b id="elapsed">00:00</b><i> / </i><span id="total">06:00</span></span></div><input id="seek" class="range" type="range" min="0" max="360" value="0" step="1"></div>
+<div class="rate-wrap"><select id="rate" aria-label="回放速度" title="回放速度"><option value="2">120×</option><option value="10" selected>600×</option><option value="30">1800×</option></select></div></div>
+</section>
+<section class="settings card" aria-labelledby="settings-title">
+<div class="block-head"><h2 id="settings-title"><svg><use href="#i-settings"/></svg>飞行设置</h2><button class="reset" id="reset"><svg><use href="#i-restart"/></svg>重置</button></div>
+<label class="form-label" for="city">出发城市</label><div class="city-field"><svg><use href="#i-pin"/></svg><select id="city"></select></div>
+<div class="field-pair"><div><label class="form-label" for="date">飞行日期</label><input id="date" type="date" value="2026-09-23" min="1900-01-01" max="2100-12-31" required></div><div><label class="form-label" for="offset">起飞时刻</label><select id="offset"><option value="-60">日落前 1 小时</option><option value="-30">日落前 30 分钟</option><option value="0">恰好日落</option><option value="15">日落后 15 分钟</option><option value="30">日落后 30 分钟</option></select></div></div>
+<p class="polar-note" id="polar" hidden>当天没有日落，起飞基准改用当地平太阳时 18:00。</p>
+<div class="speed-box"><div class="speed-head"><label class="form-label" for="speed">飞行地速</label><output for="speed" id="speed-output"></output></div><input class="range" type="range" id="speed" min="0" max="1800" step="10" value="900"><div class="range-ends"><span>0 km/h</span><span>1,800 km/h</span></div></div>
+<div class="field-pair last-pair"><fieldset><legend class="form-label">飞行方向</legend><div class="direction"><label><input type="radio" name="direction" value="-1" checked><span>向西 <i>W</i></span></label><label><input type="radio" name="direction" value="1"><span>向东 <i>E</i></span></label></div></fieldset><div><label class="form-label" for="duration">飞行时长</label><select id="duration"><option value="60">1 小时</option><option value="180">3 小时</option><option value="360" selected>6 小时</option><option value="720">12 小时</option></select></div></div>
+</section></div>
+<div class="analysis-grid">
+<section class="card map-card" aria-labelledby="map-title"><div class="block-head"><h2 id="map-title"><svg><use href="#i-map"/></svg>昼夜航迹</h2><span class="data-tag" id="distance"></span></div>
+<canvas id="map" role="img" aria-label="世界昼夜分界与沿纬线的飞行轨迹"></canvas><div class="map-caption"><span class="route-key"><i></i>已飞航迹</span><span class="route-key planned"><i></i>预计航线</span><span id="utc"></span></div></section>
+<section class="card chart-card" aria-labelledby="chart-title"><div class="block-head"><h2 id="chart-title"><svg><use href="#i-chart"/></svg>日照对照</h2><span class="legend"><i></i>机上<i></i>地面</span></div>
+<p class="graph-note">整段航程中，太阳在地平线上方的时间</p><div class="day-stats"><div>机上白昼<b id="air-day"></b></div><div>原地白昼<b id="ground-day"></b></div></div>
+<canvas id="chart" role="img" aria-label="太阳高度随飞行时间的变化曲线"></canvas><p id="flight-event" class="event"></p></section>
+</div>
+<section id="presets" class="handbook"><div class="handbook-head"><h2>航线手册</h2><p>任选一条航线，带着问题起飞。</p></div><div class="tickets">
+<button class="ticket" data-preset="reykjavik"><span class="airport">REK <span>64° N</span></span><strong>把白昼留在舷窗里</strong><span class="ticket-desc">雷克雅未克 · 向西飞六小时，太阳会升高吗？</span><span class="ticket-foot">载入航线 <b>＋</b></span></button>
+<button class="ticket" data-preset="quito"><span class="airport">UIO <span>0° S</span></span><strong>在赤道追一场日落</strong><span class="ticket-desc">基多 · 换到地球最宽的地方，同样的速度够吗？</span><span class="ticket-foot">载入航线 <b>＋</b></span></button>
+<button class="ticket" data-preset="comeback"><span class="airport">TOS <span>70° N</span></span><strong>让落日重新升起</strong><span class="ticket-desc">特罗姆瑟 · 日落后才出发，还能再见到太阳吗？</span><span class="ticket-foot">载入航线 <b>＋</b></span></button>
+</div></section>
+</main>
+<footer class="frame"><div class="foot-brand"><svg><use href="#i-sunset"/></svg>暮航 <span>DUSK AIR</span></div><a class="offline" id="offline" href="dusk-air.html" download="暮航-追着日落飞.html"><svg><use href="#i-download"/></svg>下载离线版</a></footer>
+<dialog id="guide" aria-labelledby="guide-title"><div class="dialog-top"><span class="eyebrow">FIELD GUIDE</span><button id="close-guide" aria-label="关闭飞行原理">×</button></div><h2 id="guide-title">怎么把日落留住？</h2>
+<p>地球向东自转，黄昏的分界线向西扫过地表。沿同一条纬线往西飞，飞机和黄昏就朝着同一个方向走。越靠近两极，一圈纬线越短，追上它需要的地速也越低。</p>
+<div class="formula"><b id="match"></b><span id="match-desc"></span></div>
+<h3>读懂舷窗和曲线</h3><p>太阳中心高于理想地平线时计作白昼。橙线表示机上的太阳高度，虚线表示留在出发城市时的高度。曲线穿过 0° 的时刻就是本实验里的日出或日落。</p>
+<h3>这趟飞行怎样计算</h3><p>按日期计算太阳位置，飞机沿固定纬线等速飞行。两组观测共用海平面地平线，忽略飞行高度、折射、地形和天气。舷窗是随太阳高度变化的插画，航线用于天文实验。</p>
+<p class="sources">太阳位置采用 NOAA 太阳计算公式，地图海岸线取自 Natural Earth。</p>
+</dialog>
+<script src="solar.js"></script><script src="sky.js"></script><script src="map.js"></script><script src="chart.js"></script><script src="app.js"></script>
+</body></html>
