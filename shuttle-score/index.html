@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="梭间是一台离线织物乐器。在八乘八的织谱里翻动经纬，把同一幅纹样织成布，也弹成曲。">
+  <title data-en="Shuttle Score · Textile Music Studio">梭间 Shuttle Score · 织物音乐工作室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='5' fill='%23ad4027'/%3E%3Cpath d='m7 24 14-14m-9 20 18-18m-9 19 12-12M7 13l20 20M13 7l20 20' fill='none' stroke='%23fff9e8' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./patterns.js"></script>
+  <script defer src="./library.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./fabric.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-mark" viewBox="0 0 40 40"><path d="M4 23 21 6M7 29 27 9M13 32 31 14M20 34 35 19M5 15l5 5m0-14 6 6m0 10 6 6m0-15 6 6m-1 10 5 5" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="square"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M9.8 9.3c.1-3.1 5.3-3 5.3 0 0 2.1-3.1 2.1-3.1 4.4m0 2.9v.2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zm9 2v14"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-5 5 5 5M4 10h9c4.1 0 6.5 2.5 6.5 6.5V19"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5h-9c-4.1 0-6.5 2.5-6.5 6.5V19"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3c2.8 0 4.5-3 5.3-5M14 7c1.6-1.2 2.5-1 4-1h3m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17V6l10-3v12M9 8l10-3"/><ellipse cx="6" cy="18" rx="3" ry="2.2"/><ellipse cx="16" cy="16" rx="3" ry="2.2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></symbol>
+  </defs></svg>
+  <header class="masthead"><div class="mast-inner">
+    <div class="brand"><svg aria-hidden="true" class="brand-mark"><use href="#i-mark"/></svg><strong lang="zh-CN">梭间</strong><span lang="en">Shuttle Score</span></div>
+    <nav aria-label="工具导航" data-label-en="Studio navigation"><button id="studio" class="nav-active" aria-current="page" data-en="Studio">工作台</button><button id="library" data-en="Library">我的样本册</button></nav>
+    <div class="mast-tools"><button id="language" class="language" type="button" lang="en" aria-label="Switch to English" title="Switch to English">EN</button><button id="help" class="help" aria-label="使用说明" data-label-en="How to use"><svg class="icon"><use href="#i-help"/></svg><span data-en="How to use">使用说明</span></button></div>
+  </div></header>
+  <main>
+    <section class="title-row" aria-labelledby="pattern-title"><div class="title-block">
+      <div class="specimen-number"><span class="rule"></span><span id="catalog"></span></div>
+      <div class="titles"><h1 id="pattern-title">靛蓝回声</h1><i id="pattern-en" lang="en">Indigo Echo</i></div>
+    </div><div class="actions"><button id="save" class="btn"><svg class="icon"><use href="#i-save"/></svg><span data-en="Save">存入样本册</span></button><button id="export" class="btn btn-ink"><svg class="icon"><use href="#i-export"/></svg><span data-en="Export">导出</span></button></div></section>
+    <p id="storage-status" role="status" hidden data-en="Draft storage is unavailable. Choose Export → Editable score to keep your changes.">浏览器无法暂存草稿。请用「导出 → 可编辑织谱」保存修改。</p>
+    <div class="bench">
+      <section class="viewer" aria-label="布样和播放器" data-label-en="Fabric preview and playback">
+        <div class="plate">
+          <div class="plate-head"><span class="label"><b data-en="Fabric view">布样预览</b><span lang="en">FABRIC VIEW</span></span><button class="icon-btn" id="expand" title="放大布样" aria-label="放大布样" data-label-en="Enlarge swatch"><svg class="icon"><use href="#i-expand"/></svg></button></div>
+          <div class="stage" id="stage-box"><canvas id="fabric" role="img" aria-label="根据当前织谱生成的布样"></canvas></div>
+          <div class="plate-foot"><div class="palette-key" id="palette-key" aria-hidden="true"></div><span id="structure-caption"></span><span class="plate-ruler" aria-hidden="true"></span></div>
+        </div>
+        <div class="transport"><button id="play" class="play" aria-pressed="false"><svg class="icon"><use id="play-icon" href="#i-play"/></svg><span id="play-label">播放织谱</span></button><div class="sequence"><div id="step-bars" aria-hidden="true"></div><span class="sequence-label" id="sequence-label">8 步循环</span></div><span id="meter" class="meter">96 <small>BPM</small></span></div>
+      </section>
+      <aside class="inspector" aria-labelledby="edit-label">
+        <div class="inspector-head"><h2 id="edit-label" data-en="Score editor">织谱编辑</h2><div class="history"><button id="undo" class="icon-btn" title="撤销" aria-label="撤销" data-label-en="Undo"><svg class="icon"><use href="#i-undo"/></svg></button><button id="redo" class="icon-btn" title="重做" aria-label="重做" data-label-en="Redo"><svg class="icon"><use href="#i-redo"/></svg></button></div></div>
+        <div class="matrix-layout"><div class="draft-body"><div class="x-axis" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="grid-body"><div class="y-axis" aria-hidden="true" id="y-axis"></div><div id="grid" role="group" aria-label="八行八列织谱，方向键移动，空格翻线" data-label-en="Eight-by-eight score. Use the arrow keys to move and Space to flip a thread."></div></div></div>
+          <div class="draft-legend"><span class="draft-size" lang="en">8<span>×</span>8</span><span class="legend-item"><i class="on"></i><span data-en="Raised">起经</span></span><span class="legend-item"><i></i><span data-en="Lowered">落经</span></span><button id="mutate" class="small-btn"><svg class="icon"><use href="#i-shuffle"/></svg><span data-en="Vary">变奏</span></button></div>
+        </div><p class="grid-hint" data-en="Click a cell to flip a thread. Each row plays one step.">点格翻线，每行演奏一步。</p>
+        <div class="palette-row"><span data-en="Yarn colors">纱线配色</span><div id="thread-colors"></div></div>
+        <div class="tempo-row"><label for="tempo" data-en="Tempo">速度</label><input id="tempo" type="range" min="50" max="160" step="1"><output id="tempo-value" for="tempo"></output></div>
+        <div class="selects"><label><span data-en="Voice">音色</span><select id="voice"><option value="pluck" data-en="Plucked string">拨弦</option><option value="mallet" data-en="Marimba">木琴</option><option value="felt" data-en="Felt piano">毡音琴</option></select></label><label><span data-en="Scale">音阶</span><select id="scale"><option value="pentatonic" data-en="D major pentatonic">D 大调五声</option><option value="minor" data-en="D natural minor">D 自然小调</option><option value="dorian" data-en="D Dorian">D 多利亚</option></select></label></div>
+      </aside>
+    </div>
+    <section class="collection" aria-labelledby="collection-title"><div class="shelf-heading"><h2 id="collection-title" data-en="Sample collection">织物样本架</h2><span lang="en">Sample collection</span></div><div id="shelf"></div></section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="icon-btn" aria-label="关闭" data-label-en="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <section id="pane-help" hidden><p class="dialog-intro" data-en="One score shapes both the cloth and the melody.">同一张织谱，控制布面和旋律。</p><ol class="help-list"><li><b data-en="Flip a thread">翻一根线</b><p data-en="Click a cell to raise or lower a thread. The fabric repeats your grid according to the weave structure.">在 8 × 8 方格中点一下切换起经和落经。布样把方格按纹样结构重复展开。</p></li><li><b data-en="Hear the loop">听一个循环</b><p data-en="Rows play from top to bottom, half a beat each. Pitches rise from left to right. Dark cells in the same row sound together. Leave a row empty for a rest.">从上往下逐行演奏，每行占半拍。八列音高从低到高，深色格同时发声。试试留一整行空白作休止。</p></li><li><b data-en="Keep your swatch">留下你的布样</b><p data-en="Adjust the yarn, tempo or voice, then save your swatch to this browser’s library. Export an editable score to keep weaving on another device.">调整纱线、速度或音色，再存入本机样本册。导出织谱文件，可以换一台设备接着织。</p></li></ol><p class="key-help"><kbd data-en="Space">空格</kbd> <span data-en="Play or stop">播放或停止</span>　<kbd>← ↑ ↓ →</kbd> <span data-en="Move in the grid">在格内移动</span></p><div class="help-language"><span data-en="Interface language">界面语言</span><button type="button" id="help-language" class="btn" lang="en">English</button></div></section>
+    <section id="pane-save" hidden><form id="save-form" novalidate><label class="form-label" for="save-name" data-en="Swatch name">样本名称</label><input id="save-name" maxlength="60" autocomplete="off" required><p class="form-note" data-en="Saved in this browser. Reopen your swatch from the Library.">保存在此浏览器中，可从「我的样本册」重新打开。</p><button id="confirm-save" class="btn btn-ink" type="submit" data-en="Save swatch">保存样本</button></form></section>
+    <section id="pane-export" hidden><p class="dialog-intro" id="export-name"></p><div class="export-options"><button id="download-png"><b data-en="Fabric image">布样图像</b><span>PNG · 2400 × 1600</span><svg class="icon"><use href="#i-export"/></svg></button><button id="download-wav"><b data-en="Audio loop">循环音频</b><span data-en="WAV · 4 repeats">WAV · 四次循环</span><svg class="icon"><use href="#i-export"/></svg></button><button id="download-json"><b data-en="Editable score">可编辑织谱</b><span data-en="JSON · colors and sound">JSON · 含配色与音色</span><svg class="icon"><use href="#i-export"/></svg></button></div></section>
+    <section id="pane-library" hidden><div id="saved-list"></div><div class="library-foot"><button id="import" class="btn"><svg class="icon"><use href="#i-up"/></svg><span data-en="Import score file">导入织谱文件</span></button><input id="import-file" type="file" accept=".json,application/json" hidden></div></section>
+    <section id="pane-expand" hidden><canvas id="expanded-canvas" role="img" aria-label="放大的织物细节" data-label-en="Enlarged fabric detail"></canvas></section>
+    <p class="dialog-status" role="status" id="dialog-status"></p>
+  </dialog>
+  <div class="toast" role="status" id="toast"></div>
+</body>
+</html>
