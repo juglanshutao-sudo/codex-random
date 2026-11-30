@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ec">
+  <title>潮汐版画室 · Tide Press</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iIzI1NDc0MSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZhZjZlNyIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTcgMzFjOC0xIDEwLTUgMTUtMTQgNC04IDEyLTkgMTYtNC04LTEtMTIgNi04IDExIDIgMyA2IDQgMTEgMyIvPjxwYXRoIGQ9Ik03IDM2YzEwLTIgMTUtOCAxOC0xNy0xIDExIDUgMTQgMTYgMTNNOCA0MGM4LTEgMTUtNiAxOC0xMCA0IDYgOSA3IDE1IDYiLz48L2c+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMyIgcj0iMy44IiBmaWxsPSIjZThhMjczIi8+PC9zdmc+Cg==">
+  <style>
+:root{
+  color-scheme:light;--paper:#f8f6ee;--ink:#252c27;--muted:#626961;--rule:#c8c9be;--deep:#254741;--accent:#a64029;--accent-dark:#813320;--serif:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--sans:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:16px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button{letter-spacing:.015em}
+button, a, input, textarea, canvas{outline-offset:4px}
+:focus-visible{outline:2px solid var(--accent)}
+button[disabled]{cursor:wait;opacity:.7}
+button svg,.move-tip svg,.close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:min(1392px,100%);padding-inline:clamp(22px,4.2vw,68px);margin-inline:auto}
+.mast{border-bottom:1px solid var(--rule)}
+.mast-inner{height:66px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--deep);text-decoration:none;font:600 30px/.95 Georgia,"Times New Roman",serif;letter-spacing:-1.7px}
+.brand img{width:35px;height:35px}
+nav{display:flex;align-items:center;gap:26px}
+nav button,.bare,.close{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:4px 0;font-size:14px;font-weight:500}
+nav button:hover,.bare:hover,.close:hover{color:var(--accent)}
+#count{font:12px/19px var(--mono);min-width:21px;background:#e6e7dc;border-radius:2px;text-align:center;padding:0 4px}
+.intro{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:32px 0 26px}
+.intro>div{display:flex;align-items:center;gap:15px}
+h1,h2,p{margin:0}
+h1{font:800 clamp(42px,4.05vw,69px)/1.18 var(--serif);letter-spacing:-.065em}
+.chop{font:700 13px/1.05 var(--serif);border:1.5px solid var(--accent);color:var(--accent);text-align:center;padding:3px 2px;transform:rotate(4deg)}
+.intro p{font-size:14px;line-height:1.8;color:#576157}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) clamp(258px,24.2vw,334px);gap:clamp(23px,2.8vw,47px);align-items:start;padding-bottom:38px}
+.sectionhead{border-top:2px solid var(--ink);height:52px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sectionhead h2{display:flex;align-items:baseline;gap:10px;font:700 17px/1.3 var(--serif);letter-spacing:.04em}
+.sectionhead h2 span{font:10px/1 var(--mono);color:var(--muted);letter-spacing:.09em}
+.bare{font-size:13px;gap:5px}.bare svg{width:16px;height:16px}
+.mat{--mat-p:clamp(18px,2.2vw,36px);position:relative;isolation:isolate;padding:var(--mat-p);background:#dbded2;overflow:hidden;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 84 84' width='84' height='84' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.1' d='M0 0h84v84H0z'/%3E%3C/svg%3E")}
+.mat:before,.mat:after{position:absolute;width:11px;height:11px;content:"";pointer-events:none;opacity:.52}
+.mat:before{left:9px;top:9px;border-left:1px solid #606b5e;border-top:1px solid #606b5e}
+.mat:after{right:9px;bottom:9px;border-right:1px solid #606b5e;border-bottom:1px solid #606b5e}
+.sheet{background:#f8f2e2;padding:clamp(12px,1.48vw,25px) clamp(12px,1.48vw,25px) 0;box-shadow:0 2px 3px #30372b29,0 8px 16px -7px #30372b3d}
+.image-area{background:#e4dbc5;aspect-ratio:1.68;position:relative}
+#art,#largeArt{display:block;width:100%;height:auto;aspect-ratio:1.68}
+#art{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.sheet-caption{min-height:clamp(45px,4.5vw,69px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.art-title{display:flex;gap:8px;align-items:baseline;font:600 clamp(16px,1.57vw,24px)/1.2 var(--serif)}
+.art-title>span{font:italic 1.14em/1 Georgia,serif}.art-title i{font:italic 15px/1 Georgia,serif;color:#4a5147;margin-left:4px}
+.ink-signature{display:flex;align-items:center;gap:4px}
+.ink-signature b{width:12px;height:9px;background:var(--one)}.ink-signature b:nth-child(2){background:var(--two)}.ink-signature b:nth-child(3){background:var(--three)}
+.ink-signature,[data-palette=indigo]{--one:#244951;--two:#8da99e;--three:#c25437}
+[data-palette=moss],.ink-signature.moss{--one:#344832;--two:#98a378;--three:#c58b38}
+[data-palette=umber],.ink-signature.umber{--one:#624037;--two:#be8d68;--three:#944633}
+.proof-foot{border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.move-tip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.move-tip svg{width:16px;height:16px}
+.tools .sectionhead{border-bottom:1px solid var(--rule)}
+.toolbody{padding-top:14px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend,.ranges label,.seed-row>div>span,.field-label{font-size:15px;font-weight:600;letter-spacing:.035em}
+legend{padding:0;margin-bottom:9px}
+.preset-list,.palette-list{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.preset-list button,.palette-list button{background:transparent;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--rule);border-radius:2px}
+.preset-list button{height:59px}
+.preset-list svg{width:46px;height:21px;stroke-width:2;stroke-linecap:round;fill:none}
+.preset-list button[aria-pressed=true]{background:var(--deep);color:#faf7e9;border-color:var(--deep)}
+.preset-list button:hover,.palette-list button:hover{border-color:var(--deep)}
+.ranges{padding:17px 0 12px;border-bottom:1px solid var(--rule)}
+.ranges label{display:flex;justify-content:space-between;align-items:center}
+output{font:14px var(--mono);color:var(--accent)}
+.ranges input{display:block;width:100%;height:23px;background:transparent;appearance:none;margin:1px 0 10px;cursor:pointer;--progress:50%}
+.ranges input:last-child{margin-bottom:0}
+.ranges input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--deep) var(--progress),#c2c7b9 var(--progress))}
+.ranges input::-moz-range-track{height:2px;background:#c2c7b9}.ranges input::-moz-range-progress{height:2px;background:var(--deep)}
+.ranges input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--paper);background:var(--deep);box-shadow:0 0 0 1px var(--deep);margin-top:-6px}
+.ranges input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--deep);border:2px solid var(--paper);outline:1px solid var(--deep)}
+.colors{margin-top:13px}
+.palette-list button{border-color:transparent;gap:4px;min-height:54px;color:#555e54}
+.palette-list button[aria-pressed=true]{border-color:#8f9987;background:#e9ecdf;color:var(--ink)}
+.chips{display:flex;justify-content:center;padding-left:4px}
+.chips i{width:16px;height:16px;border:1px solid var(--paper);border-radius:50%;background:var(--one);margin-left:-4px}
+.chips i:nth-child(2){background:var(--two)}.chips i:nth-child(3){background:var(--three)}
+.seed-row{border-block:1px solid var(--rule);margin:15px 0;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.seed-row>div{display:flex;align-items:center;gap:13px}
+.seed-row code{font:14px var(--mono);color:var(--muted);letter-spacing:.06em}
+.actions{display:grid;gap:7px}
+.primary,.secondary{border-radius:2px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:7px 14px;font-size:15px;font-weight:600}
+.primary{border:1px solid var(--accent);background:var(--accent);color:#fff9ee}
+.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.secondary{border:1px solid #aeb3a4;background:transparent}
+.secondary:hover{background:#e8ebdf;border-color:var(--deep)}
+.primary small{margin-left:auto;font:10px var(--mono);letter-spacing:.05em}
+#export{justify-content:flex-start}.primary svg{width:20px;height:20px}
+dialog{position:fixed;max-width:min(560px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--ink);border:1px solid #81897b;border-top:4px solid var(--deep);padding:22px 26px 27px;max-height:86vh;max-height:86dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#202b24a3}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.modal-top h2{font:700 30px/1.3 var(--serif);letter-spacing:-.04em}
+.close{width:36px;margin-right:-6px}
+.modal-note,.manual dd{font-size:15px;line-height:1.7;color:#536054}
+.modal-note{margin:9px 0 15px}
+.manual{margin:16px 0 0}.manual dt{font-weight:650;margin:16px 0 4px}.manual dd{margin:0}
+#archiveDialog{max-width:min(760px,calc(100vw - 32px))}
+#records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.empty{grid-column:1/-1;color:var(--muted);padding:26px 14px;text-align:center;border-block:1px solid var(--rule);font-size:15px}
+.record{min-width:0}
+.record>button{width:100%;text-align:left;display:block;background:transparent;border:0;padding:0}
+.record canvas{display:block;width:100%;aspect-ratio:1.68;background:#e6e0c9}
+.record>button:hover canvas{outline:2px solid var(--accent);outline-offset:2px}
+.record-title{margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:4px}.record-title strong{font-family:var(--serif);font-size:16px}.record-title small{font:12px var(--mono)}
+.record .bare{width:auto;color:var(--muted);font-size:12px}
+#zoomDialog{max-width:min(1200px,calc(100vw - 24px),calc((85dvh - 76px)*1.68 + 26px));width:100%;padding:10px 12px 12px}
+#zoomDialog h2{font-size:18px}#zoomDialog .modal-top{margin:0 6px 7px}
+#recipeText{width:100%;margin:6px 0 0;resize:vertical;min-height:82px;background:#f0eee1;border:1px solid #9aa28e;padding:10px;font:14px/1.55 var(--mono);overflow-wrap:anywhere}
+#recipeError{color:var(--accent);font-size:14px;min-height:22px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+#notice{position:fixed;z-index:3;bottom:18px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff9e9;font-size:14px;padding:10px 20px;max-width:90vw;text-align:center;box-shadow:0 3px 16px #192e2326;pointer-events:none}
+#notice:empty{display:none}
+@media(min-width:1550px){.intro{padding:42px 0 36px}.sectionhead{height:58px}.toolbody{padding-top:18px}.ranges{padding:22px 0 18px}.colors{margin-top:17px}.seed-row{margin:20px 0}}
+@media(max-width:1000px){.bench{gap:22px;grid-template-columns:minmax(0,1fr) 250px}.wrap{padding-inline:25px}.intro{padding-top:26px}.intro p{font-size:13px}.sectionhead h2 span{font-size:9px}.mat{--mat-p:19px}.sheet{padding:13px 13px 0}}
+@media(max-width:760px){.mast-inner{height:57px}.wrap{padding-inline:18px}.brand{font-size:25px;gap:7px}.brand img{width:29px;height:29px}nav{gap:13px}nav button{font-size:13px;gap:4px}nav svg{width:16px!important}.intro{display:block;padding:24px 0 18px}.intro p{margin-top:8px;font-size:14px}.intro>div{gap:12px}.bench{display:block;padding-bottom:28px}.sectionhead{height:44px}.mat{--mat-p:clamp(11px,2.9vw,22px)}.mat:before,.mat:after{width:6px;height:6px}.mat:before{left:4px;top:4px}.mat:after{right:4px;bottom:4px}.sheet{padding:clamp(8px,2.4vw,16px) clamp(8px,2.4vw,16px) 0}.sheet-caption{min-height:39px}.proof-foot{border-bottom:0}.tools{margin-top:13px}.toolbody{padding-top:14px}.ranges{padding:14px 0 10px}.palette-list button{flex-direction:row;gap:7px}.seed-row{margin:12px 0}.actions{grid-template-columns:1.2fr 1fr}.primary small{font-size:9px}.brand:focus-visible{outline-offset:1px}#records{grid-template-columns:repeat(2,minmax(0,1fr))}dialog{padding:16px}}
+@media(max-width:380px){.wrap{padding-inline:12px}nav{gap:10px}nav svg{display:none}#count{min-width:15px}.primary small{display:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sun-guide{position:absolute;pointer-events:none;left:var(--sun-x);top:var(--sun-y);width:var(--sun-size,13.5%);aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed #24332c;border-radius:50%;box-shadow:0 0 0 1px #f8eed5a6;opacity:0}
+.image-area.guiding .sun-guide,#art:focus-visible+.sun-guide{opacity:1}.image-area.guiding #art{cursor:grab}.image-area.guiding #art:active{cursor:grabbing}
+#liveProof{display:none}
+@media(max-width:760px){
+  #liveProof:not([hidden]){position:fixed;top:7px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;background:var(--paper);border:1px solid #899184;box-shadow:0 3px 12px #24362a27;white-space:nowrap}
+  #miniArt{width:86px;aspect-ratio:1.68}
+  #liveProof button{padding:6px 2px;min-height:36px;border:0;background:none;color:var(--deep);font-size:13px}#liveProof button:last-child{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 6.5c3-1.5 6-1.5 9 .3 3-1.8 6-1.8 9-.3v13c-3-1.5-6-1.5-9 .3-3-1.8-6-1.8-9-.3zM12 7v12"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M4 6h6l2 2h8v11H4ZM6 3.5h5l2 2h7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" transform="rotate(-7 12 12)"/><g fill="currentColor" stroke="none"><circle cx="8" cy="8.7" r="1.35"/><circle cx="12" cy="12" r="1.35"/><circle cx="16" cy="15.3" r="1.35"/></g></symbol>
+  <symbol id="i-press" viewBox="0 0 24 24"><path d="M12 3v7M7 3h10M6 7H4v13h16V7h-2M7 13h10v3H7zM4 18h16"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7L3 12l5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+</svg>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="#title" aria-label="回到试印台"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iIzI1NDc0MSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZhZjZlNyIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTcgMzFjOC0xIDEwLTUgMTUtMTQgNC04IDEyLTkgMTYtNC04LTEtMTIgNi04IDExIDIgMyA2IDQgMTEgMyIvPjxwYXRoIGQ9Ik03IDM2YzEwLTIgMTUtOCAxOC0xNy0xIDExIDUgMTQgMTYgMTNNOCA0MGM4LTEgMTUtNiAxOC0xMCA0IDYgOSA3IDE1IDYiLz48L2c+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMyIgcj0iMy44IiBmaWxsPSIjZThhMjczIi8+PC9zdmc+Cg==" alt="" width="41" height="41"><span>Tide Press</span></a>
+  <nav aria-label="工坊导航"><button id="archive"><svg><use href="#i-stack"/></svg>藏版夹<span id="count">0</span></button><button id="help"><svg><use href="#i-book"/></svg>操作手册</button></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title"><div><h1 id="title">潮汐版画室</h1><span class="chop" aria-hidden="true">木<br>刻</span></div>
+    <p>选一块母版，调墨、移日，把海浪印到纸上。</p>
+  </section>
+  <div class="bench">
+    <section class="proof-column" aria-labelledby="proofHeading">
+      <div class="sectionhead"><h2 id="proofHeading">试印台 <span lang="en">PROOFING TABLE</span></h2><button class="bare" id="zoom"><svg><use href="#i-expand"/></svg>放大</button></div>
+      <div class="mat">
+        <div class="sheet">
+          <div class="image-area"><canvas id="art" tabindex="0" role="img" aria-label="交互版画。点击或拖动移动太阳，也可使用方向键。"></canvas><span class="sun-guide" aria-hidden="true"></span><span id="positionStatus" class="sr-only" role="status"></span></div>
+          <div class="sheet-caption"><div class="art-title"><span id="plateNumeral">I.</span> <strong id="artTitle">涌潮</strong><i id="englishTitle" lang="en">The Swell</i></div>
+            <div class="ink-signature" aria-hidden="true"><b></b><b></b><b></b></div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-foot"><span class="move-tip"><svg><use href="#i-move"/></svg>拖动画面，移动太阳</span><button class="bare" id="recipe"><svg><use href="#i-code"/></svg>版式码</button></div>
+    </section>
+    <section class="tools" aria-labelledby="toolHeading">
+      <div class="sectionhead"><h2 id="toolHeading">制版工具 <span lang="en">TOOLBOX</span></h2><button id="reset" class="bare" title="恢复初始母版和参数"><svg><use href="#i-reset"/></svg>复位</button></div>
+      <div class="toolbody">
+        <fieldset><legend>母版</legend><div class="preset-list">
+          <button data-preset="swell" aria-pressed="true"><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 23c9 0 13-5 18-13S35 0 39 7c-9-1-8 10-1 13 6 3 15 3 24-1M3 26c13-1 20-8 25-15-2 10 5 15 15 15"/></svg>涌潮</button>
+          <button data-preset="shoal" aria-pressed="false"><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M1 16q8-7 16 0t16 0 16 0 14 0M1 22q8-7 16 0t16 0 16 0 14 0M12 9q7-4 14 0t14 0 13 0"/></svg>浅滩</button>
+          <button data-preset="storm" aria-pressed="false"><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 23c8-2 10-13 18-16-2 9 4 15 10 12 6-3 8-16 18-17-5 8-1 18 14 18M2 26c6-1 10-6 12-10m24 8c4-2 6-6 7-9 3 6 9 8 16 8"/></svg>风暴</button>
+        </div></fieldset>
+        <div class="ranges">
+          <label for="height">浪高 <output id="heightValue" for="height">62</output></label><input id="height" type="range" min="0" max="100" value="62">
+          <label for="density">刻线密度 <output id="densityValue" for="density">56</output></label><input id="density" type="range" min="0" max="100" value="56">
+        </div>
+        <fieldset class="colors"><legend>套色</legend><div class="palette-list">
+          <button data-palette="indigo" aria-pressed="true"><span class="chips"><i></i><i></i><i></i></span>海青</button>
+          <button data-palette="moss" aria-pressed="false"><span class="chips"><i></i><i></i><i></i></span>苔绿</button>
+          <button data-palette="umber" aria-pressed="false"><span class="chips"><i></i><i></i><i></i></span>赭石</button>
+        </div></fieldset>
+        <div class="seed-row"><div><span>版种</span><code id="seed">042017</code></div><button id="shuffle" class="bare"><svg><use href="#i-dice"/></svg>换一版</button></div>
+        <div class="actions"><button class="primary" id="export"><svg><use href="#i-press"/></svg><span>拓印 PNG</span><small>3000 PX</small></button><button id="save" class="secondary"><svg><use href="#i-save"/></svg><span>收入藏版夹</span></button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<aside id="liveProof" aria-label="实时试印" hidden><canvas id="miniArt" aria-hidden="true"></canvas><button id="returnProof">回到画面</button><button id="foldProof" aria-expanded="true" aria-controls="miniArt">收起</button></aside>
+<dialog id="archiveDialog" aria-labelledby="archiveHeading"><div class="modal-top"><h2 id="archiveHeading">藏版夹</h2><button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><p class="modal-note">保存在当前浏览器中，最多可收 24 版。</p><div id="records"></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpHeading"><div class="modal-top"><h2 id="helpHeading">操作手册</h2><button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+  <dl class="manual"><dt>选版、调墨</dt><dd>三块母版各有一种浪形。拖动浪高和刻线密度，换上喜欢的三色墨。</dd><dt>移动太阳</dt><dd>在画上点一下或拖动，太阳和浪线会随之移动。用键盘时，按 Tab 选中画面，再按方向键。</dd><dt>留住这一版</dt><dd>「拓印 PNG」会下载一张 3000 像素宽的版画。「收入藏版夹」保存参数，方便下次继续刻。</dd><dt>交换版式</dt><dd>复制画面下方的版式码。另一人打开版画室、粘贴并套用，就能得到同一片海。</dd></dl>
+</dialog>
+<dialog id="recipeDialog" aria-labelledby="recipeHeading"><div class="modal-top"><h2 id="recipeHeading">版式码</h2><button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+  <p class="modal-note">复制这串参数留存，或粘贴另一幅的版式码来套用。</p><label class="field-label" for="recipeText">版式参数</label><textarea id="recipeText" rows="3" spellcheck="false"></textarea><p id="recipeError" role="status"></p><div class="modal-actions"><button class="secondary" id="copyRecipe">复制版式码</button><button class="primary" id="applyRecipe">套用此版</button></div>
+</dialog>
+<dialog id="zoomDialog" aria-labelledby="zoomHeading"><div class="modal-top"><h2 id="zoomHeading">试印大样</h2><button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><canvas id="largeArt" role="img" aria-label="当前版画的放大图"></canvas></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 以生成和调节版画。</noscript>
+<script>
+/* Tide Press. All measurements below are in the coordinates of the carved block. */
+(() => {
+  'use strict';
+
+  const W = 1000, H = 600, TAU = Math.PI * 2;
+  const palettes = {
+    indigo: {paper:'#efdfb8', light:'#f6e9c9', cloud:'#c5b99c', sun:'#c75132', far:'#91a69a', mist:'#bdd0ba', mid:'#68958d', sea:'#34696c', dark:'#193e49', ink:'#102f3d', cut:'#a7c2ac'},
+    moss:   {paper:'#e7dfbc', light:'#f4edce', cloud:'#bbba98', sun:'#c57c2f', far:'#9da988', mist:'#c4cba5', mid:'#899e74', sea:'#557b60', dark:'#304e43', ink:'#213e39', cut:'#c2cea1'},
+    umber:  {paper:'#f0d5af', light:'#f9e7c6', cloud:'#cbb498', sun:'#a94232', far:'#c49c87', mist:'#dac2a2', mid:'#af8376', sea:'#8b5a53', dark:'#603d40', ink:'#412f38', cut:'#dfb29a'}
+  };
+
+  function random(seed) {
+    return () => {
+      seed |= 0;
+      seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function limit(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function point(x, y) { return {x, y}; }
+
+  // The outer edge turns back beneath its own lip. A simple height field cannot
+  // describe this overhang, so the master block is a chain of parametric cubics.
+  const crest = [
+    [-260,440], [-180,440,-100,442,-32,416], [64,390,115,335,173,257],
+    [220,192,249,132,311,109], [361,89,413,94,451,125], [479,148,489,174,485,195],
+    [473,171,453,159,432,162], [404,164,390,188,393,219], [398,295,499,372,592,409],
+    [665,439,729,429,797,400], [893,358,959,372,1040,400], [1101,420,1164,393,1250,370], [1350,343,1454,414,1590,396]
+  ];
+
+  function sampleCrest(shape) {
+    const samples = [];
+    let [ax, ay] = shape[0], length = 0;
+    const divisions = 22;
+    for (const [bx, by, cx, cy, dx, dy] of shape.slice(1)) {
+      for (let i = samples.length ? 1 : 0; i <= divisions; i++) {
+        const v = i / divisions, u = 1 - v;
+        const x = u**3 * ax + 3*u*u*v*bx + 3*u*v*v*cx + v**3 * dx;
+        const y = u**3 * ay + 3*u*u*v*by + 3*u*v*v*cy + v**3 * dy;
+        if (samples.length) {
+          const prev = samples[samples.length - 1];
+          length += Math.hypot(prev.x - x, prev.y - y);
+        }
+        samples.push({x, y, arc:length});
+      }
+      ax = dx; ay = dy;
+    }
+    return samples.map(p => ({...p, u:p.arc / length}));
+  }
+  const master = sampleCrest(crest);
+  const flow = sampleCrest([
+    ...crest.slice(0,4),
+    [355,92,389,105,409,143],[431,183,424,231,458,281],
+    [495,338,543,387,592,409],...crest.slice(9)
+  ]);
+
+  function polygon(ctx, pts, fill) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function sky(ctx, p, sx, sy, rand, storm) {
+    ctx.fillStyle = p.paper;
+    ctx.fillRect(0, 0, W, H);
+    // Sparse drawn-out cloud banks and the little gaps left by a coarse roller.
+    for (let j = 0; j < 19; j++) {
+      const y = 32 + rand() * 284, x = rand() * W, w = 48 + rand() * 260;
+      const sweep = 3 + rand() * 5;
+      ctx.strokeStyle = p.cloud;
+      ctx.globalAlpha = .34;
+      ctx.lineWidth = .65;
+      for (let k = 0; k < 2 + (j % 4); k++) {
+        const dx = rand() * 26, py = y + k * (2.1 + rand());
+        ctx.beginPath(); ctx.moveTo(x - w/2 + dx, py);
+        ctx.bezierCurveTo(x - w*.21, py + sweep, x + w*.13, py - 2, x+w/2 - dx, py);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    const radius = storm ? 48 : 60;
+    ctx.beginPath(); ctx.arc(sx, sy, radius, 0, TAU);
+    ctx.fillStyle = p.sun; ctx.fill();
+    ctx.save(); ctx.clip();
+    for (let k = 0; k < 67; k++) {
+      const y = sy - radius + rand() * radius * 2;
+      const x = sx - radius + rand() * radius * 2;
+      const w = 3 + rand()**2 * 40;
+      ctx.globalAlpha = .25 + rand() * .39;
+      ctx.fillStyle = p.paper;
+      ctx.fillRect(x, y, w, .3 + rand() * .85);
+    }
+    ctx.restore();
+    // The diminishing wing spans give the sky a scale against the breaker.
+    const flockX=540+rand()*105, flockY=60+rand()*30;
+    for (let i=0;i<(storm?2:3);i++) {
+      const x=flockX+i*24+rand()*15,y=flockY+rand()*24;
+      const span=9-i*2, tilt=rand()*2-1;
+      ctx.beginPath();
+      ctx.moveTo(x-span,y-2+tilt);
+      ctx.quadraticCurveTo(x-span*.35,y-3+tilt,x,y+.7);
+      ctx.quadraticCurveTo(x+span*.43,y-4-tilt,x+span,y-2.5-tilt);
+      ctx.quadraticCurveTo(x+span*.49,y-2.5-tilt,x,y+2);
+      ctx.quadraticCurveTo(x-span*.47,y-1.4+tilt,x-span,y-2+tilt);
+      ctx.fillStyle=p.dark; ctx.fill();
+    }
+    if (storm) {
+      ctx.strokeStyle=p.cloud;
+      ctx.lineWidth=.7; ctx.globalAlpha=.55; ctx.beginPath();
+      for (let i=0;i<145;i++) {
+        const x=rand()*(W+40),y=rand()*350,len=4+rand()**2*32;
+        ctx.moveTo(x,y); ctx.lineTo(x-len*.57,y+len);
+      }
+      ctx.stroke(); ctx.globalAlpha=1;
+    }
+  }
+
+  function distantSea(ctx, p, rand, storm, shoal, pull, density) {
+    const horizon = storm ? 345 : shoal ? 278 : 313;
+    // Carve the far headlands into a continuous, uneven die at the waterline.
+    for (let j = 0; j < 2; j++) {
+      const phase = rand()*TAU;
+      const line = [];
+      for (let x = -5; x <= W+5; x += 5) {
+        const rise = Math.pow(.5+.5*Math.sin(x*.008+phase),2);
+        const rough = Math.sin(x*.047+phase)*3 + Math.sin(x*.106)*1.7;
+        const y = horizon + j*10 - (8 + 19*rise + rough) * (j ? .70 : 1);
+        line.push(point(x,y));
+      }
+      polygon(ctx, [...line, point(W+5,H),point(-5,H)], j ? p.far : p.mist);
+    }
+    const phase = rand()*TAU;
+    const count = 3 + Math.round(density * 3);
+    for (let k = 0; k < count; k++) {
+      const y0 = horizon + k * 13;
+      const curve = [];
+      for (let x = -5; x<=W+5; x+=5) {
+        const a = x*(.014 + k*.0007) + k*1.27 + phase + pull;
+        const y = y0 + (4 + k*2.4) * Math.sin(a + Math.sin(a)*.48) + 2.2*Math.sin(3*a);
+        curve.push(point(x,y));
+      }
+      polygon(ctx, [...curve,point(W+5,H),point(-5,H)], k%3===1 ? p.mid : p.sea);
+      for (let j=0; j < 6; j++) {
+        ctx.beginPath();
+        const off = 1 + j*2;
+        curve.forEach((v,i) => {
+          const y = v.y+off+.5*Math.sin(i*.08+j);
+          if (!i) ctx.moveTo(v.x,y); else ctx.lineTo(v.x,y);
+        });
+        ctx.strokeStyle = j%3 === 0 ? p.mist : p.mid;
+        ctx.lineWidth = j===0 ? 2.1 : .9;
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Interpolating into a monotone, deep-water contour makes the lip uncurl
+  // gradually as the gouges recede beneath the surface.
+  function crossSection(edge, depth, phase) {
+    const t = depth, ease = t*t*(3-2*t);
+    return edge.map(({x, y, u}) => {
+      const bottomX = mix(edge[0].x,edge[edge.length-1].x,u);
+      const bottomY = 721 + 18*Math.sin(u*15+phase);
+      const twist = Math.sin(t * Math.PI) * 24;
+      return point(mix(x,bottomX,ease)-twist,
+        mix(y,bottomY,t) + Math.sin(u*46 + t*10 + phase)*Math.sin(t*Math.PI)*2.8);
+    });
+  }
+
+  function foam(ctx, edge, p, rand, strength, direction) {
+    const cap = [];
+    const start = 45, end = 158;
+    for (let i=start; i<=end; i++) {
+      const a = edge[i-1], b = edge[i+1], e = edge[i];
+      const mag = Math.hypot(b.x-a.x,b.y-a.y);
+      const tx=(b.x-a.x)/mag, ty=(b.y-a.y)/mag;
+      const nx=ty*direction, ny=-tx*direction;
+      const progress=(i-start)/(end-start);
+      const env=Math.sin(progress*Math.PI)**.66;
+      const width=env*(14+5.8*Math.sin(i*.38)+4.5*Math.cos(i*.79)+rand()*3.4)*strength;
+      cap.push({x:e.x,y:e.y,tx,ty,nx,ny,env,width});
+    }
+    polygon(ctx, [
+      ...cap.map(q=>point(q.x+q.nx*(q.width*.38+1.7),q.y+q.ny*(q.width*.38+1.7))),
+      ...cap.slice().reverse().map(q=>point(q.x-q.nx*q.width*1.26,q.y-q.ny*q.width*1.26))
+    ],p.cut);
+    polygon(ctx, [
+      ...cap.map(q=>point(q.x+q.nx*q.width*.38,q.y+q.ny*q.width*.38)),
+      ...cap.slice().reverse().map(q=>point(q.x-q.nx*q.width,q.y-q.ny*q.width))
+    ],p.light);
+
+    for (let i=3;i<cap.length-2;i+=1+Math.floor(rand()*3)) {
+      const q=cap[i], w=q.width, wind=1;
+      const span=(3+rand()*14)*q.env*strength;
+      if (w<1.3) continue;
+      // Each small tongue has a rounded back, a swept tip and an incised crotch.
+      const x=q.x+q.nx*w*.13, y=q.y+q.ny*w*.13;
+      const tipX=x+q.nx*span+q.tx*5+wind*(1+rand()*5)*strength;
+      const tipY=y+q.ny*span+q.ty*5+3*strength;
+      ctx.fillStyle=p.light; ctx.beginPath();
+      ctx.moveTo(x-q.tx*w*.57,y-q.ty*w*.57);
+      ctx.bezierCurveTo(x-q.tx*w*.63+q.nx*span,y-q.ty*w*.63+q.ny*span,
+        tipX+q.nx*3,tipY+q.ny*3,tipX,tipY);
+      ctx.quadraticCurveTo(x+q.nx*w*.55,y+q.ny*w*.55,x+q.tx*w*.7,y+q.ty*w*.7);
+      ctx.closePath(); ctx.fill();
+      if (rand()>.22) {
+        ctx.fillStyle=p.cut;
+        ctx.beginPath();
+        ctx.ellipse(x-q.nx*w*.62,y-q.ny*w*.62,Math.max(.4,w*.46),1.2,
+          Math.atan2(q.ty,q.tx),0,TAU); ctx.fill();
+      }
+    }
+    for (let i=0;i<156*strength;i++) {
+      const q=cap[Math.floor(rand()*cap.length)];
+      const flight = (4+rand()**1.5 * (42+q.env*20))*strength;
+      const x=q.x+q.nx*flight + (rand()-.26)*flight*.95;
+      const y=q.y+q.ny*flight + (rand()-.52)*flight*.68;
+      const size=(.4+rand()**2*2.3)*strength;
+      ctx.fillStyle=i%8===0 ? p.mid : p.light;
+      ctx.beginPath(); ctx.ellipse(x,y,size,size*(1.15+rand()*.6),rand()-.5,0,TAU); ctx.fill();
+    }
+  }
+
+  function breaker(ctx, p, rand, config, density, phase, sunX) {
+    const {scaleX, scaleY, offsetX, baseline, foamScale, rear} = config;
+    const drift = (sunX - .75) * 72 + 17*Math.sin(phase*1.3);
+    const deform = m => {
+      const head = Math.exp(-((m.x-411)**2/55000));
+      return {
+        x:offsetX + scaleX*(m.x+(1-(m.y-95)/345)*drift),
+        y:baseline + (m.y-420)*scaleY + (2.1*Math.sin(m.x*.03+phase)+1.2*Math.sin(m.x*.072))*head,
+        u:m.u
+      };
+    };
+    const edge = master.map(deform);
+    const cuts = flow.map(deform);
+    const base=rear ? p.sea : p.dark;
+    ctx.save();
+    const outline = [...edge, point(edge[edge.length-1].x,H+200), point(edge[0].x,H+200)];
+    polygon(ctx,outline,base);
+    ctx.clip();
+
+    // Broad streaks are ink partitions; the fine tapered strokes that follow
+    // are the narrow clearings between them. Both follow the same water flow.
+    const broad = rear ? [.04,.19,.34,.62] : [.03,.12,.24,.39,.55,.74,.9];
+    for (let i=0;i<broad.length;i++) {
+      const d=broad[i];
+      const thickness=.016 + rand()*.036;
+      const a=crossSection(cuts,d,phase);
+      const b=crossSection(cuts,Math.min(.99,d+thickness),phase);
+      polygon(ctx,[...a,...b.reverse()],i%3===0 ? p.mid : i%3===1 ? p.sea : p.ink);
+    }
+    const strokes=Math.round((rear ? 32 : 50) + density*(rear ? 27 : 55));
+    ctx.lineCap='round';
+    for (let k=0;k<strokes;k++) {
+      const d=(k+.4+rand()*.3)/strokes;
+      const line=crossSection(cuts,d,phase);
+      const color = k%11 < 2 ? p.light : k%5<2 ? p.cut : k%3===1 ? p.sea : p.mid;
+      // A single cut drifts in depth and tapers at both ends. Random omissions
+      // are long enough to read as a human gouge even on a thumbnail.
+      let i=0;
+      while (i<line.length-1) {
+        const n=Math.min(line.length-1,i+9+Math.floor(rand()*89));
+        const half=(.43+rand()*.88)*(rear ? .74 : 1);
+        const up=[], low=[];
+        for (let j=i;j<=n;j++) {
+          const prev=line[Math.max(0,j-1)], next=line[Math.min(line.length-1,j+1)];
+          const dx=next.x-prev.x, dy=next.y-prev.y;
+          const len=Math.hypot(dx,dy)||1;
+          const width=half*(.14+.86*Math.sin(Math.PI*(j-i)/(n-i))**.46);
+          const variation=1+.34*Math.sin(j*.64+phase+k*.31);
+          const wx=dy/len*width*variation, wy=-dx/len*width*variation;
+          up.push(point(line[j].x+wx,line[j].y+wy));
+          low.push(point(line[j].x-wx,line[j].y-wy));
+        }
+        polygon(ctx,[...up,...low.reverse()],color);
+        i=n+1+Math.floor(rand()*7);
+      }
+    }
+    // A few short cuts follow the lip itself, where the main parallel gouges
+    // turn down into the hollow. Keep their tips separate like a carved feather.
+    const direction=Math.sign(scaleX);
+    for (let j=0; j<7; j++) {
+      const pts=[],back=[];
+      const from=66+Math.floor(rand()*15), to=106+Math.floor(rand()*11);
+      for (let i=from; i<=to; i++) {
+        const t=(i-from)/(to-from);
+        const offset=(4+j*2.45)*Math.sin(t*Math.PI)**.7;
+        const e=edge[i], n=edge[i+1];
+        const len=Math.hypot(n.x-e.x,n.y-e.y)||1;
+        const nx=direction*(n.y-e.y)/len, ny=direction*(e.x-n.x)/len;
+        const weight=(j%3===0?1.2:.68)*Math.sin(t*Math.PI);
+        pts.push(point(e.x-nx*offset,e.y-ny*offset));
+        back.push(point(e.x-nx*(offset+weight),e.y-ny*(offset+weight)));
+      }
+      polygon(ctx,[...pts,...back.reverse()],j%3===0?p.light:p.cut);
+    }
+    ctx.restore();
+    foam(ctx,edge,p,rand,foamScale,direction);
+
+    // The V-gouge enters from the hollow face. Each tapered cut bites through
+    // the end of a different contour, then rejoins the white cap at the lip.
+    function cut(shape, color) {
+      ctx.beginPath();
+      for (let i=0;i<shape.length;i++) {
+        const values=shape[i];
+        const pts=[];
+        for(let j=0;j<values.length;j+=2) {
+          const v=deform({x:values[j],y:values[j+1]});
+          pts.push(v.x,v.y);
+        }
+        if(i===0) ctx.moveTo(...pts);
+        else if(pts.length===2) ctx.lineTo(...pts);
+        else if(pts.length===4) ctx.quadraticCurveTo(...pts);
+        else ctx.bezierCurveTo(...pts);
+      }
+      ctx.closePath(); ctx.fillStyle=color; ctx.fill();
+    }
+    cut([[378,108],[396,109,413,122,435,146],[422,139],[416,137,412,132],
+      [415,137],[401,122,387,111,378,108]],p.light);
+    cut([[343,113],[372,105,404,127,428,159],[415,153],[407,147,400,136],
+      [400,143],[377,119,361,115,343,113]],p.light);
+    cut([[365,127],[383,129,399,145,413,163],[404,168],[403,159,394,149],
+      [395,157],[384,141,375,134,365,127]],p.light);
+    cut([[373,153],[385,157,393,165,401,177],[398,185],[394,178,390,174],
+      [390,179],[384,166,378,158,373,153]],p.light);
+
+    // Slim hooked slivers arc forward off the crest. One muted underprint
+    // along their trailing edges keeps the spray legible against pale stock.
+    const spray=[
+      [[395,100],[412,93,429,99,444,110],[454,119],[443,115],[450,124,451,131],
+        [440,114,430,112],[432,116],[421,105,408,99,395,100]],
+      [[427,110],[451,108,469,124,476,140],[469,135],[477,143,478,154],
+        [469,139,460,137],[463,141],[451,125,442,117,427,110]],
+      [[450,130],[471,132,489,147,495,163],[489,157],[491,166,490,171],
+        [483,155,474,151],[477,156],[469,145,461,137,450,130]],
+      [[476,157],[489,155,503,169,505,184],[499,178],[503,187,501,190],
+        [494,177,486,168,476,157]]
+    ];
+    ctx.save(); ctx.translate(0,1.45*foamScale);
+    spray.forEach((path,i)=>cut(path,i===1 ? p.mid : p.cut));
+    ctx.restore();
+    spray.forEach(path=>cut(path,p.light));
+  }
+
+  function frontWater(ctx,p,rand,phase,storm,density,height) {
+    // A dark foreground swell crosses the main breaker and places it in depth.
+    const ridge=[];
+    const y0=storm ? 455 : 503;
+    const amp=(storm ? 58 : 30)*(0.75+height*.4);
+    function level(x) {
+      return y0+amp*Math.sin(x*.009+phase*.21)+15*Math.sin(x*.016+phase*.56)
+        +4*Math.sin(x*.036+phase);
+    }
+    for (let x=-4;x<=W+4;x+=4) ridge.push(point(x,level(x)));
+    polygon(ctx,[...ridge,point(W+4,H+1),point(-4,H+1)],p.ink);
+    const count=24+Math.round(density*17);
+    for(let j=0;j<count;j++){
+      const offset=j*3.7;
+      let x=-20;
+      while(x<W){
+        const length=25+rand()**.65*178;
+        const step=5, pts=[], rev=[];
+        const thick=(j%7===0 ? 1.6 : .45+rand()*.55);
+        const end=Math.min(W+5,x+length);
+        for(let u=x;u<=end+step;u+=step){
+          const t=limit((u-x)/(end+step-x),0,1);
+          const y=level(u+offset*.24)+offset+Math.sin(u*.018+j*.17)*offset*.076;
+          const w=thick*(.1+.9*Math.sin(t*Math.PI)**.55);
+          pts.push(point(u,y));rev.push(point(u,y+w*2));
+        }
+        polygon(ctx,[...pts,...rev.reverse()],j%8===0?p.light:j%3===0?p.cut:j%3===1?p.sea:p.mid);
+        x=end+2+rand()*22;
+      }
+    }
+  }
+
+  function sandbanks(ctx,p,rand,phase,density,height,sunX,sunY) {
+    // Each shallower bed overlaps the one beyond it. The incised level lines
+    // flatten toward the horizon, like the contours on a sounding chart.
+    const tide=(sunY-.29)*36, pull=(sunX-.75)*1.65;
+    const wet=[p.mid,p.sea,p.mid,p.dark,p.sea,p.ink,p.dark];
+    for(let k=0;k<7;k++) {
+      const front=k/6, y0=291+k*38+k*k*1.4+tide;
+      const shift=phase+pull+k*1.27;
+      const amp=(3+front*32)*(.5+height*.95);
+      function level(x) {
+        const angle=x*(.009-front*.0053)+shift;
+        return y0+amp*(Math.sin(angle+Math.sin(angle)*.45)+
+          .31*Math.sin(angle*2.8+k*.25))+.75*Math.sin(x*.047+k);
+      }
+      const ridge=[];
+      for(let x=-5;x<=W+5;x+=5)ridge.push(point(x,level(x)));
+      polygon(ctx,[...ridge,point(W+5,H+15),point(-5,H+15)],wet[k]);
+      const span=8+front*19+height*5;
+      // Warm, pointed tongues of sand protrude into the water at low tide.
+      const shore = ridge.map(q=>{
+        const a=q.x*(.009-front*.0053)+shift;
+        const width=span*(.055+.95*Math.max(0,.5+.5*Math.sin(a+.9))**2);
+        return point(q.x,q.y+width);
+      });
+      polygon(ctx,[...ridge,...shore.slice().reverse()],k%2?p.paper:p.mist);
+      const rows=Math.round(12+front*10+density*9);
+      for(let j=0;j<rows;j++){
+        const d=j*mix(1.65,2.8,front);
+        let x=-45;
+        while(x<W) {
+          const length=12+rand()**.8*(59+front*94);
+          const n=Math.ceil(length/5), pts=[],back=[];
+          for(let i=0;i<=n;i++){
+            const t=i/n,u=x+t*length;
+            const y=level(u+d*.48)+d+Math.sin(u*.025+j*.29)*d*.052;
+            const w=(j%7===0?1.3:.55+front*.35)*Math.sin(t*Math.PI)**.48;
+            pts.push(point(u,y));back.push(point(u,y+w*1.8));
+          }
+          polygon(ctx,[...pts,...back.reverse()],j%11===0?p.light:j%5===0?p.cut:j%3===1?p.sea:p.mid);
+          x+=length+4+rand()*17;
+        }
+      }
+    }
+  }
+
+  function grain(ctx,p,rand) {
+    ctx.save();
+    for (const [color,alpha] of [[p.ink,.10],[p.light,.28]]) {
+      ctx.fillStyle=color;
+      ctx.globalAlpha=alpha;
+      ctx.beginPath();
+      for(let i=0;i<3400;i++){
+        const x=rand()*W,y=rand()*H;
+        const w=.4+rand()**3*3.2, h=.3+rand()*.85;
+        ctx.rect(x,y,w,h);
+      }
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function draw(ctx,width,height,state={}) {
+    if (!ctx || !(width>0&&height>0)) return;
+    const p=palettes[state.palette] || palettes.indigo;
+    const seed=state.seed??12048;
+    const rand=random(seed^0x93aa51);
+    const storm=state.preset==='storm', shoal=state.preset==='shoal';
+    const amplitude=limit((state.height??60)/100,0,1), density=limit((state.density??62)/100,0,1);
+    const sx=limit(state.sunX??.75,.08,.92), sy=limit(state.sunY??.29,.12,.72);
+    const phase=rand()*TAU;
+    const leftShift=(rand()-.5)*105;
+    ctx.save();
+    ctx.scale(width/W,height/H);
+    sky(ctx,p,sx*W,sy*H,random(seed^0x7bef4),storm);
+    distantSea(ctx,p,random(seed^0x422ec),storm,shoal,(sx-.75)*1.6,density);
+    if (shoal) {
+      sandbanks(ctx,p,random(seed^0x86ad5),phase,density,amplitude,sx,sy);
+      grain(ctx,p,random(seed^0x82a5f));
+      ctx.restore(); return;
+    }
+    const scale=storm?(.85+rand()*.08):(.72+rand()*.16);
+    const rear = {
+      scaleX:-scale, scaleY:storm ? .58+amplitude*.54 : .30+amplitude*.22,
+      offsetX:(storm?1144:985)+leftShift*.4, baseline:storm?437:414,
+      foamScale:storm ? .96 : .59,rear:true
+    };
+    breaker(ctx,p,random(seed^0x32347),rear,density,phase+1,sx);
+    const main = {
+      scaleX:1.02, scaleY:.61+amplitude*.58
+        +(.29-sy)*.18+(rand()-.5)*.12,
+      offsetX:-33+leftShift, baseline:storm?410:425,
+      foamScale:1.10,rear:false
+    };
+    if (storm) {main.scaleX=.92;main.offsetX-=65;main.scaleY+=.04;}
+    breaker(ctx,p,random(seed^0x57a32),main,density,phase,sx);
+    frontWater(ctx,p,random(seed^0xd724f),phase,storm,density,amplitude);
+    grain(ctx,p,random(seed^0x82a5f));
+    ctx.restore();
+  }
+
+  globalThis.TideArt=Object.freeze({draw});
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const defaults = Object.freeze({
+    seed: 42017, preset: "swell", palette: "indigo",
+    height: 62, density: 56, sunX: 0.72, sunY: 0.26
+  });
+  const titles = { swell: "涌潮", shoal: "浅滩", storm: "风暴" };
+  const inks = {
+    indigo: ["#193e49", "#68958d", "#c75132"],
+    moss: ["#304e43", "#899e74", "#c57c2f"],
+    umber: ["#603d40", "#af8376", "#a94232"]
+  };
+  const prefix = "tide-press/plates/v1/";
+  const capacity = 24;
+
+  function number(value, fallback, min, max) {
+    if (typeof value !== "number" && !(typeof value === "string" && value.trim())) return fallback;
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+  }
+
+  function normalize(value) {
+    const data = value && typeof value === "object" ? value : {};
+    return {
+      seed: Math.round(number(data.seed, defaults.seed, 1, 999999)),
+      preset: typeof data.preset === "string" && Object.hasOwn(titles, data.preset) ? data.preset : defaults.preset,
+      palette: typeof data.palette === "string" && Object.hasOwn(inks, data.palette) ? data.palette : defaults.palette,
+      height: Math.round(number(data.height, defaults.height, 0, 100)),
+      density: Math.round(number(data.density, defaults.density, 0, 100)),
+      sunX: number(data.sunX, defaults.sunX, 0.08, 0.92),
+      sunY: number(data.sunY, defaults.sunY, 0.12, 0.72)
+    };
+  }
+
+  function randomSeed() {
+    const bits = globalThis.crypto?.getRandomValues
+      ? globalThis.crypto.getRandomValues(new Uint32Array(1))[0] / 0x100000000
+      : Math.random();
+    return 1 + Math.floor(bits * 999999);
+  }
+
+  function readRecords(storage) {
+    const records = [];
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (!key?.startsWith(prefix)) continue;
+      const raw = storage.getItem(key);
+      if (!raw) continue;
+      let entry;
+      try { entry = JSON.parse(raw); } catch { continue; }
+      if (!entry?.state || !Number.isFinite(number(entry.state.seed, NaN, 1, 999999))) continue;
+      const timestamp = Date.parse(entry.createdAt);
+      records.push({
+        id: key.slice(prefix.length), state: normalize(entry.state),
+        createdAt: new Date(Number.isFinite(timestamp) ? timestamp : 0).toISOString()
+      });
+    }
+    return records.sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+  }
+
+  function load() {
+    try { return readRecords(globalThis.localStorage); } catch { return []; }
+  }
+
+  const storageError = "浏览器无法保存本地印版。可以先导出 PNG，或复制版式码。";
+  const fullError = "已收藏 24 张印版。请先移除一张，再保存新作品。";
+  const idFor = state => Object.values(state).join("~");
+
+  function save(value) {
+    const state = normalize(value);
+    const id = idFor(state);
+    let storage, records;
+    try {
+      storage = globalThis.localStorage;
+      records = readRecords(storage);
+    } catch { throw new Error(storageError); }
+    const duplicate = records.find(item => idFor(item.state) === id);
+    if (duplicate) return duplicate;
+    if (records.length >= capacity) throw new Error(fullError);
+
+    // One key per recipe keeps saves in separate tabs from overwriting each other's plates.
+    const entry = { id, state, createdAt: new Date().toISOString() };
+    try {
+      storage.setItem(prefix + id, JSON.stringify(entry));
+      if (readRecords(storage).length <= capacity) return entry;
+      storage.removeItem(prefix + id);
+    } catch { throw new Error(storageError); }
+    throw new Error(fullError);
+  }
+
+  function remove(id) {
+    if (typeof id !== "string" || !id) return;
+    try { globalThis.localStorage.removeItem(prefix + id); }
+    catch { throw new Error("浏览器未能移除这张印版，请重试。"); }
+  }
+
+  function shareURL(value) {
+    const url = new URL(globalThis.location.href);
+    url.hash = new URLSearchParams({ tide: "1", ...normalize(value) }).toString();
+    return url.href;
+  }
+
+  function stateFromHash(hash = globalThis.location.hash) {
+    const params = new URLSearchParams(String(hash).replace(/^#/, ""));
+    if (params.get("tide") !== "1" || !Number.isFinite(number(params.get("seed"), NaN, 1, 999999))) return null;
+    return normalize(Object.fromEntries(params));
+  }
+
+  function drawProof(canvas, value) {
+    const state = normalize(value);
+    const width = canvas.width;
+    const scale = width / 3000;
+    const margin = 120;
+    const imageWidth = 3000 - 2 * margin;
+    const imageHeight = Math.round(imageWidth / 1.68);
+    const imageTop = 115;
+    const imageBottom = imageTop + imageHeight;
+    canvas.height = Math.round((imageBottom + 230) * scale);
+
+    const artwork = document.createElement("canvas");
+    artwork.width = Math.max(1, Math.round(imageWidth * scale));
+    artwork.height = Math.max(1, Math.round(imageHeight * scale));
+    globalThis.TideArt.draw(artwork.getContext("2d"), artwork.width, artwork.height, state);
+
+    const ctx = canvas.getContext("2d");
+    const [deep, middle, accent] = inks[state.palette];
+    ctx.save();
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#f4f0e4";
+    ctx.fillRect(0, 0, 3000, canvas.height / scale);
+    ctx.fillStyle = deep;
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 32px Arial, sans-serif";
+    ctx.fillText("TIDE PRESS", margin, 67);
+    ctx.textAlign = "right";
+    ctx.font = "25px 'Courier New', monospace";
+    ctx.fillText("WOODCUT STUDIES", 3000 - margin, 67);
+    ctx.drawImage(artwork, margin, imageTop, imageWidth, imageHeight);
+    ctx.textAlign = "left";
+    ctx.font = "bold 78px 'Noto Serif CJK SC', 'Songti SC', SimSun, serif";
+    ctx.fillText(titles[state.preset], margin, imageBottom + 99);
+    ctx.font = "italic 49px Georgia, serif";
+    ctx.fillText({ swell: "Swell", shoal: "Shoal", storm: "Storm" }[state.preset], margin + 212, imageBottom + 104);
+    ctx.font = "28px 'Courier New', monospace";
+    ctx.fillText(`PLATE Nº ${String(state.seed).padStart(6, "0")}`, margin + 2, imageBottom + 169);
+    ctx.textAlign = "right";
+    ctx.fillText(state.palette.toUpperCase(), 3000 - margin, imageBottom + 169);
+    [deep, middle, accent].forEach((color, i) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(3000 - margin - 143 + i * 49, imageBottom + 82, 45, 26);
+    });
+    ctx.restore();
+    return canvas;
+  }
+
+  // Canvas encoders usually mark a PNG as 96 dpi. The physical size of this
+  // edition is 10 inches wide, so write an explicit 300 dpi pHYs chunk.
+  async function printResolution(blob) {
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const view = new DataView(bytes.buffer);
+    const chunk = new Uint8Array(21);
+    const header = new DataView(chunk.buffer);
+    header.setUint32(0, 9);
+    chunk.set([112, 72, 89, 115], 4);
+    header.setUint32(8, 11811);
+    header.setUint32(12, 11811);
+    chunk[16] = 1;
+    let crc = 0xffffffff;
+    for (const byte of chunk.subarray(4, 17)) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+    }
+    header.setUint32(17, ~crc);
+
+    let position = 8;
+    while (position + 12 <= bytes.length) {
+      const length = view.getUint32(position);
+      const type = String.fromCharCode(...bytes.subarray(position + 4, position + 8));
+      if (type === "pHYs" || type === "IDAT") {
+        const after = position + (type === "pHYs" ? length + 12 : 0);
+        return new Blob([bytes.subarray(0, position), chunk, bytes.subarray(after)], { type: "image/png" });
+      }
+      position += length + 12;
+    }
+    throw new Error("PNG 编码失败，请重新拓印。");
+  }
+
+  async function exportPNG(value) {
+    const state = normalize(value);
+    const canvas = document.createElement("canvas");
+    canvas.width = 3000;
+    drawProof(canvas, state);
+    const raw = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!raw) throw new Error("浏览器未能生成 PNG，请重新拓印。");
+    const blob = await printResolution(raw);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const filename = `tide-press-${state.preset}-${String(state.seed).padStart(6, "0")}.png`;
+    link.download = filename;
+    link.href = url;
+    document.body.append(link);
+    try { link.click(); }
+    finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+    return { filename, width: canvas.width, height: canvas.height };
+  }
+
+  globalThis.TidePress = Object.freeze({
+    defaults, normalize, randomSeed, load, save, remove, exportPNG, drawProof, stateFromHash, shareURL
+  });
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const press = globalThis.TidePress;
+  const art = globalThis.TideArt;
+  const byId = id => document.getElementById(id);
+  const names = {
+    swell: ['I.', '涌潮', 'The Swell'],
+    shoal: ['II.', '浅滩', 'The Shoal'],
+    storm: ['III.', '风暴', 'The Storm']
+  };
+  const canvas = byId('art');
+  const presetButtons = Array.from(document.querySelectorAll('[data-preset]'));
+  const paletteButtons = Array.from(document.querySelectorAll('[data-palette]'));
+  let state = press.stateFromHash() || press.normalize(press.defaults);
+  let pendingFrame = 0;
+  let noticeTimer;
+
+  function say(message) {
+    byId('notice').textContent = message;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { byId('notice').textContent = ''; }, 2800);
+  }
+
+  function paint(target, value, limit = 1800) {
+    const width = Math.max(1, Math.min(limit, Math.round(target.clientWidth * (window.devicePixelRatio || 1))));
+    const height = Math.round(width / 1.68);
+    if (target.width !== width || target.height !== height) {
+      target.width = width;
+      target.height = height;
+    }
+    art.draw(target.getContext('2d'), width, height, value);
+  }
+
+  function syncSunGuide() {
+    const area = canvas.parentElement;
+    canvas.setAttribute('aria-label', '交互版画，' + names[state.preset][1] + '。太阳横向 ' + Math.round(state.sunX * 100) + '%，纵向 ' + Math.round(state.sunY * 100) + '%。点击、拖动或用方向键移日。');
+    area.style.setProperty('--sun-x', state.sunX * 100 + '%');
+    area.style.setProperty('--sun-y', state.sunY * 100 + '%');
+    area.style.setProperty('--sun-size', state.preset === 'storm' ? '11%' : '13.5%');
+  }
+
+  // Sample the already-rendered proof so a mobile preview never carves the plate twice.
+  const live = byId('liveProof');
+  const mini = byId('miniArt');
+  function syncMini() {
+    if (live.hidden || mini.hidden) return;
+    mini.width = 224;
+    mini.height = Math.round(224 / 1.68);
+    mini.getContext('2d').drawImage(canvas, 0, 0, mini.width, mini.height);
+  }
+  function positionMini() {
+    const bounds = canvas.getBoundingClientRect();
+    const show = matchMedia('(max-width:760px)').matches && bounds.bottom < Math.max(140, bounds.height * .72);
+    if (live.hidden === !show) return;
+    live.hidden = !show;
+    if (show) syncMini();
+  }
+  window.addEventListener('scroll', positionMini, {passive:true});
+  window.addEventListener('resize', positionMini);
+  byId('foldProof').addEventListener('click', event => {
+    mini.hidden = !mini.hidden;
+    event.currentTarget.textContent = mini.hidden ? '展开试印' : '收起';
+    event.currentTarget.setAttribute('aria-expanded', !mini.hidden);
+    syncMini();
+  });
+  byId('returnProof').addEventListener('click', () => {
+    canvas.scrollIntoView({block:'center'});
+    canvas.focus({preventScroll:true});
+  });
+
+  function schedulePaint() {
+    if (pendingFrame) return;
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = 0;
+      syncSunGuide();
+      paint(canvas, state);
+      syncMini();
+      if (byId('zoomDialog').open) paint(byId('largeArt'), state, 2400);
+    });
+  }
+
+  function updateControls() {
+    const [number, title, en] = names[state.preset];
+    byId('plateNumeral').textContent = number;
+    byId('artTitle').textContent = title;
+    byId('englishTitle').textContent = en;
+    byId('seed').textContent = String(state.seed).padStart(6, '0');
+    document.querySelector('.ink-signature').className = 'ink-signature ' + state.palette;
+    for (const btn of presetButtons) btn.setAttribute('aria-pressed', btn.dataset.preset === state.preset);
+    for (const btn of paletteButtons) btn.setAttribute('aria-pressed', btn.dataset.palette === state.palette);
+    for (const key of ['height', 'density']) {
+      const input = byId(key);
+      input.value = state[key];
+      input.style.setProperty('--progress', state[key] + '%');
+      byId(key + 'Value').value = state[key];
+    }
+  }
+
+  function change(patch) {
+    state = press.normalize({ ...state, ...patch });
+    updateControls();
+    schedulePaint();
+  }
+
+  for (const btn of presetButtons) btn.addEventListener('click', () => change({preset: btn.dataset.preset}));
+  for (const btn of paletteButtons) btn.addEventListener('click', () => change({palette: btn.dataset.palette}));
+  for (const key of ['height', 'density']) {
+    byId(key).addEventListener('input', event => change({[key]: event.target.value}));
+  }
+  byId('shuffle').addEventListener('click', () => {
+    let seed = press.randomSeed();
+    if (seed === state.seed) seed = seed % 999999 + 1;
+    change({seed});
+  });
+  byId('reset').addEventListener('click', () => {
+    change(press.defaults);
+    say('已恢复初始版样');
+  });
+
+  function placeSun(event) {
+    const box = canvas.getBoundingClientRect();
+    const precision = n => Math.round(n * 1000) / 1000;
+    state = press.normalize({
+      ...state,
+      sunX: precision((event.clientX - box.left) / box.width),
+      sunY: precision((event.clientY - box.top) / box.height)
+    });
+    schedulePaint();
+  }
+  canvas.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    canvas.parentElement.classList.add('guiding');
+    canvas.setPointerCapture(event.pointerId);
+    placeSun(event);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (canvas.hasPointerCapture(event.pointerId)) {
+      placeSun(event);
+    } else {
+      const box = canvas.getBoundingClientRect();
+      const dx = event.clientX - box.left - state.sunX * box.width;
+      const dy = event.clientY - box.top - state.sunY * box.height;
+      canvas.parentElement.classList.toggle('guiding', Math.hypot(dx,dy) < box.width * .08);
+    }
+  });
+  for (const event of ['pointerleave', 'lostpointercapture']) {
+    canvas.addEventListener(event, () => canvas.parentElement.classList.remove('guiding'));
+  }
+  canvas.addEventListener('keydown', event => {
+    const step = event.shiftKey ? .05 : .01;
+    const delta = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    change({sunX: +(state.sunX + delta[0]).toFixed(3), sunY: +(state.sunY + delta[1]).toFixed(3)});
+    byId('positionStatus').textContent = '太阳位置，横向 ' + Math.round(state.sunX * 100) + '%，纵向 ' + Math.round(state.sunY * 100) + '%';
+  });
+
+  for (const dialog of document.querySelectorAll('dialog')) {
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  }
+  byId('help').addEventListener('click', () => byId('helpDialog').showModal());
+  byId('zoom').addEventListener('click', () => {
+    byId('zoomDialog').showModal();
+    paint(byId('largeArt'), state, 2400);
+  });
+
+  byId('recipe').addEventListener('click', () => {
+    byId('recipeText').value = new URL(press.shareURL(state)).hash;
+    byId('recipeError').textContent = '';
+    byId('recipeDialog').showModal();
+  });
+  byId('copyRecipe').addEventListener('click', async () => {
+    const input = byId('recipeText');
+    try {
+      await navigator.clipboard.writeText(input.value);
+    } catch {
+      input.focus();
+      input.select();
+      if (!document.execCommand('copy')) {
+        byId('recipeError').textContent = '已选中版式码，请使用系统复制功能。';
+        return;
+      }
+    }
+    byId('recipeError').textContent = '版式码已复制。';
+  });
+  byId('applyRecipe').addEventListener('click', () => {
+    const text = byId('recipeText').value.trim();
+    const restored = press.stateFromHash(text.includes('#') ? text.slice(text.indexOf('#')) : text);
+    if (!restored) {
+      byId('recipeError').textContent = '未识别这个版式码，请粘贴完整参数。';
+      byId('recipeText').focus();
+      return;
+    }
+    change(restored);
+    byId('recipeDialog').close();
+    say('已套用版式');
+  });
+  window.addEventListener('hashchange', () => {
+    const value = press.stateFromHash();
+    if (value) change(value);
+  });
+
+  byId('export').addEventListener('click', async () => {
+    const btn = byId('export');
+    const label = btn.querySelector('span');
+    const snapshot = {...state};
+    btn.disabled = true;
+    label.textContent = '正在拓印…';
+    try {
+      await new Promise(resolve => setTimeout(resolve, 35));
+      await press.exportPNG(snapshot);
+      say('版画已生成，请查看浏览器下载');
+    } catch (error) {
+      say(error.message || '拓印失败，请再试一次');
+    } finally {
+      btn.disabled = false;
+      label.textContent = '拓印 PNG';
+    }
+  });
+
+  const archive = byId('archiveDialog');
+  const palettes = {indigo:'海青', moss:'苔绿', umber:'赭石'};
+  let archiveFrame = 0;
+  function paintArchive(queue) {
+    cancelAnimationFrame(archiveFrame);
+    let index = 0;
+    function next() {
+      if (!archive.open || index >= queue.length) return;
+      const [thumb, value] = queue[index++];
+      paint(thumb, value, 320);
+      archiveFrame = requestAnimationFrame(next);
+    }
+    archiveFrame = requestAnimationFrame(next);
+  }
+  function countRecords() { byId('count').textContent = press.load().length; }
+  function renderArchive() {
+    const list = byId('records');
+    list.replaceChildren();
+    const records = press.load();
+    byId('count').textContent = records.length;
+    if (!records.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = '藏版夹还是空的。在试印台选「收入藏版夹」留下一版。';
+      list.append(empty);
+      return;
+    }
+    const previews = [];
+    for (const record of records) {
+      const tile = document.createElement('div');
+      tile.className = 'record';
+      const open = document.createElement('button');
+      open.dataset.open = record.id;
+      const title = names[record.state.preset][1];
+      const number = String(record.state.seed).padStart(6, '0');
+      const description = title + '，' + palettes[record.state.palette] + '，版种 ' + number
+        + '，浪高 ' + record.state.height + '，刻线 ' + record.state.density
+        + '，太阳 ' + Math.round(record.state.sunX * 100) + '% / ' + Math.round(record.state.sunY * 100) + '%';
+      open.setAttribute('aria-label', '打开' + description);
+      open.title = description;
+      const thumb = document.createElement('canvas');
+      thumb.setAttribute('aria-hidden', 'true');
+      const caption = document.createElement('div');
+      caption.className = 'record-title';
+      const name = document.createElement('strong');
+      name.textContent = title;
+      const seed = document.createElement('small');
+      seed.textContent = number;
+      caption.append(name, seed);
+      open.append(thumb, caption);
+      open.addEventListener('click', () => {
+        change(record.state);
+        archive.close();
+        say('已取出藏版');
+      });
+      const remove = document.createElement('button');
+      remove.dataset.remove = record.id;
+      remove.className = 'bare';
+      remove.textContent = '移除';
+      remove.setAttribute('aria-label', '移除' + description);
+      remove.addEventListener('click', () => {
+        if (remove.textContent === '移除') {
+          remove.textContent = '确认移除';
+          remove.setAttribute('aria-label', '确认移除' + description);
+          return;
+        }
+        try {
+          press.remove(record.id);
+          renderArchive();
+          (list.querySelector('button') || archive.querySelector('.close')).focus();
+        } catch (error) { remove.textContent = error.message; }
+      });
+      remove.addEventListener('blur', () => {
+        remove.textContent = '移除';
+        remove.setAttribute('aria-label', '移除' + description);
+      });
+      tile.append(open, remove);
+      list.append(tile);
+      previews.push([thumb, record.state]);
+    }
+    paintArchive(previews);
+  }
+  byId('archive').addEventListener('click', () => {
+    archive.showModal();
+    renderArchive();
+  });
+  byId('save').addEventListener('click', () => {
+    try {
+      const before = press.load().length;
+      press.save(state);
+      countRecords();
+      say(press.load().length > before ? '已收入藏版夹' : '这一版已在藏版夹中');
+    } catch (error) { say(error.message); }
+  });
+  window.addEventListener('storage', () => { if (archive.open) renderArchive(); else countRecords(); });
+  if (window.ResizeObserver) new ResizeObserver(schedulePaint).observe(canvas.parentElement);
+  window.addEventListener('resize', schedulePaint);
+  countRecords();
+  updateControls();
+  schedulePaint();
+})();
+</script>
+</body>
+</html>

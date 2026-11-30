@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ec">
+  <title>潮汐版画室 · Tide Press</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="woodcut.js"></script>
+  <script defer src="press.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 6.5c3-1.5 6-1.5 9 .3 3-1.8 6-1.8 9-.3v13c-3-1.5-6-1.5-9 .3-3-1.8-6-1.8-9-.3zM12 7v12"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M4 6h6l2 2h8v11H4ZM6 3.5h5l2 2h7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" transform="rotate(-7 12 12)"/><g fill="currentColor" stroke="none"><circle cx="8" cy="8.7" r="1.35"/><circle cx="12" cy="12" r="1.35"/><circle cx="16" cy="15.3" r="1.35"/></g></symbol>
+  <symbol id="i-press" viewBox="0 0 24 24"><path d="M12 3v7M7 3h10M6 7H4v13h16V7h-2M7 13h10v3H7zM4 18h16"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7L3 12l5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+</svg>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="#title" aria-label="回到试印台"><img src="mark.svg" alt="" width="41" height="41"><span>Tide Press</span></a>
+  <nav aria-label="工坊导航"><button id="archive"><svg><use href="#i-stack"/></svg>藏版夹<span id="count">0</span></button><button id="help"><svg><use href="#i-book"/></svg>操作手册</button></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title"><div><h1 id="title">潮汐版画室</h1><span class="chop" aria-hidden="true">木<br>刻</span></div>
+    <p>选一块母版，调墨、移日，把海浪印到纸上。</p>
+  </section>
+  <div class="bench">
+    <section class="proof-column" aria-labelledby="proofHeading">
+      <div class="sectionhead"><h2 id="proofHeading">试印台 <span lang="en">PROOFING TABLE</span></h2><button class="bare" id="zoom"><svg><use href="#i-expand"/></svg>放大</button></div>
+      <div class="mat">
+        <div class="sheet">
+          <div class="image-area"><canvas id="art" tabindex="0" role="img" aria-label="交互版画。点击或拖动移动太阳，也可使用方向键。"></canvas><span class="sun-guide" aria-hidden="true"></span><span id="positionStatus" class="sr-only" role="status"></span></div>
+          <div class="sheet-caption"><div class="art-title"><span id="plateNumeral">I.</span> <strong id="artTitle">涌潮</strong><i id="englishTitle" lang="en">The Swell</i></div>
+            <div class="ink-signature" aria-hidden="true"><b></b><b></b><b></b></div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-foot"><span class="move-tip"><svg><use href="#i-move"/></svg>拖动画面，移动太阳</span><button class="bare" id="recipe"><svg><use href="#i-code"/></svg>版式码</button></div>
+    </section>
+    <section class="tools" aria-labelledby="toolHeading">
+      <div class="sectionhead"><h2 id="toolHeading">制版工具 <span lang="en">TOOLBOX</span></h2><button id="reset" class="bare" title="恢复初始母版和参数"><svg><use href="#i-reset"/></svg>复位</button></div>
+      <div class="toolbody">
+        <fieldset><legend>母版</legend><div class="preset-list">
+          <button data-preset="swell" aria-pressed="true"><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 23c9 0 13-5 18-13S35 0 39 7c-9-1-8 10-1 13 6 3 15 3 24-1M3 26c13-1 20-8 25-15-2 10 5 15 15 15"/></svg>涌潮</button>
+          <button data-preset="shoal" aria-pressed="false"><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M1 16q8-7 16 0t16 0 16 0 14 0M1 22q8-7 16 0t16 0 16 0 14 0M12 9q7-4 14 0t14 0 13 0"/></svg>浅滩</button>
+          <button data-preset="storm" aria-pressed="false"><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 23c8-2 10-13 18-16-2 9 4 15 10 12 6-3 8-16 18-17-5 8-1 18 14 18M2 26c6-1 10-6 12-10m24 8c4-2 6-6 7-9 3 6 9 8 16 8"/></svg>风暴</button>
+        </div></fieldset>
+        <div class="ranges">
+          <label for="height">浪高 <output id="heightValue" for="height">62</output></label><input id="height" type="range" min="0" max="100" value="62">
+          <label for="density">刻线密度 <output id="densityValue" for="density">56</output></label><input id="density" type="range" min="0" max="100" value="56">
+        </div>
+        <fieldset class="colors"><legend>套色</legend><div class="palette-list">
+          <button data-palette="indigo" aria-pressed="true"><span class="chips"><i></i><i></i><i></i></span>海青</button>
+          <button data-palette="moss" aria-pressed="false"><span class="chips"><i></i><i></i><i></i></span>苔绿</button>
+          <button data-palette="umber" aria-pressed="false"><span class="chips"><i></i><i></i><i></i></span>赭石</button>
+        </div></fieldset>
+        <div class="seed-row"><div><span>版种</span><code id="seed">042017</code></div><button id="shuffle" class="bare"><svg><use href="#i-dice"/></svg>换一版</button></div>
+        <div class="actions"><button class="primary" id="export"><svg><use href="#i-press"/></svg><span>拓印 PNG</span><small>3000 PX</small></button><button id="save" class="secondary"><svg><use href="#i-save"/></svg><span>收入藏版夹</span></button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<aside id="liveProof" aria-label="实时试印" hidden><canvas id="miniArt" aria-hidden="true"></canvas><button id="returnProof">回到画面</button><button id="foldProof" aria-expanded="true" aria-controls="miniArt">收起</button></aside>
+<dialog id="archiveDialog" aria-labelledby="archiveHeading"><div class="modal-top"><h2 id="archiveHeading">藏版夹</h2><button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><p class="modal-note">保存在当前浏览器中，最多可收 24 版。</p><div id="records"></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpHeading"><div class="modal-top"><h2 id="helpHeading">操作手册</h2><button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+  <dl class="manual"><dt>选版、调墨</dt><dd>三块母版各有一种浪形。拖动浪高和刻线密度，换上喜欢的三色墨。</dd><dt>移动太阳</dt><dd>在画上点一下或拖动，太阳和浪线会随之移动。用键盘时，按 Tab 选中画面，再按方向键。</dd><dt>留住这一版</dt><dd>「拓印 PNG」会下载一张 3000 像素宽的版画。「收入藏版夹」保存参数，方便下次继续刻。</dd><dt>交换版式</dt><dd>复制画面下方的版式码。另一人打开版画室、粘贴并套用，就能得到同一片海。</dd></dl>
+</dialog>
+<dialog id="recipeDialog" aria-labelledby="recipeHeading"><div class="modal-top"><h2 id="recipeHeading">版式码</h2><button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+  <p class="modal-note">复制这串参数留存，或粘贴另一幅的版式码来套用。</p><label class="field-label" for="recipeText">版式参数</label><textarea id="recipeText" rows="3" spellcheck="false"></textarea><p id="recipeError" role="status"></p><div class="modal-actions"><button class="secondary" id="copyRecipe">复制版式码</button><button class="primary" id="applyRecipe">套用此版</button></div>
+</dialog>
+<dialog id="zoomDialog" aria-labelledby="zoomHeading"><div class="modal-top"><h2 id="zoomHeading">试印大样</h2><button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><canvas id="largeArt" role="img" aria-label="当前版画的放大图"></canvas></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 以生成和调节版画。</noscript>
+</body>
+</html>
