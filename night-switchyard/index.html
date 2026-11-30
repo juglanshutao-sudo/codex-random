@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>夜班调车场 · 折返铁路</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./yard-art.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./replay.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 42 33" width="40" height="32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="bevel"><path d="M1 8h12l15 17h13M1 17h10l8 8h8M1 26h10M20 7h21M26 15h15"/></g></svg>
+        <div><b>折返铁路</b><span>SWITCHBACK RAIL CO.</span></div>
+      </div>
+      <nav aria-label="游戏工具">
+        <button id="manual-open" class="nav-action"><i data-icon="book"></i><span>调车手册</span></button>
+        <button id="audio" class="nav-action" aria-pressed="false" title="开启声音"><i data-icon="mute"></i><span>声音关</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="inner">
+    <section class="mast" aria-labelledby="title">
+      <div><h1 id="title">夜班调车场</h1><div class="english-title" lang="en">Night Switchyard</div></div>
+      <button id="level-open" class="shift-button" aria-haspopup="dialog"><i data-icon="grid"></i><span>选择班次</span><b id="shift-index">01 / 06</b><i data-icon="down"></i></button>
+    </section>
+
+    <div class="board">
+      <section class="field" aria-label="西编组场">
+        <div class="field-bar">
+          <div class="field-name"><i data-icon="switch"></i><b>西编组场</b><span lang="en">WEST YARD</span></div>
+          <div class="view-switch" role="group" aria-label="场景视图"><button id="scene-view" aria-pressed="true">全景</button><button id="list-view" aria-pressed="false">轨道表</button></div>
+        </div>
+        <div class="stage">
+          <canvas id="yard" width="800" height="360" role="img" aria-label="车场全景，轨道表可查看各线车厢顺序。"></canvas>
+          <div id="track-list" hidden></div>
+        </div>
+        <div class="field-foot">
+          <span class="head-label"><i data-icon="engine"></i>牵出线</span><span id="head-cars"></span>
+          <span class="head-cap" id="head-cap">0 / 3 节</span>
+        </div>
+      </section>
+      <aside class="ticket" aria-labelledby="manifest-title">
+        <div class="ticket-top"><span>FREIGHT MANIFEST</span><span class="barcode" aria-hidden="true"></span></div>
+        <div class="ticket-name"><h2 id="manifest-title">编组货单</h2><span id="serial">NS–01</span></div>
+        <p class="shift-name" id="shift-name"></p>
+        <div class="order">
+          <div class="order-label"><span class="platform">A</span><b>股道发车顺序</b><span class="order-direction">从左到右 <i data-icon="right"></i></span></div>
+          <div id="target" aria-label="目标车厢顺序"></div>
+          <p>按序排齐，牵出线留空即可发车。</p>
+        </div>
+        <div class="comparison">
+          <div class="comparison-label"><b>A 道现车</b><span id="aligned"></span></div>
+          <div id="current-order" aria-label="A 股道当前车序"></div>
+        </div>
+        <div class="ticket-bottom">
+          <div class="metrics"><div><span>已用步数</span><strong id="move-total">00</strong></div><div><span>最短解</span><strong id="optimum">—</strong></div></div>
+          <button id="hint" class="hint"><i data-icon="bulb"></i>给我提示<i data-icon="right"></i></button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="desk" aria-labelledby="desk-title">
+      <div class="desk-header"><div class="desk-title"><span class="desk-indicator" aria-hidden="true"></span><h2 id="desk-title">调车台</h2><span lang="en">SWITCH DESK</span></div>
+        <div class="history"><button id="undo" disabled><i data-icon="undo"></i>撤销</button><button id="reset"><i data-icon="reset"></i>重开</button></div>
+      </div>
+      <div class="desk-controls">
+        <div class="control-group"><span id="track-label">选择股道</span><div id="track-buttons" class="track-buttons" role="group" aria-labelledby="track-label"></div></div>
+        <div class="control-group"><span id="count-label">车厢节数</span><div id="count-buttons" class="count-buttons" role="group" aria-labelledby="count-label"></div></div>
+        <div class="control-group actions"><span>执行调车</span><div class="action-buttons"><button id="pull"><i data-icon="left"></i>拉出</button><button id="push"><i data-icon="right"></i>推入</button></div></div>
+      </div>
+      <div class="status-row"><span class="status-light" aria-hidden="true"></span><span id="game-status" role="status" aria-live="polite"></span></div>
+    </section>
+  </main>
+
+  <dialog id="levels-modal" aria-labelledby="levels-title"><div class="modal-top"><span>SHIFT ROSTER</span><button class="close" data-close title="关闭" aria-label="关闭"><i data-icon="close"></i></button></div><h2 id="levels-title">选择班次</h2><div id="levels-list"></div></dialog>
+  <dialog id="manual-modal" aria-labelledby="manual-title"><div class="modal-top"><span>FIELD MANUAL</span><button class="close" data-close title="关闭" aria-label="关闭"><i data-icon="close"></i></button></div><h2 id="manual-title">调车手册</h2>
+    <div class="manual-row"><i data-icon="ticket"></i><div><h3>先读货单</h3><p>A 股道上的车厢必须和货单从左到右完全一致，牵出线也要清空。相同颜色的车厢在全景和货单上有相同编号。</p></div></div>
+    <div class="manual-row"><i data-icon="left"></i><div><h3>拉出一组</h3><p>选股道和节数后，点「拉出」。机车从股道左端接走车厢，保持原有顺序，挂到牵出线队尾。牵出线最多停 3 节。</p></div></div>
+    <div class="manual-row"><i data-icon="right"></i><div><h3>推入股道</h3><p>点「推入」，把牵出线最右边的几节送到所选股道左端。A 可停 5 节，B、C 各可停 3 节。每次拉出或推入都算一步。</p></div></div>
+    <p class="manual-foot">随时可以撤销，也可以用「给我提示」找出当前局面的下一步。班次进度会保存在本机浏览器。</p>
+    <button class="dialog-button" data-close>返回调车台</button>
+  </dialog>
+  <dialog id="reset-modal" aria-labelledby="reset-title"><div class="modal-top"><span>RESTART SHIFT</span><button class="close" data-close aria-label="关闭"><i data-icon="close"></i></button></div><h2 id="reset-title">从头调这一班？</h2><p class="dialog-copy">车厢会回到本班次的起始位置。已记录的最佳步数会保留。</p><div class="dialog-actions"><button data-close>继续调车</button><button id="reset-confirm" class="dialog-button">重新开始</button></div></dialog>
+  <dialog id="win-modal" aria-labelledby="win-title"><div class="modal-top"><span>DEPARTURE CLEARED</span><button class="close" data-close aria-label="关闭"><i data-icon="close"></i></button></div><h2 id="win-title">准予发车</h2><div id="win-order"></div><p class="dialog-copy" id="win-copy"></p><div class="dialog-actions"><button id="replay-open"><i data-icon="film"></i>行车回放</button><button id="next" class="dialog-button">下一班<i data-icon="right"></i></button></div></dialog>
+  <dialog id="replay-modal" aria-labelledby="replay-title">
+    <div class="modal-top"><span>MOVEMENT RECORDER</span><button class="close" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+    <h2 id="replay-title">行车回放</h2>
+    <canvas id="replay-yard" width="800" height="360" role="img" aria-label="本次编组的行车记录"></canvas>
+    <div class="replay-controls"><button id="replay-play">播放</button><input type="range" id="replay-seek" min="0" max="1" step="1" value="0" aria-label="回放步数"><output id="replay-position">00 / 00</output></div>
+    <p id="replay-caption" aria-live="polite"></p>
+    <div class="replay-export"><span id="replay-status" role="status"></span><button id="gif-export" class="dialog-button"><i data-icon="download"></i>导出 GIF</button></div>
+  </dialog>
+  <noscript>此调车游戏需要在浏览器里启用 JavaScript。</noscript>
+</body>
+</html>
