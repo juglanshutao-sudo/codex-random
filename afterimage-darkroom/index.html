@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#eeede6" />
+    <title>余像暗房 · Afterimage</title>
+    <meta
+      name="description"
+      content="一间离线黑白暗房。用馆藏底片做曝光试条、局部遮光与加光，保存自己的印相。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23b63422'/%3E%3Cpath fill='none' stroke='%23fff4df' stroke-width='4' d='M10 26 42 12l12 27-32 14zM12 23h37v29H12z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="darkroom.css" />
+    <script defer src="assets/photographs/plates.js"></script>
+    <script defer src="photographs.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="collection.js"></script>
+    <script defer src="bench.js"></script>
+    <script defer src="album.js"></script>
+  </head>
+  <body data-mode="print" data-tool="view">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-mark" viewBox="0 0 40 40">
+        <path
+          d="m5 15 24-10 8 21-23 10zM6 12h26v21H6z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+        />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path
+          d="M3 5.5c3-.8 6-.4 9 1.5 3-1.9 6-2.3 9-1.5v14c-3-.8-6-.4-9 1.5-3-1.9-6-2.3-9-1.5zM12 7v14"
+        />
+      </symbol>
+      <symbol id="i-album" viewBox="0 0 24 24"><path d="M4 8V5h14M7 11V8h14v12H7z" /></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24">
+        <path d="M14 5H4v15h16v-9M18 2v8m-4-4h8M7 16l3-3 2 2 2-2 3 3" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 6v5h5M4.5 10a8 8 0 1 1 .7 7" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m6 3 12 9-6 1-2 6z" /></symbol>
+      <symbol id="i-dodge" viewBox="0 0 24 24">
+        <circle cx="9.5" cy="8.5" r="4.5" />
+        <path d="m13 12 6 7" />
+      </symbol>
+      <symbol id="i-burn" viewBox="0 0 24 24">
+        <path d="m13 12 6 7" />
+        <circle cx="9.5" cy="8.5" r="4.5" fill="currentColor" />
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24">
+        <path d="m8 4-5 5 5 5M4 9h9a6 6 0 0 1 0 12" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="1" />
+        <path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4" />
+      </symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM6 8h12v8H6z" /></symbol>
+      <symbol id="i-strip" viewBox="0 0 24 24">
+        <path d="M3 5h18v14H3zM9 5v14m6-14v14" />
+        <path d="M15 5h6v14h-6z" fill="currentColor" />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <div class="top-inner">
+        <a
+          href="#top"
+          class="wordmark"
+          aria-label="余像暗房首页"
+          onclick="document.getElementById('open-bench').click()"
+        >
+          <span class="brand-mark">
+            <svg aria-hidden="true"><use href="#i-mark" /></svg>
+          </span>
+          <span>AFTERIMAGE</span>
+        </a>
+        <nav aria-label="主导航">
+          <button type="button" id="open-bench" aria-current="page">冲印台</button>
+          <button type="button" id="open-album">
+            印相册
+            <span id="album-count">0</span>
+          </button>
+        </nav>
+        <button type="button" id="open-guide" class="guide-link" aria-label="打开暗房手册">
+          <svg class="icon"><use href="#i-book" /></svg>
+          <span>暗房手册</span>
+        </button>
+      </div>
+    </header>
+    <main id="top" class="shell">
+      <section id="workbench-view" aria-labelledby="bench-heading">
+        <div class="masthead">
+          <div class="mast-title">
+            <h1 id="bench-heading">余像暗房</h1>
+            <span class="mast-en" lang="en">The Darkroom</span>
+          </div>
+          <p>第一次冲印，可以从一张曝光试条开始。</p>
+        </div>
+        <div class="workspace">
+          <section class="enlarger" aria-label="相纸预览">
+            <div class="board">
+              <div class="board-head">
+                <span class="board-tag">
+                  <b class="red-led"></b>
+                  <span id="board-title">放大样片</span>
+                  <span class="strip-hint">点选一格，采用该曝光</span>
+                </span>
+                <span class="board-counter">
+                  NEG.
+                  <b id="photo-id">—</b>
+                </span>
+              </div>
+              <div class="easel">
+                <div class="ruler ruler-x" aria-hidden="true">
+                  <i>0</i>
+                  <i>5</i>
+                  <i>10</i>
+                  <i>15</i>
+                  <i>20</i>
+                  <i>25</i>
+                </div>
+                <div class="ruler ruler-y" aria-hidden="true"></div>
+                <div class="print-area">
+                  <div id="paper" class="paper">
+                    <canvas id="print-canvas" aria-label="当前底片的冲印预览"></canvas>
+                    <span id="brush-cursor" hidden></span>
+                    <div id="strip-values" role="group" aria-label="选择试条上的曝光值"></div>
+                  </div>
+                </div>
+                <span class="register tl" aria-hidden="true"></span>
+                <span class="register br" aria-hidden="true"></span>
+              </div>
+              <div class="board-foot">
+                <div>
+                  <h2 id="photo-name">读取底片…</h2>
+                  <p id="photo-byline"></p>
+                </div>
+                <a id="source-link" class="source-link" target="_blank" rel="noopener noreferrer">
+                  馆藏原件
+                  <svg class="icon"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+            </div>
+            <div class="viewbar">
+              <div class="view-modes" role="group" aria-label="查看方式">
+                <button type="button" data-mode="print" aria-pressed="true">
+                  <svg class="icon"><use href="#i-print" /></svg>
+                  相纸
+                </button>
+                <button type="button" data-mode="negative" aria-pressed="false">
+                  <svg class="icon"><use href="#i-film" /></svg>
+                  底片
+                </button>
+                <button type="button" data-mode="strip" aria-pressed="false">
+                  <svg class="icon"><use href="#i-strip" /></svg>
+                  曝光试条
+                </button>
+              </div>
+              <span id="paper-size"></span>
+            </div>
+            <p id="bench-message" role="status" aria-live="polite"></p>
+          </section>
+          <section class="controls" aria-labelledby="ctrl-title">
+            <div class="control-heading">
+              <h2 id="ctrl-title">冲印参数</h2>
+              <button id="reset" class="quiet" type="button" title="重置当前底片的所有调节">
+                <svg class="icon"><use href="#i-reset" /></svg>
+                重置
+              </button>
+            </div>
+            <div class="sliders">
+              <div class="slider">
+                <div class="slider-label">
+                  <label for="exposure">相纸曝光</label>
+                  <output id="exposure-value" for="exposure">0.0 EV</output>
+                </div>
+                <input
+                  type="range"
+                  id="exposure"
+                  min="-2"
+                  max="2"
+                  step="0.1"
+                  value="0"
+                  aria-label="相纸曝光"
+                />
+                <div class="ticks" aria-hidden="true">
+                  <span>−2</span>
+                  <span>−1</span>
+                  <span>0</span>
+                  <span>+1</span>
+                  <span>+2</span>
+                </div>
+              </div>
+              <div class="slider">
+                <div class="slider-label">
+                  <label for="grade">反差级号</label>
+                  <output id="grade-value" for="grade">2.0</output>
+                </div>
+                <input
+                  type="range"
+                  id="grade"
+                  min="0"
+                  max="5"
+                  step="0.5"
+                  value="2"
+                  style="--fill: 40%"
+                  aria-label="相纸反差级号"
+                />
+                <div class="ticks" aria-hidden="true">
+                  <span>0 · 软</span>
+                  <span>5 · 硬</span>
+                </div>
+              </div>
+            </div>
+            <fieldset class="tone-group">
+              <legend>相纸色调</legend>
+              <div class="tones">
+                <button type="button" data-tone="neutral" aria-pressed="true">
+                  <i class="swatch sw-neutral"></i>
+                  中性
+                </button>
+                <button type="button" data-tone="warm" aria-pressed="false">
+                  <i class="swatch sw-warm"></i>
+                  暖调
+                </button>
+                <button type="button" data-tone="cool" aria-pressed="false">
+                  <i class="swatch sw-cool"></i>
+                  冷调
+                </button>
+              </div>
+            </fieldset>
+            <fieldset class="local-tools">
+              <legend>局部加减光</legend>
+              <div class="tool-row">
+                <div class="tools">
+                  <button
+                    type="button"
+                    data-tool="view"
+                    aria-label="查看相纸"
+                    title="查看相纸"
+                    aria-pressed="true"
+                  >
+                    <svg class="icon"><use href="#i-pointer" /></svg>
+                  </button>
+                  <button
+                    type="button"
+                    data-tool="dodge"
+                    aria-pressed="false"
+                    title="遮光使局部变亮"
+                  >
+                    <svg class="icon"><use href="#i-dodge" /></svg>
+                    遮光
+                  </button>
+                  <button
+                    type="button"
+                    data-tool="burn"
+                    aria-pressed="false"
+                    title="加光使局部变暗"
+                  >
+                    <svg class="icon"><use href="#i-burn" /></svg>
+                    加光
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="undo"
+                  id="undo"
+                  aria-label="撤销上一笔"
+                  title="撤销上一笔"
+                  disabled
+                >
+                  <svg class="icon"><use href="#i-undo" /></svg>
+                </button>
+              </div>
+              <div id="radius-row" class="slider brush-slider" hidden>
+                <div class="slider-label">
+                  <label for="radius">笔刷半径</label>
+                  <output id="radius-value" for="radius">8%</output>
+                </div>
+                <input type="range" id="radius" min="2" max="18" step="1" value="8" />
+              </div>
+            </fieldset>
+            <div class="actions">
+              <button type="button" class="primary" id="save-print">
+                <svg class="icon"><use href="#i-save" /></svg>
+                收入印相册
+              </button>
+              <button type="button" class="secondary" id="download-print" title="下载原尺寸 PNG">
+                <svg class="icon"><use href="#i-download" /></svg>
+                导出 PNG
+              </button>
+            </div>
+          </section>
+          <section class="contact" aria-labelledby="contact-heading">
+            <div class="contact-heading">
+              <h2 id="contact-heading">底片夹</h2>
+              <span lang="en">Contact sheet</span>
+            </div>
+            <div id="negatives" class="negatives" aria-label="选择底片"></div>
+          </section>
+        </div>
+      </section>
+      <section id="album-view" hidden aria-labelledby="album-heading">
+        <div class="masthead">
+          <div class="mast-title">
+            <h1 id="album-heading">印相册</h1>
+            <span class="mast-en" lang="en">The Archive</span>
+          </div>
+          <p>保存在此浏览器的印相，可与馆藏原图对照。</p>
+        </div>
+        <p id="album-message" role="status"></p>
+        <div id="album-list" class="album-grid"></div>
+        <div id="album-empty" class="empty-album">
+          <div class="empty-stack" aria-hidden="true">
+            <svg><use href="#i-print" /></svg>
+          </div>
+          <h2>印相册还是空的</h2>
+          <p>在冲印台把第一张满意的照片收入印相册。</p>
+          <button type="button" id="first-print" class="primary">去冲印台</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="guide-dialog" aria-labelledby="guide-title">
+      <div class="dialog-top">
+        <span class="dialog-kicker" lang="en">Field notes</span>
+        <button type="button" class="icon-btn" aria-label="关闭手册" id="close-guide">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <h2 id="guide-title">第一次冲印</h2>
+      <ol class="manual">
+        <li>
+          <strong>从曝光试条挑一格</strong>
+          <p>
+            在放大台下方选择「曝光试条」。同一画面分成五档曝光，点选想要的一格，就会用该档曝光冲印整张相纸。
+          </p>
+        </li>
+        <li>
+          <strong>用反差分开明暗</strong>
+          <p>
+            曝光越多，相纸越黑。反差级号越高，深浅间的差别越明显。切到「底片」可看馆藏扫描反相后的明暗关系。
+          </p>
+        </li>
+        <li>
+          <strong>给一小块地方补光</strong>
+          <p>选择「遮光」在暗处涂抹，让它变亮。选择「加光」可压暗亮部。用弯箭头撤销上一笔。</p>
+        </li>
+        <li>
+          <strong>留下这一版</strong>
+          <p>
+            收入印相册后，打开照片拖动分界线，可以对照馆藏原图。导出 PNG
+            可在浏览器外保留原尺寸成片。
+          </p>
+        </li>
+      </ol>
+    </dialog>
+    <dialog id="print-dialog" class="detail-dialog" aria-labelledby="detail-title">
+      <div class="dialog-top">
+        <span class="dialog-kicker" lang="en">Print study</span>
+        <button type="button" id="detail-close" class="icon-btn" aria-label="关闭印相">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <h2 id="detail-title"></h2>
+      <p id="detail-meta"></p>
+      <div class="compare-stage">
+        <div id="detail-comparison" class="compare">
+          <img id="detail-original" alt="馆藏原图" />
+          <img id="detail-print" alt="我的印相" />
+          <i aria-hidden="true"></i>
+          <span class="sample-own">我的印相</span>
+          <span class="sample-original">馆藏原图</span>
+        </div>
+      </div>
+      <p id="comparison-note" hidden>馆藏原图暂时无法读取，以下显示已存印相。</p>
+      <div id="compare-controls">
+        <label class="compare-label" for="detail-slider">原图与印相对照</label>
+        <input
+          type="range"
+          id="detail-slider"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="印相覆盖比例"
+        />
+        <div class="compare-key">
+          <span>仅看原图</span>
+          <span>仅看印相</span>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button type="button" class="secondary" id="detail-remove">移除印相</button>
+        <button type="button" class="primary" id="detail-save">
+          <svg class="icon"><use href="#i-download" /></svg>
+          下载 JPEG
+        </button>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <noscript>请启用 JavaScript 使用暗房。</noscript>
+  </body>
+</html>
