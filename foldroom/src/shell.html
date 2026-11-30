@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4eb">
+<title>褶页 Foldroom · 口袋书编辑台</title>
+<style><!-- STYLE --></style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zM16 11h1"/></symbol>
+<symbol id="i-fold" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2zM8 4v16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM7 5v14m5-14v14m5-14v14M2 12h20"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+<symbol id="i-load" viewBox="0 0 24 24"><path d="M12 17V4m-5 5 5-5 5 5M4 17v4h16v-4"/></symbol>
+</defs></svg>
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="wordmark" lang="en">Foldroom</span><span class="zh-brand">褶页</span></div>
+  <div class="mast-actions"><button class="quiet" id="guide-open"><svg class="ico"><use href="#i-fold"/></svg>折叠指南</button><button id="print" class="primary"><svg class="ico"><use href="#i-print"/></svg>打印拼版</button></div>
+</div></header>
+<main class="workspace">
+  <div class="intro"><div><div class="eyebrow"><span class="short-rule"></span>POCKET ZINE STUDIO</div><h1>口袋书编辑台<span class="period">.</span></h1><p>写下八页，印在一张纸上。</p></div><div id="save-status" role="status"><i></i><span>本地草稿</span></div></div>
+  <div class="desk">
+    <section class="preview" aria-label="书页与拼版">
+      <div class="preview-bar"><div class="segmented" role="group" aria-label="预览模式">
+        <button id="read-tab" aria-pressed="true"><svg class="ico"><use href="#i-book"/></svg>单页预览</button>
+        <button id="sheet-tab" aria-pressed="false"><svg class="ico"><use href="#i-grid"/></svg>整张拼版</button>
+      </div><span class="paper-format">A4 <span>/</span> 单面</span></div>
+      <div id="stage">
+        <span class="stage-label" id="stage-label"></span><span class="stage-scale" id="stage-scale"></span>
+        <div id="book-object"><canvas id="stage-page" width="640" height="904"></canvas></div>
+        <div id="sheet" class="sheet" hidden aria-label="A4 拼版，点击版面即可编辑"></div>
+        <div class="edge-mark mark-tl"></div><div class="edge-mark mark-tr"></div><div class="edge-mark mark-bl"></div><div class="edge-mark mark-br"></div>
+      </div>
+      <div class="film-head"><h2>书页顺序</h2><span id="sheet-hint">选择缩略图切换书页</span></div>
+      <nav id="strip" aria-label="选择书页"></nav>
+    </section>
+    <section class="inspector" id="inspector" aria-label="当前书页编辑">
+      <div class="edit-head"><div class="eyebrow">PAGE EDITOR</div><h2 id="page-heading">编辑封面</h2><div class="nav-arrows"><button id="previous" class="icon-btn" aria-label="上一页"><svg class="ico"><use href="#i-left"/></svg></button><button id="next" class="icon-btn" aria-label="下一页"><svg class="ico"><use href="#i-right"/></svg></button></div></div>
+      <div class="field"><div class="field-label"><label for="title">页标题</label><small id="title-count"></small></div><input id="title" type="text" maxlength="24" autocomplete="off" placeholder="写一个标题"></div>
+      <div class="field"><div class="field-label"><label for="body">页内文字</label><small id="body-count"></small></div><textarea id="body" rows="3" maxlength="100" placeholder="写下这一页的内容"></textarea></div>
+      <div class="field"><div class="field-label"><label for="motif">插画图版</label></div><div class="select-wrap"><select id="motif"><option value="moth">夜蛾</option><option value="window">窗格</option><option value="lamp">台灯</option><option value="leaf">叶片</option><option value="moon">月亮</option><option value="flight">飞鸟</option><option value="seed">种荚</option><option value="none">留白</option></select><svg class="ico"><use href="#i-down"/></svg></div></div>
+      <fieldset class="themes"><legend>纸墨配色</legend><div class="theme-list">
+        <label><input type="radio" name="theme" value="citrus"><span><i class="swatch citrus"></i>柿橙</span></label>
+        <label><input type="radio" name="theme" value="ivory"><span><i class="swatch ivory"></i>米纸</span></label>
+        <label><input type="radio" name="theme" value="night"><span><i class="swatch night"></i>靛夜</span></label>
+      </div></fieldset>
+      <div class="draft-actions"><button id="download"><svg class="ico"><use href="#i-save"/></svg>备份草稿</button><button id="import-open"><svg class="ico"><use href="#i-load"/></svg>导入草稿</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+      <p class="notice" id="notice" role="status" hidden></p>
+    </section>
+  </div>
+</main>
+<dialog id="guide" aria-labelledby="guide-title"><!-- GUIDE --></dialog>
+<div id="print-sheet" class="sheet"></div>
+<script><!-- SCRIPT --></script>
+</body></html>

@@ -1,0 +1,65 @@
+<div class="dialog-head">
+  <h2 id="guide-title">一张纸，折成一本书</h2>
+  <button type="button" class="dialog-close" data-close aria-label="关闭折页指南">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </button>
+</div>
+<div class="guide-grid">
+  <section class="guide-step">
+    <svg class="guide-diagram" width="100%" height="88" viewBox="0 0 220 88" role="img" aria-label="横向拼版，上排从左到右为倒置的 5、4、3、2，下排为正向的 6、7、8、1">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M56 6h108v76H56z"/>
+        <path d="M83 6v76m27-76v76m27-76v76M56 44h108" stroke-width="1" opacity=".45"/>
+      </g>
+      <g fill="currentColor" font-family="Georgia, serif" font-size="17" text-anchor="middle">
+        <text x="69.5" y="30" transform="rotate(180 69.5 24)">5</text>
+        <text x="96.5" y="30" transform="rotate(180 96.5 24)">4</text>
+        <text x="123.5" y="30" transform="rotate(180 123.5 24)">3</text>
+        <text x="150.5" y="30" transform="rotate(180 150.5 24)">2</text>
+        <text x="69.5" y="69">6</text><text x="96.5" y="69">7</text>
+        <text x="123.5" y="69">8</text><text x="150.5" y="69">1</text>
+      </g>
+    </svg>
+    <h3>1. 单面打印</h3>
+    <p>选择 A4 横向（297 × 210 毫米）、单面、实际大小（100%）。在打印预览里确认八格都在纸上。</p>
+  </section>
+  <section class="guide-step">
+    <svg class="guide-diagram" width="100%" height="88" viewBox="0 0 220 88" role="img" aria-label="一张横向纸，三条竖折痕与一条横折痕分出八格">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M56 6h108v76H56z"/>
+        <path d="M83 6v76m27-76v76m27-76v76M56 44h108" stroke-dasharray="4 3"/>
+        <path d="M44 25q19-15 34 0m-6-1 6 1-2-6m100 6q-19-15-34 0m6-1-6 1 2-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <h3>2. 折出四列两行</h3>
+    <p>长边对齐，对折后展开。短边对齐，再对折一次并展开。把左右短边分别折到中央竖痕，再摊平。</p>
+  </section>
+  <section class="guide-step">
+    <svg class="guide-diagram" width="100%" height="88" viewBox="0 0 220 88" role="img" aria-label="中央横折痕上，两点之间的粗实线是剪口，长度为纸张长边的一半">
+      <g fill="none" stroke="currentColor">
+        <path d="M56 6h108v76H56z" stroke-width="1.4"/>
+        <path d="M83 6v76m27-76v76m27-76v76M56 44h108" stroke-width="1" stroke-dasharray="4 3" opacity=".55"/>
+        <path d="M83 44h54" stroke-width="3"/>
+      </g>
+      <g fill="currentColor"><circle cx="83" cy="44" r="2.8"/><circle cx="137" cy="44" r="2.8"/></g>
+    </svg>
+    <h3>3. 剪开中间一半</h3>
+    <p>让两条短边对齐，沿中央竖痕对折。从折边中央沿横痕剪到第一条竖痕，随即停剪。展开后，剪口正好横跨中间两格。</p>
+  </section>
+  <section class="guide-step">
+    <svg class="guide-diagram" width="100%" height="88" viewBox="0 0 220 88" role="img" aria-label="从上方看，两端向内推，剪口张成菱形再收成十字，最后合拢成书">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 45h18l19-15 19 15h18M29 45l19 15 19-15" stroke-width="1.8"/>
+        <path d="M9 34h13m-4-3 4 3-4 3m69-3H74m4-3-4 3 4 3" stroke-width="1.2"/>
+        <path d="M96 45h10m-3-3 3 3-3 3m43-3h10m-3-3 3 3-3 3" stroke-width="1.2" opacity=".55"/>
+        <path d="M115 45h23m-11.5-16v32" stroke-width="2.2"/>
+        <path d="m170 27 30-8v39l-30 9zM170 67l4 3 30-9V23l-4-4m-26 51v-2l28-8" stroke-width="1.4"/>
+      </g>
+      <text x="185" y="49" fill="currentColor" font-size="16" font-family="Georgia, serif" text-anchor="middle" transform="rotate(-15 185 44)">1</text>
+    </svg>
+    <h3>4. 推拢成书</h3>
+    <p>沿横向中线对折，印刷面朝外。握住两端往中间推，剪口会先张成菱形，再收成十字。沿折痕把四翼依次合拢，让第 1 页做封面、第 8 页做封底。</p>
+  </section>
+</div>
