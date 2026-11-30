@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>叠色印务 · 三色套印工作台</title>
+  <style>
+:root {
+  color-scheme: light;
+  --stock:#f7f6f0; --ink:#22251f; --muted:#56594f; --line:#cdcec2;
+  --rule:#42463d; --fire:#d94729; --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:var(--sans); color:var(--ink); background:var(--stock); font-synthesis:none;
+}
+*{box-sizing:border-box}
+body{margin:0; min-width:300px; font-size:16px}
+button,input,select{font:inherit;color:inherit}
+button,a,label,input,select{-webkit-tap-highlight-color:transparent}
+button,select,input[type=color],input[type=range]{cursor:pointer}
+button{background:none;border:0}
+button:disabled{opacity:.55;cursor:wait}
+button,a,select,input{touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.ink-picker:focus-within{outline:3px solid #2465a4;outline-offset:3px}
+button{transition:background-color .15s,color .15s,border-color .15s}
+h1,h2,h3,p{margin:0}
+.symbols{display:block;position:absolute;width:0;height:0;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.icon{display:inline-block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.masthead{border-bottom:1px solid var(--rule)}
+.mast-inner,main{width:min(1416px,calc(100% - clamp(40px,8vw,132px)));margin:auto}
+.mast-inner{height:75px;display:flex;align-items:center;gap:clamp(30px,5vw,84px)}
+.brand{display:flex;align-items:center;gap:11px}
+.logomark{width:41px;height:41px}
+.brand-text{display:grid;gap:3px}
+.brand-text b{font-size:20px;font-weight:800;letter-spacing:.065em;line-height:1}
+.brand-text small{font:700 9px/1.25 var(--mono);letter-spacing:.11em}
+nav{align-self:stretch;display:flex;gap:32px}
+nav button,nav a{height:100%;display:inline-flex;align-items:center;gap:7px;padding:2px 0 0;font-size:14px;color:var(--muted);border-bottom:3px solid transparent}
+nav .nav-active{font-weight:700;color:var(--ink);border-color:var(--fire)}
+nav button:hover,.text-button:hover,.icon-button:hover{color:var(--fire)}
+.nav-count{font:12px/1.25 var(--mono);min-width:18px;text-align:center;background:#e8e8de;border-radius:2px}
+.guide{margin-left:auto}
+main{padding:0 0 42px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:32px 0 27px}
+.kicker{display:flex;align-items:center;gap:8px;font:700 11px/1.25 var(--mono);letter-spacing:.15em;color:#52594c}
+.kicker i{width:17px;height:7px;background:repeating-linear-gradient(118deg,#cb492f 0 2px,transparent 2px 4px)}
+h1{font-size:clamp(38px,3.55vw,60px);font-weight:850;letter-spacing:-.065em;line-height:1.24;margin:5px 0 8px}
+.title-stop{font-family:Georgia,serif;font-size:1.04em;color:var(--fire);margin-left:4px}
+.intro p{font-size:15px;line-height:1.6;color:var(--muted)}
+.actions{display:flex;gap:10px;margin-bottom:2px}
+.btn{min-height:43px;border:1px solid var(--ink);padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650;background:transparent}
+.btn:hover{background:#e9e8df}
+.btn.primary{background:var(--ink);color:#fffdf3}
+.btn.primary:hover{background:#43483d}
+.text-button,.icon-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;min-height:32px;padding:3px 1px}
+.guide{font-size:14px}
+.icon-button{width:36px;min-height:36px}
+.workbench{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(310px,1fr);gap:clamp(23px,2.7vw,43px);align-items:start}
+.preview{border:1px solid var(--rule);min-width:0;background:#f0f0e8}
+.bench-bar,.bench-foot{min-height:39px;display:flex;align-items:center;padding:0 15px;gap:10px}
+.bench-bar{border-bottom:1px solid var(--rule)}
+.bench-bar h2{display:flex;align-items:center;gap:6px;font-size:14px;letter-spacing:.025em}
+.registration{font:22px/.8 Georgia,serif}
+.proof-id,.dimensions{margin-left:auto;color:#454b41;font:11px/1.4 var(--mono);letter-spacing:.075em}
+.proof-id b{font-weight:500;color:var(--ink)}
+.bench-bar .icon-button{border-left:1px solid var(--line);margin-right:-9px}
+.stage{height:clamp(430px,min(41.5vw,62vh),672px);min-height:440px;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background-color:#d8dace;background-image:radial-gradient(#aeb3a455 .8px,transparent 1px);background-size:5px 5px;box-shadow:inset 0 0 32px #5760440d;padding:22px 22px 23px 30px}
+.ruler-x,.ruler-y{position:absolute;pointer-events:none;opacity:.58}
+.ruler-x{top:0;left:0;width:100%;height:6px;background:repeating-linear-gradient(90deg,#929988 0 1px,transparent 1px 10px)}
+.ruler-x:after{content:"";display:block;height:10px;background:repeating-linear-gradient(90deg,#77816d 0 1px,transparent 1px 50px)}
+.ruler-y{left:0;top:0;height:100%;width:6px;background:repeating-linear-gradient(#929988 0 1px,transparent 1px 10px)}
+.ruler-y:after{content:"";display:block;width:10px;height:100%;background:repeating-linear-gradient(#77816d 0 1px,transparent 1px 50px)}
+.screw{position:absolute;width:10px;height:10px;opacity:.68}
+.screw:before,.screw:after{content:"";position:absolute;background:#7c8573}
+.screw:before{width:10px;height:1px;top:4px}.screw:after{width:1px;height:10px;left:4px}
+.nw{top:20px;left:20px}.ne{top:20px;right:16px}.sw{bottom:15px;left:20px}.se{right:16px;bottom:15px}
+.paper{height:100%;max-height:100%;max-width:100%;aspect-ratio:600/760;position:relative;background:#f7f2df;box-shadow:1px 2px 3px #31382635,4px 8px 13px #444a391f}
+.paper canvas{position:absolute;width:100%;height:100%;inset:0;display:block}
+.bench-foot{min-height:34px;border-top:1px solid var(--rule);font-size:12px;color:#40473d}
+.ink-dots{display:inline-flex;padding:0 2px}
+.ink-dots i{width:10px;height:10px;border-radius:50%;margin-left:-2px;mix-blend-mode:multiply}
+.ink-dots i:nth-child(1){background:#ddb54b}.ink-dots i:nth-child(2){background:#e25737}.ink-dots i:nth-child(3){background:#223e65}
+.controls{border-top:2px solid var(--ink)}
+.controls section{padding:14px 0 15px;border-bottom:1px solid var(--line)}
+.controls section:first-of-type{padding-top:9px}
+.section-line{display:flex;align-items:center;justify-content:space-between;min-height:32px;gap:8px;margin-bottom:9px}
+.section-line h2{font-size:17px;font-weight:750;letter-spacing:.005em}
+.section-line .text-button,.ink-edit .text-button{color:var(--muted)}
+.section-line .text-button:hover,.ink-edit .text-button:hover{color:var(--fire)}
+.motifs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.motif{min-width:0;padding:0;text-align:left}
+.motif-art{position:relative;height:clamp(56px,5.2vw,86px);border:1px solid #c2c4b6;background:#f1eddc;overflow:hidden}
+.motif canvas{width:100%;height:100%;object-fit:cover;display:block}
+.motif b{display:block;font-size:13px;font-weight:550;margin-top:5px}
+.motif[aria-pressed=true] .motif-art{outline:2px solid var(--ink);outline-offset:-2px}
+.motif[aria-pressed=true] .motif-art:after{content:"✓";position:absolute;right:0;bottom:0;width:19px;height:18px;background:var(--ink);color:white;text-align:center;font:13px/18px var(--sans)}
+.motif[aria-pressed=true] b{font-weight:750}
+.motif:hover .motif-art{border-color:var(--ink)}
+.palette-wrap{position:relative}
+.palette-wrap:after{content:"";position:absolute;pointer-events:none;right:4px;top:12px;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.palette-wrap select{appearance:none;background:transparent;border:0;border-bottom:1px solid #b4b8ab;font-size:13px;padding:4px 20px 4px 5px;height:31px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.plate{position:relative;border:1px solid #b9bdb0;text-align:left;padding:0 0 5px;background:var(--stock)}
+.plate:hover{border-color:var(--ink)}
+.plate[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.plate .swatch{display:block;background:var(--swatch);height:23px;margin:3px 3px 4px}
+.plate-info{display:flex;align-items:center;justify-content:space-between;padding:0 6px;gap:3px}
+.plate-info strong{font-size:13px;font-weight:700}.plate-no{font:11px var(--mono);color:var(--muted)}
+.plate.off .swatch{opacity:.23;background-image:repeating-linear-gradient(120deg,transparent 0 5px,#555 5px 6px)}
+.ink-edit{margin-top:7px;display:flex;align-items:center;justify-content:space-between;min-height:30px}
+.ink-picker{display:flex;align-items:center;gap:7px;font:12px var(--mono);cursor:pointer}
+.picker-chip{position:relative;width:18px;height:18px;border:1px solid #8a8c80;display:block;overflow:hidden}
+.picker-chip input{position:absolute;width:32px;height:32px;left:-7px;top:-7px;padding:0;border:0}
+.ink-edit .text-button{font-size:12px}
+.ink-edit .icon,.section-line .icon{width:15px;height:15px}
+.slider-row{display:grid;grid-template-columns:54px minmax(50px,1fr) 54px;gap:12px;align-items:center;min-height:33px;font-size:13px}
+.slider-row em{font:11px var(--mono);color:#656a5d;margin-left:3px}
+output{font:12px var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{appearance:none;width:100%;background:transparent;height:24px;margin:0;accent-color:var(--ink);display:block}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#b9bdb0}
+input[type=range]::-moz-range-track{height:3px;background:#b9bdb0}
+input[type=range]::-webkit-slider-thumb{appearance:none;height:15px;width:11px;margin-top:-6px;border:1px solid var(--ink);background:var(--ink);border-radius:1px}
+input[type=range]::-moz-range-thumb{height:14px;width:10px;border:1px solid var(--ink);background:var(--ink);border-radius:1px}
+.slider-row input{background:linear-gradient(#999f91,#999f91) center/1px 10px no-repeat}
+.controls .grain-section{padding-bottom:12px}
+.grain-section .section-line{margin-bottom:1px}.range-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+dialog{background:var(--stock);color:var(--ink);padding:0;border:1px solid var(--ink);width:min(620px,calc(100% - 30px));max-height:88dvh;box-shadow:0 15px 75px #1115}
+dialog::backdrop{background:#20282076}
+body:has(dialog[open]){overflow:hidden}
+.dialog-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;min-height:57px;padding:0 18px 0 22px;background:var(--stock);border-bottom:1px solid var(--rule)}
+.dialog-top h2{font-size:20px}
+#dialog-body{padding:22px}
+.manual{display:grid;gap:16px;padding:0;margin:0;list-style:none;counter-reset:steps}
+.manual li{position:relative;counter-increment:steps;padding-left:38px;font-size:15px;line-height:1.7;color:var(--muted)}
+.manual li:before{content:"0" counter(steps);position:absolute;left:0;top:4px;color:var(--fire);font:700 13px var(--mono)}.manual strong{display:block;color:var(--ink);font-size:16px}
+.blank-gallery{padding:25px 5px 35px;text-align:center;line-height:1.8;color:var(--muted)}.blank-gallery b{display:block;font-size:19px;color:var(--ink)}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 15px}
+.gallery-item{border-top:1px solid var(--rule);padding-top:8px;min-width:0}
+.gallery-open{display:block;padding:0;text-align:left;width:100%}
+.gallery-open canvas{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:7px}
+.gallery-item strong{font-size:15px;margin-right:5px}.gallery-item small{font:11px var(--mono);color:var(--muted)}
+.gallery-item .remove{font-size:12px;color:var(--muted);padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.zoom-dialog{width:max-content;max-width:calc(100vw - 20px);max-height:96dvh}
+.zoom-dialog #dialog-body{padding:10px;background:#d1d4c8}
+.zoom-canvas{display:block;height:min(81dvh,950px);width:auto;max-width:100%;object-fit:contain}
+#notice{position:fixed;bottom:25px;left:50%;transform:translate(-50%,10px);visibility:hidden;opacity:0;padding:10px 18px;background:var(--ink);color:white;font-size:14px;line-height:1.5;box-shadow:0 3px 12px #2222;transition:opacity .14s,transform .14s;z-index:5;max-width:90vw;text-align:center}
+#notice.show{transform:translate(-50%,0);visibility:visible;opacity:1}
+@media(min-width:1550px){.intro{margin-top:42px;margin-bottom:34px}.controls section{padding-top:19px;padding-bottom:22px}.motif-art{height:90px}}
+@media(max-width:900px){.mast-inner,main{width:calc(100% - 44px)}.workbench{gap:20px;grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr)}.intro{margin:24px 0}.stage{min-height:400px;height:47vw;padding:24px 19px}.btn{padding:0 12px}.intro p{max-width:370px}}
+@media(max-width:700px){.mast-inner,main{width:calc(100% - 32px)}.mast-inner{height:61px;gap:20px}.brand{gap:7px}.brand-text b{font-size:17px}.brand-text small{font-size:8px}.logomark{width:32px;height:32px}nav{gap:15px}nav a,nav button,.guide{font-size:13px}.guide{gap:5px}.guide .icon{width:15px}.intro{display:block;margin:23px 0 17px}.intro h1{font-size:39px}.intro p{font-size:14px;max-width:none}.actions{margin-top:14px}.btn{min-height:38px;font-size:13px}.workbench{grid-template-columns:minmax(0,1fr);gap:22px}.stage{height:clamp(335px,92vw,515px);min-height:0;padding:21px 15px 21px 21px}.motif-art{height:clamp(58px,15vw,95px)}.controls{padding-bottom:6px}.controls section{padding:12px 0 14px}.section-line h2{font-size:17px}.plates .swatch{height:28px}.slider-row{min-height:40px}.bench-bar{min-height:36px}}
+@media(max-width:385px){.mast-inner{gap:11px}nav{gap:10px}.guide .icon{display:none}.brand-text small{letter-spacing:.03em}.gallery-grid{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.mini-proof{display:none}
+.separations{margin-top:15px;display:flex;align-items:center;gap:9px;width:100%;padding:12px 14px;background:#e9eae0;border:1px solid #adb3a3;text-align:left}
+.separations:hover{background:#dee2d4;border-color:var(--rule)}
+.separations strong{font-size:13px}.separations small{margin-left:auto;color:var(--muted);font:11px var(--mono);letter-spacing:.03em}
+.brand,nav a,nav button,.guide{white-space:nowrap;flex-shrink:0}
+@media(max-width:700px){
+  .mast-inner{gap:clamp(9px,3.2vw,20px)}nav{gap:clamp(11px,2.8vw,17px)}
+  .guide{font-size:0;width:34px;height:36px;gap:0}.guide .icon{width:19px;height:19px;display:block}
+  .mini-proof:not([hidden]){position:fixed;display:flex;align-items:center;left:0;right:0;top:0;z-index:3;width:100%;padding:6px 16px;gap:12px;background:#ebede3;border-bottom:1px solid var(--rule);box-shadow:0 3px 9px #32382522;text-align:left}
+  .mini-proof canvas{width:65px;height:82px;display:block;border:1px solid #b5b6a7}
+  .mini-proof b,.mini-proof small{display:block}.mini-proof b{font-size:15px}
+  .mini-proof small{margin-top:4px;color:var(--muted);font-size:12px}.mini-proof .icon{margin-left:auto}
+  body:has(dialog[open]) .mini-proof{display:none}
+  .controls :is(input,button,select){scroll-margin-top:105px}
+}
+
+</style>
+  
+  
+  
+  
+  
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-press" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c4-1 6-1 9 1 3-2 5-2 9-1v14c-4-1-6-1-9 1-3-2-5-2-9-1zM12 6v14"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 4h16v4H4zM6 8v12h12V8M10 12h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 5.4a12 12 0 0 1 2-.4c6 0 10 7 10 7a25 25 0 0 1-4 4M6.2 6.6A24 24 0 0 0 2 12s4 7 10 7a10 10 0 0 0 4-1"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3-1 4-3m4-5c1-2 2-2 4-2h3m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M3 7h14v14M7 3v14h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M3 10h11a6 6 0 0 1 0 12M3 10l5-5m-5 5 5 5" transform="translate(1 -2)"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  </defs>
+</svg>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="brand" href="#bench" aria-label="叠色印务工作台">
+      <svg class="logomark" viewBox="0 0 44 44" aria-hidden="true"><path fill="#d9a42d" d="m4 24 15-16 15 16-15 12z"/><path fill="#f0492c" d="m11 19 15-16 15 16-15 13z"/><path fill="#263852" d="m10 28 15-15 16 15-16 13z"/><path fill="#f56a42" d="m14 20 10-11 6 6-10 11z"/><path fill="#402a35" d="m17 21 8-8 11 10-8 7z"/></svg>
+      <span class="brand-text"><b>叠色印务</b><small>OVERPRINT STUDIO</small></span>
+    </a>
+    <nav aria-label="工作室导航"><a class="nav-active" href="#bench" aria-current="page">印刷台</a><button id="open-gallery" type="button">印样册 <span id="gallery-count" class="nav-count">0</span></button></nav>
+    <button id="open-manual" class="text-button guide" type="button" aria-label="印刷手册" title="印刷手册"><svg class="icon"><use href="#i-book"/></svg>印刷手册</button>
+  </div>
+</header>
+<main id="bench">
+  <section class="intro">
+    <div><div class="kicker"><i></i>RISOGRAPH SIMULATOR</div><h1>套色工作台<span class="title-stop" aria-hidden="true">.</span></h1><p>选一张原稿，移动三块色版，看看油墨在纸上交叠的地方。</p></div>
+    <div class="actions"><button id="save-proof" class="btn" type="button"><svg class="icon"><use href="#i-archive"/></svg>保存印样</button><button id="export" class="btn primary" type="button"><svg class="icon"><use href="#i-download"/></svg><span>导出 PNG</span></button></div>
+  </section>
+  <div class="workbench">
+    <section class="preview" aria-label="印样预览">
+      <div class="bench-bar"><h2><span class="registration" aria-hidden="true">⊙</span> 印样预览</h2><span class="proof-id">PROOF <b id="serial">0327</b></span><button id="zoom" class="icon-button" type="button" aria-label="放大印样" title="放大印样"><svg class="icon"><use href="#i-expand"/></svg></button></div>
+      <div class="stage">
+        <div class="ruler-x" aria-hidden="true"></div><div class="ruler-y" aria-hidden="true"></div>
+        <div class="screw nw" aria-hidden="true"></div><div class="screw ne" aria-hidden="true"></div><div class="screw sw" aria-hidden="true"></div><div class="screw se" aria-hidden="true"></div>
+        <div class="paper"><canvas id="proof" width="600" height="760" role="img" aria-label="锦鲤洄游的三色套印预览"></canvas></div>
+      </div>
+      <div class="bench-foot"><span class="ink-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="print-mode">三色叠印</span><span class="dimensions">2400 × 3040 PX</span></div>
+    </section>
+    <aside class="controls" aria-label="印刷控制">
+      <button class="mini-proof" id="mini-proof" type="button" aria-label="放大实时印样" hidden><canvas width="120" height="152" aria-hidden="true"></canvas><span><b>实时印样</b><small id="mini-label"></small></span><svg class="icon"><use href="#i-zoom"/></svg></button>
+      <section class="source-section">
+        <div class="section-line"><h2>原稿</h2><button id="new-seed" class="text-button" type="button"><svg class="icon"><use href="#i-shuffle"/></svg>换一稿</button></div>
+        <div id="motifs" class="motifs" role="group" aria-label="选择原稿"></div>
+      </section>
+      <section class="plates-section">
+        <div class="section-line"><h2>油墨色版</h2><label class="palette-wrap"><span class="sr-only">油墨配色</span><select id="palette"><option value="original">经典三色</option><option value="tide">潮汐蓝调</option><option value="orchid">兰紫夜色</option><option value="custom" hidden>自选油墨</option></select></label></div>
+        <div id="plates" class="plates" role="group" aria-label="选择要调整的色版"></div>
+        <div class="ink-edit"><label class="ink-picker" title="选择这块色版的油墨颜色"><span class="picker-chip"><input id="ink-color" aria-label="自选当前油墨颜色" type="color"></span><span id="ink-value"></span></label><button id="visible" type="button" class="text-button"><svg class="icon"><use href="#i-eye"/></svg><span>色版可见</span></button></div>
+      </section>
+      <section class="register-section">
+        <div class="section-line"><h2>套印偏移</h2><button id="reset-offset" type="button" class="text-button"><svg class="icon"><use href="#i-back"/></svg>归零</button></div>
+        <label class="slider-row"><span>水平 <em>X</em></span><input id="offset-x" aria-label="水平偏移" type="range" min="-12" max="12" step="1"><output id="x-value" for="offset-x"></output></label>
+        <label class="slider-row"><span>垂直 <em>Y</em></span><input id="offset-y" aria-label="垂直偏移" type="range" min="-12" max="12" step="1"><output id="y-value" for="offset-y"></output></label>
+      </section>
+      <section class="grain-section"><div class="section-line"><h2><label for="grain">纸墨颗粒</label></h2><output id="grain-value" for="grain"></output></div><input id="grain" type="range" min="0" max="100" step="1"><div class="range-ends"><span>细腻</span><span>粗粝</span></div></section>
+      <button id="separations" class="separations" type="button"><svg class="icon"><use href="#i-press"/></svg><strong>导出黑白分色版</strong><small>3 × PNG / ZIP</small></button>
+    </aside>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" type="button" class="icon-button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="dialog-body"></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 以绘制套印作品。</noscript>
+<script>
+/* A three-block koi woodcut. Plate coordinates are shared with the print bed. */
+(() => {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const clamp = (n,lo,hi) => Math.max(lo,Math.min(n,hi));
+  const lerp = (a,b,t) => a+(b-a)*t;
+  const pair = (a,b,t) => [lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
+
+  function random(x,y,z) {
+    let n = Math.imul(x+1,374761393) + Math.imul(y+1,668265263) + Math.imul(z+1,1619);
+    n = Math.imul(n ^ n >>> 13,1274126177);
+    return ((n ^ n >>> 16)>>>0)/4294967296;
+  }
+
+  // Interpolate through a cut edge, preserving every drafted point.
+  function curve(points,t) {
+    const max = points.length-1, position = clamp(t,0,1)*max;
+    const i = Math.min(max-1,Math.floor(position)), f = position-i, f2=f*f, f3=f2*f;
+    const a=points[Math.max(0,i-1)], b=points[i], c=points[i+1], d=points[Math.min(max,i+2)];
+    return [0,1].map(k => .5*((2*b[k])+(-a[k]+c[k])*f+
+      (2*a[k]-5*b[k]+4*c[k]-d[k])*f2+(-a[k]+3*b[k]-3*c[k]+d[k])*f3));
+  }
+
+  function smooth(points,closed=false) {
+    const p = new Path2D(), n=points.length;
+    p.moveTo(...points[0]);
+    for (let i=0;i<(closed?n:n-1);i++) {
+      const a=points[closed?(i-1+n)%n:Math.max(0,i-1)], b=points[i];
+      const c=points[(i+1)%n], d=points[closed?(i+2)%n:Math.min(n-1,i+2)];
+      p.bezierCurveTo(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,
+        c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6,...c);
+    }
+    if (closed) p.closePath();
+    return p;
+  }
+
+  function stroke(ctx,pts,width=1) {
+    ctx.lineWidth=width;
+    ctx.stroke(smooth(pts));
+  }
+
+  function inkOut(ctx,shape,rim=0) {
+    ctx.save(); ctx.globalCompositeOperation='destination-out';
+    ctx.fill(shape);
+    if (rim) { ctx.lineWidth=rim; ctx.stroke(shape); }
+    ctx.restore();
+  }
+
+  // First tancho has a long turned shoulder. The second fish turns below its tail.
+  const fishDrawings=[
+    {spine:[[123,116],[155,119],[211,134],[267,169],[310,220],[332,277],[327,334],[337,380],[371,410]],
+      mass:1.02, tailTwist:1,
+      spots:[
+        [[.01,-.42],[.037,-.77],[.09,-.85],[.133,-.56],[.143,-.12],[.16,.02],[.143,.43],[.112,.55],[.094,.77],[.05,.71],[.026,.42]],
+        [[.184,-1.1],[.223,-.82],[.215,-.52],[.258,-.44],[.258,-.06],[.285,.13],[.254,.42],[.29,.57],[.277,.92],[.294,1.12],[.403,1.16],[.413,.85],[.45,.61],[.43,.33],[.46,.12],[.42,-.05],[.446,-.39],[.422,-.64],[.396,-.55],[.365,-.78],[.355,-1.08]],
+        [[.489,-1.08],[.494,-.71],[.532,-.58],[.514,-.30],[.538,-.07],[.59,-.13],[.61,.17],[.658,.26],[.686,.02],[.677,-.24],[.725,-.32],[.755,-.68],[.733,-1.14]],
+        [[.736,.98],[.748,.48],[.792,.25],[.784,-.03],[.829,-.27],[.859,-.11],[.885,-.43],[.948,-.42],[.96,.08],[.913,.41],[.925,.89],[.894,1.12]],
+        [[.477,.70],[.488,.57],[.505,.60],[.514,.81],[.495,.95],[.482,.89]]
+      ]},
+    {spine:[[470,518],[436,534],[389,530],[330,507],[278,467],[236,415],[209,354],[177,310],[141,289]],
+      mass:1.05, tailTwist:-1,
+      spots:[
+        [[.017,-.62],[.056,-.97],[.108,-1.12],[.143,-.80],[.124,-.55],[.157,-.43],[.138,-.17],[.10,-.28],[.072,-.05],[.039,-.18]],
+        [[.194,-.91],[.235,-1.1],[.341,-1.13],[.36,-.74],[.409,-.61],[.419,-.27],[.4,-.13],[.428,.18],[.398,.52],[.412,.74],[.379,.99],[.316,.89],[.314,.59],[.289,.47],[.3,.15],[.26,.05],[.25,-.27],[.215,-.35]],
+        [[.459,.99],[.463,.64],[.492,.49],[.481,.20],[.521,.11],[.543,-.11],[.584,-.19],[.594,-.48],[.643,-.57],[.655,-.27],[.69,-.10],[.675,.24],[.699,.49],[.663,.85],[.681,1.14]],
+        [[.737,-1.1],[.757,-.66],[.784,-.75],[.799,-.34],[.835,-.43],[.842,-.12],[.899,.02],[.918,-.16],[.954,-.30],[.98,-.72],[.981,-1.1]],
+        [[.70,.10],[.713,-.08],[.738,-.09],[.742,.14],[.722,.24]],
+        [[.15,.46],[.165,.32],[.185,.4],[.184,.59],[.164,.66]]
+      ]}
+  ];
+
+  const widths = [[0,0],[.009,12],[.028,22],[.065,29],[.12,35],[.20,40],
+    [.31,46],[.41,47],[.53,43],[.65,35],[.77,25],[.88,15],[.96,8.5],[1,6.7]];
+
+  function halfWidth(t) {
+    for (let i=1;i<widths.length;i++) {
+      const [bt,bw]=widths[i];
+      if (t<=bt) {
+        const [at,aw]=widths[i-1];
+        return lerp(aw,bw,(t-at)/(bt-at));
+      }
+    }
+    return widths.at(-1)[1];
+  }
+
+  function anatomy(spec) {
+    function frame(t) {
+      const p=curve(spec.spine,t), l=curve(spec.spine,t-.001), r=curve(spec.spine,t+.001);
+      const dx=r[0]-l[0], dy=r[1]-l[1], len=Math.hypot(dx,dy) || 1;
+      return {x:p[0],y:p[1],dx:dx/len,dy:dy/len,nx:-dy/len,ny:dx/len};
+    }
+    function at(t,v=0) {
+      t=clamp(t,0,1);
+      const a=frame(t), w=halfWidth(t)*spec.mass;
+      return [a.x+a.nx*w*v,a.y+a.ny*w*v];
+    }
+    function world(frame,along,normal) {
+      return [frame.x+frame.dx*along+frame.nx*normal,frame.y+frame.dy*along+frame.ny*normal];
+    }
+    const edge=[];
+    for (let i=0;i<=110;i++) edge.push(at(i/110,-1));
+    for (let i=110;i>0;i--) edge.push(at(i/110,1));
+    const body=smooth(edge,true);
+    return {at,frame,world,body};
+  }
+
+  function decal(fish,coords,seed,id) {
+    return smooth(coords.map(([t,v],i) => fish.at(t+(random(i,id,seed)-.5)*.014,
+      v+(random(id,i+7,seed)-.5)*.07)),true);
+  }
+
+  function drawFin(ctx,plate,fish,spec,attach,sign,factor,kind) {
+    const f=fish.frame(attach), w=halfWidth(attach)*spec.mass;
+    const p=(x,y)=>fish.world(f,x*factor,(w+y*factor)*sign);
+    const fan = [[-19,-9],[-13,3],[-8,17],[4,36],[18,51],[35,57],
+      [43,56],[47,51],[49,45],[45,33],[41,21],[37,8],[40,-7]];
+    const shape=smooth(fan.map(a=>p(...a)),true);
+    inkOut(ctx,shape,4.0);
+    if (plate===0) {
+      ctx.fill(shape);
+      const light=smooth([p(-7,8),p(9,31),p(25,47),p(40,54),p(30,46),p(9,28)],true);
+      inkOut(ctx,light);
+    } else if (plate===1 && kind==='pectoral') {
+      ctx.fill(smooth([p(-13,-5),p(-7,8),p(-2,11),p(4,12),p(12,22),p(15,14),p(20,13),p(22,6),p(30,6),p(30,-6)],true));
+    } else if (plate===2) {
+      ctx.lineWidth=1.35; ctx.stroke(shape);
+      for(let i=0;i<12;i++) {
+        const a=i/11;
+        const end = curve(fan.slice(4,13),a);
+        const sx=lerp(-15,23,a), sy=lerp(-4,-3,a);
+        const dx=end[0]-sx, dy=end[1]-sy;
+        stroke(ctx,[p(sx,sy),p(sx+dx*.39-2,sy+dy*.44),p(sx+dx*.76-1,sy+dy*.80),p(end[0]-1,end[1]-1)],i===0?1.5:.84);
+        if (i%2===0) stroke(ctx,[p(sx+dx*.44,sy+dy*.50),p(sx+dx*.75+1,sy+dy*.78),p(end[0]+1,end[1]-2)],.55);
+      }
+      ctx.fill(smooth([p(-17,-7),p(-7,1),p(5,9),p(3,6),p(16,9),p(16,5),p(26,6),p(35,-4)],true));
+    }
+  }
+
+  function drawTail(ctx,plate,fish,spec,id) {
+    const f=fish.frame(1), flip=spec.tailTwist;
+    const p=(x,y)=>fish.world(f,x,y*flip);
+    const outer=[[-8,-7],[4,-8],[16,-15],[29,-28],[52,-37],[76,-37],[91,-43],
+      [85,-30],[78,-17],[69,-6],[51,4],[46,8],[57,13],[70,21],[78,35],[90,50],
+      [74,47],[59,43],[46,37],[29,25],[15,13],[0,7],[-8,7]];
+    const outline=smooth(outer.map(a=>p(...a)),true);
+    inkOut(ctx,outline,4);
+    if (plate===0) {
+      ctx.fill(outline);
+      inkOut(ctx,smooth([p(9,-5),p(33,-17),p(58,-24),p(83,-37),p(60,-21),p(33,-13)],true));
+    }
+    if (plate===1) {
+      ctx.fill(smooth([p(-7,-6),p(6,-8),p(20,-15),p(33,-16),p(28,-10),p(36,-7),
+        p(22,-2),p(31,3),p(25,7),p(37,15),p(27,17),p(14,11),p(1,6),p(-7,6)],true));
+      if(id===1) ctx.fill(smooth([p(46,36),p(57,37),p(73,44),p(77,47),p(62,43)],true));
+    }
+    if (plate===2) {
+      ctx.lineWidth=1.7; ctx.stroke(outline);
+      const tips=[[[91,-43],[85,-30],[78,-17],[69,-6],[53,3]],
+        [[50,10],[63,16],[72,24],[80,38],[90,50]]];
+      for(let j=0;j<2;j++) {
+        for(let i=0;i<12;i++) {
+          const a=i/11, end=curve(tips[j],a), sy=j ? lerp(0,5.5,a) : lerp(-6,0,a);
+          const bend=j?-.8:-6*(1-a);
+          stroke(ctx,[p(0,sy),p(17,sy+end[1]*.18+bend),p(end[0]*.57,end[1]*.66+bend),
+            p(end[0]*.83,end[1]*.80+bend*.5),p(end[0]-1,end[1])],i%4===0?1.22:.72);
+        }
+      }
+      stroke(ctx,[p(7,-6),p(22,-15),p(38,-28),p(66,-34)],1.9);
+    }
+  }
+
+  function drawScales(ctx,fish,id,seed) {
+    const {at}=fish;
+    // Staggered rows lie against the turned flanks. The open sides face the head.
+    const rows=28;
+    for (let row=0;row<rows;row++) {
+      const u=.232+row*.0245;
+      const count=Math.max(4,Math.round(halfWidth(u)/5.4));
+      const gap=2/count;
+      for (let col=-1;col<count+1;col++) {
+        const v=-1+(col+.50+(row%2)*.49)*gap;
+        if (Math.abs(v)>1.05) continue;
+        const r=random(row,col+2,seed+id*71);
+        if (r<.13 || (r<.34 && Math.abs(v)<.34)) continue;
+        const s=u+.017*Math.pow(Math.abs(v),1.5);
+        const dv=gap*.48, ds=.020*(1-.30*Math.abs(v));
+        const l=v-dv, right=v+dv;
+        stroke(ctx,[at(s,l),at(s+ds*.70,v-dv*.67),at(s+ds,v),
+          at(s+ds*.79,v+dv*.62),at(s+.0015,right)],r>.77||Math.abs(v)>.67 ? 1.05 : .74);
+        if (r>.51 && (Math.abs(v)>.42 || row<7)) {
+          stroke(ctx,[at(s+.003,v-dv*.88),at(s+ds*.55,v-dv*.48),at(s+ds*.65,v-dv*.08)],.52);
+        }
+      }
+    }
+    // Broken lateral line running under the scale courses.
+    for (let i=0;i<21;i++) {
+      const t=.245+i*.031;
+      const v=.5+.07*Math.sin(i*.23);
+      stroke(ctx,[at(t,v),at(t+.009,v+.016),at(t+.015,v+.008)],1.3);
+    }
+  }
+
+  function head(ctx,fish,id) {
+    const {at,frame,world}=fish;
+    for (const sign of [-1,1]) {
+      const side=(a,b)=>at(a,b*sign);
+      // Operculum opens toward the pectoral fin.
+      ctx.fill(smooth([side(.10,.91),side(.135,.88),side(.168,.75),side(.205,.62),
+        side(.222,.31),side(.218,.14),side(.224,.24),side(.229,.40),side(.213,.69),
+        side(.196,.89),side(.166,.96)],true));
+      stroke(ctx,[side(.109,.80),side(.145,.76),side(.167,.64),side(.183,.53)],1.15);
+      stroke(ctx,[side(.155,.43),side(.179,.47),side(.198,.38),side(.206,.27)],.84);
+      // Short engraved incisions turn the cheek around its bony plate.
+      for (let i=0;i<5;i++) {
+        const u=.112+i*.013, v=.64-i*.031;
+        stroke(ctx,[side(u,v),side(u+.007,v-.055),side(u+.010,v-.12)],.62+i*.045);
+      }
+      stroke(ctx,[side(.045,.44),side(.056,.48),side(.063,.58)],.76);
+      stroke(ctx,[side(.02,.70),side(.041,.69),side(.049,.76)],.64);
+      // Elliptical eye socket and a gouged paper glint.
+      const eye=side(.073,.80), a=frame(.073);
+      ctx.save(); ctx.translate(...eye); ctx.rotate(Math.atan2(a.dy,a.dx)+.23*sign);
+      const socket = new Path2D(); socket.ellipse(0,0,6.3,3.7,0,0,TAU);
+      inkOut(ctx,socket,1.5);
+      ctx.lineWidth=1.4; ctx.stroke(socket);
+      const pupil=new Path2D(); pupil.ellipse(-.8,.05,3.4,2.8,0,0,TAU); ctx.fill(pupil);
+      const glint=new Path2D(); glint.arc(-1.64,-.82,.76,0,TAU); inkOut(ctx,glint);
+      stroke(ctx,[[-7,-.6*sign],[-3,-4.25*sign],[1.6,-4.8*sign],[6.8,-2.1*sign]],1.2);
+      ctx.restore();
+      const nosePoint=side(.027,.46);
+      const nostril=new Path2D(); nostril.ellipse(...nosePoint,1.4,1.0,0,0,TAU);ctx.fill(nostril);
+      stroke(ctx,[side(.023,.25),side(.026,.35),side(.039,.45)],.85);
+      // Barbels spring from the mouth corners and taper in cross section.
+      const root=side(.027,.85), f=frame(.023);
+      const w=(x,y)=>[root[0]+f.dx*x+f.nx*y*sign,root[1]+f.dy*x+f.ny*y*sign];
+      const tilt=id?1:-1;
+      ctx.fill(smooth([w(0,0),w(-7,3.6),w(-13,9.4),w(-21,12.5+tilt),
+        w(-27,10.8+tilt),w(-30,8+tilt),w(-25,11.2+tilt),w(-19,11.7+tilt),
+        w(-13,8.1),w(-6,2.1),w(.8,-1.15)],true));
+      stroke(ctx,[side(.013,.72),side(.019,.91),side(.033,.97)],1.55);
+    }
+    const f=frame(.002), p=(x,y)=>world(f,x,y);
+    ctx.fill(smooth([p(1.1,-9.4),p(-.5,-4),p(.4,0),p(-.5,4.2),p(1.1,9.4),
+      p(-1.6,4.2),p(-1.7,-4.2)],true));
+  }
+
+  function dorsal(ctx,plate,fish) {
+    const {at}=fish;
+    const points=[[.31,-.05],[.341,-.20],[.375,-.29],[.40,-.26],[.427,-.29],
+      [.453,-.26],[.489,-.30],[.525,-.25],[.557,-.28],[.594,-.25],[.623,-.27],
+      [.652,-.22],[.69,-.24],[.741,-.17],[.717,-.06],[.618,.005],[.505,.018],[.4,.034],[.321,.025]];
+    const fin=smooth(points.map(k=>at(...k)),true);
+    if (plate===0) { inkOut(ctx,fin); ctx.fill(fin); }
+    if (plate===1) inkOut(ctx,fin);
+    if (plate===2) {
+      inkOut(ctx,fin,1.5);
+      ctx.lineWidth=1.05;ctx.stroke(fin);
+      for(let i=0;i<24;i++) {
+        const t=.334+i*.015;
+        const height=Math.min((t-.31)*7,.25,(.754-t)*1.8);
+        stroke(ctx,[at(t,.004),at(t+.011,-height*.45),at(t+.029,-height*.89)],i%4===0?1.18:.67);
+      }
+      stroke(ctx,[at(.326,.025),at(.408,.042),at(.513,.022),at(.627,-.003),at(.716,-.065)],1.8);
+    }
+  }
+
+  const darkPatches=[
+    [[[.361,-1.05],[.385,-.77],[.399,-.83],[.423,-.69],[.436,-.79],[.461,-.73],[.488,-.96],[.487,-1.13]],
+      [[.598,.99],[.628,.81],[.648,.86],[.677,.70],[.705,.76],[.729,.68],[.748,.86],[.739,1.09]]],
+    [[[.221,.96],[.246,.78],[.24,.57],[.266,.47],[.287,.51],[.292,.66],[.315,.67],[.332,.83],[.353,.79],[.363,1.08]],
+      [[.523,-1.1],[.537,-.74],[.557,-.72],[.565,-.45],[.584,-.42],[.603,-.61],[.62,-.56],[.641,-.77],[.666,-.71],[.687,-1.1]],
+      [[.808,.99],[.82,.64],[.834,.60],[.839,.38],[.857,.40],[.872,.28],[.89,.46],[.922,.52],[.937,.85],[.93,1.08]]]
+  ];
+
+  function paintFish(ctx,spec,plate,id,seed) {
+    const fish=anatomy(spec), {at,body}=fish;
+    drawTail(ctx,plate,fish,spec,id);
+    for(const sign of [-1,1]) {
+      drawFin(ctx,plate,fish,spec,.68,sign,.47,'pelvic');
+      drawFin(ctx,plate,fish,spec,.258,sign,sign===spec.tailTwist?1.02:.92,'pectoral');
+    }
+    inkOut(ctx,body,3.2);
+    ctx.save(); ctx.clip(body);
+    if (plate===0) {
+      if (id===0) {
+        ctx.fill(body);
+        // Paper flashes along the left cheek and shoulder.
+        const flashes=[[[.018,.40],[.041,.22],[.074,.26],[.117,.08],[.164,.04],[.185,.2],[.164,.48],[.119,.62],[.086,.9],[.045,.86]],
+          [[.229,-.91],[.273,-.76],[.342,-.8],[.43,-.92],[.487,-.79],[.547,-.83],[.613,-.98],[.662,-1.12],[.247,-1.14]]];
+        flashes.forEach((points,i)=>inkOut(ctx,decal(fish,points,seed,20+i)));
+      } else {
+        ctx.fill(decal(fish,[[.005,-.89],[.066,-.78],[.126,-.56],[.194,-.59],[.254,-.43],
+          [.359,-.59],[.458,-.35],[.557,-.41],[.682,-.1],[.81,-.08],[.92,.2],[1,.19],[1,-1.14],[.03,-1.15]],seed,22));
+        ctx.fill(decal(fish,[[.13,.91],[.21,.74],[.33,.71],[.47,.9],[.62,.78],[.71,.91],[.8,1.1],[.13,1.12]],seed,23));
+      }
+    }
+    if (plate===1) spec.spots.forEach((points,i)=>ctx.fill(decal(fish,points,seed,30+i)));
+    if (plate===2) {
+      drawScales(ctx,fish,id,seed);
+      darkPatches[id].forEach((points,i)=>{
+        const patch=decal(fish,points,seed,60+i);
+        ctx.fill(patch);
+        // A few reverse cuts carry the scales into the deep pigment on the flank.
+        ctx.save(); ctx.clip(patch); ctx.globalCompositeOperation='destination-out';
+        const sign=points[0][1]>0?1:-1;
+        for (let k=0;k<8;k++) {
+          const s=points[0][0]+.014+k*.017;
+          const v=(.71+.12*(k%2))*sign;
+          stroke(ctx,[at(s,v),at(s+.008,v+.048*sign),at(s+.014,v+.058*sign)],.72);
+        }
+        ctx.restore();
+      });
+      // Slender belly strokes turn into a dark edge near the foreshortened shoulder.
+      for(const sign of [-1,1]) {
+        for(let i=0;i<34;i++) {
+          const t=.20+i*.021, r=random(i,id+31,seed);
+          if (r<.23) continue;
+          stroke(ctx,[at(t,sign*.967),at(t+.012,sign*(.88+r*.037)),at(t+.025,sign*(.858+r*.075))],r>.58?.98:.64);
+        }
+      }
+    }
+    dorsal(ctx,plate,fish);
+    ctx.restore();
+    if (plate===2) {
+      ctx.lineWidth=1.72; ctx.stroke(body);
+      ctx.fill(smooth([at(.057,.988),at(.128,.985),at(.254,.984),at(.397,.996),at(.494,.982),
+        at(.456,.962),at(.364,.944),at(.277,.936),at(.193,.92),at(.124,.94)],true));
+      head(ctx,fish,id);
+    }
+  }
+
+  const currents=[
+    {p:[[-40,27],[43,32],[111,18],[187,-6],[253,-23]],n:5,g:5,inks:[0,2]},
+    {p:[[210,-24],[271,20],[345,40],[429,34],[527,9],[625,13]],n:9,g:5.3,inks:[0,2]},
+    {p:[[368,-15],[382,21],[423,45],[484,56],[549,49],[611,28]],n:4,g:5,inks:[0]},
+    {p:[[611,59],[558,76],[509,89],[477,113],[472,139],[495,153],[518,148],[531,133],[523,123],[508,129]],n:5,g:4.2,inks:[0,2]},
+    {p:[[643,98],[578,104],[551,130],[540,161],[510,181],[473,178],[450,161]],n:4,g:5.2,inks:[0]},
+    {p:[[-31,224],[28,202],[65,186],[87,161],[85,136],[69,127],[57,138],[65,148]],n:4,g:4.8,inks:[0,2]},
+    {p:[[-45,365],[21,347],[68,349],[119,373],[149,414],[164,459],[153,494],[127,506],[102,497],[95,478],[103,464],[117,467]],n:5,g:4.5,inks:[0,2]},
+    {p:[[-23,403],[32,386],[81,398],[114,428],[124,448]],n:4,g:4.5,inks:[0]},
+    {p:[[635,223],[585,227],[553,249],[532,285],[522,335],[500,365],[471,375],[446,369]],n:6,g:4.5,inks:[0,2]},
+    {p:[[623,351],[595,360],[574,382],[564,412],[576,441],[600,450],[627,444]],n:5,g:5.5,inks:[0]},
+    {p:[[-37,585],[25,553],[80,543],[144,546],[210,571],[259,606],[307,629],[371,644],[447,637],[499,607]],n:6,g:5,inks:[0,2]},
+    {p:[[-31,632],[15,603],[86,587],[138,596],[181,618],[212,656]],n:5,g:5.6,inks:[0]},
+    {p:[[433,678],[494,650],[528,610],[555,565],[587,543],[620,541]],n:6,g:4.7,inks:[0,2]},
+    {p:[[290,291],[262,296],[249,310],[250,328],[262,337],[280,331],[281,321],[273,319]],n:3,g:3.8,inks:[0]}
+  ];
+
+  function water(ctx,plate,seed) {
+    if (plate===1) return;
+    currents.forEach((c,id)=>{
+      if (!c.inks.includes(plate)) return;
+      for(let k=0;k<c.n;k++) {
+        if (plate===2 ? (k!==1 && !(id%3===0 && k===c.n-1)) : k===1 && c.inks.includes(2)) continue;
+        const pts=[], steps=Math.max(32,c.p.length*8);
+        const start=random(k,id,seed)*.09, end=1-random(id,k+21,seed)*.12;
+        for(let i=0;i<=steps;i++) {
+          const t=lerp(start,end,i/steps), p=curve(c.p,t);
+          const a=curve(c.p,t-.003), b=curve(c.p,t+.003);
+          const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;
+          const spacing=.33+.68*Math.sin(Math.PI*t)**.5;
+          const off=(k-(c.n-1)*.5)*c.g*spacing+2.2*Math.sin(t*9+id+seed*.00007);
+          pts.push([p[0]-dy/len*off,p[1]+dx/len*off]);
+        }
+        if(plate===2) {
+          // Broken dark accents keep these long cuts behind the fish.
+          const first=Math.floor(steps*(.11+random(k,id,222)*.16));
+          stroke(ctx,pts.slice(first,Math.floor(steps*.64)),.88);
+          if(id%2===0) stroke(ctx,pts.slice(Math.floor(steps*.73),steps),.70);
+        } else stroke(ctx,pts,k%4===0?1.75:1.14);
+      }
+    });
+  }
+
+  window.KoiArtwork=function(ctx,plateIndex,seed=0) {
+    if (plateIndex<0 || plateIndex>2) return;
+    let s=Number(seed);
+    if(!Number.isFinite(s)) s=Array.from(String(seed)).reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0);
+    s=s|0;
+    ctx.save();
+    ctx.strokeStyle='#000'; ctx.fillStyle='#000'; ctx.lineCap='round'; ctx.lineJoin='round';
+    const bounds=new Path2D(); bounds.rect(0,0,600,650); ctx.clip(bounds);
+    water(ctx,plateIndex,s);
+    fishDrawings.forEach((spec,id)=>paintFish(ctx,spec,plateIndex,id,s));
+    ctx.restore();
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+
+  function random(seed) {
+    let value = seed >>> 0;
+    return function () {
+      value += 0x6d2b79f5;
+      let n = Math.imul(value ^ (value >>> 15), 1 | value);
+      n ^= n + Math.imul(n ^ (n >>> 7), 61 | n);
+      return ((n ^ (n >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function setup(ctx) {
+    ctx.save();
+    ctx.fillStyle = '#000';
+    ctx.strokeStyle = '#000';
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+  }
+
+  function path(ctx, points) {
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+  }
+
+  function polygon(ctx, points) {
+    path(ctx, points);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function line(ctx, points, weight) {
+    path(ctx, points);
+    ctx.lineWidth = weight;
+    ctx.stroke();
+  }
+
+  function skyline(anchors, roughness, rng) {
+    const points = [anchors[0]];
+    for (let i = 1; i < anchors.length; i++) {
+      const [x0, y0] = anchors[i - 1];
+      const [x1, y1] = anchors[i];
+      const count = Math.max(2, Math.round((x1 - x0) / 5));
+      let offset = 0;
+      for (let j = 1; j <= count; j++) {
+        const t = j / count;
+        offset = offset * 0.4 + (rng() - 0.5) * roughness;
+        points.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + Math.sin(Math.PI * t) * offset]);
+      }
+    }
+    return points;
+  }
+
+  function band(ctx, upper, lower) {
+    polygon(ctx, upper.concat(lower.slice().reverse()));
+  }
+
+  function clipPolygon(ctx, points) {
+    path(ctx, points);
+    ctx.closePath();
+    ctx.clip();
+  }
+
+  function crescentCut(ctx, x, y, endX, endY, bow, thickness) {
+    const mx = (x + endX) / 2;
+    const my = (y + endY) / 2 + bow;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(mx, my - thickness, endX, endY);
+    ctx.quadraticCurveTo(mx, my + thickness, x, y);
+    ctx.fill();
+  }
+
+  // Vary the length and spacing of the individual knife cuts along a rock face.
+  function engraveFace(ctx, shape, tilt, rng, count) {
+    ctx.save();
+    clipPolygon(ctx, shape);
+    ctx.globalCompositeOperation = 'destination-out';
+    const xValues = shape.map(p => p[0]);
+    const yValues = shape.map(p => p[1]);
+    const xMin = Math.min(...xValues), xMax = Math.max(...xValues);
+    const yMin = Math.min(...yValues), yMax = Math.max(...yValues);
+    for (let i = 0; i < count; i++) {
+      const x = xMin + (xMax - xMin) * rng();
+      const y = yMin + (yMax - yMin) * rng();
+      const length = 8 + 60 * rng() ** 2;
+      const slant = tilt * (0.78 + 0.5 * rng());
+      crescentCut(ctx, x, y, x + length * slant, y + length, -4 * rng(), 0.55 + rng() * 1.6);
+      if (i % 5 === 0) crescentCut(ctx, x + 4, y - 1, x + 4 + length * slant * 0.62, y + length * 0.62, -2, 0.85);
+    }
+    ctx.restore();
+  }
+
+  const foot = [[0, 670], [600, 670]];
+
+  function ridge(ctx, plate, seed = 1) {
+    setup(ctx);
+    const rng = random(seed * 1987 + 449);
+    const apex = 177 + Math.round((rng() - 0.5) * 28);
+    const summit = 137 + Math.round(rng() * 23);
+    const farApex = 477 + Math.round((rng() - 0.5) * 28);
+    const farSummit = 186 + Math.round(rng() * 15);
+    const anchors = [[0, 328], [48, 280], [59, 288], [84, 252], [102, 269], [143, 210],
+      [150, 211], [apex, summit], [apex + 33, 188], [apex + 40, 185], [246, 244],
+      [265, 229], [310, 268], [325, 262], [352, 293], [399, 244], [414, 251],
+      [farApex, farSummit], [farApex + 16, farSummit + 24], [508, 202], [539, 241], [560, 230], [600, 267]];
+    const high = skyline(anchors, 9, rng);
+    const mid = skyline([[0, 357], [55, 363], [136, 396], [189, 386], [256, 426], [287, 412],
+      [358, 374], [403, 361], [480, 305], [512, 311], [570, 272], [600, 282]], 7, rng);
+    const fore = skyline([[0, 433], [58, 419], [112, 440], [166, 456], [209, 483], [263, 469],
+      [326, 494], [395, 464], [450, 458], [495, 433], [542, 426], [600, 392]], 5, rng);
+    const faces = [
+      [[0, 328], [48, 280], [59, 288], [37, 330], [57, 328], [0, 366]],
+      [[84, 252], [102, 269], [89, 292], [96, 294], [52, 328], [62, 302]],
+      [[apex, summit], [apex + 33, 188], [apex + 40, 185], [246, 244], [265, 229], [310, 268],
+        [325, 262], [352, 293], [264, 349], [299, 302], [243, 330], [254, 302], [194, 345],
+        [210, 312], [177, 334], [198, 285], [171, 299], [187, 260], [164, 273], [185, 218], [170, 232], [179, 193]],
+      [[399, 244], [414, 251], [392, 282], [366, 295]],
+      [[farApex, farSummit], [farApex + 16, farSummit + 24], [508, 202], [539, 241], [560, 230],
+        [600, 267], [600, 281], [545, 266], [496, 297], [510, 272], [451, 308], [471, 268],
+        [435, 284], [456, 243], [443, 252], [farApex - 2, farSummit + 21]]
+    ];
+
+    if (plate === 0) {
+      band(ctx, high, fore);
+      ctx.save();
+      clipPolygon(ctx, high.concat(fore.slice().reverse()));
+      ctx.globalCompositeOperation = 'destination-out';
+      // Long, pale couloirs travel downhill from the summit.
+      for (const [x, y, run, drop] of [[apex, summit + 3, -78, 151], [farApex - 2, farSummit + 4, -60, 114], [85, 254, -61, 89]]) {
+        for (let i = 0; i < 14; i++) {
+          const offset = i * 2.8;
+          const len = 0.32 + 0.68 * rng();
+          crescentCut(ctx, x - offset, y + offset * 1.75, x - offset + run * len, y + offset * 1.75 + drop * len, 5 + 9 * rng(), 0.8 + 2.2 * rng());
+        }
+      }
+      for (let i = 0; i < 105; i++) {
+        const x = rng() * 600;
+        const y = 230 + rng() * 221;
+        crescentCut(ctx, x, y, x - 4 - rng() * 20, y + 4 + rng() * 19, 3, 0.7 + rng() * 1.2);
+      }
+      ctx.restore();
+    }
+
+    if (plate === 1) {
+      ctx.save();
+      clipPolygon(ctx, [[0, -2], [600, -2]].concat(high.slice().reverse()));
+      const mx = 366 + (rng() - 0.5) * 32, my = 157 + (rng() - 0.5) * 19;
+      const radius = 102 + rng() * 10;
+      ctx.beginPath();
+      ctx.arc(mx, my, radius, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+      band(ctx, mid, fore);
+      ctx.save();
+      clipPolygon(ctx, mid.concat(fore.slice().reverse()));
+      ctx.globalCompositeOperation = 'destination-out';
+      for (let row = 0; row < 44; row++) {
+        const base = 264 + row * 6;
+        let start = -80 - rng() * 60;
+        while (start < 640) {
+          const run = 8 + 55 * rng() ** 1.4;
+          const level = x => base - x * 0.24 + 9 * Math.sin(x / 78 + row / 16);
+          crescentCut(ctx, start, level(start), start + run, level(start + run), 2, 0.55 + rng() * 1.6);
+          start += run + 9 + 30 * rng();
+        }
+      }
+      ctx.restore();
+    }
+
+    if (plate === 2) {
+      for (const face of faces) {
+        polygon(ctx, face);
+        engraveFace(ctx, face, 0.36, rng, face.length > 8 ? 490 : 128);
+      }
+      // A few discrete ridgelines lift the lit side out of the ochre plane.
+      for (const [x, y, run, drop] of [[apex - 6, summit + 23, -88, 148], [farApex - 12, farSummit + 31, -76, 87], [137, 236, -65, 101]]) {
+        for (let i = 0; i < 20; i++) {
+          const t = rng();
+          const dx = x + run * t - rng() * 19;
+          const dy = y + drop * t + rng() * 10;
+          const length = 5 + 19 * rng();
+          crescentCut(ctx, dx, dy, dx - length * 0.73, dy + length, 3, 0.65 + rng() * 1.2);
+        }
+      }
+      band(ctx, fore, foot);
+      ctx.save();
+      clipPolygon(ctx, fore.concat(foot.slice().reverse()));
+      ctx.globalCompositeOperation = 'destination-out';
+      // Interrupted ribbons of contour bend through the valley.
+      for (let row = 0; row < 47; row++) {
+        const level = x => 384 + row * 6.8 + 43 * Math.sin(x / 138 + row * 0.027 - 0.85) + 12 * Math.sin(x / 55);
+        let start = -70 - rng() * 40;
+        while (start < 640) {
+          const run = 8 + 70 * rng() ** 1.35;
+          const end = start + run, center = (start + end) / 2;
+          const curve = 2 * level(center) - level(start) - level(end);
+          crescentCut(ctx, start, level(start), end, level(end), curve, 0.75 + rng() * 1.4);
+          start = end + 5 + rng() * 35;
+        }
+      }
+      // The river narrows to a point beyond the last saddle.
+      ctx.beginPath();
+      ctx.moveTo(368, 474);
+      ctx.bezierCurveTo(335, 493, 409, 496, 361, 513);
+      ctx.bezierCurveTo(306, 532, 236, 524, 215, 553);
+      ctx.bezierCurveTo(205, 574, 338, 562, 315, 588);
+      ctx.bezierCurveTo(292, 614, 169, 620, 143, 660);
+      ctx.lineTo(188, 660);
+      ctx.bezierCurveTo(207, 636, 318, 616, 332, 590);
+      ctx.bezierCurveTo(346, 558, 219, 568, 227, 552);
+      ctx.bezierCurveTo(241, 531, 327, 530, 367, 514);
+      ctx.bezierCurveTo(413, 495, 344, 493, 368, 474);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function leafPoint(t, radius, span, variation) {
+    const angle = t * span;
+    const scallop = 0.027 * Math.sin(t * 20 + variation) + 0.016 * Math.sin(t * 39 - variation);
+    const fork = 0.32 * Math.exp(-Math.abs(t - 0.04 * Math.sin(variation)) * 13);
+    const smallerFork = 0.09 * Math.exp(-Math.abs(t + 0.47) * 25);
+    const side = 1 - 0.23 * Math.abs(t) ** 2.2;
+    const r = radius * (side + scallop - fork - smallerFork + 0.035 * t * Math.sin(variation));
+    return [Math.sin(angle) * r, -Math.cos(angle) * r];
+  }
+
+  function ginkgoLeaf(ctx, leaf, rng) {
+    const [x, y, rotation, radius, span] = leaf;
+    const variation = rng() * TAU;
+    ctx.save();
+    const cosine = Math.cos(rotation), sine = Math.sin(rotation);
+    const position = (u, v) => [x + u * cosine - v * sine, y + u * sine + v * cosine];
+    const move = (u, v) => ctx.moveTo(...position(u, v));
+    const edge = (u, v) => ctx.lineTo(...position(u, v));
+    const cubic = (a, b, c, d, e, f) => ctx.bezierCurveTo(...position(a, b), ...position(c, d), ...position(e, f));
+    const quadratic = (a, b, c, d) => ctx.quadraticCurveTo(...position(a, b), ...position(c, d));
+    const crown = [];
+    for (let i = 0; i <= 144; i++) crown.push(leafPoint(i / 72 - 1, radius, span, variation));
+    const l = crown[0], r = crown[crown.length - 1];
+    ctx.beginPath();
+    move(0, 0);
+    cubic(-radius * 0.12, -radius * 0.24, l[0] * 0.85, l[1] + radius * 0.16, l[0], l[1]);
+    for (const [cx, cy] of crown) edge(cx, cy);
+    cubic(r[0] * 0.85, r[1] + radius * 0.13, radius * 0.12, -radius * 0.23, 0, 0);
+    ctx.fill();
+    ctx.globalCompositeOperation = 'destination-out';
+    const count = Math.round(radius / 5.5);
+    for (let i = 1; i < count; i++) {
+      const t = -1 + (i + (rng() - 0.5) * 0.3) * 2 / count;
+      const [cx, cy] = leafPoint(t, radius, span, variation);
+      const origin = 0.04 + rng() * 0.12;
+      const reach = 0.92 + rng() * 0.065;
+      const bow = 9 * Math.sin(t * 2.6 + variation) * radius / 165;
+      const bend = t * 12 * radius / 165;
+      ctx.beginPath();
+      move(cx * origin * 0.6, cy * origin);
+      cubic(cx * 0.24 - bend, cy * 0.25, cx * 0.64 + bow, cy * 0.73, cx * reach, cy * reach);
+      const breadth = (i % 3 === 0 ? 2.7 : 1.6) * radius / 165;
+      const nx = -cy / radius * breadth, ny = cx / radius * breadth;
+      cubic(cx * 0.64 + bow + nx, cy * 0.73 + ny, cx * 0.24 - bend + nx, cy * 0.25 + ny, cx * origin * 0.6, cy * origin);
+      ctx.fill();
+      if (i % 3 !== 1) {
+        const [sx, sy] = leafPoint(t + 0.97 / count, radius, span, variation);
+        ctx.beginPath();
+        move(cx * 0.45 + bow * 0.26 - bend * 0.35, cy * 0.48);
+        quadratic(cx * 0.68 + bow, cy * 0.75, sx * reach, sy * reach);
+        quadratic(cx * 0.68 + bow + nx * 0.85, cy * 0.75 + ny * 0.85, cx * 0.45 + bow * 0.26 - bend * 0.35, cy * 0.48);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function petiole(ctx, node, end, bend) {
+    const [x, y] = node, [ex, ey] = end;
+    const mx = (x + ex) / 2 + bend, my = (y + ey) / 2 + 10;
+    ctx.beginPath();
+    ctx.moveTo(x - 2.5, y);
+    ctx.quadraticCurveTo(mx - 1, my, ex - 1, ey - 1);
+    ctx.lineTo(ex + 1, ey - 1);
+    ctx.quadraticCurveTo(mx + 2, my, x + 2.5, y);
+    ctx.fill();
+  }
+
+  function ginkgo(ctx, plate, seed = 1) {
+    setup(ctx);
+    const rng = random(seed * 6211 + 725);
+    const leaves = [
+      { ink: 0, form: [364, 239, 0.62, 206, 1.29], node: [300, 312], bend: 18 },
+      { ink: 1, form: [244, 271, -0.63, 212, 1.28], node: [286, 331], bend: -16 },
+      { ink: 0, form: [222, 466, -0.98, 174, 1.28], node: [265, 515], bend: -12 },
+      { ink: 2, form: [352, 400, 0.65, 191, 1.22], node: [262, 464], bend: 19 },
+      { ink: 1, form: [335, 557, 1.12, 170, 1.26], node: [286, 603], bend: 18 },
+      { ink: 2, form: [236, 589, -1.14, 128, 1.29], node: [300, 629], bend: -20 }
+    ];
+
+    if (plate === 2) {
+      ctx.beginPath();
+      ctx.moveTo(316, 654);
+      ctx.bezierCurveTo(278, 589, 251, 532, 256, 458);
+      ctx.bezierCurveTo(259, 400, 276, 340, 296, 308);
+      ctx.bezierCurveTo(310, 282, 321, 253, 320, 228);
+      ctx.bezierCurveTo(324, 253, 314, 284, 300, 310);
+      ctx.bezierCurveTo(283, 349, 265, 407, 263, 458);
+      ctx.bezierCurveTo(259, 529, 290, 598, 327, 654);
+      ctx.fill();
+      // Fine fissures and swollen nodes give the twig its woody character.
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      line(ctx, [[315, 642], [303, 620], [290, 594]], 1.1);
+      line(ctx, [[270, 541], [265, 518], [262, 495]], 0.9);
+      line(ctx, [[267, 409], [272, 389], [277, 369]], 0.8);
+      ctx.restore();
+    }
+    for (const leaf of leaves) {
+      const form = leaf.form.slice();
+      form[0] += (rng() - 0.5) * 10;
+      form[1] += (rng() - 0.5) * 10;
+      form[2] += (rng() - 0.5) * 0.15;
+      form[3] *= 0.97 + rng() * 0.06;
+      const engraving = random(Math.floor(rng() * 0xffffffff));
+      if (leaf.ink !== plate) continue;
+      petiole(ctx, leaf.node, form, leaf.bend);
+      ginkgoLeaf(ctx, form, engraving);
+    }
+    ctx.restore();
+  }
+
+  window.OtherArtworks = { ridge, ginkgo };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  const paperWidth = 600;
+  const paperHeight = 760;
+  const imageBox = { x: 24, y: 35, width: 552, height: 598 };
+  const inkScale = imageBox.width / 600;
+  const titles = {
+    koi: ['锦鲤洄游', 'Koi in Current'],
+    ridge: ['月下山脊', 'Lunar Ridge'],
+    ginkgo: ['银杏标本', 'Ginkgo Study']
+  };
+  const stock = '#f6eedc';
+  const letterpressInk = '#333729';
+  const serif = '"Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif';
+  const mono = '"IBM Plex Mono", "Courier New", monospace';
+  const tileSize = 256;
+  let lastGeometry = null;
+  let textureSet = null;
+
+  function surface(width, height) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    return canvas;
+  }
+
+  function randomStream(seed) {
+    let bits = seed >>> 0;
+    return () => {
+      bits = (Math.imul(bits, 1664525) + 1013904223) >>> 0;
+      return bits / 4294967296;
+    };
+  }
+
+  // Each tile is sampled at twice the logical print resolution. The same
+  // fibers and stencil openings therefore appear on the proof and its export.
+  function makeTexture(seed, plate) {
+    const canvas = surface(tileSize, tileSize);
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.createImageData(tileSize, tileSize);
+    const random = randomStream(seed * 7877 + (plate + 2) * 64601);
+    const isStock = plate < 0;
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      const tone = random();
+      if (isStock) {
+        const light = tone > 0.53;
+        pixels.data[i] = light ? 255 : 94;
+        pixels.data[i + 1] = light ? 253 : 73;
+        pixels.data[i + 2] = light ? 242 : 49;
+        pixels.data[i + 3] = Math.floor(random() * (light ? 75 : 33));
+      } else {
+        // Small variations in ink coverage, interrupted by occasional pinholes.
+        pixels.data[i + 3] = tone < 0.06 ? 80 + random() * 110 : random() * 47;
+      }
+    }
+    ctx.putImageData(pixels, 0, 0);
+    if (isStock) {
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(98, 75, 42, 0.16)';
+      for (let i = 0; i < 90; i++) {
+        const x = random() * tileSize;
+        const y = random() * tileSize;
+        const length = 1 + random() * 3.4;
+        const angle = random() * Math.PI;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+        ctx.stroke();
+      }
+    } else {
+      // A sparse, repeating screen underneath the irregular stencil texture.
+      // Different lattice shears keep overlapping plates from sharing dots.
+      ctx.fillStyle = 'rgba(0,0,0,0.17)';
+      for (let y = 0; y < tileSize; y += 8) {
+        const shift = ((y / 8) * [3, -1, 1][plate]) % 8;
+        for (let x = -8; x < tileSize + 8; x += 8) {
+          ctx.beginPath();
+          ctx.arc(x + shift + 2, y + 1, 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    return canvas;
+  }
+
+  function textures(seed) {
+    if (!textureSet || textureSet.seed !== seed) {
+      textureSet = { seed, stock: makeTexture(seed, -1), plates: [0, 1, 2].map(i => makeTexture(seed, i)) };
+    }
+    return textureSet;
+  }
+
+  function applyTexture(ctx, tile, opacity, width, height) {
+    ctx.save();
+    ctx.scale(0.5, 0.5);
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+    ctx.fillRect(0, 0, width * 2, height * 2);
+    ctx.restore();
+  }
+
+  function drawGeometry(ctx, artwork, index, seed, scale) {
+    ctx.save();
+    ctx.scale(scale, scale);
+    artwork(ctx, index, seed);
+    ctx.restore();
+  }
+
+  function drawImage(ctx, state, scale, grain, separation = null) {
+    const artwork = state.motif === 'koi' ? window.KoiArtwork : window.OtherArtworks?.[state.motif];
+    if (typeof artwork !== 'function') throw new Error('Missing print plates for ' + state.motif);
+    const size = Math.round(imageBox.width * scale);
+    const plateScale = size / 600;
+    const height = Math.round(650 * plateScale);
+    const cacheable = size <= 1200;
+    const cacheKey = [state.motif, state.seed, size].join('/');
+    if (cacheable && lastGeometry?.key !== cacheKey) lastGeometry = { key: cacheKey, plates: [] };
+    const stencil = surface(size, height);
+    const plate = stencil.getContext('2d');
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(imageBox.x, imageBox.y, imageBox.width, imageBox.height);
+    ctx.clip();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = separation === null ? 0.955 : 1;
+    try {
+      state.inks.forEach((ink, i) => {
+        if (separation === null ? !ink.visible : i !== separation) return;
+        plate.setTransform(1, 0, 0, 1, 0, 0);
+        plate.globalCompositeOperation = 'source-over';
+        plate.clearRect(0, 0, size, height);
+        if (cacheable) {
+          if (!lastGeometry.plates[i]) {
+            const mask = surface(size, height);
+            drawGeometry(mask.getContext('2d'), artwork, i, state.seed, plateScale);
+            lastGeometry.plates[i] = mask;
+          }
+          plate.drawImage(lastGeometry.plates[i], 0, 0);
+        } else {
+          // A large export reuses one stencil buffer for all three separations.
+          drawGeometry(plate, artwork, i, state.seed, plateScale);
+        }
+        plate.globalCompositeOperation = 'source-in';
+        plate.fillStyle = separation === null ? ink.color : '#000';
+        plate.fillRect(0, 0, size, height);
+        if (grain > 0) {
+          plate.setTransform(plateScale, 0, 0, plateScale, 0, 0);
+          plate.globalCompositeOperation = 'destination-out';
+          applyTexture(plate, textures(state.seed).plates[i], grain, 600, 650);
+        }
+        ctx.drawImage(stencil, imageBox.x + ink.x * inkScale, imageBox.y + ink.y * inkScale,
+          imageBox.width, imageBox.height);
+      });
+    } finally {
+      ctx.restore();
+      stencil.width = 1;
+      stencil.height = 1;
+    }
+  }
+
+  function tracked(ctx, text, x, y, spacing) {
+    for (const char of text) {
+      ctx.fillText(char, x, y);
+      x += ctx.measureText(char).width + spacing;
+    }
+  }
+
+  function registerMark(ctx, x, y) {
+    ctx.beginPath();
+    ctx.moveTo(x - 3.4, y);
+    ctx.lineTo(x + 3.4, y);
+    ctx.moveTo(x, y - 3.4);
+    ctx.lineTo(x, y + 3.4);
+    ctx.stroke();
+  }
+
+  function registration(ctx) {
+    for (const x of [15, 585]) {
+      for (const y of [imageBox.y, imageBox.y + imageBox.height]) registerMark(ctx, x, y);
+    }
+  }
+
+  function plateDetails(ctx, state, index) {
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 1.2;
+    registration(ctx);
+    ctx.fillStyle = '#000';
+    ctx.font = 'bold 11px ' + mono;
+    ctx.fillText('PLATE ' + String(index + 1).padStart(2, '0') + ' / 03', 24, 22);
+    ctx.textAlign = 'right';
+    ctx.fillText('INK ' + state.inks[index].color.toUpperCase(), 576, 22);
+    ctx.textAlign = 'left';
+    ctx.fillText(titles[state.motif][1].toUpperCase(), 24, 666);
+    ctx.textAlign = 'right';
+    ctx.fillText('EDITION ' + String(state.seed).padStart(4, '0'), 576, 666);
+    ctx.textAlign = 'left';
+  }
+
+  function proofDetails(ctx, state) {
+    ctx.fillStyle = letterpressInk;
+    ctx.font = 'bold 8.5px ' + mono;
+    tracked(ctx, 'OVERPRINT STUDIO', 25, 21, 1.35);
+    const right = 575;
+    state.inks.forEach((ink, i) => {
+      ctx.beginPath();
+      ctx.arc(right - (2 - i) * 10 - 2.5, 17.3, 2.65, 0, 2 * Math.PI);
+      ctx.fillStyle = ink.color;
+      ctx.strokeStyle = ink.visible ? ink.color : '#908b7a';
+      ctx.lineWidth = 0.7;
+      if (ink.visible) ctx.fill();
+      else ctx.stroke();
+    });
+    ctx.strokeStyle = 'rgba(76, 76, 59, 0.57)';
+    ctx.lineWidth = 0.65;
+    registration(ctx);
+    ctx.strokeStyle = '#797864';
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(25, 651.5);
+    ctx.lineTo(575, 651.5);
+    ctx.stroke();
+    const [zh, en] = titles[state.motif];
+    ctx.fillStyle = letterpressInk;
+    ctx.font = '700 36px ' + serif;
+    tracked(ctx, zh, 24, 701, 1.9);
+    ctx.font = 'italic 17px Georgia, "Times New Roman", serif';
+    ctx.fillText(en, 27, 728);
+    ctx.font = 'bold 8px ' + mono;
+    tracked(ctx, 'EDITION', 497, 685, 1.75);
+    ctx.font = '20px Georgia, "Times New Roman", serif';
+    ctx.fillText('Nº ' + String(state.seed).padStart(4, '0'), 496, 710);
+  }
+
+  function prepareSheet(canvas, width) {
+    const outputWidth = Math.min(2400, Math.max(1, Math.round(Number(width) || paperWidth)));
+    const outputHeight = Math.round(outputWidth * paperHeight / paperWidth);
+    // Reset all context state even when a caller reuses its previous proof.
+    canvas.width = outputWidth;
+    canvas.height = outputHeight;
+    const scale = outputWidth / paperWidth;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    return { ctx, scale };
+  }
+
+  function normalizedGrain(state) {
+    return Math.max(0, Math.min(1, Number(state.grain) / 100 || 0));
+  }
+
+  function render(canvas, state, width = paperWidth) {
+    const { ctx, scale } = prepareSheet(canvas, width);
+    const grain = normalizedGrain(state);
+    ctx.fillStyle = stock;
+    ctx.fillRect(0, 0, paperWidth, paperHeight);
+    if (grain > 0) applyTexture(ctx, textures(state.seed).stock, grain, paperWidth, paperHeight);
+    drawImage(ctx, state, scale, grain);
+    proofDetails(ctx, state);
+    return canvas;
+  }
+
+  function renderSeparation(canvas, state, index, width = 2400) {
+    if (!Number.isInteger(index) || index < 0 || index > 2) throw new RangeError('Invalid plate index');
+    const { ctx, scale } = prepareSheet(canvas, width);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, paperWidth, paperHeight);
+    drawImage(ctx, state, scale, normalizedGrain(state), index);
+    plateDetails(ctx, state, index);
+    return canvas;
+  }
+
+  window.PrintPress = { render, renderSeparation };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  const crcTable = Uint32Array.from({ length: 256 }, (_, byte) => {
+    let crc = byte;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc & 1 ? 0xedb88320 : 0) ^ (crc >>> 1);
+    }
+    return crc >>> 0;
+  });
+
+  const yieldTask = () => new Promise(resolve => setTimeout(resolve, 0));
+
+  async function checksum(blob) {
+    const chunkSize = 512 * 1024;
+    let crc = 0xffffffff;
+    let lastYield = performance.now();
+    for (let offset = 0; offset < blob.size; offset += chunkSize) {
+      const chunk = new Uint8Array(await blob.slice(offset, offset + chunkSize).arrayBuffer());
+      for (let i = 0; i < chunk.length; i++) crc = crcTable[(crc ^ chunk[i]) & 255] ^ (crc >>> 8);
+      if (performance.now() - lastYield >= 12) {
+        await yieldTask();
+        lastYield = performance.now();
+      }
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function record(size, signature) {
+    const view = new DataView(new ArrayBuffer(size));
+    view.setUint32(0, signature, true);
+    return view;
+  }
+
+  function storedZip(files) {
+    const contents = [];
+    const directory = [];
+    let fileOffset = 0;
+    let directorySize = 0;
+
+    for (const { name, png, crc } of files) {
+      const filename = new TextEncoder().encode(name);
+      const local = record(30, 0x04034b50);
+      local.setUint16(4, 20, true);   // ZIP version 2.0
+      local.setUint16(12, 33, true);  // January 1, 1980 (DOS epoch)
+      local.setUint32(14, crc, true);
+      local.setUint32(18, png.size, true);
+      local.setUint32(22, png.size, true);
+      local.setUint16(26, filename.length, true);
+      contents.push(local.buffer, filename, png);
+
+      const central = record(46, 0x02014b50);
+      central.setUint16(4, 20, true);
+      central.setUint16(6, 20, true);
+      central.setUint16(14, 33, true);
+      central.setUint32(16, crc, true);
+      central.setUint32(20, png.size, true);
+      central.setUint32(24, png.size, true);
+      central.setUint16(28, filename.length, true);
+      central.setUint32(42, fileOffset, true);
+      directory.push(central.buffer, filename);
+      fileOffset += local.byteLength + filename.length + png.size;
+      directorySize += central.byteLength + filename.length;
+    }
+
+    const end = record(22, 0x06054b50);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, directorySize, true);
+    end.setUint32(16, fileOffset, true);
+    return new Blob([...contents, ...directory, end.buffer], { type: 'application/zip' });
+  }
+
+  window.downloadSeparations = async function downloadSeparations(state) {
+    // The editor can change again while the PNG encoders are running.
+    const proof = { ...state, inks: state.inks.map(ink => ({ ...ink })) };
+    const canvas = document.createElement('canvas');
+    const files = [];
+    try {
+      for (const [index, ink] of proof.inks.entries()) {
+        await yieldTask();
+        window.PrintPress.renderSeparation(canvas, proof, index, 2400);
+        const png = await new Promise((resolve, reject) => {
+          canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG encoding failed')), 'image/png');
+        });
+        const name = String(index + 1).padStart(2, '0') + '-' + ink.color.slice(1).toLowerCase() + '.png';
+        files.push({ name, png, crc: await checksum(png) });
+      }
+    } finally {
+      canvas.width = 1;
+      canvas.height = 1;
+    }
+
+    const url = URL.createObjectURL(storedZip(files));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'overprint-' + proof.motif + '-' + proof.seed + '-plates.zip';
+    document.body.appendChild(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+  };
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const motifs = { koi: '锦鲤洄游', ridge: '月下山脊', ginkgo: '银杏标本' };
+  const palettes = {
+    original: { names: ['金黄', '朱红', '靛蓝'], colors: ['#e7b342', '#ed5638', '#233b57'] },
+    tide: { names: ['浅沙', '海青', '深海'], colors: ['#ddb774', '#41a69b', '#233f66'] },
+    orchid: { names: ['蜜桃', '洋红', '紫墨'], colors: ['#f0a067', '#c34e79', '#503d76'] }
+  };
+  const draftKey = 'overprint-studio.draft.v1';
+  const galleryKey = 'overprint-studio.gallery.v1';
+  const initial = () => ({
+    motif: 'koi', seed: 327, grain: 42,
+    inks: palettes.original.colors.map((color, i) => ({ color, x: i === 1 ? 2 : 0, y: i === 1 ? -1 : 0, visible: true }))
+  });
+  function validState(data) {
+    const integer = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+    return data && Object.hasOwn(motifs, data.motif) && integer(data.seed, 1, 9999)
+      && integer(data.grain, 0, 100) && Array.isArray(data.inks) && data.inks.length === 3
+      && data.inks.every(ink => ink && /^#[a-f\d]{6}$/i.test(ink.color)
+        && integer(ink.x, -12, 12) && integer(ink.y, -12, 12) && typeof ink.visible === 'boolean');
+  }
+  function readLocal(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  }
+  function writeLocal(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+  }
+  const loaded = readLocal(draftKey);
+  let state = validState(loaded) ? loaded : initial();
+  let activePlate = 1;
+  let gallery = readGallery();
+  let queuedFrame = 0, noticeTimer = 0, persistTimer = 0, queuedGallery = 0;
+  const serial = seed => String(seed).padStart(4, '0');
+  const clone = value => JSON.parse(JSON.stringify(value));
+  function readGallery() {
+    const records = readLocal(galleryKey);
+    return Array.isArray(records) ? records.filter(r => r && typeof r.id === 'string' && validState(r.proof)) : [];
+  }
+  function announce(message) {
+    clearTimeout(noticeTimer);
+    $('notice').textContent = message;
+    $('notice').classList.add('show');
+    noticeTimer = setTimeout(() => $('notice').classList.remove('show'), 2800);
+  }
+  function currentPalette() {
+    return Object.keys(palettes).find(key => palettes[key].colors.every((color,i) => color === state.inks[i].color)) || 'custom';
+  }
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function queueProof() {
+    if (queuedFrame) return;
+    queuedFrame = requestAnimationFrame(() => {
+      queuedFrame = 0;
+      const canvas = $('proof');
+      const target = Math.round(canvas.getBoundingClientRect().width * Math.min(2, window.devicePixelRatio || 1));
+      PrintPress.render(canvas, state, Math.max(600, Math.min(1200, target)));
+      canvas.setAttribute('aria-label', motifs[state.motif] + ' · ' + $('print-mode').textContent);
+      const mini = $('mini-proof').querySelector('canvas');
+      mini.getContext('2d').drawImage(canvas, 0, 0, mini.width, mini.height);
+      $('mini-label').textContent = motifs[state.motif] + ' · #' + serial(state.seed);
+    });
+  }
+  function makeControls() {
+    for (const [key, name] of Object.entries(motifs)) {
+      const btn = element('button', 'motif');
+      btn.type = 'button';
+      btn.dataset.motif = key;
+      const art = element('div', 'motif-art');
+      const sample = element('canvas');
+      sample.setAttribute('aria-hidden', 'true');
+      art.append(sample);
+      btn.append(art, element('b', '', name));
+      btn.addEventListener('click', () => { state.motif = key; update(); });
+      $('motifs').append(btn);
+      // A crop of the actual original gives a readable thumbnail of each engraving.
+      const sheet = element('canvas');
+      PrintPress.render(sheet, { ...initial(), motif: key }, 240);
+      sample.width = 240; sample.height = 141;
+      sample.getContext('2d').drawImage(sheet, 10, 54, 220, 130, 0, 0, 240, 141);
+    }
+    state.inks.forEach((_, i) => {
+      const btn = element('button', 'plate');
+      btn.type = 'button';
+      btn.innerHTML = '<span class="swatch"></span><span class="plate-info"><strong></strong><span class="plate-no"></span></span>';
+      btn.querySelector('.plate-no').textContent = '0' + (i + 1);
+      btn.addEventListener('click', () => { activePlate = i; syncControls(); });
+      $('plates').append(btn);
+    });
+  }
+  function syncControls() {
+    const key = currentPalette(), names = palettes[key]?.names || ['一号墨', '二号墨', '三号墨'];
+    $('palette').value = key;
+    const plate = state.inks[activePlate];
+    [...$('motifs').children].forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.motif === state.motif));
+    [...$('plates').children].forEach((btn, i) => {
+      const ink = state.inks[i];
+      btn.style.setProperty('--swatch', ink.color);
+      btn.querySelector('strong').textContent = names[i];
+      btn.setAttribute('aria-label', '调节第' + (i+1) + '色版，' + names[i] + (ink.visible ? '' : '，已隐藏'));
+      btn.setAttribute('aria-pressed', i === activePlate);
+      btn.classList.toggle('off', !ink.visible);
+      const dot = document.querySelectorAll('.ink-dots i')[i];
+      dot.style.background = ink.color; dot.style.opacity = ink.visible ? '1' : '.18';
+    });
+    $('ink-color').value = plate.color;
+    $('ink-value').textContent = plate.color.toUpperCase();
+    $('visible').setAttribute('aria-pressed', plate.visible);
+    $('visible').querySelector('use').setAttribute('href', plate.visible ? '#i-eye' : '#i-eye-off');
+    $('visible').querySelector('span').textContent = plate.visible ? '色版可见' : '色版已隐藏';
+    $('visible').title = plate.visible ? '隐藏当前色版' : '显示当前色版';
+    for (const axis of ['x','y']) {
+      $('offset-' + axis).value = plate[axis];
+      $(axis + '-value').value = (plate[axis] > 0 ? '+' : '') + plate[axis] + ' px';
+    }
+    $('grain').value = state.grain;
+    $('grain-value').value = state.grain + '%';
+    $('serial').textContent = serial(state.seed);
+    const visible = state.inks.filter(ink => ink.visible).length;
+    $('print-mode').textContent = ['空白纸样','单色印样','双色叠印','三色叠印'][visible];
+    $('gallery-count').textContent = gallery.length;
+  }
+  let pendingDraft = false;
+  function savePendingDraft() {
+    if (pendingDraft && writeLocal(draftKey, state)) pendingDraft = false;
+  }
+  function update() {
+    syncControls();
+    queueProof();
+    clearTimeout(persistTimer);
+    pendingDraft = true;
+    persistTimer = setTimeout(savePendingDraft, 160);
+  }
+  function openDialog(kind, title) {
+    cancelAnimationFrame(queuedGallery);
+    const dialog = $('dialog');
+    dialog.className = kind === 'zoom' ? 'zoom-dialog' : '';
+    $('dialog-title').textContent = title;
+    $('dialog-body').replaceChildren();
+    if (!dialog.open) dialog.showModal();
+    $('close-dialog').focus();
+    return $('dialog-body');
+  }
+  $('close-dialog').onclick = () => $('dialog').close();
+  $('dialog').addEventListener('click', ev => {
+    if (ev.target !== $('dialog')) return;
+    const r = $('dialog').getBoundingClientRect();
+    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) $('dialog').close();
+  });
+  $('dialog').addEventListener('close', () => cancelAnimationFrame(queuedGallery));
+  $('open-manual').onclick = () => {
+    const body = openDialog('manual', '印刷手册');
+    const list = element('ol', 'manual');
+    [
+      ['挑一张原稿', '三张原稿各由三块独立的色版组成。「换一稿」会生成同一主题的新纹样，保留当前油墨。'],
+      ['拆开油墨看', '点选一块色版，再点眼睛就能单独隐藏它。点击色号旁的小方块可以自调油墨，油墨交叠处会混出更深的颜色。'],
+      ['试试错版', '水平和垂直滑杆只移动选中的色版。先把朱红横移六格，看看鱼鳍边缘露出的另一层颜色。'],
+      ['收下印样', '「保存印样」会把配方收入本浏览器的印样册，可再载入调整。「导出 PNG」会下载一张 2400 × 3040 像素的成品。「导出黑白分色版」会打包全部三块版，每张都带有对位标和墨色号。']
+    ].forEach(([title, text]) => {
+      const li = element('li'); li.append(element('strong','', title), document.createTextNode(text)); list.append(li);
+    });
+    body.append(list);
+  };
+  function showGallery() {
+    const body = openDialog('gallery', '印样册');
+    if (!gallery.length) {
+      const blank = element('p','blank-gallery');
+      blank.append(element('b','','印样册还是空的'),document.createTextNode('在工作台点击「保存印样」，就能在这里重新打开配方。'));
+      body.append(blank); return;
+    }
+    const grid = element('div','gallery-grid');
+    body.append(grid);
+    const previews = [];
+    for (const record of gallery) {
+      const item = element('article','gallery-item');
+      const btn = element('button','gallery-open');
+      const title = motifs[record.proof.motif];
+      btn.setAttribute('aria-label','载入' + title + ' ' + serial(record.proof.seed));
+      const image = element('canvas'); image.width=200; image.height=253; image.setAttribute('aria-hidden','true');
+      btn.append(image,element('strong','',title),element('small','','#' + serial(record.proof.seed)));
+      btn.onclick = () => {
+        state = clone(record.proof); activePlate = 1;
+        update(); $('dialog').close(); announce('已载入印样');
+      };
+      const remove = element('button','remove','移出印样册');
+      remove.onclick = () => {
+        const stored = readLocal(galleryKey);
+        if (Array.isArray(stored)) gallery = readGallery();
+        const next = gallery.filter(r => r.id !== record.id);
+        if (!writeLocal(galleryKey,next)) { announce('浏览器未能保存更改'); return; }
+        gallery = next; syncControls(); showGallery();
+      };
+      item.append(btn,remove); grid.append(item); previews.push([image,record.proof]);
+    }
+    let cursor=0;
+    function renderNext() {
+      if (!$('dialog').open || cursor >= previews.length) return;
+      const [canvas, proof] = previews[cursor++];
+      PrintPress.render(canvas, proof, 220);
+      queuedGallery = requestAnimationFrame(renderNext);
+    }
+    queuedGallery = requestAnimationFrame(renderNext);
+  }
+  $('open-gallery').onclick = showGallery;
+  $('save-proof').onclick = () => {
+    const saved = readLocal(galleryKey);
+    if (Array.isArray(saved)) gallery = readGallery();
+    if (gallery.some(r => JSON.stringify(r.proof) === JSON.stringify(state))) { announce('这张印样已经在册'); return; }
+    const next = [{id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), proof:clone(state)}, ...gallery];
+    if (!writeLocal(galleryKey, next)) { announce('浏览器存储不可用，可以导出 PNG 收藏'); return; }
+    gallery = next; syncControls(); announce('已收入印样册');
+  };
+  $('palette').onchange = e => {
+    const palette = palettes[e.target.value];
+    if (!palette) return;
+    state.inks.forEach((ink,i) => { ink.color = palette.colors[i]; });
+    update();
+  };
+  $('ink-color').oninput = e => { state.inks[activePlate].color = e.target.value.toLowerCase(); update(); };
+  $('visible').onclick = () => { state.inks[activePlate].visible = !state.inks[activePlate].visible; update(); };
+  for (const axis of ['x','y']) {
+    $('offset-' + axis).oninput = e => { state.inks[activePlate][axis] = Number(e.target.value); update(); };
+  }
+  $('grain').oninput = e => { state.grain = Number(e.target.value); update(); };
+  $('reset-offset').onclick = () => { Object.assign(state.inks[activePlate], {x:0,y:0}); update(); };
+  $('new-seed').onclick = () => {
+    state.seed = ((state.seed - 1 + 1 + Math.floor(Math.random() * 9998)) % 9999) + 1;
+    update(); announce('新原稿 #' + serial(state.seed));
+  };
+  $('zoom').onclick = () => {
+    const body = openDialog('zoom', motifs[state.motif] + ' · ' + serial(state.seed));
+    const canvas = element('canvas','zoom-canvas');
+    canvas.setAttribute('role','img'); canvas.setAttribute('aria-label',motifs[state.motif] + '放大印样');
+    body.append(canvas); PrintPress.render(canvas,state,1200);
+  };
+  $('export').onclick = async () => {
+    const btn = $('export'), label = btn.querySelector('span'), proof = clone(state);
+    btn.disabled = true; label.textContent = '出印中…';
+    try {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const canvas = element('canvas');
+      PrintPress.render(canvas,proof,2400);
+      const blob = await new Promise((resolve,reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('empty PNG')), 'image/png'));
+      const url = URL.createObjectURL(blob), link = element('a');
+      link.href = url; link.download = motifs[proof.motif] + '-' + serial(proof.seed) + '.png';
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      announce('已生成高清 PNG');
+    } catch { announce('导出失败，请再试一次'); }
+    finally { btn.disabled = false; label.textContent = '导出 PNG'; }
+  };
+  $('separations').onclick = async () => {
+    const button = $('separations'), title = button.querySelector('strong');
+    button.disabled = true; title.textContent = '正在导出三块版…';
+    try { await window.downloadSeparations(clone(state)); announce('三张分色版已打包'); }
+    catch { announce('分色版导出失败，请再试一次'); }
+    finally { button.disabled = false; title.textContent = '导出黑白分色版'; }
+  };
+  const miniButton = $('mini-proof');
+  miniButton.onclick = () => $('zoom').click();
+  const previewPanel = document.querySelector('.paper');
+  function showMobileProof() {
+    const rect = previewPanel.getBoundingClientRect();
+    miniButton.hidden = innerWidth > 700 || rect.bottom > rect.height * 0.6;
+  }
+  const previewObserver = new IntersectionObserver(showMobileProof, {threshold: [0, 0.59, 0.6, 1]});
+  previewObserver.observe(previewPanel);
+  window.addEventListener('resize', showMobileProof);
+  window.addEventListener('pagehide', savePendingDraft);
+  window.addEventListener('storage', event => {
+    if (event.key === galleryKey || event.key === null) {
+      gallery = readGallery(); syncControls();
+      if ($('dialog').open && $('dialog-title').textContent === '印样册') showGallery();
+    }
+  });
+  makeControls(); syncControls(); queueProof();
+  new ResizeObserver(queueProof).observe(document.querySelector('.paper'));
+})();
+
+</script>
+</body>
+</html>

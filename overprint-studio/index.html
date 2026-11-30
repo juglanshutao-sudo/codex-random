@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>叠色印务 · 三色套印工作台</title>
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./koi.js" defer></script>
+  <script src="./botanical-landscape.js" defer></script>
+  <script src="./press.js" defer></script>
+  <script src="./separations.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-press" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c4-1 6-1 9 1 3-2 5-2 9-1v14c-4-1-6-1-9 1-3-2-5-2-9-1zM12 6v14"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 4h16v4H4zM6 8v12h12V8M10 12h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 5.4a12 12 0 0 1 2-.4c6 0 10 7 10 7a25 25 0 0 1-4 4M6.2 6.6A24 24 0 0 0 2 12s4 7 10 7a10 10 0 0 0 4-1"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3-1 4-3m4-5c1-2 2-2 4-2h3m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M3 7h14v14M7 3v14h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M3 10h11a6 6 0 0 1 0 12M3 10l5-5m-5 5 5 5" transform="translate(1 -2)"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  </defs>
+</svg>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="brand" href="#bench" aria-label="叠色印务工作台">
+      <svg class="logomark" viewBox="0 0 44 44" aria-hidden="true"><path fill="#d9a42d" d="m4 24 15-16 15 16-15 12z"/><path fill="#f0492c" d="m11 19 15-16 15 16-15 13z"/><path fill="#263852" d="m10 28 15-15 16 15-16 13z"/><path fill="#f56a42" d="m14 20 10-11 6 6-10 11z"/><path fill="#402a35" d="m17 21 8-8 11 10-8 7z"/></svg>
+      <span class="brand-text"><b>叠色印务</b><small>OVERPRINT STUDIO</small></span>
+    </a>
+    <nav aria-label="工作室导航"><a class="nav-active" href="#bench" aria-current="page">印刷台</a><button id="open-gallery" type="button">印样册 <span id="gallery-count" class="nav-count">0</span></button></nav>
+    <button id="open-manual" class="text-button guide" type="button" aria-label="印刷手册" title="印刷手册"><svg class="icon"><use href="#i-book"/></svg>印刷手册</button>
+  </div>
+</header>
+<main id="bench">
+  <section class="intro">
+    <div><div class="kicker"><i></i>RISOGRAPH SIMULATOR</div><h1>套色工作台<span class="title-stop" aria-hidden="true">.</span></h1><p>选一张原稿，移动三块色版，看看油墨在纸上交叠的地方。</p></div>
+    <div class="actions"><button id="save-proof" class="btn" type="button"><svg class="icon"><use href="#i-archive"/></svg>保存印样</button><button id="export" class="btn primary" type="button"><svg class="icon"><use href="#i-download"/></svg><span>导出 PNG</span></button></div>
+  </section>
+  <div class="workbench">
+    <section class="preview" aria-label="印样预览">
+      <div class="bench-bar"><h2><span class="registration" aria-hidden="true">⊙</span> 印样预览</h2><span class="proof-id">PROOF <b id="serial">0327</b></span><button id="zoom" class="icon-button" type="button" aria-label="放大印样" title="放大印样"><svg class="icon"><use href="#i-expand"/></svg></button></div>
+      <div class="stage">
+        <div class="ruler-x" aria-hidden="true"></div><div class="ruler-y" aria-hidden="true"></div>
+        <div class="screw nw" aria-hidden="true"></div><div class="screw ne" aria-hidden="true"></div><div class="screw sw" aria-hidden="true"></div><div class="screw se" aria-hidden="true"></div>
+        <div class="paper"><canvas id="proof" width="600" height="760" role="img" aria-label="锦鲤洄游的三色套印预览"></canvas></div>
+      </div>
+      <div class="bench-foot"><span class="ink-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="print-mode">三色叠印</span><span class="dimensions">2400 × 3040 PX</span></div>
+    </section>
+    <aside class="controls" aria-label="印刷控制">
+      <button class="mini-proof" id="mini-proof" type="button" aria-label="放大实时印样" hidden><canvas width="120" height="152" aria-hidden="true"></canvas><span><b>实时印样</b><small id="mini-label"></small></span><svg class="icon"><use href="#i-zoom"/></svg></button>
+      <section class="source-section">
+        <div class="section-line"><h2>原稿</h2><button id="new-seed" class="text-button" type="button"><svg class="icon"><use href="#i-shuffle"/></svg>换一稿</button></div>
+        <div id="motifs" class="motifs" role="group" aria-label="选择原稿"></div>
+      </section>
+      <section class="plates-section">
+        <div class="section-line"><h2>油墨色版</h2><label class="palette-wrap"><span class="sr-only">油墨配色</span><select id="palette"><option value="original">经典三色</option><option value="tide">潮汐蓝调</option><option value="orchid">兰紫夜色</option><option value="custom" hidden>自选油墨</option></select></label></div>
+        <div id="plates" class="plates" role="group" aria-label="选择要调整的色版"></div>
+        <div class="ink-edit"><label class="ink-picker" title="选择这块色版的油墨颜色"><span class="picker-chip"><input id="ink-color" aria-label="自选当前油墨颜色" type="color"></span><span id="ink-value"></span></label><button id="visible" type="button" class="text-button"><svg class="icon"><use href="#i-eye"/></svg><span>色版可见</span></button></div>
+      </section>
+      <section class="register-section">
+        <div class="section-line"><h2>套印偏移</h2><button id="reset-offset" type="button" class="text-button"><svg class="icon"><use href="#i-back"/></svg>归零</button></div>
+        <label class="slider-row"><span>水平 <em>X</em></span><input id="offset-x" aria-label="水平偏移" type="range" min="-12" max="12" step="1"><output id="x-value" for="offset-x"></output></label>
+        <label class="slider-row"><span>垂直 <em>Y</em></span><input id="offset-y" aria-label="垂直偏移" type="range" min="-12" max="12" step="1"><output id="y-value" for="offset-y"></output></label>
+      </section>
+      <section class="grain-section"><div class="section-line"><h2><label for="grain">纸墨颗粒</label></h2><output id="grain-value" for="grain"></output></div><input id="grain" type="range" min="0" max="100" step="1"><div class="range-ends"><span>细腻</span><span>粗粝</span></div></section>
+      <button id="separations" class="separations" type="button"><svg class="icon"><use href="#i-press"/></svg><strong>导出黑白分色版</strong><small>3 × PNG / ZIP</small></button>
+    </aside>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" type="button" class="icon-button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="dialog-body"></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 以绘制套印作品。</noscript>
+</body>
+</html>
