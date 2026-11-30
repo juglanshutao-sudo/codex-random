@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e6">
+  <meta name="description" content="一款离线铁路调度谜题。扳动道岔，安排会车，在六个站场准点收班。">
+  <title>末班调度 · Last Train</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='6' fill='%23253029'/%3E%3Cpath d='M12 38V11h5v27zM21 38v-9l12-12V9h5v10L26 31v7z' fill='%23f1c266'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 40 40"><path fill="currentColor" d="M2 30 24 8h6L8 30zm11 0L35 8h5L18 30zm6-8 8-1 6 9h-7zM0 34h35v2H0z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 2 3 3 0 0 1 3-2h6v14h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3zM12 7v14"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-mute" d="m17 9 5 6m0-6-5 6"/></symbol>
+    <symbol id="i-index" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14m3-9h6m-6 4h6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m6 4 14 8-14 8z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6m-6-6h11a6 6 0 0 1 6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17v-1c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7v1zm0 3h6m-4 2h2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <div class="shell">
+    <header>
+      <div class="utility">
+        <div class="lab"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>交路试验所</span><span class="lab-en" lang="en">Rail Operations Lab</span></div>
+        <nav aria-label="游戏工具">
+          <button id="help-open"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>操作手册</span></button>
+          <button id="sound-toggle" type="button" aria-label="调度音效" title="调度音效" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
+        </nav>
+      </div>
+      <div class="masthead">
+        <div class="title-lockup"><p class="genre"><span class="short-rule"></span> 回合制铁路谜题</p>
+          <h1>末班调度<span class="english-title" lang="en">Last Train</span></h1>
+        </div>
+        <img src="locomotive.webp" class="locomotive" alt="" width="600" height="190">
+      </div>
+    </header>
+    <main>
+      <div class="workbench">
+        <section class="instrument" id="instrument" data-status="playing" aria-labelledby="level-title">
+          <div class="instrument-header">
+            <div class="station">
+              <p class="panel-label"><span class="route-symbol" aria-hidden="true"></span><span id="level-location"></span></p>
+              <h2 id="level-title"></h2>
+            </div>
+            <div class="meter"><span class="meter-label">调度拍数</span><div><b id="clock-read">00</b><span id="clock-limit"></span></div></div>
+          </div>
+          <div id="mobile-brief"></div>
+          <div id="track-board" aria-label="可操作的站场线路图"></div>
+          <div class="board-caption"><span class="signal"><i></i><span id="signal-state">待发</span></span><span class="map-key"><span class="map-note"><i></i>已接通</span><span class="map-note alternate"><i></i>未选岔路</span></span></div>
+          <div class="transport">
+            <button class="advance" id="advance"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span id="advance-label">推进一拍</span><kbd aria-hidden="true">空格</kbd></button>
+            <button class="tool-button" id="undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span>撤销</span></button>
+            <button class="tool-button" id="restart"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>重开</span></button>
+            <button class="tool-button hint" id="hint"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>提示</span></button>
+          </div>
+          <div class="feedback-line"><p id="feedback" role="status" hidden></p><button class="next-level" id="next-level" hidden><span id="next-level-label">下一关</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </section>
+        <aside class="desk" aria-labelledby="desk-title">
+          <div class="desk-heading"><h2 id="desk-title">调度台</h2><button class="level-open" id="level-open" title="选择关卡"><span>关卡簿</span><b id="level-index">01 / 06</b><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+          <section class="desk-section">
+            <h3>列车指令</h3>
+            <div id="train-list"></div>
+          </section>
+          <section class="desk-section points">
+            <h3>道岔位置</h3>
+            <div id="switch-list"></div>
+          </section>
+          <section class="brief"><h3>交班记录</h3><p id="level-brief"></p></section>
+        </aside>
+      </div>
+      <footer><span class="footer-mark" aria-hidden="true">↳</span><span>每拍发车前可调整道岔与停车指令。</span><span class="footer-name" lang="en">LAST TRAIN <i></i> SIGNAL DESK</span></footer>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button id="modal-close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="modal-content"></div></dialog>
+  <noscript>请启用 JavaScript 以运行调度台。</noscript>
+  <script src="rail.js"></script>
+  <script src="board.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

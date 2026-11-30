@@ -1,0 +1,78 @@
+.tb-host {
+  min-width: 0;
+  background: #212723;
+  isolation: isolate;
+}
+.tb-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+.tb-diagram text {
+  pointer-events: none;
+  paint-order: stroke fill;
+  stroke: #212723;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.tb-rail path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.tb-sleepers { stroke: #7c8070; stroke-width: 1.65; }
+.tb-bed { stroke: #171d19; stroke-width: 8.3; }
+.tb-steel { stroke: #d8d9c3; stroke-width: 6.1; }
+.tb-groove { stroke: #737c69; stroke-width: 1.1; }
+.tb-idle .tb-sleepers { stroke: #414b40; }
+.tb-idle .tb-bed { stroke: #1c231e; stroke-width: 5; }
+.tb-idle .tb-steel { stroke: #7d8776; stroke-width: 3.4; stroke-dasharray: 5 6; }
+.tb-idle .tb-groove { display: none; }
+.tb-terminal-case { stroke: currentColor; stroke-width: 1.75; fill: #29312a; }
+.tb-terminal-core { fill: currentColor; }
+.tb-stop-text { font: 650 17px/1 "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: currentColor; letter-spacing: 1px; }
+.tb-station-text { font: 500 13px/1 "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #a7ad9f; letter-spacing: 1px; }
+.tb-platform { stroke: #bcc1ae; stroke-width: 2; }
+.tb-platform-hatch { stroke: #828a79; stroke-width: 1; }
+.tb-joint-rim { fill: #263027; stroke: #a7ac98; stroke-width: 1.2; }
+.tb-joint-pin { fill: #b6b7a0; }
+.tb-signal-post { stroke: #808b76; stroke-width: 1.1; fill: none; }
+.tb-signal-case { fill: #141b16; stroke: #74806d; }
+.tb-switch { cursor: pointer; outline: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tb-switch[aria-disabled="true"] { cursor: default; }
+.tb-switch-leader { stroke: #84917f; stroke-width: 1; fill: none; }
+.tb-switch-hub { stroke: #c9c5ad; stroke-width: 1.5; fill: #424c3f; }
+.tb-switch-pin { fill: #f3be77; }
+.tb-blade { stroke: #e3bd80; fill: none; stroke-width: 6.4; stroke-linecap: round; stroke-linejoin: round; }
+.tb-pad-shadow { fill: #161c17; stroke: #111711; stroke-width: 1; }
+.tb-switch-face { fill: #46503f; stroke: #c3c1a4; stroke-width: 1.3; transition: fill 120ms ease, stroke 120ms ease; }
+.tb-switch-key { fill: #d9c397; }
+.tb-diagram .tb-switch-id { font-weight: 750; font-size: 14px; fill: #293126; stroke: none; }
+.tb-diagram .tb-switch-route { font: 650 13px "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; stroke: none; fill: #f0ecd6; }
+.tb-switch-glyph { stroke: #8c9482; stroke-width: 2; fill: none; }
+.tb-switch-selected { stroke: #ffda98; stroke-width: 2.7; fill: none; }
+.tb-switch:not([aria-disabled="true"]):hover .tb-switch-face,
+.tb-pad:focus-visible .tb-switch-face { stroke: #ffe1a2; fill: #586049; }
+.tb-pad:focus-visible .tb-switch-face { stroke-width: 3; }
+.tb-switch:not([aria-disabled="true"]):active .tb-pad > :not(.tb-hit) { translate: 0 1px; }
+.tb-pad { outline: none; }
+.tb-diagram.tb-compact .tb-switch-route { font-size: 14.5px; }
+.tb-trains { pointer-events: none; }
+.tb-chassis { fill: #131a15; stroke: #9a9e8b; stroke-width: 0.7; }
+.tb-roof { fill: currentColor; opacity: 0.68; }
+.tb-coach { fill: currentColor; stroke: #18201a; stroke-width: 1.35; stroke-linejoin: round; }
+.tb-window, .tb-cab { fill: #27352c; }
+.tb-livery { stroke: #3b4537; stroke-width: 1.6; fill: none; }
+.tb-door { stroke: #464f3e; stroke-width: 1; opacity: 0.7; }
+.tb-headlamp { stroke: #fff1c8; stroke-width: 1.5; }
+.tb-train-code { font-weight: 700; font-size: 15px; letter-spacing: 1.4px; fill: currentColor; }
+.tb-train-indicator { stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.5; fill: none; }
+.tb-arrived .tb-rolling-stock { opacity: 0.78; }
+.tb-track-name { font: 500 13px/1 "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #b4bcae; letter-spacing: 2px; }
+.tb-compact .tb-track-name { font-size: 14.4px; letter-spacing: 0.8px; }
+.tb-compact .tb-stop-text { font-size: 16px; letter-spacing: 0; }
+.tb-compact .tb-station-text { font-size: 14.4px; letter-spacing: 0; }
+.tb-compact .tb-train-code { font-size: 15.3px; letter-spacing: 0.75px; }
+@media (prefers-reduced-motion: reduce) {
+  .tb-switch-face { transition: none; }
+}
