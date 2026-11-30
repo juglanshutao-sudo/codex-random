@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#223c34">
+<title>分水岭图志 · Divide Atlas</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 40 40"><path d="M2 33 9 24 12 14 20 5 25 7 28 16 36 23 38 32M5 35l9-10 2-9 5-6 3 2 2 7 8 8 1 7M11 36l7-9 1-9 3-3 2 6 7 9v6M17 36l5-10 1-4 2 5 3 5v4"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 4.5c4-1.2 6-.6 9 1.3 3-1.9 5-2.5 9-1.3v14c-4-1.2-6-.6-9 1.3-3-1.9-5-2.5-9-1.3zM12 6v13"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M12 2c-2.2 3.3-6.5 7.8-6.5 12a6.5 6.5 0 0 0 13 0c0-4.2-4.3-8.7-6.5-12ZM9 14.5a3.2 3.2 0 0 0 3 3.2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-.8 6M5 3v6h6"/></symbol>
+  <symbol id="i-pass" viewBox="0 0 24 24"><path d="m2 17 7-11 4.7 7L17 8l5 9H2Zm5-4 2.1-2.8 2 2.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header class="mast">
+  <div class="mast-in wrap">
+    <div class="brand"><svg class="brand-mark"><use href="#i-mark"/></svg><span>分水岭图志</span><span class="brand-en" lang="en">Divide Atlas</span></div>
+    <nav aria-label="图志工具">
+      <button id="guide"><svg><use href="#i-guide"/></svg><span>读图指南</span></button>
+      <button id="export"><svg><use href="#i-export"/></svg><span>导出图版</span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <header class="intro">
+    <div>
+      <p class="folio"><b></b><span id="folio"></span> <span class="folio-rule"></span> 合成地形</p>
+      <div class="title-line"><h1 id="plate-name"></h1><i id="plate-en" lang="en"></i></div>
+      <p id="plate-desc"></p>
+    </div>
+    <div class="intro-stat"><span>等高距</span><strong id="interval"></strong></div>
+  </header>
+  <div class="workbench">
+    <figure class="map-panel">
+      <div class="map-bar"><div class="map-label"><h2>径流地图</h2><small id="map-instruction">点图落雨</small></div><div class="switches" aria-label="地图图层"><button id="contours" aria-pressed="true"><span></span>等高线</button><button id="basins" aria-pressed="false"><span></span>流域着色</button></div></div>
+      <div class="map-frame" id="map-hit" tabindex="0" role="group" aria-label="地形落雨点。点击地图或用方向键移动，按回车追踪水路。" aria-describedby="map-instruction">
+        <canvas id="relief" aria-hidden="true"></canvas><canvas id="ink" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="map-key"><span><b class="water-line"></b>当前水路</span><span id="old-legend" hidden><b class="old-line"></b>原水路</span><span><b class="pass-sign">△</b>山口</span></div>
+        <span id="map-destination"></span>
+      </figcaption>
+    </figure>
+    <aside class="notebook" aria-label="山口实验与观测结果">
+      <header class="note-head"><svg><use href="#i-pass"/></svg><h2>山口实验</h2></header>
+      <section class="cut-section">
+        <p class="experiment-intent">让雨落在同一处。山口削低多少米，它才会改道？</p>
+        <div class="line"><label for="depth">下切深度</label><output for="depth"><strong id="depth-value">0</strong> m</output></div>
+        <input type="range" min="0" max="100" step="1" value="0" id="depth">
+        <div class="limits"><span>0 m · 原貌</span><span id="limit"></span></div>
+        <div class="actions"><button id="example">试切山口 <svg><use href="#i-arrow"/></svg></button><button id="reset-depth" title="恢复山口原貌" aria-label="恢复山口原貌"><svg><use href="#i-reset"/></svg></button></div>
+      </section>
+      <section class="observation">
+        <div class="line"><h3>落雨观测</h3><button id="reset-source">回到初始落点</button></div>
+        <div class="destination"><span class="out-pin" id="out-pin"></span><div><small>这滴雨流向</small><strong id="route-name"></strong></div></div>
+        <p id="change-note"></p>
+        <button id="rain"><svg><use href="#i-rain"/></svg>追踪这滴雨</button>
+      </section>
+      <section class="catchments">
+        <div class="line"><h3>集水面积</h3><span id="area-total"></span></div>
+        <div class="area-bar" aria-hidden="true"><b id="a-bar"></b></div>
+        <div class="area-text"><span><b>A</b><span id="out-a"></span><strong id="a-pct"></strong></span><span><strong id="b-pct"></strong><span id="out-b"></span><b>B</b></span></div>
+      </section>
+    </aside>
+  </div>
+  <section class="collection" aria-labelledby="collection-title">
+    <div class="section-title"><h2 id="collection-title">地形图集</h2><span>三幅可实验图版</span></div>
+    <div id="plate-list"></div>
+  </section>
+  <p id="live" role="status" class="sr-only"></p>
+</main>
+<dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-head"><h2 id="guide-title">读图指南</h2><button id="guide-close" aria-label="关闭指南"><svg><use href="#i-close"/></svg></button></div>
+<p>先点「追踪这滴雨」，看蓝线抵达哪个出口。再点「试切山口」，用同一个落点重走一次。赭色虚线会标出改流前的水路。</p>
+<h3>自己做一次观测</h3><p>拖动下切深度，寻找水路首次改道的那一米。也可以点击别处落雨，观察哪些坡面仍排向原来的溪口。</p>
+<h3>地图怎样算出来</h3><p>每格地形接收等量的雨。模型先把洼地填到能溢出的高度，再沿八个邻格中的最陡下降方向排水。平地沿填洼顺序排水。两个出口瓜分整张地图的集水面积。</p>
+<p>三幅图版均为虚构地形。蓝线表示格网排水路线，动画只表示流向；模型未计算时间、水深或流量。</p>
+<div class="keyboard">键盘操作<span>地图获得焦点后，方向键移动雨点，回车追踪。</span></div>
+</dialog>
+<noscript>请开启 JavaScript 以计算地形的排水路径。</noscript>
+<!--__SCRIPTS__-->
+</body>
+</html>

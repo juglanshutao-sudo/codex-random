@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#223c34">
+<title>分水岭图志 · Divide Atlas</title>
+<style>:root {
+  --paper: #f6f3e9; --sheet: #fbf9f2; --ink: #20372f; --muted: #53645a;
+  --line: #c8cdc0; --accent: #a94d30; --blue: #205a70; --green: #457365;
+  --serif: "STIX Two Text", Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --sans: "Source Sans 3", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink); background: var(--paper); font-family: var(--sans);
+  font-synthesis: none; text-rendering: optimizeLegibility;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,figure {margin:0}
+button,input {font:inherit}
+button {color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled {cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible {outline:3px solid #b45d30;outline-offset:3px}
+svg {display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.icon-bank,.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap {width:min(1450px,calc(100% - clamp(40px,8vw,144px)));margin-inline:auto}
+.mast {background:#223d34;color:#f6f2df;border-bottom:3px solid #9fa68b}
+.mast-in {min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand {display:flex;align-items:center;gap:11px;font:700 20px var(--serif);letter-spacing:.07em;white-space:nowrap}
+.brand .brand-mark {width:33px;height:33px;stroke-width:1.55;color:#e7ddaf}
+.brand-en {margin-left:4px;border-left:1px solid #738675;padding-left:16px;color:#d6d9c6;font:italic 18px Georgia,serif;letter-spacing:.01em}
+nav,.actions,.switches,.line,.map-key,.area-text,.dialog-head,.section-title,.note-head {display:flex;align-items:center}
+nav {gap:10px}
+nav button {display:flex;align-items:center;gap:8px;border:0;background:transparent;color:inherit;font-size:13px;min-height:38px;padding:5px 11px}
+nav button:hover {background:#365044}
+nav #export {border:1px solid #899889;border-radius:3px;padding-inline:14px}
+nav svg {width:16px;height:16px}
+.intro {display:flex;justify-content:space-between;align-items:flex-end;padding:32px 0 23px;gap:24px}
+.folio {font-size:11px;font-weight:600;letter-spacing:.08em;color:#556559;display:flex;align-items:center;gap:9px}
+.folio b {width:7px;height:7px;background:var(--accent);transform:rotate(45deg);margin:0 2px}
+.folio-rule {width:26px;border-top:1px solid #a7aea0}
+.title-line {display:flex;align-items:baseline;gap:20px;margin:6px 0 4px}
+h1 {font:700 clamp(38px,4vw,65px)/1.38 var(--serif);letter-spacing:.035em}
+#plate-en {font:italic clamp(20px,2.4vw,38px)/1.2 Georgia,serif;color:#677665;letter-spacing:-.025em}
+#plate-desc {font-size:14px;line-height:1.7;color:var(--muted)}
+.intro-stat {flex:none;display:flex;flex-direction:column;align-items:end;gap:2px;font-size:11px;color:var(--muted)}
+.intro-stat strong {font:22px/1.1 Georgia,serif;color:var(--ink)}
+.workbench {display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23vw,340px);align-items:start;gap:clamp(20px,2.4vw,36px)}
+.map-panel {border:1px solid #a9b2a1;background:var(--sheet);min-width:0;box-shadow:0 2px 4px #243c3210}
+.map-bar {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px 7px 18px;min-height:45px}
+h2 {font:700 22px/1.45 var(--serif);letter-spacing:.03em}
+.map-bar h2 {font-size:17px}
+.switches {gap:7px}
+.switches button {display:flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:2px 9px;font-size:12px;border:1px solid #bdc5b7;background:transparent;border-radius:3px}
+.switches button span {display:inline-flex;width:11px;height:11px;align-items:center;justify-content:center;border:1px solid #879386;border-radius:2px}
+.switches [aria-pressed=true] {color:#244e43;background:#e6ebe0;border-color:#a7b4a1}
+.switches [aria-pressed=true] span {background:#467161;border-color:#467161}
+.switches [aria-pressed=true] span::after {content:"";width:5px;height:3px;border:solid white;border-width:0 0 1.5px 1.5px;transform:translateY(-1px) rotate(-45deg)}
+.map-frame {position:relative;aspect-ratio:149/105;cursor:crosshair;background:#dddcc4;isolation:isolate;border-block:1px solid #afb7a4;touch-action:manipulation}
+.map-frame:focus-visible {outline-offset:-4px;z-index:1}
+.map-frame canvas {position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+figcaption {min-height:37px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 15px;font-size:11px;color:var(--muted)}
+.map-key {gap:16px}
+.map-key span {display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.map-key [hidden] {display:none}
+.water-line,.old-line {display:inline-block;width:21px;border-top:3px solid #1c5975}
+.old-line {border-top:2px dashed #944a32}
+.pass-sign {color:#843c29;font-size:17px;line-height:13px}
+.notebook {border-top:3px solid var(--ink);min-width:0}
+.note-head {gap:9px;padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.note-head svg {width:24px;height:24px;color:#536f5d}
+.notebook section {padding:18px 0;border-bottom:1px solid var(--line)}
+.line,.area-text,.dialog-head {justify-content:space-between;gap:8px}
+.line label,h3 {font-size:14px;font-weight:650;line-height:1.5}
+output {font:17px Georgia,serif;color:var(--accent)}
+#depth-value {font-weight:400;font-size:29px;font-variant-numeric:tabular-nums}
+#depth {--travel:0%;display:block;appearance:none;width:100%;height:27px;margin:7px 0 0;background:transparent;cursor:pointer;accent-color:var(--accent)}
+#depth::-webkit-slider-runnable-track {height:4px;border-radius:3px;background:linear-gradient(to right,var(--accent) 0 var(--travel),#c9cec1 var(--travel) 100%)}
+#depth::-moz-range-track {height:4px;border-radius:3px;background:#c9cec1}
+#depth::-moz-range-progress {height:4px;background:var(--accent)}
+#depth::-webkit-slider-thumb {appearance:none;margin-top:-6px;width:17px;height:17px;border-radius:50%;background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--accent)}
+#depth::-moz-range-thumb {width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--accent)}
+.limits,.area-text {display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.actions {gap:7px;margin-top:15px}
+.actions button,#rain {border:1px solid #b1b9aa;border-radius:3px;min-height:38px;display:flex;align-items:center;justify-content:center;gap:10px}
+.actions #example {background:var(--ink);color:#f7f5ea;border-color:var(--ink);width:100%;font-size:13px;font-weight:600}
+.actions #example:hover {background:#35564a}
+.actions #example svg {width:15px}
+#reset-depth {flex:0 0 40px;background:transparent}
+#reset-depth:disabled,#reset-source:disabled {opacity:.55}
+#reset-depth:hover:enabled,#rain:hover {background:#e8eadd}
+#reset-source {font-size:11px;background:none;border:0;border-bottom:1px solid #9da898;padding:3px 0}
+.destination {display:flex;align-items:center;gap:11px;margin:14px 0 7px}
+.out-pin {width:31px;height:35px;background:#426b60;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);text-align:center;color:#fff;font:19px/29px Georgia,serif}
+.out-pin[data-basin="1"] {background:#975c35}
+.destination div {display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.destination small,#change-note,#area-total {font-size:12px;color:var(--muted)}
+.destination strong {font:700 20px var(--serif)}
+#change-note {min-height:19px;line-height:1.6}
+#change-note.changed {color:#97442a}
+#rain {width:100%;margin-top:12px;background:transparent;font-weight:600;font-size:13px}
+#rain svg {width:16px}
+.area-bar {display:flex;height:8px;background:#b48255;margin-top:14px}
+.area-bar b {background:#608273;border-right:2px solid var(--paper)}
+.area-text {margin-top:6px;font-size:13px}
+.area-text span,.section-title {display:flex;align-items:center;gap:8px}
+.area-text strong {font-weight:500;font-variant-numeric:tabular-nums}
+.area-text b {color:#355e52;font:700 13px Georgia,serif}
+.area-text span:last-child b {color:#915b36}
+.collection {margin:28px 0 38px;border-top:1px solid #a6b0a0;padding-top:15px}
+.section-title {justify-content:space-between;margin-bottom:13px}
+.section-title h2 {font-size:21px}
+.section-title span {font-size:12px;color:var(--muted)}
+#plate-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plate-button {text-align:left;display:flex;align-items:center;position:relative;overflow:hidden;gap:14px;min-height:78px;border:1px solid #bcc3b5;background:var(--sheet);border-radius:2px;padding:7px 12px 7px 7px}
+.plate-button[aria-pressed=true] {border:1px solid #4f6e5d;box-shadow:inset 0 0 0 1px #4f6e5d}
+.plate-button:hover {background:#eaedde}
+.thumb {width:82px;aspect-ratio:1.4;flex:none;display:block;border:1px solid #abb29b}
+.plate-text {display:grid;gap:3px;min-width:0}
+.plate-text small {font:11px Georgia,serif;color:#5d6a5c;letter-spacing:.09em}
+.plate-text b {font:700 17px var(--serif)}
+.plate-button .plate-arrow {margin-left:auto;width:16px;color:#5e7765;flex:none}
+dialog {border:1px solid #7b8c7d;border-top:4px solid var(--ink);border-radius:3px;background:var(--sheet);color:var(--ink);width:min(460px,calc(100% - 30px));max-height:85dvh;padding:24px;box-shadow:0 12px 60px #10201938}
+dialog::backdrop {background:#182c2470}
+dialog p {font-size:14px;line-height:1.85;margin:12px 0;color:#425449}
+dialog h3 {margin-top:16px}
+.dialog-head button {display:grid;place-items:center;border:1px solid var(--line);background:transparent;border-radius:2px;width:34px;height:34px}
+.keyboard {border-top:1px solid var(--line);padding-top:12px;font-size:12px;line-height:1.8;font-weight:bold}
+.keyboard span {display:block;font-weight:400}
+@media(min-width:1550px) {.notebook section{padding-block:25px}}
+@media(max-width:960px) {.wrap{width:calc(100% - 42px)}.workbench{grid-template-columns:minmax(0,1fr) 242px;gap:20px}.notebook section{padding-block:13px}.title-line{gap:14px}.thumb{width:61px}.plate-button{gap:9px}.map-key{gap:8px}}
+@media(max-width:760px) {.wrap{width:calc(100% - 32px)}.mast-in{min-height:55px}.brand{font-size:17px;gap:7px}.brand-mark{width:28px!important}.brand-en{display:none}nav{gap:3px}nav button{font-size:12px;padding:4px 7px}nav #export{padding-inline:8px}.intro{padding:23px 0 17px}.title-line{gap:10px;flex-wrap:wrap;margin:4px 0}.title-line h1{font-size:38px}#plate-en{font-size:21px}#plate-desc{font-size:13px}.intro-stat{display:none}.workbench{grid-template-columns:1fr;gap:22px}.map-bar{padding:6px 9px 6px 12px}.map-bar h2{font-size:16px}.switches{gap:5px}.switches button{padding:3px 7px;min-height:32px}figcaption{padding:5px 9px;min-height:34px;font-size:10px}.notebook{display:grid;grid-template-columns:1fr 1fr;align-items:start;column-gap:22px}.note-head,.catchments{grid-column:1/-1}.notebook .cut-section,.notebook .observation{border:0}.notebook .catchments{border-top:1px solid var(--line)}.note-head{padding:8px 0}#plate-list{gap:8px}.plate-button{display:block;padding:5px}.thumb{width:100%;max-height:85px;object-fit:cover}.plate-text{padding:5px 2px 2px}.plate-button .plate-arrow{display:none}.plate-text b{font-size:15px}}
+@media(max-width:500px) {.workbench{gap:17px}.notebook{grid-template-columns:1fr}.notebook section{padding:15px 0}.notebook .cut-section{border-bottom:1px solid var(--line)}.thumb{max-height:none}.title-line{column-gap:12px}#plate-en{font-size:19px}.destinations{margin-block:8px}.actions button,#rain{min-height:42px}.collection{margin-top:20px}.map-key{gap:7px}.map-key .water-line,.map-key .old-line{width:15px}}
+@media(max-width:360px) {.wrap{width:calc(100% - 20px)}nav button{gap:4px}.brand{font-size:16px}.title-line{display:block}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.map-label {display:flex;align-items:baseline;gap:11px}
+.map-label small {font-size:11px;color:var(--muted)}
+.experiment-intent {margin:0 0 13px;font-size:13px;color:var(--muted);line-height:1.65}
+#map-destination {color:#405b51;text-align:right}
+.area-text span {gap:5px}
+@media(max-width:500px) {.map-label{gap:7px}.map-label small{font-size:10px}figcaption{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 40 40"><path d="M2 33 9 24 12 14 20 5 25 7 28 16 36 23 38 32M5 35l9-10 2-9 5-6 3 2 2 7 8 8 1 7M11 36l7-9 1-9 3-3 2 6 7 9v6M17 36l5-10 1-4 2 5 3 5v4"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 4.5c4-1.2 6-.6 9 1.3 3-1.9 5-2.5 9-1.3v14c-4-1.2-6-.6-9 1.3-3-1.9-5-2.5-9-1.3zM12 6v13"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M12 2c-2.2 3.3-6.5 7.8-6.5 12a6.5 6.5 0 0 0 13 0c0-4.2-4.3-8.7-6.5-12ZM9 14.5a3.2 3.2 0 0 0 3 3.2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-.8 6M5 3v6h6"/></symbol>
+  <symbol id="i-pass" viewBox="0 0 24 24"><path d="m2 17 7-11 4.7 7L17 8l5 9H2Zm5-4 2.1-2.8 2 2.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header class="mast">
+  <div class="mast-in wrap">
+    <div class="brand"><svg class="brand-mark"><use href="#i-mark"/></svg><span>分水岭图志</span><span class="brand-en" lang="en">Divide Atlas</span></div>
+    <nav aria-label="图志工具">
+      <button id="guide"><svg><use href="#i-guide"/></svg><span>读图指南</span></button>
+      <button id="export"><svg><use href="#i-export"/></svg><span>导出图版</span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <header class="intro">
+    <div>
+      <p class="folio"><b></b><span id="folio"></span> <span class="folio-rule"></span> 合成地形</p>
+      <div class="title-line"><h1 id="plate-name"></h1><i id="plate-en" lang="en"></i></div>
+      <p id="plate-desc"></p>
+    </div>
+    <div class="intro-stat"><span>等高距</span><strong id="interval"></strong></div>
+  </header>
+  <div class="workbench">
+    <figure class="map-panel">
+      <div class="map-bar"><div class="map-label"><h2>径流地图</h2><small id="map-instruction">点图落雨</small></div><div class="switches" aria-label="地图图层"><button id="contours" aria-pressed="true"><span></span>等高线</button><button id="basins" aria-pressed="false"><span></span>流域着色</button></div></div>
+      <div class="map-frame" id="map-hit" tabindex="0" role="group" aria-label="地形落雨点。点击地图或用方向键移动，按回车追踪水路。" aria-describedby="map-instruction">
+        <canvas id="relief" aria-hidden="true"></canvas><canvas id="ink" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="map-key"><span><b class="water-line"></b>当前水路</span><span id="old-legend" hidden><b class="old-line"></b>原水路</span><span><b class="pass-sign">△</b>山口</span></div>
+        <span id="map-destination"></span>
+      </figcaption>
+    </figure>
+    <aside class="notebook" aria-label="山口实验与观测结果">
+      <header class="note-head"><svg><use href="#i-pass"/></svg><h2>山口实验</h2></header>
+      <section class="cut-section">
+        <p class="experiment-intent">让雨落在同一处。山口削低多少米，它才会改道？</p>
+        <div class="line"><label for="depth">下切深度</label><output for="depth"><strong id="depth-value">0</strong> m</output></div>
+        <input type="range" min="0" max="100" step="1" value="0" id="depth">
+        <div class="limits"><span>0 m · 原貌</span><span id="limit"></span></div>
+        <div class="actions"><button id="example">试切山口 <svg><use href="#i-arrow"/></svg></button><button id="reset-depth" title="恢复山口原貌" aria-label="恢复山口原貌"><svg><use href="#i-reset"/></svg></button></div>
+      </section>
+      <section class="observation">
+        <div class="line"><h3>落雨观测</h3><button id="reset-source">回到初始落点</button></div>
+        <div class="destination"><span class="out-pin" id="out-pin"></span><div><small>这滴雨流向</small><strong id="route-name"></strong></div></div>
+        <p id="change-note"></p>
+        <button id="rain"><svg><use href="#i-rain"/></svg>追踪这滴雨</button>
+      </section>
+      <section class="catchments">
+        <div class="line"><h3>集水面积</h3><span id="area-total"></span></div>
+        <div class="area-bar" aria-hidden="true"><b id="a-bar"></b></div>
+        <div class="area-text"><span><b>A</b><span id="out-a"></span><strong id="a-pct"></strong></span><span><strong id="b-pct"></strong><span id="out-b"></span><b>B</b></span></div>
+      </section>
+    </aside>
+  </div>
+  <section class="collection" aria-labelledby="collection-title">
+    <div class="section-title"><h2 id="collection-title">地形图集</h2><span>三幅可实验图版</span></div>
+    <div id="plate-list"></div>
+  </section>
+  <p id="live" role="status" class="sr-only"></p>
+</main>
+<dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-head"><h2 id="guide-title">读图指南</h2><button id="guide-close" aria-label="关闭指南"><svg><use href="#i-close"/></svg></button></div>
+<p>先点「追踪这滴雨」，看蓝线抵达哪个出口。再点「试切山口」，用同一个落点重走一次。赭色虚线会标出改流前的水路。</p>
+<h3>自己做一次观测</h3><p>拖动下切深度，寻找水路首次改道的那一米。也可以点击别处落雨，观察哪些坡面仍排向原来的溪口。</p>
+<h3>地图怎样算出来</h3><p>每格地形接收等量的雨。模型先把洼地填到能溢出的高度，再沿八个邻格中的最陡下降方向排水。平地沿填洼顺序排水。两个出口瓜分整张地图的集水面积。</p>
+<p>三幅图版均为虚构地形。蓝线表示格网排水路线，动画只表示流向；模型未计算时间、水深或流量。</p>
+<div class="keyboard">键盘操作<span>地图获得焦点后，方向键移动雨点，回车追踪。</span></div>
+</dialog>
+<noscript>请开启 JavaScript 以计算地形的排水路径。</noscript>
+<script>
+(function () {
+  'use strict';
+
+  // Row-major neighbour order also resolves exact D8 slope ties.
+  const directions = [
+    [-1, -1, Math.SQRT1_2], [0, -1, 1], [1, -1, Math.SQRT1_2],
+    [-1,  0, 1],                          [1,  0, 1],
+    [-1,  1, Math.SQRT1_2], [0,  1, 1], [1,  1, Math.SQRT1_2],
+  ];
+
+  function visitNeighbours(cell, w, h, visit) {
+    const x = cell % w;
+    const y = Math.floor(cell / w);
+    for (const [dx, dy, inverseDistance] of directions) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+        visit(ny * w + nx, inverseDistance);
+      }
+    }
+  }
+
+  // FIFO ordering within an elevation grows a broad front across flats.
+  class FloodQueue {
+    constructor(levels) {
+      this.levels = levels;
+      this.heap = [];
+      this.ticket = new Uint32Array(levels.length);
+      this.serial = 0;
+    }
+
+    before(a, b) {
+      if (this.levels[a] === this.levels[b]) return this.ticket[a] < this.ticket[b];
+      return this.levels[a] < this.levels[b];
+    }
+
+    push(cell) {
+      this.ticket[cell] = this.serial++;
+      let i = this.heap.length;
+      while (i > 0) {
+        const parent = Math.floor((i - 1) / 2);
+        if (!this.before(cell, this.heap[parent])) break;
+        this.heap[i] = this.heap[parent];
+        i = parent;
+      }
+      this.heap[i] = cell;
+    }
+
+    pop() {
+      const first = this.heap[0];
+      const tail = this.heap.pop();
+      if (this.heap.length === 0) return first;
+      let i = 0;
+      for (let child = 1; child < this.heap.length; child = 2 * i + 1) {
+        if (child + 1 < this.heap.length && this.before(this.heap[child + 1], this.heap[child])) {
+          child++;
+        }
+        if (!this.before(this.heap[child], tail)) break;
+        this.heap[i] = this.heap[child];
+        i = child;
+      }
+      this.heap[i] = tail;
+      return first;
+    }
+  }
+
+  function solve(w, h, heights, outlets) {
+    const size = w * h;
+    if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 ||
+        size > 0x7fffffff || heights?.length !== size) {
+      throw new RangeError('Expected a rectangular grid with one elevation per cell.');
+    }
+    if (outlets?.length !== 2 || outlets[0] === outlets[1] ||
+        !Array.from(outlets).every(i => Number.isInteger(i) && i >= 0 && i < size)) {
+      throw new RangeError('Expected two distinct outlet indices inside the grid.');
+    }
+    const filled = new Float64Array(size);
+    for (let i = 0; i < size; i++) {
+      if (!Number.isFinite(heights[i])) throw new RangeError('Elevations must be finite.');
+      filled[i] = heights[i];
+    }
+
+    // Priority-Flood from only the two outlets. The first wave to enter a
+    // depression reaches it across its lowest possible spill elevation.
+    const next = new Int32Array(size).fill(-2);
+    const queue = new FloodQueue(filled);
+    for (const outlet of outlets) {
+      next[outlet] = -1;
+      queue.push(outlet);
+    }
+    const order = new Int32Array(size);
+    let count = 0;
+    while (queue.heap.length > 0) {
+      const cell = queue.pop();
+      order[count++] = cell;
+      visitNeighbours(cell, w, h, neighbour => {
+        if (next[neighbour] !== -2) return;
+        filled[neighbour] = Math.max(filled[neighbour], filled[cell]);
+        next[neighbour] = cell;
+        queue.push(neighbour);
+      });
+    }
+
+    // A steeper downhill receiver was popped earlier. On a level surface the
+    // flood parent was popped earlier, so the same order works in both cases.
+    const basin = new Uint8Array(size);
+    basin[outlets[1]] = 1;
+    for (const cell of order) {
+      if (next[cell] === -1) continue;
+      let bestSlope = 0;
+      visitNeighbours(cell, w, h, (neighbour, inverseDistance) => {
+        const slope = (filled[cell] - filled[neighbour]) * inverseDistance;
+        if (slope > bestSlope) {
+          bestSlope = slope;
+          next[cell] = neighbour;
+        }
+      });
+      basin[cell] = basin[next[cell]];
+    }
+    const accumulation = new Uint32Array(size).fill(1);
+    for (let i = size - 1; i >= 0; i--) {
+      const cell = order[i];
+      if (next[cell] !== -1) accumulation[next[cell]] += accumulation[cell];
+    }
+    const totals = [accumulation[outlets[0]], accumulation[outlets[1]]];
+    return { next, basin, accumulation, filled, totals };
+  }
+
+  function trace(next, start) {
+    const route = [];
+    let cell = start;
+    while (cell !== -1) {
+      if (!Number.isInteger(cell) || cell < 0 || cell >= next.length || route.length >= next.length) {
+        throw new RangeError('Drainage path must stay inside the grid and reach an outlet.');
+      }
+      route.push(cell);
+      cell = next[cell];
+    }
+    return route;
+  }
+
+  const api = { solve, trace };
+  globalThis.Hydro = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
+
+</script>
+<script>
+/* Bedrock, valley profiles and an incisable saddle for the three atlas plates. */
+(function (root) {
+  "use strict";
+
+  const w = 149;
+  const h = 105;
+  const plates = [
+    {
+      id: "twin-creek", name: "双溪垭口", en: "Twin Creek Pass",
+      description: "两条溪流隔着一道低鞍。北来的支谷在垭口西侧转弯，东坡的沟头已逼近谷底。",
+      outletNames: ["青岚溪", "赤石河"], maxDepth: 150, exampleDepth: 110
+    },
+    {
+      id: "basalt-rim", name: "熔岩台缘", en: "Basalt Rim",
+      description: "弧形台缘围住浅盆，溪水沿东北缺口流出。南缘另一条短沟正切入坚硬的岩坎。",
+      outletNames: ["白崖河", "乌石涧"], maxDepth: 165, exampleDepth: 135
+    },
+    {
+      id: "folded-valley", name: "褶皱纵谷", en: "Folded Valley",
+      description: "层状岩脊之间，长谷向东南倾斜。脊线另一侧的河流向西流，头部与长谷只隔一处山口。",
+      outletNames: ["长汀河", "回川"], maxDepth: 135, exampleDepth: 112
+    }
+  ];
+
+  // Each surveyed line follows a valley floor. Knots give column, row and
+  // elevation in metres. Shared knots are confluences or former spillways.
+  const surveys = [
+    {
+      seed: 21, cellSize: 85, banks: 14.8, pass: [77,64], width: [8,6],
+      source: [66,30], outlets: [[11,80],[137,87]],
+      lines: [
+        [[42,2,1048],[50,10,955],[53,18,895],[62,23,850],[66,30,798],[62,38,761],[64,48,700],[71,55,663],[69,63,632]],
+        [[69,63,632],[64,66,648],[57,67,631],[53,72,593],[46,73,554],[39,70,526],[32,75,476],[23,76,433],[17,79,407],[11,80,371]],
+        [[69,63,632],[73,63,655],[77,64,703],[82,66,677],[87,66,640],[93,70,607],[98,70,568],[104,76,530],[113,77,482],[123,83,438],[131,83,409],[137,87,368]],
+        [[81,4,1103],[79,15,977],[82,23,930],[76,30,877],[73,41,774],[64,48,700]],
+        [[92,12,1096],[89,23,968],[82,23,930]],
+        [[36,31,994],[43,33,916],[49,40,837],[58,44,763],[64,48,700]],
+        [[46,23,998],[48,30,942],[43,33,916]],
+        [[4,28,910],[11,36,837],[15,50,734],[24,55,669],[29,63,588],[39,70,526]],
+        [[23,36,876],[22,46,786],[24,55,669]],
+        [[5,65,602],[14,66,556],[23,76,433]],
+        [[32,99,792],[33,90,659],[41,81,590],[46,73,554]],
+        [[64,101,884],[59,89,748],[58,79,690],[53,72,593]],
+        [[114,5,1045],[112,16,952],[117,25,883],[114,37,827],[105,47,746],[108,55,680],[102,62,622],[98,70,568]],
+        [[96,26,951],[99,34,867],[99,40,801],[105,47,746]],
+        [[134,21,906],[130,32,818],[121,37,758],[118,46,710],[108,55,680]],
+        [[148,52,792],[138,56,704],[133,65,637],[126,68,578],[123,83,438]],
+        [[89,101,825],[87,92,760],[94,83,650],[104,76,530]],
+        [[117,103,697],[116,94,610],[123,83,438]]
+      ]
+    },
+    {
+      seed: 94, cellSize: 110, banks: 16.2, pass: [76,58], width: [7,8],
+      source: [34,44], outlets: [[134,16],[121,90]],
+      lines: [
+        [[4,33,913],[13,38,851],[22,37,816],[29,40,783],[34,44,755],[44,45,728],[51,41,701],[58,41,681],[66,46,657],[73,46,641],[80,48,628]],
+        [[80,48,628],[83,42,649],[88,38,638],[96,35,603],[99,28,565],[107,25,533],[116,26,482],[124,20,427],[134,16,376]],
+        [[80,48,628],[78,52,656],[76,58,720],[80,64,680],[85,66,626],[91,71,565],[98,72,520],[102,79,462],[114,83,402],[121,90,349]],
+        [[16,12,979],[21,20,886],[32,24,846],[36,32,788],[44,45,728]],
+        [[47,8,984],[42,18,907],[38,22,876],[32,24,846]],
+        [[62,12,987],[59,23,858],[65,29,807],[62,36,740],[58,41,681]],
+        [[4,70,900],[15,65,836],[23,67,798],[34,61,759],[41,53,740],[44,45,728]],
+        [[36,81,890],[34,73,824],[34,61,759]],
+        [[83,2,862],[85,12,765],[92,18,690],[92,24,630],[99,28,565]],
+        [[109,2,747],[111,10,646],[107,18,601],[107,25,533]],
+        [[115,50,761],[113,42,668],[117,33,581],[116,26,482]],
+        [[144,42,708],[134,36,607],[132,27,527],[124,20,427]],
+        [[34,100,829],[46,89,721],[56,87,652],[65,78,608],[75,79,548],[85,76,508],[92,78,492],[102,79,462]],
+        [[49,65,819],[55,72,714],[65,78,608]],
+        [[79,104,707],[80,94,621],[86,90,550],[92,78,492]],
+        [[147,60,825],[136,62,737],[131,69,661],[117,72,530],[114,83,402]],
+        [[140,84,615],[131,81,527],[121,90,349]]
+      ]
+    },
+    {
+      seed: 163, cellSize: 75, banks: 17.4, pass: [92,67], width: [7,7],
+      source: [53,32], outlets: [[138,86],[13,61]],
+      lines: [
+        [[15,4,1180],[23,15,1075],[34,19,1014],[42,26,943],[53,32,889],[65,39,826],[72,45,790],[81,47,755],[88,53,710],[96,58,686]],
+        [[96,58,686],[102,57,704],[108,60,685],[113,66,642],[121,68,594],[125,75,543],[132,79,490],[138,86,439]],
+        [[96,58,686],[95,62,708],[92,67,755],[89,71,711],[83,73,654],[78,71,616],[73,75,588],[62,73,526],[51,68,475],[42,69,440],[34,66,407],[25,66,370],[18,63,345],[13,61,315]],
+        [[42,0,1156],[46,8,1062],[57,15,1009],[61,21,954],[65,24,928],[65,33,864],[65,39,826]],
+        [[65,1,1146],[66,12,1011],[65,24,928]],
+        [[7,20,1135],[17,25,1051],[22,32,997],[34,37,956],[44,37,929],[53,32,889]],
+        [[31,46,1090],[43,47,1021],[52,49,952],[60,46,895],[65,39,826]],
+        [[81,3,1130],[86,14,1006],[96,22,932],[101,31,869],[106,37,815],[106,44,764],[111,53,717],[108,60,685]],
+        [[124,9,1042],[121,21,926],[124,34,835],[121,47,752],[114,53,708],[108,60,685]],
+        [[146,39,917],[142,50,815],[138,58,735],[132,61,679],[121,68,594]],
+        [[145,66,677],[141,72,591],[132,79,490]],
+        [[4,33,707],[7,41,575],[14,48,481],[13,61,315]],
+        [[23,39,798],[26,46,697],[33,53,593],[39,57,539],[42,63,486],[42,69,440]],
+        [[50,103,790],[46,92,684],[37,87,595],[32,78,515],[25,66,370]],
+        [[81,103,844],[75,96,747],[63,89,673],[56,82,598],[51,68,475]],
+        [[108,102,845],[99,92,748],[88,85,680],[81,81,642],[73,75,588]],
+        [[132,103,684],[129,94,615],[132,88,520],[138,86,439]]
+      ]
+    }
+  ];
+
+  function spline(a, b, c, d, t) {
+    return b + 0.5 * t * (c - a + t * (2*a - 5*b + 4*c - d + t * (3*b - a - 3*c + d)));
+  }
+
+  function valleyBlocks(lines) {
+    const samples = [];
+    for (const line of lines) {
+      for (let i = 0; i < line.length - 1; i++) {
+        const a = line[Math.max(0, i-1)], b = line[i], c = line[i+1];
+        const d = line[Math.min(line.length-1, i+2)];
+        const n = Math.ceil(Math.hypot(c[0]-b[0], c[1]-b[1]) * 1.7);
+        for (let j = 0; j < n; j++) {
+          const t = j/n;
+          samples.push([spline(a[0],b[0],c[0],d[0],t),
+                        spline(a[1],b[1],c[1],d[1],t),
+                        b[2] + (c[2]-b[2])*t]);
+        }
+      }
+      samples.push(line[line.length-1]);
+    }
+    // Nearby points share a block. Its lowest bed and bounding rectangle
+    // give a lower bound on every hillside profile contributed by the block.
+    const blocks = new Map();
+    for (const [x, y, z] of samples) {
+      const key = Math.floor(x/8) + "," + Math.floor(y/8);
+      let block = blocks.get(key);
+      if (!block) {
+        block = {x0:x, x1:x, y0:y, y1:y, z, points:[]};
+        blocks.set(key, block);
+      }
+      block.x0 = Math.min(block.x0, x);
+      block.x1 = Math.max(block.x1, x);
+      block.y0 = Math.min(block.y0, y);
+      block.y1 = Math.max(block.y1, y);
+      block.z = Math.min(block.z, z);
+      block.points.push(x, y, z);
+    }
+    return Array.from(blocks.values());
+  }
+
+  function hash(x, y, seed) {
+    let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 69069);
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+  }
+
+  function smooth(t) { return t*t*(3-2*t); }
+  function noise(x, y, seed) {
+    const i = Math.floor(x), j = Math.floor(y);
+    const u = smooth(x-i), v = smooth(y-j);
+    const a = hash(i,j,seed), b = hash(i+1,j,seed);
+    const c = hash(i,j+1,seed), d = hash(i+1,j+1,seed);
+    return (a+(b-a)*u)*(1-v) + (c+(d-c)*u)*v;
+  }
+
+  const cache = [];
+  function build(index) {
+    const survey = surveys[index], seed = survey.seed;
+    const blocks = valleyBlocks(survey.lines);
+    const heights = new Float64Array(w*h);
+    const cuts = new Float64Array(w*h);
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        // Texture modifies the hillsides and pinches or widens the valleys.
+        // Its amplitude vanishes at the thalweg, preserving tributary junctions.
+        const regional = noise(x/30, y/30, seed);
+        const spur = noise(x/9, y/9, seed+1);
+        const detail = noise(x/4, y/4, seed+2);
+        const grain = noise(x/2, y/2, seed+3);
+        const fold = 0.5 + 0.5*Math.cos((y-0.5*x)/3.1 + 2*regional);
+        const rim = Math.hypot((x-44)/38, (y-42)/30) - 1;
+        const relief = index === 1 ? 10*Math.exp(-12*rim*rim) : index === 2 ? 8*fold : 3*spur;
+        const slope = survey.banks*(0.64 + 0.38*regional + 0.37*spur + 0.19*detail) + relief;
+        let lowest = Infinity;
+        for (const block of blocks) {
+          const dx = Math.max(0, block.x0-x, x-block.x1);
+          const dy = Math.max(0, block.y0-y, y-block.y1);
+          const nearest = Math.sqrt(dx*dx + dy*dy);
+          if (block.z + nearest*(slope + 0.08*nearest) >= lowest) continue;
+          const points = block.points;
+          for (let j = 0; j < points.length; j += 3) {
+            const sx = x-points[j], sy = y-points[j+1];
+            const distance = Math.sqrt(sx*sx + sy*sy);
+            const rise = distance*(slope + 0.08*distance);
+            lowest = Math.min(lowest, points[j+2] + rise);
+          }
+        }
+        const i = y*w+x;
+        heights[i] = lowest + 2.8*(grain-0.5);
+        const u = (x-survey.pass[0])/survey.width[0];
+        const v = (y-survey.pass[1])/survey.width[1];
+        cuts[i] = Math.exp(-0.5*(u*u+v*v));
+      }
+    }
+    return {heights, cuts};
+  }
+
+  function make(index = 0, depth = 0) {
+    const survey = surveys[index];
+    if (!survey) throw new RangeError("Unknown terrain plate");
+    const base = cache[index] || (cache[index] = build(index));
+    const metres = Math.max(0, Math.min(plates[index].maxDepth, Number(depth) || 0));
+    const heights = base.heights.slice();
+    if (metres) {
+      for (let i = 0; i < heights.length; i++) heights[i] -= metres*base.cuts[i];
+    }
+    const toIndex = ([x,y]) => y*w + x;
+    return {w, h, heights, outlets: survey.outlets.map(toIndex),
+            pass: toIndex(survey.pass), source: toIndex(survey.source), cellSize: survey.cellSize};
+  }
+
+  const api = {plates, make};
+  root.Terrain = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(globalThis);
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  // Valley floors, wooded slopes, open uplands, and pale summit rock.
+  const tints = [
+    [0.00, 243, 233, 201], [0.12, 235, 226, 194],
+    [0.28, 215, 214, 177], [0.45, 190, 201, 163],
+    [0.61, 179, 187, 149], [0.75, 201, 192, 151],
+    [0.89, 215, 193, 154], [1.00, 235, 214, 180],
+  ];
+
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+
+  function limits(heights) {
+    let low = Infinity;
+    let high = -Infinity;
+    for (const z of heights) {
+      low = Math.min(low, z);
+      high = Math.max(high, z);
+    }
+    return [low, high];
+  }
+
+  function stepForRange(range) {
+    const target = Math.max(range, 1) / 32;
+    const magnitude = 10 ** Math.floor(Math.log10(target));
+    const choices = [1, 2, 2.5, 4, 5, 10];
+    const best = choices.reduce((a, b) =>
+      Math.abs(Math.log(target / (a * magnitude))) < Math.abs(Math.log(target / (b * magnitude))) ? a : b);
+    return best * magnitude;
+  }
+
+  function contourInterval(terrain) {
+    const [low, high] = limits(terrain.heights);
+    return stepForRange(high - low);
+  }
+
+  // A separable cubic resampler interpolates the cell-centred field at print
+  // resolution. Clamped edge samples also fill the outside half-cells.
+  function kernel(length, cells) {
+    const indices = new Int32Array(length * 4);
+    const weights = new Float32Array(length * 4);
+    for (let i = 0; i < length; i++) {
+      const coordinate = (i + 0.5) * cells / length - 0.5;
+      const base = Math.floor(coordinate);
+      const u = coordinate - base;
+      const u2 = u * u;
+      const u3 = u2 * u;
+      const j = i * 4;
+      for (let k = 0; k < 4; k++) indices[j + k] = clamp(base + k - 1, 0, cells - 1);
+      weights[j] = -0.5 * u + u2 - 0.5 * u3;
+      weights[j + 1] = 1 - 2.5 * u2 + 1.5 * u3;
+      weights[j + 2] = 0.5 * u + 2 * u2 - 1.5 * u3;
+      weights[j + 3] = -0.5 * u2 + 0.5 * u3;
+    }
+    return { indices, weights };
+  }
+
+  function relief(terrain, flow, basins, low, high) {
+    const { w, h, heights } = terrain;
+    const size = w * h;
+    const colors = new Float32Array(size * 3);
+    const east = new Float32Array(size);
+    const south = new Float32Array(size);
+    const shade = new Float32Array(size);
+    const sample = (x, y) => heights[clamp(y, 0, h - 1) * w + clamp(x, 0, w - 1)];
+    const range = Math.max(high - low, 1);
+    const localScale = Math.min(w, h) / (0.86 * range);
+    const warm = flow?.basin[terrain.outlets[1]];
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        const z = heights[i];
+        const dx = (sample(x + 1, y) - sample(x - 1, y)) /
+          Math.max(1, Math.min(w - 1, x + 1) - Math.max(0, x - 1));
+        const dy = (sample(x, y + 1) - sample(x, y - 1)) /
+          Math.max(1, Math.min(h - 1, y + 1) - Math.max(0, y - 1));
+        const dxWide = (sample(x + 4, y) - sample(x - 4, y)) /
+          Math.max(1, Math.min(w - 1, x + 4) - Math.max(0, x - 4));
+        const dyWide = (sample(x, y + 4) - sample(x, y - 4)) /
+          Math.max(1, Math.min(h - 1, y + 4) - Math.max(0, y - 4));
+        east[i] = dx * localScale;
+        south[i] = dy * localScale;
+        const nx = (0.74 * dx + 0.26 * dxWide) * localScale;
+        const ny = (0.74 * dy + 0.26 * dyWide) * localScale;
+        const directional = (0.82 * nx + 0.57 * ny) / Math.sqrt(1 + nx * nx + ny * ny);
+        // A small convexity term brightens actual spurs and darkens ravines.
+        const curvature = clamp((z - (sample(x - 3, y) + sample(x + 3, y) +
+          sample(x, y - 3) + sample(x, y + 3)) / 4) * localScale * 0.22, -1, 1);
+        shade[i] = directional;
+        const light = directional * (directional < 0 ? 41 : 28) + curvature * 6;
+        const elevation = clamp((z - low) / range, 0, 1);
+        let k = 1;
+        while (k < tints.length - 1 && elevation > tints[k][0]) k++;
+        const a = tints[k - 1];
+        const b = tints[k];
+        const f = (elevation - a[0]) / (b[0] - a[0]);
+        let r = a[1] + (b[1] - a[1]) * f + light * 1.11;
+        let g = a[2] + (b[2] - a[2]) * f + light * 0.95;
+        let blue = a[3] + (b[3] - a[3]) * f + light * 0.74;
+        if (basins) {
+          if (flow.basin[i] === warm) {
+            r = r * 0.74 + 210 * 0.26 + 13;
+            g = g * 0.78 + 166 * 0.22;
+            blue = blue * 0.76 + 117 * 0.24 - 4;
+          } else {
+            r = r * 0.74 + 135 * 0.26 - 3;
+            g = g * 0.78 + 191 * 0.22;
+            blue = blue * 0.76 + 167 * 0.24 + 4;
+          }
+        }
+        colors[i * 3] = r;
+        colors[i * 3 + 1] = g;
+        colors[i * 3 + 2] = blue;
+      }
+    }
+    return { colors, east, south, shade };
+  }
+
+  function paintRelief(ctx, width, height, w, h, colors) {
+    const img = ctx.createImageData(width, height);
+    const bytes = img.data;
+    const hor = kernel(width, w);
+    const vert = kernel(height, h);
+    const scanline = new Float32Array(w * 3);
+    // Seeded grain is printed in the same place on each redraw.
+    let grainState = 12761291;
+    let dest = 0;
+    for (let y = 0; y < height; y++) {
+      const v = y * 4;
+      const a = vert.indices[v] * w * 3;
+      const b = vert.indices[v + 1] * w * 3;
+      const c = vert.indices[v + 2] * w * 3;
+      const d = vert.indices[v + 3] * w * 3;
+      for (let i = 0; i < scanline.length; i++) {
+        scanline[i] = colors[a + i] * vert.weights[v] + colors[b + i] * vert.weights[v + 1] +
+          colors[c + i] * vert.weights[v + 2] + colors[d + i] * vert.weights[v + 3];
+      }
+      for (let x = 0; x < width; x++) {
+        const k = x * 4;
+        const p = hor.indices[k] * 3;
+        const q = hor.indices[k + 1] * 3;
+        const r = hor.indices[k + 2] * 3;
+        const s = hor.indices[k + 3] * 3;
+        const u = hor.weights[k], v1 = hor.weights[k + 1], u2 = hor.weights[k + 2], v2 = hor.weights[k + 3];
+        grainState = (Math.imul(1664525, grainState) + 1013904223) | 0;
+        const grain = ((grainState >>> 24) - 127.5) * 0.040;
+        bytes[dest++] = scanline[p] * u + scanline[q] * v1 + scanline[r] * u2 + scanline[s] * v2 + grain;
+        bytes[dest++] = scanline[p + 1] * u + scanline[q + 1] * v1 + scanline[r + 1] * u2 + scanline[s + 1] * v2 + grain;
+        bytes[dest++] = scanline[p + 2] * u + scanline[q + 2] * v1 + scanline[r + 2] * u2 + scanline[s + 2] * v2 + grain;
+        bytes[dest++] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  // The short slope strokes follow measured aspect. Flat land receives none.
+  function slopeStrokes(ctx, w, h, field) {
+    const { east, south, shade } = field;
+    let seed = 396703;
+    const rand = () => {
+      seed = (Math.imul(1664525, seed) + 1013904223) | 0;
+      return (seed >>> 0) / 4294967296;
+    };
+    ctx.lineCap = 'round';
+    for (const lit of [false, true]) {
+      ctx.beginPath();
+      for (let gy = 0; gy < h; gy += 0.65) {
+        for (let gx = 0; gx < w; gx += 0.65) {
+          const x = gx + rand() * 0.65;
+          const y = gy + rand() * 0.65;
+          const i = Math.min(h - 1, Math.floor(y)) * w + Math.min(w - 1, Math.floor(x));
+          const dx = east[i], dy = south[i];
+          const slope = Math.hypot(dx, dy);
+          if ((shade[i] > 0) !== lit || slope < 0.55 || rand() > Math.min(0.42, slope * 0.11)) continue;
+          const length = (0.28 + rand() * 0.56) * Math.min(1.4, slope) / slope;
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + dx * length, y + dy * length);
+        }
+      }
+      ctx.lineWidth = 0.075;
+      ctx.strokeStyle = lit ? 'rgba(255,246,214,0.27)' : 'rgba(69,65,44,0.17)';
+      ctx.stroke();
+    }
+  }
+
+  function pad(field, w, h) {
+    const stride = w + 2;
+    const result = new Float64Array(stride * (h + 2));
+    for (let y = 0; y < h + 2; y++) {
+      const row = clamp(y - 1, 0, h - 1) * w;
+      for (let x = 0; x < stride; x++) result[y * stride + x] = field[row + clamp(x - 1, 0, w - 1)];
+    }
+    return result;
+  }
+
+  function softPath(ctx, points, closed) {
+    if (points.length < 2) return;
+    const n = points.length;
+    const start = points[0], last = points[n - 1];
+    if (closed) ctx.moveTo((last.x + start.x) / 2, (last.y + start.y) / 2);
+    else ctx.moveTo(start.x, start.y);
+    for (let i = closed ? 0 : 1; i < (closed ? n : n - 1); i++) {
+      const p = points[i], q = points[(i + 1) % n];
+      ctx.quadraticCurveTo(p.x, p.y, (p.x + q.x) / 2, (p.y + q.y) / 2);
+    }
+    if (closed) ctx.closePath();
+    else ctx.lineTo(last.x, last.y);
+  }
+
+  // Marching squares, stitching on shared edge IDs; the bilinear saddle
+  // determinant chooses connectivity when all four edges intersect.
+  function isoline(ctx, grid, w, h, level, labelPaths) {
+    const stride = w + 2;
+    const nodes = new Map();
+    function node(origin, vertical) {
+      const key = 2 * origin + Number(vertical);
+      let point = nodes.get(key);
+      if (point) return point;
+      const start = grid[origin];
+      const t = (level - start) / (grid[origin + (vertical ? stride : 1)] - start);
+      point = {
+        x: origin % stride - 0.5 + (vertical ? 0 : t),
+        y: Math.floor(origin / stride) - 0.5 + (vertical ? t : 0),
+        links: [], visited: false,
+      };
+      nodes.set(key, point);
+      return point;
+    }
+    const join = (p, q) => { p.links.push(q); q.links.push(p); };
+    for (let y = 0; y <= h; y++) {
+      for (let x = 0; x <= w; x++) {
+        const a = y * stride + x, b = a + 1, d = a + stride, c = d + 1;
+        const aa = grid[a] >= level, bb = grid[b] >= level, cc = grid[c] >= level, dd = grid[d] >= level;
+        if (aa === bb && aa === cc && aa === dd) continue;
+        const edges = [];
+        if (aa !== bb) edges.push(node(a, false));
+        if (bb !== cc) edges.push(node(b, true));
+        if (cc !== dd) edges.push(node(d, false));
+        if (dd !== aa) edges.push(node(a, true));
+        if (edges.length === 2) join(edges[0], edges[1]);
+        else if ((grid[a] - level) * (grid[c] - level) >= (grid[b] - level) * (grid[d] - level)) {
+          join(edges[0], edges[1]); join(edges[2], edges[3]);
+        } else {
+          join(edges[0], edges[3]); join(edges[1], edges[2]);
+        }
+      }
+    }
+    function trace(start) {
+      const points = [];
+      let p = start, previous = null;
+      while (p && !p.visited) {
+        p.visited = true;
+        points.push(p);
+        const next = p.links[0] === previous ? p.links[1] : p.links[0];
+        previous = p;
+        p = next;
+      }
+      softPath(ctx, points, p === start);
+      if (labelPaths && points.length > 4) labelPaths.push({ points, level });
+    }
+    ctx.beginPath();
+    for (const p of nodes.values()) if (p.links.length === 1 && !p.visited) trace(p);
+    for (const p of nodes.values()) if (!p.visited) trace(p);
+    ctx.stroke();
+  }
+
+  function contours(ctx, terrain, low, high, labelPaths) {
+    const { w, h, heights } = terrain;
+    const grid = pad(heights, w, h);
+    const step = stepForRange(high - low);
+    for (let i = Math.ceil(low / step); i * step <= high; i++) {
+      const index = i % 5 === 0;
+      ctx.lineWidth = index ? 0.156 : 0.083;
+      ctx.strokeStyle = index ? 'rgba(91,76,53,0.66)' : 'rgba(108,94,63,0.41)';
+      isoline(ctx, grid, w, h, i * step, index ? labelPaths : null);
+    }
+  }
+
+  function contourLabels(ctx, paths, terrain, width, height, ratio) {
+    const sx = width / terrain.w, sy = height / terrain.h;
+    const fontSize = clamp(width / 65, 11, 13);
+    const project = cell => ({
+      x: (cell % terrain.w + 0.5) * sx,
+      y: (Math.floor(cell / terrain.w) + 0.5) * sy
+    });
+    const pass = project(terrain.pass);
+    const clearances = [34, 49, 72, 72];
+    const marks = [terrain.pass, terrain.source, ...terrain.outlets].map(project);
+    const candidates = [];
+    ctx.save();
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.font = 'italic ' + fontSize + 'px Georgia, "Times New Roman", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const { points, level } of paths) {
+      const label = Number(level.toPrecision(10)) + ' m';
+      const half = ctx.measureText(label).width / 2 + 2;
+      const reach = Math.max(2, Math.ceil(half / Math.min(sx, sy)));
+      for (let i = reach; i < points.length - reach; i += 2) {
+        const a = points[i - 1], b = points[i], c = points[i + 1];
+        // Midpoint and tangent of the same quadratic segment used by softPath.
+        const x = (a.x + 6 * b.x + c.x) * sx / 8;
+        const y = (a.y + 6 * b.y + c.y) * sy / 8;
+        const dx = (c.x - a.x) * sx, dy = (c.y - a.y) * sy;
+        if (Math.abs(dx) < Math.abs(dy) * 0.5 || (!dx && !dy)) continue;
+        const angle = Math.atan(dy / dx);
+        const ux = Math.cos(angle), uy = Math.sin(angle);
+        // Test the supporting line on both sides across the width of the type.
+        const ends = [points[i - reach], points[i + reach]];
+        if (ends.some(p => {
+          const ex = p.x * sx - x, ey = p.y * sy - y;
+          return Math.abs(ex * uy - ey * ux) > fontSize * 0.28 ||
+            Math.abs(ex * ux + ey * uy) < half * 0.55;
+        })) continue;
+        const rx = half * ux + fontSize * Math.abs(uy) / 2;
+        const ry = half * Math.abs(uy) + fontSize * ux / 2;
+        if (x - rx < 16 || x + rx > width - 16 || y - ry < 25 || y + ry > height - 30) continue;
+        if (marks.some((mark, j) => Math.abs(x - mark.x) < rx + clearances[j] &&
+          Math.abs(y - mark.y) < ry + 26)) continue;
+        candidates.push({ x, y, angle, label });
+      }
+    }
+    const anchors = [[pass.x, pass.y], [width * 0.28, height * 0.25],
+      [width * 0.78, height * 0.48], [width * 0.31, height * 0.75]];
+    const count = width < 480 ? 2 : width < 700 ? 3 : 4;
+    const placed = [];
+    ctx.strokeStyle = 'rgba(250,242,217,0.94)';
+    ctx.lineWidth = 2.4;
+    ctx.fillStyle = '#594a33';
+    for (const [ax, ay] of anchors.slice(0, count)) {
+      let best, bestScore = Infinity;
+      for (const p of candidates) {
+        if (placed.some(q => q.label === p.label || Math.hypot(q.x - p.x, q.y - p.y) < width * 0.16)) continue;
+        const score = Math.hypot(ax - p.x, ay - p.y) + Math.abs(p.angle) * fontSize;
+        if (score < bestScore) { best = p; bestScore = score; }
+      }
+      if (!best) continue;
+      placed.push(best);
+      ctx.save();
+      ctx.translate(best.x, best.y);
+      ctx.rotate(best.angle);
+      ctx.strokeText(best.label, 0, 0);
+      ctx.fillText(best.label, 0, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function streams(ctx, terrain, flow) {
+    const { w, h } = terrain;
+    const { accumulation, next } = flow;
+    const threshold = Math.max(2, Math.round(w * h * 0.0032));
+    const upstream = new Uint8Array(next.length);
+    for (let i = 0; i < next.length; i++) {
+      if (accumulation[i] >= threshold && next[i] >= 0) upstream[next[i]]++;
+    }
+    const reaches = [];
+    for (let i = 0; i < next.length; i++) {
+      if (accumulation[i] < threshold || upstream[i] === 1 || next[i] < 0) continue;
+      const points = [];
+      let cell = i;
+      do {
+        points.push({ x: cell % w + 0.5, y: Math.floor(cell / w) + 0.5 });
+        cell = next[cell];
+      } while (cell >= 0 && next[cell] >= 0 && upstream[cell] === 1);
+      if (cell < 0) continue;
+      const end = { x: cell % w + 0.5, y: Math.floor(cell / w) + 0.5 };
+      points.push(end);
+      if (next[cell] < 0) {
+        if (end.x === 0.5 || end.x === w - 0.5) {
+          points.push({ x: end.x === 0.5 ? 0 : w, y: end.y });
+        } else if (end.y === 0.5 || end.y === h - 0.5) {
+          points.push({ x: end.x, y: end.y === 0.5 ? 0 : h });
+        }
+      }
+      const width = Math.min(0.80, 0.10 + 0.084 * Math.log2(accumulation[i] / threshold + 1));
+      reaches.push({ points, width });
+    }
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const lining of [true, false]) {
+      for (const { points, width } of reaches) {
+        ctx.beginPath();
+        softPath(ctx, points, false);
+        ctx.lineWidth = lining ? width + 0.14 : width;
+        ctx.strokeStyle = lining ? 'rgba(248,238,206,0.72)' :
+          (width > 0.4 ? 'rgba(48,113,118,0.91)' : 'rgba(64,124,126,0.78)');
+        ctx.stroke();
+      }
+    }
+  }
+
+  function draw(canvas, terrain, flow, options = {}) {
+    const ctx = canvas.getContext('2d');
+    const { width, height } = canvas;
+    if (!ctx || !width || !height) return;
+    const { w, h, heights } = terrain;
+    const logicalWidth = options.logicalWidth || canvas.clientWidth || width;
+    const labelPaths = options.contours !== false && logicalWidth >= 260 ? [] : null;
+    const [low, high] = limits(heights);
+    const basins = Boolean(options.basins && flow?.basin);
+    const field = relief(terrain, flow, basins, low, high);
+    ctx.save();
+    try {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      paintRelief(ctx, width, height, w, h, field.colors);
+      ctx.scale(width / w, height / h);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      slopeStrokes(ctx, w, h, field);
+      if (options.contours !== false) contours(ctx, terrain, low, high, labelPaths);
+      if (basins) {
+        ctx.strokeStyle = 'rgba(76,80,62,0.68)';
+        ctx.lineWidth = 0.21;
+        ctx.setLineDash([0.64, 0.50]);
+        const mid = (flow.basin[terrain.outlets[0]] + flow.basin[terrain.outlets[1]]) / 2;
+        isoline(ctx, pad(flow.basin, w, h), w, h, mid);
+        ctx.setLineDash([]);
+      }
+      if (flow) streams(ctx, terrain, flow);
+      if (labelPaths) {
+        const ratio = width / logicalWidth;
+        contourLabels(ctx, labelPaths, terrain, logicalWidth, height / ratio, ratio);
+      }
+    } finally {
+      ctx.restore();
+    }
+  }
+
+  const api = { draw, contourInterval };
+  globalThis.Cartography = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  const paper = '#faf3dc';
+  const ink = '#37453b';
+  const water = '#265b73';
+  const umber = '#99623d';
+  const serif = '"Songti SC", "Noto Serif CJK SC", "SimSun", serif';
+  const latin = 'Georgia, "Times New Roman", serif';
+  const mono = '"Courier New", monospace';
+
+  function circle(ctx, point, radius, fill, stroke, weight) {
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = weight;
+      ctx.stroke();
+    }
+  }
+
+  function letterpress(ctx, label, x, y, color) {
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(250,243,220,0.92)';
+    ctx.strokeText(label, x, y);
+    ctx.fillStyle = color;
+    ctx.fillText(label, x, y);
+  }
+
+  // A 1–2–5 interval in real metres, shared by the grid and scale bar.
+  function metricInterval(maximum) {
+    const power = 10 ** Math.floor(Math.log10(maximum));
+    const unit = maximum / power;
+    return (unit >= 5 ? 5 : unit >= 2 ? 2 : 1) * power;
+  }
+
+  function metricLabel(metres) {
+    const value = metres >= 1000 ? metres / 1000 : metres;
+    return Number(value.toPrecision(3)) + (metres >= 1000 ? ' km' : ' m');
+  }
+
+  function marginMarks(ctx, width, height, terrain, compact) {
+    const inset = compact ? 4 : 7;
+    const span = terrain.w * terrain.cellSize;
+    const rise = terrain.h * terrain.cellSize;
+    const interval = metricInterval(span / (compact ? 3 : 4));
+    const stepX = width * interval / span;
+    const stepY = height * interval / rise;
+    ctx.lineWidth = 0.65;
+    ctx.strokeStyle = 'rgba(63,77,66,0.15)';
+    ctx.setLineDash([1.5, 4]);
+    ctx.beginPath();
+    for (let x = stepX; x < width - inset; x += stepX) {
+      ctx.moveTo(x, inset); ctx.lineTo(x, height - inset);
+    }
+    for (let y = stepY; y < height - inset; y += stepY) {
+      ctx.moveTo(inset, y); ctx.lineTo(width - inset, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.lineWidth = 0.7;
+    ctx.strokeStyle = 'rgba(60,67,56,0.42)';
+    ctx.strokeRect(inset, inset, width - 2 * inset, height - 2 * inset);
+    ctx.beginPath();
+    for (let x = stepX / 2; x < width - inset; x += stepX / 2) {
+      ctx.moveTo(x, inset); ctx.lineTo(x, inset + 3.5);
+      ctx.moveTo(x, height - inset); ctx.lineTo(x, height - inset - 3.5);
+    }
+    for (let y = stepY / 2; y < height - inset; y += stepY / 2) {
+      ctx.moveTo(inset, y); ctx.lineTo(inset + 3.5, y);
+      ctx.moveTo(width - inset, y); ctx.lineTo(width - inset - 3.5, y);
+    }
+    ctx.stroke();
+    if (compact) return;
+    ctx.font = '9px ' + mono;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let n = 1; n * stepX < width - 58; n++) {
+      letterpress(ctx, metricLabel(n * interval), n * stepX, inset + 6, '#697263');
+    }
+  }
+
+  function compass(ctx, width, compact) {
+    const x = width - (compact ? 20 : 34);
+    const y = compact ? 22 : 37;
+    const size = compact ? 8 : 12;
+    ctx.font = 'bold ' + (compact ? 10 : 12) + 'px ' + latin;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    letterpress(ctx, 'N', x, y - 2, ink);
+    ctx.beginPath();
+    ctx.moveTo(x, y); ctx.lineTo(x + size * 0.44, y + size * 1.65);
+    ctx.lineTo(x, y + size * 1.25); ctx.lineTo(x - size * 0.44, y + size * 1.65);
+    ctx.closePath();
+    ctx.fillStyle = paper; ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = 0.9; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y); ctx.lineTo(x, y + size * 1.25);
+    ctx.lineTo(x - size * 0.44, y + size * 1.65); ctx.closePath();
+    ctx.fillStyle = ink; ctx.fill();
+    return { x: x - 10, y: y - 19, w: 20, h: 20 + size * 1.65 };
+  }
+
+  function scaleBar(ctx, width, height, terrain, compact) {
+    const metresPerPixel = terrain.w * terrain.cellSize / width;
+    const metres = metricInterval(metresPerPixel * (compact ? 70 : 110));
+    const length = metres / metresPerPixel;
+    const x = compact ? 16 : 27;
+    const y = height - (compact ? 16 : 23);
+    const label = metricLabel(metres);
+    ctx.font = (compact ? '9px ' : '10px ') + mono;
+    ctx.textBaseline = 'bottom';
+    ctx.textAlign = 'left';
+    letterpress(ctx, '0', x - 2, y - 3, ink);
+    ctx.textAlign = 'right';
+    letterpress(ctx, label, x + length + 2, y - 3, ink);
+    ctx.fillStyle = paper; ctx.fillRect(x, y, length, 3);
+    ctx.fillStyle = ink; ctx.fillRect(x, y, length / 2, 3);
+    ctx.strokeStyle = ink; ctx.lineWidth = 0.8; ctx.strokeRect(x, y, length, 3);
+    return { x: x - 3, y: y - 16, w: length + 7, h: 22 };
+  }
+
+  function route(ctx, points, former, compact) {
+    if (points.length < 2) return;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (const p of points.slice(1)) ctx.lineTo(p.x, p.y);
+    ctx.setLineDash(former ? [4, 4] : []);
+    ctx.strokeStyle = 'rgba(250,243,220,0.9)';
+    ctx.lineWidth = former ? 3.8 : compact ? 3.8 : 5;
+    ctx.stroke();
+    ctx.strokeStyle = former ? umber : water;
+    ctx.lineWidth = former ? 1.7 : compact ? 2 : 2.8;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Move at constant screen distance, including diagonal D8 steps.
+  function traveller(ctx, points, progress, compact) {
+    if (points.length < 2 || !(progress > 0 && progress < 1)) return;
+    const lengths = [0];
+    for (let i = 1; i < points.length; i++) {
+      lengths.push(lengths[i - 1] + Math.hypot(
+        points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+    }
+    const distance = progress * lengths[lengths.length - 1];
+    const end = lengths.findIndex(value => value >= distance);
+    if (end < 1) return;
+    const start = points[end - 1], finish = points[end];
+    const fraction = (distance - lengths[end - 1]) / (lengths[end] - lengths[end - 1]);
+    const p = { x: start.x + (finish.x - start.x) * fraction,
+      y: start.y + (finish.y - start.y) * fraction };
+    circle(ctx, p, compact ? 4 : 5.2, water, paper, 1.5);
+    circle(ctx, p, compact ? 1.2 : 1.7, paper);
+  }
+
+  function collides(a, b) {
+    const gap = 2;
+    return a.x < b.x + b.w + gap && a.x + a.w + gap > b.x &&
+      a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
+  }
+
+  // Try alternate sides of each mark before abbreviating an outlet to its letter.
+  function findSpace(p, w, h, bounds, occupied) {
+    const gap = bounds.compact ? 7 : 9;
+    const nearLeft = p.x < bounds.width * 0.72;
+    const vertical = p.y > bounds.height * 0.75 ? -1 : 1;
+    const candidates = [];
+    for (const offset of [gap, gap + 10, gap + 22]) {
+      for (const sign of [vertical, -vertical]) {
+        const top = sign > 0 ? p.y + offset : p.y - offset - h;
+        const right = p.x + offset;
+        const left = p.x - offset - w;
+        for (const x of nearLeft ? [right, left] : [left, right]) {
+          candidates.push({ x, y: top, w, h });
+        }
+        candidates.push({ x: p.x - w / 2, y: top, w, h });
+      }
+    }
+    const margin = bounds.compact ? 6 : 10;
+    return candidates.find(rect => rect.x >= margin && rect.y >= margin &&
+      rect.x + rect.w <= bounds.width - margin && rect.y + rect.h <= bounds.height - margin &&
+      !occupied.some(block => collides(rect, block)));
+  }
+
+  function leader(ctx, p, label, color) {
+    const tx = Math.min(Math.max(p.x, label.x), label.x + label.w);
+    const ty = Math.min(Math.max(p.y, label.y), label.y + label.h);
+    const dx = tx - p.x, dy = ty - p.y;
+    const length = Math.hypot(dx, dy);
+    if (length < 7) return;
+    ctx.beginPath();
+    ctx.moveTo(p.x + dx * 5 / length, p.y + dy * 5 / length);
+    ctx.lineTo(tx, ty);
+    ctx.lineWidth = 2; ctx.strokeStyle = paper; ctx.stroke();
+    ctx.lineWidth = 0.75; ctx.strokeStyle = color; ctx.stroke();
+  }
+
+  function outlet(ctx, p, name, letter, bounds, occupied) {
+    const badge = bounds.compact ? 15 : 18;
+    const size = bounds.compact ? 11 : 13;
+    ctx.font = '600 ' + size + 'px ' + serif;
+    const fullWidth = badge + 5 + ctx.measureText(name).width;
+    let label = name && findSpace(p, fullWidth, badge, bounds, occupied);
+    const showName = Boolean(label);
+    if (!label) label = findSpace(p, badge, badge, bounds, occupied);
+    circle(ctx, p, 3.5, ink, paper, 1.6);
+    if (!label) return;
+    occupied.push(label);
+    leader(ctx, p, label, ink);
+    ctx.fillStyle = ink;
+    ctx.fillRect(label.x, label.y, badge, badge);
+    ctx.strokeStyle = paper; ctx.lineWidth = 1;
+    ctx.strokeRect(label.x + 0.5, label.y + 0.5, badge - 1, badge - 1);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = 'bold ' + size + 'px ' + latin;
+    ctx.fillStyle = paper;
+    ctx.fillText(letter, label.x + badge / 2, label.y + badge / 2 + 0.5);
+    if (showName) {
+      ctx.font = '600 ' + size + 'px ' + serif;
+      ctx.textAlign = 'left';
+      letterpress(ctx, name, label.x + badge + 5, label.y + badge / 2, ink);
+    }
+  }
+
+  function pointLabel(ctx, p, text, color, bounds, occupied) {
+    ctx.font = '600 ' + (bounds.compact ? 10 : 12) + 'px ' + serif;
+    const rect = findSpace(p, ctx.measureText(text).width, bounds.compact ? 12 : 15, bounds, occupied);
+    if (!rect) return;
+    leader(ctx, p, rect, color);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    letterpress(ctx, text, rect.x, rect.y + rect.h / 2, color);
+    occupied.push(rect);
+  }
+
+  function passMark(ctx, p, compact) {
+    const r = compact ? 4.4 : 5.7;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y - r);
+    ctx.lineTo(p.x + r, p.y + r * 0.76);
+    ctx.lineTo(p.x - r, p.y + r * 0.76);
+    ctx.closePath();
+    ctx.fillStyle = paper; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = umber; ctx.stroke();
+  }
+
+  function draw(canvas, terrain, flow, plate, options = {}) {
+    const ctx = canvas.getContext('2d');
+    const width = options.logicalWidth || canvas.clientWidth || canvas.width;
+    if (!(width > 0 && canvas.width > 0 && canvas.height > 0)) return;
+    const ratio = canvas.width / width, height = canvas.height / ratio;
+    const compact = width < 510;
+    const bounds = { width, height, compact };
+    const project = index => ({
+      x: (index % terrain.w + 0.5) / terrain.w * width,
+      y: (Math.floor(index / terrain.w) + 0.5) / terrain.h * height
+    });
+    const selected = options.selected ?? terrain.source;
+    const path = options.path || (flow?.next && globalThis.Hydro?.trace(flow.next, selected)) || [];
+    const points = Array.from(path, project);
+    const start = project(selected), pass = project(terrain.pass);
+    const mouths = Array.from(terrain.outlets, project);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    marginMarks(ctx, width, height, terrain, compact);
+    if (options.basePath) route(ctx, Array.from(options.basePath, project), true, compact);
+    route(ctx, points, false, compact);
+
+    const occupied = [start, pass, ...mouths].map(p =>
+      ({ x: p.x - 4, y: p.y - 4, w: 8, h: 8 }));
+    occupied.push(compass(ctx, width, compact), scaleBar(ctx, width, height, terrain, compact));
+    mouths.forEach((p, index) => outlet(ctx, p, plate?.outletNames?.[index] || '',
+      String.fromCharCode(65 + index), bounds, occupied));
+    pointLabel(ctx, start, '落雨点', water, bounds, occupied);
+    pointLabel(ctx, pass, '山口', umber, bounds, occupied);
+    passMark(ctx, pass, compact);
+    const sameAsPass = selected === terrain.pass;
+    circle(ctx, start, compact ? 4 : 5, sameAsPass ? 'transparent' : water, paper, 1.5);
+    if (sameAsPass) {
+      circle(ctx, start, compact ? 7 : 9, 'transparent', water, 1.5);
+    } else {
+      circle(ctx, start, compact ? 1.3 : 1.7, paper);
+    }
+    traveller(ctx, points, options.progress, compact);
+    ctx.restore();
+  }
+
+  globalThis.MapInk = { draw };
+})();
+
+</script>
+<script>
+(function (root) {
+  'use strict';
+
+  const ink = '#253c33';
+  const muted = '#59685c';
+  const rule = '#a7ab99';
+  const paper = '#f6f2e5';
+  const copper = '#8c5b3f';
+  const blue = '#265b73';
+  const basinColors = ['#afbda5', '#d8be97'];
+  const serif = 'Georgia, "Noto Serif CJK SC", "Songti SC", "SimSun", serif';
+  const sans = '"Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
+
+  function canvas(width, height) {
+    const surface = document.createElement('canvas');
+    surface.width = width;
+    surface.height = height;
+    return surface;
+  }
+
+  function words(ctx, value, x, y, font, color = ink, align = 'left') {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(value, x, y);
+  }
+
+  function spaced(ctx, value, x, y, font, spacing, color = muted) {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    for (const letter of value) {
+      ctx.fillText(letter, x, y);
+      x += ctx.measureText(letter).width + spacing;
+    }
+  }
+
+  function line(ctx, x1, y1, x2, y2, color, width = 1) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function routeKilometers(path, terrain) {
+    let cells = 0;
+    for (let i = 1; i < path.length; i++) {
+      const previous = path[i - 1];
+      const current = path[i];
+      const dx = current % terrain.w - previous % terrain.w;
+      const dy = Math.floor(current / terrain.w) - Math.floor(previous / terrain.w);
+      cells += Math.hypot(dx, dy);
+    }
+    return cells * terrain.cellSize / 1000;
+  }
+
+  function header(ctx, plate, plateIndex) {
+    spaced(ctx, '分水岭图志', 76, 78, '600 29px ' + serif, 3, ink);
+    spaced(ctx, 'DIVIDE ATLAS', 250, 76, '500 19px Georgia, serif', 3.2);
+    const folio = String(plateIndex + 1).padStart(2, '0');
+    words(ctx, '水文地形图版', 1558, 77, '22px ' + sans, muted, 'right');
+    line(ctx, 1588, 55, 1588, 80, rule);
+    spaced(ctx, 'PL. ' + folio, 1622, 77, '600 24px Georgia, serif', 2, ink);
+    line(ctx, 76, 104, 1724, 104, ink, 2);
+
+    const titleFont = '700 72px ' + serif;
+    words(ctx, plate.name, 74, 190, titleFont);
+    const titleEnd = 74 + ctx.measureText(plate.name).width;
+    words(ctx, plate.en, titleEnd + 30, 187, 'italic 41px Georgia, serif', muted);
+    if (plate.description) words(ctx, plate.description, 77, 237, '24px ' + serif, muted);
+  }
+
+  function drawMap(ctx, state) {
+    const { terrain, flow, plate, basins, contours, selected, path, basePath } = state;
+    const scale = Math.min(1260 / terrain.w, 890 / terrain.h);
+    const width = Math.round(terrain.w * scale);
+    const height = Math.round(terrain.h * scale);
+    const x = Math.round(76 + (1260 - width) / 2);
+    const y = Math.round(266 + (890 - height) / 2);
+    const map = canvas(width, height);
+    const overlay = canvas(width, height);
+    root.Cartography.draw(map, terrain, flow, {basins, contours, logicalWidth: 860});
+    root.MapInk.draw(overlay, terrain, flow, plate, {selected, path, progress: 1, basePath, logicalWidth: 860});
+    ctx.drawImage(map, x, y, width, height);
+    ctx.drawImage(overlay, x, y, width, height);
+    ctx.strokeStyle = muted;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(x - 0.75, y - 0.75, width + 1.5, height + 1.5);
+  }
+
+  function observations(ctx, state) {
+    const {terrain, flow, plate, selected, path, basePath, depth} = state;
+    const x = 1390;
+    const right = 1724;
+    const basin = flow.basin[selected];
+    const outletLetter = basin === 0 ? 'A' : 'B';
+    const row = (label, value, y) => {
+      words(ctx, label, x, y, '23px ' + sans, muted);
+      words(ctx, value, right, y, '27px ' + serif, ink, 'right');
+    };
+    line(ctx, 1362, 266, 1362, 1156, rule);
+    spaced(ctx, '落雨观测', x, 304, '600 35px ' + serif, 2, ink);
+    line(ctx, x, 328, right, 328, rule);
+
+    words(ctx, '雨点流向', x, 385, '23px ' + sans, muted);
+    ctx.fillStyle = ink;
+    ctx.fillRect(x, 416, 45, 45);
+    words(ctx, outletLetter, x + 22.5, 450, 'bold 30px Georgia, serif', paper, 'center');
+    words(ctx, plate.outletNames[basin], x + 59, 457, '600 46px ' + serif);
+    row('水路长度', routeKilometers(path, terrain).toFixed(2) + ' km', 536);
+    row('落点高程', Math.round(terrain.heights[selected]) + ' m', 587);
+    row('山口下切', depth + ' m', 638);
+    if (basePath && basePath.length) {
+      const oldOutlet = terrain.outlets.indexOf(basePath[basePath.length - 1]);
+      if (oldOutlet >= 0) row('原貌流向', plate.outletNames[oldOutlet], 689);
+    }
+    line(ctx, x, 735, right, 735, rule);
+
+    const total = terrain.w * terrain.h;
+    const cellArea = terrain.cellSize * terrain.cellSize / 1000000;
+    const shares = flow.totals.map(count => count / total);
+    spaced(ctx, '集水面积', x, 793, '600 35px ' + serif, 2, ink);
+    words(ctx, '合计 ' + (total * cellArea).toFixed(2) + ' km²', x, 839, '24px ' + serif, muted);
+    const barWidth = right - x;
+    ctx.fillStyle = basinColors[1];
+    ctx.fillRect(x, 870, barWidth, 15);
+    ctx.fillStyle = basinColors[0];
+    ctx.fillRect(x, 870, barWidth * shares[0], 15);
+    line(ctx, x + barWidth * shares[0], 870, x + barWidth * shares[0], 885, paper, 2);
+
+    for (let i = 0; i < 2; i++) {
+      const y = 943 + i * 120;
+      ctx.fillStyle = basinColors[i];
+      ctx.fillRect(x, y - 23, 31, 31);
+      words(ctx, i === 0 ? 'A' : 'B', x + 15.5, y, 'bold 23px Georgia, serif', ink, 'center');
+      words(ctx, plate.outletNames[i], x + 45, y, '600 27px ' + serif);
+      words(ctx, (shares[i] * 100).toFixed(1) + '%', right, y, '23px Georgia, serif', muted, 'right');
+      words(ctx, (flow.totals[i] * cellArea).toFixed(2) + ' km²', x + 45, y + 45, '32px Georgia, serif');
+    }
+  }
+
+  function legend(ctx, state) {
+    const items = [['water', '水系'], ['current', '当前水路']];
+    if (state.basePath && state.basePath.length) items.push(['old', '原水路']);
+    items.push(['rain', '落雨点'], ['pass', '山口']);
+    if (state.contours) items.push(['contour', '等高线 ' + root.Cartography.contourInterval(state.terrain) + ' m']);
+    if (state.basins) items.push(['areaA', 'A 流域'], ['areaB', 'B 流域']);
+    const y = 1224;
+    words(ctx, '图例', 76, y + 8, '600 30px ' + serif);
+    let x = 188;
+    for (const [kind, label] of items) {
+      ctx.save();
+      if (kind === 'rain') {
+        ctx.fillStyle = blue;
+        ctx.beginPath();
+        ctx.arc(x + 18, y, 10, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.fillStyle = paper;
+        ctx.beginPath();
+        ctx.arc(x + 18, y, 3, 0, 2 * Math.PI);
+        ctx.fill();
+      } else if (kind === 'pass') {
+        ctx.beginPath();
+        ctx.moveTo(x + 18, y - 10);
+        ctx.lineTo(x + 28, y + 8);
+        ctx.lineTo(x + 8, y + 8);
+        ctx.closePath();
+        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = copper;
+        ctx.stroke();
+      } else if (kind === 'areaA' || kind === 'areaB') {
+        ctx.fillStyle = basinColors[kind === 'areaA' ? 0 : 1];
+        ctx.fillRect(x + 4, y - 8, 28, 16);
+      } else {
+        const colors = {water: '#407c7e', current: blue, old: '#99623d', contour: '#6c5e3f'};
+        const weights = {water: 2.5, current: 5.5, old: 3, contour: 1.5};
+        if (kind === 'old') ctx.setLineDash([7, 5]);
+        line(ctx, x, y, x + 36, y, colors[kind], weights[kind]);
+      }
+      ctx.restore();
+      words(ctx, label, x + 46, y + 7, '23px ' + sans);
+      x += 46 + ctx.measureText(label).width + 30;
+    }
+  }
+
+  function make(state) {
+    const page = canvas(1800, 1440);
+    const ctx = page.getContext('2d');
+    ctx.fillStyle = paper;
+    ctx.fillRect(0, 0, page.width, page.height);
+    header(ctx, state.plate, state.plateIndex);
+    drawMap(ctx, state);
+    observations(ctx, state);
+    legend(ctx, state);
+    line(ctx, 76, 1290, 1724, 1290, ink, 2);
+    const t = state.terrain;
+    words(ctx, '地形来源', 76, 1344, '600 24px ' + serif);
+    words(ctx, '程序生成的合成高程格网', 210, 1344, '22px ' + sans, muted);
+    words(ctx, '排水模型', 76, 1388, '600 24px ' + serif);
+    words(ctx, 'Priority-Flood 填洼  ·  D8 八邻域单流向', 210, 1388, '22px ' + sans, muted);
+    words(ctx, t.w + ' × ' + t.h + ' 格  ·  格边长 ' + t.cellSize + ' m', 1724, 1344, '23px ' + serif, muted, 'right');
+    const sideKm = cells => (cells * t.cellSize / 1000).toFixed(2);
+    words(ctx, '图幅 ' + sideKm(t.w) + ' × ' + sideKm(t.h) + ' km', 1724, 1388, '23px ' + serif, muted, 'right');
+    return page;
+  }
+
+  root.AtlasPrint = {make};
+})(globalThis);
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const hit = byId("map-hit");
+  const relief = byId("relief");
+  const ink = byId("ink");
+  const depthInput = byId("depth");
+  const baselineCache = [];
+  const layers = { contours: true, basins: false };
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let plateIndex = 0, depth = 0, selected, terrain, flow, baseline, path, basePath;
+  let progress = 1, animation = 0, modelFrame = 0, messageTimer = 0;
+  const plate = () => Terrain.plates[plateIndex];
+  const number = n => String(n).padStart(2, "0");
+  const percent = (n, total) => (100 * n / total).toFixed(1) + "%";
+  const calculate = t => Hydro.solve(t.w, t.h, t.heights, t.outlets);
+
+  function getBaseline(index) {
+    if (!baselineCache[index]) {
+      const original = Terrain.make(index, 0);
+      baselineCache[index] = {terrain: original, flow: calculate(original)};
+    }
+    return baselineCache[index];
+  }
+
+  function announce(text) {
+    clearTimeout(messageTimer);
+    byId("live").textContent = "";
+    messageTimer = setTimeout(() => { byId("live").textContent = text; }, 30);
+  }
+
+  function updateReading() {
+    const original = baseline.flow.basin[selected];
+    const current = flow.basin[selected];
+    path = Hydro.trace(flow.next, selected);
+    basePath = current !== original ? Hydro.trace(baseline.flow.next, selected) : null;
+    hit.dataset.source = String(selected);
+    byId("route-name").textContent = plate().outletNames[current];
+    byId("out-pin").textContent = current ? "B" : "A";
+    byId("out-pin").dataset.basin = String(current);
+
+    const legendOutlet = i => (i ? "B " : "A ") + plate().outletNames[i];
+    byId("map-destination").textContent = basePath
+      ? legendOutlet(original) + " → " + legendOutlet(current)
+      : "流向 " + legendOutlet(current);
+    byId("reset-source").disabled = selected === terrain.source;
+    byId("old-legend").hidden = !basePath;
+    const note = byId("change-note");
+    const elevation = Math.round(terrain.heights[selected]);
+    const x = selected % terrain.w + 1, y = Math.floor(selected / terrain.w) + 1;
+    const position = "落点第 " + x + " 列、第 " + y + " 行，海拔 " + elevation + " 米";
+    hit.setAttribute("aria-label", position + "，流向" + plate().outletNames[current] + "。方向键移动，回车追踪。");
+    note.classList.toggle("changed", Boolean(basePath));
+    if (basePath) note.textContent = "已改流 · 原先流向" + plate().outletNames[original];
+    else if (depth > 0) note.textContent = "出口与原貌相同";
+    else note.textContent = "落点海拔 " + elevation + " m · 山口处于原貌";
+    const total = terrain.w * terrain.h;
+    byId("a-bar").style.width = percent(flow.totals[0], total);
+    byId("a-pct").textContent = percent(flow.totals[0], total);
+    byId("b-pct").textContent = percent(flow.totals[1], total);
+    byId("area-total").textContent = (total * terrain.cellSize ** 2 / 1e6).toFixed(1) + " km²";
+    byId("interval").textContent = Cartography.contourInterval(terrain) + " m";
+  }
+
+  function drawInk() {
+    if (!ink.width || !ink.height) return;
+    MapInk.draw(ink, terrain, flow, plate(), {
+      selected, path, basePath, progress, logicalWidth: hit.clientWidth
+    });
+  }
+
+  function drawMap() {
+    const width = hit.clientWidth, height = hit.clientHeight;
+    if (!width || !height) return;
+    const pixelRatio = Math.min(devicePixelRatio || 1, 2, 1600 / width);
+    const w = Math.round(width * pixelRatio), h = Math.round(height * pixelRatio);
+    for (const c of [relief, ink]) {
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    }
+    Cartography.draw(relief, terrain, flow, {...layers, logicalWidth: width});
+    drawInk();
+  }
+
+  function stopRain() {
+    cancelAnimationFrame(animation);
+    progress = 1;
+  }
+
+  function playRain() {
+    stopRain();
+    if (reducedMotion.matches || path.length < 2) { drawInk(); }
+    else {
+      const duration = Math.min(2600, Math.max(700, path.length * 25));
+      const start = performance.now();
+      function frame(now) {
+        progress = Math.min(1, (now - start) / duration);
+        drawInk();
+        if (progress < 1) animation = requestAnimationFrame(frame);
+      }
+      animation = requestAnimationFrame(frame);
+    }
+    announce("水路通往" + byId("route-name").textContent + "。");
+  }
+
+  function applyDepth(value) {
+    cancelAnimationFrame(modelFrame);
+    modelFrame = 0;
+    stopRain();
+    depth = Math.max(0, Math.min(plate().maxDepth, Math.round(value)));
+    if (depth === 0) ({terrain, flow} = baseline);
+    else { terrain = Terrain.make(plateIndex, depth); flow = calculate(terrain); }
+    depthInput.value = String(depth);
+    depthInput.style.setProperty("--travel", (depth / plate().maxDepth * 100) + "%");
+    byId("depth-value").textContent = depth;
+    depthInput.setAttribute("aria-valuetext", depth + " 米");
+    byId("reset-depth").disabled = depth === 0;
+    byId("example").disabled = depth === plate().exampleDepth;
+    updateReading();
+    drawMap();
+  }
+
+  function selectPlate(index) {
+    plateIndex = index;
+    baseline = getBaseline(index);
+    selected = baseline.terrain.source;
+    byId("folio").textContent = "图版 " + number(index + 1) + " / " + number(Terrain.plates.length);
+    byId("plate-name").textContent = plate().name;
+    byId("plate-en").textContent = plate().en;
+    byId("out-a").textContent = plate().outletNames[0];
+    byId("out-b").textContent = plate().outletNames[1];
+    byId("plate-desc").textContent = plate().description;
+    byId("limit").textContent = plate().maxDepth + " m";
+    byId("example").firstChild.textContent = "试切山口 · " + plate().exampleDepth + " m ";
+    depthInput.max = plate().maxDepth;
+    for (const [i, btn] of Array.from(byId("plate-list").children).entries()) {
+      btn.setAttribute("aria-pressed", String(i === index));
+    }
+    hit.style.aspectRatio = baseline.terrain.w + "/" + baseline.terrain.h;
+    applyDepth(0);
+  }
+
+  function loadCollection() {
+    Terrain.plates.forEach((entry, i) => {
+      const button = document.createElement("button");
+      button.className = "plate-button";
+      const thumbnail = document.createElement("canvas");
+      thumbnail.className = "thumb";
+      thumbnail.width = 160; thumbnail.height = 112;
+      thumbnail.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
+      text.className = "plate-text";
+      const label = document.createElement("small");
+      label.textContent = "PL. " + number(i + 1);
+      const title = document.createElement("b");
+      title.textContent = entry.name;
+      text.append(label, title);
+      button.append(thumbnail, text);
+      button.insertAdjacentHTML("beforeend", '<svg class="plate-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>');
+      button.addEventListener("click", () => {
+        selectPlate(i);
+        document.querySelector(".intro").scrollIntoView({block: "start"});
+        announce("已打开" + plate().name + "，下切深度零米。");
+      });
+      byId("plate-list").append(button);
+    });
+  }
+
+  function setSource(index) {
+    stopRain();
+    selected = index;
+    updateReading();
+    drawInk();
+    announce(hit.getAttribute("aria-label").split("。")[0]);
+  }
+
+  hit.addEventListener("click", event => {
+    const r = hit.getBoundingClientRect();
+    const x = Math.max(0, Math.min(terrain.w - 1, Math.floor((event.clientX - r.left) / r.width * terrain.w)));
+    const y = Math.max(0, Math.min(terrain.h - 1, Math.floor((event.clientY - r.top) / r.height * terrain.h)));
+    setSource(y * terrain.w + x);
+    playRain();
+  });
+  hit.addEventListener("keydown", event => {
+    const step = event.shiftKey ? 5 : 1;
+    const deltas = { ArrowLeft: [-step,0], ArrowRight: [step,0], ArrowUp: [0,-step], ArrowDown: [0,step] };
+    const delta = deltas[event.key];
+    if (delta) {
+      event.preventDefault();
+      const x = Math.max(0, Math.min(terrain.w - 1, selected % terrain.w + delta[0]));
+      const y = Math.max(0, Math.min(terrain.h - 1, Math.floor(selected / terrain.w) + delta[1]));
+      setSource(y * terrain.w + x);
+    } else if (event.key === " " || event.key === "Enter") {
+      event.preventDefault(); playRain();
+    }
+  });
+  depthInput.addEventListener("input", () => {
+    if (!modelFrame) modelFrame = requestAnimationFrame(() => applyDepth(Number(depthInput.value)));
+  });
+  depthInput.addEventListener("change", () => {
+    if (modelFrame || Number(depthInput.value) !== depth) applyDepth(Number(depthInput.value));
+    announce("下切 " + depth + " 米，雨点流向" + byId("route-name").textContent);
+  });
+  byId("example").onclick = () => { applyDepth(plate().exampleDepth); playRain(); };
+  byId("reset-depth").onclick = () => { applyDepth(0); announce("已恢复原貌，雨点流向" + byId("route-name").textContent); };
+  byId("reset-source").onclick = () => setSource(terrain.source);
+  byId("rain").onclick = playRain;
+  for (const name of ["basins","contours"]) {
+    byId(name).onclick = () => {
+      layers[name] = !layers[name];
+      byId(name).setAttribute("aria-pressed", String(layers[name]));
+      drawMap();
+    };
+  }
+  const guide = byId("guide-dialog");
+  byId("guide").onclick = () => guide.showModal();
+  byId("guide-close").onclick = () => guide.close();
+  guide.addEventListener("click", e => { if (e.target === guide) {
+    const r = guide.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) guide.close();
+  }});
+
+  byId("export").onclick = () => {
+    const btn = byId("export"), label = btn.querySelector("span");
+    const state = { terrain, flow, plate: plate(), plateIndex, selected, path, basePath, depth, ...layers };
+    const filename = "分水岭图志-" + state.plate.name + "-" + depth + "m.png";
+    btn.disabled = true; label.textContent = "生成中…";
+    const finish = (success) => {
+      btn.disabled = false; label.textContent = success ? "导出图版" : "重试导出";
+      announce(success ? "图版已生成。" : "图版生成失败，请重试。");
+    };
+    setTimeout(() => {
+      try {
+        AtlasPrint.make(state).toBlob(blob => {
+          if (!blob) { finish(false); return; }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          finish(true);
+        }, "image/png");
+      } catch { finish(false); }
+    }, 30);
+  };
+
+  loadCollection();
+  selectPlate(0);
+  let resizeFrame = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(drawMap);
+  }).observe(hit);
+  // Queue the other surveys after the first map is visible.
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll(".thumb").forEach((canvas, i) => {
+      const snapshot = getBaseline(i);
+      Cartography.draw(canvas, snapshot.terrain, snapshot.flow, {contours:true, basins:false});
+    });
+  }, 0));
+})();
+
+</script>
+</body>
+</html>
