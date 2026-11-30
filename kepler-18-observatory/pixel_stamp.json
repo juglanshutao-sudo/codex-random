@@ -1,0 +1,161 @@
+{
+  "target": "Kepler-18",
+  "kic": 8644288,
+  "quarter": 1,
+  "credit": "NASA Kepler mission / MAST, Space Telescope Science Institute",
+  "url": "https://s3.amazonaws.com/stpubdata/kepler/public/target_pixel_files/0086/008644288/kplr008644288-2009166043257_lpd-targ.fits.gz",
+  "original_fits": "data/pixels/kplr008644288-2009166043257_lpd-targ.fits.gz",
+  "sha256_compressed": "4e54105bf6399e13c0cdfc7c9ef447a5603215617d331e9523ccf0dfa819d80f",
+  "s3_etag": "61cc48a1c883c18534c73419c13febcd",
+  "hdu": "TARGETTABLES",
+  "field": "FLUX",
+  "units": "electrons per second",
+  "aggregation": "Per-pixel median over finite calibrated FLUX values",
+  "cadence": "long cadence",
+  "n_total": 1639,
+  "n_used": 1456,
+  "quality_filter": "QUALITY == 0 and TIME finite",
+  "width": 6,
+  "height": 5,
+  "matrix": [
+    [
+      null,
+      39.227840423583984,
+      101.99303436279297,
+      77.5334701538086,
+      10.416437149047852,
+      null
+    ],
+    [
+      7.20670223236084,
+      62.579402923583984,
+      445.771484375,
+      1117.112548828125,
+      290.49700927734375,
+      60.762577056884766
+    ],
+    [
+      10.058187484741211,
+      125.75525665283203,
+      1213.64404296875,
+      19813.41015625,
+      9235.646484375,
+      156.2400665283203
+    ],
+    [
+      24.45821762084961,
+      500.8165588378906,
+      2698.06494140625,
+      11296.154296875,
+      5092.1904296875,
+      77.77232360839844
+    ],
+    [
+      155.40536499023438,
+      306.2191162109375,
+      467.48052978515625,
+      730.732421875,
+      869.7169189453125,
+      139.57901000976562
+    ]
+  ],
+  "n_finite_per_pixel": [
+    [
+      0,
+      1456,
+      1456,
+      1456,
+      1456,
+      0
+    ],
+    [
+      1456,
+      1456,
+      1456,
+      1456,
+      1456,
+      1456
+    ],
+    [
+      1456,
+      1456,
+      1456,
+      1456,
+      1456,
+      1456
+    ],
+    [
+      1456,
+      1456,
+      1456,
+      1456,
+      1456,
+      1456
+    ],
+    [
+      1456,
+      1456,
+      1456,
+      1456,
+      1456,
+      1456
+    ]
+  ],
+  "sap_aperture_mask": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "module": 24,
+  "output": 2,
+  "channel": 82,
+  "origin": {
+    "column": 753,
+    "row": 136
+  },
+  "orientation": "matrix[y][x] starts at the lowest detector row and column. For a row-up display reverse matrix rows, keeping columns in order.",
+  "target_pixel": {
+    "x": 3.170766311331363,
+    "y": 2.4491353881195437,
+    "reference": "0-based pixel centres, aperture WCS sky reference at catalogue target position"
+  },
+  "preview": "data/pixels/median_stamp.png",
+  "preview_scale": "asinh(FLUX/100), scaled to the maximum, greyscale, nearest neighbour, detector row up, missing pixels transparent"
+}
