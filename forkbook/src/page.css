@@ -1,0 +1,192 @@
+.folio {
+  --folio-sheet: #f4efdf;
+  --folio-ink: #20392e;
+  --folio-accent: #b7442e;
+  --folio-rule: #747d68;
+  --folio-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, "Times New Roman", serif;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 74.25 / 105;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--folio-sheet);
+  color: var(--folio-ink);
+  text-align: left;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.folio--sage {
+  --folio-sheet: #dfe6d6;
+}
+
+.folio--rose {
+  --folio-sheet: #efdfd2;
+}
+
+.folio__layout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: 8.7cqw;
+  box-sizing: border-box;
+}
+
+.folio__masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  border-bottom: 0.29cqw solid var(--folio-ink);
+  padding-bottom: 2.6cqw;
+  color: var(--folio-ink);
+  font: 600 2.8cqw/1.1 Arial, "Noto Sans", sans-serif;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.folio__imprint {
+  display: flex;
+  gap: 1.55cqw;
+  align-items: center;
+}
+
+.folio__imprint::before {
+  content: "";
+  width: 2.3cqw;
+  height: 2.3cqw;
+  background: var(--folio-accent);
+  transform: rotate(45deg);
+}
+
+.folio__number {
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.folio__title {
+  margin-top: 6.5cqw;
+  min-width: 0;
+  font-family: var(--folio-serif);
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.folio__title:empty {
+  margin: 0;
+}
+
+.folio__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 1.65cqw -2cqw;
+}
+
+.folio__art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.folio--cover .folio__art {
+  margin-top: 2.8cqw;
+}
+
+.folio__caption {
+  min-width: 0;
+}
+
+.folio__body:not(:empty) {
+  border-top: 0.25cqw solid var(--folio-rule);
+  padding-top: 2.6cqw;
+}
+
+.folio__body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--folio-serif);
+  font-weight: 400;
+  font-size: 4.25cqw;
+  line-height: 1.45;
+  letter-spacing: 0.004em;
+}
+
+.folio--inner .folio__layout {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+.folio--inner .folio__title {
+  margin: 0 0 3.2cqw;
+  letter-spacing: -0.05em;
+}
+
+.folio--inner .folio__title:empty {
+  margin: 0;
+}
+
+.folio--inner .folio__body {
+  font-size: 4.5cqw;
+}
+
+.folio--dense .folio__body {
+  font-size: 4.05cqw;
+  line-height: 1.4;
+}
+
+.folio__routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 0.38cqw solid var(--folio-ink);
+  margin-top: 3.4cqw;
+  padding-top: 2.15cqw;
+  font: 600 4.1cqw/1.32 Arial, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+.folio__route {
+  min-width: 0;
+}
+
+.folio__body:empty + .folio__routes {
+  margin-top: 0;
+}
+
+.folio__route + .folio__route {
+  border-left: 0.22cqw solid var(--folio-rule);
+  padding-left: 3cqw;
+}
+
+.folio__choice {
+  overflow-wrap: anywhere;
+}
+
+.folio__target {
+  margin-top: 0.8cqw;
+  color: var(--folio-accent);
+  font-size: 3.55cqw;
+  letter-spacing: 0.04em;
+}
+
+.folio__ending {
+  display: flex;
+  gap: 2cqw;
+  align-items: center;
+  color: var(--folio-accent);
+}
+
+.folio__ending::before {
+  content: "";
+  width: 1.9cqw;
+  height: 1.9cqw;
+  background: currentColor;
+}

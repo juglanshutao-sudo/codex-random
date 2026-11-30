@@ -1,0 +1,159 @@
+.fold-guide {
+  color: #253e33;
+}
+
+.fold-guide .fg-intro {
+  margin: 0 0 8px;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.fold-guide .fg-legend {
+  display: flex;
+  gap: 19px;
+  margin-bottom: 14px;
+  color: #3e5345;
+  font-size: .82rem;
+}
+
+.fg-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fg-legend i {
+  display: inline-block;
+  width: 26px;
+  height: 0;
+}
+
+.fg-crease-key {
+  border-top: 2px dashed #526657;
+}
+
+.fg-cut-key {
+  border-top: 3px solid #be4934;
+}
+
+.fold-guide .fg-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fold-guide .fg-step {
+  min-width: 0;
+  border-top: 1px solid #c9cbb8;
+  padding-top: 11px;
+}
+
+.fold-guide .fg-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #253e33;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.fg-number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #253e33;
+  color: #fff9e9;
+  font-family: system-ui, sans-serif;
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.fold-guide .fg-step p {
+  margin: 0;
+  color: #31483a;
+  font-size: .91rem;
+  line-height: 1.65;
+}
+
+.fg-diagram {
+  display: block;
+  width: 100%;
+  height: clamp(78px, 13vh, 109px);
+  margin: 5px 0;
+  color: #253e33;
+}
+
+.fg-diagram path,
+.fg-diagram rect {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fg-paper,
+.fg-paper-back {
+  fill: #fff9e9;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.fg-paper-back {
+  fill: #e6e7d8;
+}
+
+.fg-edge,
+.fg-crease,
+.fg-cut,
+.fg-cut-tick,
+.fg-arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.fg-crease {
+  stroke: #526657;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.fg-cut,
+.fg-cut-tick {
+  stroke: #be4934;
+  stroke-width: 3.8;
+}
+
+.fg-cut-tick {
+  stroke-width: 2;
+}
+
+.fg-arrow {
+  stroke-width: 2;
+}
+
+.fg-cover {
+  fill: #253e33;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .fold-guide .fg-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .fg-diagram {
+    height: 96px;
+  }
+}

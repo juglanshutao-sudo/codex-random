@@ -1,0 +1,3449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>岔页 · 可折叠的分支故事书</title>
+<style>:root {
+  color-scheme:light;
+  --ink:#202e24;
+  --muted:#62695c;
+  --sheet:#f7f7ef;
+  --line:#cfcec0;
+  --forest:#263f32;
+  --orange:#b84329;
+  --sans:"Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif CJK SC","Songti SC",SimSun,serif;
+  --mono:"IBM Plex Mono","Courier New",monospace;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--sheet);
+  font-family:var(--sans);
+  color:var(--ink);
+  font-size:16px;
+}
+
+button,input,textarea {
+  font:inherit;
+  color:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+button:disabled {
+  cursor:default;
+}
+
+button:focus-visible,a:focus-visible {
+  outline:3px solid #ce633c;
+  outline-offset:3px;
+}
+
+input:focus-visible,textarea:focus-visible {
+  outline:2px solid #607660;
+  outline-offset:1px;
+}
+
+button {
+  border:0;
+  background:none;
+}
+
+i[data-icon] {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+
+i[data-icon] svg {
+  display:block;
+  width:18px;
+  height:18px;
+}
+
+h1,h2,p {
+  margin:0;
+}
+
+button svg {
+  pointer-events:none;
+}
+
+[hidden] {
+  display:none!important;
+}
+
+.mast {
+  border-bottom:1px solid var(--line);
+}
+
+.mast-inner,.main {
+  width:min(1312px,calc(100% - clamp(40px,8.5vw,148px)));
+  margin:auto;
+}
+
+.mast-inner {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand,.header-actions,.quiet,.primary,.view-switch,.view-switch button,.desk-heading,.panel-heading,.sequence-heading,.sequence-label,.draft-actions,.draft-actions button,.save-row,.pager,.field-label,.dialog-heading,.import-actions {
+  display:flex;
+  align-items:center;
+}
+
+.brand {
+  gap:10px;
+}
+
+.brand-icon svg {
+  display:block;
+  width:39px;
+  height:36px;
+  color:#2a4736;
+}
+
+.brand strong {
+  font-size:25px;
+  letter-spacing:-.08em;
+  line-height:1.2;
+}
+
+.wordmark {
+  font:700 10px/1.03 var(--mono);
+  letter-spacing:.085em;
+  margin-left:3px;
+  border-left:1px solid #a8ab9e;
+  padding:1px 0 1px 12px;
+}
+
+.header-actions {
+  gap:23px;
+}
+
+.quiet,.primary {
+  gap:8px;
+  font-size:14px;
+  font-weight:650;
+}
+
+.quiet {
+  padding:9px 0;
+}
+
+.primary {
+  background:var(--orange);
+  border:1px solid #a63821;
+  color:#fffaf0;
+  padding:9px 17px;
+  border-radius:5px;
+  min-height:41px;
+}
+
+.primary:hover {
+  background:#9f3420;
+}
+
+.quiet:hover,.draft-actions button:hover {
+  color:var(--orange);
+}
+
+.main {
+  padding:29px 0 34px;
+}
+
+.desk-heading {
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  margin-bottom:22px;
+}
+
+.overline,.panel-kicker {
+  font:700 10px/1.3 var(--mono);
+  letter-spacing:.14em;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.overline {
+  color:#8e3929;
+}
+
+.overline>span,.tiny-dash {
+  width:19px;
+  height:2px;
+  background:currentColor;
+}
+
+.desk-heading h1 {
+  font-size:clamp(35px,3.35vw,56px);
+  line-height:1.16;
+  letter-spacing:-.06em;
+  margin:7px 0 7px;
+  font-weight:800;
+}
+
+.title-period {
+  font-family:Georgia,serif;
+  color:var(--orange);
+  margin-left:3px;
+}
+
+.desk-heading p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.view-switch {
+  border:1px solid #c8c9ba;
+  border-radius:6px;
+  background:#efefe6;
+  padding:3px;
+  gap:3px;
+}
+
+.view-switch button {
+  gap:7px;
+  border-radius:3px;
+  padding:8px 12px;
+  font-size:13px;
+  font-weight:650;
+  color:#586251;
+}
+
+.view-switch button[aria-pressed=true] {
+  background:#fffef8;
+  color:var(--ink);
+  box-shadow:0 1px 3px #1d2e242c;
+}
+
+.view-switch i svg {
+  width:15px;
+  height:15px;
+}
+
+.desk {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(302px,26vw,368px);
+  border:1px solid #bdbfaf;
+  border-radius:9px;
+  overflow:hidden;
+  background:#fafaf4;
+}
+
+.stage {
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  min-height:495px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-color:#2b493c;
+  background-image:linear-gradient(90deg,#d7ddc412 1px,transparent 1px),linear-gradient(#d7ddc412 1px,transparent 1px),linear-gradient(90deg,#d7ddc409 1px,transparent 1px),linear-gradient(#d7ddc409 1px,transparent 1px),radial-gradient(ellipse at 46% 40%,#44604c 0%,#345243 38%,#283d32 100%);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px,100% 100%;
+  background-position:center;
+}
+
+.stage::after {
+  content:"";
+  z-index:-1;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.085;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.7' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+
+.ticks {
+  position:absolute;
+  pointer-events:none;
+  opacity:.29;
+}
+
+.ticks-x {
+  left:15px;
+  right:15px;
+  top:0;
+  height:6px;
+  background:repeating-linear-gradient(90deg,#e1e5c8 0 1px,transparent 1px 10px);
+}
+
+.ticks-y {
+  left:0;
+  top:14px;
+  bottom:14px;
+  width:6px;
+  background:repeating-linear-gradient(#e1e5c8 0 1px,transparent 1px 10px);
+}
+
+.stage-status,.stock {
+  position:absolute;
+  top:21px;
+  color:#e1e7d6;
+  z-index:2;
+}
+
+.stage-status {
+  left:24px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  letter-spacing:.06em;
+}
+
+.stage-light {
+  height:7px;
+  width:7px;
+  border:1px solid #e9ead2;
+  border-radius:50%;
+  background:#dee5ca;
+}
+
+.stock {
+  right:24px;
+  font:12px var(--mono);
+  letter-spacing:.1em;
+}
+
+.stock span {
+  opacity:.5;
+  margin:0 3px;
+}
+
+.mat-cross {
+  position:absolute;
+  color:#dce2c38c;
+  font:18px var(--mono);
+  pointer-events:none;
+}
+
+.tl {
+  left:25px;
+  bottom:20px;
+}
+
+.br {
+  right:25px;
+  bottom:20px;
+}
+
+.page-view {
+  width:100%;
+  display:grid;
+  place-items:center;
+  padding:46px 0 59px;
+}
+
+.book-stack {
+  width:clamp(232px,21.1vw,300px);
+  transform:rotate(-4deg);
+  position:relative;
+  isolation:isolate;
+  box-shadow:7px 14px 15px #10201655,20px 25px 34px #10201641;
+}
+
+.book-stack::before,.book-stack::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  transform-origin:12% 95%;
+  background:#d6d1b9;
+  border:1px solid #b6b29c;
+  transform:translate(3px,2px) rotate(.9deg);
+}
+
+.book-stack::before {
+  transform:translate(6px,4px) rotate(1.6deg);
+  background:#c0bfa8;
+}
+
+.book-stack #pageFace {
+  width:100%;
+}
+
+.pager {
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:12px;
+  gap:9px;
+  background:#243d32ed;
+  color:#eef1df;
+  border:1px solid #d3dbbd55;
+  border-radius:24px;
+  padding:0 3px;
+}
+
+.pager button {
+  display:grid;
+  place-items:center;
+  color:inherit;
+  width:32px;
+  height:31px;
+  border-radius:100%;
+}
+
+.pager button:disabled {
+  opacity:.35;
+}
+
+.pager button:enabled:hover {
+  background:#65785e;
+}
+
+.pager span {
+  font:11px var(--mono);
+  letter-spacing:.1em;
+}
+
+.pager i svg {
+  width:14px;
+  height:14px;
+}
+
+.inspector {
+  padding:24px clamp(18px,1.8vw,30px) 17px;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.panel-kicker {
+  color:#7b6552;
+  font-size:10px;
+}
+
+.tiny-dash {
+  width:13px;
+}
+
+.panel-heading {
+  justify-content:space-between;
+  margin:5px 0 16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.panel-heading h2,.sequence-heading h2,.dialog-heading h2 {
+  font-size:22px;
+  line-height:1.3;
+  letter-spacing:-.045em;
+}
+
+.panel-heading>span,.field-label>span {
+  font:11px var(--mono);
+  color:#656b5c;
+}
+
+.panel-heading>span {
+  letter-spacing:.07em;
+}
+
+.field {
+  margin-bottom:12px;
+}
+
+.field-label {
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:5px;
+}
+
+.field label,fieldset legend {
+  font-size:13px;
+  font-weight:650;
+}
+
+.field input,.field textarea {
+  width:100%;
+  display:block;
+  background:#f5f5ed;
+  border:1px solid #c9cbbd;
+  border-radius:4px;
+  font-size:14px;
+  line-height:1.55;
+  padding:7px 10px;
+}
+
+.field textarea {
+  min-height:55px;
+  resize:vertical;
+  max-height:140px;
+}
+
+fieldset {
+  margin:0;
+  padding:0;
+  border:0;
+  min-width:0;
+}
+
+fieldset legend {
+  padding:0;
+  margin-bottom:7px;
+}
+
+.art-choices,#toneChoices {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.art-choices button {
+  width:calc((100% - 24px) / 5);
+  max-width:57px;
+  position:relative;
+  height:42px;
+  border:1px solid #c9cbbd;
+  border-radius:4px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#f4f2e7;
+}
+
+.art-choices button svg {
+  width:94%;
+  height:90%;
+  object-fit:contain;
+}
+
+.art-choices button[aria-pressed=true] {
+  border:2px solid #355940;
+  background:#e1e6d6;
+}
+
+.art-choices button:hover,#toneChoices button:hover {
+  border-color:#324c38;
+}
+
+.art-choices .no-art {
+  display:block;
+  width:20px;
+  height:1px;
+  background:#858a7b;
+  transform:rotate(-35deg);
+}
+
+.tone-field {
+  margin-top:13px;
+}
+
+#toneChoices button {
+  font-size:12px;
+  border-radius:4px;
+  padding:4px 6px;
+  border:1px solid transparent;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+#toneChoices button[aria-pressed=true] {
+  border-color:#9aa493;
+  background:#e9ede0;
+}
+
+.swatch {
+  width:13px;
+  height:13px;
+  border:1px solid #26432b45;
+  border-radius:50%;
+  display:inline-block;
+}
+
+.save-row {
+  border-top:1px solid var(--line);
+  margin-top:auto;
+  padding-top:12px;
+  gap:7px;
+  color:#536550;
+  font-size:12px;
+}
+
+.save-row i svg {
+  width:15px;
+  height:15px;
+}
+
+.tone-field {
+  padding-bottom:15px;
+}
+
+.sheet-view {
+  width:100%;
+  text-align:center;
+  padding:60px 23px 47px;
+}
+
+.sheet-view p {
+  margin:17px 0 0;
+  color:#e0e6d5;
+  font-size:12px;
+  letter-spacing:.06em;
+}
+
+#sheetHolder {
+  max-width:600px;
+  width:100%;
+  margin:auto;
+  box-shadow:4px 8px 16px #0a1d164d;
+}
+
+.sheet-grid {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  aspect-ratio:297/210;
+  background:#f4f1e3;
+}
+
+.sheet-cell {
+  position:relative;
+  padding:0;
+  margin:0;
+  border:0;
+  min-width:0;
+  min-height:0;
+  display:block;
+  text-align:left;
+}
+
+.sheet-cell.rotated>.folio {
+  transform:rotate(180deg);
+}
+
+button.sheet-cell:hover {
+  z-index:1;
+  outline:2px solid var(--orange);
+  outline-offset:-2px;
+}
+
+.fold-lines {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.sequence {
+  margin-top:21px;
+}
+
+.sequence-heading {
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.sequence-label {
+  gap:12px;
+}
+
+.sequence-heading h2 {
+  font-size:19px;
+}
+
+.sequence-label>span {
+  font-size:12px;
+  color:var(--muted);
+  border-left:1px solid var(--line);
+  padding-left:12px;
+}
+
+.draft-actions {
+  gap:16px;
+}
+
+.draft-actions button {
+  gap:5px;
+  color:#536251;
+  font-size:12px;
+  padding:5px 0;
+}
+
+.draft-actions i svg {
+  width:14px;
+  height:14px;
+}
+
+#thumbs {
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:10px;
+}
+
+.thumb {
+  min-width:0;
+  padding:0;
+  text-align:left;
+  border-radius:4px;
+}
+
+.thumb-plate {
+  height:82px;
+  background:#e9eae0;
+  border:1px solid #cdcec3;
+  position:relative;
+  overflow:hidden;
+  border-radius:5px;
+  display:grid;
+  place-items:center;
+}
+
+.thumb[aria-current=page] .thumb-plate {
+  border:2px solid var(--orange);
+  background:#e3e7d9;
+}
+
+.thumb[aria-current=page] .thumb-no {
+  background:var(--orange);
+  color:white;
+}
+
+.thumb-no {
+  z-index:1;
+  position:absolute;
+  top:5px;
+  left:6px;
+  font:10px/1.2 var(--mono);
+  padding:2px 4px;
+  color:#52604e;
+  border-radius:2px;
+  background:#f2f3e9;
+}
+
+.thumb-paper {
+  width:47px;
+  transform:rotate(-3deg);
+  box-shadow:1px 2px 3px #22312049;
+  pointer-events:none;
+}
+
+.thumb-title {
+  display:block;
+  font-size:12px;
+  margin-top:5px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  overflow:hidden;
+  font-weight:550;
+}
+
+.thumb[aria-current=page] .thumb-title {
+  color:#923b28;
+}
+
+.thumb:hover .thumb-plate {
+  border-color:#64806a;
+}
+
+dialog {
+  color:var(--ink);
+  background:var(--sheet);
+  border:1px solid #b5b6a8;
+  border-radius:9px;
+  padding:24px;
+  max-height:88dvh;
+  overflow:auto;
+  width:min(760px,calc(100% - 30px));
+  box-shadow:0 16px 65px #10231f45;
+}
+
+dialog::backdrop {
+  background:#0d201ac2;
+}
+
+.dialog-heading {
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.dialog-heading h2 {
+  font-size:24px;
+}
+
+.dialog-heading .overline {
+  margin-bottom:6px;
+}
+
+.close {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  background:#e8eadf;
+  border-radius:50%;
+}
+
+#importDialog {
+  max-width:450px;
+}
+
+.import-actions {
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:22px;
+}
+
+#message {
+  position:fixed;
+  z-index:5;
+  right:22px;
+  bottom:22px;
+  max-width:calc(100vw - 44px);
+  border-radius:5px;
+  background:#273f32;
+  color:#fff9e9;
+  padding:12px 18px;
+  box-shadow:0 4px 16px #112a1d33;
+  font-size:14px;
+}
+
+#printSheet {
+  display:none;
+}
+
+@media(min-width:1500px) {
+  .main {
+    padding-top:37px;
+  }
+  .desk-heading {
+    margin-bottom:26px;
+  }
+  .stage {
+    min-height:535px;
+  }
+}
+
+@media(max-width:850px) {
+  .mast-inner,.main {
+    width:calc(100% - 40px);
+  }
+  .desk {
+    grid-template-columns:minmax(0,1fr) 280px;
+  }
+  .inspector {
+    padding:19px 17px 15px;
+  }
+  .book-stack {
+    width:225px;
+  }
+  .page-view {
+    padding:59px 0 65px;
+  }
+  .stage {
+    min-height:455px;
+  }
+  .thumb-plate {
+    height:71px;
+  }
+  #thumbs {
+    gap:6px;
+  }
+  .thumb-no {
+    left:3px;
+  }
+  .thumb-paper {
+    width:39px;
+  }
+}
+
+@media(max-width:660px) {
+  .mast-inner,.main {
+    width:calc(100% - 28px);
+  }
+  .mast-inner {
+    height:60px;
+  }
+  .brand {
+    gap:6px;
+  }
+  .brand-icon svg {
+    width:31px;
+  }
+  .brand strong {
+    font-size:22px;
+  }
+  .wordmark {
+    font-size:8px;
+    padding-left:7px;
+    margin-left:2px;
+  }
+  .header-actions {
+    gap:11px;
+  }
+  .header-actions .quiet,.header-actions .primary {
+    font-size:12px;
+    gap:4px;
+  }
+  .header-actions .primary {
+    padding:7px 10px;
+    min-height:37px;
+  }
+  .header-actions i svg {
+    width:15px;
+    height:15px;
+  }
+  .main {
+    padding:22px 0;
+  }
+  .desk-heading {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:12px;
+  }
+  .desk-heading h1 {
+    font-size:37px;
+  }
+  .overline {
+    font-size:9px;
+  }
+  .desk {
+    display:flex;
+    flex-direction:column;
+  }
+  .stage {
+    min-height:0;
+  }
+  .book-stack {
+    width:clamp(170px,47vw,222px);
+  }
+  .page-view {
+    padding:41px 0 52px;
+  }
+  .stage-status,.stock {
+    top:12px;
+    font-size:10px;
+  }
+  .stage-status {
+    left:14px;
+  }
+  .stock {
+    right:14px;
+  }
+  .pager {
+    bottom:8px;
+  }
+  .pager button {
+    height:28px;
+  }
+  .tl,.br {
+    bottom:12px;
+  }
+  .inspector {
+    padding:17px;
+  }
+  .panel-heading {
+    margin-bottom:12px;
+  }
+  .sheet-view {
+    padding:44px 15px 24px;
+  }
+  .sequence {
+    margin-top:21px;
+  }
+  #thumbs {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    row-gap:10px;
+  }
+  .view-switch button {
+    padding:8px 13px;
+  }
+  .draft-actions {
+    gap:10px;
+  }
+  .draft-actions button {
+    font-size:12px;
+  }
+  .art-choices button {
+    height:45px;
+  }
+  .dialog-heading h2 {
+    font-size:21px;
+  }
+  dialog {
+    padding:17px;
+  }
+  .thumb-no {
+    font-size:9px;
+  }
+  .sequence-label {
+    gap:7px;
+  }
+  .sequence-label>span {
+    padding-left:7px;
+  }
+  .sheet-cell:focus-visible {
+    outline-offset:-2px;
+  }
+}
+
+@media(max-width:350px) {
+  .wordmark {
+    display:none;
+  }
+  .header-actions {
+    gap:8px;
+  }
+  .sequence-label>span {
+    display:none;
+  }
+}
+
+.sheet-view .cut-line {
+  stroke:#ab3524;
+  stroke-width:.9;
+}
+
+@media(pointer:coarse),(max-width:660px) {
+  .pager button {
+    width:44px;
+    height:44px;
+  }
+  .page-view {
+    padding-bottom:68px;
+  }
+  #toneChoices button,.draft-actions button,.view-switch button,.header-actions button,.close {
+    min-height:44px;
+  }
+  .field input,.field textarea {
+    font-size:16px;
+  }
+}
+
+#routeTools {
+  display: grid;
+  grid-template-columns: minmax(260px,.82fr) minmax(0,1.6fr);
+  gap: 24px;
+  margin-top: 27px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+.route-box {min-width:0}
+.route-box > h2 {font-size:20px;letter-spacing:-.04em;margin-bottom:12px}
+.desk.reading {grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
+@media(max-width:780px){#routeTools{grid-template-columns:1fr;gap:18px}}
+@media(max-width:660px){.view-switch button{padding:8px 10px}.desk.reading{display:flex}}
+
+#branchJump {
+  width: fit-content;
+  font-weight: 600;
+  color: var(--forest);
+  margin: 0 0 11px;
+  font-size: 13px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+#branchBox {scroll-margin-top: 14px}
+
+.folio {
+  --folio-sheet: #f4efdf;
+  --folio-ink: #20392e;
+  --folio-accent: #b7442e;
+  --folio-rule: #747d68;
+  --folio-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, "Times New Roman", serif;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 74.25 / 105;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--folio-sheet);
+  color: var(--folio-ink);
+  text-align: left;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.folio--sage {
+  --folio-sheet: #dfe6d6;
+}
+
+.folio--rose {
+  --folio-sheet: #efdfd2;
+}
+
+.folio__layout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: 8.7cqw;
+  box-sizing: border-box;
+}
+
+.folio__masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  border-bottom: 0.29cqw solid var(--folio-ink);
+  padding-bottom: 2.6cqw;
+  color: var(--folio-ink);
+  font: 600 2.8cqw/1.1 Arial, "Noto Sans", sans-serif;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.folio__imprint {
+  display: flex;
+  gap: 1.55cqw;
+  align-items: center;
+}
+
+.folio__imprint::before {
+  content: "";
+  width: 2.3cqw;
+  height: 2.3cqw;
+  background: var(--folio-accent);
+  transform: rotate(45deg);
+}
+
+.folio__number {
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.folio__title {
+  margin-top: 6.5cqw;
+  min-width: 0;
+  font-family: var(--folio-serif);
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.folio__title:empty {
+  margin: 0;
+}
+
+.folio__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 1.65cqw -2cqw;
+}
+
+.folio__art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.folio--cover .folio__art {
+  margin-top: 2.8cqw;
+}
+
+.folio__caption {
+  min-width: 0;
+}
+
+.folio__body:not(:empty) {
+  border-top: 0.25cqw solid var(--folio-rule);
+  padding-top: 2.6cqw;
+}
+
+.folio__body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--folio-serif);
+  font-weight: 400;
+  font-size: 4.25cqw;
+  line-height: 1.45;
+  letter-spacing: 0.004em;
+}
+
+.folio--inner .folio__layout {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+.folio--inner .folio__title {
+  margin: 0 0 3.2cqw;
+  letter-spacing: -0.05em;
+}
+
+.folio--inner .folio__title:empty {
+  margin: 0;
+}
+
+.folio--inner .folio__body {
+  font-size: 4.5cqw;
+}
+
+.folio--dense .folio__body {
+  font-size: 4.05cqw;
+  line-height: 1.4;
+}
+
+.folio__routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 0.38cqw solid var(--folio-ink);
+  margin-top: 3.4cqw;
+  padding-top: 2.15cqw;
+  font: 600 4.1cqw/1.32 Arial, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+.folio__route {
+  min-width: 0;
+}
+
+.folio__body:empty + .folio__routes {
+  margin-top: 0;
+}
+
+.folio__route + .folio__route {
+  border-left: 0.22cqw solid var(--folio-rule);
+  padding-left: 3cqw;
+}
+
+.folio__choice {
+  overflow-wrap: anywhere;
+}
+
+.folio__target {
+  margin-top: 0.8cqw;
+  color: var(--folio-accent);
+  font-size: 3.55cqw;
+  letter-spacing: 0.04em;
+}
+
+.folio__ending {
+  display: flex;
+  gap: 2cqw;
+  align-items: center;
+  color: var(--folio-accent);
+}
+
+.folio__ending::before {
+  content: "";
+  width: 1.9cqw;
+  height: 1.9cqw;
+  background: currentColor;
+}
+
+.fold-guide {
+  color: #253e33;
+}
+
+.fold-guide .fg-intro {
+  margin: 0 0 8px;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.fold-guide .fg-legend {
+  display: flex;
+  gap: 19px;
+  margin-bottom: 14px;
+  color: #3e5345;
+  font-size: .82rem;
+}
+
+.fg-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fg-legend i {
+  display: inline-block;
+  width: 26px;
+  height: 0;
+}
+
+.fg-crease-key {
+  border-top: 2px dashed #526657;
+}
+
+.fg-cut-key {
+  border-top: 3px solid #be4934;
+}
+
+.fold-guide .fg-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fold-guide .fg-step {
+  min-width: 0;
+  border-top: 1px solid #c9cbb8;
+  padding-top: 11px;
+}
+
+.fold-guide .fg-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #253e33;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.fg-number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #253e33;
+  color: #fff9e9;
+  font-family: system-ui, sans-serif;
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.fold-guide .fg-step p {
+  margin: 0;
+  color: #31483a;
+  font-size: .91rem;
+  line-height: 1.65;
+}
+
+.fg-diagram {
+  display: block;
+  width: 100%;
+  height: clamp(78px, 13vh, 109px);
+  margin: 5px 0;
+  color: #253e33;
+}
+
+.fg-diagram path,
+.fg-diagram rect {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fg-paper,
+.fg-paper-back {
+  fill: #fff9e9;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.fg-paper-back {
+  fill: #e6e7d8;
+}
+
+.fg-edge,
+.fg-crease,
+.fg-cut,
+.fg-cut-tick,
+.fg-arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.fg-crease {
+  stroke: #526657;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.fg-cut,
+.fg-cut-tick {
+  stroke: #be4934;
+  stroke-width: 3.8;
+}
+
+.fg-cut-tick {
+  stroke-width: 2;
+}
+
+.fg-arrow {
+  stroke-width: 2;
+}
+
+.fg-cover {
+  fill: #253e33;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .fold-guide .fg-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .fg-diagram {
+    height: 96px;
+  }
+}
+
+.story-reader {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 24px clamp(18px, 1.8vw, 30px) 16px;
+  color: var(--ink);
+  background: #fafaf4;
+}
+
+.reader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reader-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #78533d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.reader-kicker::before {
+  content: "";
+  width: 15px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.reader-folio, .reader-steps {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.reader-folio {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+
+.reader-title {
+  margin: 23px 0 0;
+  font: 700 clamp(25px, 2vw, 32px) / 1.35 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.reader-title:focus {
+  outline: none;
+}
+
+.reader-ending {
+  margin: 0 10px 0 auto;
+  border: 1px solid #bc7054;
+  border-radius: 3px;
+  padding: 2px 6px;
+  color: #99422a;
+  font: 700 12px / 1.5 var(--sans);
+  letter-spacing: .08em;
+}
+
+.reader-body {
+  margin: 13px 0 0;
+  font-size: 16px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reader-choices {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 0;
+}
+
+.reader-choice {
+  width: 100%;
+  min-height: 49px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 9px;
+  border: 1px solid #a5b29b;
+  border-radius: 5px;
+  padding: 9px 12px;
+  background: #edf0e5;
+  color: #233e2e;
+  text-align: left;
+}
+
+.reader-choice:hover, .reader-choice:focus-visible {
+  border-color: var(--forest);
+  background: #dce6d3;
+}
+
+.reader-choice-label {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.reader-target {
+  font-size: 12px;
+  white-space: nowrap;
+  color: #52634e;
+}
+
+.reader-arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.reader-footer {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.reader-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.reader-trail-label {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.reader-steps {
+  color: var(--forest);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.reader-progress {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.reader-controls {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 4px;
+}
+
+.reader-controls button {
+  min-height: 44px;
+  padding: 5px 0;
+  color: var(--forest);
+  font-weight: 650;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reader-controls button:hover:enabled {
+  color: var(--orange);
+}
+
+.reader-controls button:disabled {
+  color: #72796e;
+  text-decoration: none;
+}
+
+@media (max-width: 850px) {
+  .story-reader {
+    padding: 19px 17px 10px;
+  }
+}
+
+@media (max-width: 660px) {
+  .reader-title {
+    margin-top: 17px;
+  }
+  .reader-choices {
+    margin-top: 19px;
+  }
+  .reader-footer {
+    padding-top: 20px;
+  }
+}
+
+.reader-vignette { display: none; }
+@media (max-width: 660px) {
+  .desk.reading .story-reader { order: -1; }
+  .reader-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    padding-top: 10px;
+  }
+  .reader-intro .reader-title { margin-top: 0; }
+  .reader-vignette { display: block; flex: none; width: 83px; }
+  .reader-vignette svg { display: block; width: 100%; height: auto; }
+  .reader-footer { padding-top: 15px; }
+}
+@media (max-width: 660px) and (max-height: 650px) {
+  .main { padding-top: 14px; }
+  .reader-body { line-height: 1.7; }
+}
+
+.branch-editor {
+  margin: 2px 0 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line, #cfcec0);
+  color: var(--ink, #202e24);
+}
+
+.branch-heading,
+.branch-summary-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.branch-heading h3,
+.branch-summary-heading h4 {
+  margin: 0;
+  font-weight: 650;
+}
+
+.branch-heading h3 {
+  font-size: 13px;
+}
+
+.branch-add {
+  border: 1px solid #aab7a9;
+  border-radius: 4px;
+  padding: 3px 8px;
+  color: var(--forest, #263f32);
+  background: #edf0e6;
+  font: 600 12px/1.5 var(--sans, sans-serif);
+}
+
+.branch-add:disabled {
+  border-color: #dddcd1;
+  background: transparent;
+  color: #72756b;
+}
+
+.branch-columns,
+.branch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px 28px;
+  align-items: center;
+  gap: 6px;
+}
+
+.branch-columns {
+  margin: 5px 0 3px;
+  color: var(--muted, #62695c);
+  font-size: 11px;
+}
+
+.branch-rows {
+  display: grid;
+  gap: 5px;
+}
+
+.branch-row input,
+.branch-row select {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  border: 1px solid #c9cbbd;
+  border-radius: 4px;
+  padding: 3px 6px;
+  background: #f5f5ed;
+  color: var(--ink, #202e24);
+  font: 13px/1.5 var(--sans, sans-serif);
+}
+
+.branch-row select:focus-visible {
+  outline: 2px solid #607660;
+  outline-offset: 1px;
+}
+
+.branch-remove {
+  justify-self: stretch;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0;
+  color: #655b4c;
+  font: 21px/1 var(--sans, sans-serif);
+}
+
+.branch-remove:hover,
+.branch-remove:focus-visible {
+  color: #923b25;
+  background: #f2e6db;
+}
+
+.branch-ending,
+.branch-hint {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.branch-hint {
+  color: #923b25;
+}
+
+.branch-hint:empty,
+.branch-editor [hidden] {
+  display: none;
+}
+
+.branch-summary {
+  margin-top: 9px;
+  padding: 7px 9px;
+  border-left: 2px solid #789076;
+  background: #edf0e6;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.branch-summary-heading h4 {
+  font-size: 12px;
+}
+
+.branch-summary-heading > span {
+  color: #48594b;
+  font-size: 11px;
+}
+
+.branch-summary ul {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branch-summary li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.branch-summary li strong {
+  font-weight: 550;
+}
+
+.branch-summary [data-branch-state="unreachable"],
+.branch-summary [data-branch-state="trapped"] {
+  color: #8a3a24;
+}
+
+@media (pointer: coarse), (max-width: 660px) {
+  .branch-columns,
+  .branch-row {
+    grid-template-columns: minmax(0, 1fr) 82px 44px;
+  }
+  .branch-add,
+  .branch-remove,
+  .branch-row input,
+  .branch-row select {
+    min-height: 44px;
+  }
+  .branch-row input,
+  .branch-row select {
+    font-size: 16px;
+  }
+}
+
+.fork-route-map {
+  container: story-map / inline-size;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.fork-map-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #f5f5eb;
+}
+
+.fork-map-viewport {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  background-image: radial-gradient(#717e671e .8px, transparent .8px);
+  background-size: 10px 10px;
+}
+
+.fork-map-drawing {
+  position: relative;
+  margin: 0 auto;
+}
+
+.fork-map-drawing > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fork-map-edge {
+  fill: none;
+  stroke: #687b68;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  pointer-events: stroke;
+}
+
+.fork-map-edge.edge-active {
+  stroke: #ac442d;
+  stroke-width: 2.5;
+}
+
+.fork-map-edge.edge-absent {
+  stroke: #8b8e80;
+  stroke-dasharray: 3 3;
+}
+
+.fork-map-node {
+  position: absolute;
+  width: 106px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border: 1px solid #738570;
+  border-radius: 4px;
+  background: #fffef6;
+  color: #2e4434;
+  text-align: left;
+}
+
+.fork-map-number {
+  flex: none;
+  font: 700 12px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.fork-map-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.fork-map-node.is-ending,
+.fork-map-key i.key-ending {
+  border: 3px double #536d56;
+  border-radius: 9px;
+}
+
+.fork-map-node.is-unreachable,
+.fork-map-key i.key-unreachable {
+  border-style: dashed;
+  background: #eeeee5;
+  color: #606557;
+}
+
+.fork-map-node.is-trapped,
+.fork-map-key i.key-trapped {
+  border-left: 5px solid #805336;
+  background-image: repeating-linear-gradient(135deg,transparent 0 4px,#865d3610 4px 6px);
+}
+
+.fork-map-node[aria-current="page"],
+.fork-map-key i.key-current {
+  border-color: #93412e;
+  background-color: #ad442c;
+  color: #fffaf1;
+}
+
+.fork-map-node:hover {
+  box-shadow: 0 0 0 2px #bd9f79;
+}
+
+.fork-map-detail {
+  min-width: 0;
+  padding: 11px 15px;
+  border-top: 1px solid var(--line);
+  background: #f9f8ef;
+  font-size: 13px;
+}
+
+.fork-map-detail-title {
+  display: block;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.fork-map-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 3px 0;
+}
+
+.fork-map-choice > span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.fork-map-target {
+  white-space: nowrap;
+  color: #8e402c;
+  font: 700 11px var(--mono);
+}
+
+.fork-map-final { color: var(--muted); }
+
+.fork-map-legend,
+.fork-map-key {
+  display: flex;
+  align-items: center;
+}
+
+.fork-map-legend {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 7px;
+  color: #54624f;
+  font-size: 11px;
+}
+
+.fork-map-key { gap: 5px; }
+
+.fork-map-key i {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  border: 1px solid #738570;
+  border-radius: 2px;
+}
+
+@container story-map (min-width: 865px) {
+  .fork-map-work { grid-template-columns: minmax(0, 1fr) minmax(165px, 22%); }
+  .fork-map-detail {
+    align-content: center;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 14px 18px;
+  }
+}
+
+@page {
+  size:A4 landscape;
+  margin:0;
+}
+
+@media print {
+  html,body {
+    width:297mm;
+    height:210mm;
+    margin:0!important;
+    padding:0!important;
+    background:white;
+  }
+  body>*:not(#printSheet) {
+    display:none!important;
+  }
+  #printSheet {
+    display:block!important;
+    width:297mm;
+    height:210mm;
+    overflow:hidden;
+    margin:0;
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+  }
+  #printSheet .sheet-grid {
+    width:297mm;
+    height:210mm;
+    aspect-ratio:auto;
+    grid-template-columns:repeat(4,74.25mm);
+    grid-template-rows:repeat(2,105mm);
+  }
+  #printSheet .folio {
+    width:100%;
+    height:100%;
+  }
+}
+</style>
+</head>
+<body>
+<div id="workbench">
+<header class="mast">
+ <div class="mast-inner">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 44" fill="none"><path d="M4 12 17 5l12 6 14-7v26l-14 8-12-6-13 7Z" fill="currentColor"/><path d="M17 7v23m12-17v23" stroke="#f6f4e9" stroke-width="2.3"/></svg></span><strong>岔页</strong><span class="wordmark" lang="en">FORK<br>BOOK</span></div>
+  <div class="header-actions"><button type="button" id="guideBtn" class="quiet"><i data-icon="guide"></i>折叠指南</button><button type="button" id="printBtn" class="primary"><i data-icon="printer"></i>打印故事书</button></div>
+ </div>
+</header>
+<main class="main">
+ <div class="desk-heading"><div><div class="overline"><span></span>THE BRANCHING BOOK</div><h1>分支故事书<span class="title-period" aria-hidden="true">.</span></h1><p>在岔路口做个选择，看看你会翻到哪一页。</p></div>
+  <div class="view-switch" role="group" aria-label="工作模式"><button id="readBtn" type="button" aria-pressed="true"><i data-icon="routes"></i>试读故事</button><button type="button" id="singleBtn" aria-pressed="false"><i data-icon="book"></i>改写故事</button><button type="button" id="sheetBtn" aria-pressed="false"><i data-icon="grid"></i>整张拼版</button></div>
+ </div>
+ <div class="desk">
+  <section class="stage" aria-label="故事书预览">
+   <span class="ticks ticks-x" aria-hidden="true"></span><span class="ticks ticks-y" aria-hidden="true"></span>
+   <div class="stage-status"><span class="stage-light"></span><span id="stageState">封面预览</span></div><span id="stock" class="stock">A4 八分之一</span>
+   <div id="pageView" class="page-view"><div class="book-stack"><div id="pageFace"></div></div></div>
+   <div id="sheetView" class="sheet-view" hidden><div id="sheetHolder"></div><p>虚线对折 · 中央实线剪开</p></div>
+   <div id="pager" class="pager"><button id="prev" aria-label="上一页" type="button"><i data-icon="left"></i></button><span id="pageIndicator">01 / 08</span><button id="next" aria-label="下一页" type="button"><i data-icon="right"></i></button></div>
+   <div class="mat-cross tl" aria-hidden="true">+</div><div class="mat-cross br" aria-hidden="true">+</div>
+  </section>
+  <section id="reader" aria-label="故事试读"></section>
+  <section id="inspector" hidden class="inspector" aria-labelledby="editorTitle"><div class="panel-kicker"><span class="tiny-dash"></span>PAGE EDITOR</div><div class="panel-heading"><h2 id="editorTitle">编辑封面</h2><span id="currentNo">P. 01</span></div>
+   <div class="field"><div class="field-label"><label for="titleInput">页面标题</label><span id="titleCount"></span></div><input id="titleInput" maxlength="16" autocomplete="off"></div>
+   <div class="field"><div class="field-label"><label for="bodyInput">正文</label><span id="bodyCount"></span></div><textarea id="bodyInput" rows="2" maxlength="72"></textarea></div>
+   <fieldset class="art-field"><legend>插画</legend><div id="artChoices" class="art-choices"></div></fieldset>
+   <fieldset class="tone-field"><legend>纸色</legend><div id="toneChoices"></div></fieldset>
+   <a id="branchJump" href="#branchBox">改写本页选项 <span aria-hidden="true">↓</span></a>
+   <div class="save-row"><i data-icon="save"></i><span id="saveText" role="status">草稿存于此浏览器</span></div>
+  </section>
+ </div>
+ <div id="routeTools" hidden><section id="branchBox" aria-label="设置当前页分支"></section><section class="route-box"><h2>故事路线图</h2><div id="routeMap"></div></section></div>
+<section id="sequence" hidden class="sequence" aria-labelledby="sequenceTitle"><div class="sequence-heading"><div class="sequence-label"><h2 id="sequenceTitle">八个书页</h2><span>选择编辑页</span></div><div class="draft-actions"><button type="button" id="loadBtn"><i data-icon="upload"></i>导入草稿</button><button type="button" id="exportBtn"><i data-icon="download"></i>导出草稿</button></div></div><div id="thumbs" aria-label="选择编辑页"></div></section>
+</main>
+</div>
+<input type="file" accept=".json,application/json" id="fileInput" hidden>
+<dialog id="guideDialog" aria-labelledby="guideTitle"><div class="dialog-heading"><div><div class="overline"><span></span>FOLDING GUIDE</div><h2 id="guideTitle">把一张纸折成书</h2></div><button type="button" class="close" aria-label="关闭折叠指南"><i data-icon="close"></i></button></div><div id="guideBody"></div></dialog>
+<dialog id="importDialog" aria-labelledby="importTitle"><div class="dialog-heading"><h2 id="importTitle">打开这份草稿？</h2><button type="button" class="close" aria-label="关闭导入"><i data-icon="close"></i></button></div><p id="importDescription"></p><div class="import-actions"><button type="button" id="cancelLoad">取消</button><button type="button" id="confirmLoad" class="primary">替换当前草稿</button></div></dialog>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<div id="printSheet" aria-hidden="true"></div>
+<script>(() => {
+  'use strict';
+
+  const arts = ['magpie', 'sparrow', 'swallow', 'leaf', 'none'];
+  const tones = ['paper', 'sage', 'rose'];
+
+  // Landscape sheet viewed from its printed side. Turn the top row 180°.
+  const sheet = Object.freeze([
+    Object.freeze([5, 4, 3, 2]),
+    Object.freeze([6, 7, 8, 1])
+  ]);
+
+  function fresh() {
+    return {
+      version: 1,
+      pages: [
+        {
+          title: '街角寻鸟',
+          body: '天刚泛白，一张观鸟记录贴上我的鞋。纸角沾着面粉，背面画了三只鸟。趁晨走队还没散，我得把它还给失主。',
+          art: 'magpie', tone: 'paper',
+          choices: [{ label: '我去问面包师', to: 2 }, { label: '我看看鸟画', to: 3 }]
+        },
+        {
+          title: '晨炉边的铅笔',
+          body: '面包师拍掉袖口的粉。「有个女孩借了铅笔，说要找一只白尾巴。」她朝河堤扬扬下巴，又指给我看广场上的观鸟摊。',
+          art: 'sparrow', tone: 'sage',
+          choices: [{ label: '我赶去河堤', to: 4 }, { label: '我打听观鸟摊', to: 5 }]
+        },
+        {
+          title: '第三根电线',
+          body: '纸上三只鸟，两只尾尖涂黑，一只留白。我抬头，三根电线正兜着一排麻雀。一头牵到广场的喇叭，一头绕进河堤的柳梢。',
+          art: 'magpie', tone: 'paper',
+          choices: [{ label: '我往广场去', to: 5 }, { label: '我沿柳梢找', to: 4 }]
+        },
+        {
+          title: '河堤的缺页',
+          body: '栏杆边的女孩正翻一本缺页的线圈本。纸边的小孔像一排豁牙。她低头的时候，一截白尾巴从柳梢闪进长椅底下。',
+          art: 'leaf', tone: 'rose',
+          choices: [{ label: '我对齐纸边', to: 6 }, { label: '我指给她看', to: 7 }]
+        },
+        {
+          title: '空凳上的书包',
+          body: '观鸟摊上压着一块「今日鸟讯」的木牌。女孩从书包里抽出线圈本，正缺我手里这一页。「摊子要收啦，那只白尾巴还没记上。」',
+          art: 'leaf', tone: 'sage',
+          choices: [{ label: '我陪她找鸟', to: 7 }, { label: '我帮她收鸟讯', to: 8 }]
+        },
+        {
+          title: '失而复得的一页',
+          body: '撕口一齿一齿合上。女孩用面包袋的封口贴补好纸缝。「这是我头一回自己数鸟。」她把本子抱在胸前，追上了晨走队的末尾。',
+          art: 'swallow', tone: 'paper', choices: []
+        },
+        {
+          title: '两个人的签名',
+          body: '我蹲下来，和女孩一起等。那只麻雀终于跳上长椅，尾尖像蘸了牛奶。她接过记录，在末行写下「两个人同时看见」，把铅笔递给我。',
+          art: 'sparrow', tone: 'rose', choices: []
+        },
+        {
+          title: '五种笔迹',
+          body: '女孩接过记录，在摊头摊平。我添了一栏「你在哪儿见过它？」晨走队散时，那页纸上多了五种笔迹，还有一幅歪歪扭扭的街角地图。',
+          art: 'leaf', tone: 'paper', choices: []
+        }
+      ]
+    };
+  }
+
+  function isRecord(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function readChoices(choices, where) {
+    if (!Array.isArray(choices) || choices.length > 2) {
+      throw new Error(`${where}的选项须为列表，每页最多两项。`);
+    }
+    return choices.map((choice, index) => {
+      const which = `${where}的第 ${index + 1} 个选项`;
+      if (!isRecord(choice) || typeof choice.label !== 'string') {
+        throw new Error(`${which}缺少选项文字。`);
+      }
+      const label = choice.label.trim();
+      if (!label || label.length > 8 || /[\r\n\u2028\u2029]/.test(choice.label)) {
+        throw new Error(`${which}的文字须为一行，长度为 1 至 8。`);
+      }
+      if (!Number.isInteger(choice.to) || choice.to < 1 || choice.to > 8) {
+        throw new Error(`${which}的目标页须为 1 至 8 的整数。`);
+      }
+      return { label, to: choice.to };
+    });
+  }
+
+  function readPage(page, index) {
+    const where = `第 ${index + 1} 页`;
+    if (!isRecord(page)) throw new Error(`${where}的页面格式有误。`);
+    const { title, body, art, tone } = page;
+    if (typeof title !== 'string' || typeof body !== 'string') {
+      throw new Error(`${where}的标题和正文都需要是文本。`);
+    }
+    if (title.length > 16 || /[\r\n]/.test(title)) {
+      throw new Error(`${where}的标题限一行，长度上限为 16。`);
+    }
+    const normalizedBody = body.replace(/\r\n?/g, '\n');
+    if (normalizedBody.length > 72 || normalizedBody.split('\n').length > 4) {
+      throw new Error(`${where}的正文最多 4 行，长度上限为 72。`);
+    }
+    if (!arts.includes(art)) throw new Error(`${where}的插画选项有误。`);
+    if (!tones.includes(tone)) throw new Error(`${where}的纸色选项有误。`);
+    return { title, body: normalizedBody, art, tone, choices: readChoices(page.choices, where) };
+  }
+
+  function parse(text) {
+    if (typeof text !== 'string') throw new Error('请导入 JSON 文本。');
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error('文件里的 JSON 格式有误，请检查原文件。');
+    }
+    if (!isRecord(data)) throw new Error('文件里缺少折页数据。');
+    if (data.version !== 1) throw new Error('无法读取这个折页版本。');
+    if (!Array.isArray(data.pages) || data.pages.length !== 8) {
+      throw new Error('每份折页需要恰好 8 页。');
+    }
+    return { version: 1, pages: data.pages.map(readPage) };
+  }
+
+  const model = { fresh, parse, sheet };
+  globalThis.FoldModel = model;
+  if (typeof module === 'object' && module.exports) module.exports = model;
+})();
+
+(() => {
+  "use strict";
+
+  const ink = "#172f27";
+  const moss = "#68806b";
+  const teal = "#3b5d54";
+  const paper = "#f4eddb";
+  const buff = "#ceb994";
+  const straw = "#afa063";
+  const red = "#d34e32";
+
+  const shape = (d, fill, stroke = "none", width = 1) =>
+    `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+  const cut = (d, stroke = paper, width = 1) => shape(d, "none", stroke, width);
+  const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+  const group = (transform, content) => `<g transform="${transform}">${content}</g>`;
+
+  // Short, irregular marks mimic gaps in the ink of a printed block.
+  function sun(x, y, radius) {
+    const marks = [];
+    let seed = 73;
+    const next = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+    for (let i = 0; i < 105; i++) {
+      const a = next() * Math.PI * 2;
+      const r = Math.sqrt(next()) * (radius - 3);
+      const left = (x + Math.cos(a) * r).toFixed(1);
+      const top = (y + Math.sin(a) * r).toFixed(1);
+      marks.push(`M${left} ${top}l${(0.3 + next() * 1.55).toFixed(1)} -.15`);
+    }
+    const edge = [];
+    for (let i = 0; i < 26; i++) {
+      const a = next() * Math.PI * 2;
+      const r = radius - next() * 1.9;
+      const px = (x + Math.cos(a) * r).toFixed(1);
+      const py = (y + Math.sin(a) * r).toFixed(1);
+      edge.push(`M${px} ${py}l${(-Math.sin(a) * 1.6).toFixed(1)} ${(Math.cos(a) * 1.6).toFixed(1)}`);
+    }
+    return dot(x, y, radius, red) + cut(marks.join(" "), "#e89770", .52) + cut(edge.join(" "), paper, .62);
+  }
+
+  function willowLeaf(x, y, rotation, length, breadth, fill = ink) {
+    const body = shape("M0 0C5 -1 10 -6 17 -6.2C23 -6.5 28 -3.7 34 -3C29 -.8 24 3.1 17 4.5C10 5.9 4 3 0 0Z", fill);
+    const vein = cut("M2 .2Q16 -1.4 31 -3 M11 -.6l5 -3.7 M18 -1.3l4 -2.8 M9 -.4l5 2.8 M17 -1.2l5 1.9", fill === ink ? "#b3b199" : paper, .63);
+    return group(`translate(${x} ${y}) rotate(${rotation}) scale(${length / 34} ${breadth / 11})`, body + vein);
+  }
+
+  function magpieBranch() {
+    return [
+      shape("M37 231C73 216 105 206 139 195C181 182 211 169 232 164C254 158 277 157 294 154C315 150 332 141 346 130L368 110L370 111C357 127 345 139 328 150C308 161 294 164 274 166C248 169 229 173 204 181C166 194 134 207 99 217C76 223 58 229 44 235Z", ink),
+      shape("M254 161Q284 145 294 124Q309 110 319 105Q307 113 299 127Q289 148 277 159Z", ink),
+      shape("M294 129Q298 114 296 104L293 92Q297 96 299 105Q302 115 299 124Z", ink),
+      shape("M318 153Q338 152 354 155Q361 157 375 155Q365 161 351 158Q335 156 315 159Z", ink),
+      shape("M337 138Q338 126 335 120L332 114Q340 119 341 135Z", ink),
+      shape("M104 207Q119 195 122 183Q125 175 132 171Q126 177 125 185Q124 195 114 204Z", ink),
+      cut("M48 230Q88 215 113 209 M124 205Q146 199 164 191 M180 186Q206 175 224 171 M239 168Q254 163 274 162Q299 161 315 154 M326 149l11 -8 M285 147l7 -10", "#b4ac8e", 1.1),
+      cut("M66 226l23 -8 M111 211l13 -5 M149 195l14 -5 M225 170l5 -1 M271 164l14 -2 M353 153l9 3", moss, .7),
+      willowLeaf(295, 107, -125, 28, 11, moss),
+      willowLeaf(297, 117, -74, 32, 12),
+      willowLeaf(305, 116, -24, 32, 11, moss),
+      willowLeaf(331, 117, -118, 26, 10),
+      willowLeaf(337, 128, -67, 34, 11, moss),
+      willowLeaf(352, 125, 4, 29, 11),
+      willowLeaf(363, 115, -47, 27, 10, moss),
+      willowLeaf(348, 155, 39, 32, 12, moss),
+      willowLeaf(359, 157, -18, 28, 10),
+      willowLeaf(124, 185, -94, 20, 7, moss),
+      willowLeaf(128, 176, -35, 17, 6),
+    ].join("");
+  }
+
+  function magpie() {
+    return [
+      sun(251, 85, 65),
+      magpieBranch(),
+
+      // Paired central tail feathers and the shorter outer vanes.
+      shape("M169 131C145 140 112 151 78 172C61 183 41 194 16 207Q15 209 21 209C55 202 89 187 118 171Q74 198 40 216Q38 220 47 218C81 208 119 191 152 168L187 145Z", ink),
+      shape("M160 143Q101 169 44 200Q101 180 157 150Z", teal),
+      shape("M157 151Q104 181 57 211Q113 188 161 156Z", "#364b43"),
+      cut("M24 206Q74 185 113 163Q133 153 148 148 M50 215Q90 196 133 168 M55 199l27 -14 M82 190l22 -13 M111 178l22 -15 M96 177l23 -14", moss, 1.05),
+      cut("M26 207l30 -13 M59 209l18 -9 M122 160l16 -7", buff, .65),
+
+      cut("M53 194l11 -4 M61 190l12 -4 M68 186l12 -4 M78 180l15 -5 M88 174l12 -4 M100 167l10 -3 M78 204l13 -4 M90 198l13 -5 M102 191l13 -5 M118 181l12 -5 M130 175l12 -6", "#687d71", .62),
+
+      // Legs emerge behind the belly. Three near toes wrap the printed branch.
+      shape("M172 149Q178 156 180 163L190 173Q192 174 199 172L205 173L207 176Q204 174 201 175L192 176Q189 177 186 172L175 164L167 154Z", ink),
+      shape("M195 149L198 158Q201 164 206 167L215 168Q220 168 223 171L223 174Q220 170 215 171L208 171L214 174Q218 177 217 180Q215 176 212 176L203 171Q201 169 199 166L190 153Z", ink),
+      cut("M175 155l5 7 8 8 M196 156l4 6 M204 168l4 1", buff, .8),
+      shape("M189 175Q188 177 183 180Q179 182 180 185Q177 183 180 180L185 175Z M204 170Q202 173 196 174Q192 176 192 180Q189 176 194 173L201 169Z", ink),
+
+      // From nape to keel, the silhouette is a single continuous cut.
+      shape("M134 142Q151 123 171 109Q195 91 207 74Q212 66 216 55Q223 38 241 36Q255 33 267 43Q273 47 275 54L299 62L277 65Q277 71 269 77Q256 83 251 94Q247 102 241 116Q235 133 220 145Q204 158 182 160Q158 162 137 153L122 157Z", ink),
+      shape("M138 147Q158 141 167 123Q173 111 184 106Q205 101 220 102Q233 104 240 96Q237 110 233 118Q223 139 204 149Q185 159 164 155L149 151Z", paper),
+      shape("M148 150Q167 149 178 151Q204 150 220 132Q214 145 199 152Q178 162 157 155Z", buff),
+      cut("M179 153q14 -.7 24 -6 M193 145q8 -1 14 -8 M207 137q8 -5 11 -11 M212 133l7 -6 M218 125l5 -7 M220 120l5 -7 M227 114l4 -7 M186 149l6 -1 M210 141l6 -5", moss, .85),
+
+      // Mantle, white scapulars and the overlapping flight feathers.
+      shape("M207 77Q188 81 174 93Q157 104 144 119Q124 137 106 148L71 169Q62 177 75 175Q117 166 149 151Q173 143 190 130Q208 115 216 89Z", ink),
+      shape("M181 102Q190 88 206 82Q215 81 222 86Q220 97 211 104Q201 114 190 119L183 119L185 116L180 117L184 111L178 112Z", paper),
+      shape("M189 98Q196 88 207 85Q201 90 197 96Q194 100 187 107Z", buff),
+      cut("M193 102q6 -10 13 -14 M193 109q11 -12 20 -17 M196 112q9 -8 13 -13", "#b9ad8e", .8),
+      shape("M103 154Q140 132 157 108Q165 99 182 93Q178 107 168 119Q150 137 122 151L87 165Z", teal),
+      shape("M123 151Q151 132 167 113Q175 101 184 99Q182 111 174 121Q160 139 123 154L94 165Z", moss),
+      shape("M140 145Q156 133 168 117Q178 104 188 102Q186 115 176 126Q160 142 135 151L107 162Z", teal),
+      shape("M154 140Q167 132 178 117Q184 110 192 108Q190 119 181 129Q168 138 150 145Z", ink),
+      cut("M72 171Q109 161 141 141 M82 171Q120 159 149 143 M94 168Q126 158 156 141 M106 166Q138 154 163 138 M120 162Q148 152 171 136 M134 158Q157 149 174 135", "#89988a", 1.05),
+      cut("M111 154Q138 139 153 121 M127 148Q145 134 158 119 M139 141Q156 127 165 112 M150 136Q166 120 172 109 M153 140Q172 123 178 111 M164 136q15 -12 22 -25", paper, .85),
+      cut("M141 125q15 -15 23 -19 M153 118q8 -10 16 -13 M157 113q8 -10 15 -12 M164 106q9 -8 14 -9 M169 103l10 -7 M113 149l12 -9 M100 156l13 -8", moss, 1.15),
+      cut("M172 128q9 -6 13 -14 M177 130q9 -7 14 -15 M175 134q13 -8 19 -18 M181 134q10 -5 17 -16", teal, 1.15),
+
+      // Feather barbs turn with their vanes. These tapered accents are cut by hand.
+      shape("M94 158q16 -9 28 -18q-9 9 -28 18Z M107 155q20 -10 34 -24q-9 12 -34 24Z M129 146q14 -9 26 -23q-6 12 -26 23Z M145 133q8 -10 13 -18q-1 7 -13 18Z M163 116q5 -10 11 -14q-5 7 -11 14Z M150 143q12 -8 20 -19q-5 10 -20 19Z M109 161q12 -5 24 -12q-11 9 -24 12Z", "#aeb9a5"),
+      cut("M151 128l6 -3 M155 125l5 -2 M158 122l6 -2 M162 118l5 -3 M160 113l3 -4 M163 110l3 -4 M167 105l4 -5 M146 136l6 -3 M143 138l5 -2 M139 140l4 -1 M121 150l4 -1 M117 153l3 -.8", "#96a997", .75),
+      cut("M185 123q3 -2 4 -6 M188 122q3 -1 5 -6 M190 124q4 -1 6 -5 M174 132q3 -2 4 -6 M178 131q3 -1 5 -6 M182 130q3 -1 5 -6 M171 135q2 -1 3 -3 M166 138l3 -2", moss, .85),
+      cut("M187 145q4 -.5 7 -3 M194 144q4 -1 6 -4 M200 141q3 -1 6 -5 M201 135q4 -1 6 -5 M208 130q3 -1 5 -5 M213 125q3 -1 5 -6 M215 119q3 -1 5 -7 M222 111q4 -2 5 -5 M182 148q2 0 4 -1 M195 150l3 -1 M215 136l4 -4 M211 141l3 -3", "#aba58b", .72),
+      cut("M213 85q4 -2 6 -6 M216 87q5 -4 7 -8 M216 91q4 -2 6 -6 M219 94q5 -3 7 -7 M223 91q5 -3 8 -8 M224 95q5 -3 6 -5 M226 98l4 -3 M237 74q4 -1 6 -5", "#839285", .8),
+
+      // Face, folded throat feathers, speculum and the two mandibles.
+      shape("M213 72Q220 62 221 55Q225 43 240 40Q254 37 264 46Q251 40 240 44Q226 49 224 60Q222 68 215 76Z", teal),
+      shape("M230 90Q238 89 250 79Q242 93 233 101L234 97L226 102L228 96L222 98Z", ink),
+      cut("M225 54q5 -10 15 -12 M227 55q6 -8 12 -10 M236 43q7 -4 14 -2 M242 45q8 -3 15 1 M251 47q7 -.7 12 3 M259 52q6 0 9 3", moss, .83),
+      cut("M217 77q5 -5 7 -13 M220 79q5 -5 8 -12 M225 81q6 -4 9 -11 M229 81q6 -4 8 -9 M232 83q6 -3 10 -9 M238 82q7 -4 9 -9 M239 88q8 -5 11 -11 M233 94q5 -3 8 -7", teal, 1.15),
+      cut("M214 70l3 -7 M218 68l2 -6 M231 47l4 -2 M258 67q5 2 9 -1 M249 74l4 -3", "#a6aa94", .75),
+      shape("M269 54Q280 56 299 62Q282 61 272 62L267 59Z", ink),
+      shape("M271 57Q281 58 291 61L273 59Z", moss),
+      cut("M275 63l19 -.7", buff, .85),
+      dot(258.5, 55.7, 3.9, "#8b957e"),
+      dot(258.9, 55.6, 2.95, ink),
+      dot(259.9, 54.8, .95, paper),
+      cut("M251 55q5 -5 12 -2", "#a8a890", .9),
+    ].join("");
+  }
+
+  function oat(x, y, angle, size) {
+    const husk = shape("M0 0Q-5 -8 -4 -16Q-2 -20 -1 -26Q3 -18 5 -14Q8 -6 0 0Z", straw, ink, .8);
+    const lines = cut("M0 0Q1 -11 -1 -24 M1 -7l2 -7 M-1 -7l-2 -8", ink, .8)
+      + cut("M-1 -22l-2 -15 M2 -17l1 -13", ink, .68);
+    return group(`translate(${x} ${y}) rotate(${angle}) scale(${size})`, husk + lines);
+  }
+
+  function sparrow() {
+    return [
+      sun(156, 84, 59),
+      // Bent seed heads counterbalance the diagonal of the tail.
+      cut("M26 213Q83 194 93 138Q98 113 90 75 M22 220Q51 197 59 172Q65 158 70 128 M45 204Q72 177 75 145 M79 178Q108 151 110 125", ink, 1.55),
+      cut("M92 141Q86 129 79 124 M94 128Q101 119 104 107 M94 116Q85 106 82 98 M94 104Q98 96 99 86 M91 92Q84 87 81 80 M70 145l-5 -10 M72 139l6 -9", ink, 1.1),
+      oat(79, 125, -32, .62), oat(104, 108, 27, .64),
+      oat(82, 99, -33, .65), oat(99, 87, 13, .61), oat(81, 80, -39, .54),
+      oat(90, 77, -9, .57), oat(65, 136, -25, .43), oat(78, 131, 33, .43),
+      shape("M30 221C74 213 128 202 158 193C200 183 228 180 263 175C295 170 325 159 368 141L372 142Q324 166 274 178Q238 185 209 188Q154 199 124 208Q85 217 37 226Z", ink),
+      cut("M47 221q46 -9 77 -17 M154 197q29 -9 51 -12 M226 183q35 -3 58 -10 M313 165l23 -9", buff, 1.05),
+      shape("M294 169Q315 153 324 137Q328 130 338 124Q327 135 325 143L311 166Z M343 154Q358 153 374 157L367 158Q355 155 337 157Z", ink),
+      willowLeaf(324, 141, -75, 28, 10, moss),
+      willowLeaf(330, 133, -24, 23, 8),
+      willowLeaf(363, 155, 23, 21, 7, moss),
+
+      shape("M185 153L181 166L184 182Q185 186 182 189L175 190L172 194Q171 191 173 189L180 186L179 174L175 157Z M207 157L207 167L211 178Q212 180 217 179Q223 178 226 182Q223 181 219 182L212 183Q207 182 207 178L202 168L199 158Z", ink),
+      cut("M182 160l-2 7 2 12 M204 160l1 7 4 10", buff, .85),
+      cut("M182 187q8 -2 11 2l.3 2 M210 181q-4 1 -7 5l-.2 2", ink, 1.65),
+
+      shape("M228 117Q250 124 274 138L329 161Q332 164 327 165L307 163L320 170Q320 173 314 172L284 165L295 170Q289 174 279 169L238 151L215 135Z", ink),
+      shape("M238 128Q265 143 311 159Q282 152 244 139Z", "#906f4c"),
+      cut("M242 135Q277 151 317 163 M248 143l55 22 M251 146l31 16 M267 147l45 14", buff, .85),
+      shape("M120 91Q118 80 125 67Q134 51 152 48Q178 44 195 62Q202 71 210 79Q231 89 246 106Q261 123 280 144Q264 147 248 141Q239 155 222 163Q202 173 183 170Q161 168 146 156Q128 142 126 124Q125 112 119 104L103 96Z", ink),
+      shape("M129 88Q128 72 140 62Q154 51 170 55Q185 58 195 72L199 82Q183 72 172 78Q154 87 138 87Z", "#926c47"),
+      shape("M126 91Q133 79 145 79Q156 78 166 85Q177 88 185 84Q181 98 166 105Q150 108 141 101L133 103L122 99Z", paper),
+      shape("M141 100Q149 108 158 109Q172 110 180 104Q195 94 207 105Q232 115 247 134Q242 153 218 163Q198 172 179 165Q149 157 140 136Q134 122 133 108Z", buff),
+      shape("M143 115Q153 124 169 125Q179 124 185 121Q177 138 185 152Q190 162 202 165Q181 168 165 158Q148 148 143 132Z", paper),
+      shape("M118 94Q127 89 136 86Q139 83 145 84Q149 84 153 88L148 91Q140 90 135 94L124 97Z", ink),
+      shape("M121 99Q129 100 135 96Q134 102 141 104L151 107L146 111L152 112L148 116L151 119L147 122L148 127L143 125L141 128Q129 116 127 106Z", ink),
+      shape("M151 94Q155 89 162 90Q169 90 171 95Q165 101 158 101Z", ink),
+      shape("M103 96Q108 90 120 88L126 93L122 98Z", ink),
+      shape("M105 97l18 2l-2 5Z", "#ad9870"),
+      cut("M128 68q7 -11 20 -15 M137 61q8 -7 19 -8 M145 60q8 -5 16 -5 M156 58q10 -2 17 1 M166 59q8 1 16 8 M176 63l10 8 M183 68l7 7", "#ad8860", 1),
+      cut("M150 113q3 1 6 0 M158 111q3 .8 5 -.2 M155 115l3 1 M162 109l3 -.5 M151 120l3 1 M166 109l4 -2 M169 111l3 -2 M175 107l3 -3 M139 137l4 5 M144 140l4 5 M147 145l4 4 M153 150l4 3 M161 154l4 3 M168 157l5 3 M175 161l4 2 M214 147l4 1 M212 151l4 1 M206 148l3 2 M197 150l3 2", "#8a805f", .87),
+      cut("M126 106l4 2 M130 109l3 2 M133 112l3 1 M136 115l3 2 M140 118l3 1 M141 111l3 .4 M128 103l3 1", moss, .8),
+      dot(141.8, 84, 3.35, ink), dot(140.9, 83.3, .85, paper),
+      cut("M122 83q3 -10 10 -17 M129 76q5 -9 12 -13 M134 76q5 -7 12 -11 M143 72q6 -7 13 -9 M152 68q5 -4 12 -4 M163 68l8 -1 M169 71q6 -1 12 2 M130 81l5 -3", buff, 1.15),
+      cut("M128 86l4 -4 M152 82q6 -1 10 1 M154 86l5 -.3 M163 102l6 -3", "#9b916d", .8),
+
+      shape("M175 86Q180 74 195 77Q216 79 238 100Q249 112 281 138Q276 142 266 139L276 147Q271 150 263 147L249 143L254 149Q239 150 221 140Q201 129 187 114Q174 101 175 86Z", ink),
+      shape("M179 86Q187 79 198 83Q210 87 222 98L230 107Q194 99 186 93Z", "#936e4d"),
+      shape("M178 90Q190 99 202 101Q213 102 230 112Q211 106 200 107Q188 103 180 97Z", buff),
+      shape("M184 104Q197 108 207 110Q226 115 248 130Q229 122 213 121Q198 117 184 104Z", "#af916a"),
+      shape("M195 116Q207 120 218 122Q239 129 266 143Q245 135 226 131Q211 126 195 116Z", buff),
+      cut("M182 86q8 -1 16 3 M191 84q10 1 22 10 M183 90l13 5 M196 94l10 5 M206 96l9 5 M214 100l11 6 M190 103q10 5 20 6 M203 113q13 4 20 8 M212 115q12 3 23 10 M223 118q14 5 29 15", ink, 1.1),
+      cut("M219 105q12 4 22 12 M231 111q14 6 24 15 M237 121l30 16 M235 128l30 14 M217 128q16 8 33 14 M224 137l18 7", "#a9956d", .9),
+      cut("M154 132l2 4 M160 135l2 4 M158 143l3 4 M164 144l3 4 M169 147l5 5 M175 150l4 5 M180 153l5 4 M186 153l5 5 M193 156l5 5 M201 158l5 3 M208 155l5 3 M214 154l4 2 M147 127l1 3 M151 125l2 3", "#92896d", 1),
+    ].join("");
+  }
+
+  function swallow() {
+    return [
+      sun(242, 77, 62),
+      // A few long chisel strokes suggest air in the open area under the wing.
+      cut("M277 157q23 -2 51 -10 M292 160q19 -2 32 -6 M309 140q30 -4 64 -16 M320 142q22 -3 34 -8 M51 135q18 -1 35 -6 M57 138l16 -2", moss, .8),
+      // Far wing, banked away, joins the underside at its broad leading edge.
+      shape("M229 115Q232 130 222 150Q208 176 181 197Q157 216 129 230Q126 231 128 228Q153 209 165 190Q165 189 162 190Q171 179 177 167L170 172Q182 154 183 139L177 144Q183 131 185 118L192 105Z", ink),
+      shape("M201 124Q208 137 191 162Q169 194 143 216Q166 199 189 169Q210 145 216 125Z", teal),
+      cut("M137 222Q178 187 198 153 M154 211q34 -27 53 -66 M166 203q31 -26 46 -59 M175 199q28 -25 42 -60 M179 167q11 -16 15 -28 M190 151l8 -19", moss, 1.15),
+      cut("M143 219l30 -28 M162 207l19 -19 M184 188q16 -18 22 -31", buff, .7),
+
+      // The outside tail streamers are long and continuously tapering.
+      shape("M181 126Q155 143 127 157Q97 171 40 183Q36 184 39 185Q88 182 132 168L164 156Q128 180 90 211Q74 223 53 232Q80 228 105 214Q146 189 176 171L205 133Z", ink),
+      shape("M163 146Q132 164 82 176Q122 170 160 154Z", teal),
+      shape("M179 150Q154 169 115 197Q156 172 185 161Z", teal),
+      cut("M47 183q45 -6 84 -20 M67 227q25 -12 49 -29 M96 215q41 -29 70 -45 M123 174l27 -13", moss, 1),
+
+      // Near wing unfolds from the shoulder into a long, pointed scimitar.
+      shape("M225 104Q225 91 209 74Q191 55 165 43Q125 25 65 8Q59 6 60 9Q97 30 129 56Q149 74 158 95Q164 108 170 118Q177 130 187 135L210 128Z", ink),
+      shape("M78 15Q131 33 163 51Q193 68 211 96Q191 74 158 57Q127 37 78 15Z", teal),
+      shape("M117 38Q152 57 172 76Q189 92 197 115Q185 109 175 92Q153 63 117 38Z", teal),
+      cut("M69 11Q128 40 160 67 M84 19q63 30 92 60 M104 26q56 28 82 57 M121 32q49 25 72 53 M137 38q39 19 62 46 M154 44q33 18 48 37", moss, 1.08),
+      cut("M111 39q37 27 59 56 M132 57q24 21 38 46 M144 71q16 16 29 38 M152 83l16 23 M174 72q18 18 27 37 M185 80q15 14 23 27 M195 86l17 21", moss, 1.1),
+      cut("M98 25l38 22 M123 39q21 12 33 23 M153 55q17 11 26 22 M178 96l8 12", buff, .65),
+
+      shape("M153 155Q168 138 184 123Q200 110 218 98Q232 90 244 76Q253 65 269 65Q283 66 289 78L307 82L291 88Q286 96 278 99Q268 104 256 114Q235 134 211 146Q189 157 165 162L157 163L164 155Z", ink),
+      shape("M169 153Q190 134 209 120Q223 109 239 104Q250 101 256 96Q262 97 265 101Q252 116 232 130Q209 146 181 153L165 158Z", paper),
+      shape("M164 157Q187 151 203 144Q227 134 245 119Q230 139 197 151L171 160Z", buff),
+      shape("M215 105Q232 93 244 79Q255 65 271 68Q280 69 285 75Q271 71 264 76Q250 86 242 96Q230 105 214 112Z", teal),
+      shape("M257 87Q264 82 274 83L282 86L285 90Q280 96 271 99L264 104L262 99L257 101L259 97L253 98Z", red),
+      shape("M276 77Q283 75 288 79L292 81L279 81Z", "#bd6645"),
+      cut("M169 151q28 -30 52 -42 M184 144q17 -16 35 -26 M202 133l16 -10 M222 130q10 -6 21 -17 M215 135l12 -8 M230 116l8 -5 M239 111l9 -6", moss, .9),
+      cut("M244 85q9 -10 18 -13 M251 84q5 -6 12 -9 M257 83l7 -5 M259 92l4 -3 M264 94l6 -5 M271 92l6 -3", "#ba9a76", .8),
+      dot(277.8, 78.7, 2.8, ink), dot(278.45, 78.05, .8, paper),
+      cut("M289 83.5l13 -1.2", buff, .7),
+    ].join("");
+  }
+
+  function ginkgoFan(x, y, angle, scale, fill, vein) {
+    const fan = shape("M0 0Q-7 -13 -20 -18Q-36 -25 -49 -41L-47 -44L-49 -46L-44 -47L-44 -51L-41 -51L-41 -54L-37 -55L-36 -58L-32 -57L-31 -61L-27 -60L-25 -63L-21 -62L-18 -65L-15 -63L-12 -65L-9 -62L-6 -63Q-5 -56 -.3 -46Q3 -52 4 -62L8 -65L11 -63L14 -66L18 -63L21 -65L24 -62L28 -62L29 -59L33 -60L34 -57L38 -57L38 -54L42 -53L43 -49L46 -49L46 -46L50 -44L48 -40L50 -38Q35 -25 22 -19Q10 -14 0 0Z", fill, ink, 1.25);
+    const veins = cut("M0 -1Q-15 -23 -46 -43 M-6 -11Q-26 -34 -43 -48 M-9 -16Q-25 -37 -38 -53 M-3 -5Q-20 -29 -34 -56 M-9 -18Q-23 -42 -29 -59 M-1 -5Q-15 -31 -23 -60 M-6 -18Q-13 -43 -17 -62 M0 -5Q-9 -36 -11 -61 M-2 -15Q-6 -43 -6 -57 M0 -7Q-2 -28 0 -45 M1 -7Q3 -35 7 -61 M2 -13Q9 -41 13 -62 M1 -5Q13 -37 19 -62 M6 -19Q17 -43 24 -59 M2 -6Q20 -37 30 -57 M7 -18Q24 -40 36 -54 M3 -7Q23 -31 41 -50 M10 -18Q28 -35 45 -46 M3 -6Q23 -27 47 -40", vein, .88);
+    const forks = cut("M-30 -36l-12 -8 M-24 -35l-12 -13 M-23 -44l-9 -13 M-16 -41l-6 -16 M-9 -41l-4 -17 M8 -39l3 -17 M14 -38l8 -18 M20 -41l10 -14 M26 -39l11 -11 M29 -33l13 -10", vein, .52);
+    return group(`translate(${x} ${y}) rotate(${angle}) scale(${scale})`, fan + veins + forks);
+  }
+
+  function ginkgoNut(x, y, scale) {
+    return group(`translate(${x} ${y}) scale(${scale})`,
+      shape("M1 -10Q8 -10 10 -2Q13 7 4 12Q-3 15 -8 8Q-13 1 -7 -6Q-4 -10 1 -10Z", "#c9924f", ink, 1.4)
+      + cut("M-5 -5q-5 6 -1 11 M-2 -7l-2 2 M8 2q-1 6 -5 8 M7 -3l1 2", ink, .9)
+      + cut("M-3 -3l-1 3", paper, 1.35));
+  }
+
+  function ginkgo() {
+    return [
+      sun(235, 86, 63),
+      // The twig bends at each spur. Longer, threadlike leaf stems radiate from those points.
+      shape("M31 226Q57 210 82 195Q100 186 120 167Q142 151 157 143Q178 132 190 122Q208 112 231 108Q246 104 266 91Q287 80 306 64L321 50L325 49Q318 59 308 68Q288 85 268 96Q250 107 231 113Q209 119 193 128Q173 143 159 149Q141 158 123 173Q102 192 82 202L37 232Z", ink),
+      shape("M117 169Q135 167 150 172Q164 177 171 178Q154 178 143 174Q135 172 119 176Z", ink),
+      shape("M181 131Q193 113 193 100Q194 86 190 76Q197 84 196 98Q198 113 191 128Z", ink),
+      shape("M239 106Q253 104 270 112Q294 123 312 124Q291 127 272 118Q256 109 234 113Z", ink),
+      cut("M41 225q27 -17 47 -28 M99 190l18 -15 M127 167q17 -13 29 -19 M161 146q16 -8 28 -17 M207 118l20 -7 M259 100l17 -9 M290 81l16 -13", buff, 1.09),
+      cut("M121 169Q124 155 118 143 M137 160q-1 -12 3 -25 M161 144q-13 -17 -27 -20 M191 111Q177 94 163 88 M192 104q6 -17 5 -31 M230 109q8 -15 5 -31 M294 76q8 -15 10 -26 M275 117q17 -8 27 -7 M297 123q9 8 13 17 M147 172q8 12 9 26 M138 172q-4 18 -12 26", ink, 1.8),
+      ginkgoFan(119, 145, -56, .92, "#a7af87", "#425e49"),
+      ginkgoFan(139, 136, -21, .74, "#b7a25d", "#575838"),
+      ginkgoFan(164, 90, -46, .79, moss, paper),
+      ginkgoFan(197, 76, -11, .74, straw, "#4d5b42"),
+      ginkgoFan(235, 80, 24, 1.03, "#c4ab61", "#5c603f"),
+      ginkgoFan(302, 112, 59, .72, moss, paper),
+      ginkgoFan(309, 137, 113, .89, "#a9b18a", "#465f4c"),
+      ginkgoFan(305, 52, 43, .55, "#ac9a61", "#465744"),
+      ginkgoNut(125, 202, .88), ginkgoNut(157, 204, .95),
+      shape("M316 57Q316 52 316 48Q318 42 322 43Q326 47 322 53Z", ink),
+      cut("M318 51l2 -5", buff, .8),
+    ].join("");
+  }
+
+  const options = [
+    { id: "magpie", label: "喜鹊" },
+    { id: "sparrow", label: "麻雀" },
+    { id: "swallow", label: "家燕" },
+    { id: "leaf", label: "一枝银杏" },
+    { id: "none", label: "留白" },
+  ];
+
+  const illustrations = { magpie, sparrow, swallow, leaf: ginkgo };
+  const plates = new Map(options.map(({ id }) => [
+    id,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">${illustrations[id]?.() || ""}</svg>`,
+  ]));
+
+  window.FoldArt = Object.freeze({
+    options,
+    draw: (key) => plates.get(key) || plates.get("none"),
+  });
+})();
+
+(function () {
+  "use strict";
+
+  function part(name, text) {
+    const element = document.createElement("div");
+    element.className = "folio__" + name;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function titleSize(title, isCover) {
+    // Full-width glyphs take more space than most Latin letters at the same size.
+    const ems = Array.from(title).reduce((width, character) => {
+      if (character === " ") return width + 0.3;
+      if (/[MW@%]/.test(character)) return width + 1;
+      if (/[\x21-\x7e]/.test(character)) return width + 0.65;
+      return width + 1;
+    }, 0);
+    const largest = isCover ? 18.8 : 11.9;
+    const singleLineSize = 80 / Math.max(ems, 1);
+    if (singleLineSize >= (isCover ? 11.7 : 8.8)) return Math.min(largest, singleLineSize);
+    return Math.min(isCover ? 14 : 11.9, singleLineSize * 2);
+  }
+
+  function endingsOrChoices(choices) {
+    const routes = part("routes");
+    if (choices.length === 0) {
+      routes.append(part("ending", "故事结局"));
+      return routes;
+    }
+    for (const choice of choices) {
+      const route = part("route");
+      const target = "转 " + String(choice.to).padStart(2, "0") + " 页";
+      route.append(part("choice", choice.label), part("target", target));
+      routes.append(route);
+    }
+    return routes;
+  }
+
+  function render(page, index) {
+    const root = document.createElement("div");
+    const isCover = index === 0;
+    const tone = ["paper", "sage", "rose"].includes(page.tone) ? page.tone : "paper";
+    root.className = "folio folio--" + tone + (isCover ? " folio--cover" : " folio--inner");
+    if (page.body.length > 50 || page.body.split("\n").length >= 4) root.classList.add("folio--dense");
+
+    const layout = part("layout");
+    const masthead = part("masthead");
+    masthead.append(part("imprint", "FORKBOOK"), part("number", String(index + 1).padStart(2, "0") + " / 08"));
+
+    const heading = part("title", page.title);
+    heading.style.fontSize = titleSize(page.title, isCover) + "cqw";
+    const art = part("art");
+    art.setAttribute("aria-hidden", "true");
+    art.innerHTML = globalThis.FoldArt.draw(page.art);
+    const caption = part("caption");
+    caption.append(part("body", page.body), endingsOrChoices(page.choices));
+    if (isCover) {
+      layout.append(masthead, heading, art, caption);
+    } else {
+      layout.append(masthead, art, heading, caption);
+    }
+    root.append(layout);
+    return root;
+  }
+
+  globalThis.FoldPage = Object.freeze({ render });
+})();
+
+(() => {
+  "use strict";
+
+  const steps = [
+    {
+      title: "折出八个等格",
+      description: "把两条长边对齐，对折后展开。再把两条短边对齐，对折后展开。将左右短边分别折到中线，压实折痕后摊平。",
+      drawing: `
+        <rect class="fg-paper" x="64" y="8" width="140" height="99" rx="1"/>
+        <path class="fg-crease" d="M99 8v99 M134 8v99 M169 8v99 M64 57.5h140"/>
+      `,
+    },
+    {
+      title: "剪开中间两格",
+      description: "把两条短边再次对齐。从折边的中点沿横向折痕剪到第一条竖折痕就停。展开纸，切口正好跨过中间两格。",
+      drawing: `
+        <rect class="fg-paper" x="64" y="8" width="140" height="99" rx="1"/>
+        <path class="fg-crease" d="M99 8v99 M134 8v99 M169 8v99 M64 57.5h35 M169 57.5h35"/>
+        <path class="fg-cut" d="M99 57.5h70"/>
+        <path class="fg-cut-tick" d="M99 52.5v10 M169 52.5v10"/>
+      `,
+    },
+    {
+      title: "把切口推成菱形",
+      description: "让印刷面朝外，把两条长边对齐，折成长条。让带切口的折边朝上，捏住左右两端往中间推，切口会张成菱形。",
+      drawing: `
+        <path class="fg-paper" d="M37 47h46l51 24 51-24h46v35h-46l-51 24-51-24H37z"/>
+        <path class="fg-paper-back" d="m83 47 51-24 51 24-51 24z"/>
+        <path class="fg-edge" d="m83 47 51 24 51-24 M134 71v35"/>
+        <path class="fg-crease" d="M83 47v35 M185 47v35"/>
+        <path class="fg-arrow" d="M10 64h19m-6-5 6 5-6 5 M258 64h-19m6-5-6 5 6 5"/>
+      `,
+    },
+    {
+      title: "拢起书页，合上封面",
+      description: "继续向中间推，让菱形的两角碰到一起，从上看是十字形。找到封面，把其余书页依次绕折到封面后面，压平书脊。",
+      drawing: `
+        <path class="fg-paper" d="M77 18h4l2 34 34 2v4l-34 2-2 34h-4l-2-34-34-2v-4l34-2z"/>
+        <path class="fg-arrow" d="M48 45c2-11 9-18 20-20m-7-3 7 3-4 7 M132 55h22m-6-5 6 5-6 5"/>
+        <path class="fg-paper" d="m166 34 52-15 8 4v62l-53 15-7-4z"/>
+        <path class="fg-paper" d="m166 34 52-15v62l-52 15z"/>
+        <path class="fg-edge" d="m171 33 0 61 M170 97l51-14v-61"/>
+        <text class="fg-cover" x="180" y="66" transform="rotate(-16 180 66)">封面</text>
+      `,
+    },
+  ];
+
+  function render() {
+    const body = document.createElement("div");
+    body.className = "fold-guide";
+    body.innerHTML = `
+      <p class="fg-intro">A4 横向单面打印，选择实际大小（100%），关闭页眉页脚。准备一把剪刀。</p>
+      <div class="fg-legend" aria-label="图例">
+        <span><i class="fg-crease-key" aria-hidden="true"></i>折痕</span>
+        <span><i class="fg-cut-key" aria-hidden="true"></i>切口</span>
+      </div>
+      <ol class="fg-steps">
+        ${steps.map((step, index) => `
+          <li class="fg-step">
+            <h3><span class="fg-number" aria-hidden="true">${index + 1}</span>${step.title}</h3>
+            <svg class="fg-diagram" viewBox="0 0 268 115" aria-hidden="true" focusable="false">${step.drawing}</svg>
+            <p>${step.description}</p>
+          </li>
+        `).join("")}
+      </ol>
+    `;
+    return body;
+  }
+
+  globalThis.FoldGuide = Object.freeze({ render });
+})();
+
+(() => {
+  'use strict';
+
+  function walk(starts, neighbors) {
+    const seen = new Set(starts);
+    const pending = [...seen];
+    while (pending.length) {
+      const page = pending.pop();
+      for (const next of neighbors[page]) {
+        if (seen.has(next)) continue;
+        seen.add(next);
+        pending.push(next);
+      }
+    }
+    return seen;
+  }
+
+  function analyze(pages) {
+    const numbers = pages.map((_, index) => index + 1);
+    // Page numbers are printed on the booklet and start at one.
+    const outgoing = [[], ...pages.map(page => page.choices.map(choice => choice.to))];
+    const incoming = outgoing.map(() => []);
+    for (const page of numbers) {
+      for (const next of outgoing[page]) incoming[next].push(page);
+    }
+
+    const fromCover = walk([1], outgoing);
+    const reachable = numbers.filter(page => fromCover.has(page));
+    const endings = reachable.filter(page => outgoing[page].length === 0);
+    // Walking backward includes every page that can reach an ending, even through a cycle.
+    const canFinish = walk(endings, incoming);
+    return {
+      reachable,
+      unreachable: numbers.filter(page => !fromCover.has(page)),
+      endings,
+      trapped: reachable.filter(page => !canFinish.has(page))
+    };
+  }
+
+  const api = { analyze };
+  globalThis.ForkRoutes = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
+
+(() => {
+  'use strict';
+
+  const number = page => String(page).padStart(2, '0');
+
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  function mount(holder, { getBook, showPage }) {
+    let path = [1];
+    let sessionBook;
+    const discovered = new Set();
+    holder.classList.add('story-reader');
+    holder.setAttribute('aria-labelledby', 'readerTitle');
+
+    function render(focusTitle = false) {
+      const { pages } = getBook();
+      const current = path[path.length - 1];
+      const page = pages[current - 1];
+      const ending = page.choices.length === 0;
+      const endings = globalThis.ForkRoutes.analyze(pages).endings;
+      for (const visited of discovered) {
+        if (!endings.includes(visited)) discovered.delete(visited);
+      }
+      if (ending) discovered.add(current);
+
+      const top = element('div', 'reader-top');
+      const kicker = element('span', 'reader-kicker', '交互试读');
+      const folio = element('span', 'reader-folio', 'P. ' + number(current));
+      top.append(kicker, folio);
+
+      const heading = element('h2', 'reader-title', page.title.trim() || '第 ' + current + ' 页');
+      heading.id = 'readerTitle';
+      heading.tabIndex = -1;
+      const body = element('p', 'reader-body', page.body);
+      const choices = element('div', 'reader-choices');
+      if (ending) {
+        const marker = element('span', 'reader-ending', '结局');
+        marker.dataset.readerEnding = String(current);
+        top.insertBefore(marker, folio);
+        heading.setAttribute('aria-label', '结局，' + heading.textContent);
+      }
+      page.choices.forEach((choice, index) => {
+        const button = element('button', 'reader-choice');
+        button.type = 'button';
+        button.dataset.readerChoice = String(index);
+        button.dataset.to = String(choice.to);
+        const label = element('span', 'reader-choice-label', choice.label.trim() || '继续阅读');
+        const target = element('span', 'reader-target', '第 ' + number(choice.to) + ' 页');
+        const arrow = element('span', 'reader-arrow', '→');
+        arrow.setAttribute('aria-hidden', 'true');
+        button.append(label, target, arrow);
+        button.addEventListener('click', () => {
+          path.push(choice.to);
+          render(true);
+        });
+        choices.append(button);
+      });
+
+      const footer = element('div', 'reader-footer');
+      const trail = element('div', 'reader-trail');
+      trail.append(element('span', 'reader-trail-label', '阅读足迹'));
+      const steps = element('span', 'reader-steps');
+      steps.dataset.readerPath = '';
+      const lastSteps = path.slice(-5).map(number).join(' › ');
+      steps.textContent = (path.length > 5 ? '… › ' : '') + lastSteps;
+      trail.append(steps);
+      footer.append(trail);
+      if (endings.length) {
+        footer.append(element('p', 'reader-progress', '已读到 ' + discovered.size + ' / ' + endings.length + ' 个结局'));
+      }
+      const controls = element('div', 'reader-controls');
+      const back = element('button', 'reader-back', '退回一步');
+      back.type = 'button';
+      back.dataset.readerBack = '';
+      back.disabled = path.length === 1;
+      back.addEventListener('click', () => {
+        if (path.length > 1) path.pop();
+        render(true);
+      });
+      const restart = element('button', 'reader-restart', '从头读');
+      restart.type = 'button';
+      restart.dataset.readerRestart = '';
+      restart.addEventListener('click', () => {
+        path = [1];
+        render(true);
+      });
+      controls.append(back, restart);
+      footer.append(controls);
+      const intro = element('div', 'reader-intro');
+      intro.append(heading);
+      if (page.art !== 'none') {
+        const vignette = element('span', 'reader-vignette');
+        vignette.setAttribute('aria-hidden', 'true');
+        vignette.innerHTML = globalThis.FoldArt.draw(page.art);
+        intro.append(vignette);
+      }
+      holder.replaceChildren(top, intro);
+      if (page.body.trim()) holder.append(body);
+      if (!ending) holder.append(choices);
+      holder.append(footer);
+      showPage(current - 1);
+      if (focusTitle) heading.focus();
+    }
+
+    function syncBook() {
+      const book = getBook();
+      if (book !== sessionBook) {
+        discovered.clear();
+        sessionBook = book;
+      }
+      return book;
+    }
+
+    function start() {
+      syncBook();
+      path = [1];
+      render();
+    }
+
+    function resume() {
+      const { pages } = syncBook();
+      const valid = path.every((page, i) => i === 0 ||
+        pages[path[i - 1] - 1].choices.some(choice => choice.to === page));
+      if (!valid) path = [1];
+      render();
+    }
+
+    return { start, resume };
+  }
+
+  globalThis.StoryReader = Object.freeze({ mount });
+})();
+
+(() => {
+  'use strict';
+
+  function mount(holder, { getBook, getIndex, change }) {
+    const panel = document.createElement('section');
+    panel.className = 'branch-editor';
+    panel.setAttribute('aria-label', '故事分支');
+    panel.innerHTML = `
+      <div class="branch-heading">
+        <h3>本页选项</h3>
+        <button type="button" class="branch-add" data-branch-add>＋ 添加选项</button>
+      </div>
+      <div class="branch-columns" aria-hidden="true"><span>选项文字</span><span>翻到</span></div>
+      <div class="branch-rows"></div>
+      <p class="branch-ending">本页是结局。</p>
+      <p class="branch-hint" role="status"></p>
+      <section class="branch-summary" data-branch-summary aria-label="全书路线检查" aria-live="polite"></section>`;
+    holder.replaceChildren(panel);
+
+    const rows = panel.querySelector('.branch-rows');
+    const columns = panel.querySelector('.branch-columns');
+    const add = panel.querySelector('[data-branch-add]');
+    const ending = panel.querySelector('.branch-ending');
+    const hint = panel.querySelector('.branch-hint');
+    const summary = panel.querySelector('[data-branch-summary]');
+    const choices = () => getBook().pages[getIndex()].choices;
+
+    function drawSummary() {
+      const pages = getBook().pages;
+      const { reachable, unreachable, endings, trapped } = globalThis.ForkRoutes.analyze(pages);
+      const heading = document.createElement('div');
+      heading.className = 'branch-summary-heading';
+      const title = document.createElement('h4');
+      title.textContent = '路线检查';
+      const count = document.createElement('span');
+      count.textContent = `从第 1 页可达 ${reachable.length}/${pages.length} 页`;
+      heading.append(title, count);
+
+      const details = document.createElement('ul');
+      function addState(key, label, numbers) {
+        const item = document.createElement('li');
+        item.dataset.branchState = key;
+        const term = document.createElement('strong');
+        term.textContent = label;
+        const value = document.createElement('span');
+        value.textContent = numbers.length ? `第 ${numbers.join('、')} 页` : '无';
+        item.append(term, value);
+        details.append(item);
+      }
+      addState('endings', '可达结局', endings);
+      if (unreachable.length) addState('unreachable', '从起点到不了', unreachable);
+      if (trapped.length) addState('trapped', '到不了结局', trapped);
+      summary.replaceChildren(heading, details);
+    }
+
+    function replaceChoice(position, fields) {
+      const next = choices().map((choice, i) => i === position ? { ...choice, ...fields } : choice);
+      change(next);
+      drawSummary();
+    }
+
+    function makeRow(choice, position) {
+      const row = document.createElement('div');
+      row.className = 'branch-row';
+      const number = position + 1;
+      const name = document.createElement('input');
+      name.type = 'text';
+      name.maxLength = 8;
+      name.autocomplete = 'off';
+      name.dataset.branchLabel = position;
+      name.value = choice.label;
+      name.setAttribute('aria-label', `选项 ${number} 文字，最多 8 字`);
+      function commitLabel() {
+        const savedLabel = choices()[position].label;
+        const label = name.value.trim();
+        if (!label || label.length > 8) {
+          name.value = savedLabel;
+          hint.textContent = '选项文字需为 1 至 8 字，已恢复原文字。';
+          return;
+        }
+        hint.textContent = '';
+        name.value = label;
+        if (label !== savedLabel) replaceChoice(position, { label });
+      }
+      name.addEventListener('change', commitLabel);
+      name.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) {
+          event.preventDefault();
+          commitLabel();
+        }
+      });
+
+      const target = document.createElement('select');
+      target.dataset.branchTarget = position;
+      target.setAttribute('aria-label', `选项 ${number} 翻到哪一页`);
+      getBook().pages.forEach((_, index) => {
+        const option = document.createElement('option');
+        option.value = String(index + 1);
+        option.textContent = `第 ${index + 1} 页`;
+        target.append(option);
+      });
+      target.value = String(choice.to);
+      target.addEventListener('change', () => {
+        replaceChoice(position, { to: Number(target.value) });
+      });
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.dataset.branchRemove = position;
+      remove.className = 'branch-remove';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', `删除选项 ${number}`);
+      remove.title = '删除选项';
+      remove.addEventListener('click', () => {
+        change(choices().filter((_, index) => index !== position));
+        refresh();
+        const next = rows.querySelector(`[data-branch-remove="${position}"]`);
+        (next || add).focus();
+      });
+      row.append(name, target, remove);
+      return row;
+    }
+
+    function refresh() {
+      const current = choices();
+      rows.replaceChildren(...current.map(makeRow));
+      add.disabled = current.length >= 2;
+      columns.hidden = current.length === 0;
+      ending.hidden = current.length !== 0;
+      hint.textContent = '';
+      drawSummary();
+    }
+
+    add.addEventListener('click', () => {
+      const current = choices();
+      if (current.length >= 2) return;
+      const total = getBook().pages.length;
+      const candidates = Array.from({ length: total }, (_, offset) => (getIndex() + offset + 1) % total + 1);
+      const to = candidates.find(page => current.every(choice => choice.to !== page));
+      const label = ['继续前行', '换条路走'].find(text => current.every(choice => choice.label !== text));
+      change([...current, { label, to }]);
+      refresh();
+      const input = rows.querySelector(`[data-branch-label="${current.length}"]`);
+      input.focus();
+      input.select();
+    });
+
+    refresh();
+    return { refresh };
+  }
+
+  globalThis.BranchEditor = Object.freeze({ mount });
+})();
+
+(() => {
+  'use strict';
+
+  const nodeWidth = 106;
+  const nodeHeight = 44;
+  const columnStep = 166;
+  const rowStep = 60;
+  let renderNumber = 0;
+
+  function html(tag, className, text) {
+    const element = document.createElement(tag);
+    element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function svg(tag, attributes) {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    return element;
+  }
+
+  function layout(pages, report) {
+    // The first column is the cover. Each following column takes one more choice to reach.
+    const columns = [[1]];
+    const placed = new Set([1]);
+    for (const column of columns) {
+      const next = [];
+      for (const page of column) {
+        for (const { to } of pages[page - 1].choices) {
+          if (placed.has(to)) continue;
+          placed.add(to);
+          next.push(to);
+        }
+      }
+      if (next.length) columns.push(next);
+    }
+    for (let i = 0; i < report.unreachable.length; i += 3) {
+      columns.push(report.unreachable.slice(i, i + 3));
+    }
+
+    const points = new Map();
+    const rows = Math.max(...columns.map(column => column.length));
+    columns.forEach((column, depth) => {
+      column.forEach((page, row) => points.set(page, {
+        x: 30 + depth * columnStep,
+        y: 16 + (row + (rows - column.length) / 2) * rowStep,
+        depth
+      }));
+    });
+    const edges = [];
+    let overhead = 0;
+    pages.forEach((page, index) => page.choices.forEach(({ label, to }, choiceIndex) => {
+      const from = index + 1;
+      const source = points.get(from);
+      const target = points.get(to);
+      // Long and backward routes travel above the nodes on separate tracks.
+      const detour = from !== to && target.depth !== source.depth + 1;
+      edges.push({ from, to, source, target, label, choiceIndex, lane: detour ? ++overhead : 0 });
+    }));
+    const extra = overhead ? 10 + overhead * 7 : 0;
+    for (const point of points.values()) point.y += extra;
+    return {
+      points, edges,
+      width: 60 + nodeWidth + (columns.length - 1) * columnStep,
+      height: 32 + nodeHeight + (rows - 1) * rowStep + extra
+    };
+  }
+
+  function connection(edge) {
+    const { source, target, choiceIndex, lane } = edge;
+    const sx = source.x + nodeWidth;
+    const sy = source.y + nodeHeight / 2 + (choiceIndex ? 4 : -4);
+    const tx = target.x - 2;
+    const ty = target.y + nodeHeight / 2 + (source.y < target.y ? -4 : 4);
+    if (edge.from === edge.to) {
+      const radius = 23 + choiceIndex * 8;
+      return `M ${sx} ${sy - 6} C ${sx + radius} ${sy - 16}, ${sx + radius} ${sy + 16}, ${sx + 2} ${sy + 6}`;
+    }
+    if (lane) {
+      const offset = 10 + (lane % 4) * 4;
+      const rail = 7 + (lane - 1) * 7;
+      return `M ${sx} ${sy} H ${sx + offset} V ${rail} H ${tx - offset} V ${ty} H ${tx}`;
+    }
+    const middle = (sx + tx) / 2;
+    return `M ${sx} ${sy} C ${middle} ${sy}, ${middle} ${ty}, ${tx} ${ty}`;
+  }
+
+  function drawEdges(plan, active, unreachable) {
+    const layer = svg('svg', { width: plan.width, height: plan.height, 'aria-hidden': 'true' });
+    const defs = svg('defs', {});
+    const prefix = 'fork-map-arrow-' + ++renderNumber;
+    for (const [type, color] of Object.entries({ normal: '#687b68', active: '#ac442d', absent: '#8b8e80' })) {
+      const marker = svg('marker', {
+        id: prefix + '-' + type, viewBox: '0 0 8 8', refX: 7, refY: 4,
+        markerWidth: 7, markerHeight: 7, orient: 'auto', markerUnits: 'userSpaceOnUse'
+      });
+      marker.append(svg('path', { d: 'M0 0 L8 4 L0 8 Z', fill: color }));
+      defs.append(marker);
+    }
+    layer.append(defs);
+    // Draw the selected routes last so they remain visible where routes cross.
+    const edges = [...plan.edges].sort((a, b) => Number(a.from === active) - Number(b.from === active));
+    for (const edge of edges) {
+      const type = edge.from === active ? 'active' : unreachable.includes(edge.from) ? 'absent' : 'normal';
+      const path = svg('path', {
+        d: connection(edge), class: 'fork-map-edge edge-' + type,
+        'marker-end': `url(#${prefix}-${type})`
+      });
+      const title = svg('title', {});
+      title.textContent = `第 ${edge.from} 页 → 第 ${edge.to} 页 · ${edge.label}`;
+      path.append(title);
+      layer.append(path);
+    }
+    return layer;
+  }
+
+  function render(holder, pages, activeIndex, onSelect) {
+    const priorViewport = holder.querySelector('.fork-map-viewport');
+    const scrollLeft = priorViewport?.scrollLeft || 0;
+    const hadNodeFocus = holder.contains(document.activeElement) && document.activeElement.matches('.fork-map-node');
+    const report = globalThis.ForkRoutes.analyze(pages);
+    const plan = layout(pages, report);
+    const active = activeIndex + 1;
+    const viewport = html('div', 'fork-map-viewport');
+    viewport.setAttribute('role', 'region');
+    viewport.setAttribute('aria-label', '翻页连线，从左向右阅读。选择页码可编辑该页。');
+    const drawing = html('div', 'fork-map-drawing');
+    drawing.style.width = plan.width + 'px';
+    drawing.style.height = plan.height + 'px';
+    drawing.append(drawEdges(plan, active, report.unreachable));
+    const buttons = pages.map((page, index) => {
+      const number = index + 1;
+      const point = plan.points.get(number);
+      const name = page.title || '未命名';
+      const button = html('button', 'fork-map-node');
+      button.type = 'button';
+      button.style.left = point.x + 'px';
+      button.style.top = point.y + 'px';
+      const states = [];
+      if (!page.choices.length) {
+        button.classList.add('is-ending');
+        states.push('结局');
+      }
+      if (report.unreachable.includes(number)) {
+        button.classList.add('is-unreachable');
+        states.push('从封面无法到达');
+      }
+      if (report.trapped.includes(number)) {
+        button.classList.add('is-trapped');
+        states.push('无法到达结局');
+      }
+      if (number === active) button.setAttribute('aria-current', 'page');
+      const description = [`第 ${number} 页，${name}`, ...states,
+        ...page.choices.map(({ label, to }) => `${label}，转第 ${to} 页`)].join('。');
+      button.title = description;
+      button.setAttribute('aria-label', description);
+      button.append(html('span', 'fork-map-number', String(number).padStart(2, '0')),
+        html('span', 'fork-map-name', name));
+      button.addEventListener('click', () => onSelect(index));
+      drawing.append(button);
+      return button;
+    });
+    viewport.append(drawing);
+
+    const legend = html('div', 'fork-map-legend');
+    const keys = [['current', '当前页'], ['ending', '结局']];
+    if (report.trapped.length) keys.push(['trapped', '无法到达结局']);
+    if (report.unreachable.length) keys.push(['unreachable', '从封面不可达']);
+    for (const [key, label] of keys) {
+      const item = html('span', 'fork-map-key', label);
+      const mark = html('i', 'key-' + key);
+      mark.setAttribute('aria-hidden', 'true');
+      item.prepend(mark);
+      legend.append(item);
+    }
+    const detail = html('div', 'fork-map-detail');
+    const page = pages[activeIndex];
+    detail.append(html('strong', 'fork-map-detail-title', `第 ${active} 页 · ${page.title || '未命名'}`));
+    for (const choice of page.choices) {
+      const line = html('div', 'fork-map-choice');
+      line.append(html('span', '', choice.label), html('span', 'fork-map-target', `→ P.${String(choice.to).padStart(2, '0')}`));
+      detail.append(line);
+    }
+    if (!page.choices.length) detail.append(html('span', 'fork-map-final', '故事在这一页结束。'));
+    const work = html('div', 'fork-map-work');
+    work.append(viewport, detail);
+    holder.classList.add('fork-route-map');
+    holder.replaceChildren(work, legend);
+    viewport.scrollLeft = scrollLeft;
+    if (hadNodeFocus) buttons[activeIndex].focus({ preventScroll: true });
+  }
+
+  globalThis.ForkMap = { render };
+})();
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const { fresh, parse, sheet } = FoldModel;
+  const storageKey = 'forkbook.draft.v1';
+  let book = fresh();
+  let index = 0;
+  let spread = false;
+  let pendingImport = null;
+  let noticeTimer;
+  let readerMode = true;
+  let reader;
+  let branchEditor;
+  let lastStored = null;
+  let storageConflict = false;
+  const icons = {
+    routes:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M8 12h3l5-6m-5 6 5 6"/>',
+    guide:'<path d="m3 5 6-2 6 2 6-2v15l-6 3-6-3-6 3zM9 3v15m6-13v16"/>',
+    printer:'<path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6z"/><path d="M17 11h1"/>',
+    book:'<path d="M3 4c3-1 6 0 9 2 3-2 6-3 9-2v14c-3-1-6 0-9 2-3-2-6-3-9-2zM12 6v14"/>',
+    grid:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M9 5v14m6-14v14"/>',
+    save:'<path d="M19 11v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10m-7 8 3 3 9-10"/>',
+    left:'<path d="m15 5-7 7 7 7"/>', right:'<path d="m9 5 7 7-7 7"/>',
+    upload:'<path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/>',
+    download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+    close:'<path d="m6 6 12 12M18 6 6 18"/>'
+  };
+  for (const icon of document.querySelectorAll('i[data-icon]')) {
+    icon.setAttribute('aria-hidden','true');
+    icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + icons[icon.dataset.icon] + '</svg>';
+  }
+
+  const pad = n => String(n).padStart(2,'0');
+  const kind = i => i === 0 ? '封面' : i === 7 ? '封底' : '内页';
+  const make = (tag, cls) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    return el;
+  };
+  function notify(text) {
+    $('message').textContent = text;
+    $('message').hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { $('message').hidden = true; }, 5400);
+  }
+  function persist() {
+    try {
+      const current = localStorage.getItem(storageKey);
+      if (storageConflict || current !== lastStored) {
+        storageConflict = true;
+        $('saveText').textContent = '另一窗口已修改，请先导出此稿再刷新';
+        notify('另一窗口已有新稿。请先导出本页草稿，再刷新以载入新稿。');
+        return;
+      }
+      const serialized = JSON.stringify(book);
+      localStorage.setItem(storageKey, serialized);
+      lastStored = serialized;
+      $('saveText').textContent = '更改已保存在此浏览器';
+    } catch {
+      $('saveText').textContent = '浏览器无法保存，请导出草稿';
+    }
+  }
+  try {
+    const saved = localStorage.getItem(storageKey);
+    lastStored = saved;
+    if (saved !== null) {
+      try {
+        book = parse(saved);
+        $('saveText').textContent = '已恢复上次的草稿';
+      } catch {
+        $('saveText').textContent = '存档读取失败，已打开样刊';
+      }
+    }
+  } catch {
+    $('saveText').textContent = '浏览器无法保存，请导出草稿';
+  }
+
+  function makeSheet(interactive) {
+    const grid = make('div','sheet-grid');
+    sheet.forEach((row, r) => row.forEach(n => {
+      const cell = make(interactive ? 'button' : 'div','sheet-cell' + (r === 0 ? ' rotated' : ''));
+      if (interactive) {
+        cell.type = 'button';
+        cell.setAttribute('aria-label','编辑第 ' + n + ' 页');
+        cell.addEventListener('click', () => { selectPage(n - 1); $('titleInput').focus({preventScroll:true}); });
+      }
+      cell.append(FoldPage.render(book.pages[n - 1], n - 1));
+      grid.append(cell);
+    }));
+    const lines = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    lines.setAttribute('viewBox','0 0 297 210');
+    lines.setAttribute('class','fold-lines');
+    lines.setAttribute('aria-hidden','true');
+    lines.innerHTML = '<path d="M74.25 0v210M148.5 0v210M222.75 0v210M0 105h74.25m148.5 0H297" stroke="#626857" stroke-width=".24" stroke-dasharray="1.8 1.45" fill="none"/><path d="M74.25 105h148.5m-148.5-2v4m148.5-4v4" class="cut-line" stroke="#a23c29" stroke-width=".48" fill="none"/>';
+    grid.append(lines);
+    return grid;
+  }
+  function drawThumbnail(i) {
+    const btn = $('thumbs').children[i];
+    const page = book.pages[i];
+    btn.querySelector('.thumb-paper').replaceChildren(FoldPage.render(page,i));
+    btn.querySelector('.thumb-title').textContent = page.title || kind(i);
+    btn.setAttribute('aria-label','第 ' + (i+1) + ' 页，' + kind(i) + '，' + (page.title || '无标题'));
+  }
+  function buildThumbnails() {
+    $('thumbs').replaceChildren();
+    book.pages.forEach((page, i) => {
+      const btn = make('button','thumb');
+      btn.type = 'button';
+      btn.innerHTML = '<span class="thumb-plate" aria-hidden="true"><span class="thumb-no"></span><span class="thumb-paper"></span></span><span class="thumb-title"></span>';
+      btn.querySelector('.thumb-no').textContent = pad(i+1);
+      btn.addEventListener('click', () => {
+        selectPage(i);
+        if (window.matchMedia('(max-width:660px)').matches) $('pageView').scrollIntoView({block:'start'});
+      });
+      btn.addEventListener('keydown', e => {
+        const target = {ArrowLeft:Math.max(0,i-1), ArrowRight:Math.min(7,i+1), Home:0, End:7}[e.key];
+        if (target !== undefined) {
+          e.preventDefault();
+          selectPage(target);
+          $('thumbs').children[target].focus();
+        }
+      });
+      $('thumbs').append(btn);
+      drawThumbnail(i);
+    });
+  }
+
+  function updateFace() {
+    const page = book.pages[index];
+    $('pageFace').replaceChildren(FoldPage.render(page,index));
+    $('titleCount').textContent = page.title.length + ' / 16';
+    $('bodyCount').textContent = page.body.length + ' / 72';
+    if (spread) $('sheetHolder').replaceChildren(makeSheet(true));
+  }
+  function updateChoices() {
+    for (const [holder,key] of [['artChoices','art'],['toneChoices','tone']]) {
+      for (const btn of $(holder).children) btn.setAttribute('aria-pressed', String(btn.dataset.value === book.pages[index][key]));
+    }
+  }
+  function change(key,value) {
+    if (book.pages[index][key] === value) return;
+    book.pages[index][key] = value;
+    updateFace();
+    drawThumbnail(index);
+    updateChoices();
+    renderMap();
+    persist();
+  }
+  function renderMap() {
+    if (readerMode) return;
+    ForkMap.render($('routeMap'),book.pages,index,i => {
+      selectPage(i);
+      const first = $('branchBox').querySelector('input, [data-branch-add]:enabled');
+      first?.focus({preventScroll:true});
+    });
+  }
+  function setPanels(reading) {
+    readerMode = reading;
+    $('reader').hidden = !reading;
+    $('inspector').hidden = reading;
+    $('sequence').hidden = reading;
+    $('routeTools').hidden = reading;
+    $('readBtn').setAttribute('aria-pressed',String(reading));
+    document.querySelector('.desk').classList.toggle('reading',reading);
+  }
+  function showReaderPage(i) {
+    index = i;
+    spread = false;
+    setPanels(true);
+    $('singleBtn').setAttribute('aria-pressed','false');
+    $('sheetBtn').setAttribute('aria-pressed','false');
+    $('sheetView').hidden = true;
+    $('pager').hidden = true;
+    $('pageView').hidden = false;
+    $('stageState').textContent = '故事试读';
+    $('stock').textContent = '第 ' + pad(i+1) + ' 页 / 08';
+    $('pageFace').replaceChildren(FoldPage.render(book.pages[i],i));
+  }
+  function setView(isSheet) {
+    setPanels(false);
+    spread = isSheet;
+    $('pageView').hidden = isSheet;
+    $('pager').hidden = isSheet;
+    $('sheetView').hidden = !isSheet;
+    $('singleBtn').setAttribute('aria-pressed', String(!isSheet));
+    $('sheetBtn').setAttribute('aria-pressed', String(isSheet));
+    $('stock').textContent = isSheet ? '297 × 210 mm' : 'A4 八分之一';
+    $('stageState').textContent = isSheet ? 'A4 单面拼版' : kind(index) + '预览';
+    if (isSheet) $('sheetHolder').replaceChildren(makeSheet(true));
+  }
+  function selectPage(i) {
+    index = i;
+    const page = book.pages[i];
+    $('editorTitle').textContent = '编辑' + kind(i);
+    $('currentNo').textContent = 'P. ' + pad(i+1);
+    $('pageIndicator').textContent = pad(i+1) + ' / 08';
+    $('prev').disabled = i === 0;
+    $('next').disabled = i === 7;
+    $('titleInput').value = page.title;
+    $('bodyInput').value = page.body;
+    Array.from($('thumbs').children).forEach((btn,j) => {
+      if (j === i) btn.setAttribute('aria-current','page');
+      else btn.removeAttribute('aria-current');
+    });
+    setView(false);
+    updateFace();
+    updateChoices();
+    branchEditor?.refresh();
+    renderMap();
+  }
+  function addChoice(holder, key, id, label, swatchColor) {
+    const btn = make('button');
+    btn.type = 'button';
+    btn.title = label;
+    btn.setAttribute('aria-label',label);
+    btn.dataset.value = id;
+    if (swatchColor) {
+      const chip = make('span','swatch');
+      chip.style.background = swatchColor;
+      btn.append(chip,document.createTextNode(label));
+    } else if (id === 'none') {
+      btn.append(make('span','no-art'));
+    } else {
+      btn.innerHTML = FoldArt.draw(id);
+    }
+    btn.addEventListener('click',() => change(key,id));
+    $(holder).append(btn);
+  }
+  FoldArt.options.forEach(({id,label}) => addChoice('artChoices','art',id,label));
+  for (const [id,label,color] of [['paper','米白','#f4efd9'],['sage','鼠尾草','#d6dfca'],['rose','陶粉','#f0cfc0']]) addChoice('toneChoices','tone',id,label,color);
+
+  $('titleInput').addEventListener('input',e => change('title',e.target.value));
+  $('bodyInput').addEventListener('input',e => {
+    let value = e.target.value;
+    const lines = value.split('\n');
+    if (lines.length > 4) {
+      value = lines.slice(0,3).concat(lines.slice(3).join(' ')).join('\n');
+      e.target.value = value;
+      notify('正文最多四行，多出的换行已改为空格。');
+    }
+    change('body',value);
+  });
+  $('prev').addEventListener('click', () => { if (index > 0) selectPage(index-1); });
+  $('next').addEventListener('click', () => { if (index < 7) selectPage(index+1); });
+  $('readBtn').addEventListener('click',() => reader.resume());
+  $('singleBtn').addEventListener('click',() => selectPage(index));
+  $('sheetBtn').addEventListener('click',() => {
+    if (readerMode) selectPage(index);
+    setView(true);
+  });
+  const preparePrint = () => $('printSheet').replaceChildren(makeSheet(false));
+  window.addEventListener('beforeprint',preparePrint);
+  $('printBtn').addEventListener('click', () => { preparePrint(); window.print(); });
+  $('guideBody').append(FoldGuide.render());
+  $('guideBtn').addEventListener('click',() => $('guideDialog').showModal());
+  document.querySelectorAll('dialog .close').forEach(btn => btn.addEventListener('click',() => btn.closest('dialog').close()));
+  $('exportBtn').addEventListener('click',() => {
+    const file = new Blob([JSON.stringify(book,null,2)],{type:'application/json;charset=utf-8'});
+    const url = URL.createObjectURL(file);
+    const link = make('a');
+    link.href = url;
+    link.download = (book.pages[0].title || '岔页').replace(/[\\/:*?"<>|]/g,'_') + '.forkbook.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1500);
+  });
+  $('loadBtn').addEventListener('click',() => $('fileInput').click());
+  $('fileInput').addEventListener('change',async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 128 * 1024) throw new Error('文件太大，请选择岔页导出的 JSON 草稿。');
+      pendingImport = parse(await file.text());
+      $('importDescription').textContent = '将用《' + (pendingImport.pages[0].title || '无标题') + '》的八页内容替换当前草稿。';
+      $('importDialog').showModal();
+    } catch (error) {
+      pendingImport = null;
+      notify('导入失败。' + error.message);
+    }
+  });
+  $('importDialog').addEventListener('close',() => { pendingImport = null; });
+  $('cancelLoad').addEventListener('click',() => $('importDialog').close());
+  $('confirmLoad').addEventListener('click',() => {
+    if (!pendingImport) return;
+    book = pendingImport;
+    pendingImport = null;
+    buildThumbnails();
+    reader.start();
+    selectPage(0);
+    persist();
+    $('importDialog').close();
+    notify('已打开八页草稿。');
+  });
+  buildThumbnails();
+  branchEditor = BranchEditor.mount($('branchBox'), {
+    getBook:() => book, getIndex:() => index,
+    change:choices => change('choices',choices)
+  });
+  reader = StoryReader.mount($('reader'), {getBook:() => book,showPage:showReaderPage});
+  reader.start();
+  preparePrint();
+})();
+</script>
+</body></html>

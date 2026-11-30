@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>岔页 · 可折叠的分支故事书</title>
+<style>/* BUNDLE_CSS */</style>
+</head>
+<body>
+<div id="workbench">
+<header class="mast">
+ <div class="mast-inner">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 44" fill="none"><path d="M4 12 17 5l12 6 14-7v26l-14 8-12-6-13 7Z" fill="currentColor"/><path d="M17 7v23m12-17v23" stroke="#f6f4e9" stroke-width="2.3"/></svg></span><strong>岔页</strong><span class="wordmark" lang="en">FORK<br>BOOK</span></div>
+  <div class="header-actions"><button type="button" id="guideBtn" class="quiet"><i data-icon="guide"></i>折叠指南</button><button type="button" id="printBtn" class="primary"><i data-icon="printer"></i>打印故事书</button></div>
+ </div>
+</header>
+<main class="main">
+ <div class="desk-heading"><div><div class="overline"><span></span>THE BRANCHING BOOK</div><h1>分支故事书<span class="title-period" aria-hidden="true">.</span></h1><p>在岔路口做个选择，看看你会翻到哪一页。</p></div>
+  <div class="view-switch" role="group" aria-label="工作模式"><button id="readBtn" type="button" aria-pressed="true"><i data-icon="routes"></i>试读故事</button><button type="button" id="singleBtn" aria-pressed="false"><i data-icon="book"></i>改写故事</button><button type="button" id="sheetBtn" aria-pressed="false"><i data-icon="grid"></i>整张拼版</button></div>
+ </div>
+ <div class="desk">
+  <section class="stage" aria-label="故事书预览">
+   <span class="ticks ticks-x" aria-hidden="true"></span><span class="ticks ticks-y" aria-hidden="true"></span>
+   <div class="stage-status"><span class="stage-light"></span><span id="stageState">封面预览</span></div><span id="stock" class="stock">A4 八分之一</span>
+   <div id="pageView" class="page-view"><div class="book-stack"><div id="pageFace"></div></div></div>
+   <div id="sheetView" class="sheet-view" hidden><div id="sheetHolder"></div><p>虚线对折 · 中央实线剪开</p></div>
+   <div id="pager" class="pager"><button id="prev" aria-label="上一页" type="button"><i data-icon="left"></i></button><span id="pageIndicator">01 / 08</span><button id="next" aria-label="下一页" type="button"><i data-icon="right"></i></button></div>
+   <div class="mat-cross tl" aria-hidden="true">+</div><div class="mat-cross br" aria-hidden="true">+</div>
+  </section>
+  <section id="reader" aria-label="故事试读"></section>
+  <section id="inspector" hidden class="inspector" aria-labelledby="editorTitle"><div class="panel-kicker"><span class="tiny-dash"></span>PAGE EDITOR</div><div class="panel-heading"><h2 id="editorTitle">编辑封面</h2><span id="currentNo">P. 01</span></div>
+   <div class="field"><div class="field-label"><label for="titleInput">页面标题</label><span id="titleCount"></span></div><input id="titleInput" maxlength="16" autocomplete="off"></div>
+   <div class="field"><div class="field-label"><label for="bodyInput">正文</label><span id="bodyCount"></span></div><textarea id="bodyInput" rows="2" maxlength="72"></textarea></div>
+   <fieldset class="art-field"><legend>插画</legend><div id="artChoices" class="art-choices"></div></fieldset>
+   <fieldset class="tone-field"><legend>纸色</legend><div id="toneChoices"></div></fieldset>
+   <a id="branchJump" href="#branchBox">改写本页选项 <span aria-hidden="true">↓</span></a>
+   <div class="save-row"><i data-icon="save"></i><span id="saveText" role="status">草稿存于此浏览器</span></div>
+  </section>
+ </div>
+ <div id="routeTools" hidden><section id="branchBox" aria-label="设置当前页分支"></section><section class="route-box"><h2>故事路线图</h2><div id="routeMap"></div></section></div>
+<section id="sequence" hidden class="sequence" aria-labelledby="sequenceTitle"><div class="sequence-heading"><div class="sequence-label"><h2 id="sequenceTitle">八个书页</h2><span>选择编辑页</span></div><div class="draft-actions"><button type="button" id="loadBtn"><i data-icon="upload"></i>导入草稿</button><button type="button" id="exportBtn"><i data-icon="download"></i>导出草稿</button></div></div><div id="thumbs" aria-label="选择编辑页"></div></section>
+</main>
+</div>
+<input type="file" accept=".json,application/json" id="fileInput" hidden>
+<dialog id="guideDialog" aria-labelledby="guideTitle"><div class="dialog-heading"><div><div class="overline"><span></span>FOLDING GUIDE</div><h2 id="guideTitle">把一张纸折成书</h2></div><button type="button" class="close" aria-label="关闭折叠指南"><i data-icon="close"></i></button></div><div id="guideBody"></div></dialog>
+<dialog id="importDialog" aria-labelledby="importTitle"><div class="dialog-heading"><h2 id="importTitle">打开这份草稿？</h2><button type="button" class="close" aria-label="关闭导入"><i data-icon="close"></i></button></div><p id="importDescription"></p><div class="import-actions"><button type="button" id="cancelLoad">取消</button><button type="button" id="confirmLoad" class="primary">替换当前草稿</button></div></dialog>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<div id="printSheet" aria-hidden="true"></div>
+<script>/* BUNDLE_JS */</script>
+</body></html>

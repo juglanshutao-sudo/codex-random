@@ -12,3 +12,5 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 [分水岭图志 · Divide Atlas](divide-atlas/) — 在三幅合成山地上落雨，削低山口，看同一个落点何时改投另一条河。下载项目内的 `index.html`，或在项目目录运行 `python -m http.server 8000 --bind 127.0.0.1` 体验。
 
 [虫灯夜班 · Moth Census](moth-census/) — 根据翅纹辨认两夜里重逢的飞蛾，用自己的登记估算种群，再与模拟真值核对。下载项目内的 `index.html`，用浏览器打开即可开始。
+
+[岔页 · Forkbook](forkbook/) — 试玩《街角寻鸟》的三个结局，改写选择、检查被困的路线，再把可跳页的故事印成口袋书。下载项目内的 `index.html` 即可体验。
