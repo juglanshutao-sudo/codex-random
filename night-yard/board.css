@@ -1,0 +1,203 @@
+.yb-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  color: #e3e6d9;
+  background-color: #183832;
+  background-image:
+    linear-gradient(90deg, rgba(180, 204, 178, .048) 1px, transparent 1px),
+    linear-gradient(rgba(180, 204, 178, .048) 1px, transparent 1px),
+    radial-gradient(ellipse at 42% 38%, #25483d 0, transparent 75%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.yb-plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.yb-plan .yb-route-lit {
+  stroke: #e7c87d;
+  stroke-width: 1.7;
+}
+
+.yb-scene button {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  appearance: none;
+}
+
+.yb-scene button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.yb-scene button:focus-visible {
+  outline: 2px solid #fff3bc;
+  outline-offset: 1px;
+  z-index: 3;
+}
+
+.yb-scene .yb-track {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.yb-track .yb-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 7px 3px 6px;
+  height: 25px;
+  border: 1px solid #6e8873;
+  border-radius: 3px;
+  background: #203d35;
+  color: #eceddb;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color .15s, border-color .15s;
+}
+
+.yb-track .yb-mark {
+  display:inline-grid;
+  width:6px;
+  height:6px;
+  place-content:center;
+  border-radius:50%;
+  background:#9fb79b;
+}
+
+.yb-track .yb-track-name {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .09em;
+}
+
+.yb-track .yb-count {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  padding-left: 7px;
+  border-left: 1px solid #627b69;
+  color: #c0cdb8;
+  font: 600 11px/1 "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.yb-count span {color: #97a994;}
+.yb-source .yb-plate {border-color:#d2b974;}
+.yb-source .yb-mark {background:#e8c776;}
+.yb-destination .yb-plate {color:#f9e8b4; border-color:#e9c372; background:#415040;}
+.yb-destination .yb-mark {width:10px; height:12px; border-radius:0; background:none; color:#ffe2a0; font:700 15px/1 monospace;}
+.yb-destination .yb-count {color:#f1e1b4; border-color:#a39468;}
+
+.yb-scene .yb-car {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.yb-car .yb-wagon {
+  position: relative;
+  width: 100%;
+  height: var(--yb-art);
+  overflow: visible;
+  transition: transform .15s;
+  filter: drop-shadow(0 1px 1px rgba(5,20,14,.45));
+  pointer-events: none;
+}
+
+.yb-car .yb-detail {
+  fill: none;
+  stroke: #2e4637;
+  stroke-width: 1.1;
+  opacity: .68;
+}
+
+.yb-car .yb-metal-light {
+  fill: none;
+  stroke: #fff2d0;
+  stroke-width: 1.25;
+  opacity: .69;
+}
+
+.yb-car .yb-car-number {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -.06em;
+}
+
+.yb-car::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: -2px;
+  height: calc(var(--yb-art) + 4px);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  pointer-events:none;
+}
+
+.yb-car.yb-car-hint::before {border:1.5px dashed #efd28c; background:rgba(253,220,143,.06);}
+.yb-car[aria-pressed="true"]::before {border:2px solid #f3cc7a; background:rgba(255,218,139,.12);}
+.yb-coupling-cue {
+  position: absolute;
+  width: 10px;
+  height: 6px;
+  color: #c8bd8b;
+  pointer-events: none;
+}
+.yb-coupling-cue::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 7px;
+  height: 1.5px;
+  background: currentColor;
+}
+.yb-coupling-cue::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-block: 3px solid transparent;
+  border-left: 4px solid currentColor;
+}
+.yb-compact .yb-car-number {font-size:27px;}
+.yb-compact .yb-track .yb-plate {height:23px;}
+
+@media (hover: hover) {
+  .yb-car:hover:enabled .yb-wagon {transform:translateY(-2px);}
+  .yb-track:hover:enabled .yb-plate {background:#345246; border-color:#d4d5ab;}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yb-arriving .yb-wagon {animation:yb-arrive .28s ease-out;}
+  @keyframes yb-arrive {from{transform:translateX(-9px);opacity:.66}to{transform:translateX(0);opacity:1}}
+}
+@media (prefers-reduced-motion: reduce) {
+  .yb-scene *, .yb-scene *::before {transition:none;}
+}

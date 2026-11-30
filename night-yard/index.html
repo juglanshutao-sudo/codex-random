@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173630">
+  <meta name="description" content="在三条股道间调动车厢，按运单排好一列夜班货车。六个站场与每日调车谜题，离线可玩。">
+  <title>编组夜班 · Night Yard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23173832'/%3E%3Cpath d='M9 30L30 9M13 9v7l7 7m3-14v9' stroke='%23efc277' fill='none' stroke-width='3.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./board.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./board.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-yard" viewBox="0 0 32 32"><path d="M5 26 26 5M6 7v6l8 8m5-18v9M4 23l5 5m14-26 5 5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="1.7"/><path d="M7.5 3v5m9-5v5m-13 3h17m-13 4h3"/></symbol>
+    <symbol id="i-timetable" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M7.5 9h2m3 0h4m-9 5h2m3 0h4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="m12 4-5 4H3v8h4l5 4z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="m16 9 5 6m0-6-5 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.8c.4-2.3 5.6-2.8 5.4.7-.1 2-3 2.2-3 4.4m.1 2.8h.02"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path d="M2 12h18M6 12l5-6h9M8 12l5 6h7m0-14v4m0 2v4m0 2v4"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-5 5 5 5m-4-5h9a6 6 0 0 1 0 12" transform="translate(0 -2)"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 1 5m-1-5V5m0 6h6"/></symbol>
+    <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8.3 14.5a6 6 0 1 1 7.4 0c-1.1.9-1.5 1.6-1.5 3.1H9.8c0-1.5-.4-2.2-1.5-3.1Zm1.7 6h4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M5 3.5h14v17l-2.4-1.5-2.4 1.5-2.3-1.5-2.3 1.5L7.3 19 5 20.5zm3.5 5h7m-7 4h5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="wordmark"><span class="mark"><svg aria-hidden="true"><use href="#i-yard"/></svg></span><span>夜班调度室</span></div>
+      <nav class="modes" aria-label="班次模式">
+        <button type="button" id="campaignBtn" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-timetable"/></svg>班次表</button>
+        <button type="button" id="dailyBtn" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>每日一班</button>
+      </nav>
+      <div class="utilities">
+        <button class="utility" type="button" id="soundBtn" aria-pressed="false" title="开启音效" aria-label="开启音效"><svg class="icon" aria-hidden="true"><use href="#i-sound"/><use href="#i-wave" class="on-wave"/><use href="#i-mute" class="off-cross"/></svg></button>
+        <button class="utility help" type="button" id="helpBtn" aria-label="玩法说明"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span>玩法</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="poster" aria-labelledby="gameTitle">
+      <div class="poster-art" aria-hidden="true"></div>
+      <div class="poster-type">
+        <div class="poster-label"><span></span> 铁路调车解谜</div>
+        <h1 id="gameTitle">编组夜班</h1>
+        <div class="poster-en" lang="en">Night Yard</div>
+      </div>
+    </section>
+    <div class="workbench">
+      <section class="station" aria-labelledby="stationName">
+        <header class="station-head">
+          <div class="station-heading"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg><div><div class="micro" lang="en">Track diagram</div><h2 id="stationName">站场图</h2></div></div>
+          <div class="shift-indicator"><span>班次</span><b id="shiftCode">01 / 06</b></div>
+        </header>
+        <div id="board" aria-label="调车站场"></div>
+        <div class="board-foot">
+          <div class="signal-line"><i aria-hidden="true"></i><p id="status" role="status" aria-live="polite">点选车厢，然后选择目标股道。</p></div>
+          <div class="actions">
+            <button id="hintBtn" type="button" class="action hint"><svg class="icon" aria-hidden="true"><use href="#i-lamp"/></svg>提示</button>
+            <button id="undoBtn" type="button" class="action" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>撤销</button>
+            <button id="resetBtn" type="button" class="action reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>重开</button>
+            <button id="nextBtn" type="button" class="action next" hidden>下一班</button>
+          </div>
+        </div>
+      </section>
+      <aside class="manifest" aria-labelledby="ticketTitle">
+        <div class="ticket">
+          <div class="ticket-heading"><div><div class="micro" lang="en">Freight manifest</div><h2 id="ticketTitle">编组运单</h2></div><span id="ticketStamp" hidden>准予发车</span><svg class="ticket-icon icon" aria-hidden="true"><use href="#i-ticket"/></svg></div>
+          <div class="order"><div class="order-caption"><strong>发车线</strong><span>从左至右排列</span></div><div id="goalCars" class="goal-cars" aria-label="目标车序"></div><div class="progress-label"><span>已对位</span><b id="goalCount">0 / 3</b></div></div>
+          <div class="ticket-tear" aria-hidden="true"></div>
+          <div class="metrics"><div class="move-metric"><span>调车步数</span><strong id="moves">0</strong></div><dl><div><dt>最短步数</dt><dd id="par">—</dd></div><div><dt>个人最佳</dt><dd id="best">—</dd></div></dl></div>
+        </div>
+      </aside>
+    </div>
+    <footer class="page-foot"><span>快捷键</span><kbd>Z</kbd> 撤销一步 <kbd>Esc</kbd> 取消选择</footer>
+    <noscript>请启用 JavaScript 以开始调车。</noscript>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle">班次表</h2><button type="button" class="utility" id="dialogClose" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="dialogBody"></div></dialog>
+</body>
+</html>
