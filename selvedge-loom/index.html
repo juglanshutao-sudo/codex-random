@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="画一张经纬交织图，求出织成它最少需要几片综框、几块踏板，并生成可导出的四综织谱。">
+  <title>Selvedge 织样室 · 织谱反推台</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./editor.css">
+  <link rel="stylesheet" href="./yarn.css">
+  <link rel="stylesheet" href="./inverse.css">
+  <script defer src="./loom.js"></script>
+  <script defer src="./workbook.js"></script>
+  <script defer src="./textile.js"></script>
+  <script defer src="./editor.js"></script>
+  <script defer src="./yarn.js"></script>
+  <script defer src="./solver.js"></script>
+  <script defer src="./inverse-ui.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M3 4.5c3.5-.6 6.5-.1 9 1.8 2.5-1.9 5.5-2.4 9-1.8v14.3c-3.4-.6-6.5-.1-9 1.7-2.5-1.8-5.6-2.3-9-1.7zM12 6.3v14"/></symbol>
+      <symbol id="icon-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4.5 15v5h15v-5"/></symbol>
+      <symbol id="icon-import" viewBox="0 0 24 24"><path d="M4 6h6l2 3h8v10H4zM12 12v4m-2-2 2-2 2 2"/></symbol>
+      <symbol id="icon-undo" viewBox="0 0 24 24"><path d="M4 9h9a6 6 0 0 1 0 12M8.5 4.5 4 9l4.5 4.5" transform="translate(0 -2)"/></symbol>
+      <symbol id="icon-redo" viewBox="0 0 24 24"><path d="M20 9h-9a6 6 0 0 0 0 12m6.5-16.5L20 9l-4.5 4.5" transform="translate(0 -2)"/></symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24"><path d="M3.5 3.5h17v17h-17zM9 4v16m6-16v16M4 9h16M4 15h16"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="icon-photo" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#workbench">跳到打样台</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand"><img src="./mark.svg" alt="" width="38" height="38"><span lang="en">Selvedge</span><b>织样室</b></div>
+      <div class="mast-tools"><button class="text-button" id="import-wif"><svg class="ico"><use href="#icon-import"/></svg>导入 WIF</button>
+      <button class="text-button manual-button" id="manual"><svg class="ico"><use href="#icon-book"/></svg>织造手册</button></div>
+    </div>
+  </header>
+  <main class="page" id="workbench">
+    <div class="intro">
+      <div><h1>织谱反推台</h1><p>画出布面的经纬交错，算出织成它最少需要几综、几踏。</p></div>
+      <div class="actions">
+        <button class="button primary" id="open-inverse"><svg class="ico"><use href="#icon-grid"/></svg>画图反推</button>
+        <button class="button outline" id="export-sample"><svg class="ico"><use href="#icon-export"/></svg>导出织样</button>
+        <input id="file" type="file" accept=".wif,text/plain" hidden>
+      </div>
+    </div>
+    <div class="studio">
+      <section class="specimen" aria-labelledby="sample-name">
+        <div class="stage">
+          <div class="stage-top"><span class="code" id="spec-code"></span><div id="faces" class="face-controls" role="group" aria-label="织物观察面"><button data-face="front" aria-pressed="true">正面</button><button data-face="back" aria-pressed="false">反面</button></div></div>
+          <div class="cloth-bed"><canvas id="cloth" width="800" height="530" aria-label="实时织物预览" role="img"></canvas></div>
+          <div class="stage-bottom"><span class="weave-axis" aria-label="经线纵向，纬线横向"><i></i>经 / 纬</span><div class="zoom" role="group" aria-label="预览倍率"><button id="zoom-out" aria-label="缩小预览"><svg class="ico"><use href="#icon-minus"/></svg></button><output id="magnification">1×</output><button id="zoom-in" aria-label="放大预览"><svg class="ico"><use href="#icon-plus"/></svg></button></div></div>
+        </div>
+        <div class="caption"><div class="caption-title"><h2 id="sample-name">犬牙纹</h2><i id="sample-en" lang="en">Houndstooth</i></div><div class="repeat"><span>最小织机配置</span><strong id="min-loom"></strong></div></div>
+        <button class="mobile-edit" id="jump-editor"><svg class="ico"><use href="#icon-grid"/></svg>编辑意匠图</button>
+      </section>
+      <aside class="library" aria-labelledby="library-title">
+        <div class="section-head"><h2 id="library-title">织样目录</h2><span class="counter" id="count"></span></div>
+        <div class="catalog" id="catalog" role="group" aria-label="选择织样"></div>
+      </aside>
+      <section class="design" aria-labelledby="design-title">
+        <div class="section-head"><h2 id="design-title" tabindex="-1">织造意匠图</h2><div class="history"><button class="icon-button" id="undo" title="撤销 (Ctrl / ⌘ + Z)" aria-label="撤销"><svg class="ico"><use href="#icon-undo"/></svg></button><button class="icon-button" id="redo" title="重做 (Ctrl / ⌘ + Shift + Z)" aria-label="重做"><svg class="ico"><use href="#icon-redo"/></svg></button><button class="reset" id="reset" title="还原当前织样，可撤销">还原织样</button></div></div>
+        <div id="draft-editor"></div>
+        <div class="analysis" aria-label="正面最长浮线">
+          <span>正面最长浮线</span><span>经向 <b id="float-warp"></b></span><span>纬向 <b id="float-weft"></b></span>
+        </div>
+      </section>
+      <section class="yarns" aria-labelledby="yarn-title">
+        <div class="section-head"><h2 id="yarn-title">纱线配色</h2></div>
+        <div id="yarn-editor"></div>
+        <figure class="drawdown"><figcaption>交织图 <span id="repeat"></span><button type="button" class="reset" id="edit-crossings">反推此图</button></figcaption><div class="drawdown-body"><canvas id="crossings" width="160" height="160" role="img" aria-label="当前意匠图的经纬覆盖关系"></canvas><div class="legend"><span><i></i>经线在上</span><span><i></i>纬线在上</span></div></div></figure>
+      </section>
+    </div>
+    <footer><span class="foot-brand" lang="en">Selvedge</span><span id="saved">织样保存在此浏览器</span></footer>
+  </main>
+  <button class="pocket-preview" id="pocket-preview" hidden title="回到完整布样"><canvas width="166" height="78" id="pocket-cloth" aria-hidden="true"></canvas><span><b id="pocket-name"></b><small>回看布样</small></span></button>
+  <dialog id="inverse-dialog" aria-labelledby="inverse-title"></dialog>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-header"><h2 id="guide-title">织造手册</h2><button class="icon-button dismiss" aria-label="关闭手册"><svg class="ico"><use href="#icon-close"/></svg></button></div>
+    <div class="guide-body">
+      <h3>从布面反推织谱</h3><p>打开「画图反推」，每个深格代表经线浮在纬线上。两根经线在每一纬都同起同落，就可以穿同一片综框。两行需要抬升的经线完全相同，就可以共用一块踏板。</p>
+      <p>试试「五枚缎纹」。它有五种不同的经线升降规律，四片综框无法全部分开。在每纬只踩一踏的条件下，横行的不同组合数就是最少踏板数。</p>
+      <h3>先换一根线</h3><p>在「纱线配色」选一枚经线色块，挑一个新颜色。所有同色经线会一起换色。展开「逐根配色」可以只染一根。</p>
+      <h3>读懂意匠图</h3><dl><dt>穿综</dt><dd>每根经线穿过一片综框。同一片综框上的经线会一起抬起。</dd><dt>绑综</dt><dd>指定每块踏板能抬起哪些综框。一块踏板可以带起多片综框。</dd><dt>踏序</dt><dd>每织入一根纬线，踩一次踏板。抬起的经线盖住纬线，形成布面的花纹。</dd></dl>
+      <h3>检查浮线</h3><p>纱线连续跨过相邻经纬线时会形成浮线。面板按正面统计最长跨度，包含花纹循环的接缝。∞ 表示该线在整个循环内都浮在正面。</p>
+      <h3>把织样带走</h3><p>PNG 保留当前观察面与倍率。WIF 保存穿综、绑综、踏序与逐根配色，供织造软件继续编辑。本工作台接受四综四踏、每纬一踏、每个方向至多 24 根的升综式 WIF。</p>
+    </div>
+  </dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="dialog-header"><h2 id="export-title">导出织样</h2><button class="icon-button dismiss" aria-label="关闭导出"><svg class="ico"><use href="#icon-close"/></svg></button></div>
+    <div class="export-body"><p id="export-summary"></p>
+      <button class="export-choice" id="save-png"><svg class="ico"><use href="#icon-photo"/></svg><span><b>布样图像</b><small>透明背景 · 当前观察面与倍率</small></span><em>PNG</em></button>
+      <button class="export-choice" id="save-wif"><svg class="ico"><use href="#icon-grid"/></svg><span><b>织造文件</b><small>完整组织与纱线配色 · 可重新导入</small></span><em>WIF</em></button>
+    </div>
+  </dialog>
+  <div class="toast" role="status" id="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以编辑织样。</noscript>
+</body>
+</html>

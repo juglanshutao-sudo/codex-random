@@ -1,0 +1,224 @@
+dialog.inverse-editor {
+  --iv-ink: #263642;
+  --iv-rule: #c3c3b6;
+  --iv-muted: #5d6157;
+  --iv-rust: #943e2d;
+  --iv-paper: #f8f7f2;
+  width: min(55rem, calc(100% - 2rem));
+  max-height: min(90vh, 52rem);
+  max-height: min(90dvh, 52rem);
+  padding: 1.1rem 1.5rem 1.4rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.inverse-editor .iv-close,
+.inverse-editor .iv-templates button,
+.inverse-editor .iv-history button {
+  border: 0;
+  border-bottom: 1px solid var(--iv-rule);
+  background: transparent;
+  color: var(--iv-ink);
+  font: inherit;
+  font-size: .88rem;
+  min-height: 2rem;
+  padding: .25rem .38rem;
+  cursor: pointer;
+}
+
+.inverse-editor .iv-close:hover,
+.inverse-editor .iv-templates button:hover,
+.inverse-editor .iv-history button:not(:disabled):hover {
+  border-color: var(--iv-rust);
+  color: var(--iv-rust);
+}
+
+.inverse-editor .iv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.45rem;
+  padding-top: 1.15rem;
+}
+
+.inverse-editor h3 {
+  margin: 0;
+  font: 650 1.13rem/1.45 var(--serif, serif);
+}
+
+.inverse-editor .iv-intro,
+.inverse-editor .iv-help,
+.inverse-editor .iv-proof {
+  color: var(--iv-muted);
+  font-size: .89rem;
+  line-height: 1.65;
+}
+
+.inverse-editor .iv-intro { margin: .35rem 0 .55rem; }
+.inverse-editor .iv-help { margin: .55rem 0 0; }
+.inverse-editor .iv-templates, .inverse-editor .iv-size, .inverse-editor .iv-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem 1rem;
+}
+
+.inverse-editor .iv-templates { margin-bottom: .9rem; }
+.inverse-editor .iv-templates button { padding-inline: .08rem; }
+.inverse-editor .iv-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .3rem .75rem;
+  margin-bottom: .65rem;
+}
+.inverse-editor .iv-history { display: inline-flex; gap: .4rem; }
+.inverse-editor .iv-history button { border: 0; padding: .25rem; }
+.inverse-editor .iv-history button:disabled { color: #84877d; cursor: default; }
+
+.inverse-editor .iv-size label,
+.inverse-editor .iv-key span {
+  display: inline-flex;
+  gap: .43rem;
+  align-items: center;
+  font-size: .85rem;
+  color: var(--iv-muted);
+}
+
+.inverse-editor select,
+.inverse-editor #iv-name {
+  color: var(--iv-ink);
+  background: #fffefa;
+  border: 1px solid var(--iv-rule);
+  border-radius: 0;
+  font: inherit;
+  font-size: .9rem;
+  min-height: 2.15rem;
+  padding: .25rem .45rem;
+}
+.inverse-editor .iv-viewport {
+  overflow: auto;
+  max-height: min(43vh, 22rem);
+  max-width: 100%;
+  padding: 0 0 2px;
+  overscroll-behavior: contain;
+  scrollbar-color: #939688 transparent;
+}
+
+.inverse-editor .iv-table {
+  margin: 0;
+  border-spacing: 0;
+  border-collapse: separate;
+  width: max-content;
+  color: var(--iv-muted);
+  font-variant-numeric: tabular-nums;
+}
+.inverse-editor .iv-table th {
+  position: sticky;
+  font: 450 .78rem/1.3 var(--sans, sans-serif);
+  background: var(--iv-paper);
+  text-align: center;
+  z-index: 1;
+  height: 1.65rem;
+  padding: .1rem;
+}
+.inverse-editor .iv-table thead th { top: 0; border-bottom: 1px solid var(--iv-rule); }
+.inverse-editor .iv-table .iv-origin,
+.inverse-editor .iv-table .iv-row-number {
+  left: 0;
+  min-width: 2.75rem;
+  border-right: 1px solid var(--iv-rule);
+}
+.inverse-editor .iv-table .iv-origin { z-index: 2; }
+.inverse-editor .iv-table td {
+  border-right: 1px solid var(--iv-rule);
+  border-bottom: 1px solid var(--iv-rule);
+  padding: 0;
+}
+.inverse-editor .iv-cell {
+  display: block;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: #fffefa;
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+}
+.inverse-editor .iv-cell[aria-pressed="true"],
+.inverse-editor .iv-key span:first-child i { background: var(--iv-ink); }
+.inverse-editor .iv-cell:focus-visible {
+  outline: 2px solid var(--iv-rust);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 4px white;
+}
+@media (hover: hover) {
+  .inverse-editor .iv-cell:hover { box-shadow: inset 0 0 0 2px #bf6047; }
+}
+.inverse-editor .iv-key { margin-top: .7rem; }
+.inverse-editor .iv-key i {
+  width: .82rem; height: .82rem;
+  background: #fffefa;
+  border: 1px solid var(--iv-rule);
+}
+
+.inverse-editor .iv-solution {
+  border-left: 1px solid var(--iv-rule);
+  padding-left: 1.35rem;
+  min-width: 0;
+}
+.inverse-editor .iv-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.55rem;
+  align-items: baseline;
+  margin: .25rem 0 .5rem;
+}
+.inverse-editor .iv-metrics div { display: inline-flex; align-items: baseline; gap: .35rem; }
+.inverse-editor .iv-metrics strong {
+  color: var(--iv-ink);
+  font: 470 2.75rem/1.2 var(--latin-serif, Georgia, serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.inverse-editor .iv-metrics span { color: var(--iv-muted); font-size: .85rem; }
+.inverse-editor .iv-verdict {
+  padding: .45rem 0;
+  color: #31553f;
+  font-size: .93rem;
+  font-weight: 650;
+  border-block: 1px solid var(--iv-rule);
+}
+.inverse-editor .iv-verdict.iv-impossible { color: var(--iv-rust); }
+.inverse-editor .iv-evidence { display: grid; gap: .65rem; padding: .8rem 0; }
+.inverse-editor .iv-evidence h4 { margin: 0; font-size: .85rem; color: var(--iv-ink); }
+.inverse-editor .iv-proof { margin: 0; }
+.inverse-editor .iv-groups ol { list-style: none; padding: 0; margin: .22rem 0 0; }
+.inverse-editor .iv-groups li {
+  display: grid; grid-template-columns: 1.45rem minmax(0, 1fr); gap: .28rem;
+  margin-top: .1rem; color: var(--iv-muted); font-size: .84rem; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.inverse-editor .iv-groups li b { font-variant-numeric: tabular-nums; color: var(--iv-ink); }
+.inverse-editor .iv-save { border-top: 1px solid var(--iv-rule); padding-top: .75rem; }
+.inverse-editor .iv-save label { display: block; font-size: .87rem; margin-bottom: .3rem; }
+.inverse-editor #iv-name { width: 100%; }
+.inverse-editor .iv-submit { margin-top: .65rem; }
+.inverse-editor .iv-submit:disabled { background: #e2e0d7; color: #62645a; border-color: #ced0c2; }
+.inverse-editor .iv-error:not(:empty) { font-size: .84rem; color: var(--iv-rust); margin-top: .3rem; }
+@media (max-width: 650px) {
+  dialog.inverse-editor { padding: .85rem 1rem 1.15rem; width: calc(100% - 1rem); }
+  .inverse-editor .iv-body { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .inverse-editor .iv-solution { border: 0; border-top: 1px solid var(--iv-rule); padding: 1rem 0 0; }
+  .inverse-editor .iv-viewport { max-height: 36vh; }
+  .inverse-editor .iv-cell { width: 1.85rem; height: 1.85rem; }
+  .inverse-editor .iv-evidence { grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); }
+  .inverse-editor .iv-evidence > :not(.iv-groups) { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) {
+  .inverse-editor .iv-cell[aria-pressed="true"],
+  .inverse-editor .iv-key span:first-child i { background: Highlight; forced-color-adjust: none; }
+}
