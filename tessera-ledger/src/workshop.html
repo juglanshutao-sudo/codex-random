@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f6ef"><title>嵌色账簿 · Tessera Ledger</title><style>/* @include:styles.css */</style></head>
+<body><div class="screen">
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>嵌色账簿</strong><span lang="en">TESSERA<br>LEDGER</span></div><nav><button id="help">使用方法</button><button id="print" class="primary"><span data-i="print"></span>打印施工图</button></nav></header>
+<main><div class="intro"><div><h1>马赛克配砖台</h1><p>给每格配一块色砖。改动库存，看看哪些方格需要换色。</p></div><button id="upload"><span data-i="upload"></span>导入自己的图片</button><input type="file" id="source-file" accept="image/jpeg,image/png,image/webp" hidden></div>
+<div class="sample-band"><span class="section-label">图样</span><div id="sample-list" role="group" aria-label="选用内置图样"></div><span id="custom-name" hidden></span></div>
+<div class="bench">
+<section class="work" aria-label="图样与配砖结果">
+<div class="work-head"><div><h2 id="pattern-name">月下青蛾</h2><span class="dim" id="dimensions"></span></div><div class="modes" role="group" aria-label="画布视图"><button id="mode-mosaic" aria-pressed="true">铺砖效果</button><button id="mode-chart" aria-pressed="false">编号图</button><button id="mode-changes" aria-pressed="false">换色图</button></div></div>
+<div id="change-legend" hidden><span><i></i>已换色</span><span><i></i>缺砖</span></div>
+<div class="mat" id="mat"><div class="ruler horizontal" aria-hidden="true"></div><div class="ruler vertical" aria-hidden="true"></div><div id="artboard" role="group" tabindex="0" aria-label="马赛克拼图" aria-busy="true"></div><img id="original" alt="当前图样的原图" hidden></div>
+<div class="drawing-tools"><div><button id="original-toggle" aria-pressed="false"><span data-i="source"></span>对照原图</button><button id="zoom" aria-pressed="false"><span data-i="zoom"></span>放大</button></div><button id="svg-download"><span data-i="download"></span>下载编号图 SVG</button></div>
+<p id="view-note" aria-live="polite"></p>
+<div class="metrics"><div><span>图样总格</span><strong id="stats-total">0</strong></div><div><span>换色格数</span><strong id="stats-changed">0</strong></div><div><span>缺砖格数</span><strong id="stats-missing">0</strong></div></div>
+</section>
+<aside><div class="inventory-head"><h2>色砖库存</h2><span class="ledger-icon" data-i="ledger"></span></div>
+<label class="size-row">图样长边<select id="grid-size"><option value="24">24 格</option><option value="36">36 格</option><option value="48" selected>48 格</option><option value="60">60 格</option></select></label>
+<table class="stock"><caption class="sr-only">色砖用量与库存上限。点击色名可定位用砖处。</caption><thead><tr><th scope="col">釉色</th><th scope="col">用量</th><th scope="col">库存上限</th></tr></thead><tbody id="stock-body"></tbody></table>
+<p class="stock-hint">点色名定位方格。空白表示库存不限。</p>
+<div class="stock-actions"><button id="limit-demo">试试少一半砖</button><button id="refill">恢复不限</button></div>
+<div id="mobile-result"><span id="mobile-counts"></span><button id="see-changes">查看换色图 ↑</button></div>
+<button id="csv" class="csv"><span data-i="download"></span>导出用料 CSV</button></aside>
+</div>
+<footer><span>当前图样仅在本页处理。施工图与用料表可分别导出。</span><span lang="en">TESSERA LEDGER</span></footer>
+</main></div>
+<dialog id="manual" aria-labelledby="manual-title"><div class="dialog-head"><h2 id="manual-title">使用方法</h2><button id="close-help">关闭</button></div><ol><li><b>选图和尺寸。</b>选一幅内置图样，或导入 PNG、JPEG、WebP。长边格数越大，保留的细节越多。</li><li><b>清点色砖。</b>先看不限库存时每色的用量，再把手边的砖数填到「库存上限」。用量超过库存的颜色会重新分配。</li><li><b>找到换色位置。</b>切到「换色图」看重配格与缺砖格。点格子可查行列和原色、现色，键盘方向键也能逐格查看。点色名可以单独定位某一色。</li><li><b>带走图样。</b>按编号图逐格拼放。打印建议选 A4、横向、单面、100%，也可以使用打印窗口保存 PDF。</li></ol><p>每格取区域平均色，再按 Oklab 色差选用色砖。屏幕釉色是数字近似，实际材料的颜色受光照和表面质感影响。</p></dialog>
+<div id="feedback" role="status" aria-live="polite" hidden></div>
+<div id="printout"></div>
+<script>/* @include:plates.js */</script><script>/* @include:samples.js */</script><script>/* @include:allocation.js */</script><script>/* @include:tiles.js */</script><script>/* @include:studio.js */</script></body></html>
