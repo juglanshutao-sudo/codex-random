@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1eee4">
+  <meta name="description" content="接手海湾铁路局的夜班，扳动三组道岔，让港区的末班列车抵达各自的终点。">
+  <title>末班调度 · Last Switch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23b94329'/%3E%3Cpath d='M8 30l20-20m-13 0h8M17 30l14-14' stroke='%23fff5df' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./board.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-phase="ready">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 48 32"><path fill="currentColor" d="M1 7h15l5 5H8zm6 8h12l5 5H14zm34-8H28L8 29h9L37 7zm5 8H34L22 29h9z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C9 4.8 5.6 4.5 3 5.4V19c3.4-1.1 6.6-.6 9 1 2.4-1.6 5.6-2.1 9-1V5.4c-2.6-.9-6-.6-9 1.1Zm0 0V20"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.2 10A8 8 0 1 1 5 16M4 4v6h6"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><path d="M4 18h5l8-12h3M4 18h16"/><circle cx="8.5" cy="18" r="1.9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><path d="M12 6.5v5.7l4 2"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="agency">
+        <svg class="agency-mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+        <b>海湾铁路局</b><span lang="en">Harbour Railway</span>
+      </div>
+      <nav aria-label="调度工具">
+        <button id="sound-button" class="icon-button" type="button" aria-label="声音开关" aria-pressed="false" title="声音开关">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 5-5 4H3v6h4l5 4z"/><path class="sound-waves" d="M16 8c2.4 2.3 2.4 5.7 0 8m3-11c4 4 4 10 0 14"/><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg>
+        </button>
+        <button id="help-button" class="manual-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>调度手册</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="title-line" aria-labelledby="game-title">
+      <div class="title-block">
+        <p class="edition"><span></span>港区夜班 <i>/</i> NIGHT OPERATIONS</p>
+        <h1 id="game-title">末班调度<span lang="en">Last Switch</span></h1>
+      </div>
+      <img class="railcar" src="./railcar.svg" alt="">
+      <div class="station-clock">
+        <div><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>站内时钟 <span>LOCAL TIME</span></div>
+        <time id="clock">22:40:00</time>
+      </div>
+    </section>
+
+    <div class="workdesk">
+      <section class="signal-desk" aria-labelledby="map-title">
+        <div class="chart">
+          <header class="chart-heading">
+            <h2 id="map-title"><svg class="icon" aria-hidden="true"><use href="#i-switch"></use></svg>港区线路图</h2>
+            <span class="en chart-en">Track diagram</span>
+            <span class="signal"><i></i><span id="phase">待发车</span></span>
+          </header>
+          <div id="dispatch-callout" class="dispatch-callout">
+            <span id="callout-kind">首班</span><b id="callout-train">K101</b><span id="callout-route">西口 → B 北港</span>
+          </div>
+          <div class="map-viewport"><div id="board" aria-label="可操作线路图"></div></div>
+          <div class="chart-key" aria-label="图例">
+            <div><i class="key-active"></i>接通线路</div>
+            <div><i class="key-idle"></i>备用线路</div>
+            <div><i class="key-switch">1</i>可切换道岔</div>
+            <span class="chart-id">HBR &nbsp;/&nbsp; 港区线网</span>
+          </div>
+        </div>
+        <div class="controls" aria-label="行车控制">
+          <button type="button" class="primary" id="primary"><i aria-hidden="true"></i><span id="primary-label">开始值班</span></button>
+          <div class="speed-group"><span>速度</span><button type="button" id="speed" title="切换模拟速度" aria-label="切换模拟速度">1×</button></div>
+          <button type="button" id="restart-button" class="restart"><svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>重开</button>
+        </div>
+        <p class="advice"><svg class="icon" aria-hidden="true"><use href="#i-switch"></use></svg><span id="instruction">点击图上 ① ② ③ 道岔，将列车送到指定终点。</span></p>
+      </section>
+
+      <aside class="sheet" aria-labelledby="schedule-heading">
+        <header class="sheet-header">
+          <div class="sheet-kicker"><span>列车运行单</span><span lang="en">Traffic sheet</span></div>
+          <div class="sheet-title"><h2 id="schedule-heading">行车时刻表</h2><svg aria-hidden="true" class="ticket-icon"><use href="#i-ticket"></use></svg></div>
+        </header>
+        <button id="shift-button" class="shift-select" type="button" aria-haspopup="dialog" title="选择班次">
+          <span class="shift-index" id="shift-code">01 / 04</span><b id="shift-name">港湾初更</b><svg class="icon" aria-hidden="true"><use href="#i-select"></use></svg>
+        </button>
+        <table>
+          <thead><tr><th scope="col">车次 / 始发</th><th scope="col">终点</th><th scope="col">状态</th></tr></thead>
+          <tbody id="timetable"></tbody>
+        </table>
+        <div class="sheet-tear" aria-hidden="true"></div>
+        <div class="ticket-stub">
+          <div><span>正确到站</span><span class="en">Delivered</span></div>
+          <strong><b id="delivered">00</b> <small id="total">/ 06</small></strong>
+        </div>
+      </aside>
+    </div>
+    <footer class="footer">
+      <div class="shortcuts"><span>快捷键</span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 扳道岔 <i></i><kbd>Space</kbd> 运行 / 暂停</div>
+      <span class="record">本班最佳 <i>·</i> <b id="best">暂无记录</b></span>
+    </footer>
+  </main>
+
+  <dialog id="manual" aria-labelledby="manual-title">
+    <div class="dialog-body">
+      <div class="dialog-top"><span class="en">Dispatcher's handbook</span><button type="button" data-close class="close" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <h2 id="manual-title">调度手册</h2>
+      <ol class="manual-steps">
+        <li><b>先读运行单</b><p>查看列车的发车时间和终点字母。车身上的字母也会告诉你它要去哪一站。</p></li>
+        <li><b>在列车过岔前扳动开关</b><p>点击线路图上的 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>，或按数字键。沿亮线追踪去向，道岔只影响之后经过的列车。</p></li>
+        <li><b>把每趟车送对站</b><p>空格键可随时暂停和继续。最后一趟到站后领取值班回执，再试试下一班或每日值班。</p></li>
+      </ol>
+      <button class="action" data-close type="button">回到调度台</button>
+    </div>
+  </dialog>
+  <dialog id="shifts" aria-labelledby="shifts-title">
+    <div class="dialog-body">
+      <div class="dialog-top"><span class="en">Duty roster</span><button data-close type="button" class="close" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <h2 id="shifts-title">选择班次</h2><div id="shift-options"></div>
+    </div>
+  </dialog>
+  <dialog id="receipt" aria-labelledby="receipt-title">
+    <div class="dialog-body">
+      <div class="dialog-top"><span class="en">End of shift</span><button data-close type="button" class="close" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <h2 id="receipt-title">值班回执</h2><strong id="receipt-score"></strong><p id="receipt-text"></p><div id="receipt-detail"></div>
+      <button type="button" id="review-button" class="review-open"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>回看调度记录</button>
+      <div class="dialog-actions"><button id="next-shift" class="action" type="button">下一班</button><button id="replay" class="secondary" type="button">再值一班</button></div>
+    </div>
+  </dialog>
+  <dialog id="review" aria-labelledby="review-title">
+    <div class="dialog-body">
+      <div class="dialog-top"><span class="en">Dispatch log</span><button type="button" data-close class="close" aria-label="返回值班回执"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <h2 id="review-title">调度回放</h2>
+      <div class="map-viewport review-map"><div id="review-board"></div></div>
+      <div class="review-transport">
+        <label for="review-time">回放时刻</label><output id="review-clock" for="review-time"></output>
+        <input id="review-time" type="range" min="0" value="0" step="0.1">
+      </div>
+      <p id="review-event"></p>
+      <div class="review-jumps"><button type="button" id="review-earlier" class="secondary">上一处</button><button type="button" id="review-later" class="secondary">下一处</button></div>
+    </div>
+  </dialog>
+  <dialog id="confirm-reset" aria-labelledby="reset-title"><div class="dialog-body">
+    <div class="dialog-top"><span class="en">Shift change</span><button type="button" data-close class="close" aria-label="取消"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <h2 id="reset-title">结束当前值班？</h2><p>本轮未完成的调度进度将清空。</p>
+    <div class="dialog-actions"><button type="button" id="confirm-yes" class="action">确认</button><button type="button" class="secondary" data-close>返回</button></div>
+  </div></dialog>
+  <noscript>请启用 JavaScript 以运行这座调度台。</noscript>
+  <div class="sr-only" aria-live="polite" id="live"></div>
+</body>
+</html>
