@@ -8,6 +8,7 @@ import sys
 
 from experiment import run_study
 from graphs import FAMILIES, LABELS, Graph, family, relabel
+from numeric import compare_matrix
 from oracle import exact
 from symbolic import METHODS, eliminate
 
@@ -26,8 +27,15 @@ def main():
     for p in (trace, analyze):
         p.add_argument("--method", choices=METHODS, default="dynamic")
         p.add_argument("--exact", action="store_true", help="include witnesses for each optimal objective (n <= 14)")
+    numeric = commands.add_parser("numeric", help="compare structural and exact rational LDLᵀ counts")
+    numeric.add_argument("file", type=Path, help="square symmetric positive definite integer matrix in JSON")
+    numeric.add_argument("--method", choices=METHODS, default="natural")
     args = parser.parse_args()
     try:
+        if args.command == "numeric":
+            matrix = json.loads(args.file.read_text(encoding="utf-8"))
+            print(json.dumps(compare_matrix(matrix, args.method), indent=2))
+            return
         if args.command == "study":
             run_study(sys.stdout)
             return

@@ -70,3 +70,9 @@ python3 -B fillfront.py analyze /tmp/fillfront-cycle.json --exact
 - SuiteSparse AMD，查看 3.3.4 的公共头文件，比较其近似度、稠密点处理、aggressive absorption 和装配树后序。本项目执行的是精确当前度贪心；未对 SuiteSparse AMD 的顺序质量或性能作实测比较。[amd.h](https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.11.0/AMD/Include/amd.h)
 
 相对已有图形交互项目，本作交付独立脚本、可证伪预测、解析推导和全排列见证。开发使用 Python 标准库、Superpowers 的规划与测试方法、来源检索和命令行实跑。人工构造族让退化机制可解释，结论只覆盖给定模型和证明条件。[迭代与核验记录](ITERATIONS.md)
+
+## 从符号结构回到矩阵数值
+
+运行 `python3 fillfront.py numeric examples/cancellation.json`，可将预测的因子非零项与精确有理 LDLᵀ 消元逐列对照。输入为 1 到 32 阶整系数对称正定矩阵，方法可选 natural、static 或 dynamic。输出使用原顶点号标出数值相消的位置，并列出对角主元。算法没有使用浮点容差。
+
+对树、环、方格与团链构造 A=I+L（L 为图拉普拉斯矩阵），12 个规模各试三种顺序，36 行的实际计数均等于结构预测。同一机制也可以查出预测和数值的分歧：示例矩阵有六个结构位置，第一个主元消去后余块的非对角项精确变成 0，只剩五个实际非零项。[逐例结果](evidence/numeric-family.csv) · [相消见证](evidence/numeric-cancellation.json)
