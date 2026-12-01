@@ -8,6 +8,8 @@ import random
 import sys
 import tempfile
 
+from drills import drill
+from verify import verify
 from engine import apply, board, grundy, moves, strips, value
 
 
@@ -154,9 +156,18 @@ def main():
     a = sub.add_parser("solve", help="求解任意棋盘")
     a.add_argument("board")
     a.add_argument("--certificate",type=Path,help="导出分量及所有后继异或值")
+    a = sub.add_parser("verify", help="独立校核证书的分量与所有后继")
+    a.add_argument("file", type=Path)
+    a = sub.add_parser("drill", help="解三道可重放的战术练习")
+    a.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
     try:
-        if args.command == "solve":
+        if args.command == "drill":
+            drill(args.seed)
+        elif args.command == "verify":
+            count = verify(json.loads(args.file.read_text(encoding="utf-8")))
+            print(f"证书通过：逐项重建 {count} 种合法后继。")
+        elif args.command == "solve":
             state = board(args.board)
             explain(state)
             if args.certificate:
@@ -164,8 +175,8 @@ def main():
         elif args.command == "play":
             record = dict(format="pinbreak/1",board=board(args.board),opponent=args.opponent,
                           seat=args.seat,seed=args.seed,moves=[])
-            if 'X' not in record['board']:
-                raise ValueError("开局至少需一枚竖钉")
+            if args.save and "X" not in record["board"]:
+                put_json(args.save, record)
             play(record,args.save)
         elif args.command == "resume":
             play(read_match(args.file),args.file)

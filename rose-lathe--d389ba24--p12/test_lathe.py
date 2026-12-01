@@ -47,3 +47,48 @@ class Geometry(unittest.TestCase):
         root = ET.fromstring(render(recipe, bare=True)[0])
         self.assertIsNone(root.find('{*}rect'))
         self.assertEqual(root.attrib["width"], "180mm")
+
+
+class Edition(unittest.TestCase):
+    def test_rejected_export_preserves_previous_files(self):
+        import subprocess
+        import sys
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            svg = folder/'previous.svg'
+            svg.write_bytes(b'old')
+            for report in (folder/'missing'/'report.json', svg, folder):
+                proc = subprocess.run([sys.executable, str(HERE/'lathe.py'), str(HERE/'recipes/two-tides.json'), str(svg), '--report',str(report)], capture_output=True)
+                self.assertEqual(proc.returncode, 2)
+                self.assertEqual(svg.read_bytes(), b'old')
+
+    def test_replace_exception_rolls_back(self):
+        from unittest.mock import patch
+        import os
+        import tempfile
+        from lathe import publish
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory)/'old'
+            second = Path(directory)/'second'
+            first.write_bytes(b'previous')
+            replace = os.replace
+            def fail_second(src, dst):
+                if dst == second:
+                    raise OSError('simulated publish failure')
+                return replace(src,dst)
+            with patch('lathe.os.replace', side_effect=fail_second), self.assertRaises(OSError):
+                publish([(first,b'new'), (second,b'report')])
+            self.assertEqual(first.read_bytes(), b'previous')
+            self.assertFalse(second.exists())
+            self.assertEqual(list(first.parent.iterdir()), [first])
+
+    def test_pen_order_roundtrip(self):
+        import tempfile
+        from proof import compare
+        with tempfile.TemporaryDirectory() as directory:
+            for recipe in (HERE/'recipes').glob('*.json'):
+                pen = Path(directory)/'pen.svg'
+                pen.write_bytes(render(json.loads(recipe.read_text()), bare=True, pen_order=True)[0])
+                result = compare(HERE/'prints'/(recipe.stem+'.svg'), pen)
+                self.assertLessEqual(result['edition']['same_group_lifts_mm'], result['baseline']['same_group_lifts_mm'])

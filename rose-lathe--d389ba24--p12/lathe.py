@@ -1,5 +1,6 @@
 """Render idealized, geared rose-engine cuts in physical millimetres."""
 import argparse
+from contextlib import ExitStack
 import cmath
 from dataclasses import dataclass
 from fractions import Fraction
@@ -121,7 +122,24 @@ def trace(cut, tolerance, remaining):
     return vertices, bound_max
 
 
-def render(recipe, bare=False):
+def pen_starts(loops):
+    """Shortest chain of sampled entry points within one ink group."""
+    previous = {i * len(loops[0]) // 96: 0.0 for i in range(96)}
+    parents = []
+    for left, right in zip(loops, loops[1:]):
+        candidates = sorted({i * len(right) // 96 for i in range(96)})
+        costs, back = {}, {}
+        for j in candidates:
+            costs[j], back[j] = min((cost + abs(left[i] - right[j]), i) for i, cost in previous.items())
+        parents.append(back)
+        previous = costs
+    starts = [min(previous, key=previous.get)]
+    for back in reversed(parents):
+        starts.append(back[starts[-1]])
+    return starts[::-1]
+
+
+def render(recipe, bare=False, pen_order=False):
     fields(recipe, ("title", "paper", "ground", "tolerance", "groups"))
     if not isinstance(recipe["title"], str) or not recipe["title"].strip():
         raise ValueError("provide a title")
@@ -141,41 +159,76 @@ def render(recipe, bare=False):
     total = 0
     for index, group in enumerate(groups, 1):
         layer = ET.SubElement(root, "g", {"id":f"cut-group-{index}", "fill":"none", "stroke":color(group.get("ink") if isinstance(group,dict) else None), "stroke-linejoin":"round", "stroke-width":str(group.get("tip"))})
+        loops = []
         for cut in group_cuts(group, width, height):
             points, bound = trace(cut, tolerance, MAX_POINTS-total)
             total += len(points)
-            coords = " ".join(f"{p.real:.4f},{p.imag:.4f}" for _, p in points[:-1])
-            ET.SubElement(layer, "path", d=f"M {coords} Z")
+            loops.append([complex(round(p.real,4), round(p.imag,4)) for _, p in points[:-1]])
             rows.append({"group":index,"turns":cut.turns,"segments":len(points)-1,"bound_mm":bound,"closure_mm":abs(points[0][1]-points[-1][1])})
+        starts = pen_starts(loops) if pen_order else [0] * len(loops)
+        for loop, start in zip(loops, starts):
+            coords = " ".join(f"{p.real:.4f},{p.imag:.4f}" for p in loop[start:] + loop[:start])
+            ET.SubElement(layer, "path", d=f"M {coords} Z")
     return ET.tostring(root, encoding="utf-8", xml_declaration=True), rows
 
 
-def atomic_write(path, data):
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
-        tmp = Path(temp.name)
+def publish(outputs):
+    """Stage the complete edition and restore existing files on replace failure."""
+    with ExitStack() as cleanup:
+        # Directory locks serialize cooperating editions with overlapping destinations.
+        if os.name == "posix":
+            import fcntl
+        for parent in sorted({path.parent.resolve() for path, _ in outputs}) if os.name == "posix" else ():
+            fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+            cleanup.callback(os.close, fd)
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        staged = []
+        for path, data in outputs:
+            if path.is_symlink() or (path.exists() and not path.is_file()):
+                raise ValueError(f"destination must be a regular file: {path}")
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+                new = Path(temp.name)
+                cleanup.callback(new.unlink, missing_ok=True)
+                temp.write(data)
+            backup = None
+            if path.exists():
+                # Placing a hard link in a private directory retains the original inode.
+                folder = Path(cleanup.enter_context(tempfile.TemporaryDirectory(dir=path.parent)))
+                backup = folder / "original"
+                os.link(path, backup)
+            staged.append((path, new, backup))
+        published = []
         try:
-            temp.write(data)
-            temp.flush()
-            os.replace(tmp, path)
-        finally:
-            tmp.unlink(missing_ok=True)
+            for path, new, backup in staged:
+                os.replace(new, path)
+                published.append((path, backup))
+        except OSError:
+            for path, backup in reversed(published):
+                if backup is None:
+                    path.unlink()
+                else:
+                    os.replace(backup, path)
+            raise
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("recipe", type=Path)
     parser.add_argument("svg", type=Path)
+    parser.add_argument("--pen-order", action="store_true", help="choose a nearby start on each closed loop in drawing order")
     parser.add_argument("--bare", action="store_true", help="omit the paper rectangle")
     parser.add_argument("--report", type=Path, help="write per-cut error bounds, periods and vertex counts")
     args = parser.parse_args()
     try:
         paths = [args.recipe, args.svg] + ([args.report] if args.report else [])
-        if len({p.resolve() for p in paths}) != len(paths):
+        existing = [p.stat() for p in paths if p.exists()]
+        if len({p.resolve() for p in paths}) != len(paths) or len({(s.st_dev, s.st_ino) for s in existing}) != len(existing):
             raise ValueError("paths must be distinct")
-        svg, rows = render(json.loads(args.recipe.read_text(encoding="utf-8")), args.bare)
-        atomic_write(args.svg, svg)
+        svg, rows = render(json.loads(args.recipe.read_text(encoding="utf-8")), args.bare, args.pen_order)
+        outputs = [(args.svg, svg)]
         if args.report:
-            atomic_write(args.report, (json.dumps(rows, indent=2)+"\n").encode())
+            outputs.append((args.report, (json.dumps(rows, indent=2)+"\n").encode()))
+        publish(outputs)
         print(f"{len(rows)} cuts, {sum(row['segments'] for row in rows)} segments")
     except (ValueError, TypeError, OSError) as err:
         parser.exit(2, f"lathe: {err}\n")

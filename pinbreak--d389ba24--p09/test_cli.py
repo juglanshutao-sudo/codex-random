@@ -40,3 +40,12 @@ class CliTests(unittest.TestCase):
     def test_width_bound(self):
         self.assertEqual(run('solve','X'*256).returncode,0)
         self.assertEqual(run('solve','X'*257).returncode,2)
+
+    def test_empty_game_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"empty.json"
+            result = run("play","--board","...", "--save",path)
+            self.assertEqual(result.returncode,0)
+            self.assertEqual(json.loads(path.read_text())["moves"], [])
+            for command in ("resume","replay"):
+                self.assertIn("后手获胜",run(command,path).stdout)

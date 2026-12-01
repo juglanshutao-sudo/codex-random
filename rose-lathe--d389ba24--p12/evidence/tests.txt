@@ -1,3 +1,6 @@
+test_pen_order_roundtrip (test_lathe.Edition.test_pen_order_roundtrip) ... ok
+test_rejected_export_preserves_previous_files (test_lathe.Edition.test_rejected_export_preserves_previous_files) ... ok
+test_replace_exception_rolls_back (test_lathe.Edition.test_replace_exception_rolls_back) ... ok
 test_bare_export (test_lathe.Geometry.test_bare_export) ... ok
 test_example_files_match (test_lathe.Geometry.test_example_files_match) ... ok
 test_high_harmonic_not_flattened (test_lathe.Geometry.test_high_harmonic_not_flattened) ... ok
@@ -5,6 +8,6 @@ test_invalid_input (test_lathe.Geometry.test_invalid_input) ... ok
 test_joint_cycle_and_alias (test_lathe.Geometry.test_joint_cycle_and_alias) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.555s
+Ran 8 tests in 1.761s
 
 OK
