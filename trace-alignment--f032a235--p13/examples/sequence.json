@@ -1,0 +1,11 @@
+{
+  "id": "release-abc",
+  "places": ["received", "review", "authorize", "closed"],
+  "initial": {"received": 1}, "final": {"closed": 1},
+  "costs": {"sync": 0, "model": 1, "log": 1, "tau": 0},
+  "transitions": [
+    {"id": "file", "label": "A", "pre": {"received": 1}, "post": {"review": 1}},
+    {"id": "approve", "label": "B", "pre": {"review": 1}, "post": {"authorize": 1}},
+    {"id": "release", "label": "C", "pre": {"authorize": 1}, "post": {"closed": 1}}
+  ]
+}
