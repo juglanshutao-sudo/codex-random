@@ -1,0 +1,31 @@
+{
+  "project_id": "20261201-88bbedb1-P03",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P03",
+  "title": "Median Furnace · 中位数熔炉",
+  "owner": "/root/p03",
+  "category": "F",
+  "category_code": "F",
+  "purpose": "比较小样本普通中位数与 Harrell–Davis 估计量对罕见离群值的敏感性",
+  "core_mechanism": "对双侧污染计数条件化，用均匀顺序统计量联合矩算出精确有理数风险，以配对模拟与反向案例检查优势交点",
+  "main_user_action": "重建逐次观测估计，核查采样遗漏的风险，查询带证明区间的污染幅度临界点",
+  "inputs_outputs": "三个样本量、五种对称混合条件和固定种子 → 原始估计、精确风险、最坏1%经验损失、六个幅度交点",
+  "technical_form": "Python 标准库实验与有理数分析、CSV、可重绘的科学图",
+  "keywords": [
+    "中位数",
+    "Harrell–Davis",
+    "稳健统计",
+    "顺序统计量",
+    "污染混合模型"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3，灵敏度代码 SHA-256 9135c8253d8af33c0f83114067ad88e5a8bde118f4e0e488c53fdcd1fb9f54ec",
+  "run": "README.md",
+  "demo": "evidence/crossovers.png",
+  "review": "docs/review.md",
+  "research": true,
+  "demand_driven": false,
+  "research_result": "在声明范围内获得支持",
+  "evidence": "evidence/cells.csv",
+  "project_path": "projects/median-furnace--88bb--p03"
+}
