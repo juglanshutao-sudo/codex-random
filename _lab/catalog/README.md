@@ -171,12 +171,13 @@
 - [钟楼谱局](../../tower-method--8fd9--p09/) · registered。place notation 相邻换位、触段编排及重复行真值验证
 - [Wavecue](../../wavecue--fe49a5ab--p14/) · 独立复验通过。搜索边界波形相似度并导出帧精确循环、交叉淡化和账单 [体验](../../wavecue--fe49a5ab--p14/evidence/audition.wav) [审查](../../wavecue--fe49a5ab--p14/REVIEW.md)
 
-## AI 工作流（14）
+## AI 工作流（15）
 
 - [Cadence Gears](../../cadence-gears--a83f6b--p15/) · V1 独立评审已完成。在有踏频有效段按轮速与踏频比无监督训练一维混合分布，拒绝滑行与不确定区间，导出换挡轨迹 [体验](../../cadence-gears--a83f6b--p15/examples/evaluation.json)
 - [断词工坊](../../hyphen-lab--1cb6--p15/) · 已完成研发与独立复验。从有监督断点学习字符上下文的平均感知机，按词切分留出数据和错误归因，对未见词预测断点 [体验](../../hyphen-lab--1cb6--p15/evidence/workflow.txt) [审查](../../hyphen-lab--1cb6--p15/review/README.md)
 - [Ink Neighbor](../../ink-neighbor--a93e6c--p12/) · 独立评审中。训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验 [体验](../../ink-neighbor--a93e6c--p12/index.html) [审查](../../ink-neighbor--a93e6c--p12/docs/reviews/independent-v1.md)
 - [InkGap · 断点笔迹复核实验](../../inkgap--e9485e--p04/) · 研发与独立评审通过。CPU ExtraTrees、成对内部点遮挡、共享插值特征、书写者聚类配对实验和按分差复核。 [体验](../../inkgap--e9485e--p04/evidence/results.png) [审查](../../inkgap--e9485e--p04/docs/reviews/)
+- [信件复核 · Letter Review](../../letter-review--7e32a9--p13/) · 已完成。规范化去重分层留出、真实多项式朴素贝叶斯、独立校准和可加词项贡献 [审查](../../letter-review--7e32a9--p13/REVIEW.md)
 - [Margin Compass](../../margin-compass--993475da--p11/) · V1。
 - [附标落点师](../../markseat--52f415bb--p15/) · 已登记。从已知 GPOS 锚点和轮廓训练回归模型，隔离同源复合字形并对照几何基线
 - [名录对簿](../../match-folio--33bd978d--p12/) · 研发与独立审查通过。从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定 [体验](../../match-folio--33bd978d--p12/evidence/sample-history.csv) [审查](../../match-folio--33bd978d--p12/reviews/README.md)

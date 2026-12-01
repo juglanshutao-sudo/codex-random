@@ -1866,6 +1866,20 @@
     "path": "lenticular-proof--2791--p16"
   },
   {
+    "title": "信件复核 · Letter Review",
+    "summary": "规范化去重分层留出、真实多项式朴素贝叶斯、独立校准和可加词项贡献",
+    "category": "E",
+    "status": "已完成",
+    "source": "letter-review--7e32a9--p13/project.json",
+    "source_sha256": "ee74baf26da491a12650006992952ddb446f184faf4ef0e36dc53b358d56862f",
+    "project_id": "20261202-7e32a9-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "run": "python -B letter_review.py --tsv examples/synthetic.tsv",
+    "batch_id": "20261202-7e32a9",
+    "path": "letter-review--7e32a9--p13"
+  },
+  {
     "title": "Level Loop · 水准手簿复核",
     "summary": "按原始测站行归算高差，分别检查全路线与相邻已知基点之间的闭合差，以整毫米累计距离配分保持各个控制高程。",
     "category": "F",
