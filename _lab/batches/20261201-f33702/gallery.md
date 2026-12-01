@@ -14,7 +14,7 @@
 
 核验不规则时序保留点，实测在线切段的成本及时间坐标敏感性。有理数斜率约束、有向捷径图、固定预算极小极大动态规划和全子集小样本基线。
 
-项目树 `067d59d1faa2`
+项目树 `68c3cb6f833e`
 
 [运行说明](../../../knot-budget--f33702--p01/README.md) · [演示](../../../knot-budget--f33702--p01/README.md) · [验证材料](../../../knot-budget--f33702--p01/evidence) · 审查记录待补 · [迭代记录](../../../knot-budget--f33702--p01/docs/stages.md) · [项目元数据](../../../knot-budget--f33702--p01/project.json)
 
@@ -26,7 +26,7 @@
 
 热传导研究者比较熔化界面定位方法。一维焓有限体积与两套连续相似解对照，分开网格误差与温区偏差。
 
-项目树 `d2ef90c52a67`
+项目树 `fbc3b967bb27`
 
 [运行说明](../../../stefan-front--f33702--p02/README.md) · [演示](../../../stefan-front--f33702--p02/data/summary.json) · 审查记录待补 · [迭代记录](../../../stefan-front--f33702--p02/docs/stages.md) · [项目元数据](../../../stefan-front--f33702--p02/project.json)
 
@@ -34,13 +34,15 @@
 
 ## P03 · [Alphabetic Press](../../../alphabetic-press--f33702--p03/)
 
-基础系统 · 目录已保存，状态待补
+基础系统 · 审查中
 
-编码研究者在必须保持符号字典顺序时测量二叉前缀码的额外期望长度。区间 DP 求最优有序前缀树，和无序 Huffman 下界、权重平衡式有序切分对照，扫描排列与尖峰。
+编码研究者在必须保持符号字典顺序时测量二叉前缀码的额外期望长度。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举。
 
-项目树 `a0da66051b47`
+项目树 `bfe37f027cf9`
 
-审查记录待补
+[运行说明](../../../alphabetic-press--f33702--p03/README.md) · [演示](../../../alphabetic-press--f33702--p03/evidence/summary.json) · [验证材料](../../../alphabetic-press--f33702--p03/evidence) · 审查记录待补 · [迭代记录](../../../alphabetic-press--f33702--p03/docs/stages.md) · [项目元数据](../../../alphabetic-press--f33702--p03/project.json)
+
+在项目目录运行 <code>python3 press.py compare examples/weights.json</code>
 
 ## P04 · [Periapsis Bench](../../../periapsis-bench--f33702--p04/)
 
@@ -48,7 +50,7 @@
 
 研究高偏心率椭圆近拱点的求解误差如何影响真近点角与位置。。以精确二进制输入和 90 位十进制参考解，对照两种 Newton 初值、二分和残差提前停止。。
 
-项目树 `26f252a82307`
+项目树 `f84c0d3a84c5`
 
 [运行说明](../../../periapsis-bench--f33702--p04/README.md) · [演示](../../../periapsis-bench--f33702--p04/evidence/periapsis.png) · [验证材料](../../../periapsis-bench--f33702--p04/evidence) · 审查记录待补 · [迭代记录](../../../periapsis-bench--f33702--p04/docs/stages.md) · [项目元数据](../../../periapsis-bench--f33702--p04/project.json)
 
@@ -56,19 +58,27 @@
 
 ## P05 · [Tie Ledger](../../../tie-ledger--f33702--p05/)
 
-实用独立软件 · 目录已保存，状态待补
+实用独立软件 · 审查中
 
-排练资料编辑核对 MusicXML 谱面的连音线是否真正连接同一发声音高并跨小节闭合。分别追踪声音 tie 与印刷 tied 的起终事件，匹配同音、延续与同时同音的歧义，生成每条链的证据。
+核对 MusicXML 中声音与印刷延音线的跨小节完整性。按分数时点与发声音高匹配独立的声音和印刷端点，保留重叠同音的歧义。
 
-项目树 `10c9f9368c41`
+项目树 `76c42193622a`
 
-审查记录待补
+[运行说明](../../../tie-ledger--f33702--p05/README.md) · [演示](../../../tie-ledger--f33702--p05/evidence/arpeggio.json) · [验证材料](../../../tie-ledger--f33702--p05/evidence) · 审查记录待补 · [迭代记录](../../../tie-ledger--f33702--p05/docs/stages.md) · [项目元数据](../../../tie-ledger--f33702--p05/project.json)
 
-## P06 · Service Almanac
+在项目目录运行 <code>python3 -B tie_ledger.py examples/33k-Tie-Types.xml</code>
 
-实用独立软件 · 已登记，待保存
+## P06 · [Service Almanac](../../../service-almanac--f33702--p06/)
 
-公交数据编辑比对两日服务与过午夜班次。GTFS 周历叠加例外日期，同时区分服务日与民用日首站发车，追溯跨午夜迁移、频率班的确定数与估计区间。
+实用独立软件 · reviewed
+
+公交数据编辑核查同一份 GTFS 中的节假日及跨午夜始发变化。覆写周历的日期例外、机构时区的民用日映射、确定及相位不确定频率窗口的首站计数。
+
+V3 + V2复验 · 项目树 `8ed0100f022d`
+
+[运行说明](../../../service-almanac--f33702--p06/README.md) · [演示](../../../service-almanac--f33702--p06/evidence/cairns-christmas.txt) · [验证材料](../../../service-almanac--f33702--p06/evidence) · [审查](../../../service-almanac--f33702--p06/docs/independent-review.md) · [迭代记录](../../../service-almanac--f33702--p06/docs/stages.md) · [项目元数据](../../../service-almanac--f33702--p06/project.json)
+
+在项目目录运行 <code>python -B almanac.py examples/cairns-20261201.zip 2026-12-04 2026-12-25</code>
 
 ## P07 · Quire Witness
 
