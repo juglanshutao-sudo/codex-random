@@ -10,7 +10,8 @@ import sqlite3
 import sys
 
 from ledger import fold
-from ofx_reader import read_document
+from ofx_reader import Account, read_document
+from fitid_trace import explain, print_trace
 
 APP = 0x53524C59  # SRLY
 COLUMNS = ["bankid", "branchid", "acctid", "accttype", "currency", "fitid", "root", "posted", "type", "amount", "name", "memo"]
@@ -58,7 +59,11 @@ def snapshot(db):
     for digest, name in db.execute("SELECT sha256, name FROM aliases ORDER BY sha256, name"):
         aliases.setdefault(digest, []).append(name)
     for digest, raw in db.execute("SELECT sha256, CAST(body AS BLOB) FROM documents ORDER BY sha256"):
-        yield digest, aliases[digest], *read_document(raw_checked(digest, raw))
+        try:
+            version, statements = read_document(raw_checked(digest, raw))
+        except ValueError as exc:
+            raise ValueError(f"archived source {digest} ({', '.join(aliases[digest])}): {exc}") from exc
+        yield digest, aliases[digest], version, statements
 
 
 def summary(report):
@@ -84,6 +89,11 @@ def main(argv=None):
     export = commands.add_parser("report", help="resolve the entire archive, writing results to stdout")
     export.add_argument("--format", choices=["summary", "csv", "json"], default="summary")
     export.add_argument("--require-clean", action="store_true", help="exit 3 if any chain is held, after writing the report")
+    trace = commands.add_parser("trace", help="explain all corrections and source observations tied to one FITID")
+    trace.add_argument("fitid")
+    trace.add_argument("--format", choices=["summary", "json"], default="summary")
+    for field in Account._fields:
+        trace.add_argument("--" + field, help="limit results to this exact account field")
     source = commands.add_parser("source", help="write the original OFX bytes to stdout")
     source.add_argument("sha256")
     args = parser.parse_args(argv)
@@ -101,6 +111,14 @@ def main(argv=None):
                 sys.stdout.buffer.write(raw_checked(args.sha256, row[0]))
                 return 0
             report = fold(snapshot(db))
+        if args.command == "trace":
+            filters = {f: getattr(args, f) for f in Account._fields if getattr(args, f) is not None}
+            result = explain(report, args.fitid, filters)
+            if args.format == "json":
+                print(json.dumps(result, indent=2, ensure_ascii=False))
+            else:
+                print_trace(result)
+            return 0
         if args.format == "json":
             print(json.dumps(report, indent=2, ensure_ascii=False))
         elif args.format == "csv":

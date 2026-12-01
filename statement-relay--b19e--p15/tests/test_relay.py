@@ -123,6 +123,72 @@ class Ledger(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("digest", result.stderr.lower())
 
+    def test_invalid_statement_dates_reject_and_roll_back_whole_batch(self):
+        self.cli("import", self.files[0])
+        baseline = self.report()
+        original = self.files[1].read_text()
+        cases = [("DTSTART", "20260201", "not-a-date"), ("DTEND", "20260214", "20261301"),
+                 ("DTASOF", "20260214", "20260230")]
+        for tag, value, invalid in cases:
+            with self.subTest(tag=tag):
+                bad = self.path / f"bad-{tag}.ofx"
+                bad.write_text(original.replace(f"<{tag}>{value}", f"<{tag}>{invalid}"))
+                result = self.cli("import", self.files[2], bad, ok=False)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(f"{bad.name}: statement #1:", result.stderr)
+                self.assertIn(tag, result.stderr)
+                self.assertEqual(self.report(), baseline)
+
+    def test_cycle_witnesses_exclude_downstream_changes_and_separate_cycles(self):
+        # a<->b leads through c to a second cycle x<->y, then an acyclic tail z.
+        links = [("a","b"),("b","a"),("c","b"),("x","c"),("x","y"),("y","x"),("z","y"),
+                 ("loop","loop")]
+        self.cli("import", self.custom([row(k,"2",k,t,"REPLACE") for k,t in links]))
+        holds = self.report()["holds"]
+        self.assertEqual(holds[0]["ids"], ["a","b","c","x","y","z"])
+        self.assertEqual([i["ids"] for h in holds for i in h["issues"] if i["code"] == "cycle"],
+                         [["a","b"],["x","y"],["loop"]])
+
+    def trace(self, fitid, *filters):
+        return json.loads(self.cli("trace", fitid, *filters, "--format", "json").stdout)["matches"]
+
+    def test_trace_separates_equal_fitids_and_accounts_for_each_revision(self):
+        self.cli("import", *self.files[:3])
+        matches = self.trace("C-7")
+        self.assertEqual([match["account"]["acctid"] for match in matches], ["0001","0002"])
+        match, = self.trace("C-8", "--acctid", "0001", "--branchid", "")
+        self.assertEqual(match["state"],"active")
+        self.assertEqual([(s["fitid"],s["change"],s["contribution"]) for s in match["revisions"]],
+                         [("C-7","-4.25","-4.25"), ("C-8","0.3","-3.95"), ("C-9","0.2","-3.75")])
+        observed = next(e for e in match["evidence"] if e["fitid"] == "C-8")
+        self.assertEqual(sorted((o["names"],o["position"]) for o in observed["variants"][0]["origins"]),
+                         [(["02-overlap.ofx"],2),(["03-final.ofx"],2)])
+        self.assertEqual(self.cli("trace", "C-7", "--bankid", "unknown", ok=False).returncode,2)
+
+    def test_trace_ignores_delete_payload_when_calculating_contribution(self):
+        self.cli("import", self.custom([row("x","10000000000000000000000000000","X"),
+                  row("y","0.0001","Y","x","REPLACE"), row("z","12","Z","y","DELETE")]))
+        match, = self.trace("z")
+        self.assertEqual(match["state"],"deleted")
+        self.assertEqual([(r["change"],r["contribution"]) for r in match["revisions"]],
+                         [("10000000000000000000000000000","10000000000000000000000000000"),
+                          ("-9999999999999999999999999999.9999","0.0001"),("-0.0001","0")])
+        self.assertEqual(match["evidence"][2]["variants"][0]["fields"]["TRNAMT"], "12")
+
+    def test_trace_held_variant_differences_and_missing_target(self):
+        self.cli("import", *self.files)
+        hold, = self.trace("P-9")
+        self.assertEqual(hold["state"], "held")
+        self.assertEqual(hold["revisions"], [])
+        self.assertEqual(hold["evidence"][0]["different_fields"], ["TRNAMT"])
+        self.assertEqual(sorted(len(v["origins"]) for v in hold["evidence"][0]["variants"]),[1,2])
+        orphan, = self.trace("MISSING")
+        self.assertEqual([(e["fitid"],len(e["variants"])) for e in orphan["evidence"]], [("MISSING",0),("X-1",1)])
+        self.assertEqual(orphan["issues"],[{"code":"missing-target","ids":["MISSING"]}])
+        summary = self.cli("trace", "P-9").stdout
+        for phrase in ["conflicting-fitid", "TRNAMT", "01-open.ofx", "04-review.ofx"]:
+            self.assertIn(phrase,summary)
+
     def test_report_without_database_does_not_create_one(self):
         self.assertNotEqual(self.cli("report", ok=False).returncode,0)
         self.assertFalse(self.db.exists())

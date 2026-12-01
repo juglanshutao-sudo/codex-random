@@ -44,7 +44,7 @@ def amount(text, tag):
     return fixed(Decimal(text))
 
 
-def posting(text, tag):
+def checked_date(text, tag):
     match = re.fullmatch(r"([0-9]{4})([0-9]{2})([0-9]{2})(?:([0-9]{2})([0-9]{2})([0-9]{2})(?:\.[0-9]{1,3})?(?:\[([+-]?[0-9]{1,2}(?:\.[0-9]+)?)(?::[^\[\]\s]+)?\])?)?", text)
     if not match:
         raise ValueError(f"unsupported {tag} date/time: {text}")
@@ -57,6 +57,7 @@ def posting(text, tag):
             raise ValueError("invalid offset")
     except ValueError as exc:
         raise ValueError(f"invalid {tag} date/time: {text}") from exc
+    return text
 
 
 def transaction(node):
@@ -70,7 +71,7 @@ def transaction(node):
         if len(fields.get(field, "")) > 255:
             raise ValueError(f"{field} exceeds 255 characters")
     for tag in {"DTPOSTED", "DTUSER", "DTAVAIL"} & fields.keys():
-        posting(fields[tag], tag)
+        checked_date(fields[tag], tag)
     fields["TRNAMT"] = amount(fields["TRNAMT"], "TRNAMT")
     if ("CORRECTFITID" in fields) != ("CORRECTACTION" in fields):
         raise ValueError("CORRECTFITID and CORRECTACTION must appear together")
@@ -139,13 +140,14 @@ def read_document(raw):
                 raise ValueError("CURDEF needs a three-letter currency code")
             balance = single(stmt, "LEDGERBAL")
             meta = {"account": key, "currency": currency, "balance": amount(leaf(balance, "BALAMT"), "BALAMT"),
-                    "asof": leaf(balance, "DTASOF"), "start": None, "end": None}
+                    "asof": checked_date(leaf(balance, "DTASOF"), "DTASOF"), "start": None, "end": None}
             trns = single(stmt, "BANKTRANLIST", required=False)
             rows = []
             if trns is not None:
                 if any(c.tag not in {"DTSTART", "DTEND", "STMTTRN"} for c in trns):
                     raise ValueError("unsupported BANKTRANLIST child")
-                meta.update(start=leaf(trns, "DTSTART"), end=leaf(trns, "DTEND"))
+                meta.update(start=checked_date(leaf(trns, "DTSTART"), "DTSTART"),
+                            end=checked_date(leaf(trns, "DTEND"), "DTEND"))
                 for position, trn in enumerate(trns.findall("STMTTRN"), 1):
                     try:
                         rows.append(transaction(trn))

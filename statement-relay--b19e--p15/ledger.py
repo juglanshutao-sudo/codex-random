@@ -6,6 +6,42 @@ import json
 from ofx_reader import fixed
 
 
+def cycle_groups(residual, children, parents):
+    """Kosaraju's two iterative traversals identify strongly connected groups."""
+    visited = set()
+    finished = []
+    for seed in residual:
+        if seed in visited:
+            continue
+        visited.add(seed)
+        stack = [(seed, iter(children[seed]))]
+        while stack:
+            key, followers = stack[-1]
+            for follower in followers:
+                if follower in residual and follower not in visited:
+                    visited.add(follower)
+                    stack.append((follower, iter(children[follower])))
+                    break
+            else:
+                finished.append(key)
+                stack.pop()
+    groups = []
+    for seed in reversed(finished):
+        if seed not in visited:
+            continue
+        visited.remove(seed)
+        group = {seed}
+        stack = [seed]
+        while stack:
+            predecessors = parents[stack.pop()] & visited
+            visited.difference_update(predecessors)
+            group.update(predecessors)
+            stack.extend(predecessors)
+        if len(group) > 1 or seed in children[seed]:
+            groups.append(sorted(group))
+    return sorted(groups)
+
+
 def classify(nodes, variants, children, parents):
     issues = []
 
@@ -37,7 +73,8 @@ def classify(nodes, variants, children, parents):
             if not indegree[follower]:
                 ready.append(follower)
     if len(order) < len(nodes):
-        flag("cycle", *sorted(k for k in nodes if indegree[k]))
+        for group in cycle_groups({k for k in nodes if indegree[k]}, children, parents):
+            flag("cycle", *group)
     return issues, order
 
 

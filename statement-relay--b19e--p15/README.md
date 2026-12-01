@@ -31,6 +31,19 @@ python3 relay.py --db demo.sqlite report --format json > audit.json
 python3 relay.py --db demo.sqlite source SHA256_FROM_AUDIT > original.ofx
 ```
 
+## 查询一笔交易的来龙去脉
+
+```sh
+python3 relay.py --db demo.sqlite trace C-7
+python3 relay.py --db demo.sqlite trace C-8 --acctid 0001 --format json
+python3 relay.py --db demo.sqlite trace P-9
+python3 relay.py --db demo.sqlite trace MISSING
+```
+
+以 C-7 查询会分别列出 USD 和 EUR 账户。在 0001 的更正链中，原扣款 −4.25、第一次更正 +0.30、第二次更正 +0.20，最终有效金额为 −3.75。每一步的 change 表示对该笔净额的调整，contribution 表示调整后该笔在账本中的金额。DELETE 将贡献清零。trace 按更正引用顺序排列有效链，下载日期和文件名顺序不会改变结果。[逐步计算与来源实录](evidence/trace-clean.txt)
+
+P-9 的两个工资版本都会列出，different_fields 标出 TRNAMT，三个来源位置可逐个回看。缺失的 MISSING 没有自己的观察记录，相关 X-1 仍提供其更正所指的 ID。待查链不计算每步净额。支持 `--bankid`、`--branchid`、`--acctid`、`--accttype` 的精确文本筛选；查询空分支用 `--branchid ''`。无匹配时返回 2。[两个金额的核对实录](evidence/trace-conflict.txt)
+
 ## 输入与判定
 
 - 支持 UTF-8 XML 银行入账报表子集：OFXHEADER 200、VERSION 201 或 220、SECURITY NONE；一个或多个成功的 BANKMSGSRSV1/STMTTRNRS。账户键由 BANKID、可选 BRANCHID、ACCTID、ACCTTYPE 组成，保留前导零。账户的 ACCTKEY 是校验字段。数据库保存原件，含账户资料，应按原始对账单管理。
@@ -50,4 +63,4 @@ python3 tools/make_examples.py
 
 复现实验含 6 种导入顺序、断链补齐、原件重放、事务回滚和十进制边界。独立验算程序只调用 CLI，从源 XML 逐条重读并与 JSON 的全部观察位置及值对照，再用人工真值检验 CSV 和净发生额。公开规范 §11.14.1 的两笔示例事实独立重建为 [参考报表](examples/reference/section-11-14-1.ofx)，结果为 USD −500.00，规范样例的银行余额是 200.29。
 
-[设计、参照与版本记录](docs/development.md) · [测试结果](evidence/tests-v1.txt) · [逐条独立验算](evidence/audit-v1.txt) · [DTD 验证](evidence/dtd-v1.txt) · [MIT 许可](LICENSE)
+[设计、参照与版本记录](docs/development.md) · [V3 测试结果](evidence/tests-v3.txt) · [逐条独立验算](evidence/audit-v1.txt) · [DTD 验证](evidence/dtd-v1.txt) · [MIT 许可](LICENSE)
