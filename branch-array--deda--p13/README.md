@@ -31,19 +31,34 @@ python3 -B branch_array.py import reopened.db journal.json
 
 `joined` 的值是 `[22,19,25]`。也可用 `python3 -B branch_array.py import demo.db examples/roster.json` 一次导入完整演示。import 可从 `-` 读取标准输入，并把整批事件追加给现有档案。任一事件失败则整批回滚。并行写入由 SQLite 事务串行化，等待上限 15 秒。输出为 JSON；输入无效或数据库错误返回 2，缺少冲突裁决返回 3。空历史尚无可以导出的初始化事件。
 
+## 找变动与决定来源
+
+```sh
+python3 -B branch_array.py import roster.db examples/roster.json
+python3 -B branch_array.py diff roster.db desk final
+python3 -B branch_array.py explain roster.db final 2
+python3 -B branch_array.py batch roster.db examples/queries.json
+```
+
+比较前台方案与最后版本，差异为 `[2,3)` 的 5→6 和 `[7,8)` 的 2→8。查询 final 的第 2 格会列出 day=2、desk=5、floor=6，最终值为 6，决定类型是 `resolved`。第 6 格两方都改成 4，类型是 `both`。explain 归因于该版本的直接编辑或合并，必要时可沿输出的来源版本继续追查。编辑的 `inherited` 按实际值判定，也涵盖显式重写相同值。
+
+batch 接收一个非空只读查询列表，支持 show、graph、bases、preview、diff、explain 和 export。每个查询写成数组，参数与单独命令相同，结果保持输入顺序。整批固定在同一个 SQLite 读事务，只重放一次日志。响应含重放条数和最后版本名。无效查询返回错误及序号。写入后开启下一批即可看到新历史。
+
 ## 语义与成本
 
 - 单边改变保留改变，两边同值保留该值，两边相异且均异于基准产生冲突。一次合并必须恰好为所有冲突下标提供整数。裁决可以取任一整数。冲突区间右端不含，按下标递增。
 - `bases` 列出双方的所有最佳共同祖先。双亲历史可能产生多个最佳者，此时在 `preview` 或 merge 的 `base` 指定你要采用的候选。不同基准可能改变合并结果。传入更早但已被共同后继覆盖的祖先会报错。
-- 不可变二叉树在点更新时最多复制从根到该叶的一条路径，时间与新增节点都是 O(log n)（单元素为常数）。整形数组可为空。多点提交逐项应用，同一提交中重复下标会报错。结构共享以对象身份判断，独立改回相同值仍会按值核对。
-- 合并树遍历最坏 O(n)，冲突裁决另外需要 O(k log n) 才能写入 k 个槽位。基准验证遍历可达父图。每次 CLI 使用当前日志重建历史，整个日志必须适合内存。操作计数只测合并树。该格式保存操作、父边和裁决，未包含压缩快照、插入/删除或远程协作。
+- 不可变二叉树在点更新时最多复制从根到该叶的一条路径，时间与新增节点都是 O(log n)（单元素为常数）。整形数组可为空。多点提交逐项应用，同一提交中重复下标会报错。进程内按整型叶值和有序子节点对象对使用弱引用表去重，键相等由 Python 字典精确核对。两次独立重建的同形同值子树也共用对象。该表会增加建树成本，随本次重放结束而释放。
+- 合并树遍历最坏 O(n)，冲突裁决另外需要 O(k log n) 才能写入 k 个槽位。基准验证遍历可达父图。每次启动 CLI 仍使用当前日志重建历史，整个日志及查询结果必须适合内存。多个 batch 之间没有缓存。树访问计数分别测量 diff 和 merge；端到端查询另以子进程墙钟计时。该格式保存操作、父边和裁决，未包含压缩快照、插入/删除或远程协作。
 
 ## 复现与来源
 
 ```sh
 python3 -B probe.py
+python3 -B compare_diff.py
+python3 -B compare_queries.py
 python3 -B -m unittest -v
 python3 -B demo.py
 ```
 
-[立项假设与三份实际查阅的参照](docs/design.md) · [实验原始数据](evidence/v0.jsonl) · [逐命令演示记录](evidence/demo.jsonl) · [测试输出](evidence/tests.txt) · [轮次记录](docs/rounds.md)。样例、源码、日志均为原创。本项目采用 [MIT 许可证](LICENSE)。
+[立项假设与三份实际查阅的参照](docs/design.md) · [实验原始数据](evidence/v0.jsonl) · [逐命令演示记录](evidence/demo.jsonl) · [V3 测试输出](evidence/v3-tests.txt) · [版本差异对照](evidence/v3-diff.jsonl) · [只读批查询对照](evidence/v3-reopen.jsonl) · [轮次记录](docs/rounds.md)。样例、源码、日志均为原创。本项目采用 [MIT 许可证](LICENSE)。

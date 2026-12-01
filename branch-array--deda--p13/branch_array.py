@@ -20,8 +20,47 @@ def decode(raw):
     return json.loads(raw, object_pairs_hook=unique)
 
 
+READ_FIELDS = {"show": ("version",), "graph": (), "bases": ("left", "right"),
+               "preview": ("base", "left", "right"), "export": (),
+               "diff": ("before", "after"), "explain": ("version", "index")}
+
+
+def read_json(path):
+    raw = sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8")
+    return decode(raw)
+
+
+def query(history, events, request):
+    if not isinstance(request, list) or not request or not isinstance(request[0], str):
+        raise Error("query must be [operation, ...arguments]")
+    name, *args = request
+    if name not in READ_FIELDS or len(args) != len(READ_FIELDS[name]):
+        raise Error(f"unknown read operation or incorrect arguments: {name!r}")
+    if name == "show":
+        return flatten(history.require(*args))
+    if name == "diff":
+        return history.diff(*args)
+    if name == "explain":
+        version, index = args
+        if isinstance(index, str):
+            index = int(index)
+        return history.explain(version, index)
+    if name == "export":
+        return events
+    if name == "graph":
+        return [dict(id=v, parents=ps) for v, ps in history.parents.items()]
+    if name == "bases":
+        return history.bases(*args)
+    out = history.preview(*args)
+    return dict(conflicts=out.conflicts, visits=out.visits, identity_decided_cells=out.skipped_cells)
+
+
 def execute(args):
     write = args.cmd in ("import", "apply")
+    if args.cmd == "batch":
+        requests = read_json(args.file)
+        if not isinstance(requests, list) or not requests:
+            raise Error("batch expects a nonempty list of queries")
     uri = Path(args.db).resolve().as_uri() + ("?mode=rwc" if write else "?mode=ro")
     with closing(sqlite3.connect(uri, uri=True, timeout=15)) as conn, conn:
         if write:
@@ -35,27 +74,21 @@ def execute(args):
             event = decode(raw)
             history.apply(event)
             events.append(event)
-        if args.cmd == "diff":
-            return history.diff(args.before, args.after)
-        if args.cmd == "explain":
-            return history.explain(args.version, int(args.index))
-        if args.cmd == "export":
-            return events
-        if args.cmd == "graph":
-            return [dict(id=v, parents=ps) for v,ps in history.parents.items()]
-        if args.cmd == "show":
-            return flatten(history.require(args.version))
-        if args.cmd == "bases":
-            return history.bases(args.left,args.right)
-        if args.cmd == "preview":
-            out = history.preview(args.base,args.left,args.right)
-            return dict(conflicts=out.conflicts, visits=out.visits,
-                        identity_decided_cells=out.skipped_cells)
+        if args.cmd == "batch":
+            results = []
+            for i, request in enumerate(requests, start=1):
+                try:
+                    results.append(query(history, events, request))
+                except ValueError as exc:
+                    raise Error(f"query {i}: {exc}") from exc
+            return dict(replayed_events=len(events), snapshot_last=events[-1]["id"] if events else None,
+                        results=results)
+        if args.cmd in READ_FIELDS:
+            return query(history, events, [args.cmd, *(getattr(args, f) for f in READ_FIELDS[args.cmd])])
         if args.cmd == "apply":
             incoming = [decode(args.event)]
         else:
-            raw = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
-            incoming = decode(raw)
+            incoming = read_json(args.file)
             if not isinstance(incoming,list) or not incoming:
                 raise Error("import expects a nonempty JSON array of events")
         for index, event in enumerate(incoming):
@@ -72,8 +105,7 @@ def execute(args):
 def main():
     parser = argparse.ArgumentParser(description="版本化整数数组：重放、分叉、审查冲突与合并")
     commands = parser.add_subparsers(dest="cmd", required=True)
-    formats = {"import": ("file",), "apply": ("event",), "show": ("version",),
-               "graph": (), "diff": ("before","after"), "explain": ("version","index"), "bases": ("left","right"), "preview": ("base","left","right"), "export": ()}
+    formats = {"import": ("file",), "apply": ("event",), "batch": ("file",), **READ_FIELDS}
     for name, fields in formats.items():
         sub = commands.add_parser(name)
         sub.add_argument("db", help="SQLite 档案路径")
