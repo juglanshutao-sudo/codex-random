@@ -151,6 +151,39 @@ def interval(left, right, normal, reference, tolerance):
     return step
 
 
+def affine_fit(planes, tolerance):
+    """Index [column,row,k] to DICOM patient coordinates, checked at all corners."""
+    if len(planes) < 2 or any(len(p["members"]) != 1 for p in planes):
+        return {"available": False, "reason": "requires distinct ordered singleton planes"}
+    records = [p["members"][0] for p in planes]
+    first, last = records[0], records[-1]
+    if any(r["shape"] != first["shape"] for r in records):
+        return {"available": False, "reason": "varying dimensions"}
+    origin = first["patient_position_mm"]
+    step = [(end-start)/(len(records)-1) for start,end in zip(origin,last["patient_position_mm"])]
+    def axes(record):
+        dy,dx = record["pixel_spacing_mm"]
+        return ([dx*v for v in record["row_axis"]], [dy*v for v in record["column_axis"]])
+    x,y = axes(first)
+    maximum = 0.
+    witness = None
+    height,width = first["shape"]
+    for k,r in enumerate(records):
+        actual_x,actual_y = axes(r)
+        for i,j in ((0,0),(width-1,0),(0,height-1),(width-1,height-1)):
+            residual = [origin[n]+k*step[n]-r["patient_position_mm"][n]
+                        +i*(x[n]-actual_x[n])+j*(y[n]-actual_y[n]) for n in range(3)]
+            error = math.hypot(*residual)
+            if witness is None or error > maximum:
+                maximum, witness = error, {"file":r["file"],"index":[i,j,k]}
+    result = {"available":maximum <= tolerance, "max_corner_error_mm":maximum, "witness":witness}
+    if result["available"]:
+        result["column_row_slice_to_patient_mm"] = [[x[n],y[n],step[n],origin[n]] for n in range(3)] + [[0,0,0,1]]
+    else:
+        result["reason"] = "corner residual exceeds tolerance"
+    return result
+
+
 def audit_stack(group, records, options, colliding_uids):
     records = sorted(records, key=lambda r: (r["sop_uid"], r["file"]))
     ref = records[0]
@@ -173,6 +206,7 @@ def audit_stack(group, records, options, colliding_uids):
         stack["issues"].append("grid_mismatch")
     planes = plane_groups(records, normal, options.mm)
     stack["planes"] = planes
+    stack["affine_fit"] = affine_fit(planes, options.mm)
     gaps = [b["center_mm"] - a["center_mm"] for a, b in pairwise(planes)]
     spacing = options.expected_mm if options.expected_mm is not None else (median(gaps) if gaps else None)
     stack["spacing_reference_mm"] = spacing

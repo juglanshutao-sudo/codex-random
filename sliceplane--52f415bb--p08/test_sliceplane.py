@@ -83,6 +83,20 @@ class Workflow(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     read_geometry(file,str(file))
 
+    def test_affine_patient_frame_and_rejection(self):
+        for k in range(3):
+            write_slice(self.work / str(k),60+k,(2*k,5+.25*k,9),
+                        PixelSpacing=[.8,.6])
+        fit=self.invoke(self.work, expected=1)["stacks"][0]["affine_fit"]
+        self.assertTrue(fit["available"])
+        self.assertEqual(fit["column_row_slice_to_patient_mm"],
+                         [[0,0,2,0],[.6,0,.25,5],[0,.8,0,9],[0,0,0,1]])
+        write_slice(self.work / "1",61,(2,5.75,9),PixelSpacing=[.8,.6])
+        bad=self.invoke(self.work,expected=1)["stacks"][0]["affine_fit"]
+        self.assertFalse(bad["available"])
+        self.assertNotIn("column_row_slice_to_patient_mm",bad)
+        self.assertAlmostEqual(bad["max_corner_error_mm"],.5)
+
     def test_tolerance_chain_is_ambiguous(self):
         for i, x in enumerate([0, 0.009, 0.018, 2]):
             write_slice(self.work / str(i), i + 20, (x, 0, 0))
