@@ -107,9 +107,11 @@ def inspect(raw, single_lane=False):
     intervals = []
     for start, end in blocks(lines, header_end):
         tag = lines[start]
-        if re.match(r"NOTE(?:[ \t]|$)", tag) or tag.rstrip(" \t") in {"STYLE", "REGION"}:
-            continue
         has_id = "-->" not in tag and start + 1 < end and "-->" in lines[start + 1]
+        if re.match(r"NOTE(?:[ \t]|$)", tag):
+            continue
+        if not has_id and tag.rstrip(" \t") in {"STYLE", "REGION"}:
+            continue
         row = start + int(has_id)
         cue = tag if has_id else ""
         line = lines[row]

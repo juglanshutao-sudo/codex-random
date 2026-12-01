@@ -39,6 +39,12 @@ class Workflow(unittest.TestCase):
         self.assertEqual(json.loads(self.cli("plan", self.output))["edits"], [])
         self.cli("check", self.output)
 
+    def test_block_names_can_identify_cues(self):
+        self.source.write_text("WEBVTT\n\nSTYLE\n00:00.000 --> 00:01.000\nfirst\n\nREGION\n00:01,000-->00:02.000\nsecond\n")
+        report = json.loads(self.cli("check", self.source, "--json", expected=1))
+        self.assertEqual(report["cues"], 2)
+        self.assertEqual([e["line"] for e in json.loads(self.cli("plan", self.source))["edits"]], [8])
+
     def test_semantic_errors_are_manual(self):
         path = ROOT / "examples/manual.vtt"
         report = json.loads(self.cli("check", path, "--json", expected=1))
