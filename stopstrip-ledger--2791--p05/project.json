@@ -12,11 +12,13 @@
   "inputs_outputs": "挡距和动作→打印操作卡、实际秒数与差异",
   "project_path": "stopstrip-ledger--2791--p05",
   "title": "暗房试条账",
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "独立复验中",
   "exploratory": false,
   "demo": "examples/thirds.svg",
   "run": "bash verify.sh",
-  "validation_evidence": "evidence/print-check.txt",
-  "v1_source_commit": "d626ee8d3ad92fafc515e4ae85ed62a7bb9d201f"
+  "validation_evidence": "evidence/v3/print-proof.txt",
+  "v1_source_commit": "d626ee8d3ad92fafc515e4ae85ed62a7bb9d201f",
+  "verified_source_commit": "e685c1ec8bf90f416fcd1321e4896e270f39ea1a",
+  "review": "reviews/review_methods.md"
 }

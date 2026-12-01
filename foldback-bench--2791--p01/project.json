@@ -12,11 +12,13 @@
   "inputs_outputs": "合成波形和速比→频率响应、误差表、WAV",
   "project_path": "foldback-bench--2791--p01",
   "title": "Foldback Bench 折返音台",
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "独立复验中",
   "exploratory": true,
-  "demo": "results/two-tone-linear.wav",
+  "demo": "results/bandwidth.png",
   "run": "python bench.py run --out OUTPUT",
   "validation_evidence": "results/verdict.json",
-  "v1_source_commit": "ddcf113df921458ec79301fa17d0c0a4565892e8"
+  "v1_source_commit": "ddcf113df921458ec79301fa17d0c0a4565892e8",
+  "verified_source_commit": "331dfdb2ffb93d98e7b905fae37b405854fce7fd",
+  "review": "reviews/review_methods.md"
 }

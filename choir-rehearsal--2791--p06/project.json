@@ -12,11 +12,13 @@
   "inputs_outputs": "乐谱→练习 MIDI、排练时间线",
   "project_path": "choir-rehearsal--2791--p06",
   "title": "合唱分谱台",
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "独立复验中",
   "exploratory": false,
-  "demo": "demo/first-entry/lane-001.mid",
+  "demo": "demo/section-b/lane-001.mid",
   "run": "python choir.py export examples/rehearsal.musicxml OUTPUT",
-  "validation_evidence": "evidence/v1-java.txt",
-  "v1_source_commit": "02e79eae75d50e9683e0d69654f18bae025f3876"
+  "validation_evidence": "evidence/v3-finale.txt",
+  "v1_source_commit": "02e79eae75d50e9683e0d69654f18bae025f3876",
+  "verified_source_commit": "e433cbf2ab15f1b7311b994088f1340725cdbce3",
+  "review": "reviews/field-compatibility.md"
 }
