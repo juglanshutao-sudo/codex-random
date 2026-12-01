@@ -12,7 +12,8 @@ from pathlib import Path
 
 MAGIC = b"SHCUT01\n"
 RECORD = struct.Struct(">qq")   # signed score and unique signed ID, both 64-bit
-METHODS = ("full", "merge", "bound")
+METHODS = ("full", "merge", "bound")  # original registered study
+ALL_METHODS = (*METHODS, "hybrid")
 
 
 def rank(row):
@@ -46,9 +47,15 @@ def write_archive(path, shards, page_size):
                 for row in rows:
                     out.write(RECORD.pack(*row))
             out.flush()
+            written = out.tell()
             os.link(tmp, path)  # exclusive publish, no partially written archive
         finally:
             tmp.unlink(missing_ok=True)
+    return {"records_checked": len(seen), "shards": len(children),
+            "order_pairs_checked": len(seen) - len(children),
+            "directory_bytes_written": len(MAGIC) + 8 + len(header),
+            "payload_bytes_written": len(seen) * RECORD.size,
+            "archive_bytes_written": written}
 
 
 @dataclass(frozen=True)
@@ -176,12 +183,42 @@ def upper_bound(reader, k, quantum):
     return result, cert
 
 
+def hybrid(reader, k, quantum):
+    """Order unread page bounds and known row keys in the same priority queue."""
+    page_event, row_event = 0, 1
+    min_id = -(1 << 63)
+    frontier = []
+    buffers = {}
+    for sid, shard in enumerate(reader.archive.shards):
+        # Every record ranks at or after this optimistic (negative score, id).
+        optimistic = ((-shard.maximum // quantum) * quantum, min_id)
+        heapq.heappush(frontier, (optimistic, page_event, sid))
+    result = []
+    while frontier:
+        key, event, sid = heapq.heappop(frontier)
+        if event == page_event:
+            buffers[sid] = iter(reader.page(sid))
+        else:
+            result.append((-key[0], key[1]))
+            if len(result) == k:
+                return result, {"reason": "settled_kth_key", "kth": result[-1]}
+        row = next(buffers[sid], None)
+        if row is not None:
+            heapq.heappush(frontier, (rank(row), row_event, sid))
+        elif reader.remaining(sid):
+            # The last emitted key lower-bounds all successors in this sorted shard.
+            heapq.heappush(frontier, (key, page_event, sid))
+    return result, {"reason": "exhausted"}
+
+
 def query(archive, k, quantum=1, method="bound", trace=False):
-    if k < 1 or quantum < 1 or method not in METHODS:
-        raise ValueError("k and quantum must be positive; choose full, merge or bound")
+    if k < 1 or quantum < 1 or method not in ALL_METHODS:
+        raise ValueError("k and quantum must be positive; choose full, merge, bound or hybrid")
     reader = Reader(archive, trace)
     if method == "bound":
         result, cert = upper_bound(reader, k, quantum)
+    elif method == "hybrid":
+        result, cert = hybrid(reader, k, quantum)
     elif method == "merge":
         result, cert = merge(reader, k)
     else:
@@ -199,13 +236,26 @@ def query(archive, k, quantum=1, method="bound", trace=False):
 def csv_shards(source):
     groups = defaultdict(list)
     table = csv.DictReader(source)
-    if not {"shard", "score", "id"}.issubset(table.fieldnames or []):
+    columns = table.fieldnames or []
+    if len(columns) != len(set(columns)):
+        raise ValueError("duplicate CSV column")
+    if not {"shard", "score", "id"}.issubset(columns):
         raise ValueError("CSV requires shard,score,id")
     for row in table:
+        if None in row or None in row.values():
+            raise ValueError(f"wrong column count at line {table.line_num}")
         if not row.get("shard"):
             raise ValueError(f"missing shard at line {table.line_num}")
         groups[row["shard"]].append((int(row["score"]), int(row["id"])))
     return groups
+
+
+def pack_csv(csv_path, archive_path, page_size):
+    with csv_path.open(encoding="utf-8", newline="") as stream:
+        groups = csv_shards(stream)
+        source_bytes = stream.buffer.tell()
+    stats = write_archive(archive_path, groups, page_size)
+    return {"input_bytes_read": source_bytes, **stats}
 
 
 def main():
@@ -219,14 +269,12 @@ def main():
     search.add_argument("archive", type=Path)
     search.add_argument("--k", type=int, required=True)
     search.add_argument("--quantum", type=int, default=1)
-    search.add_argument("--method", choices=METHODS, default="bound")
+    search.add_argument("--method", choices=ALL_METHODS, default="bound")
     search.add_argument("--trace", action="store_true")
     args = parser.parse_args()
     try:
         if args.cmd == "pack":
-            with args.csv.open(encoding="utf-8", newline="") as stream:
-                groups = csv_shards(stream)
-            write_archive(args.archive, groups, args.page_size)
+            print(json.dumps(pack_csv(args.csv, args.archive, args.page_size), indent=2))
         else:
             with args.archive.open("rb", buffering=0) as stream:
                 print(json.dumps(query(Archive(stream), args.k, args.quantum,
