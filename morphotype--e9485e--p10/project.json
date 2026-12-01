@@ -20,6 +20,13 @@
     "evidence/v2/browser.txt",
     "evidence/v3/browser.txt"
   ],
-  "status": "review_pending",
-  "version": "V3"
+  "status": "研发与独立评审通过",
+  "version": "V3",
+  "reviewed_code_commit": "7a9072da8bf3d260c1b88633ee88cca3301b8494",
+  "core_mechanism": "双场 Gray–Scott 数值演进、确定性原创构图、可编辑局部无通量屏障与墨色映射。",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p16.md"
+  ],
+  "demo": "evidence/ui/desktop.png"
 }
