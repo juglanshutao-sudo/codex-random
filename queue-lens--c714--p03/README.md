@@ -66,3 +66,5 @@ python3 -B plot_study.py evidence observer-bias.png
 - [60 条完整原始轨迹](evidence/study/traces.zip)
 - [各次测量指标](evidence/study/replicates.csv) 与 [逐状态到达数、停留时长](evidence/study/histograms.csv)
 - [与理论稳态分布的逐格比较](evidence/study/poisson-calibration.csv) 和 [数值结论](evidence/study/summary.json)
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)

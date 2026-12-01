@@ -15,3 +15,7 @@ Built the exact conditional, exact finite-B order statistics, Wilson, independen
 After freezing V1, specified the [tie and control predictions](tie-protocol.md) before running either condition. Added both reproducible exports and an audit CLI that reads the exported data without importing the experiment implementation. It recomputes the binomial order law with a separate SciPy binomial API and verifies the Monte Carlo mean/SE from recorded intervals. Added a corruption test and a near-boundary Wilson test. Switched Wilson inclusion to exact arithmetic in the truth parameter, with the normal quantile rounded to binary precision. Made plotted symbols at overlapping points individually visible.
 
 Ran the two follow-up commands from the README, followed by `python -B audit.py evidence/main evidence/tie evidence/control`, `python -B -m unittest -v`, and an isolated default replay with byte comparison of all four output files. All 236 summaries reconstructed across the three exports, the six tests passed, and the default replay was byte-identical. Inspected the rendered plot after changing the symbols. [Test output](../evidence/test-v3.txt) · [Audit output](../evidence/audit.txt) · [Observed counterexample](ties.md).
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `1df8ae1d9e72b810c78f87cd899eea21fc7981ed`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

@@ -38,3 +38,5 @@ python audit.py my-study my-ties my-control
 ```
 
 The audit reopens all four exported files, checks the expected rows, independently reconstructs the finite-B law via binomial survival probabilities, and rebuilds simulated coverage and precision from the recorded endpoints.
+
+[独立审查、反例与复验记录](docs/independent-review/README.md)
