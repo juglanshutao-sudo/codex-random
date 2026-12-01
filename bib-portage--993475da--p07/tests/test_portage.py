@@ -142,6 +142,26 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(p.returncode, 2)
         self.assertIn('preserving string redefinitions', p.stderr)
 
+    def test_bibtex_command_whitespace(self):
+        records = ['@ string{v="Chapter"}', '@\npreamble{"Header"}',
+                   '@ misc{x,author={Able Fox},title=v,year=2024}',
+                   '@\nmisc{y,author={Bo Gale},title={Y},year=2024}']
+        self.put("master.bib", "\n".join(records))
+        for index, cited in enumerate(("x", "*")):
+            bundle = f"bundle-{index}"
+            self.put("full.aux", f"\\citation{{{cited}}}\n\\bibstyle{{plain}}\n\\bibdata{{master}}\n")
+            self.put("subset.aux", f"\\citation{{{cited}}}\n\\bibstyle{{plain}}\n\\bibdata{{{bundle}/references}}\n")
+            result = subprocess.run([sys.executable, CLI, "full.aux", "-o", bundle],
+                                    cwd=self.root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for name in ("full", "subset"):
+                res = subprocess.run(["bibtex", name], cwd=self.root, capture_output=True)
+                self.assertEqual(res.returncode, 0, res.stdout)
+            self.assertEqual((self.root / "full.bbl").read_bytes(), (self.root / "subset.bbl").read_bytes())
+            saved = (self.root / bundle / "references.bib").read_text()
+            self.assertTrue(all(record in saved for record in records[:3]))
+            self.assertEqual(records[3] in saved, cited == "*")
+
     def test_texlive_examples(self):
         bib = subprocess.check_output(['kpsewhich','xampl.bib'], text=True).strip()
         shutil.copyfile(bib, self.root/'library.bib')

@@ -35,7 +35,7 @@ SPACE = b' \t\r\n\f'
 WORD = re.compile(rb'[^\x00-\x20"#%\'(),={}]+')
 KEY = re.compile(rb'[^\x00-\x20,}]+')
 PAREN_KEY = re.compile(rb'[^\x00-\x20,})]+')
-HEAD = re.compile(rb'@([A-Za-z][A-Za-z0-9_:.+-]*)[\t\r\n ]*([{(])')
+HEAD = re.compile(rb'@[\t\r\n ]*([A-Za-z][A-Za-z0-9_:.+-]*)[\t\r\n ]*([{(])')
 ASCII_FOLD = str.maketrans('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')
 
 
