@@ -1,0 +1,77 @@
+======================================================================
+ERROR: test_unavailable_budgets (test_replay.PhysicalReplay.test_unavailable_budgets) (values=[1, 1, 2, 5], budget=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_replay.py", line 56, in test_unavailable_budgets
+    atlas.replay_witness(atlas.analyze(values, 2), budget)
+    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'atlas' has no attribute 'replay_witness'
+
+======================================================================
+ERROR: test_unavailable_budgets (test_replay.PhysicalReplay.test_unavailable_budgets) (values=[1], budget=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_replay.py", line 56, in test_unavailable_budgets
+    atlas.replay_witness(atlas.analyze(values, 2), budget)
+    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'atlas' has no attribute 'replay_witness'
+
+======================================================================
+ERROR: test_unavailable_budgets (test_replay.PhysicalReplay.test_unavailable_budgets) (values=[1, 1, 1, 1, 1, 1, 1, 1, 1], budget=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_replay.py", line 56, in test_unavailable_budgets
+    atlas.replay_witness(atlas.analyze(values, 2), budget)
+    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'atlas' has no attribute 'replay_witness'
+
+======================================================================
+ERROR: test_unavailable_budgets (test_replay.PhysicalReplay.test_unavailable_budgets) (values=[1], budget=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_replay.py", line 56, in test_unavailable_budgets
+    atlas.replay_witness(atlas.analyze(values, 2), budget)
+    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'atlas' has no attribute 'replay_witness'
+
+======================================================================
+ERROR: test_write_budget_and_run_count (test_replay.PhysicalReplay.test_write_budget_and_run_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_replay.py", line 33, in test_write_budget_and_run_count
+    self.assertEqual(atlas.disk_verify(doc, max_bytes=42)["shortest"]["written"], 15)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: disk_verify() got an unexpected keyword argument 'max_bytes'
+
+======================================================================
+FAIL: test_forged_consistent_hash (test_replay.PhysicalReplay.test_forged_consistent_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_replay.py", line 21, in test_forged_consistent_hash
+    self.assertEqual(good.returncode, 0, good.stderr)
+AssertionError: 2 != 0 : usage: atlas.py [-h] {plan,verify} ...
+atlas.py: error: unrecognized arguments: --replay-disk
+
+
+======================================================================
+FAIL: test_replay_requires_attached_receipt (test_replay.PhysicalReplay.test_replay_requires_attached_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_replay.py", line 61, in test_replay_requires_attached_receipt
+    self.assertIn("receipt", proc.stderr)
+AssertionError: 'receipt' not found in 'usage: atlas.py [-h] {plan,verify} ...\natlas.py: error: unrecognized arguments: --replay-disk\n'
+
+======================================================================
+FAIL: test_witness_replay (test_replay.PhysicalReplay.test_witness_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_replay.py", line 46, in test_witness_replay
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 2 != 0 : usage: atlas.py [-h] {plan,verify} ...
+atlas.py: error: argument command: invalid choice: 'replay-witness' (choose from plan, verify)
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.589s
+
+FAILED (failures=3, errors=5)
