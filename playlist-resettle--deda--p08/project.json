@@ -1,0 +1,14 @@
+{
+  "id": "20261201-deda2bae-P08",
+  "slot": "P08",
+  "batch_id": "20261201-deda2bae",
+  "name": "歌单迁移簿",
+  "category": "C",
+  "main_user_action": "预演旧歌单、逐行裁决冲突，再次搬动后重开导出歌单",
+  "core_mechanism": "旧根映射和最长连续路径后缀排名，保留同分候选，导出前重扫和回读",
+  "entry": "resettle.py",
+  "run": "python3 resettle.py --help",
+  "demo": "python3 examples/demo.py",
+  "evidence": ["evidence/v0.txt", "evidence/v1.txt"],
+  "status": "V1 ready for independent review"
+}

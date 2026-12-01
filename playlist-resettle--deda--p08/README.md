@@ -1,0 +1,39 @@
+# 歌单迁移簿
+
+硬盘换了盘符、NAS 目录重排之后，用旧 M3U/M3U8 和新的文件树找回歌单。扫描按原始行号呈现结果，含重复曲目、候选路径和匹配依据。人工选择可另存，之后再导出。
+
+## 五分钟试跑
+
+需要 Python 3.10+ 与支持硬链接的本地输出文件系统。实测 Linux、Python 3.12.14；仅使用标准库。以下命令在本目录运行。
+
+```sh
+python3 examples/demo.py
+python3 resettle.py --help
+```
+
+演示在临时目录合成四个不同的一秒 WAV，加载 examples/old.m3u8，处理第 6 行冲突，然后将整库搬到另一目录，重开歌单并读取全部本地 PCM。结束后会清理临时文件。
+
+## 恢复自己的歌单
+
+```sh
+python3 resettle.py scan old.m3u8 ./新曲库 scan.json --old-root 'M:\Music'
+python3 resettle.py show scan.json
+python3 resettle.py choose scan.json 6 '现场/合奏.wav' reviewed.json
+python3 resettle.py export reviewed.json ./新曲库 ./新曲库/旅途.m3u8
+python3 resettle.py verify ./新曲库/旅途.m3u8 ./新曲库
+```
+
+第 6 行和候选名为演示值，实际请照 show 的行号与完整候选填写。多个冲突可接续 choose，每次写新的 JSON；无冲突可直接 export scan.json。请使用尚不存在的输出文件名及已存在的父目录。JSON 存有原歌单路径，分享前可检查内容。
+
+优先采用旧根映射或相对路径全匹配，再比较从文件名往上的连续路径分量，忽略大小写与 Unicode 组合形式差异。唯一最高分自动选中；同分阻止导出；没有同名文件会标记 missing，此时先补全文件再 scan。扫描跳过符号链接。复开期间更换目录位置无碍，只需向 export 传入新的库根；候选发生变化需重扫。
+
+默认读 UTF-8（可带 BOM），旧 M3U 可指定 `--encoding cp1252` 或 `--encoding gbk`。保留注释、空行和 HTTP(S) 流；输出 UTF-8/LF，路径相对于输出歌单，须与库一起搬动。流地址不联网验证。针对本地曲目列表，拒绝 HLS。仅验证路径存在，不判断音频版本、标签或内容哈希。
+
+## 源码和证据
+
+- [实现与命令入口](resettle.py)
+- [实际需求、三个参照与验收设计](docs/research.md)
+- [V0 可执行探查](evidence/probe.py) · [原始输出](evidence/v0.txt)
+- [V1 命令行演示](examples/demo.py) · [实测输出](evidence/v1.txt)
+
+本目录代码、示例歌单、脚本生成的合成音频及自编说明均采用 [MIT 许可](LICENSE)。参照来源保留原许可。
