@@ -1,0 +1,13 @@
+{
+  "id": "20261201-7ef6eccb27-P03",
+  "name": "方向平均的盲区",
+  "category": "F",
+  "use": "Compare bearings across the compass seam and opposing mixtures, then decide whether to report a direction.",
+  "mechanism": "Unit-vector averaging, resultant-length abstention, paired errors and coverage across fixed mixtures and noise.",
+  "status": "in_review",
+  "version": "V1",
+  "keywords": ["directional statistics", "circular mean", "abstention", "compass"],
+  "run": "python compass.py estimate examples/seam.json",
+  "demo": ["examples/seam.json", "examples/opposing.json", "evidence/v1/coverage.png"],
+  "evidence": ["PREREGISTRATION.md", "evidence/v0_trials.csv", "evidence/v1/trials.csv", "evidence/v1/summary.json", "evidence/v1/grid.csv", "evidence/refs_output.txt", "evidence/verify.txt"]
+}
