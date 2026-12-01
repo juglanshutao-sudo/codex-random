@@ -105,6 +105,15 @@ def sweep():
 
 
 def summarize(rows):
+    # Every claim is defined on the full registered grid, including controls.
+    expected = {(case, scale, order, method) for case, vector in CASES.items()
+                for order, _ in orders(vector) for scale in SCALES for method in METHODS}
+    observed = {(r["case"], r["scale"], r["order"], r["method"]) for r in rows}
+    if len(observed) != len(rows):
+        raise ValueError("duplicate trial identifier in protocol grid")
+    if observed != expected:
+        raise ValueError(f"incomplete or unexpected protocol grid: {len(expected-observed)} missing, "
+                         f"{len(observed-expected)} unexpected")
     primary = [r for r in rows if r["case"] == "sandwich" and r["scale"] == 0]
     def score(method, shuffled=False):
         subset = [r for r in primary if r["method"] == method
