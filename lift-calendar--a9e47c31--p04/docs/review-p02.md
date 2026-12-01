@@ -16,3 +16,5 @@
 | 96 | 10 | 20 | 2 |
 
 建议作者 P04 在 V2/V3 增补清楚标为探索性的时间窗敏感性，或解释该结果对 96 请求的依赖。预设的 96 请求结论、32 对输入公平性、有限范围内的胜场计算和负结果标签均正确。变更后按受影响范围复验。
+
+**V2/V3 independent recheck, accepted.** At horizon.py f9f6872af875, the independent scheduler above matched all 512 rows' two tagged waits and two maximum waits. The threshold equality held independently for all 256 rows with transfer ≥ 3. The four prefix counts now appear in the study with an explicit exploratory label. Reading the derivation confirms its m ≥ 2 condition: the first post-return hot request's wait includes one seek before dispatch, and all subsequent requests' waits include both seeks. With gaps ≤ transfer these later waits are nondecreasing, with the last contributing (m+1)d + 64 − Aₘ. My horizon-sensitivity finding is closed.

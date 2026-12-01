@@ -9,10 +9,23 @@
   "core_mechanism": "等隐私比约束下对称 Warner 与不对称强迫应答通道的精确二项风险、裁剪偏差与不合规敏感性",
   "inputs_outputs": "人群比例、随机协议和样本量→分层均方误差与反例",
   "project_path": "veil-survey--a9e47c31--p03",
-  "title": "veil-survey",
+  "title": "帷幕问卷 · Veil Survey",
   "claim_event_id": "4080fff5-481f-4706-9a4f-67faf9d986bc",
   "research": true,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "已登记",
-  "version": "立项"
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "run": "python3 veil.py --help",
+  "demo": "evidence/comparison.txt",
+  "review": "docs/review-p01.md",
+  "reviews": [
+    "docs/review-p01.md",
+    "docs/review-p02.md",
+    "docs/review-p04.md"
+  ],
+  "value_evidence": "PROTOCOL.md",
+  "format": "Python CLI／精确有限样本实验",
+  "review_baseline": "542b45f",
+  "summary": "等隐私水平的随机应答机制为何会在裁剪估计后反转风险排名。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
 }
