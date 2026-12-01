@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reports": [
+    "examples/accession.xml"
+  ],
+  "objects": 3,
+  "review": 2,
+  "pass": 1,
+  "messages": 2,
+  "groups": [
+    {
+      "signature": "21d52f5c56540bc5cc5eae4a4e3efafc206e19e9e39d3dd9c44a18f64b6569b3",
+      "module": "ASCII-hul",
+      "severity": "error",
+      "id": "ASCII-HUL-1",
+      "example_text": "Invalid character",
+      "occurrences": 2,
+      "objects": 2
+    }
+  ]
+}
