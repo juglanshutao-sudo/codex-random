@@ -48,3 +48,8 @@ python3 footfall.py --size 24 16 --world examples/tilted.pgw locate 400005 38000
 | RFC 7946，第 3.1.6、3.1.9、4 节。阅读外环方向、跨日界线及 WGS84 经纬度约定。 | 导出保证闭环、逆时针与经度在前。V1 对需要裁切的图幅给出错误，原生坐标仍可查询。[规范](https://www.rfc-editor.org/rfc/rfc7946.html) |
 
 [阶段记录和独立工具对照](STAGES.md) · [实际 GDAL 原始读数](evidence/v1-gdal.txt) · [测试输出](evidence/v1-tests.txt)
+
+
+### 精确交接边界坐标
+
+在命令之间传递坐标时，从 `inspect` 的 `outer_corners_xy_decimal` 或 `pixel` 的 `xy_decimal` 复制两个十进制字符串交给 `locate`。这些字段保留投影坐标的全部有效数字，即使像元边长带小数且原点坐标很大，恰落在分界线上的点也依旧归属正确。数值字段可用于一般 GIS 展示，通常会被读取为二进制双精度。

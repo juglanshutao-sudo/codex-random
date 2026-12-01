@@ -44,6 +44,21 @@ class FootfallTests(unittest.TestCase):
         self.assertEqual(abs(twice_area)/2,6.5*24*16)
         self.assertFalse(self.rot.hit(*self.rot.locate(399999,3800020))["inside"])
 
+    def test_serialized_coordinates_preserve_cell_ownership(self):
+        self.world.write_text("0.7305077563724\n0.0018297406152\n-0.00206412533\n"
+                              "-0.73076538942167\n356789.2257384911\n4621567.7815643787\n")
+        args = ["--size", "2900", "2200", "--world", self.world]
+        _, info, _ = self.run_cli(*args, "inspect")
+        for label, expected in [("UL", [0, 0]), ("UR", None), ("LR", None), ("LL", None)]:
+            with self.subTest(label=label):
+                _, hit, _ = self.run_cli(*args, "locate", *info["outer_corners_xy_decimal"][label])
+                self.assertEqual(hit["cell_col_row"], expected)
+        for col, expected in [("400.49999999999999", [400, 131]), ("400.5", [401, 131]),
+                              ("400.50000000000001", [401, 131])]:
+            _, proj, _ = self.run_cli(*args, "pixel", col, "130.5")
+            _, hit, _ = self.run_cli(*args, "locate", *proj["xy_decimal"])
+            self.assertEqual(hit["cell_col_row"], expected)
+
     def test_half_open_edges_exact(self):
         for col, row, cell in [
             ("-0.5","-0.5",[0,0]), ("0.5","1.5",[1,2]),

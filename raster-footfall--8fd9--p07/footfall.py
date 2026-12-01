@@ -2,7 +2,7 @@
 """图幅落界：从中心坐标形式的 world file 检查栅格定位。"""
 import argparse
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, localcontext
 from fractions import Fraction
 import json
 import math
@@ -21,17 +21,30 @@ class InputError(ValueError):
     pass
 
 
-def number(token):
+def number(token, *, map_coordinate=False):
     token = token.strip()
-    if len(token) > 100 or not NUMBER.fullmatch(token):
+    if len(token) > (1024 if map_coordinate else 100) or not NUMBER.fullmatch(token):
         raise InputError(f"需要有限十进制数，收到 {token[:100]!r}")
     try:
         dec = Decimal(token)
     except InvalidOperation as exc:
         raise InputError("无法解析十进制数") from exc
-    if abs(dec.as_tuple().exponent) > 200 or abs(dec.adjusted()) > 100:
-        raise InputError("输入指数超出支持范围（有效量级 10^-100 至 10^100）")
+    limit = 400 if map_coordinate else 100
+    if abs(dec.as_tuple().exponent) > 2 * limit or abs(dec.adjusted()) > limit:
+        raise InputError(f"输入指数超出支持范围（有效量级 10^-{limit} 至 10^{limit}）")
     return Fraction(dec)
+
+
+def decimal_pair(point):
+    """Emit finite decimal map coordinates without binary64 boundary rounding."""
+    result = []
+    for value in point:
+        with localcontext() as context:
+            # Inputs are finite decimals; this bounds both integer and fractional digits.
+            context.prec = len(str(abs(value.numerator))) + value.denominator.bit_length() + 2
+            decimal = Decimal(value.numerator) / Decimal(value.denominator)
+            result.append(format(decimal, "f"))
+    return result
 
 
 def gdal_json(image):
@@ -192,6 +205,7 @@ def cli(argv=None):
         crs = (args.crs or "未指定").upper()
         if args.action == "inspect":
             result = grid.inspect()
+            result["outer_corners_xy_decimal"] = {k: decimal_pair(v) for k, v in result["outer_corners_xy"].items()}
             result.update({"crs": crs, "axis_order": "x,y", "world_file": str(world)})
             if args.image and "geoTransform" in metadata:
                 reference = metadata["geoTransform"]
@@ -205,12 +219,12 @@ def cli(argv=None):
         elif args.action == "geojson":
             result = grid.geojson(crs)
         else:
-            point = tuple(number(v) for v in args.point)
+            point = tuple(number(v, map_coordinate=args.action == "locate") for v in args.point)
             if args.action == "pixel":
                 colrow, xy = point, grid.xy(*point)
             else:
                 colrow, xy = grid.locate(*point), point
-            result = dict(crs=crs, xy=xy, **grid.hit(*colrow))
+            result = dict(crs=crs, xy=xy, xy_decimal=decimal_pair(xy), **grid.hit(*colrow))
         print(json.dumps(result, default=json_number, allow_nan=False, indent=2, ensure_ascii=False))
     except (InputError, OSError, UnicodeError, subprocess.TimeoutExpired, OverflowError) as exc:
         print(f"图幅落界：{exc}", file=sys.stderr)
