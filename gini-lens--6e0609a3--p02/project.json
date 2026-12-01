@@ -1,0 +1,16 @@
+{
+  "id": "gini-lens--6e0609a3--p02",
+  "title": "小样本基尼系数实验室",
+  "kind": "统计模拟 / 探索研究",
+  "owner": "6e0609a3/P02",
+  "version": "V1",
+  "status": "awaiting-independent-review",
+  "directory": "gini-lens--6e0609a3--p02",
+  "purpose": "估计轻尾、重尾和零膨胀小样本中的基尼系数校正风险",
+  "interaction": "输入收入，复算个案；调整重复数与种子，生成配对误差及偏差图",
+  "mechanism": "排序差分的删一刀切，解析真值、配对模拟和零分母敏感性对照",
+  "form": "Python CLI、可复现研究数据和静态统计图",
+  "keywords": ["Gini", "bias", "Pareto", "jackknife", "Monte Carlo"],
+  "sources": ["gini.py", "study.py", "render.py"],
+  "evidence": ["evidence/v0-tests.txt", "evidence/canonical/run.json", "evidence/canonical/replicates.npz", "evidence/canonical/bias-atlas.png", "evidence/seed-check.json"]
+}
