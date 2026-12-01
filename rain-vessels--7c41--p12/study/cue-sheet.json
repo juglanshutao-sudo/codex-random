@@ -1,0 +1,52 @@
+{
+  "source_master_sha256": "415784c9deffdad6b55e1456de8dbbe33198a5d988c61013b64af04f576d2b81",
+  "source_seed": 24617,
+  "rate": 24000,
+  "source_frames": [
+    304800,
+    376800
+  ],
+  "source_interval_s": [
+    12.7,
+    15.7
+  ],
+  "source_onsets": 39,
+  "max_reconstruction_error_lsb": 0.4999999283079569,
+  "panel_gain": 1,
+  "fade_ms": 10,
+  "panels": [
+    {
+      "component": "full",
+      "start_frame": 0,
+      "end_frame": 72000,
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "rms": 0.07709210119513173
+    },
+    {
+      "component": "ring",
+      "start_frame": 82080,
+      "end_frame": 154080,
+      "start_s": 3.42,
+      "end_s": 6.42,
+      "rms": 0.04083067220725764
+    },
+    {
+      "component": "bubble",
+      "start_frame": 164160,
+      "end_frame": 236160,
+      "start_s": 6.84,
+      "end_s": 9.84,
+      "rms": 0.06452796073754709
+    },
+    {
+      "component": "spray",
+      "start_frame": 246240,
+      "end_frame": 318240,
+      "start_s": 10.26,
+      "end_s": 13.26,
+      "rms": 0.010368247324320148
+    }
+  ],
+  "study_sha256": "51b78c6ddbba50463908ed0bd0bffe322144fa1ae6ee12284e38f7b1a02706cf"
+}
