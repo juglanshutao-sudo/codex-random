@@ -12,14 +12,35 @@
   "main_user_action": "编写具名日周期并查询含负起点的闭区间，必要时追溯两条冲突规则",
   "core_mechanism": "广义 CRT 合并、原始规则最小冲突见证、整数序列计数及按秩分页",
   "inputs_outputs": "周期 JSON 和查询边界 → 同余类、命中日与数目或冲突凭证",
-  "keywords": ["历算", "广义中国剩余定理", "日周期", "精确计数"],
+  "keywords": [
+    "历算",
+    "广义中国剩余定理",
+    "日周期",
+    "精确计数"
+  ],
   "format": "Python CLI",
-  "version": "1.0",
-  "status": "v1_ready_for_review",
+  "version": "3.0",
+  "status": "v3_ready_for_revalidation",
   "entrypoint": "almanac.py",
   "commands": {
     "demo": "python3 -B almanac.py examples/calendar-round.json --from 1900-01-01 --to 2120-01-01",
-    "verify": "python3 -B probe.py && python3 -B -m unittest -v && sha256sum -c evidence/v1.sha256"
+    "verify": "python3 -B probe.py && python3 -B -m unittest -v && python3 -B round_check.py && sha256sum -c evidence/v3.sha256",
+    "named_demo": "python3 -B almanac.py --round \"4 Ajaw\" \"18 Sek\" --from 1960-01-01 --to 1979-12-31"
   },
-  "evidence": ["EVIDENCE.md", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/calendar-round.txt", "evidence/conflict.json", "evidence/big-window.json", "evidence/sympy.txt"]
+  "evidence": [
+    "EVIDENCE.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/calendar-round.txt",
+    "evidence/conflict.json",
+    "evidence/big-window.json",
+    "evidence/sympy.txt",
+    "evidence/v2-before.txt",
+    "evidence/v2-tests.txt",
+    "evidence/leap-conflict.txt",
+    "evidence/v3-tests.txt",
+    "evidence/round-check.txt",
+    "evidence/named-apollo.txt",
+    "evidence/named-conflict.json"
+  ]
 }

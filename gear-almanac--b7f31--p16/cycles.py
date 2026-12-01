@@ -8,6 +8,7 @@ class Rule:
     name: str
     phase: int
     period: int
+    source_at: str | None = None
 
     def __post_init__(self):
         if self.period < 1:

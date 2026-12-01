@@ -8,6 +8,7 @@ import re
 import sys
 
 from cycles import Conflict, Rule, combine
+from maya import DAY_NAMES, EPOCH, MONTHS, named_rules
 
 
 def integer(value):
@@ -66,7 +67,7 @@ def read_book(raw):
                 raise ValueError("name 须为可显示的非空名称")
             if name in names:
                 raise ValueError(f"重复名称 {name!r}")
-            rules.append(Rule(name, day(item["at"], epoch), integer(item["every"])))
+            rules.append(Rule(name, day(item["at"], epoch), integer(item["every"]), str(item["at"])))
             names.add(name)
         except ValueError as err:
             raise ValueError(f"规则 {index}：{err}") from err
@@ -86,9 +87,13 @@ def point(tick, epoch):
 
 def witness(result):
     left, right, divisor = result.left, result.right, result.divisor
+    def source(rule):
+        return {"name": rule.name, "at": rule.source_at or str(rule.phase),
+                "day": str(rule.phase), "every": str(rule.period)}
+
     return {
-        "left": {"name": left.name, "day": str(left.phase), "every": str(left.period)},
-        "right": {"name": right.name, "day": str(right.phase), "every": str(right.period)},
+        "left": source(left),
+        "right": source(right),
         "gcd": str(divisor),
         "difference": str(right.phase - left.phase),
         "remainder": str((right.phase - left.phase) % divisor),
@@ -123,8 +128,11 @@ def report(out):
     if out["status"] == "conflict":
         w = out["witness"]
         left, right = w["left"], w["right"]
+        origin = f"epoch     {out['epoch']}\n" if out["epoch"] else ""
         return (f"永久无交集    {left['name']} × {right['name']}\n"
-                f"周期 {left['every']} 与 {right['every']} 的公约数为 {w['gcd']}。\n"
+                f"{origin}{left['name']}    {left['at']}  (t={left['day']})\n"
+                f"{right['name']}    {right['at']}  (t={right['day']})\n"
+                f"周期 {left['every']} 与 {right['every']} 的最大公约数为 {w['gcd']}。\n"
                 f"锚点差 {right['day']} − ({left['day']}) = {w['difference']}，"
                 f"除以 {w['gcd']} 的余数为 {w['remainder']}。")
     w = out["window"]
@@ -145,8 +153,13 @@ def main():
     # This local arithmetic CLI accepts exact decimal coordinates of any length.
     if hasattr(sys, "set_int_max_str_digits"):
         sys.set_int_max_str_digits(0)
-    p = argparse.ArgumentParser(description="合成多个日周期，查询闭区间并解释冲突")
-    p.add_argument("book", help="UTF-8 JSON 规则文件，- 从标准输入读取")
+    p = argparse.ArgumentParser(
+        description="合成多个日周期，查询闭区间并解释冲突",
+        epilog="Tzolk’in：" + "、".join(DAY_NAMES) + "。Haab：" + "、".join(MONTHS) + "。")
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("book", nargs="?", help="UTF-8 JSON 规则文件，- 从标准输入读取")
+    source.add_argument("--round", nargs=2, metavar=("TZOLKIN", "HAAB"),
+                        help="用两条尤卡坦历名查询，如 --round '4 Ajaw' '18 Sek'")
     p.add_argument("--from", dest="start", required=True, help="闭区间起点，相对日或公历")
     p.add_argument("--to", dest="stop", required=True, help="闭区间终点，相对日或公历")
     p.add_argument("--offset", type=integer, default=0, help="跳过前几次命中，默认 0")
@@ -154,11 +167,21 @@ def main():
     p.add_argument("--json", action="store_true", help="输出机器可读 JSON")
     args = p.parse_args()
     try:
-        raw = sys.stdin.read() if args.book == "-" else Path(args.book).read_text(encoding="utf-8")
-        epoch, rules = read_book(raw)
+        if args.round:
+            epoch, rules = EPOCH, named_rules(*args.round)
+        else:
+            raw = sys.stdin.read() if args.book == "-" else Path(args.book).read_text(encoding="utf-8")
+            epoch, rules = read_book(raw)
         out = query(epoch, rules, day(args.start, epoch), day(args.stop, epoch),
                     args.offset, args.limit)
-        print(json.dumps(out, ensure_ascii=False, indent=2) if args.json else report(out))
+        if args.round:
+            out["calendar_round"] = {"tzolkin": args.round[0], "haab": args.round[1]}
+        if args.json:
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+        else:
+            if args.round:
+                print(f"历轮      {args.round[0]} · {args.round[1]}")
+            print(report(out))
     except (ValueError, OSError) as err:
         p.exit(2, f"历算输入错误：{err}\n")
 

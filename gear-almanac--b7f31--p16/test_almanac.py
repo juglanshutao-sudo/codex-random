@@ -68,7 +68,7 @@ class WorkflowTests(unittest.TestCase):
         for book, args, evidence in [
                 ("calendar-round", ["--from", "1900-01-01", "--to", "2120-01-01"], "calendar-round.txt"),
                 ("workshop", ["--from", "-50", "--to", "50", "--offset", "2", "--limit", "2", "--json"], "workshop.json"),
-                ("conflict", ["--from", "-40", "--to", "40", "--json"], "conflict.json"),
+                ("conflict", ["--from", "-40", "--to", "40", "--json"], "conflict-v2.json"),
                 ("workshop", ["--from", str(-10**40), "--to", str(10**40), "--limit", "0", "--json"], "big-window.json")]:
             with self.subTest(book=book, evidence=evidence):
                 process = cli(f"examples/{book}.json", *args)

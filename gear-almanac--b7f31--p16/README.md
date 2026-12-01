@@ -8,7 +8,18 @@
 python3 -B almanac.py examples/calendar-round.json --from 1900-01-01 --to 2120-01-01
 ```
 
-260 日与 365 日的周期每 18,980 日重合。以 2012-12-21 为已知锚点，此窗口的五个公历日依次为 1909-01-16、1961-01-03、2012-12-21、2064-12-08 和 2116-11-26。两次之间跨越的公历年数会受闰日影响。这个例子重现一组已知历轮组合，全部日期都从相同锚点投影。锚点及其历名见史密森学会教材第 8、10 页。[The Maya Calendar System](https://maya.nmai.si.edu/sites/default/files/resources/The%20Maya%20Calendar%20System.pdf)
+260 日与 365 日的周期每 18,980 日重合。以 2012-12-21 为已知锚点，此窗口的五个公历日依次为 1909-01-16、1961-01-03、2012-12-21、2064-12-08 和 2116-11-26。两次之间跨越的公历年数会受闰日影响。这个例子重现一组已知历轮组合，全部日期都从相同锚点投影。锚点及其历名见史密森学会教材第 8、9 页。[The Maya Calendar System](https://maya.nmai.si.edu/sites/default/files/resources/The%20Maya%20Calendar%20System.pdf)
+
+## 按历名查日期
+
+已知 Tzolk’in 数字和日名、Haab 月内日和月名时，可直接查询。下面输入的是公开算例给出的阿波罗 11 号登月当天的历名。1960–1979 年只有 1969-07-20 一次命中。[公开历算实例](https://www.russellcottrell.com/longCount/) · [NASA 任务纪要](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm)
+
+```sh
+python3 -B almanac.py --round "4 Ajaw" "18 Sek" --from 1960-01-01 --to 1979-12-31
+python3 -B almanac.py --round "4 Ajaw" "4 Kankin" --from -1 --to 1 --json
+```
+
+第二组历名本身无法相遇，输出指出两个周期的最大公约数为 5、相位差为 1。历轮模式固定以 2012-12-21 为第 0 日，接受 20 个尤卡坦日名和 19 个月名。运行 `--help` 可列出全部名称。大小写及直撇号、弯撇号和省略撇号视为相同拼写。Tzolk’in 数字取 1–13，Haab 常规月份日期取 0–19，Wayeb 取 0–4。公历相关性使用教材所列锚点，其他相关常数、长纪历和地域名称变体超出当前范围。[原始终端输出](evidence/named-apollo.txt) · [不可达名称对](evidence/named-conflict.json)
 
 ## 编写与查询
 
@@ -41,7 +52,7 @@ python3 -B almanac.py examples/workshop.json --from=-100000000000000000000000000
 | conflict | 任意窗口都无命中。witness 给出两条原始规则的名称、原始锚点、周期与余数 |
 | 退出码 2 | 输入无效，例如终点在起点之前、日期不存在、名称重复。诊断写入标准错误 |
 
-合法查询（包括冲突）退出码为 0。文本结果参见 [历轮示例](evidence/calendar-round.txt)，机器结果参见 [翻页例](evidence/workshop.json)、[冲突凭证](evidence/conflict.json) 与 [大整数空预览](evidence/big-window.json)。
+合法查询（包括冲突）退出码为 0。文本结果参见 [历轮示例](evidence/calendar-round.txt)，闰日冲突可查看 [保留源日期的见证](evidence/leap-conflict.txt)，机器结果参见 [翻页例](evidence/workshop.json)、[冲突凭证](evidence/conflict-v2.json) 与 [大整数空预览](evidence/big-window.json)。
 
 ## 为什么能快速合成
 
@@ -53,12 +64,13 @@ python3 -B almanac.py examples/workshop.json --from=-100000000000000000000000000
 
 ## 对照、复验与状态
 
-合成的是精确整数日周期；可变月份长度、随机事件、非整数天文周期和时分秒无法由单个恒定整数周期表达。V1 的历轮样例需要已知锚点。立项与参照、带日期的使用依据及开发阶段记录见 [研发记录](EVIDENCE.md)。
+合成的是精确整数日周期；可变月份长度、随机事件、非整数天文周期和时分秒无法由单个恒定整数周期表达。具名历轮模式从史密森学会公开锚点推算，通用 JSON 模式由文件自行设定原点。立项与参照、带日期的使用依据及开发阶段记录见 [研发记录](EVIDENCE.md)。
 
 ```sh
 python3 -B probe.py
 python3 -B -m unittest -v
-sha256sum -c evidence/v1.sha256
+python3 -B round_check.py
+sha256sum -c evidence/v3.sha256
 ```
 
 另有可选对拍，用 SymPy 1.14.0 环境执行 `python3 -B reference_check.py`。应用、样本和必做测试均可离线运行。项目样本、实现与测试为本项目编写；数学例题和历轮事实列有来源，未打包任何第三方代码、文字或图片。
