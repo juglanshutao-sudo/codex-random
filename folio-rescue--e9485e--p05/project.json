@@ -17,9 +17,13 @@
     "evidence/v3-acceptance.txt",
     "evidence/replicas.json"
   ],
-  "status": "review_pending",
+  "status": "研发与独立评审通过",
   "version": "V3",
   "core_mechanism": "按 OCFL 的版本状态与内容清单解析候选副本，边读取边核验原摘要，再按逻辑路径生成 BagIt 1.0 清单并原子发布。",
   "review": "docs/reviews/",
-  "demo": "evidence/replicas.json"
+  "demo": "evidence/replicas.json",
+  "reviewed_code_commit": "61e6f3678442047488f3c1a8ae6f5a3ab2c3939a",
+  "independent_reviews": [
+    "docs/reviews/p10.md"
+  ]
 }
