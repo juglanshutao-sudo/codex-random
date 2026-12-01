@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from experiment import run_study
+from experiment import run_numeric_study, run_study
 from graphs import FAMILIES, LABELS, Graph, family, relabel
 from numeric import compare_matrix
 from oracle import exact
@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("study", help="write the complete deterministic experiment to stdout as TSV")
+    commands.add_parser("numeric-study", help="measure 36 exact rational factorizations and write CSV")
     commands.add_parser("demo", help="print the two adversarial cases and exact small optima")
     trace = commands.add_parser("trace", help="inspect a built-in graph")
     trace.add_argument("family", choices=FAMILIES)
@@ -32,6 +33,9 @@ def main():
     numeric.add_argument("--method", choices=METHODS, default="natural")
     args = parser.parse_args()
     try:
+        if args.command == "numeric-study":
+            run_numeric_study(sys.stdout)
+            return
         if args.command == "numeric":
             matrix = json.loads(args.file.read_text(encoding="utf-8"))
             print(json.dumps(compare_matrix(matrix, args.method), indent=2))

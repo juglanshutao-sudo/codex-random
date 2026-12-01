@@ -21,6 +21,13 @@ class NumericEvidence(unittest.TestCase):
         self.assertEqual(result["exact_nnz"],5)
         self.assertEqual(result["vanished"],[[1,2]])
 
+    def test_numeric_study_replays_saved_cases(self):
+        run = subprocess.run([sys.executable, "-B", "fillfront.py", "numeric-study"],
+                             capture_output=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(len(run.stdout.splitlines()), 37)
+        self.assertEqual(run.stdout, Path("evidence/numeric-family.csv").read_bytes())
+
     def test_indefinite_matrix_halts_at_pivot(self):
         run=self.run_matrix([[1,2],[2,1]])
         self.assertEqual(run.returncode,2)

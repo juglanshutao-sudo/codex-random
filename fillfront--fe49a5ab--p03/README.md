@@ -75,4 +75,13 @@ python3 -B fillfront.py analyze /tmp/fillfront-cycle.json --exact
 
 运行 `python3 fillfront.py numeric examples/cancellation.json`，可将预测的因子非零项与精确有理 LDLᵀ 消元逐列对照。输入为 1 到 32 阶整系数对称正定矩阵，方法可选 natural、static 或 dynamic。输出使用原顶点号标出数值相消的位置，并列出对角主元。算法没有使用浮点容差。
 
+运行以下命令，从原图重新构造矩阵、实际计算所有精确分解，然后核对已保存的两个证据文件。
+
+```sh
+python3 -B fillfront.py numeric-study > /tmp/fillfront-numeric.csv
+cmp evidence/numeric-family.csv /tmp/fillfront-numeric.csv
+python3 -B fillfront.py numeric examples/cancellation.json > /tmp/fillfront-cancellation.json
+cmp evidence/numeric-cancellation.json /tmp/fillfront-cancellation.json
+```
+
 对树、环、方格与团链构造 A=I+L（L 为图拉普拉斯矩阵），12 个规模各试三种顺序，36 行的实际计数均等于结构预测。同一机制也可以查出预测和数值的分歧：示例矩阵有六个结构位置，第一个主元消去后余块的非对角项精确变成 0，只剩五个实际非零项。[逐例结果](evidence/numeric-family.csv) · [相消见证](evidence/numeric-cancellation.json)

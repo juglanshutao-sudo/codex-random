@@ -4,6 +4,7 @@ import csv
 import json
 
 from graphs import LABELS, family, relabel
+from numeric import compare_matrix
 from oracle import LIMIT, exact
 from symbolic import METHODS, eliminate
 
@@ -65,3 +66,22 @@ def run_study(stream):
                                          min_peak=opt["peak"]["value"] if opt else "",
                                          order=json.dumps(r.order, separators=(",", ":")),
                                          prediction={True: "supported", False: "refuted", None: ""}[prediction]))
+
+def run_numeric_study(stream):
+    """Build I + graph Laplacian and measure exact arithmetic for every order."""
+    sizes_by_family = {"tree": (2, 3, 4), "chain": (2, 3, 4),
+                       "cycle": (4, 6, 12), "grid": (2, 3, 4)}
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(("family", "size", "n", "method", "symbolic_nnz", "exact_nnz"))
+    for name, sizes in sizes_by_family.items():
+        for size in sizes:
+            graph = family(name, size)
+            matrix = [[int(i == j) for j in range(graph.n)] for i in range(graph.n)]
+            for u, v in graph.edges:
+                matrix[u][v] = matrix[v][u] = -1
+                matrix[u][u] += 1
+                matrix[v][v] += 1
+            for method in METHODS:
+                result = compare_matrix(matrix, method)
+                writer.writerow((name, size, graph.n, method,
+                                 result["symbolic_nnz"], result["exact_nnz"]))
