@@ -7,7 +7,7 @@ import sys
 from dataclasses import asdict, dataclass
 
 from po_catalog import load
-from printf_contract import bindings
+from printf_contract import InvalidBinding, bindings
 
 
 @dataclass(frozen=True, order=True)
@@ -18,7 +18,7 @@ class Finding:
     detail: str = ''
 
 
-def inspect(entry, count):
+def inspect(entry, count, template=None):
     findings = set()
     if 'fuzzy' in entry.flags:
         findings.add(Finding('fuzzy'))
@@ -28,12 +28,14 @@ def inspect(entry, count):
             findings.add(Finding('empty-form', slot))
     for slot in entry.forms.keys() - expected:
         findings.add(Finding('unexpected-form', slot))
-    if 'c-format' not in entry.flags or 'no-c-format' in entry.flags:
+    metadata = template if template and template.flags & {'c-format', 'no-c-format'} else entry
+    if 'c-format' not in metadata.flags or 'no-c-format' in metadata.flags:
         return findings
     try:
-        contracts = [bindings(entry.source)]
-        if entry.plural is not None:
-            contracts.append(bindings(entry.plural))
+        source = template or entry
+        contracts = [bindings(source.source)]
+        if source.plural is not None:
+            contracts.append(bindings(source.plural))
     except ValueError as exc:
         findings.add(Finding('format-review', detail=str(exc)))
         return findings
@@ -43,7 +45,8 @@ def inspect(entry, count):
         try:
             actual = bindings(translation)
         except ValueError as exc:
-            findings.add(Finding('format-review', slot, detail=str(exc)))
+            code = 'format-invalid' if isinstance(exc, InvalidBinding) else 'format-review'
+            findings.add(Finding(code, slot, detail=str(exc)))
             continue
         # Where the two source signatures differ, only diagnose a binding
         # incompatible with every source. The language determines slot meaning.
@@ -54,7 +57,8 @@ def inspect(entry, count):
             wanted = ' or '.join(sorted(x or 'absent' for x in choices))
             found = actual.get(arg, 'absent')
             code = 'format-argument'
-            if found == 'absent' and entry.plural is not None:
+            if (found == 'absent' and entry.plural is not None
+                    and all(t and t.endswith((':signed', ':unsigned')) for t in choices)):
                 # A language can encode a singleton count directly in its words.
                 code = 'omitted-plural-argument'
             findings.add(Finding(code, slot, arg, f'{wanted} → {found}'))
@@ -78,8 +82,9 @@ def location(entry):
 def compare(before, after, target=None, fail_removed=False):
     if before.language and after.language and before.language != after.language:
         raise ValueError(f'catalog languages differ: {before.language!r} and {after.language!r}')
-    old = {k: inspect(e, before.plural_count) for k, e in before.entries.items()}
-    new = {k: inspect(e, after.plural_count) for k, e in after.entries.items()}
+    targets = target.entries if target else {}
+    old = {k: inspect(e, before.plural_count, targets.get(k)) for k, e in before.entries.items()}
+    new = {k: inspect(e, after.plural_count, targets.get(k)) for k, e in after.entries.items()}
     keys = old.keys() | new.keys() | (target.entries.keys() if target else set())
     rows = []
     counts = dict.fromkeys(('added','removed','introduced','fixed','inherited','blocking'), 0)
@@ -104,7 +109,7 @@ def compare(before, after, target=None, fail_removed=False):
             if required:
                 record(key, 'introduced' if prev else 'inherited', Finding('required-key-missing'), bool(prev))
             continue
-        left, right = old.get(key, set()), set(new[key])
+        left, right = set(old.get(key, set())), set(new[key])
         if prev and 'c-format' in prev.flags and 'c-format' not in curr.flags:
             right.add(Finding('format-flag-removed'))
         if required:
