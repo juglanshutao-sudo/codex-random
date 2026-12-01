@@ -57,12 +57,24 @@ def main():
     check = sub.add_parser("verify", help="replay a saved certificate against the original worksheet")
     check.add_argument("worksheet", type=Path)
     check.add_argument("certificate", type=Path)
+    model = sub.add_parser("model", help="inspect and evaluate the checked finite interpretation")
+    model.add_argument("worksheet", type=Path)
+    model.add_argument("certificate", type=Path)
+    model.add_argument("--term", action="append", default=[], help="evaluate a ground term (repeatable)")
     opt = cli.parse_args()
     try:
         p = parse(opt.worksheet.read_text(encoding="utf-8"))
-        if opt.command == 'verify':
+        if opt.command in ('verify', 'model'):
             cert = json.loads(opt.certificate.read_text(encoding="utf-8"))
             proved = verify(p, cert)
+            if opt.command == 'model':
+                from interpretation import FiniteModel
+                model = FiniteModel(p, cert["classes"])
+                results = [(term, model.evaluate(term)) for term in opt.term]
+                print(model.describe())
+                for term, value in results:
+                    print(f"{term} = class {value}")
+                return 0
             print(f"Verified {len(p.queries)} queries, {len(proved)} proof steps and the finite model.")
             return 0
         if opt.certificate and opt.certificate.resolve() == opt.worksheet.resolve():
