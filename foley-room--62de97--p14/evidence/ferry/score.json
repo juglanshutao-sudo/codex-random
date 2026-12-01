@@ -1,0 +1,11 @@
+{"title":"末班渡船的钥匙","seed":1047,"cues":[
+{"id":"mist","voice":"rain","at":0,"ms":6700,"gain":0.27,"pan":-0.8,"pan_end":0.5},
+{"id":"iron","voice":"latch","from":"door.end","offset":-80,"ms":200,"gain":0.85,"pan":0.65},
+{"id":"boots1","voice":"foot","at":480,"ms":330,"gain":0.65,"pan":-0.8},
+{"id":"boots2","voice":"foot","from":"boots1.end","offset":190,"ms":400,"gain":0.85,"pan":-0.25},
+{"id":"boots3","voice":"foot","from":"boots2.end","offset":110,"ms":350,"gain":1.0,"pan":0.45},
+{"id":"door","voice":"hinge","from":"boots3.end","offset":160,"ms":930,"gain":0.6,"pan":0.45,"pan_end":0.9},
+{"id":"note","voice":"paper","from":"iron.end","offset":160,"ms":860,"gain":0.55,"pan":0.1},
+{"id":"boat","voice":"whistle","from":"note.end","offset":180,"ms":720,"gain":0.52,"pan":-0.65},
+{"id":"answer","voice":"bell","from":"boat.end","offset":210,"ms":1350,"gain":0.74,"pan":0.68}
+]}
