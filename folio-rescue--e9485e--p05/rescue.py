@@ -140,7 +140,7 @@ def inspect_content(root, relative, algo, writer):
     return {'digest':source_hash.hexdigest(), 'sha256':transfer_hash.hexdigest(), 'bytes':size}
 
 
-def recover(root, inv, version, inventory_hash, stage=None):
+def recover(root, inv, version, inventory_hash, stage=None, *, all_copies=False):
     algo = inv['digestAlgorithm']
     receipt = {'object_id':inv['id'], 'version':version, 'inventory_algorithm':algo,
                'inventory_digest':inventory_hash, 'status':'recoverable', 'content':[],
@@ -165,6 +165,8 @@ def recover(root, inv, version, inventory_hash, stage=None):
                 attempt.update(status='digest_mismatch', observed_digest=result['digest'])
                 continue
             attempt['status'] = 'verified'
+            if row['source'] is not None:
+                continue
             row.update(source=source, bytes=result['bytes'], sha256=result['sha256'])
             receipt['file_count'] += len(names)
             receipt['byte_count'] += result['bytes'] * len(names)
@@ -176,11 +178,17 @@ def recover(root, inv, version, inventory_hash, stage=None):
                     path = stage / 'data' / name
                     path.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(primary, path)
-            break
+            if not all_copies:
+                break
         if row['source'] is None:
             receipt['status'] = 'incomplete'
             receipt['unrecoverable'].extend(names)
     receipt['unrecoverable'].sort()
+    if all_copies:
+        attempts = [attempt for row in receipt['content'] for attempt in row['attempts']]
+        failed = [a['path'] for a in attempts if a['status'] != 'verified']
+        receipt['replica_audit'] = {'checked': len(attempts), 'verified': len(attempts) - len(failed),
+                                    'failed_sources': sorted(failed)}
     return receipt
 
 
@@ -227,7 +235,7 @@ def run(args):
     version = inv['head'] if args.version == 'head' else args.version
     require(version in inv['versions'], f'unknown version {version!r}; choose from {", ".join(keys)}')
     if args.command == 'check':
-        return recover(root, inv, version, inv_hash)
+        return recover(root, inv, version, inv_hash, all_copies=args.all_copies)
     dest = args.destination
     require(not os.path.lexists(dest), f'destination already exists: {dest}')
     target = dest.parent.resolve(strict=True) / dest.name
@@ -251,6 +259,8 @@ def main():
                        ('restore','verify source bytes and publish a new BagIt directory')]:
         sub = subs.add_parser(name, help=desc)
         sub.add_argument('object', type=Path, help='read-only OCFL object directory')
+        if name == 'check':
+            sub.add_argument('--all-copies', action='store_true', help='check every inventoried copy for the requested version')
         if name == 'restore':
             sub.add_argument('destination', type=Path, help='new directory in an existing parent')
         if name != 'versions':

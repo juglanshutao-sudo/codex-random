@@ -65,6 +65,21 @@ class RecoveryTests(unittest.TestCase):
                 self.assertEqual(set(entries), {'bagit.txt','bag-info.txt','recovery.json','manifest-sha256.txt'})
         self.assertIn(f"Payload-Oxum: {sum(map(len, expected.values()))}.3", (self.bag/'bag-info.txt').read_text())
 
+    def test_redundancy_audit_reports_bad_spare(self):
+        self.spare.write_bytes(b"latent damage")
+        ordinary = self.run_cli("check")
+        self.assertNotIn("replica_audit", ordinary)
+        audited = self.run_cli("check", "--all-copies")
+        self.assertEqual(audited["file_count"], ordinary["file_count"])
+        self.assertEqual(audited["byte_count"], ordinary["byte_count"])
+        self.assertEqual(audited["replica_audit"], {"checked": 3, "verified": 2,
+                         "failed_sources":["v002/bits/duplicate-01"]})
+        self.assertEqual(audited["status"], "recoverable")
+        self.first.unlink()
+        unusable = self.run_cli("check", "--all-copies", code=1)
+        self.assertEqual(unusable["replica_audit"]["verified"], 1)
+        self.assertEqual(len(unusable["unrecoverable"]), 2)
+
     def test_multiblock_sha256_aliases(self):
         content = bytes(range(253)) * 8701
         self.first.write_bytes(content)

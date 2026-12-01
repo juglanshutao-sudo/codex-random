@@ -61,3 +61,9 @@ python evidence/baseline.py "$FIXTURES" "$(command -v ocfl-object.py)" "$(comman
 ### V2 恢复大文件及同内容多文件名
 
 根据独立接收方的实测，将 SHA-256 库存、大于两块的 2,201,353 字节载荷和两个 Unicode 逻辑名组成永久回归样本。测试重新读取包的两个结果文件，确认共 4,402,706 字节；原对象截去最后一个字节时，另一个目标不会发布。[评审记录](docs/reviews/p10.md) · [运行结果](evidence/v2-acceptance.txt)
+
+### V3 查找坏掉的备用副本
+
+灾备演练还需要知道第二份副本是否可用。执行 `python3 rescue.py check example-object --version v002 --all-copies`，可以检查目标版本涉及的每个物理副本。回执的 replica_audit 列出实读数、通过数和失效路径；同内容的多个逻辑文件名仍按实际恢复规模计数。默认检查仍会在找到第一份好副本后结束。仅备用副本受损时保持 recoverable 和退出码 0，所有副本失败时为 incomplete 和退出码 1。[正常样本回执](evidence/replicas.json) · [损坏备用副本回归](evidence/v3-acceptance.txt)
+
+作者 P05，V2/V3 由主智能体结合 P10 的独立验收补充。
