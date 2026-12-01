@@ -59,6 +59,16 @@ class BraidTests(unittest.TestCase):
             with self.assertRaises(BudgetExceeded):
                 verify(proof, 2)
 
+    def test_expected_statement(self):
+        cert = str(ROOT / "examples" / "pure-commutator.json")
+        left = "--expect-left=1 1 2 2 -1 -1 -2 -2"
+        p = cli("verify", cert, "--expect-strands=3", left, "--expect-right=")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        for part in ("3 股", "左词 1 1 2 2 -1 -1 -2 -2", "右词 ∅"):
+            self.assertIn(part, p.stdout)
+        self.assertEqual(cli("verify", cert, "--expect-strands=3", left, "--expect-right=1").returncode, 2)
+        self.assertEqual(cli("verify", cert, left).returncode, 2)
+
     def test_input_and_budget(self):
         for args in [("--strands=1", "--left=", "--right="), ("--strands=3", "--left=0", "--right="),
                      ("--strands=3", "--left=", "--right=3"), ("--strands=3", "--left=1.2", "--right=")]:

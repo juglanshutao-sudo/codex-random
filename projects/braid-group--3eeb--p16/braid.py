@@ -89,6 +89,9 @@ def main(argv=None):
     cmp.add_argument("--certificate", type=Path, help="若不等，保存 JSON 不等证书")
     check = commands.add_parser("verify", help="从证书内的原始输入独立重算指定生成元")
     check.add_argument("certificate", type=Path)
+    check.add_argument("--expect-strands", type=int, help="核对预期命题的股数，与两份预期词一起使用")
+    check.add_argument("--expect-left", help="核对预期左词")
+    check.add_argument("--expect-right", help="核对预期右词")
     for cmd in (cmp, check):
         cmd.add_argument("--max-letters", type=int, default=100_000, help="中间约化字母上限，默认 100000")
     args = parser.parse_args(argv)
@@ -97,7 +100,16 @@ def main(argv=None):
             return compare(args)
         record = read_certificate(args.certificate)
         verify(record, args.max_letters)
-        print(f"不等证书验证通过 · x{record['generator']}")
+        expected = (args.expect_strands, args.expect_left, args.expect_right)
+        if any(value is not None for value in expected):
+            if any(value is None for value in expected):
+                raise ValueError("核对命题须同时给出 --expect-strands、--expect-left、--expect-right")
+            n, left, right = expected
+            if (n, parse_word(left, n), parse_word(right, n)) != (record["strands"], record["left"], record["right"]):
+                raise ValueError("证书原始命题与预期命题不同")
+        print(f"不等证书验证通过 · x{record['generator']} · {record['strands']} 股")
+        for label, side in (("左词", "left"), ("右词", "right")):
+            print(label, " ".join(map(str, record[side])) or "∅")
         return 0
     except BudgetExceeded as exc:
         print(f"未决（资源上限）  {exc}", file=sys.stderr)
