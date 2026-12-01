@@ -10,10 +10,21 @@
       "quantum_seconds": "1/1000000",
       "max_abs_drift_seconds": "1/3000000"
     },
+    "podcast.json": {
+      "quantum_seconds": "1/1000000",
+      "max_abs_drift_seconds": "1/3000000"
+    },
     "episode.mka": {
       "quantum_seconds": "1/1000000000",
       "max_abs_drift_seconds": "1/3000000000"
     }
+  },
+  "audio": {
+    "codec": "pcm_s16le",
+    "sample_rate": 24000,
+    "channels": 1,
+    "frames": 83171,
+    "pcm_sha256": "91ee5cc914875e820c38d7c4e8a1060652add9477912db62fa91dbc0fa4ca5a3"
   },
   "verified": true
 }
