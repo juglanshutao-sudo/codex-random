@@ -1,0 +1,76 @@
+{
+  "rule": "parcelvote.irv.strict-active.parallel-ties.v1",
+  "input_sha256": "57df0b6366df5ccad64a485a3796c783b5719c58d939730893bb4e55707474d2",
+  "state_limit": 4096,
+  "total": "23/6",
+  "root": "7",
+  "nodes": {
+    "7": {
+      "counts": {
+        "Elm": "3/2",
+        "Ash": "1",
+        "Oak": "1"
+      },
+      "active_weight": "7/2",
+      "exhausted": "1/3",
+      "winner": null,
+      "edges": [
+        {
+          "drop": "Ash",
+          "child": "5",
+          "transfers": [
+            {
+              "to": null,
+              "weight": "1/2"
+            },
+            {
+              "to": "Elm",
+              "weight": "1/2"
+            }
+          ]
+        },
+        {
+          "drop": "Oak",
+          "child": "3",
+          "transfers": [
+            {
+              "to": "Ash",
+              "weight": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "counts": {
+        "Elm": "2",
+        "Oak": "1"
+      },
+      "active_weight": "3",
+      "exhausted": "5/6",
+      "winner": "Elm",
+      "edges": []
+    },
+    "3": {
+      "counts": {
+        "Elm": "3/2",
+        "Ash": "2"
+      },
+      "active_weight": "7/2",
+      "exhausted": "1/3",
+      "winner": "Ash",
+      "edges": []
+    }
+  },
+  "frontier": [],
+  "complete": true,
+  "confirmed": [
+    "Ash",
+    "Elm"
+  ],
+  "possible_upper": [
+    "Ash",
+    "Elm"
+  ],
+  "no_active_terminal": false
+}

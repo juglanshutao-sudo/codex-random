@@ -1,0 +1,76 @@
+{
+  "rule": "parcelvote.irv.strict-active.parallel-ties.v1",
+  "input_sha256": "b3b4e3148448a77abfafc20ba892374179185e68dd091464d13957d13b01905e",
+  "state_limit": 4096,
+  "total": "10",
+  "root": "7",
+  "nodes": {
+    "7": {
+      "counts": {
+        "A": "4",
+        "B": "3",
+        "C": "3"
+      },
+      "active_weight": "10",
+      "exhausted": "0",
+      "winner": null,
+      "edges": [
+        {
+          "drop": "B",
+          "child": "5",
+          "transfers": [
+            {
+              "to": "A",
+              "weight": "2"
+            },
+            {
+              "to": "C",
+              "weight": "1"
+            }
+          ]
+        },
+        {
+          "drop": "C",
+          "child": "3",
+          "transfers": [
+            {
+              "to": "B",
+              "weight": "3"
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "counts": {
+        "A": "6",
+        "C": "4"
+      },
+      "active_weight": "10",
+      "exhausted": "0",
+      "winner": "A",
+      "edges": []
+    },
+    "3": {
+      "counts": {
+        "A": "4",
+        "B": "6"
+      },
+      "active_weight": "10",
+      "exhausted": "0",
+      "winner": "B",
+      "edges": []
+    }
+  },
+  "frontier": [],
+  "complete": true,
+  "confirmed": [
+    "A",
+    "B"
+  ],
+  "possible_upper": [
+    "A",
+    "B"
+  ],
+  "no_active_terminal": false
+}

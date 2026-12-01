@@ -1,0 +1,21 @@
+{
+  "batch":"20261201-5abd1a",
+  "project_id":"20261201-5abd1a-P13",
+  "slot":"P13",
+  "owner":"/root/p13",
+  "name":"ParcelVote · 排序票转移审计",
+  "path":"parcel-vote--5abd1a--p13",
+  "entry":"README.md",
+  "category":"practical",
+  "runtime":"Python 3.10+",
+  "purpose":"社群组织者核验单席排序表决逐轮结果",
+  "main_user_action":"导入排序票、检查全部并列淘汰结果、离线复核导出的证书",
+  "core_mechanism":"精确有理数加权、以在场集合为键的分支图、聚合转移证书与独立重算",
+  "keywords":["IRV","ranked choice","weighted ballots","parallel universes","audit"],
+  "usage":"python3 parcel_vote.py count examples/garden.json",
+  "version":"V1",
+  "status":"awaiting_review",
+  "public_sample":"examples/published.json",
+  "demo_output":"evidence/published.audit.json",
+  "evidence":"evidence/iterations.md"
+}

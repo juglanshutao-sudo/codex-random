@@ -1,0 +1,10 @@
+{
+  "candidates": ["Elm", "Ash", "Oak"],
+  "ballots": [
+    {"weight":"3/2", "rank":["Elm"]},
+    {"weight":"1/2", "rank":["Ash","Elm"]},
+    {"weight":"1/2", "rank":["Ash"]},
+    {"weight":1, "rank":["Oak","Ash"]},
+    {"weight":"1/3", "rank":[]}
+  ]
+}

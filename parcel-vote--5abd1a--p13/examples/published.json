@@ -1,0 +1,9 @@
+{
+  "candidates": ["A", "B", "C"],
+  "ballots": [
+    {"weight": 4, "rank": ["A","B","C"]},
+    {"weight": 2, "rank": ["B","A","C"]},
+    {"weight": 1, "rank": ["B","C","A"]},
+    {"weight": 3, "rank": ["C","B","A"]}
+  ]
+}
