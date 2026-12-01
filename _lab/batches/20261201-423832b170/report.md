@@ -16,10 +16,10 @@ Linux x86_64 · 1 名主智能体，最多同时运行 6 名子智能体。每�
 |P08|[Sparse Image Map](../../../sparse-image-map--423832--p08/) · 镜像发布维护者核对 Android sparse 分块的逻辑布局和校验|V1 已固定，独立审查中|[受审版本 10ff7b4](https://github.com/juglanshutao-sudo/codex-random/tree/10ff7b47635718839600e6457be233d58b591320/sparse-image-map--423832--p08)|
 |P09|[Mirror Disk](../../../mirror-disk--423832--p09/) · 访客在双曲圆盘绘制一个纹样并追踪镜像轨道|V1 已固定，独立审查中|[受审版本 ffb9d2e](https://github.com/juglanshutao-sudo/codex-random/tree/ffb9d2e5290b8c1cef79712d788fdb2579c7be4e/mirror-disk--423832--p09)|
 |P10|[Kayles Stage](../../../kayles-stage--423832--p10/) · 玩家面对若干连续灯列，轮流熄灭相邻一盏或两盏争夺末手|V1 已固定，独立审查中|[受审版本 f31e199](https://github.com/juglanshutao-sudo/codex-random/tree/f31e199c4626fe125d7a574b5063995df3599b2b/kayles-stage--423832--p10)|
-|P11|Seed Home · 玩家把播种盘最后一粒送入家仓来解开连走残局|已登记，排队或开发中|登记 860|
-|P12|Combinator Lantern · 语言学习者逐步检查组合子表达式的归约|已登记，排队或开发中|登记 861|
-|P13|Burning Graph · 代数学生检验有汇图稳定状态是否常返|已登记，排队或开发中|登记 862|
-|P14|Retrograde Room · 作曲者为短旋律编排可重演的逆行与增值卡农|已登记，排队或开发中|登记 863|
+|P11|[Seed Home](../../../seed-home--423832--p11/) · 玩家把播种盘最后一粒送入家仓来解开连走残局|V1 已固定，独立审查中|[受审版本 3912377](https://github.com/juglanshutao-sudo/codex-random/tree/39123776ec654964301feb5394d032bcc6b1e26f/seed-home--423832--p11)|
+|P12|[Combinator Lantern](../../../combinator-lantern--423832--p12/) · 语言学习者逐步检查组合子表达式的归约|V1 已固定，独立审查中|[受审版本 119b060](https://github.com/juglanshutao-sudo/codex-random/tree/119b06006a85e019c0b027a6fdd7525c8ad9ac5e/combinator-lantern--423832--p12)|
+|P13|[Burning Graph](../../../burning-graph--423832--p13/) · 代数学生检验有汇图稳定状态是否常返|V1 已固定，独立审查中|[受审版本 3b2a544](https://github.com/juglanshutao-sudo/codex-random/tree/3b2a5447d43b8a26c355fcf6203fbc794cebe963/burning-graph--423832--p13)|
+|P14|[Retrograde Room](../../../retrograde-room--423832--p14/) · 作曲者为短旋律编排可重演的逆行与增值卡农|V1 已固定，独立审查中|[受审版本 c9cb6a9](https://github.com/juglanshutao-sudo/codex-random/tree/c9cb6a9e089d069d9c638f8a2b9abfb13f36f00f/retrograde-room--423832--p14)|
 |P15|Slit Almanac · 影像作者改变时间采样方向把帧序列压成静态长曝光图版|已登记，排队或开发中|登记 864|
 |P16|Island After · 两人在逐步封闭的棋盘上争夺最后可达的落点|已登记，排队或开发中|登记 865|
 
