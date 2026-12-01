@@ -1,0 +1,10 @@
+# Adjacent Fibonacci pair (a,b) becomes (b,a+b), modulo 256.
+def next
+  swap
+  add
+end
+run
+  repeat 8
+    call next
+  end
+end

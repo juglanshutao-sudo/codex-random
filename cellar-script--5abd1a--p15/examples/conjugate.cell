@@ -1,0 +1,10 @@
+# Rotate a byte, translate it in the rotated basis, then restore the basis.
+def basis
+  rol
+  rol
+end
+run
+  call basis
+  plus 1
+  undo basis
+end
