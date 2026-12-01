@@ -1,8 +1,8 @@
 """Ordered punch reconciliation for fixed-course individual events."""
 
 
-def align(route, card):
-    """Return canonical zero-based pairs and the number of optimal alignments."""
+def alignment_table(route, card):
+    """Find canonical zero-based pairs, the optimum count, and suffix scores."""
     m, n = len(route), len(card)
     length = [[0] * (n + 1) for _ in range(m + 1)]
     ways = [[1] * (n + 1) for _ in range(m + 1)]
@@ -35,7 +35,34 @@ def align(route, card):
                 pairs.append((i, k))
                 j, remaining = k + 1, remaining - 1
                 break
-    return pairs, ways[0][0]
+    return pairs, ways[0][0], length
+
+
+def align(route, card):
+    pairs, count, _ = alignment_table(route, card)
+    return pairs, count
+
+
+def review_options(route, card, suffix=None):
+    """Per control, identify every possible partner and omission at optimal length."""
+    if suffix is None:
+        _, _, suffix = alignment_table(route, card)
+    target = suffix[0][0]
+    prefix = [0] * (len(card) + 1)
+    result = []
+    for i, code in enumerate(route):
+        partners = []
+        next_row = [0]
+        for j, punch in enumerate(card):
+            if code == punch and prefix[j] + 1 + suffix[i + 1][j + 1] == target:
+                partners.append(j)
+            score = max(prefix[j + 1], next_row[j], prefix[j] + int(code == punch))
+            next_row.append(score)
+        # Join an optimal prefix and suffix on either side of this omitted control.
+        can_skip = any(left + right == target for left, right in zip(prefix, suffix[i + 1]))
+        result.append((partners, can_skip))
+        prefix = next_row
+    return result
 
 
 def interval(a, b):
@@ -43,7 +70,15 @@ def interval(a, b):
 
 
 def reconcile(runner, route, punches):
-    pairs, count = align(route, [p["code"] for p in punches])
+    codes = [p["code"] for p in punches]
+    pairs, count, suffix = alignment_table(route, codes)
+    alternatives = []
+    if count > 1:
+        for i, (partners, can_skip) in enumerate(review_options(route, codes, suffix)):
+            if len(partners) + int(can_skip) > 1:
+                alternatives.append(dict(sequence=i + 1, code=route[i], can_skip=can_skip,
+                                         raw_positions=[punches[j]["position"] for j in partners],
+                                         source_rows=[punches[j]["source_row"] for j in partners]))
     used = {j for _, j in pairs}
     chosen = dict(pairs)
     issues, controls = [], []
@@ -89,7 +124,7 @@ def reconcile(runner, route, punches):
     else:
         status = "OK"
     return {**runner, "status": status, "rank": None, "elapsed_s": interval(start,finish),
-            "finish_leg_s": interval(previous,finish), "alignment_count": count,
+            "finish_leg_s": interval(previous,finish), "alignment_count": count, "alternatives": alternatives,
             "controls": controls, "extras": extras, "punches": punches, "issues": issues}
 
 

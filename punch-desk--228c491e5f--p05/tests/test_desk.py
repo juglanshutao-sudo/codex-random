@@ -96,6 +96,18 @@ class Workflow(unittest.TestCase):
 
 
 class Alignment(unittest.TestCase):
+    def test_review_options_against_exact_enumeration(self):
+        import scoring
+        sequences = [p for size in range(4) for p in product("AB", repeat=size)]
+        for route in sequences:
+            for card in sequences:
+                choices = enumerate_best(route, card)
+                self.assertTrue(hasattr(scoring, "review_options"), "missing review of alternative correspondences")
+                options = scoring.review_options(route, card)
+                for i, (indexes, can_skip) in enumerate(options):
+                    self.assertEqual(indexes, sorted({j for solution in choices for k, j in solution if k == i}))
+                    self.assertEqual(can_skip, any(i not in dict(solution) for solution in choices))
+
     def test_against_exhaustive_oracle(self):
         from scoring import align
         sequences = [p for size in range(5) for p in product("AB", repeat=size)]
