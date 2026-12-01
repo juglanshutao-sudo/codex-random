@@ -20,33 +20,10 @@
     "active set",
     "KKT"
   ],
-  "status": "in_review",
+  "status": "独立评审通过，工作分支",
   "version": "V3",
   "exploration": true,
   "demand_evidence": [],
-  "review": [
-    {
-      "reviewer": "/root/review_research_methods",
-      "revision": "3886839fd05f14e3336df6621100be86df41e69e",
-      "finding": "near_contradiction_reference_false_positive",
-      "status": "fixed_author_verified_pending_independent_retest",
-      "record": "REVIEW.md"
-    },
-    {
-      "reviewer": "/root/review_research_evidence",
-      "revision": "3886839fd05f14e3336df6621100be86df41e69e",
-      "finding": "approximate_and_exact_feasibility_conflated",
-      "status": "fixed_author_verified_pending_independent_retest",
-      "record": "REVIEW.md"
-    },
-    {
-      "reviewer": "/root/review_research_prior",
-      "revision": "3886839fd05f14e3336df6621100be86df41e69e",
-      "finding": "absolute_diagnostic_misread_as_exact_certificate",
-      "status": "fixed_author_verified_pending_independent_retest",
-      "record": "REVIEW.md"
-    }
-  ],
   "references": [
     "https://github.com/PyLops/pyproximal/blob/main/pyproximal/projection/Intersection.py",
     "https://www.cvxpy.org/examples/basic/quadratic_program.html",
@@ -57,5 +34,30 @@
     "evidence/hand.json",
     "evidence/verification.txt"
   ],
-  "run": "python projection.py solve example.json"
+  "run": "python projection.py solve example.json",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_research_methods",
+      "revision": "3886839fd05f14e3336df6621100be86df41e69e",
+      "finding": "near_contradiction_reference_false_positive",
+      "status": "closed",
+      "record": "REVIEW.md"
+    },
+    {
+      "reviewer": "/root/review_research_evidence",
+      "revision": "3886839fd05f14e3336df6621100be86df41e69e",
+      "finding": "approximate_and_exact_feasibility_conflated",
+      "status": "closed",
+      "record": "REVIEW.md"
+    },
+    {
+      "reviewer": "/root/review_research_prior",
+      "revision": "3886839fd05f14e3336df6621100be86df41e69e",
+      "finding": "absolute_diagnostic_misread_as_exact_certificate",
+      "status": "closed",
+      "record": "REVIEW.md"
+    }
+  ],
+  "review": "REVIEW.md",
+  "verified_revision": "73a3879"
 }

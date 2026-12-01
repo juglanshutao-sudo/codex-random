@@ -17,7 +17,7 @@
     "参数网格"
   ],
   "version": "V3",
-  "status": "待独立复验",
+  "status": "独立评审通过，工作分支",
   "run": "python3 experiment.py --output-dir results",
   "demo": "README.md",
   "exploration": true,
@@ -32,5 +32,6 @@
     "evidence/paraxial-summary.json",
     "evidence/v3-green.txt"
   ],
-  "review": "review.md"
+  "review": "review.md",
+  "verified_revision": "d44e2d4"
 }

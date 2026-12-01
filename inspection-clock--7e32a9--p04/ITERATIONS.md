@@ -10,3 +10,7 @@
 ## V1 独立评审与复验范围
 
 三名评审对冻版 `9197111` 审查。/root/review_research_prior 检查理论范围、已有工作与预案时序。/root/review_research_methods 检查观测构造、对照与误差表述。/root/review_research_evidence 检查复现与证据。上述 V2 文档改动和 V3 新代码均超出该冻版，须另行复验。
+
+## 冻结版独立复验
+
+评审任务 `/root/review_research_evidence` 复验提交 `7ddcabc` 并通过。9 项测试，两项实验的四份 JSON 和终端输出逐字节复现。独立重算逆覆盖权重并验证不可辨识反例。窗长 3.00001 的 100 个新样本批均未观察到长间隔。
