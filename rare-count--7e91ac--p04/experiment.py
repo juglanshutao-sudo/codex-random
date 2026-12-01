@@ -42,8 +42,8 @@ def run(out):
                 for k in range(1,n+2):
                     exact, poisson, normal = model.estimates(k)
                     row = dict(base, k=k, exact_fraction=str(exact), exact=readable(real(exact)))
-                    for key, value in (("poisson",poisson),("normal_cc",normal)):
-                        delta = value - real(exact)
+                    for (key, value), delta in zip((("poisson",poisson),("normal_cc",normal)),
+                                                   model.errors(k, exact, poisson, normal)):
                         errors[key].append(abs(delta))
                         row[key] = readable(value)
                         row[key+"_error"] = readable(delta)

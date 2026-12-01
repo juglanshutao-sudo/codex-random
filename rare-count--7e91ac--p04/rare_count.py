@@ -97,12 +97,28 @@ class Counts:
             normal = ctx.erfc((k-ctx.mpf("0.5")-mean)/ctx.sqrt(2*real(self.variance))) / 2
         return exact, poisson, normal
 
+    def errors(self, k, exact, poisson, normal):
+        """Compute small differences near one in the complementary event."""
+        if exact <= Fraction(1, 2):
+            truth = real(exact)
+            return poisson - truth, normal - truth
+        complement = real(1 - exact)
+        mean = real(self.mean)
+        lower_poisson = (ctx.zero if k <= 0 else ctx.one if not mean
+                         else ctx.gammainc(k, mean, ctx.inf, regularized=True))
+        if self.variance:
+            z = (mean - k + ctx.mpf("0.5")) / ctx.sqrt(2 * real(self.variance))
+            lower_normal = ctx.erfc(z) / 2
+        else:
+            lower_normal = int(self.mean < k)
+        return complement - lower_poisson, complement - lower_normal
+
     def report(self, k):
         exact, poisson, normal = self.estimates(k)
         truth = real(exact)
         row = {"threshold": k, "exact_fraction": str(exact), "exact": readable(truth)}
-        for name, estimate in (("poisson", poisson), ("normal_cc", normal)):
-            error = estimate - truth
+        for (name, estimate), error in zip((("poisson", poisson), ("normal_cc", normal)),
+                                           self.errors(k, exact, poisson, normal)):
             row[name] = readable(estimate)
             row[name + "_error"] = readable(error)
             row[name + "_relative_error"] = readable(error/truth) if exact else None
