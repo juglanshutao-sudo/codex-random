@@ -10,14 +10,14 @@
 - [墨点群岛 · Ink Archipelago](../../ink-archipelago--d87c50--p10/) · 独立评审中。在岛屿密度场上松弛沃罗诺伊质心，将质量分布刻成可复刻的矢量版画。 [体验](../../ink-archipelago--d87c50--p10/editions/narrows-741-4300m-16p-t0.42.png)
 - [Morphotype](../../morphotype--e9485e--p10/) · review_pending。
 - [窗后城](../../night-facades--8fd9--p11/) · registered。种子形态语法划分建筑立面，逐户规则控制跨时段灯窗
-- [波光灯室 · Ripple Lantern](../../ripple-lantern--a9f31e--p16/) · 已登记。根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理
+- [波光灯室 · Ripple Lantern](../../ripple-lantern--a9f31e--p16/) · 审查中。根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理
 - [Type Tide](../../type-tide--a93e6c--p15/) · 已登记，研发中。字形遮罩、排版运动与逐镜连续时间合成
 - [Vein Garden](../../vein-garden--a93e6c--p10/) · 已登记，研发中。局部竞争的空间殖民分枝，记录生长结构
 
 ## 完整游戏（12）
 
 - [Cord Exchange](../../cord-exchange--a83f6b--p09/) · 已登记。端口与双塞绳对有独立生命周期，来话需要应答后才显露目标，占线线路在双方挂机前占用资源
-- [封路棋 · Countermarch](../../countermarch--a9f31e--p09/) · 已登记。棋子移动后将格子变为障碍的隔离博弈、对弈搜索
+- [封路棋 · Countermarch](../../countermarch--a9f31e--p09/) · 审查中。棋子移动后将格子变为障碍的隔离博弈、对弈搜索
 - [断层对弈](../../faultline-duel--8fd9--p10/) · registered。分裂棋堆、禁切约束和组合博弈证明性走法
 - [Graft Table](../../graft-table--a93e6c--p16/) · 已登记，研发中。骰池选取、旋转枝形和网络连通加分
 - [闩门花园 · Latch Garden](../../latch-garden--d87c50--p09/) · 独立评审中。步入踏板改变闸门连通性，在六座温室中规划路线并撤回试探。 [体验](../../latch-garden--d87c50--p09/evidence/desktop.png)
@@ -27,7 +27,7 @@
 - [Relay Hex](../../relay-hex--a83f6b--p10/) · 已登记。无平局双边连接博弈，交换开局、路径搜索和计算机对手
 - [Seed Circuit](../../seed-circuit--a93e6c--p09/) · 已登记，研发中。逐粒播种、末粒触发与可消费的收成合约形成回合策略
 - [四闸旱季](../../sluice-season--33bd978d--p09/) · 开发中。有延迟的离散渠道网络、预告需求、溢流与短缺、重玩
-- [暗流墩牌 · Undertow Tricks](../../undertow-tricks--a9f31e--p15/) · 已登记。两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演
+- [暗流墩牌 · Undertow Tricks](../../undertow-tricks--a9f31e--p15/) · 审查中。两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演
 
 ## 实用独立软件（37）
 
@@ -72,7 +72,7 @@
 ## 创作工具（11）
 
 - [ClickMap · 排练拍带](../../clickmap--e9485e--p06/) · review_pending。以固定 PPQN 及 MIDI 微秒速度编译段落、组重音和预备拍，在绝对位置生成精确 PCM。 [审查](../../clickmap--e9485e--p06/docs/reviews/)
-- [边色图块工坊 · Edge Quilt](../../edge-quilt--a9f31e--p10/) · 已登记。共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位
+- [边色图块工坊 · Edge Quilt](../../edge-quilt--a9f31e--p10/) · 审查中。共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位
 - [无尽音阶谱 · Endless Stair Score](../../endless-stair-score--d87c50--p11/) · 独立评审中。用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。 [体验](../../endless-stair-score--d87c50--p11/examples/the-third-landing/cue.wav)
 - [Filter Folio](../../filter-folio--a83f6b--p11/) · 已登记。在标定的线性滤镜透过矩阵和色域内逐像素解受约束的双图编码并输出残差
 - [宽尖字样铸坊](../../nib-foundry--33bd978d--p13/) · 已登记，待开发波次。沿折线扫掠扁笔尖并合成封闭墨迹轮廓
@@ -89,7 +89,7 @@
 - [Ink Neighbor](../../ink-neighbor--a93e6c--p12/) · 已登记，研发中。训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验
 - [InkGap · 断点笔迹复核实验](../../inkgap--e9485e--p04/) · review_pending。
 - [名录对簿](../../match-folio--33bd978d--p12/) · 开发中。从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定
-- [书架邻居 · Shelf Neighbor](../../shelf-neighbor--a9f31e--p11/) · 已登记。物品共现的收缩余弦邻居模型与贡献账目、冷启动回退、时间切分
+- [书架邻居 · Shelf Neighbor](../../shelf-neighbor--a9f31e--p11/) · 审查中。物品共现的收缩余弦邻居模型与贡献账目、冷启动回退、时间切分
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · registered。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练
 
 ## 工程与科研（39）
@@ -141,15 +141,15 @@
 - [差值溪流 · delta-rill](../../delta-rill--fen--p03/) · 独立审查中。按块 Rice 商余数编码与逐差值 LEB128 对照 [体验](../../delta-rill--fen--p03/evidence/summary.csv)
 - [编辑走廊 · Edit Corridor](../../edit-corridor--c1d9afb7--p04/) · 独立审查中。对角带动态规划同完整滚动数组 DP 与小规模独立真值比较 [体验](../../edit-corridor--c1d9afb7--p04/evidence/demo.json)
 - [表计字节账](../../gauge-pack--33bd978d--p04/) · 研发与独立审查通过。有符号残差 ZigZag/ULEB128、选择符和尾块逐字节核算 [体验](../../gauge-pack--33bd978d--p04/evidence/selector-costs.png) [审查](../../gauge-pack--33bd978d--p04/reviews/README.md)
-- [毛刺时序台 · Hazard Relay](../../hazard-relay--a9f31e--p14/) · 已登记。事件堆、同步事件分批、惯性延迟与传输延迟比较
+- [毛刺时序台 · Hazard Relay](../../hazard-relay--a9f31e--p14/) · 审查中。事件堆、同步事件分批、惯性延迟与传输延迟比较
 - [补丁罗盘 · Hunk Compass](../../hunk-compass--d87c50--p08/) · 独立评审中。在已漂移的源文件中寻找统一差异的完整上下文，歧义时列出多个位置。 [体验](../../hunk-compass--d87c50--p08/fixtures/tune.patch)
 - [Interval Forge](../../interval-forge--a93e6c--p01/) · 独立评审中。活动区间扫描与按起点二分的索引基线，独立暴力对账 [体验](../../interval-forge--a93e6c--p01/evidence/study.json) [审查](../../interval-forge--a93e6c--p01/docs/reviews/sources-v1.md)
 - [MRO Atelier](../../mro-atelier--e9485e--p11/) · review_pending。
-- [区间分位索引 · Quantile Weft](../../quantile-weft--a9f31e--p12/) · 已登记。坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映
+- [区间分位索引 · Quantile Weft](../../quantile-weft--a9f31e--p12/) · 审查中。坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映
 - [Rate Rehearsal](../../rate-rehearsal--a83f6b--p14/) · 已登记。用有理数传播同步数据流平衡方程，在限定执行次数下逐次调度使能 actor，回放周期净变化和阻塞证据
 - [归并账本](../../run-merge-atlas--2791--p03/) · 独立审查中。精确枚举与广义最短优先、顺序策略比较写放大与最大深度 [体验](../../run-merge-atlas--2791--p03/evidence/disk.json)
 - [寄存器普查](../../sketch-census--8fd9--p02/) · in_review。固定寄存器预算比较原始 HLL 与线性计数修正并测哈希位宽碰撞
-- [条带复原 · Stripe Salvage](../../stripe-salvage--a9f31e--p13/) · 已登记。GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组
+- [条带复原 · Stripe Salvage](../../stripe-salvage--a9f31e--p13/) · 审查中。GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组
 - [TilePatch](../../tilepatch--e9485e--p02/) · 研发与独立评审通过。独立瓦片内枚举方向预测器与异常补丁位宽，按序列化字节成本选模，通过偏移目录定点读取 [体验](../../tilepatch--e9485e--p02/evidence/run/comparison.png) [审查](../../tilepatch--e9485e--p02/docs/reviews/)
 - [变迁可达簿](../../token-reach--8fd9--p13/) · registered。逐步使能判定、可达标识 BFS 与可回放反例
 - [Unit Forge](../../unit-forge--a93e6c--p13/) · 已登记，研发中。源码位置解析、量纲运算和绝对温度/温差类型语义

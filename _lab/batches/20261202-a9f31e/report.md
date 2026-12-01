@@ -1,6 +1,6 @@
 # 自主研发实验室 · 批次 20261202-a9f31e
 
-合格交付 **0/16**。其中探索研发 0 项，有真实需求依据并通过验收 0 项。类别 A 到 G 均有立项。
+合格交付 **2/16**。其中探索研发 2 项，有真实需求依据并通过验收 0 项。类别 A 到 G 均有立项。
 
 主智能体使用 6 个子任务并发槽，项目开发、交叉评审与修正按实有容量分波。研究项目的三种审查职责分别是文献与问题设定、方法与实现、独立复现与反例。项目内的原始输出、版本、设计与评审记录提供具体依据。
 
@@ -9,21 +9,21 @@
 |槽位|项目与类别|操作与机制|交付状态|可核查的版本与材料|
 |---|---|---|---|---|
 |P01|[辐射冷却时间 · Radiant Rest](../../../radiant-rest--a9f31e--p01/) · F|Stefan-Boltzmann 非线性积分与固定线化传热系数的偏差，检验温差范围与反例|审查中|[e69cefc5](https://github.com/juglanshutao-sudo/codex-random/commit/e69cefc55ebabfce78d9baf887e8b32f76bbd38c)|
-|P02|[循环谱与测量刻度 · Cycle Amplitude](../../../cycle-amplitude--a9f31e--p02/) · F|四点/栈式雨流循环与量化前后幅值幂和对照，保留半循环并扫描分辨率|审查中|[5fa53f30](https://github.com/juglanshutao-sudo/codex-random/commit/5fa53f30da3b4d289b6e653e97beea7001cf3f01)|
+|P02|[循环谱与测量刻度 · Cycle Amplitude](../../../cycle-amplitude--a9f31e--p02/) · F|四点/栈式雨流循环与量化前后幅值幂和对照，保留半循环并扫描分辨率|完成|[6f53d5bd](https://github.com/juglanshutao-sudo/codex-random/commit/6f53d5bd378ac092d4a30dcbda9f0243bdddd2f0) · [体验](../../../cycle-amplitude--a9f31e--p02/evidence/resolution.png) · [评审](../../../cycle-amplitude--a9f31e--p02/docs/review.md) · [迭代](../../../cycle-amplitude--a9f31e--p02/docs/stages.md)|
 |P03|[预约回填实验 · Backfill Lane](../../../backfill-lane--a9f31e--p03/) · F|多处理槽的 EASY backfill 对照严格 FIFO，按请求宽度和时长进行离散事件预约仿真|审查中|[f892e5c3](https://github.com/juglanshutao-sudo/codex-random/commit/f892e5c338d63772af9487f06155d5b8afeeb6a2)|
-|P04|[墨点预算 · Ink Budget](../../../ink-budget--a9f31e--p04/) · F|Bayer 与误差扩散策略的密度、边缘与方向指标|审查中|[e699496a](https://github.com/juglanshutao-sudo/codex-random/commit/e699496a93be23160864db0956cefe8920f4a5d0)|
+|P04|[墨点预算 · Ink Budget](../../../ink-budget--a9f31e--p04/) · F|Bayer 与误差扩散策略的密度、边缘与方向指标|完成|[7c01d24d](https://github.com/juglanshutao-sudo/codex-random/commit/7c01d24d7886123bebe197ee45a124aa6a9cdfc2) · [体验](../../../ink-budget--a9f31e--p04/evidence/default/plate.png) · [评审](../../../ink-budget--a9f31e--p04/docs/review.md) · [迭代](../../../ink-budget--a9f31e--p04/docs/iterations.md)|
 |P05|[单声道折叠检查 · Mono Fold](../../../mono-fold--a9f31e--p05/) · C|分窗 Mid/Side 能量、声道相关性及导出同一时间范围的单声道试听|审查中|[556bbff5](https://github.com/juglanshutao-sudo/codex-random/commit/556bbff59d627d9f84ebd610786de345ca8091df)|
 |P06|[翻译记忆检索 · TM Concord](../../../tm-concord--a9f31e--p06/) · C|TMX 混合内容的源目标配对与语言方向、精确词短语/模糊检索、来源定位|审查中|[057a81fe](https://github.com/juglanshutao-sudo/codex-random/commit/057a81fe286b8d335cde16362fde4085f987eb10)|
 |P07|[Variant Folio · 见证读本与校勘表](../../../variant-folio--a9f31e--p07/) · C|解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本|审查中|[d6d8ee8a](https://github.com/juglanshutao-sudo/codex-random/commit/d6d8ee8a096aa726063012366eb30ae245c978fc) · [体验](../../../variant-folio--a9f31e--p07/evidence/chaucer.tsv) · [迭代](../../../variant-folio--a9f31e--p07/evidence/iterations.md)|
-|P08|[Score Tie · 瑞士制同分复核](../../../score-tie--a9f31e--p08/) · C|根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献|审查中|已登记|
-|P09|[封路棋 · Countermarch](../../../countermarch--a9f31e--p09/) · B|棋子移动后将格子变为障碍的隔离博弈、对弈搜索|已登记|已登记|
-|P10|[边色图块工坊 · Edge Quilt](../../../edge-quilt--a9f31e--p10/) · D|共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位|已登记|已登记|
-|P11|[书架邻居 · Shelf Neighbor](../../../shelf-neighbor--a9f31e--p11/) · E|物品共现的收缩余弦邻居模型与贡献账目、冷启动回退、时间切分|已登记|已登记|
-|P12|[区间分位索引 · Quantile Weft](../../../quantile-weft--a9f31e--p12/) · G|坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映|已登记|已登记|
-|P13|[条带复原 · Stripe Salvage](../../../stripe-salvage--a9f31e--p13/) · G|GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组|已登记|已登记|
-|P14|[毛刺时序台 · Hazard Relay](../../../hazard-relay--a9f31e--p14/) · G|事件堆、同步事件分批、惯性延迟与传输延迟比较|已登记|已登记|
-|P15|[暗流墩牌 · Undertow Tricks](../../../undertow-tricks--a9f31e--p15/) · B|两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演|已登记|已登记|
-|P16|[波光灯室 · Ripple Lantern](../../../ripple-lantern--a9f31e--p16/) · A|根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理|已登记|已登记|
+|P08|[Score Tie · 瑞士制同分复核](../../../score-tie--a9f31e--p08/) · C|根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献|审查中|[ed733205](https://github.com/juglanshutao-sudo/codex-random/commit/ed733205ce4ef03a018a61d8c4d19ffa3aa44d1f)|
+|P09|[封路棋 · Countermarch](../../../countermarch--a9f31e--p09/) · B|棋子移动后将格子变为障碍的隔离博弈、对弈搜索|审查中|[18050b05](https://github.com/juglanshutao-sudo/codex-random/commit/18050b0577f603874cf26c5945deac102a01dca0)|
+|P10|[边色图块工坊 · Edge Quilt](../../../edge-quilt--a9f31e--p10/) · D|共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位|审查中|[32a97dca](https://github.com/juglanshutao-sudo/codex-random/commit/32a97dca38ffb7e9bccf7f1221d7997d84079453)|
+|P11|[书架邻居 · Shelf Neighbor](../../../shelf-neighbor--a9f31e--p11/) · E|物品共现的收缩余弦邻居模型与贡献账目、冷启动回退、时间切分|审查中|[efbf052b](https://github.com/juglanshutao-sudo/codex-random/commit/efbf052bfd38a1c051db1a96b5ab72258b94b22c)|
+|P12|[区间分位索引 · Quantile Weft](../../../quantile-weft--a9f31e--p12/) · G|坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映|审查中|[6ef9945d](https://github.com/juglanshutao-sudo/codex-random/commit/6ef9945d1817c9e3401f46aa6205a2681ea75d7c)|
+|P13|[条带复原 · Stripe Salvage](../../../stripe-salvage--a9f31e--p13/) · G|GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组|审查中|[f7cb96a5](https://github.com/juglanshutao-sudo/codex-random/commit/f7cb96a500f846dcd30bffeb7855260931b34348)|
+|P14|[毛刺时序台 · Hazard Relay](../../../hazard-relay--a9f31e--p14/) · G|事件堆、同步事件分批、惯性延迟与传输延迟比较|审查中|[e11aa1a3](https://github.com/juglanshutao-sudo/codex-random/commit/e11aa1a3582ef55303f0b095bc3e06c6372d54f0)|
+|P15|[暗流墩牌 · Undertow Tricks](../../../undertow-tricks--a9f31e--p15/) · B|两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演|审查中|[fca454c8](https://github.com/juglanshutao-sudo/codex-random/commit/fca454c8311b593ca2cae56d5ecb84a49c1e968c)|
+|P16|[波光灯室 · Ripple Lantern](../../../ripple-lantern--a9f31e--p16/) · A|根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理|审查中|[43df0614](https://github.com/juglanshutao-sudo/codex-random/commit/43df06148918fc6ec502704cab2d7034ee95584f)|
 
 在专属工作分支保存各版后，主智能体从当时最新 main 合并、重新生成公共索引并读回远端。工作分支保存和研发达标分别核对。逐项目操作步骤在各自 README。
 
