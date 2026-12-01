@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P08",
+  "slot": "P08",
+  "name": "Brickbill",
+  "path": "brickbill--fe49a5ab--p08",
+  "category": "C",
+  "owner": "/root/p08",
+  "purpose": "积木模型作者核对 LDraw MPD 模型的逐色零件及子组件用量",
+  "operations": ["按颜色导出采购表", "追到引用行号", "核对库存缺口"],
+  "mechanism": "多文件子模型解析、按实例传递颜色、实际库存抵扣和装配路径",
+  "form": "Python 标准库 CLI",
+  "keywords": ["LDraw", "MPD", "BOM", "inventory"],
+  "status": "review_pending",
+  "version": "V1",
+  "evidence": ["evidence/rocket.csv", "evidence/dock.json", "evidence/v0.txt"]
+}
