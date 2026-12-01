@@ -1,0 +1,19 @@
+$version Hazard Relay $end
+$timescale 1 ns $end
+$scope module circuit $end
+$var wire 1 v0 out_t $end
+$var wire 1 v1 out_i $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+1v1
+1v0
+$end
+#14
+0v1
+0v0
+#18
+1v1
+1v0
+#28
