@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P15",
+  "slot": "P15",
+  "claim_sequence": 463,
+  "title": "版本堰 · Version Weir",
+  "category": "G",
+  "owner": "/root/p15",
+  "path": "version-weir--d87c50--p15",
+  "purpose": "Database students replay concurrent conditional writes and explain a snapshot-isolation anomaly.",
+  "core_mechanism": "Versioned point reads, buffered writes, first-committer-wins and serial re-execution of committed programs.",
+  "inputs_outputs": "Initial integer cells, transaction programs, schedule, invariant → version and decision trace, conflict witnesses, serial alternatives",
+  "keywords": ["snapshot isolation", "write skew", "MVCC", "transaction simulator"],
+  "status": "独立评审中",
+  "version": "V1",
+  "exploratory": false,
+  "demand_evidence": false,
+  "run": "python3 replay.py examples/on-call.json",
+  "demo": "evidence/on-call.txt"
+}
