@@ -31,6 +31,18 @@ python3 plot.py results/grid.csv results/penalty.png
 
 [预定假设、变量与验收](protocol.md) · [全部检测结果](evidence/grid.csv) · [摘要](evidence/summary.json)
 
+## 小角近似的适用范围
+
+当两段近乎沿法线传播，可将每段路程展开到二阶。此时折点为 `D·a·v1/(a·v1+b·v2)`，走时可闭式计算。用精确路径作为基线，分别核对折点误差、近似公式的走时误差，以及把近似折点代入精确路径后的走时损失。这可以区分展开式失准与路径本身选错。
+
+```bash
+python3 paraxial.py --output-dir results
+```
+
+补充网格覆盖 189 个条件。对近似路径的两段 `水平距离/深度` 最大值不超过 0.2 的 78 个条件，最大折点偏差为全偏移的 **0.238%**，最大走时相对误差为 **0.00165%**。阈值之外，最大走时相对误差达到 **303%**。0.2 是本次用于划分网格的经验阈值，精确求解仍是模型默认路径。
+
+[补充实验逐点数据](evidence/paraxial.csv) · [小角近似摘要](evidence/paraxial-summary.json)
+
 ## 对照参照
 
 均实际阅读在线文档，参照程序未运行。本文的代码和确定性网格自行实现，无外部数据或参考源码引入。
@@ -44,4 +56,6 @@ python3 plot.py results/grid.csv results/penalty.png
 | 阶段 | 目标与实质变化 | 验证与剩余工作 |
 | --- | --- | --- |
 | V0 | 预先固定 H1，在小样例上实现折点二分、等速和法向解析基线、高精度直接最小化。 | [测试初次失败](evidence/v0-red.txt) · [六项验证通过](evidence/v0-green.txt)。随后扩展到全网格。 |
-| V1 | 增加 CLI、原始 CSV、JSON 摘要和共用色标的结果图。利用两端交换对称性，从较短的水平段求解，减轻近端的小量消减。 | [全网格核验](evidence/summary.json) · [图表](evidence/penalty.png)。待独立评审验证假设范围、数值证据和复现。 |
+| V1 | 增加 CLI、原始 CSV、JSON 摘要和共用色标的结果图。利用两端交换对称性，从较短的水平段求解，减轻近端的小量消减。 | [全网格核验](evidence/summary.json) · [图表](evidence/penalty.png)。评审对该版本提出近水平传播与走时舍入问题。 |
+| V2 | 使用 `1−sinθ=cos²θ/(1+sinθ)` 保留接近水平时的小量，并只在 8 ulp 舍入带内将负走时惩罚回报为零。 | [评审问题与复验](review.md) · [失败复现](evidence/v2-red.txt) · [作者复验](evidence/v2-green.txt)。独立复验另行记录。 |
+| V3 | 增加可重跑的闭式小角近似对照，分别量化路径偏离、公式误差和精确代回后的走时损失。 | [补充实验摘要](evidence/paraxial-summary.json) · [十一项测试](evidence/v3-green.txt)。阈值结论限于补充网格。 |

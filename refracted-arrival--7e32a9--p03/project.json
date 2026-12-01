@@ -10,13 +10,27 @@
   "purpose": "量化声波通过双层速度界面时的直线近似误差",
   "main_user_action": "输入层速度、深度和偏移并核验最短走时，或复跑预定网格",
   "core_mechanism": "严格凸走时导数二分配合独立高精度直接最小化，测量传播时间误差和 Snell 残差",
-  "keywords": ["折射", "费马走时", "Snell", "参数网格"],
-  "version": "V1",
-  "status": "待独立评审",
+  "keywords": [
+    "折射",
+    "费马走时",
+    "Snell",
+    "参数网格"
+  ],
+  "version": "V3",
+  "status": "待独立复验",
   "run": "python3 experiment.py --output-dir results",
   "demo": "README.md",
   "exploration": true,
   "demand_evidence": null,
   "independent_reviews": [],
-  "evidence": ["protocol.md", "evidence/grid.csv", "evidence/summary.json", "evidence/penalty.png"]
+  "evidence": [
+    "protocol.md",
+    "evidence/grid.csv",
+    "evidence/summary.json",
+    "evidence/penalty.png",
+    "evidence/paraxial.csv",
+    "evidence/paraxial-summary.json",
+    "evidence/v3-green.txt"
+  ],
+  "review": "review.md"
 }
