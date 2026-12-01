@@ -52,6 +52,8 @@ def main():
             ["preview 3", "3", "1", "undo", "redo", "history", "quit"])
     session("linear-terminal.txt", 40, ["--start", "short", "--seat", "both", "--first", "north", "--linear"],
             ["4", "hint", "undo", "redo", "quit"])
+    session("endgame-terminal.txt", 80, ["--load", "evidence/endgame.json"],
+            ["study", "preview 5", "5", "undo", "quit"])
     game = Journal("classic", "south", "both", "guide")
     visited = [0, 0]
     while game.current.side != END:
@@ -64,7 +66,7 @@ def main():
         assert (event.after, event.captured) == (oracle, captured)
         visited[state.side] += analysis.visited
     path = HERE / "match.json"
-    game.save(path)
+    game.save(path, replace_game=path.exists())
     replay = subprocess.check_output([sys.executable,"-B","play.py","--replay",str(path)],
                                      text=True, cwd=ROOT)
     (HERE/"match.txt").write_text(replay)
@@ -72,7 +74,7 @@ def main():
     boni = sum(e.after.side == start.side for e, start in zip(game.events, game.positions))
     print(f"Classic Expert South vs Guide North: {game.cursor} moves, {tactics} captures, {boni} bonus sows.")
     print(f"Visited South {visited[0]}, North {visited[1]}. Final {game.current.board[6]}-{game.current.board[13]}.")
-    print("Each move independently matched a quotient/remainder sow. Two live PTYs recorded.")
+    print("Each move independently matched a quotient/remainder sow. Three live PTYs recorded.")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
   "owner": "/root/p04",
   "category": "F",
   "purpose": "Discrete dynamics researchers",
-  "core_mechanism": "Rotor-router discrepancy vs IID harmonic hitting law on ordered graph rotors",
+  "core_mechanism": "用转盘边序控制粒子分流，与精确吸收概率比较",
   "main_user_action": "Route particles to absorbing boundaries",
   "inputs_outputs": "graph and chip budgets → exact probabilities and occupancy errors",
   "project_path": "turnstile-bench--c792--p04",
@@ -33,5 +33,27 @@
     "evidence/v2-gate.json",
     "evidence/v3-certificates.json",
     "evidence/v3-sha256.txt"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P04-method.md",
+  "reviewers": [
+    "/root/p02",
+    "/root/p01",
+    "/root/p06"
+  ],
+  "version": "V3",
+  "summary": "用转盘边序控制粒子分流，与精确吸收概率比较",
+  "demo": "evidence/finite-budgets.png",
+  "run": "python3 exact.py oracle gate --moves 16",
+  "exploratory": true,
+  "demand_evidence": null,
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
   ]
 }

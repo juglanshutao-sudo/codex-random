@@ -23,3 +23,9 @@ Reviewer: /root/p14. V1 source digests (SHA-256) were:
 2. Raw decimal-token length is checked after JSON decoding into Decimal. Both unquoted `1e` followed by 305 zeros and `0.` followed by 305 zeros and `e305` are accepted in a one-good case. Enforce the documented maximum on raw numeric lexemes using parsing hooks, and verify ordinary decimals and fractions still round-trip.
 
 The reproducible defects were sent directly to the owner. A final external recheck is pending.
+
+## Final independent retest — PASS
+
+All 20 entries in the V3 SHA-256 manifest checked successfully. All 13 tests passed. A fresh CLI invocation with the exact original 45-good stress instance produced a 78,011-character certificate; the independent verifier reported 45 goods, 45 steps and 2 ordered EF1 comparisons. The original 307- and 311-character raw numeric lexemes now exit 2. A regular JSON decimal and a quoted fraction both exit 0.
+
+The new public replay command on expedition step 13 verifies the complete certificate and then renders the four-way bundle rotation with each agent’s pre- and post-rotation utility. I checked Bao against the raw valuation row: old Logbook + Telescope = 9 + 6 = 15 and new Lead line + Chronometer = 9 + 7 = 16, matching the output. Reviewed final replay.py SHA-256 `4d4550d2ed021849aec1aa141e9d9b60692b29291f5d2253567df0b3fdbf76bc`, model.py `7bfcff8124b9a35de4257f1eb24e8cfb434250da7ca6cd0b8f320ca56fab9e3f`. Both required fixes are closed.

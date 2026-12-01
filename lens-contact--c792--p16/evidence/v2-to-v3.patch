@@ -1,0 +1,193 @@
+--- a/card.py
++++ b/card.py
+@@ -1,5 +1,6 @@
+ """Generate a field card with a calibrated 1:1 movement ruler."""
+ import math
++from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
+ from pathlib import Path
+ 
+ import reportlab
+@@ -10,7 +11,7 @@
+ from reportlab.lib.units import mm
+ from reportlab.pdfgen import canvas
+ 
+-from optics import UNITS
++from optics import UNITS, focus_window
+ 
+ INK, MUTED, ACCENT, RULE = "#202E32", "#4C6268", "#9C3B24", "#C1CBCD"
+ PAGE_W, PAGE_H = 210, 148
+@@ -20,6 +21,15 @@
+     if math.isinf(value):
+         return "INF"
+     return f"{value / UNITS[unit]:.4g}"
++
++
++def directed(value, unit, upward):
++    if math.isinf(value):
++        return "INF"
++    v = Decimal.from_float(value / UNITS[unit])
++    quantum = Decimal(1).scaleb(v.adjusted()-3)
++    rounded = v.quantize(quantum, rounding=ROUND_CEILING if upward else ROUND_FLOOR)
++    return f"{float(rounded):.4g}"
+ 
+ 
+ class Page:
+@@ -81,11 +91,19 @@
+     p.text(200, 11, "WIDEST COVERING STOP", 8, "VeraBold", MUTED, "right")
+     p.text(200, 23, f"f/{selected.stop:g}" if selected else "None", 23, "VeraBold", INK, "right")
+     p.line(10, 28, 200, 28, .4, INK)
+-    p.text(10, 35, f"Focus  {d(setup.focus)} {u}      Subject  {d(setup.near)} to {d(setup.far)} {u}", 12, "VeraBold")
++    focus_label = "Calculated focus" if setup.automatic else "Focus"
++    p.text(10, 35, f"{focus_label}  {d(setup.focus)} {u}      Subject  {d(setup.near)} to {d(setup.far)} {u}", 12, "VeraBold")
+     p.text(10, 41, f"Captured width {setup.capture:g} mm   /   Print width {setup.print_width:g} mm   /   View {setup.viewing:g} mm", 9)
+     p.text(10, 46, f"Angular blur diameter {setup.acuity:g} arcmin   /   Acceptable sensor blur diameter {setup.coc*1000:.4g} microns", 9)
+-    p.text(10, 55, f"Focus limits  /  {u}", 11, "VeraBold")
+-    p.text(108, 55, f"Distance bands  /  reciprocal scale ({u})", 11, "VeraBold")
++    if selected:
++        low, high = focus_window(setup, selected.stop)
++        low_label, high_label = directed(low,u,True), directed(high,u,False)
++        window = f"Set between {low_label} and {high_label} {u} at f/{selected.stop:g}."
++        if float(low_label) > float(high_label):
++            window = f"Narrow focus window at f/{selected.stop:g}. Consult the full-precision JSON limits."
++        p.text(10, 51, window, 8, color=MUTED)
++    p.text(10, 56, f"Focus limits  /  {u}", 11, "VeraBold")
++    p.text(108, 56, f"Distance bands  /  reciprocal scale ({u})", 11, "VeraBold")
+     for x, title in [(10,"Stop"),(31,"Near"),(54,"Far"),(79,"Hyperfocal")]:
+         p.text(x, 61, title, 8, "VeraBold", MUTED)
+     x0, x1 = 108, 199
+@@ -105,7 +123,7 @@
+         y = 67+i*row_spacing
+         color = ACCENT if r is selected else INK
+         font = "VeraBold" if r is selected else "Vera"
+-        for x, val in [(10,f"f/{r.stop:g}"),(31,d(r.near)),(54,d(r.far)),(79,d(r.hyperfocal))]:
++        for x, val in [(10,f"f/{r.stop:g}"),(31,d(r.near)),(54,d(r.far)),(79,directed(r.hyperfocal,u,True))]:
+             p.text(x, y, val, 9, font, color)
+         a, b = at(r.near), at(r.far)
+         p.line(a, y-1, b, y-1, .8, color)
+--- a/optics.py
++++ b/optics.py
+@@ -39,6 +39,7 @@
+     far: float
+     stops: tuple
+     unit: str
++    automatic: bool = False
+ 
+     @property
+     def print_coc(self):
+@@ -60,9 +61,11 @@
+         raise ValueError("use these exact setting names: " + ", ".join(sorted(fields)))
+     f, capture, printed, view = [length(data[k], k) for k in
+                                 ("focal_length", "capture_width", "print_width", "viewing_distance")]
+-    focus = length(data["focus"], "focus", True)
+     near = length(data["subject_near"], "subject_near")
+     far = length(data["subject_far"], "subject_far", True)
++    automatic = isinstance(data["focus"], str) and data["focus"].strip().lower() == "auto"
++    # Equalize the two endpoint blur diameters in reciprocal object distance.
++    focus = 2*near/(1 + near/far) if automatic else length(data["focus"], "focus", True)
+     if min(near, focus) <= f or far < near:
+         raise ValueError("focus and both subject distances must exceed focal length; near must be <= far")
+     if not isinstance(data["stops"], list) or not 1 <= len(data["stops"]) <= 8:
+@@ -72,7 +75,7 @@
+     unit = data["distance_unit"]
+     if not isinstance(unit, str) or unit not in UNITS:
+         raise ValueError("distance_unit must be mm, cm, m, in or ft")
+-    setup = Setup(f, capture, printed, view, acuity, focus, near, far, stops, unit)
++    setup = Setup(f, capture, printed, view, acuity, focus, near, far, stops, unit, automatic)
+     if setup.coc * max(stops) >= f:
+         raise ValueError("print blur threshold must be smaller than the smallest pupil diameter")
+     return setup
+@@ -103,16 +106,35 @@
+     return [band(setup, n) for n in setup.stops]
+ 
+ 
++def focus_window(setup, stop):
++    """Inversion of the far and near endpoint blur inequalities for focus distance."""
++    k = setup.f**2 / (stop * setup.coc)
++    closest = (k + setup.f) / (1 + k/setup.far)
++    farthest = math.inf if setup.near >= k else (k-setup.f)*setup.near/(k-setup.near)
++    return closest, farthest
++
++
++def minimum_stop(setup):
++    """Continuous f-number at the minimax setting; a single point needs no defocus budget."""
++    ratio = setup.near/setup.far
++    return setup.f**2 * (1-ratio) / (setup.coc*(2*setup.near-setup.f*(1+ratio)))
++
++
+ def sample_report(setup, rows):
+     def mm(value):
+         return value if math.isfinite(value) else "inf"
+ 
++    selected = next((r for r in rows if r.covers), None)
++    window = [mm(v) for v in focus_window(setup, selected.stop)] if selected else None
+     return {
++        "focus_mode": "auto" if setup.automatic else "fixed",
++        "selected_stop_focus_window_mm": window,
++        "minimum_f_number_with_optimal_focus": minimum_stop(setup),
+         "model": "symmetric thin lens; geometric defocus diameter",
+         "sensor_blur_diameter_mm": setup.coc, "print_blur_diameter_mm": setup.print_coc,
+         "enlargement": setup.print_width / setup.capture, "extension_from_infinity_mm": setup.extension,
+         "focus_mm": mm(setup.focus), "subject_interval_mm": [setup.near, mm(setup.far)],
+-        "widest_covering_f_number": next((r.stop for r in rows if r.covers), None),
++        "widest_covering_f_number": selected.stop if selected else None,
+         "bands": [dict(f_number=r.stop, near_mm=r.near, far_mm=mm(r.far),
+                        hyperfocal_mm=r.hyperfocal, covers_subject=r.covers) for r in rows],
+     }
+--- a/test_focus.py
++++ b/test_focus.py
+@@ -7,7 +7,8 @@
+ import unittest
+ from dataclasses import replace
+ 
+-from optics import band, bands, load_setup, sample_report
++from optics import band, bands, focus_window, load_setup, minimum_stop, sample_report
++from card import directed
+ 
+ ROOT = Path(__file__).resolve().parent
+ CASE = json.loads((ROOT / "examples/valley.json").read_text())
+@@ -75,6 +76,45 @@
+         bad = replace(self.s, stops=(5.6, 8))
+         self.assertIsNone(sample_report(bad, bands(bad))["widest_covering_f_number"])
+ 
++    def test_auto_focus_minimax_via_ray_sweep(self):
++        for a, b in [("5m","inf"),("6m","12m"),("2m","2m"),("160mm","400mm")]:
++            s = load_setup(dict(CASE, subject_near=a, subject_far=b, focus="auto"))
++            worst = lambda distance: max(ray_diameter(s.f,8,distance,u) for u in (s.near,s.far))
++            self.assertAlmostEqual(ray_diameter(s.f,8,s.focus,s.near),
++                                   ray_diameter(s.f,8,s.focus,s.far), places=10)
++            for j in range(101):
++                other = s.f + (s.focus-s.f)*(.5+j/100)
++                self.assertLessEqual(worst(s.focus), worst(other)+1e-12)
++            self.assertAlmostEqual(minimum_stop(s), 8*worst(s.focus)/s.coc, places=9)
++
++    def test_inverse_window(self):
++        s = load_setup(json.loads((ROOT/"examples/ridge.json").read_text()))
++        self.assertEqual(s.focus, 10000)
++        self.assertEqual(sample_report(s, bands(s))["widest_covering_f_number"],16)
++        for n in [16,22,32]:
++            left,right = focus_window(s,n)
++            probes = [(left*.999,False), (left*1.0001,True)]
++            if math.isfinite(right):
++                probes.extend([(right*.9999,True),(right*1.001,False)])
++            else:
++                probes.append((math.inf,True))
++            for t, verdict in probes:
++                self.assertEqual(max(ray_diameter(s.f,n,t,u) for u in (s.near,s.far)) <= s.coc,
++                                 verdict)
++            for bound, up in [(left,True),(right,False)]:
++                label = float(directed(bound, "m", up))*1000
++                self.assertTrue(left <= label <= right)
++
++    def test_unlimited_and_unattainable_windows(self):
++        point = load_setup(dict(CASE,focus="auto",subject_near="1000m",
++                                subject_far="1000m"))
++        self.assertEqual(minimum_stop(point),0)
++        self.assertTrue(math.isinf(focus_window(point,32)[1]))
++        hard = load_setup(dict(CASE,focus="auto",subject_near="200mm",subject_far="inf"))
++        report = sample_report(hard, bands(hard))
++        self.assertIsNone(report["selected_stop_focus_window_mm"])
++        self.assertGreater(report["minimum_f_number_with_optimal_focus"],max(hard.stops))
++
+     def test_bad_data(self):
+         for key, val in [("focus","150mm"),("focus","nan m"),("focus","1e600m"),
+                          ("subject_near","inf"),("subject_near","20m"),("focus",0),

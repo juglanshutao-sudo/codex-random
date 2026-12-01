@@ -101,6 +101,22 @@ class LatticeTests(unittest.TestCase):
             save(p, model)
         self.assertEqual(read_model(p), new)
 
+    def test_evaluation_identifies_model_even_when_predictions_match(self):
+        gold = self.dir / "gold"
+        gold.write_text("seal")
+        base = train(ROOT / "data/workshop.txt")
+        event = {"id":"example-1", "text":"sealamp", "tokens":["sea","lamp"], "copies":1}
+        edited = apply(base, event)
+        target = self.dir / "saved"
+        save(target, edited)
+        replay = train(ROOT / "data/workshop.txt", target)
+        reports = [evaluate(Decoder(m), gold, 1) for m in (base, edited, replay)]
+        self.assertEqual(reports[0]["metrics"], reports[1]["metrics"])
+        self.assertNotEqual(reports[0]["model"]["sha256"], reports[1]["model"]["sha256"])
+        self.assertEqual(reports[1], reports[2])
+        self.assertEqual(reports[1]["model"]["corrections"], 1)
+        self.assertEqual(reports[0]["model"]["base_corpus_sha256"], base["corpus_sha256"])
+
     def test_cli(self):
         p = self.dir / "model"
         cli = [sys.executable, str(ROOT/"reed.py")]

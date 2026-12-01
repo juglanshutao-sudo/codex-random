@@ -47,17 +47,30 @@ class Journal:
         while self.cursor < len(self.events) and not self.human(self.current):
             self.cursor += 1
 
-    def save(self, path):
+    def save(self, path, *, replace_game=False):
+        path = Path(path)
+        if replace_game:
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("Resave requires an existing regular replay file.")
+            try:
+                self.load(path)
+            except (ValueError, OSError) as exc:
+                raise ValueError("Resave needs an existing, valid Cairn Pass replay. Choose a new name with save.") from exc
         data = {"format": FORMAT, "start": self.start, "first": self.first, "seat": self.seat,
                 "level": self.level, "cursor": self.cursor, "moves": [e.pit for e in self.events]}
-        path = Path(path)
         temp = None
         try:
             with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False, encoding="utf8") as f:
                 temp = f.name
                 json.dump(data, f, indent=2)
                 f.write("\n")
-            os.replace(temp, path)
+            if replace_game:
+                os.replace(temp, path)
+            else:
+                try:
+                    os.link(temp, path)
+                except FileExistsError as exc:
+                    raise ValueError("File already exists. Use another name or resave an existing game.") from exc
         finally:
             if temp and os.path.exists(temp):
                 os.unlink(temp)

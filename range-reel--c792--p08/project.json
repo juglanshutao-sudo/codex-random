@@ -5,7 +5,7 @@
   "owner": "/root/p08",
   "category": "C",
   "purpose": "Media packaging engineers",
-  "core_mechanism": "Resolve explicit and implicit EXT-X-BYTERANGE offsets by resource, map initializations, discontinuities and physical range coalescence",
+  "core_mechanism": "把 HLS 的逻辑段还原为可校验的本地字节范围",
   "main_user_action": "Resolve which bytes of each media resource a VOD playlist needs",
   "inputs_outputs": "local M3U8 → segment/reference byte plan and optional offline file slices",
   "project_path": "range-reel--c792--p08",
@@ -48,5 +48,27 @@
     "evidence/v2.sha256",
     "evidence/v3-tests.txt",
     "evidence/v3.sha256"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P08-review.md",
+  "reviewers": [
+    "/root"
+  ],
+  "version": "V3",
+  "summary": "把 HLS 的逻辑段还原为可校验的本地字节范围",
+  "demo": "evidence/incident-72/plan.json",
+  "run": "python3 range_reel.py verify demo/rundown.m3u8 evidence/incident-72 --sequence 72",
+  "exploratory": false,
+  "demand_evidence": "evidence/RESEARCH.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ]
   ]
 }

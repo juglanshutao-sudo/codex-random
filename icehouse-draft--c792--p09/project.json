@@ -5,7 +5,7 @@
   "owner": "/root/p09",
   "category": "B",
   "purpose": "Solo tabletop players",
-  "core_mechanism": "After picks exposed neighboring blocks change value; race opponent before thaw",
+  "core_mechanism": "在会融化的冰市选相邻冰块，完成订单，与船长争分",
   "main_user_action": "Draft adjacent ice blocks from a melting market to fill asymmetric orders",
   "inputs_outputs": "seed and pick sequence → score, competing picks, replay",
   "project_path": "icehouse-draft--c792--p09",
@@ -14,6 +14,7 @@
   "source_revision": "f4c12b22e558292718f40acb6f7521f2e9a330ba",
   "readme": "README.md",
   "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P09-exhibit.md",
     "_lab/batches/20261201-c79237b0b4/reviews/P09-review.md"
   ],
   "claim": "20261201-c79237b0b4/P09/1",
@@ -47,5 +48,24 @@
     "evidence/v1.sha256",
     "evidence/v2.sha256",
     "evidence/v3.sha256"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P09-review.md",
+  "reviewers": [
+    "/root",
+    "/root/exhibit_review"
+  ],
+  "version": "V3",
+  "summary": "在会融化的冰市选相邻冰块，完成订单，与船长争分",
+  "demo": "evidence/desktop-v3.png",
+  "run": "python3 serve.py --port 8099",
+  "exploratory": false,
+  "demand_evidence": null,
+  "verification": [
+    [
+      "node",
+      "--test",
+      "tests/engine.test.mjs",
+      "tests/endgame.test.mjs"
+    ]
   ]
 }

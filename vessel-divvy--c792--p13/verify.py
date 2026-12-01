@@ -40,7 +40,7 @@ def canonical_cycle(agents, edges):
     return []
 
 
-def verify(case, cert):
+def verify(case, cert, on_step=None):
     agents, goods = case.agents, case.goods
     require(type(cert) is dict and set(cert) ==
             {'schema','input_sha256','steps','allocation','ef1'}, 'wrong certificate fields')
@@ -58,10 +58,10 @@ def verify(case, cert):
         edges = {a:[b for b in agents if totals[a][b] > totals[a][a]] for a in agents}
         return bundles, totals, edges
 
+    bundles, totals, edges = bundles_and_edges()
     for k, step in enumerate(cert['steps'], 1):
         at = f"step {k}"
         require(type(step) is dict, f"{at}: expected a step object")
-        _, _, edges = bundles_and_edges()
         cycle = canonical_cycle(agents, edges)
         if cycle:
             require(step == {'action':'rotate', 'cycle':cycle},
@@ -76,9 +76,12 @@ def verify(case, cert):
             expected = {'action':'give', 'good':good, 'to':sources[0], 'sources':sources}
             require(step == expected, f"{at}: expected {good!r} for {sources[0]!r}, sources {sources!r}")
             owners[good] = sources[0]
+        previous_bundles, previous_totals = bundles, totals
+        bundles, totals, edges = bundles_and_edges()
+        if on_step is not None:
+            on_step(k, step, previous_bundles, previous_totals, bundles, totals)
 
     require(len(owners) == len(goods), 'trace ends with unallocated goods')
-    bundles, totals, edges = bundles_and_edges()
     require(not canonical_cycle(agents, edges), 'trace ends with an unresolved envy cycle')
     require(cert['allocation'] == bundles, 'allocation disagrees with replay')
     pairs = [(a,b) for a in agents for b in agents if a != b]

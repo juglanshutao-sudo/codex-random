@@ -38,9 +38,13 @@ def main(argv=None):
     check = commands.add_parser('verify', help='independently replay and check a certificate')
     check.add_argument('instance')
     check.add_argument('certificate')
+    replay = commands.add_parser('replay', help='explain verified ownership and utility changes')
+    replay.add_argument('instance')
+    replay.add_argument('certificate')
+    replay.add_argument('--step', type=int, help='show one event (numbered from 1)')
     args = p.parse_args(argv)
     try:
-        if args.command == 'verify' and args.instance == args.certificate == '-':
+        if args.command != 'allocate' and args.instance == args.certificate == '-':
             raise ValueError("only one input can use stdin")
         case = Instance.parse(read_json(args.instance))
         if args.command == 'allocate':
@@ -52,6 +56,10 @@ def main(argv=None):
                 cert = read_json(args.certificate)
             except (ValueError, RecursionError) as exc:
                 raise InvalidCertificate(str(exc)) from exc
+            if args.command == 'replay':
+                from replay import narrate
+                sys.stdout.write(narrate(case, cert, args.step))
+                return 0
             n = verify(case,cert)
             print(f"Verified {len(case.goods)} goods, {len(cert['steps'])} steps and {n} ordered EF1 comparisons.")
     except InvalidCertificate as exc:

@@ -143,6 +143,25 @@ class Persistence(unittest.TestCase):
             with self.assertRaises(ValueError):
                 copied.redo()
 
+    def test_create_only_and_explicit_update(self):
+        with tempfile.TemporaryDirectory() as folder:
+            notes = Path(folder) / "notebook.txt"
+            notes.write_text("field notes")
+            game = Journal()
+            with self.assertRaises(ValueError):
+                game.save(notes)
+            with self.assertRaises(ValueError):
+                game.save(notes, replace_game=True)
+            self.assertEqual(notes.read_text(), "field notes")
+            record = Path(folder) / "match.json"
+            game.save(record)
+            game.play(3)
+            with self.assertRaises(ValueError):
+                game.save(record)
+            self.assertEqual(Journal.load(record).cursor, 0)
+            game.save(record, replace_game=True)
+            self.assertEqual(Journal.load(record).current, game.current)
+
     def test_corrupt_journal_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"game.json"
@@ -160,8 +179,9 @@ class Persistence(unittest.TestCase):
             def run(*args, commands=""):
                 return subprocess.run([sys.executable,"-B",str(ROOT/"play.py"),*args],
                                       input=commands,text=True,capture_output=True)
-            a = run("--seat","both","--linear",commands=f"preview 3\n3\nundo\nsave {path}\nquit\n")
+            a = run("--seat","both","--linear",commands=f"preview 3\n3\npreview 1\nundo\nsave {path}\nquit\n")
             self.assertIn("Saved 0/1", a.stdout)
+            self.assertIn("Preview: South 1 lands in South 5. North would sow next.", a.stdout)
             b = run("--load",str(path),commands="redo\nhistory\nquit\n")
             self.assertIn("Move 1 of 1", b.stdout)
             c = run("--replay",str(path),"--at","1")

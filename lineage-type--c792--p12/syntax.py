@@ -4,9 +4,10 @@ import re
 
 
 class Problem(Exception):
-    def __init__(self, code, message, start, end):
+    def __init__(self, code, message, start, end, related=()):
         super().__init__(message)
         self.code, self.start, self.end = code, start, end
+        self.related = tuple(related)
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,7 @@ class Parser:
         if token.kind != kind:
             found = repr(token.text) if token.text else "end of input"
             raise Problem("syntax", f"expected {kind}, found {found}", token.start, token.end)
+        self.previous = token
         if kind != "end":
             self.current = next(self.tokens)
         return token
@@ -85,7 +87,7 @@ class Parser:
         result = self.atom()
         while self.current.kind in ATOMS:
             argument = self.atom()
-            result = Expr("call", result.start, argument.end, children=(result, argument))
+            result = Expr("call", result.start, self.previous.end, children=(result, argument))
         return result
 
     def atom(self):

@@ -5,7 +5,7 @@
   "owner": "/root/p06",
   "category": "C",
   "purpose": "Scholarly editors",
-  "core_mechanism": "Traverse Pandoc citation AST and reconcile against CSL-JSON identities and nocite",
+  "core_mechanism": "逐个核对 Pandoc 引文节点和 CSL 书目，导出投稿子集",
   "main_user_action": "Audit citation use before typesetting",
   "inputs_outputs": "document and bibliography → occurrence-level reconciliation",
   "project_path": "citation-hop--c792--p06",
@@ -25,5 +25,27 @@
     "evidence/v1.txt",
     "evidence/v2.txt",
     "evidence/v3.txt"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P06-review.md",
+  "reviewers": [
+    "/root/p02"
+  ],
+  "version": "V3",
+  "summary": "逐个核对 Pandoc 引文节点和 CSL 书目，导出投稿子集",
+  "demo": "evidence/submission.json",
+  "run": "python3 citation_hop.py samples/manuscript.json samples/reconciled.json --strict-unused",
+  "exploratory": false,
+  "demand_evidence": "REFERENCES.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ]
   ]
 }

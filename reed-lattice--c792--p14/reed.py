@@ -10,6 +10,8 @@ import os
 from pathlib import Path
 import tempfile
 
+from review import boundary_shares, render_queue, review_queue
+
 FORMAT = "reed-unigram-1"
 
 
@@ -122,6 +124,8 @@ def logsum(values):
 
 class Decoder:
     def __init__(self, model):
+        self.identity = {"sha256": digest(encoded(model)), "base_corpus_sha256": model["corpus_sha256"],
+                         "corrections": len(model["corrections"])}
         self.counts = Counter(model["base_counts"])
         for event in model["corrections"]:
             for w in event["tokens"]:
@@ -149,7 +153,7 @@ class Decoder:
             choices.insert(0, Edge(start + 1, text[start], 0, self.fallback_log_weight))
         return choices
 
-    def inspect(self, text, k):
+    def inspect(self, text, k, include_boundaries=False):
         if not token(text):
             raise ValueError("inspection requires one nonempty unspaced string")
         if not 1 <= k <= 100:
@@ -178,9 +182,13 @@ class Decoder:
             output.append({"rank": rank + 1, "score": score,
                            "model_share": min(1., math.exp(score - partition[0])), "tokens": tokens})
         mass = min(1., sum(p["model_share"] for p in output))
-        return {"text": text, "denominator": self.denom, "paths": output,
+        result = {"text": text, "denominator": self.denom, "paths": output,
                 "log_partition": partition[0], "unlisted_model_share": 1. - mass,
                 "uncertainty": "Shares normalize over every legal split under this unigram model. Human correctness is uncalibrated."}
+
+        if include_boundaries:
+            result["boundaries"] = boundary_shares(self, text, partition)
+        return result
 
     def greedy(self, text):
         pos = 0
@@ -233,7 +241,7 @@ def evaluate(decoder, heldout, k):
                       recall=tp/(tp+fn) if tp+fn else None,
                       boundary_f1=2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else None,
                       exact_rate=scores["exact"]/rows)
-    return {"heldout_sha256": digest(raw), "lines": rows, "gold_tokens": tokens,
+    return {"model": decoder.identity, "heldout_sha256": digest(raw), "lines": rows, "gold_tokens": tokens,
             "oov_tokens": oov, "k": k, "gold_in_top_k": hits, "metrics": metrics, "errors": errors}
 
 
@@ -245,6 +253,10 @@ def render(result):
             print(f"    [{t['start']},{t['end']})  {t['token']!r:<18} {t['kind']:<13} count {t['count']:>5}   {t['log_weight']:+.5f}")
     print(f"\nRemaining model share  {result['unlisted_model_share']:.3%}")
     print(result["uncertainty"])
+    if "boundaries" in result:
+        print("\n  offset   cut share   entropy (bits)")
+        for cut in result["boundaries"]:
+            print(f"{cut['offset']:>8}   {cut['cut_share']:>8.3%}   {cut['entropy_bits']:>7.4f}")
 
 
 def main():
@@ -258,6 +270,12 @@ def main():
     p.add_argument("model", type=Path)
     p.add_argument("text")
     p.add_argument("-k", type=int, default=3)
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--boundaries", action="store_true", help="show exact model shares for every internal cut")
+    p = sub.add_parser("review", help="prioritize spellings by their most disputed boundary")
+    p.add_argument("model", type=Path)
+    p.add_argument("input", type=Path, help="UTF-8 file with one unspaced spelling per line")
+    p.add_argument("--limit", type=int, default=25)
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("correct", help="record an accepted split in a new model artifact")
     p.add_argument("model", type=Path)
@@ -282,11 +300,17 @@ def main():
             save(args.out, model)
             print(f"{args.out}  {len(model['corrections'])} corrections")
         elif args.command == "inspect":
-            result = Decoder(read_model(args.model)).inspect(args.text, args.k)
+            result = Decoder(read_model(args.model)).inspect(args.text, args.k, args.boundaries)
             if args.json:
                 print(encoded(result).decode(), end="")
             else:
                 render(result)
+        elif args.command == "review":
+            result = review_queue(Decoder(read_model(args.model)), args.input, args.limit)
+            if args.json:
+                print(encoded(result).decode(), end="")
+            else:
+                render_queue(result)
         else:
             print(encoded(evaluate(Decoder(read_model(args.model)), args.heldout, args.k)).decode(), end="")
     except (OSError, ValueError) as error:
