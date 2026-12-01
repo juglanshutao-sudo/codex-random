@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+python3 -m unittest -v test_calibration
+python3 ledger.py fit example.csv --at -1 1.5 4 > "$tmp/fit.json"
+cmp "$tmp/fit.json" evidence/example.json
+python3 ledger.py study "$tmp/results"
+cmp "$tmp/results/trials.csv" evidence/study/trials.csv
+cmp "$tmp/results/summary.json" evidence/study/summary.json
+if python3 ledger.py study "$tmp/results"; then exit 1; fi
+printf 'x,y\n1,inf\n' > "$tmp/invalid.csv"
+if python3 ledger.py fit "$tmp/invalid.csv"; then exit 1; fi
+python3 - "$tmp" <<'PY'
+from pathlib import Path
+import csv, json, sys
+p=Path(sys.argv[1])
+r=json.loads((p/"fit.json").read_text())
+assert r["models"]["pava"] == [1,2.75,2.75,4.4]
+assert [v["clipped"] for v in r["queries"]] == [True, False, True]
+rows=list(csv.DictReader((p/"results/trials.csv").open()))
+assert len({(r["curve"],r["sigma"],r["seed"],r["method"]) for r in rows}) == len(rows) == 576
+print("Weighted pool, clipping flags, all 576 trial rows and both saved results verified.")
+PY
