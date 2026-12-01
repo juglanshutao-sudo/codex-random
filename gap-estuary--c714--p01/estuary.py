@@ -52,14 +52,21 @@ def projector(t):
     return u * (s > 1e-12*scale)[:, None, :]
 
 
-def powers(basis, y):
+def centered_variation(y):
+    """Remove a representable origin before estimating the small mean variation."""
     # The computed mean of repeated binary floats can differ from the input.
     if np.all(y == y[0]):
         raise ValueError("the observation variance must be finite and nonzero")
-    centered = y-y.mean()
+    relative = y-y[0]
+    centered = relative-relative.mean()
     energy = centered @ centered
     if energy == 0 or not np.isfinite(energy):
         raise ValueError("the observation variance must be finite and nonzero")
+    return centered, energy
+
+
+def powers(basis, y):
+    centered, energy = centered_variation(y)
     coef = np.einsum("fni,n->fi", basis, centered)
     return np.sum(coef**2, axis=1) / energy
 

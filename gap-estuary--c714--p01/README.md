@@ -30,6 +30,8 @@ python diagnose.py examples/reflected/observations.csv --pair .2775 .73 --out ru
 
 频率 .2775 的残差平方和为 31.833，.73 的为 32.719。两条模型曲线解释的方差分别约为 32.0% 和 30.1%；单次数据的微小拟合优势无法证明哪个频率产生了观测。[模型对照](examples/diagnosed/comparison.json) · [逐次残差](examples/diagnosed/fits.csv)
 
+输入值带有较大的恒定基线时，诊断先减去第一条观测值，再中心化并拟合。`comparison.json` 的 `value_origin` 保存该原点；`fits.csv` 的 `fit_a_minus_origin`、`fit_b_minus_origin` 保存各模型相对于原点的预测。绝对预测的最后几位受浮点间距限制，残差列直接来自小量拟合，可用于核对残差平方和。[大截距回归数据](evidence/large-intercept.json)
+
 ![Trial 8 periodogram shows the reflected and injected peaks; the sampling window has power 0.416 at one cycle per day.](examples/diagnosed/alias.png)
 
 上图和独立参考计算为可选复验，核心命令只依赖 NumPy。测试过的参考工具为 SciPy 1.17.0 与 Matplotlib 3.10.8。

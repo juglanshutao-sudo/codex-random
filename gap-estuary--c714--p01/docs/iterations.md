@@ -9,3 +9,11 @@
 ## Independent review correction · G3
 
 The replication reviewer supplied six identical 0.1 observations. Their rounded mean introduced a spurious nonzero centered energy and the diagnostic emitted a full-strength fit. The coordinator reproduced the failing regression, then added a constant-input check before centering in the shared power calculation. All nine tests now pass. The fix leaves the preregistered varying-signal computation unchanged. Independent retest is recorded in the review directory.
+
+## Independent review correction · G2
+
+Eight integer-day visits with observations 1e16 plus [0, 0, 2, 2, 0, 0, 2, 2] triggered two conditioning errors. The full-amplitude arithmetic mean discarded a one-unit offset in the grid score; subtracting the reconstructed absolute fitted value rounded away residual detail. The pre-fix grid returned 0.5 at 0.25 cycles/day and the fixed fit reported power 0.75 at 0.20. A CLI regression reproduced the failure before the change.
+
+The two paths now share subtraction of the first observation before centering. The direct solver computes residuals on that small scale, and exports both the residuals and fitted deviations from the origin. At 0.25, the grid and direct fit both yield 1 within 4e-16. At 0.20, both yield 0.719374450965876 within rounding, with RSS 2.245004392272996. The squared residuals read from the CSV recover that RSS to 1e-15. The test independently solves the translated small values and checks all rows, including the two new fitted-deviation columns. [Raw regression results](../evidence/large-intercept.json)
+
+Re-ran the registered study, exported case, measured diagnostic, figure, and external SciPy comparison with the README commands. Across 768 trials no outcome changed; the maximum absolute peak-power difference was 1.0e-15. SciPy and the corrected scan agree within 1.56e-15, and all ten tests passed, including the constant-input regression.

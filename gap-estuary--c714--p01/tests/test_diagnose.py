@@ -19,6 +19,41 @@ class DiagnoseTests(unittest.TestCase):
                 diagnose(data, [.27, .73], root / "out")
             self.assertFalse((root / "out").exists())
 
+    def test_large_intercept_preserves_grid_scores_and_exported_residuals(self):
+        t = np.arange(8.)
+        changes = np.array([0.,0.,2.,2.,0.,0.,2.,2.])
+        baseline = 1e16
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root/"offset.csv"
+            np.savetxt(path,np.column_stack((t,baseline+changes)),delimiter=",",
+                       header="day,value",comments="")
+            result = diagnose(path,[.25,.20],root/"out")
+            with (root/"out/fits.csv").open() as stream:
+                fits = list(csv.DictReader(stream))
+            with (root/"out/periodogram.csv").open() as stream:
+                grid = list(csv.DictReader(stream))
+            for key,f in (("a",.25),("b",.20)):
+                # Solve the small raw values independently, including the intercept.
+                phase = 2*np.pi*f*t
+                design = np.column_stack((np.ones(len(t)),np.cos(phase),np.sin(phase)))
+                prediction = design @ np.linalg.lstsq(design,changes,rcond=None)[0]
+                residual = changes-prediction
+                rss = residual @ residual
+                expected_power = 1-rss/8
+                model = result["model_"+key]
+                self.assertAlmostEqual(model["power"],expected_power)
+                self.assertAlmostEqual(model["rss"],rss)
+                _,single = one_fit(t,baseline+changes,f)
+                self.assertAlmostEqual(single["power"],expected_power)
+                grid_row = min(grid,key=lambda row:abs(float(row["cycles_per_day"])-f))
+                self.assertAlmostEqual(float(grid_row["power"]),expected_power)
+                np.testing.assert_allclose([float(row["residual_"+key]) for row in fits],
+                                           residual,atol=2e-14)
+                np.testing.assert_allclose([float(row["fit_"+key+"_minus_origin"]) for row in fits],
+                                           prediction,atol=2e-14)
+            self.assertEqual(result["value_origin"],baseline)
+
     def test_measured_values_choose_known_model(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

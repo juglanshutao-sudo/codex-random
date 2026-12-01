@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from estuary import GRID, TIE_TOL, new_output, powers, projector, window, write_csv, write_json
+from estuary import (GRID, TIE_TOL, centered_variation, new_output, powers,
+                     projector, window, write_csv, write_json)
 
 
 def observations(path):
@@ -24,15 +25,21 @@ def observations(path):
     return t, y
 
 
-def one_fit(t, y, f):
+def fit_residuals(t, centered, energy, f):
     angle = 2*np.pi*f*(t-t[0])
     x = np.column_stack((np.ones(len(t)),np.cos(angle),np.sin(angle)))
-    coef, _, rank, _ = np.linalg.lstsq(x,y-y.mean(),rcond=1e-12)
-    fitted = y.mean()+x @ coef
-    rss = float(np.sum((y-fitted)**2))
-    power = 1-rss/np.sum((y-y.mean())**2)
-    return fitted, {"cycles_per_day": f, "rank_including_constant": int(rank),
-                    "rss": rss, "power": float(power)}
+    coef, _, rank, _ = np.linalg.lstsq(x,centered,rcond=1e-12)
+    residual = centered-x @ coef
+    rss = float(residual @ residual)
+    model = {"cycles_per_day": f, "rank_including_constant": int(rank),
+             "rss": rss, "power": float(1-rss/energy)}
+    return residual, model
+
+
+def one_fit(t, y, f):
+    centered, energy = centered_variation(y)
+    residual, model = fit_residuals(t,centered,energy,f)
+    return y-residual, model
 
 
 def diagnose(path, pair, out):
@@ -44,20 +51,26 @@ def diagnose(path, pair, out):
     if np.ptp(t) > 100.:
         raise ValueError("search grid requires a calendar span of at most 100 days")
     p = powers(projector(t),y)
-    a, model_a = one_fit(t,y,pair[0])
-    b, model_b = one_fit(t,y,pair[1])
+    centered, energy = centered_variation(y)
+    residual_a, model_a = fit_residuals(t,centered,energy,pair[0])
+    residual_b, model_b = fit_residuals(t,centered,energy,pair[1])
     best = GRID[p.max()-p <= TIE_TOL]
     delta = model_a["power"]-model_b["power"]
     report = {"n_visits":len(t),"span_days":float(np.ptp(t)),"model_a":model_a,"model_b":model_b,
+              "value_origin":float(y[0]),
               "power_a_minus_b":float(delta),
               "pair_result":"numerical_tie" if abs(delta)<=TIE_TOL else ("a_higher" if delta>0 else "b_higher"),
               "grid_best_candidates":best.tolist(),"grid_best_power":float(p.max()),
               "window_at_one_cycle_per_day":float(window(t,1))}
     new_output(out)
     write_json(out/"comparison.json",report)
-    write_csv(out/"fits.csv",({"day":day,"value":val,"fit_a":pa,"residual_a":val-pa,
-                              "fit_b":pb,"residual_b":val-pb}
-                             for day,val,pa,pb in zip(t,y,a,b)))
+    # Absolute predictions can round at a large baseline. Residuals come from
+    # the centered solve; predictions relative to the origin retain its detail.
+    write_csv(out/"fits.csv",({"day":day,"value":val,"fit_a":val-ra,"residual_a":ra,
+                              "fit_b":val-rb,"residual_b":rb,
+                              "fit_a_minus_origin":(val-y[0])-ra,
+                              "fit_b_minus_origin":(val-y[0])-rb}
+                             for day,val,ra,rb in zip(t,y,residual_a,residual_b)))
     write_csv(out/"periodogram.csv",({"cycles_per_day":f,"power":v} for f,v in zip(GRID,p)))
     freqs = np.linspace(0,1.5,601)
     write_csv(out/"window.csv",({"offset_cycles_per_day":f,"window_power":v}
