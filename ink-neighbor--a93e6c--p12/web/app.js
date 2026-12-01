@@ -32,7 +32,36 @@ function paint(canvas, pixels) {
     ctx.fillRect(i%8*side, Math.floor(i/8)*side, side, side);
   }
 }
-function display(record) {
+function deform(original, kind) {
+  if(kind === 'clean') return original.slice();
+  const lookup = (y,x) => (x>=0 && x<8 && y>=0 && y<8) ? original[y*8+x] : 0;
+  if(kind === 'right 1 px' || kind === 'down 1 px') {
+    return original.map((_,i) => lookup(Math.floor(i/8) - Number(kind==='down 1 px'), i%8 - Number(kind==='right 1 px')));
+  }
+  const a=(kind==='rotate +15°' ? 15 : -15)*Math.PI/180;
+  const c=Math.cos(a), s=Math.sin(a);
+  return original.map((_,i) => {
+    const y=Math.floor(i/8)-3.5, x=i%8-3.5;
+    const sy=c*y+s*x+3.5, sx=-s*y+c*x+3.5;
+    const iy=Math.floor(sy), ix=Math.floor(sx), fy=sy-iy, fx=sx-ix;
+    return (1-fy)*((1-fx)*lookup(iy,ix)+fx*lookup(iy,ix+1))+
+      fy*((1-fx)*lookup(iy+1,ix)+fx*lookup(iy+1,ix+1));
+  });
+}
+
+function markPixel(canvas, i) {
+  const side=canvas.width/8, x=(i%8)*side, y=Math.floor(i/8)*side;
+  const ctx=canvas.getContext('2d');
+  ctx.strokeStyle='#20291f'; ctx.lineWidth=5; ctx.strokeRect(x+3,y+3,side-6,side-6);
+  ctx.strokeStyle='#ff9c59'; ctx.lineWidth=3; ctx.strokeRect(x+3,y+3,side-6,side-6);
+}
+
+const comparison = window.COMPARE;
+let currentInspection;
+function display(originalRecord) {
+  const original = originalRecord.id === undefined ? originalRecord.pixels : comparison.originals[originalRecord.id];
+  const kind = byId('condition').value;
+  const record = {...originalRecord, pixels:deform(original,kind)};
   const r = classify(record.pixels);
   paint(byId('query'), record.pixels);
   put('source', record.id === undefined ? 'Local image · ' + record.name : 'Held-out image #' + record.id);
@@ -42,6 +71,11 @@ function display(record) {
   byId('status').classList.toggle('held', !r.accepted);
   put('confidence', pct(r.conf));
   put('distance', r.nearest.toFixed(3));
+  put('score-rule', 'Min ' + (100*model.cutoff).toFixed(2) + '% · ' + (r.conf >= model.cutoff ? 'pass' : 'hold'));
+  put('distance-rule', 'Max ' + model.radius.toFixed(3) + ' · ' + (r.nearest <= model.radius ? 'pass' : 'hold'));
+  put('pixel-caption','normalized pixels');
+  byId('query').setAttribute('aria-label','Input digit in its 8 by 8 grid');
+  let contribution=null;
   const mismatch = record.truth !== undefined && record.truth !== r.guess;
   const acceptedReason = mismatch
     ? 'Both thresholds pass, yet the label disagrees. This is an accepted error.'
@@ -52,6 +86,12 @@ function display(record) {
     const support = record.pixels.map((p,i) => (model.weights[r.guess][i]-model.weights[truth][i])*p);
     const best = support.indexOf(Math.max(...support));
     const gap = support.reduce((a,b)=>a+b, model.bias[r.guess]-model.bias[truth]);
+    contribution={row:Math.floor(best/8)+1, column:best%8+1, value:support[best], net:gap,
+                  leading:r.guess, reference:truth};
+    markPixel(byId('query'),best);
+    const location='Row '+contribution.row+', col '+contribution.column;
+    put('pixel-caption',location+' marked');
+    byId('query').setAttribute('aria-label','Input digit; '+location+' marked for its logit contribution');
     explanation += ' Row ' + (Math.floor(best/8)+1) + ', col ' + (best%8+1) +
       ' adds ' + support[best].toFixed(2) + ' to the raw logit gap for ' + r.guess + ' over ' +
       truth + ' (net gap ' + gap.toFixed(2) + ').';
@@ -73,17 +113,32 @@ function display(record) {
     info.append(rank, digit, dist); el.append(cv, info);
     return el;
   }));
+  const first = r.ranked[0];
+  put('nn-verdict', 'Digit '+first.label+' from training image #'+first.id+' · '+
+    (first.label===r.guess ? 'agrees with linear model' : 'disagrees with linear model')+'.');
+  currentInspection = {schema:'ink-neighbor/3', source:originalRecord.id ?? null,
+    filename:originalRecord.id === undefined ? originalRecord.name : null,
+    truth:record.truth ?? null, transform:kind, originalPixels:original, inputPixels:record.pixels,
+    linear:{guess:r.guess, score:r.conf, accepted:r.accepted, reasons:r.reasons,
+            minimumScore:model.cutoff, maximumDistance:model.radius, contribution},
+    nearestNeighbor:{guess:first.label, id:first.id, distance:first.distance},
+    nearestFive:r.ranked.map(({id,label,distance}) => ({id,label,distance}))};
+  renderComparison();
   const matches = r.ranked.filter(item=>item.label===r.guess).length;
   put('agreement', matches + ' of 5 nearest examples carry the model’s leading label. The linear classifier uses all 64 pixels.');
 }
 
 const select = byId('cases');
-model.cases.forEach((entry, i) => select.add(new Option(entry.name, String(i))));
+const records = [...model.cases, comparison.extra];
+Object.keys(model.metrics).forEach(k=>byId('condition').add(new Option(k,k)));
+records.forEach((entry, i) => select.add(new Option(entry.name, String(i))));
 let uploaded, revision = 0;
 select.addEventListener('change', () => {
   revision++;
   put('feedback', '');
-  display(select.value === 'upload' ? uploaded : model.cases[Number(select.value)]);
+  const selected = select.value === 'upload' ? uploaded : records[Number(select.value)];
+  byId('condition').value=selected.kind || 'clean';
+  display(selected);
 });
 for (const [condition, m] of Object.entries(model.metrics)) {
   const row = document.createElement('tr');
@@ -94,6 +149,40 @@ for (const [condition, m] of Object.entries(model.metrics)) {
   }
   byId('report').append(row);
 }
+function renderComparison() {
+  const key=byId('policy').value, limit=comparison.limits[key];
+  const r=currentInspection, kind=r.transform;
+  const sharedAccepted=limit===null || r.nearestNeighbor.distance<=limit;
+  r.sharedPolicy={calibrationPercentile:key, maximumDistance:limit, accepted:sharedAccepted};
+  put('shared-limit', limit===null ? 'No distance limit' : 'Distance ≤ '+limit.toFixed(3));
+  put('live-pair','Current image · '+(sharedAccepted ? 'both answer' : 'both held')+
+    ' under this common distance rule. Linear leads with '+r.linear.guess+'; nearest neighbor leads with '+r.nearestNeighbor.guess+'.');
+  const body=byId('paired'); body.replaceChildren();
+  for(const [condition,group] of Object.entries(comparison.results)) {
+    const item=group[key], row=document.createElement('tr');
+    if(condition===kind) row.className='current';
+    const ratio = n => item.answered ? n+' / '+item.answered+' ('+pct(n/item.answered)+')' : '0 / 0';
+    [condition,item.answered+' / '+item.n,ratio(item.linear_wrong),ratio(item.nn_wrong)].forEach(v=>{
+      const td=document.createElement('td');td.textContent=v;row.append(td);
+    });
+    body.append(row);
+  }
+  const counts=comparison.results[kind][key];
+  put('paired-note',kind+' · Of the '+counts.answered+' answered, '+counts.nn_only_correct+
+    ' were correct only with 1-NN, '+counts.linear_only_correct+' only with the linear model, and '+
+    counts.both_wrong+' were wrong with both.');
+}
+byId('condition').addEventListener('change',()=>{
+  revision++;
+  display(select.value==='upload' ? uploaded : records[Number(select.value)]);
+});
+byId('policy').addEventListener('change',renderComparison);
+byId('save').addEventListener('click',()=>{
+  const file=new Blob([JSON.stringify(currentInspection,null,2)+'\n'],{type:'application/json'});
+  const link=document.createElement('a'), url=URL.createObjectURL(file);
+  link.href=url;link.download='ink-inspection.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
 display(model.cases[0]);
 
 async function readPixels(file) {
@@ -139,7 +228,7 @@ byId('file').addEventListener('change', async e => {
     if(request!==revision) return;
     uploaded={pixels,name:file.name};
     if(!select.querySelector('[value="upload"]')) select.add(new Option('Your image','upload'));
-    select.value='upload'; display(uploaded);
+    select.value='upload'; byId('condition').value='clean'; display(uploaded);
     put('feedback', 'Opened ' + file.name + ' on this device.');
   } catch(error) {
     if(request===revision) put('feedback', error instanceof Error ? error.message : 'Image could not be read.');

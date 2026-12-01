@@ -50,7 +50,7 @@ python -B witness.py
 
 - [实施前协议、假设及验收条件](docs/protocol.md)
 - [原始配对数据](evidence/main/raw.csv) · [三种顺序的分层统计](evidence/main/summary.csv) · [假设判定](evidence/main/results.json)
-- [标准更新与点查询，Cormode 和 Muthukrishnan，2004](https://dsf.berkeley.edu/cs286/papers/countmin-latin2004.pdf)
+- Cormode 和 Muthukrishnan 的 LATIN 2004 论文给出标准更新与点查询。会议版见第 29–38 页；原 Berkeley 课程镜像在交付回查时返回 503。[出版记录](https://doi.org/10.1007/978-3-540-24698-5_7) · [独立书目](https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail&idt=15758238)
 - [保守更新的原始动机，Estan 和 Varghese，2002](https://people.eecs.berkeley.edu/~sylvia/papers/varghese-newdirs.pdf)
 - [装载影响的理论参照，Fusy 和 Kucherov，2022](https://arxiv.org/abs/2203.15496)
 

@@ -83,6 +83,11 @@ def learn(x, y, ids):
         return softmax(model.decision_function(rows)/temperature, axis=1)
     cutoff = float(np.quantile(score(x[rule]).max(1), .10))
     radius = float(np.quantile(cdist(x[rule], x[train]).min(1), .99))
+    # A common distance rule gives both models the identical accepted samples.
+    rule_distances = cdist(x[rule], x[train]).min(1)
+    cutsets = {str(q):float(np.quantile(rule_distances, q/100)) for q in (50, 75, 90, 99)}
+    cutsets['all'] = None
+    paired_metrics, paired_rows = {}, []
     cases, metrics, rows_out = [], {}, []
     for kind in ['clean', 'rotate +15°', 'rotate −15°', 'right 1 px', 'down 1 px']:
         query = transform(x[test], kind)
@@ -95,6 +100,21 @@ def learn(x, y, ids):
         metric = measures(y[test], pred, keep)
         metric['one_nn_wrong'] = int((y[train[near]] != y[test]).sum())
         metrics[kind] = metric
+        nn = y[train[near]]
+        nearest = dist.min(1)
+        paired_metrics[kind] = {}
+        for key, limit in cutsets.items():
+            mask = np.ones(len(test), dtype=bool) if limit is None else nearest <= limit
+            lw, nw = pred != y[test], nn != y[test]
+            paired_metrics[kind][key] = dict(
+                n=len(test), answered=int(mask.sum()),
+                linear_wrong=int((lw & mask).sum()), nn_wrong=int((nw & mask).sum()),
+                linear_only_correct=int((~lw & nw & mask).sum()),
+                nn_only_correct=int((lw & ~nw & mask).sum()),
+                both_wrong=int((lw & nw & mask).sum()))
+        for i, source in enumerate(test):
+            paired_rows.append([kind, int(source), int(y[source]), int(pred[i]), int(nn[i]),
+                                int(train[near[i]]), float(nearest[i]), float(conf[i]), bool(keep[i])])
         for i, source in enumerate(test):
             rows_out.append([kind, int(source), int(y[source]), int(pred[i]),
                              float(conf[i]), int(train[near[i]]), float(dist[i, near[i]]), bool(keep[i])])
@@ -131,6 +151,23 @@ def learn(x, y, ids):
         writer = csv.writer(file)
         writer.writerow(['condition','id','truth','guess','confidence','neighbor_train_id','distance','accepted'])
         writer.writerows(rows_out)
+    current = ROOT/'evidence/v3'
+    current.mkdir(parents=True, exist_ok=True)
+    comparison = dict(limits=cutsets, results=paired_metrics,
+                      originals={str(int(case['id'])):x[case['id']].tolist() for case in cases})
+    # First disagreement in source-ID order makes a reproducible teaching case.
+    disagreement = next(r for r in paired_rows if r[0]=='clean' and r[3]!=r[4])
+    source = disagreement[1]
+    comparison['extra'] = dict(id=source, truth=int(y[source]), name='Models disagree', kind='clean')
+    comparison['originals'][str(source)] = x[source].tolist()
+    (ROOT/'web/comparison.js').write_text('window.COMPARE = ' + json.dumps(comparison,separators=(',', ':')) + ';\n')
+    dump('evidence/v3/paired-metrics.json', dict(limits=cutsets, results=paired_metrics))
+    with (current/'paired-predictions.csv').open('w',newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(['condition','id','truth','linear_guess','nn_guess','nearest_train_id',
+                         'distance','linear_score','linear_default_accept'])
+        writer.writerows(paired_rows)
+
 
 
 if __name__ == '__main__':

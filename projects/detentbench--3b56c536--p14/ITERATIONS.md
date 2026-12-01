@@ -1,0 +1,6 @@
+# Iteration record
+
+| Version | Goal | Change | Trial and observation | Remaining |
+| --- | --- | --- | --- | --- |
+| V0 | Determine whether a polling error can survive an illegal-state counter | Standalone uniform three-forward, one-back probe with an explicit transition-pair table | `python3 -B evidence/v0_probe.py` produced [38 sample records](evidence/v0.csv). At 400 µs the final observed displacement was zero against +8 prescribed edges, with zero diagonals. At 300 µs it was −4 with zero diagonals. | One recipe and phase, no file input or bounce |
+| V1 | Let a firmware maker reproduce the failure on a saved A/B trace | Added capture and synthesis modes, exact tie rule, contact rebound, 2/4-edge resolution, a phase/period sweep, interval witnesses, console and JSON reports, and original example inputs | `python3 -B verify.py` verifies the CLI and a separate pair-table/periodic-grid oracle on 1,792 waveform/schedule combinations. [Default results](evidence/reversal.txt), [bounced reversal](evidence/bounce.txt) and [unknown-truth capture](evidence/capture_report.json) preserve the outcomes. | Independent review pending. A specific gap to explore is interrupted servicing during a known blackout, distinct from uniformly slow polling. |

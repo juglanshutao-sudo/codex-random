@@ -12,11 +12,34 @@
   "inputs_outputs": "单声部训练录音和混音 WAV→学习字典、分轨 WAV、误差报告",
   "project_path": "stem-dictionary--2791--p15",
   "title": "分轨试音台",
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "已完成",
   "exploratory": false,
-  "demo": "evidence/v1/bench/round/reed.wav",
-  "run": "sh verify.sh",
-  "validation_evidence": "evidence/v1/verify.txt",
-  "v1_source_commit": "87c05feda267bd123de330edcd4b4dd24961cb70"
+  "demo": "evidence/v3/study/listening-edition.wav",
+  "run": "python3 stems.py separate evidence/v1/bench/dictionary.npz examples/round/mix.wav my-stems",
+  "validation_evidence": "evidence/v3/verify.txt",
+  "v1_source_commit": "87c05feda267bd123de330edcd4b4dd24961cb70",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-review_repro.md",
+  "verified_source_commit": "6843137d4e4207f2338e3261bc16d99662edbe4c",
+  "verified_source_tree": "e5cdd06391585781c8464e89256fd4171b25b88f",
+  "independent_reviews": [
+    {
+      "task": "/root/review_repro",
+      "role": "最终复验",
+      "report": "reviews/final-review_repro.md"
+    },
+    {
+      "task": "/root/review_repro",
+      "role": "独立复现与反例",
+      "report": "reviews/review_repro.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "sh",
+      "verify.sh"
+    ]
+  ],
+  "need_driven": false
 }

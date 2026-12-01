@@ -48,7 +48,7 @@
   }
   function validate(d) {
     const integer = (n,a,b) => Number.isInteger(n) && n >= a && n <= b;
-    if (!d || d.format !== initial.format || !Object.hasOwn(forms,d.form) ||
+    if (!d || d.format !== initial.format || typeof d.form !== 'string' || !Object.hasOwn(forms,d.form) ||
         !integer(d.seed,0,999999) || !integer(d.density,500,2200) || !integer(d.reach,20,70) ||
         !Array.isArray(d.events) || d.events.length > 48) throw Error('档案格式或生长参数无效');
     for (const e of d.events) {
@@ -56,9 +56,10 @@
           !integer(e.x,0,800) || !integer(e.y,0,560)) throw Error('干预记录无效');
     }
     if (d.field !== undefined && typeof d.field !== 'boolean') throw Error('养分显示设置无效');
+    if (d.view !== undefined && !['specimen','difference'].includes(d.view)) throw Error('印版视图无效');
     if (!integer(d.frame,0,endFrame(d))) throw Error('生长帧超出范围');
     return { format:initial.format, seed:d.seed, form:d.form, density:d.density, reach:d.reach,
-      frame:d.frame, field:d.field === true, events:d.events.map(({at,tool,x,y})=>({at,tool,x,y})) };
+      frame:d.frame, field:d.field === true, view:d.view || 'specimen', events:d.events.map(({at,tool,x,y})=>({at,tool,x,y})) };
   }
   const dist2 = (a,b) => (a.x-b.x)**2 + (a.y-b.y)**2;
   function nearest(point, nodes, start = 0, best = -1, d2 = Infinity) {
@@ -148,7 +149,23 @@
     while(state.frame < frame) step(state);
     return state;
   }
-  const api={forms,initial,clamp,rng,geometry,endFrame,validate,nearest,start,step,at,intervene};
+  // Compare the directed segments at the same 0.1-unit precision as the SVG print.
+  function compare(treated, baseline) {
+    function printEdges(nodes) {
+      const edges = new Map();
+      for (const end of nodes.slice(1)) {
+        const start = nodes[end.p];
+        const key = [start.x,start.y,end.x,end.y].map(n=>n.toFixed(1)).join(' ');
+        edges.set(key,[start,end]);
+      }
+      return edges;
+    }
+    const current = printEdges(treated.nodes);
+    const control = printEdges(baseline.nodes);
+    const only = (a,b) => Array.from(a,([k,v]) => b.has(k) ? null : v).filter(Boolean);
+    return { added:only(current,control), absent:only(control,current) };
+  }
+  const api={forms,initial,clamp,rng,geometry,endFrame,validate,nearest,start,step,at,intervene,compare};
   root.VeinGarden=api;
   if(typeof module !== 'undefined') module.exports=api;
 })(globalThis);

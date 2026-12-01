@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P05",
+  "slot": "P05",
+  "title": "分场八分尺",
+  "category": "C",
+  "owner": "/root/p05",
+  "purpose": "剧组筹备人员从Fountain剧本生成逐场页长工单",
+  "main_user_action": "剧组筹备人员从Fountain剧本生成逐场页长工单",
+  "core_mechanism": "按声明的版宽、行距和分页规则安排行块，逐场分配八分之一页并揭示取整误差",
+  "project_path": "projects/scene-eighths--3eeb--p05",
+  "inputs_outputs": "Fountain剧本→逐页逐行来源及分场工单",
+  "validation": "真实格式样本与手算分场、分页对照",
+  "name": "分场八分尺",
+  "description": "剧组筹备人员从Fountain剧本生成逐场页长工单",
+  "status": "研发验收通过",
+  "version": "bbc1ba3",
+  "exploratory": false,
+  "demand_evidence": [
+    "https://support.studiobinder.com/en/articles/2983176-how-are-pages-calculated-on-stripboards",
+    "https://kb.finaldraft.com/hc/en-us/articles/15573818336148-Can-Final-Draft-report-on-eighths-of-pages"
+  ],
+  "reviewers": [
+    "p06"
+  ],
+  "run": "python3 scene_eighths.py examples/tide.fountain",
+  "demo": "examples/tide-breakdown/strips.csv",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p06.md"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "identical_files": 14,
+  "causally_validated_deposits": 2520,
+  "controlled_mask_jaccard": [
+    0.019417,
+    0.020656,
+    0.016949
+  ],
+  "expected_rejections": [
+    "invalid parent",
+    "outside printing area",
+    "duplicate",
+    "step bound",
+    "nonempty destination",
+    "truncated archive",
+    "zero target"
+  ],
+  "partial_exit": 2,
+  "rerendered_pigment_scores": 2
+}

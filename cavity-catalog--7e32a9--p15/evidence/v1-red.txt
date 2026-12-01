@@ -1,0 +1,21 @@
+test_catalog (unittest.loader._FailedTest.test_catalog) ... ERROR
+
+======================================================================
+ERROR: test_catalog (unittest.loader._FailedTest.test_catalog)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_catalog
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/work/lab-1202-7e32a9/cavity-catalog--7e32a9--p15/test_catalog.py", line 4, in <module>
+    from catalog import catalog, section, load_image
+ImportError: cannot import name 'load_image' from 'catalog' (/workspace/work/lab-1202-7e32a9/cavity-catalog--7e32a9--p15/catalog.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

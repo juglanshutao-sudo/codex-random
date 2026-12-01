@@ -55,7 +55,7 @@ The contract tests regenerate the FITS files, compare their bytes with the archi
 
 ## Scientific scope
 
-Use this tool for standard two-dimensional primary FITS images from one configured acquisition profile. It checks the dimensions and minimum padded data length and reads header values. An operator still needs to check pixel quality, timestamps when aging matters, master provenance and whether the optical train or dust pattern changed. Cropped sensors with different origins, readout modes and unrecorded hardware changes can agree on the included fields. The primary reader supports conventional 8-character keys and single-card values. Multi-extension cameras, compressed FITS images, CONTINUE strings, checksums, dark scaling, debayering, registration, stacking and pixel calibration are outside this implementation.
+Use this tool for standard two-dimensional primary FITS images from one configured acquisition profile. It checks the dimensions and minimum padded data length and reads header values. An operator still needs to check pixel quality, timestamps when aging matters, master provenance and whether the optical train or dust pattern changed. Enable the optional origin and readout fields for windowed detectors. Hardware changes absent from the profile can still produce identical recorded metadata. The primary reader supports conventional 8-character keys and single-card values. Multi-extension cameras, compressed FITS images, CONTINUE strings, checksums, dark scaling, debayering, registration, stacking and pixel calibration are outside this implementation.
 
 ## Workflow references
 
@@ -65,3 +65,14 @@ Use this tool for standard two-dimensional primary FITS images from one configur
 - The ccdproc ImageFileCollection examples select subsets such as red light frames by FITS keyword. Calframe Match supplies cross-frame, type-specific checks, unknown-field handling and per-light assignments over that header-inventory task. [ImageFileCollection](https://ccdproc.readthedocs.io/en/2.5.0/api/ccdproc.ImageFileCollection.html)
 
 References were recorded on 2026-12-01. Reference pages remain the work of their respective authors. All project code, documentation and synthetic fixtures are original and available under the [MIT license](LICENSE). The optional decoder uses the locally installed CFITSIO library. No third-party code or observational images are bundled.
+
+## Windowed detectors and readout modes
+
+Two captures can share width, height, binning and exposure but sample different parts of a sensor. Enable paired `roi_x` and `roi_y` aliases and optionally a `readout_mode` alias in a camera profile. The origins are nonnegative integer coordinates in the camera's declared convention; values from different camera conventions require separate profiles. An absent origin is reported as unknown. Existing profiles retain their original policy.
+
+```sh
+python -B tools/windowed_demo.py /tmp/new-windowed-session
+python -B calframe.py --lights /tmp/new-windowed-session/lights --masters /tmp/new-windowed-session/masters --profile examples/windowed-profile.json --format json
+```
+
+With the example legacy profile all four equal-size darks tie. With the strict profile one dark matches, one is shifted, one uses fast readout, and one lacks an origin. [Observed fit and rejections](evidence/windowed.json)

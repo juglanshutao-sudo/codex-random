@@ -1,0 +1,422 @@
+P01 $ python -B -m unittest -q
+----------------------------------------------------------------------
+Ran 11 tests in 0.109s
+
+OK
+P01 $ python -B verify.py results
+PASS: 144 base cases, 3140 expanded raw readings, 24 edge/stop summaries,
+recomputed extrema, external bandwidth match, identified grid, PNG header and dimensions,
+8 PCM files, 2-second lengths, shared headroom, 440 Hz reference and 3 kHz alias.
+P02 $ python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 12 tests in 0.331s
+
+OK
+P02 $ python -B audit.py
+data generation, V0 and three experiment CSVs: byte-identical
+24 paired scenarios: oracle score bound holds
+1728 daily rows: exact integer volume balance
+announced flood: less spill and more generation in 8/8
+false alarm: rolling shortage exceeds reserve in 8/8
+V2 and V3: 8 CSV files byte-identical; disjoint fit/test families and seeds in 3 folds
+24 holdouts: 120 scores, 72 paired effects, 288 window controls; upper bounds and fits verified
+P03 $ python -B -m unittest -q
+----------------------------------------------------------------------
+Ran 14 tests in 1.029s
+
+OK
+P03 $ python -B reproduce.py --check
+43 input layouts x 4 fan-ins = 172 comparisons; 96 budget checks; Canterbury disk SHA-256 a1a02a45d9abfda2befa8875a346955a5b61f3fc2d14f8806317bdb8fe340069
+match canterbury-first8-certificate.json
+match comparisons.csv
+match counterexample-certificate.json
+match disk.json
+match fibonacci8-certificate.json
+match inputs.json
+P03 $ python -B replay_study.py --check
+match 9 Pareto witness replays, 4 receipt checks and 2 byte-limit cases
+P04 $ python -B -m unittest -q
+----------------------------------------------------------------------
+Ran 11 tests in 0.280s
+
+OK
+P04 $ python -B audit.py
+Python 3.12.14, SciPy 1.17.0
+Compared 1260 windows. Maximum absolute gap against SciPy roots: 6.3949e-14 min
+P05 $ bash verify.sh
+Python 3.12.14
+Third-stop target seconds: 8.0 10.1 12.7 16.0
+Lamp bursts: 8.0 2.1 2.6 3.3
+Replayed seconds: 8.0 10.1 12.7 16.0
+Covered from left: [0, 1, 2, 3] => [2, 4, 8, 16]
+Covered from left: [0, 3, 2, 1] => [2, 10, 14, 16]
+test_bad_plan_and_quantization_collision (test_cli.Workflow.test_bad_plan_and_quantization_collision) ... ok
+test_bound_journal_matches_paper_and_rejects_another_plan (test_cli.Workflow.test_bound_journal_matches_paper_and_rejects_another_plan) ... ok
+test_card_quantized_thirds_and_spatial_masks (test_cli.Workflow.test_card_quantized_thirds_and_spatial_masks) ... ok
+test_early_stop_and_fully_covered_burst (test_cli.Workflow.test_early_stop_and_fully_covered_burst) ... ok
+test_ilford_replay_from_disk (test_cli.Workflow.test_ilford_replay_from_disk) ... ok
+test_invalid_journal_diagnostic (test_cli.Workflow.test_invalid_journal_diagnostic) ... ok
+test_legacy_journal_indicates_unconfirmed_plan (test_cli.Workflow.test_legacy_journal_indicates_unconfirmed_plan) ... ok
+test_overwrite_guard (test_cli.Workflow.test_overwrite_guard) ... ok
+test_rounding_drift (test_cli.Workflow.test_rounding_drift) ... ok
+test_wrong_order_and_extra_burst (test_cli.Workflow.test_wrong_order_and_extra_burst) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.560s
+
+OK
+STOPSTRIP / STOPWATCH SHEET    Plan F5D67A-742C00
+Left to right: A B C D
+Lamp OFF to set opaque card. Cover from LEFT. Reset timer for each burst.
+Step | Cover left | Open bands | Lamp on (s) | Cumulative on (s)
+   1 |          0 | ABCD       |           2 |                 2
+   2 |          1 | BCD        |           2 |                 4
+   3 |          2 | CD         |           4 |                 8
+   4 |          3 | D          |           8 |                16
+Log actual lamp seconds and number covered from left after each burst.
+STOPSTRIP / STOPWATCH SHEET    Plan F5D67A-742C00
+Left to right: A B C D
+Lamp OFF to set opaque card. Cover from LEFT. Reset timer for each burst.
+Step | Cover left | Open bands | Lamp on (s) | Cumulative on (s)
+   1 |          0 | ABCD       |           2 |                 2
+   2 |          1 | BCD        |           2 |                 4
+   3 |          2 | CD         |           4 |                 8
+   4 |          3 | D          |           8 |                16
+Log actual lamp seconds and number covered from left after each burst.
+/tmp/tmp.LwYyRnG5NE/card.svg
+ilford
+band,planned_s,actual_s,delta_s
+A,2,2,0
+B,4,4,0
+C,8,8,0
+D,16,16,0
+reversed
+band,planned_s,actual_s,delta_s
+A,2,2,0
+B,4,10,+6
+C,8,14,+6
+D,16,16,0
+interrupted
+band,planned_s,actual_s,delta_s
+A,2,2,0
+B,4,4.35,+0.35
+C,8,4.35,-3.65
+D,16,4.35,-11.65
+stopstrip: legacy journal; plan identity unconfirmed
+stopstrip: line 3: covered_left must be an integer from 0 to 4
+/tmp/tmp.LwYyRnG5NE/thirds.svg
+P05 $ python -B experiments/printcheck.py
+7 timing labels: minimum cell-edge clearance 9.83 mm
+7 bands: Pages:           1, Page size:       595.276 x 841.89 pts (A4), 49 mask cells match.
+12 timing labels: minimum cell-edge clearance 1.34 mm
+12 bands: Pages:           1, Page size:       595.276 x 841.89 pts (A4), 144 mask cells match.
+P06 $ python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 18 tests in 1.354s
+
+OK
+P06 $ python -B tests/read_midi.py demo/first-entry
+lane-001.mid
+480
+[(0, 'tempo', 500000), (0, 'on', 72), (480, 'off', 72), (480, 'on', 74), (480, 'on', 77), (960, 'off', 77), (1440, 'off', 74), (1440, 'on', 76), (2400, 'tempo', 1000000), (2880, 'off', 76), (2880, 'on', 76), (3360, 'off', 76), (4320, 'end', 0)]
+lane-002.mid
+480
+[(0, 'tempo', 500000), (960, 'on', 58), (2400, 'tempo', 1000000), (2400, 'off', 58), (2400, 'on', 57), (2560, 'off', 57), (4320, 'end', 0)]
+lane-003.mid
+480
+[(0, 'tempo', 500000), (0, 'on', 55), (480, 'off', 55), (480, 'on', 60), (2400, 'tempo', 1000000), (2400, 'off', 60), (4320, 'end', 0)]
+P07 $ python -B -m unittest -q
+----------------------------------------------------------------------
+Ran 16 tests in 1.637s
+
+OK
+P07 $ python -B fixbook.py fixtures/ambiguity.nmea --out verified
+{"blank": 0, "features": 8, "ignored": 0, "ignored_by_type": {}, "input_sha256": "4ce9ed9904a7926f4e04874dbc560d30c51888faec92e7d443981996709c710a", "issue_count": 7, "lines": 9, "mapped": 1, "settings": {"conflict_m": 25, "line_window": 64, "tolerance_ms": 350.0}, "states": {"ambiguous": 7, "paired": 1}}
+P08 $ sh verify.sh
+test_conflicting_pedigrees_visible (test_boundaries.InputBoundaries.test_conflicting_pedigrees_visible) ... ok
+test_diagnose_ancestry_cycle_with_witness (test_boundaries.InputBoundaries.test_diagnose_ancestry_cycle_with_witness) ... ok
+test_empty_person_index (test_boundaries.InputBoundaries.test_empty_person_index) ... ok
+test_invalid_input_rejected (test_boundaries.InputBoundaries.test_invalid_input_rejected) ... ok
+test_audit_and_people_entrypoints (test_cli.KinshipTest.test_audit_and_people_entrypoints) ... ok
+test_broken_links_never_certified (test_cli.KinshipTest.test_broken_links_never_certified) ... ok
+test_child_edge_and_void_placeholder (test_cli.KinshipTest.test_child_edge_and_void_placeholder) ... ok
+test_limited_equal_shortest_paths (test_cli.KinshipTest.test_limited_equal_shortest_paths) ... ok
+test_remarriage_two_distinct_families_and_original_lines (test_cli.KinshipTest.test_remarriage_two_distinct_families_and_original_lines) ... ok
+test_scope_of_adoption_and_citation (test_cli.KinshipTest.test_scope_of_adoption_and_citation) ... ok
+test_zero_disconnected_and_unknown (test_cli.KinshipTest.test_zero_disconnected_and_unknown) ... ok
+test_anonymous_records_counted_and_isolated (test_review.ReviewCases.test_anonymous_records_counted_and_isolated) ... ok
+test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) ... ok
+test_unresolved_and_wrong_target_citation_preserve_relationship (test_review.ReviewCases.test_unresolved_and_wrong_target_citation_preserve_relationship) ... ok
+test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.819s
+
+OK
+examples/upstream/pedi-1.ged: OK
+examples/upstream/xref-case.ged: OK
+examples/harbor.ged: OK
+Verified original bytes and six regenerated reports.
+P09 $ bash verify.sh
+[0] [(5, 5, 5)] {'minimum': 3, 'route': 'OTI', 'expanded': 6}
+[0, None, 3] [(4, 5, 10)] {'minimum': 5, 'route': 'OOITI', 'expanded': 14}
+[0, None, 3] [(5, 5, 11), (2, 2, 14)] {'minimum': 5, 'route': 'OITTI', 'expanded': 20}
+[0] [(4, 5, 2)] {'minimum': None, 'route': None, 'expanded': 3}
+✔ first route and inclusive deadline (1.607189ms)
+✔ invalid transfer and invalid replay are atomic (2.40948ms)
+✔ replay envelope binds revision, level and accepted actions (0.790476ms)
+✔ two cargoes cannot enter the same inner slot (0.241484ms)
+✔ all chapters fit budget and each returned path ends exactly on a win (16.468448ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33.033036
+✔ migration validates wins and ignores mismatched score keys (2.739906ms)
+✔ unavailable storage permits volatile best replay (2.099517ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12.4694
+01 node optimum 3 OTI reference OTI frontier expansions 6
+02 node optimum 6 OOIITI reference OOIITI frontier expansions 20
+03 node optimum 7 OOOOOTI reference OOOOOTI frontier expansions 27
+04 node optimum 8 TOOIIITI reference TOOIIITI frontier expansions 133
+05 node optimum 9 IITOIITII reference IITOIITII frontier expansions 165
+06 node optimum 11 OOTWTOIITII reference OOTWTOIITII frontier expansions 606
+Browser 156.0.8078.79
+Stale tab wait preserved the winning route; latest workspace resumed at tick 2
+Same-chapter simultaneous 4/3-tick wins retained 3; two chapters propagated live; one-click best replay survived reset and reload
+Legacy partial route and 4-tick best migrated; corrupted and nonwinning legacy records ignored; new 3-tick best persisted independently
+Illegal transfer, deadline loss, undo, unreachable hint and reload recovery passed
+Shift 01: all 3 actions, victory, frame-by-frame replay and invalid record passed
+Shift 02: all 6 actions, victory, frame-by-frame replay and invalid record passed
+Shift 03: all 7 actions, victory, frame-by-frame replay and invalid record passed
+Shift 04: all 8 actions, victory, frame-by-frame replay and invalid record passed
+Shift 05: all 9 actions, victory, frame-by-frame replay and invalid record passed
+Shift 06: all 11 actions, victory, frame-by-frame replay and invalid record passed
+Mobile 375x812 touch finale, no horizontal overflow; six completed records persisted; no browser errors
+P10 $ python -B -m unittest -q
+----------------------------------------------------------------------
+Ran 9 tests in 2.088s
+
+OK
+P10 $ python -B floe.py debrief 9 EABC
+去 D，走后余粮 6：无法带足样本回营
+去 G，走后余粮 4：最高 23 分，见证 EABCGFJIE
+P11 $ python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 10 tests in 2.372s
+
+OK
+P11 $ python -B verify.py
+Python 3.12.14, NumPy 2.3.5, Pillow 13.0.0
+01-dry-dock (1200, 768) days=104 effective_min=35121.687 pixels_lit=226656 byte_replay=OK inverse=OK occlusion=OK
+02-midnight (720, 461) days=36 effective_min=26581.551 pixels_lit=22868 byte_replay=OK inverse=OK occlusion=OK
+03-dark-control (320, 205) days=3 effective_min=0.000 pixels_lit=0 byte_replay=OK inverse=OK occlusion=OK
+reading print + six sky coordinates byte_replay=OK
+P12 $ sh verify.sh
+Python 3.12.14
+test_input_errors (test_cli.Interface.test_input_errors) ... ok
+test_instance_empty_mixed_and_invalid (test_cli.Interface.test_instance_empty_mixed_and_invalid) ... ok
+test_instance_surplus_and_violations (test_cli.Interface.test_instance_surplus_and_violations) ... ok
+test_json_pipe_and_replay (test_cli.Interface.test_json_pipe_and_replay) ... ok
+test_punctuation_distinguishes_one_attribute_from_two (test_cli.Interface.test_punctuation_distinguishes_one_attribute_from_two) ... ok
+test_witness_does_not_expand_full_join (test_cli.Interface.test_witness_does_not_expand_full_join) ... ok
+test_book_three_part_example (test_desk.Analysis.test_book_three_part_example) ... ok
+test_empty_key_and_empty_determinant (test_desk.Analysis.test_empty_key_and_empty_determinant) ... ok
+test_independent_verdicts (test_desk.Analysis.test_independent_verdicts) ... ok
+test_indirect_projection_chain (test_desk.Analysis.test_indirect_projection_chain) ... ok
+test_key_minimality_and_query_order (test_desk.Analysis.test_key_minimality_and_query_order) ... ok
+test_tampered_or_incomplete_chase_rejected (test_desk.Analysis.test_tampered_or_incomplete_chase_rejected) ... ok
+test_validation (test_desk.Analysis.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.099s
+
+OK
+fd=None legal=256 joins_with_extra=156 first=([(0, 0, 0), (1, 0, 1)], [(0, 0, 1), (1, 0, 0)])
+fd=(0, 1) legal=49 joins_with_extra=12 first=([(0, 0, 0), (1, 0, 1)], [(0, 0, 1), (1, 0, 0)])
+fd=(1, 2) legal=49 joins_with_extra=0 first=None
+binary schemas=3 attributes; domain=2; distinct relations=256
+FD sets=64; decompositions=4; plans=256; legal relation/plan pairs=6460
+lossless,preserved -> plan counts: [((False, False), 87), ((False, True), 10), ((True, False), 18), ((True, True), 141)]
+verified 2048 query closures, 256 key sets, both verdicts, witnesses and replay
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+重放通过，合并步骤、饱和表与判定一致。
+{
+  "legal": true,
+  "violations": [],
+  "distinct_rows": 2,
+  "projection_sizes": [
+    2,
+    2
+  ],
+  "joined_rows": 4,
+  "extra": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ]
+}
+P13 $ sh verify.sh
+Python 3.12.14
+test_cli_trace_surfaces (test_budget.ErrorBudget.test_cli_trace_surfaces) ... ok
+test_finite_cases (test_budget.ErrorBudget.test_finite_cases) ... ok
+test_partial_terms (test_budget.ErrorBudget.test_partial_terms) ... ok
+test_bracket_order (test_microscope.Boundaries.test_bracket_order) ... ok
+test_even_both_sides (test_microscope.Boundaries.test_even_both_sides) ... ok
+test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) ... ok
+test_invalid_inputs (test_microscope.Boundaries.test_invalid_inputs) ... ok
+test_overflow (test_microscope.Boundaries.test_overflow) ... ok
+test_signs (test_microscope.Boundaries.test_signs) ... ok
+test_special_arithmetic (test_microscope.Boundaries.test_special_arithmetic) ... ok
+test_subnormal_carry (test_microscope.Boundaries.test_subnormal_carry) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.116s
+
+OK
+{"checks": {"all_pairs_add": 1024, "all_pairs_div": 1024, "all_pairs_mul": 1024, "all_pairs_sub": 1024, "all_words_decode_reencode": 16, "extended_range": 16, "signed_gap_probes_all_modes": 144}, "format": "toy4"}
+{"checks": {"all_words_decode_reencode": 256, "extended_range": 16, "signed_gap_probes_all_modes": 2976}, "format": "e5m2"}
+{"budget_checks": {"complete": 3240, "nonfinite-result": 150, "nonfinite-stored-operand": 476, "zero-source-divisor": 64, "zero-stored-divisor": 166}, "format": "toy4"}
+{"budget_checks": {"complete": 3486, "nonfinite-result": 26, "nonfinite-stored-operand": 476, "zero-source-divisor": 64, "zero-stored-divisor": 44}, "format": "e5m2"}
+binary16 to E5M2 ties-to-even: 65536/65536 words
+中点向偶数的下邻 | encode 1.125 | 00111100 | 1
+中点向偶数的上邻 | encode 1.375 | 00111110 | 3/2
+十进制长尾跨过中点 | encode 1.125000000000000000000000000000000001 | 00111101 | 5/4
+最小次正规 | encode 1/65536 | 00000001 | 1/65536
+负零半步 | encode -1/131072 | 10000000 | -0
+次正规向正规进位 | encode 7/131072 | 00000100 | 1/16384
+最大有限值上侧 | encode 61439 | 01111011 | 57344
+上边界恰在中点 | encode 61440 | 01111100 | inf
+向零的有限结果 | encode 100000 | 01111011 | 57344
+负方向取整 | encode -57345 | 11111100 | -inf
+精确消去的负零 | calc add 1 -1 | 10000000 | -0
+原始位的负零 | decode 10000000 | 10000000 | -0
+非规范 NaN 位型保留 | decode 0xff | 11111111 | nan
+NaN 运算归一 | calc add 0xff 1 | 01111110 | nan
+先量化操作数再相加 | calc add 1.125 0.125 | 00111100 | 1
+无限值相减 | calc sub inf inf | 01111110 | nan
+非零数除以负零 | calc div 1 -0 | 11111100 | -inf
+正规乘积下溢 | calc mul 0x04 0x04 | 00000000 | 0
+二除以三 | calc div 2 3 | 00111001 | 5/8
+P14 $ sh verify.sh
+test_bad_inputs (test_geneva.Geometry.test_bad_inputs) ... ok
+test_edges_are_one_sided (test_geneva.Geometry.test_edges_are_one_sided) ... ok
+test_four_slot_checkpoints (test_geneva.Geometry.test_four_slot_checkpoints) ... ok
+test_one_ulp_around_events (test_geneva.Geometry.test_one_ulp_around_events) ... ok
+test_slot_order_and_derivatives (test_geneva.Geometry.test_slot_order_and_derivatives) ... ok
+test_thousand_turn_window_is_inclusive (test_geneva.Geometry.test_thousand_turn_window_is_inclusive) ... ok
+test_units_and_event_sampling (test_geneva.Geometry.test_units_and_event_sampling) ... ok
+test_window_segments_against_hand_and_dense_grid (test_geneva.Geometry.test_window_segments_against_hand_and_dense_grid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.030s
+
+OK
+4 槽 | 中心距 80 mm | 主动轮 60 rpm
+每转 1 s | 分度 90° / 0.25 s | 停歇 270° / 0.75 s
+从动轮每转推进 -90° | 销半径 56.5685 mm
+时间窗 [0, 2] s | 73 行 | motion.csv · window.csv · sectors.csv · plate.png
+6 槽 | 中心距 80 mm | 主动轮 30 rpm
+每转 2 s | 分度 120° / 0.666667 s | 停歇 240° / 1.33333 s
+从动轮每转推进 -60° | 销半径 40 mm
+时间窗 [-0.4, 2.8] s | 6 行 | motion.csv · window.csv · sectors.csv · plate.png
+36 槽 | 中心距 80 mm | 主动轮 90 rpm
+每转 0.666667 s | 分度 170° / 0.314815 s | 停歇 190° / 0.351852 s
+从动轮每转推进 -10° | 销半径 6.97246 mm
+时间窗 [0, 0.666667] s | 50 行 | motion.csv · window.csv · sectors.csv · plate.png
+21 sweeps; 10,395 contact samples; 3 window tables reproduced; PNG generated.
+P15 $ sh verify.sh
+test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix (test_audition.ListeningExport.test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix) ... ok
+test_reference_never_changes_region_choice_and_clip_is_sample_aligned (test_audition.ListeningExport.test_reference_never_changes_region_choice_and_clip_is_sample_aligned) ... ok
+test_all_metadata_names_are_legal_stem_labels (test_frames.FrameLabels.test_all_metadata_names_are_legal_stem_labels) ... ok
+test_current_reader_accepts_archived_v1_table (test_frames.FrameLabels.test_current_reader_accepts_archived_v1_table) ... ok
+test_upgrade_old_duplicate_header_by_position (test_frames.FrameLabels.test_upgrade_old_duplicate_header_by_position) ... ok
+test_fresh_process_can_reopen_without_examples_or_truth (test_stems.AudioWorkflow.test_fresh_process_can_reopen_without_examples_or_truth) ... ok
+test_identical_labels_split_symmetrically (test_stems.AudioWorkflow.test_identical_labels_split_symmetrically) ... ok
+test_keep_existing_output (test_stems.AudioWorkflow.test_keep_existing_output) ... ok
+test_one_sample_and_zero_mix (test_stems.AudioWorkflow.test_one_sample_and_zero_mix) ... ok
+test_reject_rate_and_stereo_without_partial_results (test_stems.AudioWorkflow.test_reject_rate_and_stereo_without_partial_results) ... ok
+test_reject_silent_training (test_stems.AudioWorkflow.test_reject_silent_training) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 7.647s
+
+OK
+round     glass    equal=  0.91 static=  7.16 learned= 15.61 dB
+round     reed     equal=  2.65 static=  7.26 learned= 10.26 dB
+round     wood     equal= -0.39 static=  1.90 learned=  4.68 dB
+crossing  glass    equal=  0.87 static=  6.14 learned= 11.21 dB
+crossing  reed     equal=  2.93 static=  7.32 learned= 10.78 dB
+crossing  wood     equal= -1.07 static=  0.96 learned=  5.01 dB
+shifted   glass    equal=  0.33 static= -0.59 learned= -0.41 dB
+shifted   reed     equal=  3.23 static=  2.56 learned=  2.61 dB
+shifted   wood     equal=  0.65 static=  2.06 learned=  2.39 dB
+isolated glass    off-target/input=0.000117
+isolated reed     off-target/input=0.000017
+isolated wood     off-target/input=0.000150
+identical labels: ambiguous=1.000000, left SNR=6.021 dB
+PASS: regenerated fixtures, V0/V1 metrics, and every exported waveform match archived evidence.
+condition   mean wood SNR dB   ambiguity   residual energy ratio
+different       31.53         0.0001          0.0011
+unison           5.45         0.0973          0.0113
+outside          0.66         0.0019          0.8247
+Window centered in worst-SNR block: ambiguity 1/6; mismatch 6/6
+PASS: 18 condition blocks, region choices, aligned clips and 17.38-second listening edition reproduced.
+P16 $ python -B -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 13 tests in 2.489s
+
+OK
+P16 $ python -B reproduce.py
+Python 3.12.14; Pillow 13.0.0
+saved shoal.json | 4 ordered views
+PASS | 4 views | 0 wrong sampled pixels | density OK | proof/preflight.json
+OPEN contact.png: PNG, (976, 756), 1 frame(s)
+OPEN frames/shoal-1.png: PNG, (1200, 780), 1 frame(s)
+OPEN frames/shoal-2.png: PNG, (1200, 780), 1 frame(s)
+OPEN frames/shoal-3.png: PNG, (1200, 780), 1 frame(s)
+OPEN frames/shoal-4.png: PNG, (1200, 780), 1 frame(s)
+OPEN lantern-detail.png: PNG, (1040, 592), 1 frame(s)
+OPEN proof/interlaced.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/pitch-chart.png: PNG, (3661, 2078), 1 frame(s)
+OPEN proof/view-01.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/view-02.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/view-03.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/view-04.png: PNG, (1200, 780), 1 frame(s)
+OPEN tilt.gif: GIF, (600, 390), 6 frame(s)
+16 matching published files (SHA-256)
+PASS | 4 views | 0 wrong sampled pixels | density OK | reopen/preflight.json
+FAIL | 4 views | 591960 wrong sampled pixels | density OK | wrong-phase/preflight.json
+quarter-cycle offset wrong pixels by view: [147634, 147830, 148321, 148175]
+physical print: not measured
+P16 $ python -B calibration_study.py
+span_mm,step_lpi,sample_length_px,min_adjacent_different_px,max_adjacent_different_px
+50,0.1,1181,227,237
+127,0.1,3000,1500,1500
+250,0.1,5906,2997,3000
+50,0.01,1181,18,29
+127,0.01,3000,144,157
+250,0.01,5906,575,588
+127,0.000000001,3000,rejected,all seven candidates identical
+16 projects, 4 research projects, 4 documented needs

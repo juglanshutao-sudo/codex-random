@@ -1,0 +1,17 @@
+['check', 'demo/shoal.json', 'rotate.png', 'rotation-audit'] 2  proof: rotate.png: bake EXIF orientation into pixels
+['check', 'demo/shoal.json', 'anisotropic.png', 'anisotropic-check'] 1 FAIL | 4 views | 0 wrong sampled pixels | density failed | anisotropic-check/preflight.json 
+['init', 'high.json', 'high0.png', 'high1.png'] 2  proof: high0.png: expected opaque 8-bit truecolor RGB PNG
+['build', 'high.json', 'high-proof'] 2  proof: [Errno 2] No such file or directory: 'high.json'
+16-bit decoded as: [('RGB', (35, 69, 103)), ('RGB', (35, 69, 103))]
+demo/proof/interlaced.png (1200, 780) (599.9988, 599.9988) 1
+demo/proof/pitch-chart.png (3661, 2078) (599.9988, 599.9988) 1
+demo/tilt.gif (600, 390) None 6
+['chart', 'demo/too-fine.json', 'fine'] 2  proof: chart has 1 distinct raster pattern(s) for 7 candidates; identical LPI groups: 50.199999997, 50.199999998, 50.199999999, 50.2, 50.200000001, 50.200000002, 50.200000003. Increase step or span_mm.
+Traceback (most recent call last):
+  File "/tmp/lab2791/reviews/P16-review-p13-reproduce.py", line 32, in <module>
+    with Image.open('fine/pitch-chart.png') as im:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/PIL/Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'fine/pitch-chart.png'

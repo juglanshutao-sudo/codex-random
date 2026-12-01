@@ -1,0 +1,7 @@
+% Run with tex -interaction=batchmode -output-directory=... evidence/probe.tex
+\font\sample=cmr10 at 16pt \sample
+\def\pair#1#2{\setbox0=\hbox{#1#2}\dimen0=\wd0
+  \setbox0=\hbox{#1}\advance\dimen0 by -\wd0
+  \setbox0=\hbox{#2}\advance\dimen0 by -\wd0
+  \message{KERN #1#2 = \number\dimen0 sp.}}
+\pair AV\pair ka\bye

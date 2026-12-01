@@ -22,7 +22,25 @@
   ],
   "v1_commit": "dbd1075a47c018a44fc1eedb6c4b11be0fff8b51",
   "demo": "evidence/sensitivity.md",
-  "evidence": "docs/iterations.md",
+  "evidence": "evidence/sensitivity.md",
   "review": "docs/reviews/sources-v1.md",
-  "v3_commit": "7873ac902a6914818489aa81cd0b91e7ac5ab6be"
+  "v3_commit": "7873ac902a6914818489aa81cd0b91e7ac5ab6be",
+  "code_version": "7873ac902a6914818489aa81cd0b91e7ac5ab6be",
+  "run": "python3 study.py run --out out",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "python3",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "verification": "python3 -B -m unittest -v && python3 -B verify.py",
+  "demand_sources": []
 }

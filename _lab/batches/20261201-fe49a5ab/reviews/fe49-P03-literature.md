@@ -1,0 +1,5 @@
+# FillFront V1 · 问题与已有工作独立审查
+评审 /root/p08，2026-12-01 UTC，CPython 3.12.14。用 git archive 1056be39cf857163d8ca0995956dd15ee8c4c599 读取目标目录到 /tmp，检查 README、experiment.py、graphs.py，未修改目标。
+- 来源实查：Davis 等技术报告第 22 页算法 4.2 (https://people.engr.tamu.edu/davis/publications_files/survey_tech_report.pdf) 给出邻点成团与路径引理。Luce/Ng 的 §2 (https://arxiv.org/pdf/1303.1754) 分别定义填充与峰值目标，AMD 7.11.0 头文件 (https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.11.0/AMD/Include/amd.h) 清楚区分近似度和精确最小度；目标项目定位的这三处依据成立。
+- **需补既有工作定位。** 独立搜索发现 *Minimum degree ordering* (https://algorithm.tamnd.com/minimum-degree-ordering/) 明确给出同一个两个 K4 经一个度 2 的顶点相连、贪心补 1、最优补 0 的 9 点例子，并讨论森林无填充。不能把此例读成新的反例。README 没有宣称首创，但将该例作为核心发现而未提直接重合，建议加链接、准确称为复现，把实质新增的可查能力定位在 b 块下界、BFS 树推导、可审计原始轨迹。此网页作为既有同例的直接可核实记录，并非定理的最早发表证明。
+- 执行 `python -B fillfront.py demo`，tree/7 natural 16129/129、dynamic 0/2；chain/2 greedy 1/4、exact min fill 0、peak 4。`python -B -m unittest -v` 5/5。寻反例：在 b=2,3,7,23 各以 random.Random(0..59).shuffle(ids) 重编号，240 个动态序均满足 fill>=b−1，每个构造证明均为 (0,4)。推导中每个连接点的移除保持其他未消团顶点度数不变，前 b−1 步因此被强制；支持既定范围，不能扩至任意弦图。负责人 P03，复核范围为新增来源与论文定位。

@@ -21,8 +21,18 @@
     "heat"
   ],
   "v1_commit": "ff9f4a5021e1ad4724e311d420dba187ecebeffb",
-  "demo": "README.md",
+  "demo": "evidence/wall-response.png",
   "evidence": "docs/iterations.md",
   "review": "docs/reviews/sources-v1.md",
-  "v3_commit": "ba1cfdb0518f93a053353281649110ea3180b521"
+  "v3_commit": "ba1cfdb0518f93a053353281649110ea3180b521",
+  "code_version": "ba1cfdb0518f93a053353281649110ea3180b521",
+  "run": "python3 case.py --thickness 0.18 --period 24 --amplitude 5",
+  "verify_commands": [
+    [
+      "sh",
+      "reproduce.sh"
+    ]
+  ],
+  "verification": "sh reproduce.sh",
+  "demand_sources": []
 }

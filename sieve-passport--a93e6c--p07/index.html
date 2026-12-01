@@ -5,16 +5,20 @@
 <body>
 <header><div class="shell top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="5" fill="#213d34"/><g fill="none" stroke="#e4cd99" stroke-width="1.7" stroke-linejoin="round"><path d="m7 16 15-7 15 7-15 7zM7 21l15 7 15-7M7 26l15 7 15-7M7 31l15 7 15-7"/><path d="m13 13 15 7m-9-10 15 7m-3-4-15 7m9-10-15 7"/></g></svg><span>Sieve Passport</span></div><span class="local">本地工作表</span></div></header>
 <main class="shell"><div class="heading"><div><p class="kicker">PARTICLE SIZE ANALYSIS</p><h1>筛分工作表</h1></div>
-<div class="actions"><label class="select-wrap"><span class="sr">载入参考样表</span><select id="examples"><option value="">载入样表</option><option value="0">Memphis · 617 g</option><option value="1">Memphis · 450 g</option><option value="2">平段与越界对照</option></select></label><button id="open">导入记录</button><button id="save" class="primary">导出报告 ↓</button><input hidden id="file" type="file" accept=".json,application/json"></div></div>
+<div class="actions"><label class="select-wrap"><span class="sr">载入参考样表</span><select id="examples"><option value="">样表与新建</option><option value="new">沿用筛孔新建空表</option><option value="0">Memphis · 617 g</option><option value="1">Memphis · 450 g</option><option value="2">平段与越界对照</option></select></label><button id="open">导入记录</button><button id="save" class="primary">导出报告 ↓</button><input hidden id="file" type="file" accept=".json,application/json"></div></div>
 <div id="notice" role="status"></div>
 <section class="settings" aria-label="试样设置"><label>样品编号<input id="name" maxlength="160"></label><label>筛前干样 <small>g</small><input id="initial_g" inputmode="decimal"></label><label>闭合容差 <small>± %</small><input id="tolerance_pct" inputmode="decimal"></label><div class="audit" id="audit" aria-live="polite"><b>质量闭合</b><span>等待读数</span></div></section>
-<div class="bench"><section class="sheet"><div class="panelhead"><div><p class="kicker">SIEVE STACK</p><h2>逐筛称重</h2></div><span id="count"></span></div>
+<nav id="mobileNav" aria-label="移动工作区"><button id="tabWeigh" aria-pressed="true">逐筛称重</button><button id="tabReview" aria-pressed="false">粒径复核 <span id="mobileReading"></span></button></nav>
+<div id="bench" class="bench" data-view="weigh"><section class="sheet"><div class="panelhead"><div><p class="kicker">SIEVE STACK</p><h2>逐筛称重</h2></div><span id="count"></span></div>
 <table><thead><tr><th>孔径 <small>mm</small></th><th>筛余 <small>g</small></th><th>通过率 <small>%</small></th><th><span class="sr">删除</span></th></tr></thead><tbody id="rows"></tbody><tfoot><tr><th>底盘</th><td><input id="pan_g" aria-label="底盘净质量 g" inputmode="decimal"></td><td class="dash">—</td><td></td></tr></tfoot></table>
-<div class="sheetfoot"><button class="quiet" id="add">＋ 添加筛层</button><span id="recovered"></span></div></section>
+<div class="sheetfoot"><button class="quiet" id="add">＋ 添加筛层</button><span id="recovered"></span></div>
+<details class="tare"><summary>去皮称量</summary>
+<div class="tarefields"><label>称量对象<select id="vessel"></select></label><label>空容器 <small>g</small><input id="tare_g" inputmode="decimal"></label><label>容器加样 <small>g</small><input id="gross_g" inputmode="decimal"></label></div>
+<div class="tarefoot"><output id="net" aria-live="polite"></output><button id="applyTare">采用净重</button></div></details></section>
 <section class="results"><div class="chartcard"><div class="panelhead"><div><p class="kicker">GRADATION CURVE</p><h2>粒径分布曲线</h2></div><span class="legend"><i></i><span id="legendtext">实测通过率</span></span></div><div id="plot"></div>
 <div class="chartfoot"><span>横轴 · 孔径 mm（对数）</span><span>纵轴 · 实收质量通过率 %</span></div></div>
-<div class="quant"><div class="quanthead"><h2>粒径分位</h2><label>查询 D<input id="target_pct" inputmode="decimal" aria-label="查询分位"></label></div>
-<div id="quantiles"></div><div id="trace" aria-live="polite"></div></div>
+<div class="quant"><div class="quanthead"><h2>粒径分位</h2><label>查询 D<input id="target_pct" inputmode="decimal" aria-label="查询分位" aria-describedby="queryHint"></label></div>
+<p id="queryHint" role="status"></p><div id="quantiles"></div><div id="trace" aria-live="polite"></div><div id="traceLinks"></div></div>
 </section></div>
-<details><summary>计算口径与样表来源</summary><p>从粗至细录入各筛净留存和底盘质量，以实收总量为通过率分母。质量闭合差 = 实收 − 筛前；绝对差占筛前干样的百分比超出容差时，曲线只供复核，分位暂缓出值。适用全样干筛。</p><p>筛间用对数孔径线性内插。水平段报区间，超出筛组的分位只报界限。内置两张参考样表均来自 <a href="https://www.ce.memphis.edu/1101/notes/filtration/filtration-2.html">Memphis CIVL 1101</a>。§2.8 的 617 g 为文中合计，用作演示筛前质量。保存的 JSON 含输入、结果和插值依据，可重新导入。</p></details>
+<details><summary>计算口径与样表来源</summary><p>从粗至细录入各筛净留存和底盘质量，以实收总量为通过率分母。质量闭合差 = 实收 − 筛前；绝对差占筛前干样的百分比超出容差时，曲线只供复核，分位暂缓出值。适用全样干筛。</p><p>筛间用对数孔径线性内插。水平段报区间，超出筛组的分位只报界限。内置两张参考样表均来自 <a href="https://www.ce.memphis.edu/1101/notes/filtration/filtration-2.html">Memphis CIVL 1101</a>。§2.8 的 617 g 为文中合计，用作演示筛前质量。展开去皮称量，可记录空容器、容器加样及净重。保存的 JSON 含输入、结果和插值依据，可重新导入。</p></details>
 <footer>Sieve Passport <span>质量单位 g　/　孔径单位 mm</span></footer></main></body></html>

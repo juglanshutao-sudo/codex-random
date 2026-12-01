@@ -4,7 +4,7 @@
 <main>
 <div class="mast"><div><p class="eyebrow">HARVEST BOARD GAME</p><h1>种环<span>Seed Circuit</span></h1><p class="lede">播下一圈种子，抢在园丁前交付收成。</p></div><div class="round"><span>当前轮次</span><div><b id="round">01</b><small> / 08</small></div></div></div>
 <div class="layout"><section class="play">
-<div class="boardtop"><h2>环形苗床</h2><span class="tag"><i></i><span id="turnTag">你的回合</span></span></div>
+<div class="boardtop"><h2>环形苗床</h2><div class="board-tools"><button id="study">推演这手</button><span class="tag"><i></i><span id="turnTag">你的回合</span></span></div></div>
 <div id="board" class="board" role="group" aria-label="八块苗床，顺时针播种">
 <div class="orbit outer"></div><div class="orbit inner"></div><span class="dir north" aria-hidden="true">→</span><span class="dir east" aria-hidden="true">↓</span><span class="dir south" aria-hidden="true">←</span><span class="dir west" aria-hidden="true">↑</span>
 <div class="plate"><img alt="" src="art/pea.png"><span>顺时针播种</span></div><div id="pits"></div></div>
@@ -15,5 +15,5 @@
 <section class="orders"><div class="section-title"><h2>集市合约</h2><span>每手限一单</span></div><div id="orders"></div></section>
 </aside></div>
 <section class="history"><div class="section-title"><h2>田间记录</h2><button id="logToggle" aria-expanded="false" hidden>展开全部</button></div><div id="history"></div></section>
-</main><dialog id="modal"><div id="modalBody"></div><button id="close" class="secondary">返回棋盘</button></dialog>
+</main><dialog id="modal" aria-labelledby="modalTitle"><div id="modalBody"></div><button id="close" class="secondary">返回棋盘</button></dialog>
 <script src="rules.js"></script><script src="ui.js"></script></body></html>

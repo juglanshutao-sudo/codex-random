@@ -2,6 +2,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[批次 20261201-fe49a5ab 的 16 项作品、运行示例和独立复验](_lab/batches/20261201-fe49a5ab/report.md)
+
 [本批 16 项的进度、运行入口与评审依据](_lab/batches/20261201-f33702/gallery.md)
 
 ## 主智能体启动入口

@@ -8,3 +8,5 @@ P08 由批次 20261202-a9f31e 的 /root/p08 负责，项目目录 score-tie--a9f
 4. Star Chessmate 发布的 SEPADU NOV 三轮交叉表同时列出选手当轮对手、执色、结果、总分与 BH，为验收提供八位选手的外部数值。[赛事记录](https://s3.chess-results.com/test/tnr1541259.aspx?art=5&lan=1&turdet=YES)
 
 V0 验证最容易出错的两种上限，成功条件为两个独立手算值同时命中。V1 交付离线 CSV/JSON 导入、积分及同分组、逐局对手分依据、可保存报告与输入纠错。真实对局的全部积分与 BH 必须和公开值一致；构造的未赛局必须命中手算分。特别检查未提供整轮、弃权误录成普通胜局、把完全同分的名字顺序当成裁决。录入语义错但格式合法时，仍需记分员核对对局表。
+
+两个 CSV 由 Star Chessmate 发布的 SEPADU NOV Mini Tournament 交叉表人工转录。对局表记录三轮十二盘的起始编号配对、执色与赛果，公布表另录八人的积分与 Buchholz 值。S1–S8 代指选手，所附复核报告由本项目依照对局重新计算。[原始交叉表](https://s3.chess-results.com/test/tnr1541259.aspx?art=5&lan=1&turdet=YES)

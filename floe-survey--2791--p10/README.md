@@ -39,3 +39,5 @@ python3 -B -m unittest -v
 ## 纸册字体
 
 游戏册和已填路线 PDF 将中文字体 Droid Sans Fallback 按用到的字形生成子集。原字体由 Android Open Source Project 以 Apache License 2.0 发布，随 PyMuPDF 1.26.6 所用的 MuPDF 1.26.11 提供。生成器取出的原字体与该版上游 Git blob `cc7d41d3483cafbbbda246ee4a2bb93f88a51835` 一致。再分发纸册 PDF 时请随附项目中的字体版权通知与许可文本。[随附原始通知及完整许可](third-party/DroidSansFallback-NOTICE.txt) · [上游字体](https://github.com/ArtifexSoftware/mupdf/blob/1.26.11/resources/fonts/droid/DroidSansFallback.ttf) · [上游通知](https://github.com/ArtifexSoftware/mupdf/blob/1.26.11/resources/fonts/droid/NOTICE)
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

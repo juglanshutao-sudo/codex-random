@@ -29,6 +29,22 @@ class Contracts(unittest.TestCase):
                 optimum = min(sum(w*d for w,d in zip(ranked, ds)) for ds in shapes)
                 self.assertEqual(weighted_cost(weights, codes_for(weights, "huffman")), optimum)
 
+    def test_ordered_optimisation_matches_full_search_and_skips_splits(self):
+        from prefix import interval_solution
+        for weights in list(product((1, 2, 4), repeat=5)) + [tuple(range(1, 65))]:
+            slim, visits = interval_solution(weights)
+            full, all_visits = interval_solution(weights, bounded=False)
+            self.assertEqual(slim, full)
+            self.assertLessEqual(visits, all_visits)
+            if len(weights) == 64:
+                self.assertLess(10 * visits, all_visits)
+
+    def test_codebook_method_is_audited(self):
+        table = list(zip("abcd", [2, 1, 1, 3]))
+        book = book_for([list(e) for e in table], "greedy")
+        with self.assertRaisesRegex(ValueError, "method"):
+            inspect_book({**book, "method":"optimal"})
+
     def test_bad_weights(self):
         for data in ([], [["z",0]], [["a",-1]], [["a",True]], [["a",1.2]],
                      [["x",3],["x",4]], [[[],1]], [["",1]], [[1,8]], [["q"]]):

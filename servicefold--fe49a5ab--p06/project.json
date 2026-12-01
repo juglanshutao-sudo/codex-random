@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P06",
+  "slot": "P06",
+  "name": "Servicefold",
+  "category": "C",
+  "owner": "/root/p06",
+  "path": "servicefold--fe49a5ab--p06",
+  "purpose": "供公交数据发布者核对 GTFS 班次的站序、线路形状与申报里程",
+  "core_mechanism": "把有顺序的站点单调配准到 GTFS 线路折线，环线和折返允许经过同一位置多次",
+  "keywords": [
+    "GTFS",
+    "shape_dist_traveled",
+    "isotonic regression",
+    "linear referencing"
+  ],
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "python -B servicefold.py audit examples/hairpin fold",
+  "demo": "evidence/full-feed.txt",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/iterations.md",
+    "evidence/v3-tests.txt",
+    "evidence/full-feed.txt",
+    "evidence/hsl.json"
+  ],
+  "user_action": "公交数据维护者找出线路上误配的停站位置",
+  "summary": "真实赫尔辛基线路 27 个停靠点与完整数据包复核一致，倒序站点可用连续拟合定位。",
+  "reviewed_code_commit": "7ce499f16973c3a02af979f5dee52eab223a045f",
+  "verification_command": "python -B -m unittest -q",
+  "exploratory": false,
+  "documented_demand_quota": true,
+  "demand_evidence": "README.md",
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
+}

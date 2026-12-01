@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P15",
+  "slot": "P15",
+  "title": "小字解码室",
+  "category": "E",
+  "owner": "/root/p15",
+  "purpose": "语音序列学习者理解空白对齐和候选转录",
+  "main_user_action": "语音序列学习者理解空白对齐和候选转录",
+  "core_mechanism": "实际训练轻量模型区分合成音符，再按CTC折叠和前缀波束解码",
+  "project_path": "projects/ledger-ctc--3eeb--p15",
+  "inputs_outputs": "音符波形→候选序列、后验与可核对对齐",
+  "validation": "独立种子测试集及穷举对照",
+  "name": "小字解码室",
+  "description": "语音序列学习者理解空白对齐和候选转录",
+  "status": "核心验证通过",
+  "version": "bd6c798",
+  "exploratory": false,
+  "demand_evidence": [],
+  "reviewers": []
+}

@@ -1,0 +1,9 @@
+bank_id,date,account,currency,amount,status,chosen_postings_json,exact_sum
+DEP-11,2026-10-05,FESTIVAL-EU,EUR,100.00,forced,"[""CARD-Z""]",100.00
+DEP-12,2026-10-05,FESTIVAL-EU,EUR,60.00,forced,"[""CARD-X""]",60.00
+DEP-21,2026-10-12,FESTIVAL-EU,EUR,72.00,ambiguous,"[""KIOSK-EAST""]",72.00
+DEP-22,2026-10-12,FESTIVAL-EU,EUR,72.00,ambiguous,"[""KIOSK-WEST""]",72.00
+DEP-31,2026-10-19,FESTIVAL-EU,EUR,100.00,forced,"[""FEE-31"", ""GROSS-31""]",100.00
+DEP-41,2026-10-28,FESTIVAL-EU,EUR,35.00,unmatched,[],0.00
+DEP-US,2026-10-28,FESTIVAL-US,USD,24.00,forced,"[""US-GROSS""]",24.00
+RET-32,2026-10-20,FESTIVAL-EU,EUR,-18.75,forced,"[""REFUND-32""]",-18.75

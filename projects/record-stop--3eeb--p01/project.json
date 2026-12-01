@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P01",
+  "slot": "P01",
+  "title": "纪录停时",
+  "category": "F",
+  "owner": "/root/p01",
+  "purpose": "实验者研究在线选任中并列评价如何改变停止策略",
+  "main_user_action": "实验者研究在线选任中并列评价如何改变停止策略",
+  "core_mechanism": "固定观察段后比较严格新纪录、平纪录接纳、随机打散并列，在多重集排列上精确核算最优值命中率",
+  "project_path": "projects/record-stop--3eeb--p01",
+  "inputs_outputs": "评分多重集和观察窗→成功率、反例和顺序敏感性",
+  "validation": "小总体穷举及配对模拟",
+  "name": "纪录停时",
+  "description": "实验者研究在线选任中并列评价如何改变停止策略",
+  "status": "研发验收通过",
+  "version": "e3e2beb",
+  "exploratory": true,
+  "demand_evidence": [],
+  "reviewers": [
+    "p06",
+    "p07",
+    "p08"
+  ],
+  "run": "python secretary.py --counts 3,3,3,3 --skip 4",
+  "demo": "evidence/summary.json",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p06.md",
+    "reviews/p07.md",
+    "reviews/p08.md"
+  ]
+}

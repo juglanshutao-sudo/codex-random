@@ -1,0 +1,88 @@
+{
+  "schema": "typecase-census/v1",
+  "normalization": "literal",
+  "requested": [
+    "U+0021",
+    "U+0061",
+    "U+0062",
+    "U+0063",
+    "U+0064",
+    "U+0065",
+    "U+0066"
+  ],
+  "candidates": [
+    {
+      "id": "A",
+      "sha256": "23b3c93aa6edae8ea4b4978db6242494e0633ef6982cc4a327a9098be896c6f2",
+      "preferred_cmap": {
+        "platform": 3,
+        "encoding": 1,
+        "format": 4
+      },
+      "requested_hits": 4
+    },
+    {
+      "id": "B",
+      "sha256": "91e21b86b1dd1ef4ffd16bf17ff55c2206759ad2911c43cc246d33a6f8a79808",
+      "preferred_cmap": {
+        "platform": 3,
+        "encoding": 1,
+        "format": 4
+      },
+      "requested_hits": 3
+    },
+    {
+      "id": "C",
+      "sha256": "810ca05c27c3cd776c8e441a9e52de7bd0d270f30627978f87aaa95954ee3358",
+      "preferred_cmap": {
+        "platform": 3,
+        "encoding": 1,
+        "format": 4
+      },
+      "requested_hits": 3
+    }
+  ],
+  "optimization": {
+    "status": "optimal",
+    "lower_bound": 2,
+    "upper_bound": 2,
+    "node_budget": 100000,
+    "nodes_visited": 4,
+    "tie_resolved": true
+  },
+  "selected": [
+    "B",
+    "C"
+  ],
+  "unresolved": [
+    "U+0021"
+  ],
+  "witnesses": [
+    {
+      "id": "B",
+      "assigned": [
+        "U+0061",
+        "U+0062",
+        "U+0065"
+      ],
+      "private_scalar": "U+0061",
+      "membership_gids": {
+        "B": 1,
+        "C": 0
+      }
+    },
+    {
+      "id": "C",
+      "assigned": [
+        "U+0063",
+        "U+0064",
+        "U+0066"
+      ],
+      "private_scalar": "U+0063",
+      "membership_gids": {
+        "B": 0,
+        "C": 1
+      }
+    }
+  ]
+}

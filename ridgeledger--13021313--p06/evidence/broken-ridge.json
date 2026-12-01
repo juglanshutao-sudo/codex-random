@@ -1,0 +1,190 @@
+{
+  "format_version": 1,
+  "input_sha256": "1917c24ecc7a6e7579c25b824e6b64d35f26d14a124759c3b6ec7cb4eefe60a7",
+  "threshold_m": "5",
+  "endpoint_policy": "qualified",
+  "track_count": 2,
+  "segment_count": 4,
+  "summary": {
+    "point_count": 18,
+    "usable_points": 15,
+    "comparable_pairs": 11,
+    "missing_points": 2,
+    "invalid_points": 1,
+    "raw_gain_m": "19",
+    "raw_loss_m": "13",
+    "filtered_gain_m": "14",
+    "filtered_loss_m": "8"
+  },
+  "segments": [
+    {
+      "track": 1,
+      "segment": 1,
+      "point_count": 13,
+      "usable_points": 12,
+      "comparable_pairs": 10,
+      "missing_points": 1,
+      "invalid_points": 0,
+      "raw_gain_m": "14",
+      "raw_loss_m": "13",
+      "filtered_gain_m": "9",
+      "filtered_loss_m": "8",
+      "gaps": [
+        {
+          "from_point": 11,
+          "to_point": 11,
+          "reason": "missing"
+        }
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "from_point": 1,
+          "to_point": 10,
+          "point_count": 10,
+          "usable_points": 10,
+          "comparable_pairs": 9,
+          "missing_points": 0,
+          "invalid_points": 0,
+          "raw_gain_m": "14",
+          "raw_loss_m": "13",
+          "filtered_gain_m": "9",
+          "filtered_loss_m": "8",
+          "turns": [
+            {
+              "from_point": 2,
+              "to_point": 6,
+              "decision_point": 7,
+              "from_m": "98",
+              "to_m": "107",
+              "delta_m": "9",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 6,
+              "to_point": 9,
+              "decision_point": 10,
+              "from_m": "107",
+              "to_m": "99",
+              "delta_m": "-8",
+              "reason": "run-close"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "from_point": 12,
+          "to_point": 13,
+          "point_count": 2,
+          "usable_points": 2,
+          "comparable_pairs": 1,
+          "missing_points": 0,
+          "invalid_points": 0,
+          "raw_gain_m": "0",
+          "raw_loss_m": "0",
+          "filtered_gain_m": "0",
+          "filtered_loss_m": "0",
+          "turns": []
+        }
+      ]
+    },
+    {
+      "track": 1,
+      "segment": 2,
+      "point_count": 3,
+      "usable_points": 1,
+      "comparable_pairs": 0,
+      "missing_points": 1,
+      "invalid_points": 1,
+      "raw_gain_m": null,
+      "raw_loss_m": null,
+      "filtered_gain_m": null,
+      "filtered_loss_m": null,
+      "gaps": [
+        {
+          "from_point": 1,
+          "to_point": 1,
+          "reason": "missing"
+        },
+        {
+          "from_point": 2,
+          "to_point": 2,
+          "reason": "invalid"
+        }
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "from_point": 3,
+          "to_point": 3,
+          "point_count": 1,
+          "usable_points": 1,
+          "comparable_pairs": 0,
+          "missing_points": 0,
+          "invalid_points": 0,
+          "raw_gain_m": null,
+          "raw_loss_m": null,
+          "filtered_gain_m": null,
+          "filtered_loss_m": null,
+          "turns": []
+        }
+      ]
+    },
+    {
+      "track": 1,
+      "segment": 3,
+      "point_count": 0,
+      "usable_points": 0,
+      "comparable_pairs": 0,
+      "missing_points": 0,
+      "invalid_points": 0,
+      "raw_gain_m": null,
+      "raw_loss_m": null,
+      "filtered_gain_m": null,
+      "filtered_loss_m": null,
+      "gaps": [],
+      "runs": []
+    },
+    {
+      "track": 2,
+      "segment": 1,
+      "point_count": 2,
+      "usable_points": 2,
+      "comparable_pairs": 1,
+      "missing_points": 0,
+      "invalid_points": 0,
+      "raw_gain_m": "5",
+      "raw_loss_m": "0",
+      "filtered_gain_m": "5",
+      "filtered_loss_m": "0",
+      "gaps": [],
+      "runs": [
+        {
+          "run": 1,
+          "from_point": 1,
+          "to_point": 2,
+          "point_count": 2,
+          "usable_points": 2,
+          "comparable_pairs": 1,
+          "missing_points": 0,
+          "invalid_points": 0,
+          "raw_gain_m": "5",
+          "raw_loss_m": "0",
+          "filtered_gain_m": "5",
+          "filtered_loss_m": "0",
+          "turns": [
+            {
+              "from_point": 1,
+              "to_point": 2,
+              "decision_point": 2,
+              "from_m": "-10",
+              "to_m": "-5",
+              "delta_m": "5",
+              "reason": "run-close"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

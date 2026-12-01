@@ -24,7 +24,7 @@
 | P11 MRO Atelier | Django 类视图手册要求维护者检查混入类的重名方法与分派顺序。用两版类图核查基类改序影响哪些实际接收类，和 CPython 对拍。[立项与参照](../../../mro-atelier--e9485e--p11/docs/selection.md) |
 | P12 Palette Tide | 索引画师在固定像素上轮换多条调色带。以原创作品《归航灯》编辑、导出并移交完整工程，用独立解码器逐像素核对 GIF。[创作依据](../../../palette-tide--e9485e--p12/docs/choices.md) |
 | P13 Swiss Pair | 公开十人四轮练习赛、现行竞赛与编排工具资料。重放真实对局和积分，为后续配对及轮空保留代价和替代方案。[资料与赛例](../../../swiss-pair--e9485e--p13/README.md) |
-| P14 Level Loop | 美国 NGS 手册及澳大利亚 ICSM 实例。将现场手簿整理为能追至原始行的路线与限差报告，逐点复算已发表标高。[工作规范与样本](../../../level-loop--e9485e--p14/docs/sources.md) |
+| P14 Level Loop | 美国 NGS 手册及澳大利亚 ICSM 实例。将现场手簿整理为能追至原始行的路线与限差报告，用表 6 已归算的三段高差复核三个已发表标高。示例的后、前视读数组是等效重构。[工作规范与样本](../../../level-loop--e9485e--p14/docs/sources.md) |
 | P15 Shade Section | PNNL 的住宅遮阳指导展示了有限檐口横向漏光。在给定立面、朝向、季节和时区下计算受光面积和时段。[建筑参照与数值对照](../../../shade-section--e9485e--p15/docs/sources.md) |
 
 ## 团队与验证
@@ -34,3 +34,12 @@
 保存前从每个被审提交单独执行 `git archive`，在仅含该项目跟踪文件的新临时目录运行项目验证。研究测量包括 P01 完整留出、P04 全量重训。浏览器项目另运行实际 Chromium 交互。每个记录包含 Git 版本、调用、原始输出和退出码。[逐项独立检出复跑](verification/)
 
 共享登记序号 594–609。多队争用同一登记分支时，逐次读取新基线，替换已被占用的选题后再进行快进推送。工作分支和默认分支集成分别核实。第一轮默认分支集成涵盖 14 个初版，后续以完整评审版本重新生成批次作品表和公共索引，逐项检查其他团队已有记录及本批远端文件。详情见[登记快照](registration.json)、[历史比对与备选](discovery/)与[执行环境](environment.json)。
+
+## 远端交付回执
+
+完整项目合入默认分支时，公共索引收录 315 个目录。集中核验了本批 16 个目录的完整 Git 树、工作分支和默认分支的对应关系、每项的实际评审版本、展示元数据以及共同登记上的完成状态。根 README 中的总索引入口保持可用。批次材料审校另核对了 16 份项目 README 的 216 个本地链接。
+
+- 16 项交付源码与复跑材料保存在 [05027eb](https://github.com/juglanshutao-sudo/codex-random/commit/05027ebe281c3cab6c72b4fde18847b1edd8a4d3)。
+- 默认分支的 16 项整合提交为 [e726879](https://github.com/juglanshutao-sudo/codex-random/commit/e726879171d12a194b98cd6e0e67c03870dc895f)。
+- 16 条共同登记均标为 completed，含各自被审版本、默认分支整合提交和复跑记录。[登记事务 154a1d4](https://github.com/juglanshutao-sudo/codex-random/commit/154a1d477a50d4e40a796c2c8cd5e31c34fa8a2b)
+- 机器可读回执列出每一项的目录树、提交和固定版 GitHub 链接。[逐项交付回执](receipt.json)

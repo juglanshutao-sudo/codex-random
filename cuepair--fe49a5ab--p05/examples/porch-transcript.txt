@@ -1,0 +1,24 @@
+LEFT   en.srt
+RIGHT  zh.srt
+Automatic matches use time overlap only. Verify translation meaning against the source.
+
+[0001]  TIME-SUPPORTED  (time overlap 96.0%)
+  L#1 00:00:00,000–00:00:02,000   Keep the porch light on.
+                                  I'll be back by six.
+  R#1 00:00:00,050–00:00:00,900   门廊的灯留着。
+  R#2 00:00:00,920–00:00:01,990   我六点前就回来。
+
+[0002]  TIME-SUPPORTED  (time overlap 95.1%)
+  L#2 00:00:03,000–00:00:04,000   If the tram is late,
+  L#3 00:00:04,050–00:00:05,200   take the blue umbrella.
+  R#3 00:00:03,000–00:00:05,260   电车晚点就带上那把蓝伞。
+
+[0003]  UNPAIRED  (no paired cue)
+  L#4 00:00:06,000–00:00:06,500   [door closes]
+
+[0004]  UNPAIRED  (no paired cue)
+  R#4 00:00:07,000–00:00:08,000   （风声）
+
+[0005]  LOW  (time overlap 31.5%)
+  L#5 00:00:09,000–00:00:10,500   Good night.
+  R#5 00:00:09,900–00:00:10,900   晚安。

@@ -12,7 +12,7 @@ import sys
 
 from quantities import Fault, Quantity, TEMP, UNITS, Unit, ZERO, calculate, dimension
 
-LEX = re.compile(r"(?P<space>[ \t]+)|(?P<num>(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)|(?P<name>[a-zA-Z_][a-zA-Z_0-9]*)|(?P<op>->|[+*/^()=\[\]-])|(?P<comment>\#.*)|(?P<bad>.)")
+LEX = re.compile(r"(?P<space>[ \t]+)|(?P<num>(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)|(?P<name>[a-zA-Z_][a-zA-Z_0-9]*)|(?P<op>->|==|[+*/^()=\[\]-])|(?P<comment>\#.*)|(?P<bad>.)")
 PRECEDENCE = {"+": 10, "-": 10, "*": 20, "/": 20, "^": 40}
 
 
@@ -73,9 +73,11 @@ def unknown(tok, group, names):
 def quantity_number(token):
     spelling = token.text.lower()
     mantissa, _, exponent = spelling.partition("e")
-    if len(mantissa) > 250 or (exponent and (len(exponent.lstrip("+-")) > 3 or abs(int(exponent)) > 300)):
+    magnitude = exponent.lstrip("+-").lstrip("0") or "0"
+    if len(mantissa) > 250 or len(magnitude) > 3 or int(magnitude) > 300:
         raise Diagnostic(token, "E_LIMIT", "numeric literal exceeds 250 characters or exponent magnitude 300")
-    return Fraction(spelling)
+    sign = "-" if exponent.startswith("-") else "+"
+    return Fraction(mantissa + "e" + sign + magnitude)
 
 
 def digits(n):
@@ -208,8 +210,20 @@ class Line:
             self.expect("")
             self.variables[name.text] = q
             return
+        if cmd.text == "assert":
+            left = self.expression()
+            operator = self.expect("==")
+            right = self.expression()
+            self.expect("")
+            if left.dims != right.dims:
+                raise Diagnostic(operator, "E_DIM", f"cannot compare {left.kind()} with {right.kind()}")
+            if left.point != right.point:
+                raise Diagnostic(operator, "E_AFFINE", f"cannot compare {left.kind()} with {right.kind()}")
+            if left.n != right.n:
+                raise Diagnostic(operator, "E_ASSERT", f"unequal canonical values: {left.n} and {right.n}")
+            return
         if cmd.text != "show":
-            raise Diagnostic(cmd, "E_SYNTAX", "begin a statement with 'let' or 'show'")
+            raise Diagnostic(cmd, "E_SYNTAX", "begin a statement with 'let', 'assert' or 'show'")
         start = self.here.start
         q = self.expression()
         label = self.source[start:self.items[self.i - 1].end]

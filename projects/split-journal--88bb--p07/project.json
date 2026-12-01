@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-88bbedb1-P07",
+  "title": "Split Journal · 拆分对账簿",
+  "category": "C",
+  "purpose": "帮助迁移账本的记账人核查 QIF 拆分与跨账户调拨",
+  "main_user_action": "读取 QIF，定位分摊差额，按凭据确认存在竞争的转账并重放核查",
+  "core_mechanism": "逐行保留来源，按整数分守恒与双向唯一候选配对，用绑定原文件和策略的凭据决定消歧",
+  "inputs_outputs": "单币种多账户 QIF 及可选复核 JSON → 分摊明细、金额差额、对手候选与配平清单",
+  "technical_form": "离线 Python CLI，文本和 JSON 报告",
+  "keywords": [
+    "QIF",
+    "账本迁移",
+    "拆分交易",
+    "转账对账",
+    "审计追踪"
+  ],
+  "project_path": "projects/split-journal--88bb--p07",
+  "status": "研发及独立复验通过",
+  "version": "1.0.0",
+  "run": "README.md",
+  "demo": "evidence/payday.txt",
+  "review": "reviews/independent.md",
+  "demand_evidence": "SOURCES.md",
+  "iterations": "ITERATIONS.md",
+  "verified_sources": "evidence/final.sha256",
+  "owner": "/root/p07",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P07"
+}
