@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f3ed"><link rel="icon" href="data:,">
+<meta name="description" content="从三个位置的模拟脉冲回声反推四面墙，复原未知房间的平面图。">
+<title>听尺 · Echo Survey</title><style>/* INSERT:style.css */</style>
+</head><body>
+<!-- INSERT:icons -->
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span lang="en">Echo Survey</span><span class="cn-brand">听尺</span></div>
+  <nav aria-label="图纸工具"><button id="about" class="plain-btn" type="button"><svg class="ico"><use href="#i-info"/></svg>测量方法</button><button id="save" class="export-btn" type="button" disabled title="校验通过后可保存图纸"><svg class="ico"><use href="#i-download"/></svg>保存图纸<span class="file-ext">.SVG</span></button></nav>
+</div></header>
+<main class="page">
+  <div class="intro"><div><div class="case-meta">回声测量簿 <span id="case-no">01 / 03</span></div><h1 id="case-title">档案阅览室</h1><p id="case-subtitle">比对不同测点的回声，找出四面墙的位置。</p></div>
+    <div class="case-picker"><label for="case">切换案卷</label><select id="case"><option value="folio">档案阅览室</option><option value="gallery">长廊展厅</option><option value="depot">旧仓库</option></select></div>
+  </div>
+  <div class="bench">
+    <section class="recording" aria-labelledby="trace-title">
+      <header class="record-head"><div><div class="tiny-accent" aria-hidden="true"></div><h2 id="trace-title">双轨回波记录</h2></div><button id="listen" type="button"><span class="play-symbol" aria-hidden="true"></span><span id="listen-label">慢听测点 ×¼</span></button></header>
+      <canvas id="trace" aria-label="原点与移动测点的两条回波，横轴是往返时间。下方可读出各峰。">原点与移动测点的脉冲记录。</canvas>
+      <div class="trace-foot"><span>往返时间 <b>ms</b></span><span>采样 <b>48 kHz</b> <i></i> 声速 <b>343 m/s</b></span></div>
+      <div class="peaks" aria-label="查看原点峰的距离">
+        <button type="button" data-peak="0"><b>P1</b><span data-time>—</span></button>
+        <button type="button" data-peak="1"><b>P2</b><span data-time>—</span></button>
+        <button type="button" data-peak="2"><b>P3</b><span data-time>—</span></button>
+        <button type="button" data-peak="3"><b>P4</b><span data-time>—</span></button>
+      </div>
+      <p class="readout" id="peak-readout" aria-live="polite"></p>
+    </section>
+
+    <section class="stations" aria-labelledby="station-title">
+      <div class="section-bar"><h2 id="station-title">移动测点</h2><span class="stat-lite">已采 <b id="record-count">2 / 3</b></span></div>
+      <p class="section-copy">两个测点都从同一原点出发。选择东移或北移 1 m，观察哪些峰提前或推迟。</p>
+      <div class="station-pair"><button type="button" data-station="east"><i aria-hidden="true">→</i><span>东移 <b>1 m</b></span><small id="east-state">已采样</small></button><button type="button" data-station="north"><i aria-hidden="true">↑</i><span>北移 <b>1 m</b></span><small id="north-state">点击采样</small></button></div>
+      <details class="numbers"><summary>查看两轨到达时间表</summary><div class="times-row"><b>原点</b><span id="origin-times"></span></div><div class="times-row"><b id="station-label">东移</b><span id="station-times"></span></div></details>
+    </section>
+
+    <section class="worksheet" aria-labelledby="sheet-title">
+      <div class="section-bar"><h2 id="sheet-title">墙面归档</h2><button id="reset" class="reset" type="button"><svg class="ico"><use href="#i-reset"/></svg>重做本案</button></div>
+      <p class="section-copy">把原点的四个峰分别归给四面墙，每个峰只能用一次。</p>
+      <div class="wall-grid">
+        <label><span><i>N</i>北墙</span><select data-wall="north" aria-label="北墙对应的原点峰"></select></label>
+        <label><span><i>E</i>东墙</span><select data-wall="east" aria-label="东墙对应的原点峰"></select></label>
+        <label><span><i>S</i>南墙</span><select data-wall="south" aria-label="南墙对应的原点峰"></select></label>
+        <label><span><i>W</i>西墙</span><select data-wall="west" aria-label="西墙对应的原点峰"></select></label>
+      </div>
+      <div class="hypotheses"><span>符合现有观测的布局</span><b><span id="compatible">2</span> <small>种</small></b></div>
+      <button type="button" id="check">校验并揭图 <span aria-hidden="true">↗</span></button>
+      <p id="survey-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="field-rule"><b>1 m <span>⟶</span> 5.83 ms</b><p>向一面墙靠近 1 m，回声往返会少走 2 m。</p></div>
+      <button type="button" id="hint" aria-expanded="false" aria-controls="hint-body">推理提示</button>
+      <p id="hint-body" hidden>向东走，东墙的回声提前，西墙的回声推迟。南北墙的时间不动。移动 1 m 使往返路程改变 2 m，对应约 5.83 ms。峰的先后顺序有时会交换。</p>
+    </section>
+  </div>
+
+  <section id="solution" hidden aria-labelledby="solution-title"><div class="result-head"><div><h2 id="solution-title" tabindex="-1">复原图纸</h2><p>根据原点峰的往返时间绘制，尺寸取到厘米。</p></div><b id="dimensions"></b></div><div id="blueprint"></div><button type="button" id="solution-save"><svg class="ico"><use href="#i-download"/></svg>保存这张 SVG 图纸</button></section>
+</main>
+<dialog id="help-dialog" aria-labelledby="help-title"><form method="dialog"><button type="submit" aria-label="关闭测量方法">×</button></form>
+<h2 id="help-title">怎样用回声量房？</h2>
+<p>仪器在同一点发出短脉冲并接收回声。声音到墙再折返，墙距等于往返时间乘以声速，再除以二。</p>
+<dl><dt>先认方向</dt><dd>比较原点与东移 1 m 的记录。东墙近了，回声提前约 5.83 ms。西墙远了，回声推迟约 5.83 ms。回到原点，向北采一次，就能区分南北。</dd>
+<dt>再复原尺寸</dt><dd>P1 至 P4 按原点到达时间编号。移动后请按时间匹配，峰的先后次序可能改变。完成归档后，两组相对墙距的和就是房间的宽和深。</dd>
+<dt>如何试听</dt><dd>慢听把当前移动测点的原始合成记录放慢到四分之一速，并播放三遍。图中始终显示真实模型时间。所有线索都可通过读数获取。</dd>
+<dt>记录的范围</dt><dd>三间房均为虚构的平面矩形。每份记录仅保留四面墙各自的首次往返回声，忽略地面、顶棚、遮挡、噪声及高阶反射。无需使用麦克风。</dd></dl></dialog>
+<script>/* INSERT:survey.js */</script><script>/* INSERT:traces.js */</script><script>/* INSERT:report.js */</script><script>/* INSERT:player.js */</script><script>/* INSERT:app.js */</script>
+<script>document.getElementById('about').addEventListener('click', () => document.getElementById('help-dialog').showModal());</script>
+</body></html>

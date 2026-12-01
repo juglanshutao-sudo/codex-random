@@ -28,3 +28,5 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 [回声测绘室 · Roomtone](roomtone-lab/) — 摆放声源与听者，比较同一记拍手在软毡、木板和石墙间的回声，导出 WAV。下载项目内的 `Roomtone.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 开始。
 
 [旋坯 · Kiln Profile](kiln-profile/) — 拖动陶坯轮廓，观察同一杯水在罐、瓶、钵里的深度，导出 1:1 的 A4 截面图。下载项目内的 `index.html` 即可体验。
+
+[听尺 · Echo Survey](echo-survey/) — 比较仪器从原点东移、北移一米后的匿名回声，把四个峰归给对应墙面，复原并导出带尺寸的房间图纸。下载项目内的 `index.html` 即可体验。
