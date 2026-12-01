@@ -921,6 +921,20 @@
     "path": "inkgap--e9485e--p04"
   },
   {
+    "title": "Inspection Clock · 时点检验台",
+    "summary": "使用平稳更新过程比较事件索引、时点长度加权与有限窗口完整区间删失",
+    "category": "F",
+    "status": "已完成",
+    "source": "inspection-clock--7e32a9--p04/project.json",
+    "source_sha256": "16905f556c2ac32b052ae5d82e28a685026229947c01fe95f7e751266cb76f62",
+    "project_id": "20261202-7e32a9-P04",
+    "version": "V3",
+    "review": "ITERATIONS.md",
+    "run": "python3 -B inspection.py",
+    "batch_id": "20261202-7e32a9",
+    "path": "inspection-clock--7e32a9--p04"
+  },
+  {
     "title": "断续需求试验场",
     "summary": "无前视滚动回测 Croston、SBA 与基线，区分稳态和变点",
     "category": "F",
@@ -1478,6 +1492,20 @@
     "path": "prism-post"
   },
   {
+    "title": "Projection Offset",
+    "summary": "带非负修正乘子的 Dykstra、二维活跃集枚举和逐轮对偶下界",
+    "category": "F",
+    "status": "已完成",
+    "source": "projection-offset--7e32a9--p02/project.json",
+    "source_sha256": "ab1c3e355e7e1490f5e17a35b2b47e1b9f3416337286a0dad27b334841e10102",
+    "project_id": "20261202-7e32a9-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "run": "python projection.py solve example.json",
+    "batch_id": "20261202-7e32a9",
+    "path": "projection-offset--7e32a9--p02"
+  },
+  {
     "title": "孔谱 · Punch Tape",
     "summary": "**把 MIDI 改编成能打孔的十五音纸带。**",
     "category": "历史",
@@ -1636,6 +1664,21 @@
     "project_id": "20261201-33bd978d-P14",
     "batch_id": "20261201-33bd978d",
     "path": "reef-mosaic--33bd978d--p14"
+  },
+  {
+    "title": "折射首达 · Refracted Arrival",
+    "summary": "严格凸走时导数二分配合独立高精度直接最小化，测量传播时间误差和 Snell 残差",
+    "category": "F",
+    "status": "已完成",
+    "source": "refracted-arrival--7e32a9--p03/project.json",
+    "source_sha256": "ae6d12d851e3031f4ce4a549725cc7e8f016a54bddf9c4982f2aedfbc28aa58f",
+    "project_id": "20261202-7e32a9-P03",
+    "version": "V3",
+    "review": "review.md",
+    "demo": "README.md",
+    "run": "python3 experiment.py --output-dir results",
+    "batch_id": "20261202-7e32a9",
+    "path": "refracted-arrival--7e32a9--p03"
   },
   {
     "title": "Relay Hex",
