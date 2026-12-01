@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-423832b170-P13-1",
+  "transaction_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "attempt_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "claim_sequence": 862,
+  "based_on_coordination_commit": "6da08c7037f86b02cf496bb6b0be7774f68fc244",
+  "purpose": "代数学生检验有汇图稳定状态是否常返",
+  "main_user_action": "代数学生检验有汇图稳定状态是否常返",
+  "core_mechanism": "无向多重图消稳、Dhar 燃烧判据和小图矩阵树计数交叉验证",
+  "inputs_outputs": "图和构型 → 燃烧序列、沙粒守恒与计数验证",
+  "distinct_from_related_projects": [
+    "Avalanche Score 合成音乐，此处计算图临界群常返性"
+  ],
+  "project_path": "burning-graph--423832--p13",
+  "work_branch": "batch/20261201-423832b170",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:18.488423+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0",
+  "title": "Burning Graph",
+  "category": "G",
+  "risks": "多边沉槽；精确计数"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-423832b170-P07-1",
+  "transaction_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "attempt_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "claim_sequence": 856,
+  "based_on_coordination_commit": "6da08c7037f86b02cf496bb6b0be7774f68fc244",
+  "purpose": "期刊制作人员检查排版前跨引用",
+  "main_user_action": "期刊制作人员检查排版前跨引用",
+  "core_mechanism": "以 rid 的 IDREFS 建有向图并核对目标类型、重复 ID 和多目标引用",
+  "inputs_outputs": "JATS XML → 定位到文章节点的编辑单",
+  "distinct_from_related_projects": [
+    "区别于参考书目格式搬运，这是正文对象间引用完整性"
+  ],
+  "project_path": "jats-thread--423832--p07",
+  "work_branch": "batch/20261201-423832b170",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:18.487790+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0",
+  "title": "JATS Thread",
+  "category": "C",
+  "risks": "多目标；命名空间"
+}

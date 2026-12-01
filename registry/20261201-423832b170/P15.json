@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-423832b170-P15-1",
+  "transaction_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "attempt_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "claim_sequence": 864,
+  "based_on_coordination_commit": "6da08c7037f86b02cf496bb6b0be7774f68fc244",
+  "purpose": "影像作者改变时间采样方向把帧序列压成静态长曝光图版",
+  "main_user_action": "影像作者改变时间采样方向把帧序列压成静态长曝光图版",
+  "core_mechanism": "二维时间切片映射与空间插值，从原始运动帧生成时空剖面",
+  "inputs_outputs": "帧序列与采样曲线 → 合成图及采样时间地图",
+  "distinct_from_related_projects": [
+    "区别于胶片暗房与切缝缩放，做跨时间重采样"
+  ],
+  "project_path": "slit-almanac--423832--p15",
+  "work_branch": "batch/20261201-423832b170",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:18.488580+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0",
+  "title": "Slit Almanac",
+  "category": "A",
+  "risks": "非均匀时间；边缘插值"
+}

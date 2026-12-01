@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-423832b170-P08-1",
+  "transaction_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "attempt_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "claim_sequence": 857,
+  "based_on_coordination_commit": "6da08c7037f86b02cf496bb6b0be7774f68fc244",
+  "purpose": "镜像发布维护者核对 Android sparse 分块的逻辑布局和校验",
+  "main_user_action": "镜像发布维护者核对 Android sparse 分块的逻辑布局和校验",
+  "core_mechanism": "流式解释 RAW、FILL、DONT_CARE 与 CRC32 分块，按逻辑块查询来源，明确未定义介质内容",
+  "inputs_outputs": "稀疏镜像 → 块区间图、校验诊断、定域读取",
+  "distinct_from_related_projects": [
+    "归档审计比较成员；此处还原磁盘逻辑偏移及空洞语义"
+  ],
+  "project_path": "sparse-image-map--423832--p08",
+  "work_branch": "batch/20261201-423832b170",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:18.487872+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0",
+  "title": "Sparse Image Map",
+  "category": "C",
+  "risks": "大跨度重复块；校验与空洞"
+}

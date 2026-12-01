@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-423832b170-P04-1",
+  "transaction_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "attempt_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "claim_sequence": 853,
+  "based_on_coordination_commit": "6da08c7037f86b02cf496bb6b0be7774f68fc244",
+  "purpose": "研究者估计下一次抽到新类别的条件概率",
+  "main_user_action": "研究者估计下一次抽到新类别的条件概率",
+  "core_mechanism": "单例概率质量估计与已知支持集基线配对对照",
+  "inputs_outputs": "频次与概率向量 → 遗漏质量校准和风险",
+  "distinct_from_related_projects": [
+    "Quadrat Richness 估计空间物种数量，此处估计下一次新颖概率"
+  ],
+  "project_path": "coupon-observatory--423832--p04",
+  "work_branch": "batch/20261201-423832b170",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:18.487526+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0",
+  "title": "Coupon Observatory",
+  "category": "F",
+  "risks": "真实未见质量；有限样本风险"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-423832b170-P11-1",
+  "transaction_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "attempt_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "claim_sequence": 860,
+  "based_on_coordination_commit": "6da08c7037f86b02cf496bb6b0be7774f68fc244",
+  "purpose": "玩家把播种盘最后一粒送入家仓来解开连走残局",
+  "main_user_action": "玩家把播种盘最后一粒送入家仓来解开连走残局",
+  "core_mechanism": "精确播种、停仓与接力规则，状态记忆求解、关卡及重播",
+  "inputs_outputs": "盘面与行动 → 通关回放或不可解见证",
+  "distinct_from_related_projects": [
+    "区别于隐藏观察或平面铺砖，核心为 sowing 接力"
+  ],
+  "project_path": "seed-home--423832--p11",
+  "work_branch": "batch/20261201-423832b170",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:18.488226+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0",
+  "title": "Seed Home",
+  "category": "B",
+  "risks": "循环识别；唯一解与复盘"
+}

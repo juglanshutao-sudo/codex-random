@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-423832b170-P16-1",
+  "transaction_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "attempt_id": "3424e1f2-2d88-408f-99e0-e18a1e95a863",
+  "claim_sequence": 865,
+  "based_on_coordination_commit": "6da08c7037f86b02cf496bb6b0be7774f68fc244",
+  "purpose": "两人在逐步封闭的棋盘上争夺最后可达的落点",
+  "main_user_action": "两人在逐步封闭的棋盘上争夺最后可达的落点",
+  "core_mechanism": "滑行一枚棋子后封锁一格，可达组件分裂形成领地",
+  "inputs_outputs": "棋局或种子布局 → 胜负、可重放记录",
+  "distinct_from_related_projects": [
+    "区别于灯列取子与铁路滑块，核心是封锁后连通域分割"
+  ],
+  "project_path": "island-after--423832--p16",
+  "work_branch": "batch/20261201-423832b170",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:18.488655+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0",
+  "title": "Island After",
+  "category": "B",
+  "risks": "合法封锁；残局搜索"
+}
