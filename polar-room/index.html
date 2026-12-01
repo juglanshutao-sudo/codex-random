@@ -1,0 +1,2745 @@
+<!doctype html>
+<!--
+The original source code, specimen geometry and interface artwork in polar-room
+are available under the MIT License below. The sampled CIE color data in
+optics.js and index.html retain their separate CC BY-SA 4.0 license.
+
+MIT License
+
+Copyright (c) 2026 Polar Room contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+CIE 2019 data used in the sampled table
+International Commission on Illumination, Colour-matching functions of CIE 1931
+standard colorimetric observer. https://doi.org/10.25039/CIE.DS.xvudnb9b
+International Commission on Illumination, CIE standard illuminant D65.
+https://doi.org/10.25039/CIE.DS.hjfjmt59
+Adaptation: 400-700 nm at 20 nm intervals, with rounded numerical values.
+Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#141615">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320241e'/%3E%3Cg stroke='%23c6f986' stroke-width='2' fill='none'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cpath d='m7 23 16-16m-18 9 11-11m0 22 11-11'/%3E%3C/g%3E%3C/svg%3E">
+  <title>偏光室 · Polar Room</title>
+  <style>
+:root {
+  color-scheme:dark;
+  --ground:#151715;
+  --surface:#1e211e;
+  --raised:#272b26;
+  --line:#383e36;
+  --line-soft:#30352f;
+  --light:#f0f1e9;
+  --muted:#a7afa2;
+  --quiet:#91998d;
+  --lime:#c6f986;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Iowan Old Style","Baskerville","Times New Roman",serif;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--ground);
+  color:var(--light);
+  font:14px/1.5 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+
+button,select,input {
+  font:inherit;
+}
+
+button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:36px;
+  cursor:pointer;
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:transparent;
+  color:var(--light);
+  padding:6px 12px;
+}
+
+button:hover:enabled,select:hover {
+  border-color:#6e7868;
+  background:#2d332c;
+}
+
+button:active:enabled {
+  transform:translateY(1px);
+}
+
+button:disabled {
+  opacity:.38;
+  cursor:default;
+}
+
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible {
+  outline:2px solid var(--lime);
+  outline-offset:3px;
+}
+
+button svg,.view-header svg,.group-picker>svg,.storage svg {
+  width:16px;
+  height:16px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
+}
+
+.symbol-library {
+  position:absolute;
+  width:0;
+  height:0;
+  overflow:hidden;
+}
+
+.wrap {
+  width:min(1380px,calc(100% - clamp(40px,8.6vw,150px)));
+  margin:auto;
+}
+
+.topbar {
+  height:68px;
+  border-bottom:1px solid var(--line-soft);
+  background:#171a17;
+}
+
+.nav,.brand,.nav nav,.view-header,.view-header>span,.view-header>div,.caption-title,.edit-actions,.storage,.control-title,.strip-actions,.library-heading,.light-path {
+  display:flex;
+  align-items:center;
+}
+
+.nav {
+  height:100%;
+  justify-content:space-between;
+}
+
+.brand {
+  gap:10px;
+  font-weight:720;
+  font-size:20px;
+  letter-spacing:.05em;
+}
+
+.brand .mark {
+  height:32px;
+  width:32px;
+  color:var(--lime);
+}
+
+.brand i {
+  height:19px;
+  border-left:1px solid #5a6155;
+  margin:0 4px;
+}
+
+.wordmark {
+  font:italic 23px/1 var(--serif);
+  letter-spacing:-.04em;
+  color:#d9dfd1;
+}
+
+.nav nav {
+  gap:20px;
+}
+
+.text-btn {
+  border-color:transparent;
+  color:#c8cfc1;
+  padding:7px 4px;
+  font-size:13px;
+}
+
+.primary {
+  background:var(--lime);
+  border-color:var(--lime);
+  color:#1b2514;
+  font-weight:720;
+  padding:8px 16px;
+}
+
+.primary:hover:enabled {
+  color:#141b0f;
+  background:#d7ffa3;
+  border-color:#d7ffa3;
+}
+
+.intro {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  padding:32px 0 25px;
+}
+
+.overline,.control-title>span,.library-heading>span,.mono,.ruler-labels,.sample-meta {
+  font-family:var(--mono);
+}
+
+.overline {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--lime);
+  font-size:10px;
+  letter-spacing:.16em;
+  font-weight:650;
+  line-height:1.4;
+}
+
+.bar {
+  width:22px;
+  height:2px;
+  background:var(--lime);
+}
+
+h1,h2,p {
+  margin:0;
+}
+
+h1 {
+  font-size:clamp(34px,3.2vw,48px);
+  letter-spacing:-.055em;
+  line-height:1.2;
+  margin:7px 0 10px;
+  font-weight:700;
+}
+
+.intro p {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+}
+
+.storage {
+  flex-shrink:0;
+  color:var(--muted);
+  gap:7px;
+  font-size:12px;
+  margin-bottom:3px;
+}
+
+.storage::before {
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--lime);
+}
+
+.storage.issue::before {
+  background:#efba74;
+}
+
+.bench {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(256px,22.1vw,310px);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow:hidden;
+}
+
+.view {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.view-header {
+  justify-content:space-between;
+  color:#c7cfc0;
+  min-height:44px;
+  padding:3px 17px 3px 20px;
+  border-bottom:1px solid var(--line);
+}
+
+.view-header>span {
+  font-size:13px;
+  gap:8px;
+  font-weight:600;
+}
+
+.view-header>div {
+  gap:13px;
+}
+
+.view-header .mono {
+  font-size:9px;
+  letter-spacing:.13em;
+  color:#a3ada0;
+}
+
+.view-header .accent {
+  color:var(--lime);
+  width:15px;
+}
+
+#expand-view {
+  width:32px;
+  min-height:32px;
+  padding:4px;
+  border:0;
+  color:#bdc5b6;
+}
+
+.field-well {
+  position:relative;
+  flex:1;
+  min-height:0;
+  background:#111411;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.field-wrap {
+  width:min(100%,calc(clamp(340px,47vh,552px) * 5 / 3));
+  position:relative;
+  aspect-ratio:5/3;
+  max-height:none;
+  min-height:0;
+}
+
+#field {
+  display:block;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:grab;
+  outline-offset:-3px;
+}
+
+#field:active {
+  cursor:grabbing;
+}
+
+.field-overlay {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  color:#b2baaa;
+  mix-blend-mode:difference;
+}
+
+.corner {
+  position:absolute;
+  width:12px;
+  height:12px;
+  opacity:.72;
+  pointer-events:none;
+}
+
+.tl {
+  left:19px;
+  top:17px;
+  border-top:1px solid;
+  border-left:1px solid;
+}
+
+.tr {
+  right:19px;
+  top:17px;
+  border-top:1px solid;
+  border-right:1px solid;
+}
+
+.bl {
+  left:19px;
+  bottom:17px;
+  border-bottom:1px solid;
+  border-left:1px solid;
+}
+
+.br {
+  right:19px;
+  bottom:17px;
+  border-bottom:1px solid;
+  border-right:1px solid;
+}
+
+.field-code {
+  position:absolute;
+  top:15px;
+  left:42px;
+  font-size:9px;
+  letter-spacing:.15em;
+  pointer-events:none;
+}
+
+.scale-rule {
+  position:absolute;
+  left:42px;
+  bottom:21px;
+  height:7px;
+  width:47px;
+  border-left:1px solid;
+  border-right:1px solid;
+  border-bottom:1px solid;
+  background:repeating-linear-gradient(90deg,transparent 0 10.5px,currentColor 10.5px 11.5px) bottom/100% 3px no-repeat;
+  opacity:.68;
+}
+
+.axis-key {
+  position:absolute;
+  right:35px;
+  bottom:19px;
+  width:36px;
+  text-align:center;
+  pointer-events:none;
+  color:#aab2a6;
+  mix-blend-mode:difference;
+}
+
+.axis-key svg {
+  display:block;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:.85;
+}
+
+.axis-key span {
+  display:block;
+  font-size:8px;
+  letter-spacing:.14em;
+}
+
+.moving-axis {
+  stroke:#d3f7a7;
+  stroke-width:2;
+}
+
+.view-caption {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 21px;
+  border-top:1px solid var(--line);
+}
+
+.caption-title {
+  gap:12px;
+}
+
+.sample-num {
+  color:var(--lime);
+  font-size:12px;
+  letter-spacing:.04em;
+  border:1px solid #526044;
+  border-radius:3px;
+  padding:3px 6px;
+}
+
+.caption-title>div {
+  display:flex;
+  align-items:baseline;
+  gap:11px;
+}
+
+.caption-title h2 {
+  font-size:23px;
+  letter-spacing:-.04em;
+  font-weight:620;
+  line-height:1.25;
+}
+
+.caption-title i {
+  font:italic 19px/1.2 var(--serif);
+  color:#b3b9ac;
+}
+
+.edit-actions {
+  gap:5px;
+}
+
+.edit-actions button {
+  font-size:12px;
+  color:#b5bdaf;
+  border-color:transparent;
+  padding:6px 8px;
+  gap:5px;
+}
+
+.controls {
+  display:flex;
+  flex-direction:column;
+  border-left:1px solid var(--line);
+  background:#20231f;
+}
+
+.analyzer-section,.film-section {
+  padding:20px 21px;
+}
+
+.analyzer-section {
+  border-bottom:1px solid var(--line);
+}
+
+.control-title {
+  justify-content:space-between;
+  gap:8px;
+}
+
+.control-title h2,.library-heading h2 {
+  font-weight:650;
+  letter-spacing:.01em;
+  font-size:16px;
+  line-height:1.5;
+}
+
+.control-title>span,.library-heading>span {
+  color:#a1aa98;
+  font-size:9px;
+  letter-spacing:.13em;
+}
+
+.dial {
+  width:178px;
+  height:125px;
+  position:relative;
+  display:block;
+  margin:2px auto 2px;
+  touch-action:none;
+  cursor:ew-resize;
+}
+
+.dial>svg {
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.dial-value {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding-top:31px;
+  pointer-events:none;
+}
+
+#angle-value {
+  color:var(--lime);
+  font:500 40px/.98 var(--mono);
+  letter-spacing:-.07em;
+}
+
+#angle-value span {
+  font-size:25px;
+  vertical-align:top;
+  line-height:1.0;
+  font-weight:400;
+  margin-left:2px;
+}
+
+.dial-value small {
+  margin-top:5px;
+  color:#b3baac;
+  letter-spacing:.06em;
+  font-size:10px;
+}
+
+input[type=range] {
+  width:100%;
+  height:24px;
+  display:block;
+  margin:0;
+  appearance:none;
+  background:transparent;
+  cursor:pointer;
+  accent-color:var(--lime);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  height:3px;
+  border-radius:1px;
+  background:linear-gradient(to right,var(--range-color,var(--lime)) var(--position,50%),#434b40 var(--position,50%));
+}
+
+input[type=range]::-moz-range-track {
+  height:3px;
+  border-radius:1px;
+  background:#434b40;
+}
+
+input[type=range]::-moz-range-progress {
+  height:3px;
+  background:var(--range-color,var(--lime));
+}
+
+input[type=range]::-webkit-slider-thumb {
+  appearance:none;
+  width:12px;
+  height:12px;
+  border:2px solid var(--surface);
+  background:var(--range-color,var(--lime));
+  border-radius:50%;
+  margin-top:-4.5px;
+  box-shadow:0 0 0 1px var(--range-color,var(--lime));
+}
+
+input[type=range]::-moz-range-thumb {
+  width:9px;
+  height:9px;
+  border:2px solid var(--surface);
+  background:var(--range-color,var(--lime));
+  border-radius:50%;
+  box-shadow:0 0 0 1px var(--range-color,var(--lime));
+}
+
+.ruler-labels {
+  display:flex;
+  justify-content:space-between;
+  color:#b0b8a9;
+  font-size:10px;
+}
+
+.film-section {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+.group-picker {
+  position:relative;
+  margin:12px 0 14px;
+}
+
+.group-picker>svg {
+  position:absolute;
+  left:11px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--lime);
+  pointer-events:none;
+}
+
+.group-picker::after {
+  content:"";
+  border-right:1.5px solid #bcc5b5;
+  border-bottom:1.5px solid #bcc5b5;
+  width:6px;
+  height:6px;
+  transform:translateY(-68%) rotate(45deg);
+  right:14px;
+  top:50%;
+  position:absolute;
+  pointer-events:none;
+}
+
+select {
+  width:100%;
+  appearance:none;
+  height:37px;
+  color:var(--light);
+  padding:5px 29px 5px 36px;
+  border:1px solid #454c41;
+  border-radius:4px;
+  background:var(--raised);
+  cursor:pointer;
+  font-size:13px;
+}
+
+.param {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:0 8px;
+  font-size:12px;
+  --range-color:#bdc8b2;
+}
+
+.param+.param {
+  margin-top:7px;
+}
+
+.param label {
+  color:#c5ccbe;
+}
+
+.param output {
+  font:12px var(--mono);
+  color:#d9e0d3;
+}
+
+.param input {
+  grid-column:1/-1;
+}
+
+.strip-actions {
+  gap:7px;
+  margin-top:auto;
+  padding-top:12px;
+}
+
+.strip-actions button {
+  background:var(--raised);
+  color:#dce4d5;
+  border-color:#485140;
+  font-size:12px;
+  min-height:35px;
+}
+
+#add-strip {
+  flex:1;
+}
+
+#remove-strip {
+  width:36px;
+  padding:5px;
+}
+
+.library {
+  padding:24px 0 32px;
+}
+
+.library-heading {
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.library-heading>span {
+  font-size:9px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.card {
+  min-width:0;
+  justify-content:flex-start;
+  text-align:left;
+  background:#1d201d;
+  padding:7px 13px 7px 7px;
+  border-radius:6px;
+  gap:14px;
+  position:relative;
+}
+
+.card[aria-pressed=true] {
+  background:#242a21;
+  border-color:#798f64;
+}
+
+.card canvas {
+  width:clamp(70px,7.4vw,104px);
+  height:auto;
+  aspect-ratio:5/3;
+  border-radius:2px;
+}
+
+.card-text {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+
+.sample-meta {
+  color:#a6af9f;
+  font-size:9px;
+  letter-spacing:.12em;
+}
+
+.card strong {
+  font-size:16px;
+  line-height:1.4;
+  font-weight:590;
+}
+
+.card i {
+  font:italic 14px var(--serif);
+  color:#a7b09f;
+  margin-left:7px;
+}
+
+.active-mark {
+  margin-left:auto;
+  color:var(--lime);
+  width:15px;
+  height:15px;
+  display:none;
+}
+
+.card[aria-pressed=true] .active-mark {
+  display:block;
+}
+
+dialog {
+  width:min(470px,calc(100vw - 32px));
+  max-height:86vh;
+  overflow-y:auto;
+  color:var(--light);
+  background:#222620;
+  border:1px solid #50594a;
+  border-radius:9px;
+  padding:32px 30px;
+  box-shadow:0 16px 72px #0008;
+}
+
+dialog::backdrop {
+  background:#050705b8;
+}
+
+dialog h2 {
+  font-size:28px;
+  margin:13px 0 17px;
+  letter-spacing:-.04em;
+}
+
+dialog p {
+  font-size:14px;
+  color:#d0d8c9;
+  line-height:1.85;
+  margin-top:13px;
+}
+
+.dialog-close {
+  position:absolute;
+  right:10px;
+  top:10px;
+  border-color:transparent;
+  padding:6px;
+  min-height:32px;
+}
+
+.light-path {
+  justify-content:space-between;
+  gap:8px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:13px 0;
+  color:var(--lime);
+  font-size:13px;
+}
+
+.light-path b {
+  font-weight:400;
+  color:var(--quiet);
+}
+
+dialog .help-foot {
+  color:#aab4a2;
+  font-size:12px;
+}
+
+#notice {
+  position:fixed;
+  z-index:5;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:5px;
+  background:#d4e7c1;
+  color:#1d2816;
+  box-shadow:0 4px 25px #1117;
+  font-size:13px;
+  max-width:min(90vw,520px);
+}
+
+#notice:not(:empty) {
+  padding:8px 16px;
+}
+
+.sr {
+  position:absolute;
+  clip-path:inset(50%);
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.view.enlarged {
+  position:fixed;
+  inset:0;
+  z-index:4;
+  background:var(--surface);
+}
+
+.view.enlarged .field-wrap {
+  width:min(100%,calc((100dvh - 130px) * 1.6667));
+  max-height:none;
+  min-height:0;
+}
+
+@media(min-width:1500px) {
+  .wrap {
+    max-width:1400px;
+  }
+  .intro {
+    padding-top:38px;
+  }
+}
+
+@media(max-width:1100px) {
+  .wrap {
+    width:calc(100% - 52px);
+  }
+  .bench {
+    grid-template-columns:minmax(0,1fr) 242px;
+  }
+  .analyzer-section,.film-section {
+    padding:16px;
+  }
+  .caption-title>div {
+    display:block;
+  }
+  .caption-title i {
+    font-size:15px;
+  }
+  .card {
+    gap:9px;
+  }
+  .card i {
+    display:none;
+  }
+}
+
+@media(max-width:780px) {
+  .wrap {
+    width:calc(100% - 36px);
+  }
+  .topbar {
+    height:57px;
+  }
+  .intro {
+    padding:23px 0 20px;
+  }
+  .intro p {
+    font-size:13px;
+  }
+  .storage {
+    align-self:flex-start;
+    font-size:11px;
+  }
+  .bench {
+    grid-template-columns:1fr;
+  }
+  .view-caption {
+    min-height:62px;
+  }
+  .caption-title>div {
+    display:flex;
+  }
+  .controls {
+    border-left:0;
+    border-top:1px solid var(--line);
+    display:grid;
+    grid-template-columns:.9fr 1fr;
+  }
+  .analyzer-section {
+    padding:19px;
+    border-bottom:0;
+    border-right:1px solid var(--line);
+  }
+  .film-section {
+    padding:19px;
+  }
+  .field-wrap {
+    width:100%;
+    max-height:none;
+    min-height:0;
+  }
+  .dial {
+    margin:8px auto 3px;
+  }
+  .card canvas {
+    width:65px;
+  }
+  .cards {
+    gap:7px;
+  }
+  .card {
+    padding:5px;
+    gap:8px;
+  }
+  .library {
+    padding-top:20px;
+  }
+  .card .active-mark {
+    width:12px;
+    margin-right:2px;
+  }
+}
+
+@media(max-width:540px) {
+  .wrap {
+    width:calc(100% - 26px);
+  }
+  .brand {
+    font-size:17px;
+    gap:6px;
+  }
+  .brand .mark {
+    width:25px;
+    height:25px;
+  }
+  .brand .wordmark {
+    font-size:17px;
+  }
+  .brand i {
+    height:15px;
+    margin:0 1px;
+  }
+  .nav nav {
+    gap:8px;
+  }
+  .nav button {
+    font-size:12px;
+    min-height:40px;
+  }
+  .nav .primary {
+    padding:7px 10px;
+  }
+  .text-btn svg {
+    display:none;
+  }
+  .intro {
+    position:relative;
+    display:block;
+    padding:22px 0 16px;
+  }
+  h1 {
+    font-size:34px;
+    margin:7px 0;
+  }
+  .overline {
+    font-size:8px;
+  }
+  .intro p {
+    font-size:12px;
+    line-height:1.65;
+    max-width:35em;
+  }
+  .storage {
+    position:absolute;
+    top:23px;
+    right:1px;
+    font-size:10px;
+    gap:5px;
+  }
+  .storage::before {
+    width:5px;
+    height:5px;
+  }
+  .view-header {
+    min-height:38px;
+    padding:1px 7px 1px 11px;
+  }
+  .view-header>span {
+    font-size:12px;
+  }
+  .view-header .mono {
+    font-size:8px;
+  }
+  .view-header>div {
+    gap:3px;
+  }
+  .view-caption {
+    padding:7px 10px;
+    min-height:56px;
+  }
+  .caption-title {
+    gap:7px;
+  }
+  .caption-title h2 {
+    font-size:19px;
+  }
+  .caption-title>div {
+    gap:6px;
+  }
+  .caption-title i {
+    font-size:13px;
+  }
+  .sample-num {
+    font-size:10px;
+    padding:2px 4px;
+  }
+  .edit-actions {
+    gap:0;
+  }
+  .edit-actions button {
+    font-size:11px;
+    padding:4px;
+    gap:3px;
+    min-height:40px;
+  }
+  .edit-actions svg {
+    width:13px;
+  }
+  .corner {
+    width:8px;
+    height:8px;
+  }
+  .tl,.bl {
+    left:9px;
+  }
+  .tr,.br {
+    right:9px;
+  }
+  .tl,.tr {
+    top:9px;
+  }
+  .bl,.br {
+    bottom:9px;
+  }
+  .field-code {
+    left:23px;
+    top:8px;
+    font-size:7px;
+  }
+  .scale-rule {
+    left:23px;
+    bottom:11px;
+    width:28px;
+    height:4px;
+  }
+  .axis-key {
+    width:22px;
+    right:18px;
+    bottom:8px;
+  }
+  .axis-key span {
+    display:none;
+  }
+  .controls {
+    grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
+  }
+  .analyzer-section,.film-section {
+    padding:12px 10px;
+  }
+  .control-title {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:1px;
+  }
+  .control-title h2 {
+    font-size:14px;
+  }
+  .control-title>span {
+    font-size:7px;
+  }
+  .dial {
+    width:min(100%,146px);
+    height:auto;
+    aspect-ratio:10/7;
+    margin:18px auto 4px;
+  }
+  .dial-value {
+    padding-top:19px;
+  }
+  #angle-value {
+    font-size:30px;
+  }
+  #angle-value span {
+    font-size:19px;
+  }
+  .dial-value small {
+    font-size:8px;
+    margin-top:3px;
+  }
+  .group-picker {
+    margin:7px 0 5px;
+  }
+  .group-picker>svg {
+    width:13px;
+    left:7px;
+  }
+  select {
+    height:36px;
+    font-size:11px;
+    padding-left:25px;
+  }
+  .param {
+    font-size:11px;
+  }
+  .param input {
+    height:27px;
+  }
+  .param+.param {
+    margin-top:0;
+  }
+  .strip-actions {
+    padding-top:6px;
+    gap:4px;
+  }
+  .strip-actions button {
+    font-size:11px;
+    padding:4px;
+    gap:3px;
+    min-height:35px;
+  }
+  #remove-strip {
+    width:29px;
+  }
+  .ruler-labels,.param output {
+    font-size:10px;
+  }
+  .library {
+    padding-top:15px;
+  }
+  .library-heading {
+    margin-bottom:8px;
+  }
+  .library-heading h2 {
+    font-size:15px;
+  }
+  .library-heading>span {
+    font-size:8px;
+  }
+  .cards {
+    gap:6px;
+  }
+  .card {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:5px;
+    padding:5px;
+  }
+  .card canvas {
+    width:100%;
+    height:auto;
+  }
+  .card-text {
+    gap:0;
+    padding:0 2px 2px;
+  }
+  .sample-meta {
+    font-size:7px;
+  }
+  .card strong {
+    font-size:13px;
+  }
+  .card .active-mark {
+    position:absolute;
+    bottom:10px;
+    right:5px;
+  }
+  .view.enlarged .field-wrap {
+    width:100%;
+  }
+}
+
+@media(max-width:360px) {
+  .brand .wordmark,.brand i {
+    display:none;
+  }
+  .caption-title i {
+    display:none;
+  }
+  .nav nav {
+    gap:3px;
+  }
+  .intro .storage {
+    font-size:9px;
+  }
+  .controls {
+    grid-template-columns:.77fr 1.23fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::after,*::before {
+    transition:none!important;
+    scroll-behavior:auto!important;
+    animation:none!important;
+  }
+}
+
+.film-handle {
+  position:absolute;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  border:1px solid #e6f6d5;
+  border-radius:50%;
+  width:20px;
+  height:20px;
+  padding:3px;
+  background:#172019c9;
+  color:#e8ffd2;
+  box-shadow:0 0 0 1px #142010b0;
+}
+
+.film-handle svg {
+  display:block;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+
+@media(min-width:781px) {
+  .intro {
+    padding:26px 0 22px;
+  }
+  .view-caption {
+    min-height:65px;
+  }
+  .strip-actions {
+    margin-top:12px;
+    padding-top:0;
+  }
+}
+
+@media(max-width:540px) {
+  .param,.param output,.ruler-labels {
+    font-size:12px;
+  }
+  .param+.param {
+    margin-top:7px;
+  }
+  .param input {
+    height:32px;
+  }
+  .strip-actions button {
+    min-height:40px;
+  }
+  .film-handle {
+    width:16px;
+    height:16px;
+    padding:2px;
+  }
+  .analyzer-slider input {
+    height:32px;
+  }
+  .group-picker select {
+    height:40px;
+  }
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbol-library">
+ <defs>
+  <symbol id="logo" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 27 27 7M4 21 21 4M12 31 31 12M19 32 32 19" stroke="currentColor" stroke-width="2.6"/><path d="M4 14 14 4" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M3 5.2C6 4 9 4.5 12 6c3-1.5 6-2 9-.8v13c-3-.9-6-.6-9 .8-3-1.4-6-1.7-9-.8zM12 6v13"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5m-4-5h9a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zm1 5 9 4 9-4M3 17l9 4 9-4"/></symbol>
+ </defs>
+</svg>
+<header class="topbar">
+ <div class="wrap nav">
+  <div class="brand"><svg class="mark"><use href="#logo"/></svg><span>偏光室</span><i></i><span class="wordmark">Polar Room</span></div>
+  <nav aria-label="工具"><button id="help" class="text-btn"><svg><use href="#book"/></svg>光学原理</button><button id="export" class="primary"><svg><use href="#download"/></svg>导出 PNG</button></nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <div><div class="overline"><span class="bar"></span> POLARIZATION STUDIO</div><h1>偏光标本台</h1>
+   <p>转动检偏片，看透明薄膜显出干涉色。拖动标本中的薄膜，试着让两片相叠。</p></div>
+  <span id="store-state" role="status" class="storage">正在载入样片…</span>
+ </div>
+ <section class="bench" aria-label="偏光工作台">
+  <div class="view" id="view">
+   <div class="view-header"><span><svg class="accent"><use href="#target"/></svg>观测视场</span><div><span id="view-type" class="mono">CROSSED POLARS</span><button id="expand-view" aria-label="放大视场" title="放大视场"><svg><use href="#expand"/></svg></button></div></div>
+   <div class="field-well">
+    <div class="field-wrap" id="field-wrap">
+     <canvas id="field" width="800" height="480" tabindex="0" aria-label="薄膜标本，点选并拖动薄膜。方向键移动已选薄膜，按住 Shift 加快。"></canvas>
+     <div id="film-handle" class="film-handle" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18m-12-9 3-3m-3 3 3 3m18-3-3-3m3 3-3 3M12 1 9 4m3-3 3 3m-3 18-3-3m3 3 3-3"/></svg></div>
+    </div>
+     <div class="field-overlay" aria-hidden="true"><b class="corner tl"></b><b class="corner tr"></b><b class="corner bl"></b><b class="corner br"></b><span class="field-code mono" id="field-code"></span><div class="scale-rule"></div></div>
+     <div class="axis-key" aria-hidden="true"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="13"/><path d="M4 25h42"/><path class="moving-axis" id="moving-axis" d="M6 25h38"/></svg><span>光轴</span></div>
+   </div>
+   <div class="view-caption"><div class="caption-title"><span id="spec-num" class="sample-num mono"></span><div><h2 id="spec-name"></h2><i id="spec-en"></i></div></div><div class="edit-actions"><button id="undo" title="撤销上一次编辑" disabled><svg><use href="#undo-icon"/></svg>撤销</button><button id="reset" title="恢复当前标本，可撤销"><svg><use href="#reset-icon"/></svg>复原</button></div></div>
+  </div>
+  <aside class="controls" aria-label="光学与薄膜调节">
+   <section class="analyzer-section">
+    <div class="control-title"><h2>检偏片</h2><span>ANALYZER</span></div>
+    <div class="dial-and-slider">
+     <div id="dial" class="dial" aria-hidden="true">
+      <svg id="dial-face" viewBox="0 0 200 140"><g id="ticks"></g><path d="M28 111 A75 75 0 1 1 172 111" fill="none" stroke="#333933"/><g id="indicator"><path d="M96.5 21 103.5 21 100 30Z" fill="var(--lime)"/></g></svg>
+      <div class="dial-value"><output for="analyzer" id="angle-value">90<span>°</span></output><small id="mode-label">正交偏振</small></div>
+     </div>
+     <div class="analyzer-slider"><label class="sr" for="analyzer">检偏片角度</label><input type="range" min="0" max="180" step="1" value="90" id="analyzer"><div class="ruler-labels"><span>0°</span><span>90°</span><span>180°</span></div></div>
+    </div>
+   </section>
+   <section class="film-section">
+    <div class="control-title"><h2>薄膜编辑</h2><span>FILM LAYERS</span></div>
+    <div class="group-picker"><svg><use href="#stack"/></svg><label class="sr" for="group">当前薄膜组</label><select id="group"></select></div>
+    <div class="param"><label for="axis">光轴偏转</label><output id="axis-value" for="axis"></output><input id="axis" type="range" min="-90" max="90" step="1" value="0"></div>
+    <div class="param"><label for="gain">厚度倍率</label><output id="gain-value" for="gain"></output><input id="gain" type="range" min="0.5" max="2" step="0.05" value="1"></div>
+    <div class="strip-actions"><button id="add-strip"><svg><use href="#plus"/></svg>叠加膜条</button><button id="remove-strip" title="移除选中的附加膜条" aria-label="移除选中的附加膜条" disabled><svg><use href="#minus"/></svg></button></div>
+   </section>
+  </aside>
+ </section>
+ <section class="library" aria-labelledby="library-title"><div class="library-heading"><h2 id="library-title">标本架</h2><span>SPECIMEN LIBRARY</span></div><div id="cards" class="cards"></div></section>
+ <noscript>请启用 JavaScript 以运行本地光学计算。</noscript>
+</main>
+<dialog id="principles" aria-labelledby="help-heading">
+ <button class="dialog-close" id="close-help" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <div class="overline"><span class="bar"></span> POLARIZED LIGHT</div><h2 id="help-heading">颜色从哪里来？</h2>
+ <div class="light-path"><span>起偏片</span><b>→</b><span>薄膜叠层</span><b>→</b><span>检偏片</span></div>
+ <p>白光先通过水平的起偏片。透明薄膜有两条折射率不同的轴，光沿两轴传播后产生相位差。检偏片让各个波长按不同比例通过，眼睛便看见了颜色。</p>
+ <p>先转到 <strong>90°</strong>：没有薄膜的地方会变暗。再选一组薄膜，改变厚度或光轴。把它移到另一片上，相交的部分会按两层材料的顺序重新计算。</p>
+ <p class="help-foot">本台使用理想薄膜和多波长近似。画面中的细纹用于辨认切面。用方向键可微移选中的膜组，按住 Shift 可加快移动。</p>
+</dialog>
+<div id="notice" role="status"></div>
+<script>
+// Ideal linear polarizers and lossless retarders at normal incidence.
+// Input is unit intensity after a fixed horizontal polarizer. Optical path
+// differences are wavelength-independent. Coarse 20 nm spectral integration,
+// a D65 source and sRGB gamut clipping approximate the camera/display color.
+(function () {
+  'use strict';
+
+  const doubleAngle = Math.PI / 90;
+  const fullTurn = 2 * Math.PI;
+
+  // Data adapted from International Commission on Illumination (CIE), 2019.
+  // https://doi.org/10.25039/CIE.DS.xvudnb9b · https://doi.org/10.25039/CIE.DS.hjfjmt59
+  // The following rounded, 20 nm subset is licensed under CC BY-SA 4.0.
+  // https://creativecommons.org/licenses/by-sa/4.0/
+  // Wavelength (nm), CIE 1931 2° x̄, ȳ, z̄, and relative D65 power.
+  const samples = [
+    [400, .01431, .000396, .06785, 82.75], [420, .13438, .004, .6456, 93.43],
+    [440, .34828, .023, 1.74706, 104.87], [460, .2908, .06, 1.6692, 117.81],
+    [480, .09564, .13902, .81295, 115.92], [500, .0049, .323, .272, 109.35],
+    [520, .06327, .71, .07825, 104.79], [540, .2904, .954, .0203, 104.41],
+    [560, .5945, .995, .0039, 100], [580, .9163, .87, .00165, 95.79],
+    [600, 1.0622, .631, .0008, 90.01], [620, .85445, .381, .00019, 87.70],
+    [640, .4479, .175, .00002, 83.70], [660, .1649, .061, 0, 80.21],
+    [680, .04677, .017, 0, 78.28], [700, .01136, .0041, 0, 71.61]
+  ];
+  const bands = samples.map(([wavelength, x, y, z, power]) => ({
+    wavelength,
+    r: power * (3.2406 * x - 1.5372 * y - .4986 * z),
+    g: power * (-.9689 * x + 1.8758 * y + .0415 * z),
+    b: power * (.0557 * x - .2040 * y + 1.057 * z)
+  }));
+  // Normalize each sensor channel to the sampled white reference.
+  for (const channel of ['r', 'g', 'b']) {
+    const white = bands.reduce((sum, band) => sum + band[channel], 0);
+    for (const band of bands) band[channel] /= white;
+  }
+
+  function prepare(layers) {
+    return layers.map(({axis, opd}) => ({
+      x: Math.cos(axis * doubleAngle), y: Math.sin(axis * doubleAngle), opd
+    }));
+  }
+
+  function intensity(layers, analyzerX, analyzerY, wavelength) {
+    // The normalized Stokes vector rotates by each layer's phase lag about
+    // that retarder axis on the Poincaré sphere (equivalent to Jones calculus).
+    let q = 1, u = 0, v = 0;
+    for (const {x, y, opd} of layers) {
+      const phase = fullTurn * opd / wavelength;
+      const cos = Math.cos(phase), sin = Math.sin(phase);
+      const along = x * q + y * u;
+      const across = x * u - y * q;
+      const rotated = cos * across - sin * v;
+      v = sin * across + cos * v;
+      q = x * along - y * rotated;
+      u = y * along + x * rotated;
+    }
+    return Math.min(1, Math.max(0, (1 + q * analyzerX + u * analyzerY) / 2));
+  }
+
+  function transmission(layers, analyzerDeg, wavelengthNm) {
+    const angle = doubleAngle * analyzerDeg;
+    return intensity(prepare(layers), Math.cos(angle), Math.sin(angle), wavelengthNm);
+  }
+
+  function srgb(value) {
+    const linear = Math.max(0, Math.min(1, value));
+    const encoded = linear <= .0031308 ? linear * 12.92 : 1.055 * linear ** (1 / 2.4) - .055;
+    return Math.round(255 * encoded);
+  }
+
+  function color(layers, analyzerDeg) {
+    const angle = doubleAngle * analyzerDeg;
+    const x = Math.cos(angle), y = Math.sin(angle);
+    const stack = prepare(layers);
+    let r = 0, g = 0, b = 0;
+    for (const band of bands) {
+      const light = intensity(stack, x, y, band.wavelength);
+      r += light * band.r;
+      g += light * band.g;
+      b += light * band.b;
+    }
+    return [srgb(r), srgb(g), srgb(b)];
+  }
+
+  const api = { transmission, color };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else globalThis.PolarOptics = api;
+})();
+
+</script>
+<script>
+// Geometry is expressed on an 800 × 480 specimen slide. A pixel stores one
+// optical stack and one material sample, so moving the analyzer needs no rasterization.
+(function () {
+  'use strict';
+
+  const optics = typeof module === 'object' && module.exports
+    ? require('./optics.js') : globalThis.PolarOptics;
+  const widthUnits = 800, heightUnits = 480;
+  const shadeCount = 16, thicknessCount = 5, stride = shadeCount * thicknessCount;
+  const tileSize = 512, mask = tileSize - 1;
+  let grainTiles;
+  const surfaces = new WeakMap();
+
+  // Always interpolate from the lower y. Reversing the same edge in two
+  // adjoining polygons can otherwise round it to opposite sides of a center.
+  function crossingX(a, b, y) {
+    if (a[1] > b[1]) [a, b] = [b, a];
+    return a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]);
+  }
+
+  function inside(p, x, y) {
+    let hit = false;
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      const a = p[j], b = p[i];
+      if ((a[1] > y) !== (b[1] > y) && x < crossingX(a, b, y)) hit = !hit;
+    }
+    return hit;
+  }
+
+  function hitTest(groups, x, y) {
+    for (let i = groups.length - 1; i >= 0; i--) {
+      const group = groups[i];
+      const localX = x - (group.dx ?? 0), localY = y - (group.dy ?? 0);
+      if (group.shapes.some(s => inside(s.p, localX, localY))) return group.id;
+    }
+    return null;
+  }
+
+  function limit(value, max) {
+    return Math.max(0, Math.min(max, value));
+  }
+
+  // Longitudinal cleavage lamellae break up and rejoin along a face. Long
+  // features affect local optical thickness; short grooves affect brightness.
+  // Both fields tile, so a translated lamella carries its surface with it.
+  function makeGrain() {
+    const fiber = new Uint8Array(tileSize * tileSize);
+    const smooth = new Uint8Array(fiber.length);
+    let seed = 7324701;
+    function random() {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    const noise = Float32Array.from({length: 512}, () => random() - .5);
+    function band(t, period, offset) {
+      const f = t / period, i = Math.floor(f), a = f - i;
+      const lo = noise[(i + offset) & mask], hi = noise[(i + 1 + offset) & mask];
+      return lo + (hi - lo) * a * a * (3 - 2 * a);
+    }
+    const tau = 2 * Math.PI / tileSize;
+    const sine = Float32Array.from({length: tileSize}, (_, i) => Math.sin(tau * i));
+    for (let v = 0; v < tileSize; v++) {
+      for (let u = 0; u < tileSize; u++) {
+        const t = v + .85 * sine[(u + (v >> 2)) & mask] + .45 * sine[(3 * u - v) & mask];
+        const drift = band(t, 16, 31) + .60 * band(t, 32, 99);
+        const ridges = band(t, 2, 139);
+        const breakage = .78 + .40 * sine[(2 * u + 11 * v) & mask];
+        const groove = Math.max(0, -ridges - .13) * breakage;
+        const fleck = random() - .5;
+        const thickness = limit(Math.round(2 + 2.8 * drift + 1.2 * ridges), 4);
+        const light = limit(Math.round(9.5 + 6 * ridges - 12 * groove + 4 * fleck + 2.5 * drift), 15);
+        const i = v * tileSize + u;
+        fiber[i] = thickness * shadeCount + light;
+        smooth[i] = limit(Math.round(2 + 1.5 * drift), 4) * shadeCount +
+          limit(Math.round(10 + 3 * ridges - 5 * groove + 3 * fleck), 15);
+      }
+    }
+    return { fiber, smooth };
+  }
+
+  function longestEdgeAngle(points) {
+    let longest = -1, angle = 0;
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i], b = points[(i + 1) % points.length];
+      const dx = b[0] - a[0], dy = b[1] - a[1], d = dx * dx + dy * dy;
+      if (d > longest) {
+        longest = d;
+        angle = Math.atan2(dy, dx);
+      }
+    }
+    return angle;
+  }
+
+  function material(shape, dx, dy) {
+    const angle = Number.isFinite(shape.grainAxis) ? shape.grainAxis * Math.PI / 180 : longestEdgeAngle(shape.p);
+    const c = Math.cos(angle) * 1.5, s = Math.sin(angle) * 1.5;
+    const [px, py] = shape.p[0];
+    return {
+      c, s, tile: shape.texture === 'smooth' ? grainTiles.smooth : grainTiles.fiber,
+      offsetU: 8192 + px * 4.3 + py * 1.7 - dx * c - dy * s,
+      offsetV: 8192 + px * 1.2 - py * 3.2 + dx * s - dy * c
+    };
+  }
+
+  // Horizontal spans follow the same half-open rule as point picking. A pixel
+  // centered exactly on a shared facet edge belongs to a single retarder.
+  function rasterize(points, dx, dy, width, height, span) {
+    const p = points.map(([x, y]) => [(x + dx) * width / widthUnits, (y + dy) * height / heightUnits]);
+    let low = height, high = 0;
+    for (const point of p) {
+      low = Math.min(low, point[1]);
+      high = Math.max(high, point[1]);
+    }
+    const xs = [];
+    const bottom = Math.min(height, Math.ceil(high - .5));
+    for (let y = Math.max(0, Math.ceil(low - .5)); y < bottom; y++) {
+      xs.length = 0;
+      const scan = y + .5;
+      for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+        const a = p[j], b = p[i];
+        if ((a[1] > scan) !== (b[1] > scan)) {
+          xs.push(crossingX(a, b, scan));
+        }
+      }
+      xs.sort((a,b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) {
+        const x0 = Math.max(0, Math.ceil(xs[k] - .5)), x1 = Math.min(width, Math.ceil(xs[k + 1] - .5));
+        if (x0 < x1) span(y * width + x0, y * width + x1);
+      }
+    }
+  }
+
+  function prepare(groups, width, height) {
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
+      throw new RangeError('Expected positive integer slide dimensions');
+    }
+    grainTiles ??= makeGrain();
+    const ids = new Uint32Array(width * height);
+    const faces = new Uint32Array(ids.length);
+    const materials = [null], stacks = [[]];
+    const layers = new Map();
+    for (const group of groups) {
+      const dx = group.dx ?? 0, dy = group.dy ?? 0;
+      for (const shape of group.shapes) {
+        if (shape.p.length < 3) continue;
+        const axis = (shape.axis ?? 0) + (group.axis ?? 0);
+        const opd = (shape.opd ?? 0) * (group.gain ?? 1);
+        const key = axis + '/' + opd;
+        if (!layers.has(key)) layers.set(key, new Map());
+        const priorToStack = layers.get(key);
+        const face = materials.length;
+        materials.push(material(shape, dx, dy));
+        rasterize(shape.p, dx, dy, width, height, (from, to) => {
+          faces.fill(face, from, to);
+          while (from < to) {
+            const prior = ids[from];
+            let end = from + 1;
+            while (end < to && ids[end] === prior) end++;
+            let next = priorToStack.get(prior);
+            if (next === undefined) {
+              next = stacks.length;
+              priorToStack.set(prior, next);
+              stacks.push(stacks[prior].concat({axis, opd}));
+            }
+            ids.fill(next, from, end);
+            from = end;
+          }
+        });
+      }
+    }
+
+    // Drop hidden intermediate stacks before spectral sampling. The remaining
+    // indices directly address a packed color-and-shade lookup table.
+    const visible = [], remap = new Int32Array(stacks.length).fill(-1);
+    const stepX = widthUnits / width, stepY = heightUnits / height;
+    for (let y = 0, i = 0; y < height; y++) {
+      const worldY = (y + .5) * stepY;
+      for (let x = 0; x < width; x++, i++) {
+        const id = ids[i];
+        if (remap[id] < 0) {
+          remap[id] = visible.length;
+          visible.push(stacks[id]);
+        }
+        let tone = 0;
+        const m = materials[faces[i]];
+        if (m) {
+          const worldX = (x + .5) * stepX;
+          const u = (worldX * m.c + worldY * m.s + m.offsetU) & mask;
+          const v = (-worldX * m.s + worldY * m.c + m.offsetV) & mask;
+          tone = m.tile[v * tileSize + u];
+        }
+        ids[i] = remap[id] * stride + tone;
+      }
+    }
+    return { width, height, pixels: ids, stacks: visible };
+  }
+
+  function rgba(r, g, b) {
+    return 0xff000000 | (b << 16) | (g << 8) | r;
+  }
+
+  function fieldColor(angle) {
+    const [r, g, b] = optics.color([], angle);
+    return [Math.round(10 + .924 * r), Math.round(12 + .92 * g), Math.round(15 + .90 * b)];
+  }
+
+  function palette(stacks, angle) {
+    const table = new Uint32Array(stacks.length * stride);
+    for (let i = 0; i < stacks.length; i++) {
+      const stack = stacks[i], base = optics.color(stack, angle);
+      const first = i * stride;
+      if (!stack.length) {
+        table[first] = rgba(...fieldColor(angle));
+        continue;
+      }
+      // Lamellar bands sample up to 1.8% change in the exposed layer's OPD.
+      // The two endpoint spectra bracket the nominal spectrum for interpolation.
+      const top = stack[stack.length - 1];
+      const varied = stack.slice();
+      const delta = Math.min(19, Math.abs(top.opd) * .018);
+      varied[varied.length - 1] = {axis: top.axis, opd: top.opd - delta};
+      const low = optics.color(varied, angle);
+      varied[varied.length - 1] = {axis: top.axis, opd: top.opd + delta};
+      const high = optics.color(varied, angle);
+      for (let t = 0; t < thicknessCount; t++) {
+        const w = Math.abs(t - 2) * .5, end = t < 2 ? low : high;
+        const r = base[0] + w * (end[0] - base[0]);
+        const g = base[1] + w * (end[1] - base[1]);
+        const b = base[2] + w * (end[2] - base[2]);
+        for (let s = 0; s < shadeCount; s++) {
+          const gain = .72 + s * .018;
+          table[first + t * shadeCount + s] = rgba(
+            Math.round(8 + .96 * r * gain),
+            Math.round(10 + .953 * g * gain),
+            Math.round(12 + .94 * b * gain)
+          );
+        }
+      }
+    }
+    return table;
+  }
+
+  function paint(canvas, prepared, angle) {
+    const {width, height, pixels, stacks} = prepared;
+    let surface = surfaces.get(canvas);
+    if (!surface || canvas.width !== width || canvas.height !== height ||
+        surface.frame.width !== width || surface.frame.height !== height) {
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      const context = canvas.getContext('2d');
+      const frame = context.createImageData(width, height);
+      surface = {context, frame, words: new Uint32Array(frame.data.buffer, frame.data.byteOffset, pixels.length)};
+      surfaces.set(canvas, surface);
+    }
+    const table = palette(stacks, angle), words = surface.words;
+    for (let i = 0; i < words.length; i++) words[i] = table[pixels[i]];
+    surface.context.putImageData(surface.frame, 0, 0);
+  }
+
+  const api = { prepare, paint, hitTest, fieldColor };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else globalThis.PolarRender = api;
+})();
+
+</script>
+<script>
+/* Original cut-film studies. Positions are in an 800 by 480 specimen field. */
+(function () {
+  'use strict';
+
+  // A stock name is a pair of synthetic film settings. Color is still
+  // determined by the complete, ordered optical stack at the current analyzer.
+  const stocks = {
+    gold: [37,365], amber: [-24,945], pearl: [31,275], honey: [27,390],
+    saffron: [34,935], teal: [-19,720], mint: [-33,765], turquoise: [30,735],
+    jade: [-37,2310], lavender: [-43,1680], rose: [30,1520], violet: [-31,1645],
+    plum: [14,2085], salmon: [-41,980], indigo: [-23,1695], blue: [29,1145],
+    coral: [30,965], darkTeal: [-15,1720], cream: [35,335], wine: [-15,995],
+    aquamarine: [36,715], shadow: [16,1685], paleBlue: [-45,145],
+    lapis: [24,1140], blush: [40,1485], orange: [32,950], white: [-33,250],
+    purple: [26,1675], midnight: [-10,1695], copper: [-19,955],
+    magenta: [32,1015], raspberry: [20,1525], ice: [-32,180], lemon: [44,385]
+  };
+
+  function film(p, tone, grainAxis, texture = 'smooth') {
+    const [axis, opd] = Array.isArray(tone) ? tone : stocks[tone];
+    return { p, axis, opd, grainAxis, texture };
+  }
+
+  function group(id, name, shapes) {
+    return { id, name, dx: 0, dy: 0, axis: 0, gain: 1, shapes };
+  }
+
+  function between(a, b, t) {
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  }
+
+  // Three adjoining faces and a rhombohedral termination form each prism.
+  // The four hand-drawn profiles give individual crystals different growth habits.
+  const habits = [
+    { x: [-.51,-.24,.26,.5], crown: [.79,.69,.76,.89], base: [.03,-.03,.02,.09], split: .21 },
+    { x: [-.5,-.32,.15,.49], crown: [.85,.76,.68,.82], base: [.08,.01,-.01,.02], split: .49 },
+    { x: [-.49,-.12,.31,.51], crown: [.86,.70,.73,.84], base: [.09,-.02,.02,.05], split: .29 },
+    { x: [-.5,-.27,.21,.48], crown: [.82,.73,.80,.91], base: [.08,.02,-.03,.04], split: .42 }
+  ];
+
+  function prism(foot, tip, width, habitIndex, faces, caps, fracture, fine = true) {
+    const [fx, fy] = foot, [tx, ty] = tip;
+    const lx = tx - fx, ly = ty - fy, length = Math.hypot(lx, ly);
+    const normalX = -ly / length, normalY = lx / length;
+    const grain = Math.atan2(ly, lx) * 180 / Math.PI;
+    const habit = habits[habitIndex];
+    const point = (x, y) => [fx + lx * y + width * x * normalX, fy + ly * y + width * x * normalY];
+    const end = habit.x.map((x, i) => point(x, habit.crown[i]));
+    const start = habit.x.map((x, i) => point(.79 * x + .045, habit.base[i]));
+    const shapes = [];
+    const secondApex = point([-.20,-.34,-.24,-.18][habitIndex],
+      [.945,.915,.963,.90][habitIndex]);
+    function surface(i, u, t) {
+      return between(between(start[i], end[i], t), between(start[i+1], end[i+1], t), u);
+    }
+    for (let i = 0; i < 3; i++) {
+      const q = (u, t) => surface(i, u, t);
+      if (i === 1 && fracture) {
+        const cutLeft = habit.split + .17, cutRight = habit.split - .035;
+        shapes.push(film([q(0,0),q(1,0),q(1,cutRight),q(0,cutLeft)],fracture,grain,'fiber'));
+        // The exposed face has longitudinal lamellae of slightly different
+        // optical thickness. Each abuts its two neighbors along an oblique edge.
+        const [axis, opd] = stocks[faces[i]];
+        const seams = width > 58
+          ? [[0,0],[.16,.10],[.24,.18],[.77,.83],[.86,.89],[1,1]]
+          : [[0,0],[1,1]];
+        const offsets = [-17,-6,0,21,10];
+        for (let n = 1; n < seams.length; n++) {
+          const [a, c] = seams[n-1], [b, d] = seams[n];
+          const cut = u => cutLeft + (cutRight - cutLeft) * u;
+          shapes.push(film([q(a,cut(a)),q(b,cut(b)),q(d,1),q(c,1)],
+            [axis, opd + (seams.length > 2 ? offsets[n-1] : 0)],grain,'fiber'));
+        }
+      } else {
+        shapes.push(film([start[i],start[i+1],end[i+1],end[i]],faces[i],grain,'fiber'));
+      }
+      const crown = i === 0 ? [end[0],end[1],secondApex]
+        : i === 1 ? [end[1],end[2],tip,secondApex] : [end[2],end[3],tip];
+      shapes.push(film(crown,caps[i],grain + 17 * (i - 1)));
+    }
+    if (fine) {
+      // Small additional retardations represent cleavage and included lamellae.
+      // A broken wedge and discontinuous growth lines lie on the flat faces.
+      const detail = (i, vertices, stock) => {
+        shapes.push(film(vertices.map(([u,t]) => surface(i,u,t)), stock, grain));
+      };
+      const tint = [28, 72 + habitIndex * 9];
+      detail(1, [[.04,.09],[.12,.15],[.16,.94],[.115,.88]], tint);
+      detail(1, [[.17,.43],[.19,.42],[.21,.75],[.19,.79]], [-31,74]);
+      detail(2, [[.79,.05],[.86,.06],[.88,.99],[.83,.97]], [-37,88]);
+      detail(0, [[.02,.38],[.99,.25],[.92,.29],[.16,.42]], [35,96]);
+      detail(0, [[.03,.46],[.44,.406],[.47,.41],[.08,.466]], [-28,82]);
+      if (width > 55) {
+        // A compensating splinter exposes a silvery edge on the right face.
+        // A 90° fast-axis offset reverses the sign of the phase lag, so
+        // perpendicular films effectively subtract their retardations.
+        const [axis, opd] = stocks[faces[2]];
+        const sliver = opd > 265 ? [axis + 90, opd - 265] : [axis, 265 - opd];
+        detail(2, [[.04,.55],[.10,.61],[.115,.97],[.055,1]], sliver);
+        detail(2, [[.02,.30],[.055,.32],[.072,.47],[.05,.49]], sliver);
+      }
+      if (width > 60) {
+        const [axis] = stocks[faces[1]];
+        const split = habit.split;
+        detail(1, [[0,split+.23],[.16,split+.19],[.24,split+.185],
+          [.53,split+.13],[.49,split+.15],[.29,split+.19],[.24,split+.20]], [axis, 66]);
+        detail(1, [[.29,split+.19],[.61,split+.162],[.40,split+.194]], [axis, 25]);
+        detail(1, [[.67,.58],[1,.46],[.83,.535],[.75,.54]], [axis, 78]);
+        detail(1, [[.74,.55],[1,.492],[.98,.505]], [axis, 60]);
+        detail(1, [[.81,.60],[.97,.56],[.9,.582]], [axis, 54]);
+        detail(1, [[.03,.74],[.16,.72],[.12,.73]], [axis, 39]);
+      }
+    }
+    return shapes;
+  }
+
+  function crystal() {
+    const rear = group('quartz-back', '后侧晶柱', [
+      ...prism([359,319],[361,63],44,1,
+        ['indigo','lavender','shadow'],['paleBlue','purple','lavender'],'raspberry'),
+      ...prism([491,310],[531,134],34,3,
+        ['plum','violet','purple'],['lavender','rose','shadow'],'indigo',false)
+    ]);
+    const left = group('quartz-west', '左展晶束', [
+      ...prism([296,339],[116,167],63,3,
+        ['teal','aquamarine','lavender'],['mint','ice','paleBlue'],'blue'),
+      ...prism([294,361],[109,269],39,2,
+        ['shadow','lavender','plum'],['purple','blush','lavender'],'indigo',false)
+    ]);
+    const right = group('quartz-east', '右展晶束', [
+      ...prism([488,349],[686,203],58,2,
+        ['copper','orange','rose'],['lemon','salmon','cream'],'coral'),
+      ...prism([495,374],[612,315],30,0,
+        ['purple','violet','plum'],['blush','lavender','purple'],'shadow',false)
+    ]);
+    const aqua = group('quartz-green', '青绿斜晶', [
+      ...prism([438,342],[588,71],62,0,
+        ['darkTeal','turquoise','blue'],['mint','ice','paleBlue'],'teal')
+    ]);
+    const red = group('quartz-rose', '蔷薇主晶', [
+      ...prism([350,354],[251,86],83,2,
+        ['raspberry','rose','coral'],['blush','salmon','gold'],'violet'),
+      ...prism([322,350],[213,206],29,3,
+        ['teal','jade','indigo'],['mint','turquoise','ice'],'darkTeal',false)
+    ]);
+    const leader = group('quartz-spire', '中央长晶', [
+      ...prism([388,363],[445,31],84,1,
+        ['violet','orange','gold'],['rose','salmon','cream'],'coral')
+    ]);
+    const front = group('quartz-front', '前景短晶', [
+      ...prism([316,376],[229,279],40,3,
+        ['midnight','paleBlue','lapis'],['blue','ice','lavender'],'indigo',false),
+      ...prism([367,372],[325,237],39,0,
+        ['plum','raspberry','blush'],['violet','rose','cream'],'rose'),
+      ...prism([448,378],[538,240],51,1,
+        ['teal','mint','aquamarine'],['ice','white','turquoise'],'darkTeal'),
+      ...prism([405,376],[454,251],31,3,
+        ['shadow','purple','lavender'],['paleBlue','blush','lavender'],'plum',false)
+    ]);
+    const matrix = group('quartz-foot', '晶座碎面', []);
+    // Fracture network of the common base, with individually drawn sharp breaks.
+    const mesh = [
+      [263,340],[279,333],[312,348],[346,340],[378,351],[402,346],[431,350],
+      [454,337],[485,342],[515,333],[539,347],[520,365],[506,383],[485,395],
+      [452,397],[430,415],[395,426],[362,414],[329,411],[310,393],[275,380],
+      [267,360],[303,366],[341,376],[374,362],[400,389],[427,366],[461,381],
+      [495,357],[371,396],[420,405]
+    ];
+    const tiles = [
+      ['shadow',0,1,2,22],['purple',21,0,22],['indigo',20,21,22],
+      ['lapis',20,22,19],['paleBlue',22,2,3,23],['shadow',19,22,23],
+      ['violet',3,24,23],['plum',3,4,24],['wine',4,5,24],
+      ['coral',24,5,6,26],['rose',24,26,25],['indigo',23,24,25,29],
+      ['raspberry',19,23,29],['plum',19,29,18],['shadow',18,29,17],
+      ['purple',29,25,30],['lavender',17,29,30,16],['shadow',16,30,15],
+      ['plum',26,7,27],['wine',6,7,26],['copper',7,8,28,27],
+      ['teal',8,9,28],['mint',9,10,28],['darkTeal',10,11,28],
+      ['lapis',11,12,28],['shadow',28,12,13,27],['teal',27,13,14],
+      ['plum',25,26,27,30],['purple',30,27,14,15]
+    ];
+    tiles.forEach(([stock,...corners]) => {
+      const face = corners.map(i => mesh[i]);
+      matrix.shapes.push(film(face, stock, -63, 'fiber'));
+    });
+    return [rear, left, right, aqua, red, leader, front, matrix];
+  }
+
+  function ginkgo() {
+    const root = [430, 347];
+    const radians = Math.PI / 180;
+    // Each pair locates a bend in the leaf margin by polar angle and radius.
+    // The short inner radius forms the natural cleft between the two lobes.
+    const margin = [
+      [-78, 258], [-73, 277], [-66, 282], [-59, 290], [-53, 286],
+      [-47, 307], [-41, 313], [-35, 310], [-29, 327], [-23, 321],
+      [-18, 308], [-13, 314], [-9, 302], [-5, 268], [-1, 208],
+      [1, 191], [3, 219], [6, 258], [10, 280], [15, 289],
+      [21, 282], [27, 295], [33, 288], [39, 277], [44, 283],
+      [51, 270], [58, 260], [64, 245], [70, 238], [76, 221]
+    ];
+    function outerRadius(angle) {
+      let i = 1;
+      while (i < margin.length - 1 && angle > margin[i][0]) i++;
+      const [a, r] = margin[i - 1];
+      const [b, s] = margin[i];
+      const t = Math.max(0, Math.min(1, (angle - a) / (b - a)));
+      const blend = t * t * (3 - 2 * t);
+      // Fine scallops sit on the larger, irregular lobes.
+      return r + (s - r) * blend - 3.2 * Math.pow(Math.abs(Math.sin((angle + 78) * .76)), 4);
+    }
+    function point(angle, length) {
+      // The veins start almost parallel and spread out as the tissue expands.
+      const spread = .73 + .27 * length;
+      const curl = (1 - length) * (angle < 0 ? -5.5 : -9.5);
+      const direction = (angle * spread + curl) * radians;
+      const radius = outerRadius(angle) * length;
+      return [
+        +(root[0] + Math.sin(direction) * radius).toFixed(2),
+        +(root[1] - Math.cos(direction) * radius).toFixed(2)
+      ];
+    }
+    function bladePanel(a, b) {
+      const p = [root];
+      for (const t of [.18, .39, .61, .82, 1]) p.push(point(a, t));
+      for (let k = 1; k <= 12; k++) p.push(point(a + (b - a) * k / 12, 1));
+      for (const t of [.82, .61, .39, .18]) p.push(point(b, t));
+      return p;
+    }
+    // The second daughter vein leaves the midrib tangentially before it
+    // reaches the margin. Tapering both sides keeps the fine tips separate.
+    function rib(a, b, start, end, width) {
+      const left = [], right = [];
+      for (let k = 0; k <= 8; k++) {
+        const t = k / 8;
+        const angle = a + (b - a) * t * t * (3 - 2 * t);
+        const half = .5 * width * (1 - .86 * t);
+        const length = start + (end - start) * t;
+        left.push(point(angle - half, length));
+        right.push(point(angle + half, length));
+      }
+      return left.concat(right.reverse());
+    }
+    const petiole = group('ginkgo-stalk', '叶柄', [
+      film([[426,341],[434,344],[427,370],[416,396],[402,418],[387,438],
+        [378,444],[379,439],[394,419],[409,394],[420,368]], 'amber', 114, 'fiber'),
+      film([[429,346],[430.5,347],[423.5,370],[411.5,395],[397,419],
+        [382,438],[394.5,418],[409.7,394],[421.5,369]], 'gold', 114, 'fiber')
+    ]);
+    const sections = [
+      { id: 'outer-left', name: '左外叶', bounds: [-78,-70,-62,-54,-47,-39], tones: ['jade','teal','jade','mint','jade'], vein: 'gold' },
+      { id: 'inner-left', name: '左内叶', bounds: [-39,-32,-25,-19,-13,-7,-3,1], tones: ['mint','honey','gold','honey','amber','gold','honey'], vein: 'pearl' },
+      { id: 'inner-right', name: '右内叶', bounds: [1,5,11,18,25,32,39], tones: ['jade','mint','jade','turquoise','mint','jade'], vein: 'honey' },
+      { id: 'outer-right', name: '右外叶', bounds: [39,46,53,60,68,76], tones: ['honey','gold','saffron','honey','amber'], vein: 'pearl' }
+    ];
+    const blades = sections.map(section => {
+      const shapes = [];
+      const veins = [];
+      for (let i = 0; i < section.bounds.length - 1; i++) {
+        const a = section.bounds[i], b = section.bounds[i + 1];
+        const mid = (a + b) * .5;
+        const grain = mid - 90;
+        shapes.push(film(bladePanel(a, b), section.tones[i], grain, 'fiber'));
+        veins.push(film(rib(mid, a + (b - a) * .20, .12, .98, .69), section.vein, grain, 'smooth'));
+        veins.push(film(rib(mid - .03, a + (b - a) * .73, .43, .99, .48), section.vein, grain, 'smooth'));
+        veins.push(film(rib(mid + (b - a) * .11, a + (b - a) * .89, .70, .975, .30), section.vein, grain, 'smooth'));
+      }
+      return group('ginkgo-' + section.id, section.name, shapes.concat(veins));
+    });
+    return [petiole, ...blades];
+  }
+
+  function wing() {
+    // Each spoke has a control point and an endpoint on the wing margin.
+    // The control points describe the bends in actual radial wing veins.
+    const fore = {
+      root: [394, 247],
+      spokes: [
+        [294,112,86,49], [277,134,111,96], [264,155,134,137],
+        [258,179,167,171], [261,196,203,198], [271,216,244,219],
+        [293,233,286,235], [325,246,329,249], [365,255,361,256]
+      ],
+      inner: [.52,.51,.51,.48,.45,.43,.40,.37,.31],
+      outer: [.69,.74,.75,.73,.7,.65,.60,.57,.46],
+      basal: ['indigo','blue','indigo','darkTeal','teal','darkTeal','indigo','darkTeal'],
+      flash: ['blue','turquoise','mint','turquoise','teal','mint','turquoise','jade'],
+      distal: ['indigo','indigo','blue','indigo','darkTeal','indigo','darkTeal','indigo'],
+      spots: ['gold','pearl','pearl','honey','pearl','mint','turquoise','jade']
+    };
+    const hind = {
+      root: [394, 251],
+      spokes: [
+        [315,213,211,196], [296,226,184,218], [294,242,179,245],
+        [305,258,192,275], [318,275,211,305], [333,293,235,322],
+        [349,305,261,337], [366,307,296,344], [378,301,328,333],
+        [387,279,360,309]
+      ],
+      inner: [.38,.39,.41,.44,.47,.47,.44,.40,.37,.31],
+      outer: [.65,.67,.68,.68,.67,.66,.66,.65,.59,.48],
+      basal: ['indigo','teal','darkTeal','teal','darkTeal','indigo','blue','indigo','darkTeal'],
+      flash: ['jade','turquoise','mint','teal','blue','turquoise','blue','teal','jade'],
+      distal: ['darkTeal','indigo','indigo','plum','indigo','plum','indigo','plum','indigo'],
+      spots: ['honey','gold','salmon','rose','coral','rose','salmon','honey','pearl']
+    };
+    const mix = (a, b, t) => a + (b - a) * t;
+    function point(spec, j, u, t) {
+      const a = spec.spokes[j], b = spec.spokes[j + 1];
+      const cx = mix(a[0], b[0], u), cy = mix(a[1], b[1], u);
+      let x = mix(a[2], b[2], u), y = mix(a[3], b[3], u);
+      const distance = Math.hypot(x - spec.root[0], y - spec.root[1]);
+      const scallop = Math.sin(Math.PI * u) * (spec === fore ? 2.8 : 8);
+      x += (x - spec.root[0]) * scallop / distance;
+      y += (y - spec.root[1]) * scallop / distance;
+      return [
+        (1-t)*(1-t)*spec.root[0] + 2*(1-t)*t*cx + t*t*x,
+        (1-t)*(1-t)*spec.root[1] + 2*(1-t)*t*cy + t*t*y
+      ];
+    }
+    function surface(spec, j, inside, outside) {
+      const p = [];
+      // A narrow space between adjoining cells lets the dark ground form
+      // continuous veins. The five radial segments preserve each curved rib.
+      const lo = .016, hi = .984;
+      for (let k = 0; k <= 7; k++) {
+        const u = mix(lo,hi,k/7);
+        p.push(point(spec, j, u, inside(u)));
+      }
+      for (let k = 1; k < 5; k++) p.push(point(spec,j,hi,mix(inside(hi),outside(hi),k/5)));
+      for (let k = 7; k >= 0; k--) {
+        const u = mix(lo,hi,k/7);
+        p.push(point(spec,j,u,outside(u)));
+      }
+      for (let k = 4; k > 0; k--) p.push(point(spec,j,lo,mix(inside(lo),outside(lo),k/5)));
+      return p;
+    }
+    const mirror = (p, right) => p.map(([x,y]) => [
+      +(right ? 800 - x : x).toFixed(2), +y.toFixed(2)
+    ]);
+    function wingPart(spec, right) {
+      const front = spec === fore;
+      const shapes = [];
+      const add = (p, tone, grain) => shapes.push(
+        film(mirror(p, right), tone, right ? 180 - grain : grain, 'fiber')
+      );
+      if (!front) {
+        add([[206,297],[209,325],[211,347],[208,372],[200,400],[195,424],
+          [203,417],[213,397],[222,370],[234,347],[250,326],[232,314]], 'indigo', 112);
+        add([[228,325],[221,343],[215,369],[202,408],[199,416],[210,398],
+          [219,372],[228,354],[236,339]], 'turquoise', 112);
+      }
+      for (let j = 0; j < spec.spokes.length - 1; j++) {
+        const end = spec.spokes[j];
+        const grain = Math.atan2(end[3] - spec.root[1],end[2] - spec.root[0]) * 180 / Math.PI;
+        const r1 = u => mix(spec.inner[j],spec.inner[j+1],u) - .016 * Math.sin(Math.PI*u);
+        const r2 = u => mix(spec.outer[j],spec.outer[j+1],u) + .017 * Math.sin(Math.PI*u);
+        const shape = u => Math.pow(Math.max(0, Math.sin(Math.PI * (u-.016)/.968)), 1.55);
+        // Two edges of the apical window meet at the veins. The dark rim,
+        // window and ground belong to adjacent polygons with no double film.
+        const markIn = u => (front ? .86 : .90) - (front ? .045 : .11) * shape(u);
+        const markOut = u => markIn(u) + (front ? .048 : .07) * shape(u);
+        add(surface(spec,j,() => .035,r1),spec.basal[j],grain);
+        add(surface(spec,j,r1,r2),spec.flash[j],grain);
+        add(surface(spec,j,r2,markIn),spec.distal[j],grain);
+        add(surface(spec,j,markIn,markOut),spec.spots[j],grain);
+        add(surface(spec,j,markOut,() => 1),j % 3 === 0 ? 'darkTeal' : 'indigo',grain);
+        // Fine single scales run with the grain of the basal fields.
+        if (j < spec.spokes.length - 2) {
+          const scale = [[.25,.22],[.32,.255],[.45,.32],[.38,.296]]
+            .map(([u,t]) => point(spec,j,u,t));
+          add(scale,front ? 'blue' : 'jade',grain);
+        }
+      }
+      const side = right ? '右' : '左';
+      return group('wing-' + (right ? 'right-' : 'left-') + (front ? 'fore' : 'hind'),
+        side + (front ? '前翅' : '后翅'),shapes);
+    }
+    function antenna(right) {
+      const p = [[397,211],[395,198],[390,184],[383,170],[374,158],[362,145],
+        [353,136],[347,127],[345,121],[346,117],[349,118],[349,123],
+        [351,128],[356,136],[366,146],[377,158],[385,169],[392,184],[397,200]];
+      return film(mirror(p,right),'honey',right ? 128 : 52,'smooth');
+    }
+    const bodyShapes = [antenna(false),antenna(true)];
+    const bodyFilm = (p,tone) => bodyShapes.push(film(p,tone,89,'fiber'));
+    bodyFilm([[396,204],[401,202],[406,205],[408,211],[406,218],[401,222],[395,219],[392,213]],'gold');
+    bodyFilm([[396,217],[401,216],[407,219],[411,231],[410,243],[406,252],[399,258],
+      [393,252],[389,242],[390,227]],'darkTeal');
+    bodyFilm([[397,219],[400,220],[398,228],[397,241],[399,250],[396,247],
+      [394,239],[394,231]],'pearl');
+    bodyFilm([[395,254],[400,251],[406,254],[407,269],[405,286],[403,302],[400,317],
+      [397,306],[394,290],[393,271]],'indigo');
+    bodyFilm([[397,255],[399,255],[398,267],[398,282],[400,298],[397,287],[396,274]],'gold');
+    return [wingPart(hind,false),wingPart(hind,true),wingPart(fore,false),wingPart(fore,true),
+      group('wing-body','躯干与触角',bodyShapes)];
+  }
+
+  const catalog = [
+    { id: 'crystal', name: '晶簇', en: 'Crystal Cluster', code: 'PR–01', groups: crystal() },
+    { id: 'ginkgo', name: '银杏', en: 'Ginkgo Fan', code: 'PR–02', groups: ginkgo() },
+    { id: 'wing', name: '蝶翼', en: 'Wing Study', code: 'PR–03', groups: wing() }
+  ];
+  const api = { catalog };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else globalThis.PolarSpecimens = api;
+})();
+
+</script>
+<script>
+// Persist only editable values and extra film IDs. Specimen geometry comes from
+// the catalog on every load, so a saved edit also works with updated artwork.
+(function () {
+  'use strict';
+
+  const storageKey = 'polar-room.v1';
+  const limits = { dx: [-280, 280], dy: [-160, 160], axis: [-90, 90], gain: [.5, 2] };
+  const identity = { dx: 0, dy: 0, axis: 0, gain: 1 };
+  const filmTints = [[37, 715], [-31, 975], [34, 865], [-44, 1150], [36, 1010], [33, 755]];
+  const extraFilms = filmTints.map(([axis, opd], index) => {
+    const x = 235 + (index % 3) * 34;
+    const y = 214 + Math.floor(index / 3) * 62;
+    const tilt = index % 2 === 0 ? -53 : 52;
+    return {
+      id: 'extra-strip-' + (index + 1),
+      name: '实验膜 ' + String(index + 1).padStart(2, '0'),
+      extra: true, ...identity,
+      shapes: [{ p: [[x, y], [x + 252, y + tilt], [x + 257, y + tilt + 40], [x + 5, y + 40]], axis, opd }]
+    };
+  });
+
+  function fresh(scene) {
+    return { angle: 90, selected: scene.groups[0]?.id ?? null, edits: {}, strips: [] };
+  }
+
+  function object(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function inRange(value, min, max) {
+    return Number.isFinite(value) && value >= min && value <= max;
+  }
+
+  function validRecord(record, scene) {
+    if (!object(record) || !Number.isInteger(record.angle) || !inRange(record.angle, 0, 180)) return false;
+    if (!Array.isArray(record.strips) || record.strips.length > extraFilms.length || !object(record.edits)) return false;
+    const ids = new Set(scene.groups.map(group => group.id));
+    for (const id of record.strips) {
+      if (ids.has(id) || !extraFilms.some(film => film.id === id)) return false;
+      ids.add(id);
+    }
+    if (ids.size ? !ids.has(record.selected) : record.selected !== null) return false;
+    for (const [id, change] of Object.entries(record.edits)) {
+      if (!ids.has(id) || !object(change)) return false;
+      for (const [field, value] of Object.entries(change)) {
+        if (!Object.hasOwn(limits, field) || !inRange(value, ...limits[field])) return false;
+      }
+    }
+    return true;
+  }
+
+  function create(catalog, storage) {
+    const scenes = new Map(catalog.map(scene => [scene.id, scene]));
+    let active = catalog[0].id;
+    const records = Object.fromEntries(catalog.map(scene => [scene.id, fresh(scene)]));
+    const histories = new Map(catalog.map(scene => [scene.id, []]));
+    let status = 'ready';
+    let raw;
+    try {
+      if (storage === undefined) storage = globalThis.localStorage;
+      raw = storage.getItem(storageKey);
+    } catch {
+      status = 'unavailable';
+    }
+    if (raw != null) {
+      try {
+        if (typeof raw !== 'string' || raw.length > 65536) throw new Error('Invalid saved size');
+        const doc = JSON.parse(raw);
+        if (doc?.version !== 1 || !object(doc.scenes)) throw new Error('Invalid saved format');
+        status = 'saved';
+        if (scenes.has(doc.active)) active = doc.active;
+        else status = 'recovered';
+        for (const scene of catalog) {
+          const record = doc.scenes[scene.id];
+          if (validRecord(record, scene)) {
+            // Whitelist record fields, including when another editor wrote the file.
+            records[scene.id] = {
+              angle: record.angle, selected: record.selected, edits: record.edits, strips: record.strips
+            };
+          } else if (record !== undefined) {
+            status = 'recovered';
+          }
+        }
+      } catch {
+        status = 'recovered';
+      }
+    }
+
+    let groups;
+    let before = null;
+
+    function refreshGroups() {
+      const record = records[active];
+      const baseGroups = scenes.get(active).groups;
+      const extras = record.strips.map(id => extraFilms.find(film => film.id === id));
+      groups = [...baseGroups, ...extras].map(group => ({
+        ...identity, ...group, ...record.edits[group.id]
+      }));
+    }
+
+    function save() {
+      try {
+        storage.setItem(storageKey, JSON.stringify({ version: 1, active, scenes: records }));
+        status = 'saved';
+      } catch {
+        status = 'unavailable';
+      }
+    }
+
+    function begin() {
+      if (before === null) before = JSON.stringify(records[active]);
+    }
+
+    function end() {
+      if (before === null) return;
+      const previous = before;
+      before = null;
+      if (previous === JSON.stringify(records[active])) return;
+      const history = histories.get(active);
+      history.push(previous);
+      if (history.length > 30) history.shift();
+      save();
+    }
+
+    function edit(change, geometry = true) {
+      const atomic = before === null;
+      if (atomic) begin();
+      if (change(records[active]) && geometry) refreshGroups();
+      if (atomic) end();
+    }
+
+    refreshGroups();
+    return {
+      get scene() { return scenes.get(active); },
+      get groups() { return groups; },
+      get angle() { return records[active].angle; },
+      get selected() { return records[active].selected; },
+      get status() { return status; },
+      get canUndo() { return histories.get(active).length > 0; },
+      get canAdd() { return records[active].strips.length < extraFilms.length; },
+      get canRemove() { return records[active].strips.includes(records[active].selected); },
+      begin, end,
+      selectScene(id) {
+        if (id === active || !scenes.has(id)) return;
+        end();
+        active = id;
+        refreshGroups();
+        save();
+      },
+      selectGroup(id) {
+        if (id === this.selected || !groups.some(group => group.id === id)) return;
+        records[active].selected = id;
+        if (before === null) save();
+      },
+      setAngle(value) {
+        if (!Number.isFinite(value)) return;
+        edit(record => {
+          record.angle = Math.max(0, Math.min(180, Math.round(value)));
+        }, false);
+      },
+      updateGroup(id, patch) {
+        const current = groups.find(group => group.id === id);
+        if (!current || !object(patch)) return;
+        const original = scenes.get(active).groups.find(group => group.id === id) || extraFilms.find(film => film.id === id);
+        edit(record => {
+          const changes = { ...record.edits[id] };
+          let modified = false;
+          for (const [field, [min, max]] of Object.entries(limits)) {
+            if (!Number.isFinite(patch[field])) continue;
+            const value = Math.max(min, Math.min(max, patch[field]));
+            if (value === current[field]) continue;
+            modified = true;
+            if (value === (original[field] ?? identity[field])) delete changes[field];
+            else changes[field] = value;
+          }
+          if (Object.keys(changes).length) record.edits[id] = changes;
+          else delete record.edits[id];
+          return modified;
+        });
+      },
+      addStrip() {
+        const film = extraFilms.find(item => !groups.some(group => group.id === item.id));
+        if (!film) return;
+        edit(record => {
+          record.strips.push(film.id);
+          record.selected = film.id;
+          return true;
+        });
+      },
+      removeStrip() {
+        if (!this.canRemove) return;
+        edit(record => {
+          const index = record.strips.indexOf(record.selected);
+          delete record.edits[record.selected];
+          record.strips.splice(index, 1);
+          record.selected = record.strips.at(-1) ?? scenes.get(active).groups[0]?.id ?? null;
+          return true;
+        });
+      },
+      reset() {
+        edit(() => {
+          records[active] = fresh(scenes.get(active));
+          return true;
+        });
+      },
+      undo() {
+        end();
+        const snapshot = histories.get(active).pop();
+        if (snapshot === undefined) return;
+        records[active] = JSON.parse(snapshot);
+        refreshGroups();
+        save();
+      }
+    };
+  }
+
+  const api = { create, storageKey };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else globalThis.PolarState = api;
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const catalog = PolarSpecimens.catalog;
+  const model = PolarState.create(catalog);
+  const field = $('field');
+  const angleControl = $('analyzer');
+  const controls = {axis: $('axis'), gain: $('gain')};
+  const storeMessages = {
+    ready: '本地工作台就绪', saved: '已保存至本机',
+    recovered: '存档异常，已恢复可用样片', unavailable: '存储不可用，仍可导出'
+  };
+  const namespace = 'http://www.w3.org/2000/svg';
+  let prepared, lastGroups, pendingFrame = 0, drag, flashId, flashTimer, noticeTimer, lastPicker = '';
+  const two = value => String(value).padStart(2, '0');
+  const number = scene => two(catalog.indexOf(scene) + 1);
+
+  function notify(message) {
+    clearTimeout(noticeTimer);
+    $('notice').textContent = message;
+    noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 2300);
+  }
+
+  function buildDial() {
+    for (let i = 0; i <= 48; i++) {
+      const a = (-110 + i * 220 / 48) * Math.PI / 180;
+      const tick = document.createElementNS(namespace, 'line');
+      const outer = 89, inner = i % 6 === 0 ? 75 : i % 3 === 0 ? 79 : 83;
+      for (const [suffix, r] of [['1', inner], ['2', outer]]) {
+        tick.setAttribute('x' + suffix, 100 + Math.sin(a) * r);
+        tick.setAttribute('y' + suffix, 96 - Math.cos(a) * r);
+      }
+      tick.setAttribute('stroke-width',i % 6 === 0 ? '2' : '1.2');
+      $('ticks').append(tick);
+    }
+  }
+
+  function buildCards() {
+    for (const scene of catalog) {
+      const btn = document.createElement('button');
+      btn.className = 'card';
+      btn.dataset.scene = scene.id;
+      const thumb = document.createElement('canvas');
+      thumb.setAttribute('aria-hidden', 'true');
+      PolarRender.paint(thumb, PolarRender.prepare(scene.groups, 200, 120), 90);
+      const label = document.createElement('span');
+      label.className = 'card-text';
+      label.innerHTML = '<span class="sample-meta">SLIDE ' + number(scene) + '</span><strong></strong>';
+      const title = label.querySelector('strong');
+      title.textContent = scene.name;
+      const en = document.createElement('i');
+      en.textContent = scene.en;
+      title.append(en);
+      btn.append(thumb, label);
+      btn.insertAdjacentHTML('beforeend','<svg class="active-mark" aria-hidden="true"><use href="#check"/></svg>');
+      btn.addEventListener('click', () => {
+        cancelDrag();
+        model.selectScene(scene.id);
+        flashId = null;
+        sync();
+        // Keep the field within reach after browsing the shelf on a narrow screen.
+        if (matchMedia('(max-width:780px)').matches) $('view').scrollIntoView({block: 'start'});
+      });
+      $('cards').append(btn);
+    }
+  }
+
+  function outline(ctx, group) {
+    if (!group) return;
+    ctx.save();
+    ctx.scale(field.width / 800, field.height / 480);
+    ctx.translate(group.dx, group.dy);
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = '#edfadd';
+    ctx.shadowColor = '#172019';
+    ctx.shadowBlur = 2;
+    for (const {p} of group.shapes) {
+      if (!p.length) continue;
+      ctx.beginPath();
+      ctx.moveTo(...p[0]);
+      for (let j=1; j<p.length; j++) ctx.lineTo(...p[j]);
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  let locatedGroups, locatedId;
+  function locateHandle() {
+    if (locatedGroups === model.groups && locatedId === model.selected) return;
+    locatedGroups = model.groups;
+    locatedId = model.selected;
+    const group = locatedGroups.find(g => g.id === locatedId);
+    const handle = $('film-handle');
+    let best = null, maxArea = 0;
+    for (const {p} of group?.shapes || []) {
+      // Choose an exposed facet. Its polygon centre can be occluded by a later film.
+      let twiceArea = 0, cx = 0, cy = 0;
+      for (let i = 0; i < p.length; i++) {
+        const a = p[i], b = p[(i+1)%p.length], cross = a[0]*b[1] - a[1]*b[0];
+        twiceArea += cross;
+        cx += (a[0]+b[0])*cross;
+        cy += (a[1]+b[1])*cross;
+      }
+      if (Math.abs(twiceArea) <= maxArea) continue;
+      const x = cx/(3*twiceArea) + group.dx, y = cy/(3*twiceArea) + group.dy;
+      if (x<8 || x>792 || y<8 || y>472 || PolarRender.hitTest(locatedGroups,x,y) !== locatedId) continue;
+      maxArea = Math.abs(twiceArea);
+      best = [x,y];
+    }
+    handle.hidden = !best;
+    if (best) {
+      handle.style.left = (best[0]/8) + '%';
+      handle.style.top = (best[1]/4.8) + '%';
+    }
+  }
+
+  function draw() {
+    pendingFrame = 0;
+    const bounds = field.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.6);
+    const width = Math.max(1, Math.min(1440, Math.round(bounds.width * ratio)));
+    const height = Math.max(1, Math.round(width * .6));
+    if (lastGroups !== model.groups || !prepared || prepared.width !== width) {
+      lastGroups = model.groups;
+      prepared = PolarRender.prepare(lastGroups, width, height);
+    }
+    PolarRender.paint(field, prepared, model.angle);
+    $('field-wrap').parentElement.style.backgroundColor = 'rgb(' + PolarRender.fieldColor(model.angle).join(',') + ')';
+    locateHandle();
+    if (flashId) outline(field.getContext('2d'), model.groups.find(g => g.id === flashId));
+  }
+  function schedule() {
+    if (!pendingFrame) pendingFrame = requestAnimationFrame(draw);
+  }
+  function flash(id) {
+    clearTimeout(flashTimer);
+    flashId = id;
+    schedule();
+    flashTimer = setTimeout(() => { flashId = null; schedule(); }, 750);
+  }
+
+  function setRange(input, value) {
+    input.value = value;
+    const proportion = (value - Number(input.min)) / (Number(input.max) - Number(input.min));
+    input.style.setProperty('--position', (100 * proportion) + '%');
+  }
+  function sync() {
+    const scene = model.scene, angle = model.angle;
+    const group = model.groups.find(g => g.id === model.selected);
+    const groupList = scene.id + ':' + model.groups.map(g => g.id).join(',');
+    if (groupList !== lastPicker) {
+      lastPicker = groupList;
+      $('group').replaceChildren(...model.groups.map(g => new Option(g.name, g.id)));
+    }
+    $('group').value = model.selected;
+    setRange(angleControl,angle);
+    $('angle-value').firstChild.nodeValue = String(angle);
+    const parallel = angle === 0 || angle === 180;
+    $('mode-label').textContent = angle === 90 ? '正交偏振' : parallel ? '平行偏振' : '斜交偏振';
+    $('view-type').textContent = angle === 90 ? 'CROSSED POLARS' : parallel ? 'PARALLEL POLARS' : 'OBLIQUE POLARS';
+    const theta = -110 + angle / 180 * 220;
+    $('indicator').setAttribute('transform','rotate(' + theta + ' 100 96)');
+    [...$('ticks').children].forEach((tick,i) => tick.setAttribute('stroke',i <= angle / 180 * 48 + .01 ? '#c5e8a3' : '#56604f'));
+    $('moving-axis').setAttribute('transform','rotate(' + -angle + ' 25 25)');
+    for (const [key, input] of Object.entries(controls)) {
+      input.disabled = !group;
+      if (group) setRange(input, group[key]);
+    }
+    $('axis-value').textContent = group ? (group.axis > 0 ? '+' : '') + Math.round(group.axis) + '°' : '—';
+    $('gain-value').textContent = group ? group.gain.toFixed(2) + '×' : '—';
+    $('spec-num').textContent = number(scene);
+    $('spec-name').textContent = scene.name;
+    $('spec-en').textContent = scene.en;
+    $('field-code').textContent = 'PL / ' + number(scene);
+    $('group').disabled = !group;
+    $('undo').disabled = !model.canUndo;
+    $('add-strip').disabled = !model.canAdd;
+    $('remove-strip').disabled = !model.canRemove;
+    const store = $('store-state');
+    const message = storeMessages[model.status];
+    if (store.textContent !== message) store.textContent = message;
+    store.classList.toggle('issue', ['recovered', 'unavailable'].includes(model.status));
+    for (const btn of $('cards').children) btn.setAttribute('aria-pressed', String(btn.dataset.scene === scene.id));
+    schedule();
+  }
+
+  function localPoint(event) {
+    const r = field.getBoundingClientRect();
+    return [(event.clientX-r.left)*800/r.width, (event.clientY-r.top)*480/r.height];
+  }
+  field.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    const [x,y] = localPoint(event);
+    const id = PolarRender.hitTest(model.groups,x,y);
+    if (!id) return;
+    field.focus({preventScroll:true});
+    model.selectGroup(id);
+    const g = model.groups.find(g => g.id === id);
+    drag = {pointer:event.pointerId,id,x,y,dx:g.dx,dy:g.dy};
+    model.begin();
+    field.setPointerCapture(event.pointerId);
+    flash(id);
+    sync();
+  });
+  field.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.pointer) return;
+    const [x,y] = localPoint(event);
+    if (Math.abs(x-drag.x) + Math.abs(y-drag.y) < 1) return;
+    flashId = null;
+    model.updateGroup(drag.id,{dx:Math.round(drag.dx + x - drag.x),dy:Math.round(drag.dy + y - drag.y)});
+    schedule();
+  });
+  function cancelDrag(event) {
+    if (!drag || (event && event.pointerId !== drag.pointer)) return;
+    drag = null;
+    model.end();
+    sync();
+  }
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) field.addEventListener(name,cancelDrag);
+  field.addEventListener('keydown', event => {
+    const directions = {ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0]};
+    const d = directions[event.key];
+    if (!d || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const g = model.groups.find(group => group.id === model.selected);
+    if (!g) return;
+    const step = event.shiftKey ? 10 : 1;
+    model.updateGroup(g.id,{dx:g.dx+d[0]*step,dy:g.dy+d[1]*step});
+    sync();
+  });
+
+  for (const input of [angleControl, ...Object.values(controls)]) {
+    input.addEventListener('pointerdown', () => model.begin());
+    for (const name of ['pointerup','pointercancel','lostpointercapture','blur']) input.addEventListener(name, () => { model.end(); sync(); });
+    input.addEventListener('input', () => {
+      flashId = null;
+      if (input === angleControl) model.setAngle(input.valueAsNumber);
+      else model.updateGroup(model.selected,{[input.id]:input.valueAsNumber});
+      sync();
+    });
+  }
+
+  const dial = $('dial');
+  function turnDial(event) {
+    const box = dial.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width * 200 - 100;
+    const y = (event.clientY - box.top) / box.height * 140 - 96;
+    if (Math.hypot(x,y)<6) return;
+    const theta = Math.atan2(x,-y) * 180 / Math.PI;
+    model.setAngle(Math.round((Math.max(-110,Math.min(110,theta))+110)*180/220));
+    sync();
+  }
+  dial.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    dial.setPointerCapture(event.pointerId);
+    model.begin();
+    turnDial(event);
+  });
+  dial.addEventListener('pointermove', event => {if (dial.hasPointerCapture(event.pointerId)) turnDial(event);});
+  dial.addEventListener('lostpointercapture', () => { model.end(); sync(); });
+
+  $('group').addEventListener('change', () => { model.selectGroup($('group').value); flash(model.selected); sync(); });
+  $('add-strip').addEventListener('click', () => { model.addStrip(); flash(model.selected); sync(); });
+  $('remove-strip').addEventListener('click', () => { model.removeStrip(); flashId=null; sync(); });
+  $('undo').addEventListener('click', () => { model.undo(); flashId=null; sync(); });
+  $('reset').addEventListener('click', () => { model.reset(); flashId=null; sync(); notify('已复原当前标本'); });
+  const help = $('principles');
+  $('help').addEventListener('click', () => help.showModal());
+  $('close-help').addEventListener('click', () => help.close());
+  help.addEventListener('click', event => {
+    if (event.target !== help) return;
+    const r = help.getBoundingClientRect();
+    if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) help.close();
+  });
+
+  function enlarge(open) {
+    $('view').classList.toggle('enlarged',open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    const label = open ? '收起视场' : '放大视场';
+    $('expand-view').title = label;
+    $('expand-view').setAttribute('aria-label',label);
+    $('expand-view').setAttribute('aria-expanded', String(open));
+    for (const el of [document.querySelector('.topbar'),document.querySelector('.intro'),document.querySelector('.controls'),document.querySelector('.library')]) el.inert = open;
+    schedule();
+  }
+  $('expand-view').addEventListener('click', () => enlarge(!$('view').classList.contains('enlarged')));
+  document.addEventListener('keydown',event => {
+    if (event.key === 'Escape' && $('view').classList.contains('enlarged')) enlarge(false);
+  });
+
+  $('export').addEventListener('click', async () => {
+    const button = $('export');
+    const groups = model.groups, scene = model.scene, angle = model.angle;
+    button.disabled = true;
+    notify('正在生成 2400 × 1440 图版…');
+    try {
+      await new Promise(resolve => setTimeout(resolve,30));
+      const out = document.createElement('canvas');
+      PolarRender.paint(out, PolarRender.prepare(groups,2400,1440),angle);
+      const blob = await new Promise(resolve => out.toBlob(resolve,'image/png'));
+      if (!blob) throw new Error('PNG encoding unavailable');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'polar-room-' + scene.id + '-' + angle + 'deg.png';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url),60000);
+      notify('PNG 图版已生成');
+    } catch {
+      notify('图版生成失败，请再试一次');
+    } finally {
+      button.disabled = false;
+    }
+  });
+  window.addEventListener('pagehide', () => model.end());
+  new ResizeObserver(schedule).observe($('field-wrap'));
+  buildDial();
+  buildCards();
+  sync();
+})();
+
+</script>
+</body>
+</html>

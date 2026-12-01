@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#141615">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320241e'/%3E%3Cg stroke='%23c6f986' stroke-width='2' fill='none'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cpath d='m7 23 16-16m-18 9 11-11m0 22 11-11'/%3E%3C/g%3E%3C/svg%3E">
+  <title>偏光室 · Polar Room</title>
+  <!-- STYLE -->
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbol-library">
+ <defs>
+  <symbol id="logo" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 27 27 7M4 21 21 4M12 31 31 12M19 32 32 19" stroke="currentColor" stroke-width="2.6"/><path d="M4 14 14 4" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M3 5.2C6 4 9 4.5 12 6c3-1.5 6-2 9-.8v13c-3-.9-6-.6-9 .8-3-1.4-6-1.7-9-.8zM12 6v13"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5m-4-5h9a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zm1 5 9 4 9-4M3 17l9 4 9-4"/></symbol>
+ </defs>
+</svg>
+<header class="topbar">
+ <div class="wrap nav">
+  <div class="brand"><svg class="mark"><use href="#logo"/></svg><span>偏光室</span><i></i><span class="wordmark">Polar Room</span></div>
+  <nav aria-label="工具"><button id="help" class="text-btn"><svg><use href="#book"/></svg>光学原理</button><button id="export" class="primary"><svg><use href="#download"/></svg>导出 PNG</button></nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <div><div class="overline"><span class="bar"></span> POLARIZATION STUDIO</div><h1>偏光标本台</h1>
+   <p>转动检偏片，看透明薄膜显出干涉色。拖动标本中的薄膜，试着让两片相叠。</p></div>
+  <span id="store-state" role="status" class="storage">正在载入样片…</span>
+ </div>
+ <section class="bench" aria-label="偏光工作台">
+  <div class="view" id="view">
+   <div class="view-header"><span><svg class="accent"><use href="#target"/></svg>观测视场</span><div><span id="view-type" class="mono">CROSSED POLARS</span><button id="expand-view" aria-label="放大视场" title="放大视场"><svg><use href="#expand"/></svg></button></div></div>
+   <div class="field-well">
+    <div class="field-wrap" id="field-wrap">
+     <canvas id="field" width="800" height="480" tabindex="0" aria-label="薄膜标本，点选并拖动薄膜。方向键移动已选薄膜，按住 Shift 加快。"></canvas>
+     <div id="film-handle" class="film-handle" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18m-12-9 3-3m-3 3 3 3m18-3-3-3m3 3-3 3M12 1 9 4m3-3 3 3m-3 18-3-3m3 3 3-3"/></svg></div>
+    </div>
+     <div class="field-overlay" aria-hidden="true"><b class="corner tl"></b><b class="corner tr"></b><b class="corner bl"></b><b class="corner br"></b><span class="field-code mono" id="field-code"></span><div class="scale-rule"></div></div>
+     <div class="axis-key" aria-hidden="true"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="13"/><path d="M4 25h42"/><path class="moving-axis" id="moving-axis" d="M6 25h38"/></svg><span>光轴</span></div>
+   </div>
+   <div class="view-caption"><div class="caption-title"><span id="spec-num" class="sample-num mono"></span><div><h2 id="spec-name"></h2><i id="spec-en"></i></div></div><div class="edit-actions"><button id="undo" title="撤销上一次编辑" disabled><svg><use href="#undo-icon"/></svg>撤销</button><button id="reset" title="恢复当前标本，可撤销"><svg><use href="#reset-icon"/></svg>复原</button></div></div>
+  </div>
+  <aside class="controls" aria-label="光学与薄膜调节">
+   <section class="analyzer-section">
+    <div class="control-title"><h2>检偏片</h2><span>ANALYZER</span></div>
+    <div class="dial-and-slider">
+     <div id="dial" class="dial" aria-hidden="true">
+      <svg id="dial-face" viewBox="0 0 200 140"><g id="ticks"></g><path d="M28 111 A75 75 0 1 1 172 111" fill="none" stroke="#333933"/><g id="indicator"><path d="M96.5 21 103.5 21 100 30Z" fill="var(--lime)"/></g></svg>
+      <div class="dial-value"><output for="analyzer" id="angle-value">90<span>°</span></output><small id="mode-label">正交偏振</small></div>
+     </div>
+     <div class="analyzer-slider"><label class="sr" for="analyzer">检偏片角度</label><input type="range" min="0" max="180" step="1" value="90" id="analyzer"><div class="ruler-labels"><span>0°</span><span>90°</span><span>180°</span></div></div>
+    </div>
+   </section>
+   <section class="film-section">
+    <div class="control-title"><h2>薄膜编辑</h2><span>FILM LAYERS</span></div>
+    <div class="group-picker"><svg><use href="#stack"/></svg><label class="sr" for="group">当前薄膜组</label><select id="group"></select></div>
+    <div class="param"><label for="axis">光轴偏转</label><output id="axis-value" for="axis"></output><input id="axis" type="range" min="-90" max="90" step="1" value="0"></div>
+    <div class="param"><label for="gain">厚度倍率</label><output id="gain-value" for="gain"></output><input id="gain" type="range" min="0.5" max="2" step="0.05" value="1"></div>
+    <div class="strip-actions"><button id="add-strip"><svg><use href="#plus"/></svg>叠加膜条</button><button id="remove-strip" title="移除选中的附加膜条" aria-label="移除选中的附加膜条" disabled><svg><use href="#minus"/></svg></button></div>
+   </section>
+  </aside>
+ </section>
+ <section class="library" aria-labelledby="library-title"><div class="library-heading"><h2 id="library-title">标本架</h2><span>SPECIMEN LIBRARY</span></div><div id="cards" class="cards"></div></section>
+ <noscript>请启用 JavaScript 以运行本地光学计算。</noscript>
+</main>
+<dialog id="principles" aria-labelledby="help-heading">
+ <button class="dialog-close" id="close-help" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <div class="overline"><span class="bar"></span> POLARIZED LIGHT</div><h2 id="help-heading">颜色从哪里来？</h2>
+ <div class="light-path"><span>起偏片</span><b>→</b><span>薄膜叠层</span><b>→</b><span>检偏片</span></div>
+ <p>白光先通过水平的起偏片。透明薄膜有两条折射率不同的轴，光沿两轴传播后产生相位差。检偏片让各个波长按不同比例通过，眼睛便看见了颜色。</p>
+ <p>先转到 <strong>90°</strong>：没有薄膜的地方会变暗。再选一组薄膜，改变厚度或光轴。把它移到另一片上，相交的部分会按两层材料的顺序重新计算。</p>
+ <p class="help-foot">本台使用理想薄膜和多波长近似。画面中的细纹用于辨认切面。用方向键可微移选中的膜组，按住 Shift 可加快移动。</p>
+</dialog>
+<div id="notice" role="status"></div>
+<!-- SCRIPTS -->
+</body>
+</html>
