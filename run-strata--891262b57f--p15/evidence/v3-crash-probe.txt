@@ -1,0 +1,4 @@
+compact.table exit=77 recovered_tables= 3 partial= [3, 2] bottom= [3] next_sequence=7
+compact.manifest exit=77 recovered_tables= 2 partial= [3, 2] bottom= [3] next_sequence=7
+compact.retired exit=77 recovered_tables= 2 partial= [3, 2] bottom= [3] next_sequence=7
+sample scan [['beta', 'new'], ['omega', 'v2'], ['theta', 'stable']] rows [[['alpha', 3, None], ['beta', 5, 'new'], ['omega', 6, 'v2']], [['alpha', 1, 'old'], ['theta', 2, 'stable']]]
