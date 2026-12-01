@@ -14,9 +14,18 @@
 <div class="budget"><div><span>Turns left</span><strong id="energy"></strong></div><div><span>Pulses left</span><strong id="pulses"></strong></div></div>
 <div class="signal"><div class="rxhead"><p class="label">LAST WALL DISTANCES</p><small id="readingAt"></small></div><div class="readings" id="readings"></div></div>
 <div class="controlarea"><button id="pulse" class="pulse"><span aria-hidden="true">◉</span> Send pulse <kbd>P</kbd></button><div class="walk"><div><p class="label">MOVE</p><small>One tile per turn</small></div><div class="pad" id="pad"></div></div></div>
-<p id="feedback" role="status"></p><p id="costs" hidden></p><button id="advance" hidden></button></section></div>
+<p id="feedback" role="status"></p><p id="costs" hidden></p><button id="openReplay" hidden>Review this run</button><button id="advance" hidden></button></section></div>
 <section class="journal"><div class="logtitle"><div><p class="label">OBSERVATIONS</p><h2>Field log</h2></div><button class="plain" id="restart">↻ New launch</button></div><ol id="log" reversed></ol></section>
 </main>
+<dialog id="debrief" aria-labelledby="replayTitle">
+<div class="replayhead"><div><p class="label">EXPEDITION DEBRIEF</p><h2 id="replayTitle"></h2></div><button id="closeReplay" aria-label="Close debrief">×</button></div>
+<div class="replaygrid">
+<div class="replaychart"><div id="replayMap" class="mapframe"></div><div class="legend"><span><b class="mark dot"></b>Possible</span><span><b class="trackmark"></b>Course</span><span><b class="here"></b>Recorded position</span></div></div>
+<div class="turninfo" aria-live="polite" aria-atomic="true"><p class="label" id="replayTurn"></p><h3 id="actionName"></h3><p id="observation"></p>
+<dl><dt>Position</dt><dd id="actual"></dd><dt>Turns left</dt><dd id="remaining"></dd><dt>Pulses left</dt><dd id="charges"></dd></dl>
+<div class="candidates"><p class="label">POSSIBLE BEFORE</p><p id="before"></p><p class="label">POSSIBLE AFTER</p><p id="after"></p></div></div>
+</div><div class="timeline"><label for="replaySeek">Turn history</label><input type="range" id="replaySeek" min="0" step="1"><div><button id="backTurn">← Previous turn</button><button id="nextTurn">Next turn →</button></div></div>
+</dialog>
 <dialog id="guide"><div class="rxhead"><p class="label">FIELD GUIDE</p><button class="plain close" aria-label="Close guide">×</button></div><h2>Find the exit</h2>
 <p>The dots are all the places you could be. The orange cross is the exit. North is always up.</p><h3>01　Send a pulse</h3><p>A pulse reports how many clear tiles stretch from you to the first wall, north, east, south and west. Zero means the wall is beside you. The map keeps every tile consistent with the readings. Turn sound on to hear four pairs of notes in compass order. A longer gap within a pair means a farther wall.</p><h3>02　Walk one tile</h3><p>Use the arrows or your keyboard. A wall stops you. Movement and wall contact both narrow the possible positions. Readings stay labeled with the turn on which you took them.</p><h3>03　Count your turns</h3><p>Walking, bumping a wall and sending a pulse each cost one turn. A pulse also uses one charge. Reach the exit before your turns run out. Each chamber keeps your expedition on this browser.</p><details><summary>Text map and coordinates</summary><p># wall · . floor · ? possible location · X exit</p><pre id="textmap"></pre></details><button class="primary close">Return to chart</button></dialog>
 <dialog id="confirm"><p class="label">NEW LAUNCH</p><h2>Reset this chamber?</h2><p>Start at a different hidden location with fresh turns and pulses. Your current field log for this chamber will be cleared.</p><div class="dialogactions"><button class="plain" id="cancel">Keep playing</button><button class="primary" id="replace">New launch</button></div></dialog>

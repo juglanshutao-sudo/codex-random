@@ -1,5 +1,7 @@
 import {CHARTS,DIRECTIONS,act,start,coord} from './engine.mjs';
 
+import {mapSVG} from './chart.mjs';
+import {openDebrief} from './debrief.mjs';
 import {playEcho,silence} from './audio.mjs';
 
 const $=id=>document.getElementById(id);
@@ -59,27 +61,7 @@ CHARTS.forEach((c,i)=>{
 for(const dir of ['N','W','S','E']) $('pad').append(button(arrows[dir],()=>play(dir),
   {'aria-label':'Move '+dirNames[dir].toLowerCase(),'data-dir':dir,title:dirNames[dir]}));
 
-function mapSVG() {
-  const u=24, offsetX=17, offsetY=16;
-  const width=chart.cols*u+offsetX+2, height=chart.rows.length*u+offsetY+2;
-  const parts=[`<svg role="img" aria-labelledby="maptitle mapdesc" viewBox="0 0 ${width} ${height}">
-    <title id="maptitle">${chart.title} floor plan</title><desc id="mapdesc">Possible locations: ${state.candidates.map(id=>coord(chart,id)).join(', ')}. Exit at ${coord(chart,chart.exit)}. Text map in field guide.</desc>
-    <defs><pattern id="rock" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#31483d"/><path d="M-2 2l4-4M0 7l7-7M5 9l4-4" stroke="#4c5f50" stroke-width=".7"/></pattern></defs>`];
-  for(let x=0;x<chart.cols;x++) parts.push(`<text x="${offsetX+(x+.5)*u}" y="10" text-anchor="middle" font-family="monospace" font-size="10" fill="#4b6051">${String.fromCharCode(65+x)}</text>`);
-  for(let y=0;y<chart.rows.length;y++) parts.push(`<text x="6" y="${offsetY+(y+.5)*u+3}" text-anchor="middle" font-family="monospace" font-size="10" fill="#4b6051">${y+1}</text>`);
-  for(let id=0;id<chart.cells.length;id++) {
-    const x=offsetX+id%chart.cols*u,y=offsetY+Math.floor(id/chart.cols)*u, cx=x+u/2,cy=y+u/2;
-    if(chart.cells[id]==='#') parts.push(`<rect x="${x}" y="${y}" width="24.1" height="24.1" fill="url(#rock)"/>`);
-    else if(id===chart.exit) parts.push(`<rect x="${x}" y="${y}" width="24" height="24" fill="#ae4a30"/><path d="M${cx-5} ${cy-5}l10 10m0-10l-10 10" stroke="#fff2d1" stroke-width="2.5"/>`);
-    else parts.push(`<rect x="${x}" y="${y}" width="24" height="24" fill="#e3e7d3" stroke="#aab8a3" stroke-width=".85"/>`);
-    if(state.candidates.includes(id) && id!==chart.exit) {
-      parts.push(`<circle cx="${cx}" cy="${cy}" r="5" stroke="#304f3f" fill="#718c77" stroke-width="1.4"/>`);
-      if(state.candidates.length===1 || (state.status==='lost' && state.pos===id)) parts.push(`<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="#38503e" stroke-width="1.5"/>`);
-    }
-  }
-  parts.push('</svg>');
-  $('map').innerHTML=parts.join('');
-}
+
 function render() {
   const index=store.current;
   [...$('chapters').children].forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
@@ -111,6 +93,7 @@ function render() {
     $('costs').textContent=[walked+' walked',scans+(scans===1?' pulse':' pulses'),
       bumps+(bumps===1?' wall contact':' wall contacts')].join(' · ');
   } else $('costs').textContent='';
+  $('openReplay').hidden=!terminal;
   $('advance').hidden=!terminal;
   $('advance').textContent=state.status==='won' && index<2?'Open next chamber →':'Launch again ↻';
   $('advance').onclick=()=>state.status==='won' && index<2?openChapter(index+1):openChapter(index,true);
@@ -119,7 +102,7 @@ function render() {
   logs.unshift(['00','Launch',chart.subtitle,chart.launches.length]);
   $('log').innerHTML=logs.reverse().map(([turn,action,detail,count])=>`<li><span>TURN ${turn}</span><b>${action}</b><span>${detail}</span><small>${count} possible</small></li>`).join('');
   $('textmap').textContent='  '+Array.from({length:chart.cols},(_,i)=>String.fromCharCode(65+i)).join('')+'\n'+chart.rows.map((row,y)=>String(y+1).padEnd(2)+[...row].map((cell,x)=>cell==='X'?'X':state.candidates.includes(y*chart.cols+x)?'?':cell).join('')).join('\n');
-  mapSVG();
+  $('map').innerHTML=mapSVG(chart,state);
 }
 $('audio').onclick=()=>{
   store.sound=store.sound!==true;
@@ -127,6 +110,9 @@ $('audio').onclick=()=>{
   save();render();
 };
 $('pulse').onclick=()=>play('pulse');
+$('openReplay').onclick=()=>{
+  if(state.status!=='active') openDebrief(chart,record);
+};
 $('help').onclick=()=>$('guide').showModal();
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>$('guide').close());
 $('restart').onclick=()=>{ if(state.status==='active' && state.log.length) $('confirm').showModal();else openChapter(store.current,true); };
