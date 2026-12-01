@@ -8,6 +8,19 @@
   "mechanism": "C3 合并轨迹、残余优先关系环证明、按接收类顺序模拟 cooperative super 及版本差异。",
   "run": "python atelier.py diff examples/before.json examples/after.json Report",
   "verify": "python verify.py",
-  "evidence": ["docs/selection.md", "evidence/v0/stdout.txt", "evidence/v1/before-trace.json", "evidence/v1/conflict.json", "evidence/v1/upgrade.json", "evidence/v1/verification.txt"],
-  "status": "review_pending"
+  "evidence": [
+    "docs/selection.md",
+    "evidence/v0/stdout.txt",
+    "evidence/v1/before-trace.json",
+    "evidence/v1/conflict.json",
+    "evidence/v1/upgrade.json",
+    "evidence/v1/verification.txt",
+    "docs/reviews/p01.md",
+    "docs/iterations.md",
+    "evidence/v2/verification.txt",
+    "evidence/v3/library-impact.json",
+    "evidence/v3/verification.txt"
+  ],
+  "status": "re_review_pending",
+  "version": "V3"
 }

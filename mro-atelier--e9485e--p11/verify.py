@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from atelier import declarations, describe, read
+from atelier import declarations, describe, impact, read
 
 ROOT = Path(__file__).resolve().parent
 
@@ -82,6 +82,62 @@ def python_oracle():
     return counts
 
 
+
+def native_upgrade_view(path):
+    """The library fixture lists parents before children. Execute each real class separately."""
+    inputs = json.loads(path.read_text())["classes"]
+    registry, result = {"object": object}, {}
+    for name, body in inputs.items():
+        attrs = {m: python_method(registry, name, m, mode) for m, mode in body.get("methods", {}).items()}
+        bases = tuple(registry[b] for b in body.get("bases", []))
+        try:
+            cls = type(name, bases, attrs)
+        except TypeError:
+            result[name] = "invalid", None, None
+            continue
+        registry[name] = cls
+        trace = []
+        try:
+            cls().render(trace)
+        except AttributeError:
+            pass
+        result[name] = "ok", [c.__name__ for c in cls.__mro__], trace
+    return result
+
+
+def verify_impact():
+    files = ["examples/library-before.json", "examples/library-after.json"]
+    report = cli(["impact", *files, "--fail-on-change"], 1)
+    assert report == json.loads((ROOT / "evidence/v3/library-impact.json").read_text())
+    old, new = [native_upgrade_view(ROOT / f) for f in files]
+    expected = sorted(k for k in old if old[k] != new[k])
+    receivers = report["receivers_changed"]
+    assert [item["class"] for item in receivers] == expected == ["Combined", "Layout", "Manual", "Sheet"]
+    assert report["candidate_count"] == 4 and report["outside_closure_count"] == 5
+    assert report["declarations_changed"][0]["bases"]["reordered_only"] is True
+    for rec in receivers:
+        name = rec["class"]
+        for native, version in ((old, "before"), (new, "after")):
+            status, mro, trace = native[name]
+            assert rec[version]["status"] == status and rec[version].get("mro") == mro
+            for delta in rec["dispatch_changes"]:
+                run = delta[version]
+                assert (run["calls"] if run is not None else None) == trace
+        assert bool(rec["dispatch_changes"]) == (old[name][2] != new[name][2])
+    assert not cli(["impact", files[0], files[0], "--fail-on-change"], 0)["changed"]
+    # An override can hide a method-only change even inside the dependency closure.
+    left = {"Base": {"methods": {"tag": "return"}}, "Hide": {"bases": ["Base"], "methods": {"tag": "return"}},
+            "Inherited": {"bases": ["Base"]}, "Retired": {"bases": ["Base"]}, "Elsewhere": {}}
+    right = {**left, "Base": {"methods": {"tag": "super"}}, "Introduced": {"bases": ["Base"]}}
+    del right["Retired"]
+    result = impact(declarations({"classes": left}), declarations({"classes": right}))
+    assert result["unchanged_candidates"] == ["Hide"] and result["outside_closure_count"] == 1
+    statuses = {r["class"]: (r["before"]["status"], r["after"]["status"]) for r in result["receivers_changed"]}
+    assert statuses == {"Base": ("ok", "ok"), "Inherited": ("ok", "ok"),
+                        "Introduced": ("absent", "ok"), "Retired": ("ok", "absent")}
+    return expected
+
+
 def verify_examples():
     for args, code, path in [
         (["inspect", "examples/before.json", "Report", "--method", "render", "--steps"], 0, "before-trace"),
@@ -122,3 +178,5 @@ if __name__ == "__main__":
     verify_examples()
     print("PASS: CLI replay, version comparison, conflict certificates and invalid input")
     print("Python", sys.version.split()[0], "oracle", json.dumps(python_oracle(), sort_keys=True))
+    print("PASS: impact vs CPython across 9 receivers", verify_impact())
+    print("PASS: override masking, method-only changes, absent and newly introduced receiver, no-change gate")
