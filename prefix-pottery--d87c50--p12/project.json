@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P12",
+  "slot": "P12",
+  "title": "前缀陶坊 · Prefix Pottery",
+  "category": "G",
+  "owner": "/root/p12",
+  "path": "prefix-pottery--d87c50--p12",
+  "purpose": "Codec designers measure and exchange optimal bounded binary prefix codes for byte alphabets.",
+  "core_mechanism": "Binary package-merge, canonical code assignment, MSB-first frame and integer Kraft oracle",
+  "inputs_outputs": "Byte frequency model and width cap plus an input file → codebook, weighted costs, checked PPF1 frame and restored bytes",
+  "technology": "Python 3 standard library CLI",
+  "keywords": ["package-merge", "length-limited prefix code", "binary format", "canonical Huffman"],
+  "status": "独立评审中",
+  "version": "V1",
+  "code_commit": null,
+  "exploratory": true,
+  "demand_evidence": false,
+  "run": "python prefix.py inspect examples/events.ppf",
+  "demo": "examples/cap-sweep.csv",
+  "verification": "python -B verify.py"
+}
