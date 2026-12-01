@@ -79,8 +79,10 @@ def add_reference(fields, refs):
 
 def add_interval(events, start, end, depth=1):
     if end > start and depth:
-        events[start] += depth
-        events[end] -= depth
+        for point, delta in ((start, depth), (end, -depth)):
+            events[point] += delta
+            if not events[point]:
+                del events[point]
 
 
 def add_blocks(events, blocks, ring_length):
@@ -122,14 +124,19 @@ def inspect(fields, refs, has_dictionary, exclude):
         return {"status": "unmapped"}, []
     if has_dictionary and ref != "*" and ref not in refs:
         raise AuditError("unknown_reference", "RNAME is absent from the @SQ dictionary")
-    if ref == "*" or pos == 0 or cigar == "*":
+    size, topology = refs.get(ref, (None, "linear"))
+    if size is not None and pos > size:
+        raise AuditError("out_of_bounds", "POS exceeds @SQ LN")
+    if cigar == "*":
         return {"status": "unavailable"}, []
-    start = pos - 1
+    # A missing position still permits a relative CIGAR/SEQ length audit.
+    start = pos - 1 if pos else 0
     query, end, blocks = parse_cigar(cigar, start)
     if seq != "*" and query != len(seq):
         raise AuditError("query_length", f"CIGAR consumes {query} query bases, SEQ has {len(seq)}")
-    size, topology = refs.get(ref, (None, "linear"))
-    if size is not None and (pos > size or (topology == "linear" and end > size)):
+    if ref == "*" or not pos:
+        return {"status": "unavailable"}, []
+    if size is not None and topology == "linear" and end > size:
         raise AuditError("out_of_bounds", "reference coordinates exceed @SQ LN")
     return {
         "status": "filtered" if flag & exclude else "included",
@@ -138,11 +145,19 @@ def inspect(fields, refs, has_dictionary, exclude):
     }, blocks
 
 
-def audit(lines, exclude=DEFAULT_EXCLUDE):
+def audit(lines, exclude=DEFAULT_EXCLUDE, compact=False):
     refs = {}
     events = defaultdict(Counter)
     counts = dict.fromkeys(["included", "filtered", "unmapped", "unavailable", "invalid"], 0)
-    records, diagnostics = [], []
+    records = None if compact else []
+    diagnostics = []
+    diagnostic_counts = Counter()
+
+    def diagnose(line, error):
+        diagnostic_counts[error.code] += 1
+        if not compact or len(diagnostics) < 50:
+            diagnostics.append({"line": line, "code": error.code, "message": str(error)})
+
     has_dictionary = False
     started = False
     for line_number, raw in enumerate(lines, 1):
@@ -155,7 +170,7 @@ def audit(lines, exclude=DEFAULT_EXCLUDE):
                     has_dictionary = True
                     add_reference(fields, refs)
             except AuditError as error:
-                diagnostics.append({"line": line_number, "code": error.code, "message": str(error)})
+                diagnose(line_number, error)
             continue
         started = True
         try:
@@ -165,16 +180,25 @@ def audit(lines, exclude=DEFAULT_EXCLUDE):
                 size, topology = refs.get(ref, (None, "linear"))
                 add_blocks(events[ref], blocks, size if topology == "circular" else None)
         except AuditError as error:
-            diagnostics.append({"line": line_number, "code": error.code, "message": str(error)})
+            diagnose(line_number, error)
             row = {"status": "invalid"}
-        records.append({"line": line_number, "name": fields[0], **row})
+        if records is not None:
+            records.append({"line": line_number, "name": fields[0], **row})
         counts[row["status"]] += 1
     names = list(refs) + sorted(events.keys() - refs.keys())
     coverage = {ref: list(segments(events[ref])) for ref in names}
+    summary = {}
+    for ref, runs in coverage.items():
+        summary[ref] = {
+            "covered_bases": sum(end-start for start, end, depth in runs),
+            "aligned_bases": sum((end-start)*depth for start, end, depth in runs),
+            "max_depth": max((depth for _, _, depth in runs), default=0),
+        }
     return {
         "format": "samledger-1", "exclude_flags": exclude,
         "coordinates": "0-based, half-open", "counts": counts,
-        "records": records, "diagnostics": diagnostics, "coverage": coverage,
+        "records": records, "diagnostics": diagnostics, "diagnostic_counts": dict(diagnostic_counts),
+        "diagnostic_limit": 50 if compact else None, "coverage": coverage, "reference_summary": summary,
     }
 
 
@@ -193,16 +217,18 @@ def main(argv=None):
     parser.add_argument("sam", help="SAM text path or - for standard input")
     parser.add_argument("--exclude-flags", type=flag_mask, default=DEFAULT_EXCLUDE,
                         help="additional to unmapped; default 0x700 (secondary, QC fail, duplicate)")
+    parser.add_argument("--compact", action="store_true",
+                        help="omit per-record details; keep exact aggregates, plus first 50 diagnostic examples")
     args = parser.parse_args(argv)
     try:
         with (nullcontext(sys.stdin) if args.sam == "-" else open(args.sam, encoding="utf-8")) as handle:
-            report = audit(handle, args.exclude_flags)
+            report = audit(handle, args.exclude_flags, args.compact)
         json.dump(report, sys.stdout, indent=2)
         print()
     except (OSError, UnicodeError) as error:
         print(f"samledger: {error}", file=sys.stderr)
         return 2
-    return int(bool(report["diagnostics"]))
+    return int(bool(report["diagnostic_counts"]))
 
 
 if __name__ == "__main__":

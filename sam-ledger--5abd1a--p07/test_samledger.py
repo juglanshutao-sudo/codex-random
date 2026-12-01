@@ -51,6 +51,28 @@ class Coordinates(unittest.TestCase):
         self.assertEqual(report["coverage"], {"tile":[[0,1,3],[1,3,2],[3,4,3]]})
         self.assertEqual(report["records"][1]["reference_consumed"], 0)
 
+    def test_known_fields_of_partial_records(self):
+        items = ["@SQ\tSN:tile\tLN:5", row("*", pos=6),
+                 row("1?", pos=0), row("3M", seq="N", pos=0),
+                 row("2I",seq="NN",pos=0), row("*",pos=5)]
+        report = audit(items)
+        self.assertEqual([d["code"] for d in report["diagnostics"]],
+                         ["out_of_bounds","bad_cigar","query_length"])
+        self.assertEqual(report["counts"]["unavailable"], 2)
+        self.assertEqual(report["coverage"], {"tile":[]})
+
+    def test_compact_counts_errors_and_depth(self):
+        fixture = [row("1M",pos=2), row("2M")] + ["broken"]*73
+        full = audit(fixture)
+        compact = audit(iter(fixture), compact=True)
+        self.assertIsNone(compact["records"])
+        self.assertEqual(compact["coverage"], full["coverage"])
+        self.assertEqual(compact["counts"], full["counts"])
+        self.assertEqual(compact["diagnostic_counts"], {"short_record":73})
+        self.assertEqual(compact["diagnostics"], full["diagnostics"][:50])
+        self.assertEqual(compact["reference_summary"]["tile"],
+                         dict(covered_bases=2, aligned_bases=3, max_depth=2))
+
     def test_late_header_and_partial_records(self):
         r = audit([row("2M", seq="N"), "@SQ\tSN:bad\tLN:20", "short", row("2N1M")])
         self.assertEqual([d["code"] for d in r["diagnostics"]], ["query_length","late_header","short_record"])

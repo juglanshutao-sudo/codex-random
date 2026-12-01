@@ -64,6 +64,13 @@
       "message": "RNAME is absent from the @SQ dictionary"
     }
   ],
+  "diagnostic_counts": {
+    "query_length": 1,
+    "soft_clip_position": 1,
+    "out_of_bounds": 1,
+    "unknown_reference": 1
+  },
+  "diagnostic_limit": null,
   "coverage": {
     "tileA": [
       [
@@ -72,5 +79,12 @@
         1
       ]
     ]
+  },
+  "reference_summary": {
+    "tileA": {
+      "covered_bases": 1,
+      "aligned_bases": 1,
+      "max_depth": 1
+    }
   }
 }

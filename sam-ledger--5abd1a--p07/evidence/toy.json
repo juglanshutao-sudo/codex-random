@@ -61,6 +61,8 @@
     }
   ],
   "diagnostics": [],
+  "diagnostic_counts": {},
+  "diagnostic_limit": null,
   "coverage": {
     "tileA": [
       [
@@ -91,5 +93,17 @@
         1
       ]
     ]
+  },
+  "reference_summary": {
+    "tileA": {
+      "covered_bases": 7,
+      "aligned_bases": 8,
+      "max_depth": 2
+    },
+    "tileB": {
+      "covered_bases": 1,
+      "aligned_bases": 1,
+      "max_depth": 1
+    }
   }
 }

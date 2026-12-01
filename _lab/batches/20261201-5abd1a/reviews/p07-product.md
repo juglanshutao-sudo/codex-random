@@ -1,0 +1,15 @@
+# SamLedger CLI · independent product review
+
+Reviewer P11 did not develop this project. The review used CPython 3.12 and an independent extraction of `bd27322955da3b85bcf0a7276c1cc7ee68178c55` via `git archive`. All coordinates below use invented fixture labels and synthetic integer intervals.
+
+- `python -B -m unittest -v` passed all six author tests.
+- Piped six records through `python samledger.py -`. A reverse-strand record at 1-based 1999999985 used `2H1S2M1I2N1X1D1=1P1S1H` with seven query characters. Independent enumeration gave zero-based positions 1999999984, 1999999985, 1999999988, 1999999990. A second record overlapped only the second position. Expanded positive-depth JSON intervals matched the hand enumeration. A five-position circular reference with start 5 and `4M2D7M` produced depths 3,3,2,1,2. An interior soft clip was diagnosed on line 8. A duplicate-flagged three-position alignment contributed only with `--exclude-flags 0`. Counters for the default run were included 3, filtered 1, unmapped 1 and invalid 1. Exit 1 retained the valid portions of the report.
+- **Issue P07-R1, owner P07.** `inspect` returns early when any of reference, position, or CIGAR is unavailable. For mapped input, a missing field suppressed independent diagnostics. Under `@SQ SN:r LN:5`, POS 6 and CIGAR * returned unavailable and exit 0. Separately, POS 0 with `invalid-cigar` returned unavailable and exit 0. POS 0 with `3M` and one query character did likewise. Users get a clean result where the supplied coordinates or operation text already prove an inconsistency. Validate the available dimensions before classifying the remaining coordinates as unavailable. Preserve genuine partial records with no provable contradictions. Fix and independent retest requested.
+
+## V2 independent retest
+
+Copied the revised CLI, checked SHA-256 `2869a9e1e023253015bd30160673b99ee32a49f0dfd14a53f539c2fa143d0354` and reran all three independent counterexamples. They now exit 1 with `out_of_bounds`, `bad_cigar` and `query_length` respectively. Two valid controls (unknown POS with valid 3M/three query characters, and in-range POS 5 with unknown CIGAR) remain unavailable and exit 0. All seven author tests, high-coordinate and multi-lap fixtures passed again. P07-R1 closed for this version.
+
+## V3 independent retest
+
+Verified frozen SHA-256 `930641a28a9e6b8207a88b138fb8833c0bdcd0aa421586ea9de01df2848b6b86`. Replayed the earlier coordinate, mask, circular and malformed-partial fixtures and ran all eight author tests successfully. Ran both full and compact CLIs on a reference of length 2,000,000,000 with two valid end-point alignments, 65 interior-clip errors and 6 end overruns. Coverage consisted of [0,2) and [1999999998,2000000000), at depth 1. Both modes returned four covered and aligned bases, identical aggregate counts and all 71 errors by kind, and exit 1. Compact mode preserved exactly the first 50 detailed diagnostics and emitted null for records. Removing the invalid lines returned 0. The reviewed ordinary CLI workflow and compact extension pass these checks.
