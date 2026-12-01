@@ -1,0 +1,14 @@
+{
+  "id":"20261201-deda2bae-P12",
+  "slot":"P12",
+  "batch_id":"20261201-deda2bae",
+  "name":"焦散光谱册",
+  "category":"A",
+  "main_user_action":"改变曲镜曲线和入射光方向，比对包络如何迁移",
+  "core_mechanism":"参数曲线法线反射、相邻光线求交和有限曝光积累",
+  "entry":"folio.py",
+  "run":"python folio.py recipes/01-perihelion.json out/first.png",
+  "demo":"editions/02-suture.webp",
+  "evidence":["evidence/v0-probe.json","evidence/v1-verify.json","evidence/triptych.jpg"],
+  "status":"V1 ready for independent review"
+}
