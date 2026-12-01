@@ -11,22 +11,31 @@ from tempfile import NamedTemporaryFile
 from zipfile import BadZipFile
 
 from gtfs import read_feed
-from report import compare, counters, interval, METRICS
+from report import calendar_drivers, compare, counters, interval, METRICS
 
 
 def print_range(pair):
     return str(pair[0]) if pair[0]==pair[1] else f'{pair[0]}..{pair[1]}'
 
 
-def render(data,ledger,form,out):
+def render(data,ledger,form,out,feed):
     a,b=data['days']
     if form=='json':
         json.dump(data,out,ensure_ascii=False,indent=2,sort_keys=True)
         out.write('\n')
         return
+    if form=='drivers':
+        fields = ['service_day','route_id','service_id','decision','weekly_active','effective_active']
+        fields += [prefix+'_'+k for prefix in ('weekly','effective') for k in ('scheduled','headway_min','headway_max')]
+        fields += ['override_delta_low','override_delta_high']
+        writer = csv.DictWriter(out,fields,lineterminator='\n')
+        writer.writeheader()
+        for day in dict.fromkeys([a['date'],b['date']]):
+            writer.writerows(calendar_drivers(feed,date.fromisoformat(day),data['selected_route']))
+        return
     if form=='ledger':
         fields=['report_day','service_day','route_id','service_id','calendar_rule','trip_id','kind',
-                'start','end_exclusive','headway_secs']
+                'start','end_exclusive','headway_secs','local_first','local_last']
         fields += [k+'_'+side for k in METRICS for side in ('low','high')]
         writer=csv.DictWriter(out,fields,lineterminator='\n')
         writer.writeheader()
@@ -55,14 +64,14 @@ def render(data,ledger,form,out):
     print(f"\n{'Network origins':<26}{'A':>12}{'B':>12}{'Change':>14}",file=out)
     for k,label in zip(METRICS,names):
         print(f"{label:<26}{print_range(interval(a['network'][k])):>12}{print_range(interval(b['network'][k])):>12}{print_range(data['change'][k]):>14}",file=out)
-    print(f"Routes with service origins: {a['service_routes']} → {b['service_routes']}",file=out)
+    print(f"Routes with service origins: {print_range(a['service_routes_range'])} → {print_range(b['service_routes_range'])}",file=out)
     print('\nCalendar decisions (feed service IDs)',file=out)
     for d in (a,b):
         print(d['date']+'  '+(', '.join(f'{key} [{value}]' for key,value in d['calendar'].items()) or '(none)'),file=out)
     print(f"\n{'Route ID':<18} {'Service Δ':>12} {'Civil Δ':>12}  Route name",file=out)
     for key,r in data['routes'].items():
         print(f"{key:<18} {print_range(r['change']['service']):>12} {print_range(r['change']['civil']):>12}  {r['name']}",file=out)
-    if any(row['kind']=='headway' for row in ledger):
+    if any(count['headway_max'] for day in data['days'] for count in day['network'].values()):
         print('\nRange = scheduled plus nominal headway phase bounds. See JSON/CSV for the split.',file=out)
 
 
@@ -72,7 +81,7 @@ def main():
     parser.add_argument('date_a',type=date.fromisoformat,metavar='DATE_A',help='baseline date, YYYY-MM-DD')
     parser.add_argument('date_b',type=date.fromisoformat,metavar='DATE_B',help='comparison date, YYYY-MM-DD')
     parser.add_argument('--route',help='filter using exact GTFS route_id; see IDs in the default table')
-    parser.add_argument('--format',choices=['text','json','csv','ledger'],default='text')
+    parser.add_argument('--format',choices=['text','json','csv','ledger','drivers'],default='text')
     parser.add_argument('--output',type=Path,help='save a complete report atomically (default: stdout)')
     args=parser.parse_args()
     tmp=None
@@ -80,14 +89,14 @@ def main():
         if args.output and args.feed.resolve()==args.output.resolve():
             raise ValueError('output must differ from input feed')
         feed=read_feed(args.feed)
-        data,ledger=compare(feed,args.date_a,args.date_b,args.route)
+        data,ledger=compare(feed,args.date_a,args.date_b,args.route,with_ledger=args.format=='ledger')
         if args.output:
             with NamedTemporaryFile(mode='w',encoding='utf-8',newline='',dir=args.output.parent,delete=False) as f:
                 tmp=Path(f.name)
-                render(data,ledger,args.format,f)
+                render(data,ledger,args.format,f,feed)
             os.replace(tmp,args.output)
         else:
-            render(data,ledger,args.format,sys.stdout)
+            render(data,ledger,args.format,sys.stdout,feed)
     except BrokenPipeError:
         return 0
     except (OSError, BadZipFile, ValueError, csv.Error, OverflowError, RuntimeError) as exc:

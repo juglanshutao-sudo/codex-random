@@ -2,18 +2,18 @@ import unittest
 from datetime import date
 from zoneinfo import ZoneInfo
 
-from semantics import Window, civil_slice, service_on
+from semantics import Window, civil_ranges, service_on
 
 
 class TimetableSemantics(unittest.TestCase):
     def test_passenger_midnight_and_clock_changes(self):
         ny = ZoneInfo("America/New_York")
         spring = date(2025, 3, 9)
-        self.assertEqual(civil_slice(spring, spring, ny), (3600, 86400))
+        self.assertEqual(civil_ranges(spring, spring, ny), ((3600, 86400),))
         autumn = date(2025, 11, 2)
-        self.assertEqual(civil_slice(autumn, autumn, ny), (-3600, 86400))
+        self.assertEqual(civil_ranges(autumn, autumn, ny), ((-3600, 86400),))
         brisbane = ZoneInfo("Australia/Brisbane")
-        self.assertEqual(civil_slice(date(2026, 12, 24),date(2026, 12, 25),brisbane), (86400, 172800))
+        self.assertEqual(civil_ranges(date(2026, 12, 24),date(2026, 12, 25),brisbane), ((86400, 172800),))
 
     def test_exclusive_end_and_unknown_phase(self):
         exact = Window(86390, 87001, 300, 'scheduled')
