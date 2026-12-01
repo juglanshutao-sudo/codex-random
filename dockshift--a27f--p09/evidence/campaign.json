@@ -1,0 +1,154 @@
+[
+  {
+    "shift": 1,
+    "name": "First light",
+    "certificate": {
+      "format": "dockshift-1",
+      "shift": 1,
+      "route": "RRR"
+    },
+    "route": "RRR",
+    "pushes": 3,
+    "steps": 3,
+    "explored": 17,
+    "runtimeMs": 1.898,
+    "withGatesRemoved": {
+      "pushes": 3,
+      "steps": 3
+    },
+    "verified": true
+  },
+  {
+    "shift": 2,
+    "name": "Latch lane",
+    "certificate": {
+      "format": "dockshift-1",
+      "shift": 2,
+      "route": "LURRRDRU"
+    },
+    "route": "LURRRDRU",
+    "pushes": 4,
+    "steps": 8,
+    "explored": 24,
+    "runtimeMs": 0.457,
+    "withGatesRemoved": {
+      "pushes": 4,
+      "steps": 8
+    },
+    "verified": true
+  },
+  {
+    "shift": 3,
+    "name": "Two bills",
+    "certificate": {
+      "format": "dockshift-1",
+      "shift": 3,
+      "route": "UURRRDRRUULDLDLDLUURULL"
+    },
+    "route": "UURRRDRRUULDLDLDLUURULL",
+    "pushes": 9,
+    "steps": 23,
+    "explored": 1462,
+    "runtimeMs": 16.597,
+    "withGatesRemoved": {
+      "pushes": 9,
+      "steps": 21
+    },
+    "verified": true
+  },
+  {
+    "shift": 4,
+    "name": "Turntable",
+    "certificate": {
+      "format": "dockshift-1",
+      "shift": 4,
+      "route": "LULUURRDLDLLLDLURUULLDRR"
+    },
+    "route": "LULUURRDLDLLLDLURUULLDRR",
+    "pushes": 6,
+    "steps": 24,
+    "explored": 434,
+    "runtimeMs": 3.423,
+    "withGatesRemoved": {
+      "pushes": 4,
+      "steps": 22
+    },
+    "verified": true
+  },
+  {
+    "shift": 5,
+    "name": "Cross tide",
+    "certificate": {
+      "format": "dockshift-1",
+      "shift": 5,
+      "route": "DLLLDRURDLDRUULLLLDDRULURRRURDD"
+    },
+    "route": "DLLLDRURDLDRUULLLLDDRULURRRURDD",
+    "pushes": 9,
+    "steps": 31,
+    "explored": 567,
+    "runtimeMs": 1.819,
+    "withGatesRemoved": {
+      "pushes": 7,
+      "steps": 25
+    },
+    "verified": true
+  },
+  {
+    "shift": 6,
+    "name": "Dead freight",
+    "certificate": {
+      "format": "dockshift-1",
+      "shift": 6,
+      "route": "LURURRDLLUULLDRDURRRURRDLULDRDLL"
+    },
+    "route": "LURURRDLLUULLDRDURRRURRDLULDRDLL",
+    "pushes": 12,
+    "steps": 32,
+    "explored": 2069,
+    "runtimeMs": 5.326,
+    "withGatesRemoved": {
+      "pushes": 6,
+      "steps": 20
+    },
+    "verified": true
+  },
+  {
+    "shift": 7,
+    "name": "Third watch",
+    "certificate": {
+      "format": "dockshift-1",
+      "shift": 7,
+      "route": "URRUUULDLLDLDDRUUUDDRRRUULDRDLLLLL"
+    },
+    "route": "URRUUULDLLDLDDRUUUDDRRRUULDRDLLLLL",
+    "pushes": 11,
+    "steps": 34,
+    "explored": 778,
+    "runtimeMs": 2.806,
+    "withGatesRemoved": {
+      "pushes": 11,
+      "steps": 26
+    },
+    "verified": true
+  },
+  {
+    "shift": 8,
+    "name": "Last departure",
+    "certificate": {
+      "format": "dockshift-1",
+      "shift": 8,
+      "route": "LLDDLURURRRDDLULLRRRUULDLLULLDRRDDLURURRURDDLLULLDDRU"
+    },
+    "route": "LLDDLURURRRDDLULLRRRUULDLLULLDRRDDLURURRURDDLLULLDDRU",
+    "pushes": 16,
+    "steps": 53,
+    "explored": 2362,
+    "runtimeMs": 7.245,
+    "withGatesRemoved": {
+      "pushes": 16,
+      "steps": 53
+    },
+    "verified": true
+  }
+]

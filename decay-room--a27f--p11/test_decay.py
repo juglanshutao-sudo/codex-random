@@ -1,5 +1,3 @@
-import contextlib
-import io
 import json
 import math
 from pathlib import Path
@@ -31,6 +29,32 @@ class Windows(unittest.TestCase):
         self.assertTrue(noisy['EDT']['seconds'])
         self.assertIsNone(noisy['T30']['seconds'])
         self.assertIn('noise_margin_below_10_db', noisy['T30']['reasons'])
+
+    def test_digital_padding_leaves_all_fits_unchanged(self):
+        for params in ({'noise': .014}, {}, {'duration': .12}):
+            signal = list(response(**params))
+            raw, _ = analyze(signal, 8000)
+            padded, _ = analyze(signal+[0.]*4000, 8000)
+            self.assertEqual(raw['fits'], padded['fits'])
+            self.assertEqual(raw['tail_mean_square_fs'], padded['tail_mean_square_fs'])
+            self.assertEqual(padded['excluded_trailing_zero_frames'], 4000)
+
+    def test_late_gain_fade_withholds_deep_fit(self):
+        signal = [x * 10**(-2*min(1.,max(0., (i/8000-1.02)/.06)))
+                  for i, x in enumerate(response(noise=.016))]
+        report, _ = analyze(signal, 8000)
+        self.assertGreater(report['preceding_mean_square_fs'],report['tail_mean_square_fs']*10)
+        self.assertIn('noise_margin_below_10_db', report['fits']['T20']['reasons'])
+        self.assertAlmostEqual(report['fits']['EDT']['seconds'], .6, delta=.01)
+
+    def test_quantized_zeros_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'quiet.wav'
+            write_wav(p, [response(duration=1.4)], width=2)
+            s, _ = read_channel(p, 1, 0)
+            report, _ = analyze(s,8000)
+            self.assertGreater(report['excluded_trailing_zero_frames'], 100)
+            self.assertAlmostEqual(report['fits']['T20']['seconds'], .6, places=4)
 
     def test_zero_impulse_constant(self):
         for data in ([0.]*600, [1.] + [0.]*599, [.5]*600):

@@ -62,6 +62,32 @@ class StackTests(unittest.TestCase):
         self.assertEqual(result['simulation']['accepted'],11)
         self.assertEqual(result['analytic_variance'],'0')
 
+    def test_offset_zones_and_fixed_deviation(self):
+        spec = {'name':'Offset fit','unit':'mm','acceptance':['3.91','4.13'],
+                'components':[
+                    {'name':'ledge','nominal':10,'lower_deviation':'.02','upper_deviation':'.06',
+                     'coefficient':1,'distribution':'triangular'},
+                    {'name':'shoe','nominal':3,'minus':'-.03','plus':'-.01',
+                     'coefficient':-2,'distribution':'uniform'},
+                    {'name':'datum','nominal':0,'minus':'.01','plus':'.01',
+                     'coefficient':1,'distribution':'triangular'}]}
+        model = s.parse_model(spec)
+        self.assertEqual(model.parts[0].mode, F('10.04'))
+        self.assertEqual(model.parts[2].mode, F('.01'))
+        result=s.analyze(model,500,832)
+        self.assertEqual(result['bounds']['low']['value'],'4.05')
+        self.assertEqual(result['bounds']['high']['value'],'4.13')
+        self.assertEqual(F(result['analytic_mean']),F('4.09'))
+        self.assertEqual(result['simulation']['accepted'],500)
+        for bad in [{'minus':'.02'}, {'upper_deviation':'.01'}, {'mode_deviation':0}]:
+            item=spec['components'][0]
+            original=item.copy()
+            item.update(bad)
+            with self.assertRaises(ValueError):
+                s.parse_model(spec)
+            item.clear()
+            item.update(original)
+
     def test_cli_csv(self):
         run=subprocess.run([sys.executable,'-B',str(MODEL.parents[1]/'stackscope.py'),str(MODEL),
                             '--samples','250','--format','csv'],capture_output=True,text=True,check=True)

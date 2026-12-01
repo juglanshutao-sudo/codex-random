@@ -98,16 +98,25 @@ def parse_model(raw):
         if name in names:
             raise ValueError(f'duplicate component {name}')
         names.add(name)
-        nominal, lower, upper, c = (number(item.get(k),f'{name}.{k}')
-                                    for k in ('nominal','minus','plus','coefficient'))
-        if lower > 0 or upper < 0:
-            raise ValueError(f'{name} needs minus <= 0 <= plus')
+        nominal = number(item.get('nominal'), f'{name}.nominal')
+        c = number(item.get('coefficient'), f'{name}.coefficient')
+        deviations = []
+        for explicit,legacy in [('lower_deviation','minus'),('upper_deviation','plus')]:
+            if explicit in item and legacy in item:
+                raise ValueError(f'{name} gives both {explicit} and {legacy}')
+            key = explicit if explicit in item else legacy
+            deviations.append(number(item.get(key),f'{name}.{explicit}'))
+        lower,upper = deviations
+        if lower > upper:
+            raise ValueError(f'{name} lower deviation exceeds upper deviation')
         law = item.get('distribution')
         if law not in ('uniform','triangular'):
             raise ValueError(f'{name} distribution must be uniform or triangular')
         if law == 'uniform' and 'mode_deviation' in item:
             raise ValueError(f'{name} uniform distribution has no mode')
-        mode = number(item.get('mode_deviation',0),f'{name}.mode_deviation')
+        default_mode = Fraction(0) if lower <= 0 <= upper else (lower+upper)/2
+        mode = (number(item['mode_deviation'],f'{name}.mode_deviation')
+                if 'mode_deviation' in item else default_mode)
         if not lower <= mode <= upper:
             raise ValueError(f'{name} mode outside tolerance interval')
         parts.append(Part(name,nominal,nominal+lower,nominal+upper,c,law,nominal+mode))

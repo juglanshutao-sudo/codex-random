@@ -73,7 +73,7 @@ def fit_window(atten, energy, rate, high, low, noise, active_end):
     r2 = 1 - rss/yy
     fit.update(slope_db_s=slope, intercept_db=mean_y - slope*mean_x/rate,
                r_squared=r2, rms_residual_db=math.sqrt(rss/n))
-    residual_noise = noise * (size-b)
+    residual_noise = noise * (active_end + 1 - b)
     margin = 10*math.log10(energy[b]/residual_noise) if residual_noise else None
     fit.update(endpoint_background_margin_db=margin,
                post_window_active_s=max(0, active_end-b)/rate)
@@ -94,8 +94,6 @@ def analyze(samples, rate, tail_fraction=.1):
     size = len(samples)
     if size == 0:
         raise ValueError('empty signal')
-    tail_size = max(1, math.ceil(size * tail_fraction))
-    noise = math.fsum(x*x for x in samples[-tail_size:]) / tail_size
     energy = array('d', [0]) * size
     total = 0.
     active_end = -1
@@ -106,14 +104,28 @@ def analyze(samples, rate, tail_fraction=.1):
         total += value*value
         energy[i] = total
     atten = array('d', (-10*math.log10(e/total) if e else math.inf for e in energy))
-    fits = {name: fit_window(atten, energy, rate, high, low, noise, active_end)
+    observed = active_end + 1
+    tail_size = math.ceil(observed * tail_fraction)
+    tail_start = observed - tail_size
+    noise = (math.fsum(x*x for x in samples[tail_start:observed]) / tail_size
+             if tail_size else 0.)
+    prior_start = max(0, tail_start - tail_size)
+    prior_size = tail_start - prior_start
+    prior_power = (math.fsum(x*x for x in samples[prior_start:tail_start]) / prior_size
+                   if prior_size else None)
+    guard_power = max(noise, prior_power or 0.)
+    fits = {name: fit_window(atten, energy, rate, high, low, guard_power, active_end)
             for name, (high, low) in WINDOWS.items()}
     if not total:
         for fit in fits.values():
             fit['reasons'] = ['silent_signal']
     report = dict(analysis='broadband raw Schroeder integral', duration_s=size/rate,
                   noise_tail_fraction=tail_fraction, noise_tail_samples=tail_size,
-                  tail_mean_square_fs=noise, fits=fits)
+                  observed_frames=observed, excluded_trailing_zero_frames=size-observed,
+                  noise_tail_start_relative_frame=tail_start,
+                  tail_mean_square_fs=noise, preceding_mean_square_fs=prior_power,
+                  preceding_window_start_relative_frame=prior_start,
+                  guard_mean_square_fs=guard_power, fits=fits)
     return report, atten
 
 

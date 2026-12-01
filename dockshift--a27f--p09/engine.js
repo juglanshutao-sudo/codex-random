@@ -69,12 +69,13 @@
   }
   // Reverse pulls on an empty static yard are a safe, typed lower bound.
   // A closed gate and other cargo only remove real push opportunities.
-  function pushDistances(b) {
+  function pushDistances(b,closed) {
+    const available = p => b.floor[p] && !(b.gateBit[p] & closed);
     return b.goals.map(goal=>{
       const dist=Array(b.floor.length).fill(Infinity),q=[goal]; dist[goal]=0;
       for (let head=0;head<q.length;head++) for (const v of Object.values(b.delta)) {
         const p=q[head]-v;
-        if (b.floor[p] && b.floor[p-v] && dist[p]===Infinity) {
+        if (available(p) && available(p-v) && dist[p]===Infinity) {
           dist[p]=dist[q[head]]+1; q.push(p);
         }
       }
@@ -107,7 +108,12 @@
     }
   }
   function solve(b,start=b.start,limit=180000) {
-    const dd=pushDistances(b), h=s=>s.boxes.reduce((n,p,i)=>n+dd[i][p],0);
+    const masks=new Map();
+    function h(s) {
+      if (!masks.has(s.closed)) masks.set(s.closed,pushDistances(b,s.closed));
+      const distances=masks.get(s.closed);
+      return s.boxes.reduce((n,p,i)=>n+distances[i][p],0);
+    }
     const heap=new Heap(), seen=new Map();
     let seq=0, explored=0;
     function add(s,pushes,steps,parent,dir) {

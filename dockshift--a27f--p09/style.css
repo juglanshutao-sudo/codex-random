@@ -11,3 +11,8 @@ dialog{border:1px solid var(--green);color:var(--ink);background:var(--paper);wi
 @media(max-width:670px){.head-inner{height:54px;gap:8px}.head-note{display:none}.brand{font-size:24px}.brand svg{width:32px}.outline{padding:7px 10px}.title-row{margin:16px 0 14px}.progress{gap:2px}.progress button{width:17px;height:22px;font-size:9px;padding:0}.eyebrow{font-size:9px}.work{display:flex;flex-direction:column;gap:0}.chart,.controls,.ticket{width:100%}.chart{order:0}.controls{order:1;padding:9px 0 13px;gap:3px}.ticket{order:2;display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;padding:13px 14px}.ticket-head,.ticket h2,#cargo{grid-column:1 / -1}.ticket h2{font-size:22px;margin:0}.cargo-item{padding:5px 0}.counts{grid-column:1/-1;padding:9px 0;margin:0}.counts strong{font-size:21px}.order{grid-column:1/-1}.order p{margin:2px 0 3px}.replay{margin:0}.chart-meta{padding:8px 10px}.chart-base{min-height:39px;padding:7px 10px}.manual{margin-top:14px}.pad button{width:42px;height:43px}.tools button{height:43px;padding:0 7px}.pad{gap:3px}.brand{letter-spacing:-1px}}
 @media(max-width:365px){.progress button{width:14px}.pad button{width:37px}.tools button{padding:0 5px}.ticket{gap:8px}.controls{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.driver-symbol.gate-marker{background:repeating-linear-gradient(135deg,#b2aa8d 0 4px,#e0d9b8 4px 7px);border-block:3px solid #293d34;box-shadow:0 0 0 1px #dfdcc0}
+@media(max-width:670px){.progress{display:none}.outline{min-height:44px}.log-row{min-height:46px}.pad button,.tools button,.dark,.replay{min-height:44px}}
+
+.event-line{font-size:13px;color:var(--quiet);line-height:1.4;margin:8px 0 0}

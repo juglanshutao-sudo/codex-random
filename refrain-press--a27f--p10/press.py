@@ -10,6 +10,7 @@ import sys
 import tempfile
 
 import manuscript as m
+import workshop
 
 
 def parser():
@@ -46,6 +47,11 @@ def parser():
     export = command('export','Write a new reading copy or an echo index for workshop use.')
     export.add_argument('output',type=Path)
     export.add_argument('--format',choices=['text','html','index'],required=True)
+    proof = command('proof','Create an editable UTF-8 workshop proof (tab-separated).')
+    proof.add_argument('output',type=Path)
+    collate = command('collate','Preview all workshop revisions together or apply them atomically.')
+    collate.add_argument('sheet',type=Path)
+    collate.add_argument('--apply',action='store_true',help='save the previewed changes')
     return root
 
 
@@ -112,9 +118,11 @@ def perform(args):
         m.validate(book)
         save(path,encoded(book),create=True)
         return
-    if cmd in ('read','trace','export'):
+    if cmd in ('read','trace','export','proof'):
         book=load_book(path)
-        if cmd=='read':
+        if cmd=='proof':
+            save(args.output,workshop.proof(book),create=True)
+        elif cmd=='read':
             sys.stdout.write(m.reading(book))
         elif cmd=='trace':
             rows=m.trace(book,args.target)
@@ -133,6 +141,13 @@ def perform(args):
         return
     with directory_lock(path):
         book=load_book(path)
+        if cmd=='collate':
+            result=workshop.collate(book,args.sheet.read_text(encoding='utf-8-sig'))
+            print(workshop.compare(book,result))
+            if args.apply and result!=book:
+                save(path,encoded(result))
+                print('Saved revised manuscript.')
+            return
         if cmd=='edit':
             m.revise(book,args.target,args.text)
         elif cmd=='vary':

@@ -130,7 +130,7 @@ def reading(book):
 
 def printable(book):
     title=html.escape(book['title'])
-    stanzas='\n'.join('<p class="stanza">'+'<br>\n'.join(map(html.escape,row))+'</p>' for row in verse(book))
+    stanzas='\n'.join('<p class="stanza">'+'<br>'.join(map(html.escape,row))+'</p>' for row in verse(book))
     return f'''<!doctype html>
 <html lang="{html.escape(book['language'],quote=True)}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

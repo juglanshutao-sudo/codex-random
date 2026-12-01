@@ -63,7 +63,10 @@
     }));
     DockChart.render($('yard'),b,state,direction);
     $('yard').setAttribute('aria-label','Dock plan. '+description());
-    message(txt || (done?'Cleared in '+pushes+' pushes and '+route.length+' moves.':route?'Drive the forklift to match every berth.':'Drive the orange forklift. Match each marked crate to its berth.'));
+    const teachGate=!txt && !done && !route;
+    document.querySelector('.driver-symbol').classList.toggle('gate-marker',teachGate);
+    document.querySelector('.driver-symbol').textContent=teachGate?'':'▣';
+    message(txt || (done?'Cleared in '+pushes+' pushes and '+route.length+' moves.':route?'Drive the forklift to match every berth.':'Striped gate: open now. It seals when your forklift leaves the tile.'));
   }
   function description(){
     const loc=p=>'column '+(p%b.width)+', row '+Math.floor(p/b.width);
@@ -89,6 +92,8 @@
     save();draw('Last move undone.');
   }
   function hint(){
+    document.querySelector('.driver-symbol').classList.remove('gate-marker');
+    document.querySelector('.driver-symbol').textContent='→';
     const res=Dock.solve(b,state);
     if(res.status==='limit'){message('Search limit reached. Undo or try another position.');return;}
     if(res.status==='deadlock'){message('No route from here. Undo a move or restart the shift.');return;}
@@ -108,12 +113,16 @@
       row.append(num,document.createTextNode(Yards[i].name),badge);el.append(row);
     });
   }
+  function symForPush(board,from,to){
+    const cargo=from.boxes.findIndex((pos,i)=>pos!==to.boxes[i]);
+    return symbols[board.letters[cargo]].name.toLowerCase();
+  }
   function certificate(i,seq){return JSON.stringify({format:'dockshift-1',shift:i+1,route:seq},null,2);}
   function stopPlayback(){if(playTimer!==null){clearInterval(playTimer);playTimer=null;}}
   function replayDialog(){
     const el=show('Route replay'), current=idx;
-    el.innerHTML='<p class="dialog-copy">Inspect a route one move at a time. You can paste a route certificate from any shift.</p><canvas id="mini" aria-label="Replay dock plan"></canvas><div class="review-bar"><input type="range" id="frame" min="0" value="0" aria-label="Replay move"><output id="frameNo"></output></div><div class="dlg-buttons" id="playButtons"></div><label class="route-label" for="tape">Route certificate</label><textarea id="tape" class="route-area" rows="4" spellcheck="false"></textarea><div class="dlg-buttons" id="tapeButtons"></div><p id="routeResult" class="error" role="status"></p>';
-    let viewed=current,seq=route,cursor=0,frames=[];
+    el.innerHTML='<p class="dialog-copy">Inspect a route one move at a time. You can paste a route certificate from any shift.</p><canvas id="mini" aria-label="Replay dock plan"></canvas><div class="review-bar"><input type="range" id="frame" min="0" value="0" aria-label="Replay move"><output id="frameNo"></output></div><p id="eventLine" class="event-line" aria-live="polite"></p><div class="dlg-buttons" id="playButtons"></div><label class="route-label" for="tape">Route certificate</label><textarea id="tape" class="route-area" rows="4" spellcheck="false"></textarea><div class="dlg-buttons" id="tapeButtons"></div><p id="routeResult" class="error" role="status"></p>';
+    let viewed=current,seq=route,cursor=0,frames=[],events=[];
     const frame=$('frame'),play=button('Play',()=>{
       if(playTimer!==null){stopPlayback();play.textContent='Play';return;}
       if(cursor===seq.length)cursor=0;
@@ -123,16 +132,32 @@
     });
     const stepper=(label,delta)=>button(label,()=>{stopPlayback();play.textContent='Play';cursor=Math.max(0,Math.min(seq.length,cursor+delta));showFrame();});
     const previous=stepper('← Back',-1),forward=stepper('Step →',1);
-    $('playButtons').append(previous,play,forward);
+    const nextGate=button('Next gate',()=>{
+      stopPlayback();play.textContent='Play';
+      const at=events.findIndex((event,i)=>i>cursor && event.gate);
+      if(at!==-1){cursor=at;showFrame();}
+    });
+    $('playButtons').append(previous,play,forward,nextGate);
     function showFrame(){
       frame.value=cursor;$('frameNo').textContent=cursor+' / '+seq.length;
       previous.disabled=cursor===0;forward.disabled=cursor===seq.length;play.disabled=seq.length===0;
+      nextGate.disabled=!events.some((event,i)=>i>cursor && event.gate);
+      $('eventLine').textContent=events[cursor].text;
       DockChart.render($('mini'),boards[viewed],frames[cursor],seq[cursor-1]||'R');
     }
     function load(i,s) {
       const result=decode(i,s);
       stopPlayback();play.textContent='Play';viewed=i;seq=s;cursor=0;
-      frames=[boards[i].start];for(const d of s)frames.push(Dock.move(boards[i],frames[frames.length-1],d).state);
+      frames=[boards[i].start];events=[{gate:false,text:'Departure position.'}];
+      for(const d of s) {
+        const previous=frames[frames.length-1],move=Dock.move(boards[i],previous,d);
+        const gate=move.state.closed!==previous.closed;
+        const cargo=move.push?symForPush(boards[i],previous,move.state):null;
+        let text=cargo?'Pushed '+cargo+' '+names[d]+'.':'Drove '+names[d]+'.';
+        if(gate)text+=' Gate sealed.';
+        if(Dock.won(boards[i],move.state))text+=' All cargo berthed.';
+        frames.push(move.state);events.push({gate,text});
+      }
       frame.max=seq.length;$('tape').value=certificate(i,s);showFrame();
       $('routeResult').textContent=Yards[i].name+' · '+result.pushes+' pushes · '+(result.won?'Clearance verified.':'Partial route.');
     }
