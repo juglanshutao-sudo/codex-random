@@ -1,0 +1,16 @@
+{
+  "title": "台词抽页室 · Rehearsal Sides",
+  "project_id": "20261202-18dc73-P11",
+  "batch_id": "20261202-18dc73",
+  "category": "D",
+  "owner": "/root/p11",
+  "core_mechanism": "按 Fountain 场号、角色、括注与双声部抽取排练单，仅保留相邻提示，并逐行追溯原稿。",
+  "run": "python3 sides.py inspect examples/last-ferry.fountain",
+  "demo": "demo/sides.pdf",
+  "test": "python3 -m unittest discover -s tests -v",
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "source_evidence": "research.md",
+  "claim_sequence": 924,
+  "registration_commit": "f316340"
+}

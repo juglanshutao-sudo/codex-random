@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-18dc73-P14",
+  "batch_id": "20261202-18dc73",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "听音还原旋钮",
+  "name": "听音还原旋钮",
+  "slug": "patch-by-ear",
+  "project_path": "patch-by-ear--18dc73--p14",
+  "category": "E",
+  "core_mechanism": "有标签的谐波振荡器及包络模拟，按完整预设分拆的多输出岭回归反演，独立校准的合成残差与弱谐波拒答",
+  "technical_form": "NumPy CPU 模型训练、命令行音色匹配与重合成",
+  "purpose": "帮助声音设计师从已知单声部合成音得到可继续修改的起音、释放和截止设置",
+  "main_user_action": "导入单音 WAV，试听原音与重构，调整预设重新渲染",
+  "keywords": ["sound matching", "synthesis", "inverse problem", "ridge regression", "selective prediction"],
+  "run": "python verify.py",
+  "demo": "demo/listen-A-then-B.wav",
+  "version": "1.0",
+  "status": "V1 implemented, independent review pending",
+  "evidence": ["evidence/metrics.json", "evidence/splits.csv", "evidence/held-out.csv", "evidence/counterexamples.json", "evidence/identifiability.json", "evidence/verification.txt"]
+}
