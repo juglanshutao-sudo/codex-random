@@ -84,6 +84,19 @@ class RotaTests(unittest.TestCase):
             doc=json.loads(p.read_text());doc["rows"][0]["hand"]="Lost.L";p.write_text(json.dumps(doc))
             self.assertEqual(run_cli("verify",s,p).returncode,2)
 
+    def test_csv_gives_exact_handoff_preparation(self):
+        out=run_cli("plan",ROOT/"examples/gallery.json","--format","csv")
+        rows=list(csv.DictReader(io.StringIO(out.stdout)))
+        handoff=rows[6]
+        self.assertIn("pickup_start_ms",handoff)
+        self.assertEqual([handoff[k] for k in ("bell","from_hand","hand","pickup_start_ms","change_ms","at_ms","earliest_ms")],
+                         ["G5","Bo.L","Bo.R","1030","220","1250","1250"])
+        for row in rows:
+            if row["action"]=="pickup":
+                self.assertEqual(int(row["pickup_start_ms"])+int(row["change_ms"]),int(row["at_ms"]))
+            else:
+                self.assertEqual((row["pickup_start_ms"],row["change_ms"]),("",""))
+
     def test_pinned_handoff(self):
         score=fixture([(0,100,"A"),(110,10,"A")],11)
         for n,h in zip(score['notes'],["May.L","May.R"]):n["hand"]=h

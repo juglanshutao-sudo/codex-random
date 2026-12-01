@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 
+from breath import find_breath, shifted
 from rota import parse, solve
 
 
@@ -79,15 +80,24 @@ def check(score, report, digest, budget):
     return True
 
 
+def rehearsal_rows(score, rows):
+    durations = {hand.name: hand.change for hand in score.hands}
+    for row in rows:
+        duration = durations[row["hand"]] if row["action"] == "pickup" else None
+        start = row["at_ms"] - duration if duration is not None else None
+        yield {**row, "pickup_start_ms": start, "change_ms": duration}
+
+
 def display(score,result,fmt):
     if fmt=="json":
         print(json.dumps(result,indent=2,ensure_ascii=False))
         return
     status = result["status"]
     if fmt=="csv" and status=="feasible":
-        writer = csv.DictWriter(sys.stdout,fieldnames=list(result["rows"][0]),lineterminator="\n")
+        rows = list(rehearsal_rows(score, result["rows"]))
+        writer = csv.DictWriter(sys.stdout,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader()
-        writer.writerows(result["rows"])
+        writer.writerows(rows)
         return
     stream = sys.stderr if fmt=="csv" else sys.stdout
     print(f"{score.title}  |  {status.upper()}",file=stream)
@@ -111,10 +121,10 @@ def display(score,result,fmt):
     else:
         print(f"{len(result['rows'])} strikes  |  {result['changes']} pickups after preloading\n",file=stream)
         print("ATTACK   RING ms   DAMP ms   HAND             BELL         INSTRUCTION",file=stream)
-        for r in result["rows"]:
+        for r in rehearsal_rows(score, result["rows"]):
             action=r["action"]
             if action=="pickup":
-                start=r["at_ms"]-next(h.change for h in score.hands if h.name==r["hand"])
+                start=r["pickup_start_ms"]
                 action=f"pick up at {start} ms"
                 if r["from_hand"] and r["from_hand"]!=r["hand"]:
                     action+=f" (from {r['from_hand']} via table)"
@@ -124,17 +134,33 @@ def display(score,result,fmt):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     cmds=parser.add_subparsers(dest="command",required=True)
-    for cmd in ("plan","verify"):
+    for cmd in ("plan","verify","breath"):
         sub=cmds.add_parser(cmd)
         sub.add_argument("score",type=Path)
         sub.add_argument("--budget",type=int,default=500000,help="maximum hand checks and search edges (default 500000)")
         if cmd=="verify":
             sub.add_argument("report",type=Path)
+        elif cmd=="breath":
+            sub.add_argument("--at-ms",type=int,help="delay this chord and all later attacks (default: first blocked chord)")
+            sub.add_argument("--format",choices=["json","score"],default="json")
         else:
             sub.add_argument("--format",choices=["json","chart","csv"],default="json")
     args=parser.parse_args()
     try:
         data=read_json(args.score)
+        if args.command=="breath":
+            result = find_breath(data, args.at_ms, args.budget)
+            success = result["status"] in ("repaired","already_feasible")
+            if args.format=="json":
+                print(json.dumps(result,ensure_ascii=False,indent=2))
+            elif success:
+                revised = shifted(data,result["at_ms"],result["minimum_delay_ms"])
+                print(json.dumps(revised,ensure_ascii=False,indent=2))
+            else:
+                print(f"Bell Rota: {result['status']}",file=sys.stderr)
+            if success:
+                return 0
+            return 1 if result["status"]=="unrepairable" else 3
         score=parse(data)
         digest=hashlib.sha256(canonical(data).encode()).hexdigest()
         if args.command=="verify":

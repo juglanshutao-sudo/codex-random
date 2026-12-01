@@ -57,3 +57,24 @@ JSON 与输入的规范化 SHA-256 绑定。复核命令从谱行独立重建各
 V1 将上述边界拓展至可编辑谱、持铃限制、桌面交接、最优成本、资源耗尽、失败证书、导出与复核。[独立全局枚举](tests/test_rota.py)将每次击铃的全部左右手选择组合逐一事后比对，与分层求解器核对 480 个固定种子的 1–6 击短句，包含重叠、锁手和限铃。端到端用例还覆盖改写后的谱表拒绝和毫秒精确换手。[测试记录](evidence/v1-tests.txt) · [可复核方案](evidence/gallery-plan.json) · [CSV 谱](evidence/gallery.csv)。后续由未参与实现的评审者检查。
 
 开发使用 Python 标准库、unittest、实际命令行回读，以及测试驱动和完成前验证技能。原创源码和谱例见 [MIT 许可](LICENSE)。参照材料只用作工作流程与方法对照。
+
+## 排练表中的时间
+
+`at_ms` 是指定起音，`earliest_ms` 是这个分配在设备与手限制下能起音的最早时刻，`release_ms` 是制音时刻。CSV 另有 `pickup_start_ms` 与 `change_ms`，分别为建议开始准备的时刻及此次准备持续时间。预持和沿用无需换铃，两字段留空；零耗时换铃则写 0。V2 按独立评审 R1 修正 CSV，与文本谱共用准备时间；旧版 JSON 方案仍可原样复核。G5 的一行保留 1,030 ms 开始取铃、220 ms 换铃、1,250 ms 起音和 1,550 ms 制音。[复核输入与建议](reviews/independent.md) · [7 项 V2 回归记录](evidence/v2-tests.txt)
+
+## 多给多少准备时间可以救回整段？
+
+`breath` 在一个和弦前插入整数毫秒的等待：将该和弦和所有后续起音一起推迟，保留每击的持续时间、原有铃位与锁手。已经敲响的铃仍按原定时刻制音。它针对 HMA 的小编制选曲/编配场景，比较保留分工时增加准备时间是否足以完成整个乐句。指挥可以比较多个切入点；未指定时取原谱第一个无法排出的和弦。
+
+```sh
+python bell_rota.py breath examples/crowded.json
+python bell_rota.py breath examples/crowded.json --format score > playable.json
+python bell_rota.py plan playable.json --format chart
+python bell_rota.py breath examples/crowded.json --at-ms 1250
+```
+
+拥挤谱在 720 ms 开始第二和弦。只加 49 ms，D5 与 F5 仍只能同时使用 Ada.R；加 **50 ms** 后 Bo.R 恰好能取 F5，整段 13 击可以用 8 次换铃排完。最后一条命令在较晚的切入点尝试，原来 720 ms 的冲突仍在，退出 1。[原谱与差一毫秒的证书](evidence/breath-boundary.json) · [可重新编辑的调整谱](evidence/revised-score.json) · [重排后全文谱](evidence/revised-chart.txt)
+
+对任意固定分工，增大这次延迟只会扩大跨切口的可用准备时间；同侧的相对时间保持一致。因此可行性随延迟单调。把切点推迟至早段最晚制音加全体最慢换铃时间，跨切口的时间限制对所有分工都已满足，再加时间也无法解决同侧的冲突。`saturation_ms` 给出这一充分上界。先实测上界，再二分查找第一个可行的整数毫秒，每次完整重算整段最优分工。报告包含原失败证书、差一毫秒的失败证书和成功方案的总换铃数；上界亦失败时则保留其证书。已可行的乐句需要 0 ms。耗尽单次求解预算、或最大可导出时刻限制先于上述上界时返回 3，分别标注 undetermined 或 timestamp_limit。仅当得到可行谱时才向 `--format score` 的标准输出写谱。
+
+V3 从 V1 的“在哪里排不开”延伸到“整段至少推迟多少能排开”。在拥挤例中共求解 11 次，原失败与最小成功之间得到可复查边界。独立枚举对 60 个固定种子的四击乐句逐一搜索 0–11 ms 所有延迟和所有手分工，与二分结果逐组一致。另验证移错切口、不可修复的和弦、时间戳与预算限制，导出调整谱后重新排练及复核。范围仍是单一切点，小型离线片段。[12 项 V3 测试](evidence/v3-tests.txt)
