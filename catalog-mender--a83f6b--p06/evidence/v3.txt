@@ -1,0 +1,52 @@
+GNU binary = /tmp/workflows-06/gnu/usr/bin/msgfmt library path = /tmp/workflows-06/gnu/usr/lib/x86_64-linux-gnu
+$ /tmp/workflows-06/gnu/usr/bin/msgfmt --version
+msgfmt (GNU gettext-tools) 0.23.1
+Copyright (C) 1995-2024 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Written by Ulrich Drepper.
+exit 0
+$ python3 -B -m unittest discover -s tests -v
+test_invalid_input_preserves_existing_result (test_cli.CatalogCLI.test_invalid_input_preserves_existing_result) ... ok
+test_ready_and_alias (test_cli.CatalogCLI.test_ready_and_alias) ... ok
+test_refresh_and_worklist (test_cli.CatalogCLI.test_refresh_and_worklist) ... ok
+test_duplicates_are_rejected (test_edge_cases.CatalogEdges.test_duplicates_are_rejected) ... ok
+test_empty_context_is_distinct_from_absent (test_edge_cases.CatalogEdges.test_empty_context_is_distinct_from_absent) ... ok
+test_obsolete_previous_and_multiline_survive_two_renders (test_edge_cases.CatalogEdges.test_obsolete_previous_and_multiline_survive_two_renders) ... ok
+test_sparse_overfull_and_escaped_strings (test_edge_cases.CatalogEdges.test_sparse_overfull_and_escaped_strings) ... ok
+test_bundled_product_compiles_and_reopens (test_gnu.GnuInteroperability.test_bundled_product_compiles_and_reopens) ... ok
+test_contextual_plural_change_keeps_archive_without_runtime_leak (test_gnu.GnuInteroperability.test_contextual_plural_change_keeps_archive_without_runtime_leak) ... ok
+test_contextual_plural_runtime_selects_each_form (test_gnu.GnuInteroperability.test_contextual_plural_runtime_selects_each_form) ... ok
+test_previous_id_and_flags_compile_with_source_reference (test_gnu.GnuInteroperability.test_previous_id_and_flags_compile_with_source_reference) ... ok
+test_archive_alias_cannot_collide_with_real_source_context (test_history.RevisionHandoff.test_archive_alias_cannot_collide_with_real_source_context) ... ok
+test_rename_remove_revive_and_ambiguous_return (test_history.RevisionHandoff.test_rename_remove_revive_and_ambiguous_return) ... ok
+test_exact_context_and_plural_shape (test_reconcile.TranslationCarryover.test_exact_context_and_plural_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.795s
+
+OK
+exit 0
+$ python3 -B catalog_mender.py refresh examples/messages.pot examples/pl.po -o /tmp/p06-final-vlmg43zm/reopened.po
+/tmp/p06-final-vlmg43zm/reopened.po: 4 matched, 2 new, 2 newly archived
+exit 0
+$ python3 -B catalog_mender.py audit /tmp/p06-final-vlmg43zm/reopened.po --json
+exit 1
+$ python3 -B catalog_mender.py history /tmp/p06-final-vlmg43zm/reopened.po --json
+exit 0
+All three documented example outputs are reproducible
+$ /tmp/workflows-06/gnu/usr/bin/msgfmt -o /tmp/p06-final-vlmg43zm/demo.mo /tmp/p06-final-vlmg43zm/reopened.po
+exit 0
+pgettext('action', "Open") -> Otwórz
+pgettext('status', "Open") -> Otwarte
+$ python3 -B catalog_mender.py refresh /usr/share/texlive/tlpkg/translations/messages.pot /usr/share/texlive/tlpkg/translations/pl.po -o /tmp/p06-final-vlmg43zm/reopened.po
+/tmp/p06-final-vlmg43zm/reopened.po: 401 matched, 0 new, 0 newly archived
+exit 0
+$ /tmp/workflows-06/gnu/usr/bin/msgfmt -o /tmp/p06-final-vlmg43zm/source.mo /usr/share/texlive/tlpkg/translations/pl.po
+exit 0
+$ /tmp/workflows-06/gnu/usr/bin/msgfmt -o /tmp/p06-final-vlmg43zm/refresh.mo /tmp/p06-final-vlmg43zm/reopened.po
+exit 0
+Original MO 29239 5f601786f7351159d87edec83bf1ddc4f65f3609182e3d6ea0538e86d812739c
+Refreshed MO 29239 5f601786f7351159d87edec83bf1ddc4f65f3609182e3d6ea0538e86d812739c
+TeX Live runtime Warning -> Ostrzeżenie
