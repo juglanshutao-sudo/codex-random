@@ -142,14 +142,14 @@ def card(plan):
     line(12, 23, 198, 23, .65)
     label(12, 32, f'Shortest {fmt(plan.base)} s    /    {plan.step} stop    /    '
                   f'{plan.bands} bands    /    Timer tick {fmt(plan.tick)} s', 4.3)
-    label(12, 42, 'Read your processed strip from left to right', 4.2, 700)
+    label(12, 42, 'Exposure by band (seconds), left to right', 4.2, 700)
     width = 186 / plan.bands
     for i, target in enumerate(plan.totals):
         x = 12 + i*width
         node(svg, 'rect', x=x, y=46, width=width, height=14, stroke='#333',
              stroke_width=.35, fill='white')
         label(x+width/2, 52, plan.letters[i], 4.6, 700, 'middle')
-        label(x+width/2, 57.7, fmt(target)+' s', 3.1, anchor='middle')
+        label(x+width/2, 57.7, fmt(target), 3.1, anchor='middle')
     label(12, 71, 'Lamp OFF to move the card. Cover bands from the LEFT.', 4.3, 700)
     label(12, 78, 'Dark cells = covered. White cells = open. Restart the timer for every burst.', 3.6)
     label(12, 89, 'Step', 3.3, 700)
