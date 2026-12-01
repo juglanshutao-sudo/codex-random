@@ -13,9 +13,21 @@
   "validation": "小总体穷举及配对模拟",
   "name": "纪录停时",
   "description": "实验者研究在线选任中并列评价如何改变停止策略",
-  "status": "已登记",
-  "version": "立项",
+  "status": "研发验收通过",
+  "version": "e3e2beb",
   "exploratory": true,
   "demand_evidence": [],
-  "reviewers": []
+  "reviewers": [
+    "p06",
+    "p07",
+    "p08"
+  ],
+  "run": "python secretary.py --counts 3,3,3,3 --skip 4",
+  "demo": "evidence/summary.json",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p06.md",
+    "reviews/p07.md",
+    "reviews/p08.md"
+  ]
 }
