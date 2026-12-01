@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "gedcom_version": "7.0",
+  "summary": {
+    "people": 3,
+    "families": 2,
+    "memberships": 5,
+    "reciprocal": 4,
+    "void_placeholders": 1,
+    "findings": 3
+  },
+  "findings": [
+    {
+      "code": "ANCESTRY_CYCLE",
+      "severity": "review",
+      "lines": [
+        7,
+        8,
+        12,
+        13,
+        19,
+        20,
+        23,
+        24
+      ],
+      "message": "Recorded memberships form a loop: @FDOCK@ -> @ISOL@ -> @FHILL@ -> @IREN@ -> @FDOCK@",
+      "path": [
+        "@FDOCK@",
+        "@ISOL@",
+        "@FHILL@",
+        "@IREN@",
+        "@FDOCK@"
+      ],
+      "component": [
+        "@FDOCK@",
+        "@FHILL@",
+        "@IREN@",
+        "@ISOL@"
+      ]
+    },
+    {
+      "code": "ONE_SIDED",
+      "severity": "warning",
+      "lines": [
+        16,
+        18
+      ],
+      "message": "@ITAO@ / @FDOCK@ (child): check CHIL in @FDOCK@."
+    },
+    {
+      "code": "DANGLING",
+      "severity": "error",
+      "lines": [
+        17
+      ],
+      "message": "@ITAO@ FAMS @FMISSING@ has no target record."
+    }
+  ],
+  "memberships": [
+    {
+      "person": "@IREN@",
+      "family": "@FDOCK@",
+      "role": "partner",
+      "reciprocal": true,
+      "claims": [
+        {
+          "owner": "@IREN@",
+          "tag": "FAMS",
+          "target": "@FDOCK@",
+          "line": 7
+        },
+        {
+          "owner": "@FDOCK@",
+          "tag": "HUSB",
+          "target": "@IREN@",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "person": "@IREN@",
+      "family": "@FHILL@",
+      "role": "child",
+      "reciprocal": true,
+      "claims": [
+        {
+          "owner": "@IREN@",
+          "tag": "FAMC",
+          "target": "@FHILL@",
+          "line": 8,
+          "qualifiers": [
+            {
+              "tag": "PEDI",
+              "value": "ADOPTED",
+              "line": 9
+            }
+          ]
+        },
+        {
+          "owner": "@FHILL@",
+          "tag": "CHIL",
+          "target": "@IREN@",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "person": "@ISOL@",
+      "family": "@FDOCK@",
+      "role": "child",
+      "reciprocal": true,
+      "claims": [
+        {
+          "owner": "@ISOL@",
+          "tag": "FAMC",
+          "target": "@FDOCK@",
+          "line": 12
+        },
+        {
+          "owner": "@FDOCK@",
+          "tag": "CHIL",
+          "target": "@ISOL@",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "person": "@ISOL@",
+      "family": "@FHILL@",
+      "role": "partner",
+      "reciprocal": true,
+      "claims": [
+        {
+          "owner": "@ISOL@",
+          "tag": "FAMS",
+          "target": "@FHILL@",
+          "line": 13
+        },
+        {
+          "owner": "@FHILL@",
+          "tag": "WIFE",
+          "target": "@ISOL@",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "person": "@ITAO@",
+      "family": "@FDOCK@",
+      "role": "child",
+      "reciprocal": false,
+      "claims": [
+        {
+          "owner": "@ITAO@",
+          "tag": "FAMC",
+          "target": "@FDOCK@",
+          "line": 16
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "@IREN@",
+      "kind": "INDI",
+      "line": 5
+    },
+    {
+      "id": "@ISOL@",
+      "kind": "INDI",
+      "line": 10
+    },
+    {
+      "id": "@ITAO@",
+      "kind": "INDI",
+      "line": 14
+    },
+    {
+      "id": "@FDOCK@",
+      "kind": "FAM",
+      "line": 18
+    },
+    {
+      "id": "@FHILL@",
+      "kind": "FAM",
+      "line": 22
+    }
+  ]
+}
