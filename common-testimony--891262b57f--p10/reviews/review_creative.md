@@ -32,3 +32,35 @@ At a 360 px viewport the first word cell measured 49.83 × 79.70 px. Several sou
 ## Scope and verdict
 
 **Pass for two independent selections, source-order overlay, portable manuscript, transcript and aligned digital print.** Six words per narrow row split longer words across visual lines, which makes fast rereading harder. The role views are explicit, but both participants share one browser document and can switch into each other's view. Physical mask cutting, actual printer registration and two-person interpretation were outside the test.
+
+## V3 blind visual recheck
+
+Mobile now places the current reading directly above a roomier three-column token grid. The remote writing disclosure separates ordinary manuscript actions from exchange. The preview identifies which voice is affected, distinguishing local and incoming texts and giving both position lists and an explicit keep/merge choice.
+
+## Independent release-candidate decision · 2026-12-01
+
+Pinned and actually operated `a34fa312abd21229daaba0559dbf862e4724a48f`. Original comparison revision: `fd01978db729b5bf969861e84380e2e2e5dbf56b`. Environment: Debian Linux, Chromium 156.0.8078.79 and Python 3.12. Both project snapshots were independently checked against their Git blob IDs before serving them on loopback.
+
+On the original revision, a 360 px token measured 49.83 × 79.70 px and the independent role-exchange control was absent. The new cell measured 102 × 45.41 px. I ran two isolated Chromium contexts with separate storage, opened the same exported blank source in each, selected A positions 1/10/15 and B positions 5/10/15, exported the envelopes and exchanged files both ways.
+
+A same-side envelope returned “这是当前角色的稿件”, a changed mother title returned “作品标题或角色立场不同”, and duplicate word positions returned “选词位置重复或越界”. After each refusal the host's JSON still contained `[[0,9,14],[]]`. Cancelling the valid preview also left it unchanged. Both accepted merges produced `[[0,9,14],[4,9,14]]`. Undo restored the previous B marks and redo plus refresh restored the merged state. The shared text was “先来，那晚”. In the printed masks, the windows at (108, 86.5) and (78, 101.5) mm were common and the other two windows were distinct. The project's core tests also passed token, line, title, role, validation, and idempotent merge checks.
+
+**Signed decision — pass.** Role exchange, refusal, explicit acceptance/cancellation, recovery, overlay and the digital masks work for the independently operated scenario. Two isolated contexts simulated separate devices. File transfer outside the browser, collaborative literary quality and a physical mask overlay were not measured. Independent reviewer: `/root/review_creative`, 2026-12-01.
+
+### Reproduction from the integrated project directory
+
+The same portable reviewer probe runs from either snapshot. Set `CHROMIUM` if Chromium is outside PATH. Python dependencies: `playwright`. In the following commands, the current directory is this project in a full repository clone that includes the final review, and Node is available for its supplementary checks.
+
+```sh
+probe="$PWD/reviews/creative_probe.py"
+project_dir="$(basename "$PWD")"
+repo_dir="$(git rev-parse --show-toplevel)"
+old_tree="$(mktemp -d)"
+new_tree="$(mktemp -d)"
+git -C "$repo_dir" archive "fd01978db729b5bf969861e84380e2e2e5dbf56b:$project_dir" | tar -x -C "$old_tree"
+git -C "$repo_dir" archive "a34fa312abd21229daaba0559dbf862e4724a48f:$project_dir" | tar -x -C "$new_tree"
+(cd "$old_tree" && python "$probe" --baseline)
+(cd "$new_tree" && python "$probe")
+cd "$new_tree"
+node tests/core.cjs
+```

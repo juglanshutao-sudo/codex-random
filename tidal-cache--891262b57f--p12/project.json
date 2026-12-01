@@ -11,16 +11,27 @@
   "core_mechanism": "生成可复核的潮位访问线索，以可达集合排除候选位置",
   "inputs_outputs": "谜面、潮位与探查 → 剩余位置、判定与复盘",
   "owner": "/root/p12",
-  "status": "独立评审中",
+  "status": "研发与独立评审通过",
   "exploration": false,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P12/1",
   "claim_sequence": 156,
-  "version": "V1",
-  "validated_code": "68d264ede9bda51d3662e2cd2e5d48f5f4e8a665",
+  "version": "V3",
+  "validated_code": "a34fa312abd21229daaba0559dbf862e4724a48f",
   "demo": "index.html",
-  "evidence": "evidence/browser.json",
+  "evidence": "evidence/v3/browser.json",
   "run": "Open index.html in a current browser",
-  "screenshot": "evidence/desktop.png",
-  "outcome": "三张海图的最坏调查预算为 2、3、3。公开证据相同的情况下，提示与隐藏答案无关。"
+  "screenshot": "evidence/v3/strategy.png",
+  "outcome": "三张海图的最坏调查预算为 2、3、3。公开证据相同的情况下，提示与隐藏答案无关。",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_creative",
+      "verified_revision": "a34fa312abd21229daaba0559dbf862e4724a48f",
+      "report": "reviews/review_creative.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/a34fa312abd21229daaba0559dbf862e4724a48f/tidal-cache--891262b57f--p12"
 }

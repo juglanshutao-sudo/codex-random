@@ -30,3 +30,44 @@ Supplementary `node test-optics.js` and `node test-print.js` passed 4/4 and 3/3.
 ## Finding and verdict
 
 **Open, limited to externally edited project imports.** The validator in `plate.js` accepts any finite in-range geometry, while geometry fields in `index.html` require 0.1 mm increments. In `python measure.py` I changed only `geometry.eye` to `170.05` in the valid saved file. Chromium reported `offstep 已打开原稿。 170.05 invalid step True export disabled True save disabled True`. The imported working state replaces the prior canvas while output controls silently become unavailable. Entering a supported eye height resolves the state. Align the validator with the UI's numeric precision and reject with a specific message before replacing a working draft, or permit the supported continuous values throughout. An ordinary UI-produced file round-tripped successfully. **Pass for the mirror geometry, in-browser drawing, normal save/open and digital A4 output.** The fractional import boundary is open pending author correction and a pinned recheck.
+
+## V3 blind visual recheck
+
+The operated proof shows the composed drawing and displaced-eye view side by side. The signed displacement, reset, save-preview action and different-color count sit together. The mobile crop shows the same control stack below the proof. Opposite signed PNGs show noticeably different positions of both bird and sun.
+
+## Independent release-candidate decision · 2026-12-01
+
+Pinned and actually operated `a34fa312abd21229daaba0559dbf862e4724a48f`. Original comparison revision: `70940070d533321ddadbba0cf9fa910128fac7f8`. Environment: Debian Linux, Chromium 156.0.8078.79 and Python 3.12. Both project snapshots were independently checked against their Git blob IDs before serving them on loopback.
+
+I reopened the original revision and reproduced the exact finding from above. The 170.05 mm eye height imported but returned `stepMismatch True save False export False`. In the new revision the same JSON, including the signature “review <A> & B”, returned `stepMismatch False save True export True`. The saved JSON exactly matched the input.
+
+I generated a signed artwork SVG and four actual PNGs from the updated displaced-eye tool. An independent Python computation normalized the ray from each eye position, intersected the finite cylinder, reflected the direction around its surface normal, intersected the sheet, and classified the point against all four oriented half-planes of each colored quadrilateral in the exported SVG. No project optics or layout function ran in this oracle. The comparison used all 2,400 logical cell centers per PNG.
+
+| Eye shift (mm) | PNG vs independent oracle mismatches | Cells different from source | Visible ink cells |
+| ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 566 |
+| −30 | 0 | 304 | 567 |
+| +17 | 0 | 175 | 566 |
+| +30 | 0 | 300 | 565 |
+
+Reset returned the slider to zero and the SVG exported after all preview changes was byte-identical to the original signed sheet. `node test-view.js` also passed. This independently checks 9,600 cell centers, including an intermediate displacement outside the supplied demonstration images. It does not test every subcell sample or the optics of a manufactured mirror.
+
+**Signed decision — pass; original fractional-import finding closed.** Import, save, export and preview accept the tested continuous input; the signed offset predicts distinct views of one fixed sheet. Physical readability, cylinder alignment and print calibration remain unmeasured. Independent reviewer: `/root/review_creative`, 2026-12-01.
+
+### Reproduction from the integrated project directory
+
+The same portable reviewer probe runs from either snapshot. Set `CHROMIUM` if Chromium is outside PATH. Python dependencies: `playwright numpy Pillow`. In the following commands, the current directory is this project in a full repository clone that includes the final review, and Node is available for its supplementary checks.
+
+```sh
+probe="$PWD/reviews/creative_probe.py"
+project_dir="$(basename "$PWD")"
+repo_dir="$(git rev-parse --show-toplevel)"
+old_tree="$(mktemp -d)"
+new_tree="$(mktemp -d)"
+git -C "$repo_dir" archive "70940070d533321ddadbba0cf9fa910128fac7f8:$project_dir" | tar -x -C "$old_tree"
+git -C "$repo_dir" archive "a34fa312abd21229daaba0559dbf862e4724a48f:$project_dir" | tar -x -C "$new_tree"
+(cd "$old_tree" && python "$probe" --baseline)
+(cd "$new_tree" && python "$probe")
+cd "$new_tree"
+node test-view.js
+```

@@ -4,11 +4,11 @@
 
 ## 视觉与交互作品（1）
 
-- [把一拍借给我](../../borrow-a-beat--891262b57f--p09/) · 待独立评审。互补击拍的 hocket 分配，以独立练习声部和合演校核展示节奏 [体验](../../borrow-a-beat--891262b57f--p09/index.html)
+- [把一拍借给我](../../borrow-a-beat--891262b57f--p09/) · 研发与独立评审通过。互补击拍的 hocket 分配，以独立练习声部和合演校核展示节奏 [体验](../../borrow-a-beat--891262b57f--p09/index.html) [审查](../../borrow-a-beat--891262b57f--p09/reviews/README.md)
 
 ## 完整游戏（1）
 
-- [退潮以后](../../tidal-cache--891262b57f--p12/) · 独立评审中。生成可复核的潮位访问线索，以可达集合排除候选位置 [体验](../../tidal-cache--891262b57f--p12/index.html)
+- [退潮以后](../../tidal-cache--891262b57f--p12/) · 研发与独立评审通过。生成可复核的潮位访问线索，以可达集合排除候选位置 [体验](../../tidal-cache--891262b57f--p12/index.html) [审查](../../tidal-cache--891262b57f--p12/reviews/README.md)
 
 ## 实用独立软件（4）
 
@@ -19,8 +19,8 @@
 
 ## 创作工具（2）
 
-- [同页异供](../../common-testimony--891262b57f--p10/) · 独立评审中。两组遮罩作用于相同词位，导出对读文本及交集 [体验](../../common-testimony--891262b57f--p10/index.html)
-- [柱镜画室](../../mirror-annulus--891262b57f--p11/) · 独立评审中。按眼点与圆柱反射几何把反射图像投回纸平面，以正向重建验证有效域 [体验](../../mirror-annulus--891262b57f--p11/index.html)
+- [同页异供](../../common-testimony--891262b57f--p10/) · 研发与独立评审通过。两组遮罩作用于相同词位，导出对读文本及交集 [体验](../../common-testimony--891262b57f--p10/index.html) [审查](../../common-testimony--891262b57f--p10/reviews/README.md)
+- [柱镜画室](../../mirror-annulus--891262b57f--p11/) · 研发与独立评审通过。按眼点与圆柱反射几何把反射图像投回纸平面，以正向重建验证有效域 [体验](../../mirror-annulus--891262b57f--p11/index.html) [审查](../../mirror-annulus--891262b57f--p11/reviews/README.md)
 
 ## 工程与科研（4）
 

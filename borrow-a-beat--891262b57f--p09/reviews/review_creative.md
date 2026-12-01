@@ -30,3 +30,35 @@ In a separate Chromium page for each downloaded part, printing produced one A4 p
 ## Scope and verdict
 
 **Pass for digital score editing, reversible transfer, audition, project round-trip and downloadable rehearsal materials.** On the illustration all attack markers ride the warm-colored strand across its crossings. The grid's shape and performer legend give a clearer account of ownership. Physical duet coordination and timbre audibility in a room require listeners. The exports were decoded digitally in a muted headless Chromium environment.
+
+## V3 blind visual recheck
+
+The mobile score now gives each beat its own row. Diamonds ride the light thread and circles ride the orange one. The new four-round exercise explains demonstration, quiet following, substitution and comparison; the current round is also printed in words during the exercise.
+
+## Independent release-candidate decision · 2026-12-01
+
+Pinned and actually operated `a34fa312abd21229daaba0559dbf862e4724a48f`. Original comparison revision: `fd01978db729b5bf969861e84380e2e2e5dbf56b`. Environment: Debian Linux, Chromium 156.0.8078.79 and Python 3.12. Both project snapshots were independently checked against their Git blob IDs before serving them on loopback.
+
+I revisited the exact earlier revision. At 360 px the first hit button was 35.875 × 45 px and there was no relay control. The updated button measured 65.25 × 44 px. The previously misleading cover diamonds now visibly follow the light strand.
+
+For a new counterexample I imported a 150 BPM bar with A only on the first sixteenth and B only on the last, selected B as the performer, and waited for the third round to appear during live playback. The instruction said “第 4 拍 a（第 16 格）”. I downloaded the rehearsal ZIP through the UI. Python's independent WAV reader found 176,400 stereo frames at 22,050 Hz. The B-channel peaks, by round, were **13,162, 3,290, 0, 13,162**. Each sample of the partner channel matched the demonstration throughout every round. All target samples agreed with gains 1, 0.25, 0 and 1 to within one integer count. The first B attack in each round was at sample **68,355, 103,635, 138,915, 174,195**, equal to the independently calculated final subdivision. Four count-in entries preceded the eight musical cues. The project's 32 relay cases also passed, including 45 and 200 BPM, a dense bar, a final-subdivision entry and an entirely resting part.
+
+**Signed decision — pass.** The new practice recording implements the demonstrated, quieter, absent and restored target voice while preserving the accompanying performer. This is digital signal and interface verification. No physical performer study was conducted. Independent reviewer: `/root/review_creative`, 2026-12-01.
+
+### Reproduction from the integrated project directory
+
+The same portable reviewer probe runs from either snapshot. Set `CHROMIUM` if Chromium is outside PATH. Python dependencies: `playwright numpy`. In the following commands, the current directory is this project in a full repository clone that includes the final review, and Node is available for its supplementary checks.
+
+```sh
+probe="$PWD/reviews/creative_probe.py"
+project_dir="$(basename "$PWD")"
+repo_dir="$(git rev-parse --show-toplevel)"
+old_tree="$(mktemp -d)"
+new_tree="$(mktemp -d)"
+git -C "$repo_dir" archive "fd01978db729b5bf969861e84380e2e2e5dbf56b:$project_dir" | tar -x -C "$old_tree"
+git -C "$repo_dir" archive "a34fa312abd21229daaba0559dbf862e4724a48f:$project_dir" | tar -x -C "$new_tree"
+(cd "$old_tree" && python "$probe" --baseline)
+(cd "$new_tree" && python "$probe")
+cd "$new_tree"
+node tests/relay.js
+```
