@@ -1,0 +1,257 @@
+{
+  "schema": "cf-seams/1",
+  "resolution": "microsecond (ties to even)",
+  "status": "ordered",
+  "step_microseconds": 21600000000,
+  "files": [
+    {
+      "file": "examples/air-north.nc",
+      "format": "NETCDF3_CLASSIC",
+      "units": "hours since 1800-01-01",
+      "declared_calendar": "standard",
+      "calendar": "standard",
+      "coordinate": "time",
+      "bounds": null,
+      "variables_read": [
+        "time"
+      ]
+    },
+    {
+      "file": "examples/air-south.nc",
+      "format": "NETCDF3_CLASSIC",
+      "units": "hours since 1800-01-01",
+      "declared_calendar": "standard",
+      "calendar": "standard",
+      "coordinate": "time",
+      "bounds": null,
+      "variables_read": [
+        "time"
+      ]
+    }
+  ],
+  "errors": [],
+  "issues": [],
+  "groups": [
+    {
+      "calendar": "standard",
+      "rows": [
+        {
+          "source": [
+            "examples/air-north.nc",
+            0
+          ],
+          "time": "2013-01-01T00:00:00",
+          "raw": 1867128.0,
+          "raw_bounds": null
+        },
+        {
+          "source": [
+            "examples/air-north.nc",
+            1
+          ],
+          "time": "2013-01-01T06:00:00",
+          "raw": 1867134.0,
+          "raw_bounds": null
+        },
+        {
+          "source": [
+            "examples/air-north.nc",
+            2
+          ],
+          "time": "2013-01-01T12:00:00",
+          "raw": 1867140.0,
+          "raw_bounds": null
+        },
+        {
+          "source": [
+            "examples/air-north.nc",
+            3
+          ],
+          "time": "2013-01-01T18:00:00",
+          "raw": 1867146.0,
+          "raw_bounds": null
+        },
+        {
+          "source": [
+            "examples/air-south.nc",
+            0
+          ],
+          "time": "2013-01-02T00:00:00",
+          "raw": 1867152.0,
+          "raw_bounds": null
+        },
+        {
+          "source": [
+            "examples/air-south.nc",
+            1
+          ],
+          "time": "2013-01-02T06:00:00",
+          "raw": 1867158.0,
+          "raw_bounds": null
+        },
+        {
+          "source": [
+            "examples/air-south.nc",
+            2
+          ],
+          "time": "2013-01-02T12:00:00",
+          "raw": 1867164.0,
+          "raw_bounds": null
+        },
+        {
+          "source": [
+            "examples/air-south.nc",
+            3
+          ],
+          "time": "2013-01-02T18:00:00",
+          "raw": 1867170.0,
+          "raw_bounds": null
+        }
+      ],
+      "coverage": [],
+      "duplicates": [],
+      "spacing": [
+        {
+          "seconds": 21600,
+          "left_sources": [
+            [
+              "examples/air-north.nc",
+              0
+            ]
+          ],
+          "right_sources": [
+            [
+              "examples/air-north.nc",
+              1
+            ]
+          ]
+        },
+        {
+          "seconds": 21600,
+          "left_sources": [
+            [
+              "examples/air-north.nc",
+              1
+            ]
+          ],
+          "right_sources": [
+            [
+              "examples/air-north.nc",
+              2
+            ]
+          ]
+        },
+        {
+          "seconds": 21600,
+          "left_sources": [
+            [
+              "examples/air-north.nc",
+              2
+            ]
+          ],
+          "right_sources": [
+            [
+              "examples/air-north.nc",
+              3
+            ]
+          ]
+        },
+        {
+          "seconds": 21600,
+          "left_sources": [
+            [
+              "examples/air-north.nc",
+              3
+            ]
+          ],
+          "right_sources": [
+            [
+              "examples/air-south.nc",
+              0
+            ]
+          ]
+        },
+        {
+          "seconds": 21600,
+          "left_sources": [
+            [
+              "examples/air-south.nc",
+              0
+            ]
+          ],
+          "right_sources": [
+            [
+              "examples/air-south.nc",
+              1
+            ]
+          ]
+        },
+        {
+          "seconds": 21600,
+          "left_sources": [
+            [
+              "examples/air-south.nc",
+              1
+            ]
+          ],
+          "right_sources": [
+            [
+              "examples/air-south.nc",
+              2
+            ]
+          ]
+        },
+        {
+          "seconds": 21600,
+          "left_sources": [
+            [
+              "examples/air-south.nc",
+              2
+            ]
+          ],
+          "right_sources": [
+            [
+              "examples/air-south.nc",
+              3
+            ]
+          ]
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "safe_order": [
+    [
+      "examples/air-north.nc",
+      0
+    ],
+    [
+      "examples/air-north.nc",
+      1
+    ],
+    [
+      "examples/air-north.nc",
+      2
+    ],
+    [
+      "examples/air-north.nc",
+      3
+    ],
+    [
+      "examples/air-south.nc",
+      0
+    ],
+    [
+      "examples/air-south.nc",
+      1
+    ],
+    [
+      "examples/air-south.nc",
+      2
+    ],
+    [
+      "examples/air-south.nc",
+      3
+    ]
+  ]
+}
