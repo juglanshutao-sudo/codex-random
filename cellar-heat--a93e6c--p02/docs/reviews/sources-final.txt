@@ -1,0 +1,98 @@
++ set -e
++ python -B -m unittest -v
+test_full_matrix_and_split (test_conduction.ConductionTests.test_full_matrix_and_split) ... ok
+test_independent_shooting_for_robin_boundaries (test_conduction.ConductionTests.test_independent_shooting_for_robin_boundaries) ... ok
+test_invalid_inputs (test_conduction.ConductionTests.test_invalid_inputs) ... ok
+test_one_cell_is_2r1c (test_conduction.ConductionTests.test_one_cell_is_2r1c) ... ok
+test_period_crossing (test_conduction.ConductionTests.test_period_crossing) ... ok
+test_series_resistance (test_conduction.ConductionTests.test_series_resistance) ... ok
+test_surface_closed_form (test_conduction.ConductionTests.test_surface_closed_form) ... ok
+test_cli_domain_and_user_resolution (test_diagnostics.RevisionTests.test_cli_domain_and_user_resolution) ... ok
+test_independent_roots_for_fixed_surfaces_and_mixed_boundary (test_diagnostics.RevisionTests.test_independent_roots_for_fixed_surfaces_and_mixed_boundary) ... ok
+test_low_frequency_reference_and_film_dominated_grid (test_diagnostics.RevisionTests.test_low_frequency_reference_and_film_dominated_grid) ... ok
+test_thresholds_and_nonmonotone_counterexample (test_diagnostics.RevisionTests.test_thresholds_and_nonmonotone_counterexample) ... ok
+test_unfolding_multiple_turns (test_diagnostics.RevisionTests.test_unfolding_multiple_turns) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.474s
+
+OK
++ export MPLCONFIGDIR=/tmp/a93e6c-rsources-mpl
++ MPLCONFIGDIR=/tmp/a93e6c-rsources-mpl
++ python -B study.py --out /tmp/a93e6c-rsources-final-heat
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Rows read back: 144. Cases: 18. FV rows: 108.
+128-cell maximum complex relative error: 0.200529%.
+128-cell maximum lag error / period: 0.021403%.
+Fine-grid failures: 0. Maximum energy-balance residual: 2.716e-15.
+Order for 0.18 m / 24 h / air films, 32→64 and 64→128: 1.99953, 1.99988.
+2R1C cases within joint 10% amplitude and 2%-of-period peak tolerance: 6 / 18.
++ python -B diagnostics.py --out /tmp/a93e6c-rsources-final-heat
+Read back 25 teaching thresholds and 164 frequency samples.
+Modal product: 1024 eigenvalues; max phase interval width 0.000183596 rad; max log-attenuation interval width 1.4424e-06.
+Shortest period 0.5 h: folded 0.545959 cycles, continued 3.545959 cycles.
++ python -B case.py --thickness .36 --period .5 --flux-resolution .001
+Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.36 m | Period 0.5 h | U 1.4925 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum    1.4847e-09    0.00000     0.2730             0.000      0.0000
+2R1C          0.0047759    0.00320     0.1247     321670762.783     -0.1482
+FV(64)        1.202e-09    0.00000     0.2543           -19.039     -0.0187
+Reference amplitude 1.48471e-09 W/m² is below the specified resolution 0.001 W/m²; peak timing is unresolved at that resolution.
+FV storage balance residual 6.21e-16; lag refers to a single cycle.
++ cmp /tmp/a93e6c-rsources-final-heat/responses.csv evidence/v3/responses.csv
++ cmp /tmp/a93e6c-rsources-final-heat/phase-sweep.csv evidence/v3/phase-sweep.csv
++ cmp /tmp/a93e6c-rsources-final-heat/thresholds.csv evidence/v3/thresholds.csv
++ PYTHONPATH=.
++ python -B /tmp/a93e6c-rsources-p02.py
+film reversal 0.04 0.13 |H|,lag 1.4613369021709268 5.348784479186117
+film reversal 0.13 0.04 |H|,lag 1.4613369021709268 5.348784479186117
+amp and phase cutoffs [%] 10 2 accepted 6 of 18
+amp and phase cutoffs [%] 11 2 accepted 6 of 18
+amp and phase cutoffs [%] 10 2.5 accepted 6 of 18
+amp and phase cutoffs [%] 11 2.5 accepted 7 of 18
+amp and phase cutoffs [%] 5 1 accepted 6 of 18
+amp and phase cutoffs [%] 15 3 accepted 9 of 18
+amp and phase cutoffs [%] 20 4 accepted 10 of 18
+heavy surface 6 2.1938 36.5628
+heavy surface 24 -3.7778 15.7409
+heavy surface 168 4.0557 2.4141
+heavy air-film 6 1.3664 22.7735
+heavy air-film 24 -5.9724 24.8848
+heavy air-film 168 0.8126 0.4837
++ PYTHONPATH=.
++ python -B /tmp/a93e6c-rsources-final-probe-p02.py
+cutoffs (%): 5.0 1.0 passes 6
+cutoffs (%): 10.0 2.0 passes 6
+cutoffs (%): 11.0 2.5 passes 7
+cutoffs (%): 15.0 3.0 passes 9
+independent analytic phase branch vs CSV in cycles: 164 max discrepancy 8.881784197001252e-16 last 3.5459586123510958
+Final archive integrity verified against ba1cfdb0518f93a053353281649110ea3180b521: 35 tracked blobs.
