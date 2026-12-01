@@ -1,0 +1,1542 @@
+{
+  "method": "leave-one-group-out",
+  "n": 54,
+  "accepted": 31,
+  "correct_accepted": 31,
+  "majority_correct": 18,
+  "rows": [
+    {
+      "path": "incoming/agency/receipt-2017.pdf",
+      "group": "agency",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.213591,
+      "margin": 0.155562,
+      "unknown": [
+        "dir=agency"
+      ],
+      "evidence": [
+        [
+          "stem=receipt",
+          0.151956
+        ],
+        [
+          "dir=incoming",
+          0.002567
+        ],
+        [
+          "ext=pdf",
+          0.001039
+        ]
+      ]
+    },
+    {
+      "path": "incoming/agency/invoice-2018.pdf",
+      "group": "agency",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": "Accounts",
+      "reason": "accepted",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.65923,
+      "margin": 0.585265,
+      "unknown": [
+        "dir=agency"
+      ],
+      "evidence": [
+        [
+          "stem=invoice",
+          0.580669
+        ],
+        [
+          "dir=incoming",
+          0.003271
+        ],
+        [
+          "ext=pdf",
+          0.001325
+        ]
+      ]
+    },
+    {
+      "path": "incoming/agency/remittance-2019.pdf",
+      "group": "agency",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.395813,
+      "margin": 0.023157,
+      "unknown": [
+        "dir=agency",
+        "stem=remittance"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.016482
+        ],
+        [
+          "ext=pdf",
+          0.006675
+        ]
+      ]
+    },
+    {
+      "path": "incoming/agency/agenda-2017.pdf",
+      "group": "agency",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.321848,
+      "margin": 0.253702,
+      "unknown": [
+        "dir=agency"
+      ],
+      "evidence": [
+        [
+          "stem=agenda",
+          0.259022
+        ],
+        [
+          "dir=incoming",
+          -0.003787
+        ],
+        [
+          "ext=pdf",
+          -0.001533
+        ]
+      ]
+    },
+    {
+      "path": "incoming/agency/minutes-2018.pdf",
+      "group": "agency",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.696888,
+      "margin": 0.613813,
+      "unknown": [
+        "dir=agency"
+      ],
+      "evidence": [
+        [
+          "stem=minutes",
+          0.620298
+        ],
+        [
+          "dir=incoming",
+          -0.004616
+        ],
+        [
+          "ext=pdf",
+          -0.001869
+        ]
+      ]
+    },
+    {
+      "path": "incoming/agency/discussion-2019.pdf",
+      "group": "agency",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.395813,
+      "margin": 0.023157,
+      "unknown": [
+        "dir=agency",
+        "stem=discussion"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.016482
+        ],
+        [
+          "ext=pdf",
+          0.006675
+        ]
+      ]
+    },
+    {
+      "path": "incoming/agency/artwork-2017.pdf",
+      "group": "agency",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.331135,
+      "margin": 0.262989,
+      "unknown": [
+        "dir=agency"
+      ],
+      "evidence": [
+        [
+          "stem=artwork",
+          0.266976
+        ],
+        [
+          "dir=incoming",
+          -0.002838
+        ],
+        [
+          "ext=pdf",
+          -0.001149
+        ]
+      ]
+    },
+    {
+      "path": "incoming/agency/proof-2018.pdf",
+      "group": "agency",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.331135,
+      "margin": 0.262989,
+      "unknown": [
+        "dir=agency"
+      ],
+      "evidence": [
+        [
+          "stem=proof",
+          0.266976
+        ],
+        [
+          "dir=incoming",
+          -0.002838
+        ],
+        [
+          "ext=pdf",
+          -0.001149
+        ]
+      ]
+    },
+    {
+      "path": "incoming/agency/sketch-2019.pdf",
+      "group": "agency",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.592524,
+      "margin": 0.513963,
+      "unknown": [
+        "dir=agency"
+      ],
+      "evidence": [
+        [
+          "stem=sketch",
+          0.518559
+        ],
+        [
+          "dir=incoming",
+          -0.003271
+        ],
+        [
+          "ext=pdf",
+          -0.001325
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/scan-2017.pdf",
+      "group": "box",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Meetings",
+      "similarity": 0.376106,
+      "margin": 0.011188,
+      "unknown": [
+        "dir=box",
+        "stem=scan"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.007963
+        ],
+        [
+          "ext=pdf",
+          0.003225
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/slip-2018.pdf",
+      "group": "box",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Meetings",
+      "similarity": 0.376106,
+      "margin": 0.011188,
+      "unknown": [
+        "dir=box",
+        "stem=slip"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.007963
+        ],
+        [
+          "ext=pdf",
+          0.003225
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/payment-2019.pdf",
+      "group": "box",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Accounts",
+      "runner_up": "Meetings",
+      "similarity": 0.198379,
+      "margin": 0.141555,
+      "unknown": [
+        "dir=box"
+      ],
+      "evidence": [
+        [
+          "stem=payment",
+          0.139813
+        ],
+        [
+          "dir=incoming",
+          0.00124
+        ],
+        [
+          "ext=pdf",
+          0.000502
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/session-2017.pdf",
+      "group": "box",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Meetings",
+      "similarity": 0.376106,
+      "margin": 0.011188,
+      "unknown": [
+        "dir=box",
+        "stem=session"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.007963
+        ],
+        [
+          "ext=pdf",
+          0.003225
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/recap-2018.pdf",
+      "group": "box",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.321852,
+      "margin": 0.2571,
+      "unknown": [
+        "dir=box"
+      ],
+      "evidence": [
+        [
+          "stem=recap",
+          0.259026
+        ],
+        [
+          "dir=incoming",
+          -0.001371
+        ],
+        [
+          "ext=pdf",
+          -0.000555
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/minutes-2019.pdf",
+      "group": "box",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.696898,
+      "margin": 0.617959,
+      "unknown": [
+        "dir=box"
+      ],
+      "evidence": [
+        [
+          "stem=minutes",
+          0.620307
+        ],
+        [
+          "dir=incoming",
+          -0.001671
+        ],
+        [
+          "ext=pdf",
+          -0.000677
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/proof-2017.pdf",
+      "group": "box",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.316398,
+      "margin": 0.251645,
+      "unknown": [
+        "dir=box"
+      ],
+      "evidence": [
+        [
+          "stem=proof",
+          0.254101
+        ],
+        [
+          "dir=incoming",
+          -0.001748
+        ],
+        [
+          "ext=pdf",
+          -0.000708
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/palette-2018.pdf",
+      "group": "box",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.185503,
+      "margin": 0.126937,
+      "unknown": [
+        "dir=box"
+      ],
+      "evidence": [
+        [
+          "stem=palette",
+          0.129159
+        ],
+        [
+          "dir=incoming",
+          -0.001581
+        ],
+        [
+          "ext=pdf",
+          -0.00064
+        ]
+      ]
+    },
+    {
+      "path": "incoming/box/vector-2019.pdf",
+      "group": "box",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.316398,
+      "margin": 0.251645,
+      "unknown": [
+        "dir=box"
+      ],
+      "evidence": [
+        [
+          "stem=vector",
+          0.254101
+        ],
+        [
+          "dir=incoming",
+          -0.001748
+        ],
+        [
+          "ext=pdf",
+          -0.000708
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/invoice-2017.pdf",
+      "group": "lab",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": "Accounts",
+      "reason": "accepted",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.659245,
+      "margin": 0.586051,
+      "unknown": [
+        "dir=lab"
+      ],
+      "evidence": [
+        [
+          "stem=invoice",
+          0.580682
+        ],
+        [
+          "dir=incoming",
+          0.003822
+        ],
+        [
+          "ext=pdf",
+          0.001548
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/voucher-2018.pdf",
+      "group": "lab",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.213596,
+      "margin": 0.156172,
+      "unknown": [
+        "dir=lab"
+      ],
+      "evidence": [
+        [
+          "stem=voucher",
+          0.15196
+        ],
+        [
+          "dir=incoming",
+          0.002998
+        ],
+        [
+          "ext=pdf",
+          0.001214
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/budget-2019.pdf",
+      "group": "lab",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.395823,
+      "margin": 0.027051,
+      "unknown": [
+        "dir=lab",
+        "stem=budget"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.019254
+        ],
+        [
+          "ext=pdf",
+          0.007797
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/minutes-2017.pdf",
+      "group": "lab",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.710062,
+      "margin": 0.626984,
+      "unknown": [
+        "dir=lab"
+      ],
+      "evidence": [
+        [
+          "stem=minutes",
+          0.632774
+        ],
+        [
+          "dir=incoming",
+          -0.004121
+        ],
+        [
+          "ext=pdf",
+          -0.001669
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/recap-2018.pdf",
+      "group": "lab",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.32763,
+      "margin": 0.259482,
+      "unknown": [
+        "dir=lab"
+      ],
+      "evidence": [
+        [
+          "stem=recap",
+          0.264232
+        ],
+        [
+          "dir=incoming",
+          -0.00338
+        ],
+        [
+          "ext=pdf",
+          -0.001369
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/council-2019.pdf",
+      "group": "lab",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.191649,
+      "margin": 0.130012,
+      "unknown": [
+        "dir=lab"
+      ],
+      "evidence": [
+        [
+          "stem=council",
+          0.134308
+        ],
+        [
+          "dir=incoming",
+          -0.003057
+        ],
+        [
+          "ext=pdf",
+          -0.001238
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/sketch-2017.pdf",
+      "group": "lab",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.582307,
+      "margin": 0.503744,
+      "unknown": [
+        "dir=lab"
+      ],
+      "evidence": [
+        [
+          "stem=sketch",
+          0.509113
+        ],
+        [
+          "dir=incoming",
+          -0.003822
+        ],
+        [
+          "ext=pdf",
+          -0.001548
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/vector-2018.pdf",
+      "group": "lab",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.325603,
+      "margin": 0.257455,
+      "unknown": [
+        "dir=lab"
+      ],
+      "evidence": [
+        [
+          "stem=vector",
+          0.262112
+        ],
+        [
+          "dir=incoming",
+          -0.003315
+        ],
+        [
+          "ext=pdf",
+          -0.001342
+        ]
+      ]
+    },
+    {
+      "path": "incoming/lab/drawing-2019.pdf",
+      "group": "lab",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.190655,
+      "margin": 0.129018,
+      "unknown": [
+        "dir=lab"
+      ],
+      "evidence": [
+        [
+          "stem=drawing",
+          0.133231
+        ],
+        [
+          "dir=incoming",
+          -0.002998
+        ],
+        [
+          "ext=pdf",
+          -0.001214
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/bill-2017.pdf",
+      "group": "press",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.395813,
+      "margin": 0.027029,
+      "unknown": [
+        "dir=press",
+        "stem=bill"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.019238
+        ],
+        [
+          "ext=pdf",
+          0.007791
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/receipt-2018.pdf",
+      "group": "press",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.213591,
+      "margin": 0.156165,
+      "unknown": [
+        "dir=press"
+      ],
+      "evidence": [
+        [
+          "stem=receipt",
+          0.151956
+        ],
+        [
+          "dir=incoming",
+          0.002996
+        ],
+        [
+          "ext=pdf",
+          0.001213
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/invoice-2019.pdf",
+      "group": "press",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": "Accounts",
+      "reason": "accepted",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.65923,
+      "margin": 0.586033,
+      "unknown": [
+        "dir=press"
+      ],
+      "evidence": [
+        [
+          "stem=invoice",
+          0.580669
+        ],
+        [
+          "dir=incoming",
+          0.003818
+        ],
+        [
+          "ext=pdf",
+          0.001546
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/council-2017.pdf",
+      "group": "press",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.185688,
+      "margin": 0.124053,
+      "unknown": [
+        "dir=press"
+      ],
+      "evidence": [
+        [
+          "stem=council",
+          0.1294
+        ],
+        [
+          "dir=incoming",
+          -0.003806
+        ],
+        [
+          "ext=pdf",
+          -0.001541
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/minutes-2018.pdf",
+      "group": "press",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.685521,
+      "margin": 0.602445,
+      "unknown": [
+        "dir=press"
+      ],
+      "evidence": [
+        [
+          "stem=minutes",
+          0.609654
+        ],
+        [
+          "dir=incoming",
+          -0.00513
+        ],
+        [
+          "ext=pdf",
+          -0.002078
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/motion-2019.pdf",
+      "group": "press",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.395813,
+      "margin": 0.027029,
+      "unknown": [
+        "dir=press",
+        "stem=motion"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.019238
+        ],
+        [
+          "ext=pdf",
+          0.007791
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/drawing-2017.pdf",
+      "group": "press",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.190661,
+      "margin": 0.129026,
+      "unknown": [
+        "dir=press"
+      ],
+      "evidence": [
+        [
+          "stem=drawing",
+          0.133235
+        ],
+        [
+          "dir=incoming",
+          -0.002996
+        ],
+        [
+          "ext=pdf",
+          -0.001213
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/sketch-2018.pdf",
+      "group": "press",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.582327,
+      "margin": 0.503766,
+      "unknown": [
+        "dir=press"
+      ],
+      "evidence": [
+        [
+          "stem=sketch",
+          0.50913
+        ],
+        [
+          "dir=incoming",
+          -0.003818
+        ],
+        [
+          "ext=pdf",
+          -0.001546
+        ]
+      ]
+    },
+    {
+      "path": "incoming/press/artwork-2019.pdf",
+      "group": "press",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.325614,
+      "margin": 0.257468,
+      "unknown": [
+        "dir=press"
+      ],
+      "evidence": [
+        [
+          "stem=artwork",
+          0.262122
+        ],
+        [
+          "dir=incoming",
+          -0.003312
+        ],
+        [
+          "ext=pdf",
+          -0.001341
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/invoice-2017.pdf",
+      "group": "studio",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": "Accounts",
+      "reason": "accepted",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.643709,
+      "margin": 0.569744,
+      "unknown": [
+        "dir=studio"
+      ],
+      "evidence": [
+        [
+          "stem=invoice",
+          0.566223
+        ],
+        [
+          "dir=incoming",
+          0.002506
+        ],
+        [
+          "ext=pdf",
+          0.001015
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/fee-2018.pdf",
+      "group": "studio",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.390395,
+      "margin": 0.017739,
+      "unknown": [
+        "dir=studio",
+        "stem=fee"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.012626
+        ],
+        [
+          "ext=pdf",
+          0.005113
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/shipment-2019.pdf",
+      "group": "studio",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.390395,
+      "margin": 0.017739,
+      "unknown": [
+        "dir=studio",
+        "stem=shipment"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.012626
+        ],
+        [
+          "ext=pdf",
+          0.005113
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/minutes-2017.pdf",
+      "group": "studio",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.696888,
+      "margin": 0.61495,
+      "unknown": [
+        "dir=studio"
+      ],
+      "evidence": [
+        [
+          "stem=minutes",
+          0.620298
+        ],
+        [
+          "dir=incoming",
+          -0.003807
+        ],
+        [
+          "ext=pdf",
+          -0.001542
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/agenda-2018.pdf",
+      "group": "studio",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.321848,
+      "margin": 0.254635,
+      "unknown": [
+        "dir=studio"
+      ],
+      "evidence": [
+        [
+          "stem=agenda",
+          0.259022
+        ],
+        [
+          "dir=incoming",
+          -0.003123
+        ],
+        [
+          "ext=pdf",
+          -0.001265
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/committee-2019.pdf",
+      "group": "studio",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "no known filename word",
+      "top": "Accounts",
+      "runner_up": "Design",
+      "similarity": 0.390395,
+      "margin": 0.017739,
+      "unknown": [
+        "dir=studio",
+        "stem=committee"
+      ],
+      "evidence": [
+        [
+          "dir=incoming",
+          0.012626
+        ],
+        [
+          "ext=pdf",
+          0.005113
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/sketch-2017.pdf",
+      "group": "studio",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.592524,
+      "margin": 0.515038,
+      "unknown": [
+        "dir=studio"
+      ],
+      "evidence": [
+        [
+          "stem=sketch",
+          0.518559
+        ],
+        [
+          "dir=incoming",
+          -0.002506
+        ],
+        [
+          "ext=pdf",
+          -0.001015
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/proof-2018.pdf",
+      "group": "studio",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.331135,
+      "margin": 0.263922,
+      "unknown": [
+        "dir=studio"
+      ],
+      "evidence": [
+        [
+          "stem=proof",
+          0.266976
+        ],
+        [
+          "dir=incoming",
+          -0.002174
+        ],
+        [
+          "ext=pdf",
+          -0.00088
+        ]
+      ]
+    },
+    {
+      "path": "incoming/studio/artwork-2019.pdf",
+      "group": "studio",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.331135,
+      "margin": 0.263922,
+      "unknown": [
+        "dir=studio"
+      ],
+      "evidence": [
+        [
+          "stem=artwork",
+          0.266976
+        ],
+        [
+          "dir=incoming",
+          -0.002174
+        ],
+        [
+          "ext=pdf",
+          -0.00088
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/voucher-2017.pdf",
+      "group": "workshop",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Accounts",
+      "runner_up": "Meetings",
+      "similarity": 0.218594,
+      "margin": 0.160637,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=voucher",
+          0.156032
+        ],
+        [
+          "dir=incoming",
+          0.003277
+        ],
+        [
+          "ext=pdf",
+          0.001327
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/payment-2018.pdf",
+      "group": "workshop",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Accounts",
+      "runner_up": "Meetings",
+      "similarity": 0.218594,
+      "margin": 0.160637,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=payment",
+          0.156032
+        ],
+        [
+          "dir=incoming",
+          0.003277
+        ],
+        [
+          "ext=pdf",
+          0.001327
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/invoice-2019.pdf",
+      "group": "workshop",
+      "label": "Accounts",
+      "majority": "Accounts",
+      "suggestion": "Accounts",
+      "reason": "accepted",
+      "top": "Accounts",
+      "runner_up": "Meetings",
+      "similarity": 0.675987,
+      "margin": 0.602113,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=invoice",
+          0.596244
+        ],
+        [
+          "dir=incoming",
+          0.004178
+        ],
+        [
+          "ext=pdf",
+          0.001692
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/recap-2017.pdf",
+      "group": "workshop",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.333292,
+      "margin": 0.264121,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=recap",
+          0.269212
+        ],
+        [
+          "dir=incoming",
+          -0.003624
+        ],
+        [
+          "ext=pdf",
+          -0.001467
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/agenda-2018.pdf",
+      "group": "workshop",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.333292,
+      "margin": 0.264121,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=agenda",
+          0.269212
+        ],
+        [
+          "dir=incoming",
+          -0.003624
+        ],
+        [
+          "ext=pdf",
+          -0.001467
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/minutes-2019.pdf",
+      "group": "workshop",
+      "label": "Meetings",
+      "majority": "Accounts",
+      "suggestion": "Meetings",
+      "reason": "accepted",
+      "top": "Meetings",
+      "runner_up": "Accounts",
+      "similarity": 0.72282,
+      "margin": 0.638495,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=minutes",
+          0.644701
+        ],
+        [
+          "dir=incoming",
+          -0.004418
+        ],
+        [
+          "ext=pdf",
+          -0.001789
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/vector-2017.pdf",
+      "group": "workshop",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.325594,
+      "margin": 0.256423,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=vector",
+          0.262105
+        ],
+        [
+          "dir=incoming",
+          -0.004045
+        ],
+        [
+          "ext=pdf",
+          -0.001638
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/sketch-2018.pdf",
+      "group": "workshop",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": "Design",
+      "reason": "accepted",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.582291,
+      "margin": 0.502548,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=sketch",
+          0.509099
+        ],
+        [
+          "dir=incoming",
+          -0.004663
+        ],
+        [
+          "ext=pdf",
+          -0.001888
+        ]
+      ]
+    },
+    {
+      "path": "incoming/workshop/palette-2019.pdf",
+      "group": "workshop",
+      "label": "Design",
+      "majority": "Accounts",
+      "suggestion": null,
+      "reason": "low similarity",
+      "top": "Design",
+      "runner_up": "Accounts",
+      "similarity": 0.19065,
+      "margin": 0.128087,
+      "unknown": [
+        "dir=workshop"
+      ],
+      "evidence": [
+        [
+          "stem=palette",
+          0.133227
+        ],
+        [
+          "dir=incoming",
+          -0.003658
+        ],
+        [
+          "ext=pdf",
+          -0.001481
+        ]
+      ]
+    }
+  ]
+}
