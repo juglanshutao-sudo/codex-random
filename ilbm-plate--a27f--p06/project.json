@@ -1,12 +1,39 @@
 {
-  "batch_id": "20261201-a27f6d49", "project_id": "P06",
-  "title": "ILBM Plate · 位平面复原台", "path": "ilbm-plate--a27f--p06",
-  "category": "C", "purpose": "从经典 Amiga 索引色图像复原原调色板 RGB、透明模板及其逐行存储来源",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "P06",
+  "title": "ILBM Plate · 位平面复原台",
+  "path": "ilbm-plate--a27f--p06",
+  "category": "C",
+  "purpose": "从经典 Amiga 索引色图像复原原调色板 RGB、透明模板及其逐行存储来源",
   "main_user_action": "选择单张 ILBM，通过命令行导出 PPM、PBM 与清单，按源偏移复查",
   "core_mechanism": "解析 IFF FORM、逐平面行解包 ByteRun1，重组索引与显式或索引透明度",
-  "technical_form": "Python 标准库命令行", "keywords": ["ILBM","ByteRun1","Amiga","数字档案","调色板","遮罩"],
-  "owner": "/root/p06", "entrypoint": "python3 plate.py --help",
+  "technical_form": "Python 标准库命令行",
+  "keywords": [
+    "ILBM",
+    "ByteRun1",
+    "Amiga",
+    "数字档案",
+    "调色板",
+    "遮罩"
+  ],
+  "owner": "/root/p06",
+  "entrypoint": "python3 plate.py --help",
   "preview": "evidence/headland-proof.png",
-  "evidence": ["evidence/v0.txt","evidence/v1-tests.txt","evidence/v1.sha256","evidence/interop.json","docs/iterations.md"],
-  "status": "V1 实现并完成外部解码比对", "review_status": "等待独立审查"
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1.sha256",
+    "evidence/interop.json",
+    "docs/iterations.md",
+    "docs/review.md",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3.sha256",
+    "evidence/trace-pair.json",
+    "evidence/lighthouse-pixel.json"
+  ],
+  "status": "V3 逐像素追溯和复验完成",
+  "review_status": "V2/V3 等待独立复验",
+  "version": "V3",
+  "inspection_command": "python3 trace.py SOURCE BUNDLE X Y"
 }

@@ -61,6 +61,12 @@ class ExportTests(unittest.TestCase):
                 self.assertIn(message,r.stderr)
                 self.assertFalse(d.exists())
 
+    def test_dynamic_ham_marker_refuses_even_with_static_header(self):
+        result, destination = self.convert(make(bytes(24), extra=chunk(b"DYCP", b"")))
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("DYCP", result.stderr)
+        self.assertFalse(destination.exists())
+
     def test_existing_export_is_preserved(self):
         r,d=self.convert(calibration())
         self.assertEqual(r.returncode,0,r.stderr)
