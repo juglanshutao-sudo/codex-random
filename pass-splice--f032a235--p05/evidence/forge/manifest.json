@@ -1,0 +1,70 @@
+{
+  "well": "FORGE 78B-32",
+  "datum": "KB",
+  "depth_unit": "M",
+  "grid": null,
+  "channels": [
+    {
+      "name": "gamma",
+      "unit": "GAPI",
+      "priority": [
+        {
+          "source": "main",
+          "curve": "GR_STGC"
+        },
+        {
+          "source": "repeat",
+          "curve": "GR_STGC"
+        }
+      ]
+    },
+    {
+      "name": "caliper",
+      "unit": "MM",
+      "priority": [
+        {
+          "source": "repeat",
+          "curve": "CALI"
+        },
+        {
+          "source": "main",
+          "curve": "CALI"
+        }
+      ]
+    },
+    {
+      "name": "crossplot_porosity",
+      "unit": "%",
+      "priority": [
+        {
+          "source": "main",
+          "curve": "PHIX"
+        },
+        {
+          "source": "repeat",
+          "curve": "PHIX"
+        }
+      ]
+    }
+  ],
+  "depth_rows": 12,
+  "events": {
+    "conflict": 18,
+    "fallback": 2,
+    "no_source": 12
+  },
+  "inputs": {
+    "main": {
+      "file": "main.las",
+      "sha256": "ded5f2c5b354ba6839467e97b4996256f32fdcd174dd476e6786a11183dc58ee",
+      "rows": 12,
+      "LAS_NULL": "-999.25"
+    },
+    "repeat": {
+      "file": "repeat.las",
+      "sha256": "89ad8e6817f59825b012a52f56ac1544a449900ba1f234cca332333a0dc3c97f",
+      "rows": 10,
+      "LAS_NULL": "-999.25"
+    }
+  }
+}
