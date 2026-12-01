@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P05",
+  "slot": "P05",
+  "name": "Join Quota",
+  "category": "C",
+  "path": "join-quota--7e32a9--p05",
+  "purpose": "在执行 CSV 等值连接前计算行数和核对膨胀见证",
+  "mechanism": "按复合键分别聚合并精确计算乘积，再用数据库实际连接复核",
+  "keywords": ["CSV", "equijoin", "cardinality", "CLI", "quota"],
+  "status": "in_review",
+  "version": "0.1.0",
+  "entrypoint": "join_quota.py",
+  "references": [
+    "https://dplyr.tidyverse.org/reference/mutate-joins.html",
+    "https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join.html",
+    "https://pandas.pydata.org/docs/reference/api/pandas.merge.html"
+  ],
+  "evidence": ["evidence/v0-red.txt", "evidence/v1.txt", "evidence/example.json"]
+}

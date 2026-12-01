@@ -1,0 +1,47 @@
+{
+  "row_counts": {
+    "inner": 7,
+    "left": 9,
+    "right": 9,
+    "full": 11
+  },
+  "selected_join": "left",
+  "selected_rows": 9,
+  "left": {
+    "rows": 5,
+    "matched": 3,
+    "unmatched": 2,
+    "null_key_rows": 1
+  },
+  "right": {
+    "rows": 6,
+    "matched": 4,
+    "unmatched": 2,
+    "null_key_rows": 1
+  },
+  "shared_keys": 2,
+  "many_to_many_keys": 1,
+  "extra_rows_vs_larger_groups": 3,
+  "witnesses": [
+    {
+      "key": [
+        "A",
+        "East"
+      ],
+      "left": 2,
+      "right": 3,
+      "output_rows": 6,
+      "extra_rows_vs_larger_group": 3
+    }
+  ],
+  "schema_version": 1,
+  "keys": [
+    "account=customer",
+    "region=market"
+  ],
+  "nulls": "never",
+  "normalize": "exact",
+  "separator": "comma",
+  "max_rows": 8,
+  "quota_exceeded": true
+}
