@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P09",
+  "slot": "P09",
+  "name": "Lumen Rake",
+  "summary": "从配光测量积分各角区光通量。LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications.",
+  "category": "C",
+  "purpose": "Lighting designers comparing luminaire output by zone",
+  "main_user_action": "Read a Type C photometry file and integrate its measured intensity into zonal lumens",
+  "core_mechanism": "LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications",
+  "inputs_outputs": "IES distribution to zonal flux and ledger",
+  "path": "lumen-rake--e903cee0--p09",
+  "owner": "/root/p09",
+  "status": "独立审查中",
+  "research": false,
+  "claim_sequence": 217,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "b23fc3bf99fc30e4516a018f668b3787594b6859",
+  "demo": "evidence/gallery-ledger.json",
+  "evidence": "evidence/ledalite-comparison.json",
+  "iterations": "docs/iterations.md",
+  "demand_evidence": "docs/brief.md",
+  "run": "python lumen_rake.py examples/gallery-pendant.ies --zones 0,90,180",
+  "checks": [
+    "python -B -m unittest discover -s tests -v",
+    "python checks/v0.py"
+  ]
+}

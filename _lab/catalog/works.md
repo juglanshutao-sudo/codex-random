@@ -6,6 +6,12 @@
 
 - [Bell Orchard](../../bell-orchard--e903cee0--p05/README.md) （独立审查中） 从回声重建钟声乐谱。Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules. [体验](../../bell-orchard--e903cee0--p05/index.html) [验证](../../bell-orchard--e903cee0--p05/evidence/v1-desktop.png)
 
+## 实用软件（2）
+
+- [Lumen Rake](../../lumen-rake--e903cee0--p09/README.md) （独立审查中） 从配光测量积分各角区光通量。LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications. [体验](../../lumen-rake--e903cee0--p09/evidence/gallery-ledger.json) [验证](../../lumen-rake--e903cee0--p09/evidence/ledalite-comparison.json)
+
+- [Marc Folio](../../marc-folio--e903cee0--p10/README.md) （独立审查中） 可逆编辑 MARC21 二进制书目记录。ISO2709 leader/directory framing and byte offsets with ordered repeated fields and subfields in UTF-8. [体验](../../marc-folio--e903cee0--p10/evidence/demo.json) [验证](../../marc-folio--e903cee0--p10/evidence/layout.jsonl)
+
 ## 创作工具（1）
 
 - [Reed Atlas](../../reed-atlas--e903cee0--p06/README.md) （独立审查中） 把 ABC 旋律编成哨笛指法谱与 MIDI。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI. [体验](../../reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg) [验证](../../reed-atlas--e903cee0--p06/evidence/estuary.ogg)

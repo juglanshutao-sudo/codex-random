@@ -1,6 +1,6 @@
 # 自主研发实验室 · 20261201-e903cee0
 
-[规范登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-e903cee0) · [16 项立项目标](candidates.json) · [另行比较的候选](alternatives.json) · [历史与新作目录](../../catalog/works.md)
+[规范登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-e903cee0) · [16 项立项目标](candidates.json) · [另行比较的候选](alternatives.json) · [历史与新作目录](https://github.com/juglanshutao-sudo/codex-random/blob/main/_lab/catalog/README.md)
 
 初始基线为 main 的 36bfbe02b95d71303c9b3cf0722eaac99f820d70。实际读取根说明书 0—15 节与附录 C，按需查看资源附录，执行第 0.1 节启动委托。工作树独立，最初空索引由本次 no-checkout clone 产生；检出后核对未夹入用户改动。已有项目中局部 AGENTS.md 位于其他项目内，本批不修改它们。
 
@@ -24,8 +24,8 @@
 | P06 | [Reed Atlas](../../../reed-atlas--e903cee0--p06/README.md) | D | 把 ABC 旋律编成哨笛指法谱与 MIDI | V1 已保存，审查中 | [打开](../../../reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg) | — |
 | P07 | Cue Loom | C | 按多个同步点校准字幕时轴 | 已登记 | — | — |
 | P08 | Axis Cabinet | C | 读出可变字体的轴、命名实例与坐标 | 已登记 | — | — |
-| P09 | Lumen Rake | C | 从配光测量积分各角区光通量 | 已登记 | — | — |
-| P10 | Marc Folio | C | 可逆编辑 MARC21 二进制书目记录 | 已登记 | — | — |
+| P09 | [Lumen Rake](../../../lumen-rake--e903cee0--p09/README.md) | C | 从配光测量积分各角区光通量 | V1 已保存，审查中 | [打开](../../../lumen-rake--e903cee0--p09/evidence/gallery-ledger.json) | — |
+| P10 | [Marc Folio](../../../marc-folio--e903cee0--p10/README.md) | C | 可逆编辑 MARC21 二进制书目记录 | V1 已保存，审查中 | [打开](../../../marc-folio--e903cee0--p10/evidence/demo.json) | — |
 | P11 | Cycle Cast | E | 在时间留出集检验自行车需求预测 | 已登记 | — | — |
 | P12 | Fivefold Press | A | 用五组网格制作非周期菱形版画 | 已登记 | — | — |
 | P13 | Version Cairn | G | 给出依赖版本解或最小冲突证据 | 已登记 | — | — |

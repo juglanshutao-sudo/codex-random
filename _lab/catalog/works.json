@@ -306,6 +306,36 @@
     "links": {}
   },
   {
+    "path": "lumen-rake--e903cee0--p09",
+    "title": "Lumen Rake",
+    "category": "C",
+    "description": "从配光测量积分各角区光通量。LM-63 angle symmetries and solid-angle quadrature with explicit axisymmetric/quarter/half/full classifications.",
+    "status": "独立审查中",
+    "source": "lumen-rake--e903cee0--p09/project.json",
+    "source_sha256": "381fc449a864f4699d87a5dc01cf6ae592b817e47a0904675cd6859e4de72bc9",
+    "readme": "lumen-rake--e903cee0--p09/README.md",
+    "links": {
+      "demo": "lumen-rake--e903cee0--p09/evidence/gallery-ledger.json",
+      "evidence": "lumen-rake--e903cee0--p09/evidence/ledalite-comparison.json"
+    },
+    "project_id": "20261201-e903cee0-P09"
+  },
+  {
+    "path": "marc-folio--e903cee0--p10",
+    "title": "Marc Folio",
+    "category": "C",
+    "description": "可逆编辑 MARC21 二进制书目记录。ISO2709 leader/directory framing and byte offsets with ordered repeated fields and subfields in UTF-8.",
+    "status": "独立审查中",
+    "source": "marc-folio--e903cee0--p10/project.json",
+    "source_sha256": "3ade56e851dd3e82cfa135035ad17523a26f6bc1cc32f06d52397d88c50dfd78",
+    "readme": "marc-folio--e903cee0--p10/README.md",
+    "links": {
+      "demo": "marc-folio--e903cee0--p10/evidence/demo.json",
+      "evidence": "marc-folio--e903cee0--p10/evidence/layout.jsonl"
+    },
+    "project_id": "20261201-e903cee0-P10"
+  },
+  {
     "path": "mispick",
     "title": "错综 · Mispick",
     "category": "legacy",
