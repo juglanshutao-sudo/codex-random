@@ -1,0 +1,86 @@
+{
+  "rows": 1323,
+  "shape_tolerance": 1e-12,
+  "shape": {
+    "linear": {
+      "trials": 441,
+      "escaped": 0,
+      "reversed": 0,
+      "max_escape": 0.0,
+      "max_drawdown": 0.0
+    },
+    "pchip": {
+      "trials": 441,
+      "escaped": 0,
+      "reversed": 0,
+      "max_escape": 2.220446049250313e-16,
+      "max_drawdown": 0.0
+    },
+    "natural": {
+      "trials": 441,
+      "escaped": 244,
+      "reversed": 244,
+      "max_escape": 0.14002995716247257,
+      "max_drawdown": 0.15780760390490833
+    }
+  },
+  "H1_supported_in_design": true,
+  "H2_supported_in_design": true,
+  "H2_cells": [
+    {
+      "n": 6,
+      "jitter": 0.2,
+      "natural_median_rms": 0.0009356540710334964,
+      "pchip_median_rms": 0.005688182101307805,
+      "natural_lower": true
+    },
+    {
+      "n": 6,
+      "jitter": 0.45,
+      "natural_median_rms": 0.002029450819285107,
+      "pchip_median_rms": 0.0061231237847790485,
+      "natural_lower": true
+    },
+    {
+      "n": 10,
+      "jitter": 0.2,
+      "natural_median_rms": 7.450719887910947e-05,
+      "pchip_median_rms": 0.001104495327066501,
+      "natural_lower": true
+    },
+    {
+      "n": 10,
+      "jitter": 0.45,
+      "natural_median_rms": 0.0001798274101544639,
+      "pchip_median_rms": 0.0016613449760417033,
+      "natural_lower": true
+    },
+    {
+      "n": 18,
+      "jitter": 0.2,
+      "natural_median_rms": 6.059439536501025e-06,
+      "pchip_median_rms": 0.00016598097712002945,
+      "natural_lower": true
+    },
+    {
+      "n": 18,
+      "jitter": 0.45,
+      "natural_median_rms": 1.489034743641039e-05,
+      "pchip_median_rms": 0.00034484726242406177,
+      "natural_lower": true
+    }
+  ],
+  "largest_plateau_escape": {
+    "truth": "plateau",
+    "n": 6,
+    "jitter": 0.45,
+    "seed": 8,
+    "method": "natural",
+    "rms": 0.0687179359230345,
+    "escape": 0.14002995716247257,
+    "escape_x": 0.674592370124501,
+    "drawdown": 0.15780760390490833,
+    "peak_x": 0.674592370124501,
+    "trough_x": 0.9145168312006882
+  }
+}
