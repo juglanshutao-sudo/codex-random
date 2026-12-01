@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 
-from PIL import Image
+from PIL import Image, PngImagePlugin
 
 ROOT = Path(__file__).resolve().parent
 
@@ -79,6 +79,28 @@ def main():
         cli("band",wd/"a.json",wd/"long.json","hold","--every",5000)
         cli("export",wd/"long.json",wd/"too-many",success=False)
         assert not (wd/"too-many").exists()
+        note = PngImagePlugin.PngInfo()
+        note.add_text("comment", "artist note")
+        note.add_text("Author", "studio")
+        for w,h in [(4,2),(65535,1),(1,65535),(65536,1),(1,65536)]:
+            item = f"{w}x{h}"
+            src = Image.new("P",(w,h),1)
+            src.putpalette(bytes([1,2,3,250,249,248]))
+            src.save(wd/(item+".png"), pnginfo=note)
+            project = wd/(item+".json")
+            cli("new",wd/(item+".png"),project,"--title",item)
+            cli("frame",project,wd/(item+"-preview.png"),0)
+            with Image.open(wd/(item+"-preview.png")) as preview:
+                assert preview.size == (w,h) and preview.convert("RGB").getpixel((0,0)) == (250,249,248)
+            destination = wd/item
+            if max(w,h) <= 65535:
+                cli("export",project,destination)
+                inspect(project,destination,1)
+                assert b"artist note" not in (destination/"loop.gif").read_bytes()
+            else:
+                assert "65535" in cli("export",project,destination,success=False).stderr
+                assert not destination.exists()
+    print("OK annotated source normalized; GIF axis limits checked at 65535/65536 in each orientation; PNG previews retained")
     print("OK original: 24 × 80 ms; 360 × 202; every PNG index and palette, every GIF RGB tick and delay")
     print("OK reopened revision: reverse stride -2, three-tick hold and phase -1; 12 ticks, wrap ±12")
     print("OK six-color fixture: 10 visually identical ticks preserved; paused phase; overlap, output and cycle limits")

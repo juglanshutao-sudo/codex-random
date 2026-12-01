@@ -27,8 +27,10 @@ def source(path):
             raise ValueError("source needs an opaque palette (remove the tRNS chunk)")
         if image.width*image.height > 4_000_000:
             raise ValueError("source exceeds 4 million pixels")
-        raster = image.copy()
         palette = bytes(image.getpalette("RGB"))
+        # Start a new canvas: PNG author notes must not become GIF control extensions.
+        raster = Image.frombytes("P", image.size, image.tobytes())
+        raster.putpalette(palette)
     if raster.getextrema()[1] >= len(palette)//3:
         raise ValueError("pixel index outside the PNG palette")
     return raster, palette
@@ -137,6 +139,8 @@ def compressed_indices(raster):
 
 
 def export(doc,raster,palette,target):
+    if max(raster.size) > 65535:
+        raise ValueError("GIF width and height must each be <= 65535; use frame for single PNG output")
     manifest=summary(doc,raster,palette)
     period=manifest["period_ticks"]
     if period>4096 or period*raster.width*raster.height>180_000_000:
