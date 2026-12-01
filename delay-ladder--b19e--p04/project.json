@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P04",
+  "slot": "P04",
+  "title": "Delay Ladder",
+  "category": "F",
+  "project_path": "delay-ladder--b19e--p04",
+  "owner": "/root/p04",
+  "purpose": "评估芯片互连教学中使用一阶矩估算门限延迟的条件",
+  "main_user_action": "改变无源 RC 梯形网络电阻电容，比较瞬态半幅时刻",
+  "core_mechanism": "Elmore 一阶矩传播与阶跃半幅过零时间对照并分析极点分布",
+  "inputs_outputs": "电阻、电容→节点延迟、基线误差与条件扫描",
+  "distinct_from_related_projects": "current-weave 比较稳态电流，本项按瞬态阈值定义延迟",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "f008c93d58c271018547e4f63fbf8e570e899c83",
+  "research": true,
+  "demo": "evidence/v1/result.png"
+}

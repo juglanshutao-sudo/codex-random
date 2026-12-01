@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P03",
+  "slot": "P03",
+  "title": "Gibbs Margin",
+  "category": "F",
+  "project_path": "gibbs-margin--b19e--p03",
+  "owner": "/root/p03",
+  "purpose": "研究带限逼近间断时的过冲与边界宽度",
+  "main_user_action": "对同一周期信号按相同谐波预算作比较",
+  "core_mechanism": "普通傅里叶截断与 Fejér 加权抑制振铃，比较过冲和跃变宽度",
+  "inputs_outputs": "解析周期信号→近似剖面、过冲、宽度与平滑信号损失",
+  "distinct_from_related_projects": "foldback-bench 比较重采样，本项比较间断的频谱求和",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "321021b52156c79e8bd92de99945d899042fdfae",
+  "research": true,
+  "demo": "evidence/step-response.png"
+}

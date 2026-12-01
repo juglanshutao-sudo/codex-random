@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P02",
+  "slot": "P02",
+  "title": "Rack Reuse",
+  "category": "G",
+  "project_path": "rack-reuse--b19e--p02",
+  "owner": "/root/p02",
+  "purpose": "研究缓存容量按字节计的对象工作负荷",
+  "main_user_action": "导入跟踪或生成负载，扫描容量和对象分布",
+  "core_mechanism": "按单位大小收益进行带老化的驱逐，与字节容量相同的 LRU 配对",
+  "inputs_outputs": "对象键和字节数→命中字节、请求指标与反例",
+  "distinct_from_related_projects": "scan-gate 研究准入历史跨扫描恢复，本项比较变长对象驱逐和字节命中",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "8a5c5533d2f8d3689f9cae7dd06a2fc24e2c7201",
+  "research": true,
+  "demo": "evidence/v1/runs.csv"
+}

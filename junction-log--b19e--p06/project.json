@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P06",
+  "slot": "P06",
+  "title": "Junction Log",
+  "category": "C",
+  "project_path": "junction-log--b19e--p06",
+  "owner": "/root/p06",
+  "purpose": "热电偶记录仪用户将毫伏差及冷端测温转换为热端温度",
+  "main_user_action": "导入测量日志并逐行核对参考结点补偿",
+  "core_mechanism": "用 type K ITS-90 正向函数将冷端温度转等效电势，相加后求单调反解",
+  "inputs_outputs": "差分 mV 和冷端摄氏度→热端温度、补偿分解、量程诊断",
+  "distinct_from_related_projects": "其他批规范化微波 S 参数，本项核对可溯源热电偶转换",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "7bc379b3a2eb7da27acf774323efcd6b67044730",
+  "research": false,
+  "demo": "evidence/sample-audit.csv"
+}

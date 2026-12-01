@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P01",
+  "slot": "P01",
+  "title": "Drift Null",
+  "category": "F",
+  "project_path": "drift-null--b19e--p01",
+  "owner": "/root/p01",
+  "purpose": "研究含频率漂移的振荡器稳定度评估",
+  "main_user_action": "加入一次或二次频率趋势，观察不同阶差分",
+  "core_mechanism": "以 Hadamard 三阶相位差与 Allan 二阶相位差的趋势消除阶数及含噪响应作配对试验",
+  "inputs_outputs": "相位或频率序列→漂移泄漏、估计误差与反例",
+  "distinct_from_related_projects": "clock-scatter 对照重叠与不重叠，本项固定重叠方式比较消失矩阶数",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "75f714fb4590bba721feed01706f93f44f6c025b",
+  "research": true,
+  "demo": "evidence/study/summary.csv"
+}

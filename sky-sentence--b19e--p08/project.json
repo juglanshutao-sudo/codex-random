@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P08",
+  "slot": "P08",
+  "title": "Sky Sentence",
+  "category": "C",
+  "project_path": "sky-sentence--b19e--p08",
+  "owner": "/root/p08",
+  "purpose": "GNSS 观测者整理接收机的可见卫星日志",
+  "main_user_action": "重组逐条 NMEA GSV 并标记不完整周期",
+  "core_mechanism": "按 talker/signal、序号及时间分组重组多句观测",
+  "inputs_outputs": "NMEA 流→可见卫星快照、缺页和校验异常",
+  "distinct_from_related_projects": "nmea-fixbook 配对 GGA/RMC 位置，本项重组 GSV 单星数据扫描周期",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "db3b70f680fa6ad61581f6cae91ce053020d0b0c",
+  "research": false,
+  "demo": "evidence/v1-trimble.jsonl"
+}
