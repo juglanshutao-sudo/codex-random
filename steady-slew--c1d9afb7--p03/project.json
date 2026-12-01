@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-c1d9afb7-P03",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P03",
+  "title": "饱和之后 · Steady Slew",
+  "category": "F",
+  "owner": "/root/p03",
+  "directory": "steady-slew--c1d9afb7--p03",
+  "purpose": "控制工程学习者在过高目标撤销后比较温控恢复",
+  "core_mechanism": "含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略",
+  "inputs_outputs": "设定值、模型与扰动 → 温度轨迹、恢复误差",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "b9d7cab234bc115a81fb1bb61fe9d0dbe268e9cb",
+  "run": "python3 bench.py demo",
+  "demo": "evidence/recovery.png",
+  "exploratory": true
+}

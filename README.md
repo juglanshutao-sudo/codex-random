@@ -1,5 +1,7 @@
 # codex-random
 
+[按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
+
 ## 主智能体启动入口
 
 **[阅读《Codex 自主研发实验室》v3 完整项目说明书](Codex_自主研发实验室_项目说明书_v3.md)**

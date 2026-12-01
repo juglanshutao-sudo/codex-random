@@ -1,0 +1,19 @@
+Folio Sort | 3 records | 2 groups | 1 field issues
+Source 1  "examples/sandburg.xml"
+Source 2  "examples/vendor-staging.xml"
+
+control_conflict  ["EXAMPLE", "A-104"]
+  2:1  "Arithmetic."
+       003[1]  "EXAMPLE"
+       001[1]  "A-104"
+  2:2  "A field guide to slate roofs"
+       003[1]  "EXAMPLE"
+       001[1]  "A-104"
+
+edition_hint  "9780152038656"
+  1:1  "Arithmetic /"
+       020[1]$a[1]  "0152038655 :"
+  2:1  "Arithmetic."
+       020[1]$a[1]  "978-0-15-203865-6 (cloth)"
+
+bad_checksum  2:2  020[1]$a[1]  "978-0-15-203865-7"
