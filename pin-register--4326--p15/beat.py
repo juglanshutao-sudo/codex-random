@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
 
+from checks import load_checks, mismatch
 from circuit import CircuitError, compile_net, validate_frames
 
 
@@ -55,23 +56,35 @@ def main():
     parser.add_argument("netlist", type=Path)
     parser.add_argument("stimulus", type=Path)
     parser.add_argument("--vcd", type=Path, help="write a scalar VCD waveform")
+    parser.add_argument("--expect", type=Path, help="check sparse CSV observations")
     args = parser.parse_args()
     try:
+        sources = [args.netlist, args.stimulus] + ([args.expect] if args.expect else [])
         if args.vcd and any(args.vcd.resolve() == path.resolve() or
                             (args.vcd.exists() and args.vcd.samefile(path))
-                            for path in [args.netlist, args.stimulus]):
+                            for path in sources):
             raise CircuitError("VCD output must differ from input paths")
         net = compile_net(args.netlist.read_text(encoding="utf-8"))
         data = json.loads(args.stimulus.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
         frames = validate_frames(data, net.inputs)
         names = net.names
+        checks = load_checks(args.expect, set(names), len(frames))
         if args.vcd:
             save_vcd(args.vcd, names, net.regs, net.phases(frames))
         writer = csv.writer(sys.stdout, lineterminator="\n")
         writer.writerow(["tick", "phase", "time_ns", *names])
+        failure = None
+        before = {}
         for tick, phase, time, frame in net.phases(frames):
+            if phase == "before":
+                before = frame
+            if checks and failure is None:
+                failure = mismatch(net, checks, tick, phase, time, frame, before)
             writer.writerow([tick, phase, time, *(frame[n] for n in names)])
-    except (ValueError, OSError) as exc:
+        if failure:
+            print(f"beat: {failure}", file=sys.stderr)
+            return 1
+    except (ValueError, OSError, csv.Error) as exc:
         print(f"beat: {exc}", file=sys.stderr)
         return 2
     return 0

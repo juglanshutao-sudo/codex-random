@@ -22,7 +22,7 @@ python3 -B -m unittest discover -s tests -v
 |`gate m xor a b`|将 a、b 异或送到 m|
 |`gate d mux s low high`|s 为 0 选择 low，为 1 选择 high|
 
-组合门支持单输入 buf、not，双输入 and、or、xor 和三输入 mux。时序是非空 JSON 数组，每项为一拍，须给全该拍各输入且只接受整数 0、1。没有输入时一拍写作 {}。仿真先按组合依赖计算到稳定，存下所有 D，同时更新各 Q，再使用新 Q 重算组合门。纯组合电路也能运行。网表或输入非法时退出 2，诊断写到标准错误。成功退出 0。组合环例子提供带源码行的有向闭环，下游 tail 不在环内。
+组合门支持单输入 buf、not，双输入 and、or、xor 和三输入 mux。时序是非空 JSON 数组，每项为一拍，须给全该拍各输入且只接受整数 0、1。没有输入时一拍写作 {}。仿真先按组合依赖计算到稳定，存下所有 D，同时更新各 Q，再使用新 Q 重算组合门。纯组合电路也能运行。网表或输入非法时退出 2，诊断写到标准错误。观察不符合预期时退出 1，成功退出 0。组合环例子提供带源码行的有向闭环，下游 tail 不在环内。
 
 ## 真实课程案例
 
@@ -43,8 +43,28 @@ python3 tests/read_wave.py evidence/decade.csv evidence/decade.vcd
 
 |参照及接触方式|采用的能力|范围区别|
 |---|---|---|
-|阅读 Amaranth Simulator 的同步计数器和 VCD 测试台文档|刺激时钟和输入，同时导出输入、内部状态和输出|只支持单一理想上升沿，无异步事件或多时钟域。[Amaranth](https://amaranth-lang.org/docs/amaranth/latest/simulator.html)|
+|阅读 Amaranth Simulator 的计数器和 VCD 测试台文档，并运行 0.5.8 的独立设计|刺激时钟和输入，同时导出输入、内部状态和输出|只支持单一理想上升沿，无异步事件或多时钟域。[Amaranth](https://amaranth-lang.org/docs/amaranth/latest/simulator.html)|
 |阅读 Nand2Tetris Project 3 的 DFF、测试脚本和输出比对契约|用有状态网表配可观察、可手算的轨迹|使用平坦的单比特网表，没有总线、RAM 芯片层次或课程 HDL 兼容层。[Project 3](https://www.nand2tetris.org/project03)|
 |阅读 PyVCD reader 文档并实际执行 0.4.1 tokenizer|从外部读回信号定义、时标和变化，核对未变化信号的保持|只导出已知的 0/1 标量，未建模 X、Z、门延时及硬件时序违例。[PyVCD](https://pyvcd.readthedocs.io/en/latest/vcd.reader.html)|
 
 标准库仿真不连接真实硬件。文件中的 5 ns 半周期用于展开理想沿，可独立于设备时钟阅读。
+
+## 把手算结果变成测试台
+
+期待表只有四列：拍号、相位、信号名、预期位。可只记录关键观察点，也可乱序填写。运行时按真实仿真顺序报告最早分歧，同行给出 CSV 源行。沿后寄存器的错误还会指出那一沿实际采样的 D 源和值，组合门错误也会列出它的输入。完整轨迹和 VCD 在预期失败时仍可观察。期待表本身格式有误会返回 2。
+
+```sh
+python3 beat.py examples/decade.net examples/decade.json --expect examples/decade.expect.csv > trace.csv
+python3 beat.py examples/decade.net examples/decade.json --expect examples/early-reset.expect.csv > trace.csv
+```
+
+第一条的八次观察都通过，返回 0。第二条刻意把高复位误读为立刻清零，返回 1。第 14 拍上升沿前是 130 ns，其中 q1 实际仍为 1；135 ns 时才变成 0。[正确期待](examples/decade.expect.csv) · [反例](examples/early-reset.expect.csv) · [实际诊断](evidence/early-reset.txt)
+
+V2 的独立复核在 d1e26fc 检查六种门的 96 个沿前后读数、六种声明顺序的带输入移位环、循环见证和失败恢复，未发现需要修正的语义问题。[独立记录](../_lab/batches/20261201-43268cd3/reviews/P15-review.md)
+
+V3 补上稀疏期待表。按第 1 拍沿后故意写错 b 的值，可得到 `b expected 0, got 1; sampled before-edge a=1`，测试也验证了乱序期待的首错、坏表保护和退出码。另用真实 Amaranth 模拟器建立完全不同的两个参考电路：四位数值加法加比较器，三位向量轮转。它与本工具两个 CLI 的逐拍输出在 256 拍、每个设计 512 个相位上完全一致。激励含连续复位、长计数和固定种子的零散复位；核对逻辑没有导入本工具的电路实现。可在独立 Python 环境复跑。
+
+```sh
+python3 -m pip install amaranth==0.5.8
+python3 tests/hdl_reference.py
+```
