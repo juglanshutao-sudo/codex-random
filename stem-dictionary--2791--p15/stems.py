@@ -13,6 +13,7 @@ import zipfile
 import numpy as np
 from scipy.io import wavfile
 
+from frame_table import canonical_copy, columns
 from audio_io import FFT, HOP, digest, invert, read_wav, transform, write_json
 
 EPS = 1e-12
@@ -137,12 +138,15 @@ def split(meta, w, owner, y, iterations):
     energy = float(frame_energy.sum())
     shares = (masks * mix_energy).sum(axis=1)
     tracks = {name:invert(mask*spec,len(y)).astype('f4') for name,mask in zip(names,masks)}
+    residual_energy = ((x - w @ h) ** 2).sum(axis=0)
+    residual_fraction = np.divide(residual_energy,frame_energy,out=np.zeros_like(frame_energy),
+                                  where=frame_energy>0)
     gram = w.T @ w
     report = {'rate':meta['rate'],'samples':len(y),'iterations':iterations,
               'names':names,'frames':len(frame_energy),
               'mix_peak_fs':float(np.max(abs(y))),
               'wave_sum_max_abs_error':float(np.max(abs(y-sum(v.astype(float) for v in tracks.values())))),
-              'relative_magnitude_fit_error':float(np.linalg.norm(x-w@h)/max(np.linalg.norm(x),EPS)),
+              'relative_magnitude_fit_error':float(np.sqrt(residual_energy.sum())/max(np.sqrt(energy),EPS)),
               'ambiguous_energy_fraction':float(np.clip(ambiguous.sum()/energy,0,1)) if energy else None,
               'max_cross_source_atom_cosine':float(np.max(gram[owner[:,None]!=owner])),
               'tracks':{name:{'rms_fs':float(np.sqrt(np.mean(v.astype(float)**2))),
@@ -152,7 +156,7 @@ def split(meta, w, owner, y, iterations):
     ambiguous_fraction = np.divide(ambiguous.sum(axis=0),frame_energy,
                                    out=np.zeros_like(frame_energy),where=frame_energy>0)
     frame_shares = np.divide(shares,frame_energy,out=np.zeros_like(shares),where=frame_energy>0)
-    return tracks, report, h, frame_energy, ambiguous_fraction, frame_shares
+    return tracks, report, h, frame_energy, ambiguous_fraction, residual_fraction, frame_shares
 
 
 def separate(model, mix, out, iterations=60):
@@ -160,9 +164,10 @@ def separate(model, mix, out, iterations=60):
         raise ValueError('output directory already exists')
     meta, w, owner = load_model(model)
     rate, y = read_wav(mix,meta['rate'])
-    tracks, report, h, energy, ambiguity, shares = split(meta,w,owner,y,iterations)
+    tracks, report, h, energy, ambiguity, residual, shares = split(meta,w,owner,y,iterations)
     report['input_sha256'] = digest(mix)
     report['model_sha256'] = digest(model)
+    report['frame_table_version'] = 3
     out.parent.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as t:
         stage = Path(t)/'export'
@@ -172,9 +177,9 @@ def separate(model, mix, out, iterations=60):
         np.savez_compressed(stage/'activations.npz',H=h,source_index=owner,hop=HOP,rate=rate)
         with (stage/'frames.csv').open('w',newline='') as f:
             writer = csv.writer(f)
-            writer.writerow(['center_seconds','stft_energy','ambiguous_fraction', *tracks])
+            writer.writerow(columns(tracks))
             for j,value in enumerate(energy):
-                writer.writerow([f'{j*HOP/rate:.6f}',value,ambiguity[j],*shares[:,j]])
+                writer.writerow([f'{j*HOP/rate:.6f}',value,ambiguity[j],residual[j],*shares[:,j]])
         write_json(stage/'report.json',report)
         stage.rename(out)
     return report
@@ -194,12 +199,17 @@ def main():
     sp.add_argument('--iterations',type=int,default=60)
     info = cmds.add_parser('inspect',help='show training hashes, rate and model provenance')
     info.add_argument('model',type=Path)
+    frames = cmds.add_parser('frames',help='read a V1 or newer export into a new namespaced CSV')
+    frames.add_argument('export',type=Path)
+    frames.add_argument('csv',type=Path)
     a = p.parse_args()
     try:
         if a.cmd == 'train':
             result = train(a.training,a.model,a.rank)
         elif a.cmd == 'separate':
             result = separate(a.model,a.mix,a.output,a.iterations)
+        elif a.cmd == 'frames':
+            result = canonical_copy(a.export,a.csv)
         else:
             result, _, _ = load_model(a.model)
         print(json.dumps(result,ensure_ascii=False,indent=2))

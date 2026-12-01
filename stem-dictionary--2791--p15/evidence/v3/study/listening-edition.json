@@ -1,0 +1,32 @@
+{
+  "rate": 12000,
+  "common_gain": 2.941472172351885,
+  "cues": [
+    {
+      "role": "mixture",
+      "start_sample": 0,
+      "end_sample": 39600
+    },
+    {
+      "role": "glass estimate",
+      "start_sample": 42240,
+      "end_sample": 81840
+    },
+    {
+      "role": "reed estimate",
+      "start_sample": 84480,
+      "end_sample": 124080
+    },
+    {
+      "role": "wood estimate",
+      "start_sample": 126720,
+      "end_sample": 166320
+    },
+    {
+      "role": "wood reference",
+      "start_sample": 168960,
+      "end_sample": 208560
+    }
+  ],
+  "origin": "round holdout original synthetic audio, estimates from archived V1 model"
+}
