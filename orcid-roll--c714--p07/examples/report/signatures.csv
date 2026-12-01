@@ -69,3 +69,5 @@ source_index,source,item,doi,position,sequence,kind,name,given,family,suffix,raw
 2,control.json,2,10.0000/control-two,2,,person,Aya Lin,Aya,Lin,,9999-0000-0000-0027,valid,9999-0000-0000-0027,,orcid:9999-0000-0000-0027
 2,control.json,2,10.0000/control-two,3,,person,Sam Vale,Sam,Vale,,9999-0000-0000-0028,bad_checksum,,,slot:10.0000/control-two#3
 2,control.json,3,10.0000/control-three,1,,person,Aya Lin,Aya,Lin,,,missing,,,slot:10.0000/control-three#1
+3,clash.json,1,10.0000/control-clash,1,,person,Mira Ors,Mira,Ors,,https://orcid.org/9999-0000-0000-0019,valid,9999-0000-0000-0019,true,slot:10.0000/control-clash#1
+3,clash.json,1,10.0000/control-clash,2,,person,Luis Vale,Luis,Vale,,9999-0000-0000-0019,valid,9999-0000-0000-0019,false,slot:10.0000/control-clash#2

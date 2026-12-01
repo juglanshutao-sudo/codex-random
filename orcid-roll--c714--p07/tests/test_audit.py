@@ -60,6 +60,28 @@ class RollTest(unittest.TestCase):
             self.assertEqual(rerun.returncode, 2)
             self.assertIn("already exists", rerun.stderr)
 
+    def test_same_work_collision_keeps_slots_separate(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp, "audit")
+            args = [sys.executable, "-B", str(ROOT / "audit.py"), str(EXAMPLES / "control.json"),
+                    str(EXAMPLES / "clash.json"), "-o", str(out)]
+            result = subprocess.run(args, check=True, capture_output=True, text=True)
+            summary = json.loads(result.stdout)
+            self.assertEqual(summary["quarantined_signatures"], 2)
+            self.assertEqual(summary["same_work_orcid_conflicts"], 1)
+            def read(name):
+                with (out / name).open(newline="") as stream:
+                    return list(csv.DictReader(stream))
+            conflict = read("id_conflicts.csv")
+            self.assertEqual([r["authenticated"] for r in conflict], ["true", "false"])
+            self.assertEqual({r["positions"] for r in conflict}, {"1 2"})
+            self.assertEqual({r["entity"] for r in conflict},
+                             {"slot:10.0000/control-clash#1", "slot:10.0000/control-clash#2"})
+            self.assertEqual({r["spelling"] for r in read("variants.csv")}, {"Aya Lin", "綾 林"})
+            assigned = [r for r in read("signatures.csv") if r["orcid"] == "9999-0000-0000-0019"]
+            self.assertEqual(len(assigned), 4)
+            self.assertEqual(len({r["entity"] for r in assigned}), 3)
+
     def test_bad_inputs_leave_no_report(self):
         for source in ({"DOI":"bad"}, {"DOI":"10.0000/a","author":{}},
                        {"DOI":"10.0000/a","author":[1]}, [], None):

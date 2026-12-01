@@ -1,13 +1,15 @@
 {
-  "works": 6,
-  "signatures": 70,
+  "works": 7,
+  "signatures": 72,
   "valid_orcids": 20,
-  "entities": 69,
+  "entities": 71,
   "orcid_status": {
     "bad_checksum": 1,
     "missing": 48,
-    "valid": 21
+    "valid": 23
   },
   "variant_groups": 1,
-  "ambiguous_names": 2
+  "ambiguous_names": 2,
+  "same_work_orcid_conflicts": 1,
+  "quarantined_signatures": 2
 }

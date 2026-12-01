@@ -5,7 +5,6 @@ import csv
 import json
 import re
 import shutil
-import sys
 import tempfile
 import unicodedata
 from collections import Counter, defaultdict
@@ -20,6 +19,8 @@ COLUMNS = {
     "variants": ("orcid", "spelling", "doi", "position", "source_index", "item"),
     "ambiguities": ("comparison", "reason", "entity_count", "entity", "name", "orcid_status",
                     "doi", "position", "source_index", "item"),
+    "id_conflicts": ("doi", "orcid", "positions", "position", "name", "raw_orcid", "authenticated",
+                     "entity", "source_index", "source", "item"),
     "works": ("source_index", "source", "item", "doi", "title", "signatures")
 }
 
@@ -102,10 +103,27 @@ def ingest(paths):
     return signatures, works
 
 
+def quarantine_collisions(signatures):
+    """Separate repeated uses of an ID on the same work; preserve reported fields."""
+    assertions = defaultdict(list)
+    for row in signatures:
+        if row["orcid"]:
+            assertions[(row["doi"], row["orcid"])].append(row)
+    conflicts = []
+    for rows in assertions.values():
+        if len(rows) < 2:
+            continue
+        positions = " ".join(str(r["position"]) for r in rows)
+        for row in rows:
+            row["entity"] = f"slot:{row['doi']}#{row['position']}"
+            conflicts.append(dict(row, positions=positions))
+    return conflicts
+
+
 def compare(signatures):
     by_orcid, by_name = defaultdict(list), defaultdict(list)
     for row in signatures:
-        if row["orcid"]:
+        if row["entity"].startswith("orcid:"):
             by_orcid[row["orcid"]].append(row)
         if row["kind"] == "person" and row["name"]:
             by_name[normalized(row["name"])].append(row)
@@ -126,15 +144,19 @@ def compare(signatures):
 
 def export(paths, output):
     signatures, works = ingest(paths)
+    conflicts = quarantine_collisions(signatures)
     variants, ambiguities = compare(signatures)
-    tables = {"signatures":signatures, "variants":variants, "ambiguities":ambiguities, "works":works}
+    tables = {"signatures": signatures, "variants": variants, "ambiguities": ambiguities,
+              "works": works, "id_conflicts": conflicts}
     summary = {
         "works": len(works), "signatures": len(signatures),
         "valid_orcids": len({r["orcid"] for r in signatures if r["orcid"]}),
         "entities": len({r["entity"] for r in signatures}),
         "orcid_status": dict(sorted(Counter(r["orcid_status"] for r in signatures).items())),
         "variant_groups": len({r["orcid"] for r in variants}),
-        "ambiguous_names": len({r["comparison"] for r in ambiguities})
+        "ambiguous_names": len({r["comparison"] for r in ambiguities}),
+        "same_work_orcid_conflicts": len({(r["doi"], r["orcid"]) for r in conflicts}),
+        "quarantined_signatures": len(conflicts)
     }
     if output.exists():
         raise ValueError(f"output already exists: {output}")
