@@ -27,7 +27,14 @@ def render():
                 links.append(local(folder, p[key], label))
         title = local(folder, '', p['title'])
         headings.append(f"| {p['slot']} | {title} · {p['category']} | {p['purpose']} | {p['status']} | {' · '.join(links) or '待记录'} |")
-    return '\n'.join(headings) + '\n'
+    previews = [(p, p.get('screenshot')) for p in projects if p.get('screenshot')]
+    if previews:
+        headings.extend(['', '## 实际运行画面', ''])
+        for item, screenshot in previews:
+            assert (ROOT / item['path'] / screenshot).is_file()
+            target = PREFIX + item['path'] + '/'
+            headings.extend([f"**{item['slot']}　{item['title']}**", '', f'<a href="{target}"><img src="{target}{screenshot}" width="580" alt="{item["title"]}实际操作画面"></a>', ''])
+    return '\n'.join(headings).rstrip() + '\n'
 
 
 if __name__ == '__main__':
