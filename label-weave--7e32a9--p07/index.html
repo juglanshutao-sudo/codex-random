@@ -49,6 +49,12 @@
           <button id="set-end" type="button">Set end</button>
         </div>
       </header>
+      <div class="view-tools">
+        <span id="view-range">Full time range</span>
+        <button type="button" id="focus-label" disabled>Focus selected label</button>
+        <button type="button" id="show-all" hidden>Show full range</button>
+        <label id="pan-control" hidden>Pan <input id="pan" aria-label="Pan time view" type="range" min="0" max="1000" step="1"></label>
+      </div>
       <div id="timeline"></div>
       <div class="key"><span><i class="interval-symbol"></i> Interval</span><span><i class="point-symbol"></i> Point</span><span>Unmarked spans export as empty intervals.</span></div>
     </section>
@@ -62,6 +68,7 @@
             <tbody id="labels"></tbody>
           </table>
         </div>
+        <p id="label-scroll" hidden></p>
       </section>
       <aside aria-labelledby="inspect-title">
         <h2 id="inspect-title">Label details</h2>
@@ -81,7 +88,7 @@
 
     <footer class="export">
       <span>Export files</span>
-      <div>
+      <div id="export-actions">
         <button id="textgrid" class="primary" type="button">TextGrid</button>
         <button id="csv" type="button">Audit CSV</button>
         <button id="save" type="button">Save project</button>

@@ -18,11 +18,17 @@ const EXAMPLE = [
 const nfmt = new Intl.NumberFormat('en-US',{maximumSignificantDigits:5,useGrouping:false});
 const fullNumber = n => String(n);
 const showText = e => e.text || 'Empty label';
+const clipLabel = e => showText(e).length > 160 ? showText(e).slice(0, 160) + '…' : showText(e);
+const MIB = 1024 * 1024;
+// JSON can expand one source byte to six. Allow room for generated metadata.
+const LABEL_MIB = 5;
+const PROJECT_MIB = 40;
 let current;
 let selected;
 let fileRequest = 0;
 let tiers;
 let destinations;
+let view;
 
 function node(tag,text) {
   const e = document.createElement(tag);
@@ -43,6 +49,7 @@ function fail(error, anchor = document.querySelector('.source')) {
 
 function load(p) {
   current = p;
+  view = null;
   selected = null;
   render();
   status(`Loaded ${p.filename}.`);
@@ -62,6 +69,15 @@ function render() {
 }
 
 function renderTimeline() {
+  const {left,width} = view || {left:0,width:current.end};
+  const right = view ? Math.min(current.end,left+width) : current.end;
+  const fraction = t => ((t-left)/width)*100;
+  $('focus-label').disabled = selected === null;
+  $('show-all').hidden = view === null;
+  $('pan-control').hidden = view === null;
+  $('view-range').textContent = view
+    ? nfmt.format(left) + '–' + nfmt.format(right) + ' s shown'
+    : 'Full time range';
   const ruler = node('div');
   ruler.className = 'ruler';
   const axis = node('div');
@@ -71,7 +87,7 @@ function renderTimeline() {
     const tick = node('span');
     tick.className = 'tick';
     tick.style.left = (i/6*100) + '%';
-    tick.append(node('span',nfmt.format(current.end*(i/6))));
+    tick.append(node('span',nfmt.format(left+width*(i/6))));
     axis.append(tick);
   }
   $('timeline').replaceChildren(ruler);
@@ -83,15 +99,19 @@ function renderTimeline() {
     const track = node('div');
     track.className = 'track';
     for (const e of t.entries) {
-      const mark = node('button',t.type === 'I' ? showText(e) : '');
+      if (t.type === 'P' && (e.start < left || e.start > right)) continue;
+      if (t.type === 'I' && (e.end <= left || e.start >= right)) continue;
+      const mark = node('button',t.type === 'I' ? clipLabel(e) : '');
       mark.type = 'button';
       mark.className = 'mark' + (t.type === 'P' ? ' point' : '');
       mark.dataset.mark = e.id;
-      mark.setAttribute('aria-label',`Inspect label ${e.id}: ${showText(e)}`);
-      mark.setAttribute('aria-pressed','false');
-      mark.title = `${showText(e)} · ${fullNumber(e.start)}–${fullNumber(e.end)} s`;
-      mark.style.left = (e.start/current.end*100) + '%';
-      if (t.type === 'I') mark.style.width = ((e.end-e.start)/current.end*100) + '%';
+      mark.setAttribute('aria-label',`Inspect label ${e.id}: ${clipLabel(e)}`);
+      mark.setAttribute('aria-pressed',String(e.id === selected));
+      mark.title = `${clipLabel(e)} · ${fullNumber(e.start)}–${fullNumber(e.end)} s`;
+      mark.style.left = fraction(Math.max(left,e.start)) + '%';
+      if (t.type === 'I') {
+        mark.style.width = ((Math.min(right,e.end) - Math.max(left,e.start)) / width * 100) + '%';
+      }
       mark.addEventListener('click',() => selectLabel(e.id, true));
       track.append(mark);
     }
@@ -106,16 +126,17 @@ function renderRows() {
   for (const e of current.labels) {
     const row = node('tr');
     row.dataset.row = e.id;
-    const action = node('button',showText(e));
+    const action = node('button',clipLabel(e));
     action.type = 'button';
-    action.setAttribute('aria-label',`Select label ${e.id}: ${showText(e)}`);
+    action.setAttribute('aria-label',`Select label ${e.id}: ${clipLabel(e)}`);
     action.addEventListener('click',() => selectLabel(e.id,true));
     const cell = node('td');
     cell.append(action);
-    row.append(node('td',e.line),cell,node('td',`${fullNumber(e.start)} → ${fullNumber(e.end)}`),node('td',destinations.get(e.id).key));
+    row.append(node('td',e.line),cell,node('td',`${fullNumber(e.start)} → ${fullNumber(e.end)}`),node('td',destinations.get(e.id).name));
     fragment.append(row);
   }
   $('labels').append(fragment);
+  updateScrollCue();
 }
 
 function selectLabel(id, interactive = false) {
@@ -126,10 +147,11 @@ function selectLabel(id, interactive = false) {
   selected = id;
   $('detail-prompt').hidden = id !== null;
   $('inspector').hidden = id === null;
+  $('focus-label').disabled = id === null;
   if (id === null) return;
   const label = current.labels[id-1];
   const currentTier = destinations.get(id);
-  document.querySelector(`[data-mark="${id}"]`).setAttribute('aria-pressed','true');
+  document.querySelector(`[data-mark="${id}"]`)?.setAttribute('aria-pressed','true');
   document.querySelector(`[data-row="${id}"]`).classList.add('selected');
   $('selected-label').textContent = showText(label);
   $('selected-time').textContent = `Line ${label.line} · ${fullNumber(label.start)}${currentTier.type === 'I' ? '–'+fullNumber(label.end) : ''} s`;
@@ -139,7 +161,7 @@ function selectLabel(id, interactive = false) {
   const present = new Set(peers.map(t => t.key));
   let newId = 1;
   while (present.has(currentTier.type+newId)) newId++;
-  $('destination').replaceChildren(...peers.map(t => new Option(`${t.key} · ${t.name}`,t.key)),
+  $('destination').replaceChildren(...peers.map(t => new Option(t.name,t.key)),
     new Option('New tier',currentTier.type+newId));
   $('destination').value = currentTier.key;
   $('tier-name').value = current.names[currentTier.key] || '';
@@ -149,6 +171,39 @@ function selectLabel(id, interactive = false) {
   }
 }
 
+const tableFrame = document.querySelector('.table-frame');
+function updateScrollCue() {
+  $('label-scroll').hidden = tableFrame.scrollHeight <= tableFrame.clientHeight + 1;
+  const remaining = tableFrame.scrollHeight - tableFrame.clientHeight - tableFrame.scrollTop;
+  $('label-scroll').textContent = (remaining > 2 ? 'Scroll for more labels' : 'End of labels') +
+    ' · ' + current.labels.length + ' total';
+}
+tableFrame.addEventListener('scroll',updateScrollCue);
+new ResizeObserver(() => {
+  if (current) updateScrollCue();
+}).observe(tableFrame);
+
+$('focus-label').addEventListener('click',() => {
+  if (selected === null) return;
+  const entry = current.labels[selected-1];
+  const duration = entry.end-entry.start;
+  const width = Math.min(current.end*.8,Math.max(current.end/12,duration*1.55));
+  if (width <= 0 || width === current.end) return;
+  const left = Math.max(0,Math.min(current.end-width,entry.start+duration/2-width/2));
+  view = {left,width};
+  $('pan').value = Math.round(left/(current.end-width)*1000);
+  renderTimeline();
+});
+$('show-all').addEventListener('click',() => {
+  view = null;
+  renderTimeline();
+});
+$('pan').addEventListener('input',() => {
+  if (!view) return;
+  view = {...view,left:Number($('pan').value)/1000*(current.end-view.width)};
+  renderTimeline();
+});
+
 $('input-file').addEventListener('change',async event => {
   const input = event.target;
   if (!input.files.length) return;
@@ -156,11 +211,15 @@ $('input-file').addEventListener('change',async event => {
   input.value = '';
   const request = ++fileRequest;
   try {
-    if (f.size > 5*1024*1024) throw Error('Use a file smaller than 5 MiB.');
+    const isProject = /\.json$/iu.test(f.name);
+    const limit = isProject ? PROJECT_MIB : LABEL_MIB;
+    if (f.size > limit * MIB) {
+      throw Error('Choose a ' + (isProject ? 'project' : 'label') + ' file up to ' + limit + ' MiB.');
+    }
     const buffer = await f.arrayBuffer();
     if (request !== fileRequest) return;
     const data = new TextDecoder('utf-8',{fatal:true}).decode(buffer);
-    load(/\.json$/iu.test(f.name) ? weave.reopen(data) : weave.project(f.name,weave.parse(data)));
+    load(isProject ? weave.reopen(data) : weave.project(f.name,weave.parse(data)));
   } catch (error) {
     if (request === fileRequest) fail(error);
   }
@@ -185,6 +244,7 @@ $('apply').addEventListener('click',() => {
 $('set-end').addEventListener('click',() => {
   try {
     current = weave.edit(current,{end:$('grid-end').valueAsNumber});
+    view = null;
     render();
     status(`Grid end set to ${current.end} seconds.`);
   } catch (error) {
@@ -204,4 +264,11 @@ function download(data,extension,type) {
 }
 $('textgrid').addEventListener('click',() => download(weave.textGrid(current),'.TextGrid','text/plain;charset=utf-8'));
 $('csv').addEventListener('click',() => download(weave.audit(current),'.csv','text/csv;charset=utf-8'));
-$('save').addEventListener('click',() => download(JSON.stringify(current,null,2)+'\n','.labelweave.json','application/json'));
+$('save').addEventListener('click',() => {
+  const json = JSON.stringify(current,null,2)+'\n';
+  if (new Blob([json]).size > PROJECT_MIB * MIB) {
+    fail(Error('This project exceeds the 40 MiB reopen limit.'), $('export-actions'));
+    return;
+  }
+  download(json,'.labelweave.json','application/json');
+});

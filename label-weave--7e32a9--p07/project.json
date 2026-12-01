@@ -8,9 +8,14 @@
   "path": "label-weave--7e32a9--p07",
   "purpose": "复核 Audacity 标签并移交给 Praat",
   "core_mechanism": "把重叠区间和同时间点标签分配到可编辑的独立层并保留源行标识",
-  "keywords": ["Audacity", "Praat", "TextGrid", "annotations"],
-  "status": "V1 作者验证，待独立评审",
-  "version": "0.1.0",
+  "keywords": [
+    "Audacity",
+    "Praat",
+    "TextGrid",
+    "annotations"
+  ],
+  "status": "V3 作者验证，独立复验待完成",
+  "version": "0.3.0",
   "entrypoint": "index.html",
   "run": "python3 -m http.server 8765 --bind 127.0.0.1",
   "demo": "evidence/desktop.png",
@@ -27,6 +32,11 @@
     "evidence/mobile.png",
     "evidence/edited.png",
     "evidence/example.TextGrid",
-    "evidence/example-audit.csv"
-  ]
+    "evidence/example-audit.csv",
+    "evidence/v2-red.txt",
+    "evidence/v3-red.txt",
+    "evidence/focused.png",
+    "evidence/review.md"
+  ],
+  "review": "evidence/review.md"
 }
