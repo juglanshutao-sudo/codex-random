@@ -1,0 +1,58 @@
+Script Link | 3 records 记录 · 2 linked sets 关联组 · 2 intentional 00 单列 · 6 findings 诊断
+
+/m:collection/m:record[1]   001 "SL-DEMO-01"
+  #01  paired
+  245 [0,0] $6 "880-01" $a "Qiáo biān." $p "Fēng." $p "Yǔ."
+      /m:collection/m:record[1]/m:datafield[1]
+  880 [0,0] $6 "245-01/Hans" $a "桥边." $p "风." $p "雨."
+      /m:collection/m:record[1]/m:datafield[2]
+  880 [0,0] $6 "245-01/Hant" $a "橋邊." $p "風." $p "雨."
+      /m:collection/m:record[1]/m:datafield[3]
+  intentional-00
+  880 [ , ] $6 "500-00/$1" $a "附手绘桥梁索引。"
+      /m:collection/m:record[1]/m:datafield[4]
+  intentional-00
+  880 [ , ] $6 "500-00/$1" $a "书后附勘误表。"
+      /m:collection/m:record[1]/m:datafield[5]
+
+/m:collection/m:record[2]   001 "SL-DEMO-02"
+  #01  paired
+  245 [0,0] $6 "880-01" $a "Bāb al-qamar"
+      /m:collection/m:record[2]/m:datafield[2]
+  880 [0,0] $6 "245-01/(3/r" $a "باب القمر"
+      /m:collection/m:record[2]/m:datafield[1]
+
+/m:collection/m:record[3]   001 "SL-REVIEW"
+  #07  tag-conflict
+  245 [0,0] $6 "880-07" $a "Kīroku"
+      /m:collection/m:record[3]/m:datafield[1]
+  880 [1, ] $6 "100-07/$1" $a "佐野, 夏."
+      /m:collection/m:record[3]/m:datafield[2]
+  #08  ambiguous-base
+  700 [1, ] $6 "880-08" $a "Lu, Ning."
+      /m:collection/m:record[3]/m:datafield[3]
+  700 [1, ] $6 "880-08" $a "Lu, Ming."
+      /m:collection/m:record[3]/m:datafield[4]
+  880 [1, ] $6 "700-08/$1" $a "陆宁."
+      /m:collection/m:record[3]/m:datafield[5]
+  #04  missing-alternate
+  264 [ ,1] $6 "880-04" $b "Hé'àn"
+      /m:collection/m:record[3]/m:datafield[6]
+  #03  missing-base
+  880 [ , ] $6 "500-03/$1" $a "附图。"
+      /m:collection/m:record[3]/m:datafield[7]
+  invalid-link
+  880 [ , ] $a "缺少关联声明。"
+      /m:collection/m:record[3]/m:datafield[8]
+  ! missing-link  /m:collection/m:record[3]/m:datafield[8]
+    880 lacks $6. 880 缺少 $6。
+  ! tag-conflict  /m:collection/m:record[3]/m:datafield[2]/m:subfield[1]
+    The declared regular tags disagree within this occurrence. 同一编号中的常规字段标签不一致。
+  ! ambiguous-base  /m:collection/m:record[3]/m:datafield[3]/m:subfield[1]
+    Several regular fields claim this number. 多个常规字段使用了同一编号。
+  ! ambiguous-base  /m:collection/m:record[3]/m:datafield[4]/m:subfield[1]
+    Several regular fields claim this number. 多个常规字段使用了同一编号。
+  ! missing-alternate  /m:collection/m:record[3]/m:datafield[6]/m:subfield[1]
+    No 880 declares this occurrence. 缺少声明此编号的 880。
+  ! missing-base  /m:collection/m:record[3]/m:datafield[7]/m:subfield[1]
+    No regular field declares this occurrence. 缺少声明此编号的常规字段。
