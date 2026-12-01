@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "7cf25d59ce6a4851acaa3801b2efea1d",
+  "transaction_id": "ab64f8e24ae4474a881719e70e960282",
+  "attempt_id": "ab64f8e24ae4474a881719e70e960282",
+  "claim_sequence": 991,
+  "based_on_coordination_commit": "5d8f6b729ba7b4c0291f35a5e1b41a1b5efedf60",
+  "title": "Shard Census",
+  "category": "G",
+  "purpose": "Choose a merge protocol for distributed sketches",
+  "main_user_action": "Choose a merge protocol for distributed sketches",
+  "core_mechanism": "Compare eager vs lazy paged ordered bottom-k merge including payload and round trips under overlapping shards",
+  "inputs_outputs": "shards, overlap, page size → exact signature, transport and error ledger",
+  "distinct_from_related_projects": [
+    "sketch-census studies register bias, not merge transport with identical signatures"
+  ],
+  "project_path": "shard-census--af1d--p02",
+  "work_branch": "lab/20261201-af1d1e5384",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:49:19.115602+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project owner to verify V0 and implement full workflow"
+}

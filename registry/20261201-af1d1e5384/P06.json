@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "a076c106cce345fd826974237cbfc93e",
+  "transaction_id": "ab64f8e24ae4474a881719e70e960282",
+  "attempt_id": "ab64f8e24ae4474a881719e70e960282",
+  "claim_sequence": 995,
+  "based_on_coordination_commit": "5d8f6b729ba7b4c0291f35a5e1b41a1b5efedf60",
+  "title": "Night Submission",
+  "category": "C",
+  "purpose": "Photometrists preflight AAVSO Extended submissions",
+  "main_user_action": "Photometrists preflight AAVSO Extended submissions",
+  "core_mechanism": "Interpret header and delimiter directives, observation field dependencies, non-detections and comparison star metadata with row evidence",
+  "inputs_outputs": "submission text → validation report with original line and field",
+  "distinct_from_related_projects": [
+    "phase-watch solves cadence after observation; this audits submission syntax and dependencies"
+  ],
+  "project_path": "night-submission--af1d--p06",
+  "work_branch": "lab/20261201-af1d1e5384",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:49:19.116091+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project owner to verify V0 and implement full workflow"
+}

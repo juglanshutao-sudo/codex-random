@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "ee94edd0616d4824a40daa54a92d600e",
+  "transaction_id": "ab64f8e24ae4474a881719e70e960282",
+  "attempt_id": "ab64f8e24ae4474a881719e70e960282",
+  "claim_sequence": 997,
+  "based_on_coordination_commit": "5d8f6b729ba7b4c0291f35a5e1b41a1b5efedf60",
+  "title": "Ladder Fit",
+  "category": "C",
+  "purpose": "Electronics prototypers select passive divider components",
+  "main_user_action": "Electronics prototypers select passive divider components",
+  "core_mechanism": "Choose resistor pairs from available stock, rank loaded outputs and bound extremes over component tolerances",
+  "inputs_outputs": "target voltage, source, load and inventory → feasible part pairs, current and worst corners",
+  "distinct_from_related_projects": [
+    "Other circuit study measures network resistance; this sizes a loaded divider from real stock"
+  ],
+  "project_path": "ladder-fit--af1d--p08",
+  "work_branch": "lab/20261201-af1d1e5384",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:49:19.116306+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project owner to verify V0 and implement full workflow"
+}

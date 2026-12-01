@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "4bf4892ec49f4ea1a654437ee3f1c2bc",
+  "transaction_id": "ab64f8e24ae4474a881719e70e960282",
+  "attempt_id": "ab64f8e24ae4474a881719e70e960282",
+  "claim_sequence": 1001,
+  "based_on_coordination_commit": "5d8f6b729ba7b4c0291f35a5e1b41a1b5efedf60",
+  "title": "Stem Apprentice",
+  "category": "E",
+  "purpose": "Separate a local percussion mix using labeled solo sound examples",
+  "main_user_action": "Separate a local percussion mix using labeled solo sound examples",
+  "core_mechanism": "Learn nonnegative spectral templates from solo stems; constrained mixture inference and soft masks reconstruct auditionable sources",
+  "inputs_outputs": "training WAVs plus mix → separated WAVs, model and residual measurements",
+  "distinct_from_related_projects": [
+    "OCR/text classification and chord decoding do not reconstruct independent audio stems"
+  ],
+  "project_path": "stem-apprentice--af1d--p12",
+  "work_branch": "lab/20261201-af1d1e5384",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:49:19.116879+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project owner to verify V0 and implement full workflow"
+}

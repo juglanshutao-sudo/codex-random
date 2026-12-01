@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "726ba021754c43d88e0c1bbd3c893647",
+  "transaction_id": "ab64f8e24ae4474a881719e70e960282",
+  "attempt_id": "ab64f8e24ae4474a881719e70e960282",
+  "claim_sequence": 1003,
+  "based_on_coordination_commit": "5d8f6b729ba7b4c0291f35a5e1b41a1b5efedf60",
+  "title": "Splice Folio",
+  "category": "G",
+  "purpose": "Inspect a text buffer across divergent edits",
+  "main_user_action": "Inspect a text buffer across divergent edits",
+  "core_mechanism": "Persistent piece-table versions referencing immutable chunks, branch, splice and coordinate lookup with Unicode semantics",
+  "inputs_outputs": "text and revision commands → reconstructed versions plus provenance spans",
+  "distinct_from_related_projects": [
+    "Other systems reconcile blocks on disk; this edits durable text versions and resolves character ownership"
+  ],
+  "project_path": "splice-folio--af1d--p14",
+  "work_branch": "lab/20261201-af1d1e5384",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:49:19.117092+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project owner to verify V0 and implement full workflow"
+}

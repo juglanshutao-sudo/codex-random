@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "87af73fc98ac4c1b911ebec25ef03d38",
+  "transaction_id": "ab64f8e24ae4474a881719e70e960282",
+  "attempt_id": "ab64f8e24ae4474a881719e70e960282",
+  "claim_sequence": 994,
+  "based_on_coordination_commit": "5d8f6b729ba7b4c0291f35a5e1b41a1b5efedf60",
+  "title": "Berger Desk",
+  "category": "C",
+  "purpose": "Arbiters prepare and audit a round robin",
+  "main_user_action": "Arbiters prepare and audit a round robin",
+  "core_mechanism": "Generate Berger pairings and compare imported round, colors, byes, repeated opponents plus scoring",
+  "inputs_outputs": "seeded roster and rounds CSV → discrepancy witnesses and standings",
+  "distinct_from_related_projects": [
+    "No existing pairing audit; parcel-vote redistributes ballots"
+  ],
+  "project_path": "berger-desk--af1d--p05",
+  "work_branch": "lab/20261201-af1d1e5384",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:49:19.115963+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project owner to verify V0 and implement full workflow"
+}

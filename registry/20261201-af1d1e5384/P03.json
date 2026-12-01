@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "c79649a3d99b4bfc80f4975ba7f2bc86",
+  "transaction_id": "ab64f8e24ae4474a881719e70e960282",
+  "attempt_id": "ab64f8e24ae4474a881719e70e960282",
+  "claim_sequence": 992,
+  "based_on_coordination_commit": "5d8f6b729ba7b4c0291f35a5e1b41a1b5efedf60",
+  "title": "Horner Witness",
+  "category": "F",
+  "purpose": "Audit digits lost near repeated polynomial roots",
+  "main_user_action": "Audit digits lost near repeated polynomial roots",
+  "core_mechanism": "Compensated Horner with error-free transforms versus ordinary evaluation against exact dyadic oracle and locked condition bands",
+  "inputs_outputs": "coefficients, dyadic points → per-case error ratios and rejection decision",
+  "distinct_from_related_projects": [
+    "sum-order studies sums; root-census counts roots; residual-ledger studies iterative linear solves"
+  ],
+  "project_path": "horner-witness--af1d--p03",
+  "work_branch": "lab/20261201-af1d1e5384",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:49:19.115754+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project owner to verify V0 and implement full workflow"
+}
