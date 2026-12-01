@@ -44,6 +44,16 @@
         "stage": "V1",
         "commit": "08c59dc8ac931df815b3ba396a6ce5bfbf0a56ce",
         "project_tree": "ec6ce3ed54dabfefb75a5744f079cde9b63a310f"
+      },
+      {
+        "stage": "V2",
+        "commit": "85e1e528a0e0f5fe7f1de454253833c8403dd87b",
+        "project_tree": "20d84099306edbedc3f1b5f90312312988b21e7f"
+      },
+      {
+        "stage": "V3",
+        "commit": "78e55c17e387478303d97ecc6b2e18792e587339",
+        "project_tree": "a1f9a50e1e2ba0a291eef3d0868ea1a301b1a161"
       }
     ],
     "review_evidence": [
@@ -124,7 +134,9 @@
         "project_tree": "bd7034c78194352168854018df812d8cda40bd36"
       }
     ],
-    "review_evidence": [],
+    "review_evidence": [
+      "reviews/P07/product.md"
+    ],
     "acceptance": null
   },
   "P08": {
@@ -138,7 +150,9 @@
         "project_tree": "b477e381800164cb0c0ab878d8d1403e338ea30b"
       }
     ],
-    "review_evidence": [],
+    "review_evidence": [
+      "reviews/P08/product.md"
+    ],
     "acceptance": null
   },
   "P09": {
@@ -153,6 +167,7 @@
       }
     ],
     "review_evidence": [
+      "reviews/P09/product.md",
       "reviews/P09/visual.md"
     ],
     "acceptance": null
@@ -190,7 +205,9 @@
         "project_tree": "1fe3e178f24be24c63b544e5bd4bb09e19f54ed5"
       }
     ],
-    "review_evidence": [],
+    "review_evidence": [
+      "reviews/P12/visual.md"
+    ],
     "acceptance": null
   },
   "P13": {
@@ -204,30 +221,54 @@
         "project_tree": "9623a495954a532180e184b3de6716139e4942c2"
       }
     ],
-    "review_evidence": [],
+    "review_evidence": [
+      "reviews/P13/product.md"
+    ],
     "acceptance": null
   },
   "P14": {
     "project_id": "20261201-deda2bae-P14",
     "project_path": "adjoint-tape--deda--p14",
     "owner": "20261201-deda2bae:/root/p14",
-    "versions": [],
-    "review_evidence": [],
+    "versions": [
+      {
+        "stage": "V1",
+        "commit": "f3dffd6cc51bc5d611ed09577fcb0ef300025fb1",
+        "project_tree": "a9dbee43c18880b4e82cc917c3c9a028624044df"
+      }
+    ],
+    "review_evidence": [
+      "reviews/P14/product.md"
+    ],
     "acceptance": null
   },
   "P15": {
     "project_id": "20261201-deda2bae-P15",
     "project_path": "exposure-ledger--deda--p15",
     "owner": "20261201-deda2bae:/root/p15",
-    "versions": [],
-    "review_evidence": [],
+    "versions": [
+      {
+        "stage": "V1",
+        "commit": "8113e6167c809dba848605f67b36c4e07bab119a",
+        "project_tree": "993b0f7f1c6f134b5fce8434914cc40da4d27d09"
+      }
+    ],
+    "review_evidence": [
+      "reviews/P15/visual.md"
+    ],
     "acceptance": null
   },
   "P16": {
     "project_id": "20261201-deda2bae-P16",
     "project_path": "scoreline-workshop--deda--p16",
     "owner": "20261201-deda2bae:/root/p16",
-    "versions": [],
+    "versions": [
+      {
+        "stage": "V1",
+        "commit": "c35a2ef4c14cc5fcc3e02192b52296652d30336e",
+        "project_tree": "0bd920732b87e02de244bf92d1655f344a2d68e5"
+      }
+    ],
     "review_evidence": [],
     "acceptance": null
   }
