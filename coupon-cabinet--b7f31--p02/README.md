@@ -62,3 +62,7 @@ python3 evidence/v0_probe.py
 ## 校验与许可
 
 自带复现工具同时用论文的容斥公式重新计算 1,005 个预定情境/抽数，逐格比对精确分数；另用实体票穷举验证缺失种数和每卡唯一缺失的联合事件。全部示例、源码和生成数据采用 [MIT 许可](LICENSE)。独立审查与修正对应关系见 [迭代记录](stages.md)。
+
+## 本批独立验收
+
+已验证源码版本 [`b6616c5d4d`](https://github.com/juglanshutao-sudo/codex-random/tree/b6616c5d4df6be23aabfbfd8f178f7d7c7464e8a/coupon-cabinet--b7f31--p02)。独立审查记录见 [P02-p01](../_lab/batches/20261201-b7f31/reviews/P02-p01.md)、[P02-p03](../_lab/batches/20261201-b7f31/reviews/P02-p03.md)、[P02-p04](../_lab/batches/20261201-b7f31/reviews/P02-p04.md)。

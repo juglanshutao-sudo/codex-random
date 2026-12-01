@@ -39,3 +39,7 @@ python3 -m unittest -v
 登记编号 `20261201-b7f31-P05`，负责人 `/root/p05`，项目目录 `tariff-freeze--b7f31--p05`。价值来自真实的发布归档流程，能否缩短实际维护者的诊断时间仍未做用户测量。具体生产脚本、三个参照、已读范围和差距见 [参照与依据](evidence/references.md)。V0 至 V3 验证与未决项见 [迭代记录](evidence/stages.md)。
 
 本项目代码和示例由项目作者编写。示例载荷直接取本目录源码，没有导入第三方归档。运行和生成流程使用 CPython 标准库、GNU tar，参照仅用于核对能力。
+
+## 本批独立验收
+
+已验证源码版本 [`eb36096c17`](https://github.com/juglanshutao-sudo/codex-random/tree/eb36096c17f077b8f9abf4ff02e4add50781623c/tariff-freeze--b7f31--p05)。独立审查记录见 [P05-p06](../_lab/batches/20261201-b7f31/reviews/P05-p06.md)、[P05-root](../_lab/batches/20261201-b7f31/reviews/P05-root.md)。

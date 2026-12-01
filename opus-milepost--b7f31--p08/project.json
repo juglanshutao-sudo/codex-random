@@ -8,10 +8,21 @@
   "purpose": "为 Ogg Opus 音频归档出具逐链可播放样本数与字节边界账单",
   "mechanism": "逐页重组包并核对 granule；libopus 检查单流帧或实际解码族 1 多流包，按跨链可听时钟反查包所在物理页",
   "version": "3.0",
-  "status": "V3 ready for independent re-verification",
+  "status": "研发及独立复验通过",
   "commands": {
     "demo": "python3 milepost.py examples/programme.opus --at 18720 --at 18721 --at 28584",
     "verify": "python3 -B -m unittest -v",
     "decode": "python3 verify_programme.py"
-  }
+  },
+  "project_path": "opus-milepost--b7f31--p08",
+  "core_mechanism": "逐页重组包并核对 granule；libopus 检查单流帧或实际解码族 1 多流包，按跨链可听时钟反查包所在物理页",
+  "verified_commit": "ece9fafdbd4699d58177cbff64d65501da388634",
+  "verified_project_tree": "85737425874eb2f5f9bb1a7b641cdd4b68daae16",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P08-p07.md",
+    "../_lab/batches/20261201-b7f31/reviews/P08-root.md"
+  ],
+  "demo": "examples/dialogue.opus",
+  "title": "音频里程表 · opus-milepost"
 }

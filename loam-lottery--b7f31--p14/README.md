@@ -65,3 +65,7 @@ python browser_check.py
 [最终引擎检查](evidence/v3-engine.txt) · [浏览器及恢复检查](evidence/v3-browser.txt) · [计划比较截图](evidence/v3-compare.png) · [手机截图](evidence/v3-mobile.png) · [分配截图](evidence/v3-allocation.png)
 
 [视觉方案与验收设计](DESIGN.md)。代码、样例、程序化地形和本项目图形为原创；仅阅读和比较上述资料，没有复制其源码、图表或数据。
+
+## 本批独立验收
+
+已验证源码版本 [`c37aef5acd`](https://github.com/juglanshutao-sudo/codex-random/tree/c37aef5acd3baaf469fe6687b3b486eb28feff35/loam-lottery--b7f31--p14)。独立审查记录见 [P14-p04](../_lab/batches/20261201-b7f31/reviews/P14-p04.md)、[P14-root](../_lab/batches/20261201-b7f31/reviews/P14-root.md)。

@@ -20,7 +20,7 @@
   ],
   "format": "Python CLI",
   "version": "3.0",
-  "status": "v3_ready_for_revalidation",
+  "status": "研发及独立复验通过",
   "entrypoint": "almanac.py",
   "commands": {
     "demo": "python3 -B almanac.py examples/calendar-round.json --from 1900-01-01 --to 2120-01-01",
@@ -42,5 +42,12 @@
     "evidence/round-check.txt",
     "evidence/named-apollo.txt",
     "evidence/named-conflict.json"
-  ]
+  ],
+  "verified_commit": "76aafc13faf78993bfc8df1a833b72ad694204a4",
+  "verified_project_tree": "dca2ec732da9dd998efbe98eb197e8b47123bd92",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P16-p05.md"
+  ],
+  "demo": "evidence/calendar-round.txt"
 }

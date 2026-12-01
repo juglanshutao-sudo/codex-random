@@ -60,3 +60,7 @@ JSON 的 `locations` 包含链编号、链内可播放偏移、加回 pre-skip �
 重点难点是起算位置与首末页重合的情况。验收要求真实双链各自的样本数与逐链 PCM 解码相等，跨页重排保持时长，损坏或矛盾的输入产生失败诊断。CLI 和 JSON 账单是完整交付入口。作者为 P08，目录为 opus-milepost--b7f31--p08。查看 [阶段记录](STAGES.md)、[真实 JSON 账单](evidence/dialogue.json) 与 [最终回归输出](evidence/v3-tests.txt)。
 
 源码和本项目生成的音频样本均使用 MIT 许可。原始音频由本项目的脚本生成，运行 `python3 make_demo.py` 可用本机编码器重新生成；不同编码器版本可能影响字节与包大小。外部软件沿用各自许可证。
+
+## 本批独立验收
+
+已验证源码版本 [`ece9fafdbd`](https://github.com/juglanshutao-sudo/codex-random/tree/ece9fafdbd4699d58177cbff64d65501da388634/opus-milepost--b7f31--p08)。独立审查记录见 [P08-p07](../_lab/batches/20261201-b7f31/reviews/P08-p07.md)、[P08-root](../_lab/batches/20261201-b7f31/reviews/P08-root.md)。

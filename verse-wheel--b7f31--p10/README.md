@@ -57,3 +57,7 @@ python3 tests/browser.py
 V1 的独立审读由批次主控完成，记录在仓库根目录的 `_lab/batches/20261201-b7f31/reviews/P10-root.md`。V2、V3 已做作者复验并交给主控复核。
 
 负责人为本批次 P10。项目不依赖其他批次目录。设计采用 Codex Designer 的自主创作分支方法，实际执行工具为 Node.js、Python、Chromium、Playwright 和 Poppler。阶段状态见 [project.json](project.json)。
+
+## 本批独立验收
+
+已验证源码版本 [`fd8e55a22a`](https://github.com/juglanshutao-sudo/codex-random/tree/fd8e55a22a6533790159f4610dc84ce26b4edc0a/verse-wheel--b7f31--p10)。独立审查记录见 [P10-root](../_lab/batches/20261201-b7f31/reviews/P10-root.md)。

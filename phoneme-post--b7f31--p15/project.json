@@ -4,7 +4,7 @@
   "slot": "P15",
   "category": "E",
   "version": "3.0",
-  "status": "v3_ready_for_independent_recheck",
+  "status": "研发及独立复验通过",
   "purpose": "训练、审阅和验证可解释的英语拼写到音素序列模型",
   "mechanism": "从配对词表以硬对齐学习可变长片段权重，束搜索候选，前向精确重算候选概率并报告剩余质量，按拼写分组评估",
   "requirements": "Python >=3.10, standard library only",
@@ -15,5 +15,19 @@
     "verify": "python verify.py --full",
     "correct": "python phoneme.py correct models/segment.json shred decision.json --candidate 3",
     "align": "python phoneme.py align models/segment.json phoneme F OW N IY M"
-  }
+  },
+  "batch_id": "20261201-b7f31",
+  "owner": "/root/p15",
+  "project_path": "phoneme-post--b7f31--p15",
+  "core_mechanism": "从配对词表以硬对齐学习可变长片段权重，束搜索候选，前向精确重算候选概率并报告剩余质量，按拼写分组评估",
+  "verified_commit": "f98dbb10e2e2e2f40f96fdd86f041e2559f0cd8c",
+  "verified_project_tree": "244cb0046105efbd2c82a767dfa539865afd8a7e",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P15-p10.md",
+    "../_lab/batches/20261201-b7f31/reviews/P15-p11.md",
+    "../_lab/batches/20261201-b7f31/reviews/P15-root.md"
+  ],
+  "demo": "evidence/demo.txt",
+  "title": "拼写到音素 · phoneme-post"
 }

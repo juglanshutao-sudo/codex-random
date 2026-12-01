@@ -65,3 +65,7 @@ python3 -B -m unittest -v
 静态普通 trie 每条边一个码点。压缩 radix trie 保留根、终端和分支，合并其余单子链。两者用相同映射选择出边，压缩树随即检查标签其余部分。`dispatches` 包括失败的映射查询，`label_comparisons` 是分派后的逐码点比较，`inspections` 是二者之和。内部哈希比较、切片、内存分配与 CPU 缓存成本各有自己的量纲。要判断部署中的内存或吞吐量，需要在目标实现与真实语料上测量。四个种子共享相同设计，支持的是这些受控条件下的确定性比较。
 
 源码、样本、图表由本项目独立编写或生成。上游材料供方法比较，未分发其代码。工具为 Python、unittest、Matplotlib 和上游源码检索。负责人为 P03。
+
+## 本批独立验收
+
+已验证源码版本 [`a04a6a8faa`](https://github.com/juglanshutao-sudo/codex-random/tree/a04a6a8faae4095d26b7635210a7bbeb5f2990f7/prefix-trial--b7f31--p03)。独立审查记录见 [P03-p01](../_lab/batches/20261201-b7f31/reviews/P03-p01.md)、[P03-p02](../_lab/batches/20261201-b7f31/reviews/P03-p02.md)、[P03-p04](../_lab/batches/20261201-b7f31/reviews/P03-p04.md)。

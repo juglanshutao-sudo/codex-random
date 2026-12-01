@@ -74,3 +74,7 @@ sha256sum -c evidence/v3.sha256
 ```
 
 另有可选对拍，用 SymPy 1.14.0 环境执行 `python3 -B reference_check.py`。应用、样本和必做测试均可离线运行。项目样本、实现与测试为本项目编写；数学例题和历轮事实列有来源，未打包任何第三方代码、文字或图片。
+
+## 本批独立验收
+
+已验证源码版本 [`76aafc13fa`](https://github.com/juglanshutao-sudo/codex-random/tree/76aafc13faf78993bfc8df1a833b72ad694204a4/gear-almanac--b7f31--p16)。独立审查记录见 [P16-p05](../_lab/batches/20261201-b7f31/reviews/P16-p05.md)。

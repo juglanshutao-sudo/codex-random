@@ -18,7 +18,7 @@
     "ordered_demo": "python3 -B necklace.py verify examples/ordered-certificates.jsonl --source examples/ordered-words.jsonl --alphabet examples/reverse-binary.json"
   },
   "project_path": "necklace-lex--b7f31--p13",
-  "core_mechanism": "Lyndon 分解、最小循环移位与原根周期协同生成可重读的项链类规范证书",
+  "core_mechanism": "双候选最小循环移位、原根整除周期、Lyndon 因子与独立后缀验算",
   "verified_commit": "18582cb108a4c615f7b8d3669fb78bb2f843d84f",
   "verified_project_tree": "76ef49cfb2bed5ec68672c556c85c9cbfaa401ee",
   "review": "../_lab/batches/20261201-b7f31/report.md",

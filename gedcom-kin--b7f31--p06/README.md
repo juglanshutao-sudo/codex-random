@@ -41,3 +41,7 @@ python3 -B -m unittest discover -s tests -v
 上述参照通过文档查看。另实际运行了 FamilySearch 发布的 9 个测试文件，包括 892 行的 maximal70、同性伴侣家庭、两种再婚建模和未知指针。文件摘要和结果见 [原始记录](evidence/official.json)。可运行 `python3 -B evidence/check_official.py` 重新从[官网样本目录](https://gedcom.io/tools/#example-familysearch-gedcom-70-files)读取并校验哈希，或用 `--dir` 指向已下载的同名文件。官方文件只记录摘要，仓内样本由本项目原创。还使用来自 gedcom-go 的 Gramps 6.0.6 和 Ancestry 导出样本复核了同一份虚构家系：两份导出均得到 14 人、5 家庭、18 组双向关系。原始输入出处、哈希和运行摘要见 [导出兼容报告](evidence/vendor.json)。开发环境为 Linux / Python 3.12.14，使用 Python 标准库、unittest、命令行及公开资料。
 
 V1 独立使用发现仅有悬空指针的人物详情会漏报。V2 加入未解析声明及关联问题，V3 进一步让环的每一跳说明证据来源与争议状态。[独立审查与复验记录](../_lab/batches/20261201-b7f31/reviews/P06-root.md)
+
+## 本批独立验收
+
+已验证源码版本 [`8c1f098024`](https://github.com/juglanshutao-sudo/codex-random/tree/8c1f09802416cf743e844a66bb48fe444efce5ee/gedcom-kin--b7f31--p06)。独立审查记录见 [P06-root](../_lab/batches/20261201-b7f31/reviews/P06-root.md)。

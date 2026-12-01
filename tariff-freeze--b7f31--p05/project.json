@@ -16,7 +16,7 @@
   "entrypoint": "tariff_freeze.py",
   "owner": "/root/p05",
   "project_path": "tariff-freeze--b7f31--p05",
-  "core_mechanism": "只读解析 tar 成员并按路径配对区分载荷、顺序、所有者、模式和时间差异，处理重复名",
+  "core_mechanism": "不解包，分块哈希并逐出现配对成员；通过最长递增子序列解释相对顺序",
   "verified_commit": "eb36096c17f077b8f9abf4ff02e4add50781623c",
   "verified_project_tree": "467dd4728a4eb8270576f6954aafce6b762cb1e6",
   "review": "../_lab/batches/20261201-b7f31/report.md",

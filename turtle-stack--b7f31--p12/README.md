@@ -83,3 +83,7 @@ python turtle_stack.py replay examples/iris.trace.json --format bounds --step 40
 - [输入样例](examples/iris.tstk)、[可编辑 SVG](examples/iris.svg)、[完整轨迹](examples/iris.trace.json)。
 - [迭代与验收](evidence/stages.md)、[V3 端到端与回归原始输出](evidence/v3.txt)、[逆探针样例](evidence/v2.txt)、[255 条独立实现数值对照](evidence/bounds-oracle.csv)、[矩阵原型对照](evidence/v0.txt)、[本机编译计时](evidence/performance-v1.txt)。
 - 确定性复验使用 `python verify.py`，比较两个真实输入的编译和重播、固定导出、手推坐标、层级恢复和错误处理。附带的矩阵原型可用 `python -m evidence.v0_probe` 重跑。安装 fontTools 4.61.1 后运行 `python -m evidence.bounds_oracle` 可输出完整逐轮廓对照 CSV。
+
+## 本批独立验收
+
+已验证源码版本 [`03d16920f1`](https://github.com/juglanshutao-sudo/codex-random/tree/03d16920f161fa5c38bfda3fa941b634b4f0b5ef/turtle-stack--b7f31--p12)。独立审查记录见 [P12-p08](../_lab/batches/20261201-b7f31/reviews/P12-p08.md)、[P12-root](../_lab/batches/20261201-b7f31/reviews/P12-root.md)。

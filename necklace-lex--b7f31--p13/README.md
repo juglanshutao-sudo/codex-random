@@ -89,3 +89,7 @@ python3 -B necklace.py verify examples/certificates.jsonl --source examples/obse
 ```
 
 V0 逐一核对 3,280 个长度至 7 的三元词。V1 检查每份上述证书，校验公开反例、被篡改的数据、行号和长度 120,000 的全同符号词。见 [原始验证输出](evidence/)、[立项](design.md)、[迭代记录](iterations.md) 和 [项目元数据](project.json)。命令行与代数测试均在 Python 标准库中真运行。V2 修正写端已关闭时的退出码，V3 加入可绑定的符号顺序。新增 726 组多符号自定义排序对拍，最终 10 项测试通过。V1 评审及后续独立复验记录由批次保管。
+
+## 本批独立验收
+
+已验证源码版本 [`18582cb108`](https://github.com/juglanshutao-sudo/codex-random/tree/18582cb108a4c615f7b8d3669fb78bb2f843d84f/necklace-lex--b7f31--p13)。独立审查记录见 [P13-p03](../_lab/batches/20261201-b7f31/reviews/P13-p03.md)、[P13-root](../_lab/batches/20261201-b7f31/reviews/P13-root.md)。

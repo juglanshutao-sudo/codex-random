@@ -55,3 +55,7 @@ H1 是按真实分布定义门槛的校准性质，这里的零超标同时核�
 单元测试直接枚举 N≤8 的每个样本，核查所有观测概率、反演上界的实际覆盖率和门槛极大性。另一条卷积路径重建二项基线。端到端测试在临时目录复跑全实验、核对输出，并检查无效输入。NIST 表格中 p=.04、.05 的三位小数与按其公式重算的最近舍入值各差 .001，逐点绝对差均小于 .001。证据给出建模边界，现场抽样是否等概率须由实施者确定。
 
 [迭代记录](STAGES.md) · [版本元数据](project.json) · [MIT 授权](LICENSE)。样本和实验数据均为本项目按公开组合公式生成，不涉及实测生产记录。命令行研究工具，无图形界面。
+
+## 本批独立验收
+
+已验证源码版本 [`aaf0c08c7a`](https://github.com/juglanshutao-sudo/codex-random/tree/aaf0c08c7a598caff0ab89f640fa183a6c62fd4d/ballot-belt--b7f31--p04)。独立审查记录见 [P04-p01](../_lab/batches/20261201-b7f31/reviews/P04-p01.md)、[P04-p02](../_lab/batches/20261201-b7f31/reviews/P04-p02.md)、[P04-p03](../_lab/batches/20261201-b7f31/reviews/P04-p03.md)、[P04-p13](../_lab/batches/20261201-b7f31/reviews/P04-p13.md)。

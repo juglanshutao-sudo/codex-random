@@ -57,3 +57,7 @@ python evidence/v0_probe.py
 《北岬灯》保留三层共 959 笔，优化后笔间空走从 12.037 米降至 3.320 米，降幅 72.42%。同层可局部倒转连续笔序，笔划两端随之互换；每次反转均比较两端接入行程。独立栅格化两种排序后，1100 × 860 校样的每个像素都相同。该算法限定搜索窗口和迭代次数，未证明全局最短。
 
 当前验证覆盖数字路径和渲染。没有连接实体绘图机。项目负责人为批次 20261201-b7f31 的 P11。
+
+## 本批独立验收
+
+已验证源码版本 [`976cee9ddb`](https://github.com/juglanshutao-sudo/codex-random/tree/976cee9ddbe29feca61fd69ef0ae8f572d6d999c/screen-rake--b7f31--p11)。独立审查记录见 [P11-p09](../_lab/batches/20261201-b7f31/reviews/P11-p09.md)、[P11-root](../_lab/batches/20261201-b7f31/reviews/P11-root.md)。

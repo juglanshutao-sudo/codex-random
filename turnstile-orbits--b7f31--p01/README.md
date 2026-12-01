@@ -53,3 +53,7 @@ H1 和 H2 共享信息。水平剪切的峰值上限为 2 bit，所以一旦 H1 
 3. 从每个固定点总数减去所有真约数的最小周期点数，再除以 t，得到最小周期为 t 的轨道条数。这条路径仅遍历约数和素因子。
 
 实测以 N=2…6 的全部 918 个可逆矩阵，与逐点枚举逐项比较；对 N=65,535，另枚举四个素因子的轨道，将局部循环直积重建完整的 17 项周期谱；在 N=1,000,000 用剪切固定点数 N·gcd(t,N) 独立校验。11 项测试及运行命令的逐文件重现见[验证输出](evidence/final-verification.txt)。阈值恰等时按 PREREG 预定的比较容差判定。
+
+## 本批独立验收
+
+已验证源码版本 [`39a93310c9`](https://github.com/juglanshutao-sudo/codex-random/tree/39a93310c9931ed47b3739dedb0e078614a28193/turnstile-orbits--b7f31--p01)。独立审查记录见 [P01-p02](../_lab/batches/20261201-b7f31/reviews/P01-p02.md)、[P01-p03](../_lab/batches/20261201-b7f31/reviews/P01-p03.md)、[P01-p04](../_lab/batches/20261201-b7f31/reviews/P01-p04.md)、[P01-root](../_lab/batches/20261201-b7f31/reviews/P01-root.md)。

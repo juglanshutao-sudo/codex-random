@@ -9,7 +9,7 @@
   "project_path": "screen-rake--b7f31--p11",
   "purpose": "版画作者依图像灰阶控制平行排线",
   "main_user_action": "编辑纸幅、笔尖、色阶和角度配方，将灰阶画稿制为毫米制分层钢笔 SVG",
-  "core_mechanism": "把局部曝光转换为有界连续笔画，按角度组交叉排线并导出绘图机矢量路径",
+  "core_mechanism": "以墨宽、线距估计叠层覆盖，通过线位次序与沿线曝光阈值交点形成连续笔划，再按半笔宽裁切",
   "inputs_outputs": "JPEG、PNG、PGM/PPM、WebP 与 JSON 配方 → SVG 和纸上行程统计",
   "keywords": [
     "版画",

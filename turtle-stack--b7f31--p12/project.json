@@ -18,7 +18,7 @@
     "SVG"
   ],
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "研发及独立复验通过",
   "research": false,
   "commands": {
     "run": "python turtle_stack.py run examples/iris.tstk",
@@ -37,5 +37,13 @@
     "evidence/v3.txt",
     "evidence/bounds-oracle.csv",
     "evidence/v3.sha256"
-  ]
+  ],
+  "verified_commit": "03d16920f161fa5c38bfda3fa941b634b4f0b5ef",
+  "verified_project_tree": "276a152370a1af0ffdafe9466acf8ba849687769",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P12-p08.md",
+    "../_lab/batches/20261201-b7f31/reviews/P12-root.md"
+  ],
+  "title": "矩阵栈画室 · turtle-stack"
 }
