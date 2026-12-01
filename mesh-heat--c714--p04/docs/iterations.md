@@ -1,0 +1,6 @@
+# Iteration evidence
+
+| Stage | Goal and implementation | Verification and evidence | Remaining question |
+|---|---|---|---|
+| V0 | Record falsifiers in protocol.md before solving. Model two cells with three explicit series resistances. | `python -B spike.py` produced arithmetic 381.096123007, harmonic and physical 198.019801980 W/m². See [raw stdout](../results/spike.txt). | Spike uses the resistance construction directly. Independently solve conservation equations to test the whole numerical path. |
+| V1 | Build the tridiagonal solver, geometry-aware arithmetic/harmonic face rules, multi-case JSON input, raw tables and protocol adjudication. Run mesh sweeps, reversed endpoints, zero gradient, unequal meshes and a missed barrier. | `python -B mesh_heat.py examples/study.json --out my-study` generated 70 runs. Reopened 70 summary rows, 1,736 centre rows, 1,806 face rows. `python -B analyze.py my-study` passed eight decisions, worst scaled balance 8.45012e-13. `python -B -m unittest -v` passed six tests including an external CLI process and independent two-cell calculations. [Decision](../results/decision.txt) · [Data](../results/study/summary.csv). | Midpoint sampling misses the thin resistive layer at N=4 and N=16. A targeted geometric remedy would allow users to test how much of the error is material representation. Independent review pending. |
