@@ -1,0 +1,12 @@
+examples/upstream/links.obz 3 boards, reachable: [('boards/simple.obf', 1), ('boards/simple2.obf', 2), ('boards/simple3.obf', 3)]
+p1 (2,2) colors → p3 (2,1) green
+examples/daybook.obz 5 boards, reachable: [('boards/start.obf', 1), ('boards/food.obf', 2), ('boards/play.obf', 3), ('boards/drinks.obf', 4)]
+p1 (1,1) 饮食 → p2 (2,2) 水
+p1 (1,1) 饮食 → p2 (1,1) 饮品 → p4 (2,2) 水
+missing_image	food	2	1	remote
+unnamed	play	2	3	unknown
+missing_link	play	2	1	park
+unreachable	unused	0	0	boards/unused.obf
+cycle	drinks	1	1	start
+cycle	food	1	3	start
+cycle	play	1	3	start
