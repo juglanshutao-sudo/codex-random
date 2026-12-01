@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-c1d9afb7-P04",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P04",
+  "title": "编辑走廊 · Edit Corridor",
+  "category": "G",
+  "owner": "/root/p04",
+  "directory": "edit-corridor--c1d9afb7--p04",
+  "purpose": "算法工程师测量给定阈值的字符串距离及工作量",
+  "core_mechanism": "对角带动态规划同完整滚动数组 DP 与小规模独立真值比较",
+  "inputs_outputs": "字符串与阈值 → 阈内距离、状态数和工作集",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "ea68d69d24d1260d0d6547b1bdd5fb3047200fb9",
+  "run": "python3 corridor.py kitten sitting -k 3 --compare",
+  "demo": "evidence/demo.json",
+  "exploratory": true
+}
