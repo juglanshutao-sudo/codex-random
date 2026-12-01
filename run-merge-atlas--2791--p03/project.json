@@ -12,11 +12,13 @@
   "inputs_outputs": "段长→归并树、实际写字节和帕累托对比",
   "project_path": "run-merge-atlas--2791--p03",
   "title": "归并账本",
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "独立复验中",
   "exploratory": true,
-  "demo": "evidence/disk.json",
+  "demo": "evidence/v3-replay-study.json",
   "run": "python atlas.py plan --fanin 2 --disk 1 1 2 5",
   "validation_evidence": "evidence/comparisons.csv",
-  "v1_source_commit": "e5da26a49da4fc56c880977007d8d9c8a6cb3a7f"
+  "v1_source_commit": "e5da26a49da4fc56c880977007d8d9c8a6cb3a7f",
+  "verified_source_commit": "e433cbf2ab15f1b7311b994088f1340725cdbce3",
+  "review": "reviews/review_methods.md"
 }

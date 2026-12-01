@@ -131,7 +131,7 @@ class Reconstruction:
             return 0.
         if h == v:
             return 1.
-        if self.method == "linear":
+        if self.method == "linear" or len(self.x) == 2:
             return (h-u)/(v-u)
         left, right = 0., 1.
         width = self.x[i+1]-self.x[i]
@@ -139,8 +139,8 @@ class Reconstruction:
         # Bracketed solve on a monotone cubic. h(z) in Hermite basis.
         for _ in range(54):
             z = (left+right)/2
-            level = u + z*z*(3-2*z)*(v-u) + width*z*(1-z)*((1-z)*m-z*n)
-            if (level<h) == (u<v):
+            residual = (u-h) + z*z*(3-2*z)*(v-u) + width*z*(1-z)*((1-z)*m-z*n)
+            if (residual<0) == (u<v):
                 left = z
             else:
                 right = z

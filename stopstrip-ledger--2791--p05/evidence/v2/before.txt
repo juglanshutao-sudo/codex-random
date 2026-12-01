@@ -1,0 +1,35 @@
+test_bad_plan_and_quantization_collision (test_cli.Workflow.test_bad_plan_and_quantization_collision) ... ok
+test_bound_journal_matches_paper_and_rejects_another_plan (test_cli.Workflow.test_bound_journal_matches_paper_and_rejects_another_plan) ... FAIL
+test_card_quantized_thirds_and_spatial_masks (test_cli.Workflow.test_card_quantized_thirds_and_spatial_masks) ... ok
+test_early_stop_and_fully_covered_burst (test_cli.Workflow.test_early_stop_and_fully_covered_burst) ... ok
+test_ilford_replay_from_disk (test_cli.Workflow.test_ilford_replay_from_disk) ... ok
+test_invalid_journal_diagnostic (test_cli.Workflow.test_invalid_journal_diagnostic) ... ok
+test_legacy_journal_indicates_unconfirmed_plan (test_cli.Workflow.test_legacy_journal_indicates_unconfirmed_plan) ... FAIL
+test_overwrite_guard (test_cli.Workflow.test_overwrite_guard) ... ok
+test_rounding_drift (test_cli.Workflow.test_rounding_drift) ... ok
+test_wrong_order_and_extra_burst (test_cli.Workflow.test_wrong_order_and_extra_burst) ... ok
+
+======================================================================
+FAIL: test_bound_journal_matches_paper_and_rejects_another_plan (test_cli.Workflow.test_bound_journal_matches_paper_and_rejects_another_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 48, in test_bound_journal_matches_paper_and_rejects_another_plan
+    self.cli('journal', 'p.json', '--out', 'bound.csv')
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 24, in cli
+    self.assertEqual(run.returncode, code, run.stderr)
+AssertionError: 2 != 0 : usage: stopstrip.py [-h] {plan,card,sheet,audit} ...
+stopstrip.py: error: argument command: invalid choice: 'journal' (choose from plan, card, sheet, audit)
+
+
+======================================================================
+FAIL: test_legacy_journal_indicates_unconfirmed_plan (test_cli.Workflow.test_legacy_journal_indicates_unconfirmed_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 62, in test_legacy_journal_indicates_unconfirmed_plan
+    self.assertIn('unconfirmed',result.stderr)
+AssertionError: 'unconfirmed' not found in ''
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.169s
+
+FAILED (failures=2)

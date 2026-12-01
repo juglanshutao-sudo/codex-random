@@ -1,0 +1,444 @@
+{
+  "witnesses": {
+    "counterexample": [
+      {
+        "budget": 2,
+        "depth": 2,
+        "minimum_written": 18,
+        "steps": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "expected_sha256": "5feef1bfb73cbd132f68f277359bbf7530e327401e9774f0ab8445607ffac102",
+        "witness": {
+          "written": 18,
+          "final_bytes": 9,
+          "sha256": "5feef1bfb73cbd132f68f277359bbf7530e327401e9774f0ab8445607ffac102",
+          "step_bytes": [
+            2,
+            7,
+            9
+          ]
+        }
+      },
+      {
+        "budget": 3,
+        "depth": 3,
+        "minimum_written": 15,
+        "steps": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "expected_sha256": "5feef1bfb73cbd132f68f277359bbf7530e327401e9774f0ab8445607ffac102",
+        "witness": {
+          "written": 15,
+          "final_bytes": 9,
+          "sha256": "5feef1bfb73cbd132f68f277359bbf7530e327401e9774f0ab8445607ffac102",
+          "step_bytes": [
+            2,
+            4,
+            9
+          ]
+        }
+      }
+    ],
+    "fibonacci8": [
+      {
+        "budget": 3,
+        "depth": 3,
+        "minimum_written": 261,
+        "steps": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            10,
+            13
+          ]
+        ],
+        "expected_sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+        "witness": {
+          "written": 261,
+          "final_bytes": 87,
+          "sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+          "step_bytes": [
+            3,
+            8,
+            11,
+            21,
+            55,
+            76,
+            87
+          ]
+        }
+      },
+      {
+        "budget": 4,
+        "depth": 4,
+        "minimum_written": 217,
+        "steps": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "expected_sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+        "witness": {
+          "written": 217,
+          "final_bytes": 87,
+          "sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+          "step_bytes": [
+            3,
+            8,
+            11,
+            21,
+            32,
+            55,
+            87
+          ]
+        }
+      },
+      {
+        "budget": 5,
+        "depth": 5,
+        "minimum_written": 215,
+        "steps": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            13,
+            7
+          ]
+        ],
+        "expected_sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+        "witness": {
+          "written": 215,
+          "final_bytes": 87,
+          "sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+          "step_bytes": [
+            3,
+            8,
+            11,
+            21,
+            32,
+            53,
+            87
+          ]
+        }
+      },
+      {
+        "budget": 6,
+        "depth": 6,
+        "minimum_written": 213,
+        "steps": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            13,
+            7
+          ]
+        ],
+        "expected_sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+        "witness": {
+          "written": 213,
+          "final_bytes": 87,
+          "sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+          "step_bytes": [
+            3,
+            8,
+            11,
+            19,
+            32,
+            53,
+            87
+          ]
+        }
+      },
+      {
+        "budget": 7,
+        "depth": 7,
+        "minimum_written": 211,
+        "steps": [
+          [
+            0,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            13,
+            7
+          ]
+        ],
+        "expected_sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+        "witness": {
+          "written": 211,
+          "final_bytes": 87,
+          "sha256": "c9c84487adc1ae33fff924eac18cbba6e279e379ff77b2384854481c154dc077",
+          "step_bytes": [
+            3,
+            6,
+            11,
+            19,
+            32,
+            53,
+            87
+          ]
+        }
+      }
+    ],
+    "canterbury-first8": [
+      {
+        "budget": 2,
+        "depth": 2,
+        "minimum_written": 2998597,
+        "steps": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            8,
+            9,
+            5,
+            7
+          ]
+        ],
+        "expected_sha256": "450999b3df938bc1c62ed98f6f7caa8ce311bd7266ad0c731a768f4d373d6b43",
+        "witness": {
+          "written": 2998597,
+          "final_bytes": 2255101,
+          "sha256": "450999b3df938bc1c62ed98f6f7caa8ce311bd7266ad0c731a768f4d373d6b43",
+          "step_bytes": [
+            313021,
+            430475,
+            2255101
+          ]
+        }
+      },
+      {
+        "budget": 3,
+        "depth": 3,
+        "minimum_written": 2586714,
+        "steps": [
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            1,
+            2,
+            8
+          ],
+          [
+            9,
+            5,
+            6,
+            7
+          ]
+        ],
+        "expected_sha256": "450999b3df938bc1c62ed98f6f7caa8ce311bd7266ad0c731a768f4d373d6b43",
+        "witness": {
+          "written": 2586714,
+          "final_bytes": 2255101,
+          "sha256": "450999b3df938bc1c62ed98f6f7caa8ce311bd7266ad0c731a768f4d373d6b43",
+          "step_bytes": [
+            14871,
+            316742,
+            2255101
+          ]
+        }
+      }
+    ]
+  },
+  "receipt_checks": {
+    "genuine": {
+      "structural": {
+        "exit": 0,
+        "result": {
+          "verified": true,
+          "plan_verified": true,
+          "budgets_checked": 4,
+          "disk_receipt": "consistent",
+          "physical_replay": false
+        }
+      },
+      "physical": {
+        "exit": 0,
+        "result": {
+          "verified": true,
+          "plan_verified": true,
+          "budgets_checked": 4,
+          "disk_receipt": "consistent",
+          "physical_replay": true
+        }
+      }
+    },
+    "three_agreeing_false_digests": {
+      "structural": {
+        "exit": 0,
+        "result": {
+          "verified": true,
+          "plan_verified": true,
+          "budgets_checked": 4,
+          "disk_receipt": "consistent",
+          "physical_replay": false
+        }
+      },
+      "physical": {
+        "exit": 2,
+        "result": "atlas.py: error: attached disk receipt differs from fresh physical replay"
+      }
+    }
+  },
+  "limit_checks": {
+    "41": {
+      "exit": 2,
+      "result": "atlas.py: error: replay needs 42 bytes of writes, limit is 41"
+    },
+    "42": {
+      "exit": 0,
+      "result": {
+        "verified": true,
+        "plan_verified": true,
+        "budgets_checked": 4,
+        "disk_receipt": "consistent",
+        "physical_replay": true
+      }
+    }
+  }
+}

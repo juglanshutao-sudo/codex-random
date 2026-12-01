@@ -15,6 +15,17 @@ class Experiment(unittest.TestCase):
         for method, expected in [('linear', 6), ('pchip', 6), ('hold', 0)]:
             self.assertAlmostEqual(self.tool.estimate(points, method, 8, 0, 12), expected)
 
+    def test_threshold_relative_precision(self):
+        h = 8.0
+        cold = math.nextafter(h, 0)
+        warm = math.nextafter(h, math.inf)
+        two_points = [(0, cold), (60, warm)]
+        self.assertAlmostEqual(self.tool.estimate(two_points, "pchip", h, 0, 60), 40.0)
+        points = [(-20, cold), *two_points, (80, warm)]
+        shifted = [(t, y - h) for t, y in points]
+        self.assertAlmostEqual(self.tool.estimate(points, "pchip", h, 0, 60),
+                               self.tool.estimate(shifted, "pchip", 0, 0, 60))
+
     def test_strict_plateau_and_clipping(self):
         points = [(0, 8), (2, 8), (6, 12), (10, 8), (14, 8)]
         for method in ['pchip','linear']:
