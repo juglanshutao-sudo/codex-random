@@ -1,0 +1,45 @@
+{
+  "kind": "mutable",
+  "entry": "entry",
+  "params": [
+    "c"
+  ],
+  "blocks": {
+    "entry": {
+      "code": [],
+      "term": [
+        "br",
+        "c",
+        "yes",
+        "no"
+      ]
+    },
+    "yes": {
+      "code": [
+        [
+          "x",
+          "mov",
+          1
+        ]
+      ],
+      "term": [
+        "jmp",
+        "join"
+      ]
+    },
+    "no": {
+      "code": [],
+      "term": [
+        "jmp",
+        "join"
+      ]
+    },
+    "join": {
+      "code": [],
+      "term": [
+        "ret",
+        "x"
+      ]
+    }
+  }
+}
