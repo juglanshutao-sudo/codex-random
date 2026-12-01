@@ -1,6 +1,6 @@
 # 批次 20261201-a9e47c31
 
-项目负责人按 P01–P16 分工。研究、实现与复验状态均取自各项目的 project.json 和独立评审记录。已通过本地研发评审 4/16，其中探索 4 项，有文档需求依据的实用工具 0 项。
+项目负责人按 P01–P16 分工。研究、实现与复验状态均取自各项目的 project.json 和独立评审记录。已通过本地研发评审 6/16，其中探索 4 项，有文档需求依据的实用工具 2 项。
 
 登记序号 866–881。[远端登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3) · [备选比较和运行环境](discovery.md) · [批次工作分支](https://github.com/juglanshutao-sudo/codex-random/tree/lab/20261201-a9e47c31)
 
@@ -12,8 +12,8 @@
 | P02 | [两次观测之间 · Brownian Barrier](../../../brownian-barrier--a9e47c31--p02/) | F | 同一路径端点配对，布朗桥条件越界概率与离散监测，解析首达作锚 | 已通过独立评审与复验 | [体验或数据](../../../brownian-barrier--a9e47c31--p02/evidence/main/summary.csv) · [需求或价值](../../../brownian-barrier--a9e47c31--p02/PREREG.md) | [p04](../../../brownian-barrier--a9e47c31--p02/docs/review-p04.md) [p05](../../../brownian-barrier--a9e47c31--p02/docs/review-p05.md) [p06](../../../brownian-barrier--a9e47c31--p02/docs/review-p06.md) |
 | P03 | [帷幕问卷 · Veil Survey](../../../veil-survey--a9e47c31--p03/) | F | 等隐私比约束下对称 Warner 与不对称强迫应答通道的精确二项风险、裁剪偏差与不合规敏感性 | 已通过独立评审与复验 | [体验或数据](../../../veil-survey--a9e47c31--p03/evidence/comparison.txt) · [需求或价值](../../../veil-survey--a9e47c31--p03/PROTOCOL.md) | [p01](../../../veil-survey--a9e47c31--p03/docs/review-p01.md) [p02](../../../veil-survey--a9e47c31--p03/docs/review-p02.md) [p04](../../../veil-survey--a9e47c31--p03/docs/review-p04.md) |
 | P04 | [磁臂日程 · Lift Calendar](../../../lift-calendar--a9e47c31--p04/) | F | 到时请求驱动的 LOOK 和冻结批次扫描，实测运动距离与尾部等待 | 已通过独立评审与复验 | [体验或数据](../../../lift-calendar--a9e47c31--p04/evidence/example-frozen.csv) · [需求或价值](../../../lift-calendar--a9e47c31--p04/PREREG.md) | [p01](../../../lift-calendar--a9e47c31--p04/docs/review-p01.md) [p02](../../../lift-calendar--a9e47c31--p04/docs/review-p02.md) [p03](../../../lift-calendar--a9e47c31--p04/docs/review-p03.md) |
-| P05 | [tar-link-map](../../../tar-link-map--a9e47c31--p05/) | C | 按归档时间模拟同名重用与硬链接附着的逻辑 inode 群组 | 已登记 | 见目录 | [p06](../../../tar-link-map--a9e47c31--p05/docs/review-p06.md) |
-| P06 | [geotiff-nodata](../../../geotiff-nodata--a9e47c31--p06/) | C | 调和中心与角点原点，逐格记录覆盖与空值冲突 | 已登记 | 见目录 | [p05](../../../geotiff-nodata--a9e47c31--p06/docs/review-p05.md) |
+| P05 | [归档硬链接图 · Tar Link Map](../../../tar-link-map--a9e47c31--p05/) | C | 按归档时间模拟同名重用与硬链接附着的逻辑 inode 群组 | 已通过独立评审与复验 | [体验或数据](../../../tar-link-map--a9e47c31--p05/evidence/selection.txt) · [需求或价值](../../../tar-link-map--a9e47c31--p05/DESIGN.md) | [p06](../../../tar-link-map--a9e47c31--p05/docs/review-p06.md) |
+| P06 | [拼幅溯源簿 · Seam Ledger](../../../geotiff-nodata--a9e47c31--p06/) | C | 调和中心与角点原点，逐格记录覆盖与空值冲突 | 已通过独立评审与复验 | [体验或数据](../../../geotiff-nodata--a9e47c31--p06/examples/first/manifest.json) · [需求或价值](../../../geotiff-nodata--a9e47c31--p06/DESIGN.md) | [p05](../../../geotiff-nodata--a9e47c31--p06/docs/review-p05.md) [p07](../../../geotiff-nodata--a9e47c31--p06/docs/review-p07.md) |
 | P07 | [flac-cuesmith](../../../flac-cuesmith--a9e47c31--p07/) | C | 逐块解读原生 FLAC CUESHEET，累加轨偏移与索引样本偏移，核查 lead-out 与总长 | 已登记 | 见目录 | 尚待评审 |
 | P08 | [sqlite-btree-map](../../../sqlite-btree-map--a9e47c31--p08/) | C | 从 SQLite 页头和 cell 指针追踪记录溢出链，核算可用空间和跨页载荷 | 已登记 | 见目录 | 尚待评审 |
 | P09 | [salt-pans](../../../salt-pans--a9e47c31--p09/) | B | 有限轮次在相邻池间搬运盐水，守恒输送与饱和析晶，竞争订单 | 已登记 | 见目录 | 尚待评审 |
