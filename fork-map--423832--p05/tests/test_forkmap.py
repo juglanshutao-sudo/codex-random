@@ -25,6 +25,17 @@ class StructuralTests(unittest.TestCase):
         self.assertEqual(r["issues"], [])
         self.assertEqual(r["entries"][0]["sha256"], hashlib.sha256(b"XYZ").hexdigest())
 
+    def test_single_stream_hashes_an_interior_fork_across_blocks(self):
+        payload = b"x" * (fm.MIB * 2) + b"end"
+        data = side([(2, 52, len(payload)-4), (4, 50, 2)], payload)
+        class Bounded(io.BytesIO):
+            def read(self, count=-1):
+                assert 0 <= count <= fm.MIB
+                return super().read(count)
+        result = fm.inspect_stream(Bounded(data), len(data))
+        self.assertEqual(result["sidecar_sha256"], hashlib.sha256(data).hexdigest())
+        self.assertEqual(result["entries"][0]["sha256"], hashlib.sha256(data[52:-2]).hexdigest())
+
     def test_damaged_directory(self):
         data = side([(2, 38, 0)])[:31]
         r = fm.parse_header(data)
@@ -77,6 +88,41 @@ class IntakeTests(unittest.TestCase):
             (p / "._absent").write_bytes(side([]))
             r = fm.scan(p)
             self.assertEqual(sorted(s["pairing"] for s in r["sidecars"]), ["ambiguous", "ambiguous", "orphan"])
+
+    def test_name_variants_are_hints_and_symlinks_are_unavailable(self):
+        with tempfile.TemporaryDirectory() as root:
+            p = Path(root)
+            (p / "RÉSUMÉ").write_bytes(b"a")
+            (p / "._re\u0301sume\u0301").write_bytes(side([]))
+            (p / "alias").symlink_to(p / "RÉSUMÉ")
+            (p / "._alias").write_bytes(side([]))
+            rows = fm.scan(p)["sidecars"]
+            self.assertEqual(rows[0]["pairing"], "unavailable")
+            self.assertEqual(rows[1]["pairing"], "orphan")
+            self.assertEqual(rows[1]["name_alternatives"], ["RÉSUMÉ"])
+
+    def test_corrupt_compressed_member_is_local(self):
+        for damaged, issue in [("._a", "sidecar-read-failed"), ("a", "data-read-failed")]:
+            with self.subTest(damaged=damaged), tempfile.TemporaryDirectory() as root:
+                path = Path(root, "source.zip")
+                with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                    for key in ["a", "b"]:
+                        archive.writestr(key, b"transcript")
+                        archive.writestr("._" + key, side([(2, 38, 3)], b"map"))
+                with zipfile.ZipFile(path) as archive:
+                    header = archive.getinfo(damaged).header_offset
+                blob = bytearray(path.read_bytes())
+                name_len, extra_len = struct.unpack_from("<HH", blob, header + 26)
+                blob[header + 30 + name_len + extra_len] = 7  # damaged DEFLATE block
+                path.write_bytes(blob)
+                command = [sys.executable, str(HERE / "forkmap.py"), "scan", str(path),
+                           "--hash-data", "--json", "--strict"]
+                process = subprocess.run(command, capture_output=True)
+                self.assertEqual(process.returncode, 1, process.stderr)
+                self.assertEqual(process.stderr, b"")
+                first, second = json.loads(process.stdout)["sidecars"]
+                self.assertIn(issue, first["issues"])
+                self.assertEqual(second["issues"], [])
 
     def test_cli_json_and_exit(self):
         cmd = [sys.executable, str(HERE / "forkmap.py"), "scan", str(HERE/"examples/file-and-directory.zip"), "--json"]

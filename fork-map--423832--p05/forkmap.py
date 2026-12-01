@@ -5,13 +5,17 @@ from collections import Counter, defaultdict
 from contextlib import nullcontext
 from dataclasses import dataclass
 from hashlib import sha256
+import io
 import json
+import lzma
 import os
 from pathlib import Path
 import stat
 import struct
 import sys
+import unicodedata
 import zipfile
+import zlib
 
 TYPES = {1: "Data fork", 2: "Resource fork", 3: "Real name", 4: "Comment",
          5: "Monochrome icon", 6: "Colour icon", 7: "File info (v1)",
@@ -21,9 +25,9 @@ TYPES = {1: "Data fork", 2: "Resource fork", 3: "Real name", 4: "Comment",
 MIB = 1024 * 1024
 
 
-def parse_header(blob):
+def parse_directory(blob, file_size):
     """Validate the directory before attributing any bytes to a resource fork."""
-    result = {"size": len(blob), "sidecar_sha256": sha256(blob).hexdigest(),
+    result = {"size": file_size,
               "issues": [], "entries": []}
     issues = result["issues"]
     if len(blob) < 8:
@@ -55,7 +59,7 @@ def parse_header(blob):
             faults.append("invalid-id" if kind == 0 else "data-in-sidecar")
         if size and start < table_end:
             faults.append("inside-table")
-        if end > len(blob):
+        if end > file_size:
             faults.append("outside-file")
         entries.append({"index": i, "id": kind, "type": TYPES.get(kind, "Unassigned/private"),
                         "start": start, "end": end, "length": size, "issues": faults})
@@ -82,11 +86,40 @@ def parse_header(blob):
     for entry in entries:
         if frequency[entry["id"]] > 1:
             entry["issues"].append("duplicate-id")
-        if entry["id"] == 2 and not entry["issues"]:
-            entry["sha256"] = sha256(memoryview(blob)[entry["start"]:entry["end"]]).hexdigest()
     if any(entry["issues"] for entry in entries):
         issues.append("descriptor-fault")
     return result
+
+
+def inspect_stream(handle, file_size):
+    header = handle.read(26)
+    if len(header) == 26 and header[:4] == bytes.fromhex("00051607"):
+        length = 12 * int.from_bytes(header[24:26], "big")
+        header += handle.read(length)
+    result = parse_directory(header, file_size)
+    resource = next((e for e in result["entries"] if e["id"] == 2 and not e["issues"]), None)
+    whole_hash = sha256(header)
+    fork_hash = sha256()
+    consumed = len(header)
+    for block in iter(lambda: handle.read(MIB), b""):
+        end = consumed + len(block)
+        whole_hash.update(block)
+        if resource is not None:
+            start_at = max(consumed, resource["start"])
+            end_at = min(end, resource["end"])
+            if start_at < end_at:
+                fork_hash.update(memoryview(block)[start_at-consumed:end_at-consumed])
+        consumed = end
+    if consumed != file_size:
+        raise ValueError("sidecar size changed")
+    result["sidecar_sha256"] = whole_hash.hexdigest()
+    if resource is not None:
+        resource["sha256"] = fork_hash.hexdigest()
+    return result
+
+
+def parse_header(blob):
+    return inspect_stream(io.BytesIO(blob), len(blob))
 
 
 @dataclass
@@ -181,10 +214,16 @@ def audit(root, archive, hash_data, limit):
         if not any(m.kind == "directory" for m in targets[name]):
             targets[name].append(Member(name, "directory"))
 
+    def portable_key(name):
+        return unicodedata.normalize("NFC", name).casefold()
+
+    possible = defaultdict(list)
+    for name in targets:
+        possible[portable_key(name)].append(name)
     claims = Counter(key for _, key in candidates)
     occurrences = Counter()
     sidecars = []
-    read_errors = (OSError, ValueError, RuntimeError, zipfile.BadZipFile, EOFError)
+    read_errors = (OSError, ValueError, RuntimeError, zipfile.BadZipFile, EOFError, zlib.error, lzma.LZMAError)
     for m, target in sorted(candidates, key=lambda pair: pair[0].name):
         occurrences[m.name] += 1
         matches = targets.get(target, [])
@@ -200,17 +239,18 @@ def audit(root, archive, hash_data, limit):
                "pairing": pairing, "size": m.size, "issues": [], "entries": []}
         if m.kind != "file":
             row["issues"].append("sidecar-not-regular")
-        elif m.size > limit:
+        elif limit and m.size > limit:
             row["issues"].append("sidecar-size-limit")
         else:
             try:
                 with stream(m, archive) as f:
-                    blob = f.read(min(m.size, limit) + 1)
-                if len(blob) != m.size:
-                    raise ValueError("size changed")
-                row.update(parse_header(blob))
+                    row.update(inspect_stream(f, m.size))
             except read_errors:
                 row["issues"].append("sidecar-read-failed")
+        alternatives = sorted(n for n in possible[portable_key(target)] if n != target)
+        if alternatives:
+            row["name_alternatives"] = alternatives
+            row["issues"].append("case-or-normalization-variant")
         if pairing == "paired":
             data = matches[0]
             row["target_kind"] = data.kind
@@ -239,7 +279,7 @@ def audit(root, archive, hash_data, limit):
             "sidecars": sidecars}
 
 
-def scan(source, hash_data=False, limit=64*MIB):
+def scan(source, hash_data=False, limit=0):
     source = Path(source)
     if source.is_symlink():
         raise ValueError("choose the source directory or ZIP itself")
@@ -265,6 +305,8 @@ def render(report):
             print(f"  Target    {row['target_kind']}  {row.get('data_sha256', '')}".rstrip())
         if row["issues"]:
             print("  Review    " + ", ".join(row["issues"]))
+        if row.get("name_alternatives"):
+            print("  Names     " + ", ".join(quoted(n) for n in row["name_alternatives"]))
         for e in row["entries"]:
             info = ", ".join(e["issues"]) or e.get("sha256", "")
             print(f"  {e['id']:>3}  {e['type']:<19} [{e['start']}, {e['end']})  {e['length']} B  {info}".rstrip())
@@ -277,12 +319,12 @@ def main(argv=None):
     cmd.add_argument("source", type=Path)
     cmd.add_argument("--json", action="store_true", help="write a machine-readable report to stdout")
     cmd.add_argument("--hash-data", action="store_true", help="also hash each uniquely paired regular data file")
-    cmd.add_argument("--max-sidecar-mib", type=int, default=64, metavar="MiB",
-                     help="skip sidecars larger than this in-memory budget (default 64)")
+    cmd.add_argument("--max-sidecar-mib", type=int, default=0, metavar="MiB",
+                     help="skip sidecars larger than this size (default 0: stream all sizes)")
     cmd.add_argument("--strict", action="store_true", help="exit 1 when any item needs review")
     args = cli.parse_args(argv)
-    if args.max_sidecar_mib < 1:
-        cli.error("--max-sidecar-mib must be positive")
+    if args.max_sidecar_mib < 0:
+        cli.error("--max-sidecar-mib must be nonnegative")
     try:
         report = scan(args.source, args.hash_data, args.max_sidecar_mib*MIB)
         if args.json:
