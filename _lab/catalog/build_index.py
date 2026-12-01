@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
@@ -35,11 +36,18 @@ def records():
         readme = legacy.get(d, d / "README.md")
         lines = (ROOT / readme).read_text(errors="replace").splitlines() if readme in paths else []
         title = next((l[2:].strip() for l in lines if l.startswith("# ")), d.name)
+        paragraphs = [line.strip() for line in lines if line.strip() and line.strip()[0].isalnum()]
+        legacy_summary = next(iter(paragraphs), "")
+        legacy_summary = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", legacy_summary).replace("**", "")
+        if len(legacy_summary) > 140:
+            boundary = max(legacy_summary.rfind(mark, 0, 140) for mark in "。？！")
+            legacy_summary = legacy_summary[:boundary + 1] if boundary >= 45 else legacy_summary[:138] + "…"
+
         def field(*names, default=""):
             return next((props[n] for n in names if isinstance(props.get(n), str) and props[n]), default)
         yield {"path": d.as_posix(), "name": field("name", "title", default=title),
                "category": field("category", "type"), "status": field("status", default="历史收录"),
-               "mechanism": field("core_mechanism", "mechanism", "summary", "description"),
+               "mechanism": field("core_mechanism", "mechanism", "summary", "description", default=legacy_summary),
                "source": source.as_posix(), "source_sha256": hashlib.sha256(raw).hexdigest(),
                "review": field("review"), "demo": field("demo")}
 
