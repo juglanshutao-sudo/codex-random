@@ -11,3 +11,17 @@
 运行 `python3 -B test_witness.py`。7 项测试含上述差分、Catalan 计数、埋在子节点中的歧义、无产出左递归、错误前沿、文件无改写、非法文法和 CLI 退出码。命令和文件不与其他项目共享。原始测试输出见 [tests-v1.txt](evidence/tests-v1.txt)。直接查看完整结果可运行 `python3 -B witness.py examples/expression.json --forest id + id '*' id`，对应 [expression-forest.json](evidence/expression-forest.json)。
 
 当前限制为有限、无空产生式及单位环的文法。V1 的首对见证在有多个歧义点时可能只展示局部变化。拟深化方向是在给定有限字母表和搜索长度内寻找最短歧义串，并定位产生不同解释的跨度。独立评审与后续复访待安排。
+
+## V2 · 独立审查复核与分歧定位
+
+独立审查结果为通过，未报告识别或计数缺陷。原报告和探针保存在 [reviews](reviews/review_systems.md)，负责人保留原件并运行 `python3 -B reviews/systems_probe.py`。19 个输入与三叉树闭式计数一致，其中 17 个 x 产生 5670567936 棵树，DAG 有 392 节点、689 个 family。[复跑记录](evidence/recheck-v2.txt)
+
+原见证输出仍需人工逐行对比。新增 witness.py 的 `--diagnose` 和 [wrapped.json](examples/wrapped.json)，对已经对应的两个见证节点比较源规则和子跨度，走到首次不一致的位置。输出原规则编号与内容、两个分割、源输入片段、双方树行号及对应节点的精确计数。对共同外壳内的 Args 切分、算术规则选择及独立探针的十亿级树数案例，测试从根重走路径并用本地子文法独立穷举计数。[实测](evidence/diagnosis-v2.json)
+
+## V3 · 自动搜索最短歧义串
+
+新增 discover.py。按长度进行广度优先搜索，从每个前缀最后一列 Earley chart 提取可扫描终结符，按字典序扩展。接受串上每次扫描都要求列内存在对应终结符，因此过滤其他扩展不会漏掉接受串。整个较短层已完成才会进入下一层。每个已检查词都以精确的森林计数判定，首次计数大于 1 时同时给出最短长度、具体输入、双树及诊断。该证据可用同一文法逐层重放。达到长度上限、全部前沿耗尽、达到候选预算和解析资源用尽分别报告。
+
+运行 `python3 -B discover.py examples/expression.json --max-length 5`。长度 0 至 4 的已检查前缀数依次为 1、1、2、2、4。第 11 个前缀、长度 5 的词给出两棵树。[原始搜索输出](evidence/shortest-v3.json)。测试独立遍历 30 份固定随机文法上二元字母表的全部长度 0–4 词，共 930 组，以最左推导计数验证最短长度和同长排序。另测空串边界、完全耗尽的语言、更长候选仍存在、精确用完预算和中途耗尽、非法文法以及资源错误的传播。
+
+发布候选运行 `python3 -B -m unittest discover -v`，14 项通过。[完整测试](evidence/tests-release.txt)。覆盖范围维持 V1 的文法子集。逐候选重建 chart 会重复前缀工作，宽字母表或长最短见证可能用尽预算；输出会保留已证全层以及尚未检查的前缀。V2/V3 工作由原负责人完成，独立复访另行记录。
