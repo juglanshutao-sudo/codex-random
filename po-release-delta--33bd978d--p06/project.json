@@ -1,18 +1,39 @@
 {
   "schema_version": "1.0",
-  "project_id": "20261201-33bd978d-P06",
   "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P06",
   "slot": "P06",
-  "owner": "/root/p06",
-  "claim_sequence": 86,
-  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
-  "category": "C",
   "title": "译稿发布差分",
+  "name": "译稿发布差分",
+  "version": "V3+",
+  "category": "C",
+  "project_path": "po-release-delta--33bd978d--p06",
+  "owner": "/root/p06",
+  "status": "研发与独立审查通过",
   "purpose": "译者定位版本间新增的本地化退化",
   "main_user_action": "比较同语种发布前后的 PO",
   "core_mechanism": "上下文键、复数槽、模糊状态和 printf 参数绑定差分",
   "inputs_outputs": "两版 PO → 逐条回归和改善",
-  "project_path": "po-release-delta--33bd978d--p06",
-  "status": "独立评审与复验中",
-  "review_candidate": "7d6d1e2"
+  "research": false,
+  "demand_evidenced": true,
+  "claim_sequence": 86,
+  "code_revision": "fd9b0ac9fbeb326e09b1458d835516e5f8ee51be",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/demo.txt",
+  "stage_log": "evidence/stages.md",
+  "result": "覆盖总数相同的两版样例仍找到新增掉译。对实际 TeX Live 法语目录的单一变异复验识别 1 个新增阻断问题。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p05",
+      "role": "发布场景、实现和模板契约",
+      "path": "reviews/P06-p05.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/demo.json": "dd7aac3c1dea68511478684c74081c6a8bb1c88a398480efd266749b216aaabb",
+    "evidence/texlive-fr.json": "4ed3647fc4d0b2de589dcaff69b2a283afdfccfa8bdfb9ec3397b9affbc3819c",
+    "evidence/tests.txt": "560a6ba73de594c04a14cdf4723cfd666dbfc1e99ec0d3148d07a329d1377051"
+  }
 }

@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
         edge.focus()
         page.keyboard.press('ArrowRight')
         page.keyboard.press('Enter')
-    shot('desktop.png')
+    shot('desktop-final.png')
     # A keyboard move and a real CPU reply followed by a hard refresh.
     keyboard_first()
     page.wait_for_function("JSON.parse(localStorage.getItem('reef-mosaic.save.v1')).moves.length === 2")
@@ -54,6 +54,7 @@ with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
       return ids;
     }""")
     capture_seen=False
+    route_seen=False
     for i,n in enumerate(sequence):
         e=page.locator(f'.map-edge[data-edge="{n}"] .hit')
         midpoint=e.evaluate("""el => {const m=el.getScreenCTM();const p=new DOMPoint((el.x1.baseVal.value+el.x2.baseVal.value)/2,(el.y1.baseVal.value+el.y2.baseVal.value)/2).matrixTransform(m);return [p.x,p.y];}""")
@@ -61,8 +62,21 @@ with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
         assert len(storage()['moves'])==i+1
         if '共得' in page.locator('#report').inner_text() and not capture_seen:
             capture_seen=True
-            shot('capture.png')
-    assert capture_seen
+            shot('capture-final.png')
+        if not route_seen and '、' in page.locator('#report').inner_text():
+            capture=page.evaluate("""async () => {
+              const e=await import('./engine.mjs'),{board:b,state:s}=e.unpack(JSON.parse(localStorage.getItem('reef-mosaic.save.v1')));
+              const m=s.moves.at(-1);return m.captured.find(i=>!b.edges[m.edge].faces.includes(i));
+            }""")
+            if capture is not None:
+                page.locator('#route-box summary').click()
+                page.locator('#pool-choice').select_option(str(capture))
+                assert page.locator('.route-overlay [data-cut]').count()==1
+                assert '封闭前' in page.locator('#route-text').inner_text()
+                shot('route-final.png')
+                page.locator('#route-box summary').click()
+                route_seen=True
+    assert capture_seen and route_seen
     assert page.locator('#s0').inner_text()=='10' and page.locator('#s1').inner_text()=='9'
     assert '胜' in page.locator('#turn').inner_text()
     page.locator('#history').click()
@@ -95,6 +109,6 @@ with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
     page.locator('#place').tap()
     assert len(storage()['moves'])==1
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
-    shot('mobile.png')
+    shot('mobile-final.png')
     assert not errors,errors
     print('Chromium passed: keyboard, AI reply, reload, local full game 10:9, SVG hit targets, replay to 0, export/import, bad file preservation, 390px touch, no overflow or page errors.')

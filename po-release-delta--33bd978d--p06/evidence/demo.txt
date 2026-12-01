@@ -1,0 +1,10 @@
+PO release delta
+  baseline  5/6 translated   fr
+  candidate 5/6 translated   fr
+  1 added   1 removed   2 introduced   1 fixed   1 inherited   2 blocking
+    inherited  '%s remaining' · format-argument [form 0] [arg 1] string → int:signed · lines 27 → 27
+  ! introduced 'Close' ('menu') · fuzzy · lines 8 → 9
+    added      'Open shortcut' · key · lines ∅ → 30
+    fixed      'Print ticket' · fuzzy · lines 17 → 17
+  ! introduced 'Queue %s: %d task' · format-argument [form 1] [arg 2] int:signed → string · lines 21 → 21
+    removed    'Retired shortcut' · key · lines 30 → ∅

@@ -18,7 +18,7 @@ class Finding:
     detail: str = ''
 
 
-def inspect(entry, count, template=None):
+def inspect(entry, count, template=None, prior=None):
     findings = set()
     if 'fuzzy' in entry.flags:
         findings.add(Finding('fuzzy'))
@@ -28,7 +28,8 @@ def inspect(entry, count, template=None):
             findings.add(Finding('empty-form', slot))
     for slot in entry.forms.keys() - expected:
         findings.add(Finding('unexpected-form', slot))
-    metadata = template if template and template.flags & {'c-format', 'no-c-format'} else entry
+    metadata = next((item for item in (template, entry, prior)
+                     if item and item.flags & {'c-format', 'no-c-format'}), entry)
     if 'c-format' not in metadata.flags or 'no-c-format' in metadata.flags:
         return findings
     try:
@@ -79,12 +80,13 @@ def location(entry):
     return {'line': entry.line, 'references': list(entry.references)} if entry else None
 
 
-def compare(before, after, target=None, fail_removed=False):
+def compare(before, after, target=None, fail_removed=False, fail_reviews=False):
     if before.language and after.language and before.language != after.language:
         raise ValueError(f'catalog languages differ: {before.language!r} and {after.language!r}')
     targets = target.entries if target else {}
     old = {k: inspect(e, before.plural_count, targets.get(k)) for k, e in before.entries.items()}
-    new = {k: inspect(e, after.plural_count, targets.get(k)) for k, e in after.entries.items()}
+    new = {k: inspect(e, after.plural_count, targets.get(k), before.entries.get(k))
+           for k, e in after.entries.items()}
     keys = old.keys() | new.keys() | (target.entries.keys() if target else set())
     rows = []
     counts = dict.fromkeys(('added','removed','introduced','fixed','inherited','blocking'), 0)
@@ -122,7 +124,7 @@ def compare(before, after, target=None, fail_removed=False):
         for state, differences in [('introduced', right-left), ('fixed', left-right), ('inherited', left & right)]:
             for finding in sorted(differences):
                 advisory = finding.code in {'omitted-plural-argument','format-review','format-flag-removed'}
-                record(key, state, finding, state == 'introduced' and not advisory)
+                record(key, state, finding, state == 'introduced' and (not advisory or fail_reviews))
     notices = []
     if not before.language or not after.language:
         notices.append('A Language header is missing. Verify the files belong to the same locale.')
@@ -163,13 +165,14 @@ def main(argv=None):
     parser.add_argument('candidate', help='candidate release PO for the same domain and locale')
     parser.add_argument('--template', metavar='CURRENT.pot', help='verify keys required by the current source template')
     parser.add_argument('--fail-on-removal', action='store_true', help='also block on unconfirmed retired keys')
+    parser.add_argument('--fail-on-review', action='store_true', help='block on introduced manual-review findings as well')
     parser.add_argument('--json', action='store_true', help='write the complete machine-readable ledger to stdout')
     parser.add_argument('--all', action='store_true', help='include inherited findings in text output')
     args = parser.parse_args(argv)
     try:
         report = compare(load(args.baseline), load(args.candidate),
                          load(args.template, template=True) if args.template else None,
-                         args.fail_on_removal)
+                         args.fail_on_removal, args.fail_on_review)
     except (ValueError, OSError) as exc:
         print(f'po-release-delta: {exc}', file=sys.stderr)
         return 2
