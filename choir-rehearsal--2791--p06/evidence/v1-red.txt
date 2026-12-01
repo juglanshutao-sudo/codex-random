@@ -1,0 +1,65 @@
+test_broken_tie (test_cli.CliTest.test_broken_tie) ... FAIL
+test_hand_counted_performance (test_cli.CliTest.test_hand_counted_performance) ... FAIL
+test_inspect (test_cli.CliTest.test_inspect) ... FAIL
+test_invalid_lane (test_cli.CliTest.test_invalid_lane) ... ok
+test_measure_inner_marker (test_cli.CliTest.test_measure_inner_marker) ... FAIL
+test_no_input (test_cli.CliTest.test_no_input) ... ok
+test_reject_navigation_without_partial_files (test_cli.CliTest.test_reject_navigation_without_partial_files) ... FAIL
+test_select_and_protect_existing_output (test_cli.CliTest.test_select_and_protect_existing_output) ... FAIL
+
+======================================================================
+FAIL: test_broken_tie (test_cli.CliTest.test_broken_tie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/choir-rehearsal--2791--p06/tests/test_cli.py", line 88, in test_broken_tie
+    self.assertIn("tie", result.stderr)
+AssertionError: 'tie' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/choir-rehearsal--2791--p06/choir.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_hand_counted_performance (test_cli.CliTest.test_hand_counted_performance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/choir-rehearsal--2791--p06/tests/test_cli.py", line 42, in test_hand_counted_performance
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/choir-rehearsal--2791--p06/choir.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_inspect (test_cli.CliTest.test_inspect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/choir-rehearsal--2791--p06/tests/test_cli.py", line 35, in test_inspect
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/choir-rehearsal--2791--p06/choir.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_measure_inner_marker (test_cli.CliTest.test_measure_inner_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/choir-rehearsal--2791--p06/tests/test_cli.py", line 72, in test_measure_inner_marker
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/choir-rehearsal--2791--p06/choir.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_reject_navigation_without_partial_files (test_cli.CliTest.test_reject_navigation_without_partial_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/choir-rehearsal--2791--p06/tests/test_cli.py", line 81, in test_reject_navigation_without_partial_files
+    self.assertIn("repeat", result.stderr)
+AssertionError: 'repeat' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/choir-rehearsal--2791--p06/choir.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_select_and_protect_existing_output (test_cli.CliTest.test_select_and_protect_existing_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/choir-rehearsal--2791--p06/tests/test_cli.py", line 63, in test_select_and_protect_existing_output
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/choir-rehearsal--2791--p06/choir.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.126s
+
+FAILED (failures=6)
