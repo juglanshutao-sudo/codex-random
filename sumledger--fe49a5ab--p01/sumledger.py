@@ -2,7 +2,7 @@
 import argparse
 import csv
 from fractions import Fraction
-from itertools import groupby
+from itertools import groupby, permutations
 import json
 import math
 from pathlib import Path
@@ -156,6 +156,7 @@ def check_platform():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    actions.add_parser("nested-orders", help="emit all 120 distinct five-term permutations as CSV")
     run = actions.add_parser("run", help="write raw CSV and summary JSON into a directory")
     run.add_argument("directory", type=Path)
     inspect = actions.add_parser("inspect", help="print an individual ordered trial")
@@ -164,6 +165,16 @@ def main():
     inspect.add_argument("--order", choices=[name for name, _ in orders([1])], default="original")
     args = parser.parse_args()
     check_platform()
+    if args.action == "nested-orders":
+        values = CASES["nested"]
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(["operand_indices", "correctly_rounded", *METHODS])
+        target = float(oracle(values)[0]).hex()
+        for order in permutations(range(len(values))):
+            terms = [values[i] for i in order]
+            writer.writerow([" ".join(map(str, order)), target,
+                             *(reducer(terms).hex() for reducer in METHODS.values())])
+        return
     if args.action == "inspect":
         values = [math.ldexp(value, args.scale) for value in CASES[args.case]]
         indexes = dict(orders(values))[args.order]

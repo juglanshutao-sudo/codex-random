@@ -34,3 +34,11 @@ Each cell gives the number of correctly rounded results out of 36 orders at scal
 Absolute error compares a returned binary64 number to exact rational truth. A positive-vector sum halfway between two representable results has absolute error 64 at scale 1 even when it rounds correctly. Its condition number is 1. For the nontrivial zero sum the condition number is infinite. Distinct output counts collapse signed zeros and report only the observed order sensitivity. For this input family, math.fsum achieved the rounded oracle result on all trials. This is finite experimental evidence.
 
 [Fixed protocol and assumptions](docs/protocol.md) · [Inspected sources and gaps](docs/references.md) · [Iteration evidence](docs/iterations.md) · [Raw trials](evidence/trials.csv) · [Results](evidence/summary.json)
+
+### Exhaustive five-term control
+
+The supplementary command `python sumledger.py nested-orders` emits one row per distinct ordering of the five nested-cancellation operands. Each result is an exact hexadecimal binary64 value. Across all 120 permutations, sequential, pairwise, Kahan, Neumaier and fsum recover 1 in 16, 24, 16, 56 and 120 cases respectively. On the original order, Neumaier's correction first retains the intermediate term 2⁵⁴. Adding the local residual 1 to that correction itself rounds away 1. Later cancellation can remove the large terms without recovering the lost unit. The last trace column shows the first affected prefix.
+
+[All permutations](evidence/nested-orders.csv) · [Original-order accumulator trace](evidence/nested-trace.txt)
+
+The common power-of-two scale comparison checks expected covariance while operands and intermediate results stay in the normal range. The study did not exercise underflow, overflow or hardware rounding-mode changes.
