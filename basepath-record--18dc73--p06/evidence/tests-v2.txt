@@ -1,0 +1,16 @@
+test_cannot_pass_a_runner_who_holds (__main__.Boundaries.test_cannot_pass_a_runner_who_holds) ... ok
+test_collision_and_error_dont_mutate_original_snapshot (__main__.Boundaries.test_collision_and_error_dont_mutate_original_snapshot) ... ok
+test_cut_new_half_multigame_and_open_end (__main__.Boundaries.test_cut_new_half_multigame_and_open_end) ... ok
+test_physical_source_line_after_multiline_comment (__main__.Boundaries.test_physical_source_line_after_multiline_comment) ... ok
+test_pr_and_placed_runner_identity (__main__.Boundaries.test_pr_and_placed_runner_identity) ... ok
+test_safe_extra_base_and_two_outs (__main__.Boundaries.test_safe_extra_base_and_two_outs) ... ok
+test_simultaneous_double_uses_original_runners (__main__.Boundaries.test_simultaneous_double_uses_original_runners) ... ok
+test_third_out_and_run_together_requires_review (__main__.Boundaries.test_third_out_and_run_together_requires_review) ... ok
+test_walk_with_gap (__main__.Boundaries.test_walk_with_gap) ... ok
+test_all_published_play_states (__main__.OfficialGame.test_all_published_play_states) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.034s
+
+OK
+Verified 73 published plays, including every runner ID before/after, every out and all 6 runs.

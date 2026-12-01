@@ -89,6 +89,19 @@ def transition(before, outs, batter, event):
             explicit.add(source)
             place(source, "out" if mark == "X" else dest, token)
 
+    # A trailing safe runner cannot finish beyond a preceding safe runner.
+    # Several runners can reach home on the same play in their original order.
+    furthest = -1
+    for source in ("B", *BASES):
+        if source not in identities:
+            continue
+        dest = moving.get(source, (source, ""))[0]
+        if dest == "out":
+            continue
+        if RANK[dest] < furthest:
+            raise Unresolved(f"a trailing runner passes the runner from {source}")
+        furthest = RANK[dest]
+
     for source in moving:
         holding.pop(source, None)
     scored, movements = [], []
@@ -121,7 +134,10 @@ def replay(stream):
     halves = set()
     lineup = {}
     pending = []
-    for line, record in enumerate(csv.reader(stream, strict=True), 1):
+    reader = csv.reader(stream, strict=True)
+    next_line = 1
+    for record in reader:
+        line, next_line = next_line, reader.line_num + 1
         if not record:
             continue
         kind, *args = record

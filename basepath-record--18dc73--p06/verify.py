@@ -40,6 +40,16 @@ class Boundaries(unittest.TestCase):
         bases, outs, scores, _ = transition({'1':'a','2':'b','3':'c'}, 0, 'd', 'D8.1-3;2-H;3-H')
         self.assertEqual((bases,outs,sorted(scores)), ({'2':'d','3':'a'},0,['b','c']))
 
+    def test_cannot_pass_a_runner_who_holds(self):
+        for event in ("S.1-3", "S.1-H", "HR.2-3"):
+            with self.subTest(event=event), self.assertRaisesRegex(Unresolved, "passes"):
+                transition({"1": "trail", "2": "lead"}, 0, "bat", event)
+        self.assertEqual(transition({"1":"trail","2":"lead"}, 0, "bat", "S.1-3;2-H")[2], ["lead"])
+
+    def test_physical_source_line_after_multiline_comment(self):
+        report, = replay(io.StringIO('id,G\ncom,"first\nsecond"\nplay,1,0,p,,,HR\n'))
+        self.assertEqual(report["runs"][0]["line"], 4)
+
     def test_walk_with_gap(self):
         bases, _, scores, _ = transition({'1':'a','3':'c'},0,'b','W')
         self.assertEqual((bases,scores), ({'1':'b','2':'a','3':'c'},[]))
