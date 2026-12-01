@@ -15,3 +15,5 @@
 数据摘自公版诗作《巴斯妇人序》首行在 TEI P5 §13.2.3 嵌套示例中的三个词组，按该示例逐项保留四份真实稿本的拼法。尤其注意 Hg 的 “thogh”、La 的 “thouh” 和 Ra2 的 “none auctorite”。该章其他示例也使用首行，但可能演示不同转录和分段；预期结果专据此例。去掉了规范为了演示而假定的 Chi3 抄本与外层分支，添加了文件头、描述、局部 ID 和首词 lemma 标记。此材料是教学用摘录，未直接核对手稿图像。[TEI P5 §13.2.3](https://tei-c.org/release/doc/tei-p5-doc/en/html/TC.html#TCAPPS)
 
 examples/work-in-progress.xml 是自行构造的冲突样本，A/B 共享组、B 带两项候选、C 明载省文，用以重现编辑期的漏记与歧义。该材料没有历史来源。
+
+四份见证的三个异文单元改编自 TEI Consortium 编《TEI P5 Guidelines》4.12.0（修订 113e933e2）第 13.2.3 节。现代编码示例在此按 CC BY 3.0 Unported 使用。上文列出了对原例的更改。[固定版原例](https://tei-c.org/Vault/P5/4.12.0/doc/tei-p5-doc/en/html/TC.html#TCAPPS) · [TEI 许可说明](https://www.tei-c.org/guidelines/licensing-and-citation/) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
