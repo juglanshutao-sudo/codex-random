@@ -26,3 +26,19 @@ class PaperTests(unittest.TestCase):
             self.assertEqual(len(doc),3)
             for i, term in enumerate(['冰湖测线','FL1/9','FL1/5']):
                 self.assertIn(term,''.join(doc[i].get_text().split()))
+
+    def test_outcomes_use_distinct_settlement_text(self):
+        import fitz
+        import paper
+        for route, heading, food, total in [
+            ('EABCGFE','返航核算','回营余粮','17分'),
+            ('EABCDHL','终局记录','最后余粮','0分'),
+            ('EAB','途中记录','当前余粮','待结算'),
+        ]:
+            with self.subTest(route=route), fitz.open(stream=paper.build([9],route=route), filetype='pdf') as doc:
+                text=''.join(doc[0].get_text().split())
+                for word in (heading,food,total):
+                    self.assertIn(word,text)
+                if route != 'EABCGFE':
+                    self.assertNotIn('=',text)
+                    self.assertNotIn('回营余粮',text)

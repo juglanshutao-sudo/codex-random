@@ -106,7 +106,7 @@ def route_sheet(doc,lake,number,route):
     txt(p,38,105,title,36)
     txt(p,39,133,prompt,12)
     txt(p,39,160,'测区图  /  出发口粮 6 份',12,color=BLUE)
-    txt(p,334,159,'三角 营地     圆标 样值     方标 补给',11,color=BLUE)
+    txt(p,265,159,'三角营地   带数圆站取样   方站补给   空圆路口',11,color=BLUE)
     map_area(p,lake,current)
     txt(p,38,528,'航迹记录',22)
     txt(p,170,526,'每步写下到达站与剩余口粮，在走过的线上划两道斜杠。',11)
@@ -121,25 +121,31 @@ def route_sheet(doc,lake,number,route):
             txt(p,x+14,600,states[i].food,13,'cour',BLUE)
     txt(p,38,574,'站号',11)
     txt(p,38,600,'余粮',11)
-    txt(p,38,644,'返航核算',21)
+    landed = current.status == 'landed'
+    running = current.status == 'field'
+    settlement = not route or landed
+    heading = '返航核算' if settlement else '途中记录' if running else '终局记录'
+    txt(p,38,644,heading,21)
     txt(p,170,642,'首次回 E 立即结算。至少带回两个不同样点才可记分。',11)
     box(p,(38,660,557,707),PALE)
-    txt(p,53,679,'样值合计',11,color=BLUE)
-    txt(p,197,679,'回营余粮',11,color=BLUE)
+    txt(p,53,679,'样值合计' if settlement else '携带样值',11,color=BLUE)
+    txt(p,197,679,'回营余粮' if settlement else '当前余粮' if running else '最后余粮',11,color=BLUE)
     txt(p,338,679,'入库总分',11,color=BLUE)
-    txt(p,161,696,'+',17,'cour')
-    txt(p,301,696,'=',17,'cour')
+    if settlement:
+        txt(p,161,696,'+',17,'cour')
+        txt(p,301,696,'=',17,'cour')
     if route:
         txt(p,56,700,sum(lake.samples[s] for s in current.bag),16,'cobo')
         txt(p,200,700,current.food,16,'cobo')
-        txt(p,341,700,str(current.score)+' 分',15)
+        txt(p,341,700,'待结算' if running else str(current.score)+' 分',15)
         txt(p,425,691,floe.STATUS[current.status],13,color=RUST)
         txt(p,38,740,'路线  '+current.route,15)
     else:
         for a,b in [(53,142),(198,280),(339,524)]:
             line(p,(a,698),(b,698),BLUE,.7)
         txt(p,38,739,'样本不足、湖上断路或粮尽，整局记 0 分。',12)
-    txt(p,38,767,'离线核对   python floe.py replay '+str(lake.seed)+' E…',10,color=BLUE)
+    command_route = current.route if route else 'E' + floe.moves(lake, current)[0]
+    txt(p,38,767,f'核对示例   python floe.py replay {lake.seed} {command_route}',10,color=BLUE)
 
 
 def guide_page(doc):
