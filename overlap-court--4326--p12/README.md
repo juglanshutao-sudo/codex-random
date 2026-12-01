@@ -52,3 +52,5 @@ python3 -B -m unittest discover -s tests -v
 |diamond，预算 1|两边尚未记录共同的 x。改为 2 可判定。[受限报告](evidence/limited.json)|
 
 [参照与需求出处](REFERENCES.md) · [阶段与验证记录](ITERATIONS.md)。小系统用于可读、可重放的证明。密集重写会产生指数级多个不同词；本实现只处理有限的字面字符串规则。
+
+文件和标准输入使用严格 UTF-8；规则字段及输入词须是 Unicode 标量值的序列，孤立代理码点会报告输入错误。

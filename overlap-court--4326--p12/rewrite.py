@@ -23,6 +23,8 @@ def read_rules(data):
             raise ValueError(f"规则 {index} 须含 id、lhs、rhs 三个字段")
         if not all(isinstance(s, str) for s in row.values()):
             raise ValueError(f"规则 {index} 各字段均须为字符串")
+        for value in row.values():
+            value.encode("utf-8", errors="strict")
         name, lhs, rhs = row["id"], row["lhs"], row["rhs"]
         if not name or name in names:
             raise ValueError(f"规则 {index} 的 id 须非空且唯一")
@@ -140,6 +142,7 @@ def check(rules, limit):
 
 
 def word_report(word, rules, limit):
+    word.encode("utf-8", errors="strict")
     search = Search(word, rules, limit)
     forms = sorted(search.leaves, key=shortlex)
     if len(forms) >= 2:

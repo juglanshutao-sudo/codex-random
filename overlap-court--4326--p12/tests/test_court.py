@@ -5,7 +5,7 @@ import subprocess
 import sys
 import unittest
 
-from rewrite import Rule, check, judge, peaks, read_rules, word_report
+from rewrite import Rule, check, peaks, read_rules, word_report
 from v0_probe import oracle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +100,22 @@ class CriticalPairs(unittest.TestCase):
             forms = oracle(pairs)
             finite = all(len(forms(word)) == 1 for word in binary_words(3))
             self.assertEqual(check(r, 100)["status"], "confluent" if finite else "nonconfluent", pairs)
+
+    def test_utf8_transport_and_scalar_values(self):
+        cli = [sys.executable, "-B", "court.py"]
+        for payload in [b'{"rules":[{"id":"a","lhs":"aa","rhs":"' + bytes([255]) + b'"}]}',
+                        br'{"rules":[{"id":"a","lhs":"aa","rhs":"\udfff"}]}',
+                        br'{"rules":[{"id":"\ud800","lhs":"aa","rhs":"a"}]}']:
+            process = subprocess.run(cli + ["check", "-", "--json"], cwd=ROOT, input=payload, capture_output=True)
+            self.assertEqual(process.returncode, 2)
+            self.assertEqual(process.stdout, b"")
+            self.assertIn("输入错误", process.stderr.decode("utf-8"))
+        if sys.platform != "win32":
+            process = subprocess.run(cli + ["word", "fixtures/diamond.json", bytes([255]), "--json"],
+                                     cwd=ROOT, capture_output=True)
+            self.assertEqual(process.returncode, 2)
+            self.assertEqual(process.stdout, b"")
+            self.assertIn("输入错误", process.stderr.decode("utf-8"))
 
     def test_cli_contract(self):
         def run(*opts, stdin=None):

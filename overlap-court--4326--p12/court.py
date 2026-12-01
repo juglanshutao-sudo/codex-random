@@ -46,7 +46,7 @@ def readable(report):
 
 
 def load(path):
-    raw = sys.stdin.read() if path == "-" else Path(path).read_text(encoding="utf-8")
+    raw = sys.stdin.buffer.read().decode("utf-8") if path == "-" else Path(path).read_text(encoding="utf-8")
     def strict_object(pairs):
         data = {}
         for key, value in pairs:
@@ -77,7 +77,7 @@ def main():
             readable(result)
         return {"confluent": 0, "unique": 0, "nonconfluent": 1,
                 "multiple": 1, "unknown": 3}[result["status"]]
-    except (ValueError, OSError, UnicodeError) as err:
+    except (ValueError, OSError, RecursionError) as err:
         parser.exit(2, f"输入错误　{err}\n")
 
 
