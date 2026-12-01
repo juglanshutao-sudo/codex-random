@@ -14,12 +14,12 @@
 | P04 | [磁臂日程 · Lift Calendar](../../../lift-calendar--a9e47c31--p04/) | F | 到时请求驱动的 LOOK 和冻结批次扫描，实测运动距离与尾部等待 | 已通过独立评审与复验 | [体验或数据](../../../lift-calendar--a9e47c31--p04/evidence/example-frozen.csv) · [需求或价值](../../../lift-calendar--a9e47c31--p04/PREREG.md) | [p01](../../../lift-calendar--a9e47c31--p04/docs/review-p01.md) [p02](../../../lift-calendar--a9e47c31--p04/docs/review-p02.md) [p03](../../../lift-calendar--a9e47c31--p04/docs/review-p03.md) |
 | P05 | [归档硬链接图 · Tar Link Map](../../../tar-link-map--a9e47c31--p05/) | C | 按归档时间模拟同名重用与硬链接附着的逻辑 inode 群组 | 已通过独立评审与复验 | [体验或数据](../../../tar-link-map--a9e47c31--p05/evidence/selection.txt) · [需求或价值](../../../tar-link-map--a9e47c31--p05/DESIGN.md) | [p06](../../../tar-link-map--a9e47c31--p05/docs/review-p06.md) |
 | P06 | [拼幅溯源簿 · Seam Ledger](../../../geotiff-nodata--a9e47c31--p06/) | C | 调和中心与角点原点，逐格记录覆盖与空值冲突 | 已通过独立评审与复验 | [体验或数据](../../../geotiff-nodata--a9e47c31--p06/examples/first/manifest.json) · [需求或价值](../../../geotiff-nodata--a9e47c31--p06/DESIGN.md) | [p05](../../../geotiff-nodata--a9e47c31--p06/docs/review-p05.md) [p07](../../../geotiff-nodata--a9e47c31--p06/docs/review-p07.md) |
-| P07 | [flac-cuesmith](../../../flac-cuesmith--a9e47c31--p07/) | C | 逐块解读原生 FLAC CUESHEET，累加轨偏移与索引样本偏移，核查 lead-out 与总长 | 已登记 | 见目录 | 尚待评审 |
-| P08 | [sqlite-btree-map](../../../sqlite-btree-map--a9e47c31--p08/) | C | 从 SQLite 页头和 cell 指针追踪记录溢出链，核算可用空间和跨页载荷 | 已登记 | 见目录 | 尚待评审 |
+| P07 | [flac-cuesmith](../../../flac-cuesmith--a9e47c31--p07/) | C | 逐块解读原生 FLAC CUESHEET，累加轨偏移与索引样本偏移，核查 lead-out 与总长 | 独立评审中 | 见目录 | [p08](../../../flac-cuesmith--a9e47c31--p07/docs/review-p08.md) |
+| P08 | [sqlite-btree-map](../../../sqlite-btree-map--a9e47c31--p08/) | C | 从 SQLite 页头和 cell 指针追踪记录溢出链，核算可用空间和跨页载荷 | 独立评审中 | 见目录 | [p07](../../../sqlite-btree-map--a9e47c31--p08/docs/review-p07.md) |
 | P09 | [salt-pans](../../../salt-pans--a9e47c31--p09/) | B | 有限轮次在相邻池间搬运盐水，守恒输送与饱和析晶，竞争订单 | 已登记 | 见目录 | 尚待评审 |
-| P10 | [disk-vespers](../../../disk-vespers--a9e47c31--p10/) | A | 沿双曲三角几何测地边反射基本装饰单元，按词深、奇偶、边界可见度填充彩色圆盘 | 已登记 | 见目录 | 尚待评审 |
-| P11 | [needle-align](../../../needle-align--a9e47c31--p11/) | E | 用平行例句学习长度比例与离散合并先验，动态规划对齐双语文本并输出歧义 | 已登记 | 见目录 | 尚待评审 |
-| P12 | [quorum-map](../../../quorum-map--a9e47c31--p12/) | G | 对嵌套阈值拓扑枚举最小法定集合，给出不相交见证与失效割集 | 已登记 | 见目录 | 尚待评审 |
+| P10 | [disk-vespers](../../../disk-vespers--a9e47c31--p10/) | A | 沿双曲三角几何测地边反射基本装饰单元，按词深、奇偶、边界可见度填充彩色圆盘 | 独立评审中 | 见目录 | 尚待评审 |
+| P11 | [needle-align](../../../needle-align--a9e47c31--p11/) | E | 用平行例句学习长度比例与离散合并先验，动态规划对齐双语文本并输出歧义 | 独立评审中 | 见目录 | 尚待评审 |
+| P12 | [quorum-map](../../../quorum-map--a9e47c31--p12/) | G | 对嵌套阈值拓扑枚举最小法定集合，给出不相交见证与失效割集 | 独立评审中 | 见目录 | 尚待评审 |
 | P13 | [ink-subsets](../../../ink-subsets--a9e47c31--p13/) | D | 以油墨减色叠印预测对输入颜色作离散子集分解，导出逐色雕刻掩模与错位校样 | 已登记 | 见目录 | 尚待评审 |
 | P14 | [glacier-core](../../../glacier-core--a9e47c31--p14/) | F | 随年积累与保质量的密度演化把层水当量映射成深度和年代区间 | 已登记 | 见目录 | 尚待评审 |
 | P15 | [split-pot](../../../split-pot--a9e47c31--p15/) | B | 一人将异质物品划成三包、对手以有限行动先取或延后，连续轮资源延续 | 已登记 | 见目录 | 尚待评审 |
