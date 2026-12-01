@@ -13,6 +13,8 @@ def main():
     evaluate.add_argument('model', type=Path)
     evaluate.add_argument('--symbols', required=True, help='comma-separated indices, e.g. 0,1,1,0')
     evaluate.add_argument('--length', type=int, help='repeat and truncate the supplied pattern')
+    evaluate.add_argument('--precision', type=int, default=80,
+                          help='significant digits in the independent Decimal reference (default 80)')
     evaluate.add_argument('--layout', choices=LAYOUTS, default='nonzero')
     bench = sub.add_parser('experiment', help='recreate all preregistered measurements')
     bench.add_argument('--out', type=Path, required=True)
@@ -28,8 +30,10 @@ def main():
                 if args.length < 0 or (args.length and not seq):
                     raise ValueError('length must be nonnegative and a nonempty pattern is needed for positive length')
                 seq = [seq[i % len(seq)] for i in range(args.length)]
-            ref = decimal_log(model, seq)
-            value = dict(length=len(seq), reference_log=None if ref == ZERO else ref,
+            if args.precision < 2:
+                raise ValueError('reference precision must be at least 2 digits')
+            ref = decimal_log(model, seq, args.precision)
+            value = dict(length=len(seq), reference_digits=args.precision, reference_log=None if ref == ZERO else ref,
                          reference_zero=ref == ZERO, layout=args.layout,
                          methods={m: forward(model, seq, m, args.layout).as_json() for m in METHODS})
         print(json.dumps(value, indent=2, allow_nan=False))
