@@ -55,3 +55,9 @@ python3 experiment.py --out replay
 - [核心实验](experiment.py)、[绘图](figure.py)、[导出与不变量检查](check.py)、[V0 单独标量试验](spike.py)。每列随表头给出。幅度单位为峰值满刻度的倍数，误差功率为该幅度单位的平方，分位数为 5%、50%、95%。
 - [环境与源码 SHA-256](evidence/run.json)、[V0 原始结果](evidence/v0.json)、[迭代记录](evidence/iterations.md)、[项目元数据](project.json)。操作和实测依赖为 Python/NumPy/Matplotlib。音频为公式合成，图由本次实验的数据生成，无外部录音、图像或字体文件随项目分发。
 - 负责人 `/root/p04`。研究能力定位为定量解释所选码本的分辨率分配。自然语言语料、抖动、听觉加权及与标准编解码器的互通性需要不同的实验。作品与代码采用 [MIT 许可证](LICENSE)。NumPy 与 Matplotlib 分别由其上游项目按各自许可证发布。
+
+## 采样相位与交点复查
+
+在 8 kHz 下改取 1 kHz 短周期音调，固定 −12 dBFS 并平移 32 次初始相位。线性量化的 SQNR 从 35.15 变到 42.84 dB，µ-law 从 34.44 变到 44.46 dB。仅报告单个起始相位会漏掉这一变化。[逐相位读数](evidence/phase/short-period.csv)
+
+若起始相位连续均匀，在每个量化判决区间内对平方误差进行 Gauss–Legendre 求积，按四分之一正弦周期加权。12 点与 24 点结果在所有计算档位相差不到 10⁻⁹ dB。在 −14 至 −11 dBFS 以 0.01 dB 间隔检查，两法优势交换了九次；离散扫描仍无法排除更细尺度上的变化。复算运行 `python3 phase_limits.py --out replay-phase`。[原始曲线](evidence/phase/continuous-phase.csv) · [交点区间](evidence/phase-run.txt)
