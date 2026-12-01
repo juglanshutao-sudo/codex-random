@@ -9,13 +9,32 @@
   "purpose": "机械设计者在公差链中查找极限组合与贡献",
   "main_user_action": "输入尺寸链，核对极限间隙、良率与首要方差来源",
   "core_mechanism": "带符号有理数端点见证、独立分布抽样及解析方差归因",
-  "keywords": ["尺寸链","非对称公差","蒙特卡洛","方差贡献"],
+  "keywords": [
+    "尺寸链",
+    "非对称公差",
+    "蒙特卡洛",
+    "方差贡献"
+  ],
   "entrypoint": "python3 -B stackscope.py --help",
   "run": "python3 -B stackscope.py examples/carriage.json",
   "preview": "evidence/carriage.json",
   "demo": "evidence/carriage.json",
-  "version": "V1",
-  "status": "V1 已实跑",
-  "review_status": "待独立复核",
-  "evidence": ["evidence/v0.txt","evidence/carriage.json","evidence/carriage.csv","evidence/v1-tests.txt"]
+  "version": "V3",
+  "status": "V3 实测完成",
+  "review_status": "V2 偏移公差带独立复验通过",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/carriage.json",
+    "evidence/carriage.csv",
+    "evidence/v1-tests.txt",
+    "docs/stages.md",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-study.txt",
+    "evidence/v3.sha256"
+  ],
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md"
+  ]
 }

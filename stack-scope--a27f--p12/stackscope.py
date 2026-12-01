@@ -10,6 +10,8 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
 
+from exact_yield import exact_probability
+
 
 def number(value, field):
     if isinstance(value, bool) or not isinstance(value, (str, int, float, Decimal)):
@@ -235,6 +237,7 @@ def analyze(model, samples, seed):
     draws.sort()
     result = {'model':model.name,'unit':model.unit,'acceptance':[decimal_text(x) for x in model.acceptance],
               'assumption':'independent bounded components','seed':seed,'sample_count':samples,**calc}
+    result['exact_yield'] = exact_probability(model,baseline,span)
     result['simulation'] = {**records[-1], 'checkpoints':records,
                             'quantiles':{str(p):base+width*quantile(draws,p)
                                          for p in (.01,.05,.5,.95,.99)}}
