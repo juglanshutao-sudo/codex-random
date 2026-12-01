@@ -55,3 +55,17 @@ V0 探查在规范 WN4AZY 记录中放入字面结束标签，再用 2×2 的时
 一侧有 TIME_OFF 或 QSO_DATE_OFF 时，日期、开始时间、结束日期及结束时间作为同一组保留。两侧开始时刻相同且只有一侧给出结束资料时，整组选有资料的一侧；时段证据矛盾时，即使是一对孤立候选，首轮也将双方保留。操作员核实后可将对应模板行的 `action` 改成 `merge`，并把 `interval_source` 设为 `left` 或 `right`。若所选来源没有结束时间，合并记录仍为结束时间未知；双方可在首轮产物和原日志中复核。带结束资料时禁止使用 `@START` 或逐项选择结束字段。
 
 显式结束日期早于开始时间的记录单列为无效键。省略结束日期且结束钟点早于开始钟点时，按 ADIF 次日结束规则处理。原评审的 10:00:10 与 10:00:00–10:00:05 反例首轮输出两条；人工选右得到完整 5 秒，选左则仅保留 10:00:10 起点。11 组回归覆盖显式/隐式结束日、跨午夜 5 秒和三边歧义链。[P14 初审](docs/reviews/p14.md) · [V2 实跑](evidence/verification-v2.txt)
+
+## V3 · 复核时长与接收端读回
+
+含结束资料的候选现在会在 review.txt 和 audit.json 中并排显示两个来源的 UTC 起止、秒数、结束日依据，以及合并时选用的来源。开始与结束都只精确到分钟时，0 秒表示两个已记录的时刻相同；实际通联的秒数仍取决于原始记录精度。[四种时段的核对清单](evidence/interval-checked/review.txt)
+
+```sh
+python3 -B stitch.py samples/interval-left.adi samples/interval-right.adi \
+  --seconds 10 --out interval-review
+python3 -B stitch.py samples/interval-left.adi samples/interval-right.adi \
+  --seconds 10 --decisions samples/interval-decisions.json \
+  --explicit-end-dates --out interval-final
+```
+
+`--explicit-end-dates` 会在现有 TIME_OFF 足以确定结束日期时把推定日期写成 QSO_DATE_OFF，并将每个新增值列于 audit.json 的 outputs。原已明确的结束日保留。结束时刻未知时无法补日。此选项解决了一个实际读回差异：独立解析器 adif-io 0.6.1 对未写结束日期、起止都为 16:30 的样本算出 86400 秒；显式输出后，两边对四组资料的读回均为 5、5、10、0 秒。另测该解析器读回含空格的自定义名时省略了 Rig note 与 Rig watts；合并 ADI 和原始审计保有这两项。外部接收端的字段能力会影响它自己的导入结果。[逐文件读回记录](evidence/interop.txt) · [显式日期的逐条来源](evidence/interval-explicit/audit.json) · [12 组离线验证](evidence/verification-v3.txt)

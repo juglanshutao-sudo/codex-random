@@ -12,7 +12,7 @@ import re
 import shutil
 import tempfile
 
-from adi import LogError, definitions, encode, read
+from adi import Field, LogError, definitions, encode, read
 
 START = {"QSO_DATE", "TIME_ON"}
 END = {"QSO_DATE_OFF", "TIME_OFF"}
@@ -48,6 +48,8 @@ def interval(rec):
         if end_day:
             raise ValueError("explicit QSO_DATE_OFF / TIME_OFF precedes the start")
         finish += 86400
+        if finish // 86400 > datetime.max.toordinal():
+            raise ValueError("inferred TIME_OFF is beyond the supported calendar")
     return start, finish
 
 
@@ -73,6 +75,28 @@ def default_time_source(a, b):
     if all(value(a, k) == value(b, k) for k in END):
         return "left"
     return None
+
+
+def time_window(rec):
+    start, finish = interval(rec)
+
+    def iso_utc(seconds):
+        day, sec = divmod(seconds, 86400)
+        hour, sec = divmod(sec, 3600)
+        minute, sec = divmod(sec, 60)
+        return f"{datetime.fromordinal(day).date().isoformat()}T{hour:02d}:{minute:02d}:{sec:02d}Z"
+
+    if finish is None:
+        basis = "end date only" if value(rec, "QSO_DATE_OFF") else "end unknown"
+    elif value(rec, "QSO_DATE_OFF"):
+        basis = "explicit end date"
+    elif finish // 86400 > start // 86400:
+        basis = "inferred next UTC day"
+    else:
+        basis = "inferred same UTC day"
+    return {"start_utc": iso_utc(start), "end_utc": iso_utc(finish) if finish is not None else None,
+            "duration_seconds": finish - start if finish is not None else None,
+            "end_basis": basis}
 
 
 def compatible(left, right):
@@ -127,7 +151,7 @@ def join(a, b, choices, time_source):
     # Copy the entire interval from its selected source, including absent fields.
     # Delete discarded end fields even when the chosen side has an unknown end.
     if time_source == "right" or "@START" in choices:
-        for key in TIMING:
+        for key in ("QSO_DATE", "TIME_ON", "QSO_DATE_OFF", "TIME_OFF"):
             if key in b:
                 result[key] = b[key]
             else:
@@ -156,7 +180,8 @@ def read_choices(path, signature, edges, automatic, records, time_sources):
         if not isinstance(doc["decisions"], list):
             raise LogError("decisions must be an array")
         for row in doc["decisions"]:
-            if not isinstance(row, dict) or set(row) - {"left", "right", "action", "take_right", "interval_source"} or not {"left", "right", "action", "take_right"} <= set(row):
+            required = {"left", "right", "action", "take_right"}
+            if not isinstance(row, dict) or not required <= row.keys() <= required | {"interval_source"}:
                 raise LogError("each decision needs left, right, action and take_right")
             if not all(isinstance(row[k], str) for k in ("left", "right", "action")):
                 raise LogError("decision IDs and action must be strings")
@@ -201,6 +226,12 @@ def operator_sheet(listing, records, invalid, summary):
         for source in (lid, rid):
             details = " ".join(f"{f.name}={json.dumps(f.value)}" for f in records[source].values())
             lines.append(f"  {source}: {details}")
+            if item.get("time_windows"):
+                window = item["time_windows"][source]
+                duration = window["duration_seconds"]
+                length = f"{duration} s" if duration is not None else "unknown duration"
+                lines.append(f"    UTC {window['start_utc']} to {window['end_utc'] or '?'}"
+                             f" | {length} | {window['end_basis']}")
         if item.get("interval_review"):
             lines.append("  " + item["interval_review"] + " Set interval_source to left or right for a merge.")
         if item.get("interval_source"):
@@ -216,7 +247,7 @@ def operator_sheet(listing, records, invalid, summary):
     return "\n".join(lines) + "\n"
 
 
-def reconcile(logs, tolerance, decisions, stage):
+def reconcile(logs, tolerance, decisions, stage, explicit_dates=False):
     custom = definitions(logs)
     records = {f"{side}{i}": rec for side, log in zip("LR", logs) for i, rec in enumerate(log.records, 1)}
     edges, invalid = candidates(records, tolerance)
@@ -244,6 +275,7 @@ def reconcile(logs, tolerance, decisions, stage):
             row["interval_review"] = "Select a whole interval from one log; start and end evidence differ."
         if END & (records[lid].keys() | records[rid].keys()):
             row["interval_source"] = timing if action == "merge" else None
+            row["time_windows"] = {src: time_window(records[src]) for src in pair}
         template.append(choice)
         listing.append({**row, "delta_seconds_right_minus_left": delta, "isolated": is_isolated,
                         "left_start": [value(records[lid], k) for k in ("QSO_DATE", "TIME_ON")],
@@ -267,8 +299,18 @@ def reconcile(logs, tolerance, decisions, stage):
             reason = "held"
         else:
             reason = "no-candidate"
+        entry = {"output": len(merged)+1, "sources": ids, "reason": reason}
+        if explicit_dates and not value(record, "QSO_DATE_OFF") and value(record, "TIME_OFF"):
+            try:
+                _, finish = interval(record)
+            except ValueError:
+                finish = None
+            if finish is not None:
+                inferred = datetime.fromordinal(finish // 86400).date().isoformat().replace("-", "")
+                record = {**record, "QSO_DATE_OFF": Field("QSO_DATE_OFF", "", inferred)}
+                entry["materialized_end_date"] = inferred
         merged.append(record)
-        lineage.append({"output": len(merged), "sources": ids, "reason": reason})
+        lineage.append(entry)
     output = stage / "merged.adi"
     output.write_bytes(encode(merged, custom))
     if read(output).records != merged:
@@ -278,6 +320,9 @@ def reconcile(logs, tolerance, decisions, stage):
     summary = {"left": len(logs[0].records), "right": len(logs[1].records), "candidates": len(edges),
                "ambiguous_candidates": len(edges)-len(isolated), "merged_pairs": len(pairs),
                "invalid_keys": len(invalid), "output": len(merged)}
+    held_timing = sum(time_sources[p] is None and actions[p][0] == "hold" for p in edges)
+    if held_timing:
+        summary["held_interval_candidates"] = held_timing
     save_json(stage/"audit.json", {"inputs": source_info, "tolerance_seconds": tolerance, "summary": summary,
                                    "invalid_keys": invalid, "candidates": listing, "outputs": lineage})
     save_json(stage/"decisions.template.json", {"inputs": signature, "decisions": template})
@@ -291,6 +336,8 @@ def main():
     parser.add_argument("right", type=Path, help="supplemental logbook")
     parser.add_argument("--out", required=True, type=Path, help="new output directory")
     parser.add_argument("--seconds", type=int, default=60, help="inclusive UTC tolerance in seconds (default 60)")
+    parser.add_argument("--explicit-end-dates", action="store_true",
+                        help="write an inferred QSO_DATE_OFF when TIME_OFF determines a valid end date")
     parser.add_argument("--decisions", type=Path, help="edited decisions.template.json for these exact inputs")
     args = parser.parse_args()
     if args.seconds < 0:
@@ -301,13 +348,15 @@ def main():
         logs = [read(args.left), read(args.right)]
         stage = Path(tempfile.mkdtemp(prefix=".qso-stitch-", dir=args.out.parent))
         try:
-            summary = reconcile(logs, args.seconds, args.decisions, stage)
+            summary = reconcile(logs, args.seconds, args.decisions, stage, args.explicit_end_dates)
             stage.rename(args.out)
         finally:
             if stage.exists():
                 shutil.rmtree(stage)
     except (LogError, OSError, UnicodeError, json.JSONDecodeError) as error:
         parser.exit(2, f"qso-stitch: {error}\n")
+    if summary.get("held_interval_candidates"):
+        print(f"{summary['held_interval_candidates']} candidate interval(s) held for a source choice.")
     print(f"{summary['left']} left + {summary['right']} right; {summary['merged_pairs']} pairs merged; "
           f"{summary['output']} QSOs written. Ambiguous candidates: {summary['ambiguous_candidates']}. "
           f"Invalid keys: {summary['invalid_keys']}. See {args.out}/audit.json.")

@@ -177,6 +177,30 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(self.audit()["summary"]["candidates"],3)
         self.assertEqual(self.audit()["summary"]["merged_pairs"],0)
 
+    def test_interval_audit_and_golden_bundles(self):
+        for name, args in (("interval-hold", []),
+                           ("interval-checked", ["--decisions", str(SAMPLES/"interval-decisions.json")]),
+                           ("interval-explicit", ["--decisions", str(SAMPLES/"interval-decisions.json"),
+                                                  "--explicit-end-dates"])):
+            self.output=self.directory/name
+            self.run_cli(SAMPLES/"interval-left.adi", SAMPLES/"interval-right.adi", "--seconds","10",*args)
+            report=self.audit()
+            self.assertEqual(report["summary"]["output"],5 if name=="interval-hold" else 4)
+            windows=[row["time_windows"][row["right"]] for row in report["candidates"]]
+            self.assertEqual([w["duration_seconds"] for w in windows],[5,5,10,0])
+            self.assertEqual(windows[1]["end_utc"],"2026-12-02T00:00:03Z")
+            self.assertEqual(windows[1]["end_basis"],"inferred next UTC day")
+            self.assertEqual(windows[2]["end_basis"],"explicit end date")
+            if name == "interval-hold":
+                self.assertEqual(report["summary"]["held_interval_candidates"],1)
+            if name == "interval-explicit":
+                explicit = read(self.output/"merged.adi").records
+                self.assertEqual([r["QSO_DATE_OFF"].value for r in explicit],
+                                 ["20261201","20261202","20261216","20261219"])
+                self.assertEqual([r.get("materialized_end_date") for r in report["outputs"]],
+                                 ["20261201","20261202",None,"20261219"])
+            self.match_golden(name)
+
     def test_nested_tag_zero_and_long_length(self):
         # A literal CRLF and fake ADI tags are all payload. Records after them must survive.
         payload = b"\r\n<X:1>Z<EOR><EOH>"+b"Q"*1234
