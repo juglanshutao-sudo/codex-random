@@ -135,6 +135,63 @@ class Graph:
         unburnt = [v for v in self.sites if v not in burnt]
         return {"recurrent": not unburnt, "layers": layers, "unburnt": unburnt}
 
+    def _parent_edges(self, v, depth):
+        # Maximum admissible height at this depth, and ordered bundles of
+        # edges to the preceding layer. Never materialize individual copies.
+        high = self.degree[v] - 1
+        parents = []
+        for w, count in self.adj[v].items():
+            if depth[w] < depth[v] - 1:
+                high -= count
+            elif depth[w] == depth[v] - 1:
+                parents.append(w)
+        return high, sorted(parents, key=self.rank.__getitem__)
+
+    def to_tree(self, heights, layers):
+        depth = {v: d for d, layer in enumerate(layers) for v in layer}
+        tree = {}
+        for v in self.sites:
+            high, parents = self._parent_edges(v, depth)
+            index = high - heights[v]
+            for w in parents:
+                copies = self.adj[v][w]
+                if index < copies:
+                    tree[v] = [w, index + 1]
+                    break
+                index -= copies
+        return tree
+
+    def from_tree(self, tree):
+        if not isinstance(tree, dict) or set(tree) != set(self.sites):
+            raise ValueError("tree must assign [parent, edge copy] to every nonsink vertex")
+        children = {v: [] for v in self.rank}
+        for v, edge in tree.items():
+            if not isinstance(edge, list) or len(edge) != 2 or not isinstance(edge[0], str):
+                raise ValueError(f"bad tree entry at {v!r}: expected [parent, edge copy]")
+            w, copy = edge
+            if w == v or type(copy) is not int or not 1 <= copy <= self.adj[v].get(w, 0):
+                raise ValueError(f"tree edge at {v!r} must select an existing nonloop edge copy")
+            children[w].append(v)
+        depth = {self.sink: 0}
+        todo = [self.sink]
+        while todo:
+            w = todo.pop()
+            for v in children[w]:
+                depth[v] = depth[w] + 1
+                todo.append(v)
+        if len(depth) != len(self.rank):
+            raise ValueError("tree contains a parent cycle")
+        heights = {}
+        for v, (parent, copy) in tree.items():
+            high, parents = self._parent_edges(v, depth)
+            index = copy - 1
+            for w in parents:
+                if w == parent:
+                    break
+                index += self.adj[v][w]
+            heights[v] = high - index
+        return heights
+
     def count(self, limit):
         # The reduced Laplacian is positive definite, so all leading pivots
         # are nonzero. Bareiss elimination uses exact integer divisions.
@@ -172,14 +229,26 @@ def main():
     parser.add_argument("input", help="JSON file, or - to read standard input")
     parser.add_argument("--count", action="store_true", help="compute determinant and cross-check small stable spaces")
     parser.add_argument("--limit", type=int, default=10_000, help="maximum number of stable states to enumerate (default 10000)")
+    trees = parser.add_mutually_exclusive_group()
+    trees.add_argument("--tree", action="store_true", help="encode the stabilized recurrent state as a rooted tree")
+    trees.add_argument("--decode-tree", type=Path, metavar="FILE", help="recover a recurrent state from a tree JSON file")
     args = parser.parse_args()
     try:
         if args.limit < 0:
             raise ValueError("--limit must be nonnegative")
         raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
         graph = Graph(json.loads(raw, object_pairs_hook=distinct_keys))
-        stable, fires, flux = graph.stabilize()
-        result = {"stable": stable, "odometer": fires, "sink_flux": flux, "burn": graph.burn(stable)}
+        if args.decode_tree:
+            raw_tree = args.decode_tree.read_text(encoding="utf-8")
+            tree = json.loads(raw_tree, object_pairs_hook=distinct_keys)
+            configuration = graph.from_tree(tree)
+            result = {"configuration": configuration, "burn": graph.burn(configuration)}
+        else:
+            stable, fires, flux = graph.stabilize()
+            burn = graph.burn(stable)
+            result = {"stable": stable, "odometer": fires, "sink_flux": flux, "burn": burn}
+            if args.tree:
+                result["tree"] = graph.to_tree(stable, burn["layers"]) if burn["recurrent"] else None
         if args.count:
             result["count"] = graph.count(args.limit)
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -188,4 +257,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # This local calculator accepts integer JSON at the precision of its caller.
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
     main()

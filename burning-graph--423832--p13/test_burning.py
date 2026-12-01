@@ -1,5 +1,3 @@
-import copy
-import itertools
 import json
 from pathlib import Path
 import subprocess
@@ -56,6 +54,16 @@ class BurningTests(unittest.TestCase):
     def test_budget_skips_only_exhaustion(self):
         r = analyze(BRIDGE,"--count","--limit","11")
         self.assertEqual(r["count"], {"determinant":8,"stable_space":12,"enumerated_recurrent":None})
+
+    def test_long_decimal_chip_count_survives_json_round_trip(self):
+        digits = "1" + "0" * 5000
+        raw = '{"vertices":["v","s"],"sink":"s","edges":[["v","s",1]],"chips":{"v":' + digits + '}}'
+        run = cli(raw)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = json.loads(run.stdout, parse_int=str)
+        self.assertEqual(output["stable"]["v"], "0")
+        self.assertEqual(output["odometer"]["v"], digits)
+        self.assertEqual(output["sink_flux"], digits)
 
     def test_validation(self):
         changes = [dict(edges=[["a","b",1]]), dict(vertices=["a","s","a"]), dict(sink="c"),
