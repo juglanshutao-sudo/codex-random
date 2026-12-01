@@ -1,0 +1,83 @@
+{
+  "kind": "ssa",
+  "params": [
+    "n.0"
+  ],
+  "entry": "entry",
+  "blocks": {
+    "entry": {
+      "phi": {},
+      "code": [
+        [
+          "i.0",
+          "mov",
+          0
+        ],
+        [
+          "sum.0",
+          "mov",
+          0
+        ]
+      ],
+      "term": [
+        "jmp",
+        "head"
+      ]
+    },
+    "head": {
+      "phi": {
+        "i.1": {
+          "entry": "i.0",
+          "body": "i.2"
+        },
+        "sum.1": {
+          "entry": "sum.0",
+          "body": "sum.2"
+        }
+      },
+      "code": [
+        [
+          "more.0",
+          "lt",
+          "i.1",
+          "n.0"
+        ]
+      ],
+      "term": [
+        "br",
+        "more.0",
+        "body",
+        "done"
+      ]
+    },
+    "body": {
+      "phi": {},
+      "code": [
+        [
+          "i.2",
+          "add",
+          "i.1",
+          1
+        ],
+        [
+          "sum.2",
+          "add",
+          "sum.1",
+          "i.2"
+        ]
+      ],
+      "term": [
+        "jmp",
+        "head"
+      ]
+    },
+    "done": {
+      "phi": {},
+      "code": [],
+      "term": [
+        "ret",
+        "sum.1"
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103d40">
+<title>退潮以后 · 潮间带推理手册</title><link rel="stylesheet" href="style.css"><script defer src="boards.js"></script><script defer src="engine.js"></script><script defer src="chart.js"></script><script defer src="game.js"></script></head>
+<body><header><div class="mast wrap"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 28h14l-3-13h-8zM14 13h12M16 11V7l4-4 4 4v4M9 31q5-4 11 0t11 0M7 36q6-4 13 0t13 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>潮间带调查局<small>INTERTIDAL SURVEY</small></span></div><nav><button id="rules">玩法</button><button id="cases">更换海图 ↗</button></nav></div></header>
+<main class="wrap"><div class="intro"><div><span class="over">TIDAL CACHE</span><h1>退潮以后<span>.</span></h1></div><p>旧港的信匣藏在一处高地。<br>选择码头和潮位，以有限的勘察签<strong>证明唯一藏点</strong>。</p></div>
+<section aria-label="勘察工作台" class="workspace">
+<div class="chartCard"><div class="panelhead"><div><small>COASTAL CHART</small><h2 id="chartTitle">海图</h2></div><div class="mapno" id="mapno"></div></div>
+<div class="mapframe"><div class="axisTop" aria-hidden="true"> <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div><div class="axisSide" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div><div id="chart"><div id="geography" aria-hidden="true"></div><div id="cells" aria-label="海图坐标"></div></div></div>
+<div class="legend"><span><b>◇</b>候选高地</span><span><b>⚓</b>码头</span><span><b>·</b>可步行</span><span><b>≈</b>水域</span></div>
+<div id="selection" class="selection"></div></div>
+<div class="instruments"><section class="controls"><div class="panelhead"><div><small>FIELD STATION</small><h2>勘察台</h2></div><div class="tokens" id="tokens"></div></div>
+<fieldset><legend>出发码头</legend><div id="ports" class="portrow"></div></fieldset>
+<fieldset><legend>观测潮位</legend><div id="tides" class="tiderow"></div></fieldset>
+<div class="forecast" id="forecast"></div><button class="primary" id="ask"></button><div id="hint" class="hint" aria-live="polite"></div></section>
+<section class="log"><div class="panelhead"><div><small>SURVEY LOG</small><h2>航测笔记</h2></div><span id="count" class="count"></span></div>
+<div id="log"></div><label class="aid"><input id="aid" type="checkbox"> 在海图上叠加排除结果</label></section></div>
+</section><section id="debrief" class="debrief" hidden></section>
+</main><footer class="wrap"><span>虚构海图 · 四向步行 · 每格一步</span><span id="saved"></span></footer>
+<dialog id="dialog"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><div id="dialogBody"></div></dialog>
+</body></html>

@@ -1,0 +1,534 @@
+{
+  "accepted": true,
+  "ambiguous": true,
+  "parse_count": 2,
+  "chart_sizes": [
+    3,
+    3,
+    4,
+    6,
+    5,
+    10
+  ],
+  "forest_nodes": 24,
+  "packed_families": 25,
+  "witnesses": [
+    [
+      {
+        "symbol": "Expr",
+        "span": [
+          0,
+          5
+        ],
+        "rule": 1,
+        "children": [
+          1,
+          7,
+          8
+        ]
+      },
+      {
+        "symbol": "Expr",
+        "span": [
+          0,
+          3
+        ],
+        "rule": 0,
+        "children": [
+          2,
+          4,
+          5
+        ]
+      },
+      {
+        "symbol": "Expr",
+        "span": [
+          0,
+          1
+        ],
+        "rule": 2,
+        "children": [
+          3
+        ]
+      },
+      {
+        "token": "id",
+        "span": [
+          0,
+          1
+        ]
+      },
+      {
+        "token": "+",
+        "span": [
+          1,
+          2
+        ]
+      },
+      {
+        "symbol": "Expr",
+        "span": [
+          2,
+          3
+        ],
+        "rule": 2,
+        "children": [
+          6
+        ]
+      },
+      {
+        "token": "id",
+        "span": [
+          2,
+          3
+        ]
+      },
+      {
+        "token": "*",
+        "span": [
+          3,
+          4
+        ]
+      },
+      {
+        "symbol": "Expr",
+        "span": [
+          4,
+          5
+        ],
+        "rule": 2,
+        "children": [
+          9
+        ]
+      },
+      {
+        "token": "id",
+        "span": [
+          4,
+          5
+        ]
+      }
+    ],
+    [
+      {
+        "symbol": "Expr",
+        "span": [
+          0,
+          5
+        ],
+        "rule": 0,
+        "children": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "symbol": "Expr",
+        "span": [
+          0,
+          1
+        ],
+        "rule": 2,
+        "children": [
+          2
+        ]
+      },
+      {
+        "token": "id",
+        "span": [
+          0,
+          1
+        ]
+      },
+      {
+        "token": "+",
+        "span": [
+          1,
+          2
+        ]
+      },
+      {
+        "symbol": "Expr",
+        "span": [
+          2,
+          5
+        ],
+        "rule": 1,
+        "children": [
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "symbol": "Expr",
+        "span": [
+          2,
+          3
+        ],
+        "rule": 2,
+        "children": [
+          6
+        ]
+      },
+      {
+        "token": "id",
+        "span": [
+          2,
+          3
+        ]
+      },
+      {
+        "token": "*",
+        "span": [
+          3,
+          4
+        ]
+      },
+      {
+        "symbol": "Expr",
+        "span": [
+          4,
+          5
+        ],
+        "rule": 2,
+        "children": [
+          9
+        ]
+      },
+      {
+        "token": "id",
+        "span": [
+          4,
+          5
+        ]
+      }
+    ]
+  ],
+  "forest": {
+    "root": 23,
+    "nodes": [
+      {
+        "key": [
+          "t",
+          "id",
+          4
+        ],
+        "families": [
+          []
+        ]
+      },
+      {
+        "key": [
+          "p",
+          2,
+          1,
+          4,
+          5
+        ],
+        "families": [
+          [
+            0
+          ]
+        ]
+      },
+      {
+        "key": [
+          "n",
+          "Expr",
+          4,
+          5
+        ],
+        "families": [
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "key": [
+          "t",
+          "*",
+          3
+        ],
+        "families": [
+          []
+        ]
+      },
+      {
+        "key": [
+          "t",
+          "id",
+          2
+        ],
+        "families": [
+          []
+        ]
+      },
+      {
+        "key": [
+          "p",
+          2,
+          1,
+          2,
+          3
+        ],
+        "families": [
+          [
+            4
+          ]
+        ]
+      },
+      {
+        "key": [
+          "n",
+          "Expr",
+          2,
+          3
+        ],
+        "families": [
+          [
+            5
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          1,
+          1,
+          2,
+          3
+        ],
+        "families": [
+          [
+            6
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          1,
+          2,
+          2,
+          4
+        ],
+        "families": [
+          [
+            7,
+            3
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          1,
+          3,
+          2,
+          5
+        ],
+        "families": [
+          [
+            8,
+            2
+          ]
+        ]
+      },
+      {
+        "key": [
+          "n",
+          "Expr",
+          2,
+          5
+        ],
+        "families": [
+          [
+            9
+          ]
+        ]
+      },
+      {
+        "key": [
+          "t",
+          "+",
+          1
+        ],
+        "families": [
+          []
+        ]
+      },
+      {
+        "key": [
+          "t",
+          "id",
+          0
+        ],
+        "families": [
+          []
+        ]
+      },
+      {
+        "key": [
+          "p",
+          2,
+          1,
+          0,
+          1
+        ],
+        "families": [
+          [
+            12
+          ]
+        ]
+      },
+      {
+        "key": [
+          "n",
+          "Expr",
+          0,
+          1
+        ],
+        "families": [
+          [
+            13
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          0,
+          1,
+          0,
+          1
+        ],
+        "families": [
+          [
+            14
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          0,
+          2,
+          0,
+          2
+        ],
+        "families": [
+          [
+            15,
+            11
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          0,
+          3,
+          0,
+          5
+        ],
+        "families": [
+          [
+            16,
+            10
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          0,
+          3,
+          0,
+          3
+        ],
+        "families": [
+          [
+            16,
+            6
+          ]
+        ]
+      },
+      {
+        "key": [
+          "n",
+          "Expr",
+          0,
+          3
+        ],
+        "families": [
+          [
+            18
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          1,
+          1,
+          0,
+          3
+        ],
+        "families": [
+          [
+            19
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          1,
+          2,
+          0,
+          4
+        ],
+        "families": [
+          [
+            20,
+            3
+          ]
+        ]
+      },
+      {
+        "key": [
+          "p",
+          1,
+          3,
+          0,
+          5
+        ],
+        "families": [
+          [
+            21,
+            2
+          ]
+        ]
+      },
+      {
+        "key": [
+          "n",
+          "Expr",
+          0,
+          5
+        ],
+        "families": [
+          [
+            22
+          ],
+          [
+            17
+          ]
+        ]
+      }
+    ]
+  }
+}

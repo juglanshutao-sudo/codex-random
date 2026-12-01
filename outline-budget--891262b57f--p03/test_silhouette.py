@@ -62,6 +62,10 @@ class GeometryChecks(unittest.TestCase):
         self.assertEqual([len(locks[m]) for m in s.METHODS],[0,1,1,1])
         self.assertTrue(all(len(v)==0 for v in s.locksets(p,f,votes,0).values()))
 
+    def test_standalone_seeds_reproduce_benchmark_cases(self):
+        for n,(family,v) in enumerate((f,j) for f in s.FAMILIES for j in range(4)):
+            self.assertEqual(s.generated_case(family,v)[-1],s.SEED+n)
+
     def test_obj_roundtrip_and_input_validation(self):
         p,f=s.generated("ridge",1)
         with tempfile.TemporaryDirectory() as tmp:

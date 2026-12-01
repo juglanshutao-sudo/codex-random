@@ -1,0 +1,70 @@
+{
+  "kind": "mutable",
+  "entry": "entry",
+  "params": [
+    "n"
+  ],
+  "blocks": {
+    "entry": {
+      "code": [
+        [
+          "i",
+          "mov",
+          0
+        ],
+        [
+          "sum",
+          "mov",
+          0
+        ]
+      ],
+      "term": [
+        "jmp",
+        "head"
+      ]
+    },
+    "head": {
+      "code": [
+        [
+          "more",
+          "lt",
+          "i",
+          "n"
+        ]
+      ],
+      "term": [
+        "br",
+        "more",
+        "body",
+        "done"
+      ]
+    },
+    "body": {
+      "code": [
+        [
+          "i",
+          "add",
+          "i",
+          1
+        ],
+        [
+          "sum",
+          "add",
+          "sum",
+          "i"
+        ]
+      ],
+      "term": [
+        "jmp",
+        "head"
+      ]
+    },
+    "done": {
+      "code": [],
+      "term": [
+        "ret",
+        "sum"
+      ]
+    }
+  }
+}

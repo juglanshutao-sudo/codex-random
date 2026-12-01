@@ -4,7 +4,7 @@
 
 ## 视觉与交互作品（7）
 
-- [把一拍借给我](../../borrow-a-beat--891262b57f--p09/) · 已登记。互补击拍的 hocket 分配，以独立练习声部和合演校核展示节奏
+- [把一拍借给我](../../borrow-a-beat--891262b57f--p09/) · 待独立评审。互补击拍的 hocket 分配，以独立练习声部和合演校核展示节奏 [体验](../../borrow-a-beat--891262b57f--p09/index.html)
 - [颗粒标本音乐馆](../../grain-museum--33bd978d--p16/) · 已登记，待开发波次。逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱
 - [生长版画](../../growth-press--33bd978d--p10/) · 已登记，待开发波次。受自间斥力、边长重采样与边界约束驱动的封闭曲线
 - [窗后城](../../night-facades--8fd9--p11/) · registered。种子形态语法划分建筑立面，逐户规则控制跨时段灯窗
@@ -57,9 +57,9 @@
 
 ## 创作工具（7）
 
-- [同页异供](../../common-testimony--891262b57f--p10/) · 已登记。两组遮罩作用于相同词位，导出对读文本及交集
+- [同页异供](../../common-testimony--891262b57f--p10/) · 独立评审中。两组遮罩作用于相同词位，导出对读文本及交集 [体验](../../common-testimony--891262b57f--p10/index.html)
 - [边色图块工坊 · Edge Quilt](../../edge-quilt--a9f31e--p10/) · 已登记。共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位
-- [柱镜画室](../../mirror-annulus--891262b57f--p11/) · 已登记。按眼点与圆柱反射几何把反射图像投回纸平面，以正向重建验证有效域
+- [柱镜画室](../../mirror-annulus--891262b57f--p11/) · 独立评审中。按眼点与圆柱反射几何把反射图像投回纸平面，以正向重建验证有效域 [体验](../../mirror-annulus--891262b57f--p11/index.html)
 - [宽尖字样铸坊](../../nib-foundry--33bd978d--p13/) · 已登记，待开发波次。沿折线扫掠扁笔尖并合成封闭墨迹轮廓
 - [Sprite Quilt](../../sprite-quilt--a93e6c--p11/) · 已登记，研发中。透明边界裁剪、消除重复帧、装箱和带偏移还原
 - [双目刻片](../../stereofold--8fd9--p16/) · registered。逐扫描线视差等价约束与遮挡检测
@@ -88,7 +88,7 @@
 - [标注交换图谱](../../label-swap-atlas--33bd978d--p03/) · 独立评审与复验中。矩形冲突图、1换2局部搜索、分支限界预言机
 - [插值节点席](../../node-verdict--4326--p01/) · 独立审查中。重心多项式插值的等距与 Chebyshev–Lobatto 节点，区分函数逼近和数据扰动放大 [体验](../../node-verdict--4326--p01/comparison.png)
 - [八度误判谱](../../octave-trace--891262b57f--p02/) · 独立评审中。冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数 [体验](../../octave-trace--891262b57f--p02/evidence/octave-example.wav)
-- [六面剪影预算](../../outline-budget--891262b57f--p03/) · 已登记。以多视角投影约束几何简化，在留出视角比较轮廓误差
+- [六面剪影预算](../../outline-budget--891262b57f--p03/) · 独立复验中。以多视角投影约束几何简化，在留出视角比较轮廓误差 [体验](../../outline-budget--891262b57f--p03/evidence/example.png)
 - [Pitch Ledger](../../pitch-ledger--a93e6c--p04/) · 独立评审中。逐例对照YIN与自相关的谐波与噪声试验 [体验](../../pitch-ledger--a93e6c--p04/evidence/reference/report.md) [审查](../../pitch-ledger--a93e6c--p04/docs/reviews/sources-v1.md)
 - [残差之外](../../poisson-bench--4326--p02/) · 独立审查中。制造解和独立离散谱解对照 Jacobi 与松弛扫掠 [体验](../../poisson-bench--4326--p02/README.md)
 - [排队的代价 · Queue Orbit](../../queue-orbit--c1d9afb7--p02/) · 独立审查中。带老化的优先队列同 FIFO 比较 [体验](../../queue-orbit--c1d9afb7--p02/evidence/example/dispatch.csv)
@@ -107,12 +107,12 @@
 
 - [后缀书架](../../bwt-shelf--8fd9--p14/) · registered。BWT、秩检查点与抽样后缀恢复
 - [编辑走廊 · Edit Corridor](../../edit-corridor--c1d9afb7--p04/) · 独立审查中。对角带动态规划同完整滚动数组 DP 与小规模独立真值比较 [体验](../../edit-corridor--c1d9afb7--p04/evidence/demo.json)
-- [歧义见证林](../../forest-witness--891262b57f--p14/) · 已登记。通过 Earley 图表和压缩共享推导森林表示歧义并抽取不同解析树
+- [歧义见证林](../../forest-witness--891262b57f--p14/) · 独立评审中。通过 Earley 图表和压缩共享推导森林表示歧义并抽取不同解析树 [体验](../../forest-witness--891262b57f--p14/evidence/expression-forest.json)
 - [表计字节账](../../gauge-pack--33bd978d--p04/) · 独立评审与复验中。有符号残差 ZigZag/ULEB128、选择符和尾块逐字节核算
 - [毛刺时序台 · Hazard Relay](../../hazard-relay--a9f31e--p14/) · 已登记。事件堆、同步事件分批、惯性延迟与传输延迟比较
 - [Interval Forge](../../interval-forge--a93e6c--p01/) · 独立评审中。活动区间扫描与按起点二分的索引基线，独立暴力对账 [体验](../../interval-forge--a93e6c--p01/evidence/study.json) [审查](../../interval-forge--a93e6c--p01/docs/reviews/sources-v1.md)
 - [行铸](../../line-foundry--891262b57f--p16/) · 已登记。全段动态规划，计算各候选行的坏度与路径代价
-- [控制流铸印](../../phi-forge--891262b57f--p13/) · 已登记。基于支配关系布置 phi、重命名并与原始解释器对拍
+- [控制流铸印](../../phi-forge--891262b57f--p13/) · 独立评审中。基于支配关系布置 phi、重命名并与原始解释器对拍 [体验](../../phi-forge--891262b57f--p13/evidence/triangle-trace.json)
 - [区间分位索引 · Quantile Weft](../../quantile-weft--a9f31e--p12/) · 已登记。坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映
 - [归并账本](../../run-merge-atlas--2791--p03/) · 独立审查中。精确枚举与广义最短优先、顺序策略比较写放大与最大深度 [体验](../../run-merge-atlas--2791--p03/evidence/disk.json)
 - [有序层实验台](../../run-strata--891262b57f--p15/) · 已登记。带序号的有序运行文件、墓碑、原子版本清单与合并
