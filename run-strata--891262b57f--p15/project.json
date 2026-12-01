@@ -11,9 +11,14 @@
   "core_mechanism": "带序号的有序运行文件、墓碑、原子版本清单与合并",
   "inputs_outputs": "键值与操作序列 → 持久数据及合并统计",
   "owner": "/root/p15",
-  "status": "已登记",
+  "status": "独立评审中",
   "exploration": false,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P15/1",
-  "claim_sequence": 159
+  "claim_sequence": 159,
+  "version": "V1",
+  "validated_code": "68d264ede9bda51d3662e2cd2e5d48f5f4e8a665",
+  "demo": "evidence/sample-output.json",
+  "evidence": "evidence/comparison.json",
+  "run": "python3 -B strata.py evidence/example.db scan"
 }

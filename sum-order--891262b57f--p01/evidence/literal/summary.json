@@ -1,0 +1,408 @@
+{
+  "samples_per_span": 64,
+  "bootstrap_replicates": 2000,
+  "total_cases": 2304,
+  "primary_intervals": {
+    "uniform": {
+      "gain_pp": -0.78125,
+      "ci95_pp": [
+        -2.018229166666667,
+        0.5208333333333334
+      ]
+    },
+    "mass": {
+      "gain_pp": 0.06510416666666667,
+      "ci95_pp": [
+        -1.171875,
+        1.3671875
+      ]
+    }
+  },
+  "preregistered_decision": "refuted",
+  "correct_rounding_rate": {
+    "primary": {
+      "ratio": 0.38671875,
+      "mass": 0.3860677083333333,
+      "uniform": 0.39453125,
+      "plain": 0.388671875,
+      "all": 0.4231770833333333,
+      "fsum": 1.0
+    },
+    "positive": {
+      "ratio": 0.734375,
+      "mass": 0.7447916666666666,
+      "uniform": 0.73828125,
+      "plain": 0.7317708333333334,
+      "all": 0.7291666666666666,
+      "fsum": 1.0
+    },
+    "original": {
+      "ratio": 0.3229166666666667,
+      "mass": 0.2994791666666667,
+      "uniform": 0.3359375,
+      "plain": 0.3203125,
+      "all": 0.3802083333333333,
+      "fsum": 1.0
+    },
+    "shuffled": {
+      "ratio": 0.28125,
+      "mass": 0.2890625,
+      "uniform": 0.2994791666666667,
+      "plain": 0.2942708333333333,
+      "all": 0.3411458333333333,
+      "fsum": 1.0
+    },
+    "sign": {
+      "ratio": 0.0546875,
+      "mass": 0.06770833333333333,
+      "uniform": 0.0546875,
+      "plain": 0.052083333333333336,
+      "all": 0.08333333333333333,
+      "fsum": 1.0
+    },
+    "magnitude": {
+      "ratio": 0.8880208333333334,
+      "mass": 0.8880208333333334,
+      "uniform": 0.8880208333333334,
+      "plain": 0.8880208333333334,
+      "all": 0.8880208333333334,
+      "fsum": 1.0
+    }
+  },
+  "hit_counts_by_family_span_order": {
+    "concentrated/16/original": {
+      "ratio": 27,
+      "mass": 26,
+      "uniform": 26,
+      "plain": 26,
+      "all": 28,
+      "fsum": 64
+    },
+    "concentrated/16/shuffled": {
+      "ratio": 23,
+      "mass": 24,
+      "uniform": 25,
+      "plain": 25,
+      "all": 24,
+      "fsum": 64
+    },
+    "concentrated/16/sign": {
+      "ratio": 2,
+      "mass": 2,
+      "uniform": 2,
+      "plain": 2,
+      "all": 2,
+      "fsum": 64
+    },
+    "concentrated/16/magnitude": {
+      "ratio": 64,
+      "mass": 64,
+      "uniform": 64,
+      "plain": 64,
+      "all": 64,
+      "fsum": 64
+    },
+    "dispersed/16/original": {
+      "ratio": 24,
+      "mass": 23,
+      "uniform": 23,
+      "plain": 23,
+      "all": 26,
+      "fsum": 64
+    },
+    "dispersed/16/shuffled": {
+      "ratio": 25,
+      "mass": 25,
+      "uniform": 25,
+      "plain": 25,
+      "all": 23,
+      "fsum": 64
+    },
+    "dispersed/16/sign": {
+      "ratio": 0,
+      "mass": 0,
+      "uniform": 0,
+      "plain": 0,
+      "all": 0,
+      "fsum": 64
+    },
+    "dispersed/16/magnitude": {
+      "ratio": 64,
+      "mass": 64,
+      "uniform": 64,
+      "plain": 64,
+      "all": 64,
+      "fsum": 64
+    },
+    "positive/16/original": {
+      "ratio": 43,
+      "mass": 43,
+      "uniform": 43,
+      "plain": 43,
+      "all": 43,
+      "fsum": 64
+    },
+    "positive/16/shuffled": {
+      "ratio": 43,
+      "mass": 42,
+      "uniform": 43,
+      "plain": 43,
+      "all": 43,
+      "fsum": 64
+    },
+    "positive/16/sign": {
+      "ratio": 43,
+      "mass": 43,
+      "uniform": 43,
+      "plain": 43,
+      "all": 43,
+      "fsum": 64
+    },
+    "positive/16/magnitude": {
+      "ratio": 64,
+      "mass": 64,
+      "uniform": 64,
+      "plain": 64,
+      "all": 64,
+      "fsum": 64
+    },
+    "concentrated/64/original": {
+      "ratio": 13,
+      "mass": 15,
+      "uniform": 17,
+      "plain": 21,
+      "all": 24,
+      "fsum": 64
+    },
+    "concentrated/64/shuffled": {
+      "ratio": 17,
+      "mass": 16,
+      "uniform": 16,
+      "plain": 15,
+      "all": 22,
+      "fsum": 64
+    },
+    "concentrated/64/sign": {
+      "ratio": 3,
+      "mass": 3,
+      "uniform": 2,
+      "plain": 3,
+      "all": 2,
+      "fsum": 64
+    },
+    "concentrated/64/magnitude": {
+      "ratio": 49,
+      "mass": 49,
+      "uniform": 49,
+      "plain": 49,
+      "all": 49,
+      "fsum": 64
+    },
+    "dispersed/64/original": {
+      "ratio": 19,
+      "mass": 13,
+      "uniform": 18,
+      "plain": 15,
+      "all": 20,
+      "fsum": 64
+    },
+    "dispersed/64/shuffled": {
+      "ratio": 12,
+      "mass": 12,
+      "uniform": 12,
+      "plain": 14,
+      "all": 17,
+      "fsum": 64
+    },
+    "dispersed/64/sign": {
+      "ratio": 3,
+      "mass": 2,
+      "uniform": 3,
+      "plain": 2,
+      "all": 3,
+      "fsum": 64
+    },
+    "dispersed/64/magnitude": {
+      "ratio": 48,
+      "mass": 48,
+      "uniform": 48,
+      "plain": 48,
+      "all": 48,
+      "fsum": 64
+    },
+    "positive/64/original": {
+      "ratio": 48,
+      "mass": 48,
+      "uniform": 50,
+      "plain": 48,
+      "all": 52,
+      "fsum": 64
+    },
+    "positive/64/shuffled": {
+      "ratio": 47,
+      "mass": 52,
+      "uniform": 49,
+      "plain": 46,
+      "all": 54,
+      "fsum": 64
+    },
+    "positive/64/sign": {
+      "ratio": 48,
+      "mass": 48,
+      "uniform": 50,
+      "plain": 48,
+      "all": 52,
+      "fsum": 64
+    },
+    "positive/64/magnitude": {
+      "ratio": 45,
+      "mass": 45,
+      "uniform": 45,
+      "plain": 45,
+      "all": 45,
+      "fsum": 64
+    },
+    "concentrated/256/original": {
+      "ratio": 24,
+      "mass": 23,
+      "uniform": 26,
+      "plain": 21,
+      "all": 23,
+      "fsum": 64
+    },
+    "concentrated/256/shuffled": {
+      "ratio": 16,
+      "mass": 18,
+      "uniform": 19,
+      "plain": 16,
+      "all": 22,
+      "fsum": 64
+    },
+    "concentrated/256/sign": {
+      "ratio": 6,
+      "mass": 8,
+      "uniform": 7,
+      "plain": 7,
+      "all": 12,
+      "fsum": 64
+    },
+    "concentrated/256/magnitude": {
+      "ratio": 58,
+      "mass": 58,
+      "uniform": 58,
+      "plain": 58,
+      "all": 58,
+      "fsum": 64
+    },
+    "dispersed/256/original": {
+      "ratio": 17,
+      "mass": 15,
+      "uniform": 19,
+      "plain": 17,
+      "all": 25,
+      "fsum": 64
+    },
+    "dispersed/256/shuffled": {
+      "ratio": 15,
+      "mass": 16,
+      "uniform": 18,
+      "plain": 18,
+      "all": 23,
+      "fsum": 64
+    },
+    "dispersed/256/sign": {
+      "ratio": 7,
+      "mass": 11,
+      "uniform": 7,
+      "plain": 6,
+      "all": 13,
+      "fsum": 64
+    },
+    "dispersed/256/magnitude": {
+      "ratio": 58,
+      "mass": 58,
+      "uniform": 58,
+      "plain": 58,
+      "all": 58,
+      "fsum": 64
+    },
+    "positive/256/original": {
+      "ratio": 44,
+      "mass": 46,
+      "uniform": 44,
+      "plain": 44,
+      "all": 37,
+      "fsum": 64
+    },
+    "positive/256/shuffled": {
+      "ratio": 44,
+      "mass": 44,
+      "uniform": 42,
+      "plain": 43,
+      "all": 39,
+      "fsum": 64
+    },
+    "positive/256/sign": {
+      "ratio": 44,
+      "mass": 46,
+      "uniform": 43,
+      "plain": 44,
+      "all": 37,
+      "fsum": 64
+    },
+    "positive/256/magnitude": {
+      "ratio": 51,
+      "mass": 51,
+      "uniform": 51,
+      "plain": 51,
+      "all": 51,
+      "fsum": 64
+    }
+  },
+  "observed_result_zero_sign": {
+    "ratio": {
+      "positive": 0,
+      "negative": 0
+    },
+    "mass": {
+      "positive": 0,
+      "negative": 0
+    },
+    "uniform": {
+      "positive": 0,
+      "negative": 0
+    },
+    "plain": {
+      "positive": 0,
+      "negative": 0
+    },
+    "all": {
+      "positive": 0,
+      "negative": 0
+    },
+    "fsum": {
+      "positive": 0,
+      "negative": 0
+    }
+  },
+  "counterexamples": {
+    "mass": {
+      "family": "concentrated",
+      "span": 16,
+      "seed": 12,
+      "order": "shuffled",
+      "reference": "-0x1.25156c3d8431ep+2",
+      "ratio": "-0x1.25156c3d8431cp+2",
+      "baseline": "-0x1.25156c3d8431ep+2"
+    },
+    "uniform": {
+      "family": "concentrated",
+      "span": 16,
+      "seed": 12,
+      "order": "shuffled",
+      "reference": "-0x1.25156c3d8431ep+2",
+      "ratio": "-0x1.25156c3d8431cp+2",
+      "baseline": "-0x1.25156c3d8431ep+2"
+    }
+  }
+}

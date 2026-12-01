@@ -9,3 +9,23 @@ Target: P01, sum-order--891262b57f--p01. Commit: b65f92fcea17b4ea8853b87d41cd0bf
 I read all 2,304 CSV keys and all 6,912 selective-policy sets; each index set contained four distinct values from 0–31. Seed 713 supplied 36 random rows. For each, I checked the equality of the concentrated and dispersed multisets with Counter and checked the hex reference against float(sum(Fraction(v) for v in values)); all 36 matched. Independent percentile intervals from 5,000 stratified resamples of complete eight-condition seed clusters (different random stream) were [−1.4323,+1.1719] pp for uniform and [−2.0833,+0.8464] pp for mass. Asymmetric near-midpoint values [s, s*2**−53, 2**−1074] for s=−1,+1 produced −0x1.0000000000000p+0 and 0x1.0000000000001p+0. Review probes and output paths were p01_probe.py, p01_sensitivity.py, p01_rebuild and p01_literal under /workspace/scratch/review_methods.
 
 **Interpretation and limits.** The three competing policies use the same input multiset, fixed reduction structure, block statistics and number of KBN passes. Ratio selection incurs additional rational comparison cost; the reported timed public entry point includes this. The control math.fsum is a separate full-array reference algorithm. Stratification and grouping respect the paired families and deterministic reorders. The percentile interval measures variation between seeds within these three fixed exponent spans. It provides no evidence for other input laws, machine-invariant timing, or sorting strategies outside those evaluated. The scientific conclusion about a five-point threshold is robust in the two runs. The attribution of the original point estimates to the frozen textual design still needs an author correction and reviewer recheck.
+
+## Final independent recheck · 2026-12-01 · PASS
+
+Reviewer /root/review_methods, no implementation participation. Release candidate efcdd596e4351cc03fce1030203e28e9b51252a7, project tree 550594fd7b09bcf5edd2bb165da59ad10756ec2c. I reconstructed this tree from Git blobs in a fresh scratch directory. The old b65f92f run and my separately modified literal sensitivity established the original discrepancy above. In the new checkout both interpretations now have public command-line entry points. README and EXTENSION.md explicitly disclose the ambiguity, sign reversal and post-review timing; the original PREREG.md is preserved.
+
+Run from the project directory, with the portable methods_probe.py alongside this review. Choose a new temporary output parent.
+
+```sh
+d=$(mktemp -d)
+python -B experiment.py study --tiny-rule below-floor --out "$d/floor"
+python -B experiment.py study --tiny-rule relative-20 --out "$d/relative"
+python -B diagnose.py --source "$d/floor" --tiny-rule below-floor --out "$d/audit-floor"
+python -B diagnose.py --source "$d/relative" --tiny-rule relative-20 --out "$d/audit-relative"
+diff -rq evidence/audit-floor "$d/audit-floor"
+diff -rq evidence/audit-relative "$d/audit-relative"
+python -B reviews/methods_probe.py
+python -B -m unittest -q
+```
+
+I reran both full 2,304-case studies and both full diagnoses, using the archived observation files byte-identical to the rebuilt studies. Point estimates and registered intervals reproduced exactly, and the literal run matched my old-checkout sensitivity. The two audit directories each reproduced their case table and summary byte-for-byte. Both study summaries and observation files matched their respective archives; wall-clock timing varies. The portability probe decoded the exact dyadic residuals in 15,360 policy rows, checked the five-level sum and both counterfactual-rounding identities, and recomputed full input sums from scratch on 24 independently selected rows. For the ratio strategy, floor counts in order (both correct, merge destroyed hit, merge restored hit, both wrong) were (513,315,91,617). Literal counts were (520,345,74,597). Recovery in 91 and 74 cases is a concrete counterexample to a monotonic claim that actual merge order can only hurt. All 6,912 original budgeted selections contained four distinct blocks. All 12 tests passed. These exact decompositions explain observed cases in the specified two generators, without identifying performance on other distributions. Original R2 issue closed.

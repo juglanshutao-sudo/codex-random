@@ -1,0 +1,145 @@
+{
+  "forced_job": "red-rush",
+  "baseline": {
+    "version": 1,
+    "objective": {
+      "count_by_priority": [
+        1,
+        1,
+        0
+      ],
+      "total_assigned_g": "10.0"
+    },
+    "searched_states": 14,
+    "assignments": [
+      {
+        "job": "handle",
+        "spool": "A",
+        "priority": 1,
+        "use_g": "5.0",
+        "usable_after_job_g": "3.0"
+      },
+      {
+        "job": "blue-tag",
+        "spool": "B",
+        "priority": 2,
+        "use_g": "5.0",
+        "usable_after_job_g": "0.0"
+      }
+    ],
+    "spools": [
+      {
+        "spool": "A",
+        "net_g": "9.0",
+        "reserve_g": "1.0",
+        "assigned_g": "5.0",
+        "remaining_g": "4.0",
+        "usable_g": "3.0"
+      },
+      {
+        "spool": "B",
+        "net_g": "6.0",
+        "reserve_g": "1.0",
+        "assigned_g": "5.0",
+        "remaining_g": "1.0",
+        "usable_g": "0.0"
+      }
+    ],
+    "unassigned": [
+      {
+        "job": "red-rush",
+        "material": "pla",
+        "color": "red",
+        "diameter_mm": "1.75",
+        "priority": 3,
+        "required_g": "8.0",
+        "new_spool_usable_g": "8.0",
+        "reason": "allocated_elsewhere",
+        "best_existing_spool": "A",
+        "shortfall_g": "5.0"
+      }
+    ]
+  },
+  "status": "feasible",
+  "alternative": {
+    "version": 1,
+    "objective": {
+      "count_by_priority": [
+        1,
+        0,
+        1
+      ],
+      "total_assigned_g": "13.0"
+    },
+    "searched_states": 10,
+    "assignments": [
+      {
+        "job": "handle",
+        "spool": "B",
+        "priority": 1,
+        "use_g": "5.0",
+        "usable_after_job_g": "0.0"
+      },
+      {
+        "job": "red-rush",
+        "spool": "A",
+        "priority": 3,
+        "use_g": "8.0",
+        "usable_after_job_g": "0.0"
+      }
+    ],
+    "spools": [
+      {
+        "spool": "A",
+        "net_g": "9.0",
+        "reserve_g": "1.0",
+        "assigned_g": "8.0",
+        "remaining_g": "1.0",
+        "usable_g": "0.0"
+      },
+      {
+        "spool": "B",
+        "net_g": "6.0",
+        "reserve_g": "1.0",
+        "assigned_g": "5.0",
+        "remaining_g": "1.0",
+        "usable_g": "0.0"
+      }
+    ],
+    "unassigned": [
+      {
+        "job": "blue-tag",
+        "material": "pla",
+        "color": "blue",
+        "diameter_mm": "1.75",
+        "priority": 2,
+        "required_g": "5.0",
+        "new_spool_usable_g": "5.0",
+        "reason": "allocated_elsewhere",
+        "best_existing_spool": "B",
+        "shortfall_g": "5.0"
+      }
+    ]
+  },
+  "admitted": [
+    "red-rush"
+  ],
+  "displaced": [
+    "blue-tag"
+  ],
+  "reassigned": [
+    {
+      "job": "handle",
+      "old_spool": "A",
+      "new_spool": "B"
+    }
+  ],
+  "delta": {
+    "count_by_priority": [
+      0,
+      -1,
+      1
+    ],
+    "total_assigned_g": "3.0"
+  }
+}

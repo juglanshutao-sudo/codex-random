@@ -1,5 +1,5 @@
 """Pruned SSA via iterated dominance frontiers and dominator-tree renaming."""
-from collections import defaultdict
+from collections import defaultdict, deque
 
 from ir import check_format, dominance, require
 
@@ -99,7 +99,7 @@ def build(p):
 
 def verify(p):
     check_format(p, ssa=True)
-    _, pred, dom, _, _ = dominance(p)
+    succ, pred, dom, _, _ = dominance(p)
     defs = {}
 
     def define(value, b, pos):
@@ -110,7 +110,9 @@ def verify(p):
         define(param, p["entry"], -2)
     for b, block in p["blocks"].items():
         for dest, incoming in block["phi"].items():
-            require(pred[b] and set(incoming) == pred[b], f"{b}: {dest} predecessors must be {sorted(pred[b])}")
+            missing, extra = sorted(pred[b] - incoming.keys()), sorted(incoming.keys() - pred[b])
+            require(pred[b] and not (missing or extra),
+                    f"{b}: {dest} predecessors must be {sorted(pred[b])}; missing={missing}, extra={extra}")
             define(dest, b, -1)
         for pos, ins in enumerate(block["code"]):
             define(ins[0], b, pos)
@@ -120,8 +122,26 @@ def verify(p):
             return
         require(value in defs, f"{context}: undefined {value}")
         site, origin = defs[value]
-        require(site in dom[b] and (site != b or origin < pos),
-                f"{context}: {value} does not dominate this use")
+        if site in dom[b] and (site != b or origin < pos):
+            return
+        definition = f"{site}.code[{origin}]" if origin >= 0 else f"{site} phi/parameter"
+        if site == b:
+            detail = "move the definition before its use"
+        else:
+            # A failed dominance check guarantees a path avoiding the definition.
+            parent = {p["entry"]: None}
+            todo = deque(parent)
+            while b not in parent:
+                current = todo.popleft()
+                for target in sorted(succ[current] - {site} - parent.keys()):
+                    parent[target] = current
+                    todo.append(target)
+            bypass, current = [], b
+            while current is not None:
+                bypass.append(current)
+                current = parent[current]
+            detail = "path avoiding definition: " + " -> ".join(reversed(bypass))
+        require(False, f"{context}: {value} does not dominate this use; defined at {definition}; {detail}")
 
     for b, block in p["blocks"].items():
         for dest, incoming in block["phi"].items():

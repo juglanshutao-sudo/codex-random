@@ -25,7 +25,7 @@
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python -B experiment.py --out rerun
-OPENBLAS_NUM_THREADS=1 python -B -m unittest -v test_experiment
+OPENBLAS_NUM_THREADS=1 python -B -m unittest -v
 MPLCONFIGDIR=/tmp/residual-mpl python -B figure.py rerun rerun/overview.png
 ```
 
@@ -35,7 +35,7 @@ MPLCONFIGDIR=/tmp/residual-mpl python -B figure.py rerun rerun/overview.png
 OPENBLAS_NUM_THREADS=1 python -B experiment.py --out pilot-copy --grids 8 --spreads 0 2 --seeds 2 --cap 100 --bootstrap 100
 ```
 
-[协议](PROTOCOL.md) 定义主要终点及失败判定。[报告](evidence/report.json) 记录参数、环境和稠密参照。[分层表](evidence/strata.csv) 给出每层 32 对样本的终点、次数和中位数。[运行表](evidence/runs.csv) 每行以 grid、spread、seed、arm 标识一个求解。products=steps+refreshes。trigger 表示首次越过阈值时已用的常规乘积，空白代表未触发。false_success 表示递推报成功且独立检查失败。诊断另计时，每个层仅保存预选种子 0 的四条完整轨迹，所有种子都保存终点。临时目录中的计算完成后再一次性写入输出目录。
+[协议](PROTOCOL.md) 定义主要终点及失败判定。[报告](evidence/report.json) 记录参数、环境和稠密参照。[分层表](evidence/strata.csv) 给出每层 32 对样本的终点、次数和中位数。[运行表](evidence/runs.csv) 每行以 grid、spread、seed、arm 标识一个求解。products=steps+refreshes。trigger 表示首次越过阈值时已用的常规乘积，空白代表未触发。false_success 表示递推报成功且独立检查失败。V1 记录了所有终点，每层仅记录种子 0 的四条完整轨迹。V2 补齐其余轨迹，并修正计时说明。临时目录中的计算完成后再一次性写入输出目录。
 
 ## 研究设计与适用范围
 
@@ -54,3 +54,34 @@ OPENBLAS_NUM_THREADS=1 python -B experiment.py --out pilot-copy --grids 8 --spre
 **分界现象。** 16×16、幅度 2 时，提前组与达到目标组分别成功 23/32 与 31/32；32×32、幅度 1 时分别为 20/32 与 32/32。32×32、幅度 2 时两组均为 0/32，提前组花费了 10 次复算。全部 96 例预算耗尽的系统中，双精度对照也未达标。幅度 3 下完全没有触发。由此不能将所有失败都归因于浮点误差。对相同种子的配对重抽保留这些例子，区间只反映该抽样设计；不同平台的约简顺序可能改变临界系统的判定。
 
 **验收。** 八个层各 32 个种子，每个种子运行四组，逐条账本不超预算。单元检查覆盖数值参照、零右端、精确特征方向、最后一个乘积越阈、非正曲率、观察器隔离、CLI 校验、重复输出保护，以及从原始日志重算主结论。
+
+## 全轨迹复核与计时口径
+
+原协议写明每个乘积后观测。V1 在每层抽取一个种子，实际保留了 32 条完整轨迹。这是原协议未登记的偏离。按审阅反馈，V2 在相同的 1,024 次求解上重跑每步观测，归档了 284,093 行，包含 1,024 个起点、282,739 个普通乘积和 330 个复算乘积。逐次非计时终点与 V1 完全一致，分层表逐字节一致。[完整压缩轨迹](verification/full-traces.csv.gz) · [核验结果](verification/full-trace-audit.json)
+
+`solver_seconds` 为循环时间扣除逐步回调，`diagnostic_seconds` 仅含逐步独立核验和写轨迹回调。两者之和为 `observed_wall_seconds`，不包含矩阵精度转换、初值准备及最终评分。V1 的整个实验计时 `measured_wall_seconds` 包括每次最终评分、矩阵生成、轨迹压缩与主要汇总，结束于稠密对照和 JSON 报告写入之前。V1 无法回推逐解最终评分时间，V2 起每次求解新增 `final_score_seconds`。完整重跑 1,024 次最终评分共约 0.017 秒，机器负载影响这个辅助指标。
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -B experiment.py --out complete-run --trace all
+OPENBLAS_NUM_THREADS=1 python -B audit.py complete-run
+```
+
+## 新种子上的预算灵敏度
+
+固定种子 32–63，按原八层构造 256 个全新系统，对每个系统以五个预算、四个策略从零重算，共 5,120 次求解。下表区间对每个预算单独解释。重复预算仍使用同一系统，极端预算间差异按整个种子配对。[补充协议](FOLLOWUP_PROTOCOL.md) · [全部预算汇总](sensitivity/budgets.csv)
+
+|乘积上限|提前成功|目标处成功|均失败|提前减目标处，百分点|95% 区间|
+|---:|---:|---:|---:|---:|---:|
+|64|32|32|224|0.00|[0.00, 0.00]|
+|128|95|96|160|−0.39|[−1.17, 0.00]|
+|256|116|128|128|−4.69|[−7.03, −2.73]|
+|500|139|159|97|−7.81|[−10.55, −5.08]|
+|1000|139|197|59|−22.66|[−26.56, −18.75]|
+
+500 次上限处的独立复现再次否证“提前策略至少多成功 5 个百分点”。64 次时 224 对都耗尽预算，样本中的配对差均为零，重抽区间也退化为零。1000 次时，有 58 对仅目标处复算成功，零对仅提前复算成功；两个策略分别仍有 32 次预算退出。把预算从 64 增至 1000，提前策略的相对成功率变化为 −22.66 个百分点，配对 95% 区间 [−26.56, −18.75]。这一观察取决于所选矩阵族、尺度和容差。不同预算的真实残差允许非单调变化。[极端预算的配对差](sensitivity/extremes.json) · [1000 次预算的逐解记录](sensitivity/cap-1000/runs.csv)
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -B sensitivity.py --out fresh-budgets
+```
+
+每个 `cap-*` 目录有逐解表、分层表、含分数和环境的 JSON，以及种子 32 的逐步轨迹。可用 `experiment.py --seed-start 32 --seeds 32 --cap 1000 --out single-budget` 单独重放一个预算。独立复核使用标量高精度累加、长双精度 Kronecker 矩阵和精确二进制有理数三种参考方法。[文献与核验](reviews/review_literature.md) · [方法审查](reviews/review_methods.md) · [精确边界复现](reviews/review_reproduction.md)

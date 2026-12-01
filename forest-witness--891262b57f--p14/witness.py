@@ -11,6 +11,10 @@ class InputError(ValueError):
     pass
 
 
+class ResourceLimit(InputError):
+    pass
+
+
 def name(value):
     return isinstance(value, str) and bool(value)
 
@@ -72,7 +76,7 @@ class Forest:
     def add(self, node, *children):
         if children not in self.families[node]:
             if self.edge_count >= 250_000:
-                raise InputError("packed family limit (250000) reached")
+                raise ResourceLimit("packed family limit (250000) reached")
             self.families[node][children] = None
             self.edge_count += 1
 
@@ -130,8 +134,43 @@ class Forest:
         return {"root": ids[root], "nodes": nodes}
 
 
-def parse(document, tokens, include_forest=False):
-    start, rules, by_lhs = grammar(document)
+def divergence(trees, counts, rules, tokens):
+    """First rule or partition disagreement along aligned preorder paths."""
+    if len(trees) < 2:
+        return None
+    left, right = trees
+    stack = [(0, 0, ())]
+    while stack:
+        i, j, path = stack.pop()
+        a, b = left[i], right[j]
+        if "token" in a:
+            continue
+        left_spans = [left[k]["span"] for k in a["children"]]
+        right_spans = [right[k]["span"] for k in b["children"]]
+        if a["rule"] != b["rule"] or left_spans != right_spans:
+            alternatives = []
+            for row, spans in ((a, left_spans), (b, right_spans)):
+                lhs, rhs = rules[row["rule"]]
+                source = [value if kind == "t" else {"ref": value} for kind, value in rhs]
+                alternatives.append({"rule": row["rule"], "source": [lhs, source],
+                                     "child_spans": spans})
+            start, end = a["span"]
+            key = ("n", a["symbol"], start, end)
+            return {"reason": "rule_choice" if a["rule"] != b["rule"] else "span_split",
+                    "symbol": a["symbol"], "span": [start, end], "tokens": tokens[start:end],
+                    "tree_path": list(path), "witness_rows": [i, j],
+                    "local_parse_count": counts[key], "alternatives": alternatives}
+        for k in reversed(range(len(a["children"]))):
+            stack.append((a["children"][k], b["children"][k], path + (k,)))
+    raise AssertionError("distinct derivation ranks yielded identical trees")
+
+
+def parse(document, tokens, include_forest=False, diagnose=False):
+    return parse_compiled(grammar(document), tokens, include_forest, diagnose)
+
+
+def parse_compiled(compiled, tokens, include_forest=False, diagnose=False, continuations=False):
+    start, rules, by_lhs = compiled
     if not isinstance(tokens, list) or any(not name(t) for t in tokens):
         raise InputError("tokens must be an array of nonempty strings")
     if len(tokens) > 128:
@@ -147,7 +186,7 @@ def parse(document, tokens, include_forest=False):
         nonlocal items
         if state not in chart[end]:
             if items >= 100_000:
-                raise InputError("chart item limit (100000) reached")
+                raise ResourceLimit("chart item limit (100000) reached")
             chart[end].add(state)
             agendas[end].append(state)
             items += 1
@@ -196,14 +235,21 @@ def parse(document, tokens, include_forest=False):
               "witnesses": [forest.witness(root, i, counts) for i in range(min(2, total))]}
     if include_forest:
         result["forest"] = forest.export(root, counts) if accepted else {"root": None, "nodes": []}
-    if not accepted:
-        pos = max(i for i, column in enumerate(chart) if column)
+    def next_tokens(pos):
         expected = set()
         for r, dot, _ in chart[pos]:
             rhs = rules[r][1]
             if dot < len(rhs) and rhs[dot][0] == "t":
                 expected.add(rhs[dot][1])
-        result["failure"] = {"position": pos, "expected_tokens": sorted(expected),
+        return sorted(expected)
+
+    if continuations:
+        result["next_tokens"] = next_tokens(n)
+    if diagnose:
+        result["divergence"] = divergence(result["witnesses"], counts, rules, tokens)
+    if not accepted:
+        pos = max(i for i, column in enumerate(chart) if column)
+        result["failure"] = {"position": pos, "expected_tokens": next_tokens(pos),
                              "could_end_here": ("n", start, 0, pos) in forest.families}
     return result
 
@@ -232,10 +278,11 @@ def main(argv=None):
     parser.add_argument("tokens", nargs="*", help="one argument per token")
     parser.add_argument("--json", action="store_true", help="emit structured output")
     parser.add_argument("--forest", action="store_true", help="include the root-reachable packed forest in JSON")
+    parser.add_argument("--diagnose", action="store_true", help="show the first local witness disagreement")
     args = parser.parse_intermixed_args(argv)
     try:
         data = json.loads(Path(args.grammar_file).read_text(encoding="utf-8"))
-        result = parse(data, args.tokens, args.forest)
+        result = parse(data, args.tokens, args.forest, args.diagnose)
     except (InputError, OSError, UnicodeError, json.JSONDecodeError, RecursionError) as e:
         print(f"input error: {e}", file=sys.stderr)
         return 2
@@ -246,6 +293,8 @@ def main(argv=None):
         print(f'{status}  parses={result["parse_count"]}  chart={result["chart_sizes"]}')
         for i, tree in enumerate(result["witnesses"], 1):
             print(f"{i}. {outline(tree)}")
+        if result.get("divergence"):
+            print(json.dumps(result["divergence"], ensure_ascii=False))
         if "failure" in result:
             print(json.dumps(result["failure"], ensure_ascii=False))
     return 0 if result["accepted"] else 1

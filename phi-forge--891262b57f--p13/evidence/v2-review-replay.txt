@@ -1,0 +1,4 @@
+verify {'verified': True, 'blocks': 4, 'definitions': 14, 'phis': 5}
+independent arithmetic+path on irreducible two-header SCC: 36/36
+verify 2 forge: edge B -> done (v.5): v.2 does not dominate this use; defined at A.code[0]; path avoiding definition: entry -> B
+run-ssa 2 forge: SSA execution exhausted fuel=2 before visiting B; recent path (including next): entry -> A -> B; rerun with a larger --fuel to extend the trace

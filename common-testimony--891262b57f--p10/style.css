@@ -10,3 +10,14 @@ main{max-width:1250px;margin:auto;padding:0 40px 30px}.heading{display:flex;alig
 
 [hidden]{display:none!important}
 @media(max-width:680px){.word{font-size:14px;padding:4px 3px}.word>span{text-align:left}.imprint{display:none}}
+
+@media(max-width:480px){
+  .folio{display:flex}.manuscript{display:contents}.views{order:0}.reading{order:1;border-top:0;border-bottom:1px solid var(--border);padding:12px}.paper{order:2}
+  .wordrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.word{min-height:44px;font-size:16px;padding:4px 7px}
+  .reading .readhead{padding-bottom:5px}.reading .registration{font-size:15px}
+  .reading .excerpt{margin-top:6px}.reading .excerpt h2{font-size:12px;margin:0 0 3px}
+  .reading .excerpt p{font-size:18px}.reading .excerpt.sm p{font-size:15px}.reading .readfoot{padding-top:8px}.reading .readfoot button{font-size:12px;padding:3px 8px}
+}
+
+#exchange{border-top:1px solid var(--border);margin-top:15px;padding:5px 0;color:var(--ink);font-size:14px}summary{cursor:pointer;width:fit-content;padding:8px 3px;font-weight:600}summary:focus-visible{outline:3px solid #b66816;outline-offset:2px}#exchange p{margin:3px 0 8px}#exchange .tools{margin:5px 0 8px}#exchange .tools button{background:var(--sheet);color:var(--ink);border-color:var(--border)}
+#exchangeinfo{color:var(--blue)}.mergepiece{margin:12px 0;padding:8px 12px;border-left:3px solid var(--border)}.mergepiece h3{font-size:13px;margin:0}.mergepiece p{font:600 21px/1.55 var(--serif);margin:5px 0;overflow-wrap:anywhere}.mergepiece small{display:block;overflow-wrap:anywhere;color:#514d42}

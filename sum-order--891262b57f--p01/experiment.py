@@ -16,7 +16,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from reduction import (FAMILIES, ORDERS, POLICIES, SPANS, base_arrays, compare,
+from reduction import (FAMILIES, ORDERS, POLICIES, SPANS, TINY_RULES, base_arrays, compare,
                        distance, exact_units, permutation, round_units,
                        run_policy, split)
 
@@ -76,8 +76,8 @@ def infer(diffs, replicates, count):
     return result, decision
 
 
-def measure():
-    vals = base_arrays(64, 0)["concentrated"]
+def measure(tiny_rule):
+    vals = base_arrays(64, 0, tiny_rule)["concentrated"]
     blocks = split(vals, 32, 4)
     timings = {p: [] for p in POLICIES}
     rng = random.Random(721)
@@ -95,7 +95,7 @@ def measure():
             "samples": timings, "median": {p: statistics.median(v) for p, v in timings.items()}}
 
 
-def study(directory, count, reps):
+def study(directory, count, reps, tiny_rule="below-floor"):
     if not 1 <= count <= 10000 or not 2 <= reps <= 100000:
         raise ValueError("种子数须在 1..10000，bootstrap 次数须在 2..100000")
     if directory.exists():
@@ -103,7 +103,7 @@ def study(directory, count, reps):
     directory.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(dir=directory.parent, prefix=".sum-trial-"))
     try:
-        run_schema(tmp, count, reps)
+        run_schema(tmp, count, reps, tiny_rule)
         if directory.exists():
             raise ValueError("输出目录已被其他运行占用")
         os.rename(tmp, directory)
@@ -112,7 +112,7 @@ def study(directory, count, reps):
             shutil.rmtree(tmp)
 
 
-def run_schema(dest, count, reps):
+def run_schema(dest, count, reps, tiny_rule):
     hit_counts = {}
     diffs = {p: {s: [0]*count for s in SPANS} for p in ("mass", "uniform")}
     examples = {}
@@ -127,7 +127,7 @@ def run_schema(dest, count, reps):
                                  "ratio_blocks", "mass_blocks", "uniform_blocks"])
                 for span in SPANS:
                     for seed in range(count):
-                        arrays = base_arrays(span, seed)
+                        arrays = base_arrays(span, seed, tiny_rule)
                         for family, values in arrays.items():
                             ref = round_units(exact_units(values))
                             for order in ORDERS:
@@ -177,7 +177,9 @@ def run_schema(dest, count, reps):
                "observed_result_zero_sign": zero_sign,
                "counterexamples": examples}
     (dest / "summary.json").write_text(as_json(summary))
-    (dest / "timings.json").write_text(as_json(measure()))
+    (dest / "timings.json").write_text(as_json(measure(tiny_rule)))
+    (dest / "protocol.json").write_text(as_json({"tiny_rule": tiny_rule, "samples_per_span": count,
+                                                 "bootstrap_replicates": reps}))
 
 
 def main():
@@ -192,6 +194,9 @@ def main():
     case_cmd.add_argument("--span", type=int, choices=SPANS, required=True)
     case_cmd.add_argument("--seed", type=int, required=True)
     case_cmd.add_argument("--order", choices=ORDERS, default="original")
+    for cmd in (case_cmd, study_cmd):
+        cmd.add_argument("--tiny-rule", choices=TINY_RULES, default="below-floor",
+                         help="below-floor 重现 V1；relative-20 按普通抽样再右移 20 位")
     custom = sub.add_parser("input", help="分析自定义 JSON 数组，路径 - 表示标准输入")
     custom.add_argument("path", type=Path)
     custom.add_argument("--blocks", type=int, default=32)
@@ -201,12 +206,13 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "study":
-            study(args.out, args.samples, args.bootstrap)
+            study(args.out, args.samples, args.bootstrap, args.tiny_rule)
             print(args.out / "summary.json")
             return
         if args.command == "case":
-            vals = base_arrays(args.span, args.seed)[args.family]
+            vals = base_arrays(args.span, args.seed, args.tiny_rule)[args.family]
             result = individual(vals, 32, 4, args.order, *seeds(args.span, args.seed, args.order))
+            result["tiny_rule"] = args.tiny_rule
         else:
             result = individual(parse_values(args.path), args.blocks, args.budget,
                                 args.order, args.seed, args.seed)

@@ -13,3 +13,24 @@
 文献及 README 待其独立提交。
 
 **独立背景文献。** 已读 Garland 与 Heckbert 的作者页和论文摘要，证实二次误差与逐步顶点对收缩已有原始研究。另核对 Microsoft Research 的 Silhouette Clipping，已有工作利用给定视角的原模型轮廓改善粗网格渲染。当前“固定几何、固定锁点、评估未参与投票的视点”是具体实验问题。[Garland 与 Heckbert](https://www.cs.cmu.edu/~garland/quadrics/) · [Silhouette Clipping](https://www.microsoft.com/en-us/research/publication/silhouette-clipping/)
+
+## 独立终审 · 2026-12-01 · 通过
+
+R1 复核提交 `efcdd596e4351cc03fce1030203e28e9b51252a7`，用 Git 对象重建新旧两套独立目录。在 `c9db846` 与新版分别执行同一 braid-1 单例。旧版 free 行的种子 20261201、表面均值 0.00940773518，与基准不同；新版返回基准的种子 20261202、均值 0.00939419435。新版正文明确解释三对镜像轮廓与六次可见顶点投票。R1-P03-1、R1-P03-2 均已关闭。
+
+重新运行三组相机迁移，cameras.json、meshes.csv、views.csv 和 result.json 与发布版逐字节一致，36 个 OBJ 中的成员内容也完全一致。独立探针按每实例 24 个视图重算组别，核对每个导出模型面数及每个顶点集合的交并比。相对无锁改善分别为 +0.19893%、−3.69369%、+0.51478%，退化 7、9、6 例。braid-1 的 31° 锁点为 1/191/369，误差 5.63156 px，比无锁 5.40769 px 大；67° 的三点均不同，误差 4.87562 px。样本内所选旋转的差异不能推出任意相机布局的优劣。
+
+独立下载并重算 README 三份源码的 Git SHA：meshoptimizer `92763589` 第 478、541 行含逐顶点锁和简化接口，libigl `b1332d30` 第 16、81 行含 quadric 与折叠成本回调，Open3D `8fc0083b` 第 35、37 行含 cast_rays 与 t_hit。Lindstrom、Turk 的作者版原文以候选简化的图像差异衡量折叠成本，与本项目一次性选锁的区分准确。作者服务器对本机直接请求返回 403，作者 PDF 正文可由网页检索工具打开。[meshoptimizer](https://api.github.com/repos/zeux/meshoptimizer/git/blobs/92763589fb934252708d7b17b7e734303525e924) · [libigl](https://api.github.com/repos/libigl/libigl/git/blobs/b1332d30a4e1510ac5f47881a6e12d03258f6fcf) · [Open3D](https://api.github.com/repos/isl-org/Open3D/git/blobs/8fc0083bb645673587d544ea5d18a077f50cbf68) · [作者论文](https://faculty.cc.gatech.edu/~turk/my_papers/image_simp_tog2000.pdf)
+
+终审签署：独立审阅 R1。以下单例命令也可分别在两个指定版本的项目目录执行，用 meshes.csv 的 sample_seed 和 surface 直接观察修正。
+
+```sh
+work=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1
+python -B silhouette.py compare --family braid --variant 1 --out "$work/braid"
+python -B transfer.py --out "$work/transfer"
+cmp transfer-evidence/views.csv "$work/transfer/views.csv"
+cmp transfer-evidence/meshes.csv "$work/transfer/meshes.csv"
+cmp transfer-evidence/result.json "$work/transfer/result.json"
+python -B reviews/P03-probe.py
+```

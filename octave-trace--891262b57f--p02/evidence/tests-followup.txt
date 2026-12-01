@@ -1,0 +1,20 @@
+test_common_range_and_nyquist_boundary (test_followup.DiagnosticsTests.test_common_range_and_nyquist_boundary) ... ok
+test_diagnostic_rows_link_to_original_support_and_probability (test_followup.DiagnosticsTests.test_diagnostic_rows_link_to_original_support_and_probability) ... ok
+test_frozen_identity_and_tamper (test_followup.ShiftTests.test_frozen_identity_and_tamper) ... ok
+test_noise_pair_rms_and_spectrum (test_followup.ShiftTests.test_noise_pair_rms_and_spectrum) ... ok
+test_shift_scores_and_pair_coverage (test_followup.ShiftTests.test_shift_scores_and_pair_coverage) ... ok
+test_demo_roundtrip_no_overwrite (test_study.ArtifactTests.test_demo_roundtrip_no_overwrite) ... ok
+test_scores_and_interval_from_raw_rows (test_study.ArtifactTests.test_scores_and_interval_from_raw_rows) ... ok
+test_streaming_boundary_and_invalid_pcm (test_study.ArtifactTests.test_streaming_boundary_and_invalid_pcm) ... ok
+test_constant_training_and_separation (test_study.PitchTests.test_constant_training_and_separation) ... ok
+test_control_preserves_joint_clip_structure (test_study.PitchTests.test_control_preserves_joint_clip_structure) ... ok
+test_data_reconstruction (test_study.PitchTests.test_data_reconstruction) ... ok
+test_event_definition (test_study.PitchTests.test_event_definition) ... ok
+test_silence_and_invalid (test_study.PitchTests.test_silence_and_invalid) ... ok
+test_test_labels_cannot_change_selection (test_study.PitchTests.test_test_labels_cannot_change_selection) ... ok
+test_trailing_frames_and_frequency (test_study.PitchTests.test_trailing_frames_and_frequency) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.572s
+
+OK

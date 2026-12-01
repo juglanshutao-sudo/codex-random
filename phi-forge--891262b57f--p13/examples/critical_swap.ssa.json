@@ -1,0 +1,19 @@
+{
+  "kind": "ssa", "entry": "entry", "params": ["a.0", "b.0", "n.0"],
+  "blocks": {
+    "entry": {"phi": {}, "code": [], "term": ["jmp", "head"]},
+    "head": {
+      "phi": {
+        "a.1": {"entry": "a.0", "head": "b.1"},
+        "b.1": {"entry": "b.0", "head": "a.1"},
+        "n.1": {"entry": "n.0", "head": "n.2"}
+      },
+      "code": [["again.0", "lt", 0, "n.1"], ["n.2", "sub", "n.1", 1]],
+      "term": ["br", "again.0", "head", "done"]
+    },
+    "done": {
+      "phi": {}, "code": [["v.0", "mul", "a.1", 100], ["v.1", "add", "v.0", "b.1"]],
+      "term": ["ret", "v.1"]
+    }
+  }
+}

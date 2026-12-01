@@ -46,3 +46,24 @@ j=json.loads((dest/'summary.json').read_text()); print('20-bit-only sensitivity'
 ```
 
 </details>
+
+## 最终独立复核 · 2026-12-01
+
+复核提交 `efcdd596e4351cc03fce1030203e28e9b51252a7`，审查人 `/root/review_reproduction`，未参与实现。分别按 Git 树哈希核验、提取此提交四个项目共 144 个 blob，在干净的项目工作副本运行下述命令。运行目录应为对应项目根目录，输出目录须尚未存在。复核环境沿用本报告前列版本。
+
+重新读取旧提交的冻结文本与生成函数后，在隔离的旧工作副本上生成集中布局 span=16、seed=0。用 Fraction 独立求全和，旧实现的真值为 `0x1.066512479f30cp+4`，只将额外位移改为 20 的字面解释为 `0x1.066513785e8dep+4`。两种分布可以在同一个最小案例中辨别。新版 EXTENSION.md 保留旧协议，明确列出 e−s−20 和 e−20 的指数区间、复核意见与作者已知敏感性结果的时间顺序。
+
+```sh
+python -B experiment.py study --tiny-rule below-floor --out rerun
+python -B experiment.py study --tiny-rule relative-20 --out rerun-literal
+python -B diagnose.py --source rerun --tiny-rule below-floor --out rerun-audit-floor
+python -B diagnose.py --source rerun-literal --tiny-rule relative-20 --out rerun-audit-relative
+python -B -m unittest -v
+python -B reviews/reproduction_probe.py
+```
+
+两套主观察、主汇总、误差分解原始行与分解汇总同发布文件逐字节相同。字面解释的两项收益为 −0.78125、+0.06510417 个百分点，区间与我在旧程序中独立改变单个参数所测相同。两种读法都驳回 5 点门槛。12 项自测通过。
+
+探针将输入的每个 binary64 转成精确 Fraction，独立累加，再从每行已经导出的十六进制误差项重算最终偏差、五层误差的合并以及理想合并结果，共 15,360/15,360 行精确相等。消去比策略在 below-floor 下有 315 次“精确合并能命中、实际树错失”和 91 次反向恢复，在 relative-20 下相应为 345 和 74。损失和恢复均存在，因此这一干预的净收益不能直接视为某一种误差的发生次数。
+
+**最终判定：通过，V1 预注册歧义已充分披露并通过独立复算。** 误差分解属于所生成案例的事后解释，尚不足以预测其他输入或合并树。

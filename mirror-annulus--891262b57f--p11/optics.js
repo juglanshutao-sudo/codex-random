@@ -8,16 +8,16 @@ const Optics = (() => {
     return x>=7 && x<=203 && y>=37 && y<=241;
   }
   // Cast an eye ray through the front tangent plane, reflect at the closest wall.
-  function trace(x,z,g) {
+  function trace(x,z,g,eyeX=0) {
     const {radius:r,height:h,distance:d,eye:e}=g;
-    const dx=x, dy=d-r, dz=z-e;
-    const a=dx*dx+dy*dy, b=-d*dy, c=d*d-r*r;
+    const dx=x-eyeX, dy=d-r, dz=z-e;
+    const a=dx*dx+dy*dy, b=eyeX*dx-d*dy, c=eyeX*eyeX+d*d-r*r;
     const disc=b*b-a*c;
     if(disc < -1e-10*a*r*r) return {status:'miss'};
     if(disc <= 1e-10*a*r*r) return {status:'grazing'};
     const t=(-b-Math.sqrt(disc))/a;
     if(t<=0) return {status:'miss'};
-    const mx=t*dx, my=-d+t*dy, mz=e+t*dz;
+    const mx=eyeX+t*dx, my=-d+t*dy, mz=e+t*dz;
     if(mz<=0 || mz>h) return {status:'height'};
     if(dz>=-1e-9) return {status:'horizon'};
     const nx=mx/r, ny=my/r, dot=dx*nx+dy*ny;

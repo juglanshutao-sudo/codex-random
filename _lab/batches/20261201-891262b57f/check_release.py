@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
 
-def check(complete):
+def check(complete, remote_ref=None):
     problems = []
     projects = {}
     owners = set()
@@ -23,6 +23,10 @@ def check(complete):
             problems.append(f'{slot}: duplicate slot or owner')
         projects[slot] = data
         owners.add(data['owner'])
+        if remote_ref:
+            comparison = subprocess.run(['git','-C',str(ROOT),'diff','--quiet','HEAD',remote_ref,'--',data['path']])
+            if comparison.returncode:
+                problems.append(f'{slot}: remote project differs or reference is unavailable')
         if data['project_id'] != f'{HERE.name}-{slot}' or data['path'] != meta.parent.name:
             problems.append(f'{slot}: invalid identity')
         for name in ('review', 'demo', 'evidence'):
@@ -43,7 +47,7 @@ def check(complete):
             for r in reviewers:
                 if not (meta.parent/r['report']).is_file() or not r.get('verified_revision'):
                     problems.append(f'{slot}: missing review evidence')
-            if data.get('status') != '已完成':
+            if data.get('status') != '研发与独立评审通过':
                 problems.append(f'{slot}: status {data.get("status")}')
             ref = data.get('validated_code')
             if ref and subprocess.run(['git','-C',str(ROOT),'cat-file','-e',f'{ref}^{{commit}}'], capture_output=True).returncode:
@@ -61,7 +65,9 @@ def check(complete):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--complete', action='store_true')
-    errors = check(parser.parse_args().complete)
+    parser.add_argument('--remote-ref', help='also compare each source tree to a freshly fetched delivery reference')
+    args = parser.parse_args()
+    errors = check(args.complete, args.remote_ref)
     if errors:
         raise SystemExit('\n'.join(errors))
     print('Batch identity, paths and applicable evidence checks passed.')

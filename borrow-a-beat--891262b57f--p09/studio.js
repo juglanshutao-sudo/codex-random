@@ -2,7 +2,7 @@
   'use strict';
   const $=id=>document.getElementById(id), key='borrow-a-beat:v1';
   let score=Beat.initial(), bar=0, composing=false, undo=[], redo=[], noticeTimer;
-  let context, source, raf, generation=0, playing=false;
+  let context, source, raf, generation=0, playing=null;
   function message(text) {
     clearTimeout(noticeTimer);
     $('notice').textContent=text;
@@ -19,7 +19,10 @@
   function stop() {
     generation++;
     if(source) { source.onended=null; try {source.stop();} catch {} source.disconnect(); source=null; }
-    cancelAnimationFrame(raf); playing=false;
+    cancelAnimationFrame(raf); playing=null;
+    $('relay-play').textContent='▶ 开始接替';
+    document.querySelectorAll('.passes li').forEach(el=>el.removeAttribute('aria-current'));
+    $('relay-status').textContent='';
     document.querySelectorAll('.playing').forEach(el=>el.classList.remove('playing'));
     $('play').textContent='▶ 试听'; $('clock').textContent='就绪 · 四拍预备';
   }
@@ -43,7 +46,7 @@
     const g=canvas.getContext('2d');g.scale(dpr,dpr);
     g.fillStyle='#282a29';g.fillRect(0,0,width,height);
     const stripe=height*.068, dx=width/18, left=dx*1.25;
-    const upper=height*.32, lower=height*.69;
+    const pathY = (voice, owner) => height * (voice==='A' ? (owner==='A' ? .26 : .80) : (owner==='B' ? .52 : .76));
     g.lineWidth=1;
     for(let i=0;i<16;i++) {
       const x=left+dx*i;
@@ -52,21 +55,20 @@
     }
     const owners=[...score.bars[bar]], hits=owners.map((c,i)=>({c,i})).filter(n=>n.c!=='-');
     for(const [v,color] of [['A','#f47b51'],['B','#e2dfa5']]) {
-      const home=upper, away=lower;
       for(let layer=0;layer<3;layer++) {
         const off=(layer-1)*stripe*.48;
         g.strokeStyle=color;g.lineWidth=Math.max(1.4,stripe*.24);g.beginPath();
-        let py=(hits[0].c===v?home:away)+off, px=-10;
+        let py=pathY(v,hits[0].c)+off, px=-10;
         g.moveTo(px,py);
         for(const n of hits) {
-          const x=left+n.i*dx, y=(n.c===v?home:away)+off;
+          const x=left+n.i*dx, y=pathY(v,n.c)+off;
           g.bezierCurveTo(px+(x-px)*.5,py,px+(x-px)*.5,y,x,y);px=x;py=y;
         }
         g.lineTo(width+10,py);g.stroke();
       }
     }
     for(const n of hits) {
-      const x=left+n.i*dx,y=n.c==='A'?upper:lower;
+      const x=left+n.i*dx,y=pathY(n.c,n.c);
       g.fillStyle=n.c==='A'?'#f47b51':'#282a29';g.strokeStyle='#e2dfa5';g.lineWidth=2;
       g.beginPath();
       if(n.c==='A') {g.arc(x,y,stripe*.69,0,Math.PI*2);g.fill();}
@@ -113,7 +115,7 @@
     $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
     const st=Beat.stats(score);
     $('verify').textContent='全曲 '+st.count+' 击 = 甲 '+st.a+' + 乙 '+st.b+'。重叠 '+st.overlap+'，遗漏 '+st.missing+'。';
-    art();
+    updateEntry();art();
   }
   $('assign').onclick=()=>{stop();composing=false;draw();};
   $('compose').onclick=()=>{stop();composing=true;draw();};
@@ -127,26 +129,45 @@
   for(const [i,name] of ['A','B'].entries()) $('voice-'+name).onchange=()=>{
     const voices=[...score.voices];voices[i]=$('voice-'+name).value;commit({...score,voices});
   };
+  function updateEntry() {
+    const voice=$('relay-voice').value, part=voice==='A'?'甲':'乙', slot=score.bars[bar].indexOf(voice);
+    const where=['正拍','e','&','a'][slot%4];
+    $('relay-entry').textContent='《'+Beat.titles[bar]+'》 · '+score.bpm+' BPM · '+part+
+      (slot<0?'在这段整小节休止，跟随搭档默数四拍。':'每轮第一击在第 '+(Math.floor(slot/4)+1)+' 拍 '+where+'（第 '+(slot+1)+' 格）。');
+  }
   $('scope').onchange=stop;$('track').onchange=stop;
-  $('play').onclick=async()=>{
-    if(playing){stop();return;}
-    const token=++generation;
+  $('relay-voice').onchange=()=>{stop();updateEntry();};
+  $('play').onclick=()=>play('audition');
+  $('relay-play').onclick=()=>play('relay');
+  async function play(mode) {
+    if(playing===mode){stop();return;}
+    stop();
+    const token=++generation, isRelay=mode==='relay';
     try {
       context??=new (window.AudioContext||window.webkitAudioContext)();
-      playing=true; $('play').textContent='■ 停止'; await context.resume();
+      playing=mode;
+      $(isRelay?'relay-play':'play').textContent='■ 停止';
+      if(isRelay)$('relay-status').textContent='预备四拍。';
+      await context.resume();
       if(token!==generation)return;
-      const bars=$('scope').value==='one'?[bar]:[0,1,2,3], track=$('track').value;
-      const {a,b}=Beat.render(score,bars), channels=track==='duet'?[a,b]:track==='A'?[a]:[b];
-      const buffer=context.createBuffer(channels.length,a.length,Beat.rate);
+      const bars=isRelay?Array(4).fill(bar):$('scope').value==='one'?[bar]:[0,1,2,3];
+      const track=isRelay?'duet':$('track').value;
+      const result=isRelay?Beat.practice(score,bar,$('relay-voice').value):Beat.render(score,bars);
+      const channels=track==='duet'?[result.a,result.b]:track==='A'?[result.a]:[result.b];
+      const buffer=context.createBuffer(channels.length,result.a.length,Beat.rate);
       channels.forEach((data,ch)=>{
         const plane=buffer.getChannelData(ch);
         for(let i=0;i<data.length;i++)plane[i]=data[i]/32768;
       });
       source=context.createBufferSource();source.buffer=buffer;source.connect(context.destination);
       const start=context.currentTime+.035, step=60/(4*score.bpm);
-      source.onended=()=>{if(token===generation)stop();};
+      source.onended=()=>{
+        if(token!==generation)return;
+        stop();
+        if(isRelay)$('relay-status').textContent='四轮练习结束。';
+      };
       source.start(start);
-      let lastTick=-1;
+      let lastTick=-1,lastPass=-1;
       function advance() {
         if(token!==generation)return;
         const tick=Math.max(0,Math.floor((context.currentTime-start)/step));
@@ -154,10 +175,17 @@
           document.querySelectorAll('.playing').forEach(el=>el.classList.remove('playing'));
           if(tick<16) $('clock').textContent='预备　'+(1+Math.floor(tick/4))+' / 4';
           else if(tick<16*(1+bars.length)) {
-            const n=tick-16,activeBar=bars[Math.floor(n/16)];
+            const n=tick-16, pass=Math.floor(n/16),activeBar=bars[pass];
             if(activeBar!==bar){bar=activeBar;draw();}
             $('s'+n%16).classList.add('playing');
             $('clock').textContent=Beat.titles[bar]+' · 第 '+(1+Math.floor(n%16/4))+' 拍';
+            if(isRelay && pass!==lastPass) {
+              document.querySelectorAll('.passes li').forEach((el,i)=>{
+                if(i===pass)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+              });
+              $('relay-status').textContent='第 '+(pass+1)+' 轮 · '+result.plan.passes[pass].name;
+              lastPass=pass;
+            }
           }
           lastTick=tick;
         }
@@ -165,7 +193,7 @@
       }
       advance();
     } catch {if(token===generation){stop();message('音频未能启动。可下载排练包试听或重新播放。');}}
-  };
+  }
   function save(data,name,type) {
     const link=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));
     link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
@@ -174,6 +202,13 @@
   $('download').onclick=()=>{
     try {save(Beat.pack(score),'borrow-a-beat-'+score.bpm+'.zip','application/zip');message('排练包已生成，四段音轨采用同一起拍。');}
     catch {message('生成排练包失败，可先存谱再重试。');}
+  };
+  $('relay-save').onclick=()=>{
+    try {
+      const voice=$('relay-voice').value;
+      save(Beat.practicePack(score,bar,voice),'relay-'+(bar+1)+'-'+voice+'-'+score.bpm+'.zip','application/zip');
+      message('已导出四轮练习 WAV、逐击时间表和进入指引。');
+    } catch {message('练习导出失败，可先存谱再重试。');}
   };
   $('save').onclick=()=>save(JSON.stringify(score,null,2),'composition.json','application/json');
   $('import').onclick=()=>$('infile').click();

@@ -39,11 +39,11 @@ const Folio = (() => {
     return clone({format:sample.format, title:raw.title.trim(), roles:raw.roles.map(x=>x.trim()),
       lines:raw.lines,marks:raw.marks.map(ids=>ids.slice().sort((a,b)=>a-b))});
   }
-  function positions(doc){
+  function positions(doc,columns=6){
     const cells=[]; let row=0;
     for(const line of doc.lines){
-      line.forEach((word,i)=>cells.push({id:cells.length, word, row:row+Math.floor(i/6), col:i%6}));
-      row+=Math.ceil(line.length/6);
+      line.forEach((word,i)=>cells.push({id:cells.length, word, row:row+Math.floor(i/columns), col:i%columns}));
+      row+=Math.ceil(line.length/columns);
     }
     return cells;
   }
@@ -61,6 +61,34 @@ const Folio = (() => {
       ...sets.flatMap((ids,i)=>[[...doc.roles,"共同底稿"][i],reading(doc,ids)||"〔空〕",
         "词位 "+(ids.map(n=>n+1).join("、")||"无"),""])].join("\n");
   }
-  return {sample,validate,positions,subsets,reading,transcript,clone};
+  function blankCopy(doc){
+    return validate({...doc,marks:[[],[]]});
+  }
+  const roleFormat="common-testimony/role/1";
+  function roleFile(doc,side){
+    if(side!==0&&side!==1)throw Error("请先打开自己的圈词页。");
+    const {title,roles,lines,marks}=validate(doc);
+    return {format:roleFormat,mother:{title,roles,lines},side,positions:marks[side]};
+  }
+  function mergeRole(doc,file,reader){
+    if(!file||file.format!==roleFormat)throw Error("请选择单人稿 JSON。完整稿请用「重开作品」。");
+    if(reader!==0&&reader!==1)throw Error("请先打开自己的圈词页。");
+    const {side,mother,positions}=file;
+    if(side!==0&&side!==1)throw Error("角色编号无效。");
+    if(side===reader)throw Error("这是当前角色的稿件。请在另一角色的圈词页接收。");
+    if(!mother||typeof mother!=="object")throw Error("单人稿缺少母文。");
+    const marks=[[],[]];marks[side]=positions;
+    const incoming=validate({format:sample.format,title:mother.title,roles:mother.roles,lines:mother.lines,marks});
+    const current=validate(doc);
+    // Compare the entire supplied identity. Identical visible text with new word
+    // boundaries or new line breaks represents a different physical manuscript.
+    if(JSON.stringify(incoming.lines)!==JSON.stringify(current.lines))
+      throw Error("母文词格或分行不同。请重开共同的空白母文，再接收这份稿。");
+    if(incoming.title!==current.title||JSON.stringify(incoming.roles)!==JSON.stringify(current.roles))
+      throw Error("作品标题或角色立场不同。请核对共同母文的版本。");
+    current.marks[side]=incoming.marks[side];
+    return current;
+  }
+  return {sample,validate,positions,subsets,reading,transcript,clone,blankCopy,roleFile,mergeRole};
 })();
 if (typeof module !== "undefined") module.exports=Folio;

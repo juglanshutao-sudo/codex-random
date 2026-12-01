@@ -23,3 +23,25 @@ python browser_check.py evidence/lost-liga/proof.html /tmp/proof-screens
 ## 待复访
 
 V1 供独立评审。后续可针对具有真实复杂表的大字库验证结果，并让发布人员能从锚点报告读出偏移量与受影响的具体 glyph。客户现场、跨引擎、混排页与不同光栅器的覆盖目前没有实测。
+
+## V2 · 截断输入的退出状态
+
+独立审查在 V1 提交 `7a392e184db5d024fac668ad84e8b4296b7b9ada` 上识别出 CLI 合同缺口。发版复制若只传到第 50、300 或 700 字节，解析库解码表目录或读表时抛出异常，旧程序退出 1 且没有报告。7 字节样本此前已正确退出 2。针对 TTF 与 WOFF 各四个长度建立回归用例，在修复前执行，新用例复现 6 个失败。
+
+修订 audit.py 的字体容器入口。解析 SFNT 前逐项核对表目录、偏移与长度；WOFF/WOFF2 核对头及声明总字节数，发现截断时指出字体、所缺的表或所需长度。避免捕获整个程序的断言，也不将内部计算错误换成输入诊断。修复后 8 种截断均退出 2、无堆栈与产物。9 项单元测试通过，原有两种内容判定仍由公共 CLI 对照验证。[8 次实际失败分类](evidence/v2/truncation.json) · [单元测试](evidence/v2/tests.txt)
+
+## V3 · 在真实发布字库中定位差异幅度
+
+审查截图发现 HTML 只能读出“前移变化”，无法看到变化量。report.py 现在从对应逻辑区间两侧的塑形记录提取数据：显示区间总前移和有对应位置的输出字形 x/y 偏移，均给出原值、交付值和差。连字拆开导致字形数不同，报告只给区间前移，不为某个字形虚构一对一对应。数值显示到五位小数，精确 em 分数保留于鼠标提示和 JSON。增加了两项指标回归用例。
+
+另以 6,253 字形的正式 DejaVu Sans 2.37 及 8 条可编辑样文建立五种文字的发布演练。release_study.py 构造四种布局配置的 WOFF 交付包，逐一从公共 CLI 塑形，输出各自的原始报告和字库供复查。保留功能全通过；删连字、删 mark/mkmk、合并删除分别阻断 1、3、4 行。两个首次独立生成的 summary.json 一致；正式 UI 再运行实测为 8→4→8，桌面及手机均可展开数值，无水平溢出。实际打开两张截图查验，窄屏将差量换到下一行，左右校样仍同尺度。V1 证据保留原件。[正式图版](evidence/v3/proof.html) · [原始输出](evidence/v3/report.json) · [桌面截图](evidence/v3/screens/desktop.png) · [窄屏截图](evidence/v3/screens/narrow.png) · [行为记录](evidence/v3/screens/result.json)
+
+实际复验入口如下。前两项无需浏览器，第三项需 Chromium 及 Playwright。运行代码已携带原字体许可和压缩包。
+
+```sh
+python -B -m unittest -v
+python -B release_study.py ./new-release-run
+python -B browser_check.py evidence/v3/proof.html /tmp/release-screens
+```
+
+剩余边界为客户现场、垂直排版、段落 bidi、可变字体与光栅结果；本次证据对应单一字体版本、引擎及给定样文。独立 V1 审查者与实现者身份见 reviews/，V2/V3 的此处记录属于作者复测。

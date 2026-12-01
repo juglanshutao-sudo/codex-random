@@ -8,6 +8,7 @@ import os
 from fractions import Fraction
 from pathlib import Path
 import re
+import struct
 import sys
 from tempfile import TemporaryDirectory
 from contextlib import ExitStack
@@ -78,10 +79,32 @@ class OutlinePen(BasePen):
         self.contours.append(canonical_cycle(self.segments))
 
 
+def check_container(raw, filename):
+    """Check declared byte ranges before fontTools lazily reads individual tables."""
+    def require_size(size, field):
+        if size > len(raw):
+            raise ValueError(f'{filename}: truncated {field} (need {size} bytes, got {len(raw)})')
+
+    require_size(12, 'font header')
+    signature = raw[:4]
+    if signature in (b'wOFF', b'wOF2'):
+        require_size(44 if signature == b'wOFF' else 48, 'web font header')
+        declared_length = int.from_bytes(raw[8:12], 'big')
+        if declared_length != len(raw):
+            raise ValueError(f'{filename}: web font declares {declared_length} bytes, got {len(raw)}')
+    elif signature in (b'\x00\x01\x00\x00', b'true', b'OTTO', b'typ1'):
+        count = int.from_bytes(raw[4:6], 'big')
+        end = 12 + 16 * count
+        require_size(end, 'table directory')
+        for tag, _, offset, length in struct.iter_unpack('>4sIII', raw[12:end]):
+            require_size(offset + length, f'{tag.decode("ascii", "replace")} table')
+
+
 class Font:
     def __init__(self,path,hb,stack):
         self.path=Path(path)
         raw=self.path.read_bytes()
+        check_container(raw, self.path.name)
         self.sha=hashlib.sha256(raw).hexdigest()
         self.tt=stack.enter_context(TTFont(io.BytesIO(raw),recalcTimestamp=False))
         unsupported=set(self.tt.keys()) & {'fvar','COLR','CBDT','sbix','SVG ','EBDT'}

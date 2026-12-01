@@ -11,7 +11,7 @@ EX = ROOT / "examples"
 
 
 def call(manifest, profiles, output):
-    return subprocess.run([sys.executable, str(ROOT / "ledger.py"), str(manifest), str(profiles), str(output)],
+    return subprocess.run([sys.executable, "-B", str(ROOT / "ledger.py"), str(manifest), str(profiles), str(output)],
                           capture_output=True, text=True)
 
 

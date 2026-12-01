@@ -11,7 +11,7 @@
   "core_mechanism": "以多视角投影约束几何简化，在留出视角比较轮廓误差",
   "inputs_outputs": "程序网格、视点和目标预算 → 简化模型、保留及未见视角的误差",
   "owner": "/root/p03",
-  "status": "独立复验中",
+  "status": "研发与独立评审通过",
   "exploration": true,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P03/1",
@@ -19,6 +19,27 @@
   "version": "V3",
   "validated_code": "35fdaf43cbdd9d82bfdf06eb3158cace3888359f",
   "demo": "evidence/example.png",
-  "evidence": "transfer-evidence",
-  "run": "OPENBLAS_NUM_THREADS=1 python -B silhouette.py bench --out results"
+  "evidence": "transfer-evidence/meshes.csv",
+  "run": "OPENBLAS_NUM_THREADS=1 python -B silhouette.py bench --out results",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_literature",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_literature.md"
+    },
+    {
+      "reviewer": "/root/review_methods",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "reviewer": "/root/review_reproduction",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_reproduction.md"
+    }
+  ],
+  "research_qualified": true,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/35fdaf43cbdd9d82bfdf06eb3158cace3888359f/outline-budget--891262b57f--p03"
 }

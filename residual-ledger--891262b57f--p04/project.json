@@ -11,14 +11,35 @@
   "core_mechanism": "为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算",
   "inputs_outputs": "受控条件数正定矩阵 → 同预算轨迹与错误成功判定",
   "owner": "/root/p04",
-  "status": "独立评审中",
+  "status": "研发与独立评审通过",
   "exploration": true,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P04/1",
   "claim_sequence": 148,
-  "version": "V1",
-  "validated_code": "51662bdf24381ff45941391a22750e950eb15d7b",
+  "version": "V3",
+  "validated_code": "efcdd596e4351cc03fce1030203e28e9b51252a7",
   "demo": "evidence/overview.png",
-  "evidence": "evidence/report.json",
-  "run": "OPENBLAS_NUM_THREADS=1 python -B experiment.py --out results"
+  "evidence": "sensitivity/budgets.csv",
+  "run": "OPENBLAS_NUM_THREADS=1 python -B experiment.py --out results",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_literature",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_literature.md"
+    },
+    {
+      "reviewer": "/root/review_methods",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "reviewer": "/root/review_reproduction",
+      "verified_revision": "efcdd596e4351cc03fce1030203e28e9b51252a7",
+      "report": "reviews/review_reproduction.md"
+    }
+  ],
+  "research_qualified": true,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/efcdd596e4351cc03fce1030203e28e9b51252a7/residual-ledger--891262b57f--p04"
 }

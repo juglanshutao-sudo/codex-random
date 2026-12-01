@@ -68,21 +68,44 @@
     soundCache.set(name,data);
     return data;
   }
-  function render(s,bars=[0,1,2,3]) {
+  function render(s,bars=[0,1,2,3], rehearsal=null) {
     const notes=events(s,bars), size=frame(s.bpm,16*(bars.length+1));
     const a=new Int16Array(size), b=new Int16Array(size);
-    function strike(track,offset,name,gain=1) {
+    function strike(track,offset,name,gain=1,end=track.length) {
       const drum=sample(name);
-      for(let i=0;i<drum.length && offset+i<track.length;i++)
+      for(let i=0;i<drum.length && offset+i<end;i++)
         track[offset+i]=Math.max(-32768,Math.min(32767,track[offset+i]+Math.round(gain*drum[i])));
     }
     for(let i=0;i<4;i++) for(const track of [a,b])
       strike(track,frame(s.bpm,4*i),i?'click':'down',.52);
     for(const n of notes) {
       const first=n.owner==='A';
-      strike(first?a:b,n.frame,s.voices[first?0:1],n.slot%4===0?1:.82);
+      let gain=n.slot%4===0?1:.82, end=size;
+      if(rehearsal && n.owner===rehearsal.voice) {
+        const pass=Math.floor(n.tick/16)-1;
+        gain*=rehearsal.passes[pass].gain;
+        end=frame(s.bpm,16*(pass+2));
+      }
+      if(gain)strike(first?a:b,n.frame,s.voices[first?0:1],gain,end);
     }
     return {a,b,notes};
+  }
+  const passNames=['听示范','轻声跟奏','接替演奏','合奏校对'];
+  const passGains=[1,.25,0,1];
+  function practicePlan(s,bar,voice) {
+    clean(s);
+    if(!Number.isInteger(bar)||bar<0||bar>3||!['A','B'].includes(voice))throw new Error('请选择乐段和练习声部。');
+    const first=s.bars[bar].indexOf(voice);
+    const passes=passNames.map((name,i)=>{
+      const tick=16*(i+1);
+      return {name,gain:passGains[i],frame:frame(s.bpm,tick),
+        entry:first<0?null:frame(s.bpm,tick+first),slot:first};
+    });
+    return {bar,voice,passes};
+  }
+  function practice(s,bar,voice) {
+    const plan=practicePlan(s,bar,voice), bars=Array(4).fill(bar);
+    return {...render(s,bars,plan),plan};
   }
   function writeAscii(buf,offset,txt) { for(let i=0;i<txt.length;i++)buf.setUint8(offset+i,txt.charCodeAt(i)); }
   function wav(channels) {
@@ -147,7 +170,23 @@
       ['score-A.html',paper(s,'A')],['score-B.html',paper(s,'B')],['composition.json',JSON.stringify(clean(s),null,2)],
       ['cue-sheet.csv','bar,slot,owner,sample\n'+notes.map(n=>[n.bar+1,n.slot+1,n.owner,n.frame].join(',')).join('\n')+'\n']]);
   }
-  const api={initial,valid,clean,transfer,changeMotif,frame,events,render,wav,stats,paper,pack,rate,titles,timbres};
+  function practicePack(s,bar,voice) {
+    const {a,b,notes,plan}=practice(s,bar,voice);
+    const rows=['phase,bar,slot,voice,sample,guide_gain'];
+    for(let i=0;i<4;i++)rows.push(['count-in',0,i*4+1,'both',frame(s.bpm,i*4),.52].join(','));
+    for(const n of notes) {
+      const pass=Math.floor(n.tick/16)-1;
+      rows.push([pass+1,bar+1,n.slot+1,n.owner,n.frame,n.owner===voice?plan.passes[pass].gain:1].join(','));
+    }
+    const who=voice==='A'?'甲':'乙', first=plan.passes[0].slot;
+    const info=['把一拍借给我 · 四轮接替',titles[bar]+' / '+s.bpm+' BPM / '+who+'练习',
+      '四拍预备后，同一段连续演四遍。第一轮听，第二轮随轻声示范敲，第三轮由你接替，第四轮与原声校对。',
+      '左声道为甲，右声道为乙。搭档始终按谱演奏。进度表样本从 WAV 文件头的第一个音频样本算起。',
+      first<0?'本段该声部全休止。':who+'每轮的第一击在第 '+(first+1)+' 格。',
+      ...plan.passes.map((p,i)=>(i+1)+' '+p.name+' / 起点样本 '+p.frame+' / 你的第一击样本 '+(p.entry??'休止'))];
+    return zip([['relay.wav',wav([a,b])],['relay-cues.csv',rows.join('\n')+'\n'],['readme.txt',info.join('\n')+'\n']]);
+  }
+  const api={initial,valid,clean,transfer,changeMotif,frame,events,render,practicePlan,practice,practicePack,wav,stats,paper,pack,rate,titles,timbres};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   root.Beat=api;
 })(globalThis);

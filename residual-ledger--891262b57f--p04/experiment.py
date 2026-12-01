@@ -112,13 +112,15 @@ def solve(matrix, d, b64, arm, tol, cap, observe=None):
         if rec <= tol:
             stop = "recursive_target"
             break
-    elapsed = perf_counter() - start
+    score_start = perf_counter()
+    elapsed = score_start - start
     true = float(np.linalg.norm(b64 - stencil_product(d, x)) / (norm_b64 or 1.0))
+    final_score_seconds = perf_counter() - score_start
     result = dict(steps=steps, refreshes=refreshes, trigger=trigger, products=steps + refreshes,
                   stop=stop, recursive_rel=rec, true_rel=true, success=int(true <= tol),
                   false_success=int(stop == "recursive_target" and true > tol),
                   solver_seconds=elapsed - observer_seconds, observed_wall_seconds=elapsed,
-                  diagnostic_seconds=observer_seconds)
+                  diagnostic_seconds=observer_seconds, final_score_seconds=final_score_seconds)
     return x, result
 
 
@@ -175,7 +177,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def run(args, destination):
+def run(args, destination, apply_primary_rule=True):
     rows = []
     started = perf_counter()
     with (destination / "traces.csv.gz").open("wb") as raw:
@@ -185,23 +187,27 @@ def run(args, destination):
                 writer.writerow(TRACE_FIELDS)
                 for grid in args.grids:
                     for spread in args.spreads:
-                        for seed in range(args.seeds):
+                        for seed in range(args.seed_start, args.seed_start + args.seeds):
                             d, b, matrix = build_system(grid, spread, seed)
                             for arm in ARMS:
                                 def log(product, event, recursive, true):
                                     writer.writerow((grid, spread, seed, arm, product, event,
                                                      f"{recursive:.9g}", f"{true:.9g}"))
-                                # Select seed 0 in every stratum for full observer-only trajectories.
+                                trace_this = args.trace == "all" or seed == args.seed_start
                                 _, out = solve(matrix, d, b, arm, args.tol, args.cap,
-                                               observe=log if seed == 0 else None)
+                                               observe=log if trace_this else None)
                                 rows.append(dict(grid=grid, spread=spread, seed=seed, arm=arm, **out))
     write_csv(destination / "runs.csv", rows)
     report = paired_analysis(rows, args.bootstrap)
+    if not apply_primary_rule:
+        report["verdict"] = "exploratory_budget"
     write_csv(destination / "strata.csv", report.pop("strata"))
     elapsed = perf_counter() - started
     report.update(direct_control=direct_control(), configuration=dict(
         grids=args.grids, spreads=args.spreads, seeds_per_stratum=args.seeds, budget=args.cap,
-        tolerance=args.tol, trace_seeds=[0], seed_generator="SeedSequence([grid,spread,seed]).spawn(2); PCG64"),
+        tolerance=args.tol, seed_start=args.seed_start,
+        trace_seeds=(list(range(args.seed_start, args.seed_start + args.seeds))
+                     if args.trace == "all" else [args.seed_start]), seed_generator="SeedSequence([grid,spread,seed]).spawn(2); PCG64"),
         measured_wall_seconds=elapsed, environment=dict(python=platform.python_version(),
         numpy=np.__version__, scipy=scipy.__version__, platform=platform.platform(),
         OPENBLAS_NUM_THREADS=os.environ.get("OPENBLAS_NUM_THREADS")))
@@ -214,12 +220,16 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="destination must be new")
     parser.add_argument("--grids", nargs="+", type=int, default=[16, 32])
     parser.add_argument("--spreads", nargs="+", type=int, default=[0, 1, 2, 3])
-    parser.add_argument("--seeds", type=int, default=32, help="number of consecutive seeds from 0")
+    parser.add_argument("--seeds", type=int, default=32, help="number of consecutive seeds")
+    parser.add_argument("--seed-start", type=int, default=0, help="first seed (included)")
+    parser.add_argument("--trace", choices=("first","all"), default="first",
+                        help="record every step for the first seed per stratum or for all seeds")
     parser.add_argument("--tol", type=float, default=1e-5)
     parser.add_argument("--cap", type=int, default=500)
     parser.add_argument("--bootstrap", type=int, default=10000)
     args = parser.parse_args()
     if (not (1 <= args.seeds <= 10000 and 1 <= args.bootstrap <= 100000) or
+        not (0 <= args.seed_start and args.seed_start + args.seeds <= 2**32) or
         not (0 < args.tol < 1 and 1 <= args.cap <= 100000) or
         any(n < 2 or n > 128 for n in args.grids) or any(s < 0 or s > 10 for s in args.spreads) or
         len(set(args.grids)) != len(args.grids) or len(set(args.spreads)) != len(args.spreads)):

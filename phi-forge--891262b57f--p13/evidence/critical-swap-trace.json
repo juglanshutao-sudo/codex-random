@@ -1,0 +1,27 @@
+{
+  "ssa_return": 904,
+  "mutable_return": 904,
+  "same_original_path": true,
+  "ssa_visits": 6,
+  "lowered_visits": 9,
+  "split_edges": 1,
+  "ssa_path": [
+    "entry",
+    "head",
+    "head",
+    "head",
+    "head",
+    "done"
+  ],
+  "lowered_path": [
+    "entry",
+    "head",
+    "edge_head_to_head",
+    "head",
+    "edge_head_to_head",
+    "head",
+    "edge_head_to_head",
+    "head",
+    "done"
+  ]
+}

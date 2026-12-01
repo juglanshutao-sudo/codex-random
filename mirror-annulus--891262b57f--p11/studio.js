@@ -2,6 +2,7 @@
 (() => {
   const $=id=>document.getElementById(id), O=Optics, P=Plate, key='mirror-post.v1';
   let doc=P.sample('bird'), mesh, ink=1, prior=[], future=[], drawing=null, cursor=[30,20], frame=0;
+  let sourceSvg='', paperIndex=null;
   const fields=['diameter','height','distance','eye'];
   const names=['橡皮','松墨','朱砂','藤黄','青碧'];
   const reason={height:'越过镜筒上下沿',paper:'落在印区外',miss:'未碰到筒壁',grazing:'擦过镜筒',horizon:'未到达桌面'};
@@ -44,7 +45,25 @@
     $('artname').textContent=doc.title;
     $('paper').innerHTML=s;
     $('printplate').innerHTML=s;
-    if(!$('recovered').hidden) drawCanvas('proof',P.proof(doc,mesh),false);
+    const preview=$('paper').firstElementChild, detail=$('detail').value;
+    $('board').classList.toggle('enlarged',detail!=='page'&&!$('paper').hidden);
+    if(detail==='ink'){
+      const valid=mesh.filter((q,k)=>doc.pixels[k]&&q.status==='ok').flatMap(q=>q.corners);
+      const x=[O.cx-doc.geometry.radius,O.cx+doc.geometry.radius,...valid.map(p=>O.cx+p[0])];
+      const y=[O.cy-doc.geometry.radius,O.cy+doc.geometry.radius,...valid.map(p=>O.cy-p[1])];
+      const minX=Math.min(...x)-4,minY=Math.min(...y)-4;
+      preview.setAttribute('viewBox',[minX,minY,Math.max(...x)-minX+4,Math.max(...y)-minY+4].join(' '));
+    }
+    const showLegend=detail==='legend'&&!$('paper').hidden;
+    $('legendText').hidden=!showLegend;
+    $('board').classList.toggle('show-legend',showLegend);
+    if(showLegend){
+      preview.setAttribute('viewBox','9 247 192 47');
+      const g=doc.geometry;
+      $('legendText').textContent='A4 · 100% 原大 · 校准尺 50 mm\n镜筒外径 '+(2*g.radius)+' mm，高 '+g.height+' mm\n眼到轴线 '+g.distance+' mm，距桌面 '+g.eye+' mm';
+    }
+    if(s!==sourceSvg){sourceSvg=s;paperIndex=null;}
+    if(!$('recovered').hidden) renderEye();
     const issue=Object.entries(st.causes).map(([r,n])=>reason[r]+' '+n+' 格').join('；');
     $('stats').textContent='可印墨格 '+st.printed+' / '+st.ink+'　·　'+(issue||'全部格点可映射')+(st.ink>st.printed?'　·　损失 '+(st.ink-st.printed)+' 墨格':'');
     $('undo').disabled=!prior.length; $('redo').disabled=!future.length;
@@ -102,7 +121,7 @@
   };
   fields.forEach(k=>$(k).addEventListener('input',()=>{
     if(!validInputs()){
-      $('message').textContent='请在允许范围内填写数值。画纸暂保留上次有效设置。';
+      $('message').dataset.kind='error';$('message').textContent='请在允许范围内填写数值。画纸暂保留上次有效设置。';
       render();return;
     }
     snapshot();doc.geometry={radius:+$('diameter').value/2,height:+$('height').value,distance:+$('distance').value,eye:+$('eye').value};
@@ -111,7 +130,21 @@
   ['title','signature'].forEach(k=>$(k).addEventListener('change',()=>{
     snapshot();doc[k]=$(k).value;persist();render();
   }));
-  function tab(paper){$('paper').hidden=!paper;$('recovered').hidden=paper;$('paperTab').setAttribute('aria-pressed',paper);$('proofTab').setAttribute('aria-pressed',!paper);render();}
+  function renderEye(){
+    if(!paperIndex) paperIndex=PrintView.fromSvg($('printplate').firstElementChild);
+    const x=Number($('sideEye').value), st=PrintView.render($('proof'),paperIndex,doc,x);
+    $('offsetValue').textContent=(x>0?'+':'')+x+' mm';
+    $('eyeReadout').textContent=(x===0?'指定眼位':'偏位预测')+'　·　与原稿异色 '+st.changed+' / 2400 格　·　可见墨格 '+st.ink+'　·　采到印区 '+st.visible+' 格';
+  }
+  $('sideEye').oninput=renderEye;
+  $('centerEye').onclick=()=>{$('sideEye').value=0;renderEye();};
+  $('saveProof').onclick=()=>{
+    const link=document.createElement('a');
+    link.download='mirror-view-'+$('sideEye').value+'mm.png';
+    link.href=$('proof').toDataURL('image/png');link.click();
+  };
+  function tab(paper){$('eyeTools').hidden=paper;$('paperTools').hidden=!paper;$('paper').hidden=!paper;$('recovered').hidden=paper;$('paperTab').setAttribute('aria-pressed',paper);$('proofTab').setAttribute('aria-pressed',!paper);render();}
+  $('detail').onchange=render;
   $('paperTab').onclick=()=>tab(true);$('proofTab').onclick=()=>tab(false);
   function download(data,type,name){
     const url=URL.createObjectURL(new Blob([data],{type})), a=document.createElement('a');
@@ -124,8 +157,8 @@
     const f=e.target.files[0];if(!f) return;
     try{if(f.size>250000) throw Error('原稿超过 250 KB。');
       const loaded=P.validate(JSON.parse(await f.text()));snapshot();doc=loaded;sync();persist();
-      $('message').textContent='已打开原稿。';
-    }catch(err){$('message').textContent='打开失败。'+err.message;}
+      $('message').dataset.kind='ok';$('message').textContent='已打开原稿。';
+    }catch(err){$('message').dataset.kind='error';$('message').textContent='打开失败。'+err.message;}
     e.target.value='';
   };
   sync();

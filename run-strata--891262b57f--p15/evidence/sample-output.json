@@ -1,0 +1,145 @@
+{
+  "results": [
+    {
+      "index": 1,
+      "op": "put",
+      "result": 1
+    },
+    {
+      "index": 2,
+      "op": "put",
+      "result": 2
+    },
+    {
+      "index": 3,
+      "op": "flush",
+      "result": null
+    },
+    {
+      "index": 4,
+      "op": "delete",
+      "result": 3
+    },
+    {
+      "index": 5,
+      "op": "put",
+      "result": 4
+    },
+    {
+      "index": 6,
+      "op": "flush",
+      "result": null
+    },
+    {
+      "index": 7,
+      "op": "put",
+      "result": 5
+    },
+    {
+      "index": 8,
+      "op": "put",
+      "result": 6
+    },
+    {
+      "index": 9,
+      "op": "flush",
+      "result": null
+    },
+    {
+      "index": 10,
+      "op": "compact",
+      "result": null
+    },
+    {
+      "index": 11,
+      "op": "get",
+      "result": null
+    },
+    {
+      "index": 12,
+      "op": "scan",
+      "result": [
+        [
+          "beta",
+          "new"
+        ],
+        [
+          "omega",
+          "v2"
+        ]
+      ]
+    },
+    {
+      "index": 13,
+      "op": "inspect",
+      "result": {
+        "checkpoint": 6,
+        "fan_in": 6,
+        "flush_keys": 8,
+        "format": 1,
+        "next_id": 5,
+        "runs": [
+          {
+            "file": "table-00000004.jsonl",
+            "level": 1,
+            "count": 3,
+            "min": "alpha",
+            "max": "omega",
+            "bytes": 51,
+            "sha256": "fb384309a7dc6e95583bed6c3ca500cd450c6fe1e38bab46689c75dee76f7c0a"
+          },
+          {
+            "file": "table-00000001.jsonl",
+            "level": 0,
+            "count": 2,
+            "min": "alpha",
+            "max": "theta",
+            "bytes": 39,
+            "sha256": "0e52d704f6042f549141c535d945e6bb7b13f5b13a30c52d0f1af82d02a538a5"
+          }
+        ],
+        "seq": 6,
+        "buffered_keys": 0
+      }
+    }
+  ],
+  "events": [
+    {
+      "kind": "flush",
+      "output": "table-00000001.jsonl",
+      "bytes": 39
+    },
+    {
+      "kind": "flush",
+      "output": "table-00000002.jsonl",
+      "bytes": 34
+    },
+    {
+      "kind": "flush",
+      "output": "table-00000003.jsonl",
+      "bytes": 34
+    },
+    {
+      "kind": "compact",
+      "inputs": [
+        "table-00000003.jsonl",
+        "table-00000002.jsonl"
+      ],
+      "output": "table-00000004.jsonl",
+      "older_runs": 1,
+      "input_rows": 4,
+      "output_rows": 3
+    }
+  ],
+  "metrics": {
+    "payload_bytes": 45,
+    "wal_bytes": 617,
+    "flush_bytes": 107,
+    "merge_bytes": 51,
+    "lookup_probes": 1,
+    "scan_probes": 2,
+    "records_read": 6,
+    "wal_recovered": 0,
+    "torn_tail_bytes": 0
+  }
+}

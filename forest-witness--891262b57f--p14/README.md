@@ -43,3 +43,34 @@ python3 -B test_witness.py
 - Lark 以同一英语短句展示两种具体结构，说明返回两棵树如何定位不同解释。本项目使用自编的算术文法展示结构和消歧后的对照。[Handling Ambiguity](https://lark-parser.readthedocs.io/en/stable/examples/fruitflies.html)
 
 实现与样例均为本项目编写，无第三方运行时代码或数据。Python 标准库遵循 PSF 许可；三份外部资料仅作为设计及比较参考。复现实验与缺陷记录见 [STAGES.md](STAGES.md)。
+
+## 定位已有输入的分歧
+
+```sh
+python3 -B witness.py examples/wrapped.json --diagnose f '(' x x x ')'
+```
+
+两棵树都以 Call 为根。沿根的第 2 号子项（从 0 起）到达 Args，覆盖 token 区间 [2,5)。此处两树使用第 1 条源规则，左孩子分别覆盖 [2,4) 与 [2,3)，因此分歧来自切分点。该 Args 节点的精确树数为 2。用 `--json --diagnose` 可读取源规则、子跨度、两棵树的行号以及完整路径。算法沿已对齐的节点按先序找出首处分歧，能区分换规则和同规则换切分。输出解释当前双证树的一处差异，文法可能还有其他歧义点。[样例记录](evidence/diagnosis-v2.json)
+
+## 自动寻找最短歧义输入
+
+```sh
+python3 -B discover.py examples/expression.json --max-length 5
+python3 -B discover.py examples/precedence.json --max-length 5
+python3 -B discover.py examples/splits.json --max-length 3 --limit 3
+python3 -B -m unittest discover -v
+```
+
+第一条从空前缀开始，检查 11 个前缀后给出 `id * id * id` 的两种结合方式。所有较短层已搜索完毕，最短长度为 5。同长时优先给出 Python 字符串升序下最小的 token 序列。第二条搜索消歧后的文法，长度 5 以内没有见证。第三条故意用尽预算，尚未检查的第一个前缀是 `["x","x","x"]`。[搜索证据与树](evidence/shortest-v3.json)
+
+搜索按 token 长度逐层扩展，每个前缀仅接续最后一列 chart 能扫描的终结符。任何接受的输入都必须沿这些扫描走过全部前缀，因此完整处理的层不会遗漏较短见证。即使某些候选无法完成，仍会计入预算。每个候选重新运行精确解析器，宽前沿可导致指数增长。`--max-length` 的范围为 0–128，`--limit` 的范围为 1–100000，默认检查 1000 个前缀，包含空前缀。
+
+| status | 退出码 | 如何解读 |
+|---|---|---|
+| found | 0 | 返回最短词、层记录、精确解析数、两棵树与局部诊断。 |
+| length_bound | 1 | 已检查完指定上限，仍有更长前缀可以扩展。 |
+| frontier_exhausted | 1 | 所有可扫描前缀都已检查，没有剩余扩展，此次完整穷尽可达前沿。 |
+| budget_exhausted 或 parser_limit | 3 | 数量预算或单次解析资源已耗尽，返回首个尚未完整检查的前缀。 |
+| 输入错误 | 2 | 文法、文件或参数无效。错误写入标准错误。 |
+
+`ambiguity_free_through` 是已完整排除歧义的最大连续长度，-1 表示尚未核定空串。`layers` 给出逐层已检查及接受的前缀数、由这些前缀能够迈出的后继数，以及是否处理到层尾。发现见证便停止。仅在前沿完全耗尽时，才可将无见证结论推广到这个文法的全部输入。

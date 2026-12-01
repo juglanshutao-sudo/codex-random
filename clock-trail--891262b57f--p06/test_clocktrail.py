@@ -81,7 +81,7 @@ class CLI(unittest.TestCase):
 
     def test_public_batch(self):
         def digests():
-            return [sha256(p.read_bytes()).hexdigest() for p in sorted(SAMPLES.iterdir())]
+            return [sha256(p.read_bytes()).hexdigest() for p in sorted(SAMPLES.rglob("*")) if p.is_file()]
         before = digests()
         cmd = self.run_cli('results')
         self.assertEqual(cmd.returncode,0,cmd.stderr)

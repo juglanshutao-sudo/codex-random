@@ -18,6 +18,19 @@ python -m http.server 8000 --bind 127.0.0.1
 
 已有完整原作包可直接解压使用。[示例排练包](examples/borrow-a-beat.zip)
 
+## 四轮接替练习
+
+选《递出》，在「四轮接替」选乙。先读进场位置：乙要等到第四拍正拍（第 13 格）。点「开始接替」，听四拍预备，然后连续排这一个小节四遍。
+
+| 轮次 | 你听到什么 | 你做什么 |
+|---|---|---|
+| 1 听示范 | 两人的完整配谱 | 数出自己的第一击 |
+| 2 轻声跟奏 | 自己的示范为原振幅的 25%，搭档照常 | 跟住轻声部 |
+| 3 接替演奏 | 自己的声部静音，搭档照常 | 用自己的乐器补回那些击点 |
+| 4 合奏校对 | 两人的声音都恢复 | 对照自己的入拍 |
+
+每轮都显示阶段名称，支持键盘开始、停止和触屏操作。选中的声部若全小节休止，会提示默数四拍。「导出本练习」打包同一段的立体声 relay.wav、逐击样本表 relay-cues.csv 和独立文字指引。CSV 中 guide_gain 表示相对谱面原力度的示范振幅。演奏者的声音不被录制或评分。[乙声部练习包](examples/relay-B.zip)
+
 ## 音轨、谱面与交接
 
 | 文件 | 排练用途 |
@@ -28,7 +41,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | cue-sheet.csv | 每击的小节、格位、归属、WAV 内从零开始的样本编号。 |
 | composition.json | 四个 16 字符串，A 与 B 表示归属，减号为休止；拍速和两种音色同时保留。 |
 
-十六分音符落在 `round(格序 × 22050 × 60 / (4 × BPM))`。格序从准备小节的第一格算起。各段按同一时钟向前计数。试听也播放这一批 PCM。每个声部用两种衰减泛音加短瞬态合成；木块与杯沿适合听交接，掌根与指扣提供另一组音色。在按键设备实测了真实 Web Audio 的非零输出。声音在两名真人之间能否稳定接上、扬声器或蓝牙的输出延时，都需由演奏者现场验证。
+十六分音符落在 `round(格序 × 22050 × 60 / (4 × BPM))`。格序从准备小节的第一格算起。各段按同一时钟向前计数。试听也播放这一批 PCM。每个声部用两种衰减泛音加短瞬态合成；木块与杯沿适合听交接，掌根与指扣提供另一组音色。Chromium 测试通过 Web Audio 分析器测得非零输出。声音在两名真人之间能否稳定接上、扬声器或蓝牙的输出延时，都需由演奏者现场验证。
 
 ## 设计与依据
 
@@ -56,7 +69,9 @@ python -m http.server 8000 --bind 127.0.0.1
 ```sh
 python tests/v0.py
 node tests/audio.js
+node tests/relay.js
+python tests/layout.py
 python tests/browser.py
 ```
 
-浏览器测试会自动启动仅监听本机的临时 HTTP 服务。可设置 `CHROMIUM` 指定浏览器，使用 `python tests/browser.py --evidence /tmp/beat-results` 将结果写到其他目录。输出包含 WAV 真值比对、三个试听的非零峰值、窄屏触控、打印管线与恢复操作。[阶段记录](STAGES.md) · [桌面截图](evidence/desktop.png) · [窄屏截图](evidence/mobile.png) · [浏览器结果](evidence/browser.json)
+浏览器测试会自动启动仅监听本机的临时 HTTP 服务。可设置 `CHROMIUM` 指定浏览器，使用 `python tests/browser.py --evidence /tmp/beat-results` 将结果写到其他目录。输出包含 WAV 真值比对、三个试听的非零峰值、窄屏触控、打印管线与恢复操作。[阶段记录](STAGES.md) · [桌面截图](evidence/v3/desktop.png) · [窄屏截图](evidence/v3/mobile.png) · [接替中的界面](evidence/v3/relay-phase.png) · [此次浏览器结果](evidence/v3/browser.json) · [V1 独立评审](reviews/review_creative.md)

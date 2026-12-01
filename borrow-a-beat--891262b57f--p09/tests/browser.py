@@ -4,6 +4,7 @@ import functools
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import array
+import base64
 import io
 import json
 import os
@@ -16,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument('--evidence', type=Path, default=ROOT/'evidence')
+parser.add_argument('--evidence', type=Path, default=ROOT/'evidence/v3')
 args = parser.parse_args()
 target = args.evidence.resolve()
 target.mkdir(parents=True, exist_ok=True)
@@ -46,7 +47,12 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     AudioBufferSourceNode.prototype.start=function(...args){
       const analyser=this.context.createAnalyser(); analyser.fftSize=256;this.connect(analyser);
       const data=new Float32Array(256), record={channels:this.buffer.numberOfChannels,frames:this.buffer.length,peak:0};
-      window.audioProbe.push(record);
+      window.audioProbe.push(record); window.playedBuffer=this.buffer;
+      const checksum=ch=>{
+        let hash=2166136261; for(const v of ch)hash=Math.imul(hash^(Math.round(v*32768)&65535),16777619)>>>0;
+        return hash;
+      };
+      record.hashes=Array.from({length:this.buffer.numberOfChannels},(_,i)=>checksum(this.buffer.getChannelData(i)));
       const timer=setInterval(()=>{analyser.getFloatTimeDomainData(data);record.peak=Math.max(record.peak,...data.map(Math.abs));},5);
       this.addEventListener('ended',()=>{clearInterval(timer);analyser.disconnect();});
       return orig.apply(this,args);
@@ -129,6 +135,62 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     page.wait_for_function("document.querySelector('#tempo').value==='200'")
     page.locator('#undo').click()
     assert page.locator('#tempo').input_value()=='113'
+    # Select B's delayed opening and follow the four passes via keyboard and status.
+    page.get_by_role('button',name='第1段 递出').click()
+    page.locator('#relay-voice').select_option('B')
+    page.locator('#tempo').fill('200')
+    page.locator('#tempo').press('Tab')
+    assert '第 13 格' in page.locator('#relay-entry').inner_text()
+    page.locator('#relay-play').focus()
+    page.keyboard.press('Enter')
+    for index,name in enumerate(['听示范','轻声跟奏','接替演奏','合奏校对']):
+        page.wait_for_function("name=>document.querySelector('#relay-status').textContent.endsWith(name)",arg=name,timeout=7000)
+        assert page.locator('.passes [aria-current=step]').inner_text()==name
+        if index==2:
+            page.locator('.relay').screenshot(path=target/'relay-phase.png')
+    page.wait_for_function("document.querySelector('#relay-status').textContent.includes('练习结束')",timeout=7000)
+    probe=page.evaluate('window.audioProbe.at(-1)')
+    assert probe['peak']>0
+    with page.expect_download() as pack:
+        page.locator('#relay-save').click()
+    pack.value.save_as(Path(folder)/'relay.zip')
+    with zipfile.ZipFile(Path(folder)/'relay.zip') as z:
+        assert z.testzip() is None
+        _, lr=pcm(z.read('relay.wav'))
+        channels=[lr[::2],lr[1::2]]
+        def checksum(channel):
+            h=2166136261
+            for value in channel:h=((h^(value&65535))*16777619)&0xffffffff
+            return h
+        assert [checksum(ch) for ch in channels]==probe['hashes']
+        mismatches=page.evaluate("""parts=>parts.map((encoded,i)=>{
+          const binary=atob(encoded), samples=window.playedBuffer.getChannelData(i);
+          if(binary.length!==samples.length*2)throw Error('frame count differs');
+          let different=0;
+          for(let j=0;j<samples.length;j++){
+            const word=binary.charCodeAt(2*j)|(binary.charCodeAt(2*j+1)<<8);
+            if((Math.round(samples[j]*32768)&65535)!==word)different++;
+          }
+          return different;
+        })""", [base64.b64encode(ch.tobytes()).decode() for ch in channels])
+        assert mismatches==[0,0]
+        countin=round(16*22050*15/200)
+        assert channels[0][:countin]==channels[1][:countin]
+        muted_start=round(48*22050*15/200)
+        muted_end=round(64*22050*15/200)
+        assert not any(channels[1][muted_start:muted_end]) and any(channels[0][muted_start:muted_end])
+        import csv
+        cues=list(csv.DictReader(io.StringIO(z.read('relay-cues.csv').decode())))
+        for row in cues[4:]:
+            phase,slot=int(row['phase']),int(row['slot'])-1
+            assert int(row['sample'])==((phase*16+slot)*22050*15+100)//200
+            assert float(row['guide_gain'])==([1,.25,0,1][phase-1] if row['voice']=='B' else 1)
+        results['relay']={'browser_pcm_hashes':probe['hashes'],'export_pcm_mismatches':mismatches,'target':'B','entry_slot':13,'zero_guide_interval':[muted_start,muted_end],'events':len(cues)-4,'pass_updates':4}
+    page.locator('#relay-play').click()
+    page.locator('#play').click()
+    assert page.locator('#relay-play').inner_text()=='▶ 开始接替'
+    page.locator('#play').click()
+    assert not page.locator('.passes [aria-current=step]').count()
     mobile=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion='reduce')
     mob=mobile.new_page();mob.on('pageerror',lambda e:results['errors'].append(str(e)))
     mob.goto(url)
@@ -139,6 +201,10 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     mob.locator('#play').tap()
     mob.wait_for_selector('.cell.playing',timeout=9000)
     mob.locator('#play').tap()
+    mob.locator('#relay-voice').select_option('A')
+    mob.locator('#relay-play').tap()
+    mob.wait_for_function("document.querySelector('#relay-status').textContent.includes('听示范')",timeout=7000)
+    mob.locator('#relay-play').tap()
     mob.locator('#undo').tap()
     assert mob.locator('#s0').get_attribute('aria-label').endswith('甲')
     mob.wait_for_function("document.querySelector('#notice').textContent === ''",timeout=8000)
