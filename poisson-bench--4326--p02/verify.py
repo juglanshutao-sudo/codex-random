@@ -86,3 +86,14 @@ if __name__ == "__main__":
     next(r for r in trial if r["tag"] == "fine" and r["method"] == "sor")["status"] = "capped"
     assert not verdicts(trial)["H1"] and not verdicts(trial)["H2"]
     print("All published checks, CSV-based decisions and a capped counterfactual verified.")
+    sensitivity = list(csv.DictReader(io.StringIO(execute(["bench.mjs", "sensitivity"]).stdout)))
+    with (HERE / "evidence/relaxation.csv").open() as src:
+        saved = list(csv.DictReader(src))
+    assert len(saved) == len(sensitivity) == 48
+    for a, b in zip(sensitivity, saved):
+        assert a.keys() == b.keys()
+        for key in a:
+            assert a[key] == b[key] or near(a[key], b[key]), key
+        # Reverse triangle inequality for the three independently measured distances.
+        assert float(a["gapToGridError"]) <= float(a["algebraic"]) + 1e-12
+    print("Reproduced all 48 post-protocol relaxation trials and their error bounds.")
