@@ -77,6 +77,21 @@ class Numerics(unittest.TestCase):
 
 
 class Cli(unittest.TestCase):
+    def test_invalid_persisted_balance_is_rejected(self):
+        for value in ("nan", "-0.1", "inf"):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                with (ROOT / "results/study/summary.csv").open() as stream:
+                    rows = list(csv.DictReader(stream))
+                rows[-1]["scaled_balance"] = value
+                with (Path(tmp) / "summary.csv").open("w", newline="") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=rows[0])
+                    writer.writeheader()
+                    writer.writerows(rows)
+                result = subprocess.run([sys.executable, str(ROOT / "analyze.py"), tmp],
+                                        capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("scaled_balance", result.stderr)
+
     def test_export_reopen_and_refuse_overwrite(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder); config=p/'wall.json'; out=p/'export'

@@ -1,12 +1,29 @@
 """Adjudicate the preregistered study from its persisted CSVs."""
 import argparse
 import csv
+import math
 from pathlib import Path
 
 
-def analyze(root):
-    with (root/'summary.csv').open() as stream:
+def read_summary(root):
+    nonnegative = {"abs_flux_error", "rel_flux_error", "centre_error_K", "max_balance", "scaled_balance"}
+    with (root / "summary.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
+    for line, row in enumerate(rows, start=2):
+        for key, value in row.items():
+            if key in {"case", "method"}:
+                continue
+            if value == "" and (key == "observed_order" or
+                                (key == "rel_flux_error" and float(row["q_reference"]) == 0)):
+                continue
+            number = float(value)
+            if not math.isfinite(number) or (key in nonnegative and number < 0):
+                raise ValueError(f"summary.csv line {line}: invalid {key}={value}")
+    return rows
+
+
+def analyze(root):
+    rows = read_summary(root)
     expected = {'aligned','uniform-material','reversed','isothermal','unequal-widths','off-face','thin-barrier'}
     expected_keys = {(case,method,level) for case in expected for method in ('arithmetic','harmonic') for level in range(5)}
     keys = {(r['case'], r['method'], int(r['level'])) for r in rows}
@@ -44,8 +61,7 @@ def analyze(root):
 
 
 def analyze_barrier(root):
-    with (root/'summary.csv').open() as stream:
-        rows = list(csv.DictReader(stream))
+    rows = read_summary(root)
     expected = {(name, method, level) for name in ('thin-barrier', 'thin-barrier-fitted')
                 for method in ('arithmetic', 'harmonic') for level in range(5)}
     if len(rows) != len(expected) or {(r['case'], r['method'], int(r['level'])) for r in rows} != expected:
@@ -75,4 +91,8 @@ if __name__ == '__main__':
     parser.add_argument('--barrier',action='store_true',help='evaluate examples/barrier.json intervention')
     args = parser.parse_args()
     runner = analyze_barrier if args.barrier else analyze
-    raise SystemExit(0 if runner(args.results) else 1)
+    try:
+        passed = runner(args.results)
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        parser.exit(2, f"analyze: {exc}\n")
+    raise SystemExit(0 if passed else 1)
