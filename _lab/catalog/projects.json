@@ -129,6 +129,20 @@
     "path": "bag-delta--52f415bb--p05"
   },
   {
+    "title": "bdf-kerntable",
+    "summary": "沿TeX TFM的lig_kern跳转解析定点字宽、联字与字偶距，定位非法索引与终止",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "bdf-kerntable--8e47ad13--p05/project.json",
+    "source_sha256": "4a1378fdc8006139d287a588ae3faf9ba8160eda4fbafc251b8d6f8fbcc3307b",
+    "project_id": "20261201-8e47ad13-P05",
+    "version": "8d32a694da4ae8d7629aa6c01e537600eab6d7f5",
+    "demo": "README.md",
+    "run": "./verify.sh",
+    "batch_id": "20261201-8e47ad13",
+    "path": "bdf-kerntable--8e47ad13--p05"
+  },
+  {
     "title": "引文行囊 · Bib Portage",
     "summary": "",
     "category": "C",
@@ -138,6 +152,18 @@
     "project_id": "20261201-993475da-P07",
     "demo": "evidence/demo/transfer/references.bib",
     "path": "bib-portage--993475da--p07"
+  },
+  {
+    "title": "blazon-block",
+    "summary": "编译盾面分割、普通纹、图案的层次语法，约束裁剪和朝向，生成带源位置的矢量盾牌",
+    "category": "D",
+    "status": "已登记，待开发",
+    "source": "blazon-block--8e47ad13--p16/project.json",
+    "source_sha256": "422b35750114428777856f808279132707ff1f84170132878263833e35f1c618",
+    "project_id": "20261201-8e47ad13-P16",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "blazon-block--8e47ad13--p16"
   },
   {
     "title": "分块索引图 · Block Atlas",
@@ -153,6 +179,18 @@
     "run": "python block_atlas.py index fixtures/three.bgz",
     "batch_id": "20261201-d87c50",
     "path": "block-atlas--d87c50--p06"
+  },
+  {
+    "title": "bottle-flags",
+    "summary": "按WHP Exchange参数名与单位行配对，绑定CTD和瓶样质量旗及采站瓶号，保留缺测逐单元格来源",
+    "category": "C",
+    "status": "开发中",
+    "source": "bottle-flags--8e47ad13--p06/project.json",
+    "source_sha256": "cb86e6c895ce4f051df3cff2dbcddc9b4eff65886096fbfb310e5eb70233177c",
+    "project_id": "20261201-8e47ad13-P06",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "bottle-flags--8e47ad13--p06"
   },
   {
     "title": "Button Escrow · 纽扣寄售桌",
@@ -458,6 +496,18 @@
     "run": "python study.py --width 32 --out replay",
     "batch_id": "20261201-1cb6b284",
     "path": "collision-counter--1cb6--p03"
+  },
+  {
+    "title": "comb-score",
+    "summary": "按音符激励和反馈滤波调度Karplus–Strong弦组，控制衰减、拨点与阻尼并核对能量包络",
+    "category": "D",
+    "status": "已登记，待开发",
+    "source": "comb-score--8e47ad13--p10/project.json",
+    "source_sha256": "cedd0356a1cd3f3e63d20d76a0badcf9bc07512c9df18bcbaa1d6b7aac9b833f",
+    "project_id": "20261201-8e47ad13-P10",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "comb-score--8e47ad13--p10"
   },
   {
     "title": "竞逐时钟 · Competing Clocks",
@@ -1299,6 +1349,18 @@
     "path": "ical-exception-desk--33bd978d--p07"
   },
   {
+    "title": "ideal-witness",
+    "summary": "有理数二元多项式的Buchberger完备化同步追踪生成元组合，检验标准余式及乘子",
+    "category": "G",
+    "status": "已登记，待开发",
+    "source": "ideal-witness--8e47ad13--p12/project.json",
+    "source_sha256": "862197dc04a512a7720978b19c967be2fa3fdf16c31c5791045b539a4ed5ddd6",
+    "project_id": "20261201-8e47ad13-P12",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "ideal-witness--8e47ad13--p12"
+  },
+  {
     "title": "墨点群岛 · Ink Archipelago",
     "summary": "在岛屿密度场上松弛沃罗诺伊质心，将质量分布刻成可复刻的矢量版画。",
     "category": "A",
@@ -1627,6 +1689,32 @@
     "path": "late-apex"
   },
   {
+    "title": "lattice-passport",
+    "summary": "对二维整数格构造保留幺模变换的Hermite基，给出原向量整数系数或不可表示的余数证书",
+    "category": "G",
+    "status": "已登记，待开发",
+    "source": "lattice-passport--8e47ad13--p15/project.json",
+    "source_sha256": "80b896372549b3b2a12c0459aa71339555da929fdf373426a4763d469c657547",
+    "project_id": "20261201-8e47ad13-P15",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "lattice-passport--8e47ad13--p15"
+  },
+  {
+    "title": "lead-tail",
+    "summary": "固定交期均值与方差，用离散随机和精确分布对照正态安全库存和模拟缺货率",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "lead-tail--8e47ad13--p01/project.json",
+    "source_sha256": "2da8dba3d991837e9beed1c3236575293fce5447693c63dfb16134b6c51b0845",
+    "project_id": "20261201-8e47ad13-P01",
+    "version": "5fd7c326865e8769522fa4243e7e81213fdab813",
+    "demo": "README.md",
+    "run": "./verify.sh",
+    "batch_id": "20261201-8e47ad13",
+    "path": "lead-tail--8e47ad13--p01"
+  },
+  {
     "title": "柱镜校样台",
     "summary": "亚像素栅距与相位驱动的列采样，分离视角重读校验",
     "category": "D",
@@ -1706,6 +1794,20 @@
     "version": "登记",
     "batch_id": "20261202-52f415bb",
     "path": "markseat--52f415bb--p15"
+  },
+  {
+    "title": "mass-ruler",
+    "summary": "按积分CDF距离与总变差对候选排名，检验质量移动分歧边界",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "mass-ruler--8e47ad13--p03/project.json",
+    "source_sha256": "16424b9678da7eb81caf94ff093feb5d6424f6d96fcb098c271e824d567df056",
+    "project_id": "20261201-8e47ad13-P03",
+    "version": "f9f7b3a9c5812c99fb899b0ee3f07f81de5dbe6f",
+    "demo": "README.md",
+    "run": "./verify.sh",
+    "batch_id": "20261201-8e47ad13",
+    "path": "mass-ruler--8e47ad13--p03"
   },
   {
     "title": "名录对簿",
@@ -1831,6 +1933,30 @@
     "source": "narrowframe/README.md",
     "source_sha256": "dbcb699d90568d3e1b0d91a772beb14885dc7cc87a48fb6757c285f5cb4745df",
     "path": "narrowframe"
+  },
+  {
+    "title": "necklace-rank",
+    "summary": "多项式系数分块进行多重集精确rank和unrank及前缀范围",
+    "category": "G",
+    "status": "已登记，待开发",
+    "source": "necklace-rank--8e47ad13--p13/project.json",
+    "source_sha256": "91a137471414f37dad9b7cde72be0ba11cd75496344913cd1422539f549023e9",
+    "project_id": "20261201-8e47ad13-P13",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "necklace-rank--8e47ad13--p13"
+  },
+  {
+    "title": "newton-portraits",
+    "summary": "为原创多项式画根盆，按轨道绕行方向着色，以连续根置换编排三幅画",
+    "category": "A",
+    "status": "已登记，待开发",
+    "source": "newton-portraits--8e47ad13--p14/project.json",
+    "source_sha256": "37ac6f682e50ddb3bc13b1c00d482c320f93b4fdd4c890f641ed3704d8d0e26b",
+    "project_id": "20261201-8e47ad13-P14",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "newton-portraits--8e47ad13--p14"
   },
   {
     "title": "宽尖字样铸坊",
@@ -2141,6 +2267,30 @@
     "run": "python3 -B berth.py ablate --out /tmp/berth-ablation",
     "batch_id": "20261202-a83f6b",
     "path": "pattern-berth--a83f6b--p02"
+  },
+  {
+    "title": "paula-map",
+    "summary": "循ProTracker序列表索引图样，解包四字节单元和乐器号，定位样本循环并交叉核对被引用的乐器",
+    "category": "C",
+    "status": "开发中",
+    "source": "paula-map--8e47ad13--p08/project.json",
+    "source_sha256": "7a08de20612b42092af599a9fa78b9857fd74e634729abad6ecbec9386d2790a",
+    "project_id": "20261201-8e47ad13-P08",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "paula-map--8e47ad13--p08"
+  },
+  {
+    "title": "pebble-vault",
+    "summary": "仅当前驱齐备可放石，释放重算以在石数约束内到达目标，搜索最优操作",
+    "category": "B",
+    "status": "已登记，待开发",
+    "source": "pebble-vault--8e47ad13--p09/project.json",
+    "source_sha256": "cd17fddb3bf33132993124003494817bd6f2b299d88216ad1508e6d45faa90dd",
+    "project_id": "20261201-8e47ad13-P09",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "pebble-vault--8e47ad13--p09"
   },
   {
     "title": "踏板音符账",
@@ -3071,6 +3221,18 @@
     "path": "score-tie--a9f31e--p08"
   },
   {
+    "title": "scribe-split",
+    "summary": "分作者训练平滑字符N元模型，在切换代价下解码段落作者并对自有留出文本复核",
+    "category": "E",
+    "status": "已登记，待开发",
+    "source": "scribe-split--8e47ad13--p11/project.json",
+    "source_sha256": "61e42c69621fb86722a35e187141743a7f7ac998f028f8cc58d92ad58b73513c",
+    "project_id": "20261201-8e47ad13-P11",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "scribe-split--8e47ad13--p11"
+  },
+  {
     "title": "消失的细线",
     "summary": "同一合成几何场景计算前向和后向切缝，跟踪原像素邻接与细线存活",
     "category": "F",
@@ -3108,6 +3270,18 @@
     "run": "在现代浏览器中打开项目内 index.html",
     "batch_id": "20261201-a93e6c",
     "path": "seed-circuit--a93e6c--p09"
+  },
+  {
+    "title": "segy-tracebook",
+    "summary": "解析 SEG-Y rev1 大端文件头与每道样本数、坐标倍率，构建可定位的道目录",
+    "category": "C",
+    "status": "开发中",
+    "source": "segy-tracebook--8e47ad13--p07/project.json",
+    "source_sha256": "6edad946e6dffd3ee426f3bc4a3aff6434882b25ebf7acd969932d56dba662c7",
+    "project_id": "20261201-8e47ad13-P07",
+    "version": "立项",
+    "batch_id": "20261201-8e47ad13",
+    "path": "segy-tracebook--8e47ad13--p07"
   },
   {
     "title": "Selvedge 织样室 · 织谱反推台",
@@ -3812,6 +3986,20 @@
     "path": "token-reach--8fd9--p13"
   },
   {
+    "title": "token-seam",
+    "summary": "中列分割重建全局最优路径，对照全矩阵空间及代价",
+    "category": "G",
+    "status": "独立评审中",
+    "source": "token-seam--8e47ad13--p04/project.json",
+    "source_sha256": "c6db70d78149b715b3d0cdfb14aeab97baa98b8c463b2ebca48e61cfd56c158c",
+    "project_id": "20261201-8e47ad13-P04",
+    "version": "f0818702796f108335857c533053dcf90e59d796",
+    "demo": "README.md",
+    "run": "./verify.sh",
+    "batch_id": "20261201-8e47ad13",
+    "path": "token-seam--8e47ad13--p04"
+  },
+  {
     "title": "钟楼谱局",
     "summary": "place notation 相邻换位、触段编排及重复行真值验证",
     "category": "D",
@@ -4051,6 +4239,20 @@
     "run": "python3 experiment.py --out results",
     "batch_id": "20261201-fen-781d",
     "path": "waiting-room-length--fen--p02"
+  },
+  {
+    "title": "wal-readmark",
+    "summary": "双读者按相反顺序释放，比较检查点回填帧与截断字节",
+    "category": "G",
+    "status": "独立评审中",
+    "source": "wal-readmark--8e47ad13--p02/project.json",
+    "source_sha256": "74fabe458bec93dbbb7e27c073263c3d79c9442df47c25f41a5dcbdefd978164",
+    "project_id": "20261201-8e47ad13-P02",
+    "version": "af39ec0815d23bf5b276a215a6c16be5614cffe7",
+    "demo": "README.md",
+    "run": "./verify.sh",
+    "batch_id": "20261201-8e47ad13",
+    "path": "wal-readmark--8e47ad13--p02"
   },
   {
     "title": "迟到事件工坊",
