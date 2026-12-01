@@ -1,0 +1,26 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "category": "B",
+  "core_mechanism": "确定性滑盘镜面反射与扫掠碰撞，根据触碰顺序推进关卡",
+  "purpose": "台面解谜玩家挑战有限杆数的反弹",
+  "main_user_action": "瞄准滑盘，使其依次接触目标并避开陷区",
+  "inputs_outputs": "方向和力度 → 轨迹、目标与成绩回放",
+  "project_path": "cushion-run--6e0609a3--p10",
+  "title": "Cushion Run · 库边连线",
+  "version": "V1",
+  "status": "V1 已冻结，独立审查中",
+  "accepted": false,
+  "exploratory": false,
+  "v1_commit": "ebfd4e16c2753627717d0870a047f4ebc74ec94d",
+  "independent_reviewers": [],
+  "run": "python3 -m http.server 3610；访问该目录 index.html",
+  "demo": "index.html",
+  "evidence": [
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "docs/V1.md"
+  ]
+}
