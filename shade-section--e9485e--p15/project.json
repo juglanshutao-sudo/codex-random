@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-e9485e-P15",
+  "batch_id": "20261201-e9485e",
+  "slot": "P15",
+  "name": "Shade Section · 有限檐口的窗日照",
+  "category": "F",
+  "purpose": "让建筑日照设计学习者比较檐口与朝向对窗直射时段及面积的影响。",
+  "mechanism": "太阳轨道与地平坐标、有限宽檐口对竖直窗的解析裁剪、按时段面积积分和带剖面的建筑图。",
+  "run": "python3 -B shade.py examples/flagstaff.json --out run/flagstaff",
+  "evidence": ["evidence/v0/probe.csv","evidence/v1/base/summary.json","evidence/v1/base/2026-06-21.svg","evidence/v1/base/2026-12-21.csv","evidence/v1/variants.csv","evidence/v1/spa_reference.csv","evidence/v1/checks.txt","docs/sources.md"],
+  "status": "review_pending"
+}
