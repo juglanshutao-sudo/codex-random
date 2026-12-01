@@ -156,13 +156,15 @@ def audit(manifest):
             state = 'default' if winner == 'object' else 'selected'
             outcome = dict(status=state, key=winner, impl=record['impl'], source=record['source'])
         except RuntimeError as error:
-            if not str(error).startswith('Ambiguous dispatch:'):
-                raise
-            # All registry classes are declared in our fixed, local namespace.
-            names = sorted(re.findall(r"<class 'manifest\.([^']+)'>", str(error)))
-            if len(names) != 2 or any(n not in candidates for n in names):
-                raise ManifestError(f'unrecognized runtime ambiguity format: {error}') from error
-            outcome = {'status': 'ambiguous', 'keys': names}
+            if str(error) == "Inconsistent hierarchy":
+                outcome = {"status":"inconsistent_hierarchy","candidates":sorted(candidates)}
+            else:
+                if not str(error).startswith("Ambiguous dispatch:"):
+                    raise
+                names = sorted(re.findall(r"<class 'manifest\.([^']+)'>",str(error)))
+                if len(names) != 2 or any(n not in candidates for n in names):
+                    raise ManifestError(f"unrecognized runtime ambiguity format: {error}") from error
+                outcome = {"status":"ambiguous","keys":names}
         queries[name] = {'outcome': outcome, 'mro': [c.__name__ for c in cls.__mro__],
                          'candidates': candidates}
     return {'queries': queries, 'history': history, 'virtual': virtual_events}
@@ -192,6 +194,8 @@ def render(report):
     def label(x):
         if x is None:
             return '—'
+        if x['status'] == 'inconsistent_hierarchy':
+            return 'INCONSISTENT(' + ', '.join(x['candidates']) + ')'
         if x['status'] == 'ambiguous':
             return 'AMBIGUOUS(' + ', '.join(x['keys']) + ')'
         return f'{x["key"]} → {x["impl"]} [{x["source"]}]'
