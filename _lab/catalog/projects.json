@@ -53,10 +53,12 @@
     "title": "Alphabetic Press",
     "summary": "区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举",
     "category": "G",
-    "status": "in_review",
+    "status": "reviewed",
     "source": "alphabetic-press--f33702--p03/project.json",
-    "source_sha256": "d62bc35d11b8e30031848c23f5af56f953691f49d7069565d1c740d5ad5a2f06",
+    "source_sha256": "e9e172cea607f540182f9c5bd62a1793475f9a4a88594f36e62a696a272ad5e3",
     "project_id": "20261201-f33702-P03",
+    "version": "V3 · 独立复验",
+    "review": "docs/reviews/README.md",
     "demo": "evidence/summary.json",
     "run": "python3 press.py compare examples/weights.json",
     "batch_id": "20261201-f33702",
@@ -335,6 +337,19 @@
     "run": "python -B calibridge.py run --out results",
     "batch_id": "20261201-fe49a5ab",
     "path": "calibridge--fe49a5ab--p02"
+  },
+  {
+    "title": "Cantilever Club",
+    "summary": "逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演",
+    "category": "B",
+    "status": "in_review",
+    "source": "cantilever-club--f33702--p11/project.json",
+    "source_sha256": "dea6b6b389553308dd50779fee3ef6c213ef62ebbda8e0b5fbeb028a0497f032",
+    "project_id": "20261201-f33702-P11",
+    "demo": "index.html",
+    "run": "python3 -m http.server 18111 --bind 127.0.0.1",
+    "batch_id": "20261201-f33702",
+    "path": "cantilever-club--f33702--p11"
   },
   {
     "title": "卷页编目",
@@ -824,6 +839,21 @@
     "run": "python3 main.py analyze examples/textbook.json",
     "batch_id": "20261201-2791e7e3",
     "path": "dependency-chase--2791--p12"
+  },
+  {
+    "title": "Dice Foundry",
+    "summary": "多重集约束分配、逐面对精确胜和负证明、配对纸模接缝与重开审计。",
+    "category": "D",
+    "status": "reviewed",
+    "source": "dice-foundry--f33702--p08/project.json",
+    "source_sha256": "2b80e43e78bfdd0381150ea84271cf32322ce0f76d97247909f647f669612d2e",
+    "project_id": "20261201-f33702-P08",
+    "version": "V3 · 独立复验",
+    "review": "docs/reviews/README.md",
+    "demo": "proof/table-kit/table-kit.pdf",
+    "run": "python3 demo.py",
+    "batch_id": "20261201-f33702",
+    "path": "dice-foundry--f33702--p08"
   },
   {
     "title": "分水岭图志 · Divide Atlas",
@@ -2034,6 +2064,19 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "match-folio--33bd978d--p12"
+  },
+  {
+    "title": "Mileage Intervals",
+    "summary": "训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计",
+    "category": "E",
+    "status": "in_review",
+    "source": "mileage-intervals--f33702--p10/project.json",
+    "source_sha256": "11b117e15b5c67769f8f888d7692d9cf3fbec9058cac9c890d1741ad97a76a47",
+    "project_id": "20261201-f33702-P10",
+    "demo": "evidence/audit.txt",
+    "run": "python -B mileage.py predict evidence/model.json examples/citroen.json",
+    "batch_id": "20261201-f33702",
+    "path": "mileage-intervals--f33702--p10"
   },
   {
     "title": "错综 · Mispick",
@@ -3288,6 +3331,19 @@
     "path": "quiet-lattice--993475da--p03"
   },
   {
+    "title": "Quire Witness",
+    "summary": "带来源与确信度的叶位配对图，按材料分开替叶及原叶，导出对开、展开与结构图",
+    "category": "C",
+    "status": "in_review",
+    "source": "quire-witness--f33702--p07/project.json",
+    "source_sha256": "9b17407c8a3749cdf8974d6c343981bfacf2060d81e01133d8bdbcb45283f780",
+    "project_id": "20261201-f33702-P07",
+    "demo": "evidence/cabinet/q001-01.svg",
+    "run": "python3 -B quire.py show examples/cabinet.json",
+    "batch_id": "20261201-f33702",
+    "path": "quire-witness--f33702--p07"
+  },
+  {
     "title": "Quorum Dice",
     "summary": "无放回顺序检验的吸收态概率递推和独立核查",
     "category": "F",
@@ -3387,6 +3443,19 @@
     "run": "python compass.py case --x 0 --y 3",
     "batch_id": "20261201-d87c50",
     "path": "ratio-compass--d87c50--p01"
+  },
+  {
+    "title": "Ratio Foundry",
+    "summary": "按实物数量组合多级齿比，用有理数精确排序、保留误差与复杂性取舍",
+    "category": "F",
+    "status": "in_review",
+    "source": "ratio-foundry--f33702--p14/project.json",
+    "source_sha256": "ce40c3c98520a732008ce31ce407835f17cb5e448f78e6f5609ac3979beb2bfd",
+    "project_id": "20261201-f33702-P14",
+    "demo": "evidence/catalog.txt",
+    "run": "python3 ratio_foundry.py examples/catalog-3938.json",
+    "batch_id": "20261201-f33702",
+    "path": "ratio-foundry--f33702--p14"
   },
   {
     "title": "Reciprocal Log",
@@ -3789,6 +3858,21 @@
     "path": "seed-circuit--a93e6c--p09"
   },
   {
+    "title": "Segment Ring Press · 分段木碗排料单",
+    "summary": "外边相切与内孔顶点约束、带斜锯缝和两端楔损的方端批料、跨板整数分配与毫米拼样",
+    "category": "D",
+    "status": "reviewed",
+    "source": "segment-ring--f33702--p09/project.json",
+    "source_sha256": "364a4290efb919970864aeb75817be1b47288cf3dfc64ad37ffe5e8e5e079f95",
+    "project_id": "20261201-f33702-P09",
+    "version": "V3 · 独立复验",
+    "review": "docs/reviews/README.md",
+    "demo": "examples/packet/layer-02-belly.svg",
+    "run": "python3 -B press.py examples/copper-beech.json \"$(mktemp -d)\"",
+    "batch_id": "20261201-f33702",
+    "path": "segment-ring--f33702--p09"
+  },
+  {
     "title": "segy-tracebook",
     "summary": "解析 SEG-Y rev1 大端文件头与每道样本数、坐标倍率，构建可定位的道目录",
     "category": "C",
@@ -3835,9 +3919,9 @@
     "title": "Service Almanac",
     "summary": "覆写周历的日期例外、机构时区的民用日映射、确定及相位不确定频率窗口的首站计数",
     "category": "C",
-    "status": "reviewed",
+    "status": "completed",
     "source": "service-almanac--f33702--p06/project.json",
-    "source_sha256": "4df76a1d289115b946d0e56dc252080e37f0a2a4e654033c0b737b310066817b",
+    "source_sha256": "b7b62d5a44de143a24e47de4b04f5dfd59c3c4c86ace0f90c46d787e25323c5a",
     "project_id": "20261201-f33702-P06",
     "version": "V3 + V2复验",
     "review": "docs/independent-review.md",
@@ -4542,10 +4626,12 @@
     "title": "Tie Ledger",
     "summary": "按分数时点与发声音高匹配独立的声音和印刷端点，保留重叠同音的歧义",
     "category": "C",
-    "status": "in_review",
+    "status": "reviewed",
     "source": "tie-ledger--f33702--p05/project.json",
-    "source_sha256": "3016e87ada58cab158bc399833e71cb45dd683a84736435494ecaa1ba05d5ee8",
+    "source_sha256": "adc7107b4525e4914c72850465d2dcf609f1dd34823bea005b6fb045e535249d",
     "project_id": "20261201-f33702-P05",
+    "version": "V3 · 独立复验",
+    "review": "docs/reviews/README.md",
     "demo": "evidence/arpeggio.json",
     "run": "python3 -B tie_ledger.py examples/33k-Tie-Types.xml",
     "batch_id": "20261201-f33702",
@@ -4706,6 +4792,19 @@
     "run": "python3 turnrest.py examples/rehearsal.mxl",
     "batch_id": "20261202-a83f6b",
     "path": "turn-rest--a83f6b--p05"
+  },
+  {
+    "title": "Turning Mill",
+    "summary": "有限令牌驱动环上双方棋子换位；以新磨取子、保护子、封锁及重复结算。",
+    "category": "B",
+    "status": "in_review",
+    "source": "turning-mill--f33702--p12/project.json",
+    "source_sha256": "76e94c789684d8b0bdfc03b2004bf8182e9ed67d9e24e27290cae938985b4b9d",
+    "project_id": "20261201-f33702-P12",
+    "demo": "index.html",
+    "run": "python3 -m http.server 18112 --bind 127.0.0.1",
+    "batch_id": "20261201-f33702",
+    "path": "turning-mill--f33702--p12"
   },
   {
     "title": "Type Tide",
