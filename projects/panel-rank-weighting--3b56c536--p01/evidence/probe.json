@@ -1,0 +1,84 @@
+{
+  "divergence": {
+    "groups": [
+      [
+        "BAC",
+        "BAC",
+        "BAC",
+        "BAC"
+      ],
+      [
+        "ABC"
+      ],
+      [
+        "ACB"
+      ]
+    ],
+    "losses": {
+      "ballot": {
+        "ABC": "5",
+        "ACB": "9",
+        "BAC": "3",
+        "BCA": "9",
+        "CAB": "15",
+        "CBA": "13"
+      },
+      "group": {
+        "ABC": "2",
+        "ACB": "3",
+        "BAC": "3",
+        "BCA": "6",
+        "CAB": "6",
+        "CBA": "7"
+      }
+    },
+    "winners": {
+      "ballot": [
+        "B"
+      ],
+      "group": [
+        "A"
+      ]
+    }
+  },
+  "tie": {
+    "groups": [
+      [
+        "BAC",
+        "BAC",
+        "BAC",
+        "BAC"
+      ],
+      [
+        "ABC"
+      ]
+    ],
+    "losses": {
+      "ballot": {
+        "ABC": "4",
+        "ACB": "9",
+        "BAC": "1",
+        "BCA": "6",
+        "CAB": "14",
+        "CBA": "11"
+      },
+      "group": {
+        "ABC": "1",
+        "ACB": "3",
+        "BAC": "1",
+        "BCA": "3",
+        "CAB": "5",
+        "CBA": "5"
+      }
+    },
+    "winners": {
+      "ballot": [
+        "B"
+      ],
+      "group": [
+        "A",
+        "B"
+      ]
+    }
+  }
+}

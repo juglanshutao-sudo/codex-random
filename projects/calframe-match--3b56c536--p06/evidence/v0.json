@@ -1,0 +1,21 @@
+{
+  "light": {
+    "INSTRUME": "CCD-A/West",
+    "FILTER": "Blue",
+    "EXPTIME": "120",
+    "CCD-TEMP": "-10.0",
+    "YBINNING": "1"
+  },
+  "dark": {
+    "same_exposure": true,
+    "temperature_difference_C": 6.0,
+    "tolerance_C": 1,
+    "meets_temperature": false
+  },
+  "flat": {
+    "light_bin_y": "1",
+    "master_bin_y": null,
+    "missing_as_wildcard_accepts": true,
+    "strict_predicate": "unknown"
+  }
+}

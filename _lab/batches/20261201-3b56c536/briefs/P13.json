@@ -1,0 +1,57 @@
+{
+  "title": "Sprigtrace",
+  "slug": "sprigtrace",
+  "category": "G",
+  "audience": "Artists and language learners debugging procedural branching drawings",
+  "action": "Compile and trace a plant grammar from a produced segment to its rule history",
+  "mechanism": "Bounded L-system expansion with turtle stack semantics and per-stroke derivation provenance",
+  "io": "A generation grammar → vector drawing, stroke trace and source diagnostic",
+  "difference": [
+    "Glyph Kiln expands a tiled spatial grammar; Sprigtrace traces single-stroke ancestry through turtle movement and branch restoration."
+  ],
+  "project_id": "20261201-3b56c536-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/sprigtrace--3b56c536--p13",
+  "card": {
+    "title": "Sprigtrace",
+    "slug": "sprigtrace",
+    "role": "primary",
+    "category": "creative compiler / interpreter",
+    "user": "A generative illustrator who needs to explain which rewrite caused a stray stroke in a branching drawing.",
+    "action": "Write a small deterministic L-system, compile generations to a plot, and inspect a stroke number to walk back to the source rule.",
+    "core_mechanism": "Parse an axiom, simultaneous single-symbol productions, a turn angle and step. Evaluate a depth-bounded expansion with an explicit frame stack; interpret pen movement and branch push/pop, preserving production line and replacement offset for each stroke.",
+    "inputs_outputs": "UTF-8 rule file, generation depth and optional queried stroke → SVG polylines, dimensions and stroke count, plus an inspectable rule-ancestry trace or source-located error.",
+    "hard_parts": [
+      "Keep sibling symbols from being rewritten an extra generation, and restore both turtle position and heading when leaving nested branches.",
+      "Estimate capped expansion work before evaluating exponential rules, then map stroke indices to reproducible generation ancestry without holding every intermediate string."
+    ],
+    "risk": "Silent explosive growth, corrupted ancestry across reused rules, and stray connecting strokes when returning from a branch.",
+    "acceptance": [
+      "Axiom F, F→F+F, angle 90, step 1 at depth 2 draws four strokes and returns to origin within 1e-8. The independent oracle expands eagerly and evaluates a small command stream.",
+      "F[+F]F at angle 90 draws the final stroke from the end of the first to the forward-axis point 2 units from the origin. Each emitted stroke maps to a source character, and an untouched symbol preserves its ancestry.",
+      "Malformed brackets, duplicate rules, unknown directives and excessive expansion fail before publishing SVG. A repeated render matches byte-for-byte on the same interpreter."
+    ],
+    "conditions": "2D deterministic context-free single-symbol productions, single-character alphabet, bound depth and total terminals, tracing only requested strokes. Document angle direction, root heading, branch semantics and SVG coordinate conversion.",
+    "value": "An artist can alter the grammar at the line responsible for a visible stroke. A growing specimen and a hand-plotted fork expose the mechanism immediately.",
+    "real_need": "The Nature of Code teaches grammar expansion separately from drawing, and L-studio accepts model files to produce visual models. Stroke-level ancestry is the proposed teaching and debugging interaction.",
+    "references": [
+      [
+        "The Nature of Code, Fractals",
+        "https://natureofcode.com/fractals/",
+        "The L-system section explains axioms, simultaneous generations, and a string-replacement example."
+      ],
+      [
+        "Algorithmic Botany, L-studio",
+        "https://algorithmicbotany.org/lstudio/whatis.html",
+        "cpfg and lpfg consume L-system model files and produce a visual representation; L-studio includes editors and models."
+      ],
+      [
+        "Python turtle",
+        "https://docs.python.org/3/library/turtle.html",
+        "The drawing API executes forward movement and relative turns and exposes position and heading to inspect."
+      ]
+    ]
+  }
+}

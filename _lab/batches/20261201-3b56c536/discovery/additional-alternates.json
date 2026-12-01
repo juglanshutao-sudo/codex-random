@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Typecase Census",
+    "category": "G",
+    "experience": "A font engineer supplies a normalized repertoire and multiple sfnt cmap tables; the CLI provides a minimal fallback cover, unresolved code points and witnesses for every selected font.",
+    "mechanism": "Exact finite set-cover over supported Unicode scalars, with bounded branch and bound and an independently checked small oracle.",
+    "difficulty": [
+      "Correctly auditing range-based versus segmented maps",
+      "Generating optimality certificates and deterministic ties"
+    ],
+    "uncertainty": "Fonts with variation selectors require explicit support boundaries",
+    "verification": "Hand-constructed fonts with distinct and shared coverage plus installed open fonts; compare tiny instances with exhaustive cover",
+    "conditions": "Python, fontTools, licensed or synthetic fixtures",
+    "difference": "Unlike archived image workflows and plural-rule mapping this selects font files using actual glyph repertoire coverage",
+    "value": "Font production and document fallback audit; validate with fontTools cmap documentation if selected"
+  },
+  {
+    "title": "Spool Escape",
+    "category": "B",
+    "experience": "Two players remove an exposed spool from opposite ends of interlaced lanes, changing which next lane unlocks. Play the authored campaign or request a certified winning continuation.",
+    "mechanism": "Finite impartial game using memoized Sprague–Grundy decomposition along disconnected lanes; enumerate and verify low-order states.",
+    "difficulty": [
+      "Keeping the board's visible unlocks consistent with reversible moves",
+      "Building instructive positions whose winning choice requires decomposition"
+    ],
+    "uncertainty": "Whether the chosen splitting rules produce interesting nimbers beyond parity",
+    "verification": "Exhaustively compare direct win/loss search on small boards then play a complete branching campaign",
+    "conditions": "Python or JavaScript, no network",
+    "difference": "Unlike previous loom projects there is no weave drafting or fabric output; play centers on disjunctive games",
+    "value": "Strategic game and mathematical play"
+  },
+  {
+    "title": "Catchword Collator",
+    "category": "C",
+    "experience": "A bibliographer enters the catchword printed on each leaf and the first words of possible successor leaves. The CLI shows conflicting and ambiguous reconstructions.",
+    "mechanism": "Rank normalized word matches, then find admissible leaf-order paths while respecting known bound pairs.",
+    "difficulty": [
+      "Distinguishing repeated formulaic text",
+      "honoring missing and uncertain leaves."
+    ],
+    "uncertainty": "Historical spelling may defeat exact matching.",
+    "verification": "Use authored counterexamples and a fully attributed public-domain quire, enumerate small solutions for comparison.",
+    "conditions": "Transcribed tokens and Python.",
+    "difference": "Earlier booklet imposition calculates print layout; this reconstructs historical leaf order from textual evidence.",
+    "value": "Reader experience, production workflow or reproducible engineering as described above."
+  },
+  {
+    "title": "Vernier Set",
+    "category": "F",
+    "experience": "A mechanical hobbyist specifies a target change-gear ratio and available tooth counts; receive a buildable compound train with exact ratio and signed error.",
+    "mechanism": "Enumerate constrained shaft pairings, accounting for repeated physical gears, compound reversal and attainable ratio intervals.",
+    "difficulty": [
+      "Avoid double-using a gear",
+      "certify ties under center-distance constraints."
+    ],
+    "uncertainty": "An optimum ratio may not fit the declared shaft layout.",
+    "verification": "Analytic tooth-ratio cases, exhaustive tiny inventory and an impossible fit.",
+    "conditions": "CPU and a declared gear inventory; analytical only.",
+    "difference": "Whale Lift produces cams, Geneva Motion models one intermittent drive; this selects gear trains subject to finite stock.",
+    "value": "Reader experience, production workflow or reproducible engineering as described above."
+  },
+  {
+    "title": "Cistern Gauge",
+    "category": "F",
+    "experience": "A maker chooses a tank tilt and dipstick position, queries liquid volume and prints a nonlinear calibration strip.",
+    "mechanism": "Clip a closed polyhedron by a gravity plane; integrate signed tetrahedral volume; invert level with bracketing.",
+    "difficulty": [
+      "Robust grazing-plane topology",
+      "invert flat or empty sections honestly."
+    ],
+    "uncertainty": "Near-coplanar planes may amplify tolerance errors.",
+    "verification": "Compare cuboid and wedge closed forms; test monotonicity, scale laws and inversion residual.",
+    "conditions": "Offline CPU and closed convex polyhedron.",
+    "difference": "Kiln Profile integrates a rotational solid upright; this models tilt and off-axis gauging in polyhedral tanks.",
+    "value": "Reader experience, production workflow or reproducible engineering as described above."
+  },
+  {
+    "title": "Pinch Recorder",
+    "category": "D",
+    "experience": "A groove-cutting artist supplies a short PCM test passage, groove pitch bounds and amplitude envelope to lay out a side on a paper proof.",
+    "mechanism": "Integrate radius over revolution angle using look-ahead transverse envelope bounds; report adjacent-turn clearance and playing-time tradeoffs.",
+    "difficulty": [
+      "Cross-turn envelope alignment",
+      "constant rotation and physical units."
+    ],
+    "uncertainty": "Clearance bounds can be too conservative on isolated peaks.",
+    "verification": "Check constant-amplitude analytic case, single peak and independently sampled neighbor distances.",
+    "conditions": "Offline PCM and Python; no cutter or physical performance claim.",
+    "difference": "BWF tools cut or time-align audio; this maps PCM envelope to adjacent-turn manufacturing geometry.",
+    "value": "Reader experience, production workflow or reproducible engineering as described above."
+  },
+  {
+    "title": "Domino Scorebook",
+    "category": "B",
+    "experience": "Players create a chain of doubly used clues where each placement turns one future clue face-down; a replay records the forced ending.",
+    "mechanism": "Alternating drafting and visibility changes in a finite tile-matching puzzle; exhaustive reachable-state witnesses.",
+    "difficulty": [
+      "Communicate hidden-state constraints",
+      "ensure authored positions favor more than greedy continuation."
+    ],
+    "uncertainty": "Optimal play may collapse to simple endpoint rules.",
+    "verification": "Enumerate small positions, compare heuristic vs exhaustive play, test full campaign and replay.",
+    "conditions": "Python or browser with authored tiles.",
+    "difference": "Existing turn-based games use auctions, rail routing or sailing rather than consumed visibility in domino chains.",
+    "value": "Reader experience, production workflow or reproducible engineering as described above."
+  },
+  {
+    "title": "Bellows Fold",
+    "category": "A",
+    "experience": "Fold a strip of measured paper through a user-selected angle sequence and render an ink transfer record of which faces touched.",
+    "mechanism": "Piecewise rigid fold transforms and collision/contact between oriented polygon faces with fixed paper width.",
+    "difficulty": [
+      "Parallel contact tolerances",
+      "ordering simultaneous face contacts."
+    ],
+    "uncertainty": "Continuously moving facets may collide before target pose.",
+    "verification": "Hand-fold canonical two and three crease samples, check conservation and export repeatability.",
+    "conditions": "CPU and analytic simulation with optional paper replication.",
+    "difference": "Foldroom coaches imposed book pagination; this uses face-face contact as an artistic mark-making process.",
+    "value": "Reader experience, production workflow or reproducible engineering as described above."
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "title": "Detentbench",
+  "slug": "detentbench",
+  "category": "F",
+  "audience": "Embedded engineers inspecting sampled rotary encoder behavior",
+  "action": "Change polling and bounce conditions and identify when the measured count diverges",
+  "mechanism": "Generate quadrature phase traces with a known reference movement, compare hardware sampling and decoding assumptions",
+  "io": "Trace or movement specification plus sampling schedule → transitions, decoded position and missed/invalid counts",
+  "difference": [
+    "Drift Watch evaluates change detection on real-valued observations; this decodes two-bit Gray transitions from rotating encoders."
+  ],
+  "project_id": "20261201-3b56c536-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/detentbench--3b56c536--p14",
+  "card": {
+    "title": "Detentbench",
+    "slug": "detentbench",
+    "role": "primary",
+    "category": "embedded engineering / simulation",
+    "user": "A keyboard firmware maker diagnosing a rotary knob that occasionally drops a detent.",
+    "action": "Replay captured A/B edges or synthesize a knob turn, then sweep polling intervals and inspect the first sample that made travel ambiguous.",
+    "core_mechanism": "A discrete-event signal timeline emits Gray-code position changes and reversible contact bounce. A periodic sampler feeds a four-state transition decoder. Compare direct edge observations with every sampled sequence and with declared ground truth only when available.",
+    "inputs_outputs": "Integer-microsecond CSV of A/B levels or a signed motion recipe plus sample period and phase → decoded trajectory, illegal transitions, per-period counts and first divergence. Generated traces can be saved for replay.",
+    "hard_parts": [
+      "Handle direction reversals and contact chatter without promoting a partial sequence to a complete detent.",
+      "Make aliasing observable even when whole cycles disappear between identical samples; distinguish model truth, high-resolution capture reference, and unknowable absolute physical travel."
+    ],
+    "risk": "A skipped pair may look illegal but a whole lost cycle can look completely valid. A confident assertion of physical travel on a measured trace would mislead.",
+    "acceptance": [
+      "Explicit A/B sequence 00,01,11,10,00 increments four quarter-steps; reversing that sequence decrements four; an adjacent reversal followed by a return nets zero.",
+      "Add three forward detents then one reverse to get +2 clean detents. At a sample period equal to one full uniform detent, aligned first/last states alias and report 0 observed plus truth delta 2, even without an illegal transition.",
+      "A direct 00→11 is an ambiguous diagonal and contributes no signed count under the declared discard rule. A capture with no independent truth labels differences relative to the supplied capture. Test edge coincident with a sample, partial detent at end, malformed timestamps and absent initial level."
+    ],
+    "conditions": "Single knob and binary channels, fixed integer time, positive polling interval, declared tie policy that applies events at or before sample time, selectable 2/4 edges per detent. No live hardware or electrical performance claims.",
+    "value": "Makes a missed step independently reproducible from a short waveform while showing which sampling assumptions caused it.",
+    "real_need": "QMK documents resolution changes and skipped pulses when reversing direction. PJRC explains incorrect counts after interrupt latency, and Wokwi warns that infrequent polling can miss rotations. These are concrete firmware troubleshooting tasks.",
+    "references": [
+      [
+        "QMK encoder configuration",
+        "https://docs.qmk.fm/features/encoders",
+        "QMK allows per-encoder resolution, direction flipping and a default position to address a skipped pulse at reversal."
+      ],
+      [
+        "PJRC Encoder",
+        "https://www.pjrc.com/teensy/td_libs_Encoder.html",
+        "Its 4X counting library documents missed changes under interrupt latency and the risk that following counts are wrong."
+      ],
+      [
+        "Wokwi KY-040 model",
+        "https://docs.wokwi.com/parts/wokwi-ky-040",
+        "The reference describes clockwise versus counterclockwise CLK/DT timing and recommends interrupts when a loop reads the pins too infrequently."
+      ]
+    ]
+  }
+}

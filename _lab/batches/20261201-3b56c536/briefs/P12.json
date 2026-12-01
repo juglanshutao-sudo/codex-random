@@ -1,0 +1,63 @@
+{
+  "title": "Pigment Tutor",
+  "slug": "pigment-tutor",
+  "category": "E",
+  "audience": "Printmakers separating pigment, paper and texture from example strokes",
+  "action": "Paint sparse labeled strokes, learn a local pixel classifier, inspect margin and revise masks on new plates",
+  "mechanism": "Fit pixel and neighborhood features to user labels, apply a learned multiclass segmenter to images and persist corrections and model provenance",
+  "io": "Image plates and sparse strokes → per-pixel probabilities, separations and versioned corrected model",
+  "difference": [
+    "Registered Ink Neighbor classifies whole digit images; this fits a dense material mask from sparse strokes and revises segmentation on different plates."
+  ],
+  "project_id": "20261201-3b56c536-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/pigment-tutor--3b56c536--p12",
+  "card": {
+    "slug": "pigment-tutor",
+    "title": "Pigment Tutor / 图版习色",
+    "category": "E",
+    "status": "recommended",
+    "user_action": "On an original decorative plate, mark a few examples of ink and substrate. Train a classifier, inspect its uncertain patches, apply it to a second plate and add correction strokes before exporting an editable mask.",
+    "mechanism": "Train a small regularized logistic classifier on sparse labeled pixels. Compare an RGB-only baseline against the same learner with fixed multiscale local means, spread and edge features. Normalize from training labels only, fit class-balanced weights, export model scores, and retrain with corrected labels. Record where new ink decisions extend beyond the stroke itself.",
+    "inputs_outputs": "Local plate raster plus labeled strokes keyed to image coordinates and class → reproducible fitted parameters, per-pixel score raster, thresholded mask, correction log and per-plate comparison.",
+    "hard_parts": [
+      "Fit and apply texture features consistently at image edges and across plates while retaining fine ink contours. Label model estimates as scores or uncalibrated probabilities.",
+      "Separate sparse training strokes and corrected plates from untouched reference masks. Evaluate before/after on untouched plates or withheld correction regions so that painting over an error cannot masquerade as model generalization."
+    ],
+    "uncertainty": "Multiscale evidence can erase small marks and can overfit the paper texture of one plate. Compare thin-line recall, whole-region IoU, true spatial transfer and a hard image with ambiguous paper or ink.",
+    "acceptance": "Pre-register fixed independent training, correction and evaluation plates. Compare both feature modes on identical strokes and a frozen test set. Report plate-level foreground IoU, thin-stroke recall and a threshold sweep. A correction must change a scored pixel outside its brush footprint, and saving/reloading the model must reproduce the output. Include one negative case or explicit failure to beat RGB. On the museum scan export an actual annotated region and mask; without a reference mask make only a qualitative observation.",
+    "conditions": "Offline. Plot or return usable probability/uncertainty maps, adjustable threshold, brush editing and actual mask export. Require both classes and report malformed/empty labels. Constrain image resolution and record downsampling method and transforms. A held-out test image used for scoring must remain absent from fit and parameter tuning.",
+    "value": "A decorative-print editor can isolate painted motifs from streaked, aged paper and revise the same classifier on similar material. ilastik and Weka explicitly document this sparse correction and reapplication workflow. Its usefulness for this particular collection is a testable adaptation.",
+    "novelty": "Tessera Ledger redistributes colors to fixed inventory, registered ink-neighbor classifies entire handwritten digits, and sprite-quilt packs known RGBA sprites. Pigment Tutor learns dense per-pixel ink masks from sparse corrections and tests transfer between plates.",
+    "resources": "Original seeded plates with known masks for quantitative evaluation. Real public-domain image: Japan, Textile Design for Stencil, 17th century, paint on paper, Rogers Fund 1920, Met 20.98.1 / object 68421. Observed dark green clustered motifs, pale birds and irregular stained/creased tan substrate. Official 479×625 JPEG obtained and opened at /tmp/pigment-tutor-met-68421.jpg; SHA256 f6d413f669d0539cec9b07d233e2c1302ea8d8337f58a5b604996c6ee9cd9596. Original metadata at /tmp/pigment-tutor-source.json. Distinguish a scan-derived mask from museum ground truth.",
+    "references": [
+      {
+        "name": "ilastik pixel classification",
+        "url": "https://www.ilastik.org/documentation/pixelclassification/pixelclassification",
+        "observation": "The workflow fits a random forest to annotated pixels using intensity, edge and texture features. It displays uncertainty and reuses a trained classifier on previously unseen images."
+      },
+      {
+        "name": "Trainable Weka Segmentation",
+        "url": "https://imagej.net/plugins/tws/",
+        "observation": "The plugin provides a toggled prediction overlay, separate most-likely-class and per-class probability outputs, and a saved classifier that can be applied to another image or stack."
+      },
+      {
+        "name": "scikit-image trainable segmentation",
+        "url": "https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_trainable_segmentation.html",
+        "observation": "The worked example trains on nonzero sparse mask labels with multiscale local-intensity, edge and texture features, then predicts the unlabelled pixels."
+      },
+      {
+        "name": "The Met, Textile Design for Stencil",
+        "url": "https://www.metmuseum.org/art/collection/search/68421",
+        "observation": "The object record identifies Japan, paint on paper, 17th century and explicitly labels the image Public Domain. Its collection API independently returns isPublicDomain=true and a working image URL."
+      },
+      {
+        "name": "Met Open Access JPEG",
+        "url": "https://images.metmuseum.org/CRDImages/as/web-large/DP14480.jpg",
+        "observation": "Downloaded and visually inspected. The visible recurring green foliage is distinct from some background stains but fine, near-paper-tone strokes complicate a simple binary definition."
+      }
+    ]
+  }
+}

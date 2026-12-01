@@ -1,0 +1,69 @@
+{
+  "title": "Plural Bridge",
+  "slug": "plural-bridge",
+  "category": "C",
+  "audience": "Localization maintainers changing gettext plural rules",
+  "action": "Compare old and new plural mappings and migrate only unambiguous translations",
+  "mechanism": "Map plural classes by exact or certified bounded periodic analysis, identify many-to-one disagreement and preserve ambiguous material for review",
+  "io": "A gettext catalog and new rule → migrated catalog, counterexamples and review report",
+  "difference": [
+    "PO Release Delta and Plural Press audit release/placeholder changes. This project proves which plural classes safely retain a translation after the numeric selection rule changes. A prior single-rule index-witness tool (event 390) does not build a translation-preserving migration across rules or detect merges of unequal existing translations."
+  ],
+  "project_id": "20261201-3b56c536-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/plural-bridge--3b56c536--p05",
+  "card": {
+    "slug": "plural-bridge",
+    "title": "Plural Bridge",
+    "audience": "Release engineers and translators maintaining gettext PO catalogs across a language-rule or dependency upgrade.",
+    "purpose": "Determine which existing translations still select the same text after a Plural-Forms header change, and generate a review queue with example counts for the others.",
+    "main_user_action": "Compare the catalog against a proposed header, inspect counterexamples, and export a proposed catalog and reviewer worksheet.",
+    "core_mechanism": "Parse a restricted GNU plural-expression grammar, derive a finite proof domain from raw-count thresholds and the least common multiple of literal modulo divisors, and build the old-index/new-index relation with the smallest count witnessing every reachable pair. In each entry, carry identical non-fuzzy source translations across the relation only when the target has a single distinct candidate value; flag split classes for linguistic review.",
+    "inputs_outputs": "Old UTF-8 PO and new Plural-Forms declaration → coverage matrix and proof bounds, conflict rows keyed by context and msgid, candidate PO with unresolved entries marked fuzzy, optional JSON. Untouched singular entries and source metadata round-trip.",
+    "hard_parts": [
+      "Prove the periodic tail for the accepted expression grammar, including boundaries at raw thresholds; apply a period/resource cap and report unproved rules rather than projecting a finite sample.",
+      "Map all reachable old strings to each new slot per context. Case splits can preserve runtime strings and still warrant a translator decision. Preserve translator flags, multiline strings, empty values and obsolete entries."
+    ],
+    "uncertainty": "A proof of index/string preservation cannot establish grammatical appropriateness after a language-rule change. Catalogs using unsupported arithmetic, placeholders or plural expressions need explicit handling.",
+    "acceptance": "For old `plural=(n != 1)` and new `plural=(n == 1 ? 1 : 0)`, swap slots, demonstrate identical lookups for n=0,1,2,101 and verify the symbolic proof. For old `n != 1` and new `(n % 10 == 1 ? 0 : 1)`, new slot 0 has witnesses 1 and 11 with different old strings, so emit both as a conflict. An unsupported expression containing variable-by-variable multiplication receives no universal claim. Reopen candidate PO with an independent reader and verify contexts/flags survive.",
+    "conditions": "Integer counts ≥0, GNU-style UTF-8 PO, documented grammar of Boolean conditions over n and n % positive literals plus integer result branches, with capped period. If the proof cannot complete, the output is a diagnostic.",
+    "value": "Converts an upgrade regression that can hide behind fully populated plural slots into exact failing counts and a catalog the translator can review.",
+    "differentiation": "The existing PEG revision project finds grammar acceptance changes in test strings. This product audits real catalogs, evaluates number selections for all supported counts, and produces per-message translation decisions. Weblate's documented completeness check and Babel's catalog API are complementary.",
+    "alternatives": [
+      "Enumerate counts to 1,000 as a diagnostic. Fast but misses rules with distant exceptions.",
+      "Run a PO linter and rely on locale defaults. Convenient baseline, insufficient for a catalog carrying an explicit older rule."
+    ],
+    "evidence": [
+      {
+        "title": "Django ticket #30439, translation issues after upgrade",
+        "url": "https://code.djangoproject.com/ticket/30439",
+        "accessed_utc": "2026-12-01",
+        "observation": "Maintainers and translators describe plural formulas from Django and third-party catalogs diverging, with Czech and Polish examples and several categories of runtime failure.",
+        "limitation": "A specific resolved incident, useful evidence of failure mode rather than frequency."
+      },
+      {
+        "title": "GNU gettext, Additional functions for plural forms",
+        "url": "https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html",
+        "accessed_utc": "2026-12-01",
+        "observation": "Plural-Forms declares the number of plural slots and an executable number-to-index rule. The examples include modulo tests and exceptional integer values.",
+        "limitation": "The GNU format accepts more expressions than a bounded-period proof subset should promise to support."
+      },
+      {
+        "title": "Babel, Messages and Catalogs",
+        "url": "https://babel.pocoo.org/en/stable/api/messages/catalog.html",
+        "accessed_utc": "2026-12-01",
+        "observation": "Babel exposes plural expressions and number of forms for catalogs, with locale-dependent examples. Its reader/model provides an independent output check.",
+        "limitation": "Babel's locale defaults do not prove compatibility for an application's custom old header."
+      },
+      {
+        "title": "Weblate translation checks",
+        "url": "https://docs.weblate.org/en/latest/user/checks.html",
+        "accessed_utc": "2026-12-01",
+        "observation": "Weblate checks whether translators filled all plural forms and explains that missing variants can display blank. This provides a useful baseline for completeness checks.",
+        "limitation": "Populated variants can still select different strings after changing an expression. This page documents checks, not incidence."
+      }
+    ]
+  }
+}
