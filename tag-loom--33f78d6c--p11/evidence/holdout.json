@@ -1,0 +1,303 @@
+{
+  "model_id": "5b7080e4ba1944c1ab6fe0b7cfdc7a964e36a189f77d9d9509c3a9bfbfb57f38",
+  "holdout_digest": "a157c22343e33ce939b141077e6041c0d15845f10eb32c10428d65b770d40f49",
+  "documents": 42,
+  "groups": 8,
+  "proposed": 34,
+  "correct_proposals": 33,
+  "coverage": 0.8095238095238095,
+  "accuracy_among_proposals": 0.9705882352941176,
+  "forced_top1_accuracy": 0.9047619047619048,
+  "majority_baseline": "digitization",
+  "majority_accuracy": 0.35714285714285715,
+  "matrix": {
+    "digitization": {
+      "digitization": 14,
+      "disposition": 1,
+      "facilities": 0,
+      "__review__": 0
+    },
+    "disposition": {
+      "digitization": 0,
+      "disposition": 7,
+      "facilities": 0,
+      "__review__": 4
+    },
+    "facilities": {
+      "digitization": 0,
+      "disposition": 0,
+      "facilities": 12,
+      "__review__": 4
+    }
+  },
+  "details": [
+    {
+      "id": "36cfr-1226.16-p1",
+      "gold": "disposition",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1226.16-p2",
+      "gold": "disposition",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "36cfr-1226.20-p1",
+      "gold": "disposition",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1226.20-p2",
+      "gold": "disposition",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1226.20-p4",
+      "gold": "disposition",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1226.20-p6",
+      "gold": "disposition",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1226.20-p7",
+      "gold": "disposition",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1226.20-p8",
+      "gold": "disposition",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "36cfr-1226.20-p9",
+      "gold": "disposition",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "36cfr-1226.20-p10",
+      "gold": "disposition",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "36cfr-1226.22-p1",
+      "gold": "disposition",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.20-p1",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.20-p2",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.20-p3",
+      "gold": "facilities",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "36cfr-1234.20-p4",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.20-p5",
+      "gold": "facilities",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "36cfr-1234.24-p1",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.24-p2",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.24-p3",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.24-p4",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.24-p6",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.24-p7",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.32-p2",
+      "gold": "facilities",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "36cfr-1234.32-p4",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.32-p5",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.32-p8",
+      "gold": "facilities",
+      "proposal": "facilities",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1234.32-p11",
+      "gold": "facilities",
+      "proposal": null,
+      "reasons": [
+        "ambiguous_labels"
+      ]
+    },
+    {
+      "id": "36cfr-1236.41-p2",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.41-p8",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.41-p32",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.41-p33",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.41-p35",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.41-p36",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.41-p38",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.41-p39",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.41-p43",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.52-p1",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.52-p2",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.52-p3",
+      "gold": "digitization",
+      "proposal": "disposition",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.52-p4",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.52-p5",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    },
+    {
+      "id": "36cfr-1236.52-p6",
+      "gold": "digitization",
+      "proposal": "digitization",
+      "reasons": []
+    }
+  ]
+}
