@@ -1,6 +1,6 @@
 """A single-partition, integer event-time tumbling window operator."""
 from dataclasses import asdict, dataclass
-
+from heapq import heappop, heappush
 
 from records import config, fields, integer, key_text, validate
 
@@ -20,6 +20,15 @@ class Engine:
         self.watermark = None
         self.offset = 0
         self.buckets = {}
+        self.pending = []
+        self.retiring = []
+
+    def index_window(self, slot, bucket):
+        self.buckets[slot] = bucket
+        # Both deadlines are monotonic in start; the key breaks emission ties.
+        if self.watermark is None or self.watermark < slot[0] + self.width:
+            heappush(self.pending, slot)
+        heappush(self.retiring, slot)
 
     def pane(self, slot, bucket, phase):
         start, key = slot
@@ -36,12 +45,11 @@ class Engine:
             self.offset += 1
             self.watermark = time
             out = []
-            for slot, bucket in sorted(self.buckets.items()):
-                end = slot[0] + self.width
-                if time >= end and bucket.revision == 0:
-                    out.append(self.pane(slot, bucket, "on_time"))
-                if time >= end + self.grace:
-                    del self.buckets[slot]
+            while self.pending and self.pending[0][0] + self.width <= time:
+                slot = heappop(self.pending)
+                out.append(self.pane(slot, self.buckets[slot], "on_time"))
+            while self.retiring and self.retiring[0][0] + self.width + self.grace <= time:
+                del self.buckets[heappop(self.retiring)]
             return out
         value = row["value"]
         key = row["key"]
@@ -53,7 +61,10 @@ class Engine:
             return [dict(at=self.offset, kind="late", key=key, start=start, end=end,
                          watermark=wm, event_time=time, value=value)]
         slot = (start, key)
-        bucket = self.buckets.setdefault(slot, Bucket())
+        bucket = self.buckets.get(slot)
+        if bucket is None:
+            bucket = Bucket()
+            self.index_window(slot, bucket)
         bucket.count += 1
         bucket.total += value
         if wm is not None and wm >= end:
@@ -89,7 +100,7 @@ class Engine:
             if (start % obj.width or slot in obj.buckets or expired or bucket.count < 1
                     or not 0 <= bucket.revision <= bucket.count or fired != (bucket.revision > 0)):
                 raise ValueError("inconsistent window in snapshot")
-            obj.buckets[slot] = bucket
+            obj.index_window(slot, bucket)
             events += bucket.count
         if events + int(wm is not None) > obj.offset:
             raise ValueError("snapshot has more observations than consumed records")

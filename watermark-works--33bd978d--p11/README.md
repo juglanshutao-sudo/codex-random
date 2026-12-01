@@ -33,3 +33,18 @@ cat "$d/first/output.jsonl" "$d/rest/output.jsonl" | cmp - evidence/v0-oracle.js
 ```sh
 python3 -B -m unittest -v
 ```
+
+## 该改哪一行
+
+要研究“迟到”的含义，可以复制样例把第 9 行水位 15 改为 14，再运行引擎。此时第 10 条 east 事件仍在宽限期内，会发出第 4 版累计值 16。使用 `--grace 0` 时，east 在第 4 条水位后退出，后续 east 补数全部进旁路。键由非空字符串标识，输入里的布尔值、浮点数、重复字段、未知字段、回退水位均会报错。同一内容的两条事件代表两次观测。单个输入日志里 `at` 与键窗组合可定位每条输出。
+
+|文件|用途|
+|---|---|
+|[闸机日志](examples/turnstiles.jsonl)|12 条原创合成记录，单位为任意统一整数刻度，value 为该闸口的净增计数|
+|[在线算子](engine.py) / [命令行客户端](works.py)|按到达顺序处理、自定义窗口与宽限、分段发布及恢复|
+|[离线 oracle](oracle.py) / [共享语法](records.py)|批量重建预期结果，单独执行；与算子共用输入校验|
+|[原始结果](evidence/v0-oracle.jsonl) / [第 4 行快照](evidence/at-record-4.json)|供逐行比对的样本，已有样本快照可直接用于 `--resume`|
+|[研发记录](evidence/stages.md) / [工作流参照](evidence/references.md)|技术假设、原始实验、独立反馈、实测开销与边界|
+|[测试](test_works.py) / [基准脚本](evidence/benchmark.py)|48 条固定种子轨迹逐断点验证，每次运行覆盖 2,208 种恢复点|
+
+工程负责人为批次 P11。实现使用 CPython 标准库、unittest、临时目录与本地文件系统，验证环境为 Linux / CPython 3.12.14。示例、代码和基准脚本均为本项目原创。参考文档仅链接说明语义取舍，未引入第三方代码、数据或素材。
