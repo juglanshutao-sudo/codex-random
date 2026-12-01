@@ -33,16 +33,17 @@ def infer(times, temperatures, spacing, period):
                 else (None, "nonpositive_or_unresolved"))
 
     def attenuation(amplitudes):
-        if np.min(amplitudes) <= amplitude_floor:
+        if np.any(amplitudes <= amplitude_floors):
             return math.nan
         return math.log(amplitudes[0] / amplitudes[1])
 
     # Per-record precision floor in temperature units, not a noise model.
-    amplitude_floor = 32 * np.finfo(float).eps * max(1.0, np.max(np.abs(y)))
+    amplitude_floors = 32 * np.finfo(float).eps * np.max(np.abs(y), axis=1)
     output = {"sample_range": estimate(attenuation(np.ptp(y, axis=1)))}
     angle = TWO_PI * t / period
     design = np.column_stack([np.ones(t.size), np.cos(angle), np.sin(angle)])
-    coefficients, _, rank, _ = np.linalg.lstsq(design, y.T, rcond=1e-12)
+    centered = y - y[:, :1]
+    coefficients, _, rank, singular = np.linalg.lstsq(design, centered.T, rcond=1e-12)
     if rank != 3:
         output.update({key: (None, "rank_deficient") for key in METHODS[:3]})
         return output
@@ -51,12 +52,19 @@ def infer(times, temperatures, spacing, period):
     amp = np.abs(phasors)
     damping = attenuation(amp)
     output["amplitude"] = estimate(damping)
-    if np.min(amp) <= amplitude_floor:
+    if np.any(amp <= amplitude_floors):
         output.update({key: (None, "unresolved_amplitude") for key in METHODS[1:3]})
         return output
 
     lag = float((np.angle(phasors[0]) - np.angle(phasors[1])) % TWO_PI)
-    output["phase"] = estimate(lag)
+    # At a whole turn arg() has two floating representations of the same lag.
+    # Raw-reading resolution limits each fitted phase inversely with amplitude.
+    seam_width = max(1e-12, float(singular[0] / singular[-1] * np.sum(amplitude_floors / amp)))
+    if min(lag, TWO_PI - lag) <= seam_width:
+        lag = 0.0
+        output["phase"] = (None, "unresolved_phase_seam")
+    else:
+        output["phase"] = estimate(lag)
     if not math.isfinite(damping) or damping <= 1e-12:
         output["guided_phase"] = (None, "unresolved_attenuation")
     else:
