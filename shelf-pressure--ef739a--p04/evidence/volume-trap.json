@@ -1,0 +1,64 @@
+{
+  "capacity": 10,
+  "items": [
+    6,
+    5,
+    3,
+    2,
+    2,
+    2
+  ],
+  "ffd": {
+    "bins": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3,
+        4
+      ],
+      [
+        5
+      ]
+    ],
+    "probes": 8
+  },
+  "bfd": {
+    "bins": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3,
+        4
+      ],
+      [
+        5
+      ]
+    ],
+    "probes": 9
+  },
+  "volume_bound": 2,
+  "large_bound": 1,
+  "lower": 2,
+  "upper": 2,
+  "witness": [
+    [
+      0,
+      4,
+      5
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "nodes": 10,
+  "failed_targets": [],
+  "budget_exhausted": false
+}
