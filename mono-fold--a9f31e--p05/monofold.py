@@ -100,11 +100,18 @@ def metrics(block):
     return mid, side, None if corr is None else max(-1., min(1., corr))
 
 
-def scan(path, window_ms, hold_ms, loss_db, gate_dbfs):
+def scan(path, window_ms, hold_ms, loss_db, gate_dbfs, band=None):
     with stereo_reader(path) as (stream, raw, initial):
         rate, count = stream.getframerate(), stream.getnframes()
         span = max(1, round(window_ms * rate / 1000))
         hold = max(1, math.ceil(hold_ms * rate / 1000))
+        if band is not None:
+            lo, hi = band
+            if not 0 <= lo < hi <= rate / 2:
+                raise AudioError("band edges must increase within [0, Nyquist]")
+            bins = np.fft.rfftfreq(min(span, count), d=1 / rate)
+            if not np.any((bins > 0) & (bins >= lo) & (bins <= hi)):
+                raise AudioError("band contains no AC frequency bin; increase the analysis window")
         gate, retention = 10 ** (gate_dbfs / 10), 10 ** (-loss_db / 10)
         events, active_frames, run = [], 0, None
 
@@ -114,7 +121,14 @@ def scan(path, window_ms, hold_ms, loss_db, gate_dbfs):
 
         for start in range(0, count, span):
             stop = min(start + span, count)
-            mid, side, corr = metrics(samples(stream, stop - start))
+            block = samples(stream, stop - start)
+            if band is not None:
+                # Orthogonal real DFT projection, with identical bins on both channels.
+                bins = np.fft.rfftfreq(len(block), d=1 / rate)
+                spectrum = np.fft.rfft(block, axis=0)
+                spectrum[(bins < lo) | (bins > hi)] = 0
+                block = np.fft.irfft(spectrum, n=len(block), axis=0)
+            mid, side, corr = metrics(block)
             reference = mid + side
             active = reference > 0 and reference >= gate
             if active:
@@ -143,7 +157,8 @@ def scan(path, window_ms, hold_ms, loss_db, gate_dbfs):
             "format": "monofold/1", "file": path.name, "sha256": fingerprint,
             "sample_rate": rate, "frames": count, "active_frames": active_frames,
             "settings": {"window_frames": span, "minimum_event_frames": hold,
-                         "loss_db": loss_db, "gate_dbfs": gate_dbfs},
+                         "loss_db": loss_db, "gate_dbfs": gate_dbfs,
+                         **({"band_hz": list(band)} if band is not None else {})},
             "events": [dict(id=i, start_s=e["start_frame"]/rate,
                             end_s=e["end_frame"]/rate, **e) for i,e in enumerate(events, 1)]
         }
@@ -215,6 +230,8 @@ def main(argv=None):
         sub.add_argument("-o", "--output", type=Path, required=True)
         sub.add_argument("--force", action="store_true", help="replace an existing output")
     analyze.add_argument("--window-ms", type=finite, default=100, help="analysis window in ms (default 100)")
+    analyze.add_argument("--band-hz", type=finite, nargs=2, metavar=("LOW", "HIGH"),
+                         help="analyze only AC frequency bins between these limits, inclusive")
     analyze.add_argument("--hold-ms", type=finite, default=200, help="minimum contiguous event in ms (default 200)")
     analyze.add_argument("--loss-db", type=finite, default=6, help="minimum mono fold loss in dB (default 6)")
     analyze.add_argument("--gate-dbfs", type=finite, default=-60, help="ignore quieter stereo windows (default -60)")
@@ -229,7 +246,7 @@ def main(argv=None):
             if not (0 < args.window_ms <= 10000 and args.hold_ms >= 0 and 0 < args.loss_db <= 300
                     and -300 <= args.gate_dbfs <= 0):
                 raise AudioError("window must be in (0,10000] ms, hold >= 0, loss in (0,300] dB, gate in [-300,0] dBFS")
-            report = scan(args.input, args.window_ms, args.hold_ms, args.loss_db, args.gate_dbfs)
+            report = scan(args.input, args.window_ms, args.hold_ms, args.loss_db, args.gate_dbfs, args.band_hz)
             with output(args.output, [args.input], args.force) as tmp:
                 Path(tmp).write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
             print(f"{len(report['events'])} event(s), {report['frames']} frames -> {args.output}")
