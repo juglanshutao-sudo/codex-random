@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P02",
+  "project_id": "20261201-7cd83307-P02",
+  "owner": "/root/p02",
+  "claim_event_id": "906ced0e-7f42-43c3-8685-1a13c4dcd923",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 771,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Surveyor's Sum",
+  "category": "F",
+  "purpose": "Computational geometry practitioners measure when large coordinate offsets destroy small polygon areas.",
+  "main_user_action": "Computational geometry practitioners measure when large coordinate offsets destroy small polygon areas.",
+  "core_mechanism": "Separate coordinate quantization from cancellation with translated shoelace, compensated sums and exact rational input and binary-float oracles.",
+  "inputs_outputs": "offset polygon families → signed-area errors and failure frontiers",
+  "distinct_from_related_projects": [
+    "Separate coordinate quantization from cancellation with translated shoelace, compensated sums and exact rational input and binary-float oracles.",
+    "offset polygon families → signed-area errors and failure frontiers"
+  ],
+  "project_path": "projects/origin-area--7cd83307--p02",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.735412+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Two exact oracles and cancellation; loss at input may dominate; sweep scales, orientations and adversarial polygons."
+}

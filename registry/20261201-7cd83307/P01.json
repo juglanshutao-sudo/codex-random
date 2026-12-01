@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P01",
+  "project_id": "20261201-7cd83307-P01",
+  "owner": "/root/p01",
+  "claim_event_id": "19d0a4d7-1af7-4be6-94a8-c62cf1692160",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 770,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Deficit Clock",
+  "category": "F",
+  "purpose": "Packet scheduler researchers compare byte-service fairness and latency for unequal frame sizes.",
+  "main_user_action": "Packet scheduler researchers compare byte-service fairness and latency for unequal frame sizes.",
+  "core_mechanism": "Persist round credits and charge actual packet bytes against packet round robin; measure active shares and delay under bursts.",
+  "inputs_outputs": "traffic events and byte quanta → service traces and paired errors",
+  "distinct_from_related_projects": [
+    "Persist round credits and charge actual packet bytes against packet round robin; measure active shares and delay under bursts.",
+    "traffic events and byte quanta → service traces and paired errors"
+  ],
+  "project_path": "projects/packet-fair--7cd83307--p01",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.735158+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Budget accounting and intermittent activity; equal sizes may remove the expected advantage; compare handcrafted traces and seeded workloads."
+}

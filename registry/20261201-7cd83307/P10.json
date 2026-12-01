@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P10",
+  "project_id": "20261201-7cd83307-P10",
+  "owner": "/root/p10",
+  "claim_event_id": "9ac6242f-9e47-4934-8054-9d713def51f5",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 779,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Breath Register",
+  "category": "D",
+  "purpose": "Composers engrave music for a simulated hand-pumped reed organ with a finite shared bellows.",
+  "main_user_action": "Composers engrave music for a simulated hand-pumped reed organ with a finite shared bellows.",
+  "core_mechanism": "Compile pump strokes, stops and notes into a bounded air reservoir whose draw controls amplitude; export audible renders and an annotated pressure ledger.",
+  "inputs_outputs": "Editable score → PCM organ performance, exhaustion events and registration sheet",
+  "distinct_from_related_projects": [
+    "Compile pump strokes, stops and notes into a bounded air reservoir whose draw controls amplitude; export audible renders and an annotated pressure ledger.",
+    "Editable score → PCM organ performance, exhaustion events and registration sheet"
+  ],
+  "project_path": "projects/reed-organ-roll--7cd83307--p10",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.737075+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Substep valve integration and attack continuity; compare dry bellows versus pumped phrases, model is artistic."
+}

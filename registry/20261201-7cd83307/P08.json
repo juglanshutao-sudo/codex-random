@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P08",
+  "project_id": "20261201-7cd83307-P08",
+  "owner": "/root/p08",
+  "claim_event_id": "0ff7308b-8828-4432-8de0-469deb6cc670",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 777,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Readalong Atlas",
+  "category": "C",
+  "purpose": "Accessible publishing editors trace narrated phrases to text targets and local audio.",
+  "main_user_action": "Accessible publishing editors trace narrated phrases to text targets and local audio.",
+  "core_mechanism": "Resolve each narrated EPUB text anchor to a DOM span and audit reading-order, duplicates and unnarrated text coverage against the book spine, retaining clip evidence.",
+  "inputs_outputs": "local EPUB → phrase-level readalong map and diagnostics",
+  "distinct_from_related_projects": [
+    "Resolve each narrated EPUB text anchor to a DOM span and audit reading-order, duplicates and unnarrated text coverage against the book spine, retaining clip evidence.",
+    "local EPUB → phrase-level readalong map and diagnostics"
+  ],
+  "project_path": "projects/epub-overlay-audit--7cd83307--p08",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.736692+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Relative URI anchors and clock grammars; shared audio boundaries; compare known broken and complete book packages."
+}

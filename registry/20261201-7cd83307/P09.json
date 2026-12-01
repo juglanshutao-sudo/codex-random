@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P09",
+  "project_id": "20261201-7cd83307-P09",
+  "owner": "/root/p09",
+  "claim_event_id": "06fe3fb5-6907-477a-b8ab-f47f3f19e4fe",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 778,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Hinge Harbor",
+  "category": "B",
+  "purpose": "Puzzle players steer coupled turntables to dock numbered cargo with limited moves.",
+  "main_user_action": "Puzzle players steer coupled turntables to dock numbered cargo with limited moves.",
+  "core_mechanism": "Rotate overlapping four-cell rings with direction constraints; invert permutations and recover shortest solutions for authored boards.",
+  "inputs_outputs": "board and moves → playable campaign, move history and verified par",
+  "distinct_from_related_projects": [
+    "Rotate overlapping four-cell rings with direction constraints; invert permutations and recover shortest solutions for authored boards.",
+    "board and moves → playable campaign, move history and verified par"
+  ],
+  "project_path": "projects/hinge-harbor--7cd83307--p09",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.736865+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Coupled ring reachability and par verification; difficulty variation; solver certificates and actual browser play."
+}

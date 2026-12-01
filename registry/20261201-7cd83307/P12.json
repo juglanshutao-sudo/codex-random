@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P12",
+  "project_id": "20261201-7cd83307-P12",
+  "owner": "/root/p12",
+  "claim_event_id": "25e8bcb0-0e6b-4577-af8e-fa4262b02133",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 781,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Tint Apprentice",
+  "category": "E",
+  "purpose": "Printmakers estimate monotone tone reproduction from labeled gray-patch measurement pairs and invert target values for a new proof.",
+  "main_user_action": "Printmakers estimate monotone tone reproduction from labeled gray-patch measurement pairs and invert target values for a new proof.",
+  "core_mechanism": "Train a constrained tone curve from print-run groups, cross-validate smoothness or model size by held-out sheets, report inverse ambiguity, accept measured corrections and refit.",
+  "inputs_outputs": "Patch observations → learned model, correction table, calibration report and proof predictions",
+  "distinct_from_related_projects": [
+    "Train a constrained tone curve from print-run groups, cross-validate smoothness or model size by held-out sheets, report inverse ambiguity, accept measured corrections and refit.",
+    "Patch observations → learned model, correction table, calibration report and proof predictions"
+  ],
+  "project_path": "projects/press-calibrator--7cd83307--p12",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.737594+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Avoid sheet leakage and invert flat response intervals; extrapolation is uncertain; simulate known curves and test independent sheets."
+}

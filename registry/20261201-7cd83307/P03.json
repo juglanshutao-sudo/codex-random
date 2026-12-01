@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P03",
+  "project_id": "20261201-7cd83307-P03",
+  "owner": "/root/p03",
+  "claim_event_id": "a9c69af6-cce9-4a37-b0e7-ba47824d2d6a",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 772,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Ancestry Lens",
+  "category": "F",
+  "purpose": "Simulation researchers test whether adaptive resampling preserves particle ancestry without degrading filtering accuracy.",
+  "main_user_action": "Simulation researchers test whether adaptive resampling preserves particle ancestry without degrading filtering accuracy.",
+  "core_mechanism": "Bootstrap particle filter with persistent ancestor IDs, ESS triggers, exact small-state Bayes filter and fixed random streams.",
+  "inputs_outputs": "hidden-state observations and seeds → RMSE, surviving ancestors and resample counts",
+  "distinct_from_related_projects": [
+    "Bootstrap particle filter with persistent ancestor IDs, ESS triggers, exact small-state Bayes filter and fixed random streams.",
+    "hidden-state observations and seeds → RMSE, surviving ancestors and resample counts"
+  ],
+  "project_path": "projects/ancestry-lens--7cd83307--p03",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.735591+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Separate resampling noise and observation noise; rare informative observations may reverse the tradeoff; paired experiments."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P11",
+  "project_id": "20261201-7cd83307-P11",
+  "owner": "/root/p11",
+  "claim_event_id": "d314d959-6cc9-42b0-ae1b-2ea9f5f60b60",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 780,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Marginalia",
+  "category": "B",
+  "purpose": "A solo deduction player queries a bookbinder's witnesses to identify an unknown ordering before evidence runs out.",
+  "main_user_action": "A solo deduction player queries a bookbinder's witnesses to identify an unknown ordering before evidence runs out.",
+  "core_mechanism": "Finite order hypotheses and constrained comparison clues with a bounded interview budget; compute exact residual consistent solutions.",
+  "inputs_outputs": "case seed and interview moves → playable mystery, proof and replay",
+  "distinct_from_related_projects": [
+    "Finite order hypotheses and constrained comparison clues with a bounded interview budget; compute exact residual consistent solutions.",
+    "case seed and interview moves → playable mystery, proof and replay"
+  ],
+  "project_path": "projects/margin-mystery--7cd83307--p11",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.737380+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Fair solvability and informative questions; avoid trivial clues; exhaustively solve generated cases and replay."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P05",
+  "project_id": "20261201-7cd83307-P05",
+  "owner": "/root/p05",
+  "claim_event_id": "6cd1af46-2b18-4860-a15a-178616c950da",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 774,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Subtitle Spool",
+  "category": "C",
+  "purpose": "Broadcast subtitle editors inspect legacy EBU STL blocks before migration.",
+  "main_user_action": "Broadcast subtitle editors inspect legacy EBU STL blocks before migration.",
+  "core_mechanism": "Join extension blocks, decode declared character table and extract timecodes using the display standard, retaining TTI byte provenance.",
+  "inputs_outputs": "STL file → cue manifest and readable text with offset diagnostics",
+  "distinct_from_related_projects": [
+    "Join extension blocks, decode declared character table and extract timecodes using the display standard, retaining TTI byte provenance.",
+    "STL file → cue manifest and readable text with offset diagnostics"
+  ],
+  "project_path": "projects/stl-caption-ledger--7cd83307--p05",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.736203+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Extension ordering and legacy encodings; variations in character sets; binary fixtures with exact offsets and unsupported field diagnostics."
+}

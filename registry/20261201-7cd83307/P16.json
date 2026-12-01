@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P16",
+  "project_id": "20261201-7cd83307-P16",
+  "owner": "/root/p16",
+  "claim_event_id": "2af4deb4-2363-45ae-a405-18127f26096f",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 785,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Stock Ledger",
+  "category": "C",
+  "purpose": "Woodshop planners assign ordered cuts to finite stock with explicit kerf and reconstruct each board's remaining length.",
+  "main_user_action": "Woodshop planners assign ordered cuts to finite stock with explicit kerf and reconstruct each board's remaining length.",
+  "core_mechanism": "Bounded pattern enumeration and branch-and-bound minimization with cut certificates and verified material accounting.",
+  "inputs_outputs": "stock list and demanded lengths → cut sheets, yields and optimality status",
+  "distinct_from_related_projects": [
+    "Bounded pattern enumeration and branch-and-bound minimization with cut certificates and verified material accounting.",
+    "stock list and demanded lengths → cut sheets, yields and optimality status"
+  ],
+  "project_path": "projects/cutstock-atelier--7cd83307--p16",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.738694+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Kerf at end cuts and finite inventory; hard instances may exhaust search; compare exact enumeration and validate certificates."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P13",
+  "project_id": "20261201-7cd83307-P13",
+  "owner": "/root/p13",
+  "claim_event_id": "aef3dec0-11f4-47c3-b98d-4eea39a70ad6",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 782,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Exit Witness",
+  "category": "G",
+  "purpose": "Compiler engineers identify which exits control a block’s observable execution.",
+  "main_user_action": "Compiler engineers identify which exits control a block’s observable execution.",
+  "core_mechanism": "Compute postdominator sets and immediate postdominators on an exit-normalized control-flow graph, derive control dependence, distinguish nonterminating regions and explain edges.",
+  "inputs_outputs": "Named basic-block graph → postdominator forest, dependence edges and path witnesses",
+  "distinct_from_related_projects": [
+    "Compute postdominator sets and immediate postdominators on an exit-normalized control-flow graph, derive control dependence, distinguish nonterminating regions and explain edges.",
+    "Named basic-block graph → postdominator forest, dependence edges and path witnesses"
+  ],
+  "project_path": "projects/exit-witness--7cd83307--p13",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.737728+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Multiple exits and nontermination semantics; brute-force avoidance oracle checks small graphs."
+}

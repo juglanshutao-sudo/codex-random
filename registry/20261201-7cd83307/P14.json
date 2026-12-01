@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P14",
+  "project_id": "20261201-7cd83307-P14",
+  "owner": "/root/p14",
+  "claim_event_id": "bfdb94c0-1cf5-4cb5-b5d5-f47d2e169fd6",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 783,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Permutation Press",
+  "category": "D",
+  "purpose": "Bell-pattern and paper artists compose reversible block-print repeats by shuffling numbered tiles under an authored permutation score.",
+  "main_user_action": "Bell-pattern and paper artists compose reversible block-print repeats by shuffling numbered tiles under an authored permutation score.",
+  "core_mechanism": "Compile a cycle-notation score with composition, exponentiation and block mirroring; print provenance across a complete cyclic typographic pattern.",
+  "inputs_outputs": "score and motifs → printable vector repeat with inverse legend and editable source",
+  "distinct_from_related_projects": [
+    "Compile a cycle-notation score with composition, exponentiation and block mirroring; print provenance across a complete cyclic typographic pattern.",
+    "score and motifs → printable vector repeat with inverse legend and editable source"
+  ],
+  "project_path": "projects/proof-press--7cd83307--p14",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.737838+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Composition orientation and closure period; avoid unprintably large periods; roundtrip inverse tests and SVG render."
+}

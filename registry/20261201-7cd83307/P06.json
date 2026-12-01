@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7cd83307",
+  "slot": "P06",
+  "project_id": "20261201-7cd83307-P06",
+  "owner": "/root/p06",
+  "claim_event_id": "a3334854-d3ff-4be1-bea0-0e6fe1caa29f",
+  "transaction_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "attempt_id": "5996f23b-e620-495b-aa6e-8a0f53e56888",
+  "claim_sequence": 775,
+  "based_on_coordination_commit": "5a50eb2bd684558432d686340416ee83def88f66",
+  "title": "Address Mosaic",
+  "category": "C",
+  "purpose": "Embedded developers combine Motorola S-record memory fragments and audit conflicting bytes before programming.",
+  "main_user_action": "Embedded developers combine Motorola S-record memory fragments and audit conflicting bytes before programming.",
+  "core_mechanism": "Validate typed address widths and checksums, merge sparse ranges with overlap witnesses and canonical re-emission.",
+  "inputs_outputs": "S-records → sparse memory map, conflict report and regenerated records",
+  "distinct_from_related_projects": [
+    "Validate typed address widths and checksums, merge sparse ranges with overlap witnesses and canonical re-emission.",
+    "S-records → sparse memory map, conflict report and regenerated records"
+  ],
+  "project_path": "projects/srecord-join--7cd83307--p06",
+  "work_branch": "lab/20261201-7cd83307",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:13.736327+00:00",
+  "blocker_or_next_action": "V0 core verification",
+  "design_risks": "Byte address widths and sparse address space; variant termination records; independent inverse fixture and roundtrip."
+}
