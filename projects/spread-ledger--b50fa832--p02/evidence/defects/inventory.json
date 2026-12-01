@@ -1,0 +1,281 @@
+{
+  "title": "Harbour Gazette · training issue",
+  "pages": [
+    {
+      "position": 1,
+      "div_id": "p1",
+      "order": "1",
+      "dmd_ids": [
+        "d1"
+      ],
+      "file_ids": [
+        "f1",
+        "o1"
+      ],
+      "assets": [
+        {
+          "file_id": "f1",
+          "groups": [
+            "master"
+          ],
+          "use": "master",
+          "mime": "image/tiff",
+          "locations": [
+            {
+              "href": "main-001.tif",
+              "check": "unchecked"
+            }
+          ]
+        },
+        {
+          "file_id": "o1",
+          "groups": [
+            "ocr"
+          ],
+          "use": "ocr",
+          "mime": "",
+          "locations": [
+            {
+              "href": "main-001.alto.xml",
+              "check": "unchecked"
+            }
+          ]
+        }
+      ],
+      "logical": [
+        {
+          "path": [
+            "Contents",
+            "Shipping report"
+          ],
+          "div_id": "story",
+          "evidence": [
+            "FILEID o1"
+          ]
+        }
+      ],
+      "issues": [],
+      "sequence": "",
+      "label": "1",
+      "section": "Main",
+      "reel": "R",
+      "frame": "1",
+      "reproduction": "",
+      "source_candidates": [
+        "L1"
+      ],
+      "may_be_extra": false
+    },
+    {
+      "position": 2,
+      "div_id": "p2",
+      "order": "1",
+      "dmd_ids": [],
+      "file_ids": [
+        "f2",
+        "lost"
+      ],
+      "assets": [
+        {
+          "file_id": "f2",
+          "groups": [
+            "master"
+          ],
+          "use": "master",
+          "mime": "",
+          "locations": [
+            {
+              "href": "supp-001.tif",
+              "check": "unchecked"
+            }
+          ]
+        }
+      ],
+      "logical": [
+        {
+          "path": [
+            "Contents",
+            "Market notices"
+          ],
+          "div_id": "advert",
+          "evidence": [
+            "smLink"
+          ]
+        }
+      ],
+      "issues": [
+        "Unknown FILEID lost"
+      ],
+      "sequence": "",
+      "label": "1",
+      "section": "Supplement",
+      "reel": "",
+      "frame": "",
+      "reproduction": "",
+      "source_candidates": [
+        "L5",
+        "L6"
+      ],
+      "may_be_extra": false
+    }
+  ],
+  "files": [
+    {
+      "file_id": "f1",
+      "groups": [
+        "master"
+      ],
+      "use": "master",
+      "mime": "image/tiff",
+      "locations": [
+        {
+          "href": "main-001.tif",
+          "check": "unchecked"
+        }
+      ]
+    },
+    {
+      "file_id": "f2",
+      "groups": [
+        "master"
+      ],
+      "use": "master",
+      "mime": "",
+      "locations": [
+        {
+          "href": "supp-001.tif",
+          "check": "unchecked"
+        }
+      ]
+    },
+    {
+      "file_id": "o1",
+      "groups": [
+        "ocr"
+      ],
+      "use": "ocr",
+      "mime": "",
+      "locations": [
+        {
+          "href": "main-001.alto.xml",
+          "check": "unchecked"
+        }
+      ]
+    },
+    {
+      "file_id": "orphan",
+      "groups": [
+        "ocr"
+      ],
+      "use": "ocr",
+      "mime": "",
+      "locations": [
+        {
+          "href": "unallocated.xml",
+          "check": "unchecked"
+        }
+      ]
+    }
+  ],
+  "notices": [
+    "File has no physical page: orphan"
+  ],
+  "collation": [
+    {
+      "source_id": "L1",
+      "section": "Main",
+      "label": "1",
+      "source_status": "present",
+      "reel": "R",
+      "frame": "1",
+      "note": "Opening page seen in the source",
+      "status": "matched",
+      "positions": [
+        1
+      ],
+      "may_be_unmatched": false,
+      "reasons": [
+        "Unique optimal metadata pairing."
+      ]
+    },
+    {
+      "source_id": "L2",
+      "section": "Main",
+      "label": "2",
+      "source_status": "present",
+      "reel": "",
+      "frame": "",
+      "note": "Leaf present in the source",
+      "status": "unplaced_source",
+      "positions": [],
+      "may_be_unmatched": true,
+      "reasons": [
+        "No optimal pairing. Inspect for a missing scan, changed order or insufficient identifiers."
+      ]
+    },
+    {
+      "source_id": "L3",
+      "section": "Main",
+      "label": "3",
+      "source_status": "source_missing",
+      "reel": "",
+      "frame": "",
+      "note": "Gap already recorded during collation",
+      "status": "source_gap",
+      "positions": [],
+      "may_be_unmatched": true,
+      "reasons": [
+        "The collation sheet records a pre-existing gap."
+      ]
+    },
+    {
+      "source_id": "L4",
+      "section": "Main",
+      "label": "4",
+      "source_status": "blank_optional",
+      "reel": "",
+      "frame": "",
+      "note": "Intentionally blank - local agreement permits omission",
+      "status": "blank_omitted",
+      "positions": [],
+      "may_be_unmatched": true,
+      "reasons": [
+        "The supplied agreement permits omission of this blank."
+      ]
+    },
+    {
+      "source_id": "L5",
+      "section": "Supplement",
+      "label": "1",
+      "source_status": "present",
+      "reel": "",
+      "frame": "",
+      "note": "First copy with the same imprint",
+      "status": "ambiguous",
+      "positions": [
+        2
+      ],
+      "may_be_unmatched": true,
+      "reasons": [
+        "Alternative best alignments include 2 and an unmatched source row."
+      ]
+    },
+    {
+      "source_id": "L6",
+      "section": "Supplement",
+      "label": "1",
+      "source_status": "present",
+      "reel": "",
+      "frame": "",
+      "note": "Second copy with the same imprint",
+      "status": "ambiguous",
+      "positions": [
+        2
+      ],
+      "may_be_unmatched": true,
+      "reasons": [
+        "Alternative best alignments include 2 and an unmatched source row."
+      ]
+    }
+  ]
+}
