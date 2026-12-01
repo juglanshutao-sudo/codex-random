@@ -8,6 +8,17 @@
   "mechanism": "按声明长度解析 ASCII ADI，以呼号、频段、模式和 UTC 时间容差建立跨来源候选图，仅自动合并孤立一对一，签名绑定的人工裁决可选字段并保留来源。",
   "run": "python3 -B stitch.py samples/field.adi samples/shack.adi --seconds 15 --out first-pass",
   "verify": "python3 -B verify.py",
-  "evidence": ["v0/probe.py", "v0/output.txt", "samples/spec-wn4azy.adi", "samples/field-card.txt", "samples/operator-decisions.json", "evidence/initial/audit.json", "evidence/adjudicated/merged.adi", "evidence/verification.txt", "docs/sources.md"],
-  "status": "review_pending"
+  "evidence": [
+    "v0/probe.py",
+    "v0/output.txt",
+    "samples/spec-wn4azy.adi",
+    "samples/field-card.txt",
+    "samples/operator-decisions.json",
+    "evidence/initial/audit.json",
+    "evidence/adjudicated/merged.adi",
+    "evidence/verification.txt",
+    "docs/sources.md",
+    "evidence/verification-v2.txt"
+  ],
+  "status": "rereview_pending"
 }

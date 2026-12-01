@@ -131,6 +131,52 @@ class Acceptance(unittest.TestCase):
         self.assertIn("incompatible USERDEF",result.stderr)
         self.assertFalse(self.output.exists())
 
+    def test_interval_hold_and_choice(self):
+        prefix = "<CALL:4>K1AA<BAND:3>20M<MODE:2>CW<QSO_DATE:8>20261201"
+        for variant, end_day in (("implicit", ""), ("explicit", "<QSO_DATE_OFF:8>20261201")):
+            with self.subTest(variant=variant):
+                self.output = self.directory/(variant+"-held")
+                a = self.write("left",prefix+"<TIME_ON:6>100010<EOR>")
+                b = self.write("right",prefix+"<TIME_ON:6>100000<TIME_OFF:6>100005"+end_day+"<EOR>")
+                self.run_cli(a,b,"--seconds","10")
+                self.assertEqual(self.audit()["summary"]["output"],2)
+                doc=json.loads((self.output/"decisions.template.json").read_bytes())
+                self.assertEqual(doc["decisions"][0]["action"],"hold")
+                doc["decisions"][0]["action"]="merge"
+                self.output=self.directory/(variant+"-missing-pick")
+                self.run_cli(a,b,"--seconds","10","--decisions",str(self.write("pick",json.dumps(doc))),expected=2)
+                for side, expected in (("left","100010"),("right","100000")):
+                    self.output=self.directory/(variant+"-"+side)
+                    doc["decisions"][0]["interval_source"]=side
+                    self.run_cli(a,b,"--seconds","10","--decisions",str(self.write("pick",json.dumps(doc))))
+                    merged=read(self.output/"merged.adi").records[0]
+                    self.assertEqual(merged["TIME_ON"].value,expected)
+                    self.assertEqual("TIME_OFF" in merged,side=="right")
+                    self.assertEqual("QSO_DATE_OFF" in merged,side=="right" and bool(end_day))
+
+    def test_midnight_and_contradictory_end(self):
+        start="<CALL:4>K1AA<BAND:3>20M<MODE:2>CW<QSO_DATE:8>20261201<TIME_ON:6>235958"
+        a=self.write("left",start+"<EOR>")
+        for variant,date in (("implicit",""),("explicit","<QSO_DATE_OFF:8>20261202"),("invalid","<QSO_DATE_OFF:8>20261201")):
+            self.output=self.directory/variant
+            b=self.write("right",start+date+"<TIME_OFF:6>000003<EOR>")
+            self.run_cli(a,b,"--seconds","0")
+            if variant=="invalid":
+                self.assertEqual(self.audit()["summary"]["output"],2)
+                self.assertIn("precedes",self.audit()["invalid_keys"]["R1"])
+            else:
+                self.assertEqual(self.audit()["summary"]["output"],1)
+                self.assertEqual(read(self.output/"merged.adi").records[0],read(b).records[0])
+
+    def test_three_edge_chain(self):
+        def row(t):
+            return SPEC.replace(b"<time_on:4>1305",b"<TIME_ON:6>"+t)
+        a=self.write("a",row(b"120000")+row(b"120020"))
+        b=self.write("b",row(b"120010")+row(b"120030"))
+        self.run_cli(a,b,"--seconds","10")
+        self.assertEqual(self.audit()["summary"]["candidates"],3)
+        self.assertEqual(self.audit()["summary"]["merged_pairs"],0)
+
     def test_nested_tag_zero_and_long_length(self):
         # A literal CRLF and fake ADI tags are all payload. Records after them must survive.
         payload = b"\r\n<X:1>Z<EOR><EOH>"+b"Q"*1234
