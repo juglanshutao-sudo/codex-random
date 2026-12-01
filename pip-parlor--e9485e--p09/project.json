@@ -1,12 +1,25 @@
 {
-  "project_id":"20261201-e9485e-P09",
-  "batch_id":"20261201-e9485e",
-  "slot":"P09",
-  "name":"Pip Parlor · 骰社",
-  "category":"B",
-  "purpose":"让喜欢短局概率策略的玩家比较即时组合、对位消除与之后的回应。",
-  "mechanism":"按种子产生骰序，选择三列之一，自列平方倍分、对位同值清除、满盘结算；电脑枚举六种回击点数，棋谱按步重放。",
-  "run":"python3 -m http.server 8000 --bind 127.0.0.1",
-  "evidence":["evidence/v0/probe.py","evidence/v0/observed.txt","evidence/example.json","evidence/verification.txt","evidence/ui/desktop-opening.png","evidence/ui/mobile-opening.png","evidence/ui/desktop-played.png","evidence/ui/mobile-played.png","evidence/ui/check.py","docs/design.md"],
-  "status":"review_pending"
+  "project_id": "20261201-e9485e-P09",
+  "batch_id": "20261201-e9485e",
+  "slot": "P09",
+  "name": "Pip Parlor · 骰社",
+  "category": "B",
+  "purpose": "让喜欢短局概率策略的玩家比较即时组合、对位消除与之后的回应。",
+  "mechanism": "按种子产生骰序，选择三列之一，自列平方倍分、对位同值清除、满盘结算；电脑枚举六种回击点数，棋谱按步重放。",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "evidence": [
+    "evidence/v0/probe.py",
+    "evidence/v0/observed.txt",
+    "evidence/example.json",
+    "evidence/verification.txt",
+    "evidence/ui/desktop-opening.png",
+    "evidence/ui/mobile-opening.png",
+    "evidence/ui/desktop-played.png",
+    "evidence/ui/mobile-played.png",
+    "evidence/ui/check.py",
+    "docs/design.md",
+    "evidence/v2/desktop-played.png",
+    "evidence/v2/mobile-played.png"
+  ],
+  "status": "review_pending"
 }

@@ -31,6 +31,11 @@ def main():
             page.locator('#lower [data-lane="1"]').click()
             page.wait_for_function('document.getElementById("action").textContent==="轮到你落骰"')
             assert page.locator('#ply').inner_text()=='第 3 手'
+            assert '消去 2 枚（对方 −16）' in page.locator('#status').inner_text()
+            if form=='mobile':
+                receipt=page.locator('.mobile-receipt')
+                assert receipt.is_visible() and len(receipt.locator('.receipt-row').all())==2
+                assert receipt.bounding_box()['y']<h
             capture(page,form+'-played')
             print(form,'B, reply',page.locator('#status').inner_text().replace('\n',' '),flush=True)
             page.reload()

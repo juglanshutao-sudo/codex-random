@@ -27,6 +27,16 @@ function actionLine(ply) {
   return names[side]+'把 '+face+' 点放入 '+letters[lane]+' 列，得 '+effect.gain+' 分'+
     (effect.removed?'，消去对方 '+effect.removed+' 枚（−'+effect.loss+' 分）':'')+'。';
 }
+function lastPair(n) {
+  if(!n)return [];
+  const start=(n-1)-((n-1)%2);
+  return Array.from({length:n-start},(_,index)=>{
+    const i=start+index, side=i%2, face=G.faceAt(record,i), lane=record.moves[i];
+    const e=info(G.at(record,i),side,lane,face);
+    return '<span class="receipt-row"><b>'+names[side]+'</b><span>'+face+' 点落 '+letters[lane]+'，+'+e.gain+' 分'+
+      (e.removed?'；消去 '+e.removed+' 枚（对方 −'+e.loss+'）':'')+'</span></span>';
+  });
+}
 function laneMarkup(boards,side,lane,enabled) {
   const col=boards[side][lane], cells=Array.from({length:3},(_,i)=>col[i]||0);
   if(side===1) cells.reverse();
@@ -72,8 +82,11 @@ function render() {
   $('action').textContent=preview?(n?'第 '+n+' 手后':'开局位置'):done?result:enabled?'轮到你落骰':'电脑落骰中';
   $('subAction').textContent=preview?'棋面与分数已回到这一步。':done?'你的得分 '+score[0]+'，电脑 '+score[1]+'。':enabled?'将 '+face+' 点放入自己的任一空列位。':'电脑正在比较各列的回击机会。';
   $('currentDie').innerHTML=preview||done?'<div class="review-mark">'+(preview?'↶':'◆')+'</div>':die(face,'hero-die');
-  mobile.innerHTML=preview||done?'<strong>'+$('action').textContent+'</strong><small>'+$('ply').textContent+'</small>':
-    '<strong>'+die(face,'gold')+(enabled?'点你的下方骰列':'电脑落骰中')+'</strong><small>'+$('ply').textContent+'</small>';
+  const pair=lastPair(n);
+  const mobileTitle=preview||done?'<strong>'+$('action').textContent+'</strong>':
+    '<strong>'+die(face,'gold')+(enabled?'手骰 '+face+' 点 · 点下方骰列':'电脑落骰中')+'</strong>';
+  mobile.innerHTML='<div class="cue-top">'+mobileTitle+'<small>'+$('ply').textContent+'</small></div>'+
+    (pair.length?'<div class="mobile-receipt" aria-label="最近一轮行动">'+pair.join('')+'</div>':'');
   let controls='';
   if(preview) controls='<h3 class="section-name">棋谱位置</h3><div class="stepbar"><button id="prev" '+(n?'':'disabled')+'>← 上一步</button><button id="next" '+(n<record.moves.length?'':'disabled')+'>下一步 →</button><button class="primary" id="resume">返回对局</button></div>';
   else if(done) controls='<h3 class="section-name">一方已放满九枚骰子</h3><div class="actions"><button class="primary" id="reviewResult">逐手复盘</button><button id="again">另开一局</button></div>';
@@ -88,7 +101,7 @@ function render() {
   }
   $('liveControls').innerHTML=controls;
   const opening=study?'眼前两枚 4：补进 A 列能成三枚，落到 B 列可消去对面的一对。':'双方从空盘开始。任一方填满九格后，比总分。';
-  $('status').innerHTML='<h3 class="section-name last">'+(n?'上一步':'开局提示')+'</h3>'+ (n?actionLine(n-1):opening);
+  $('status').innerHTML='<h3 class="section-name last">'+(n?(preview?'上一步':'最近一轮'):'开局提示')+'</h3>'+ (n?(preview?actionLine(n-1):pair.join('')):opening);
   $('saved').textContent=saveText||'本局会自动保存到此浏览器'; $('replay').hidden=preview||!record.moves.length;
   if(preview){
     $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
