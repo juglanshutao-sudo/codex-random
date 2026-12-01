@@ -42,3 +42,7 @@ H1 在声明范围内得到支持，H2 被热点案例反驳。H3 同样被反�
 - 阅读了 R stats 的 pbirthday/qbirthday 参数和 365 类中位值例子。这里复现 23 这个阈值，并支持非均匀有理权重、原始频数输出。R 接口还接受大于两重的重合次数，本实现研究首次两重重合。[R 官方函数手册](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/birthday.html)
 
 项目负责人为 Fen P04。该项目为概率实验者提供有限样本误差对照；主要难点在于精确组合真值的可扩展计算，以及分清有限样本近似偏差与模拟波动。运行、输出和反例检验构成验收流程。[迭代记录](docs/ITERATIONS.md) · [自定义案例输出](evidence/custom.csv)
+
+### 为什么二阶矩相同仍会分开
+
+运行 `python3 collision.py moments --weights 4,4,1` 和 `python3 collision.py moments --weights 5,2,2` 可逐项比较有理数。设 q₂ 为两抽相同的概率，q₃ 为三抽完全相同的概率。前三抽中有三对可能相同，每对概率为 q₂。任意两个配对事件的交集和三个事件的交集均为三抽完全相同，容斥给出 S(3) = 1 − 3q₂ + 2q₃。两组权重的 q₂ 均为 11/27，第三抽的生存率却分别为 32/243 和 40/243。
