@@ -1,0 +1,6 @@
+phase        requests     LRU     matched     gate      Δpp
+warm                6       4           4        2   -33.33
+scan                3       0           0        0    +0.00
+recovery            2       0           0        2  +100.00
+pairs               2       1           1        0   -50.00
+LRU / matched / gate 均为命中次数。Δpp 为 gate 相对等预算 LRU 的百分点差。

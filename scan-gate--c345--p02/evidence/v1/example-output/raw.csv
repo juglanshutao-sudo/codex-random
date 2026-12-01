@@ -1,0 +1,13 @@
+seed,workload,scan_keys,budget,entry_bytes,history_slots_spec,trace_sha256,policy,capacity,history_bytes,modeled_bytes,unused_bytes,phase,requests,hits,misses,admissions,rejections,evictions,collisions
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,lru,3,0,384,0,warm,6,4,2,2,0,0,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,lru,3,0,384,0,scan,3,0,3,3,0,2,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,lru,3,0,384,0,recovery,2,0,2,2,0,2,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,lru,3,0,384,0,pairs,2,1,1,1,0,1,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,matched_lru,2,0,256,128,warm,6,4,2,2,0,0,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,matched_lru,2,0,256,128,scan,3,0,3,3,0,3,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,matched_lru,2,0,256,128,recovery,2,0,2,2,0,2,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,matched_lru,2,0,256,128,pairs,2,1,1,1,0,1,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,gate,2,64,320,64,warm,6,2,4,2,2,0,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,gate,2,64,320,64,scan,3,0,3,0,3,0,1
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,gate,2,64,320,64,recovery,2,2,0,0,0,0,0
+,external,,384,128,8,3e3dc3128c69367cbdd909231162ed116af11adfdc3f880f5e0bc4facf015c37,gate,2,64,320,64,pairs,2,0,2,1,1,1,0
