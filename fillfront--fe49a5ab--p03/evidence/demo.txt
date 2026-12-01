@@ -1,0 +1,8 @@
+case       method    fill   peak    nnz
+tree/7     natural  16129    129  16638
+tree/7     static    3969     65   4478
+tree/7     dynamic      0      2    509
+chain/2     natural      6      5     29
+chain/2     static       1      4     24
+chain/2     dynamic      1      4     24
+chain/2 exact: {"fill":{"value":0,"order":[1,2,3,0,5,6,7,4,8]},"peak":{"value":4,"order":[1,0,2,3,5,6,7,4,8]}}
