@@ -20,5 +20,6 @@
   "validated_code": "68d264ede9bda51d3662e2cd2e5d48f5f4e8a665",
   "demo": "evidence/sample-output.json",
   "evidence": "evidence/comparison.json",
-  "run": "python3 -B strata.py evidence/example.db scan"
+  "run": "python3 -B strata.py evidence/example.db scan",
+  "outcome": "226 个查询与参考模型一致。在 96 次均匀点查中，解码字节从 1,016,513 降至 56,203。"
 }

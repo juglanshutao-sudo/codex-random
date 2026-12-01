@@ -20,5 +20,6 @@
   "validated_code": "b09a07b088ae87479906122bb2b84960322ff8d3",
   "demo": "evidence/triangle-trace.json",
   "evidence": "evidence/v1-tests.txt",
-  "run": "python3 -B forge.py compare examples/triangle.json 5 --trace"
+  "run": "python3 -B forge.py compare examples/triangle.json 5 --trace",
+  "outcome": "可把 SSA 还原为可变控制流。1,296 组并行拷贝和 250 组关键回边交换通过。"
 }

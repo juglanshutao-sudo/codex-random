@@ -20,5 +20,6 @@
   "validated_code": "fd01978db729b5bf969861e84380e2e2e5dbf56b",
   "demo": "evidence/expression-forest.json",
   "evidence": "evidence/tests-v1.txt",
-  "run": "python3 -B witness.py examples/expression.json --forest id + id '*' id"
+  "run": "python3 -B witness.py examples/expression.json --forest id + id '*' id",
+  "outcome": "在算术文法中找到长度 5 的最短歧义输入，可重放两棵树；最短串结果与 930 组穷举输入交叉验证。"
 }
