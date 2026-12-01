@@ -1,0 +1,55 @@
+{
+  "title": "Burst or Step",
+  "slug": "burst-or-step",
+  "category": "F",
+  "audience": "Signal analysts distinguishing short bursts from persistent steps",
+  "action": "Sweep outlier and event duration and test the recovery of a known segmented level",
+  "mechanism": "Offline robust piecewise-constant segmentation with explicit cost/complexity and nuisance bursts; compare baseline and held-out regimes",
+  "io": "Signals with known segments → localization/recovery measures, errors and failure traces",
+  "difference": [
+    "Drift Watch is an online alarm-delay study; this estimates an offline segmentation and measures duration discrimination."
+  ],
+  "project_id": "20261201-3b56c536-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/burst-or-step--3b56c536--p02",
+  "card": {
+    "title": "Burst or Step",
+    "slug": "burst-or-step",
+    "user_action": "An instrumentation analyst varies the duration of a transient beside a genuine level change and inspects when a segmentation method switches from ignoring the transient to labeling it as a new regime.",
+    "mechanism": "Fit a piecewise-constant model over a declared finite level grid with penalized optimal partitioning. Precompute cumulative squared and capped-squared losses for each level to price every segment. Change the loss while holding the minimum segment duration fixed.",
+    "input": "Regularly sampled scalar values, discrete candidate instrument levels, minimum duration and per-cut penalty, or seeded synthetic step and burst settings.",
+    "output": "Boundaries and level fits for each loss, objective value, spurious boundary counts, matched recall of planted persistent steps, and the shortest detected burst in each parameter cell.",
+    "hard_parts": [
+      "Solve the bounded, nonconvex location cost exactly on the stated grid and verify the partition against exhaustive enumeration of short records.",
+      "Attribute cuts to underlying steps using one-to-one distance matching so two nearby false boundaries cannot both count as correct."
+    ],
+    "uncertainty": "A cap should suppress large isolated artifacts but several consecutive capped samples can still finance two boundaries. A true short-lived state and a transient can produce observationally identical samples.",
+    "hypothesis": "Capping squared loss reduces mean extra cuts under isolated artifacts while retaining genuine-step recall to within 10 percentage points of least squares.",
+    "baseline": "Optimal penalized squared loss on the same level grid, with the same data, minimum duration and penalty. Include an uncontaminated case.",
+    "falsification": "Reject if extra cuts do not fall in the single-sample condition or if true-step recall falls by more than 0.10. Report the burst duration at which the bounded-loss method begins adding a segment.",
+    "test": "Sweep positive bursts of 1, 2, 4 and 8 samples at two amplitudes, plus no-burst and genuine short-state controls. Compare partitions with exhaustive enumeration on small hand-checkable signals.",
+    "conditions": "Finite, regularly sampled scalar data; calibrated levels include the planted plateaus and artifact level; noise, cap, penalty and matching tolerance fixed ahead of held-out seeds. Exactness applies to the finite grid.",
+    "novelty": "An empirical separation boundary for transient duration versus the penalty on documented instrument levels. The estimator targets ordered time boundaries, unlike the ranking solver.",
+    "value": "Shows when a robust fit would conceal a real short event or interpret an artifact as a persistent shift.",
+    "references": [
+      [
+        "Fearnhead and Rigaill, Changepoint Detection in the Presence of Outliers",
+        "https://arxiv.org/abs/1609.07363",
+        "Inspected the abstract and introduction on penalized segmentation, bounded loss and spurious changes from outliers. The work gives the theoretical reason to vary artifact duration."
+      ],
+      [
+        "ruptures, CostL1",
+        "https://centre-borelli.github.io/ruptures-docs/user-guide/costs/costl1/",
+        "Inspected the median-based absolute-deviation segment cost. It supplies a documented example of how changing the segment objective changes what location shifts are detected."
+      ],
+      [
+        "R changepoint, cpt.mean",
+        "https://search.r-project.org/CRAN/refmans/changepoint/html/cpt.mean.html",
+        "Inspected the documented manual-penalty and minimum-segment-length settings, PELT and SegNeigh exact options, and the convention used to report change times."
+      ]
+    ],
+    "registry_comparison": "20261201-c345d13252-P04 measures streaming detection delay of Page–Hinkley versus a window under calibrated alarm rates. This consumes completed records, fits all calibrated regimes jointly, and estimates the minimum duration at which a transient receives its own segment."
+  }
+}
