@@ -49,6 +49,26 @@ class Numerics(unittest.TestCase):
         self.assertEqual(cells[0][1],8)
         self.assertGreater(abs(cells[0][2]-cells[0][3]),1)
 
+    def test_fitting_preserves_original_cells_and_material_boundaries(self):
+        w = Wall.from_record(dict(BASE, layers=[[.2,2],[.3,1],[.75,8]], faces=[0,.5,.75],
+                                  mesh_policy='fit-interfaces',refinements=1))
+        meshes = list(w.meshes())
+        self.assertEqual(meshes[0][1],(0,.2,.3,.5,.75))
+        self.assertEqual(meshes[1][1],(0,.2,.25,.3,.5,.625,.75))
+        r,_,_ = run(w,meshes[0][1],'harmonic')
+        self.assertEqual(r['missed_layers'],0)
+        self.assertAlmostEqual(r['q_left'],54/(.2/2+.1+.45/8))
+        self.assertAlmostEqual(r['material_flux_error'],0)
+
+    def test_error_decomposition_for_missing_barrier(self):
+        r,_,_=self.solve(layers=[[.41,100],[.44,.1],[1,100]],
+                         faces=[0,.25,.5,.75,1],temperatures=[100,0])
+        self.assertEqual(r['missed_layers'],1)
+        self.assertAlmostEqual(r['q_mesh_material'],10000.)
+        self.assertAlmostEqual(r['q_reference'],100/(.97/100+.03/.1))
+        self.assertAlmostEqual(r['material_flux_error'],r['flux_error'])
+        self.assertAlmostEqual(r['face_rule_flux_error'],0.)
+
     def test_invalid(self):
         for change in [dict(faces=[0,0,.75]),dict(layers=[[.75,-3]]),
                        dict(temperatures=[float('inf'),1]),dict(refinements=True)]:

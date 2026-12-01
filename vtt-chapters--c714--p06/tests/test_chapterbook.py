@@ -87,6 +87,37 @@ class CompilerTest(unittest.TestCase):
         self.assertIn("already exists", self.cli("compile", ok=False))
         self.assertEqual(private.read_text(), "keep")
 
+    def audacity(self, text):
+        self.book.pop("chapters", None)
+        self.book["labels"] = "marks.txt"
+        (self.base / "marks.txt").write_text(text, encoding="utf-8-sig")
+        self.save()
+
+    def test_audacity_regions_points_and_roundoff_at_eof(self):
+        self.audacity("0\t0.75\t岸\r\n0.75\t0.75\tFoam & sand\r\n3\t3.833333\t灯\r\n")
+        self.cli("compile")
+        self.cli("verify")
+        self.assertEqual([(r["title"], r["actual_seconds"]) for r in rows(self.out / "navigation.tsv")],
+                         [("岸", "0"), ("Foam & sand", "1"), ("灯", "3")])
+
+    def test_audacity_bad_rows_show_location(self):
+        for line, phrase in [
+            ("0\t0.1\tShore\n2\t2\tSky", "line 1: region must end at next label"),
+            ("0\t3.9\tShore", "line 1: region must end at book end"),
+            ("0\t0\tShore\n2\t1\tSky", "line 2: end precedes start"),
+            ("0\t0\tShore\n\\\t100\t200", "line 2: expected standard"),
+            ("0\t0\t", "line 1: expected a nonempty"),
+        ]:
+            with self.subTest(line=line):
+                self.audacity(line)
+                self.assertIn(phrase, self.cli("compile", ok=False))
+                self.assertFalse(self.out.exists())
+
+    def test_audacity_ambiguous_manifest(self):
+        self.book["labels"] = "marks.txt"
+        self.save()
+        self.assertIn("exactly one chapter source", self.cli("compile", ok=False))
+
     def test_truncated_source(self):
         path = self.base / "two.wav"
         path.write_bytes(path.read_bytes()[:-1])

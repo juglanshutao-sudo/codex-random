@@ -24,6 +24,7 @@ class Wall:
     left: float
     right: float
     refinements: int
+    mesh_policy: str
 
     @classmethod
     def from_record(cls, spec):
@@ -45,7 +46,10 @@ class Wall:
         levels = spec["refinements"]
         if type(levels) is not int or not 0 <= levels <= 15 or (len(edges)-1) * 2**levels > 65536:
             raise ValueError(f"{name}: use 0–15 refinements and at most 65536 cells")
-        return cls(name, tuple(ends), tuple(k), edges, left, right, levels)
+        policy = spec.get("mesh_policy", "as-given")
+        if policy not in ("as-given", "fit-interfaces"):
+            raise ValueError(f"{name}: mesh_policy must be as-given or fit-interfaces")
+        return cls(name, tuple(ends), tuple(k), edges, left, right, levels, policy)
 
     def resistance(self, x):
         start = 0.
@@ -60,7 +64,13 @@ class Wall:
     def meshes(self):
         edges = self.edges
         for level in range(self.refinements + 1):
-            yield level, edges
+            if self.mesh_policy == "fit-interfaces":
+                fitted = sorted(set(edges).union(self.ends[:-1]))
+                if len(fitted) - 1 > 65536:
+                    raise ValueError("fitting interfaces exceeds the 65536-cell limit")
+                yield level, tuple(fitted)
+            else:
+                yield level, edges
             if level < self.refinements:
                 split = []
                 for a, b in zip(edges, edges[1:]):
@@ -92,7 +102,8 @@ def run(wall, edges, method):
     centres = [a + (b-a) / 2 for a, b in zip(edges, edges[1:])]
     if not all(a < x < b for a, x, b in zip(edges, centres, edges[1:])):
         raise ValueError("a cell is too narrow to resolve numerically")
-    material = [wall.k[bisect_right(wall.ends, x)] for x in centres]
+    labels = [bisect_right(wall.ends, x) for x in centres]
+    material = [wall.k[label] for label in labels]
     g = [material[0] / (centres[0] - edges[0])]
     for i, face in enumerate(edges[1:-1]):
         dl, dr = face - centres[i], centres[i+1] - face
@@ -110,15 +121,19 @@ def run(wall, edges, method):
     temp = [wall.right + value for value in excess]
     flux = [a * (b-c) for a, b, c in zip(g, [delta, *excess], [*excess, 0.])]
     q = delta / wall.resistance(wall.ends[-1])
+    mesh_r = fsum((b-a)/k for a,b,k in zip(edges, edges[1:], material))
+    mesh_q = delta / mesh_r
     reference_excess = [delta - q * wall.resistance(x) for x in centres]
     ref = [wall.right + value for value in reference_excess]
     err = flux[0] - q
     imbalance = max(abs(a-b) for a,b in zip(flux,flux[1:]))
-    if not all(isfinite(x) for group in (g, temp, flux, ref, [q, err, imbalance]) for x in group):
+    if not all(isfinite(x) for group in (g, temp, flux, ref, [q, mesh_q, err, imbalance]) for x in group):
         raise ValueError("input exceeds the floating-point range")
     row = dict(cells=len(centres), h_max=max(b-a for a,b in zip(edges,edges[1:])),
                q_reference=q, q_left=flux[0], q_right=flux[-1], flux_error=err,
                abs_flux_error=abs(err), rel_flux_error=abs(err/q) if q else None,
                centre_error_K=max(abs(a-b) for a,b in zip(excess,reference_excess)),
                max_balance=imbalance, scaled_balance=imbalance / max(1,abs(q)))
+    row.update(missed_layers=len(wall.k)-len(set(labels)), q_mesh_material=mesh_q,
+               material_flux_error=mesh_q-q, face_rule_flux_error=flux[0]-mesh_q)
     return row, zip(centres,material,temp,ref), zip(edges,g,flux)

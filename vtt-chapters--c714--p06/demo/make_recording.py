@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import wave
 from fractions import Fraction
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -43,6 +44,16 @@ def main():
     book = {"title": "The Sounding Line", "tracks": names,
             "chapters": [{"start": t, "title": name} for t, (name, _) in zip(anchors, SECTIONS)]}
     (ROOT / "book.json").write_text(json.dumps(book, indent=2) + "\n", encoding="utf-8")
+
+    label_times = [format(Decimal(sum(lengths[:i])) / RATE, "f") for i in range(len(pcm))]
+    labels = []
+    for i, (name, _) in enumerate(SECTIONS):
+        end = label_times[min(i + 1, len(SECTIONS) - 1)]
+        labels.append(f"{label_times[i]}\t{end}\t{name}\n")
+    (ROOT / "labels.txt").write_text("".join(labels), encoding="utf-8")
+    book.pop("chapters")
+    book["labels"] = "labels.txt"
+    (ROOT / "book-labels.json").write_text(json.dumps(book, indent=2) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
     main()

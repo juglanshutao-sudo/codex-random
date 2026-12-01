@@ -68,7 +68,14 @@ def load_book(manifest):
         source = manifest.parent / item
         sources.append(source)
         tracks.append(read_track(source))
-    chapters = raw.get("chapters")
+    require(("chapters" in raw) != ("labels" in raw),
+            "provide exactly one chapter source: chapters or labels")
+    regions = []
+    if "labels" in raw:
+        require(isinstance(raw["labels"], str) and raw["labels"], "labels must be a text file path")
+        chapters, regions = read_labels(manifest.parent / raw["labels"])
+    else:
+        chapters = raw["chapters"]
     require(isinstance(chapters, list) and chapters, "chapters must be a nonempty array")
     times, titles = [], []
     for i, chapter in enumerate(chapters, 1):
@@ -80,7 +87,35 @@ def load_book(manifest):
             times.append(Fraction(start))
         except (ValueError, ZeroDivisionError) as error:
             raise ValueError(f"chapter {i}: invalid time {start!r}") from error
-    return Book(title, sources, tracks, titles, times, anchor_positions(tracks, times))
+    positions = anchor_positions(tracks, times)
+    if regions:
+        total = sum(t.duration for t in tracks)
+        for i, (end, line) in enumerate(regions):
+            if end == times[i]:
+                continue
+            if i + 1 < len(times):
+                require(end == times[i + 1], f"labels line {line}: region must end at next label")
+            else:
+                # Audacity's usual six decimal places can round an EOF either way.
+                tolerance = min(Fraction(1, 2 * tracks[-1].rate), Fraction(1, 2_000_000))
+                require(abs(end - total) <= tolerance, f"labels line {line}: region must end at book end")
+    return Book(title, sources, tracks, titles, times, positions)
+
+
+def read_labels(path):
+    chapters, regions = [], []
+    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        if not line.strip():
+            continue
+        cells = line.split("\t", 2)
+        require(len(cells) == 3 and all(re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", t)
+                                         for t in cells[:2]),
+                f"labels line {number}: expected standard tab-separated start, end and title")
+        start, end = map(Fraction, cells[:2])
+        require(end >= start, f"labels line {number}: end precedes start")
+        chapters.append({"start": cells[0], "title": label(cells[2], f"labels line {number}")})
+        regions.append((end, number))
+    return chapters, regions
 
 
 def media_name(index):

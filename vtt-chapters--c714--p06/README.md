@@ -29,6 +29,19 @@ python3 -m unittest discover -s tests -v
 }
 ```
 
+### 从 Audacity 导入
+
+在 Audacity 的标签编辑器中导出标准 UTF-8 标签文本，每行为“起点秒数、终点秒数、章名”，列间为制表符。清单保留 `title`、`tracks`，将 `chapters` 数组换成 `"labels": "labels.txt"`。可直接复用[范例清单](demo/book-labels.json)和[标签文本](demo/labels.txt)。
+
+```sh
+python3 chapterbook.py compile demo/book-labels.json from-labels
+python3 chapterbook.py verify demo/book.json from-labels
+```
+
+点标签的起止相同。区域标签应连到下个章标，最后一个区域应到书尾，允许 Audacity 导出六位小数发生的半微秒舍入，且偏差不能超过半帧。点标签和连续区域可混用。频谱扩展行、未命名标签和未覆盖整章的区域会报告出错行号。
+
+### 帧和发行目录
+
 首章从 0 开始。章标严格递增且早于书尾。内部使用各文件真实采样帧数除以其采样率，累计为有理数。对落在两帧之间的章标取距其最近的帧，半帧平局向后取。边界归下一卷；取整后会产生空章时，命令报出章节序号。不同采样率、声道数和 PCM 位宽的音卷可混用。
 
 输出目录里的 `media/` 包含逐字节复制的 WAV；随目录搬迁后相对地址继续有效。`book.smil#ch-0002` 等锚点对应章序。每次校验都重新读取源清单、实际 WAV、发行目录 SMIL 和两份 TSV。它核对音频内容哈希、播放顺序、帧覆盖、整书长度及跳转。账本的 `end_frame` 是区间外第一帧。分数字段保留精确值。SMIL 以纳秒十进制表达文件内时钟，校验时复原原帧。退出码 0 表示成功，2 表示输入、输出或一致性错误。目录已存在时请另选输出名。
