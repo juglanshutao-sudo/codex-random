@@ -90,3 +90,5 @@ python3 evidence/check_strata.py "$data_dir/loans.csv" "$data_dir/strata.json"
 ```
 
 验证脚本只读真实原件与汇总表，直接通过书籍读者集合求交建立独立分组；不导入模型或评价代码。重开模型会同时核对配对数与存储的历史。若报告模型损坏，应从受控原件和已审核的修正清单重新运行 fit，输出到新的文件。[V2 复现记录](evidence/v2.md) · [独立分母核验](evidence/v3-check.txt)
+
+[独立评审、修正情况与最终复验](docs/review.md)
