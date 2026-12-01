@@ -13,6 +13,7 @@ python3 -B desk.py show creek.sqlite r1
 python3 -B desk.py judge creek.sqlite r1 relevant --note 'river morphology'
 python3 -B desk.py judge creek.sqlite r2 nonrelevant --note 'financial sense'
 python3 -B desk.py rank creek.sqlite --limit 4
+python3 -B desk.py compare creek.sqlite 0 2 r3
 python3 -B desk.py history creek.sqlite
 python3 -B desk.py rank creek.sqlite --at 0 --all --json
 ```
@@ -20,6 +21,19 @@ python3 -B desk.py rank creek.sqlite --at 0 --all --json
 两次判读后，Willow cuttings 从剩余六篇中的第 3 升到第 2，贡献最大的词为 willow，随后有 creek 和 sediment。initial 一栏是**同一组候选**在原始查询下的名次。score 为余弦相似度，gain 为名次提升，JSON 包含未截断的全部词项贡献。judge 的 clear 操作把记录送回待筛集合，直接改判也会保留旧决定。用 --at N 回到指定的历史修订。[初检](evidence/initial.txt) · [反馈后](evidence/session.txt) · [决策记录](evidence/history.json)
 
 自有资料使用 UTF-8 CSV，表头为 id,title,text,source。id 唯一，source 可填页码、档案号或网址，text 允许为空字符串。show 可随时阅读完整资料。rank 默认只列待筛项目，--all 加入已判记录。相等得分先按内容哈希排序，同内容再按 ID。零得分表示没有重合的有效词；领域词汇完全缺失时可从一份已知样例开始反馈。
+
+## 两次决定之间，为什么一篇文章上升了？
+
+`compare 文件 起点修订 终点修订 文档ID` 在两个时点都使用同一个完整文集。它给出当时的判读状态、全库名次、余弦分数、分数变化最大的词、相关原文和区间内的决定。指定反向修订可检查撤回改判的影响。加 --json 导出所有变动词；带符号的词项差值相加等于总分差。上面的河岸样例在全库从第 5 到第 4。默认 rank 排除当时已判过的文档，因此其名次还取决于尚待判读的集合。[实际对比](evidence/creek-comparison.txt)
+
+在真实标题中复查一次。下面的命令从第 0 折的 **1,352 个训练标题**建档，取原查询排名的前 20 项，依次重放其已发表的纳入或排除决定。脚本选择在第 5 至 20 次决定间名次上升最多的未判读标题，无需读取它的标签。*Statistical Reliability with Applications* 从第 1,301 到第 585。新贡献 statistical 带来的分数为 0.03447，文章原先位于大量零分并列记录中。这个例子帮助检查排序变化的来源；衡量筛选质量的未见数据另见下一节。用 history 或 compare 可以继续操作留下的 SQLite 会话。[完整回放](evidence/revision-comparison.txt)
+
+```sh
+python3 -B benchmark/replay_review.py kitchenham.sqlite
+python3 -B desk.py compare kitchenham.sqlite 5 20 c79d92c7534b8aa438a44171843108bc0d2ca6e57b052a1a2c57cc40b8f4321f --json
+```
+
+摘录按 Unicode NFKC 规范化后展示，能在长文本末尾找到组合重音等规范等价的词。show 返回存入会话时保留的拼写。JSON 的 excerpt_form 标记摘录的规范化形式。
 
 ## 独立于反馈的人工决定
 

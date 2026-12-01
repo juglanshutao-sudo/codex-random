@@ -46,6 +46,37 @@ class DeskTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     desk.search(db, 4, True, 10)
 
+    def test_comparison_matches_full_rank_and_replays_labels(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"session"
+            desk.create_session(path, HERE / "examples/records.csv", "bank")
+            for doc, label in (("r1","relevant"),("r2","nonrelevant"),("r1","clear")):
+                with closing(desk.open_session(path)) as db, db:
+                    desk.record(db, doc, label, "note")
+            with closing(desk.open_session(path)) as db:
+                for first, last, doc in ((0,2,"r3"), (1,3,"r1"), (2,2,"r2"), (3,1,"r1")):
+                    audit = desk.compare(db, doc, first, last)
+                    for version, name in ((first,"before"),(last,"after")):
+                        rows = desk.search(db, version, True, 20)["results"]
+                        match = next(row for row in rows if row["id"] == doc)
+                        self.assertEqual(audit[name]["rank"], match["rank"])
+                        self.assertEqual(audit[name]["label"], match["label"])
+                        self.assertEqual(audit[name]["score"], match["score"])
+                    self.assertAlmostEqual(fsum(t["change"] for t in audit["term_changes"]), audit["score_change"])
+                    self.assertEqual([e["revision"] for e in audit["events_chronological"]],
+                                     list(range(min(first,last)+1,max(first,last)+1)))
+                inverse = desk.compare(db, "r1", 1, 3)
+                self.assertEqual(inverse["rank_gain"], -audit["rank_gain"])
+                self.assertEqual(inverse["score_change"], -audit["score_change"])
+                self.assertEqual({t["term"]:t["change"] for t in inverse["term_changes"]},
+                                 {t["term"]:-t["change"] for t in audit["term_changes"]})
+                with self.assertRaises(ValueError):
+                    desk.compare(db,"r1",-1,0)
+                with self.assertRaises(ValueError):
+                    desk.compare(db,"r1",0,4)
+                with self.assertRaises(ValueError):
+                    desk.compare(db,"unknown",0,2)
+
     def test_invalid_import_and_no_clobber(self):
         with TemporaryDirectory() as tmp:
             p = Path(tmp)/"x.db"
