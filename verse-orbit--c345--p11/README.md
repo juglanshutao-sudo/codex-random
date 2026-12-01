@@ -2,9 +2,9 @@
 
 把手指放在纸上方的小三角。顺时针读「潮磨岸，岸缝影」，到「月泊潮」恰好回家。换一边走，第一句变成「潮泊月」，原先被磨的岸，在最后一句反过来磨潮。每句话的末字已经是下一句话的首字，只印一次。
 
-[打开可打印的 A4 原版](evidence/v1/borrowed-shore.svg) · [查看整页印样](evidence/v1/proof.png) · [纯文字读本](evidence/v1/readings.txt)
+[打开可打印的 A4 原版](evidence/v3/borrowed-shore.svg) · [查看整页印样](evidence/v3/proof.png) · [纯文字读本](evidence/v1/readings.txt)
 
-![《借岸》七句诗版](evidence/v1/proof.png)
+![《借岸》七句诗版](evidence/v3/proof.png)
 
 ## 亲手出一版
 
@@ -61,3 +61,7 @@ python3 verify.py
 ## 授权
 
 原创程序采用 [MIT 许可证](LICENSE)。原创诗句、词表、构图、印版及说明由 Verse Orbit contributors 以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。字形衍生素材单独遵循 [SIL Open Font License 1.1](assets/OFL.txt)。外部馆藏页面仅作研究参照。
+
+## 纸上识别与复印
+
+V2 把种子和纸本版标分开排印。同种子若生成不同的题名或有序诗环，会按规范 UTF-8 序列计算另一枚 10 位十六进制短标，页脚标明句数和环上字数。V3 让每份 SVG 自带的词表可直接复用，运行 `python3 orbit.py --reprint evidence/v1/borrowed-shore.svg --out /tmp/edition.svg` 会重新求解并核对保存的诗环和双向读本，再输出新版纸样。此入口也接受旧版 SVG。默认字模已嵌入生成器，另选字体的项目复印时仍要提供相应字体。

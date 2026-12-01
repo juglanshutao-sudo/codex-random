@@ -13,6 +13,7 @@ import pymupdf as pdf
 
 from folio import audit, impose
 from sample import numbered
+from print_objects import prepare_print_objects, print_summary
 
 PAPER = {'a4': (297*72/25.4, 210*72/25.4), 'letter': (792, 612)}
 
@@ -50,10 +51,10 @@ def export(source, plan, dest):
         output.save(dest, garbage=4, deflate=True, no_new_id=True)
 
 
-def check(directory):
+def check(directory, source=None):
     plan = json.loads((directory/'plan.json').read_text(encoding='utf-8'))
     reading = audit(plan)
-    if plan.get('paper') not in PAPER:
+    if not isinstance(plan.get('paper'), str) or plan['paper'] not in PAPER:
         raise ValueError('清单缺少支持的印刷纸型')
     if file_digest(directory/'print.pdf') != plan.get('print_sha256'):
         raise ValueError('print.pdf 内容与清单记录的 SHA-256 不符')
@@ -66,8 +67,18 @@ def check(directory):
         for page in rendered:
             if abs(page.rect.width - width) > .05 or abs(page.rect.height - height) > .05:
                 raise ValueError('拼版 PDF 纸面尺寸不符')
+    visibility = (print_summary(plan['print_objects']) if 'print_objects' in plan
+                  else '旧版清单未记录批注印刷标记，可从原稿重新生成以取得审查计数。')
+    if source is not None:
+        original = source.read_bytes()
+        if hashlib.sha256(original).hexdigest() != plan.get('source_sha256'):
+            raise ValueError('原稿 SHA-256 与这份清单不符，或清单未记录原稿摘要')
+        with pdf.open(stream=original) as document:
+            if prepare_print_objects(document) != plan.get('print_objects'):
+                raise ValueError('原稿的批注印刷审查计数与清单不符')
+        visibility += ' 原稿摘要及分类型审查计数已核对。'
     return (f"{plan['pages']} 页正文，{len(plan['gatherings'])} 帖，{len(reading)//4} 张纸，"
-            f"尾部补白 {len(reading)-plan['pages']} 页。折后阅读顺序已核对。")
+            f"尾部补白 {len(reading)-plan['pages']} 页。折后阅读顺序已核对。\n{visibility}")
 
 
 def make(args):
@@ -79,13 +90,17 @@ def make(args):
     if args.pdf is None:
         plan = impose(args.pages, args.sheets, args.policy)
         source = numbered(args.pages)
+        plan['print_objects'] = {}
     else:
-        with pdf.open(args.pdf) as original:
+        original_bytes = args.pdf.read_bytes()
+        with pdf.open(stream=original_bytes) as original:
             if not original.is_pdf or original.needs_pass:
                 raise ValueError('请输入可直接打开的 PDF 文件')
             plan = impose(len(original), args.sheets, args.policy)
             # Normalize each page's visible print appearance, including crop origin
             # and rotation, into an upright vector page before placing it on a sheet.
+            plan['source_sha256'] = hashlib.sha256(original_bytes).hexdigest()
+            plan['print_objects'] = prepare_print_objects(original)
             original.bake(annots=True, widgets=True)
             source = pdf.open('pdf', original.convert_to_pdf())
     with source:
@@ -124,12 +139,13 @@ def main():
     create.add_argument('--out', type=Path, required=True, help='新建输出目录，父目录须存在')
     verify = actions.add_parser('check', help='重新打开保存的输出并核对清单与折后阅读顺序')
     verify.add_argument('directory', type=Path)
+    verify.add_argument('--source', type=Path, help='用输入原稿重新核对摘要与各类型的印刷计数')
     args = parser.parse_args()
     try:
         if args.action == 'make':
             make(args)
         else:
-            print(check(args.directory))
+            print(check(args.directory,args.source))
     except (OSError, RuntimeError, ValueError, pdf.FileDataError) as error:
         parser.exit(2, f'错误：{error}\n')
 

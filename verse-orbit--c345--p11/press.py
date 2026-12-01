@@ -88,7 +88,9 @@ def render(work, font=None, index=2):
     el(root, "rect", width=840, height=1188, fill=PAPER)
     text("回文轨道", 62, 64, 18, spacing=3)
     text("VERSE ORBIT", 175, 62, 13, spacing=1.8)
-    text(f"PLATE  /  {work['seed']:06d}", 778, 62, 13, align="end", spacing=1.5)
+    inscription = json.dumps([work["title"], work["ring"]], ensure_ascii=False, separators=(",", ":"))
+    plate = sha256(inscription.encode("utf-8")).hexdigest()[:10].upper()
+    text(f"SEED {work['seed']:06d} / PLATE {plate}", 778, 62, 13, align="end", spacing=1.5)
     line(root,(62,83),(778,83), INK,1.4)
     title_size = min(90, 470/len(work["title"]))
     text(work["title"], 57, 195, title_size, spacing=5)
@@ -129,7 +131,7 @@ def render(work, font=None, index=2):
     text("从"+work["anchor"]+"起", 62, 1126, 18, RUST)
     text("沿环每三字成句", 156, 1126, 17)
     text("末字留作下句首", 302, 1126, 17)
-    text(f"{work['length']} / {n}", 778, 1125, 14, align="end", spacing=1)
+    text(f"{work['length']} 句 / {n} 字", 778, 1125, 14, align="end", spacing=1)
     for char in sorted(used):
         el(defs, "path", id=f"c{ord(char)}", d=atlas[char][2])
     return ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n"

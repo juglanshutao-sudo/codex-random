@@ -17,3 +17,22 @@ python3 -B gather.py check /tmp/press-proof
 python3 -B render_proof.py /tmp/press-proof/print.pdf /tmp/first-sheet.png
 pdftotext -layout -f 1 -l 2 /tmp/press-proof/print.pdf /tmp/first-sheet.txt
 ```
+
+## V2 / 修复会被错误印出的内容
+
+独立评审在冻结版本 `faa4f1cf3a67bd33edd263aad91860c47375780c` 用正文 BASE 和四个 FreeText 批注发现缺陷。旧版不经筛选就平面化，隐藏批注与屏显专用批注会出现在纸上。重做该反例，修正后从成品重新提取的三行内容仅为 BASE、PRINT_VISIBLE、PRINT_ONLY。再次用包含表单控件的原创靶标复现，旧版误印 7 个对象，每个测区都有 76 个深色像素。实际改动在 `prepare_print_objects`，它在平面化之前读取每页原始批注对象、筛选或规范其印刷标记，且仅修改内存里的副本。遇到无法保真的可打印对象即报错并中止该作业。
+
+依据 ISO 32000-1 表 165，Hidden 优先于 Print，NoView 控制屏幕显示，Invisible 对无法识别的自定义子类型生效。修复后 FreeText 与 Widget 两列各自都保留 4 个、排除 3 个，另排除 1 个带 Invisible 的自定义对象。每个应印区域均量得 76 个深色像素，7 个排除区都量得 0。[独立 Poppler 渲染结果](visibility/poppler-sheet.png) · [逐区像素](visibility/pixels.json)
+
+## V3 / 从原稿追溯印刷审查
+
+把针对 PDF 内部对象的分类结果加入清单，并绑定生成时读取的那份原稿字节摘要。新增 `check --source`，从原稿重新审查各子类型计数。测试指定错稿以及人工改动 Widget 已印计数均返回失败。独立渲染器与源文件检查分开，避免仅凭工具自己的汇总判断隐藏批注是否印出。原十九页样刊的成品摘要仍为 `50f145c5c35887d8bec818dac63bf96adf889437caace031a9a523fe4c674dbf`。用 `python3 -B verify.py` 可重新生成全部测试材料并与像素标准比较，需要 Poppler 的 `pdftoppm`。[全量运行输出](v3.txt) · [实际作业输出](visibility/job.txt)
+
+```sh
+python3 -B print_fixture.py make /tmp/flags.pdf
+python3 -B gather.py make --pdf /tmp/flags.pdf --paper letter --out /tmp/flags-press
+python3 -B gather.py check /tmp/flags-press --source /tmp/flags.pdf
+python3 -B print_fixture.py read /tmp/flags-press/print.pdf /tmp/poppler-proof
+```
+
+当前范围为静态纸面和有固定印刷外观的受支持批注。动态 XFA、需重建显示的表单、包含可选内容图层的稿件均会报告不支持。物理打印机进纸方向仍须实际试样校准。作者完成复现和修正，独立复验由批次评审单独记录。

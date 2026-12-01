@@ -12,6 +12,7 @@ from PIL import Image, ImageChops, ImageStat
 
 import test_folio
 from sample import numbered
+from print_fixture import fixture, measure
 
 ROOT = Path(__file__).resolve().parent
 
@@ -92,6 +93,31 @@ def integration():
         with (base/'one'/'print.pdf').open('ab') as stream:
             stream.write(b'changed')
         run('check',base/'one',good=False)
+        # A second rendering engine checks paper appearance, separately from the manifest.
+        flags = base/'flags.pdf'
+        fixture(flags)
+        job = base/'flags-job'
+        run('make','--pdf',flags,'--paper','letter','--out',job)
+        measured = measure(job/'print.pdf',base/'proof')
+        assert sum(row['should_print'] for row in measured) == 8
+        expected = {'printed':4, 'hidden':1, 'no_print':2, 'unknown_invisible':0}
+        manifest = json.loads((job/'plan.json').read_text())
+        assert manifest['print_objects']['FreeText'] == manifest['print_objects']['Widget'] == expected
+        assert manifest['print_objects']['CustomMark']['unknown_invisible'] == 1
+        run('check',job,'--source',flags)
+        run('check',job,'--source',source,good=False)
+        manifest['print_objects']['Widget']['printed'] = 5
+        (job/'plan.json').write_text(json.dumps(manifest))
+        assert '审查计数' in run('check',job,'--source',flags,good=False).stderr
+        # An unfamiliar printable mark without the Invisible flag must be reported.
+        with pdf.open(flags) as flagged:
+            for xref in range(1,flagged.xref_length()):
+                if flagged.xref_get_key(xref,'Subtype') == ('name','/CustomMark'):
+                    flagged.xref_set_key(xref,'F','4')
+            flagged.save(base/'unsupported.pdf')
+        failed = run('make','--pdf',base/'unsupported.pdf','--out',base/'unsupported-job',good=False)
+        assert 'CustomMark' in failed.stderr and not (base/'unsupported-job').exists()
+    print('Paper preflight: Poppler verified 15 regions, 8 printed / 7 excluded; source hash, counts and unsupported type checked.')
     print('19-page PDF: 10 faces, 20 checked slots, 1 blank; four cropped orientations match original renders.')
     print('CLI: missing file, invalid sizes, overwrite, one-page job, reordered gatherings and changed PDF checked.')
 

@@ -62,13 +62,21 @@ def read_plate(path):
     return work
 
 def main():
-    canonical = ROOT/"evidence/v1/borrowed-shore.svg"
+    canonical = ROOT/"evidence/v3/borrowed-shore.svg"
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
         a, b = tmp/"a.svg", tmp/"b.svg"
         run(a)
         run(b)
         assert a.read_bytes() == b.read_bytes() == canonical.read_bytes()
+        legacy = ROOT / "evidence/v1/borrowed-shore.svg"
+        run(b, "--reprint", str(legacy))
+        assert a.read_bytes() == b.read_bytes()
+        def plate(path):
+            page = ET.parse(path)
+            return next(g.get("aria-label") for g in page.iter() if "PLATE " in g.get("aria-label",""))
+        run(b,"--seed","14","--anchor","月","--length","6","--require","灯")
+        assert plate(a).split(" / ")[0] == plate(b).split(" / ")[0] and plate(a) != plate(b)
         w = read_plate(a)
         print("默认版三份逐字节相同", hashlib.sha256(a.read_bytes()).hexdigest())
         print("按实际 SVG 字形坐标顺读", " / ".join(w["forward"]))
