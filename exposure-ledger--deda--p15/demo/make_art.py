@@ -131,7 +131,7 @@ if __name__ == '__main__':
     for i in range(5): signal(i)
     for i in range(8): vessel(i)
     for i in range(3): wake(i)
-    (ROOT/'shot.json').write_text(json.dumps(dict(version=1,size=[W,H],fps=12,layers=['port','light','boat','foam']),indent=2)+'\n')
+    (ROOT/'shot.json').write_text(json.dumps(dict(version=1,title='潮间信号 / Tide Signal',size=[W,H],fps=12,layers=['port','light','boat','foam']),indent=2,ensure_ascii=False)+'\n')
     prev=[None]*4
     with (ROOT/'sheet.csv').open('w',newline='',encoding='utf-8') as f:
         writer=csv.writer(f)

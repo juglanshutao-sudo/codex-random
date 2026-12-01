@@ -14,6 +14,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from PIL import Image, ImageChops
+from proof import write_proof
 
 
 @dataclass
@@ -23,6 +24,8 @@ class Shot:
     layers: list
     cels: dict
     rows: list
+    actions: list
+    title: str
 
 
 def records(reader):
@@ -55,7 +58,10 @@ def load(folder):
         any(not isinstance(x, str) or not x.strip() or x != x.strip() or x in ('frame', 'note', 'start_s', 'end_s', 'rgba_sha256') for x in layers)
         or len(layers) != len(set(layers))):
         raise ValueError('layers 需要互异的有效列名（底层在前）')
-    rows, cels = [], {}
+    title = config.get('title', folder.resolve().name)
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError('title 需要非空文本')
+    rows, cels, actions = [], {}, []
     state = [None] * len(layers)
     with (folder / 'sheet.csv').open(encoding='utf-8-sig', newline='') as src:
         reader = records(csv.reader(src, strict=True))
@@ -87,9 +93,10 @@ def load(folder):
                         raise ValueError(f'{context}：{path.name}，{exc}') from exc
                 state[idx] = cell
             rows.append((tuple(state), row[-1]))
+            actions.append(tuple(raw.strip() for raw in row[1:-1]))
     if not rows:
         raise ValueError('sheet.csv 至少需要一格')
-    return Shot(tuple(size), fps, layers, cels, rows)
+    return Shot(tuple(size), fps, layers, cels, rows, actions, title)
 
 
 def composite(shot, state):
@@ -145,6 +152,7 @@ def render(shot, dest):
                     seq += 1
             prev = frame
         chunk(out, b'IEND', b'')
+    write_proof(shot, dest)
 
 
 def publish(shot, dest):

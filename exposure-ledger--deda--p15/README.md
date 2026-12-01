@@ -2,7 +2,7 @@
 
 在 CSV 里安排哪一层要换画、停住或消失，离线拍成可循环播放的透明 APNG。适合已经在绘图软件中备好分层 PNG 的短镜头作者。
 
-**先看成片**　[《潮间信号》动画](evidence/tide-signal.png) · [原始摄影表](demo/sheet.csv) · [动作设计与参照](docs/design.md)
+**先看成片**　[《潮间信号》动画](evidence/tide-signal.png) · [四页打印校样](evidence/tide-signal-proof.pdf) · [原始摄影表](demo/sheet.csv) · [动作设计与参照](docs/design.md)
 
 ![潮间信号，灯塔在傍晚的港湾扫过起伏的小船](evidence/tide-signal.png)
 
@@ -16,6 +16,12 @@ python shoot.py render demo take-01
 ```
 
 在浏览器内打开 `take-01/preview.png` 循环播放。对照 `take-01/ledger.csv` 与 `take-01/frames/00005.png` 单格审画。账目给出每格真实占用的画号、起止时间（单位秒，左闭右开）、拍摄备注和合成后原始 RGBA 的 SHA-256。重复曝光仍会生成一个可单独索引的帧，适合导入其他剪辑工具。
+
+### 按摄影表审片
+
+打开 `take-01/proof.html`，每行同时显示帧号、起始时码、实际合成画面和逐层画号。画稿的墨迹缩图保留透明度，棋盘格显示底色。明写同一个画号会再次标作换画；保持格标出继承结果，包括清空后的透明。原尺寸合成位置以左侧画面为准。
+
+用浏览器的打印功能选择 A4 横向或另存为 PDF。每份取八格、最多四个层列；更多层按底至顶分到后续页，每份均重印合成帧和备注。阅读或搬运 HTML 时保留同一输出目录内的 `frames` 和 `proof-cels`。可选的 `shot.json` 字段 `title` 决定校样标题。超长备注可使浏览器增加纸页。
 
 ## 改一处停顿
 
@@ -38,8 +44,10 @@ python shoot.py render demo take-01
 ```sh
 python checks/probe.py
 python checks/replay.py
+python checks/quotes.py
+python checks/proofs.py
 ```
 
-[V0 编码探查](evidence/v0.txt) · [V1 复制、重拍、透明、错误路径与逐帧校验](evidence/v1.txt) · [轮次与已知边界](docs/rounds.md)
+[V0 编码探查](evidence/v0.txt) · [V1 复制、重拍、透明、错误路径与逐帧校验](evidence/v1.txt) · [V2 错误定位](evidence/v2.txt) · [V3 摄影校样核对](evidence/v3.txt) · [轮次与已知边界](docs/rounds.md)
 
 代码、原创画稿及演示摄影表依 [MIT](LICENSE) 发布。Pillow 使用 HPND 许可证，验证时使用系统 FFmpeg 解码，运行渲染器仅需 Pillow。参照资料均为设计依据，没有复制第三方图稿。
