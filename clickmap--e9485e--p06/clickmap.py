@@ -86,7 +86,7 @@ def parser():
     new.add_argument("--count-in", type=int, default=1)
     for name, desc in (("add", "append a section"), ("set", "edit a numbered section"),
                        ("remove", "remove a section"), ("move", "move a section to a new position"),
-                       ("settings", "change title or count-in"), ("show", "read score and preview cue times"),
+                       ("settings", "change title or count-in"), ("extract", "save a repeatable rehearsal range"), ("show", "read score and preview cue times"),
                        ("render", "export WAV, MIDI and cue list to a new directory")):
         command = actions.add_parser(name, help=desc)
         command.add_argument("project", type=Path)
@@ -98,6 +98,11 @@ def parser():
             command.add_argument("position", type=int, help="new section number")
         if name in ("add", "set"):
             section_options(command)
+        if name == "extract":
+            command.add_argument("first", type=int, help="first section, inclusive")
+            command.add_argument("last", type=int, help="last section, inclusive")
+            command.add_argument("--repeat", type=int, default=1, help="number of passes")
+            command.add_argument("--count-in", type=int, help="lead-in bars before the first pass")
         if name == "settings":
             command.add_argument("--title")
             command.add_argument("--count-in", type=int)
@@ -145,6 +150,14 @@ def main(argv=None):
         destination = section_index(args.position, parts)
         part = parts.pop(section_index(args.index, parts))
         parts.insert(destination, part)
+    elif args.action == "extract":
+        first = section_index(args.first, parts)
+        last = section_index(args.last, parts)
+        if first > last or args.repeat < 1 or (last-first+1)*args.repeat > 256:
+            raise ValueError("choose an ascending range and 1–256 resulting sections")
+        score["sections"] = parts[first:last+1] * args.repeat
+        if args.count_in is not None:
+            score["count_in"] = args.count_in
     elif args.action == "settings":
         if args.title is not None:
             score["title"] = args.title

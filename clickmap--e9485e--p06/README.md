@@ -70,3 +70,16 @@ V1 用不同进程走完整建谱、增加、换位、撤回至旧工程、变�
 ### V2 按段号编辑
 
 独立评审发现 show 的小节号可能被误当作 move/set 的段号。现单列 section，预备行标 pre，正式首段始终为 1；可从输出直接取得编辑位置。[示例段号表](evidence/v2-sections.txt) · [独立问题记录](docs/reviews/p12.md)
+
+### V3 导出局部排练谱
+
+指挥可以从 show 的 section 列选取连续段落，把难拍段落重复数次而保留原谱。以下指令生成只练第 2 段的三遍排练谱，首遍前有一个与选段同拍号、同速度的预备小节。它也是普通工程，可单独改速、重开，并以同一渲染器导出 MIDI 和 WAV。
+
+```sh
+python3 clickmap.py extract examples/night-shift.json bridge.json 2 2 --repeat 3 --count-in 1
+python3 clickmap.py render bridge.json bridge-practice
+```
+
+已从 show 取出编号，在 44.1 kHz 下对三遍 7/8 的音频瞬态与 MIDI 逐拍比较，并核对总长与原谱字节。[实测输出](evidence/v3-practice.txt)
+
+作者 P06，V2/V3 的段落定位与局部排练由批次主智能体补充。

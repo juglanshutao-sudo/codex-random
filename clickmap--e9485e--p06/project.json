@@ -1,12 +1,24 @@
 {
-  "project_id":"20261201-e9485e-P06",
-  "batch_id":"20261201-e9485e",
-  "slot":"P06",
-  "name":"ClickMap · 排练拍带",
-  "category":"D",
-  "purpose":"为乐队排练编排和修订变拍号点击轨，交付可播放音频和可编辑 MIDI。",
-  "mechanism":"以固定 PPQN 及 MIDI 微秒速度编译段落、组重音和预备拍，在绝对位置生成精确 PCM。",
-  "run":"python3 clickmap.py render examples/night-shift.json take01",
-  "evidence":["evidence/night-shift/click.mid","evidence/night-shift/click.wav","evidence/night-shift/cues.csv","evidence/v0","evidence/verification.txt","verify.py"],
-  "status":"review_pending"
+  "project_id": "20261201-e9485e-P06",
+  "batch_id": "20261201-e9485e",
+  "slot": "P06",
+  "name": "ClickMap · 排练拍带",
+  "category": "D",
+  "purpose": "为乐队排练编排和修订变拍号点击轨，交付可播放音频和可编辑 MIDI。",
+  "mechanism": "以固定 PPQN 及 MIDI 微秒速度编译段落、组重音和预备拍，在绝对位置生成精确 PCM。",
+  "run": "python3 clickmap.py render examples/night-shift.json take01",
+  "evidence": [
+    "evidence/night-shift/click.mid",
+    "evidence/night-shift/click.wav",
+    "evidence/night-shift/cues.csv",
+    "evidence/v0",
+    "evidence/verification.txt",
+    "verify.py",
+    "evidence/v2-sections.txt",
+    "evidence/v3-practice.txt"
+  ],
+  "status": "review_pending",
+  "version": "V3",
+  "core_mechanism": "以固定 PPQN 及 MIDI 微秒速度编译段落、组重音和预备拍，在绝对位置生成精确 PCM。",
+  "review": "docs/reviews/"
 }
