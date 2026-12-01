@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P03",
+  "slot": "P03",
+  "name": "方向平均的盲区",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-7ef6eccb27/P03/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 259,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "处理周期观测的研究者",
+  "main_user_action": "比较方向均值与拒报策略",
+  "core_mechanism": "在跨零与近对跖混合中测量合向量长度与方向误差、报告覆盖率",
+  "inputs_outputs": "圆周样本和噪声参数→方向误差、拒报率及失败区域",
+  "distinct_from_related_projects": [
+    "区别于路径轨迹校正，本项目研究角度的群体统计量和不确定性。"
+  ],
+  "project_path": "compass-resultant--7ef6--p03",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.440129+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

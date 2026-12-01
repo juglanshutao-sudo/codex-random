@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P04",
+  "slot": "P04",
+  "name": "夹逼求根账",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-7ef6eccb27/P04/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 260,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "科学计算开发者",
+  "main_user_action": "以相同函数求值预算比较求根策略",
+  "core_mechanism": "保存带符号括区并对不安全割线步作回退，比较真误差、括区证书和最坏情况",
+  "inputs_outputs": "单调或已括根测试函数→逐次区间、调用数和验证表",
+  "distinct_from_related_projects": [
+    "Sturm 竞题对多项式计数与隔离，这里研究给定括区后连续函数求根的预算与证书。"
+  ],
+  "project_path": "bracket-ledger--7ef6--p04",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.440284+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

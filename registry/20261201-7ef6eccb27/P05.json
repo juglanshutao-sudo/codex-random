@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P05",
+  "slot": "P05",
+  "name": "请求占时对照",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-7ef6eccb27/P05/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 261,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "浏览器性能分析人员",
+  "main_user_action": "离线比较两次页面加载的网络占时",
+  "core_mechanism": "扫描请求起止事件，将实际墙钟占时、重叠与空闲同累计请求用时分开",
+  "inputs_outputs": "本地 HAR 记录→占时分解、对比与缺失字段报告",
+  "distinct_from_related_projects": [
+    "只分析已记录的时间与并行重叠，与 WARC 载荷回溯用途不同。"
+  ],
+  "project_path": "har-occupancy--7ef6--p05",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.440395+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

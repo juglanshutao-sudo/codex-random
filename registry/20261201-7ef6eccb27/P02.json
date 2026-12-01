@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P02",
+  "slot": "P02",
+  "name": "方差的有效位",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-7ef6eccb27/P02/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 258,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "数值软件开发者",
+  "main_user_action": "改变偏移量、流顺序和分块测量舍入误差",
+  "core_mechanism": "比较一遍原始矩、中心矩流式与分块合并，用原始浮点样本的精确参考定位误差",
+  "inputs_outputs": "样本流和分块方案→误差、失稳见证和聚合树影响",
+  "distinct_from_related_projects": [
+    "Allan 偏差研究时间窗口，本项目研究存储样本方差的浮点条件数与合并顺序。"
+  ],
+  "project_path": "centered-moments--7ef6--p02",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.439851+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

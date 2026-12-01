@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P07",
+  "slot": "P07",
+  "name": "针数放码簿",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-7ef6eccb27/P07/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 263,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "手织服装设计者",
+  "main_user_action": "从密度小样和目标轮廓计算增减针排程",
+  "core_mechanism": "将目标针数变化离散分配到合法作业行，并验证终点、重复与单双侧约束",
+  "inputs_outputs": "密度、尺寸与行数约束→逐行操作、实际尺寸与不可行解释",
+  "distinct_from_related_projects": [
+    "既有织机项目研究经纬交织，本项目是针织片成形和尺码换算。"
+  ],
+  "project_path": "gauge-shaper--7ef6--p07",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.440927+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

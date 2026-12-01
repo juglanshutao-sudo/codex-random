@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P11",
+  "slot": "P11",
+  "name": "分支文本缓冲区",
+  "category": "G",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-7ef6eccb27/P11/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 267,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "文本编辑引擎开发者",
+  "main_user_action": "在不同编辑分支间检出版本并映射偏移和行",
+  "core_mechanism": "共享不可变文本片段，创建可分叉的编辑版本与行位置索引",
+  "inputs_outputs": "原文和编辑命令→版本图、文本与行坐标",
+  "distinct_from_related_projects": [
+    "字节码撤销处理虚拟机状态，本系统提供分叉文本编辑语义与坐标映射。"
+  ],
+  "project_path": "branch-buffer--7ef6--p11",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.441629+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

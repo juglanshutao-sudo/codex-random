@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P08",
+  "slot": "P08",
+  "name": "配料缺口台",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-7ef6eccb27/P08/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 264,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "小批量装配人员",
+  "main_user_action": "在库存有限时核对可凑齐的组件套数",
+  "core_mechanism": "用整容量二分图最大流分配多个物料共享的核准替代型号，以最小割解释多一套时的瓶颈",
+  "inputs_outputs": "物料组、替代型号和分仓库存→最多完整套数、拣料单及短缺见证",
+  "distinct_from_related_projects": [
+    "不同于班表或字模排程，核心是物料依赖与同件复用后的库存平衡。"
+  ],
+  "project_path": "kit-shortfall--7ef6--p08",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.441149+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

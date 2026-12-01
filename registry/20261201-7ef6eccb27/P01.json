@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P01",
+  "slot": "P01",
+  "name": "文本锚点实验",
+  "category": "G",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-7ef6eccb27/P01/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 257,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "差异算法开发者",
+  "main_user_action": "在同一份改稿上比较补丁质量与计算工作量",
+  "core_mechanism": "用唯一共同行的最长递增子序列约束 LCS，在锚点间求精确编辑脚本，比对全局最优与反例",
+  "inputs_outputs": "成对行序列→可回放补丁、额外编辑数和 DP 工作量",
+  "distinct_from_related_projects": [
+    "区别于音轨或字幕按时对齐，研究行重复与重排对锚点选择的影响。"
+  ],
+  "project_path": "anchor-diff--7ef6--p01",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.439525+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

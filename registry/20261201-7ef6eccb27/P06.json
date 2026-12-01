@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P06",
+  "slot": "P06",
+  "name": "分段面团称量单",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-7ef6eccb27/P06/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 262,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "小型面包作坊",
+  "main_user_action": "按件数放大配方并生成两阶段称量单",
+  "core_mechanism": "从总面粉比例计算酵种与主面团的原料，再在离散秤分度上分摊舍入余量并守恒",
+  "inputs_outputs": "总配方、目标件数及秤分度→酵种与主面团分单及实得水合率",
+  "distinct_from_related_projects": [
+    "陶釉项目计算氧化物比例，此作核对面团多阶段称量与投料质量。"
+  ],
+  "project_path": "mix-ticket--7ef6--p06",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.440497+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

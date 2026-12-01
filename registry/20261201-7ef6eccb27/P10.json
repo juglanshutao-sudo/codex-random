@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P10",
+  "slot": "P10",
+  "name": "折痕顶点诊断",
+  "category": "D",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-7ef6eccb27/P10/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 266,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "折纸设计者",
+  "main_user_action": "核查一个内顶点的平折必要条件并寻找山谷赋值",
+  "core_mechanism": "根据循环扇角与已指定山谷约束检查 Kawasaki/Maekawa 等适用条件，返回见证和限定",
+  "inputs_outputs": "单顶点扇角、局部折向→条件诊断、候选与失败解释",
+  "distinct_from_related_projects": [
+    "折页是书册拼版，本作处理折痕顶点几何及山谷条件。"
+  ],
+  "project_path": "crease-census--7ef6--p10",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.441527+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

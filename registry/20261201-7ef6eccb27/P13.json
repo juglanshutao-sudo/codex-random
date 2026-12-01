@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P13",
+  "slot": "P13",
+  "name": "旋席剧场",
+  "category": "B",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-7ef6eccb27/P13/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 269,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "单人策略解谜玩家",
+  "main_user_action": "通过有限次调整圆桌座次引导数轮投票达到剧目目标",
+  "core_mechanism": "每位成员按相邻座位和已揭示议案形成意见，跨轮保留立场，交换座位并反事实预览",
+  "inputs_outputs": "座次、角色规则、议案与操作→逐票理由、分幕结果和可重玩结局",
+  "distinct_from_related_projects": [
+    "既有视线投票游戏争夺棋盘连通区，本作在固定圆桌利用有向邻接偏好影响连续表决。"
+  ],
+  "project_path": "jury-carousel--7ef6--p13",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.442028+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

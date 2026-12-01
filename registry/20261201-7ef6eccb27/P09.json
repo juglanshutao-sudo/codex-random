@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P09",
+  "slot": "P09",
+  "name": "名字织谱",
+  "category": "D",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-7ef6eccb27/P09/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 265,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "名字织纹创作者",
+  "main_user_action": "把文字序列转换成可重复织造的周期纹样",
+  "core_mechanism": "按字母组编码穿综路径、在周期接缝修补奇偶冲突并核对跨缝浮长",
+  "inputs_outputs": "姓名、映射与重复参数→周期织谱、穿综顺序、浮长和修补见证",
+  "distinct_from_related_projects": [
+    "已有 inverse-weave-lab 从目标像素反求织谱、shuttle-loom 诊断织错；这里从名字编码生成并修补可重复环。"
+  ],
+  "project_path": "warp-letter--7ef6--p09",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.441341+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}

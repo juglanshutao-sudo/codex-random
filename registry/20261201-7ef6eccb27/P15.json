@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7ef6eccb27",
+  "project_id": "20261201-7ef6eccb27-P15",
+  "slot": "P15",
+  "name": "影幕曲谱",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-7ef6eccb27/P15/1",
+  "transaction_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "attempt_id": "c6dc19e4-cf7b-47b2-8357-ac7642190966",
+  "claim_sequence": 271,
+  "based_on_coordination_commit": "d45f1988af3fc4d3d2782b8d8839054352ff6e80",
+  "purpose": "动画和影戏创作者",
+  "main_user_action": "编排剪影、光源和幕布的关键帧并导出动画",
+  "core_mechanism": "动态投影几何把物体与光源的相对位置转换为幕上的剪影",
+  "inputs_outputs": "分镜和关键帧→独立可播放的循环 SVG 与可核查帧",
+  "distinct_from_related_projects": [
+    "shadowplay-studio 通过摆放角色关节排戏；这里从光源、物深及屏深计算投影并编译 SVG 曲谱。"
+  ],
+  "project_path": "umbra-score--7ef6--p15",
+  "work_branch": "lab/20261201-7ef6eccb27",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:24.442249+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core test and complete V1 path"
+}
