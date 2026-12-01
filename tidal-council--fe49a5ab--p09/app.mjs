@@ -3,16 +3,61 @@ import {drawBird} from './birds.mjs';
 
 const $=id=>document.getElementById(id);
 const key='tidal-council:season:v1';
-let game=begin(1847), message='';
-try {
-  const raw=localStorage.getItem(key);
-  if(raw){game=restore(JSON.parse(raw));message='Saved season restored.';}
-} catch { message='Local save unavailable. This session can still be played.'; }
-let gate=game.gate;
-function save(){
-  try{localStorage.setItem(key,JSON.stringify(encode(game)));}
-  catch{message+=' This browser could not save your season.';}
+let game=begin(1847), message='', snapshot=null, gate=1;
+function readGame(raw, note){
+  snapshot=raw;
+  try {
+    game=raw===null ? begin(1847) : restore(JSON.parse(raw));
+    message=note;
+  } catch {
+    game=begin(1847);
+    message='The stored season could not be read. A fresh season is ready.';
+  }
+  gate=game.gate;
+  if($('dialog').open) $('dialog').close();
 }
+try{
+  const raw=localStorage.getItem(key);
+  readGame(raw,raw?'Saved season restored.':'');
+}catch{message='Local save unavailable. This session can still be played.';}
+
+function adopt(next,note){
+  game=next; gate=next.gate; message=note;
+  if($('dialog').open) $('dialog').close();
+  render();
+}
+// Compare the snapshot the player acted on while holding an origin-wide
+// exclusive lock. Unique revisions distinguish a new run on the same seed.
+async function record(next,note){
+  const expected=snapshot;
+  if(!navigator.locks){
+    adopt(next,note+' Session only. Open on localhost or HTTPS to enable saves.');
+    return;
+  }
+  try {
+    await navigator.locks.request(key,()=>{
+      const current=localStorage.getItem(key);
+      if(current!==expected){
+        readGame(current,'Season changed in another tab. Review this watch before acting.');
+        render();
+        return;
+      }
+      const raw=JSON.stringify({...encode(next),revision:crypto.randomUUID()});
+      localStorage.setItem(key,raw);
+      snapshot=raw;
+      adopt(next,note);
+    });
+  } catch {
+    adopt(next,note+' This browser could not save your season.');
+  }
+}
+addEventListener('storage',event=>{
+  if(event.storageArea!==localStorage || (event.key!==key && event.key!==null)) return;
+  const raw=localStorage.getItem(key);
+  if(raw===snapshot) return;
+  readGame(raw,'Season updated from another tab.');
+  render();
+});
 function render(){
   const turn=game.log.length, over=turn===WATCHES;
   const row=over?game.log.at(-1):preview(game,gate);
@@ -52,7 +97,9 @@ function render(){
   $('feedback').textContent=message;
 }
 function showDialog(html){
-  $('dialog-body').innerHTML=html;$('dialog').showModal();$('close').focus();
+  $('dialog-body').innerHTML=html;
+  $('dialog-body').querySelector('h2').id='dialog-title';
+  $('dialog').showModal();$('close').focus();
 }
 document.querySelector('.gates').addEventListener('click',event=>{
   const b=event.target.closest('[data-gate]');
@@ -62,11 +109,10 @@ document.querySelector('.gates').addEventListener('click',event=>{
   message='Previewing '+GATES[gate].toLowerCase()+'. Receiving this flock costs '+p.cost+' gate move'+(p.cost===1?'':'s')+'.';
   render();
 });
-$('commit').onclick=()=>{
-  game=commit(game,gate);
-  const r=game.log.at(-1);
-  message='Watch '+game.log.length+' recorded. '+sum(r.sheltered)+' sheltered, '+(sum(r.arrivals)-sum(r.sheltered))+' continued onward.';
-  save();render();
+$('commit').onclick=async()=>{
+  const next=commit(game,gate), r=next.log.at(-1);
+  const note='Watch '+next.log.length+' recorded. '+sum(r.sheltered)+' sheltered, '+(sum(r.arrivals)-sum(r.sheltered))+' continued onward.';
+  await record(next,note);
   if(game.log.length===WATCHES)$('replay').focus();
 };
 $('guide').onclick=()=>showDialog('<h2>Field guide</h2><ol><li>Eight flocks will arrive. Each sheltered bird scores one point. The next watch shows tomorrow’s tide and arrivals.</li><li>Drain favors sandpipers on the mudflat. Retain favors teal in open water. Stilts prefer a mid-level reed edge. Ebb lowers the water and flood raises it.</li><li>Preview all available settings. Each step from your current setting costs one of four gate moves for the entire season. Holding is free. Moves are spent only when you receive a flock.</li><li>Each habitat shelters up to its available spaces. Surplus arrivals continue onward. Completed watches save automatically in this browser.</li></ol>');
@@ -74,8 +120,8 @@ $('history').onclick=()=>showDialog('<h2>Season log</h2><table><thead><tr><th>Wa
 $('new').onclick=()=>{
   const random=new Uint32Array(1);crypto.getRandomValues(random);
   showDialog('<h2>Start a season</h2><p>Choose a seed to replay the same eight flocks and tides. Starting replaces the current season on this device.</p><form id="new-form"><label>Season seed (0–999999)<input id="chosen-seed" required type="number" min="0" max="999999" step="1" value="'+random[0]%1000000+'"></label><button class="primary">Start season <span>→</span></button></form>');
-  $('new-form').onsubmit=e=>{e.preventDefault();const s=$('chosen-seed').valueAsNumber;game=begin(s);gate=game.gate;message='New season started.';save();$('dialog').close();render();};
+  $('new-form').onsubmit=e=>{e.preventDefault();const s=$('chosen-seed').valueAsNumber;record(begin(s),'New season started.');};
 };
-$('replay').onclick=()=>{game=begin(game.seed);gate=1;message='Same seed, same flocks. A new passage begins.';save();render();$('commit').focus();};
+$('replay').onclick=async()=>{await record(begin(game.seed),'Same seed, same flocks. A new passage begins.');$('commit').focus();};
 $('close').onclick=()=>$('dialog').close();
 render();

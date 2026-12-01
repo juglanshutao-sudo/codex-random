@@ -10,3 +10,11 @@
 .gate-label span{font-size:10px;letter-spacing:0}
 button{-webkit-tap-highlight-color:transparent}
 @media(max-width:650px){.p0{left:19%;top:29%}.p1{left:49%;top:36%}.p2{left:70%;top:49%}.map-title{top:6px}.gate-label span{font-size:9px}}
+
+/* Operating figures retain readable sizes on a narrow field sheet. */
+.gate-label span,.section-head .eyebrow,.atlas-foot,.map-foot{font-size:11px;letter-spacing:.35px}
+.pin{font-size:10px}.flock small{font-size:11px}.meter{font-size:13px}.flock h3{margin-top:3px}
+@media(max-width:650px){
+ .gate-label span,.map-foot,.flock small,.atlas-foot,.section-head .eyebrow{font-size:10px}
+ .meter{font-size:12px}.meter b{font-size:13px}.pin{font-size:9px}
+}

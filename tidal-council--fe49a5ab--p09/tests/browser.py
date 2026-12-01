@@ -3,7 +3,7 @@ import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import tempfile
 import os
 
@@ -25,32 +25,62 @@ with sync_playwright() as runtime, tempfile.TemporaryDirectory() as user:
     assert page.locator('#watch').inner_text()=='WATCH 01 / 08' or '01 / 08' in page.locator('#watch').inner_text()
     page.screenshot(path=out/'desktop.png',full_page=True)
     page.locator('#guide').focus();page.keyboard.press('Enter')
-    assert page.locator('dialog').is_visible()
+    assert page.get_by_role('dialog',name='Field guide').is_visible()
     page.keyboard.press('Escape')
     page.get_by_role('button',name='Retain',exact=True).click()
     assert page.locator('#project').is_visible()
     expected=page.locator('#project').inner_text().split(' / ')[0]
     page.locator('#commit').click()
-    assert page.locator('#score').inner_text()==expected
+    expect(page.locator('#score')).to_have_text(expected)
     print('Desktop: receive → score',expected,'→ reopen same autosave.')
     page.close()
     page=ctx.new_page();page.goto(url,wait_until='networkidle');page.on('pageerror',lambda e:errors.append(str(e)))
-    assert '02 / 08' in page.locator('#watch').inner_text()
+    expect(page.locator('#watch')).to_contain_text('02 / 08')
     page.locator('#history').click()
     assert page.locator('tbody tr').count()==1
     page.locator('#close').click()
-    for _ in range(7): page.locator('#commit').click()
+    for watch in range(2,9):
+        page.locator('#commit').click(); expect(page.locator('#watch')).not_to_contain_text(f'{watch:02d} / 08')
     assert page.locator('#finished').is_visible()
     page.screenshot(path=out/'terminal.png',full_page=True)
     page.locator('#history').click();assert page.locator('tbody tr').count()==8
     page.locator('#close').click()
     print('Terminal:',page.locator('#instruction').inner_text())
     page.locator('#replay').click()
-    assert page.locator('#score').inner_text()=='0'
+    expect(page.locator('#score')).to_have_text('0')
     assert '1847' in page.locator('#seed').inner_text()
     page.locator('#new').click();page.locator('#chosen-seed').fill('42');page.locator('#new-form button').click()
-    assert '0042' in page.locator('#seed').inner_text()
+    expect(page.locator('#seed')).to_contain_text('0042')
     print('Desktop: guide via keyboard, history 1 and 8 rows, seed replay and replacement passed.')
+    peer=ctx.new_page()
+    peer.goto(url,wait_until='networkidle')
+    for watch in range(1,5):
+        page.locator('#commit').click();expect(page.locator('#watch')).not_to_contain_text(f'{watch:02d} / 08')
+    peer.get_by_text('Watch 05 / 08',exact=True).wait_for()
+    assert peer.locator('#score').inner_text()==page.locator('#score').inner_text()
+    # Simulate a tab whose storage event handler is paused: it retains a stale view.
+    stale=ctx.new_page()
+    stale.add_init_script("addEventListener('storage', e => e.stopImmediatePropagation(), true)")
+    stale.goto(url,wait_until='networkidle')
+    page.locator('#commit').click();expect(page.locator('#watch')).to_contain_text('06 / 08')
+    assert '05 / 08' in stale.locator('#watch').inner_text()
+    stale.locator('#commit').click()
+    stale.get_by_text('Watch 06 / 08',exact=True).wait_for()
+    assert 'another tab' in stale.locator('#feedback').inner_text()
+    assert stale.locator('#score').inner_text()==page.locator('#score').inner_text()
+    stale.reload();assert '06 / 08' in stale.locator('#watch').inner_text()
+    print('Two live tabs synchronized watch and score. A deliberately stale third tab refreshed before any write.')
+    # Queue two commits for the same watch behind the real cross-tab lock.
+    page.evaluate('''() => { window.releaseGate = null; navigator.locks.request(
+      'tidal-council:season:v1', () => new Promise(resolve => window.releaseGate = resolve)); }''')
+    page.wait_for_function('typeof window.releaseGate === "function"')
+    peer.get_by_text('Watch 06 / 08',exact=True).wait_for()
+    page.locator('#commit').click();peer.locator('#commit').click()
+    page.evaluate('releaseGate()')
+    page.get_by_text('Watch 07 / 08',exact=True).wait_for()
+    peer.get_by_text('Watch 07 / 08',exact=True).wait_for()
+    page.reload();assert '07 / 08' in page.locator('#watch').inner_text()
+    print('Two pending commits against watch 6 produced one decision, persisted after reload.')
     ctx.close()
     browser=runtime.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
     ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=1,has_touch=True,is_mobile=True,reduced_motion='reduce')
@@ -59,7 +89,7 @@ with sync_playwright() as runtime, tempfile.TemporaryDirectory() as user:
     page.get_by_role('button',name='Drain',exact=True).tap()
     page.screenshot(path=out/'mobile.png',full_page=True)
     page.locator('#commit').tap()
-    assert '02 / 08' in page.locator('#watch').inner_text()
+    expect(page.locator('#watch')).to_contain_text('02 / 08')
     page.locator('#history').tap();assert page.locator('tbody tr').count()==1
     assert not errors,errors
     print('Mobile 390 × 844: touch drain, commit, history, no horizontal overflow. JS errors:',errors)
