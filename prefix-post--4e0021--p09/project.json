@@ -10,11 +10,27 @@
   "core_mechanism": "Prefix-free code-tree capacity is both the shared play surface and the routing resource; shorter routes earn more but remove capacity for later dispatches.",
   "inputs_outputs": "Player actions, rival and seeded dispatch deck → playable campaign, result and replay.",
   "project_path": "prefix-post--4e0021--p09",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
-  "review": []
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "strategy game",
+    "prefix code",
+    "turn-based",
+    "alpha-beta",
+    "offline replay"
+  ],
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1, then open http://127.0.0.1:8000/",
+  "demo": "evidence/sample-edition.json",
+  "evidence": [
+    "charter.md",
+    "evidence/v0.txt",
+    "evidence/model.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/desktop-replay.png",
+    "evidence/mobile-replay.png"
+  ],
+  "review": [],
+  "entry": "index.html"
 }

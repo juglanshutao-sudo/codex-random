@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prefix Post · Telegraph strategy game</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="desk.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 60 44">
+          <path
+            d="M5 13h14l7 7h21L31 35H17l8-8H12zm13-8h15l8 8h13l-5 5H30z"
+            fill="currentColor"
+          />
+        </svg>
+      </div>
+      <h1>Prefix Post</h1>
+      <button id="guide">Rules &amp; scoring</button>
+    </header>
+    <main>
+      <section class="chapter">
+        <div>
+          <p class="eyebrow" id="officeNo"></p>
+          <h2 id="officeName"></h2>
+          <p id="rivalStyle"></p>
+        </div>
+        <div class="scores">
+          <div><small>You</small><strong id="score0"></strong></div>
+          <div><small id="rivalName"></small><strong id="score1"></strong></div>
+        </div>
+      </section>
+      <p id="announcement" role="status" aria-live="polite"></p>
+      <section class="ending" id="ending" hidden></section>
+      <div class="workbench">
+        <section class="map panel">
+          <div class="sectionHead">
+            <div>
+              <p class="eyebrow">Routing circuit</p>
+              <h3>Code frontier</h3>
+            </div>
+            <span id="shift"></span>
+          </div>
+          <p class="mapHint">
+            Choose an open terminal. Each branch adds one transmission bit.
+          </p>
+          <div id="map" aria-label="Routing circuit diagram"></div>
+          <div class="legend">
+            <span>○ Open</span><span>▣ Return held</span
+            ><span>● Delivered</span>
+          </div>
+          <details id="schedule">
+            <summary>Incoming dispatch schedule</summary>
+            <div id="forecast"></div>
+          </details>
+        </section>
+        <section class="orders panel">
+          <div class="sectionHead">
+            <div>
+              <p class="eyebrow">Dispatch counter</p>
+              <h3>Mail on hand</h3>
+            </div>
+            <span id="orderCount"></span>
+          </div>
+          <div id="cards" class="cards"></div>
+          <div class="editor" id="editor">
+            <label for="route">Open terminal</label
+            ><select id="route"></select>
+            <fieldset>
+              <legend>Service</legend>
+              <label
+                ><input
+                  type="radio"
+                  name="mode"
+                  value="direct"
+                  checked
+                />Direct</label
+              ><label
+                ><input type="radio" name="mode" value="branch" />Branch &amp;
+                hold</label
+              >
+            </fieldset>
+            <p id="quote"></p>
+            <div class="actions">
+              <button class="primary" id="send">Dispatch</button
+              ><button id="pass">Pass shift</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="log panel">
+        <div class="sectionHead">
+          <div>
+            <p class="eyebrow">Office records</p>
+            <h3>Shift ledger</h3>
+          </div>
+          <button id="undo">Undo your turn</button>
+        </div>
+        <ol id="ledger"></ol>
+      </section>
+      <section class="archive">
+        <div>
+          <h3>Edition archive</h3>
+          <p id="archiveStatus"></p>
+        </div>
+        <div class="archiveButtons">
+          <button id="review">Replay turns</button
+          ><button id="export">Save edition</button
+          ><label class="button"
+            >Open edition<input
+              id="import"
+              type="file"
+              accept=".json,application/json" /></label
+          ><button id="new">New edition</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <div class="modalHead">
+        <h2 id="modalTitle"></h2>
+        <button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </dialog>
+  </body>
+</html>

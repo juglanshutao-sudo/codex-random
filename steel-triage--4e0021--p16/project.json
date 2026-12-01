@@ -10,11 +10,28 @@
   "core_mechanism": "Fit a measured multiclass model with distinct evaluation/calibration data, score confidence and retain traceable per-row model explanations and overrides.",
   "inputs_outputs": "Open UCI labeled steel measurements and independent rows → trained model, review queue, model card and evaluation.",
   "project_path": "steel-triage--4e0021--p16",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
-  "review": []
+  "status": "review_pending",
+  "version": "1.0.0",
+  "keywords": [
+    "steel",
+    "multiclass",
+    "temperature calibration",
+    "abstention",
+    "operator review",
+    "traceability"
+  ],
+  "run": "python demo.py /tmp/steel-review-demo",
+  "demo": "evidence/demo-log.json",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/benchmark/evaluation.json",
+    "evidence/benchmark/test_predictions.csv",
+    "evidence/case.json",
+    "evidence/review.csv",
+    "data/ATTRIBUTION.md",
+    "tests/test_workflow.py",
+    "evidence/replay-check.json"
+  ],
+  "review": [],
+  "name": "Steel Triage"
 }

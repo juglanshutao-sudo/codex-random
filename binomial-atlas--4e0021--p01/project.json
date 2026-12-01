@@ -10,11 +10,23 @@
   "core_mechanism": "Sum binomial mass over accepted counts for closed Wilson, Wald and exact equal-tailed intervals, examining limits on both sides of jumps.",
   "inputs_outputs": "Confidence and finite sample-size domain → interval audit tables and reproducible witnesses.",
   "project_path": "binomial-atlas--4e0021--p01",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
-  "review": []
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "binomial",
+    "confidence intervals",
+    "exact coverage",
+    "grid error",
+    "统计研究"
+  ],
+  "run": "python atlas.py audit --n 10 --method wilson --domain .05 .95",
+  "demo": "README.md",
+  "evidence": [
+    "evidence/study/summary.csv",
+    "evidence/study/decisions.json",
+    "evidence/study/comparison.png",
+    "evidence/verification.txt"
+  ],
+  "review": [],
+  "name": "Binomial Coverage Atlas"
 }
