@@ -115,9 +115,11 @@ def main(argv=None):
     parts = score["sections"]
     if args.action == "show":
         print(f"{score['title']} · {len(parts)} sections · count-in {score['count_in']} bars")
-        print("cue                    bar    bars   meter  groups  qBPM  density     seconds")
-        for r in rows(score, 48000):
-            print(f"{r['name']:<21} {r['start_bar']:>4} {r['bars']:>7} {r['meter']:>7} {r['groups']:>7} "
+        print("section  cue                    bar    bars   meter  groups  qBPM  density     seconds")
+        for offset, r in enumerate(rows(score, 48000), 1):
+            index = offset - int(bool(score["count_in"]))
+            section = str(index) if index else "pre"
+            print(f"{section:>7}  {r['name']:<21} {r['start_bar']:>4} {r['bars']:>7} {r['meter']:>7} {r['groups']:>7} "
                   f"{r['quarter_bpm']:>5g}  {r['density']:<7} {r['seconds']:>11}")
         return
     if args.action == "render":
