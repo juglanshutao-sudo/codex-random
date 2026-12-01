@@ -17,6 +17,17 @@ class LedgerTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 prepare(bad)
 
+    def test_scaled_ratios_and_long_horizon(self):
+        from math import isqrt
+        primes = [n for n in range(10001, 20000)
+                  if all(n % i for i in range(2, isqrt(n) + 1))][:320]
+        self.assertEqual(prepare([[p, p] for p in primes]), prepare([[1, 1]] * 320))
+        scale, shares = prepare([[1, 1, 1]] * 90)
+        optimum, path, visits = offline(shares, scale)
+        self.assertEqual(optimum, Fraction(2, 3))
+        self.assertEqual(replay(shares, scale, path)["totals"], [30] * 3)
+        self.assertLess(visits, 2000)
+
     def test_different_denominators(self):
         for seq in itertools.product(([2, 0, 1], [0, 2, 3], [1, 3, 3]), repeat=4):
             runs = solve(list(seq), trace=True)

@@ -42,3 +42,5 @@ H1 在预定域被反驳。在固定分母四的三账户三期序列中，3213 
 - Gölz 等的 cumulative rounding 研究同时考虑随机性、公平与单调性。这里比较确定性的单路径最大前缀误差，未实现其随机机制，未测量期望比例。[In This Apportionment Lottery, the House Always Wins](https://arxiv.org/abs/2202.11061)
 
 Python 代码、输入与合成数据为本批原创，上述文献只用作方法与数值例的参照，无第三方运行依赖。负责人 /root/p03，项目 20261201-2cf221aeab-P03。[迭代记录](STAGES.md)
+
+离线算法使用债务法的实际可行路径作误差上界。任何前缀一旦超过此界，其后续都不会改善最优值。输入每行先约去共同因子，比例相同的行享有相同的精确算术预算。可用 `python3 -c 'import json; print(json.dumps([[1,1,1]]*90))' | python3 watt.py replay -` 检查 90 期均分的最优路径。

@@ -28,6 +28,7 @@ def main():
     sub = p.add_subparsers(dest="command",required=True)
     fit = sub.add_parser("fit",help="write calibration and optional query predictions as JSON")
     fit.add_argument("csv")
+    fit.add_argument("--audit",action="store_true", help="include exact pooled-prefix constraint diagnostics")
     fit.add_argument("--at",type=float,nargs="+",default=[],metavar="X")
     exp = sub.add_parser("study",help="run the fixed experiment into a new directory")
     exp.add_argument("directory")
@@ -37,12 +38,15 @@ def main():
             summary = write_study(args.directory)
             print(json.dumps({"directory":args.directory,"H1":summary["hypothesis_supported"]}))
             return
-        levels, curves, blocks = calibrate(read_observations(args.csv))
+        audit = [] if args.audit else None
+        levels, curves, blocks = calibrate(read_observations(args.csv), audit=audit)
         result = dict(protocol="plateau-ledger-fit/1",levels=levels,models=curves,
                       blocks=[dict(first=levels[b.start],last=levels[b.stop-1],samples=b.count,
                                    mean=b.mean) for b in blocks],
                       queries=[dict(x=x,clipped=x<levels[0] or x>levels[-1],
                                     **{m:predict(levels,y,x) for m,y in curves.items()}) for x in args.at])
+        if audit is not None:
+            result["pool_certificates"] = audit
         print(json.dumps(result,allow_nan=False,indent=2))
     except (ValueError,OverflowError,OSError,csv.Error) as exc:
         p.exit(2,f"ledger: {exc}\n")

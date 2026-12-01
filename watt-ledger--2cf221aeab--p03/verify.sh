@@ -6,7 +6,7 @@ d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 python3 -m unittest -v test_ledger
 python3 probe.py > "$d/probe"
-cmp evidence/v0.txt "$d/probe"
+cmp evidence/v3-probe.txt "$d/probe"
 python3 watt.py replay example.json --trace > "$d/trace"
 cmp evidence/example-trace.json "$d/trace"
 python3 watt.py study "$d/study"

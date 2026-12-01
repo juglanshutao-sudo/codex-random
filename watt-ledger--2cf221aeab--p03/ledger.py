@@ -1,6 +1,6 @@
 """Exact one-quantum apportionment with irrevocable, eligibility-constrained awards."""
 from fractions import Fraction
-from math import lcm
+from math import gcd, lcm
 
 
 def prepare(rows):
@@ -10,6 +10,7 @@ def prepare(rows):
         raise ValueError("expected 1..32 accounts per period")
     width = len(rows[0])
     scale = 1
+    normalized = []
     for t, row in enumerate(rows, 1):
         if not isinstance(row, list) or len(row) != width:
             raise ValueError(f"period {t}: inconsistent account count")
@@ -18,10 +19,15 @@ def prepare(rows):
         total = sum(row)
         if not total:
             raise ValueError(f"period {t}: at least one account must be eligible")
-        scale = lcm(scale, total)
+        divisor = gcd(*row)
+        normalized.append([v // divisor for v in row])
+        scale = lcm(scale, total // divisor)
         if scale.bit_length() > 4096:
             raise ValueError("common denominator exceeds the 4096-bit exact arithmetic budget")
-    shares = [[v * (scale // sum(row)) for v in row] for row in rows]
+    shares = []
+    for row in normalized:
+        unit = scale // sum(row)
+        shares.append([v * unit for v in row])
     return scale, shares
 
 
@@ -70,6 +76,11 @@ def offline(shares, scale, limit=150000):
     """Bellman minimax DP on reachable cumulative counts with predecessor witnesses."""
     width = len(shares[0])
     zero = (0,) * width
+    # The debt policy exhibits a feasible upper bound. A prefix that
+    # already exceeds it cannot belong to a minimax-optimal path.
+    feasible = online(shares, scale, True)
+    upper = Fraction(replay(shares, scale, feasible)["peak_Wh"]) * scale
+    upper = int(upper)
     scores = {zero: 0}
     layers = []
     ideal = [0] * width
@@ -87,6 +98,8 @@ def offline(shares, scale, limit=150000):
                 dest[i] += 1
                 dest = tuple(dest)
                 cost = max(prior, max(abs(n * scale - q) for n, q in zip(dest, ideal)))
+                if cost > upper:
+                    continue
                 if dest not in next_scores or cost < next_scores[dest]:
                     next_scores[dest] = cost
                     parents[dest] = i
