@@ -12,7 +12,27 @@
   "claim_event_id": "20261202-ef739a/P08/1",
   "claim_sequence": 488,
   "title": "印页边界 · Folio DSC",
-  "status": "已登记，研发中",
-  "version": "登记阶段",
-  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+  "status": "review_pending",
+  "version": "V1",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "schema_version": "1.0",
+  "name": "Folio DSC",
+  "form": "Python CLI",
+  "keywords": [
+    "PostScript",
+    "DSC",
+    "制印",
+    "页索引",
+    "字节区间"
+  ],
+  "entrypoint": "folio_dsc.py",
+  "run": "python3 folio_dsc.py examples/marked.ps",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": [
+    "RESEARCH.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/demo.json",
+    "evidence/demo.txt"
+  ]
 }
