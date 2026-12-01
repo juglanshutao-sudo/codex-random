@@ -212,6 +212,49 @@ def verified_summary(cert):
                      f"{json.dumps(unresolved, ensure_ascii=False)}. Increase --max-states to explore remaining transfers.")
     return "\n".join(lines)
 
+def explain(cert):
+    """Count elimination histories in the DAG and retain one witness per attainable winner."""
+    nodes, root = cert["nodes"], cert["root"]
+    paths = Counter({root: 1})
+    parent = {}
+    first_win = {}
+    completed = Counter()
+    depth_order = sorted(nodes, key=lambda key: -int(key, 16).bit_count())
+    for key in depth_order:
+        node = nodes[key]
+        if not node["edges"]:
+            completed[node["winner"]] += paths[key]
+            first_win.setdefault(node["winner"], key)
+        for edge in node["edges"]:
+            child = edge["child"]
+            paths[child] += paths[key]
+            parent.setdefault(child, (key, edge))
+    lines = [verified_summary(cert), f"Completed elimination histories: {sum(completed.values())}."]
+    if cert["frontier"]:
+        unfinished = sum(paths[key] for key in cert["frontier"])
+        lines.append(f"Unfinished elimination prefixes: {unfinished}.")
+    for winner, target in first_win.items():
+        outcome = f"Winner {winner}" if winner is not None else "No active vote"
+        lines.append(f"\n{outcome} | {completed[winner]} completed history/histories")
+        path = []
+        key = target
+        while key != root:
+            key, edge = parent[key]
+            path.append((key, edge))
+        for n, (key, edge) in enumerate(reversed(path), 1):
+            node = nodes[key]
+            eliminated = edge["drop"]
+            merged = ", ".join(f"{item['weight']} to {json.dumps(item['to'], ensure_ascii=False) if item['to'] is not None else 'exhausted'}"
+                               for item in edge["transfers"]) or "no weight"
+            choices = [e["drop"] for e in node["edges"]]
+            lines.append(f"  Round {n} | active {node['active_weight']}, exhausted {node['exhausted']}, "
+                         f"lowest {json.dumps(choices, ensure_ascii=False)} at {node['counts'][eliminated]}. "
+                         f"Drop {json.dumps(eliminated, ensure_ascii=False)}; {merged}.")
+        end = nodes[target]
+        lines.append(f"  Final | active {end['active_weight']}, exhausted {end['exhausted']}, "
+                     f"counts {json.dumps(end['counts'], ensure_ascii=False)}.")
+    return "\n".join(lines)
+
 def save(path, data, protected=()):
     if path is None:
         print(data, end="")
@@ -244,6 +287,9 @@ def main(argv=None):
     verifying = sub.add_parser("verify", help="recalculate transfers against the original ballot file")
     verifying.add_argument("profile", type=Path)
     verifying.add_argument("certificate", type=Path)
+    explanation = sub.add_parser("explain", help="verify and show one transfer history per confirmed winner")
+    explanation.add_argument("profile", type=Path)
+    explanation.add_argument("certificate", type=Path)
     args = parser.parse_args(argv)
     try:
         profile = load_profile(args.profile)
@@ -255,7 +301,7 @@ def main(argv=None):
             return 0 if cert["complete"] else 3
         cert = read_json(args.certificate.read_bytes())
         verify(profile, cert)
-        print(verified_summary(cert))
+        print(explain(cert) if args.command == "explain" else verified_summary(cert))
     except (OSError, ValueError, RecursionError) as exc:
         print(f"ParcelVote: {exc}", file=sys.stderr)
         return 2

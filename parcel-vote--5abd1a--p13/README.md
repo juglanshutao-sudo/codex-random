@@ -1,15 +1,28 @@
 # ParcelVote · 排序票转移审计
 
-上传前把社群的排序票整理成匿名 JSON，或直接离线保存，再核对单席即时淘汰的每一轮。当并列末位会改变胜者时，ParcelVote 提供每个合法淘汰选择的转移记录。需要 Python 3.10 或更高版本，只使用标准库。
+把社群的匿名排序票保存为本地 JSON，即可逐轮核对单席即时淘汰表决。当并列末位会改变胜者时，ParcelVote 提供每个合法淘汰选择的转移记录。需要 Python 3.10 或更高版本，只使用标准库。
 
 ```sh
 python3 parcel_vote.py count examples/published.json -o audit.json
 python3 parcel_vote.py verify examples/published.json audit.json
+python3 parcel_vote.py explain examples/published.json audit.json
 python3 parcel_vote.py count examples/garden.json --max-states 2 -o partial.json
 python3 parcel_vote.py verify examples/garden.json partial.json
 ```
 
 发布示例的首轮 A 得 4、B 和 C 各得 3。先淘汰 B，A 得 6 票胜出。先淘汰 C，B 得 6 票胜出。花园示例使用分数权重，有一张权重 1/3 的空白票。若淘汰 Ash，半票转给 Elm，半票进入耗尽栏，Elm 以 2 对 1 获胜。若淘汰 Oak，则 Ash 以 2 对 3/2 获胜。
+
+打开[双胜者的逐轮解释](evidence/published.txt)或[预算有限时的报告](evidence/partial.txt)。`explain` 在核验证书后，为每个已证实的胜者给出一条完整路径。合并节点按到达该节点的淘汰顺序数累计，即使两种先后顺序到达同一集合，路径数也保留。不同胜者的路径数取决于表决规则和可选分支；工具没有定义随机平票策略，因此这些数值不表示获胜概率。部分报告还给出终止在未展开边界的前缀数，与已完成路径数分别报告。
+
+## 复算一份公开的组织选票
+
+PrefLib ERS Set 22 提供三位匿名候选人的 68 票，包含七种严格排序。按本工具的规则，首轮分别有 31、3、34 票。34 恰为半数，计票继续。候选人 2 的三票全数转给候选人 3，后者以 37 对 31 胜出。原数据集合含各类组织在不同制度下的表决及抽样记录，本次结果仅对应这份记录和本页定义的单席规则。[输入](examples/ers22.json) · [逐轮证书](evidence/ers22.audit.json) · [复算输出](evidence/ers22.txt)
+
+```sh
+python3 parcel_vote.py explain examples/ers22.json evidence/ers22.audit.json
+```
+
+数据由 Electoral Reform Society 收集，Nicolaus Tideman 捐赠，PrefLib 分发。2026-12-01 将 00007-00000022.soi 的七组计数与排序转换为 JSON，保留原候选人名称与权重。上游记录于 2013-08-17 发布，2022-09-16 修改。[数据集来源](https://preflib.github.io/PrefLib-Jekyll/dataset/00007) · [原始记录](https://raw.githubusercontent.com/PrefLib/PrefLib-Data/main/datasets/00007%20-%20ers/00007-00000022.soi) · [上游仓库许可证副本](examples/PrefLib-LICENSE)
 
 ## 表决规则与输入
 
@@ -34,3 +47,16 @@ python3 parcel_vote.py verify examples/garden.json partial.json
 | [Wang 等，AAAI 2019，图 1 与 DFS 描述](https://cdn.aaai.org/ojs/4053/4053-13-7112-1-10-20190704.pdf) | 发布示例按图 1 转录四组数字，作为可核对的对照；程序保存每个合法分支并合并相同在场集合。 |
 
 代码、花园票组和测试由本项目编写。图 1 只转录数值作为引文，没有复制图像。工具使用 Python、unittest 和 shell 开发验证，资料通过网页查阅。负责人为 /root/p13，登记号为 20261201-5abd1a-P13。
+
+
+## 运行检验
+
+```sh
+python3 tests/probe.py
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+python3 ../_lab/batches/20261201-5abd1a/reviews/p13-oracle.py parcel_vote.py
+```
+
+项目测试枚举固定优先级次序，对照 96 个随机小票组的所有可能胜者，覆盖文件保留、篡改、状态合并、耗尽与未完成边界。每种合法的淘汰序列都能按该序列给平票者排出固定优先级，因此小规模穷举可作交叉检验。独立评审另用离散票展开方式生成并比较 400 组样本、1200 份有限搜索证书和 400 次篡改。评审提出的三项问题已在 V2 修复并复验，V3 的路径数和解释也经独立复验。[V0–V3 记录](evidence/iterations.md) · [独立审查](../_lab/batches/20261201-5abd1a/reviews/p13-product.md)
+
+输入文件哈希可发现字节变化，校验器核对的是给定匿名票组与计票规则的对应关系。原始选票是否齐全、表决授权、纸票真实性等问题需要额外证据。命令行可在 Linux 上离线使用；本次环境为 Python 3.12.14。

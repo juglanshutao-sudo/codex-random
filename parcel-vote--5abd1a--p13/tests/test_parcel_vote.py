@@ -156,3 +156,18 @@ class ParcelTests(unittest.TestCase):
         partial = pv.count(fixture('garden'), 2)
         self.assertIn('1 unexpanded state(s)', pv.verified_summary(partial))
         self.assertIn('Additional candidates still possible ["Ash"]',pv.verified_summary(partial))
+
+    def test_witness_histories_and_partial_prefixes(self):
+        p = fixture('garden')
+        report = pv.explain(pv.count(p,2))
+        self.assertIn('Unfinished elimination prefixes: 1.', report)
+        self.assertIn('1/2 to exhausted', report)
+        self.assertIn('1/2 to "Elm"', report)
+        self.assertIn('Final | active 3, exhausted 5/6', report)
+        names = list('ABCDEF')
+        p = pv.parse(json.dumps({'candidates':names,'ballots':[{'weight':1,'rank':[c]} for c in names]}).encode())
+        result = pv.explain(pv.count(p,100))
+        self.assertIn('Completed elimination histories: 720.', result)
+        for name in names:
+            self.assertIn(f'Winner {name} | 120 completed', result)
+        self.assertIn('Completed elimination histories: 0.', pv.explain(pv.count(p,1)))
