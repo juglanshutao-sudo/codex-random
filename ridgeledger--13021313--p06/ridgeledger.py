@@ -11,6 +11,7 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from sensitivity import compare_ledgers
 from swings import trace_swings
 
 
@@ -96,28 +97,45 @@ def analyse_segment(segment, track_id, segment_id, threshold, policy):
     return {"track": track_id, "segment": segment_id, **summary, "gaps": gaps, "runs": runs}
 
 
-def audit(source, threshold, policy):
-    root = ET.fromstring(source)
+def ledger(tracks, digest, threshold, policy):
+    segments = [
+        analyse_segment(seg, ti, si, threshold, policy)
+        for ti, track in enumerate(tracks, 1)
+        for si, seg in enumerate(track.findall(NS + "trkseg"), 1)
+    ]
+    summary = totals(segments)
+    return {
+        "format_version": 1, "input_sha256": digest,
+        "threshold_m": threshold, "endpoint_policy": policy,
+        "track_count": len(tracks), "segment_count": len(segments),
+        "summary": summary, "segments": segments,
+    }
+
+
+def audit(source, threshold, policy, compare=None):
+    try:
+        root = ET.fromstring(source)
+    except LookupError as exc:
+        raise ValueError(f"unsupported XML encoding ({exc})") from exc
     if root.tag != NS + "gpx" or root.get("version") != "1.1":
         raise ValueError("expected a GPX 1.1 document with its standard namespace")
     tracks = root.findall(NS + "trk")
     if not tracks:
         raise ValueError("no GPX tracks found; waypoints and routes have no track segments")
-    # Supports mixed 64-character integer/fraction inputs without rounding their differences.
+    digest = hashlib.sha256(source).hexdigest()
+    # Preserve the full difference of supported decimal elevations in all summaries.
     with localcontext() as ctx:
         ctx.prec = 160
-        segments = [
-            analyse_segment(seg, ti, si, threshold, policy)
-            for ti, track in enumerate(tracks, 1)
-            for si, seg in enumerate(track.findall(NS + "trkseg"), 1)
-        ]
-        summary = totals(segments)
-    return {
-        "format_version": 1, "input_sha256": hashlib.sha256(source).hexdigest(),
-        "threshold_m": threshold, "endpoint_policy": policy,
-        "track_count": len(tracks), "segment_count": len(segments),
-        "summary": summary, "segments": segments,
-    }
+        base = ledger(tracks, digest, threshold, policy)
+        if compare is None:
+            return base
+        return {
+            "format_version": 1, "input_sha256": digest, "base_threshold_m": threshold,
+            "endpoint_policy": policy, "point_count": base["summary"]["point_count"],
+            "comparable_pairs": base["summary"]["comparable_pairs"],
+            "comparisons": [compare_ledgers(base, ledger(tracks, digest, value, policy))
+                            for value in dict.fromkeys(compare)],
+        }
 
 
 def decimal_text(value):
@@ -149,6 +167,37 @@ def write_csv(report, stream):
                 row("turn", turn, **ids, run=run["run"])
 
 
+def write_comparison_csv(report, stream):
+    common = {k: report[k] for k in ("input_sha256", "base_threshold_m", "endpoint_policy", "comparable_pairs")}
+    fields = ("row", *common, "threshold_m", "track", "segment", "run", "from_point", "to_point",
+              "base_gain_m", "base_loss_m", "gain_m", "loss_m", "gain_change_m", "loss_change_m")
+    writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
+    writer.writeheader()
+    for comparison in report["comparisons"]:
+        rows = [("comparison", comparison), *(("span", span) for span in comparison["changed_spans"])]
+        for kind, row in rows:
+            values = {**common, "row": kind, "threshold_m": comparison["threshold_m"], **row}
+            writer.writerow({k: decimal_text(v) if isinstance(v, Decimal) else v for k, v in values.items()})
+
+
+def comparison_text(report):
+    print(f'Base threshold {decimal_text(report["base_threshold_m"])} m, {report["endpoint_policy"]} endpoints; '
+          f'{report["comparable_pairs"]} comparable pairs.')
+    if not report["comparable_pairs"]:
+        print("Gain and loss unavailable: no adjacent usable elevations.")
+        return
+    print("Threshold    Gain (m)    Loss (m)    Gain change    Loss change    Changed spans")
+    for item in report["comparisons"]:
+        spans = item["changed_spans"]
+        print(f'{decimal_text(item["threshold_m"]):>8}  {item["gain_m"]:>10.2f}  {item["loss_m"]:>10.2f}'
+              f'  {item["gain_change_m"]:>+13.2f}  {item["loss_change_m"]:>+13.2f}  {len(spans):>15}')
+        if spans:
+            first = spans[0]
+            print(f'  Largest change: T{first["track"]}/S{first["segment"]}/R{first["run"]}, '
+                  f'points {first["from_point"]}–{first["to_point"]}; '
+                  f'gain {first["gain_change_m"]:+.2f} m, loss {first["loss_change_m"]:+.2f} m')
+
+
 def text_report(report):
     s = report["summary"]
 
@@ -176,15 +225,20 @@ def main():
     parser.add_argument("--endpoints", choices=("qualified", "include"), default="qualified",
                         help="retain qualified swings, or also include boundary residuals")
     parser.add_argument("--format", choices=("text", "json", "csv"), default="text")
+    parser.add_argument("--compare", nargs="+", type=threshold_arg, metavar="METRES",
+                        help="compare one or more thresholds to --threshold and locate each change")
     args = parser.parse_args()
     try:
-        report = audit(args.input.read_bytes(), args.threshold, args.endpoints)
+        report = audit(args.input.read_bytes(), args.threshold, args.endpoints, args.compare)
     except (ET.ParseError, OSError, ValueError) as exc:
         parser.exit(2, f"ridgeledger: {exc}\n")
     if args.format == "csv":
-        write_csv(report, sys.stdout)
+        writer = write_comparison_csv if args.compare else write_csv
+        writer(report, sys.stdout)
     elif args.format == "json":
         print(json.dumps(report, default=decimal_text, indent=2))
+    elif args.compare:
+        comparison_text(report)
     else:
         text_report(report)
 

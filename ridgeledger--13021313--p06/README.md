@@ -16,6 +16,25 @@ python -B ridgeledger.py samples/broken-ridge.gpx --endpoints include --format j
 
 打开 [导出的 CSV](evidence/puhoi.csv)，筛选 `row=turn`。第 2 笔的起点为第 56 点（20 m），终点为第 146 点（131.1178 m），上升约 111.12 m。到第 151 点出现至少 5 m 的回落，第 146 点才被确认为局部高点。这样可以直接在原始 GPX 的同一轨段找到对应位置。[可重放 JSON](evidence/puhoi.json)
 
+## 哪一段改变了读数？
+
+以下命令用 5 m 账本作为基准，一次比较五个阈值。终端按每组差值列出影响最大的一段，CSV 和 JSON 列出全部发生变化的区间。
+
+```sh
+python -B ridgeledger.py samples/puhoi-track.gpx --threshold 5 --compare 0 2 5 10 20
+python -B ridgeledger.py samples/puhoi-track.gpx --threshold 5 --compare 0 2 5 10 20 --format csv > sensitivity.csv
+```
+
+| 阈值 | 上升 | 下降 | 相对基准的上升变化 | 有变化的区间数 |
+| --- | ---: | ---: | ---: | ---: |
+| 0 m | 238.43 m | 239.43 m | +23.13 m | 6 |
+| 2 m | 237.28 m | 238.29 m | +21.98 m | 5 |
+| 5 m | 215.30 m | 220.97 m | 0.00 m | 0 |
+| 10 m | 197.28 m | 197.28 m | −18.03 m | 4 |
+| 20 m | 187.24 m | 187.24 m | −28.06 m | 3 |
+
+例如从 5 m 提到 20 m 的上升差中，第 296–491 点贡献 −22.31 m。比较器在每个连续可读区间的首末点和两种账本共同使用的转折点切分，分别加总两套账本落在每段内的高差。CSV 中的 `span` 记录按照上升与下降变化绝对值之和排序，各段的带符号差可以加回整组的 `comparison` 行。若两种阈值在一个区间内很少有共同转折，就会得到较宽的定位范围。这个结果描述算法参数的影响，真实地形仍需独立高程资料确认。[完整对照表](evidence/puhoi-sensitivity.csv) · [终端输出](evidence/puhoi-sensitivity.txt)
+
 ## 计量规则
 
 - 只读取 GPX 1.1 标准命名空间里的 `trk/trkseg/trkpt/ele`。轨、轨段、轨段内的点和连续可读区间（run）都从 1 编号。经纬度、时间、设备扩展、路线和独立航点不参与计算。不会用时间间隔或地理距离猜测断段。

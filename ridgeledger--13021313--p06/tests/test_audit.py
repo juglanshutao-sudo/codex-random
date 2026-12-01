@@ -110,6 +110,61 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(s["comparable_pairs"], 0)
         self.assertTrue(all(s[k] is None for k in METRICS))
 
+    def test_hand_attribution_and_unavailable(self):
+        raw = (ROOT / "samples/broken-ridge.gpx").read_bytes()
+        report = audit(raw, Decimal(5), "qualified", [0, 5, 8])
+        loose, equal, strict = report["comparisons"]
+        marks = [(s["from_point"], s["to_point"], s["gain_change_m"], s["loss_change_m"])
+                 for s in loose["changed_spans"]]
+        self.assertCountEqual(marks, [(1, 2, 0, 2), (2, 6, 2, 2), (6, 9, 1, 1), (9, 10, 2, 0)])
+        self.assertEqual(equal["changed_spans"], [])
+        self.assertEqual(len(strict["changed_spans"]), 1)
+        span = strict["changed_spans"][0]
+        self.assertEqual(tuple(span[k] for k in ("track", "segment", "run", "from_point", "to_point",
+                                                   "gain_change_m", "loss_change_m")), (2, 1, 1, 1, 2, -5, 0))
+        only_gap = f'<gpx xmlns="{NS[1:-1]}" version="1.1"><trk><trkseg/></trk></gpx>'.encode()
+        item = audit(only_gap, 5, "include", [10])["comparisons"][0]
+        self.assertIsNone(item["gain_change_m"])
+        self.assertEqual(item["changed_spans"], [])
+
+    def test_public_comparison_reconciles_to_separate_ledgers(self):
+        gpx = ROOT / "samples/puhoi-track.gpx"
+        for policy in ("include", "qualified"):
+            args = (gpx, "--endpoints", policy, "--compare", "0", "2", "5", "10", "20", "2")
+            compared = cmd(*args, "--format", "json")
+            self.assertEqual(compared.returncode, 0, compared.stderr)
+            items = json.loads(compared.stdout)["comparisons"]
+            self.assertEqual([i["threshold_m"] for i in items], ["0", "2", "5", "10", "20"])
+            exported = cmd(*args, "--format", "csv")
+            self.assertEqual(exported.returncode, 0, exported.stderr)
+            csv_rows = list(csv.DictReader(io.StringIO(exported.stdout)))
+            for item in items:
+                threshold = item["threshold_m"]
+                result = cmd(gpx, "--threshold", threshold, "--endpoints", policy, "--format", "json")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                ledger = json.loads(result.stdout)["summary"]
+                for key in ("gain", "loss"):
+                    delta = key + "_change_m"
+                    self.assertEqual(item[key + "_m"], ledger["filtered_" + key + "_m"])
+                    self.assertEqual(sum(Decimal(span[delta]) for span in item["changed_spans"]), Decimal(item[delta]))
+                    self.assertEqual(sum(Decimal(r[delta]) for r in csv_rows if r["row"] == "span"
+                                         and r["threshold_m"] == threshold), Decimal(item[delta]))
+
+    def test_xml_encoding_failure_and_recovery(self):
+        body = (ROOT / "samples/broken-ridge.gpx").read_bytes().split(b"?>", 1)[1]
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "encoding.gpx"
+            for encoding in ("unknown-codepage", "shift_jis", "utf-16"):
+                with self.subTest(encoding=encoding):
+                    source.write_bytes(f'<?xml version="1.0" encoding="{encoding}"?>'.encode() + body)
+                    result = cmd(source)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn("encoding", result.stderr.lower())
+                    self.assertNotIn("Traceback", result.stderr)
+                    self.assertEqual(result.stdout, "")
+            source.write_bytes(b'<?xml version="1.0" encoding="UTF-8"?>' + body)
+            self.assertEqual(cmd(source).returncode, 0)
+
     def test_errors_and_recovery(self):
         with TemporaryDirectory() as tmp:
             p = Path(tmp) / "x.gpx"
