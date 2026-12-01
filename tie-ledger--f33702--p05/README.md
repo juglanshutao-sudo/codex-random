@@ -39,3 +39,7 @@ python3 -B -m unittest discover -s tests -v
 另以 Fauré《Après un rêve》的实际 Finale 导出片段检查两通道。两个声部各四小节，声乐第三小节两个 E♭5 的声音线与印刷线均闭合。[实际终端输出](evidence/faure.txt)
 
 [阶段和复现记录](docs/stages.md)
+
+遇到无法区分的同音端点，可查看报告里的候选音符和组内数量。两条起线只有一个终点时，工具会报告至少一条未闭合并返回退出码 1。候选身份不明而数量相等时，默认仅提示编辑复核。较晚的全谱表移调在它的拍位起覆盖旧有的单谱表设置。
+
+[独立评审、问题与复验](docs/reviews/README.md)

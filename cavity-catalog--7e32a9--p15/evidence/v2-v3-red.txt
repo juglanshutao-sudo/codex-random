@@ -1,0 +1,41 @@
+test_bad_pgm (test_catalog.CatalogTests.test_bad_pgm) ... ok
+test_bind_active_bars_to_regions (test_catalog.CatalogTests.test_bind_active_bars_to_regions) ... ERROR
+test_closed_square_convention_and_birth (test_catalog.CatalogTests.test_closed_square_convention_and_birth) ... ok
+test_load_grayscale_png (test_catalog.CatalogTests.test_load_grayscale_png) ... ok
+test_loop_and_opening (test_catalog.CatalogTests.test_loop_and_opening) ... ok
+test_query_matches_bar_counts (test_catalog.CatalogTests.test_query_matches_bar_counts) ... ok
+test_reject_non_native_gray_depth (test_catalog.CatalogTests.test_reject_non_native_gray_depth) ...
+  test_reject_non_native_gray_depth (test_catalog.CatalogTests.test_reject_non_native_gray_depth) (depth=2) ... FAIL
+  test_reject_non_native_gray_depth (test_catalog.CatalogTests.test_reject_non_native_gray_depth) (depth=4) ... FAIL
+
+======================================================================
+ERROR: test_bind_active_bars_to_regions (test_catalog.CatalogTests.test_bind_active_bars_to_regions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/cavity-catalog--7e32a9--p15/test_catalog.py", line 62, in test_bind_active_bars_to_regions
+    match = section(image, level, bars=bars)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: section() got an unexpected keyword argument 'bars'
+
+======================================================================
+FAIL: test_reject_non_native_gray_depth (test_catalog.CatalogTests.test_reject_non_native_gray_depth) (depth=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/cavity-catalog--7e32a9--p15/test_catalog.py", line 55, in test_reject_non_native_gray_depth
+    with self.subTest(depth=depth), self.assertRaisesRegex(ValueError, "8- or 16-bit grayscale"):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_non_native_gray_depth (test_catalog.CatalogTests.test_reject_non_native_gray_depth) (depth=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/cavity-catalog--7e32a9--p15/test_catalog.py", line 55, in test_reject_non_native_gray_depth
+    with self.subTest(depth=depth), self.assertRaisesRegex(ValueError, "8- or 16-bit grayscale"):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.020s
+
+FAILED (failures=2, errors=1)

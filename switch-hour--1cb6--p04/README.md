@@ -52,3 +52,5 @@ python experiment.py --horizon 14400 --steps 120 480 1800 --out alternate
 固定模式传播从最近一次切换重新计时，使用位移形式的指数函数与补偿加法，消除了宽二分区间逐次累积的延迟。对第 1、2、21 和 37 次事件分别取恰好、提前 5 纳秒和推迟 5 纳秒的观察终点，逐一检查是否计入开关。末端容差记录在 settings.json 中，容差内按与终点重合处理。
 
 运行 `python sensitivity.py` 重做死区宽度 1、2、4°C 与三个观察终点的交叉实验。两档步长共得到 18 个条件，拆步法全部找回参考事件数。步末法的能耗偏差从 -0.790 到 +2.959 kWh；方向随条件变化。[逐条件数据](data/sensitivity.csv)
+
+Callaway 2015 讲义的原 LANL 文件在交付回查时返回 HTTP 410。模型、阈值、解析参考和实验参数均在本项目中完整给出；事件定位可对照仍可读取的[Modelica 3.6 事件规范](https://specification.modelica.org/maint/3.6/equations.html#events-and-synchronization)。

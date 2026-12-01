@@ -1,0 +1,7 @@
+{"pc":0,"halted":false,"stack":[],"output":[],"cursor":0,"tip":6,"next":{"op":"read"}}
+{"pc":1,"halted":false,"stack":[9],"output":[],"cursor":1,"tip":6,"next":{"op":"dup"}}
+{"pc":2,"halted":false,"stack":[9,9],"output":[],"cursor":2,"tip":6,"next":{"op":"jz","arg":5}}
+{"pc":3,"halted":false,"stack":[9],"output":[],"cursor":3,"tip":6,"next":{"op":"push","arg":3}}
+{"pc":4,"halted":false,"stack":[9,3],"output":[],"cursor":4,"tip":6,"next":{"op":"add"}}
+{"pc":5,"halted":false,"stack":[12],"output":[],"cursor":5,"tip":6,"next":{"op":"out"}}
+{"pc":6,"halted":false,"stack":[],"output":[12],"cursor":6,"tip":6,"next":{"op":"halt"}}

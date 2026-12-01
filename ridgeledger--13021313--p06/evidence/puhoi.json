@@ -1,0 +1,170 @@
+{
+  "format_version": 1,
+  "input_sha256": "8bd7caf483be633dbad18dda424ae91ca3facd88bbd8abd5dea321fd23302ed9",
+  "threshold_m": "5",
+  "endpoint_policy": "qualified",
+  "track_count": 1,
+  "segment_count": 1,
+  "summary": {
+    "point_count": 495,
+    "usable_points": 495,
+    "comparable_pairs": 494,
+    "missing_points": 0,
+    "invalid_points": 0,
+    "raw_gain_m": "238.427399999985941",
+    "raw_loss_m": "239.434699999983426",
+    "filtered_gain_m": "215.301099999996944",
+    "filtered_loss_m": "220.968099999998224"
+  },
+  "segments": [
+    {
+      "track": 1,
+      "segment": 1,
+      "point_count": 495,
+      "usable_points": 495,
+      "comparable_pairs": 494,
+      "missing_points": 0,
+      "invalid_points": 0,
+      "raw_gain_m": "238.427399999985941",
+      "raw_loss_m": "239.434699999983426",
+      "filtered_gain_m": "215.301099999996944",
+      "filtered_loss_m": "220.968099999998224",
+      "gaps": [],
+      "runs": [
+        {
+          "run": 1,
+          "from_point": 1,
+          "to_point": 495,
+          "point_count": 495,
+          "usable_points": 495,
+          "comparable_pairs": 494,
+          "missing_points": 0,
+          "invalid_points": 0,
+          "raw_gain_m": "238.427399999985941",
+          "raw_loss_m": "239.434699999983426",
+          "filtered_gain_m": "215.301099999996944",
+          "filtered_loss_m": "220.968099999998224",
+          "turns": [
+            {
+              "from_point": 16,
+              "to_point": 56,
+              "decision_point": 101,
+              "from_m": "25.66700000000128",
+              "to_m": "20",
+              "delta_m": "-5.66700000000128",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 56,
+              "to_point": 146,
+              "decision_point": 151,
+              "from_m": "20",
+              "to_m": "131.11780000000726",
+              "delta_m": "111.11780000000726",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 146,
+              "to_point": 196,
+              "decision_point": 201,
+              "from_m": "131.11780000000726",
+              "to_m": "46.85000000000582",
+              "delta_m": "-84.26780000000144",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 196,
+              "to_point": 216,
+              "decision_point": 226,
+              "from_m": "46.85000000000582",
+              "to_m": "62.24219999999332",
+              "delta_m": "15.3921999999875",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 216,
+              "to_point": 226,
+              "decision_point": 236,
+              "from_m": "62.24219999999332",
+              "to_m": "56.491399999998976",
+              "delta_m": "-5.750799999994344",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 226,
+              "to_point": 296,
+              "decision_point": 306,
+              "from_m": "56.491399999998976",
+              "to_m": "122.97000000000116",
+              "delta_m": "66.478600000002184",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 296,
+              "to_point": 336,
+              "decision_point": 346,
+              "from_m": "122.97000000000116",
+              "to_m": "108.60000000000582",
+              "delta_m": "-14.36999999999534",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 336,
+              "to_point": 351,
+              "decision_point": 356,
+              "from_m": "108.60000000000582",
+              "to_m": "115.58749999999418",
+              "delta_m": "6.98749999998836",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 351,
+              "to_point": 361,
+              "decision_point": 366,
+              "from_m": "115.58749999999418",
+              "to_m": "102.5625",
+              "delta_m": "-13.02499999999418",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 361,
+              "to_point": 371,
+              "decision_point": 376,
+              "from_m": "102.5625",
+              "to_m": "112.60000000000582",
+              "delta_m": "10.03750000000582",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 371,
+              "to_point": 401,
+              "decision_point": 406,
+              "from_m": "112.60000000000582",
+              "to_m": "84.07499999999709",
+              "delta_m": "-28.52500000000873",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 401,
+              "to_point": 406,
+              "decision_point": 411,
+              "from_m": "84.07499999999709",
+              "to_m": "89.36250000000291",
+              "delta_m": "5.28750000000582",
+              "reason": "reversal"
+            },
+            {
+              "from_point": 406,
+              "to_point": 491,
+              "decision_point": 495,
+              "from_m": "89.36250000000291",
+              "to_m": "20",
+              "delta_m": "-69.36250000000291",
+              "reason": "run-close"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
