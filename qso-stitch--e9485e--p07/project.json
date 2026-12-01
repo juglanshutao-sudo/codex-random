@@ -25,5 +25,12 @@
     "evidence/interop.txt",
     "evidence/verification-v3.txt"
   ],
-  "status": "rereview_pending"
+  "status": "研发与独立评审通过",
+  "version": "V3",
+  "reviewed_code_commit": "0c31b5dec77c3fc2094ffe197d19f63a7badbccf",
+  "core_mechanism": "按声明长度解析 ASCII ADI，以呼号、频段、模式和 UTC 时间容差建立跨来源候选图，仅自动合并孤立一对一，签名绑定的人工裁决可选字段并保留来源。",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p14.md"
+  ]
 }
