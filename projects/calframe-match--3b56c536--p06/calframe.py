@@ -10,7 +10,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from fits_primary import read_primary
-from policy import FIELDS, VARIABLE, canonical_number, extract, load_profile
+from policy import match_fields, FIELDS, VARIABLE, canonical_number, extract, load_profile
 
 EXTENSIONS = (".fit", ".fits", ".fts")
 
@@ -55,7 +55,7 @@ def scan(roots, role, profile, errors, inventory):
 def compare(light, master, kind, profile):
     reasons, distances = [], {}
     score = Fraction(0)
-    for field in FIELDS[kind]:
+    for field in match_fields(kind, profile):
         a, b = light["facts"][field], master["facts"][field]
         if a["state"] != "known" or b["state"] != "known":
             reasons.append({"field": field, "test": "unknown", "light": a["state"], "master": b["state"]})
@@ -104,7 +104,7 @@ def audit(light_dirs, master_dirs, profile):
             outcomes[kind] = outcome
             if outcome["best"]:
                 continue
-            target = {f: light["facts"][f]["value"] for f in FIELDS[kind]}
+            target = {f: light["facts"][f]["value"] for f in match_fields(kind, profile)}
             unknown_fields = [f for f, v in target.items() if v is None]
             if unknown_fields:
                 incomplete.append({"light": light["path"], "kind": kind, "unknown_light_fields": unknown_fields})

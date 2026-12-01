@@ -1,0 +1,44 @@
+Plural Bridge release worksheet
+Old selector  nplurals=2; plural=(n != 1);
+New selector  nplurals=2; plural=(n % 10 == 1 ? 0 : 1);
+Checked all nonnegative counts using a prefix of 2 and period 10.
+Unresolved slots: 5. Copied slots requiring split review: 3.
+
+Resolve before clearing the fuzzy flag
+--------------------------------------
+Context "cart" | msgid "%d item" | plural "%d items"
+  New slot 0 (conflict, entry fuzzy) = ""
+    n=1  old[0] = "%d parcel"
+    n=11  old[1] = "%d parcels"
+    Also check wording for a split old class.
+Context null | msgid "day" | plural "days"
+  New slot 0 (source_fuzzy, entry fuzzy) = ""
+    n=1  old[0] = "jour"
+    n=11  old[1] = "jours"
+    Also check wording for a split old class.
+Context null | msgid "day" | plural "days"
+  New slot 1 (source_fuzzy, entry fuzzy) = ""
+    n=0  old[1] = "jours"
+    Also check wording for a split old class.
+Context null | msgid "fare" | plural "fares"
+  New slot 0 (source_incomplete, entry fuzzy) = ""
+    n=1  old[0] = "tarif"
+    n=11  old[1] = ""
+    Also check wording for a split old class.
+Context null | msgid "fare" | plural "fares"
+  New slot 1 (source_incomplete, entry fuzzy) = ""
+    n=0  old[1] = ""
+    Also check wording for a split old class.
+
+Check wording of copied split classes
+-------------------------------------
+Context "cart" | msgid "%d item" | plural "%d items"
+  New slot 1 (copied, entry fuzzy) = "%d parcels"
+    n=0  old[1] = "%d parcels"
+Context "manifest" | msgid "%d item" | plural "%d items"
+  New slot 0 (copied, entry non-fuzzy) = "%d cargo"
+    n=1  old[0] = "%d cargo"
+    n=11  old[1] = "%d cargo"
+Context "manifest" | msgid "%d item" | plural "%d items"
+  New slot 1 (copied, entry non-fuzzy) = "%d cargo"
+    n=0  old[1] = "%d cargo"

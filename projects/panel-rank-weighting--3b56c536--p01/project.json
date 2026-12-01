@@ -8,8 +8,21 @@
   "mechanism": "Exact subset Kemeny optimization under reciprocal-group and equal-ballot weights.",
   "summary": "A matched 480-profile study tests top-choice recovery when 13 of 16 ballots share a panel. Compare named profiles and inspect all optimal heads.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "panel.py",
-  "verify_argv": ["python3", "-B", "verify.py"],
-  "evidence": ["evidence/probe.json", "evidence/trials.csv", "evidence/summary.json", "evidence/counterexamples.json", "evidence/benchmark.csv", "examples/analysis.json", "docs/protocol.md", "docs/iterations.md"]
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "evidence": [
+    "evidence/probe.json",
+    "evidence/trials.csv",
+    "evidence/summary.json",
+    "evidence/counterexamples.json",
+    "evidence/benchmark.csv",
+    "examples/analysis.json",
+    "docs/protocol.md",
+    "docs/iterations.md"
+  ]
 }

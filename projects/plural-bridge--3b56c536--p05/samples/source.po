@@ -1,0 +1,47 @@
+# Example catalog for a release rehearsal.
+msgid ""
+msgstr ""
+"Project-Id-Version: basket 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Save the verb in a separate context.
+msgctxt "toolbar"
+msgid "Save"
+msgstr "Record"
+
+#. Number of items on the cart button
+#: cart.py:37
+#, python-format
+#| msgid "one item"
+msgctxt "cart"
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d "
+"parcel"
+msgstr[1] "%d parcels"
+
+#: manifest.py:12
+#, python-format
+msgctxt "manifest"
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d cargo"
+msgstr[1] "%d cargo"
+
+#, fuzzy
+msgid "day"
+msgid_plural "days"
+msgstr[0] "jour"
+msgstr[1] "jours"
+
+msgid "fare"
+msgid_plural "fares"
+msgstr[0] "tarif"
+msgstr[1] ""
+
+#~ msgid "obsolete"
+#~ msgid_plural "obsoletes"
+#~ msgstr[0] "old"
+#~ msgstr[1] "older"

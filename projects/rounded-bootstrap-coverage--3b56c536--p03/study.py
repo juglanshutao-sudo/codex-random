@@ -136,7 +136,8 @@ class Accumulator:
 
 def draw_sample(seed, n, location, scale):
     rng = random.Random(seed)
-    return sorted(Fraction.from_float(rng.gauss(float(location), float(scale))) for _ in range(n))
+    # Sample before shifting so sub-ULP variation at the user-supplied location survives.
+    return sorted(location + scale * Fraction.from_float(rng.gauss(0, 1)) for _ in range(n))
 
 
 def write_experiment(directory, ns, widths, phases, reps, seed, location, scale):
@@ -151,7 +152,7 @@ def write_experiment(directory, ns, widths, phases, reps, seed, location, scale)
     totals = defaultdict(Accumulator)
     header = ["n", "replicate", "trial_seed", "width", "phase", "offset", "latent_median",
               "rounded_lower_median", "duplicate_fraction", "method", "lo", "hi",
-              "covers_latent", "covers_rounded"]
+              "covers_latent", "covers_rounded", "lo_exact", "hi_exact", "latent_exact", "rounded_exact"]
     with (directory/"trials.csv.gz").open("wb") as binary:
         with gzip.GzipFile(filename="", fileobj=binary, mode="wb", mtime=0) as compressed:
             with io.TextIOWrapper(compressed, encoding="utf-8", newline="") as stream:
@@ -171,7 +172,8 @@ def write_experiment(directory, ns, widths, phases, reps, seed, location, scale)
                                 writer.writerow([n, replicate, trial_seed, number(grid.width),
                                                  number(grid.phase), number(grid.offset), number(location),
                                                  number(grid.lower_median(location)), number(duplicates),
-                                                 method, number(lo), number(hi), latent_hit, rounded_hit])
+                                                 method, number(lo), number(hi), latent_hit, rounded_hit,
+                                                 str(lo), str(hi), str(location), str(grid.lower_median(location))])
     with (directory/"summary.csv").open("w", newline="") as stream:
         writer = None
         for (n, grid, method), total in totals.items():

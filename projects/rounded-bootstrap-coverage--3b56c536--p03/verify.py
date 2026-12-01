@@ -12,6 +12,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import study
+import population
 
 
 HERE = Path(__file__).resolve().parent
@@ -56,6 +57,52 @@ def run_cli(*args, success=True):
     return result
 
 
+def verify_translation_scale_precision():
+    for location, scale in [(Fraction("1e18") + Fraction(".1"), Fraction(1)),
+                            (Fraction(".1"), Fraction("1e-20"))]:
+        raw = study.draw_sample("resolution-test", 15, Fraction(0), Fraction(1))
+        shifted = study.draw_sample("resolution-test", 15, location, scale)
+        assert shifted == [location + scale*z for z in raw], "affine transform lost dispersion"
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)/"custom"
+        run_cli("--out", out, "--sizes", 7, "--widths", 0,
+                "--location", ".1", "--scale", "1e-20", "--replicates", 20)
+        with gzip.open(out/"trials.csv.gz", "rt") as csvfile:
+            for row in csv.DictReader(csvfile):
+                low, high, target = (Fraction(row[k]) for k in ("lo_exact","hi_exact","latent_exact"))
+                assert low < high
+                assert int(low <= target <= high) == int(row["covers_latent"])
+
+
+def verify_population():
+    from statistics import NormalDist
+    n = 7
+    grid = study.Grid(Fraction(2), Fraction(0))
+    # Collapse all negative and all positive recorded centers to {-2,+2}.
+    # This preserves each interval inclusion test for target zero, including half-bin expansion.
+    tail = NormalDist().cdf(-1)
+    masses = {-2: tail, 0: 1-2*tail, 2: tail}
+    values = {method: [] for method in study.METHODS}
+    for draws in itertools.product(masses, repeat=n):
+        prob = math.prod(masses[x] for x in draws)
+        sorted_draws = sorted(draws)
+        for method, bounds, pad in (("percentile", (1,5), 0), ("sign", (0,6), 0),
+                                     ("sign_half_bin", (0,6), 1)):
+            if sorted_draws[bounds[0]]-pad <= 0 <= sorted_draws[bounds[1]]+pad:
+                values[method].append(prob)
+    for method, probabilities in values.items():
+        assert abs(math.fsum(probabilities)-population.coverage(n, grid, 0, 1, method, 0)) < 1e-13
+    g = study.Grid(Fraction(2), Fraction(1,5))
+    assert abs(population.coverage(51,g,0,1,"percentile",0)-0.0811319888016) < 1e-12
+    # Verify default theory table independently of Monte Carlo draws.
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)/"population.csv"
+        subprocess.run([sys.executable, str(HERE/"population.py"), str(HERE/"evidence/main/config.json"), str(out)],
+                       check=True)
+        assert out.read_bytes() == (HERE/"evidence/population.csv").read_bytes()
+    print("PASS: 2187 discrete sample sequences and all 84 released population probabilities")
+
+
 def verify_release():
     source = HERE/"evidence/main"
     with tempfile.TemporaryDirectory() as tmp:
@@ -97,5 +144,7 @@ def verify_release():
 if __name__ == "__main__":
     verify_enumeration()
     verify_boundaries()
+    verify_translation_scale_precision()
+    verify_population()
     verify_release()
     print("PASS: enumeration, sign theory, boundary cases, input validation, paired data and full release replay")

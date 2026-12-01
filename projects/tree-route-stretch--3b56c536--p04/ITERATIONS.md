@@ -19,3 +19,11 @@
 **Test.** The independent verifier reconstructed every recorded distance on 240 trees. Both grids gave median p95 19 for Wilson and 15 for BFS. The open-grid falsification criterion was met. Replicate 20 of the perforated Wilson condition contains a 47-hop detour for a one-hop edge. The annotated figure was rendered and visually inspected. [Verification output](evidence/verification-v1.txt)
 
 **Remaining.** Independent review is pending. A substantive reference gap is the difference between optimizing average stretch (the paper’s criterion) and optimizing the edge-tail endpoint. Exhaustive small-grid comparison can test whether the two objectives select different trees.
+
+## V2 · Scope of the negative result
+
+Three independent reviewers reproduced the ordering on the original grids and inspected the theory. Their fresh 3×2 ladder identified a tie between the two family medians and unequal BFS support. Incorporated their explicit counterexample and distinguished the sampled root-preserving distribution from a uniform distribution on root-preserving trees. The archived 10×10 results remain the prespecified endpoint.
+
+## V3 · Enumerate the competing objectives
+
+Added an offline small-grid census with each edge mask and an exact mean, then compared all 2,415 4×3 trees. Two reconstructible masks reverse the ordering by mean and tail stretch. Independent Laplacian cofactors verified the total number of trees in three configurations, and a fresh CLI run reproduced the release census. The method intentionally rejects grids beyond the stated enumeration budget.
