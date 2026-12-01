@@ -131,9 +131,9 @@ def frames(stream, output=None):
         start, frame = end, frame + 1
 
 
-def report(stream, rows):
+def report(stream, rows, *, live=False):
     for row in rows:
-        print(json.dumps(row, separators=(",", ":")), file=stream)
+        print(json.dumps(row, separators=(",", ":")), file=stream, flush=live)
 
 
 def split(stream, destination):
@@ -164,7 +164,7 @@ def main():
             if args.action == "split":
                 split(stream, args.directory)
             else:
-                report(sys.stdout, frames(stream))
+                report(sys.stdout, frames(stream), live=True)
     except (OSError, PamError) as error:
         parser.exit(2, f"tuplecheck: {error}\n")
 
