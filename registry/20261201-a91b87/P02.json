@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-a91b87-P02-1",
+  "transaction_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "attempt_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "claim_sequence": 418,
+  "based_on_coordination_commit": "15bf115d05566c5fac4233ae74b35d79c1280163",
+  "purpose": "计量研究者判断累计读数间是否可能跨过多个表盘回卷",
+  "main_user_action": "改变采样间隔、表盘模数与最大流量，核验全部可能的用量",
+  "core_mechanism": "模约束与物理速率上界枚举可行增量，比较默认单回卷解的可辨识区间",
+  "inputs_outputs": "带缺口的模读数与流量上限 → 可行集合和点估计失败率",
+  "distinct_from_related_projects": [
+    "tickcarry 处理时钟舍入，rain-interval 分配雨量；此处由模读数多解性产生不确定性"
+  ],
+  "project_path": "rollover-gauge--a91b87--p02",
+  "work_branch": "lab/20261201-a91b87",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:08.168940+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按并发名额派发负责人完成 V0 与 V1",
+  "title": "回卷水表反演",
+  "category": "F"
+}

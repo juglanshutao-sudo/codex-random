@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-a91b87-P15-1",
+  "transaction_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "attempt_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "claim_sequence": 431,
+  "based_on_coordination_commit": "15bf115d05566c5fac4233ae74b35d79c1280163",
+  "purpose": "创作者用自己的语料为定长文字缺口生成可选择的补字",
+  "main_user_action": "训练正反向字符模型，按两侧上下文排序并接受或更改建议",
+  "core_mechanism": "平滑字符 n-gram 与受约束的双向候选评分，提供候选来源与相对分数",
+  "inputs_outputs": "自有语料与含缺口的文本 → 模型、留出评估与可编辑复原稿",
+  "distinct_from_related_projects": [
+    "ocr-jury 从多路 OCR 输出融合；本题处理定长空缺、以用户语料和双侧上下文排序"
+  ],
+  "project_path": "lacuna-type--a91b87--p15",
+  "work_branch": "lab/20261201-a91b87",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:08.169853+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按并发名额派发负责人完成 V0 与 V1",
+  "title": "缺文补字台",
+  "category": "E"
+}

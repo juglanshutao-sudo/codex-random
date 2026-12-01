@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-a91b87-P06-1",
+  "transaction_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "attempt_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "claim_sequence": 422,
+  "based_on_coordination_commit": "15bf115d05566c5fac4233ae74b35d79c1280163",
+  "purpose": "归档人员核对 ISO 9660 文件系统的目录可达性",
+  "main_user_action": "交叉读取主卷路径表和根目录记录并按层级定位分歧",
+  "core_mechanism": "按逻辑块与父序号解码大小端路径表并交叉核对目录项",
+  "inputs_outputs": "只读 ISO 镜像 → 目录树、交叉核对和定位报告",
+  "distinct_from_related_projects": [
+    "归档索引已有 WARC、EPUB 与 BagIt，本项目交叉检查光盘双端序路径表及目录 extent"
+  ],
+  "project_path": "disc-pathbook--a91b87--p06",
+  "work_branch": "lab/20261201-a91b87",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:08.169257+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按并发名额派发负责人完成 V0 与 V1",
+  "title": "光盘路径双账",
+  "category": "C"
+}

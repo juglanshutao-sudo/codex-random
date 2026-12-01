@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-a91b87-P12-1",
+  "transaction_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "attempt_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "claim_sequence": 428,
+  "based_on_coordination_commit": "15bf115d05566c5fac4233ae74b35d79c1280163",
+  "purpose": "制谜人从自有词表排出可印的词梯题",
+  "main_user_action": "设端点、屏蔽词、查唯一性并导出谜页与答案",
+  "core_mechanism": "词图按位置索引、最短路径数与歧义见证",
+  "inputs_outputs": "词表与约束 → 可重开工程、谜页、答案",
+  "distinct_from_related_projects": [
+    "verse-orbit 按音节成环，本题验证逐字母替换的最短解唯一性"
+  ],
+  "project_path": "ladder-atelier--a91b87--p12",
+  "work_branch": "lab/20261201-a91b87",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:08.169696+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按并发名额派发负责人完成 V0 与 V1",
+  "title": "词梯排题室",
+  "category": "D"
+}

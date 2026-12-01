@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-a91b87-P05-1",
+  "transaction_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "attempt_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "claim_sequence": 421,
+  "based_on_coordination_commit": "15bf115d05566c5fac4233ae74b35d79c1280163",
+  "purpose": "付款文件制作者在提交前核对汇总",
+  "main_user_action": "读取合成及自有 pain.001 批次并定位不符分组",
+  "core_mechanism": "分层精确十进制核对笔数、币种与控制和",
+  "inputs_outputs": "转账 XML → 有路径的差异和可机读报告",
+  "distinct_from_related_projects": [
+    "其他归档核对记录无支付批次金额语义"
+  ],
+  "project_path": "sepa-tally--a91b87--p05",
+  "work_branch": "lab/20261201-a91b87",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:08.169148+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按并发名额派发负责人完成 V0 与 V1",
+  "title": "转账批次对账簿",
+  "category": "C"
+}

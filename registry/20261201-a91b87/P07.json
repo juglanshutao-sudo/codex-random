@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-a91b87-P07-1",
+  "transaction_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "attempt_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "claim_sequence": 423,
+  "based_on_coordination_commit": "15bf115d05566c5fac4233ae74b35d79c1280163",
+  "purpose": "GIS 人员修复缺失或不一致的 SHX",
+  "main_user_action": "检查 SHP 记录并重建配对索引",
+  "core_mechanism": "以大端 16 位字偏移走查记录、核对 100 字节混合端序首部",
+  "inputs_outputs": "SHP 与可选 SHX → 索引文件与定位报告",
+  "distinct_from_related_projects": [
+    "raster-footfall 处理影像仿射，此处重建矢量记录位置"
+  ],
+  "project_path": "shape-offset--a91b87--p07",
+  "work_branch": "lab/20261201-a91b87",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:08.169327+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按并发名额派发负责人完成 V0 与 V1",
+  "title": "地物索引修复台",
+  "category": "C"
+}

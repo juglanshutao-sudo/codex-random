@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-a91b87-P03-1",
+  "transaction_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "attempt_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "claim_sequence": 419,
+  "based_on_coordination_commit": "15bf115d05566c5fac4233ae74b35d79c1280163",
+  "purpose": "研究者测量给定段数的拟合损失",
+  "main_user_action": "比较最佳优先切分和全局动态规划",
+  "core_mechanism": "固定段数的连续最小二乘分割与穷举预言机",
+  "inputs_outputs": "数值负荷序列 → 分段与误差开销",
+  "distinct_from_related_projects": [
+    "ridge 与 cut 工具不优化任意数列固定分段预算"
+  ],
+  "project_path": "step-budget--a91b87--p03",
+  "work_branch": "lab/20261201-a91b87",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:08.169020+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按并发名额派发负责人完成 V0 与 V1",
+  "title": "负荷曲线分段实验",
+  "category": "F"
+}
