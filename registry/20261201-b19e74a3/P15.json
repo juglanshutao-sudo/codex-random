@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-b19e74a3-P15-01",
+  "claim_sequence": 415,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "1e83a0a3d1924e9f8bf81f10692295a4",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "记账人员对多次下载的同一账户对账单去重并查找更正",
+  "main_user_action": "读取 OFX 交易标识与冲正链，跟踪哪些条目仍然有效",
+  "core_mechanism": "按账户和 FITID 解析 CORRECTFITID/CORRECTACTION，保留原始记录与替换删除因果",
+  "inputs_outputs": "OFX 报表→有效分录与可审计的重复、更正、矛盾链",
+  "distinct_from_related_projects": [
+    "transaction allocation projects split third-party bill amounts; this folds bank-issued correction events"
+  ],
+  "project_path": "statement-relay--b19e--p15",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.529318+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-b19e74a3-P07-01",
+  "claim_sequence": 407,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "d969b63c8f734d27b0688638d2193b62",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "构建人员合并分片测试的行和分支覆盖证据",
+  "main_user_action": "导入 LCOV tracefiles，按定义位置与校验值检查可合并性",
+  "core_mechanism": "按源、行和分支身份聚合计数，区别未执行与未知，报告不能对齐的记录",
+  "inputs_outputs": "LCOV 文件→可重新导入的合并文件、冲突及来源审计",
+  "distinct_from_related_projects": [
+    "其他项目以图像和文本溯源为主，本项维护覆盖计数与缺失语义"
+  ],
+  "project_path": "coverage-joinery--b19e--p07",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528747+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

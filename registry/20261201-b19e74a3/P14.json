@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-b19e74a3-P14-01",
+  "claim_sequence": 414,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "fac097bf0348480cbf56d9f9c03fc867",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "分布式系统学习者重建事件并发关系",
+  "main_user_action": "读取多个进程的发送接收及本地日志，查询两事件的先后或并发",
+  "core_mechanism": "按消息匹配与进程内次序传播向量时钟，输出因果证明或并发证书",
+  "inputs_outputs": "进程事件和消息标识→逻辑时钟、并发集、先发生链与输入矛盾",
+  "distinct_from_related_projects": [
+    "已有系统研究同步会合死锁，本项从既有异步日志重建因果偏序"
+  ],
+  "project_path": "causal-postmarks--b19e--p14",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "G",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.529266+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

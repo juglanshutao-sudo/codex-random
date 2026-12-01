@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-b19e74a3-P11-01",
+  "claim_sequence": 411,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "04120e667226461fbbfff7deec228dc2",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "音乐研究者对齐有漏音错音的单声部演奏与乐谱",
+  "main_user_action": "以标注配对训练模型，将演奏分配到乐谱位置",
+  "core_mechanism": "训练匹配/插入/删除代价并用动态规划回溯，可审计每个音符路径",
+  "inputs_outputs": "乐谱、演奏和训练对→对齐、误差与置信线索",
+  "distinct_from_related_projects": [
+    "chord-notary 推断和弦标签，本项训练序列编辑模型定位谱面"
+  ],
+  "project_path": "score-step--b19e--p11",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "E",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.529058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

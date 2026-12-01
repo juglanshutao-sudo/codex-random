@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-b19e74a3-P12-01",
+  "claim_sequence": 412,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "e929c016217d426a9eae039de6e157a6",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "语言作者定义可执行的词法规则并找出不易察觉的冲突",
+  "main_user_action": "编译有限正则规则，分词并输出有歧义的最短输入",
+  "core_mechanism": "Thompson NFA、子集确定化与最长匹配/规则优先级",
+  "inputs_outputs": "规则+输入→词元流、状态和冲突见证",
+  "distinct_from_related_projects": [
+    "peg-witness 比较有序语法树，本项构建词法 DFA"
+  ],
+  "project_path": "token-mill--b19e--p12",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "G",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.529135+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

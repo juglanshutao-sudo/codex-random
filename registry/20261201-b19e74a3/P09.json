@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-b19e74a3-P09-01",
+  "claim_sequence": 409,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "92a8cb41288e458aa8e93470511dd61c",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "玩家倾斜整张棋盘完成果园收获挑战",
+  "main_user_action": "选择倾斜方向，让多枚果核滑行入各自目标",
+  "core_mechanism": "同向同步移动、障碍停靠与占位，有限步预算，解路径验证",
+  "inputs_outputs": "关卡和操作→盘面、胜负及解题回放",
+  "distinct_from_related_projects": [
+    "不同于仓库铁路换轨，以全局同向动作改变全部活动物"
+  ],
+  "project_path": "tilt-orchard--b19e--p09",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "B",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528897+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

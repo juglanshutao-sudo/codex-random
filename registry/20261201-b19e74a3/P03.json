@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-b19e74a3-P03-01",
+  "claim_sequence": 403,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "ab275e980a67486099b264e1bb1bed24",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "研究带限逼近间断时的过冲与边界宽度",
+  "main_user_action": "对同一周期信号按相同谐波预算作比较",
+  "core_mechanism": "普通傅里叶截断与 Fejér 加权抑制振铃，比较过冲和跃变宽度",
+  "inputs_outputs": "解析周期信号→近似剖面、过冲、宽度与平滑信号损失",
+  "distinct_from_related_projects": [
+    "foldback-bench 比较重采样，本项比较间断的频谱求和"
+  ],
+  "project_path": "gibbs-margin--b19e--p03",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "F",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528293+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

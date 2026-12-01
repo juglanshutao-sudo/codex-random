@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-b19e74a3-P05-01",
+  "claim_sequence": 405,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "758fe50067e941209202d56531d09375",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "高能天文分析者核查光变曲线中的有效曝光",
+  "main_user_action": "为计数时间箱整合观测窗口并重算有效率",
+  "core_mechanism": "将 OGIP GTI 的时间系统、零点与单位对齐，对时间箱求覆盖并集及曝光归一化",
+  "inputs_outputs": "FITS GTI、时间箱及计数→有效时长、覆盖比、速率和不兼容时间基准诊断",
+  "distinct_from_related_projects": [
+    "hdu-ledger 检验 FITS 结构和校验和，本项做不同时间原点的科学曝光归约"
+  ],
+  "project_path": "exposure-weights--b19e--p05",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528623+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

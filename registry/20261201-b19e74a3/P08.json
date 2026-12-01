@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-b19e74a3-P08-01",
+  "claim_sequence": 408,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "cf8a1e77fbff45a8ae3846c32b926ab5",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "GNSS 观测者整理接收机的可见卫星日志",
+  "main_user_action": "重组逐条 NMEA GSV 并标记不完整周期",
+  "core_mechanism": "按 talker/signal、序号及时间分组重组多句观测",
+  "inputs_outputs": "NMEA 流→可见卫星快照、缺页和校验异常",
+  "distinct_from_related_projects": [
+    "nmea-fixbook 配对 GGA/RMC 位置，本项重组 GSV 单星数据扫描周期"
+  ],
+  "project_path": "sky-sentence--b19e--p08",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528839+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-b19e74a3-P13-01",
+  "claim_sequence": 413,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "cc3fa2eea787412bb48a50cffa913aaa",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "为手铃编配人员生成可排练的换铃方案",
+  "main_user_action": "将带时间的音符和有限演奏者排为每只手的任务",
+  "core_mechanism": "对交接、占手和休止窗口求受约束分配，报告不可行乐句",
+  "inputs_outputs": "音高时刻、手和换铃耗时→换铃谱、失败时段",
+  "distinct_from_related_projects": [
+    "orpheum 分配演员，本项对有左右手的持铃状态和同一时刻的音建立排练谱"
+  ],
+  "project_path": "bell-rota--b19e--p13",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "D",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.529211+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

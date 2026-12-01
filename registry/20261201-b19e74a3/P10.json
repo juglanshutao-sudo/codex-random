@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-b19e74a3-P10-01",
+  "claim_sequence": 410,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "f366bde5e0d0480db3acc0aa07e82546",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "观众编排二维波源得到叠加的静态与动态版画",
+  "main_user_action": "布置源、调整相位、冻结波纹并导出构图",
+  "core_mechanism": "对点源的距离、波长和相位求相干叠加并映射双色等值墨面",
+  "inputs_outputs": "源阵列和相位→干涉版画、可重开配方",
+  "distinct_from_related_projects": [
+    "与 Chladni 矩形板特征模态及撒砂不同，使用可移相点源的相干叠加"
+  ],
+  "project_path": "ripple-plate--b19e--p10",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "A",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528953+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

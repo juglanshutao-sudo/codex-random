@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-b19e74a3-P04-01",
+  "claim_sequence": 404,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "ea1e57528a104901843ff55cec080f9e",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "评估芯片互连教学中使用一阶矩估算门限延迟的条件",
+  "main_user_action": "改变无源 RC 梯形网络电阻电容，比较瞬态半幅时刻",
+  "core_mechanism": "Elmore 一阶矩传播与阶跃半幅过零时间对照并分析极点分布",
+  "inputs_outputs": "电阻、电容→节点延迟、基线误差与条件扫描",
+  "distinct_from_related_projects": [
+    "current-weave 比较稳态电流，本项按瞬态阈值定义延迟"
+  ],
+  "project_path": "delay-ladder--b19e--p04",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "F",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528397+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

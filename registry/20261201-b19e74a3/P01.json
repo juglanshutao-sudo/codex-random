@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-b19e74a3-P01-01",
+  "claim_sequence": 401,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "edd7f817915349f79bf8943cc3c25002",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "研究含频率漂移的振荡器稳定度评估",
+  "main_user_action": "加入一次或二次频率趋势，观察不同阶差分",
+  "core_mechanism": "以 Hadamard 三阶相位差与 Allan 二阶相位差的趋势消除阶数及含噪响应作配对试验",
+  "inputs_outputs": "相位或频率序列→漂移泄漏、估计误差与反例",
+  "distinct_from_related_projects": [
+    "clock-scatter 对照重叠与不重叠，本项固定重叠方式比较消失矩阶数"
+  ],
+  "project_path": "drift-null--b19e--p01",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "F",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.527905+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

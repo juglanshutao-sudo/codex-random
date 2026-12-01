@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-b19e74a3-P02-01",
+  "claim_sequence": 402,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "b8f47031c3374117a97eb6afa91459b6",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "研究缓存容量按字节计的对象工作负荷",
+  "main_user_action": "导入跟踪或生成负载，扫描容量和对象分布",
+  "core_mechanism": "按单位大小收益进行带老化的驱逐，与字节容量相同的 LRU 配对",
+  "inputs_outputs": "对象键和字节数→命中字节、请求指标与反例",
+  "distinct_from_related_projects": [
+    "scan-gate 研究准入历史跨扫描恢复，本项比较变长对象驱逐和字节命中"
+  ],
+  "project_path": "rack-reuse--b19e--p02",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "G",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528110+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

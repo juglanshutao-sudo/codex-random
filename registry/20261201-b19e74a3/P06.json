@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-b19e74a3-P06-01",
+  "claim_sequence": 406,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "ed29c1a6e6514708b7560e0fa947449c",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "热电偶记录仪用户将毫伏差及冷端测温转换为热端温度",
+  "main_user_action": "导入测量日志并逐行核对参考结点补偿",
+  "core_mechanism": "用 type K ITS-90 正向函数将冷端温度转等效电势，相加后求单调反解",
+  "inputs_outputs": "差分 mV 和冷端摄氏度→热端温度、补偿分解、量程诊断",
+  "distinct_from_related_projects": [
+    "其他批规范化微波 S 参数，本项核对可溯源热电偶转换"
+  ],
+  "project_path": "junction-log--b19e--p06",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.528690+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}

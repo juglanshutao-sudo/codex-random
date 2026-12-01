@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-b19e74a3-P16-01",
+  "claim_sequence": 416,
+  "transaction_id": "e637c796-2867-4ed5-9ced-87f49fa9bc0c",
+  "attempt_id": "b68f8b67173b443d95c94611f21fd916",
+  "based_on_coordination_commit": "0666fd0be58e6416ffd9f5de5794b888154e4ee9",
+  "purpose": "玩家与电脑争夺巧克力板上最后的安全一块",
+  "main_user_action": "每次选格吃去右下矩形，避开苦角，重放局面",
+  "core_mechanism": "偏序理想移步，转置规范化与必胜/必败策略树",
+  "inputs_outputs": "阶梯盘面、动作→对弈、提示证书与结局",
+  "distinct_from_related_projects": [
+    "历史称量谜题与铁路游戏没有毒格偏序博弈"
+  ],
+  "project_path": "bitter-rectangle--b19e--p16",
+  "work_branch": "batch/20261201-b19e74a3",
+  "category": "B",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:04.529410+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波进行 V0 核查与完整实现"
+}
