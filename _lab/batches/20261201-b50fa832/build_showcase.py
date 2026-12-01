@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CATEGORIES = dict(A="交互与艺术", B="游戏", C="实用软件", D="创作工具", E="AI 工作流",
                   F="工程科研", G="基础系统")
-STATES = {"registered": "已登记", "development": "开发中", "under_review": "独立审查中",
+STATES = {"registered": "已登记", "development": "开发中", "awaiting_review": "待独立审查", "under_review": "独立审查中",
           "reworking": "修正与复验", "verified": "研发验收通过", "delivered": "已交付",
           "branch_saved": "工作分支已保存", "blocked": "阻塞", "replaced": "已替换"}
 
