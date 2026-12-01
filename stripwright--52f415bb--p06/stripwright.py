@@ -60,7 +60,7 @@ def render(data, out, cap):
             w = csv.DictWriter(f,columns)
             w.writeheader()
             w.writerows(rows)
-        write_print(stage,rows,geo,data["machine"]["reverse"])
+        write_print(stage,rows,geo,data["machine"]["reverse"],data["title"],cap)
         before = [(r["source_tick"],r["pitch"]) for r in rows]
         after = [(r["final_tick"],r["pitch"]) for r in rows if r["final_tick"] is not None]
         end = max((t for t,p in before+after),default=0)
