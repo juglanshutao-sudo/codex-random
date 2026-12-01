@@ -20,7 +20,7 @@
   "validated_code": "223113f1463ce02f1ae01c64d6c8a3e77f6997e9",
   "demo": "evidence/v3/proof.html",
   "evidence": "evidence/v3/summary.json",
-  "run": "python validate.py",
+  "run": "python audit.py examples/source.ttf examples/equivalent.woff examples/phrases.tsv passed-proof",
   "screenshot": "evidence/v3/screens/desktop.png",
   "review": "reviews/README.md",
   "independent_reviews": [

@@ -1,0 +1,47 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B experiment.py --check
+白鹭沙嘴 generation seed 3 sites 12 all tides depth 2 single tide depths [3, 99, 99] (99 = indistinguishable)
+双汊浅湾 generation seed 27 sites 14 all tides depth 3 single tide depths [99, 99, 99] (99 = indistinguishable)
+沉钟群礁 generation seed 50 sites 13 all tides depth 3 single tide depths [99, 99, 99] (99 = indistinguishable)
+$ node tests/logic.js
+{"orientedCharts":24,"oracleObservations":7776,"reachableRoutes":3784,"allCandidateLeaves":"unique","singleTideWithinBudget":false,"sessionBoundaries":"passed"}
+$ node tests/strategy.js
+{"certifiedPublicHistories":18104,"independentlyCheckedBranches":17448,"overBudgetHistories":5360,"winningGuidedPaths":312,"orientedCharts":24}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/browser.py --evidence /tmp/lab-verify-9fq80hrh/P12
+{
+  "chromium": "156.0.8078.79",
+  "checks": [
+    "two distinct secrets: identical progressive advice before and after identical observations",
+    "free preview, over-budget warning, proof complete",
+    "postgame past-evidence reconstruction",
+    "desktop 1200x900",
+    "keyboard, marks & undo",
+    "close/relaunch persists query, selection, aid, ending",
+    "two proven wins, route, replay, invalid seed",
+    "mobile 390x844; touch tile and proven win",
+    "unreachable report, wrong dig and unproven dig",
+    "corrupt save recovery",
+    "0 horizontal overflow"
+  ],
+  "page_errors": []
+}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/mobile_station.py --evidence /tmp/lab-verify-9fq80hrh/P12-recheck
+[
+  {
+    "width": 320,
+    "height": 640,
+    "scrollY": 0,
+    "visibleReceipt": "余 0 签　·　最近：苇栈桥 · 半潮 → 9–10 步"
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "scrollY": 0,
+    "visibleReceipt": "余 0 签　·　最近：苇栈桥 · 半潮 → 9–10 步"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scrollY": 0,
+    "visibleReceipt": "余 0 签　·　最近：苇栈桥 · 半潮 → 9–10 步"
+  }
+]

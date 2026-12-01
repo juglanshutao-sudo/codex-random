@@ -1,0 +1,299 @@
+{
+  "P01": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P02": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P03": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P04": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P05": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P06": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P07": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P08": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "browser_check.py",
+        "evidence/v3/proof.html",
+        "/tmp/lab-verify-9fq80hrh/P08"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P09": [
+    {
+      "argv": [
+        "node",
+        "tests/audio.js"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "tests/relay.js"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "tests/browser.py",
+        "--evidence",
+        "/tmp/lab-verify-9fq80hrh/P09"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "tests/layout.py",
+        "--evidence",
+        "/tmp/lab-verify-9fq80hrh/P09-recheck"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P10": [
+    {
+      "argv": [
+        "node",
+        "tests/core.cjs"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "tests/browser.py",
+        "--output",
+        "/tmp/lab-verify-9fq80hrh/P10"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P11": [
+    {
+      "argv": [
+        "node",
+        "test-optics.js"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "test-print.js"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "test-view.js"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "browser_check.py",
+        "--out",
+        "/tmp/lab-verify-9fq80hrh/P11"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "check_release.py",
+        "--out",
+        "/tmp/lab-verify-9fq80hrh/P11-recheck"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P12": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "experiment.py",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "tests/logic.js"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "tests/strategy.js"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "tests/browser.py",
+        "--evidence",
+        "/tmp/lab-verify-9fq80hrh/P12"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "tests/mobile_station.py",
+        "--evidence",
+        "/tmp/lab-verify-9fq80hrh/P12-recheck"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P13": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P14": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P15": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "P16": [
+    {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ]
+}

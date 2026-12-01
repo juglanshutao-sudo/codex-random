@@ -1,0 +1,15 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_invalid_profile_is_fatal (test_ledger.LedgerTest.test_invalid_profile_is_fatal) ... ok
+test_manifest_failures_stay_local (test_ledger.LedgerTest.test_manifest_failures_stay_local) ... ok
+test_public_handoff (test_ledger.LedgerTest.test_public_handoff) ... ok
+test_contiguous_windows_merge_and_unconfirmed_local_crossing (test_trace.LocalizationTest.test_contiguous_windows_merge_and_unconfirmed_local_crossing) ... ok
+test_global_contract_is_separate_from_local_suggestions (test_trace.LocalizationTest.test_global_contract_is_separate_from_local_suggestions) ... ok
+test_stereo_intersample_bursts_including_partial_tail (test_trace.LocalizationTest.test_stereo_intersample_bursts_including_partial_tail) ... ok
+test_frozen_v1_baseline_has_unknown_identity (test_trace.ReplacementTest.test_frozen_v1_baseline_has_unknown_identity) ... ok
+test_same_path_replacement_and_unchanged (test_trace.ReplacementTest.test_same_path_replacement_and_unchanged) ... ok
+test_source_mutation_invalidates_the_measured_values (test_trace.ReplacementTest.test_source_mutation_invalidates_the_measured_values) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 9.089s
+
+OK

@@ -20,7 +20,7 @@
   "validated_code": "a34fa312abd21229daaba0559dbf862e4724a48f",
   "demo": "index.html",
   "evidence": "evidence/v3/browser.json",
-  "run": "Open index.html in a current browser",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "screenshot": "evidence/v3/strategy.png",
   "outcome": "三张海图的最坏调查预算为 2、3、3。公开证据相同的情况下，提示与隐藏答案无关。",
   "review": "reviews/README.md",

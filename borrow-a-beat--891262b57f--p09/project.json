@@ -20,7 +20,7 @@
   "validated_code": "33fad22de0d88738a9680ad940a7f1a8d974c1bd",
   "demo": "index.html",
   "evidence": "evidence/v3/browser.json",
-  "run": "Open index.html in a current browser",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "screenshot": "evidence/v3/desktop.png",
   "outcome": "可下载双人分谱和四轮接替练习包。32 组音频条件通过，实际播放与导出逐样本一致。",
   "review": "reviews/README.md",

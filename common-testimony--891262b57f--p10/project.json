@@ -20,7 +20,7 @@
   "validated_code": "6b5eb37ae59f568746062359564de7e7db59d6c7",
   "demo": "index.html",
   "evidence": "evidence/v3/browser.json",
-  "run": "Open index.html in a current browser",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "screenshot": "evidence/v3/overlap.png",
   "outcome": "两台独立浏览器交换角色稿后得到相同成品；从 PDF 像素复原了两版共同保留的 5 个词位。",
   "review": "reviews/README.md",
