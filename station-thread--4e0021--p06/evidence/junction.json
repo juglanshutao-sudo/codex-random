@@ -1,0 +1,1331 @@
+{
+  "schema": "station-thread/1",
+  "inventory": {
+    "station": "J",
+    "station_name": "Harbor Junction",
+    "entrances": [
+      "E",
+      "X"
+    ],
+    "targets": [
+      "A",
+      "B1",
+      "T"
+    ],
+    "nodes": {
+      "A": {
+        "name": "Island A",
+        "type": "0",
+        "parent": "J",
+        "level": "B",
+        "wheelchair": "1",
+        "wheelchair_source": "A",
+        "street_access": false
+      },
+      "B": {
+        "name": "Island B",
+        "type": "0",
+        "parent": "J",
+        "level": "B",
+        "wheelchair": "1",
+        "wheelchair_source": "B",
+        "street_access": false
+      },
+      "B1": {
+        "name": "North boarding area",
+        "type": "4",
+        "parent": "B",
+        "level": "B",
+        "wheelchair": "1",
+        "wheelchair_source": "B",
+        "street_access": false
+      },
+      "E": {
+        "name": "Market entrance",
+        "type": "2",
+        "parent": "J",
+        "level": "S",
+        "wheelchair": "1",
+        "wheelchair_source": "E",
+        "street_access": false
+      },
+      "H": {
+        "name": "Paid hall",
+        "type": "3",
+        "parent": "J",
+        "level": "S",
+        "wheelchair": "0",
+        "wheelchair_source": "H",
+        "street_access": false
+      },
+      "T": {
+        "name": "Steps platform",
+        "type": "0",
+        "parent": "J",
+        "level": "B",
+        "wheelchair": "1",
+        "wheelchair_source": "T",
+        "street_access": false
+      },
+      "X": {
+        "name": "River exit",
+        "type": "2",
+        "parent": "J",
+        "level": "S",
+        "wheelchair": "1",
+        "wheelchair_source": "X",
+        "street_access": false
+      }
+    },
+    "edges": {
+      "A-lift": {
+        "start": "H",
+        "end": "A",
+        "mode": "elevator",
+        "bidirectional": true,
+        "facility": "L1",
+        "seconds": 35,
+        "width_m": 1.2,
+        "slope": null,
+        "stairs": null,
+        "sign": "Island A",
+        "reverse_sign": "Street"
+      },
+      "A-stairs": {
+        "start": "H",
+        "end": "A",
+        "mode": "stairs",
+        "bidirectional": true,
+        "facility": "",
+        "seconds": 16,
+        "width_m": 1.2,
+        "slope": null,
+        "stairs": -15,
+        "sign": "Island A",
+        "reverse_sign": "Street"
+      },
+      "B-lift": {
+        "start": "H",
+        "end": "A",
+        "mode": "elevator",
+        "bidirectional": true,
+        "facility": "L2",
+        "seconds": 40,
+        "width_m": 1.2,
+        "slope": null,
+        "stairs": null,
+        "sign": "Island A",
+        "reverse_sign": "Street"
+      },
+      "C-lift": {
+        "start": "H",
+        "end": "B1",
+        "mode": "elevator",
+        "bidirectional": true,
+        "facility": "L3",
+        "seconds": 42,
+        "width_m": null,
+        "slope": null,
+        "stairs": null,
+        "sign": "Island B",
+        "reverse_sign": "Street"
+      },
+      "T-stairs": {
+        "start": "H",
+        "end": "T",
+        "mode": "stairs",
+        "bidirectional": true,
+        "facility": "",
+        "seconds": 24,
+        "width_m": 1.3,
+        "slope": null,
+        "stairs": -18,
+        "sign": "Island T",
+        "reverse_sign": "Street"
+      },
+      "in": {
+        "start": "E",
+        "end": "H",
+        "mode": "fare gate",
+        "bidirectional": false,
+        "facility": "",
+        "seconds": 3,
+        "width_m": 1.1,
+        "slope": null,
+        "stairs": null,
+        "sign": "Trains",
+        "reverse_sign": ""
+      },
+      "out": {
+        "start": "H",
+        "end": "X",
+        "mode": "exit gate",
+        "bidirectional": false,
+        "facility": "",
+        "seconds": 4,
+        "width_m": 1.1,
+        "slope": null,
+        "stairs": null,
+        "sign": "River exit",
+        "reverse_sign": ""
+      }
+    },
+    "levels": {
+      "B": {
+        "level_id": "B",
+        "level_index": "-1",
+        "level_name": "Platform"
+      },
+      "S": {
+        "level_id": "S",
+        "level_index": "0",
+        "level_name": "Street"
+      }
+    },
+    "shared_entrances": [],
+    "excluded_boundary_paths": [],
+    "unsurveyed": [],
+    "pathways_file_present": true,
+    "source_sha256": {
+      "levels.txt": "2c39bf5eecbec3d59921f4d4fda8546d17751f6e5eafd5d175245628cf36962b",
+      "pathways.txt": "7940ec269ed659d5d5089741b5062ed537c2ac8fa9ab047b6b357be570e64685",
+      "stops.txt": "dfe2d004f920b658f838c572405189b56b04529e27c886ca7c8d1700860afed1"
+    }
+  },
+  "policy": {
+    "min_width_m": 0.8,
+    "max_slope": 0.083,
+    "allow_moving": false
+  },
+  "closed_pathways": [
+    "A-lift",
+    "B-lift"
+  ],
+  "closed_facilities": [],
+  "changes": {
+    "unrestricted": {
+      "lost": [],
+      "gained": [],
+      "downgraded": [],
+      "upgraded": [],
+      "rerouted": [
+        [
+          "E",
+          "A"
+        ],
+        [
+          "A",
+          "X"
+        ]
+      ]
+    },
+    "step_free": {
+      "lost": [
+        [
+          "E",
+          "A"
+        ],
+        [
+          "A",
+          "X"
+        ]
+      ],
+      "gained": [],
+      "downgraded": [],
+      "upgraded": [],
+      "rerouted": []
+    }
+  },
+  "pairs": [
+    {
+      "start": "E",
+      "end": "A",
+      "unrestricted": {
+        "before": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "A-lift",
+              "start": "H",
+              "end": "A",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 38,
+          "known_seconds": 38,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "A-stairs",
+              "start": "H",
+              "end": "A",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 19,
+          "known_seconds": 19,
+          "untimed_edges": 0
+        },
+        "change": "rerouted"
+      },
+      "step_free": {
+        "before": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "A-lift",
+              "start": "H",
+              "end": "A",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 38,
+          "known_seconds": 38,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "B1",
+            "E",
+            "H",
+            "X"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "A-lift",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "closed"
+              ]
+            },
+            {
+              "pathway": "A-stairs",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            },
+            {
+              "pathway": "B-lift",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "closed"
+              ]
+            },
+            {
+              "pathway": "T-stairs",
+              "start": "H",
+              "end": "T",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "change": "lost"
+      }
+    },
+    {
+      "start": "E",
+      "end": "B1",
+      "unrestricted": {
+        "before": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "C-lift",
+              "start": "H",
+              "end": "B1",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 45,
+          "known_seconds": 45,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "C-lift",
+              "start": "H",
+              "end": "B1",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 45,
+          "known_seconds": 45,
+          "untimed_edges": 0
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "conditional",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "C-lift",
+              "start": "H",
+              "end": "B1",
+              "reverse": false,
+              "conditions": [
+                "width_unreported"
+              ]
+            }
+          ],
+          "seconds": 45,
+          "known_seconds": 45,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "conditional",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "C-lift",
+              "start": "H",
+              "end": "B1",
+              "reverse": false,
+              "conditions": [
+                "width_unreported"
+              ]
+            }
+          ],
+          "seconds": 45,
+          "known_seconds": 45,
+          "untimed_edges": 0
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "E",
+      "end": "T",
+      "unrestricted": {
+        "before": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "T-stairs",
+              "start": "H",
+              "end": "T",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 27,
+          "known_seconds": 27,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "in",
+              "start": "E",
+              "end": "H",
+              "reverse": false,
+              "conditions": []
+            },
+            {
+              "pathway": "T-stairs",
+              "start": "H",
+              "end": "T",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 27,
+          "known_seconds": 27,
+          "untimed_edges": 0
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "E",
+            "H",
+            "X"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "T-stairs",
+              "start": "H",
+              "end": "T",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "B1",
+            "E",
+            "H",
+            "X"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "A-lift",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "closed"
+              ]
+            },
+            {
+              "pathway": "A-stairs",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            },
+            {
+              "pathway": "B-lift",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "closed"
+              ]
+            },
+            {
+              "pathway": "T-stairs",
+              "start": "H",
+              "end": "T",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "X",
+      "end": "A",
+      "unrestricted": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "X",
+      "end": "B1",
+      "unrestricted": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "X",
+      "end": "T",
+      "unrestricted": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "out"
+          ]
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "A",
+      "end": "E",
+      "unrestricted": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "H",
+            "T",
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "H",
+            "T",
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "H",
+            "X"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "T-stairs",
+              "start": "H",
+              "end": "T",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "A-lift",
+              "start": "A",
+              "end": "H",
+              "reasons": [
+                "closed"
+              ]
+            },
+            {
+              "pathway": "A-stairs",
+              "start": "A",
+              "end": "H",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            },
+            {
+              "pathway": "B-lift",
+              "start": "A",
+              "end": "H",
+              "reasons": [
+                "closed"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "B1",
+      "end": "E",
+      "unrestricted": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "H",
+            "T",
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "H",
+            "T",
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "H",
+            "X"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "T-stairs",
+              "start": "H",
+              "end": "T",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "B1",
+            "H",
+            "X"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "A-lift",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "closed"
+              ]
+            },
+            {
+              "pathway": "A-stairs",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            },
+            {
+              "pathway": "B-lift",
+              "start": "H",
+              "end": "A",
+              "reasons": [
+                "closed"
+              ]
+            },
+            {
+              "pathway": "T-stairs",
+              "start": "H",
+              "end": "T",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "T",
+      "end": "E",
+      "unrestricted": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "H",
+            "T",
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A",
+            "B1",
+            "H",
+            "T",
+            "X"
+          ],
+          "blocked_frontier": [],
+          "incoming_only": [
+            "in"
+          ]
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "T"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "T-stairs",
+              "start": "T",
+              "end": "H",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "T"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "T-stairs",
+              "start": "T",
+              "end": "H",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "A",
+      "end": "X",
+      "unrestricted": {
+        "before": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "A-lift",
+              "start": "A",
+              "end": "H",
+              "reverse": true,
+              "conditions": []
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 39,
+          "known_seconds": 39,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "A-stairs",
+              "start": "A",
+              "end": "H",
+              "reverse": true,
+              "conditions": []
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 20,
+          "known_seconds": 20,
+          "untimed_edges": 0
+        },
+        "change": "rerouted"
+      },
+      "step_free": {
+        "before": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "A-lift",
+              "start": "A",
+              "end": "H",
+              "reverse": true,
+              "conditions": []
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 39,
+          "known_seconds": 39,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "A"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "A-lift",
+              "start": "A",
+              "end": "H",
+              "reasons": [
+                "closed"
+              ]
+            },
+            {
+              "pathway": "A-stairs",
+              "start": "A",
+              "end": "H",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            },
+            {
+              "pathway": "B-lift",
+              "start": "A",
+              "end": "H",
+              "reasons": [
+                "closed"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "change": "lost"
+      }
+    },
+    {
+      "start": "B1",
+      "end": "X",
+      "unrestricted": {
+        "before": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "C-lift",
+              "start": "B1",
+              "end": "H",
+              "reverse": true,
+              "conditions": []
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 46,
+          "known_seconds": 46,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "C-lift",
+              "start": "B1",
+              "end": "H",
+              "reverse": true,
+              "conditions": []
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 46,
+          "known_seconds": 46,
+          "untimed_edges": 0
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "conditional",
+          "steps": [
+            {
+              "pathway": "C-lift",
+              "start": "B1",
+              "end": "H",
+              "reverse": true,
+              "conditions": [
+                "width_unreported"
+              ]
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 46,
+          "known_seconds": 46,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "conditional",
+          "steps": [
+            {
+              "pathway": "C-lift",
+              "start": "B1",
+              "end": "H",
+              "reverse": true,
+              "conditions": [
+                "width_unreported"
+              ]
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 46,
+          "known_seconds": 46,
+          "untimed_edges": 0
+        },
+        "change": "unchanged"
+      }
+    },
+    {
+      "start": "T",
+      "end": "X",
+      "unrestricted": {
+        "before": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "T-stairs",
+              "start": "T",
+              "end": "H",
+              "reverse": true,
+              "conditions": []
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 28,
+          "known_seconds": 28,
+          "untimed_edges": 0
+        },
+        "after": {
+          "status": "modeled",
+          "steps": [
+            {
+              "pathway": "T-stairs",
+              "start": "T",
+              "end": "H",
+              "reverse": true,
+              "conditions": []
+            },
+            {
+              "pathway": "out",
+              "start": "H",
+              "end": "X",
+              "reverse": false,
+              "conditions": []
+            }
+          ],
+          "seconds": 28,
+          "known_seconds": 28,
+          "untimed_edges": 0
+        },
+        "change": "unchanged"
+      },
+      "step_free": {
+        "before": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "T"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "T-stairs",
+              "start": "T",
+              "end": "H",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "after": {
+          "status": "no_route",
+          "reasons": [],
+          "reached": [
+            "T"
+          ],
+          "blocked_frontier": [
+            {
+              "pathway": "T-stairs",
+              "start": "T",
+              "end": "H",
+              "reasons": [
+                "steps_or_escalator"
+              ]
+            }
+          ],
+          "incoming_only": []
+        },
+        "change": "unchanged"
+      }
+    }
+  ]
+}

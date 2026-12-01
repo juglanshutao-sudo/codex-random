@@ -10,11 +10,26 @@
   "core_mechanism": "Build a directed multigraph of GTFS Pathways with mode, directionality, traversal-time and conditional accessibility evidence; compute route witnesses and lift-outage sensitivity.",
   "inputs_outputs": "GTFS stops, pathways and levels → per-entrance reachability, annotated paths and disruption report.",
   "project_path": "station-thread--4e0021--p06",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "GTFS pathways",
+    "elevator outage",
+    "accessibility",
+    "directed multigraph",
+    "station audit"
+  ],
+  "run": "python station.py data/aquarium place-aqucl --close-facility 925",
+  "demo": "evidence/aquarium-route.txt",
+  "evidence": [
+    "charter.md",
+    "data/ATTRIBUTION.md",
+    "evidence/v0.txt",
+    "evidence/test-log.txt",
+    "evidence/aquarium-matrix.txt",
+    "evidence/aquarium-route.txt",
+    "evidence/junction.json",
+    "evidence/rejected.txt"
+  ],
   "review": []
 }
