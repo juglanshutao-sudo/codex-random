@@ -49,3 +49,16 @@ python3 cachelab.py benchmark --out /tmp/cache-matrix
 - Twitter 公开轨迹覆盖 54 个集群的一周匿名请求，其操作类型、TTL 和对象大小提示了真实缓存的差异。本项目未下载或重新分发这批数据，也未使用它推算真实集群表现。[Twitter cache-trace](https://github.com/twitter/cache-trace)
 
 代码、微型 CSV 以及运行输出均在本项目中自行编写或生成。外部论文、文档和 Twitter 数据仅作为参考，原作保留各自许可；Twitter 数据仓库标注 CC BY 4.0。运行使用 Python 标准库的 argparse、array、collections、csv、hashlib、random 与 pathlib。机制原型、实际运行文件和演进差异见 [证据目录](evidence/stages.md)。
+
+## 冷启动、重复扫描与键分布
+
+V2 按立项记录补齐每个种子的整段命中数；原主条件保持相同顺序、预算和请求。V3 固定先暖机 16 轮，随后逐次加入具有全新冷键的扫描，每次后面仍有五轮热点访问。对照还用一一映射仅替换 32 个热点的键号，使它们在准入历史中落入同一个槽。冷键和访问顺序保持不变。
+
+|种子|原主条件请求|LRU 命中|二次准入命中|整段差（百分点）|同槽首轮命中 / 32|
+|---|---:|---:|---:|---:|---:|
+| 7 | 864 | 608 | 570 | -4.398148 | 1 |
+| 23 | 864 | 608 | 561 | -5.439815 | 0 |
+| 59 | 864 | 608 | 574 | -3.935185 | 1 |
+| 101 | 864 | 608 | 588 | -2.314815 | 0 |
+
+原映射做四次长扫描后，四个种子的整段收益均转正。集中映射下，即使八次扫描，四个种子的整段收益仍为负。种子仅改变热点访问次序。LARC 与 CacheSack 文献中已有二次未命中准入；这里测的是固定单槽历史直接映射、等预算和观察期之间的相互影响。执行 `python3 sensitivity.py --out /tmp/cache-sensitivity.csv` 可重算这 32 行。[完整配对表](evidence/sensitivity.csv) · [CacheSack 论文](https://www.usenix.org/system/files/atc22-yang-tzu-wei.pdf)

@@ -79,6 +79,15 @@ def main():
     assert run(["cachelab.py", "demo"]).stdout == (V1 / "demo.txt").read_bytes()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
+        run(["sensitivity.py", "--out", out / "sensitivity.csv"])
+        assert (out / "sensitivity.csv").read_bytes() == (ROOT / "evidence/sensitivity.csv").read_bytes()
+        import sensitivity
+        baseline = lab.make_trace("scan", 7, 64, 192)
+        changed = sensitivity.renamed(baseline, True)
+        mapping = dict(zip((k for _, k in baseline), (k for _, k in changed)))
+        assert len(set(mapping.values())) == len(mapping)
+        assert all(mapping[k] == k for k in mapping if k >= 32)
+        assert len({lab.slot_for(mapping[k], 64) for k in range(32)}) == 1
         trace = out / "generated.csv"
         run(["cachelab.py", "generate", "scan", trace, "--seed", 7])
         generated = lab.read_trace(trace)
