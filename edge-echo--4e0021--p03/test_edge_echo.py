@@ -1,4 +1,7 @@
 import unittest
+import gzip
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy import signal
@@ -7,6 +10,18 @@ from edge_echo import Case, Experiment, HISTORIES, history, summarize, twin_rows
 
 
 class EdgeTests(unittest.TestCase):
+    def test_figure_refuses_empty_or_partial_twins(self):
+        from draw_demo import draw
+        header = "length,order,phase,cutoff,history,index,reference,observed,gust\n"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for data in ("", "32,4,0,.06,upper,0,1,1,1\n"):
+                with gzip.open(root/"samples.csv.gz", "wt") as f:
+                    f.write(header + data)
+                with self.assertRaisesRegex(ValueError, "32"):
+                    draw(root, root/"figure.png")
+                self.assertFalse((root/"figure.png").exists())
+
     def test_indistinguishable_histories(self):
         exp = Experiment(Case(35, 0.6, 4, 0.06))
         for kind in HISTORIES:

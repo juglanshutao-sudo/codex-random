@@ -15,6 +15,16 @@ def draw(study_path, target):
         rows = [r for r in csv.DictReader(source) if r["length"] == "32" and r["order"] == "4"
                 and float(r["phase"]) == 0 and float(r["cutoff"]) == 0.06
                 and r["history"] in ("upper", "lower")]
+    expected = list(range(32))
+    rows.sort(key=lambda row: (row["history"], int(row["index"])))
+    for kind in ("upper", "lower"):
+        group = [r for r in rows if r["history"] == kind]
+        if [int(r["index"]) for r in group] != expected:
+            raise ValueError(f"figure requires 32 unique, indexed samples for {kind} history")
+        if any(not np.isfinite(float(r[field])) for r in group
+               for field in ("reference", "observed", "gust")):
+            raise ValueError("figure input contains a non-finite amplitude")
+
     def values(kind, field):
         return np.array([float(r[field]) for r in rows if r["history"] == kind])
 

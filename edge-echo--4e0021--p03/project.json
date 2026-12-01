@@ -11,7 +11,7 @@
   "inputs_outputs": "Filter cutoff, finite record lengths and controlled continuation families → boundary-error curves, trusted margins and indistinguishable-history counterexamples.",
   "project_path": "edge-echo--4e0021--p03",
   "name": "Edge Echo",
-  "version": "1.0.0",
+  "version": "V2",
   "status": "review_pending",
   "keywords": [
     "Butterworth",
@@ -31,5 +31,10 @@
     "evidence/study/twins.csv.gz",
     "evidence/study/decisions.json",
     "test_edge_echo.py"
+  ],
+  "review": [
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/replication.md"
   ]
 }

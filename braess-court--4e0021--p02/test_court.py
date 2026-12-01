@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 import sys
 import unittest
 from fractions import Fraction as F
@@ -16,6 +17,23 @@ ROOT = Path(__file__).resolve().parent
 class TrafficAssignment(unittest.TestCase):
     def setUp(self):
         self.doc = read_network(ROOT / "fixtures" / "diamond.json")
+
+    def test_json_numbers_stay_numeric_in_labels_and_costs(self):
+        source = (ROOT / "fixtures" / "parallel.json").read_text()
+        original = json.loads(source)
+        original["demand"] = .125
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.json"
+            path.write_text(json.dumps(original))
+            self.assertEqual(F(read_network(path)["demand"]), F(1, 8))
+            for obj, key in [(original, "source"), (original, "sink"), (original, "shortcut"),
+                             *[(original["edges"][0], k) for k in ("id", "from", "to")]]:
+                saved = obj[key]
+                obj[key] = 1.25
+                path.write_text(json.dumps(original))
+                with self.assertRaisesRegex(ValueError, "nonempty string"):
+                    compare(read_network(path))
+                obj[key] = saved
 
     def test_published_witness(self):
         data = compare(self.doc)

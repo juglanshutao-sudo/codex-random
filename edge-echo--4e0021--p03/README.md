@@ -1,6 +1,6 @@
 # Edge Echo · 短记录双向滤波的端点误差
 
-同一段 32 点观测可以对应两个不同的滤波结果。最右端的参考值分别为 −0.329 和 −1.302，所以只读这段观测的算法，在两个示例中至少有一个会错 0.487。Edge Echo 供信号分析学生和研究者复现这个反例，并逐点比较四种端点处理方法。所有振幅误差都以低频分量的单位振幅计量。
+同一段 32 点观测可以对应两个不同的滤波结果。最右端的参考值分别为 −0.329 和 −1.302，所以只读这段观测的算法，在两个示例中至少有一个的绝对误差达到 0.48679 或更大。Edge Echo 供信号分析学生和研究者复现这个反例，并逐点比较四种端点处理方法。所有振幅误差都以低频分量的单位振幅计量。
 
 ![The same 32 observed points, two reference curves, and their pointwise error lower bound](evidence/twins.png)
 
@@ -55,3 +55,7 @@ Counts are deterministic design-cell counts. The upper/lower divergence repeats 
 V1 added the full factorial sweep, analytical harmonic cross-check, custom-case inspection, validated margins and reproducible figure. The six tests include exhaustive small-array margin checks and an independent harmonic gain calculation. Rebuilding the fixed study in a clean temporary directory reproduced each output byte for byte. The next comparison to investigate is how changing the finite padding length alters the margin on the same histories, retaining the frozen default-length study.
 
 The code, generated fixtures and figures are released under the [MIT license](LICENSE). Packages are used as installed and carry their own licenses: [NumPy](https://numpy.org/doc/stable/license.html), [SciPy](https://docs.scipy.org/doc/scipy/reference/index.html#license-information), and [Matplotlib](https://matplotlib.org/stable/project/license.html). No recordings or externally sourced figure assets are used.
+
+### V2 独立审查修正
+
+将端点下界向下截取到 0.48679，保留严格的不等式。绘图命令在输出前逐条核对两种延拓的 32 个不同采样点，并拒绝缺行、重行及非有限值，避免把空数据绘成有效示例。数值面板及假设判定未改变。

@@ -11,7 +11,7 @@
   "inputs_outputs": "Directed network, demand and link costs → audited equilibrium vs optimum and paradox phase diagram.",
   "project_path": "braess-court--4e0021--p02",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V2",
   "keywords": [
     "Wardrop equilibrium",
     "Braess paradox",
@@ -29,5 +29,9 @@
     "evidence/parallel.json",
     "evidence/tests.txt"
   ],
-  "review": []
+  "review": [
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/replication.md"
+  ]
 }

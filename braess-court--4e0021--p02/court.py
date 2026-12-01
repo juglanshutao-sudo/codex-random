@@ -1,5 +1,6 @@
 """Exact affine traffic assignment on small directed networks."""
 from dataclasses import dataclass
+from decimal import Decimal
 from fractions import Fraction as F
 from itertools import combinations
 from pathlib import Path
@@ -7,7 +8,7 @@ import json
 
 
 def rational(value, label):
-    if isinstance(value, bool) or not isinstance(value, (str, int, F)):
+    if isinstance(value, bool) or not isinstance(value, (str, int, F, Decimal)):
         raise ValueError(f"{label} must be an integer, rational or decimal string")
     try:
         return F(value)
@@ -32,7 +33,7 @@ def label(mapping, key):
 
 
 def read_network(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"), parse_float=str)
+    return json.loads(Path(path).read_text(encoding="utf-8"), parse_float=Decimal)
 
 
 def unpack(doc):
