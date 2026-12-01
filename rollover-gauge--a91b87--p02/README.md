@@ -39,3 +39,7 @@ diff evidence/summary.csv /tmp/rollover-reproduction/summary.csv
 ## 数据与来源
 
 示例、代码、图和合成轨迹生成器在本项目内编写。第二个例子复用 Oracle 文档中的三项数值（起读 8900、止读 500、可接受差值 9000），所选 9 分钟与 1000 刻度/分钟仅为在 API 中表达相同上限。[文献与出处](REPORT.md#资料来源)说明各来源的原有能力。此实现没有复制第三方源码、图片、真实用户抄表数据。Python 采用 PSF License，绘图依赖 matplotlib 采用 Matplotlib License。项目未另行授予项目级许可证。
+
+## 不等间隔回归
+
+V1 的独立评审分别用生成函数计数及整条轨迹穷举检查了时长不同的连续区间。将整条轨迹的随机探针保留为 `python3 -B verify_mixed.py`，可在入口参数、单位或候选公式更动后重新检查 2,500 个输入，含零速率及矛盾总量。逐类结果见 [mixed.json](evidence/mixed.json)。此项补足长期可复现的验证场景，未改变已验证的单总量公式。
