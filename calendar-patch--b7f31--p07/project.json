@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b7f31-P07",
+  "batch_id": "20261201-b7f31",
+  "slot": "P07",
+  "name": "calendar-patch",
+  "display_name": "Calendar Patch · 播客迁移清单",
+  "owner": "/root/p07",
+  "category": "C",
+  "purpose": "播客制作人定位订阅源中重发或消失的单集",
+  "main_user_action": "对照迁移前后的两个 RSS，核对身份分组与发布风险",
+  "core_mechanism": "按 RSS GUID 与 enclosure 双重身份关联两版 feed，保守隔离身份歧义和重复",
+  "project_path": "calendar-patch--b7f31--p07",
+  "inputs_outputs": "两个本地 RSS 2.0 文件输出终端清单或带来源摘要、身份链路和组内原值的 JSON",
+  "technology": "Python 3.10+ 标准库 CLI",
+  "keywords": ["podcast", "RSS", "GUID", "enclosure", "feed migration"],
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "commands": {"demo": "python3 -B calendar_patch.py examples/before.rss examples/after.rss", "test": "python3 -B -m unittest -v"},
+  "evidence": ["evidence/demo.txt", "evidence/demo.json", "evidence/stages.md", "evidence/references.md", "evidence/v1-tests.log"]
+}

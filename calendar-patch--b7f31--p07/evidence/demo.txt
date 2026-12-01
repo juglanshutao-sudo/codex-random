@@ -1,0 +1,62 @@
+播客迁移清单  |  7 → 7 集
+快照 潮汐笔记 → 潮汐笔记
+分组 unchanged 1  media-url-changed 1  guid-changed 1  old-only 1  review 1  metadata-changed 1  new-only 1
+优先核对 3 组
+
+[review] 逐条核对身份冲突或缺失的字段。
+  old:5  交汇线 北
+    GUID tide/n
+    URL  https://media.example/north.mp3
+  old:6  交汇线 南
+    GUID tide/s
+    URL  https://media.example/south.mp3
+  new:5  交汇线 北
+    GUID tide/n
+    URL  https://media.example/south.mp3
+  new:6  交汇线 南
+    GUID tide/s
+    URL  https://media.example/north.mp3
+    ! competing-identities
+    = enclosure https://media.example/north.mp3 ↔ old:5, new:6
+    = enclosure https://media.example/south.mp3 ↔ old:6, new:5
+    = guid tide/n ↔ old:5, new:5
+    = guid tide/s ↔ old:6, new:6
+
+[guid-changed] 核对旧 GUID；确认是否应在新托管平台恢复它。
+  old:3  暗流
+    GUID tide/2
+    URL  https://media.example/two.mp3
+  new:4  暗流
+    GUID host-b/2
+    URL  https://media.example/two.mp3
+    = enclosure https://media.example/two.mp3 ↔ old:3, new:4
+
+[media-url-changed] 检查新音频地址能否播放正确的节目。
+  old:2  海面以下
+    GUID tide/1
+    URL  https://media.example/one.mp3
+  new:3  海面以下
+    GUID tide/1
+    URL  https://media.example/one-remastered.mp3
+    = guid tide/1 ↔ old:2, new:3
+
+[metadata-changed] 确认标题或发布日期的编辑意图。
+  old:7  夜航
+    GUID tide/6
+    URL  https://media.example/six.mp3
+  new:1  夜航・修订版
+    GUID tide/6
+    URL  https://media.example/six.mp3
+    title: 夜航 → 夜航・修订版
+    = enclosure https://media.example/six.mp3 ↔ old:7, new:1
+    = guid tide/6 ↔ old:7, new:1
+
+[old-only] 在新源清点此集；留意历史条数上限和双键同时变化。
+  old:4  旧港
+    GUID tide/3
+    URL  https://media.example/three.mp3
+
+[new-only] 确认这是新发布的单集，或检查双键是否同时变化。
+  new:7  岸线
+    GUID tide/7
+    URL  https://media.example/seven.mp3
