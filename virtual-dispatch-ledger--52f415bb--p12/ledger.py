@@ -249,6 +249,18 @@ def save_report(path, payload):
         temp_path.unlink(missing_ok=True)
 
 
+def query_history(manifest, query):
+    """Replay declaration prefixes in isolated type universes to locate changes."""
+    actions = manifest["events"]
+    states = []
+    for n in range(len(actions)+1):
+        version = dict(manifest,events=actions[:n],queries=[query])
+        current = audit(version)["queries"][query]["outcome"]
+        if not states or current != states[-1]["outcome"]:
+            states.append(dict(event_index=n,trigger=actions[n-1] if n else None,outcome=current))
+    return dict(query=query,events_examined=len(actions),changes=states)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
@@ -259,8 +271,16 @@ def main():
     view = commands.add_parser('show', help='read a saved report')
     view.add_argument('report')
     view.add_argument('--type', dest='query_type', help='show membership and registration history')
+    trace = commands.add_parser("trace",help="locate registration events that changed one dispatch result")
+    trace.add_argument("manifest")
+    trace.add_argument("query")
     args = parser.parse_args()
     try:
+        if args.action == "trace":
+            manifest=read_json(args.manifest)
+            audit(manifest)
+            print(json.dumps(query_history(manifest,args.query),ensure_ascii=False,indent=2))
+            return
         if args.action == 'diff':
             if args.output and Path(args.output).resolve() in {Path(args.before).resolve(), Path(args.after).resolve()}:
                 raise ManifestError('output must be separate from the input manifests')

@@ -1,0 +1,47 @@
+{
+  "query": "Parcel",
+  "events_examined": 8,
+  "changes": [
+    {
+      "event_index": 0,
+      "trigger": null,
+      "outcome": {
+        "status": "default",
+        "key": "object",
+        "impl": "default",
+        "source": "built-in"
+      }
+    },
+    {
+      "event_index": 3,
+      "trigger": {
+        "kind": "virtual",
+        "class": "Parcel",
+        "abc": "Readable",
+        "source": "format-plugin"
+      },
+      "outcome": {
+        "status": "selected",
+        "key": "Readable",
+        "impl": "read_v1",
+        "source": "loader"
+      }
+    },
+    {
+      "event_index": 6,
+      "trigger": {
+        "kind": "virtual",
+        "class": "Parcel",
+        "abc": "Indexed",
+        "source": "new-catalog"
+      },
+      "outcome": {
+        "status": "ambiguous",
+        "keys": [
+          "Indexed",
+          "Readable"
+        ]
+      }
+    }
+  ]
+}
