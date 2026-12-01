@@ -1,4 +1,4 @@
-match	score	source_lang	source	target_lang	target	file	unit	tuid	source_tuv	target_tuv	unit_props	source_props	target_props	source_subflows	target_subflows
-fuzzy	0.901961	en-US	Replace the air filter.	zh-CN	更换空气滤芯。	examples/workshop.tmx	2	filter-8	1	2	"[{""type"":""document"",""value"":""service/airflow.md""}]"	[]	[]	[]	[]
-fuzzy	0.68	en-US	Remove the air filter.	zh-CN	拆下空气滤芯。	examples/workshop.tmx	1	filter-7	2	1	"[{""type"":""document"",""value"":""service/airflow.md""}]"	[]	[]	[]	[]
-fuzzy	0.666667	en-US	Replace the intake filter.	zh-CN	更换进气滤芯。	examples/workshop.tmx	3	filter-9	1	2	"[{""type"":""document"",""value"":""service/intake.md""}]"	[]	[]	[]	[]
+match	score	source_lang	source	target_lang	target	file	unit	tuid	source_tuv	target_tuv	unit_props	source_props	target_props	source_subflows	target_subflows	hit_flow	hit_subflow	hit_text
+fuzzy	0.901961	en-US	Replace the air filter.	zh-CN	更换空气滤芯。	examples/workshop.tmx	2	filter-8	1	2	"[{""type"":""document"",""value"":""service/airflow.md""}]"	[]	[]	[]	[]	main		Replace the air filter.
+fuzzy	0.68	en-US	Remove the air filter.	zh-CN	拆下空气滤芯。	examples/workshop.tmx	1	filter-7	2	1	"[{""type"":""document"",""value"":""service/airflow.md""}]"	[]	[]	[]	[]	main		Remove the air filter.
+fuzzy	0.666667	en-US	Replace the intake filter.	zh-CN	更换进气滤芯。	examples/workshop.tmx	3	filter-9	1	2	"[{""type"":""document"",""value"":""service/intake.md""}]"	[]	[]	[]	[]	main		Replace the intake filter.

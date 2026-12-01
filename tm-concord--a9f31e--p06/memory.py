@@ -30,8 +30,16 @@ def visible(node):
 
 
 def props(node):
-    return [{'type': prop.get('type', ''), 'value': ''.join(prop.itertext())}
-            for prop in children(node, 'prop')]
+    result = []
+    for prop in children(node, 'prop'):
+        item = {'type': prop.get('type', ''), 'value': ''.join(prop.itertext())}
+        lang = prop.get(LANG, prop.get('lang'))
+        if lang is not None:
+            item['lang'] = lang
+        if 'o-encoding' in prop.attrib:
+            item['o-encoding'] = prop.get('o-encoding')
+        result.append(item)
+    return result
 
 
 @dataclass
@@ -51,9 +59,10 @@ def variants(unit, stats):
         if not lang or seg is None:
             continue
         text = visible(seg).strip()
-        if text:
+        subflows = [visible(n) for n in seg.iter() if local(n.tag) == 'sub']
+        if text or any(value.strip() for value in subflows):
             yield {'index': index, 'lang': lang, 'text': text,
-                   'subflows': [visible(n) for n in seg.iter() if local(n.tag) == 'sub'],
+                   'subflows': subflows,
                    'props': props(item)}
 
 
