@@ -98,3 +98,15 @@ class Witnesses(unittest.TestCase):
                 self.assertEqual(minors_oracle(matrix, 4, p), int(row["field_rank"]))
                 checked += 1
         self.assertEqual(checked, 144)
+
+
+class FieldDependence(unittest.TestCase):
+    def test_binary_full_pattern_cannot_reach_matching_bound(self):
+        from itertools import product
+        ranks = set()
+        for a, b, c, d in product(range(1, 2), repeat=4):
+            report = analyze([[a, b], [c, d]], 2, 2)
+            verify(report)
+            self.assertEqual(report["structural_rank"], 2)
+            ranks.add(report["field_rank"])
+        self.assertEqual(ranks, {1})

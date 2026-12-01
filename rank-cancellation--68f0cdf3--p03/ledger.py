@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
+from cycles import run_cycles
 from rank import analyze, verify
 from study import run_study
 
@@ -21,9 +22,14 @@ def run():
     check.add_argument("file", type=Path)
     study = sub.add_parser("study", help="write the predeclared data and results")
     study.add_argument("--out", type=Path, required=True)
+    cycles = sub.add_parser("cycles", help="enumerate all distinct matrices in the cycle panel")
+    cycles.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
-        if args.action == "study":
+        if args.action == "cycles":
+            groups = run_cycles(args.out)
+            print(f"{len(groups)} groups, {sum(r['distinct'] for r in groups)} assignments")
+        elif args.action == "study":
             result = run_study(args.out)
             print(json.dumps({k: result[k] for k in ("H1", "H2", "control")}))
         elif args.action == "analyze":
