@@ -339,6 +339,21 @@
     "path": "cadence-ribbon--a83f6b--p12"
   },
   {
+    "title": "双岸播棋",
+    "summary": "在双岸播棋中连续行棋、吃子和收官，与搜索对手竞技",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "cairn-pass--c792--p15/project.json",
+    "source_sha256": "bd8097bc040503e975eb34b4c8b0169179ad5ef7848f9052c406d6bf31fa58e7",
+    "project_id": "20261201-c79237b0b4-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P15-review.md",
+    "demo": "evidence/match.txt",
+    "run": "python3 play.py --replay evidence/match.json",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "cairn-pass--c792--p15"
+  },
+  {
     "title": "Calendar Fold",
     "summary": "用时区规则进行双向映射、区间扫描和确定实例导出",
     "category": "C",
@@ -547,6 +562,21 @@
     "path": "choir-rehearsal--2791--p06"
   },
   {
+    "title": "引文核对簿",
+    "summary": "逐个核对 Pandoc 引文节点和 CSL 书目，导出投稿子集",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "citation-hop--c792--p06/project.json",
+    "source_sha256": "4e754a6e4cd2c9458262f6776e182eadfe7b57f24905a0d677bba64c68e2f45d",
+    "project_id": "20261201-c79237b0b4-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P06-review.md",
+    "demo": "evidence/submission.json",
+    "run": "python3 citation_hop.py samples/manuscript.json samples/reconciled.json --strict-unused",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "citation-hop--c792--p06"
+  },
+  {
     "title": "Clause Court",
     "summary": "分支传播解 SAT，并以删除检验构成子集极小矛盾核及逐条移除的可满足见证",
     "category": "G",
@@ -717,6 +747,21 @@
     "run": "python contact_garden.py --seed ebb-tide --count 3 --out my-edition",
     "batch_id": "20261201-1cb6b284",
     "path": "contact-garden--1cb6--p11"
+  },
+  {
+    "title": "定向分段成绩台",
+    "summary": "按定向比赛控制点的实际访问次序计算分段成绩",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "control-splits--c792--p07/project.json",
+    "source_sha256": "d4ac5e0d16ff0e6b65d3635e32c20c069907bf57b6c169a7a5f4c82395a876d1",
+    "project_id": "20261201-c79237b0b4-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P07-review.md",
+    "demo": "evidence/pine-duel.txt",
+    "run": "python3 splits.py examples/pine-hollow.xml --duel C1/P3/R1 C1/P1/R1",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "control-splits--c792--p07"
   },
   {
     "title": "Cord Exchange",
@@ -1742,6 +1787,21 @@
     "path": "ical-exception-desk--33bd978d--p07"
   },
   {
+    "title": "冰窖选块",
+    "summary": "在会融化的冰市选相邻冰块，完成订单，与船长争分",
+    "category": "B",
+    "status": "研发与独立复验通过",
+    "source": "icehouse-draft--c792--p09/project.json",
+    "source_sha256": "34e94142c189a4aa8be821fdf61a771c3cc22b3ed74715c666abbfdaeb3d4200",
+    "project_id": "20261201-c79237b0b4-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P09-review.md",
+    "demo": "evidence/desktop-v3.png",
+    "run": "python3 serve.py --port 8099",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "icehouse-draft--c792--p09"
+  },
+  {
     "title": "ideal-witness",
     "summary": "有理数二元多项式的Buchberger完备化同步追踪生成元组合，检验标准余式及乘子",
     "category": "G",
@@ -2030,6 +2090,21 @@
     "path": "knot-cabinet--993475da--p10"
   },
   {
+    "title": "纸边迷宫工坊",
+    "summary": "把可解迷宫绕在书页四边，打印题纸和对位答案",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "knot-margin--c792--p11/project.json",
+    "source_sha256": "e48f198a8863217bc2478bd26198126e9510d652f4d5a28229d23d6fcb4be7b4",
+    "project_id": "20261201-c79237b0b4-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P11-review.md",
+    "demo": "samples/a5/border.pdf",
+    "run": "python3 knot_margin.py my-leaf --recipe samples/a5/edition.json",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "knot-margin--c792--p11"
+  },
+  {
     "title": "标注交换图谱",
     "summary": "矩形冲突图、1换2局部搜索、分支限界预言机",
     "category": "F",
@@ -2188,6 +2263,21 @@
     "path": "lead-tail--8e47ad13--p01"
   },
   {
+    "title": "景深随身卡",
+    "summary": "按实际放大与观看条件制作景深卡，标出近远界和无穷远",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "lens-contact--c792--p16/project.json",
+    "source_sha256": "f9a8ff7effee05c65ff6acaa6b1acb8703e23733e51f4891681f8ab2d760d5bc",
+    "project_id": "20261201-c79237b0b4-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P16-review.md",
+    "demo": "evidence/ridge.pdf",
+    "run": "python3 focus.py examples/ridge.json --pdf my-card.pdf",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "lens-contact--c792--p16"
+  },
+  {
     "title": "柱镜校样台",
     "summary": "亚像素栅距与相位驱动的列采样，分离视角重读校验",
     "category": "D",
@@ -2239,6 +2329,21 @@
     "source": "light-post/README.md",
     "source_sha256": "4430747658e7eeb78e5fb1d1174680b39dc0670e6fca9a3b052ed846000a5f16",
     "path": "light-post"
+  },
+  {
+    "title": "多态类型推演台",
+    "summary": "推断多态 let 表达式的主类型，定位施加冲突约束的先前表达式",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "lineage-type--c792--p12/project.json",
+    "source_sha256": "cec3c6de3bfd7c197b2cec0da7e8e92efa418aa108f3faff91bdec2dc424276e",
+    "project_id": "20261201-c79237b0b4-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P12-review.md",
+    "demo": "evidence/v3-validation.txt",
+    "run": "python3 lineage.py examples/composition.lin",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "lineage-type--c792--p12"
   },
   {
     "title": "水阶庭园",
@@ -2876,6 +2981,21 @@
     "run": "python bench.py case 0x1.fffffffe00000p-1 0x1.0p-48",
     "batch_id": "20261201-f33702",
     "path": "periapsis-bench--f33702--p04"
+  },
+  {
+    "title": "谱峰之格",
+    "summary": "从有限窗频谱估计非整格单音，并测量邻频干扰",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "phase-ballot--c792--p02/project.json",
+    "source_sha256": "a939ca58e15ade252d2762b1ee360166069caaca4e7ce4aef38d1e8652385d0b",
+    "project_id": "20261201-c79237b0b4-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P02-method.md",
+    "demo": "evidence/paired-errors.png",
+    "run": "python3 ballot.py frame unresolved 0 0",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "phase-ballot--c792--p02"
   },
   {
     "title": "异拍谱",
@@ -3928,6 +4048,21 @@
     "path": "rain-order--e9485e--p03"
   },
   {
+    "title": "边际校准实验台",
+    "summary": "按已知边际校准列联表，给未识别的单元格求锐界",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "raking-bench--c792--p01/project.json",
+    "source_sha256": "767b0c9d44b6e98d2f53ca06bd42d372dba42b9ee5736cae57aa53d3d17dc5bf",
+    "project_id": "20261201-c79237b0b4-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P01-method.md",
+    "demo": "evidence/v3-bounds.json",
+    "run": "python3 bench.py bounds examples/identified.json",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "raking-bench--c792--p01"
+  },
+  {
     "title": "上升沿之后",
     "summary": "比较瞬时阶跃与有限斜坡卷积核恢复 Maxwell 支路权重",
     "category": "F",
@@ -3941,6 +4076,21 @@
     "run": "python study.py --help",
     "batch_id": "20261201-228c491e5f",
     "path": "ramp-relaxation--228c491e5f--p04"
+  },
+  {
+    "title": "媒体字节计划",
+    "summary": "把 HLS 的逻辑段还原为可校验的本地字节范围",
+    "category": "C",
+    "status": "研发与独立复验通过",
+    "source": "range-reel--c792--p08/project.json",
+    "source_sha256": "37a7e78821eb1b3aa28978a302dca25e9fe43f6400d9e4f64d4e26c4c6389985",
+    "project_id": "20261201-c79237b0b4-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P08-review.md",
+    "demo": "evidence/incident-72/plan.json",
+    "run": "python3 range_reel.py verify demo/rundown.m3u8 evidence/incident-72 --sequence 72",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "range-reel--c792--p08"
   },
   {
     "title": "图幅落界",
@@ -4010,6 +4160,21 @@
     "run": "python3 reciprocal.py examples/A.log examples/B.log examples/C.log",
     "batch_id": "20261202-a83f6b",
     "path": "reciprocal-log--a83f6b--p07"
+  },
+  {
+    "title": "词界学徒",
+    "summary": "从带词界语料训练分词器，显示多种读法，接受并重放纠正",
+    "category": "E",
+    "status": "研发与独立复验通过",
+    "source": "reed-lattice--c792--p14/project.json",
+    "source_sha256": "23190de7ce39ddcbf3ffb59040c30f8bbeae19ccb7701ee98da6757f48f9a394",
+    "project_id": "20261201-c79237b0b4-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P14-review.md",
+    "demo": "evidence/heldout.json",
+    "run": "python3 reed.py inspect evidence/workshop.model.json sealamp -k 3",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "reed-lattice--c792--p14"
   },
   {
     "title": "Reed Map · 双力度口琴",
@@ -5118,6 +5283,21 @@
     "path": "sun-dial-drift--fen--p01"
   },
   {
+    "title": "日晷钟鸣",
+    "summary": "由三个质数周期编成铜钟卡农，可分声部试听",
+    "category": "A",
+    "status": "研发与独立复验通过",
+    "source": "sundial-choir--c792--p10/project.json",
+    "source_sha256": "c9c6da45c3a1b0a365fe680829b67d3943fc3b6d0d9e1719514412c6db4326c8",
+    "project_id": "20261201-c79237b0b4-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P10-review.md",
+    "demo": "recording/listen.mp3",
+    "run": "python3 sundial.py --stems --out my-edition",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "sundial-choir--c792--p10"
+  },
+  {
     "title": "暮航 · 追着日落飞",
     "summary": "黄昏起飞，沿同一条纬线向西飞，能比留在出发地的人多看到多久的太阳？这款中文模拟器把舷窗景色、世界昼夜地图和两条太阳高度曲线放在同一条回放时间轴上。你可以调整城市、日期、起飞时刻、飞行方向、地速和时长。",
     "category": "历史",
@@ -5610,6 +5790,21 @@
     "path": "turning-mill--f33702--p12"
   },
   {
+    "title": "分流转盘实验台",
+    "summary": "用转盘边序控制粒子分流，与精确吸收概率比较",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "turnstile-bench--c792--p04/project.json",
+    "source_sha256": "a7fc5179f8393de8c516c232da10cb86e50058e1bf3cfefbceee9c14990c877d",
+    "project_id": "20261201-c79237b0b4-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P04-method.md",
+    "demo": "evidence/finite-budgets.png",
+    "run": "python3 exact.py oracle gate --moves 16",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "turnstile-bench--c792--p04"
+  },
+  {
     "title": "Twist Domino",
     "summary": "Draft oriented double-ended domino ribbons to extend paired lanes; the final twisted seam cross-matches lane values, with limited swaps and a searched opponent",
     "category": "B",
@@ -5710,6 +5905,21 @@
     "path": "urn-collision--fen--p04"
   },
   {
+    "title": "配对抽样实验室",
+    "summary": "为共同抽样的两种离散分布求一致概率与估计方差的权衡",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "urn-coupling--c792--p03/project.json",
+    "source_sha256": "2b77f966fc50532b7d0e43463871c416ee9a6685ed17283a0fbc9dbe547c4432",
+    "project_id": "20261201-c79237b0b4-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P03-method.md",
+    "demo": "evidence/frontier-middle.json",
+    "run": "python3 urn.py frontier --agreement 1/10",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "urn-coupling--c792--p03"
+  },
+  {
     "title": "Variant Folio · 见证读本与校勘表",
     "summary": "解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本",
     "category": "C",
@@ -5753,6 +5963,21 @@
     "run": "python replay.py examples/on-call.json",
     "batch_id": "20261201-d87c50",
     "path": "version-weir--d87c50--p15"
+  },
+  {
+    "title": "公平分物账本",
+    "summary": "通过消除嫉妒环分配不可分物品，逐对验证 EF1 见证",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "vessel-divvy--c792--p13/project.json",
+    "source_sha256": "39e21b83af80d069c8d1ad1d3d6cf51de0c45a6b88f75cda01454774e6a39569",
+    "project_id": "20261201-c79237b0b4-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P13-review.md",
+    "demo": "examples/expedition.replay.txt",
+    "run": "python3 divvy.py verify examples/expedition.json examples/expedition.cert.json",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "vessel-divvy--c792--p13"
   },
   {
     "title": "虚拟分派迁移台",
@@ -5863,5 +6088,20 @@
     "run": "见 README 的复现命令",
     "batch_id": "20261201-f032a235",
     "path": "whisper-table--f032a235--p09"
+  },
+  {
+    "title": "色池试织 · Pooling Swatch",
+    "summary": "由段染纱的色段长度预测针织配色，反推耗线区间",
+    "category": "D",
+    "status": "研发与独立复验通过",
+    "source": "yarn-grade--c792--p05/project.json",
+    "source_sha256": "16315bf81214ee993d5688969217d459399cd819a419c4c90c1f2dcaec18183a",
+    "project_id": "20261201-c79237b0b4-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-c79237b0b4/reviews/P05-review.md",
+    "demo": "evidence/heather-chart.svg",
+    "run": "python3 pooling.py plan examples/heather.json",
+    "batch_id": "20261201-c79237b0b4",
+    "path": "yarn-grade--c792--p05"
   }
 ]
