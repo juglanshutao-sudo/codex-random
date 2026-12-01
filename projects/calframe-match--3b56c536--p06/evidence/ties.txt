@@ -1,0 +1,36 @@
+CALFRAME MATCH   READY
+3 of 3 lights covered   |   6 classified masters   |   West RC8 / CCD-A example
+Required: dark, flat, bias. Dark limits: ±0.1 s, ±1 °C.
+Candidate distance = |Δexposure| / exposure limit + |Δtemperature| / temperature limit.
+Exact constraints contribute zero. Equal best scores retain every candidate.
+
+COVERED  sample/lights/night-1/L001.fits
+  dark   assigned  sample/masters/common/M002.fits
+           score 0   sample/masters/common/M002.fits
+           mismatch: sample/masters/repaired/M006.fits — exposure_s 60 vs 120 (delta 60, limit 0.1)
+           mismatch: sample/masters/tie/M008.fits — exposure_s 60 vs 120 (delta 60, limit 0.1)
+  flat   assigned  sample/masters/common/M003.fits
+           score 0   sample/masters/common/M003.fits
+           mismatch: sample/masters/repaired/M007.fits — filter R vs B
+  bias   assigned  sample/masters/common/M001.fits
+           score 0   sample/masters/common/M001.fits
+COVERED  sample/lights/night-2/L002.fit
+  dark   tie       sample/masters/repaired/M006.fits, sample/masters/tie/M008.fits
+           mismatch: sample/masters/common/M002.fits — exposure_s 120 vs 60 (delta 60, limit 0.1)
+           score 0   sample/masters/repaired/M006.fits
+           score 0   sample/masters/tie/M008.fits
+  flat   assigned  sample/masters/repaired/M007.fits
+           mismatch: sample/masters/common/M003.fits — filter B vs R
+           score 0   sample/masters/repaired/M007.fits
+  bias   assigned  sample/masters/common/M001.fits
+           score 0   sample/masters/common/M001.fits
+COVERED  sample/lights/night-2/L003.fts
+  dark   tie       sample/masters/repaired/M006.fits, sample/masters/tie/M008.fits
+           mismatch: sample/masters/common/M002.fits — exposure_s 120 vs 60 (delta 60, limit 0.1)
+           score 0   sample/masters/repaired/M006.fits
+           score 0   sample/masters/tie/M008.fits
+  flat   assigned  sample/masters/repaired/M007.fits
+           mismatch: sample/masters/common/M003.fits — filter B vs R
+           score 0   sample/masters/repaired/M007.fits
+  bias   assigned  sample/masters/common/M001.fits
+           score 0   sample/masters/common/M001.fits

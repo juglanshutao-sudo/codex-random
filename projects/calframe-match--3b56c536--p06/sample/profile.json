@@ -1,0 +1,17 @@
+{
+  "name": "West RC8 / CCD-A example",
+  "unknown_labels": ["UNKNOWN", "UNDEFINED", "N/A", "NONE", "?"],
+  "required": ["dark", "flat", "bias"],
+  "aliases": {
+    "kind": ["IMAGETYP", "FRAME"],
+    "detector": ["INSTRUME", "CAMERA"],
+    "bin_x": ["XBINNING"], "bin_y": ["YBINNING"],
+    "gain": ["GAIN"], "offset": ["OFFSET"],
+    "filter": ["FILTER", "FILTERID"], "train": ["OPTTRAIN"],
+    "exposure_s": ["EXPTIME", "EXPOSURE"], "temperature_C": ["CCD-TEMP", "SENSOR-T"]
+  },
+  "units": {"EXPTIME":"s", "EXPOSURE":"s", "CCD-TEMP":"C", "SENSOR-T":"C"},
+  "types": {"LIGHT FRAME":"light", "LIGHT":"light", "MASTER DARK":"dark", "MASTER FLAT":"flat", "MASTER BIAS":"bias"},
+  "filters": {"R":"R", "RED":"R", "B":"B", "BLUE":"B"},
+  "tolerances": {"exposure_s": 0.1, "temperature_C": 1}
+}
