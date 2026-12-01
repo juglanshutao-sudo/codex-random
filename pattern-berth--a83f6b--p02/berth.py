@@ -1,9 +1,9 @@
 """Pattern Berth command line entry point."""
 import argparse
 import json
-import sys
 from pathlib import Path
 
+from ablation import run_ablation
 from packing import audit, replay, reserve_rate
 from study import MIXES, ORDERS, run_study, scenario, write_trace
 
@@ -49,6 +49,8 @@ def main():
     subs = parser.add_subparsers(dest="command", required=True)
     experiment = subs.add_parser("study", help="rerun the 256 preregistered paired cases")
     experiment.add_argument("--out", required=True, type=Path, help="new result directory")
+    control = subs.add_parser("ablate", help="compare history-derived rates with a fixed rate of one")
+    control.add_argument("--out", required=True, type=Path, help="new result directory")
     demo = subs.add_parser("replay", help="inspect irreversible per-item allocations")
     demo.add_argument("--input", type=Path, help='JSON with "history" and "stream" arrays')
     demo.add_argument("--seed", type=int)
@@ -61,6 +63,8 @@ def main():
     try:
         if args.command == "study":
             print(f"256 paired cases written to {run_study(args.out)}")
+        elif args.command == "ablate":
+            print(f"256 paired controls written to {run_ablation(args.out)}")
         else:
             display(args)
     except (ValueError, OSError) as error:

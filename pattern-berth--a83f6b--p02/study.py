@@ -1,5 +1,6 @@
 """Frozen paired experiment and deterministic result files."""
 import csv
+from contextlib import contextmanager
 import hashlib
 import math
 import random
@@ -132,23 +133,29 @@ def table(path, rows):
         writer.writerows(rows)
 
 
-def run_study(out):
+@contextmanager
+def result_directory(out):
     out = Path(out)
     if out.exists():
         raise ValueError(f"choose a new output directory; already exists: {out}")
     if not out.parent.is_dir():
         raise ValueError(f"output parent does not exist: {out.parent}")
-    rows = [run_case(seed, mix, order) for seed in range(32) for mix in MIXES for order in ORDERS]
-    summary = summarize(rows)
-    worst = min(rows, key=lambda r: r["delta_per_100"])
-    history, stream = scenario(worst["seed"], worst["p_large"], worst["order"])
     with tempfile.TemporaryDirectory(prefix=".berth-", dir=out.parent) as tmp:
         staged = Path(tmp) / "run"
         staged.mkdir()
+        yield staged
+        staged.rename(out)
+
+
+def run_study(out):
+    with result_directory(out) as staged:
+        rows = [run_case(seed, mix, order) for seed in range(32) for mix in MIXES for order in ORDERS]
+        summary = summarize(rows)
+        worst = min(rows, key=lambda r: r["delta_per_100"])
+        history, stream = scenario(worst["seed"], worst["p_large"], worst["order"])
         table(staged / "raw.csv", rows)
         table(staged / "summary.csv", summary)
         with (staged / "worst.csv").open("w", encoding="utf-8", newline="") as file:
             write_trace(file, replay(history, stream))
         (staged / "report.md").write_text(report(summary, worst), encoding="utf-8")
-        staged.rename(out)
     return out
