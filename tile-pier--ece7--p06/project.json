@@ -1,0 +1,15 @@
+{
+  "project_id": "20261201-ece7f16465-P06",
+  "title": "瓦片验界",
+  "category": "C",
+  "purpose": "离线地图制作者从 MBTiles 提取有出处的瓦片并核对覆盖",
+  "main_user_action": "指定缩放层级与经纬范围，核对缺瓦、提取 XYZ 瓦片和来源清单",
+  "core_mechanism": "Web Mercator 边界二分定位、TMS 行号转换与稀疏空档矩形分解",
+  "keywords": ["MBTiles", "SQLite", "XYZ", "反经线", "离线地图", "覆盖验收"],
+  "path": "tile-pier--ece7--p06",
+  "status": "v1_awaiting_independent_review",
+  "version": "V1",
+  "run": "python3 tilepier.py extract examples/dateline.mbtiles survey -z 2 -z 3 --bbox 170 -10 -170 10",
+  "review": "独立评审待进行",
+  "evidence": ["examples/output/summary.json", "evidence/references.md", "evidence/iterations.md", "evidence/v0.txt", "evidence/tests-v1.txt", "evidence/gdal-v1.txt"]
+}
