@@ -81,13 +81,27 @@ def register(name, items):
         fail(f"invalid or duplicate name {name!r}")
 
 
+def tunings(value, motif):
+    pitches = {}
+    for item in value.split(","):
+        idx, sep, name = item.partition(":")
+        if not sep or not re.fullmatch(r"[1-9][0-9]{0,8}", idx):
+            fail("tune target must be a source token number and pitch (e.g. 3:F#4)")
+        index = int(idx)
+        if index > len(motif) or motif[index-1][0] is None or index in pitches:
+            fail(f"tune target {index} is missing, a rest, or repeated")
+        pitches[index] = pitch(name)
+    return pitches
+
+
 def realize(voice, motif, words, line):
-    params = options(words[5:], {"reverse", "invert", "shift", "stretch", "velocity"})
+    params = options(words[5:], {"reverse", "invert", "shift", "stretch", "velocity", "tune"})
     start = ratio(words[4], True)
     stretch = ratio(params.get("stretch", "1"))
     shift = integer(params.get("shift", "0"), -127, 127, "shift")
     axis = pitch(params["invert"]) if "invert" in params else None
     velocity = integer(params.get("velocity", str(voice["velocity"])), 1, 127, "velocity")
+    edits = tunings(params["tune"], motif) if "tune" in params else {}
     tokens = list(enumerate(motif, 1))
     if "reverse" in params:
         tokens.reverse()
@@ -97,6 +111,7 @@ def realize(voice, motif, words, line):
         on, off = tick(now), tick(now + duration * stretch)
         if key is not None:
             note = (2 * axis - key if axis is not None else key) + shift
+            note = edits.get(index, note)
             if not 0 <= note <= 127:
                 fail(f"motif token {index} transformed to {note}, outside MIDI 0..127")
             notes.append(dict(on=on, off=off, pitch=note, velocity=velocity, token=index, line=line))
@@ -214,8 +229,9 @@ def midi_bytes(score):
 
 
 def save_bundle(source, path):
-    score = compile_score(source)
-    parts = {"score.fug": source.encode(), "score.mid": midi_bytes(score),
+    source_bytes = source.encode("utf-8") if isinstance(source, str) else source
+    score = compile_score(source_bytes.decode("utf-8-sig"))
+    parts = {"score.fug": source_bytes, "score.mid": midi_bytes(score),
              "events.json": (json.dumps(score, ensure_ascii=False, indent=2) + "\n").encode()}
     # The ZIP is the publication unit: readers see the old or the new complete set.
     with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".fugue-", delete=False) as f:
@@ -239,7 +255,7 @@ def main():
     try:
         if args.output.suffix.lower() != ".zip" or args.output.resolve() == args.source.resolve():
             fail("use a separate .zip destination")
-        score = save_bundle(args.source.read_text(encoding="utf-8"), args.output)
+        score = save_bundle(args.source.read_bytes(), args.output)
         total = sum(len(v["notes"]) for v in score["voices"])
         print(f"{score['title']} | {len(score['voices'])} voices | {total} notes | {score['end']} ticks")
     except (ValueError, OSError) as error:
