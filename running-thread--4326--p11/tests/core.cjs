@@ -38,3 +38,34 @@ const m=analyze(presets[0]);
 assert.match(paper(m),/width="210mm" height="297mm"/);
 assert.match(paper(m),/h50/);
 console.log(`3 个手算边界通过；${cases} 组针谱独立回读、平面图欧拉特征对照通过；输入与 A4 单位检查通过。`);
+const {instruction}=require("../engine.js");
+let checked=0;
+for(const h of [2,3,4]) for(const w of [2,3,4]){
+  for(let n=0;n<2**(h+w);n++){
+    const s=n.toString(2).padStart(h+w,"0"), m=analyze(mini(s.slice(0,h),s.slice(h)));
+    const lines=schedule(m,"alternate").split("\n").filter(l=>/^[HV]\d/.test(l));
+    const found=[];
+    for (const line of lines) {
+      const [label,body]=line.split(" | "), index=Number(label.slice(1));
+      let previous=index%2 ? Infinity : -Infinity;
+      for(const [,sa,sb] of body.matchAll(/(\d+)-(\d+)/g)){
+        const a=Number(sa), b=Number(sb);
+        assert.equal(b-a,index%2 ? -1 : 1);
+        assert(index%2 ? a<previous : a>previous);
+        previous=a;
+        const low=Math.min(a,b),high=Math.max(a,b);
+        found.push(label[0]==="H"?[low,index,high,index]:[index,low,index,high]);
+      }
+    }
+    assert.deepEqual(found.map(String).sort(),m.stitches.map(String).sort());
+    checked++;
+  }
+}
+assert.throws(()=>instruction({line:0,spans:[]},"other"));
+console.log(`${checked} 组往返施工 TXT 独立回读，奇数道出针→入针倒序、单调性与全部正面针位置通过。`);
+
+for (const code of [1,10,0xd800,0xfffe,0xffff])
+  assert.throws(()=>analyze({...presets[0],name:"手帕"+String.fromCharCode(code)+"样稿"}));
+assert.throws(()=>analyze({...presets[0],name:"蓝".repeat(41)}));
+assert.doesNotThrow(()=>analyze({...presets[0],name:"蓝".repeat(40)}));
+console.log("名称 XML 非法码点、配对失效的代理项与 40/41 字边界验证通过。");

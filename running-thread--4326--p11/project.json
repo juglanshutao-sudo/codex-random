@@ -16,8 +16,8 @@
     "平面格区",
     "实尺寸印版"
   ],
-  "version": "V1",
-  "status": "可独立评审",
+  "version": "V3",
+  "status": "待独立复验",
   "run": "python3 -m http.server 4411 --bind 127.0.0.1",
   "demo": "index.html",
   "exploration": false,
@@ -27,7 +27,14 @@
     "evidence/desktop.png",
     "evidence/mobile.png",
     "fixtures/handkerchief.svg",
-    "fixtures/handkerchief.txt"
+    "fixtures/handkerchief.txt",
+    "evidence/mobile-edit.png",
+    "evidence/return-route.png",
+    "evidence/v3-core.txt",
+    "evidence/v3-print.txt"
   ],
-  "independent_reviews": []
+  "independent_reviews": [
+    "../_lab/batches/20261201-43268cd3/reviews/P11-visual.md",
+    "../_lab/batches/20261201-43268cd3/reviews/P11-review.md"
+  ]
 }

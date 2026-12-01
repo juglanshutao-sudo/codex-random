@@ -58,6 +58,8 @@ python lantern.py render evidence/edition --labels fixtures/editor-labels.json >
 
 **一个会误导编辑的结果。** 第 83 篇专论陪审制度，其首段含有州法、宪制和审判词汇。模型把它投到“联邦与州的权限”（43.4%），已知词覆盖 68.9%，残差 0.982。第二段最高份额只有 31.1%，残差 0.994。本例显示自动标题的遗漏，应当回读原语境并由编辑定题。[十段原文](fixtures/unseen.jsonl) · [重开模型后的逐段归属](evidence/new-projections.jsonl)
 
+对相同的留出段，换三个随机初值并对齐可交换主题后，首选主题的一致率为 65.1%–80.1%。暂移 13 篇训练文章后降至 59.6%。其中主题 5 很稳定，主题 3 需要重新审读。[重训稳定性审计](docs/stability.md)
+
 ## 研发与验证
 
 - [V0/V1 阶段与复现命令](docs/iterations.md)

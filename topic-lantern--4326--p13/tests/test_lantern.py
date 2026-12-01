@@ -2,6 +2,8 @@ import copy
 import gzip
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -37,6 +39,11 @@ class LanternTests(unittest.TestCase):
             self.assertAlmostEqual(got["residual"], projected["residual"])
             self.assertAlmostEqual(sum(got["shares"]), 1)
         cards = json.loads((EDITION/"cards.json").read_text())
+        for labels, index in [(EDITION/"labels.json", EDITION/"index.md"),
+                              (ROOT/"fixtures/editor-labels.json", ROOT/"evidence/editor-index.md")]:
+            rendered = render(cards, json.loads(labels.read_text()))
+            self.assertEqual(rendered.encode("utf-8"), index.read_bytes())
+            self.assertFalse(rendered.endswith("\n\n"))
         original = {r["id"]:r for r in data if r["split"] == "train"}
         for card in cards["topics"]:
             for p in card["representatives"]:
@@ -100,6 +107,31 @@ class LanternTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 train(path,Path(tmp)/"out",6,5)
             self.assertFalse((Path(tmp)/"out").exists())
+
+    def test_cli_errors_and_recovery(self):
+        def cli(*args):
+            return subprocess.run([sys.executable, str(ROOT/"lantern.py"), *args],
+                                  capture_output=True, text=True)
+
+        with TemporaryDirectory() as tmp:
+            corrupt = Path(tmp)/"broken.gz"
+            raw = bytearray((EDITION/"model.json.gz").read_bytes())
+            raw[10] ^= 0x80
+            corrupt.write_bytes(raw)
+            labels = Path(tmp)/"labels.json"
+            labels.write_text("[]")
+            for run, message in [(cli("predict",corrupt,"--text","senate"),"damaged compressed JSON"),
+                                 (cli("render",EDITION,"--labels",labels),"JSON object")]:
+                self.assertNotEqual(run.returncode,0)
+                self.assertEqual(run.stdout,"")
+                self.assertIn(message,run.stderr)
+                self.assertNotIn("Traceback",run.stderr)
+            run = cli("render",EDITION,"--labels",ROOT/"fixtures/editor-labels.json")
+            self.assertEqual(run.returncode,0,run.stderr)
+            self.assertEqual(run.stdout.encode(),(ROOT/"evidence/editor-index.md").read_bytes())
+            run = cli("predict",EDITION/"model.json.gz","--text","senate appointment")
+            self.assertEqual(run.returncode,0,run.stderr)
+            self.assertEqual(json.loads(run.stdout)["status"],"assigned")
 
     def test_corrupt_model(self):
         m = Model.load(EDITION/"model.json.gz")

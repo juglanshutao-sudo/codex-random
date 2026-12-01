@@ -12,6 +12,7 @@ import shutil
 import sys
 import tempfile
 import warnings
+import zlib
 
 import numpy as np
 from scipy.optimize import nnls
@@ -114,7 +115,11 @@ class Model:
 
     @classmethod
     def load(cls, path):
-        data = json.loads(gzip.decompress(path.read_bytes()))
+        raw = path.read_bytes()
+        try:
+            data = json.loads(gzip.decompress(raw))
+        except (gzip.BadGzipFile, EOFError, zlib.error, ValueError) as exc:
+            raise ValueError(f"{path.name}: invalid or damaged compressed JSON model") from exc
         if not isinstance(data, dict) or "model" not in data or data.get("sha256") != model_id(data["model"]):
             raise ValueError("model integrity check failed")
         return cls(data["model"])
@@ -177,6 +182,8 @@ def card_set(model, training, projections):
 
 
 def render(cards, labels):
+    if not isinstance(labels, dict):
+        raise ValueError("labels file must contain a JSON object")
     if labels.get("model_sha256") != cards["model_sha256"]:
         raise ValueError("labels belong to another model")
     names = labels.get("labels")
@@ -295,7 +302,7 @@ def main():
             print(json.dumps(model.project(rec), ensure_ascii=False, allow_nan=False))
     else:
         labels = args.labels or args.run / "labels.json"
-        print(render(json.loads((args.run/"cards.json").read_text(encoding="utf-8")),
+        sys.stdout.write(render(json.loads((args.run/"cards.json").read_text(encoding="utf-8")),
                      json.loads(labels.read_text(encoding="utf-8"))))
 
 
