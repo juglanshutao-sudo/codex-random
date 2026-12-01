@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P07",
+  "slot": "P07",
+  "name": "双口测量单",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-43268cd3/P07/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 311,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "射频测量档案维护者",
+  "main_user_action": "把两端口 Touchstone 测量读为统一复数散射参数，查回损和互易偏差",
+  "core_mechanism": "按 Touchstone v1 两端口特殊列序和 RI/MA/DB 表示转换，逐频求有意义的质量指标",
+  "inputs_outputs": "s2p 数据→规范化矩阵、逐频 CSV、异常见证",
+  "distinct_from_related_projects": [
+    "序号181已覆盖踏板释放，本项读仪器网络分析测量，与99直流电阻网络不同"
+  ],
+  "project_path": "port-paper--4326--p07",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.828374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "S21/S12次序、相位单位及零幅度边界",
+  "uncertainty": "三类编码能否得到一致结果",
+  "validation": "真实开放测量、已知网络与独立库回读"
+}

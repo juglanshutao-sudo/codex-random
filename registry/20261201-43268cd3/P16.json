@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P16",
+  "slot": "P16",
+  "name": "烛影小剧场",
+  "category": "B",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-43268cd3/P16/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 320,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "喜欢推理和严格规则的单人玩家",
+  "main_user_action": "用有限观察预算选择查询，识别隐藏的有序彩珠串并提交答案",
+  "core_mechanism": "Mastermind 重复色的双重计数、候选集缩减及信息提示，种子挑战和解局回放",
+  "inputs_outputs": "猜测与反馈→候选、胜负及可验证回放",
+  "distinct_from_related_projects": [
+    "旧异重印局用物理称量定位一枚，本项解重复符号的有序组合并解释反馈"
+  ],
+  "project_path": "wick-press--4326--p16",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.829642+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "多重集扣除、防止提示泄密及可重玩性",
+  "uncertainty": "反馈对重复色是否始终一致",
+  "validation": "穷举小码与完整终局回放"
+}

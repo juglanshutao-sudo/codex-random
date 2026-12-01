@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P02",
+  "slot": "P02",
+  "name": "残差之外",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-43268cd3/P02/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 306,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "数值工程学习者",
+  "main_user_action": "选择矩形网格复现求解并比较离散与代数误差",
+  "core_mechanism": "制造解和独立离散谱解对照 Jacobi 与松弛扫掠",
+  "inputs_outputs": "网格、模态、容差→残差轨迹、误差阶、工作量",
+  "distinct_from_related_projects": [
+    "已有分水岭操作离散地形，本项解椭圆边值问题"
+  ],
+  "project_path": "poisson-bench--4326--p02",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.827709+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "边长权重、残差与真实误差分离",
+  "uncertainty": "最优松弛是否对不同频率都占优",
+  "validation": "多尺度网格收敛与单模态反例"
+}

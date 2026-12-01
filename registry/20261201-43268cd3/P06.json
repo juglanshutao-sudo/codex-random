@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P06",
+  "slot": "P06",
+  "name": "影像坐标翻面簿",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-43268cd3/P06/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 310,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "有人工图像标注的档案维护者",
+  "main_user_action": "将存储图像的点与框转换为观看方向坐标并还原",
+  "core_mechanism": "应用 EXIF 八种取向在矩形边界或像素中心上的二面体变换",
+  "inputs_outputs": "图像或取向尺寸与标注→变换后的几何、尺寸、往返核对",
+  "distinct_from_related_projects": [
+    "登记44已覆盖会议可用性，登记103做地理仿射，此项处理照片查看方向与标注迁移"
+  ],
+  "project_path": "exif-frames--4326--p06",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.828221+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "像素与边界差一、变轴后非方形尺寸",
+  "uncertainty": "镜像和旋转复合是否能无损往返",
+  "validation": "八取向非方图、独立图像库和标注回读"
+}

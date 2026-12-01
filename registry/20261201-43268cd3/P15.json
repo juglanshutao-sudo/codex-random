@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P15",
+  "slot": "P15",
+  "name": "节拍电路簿",
+  "category": "G",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-43268cd3/P15/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 319,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "数字逻辑学习者",
+  "main_user_action": "编写小型同步网表并逐拍检查状态与导出波形",
+  "core_mechanism": "组合依赖排序和沿触发寄存器同时采样，检测组合环",
+  "inputs_outputs": "网表、输入时序→逐拍轨迹、VCD",
+  "distinct_from_related_projects": [
+    "与打孔纸带音乐不同，序号206处理延迟传播，本项建立全局同沿采样的寄存器与反例"
+  ],
+  "project_path": "pin-register--4326--p15",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.829526+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "旧状态原子采样、循环诊断和信号声明",
+  "uncertainty": "反馈电路会否受声明顺序影响",
+  "validation": "计数器、移位环与独立波形回读"
+}

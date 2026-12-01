@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P05",
+  "slot": "P05",
+  "name": "文档失链预检",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-43268cd3/P05/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 309,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "跨项目文档维护者",
+  "main_user_action": "比较发布前后 intersphinx 符号库存与所依赖的对象",
+  "core_mechanism": "按域、角色和限定名解析 Sphinx inventory v2 的压缩记录，计算缺失和目标 URI 迁移",
+  "inputs_outputs": "两份 objects.inv、关注清单→受影响引用和机器报告",
+  "distinct_from_related_projects": [
+    "登记40、86已覆盖 PO 契约，此项核查跨文档符号。与 EPUB 内链目录不同"
+  ],
+  "project_path": "inv-delta--4326--p05",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.828091+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "压缩条目包含空格、相对 URI 与尾部缩写",
+  "uncertainty": "符号仍存在但目标变化能否区分",
+  "validation": "真实发布的 inventory 与人工破坏样例"
+}

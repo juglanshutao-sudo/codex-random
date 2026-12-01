@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P14",
+  "slot": "P14",
+  "name": "稳配证词",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-43268cd3/P14/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 318,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "离散算法与市场设计学习者",
+  "main_user_action": "比较双边提案下的匹配，提交分配核查不稳定的证人对",
+  "core_mechanism": "带不完整偏好表的 deferred acceptance、阻塞对验证及两端极值",
+  "inputs_outputs": "双边严格排序与候选分配→匹配、提案轨迹、阻塞证人",
+  "distinct_from_related_projects": [
+    "登记64已占多连块覆盖；在研选举处理投票，本项验证双边稳定匹配"
+  ],
+  "project_path": "stable-pair--4326--p14",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.829351+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "未列选项与不对称可接受、极端匹配解释",
+  "uncertainty": "多个稳定结果时能否报告可验证差异",
+  "validation": "小实例穷举所有匹配与阻塞对"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P12",
+  "slot": "P12",
+  "name": "改写歧路",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-43268cd3/P12/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 316,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "形式系统学习者",
+  "main_user_action": "给有长度下降保证的有限字符串改写规则，检查所有临界重叠是否汇合",
+  "core_mechanism": "计算重叠与包含双方一步分叉，用有限后继搜索求公共后代或不可汇合证据",
+  "inputs_outputs": "规则及词→临界对、两路推导或分离的正规形",
+  "distinct_from_related_projects": [
+    "序号158已占 Earley 森林，合一项目解方程，此项核对字符串改写的局部合流"
+  ],
+  "project_path": "overlap-court--4326--p12",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.829124+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "包含重叠、搜索上限区分未知",
+  "uncertainty": "终止前提下能否给出可核对的证人",
+  "validation": "局部菱形与不合流实例，受限短词枚举"
+}

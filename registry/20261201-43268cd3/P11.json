@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P11",
+  "slot": "P11",
+  "name": "走针格谱",
+  "category": "D",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-43268cd3/P11/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 315,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "刺子绣图案创作者",
+  "main_user_action": "编辑每行每列的起针相位，检查封闭区域并导出可数针的实体图纸",
+  "core_mechanism": "Hitomezashi 横纵跑针奇偶规则、平面格区连通标号和分步针谱",
+  "inputs_outputs": "行列位串、针距→印版、逐行和逐列施工谱、区域统计",
+  "distinct_from_related_projects": [
+    "序号176覆盖交织多视图，织机项目模拟经纬穿综，本项生成平面底布的跑针相位与区域"
+  ],
+  "project_path": "running-thread--4326--p11",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.828983+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "边界区域判别、物理针距与双向指令对应",
+  "uncertainty": "回读针谱能否准确复原每一针",
+  "validation": "小图手算、针谱独立回读、比例检查"
+}

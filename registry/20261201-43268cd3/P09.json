@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P09",
+  "slot": "P09",
+  "name": "赠子成列",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-43268cd3/P09/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 313,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "喜欢双人抽象对局的玩家",
+  "main_user_action": "选择下一枚对手必须摆放的四色性状棋子，破坏或形成共同属性线",
+  "core_mechanism": "赠子与落位交替、属性位集判定、限深对手与可回放残局",
+  "inputs_outputs": "人机或双人指令→胜和负、共同属性证据和对局记录",
+  "distinct_from_related_projects": [
+    "序号170冰路撤返近于原案，此处以对手选子产生博弈，区别于在研隔离或区域分割"
+  ],
+  "project_path": "fourfold-gift--4326--p09",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.828707+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "可见获胜属性、两阶段合法状态和可靠残局",
+  "uncertainty": "一步赠子是否会强迫对手获胜",
+  "validation": "完整对局、穷举残局、桌面与窄屏操作"
+}

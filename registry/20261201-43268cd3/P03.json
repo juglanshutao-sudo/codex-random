@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P03",
+  "slot": "P03",
+  "name": "断续需求试验场",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-43268cd3/P03/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 307,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "库存预测研究者",
+  "main_user_action": "按预测时点比较间歇序列的需求率",
+  "core_mechanism": "无前视滚动回测 Croston、SBA 与基线，区分稳态和变点",
+  "inputs_outputs": "合成需求与场景→每期预测、偏差和损失",
+  "distinct_from_related_projects": [
+    "与在研传感器变化检测不同，此处预测未来需求量"
+  ],
+  "project_path": "intermittent-desk--4326--p03",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.827850+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "稀疏起步、匹配评估窗和信息集",
+  "uncertainty": "偏差修正是否在结构变化后仍占优",
+  "validation": "配对种子及人工小序列"
+}

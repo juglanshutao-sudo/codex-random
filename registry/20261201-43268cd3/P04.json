@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P04",
+  "slot": "P04",
+  "name": "软判格路",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-43268cd3/P04/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 308,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "数字通信算法学习者",
+  "main_user_action": "调整噪声与判决精度并复现解码差异",
+  "core_mechanism": "同一卷积编码噪声帧软硬 Viterbi 与小块最大似然核对",
+  "inputs_outputs": "信息比特和信噪比→成对误帧、误码和反例",
+  "distinct_from_related_projects": [
+    "旧称重检索以称量定位物体，本项恢复含噪比特流"
+  ],
+  "project_path": "trellis-margin--4326--p04",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.827982+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "终止状态、噪声标度与公平比较",
+  "uncertainty": "短帧下软判决收益边界",
+  "validation": "全枚举短块、非零噪声配对模拟"
+}

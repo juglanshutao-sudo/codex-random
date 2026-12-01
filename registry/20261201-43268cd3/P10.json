@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P10",
+  "slot": "P10",
+  "name": "流线版画",
+  "category": "A",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-43268cd3/P10/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 314,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "图形艺术读者",
+  "main_user_action": "改变场与版次，生成可复印的流线作品",
+  "core_mechanism": "向量场双向积分与空间间隔抑制使墨线疏密显形",
+  "inputs_outputs": "场种子、间隔→可重放图版与矢量输出",
+  "distinct_from_related_projects": [
+    "浮墨牵动颜料；本项生成不相交式间隔的静态积分曲线"
+  ],
+  "project_path": "current-etch--4326--p10",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.828845+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "奇点与越界终止、密度与速度",
+  "uncertainty": "稀疏采样会否损失场形状",
+  "validation": "固定版次、解析场检验、真实截图与导出"
+}

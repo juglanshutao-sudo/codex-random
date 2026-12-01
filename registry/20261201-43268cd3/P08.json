@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P08",
+  "slot": "P08",
+  "name": "跨日界线",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-43268cd3/P08/1",
+  "transaction_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "attempt_id": "8acf9054-686a-4282-b285-6807a4edf8b1",
+  "claim_sequence": 312,
+  "based_on_coordination_commit": "9eb69c2a8ca3793cd74ed79129f8aaf67dd40135",
+  "purpose": "制图与数据交换人员",
+  "main_user_action": "将跨越 ±180° 的 GeoJSON 线切为可交换折线",
+  "core_mechanism": "经度解缠、边界切割和平移，插值保留纬度及可选高度",
+  "inputs_outputs": "LineString 或集合→RFC 7946 MultiLineString、切点报告",
+  "distinct_from_related_projects": [
+    "分水岭用栅格高程，序号192按球面里程插值，本项针对 RFC 7946 地理直线打断并重组要素"
+  ],
+  "project_path": "seam-atlas--4326--p08",
+  "work_branch": "batch/20261201-43268cd3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:11.828554+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "边界恰落顶点、正反向和退化线段",
+  "uncertainty": "切割能否保持路径连续且无伪横线",
+  "validation": "官方示例与逆向重组等价"
+}
