@@ -34,13 +34,20 @@
       "extra_rows_vs_larger_group": 3
     }
   ],
-  "schema_version": 1,
-  "keys": [
-    "account=customer",
-    "region=market"
+  "schema_version": 2,
+  "key_pairs": [
+    [
+      "account",
+      "customer"
+    ],
+    [
+      "region",
+      "market"
+    ]
   ],
   "nulls": "never",
   "normalize": "exact",
+  "field_size_limit": 131072,
   "separator": "comma",
   "max_rows": 8,
   "quota_exceeded": true

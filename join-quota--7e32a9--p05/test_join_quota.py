@@ -75,6 +75,37 @@ class JoinQuotaTests(unittest.TestCase):
             self.assertEqual(run.returncode, 1)
             self.assertIn("duplicate header", run.stderr)
 
+    def test_witness_csv_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.csv", Path(tmp) / "b.csv"
+            self.write_csv(a, ["k", "note"], [("x", "multi\nline"), ("solo", "v"),
+                                               ("X ", "v"), ("x", "v")])
+            self.write_csv(b, ["k"], [("x",)] * 3)
+            run = subprocess.run([sys.executable, str(SCRIPT), str(a), str(b), "--key", "k",
+                                  "--normalize", "strip-casefold", "--json",
+                                  "--witness-lines", "2"], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            witness = json.loads(run.stdout)["witnesses"][0]
+            self.assertEqual(witness["left_csv_lines"], [2, 5])
+            self.assertEqual(witness["right_csv_lines"], [2, 3])
+
+    def test_explicit_key_pair_and_large_field(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.csv", Path(tmp) / "b.csv"
+            self.write_csv(a, ["literal=key", "region", "payload"], [("7", "N", "a" * 131073)])
+            self.write_csv(b, ["a=b", "territory"], [("7", "N"), ("7", "S")])
+            command = [sys.executable, str(SCRIPT), str(a), str(b), "--key-pair",
+                       "literal=key", "a=b", "--key", "region=territory", "--json"]
+            rejected = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(rejected.returncode, 1)
+            self.assertIn("field larger", rejected.stderr)
+            run = subprocess.run(command + ["--field-size-limit", "150000"],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            report = json.loads(run.stdout)
+            self.assertEqual(report["row_counts"]["inner"], 1)
+            self.assertEqual(report["key_pairs"], [["literal=key", "a=b"], ["region", "territory"]])
+
     def test_bad_records(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.csv"
