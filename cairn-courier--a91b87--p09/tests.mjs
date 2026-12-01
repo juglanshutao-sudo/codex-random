@@ -31,3 +31,15 @@ for(let i=0;i<60;i++){
 }
 assert.equal(weather.size,4);
 console.log('36 seeded routes solvable; 4 address pairs; deterministic restores; wind costs; load/delivery/camp guards; deadline equality, late, exhaustion and terminal rejection; invalid imports; MOSS-17 = 379.');
+
+const {seedRecords,sameRoute}=await import('./ranking.mjs');
+const base=solve('MOSS-17'),serial=record(base),lo=[...base.history],hi=[...base.history];
+lo.splice(4,0,'camp');hi.splice(7,0,'camp');
+const low=lo.reduce(act,begin()),high=hi.reduce(act,begin());
+assert.equal(score(low),374);assert.equal(score(high),380);
+assert.deepEqual(seedRecords(base.seed,[{},serial],low).map(score),[379,374]);
+assert.deepEqual(seedRecords(base.seed,[record(low),serial],high).map(score),[380,379]);
+assert.equal(seedRecords(base.seed,[serial],base).length,1);
+assert.deepEqual(seedRecords('CHECK-1',[serial],undefined),[]);
+assert.ok(sameRoute(base,restore(serial)));
+console.log('Seed ranking: 379 vs 374 then 380; duplicate actions deduplicated, invalid and cross-seed records ignored.');

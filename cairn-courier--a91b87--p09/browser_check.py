@@ -48,6 +48,25 @@ def check(out):
                 desktop.locator("#journeys").click()
                 desktop.locator("#importfile").set_input_files(file)
                 assert "Mail aboard" in desktop.locator(".end").inner_text()
+            desktop.locator("#replay").click()
+            assert "379 points" in desktop.locator(".target").inner_text()
+            lower=[*actions[:4],"camp",*actions[4:]]
+            for action in lower:
+                desktop.locator(f'[data-action="{action}"]').click()
+            assert "-5 points" in desktop.locator(".comparison").inner_text()
+            desktop.reload()
+            assert "Seed best · 379" in desktop.locator(".comparison").inner_text()
+            assert desktop.locator(".comparison tbody td").all_text_contents()==["374","379","11","10","4","4"]
+            desktop.locator(".comparison summary").click()
+            assert "Crow Bothy" in desktop.locator(".comparison details").inner_text()
+            desktop.screenshot(path=out/"comparison.png",full_page=True)
+            desktop.locator("#replay").click()
+            higher=[*actions[:7],"camp",*actions[7:]]
+            for action in higher:
+                desktop.locator(f'[data-action="{action}"]').click()
+            assert "+1 point compared" in desktop.locator(".comparison").inner_text()
+            desktop.reload()
+            assert desktop.locator(".comparison tbody td").all_text_contents()==["380","379","11","10","10","4"]
             mobile=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             mobile.on("pageerror",lambda e:errors.append(str(e)))
             mobile.goto(url);mobile.locator('[data-action="walk:ford"]').tap()
@@ -66,7 +85,7 @@ def check(out):
             loss=mobile.locator(".end").inner_text()
             assert "Stranded" in loss or "sailed" in loss
             assert not errors,errors
-            print(f"Chromium {browser.version}; 1280x900 and touch 390x844; 8 actions → 379; reload/import/export/replay/new seed/guide passed; mobile loss: {loss.splitlines()[0]}; horizontal overflow false; page errors 0")
+            print(f"Chromium {browser.version}; 1280x900 and touch 390x844; 8 actions → 379; reload/import/export/replay/new seed/guide passed; mobile loss: {loss.splitlines()[0]}; seed best 379 → 374 (−5) → 380 (+1), comparison retained after reload; horizontal overflow false; page errors 0")
             browser.close()
     finally:
         server.shutdown()

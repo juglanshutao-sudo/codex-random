@@ -1,5 +1,6 @@
 import {begin,act,routes,actions,places,forecast,capacity,load,score,scoring,record,restore,limit} from './engine.mjs';
 import {drawMap} from './map.mjs';
+import {readRecords,sameRoute} from './ranking.mjs';
 
 const $=id=>document.getElementById(id);
 const key='cairn-courier-journey-v1';
@@ -13,11 +14,35 @@ function save() {
   catch {return ' Browser storage is unavailable. Export the log to keep this journey.';}
 }
 const windMarks={Westerly:'→',Easterly:'←',Still:'○',Squall:'≋'};
+function routeLabel(run) {
+  return run.history.map(a=>a==='camp'?'Camp':a==='deliver'?'Deliver':places[a.slice(5)].name).join(' → ');
+}
+function comparison(ranked) {
+  if(!ranked.length)return '';
+  const best=ranked[0],bestPoints=score(best),currentPoints=score(state);
+  if(state.status==='walking') return '<p class="target">Seed best · '+bestPoints+' points at watch '+best.turn+'</p>';
+  const other=ranked.find(run=>!sameRoute(run,state));
+  let body='<p>First completed route on this seed.</p>';
+  if(other) {
+    const delta=currentPoints-score(other);
+    const heading=sameRoute(best,state)?'Other record':'Seed best';
+    const difference=delta>0?'+'+delta:String(delta);
+    const rows=[['Points',currentPoints,score(other)],['Watch',state.turn,other.turn],['Stamina',state.energy,other.energy]];
+    const cells=rows.map(([label,now,then])=>'<tr><th scope="row">'+label+'</th><td>'+now+'</td><td>'+then+'</td></tr>').join('');
+    body='<p>'+difference+(Math.abs(delta)===1?' point':' points')+' compared with '+heading.toLowerCase()+'.</p><table><thead><tr><th></th><th>This run</th><th>'+heading+'</th></tr></thead><tbody>'+cells+'</tbody></table>';
+    const route=routeLabel(other);
+    body+='<details><summary>Compare action order</summary><p>'+heading+' · '+route+'</p><p>This run · '+routeLabel(state)+'</p></details>';
+  }
+  return '<section class="comparison"><h3>Seed best · '+bestPoints+' points</h3><small>'+state.seed+'</small>'+body+'</section>';
+}
 const outcome={won:['Mail aboard','The packet sails with all three letters delivered.'],late:['The packet has sailed','The sailing deadline passed before all the mail arrived.'],stranded:['Stranded on the trail','Your stamina ran out before reaching the next station.']};
 function actionButton(action,cls,title,sub,end='') {
   return '<button class="'+cls+'" data-action="'+action+'"><span><b>'+title+'</b><small>'+sub+'</small></span><span class="metric">'+end+'</span></button>';
 }
 function render(message='') {
+  let storage;
+  try {storage=localStorage;} catch { /* Some browser privacy modes disable storage. */ }
+  const ranked=readRecords(state.seed,state,storage);
   const sealed=state.receipts.length,here=places[state.place],active=state.status==='walking';
   $('watch').textContent=state.turn+' / '+limit;
   $('locationlabel').textContent=active?'Current station':'Last station';
@@ -37,13 +62,13 @@ function render(message='') {
       return actionButton('walk:'+r.to,'trail'+(risk?' risk':''),places[r.to].name,(r.type==='glen'?'Sheltered glen':'Exposed ridge')+(isMail?' · mail stop':''),risk?'Will strand you':'−'+r.cost+' stamina<br>'+r.time+' '+(r.time===1?'watch':'watches'));
     }).join('');
     const camp=choices.includes('camp')?actionButton('camp','camp','Make camp','1 ration · 1 watch','+'+Math.min(6,capacity-state.energy)+' stamina'):'';
-    $('gameplay').innerHTML=delivery+'<h3>Choose your trail</h3>'+paths+camp;
+    $('gameplay').innerHTML=delivery+'<h3>Choose your trail</h3>'+paths+camp+comparison(ranked);
   } else {
     const [title,description]=outcome[state.status];
     const pts=scoring(state);
     const components=[['Receipts · '+sealed+' × 100',pts.receipts],['Packet caught',pts.finish],['Unused watches × 5',pts.time],['Remaining stamina',pts.stamina]];
     const breakdown=components.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
-    $('gameplay').innerHTML='<div class="end"><h3>'+title+'</h3><p>'+description+'</p><dl class="scoring">'+breakdown+'</dl><b>'+score(state)+' points · '+sealed+'/3 delivered</b></div><button id="replay" class="new-btn">Replay this seed ↻</button>';
+    $('gameplay').innerHTML='<div class="end"><h3>'+title+'</h3><p>'+description+'</p><dl class="scoring">'+breakdown+'</dl><b>'+score(state)+' points · '+sealed+'/3 delivered</b></div>'+comparison(ranked)+'<button id="replay" class="new-btn">Replay this seed ↻</button>';
     $('replay').onclick=()=>restart(state.seed);
   }
   $('progress').textContent=sealed+'/3';
