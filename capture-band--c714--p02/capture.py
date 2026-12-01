@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean, stdev
 from tempfile import TemporaryDirectory
 
-from intervals import Conditional, FiniteLaw, binomial_weights, simulated_tables
+from intervals import Conditional, FiniteLaw, binomial_weights, score_contains, simulated_tables
 
 
 GRID = "0 .001 .01 .025 .05 .1 .125 .25 .5 .75 .875 .9 .95 .975 .99 .999 1".split()
@@ -43,7 +43,7 @@ def study(args, path, coverage, samples, witnesses):
             score_cover = []
             for c, w in zip(conditions, weights):
                 hit = c.low <= n*p <= c.high
-                s_hit = c.score[0] <= float(p) <= c.score[1]
+                s_hit = score_contains(n,c.x,p,args.level)
                 cover.append(w*hit)
                 score_cover.append(w*s_hit)
                 witnesses.writerow([n,str(p),c.x,w,c.low,c.high,int(hit),*c.score,int(s_hit)])

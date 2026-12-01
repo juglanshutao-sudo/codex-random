@@ -28,7 +28,8 @@ def main():
         for name,label,color,marker in [("ideal-bootstrap","Percentile","#aa3e26","o"),("wilson","Wilson score","#154d6d","s")]:
             chosen = [r for r in rows if r["method"]==name]
             ax.scatter([float(Fraction(r["p"])) for r in chosen],[float(r[field]) for r in chosen],
-                       label=label,color=color,marker=marker,s=32)
+                       label=label,edgecolor=color,facecolor="none" if name=="wilson" else color,
+                       marker=marker,s=56 if name=="wilson" else 23,linewidth=1.4)
         ax.set_title(title,loc="left",fontsize=12)
         ax.set_xscale("log")
         ax.set_xlabel("True proportion p  (log scale)")

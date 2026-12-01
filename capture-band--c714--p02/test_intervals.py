@@ -3,12 +3,14 @@ import json
 import subprocess
 import sys
 import tempfile
+from statistics import NormalDist
 import unittest
 from fractions import Fraction as F
 from itertools import product
 from pathlib import Path
 
-from intervals import Conditional, FiniteLaw, ranks_for, wilson
+from audit import audit
+from intervals import Conditional, FiniteLaw, ranks_for, score_contains, wilson
 
 
 class CoverageTests(unittest.TestCase):
@@ -60,6 +62,15 @@ class CoverageTests(unittest.TestCase):
                 self.assertEqual(law.covers(F(1,2)),0)
                 self.assertEqual(law.covers(F(x,n)),1)
 
+    def test_rational_truth_on_opposite_sides_of_wilson_endpoint(self):
+        z = F(NormalDist().inv_cdf(.975))
+        endpoint = z*z/(8+z*z)
+        epsilon = F(1,10**40)
+        self.assertEqual(float(endpoint-epsilon),float(endpoint+epsilon))
+        self.assertTrue(score_contains(8,0,endpoint,F(19,20)))
+        self.assertTrue(score_contains(8,0,endpoint-epsilon,F(19,20)))
+        self.assertFalse(score_contains(8,0,endpoint+epsilon,F(19,20)))
+
     def test_cli_hand_calibration_and_seed_replay(self):
         with tempfile.TemporaryDirectory() as temp:
             paths = [Path(temp)/name for name in ("a","b")]
@@ -75,6 +86,17 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(rows["2","finite-bootstrap"],.25)
             self.assertEqual(rows["1","ideal-bootstrap"],0)
             self.assertEqual(json.loads((paths[0]/"settings.json").read_text())["p"],["1/2"])
+            self.assertEqual(audit(paths[0]),(5,45,8))
+            csv_file = paths[0]/"coverage.csv"
+            with csv_file.open() as stream:
+                rows = list(csv.DictReader(stream))
+            next(r for r in rows if r["method"]=="finite-bootstrap")["expected_width"] = ".12345"
+            with csv_file.open("w",newline="") as stream:
+                writer = csv.DictWriter(stream,fieldnames=rows[0])
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaisesRegex(ValueError,"finite-B width"):
+                audit(paths[0])
 
 
 if __name__ == "__main__":

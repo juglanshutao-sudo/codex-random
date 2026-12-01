@@ -24,6 +24,12 @@ def wilson(n, x, level):
             1.0 if x == n else center+radius)
 
 
+def score_contains(n, x, p, level):
+    """Invert the score inequality on rational p; only z is rounded."""
+    z = Fraction(NormalDist().inv_cdf(float((1+level)/2)))
+    return (x-n*p)**2 <= z*z*n*p*(1-p)
+
+
 @dataclass
 class Conditional:
     n: int

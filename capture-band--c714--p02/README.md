@@ -26,3 +26,15 @@ Open [the measured results](docs/results.md) or [the full table](evidence/main/c
 - **settings.json** records the full design, seed and rank convention. The frozen default grid includes both exact boundaries and values close to them. The figure uses only positive p up to .5 for a readable logarithmic axis.
 
 The [protocol](docs/protocol.md), [derivation](docs/methods.md), [reference comparison](docs/references.md), [iteration evidence](docs/iterations.md) and [license](LICENSE) accompany the data.
+
+## What changes as B grows?
+
+With two trials and a 50% confidence level, the percentile targets can land exactly on a jump of the conditional CDF. At p=1/4 the ideal rule covers .375, yet finite resampling at B=1999 covers only .18879. The limiting coverage is .1875. The [follow-up derivation](docs/ties.md) explains the discrepancy and compares a 60% control.
+
+```bash
+python capture.py --n 2 --p 1/4 3/4 --level .5 --b 19 199 1999 --out my-ties
+python capture.py --n 2 --p 1/4 3/4 --level .6 --b 19 199 1999 --out my-control
+python audit.py my-study my-ties my-control
+```
+
+The audit reopens all four exported files, checks the expected rows, independently reconstructs the finite-B law via binomial survival probabilities, and rebuilds simulated coverage and precision from the recorded endpoints.

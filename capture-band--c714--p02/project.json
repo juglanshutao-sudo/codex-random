@@ -3,10 +3,27 @@
   "project_id": "20261201-c7149f02-P02",
   "category": "F",
   "owner": "/root/p02",
-  "mechanisms": ["integer binomial enumeration", "conditional order statistics", "stratified Monte Carlo", "Wilson score inversion"],
+  "mechanisms": [
+    "integer binomial enumeration",
+    "conditional order statistics",
+    "stratified Monte Carlo",
+    "Wilson score inversion"
+  ],
   "entrypoint": "capture.py",
-  "status": "V1 reviewable",
+  "status": "V3 owner implementation verified; independent review tracked separately",
   "purpose": "Identify when small-sample Bernoulli percentile intervals miss and separate finite resample effects from simulation error.",
   "demo": "evidence/coverage.png",
-  "evidence": ["docs/protocol.md","docs/results.md","evidence/main","evidence/test-v1.txt","docs/iterations.md"]
+  "evidence": [
+    "docs/protocol.md",
+    "docs/results.md",
+    "evidence/main",
+    "evidence/test-v1.txt",
+    "docs/iterations.md",
+    "docs/tie-protocol.md",
+    "docs/ties.md",
+    "evidence/tie",
+    "evidence/control",
+    "evidence/audit.txt",
+    "evidence/test-v3.txt"
+  ]
 }
