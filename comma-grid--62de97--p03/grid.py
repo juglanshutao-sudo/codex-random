@@ -3,7 +3,6 @@ import argparse
 import csv
 import itertools
 import json
-import math
 from decimal import Decimal as D, ROUND_HALF_EVEN, getcontext
 from fractions import Fraction
 from functools import lru_cache
@@ -51,19 +50,27 @@ def dot(a, b):
 
 
 def read_palette(path):
-    with Path(path).open(newline='') as f:
-        reader = csv.DictReader(f)
-        if reader.fieldnames != ['ratio', 'weight']:
-            raise ValueError("palette must have ratio,weight header")
-        palette = []
-        seen = set()
-        for row in reader:
-            r, w = Fraction(row['ratio']), int(row['weight'])
-            if w < 1 or r in seen:
-                raise ValueError("each ratio must be unique with positive integer weight")
-            monzo(r)
-            seen.add(r)
-            palette.append((r, w))
+    with Path(path).open(newline='', encoding='utf-8') as f:
+        reader = csv.reader(f, strict=True)
+        try:
+            if next(reader, None) != ['ratio', 'weight']:
+                raise ValueError("line 1: expected ratio,weight header")
+            palette = []
+            seen = set()
+            for row in reader:
+                try:
+                    if len(row) != 2 or not all(field.strip() for field in row):
+                        raise ValueError("expected two nonempty fields: ratio,weight")
+                    r, w = Fraction(row[0]), int(row[1])
+                    if w < 1 or r in seen:
+                        raise ValueError("each ratio must be unique with positive integer weight")
+                    monzo(r)
+                except (ValueError, ZeroDivisionError) as exc:
+                    raise ValueError(f"line {reader.line_num}: {exc}") from exc
+                seen.add(r)
+                palette.append((r, w))
+        except csv.Error as exc:
+            raise ValueError(f"line {reader.line_num}: {exc}") from exc
     if not palette:
         raise ValueError("empty palette")
     return palette

@@ -1,5 +1,10 @@
 import math
 import unittest
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from sensitivity import run
 from fractions import Fraction as F
 from grid import HERE, dot, experiment, monzo, read_palette, sweep
 
@@ -48,6 +53,35 @@ class TuningTests(unittest.TestCase):
         self.assertEqual(dot(v,monzo(x*y)),dot(v,monzo(x))+dot(v,monzo(y)))
         self.assertEqual(dot(v,monzo(2/x)),22-dot(v,monzo(x)))
         self.assertEqual(dot(v,monzo(x/y)),0)
+
+    def test_user_palette_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'palette.csv'
+            for bad in ['3/2', '3/2,1,x', ',1', '3/2,', '3/0,1', '7/4,1', '3/2,eleven']:
+                with self.subTest(bad=bad):
+                    path.write_text(f'ratio,weight\n1/1,1\n{bad}\n')
+                    result = subprocess.run([sys.executable,'-B',str(HERE/'grid.py'),
+                                             'inspect','12','--palette',str(path)],
+                                            capture_output=True,text=True)
+                    self.assertEqual(result.returncode,2)
+                    self.assertIn('line 3:',result.stderr)
+                    self.assertNotIn('Traceback',result.stderr)
+
+    def test_search_certificates(self):
+        data = run()
+        for row in data['records']:
+            c = row['certificate']
+            self.assertLessEqual(c['a_min'], c['best_val'][1])
+            self.assertLessEqual(c['best_val'][1], c['a_max'])
+            self.assertEqual(c['minimum_microcents'], row['radius_results'][8]['minimum_microcents'])
+            self.assertEqual(c['best_val'], row['radius2_val'])
+        for pair in data['nested']:
+            self.assertLessEqual(pair['new_microcents'],pair['old_microcents'])
+            n=pair['after']
+            self.assertEqual(dot(monzo(F(81,80)), pair['scaled_val']),0)
+            scores=[abs((dot(monzo(r),pair['scaled_val'])/n-math.log2(r))*1.2e9)
+                    for r,w in P]
+            self.assertEqual(round(max(scores)),pair['old_microcents'])
 
     def test_weighting(self):
         pal=[(F(3,2),3),(F(5,4),2)]
