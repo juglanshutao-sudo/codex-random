@@ -34,6 +34,7 @@ function render(){
   $('angle').value=angle;$('power').value=power;
   for(const btn of document.querySelectorAll('[data-spin]'))btn.setAttribute('aria-pressed',String(+btn.dataset.spin===spin));
   const hasInput=!watching&&!endOver&&!over;
+  document.querySelector('.linemark').hidden = !(hasInput && side === 'red' && !active);
   $('controls').hidden=!hasInput;$('summary').hidden=hasInput;
   for(const el of $('controls').querySelectorAll('button,input'))el.disabled=active||side==='blue';
   $('turnPill').textContent=watching?'回放':over?'已完赛':endOver?'本局结束':'第 '+(g.turn+1)+' / 6 投';

@@ -97,9 +97,19 @@ def main():
             ready(m)
             assert m.evaluate("document.documentElement.scrollWidth <= innerWidth")
             m.screenshot(path=OUT/"mobile.png", full_page=True)
+            # Complete and replay a match through touch controls on the narrow viewport.
+            while m.locator("#ctlTitle").inner_text() != "比赛结束":
+                m.locator("#action").tap()
+                ready(m)
+            assert m.locator(".linemark").is_hidden()
+            mobile_score = m.locator("#scoreSheet").inner_text()
+            m.get_by_role("button", name="回看比赛").tap()
+            m.get_by_role("button", name="连续回放").tap()
+            m.wait_for_function("() => document.querySelector('#summary b').textContent==='12'")
+            assert m.locator("#scoreSheet").inner_text() == mobile_score
             assert errors == [], errors
             report = dict(browser=browser.version, desktop="1360x850", mobile="390x844",
-                          shots=len(saved["shots"]), summary=summary, errors=errors,
+                          shots=len(saved["shots"]), summary=summary, mobile_replay=mobile_score, errors=errors,
                           checks=["rules", "keyboard angle/power and pointer aim", "refresh on turn 3",
                                   "two ends", "full replay", "export, restart and import",
                                   "mobile touch, house zoom and no horizontal overflow"])

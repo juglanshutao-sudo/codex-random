@@ -58,13 +58,13 @@ export function rink(canvas) {
       line(xx,yy+unit*.41,xx+unit*.9,yy+unit*.41,'#879e99',1);
     }
     const {stones,trace,ghost,team,outline}=options;
+    let landing = null;
     if(ghost){
       const simulated=simulate([],team,ghost,'ghost',true);
       const path=simulated.frames.map(f=>f[0]).filter(Boolean);
-      ctx.beginPath();ctx.lineWidth=1.5;ctx.strokeStyle='#a33f37';ctx.setLineDash([4,5]);
+      ctx.beginPath();ctx.lineWidth=1.5;ctx.strokeStyle='#215858';ctx.setLineDash([4,5]);
       path.forEach((s,i)=>i?ctx.lineTo(x(s.x),y(s.y)):ctx.moveTo(x(s.x),y(s.y)));ctx.stroke();ctx.setLineDash([]);
-      const end=simulated.stones[0];
-      if(end)circle(x(end.x),y(end.y),unit*ICE.stone,null,'#a33f37',1.2);
+      landing=simulated.stones[0];
     }
     if(trace?.length){ctx.beginPath();ctx.strokeStyle='rgba(16,95,116,.55)';ctx.lineWidth=2;
       trace.forEach((p,i)=>i?ctx.lineTo(x(p.x),y(p.y)):ctx.moveTo(x(p.x),y(p.y)));ctx.stroke();}
@@ -82,9 +82,17 @@ export function rink(canvas) {
       ctx.restore();
     };
     stones.forEach(drawStone);
+    if (landing) {
+      const cx=x(landing.x), cy=y(landing.y), gap=Math.max(8,unit*ICE.stone+4);
+      for (const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]]) {
+        const px=cx+dx*gap, py=cy+dy*gap;
+        line(px,py,px-dx*4,py,'#103f44',2);
+        line(px,py,px,py-dy*4,'#103f44',2);
+      }
+    }
     if(ghost && !zoom)drawStone({x:ICE.launch,y:0,team});
     ctx.restore();
-    const font=width<460?8:10;
+    const font=width<460?10:11;
     label(zoom?'HOUSE / DETAIL':'SHEET 01',left,top-8,font,'#47646a');
     label('BUTTON',x(ICE.tee),top-8,font,'#47646a','center');
     if(!zoom)label('HOG LINE',x(ICE.hog),base+15,font,'#536e70','center');
