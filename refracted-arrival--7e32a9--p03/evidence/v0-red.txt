@@ -1,0 +1,21 @@
+test_refracted (unittest.loader._FailedTest.test_refracted) ... ERROR
+
+======================================================================
+ERROR: test_refracted (unittest.loader._FailedTest.test_refracted)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_refracted
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/work/lab-1202-7e32a9/refracted-arrival--7e32a9--p03/test_refracted.py", line 4, in <module>
+    from refracted import Scenario, audit, trace
+ModuleNotFoundError: No module named 'refracted'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
