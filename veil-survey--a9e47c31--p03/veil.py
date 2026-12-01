@@ -84,15 +84,22 @@ def write_rows(rows):
     writer.writerows(rows)
 
 
+def rational(text):
+    try:
+        return F(text)
+    except (ValueError, ZeroDivisionError) as exc:
+        raise argparse.ArgumentTypeError(f"expected a finite rational number, got {text!r}") from exc
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest='command',required=True)
     subs.add_parser('grid', help='write the registered grid as exact CSV to stdout')
     case = subs.add_parser('case', help='inspect one scenario')
-    case.add_argument('--ratio', type=F, default=F(3))
+    case.add_argument('--ratio', type=rational, default=F(3))
     case.add_argument('--n', type=int, default=4)
-    case.add_argument('--p', type=F, default=F(1,5))
-    case.add_argument('--c', type=F, default=F(0), help='independent always-no share')
+    case.add_argument('--p', type=rational, default=F(1,5))
+    case.add_argument('--c', type=rational, default=F(0), help='independent always-no share')
     case.add_argument('--arm', choices=ARMS, default='warner')
     case.add_argument('--counts', action='store_true', help='output each possible count and its probability')
     args = parser.parse_args()

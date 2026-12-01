@@ -13,6 +13,8 @@ def compare(rows):
     groups = {scenario: {} for scenario in design}
     for data in rows:
         scenario = (int(data['R']),int(data['n']),F(data['p']),F(data['c']))
+        if scenario not in groups:
+            raise ValueError(f"scenario outside registered grid: {scenario}")
         group = groups[scenario]
         arm = data['arm']
         if arm in group or arm not in ARMS:
@@ -21,6 +23,9 @@ def compare(rows):
     checks = Counter()
     witnesses = {}
     for (r,n,p,c), group in groups.items():
+        missing = set(ARMS) - group.keys()
+        if missing:
+            raise ValueError(f"missing {', '.join(sorted(missing))} at {(r,n,p,c)}")
         warner, low, high = (group[arm] for arm in ARMS)
         for row in group.values():
             checks['projection_increases_mse'] += row['clip_mse'] > row['raw_mse']
@@ -43,7 +48,10 @@ def compare(rows):
 
 
 if __name__ == '__main__':
-    checks, witnesses = compare(csv.DictReader(sys.stdin))
+    try:
+        checks, witnesses = compare(csv.DictReader(sys.stdin, strict=True))
+    except (KeyError, ValueError, TypeError, ZeroDivisionError, csv.Error) as exc:
+        sys.exit(f"invalid risk CSV: {exc}")
     for key,value in sorted(checks.items()):
         print(key,value)
     for ranking, example in sorted(witnesses.items()):
