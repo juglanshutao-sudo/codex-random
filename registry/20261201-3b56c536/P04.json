@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P04",
+  "slot": "P04",
+  "name": "Tree Route Stretch",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-3b56c536/P04/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 468,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Graph researchers comparing compact routing backbones",
+  "main_user_action": "Sample spanning trees and measure path elongation between specified terminal pairs",
+  "core_mechanism": "Loop-erased random walks generate uniform spanning trees; compare route stretch on controlled graphs to alternative spanning-tree constructions and exact small-graph checks",
+  "inputs_outputs": "Graph topology and seeded trials → distance/stretch distributions and extremal route witnesses",
+  "distinct_from_related_projects": [
+    "Previous rail puzzles optimize shunting operations on fixed tracks; this studies distortion induced by replacing a graph with a sampled tree."
+  ],
+  "project_path": "projects/tree-route-stretch--3b56c536--p04",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

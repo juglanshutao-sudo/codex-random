@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P03",
+  "slot": "P03",
+  "name": "Rounded Bootstrap Coverage",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-3b56c536/P03/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 467,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Applied statisticians reporting median uncertainty from rounded instruments",
+  "main_user_action": "Vary quantization and sample size, then test finite-sample confidence-interval coverage",
+  "core_mechanism": "Compare bootstrap median intervals and order-statistic/sign bounds on controlled distributions with discrete ties and a stated median estimand",
+  "inputs_outputs": "Fixed sampling model and quantization → interval bounds, empirical coverage and uncertainty",
+  "distinct_from_related_projects": [
+    "Quadrat Richness estimates an ecological unseen count. Here the outcome is confidence interval coverage under measurement quantization."
+  ],
+  "project_path": "projects/rounded-bootstrap-coverage--3b56c536--p03",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

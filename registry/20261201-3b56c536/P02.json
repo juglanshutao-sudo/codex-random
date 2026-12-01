@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P02",
+  "slot": "P02",
+  "name": "Burst or Step",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-3b56c536/P02/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 466,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Signal analysts distinguishing short bursts from persistent steps",
+  "main_user_action": "Sweep outlier and event duration and test the recovery of a known segmented level",
+  "core_mechanism": "Offline robust piecewise-constant segmentation with explicit cost/complexity and nuisance bursts; compare baseline and held-out regimes",
+  "inputs_outputs": "Signals with known segments → localization/recovery measures, errors and failure traces",
+  "distinct_from_related_projects": [
+    "Drift Watch is an online alarm-delay study; this estimates an offline segmentation and measures duration discrimination."
+  ],
+  "project_path": "projects/burst-or-step--3b56c536--p02",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

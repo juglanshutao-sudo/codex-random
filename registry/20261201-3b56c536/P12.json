@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P12",
+  "slot": "P12",
+  "name": "Pigment Tutor",
+  "category": "E",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-3b56c536/P12/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 476,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Printmakers separating pigment, paper and texture from example strokes",
+  "main_user_action": "Paint sparse labeled strokes, learn a local pixel classifier, inspect margin and revise masks on new plates",
+  "core_mechanism": "Fit pixel and neighborhood features to user labels, apply a learned multiclass segmenter to images and persist corrections and model provenance",
+  "inputs_outputs": "Image plates and sparse strokes → per-pixel probabilities, separations and versioned corrected model",
+  "distinct_from_related_projects": [
+    "Registered Ink Neighbor classifies whole digit images; this fits a dense material mask from sparse strokes and revises segmentation on different plates."
+  ],
+  "project_path": "projects/pigment-tutor--3b56c536--p12",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

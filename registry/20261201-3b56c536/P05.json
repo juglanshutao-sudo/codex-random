@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P05",
+  "slot": "P05",
+  "name": "Plural Bridge",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-3b56c536/P05/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 469,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Localization maintainers changing gettext plural rules",
+  "main_user_action": "Compare old and new plural mappings and migrate only unambiguous translations",
+  "core_mechanism": "Map plural classes by exact or certified bounded periodic analysis, identify many-to-one disagreement and preserve ambiguous material for review",
+  "inputs_outputs": "A gettext catalog and new rule → migrated catalog, counterexamples and review report",
+  "distinct_from_related_projects": [
+    "PO Release Delta and Plural Press audit release/placeholder changes. This project proves which plural classes safely retain a translation after the numeric selection rule changes. A prior single-rule index-witness tool (event 390) does not build a translation-preserving migration across rules or detect merges of unequal existing translations."
+  ],
+  "project_path": "projects/plural-bridge--3b56c536--p05",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

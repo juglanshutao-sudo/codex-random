@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P10",
+  "slot": "P10",
+  "name": "Pinch Recorder",
+  "category": "D",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-3b56c536/P10/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 474,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Audio artists exploring how source dynamics affect groove spacing on a record side",
+  "main_user_action": "Load a real PCM sample, set cutting level and spacing policy, render and inspect a groove-spacing proof and collision/clearance diagnostics",
+  "core_mechanism": "Map waveform displacement to neighboring turns of a constant-speed spiral and derive a variable-pitch centerline using lookahead envelope or per-angle constraints; compare fixed pitch with validated clearances",
+  "inputs_outputs": "PCM wave and calibrated demonstration geometry → SVG groove proof, per-turn clearances, duration/radius report",
+  "distinct_from_related_projects": [
+    "Registered Foley event synthesizers and BWF tools operate in time; this authors a physical-space spiral from source samples with an adjacent-turn clearance test."
+  ],
+  "project_path": "projects/pinch-recorder--3b56c536--p10",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

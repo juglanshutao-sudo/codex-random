@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P16",
+  "slot": "P16",
+  "name": "Typecase Census",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-3b56c536/P16/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 480,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Font and document engineers distributing a limited set of typefaces",
+  "main_user_action": "Supply several font files and a required Unicode repertoire, select a small fallback collection and inspect the coverage witness",
+  "core_mechanism": "Extract Unicode scalar coverage from actual font cmap tables, solve exact minimum set cover with explicit limits and deterministic tied choices, verify the certificate on a second pass",
+  "inputs_outputs": "Font files and text/repertoire → selected file set, uncovered scalars, per-font witnesses and small-instance optimality check",
+  "distinct_from_related_projects": [
+    "Glyph Ration audits BDF glyph metrics; Glyph Proof compares shaped outputs. Here the decision selects the smallest feasible subset of actual font files covering a specified scalar repertoire."
+  ],
+  "project_path": "projects/typecase-census--3b56c536--p16",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P07",
+  "slot": "P07",
+  "name": "Caption Clearance",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-3b56c536/P07/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 471,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Subtitle editors avoiding on-screen labels and faces",
+  "main_user_action": "Supply time-indexed protected rectangles and plan valid caption placements",
+  "core_mechanism": "Compute placement overlap at cue boundaries and select a temporally coherent sequence of admissible caption positions, surfacing impossible cases",
+  "inputs_outputs": "WebVTT and protected-region intervals → repositioned WebVTT plus collision diagnostics",
+  "distinct_from_related_projects": [
+    "Caption Splice edits time; Cue Measure wraps lines. Caption Clearance keeps cue times and chooses placements to avoid changing spatial obstacles."
+  ],
+  "project_path": "projects/caption-clearance--3b56c536--p07",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P06",
+  "slot": "P06",
+  "name": "Calframe Match",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-3b56c536/P06/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 470,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Amateur astrophotographers preparing a calibration stack",
+  "main_user_action": "Audit a session for compatible calibration frames and identify specific reasons for gaps",
+  "core_mechanism": "Group raw light, dark, bias and flat frames using FITS metadata, hard constraints and declared tolerances; expose ties and missing header facts",
+  "inputs_outputs": "FITS session → calibration candidates per light and a reasoned coverage report",
+  "distinct_from_related_projects": [
+    "HDU Atlas decodes image cutouts; Epoch Weave matches time epochs. This project matches distinct calibration exposures for science frames with scientific compatibility and explanation."
+  ],
+  "project_path": "projects/calframe-match--3b56c536--p06",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}

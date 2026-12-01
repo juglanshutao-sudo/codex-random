@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3b56c536",
+  "project_id": "20261201-3b56c536-P01",
+  "slot": "P01",
+  "name": "Panel Rank Weighting",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-3b56c536/P01/1",
+  "transaction_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "attempt_id": "9f34fad0-6724-4ca2-81d3-f505c72b6cdb",
+  "claim_sequence": 465,
+  "based_on_coordination_commit": "d97e1dfd7c473e0b7df451de29c73a64ab0e2fb9",
+  "purpose": "Researchers aggregating rankings from correlated panels",
+  "main_user_action": "Reweight correlated voters and compare exact consensus rankings against a known latent order",
+  "core_mechanism": "Exact Kemeny aggregation under panel-balanced versus voter-balanced weights, checked against an exhaustive small oracle",
+  "inputs_outputs": "Known-order synthetic panel rankings → paired order errors, ties and counterexamples",
+  "distinct_from_related_projects": [
+    "Last Seat searches apportionment perturbations; this evaluates rank aggregation with correlated voters."
+  ],
+  "project_path": "projects/panel-rank-weighting--3b56c536--p01",
+  "work_branch": "batch/20261201-3b56c536",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation by assigned owner"
+}
