@@ -7,7 +7,8 @@ import re
 import sys
 
 from plural_rule import MAX_N, Parser, RuleError, value
-from po_catalog import CatalogError, entries
+from po_catalog import CatalogError, entries, rule_line
+from coverage_plan import plan
 
 MAX_BYTES = 16 * 1024 * 1024
 
@@ -43,7 +44,7 @@ def header_rule(header):
 
 
 def analyze(tree, count, scan, at, line):
-    probes = sorted(set(range(scan + 1)) | set(at))
+    probes, coverage = plan(tree, scan, at)
     first, failures, results = {}, {}, {}
     for n in probes:
         try:
@@ -64,8 +65,11 @@ def analyze(tree, count, scan, at, line):
     for i in range(count):
         forms.append({"index": i, "witness": first.get(i)})
         if i not in first:
-            diagnostics.append(issue("unobserved", "no witness in tested counts", line, "warning", index=i))
-    return {"mode": "sampled", "tested": len(probes), "prefix_end": scan}, forms, results, diagnostics
+            if coverage["mode"] == "exact-periodic":
+                diagnostics.append(issue("unreachable", "no uint64 count selects this index", line, "warning", index=i))
+            else:
+                diagnostics.append(issue("unobserved", "no witness in tested counts", line, "warning", index=i))
+    return coverage, forms, results, diagnostics
 
 
 def audit(text, name, scan=200, at=(), include_fuzzy=False):
@@ -82,17 +86,25 @@ def audit(text, name, scan=200, at=(), include_fuzzy=False):
         problems.append(issue("header", "expected one header with empty msgid and plain msgstr", 1))
         return report
     header = headers[0]
-    line = header.lines["msgstr"]
+    line = rule_line(header)
     try:
         rule = header_rule(header.fields["msgstr"])
     except RuleError as error:
         problems.append(issue("rule-syntax", str(error), line))
         return report
     relevant = []
+    seen = {}
     for item in catalog:
         if item is header:
             continue
+        identity = (item.fields.get("msgctxt"), item.fields["msgid"])
+        if identity in seen:
+            problems.append(issue("duplicate-entry", f"same context and msgid at line {seen[identity]}", item.lines["msgid"]))
+        else:
+            seen[identity] = item.lines["msgid"]
         if "msgid_plural" not in item.fields:
+            if "msgstr" not in item.fields and not any(isinstance(k, int) for k in item.fields):
+                problems.append(issue("missing-msgstr", "singular entry lacks msgstr", item.lines["msgid"]))
             for index in (key for key in item.fields if isinstance(key, int)):
                 problems.append(issue("unexpected-index", "indexed msgstr on singular entry", item.lines[index], index=index))
             continue
@@ -138,6 +150,11 @@ def render(report):
     coverage = report["coverage"]
     if coverage:
         print(f"  {coverage['mode']} | {coverage['tested']} counts | prefix 0..{coverage['prefix_end']}")
+        if coverage["mode"] == "exact-periodic":
+            print(f"  periodic from n={coverage['cutover']}, period={coverage['period']}, "
+                  f"{coverage['representative_counts']} representatives cover uint64")
+        else:
+            print(f"  {coverage['reason']}")
     for form in report["forms"]:
         witness = form["witness"]
         print(f"  msgstr[{form['index']}]   " + (f"n={witness}" if witness is not None else "no witness"))

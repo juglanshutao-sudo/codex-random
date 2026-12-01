@@ -14,6 +14,7 @@ class Entry:
     fields: dict = field(default_factory=dict)
     lines: dict = field(default_factory=dict)
     flags: set = field(default_factory=set)
+    header_chunks: list = field(default_factory=list)
 
 
 FIELD = re.compile(r"(msgid_plural|msgid|msgctxt|msgstr(?:\[([0-9]+)\])?)\s+(.+)")
@@ -75,25 +76,31 @@ def entries(text):
 
     for line, raw in enumerate(text.split("\n"), 1):
         s = raw.strip()
-        if not s or s.startswith("#"):
+        # GNU PO ignores physical blank lines, including between adjacent fragments.
+        if not s:
+            continue
+        if s.startswith("#"):
             if current.fields:
                 yield finish()
                 current, active = Entry(), None
             if s.startswith("#,"):
                 current.flags.update(flag.strip() for flag in s[2:].split(","))
-            elif not s or s.startswith("#~"):
+            elif s.startswith("#~"):
                 current.flags.clear()
             continue
         if s.startswith('"'):
             if active is None:
                 raise CatalogError(line, "orphan PO continuation")
-            current.fields[active].extend(fragment(s, line))
+            part = fragment(s, line)
+            if active == "msgstr" and not current.fields.get("msgid", True):
+                current.header_chunks.append((line, len(part)))
+            current.fields[active].extend(part)
             continue
         m = FIELD.fullmatch(s)
         if not m:
             raise CatalogError(line, "unknown or malformed PO directive")
         name, index, quoted = m.groups()
-        if name == "msgctxt" and current.fields or name == "msgid" and "msgid" in current.fields:
+        if (name == "msgctxt" and current.fields) or (name == "msgid" and "msgid" in current.fields):
             yield finish()
             current = Entry()
         key = name
@@ -101,10 +108,29 @@ def entries(text):
             if len(index) > 9:
                 raise CatalogError(line, "plural index exceeds nine digits")
             key = int(index)
+        if name != "msgctxt" and name != "msgid" and "msgid" not in current.fields:
+            raise CatalogError(line, f"{name} occurs before msgid")
+        if name == "msgid_plural" and any(k == "msgstr" or isinstance(k, int) for k in current.fields):
+            raise CatalogError(line, "msgid_plural occurs after translation")
         if key in current.fields:
             raise CatalogError(line, f"duplicate {name} (first at line {current.lines[key]})")
         active = key
         current.lines[key] = line
         current.fields[key] = fragment(quoted, line)
+        if key == "msgstr" and not current.fields.get("msgid", True):
+            current.header_chunks.append((line, len(current.fields[key])))
     if current.fields:
         yield finish()
+
+
+def rule_line(header):
+    """Locate the physical PO line that starts the decoded header field."""
+    encoded = header.fields["msgstr"].encode("utf-8")
+    match = re.search(rb"(?im)^Plural-Forms[ \t]*:", encoded)
+    if match:
+        offset = match.start()
+        for line, size in header.header_chunks:
+            if offset < size:
+                return line
+            offset -= size
+    return header.lines["msgstr"]

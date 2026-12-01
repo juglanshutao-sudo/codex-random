@@ -5,6 +5,7 @@ import unittest
 
 from plural_rule import MAX_N, Parser, RuleError, value
 from plural_witness import audit
+from coverage_plan import plan
 
 HERE = Path(__file__).resolve().parent
 TWO = 'msgid ""\nmsgstr "Plural-Forms: nplurals=2; plural=n != 1;\\n"\n'
@@ -67,6 +68,39 @@ class Catalog(unittest.TestCase):
         found = {p["code"]: p for p in audit(bad, "a")["diagnostics"]}
         self.assertEqual(found["arithmetic"]["n"], 0)
         self.assertEqual(found["out-of-range"]["n"], 1)
+
+    def test_blank_lines_within_entries(self):
+        fuzzy = PAIR.replace('msgstr[1] "muchos"', '\nmsgstr[1] ""\n\n"muchos"')
+        text = TWO + '\n#, fuzzy\n\n' + fuzzy + PAIR.replace('"one"', '"different"')
+        active = audit(text, "a")
+        self.assertEqual((active["plural_entries"], active["fuzzy_skipped"], active["diagnostics"]), (1, 1, []))
+        full = audit(text, "a", include_fuzzy=True)
+        self.assertEqual((full["plural_entries"], full["diagnostics"]), (2, []))
+
+    def test_physical_header_line(self):
+        report = audit((HERE / "examples/django-pl.po").read_text(), "django")
+        self.assertEqual((report["diagnostics"][0]["line"], report["diagnostics"][0]["code"]),
+                         (32, "unreachable"))
+        self.assertEqual((report["coverage"]["cutover"], report["coverage"]["period"]), (2, 100))
+
+    def test_duplicate_and_malformed(self):
+        self.assertEqual(audit(TWO + PAIR + PAIR, "a")["diagnostics"][0]["code"], "duplicate-entry")
+        self.assertEqual(audit(TWO + 'msgid "unfinished"', "a")["diagnostics"][0]["code"], "missing-msgstr")
+        self.assertEqual(audit(TWO + '\nmsgid "x"\nmsgstr[1] ""\nmsgid_plural "xs"', "a")["diagnostics"][0]["code"], "catalog-syntax")
+
+    def test_period_proof_and_sampled_limit(self):
+        tree = Parser("n<16 ? 0 : n%4==1 && n%6==5 ? 1 : 2").parse()
+        points, meta = plan(tree, 0, set())
+        self.assertEqual((meta["cutover"], meta["period"]), (17, 12))
+        self.assertTrue(set(range(29)).issubset(points))
+        for n in (17, 18, 59, 1000001, MAX_N-13):
+            self.assertEqual(value(tree, n), value(tree, n+12))
+        raw = audit(TWO.replace("n != 1", "(n / 3 == 9999)"), "a", scan=0)
+        self.assertEqual(raw["coverage"]["mode"], "sampled")
+        self.assertIn("unobserved", [issue["code"] for issue in raw["diagnostics"]])
+        huge = audit(TWO.replace("n != 1", "n>1001 && n%1000000==17"), "a", scan=0)
+        self.assertEqual(huge["forms"][1]["witness"], 1000017)
+        self.assertEqual(huge["coverage"]["mode"], "sampled")
 
     def test_cli_statuses(self):
         for path, options, status in [
