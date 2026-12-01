@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Offline audit for weekly shifts through clock changes. Python 3.11+."""
+import argparse
+from dataclasses import replace
+from datetime import timedelta
+from pathlib import Path
+import sys
+import tempfile
+
+from exchange import decode, differences, encode, records, stamp
+from roster import InputError, conflicts, expand, read_plan, tz
+
+
+MINUTE = timedelta(minutes=1)
+
+
+def atomic_write(path, content):
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w",
+                                         encoding="utf-8", newline="") as output:
+            temporary = Path(output.name)
+            output.write(content)
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def audit(plan, rows, view_zone, issues_only):
+    zone = tz(view_zone)
+    collisions = list(conflicts(rows))
+    involved = {row.uid for clash in collisions for row in (clash.a, clash.b)}
+    scheduled = sum(row.resolution.start is not None for row in rows)
+    print(f"{plan.id} | {plan.begin} through {plan.end} | gap={plan.gap} fold={plan.fold}")
+    print(f"{len(rows)} requested | {scheduled} scheduled | {len(rows)-scheduled} skipped"
+          f" | {len(collisions)} conflicts")
+    print(f"\nINSTANCES · local request → actual start/end in {view_zone}")
+    emitted = False
+    for row in rows:
+        r = row.resolution
+        if issues_only and r.state == "normal" and row.uid not in involved:
+            continue
+        emitted = True
+        print(f"  {row.wall:%Y-%m-%d %H:%M}  {row.rule.zone}  [{r.state}]  "
+              f"{row.rule.title} ({row.rule.resource})")
+        if r.state.startswith("fold"):
+            print("    possible UTC: " + " or ".join(map(stamp, r.candidates)))
+        if r.start is None:
+            print("    no such local time; omitted from export")
+            continue
+        if r.state == "gap-shift":
+            shift = r.adjusted.replace(tzinfo=None) - row.wall
+            print(f"    gap +{shift // MINUTE}m → {r.adjusted.isoformat(timespec='minutes')}")
+        print(f"    {r.start.astimezone(zone).isoformat(timespec='minutes')} → "
+              f"{row.end.astimezone(zone).isoformat(timespec='minutes')}  ({row.rule.minutes}m)")
+    if not emitted:
+        print("  None.")
+    print("\nRESOURCE CONFLICTS · UTC intersections")
+    for c in collisions:
+        print(f"  {c.a.rule.resource}: {stamp(c.start)} → {stamp(c.end)} "
+              f"({(c.end - c.start) // MINUTE}m)\n"
+              f"    {c.a.uid} × {c.b.uid}")
+    if not collisions:
+        print("  None.")
+
+
+def parser():
+    cli = argparse.ArgumentParser(description=__doc__)
+    ops = cli.add_subparsers(dest="command", required=True)
+    for cmd, helptext in [("audit", "Expand and inspect the rota"),
+                          ("export", "Write resolved instances to .csv or .ics"),
+                          ("verify", "Read a Calendar Fold export and compare it with the rota")]:
+        op = ops.add_parser(cmd, help=helptext)
+        op.add_argument("plan", type=Path, help="UTF-8 JSON weekly plan")
+        if cmd == "audit":
+            op.add_argument("--view-zone", default="Etc/UTC", help="IANA display zone")
+            op.add_argument("--issues-only", action="store_true", help="Only show exceptional or colliding shifts")
+        else:
+            op.add_argument("file", type=Path, help="instance .csv or .ics file")
+        op.add_argument("--gap", choices=["skip", "shift"], help="override plan's missing-time decision")
+        op.add_argument("--fold", choices=["early", "late"], help="override plan's repeated-time decision")
+    return cli
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    try:
+        plan = read_plan(args.plan)
+        plan = replace(plan, gap=args.gap or plan.gap, fold=args.fold or plan.fold)
+        rows = expand(plan)
+        if args.command == "audit":
+            audit(plan, rows, args.view_zone, args.issues_only)
+            return 0
+        fmt = args.file.suffix.lower().lstrip(".")
+        if fmt not in ("csv", "ics"):
+            raise InputError("Instance file name must end in .csv or .ics")
+        result = records(rows)
+        if args.command == "export":
+            if args.file.exists() and args.file.samefile(args.plan):
+                raise InputError("Output path is the source plan")
+            body = encode(result, fmt)
+            if differences(result, decode(body, fmt)):
+                raise InputError("Internal export readback differs from the plan")
+            atomic_write(args.file, body)
+            print(f"Wrote {len(result)} instances to {args.file} ({len(rows)-len(result)} skipped)")
+            return 0
+        actual = decode(args.file.read_text(encoding="utf-8-sig"), fmt)
+        issues = differences(result, actual)
+        if issues:
+            print(f"{len(issues)} differences\n" + "\n".join(issues))
+            return 1
+        print(f"Verified {len(result)} instances · UID, titles, resource, zone, policy and timestamps match.")
+        return 0
+    except (ValueError, OSError) as exc:
+        print(f"Calendar Fold: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

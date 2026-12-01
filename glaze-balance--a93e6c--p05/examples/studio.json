@@ -1,0 +1,89 @@
+{
+  "materials": {
+    "Custer-A": {
+      "source": "https://www.ronroy.net/analyses/custer-article-.pdf p.12, pre-2000 sample A (SGS XRF)",
+      "basis": "dry",
+      "loi_pct": 0.64,
+      "oxides_pct": {
+        "SiO2": 68.6,
+        "Al2O3": 17.4,
+        "Fe2O3": 0.1,
+        "K2O": 9.52,
+        "Na2O": 3.4,
+        "CaO": 0.18,
+        "MgO": 0.05,
+        "P2O5": 0.33
+      }
+    },
+    "Custer-1": {
+      "source": "https://www.ronroy.net/analyses/custer-article-.pdf p.13, 2000–2012 sample 1 (SGS XRF)",
+      "basis": "dry",
+      "loi_pct": 0.69,
+      "oxides_pct": {
+        "SiO2": 72.4,
+        "Al2O3": 15.5,
+        "Fe2O3": 0.26,
+        "K2O": 7.86,
+        "Na2O": 2.62,
+        "CaO": 0.36,
+        "MgO": 0.09,
+        "P2O5": 0.12
+      }
+    },
+    "Silica": {
+      "source": "https://help.glazy.org/concepts/analyses textbook idealized analysis",
+      "basis": "dry",
+      "loi_pct": 0,
+      "oxides_pct": {
+        "SiO2": 100
+      }
+    },
+    "Whiting": {
+      "source": "https://help.glazy.org/concepts/analyses textbook idealized analysis",
+      "basis": "dry",
+      "loi_pct": 43.9,
+      "oxides_pct": {
+        "CaO": 56.1
+      }
+    },
+    "Kaolin": {
+      "source": "https://help.glazy.org/concepts/analyses textbook illustrative analysis",
+      "basis": "dry",
+      "loi_pct": 12.5,
+      "oxides_pct": {
+        "SiO2": 47.3,
+        "Al2O3": 40.2
+      }
+    },
+    "Potash": {
+      "source": "https://help.glazy.org/concepts/analyses textbook illustrative analysis",
+      "basis": "dry",
+      "loi_pct": 0,
+      "oxides_pct": {
+        "SiO2": 64.8,
+        "Al2O3": 18.3,
+        "K2O": 17
+      }
+    }
+  },
+  "recipes_g": {
+    "archive": {
+      "Custer-A": 40,
+      "Silica": 30,
+      "Whiting": 20,
+      "Kaolin": 10
+    },
+    "replacement": {
+      "Custer-1": 40,
+      "Silica": 30,
+      "Whiting": 20,
+      "Kaolin": 10
+    },
+    "textbook": {
+      "Potash": 40,
+      "Silica": 30,
+      "Whiting": 20,
+      "Kaolin": 10
+    }
+  }
+}

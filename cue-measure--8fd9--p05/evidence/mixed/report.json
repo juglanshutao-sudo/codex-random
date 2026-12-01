@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "input_sha256": "1b894ea6cc73832bed63b90e8d0deb414b7b1ba9bcbea25e0c0b6b93363b17ca",
+  "output_sha256": "5d7aefa1e6027aff8b6afa2b02463c0bbd13664ca14446c0d6ca1b4693956853",
+  "wcwidth": "0.9.4",
+  "limits": {
+    "cells": 14,
+    "lines": 2,
+    "cps": 15.0
+  },
+  "cues": [
+    {
+      "number": 1,
+      "id": "片头",
+      "timing": "00:00:00.000 --> 00:00:01.500 align:start",
+      "before_widths": [
+        22
+      ],
+      "after_widths": [
+        10,
+        12
+      ],
+      "visible_graphemes": 11,
+      "cps": 7.333,
+      "changed": true,
+      "diagnostics": []
+    },
+    {
+      "number": 2,
+      "id": "日文",
+      "timing": "00:00:01.500 --> 00:00:03.200",
+      "before_widths": [
+        22
+      ],
+      "after_widths": [
+        14,
+        8
+      ],
+      "visible_graphemes": 11,
+      "cps": 6.471,
+      "changed": true,
+      "diagnostics": []
+    },
+    {
+      "number": 3,
+      "id": "组合字",
+      "timing": "00:00:03.300 --> 00:00:05.000",
+      "before_widths": [
+        13
+      ],
+      "after_widths": [
+        13
+      ],
+      "visible_graphemes": 9,
+      "cps": 5.294,
+      "changed": false,
+      "diagnostics": []
+    },
+    {
+      "number": 4,
+      "id": "不可断词",
+      "timing": "00:00:05.000 --> 00:00:05.500",
+      "before_widths": [
+        22
+      ],
+      "after_widths": [
+        22
+      ],
+      "visible_graphemes": 22,
+      "cps": 44.0,
+      "changed": false,
+      "diagnostics": [
+        "no-fit",
+        "high-speed"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "两位发言人",
+      "timing": "00:00:05.500 --> 00:00:08.500",
+      "before_widths": [
+        10,
+        8
+      ],
+      "after_widths": [
+        10,
+        8
+      ],
+      "visible_graphemes": 9,
+      "cps": 3.0,
+      "changed": false,
+      "diagnostics": [
+        "speaker-lines"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "逐词",
+      "timing": "00:00:08.500 --> 00:00:11.500",
+      "before_widths": null,
+      "after_widths": null,
+      "visible_graphemes": null,
+      "cps": null,
+      "changed": false,
+      "diagnostics": [
+        "special-markup"
+      ]
+    }
+  ],
+  "summary": {
+    "cues": 6,
+    "changed": 2,
+    "flagged": 3
+  }
+}

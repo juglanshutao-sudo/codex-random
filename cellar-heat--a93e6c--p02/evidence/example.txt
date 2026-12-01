@@ -1,0 +1,7 @@
+Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.18 m | Period 24 h | U 2.381 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum        7.3067    0.61376     5.3488             0.000      0.0000
+2R1C              5.361    0.45032     4.2157           -26.629     -1.1331
+FV(64)           7.3057    0.61368     5.3486            -0.014     -0.0002
+FV storage balance residual 6.40e-15; lag refers to a single cycle.
