@@ -74,8 +74,18 @@ class Table:
     def ink(self, s, color):
         return f'\033[{color}m{s}\033[0m' if self.color else s
 
+    @property
+    def width(self):
+        return min(78, max(18, shutil.get_terminal_size((76,24)).columns-2))
+
+    def readout(self, lines):
+        for line in lines:
+            for part in textwrap.wrap(line, self.width, replace_whitespace=False,
+                                      break_long_words=False, break_on_hyphens=False) or ['']:
+                print(part)
+
     def show(self, game, message=''):
-        width = min(78, max(24,shutil.get_terminal_size((76,24)).columns-2))
+        width = self.width
         if self.tty:
             print('\033[H\033[2J', end='')
         bar = self.ink('─'*width,'38;5;66')
@@ -83,9 +93,16 @@ class Table:
             for chunk in textwrap.wrap(s, width, replace_whitespace=False) or ['']:
                 print(self.ink(chunk,tone))
         line('P R E F I X   P A R L O R','1;38;5;223')
-        line(f'Half-word letterpress   /   edition 01   /   seed {game.seed}','38;5;109')
+        if width >= 56:
+            line(f'Half-word letterpress   /   edition 01   /   seed {game.seed}','38;5;109')
+        else:
+            line(f'edition 01   /   seed {game.seed}','38;5;109')
         print(bar)
-        line(f'ROUND {game.number:02}     {game.names[0]}  {game.score[0]}    /    {game.score[1]}  {game.names[1]}     •  first to 3')
+        if width >= 56:
+            line(f'ROUND {game.number:02}     {game.names[0]}  {game.score[0]}    /    {game.score[1]}  {game.names[1]}     •  first to 3')
+        else:
+            line(f'ROUND {game.number:02}   /   first to 3')
+            line(f'{game.names[0]}  {game.score[0]}    /    {game.score[1]}  {game.names[1]}')
         print()
         rack = ' '.join(game.prefix.upper()) + ' _' if game.prefix else '_'
         line('   '+rack,'1;38;5;222')
@@ -103,11 +120,12 @@ class Table:
             line(f'{game.names[game.turn]}, give a longer house word beginning {game.prefix.upper()}.')
             line('prove WORD  /  fold    •    A wrong word costs the point.','1;38;5;215')
         elif game.phase == 'interval':
-            line('Round sealed. Review the proof or turn to the next round.')
+            line('Round sealed. Type replay to read its moves and verdict.')
             line('next  /  replay  /  study PREFIX  /  save FILE','1;38;5;215')
         else:
             line(f'{game.names[game.score.index(3)]} won the match. The receipt is ready.')
-            line('replay  /  study PREFIX  /  save FILE  /  rematch  /  quit','1;38;5;215')
+            line('replay all   Read every round and verdict.','1;38;5;215')
+            line('save FILE  /  rematch  /  quit','1;38;5;215')
         if message:
             line(message, '1;38;5;213')
         sys.stdout.flush()
@@ -126,7 +144,7 @@ HELP = [
     'challenge  ask the last writer for proof',
     'prove WORD give one word when challenged; fold concedes',
     'next       begin the next round',
-    'replay     read the current round; replay N selects a sealed round',
+    'replay     read this sealed round; replay N selects a round; replay all reads the full match after it ends',
     'study PRE  compare continuations between rounds',
     'save FILE  write a portable receipt (replaces that path)',
     'rematch    fresh seed after a completed match',
@@ -163,7 +181,8 @@ def main():
     ui.show(g)
     while True:
         try:
-            raw = input('set › ').strip()
+            prompt = {'play':'letter', 'proof':'proof', 'interval':'round', 'over':'match'}[g.phase]
+            raw = input(prompt+' › ').strip()
         except (EOFError, KeyboardInterrupt):
             print()
             break
@@ -183,11 +202,18 @@ def main():
                 elif cmd=='study':
                     lines = study(arg)
                 else:
-                    n = int(arg) if arg.isdecimal() else g.number if not arg else 0
-                    if not 1<=n<=g.number:
+                    if arg.lower() == 'all':
+                        if g.phase != 'over':
+                            raise ValueError('Finish the match first, or enter replay N for a sealed round.')
+                        n = None
+                    else:
+                        n = int(arg) if arg.isdecimal() else g.number if not arg else 0
+                    if n is not None and not 1<=n<=g.number:
                         raise ValueError('Enter a recorded round number.')
                     lines = list(replay(g,n))
-                print('\n'+'\n'.join(lines)+'\n')
+                print()
+                ui.readout(lines)
+                print()
                 continue
             if cmd=='save':
                 if not arg:

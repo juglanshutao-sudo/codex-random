@@ -24,7 +24,7 @@ python3 parlor.py --study cla
 | 排字时 | 单个 A–Z | 接在右边。词片段可以无效，裁判不会提前揭穿 |
 | 上一手已落 | `challenge` | 上一手必须用 `prove WORD` 交出一个更长、以整段开头且已收录的四字母以上词 |
 | 被质疑时 | `fold` | 放弃举证，对方得分。格式不合可重输，但提交错误词会输掉该轮 |
-| 封盘后 | `replay`、`replay 1`、`study cla` | 查看本轮、指定轮或全词库的续字分析。进行中的轮次保留悬念 |
+| 封盘后 | `replay`、`replay 1`、`study cla` | 查看本轮、指定轮或全词库的续字分析。完赛后输入 `replay all` 可通读整场 |
 | 换轮或重开 | `next`、`rematch`、`restart yes` | 下一轮、完赛后换种子、用同一种子从头开始。重开会重置当前桌和自动存档 |
 | 任意时刻 | `save my game.json`、`quit` | 原子写下本桌动作或退出；未指定自动保存时请先保存 |
 | 查表 | `rules`、`help`、`table` | 规则、命令或重绘牌桌 |

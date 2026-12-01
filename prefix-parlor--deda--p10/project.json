@@ -4,5 +4,5 @@
   "mechanism":"有限词库裁判、终词剪枝、部分记忆词典树策略与确定性收据回放",
   "entry":"parlor.py","run":"python3 parlor.py --seed 426","demo":"python3 parlor.py --replay examples/evening.json",
   "verification":["python3 test_parlor.py","python3 probe.py","evidence/evening-replay.txt","evidence/table.png","evidence/pocket.png"],
-  "status":"V1-ready-for-independent-review"
+  "status":"V2-ready-for-independent-recheck"
 }
