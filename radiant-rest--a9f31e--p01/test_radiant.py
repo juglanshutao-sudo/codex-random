@@ -1,4 +1,7 @@
+import csv
 import math
+from pathlib import Path
+import tempfile
 import unittest
 from dataclasses import replace
 
@@ -32,6 +35,30 @@ class RadiantTests(unittest.TestCase):
         self.assertAlmostEqual(hotter.solve()["time_s"]["nonlinear"], base/8)
         near = replace(CASE, target_K=math.nextafter(CASE.ambient_K, CASE.initial_K))
         self.assertGreater(near.solve()["time_s"]["nonlinear"], base)
+
+    def test_verified_grid_and_tampered_cell(self):
+        from verify_grid import verify
+        evidence = Path(__file__).parent / "evidence"
+        self.assertEqual(verify(evidence)["within_5pct_recounted"], {"ambient": 1857, "initial": 1649})
+        with (evidence / "errors.csv").open() as src:
+            first = next(csv.DictReader(src))
+        first["error_pct_initial"] = "0"
+        with tempfile.TemporaryDirectory() as directory:
+            with (Path(directory)/"errors.csv").open("w", newline="") as dst:
+                writer = csv.DictWriter(dst, fieldnames=first.keys())
+                writer.writeheader()
+                writer.writerow(first)
+            with self.assertRaisesRegex(ValueError, "inconsistent signed error"):
+                verify(directory)
+
+    def test_midpoint_and_counterexample(self):
+        t = CASE.solve(include_midpoint=True)
+        center_K = 300 + math.sqrt((600-300)*(450-300))
+        h = .8 * SIGMA * (center_K+300) * (center_K**2+300**2)
+        expected = 900/(.12*h) * math.log(2)
+        self.assertAlmostEqual(t["time_s"]["log_midpoint"], expected, places=10)
+        hot = replace(CASE, initial_K=1200, target_K=300.9)
+        self.assertGreater(hot.solve(include_midpoint=True)["error_pct"]["log_midpoint"], 22)
 
     def test_invalid(self):
         for kw in ({"emissivity": 0}, {"emissivity": 2}, {"ambient_K": -3}, {"target_K": 300},
