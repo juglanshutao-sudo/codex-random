@@ -20,6 +20,26 @@ python -m unittest discover -s tests -v
 
 `periodogram.csv` 在 0.10 至 0.90 周/天给出 321 个模型频率的拟合功率。`window.csv` 是观测时刻本身在 0 至 1.5 周/天偏移量上的功率。检查偏移 1 附近即可看到日窗。`case.json` 中的 `band_margin` 是真峰邻域最大功率减去反射峰邻域最大功率。峰值并列且相距超过 1/跨度时，`estimate` 留空，极端候选记录在 `best_low` 与 `best_high`。
 
+## 检查已有的观测值
+
+`diagnose.py` 直接读取已有 `day,value`，给两个指定频率分别拟合常数与正余弦，保留每次观测的预测和残差。默认比较 .27 与 .73。下例比较试验 8 的全局最高峰与注入真值，即使没有真值标签也可做相同的两个模型比较。该诊断采用固定频率网格，日历跨度限于 100 天内，以保证每个逆跨度至少约四个网格间隔。
+
+```sh
+python diagnose.py examples/reflected/observations.csv --pair .2775 .73 --out runs/diagnosis
+```
+
+频率 .2775 的残差平方和为 31.833，.73 的为 32.719。两条模型曲线解释的方差分别约为 32.0% 和 30.1%；单次数据的微小拟合优势无法证明哪个频率产生了观测。[模型对照](examples/diagnosed/comparison.json) · [逐次残差](examples/diagnosed/fits.csv)
+
+![Trial 8 periodogram shows the reflected and injected peaks; the sampling window has power 0.416 at one cycle per day.](examples/diagnosed/alias.png)
+
+上图和独立参考计算为可选复验，核心命令只依赖 NumPy。测试过的参考工具为 SciPy 1.17.0 与 Matplotlib 3.10.8。
+
+```sh
+python -m pip install 'scipy>=1.15' 'matplotlib>=3.8'
+python verify_reference.py
+python plot_case.py --out runs/alias.png
+```
+
 ## 注册实验结论
 
 **在声明范围内获得支持。** 真频率 0.73、噪声标准差 0.45 时，64 对试验中日采样全部存在无法区分的远距并列峰。±0.25 天日历在 64 次中均定位到真频率的 1/32 周/天邻域。命中率的 Wilson 95% 区间为 [0.943, 1.000]。配对命中率之差为 1.000；该样本中每对差值都是 1，配对自助区间退化为 [1,1]，无法刻画未观测的失败概率。[预先规定的假设与阈值](docs/preregistration.md) · [主结果](evidence/study/primary.json)

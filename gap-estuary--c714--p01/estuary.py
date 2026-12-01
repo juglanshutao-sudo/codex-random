@@ -48,7 +48,8 @@ def projector(t):
     x = np.stack((np.cos(angles), np.sin(angles)), axis=-1)
     x -= x.mean(axis=1, keepdims=True)
     u, s, _ = np.linalg.svd(x, full_matrices=False)
-    return u * (s > 1e-12*s[:, :1])[:, None, :]
+    scale = np.maximum(s[:, :1], math.sqrt(len(t)))
+    return u * (s > 1e-12*scale)[:, None, :]
 
 
 def powers(basis, y):
