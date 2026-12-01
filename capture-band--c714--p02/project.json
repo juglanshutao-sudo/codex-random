@@ -1,0 +1,12 @@
+{
+  "name": "Capture Band · 自助区间实验",
+  "project_id": "20261201-c7149f02-P02",
+  "category": "F",
+  "owner": "/root/p02",
+  "mechanisms": ["integer binomial enumeration", "conditional order statistics", "stratified Monte Carlo", "Wilson score inversion"],
+  "entrypoint": "capture.py",
+  "status": "V1 reviewable",
+  "purpose": "Identify when small-sample Bernoulli percentile intervals miss and separate finite resample effects from simulation error.",
+  "demo": "evidence/coverage.png",
+  "evidence": ["docs/protocol.md","docs/results.md","evidence/main","evidence/test-v1.txt","docs/iterations.md"]
+}
