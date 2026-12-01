@@ -101,7 +101,7 @@ class Counts:
                     splay_minus_fixed=str(cost - self.fixed))
 
 
-def replay(size, trace, *, audit=False, details=False):
+def replay(size, trace, *, audit=False, details=False, through=None):
     fixed = Tree(size)
     moving = Tree(size)
     counts = Counts()
@@ -109,6 +109,8 @@ def replay(size, trace, *, audit=False, details=False):
     for index, key in enumerate(trace):
         if type(key) is not int or not 0 <= key < size:
             raise ValueError(f"第 {index + 1} 个键必须是 0..{size - 1} 范围内的整数")
+        if through is not None and index >= through:
+            continue
         root_before = moving.root
         static = fixed.search_cost(key)
         comparisons = moving.search_cost(key)
@@ -146,7 +148,7 @@ def main():
         price = Fraction(args.rotation_price)
         if price < 0:
             raise ValueError("旋转价格须非负")
-        costs, tree, steps = replay(doc["size"], trace[:count], audit=args.audit, details=args.steps)
+        costs, tree, steps = replay(doc["size"], trace, audit=args.audit, details=args.steps, through=count)
         result = dict(accesses=count, root=tree.root, rotation_price=str(price), **costs.report(price))
         if args.steps:
             result.update(steps=steps, left=tree.left, right=tree.right)

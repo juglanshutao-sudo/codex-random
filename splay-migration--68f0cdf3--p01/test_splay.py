@@ -59,6 +59,15 @@ class TreeTests(unittest.TestCase):
         for mode, seed, trace in workloads(31, 8):
             self.assertEqual(Counter(trace), {key: 8 for key in range(31)})
 
+    def test_prefix_validates_unexecuted_suffix(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "trace.json"
+            path.write_text(json.dumps({"size": 3, "trace": [0, 9]}))
+            proc = subprocess.run([sys.executable, "splay.py", str(path), "--through", "0"],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("第 2 个键", proc.stderr)
+
     def test_cli_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "input.json"
