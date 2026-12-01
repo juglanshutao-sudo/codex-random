@@ -11,15 +11,15 @@
   "path": "pattern-berth--a83f6b--p02",
   "owner": "/root/p02",
   "exploratory": true,
-  "status": "V1 独立审查中",
+  "status": "V3 待独立复验",
   "acceptance": "pending",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "fcbea69e-7629-4445-ac34-9db098d84e18",
   "versions": {
     "v1": "d6b7633d18b0b68634bf1e9a75519df920499e70"
   },
-  "demo": "evidence/v1/report.md",
-  "version": "d6b7633d18b0b68634bf1e9a75519df920499e70",
+  "demo": "evidence/v3/report.md",
+  "version": "1a2ce00c1084bcb737114e9d6b3a7d58231e3df1",
   "source": "README.md",
-  "run": "python3 -B berth.py replay --input examples/four-items.json"
+  "run": "python3 -B berth.py ablate --out /tmp/berth-ablation"
 }
