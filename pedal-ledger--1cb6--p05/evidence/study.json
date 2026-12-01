@@ -1,0 +1,483 @@
+{
+  "schema": 2,
+  "order": "tick, ascending track, in-track event",
+  "sha256": "e005469d9391e0d987aed2402279447fffcd0dc2c502845085bd9f66dd7c179b",
+  "format": 1,
+  "ppqn": 480,
+  "tracks": 4,
+  "eof_tick": 1680,
+  "eof_events": [
+    "T1E3",
+    "T2E11",
+    "T3E4",
+    "T4E5"
+  ],
+  "default_us_per_quarter": 500000,
+  "tempos": [
+    {
+      "tick": 0,
+      "us_per_quarter": 500000,
+      "event": "T1E1"
+    },
+    {
+      "tick": 480,
+      "us_per_quarter": 1000000,
+      "event": "T1E2"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "port": 0,
+      "channel": 1,
+      "pitch": 60,
+      "velocity": 80,
+      "onset": "T2E1",
+      "release": "T2E3",
+      "pedal": "T3E1",
+      "end": "T2E5",
+      "end_reason": "same_pitch_restrike",
+      "pairing": "direct",
+      "key_ms": 250.0,
+      "sounding_ms": 375.0,
+      "tail_ms": 125.0,
+      "observed_ms": 375.0,
+      "alternate": null
+    },
+    {
+      "id": 2,
+      "port": 0,
+      "channel": 2,
+      "pitch": 48,
+      "velocity": 52,
+      "onset": "T4E1",
+      "release": "T4E2",
+      "pedal": null,
+      "end": "T4E2",
+      "end_reason": "key_up",
+      "pairing": "direct",
+      "key_ms": 750.0,
+      "sounding_ms": 750.0,
+      "tail_ms": 0.0,
+      "observed_ms": 750.0,
+      "alternate": null
+    },
+    {
+      "id": 3,
+      "port": 0,
+      "channel": 1,
+      "pitch": 64,
+      "velocity": 66,
+      "onset": "T2E2",
+      "release": "T2E4",
+      "pedal": "T3E1",
+      "end": "T3E2",
+      "end_reason": "pedal_up",
+      "pairing": "direct",
+      "key_ms": 187.5,
+      "sounding_ms": 1125.0,
+      "tail_ms": 937.5,
+      "observed_ms": 1125.0,
+      "alternate": null
+    },
+    {
+      "id": 4,
+      "port": 0,
+      "channel": 1,
+      "pitch": 60,
+      "velocity": 85,
+      "onset": "T2E5",
+      "release": "T2E6",
+      "pedal": "T3E1",
+      "end": "T3E2",
+      "end_reason": "pedal_up",
+      "pairing": "direct",
+      "key_ms": 375.0,
+      "sounding_ms": 875.0,
+      "tail_ms": 500.0,
+      "observed_ms": 875.0,
+      "alternate": null
+    },
+    {
+      "id": 5,
+      "port": 0,
+      "channel": 1,
+      "pitch": 71,
+      "velocity": 85,
+      "onset": "T2E7",
+      "release": "T2E8",
+      "pedal": null,
+      "end": "T2E8",
+      "end_reason": "key_up",
+      "pairing": "direct",
+      "key_ms": 500.0,
+      "sounding_ms": 500.0,
+      "tail_ms": 0.0,
+      "observed_ms": 500.0,
+      "alternate": null
+    },
+    {
+      "id": 6,
+      "port": 0,
+      "channel": 2,
+      "pitch": 55,
+      "velocity": 48,
+      "onset": "T4E3",
+      "release": "T4E4",
+      "pedal": null,
+      "end": "T4E4",
+      "end_reason": "key_up",
+      "pairing": "direct",
+      "key_ms": 750.0,
+      "sounding_ms": 750.0,
+      "tail_ms": 0.0,
+      "observed_ms": 750.0,
+      "alternate": null
+    },
+    {
+      "id": 7,
+      "port": 0,
+      "channel": 1,
+      "pitch": 69,
+      "velocity": 79,
+      "onset": "T2E9",
+      "release": "T2E10",
+      "pedal": "T3E3",
+      "end": null,
+      "end_reason": "open_at_eof",
+      "pairing": "direct",
+      "key_ms": 625.0,
+      "sounding_ms": null,
+      "tail_ms": null,
+      "observed_ms": 1000.0,
+      "alternate": null
+    }
+  ],
+  "warnings": [
+    {
+      "code": "pedal_still_down",
+      "event": "T3E3",
+      "port": 0,
+      "channel": 1
+    },
+    {
+      "code": "open_at_eof",
+      "event": "T2E9",
+      "note_id": 7,
+      "waiting_for": "pedal_up_or_restrike"
+    }
+  ],
+  "events": {
+    "T1E1": {
+      "tick": 0,
+      "ms": 0.0,
+      "track": 1,
+      "event": 1,
+      "byte": 22,
+      "kind": "tempo",
+      "data": [
+        500000
+      ]
+    },
+    "T2E1": {
+      "tick": 0,
+      "ms": 0.0,
+      "track": 2,
+      "event": 1,
+      "byte": 50,
+      "kind": "on",
+      "data": [
+        60,
+        80,
+        144
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T4E1": {
+      "tick": 0,
+      "ms": 0.0,
+      "track": 4,
+      "event": 1,
+      "byte": 131,
+      "kind": "on",
+      "data": [
+        48,
+        52,
+        145
+      ],
+      "port": 0,
+      "channel": 2
+    },
+    "T3E1": {
+      "tick": 80,
+      "ms": 83.333333,
+      "track": 3,
+      "event": 1,
+      "byte": 106,
+      "kind": "cc",
+      "data": [
+        64,
+        127
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T2E2": {
+      "tick": 120,
+      "ms": 125.0,
+      "track": 2,
+      "event": 2,
+      "byte": 54,
+      "kind": "on",
+      "data": [
+        64,
+        66,
+        144
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T2E3": {
+      "tick": 240,
+      "ms": 250.0,
+      "track": 2,
+      "event": 3,
+      "byte": 58,
+      "kind": "off",
+      "data": [
+        60,
+        48,
+        128
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T2E4": {
+      "tick": 300,
+      "ms": 312.5,
+      "track": 2,
+      "event": 4,
+      "byte": 62,
+      "kind": "off",
+      "data": [
+        64,
+        32,
+        128
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T2E5": {
+      "tick": 360,
+      "ms": 375.0,
+      "track": 2,
+      "event": 5,
+      "byte": 65,
+      "kind": "on",
+      "data": [
+        60,
+        85,
+        144
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T1E2": {
+      "tick": 480,
+      "ms": 500.0,
+      "track": 1,
+      "event": 2,
+      "byte": 29,
+      "kind": "tempo",
+      "data": [
+        1000000
+      ]
+    },
+    "T2E6": {
+      "tick": 600,
+      "ms": 750.0,
+      "track": 2,
+      "event": 6,
+      "byte": 69,
+      "kind": "off",
+      "data": [
+        60,
+        0,
+        144
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T4E2": {
+      "tick": 600,
+      "ms": 750.0,
+      "track": 4,
+      "event": 2,
+      "byte": 135,
+      "kind": "off",
+      "data": [
+        48,
+        32,
+        129
+      ],
+      "port": 0,
+      "channel": 2
+    },
+    "T2E7": {
+      "tick": 720,
+      "ms": 1000.0,
+      "track": 2,
+      "event": 7,
+      "byte": 74,
+      "kind": "on",
+      "data": [
+        71,
+        85,
+        144
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T3E2": {
+      "tick": 840,
+      "ms": 1250.0,
+      "track": 3,
+      "event": 2,
+      "byte": 110,
+      "kind": "cc",
+      "data": [
+        64,
+        63
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T2E8": {
+      "tick": 960,
+      "ms": 1500.0,
+      "track": 2,
+      "event": 8,
+      "byte": 78,
+      "kind": "off",
+      "data": [
+        71,
+        0,
+        128
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T4E3": {
+      "tick": 960,
+      "ms": 1500.0,
+      "track": 4,
+      "event": 3,
+      "byte": 140,
+      "kind": "on",
+      "data": [
+        55,
+        48,
+        145
+      ],
+      "port": 0,
+      "channel": 2
+    },
+    "T2E9": {
+      "tick": 1200,
+      "ms": 2000.0,
+      "track": 2,
+      "event": 9,
+      "byte": 83,
+      "kind": "on",
+      "data": [
+        69,
+        79,
+        144
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T4E4": {
+      "tick": 1320,
+      "ms": 2250.0,
+      "track": 4,
+      "event": 4,
+      "byte": 145,
+      "kind": "off",
+      "data": [
+        55,
+        32,
+        129
+      ],
+      "port": 0,
+      "channel": 2
+    },
+    "T3E3": {
+      "tick": 1440,
+      "ms": 2500.0,
+      "track": 3,
+      "event": 3,
+      "byte": 114,
+      "kind": "cc",
+      "data": [
+        64,
+        64
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T2E10": {
+      "tick": 1500,
+      "ms": 2625.0,
+      "track": 2,
+      "event": 10,
+      "byte": 88,
+      "kind": "off",
+      "data": [
+        69,
+        0,
+        128
+      ],
+      "port": 0,
+      "channel": 1
+    },
+    "T1E3": {
+      "tick": 1680,
+      "ms": 3000.0,
+      "track": 1,
+      "event": 3,
+      "byte": 37,
+      "kind": "eot",
+      "data": []
+    },
+    "T2E11": {
+      "tick": 1680,
+      "ms": 3000.0,
+      "track": 2,
+      "event": 11,
+      "byte": 93,
+      "kind": "eot",
+      "data": []
+    },
+    "T3E4": {
+      "tick": 1680,
+      "ms": 3000.0,
+      "track": 3,
+      "event": 4,
+      "byte": 118,
+      "kind": "eot",
+      "data": []
+    },
+    "T4E5": {
+      "tick": 1680,
+      "ms": 3000.0,
+      "track": 4,
+      "event": 5,
+      "byte": 150,
+      "kind": "eot",
+      "data": []
+    }
+  },
+  "alternate_order": "tick, descending track, in-track event"
+}

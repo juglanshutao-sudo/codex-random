@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "ticks_per_second": 90000,
+  "origin_policy": "first-map",
+  "origin_pts_unwrapped": 10000,
+  "segments": [
+    {
+      "sequence": 0,
+      "uri": "one.vtt",
+      "extinf_s": "4",
+      "source": "header",
+      "local_ms": 0,
+      "raw_pts": 10000,
+      "unwrapped_pts": 10000,
+      "epoch": 0,
+      "input_cues": 1
+    },
+    {
+      "sequence": 1,
+      "uri": "two.vtt",
+      "extinf_s": "4",
+      "source": "header",
+      "local_ms": 10000,
+      "raw_pts": 370000,
+      "unwrapped_pts": 370000,
+      "epoch": 0,
+      "input_cues": 1
+    }
+  ],
+  "cues": [
+    {
+      "output_cue": 1,
+      "start_ticks": 270000,
+      "end_ticks": 450000,
+      "sources": [
+        {
+          "sequence": 0,
+          "cue": 1,
+          "action": "kept",
+          "local_start_ms": 3000,
+          "local_end_ms": 5000,
+          "settings": ""
+        },
+        {
+          "sequence": 1,
+          "cue": 1,
+          "action": "adjacent-copy",
+          "local_start_ms": 9000,
+          "local_end_ms": 11000,
+          "settings": ""
+        }
+      ]
+    }
+  ],
+  "copies_removed": 1
+}

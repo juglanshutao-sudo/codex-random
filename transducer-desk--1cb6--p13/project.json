@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P13",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "project_path": "transducer-desk--1cb6--p13",
+  "category": "G",
+  "claim_sequence": 189,
+  "purpose": "语言工具学习者",
+  "main_user_action": "编译转导规则并串联检查字符串",
+  "inputs_outputs": "文本 DSL 与字符串→编译图、轨迹与输出",
+  "distinct_from_related_projects": [
+    "与栈机调试的可变栈、内存和逆向执行分开"
+  ],
+  "core_mechanism": "有穷状态转导器的输入消费与输出串、组合和诊断",
+  "outcome": "编译并组合两台带末端输出的转导器，显示接受与拒绝轨迹，判断等价或给出反例。",
+  "demo": "evidence/product.svg",
+  "run": "python -m desk run evidence/product.fst かん --trace",
+  "exploration": false,
+  "demand_counted": false,
+  "title": "转写机台",
+  "name": "转写机台",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "b03f185eee3cdc32b42f2f5b461c7f8f574276f8",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p14"
+  ],
+  "references": [
+    "https://fomafst.github.io/morphtut.html",
+    "https://aclanthology.org/J97-2003.pdf",
+    "https://fomafst.github.io/",
+    "https://aclanthology.org/W16-2409.pdf",
+    "https://pypi.org/project/pynini/"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "G",
+    "编译转导规则并串联检查字符串"
+  ],
+  "evidence": [
+    "evidence/product.svg",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

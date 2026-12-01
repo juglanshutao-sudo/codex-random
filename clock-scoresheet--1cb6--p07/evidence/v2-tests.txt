@@ -1,0 +1,19 @@
+test_csv_real_game (test_scoresheet.Command.test_csv_real_game) ... ok
+test_errors_and_strict (test_scoresheet.Command.test_errors_and_strict) ... ok
+test_game_selector_and_jsonl (test_scoresheet.Command.test_game_selector_and_jsonl) ... ok
+test_opening_override (test_scoresheet.Command.test_opening_override) ... ok
+test_clock_gain_and_reanchor (test_scoresheet.Timings.test_clock_gain_and_reanchor) ... ok
+test_conflict_vs_duplicated_readings (test_scoresheet.Timings.test_conflict_vs_duplicated_readings) ... ok
+test_emt_and_discrepancy (test_scoresheet.Timings.test_emt_and_discrepancy) ... ok
+test_fen_black (test_scoresheet.Timings.test_fen_black) ... ok
+test_gap (test_scoresheet.Timings.test_gap) ... ok
+test_interval_conflict_and_bounds (test_scoresheet.Timings.test_interval_conflict_and_bounds) ... ok
+test_invalid_annotation (test_scoresheet.Timings.test_invalid_annotation) ... ok
+test_malformed_structure (test_scoresheet.Timings.test_malformed_structure) ... ok
+test_nested_variation_and_comments (test_scoresheet.Timings.test_nested_variation_and_comments) ... ok
+test_unsupported_control_keeps_emt (test_scoresheet.Timings.test_unsupported_control_keeps_emt) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.289s
+
+OK

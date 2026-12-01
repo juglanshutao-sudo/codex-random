@@ -1,0 +1,25 @@
+Code commit b03f185eee3cdc32b42f2f5b461c7f8f574276f8
+Project transducer-desk--1cb6--p13
+Fresh git archive, Linux x86_64
+$ python -B -m unittest discover -s tests -v
+test_empty_alphabet_has_one_word (test_cli.CLI.test_empty_alphabet_has_one_word) ... ok
+test_unary_depth_fails_fast (test_cli.CLI.test_unary_depth_fails_fast) ... ok
+test_cycle_delays_need_common_accepting_suffix (test_compare.Equivalent.test_cycle_delays_need_common_accepting_suffix) ... ok
+test_empty_domain_and_eof_witness (test_compare.Equivalent.test_empty_domain_and_eof_witness) ... ok
+test_random_comparisons_and_concrete_witness (test_compare.Equivalent.test_random_comparisons_and_concrete_witness) ... ok
+test_shifted_outputs_and_dead_paths (test_compare.Equivalent.test_shifted_outputs_and_dead_paths) ... ok
+test_partial_middle_chunk_omits_whole_arc (test_core.Tails.test_partial_middle_chunk_omits_whole_arc) ... ok
+test_tail_changes_downstream_state_and_then_emits_its_tail (test_core.Tails.test_tail_changes_downstream_state_and_then_emits_its_tail) ... ok
+test_generated_partial_machines (test_differential.Differential.test_generated_partial_machines) ... ok
+test_diagnostics (test_language.Grammar.test_diagnostics) ... ok
+test_duplicate_arc_and_final (test_language.Grammar.test_duplicate_arc_and_final) ... ok
+test_escape_hash_forward_refs_and_unicode_round_trip (test_language.Grammar.test_escape_hash_forward_refs_and_unicode_round_trip) ... ok
+test_explicit_empty_domain (test_language.Grammar.test_explicit_empty_domain) ... ok
+test_missing_header (test_language.Grammar.test_missing_header) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.037s
+
+OK
+
+Exit code 0
