@@ -14,6 +14,12 @@
 
 公共索引的维护权已经在共同分支登记。复用 c345d13252 团队的 `_lab/catalog/` 入口；本批负责独立项目的规范元数据和本页。目录使用稳定的 `<slug>--993475da--pNN` 形式。没有执行公开部署。
 
-## 当前状态
+## 阶段记录
 
-登记已核实，首波 P01–P06 已派发。此版本为启动检查点，合格交付数为 0。后续版本以真实的开发、评审和保存结果替换此状态。
+| 固定版本 | 槽位 | 已发生的检查 |
+| --- | --- | --- |
+| [864d26c](https://github.com/juglanshutao-sudo/codex-random/commit/864d26c6623eff7aba84551ccb30f66187b8d600) | P01–P03 | 主智能体重跑单摆 48 组、哈希路由 240 条观测、音频抖动全实验并比较归档。已派发独立研究审查。 |
+| [1a97304](https://github.com/juglanshutao-sudo/codex-random/commit/1a97304293c88599b398e2d320c6872906ed9a22) | P04–P05 | 排队的逐客反例复现；PDF 页标顺序用 Poppler 读取，12 页修改前后的栅格化图像逐字节相同。 |
+| [2e05f62](https://github.com/juglanshutao-sudo/codex-random/commit/2e05f6245733344443fe5db249db419242562afb) | P06 | 重跑 7 项测试及账本重放，示例的 6 笔事件与 3 笔结算均可核对。 |
+
+共同登记的首波进展已在 [640e6d8](https://github.com/juglanshutao-sudo/codex-random/commit/640e6d8fc015765dce43673a8dbc2dc8468f9f4b) 核对。P07–P09 已启动；P10–P16 保留其登记归属并按实际并发分波启动。此检查点的正式交付数为 0。
