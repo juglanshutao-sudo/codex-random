@@ -97,8 +97,8 @@ def metrics(counts):
     denominator = twice_tp + counts["split_pairs"] + counts["merge_pairs"]
     return {
         "pair_f1": twice_tp / denominator if denominator else 1.0,
-        "boundary_split_rate": counts["false_cuts"] / counts["true_joins"],
-        "boundary_merge_rate": counts["false_joins"] / counts["true_cuts"],
+        "boundary_split_rate": counts["false_cuts"] / counts["true_joins"] if counts["true_joins"] else None,
+        "boundary_merge_rate": counts["false_joins"] / counts["true_cuts"] if counts["true_cuts"] else None,
     }
 
 
