@@ -13,7 +13,8 @@ def assess(folder):
         ("Persistent rise","rise","settled","rolling49","fixed49"),
         ("Stable process","stable","all","rolling19","fixed199"),
         ("Return after pulse","pulse","early","rolling49","fixed49"),
-        ("High-scale weekends","weekly","weekends","calendar49","rolling49")
+        ("High-scale weekends","weekly","weekends","calendar49","rolling49"),
+        ("Stable, same update","stable","all","rolling19","rolling199")
     ]
     table = ["| Setting | Candidate minus baseline | Coverage difference (pp) | Width difference | Interval score difference |",
              "|---|---|---:|---:|---:|"]
@@ -40,9 +41,13 @@ def assess(folder):
         exact, val(1,"score")[1] > 0,
         val(3,"coverage")[1] > .1 and val(3,"score")[2] < 0]
     print("# Shockband experiment results\n")
-    print("One 90% interval is issued per synthetic day. Lower interval score is better. "
+    print("One nominal 90% interval is issued per synthetic day. Lower interval score is better. "
           "Brackets give 95% Monte Carlo intervals from paired path means.\n")
     print("\n".join(table))
+    print("\nThe last row holds the rolling update policy fixed while changing only "
+          "the amount of history. It is a secondary mechanism check for H3, "
+          "whose preregistered comparison also changes the update policy. "
+          "The weekend method is supplied with the true recurring scale multiplier.")
     print("\nProtocol check outcomes (see protocol.md for the exact criteria):\n")
     for index,ok in enumerate(checks,1):
         print(f"- H{index} — {'supported within the simulation' if ok else 'criterion unmet'}")
