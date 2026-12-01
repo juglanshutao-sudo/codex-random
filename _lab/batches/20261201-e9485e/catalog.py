@@ -58,7 +58,7 @@ def main():
             if r["category"] == k:
                 lines.append(f'| [{cell(r["name"])}](../../{r["path"]}/) | {cell(r["mechanism"] or r["purpose"])} | {cell(r["status"])} |')
         lines.append("")
-    (output/"directory.md").write_text("\n".join(lines)+"\n")
+    (output/"directory.md").write_text("\n".join(lines).rstrip()+"\n")
 
 
 if __name__ == "__main__":
