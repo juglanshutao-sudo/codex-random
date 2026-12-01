@@ -1,4 +1,5 @@
-import {routes,expanded,play,pips,count,best} from './engine.mjs'
+import {routes,expanded,play,pips,count} from './engine.mjs'
+import {EXACT_LIMIT,expectedRolls,strategy} from './strategy.mjs'
 const $=id=>document.getElementById(id)
 const KEY='bearoff.club.match.v1'
 const sides=['Ivory','Red']
@@ -17,8 +18,38 @@ function initial(round,seed){const g=game(round,seed);snapshot(g,'Opening positi
 function validate(m){
   function board(b){return Array.isArray(b)&&b.length===6&&b.every(n=>Number.isInteger(n)&&n>=0)&&count(b)<=15}
   function dice(d){return Array.isArray(d)&&d.length<=4&&d.every(n=>Number.isInteger(n)&&n>=1&&n<=6)}
-  function good(g){return g&&g.boards?.length===2&&g.boards.every(board)&&dice(g.rolled)&&dice(g.remaining)&&[0,1].includes(g.turn)&&[null,0,1].includes(g.winner)&&Number.isInteger(g.round)&&Number.isInteger(g.seed)&&Number.isInteger(g.rng)&&Array.isArray(g.history)&&g.history.length>0&&g.history.every(e=>e.boards?.length===2&&e.boards.every(board)&&dice(e.rolled)&&typeof e.description==='string')}
-  return m?.v===1&&Array.isArray(m.archive)&&m.archive.every(good)&&good(m.g)&&m.score?.length===2&&m.score.every(n=>Number.isInteger(n)&&n>=0)
+  function good(g) {
+    if(!g || !Array.isArray(g.boards) || g.boards.length!==2 || !g.boards.every(board)
+      || !dice(g.rolled) || ![0,2].includes(g.rolled.length) || !dice(g.remaining)
+      || ![0,1].includes(g.turn) || ![null,0,1].includes(g.winner)
+      || !Number.isInteger(g.round) || !Number.isInteger(g.seed) || !Number.isInteger(g.rng)
+      || !Array.isArray(g.history) || !g.history.length) return false
+    const validHistory=g.history.every(e=>e && Array.isArray(e.boards) && e.boards.length===2
+      && e.boards.every(board) && dice(e.rolled) && [0,1].includes(e.side) && typeof e.description==='string')
+    if(!validHistory) return false
+    const last=g.history.at(-1)
+    if(JSON.stringify(last.boards)!==JSON.stringify(g.boards) || String(last.rolled)!==String(g.rolled)) return false
+    for(let side=0;side<2;side++) if((count(g.boards[side])===0)!==(g.winner===side)) return false
+    if(g.winner!==null) return g.turn===g.winner && g.remaining.length===0
+    if(!g.remaining.length) return true
+    if(g.turn!==0 || last.side!==0 || g.rolled.length!==2) return false
+    const available=expanded(g.rolled)
+    for(const die of g.remaining){
+      const idx=available.indexOf(die)
+      if(idx<0) return false
+      available.splice(idx,1)
+    }
+    return true
+  }
+  if(m?.v!==1 || !Array.isArray(m.archive) || !good(m.g)
+    || !Array.isArray(m.score) || m.score.length!==2 || m.g.round!==m.archive.length+1) return false
+  const wins=[0,0]
+  for(const [i,g] of m.archive.entries()){
+    if(!good(g) || g.round!==i+1 || g.winner===null) return false
+    wins[g.winner]++
+  }
+  if(m.g.winner!==null) wins[m.g.winner]++
+  return wins.every((n,i)=>n===m.score[i])
 }
 let recovered=false
 try {const raw=localStorage.getItem(KEY);if(raw){const obj=JSON.parse(raw);if(validate(obj))match=obj;else recovered=true}}catch{recovered=true}
@@ -34,7 +65,7 @@ function step(g,m) {
 }
 function cpu(g) {
   roll(g)
-  for(const m of best(g.boards[1],g.remaining))step(g,m)
+  for(const m of strategy(g.boards[1],g.remaining))step(g,m)
 }
 function dieFace(n){
   const dots=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n]
@@ -70,7 +101,14 @@ function render() {
 }
 $('board').onclick=e=>{const btn=e.target.closest('[data-from]');if(btn){selected=Number(btn.dataset.from);render();$('options').querySelector('button')?.focus({preventScroll:true})}}
 $('action').onclick=()=>{const g=match.g;if(g.winner!==null){match.archive.push(g);match.g=initial(g.round+1,(g.rng+1)>>>0)}else if(g.turn)cpu(g);else roll(g);selected=null;hint='';save();render()}
-$('hint').onclick=()=>{const g=match.g,path=best(g.boards[0],g.remaining);hint='Suggested route: '+path.map(label).join(' / ')+'. Balances distance, pieces left and gaps.';render()}
+$('hint').onclick=()=>{
+  const g=match.g,board=g.boards[0],path=strategy(board,g.remaining)
+  const explanation=count(board)<=EXACT_LIMIT?
+    'Exact finish: '+expectedRolls(path.reduce(play,board)).toFixed(2)+' expected further rolls after this route.':
+    'Balances distance, pieces left and gaps.'
+  hint='Suggested route: '+path.map(label).join(' / ')+'. '+explanation
+  render()
+}
 $('close').onclick=()=>$('modal').close()
 $('rules').onclick=()=>{$('inside').innerHTML='<small>CLUB RULEBOOK</small><h2>The bear-off race</h2><p>Each side has six numbered home points and fifteen checkers. Six have already borne off in these positions. You play ivory. Be the first to remove the rest.</p><p>Each die moves one checker toward zero. An exact roll takes a checker off. An oversized roll can only take a checker off the highest occupied point.</p><p>Use as many dice as possible. If only one die can be played and either works, use the higher die. Doubles give four moves. The highlighted points start legal routes.</p><p>Each win earns one match point. The starting player alternates. In the opening ivory turn the dice are already rolled. Each red turn runs when you press Play opponent turn.</p>';$('modal').showModal()}
 function replay(){
@@ -78,8 +116,14 @@ function replay(){
   $('inside').innerHTML='<small>MATCH ARCHIVE</small><h2>Position replay</h2><label>Game <select id="gameChoice">'+games.map((g,i)=>'<option value="'+i+'" '+(i===archiveIndex?'selected':'')+'>'+g.round+'</option>').join('')+'</select></label><p id="caption"></p><div class="felt replayBoard">'+boardHTML(e.boards,e.rolled,[],'REPLAY')+'</div><p><button id="prev">← Previous</button> <span id="pager"></span> <button id="next">Next →</button></p>'
   $('caption').textContent=e.description;$('pager').textContent=(view+1)+' / '+g.history.length
   $('prev').disabled=view===0;$('next').disabled=view===g.history.length-1
-  $('prev').onclick=()=>{view--;replay()};$('next').onclick=()=>{view++;replay()}
-  $('gameChoice').onchange=e=>{archiveIndex=Number(e.target.value);view=0;replay()}
+  function turnPage(delta){
+    view+=delta;replay()
+    const forward=$('next'),back=$('prev')
+    const preferred=delta>0?forward:back
+    ;(preferred.disabled?(delta>0?back:forward):preferred).focus()
+  }
+  $('prev').onclick=()=>turnPage(-1);$('next').onclick=()=>turnPage(1)
+  $('gameChoice').onchange=e=>{archiveIndex=Number(e.target.value);view=0;replay();$('gameChoice').focus()}
 }
 $('replay').onclick=()=>{archiveIndex=match.archive.length;view=0;replay();$('modal').showModal()}
 save();render()

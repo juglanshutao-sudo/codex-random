@@ -1,3 +1,27 @@
 {
- "id":"20261201-deda2bae-P09","slot":"P09","batch_id":"20261201-deda2bae","name":"归子俱乐部","category":"B","user_action":"掷骰、选点、安排不同骰序、对阵电脑并查看逐步回放","core_mechanism":"双骰序列全枚举与最大步数/高骰筛选、超点、单双骰、局间计分","entry":"index.html","run":"python -m http.server 8419 --bind 127.0.0.1","demo":"evidence/sample-game.json","verification":["tests/probe.mjs","tests/browser.py","evidence/v0.txt","evidence/desktop.png","evidence/mobile.png","evidence/replay.png"],"status":"V1 awaiting independent review"
+  "id": "20261201-deda2bae-P09",
+  "slot": "P09",
+  "batch_id": "20261201-deda2bae",
+  "name": "归子俱乐部",
+  "category": "B",
+  "user_action": "掷骰、选点、安排不同骰序、对阵电脑并查看逐步回放",
+  "core_mechanism": "双骰序列全枚举与最大步数/高骰筛选、超点、单双骰、局间计分",
+  "entry": "index.html",
+  "run": "python -m http.server 8419 --bind 127.0.0.1",
+  "demo": "evidence/sample-game.json",
+  "verification": [
+    "tests/probe.mjs",
+    "tests/browser.py",
+    "evidence/v0.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/replay.png",
+    "tests/strategy.mjs",
+    "evidence/strategy.json",
+    "evidence/v1-reproduced.txt",
+    "evidence/v2-retested.txt",
+    "evidence/v3-browser.txt",
+    "evidence/exact-hint.png"
+  ],
+  "status": "V3 awaiting independent re-verification"
 }

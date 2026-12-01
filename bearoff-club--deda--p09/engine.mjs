@@ -32,13 +32,14 @@ export function routes(board, dice) {
 }
 export function merit(b) {
   const last=b.findLastIndex(n=>n>0)
+  if(last<0) return 0
   const holes=b.slice(0,last).filter(n=>n===0).length
   return pips(b)+count(b)*2+holes*.75+b.reduce((s,n)=>s+Math.max(0,n-2)**2*.35,0)
 }
-export function best(board,dice) {
+export function best(board,dice,evaluate=merit) {
   let chosen, score=Infinity
   for(const path of routes(board,dice)) {
-    const candidate=merit(path.reduce(play,board))
+    const candidate=evaluate(path.reduce(play,board))
     if(candidate<score) {score=candidate;chosen=path}
   }
   return chosen
