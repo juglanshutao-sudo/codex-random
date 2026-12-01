@@ -1,7 +1,7 @@
 'use strict';
 const G=Parlor, $=id => document.getElementById(id), letters=['A','B','C'], names=['你','电脑'];
 const key='pip-parlor-v1', masks=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
-let record=G.newRecord('study'), cursor=null, timer, saveText='';
+let record=G.newRecord('study'), cursor=null, timer, replayTimer, auto=false, saveText='';
 try { const prior=localStorage.getItem(key); if(prior) record=G.validate(JSON.parse(prior)); }
 catch {saveText='旧存档无法读取。';}
 const mobile=document.createElement('div'); mobile.className='mobile-cue'; document.querySelector('.layout').before(mobile);
@@ -14,7 +14,7 @@ function save() {
   catch {saveText='浏览器存储不可用，可复制棋谱保存';}
 }
 function replace(value) {
-  clearTimeout(timer); record=value; cursor=null; save(); $('dialog').close(); render(); schedule();
+  stopAuto(); clearTimeout(timer); record=value; cursor=null; save(); $('dialog').close(); render(); schedule();
 }
 function info(boards,side,lane,face) {
   const own=boards[side][lane], opp=boards[1-side][lane];
@@ -60,11 +60,49 @@ function schedule() {
   },480);
 }
 function openReplay() {
-  clearTimeout(timer); cursor=0; $('dialog').close(); render();
+  stopAuto(); clearTimeout(timer); cursor=0; $('dialog').close(); render();
 }
 function step(delta) {
   if(cursor===null)return;
-  cursor=Math.max(0,Math.min(record.moves.length,cursor+delta)); render();
+  stopAuto(); cursor=Math.max(0,Math.min(record.moves.length,cursor+delta)); render();
+}
+function stopAuto() {
+  clearTimeout(replayTimer);auto=false;
+}
+function toggleAuto() {
+  if(auto){stopAuto();render();return;}
+  if(cursor===record.moves.length)cursor=0;
+  auto=true;render();
+  function tick(){
+    if(!auto||cursor===null)return;
+    cursor++;
+    if(cursor>=record.moves.length)stopAuto();
+    render();
+    if(auto)replayTimer=setTimeout(tick,680);
+  }
+  replayTimer=setTimeout(tick,680);
+}
+function signed(value) {return value>0?'+'+value:String(value);}
+function examine() {
+  stopAuto();render();
+  const options=G.alternatives(G.at(record,cursor),G.faceAt(record,cursor));
+  const actual=record.moves[cursor];
+  modal('比较这手落点','<p class="prose">同一枚 '+G.faceAt(record,cursor)+' 点。试算对手六种等可能骰面；每面选让你分差最低的回击。</p>'+
+    '<table class="analysis-table"><thead><tr><th>落列</th><th>落完分差</th><th>回击后平均分差</th></tr></thead><tbody>'+
+    options.map(o=>'<tr><th>'+letters[o.lane]+(o.lane===actual?' · 实战':'')+'</th><td>'+signed(o.gap)+'</td><td>'+
+      (o.replies.length?signed(Number(o.meanGap.toFixed(2))):'已终局')+'</td></tr>').join('')+
+    '</tbody></table><h3 class="section-name">查看一条回击</h3><label class="select-label">你的落列 <select id="tryLane">'+
+    options.map(o=>'<option value="'+o.lane+'" '+(o.lane===actual?'selected':'')+'>'+letters[o.lane]+' 列</option>').join('')+
+    '</select></label> <label class="select-label">对手骰面 <select id="tryFace">'+[1,2,3,4,5,6].map(f=>'<option>'+f+'</option>').join('')+
+    '</select></label><p id="outcome" class="case-result" role="status"></p>');
+  function inspect(){
+    const option=options.find(o=>o.lane===Number($('tryLane').value));
+    const reply=option.replies[Number($('tryFace').value)-1];
+    $('tryFace').disabled=!reply;
+    $('outcome').textContent=reply?'对手把 '+reply.face+' 点落在 '+letters[reply.lane]+' 列，你的分差从 '+signed(option.gap)+' 变为 '+signed(reply.gap)+(reply.terminal?'，棋局结束。':'。'):
+      '你的落骰已填满棋盘，终局分差为 '+signed(option.gap)+'。';
+  }
+  $('tryLane').onchange=inspect;$('tryFace').onchange=inspect;inspect();
 }
 function render() {
   const n=cursor===null?record.moves.length:cursor, boards=G.at(record,n), done=G.full(boards);
@@ -88,7 +126,7 @@ function render() {
   mobile.innerHTML='<div class="cue-top">'+mobileTitle+'<small>'+$('ply').textContent+'</small></div>'+
     (pair.length?'<div class="mobile-receipt" aria-label="最近一轮行动">'+pair.join('')+'</div>':'');
   let controls='';
-  if(preview) controls='<h3 class="section-name">棋谱位置</h3><div class="stepbar"><button id="prev" '+(n?'':'disabled')+'>← 上一步</button><button id="next" '+(n<record.moves.length?'':'disabled')+'>下一步 →</button><button class="primary" id="resume">返回对局</button></div>';
+  if(preview) controls='<h3 class="section-name">棋谱位置</h3><div class="stepbar"><button id="prev" '+(n?'':'disabled')+'>← 上一步</button><button id="next" '+(n<record.moves.length?'':'disabled')+'>下一步 →</button><button id="autoReplay" '+(record.moves.length?'':'disabled')+'>'+(auto?'暂停':'自动播放')+'</button><button class="primary" id="resume">返回对局</button></div>'+(!done&&side===0?'<button class="study-link" id="examine">试算其他落点 ↗</button>':'');
   else if(done) controls='<h3 class="section-name">一方已放满九枚骰子</h3><div class="actions"><button class="primary" id="reviewResult">逐手复盘</button><button id="again">另开一局</button></div>';
   else {
     controls='<h3 class="section-name">'+(enabled?'选择落点':'等待对手')+'</h3>';
@@ -105,10 +143,13 @@ function render() {
   $('saved').textContent=saveText||'本局会自动保存到此浏览器'; $('replay').hidden=preview||!record.moves.length;
   if(preview){
     $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-    $('resume').onclick=()=>{cursor=null;render();schedule();};
+    $('autoReplay').onclick=toggleAuto;
+    if($('examine'))$('examine').onclick=examine;
+    $('resume').onclick=()=>{stopAuto();cursor=null;render();schedule();};
   }else if(done){$('reviewResult').onclick=openReplay; $('again').onclick=newMenu;}
 }
 function modal(title,body) {
+  if(auto){stopAuto();render();}
   $('dialogTitle').textContent=title; $('dialogBody').innerHTML=body;
   if(!$('dialog').open) $('dialog').showModal();
 }
@@ -139,6 +180,6 @@ document.addEventListener('keydown',e=>{
   if(cursor!==null&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}
 });
 window.addEventListener('storage',ev=>{if(ev.key===key&&ev.newValue)try{
-  record=G.validate(JSON.parse(ev.newValue));cursor=null;render();schedule();
+  record=G.validate(JSON.parse(ev.newValue));stopAuto();cursor=null;render();schedule();
 }catch{}});
 render(); schedule();

@@ -8,3 +8,5 @@
 
 .receipt-row{display:flex;align-items:baseline;gap:8px;line-height:1.55}.receipt-row b{font-size:.88em;min-width:2.3em;color:#794632}.receipt-row+.receipt-row{margin-top:2px}
 @media(max-width:760px){.mobile-cue{display:block!important}.cue-top{display:flex;align-items:center;justify-content:space-between}.mobile-receipt{border-top:1px solid #c5ad93;margin-top:7px;padding-top:5px;font-size:12px;color:#493c36}}
+
+.study-link{display:block;color:#753f32;margin-top:10px;padding:8px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}.analysis-table{border-collapse:collapse;width:100%;margin:14px 0 16px;font-variant-numeric:tabular-nums;font-size:14px}.analysis-table th,.analysis-table td{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line)}.analysis-table th:first-child{text-align:left}.analysis-table thead{font-size:12px;color:#6e5144}.select-label{display:inline-flex;align-items:center;gap:5px;font-size:13px}.select-label select{font:inherit;color:var(--ink);background:var(--cream);padding:7px;border:1px solid var(--line)}.case-result{padding:12px;background:#f2e6d1;font-size:14px;line-height:1.6;margin-top:12px}

@@ -46,7 +46,14 @@ def main():
             page.locator('#code').fill('{"seed": 2}'); page.locator('#import').click()
             assert '棋谱无效' in page.locator('#problem').inner_text()
             page.locator('#code').fill(code);page.locator('#import').click()
-            page.locator('#replay').click();page.locator('#next').click()
+            page.locator('#replay').click()
+            page.locator('#examine').click()
+            assert 'B · 实战' in page.locator('tbody').inner_text()
+            page.locator('#tryLane').select_option('0');page.locator('#tryFace').select_option('4')
+            assert '变为 -34' in page.locator('#outcome').inner_text()
+            capture(page,form+'-analysis')
+            page.locator('#dialog form button').click()
+            page.locator('#next').click()
             assert page.locator('#action').inner_text()=='第 1 手后'
             assert '消去对方 2 枚' in page.locator('#status').inner_text()
             page.locator('#resume').click()
@@ -57,7 +64,11 @@ def main():
                 page.wait_for_function("""['轮到你落骰','你赢了','电脑获胜','平局'].includes(document.getElementById("action").textContent)""")
             print(form,page.locator('#ply').inner_text(),page.locator('#action').inner_text(),page.locator('#subAction').inner_text(),flush=True)
             page.locator('#reviewResult').click()
-            while page.locator('#next').is_enabled():page.locator('#next').click()
+            if form=='desktop':
+                page.locator('#autoReplay').click()
+                page.wait_for_function("document.getElementById('action').textContent==='第 19 手后'",timeout=23000)
+            else:
+                while page.locator('#next').is_enabled():page.locator('#next').click()
             assert page.locator('#next').is_disabled()
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
             assert not errors,errors

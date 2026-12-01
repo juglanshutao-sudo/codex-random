@@ -51,6 +51,28 @@ const Parlor = (() => {
     }
     return bestLane;
   }
+  // The study lens measures score difference only, with an opponent minimizing it.
+  // It deliberately has no access to the record, seed, or subsequent actual die.
+  function alternatives(boards, face) {
+    if (full(boards)) return [];
+    return legal(boards[0]).map(lane => {
+      const next=place(boards,0,face,lane), [mine,theirs]=scores(next);
+      const gap=mine-theirs, replies=[];
+      if (!full(next)) {
+        for (let value=1;value<=6;value++) {
+          let worst=null;
+          for (const reply of legal(next[1])) {
+            const end=place(next,1,value,reply), tally=scores(end);
+            const outcome={face:value,lane:reply,gap:tally[0]-tally[1],terminal:full(end)};
+            if (!worst || outcome.gap<worst.gap) worst=outcome;
+          }
+          replies.push(worst);
+        }
+      }
+      const meanGap=replies.length ? replies.reduce((sum,r)=>sum+r.gap,0)/6 : gap;
+      return {lane,gap,replies,meanGap};
+    });
+  }
   function newRecord(mode,seed) { return {version:1,mode,seed:mode==='study'?CHALLENGE_SEED:seed,moves:[]}; }
   function at(record, index=record.moves.length) {
     let pos=initial(record.mode);
@@ -69,6 +91,6 @@ const Parlor = (() => {
     }
     return {version:1,mode:raw.mode,seed:raw.seed,moves:raw.moves.slice()};
   }
-  return {CHALLENGE_SEED,initial,scoreColumn,scores,full,legal,place,faceAt,computer,newRecord,at,validate};
+  return {CHALLENGE_SEED,initial,scoreColumn,scores,full,legal,place,faceAt,computer,alternatives,newRecord,at,validate};
 })();
 if (typeof module !== 'undefined') module.exports=Parlor;
