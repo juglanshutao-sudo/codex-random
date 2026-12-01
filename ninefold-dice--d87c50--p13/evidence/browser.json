@@ -1,0 +1,35 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "entry": "./index.html",
+    "fixture": "redraw-win",
+    "actions": 21,
+    "title": "Tour won",
+    "download_sha256": "13681dfb580c6964c7f15d420d0e2991fe76c07c8441737f75081e2b4d85c8b1",
+    "replay_frames": 22,
+    "page_errors": [],
+    "touch": false,
+    "horizontal_overflow": false,
+    "resumed_cast_after_reload": true
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "entry": "./index.html",
+    "fixture": "loss",
+    "actions": 21,
+    "title": "Tour lost",
+    "download_sha256": "285a123261885785ca3f52194ddc34496f46def55f42e114fc37f8202969dd69",
+    "replay_frames": 22,
+    "page_errors": [],
+    "touch": true,
+    "horizontal_overflow": false,
+    "resumed_cast_after_reload": true
+  },
+  "browser": "156.0.8078.79"
+}

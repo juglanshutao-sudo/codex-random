@@ -1,0 +1,283 @@
+{
+  "trace": [
+    {
+      "step": 1,
+      "tx": "Ada",
+      "action": "begin",
+      "snapshot": 0
+    },
+    {
+      "step": 2,
+      "tx": "Ben",
+      "action": "begin",
+      "snapshot": 0
+    },
+    {
+      "step": 3,
+      "tx": "Ada",
+      "action": "next",
+      "instruction": 1,
+      "read": "ben",
+      "binding": "other",
+      "source": "committed",
+      "version": 0,
+      "writer": null,
+      "value": 1
+    },
+    {
+      "step": 4,
+      "tx": "Ben",
+      "action": "next",
+      "instruction": 1,
+      "read": "ada",
+      "binding": "other",
+      "source": "committed",
+      "version": 0,
+      "writer": null,
+      "value": 1
+    },
+    {
+      "step": 5,
+      "tx": "Ada",
+      "action": "next",
+      "instruction": 2,
+      "guard": {
+        "register": "other",
+        "actual": 1,
+        "op": "==",
+        "literal": 1
+      },
+      "write": "ada",
+      "value": 0,
+      "buffered": true
+    },
+    {
+      "step": 6,
+      "tx": "Ben",
+      "action": "next",
+      "instruction": 2,
+      "guard": {
+        "register": "other",
+        "actual": 1,
+        "op": "==",
+        "literal": 1
+      },
+      "write": "ben",
+      "value": 0,
+      "buffered": true
+    },
+    {
+      "step": 7,
+      "tx": "Ada",
+      "action": "commit",
+      "status": "committed",
+      "version": 1,
+      "writes": {
+        "ada": 0
+      },
+      "invariant": {
+        "terms": {
+          "ada": 0,
+          "ben": 1
+        },
+        "sum": 1,
+        "minimum": 1,
+        "holds": true
+      }
+    },
+    {
+      "step": 8,
+      "tx": "Ben",
+      "action": "commit",
+      "status": "committed",
+      "version": 2,
+      "writes": {
+        "ben": 0
+      },
+      "invariant": {
+        "terms": {
+          "ada": 0,
+          "ben": 0
+        },
+        "sum": 0,
+        "minimum": 1,
+        "holds": false
+      }
+    }
+  ],
+  "versions": {
+    "ada": [
+      {
+        "version": 0,
+        "writer": null,
+        "value": 1
+      },
+      {
+        "version": 1,
+        "writer": "Ada",
+        "value": 0
+      }
+    ],
+    "ben": [
+      {
+        "version": 0,
+        "writer": null,
+        "value": 1
+      },
+      {
+        "version": 2,
+        "writer": "Ben",
+        "value": 0
+      }
+    ]
+  },
+  "final": {
+    "ada": 0,
+    "ben": 0
+  },
+  "initial_invariant": {
+    "terms": {
+      "ada": 1,
+      "ben": 1
+    },
+    "sum": 2,
+    "minimum": 1,
+    "holds": true
+  },
+  "invariant": {
+    "terms": {
+      "ada": 0,
+      "ben": 0
+    },
+    "sum": 0,
+    "minimum": 1,
+    "holds": false
+  },
+  "status": {
+    "Ada": "committed",
+    "Ben": "committed"
+  },
+  "observations": {
+    "Ada": [
+      [
+        "read",
+        "ben",
+        1
+      ],
+      [
+        "write",
+        "ada",
+        0
+      ]
+    ],
+    "Ben": [
+      [
+        "read",
+        "ada",
+        1
+      ],
+      [
+        "write",
+        "ben",
+        0
+      ]
+    ]
+  },
+  "serial": [
+    {
+      "order": [
+        "Ada",
+        "Ben"
+      ],
+      "final": {
+        "ada": 0,
+        "ben": 1
+      },
+      "invariant": {
+        "terms": {
+          "ada": 0,
+          "ben": 1
+        },
+        "sum": 1,
+        "minimum": 1,
+        "holds": true
+      },
+      "observations": {
+        "Ada": [
+          [
+            "read",
+            "ben",
+            1
+          ],
+          [
+            "write",
+            "ada",
+            0
+          ]
+        ],
+        "Ben": [
+          [
+            "read",
+            "ada",
+            0
+          ],
+          [
+            "write",
+            "ben",
+            null
+          ]
+        ]
+      },
+      "matches_final": false,
+      "matches_observations": false
+    },
+    {
+      "order": [
+        "Ben",
+        "Ada"
+      ],
+      "final": {
+        "ada": 1,
+        "ben": 0
+      },
+      "invariant": {
+        "terms": {
+          "ada": 1,
+          "ben": 0
+        },
+        "sum": 1,
+        "minimum": 1,
+        "holds": true
+      },
+      "observations": {
+        "Ben": [
+          [
+            "read",
+            "ada",
+            1
+          ],
+          [
+            "write",
+            "ben",
+            0
+          ]
+        ],
+        "Ada": [
+          [
+            "read",
+            "ben",
+            0
+          ],
+          [
+            "write",
+            "ada",
+            null
+          ]
+        ]
+      },
+      "matches_final": false,
+      "matches_observations": false
+    }
+  ],
+  "matching_serial_orders": []
+}

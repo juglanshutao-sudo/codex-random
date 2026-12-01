@@ -1,0 +1,28 @@
+SNAPSHOT REPLAY
+Initial invariant   copy=0 → sum 0, required ≥ 0 (holds)
+  1  reader     begin at snapshot v0
+  2  writer     begin at snapshot v0
+  3  writer     buffer x=4
+  4  reader     read x=2 from v0 by initial store into first
+  5  writer     read x=4 from own pending write into mine
+  6  writer     commit v1 with x=4 | copy=0 → sum 0, required ≥ 0 (holds)
+  7  reader     read x=2 from v0 by initial store into second
+  8  reader     buffer copy=2
+  9  cancel     begin at snapshot v1
+ 10  cancel     buffer copy=99
+ 11  cancel     abort (requested by schedule), discard copy=99
+ 12  reader     commit v2 with copy=2 | copy=2 → sum 2, required ≥ 0 (holds)
+
+COMMITTED VERSIONS
+x: 2@v0(initial store) → 4@v1(writer)
+copy: 0@v0(initial store) → 2@v2(reader)
+
+SERIAL REPLAYS OF COMMITTED PROGRAMS
+reader → writer: x=4, copy=2 | invariant True | match True
+  reader: read x=2, read x=2, write copy=2
+  writer: write x=4, read x=4
+writer → reader: x=4, copy=4 | invariant True | match False
+  writer: write x=4, read x=4
+  reader: read x=4, read x=4, write copy=4
+
+1/2 orders match committed read values, write decisions and final cells.

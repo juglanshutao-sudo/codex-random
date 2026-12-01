@@ -1,0 +1,24 @@
+SNAPSHOT REPLAY
+Initial invariant   ada=1, ben=1 → sum 2, required ≥ 1 (holds)
+  1  Ada        begin at snapshot v0
+  2  Ben        begin at snapshot v0
+  3  Ada        read ben=1 from v0 by initial store into other
+  4  Ben        read ada=1 from v0 by initial store into other
+  5  Ada        buffer ada=0 (other=1 tested == 1)
+  6  Ben        buffer ben=0 (other=1 tested == 1)
+  7  Ada        commit v1 with ada=0 | ada=0, ben=1 → sum 1, required ≥ 1 (holds)
+  8  Ben        commit v2 with ben=0 | ada=0, ben=0 → sum 0, required ≥ 1 (violated)
+
+COMMITTED VERSIONS
+ada: 1@v0(initial store) → 0@v1(Ada)
+ben: 1@v0(initial store) → 0@v2(Ben)
+
+SERIAL REPLAYS OF COMMITTED PROGRAMS
+Ada → Ben: ada=0, ben=1 | invariant True | match False
+  Ada: read ben=1, write ada=0
+  Ben: read ada=0, skip ben
+Ben → Ada: ada=1, ben=0 | invariant True | match False
+  Ben: read ada=1, write ben=0
+  Ada: read ben=0, skip ada
+
+0/2 orders match committed read values, write decisions and final cells.
