@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P08",
+  "project_id": "20261201-7c41e938-P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-7c41e938-P08-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 841,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "显微成像计量",
+  "main_user_action": "显微成像计量：标尺刻线像素与样品线段→实际尺寸和不确定度",
+  "core_mechanism": "按倍率与轴向拟合测微尺及传播拟合不确定度",
+  "inputs_outputs": "标尺刻线像素与样品线段→实际尺寸和不确定度",
+  "distinct_from_related_projects": [
+    "与多边形交叠与日晷投影不同"
+  ],
+  "project_path": "stage-ruler--7c41--p08",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.091424+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

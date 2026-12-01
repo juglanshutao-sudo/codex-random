@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P02",
+  "project_id": "20261201-7c41e938-P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-7c41e938-P02-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 835,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "导数误差研究",
+  "main_user_action": "导数误差研究：节点与函数→权重、阶数、精度曲线",
+  "core_mechanism": "在偏斜节点上生成权重并辨别步长截断误差与噪声放大",
+  "inputs_outputs": "节点与函数→权重、阶数、精度曲线",
+  "distinct_from_related_projects": [
+    "与热方程时间积分不同"
+  ],
+  "project_path": "skew-stencil--7c41--p02",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.079301+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

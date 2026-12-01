@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P14",
+  "project_id": "20261201-7c41e938-P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-7c41e938-P14-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 847,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "自动机系统",
+  "main_user_action": "自动机系统：转导机→最小商与对照证书",
+  "core_mechanism": "成对Mealy状态搜索最短区别字串，计算等价商机",
+  "inputs_outputs": "转导机→最小商与对照证书",
+  "distinct_from_related_projects": [
+    "不作转导机组合"
+  ],
+  "project_path": "state-lens--7c41--p14",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.103558+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

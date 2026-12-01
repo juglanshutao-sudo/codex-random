@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P16",
+  "project_id": "20261201-7c41e938-P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-7c41e938-P16-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 849,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "算术语言",
+  "main_user_action": "算术语言：算式与上下文→值、逐步标志、失败见证",
+  "core_mechanism": "逐指令重放十进制上下文、舍入标志与陷阱并检验quantum",
+  "inputs_outputs": "算式与上下文→值、逐步标志、失败见证",
+  "distinct_from_related_projects": [
+    "与二进制浮点及币种核对不同"
+  ],
+  "project_path": "decimal-witness--7c41--p16",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.110915+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

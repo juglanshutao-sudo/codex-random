@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P03",
+  "project_id": "20261201-7c41e938-P03",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-7c41e938-P03-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 836,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "特殊函数研究",
+  "main_user_action": "特殊函数研究：阶数、x与倒推深度→误差相图及高精度核对",
+  "core_mechanism": "比较球贝塞尔向上递推与双锚归一化的Miller倒推，量测归一锚零点附近的稳定性",
+  "inputs_outputs": "阶数、x与倒推深度→误差相图及高精度核对",
+  "distinct_from_related_projects": [
+    "与尾概率倾斜估计、LU线性求解不同"
+  ],
+  "project_path": "miller-anchor--7c41--p03",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.081308+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

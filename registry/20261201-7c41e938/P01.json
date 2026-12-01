@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P01",
+  "project_id": "20261201-7c41e938-P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-7c41e938-P01-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 834,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "混合精度求解器研究",
+  "main_user_action": "混合精度求解器研究：条件数矩阵→双精残差与前后误差轨迹",
+  "core_mechanism": "测量FP32因子经FP64残差多轮修正的适用边界",
+  "inputs_outputs": "条件数矩阵→双精残差与前后误差轨迹",
+  "distinct_from_related_projects": [
+    "与CG残差重启不同，固定LU主元因子修正"
+  ],
+  "project_path": "lu-afterimage--7c41--p01",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.077349+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

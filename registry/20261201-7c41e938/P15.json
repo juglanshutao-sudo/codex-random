@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P15",
+  "project_id": "20261201-7c41e938-P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-7c41e938-P15-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 848,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "基础系统",
+  "main_user_action": "基础系统：对象→内存镜像、映射和重定位账本",
+  "core_mechanism": "布局可重定位对象，解析强弱符号、加数与PC相对修补",
+  "inputs_outputs": "对象→内存镜像、映射和重定位账本",
+  "distinct_from_related_projects": [
+    "区别于虚拟机执行与回退"
+  ],
+  "project_path": "pocket-linker--7c41--p15",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.106511+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

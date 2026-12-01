@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P05",
+  "project_id": "20261201-7c41e938-P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-7c41e938-P05-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 838,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "离线归档",
+  "main_user_action": "离线归档：目录与介质容量→卷分配与摘要复验",
+  "core_mechanism": "按容量装入不可拆文件、写出分卷清单并逐卷核验",
+  "inputs_outputs": "目录与介质容量→卷分配与摘要复验",
+  "distinct_from_related_projects": [
+    "区别于图集排样与在线装箱算法实验"
+  ],
+  "project_path": "volume-crate--7c41--p05",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.085350+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

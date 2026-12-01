@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P07",
+  "project_id": "20261201-7c41e938-P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-7c41e938-P07-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 840,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "课程发布",
+  "main_user_action": "课程发布：SCORM压缩包→可启动活动清单与定位诊断",
+  "core_mechanism": "从SCORM清单组织树逐节点解析启动资源及包内依赖",
+  "inputs_outputs": "SCORM压缩包→可启动活动清单与定位诊断",
+  "distinct_from_related_projects": [
+    "区别于EPUB阅读顺序与页码"
+  ],
+  "project_path": "course-crate--7c41--p07",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.089537+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}

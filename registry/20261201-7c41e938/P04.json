@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P04",
+  "project_id": "20261201-7c41e938-P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-7c41e938-P04-01",
+  "transaction_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "attempt_id": "b9aa77f4100f49ba805d050750e9d30d",
+  "claim_sequence": 837,
+  "based_on_coordination_commit": "32440ca73058e2bbc45f52fc3b0d8af0ddfbe59e",
+  "purpose": "RFID仿真研究",
+  "main_user_action": "RFID仿真研究：标签数与共同随机位→清点时隙、超时数",
+  "core_mechanism": "帧内空单碰计数反馈自调帧长并逐轮移除已识别标签",
+  "inputs_outputs": "标签数与共同随机位→清点时隙、超时数",
+  "distinct_from_related_projects": [
+    "研究多标签识别而非一般排队"
+  ],
+  "project_path": "slot-census--7c41--p04",
+  "work_branch": "lab/20261201-7c41e938",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:37:19.083458+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证"
+}
