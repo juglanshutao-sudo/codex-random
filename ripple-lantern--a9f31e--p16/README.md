@@ -42,3 +42,5 @@ python3 tests/browser.py
 浏览器脚本需要系统 Chromium，或用 `CHROMIUM` 指定可执行文件。`RIPPLE_EVIDENCE` 可将新结果定向到单独目录。实测 Chromium 156.0.8078.79、Node 24.22.3、Python 3.12。模型单测仅依赖 Node 内置模块。[早期探针](evidence/v0.json) · [当前模型](evidence/model-v3.json) · [斜射压力算例](evidence/incidence.json) · [采样精度对照](evidence/sampling-v3.json) · [浏览器原始结果](evidence/browser.json) · [小屏操作截图](evidence/mobile.png) · [原色印相](evidence/estuary.png) · [迭代记录](docs/iterations.md)。
 
 项目负责人为 20261202-a9f31e / P16。目录为 ripple-lantern--a9f31e--p16。
+
+[独立评审、修正情况与最终复验](docs/review.md)

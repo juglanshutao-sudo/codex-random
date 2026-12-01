@@ -12,8 +12,24 @@
   "claim_sequence": 208,
   "title": "波光灯室 · Ripple Lantern",
   "owner_task": "/root/p16",
-  "status": "审查中",
-  "version": "V1",
+  "status": "完成",
+  "version": "V3",
   "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
-  "v1_commit": "43df06148918fc6ec502704cab2d7034ee95584f"
+  "v1_commit": "43df06148918fc6ec502704cab2d7034ee95584f",
+  "research": false,
+  "demand": false,
+  "release_candidate": "126710d5385292e98306289a4a3202fb0349520a",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "iteration_record": "docs/iterations.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p15"
+  ],
+  "verified_files": {
+    "optics.js": "1c72d87bf8419b6f4aaa6f09e4c2bb4de61a7d65dd5390a207d5982489a659f8",
+    "studio.js": "a376f5c1f030f54999ba843e2476a0d0b65b7d3f0b7cf66bda39987210169dc6",
+    "evidence/blue-study.json": "7ac21fd57547dd3dc3d2f86e3a7e3e92e5e0b62a612cc5e0a1a6b49f5dd02cb9",
+    "evidence/blue-study.png": "96064ae5fd0180f12eab2e31f42d25888d92d8889f3d99895dc469c5c1424ab2"
+  }
 }

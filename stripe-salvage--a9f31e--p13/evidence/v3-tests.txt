@@ -1,0 +1,16 @@
+test_destinations (test_salvage.SalvageTests.test_destinations) ... ok
+test_empty (test_salvage.SalvageTests.test_empty) ... ok
+test_inaccessible_surplus_shard_does_not_prevent_recovery (test_salvage.SalvageTests.test_inaccessible_surplus_shard_does_not_prevent_recovery) ... ok
+test_insufficient_and_existing (test_salvage.SalvageTests.test_insufficient_and_existing) ... ok
+test_manifest (test_salvage.SalvageTests.test_manifest) ... ok
+test_mixed_damage_roundtrip (test_salvage.SalvageTests.test_mixed_damage_roundtrip) ... ok
+test_multilane_parity_only_repair_preserves_rows (test_salvage.SalvageTests.test_multilane_parity_only_repair_preserves_rows) ... ok
+test_oracle (test_salvage.SalvageTests.test_oracle) ... ok
+test_v1_archive_vector_and_byte_stable_writer (test_salvage.SalvageTests.test_v1_archive_vector_and_byte_stable_writer) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.173s
+
+OK
+k=1..5 m=1..3, exhaustive survivors: 200, verified rows: 1289
+boundary evaluation points 0/128/201/254/255: passed

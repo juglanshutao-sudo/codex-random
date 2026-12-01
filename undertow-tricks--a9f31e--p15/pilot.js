@@ -2,14 +2,32 @@
 (function(root){
   "use strict";
   const R = typeof module === "object" ? require("./engine.js") : root.Undertow;
+  function voids(o) {
+    const result=new Map();
+    const tricks=o.history.filter(t=>t.tide===o.tide);
+    tricks.forEach((t,i)=>{
+      const led=R.suit(t.cards[0]);
+      if(t.leader===o.player && led!==R.suit(t.cards[1]) && !result.has(led)) result.set(led,i+1);
+    });
+    return result;
+  }
   function possible(o) {
     const known=new Set([...o.hand,...o.lead,...o.history.flatMap(t=>t.cards)]);
-    const voidSuits=new Set();
-    for (const t of o.history) {
-      if(t.tide===o.tide && t.leader===o.player && R.suit(t.cards[0])!==R.suit(t.cards[1]))
-        voidSuits.add(R.suit(t.cards[0]));
-    }
-    return R.deck.filter(c=>!known.has(c) && !voidSuits.has(R.suit(c)));
+    const excluded=voids(o);
+    return R.deck.filter(c=>!known.has(c) && !excluded.has(R.suit(c)));
+  }
+  function notebook(o) {
+    const played=new Set(o.history.flatMap(t=>t.cards));
+    const candidates=new Set(possible(o));
+    const exact=candidates.size===o.count;
+    const cards=R.deck.map(c=>{
+      if(o.hand.includes(c)) return "mine";
+      if(played.has(c)) return "played";
+      if(o.lead.includes(c)) return "table";
+      if(!o.count || !candidates.has(c)) return "stock";
+      return exact ? "opponent" : "possible";
+    });
+    return {cards,voids:[...voids(o)],count:o.count,possible:cards.filter(x=>x==="possible").length};
   }
   function choose(o) {
     const choices=R.legal(o.hand,o.lead[0]);
@@ -45,6 +63,6 @@
     }
     return choices[totals.indexOf(Math.max(...totals))];
   }
-  if(typeof module==="object" && module.exports) module.exports={choose,possible};
-  else root.NavigatorAI={choose,possible};
+  if(typeof module==="object" && module.exports) module.exports={choose,possible,notebook};
+  else root.NavigatorAI={choose,possible,notebook};
 })(globalThis);
