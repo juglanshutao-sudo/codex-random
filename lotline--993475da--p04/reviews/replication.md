@@ -57,3 +57,26 @@ assert slower == int(rep['pool_slower_count'])
 PY
 python lotline.py trace --servers 2 --input output/six.csv
 ```
+
+## V3 独立复验
+
+任务 `/root/research_reproduce` 于 2026-12-01 从提交 `85f76272fecda1495cafa9a23bfc8ad108576249` 的 38 个已核对 Git blob 的文件建立独立临时目录，用 CPython 3.12.14 运行以下命令。
+
+```sh
+mkdir output
+python3 -m unittest -v
+python3 lotline.py age-study --out output/age
+diff -r evidence/age-study output/age
+python3 lotline.py trace --input examples/elapsed.csv --servers 2 --law mixed --elapsed > output/elapsed.csv
+cmp evidence/elapsed-trace.csv output/elapsed.csv
+python3 lotline.py trace --input examples/six_baskets.csv --servers 2 --summary > output/six.json
+cmp evidence/six-baskets.json output/six.json
+python3 lotline.py study --out output/v1
+diff -r evidence/study output/v1
+cat output/six.json
+sha256sum output/age/*
+```
+
+14 项测试通过。两套完整研究目录、三人等候轨迹和六人反例 JSON 均逐字重现。年龄信息实验 432 行重复数据的 SHA-256 为 `52c2e46ad711455bd6e768d70d0d1c47de52efeab7ccc72f984a8c526cc0bb42`。直接从这 432 行分别计算两个逐轮差值并在单元内取均值，全部 18 个对比与汇总表相等。固定工时和指数工时的控制合计比较 1,296,000 次开工，最大时差为零。
+
+**结论**。混合篮子 80% 负荷下，分列可见已用时间时 p95 为 7.95150 分钟，可见人数时为 8.22293 分钟，差值的逐单元区间为 [0.13335, 0.41747]。92% 负荷区间为 [−0.00356, 0.51532]，覆盖零。新版在 CLI 内重现了 V1 的六人反例，公共队与分列 p95 分别为 5 与 4 分钟。复验支持文中明确界定的模拟结论。

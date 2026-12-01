@@ -25,3 +25,11 @@ I read the expressions from the live page, enumerated distinct digit permutation
 A separate touch action attempted a leading zero and produced an explicit rejection. Two valid assignments survived reload. Undo after reload removed one assignment. Entering consecutive chambers raised the counter from 1/7 through 7/7 and opened “Palace decoded”. Reload preserved the completed game; replay cleared the last puzzle while retaining 7/7. No browser errors occurred.
 
 Read the engine, campaign and UI sources and reran the shipped Node rules and Chromium browser suites. These included conflict checks, carry toggles, progressive hints, saved chambers, replay, keyboard and mobile touch. Cross-device transfer and physical mobile hardware were outside the advertised local campaign and this run.
+
+## Final functional review — V3, 8f6e009
+
+**Accepted.** A Chromium touch session at 320 × 700 reproduced both earlier issues as fixed. The Twin Galleries now says “Double one possible O at a time. Its remainder in base seven must give R, a different digit from O.” Document width exactly matched the viewport in each of seven campaign result states.
+
+I independently exercised the new column trials. With F fixed at 1, the base-seven units column offered exactly four (O, R) pairs: (2,4), (3,6), (5,3), and (6,5). Those are precisely the available digits satisfying R = 2O mod 7 with distinct letters. I applied the locally consistent (5,3) trial, reloaded, and confirmed both new digits persisted alongside F. One undo removed both trial assignments and retained F, including after a second reload. A higher column with unknown incoming carry explicitly offered both carry possibilities. Entering the full solution then yielded 523 + 523 = 1346 and the next chamber.
+
+A separate fresh run independently enumerated the unique solutions, entered them through the public keyboard controls, and reached 7/7. Reload and replay preserved the completed count. No browser errors occurred, and the shipped local-column suite passed 1,198 cases. Physical handset hardware was outside this browser-emulated review.
