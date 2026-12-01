@@ -107,6 +107,35 @@ class Reader(unittest.TestCase):
         self.assertEqual((r["chain"][-1]["kind"], r["properties"][INDENT][-1]["value"]),
                          ("named", "0.8cm"))
 
+    def test_tab_list_inherit_replace_clear_vs_absent(self):
+        file = ROOT / "examples/tab-stops.odt"
+        key = "style:paragraph-properties/style:tab-stops"
+        inherited, replaced, cleared, absent = [run("inspect", file, str(i))["properties"] for i in range(1, 5)]
+        self.assertEqual([r["name"] for r in inherited[key]], ["Survey"])
+        self.assertEqual([v["style:position"] for v in inherited[key][-1]["value"]], ["2cm", "4cm"])
+        self.assertEqual(inherited[key][-1]["value"][1]["style:leader-style"], "dotted")
+        self.assertEqual(replaced[key][-1]["value"], [{"style:position": "3cm", "style:type": "left"}])
+        self.assertEqual([r["name"] for r in cleared[key]], ["Survey", "Reset"])
+        self.assertEqual(cleared[key][-1]["value"], [])
+        self.assertNotIn(key, absent)
+        self.assertEqual(run("diff", file, file, "2", "--after-number", "3")["changes"][key]["change"], "value")
+        self.assertEqual(run("diff", file, file, "3", "--after-number", "4")["changes"][key]["change"], "removed")
+        self.assertIn("clear explicit stops", run("inspect", file, "3", structured=False))
+
+    def test_tab_list_same_values_new_source_and_invalid_stop(self):
+        sample = ROOT / "examples/tab-stops.odt"
+        key = "style:paragraph-properties/style:tab-stops"
+        with ZipFile(sample) as archive:
+            self.content = archive.read("content.xml").decode()
+            self.styles = archive.read("styles.xml").decode()
+        self.styles = self.styles.replace('style:name="Survey"', 'style:name="Observed"')
+        self.content = self.content.replace('"Survey"', '"Observed"')
+        self.styles = self.styles.replace('"Survey"', '"Observed"')
+        change = run("diff", sample, self.save(), "6")["changes"][key]
+        self.assertEqual(change["change"], "source")
+        self.styles = self.styles.replace('style:position="2cm"', '')
+        self.assertIn("tab-stop is missing style:position", run("inspect", self.save(), "6", code=2))
+
     def test_package_and_selection_errors(self):
         self.assertIn("outside", run("inspect", BEFORE, "0", code=2))
         self.assertIn("outside", run("diff", BEFORE, AFTER, "3", "--after-number", "0", code=2))

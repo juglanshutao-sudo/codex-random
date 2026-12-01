@@ -21,7 +21,7 @@ with ZipFile(path) as archive:
         print(*observation, sep=" | ")
     assert [x[1:] for x in declarations] == [
         ("(default)", "0cm"), ("Body", "0.3cm"), ("Field", "0.8cm"), ("P1", "0.8cm")]
-for path in sorted((root / "examples").glob("*.odt")):
+for path in sorted((root / "examples").glob("field-*.odt")):
     reopened = subprocess.check_output(["pandoc", str(path), "-t", "plain"], text=True)
     assert "东堤刻度线 在退潮后露出。" in reopened
     print(f"Pandoc reopened {path.name}: {reopened.strip()}")

@@ -78,6 +78,18 @@ def get_style(node, kind, member):
         if group.tag in (q("style:paragraph-properties"), q("style:text-properties")):
             for key, value in group.attrib.items():
                 props[display(group.tag) + "/" + display(key)] = value
+        if group.tag == q("style:paragraph-properties"):
+            tabs = group.findall("style:tab-stops", NS)
+            if len(tabs) > 1:
+                raise InputError(f"{member}: paragraph style has duplicate tab-stops containers")
+            if tabs:
+                stops = []
+                for stop in tabs[0].findall("style:tab-stop", NS):
+                    if not stop.get(q("style:position")):
+                        raise InputError(f"{member}: tab-stop is missing style:position")
+                    stops.append(dict(sorted((display(k), v) for k, v in stop.attrib.items())))
+                # Presence replaces the parent's whole list. [] is an explicit reset.
+                props["style:paragraph-properties/style:tab-stops"] = stops
     return Style(node.get(q("style:name"), ""), kind, member,
                  node.get(q("style:parent-style-name"), ""), props)
 
@@ -235,8 +247,17 @@ def origin(row):
     return f'{row["kind"]}/{row["name"] or "(paragraph)"}@{row["member"]}'
 
 
+def format_value(value):
+    if isinstance(value, list):
+        if not value:
+            return "[] (clear explicit stops)"
+        entries = [", ".join(f"{key}={val}" for key, val in stop.items()) for stop in value]
+        return "[" + " | ".join(entries) + "]"
+    return value
+
+
 def history(rows):
-    return " → ".join(f'{r["value"]} [{origin(r)}]' for r in rows) or "∅"
+    return " → ".join(f'{format_value(r["value"])} [{origin(r)}]' for r in rows) or "∅"
 
 
 def label(p):
