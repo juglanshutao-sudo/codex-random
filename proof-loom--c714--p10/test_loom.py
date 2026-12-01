@@ -1,8 +1,10 @@
 """Independent four-world bit-mask oracle, certificate mutation and grammar tests."""
 import copy
+import random
 import unittest
 
 from checker import verify
+from explain import inspect
 from prover import solve
 from syntax import parse, show
 
@@ -48,6 +50,58 @@ class Decisions(unittest.TestCase):
                 verify(bad)
         with self.assertRaises(ValueError):
             verify(cert, 'q -> p')
+
+    def test_deeper_three_atom_truth_tables(self):
+        rng = random.Random(71410)
+        operations = ['!', '&', '|', '->']
+        bits = {'p': 0xf0, 'q': 0xcc, 'r': 0xaa}
+
+        def build(depth):
+            if depth == 0 or rng.random() < 0.3:
+                atom = rng.choice(list(bits))
+                return atom, bits[atom]
+            op = rng.choice(operations)
+            a, x = build(depth - 1)
+            if op == '!':
+                return f'!{a}', x ^ 0xff
+            b, y = build(depth - 1)
+            table = {'&': x & y, '|': x | y, '->': (x ^ 0xff) | y}
+            return f'({a}{op}{b})', table[op]
+
+        for _ in range(1000):
+            text, mask = build(4)
+            cert = solve(text)
+            self.assertEqual(cert['kind'], 'proof' if mask == 255 else 'countermodel', text)
+            verify(cert, text)
+            if mask != 255:
+                model = cert['assignment']
+                row = sum(int(model.get(name, False)) << index for index, name in enumerate('rqp'))
+                self.assertFalse(mask & (1 << row), text)
+
+    def test_individual_lessons_and_branch_order(self):
+        cert = solve('((p -> q) & p) -> q')
+        lesson = inspect(cert, '1.1.1')
+        self.assertIn('premise 1.1.1.1   p ⊢ p, q', lesson)
+        self.assertIn('premise 1.1.1.2   p, q ⊢ q', lesson)
+        with self.assertRaisesRegex(ValueError, 'no step'):
+            inspect(cert, '1.2')
+        # Select the left premise, corrupt its sibling. Explanation still checks both.
+        cert['root']['children'][0]['children'][0]['children'].reverse()
+        with self.assertRaisesRegex(ValueError, 'identity'):
+            inspect(cert, '1.1.1.1')
+        witness = solve('((p -> q) & q) -> p')
+        self.assertIn('((p -> q) & q) = true', inspect(witness, '1.1'))
+        self.assertIn('(((p -> q) & q) -> p) = false', inspect(witness))
+        with self.assertRaisesRegex(ValueError, 'no subexpression'):
+            inspect(witness, '1.2.2')
+
+    def test_all_rule_types_in_verified_trees(self):
+        examples = ['p -> p', 'p -> (p & p)', '((p -> q) & p) -> q',
+                    '(p | p) -> p', '(p & q) -> p', 'p | !p', '!(p | q) -> !p']
+        rules = set()
+        for text in examples:
+            verify(solve(text), text, lambda path, context, rule, focus: rules.add(rule))
+        self.assertEqual(rules, {'id', 'notL', 'notR', 'andL', 'andR', 'orL', 'orR', 'impL', 'impR'})
 
     def test_connective_precedence_and_failure(self):
         self.assertEqual(show(parse('¬p ∧ q ∨ r → s → t')), '(((!p & q) | r) -> (s -> t))')
