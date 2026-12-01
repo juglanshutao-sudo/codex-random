@@ -1,0 +1,169 @@
+{
+  "mode": "preregistered",
+  "config": {
+    "command": "run",
+    "seed": 71439,
+    "n_cal": 256,
+    "n_target": 512,
+    "blocks": 400,
+    "bootstrap": 5000,
+    "bootstrap_seed": 91439,
+    "shifts": [
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ]
+  },
+  "protocol_sha256": "2b6dcb40973d3fbf7b4f9025e5fd8f1aac4fa8ceb2b80090670e2f9ef8b33a48",
+  "results": [
+    {
+      "shift": 0.0,
+      "blocks": 400,
+      "targets": 204800,
+      "median_ess": 256.0,
+      "plain": {
+        "coverage": 0.901767578125,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9018670544683655,
+        "median_finite_width": 4.61340230770398,
+        "quartiles": [
+          0.9998244073748902,
+          0.9911815888782434,
+          0.9288172043010753,
+          0.6874853664247249
+        ]
+      },
+      "weighted": {
+        "coverage": 0.901767578125,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9018670544683655,
+        "median_finite_width": 4.61340230770398,
+        "quartiles": [
+          0.9998244073748902,
+          0.9911815888782434,
+          0.9288172043010753,
+          0.6874853664247249
+        ]
+      }
+    },
+    {
+      "shift": 0.5,
+      "blocks": 400,
+      "targets": 204800,
+      "median_ess": 200.49014065047163,
+      "plain": {
+        "coverage": 0.827109375,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.8272103390110148,
+        "median_finite_width": 4.61340230770398,
+        "quartiles": [
+          0.9974636620817481,
+          0.951352091195276,
+          0.8152297165200391,
+          0.5446226488722391
+        ]
+      },
+      "weighted": {
+        "coverage": 0.9039501953125,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.9040616631066576,
+        "median_finite_width": 6.412369905017052,
+        "quartiles": [
+          0.9997658764998537,
+          0.9898715366716853,
+          0.9283675464320625,
+          0.698021540622805
+        ]
+      }
+    },
+    {
+      "shift": 1.0,
+      "blocks": 400,
+      "targets": 204800,
+      "median_ess": 103.85212310949012,
+      "plain": {
+        "coverage": 0.7287353515625,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.7292219697743779,
+        "median_finite_width": 4.61340230770398,
+        "quartiles": [
+          0.9802555848209931,
+          0.8555227499364527,
+          0.66475073313783,
+          0.4145399203933505
+        ]
+      },
+      "weighted": {
+        "coverage": 0.912216796875,
+        "finite": 0.997822265625,
+        "conditional_law_coverage": 0.9121086948538247,
+        "median_finite_width": 8.903089598467941,
+        "quartiles": [
+          0.9993561603745976,
+          0.985648084781886,
+          0.9221896383186706,
+          0.741844220713338
+        ]
+      }
+    },
+    {
+      "shift": 1.5,
+      "blocks": 400,
+      "targets": 204800,
+      "median_ess": 45.06970096729252,
+      "plain": {
+        "coverage": 0.61640625,
+        "finite": 1.0,
+        "conditional_law_coverage": 0.6163443885806541,
+        "median_finite_width": 4.61340230770398,
+        "quartiles": [
+          0.9256462784118623,
+          0.7161097315370627,
+          0.5158357771260997,
+          0.30802700382424103
+        ]
+      },
+      "weighted": {
+        "coverage": 0.934228515625,
+        "finite": 0.928388671875,
+        "conditional_law_coverage": 0.9338285638445365,
+        "median_finite_width": 11.515649374066403,
+        "quartiles": [
+          0.9974246414983904,
+          0.9708464501495806,
+          0.901485826001955,
+          0.8671661593693905
+        ]
+      }
+    }
+  ],
+  "at_shift_one": {
+    "classification": "supported",
+    "metrics": {
+      "gain": {
+        "estimate": 0.1834814453125,
+        "lower": 0.17799959309895835,
+        "upper": 0.18898771158854166,
+        "threshold": 0.05,
+        "status": "supported"
+      },
+      "coverage": {
+        "estimate": 0.912216796875,
+        "lower": 0.9072525227864583,
+        "upper": 0.9171728515625,
+        "threshold": 0.89,
+        "status": "supported"
+      },
+      "finite": {
+        "estimate": 0.997822265625,
+        "lower": 0.99759765625,
+        "upper": 0.998046875,
+        "threshold": 0.99,
+        "status": "supported"
+      }
+    },
+    "one_sided_tail_probability": 0.016666666666666666,
+    "bootstrap_draws": 5000
+  }
+}

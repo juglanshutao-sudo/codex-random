@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "id": "20261202-c7a91-P02",
+  "project_id": "20261202-c7a91-P02",
+  "slot": "P02",
+  "batch_id": "20261202-c7a91",
+  "name": "迁移分布的覆盖率",
+  "category": "F",
+  "description": "在已知协变量迁移的正态模拟中比较加权与普通分割保形预测的边际覆盖率、有限区间宽度及分组差异。",
+  "purpose": "研究者量化校准迁移对预测区间可靠性的影响",
+  "main_user_action": "运行受控迁移实验，自定义迁移强度，再回放单个校准块的目标预测",
+  "core_mechanism": "将逐目标密度比作为无穷端点质量，比较配对边际覆盖、区间可用性与精确条件分布诊断",
+  "technology": ["Python", "NumPy", "SciPy", "Matplotlib"],
+  "keywords": ["covariate shift", "split conformal", "block bootstrap"],
+  "project_path": "coverage-shift--c7a91--p02",
+  "owner": "/root/p02",
+  "version": "V1",
+  "status": "review",
+  "entrypoint": "study.py",
+  "run": "python study.py run --out my-study",
+  "evidence": ["protocol.json", "evidence/v0_quantiles.csv", "evidence/study/blocks.csv", "evidence/study/report.json", "evidence/study/coverage.png", "evidence/demo/targets.csv", "evidence/tests.txt"],
+  "result": "在声明范围内获得支持"
+}
