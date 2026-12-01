@@ -10,11 +10,24 @@
   "core_mechanism": "Solve the affine Wardrop equilibrium on parallel and overlapping routes via convex potential minimization and compare identical networks to total-latency minimization, checking unused-route inequalities.",
   "inputs_outputs": "Directed network, demand and link costs → audited equilibrium vs optimum and paradox phase diagram.",
   "project_path": "braess-court--4e0021--p02",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "Wardrop equilibrium",
+    "Braess paradox",
+    "price of anarchy",
+    "exact rational arithmetic"
+  ],
+  "run": "python lab.py compare",
+  "demo": "python lab.py sweep",
+  "evidence": [
+    "protocol.md",
+    "evidence/v0.txt",
+    "evidence/sweep.csv",
+    "evidence/phase.txt",
+    "evidence/diamond.json",
+    "evidence/parallel.json",
+    "evidence/tests.txt"
+  ],
   "review": []
 }

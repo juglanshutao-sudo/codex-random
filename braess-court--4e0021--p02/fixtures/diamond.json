@@ -1,0 +1,10 @@
+{
+  "source": "S", "sink": "T", "demand": "1", "shortcut": "bridge",
+  "edges": [
+    {"id":"rise","from":"S","to":"U","base":0,"slope":1},
+    {"id":"upper","from":"U","to":"T","base":1,"slope":0},
+    {"id":"lower","from":"S","to":"L","base":1,"slope":0},
+    {"id":"fall","from":"L","to":"T","base":0,"slope":1},
+    {"id":"bridge","from":"U","to":"L","base":0,"slope":0}
+  ]
+}

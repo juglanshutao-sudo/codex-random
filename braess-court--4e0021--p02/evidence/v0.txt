@@ -1,0 +1,9 @@
+before wardrop mean 3/2 balance 0 gap 0
+  paths [(['rise', 'upper'], '1/2', '0'), (['lower', 'fall'], '1/2', '0')]
+before optimal mean 3/2 balance 0 gap 0
+  paths [(['rise', 'upper'], '1/2', '0'), (['lower', 'fall'], '1/2', '0')]
+after wardrop mean 2 balance 0 gap 0
+  paths [(['rise', 'upper'], '0', '0'), (['rise', 'bridge', 'fall'], '1', '0'), (['lower', 'fall'], '0', '0')]
+after optimal mean 3/2 balance 0 gap 0
+  paths [(['rise', 'upper'], '1/2', '0'), (['rise', 'bridge', 'fall'], '0', '0'), (['lower', 'fall'], '1/2', '0')]
+PoA after 4/3
