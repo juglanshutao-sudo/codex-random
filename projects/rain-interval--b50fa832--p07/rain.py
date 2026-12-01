@@ -81,6 +81,13 @@ GRID_HEADER = ("bin_start_s","bin_end_s","observed_start_s","observed_end_s",
 TRACE_HEADER = ("trace","start_s","end_s","rate_mm_h","segment_mm")
 
 
+def reported_bounds(gauge, bin_s, origin_s):
+    """Keep the numerical grid API stable while flagging infeasible tip counts."""
+    for row in gauge.grid(bin_s, origin_s):
+        low, high, _, _, terminal = row[4:]
+        yield (*row, "yes" if low <= terminal <= high else "no")
+
+
 def read_tips(path):
     with open(path, newline="", encoding="utf-8-sig") as handle:
         rows = csv.reader(handle)
@@ -120,8 +127,8 @@ def main():
     try:
         gauge=Gauge(read_tips(args.tips), args.bucket_mm, args.cap_mm_h/3600)
         if args.action == "bounds":
-            rows=gauge.grid(args.bin_s,args.origin_s)
-            header=GRID_HEADER
+            rows=reported_bounds(gauge,args.bin_s,args.origin_s)
+            header=(*GRID_HEADER, "terminal_within_bounds")
         else:
             rows=gauge.witness(args.start_s,args.end_s,args.mix)
             header=TRACE_HEADER

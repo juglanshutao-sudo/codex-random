@@ -7,3 +7,7 @@ Goal: test whether a whole-person transfer along the two published boundary entr
 ## V1 · full audit and frozen matrix
 
 Implemented end-to-end CSV auditing, exact heap allocation, three monotone crossover comparisons per route, independent frontier certification at the lower endpoint, routed CSV export, one-sided additions and an exhaustive re-sort oracle. Verified 50 state allocations, all 395 published priority positions and the 20-person conserving transfer on the official table. Ran the 29,898-case preregistered matrix: zero oracle mismatches; 454 finite shortcut overestimates on distinct boundaries in the grid. Recomputed 384 tiny allocations with all legal pair routes in unit tests. Saved real CLI, oracle and test output; rendered and inspected the figure. Scope remains single-route transfers with a fixed row-based tie rule. No preregistered case was dropped.
+
+## V2 · certificate and output scaling
+
+The literature reviewer distinguished route counts from output ledger length. The lead reran three-state examples for house sizes 5, 50 and 500: routes remained 6 while the ledger grew to 2, 47 and 497 rows. The README now gives both output sizes separately. The saved Census results are unaffected.
