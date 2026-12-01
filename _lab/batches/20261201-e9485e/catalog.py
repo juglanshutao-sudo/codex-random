@@ -20,10 +20,13 @@ def collect():
             continue
         identity, path = record.split("\t", 1)
         parts = Path(path).parts
-        if len(parts) != 2 or parts[0].startswith((".", "_")):
+        if len(parts) < 2 or parts[0].startswith((".", "_")):
             continue
-        if parts[1].lower() in ("project.json", "readme.md"):
-            entries.setdefault(parts[0], {})[parts[1].lower()] = (path, identity.split()[1])
+        name = parts[-1].lower()
+        project_root = len(parts) == 2 or (len(parts) == 3 and parts[0] == "projects")
+        if project_root and name in ("project.json", "readme.md"):
+            directory = "/".join(parts[:-1])
+            entries.setdefault(directory, {})[name] = (path, identity.split()[1])
     rows = []
     for directory, files in sorted(entries.items()):
         entry, sha = files.get("project.json", files.get("readme.md"))
