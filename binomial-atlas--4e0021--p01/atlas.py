@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 import numpy as np
@@ -16,11 +17,12 @@ def intervals(n, confidence, method):
     """Return closed lower/upper endpoint pairs, indexed by observed count."""
     if not isinstance(n, (int, np.integer)) or not 1 <= n <= 500:
         raise ValueError("n must be an integer from 1 to 500")
-    if not .5 <= confidence <= .9999:
+    confidence_value = float(confidence)
+    if not .5 <= confidence_value <= .9999:
         raise ValueError("confidence must lie in [0.5, 0.9999]")
     x = np.arange(n + 1, dtype=float)
     q = x / n
-    tail = (1 - confidence) / 2
+    tail = (1 - confidence_value) / 2
     z = -ndtri(tail)
     if method == "wilson":
         # Rationalization avoids subtracting nearly equal terms for rare successes.
@@ -29,7 +31,21 @@ def intervals(n, confidence, method):
         lo = np.maximum(0., q-z*np.sqrt(q*(1-q)/n))
     elif method == "clopper-pearson":
         lo = np.zeros(n + 1)
-        lo[1:] = betaincinv(x[1:], n-x[1:]+1, tail)
+        # Keep the requested decimal confidence through the subtraction. At
+        # a closed jump, even a one-ulp shift can change coverage by a full atom.
+        with localcontext() as ctx:
+            ctx.prec = 60
+            tail_decimal = (1 - Decimal(str(confidence))) / 2
+            lo[1:] = betaincinv(x[1:], n-x[1:]+1, float(tail_decimal))
+            root = Decimal(1) / int(n)
+            all_success = tail_decimal ** root
+            near_one = (1 - tail_decimal) ** root
+            lo[1] = float(1 - near_one)
+            lo[n] = float(all_success)
+            hi = 1 - lo[::-1]
+            hi[0] = float(1 - all_success)
+            hi[n-1] = float(near_one)
+        return np.column_stack((lo, hi))
     else:
         raise ValueError(f"unknown method: {method}")
     # Each upper endpoint is the complement of the reflected lower endpoint.
@@ -114,7 +130,7 @@ def main():
                              ("audit", "find a continuous-domain coverage infimum")):
         cmd = commands.add_parser(name, help=help_text)
         cmd.add_argument("--n", type=int, required=True)
-        cmd.add_argument("--confidence", type=float, default=.95)
+        cmd.add_argument("--confidence", default="0.95")
         cmd.add_argument("--method", choices=METHODS, default="wilson")
         if name == "point":
             cmd.add_argument("--p", type=float, required=True)
@@ -132,7 +148,7 @@ def main():
             print(args.output)
             return
         bounds = intervals(args.n, args.confidence, args.method)
-        result = dict(n=args.n, confidence=args.confidence, method=args.method)
+        result = dict(n=args.n, confidence=float(args.confidence), method=args.method)
         if args.command == "audit":
             result.update(domain=args.domain, **audit(bounds, *args.domain))
         else:

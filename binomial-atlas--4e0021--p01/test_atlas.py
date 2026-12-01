@@ -28,6 +28,18 @@ class CoverageTests(unittest.TestCase):
         self.assertAlmostEqual(witness["infimum"], 1-cut)
         self.assertEqual(witness["witness_point_coverage"], 1.)
 
+    def test_decimal_clopper_pearson_jump_and_adjacent_values(self):
+        bounds = intervals(1, .95, "clopper-pearson")
+        np.testing.assert_array_equal(bounds, [[0., .975], [.025, 1.]])
+        points = [np.nextafter(.025, 0), .025, .975, np.nextafter(.975, 1)]
+        coverage, _ = evaluate(bounds, points)
+        self.assertLess(coverage[0], 1.)
+        self.assertEqual(list(coverage[1:3]), [1., 1.])
+        self.assertLess(coverage[3], 1.)
+        self.assertEqual(audit(bounds, .025, .026)["infimum"], 1.)
+        # At confidence .92, two successes in two trials have lower limit sqrt(.04).
+        self.assertEqual(intervals(2, .92, "clopper-pearson")[2, 0], .2)
+
     def test_published_wilson_coefficient(self):
         value = audit(intervals(20, .95, "wilson"), 0., 1.)["infimum"]
         self.assertAlmostEqual(value, .8366, delta=.00015)

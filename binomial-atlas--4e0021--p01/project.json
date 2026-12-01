@@ -11,7 +11,7 @@
   "inputs_outputs": "Confidence and finite sample-size domain → interval audit tables and reproducible witnesses.",
   "project_path": "binomial-atlas--4e0021--p01",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V2",
   "keywords": [
     "binomial",
     "confidence intervals",
@@ -27,6 +27,10 @@
     "evidence/study/comparison.png",
     "evidence/verification.txt"
   ],
-  "review": [],
+  "review": [
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/replication.md"
+  ],
   "name": "Binomial Coverage Atlas"
 }
