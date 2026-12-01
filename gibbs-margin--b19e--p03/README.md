@@ -1,0 +1,41 @@
+# Gibbs Margin
+
+How much edge detail does averaging away Fourier ringing cost? For a 50% duty pulse at highest harmonic 31, the ordinary partial sum exceeded the unit plateau by **8.97%**. Fejér averaging kept the samples within the pulse range, while the measured 10–90% rise width grew from **0.01393 to 0.03346 turns**. With a pulse just 1/32 of a period wide, the averaged signal peaked at **0.774**, below the 90% threshold.
+
+![Square-wave reconstruction and rise width across four harmonic budgets](evidence/step-response.png)
+
+## Run it
+
+From this directory, use Python 3.10+ and NumPy. The recorded environment was CPython 3.12.14, NumPy 2.3.5 and Matplotlib 3.10.8. A fresh environment can install those tested package versions with Python 3.12. The main CLI requires only NumPy. The figure script also requires Matplotlib.
+
+```sh
+python -m pip install numpy==2.3.5 matplotlib==3.10.8
+python margin.py compare --duty 1/32 --budget 31 --points 16384
+python margin.py experiment reproduced
+python figure.py reproduced reproduced/step-response.png
+```
+
+The comparison prints two JSON records. The experiment writes four CSV tables and a pass/fail JSON record. An empty CSV crossing or width, represented by JSON null in the comparison, indicates that the threshold was unresolved. An experiment with a failed hypothesis or witness exits with status 1. Generated results use the requested output directory and replace the named tables on rerun.
+
+## Measurement
+
+The unit pulse occupies phases from zero to its duty fraction. Both methods use the same analytic complex coefficients, obtained by integrating the pulse against exp(−2πikx). Its DC term is d. For k>0 the coefficient is d·sinc(kd)·exp(−iπkd), where sinc(t)=sin(πt)/(πt). The ordinary sum retains harmonics 1 through K. The Fejér mean of the K+1 partial sums S₀ through S_K gives each of those modes weight 1−k/(K+1). Because its convolution kernel is nonnegative and integrates to one under normalized measure, this average stays between the original waveform’s bounds in exact arithmetic.
+
+Excursion measures departure from **either** plateau, max(0, maximum−1, −minimum), in units of the jump. Width in turns is the distance between the interpolated upward crossings of 0.1 and 0.9 closest to the leading edge within the window between the adjacent plateau centers. The global extrema come from a uniform grid covering one period. Plateau-center samples supplement the crossing search. Both grids and all conditions appear in the data.
+
+| Duty | Highest harmonic | Hard cutoff excursion | Fejér excursion | Hard cutoff width | Fejér width |
+|---:|---:|---:|---:|---:|---:|
+| 1/2 | 15 | 0.09014 | 0 | 0.02785 | 0.06713 |
+| 1/2 | 63 | 0.08953 | 0 | 0.00697 | 0.01672 |
+| 1/3 | 31 | 0.09521 | 0 | 0.01415 | 0.03348 |
+| 1/32 | 31 | 0.17882 | 0 | 0.01361 | unresolved |
+
+These examples use 16,384 grid points. Across all conditions, doubling the grid changed sampled excursion by at most 1.21×10⁻⁷ and available width by at most 1.02×10⁻⁶ turns. Both grids agreed on threshold availability. The square wave has an independent peak witness at x=1/[2(K+1)] for odd K. Quadrature of the closed-form spatial derivative and direct Fourier synthesis agreed within 5.4×10⁻¹². The smooth sine of frequency 3 retained its amplitude under the ordinary sum and lost 3/(K+1) under averaging. Both preserved the constant control.
+
+**Finite study conclusion.** All prespecified hypothesis checks pass on the three pulse widths, four cutoffs, two grids and controls. The shape of a single narrow pulse can be lost before ringing appears, so the excursion metric alone cannot measure fidelity. Width interpolation and finite-grid extrema have discretization error. These deterministic synthetic shapes leave noise, measured coefficients and arbitrary waveforms outside the study’s scope.
+
+## Evidence and provenance
+
+- [Frozen criteria and three inspected sources](CONTRACT.md) include the MIT Fejér kernel and 0/1 Gibbs derivations and Harvey Mudd’s independent square-wave treatment. Compared with their single-wave examples this study varies duty, measures width and verifies smooth-mode bias. Those references provide broader theory.
+- [All pulse conditions](evidence/pulses.csv), [smooth and DC controls](evidence/controls.csv), [analytical peak comparisons](evidence/witness.csv), [sampling sensitivity](evidence/sensitivity.csv) and [machine verdict](evidence/verdict.json).
+- [Iteration record](ITERATIONS.md). Code, numerical fixtures and figure are original to this batch. Source papers were read for methods. No external signal files or source code were copied.
