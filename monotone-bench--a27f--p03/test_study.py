@@ -35,6 +35,16 @@ class Metrics(unittest.TestCase):
                 self.assertLess(m["escape"], 1e-14)
                 self.assertLess(m["drawdown"], 1e-14)
 
+    def test_uniform_control_can_independently_refute_extended_comparison(self):
+        rows = list(study.registered_rows())
+        for row in rows:
+            if (row["truth"], row["n"], row["jitter"], row["method"]) == ("smooth", 6, 0., "natural"):
+                row["rms"] = 1.
+        verdict, _ = study.summarize(rows)
+        self.assertTrue(verdict["H2_supported_in_design"])
+        self.assertFalse(verdict["H2_including_uniform_controls"])
+        self.assertEqual(len(verdict["H2_uniform_controls"]), 3)
+
     def test_physical_domain_integration(self):
         x = np.array([0., .001, 1.])
         p = study.fits(x, np.zeros(3))["linear"]

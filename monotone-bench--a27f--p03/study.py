@@ -130,13 +130,17 @@ def summarize(rows):
     h1 = (all(max(shape[m]["max_escape"], shape[m]["max_drawdown"]) <= TOL
               for m in ("pchip", "linear")) and witness["escape"] > TOL)
     comparisons = []
+    uniform_controls = []
     for n in KNOT_COUNTS:
-        for jitter in JITTERS[1:]:
+        for jitter in JITTERS:
             a = medians[("smooth", n, jitter, "natural")]
             b = medians[("smooth", n, jitter, "pchip")]
-            comparisons.append({"n": n, "jitter": jitter, "natural_median_rms": a,
+            target = comparisons if jitter else uniform_controls
+            target.append({"n": n, "jitter": jitter, "natural_median_rms": a,
                                 "pchip_median_rms": b, "natural_lower": a < b})
     return {"rows": len(rows), "shape_tolerance": TOL, "shape": shape,
             "H1_supported_in_design": h1,
             "H2_supported_in_design": all(c["natural_lower"] for c in comparisons),
+            "H2_including_uniform_controls": all(c["natural_lower"] for c in comparisons + uniform_controls),
+            "H2_uniform_controls": uniform_controls,
             "H2_cells": comparisons, "largest_plateau_escape": witness}, cells

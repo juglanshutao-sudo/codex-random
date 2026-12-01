@@ -26,6 +26,30 @@
   },
   "H1_supported_in_design": true,
   "H2_supported_in_design": true,
+  "H2_including_uniform_controls": true,
+  "H2_uniform_controls": [
+    {
+      "n": 6,
+      "jitter": 0.0,
+      "natural_median_rms": 0.0005375097605672586,
+      "pchip_median_rms": 0.005352957965782368,
+      "natural_lower": true
+    },
+    {
+      "n": 10,
+      "jitter": 0.0,
+      "natural_median_rms": 3.855759988321958e-05,
+      "pchip_median_rms": 0.0009424843537238471,
+      "natural_lower": true
+    },
+    {
+      "n": 18,
+      "jitter": 0.0,
+      "natural_median_rms": 2.738241287788221e-06,
+      "pchip_median_rms": 0.00011558305871169049,
+      "natural_lower": true
+    }
+  ],
   "H2_cells": [
     {
       "n": 6,

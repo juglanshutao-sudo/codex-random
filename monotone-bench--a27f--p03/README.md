@@ -10,6 +10,12 @@
 
 在端点曲率为零的光滑真值上，三个结点数 × 两个非零抖动等级共六格，自然样条的 RMS 误差中位数均低于 PCHIP。例如 10 个结点、0.45 抖动下，两者分别为 0.000180 和 0.001661。**H1、H2 在预先声明的实验范围内均获得支持。** 结点位置随机，三个真值固定。所得计数和中位数只描述本方案的合成实验。自然边界适合 H2 所用真值，不能据此推断一般标定数据的最佳方法。[全部假设判定和越界见证](evidence/registered/summary.json)
 
+## 边界挑战与积分复核
+
+独立评审提出了两条在原实验之外的光滑真值 x² 和 x⁴。把它们放到同一批不均匀网格上，逐种子计算“自然样条 RMS / PCHIP RMS”，再取 24 对的中位数。x² 在 6 个结点、抖动 0.20 时的比值为 1.6205，24 对都由 PCHIP 取得较小误差。x⁴ 在抖动 0.45 时，6、10、18 个结点的比值依次为 2.4067、1.8770、0.7739。两条真值均与自然边界条件有失配，采样密度也会影响优劣。这项事后检查指出 H2 推广到其他光滑函数时会遇到反例；它使用有意挑选的两条曲线，不能隔离端点曲率的独立因果效应。[288 对原始值](evidence/audit/powers.csv) · [12 格汇总](evidence/audit/summary.json)
+
+另用 QUADPACK 自适应 Gauss–Kronrod 求积检查全部 1,323 个原 RMS 值，最大绝对差 4.84×10⁻¹³，发生在 sigmoid、PCHIP、6 个结点、抖动 0.45、种子 10。两个积分器使用相同解析真值、插值器与已知折点，该差值度量数值一致性。三组无抖动对照也写入 JSON，以便直接核对把均匀网格纳入后所得的九格判定。[逐例积分复核](evidence/audit/quadrature.csv)
+
 ## 复现与重放
 
 在本目录运行。验证环境使用 Python 3.12.14、Linux x86-64；依赖版本见 [requirements.txt](requirements.txt)。
@@ -18,6 +24,7 @@
 python -m pip install -r requirements.txt
 python -m unittest -v
 python bench.py run --out results
+python audit.py --registered results/trials.csv --out audit-results
 python bench.py case plateau --knots 6 --jitter 0.45 --seed 8
 ```
 
