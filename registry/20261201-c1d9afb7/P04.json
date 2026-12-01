@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P04",
+  "slot": "P04",
+  "name": "edit-corridor",
+  "category": "G",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-c1d9afb7-P04/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 132,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "算法工程师测量给定阈值的字符串距离及工作量",
+  "main_user_action": "算法工程师测量给定阈值的字符串距离及工作量",
+  "core_mechanism": "对角带动态规划同完整滚动数组 DP 与小规模独立真值比较",
+  "inputs_outputs": "字符串与阈值 → 阈内距离、状态数和工作集",
+  "distinct_from_related_projects": [
+    "测量阈内字符编辑距离的算力及边界，与字模订单资源游戏不同"
+  ],
+  "project_path": "edit-corridor--c1d9afb7--p04",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.351723+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "带边界；越阈语义",
+    "节省是否覆盖远离条件"
+  ],
+  "validation": "穷举短串及长串反例"
+}

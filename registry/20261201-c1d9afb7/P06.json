@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P06",
+  "slot": "P06",
+  "name": "splicemark-bwf",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-c1d9afb7-P06/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 134,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "现场录音编辑按录音机嵌入的起始样本时间码同步试听多个声道",
+  "main_user_action": "现场录音编辑按录音机嵌入的起始样本时间码同步试听多个声道",
+  "core_mechanism": "解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道",
+  "inputs_outputs": "多份 BWF → 多声道同步试听 WAV 和各轨样本偏移清单",
+  "distinct_from_related_projects": [
+    "按 BWF 起录时码组装多来源并行声道；同期 CUE 项目为单盘分轨，不读取广播时码"
+  ],
+  "project_path": "splicemark-bwf--c1d9afb7--p06",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.351891+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "跨日样本坐标；部分重叠与填零",
+    "录音机元数据不完整时能否明确报错"
+  ],
+  "validation": "已知起点脉冲验证各声道与对齐区间"
+}

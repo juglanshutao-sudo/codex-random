@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P09",
+  "slot": "P09",
+  "name": "chord-ferry",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-c1d9afb7-P09/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 137,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "玩家在声部限制下完成终止式",
+  "main_user_action": "玩家在声部限制下完成终止式",
+  "core_mechanism": "有限声部移动和共同音规则构成回合解题",
+  "inputs_outputs": "和弦手牌 → 声部与结局",
+  "distinct_from_related_projects": [
+    "有限声部移动和保持共同音的和声过河游戏；同期音乐项目处理既有旋律或调音，不以声部约束构成可解关卡"
+  ],
+  "project_path": "chord-ferry--c1d9afb7--p09",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352194+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "合法排列；关卡可解性",
+    "是否存在多解"
+  ],
+  "validation": "枚举小关卡与实玩"
+}

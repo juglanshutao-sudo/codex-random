@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P05",
+  "slot": "P05",
+  "name": "folio-sort",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-c1d9afb7-P05/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 133,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "图书馆员找出 MARC 导入中的重复标识",
+  "main_user_action": "图书馆员找出 MARC 导入中的重复标识",
+  "core_mechanism": "限定 MARCXML 的控制号和 ISBN 联合检索",
+  "inputs_outputs": "记录 → 冲突集合",
+  "distinct_from_related_projects": [
+    "记录控制号与 ISBN 身份冲突审计；同期 BagIt 项目核对包内字节"
+  ],
+  "project_path": "folio-sort--c1d9afb7--p05",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.351791+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "命名空间；缺失标识",
+    "误并同版不同本"
+  ],
+  "validation": "公开示例与冲突对照"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P12",
+  "slot": "P12",
+  "name": "interval-wire",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-c1d9afb7-P12/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 140,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "系统工程学习者查询会反复增删边的离线网络连通史",
+  "main_user_action": "系统工程学习者查询会反复增删边的离线网络连通史",
+  "core_mechanism": "把边的活跃区间分配给时间段树，沿树使用可回滚并查集回答历史查询",
+  "inputs_outputs": "增删边及查询事件 → 逐事件的连通答案与证据",
+  "distinct_from_related_projects": [
+    "支持动态删除边的离线回滚查询；同期 Datalog 为单调推导闭包"
+  ],
+  "project_path": "interval-wire--c1d9afb7--p12",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352384+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "嵌套回滚；重复边生命周期",
+    "多重边移除是否影响较早分支"
+  ],
+  "validation": "对照逐时 BFS 与穷举小实例"
+}

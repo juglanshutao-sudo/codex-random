@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P16",
+  "slot": "P16",
+  "name": "frame-lattice",
+  "category": "F",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-c1d9afb7-P16/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 144,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "结构教学者输入平面铰接桁架并检查载荷路径",
+  "main_user_action": "结构教学者输入平面铰接桁架并检查载荷路径",
+  "core_mechanism": "组装杆件刚度、施加边界条件、求位移/轴力和支反力",
+  "inputs_outputs": "带单位的节点、杆件、约束及载荷 → 力学报告",
+  "distinct_from_related_projects": [
+    "位移刚度法解轴力、反力及机构；历史悬挂作品求转动平衡"
+  ],
+  "project_path": "frame-lattice--c1d9afb7--p16",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352843+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "机构与奇异性；反力平衡",
+    "尺度变化会否掩盖奇异结构"
+  ],
+  "validation": "解析桁架、虚功与无约束反例"
+}

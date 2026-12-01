@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P10",
+  "slot": "P10",
+  "name": "crater-clock",
+  "category": "A",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-c1d9afb7-P10/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 138,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "图像作者用遮挡堆积生成陨坑版画",
+  "main_user_action": "图像作者用遮挡堆积生成陨坑版画",
+  "core_mechanism": "按撞击顺序更新带抛射物的高度场",
+  "inputs_outputs": "种子和龄期 → 图版与高度网格",
+  "distinct_from_related_projects": [
+    "累积冲击盆地、喷出物、老化及定向照明生成可重开的地表作品；与同期断层剖面、鞍点等值线机制不同"
+  ],
+  "project_path": "crater-clock--c1d9afb7--p10",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352264+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "遮挡；尺度分布",
+    "不同时代是否可辨"
+  ],
+  "validation": "固定种子像素与参数检验"
+}

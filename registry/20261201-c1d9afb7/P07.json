@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P07",
+  "slot": "P07",
+  "name": "swatch-ledger",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-c1d9afb7-P07/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 135,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "印刷打样人员比较参考色卡与测量色卡并查找超差色块",
+  "main_user_action": "印刷打样人员比较参考色卡与测量色卡并查找超差色块",
+  "core_mechanism": "按色块 ID 对齐 CIELAB 测量值，按 CIEDE2000 色差和用户容差核对",
+  "inputs_outputs": "两份色卡 CSV 与容差 → 缺测、超差报告和逐色块差值",
+  "distinct_from_related_projects": [
+    "核对实测印刷色差和打样容差；既有套色艺术工具生成作品，不对实测色卡逐项验收"
+  ],
+  "project_path": "swatch-ledger--c1d9afb7--p07",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352006+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "色相跨零；近中性色的角度语义",
+    "是否符合已知色差测试向量"
+  ],
+  "validation": "公开 CIEDE2000 测试对与打样工作流样本"
+}

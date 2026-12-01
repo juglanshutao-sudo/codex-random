@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P14",
+  "slot": "P14",
+  "name": "lantern-descent",
+  "category": "B",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-c1d9afb7-P14/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 142,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "玩家深入洞穴收集标本并在灯耗尽前返回",
+  "main_user_action": "玩家深入洞穴收集标本并在灯耗尽前返回",
+  "core_mechanism": "有种子的洞穴拓扑、已探信息和消耗性照明共同决定撤退时机",
+  "inputs_outputs": "种子、路径和撤退决策 → 探索记录、胜负与重玩",
+  "distinct_from_related_projects": [
+    "在洞穴图中以有限照明换取探索与撤退；历史航海游戏基于声源定位"
+  ],
+  "project_path": "lantern-descent--c1d9afb7--p14",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352687+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "可达性；资源与回程的取舍",
+    "是否有可重演的赢法和失败"
+  ],
+  "validation": "固定地图实玩两种结局并比较不同种子"
+}

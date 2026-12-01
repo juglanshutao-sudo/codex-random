@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P15",
+  "slot": "P15",
+  "name": "umbra-dial",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-c1d9afb7-P15/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 143,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "日晷制作者按纬度生成可印的水平盘面与配套晷针",
+  "main_user_action": "日晷制作者按纬度生成可印的水平盘面与配套晷针",
+  "core_mechanism": "太阳时角向水平面投影并匹配同纬度直角晷针",
+  "inputs_outputs": "纬度、物理尺寸 → 真太阳时刻线、标定尺与装配纸样",
+  "distinct_from_related_projects": [
+    "太阳时角刻线和物理可印晷针；历史飞行游戏比较日落时刻"
+  ],
+  "project_path": "umbra-dial--c1d9afb7--p15",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352774+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "南北半球方向；等比例输出",
+    "纸面角度与独立空间投影能否相合"
+  ],
+  "validation": "对称、极限与已知纬度几何核查"
+}

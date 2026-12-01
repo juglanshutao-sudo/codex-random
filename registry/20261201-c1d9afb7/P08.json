@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P08",
+  "slot": "P08",
+  "name": "leaf-delta",
+  "category": "G",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-c1d9afb7-P08/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 136,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "档案员比较两个大目录快照",
+  "main_user_action": "档案员比较两个大目录快照",
+  "core_mechanism": "按内容寻址的 Merkle 子树差异遍历",
+  "inputs_outputs": "清单 → 移动/修改报告",
+  "distinct_from_related_projects": [
+    "Merkle 树快照定位文件改动与移动歧义；同期 BagIt 校核传输包，不能比较版本间的移动"
+  ],
+  "project_path": "leaf-delta--c1d9afb7--p08",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352109+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "重名；移动归属",
+    "重命名歧义"
+  ],
+  "validation": "合成树手算验证"
+}

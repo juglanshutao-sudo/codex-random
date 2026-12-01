@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P02",
+  "slot": "P02",
+  "name": "queue-orbit",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-c1d9afb7-P02/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 130,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "服务设计者研究排队规则的等待公平性",
+  "main_user_action": "服务设计者研究排队规则的等待公平性",
+  "core_mechanism": "带老化的优先队列同 FIFO 比较",
+  "inputs_outputs": "固定到达流 → 分位数与饥饿次数",
+  "distinct_from_related_projects": [
+    "非抢占、无期限顾客等待公平性；同期 EDF 工具检测抢占截止期"
+  ],
+  "project_path": "queue-orbit--c1d9afb7--p02",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.351546+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "配对噪声；截尾",
+    "能否兼顾尾延迟"
+  ],
+  "validation": "多条件仿真"
+}

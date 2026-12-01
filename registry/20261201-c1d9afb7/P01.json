@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P01",
+  "slot": "P01",
+  "name": "fringe-wash",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-c1d9afb7-P01/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 129,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "光学学习者测量薄膜反射干涉在有限光谱带宽下消失的条件",
+  "main_user_action": "光学学习者测量薄膜反射干涉在有限光谱带宽下消失的条件",
+  "core_mechanism": "空气、透明薄膜和玻璃的相干振幅反射经带宽平均，与非相干强度级数比较",
+  "inputs_outputs": "厚度、折射率及谱宽 → 反射率、误差曲线与失效边界",
+  "distinct_from_related_projects": [
+    "透明薄膜带宽平均对反射相干误差的影响；历史偏光室通过转动检偏片观察双折射，两者测量不同物理量"
+  ],
+  "project_path": "fringe-wash--c1d9afb7--p01",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.351344+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "振幅相位；有限谱段积分收敛",
+    "增加谱宽能否对所有厚度降低误差"
+  ],
+  "validation": "无膜、四分之一波长、能量界限和多条件积分收敛"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c1d9afb7",
+  "project_id": "20261201-c1d9afb7-P13",
+  "slot": "P13",
+  "name": "margin-tagger",
+  "category": "E",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-c1d9afb7-P13/1",
+  "transaction_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "attempt_id": "89b47371-4da2-478f-b483-6945dfec8ca6",
+  "claim_sequence": 141,
+  "based_on_coordination_commit": "f6653af1ef6a066315a2efc4439015f0010610b8",
+  "purpose": "语料标注者训练本地词性模型，修订未知词的预测并评估",
+  "main_user_action": "语料标注者训练本地词性模型，修订未知词的预测并评估",
+  "core_mechanism": "基于可观察词形、邻词、词尾和既有标签的平均感知机，训练误差驱动更新",
+  "inputs_outputs": "许可清楚的标注语料与句子 → 可核查、可修订标签和留出评估",
+  "distinct_from_related_projects": [
+    "离散特征感知机有监督预测词性及人工修改；同期项目解码音乐调性"
+  ],
+  "project_path": "margin-tagger--c1d9afb7--p13",
+  "work_branch": "batch/20261201-c1d9afb7",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:17.352581+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "risks": [
+    "未知词特征；数据划分与出处",
+    "少量训练时是否优于词典基线"
+  ],
+  "validation": "隔离留出集、词频基线和编辑往返"
+}
