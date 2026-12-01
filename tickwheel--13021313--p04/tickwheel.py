@@ -55,12 +55,12 @@ def oracle(initial, delays):
     return output
 
 
-def initialized(engine, initial, work=None):
+def initialized(engine, initial, work=None, calendar=Calendar):
     if engine == "heap":
         queue = BinaryHeap()
     else:
         kind, width = engine.split("-")
-        queue = Calendar(len(initial), int(width), adaptive=kind == "adaptive")
+        queue = calendar(len(initial), int(width), adaptive=kind == "adaptive")
     for seq, t in enumerate(initial):
         queue.push((t, seq))
     queue.work = work
@@ -106,7 +106,8 @@ def write_csv(path, rows):
 def benchmark(args):
     output = args.out
     output.mkdir(parents=True, exist_ok=True)
-    counts, timings = [], []
+    from transitions import AuditCalendar, observe, phase_report, width_plot
+    counts, timings, epochs = [], [], []
     populations = (32, 128) if not args.quick else (32,)
     seeds = (11, 23, 47) if not args.quick else (11,)
     holds = 3072 if not args.quick else 512
@@ -123,6 +124,13 @@ def benchmark(args):
                 tape_digest = sha256(json.dumps([initial, delays], separators=(",", ":")).encode()).hexdigest()
                 for engine in ENGINES:
                     w, widths = measured(engine, initial, delays, expected)
+                    if profile == "switch":
+                        q = initialized(engine, initial, calendar=AuditCalendar)
+                        cell = observe(q, engine, initial, delays, expected, common)
+                        for field, total in asdict(w).items():
+                            if sum(block[field] for block in cell) != total:
+                                raise ValueError(f"phase and complete replay disagree for {field}")
+                        epochs.extend(cell)
                     counts.append(dict(**common, engine=engine, **asdict(w),
                                        widths=" ".join(map(str, widths)),
                                        trace_sha256=run_digest, tape_sha256=tape_digest))
@@ -140,6 +148,9 @@ def benchmark(args):
                                             engine=engine, elapsed_ns=elapsed))
     write_csv(output / "counts.csv", counts)
     write_csv(output / "timings.csv", timings)
+    write_csv(output / "epochs.csv", epochs)
+    phase_report(epochs, output)
+    width_plot(epochs, output)
     metadata = dict(python=platform.python_version(), implementation=platform.python_implementation(),
                     platform=platform.system(), release=platform.release(), machine=platform.machine(),
                     cases=len(counts) // len(ENGINES), repeats=reps, quick=args.quick,

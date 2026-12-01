@@ -51,3 +51,18 @@ class Queues(unittest.TestCase):
         self.assertEqual(oracle([0, 0], [0, 0, 0]), expected)
         for engine in ENGINES:
             measured(engine, [0, 0], [0, 0, 0], expected)
+
+    def test_phase_attribution_for_known_rebins(self):
+        from tickwheel import initialized
+        from transitions import AuditCalendar, observe
+        initial = [0] * 7
+        delays = [0] * 130 + [120000 if i % 4 == 0 else 40000 for i in range(256)] + [0] * 256
+        case = {"n": 7, "seed": 0, "holds": len(delays), "profile": "probe"}
+        q = initialized("adaptive-8", initial, calendar=AuditCalendar)
+        runs = observe(q, "adaptive-8", initial, delays, oracle(initial, delays), case)
+        rebuilt = [r for r in runs if r["rebuilds"]]
+        self.assertEqual([r["width_after"] for r in rebuilt], [1, 16250, 1])
+        self.assertEqual([r["rebin_comparisons"] for r in rebuilt], [5, 6, 3])
+        self.assertTrue(all(r["migrations"] == 6 and r["rebin_slot_scans"] == 7 for r in rebuilt))
+        bounds = [len(delays) // 4, 3 * len(delays) // 4]
+        self.assertTrue(all(not any(r["start"] < b < r["stop"] for b in bounds) for r in runs))

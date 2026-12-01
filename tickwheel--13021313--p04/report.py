@@ -23,7 +23,7 @@ def report(counts, timings, output):
     else:
         verdict = "Refuted within the specified switch traces."
     lines = ["# Tickwheel measurements", "", verdict, "",
-             "Every measured implementation matched every oracle event, including the final drain.",
+             "Every measured implementation matched every oracle event, including the final drain. The switch table spans the entire hold loop: initial, broad-delay and recovery phases.",
              "", "| Population | Seed | Fixed-8 probes/hold | Adaptive probes/hold | Adaptive / fixed |",
              "|---:|---:|---:|---:|---:|", *case_table,
              "", "## Work and observed elapsed time", "",
@@ -45,10 +45,10 @@ def report(counts, timings, output):
             probe = "—" if engine == "heap" else f'{per_hold("probes"):.2f}'
             lines.append(f'| {profile} | {engine} | {probe} | {per_hold("comparisons"):.2f} | '
                          f'{per_hold("migrations"):.2f} | {median(clocks):.0f} |')
-    lines.extend(["", "The heap performs pair comparisons without visiting calendar buckets. "
+    lines.extend(["", "See [phase-resolved exploratory results](transitions.md) for matched controls, response lag, and rebuild costs.", "", "The heap performs pair comparisons without visiting calendar buckets. "
                   "Migration counts measure moved live nodes. Each rebin also allocates two bin arrays "
                   "and traverses the old bin array. Counters have different units and are never added. "
-                  "Raw CSVs expose each trace, width update, timing repetition and measurement order.", ""])
+                  "Raw CSVs record input and output digests, width after each 128 departures, each timing repetition and measurement order. The deterministic oracle replays both the hold stream and complete final drain. Wall times include rebuilds but exclude setup, verification and drain.", ""])
     (output / "results.md").write_text("\n".join(lines))
     ratio_plot(switch, gains, output / "switch.svg")
 
@@ -58,12 +58,12 @@ def ratio_plot(switch, gains, path):
     scale = 325 / max([1] + gains)
     start = 191
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="650" height="{height}" viewBox="0 0 650 {height}" role="img" aria-labelledby="title desc">',
-           '<title id="title">Calendar bucket probes on phase-switch traces</title>',
-           '<desc id="desc">Horizontal bars give adaptive probes divided by fixed-width-eight probes. The dashed line marks equal work.</desc>',
+           '<title id="title">Calendar bucket probes across all three phases</title>',
+           '<desc id="desc">Bars include initial, broad-delay and recovery holds. Each ratio divides adaptive probes by fixed-width-eight probes. The dashed line marks equal probes.</desc>',
            '<style>text{font:14px system-ui,sans-serif;fill:#1c2935}.heading{font-size:21px;font-weight:650}.note{font-size:12px;fill:#40515e}</style>',
            f'<rect width="650" height="{height}" fill="#fbfaf5"/>',
-           '<text class="heading" x="20" y="32">Bucket visits after a change of pace</text>',
-           '<text class="note" x="20" y="56">Adaptive / fixed-width 8 probes per hold · lower values mean fewer bucket visits</text>',
+           '<text class="heading" x="20" y="32">Bucket visits across the full switch trace</text>',
+           '<text class="note" x="20" y="56">Initial + broad-delay + recovery holds · adaptive / fixed-width 8 · dashed line = equal probes</text>',
            f'<path d="M{start+scale:.1f} 74 V{height-13}" stroke="#547376" stroke-dasharray="3 3"/>']
     for i, (r, frac) in enumerate(zip(switch, gains)):
         top = 81 + i * 40
