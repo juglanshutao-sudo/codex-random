@@ -379,6 +379,21 @@
     "path": "catalog-mender--a83f6b--p06"
   },
   {
+    "title": "索的自重",
+    "summary": "悬链线解析真值与小垂度抛物模型的误差随垂跨比改变",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "catenary-bias--228c491e5f--p02/project.json",
+    "source_sha256": "df108296f0f1786f9b78e9993fcbb56829abe7feac790048a763bb035f951894",
+    "project_id": "20261201-228c491e5f-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/crossings.png",
+    "run": "python cable.py --help",
+    "batch_id": "20261201-228c491e5f",
+    "path": "catenary-bias--228c491e5f--p02"
+  },
+  {
     "title": "Cellar Heat",
     "summary": "与连续解析解独立对照的有限体积热传导和单热容近似",
     "category": "F",
@@ -1751,6 +1766,21 @@
     "run": "python3 -m http.server 8765 --bind 127.0.0.1",
     "batch_id": "20261202-7e32a9",
     "path": "label-weave--7e32a9--p07"
+  },
+  {
+    "title": "地标绕行",
+    "summary": "在交错缺口墙栅格上对照ALT与曼哈顿启发式并核算摊销查询数",
+    "category": "G",
+    "status": "研发与独立复验通过",
+    "source": "landmark-detour--228c491e5f--p03/project.json",
+    "source_sha256": "ea6275669b77901252d6e855b732f6614cf5aaebcc4434eb4cfadb31b737132c",
+    "project_id": "20261201-228c491e5f-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/sensitivity/groups.csv",
+    "run": "python detour.py study --help",
+    "batch_id": "20261201-228c491e5f",
+    "path": "landmark-detour--228c491e5f--p03"
   },
   {
     "title": "双墨灯谜",
@@ -3272,6 +3302,21 @@
     "path": "rain-order--e9485e--p03"
   },
   {
+    "title": "上升沿之后",
+    "summary": "比较瞬时阶跃与有限斜坡卷积核恢复 Maxwell 支路权重",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "ramp-relaxation--228c491e5f--p04/project.json",
+    "source_sha256": "a7001bd695e02650a66e5949ec108a3a3555394606c2780169ed4dcb75f16a10",
+    "project_id": "20261201-228c491e5f-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/exploratory/sensitivity.png",
+    "run": "python study.py --help",
+    "batch_id": "20261201-228c491e5f",
+    "path": "ramp-relaxation--228c491e5f--p04"
+  },
+  {
     "title": "图幅落界",
     "summary": "六参 world file 像素中心仿射映射、半格边界和可逆性诊断",
     "category": "C",
@@ -3653,6 +3698,21 @@
     "source": "section-room/README.md",
     "source_sha256": "9c085b8a048e83544ae0e73c208e4d05e6ac9729a24a9eb0cb51f0dc825e8257",
     "path": "section-room"
+  },
+  {
+    "title": "截面里的球",
+    "summary": "用球半径加权命中概率与随机截距核联合估算群体比例",
+    "category": "F",
+    "status": "研发与独立复验通过",
+    "source": "section-sphere-inversion--228c491e5f--p01/project.json",
+    "source_sha256": "50244841fcb0615e17d5f4b37fe3072a7a18507f6b0803881954528c039f1048",
+    "project_id": "20261201-228c491e5f-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/rmse.png",
+    "run": "python spheres.py --help",
+    "batch_id": "20261201-228c491e5f",
+    "path": "section-sphere-inversion--228c491e5f--p01"
   },
   {
     "title": "Seed Circuit",
