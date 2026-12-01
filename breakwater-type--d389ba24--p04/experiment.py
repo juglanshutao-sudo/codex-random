@@ -28,6 +28,7 @@ def rows():
                         new = lengths.copy()
                         new[position] = max(1, new[position] + delta)
                         methods = [("greedy", first_fit(new, width))]
+                        methods.append(("quality-first", optimize(new, width, old, quality_first=True)))
                         for penalty in (0, 4, 16, 64):
                             methods.append((str(penalty), optimize(new, width, old, penalty)))
                         for method, ends in methods:

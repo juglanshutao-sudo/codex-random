@@ -9,6 +9,7 @@
 ```sh
 python concord.py scan examples/crossref.ris examples/variant.ris review
 python -m json.tool review/candidates.json
+python concord.py preview examples/crossref.ris examples/variant.ris examples/approved.json
 python concord.py export examples/crossref.ris examples/variant.ris examples/approved.json result
 python -m json.tool result/audit.json
 python -m unittest -v
@@ -17,6 +18,12 @@ python -m unittest -v
 在自己的文库上，把两个 RIS 路径传给 scan。查看 candidates.json 中每个候选的触发依据、DOI 冲突标记以及左右原始字段。编辑 review/decisions.json，将 pairs 中的每个 pending 改成 merge 或 separate。若需要改用其他来源的字段，把合并组按输入顺序第一个成员作为 field_source 的键，值形如 `{"TI":"R1","AU":"L1"}`。然后把刚编辑的文件传给 export。再次调整裁决时沿用原输入并指定新的输出目录。
 
 无候选的记录完整输出。输出目录同时包含可重新导入的 merged.ris 和保存所有候选裁决、选取与舍弃字段原文的 audit.json。输出第 n 条的第 k 个字段对应 output_records[n-1].field_origins[k-1]，其中来源字段序号从 1 开始。示例审计记录可见 [audit.json](evidence/export/audit.json)。
+
+## 签出前复核
+
+修改裁决后运行 preview，参数使用与 export 相同的两份 RIS 和裁决文件。JSON 报告逐组列出直接批准的边及其匹配理由，并显示组内没有直接合并边的记录对数。三份相连的记录如果只有两条批准边，间接绑定的对数为一。此时可从成员编号和边表查明是哪些条目被串在一起，再核查题名和作者。如果需要拆开，调整相关边为 separate，然后再次预览。
+
+field_differences 只显示各来源存在差异的字段族。每条值均标注原始标签、位置和最终选用状态，因此能在签出前发现作者被简写、缩短或颠倒。审查中可以反复编辑 field_source 和预览，直到与预期一致再导出。[真实示例预览](evidence/preview.json)
 
 ## 规则与代价
 
@@ -44,5 +51,7 @@ python -m unittest -v
 | --- | --- | --- |
 | V0 | 取得 835 字节真实 RIS，核实 26 位作者、DOI 和带变音符的人名。生成一条含首作者缩写的变体，用 DOI 和书目键识别为同一候选 | 格式覆盖、裁决矛盾和原文追溯 |
 | V1 | 完成扫描、裁决、组合校验和原子目录导出。在真实元数据上从两条输入生成一条输出，回读后按每字段出处重建。六项测试通过 | 独立重演、反例、与参照差距的后续处理 |
+| V2 | [评审 A08](reviews/A.md) 提供了同一人工决定中先 separate 后 merge 被静默覆盖的复现。已在 JSON 对象解码阶段检查重复键，报出具体键名；六种位置均测试拒绝，原路径没有残留，修正同一文件后导出成功 | 独立复验 |
+| V3 | 增加导出前的整组预演，核查间接合并及各字段的选用结果。三记录测试找到两条直接边与一对间接绑定，确认编辑者明确选定的作者版本。真实 PRISMA 样例显示两种直接命中依据和 12 个来源差异字段族；八项测试全部通过 | 同库重复及不同题名的检索仍在适用范围之外 |
 
 运行记录、候选和成品见 [evidence](evidence/)。测试覆盖损坏输入、别名字族、多值作者、矛盾链、DOI 冲突、输入变化和拒绝覆盖。

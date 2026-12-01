@@ -52,3 +52,17 @@ python witness.py scan foreman.y4m --window 2 -o foreman-local.json
 平面内局部运动、噪声、动画、剪切和周期图案可能造成误判。真正逐行的 testsrc2 在一次 50 帧探查中也曾给出 38 个 TFF 单帧票，因此即使遇到冲突仍需检查内容。时间窗越大越容易忽略片段内部短暂反转。此工具只给出场序复核线索，无胶转磁节奏鉴定、画质分或自动修复。真实扫描耗时与整部素材长度和解码成本相关。JSON 的窗口边界固定，首末 PTS 才表示实际有画面的范围。
 
 原创 Python 代码、测试和合成输入配方由本批 P06 编写。运行时调用独立安装的 FFmpeg，未复制上游代码或重分发外部样片。新代码使用 MIT 许可。完整 V0/V1 阶段记录见 [研发记录](docs/stages.md)，[合成片来源与各窗计数](evidence/fixture-report.json)、[人工复核表](evidence/worklist.csv)、[测试输出](evidence/v1-tests.txt)。
+
+## 定位同名卷与窗内反转
+
+CSV 末三列是批内顺序号 `source_id`、相对本批输入共同父目录的 `source_locator` 和源文件 SHA-256。复核员可先按相对路径寻找实物，再比对完整指纹。同内容的两份副本亦有各自卷号。旧版 JSON 没有保存目录，重新导出时仍可用卷号与指纹区分，定位列留空。[同名卷复验](evidence/v2-same-name.csv) · [旧版兼容输出](evidence/v2-legacy.csv)
+
+另可导出跨时间窗持续跟踪的场序改变标记。五秒窗口整体投票会把四秒拼接样本判为分票。在同一份报告中，连续帧证据却能给出转变前最后一帧、转变后第一帧及足量证据到达的时刻。
+
+```sh
+python witness.py scan demo-run/splice.mkv --window 5 -o splice-five.json
+python witness.py markers splice-five.json > marker-list.csv
+python witness.py markers evidence/v3-long-window.json
+```
+
+示例标记为零起始帧 49（1.96 秒，顶场）到帧 50（2.00 秒，底场）。第 55 帧（2.20 秒）才取得六帧连续、运动量足够且一致的底场判断。若中间有静止或方向摇摆，`unresolved_frames` 表示两端之间无法确定的帧数，建议从前端一直回看到后端。短于六帧的反转可能漏过，长段稳定误投也可能形成假标记。旧版报告只保留窗口计数，要使用本项定位须重新解码原片。[实际标记](evidence/v3-markers.csv) · [新版本测试输出](evidence/v3-tests.txt) · [独立评审](reviews/D.md)

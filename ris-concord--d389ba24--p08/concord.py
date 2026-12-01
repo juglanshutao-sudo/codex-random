@@ -193,9 +193,18 @@ def select_fields(group, records, choices):
     return selected
 
 
-def export(left, right, decision_path, out):
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f'duplicate JSON key {key!r}: keep just one decision')
+        result[key] = value
+    return result
+
+
+def resolve(left, right, decision_path):
     records, hashes, pairs = snapshot(left, right)
-    plan = json.loads(decision_path.read_text(encoding='utf-8'))
+    plan = json.loads(decision_path.read_text(encoding='utf-8'), object_pairs_hook=unique_keys)
     if not isinstance(plan, dict) or plan.get('schema') != VERSION or plan.get('inputs') != hashes:
         raise ValueError('plan version or source fingerprints differ from scan')
     groups = clusters(records, pairs, plan.get('pairs'))
@@ -207,6 +216,44 @@ def export(left, right, decision_path, out):
         items = select_fields(group, records, choices.get(group[0], {}))
         result.append([[tag, val] for _, _, tag, val in items])
         traces.append({'members': group, 'field_origins': [[rid, index] for rid, index, _, _ in items]})
+    return records, hashes, pairs, plan, result, traces
+
+
+def preview(left, right, decision_path):
+    records, _, pairs, plan, _, traces = resolve(left, right, decision_path)
+    by_member = {rid: trace['members'][0] for trace in traces for rid in trace['members']}
+    edges = defaultdict(list)
+    for pair, action in plan['pairs'].items():
+        if action == 'merge':
+            a, b = pair.split(':')
+            edges[by_member[a]].append({'members': [a, b], 'evidence': pairs[pair]['reasons']})
+    changes = []
+    for trace in traces:
+        group = trace['members']
+        if len(group) == 1:
+            continue
+        selected = {tuple(origin) for origin in trace['field_origins']}
+        fields = defaultdict(list)
+        for rid in group:
+            for i, (tag, value) in enumerate(records[rid], 1):
+                fields[FAMILY.get(tag, tag)].append(
+                    {'origin': [rid, i], 'tag': tag, 'value': value, 'selected': (rid, i) in selected})
+        differences = {}
+        for family, variants in fields.items():
+            by_source = {rid: [] for rid in group}
+            for entry in variants:
+                by_source[entry['origin'][0]].append((entry['tag'], entry['value']))
+            if len({tuple(values) for values in by_source.values()}) > 1:
+                differences[family] = variants
+        direct = edges[group[0]]
+        changes.append({'members': group, 'direct_merges': direct,
+                        'indirect_pair_count': len(group) * (len(group) - 1) // 2 - len(direct),
+                        'field_differences': differences})
+    return {'source_count': len(records), 'output_count': len(traces), 'merges': changes}
+
+
+def export(left, right, decision_path, out):
+    records, hashes, _, plan, result, traces = resolve(left, right, decision_path)
     output = serialize(result)
     if parse(output) != result:
         raise ValueError('output failed RIS round trip')
@@ -221,17 +268,20 @@ def export(left, right, decision_path, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    for name in ('scan', 'export'):
+    for name in ('scan', 'preview', 'export'):
         cmd = sub.add_parser(name)
         cmd.add_argument('left', type=Path)
         cmd.add_argument('right', type=Path)
-        if name == 'export':
+        if name != 'scan':
             cmd.add_argument('decisions', type=Path)
-        cmd.add_argument('output', type=Path)
+        if name != 'preview':
+            cmd.add_argument('output', type=Path)
     args = parser.parse_args()
     try:
         if args.command == 'scan':
             scan(args.left, args.right, args.output)
+        elif args.command == 'preview':
+            print(json.dumps(preview(args.left, args.right, args.decisions), ensure_ascii=False, indent=2))
         else:
             export(args.left, args.right, args.decisions, args.output)
     except (ValueError, OSError) as err:

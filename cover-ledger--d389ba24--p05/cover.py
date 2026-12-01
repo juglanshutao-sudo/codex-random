@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from osgeo import gdal
+from osgeo import gdal, osr
 
 gdal.UseExceptions()
 COVERAGE = ("neither", "before_only", "after_only", "paired")
@@ -56,18 +56,33 @@ def compare_grids(a, b):
 
 
 def area_weights(t, srs, height, width):
-    """Return area in m² for a cell in each row, in raster order."""
+    """Return a broadcast grid of map-plane or ellipsoidal cell areas in m²."""
     if srs.IsProjected():
         area = abs(t[1]*t[5]-t[2]*t[4])*srs.GetLinearUnits()**2
         if not math.isfinite(area) or area <= 0:
             raise ValueError("invalid projected area")
-        return np.full(height, area), "projected_map_plane"
-    if not srs.IsGeographic() or t[2] or t[4]:
-        raise ValueError("geographic area requires longitude-latitude grid aligned to parallels")
+        return np.broadcast_to(area, (height, width)), "projected_map_plane"
+    if not srs.IsGeographic() or srs.GetAxesCount() != 2:
+        raise ValueError("expected a two-dimensional geographic or projected CRS")
+    mapping = srs.GetDataAxisToSRSAxisMapping()
+    if sorted(abs(axis) for axis in mapping) != [1, 2]:
+        raise ValueError("ambiguous geographic axis mapping")
+    data_axes = [srs.GetAxisOrientation(None, abs(axis)-1) for axis in mapping]
+    latitude = [axis in (osr.OAO_North, osr.OAO_South) for axis in data_axes]
+    longitude = [axis in (osr.OAO_East, osr.OAO_West) for axis in data_axes]
+    if sum(latitude) != 1 or sum(longitude) != 1:
+        raise ValueError("geographic axes must identify latitude and longitude")
+    components = (t[:3], t[3:])
+    lat, lon = components[latitude.index(True)], components[longitude.index(True)]
+    if (lat[1] and lat[2]) or (lon[1] and lon[2]):
+        raise ValueError("geographic grid must be aligned to parallels and meridians")
+    lat_by_row = lat[2] != 0
+    lat_step, lon_step = (lat[2], lon[1]) if lat_by_row else (lat[1], lon[2])
+    lat_n, lon_n = (height, width) if lat_by_row else (width, height)
     rad = srs.GetAngularUnits()
-    if abs(t[1])*rad*width > math.tau+1e-12:
+    if abs(lon_step)*rad*lon_n > math.tau+1e-12:
         raise ValueError("grid wraps more than once around the globe")
-    edges = (t[3] + np.arange(height+1)*t[5])*rad
+    edges = (lat[0] + np.arange(lat_n+1)*lat_step)*rad
     if np.max(np.abs(edges)) > math.pi/2+1e-12:
         raise ValueError("latitude grid extends beyond the poles")
     edges = np.clip(edges, -math.pi/2, math.pi/2)
@@ -88,10 +103,11 @@ def area_weights(t, srs, height, width):
         integral = 0.5*(1-e2)*a*a*diff
     else:
         integral = a*a*du
-    weights = np.abs(t[1]*rad*integral)
+    weights = np.abs(lon_step*rad*integral)
     if not np.all(np.isfinite(weights) & (weights > 0)):
         raise ValueError("invalid geographic cell area")
-    return weights, "ellipsoidal_parallel_meridian"
+    vector = weights[:, None] if lat_by_row else weights[None, :]
+    return np.broadcast_to(vector, (height, width)), "ellipsoidal_parallel_meridian"
 
 
 def read_window(band, window):
@@ -111,39 +127,54 @@ def read_window(band, window):
     return values, valid
 
 
+def tally_groups(keys, indices, areas, x, y, nx):
+    """Group selected pixels once and locate the first matching cell in this tile."""
+    unique, first, inverse, counts = np.unique(keys, return_index=True, return_inverse=True,
+                                              return_counts=True)
+    mass = np.bincount(inverse.ravel(), weights=areas.flat[indices])
+    for key, i, n, area in zip(unique, indices[first], counts, mass):
+        yield key, n, area, (y+int(i)//nx, x+int(i)%nx)
+
+
 def account(ds1, ds2, tile=512):
     t, srs = compare_grids(ds1, ds2)
     h, w = ds1.RasterYSize, ds1.RasterXSize
-    row_area, measure = area_weights(t, srs, h, w)
+    area_grid, measure = area_weights(t, srs, h, w)
     bands = [ds.GetRasterBand(1) for ds in (ds1, ds2)]
     masks = [Total() for _ in COVERAGE]
     totals = defaultdict(Total)
     witnesses = {}
+    unpaired = defaultdict(Total)
+    unpaired_witnesses = {}
     for y in range(0, h, tile):
         ny = min(tile, h-y)
         for x in range(0, w, tile):
             nx = min(tile, w-x)
             (before, va), (after, vb) = [read_window(b, (x, y, nx, ny)) for b in bands]
-            areas = np.broadcast_to(row_area[y:y+ny, None], (ny, nx))
+            areas = area_grid[y:y+ny, x:x+nx]
             flags = va.astype('u1') + 2*vb.astype('u1')
             counts = np.bincount(flags.ravel(), minlength=4)
             sums = np.bincount(flags.ravel(), weights=areas.ravel(), minlength=4)
             for k in range(4):
                 masks[k].add(counts[k], sums[k])
+            for code, values in ((1,before), (2,after)):
+                one = np.flatnonzero(flags == code)
+                if not len(one):
+                    continue
+                for label, n, area, cell in tally_groups(values.flat[one], one, areas, x, y, nx):
+                    key = COVERAGE[code], int(label)
+                    unpaired[key].add(n, area)
+                    unpaired_witnesses[key] = min(cell, unpaired_witnesses.get(key,cell))
             indices = np.flatnonzero(flags == 3)
             if not len(indices):
                 continue
             pairs = np.empty(len(indices), dtype=[("a", before.dtype), ("b", after.dtype)])
             pairs["a"], pairs["b"] = before.flat[indices], after.flat[indices]
-            keys, first, group, count = np.unique(pairs, return_index=True, return_inverse=True,
-                                                  return_counts=True)
-            mass = np.bincount(group.ravel(), weights=areas.flat[indices])
-            for key, i, n, area in zip(keys, indices[first], count, mass):
+            for key, n, area, cell in tally_groups(pairs, indices, areas, x, y, nx):
                 pair = int(key["a"]), int(key["b"])
                 totals[pair].add(n, area)
-                cell = y+int(i)//nx, x+int(i)%nx
                 witnesses[pair] = min(cell, witnesses.get(pair, cell))
-    return totals, witnesses, masks, measure
+    return totals, witnesses, masks, measure, unpaired, unpaired_witnesses
 
 
 def table(path, fields, rows):
@@ -154,7 +185,7 @@ def table(path, fields, rows):
 
 
 def write_reports(folder, ds1, ds2, tile):
-    totals, witnesses, masks, measure = account(ds1, ds2, tile)
+    totals, witnesses, masks, measure, unpaired, unpaired_witnesses = account(ds1, ds2, tile)
     transitions = []
     balance = defaultdict(lambda: [Total(), Total(), Total()])
     for (a, b), t in sorted(totals.items()):
@@ -170,9 +201,13 @@ def write_reports(folder, ds1, ds2, tile):
         rows.append((code, stable.area, loss.area, gain.area, gain.area-loss.area,
                      stable.area+loss.area, stable.area+gain.area))
     table(folder/"balance.csv", "class stable_m2 loss_m2 gain_m2 net_m2 before_m2 after_m2", rows)
-    meta = dict(schema=1, before=Path(ds1.GetDescription()).name, after=Path(ds2.GetDescription()).name,
+    table(folder/"unpaired.csv", "coverage class pixels area_m2 witness_row witness_col",
+          ((side, label, value.pixels, value.area, *unpaired_witnesses[side,label])
+           for (side,label),value in sorted(unpaired.items())))
+    meta = dict(schema=2, before=Path(ds1.GetDescription()).name, after=Path(ds2.GetDescription()).name,
                 size=[ds1.RasterXSize, ds1.RasterYSize], geotransform=ds1.GetGeoTransform(),
-                crs_wkt=ds1.GetProjection(), area_method=measure, gdal=gdal.VersionInfo("RELEASE_NAME"),
+                crs_wkt=ds1.GetProjection(), axis_mapping=ds1.GetSpatialRef().GetDataAxisToSRSAxisMapping(),
+                area_method=measure, gdal=gdal.VersionInfo("RELEASE_NAME"),
                 coverage={name:dict(pixels=value.pixels, area_m2=value.area)
                           for name, value in zip(COVERAGE, masks)},
                 changed_pixels=sum(t.pixels for (a,b),t in totals.items() if a!=b),

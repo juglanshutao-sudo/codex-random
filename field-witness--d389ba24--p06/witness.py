@@ -16,7 +16,9 @@ import tempfile
 ORDERS = ("tff", "bff", "progressive", "undetermined")
 # Field order concerns display order (second letter) in ffprobe's coded/displayed notation.
 HEADER = {"tt": "tff", "bt": "tff", "bb": "bff", "tb": "bff", "progressive": "progressive"}
-SCHEMA = "field-witness/1"
+SCHEMA = "field-witness/2"
+LEGACY_SCHEMA = "field-witness/1"
+RUN_FRAMES = 6
 POLICY = {"min_motion_y": 1.0, "min_decisive_frames": 6, "min_decisive_fraction": 0.4,
           "min_dominance": 0.90}
 FILTER = "format=yuv420p,settb=1/1000000,setpts=PTS-STARTPTS,idet,signalstats,metadata=print:file=-"
@@ -101,6 +103,32 @@ def summarize(sequence, window_us, header):
     return windows
 
 
+def track_transitions(sequence, markers):
+    """Bracket a reversal using consecutive moving frames, independently of window alignment."""
+    previous_order = None
+    last_stable = None
+    length = 0
+    for frame in sequence:
+        observed = frame["order"] if frame["motion"] >= POLICY["min_motion_y"] else "undetermined"
+        if observed == "undetermined":
+            length = 0
+        elif not length or observed != previous_order:
+            length = 1
+            start = frame
+        else:
+            length += 1
+        if length >= RUN_FRAMES:
+            if last_stable and observed != last_stable["order"]:
+                markers.append({"from": last_stable["order"], "to": observed,
+                                "last_old_us": last_stable["pts_us"], "first_new_us": start["pts_us"],
+                                "last_old_frame": last_stable["index"], "first_new_frame": start["index"],
+                                "unresolved_frames": start["index"] - last_stable["index"] - 1,
+                                "confirmed_at_us": frame["pts_us"]})
+            last_stable = frame
+        previous_order = observed
+        yield frame
+
+
 def capture(cmd):
     result = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if result.returncode:
@@ -123,14 +151,16 @@ def scan(source, seconds):
     with tempfile.TemporaryFile() as errors, subprocess.Popen(command, stdout=subprocess.PIPE,
             stderr=errors, text=True, encoding="utf-8") as process:
         try:
-            windows = summarize(frames(process.stdout), seconds * 1_000_000, HEADER.get(stream.get("field_order")))
+            markers = []
+            sequence = track_transitions(frames(process.stdout), markers)
+            windows = summarize(sequence, seconds * 1_000_000, HEADER.get(stream.get("field_order")))
         except BaseException:
             process.kill()
             raise
         if process.wait():
             errors.seek(0)
             raise ValueError(errors.read()[-1200:].decode(errors="replace") or "Decode failed")
-    return {"source_name": source.name, "sha256": digest, "stream": stream, "windows": windows,
+    return {"source_name": source.name, "sha256": digest, "stream": stream, "order_changes": markers, "windows": windows,
             "observed_orders": sorted({w["observed"] for w in windows if w["observed"] in ORDERS[:3]}),
             "frames": sum(w["frames"] for w in windows)}
 
@@ -148,11 +178,15 @@ def new_file(path):
         Path(tmp.name).unlink(missing_ok=True)
 
 
+def source_columns(source, index):
+    return [f"S{index:04}", source.get("source_locator", ""), source["sha256"]]
+
+
 def rows(report):
-    for source in report["sources"]:
+    for index, source in enumerate(report["sources"], start=1):
         for w in source["windows"]:
             yield [source["source_name"], w["first_pts_us"], w["last_pts_us"], source["stream"].get("field_order", "unknown"),
-                   w["observed"], w["assessment"], w["frames"], w["decisive"], w["dominance"]]
+                   w["observed"], w["assessment"], w["frames"], w["decisive"], w["dominance"], *source_columns(source, index)]
 
 
 def main():
@@ -165,6 +199,8 @@ def main():
     r = sub.add_parser("report", help="reopen saved evidence and write a CSV worklist to stdout")
     r.add_argument("json_file")
     r.add_argument("--review-only", action="store_true")
+    m = sub.add_parser("markers", help="export confirmed order reversals from a fresh scan")
+    m.add_argument("json_file")
     args = p.parse_args()
     try:
         if args.action == "scan":
@@ -172,9 +208,15 @@ def main():
                 raise ValueError("Window must be 1–3600 seconds")
             if Path(args.output).exists():
                 raise ValueError("Output already exists; choose a new filename")
-            sources = [scan(src, args.window) for src in args.source]
+            paths = [Path(src).absolute() for src in args.source]
+            base = Path(os.path.commonpath([p.parent for p in paths]))
+            sources = []
+            for src in paths:
+                record = scan(src, args.window)
+                record["source_locator"] = str(src.relative_to(base))
+                sources.append(record)
             result = {"schema": SCHEMA, "ffmpeg": capture(["ffmpeg", "-version"]).splitlines()[0],
-                      "window_seconds": args.window, "policy": POLICY, "sources": sources}
+                      "window_seconds": args.window, "policy": POLICY, "transition_run_frames": RUN_FRAMES, "sources": sources}
             with new_file(args.output) as f:
                 json.dump(result, f, indent=2, ensure_ascii=False, allow_nan=False)
                 f.write("\n")
@@ -182,10 +224,21 @@ def main():
                 print(f"{src['source_name']}  {src['frames']} frames; orders {', '.join(src['observed_orders']) or 'uncertain'}")
         else:
             report = json.loads(Path(args.json_file).read_text())
-            if report["schema"] != SCHEMA:
+            if report["schema"] not in (SCHEMA, LEGACY_SCHEMA):
                 raise ValueError("Unsupported report schema")
             writer = csv.writer(sys.stdout, lineterminator="\n")
-            writer.writerow(["source", "first_pts_us", "last_pts_us", "header", "observed", "assessment", "frames", "decisive", "dominance"])
+            if args.action == "markers":
+                if report["schema"] == LEGACY_SCHEMA:
+                    raise ValueError("This older report lacks frame evidence for markers; rescan the source")
+                keys = ["from", "to", "last_old_us", "first_new_us", "last_old_frame", "first_new_frame",
+                        "unresolved_frames", "confirmed_at_us"]
+                writer.writerow(["source_id", "source_locator", "sha256", "stream_index", *keys])
+                for index, source in enumerate(report["sources"], start=1):
+                    for change in source["order_changes"]:
+                        writer.writerow([*source_columns(source, index), source["stream"]["index"],
+                                         *(change[k] for k in keys)])
+                return
+            writer.writerow(["source", "first_pts_us", "last_pts_us", "header", "observed", "assessment", "frames", "decisive", "dominance", "source_id", "source_locator", "sha256"])
             for row in rows(report):
                 if not args.review_only or row[5] != "consistent":
                     writer.writerow(row)

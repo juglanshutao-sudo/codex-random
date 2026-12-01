@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>种盘法庭 · Seed Court</title><link rel="stylesheet" href="/board.css"><main>
+<header><div><span class="kicker" lang="en">SEED COURT</span><h1>种盘法庭</h1></div><details><summary>玩法</summary><p>你执南方。点一坑，逆时针逐粒播种，跳过北仓。末粒入南仓可连走；末粒入己方空坑且对坑有子，可将两坑收入南仓。一侧清空后双方收走余子，仓多者胜。</p></details></header>
+<section class="score" aria-label="比分"><strong id="status" role="status">读取棋盘…</strong><span id="score"></span></section>
+<section class="board" aria-label="播棋棋盘"><div id="northStore" class="store"></div><div class="rows"><div id="north" class="row north"></div><div class="axis"><span>北方 · 电脑</span><i></i><span>南方 · 你</span></div><div id="south" class="row"></div></div><div id="southStore" class="store"></div></section>
+<p id="message" role="status"></p><nav><button id="hint">提示一手</button><button id="undo">撤回一轮</button><button id="restart">重新开局</button></nav>
+<section class="history"><div><h2>棋谱</h2><span id="count"></span></div><ol id="log" reversed></ol><footer><button id="download">导出棋谱</button><label class="import">导入棋谱<input id="upload" type="file" accept=".json,application/json"></label></footer></section>
+</main><script src="/board.js"></script></html>

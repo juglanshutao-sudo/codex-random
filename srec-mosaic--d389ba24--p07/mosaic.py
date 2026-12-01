@@ -115,12 +115,30 @@ def inspect(paths):
     return image, report, entry_values
 
 
-def render(image, report, entry, width, chunk):
+def select_width(image, entry, width):
     highest = max(max(image), entry if entry is not None else 0)
     required = max(2, (highest.bit_length() + 7) // 8)
     width = required if width == 'auto' else int(width) // 8
     if width < required:
         raise ValueError(f'requested width cannot represent address 0x{highest:X}')
+    return width
+
+
+def address_signature(image, ranges, entry):
+    """Versioned digest of populated ranges and entry, independent of record framing."""
+    digest = hashlib.sha256(b'SREC-MOSAIC-MAP-v1\0')
+    digest.update((entry if entry is not None else 1 << 32).to_bytes(8, 'big'))
+    segments = []
+    for start, end in ranges:
+        segment = hashlib.sha256()
+        for pos in range(start, end, 65536):
+            segment.update(bytes(next(iter(image[a])) for a in range(pos, min(end, pos + 65536))))
+        digest.update(start.to_bytes(4, 'big') + end.to_bytes(8, 'big') + segment.digest())
+        segments.append({'start': start, 'end': end, 'sha256': segment.hexdigest()})
+    return {'format': 'SREC-MOSAIC-MAP-v1', 'sha256': digest.hexdigest(), 'segments': segments}
+
+
+def render(image, report, entry, width, chunk):
     lines = [encode(0, 0, b'MOSAIC')]
     for start, end in report['ranges']:
         for pos in range(start, end, chunk):
@@ -167,8 +185,12 @@ def main(argv=None):
         blocked = bool(report['conflicts']) or (report['entry_conflict'] and args.entry is None)
         report.update(selected_entry=entry, entry_override=args.entry is not None, mergeable=not blocked)
         blob = None
+        if not blocked:
+            width = select_width(image, entry, args.width)
+            report['output_address_bits'] = width * 8
+            report['address_signature'] = address_signature(image, report['ranges'], entry)
         if args.output and not blocked:
-            blob = render(image, report, entry, args.width, args.chunk)
+            blob = render(image, report, entry, width, args.chunk)
             report['output_sha256'] = hashlib.sha256(blob).hexdigest()
         data = (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode()
         if args.report:

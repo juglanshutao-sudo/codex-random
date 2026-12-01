@@ -1,9 +1,33 @@
 {
-  "batch_id":"20261201-d389ba24", "project_id":"20261201-d389ba24-P06", "slot":"P06", "owner":"/root/p06",
-  "name":"场序见证", "category":"C", "project_path":"field-witness--d389ba24--p06",
-  "purpose":"数字化录像的场序接收质检", "main_user_action":"解码录像后重新打开逐时间窗复核清单",
-  "core_mechanism":"按源帧呈现时刻分窗，以运动量筛选单帧场序观测，与头部显示顺序对照并保留拒判",
-  "technology":"Python CLI, FFmpeg, ffprobe", "keywords":["场序","档案","质检","FFmpeg"], "version":"V1", "status":"in_review",
-  "demand_evidence":"README.md", "evidence":["evidence/fixture-report.json","evidence/foreman.json","evidence/v1-tests.txt","evidence/worklist.csv"],
-  "run":"python demo.py demo-run"
+  "batch_id": "20261201-d389ba24",
+  "project_id": "20261201-d389ba24-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "场序见证",
+  "category": "C",
+  "project_path": "field-witness--d389ba24--p06",
+  "purpose": "数字化录像的场序接收质检",
+  "main_user_action": "解码录像后重新打开逐时间窗复核清单",
+  "core_mechanism": "按源帧呈现时刻分窗，以运动量筛选单帧场序观测，与头部显示顺序对照并保留拒判",
+  "technology": "Python CLI, FFmpeg, ffprobe",
+  "keywords": [
+    "场序",
+    "档案",
+    "质检",
+    "FFmpeg"
+  ],
+  "version": "V3",
+  "status": "in_review",
+  "demand_evidence": "README.md",
+  "evidence": [
+    "evidence/fixture-report.json",
+    "evidence/foreman.json",
+    "evidence/v1-tests.txt",
+    "evidence/worklist.csv",
+    "evidence/v2-same-name.csv",
+    "evidence/v3-markers.csv",
+    "evidence/v3-tests.txt"
+  ],
+  "run": "python demo.py demo-run",
+  "review": "reviews/D.md"
 }

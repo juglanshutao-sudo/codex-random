@@ -59,5 +59,43 @@ class ReviewTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'fingerprints'):
                 c.export(a,altered,here/'examples/approved.json',root/'stale')
 
+    def test_duplicate_keys_every_level_and_edit_retry(self):
+        examples = Path(__file__).parent/'examples'
+        a, b = examples/'crossref.ris', examples/'variant.ris'
+        approved = (examples/'approved.json').read_text()
+        with tempfile.TemporaryDirectory() as tmp:
+            plan, out = Path(tmp)/'decisions.json', Path(tmp)/'new'
+            for key in ('inputs', 'pairs', 'L', 'L1:R1', 'L1', 'TI'):
+                with self.subTest(key=key):
+                    token = f'"{key}":'
+                    plan.write_text(approved.replace(token, token+'null, '+token, 1))
+                    with self.assertRaisesRegex(ValueError, f'duplicate JSON key.*{key}'):
+                        c.export(a,b,plan,out)
+                    self.assertFalse(out.exists())
+            plan.write_text(approved)
+            c.export(a,b,plan,out)
+            self.assertTrue((out/'audit.json').exists())
+
+    def test_preview_surfaces_indirect_merge_and_author_order(self):
+        def row(author):
+            return [['TY','JOUR'], ['DO','10.1111/a'], ['AU',author]]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            a, b = root/'a', root/'b'
+            a.write_text(c.serialize([row('One'),row('Two')]))
+            b.write_text(c.serialize([row('Three')]))
+            _, hashes, pairs = c.snapshot(a,b)
+            plan = root/'plan.json'
+            c.dump(plan, {'schema':c.VERSION, 'inputs':hashes,'pairs':dict.fromkeys(pairs,'merge'),
+                          'field_source':{'L1':{'AU':'R1'}}})
+            report = c.preview(a,b,plan)
+            group = report['merges'][0]
+            self.assertEqual(group['members'], ['L1','L2','R1'])
+            self.assertEqual(group['indirect_pair_count'], 1)
+            self.assertEqual(len(group['direct_merges']), 2)
+            authors = group['field_differences']['AU']
+            self.assertEqual([v['value'] for v in authors if v['selected']], ['Three'])
+            self.assertEqual(set(group['field_differences']), {'AU'})
+
 if __name__ == '__main__':
     unittest.main()

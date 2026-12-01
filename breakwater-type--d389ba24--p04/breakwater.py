@@ -8,13 +8,20 @@ def check(lengths, width):
         raise ValueError("width must fit every word, and the paragraph must contain words")
 
 
-def optimize(lengths, width, original=(), penalty=0):
+def optimize(lengths, width, original=(), penalty=0, *, quality_first=False):
     """Shortest path (ends excluded from output). Leftmost predecessor breaks ties."""
     check(lengths, width)
     if penalty < 0:
         raise ValueError("penalty must be nonnegative")
     old = set(original)
     n = len(lengths)
+    # At most n-1 break positions differ. An integer weight n therefore makes
+    # quality strictly primary, with churn deciding only equal quality.
+    if quality_first and penalty:
+        raise ValueError("quality_first and a regularization penalty are mutually exclusive")
+    quality_scale = n if quality_first else 1
+    if quality_first:
+        penalty = 1
     cost = [0] + [float("inf")] * n
     previous = [0] * (n + 1)
     for end in range(1, n + 1):
@@ -27,7 +34,7 @@ def optimize(lengths, width, original=(), penalty=0):
                 break
             candidate = cost[start] + adjustment
             if end != n:
-                candidate += (width - used) ** 2
+                candidate += quality_scale * (width - used) ** 2
             if candidate <= cost[end]:
                 cost[end] = candidate
                 previous[end] = start
@@ -82,6 +89,7 @@ def main():
         original = optimize(list(map(len, old)), args.width)
         layouts = [("original", old, original), ("first-fit", new, first_fit(lengths, args.width)),
                    ("free", new, optimize(lengths, args.width)),
+                   ("quality-first", new, optimize(lengths, args.width, original, quality_first=True)),
                    ("stable", new, optimize(lengths, args.width, original, args.penalty))]
         for name, words, ends in layouts:
             cost, edits = measure(list(map(len, words)), args.width, ends, original)

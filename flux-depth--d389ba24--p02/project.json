@@ -8,10 +8,22 @@
   "path": "flux-depth--d389ba24--p02",
   "purpose": "研究带噪内部温度能保留多少边界热流脉冲信息",
   "mechanism": "独立有限体积正向生成与因果解析核反演，配对比较三种谱估计",
-  "keywords": ["inverse heat conduction","TSVD","Tikhonov","finite volume"],
+  "keywords": [
+    "inverse heat conduction",
+    "TSVD",
+    "Tikhonov",
+    "finite volume"
+  ],
   "format": "Python 可复现实验",
-  "version": "V1",
-  "status": "review_pending",
+  "version": "V3",
+  "status": "reverification_pending",
   "run": "python experiment.py --out run",
-  "evidence": ["evidence/findings.json","evidence/recovery.png","evidence/trials.csv","evidence/tests.txt"]
+  "evidence": [
+    "evidence/findings.json",
+    "evidence/recovery.png",
+    "evidence/trials.csv",
+    "evidence/tests.txt",
+    "evidence/depth-trials.csv",
+    "evidence/resolution.png"
+  ]
 }

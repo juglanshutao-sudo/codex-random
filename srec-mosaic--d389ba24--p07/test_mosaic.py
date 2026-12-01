@@ -28,7 +28,7 @@ class Records(unittest.TestCase):
             self.assertEqual(report['ranges'], [[0, 1], [0xffffffff, 1 << 32]])
             self.assertEqual(len(image), 2)
             with self.assertRaises(ValueError):
-                m.render(image, report, None, '24', 32)
+                m.select_width(image, None, '24')
 
     def test_record_sequence(self):
         data = m.encode(1, 2, b'X')
@@ -61,6 +61,33 @@ class Records(unittest.TestCase):
             self.assertFalse(out.exists())
             self.assertEqual(m.main(argv+['--entry', '0']), 0)
             self.assertEqual(m.inspect([out])[2], [0])
+
+
+    def test_audit_matches_output_width(self):
+        with tempfile.TemporaryDirectory() as d:
+            for action in ('audit', 'merge'):
+                argv = [action, str(EX/'lower.s19'), str(EX/'upper.s28'), '--report', d+'/report']
+                if action == 'merge':
+                    argv += ['-o', d+'/out']
+                self.assertEqual(m.main(argv+['--width','16']), 1)
+                self.assertEqual(m.main(argv+['--width','24']), 0)
+                self.assertEqual(json.loads(Path(d,'report').read_text())['output_address_bits'], 24)
+
+    def test_signature_across_format_and_holes(self):
+        with tempfile.TemporaryDirectory() as d:
+            directory = Path(d)
+            def signature(file):
+                image, report, starts = m.inspect([file])
+                return m.address_signature(image, report['ranges'], starts[0] if starts else None)['sha256']
+            a, b = directory/'a', directory/'b'
+            a.write_text(m.encode(1,0,b'X')+'\n'+m.encode(3,0xffffffff,b'A'))
+            expected = signature(a)
+            self.assertEqual(m.main(['merge',str(a),'-o',str(b),'--chunk','1','--report',str(directory/'report')]),0)
+            self.assertEqual(signature(b), expected)
+            a.write_text(m.encode(3,0xffffffff,b'A')+'\n'+m.encode(1,0,b'X')+'\n'+m.encode(7,0))
+            self.assertNotEqual(signature(a), expected)
+            a.write_text(m.encode(3,0xfffffffe,b'A')+'\n'+m.encode(1,0,b'X'))
+            self.assertNotEqual(signature(a), expected)
 
     @unittest.skipUnless(shutil.which('objcopy'), 'GNU objcopy unavailable')
     def test_objcopy_cross_read(self):

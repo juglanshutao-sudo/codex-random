@@ -30,7 +30,8 @@ def explain(state):
         s, c = candidates[0]
         print(f"有 {len(candidates)} 手可交出零局面；试 {s} {c}  →  {apply(state,s,c)}")
     elif parts:
-        print("每一手都给对手留下制胜回应；试着等对方失误。")
+        s, c, _ = next(iter(moves(state)))
+        print(f"每一手都给对手留下制胜回应。例如 {s} {c} → {apply(state, s, c)}。")
     else:
         print("终局，轮到的一方已无合法行动。")
 

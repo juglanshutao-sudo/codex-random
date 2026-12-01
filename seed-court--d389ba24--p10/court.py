@@ -95,6 +95,8 @@ def play(args):
         seeds, moves = args.seeds, []
         pos = Position.opening(seeds)
     path = args.out or args.resume
+    if pos.done and args.out:
+        save(path, seeds, moves)
     while not pos.done:
         humans = {"south": (0,), "north": (1,), "both": (0,1), "none": ()}[args.human]
         draw(pos)

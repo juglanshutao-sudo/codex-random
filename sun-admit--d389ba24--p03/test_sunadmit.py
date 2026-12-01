@@ -2,7 +2,7 @@ import csv
 import io
 import unittest
 
-from sunadmit import Slot, make_trace, measured, simulate
+from sunadmit import Slot, make_trace, measured, reserve_target, simulate
 
 
 class Contract(unittest.TestCase):
@@ -35,6 +35,19 @@ class Contract(unittest.TestCase):
         self.assertEqual(values[0],(1020,179.8))
         self.assertGreater(max(v for _,v in values),1100)
         self.assertGreaterEqual(min(v for _,v in values),0)
+
+    def test_clock_ablation(self):
+        self.assertEqual(reserve_target(400, [0]*30, 3600, False), 0)
+        self.assertEqual(reserve_target(400, [0]*30, 3600), 120)
+        self.assertEqual(reserve_target(1200, [20]*30, 3600),
+                         reserve_target(1200, [0], 3600, False))
+
+    def test_initial_energy(self):
+        t = [Slot(600, 0, True)]
+        self.assertEqual(simulate(t, 'greedy', initial_mj=104)['served'], 1)
+        self.assertEqual(simulate(t, 'greedy', initial_mj=103)['served'], 0)
+        with self.assertRaises(ValueError):
+            simulate(t, 'budget', initial_mj=3601)
 
     def test_inputs(self):
         with self.assertRaises(ValueError):

@@ -66,7 +66,7 @@ def make_trace(weather, seed):
     return [Slot(t, round(0.24 * ghi), jobs.random() < 0.56) for t, ghi in samples]
 
 
-def reserve_target(clock, history, capacity):
+def reserve_target(clock, history, capacity, use_weather=True):
     # Idealized known civil day/night (06–18) independent of actual weather.
     if clock < 360:
         night_minutes = 360 - clock
@@ -74,18 +74,23 @@ def reserve_target(clock, history, capacity):
         night_minutes = DAY + 360 - clock
     else:
         night_minutes = max(0, 720 - (1080 - clock) * 3)
+    clock_target = night_minutes * IDLE
+    if not use_weather:
+        return min(capacity, clock_target)
     recent = sorted(history)
     low = recent[(len(recent) - 1) // 4]
     cloudy_margin = max(0, IDLE - low) * 30
-    return min(capacity, night_minutes * IDLE + cloudy_margin)
+    return min(capacity, clock_target + cloudy_margin)
 
 
-def simulate(trace, policy, capacity=3600, fixed=0.30, log=None):
+def simulate(trace, policy, capacity=3600, fixed=0.30, log=None, initial_mj=None):
     if capacity < WAKE or not 0 <= fixed <= 1:
         raise ValueError('capacity must cover wake threshold, reserve fraction in [0, 1]')
-    if policy not in ('greedy', 'fixed', 'budget'):
+    if policy not in ('greedy', 'fixed', 'clock', 'budget'):
         raise ValueError('unknown policy')
-    charge = capacity // 2
+    charge = capacity // 2 if initial_mj is None else initial_mj
+    if not isinstance(charge, int) or not 0 <= charge <= capacity:
+        raise ValueError('initial charge must be an integer mJ between 0 and capacity')
     online = True
     history = deque(maxlen=30)
     stats = dict(requests=0, served=0, off_minutes=0, trips=0, boots=0,
@@ -109,8 +114,8 @@ def simulate(trace, policy, capacity=3600, fixed=0.30, log=None):
         target = 0
         if policy == 'fixed':
             target = round(capacity * fixed)
-        elif policy == 'budget':
-            target = reserve_target(slot.clock, history, capacity)
+        elif policy in ('clock', 'budget'):
+            target = reserve_target(slot.clock, history, capacity, use_weather=(policy == 'budget'))
         served = online and slot.request and charge >= target + TASK
         charge -= int(served) * TASK
         if before + slot.harvest != charge + spill + boot + base + served * TASK:
@@ -139,20 +144,23 @@ def main():
     parser.add_argument('--weather', choices=WEATHERS, default='flicker')
     parser.add_argument('--seed', type=int, default=100)
     parser.add_argument('--capacity', type=int, default=3600, help='storage capacity in mJ')
+    parser.add_argument('--initial-mj', type=int, help='initial stored mJ (default: half full, online)')
     parser.add_argument('--fixed', type=float, default=0.30)
-    parser.add_argument('--policy', choices=['budget','greedy','fixed'], default='budget')
+    parser.add_argument('--policy', choices=['budget','clock','greedy','fixed'], default='budget')
     parser.add_argument('--ledger', type=Path, help='write a minute-by-minute CSV ledger')
     args = parser.parse_args()
     if args.capacity < WAKE or not 0 <= args.fixed <= 1:
         parser.error('capacity must be >= 90 mJ and --fixed in [0,1]')
+    if args.initial_mj is not None and not 0 <= args.initial_mj <= args.capacity:
+        parser.error('--initial-mj must be between 0 and capacity')
     trace = make_trace(args.weather, args.seed)
     if args.ledger:
         with args.ledger.open('w', newline='') as stream:
             writer = csv.writer(stream)
             write_trace_header(writer)
-            result = simulate(trace, args.policy, args.capacity, args.fixed, writer)
+            result = simulate(trace, args.policy, args.capacity, args.fixed, writer, initial_mj=args.initial_mj)
     else:
-        result = simulate(trace, args.policy, args.capacity, args.fixed)
+        result = simulate(trace, args.policy, args.capacity, args.fixed, initial_mj=args.initial_mj)
     w = csv.DictWriter(sys.stdout, result)
     w.writeheader()
     w.writerow(result)
