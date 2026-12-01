@@ -23,9 +23,25 @@ observed_span  2018-07-29T00:00:15 .. 2018-07-29T23:59:45
 15 s grid, +/-0 s
 Coverage 4675/5759 (81.177%)
 Missing 1084 slots across 814 runs
+Most common file spacing: 15 s (3860/4674 consecutive pairs)
   interior 2018-07-29T00:18:45 .. 2018-07-29T00:47:15  (115 slots)
   interior 2018-07-29T13:58:00 .. 2018-07-29T14:00:45  (12 slots)
   interior 2018-07-29T21:24:00 .. 2018-07-29T21:26:15  (10 slots)
+exit 0
+
+$ python -B epoch_ribbon.py examples/CEDA00USA_R_20182100000_23H_15S_MO.rnx.gz --interval 30
+ceda | RINEX 3.03 | GPS
+observed_span  2018-07-29T00:00:15 .. 2018-07-29T23:59:45
+30 s grid, +/-0 s
+Coverage 2333/2880 (81.007%)
+Missing 547 slots across 424 runs
+Most common file spacing: 15 s (3860/4674 consecutive pairs)
+        off_grid  2342
+  interior 2018-07-29T00:18:45 .. 2018-07-29T00:47:15  (58 slots)
+  interior 2018-07-29T13:58:15 .. 2018-07-29T14:00:45  (6 slots)
+  interior 2018-07-29T17:09:45 .. 2018-07-29T17:11:45  (5 slots)
+Notice: Requested interval differs from initial header INTERVAL.
+Notice: Most common observed spacing is 15 s (3860/4674 file pairs); verify schedule and possible gaps.
 exit 0
 
 $ python -B epoch_ribbon.py examples/training.rnx --tolerance 0.5

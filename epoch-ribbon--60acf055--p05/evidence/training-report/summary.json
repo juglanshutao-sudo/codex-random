@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "marker": "TRAINING",
   "rinex_version": "3.05",
   "time_system": "GPS",
@@ -38,6 +38,56 @@
     "duplicate_slot": 3,
     "off_grid": 1,
     "outside_window": 1
+  },
+  "file_cadence": {
+    "distinct_times": 8,
+    "pair_count": 7,
+    "distinct_spacings": 7,
+    "exact_selected_interval_pairs": 0,
+    "unique_mode_seconds": null,
+    "tied_modes": 7,
+    "most_common": [
+      {
+        "seconds": "0.0005",
+        "pairs": 1,
+        "example_lines": [
+          34,
+          32
+        ]
+      },
+      {
+        "seconds": "0.001",
+        "pairs": 1,
+        "example_lines": [
+          28,
+          30
+        ]
+      },
+      {
+        "seconds": "1.002",
+        "pairs": 1,
+        "example_lines": [
+          15,
+          17
+        ]
+      },
+      {
+        "seconds": "1.55",
+        "pairs": 1,
+        "example_lines": [
+          23,
+          28
+        ]
+      },
+      {
+        "seconds": "1.9985",
+        "pairs": 1,
+        "example_lines": [
+          30,
+          34
+        ]
+      }
+    ]
   },
   "notices": []
 }

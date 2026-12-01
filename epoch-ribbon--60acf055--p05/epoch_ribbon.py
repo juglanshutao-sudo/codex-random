@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import csv
 import json
+from itertools import pairwise
 from pathlib import Path
 import shutil
 import sys
@@ -14,6 +15,38 @@ from rinex import InputError, decimal_seconds, iso, iso_parse, parse, seconds
 
 SEGMENTS = ("state", "position", "first_slot", "last_slot", "slot_count", "nominal_seconds")
 ANOMALIES = ("kind", "line", "observed", "flag", "record_count", "nearest_slot", "offset_seconds", "related_line")
+
+
+def body_cadence(time_lines, step, tolerance, notices):
+    """Summarize actual consecutive spacings independently of the selected grid."""
+    ordered = sorted(time_lines)
+    frequencies = Counter()
+    examples = {}
+    for earlier, later in pairwise(ordered):
+        delta = later - earlier
+        frequencies[delta] += 1
+        if delta not in examples:
+            examples[delta] = [time_lines[earlier], time_lines[later]]
+    ranked = sorted(frequencies, key=lambda delta: (-frequencies[delta], delta))
+    peak = frequencies[ranked[0]] if ranked else 0
+    ties = sum(n == peak for n in frequencies.values())
+    mode = ranked[0] if ties == 1 else None
+    pair_count = max(0, len(ordered) - 1)
+    # Consecutive on-grid times can differ by up to twice the allowed jitter.
+    if (mode is not None and pair_count >= 3 and 2 * peak > pair_count
+            and abs(mode - step) > 2 * tolerance):
+        notices.append(f"Most common observed spacing is {decimal_seconds(mode)} s "
+                       f"({peak}/{pair_count} file pairs); verify schedule and possible gaps.")
+    return {
+        "distinct_times": len(ordered),
+        "pair_count": pair_count,
+        "distinct_spacings": len(frequencies),
+        "exact_selected_interval_pairs": frequencies[step],
+        "unique_mode_seconds": decimal_seconds(mode) if mode is not None else None,
+        "tied_modes": ties,
+        "most_common": [{"seconds": decimal_seconds(dt), "pairs": frequencies[dt],
+                         "example_lines": examples[dt]} for dt in ranked[:5]],
+    }
 
 
 def audit(info, interval=None, tolerance="0", start=None, end=None):
@@ -126,7 +159,8 @@ def audit(info, interval=None, tolerance="0", start=None, end=None):
         notices.append("TIME OF FIRST OBS differs from the first nonempty observation.")
     if info.header_last is not None and last != info.header_last:
         notices.append("TIME OF LAST OBS differs from the last nonempty observation.")
-    summary = dict(schema_version=1, marker=info.marker, rinex_version=info.version, time_system=scale,
+    cadence = body_cadence(seen_times, step, tol, notices)
+    summary = dict(schema_version=2, marker=info.marker, rinex_version=info.version, time_system=scale,
                    sha256_uncompressed=info.digest, mode="planned" if planned else "observed_span",
                    interval_seconds=decimal_seconds(step), tolerance_seconds=decimal_seconds(tol),
                    interval_source="argument" if interval is not None else "header",
@@ -140,7 +174,7 @@ def audit(info, interval=None, tolerance="0", start=None, end=None):
                    missing_runs=sum(row[0] == "missing" for row in segments),
                    counts={k: counts[k] for k in ("event", "power_failure", "empty_epoch", "out_of_order",
                                                    "repeat_time", "duplicate_slot", "off_grid", "outside_window")},
-                   notices=notices)
+                   file_cadence=cadence, notices=notices)
     return summary, segments, anomalies
 
 
@@ -188,6 +222,10 @@ def main(argv=None):
     print(f"{summary['interval_seconds']} s grid, +/-{summary['tolerance_seconds']} s")
     print(f"Coverage {summary['covered_slots']}/{summary['expected_slots']} ({summary['coverage_percent']:.3f}%)")
     print(f"Missing {summary['missing_slots']} slots across {summary['missing_runs']} runs")
+    cadence = summary["file_cadence"]
+    if cadence["unique_mode_seconds"] is not None:
+        print(f"Most common file spacing: {cadence['unique_mode_seconds']} s "
+              f"({cadence['most_common'][0]['pairs']}/{cadence['pair_count']} consecutive pairs)")
     for key, count in summary["counts"].items():
         if count:
             print(f"{key:>16}  {count}")

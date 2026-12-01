@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "marker": "ceda",
   "rinex_version": "3.03",
   "time_system": "GPS",
@@ -35,6 +35,56 @@
     "duplicate_slot": 0,
     "off_grid": 0,
     "outside_window": 0
+  },
+  "file_cadence": {
+    "distinct_times": 4675,
+    "pair_count": 4674,
+    "distinct_spacings": 13,
+    "exact_selected_interval_pairs": 3860,
+    "unique_mode_seconds": "15",
+    "tied_modes": 1,
+    "most_common": [
+      {
+        "seconds": "15",
+        "pairs": 3860,
+        "example_lines": [
+          33,
+          35
+        ]
+      },
+      {
+        "seconds": "30",
+        "pairs": 729,
+        "example_lines": [
+          43,
+          45
+        ]
+      },
+      {
+        "seconds": "45",
+        "pairs": 61,
+        "example_lines": [
+          37,
+          39
+        ]
+      },
+      {
+        "seconds": "60",
+        "pairs": 10,
+        "example_lines": [
+          187,
+          189
+        ]
+      },
+      {
+        "seconds": "75",
+        "pairs": 4,
+        "example_lines": [
+          2818,
+          2823
+        ]
+      }
+    ]
   },
   "notices": []
 }

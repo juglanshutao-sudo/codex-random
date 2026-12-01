@@ -32,10 +32,22 @@ class FrameTest(unittest.TestCase):
         payload = ("G01  20000000.000\n" * 100).encode()
         e = b"> 2026 12 01 00 00  0.0000000"
         blank = b">" + b" " * 28
-        stream = (HEADER + blank + b"  2  0\n" + blank + b"  3  1\n" + b"x".ljust(60) + b"MARKER NAME\n"
+        stream = (HEADER + blank + b"  2  0\n" + blank + b"  3  1\n" + b"TRAINING".ljust(60) + b"MARKER NAME\n"
                   + e + b"  5  0\n" + e + b"  0100\n" + payload + e + b"  6  1\nG11\n")
         self.assertEqual([(f.flag, f.count) for f in read_records(BytesIO(stream)).frames],
                          [(2, 0), (3, 1), (5, 0), (0, 100), (6, 1)])
+
+    def test_site_occupations_cannot_be_silently_merged(self):
+        epoch = b"> 2026 12 01 00 00  1.0000000  0  1\nG01  21000000.000\n"
+        for flag in ("3", "4"):
+            event = (">" + " " * 30 + flag + "  1\n").encode()
+            with self.assertRaisesRegex(InputError, "TRAINING.*SECOND-STATION.*split"):
+                read_records(BytesIO(HEADER + epoch + event + b"SECOND-STATION".ljust(60) + b"MARKER NAME\n"))
+        event = b">" + b" " * 30 + b"3  1\n"
+        result = read_records(BytesIO(HEADER + epoch + event + b"TRAINING".ljust(60) + b"MARKER NAME\n"))
+        self.assertIn("TRAINING", result.notices[0])
+        with self.assertRaisesRegex(InputError, "MARKER NAME"):
+            read_records(BytesIO(HEADER + epoch + event + b"note".ljust(60) + b"COMMENT\n"))
 
     def test_failures(self):
         baseline = DEMO.read_bytes()
@@ -111,6 +123,24 @@ class ScheduleTest(unittest.TestCase):
         info.frames = [Frame(1,base,0,1),Frame(2,base+19,0,1)]
         s, _, _ = audit(info,tolerance="0.0000001")
         self.assertEqual((s["covered_slots"],s["expected_slots"]), (2,3))
+
+    def test_body_cadence_remains_independent_from_grid_and_header(self):
+        base = iso_parse(START, "GPS")
+        info = FileData("3.05", "G", scale="GPS", interval=TICKS)
+        # Raw file order includes a duplicate and an inversion; times cover 0..12.
+        raw = [0, 2, 2, 6, 4, 8, 10, 12]
+        info.frames = [Frame(i, base + t*TICKS, 0, 1) for i,t in enumerate(raw, 1)]
+        s, _, _ = audit(info, start=START, end=END)
+        c = s["file_cadence"]
+        self.assertEqual((c["distinct_times"], c["pair_count"], c["unique_mode_seconds"]), (7,6,"2"))
+        self.assertEqual(c["most_common"][0], {"seconds":"2", "pairs":6, "example_lines":[1,2]})
+        self.assertEqual(c["exact_selected_interval_pairs"], 0)
+        self.assertTrue(any("observed spacing" in n for n in s["notices"]))
+        self.assertEqual((s["covered_slots"],s["expected_slots"]), (6,11))
+        info.frames = [Frame(i,base+t*TICKS,0,1) for i,t in enumerate([0,1,3],1)]
+        c = audit(info)[0]["file_cadence"]
+        self.assertIsNone(c["unique_mode_seconds"])
+        self.assertEqual(c["tied_modes"], 2)
 
     def test_sparse_billion_slot_window(self):
         empty = read_records(BytesIO(HEADER))

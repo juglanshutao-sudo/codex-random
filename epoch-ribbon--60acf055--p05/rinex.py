@@ -165,17 +165,28 @@ def read_records(source):
             if when is None and flag in (0, 1, 5, 6):
                 raise InputError("epoch time is required for this flag")
             frame = Frame(n, when, flag, count)
+            marker_seen = False
             for _ in range(count):
                 n, record = next(rows, (n + 1, None))
                 if record is None or record.startswith(">"):
                     raise InputError(f"incomplete payload for epoch at line {frame.line}")
                 if flag in (0, 1, 6) and not re.match(r"[GRECJSI]\d\d", record):
                     raise InputError(f"invalid satellite identifier in payload of line {frame.line}")
+                if flag in (3, 4) and record[60:80].strip() == "MARKER NAME":
+                    new_marker = record[:60].strip()
+                    if not new_marker or new_marker != info.marker:
+                        raise InputError(f"marker changed from {info.marker or '(unnamed)'} to "
+                                         f"{new_marker or '(unnamed)'}; split into single-station files")
+                    marker_seen = True
+                    if flag == 3:
+                        info.notices.append(f"Line {n}: new occupation at the same marker {new_marker}.")
                 if flag == 4 and record[60:80].strip() in ("INTERVAL", "TIME OF FIRST OBS", "TIME OF LAST OBS"):
                     label = record[60:80].strip()
                     info.notices.append(f"Line {n}: mid-file {label} = {record[:60].strip()}")
                     if label.startswith("TIME OF") and record[48:51].strip() not in ("", info.scale):
                         raise InputError("mid-file time-system change cannot share one grid")
+            if flag == 3 and not marker_seen:
+                raise InputError("flag 3 new-site occupation requires a MARKER NAME record")
             info.frames.append(frame)
     except ValueError as exc:
         raise InputError(f"line {locals().get('n', 1)}: {exc}") from exc
