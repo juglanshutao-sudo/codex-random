@@ -34,3 +34,18 @@ python3 -B -m unittest -v
 - [Git merge-file](https://git-scm.com/docs/git-merge-file) 给出了共同祖本与两个版本的合并、状态和 diff3 预览。实际执行此工具作为比较基线。
 - [merge3](https://github.com/breezy-team/merge3) 提供标注行及具名区域的合并 API。调研查看 README 与用例，本作着重保存三份来源区间和逐冲突显式裁决。
 - [node-diff3](https://github.com/bhousel/node-diff3) 区别补丁、差分与三方区域。调研查看项目文档，本作选择行级 UTF-8 CLI，未覆盖该库的通用数组接口。
+
+## 延时审稿与手工裁决
+
+先导出裁决计划，保留三份输入的内容摘要及所有冲突编号。将 decisions 内的 null 改为 "left"、"right"、"base"，或形如 {"text":"count the lanterns again at midnight\n"} 的对象。空字符串表示删除，未填的 null 保留为未解决。JSON 支持多行、CRLF 和末尾不带换行的精确文字。
+
+```sh
+python3 merge.py examples/{base,left,right}.txt --plan-template -o draft.json
+python3 merge.py examples/{base,left,right}.txt --plan examples/plan.json -o approved.txt
+```
+
+这里使用 Bash 的花括号展开，也可像开头示例那样逐个列出路径。生成空计划会返回 0；应用计划时仍按未解决冲突数是否为零返回 1 或 0。[已填写样例](examples/plan.json) · [采用新稿的输出](evidence/manual.txt)
+
+应用前复核格式版本、每份输入的 SHA-256 和完整冲突编号集。输入发生任何字节变化都会要求重新审阅。摘要绑定输入身份；审稿人的身份与签名未在此格式中验证。选用 -o 将在同目录暂存并原子替换目标，校验失败时保留旧目标。shell 的 > 在启动程序前即打开文件，需保护已有成稿时请使用 -o。
+
+V2 针对独立评审提出的旧编号误用，加入可重开计划与 -o 保存。当新增前置冲突使 C1 改指另一处时，旧计划返回 2，现有成稿字节保持不变。V3 支持独立于三侧的作者手工裁决，可保留精确字节：无末尾换行的中文、带 CRLF 的段落、删除、类似冲突标记的文字均有实测。报告在 choices 内记入实际裁决供复查。输入仍限 UTF-8 文本；该程序无法验证合并后的内容是否符合业务语义。[十项测试记录](evidence/tests-final.txt)

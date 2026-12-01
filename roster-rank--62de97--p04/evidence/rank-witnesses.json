@@ -1,0 +1,769 @@
+[
+  {
+    "comparison": {
+      "augment": {
+        "assignment": {
+          "V00": "A",
+          "V01": "G",
+          "V02": "D",
+          "V03": "C",
+          "V04": "E",
+          "V05": "F",
+          "V06": "H",
+          "V07": "C",
+          "V09": "E",
+          "V10": "A",
+          "V12": "D",
+          "V13": "B",
+          "V14": "B",
+          "V15": "H",
+          "V16": "F",
+          "V17": "G"
+        },
+        "metrics": {
+          "first": 10,
+          "matched": 16,
+          "rank_sum": 22,
+          "scarce_n": 2,
+          "scarce_success": 2
+        },
+        "trace": [
+          {
+            "entrant": "V04",
+            "moves": [
+              [
+                "V04",
+                null,
+                "E"
+              ]
+            ]
+          },
+          {
+            "entrant": "V09",
+            "moves": [
+              [
+                "V09",
+                null,
+                "E"
+              ]
+            ]
+          },
+          {
+            "entrant": "V06",
+            "moves": [
+              [
+                "V06",
+                null,
+                "H"
+              ]
+            ]
+          },
+          {
+            "entrant": "V05",
+            "moves": [
+              [
+                "V05",
+                null,
+                "B"
+              ]
+            ]
+          },
+          {
+            "entrant": "V14",
+            "moves": [
+              [
+                "V14",
+                null,
+                "B"
+              ]
+            ]
+          },
+          {
+            "entrant": "V16",
+            "moves": [
+              [
+                "V16",
+                null,
+                "F"
+              ]
+            ]
+          },
+          {
+            "entrant": "V17",
+            "moves": [
+              [
+                "V17",
+                null,
+                "D"
+              ]
+            ]
+          },
+          {
+            "entrant": "V01",
+            "moves": [
+              [
+                "V01",
+                null,
+                "G"
+              ]
+            ]
+          },
+          {
+            "entrant": "V02",
+            "moves": [
+              [
+                "V02",
+                null,
+                "D"
+              ]
+            ]
+          },
+          {
+            "entrant": "V15",
+            "moves": [
+              [
+                "V15",
+                null,
+                "H"
+              ]
+            ]
+          },
+          {
+            "entrant": "V10",
+            "moves": [
+              [
+                "V10",
+                null,
+                "A"
+              ]
+            ]
+          },
+          {
+            "entrant": "V03",
+            "moves": [
+              [
+                "V03",
+                null,
+                "C"
+              ]
+            ]
+          },
+          {
+            "entrant": "V12",
+            "moves": [
+              [
+                "V17",
+                "D",
+                "G"
+              ],
+              [
+                "V12",
+                null,
+                "D"
+              ]
+            ]
+          },
+          {
+            "entrant": "V07",
+            "moves": [
+              [
+                "V07",
+                null,
+                "C"
+              ]
+            ]
+          },
+          {
+            "entrant": "V13",
+            "moves": [
+              [
+                "V05",
+                "B",
+                "F"
+              ],
+              [
+                "V13",
+                null,
+                "B"
+              ]
+            ]
+          },
+          {
+            "entrant": "V00",
+            "moves": [
+              [
+                "V00",
+                null,
+                "A"
+              ]
+            ]
+          },
+          {
+            "entrant": "V11",
+            "moves": []
+          },
+          {
+            "entrant": "V08",
+            "moves": []
+          }
+        ]
+      },
+      "priority": [
+        "V04",
+        "V09",
+        "V06",
+        "V05",
+        "V14",
+        "V16",
+        "V17",
+        "V01",
+        "V02",
+        "V15",
+        "V10",
+        "V03",
+        "V12",
+        "V07",
+        "V13",
+        "V00",
+        "V11",
+        "V08"
+      ],
+      "serial": {
+        "assignment": {
+          "V00": "A",
+          "V01": "G",
+          "V02": "D",
+          "V03": "C",
+          "V04": "E",
+          "V05": "B",
+          "V06": "H",
+          "V07": "G",
+          "V09": "E",
+          "V10": "A",
+          "V11": "F",
+          "V14": "B",
+          "V15": "H",
+          "V16": "F",
+          "V17": "D"
+        },
+        "metrics": {
+          "first": 13,
+          "matched": 15,
+          "rank_sum": 17,
+          "scarce_n": 2,
+          "scarce_success": 1
+        },
+        "trace": [
+          {
+            "entrant": "V04",
+            "moves": [
+              [
+                "V04",
+                null,
+                "E"
+              ]
+            ]
+          },
+          {
+            "entrant": "V09",
+            "moves": [
+              [
+                "V09",
+                null,
+                "E"
+              ]
+            ]
+          },
+          {
+            "entrant": "V06",
+            "moves": [
+              [
+                "V06",
+                null,
+                "H"
+              ]
+            ]
+          },
+          {
+            "entrant": "V05",
+            "moves": [
+              [
+                "V05",
+                null,
+                "B"
+              ]
+            ]
+          },
+          {
+            "entrant": "V14",
+            "moves": [
+              [
+                "V14",
+                null,
+                "B"
+              ]
+            ]
+          },
+          {
+            "entrant": "V16",
+            "moves": [
+              [
+                "V16",
+                null,
+                "F"
+              ]
+            ]
+          },
+          {
+            "entrant": "V17",
+            "moves": [
+              [
+                "V17",
+                null,
+                "D"
+              ]
+            ]
+          },
+          {
+            "entrant": "V01",
+            "moves": [
+              [
+                "V01",
+                null,
+                "G"
+              ]
+            ]
+          },
+          {
+            "entrant": "V02",
+            "moves": [
+              [
+                "V02",
+                null,
+                "D"
+              ]
+            ]
+          },
+          {
+            "entrant": "V15",
+            "moves": [
+              [
+                "V15",
+                null,
+                "H"
+              ]
+            ]
+          },
+          {
+            "entrant": "V10",
+            "moves": [
+              [
+                "V10",
+                null,
+                "A"
+              ]
+            ]
+          },
+          {
+            "entrant": "V03",
+            "moves": [
+              [
+                "V03",
+                null,
+                "C"
+              ]
+            ]
+          },
+          {
+            "entrant": "V12",
+            "moves": []
+          },
+          {
+            "entrant": "V07",
+            "moves": [
+              [
+                "V07",
+                null,
+                "G"
+              ]
+            ]
+          },
+          {
+            "entrant": "V13",
+            "moves": []
+          },
+          {
+            "entrant": "V00",
+            "moves": [
+              [
+                "V00",
+                null,
+                "A"
+              ]
+            ]
+          },
+          {
+            "entrant": "V11",
+            "moves": [
+              [
+                "V11",
+                null,
+                "F"
+              ]
+            ]
+          },
+          {
+            "entrant": "V08",
+            "moves": []
+          }
+        ]
+      }
+    },
+    "graph": {
+      "capacity": {
+        "A": 2,
+        "B": 2,
+        "C": 2,
+        "D": 2,
+        "E": 2,
+        "F": 2,
+        "G": 2,
+        "H": 2
+      },
+      "preferences": {
+        "V00": [
+          "G",
+          "A",
+          "C",
+          "E"
+        ],
+        "V01": [
+          "G",
+          "H",
+          "C",
+          "D"
+        ],
+        "V02": [
+          "D",
+          "E",
+          "B"
+        ],
+        "V03": [
+          "C",
+          "G",
+          "A"
+        ],
+        "V04": [
+          "E",
+          "H",
+          "F",
+          "G",
+          "B"
+        ],
+        "V05": [
+          "B",
+          "F",
+          "A"
+        ],
+        "V06": [
+          "H",
+          "E",
+          "A"
+        ],
+        "V07": [
+          "G",
+          "C",
+          "E"
+        ],
+        "V08": [
+          "H",
+          "D"
+        ],
+        "V09": [
+          "E",
+          "A",
+          "H",
+          "G",
+          "F"
+        ],
+        "V10": [
+          "A",
+          "E",
+          "D",
+          "C"
+        ],
+        "V11": [
+          "F",
+          "H"
+        ],
+        "V12": [
+          "D"
+        ],
+        "V13": [
+          "D",
+          "B",
+          "G",
+          "E",
+          "H"
+        ],
+        "V14": [
+          "B"
+        ],
+        "V15": [
+          "H",
+          "A",
+          "C"
+        ],
+        "V16": [
+          "E",
+          "F",
+          "A",
+          "H",
+          "C"
+        ],
+        "V17": [
+          "D",
+          "G",
+          "E",
+          "F",
+          "C"
+        ]
+      }
+    },
+    "label": "primary",
+    "optimal": {
+      "assignment": {
+        "V00": "G",
+        "V01": "G",
+        "V02": "D",
+        "V03": "C",
+        "V04": "E",
+        "V05": "B",
+        "V06": "H",
+        "V07": "C",
+        "V08": "H",
+        "V09": "E",
+        "V10": "A",
+        "V11": "F",
+        "V12": "D",
+        "V14": "B",
+        "V15": "A",
+        "V16": "F"
+      },
+      "metrics": {
+        "first": 13,
+        "matched": 16,
+        "rank_sum": 19,
+        "scarce_n": 2,
+        "scarce_success": 2
+      }
+    }
+  },
+  {
+    "comparison": {
+      "augment": {
+        "assignment": {
+          "0": "B",
+          "1": "C",
+          "2": "D",
+          "3": "E",
+          "4": "A"
+        },
+        "metrics": {
+          "first": 1,
+          "matched": 5,
+          "rank_sum": 9,
+          "scarce_n": 1,
+          "scarce_success": 1
+        },
+        "trace": [
+          {
+            "entrant": "0",
+            "moves": [
+              [
+                "0",
+                null,
+                "A"
+              ]
+            ]
+          },
+          {
+            "entrant": "1",
+            "moves": [
+              [
+                "1",
+                null,
+                "B"
+              ]
+            ]
+          },
+          {
+            "entrant": "2",
+            "moves": [
+              [
+                "2",
+                null,
+                "C"
+              ]
+            ]
+          },
+          {
+            "entrant": "3",
+            "moves": [
+              [
+                "3",
+                null,
+                "D"
+              ]
+            ]
+          },
+          {
+            "entrant": "4",
+            "moves": [
+              [
+                "3",
+                "D",
+                "E"
+              ],
+              [
+                "2",
+                "C",
+                "D"
+              ],
+              [
+                "1",
+                "B",
+                "C"
+              ],
+              [
+                "0",
+                "A",
+                "B"
+              ],
+              [
+                "4",
+                null,
+                "A"
+              ]
+            ]
+          }
+        ]
+      },
+      "priority": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "serial": {
+        "assignment": {
+          "0": "A",
+          "1": "B",
+          "2": "C",
+          "3": "D"
+        },
+        "metrics": {
+          "first": 4,
+          "matched": 4,
+          "rank_sum": 4,
+          "scarce_n": 1,
+          "scarce_success": 0
+        },
+        "trace": [
+          {
+            "entrant": "0",
+            "moves": [
+              [
+                "0",
+                null,
+                "A"
+              ]
+            ]
+          },
+          {
+            "entrant": "1",
+            "moves": [
+              [
+                "1",
+                null,
+                "B"
+              ]
+            ]
+          },
+          {
+            "entrant": "2",
+            "moves": [
+              [
+                "2",
+                null,
+                "C"
+              ]
+            ]
+          },
+          {
+            "entrant": "3",
+            "moves": [
+              [
+                "3",
+                null,
+                "D"
+              ]
+            ]
+          },
+          {
+            "entrant": "4",
+            "moves": []
+          }
+        ]
+      }
+    },
+    "graph": {
+      "capacity": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1,
+        "E": 1
+      },
+      "preferences": {
+        "0": [
+          "A",
+          "B"
+        ],
+        "1": [
+          "B",
+          "C"
+        ],
+        "2": [
+          "C",
+          "D"
+        ],
+        "3": [
+          "D",
+          "E"
+        ],
+        "4": [
+          "A"
+        ]
+      }
+    },
+    "label": "forced-chain",
+    "optimal": {
+      "assignment": {
+        "0": "B",
+        "1": "C",
+        "2": "D",
+        "3": "E",
+        "4": "A"
+      },
+      "metrics": {
+        "first": 1,
+        "matched": 5,
+        "rank_sum": 9,
+        "scarce_n": 1,
+        "scarce_success": 1
+      }
+    }
+  }
+]

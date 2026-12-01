@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 import sys
 
@@ -123,7 +125,8 @@ def render(report, choices):
             name = "right" if block["kind"] == "right" else "left"
             parts.append(block[name]["text"])
         elif block["id"] in choices:
-            parts.append(block[choices[block["id"]]]["text"])
+            choice = choices[block["id"]]
+            parts.append(choice["text"] if isinstance(choice, dict) else block[choice]["text"])
         else:
             pending += 1
             # A marker always begins a fresh line. Exact input bytes remain in the report.
@@ -139,11 +142,73 @@ def render(report, choices):
     return "".join(parts), pending
 
 
+def plan_template(report):
+    return {"format": "margin-plan/1", "inputs": report["inputs"],
+            "decisions": {b["id"]: None for b in report["blocks"] if "id" in b}}
+
+
+def unique_keys(items):
+    values = {}
+    for key, value in items:
+        if key in values:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        values[key] = value
+    return values
+
+
+def read_plan(path, report):
+    plan = json.loads(path.read_bytes().decode("utf-8"), object_pairs_hook=unique_keys)
+    template = plan_template(report)
+    if not isinstance(plan, dict) or set(plan) != set(template) or plan["format"] != template["format"]:
+        raise ValueError("invalid resolution plan format")
+    if plan["inputs"] != report["inputs"]:
+        raise ValueError("stale resolution plan: source digests differ; review these inputs again")
+    decisions = plan["decisions"]
+    if not isinstance(decisions, dict) or set(decisions) != set(template["decisions"]):
+        raise ValueError("plan conflicts do not match the current merge")
+    choices = {}
+    for key, decision in decisions.items():
+        if decision is None:
+            continue
+        if isinstance(decision, str) and decision in NAMES:
+            choices[key] = decision
+        elif isinstance(decision, dict) and set(decision) == {"text"} and isinstance(decision["text"], str):
+            custom = decision["text"]
+            custom.encode("utf-8")
+            if "\0" in custom:
+                raise ValueError("custom text must not contain NUL")
+            choices[key] = decision
+        else:
+            raise ValueError(f"invalid choice for {key}")
+    return choices
+
+
+def write_output(path, data, protected):
+    if path is None:
+        sys.stdout.buffer.write(data)
+        return
+    if any(path.resolve() == src.resolve() or (path.exists() and src.samefile(path)) for src in protected):
+        raise ValueError("output must differ from input files and resolution plan")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+            temporary = Path(f.name)
+            f.write(data)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     for name in NAMES:
         p.add_argument(name, type=Path)
-    p.add_argument("--json", action="store_true", help="write a lossless, line-addressed merge report")
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--json", action="store_true", help="write a lossless, line-addressed merge report")
+    modes.add_argument("--plan-template", action="store_true", help="emit an input-bound JSON resolution plan")
+    p.add_argument("--plan", type=Path, help="apply a previously reviewed resolution plan")
+    p.add_argument("-o", "--output", type=Path, help="atomically write to a separate destination")
     p.add_argument("--choose", action="append", default=[], metavar="ID=SIDE",
                    help="resolve one conflict with base, left or right; may be repeated")
     args = p.parse_args(argv)
@@ -153,7 +218,14 @@ def main(argv=None):
             raise ValueError("NUL bytes are outside the supported text format")
         report = merge(texts)
         ids = {b["id"] for b in report["blocks"] if "id" in b}
-        choices = {}
+        sources = [getattr(args, name) for name in NAMES]
+        if args.plan_template:
+            if args.choose or args.plan:
+                raise ValueError("create a blank plan without decisions or an existing plan")
+            data = json.dumps(plan_template(report), indent=2) + "\n"
+            write_output(args.output, data.encode(), sources)
+            return 0
+        choices = read_plan(args.plan, report) if args.plan else {}
         for token in args.choose:
             key, sep, side = token.partition("=")
             if not sep or side not in NAMES or key not in ids or key in choices:
@@ -164,7 +236,7 @@ def main(argv=None):
             report["choices"] = choices
             report["unresolved"] = pending
             out = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-        sys.stdout.buffer.write(out.encode())
+        write_output(args.output, out.encode(), sources + ([args.plan] if args.plan else []))
         return 1 if pending else 0
     except (OSError, ValueError) as exc:
         print(f"margin-merge: {exc}", file=sys.stderr)
