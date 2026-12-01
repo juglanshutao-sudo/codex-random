@@ -58,3 +58,7 @@ python3 -B tests/verify.py
 合成 Ogg 页由本项目按位计算 CRC 并构造，无需下载样本。真实录音样例来自 FFmpeg 的 440 Hz、660 Hz 测试音和 libopus，每段 0.10 秒。重制需要 FFmpeg 的 libopus 编码器，跨版本编码字节可能不同。核心测试独立读回仓库样例，逐包与 libogg 对照，并比较 FFprobe 输出的 SHA-256。[版本实验记录](evidence/versions.md) · [V0 实际输出](evidence/v0.txt) · [V1 八组检验](evidence/v1.txt)
 
 V2 复验时发现，物理层某个坏页可能只属于另一条逻辑轨。现在先保留各轨待续片段，等同一 serial 的下一张 CRC 通过页，以序号与 continuation 判定能否接续。确认序号缺失时仍拒绝跨断点拼接。
+
+### 重分页后比对逻辑内容
+
+`python3 compare_packets.py before.ogg after.ogg` 对完整容器按链及逻辑流初次出现次序配对，逐包重新拼接物理范围，计算长度和 SHA-256。它允许 serial 重编号、页边界和轨间交错位置改变，要求每条链中逻辑流的出现顺序一致。返回首个不同包、两端的 serial 和摘要。相同为退出 0，内容不同为 1，输入损坏或无法读取为 2。这里核对的是完整压缩包字节（含原始编解码器头），不会比较采样后波形或各页时间。真实双链 Opus 示例有 16 个包可比对，另有重分页、改一个包和截断的独立测试。[示例输出](evidence/opus-comparison.json) · [十组测试](evidence/v3-tests.txt)

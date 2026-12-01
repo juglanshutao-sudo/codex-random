@@ -91,6 +91,18 @@ class Verify(unittest.TestCase):
         self.assertEqual([p['status'] for p in damaged['packets']],
                          ['intact', 'fragment', 'fragment', 'intact'])
 
+    def test_page_independent_payload_comparison(self):
+        from compare_packets import compare
+        header = b"A"
+        a = page(17, 0, 2, 0, [1], header) + page(17, 1, 4, 8, [2, 2], b"abcd")
+        b = (page(44, 0, 2, 0, [1], header) + page(44, 1, 0, 4, [2], b"ab") +
+             page(44, 2, 4, 8, [2], b"cd"))
+        self.assertTrue(compare(a, b)["equal"])
+        changed = a[:-len(page(17, 1, 4, 8, [2, 2], b"abcd"))] + page(17, 1, 4, 8, [2, 2], b"abce")
+        self.assertEqual(compare(b, changed)["first_difference"]["packet"], 2)
+        with self.assertRaises(ValueError):
+            compare(a, b[:-1])
+
     def test_flags_granule_sequence(self):
         a = pages()[0]
         data = b''.join([a, page(17, 1, 0, 9, [1], b'1'), page(17, 1, 0, 0, [1], b'x'),
