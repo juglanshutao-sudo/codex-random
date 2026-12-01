@@ -2,6 +2,9 @@ from itertools import combinations_with_replacement, product
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from finiteglass import DFA, compare, minimize, read_machine, unique_object
@@ -78,6 +81,24 @@ class Checks(unittest.TestCase):
         self.assertEqual(report['origin_map']['exp-upper'], report['origin_map']['exp-lower'])
         self.assertEqual(report['machine'], minimize(DFA(report['machine']))['machine'])
         self.assertTrue(compare(machine, DFA(report['machine']))['equivalent'])
+
+    def test_report_reopen_and_ambiguous_input(self):
+        machine = {'alphabet': [], 'states': ['s'], 'start': 's', 'accept': ['s'], 'transitions': {}}
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / 'machine.json'
+            command = [sys.executable, '-B', str(BASE/'finiteglass.py'), 'run', str(path), '[]']
+            valid = minimize(DFA(machine))
+            path.write_text(json.dumps(valid))
+            reopened = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(reopened.returncode, 0)
+            self.assertTrue(json.loads(reopened.stdout)['accepted'])
+            for mixed in [dict(machine, machine=dict(machine, accept=[])), {'machine': machine},
+                          dict(valid, start='s'), dict(valid, origin_map={'s':'unknown'})]:
+                path.write_text(json.dumps(mixed))
+                bad = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(bad.returncode, 2)
+                self.assertEqual(bad.stdout, '')
+                self.assertIn('report', bad.stderr)
 
     def test_errors(self):
         with self.assertRaisesRegex(ValueError, 'duplicate'):

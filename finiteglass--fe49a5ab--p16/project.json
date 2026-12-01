@@ -7,11 +7,28 @@
   "category": "G",
   "owner": "/root/p16",
   "purpose": "为词法表和协议识别器检验全部输入上的行为一致性",
-  "operations": ["压缩状态表并追溯原态", "定位最短分歧", "逐符号重放双侧轨迹"],
+  "operations": [
+    "压缩状态表并追溯原态",
+    "定位最短分歧",
+    "逐符号重放双侧轨迹"
+  ],
   "mechanism": "可达状态划分最小化与乘积自动机 BFS，支持部分转移和不同字母表",
   "form": "Python 标准库 CLI",
-  "keywords": ["DFA", "minimization", "equivalence", "lexer", "counterexample"],
+  "keywords": [
+    "DFA",
+    "minimization",
+    "equivalence",
+    "lexer",
+    "counterexample"
+  ],
   "status": "review_pending",
-  "version": "V1",
-  "evidence": ["evidence/v0.txt", "evidence/difference.json", "evidence/minimal.json", "evidence/equivalent.json", "evidence/tests-v1.txt"]
+  "version": "V2",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/difference.json",
+    "evidence/minimal.json",
+    "evidence/equivalent.json",
+    "evidence/tests-v1.txt",
+    "evidence/tests-v2.txt"
+  ]
 }

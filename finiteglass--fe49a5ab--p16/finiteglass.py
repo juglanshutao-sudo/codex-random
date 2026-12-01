@@ -137,10 +137,26 @@ def compare(left, right):
 
 def read_machine(path):
     value = json.loads(Path(path).read_text(encoding='utf-8'), object_pairs_hook=unique_object)
-    # A complete minimization report can itself be passed as an input.
-    if isinstance(value, dict) and 'machine' in value:
-        value = value['machine']
-    return DFA(value)
+    if not isinstance(value, dict) or 'machine' not in value:
+        return DFA(value)
+    fields = {'machine', 'origin_map', 'unreachable', 'implicit_sink'}
+    if set(value) != fields:
+        raise ValueError('minimization report requires exactly machine, origin_map, unreachable, implicit_sink')
+    machine = DFA(value['machine'])
+    origin = value['origin_map']
+    if not isinstance(origin, dict) or not origin:
+        raise ValueError('report origin_map must be a nonempty object')
+    targets = machine.states | {None}
+    for source, dest in origin.items():
+        if not source or (dest is not None and not isinstance(dest, str)) or dest not in targets:
+            raise ValueError(f'invalid report origin_map entry {source!r}')
+    unreachable = strings(value['unreachable'], 'report unreachable')
+    if set(unreachable) != {source for source, dest in origin.items() if dest is None}:
+        raise ValueError('report unreachable list disagrees with origin_map')
+    sink = value['implicit_sink']
+    if sink is not None and (not isinstance(sink, str) or sink not in machine.states):
+        raise ValueError('invalid report implicit_sink')
+    return machine
 
 
 def main(argv=None):
