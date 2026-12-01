@@ -13,9 +13,17 @@
   "validation": "可回放完整胜负局",
   "name": "盐议会",
   "description": "玩家在盐田同时秘密配给人手，与多个对手争取分区影响",
-  "status": "已登记",
-  "version": "立项",
+  "status": "研发验收通过",
+  "version": "988800f",
   "exploratory": false,
   "demand_evidence": [],
-  "reviewers": []
+  "reviewers": [
+    "p10"
+  ],
+  "run": "python3 -m http.server 3000",
+  "demo": "index.html",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p10.md"
+  ]
 }

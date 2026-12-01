@@ -13,9 +13,17 @@
   "validation": "完整读序核对和黄金样本",
   "name": "镜句小谱",
   "description": "读者体验受约束对称布局中的多层原创诗",
-  "status": "已登记",
-  "version": "立项",
+  "status": "研发验收通过",
+  "version": "988800f",
   "exploratory": false,
   "demand_evidence": [],
-  "reviewers": []
+  "reviewers": [
+    "p09"
+  ],
+  "run": "python3 -m http.server 3000",
+  "demo": "index.html",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p09.md"
+  ]
 }

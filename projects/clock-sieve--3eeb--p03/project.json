@@ -13,9 +13,21 @@
   "validation": "真值模拟与等价反例",
   "name": "时钟筛",
   "description": "测量工程师比较单向时间戳下可识别的时钟偏斜",
-  "status": "已登记",
-  "version": "立项",
+  "status": "研发验收通过",
+  "version": "e3e2beb",
   "exploratory": true,
   "demand_evidence": [],
-  "reviewers": []
+  "reviewers": [
+    "p02",
+    "p11",
+    "p13"
+  ],
+  "run": "python clock_sieve.py fit evidence/example.csv",
+  "demo": "evidence/study/summary.csv",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p02.md",
+    "reviews/p11.md",
+    "reviews/p13.md"
+  ]
 }

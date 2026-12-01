@@ -13,9 +13,21 @@
   "validation": "已知真值和手算似然",
   "name": "货架影子",
   "description": "研究者量化库存截断对需求估计的偏差",
-  "status": "已登记",
-  "version": "立项",
+  "status": "研发验收通过",
+  "version": "bbc1ba3",
   "exploratory": true,
   "demand_evidence": [],
-  "reviewers": []
+  "reviewers": [
+    "p03",
+    "p05",
+    "p12"
+  ],
+  "run": "python shelf.py examples/week.csv",
+  "demo": "evidence/week.json",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p03.md",
+    "reviews/p05.md",
+    "reviews/p12.md"
+  ]
 }
