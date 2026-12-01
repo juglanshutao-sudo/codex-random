@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P05",
+  "slot": "P05",
+  "name": "hex-strata",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-a27f6d49/P05/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 886,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "固件归档者重建Intel HEX文件中的地址与空洞",
+  "main_user_action": "固件归档者重建Intel HEX文件中的地址与空洞",
+  "core_mechanism": "处理段基址或线性基址及记录和校验，合并重叠地址并归因",
+  "inputs_outputs": "HEX记录→范围表、冲突来源、限定区间二进制",
+  "distinct_from_related_projects": [
+    "区别历史图像位图、校验包，处理稀疏地址"
+  ],
+  "project_path": "hex-strata--a27f--p05",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.521455+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}

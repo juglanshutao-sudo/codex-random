@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P06",
+  "slot": "P06",
+  "name": "ilbm-plate",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-a27f6d49/P06/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 887,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "数字档案员恢复Amiga调色图像及其透明蒙版",
+  "main_user_action": "数字档案员恢复Amiga调色图像及其透明蒙版",
+  "core_mechanism": "读IFF块、平面行交错、ByteRun1与透明模式，输出调色图和位平面账",
+  "inputs_outputs": "ILBM→便携彩色图、透明遮罩与块来源",
+  "distinct_from_related_projects": [
+    "现有图像核验无ILBM位平面解码"
+  ],
+  "project_path": "ilbm-plate--a27f--p06",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.521667+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P02",
+  "slot": "P02",
+  "name": "run-formation",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-a27f6d49/P02/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 883,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "排序工程师比较输入有序度与临时游程",
+  "main_user_action": "排序工程师比较输入有序度与临时游程",
+  "core_mechanism": "相同记录槽数下冻结替换选择与固定长度切块，观察跨越归并层数阈值",
+  "inputs_outputs": "带键记录及缓冲量→稳定结果、逐游程及读写账",
+  "distinct_from_related_projects": [
+    "quill-sort和run-merge-atlas研究归并，此处隔离初始替换选择"
+  ],
+  "project_path": "run-formation--a27f--p02",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.520817+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}

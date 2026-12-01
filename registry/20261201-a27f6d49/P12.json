@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P12",
+  "slot": "P12",
+  "name": "stack-scope",
+  "category": "F",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-a27f6d49/P12/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 893,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "机械设计者在公差链中查找极限组合与贡献",
+  "main_user_action": "机械设计者在公差链中查找极限组合与贡献",
+  "core_mechanism": "带符号尺寸链、确定性极值见证与独立分布采样",
+  "inputs_outputs": "标称值和非对称公差→端点栈、良率及贡献",
+  "distinct_from_related_projects": [
+    "frame-lattice组装刚度，此处传播尺寸公差"
+  ],
+  "project_path": "stack-scope--a27f--p12",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.522755+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}

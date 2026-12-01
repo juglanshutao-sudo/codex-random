@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P03",
+  "slot": "P03",
+  "name": "monotone-bench",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-a27f6d49/P03/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 884,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "标定人员比较已知单调真值的拟合失真",
+  "main_user_action": "标定人员比较已知单调真值的拟合失真",
+  "core_mechanism": "三种插值在抖动网格的区间极值、倒退与积分误差",
+  "inputs_outputs": "函数与采样点→逐条件误差和越界见证",
+  "distinct_from_related_projects": [
+    "calibration-terraces降噪，gap-thermograph测阈值时间，此处求包络与倒退极值"
+  ],
+  "project_path": "monotone-bench--a27f--p03",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.521046+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}

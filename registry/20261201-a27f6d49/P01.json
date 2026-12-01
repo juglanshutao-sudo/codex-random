@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P01",
+  "slot": "P01",
+  "name": "replay-budget",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-a27f6d49/P01/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 882,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "逆向计算工程师比较定预算检查点",
+  "main_user_action": "逆向计算工程师比较定预算检查点",
+  "core_mechanism": "按已知微步成本分段并嵌套重放，与固定间隔及小规模最短路径比较",
+  "inputs_outputs": "步成本、寄存状态预算→重放计划、成本、数值梯度",
+  "distinct_from_related_projects": [
+    "unspool-vm撤销指令，本项量化确定性重算"
+  ],
+  "project_path": "replay-budget--a27f--p01",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.520497+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P09",
+  "slot": "P09",
+  "name": "dockshift",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-a27f6d49/P09/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 890,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "解谜者挑战单向关闭门与货位匹配",
+  "main_user_action": "解谜者挑战单向关闭门与货位匹配",
+  "core_mechanism": "箱子推动后触发一次性落闸，匹配带型泊位目标，回放完整路线",
+  "inputs_outputs": "原创关卡与操作串→通关证书和可重玩谜集",
+  "distinct_from_related_projects": [
+    "历史铁路依赖股道编组，本项为栅格推动与不可逆闸门"
+  ],
+  "project_path": "dockshift--a27f--p09",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.522355+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}

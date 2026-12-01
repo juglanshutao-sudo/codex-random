@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P11",
+  "slot": "P11",
+  "name": "decay-room",
+  "category": "F",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-a27f6d49/P11/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 892,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "声学学习者从脉冲响应比较不同衰减时段",
+  "main_user_action": "声学学习者从脉冲响应比较不同衰减时段",
+  "core_mechanism": "向后积分逐频或全带声能并按EDT、T20、T30区间拟合，报告噪底与拟合限制",
+  "inputs_outputs": "WAV→衰减曲线、拟合区间和时间估计",
+  "distinct_from_related_projects": [
+    "roomtone生成回声，本项从响应量测衰减"
+  ],
+  "project_path": "decay-room--a27f--p11",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.522653+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}

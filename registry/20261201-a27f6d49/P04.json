@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P04",
+  "slot": "P04",
+  "name": "spill-order",
+  "category": "G",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-a27f6d49/P04/1",
+  "transaction_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "attempt_id": "ed13c483-b8a1-4941-8b0c-9ccc2fe8bd8a",
+  "claim_sequence": 885,
+  "based_on_coordination_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "purpose": "编译器学习者验证交换计算顺序的访存效果",
+  "main_user_action": "编译器学习者验证交换计算顺序的访存效果",
+  "core_mechanism": "Ershov数指导子树顺序，固定策略的最小溢出规划与语义VM复核",
+  "inputs_outputs": "带非交换运算的树及寄存器数→可重放轨迹与访存实验",
+  "distinct_from_related_projects": [
+    "phi-forge构造SSA，此处在表达式树上调度并执行"
+  ],
+  "project_path": "spill-order--a27f--p04",
+  "work_branch": "lab/20261201-a27f6d49",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:16.521267+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0"
+}
