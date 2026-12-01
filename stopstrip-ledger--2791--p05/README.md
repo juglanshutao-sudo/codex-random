@@ -73,3 +73,13 @@ python3 stopstrip.py audit examples/ilford.json examples/reversed.csv --csv
 - 可选的印刷复验命令为 `python3 experiments/printcheck.py`，需要 Inkscape 及 Poppler 命令行工具。它从 SVG 渲染单页 PDF，实测页面尺寸，并把 PDF 光栅化以逐格核对黑白遮盖顺序。[打印检查结果](evidence/print-check.txt)
 
 软件运行和两档布局的数字印前验证已完成。当前没有实体打印机和放大机试印记录。[迭代记录](docs/iterations.md)
+
+## 用纸卡编号核对记录
+
+```sh
+python3 stopstrip.py journal examples/ilford.json --out my-run.csv
+```
+
+新日志首行与纸卡底边使用相同的计划编号。保留文件前两行，再逐行填入真实亮灯秒数与已遮住的纸区数。编号标识曝光设置，同一设置用于多次试印时应为各次试印各存一份日志。审计先核对编号，错配会退出并说明原因。既有两列 CSV 仍能重放，程序会在标准错误流说明计划身份尚未核实。
+
+独立评审发现 V1 会把四区日志当作七区结果。V2 加入上述关联，已实际重放正确、错盖、中断和误配四种情况。V3 将秒数单位移至共用表头，并从渲染后的 PDF 实测各读数与单元边界的净距。12 区、0.01 秒刻度、起始 1501 秒的密集纸卡最小净距为 1.34 mm，全部 144 个遮纸格的位置均通过光栅核对。[误配结果](evidence/v2/mismatch.txt) · [实测页宽、字距和格位](evidence/v3/print-proof.txt)
