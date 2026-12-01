@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P04",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_sequence": 84,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "G",
+  "title": "表计字节账",
+  "purpose": "研究整数遥测压缩的切换代价",
+  "main_user_action": "对比两种固定预测器与按块选择",
+  "core_mechanism": "有符号残差 ZigZag/ULEB128、选择符和尾块逐字节核算",
+  "inputs_outputs": "整数序列 → 可逆字节流、逐轨基线比",
+  "project_path": "gauge-pack--33bd978d--p04",
+  "status": "独立评审与复验中",
+  "review_candidate": "d07e750"
+}

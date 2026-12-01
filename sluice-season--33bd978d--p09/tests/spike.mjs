@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {start,step,audit} from '../engine.mjs';
+const level={water:3,cap:4,cistern:[4,0,0,0],spring:[3,0,0,0],needs:Array.from({length:4},()=>[0,0,0,0])};
+let s=start(level);
+assert.equal(s.dawnSpill,2);
+s=step(s,level,3,3);
+assert.equal(s.queue[0].due,4);
+assert.equal(s.stock[3],0);
+s=step(s,level,0,1);
+assert.equal(s.stock[0],5);
+assert.equal(s.stock[3],0);
+s=step(s,level);
+assert.equal(s.stock[3],3);
+assert.equal(audit(s),0);
+console.log('日 1 放丁 3 → 日 2、3 在途 → 日 4 到村 3。跨日库塘余水保留，溢 2，守恒差 0。');

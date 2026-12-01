@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P11",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_sequence": 91,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "G",
+  "title": "迟到事件工坊",
+  "purpose": "工程学习者研究事件时间聚合语义",
+  "main_user_action": "投递乱序事件、推进水位、保存恢复、查看输出订正",
+  "core_mechanism": "显式水位与允许延迟、窗口重发、迟到旁路和可重放快照",
+  "inputs_outputs": "带键事件日志 → 窗口增量、过迟事件及可重开的状态",
+  "project_path": "watermark-works--33bd978d--p11",
+  "status": "已登记，待开发波次"
+}

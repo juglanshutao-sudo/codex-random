@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P02",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_sequence": 82,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "F",
+  "title": "缺测频稳谱",
+  "purpose": "研究时钟频率观测缺口对 Allan 偏差的影响",
+  "main_user_action": "对比完整频率序列和三种缺失样本处理规则",
+  "core_mechanism": "按连续窗口计算重叠 Allan 偏差并与前值填充、压缩时间及完整真值对照",
+  "inputs_outputs": "带种子时钟序列和缺口模式 → 各尺度偏差、有效样本对数与反例",
+  "project_path": "gap-allan--33bd978d--p02",
+  "status": "独立评审与复验中",
+  "review_candidate": "634d290"
+}

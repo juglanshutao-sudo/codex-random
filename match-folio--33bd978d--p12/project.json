@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P12",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_sequence": 92,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "E",
+  "title": "名录对簿",
+  "purpose": "档案编辑核对两份拼写和字段不一致的名录",
+  "main_user_action": "训练成对字段比较模型、查看冲突和接受/驳回匹配",
+  "core_mechanism": "从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定",
+  "inputs_outputs": "两份 CSV 与独立标签 → 可改写核对表与可追溯决策",
+  "project_path": "match-folio--33bd978d--p12",
+  "status": "开发中"
+}

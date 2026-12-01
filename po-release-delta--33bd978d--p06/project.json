@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P06",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_sequence": 86,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "C",
+  "title": "译稿发布差分",
+  "purpose": "译者定位版本间新增的本地化退化",
+  "main_user_action": "比较同语种发布前后的 PO",
+  "core_mechanism": "上下文键、复数槽、模糊状态和 printf 参数绑定差分",
+  "inputs_outputs": "两版 PO → 逐条回归和改善",
+  "project_path": "po-release-delta--33bd978d--p06",
+  "status": "独立评审与复验中",
+  "review_candidate": "7d6d1e2"
+}
