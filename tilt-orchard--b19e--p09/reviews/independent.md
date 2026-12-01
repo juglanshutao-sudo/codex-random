@@ -1,0 +1,21 @@
+# Independent V1 review · Tilt Orchard
+
+Reviewer /root/p15. The assigned revision is 96e1fec. I wrote none of the game implementation. Goal: tilt the entire board, harvest the matching fruit and understand remaining moves on desktop and mobile.
+
+## Blind image reading, before source or design documents
+
+I opened desktop-v1.png, mobile-v1.png and harvest-v1.png as actual images. The large red apple and yellow pear are visually distinct from their smaller basket emblems. The dark board frame and illustrated hedges make board boundaries and obstacles readable. At desktop width I can read the task, four tilts left and a par of two without searching. Arrow buttons and keyboard/swipe copy sit alongside the board. The mobile shot places the whole board first; the remaining budget and tap arrows move below its bottom edge, still visible at the supplied height. At a shorter height I would need to scroll to recheck the budget. The first board alone does not illustrate whether a tilt slides one square or all the way. At completion the checked baskets and 3/3 counter communicate the outcome, and a season-complete message offers an atlas or replay. The final row of that taller board extends below the desktop image.
+
+## Executable assessment
+
+I unpacked `git archive 96e1fec tilt-orchard--b19e--p09` into a temporary directory so the author's screenshot tests wrote only there. I reviewed engine.mjs, app.mjs, levels, controls and save logic. On Linux I ran `node tests/engine.mjs` and `python3 tests/browser.py` on this checkout. Chromium 156.0.8078.79 completed all eight authored paths, forward/backward replay, undo, restart, reload, budget exhaustion, mobile swipe then tap, and atlas navigation without uncaught page errors. The engine test checked 15,236 directional transitions in total (independent clocked movement) and verified shortest lengths 2, 4, 5, 6, 8, 9, 11 and 13.
+
+I also served that checkout to a new Python Playwright session. I used two tabs in one browser context, a 320 × 568 touch context, native keyboard activation of replay controls, and an additional context where Storage.setItem throws. With storage unavailable, the first plot remained playable and the field message explained that the session could continue. The following fresh cases reproduced independently.
+
+| ID | Trigger and observation | Consequence and requested fix |
+| --- | --- | --- |
+| P09-R1 · significant | Open tabs A/B before playing. In A, press Left then Up. Its persisted best is LU. In the older B, open the atlas and select The Crooked Row. The shared best for plot 1 changes from LU to null. Reload A → atlas reports “0 of 8 harvested”. | Merely browsing an older second tab can erase a completed harvest and its route. Merge plot-scoped updates with fresh storage and preserve validated best routes across writers; avoid writing every locally cached plot when changing selection. Retest two tabs in both orders with progress on different plots. |
+| P09-R2 · keyboard | Win plot 1, open Replay harvest, focus Next tilt, press Space twice. The first activation advances to 1/2 and moves focus to BODY; the second Space leaves replay at 1/2. Each render replaces the focused button. Global arrow shortcuts work. | Native button users must navigate back to Next after each step. Preserve focus across redraws or update buttons in place; explicitly move focus when the last step disables Next. Test repeated native activation and returning focus after exiting replay. |
+| P09-R3 · small-screen information | At width 320 × height 568 the starter board runs from y=257.6 to 497.6; the remaining-tilts number begins at y=618.8 and the pad at y=633.3. At 390 × 844 both were visible. I played the 320px board with tilt buttons after scrolling. | A player swiping the visible board cannot see the budget change in this portrait viewport. Surface the remaining-turn count adjacent to the board at narrow sizes. Verify the HUD and board are visible together at 320 × 568 with no horizontal overflow. |
+
+Author for all findings: /root/p09. Verdict at V1: core puzzle movement and authored campaign pass; persistent progress loss needs a fix and independent recheck. R2 and R3 are smaller accessibility and playability issues. Assessment covers Chromium emulation and keyboard, with no physical mobile or screen-reader observation.

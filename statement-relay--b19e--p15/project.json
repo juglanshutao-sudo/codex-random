@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P15",
+  "slot": "P15",
+  "title": "Statement Relay",
+  "category": "C",
+  "project_path": "statement-relay--b19e--p15",
+  "owner": "/root/p15",
+  "purpose": "记账人员对多次下载的同一账户对账单去重并查找更正",
+  "main_user_action": "读取 OFX 交易标识与冲正链，跟踪哪些条目仍然有效",
+  "core_mechanism": "按账户和 FITID 解析 CORRECTFITID/CORRECTACTION，保留原始记录与替换删除因果",
+  "inputs_outputs": "OFX 报表→有效分录与可审计的重复、更正、矛盾链",
+  "distinct_from_related_projects": "transaction allocation projects split third-party bill amounts; this folds bank-issued correction events",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "bbb1325e8493e393270a10ff89ef70afe48b51d0",
+  "research": false,
+  "demo": "README.md"
+}

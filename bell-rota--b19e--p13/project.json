@@ -1,9 +1,35 @@
 {
-  "title":"Bell Rota","project_id":"P13","batch_id":"20261201-b19e74a3","category":"D",
-  "path":"bell-rota--b19e--p13","version":"V1","status":"V1 已验证，待独立审查",
-  "audience":"小型手铃合奏指挥与编配人员",
-  "core_mechanism":"按同时击铃建立手铃匹配，动态规划携带每只手的最后一击、最少换铃成本，回溯谱表或输出 Hall 不可行证书。",
-  "keywords":["handbell","rehearsal","dynamic programming","Hall witness","resource scheduling"],
-  "demo":"evidence/gallery.txt","run":"python bell_rota.py plan examples/gallery.json --format chart",
-  "evidence":["evidence/v0.txt","evidence/gallery-plan.json","evidence/crowded-certificate.json","evidence/v1-tests.txt"]
+  "title": "Bell Rota",
+  "project_id": "20261201-b19e74a3-P13",
+  "batch_id": "20261201-b19e74a3",
+  "category": "D",
+  "path": "bell-rota--b19e--p13",
+  "version": "V1",
+  "status": "审查中",
+  "audience": "小型手铃合奏指挥与编配人员",
+  "core_mechanism": "对交接、占手和休止窗口求受约束分配，报告不可行乐句",
+  "keywords": [
+    "handbell",
+    "rehearsal",
+    "dynamic programming",
+    "Hall witness",
+    "resource scheduling"
+  ],
+  "demo": "README.md",
+  "run": "python bell_rota.py plan examples/gallery.json --format chart",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/gallery-plan.json",
+    "evidence/crowded-certificate.json",
+    "evidence/v1-tests.txt"
+  ],
+  "slot": "P13",
+  "project_path": "bell-rota--b19e--p13",
+  "owner": "/root/p13",
+  "purpose": "为手铃编配人员生成可排练的换铃方案",
+  "main_user_action": "将带时间的音符和有限演奏者排为每只手的任务",
+  "inputs_outputs": "音高时刻、手和换铃耗时→换铃谱、失败时段",
+  "distinct_from_related_projects": "orpheum 分配演员，本项对有左右手的持铃状态和同一时刻的音建立排练谱",
+  "v1_source_commit": "be01b75923d3fe90c6a142e35e0cda2845452d18",
+  "research": false
 }
