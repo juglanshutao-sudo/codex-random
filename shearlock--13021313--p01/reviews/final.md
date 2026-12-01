@@ -1,0 +1,5 @@
+# Independent release recheck
+
+Reviewer /root, archival copy of 7a2236b6f8a6f269f160ff487b861d07cd2a2441. Reran the original counterexample: `python -B beam.py --case 1e8 32` exits 2 with “nonpositive or nonfinite external work” and emits no result. At 1e6 the same command identifies the 0.0157 work discrepancy above tolerance, also exiting 2. Seven test groups in checks.py passed. This closes the earlier release issue.
+
+Regenerated results/graded.csv into a new file with `OPENBLAS_NUM_THREADS=1 python -B grade.py --output ...` and verified all bytes against the recorded file. Independent Fraction-based virtual-work check: from the clamped end accumulate each element length h and centroid moment arm m, sum h/S+h*m²/K where K=B or B+Sh²/12. On all 30 rows the maximum relative difference to measured compliance was 5.445e-11. At aspect 100 the reversed arrays gave full-integration continuum ratios 0.05500755 and 0.00840923; both midpoint ratios were 0.99305610. Pass within the published static 1-D beam scope. Literature and methods reports are in the same directory.
