@@ -12,7 +12,7 @@ import sys
 
 from quantities import Fault, Quantity, TEMP, UNITS, Unit, ZERO, calculate, dimension
 
-LEX = re.compile(r"(?P<space>[ \t]+)|(?P<num>(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)|(?P<name>[a-zA-Z_][a-zA-Z_0-9]*)|(?P<op>->|[+*/^()=\[\]-])|(?P<comment>\#.*)|(?P<bad>.)")
+LEX = re.compile(r"(?P<space>[ \t]+)|(?P<num>(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)|(?P<name>[a-zA-Z_][a-zA-Z_0-9]*)|(?P<op>->|==|[+*/^()=\[\]-])|(?P<comment>\#.*)|(?P<bad>.)")
 PRECEDENCE = {"+": 10, "-": 10, "*": 20, "/": 20, "^": 40}
 
 
@@ -210,8 +210,20 @@ class Line:
             self.expect("")
             self.variables[name.text] = q
             return
+        if cmd.text == "assert":
+            left = self.expression()
+            operator = self.expect("==")
+            right = self.expression()
+            self.expect("")
+            if left.dims != right.dims:
+                raise Diagnostic(operator, "E_DIM", f"cannot compare {left.kind()} with {right.kind()}")
+            if left.point != right.point:
+                raise Diagnostic(operator, "E_AFFINE", f"cannot compare {left.kind()} with {right.kind()}")
+            if left.n != right.n:
+                raise Diagnostic(operator, "E_ASSERT", f"unequal canonical values: {left.n} and {right.n}")
+            return
         if cmd.text != "show":
-            raise Diagnostic(cmd, "E_SYNTAX", "begin a statement with 'let' or 'show'")
+            raise Diagnostic(cmd, "E_SYNTAX", "begin a statement with 'let', 'assert' or 'show'")
         start = self.here.start
         q = self.expression()
         label = self.source[start:self.items[self.i - 1].end]

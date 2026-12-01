@@ -69,3 +69,9 @@ examples/bad-load.uf:4:19: E_AFFINE: adding two temperature points depends on th
 运行 `./verify.sh` 会重做 V0 小试和 V1 回归测试，将样例输出与存档逐字对比，并用独立十进制换算读取 JSON 验算五个物理量。测试包括 120 组跨温标输入、运算优先级、错误跨度以及 stdin 与文件入口的一致性。可核查 [立项与参照](docs/charter.md)、[工程输入](examples/tankless.uf)、[参考计算](evidence/compare.py)、[V1 对照数值](evidence/reference.txt) 和 [失败示例的输出](evidence/bad-load.txt)。
 
 工程输入取自公开指南所载数值事实，公式、示例程序和测试为本项目编写。未复制原指南的表格、图片或整段文字。
+
+## 将工程算例的预期写进程序
+
+在源文件中写入 `assert degC(0) == degF(32)`，程序会先检查量纲及温度种类，再用精确有理数比较两边的 SI 值。断言失败时，报错位置指向 `==`，已有的 `show` 也不会留下部分输出。此语句适合单位换算和物理不变量；测量误差的容差需要使用者单独定义。已有脚本中名为 `assert` 的变量仍能在表达式中使用。
+
+`python3 unit_forge.py examples/acceptance.uf` 会核对体积、温标零点和温升，再输出半分钟的流量积分。[可运行程序](examples/acceptance.uf) · [输出](evidence/v3-contract.txt) · [修订记录](docs/iterations.md)
