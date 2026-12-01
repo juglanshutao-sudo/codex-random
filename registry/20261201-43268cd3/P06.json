@@ -20,11 +20,13 @@
   ],
   "project_path": "exif-frames--4326--p06",
   "work_branch": "batch/20261201-43268cd3",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-01T18:13:11.828221+00:00",
+  "status": "core_verified",
+  "last_material_progress_at": "2026-12-01T18:19:14.384182+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "负责人核心验证",
+  "blocker_or_next_action": "8种 EXIF 取向、样例照片与像素 oracle；独立评审和修正。",
   "risks": "像素与边界差一、变轴后非方形尺寸",
   "uncertainty": "镜像和旋转复合是否能无损往返",
-  "validation": "八取向非方图、独立图像库和标注回读"
+  "validation": "八取向非方图、独立图像库和标注回读",
+  "evidence_commit": "a2e229da7166c0416aa92012b2e79c8ab7234469",
+  "status_based_on": "c8f9441052031e701192d9b051d15a5377974bea"
 }
