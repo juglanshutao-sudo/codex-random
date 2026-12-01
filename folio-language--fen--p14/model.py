@@ -22,21 +22,22 @@ def digest(text):
 
 def documents(path):
     docs = []
-    for number, raw in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
-        if not raw.strip():
-            continue
-        try:
-            row = json.loads(raw)
-            if not isinstance(row, dict) or not isinstance(row.get('id'), str) or not row['id'].strip():
-                raise ValueError('a nonempty document id is required')
-            if not label_ok(row.get('lang')):
-                raise ValueError('invalid language tag')
-            passages = row.get('passages')
-            if not isinstance(passages, list) or not passages or not all(isinstance(p, str) and normalized(p) for p in passages):
-                raise ValueError('expected a nonempty list of nonblank passages')
-            docs.append(row)
-        except ValueError as error:
-            raise ValueError(f'{path}, line {number}: {error}') from None
+    with path.open(encoding='utf-8', newline='\n') as stream:
+        for number, raw in enumerate(stream, 1):
+            if not raw.strip():
+                continue
+            try:
+                row = json.loads(raw)
+                if not isinstance(row, dict) or not isinstance(row.get('id'), str) or not row['id'].strip():
+                    raise ValueError('a nonempty document id is required')
+                if not label_ok(row.get('lang')):
+                    raise ValueError('invalid language tag')
+                passages = row.get('passages')
+                if not isinstance(passages, list) or not passages or not all(isinstance(p, str) and normalized(p) for p in passages):
+                    raise ValueError('expected a nonempty list of nonblank passages')
+                docs.append(row)
+            except ValueError as error:
+                raise ValueError(f'{path}, line {number}: {error}') from None
     if not docs:
         raise ValueError(f'{path}: empty document set')
     return docs
@@ -108,6 +109,7 @@ class Detector:
 
 
 def rejection(score, rule):
+    rule = rule.get('by_language', {}).get(score['best'], rule)
     reasons = []
     if score['letters'] < rule['min_letters']:
         reasons.append('short')
@@ -122,7 +124,7 @@ def scored(detector, docs):
     return [(d['id'], d['lang'], detector.score(p)) for d in docs for p in d['passages']]
 
 
-def calibrate(rows, labels, precision):
+def calibrate(rows, labels, precision, policy='pooled'):
     if not (0 < precision <= 1):
         raise ValueError('target precision must lie in (0, 1]')
     observed = {gold for _, gold, _ in rows}
@@ -132,6 +134,35 @@ def calibrate(rows, labels, precision):
         raise ValueError('include und or mul calibration examples for abstention')
     if observed - set(labels) - {'und', 'mul'}:
         raise ValueError('untrained calibration language: use und for unsupported languages')
+    common = best_rule(rows, precision)
+    if common is None:
+        raise ValueError('no candidate rule meets target precision with a nonempty accepted set')
+    if policy == 'pooled':
+        return common
+
+    # A per-winner gate needs evidence for correct and incorrect predictions in
+    # independent documents. Sparse groups inherit the common calibration.
+    overrides = {}
+    for lang in sorted(labels):
+        group = [(doc, gold, s) for doc, gold, s in rows if s['best'] == lang]
+        hits = {doc for doc, gold, _ in group if gold == lang}
+        misses = {doc for doc, gold, _ in group if gold != lang}
+        if len(hits) < 3 or len(misses) < 2:
+            continue
+        candidate = best_rule(group, precision)
+        if candidate is not None:
+            overrides[lang] = candidate
+    if overrides:
+        extended = {**common, 'by_language': overrides}
+        before = measured(rows, common, labels)
+        after = measured(rows, extended, labels)
+        if ((after['precision_accepted'] or 0) >= precision
+                and after['correct_accepted'] > before['correct_accepted']):
+            return extended
+    return common
+
+
+def best_rule(rows, precision):
     winner, chosen = None, None
     for letters, margin, ceiling in product((4, 8, 12, 16, 24), (0, .05, .125, .25, .5, .75, 1, 1.25, 1.5, 2),
                                              (3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8)):
@@ -144,8 +175,6 @@ def calibrate(rows, labels, precision):
             rank = (correct, correct - len(kept), -letters, -margin, ceiling)
             if winner is None or rank > winner:
                 winner, chosen = rank, rule
-    if chosen is None:
-        raise ValueError('no candidate rule meets target precision with a nonempty accepted set')
     return chosen
 
 

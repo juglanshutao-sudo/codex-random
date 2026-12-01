@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P14",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "分段语种校订 · folio-language",
+  "category": "E",
+  "directory": "folio-language--fen--p14",
+  "purpose": "维护多语料的编辑",
+  "core_mechanism": "平滑字符语言模型按段计算交叉熵，校准拒答并跟踪人工覆盖",
+  "inputs_outputs": "按语言标记文本、段落 → 可审阅语言标签及证据",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "0691e3a",
+  "run": "python3 folio.py --help",
+  "demo": "evidence/catalog-v1.json",
+  "exploratory": false
+}

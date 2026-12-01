@@ -34,9 +34,10 @@ def train(args):
     used = ledger(held, ledger(data))
     tables = fit(data)
     rows = scored(Detector(tables), held)
-    rule = calibrate(rows, tables, args.precision)
+    rule = calibrate(rows, tables, args.precision, args.policy)
     report = measured(rows, rule, tables)
-    model = {'schema': 'folio-model/1', 'tables': tables, 'seen': used, 'rule': rule,
+    schema = 'folio-model/2' if 'by_language' in rule else 'folio-model/1'
+    model = {'schema': schema, 'tables': tables, 'seen': used, 'rule': rule,
              'precision_target': args.precision, 'calibration': report}
     identity = digest(packed(model))
     with new_artifact(args.model) as stage:
@@ -49,7 +50,7 @@ def restore(path):
     if not isinstance(blob, dict) or not isinstance(blob.get('model'), dict):
         raise ValueError('invalid model envelope')
     model = blob['model']
-    if model.get('schema') != 'folio-model/1' or blob.get('sha256') != digest(packed(model)):
+    if model.get('schema') not in ('folio-model/1', 'folio-model/2') or blob.get('sha256') != digest(packed(model)):
         raise ValueError('unsupported model or checksum mismatch')
     return model, blob['sha256']
 
@@ -97,6 +98,8 @@ def review(args):
         for count, (start, end, segment) in enumerate(paragraphs(source), 1):
             score = detector.score(segment)
             score['reasons'] = rejection(score, model['rule'])
+            selected = model['rule'].get('by_language', {}).get(score['best'], model['rule'])
+            score['applied_rule'] = {k: selected[k] for k in ('min_letters', 'min_margin', 'max_bits')}
             suggestion = None if score['reasons'] else score['best']
             db.execute('INSERT INTO segments VALUES (?,?,?,?,?,?)',
                        (count, start, end, segment, packed(score), suggestion))
@@ -161,6 +164,8 @@ def main():
         for key in files:
             cli.add_argument(key, type=Path)
         if cmd == 'train':
+            cli.add_argument('--policy', choices=('per-language', 'pooled'), default='pooled',
+                             help='learn one shared gate (default) or permit supported per-winner gates')
             cli.add_argument('--precision', type=float, default=.95, help='minimum observed calibration precision (default .95)')
         if cmd == 'show':
             cli.add_argument('--segment', type=int, help='single segment number, starting at 1')
