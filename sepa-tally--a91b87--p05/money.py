@@ -3,7 +3,6 @@ import re
 
 
 def cents(value, *, transfer=False):
-    value = value.strip()
     if not re.fullmatch(r'\+?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)', value):
         raise ValueError('expected a non-negative decimal without grouping or exponent')
     integer, _, fraction = value.lstrip('+').partition('.')

@@ -77,6 +77,12 @@ class CliTests(unittest.TestCase):
         data = report(BALANCED.replace('>0.10<','>999999999.99<'), 1)
         self.assertEqual(data['group']['measured_eur'], '1000000033.70')
 
+    def test_only_xml_whitespace_is_collapsed_in_amounts(self):
+        data = report(BALANCED.replace('>0.10<', '> 0.10 <'), 1)
+        self.assertIsNone(data['batches'][0]['transfers'][0]['amount_eur'])
+        valid = report(BALANCED.replace('>0.10<', '>&#x9;0.10&#xA;<'), 0)
+        self.assertEqual(valid['group']['measured_eur'], '33.81')
+
     def test_namespace_prefix_does_not_change_results(self):
         from xml.etree import ElementTree
         prefixed = ElementTree.tostring(ElementTree.fromstring(BALANCED))

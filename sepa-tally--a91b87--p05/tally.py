@@ -42,7 +42,7 @@ def required(parent, name):
 def scalar(node):
     if len(node):
         raise ValueError('expected a scalar value without child elements')
-    return (node.text or '').strip()
+    return (node.text or '').strip(' \t\n\r')
 
 
 def parse_count(value):
