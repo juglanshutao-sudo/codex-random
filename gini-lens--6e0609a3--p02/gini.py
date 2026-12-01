@@ -31,7 +31,7 @@ def fraction(numerator, denominator):
     return np.divide(numerator, denominator, out=np.zeros_like(numerator), where=denominator != 0)
 
 
-def estimate(samples):
+def _delete_estimates(samples):
     """One row per independent draw. The explicit zero convention is applied here.
 
     The study's primary comparison masks rows with fewer than 2 positives.
@@ -63,5 +63,26 @@ def estimate(samples):
         j = np.arange(1, n - 1)
         pair_sum = (np.diff(survivors, axis=1) * j * (n-1-j)).sum(axis=1)
         deleted[rescale, -1] = pair_sum / ((n-1)*survivors.sum(axis=1))
+    return raw, deleted
+
+
+def estimate(samples):
+    raw, deleted = _delete_estimates(samples)
+    n = deleted.shape[1]
     jackknife = n*raw - (n-1)*deleted.mean(axis=1)
     return np.column_stack((raw, raw*n/(n-1), jackknife))
+
+def explain_deletions(values):
+    """Attribute delete-one changes to original rows. A zero total has no ordinary Gini."""
+    raw, deleted = _delete_estimates([values])
+    n = len(values)
+    positives = sum(value > 0 for value in values)
+    result = [None] * n
+    for rank, original in enumerate(np.argsort(values, kind="stable")):
+        available = positives > int(values[original] > 0)
+        without = float(deleted[0, rank]) if available else None
+        result[original] = dict(row=int(original+1), income=float(values[original]),
+                                gini_without=without,
+                                change=float(without-raw[0]) if available else None,
+                                pseudovalue=float(n*raw[0]-(n-1)*without) if available else None)
+    return result

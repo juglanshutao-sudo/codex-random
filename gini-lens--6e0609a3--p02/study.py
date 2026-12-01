@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import NormalDist
 
 import numpy as np
-from gini import LAWS, METHODS, estimate, fraction, truth
+from gini import LAWS, METHODS, estimate, fraction, truth, explain_deletions
 
 SIZES = (8, 32, 128)
 SEED = 20261201
@@ -161,6 +161,8 @@ def main():
     study.add_argument("--seed",type=int,default=SEED)
     inspect = commands.add_parser("sample",help="study one row of household incomes")
     inspect.add_argument("values",nargs="+",type=float)
+    inspect.add_argument("--influence", action="store_true",
+                         help="include each household's delete-one estimate and pseudovalue")
     args = parser.parse_args()
     if args.command == "run":
         if args.repeats < 100 or args.seed<0:
@@ -173,10 +175,13 @@ def main():
         except ValueError as err:
             parser.error(str(err))
         count = int((x>0).sum())
-        print(json.dumps(dict(positive_count=count,primary_comparable=count>=2,
+        report = dict(positive_count=count,primary_comparable=count>=2,
                    ordinary={m:(float(v) if count >= (2 if m=="jackknife" else 1) else None)
                              for m,v in zip(METHODS,y)},
-                   all_zero_equals_zero={m:float(v) for m,v in zip(METHODS,y)}),indent=2))
+                   all_zero_equals_zero={m:float(v) for m,v in zip(METHODS,y)})
+        if args.influence:
+            report["households"] = explain_deletions(args.values)
+        print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":
     main()

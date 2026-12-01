@@ -42,6 +42,18 @@ class EstimatorTests(unittest.TestCase):
         assert_allclose(estimate(np.array([[0.,0.,0.,3.]]))[0], [.75,1.,1.5])
         assert_allclose(estimate(np.zeros((1,8))), 0.)
 
+    def test_household_influence_preserves_input_order_and_zero_domain(self):
+        from gini import explain_deletions
+        values = [3., 0., 1., 3.]
+        rows = explain_deletions(values)
+        for i, row in enumerate(rows):
+            remaining = np.delete(values, i)
+            self.assertEqual(row["row"], i+1)
+            self.assertAlmostEqual(row["gini_without"], brute(remaining))
+        self.assertAlmostEqual(np.mean([row["pseudovalue"] for row in rows]),
+                               estimate([values])[0, 2])
+        self.assertIsNone(explain_deletions([0, 1])[1]["pseudovalue"])
+
     def test_reject_unsupported_sample(self):
         for bad in ([[1]], [[1,-1]], [[1,float('nan')]], [[0,float('inf')]], [1,2]):
             with self.assertRaises(ValueError):
