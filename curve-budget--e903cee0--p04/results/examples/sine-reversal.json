@@ -1,0 +1,78 @@
+{
+  "budget": 8,
+  "family": "sine",
+  "factor": 2,
+  "phase": 0,
+  "peaks": [],
+  "camera": [
+    96,
+    40
+  ],
+  "indices": {
+    "uniform": [
+      0,
+      37,
+      73,
+      110,
+      146,
+      183,
+      219,
+      256
+    ],
+    "extrema": [
+      0,
+      32,
+      85,
+      96,
+      160,
+      171,
+      224,
+      256
+    ],
+    "lttb": [
+      0,
+      32,
+      85,
+      107,
+      156,
+      212,
+      232,
+      256
+    ]
+  },
+  "scores": [
+    {
+      "family": "sine",
+      "factor": 2,
+      "phase": 0,
+      "budget": 8,
+      "method": "uniform",
+      "events": 0,
+      "retained": null,
+      "rmse": 0.19774530944902638,
+      "pixel_loss": 0.8277027027027027
+    },
+    {
+      "family": "sine",
+      "factor": 2,
+      "phase": 0,
+      "budget": 8,
+      "method": "extrema",
+      "events": 0,
+      "retained": null,
+      "rmse": 0.15027035069976216,
+      "pixel_loss": 0.8801261829652997
+    },
+    {
+      "family": "sine",
+      "factor": 2,
+      "phase": 0,
+      "budget": 8,
+      "method": "lttb",
+      "events": 0,
+      "retained": null,
+      "rmse": 0.15832631849983567,
+      "pixel_loss": 0.8488745980707395
+    }
+  ]
+}
