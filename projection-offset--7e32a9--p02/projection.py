@@ -1,6 +1,8 @@
 """Compare cyclic projections to Dykstra on 2D linear inequalities."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from decimal import Decimal
+from fractions import Fraction
 from itertools import combinations
 import json
 import math
@@ -15,16 +17,18 @@ class Halfspace:
     a: float
     b: float
     c: float
+    exact: tuple[Fraction, Fraction, Fraction] = field(init=False, repr=False)
 
     def __post_init__(self):
-        if any(isinstance(value, bool) or not isinstance(value, (int, float))
+        if any(isinstance(value, bool) or not isinstance(value, (int, float, Decimal))
                or not math.isfinite(value) for value in (self.a, self.b, self.c)):
             raise ValueError("halfspace coefficients must be finite numbers")
+        object.__setattr__(self, "exact", tuple(Fraction(v) for v in (self.a, self.b, self.c)))
         norm = math.hypot(self.a, self.b)
         if norm == 0 or not math.isfinite(norm):
             raise ValueError("halfspace normal must have finite nonzero norm")
         for name in ("a", "b", "c"):
-            normalized = getattr(self, name) / norm
+            normalized = float(getattr(self, name)) / norm
             if not math.isfinite(normalized):
                 raise ValueError("halfspace is outside the supported numeric range")
             object.__setattr__(self, name, normalized)
@@ -33,31 +37,42 @@ class Halfspace:
         x, y = point
         return math.fsum((self.a * x, self.b * y, -self.c))
 
-    def foot(self, point):
-        x, y = point
-        offset = self.residual(point)
-        return x - offset * self.a, y - offset * self.b
-
-
 def violation(point, constraints):
     return max((0.0, *(plane.residual(point) for plane in constraints)))
 
 
-def exact_point(target, constraints, *, feasibility_tol=1e-10):
-    """Enumerate intended analytic active sets with binary64 arithmetic."""
-    if violation(target, constraints) == 0:
-        return target
-    candidates = [plane.foot(target) for plane in constraints]
-    for first, second in combinations(constraints, 2):
-        det = first.a * second.b - first.b * second.a
-        if det == 0:
+def exactly_feasible(point, constraints):
+    x, y = point
+    return all(a * x + b * y <= c for a, b, c in constraints)
+
+
+def exact_projection(target, constraints):
+    """Enumerate zero, one, or two independent active normals using rationals."""
+    tx, ty = (Fraction(value) for value in target)
+    if exactly_feasible((tx, ty), constraints):
+        return (tx, ty), []
+    for i, (a, b, c) in enumerate(constraints):
+        multiplier = (a * tx + b * ty - c) / (a * a + b * b)
+        point = tx - multiplier * a, ty - multiplier * b
+        if multiplier >= 0 and exactly_feasible(point, constraints):
+            return point, [(i, multiplier)]
+    for (i, (a, b, c)), (j, (d, e, f)) in combinations(enumerate(constraints), 2):
+        determinant = a * e - b * d
+        if determinant == 0:
             continue
-        x = (first.c * second.b - first.b * second.c) / det
-        y = (first.a * second.c - first.c * second.a) / det
-        if math.isfinite(x) and math.isfinite(y):
-            candidates.append((x, y))
-    feasible = (point for point in candidates if violation(point, constraints) <= feasibility_tol)
-    return min(feasible, key=lambda point: math.dist(point, target), default=None)
+        x = (c * e - b * f) / determinant
+        y = (a * f - c * d) / determinant
+        dx, dy = tx - x, ty - y
+        first = (dx * e - dy * d) / determinant
+        second = (a * dy - b * dx) / determinant
+        if min(first, second) >= 0 and exactly_feasible((x, y), constraints):
+            return (x, y), [(i, first), (j, second)]
+    return None
+
+
+def exact_point(target, constraints):
+    solution = exact_projection(target, [plane.exact for plane in constraints])
+    return None if solution is None else tuple(map(float, solution[0]))
 
 
 def project(target, constraints, method, *, sweeps=250, tolerance=1e-8):
@@ -68,6 +83,7 @@ def project(target, constraints, method, *, sweeps=250, tolerance=1e-8):
         raise ValueError("use a positive sweep budget and a finite positive tolerance")
     corrected = method == "dykstra"
     multipliers = [0.0] * len(constraints)
+    target = tuple(map(float, target))
     x, y = target
     rows = []
     status = "budget_exhausted"
@@ -77,8 +93,8 @@ def project(target, constraints, method, *, sweeps=250, tolerance=1e-8):
         residual = violation(point, constraints)
         row = dict(sweep=sweep, point=point, objective=objective, violation=residual)
         if corrected:
-            # q = A^T lambda. For lambda >= 0 this gives a dual lower bound
-            # even when the primal iterate has yet to satisfy all inequalities.
+            # This surrogate uses normalized binary64 coefficients. The exact
+            # original problem has a separate reference certificate.
             qx = math.fsum(lam * p.a for lam, p in zip(multipliers, constraints))
             qy = math.fsum(lam * p.b for lam, p in zip(multipliers, constraints))
             dual = math.fsum(lam * p.residual(target) for lam, p in zip(multipliers, constraints))
@@ -86,14 +102,14 @@ def project(target, constraints, method, *, sweeps=250, tolerance=1e-8):
             stationarity = math.hypot(x - target[0] + qx, y - target[1] + qy)
             complementarity = math.fsum(abs(lam * p.residual(point))
                                         for lam, p in zip(multipliers, constraints))
-            row.update(dual_lower_bound=dual, certificate_gap=abs(objective - dual),
+            row.update(surrogate_dual_objective=dual, surrogate_objective_minus_dual=objective - dual,
                        stationarity=stationarity, complementarity=complementarity)
         rows.append(row)
         if residual <= tolerance:
             if not corrected:
-                status = "feasible"
+                status = "feasibility_tolerance_met"
                 break
-            if max(stationarity, complementarity, row["certificate_gap"]) <= tolerance:
+            if max(stationarity, complementarity, abs(row["surrogate_objective_minus_dual"])) <= tolerance:
                 status = "kkt_tolerance_met"
                 break
         if sweep == sweeps:
@@ -110,17 +126,36 @@ def project(target, constraints, method, *, sweeps=250, tolerance=1e-8):
 
 
 def compare(target, constraints, *, sweeps=250, tolerance=1e-8):
-    reference = exact_point(target, constraints)
+    exact_constraints = [plane.exact for plane in constraints]
+    exact_target = tuple(Fraction(value) for value in target)
+    solution = exact_projection(exact_target, exact_constraints)
+    reference = None
+    certificate = None
+    if solution is not None:
+        point, active = solution
+        reference = tuple(map(float, point))
+        objective = sum((p - t) ** 2 for p, t in zip(point, exact_target)) / 2
+        certificate = dict(point=list(map(str, point)), objective=str(objective),
+                           multipliers=[[index, str(value)] for index, value in active])
     runs = [project(target, constraints, method, sweeps=sweeps, tolerance=tolerance)
             for method in ("cyclic", "dykstra")]
     for run in runs:
-        run["reference_point_error"] = None if reference is None else math.dist(run["point"], reference)
-        run["objective_difference"] = (
-            None if reference is None
-            else run["trace"][-1]["objective"] - 0.5 * math.dist(target, reference) ** 2
-        )
-    return dict(target=target, constraints=[[p.a, p.b, p.c] for p in constraints],
-                parameters=dict(sweeps=sweeps, tolerance=tolerance), reference=reference, runs=runs)
+        run["exactly_feasible"] = exactly_feasible(tuple(map(Fraction, run["point"])), exact_constraints)
+        run["reference_point_error"] = None
+        run["objective_difference"] = None
+        if solution is not None:
+            run["reference_point_error"] = math.sqrt(sum(
+                (Fraction(value) - exact) ** 2 for value, exact in zip(run["point"], point)
+            ))
+            run["objective_difference"] = float(sum(
+                (Fraction(value) - exact) ** 2 for value, exact in zip(run["point"], exact_target)
+            ) / 2 - objective)
+    return dict(target=tuple(map(float, target)), constraints=[[p.a, p.b, p.c] for p in constraints],
+                exact_problem=dict(target=list(map(str, exact_target)),
+                                   constraints=[list(map(str, row)) for row in exact_constraints]),
+                parameters=dict(sweeps=sweeps, tolerance=tolerance), reference=reference,
+                reference_status="nearest_point" if solution is not None else "empty_intersection",
+                reference_certificate=certificate, runs=runs)
 
 
 def fixtures():
@@ -148,6 +183,20 @@ def fixtures():
     yield "inconsistent", (0, 0), [Halfspace(1, 0, 0), Halfspace(-1, 0, -1)]
 
 
+    box = [(1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (2, 0, 2)]
+    triangle = [(-1, 0, 0), (0, -1, 0), (1, 1, 2)]
+    geometries = [
+        ("box-corner", (3, -4), box),
+        ("triangle-edge", (2, 1), triangle),
+        ("line", (1, 3), [(1, 0, 0), (-1, 0, 0)]),
+        ("point", (-1, 2), [(-1, 0, 0), (0, -1, 0), (1, 1, 0)]),
+        ("interior", (0.5, 0.5), triangle),
+        ("empty-triangle", (0, 0), [(-1, 0, 0), (0, -1, 0), (1, 1, -1)]),
+    ]
+    for name, target, rows in geometries:
+        yield f"geometry-{name}", target, [Halfspace(*row) for row in rows]
+
+
 def experiment(sweeps, tolerance):
     reports = [
         dict(case=name, **compare(target, constraints, sweeps=sweeps, tolerance=tolerance))
@@ -166,18 +215,19 @@ def experiment(sweeps, tolerance):
         finding = "supported_within_registered_cases"
     else:
         finding = "refuted_within_registered_cases"
-    return dict(finding=finding, well_conditioned=len(well_conditioned),
+    holdouts = sum(row["case"].startswith("geometry-") for row in reports)
+    return dict(finding=finding, well_conditioned=len(well_conditioned), geometric_holdouts=holdouts,
                 dykstra_successes=corrected_success, cyclic_counterexamples=plain_counterexamples,
                 cases=reports)
 
 
 def load_problem(source):
     raw = sys.stdin.read() if source == "-" else Path(source).read_text(encoding="utf-8")
-    payload = json.loads(raw)
+    payload = json.loads(raw, parse_float=Decimal)
     target = payload["target"]
     constraints = payload["constraints"]
     if not isinstance(target, list) or len(target) != 2 or any(
-        isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)
+        isinstance(value, bool) or not isinstance(value, (int, float, Decimal)) or not math.isfinite(value)
         for value in target
     ):
         raise ValueError("target must be a pair of finite numbers")

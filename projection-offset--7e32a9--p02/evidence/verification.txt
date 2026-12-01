@@ -1,18 +1,22 @@
+test_cli_preserves_decimal_gap_below_binary64_resolution (test_projection.ProjectionTests.test_cli_preserves_decimal_gap_below_binary64_resolution) ... ok
 test_cli_reads_problem_writes_json_and_reports_bad_input (test_projection.ProjectionTests.test_cli_reads_problem_writes_json_and_reports_bad_input) ... ok
 test_conflict_and_budget (test_projection.ProjectionTests.test_conflict_and_budget) ... ok
 test_feasibility_is_distinct_from_nearest (test_projection.ProjectionTests.test_feasibility_is_distinct_from_nearest) ... ok
 test_feasible_and_unbounded_inputs (test_projection.ProjectionTests.test_feasible_and_unbounded_inputs) ... ok
+test_near_contradiction_is_not_reference_feasible (test_projection.ProjectionTests.test_near_contradiction_is_not_reference_feasible) ... ok
 test_rejects_nonfinite_and_zero_normal (test_projection.ProjectionTests.test_rejects_nonfinite_and_zero_normal) ... ok
+test_varied_geometry_and_independently_checkable_certificates (test_projection.ProjectionTests.test_varied_geometry_and_independently_checkable_certificates) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.106s
+Ran 8 tests in 0.131s
 
 OK
 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
-Replay byte-identical 75c42f0ab5ad35b27cf2b1ffcd9e2b6dc04540254947018d7a9d2ed74232ccb5 benchmark.json
-Replay byte-identical 52e315d6a4c464bce7a508cf80659292ffd86ef32ca922167b36c4aa17c2a56c hand.json
-15 cases; Dykstra 11/11 well-conditioned successes; 11 cyclic counterexamples
-2058dccb05dbb0bf7fd77c4f08f5eba4d0c68019075507e7342e901d1452151a projection.py
-c16ef2f42d5f733b7765bc7b8e60a82b509866552e603482be97cc5975d1a234 test_projection.py
-b8a580d6c1fb4110809af85df8401128ac4c6765d529caf6bacc0aa944265884 DESIGN.md
+Benchmark and hand replay byte-identical within this environment.
+21 cases; 11/11 registered Dykstra successes; 11 cyclic counterexamples; six holdouts
+2d2d27c9b726302f7aa99cb2046df22d298a355e2233f33053f0803e12ff85df projection.py
+f6022627ba2df5e6b09d8279aaade1feaa8def6adf8b07f1edd01c808eaad825 test_projection.py
+d7b41b7714b32aaa14d873eef0b98df61e5e99484584b42423826bfad23d8da0 DESIGN.md
 d4922dee17485378809ab400b02966dc450e7a07d73cc9a882be5587025dd024 example.json
+3717566264c54a4b4d3cc96b233d75fa6c6faf3340a1b255ccc293a40558d16b evidence/benchmark.json
+c060192ff67f5ec731f360da4cd7db47ea3e78a0e135cffecc087622ce171399 evidence/hand.json
