@@ -1,0 +1,218 @@
+{
+  "format": "pocket-link-map/1",
+  "base": 257,
+  "size": 34,
+  "sha256": "741dfbcae79e6932490ac81562d9ed31fbea4f93d41b7cc9f2d4a2d898d93eae",
+  "sections": [
+    {
+      "object": "driver",
+      "section": ".text",
+      "align": 4,
+      "address": 260,
+      "image_offset": 3,
+      "size": 8,
+      "padding_before": 3
+    },
+    {
+      "object": "fallback",
+      "section": ".text",
+      "align": 8,
+      "address": 272,
+      "image_offset": 15,
+      "size": 5,
+      "padding_before": 4
+    },
+    {
+      "object": "override",
+      "section": ".text",
+      "align": 4,
+      "address": 280,
+      "image_offset": 23,
+      "size": 4,
+      "padding_before": 3
+    },
+    {
+      "object": "driver",
+      "section": ".rodata",
+      "align": 4,
+      "address": 284,
+      "image_offset": 27,
+      "size": 2,
+      "padding_before": 0
+    },
+    {
+      "object": "fallback",
+      "section": ".data",
+      "align": 4,
+      "address": 288,
+      "image_offset": 31,
+      "size": 3,
+      "padding_before": 2
+    }
+  ],
+  "symbols": [
+    {
+      "object": "driver",
+      "name": "start",
+      "binding": "strong",
+      "section": ".text",
+      "offset": 0,
+      "address": 260,
+      "selected": true
+    },
+    {
+      "object": "driver",
+      "name": "cell",
+      "binding": "local",
+      "section": ".rodata",
+      "offset": 1,
+      "address": 285,
+      "selected": true
+    },
+    {
+      "object": "fallback",
+      "name": "handler",
+      "binding": "weak",
+      "section": ".text",
+      "offset": 2,
+      "address": 274,
+      "selected": false
+    },
+    {
+      "object": "fallback",
+      "name": "flag",
+      "binding": "strong",
+      "section": ".data",
+      "offset": 0,
+      "address": 288,
+      "selected": true
+    },
+    {
+      "object": "fallback",
+      "name": "cell",
+      "binding": "local",
+      "section": ".data",
+      "offset": 2,
+      "address": 290,
+      "selected": true
+    },
+    {
+      "object": "override",
+      "name": "handler",
+      "binding": "strong",
+      "section": ".text",
+      "offset": 0,
+      "address": 280,
+      "selected": true
+    },
+    {
+      "object": "override",
+      "name": "cell",
+      "binding": "local",
+      "section": ".text",
+      "offset": 3,
+      "address": 283,
+      "selected": true
+    }
+  ],
+  "patches": [
+    {
+      "object": "driver",
+      "section": ".text",
+      "offset": 1,
+      "type": "ABS16",
+      "symbol": "handler",
+      "bound_object": "override",
+      "S": 280,
+      "A": 1,
+      "P": 261,
+      "value": 281,
+      "before": "0000",
+      "written": "1901"
+    },
+    {
+      "object": "driver",
+      "section": ".text",
+      "offset": 4,
+      "type": "PC8",
+      "symbol": "flag",
+      "bound_object": "fallback",
+      "S": 288,
+      "A": 0,
+      "P": 264,
+      "value": 24,
+      "before": "00",
+      "written": "18"
+    },
+    {
+      "object": "driver",
+      "section": ".text",
+      "offset": 6,
+      "type": "ABS16",
+      "symbol": "cell",
+      "bound_object": "driver",
+      "S": 285,
+      "A": 0,
+      "P": 266,
+      "value": 285,
+      "before": "0000",
+      "written": "1d01"
+    },
+    {
+      "object": "fallback",
+      "section": ".text",
+      "offset": 0,
+      "type": "PC16",
+      "symbol": "handler",
+      "bound_object": "override",
+      "S": 280,
+      "A": 0,
+      "P": 272,
+      "value": 8,
+      "before": "0000",
+      "written": "0800"
+    },
+    {
+      "object": "fallback",
+      "section": ".text",
+      "offset": 3,
+      "type": "PC8",
+      "symbol": "start",
+      "bound_object": "driver",
+      "S": 260,
+      "A": -1,
+      "P": 275,
+      "value": -16,
+      "before": "00",
+      "written": "f0"
+    },
+    {
+      "object": "fallback",
+      "section": ".data",
+      "offset": 1,
+      "type": "ABS16",
+      "symbol": "cell",
+      "bound_object": "fallback",
+      "S": 290,
+      "A": 0,
+      "P": 289,
+      "value": 290,
+      "before": "d2d3",
+      "written": "2201"
+    },
+    {
+      "object": "override",
+      "section": ".text",
+      "offset": 1,
+      "type": "ABS16",
+      "symbol": "cell",
+      "bound_object": "override",
+      "S": 283,
+      "A": 0,
+      "P": 281,
+      "value": 283,
+      "before": "0000",
+      "written": "1b01"
+    }
+  ]
+}
