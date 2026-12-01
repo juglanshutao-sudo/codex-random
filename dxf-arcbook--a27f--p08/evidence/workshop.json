@@ -1,0 +1,384 @@
+{
+  "schema": "arcbook/1",
+  "source_sha256": "21684f6b41799d558478f5b8302966316b33859e0706dcbe82a3f4ba88e13fb7",
+  "coordinate_system": "entity OCS",
+  "insunits": 4,
+  "drawing_unit": "mm",
+  "other_entity_counts": {},
+  "entities": [
+    {
+      "handle": "33",
+      "source_line": 1879,
+      "layer": "CAP",
+      "layout": null,
+      "paperspace": false,
+      "closed": true,
+      "vertex_count": 4,
+      "extrusion": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "elevation": 0.0,
+      "area_origin_ocs": [
+        0.0,
+        0.0
+      ],
+      "length": 91.41592653589794,
+      "signed_area": 378.53981633974485,
+      "segments": [
+        {
+          "number": 1,
+          "start_ocs": [
+            0.0,
+            0.0
+          ],
+          "end_ocs": [
+            30.0,
+            0.0
+          ],
+          "vertex_lines": [
+            1895,
+            1899
+          ],
+          "bulge": 0.0,
+          "kind": "line",
+          "center_ocs": null,
+          "radius": null,
+          "sweep_radians": 0.0,
+          "length": 30.0,
+          "chord_area": 0.0,
+          "arc_area": 0.0,
+          "area_contribution": 0.0
+        },
+        {
+          "number": 2,
+          "start_ocs": [
+            30.0,
+            0.0
+          ],
+          "end_ocs": [
+            30.0,
+            10.0
+          ],
+          "vertex_lines": [
+            1899,
+            1905
+          ],
+          "bulge": 1.0,
+          "kind": "arc",
+          "center_ocs": [
+            30.0,
+            5.0
+          ],
+          "radius": 5.0,
+          "sweep_radians": 3.141592653589793,
+          "length": 15.707963267948966,
+          "chord_area": 150.0,
+          "arc_area": 39.269908169872416,
+          "area_contribution": 189.26990816987242
+        },
+        {
+          "number": 3,
+          "start_ocs": [
+            30.0,
+            10.0
+          ],
+          "end_ocs": [
+            0.0,
+            10.0
+          ],
+          "vertex_lines": [
+            1905,
+            1909
+          ],
+          "bulge": 0.0,
+          "kind": "line",
+          "center_ocs": null,
+          "radius": null,
+          "sweep_radians": 0.0,
+          "length": 30.0,
+          "chord_area": 150.0,
+          "arc_area": 0.0,
+          "area_contribution": 150.0
+        },
+        {
+          "number": 4,
+          "start_ocs": [
+            0.0,
+            10.0
+          ],
+          "end_ocs": [
+            0.0,
+            0.0
+          ],
+          "vertex_lines": [
+            1909,
+            1895
+          ],
+          "bulge": 1.0,
+          "kind": "arc",
+          "center_ocs": [
+            0.0,
+            5.0
+          ],
+          "radius": 5.0,
+          "sweep_radians": 3.141592653589793,
+          "length": 15.707963267948966,
+          "chord_area": 0.0,
+          "arc_area": 39.269908169872416,
+          "area_contribution": 39.269908169872416
+        }
+      ]
+    },
+    {
+      "handle": "34",
+      "source_line": 1915,
+      "layer": "TRIM",
+      "layout": null,
+      "paperspace": false,
+      "closed": false,
+      "vertex_count": 3,
+      "extrusion": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "elevation": 0.0,
+      "area_origin_ocs": [
+        45.0,
+        10.0
+      ],
+      "length": 57.12388980384689,
+      "signed_area": null,
+      "segments": [
+        {
+          "number": 1,
+          "start_ocs": [
+            45.0,
+            10.0
+          ],
+          "end_ocs": [
+            55.0,
+            20.0
+          ],
+          "vertex_lines": [
+            1931,
+            1937
+          ],
+          "bulge": -2.414213562373095,
+          "kind": "arc",
+          "center_ocs": [
+            45.0,
+            20.0
+          ],
+          "radius": 10.0,
+          "sweep_radians": -4.71238898038469,
+          "length": 47.12388980384689,
+          "chord_area": 0.0,
+          "arc_area": -285.6194490192345,
+          "area_contribution": -285.6194490192345
+        },
+        {
+          "number": 2,
+          "start_ocs": [
+            55.0,
+            20.0
+          ],
+          "end_ocs": [
+            65.0,
+            20.0
+          ],
+          "vertex_lines": [
+            1937,
+            1941
+          ],
+          "bulge": 0.0,
+          "kind": "line",
+          "center_ocs": null,
+          "radius": null,
+          "sweep_radians": 0.0,
+          "length": 10.0,
+          "chord_area": -50.0,
+          "arc_area": 0.0,
+          "area_contribution": -50.0
+        }
+      ]
+    },
+    {
+      "handle": "35",
+      "source_line": 1947,
+      "layer": "RING",
+      "layout": null,
+      "paperspace": false,
+      "closed": true,
+      "vertex_count": 2,
+      "extrusion": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "elevation": 0.0,
+      "area_origin_ocs": [
+        80.0,
+        0.0
+      ],
+      "length": 31.41592653589793,
+      "signed_area": -78.53981633974483,
+      "segments": [
+        {
+          "number": 1,
+          "start_ocs": [
+            80.0,
+            0.0
+          ],
+          "end_ocs": [
+            90.0,
+            0.0
+          ],
+          "vertex_lines": [
+            1963,
+            1969
+          ],
+          "bulge": -1.0,
+          "kind": "arc",
+          "center_ocs": [
+            85.0,
+            0.0
+          ],
+          "radius": 5.0,
+          "sweep_radians": -3.141592653589793,
+          "length": 15.707963267948966,
+          "chord_area": 0.0,
+          "arc_area": -39.269908169872416,
+          "area_contribution": -39.269908169872416
+        },
+        {
+          "number": 2,
+          "start_ocs": [
+            90.0,
+            0.0
+          ],
+          "end_ocs": [
+            80.0,
+            0.0
+          ],
+          "vertex_lines": [
+            1969,
+            1963
+          ],
+          "bulge": -1.0,
+          "kind": "arc",
+          "center_ocs": [
+            85.0,
+            0.0
+          ],
+          "radius": 5.0,
+          "sweep_radians": -3.141592653589793,
+          "length": 15.707963267948966,
+          "chord_area": 0.0,
+          "arc_area": -39.269908169872416,
+          "area_contribution": -39.269908169872416
+        }
+      ]
+    },
+    {
+      "handle": "36",
+      "source_line": 1975,
+      "layer": "SLOPE",
+      "layout": null,
+      "paperspace": false,
+      "closed": true,
+      "vertex_count": 3,
+      "extrusion": [
+        0.0,
+        0.6,
+        0.8
+      ],
+      "elevation": 3.0,
+      "area_origin_ocs": [
+        100.0,
+        0.0
+      ],
+      "length": 17.853981633974485,
+      "signed_area": 19.634954084936208,
+      "segments": [
+        {
+          "number": 1,
+          "start_ocs": [
+            100.0,
+            0.0
+          ],
+          "end_ocs": [
+            105.0,
+            5.0
+          ],
+          "vertex_lines": [
+            1993,
+            1999
+          ],
+          "bulge": 0.41421356237309503,
+          "kind": "arc",
+          "center_ocs": [
+            100.0,
+            5.0
+          ],
+          "radius": 5.0,
+          "sweep_radians": 1.5707963267948966,
+          "length": 7.853981633974483,
+          "chord_area": 0.0,
+          "arc_area": 7.134954084936207,
+          "area_contribution": 7.134954084936207
+        },
+        {
+          "number": 2,
+          "start_ocs": [
+            105.0,
+            5.0
+          ],
+          "end_ocs": [
+            100.0,
+            5.0
+          ],
+          "vertex_lines": [
+            1999,
+            2003
+          ],
+          "bulge": 0.0,
+          "kind": "line",
+          "center_ocs": null,
+          "radius": null,
+          "sweep_radians": 0.0,
+          "length": 5.0,
+          "chord_area": 12.5,
+          "arc_area": 0.0,
+          "area_contribution": 12.5
+        },
+        {
+          "number": 3,
+          "start_ocs": [
+            100.0,
+            5.0
+          ],
+          "end_ocs": [
+            100.0,
+            0.0
+          ],
+          "vertex_lines": [
+            2003,
+            1993
+          ],
+          "bulge": 0.0,
+          "kind": "line",
+          "center_ocs": null,
+          "radius": null,
+          "sweep_radians": 0.0,
+          "length": 5.0,
+          "chord_area": 0.0,
+          "arc_area": 0.0,
+          "area_contribution": 0.0
+        }
+      ]
+    }
+  ]
+}
