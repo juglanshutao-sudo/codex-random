@@ -10,8 +10,30 @@ from cases import study_cases
 from network import parse_circuit, measure, deletions
 
 
+def decimal_integer(value):
+    """Format computed integers in bounded decimal chunks, preserving runtime input limits."""
+    if value < 0:
+        return "-" + decimal_integer(-value)
+    chunk_digits = 500
+    base = 10 ** chunk_digits
+    chunks = []
+    while value >= base:
+        value, remainder = divmod(value, base)
+        chunks.append(f"{remainder:0{chunk_digits}d}")
+    return str(value) + "".join(reversed(chunks))
+
+
+def fraction_text(value):
+    if not isinstance(value, Fraction):
+        raise TypeError(f"Unsupported JSON value {type(value).__name__}")
+    numerator = decimal_integer(value.numerator)
+    if value.denominator == 1:
+        return numerator
+    return numerator + "/" + decimal_integer(value.denominator)
+
+
 def dump_json(value):
-    return json.dumps(value, indent=2, ensure_ascii=False, default=str, allow_nan=False) + "\n"
+    return json.dumps(value, indent=2, ensure_ascii=False, default=fraction_text, allow_nan=False) + "\n"
 
 
 def write_csv(path, rows):
