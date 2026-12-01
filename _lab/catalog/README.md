@@ -280,10 +280,11 @@
 - [初碰分布 · urn-collision](../../urn-collision--fen--p04/) · 研发及独立复验通过。泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较 [体验](../../urn-collision--fen--p04/evidence/survival.png) [审查](../../urn-collision--fen--p04/../_lab/batches/20261201-fen-781d/reviews/P04-final.md)
 - [候间长度 · waiting-room-length](../../waiting-room-length--fen--p02/) · 独立审查中。普通与长度偏倚间隔抽样对照解析剩余寿命 [体验](../../waiting-room-length--fen--p02/evidence/results.json)
 
-## 基础系统（45）
+## 基础系统（47）
 
 - [Alphabetic Press](../../alphabetic-press--f33702--p03/) · in_review。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举 [体验](../../alphabetic-press--f33702--p03/evidence/summary.json)
 - [后缀书架](../../bwt-shelf--8fd9--p14/) · registered。BWT、秩检查点与抽样后缀恢复
+- [孔隙目录 · Cavity Catalog](../../cavity-catalog--7e32a9--p15/) · 已完成。正反并查集计算闭像素方块的 H0 和 H1，独立洪泛提供阈值区域位置 [体验](../../cavity-catalog--7e32a9--p15/evidence/courtyard.json) [审查](../../cavity-catalog--7e32a9--p15/REVIEW.md)
 - [Clause Court](../../clause-court--a83f6b--p13/) · V1 独立审查中。分支传播解 SAT，并以删除检验构成子集极小矛盾核及逐条移除的可满足见证 [体验](../../clause-court--a83f6b--p13/examples/chain.json)
 - [碰撞计数台](../../collision-counter--1cb6--p03/) · 已完成研发与独立复验。在等宽等深同哈希的 Count-Min Sketch 上对照普通加一与仅提升最小值的 conservative update，按频率阶层量化碰撞误差 [体验](../../collision-counter--1cb6--p03/evidence/collision-errors.png) [审查](../../collision-counter--1cb6--p03/review/README.md)
 - [同余窑 · congruence-kiln](../../congruence-kiln--fen--p11/) · 独立审查中。并查集加函数同余闭包，导出可复核等式推导 [体验](../../congruence-kiln--fen--p11/README.md)
@@ -311,6 +312,7 @@
 - [跳距铸字机](../../projects/jump-foundry--a77c75db--p13/) · 已登记。汇编器解析标签，对短/长相对跳转做单调布局松弛，并用解码器和小虚拟机核对字节
 - [区间分位索引 · Quantile Weft](../../quantile-weft--a9f31e--p12/) · 完成。坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映 [体验](../../quantile-weft--a9f31e--p12/evidence/skew.jsonl) [审查](../../quantile-weft--a9f31e--p12/docs/review.md)
 - [Rate Rehearsal](../../rate-rehearsal--a83f6b--p14/) · V1 独立审查中。用有理数传播同步数据流平衡方程，在限定执行次数下逐次调度使能 actor，回放周期净变化和阻塞证据 [体验](../../rate-rehearsal--a83f6b--p14/evidence/framer.txt)
+- [逆页机 · Reverse Leaf](../../reverse-leaf--7e32a9--p14/) · 已完成。用指令级逆向增量恢复栈机状态，以输入和状态摘要验证历史分支 [审查](../../reverse-leaf--7e32a9--p14/REVIEW.md)
 - [色带字车](../../ribbon-carriage--1cb6--p14/) · 已完成研发与独立复验。按声明的 ESC/P 子集解释字车、行进、位图列和重复敲击，在点阵纸上保存轨迹 [体验](../../ribbon-carriage--1cb6--p14/examples/proof/page-001.png) [审查](../../ribbon-carriage--1cb6--p14/review/README.md)
 - [舍入显微镜](../../rounding-microscope--2791--p13/) · 已完成。精确有理中间数、由整数舍入生成 FP8 位型，对次正规/溢出/中点给出证书 [体验](../../rounding-microscope--2791--p13/evidence/stage-errors.csv) [审查](../../rounding-microscope--2791--p13/reviews/README.md)
 - [归并账本](../../run-merge-atlas--2791--p03/) · 已完成。精确枚举与广义最短优先、顺序策略比较写放大与最大深度 [体验](../../run-merge-atlas--2791--p03/evidence/v3-replay-study.json) [审查](../../run-merge-atlas--2791--p03/reviews/README.md)

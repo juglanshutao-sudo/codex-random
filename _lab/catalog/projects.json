@@ -394,6 +394,21 @@
     "path": "catenary-bias--228c491e5f--p02"
   },
   {
+    "title": "孔隙目录 · Cavity Catalog",
+    "summary": "正反并查集计算闭像素方块的 H0 和 H1，独立洪泛提供阈值区域位置",
+    "category": "G",
+    "status": "已完成",
+    "source": "cavity-catalog--7e32a9--p15/project.json",
+    "source_sha256": "9c5a4441e06b3c583a40578fc004d7e699f018a225f45fcf91fdf78296e15666",
+    "project_id": "20261202-7e32a9-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/courtyard.json",
+    "run": "python3 catalog.py examples/courtyard.pgm --threshold 15",
+    "batch_id": "20261202-7e32a9",
+    "path": "cavity-catalog--7e32a9--p15"
+  },
+  {
     "title": "Cellar Heat",
     "summary": "与连续解析解独立对照的有限体积热传导和单热容近似",
     "category": "F",
@@ -3511,6 +3526,20 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "resistance-ledger--33bd978d--p01"
+  },
+  {
+    "title": "逆页机 · Reverse Leaf",
+    "summary": "用指令级逆向增量恢复栈机状态，以输入和状态摘要验证历史分支",
+    "category": "G",
+    "status": "已完成",
+    "source": "reverse-leaf--7e32a9--p14/project.json",
+    "source_sha256": "96a9ed5d0793701dcbfeeebf07117e2cc8b010a55f2699ad90e17e514aa29081",
+    "project_id": "20261202-7e32a9-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "run": "go run . program examples/fork.json",
+    "batch_id": "20261202-7e32a9",
+    "path": "reverse-leaf--7e32a9--p14"
   },
   {
     "title": "色带字车",
