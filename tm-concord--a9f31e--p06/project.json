@@ -12,8 +12,25 @@
   "claim_sequence": 198,
   "title": "翻译记忆检索 · TM Concord",
   "owner_task": "/root/p06",
-  "status": "审查中",
-  "version": "V1",
+  "status": "完成",
+  "version": "V3",
   "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
-  "v1_commit": "057a81fe286b8d335cde16362fde4085f987eb10"
+  "v1_commit": "057a81fe286b8d335cde16362fde4085f987eb10",
+  "research": false,
+  "demand": true,
+  "release_candidate": "218ccd5a3fe5b07b5f234f55db2c3a949b1d0c88",
+  "run": "python3 concord.py examples/CG6400-cs.tmx --from en --to cs -q 'Help menu' --mode phrase",
+  "demo": "evidence/real.json",
+  "iteration_record": "evidence/iterations.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p16"
+  ],
+  "verified_files": {
+    "concord.py": "5a4df328619845115b1b98093db5583fe0d2385405834cf12956cef5428e4806",
+    "memory.py": "166c6e813426951a9fac013ab423fa579cb46022a9600e73da51429ff408f4f1",
+    "matching.py": "adba191d0b0825b990d58640453d9b692e303411a2390990f6741fb97f3aa548",
+    "evidence/real.json": "669514b0f8a2719495c97f7cac6276a07bd0db07ac0023a538ca1593d3941833"
+  },
+  "demand_evidence": "DESIGN.md"
 }

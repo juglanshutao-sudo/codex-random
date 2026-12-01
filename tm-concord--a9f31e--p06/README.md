@@ -42,3 +42,5 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 [需求、参照和验收](DESIGN.md) · [迭代、真实语料误匹配及验证](evidence/iterations.md)
+
+[独立评审、修正情况与最终复验](docs/review.md)

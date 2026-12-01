@@ -55,3 +55,5 @@ python3 score_tie.py examples/arbiter.json --compare examples/arbiter-disputed.c
 负责人为 20261202-a9f31e / P08，目录 score-tie--a9f31e--p08。入口为 score_tie.py，样本在 examples，测试在 tests。V0 的上限实验可用 `python3 evidence/v0.py` 重跑。V1 含完整真实赛事 JSON 报告、未赛局示例选手卡及测试结果。目标、价值依据和参照对标见 [立项记录](evidence/proposal.md)，运行原件见 [V0](evidence/v0.txt)、[V1 测试](evidence/v1-tests.txt)、[真实比赛逐轮明细](evidence/sepadu-audit.json) 与 [未赛局复核](evidence/arbiter-card.txt)。
 
 V2 修复了个人选手卡的执色与赛果视角，V3 添加公布表核对。详见 [独立评审复验](evidence/v2-review.md) 和 [V3 验收](evidence/v3-reconciliation.md)。
+
+[独立评审、修正情况与最终复验](docs/review.md)
