@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P11",
+  "slot": "P11",
+  "title": "Tether Depot · 绳径仓",
+  "category": "B",
+  "owner": "/root/p11",
+  "path": "tether-depot--7e32a9--p11",
+  "purpose": "利用绕柱和绳长约束完成四座仓库的原创推箱谜题",
+  "core_mechanism": "按路径历史维护锚定绳，空方格可收紧，绕柱会保留绳长，验证求解以全路径为状态",
+  "version": "V1",
+  "status": "in_review",
+  "run": "python -m http.server 8091 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "evidence": ["evidence/v0-red.txt", "evidence/v0-green.txt", "evidence/browser.txt", "evidence/desktop.png", "evidence/mobile.png"]
+}
