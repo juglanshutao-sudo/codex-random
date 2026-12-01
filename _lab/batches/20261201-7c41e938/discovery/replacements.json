@@ -1,0 +1,133 @@
+{
+  "method": "2026-12-01 UTC. Read named upstream documents or source. Registry tree at 09dea4dec9fa3d998c2e36ae3d794a2b6964cf36: 240 records; compared initial 96-project snapshot, main history and complete diff from its baseline (164 changed project files). Transaction writer must repeat against current head. Original backup Folio Fold excluded as duplicate of gather-proof.",
+  "records": [
+    {
+      "slot": "P05",
+      "slug": "volume-crate",
+      "demand": "Release/archival staff copy indivisible files to capacity-limited removable media and verify each physical copy. fpart partitions file trees and BagIt verifies transported files. Adoption of this specific CLI remains untested.",
+      "io": "Directory + media capacity, optional allocation unit and reserve → per-volume manifests, capacity totals, deterministic placement, staged copies and independent SHA-256 verification.",
+      "risks": "Fragmentation and ties in bin packing; safe re-verification when files change and portable path collisions occur. Max uncertainty is divergence between logical file sizes and filesystem allocation. Expose the accounting model and avoid claiming physical drive guarantees.",
+      "conditions": "Stdlib filesystem, temp directories. Test empty and oversized files, no overwrite, corrupted copied member, changed source, hash and exact coverage. Verified fixture 6,5,3,2,2,2 fits two 10-byte volumes though FFD produces three; optimality may only be claimed with proof.",
+      "distinction": "emboss-fold packs PEF sections, sprite-quilt packs image rectangles; here transport uses indivisible files, byte capacity and restore manifests.",
+      "references": [
+        {
+          "repo": "martymac/fpart",
+          "path": "README.md",
+          "blob_sha": "e7ebda73a7548c71216639fbf27204aac8eecb83",
+          "url": "https://github.com/martymac/fpart/blob/master/README.md",
+          "observed": "Real filesystem partition workflow by size/count."
+        },
+        {
+          "repo": "LibraryOfCongress/bagit-python",
+          "path": "README.rst",
+          "blob_sha": "1ad77108f59086d6ce90191bd9a0649b10a14563",
+          "url": "https://github.com/LibraryOfCongress/bagit-python/blob/master/README.rst",
+          "observed": "Packaging trees and validating transported payloads."
+        },
+        {
+          "repo": "google/or-tools",
+          "path": "ortools/linear_solver/samples/bin_packing_mip.py",
+          "blob_sha": "9083cce887a32c2c5df94f240f479f459536c1ce",
+          "url": "https://github.com/google/or-tools/blob/main/ortools/linear_solver/samples/bin_packing_mip.py",
+          "observed": "MILP reference assigns each item once, constrains bins and minimizes used bins."
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "slug": "shape-triplet",
+      "demand": "GIS custodians receive three separately transferable shapefile sidecars and need diagnostics pointing to the first corrupt record without opening an editor. GDAL and PyShp document multi-file interpretation and index dependence.",
+      "io": "SHP, SHX and DBF → per-record byte offsets, declared and observed lengths, row alignment, extent witnesses and JSON findings. Read each file independently; no repair required.",
+      "risks": "Mixed byte order and 16-bit-word offsets, geometry-specific extents and part ranges; physical DBF deletion flags and logical counts. Largest uncertainty is legitimate stale extents after edits. Distinguish non-enclosing corrupt bounds from merely loose extents.",
+      "conditions": "Stdlib struct and independent GDAL ogr2ogr/ogrinfo. Native GDAL fixture of two points gave SHX entries (50,10),(64,10), SHP extent -1,0,10,2, two DBF rows. Mutate only one member at a time and require exact byte witness, handle null shape and empty/header cases.",
+      "distinction": "cf-lens interprets packed NetCDF measurements; saddle-lines builds contours. Here validity depends on cross-file framing and record-number correspondence.",
+      "references": [
+        {
+          "repo": "OSGeo/gdal",
+          "path": "doc/source/drivers/vector/shapefile.rst",
+          "blob_sha": "9f73f69a2ab50095334c9a3fc9b0e82e1bb20ebc",
+          "url": "https://github.com/OSGeo/gdal/blob/master/doc/source/drivers/vector/shapefile.rst",
+          "observed": "Driver documents .shp/.shx/.dbf dataset selection, layer extent and repack behaviors."
+        },
+        {
+          "repo": "OSGeo/shapelib",
+          "path": "shpopen.c",
+          "blob_sha": "3d3347215918ff554be1912b0c5072eebc5295ed",
+          "url": "https://github.com/OSGeo/shapelib/blob/master/shpopen.c",
+          "observed": "Source serializes shape header bounds, file size and endian representations."
+        },
+        {
+          "repo": "GeospatialPython/pyshp",
+          "path": "README.md",
+          "blob_sha": "c949627d38f36b1fa454a5eab3ad8fd94f77a030",
+          "url": "https://github.com/GeospatialPython/pyshp/blob/master/README.md",
+          "observed": "Pure-Python file reader and documented lower-level SHX/DBF access incl deleted records."
+        }
+      ]
+    },
+    {
+      "slot": "alternate",
+      "slug": "reed-spacing",
+      "demand": "Paper strip music-box makers translate notes into a physically punchable score. DIY paper blanks and MIDI conversion tools document need and constraints.",
+      "io": "Timed notes + track pitches, advance rate, reed recovery and sheet geometry → feasible punches with exclusion witnesses plus 1:1 printable SVG and page registration marks.",
+      "risks": "Per-reed minimum recovery and quantization; page seams and unit scaling. Actual mechanism tolerance depends on the box. Independent exact check of all coordinates; cross-check score→SVG→coordinate round trip and calibrate printed ruler (actual hardware unavailable).",
+      "conditions": "Python and SVG parser, optional MIDI input. Validate simultaneous different pitches, unplayable notes, space/recovery collisions and seams.",
+      "distinction": "reed-atlas maps notes to whistle fingering. This project's constraints concern physical punch spacing and max-weight feasible note selection.",
+      "references": [
+        {
+          "repo": "dse/music-box-paper",
+          "path": "README.md",
+          "blob_sha": "deb2d90df3738a820ebdb4eb40feed5ff9e084f8",
+          "url": "https://github.com/dse/music-box-paper/blob/master/README.md",
+          "observed": "15-note stock and explicit printer scaling/calibration."
+        },
+        {
+          "repo": "aarushbothra/midibox",
+          "path": "README.md",
+          "blob_sha": "9efff7c617dee7ffd632e1adf144c8957ce1e41c",
+          "url": "https://github.com/aarushbothra/midibox/blob/main/README.md",
+          "observed": "MIDI-to-DXF and customizable strip/page dimensions."
+        },
+        {
+          "repo": "jilstingray/midi2box",
+          "path": "README.md",
+          "blob_sha": "2f5b7cabe0bc8c85ea5c8d590340cd835fea6042",
+          "url": "https://github.com/jilstingray/midi2box/blob/main/README.md",
+          "observed": "30-note punch spacing, range remapping and playback."
+        }
+      ]
+    },
+    {
+      "slot": "alternate",
+      "slug": "spool-ledger",
+      "demand": "Machine embroiderers estimate physical thread by color before a run. Embroidermodder documents demand for thread/time estimates; Ink/Stitch authors machine stitch files.",
+      "io": "DST machine movements + user-supplied thread allowance and spool capacity → stitch/jump-separated lengths, per-color requirements and explainable spool switches.",
+      "risks": "Decode ternary movement weights and control opcodes correctly; consumption is not simply planar needle path, so separate allowances and uncertainty. Biggest uncertainty is machine tension.",
+      "conditions": "Use independently generated DST with multiple colors, jumps and trims, compare known path length and identity manifest; no real machine claims.",
+      "distinction": "Actual physical needle-travel accounting differs from threadprint string-art path and weaving plan.",
+      "references": [
+        {
+          "repo": "inkstitch/inkstitch",
+          "path": "README.md",
+          "blob_sha": "e1d72d9afcbade50133dfd3e3590f733e66c736d",
+          "url": "https://github.com/inkstitch/inkstitch/blob/main/README.md",
+          "observed": "DST/PES design authoring for hobbyists and digitizers."
+        },
+        {
+          "repo": "EmbroidePy/pyembroidery",
+          "path": "README.md",
+          "blob_sha": "5f9baeec4852b6ae3535b584dc4f1ddc89738129",
+          "url": "https://github.com/EmbroidePy/pyembroidery/blob/main/README.md",
+          "observed": "DST and distinct stitch, jump, trim and color change semantics."
+        },
+        {
+          "repo": "Embroidermodder/Embroidermodder",
+          "path": "README.md",
+          "blob_sha": "23806f0fa713739a2a7812bf6be9d7d7bac1c788",
+          "url": "https://github.com/Embroidermodder/Embroidermodder/blob/main/README.md",
+          "observed": "Embroidery thread and machine time estimation."
+        }
+      ]
+    }
+  ]
+}
