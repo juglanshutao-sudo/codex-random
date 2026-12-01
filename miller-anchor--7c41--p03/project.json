@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P03",
+  "slot": "P03",
+  "title": "Miller Anchor",
+  "category": "F",
+  "owner": "/root/p03",
+  "project_path": "miller-anchor--7c41--p03",
+  "purpose": "定位球贝塞尔阶数递推的尾端和归一误差",
+  "core_mechanism": "带重缩放的 Miller 双锚投影、逐阶深度稳定性与独立高精对照",
+  "keywords": ["spherical Bessel", "Miller recurrence", "tail truncation", "normalization"],
+  "status": "in_review",
+  "version": "V3",
+  "run": "python study.py depth 75 15",
+  "evidence": "evidence/summary.json"
+}

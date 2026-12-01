@@ -36,5 +36,32 @@ class RecurrenceTests(unittest.TestCase):
                 validate(*args)
 
 
+
+
+
+class DiagnosticsTests(unittest.TestCase):
+    def test_forward_has_no_reverse_costs(self):
+        from study import rows
+        record = {r['method']: r for r in rows('manual', 1e-8, 6, 96, False)}
+        for name in ('direct-seed', 'ascending'):
+            self.assertEqual(record[name]['rescalings'], 0)
+            self.assertIsNone(record[name]['anchor_share_j0'])
+        self.assertGreater(record['miller-dual']['rescalings'], 0)
+        self.assertIsNotNone(record['miller-dual']['anchor_share_j0'])
+
+    def test_depth_is_bounded_and_calibrated(self):
+        from miller import depth_report
+        stable = depth_report(75., 15)
+        self.assertEqual(stable['status'], 'stabilized')
+        with mp.workdps(50):
+            ref = mp.sqrt(mp.pi/150) * mp.besselj(mp.mpf('15.5'), 75)
+            self.assertLess(abs(stable['trace'][-1]['endpoint']/ref-1), 1e-12)
+        capped = depth_report(75., 15, 7)
+        self.assertEqual(capped['status'], 'limit-reached')
+        self.assertEqual([r['margin'] for r in capped['trace']], [0,4,7])
+        self.assertTrue(all(r['confirmations'] == 0 for r in capped['trace']))
+        self.assertRaises(ValueError, depth_report, 1., 1, 0, float('nan'), 1e-16)
+
+
 if __name__ == '__main__':
     unittest.main()

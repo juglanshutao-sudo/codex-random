@@ -34,3 +34,16 @@ python -m unittest -v
 - mpmath 提供高精度 Jν，作为独立参考路径。双精度数值实现与参考分开求解；本项目没有吞吐量或通用数学库优越性结论。实际查看 besselj 的阶数与精度处理，blob e36d4c0ad33aecd6fb8bad4e6db1dcff02a2cc78。[mpmath](https://github.com/mpmath/mpmath/blob/master/mpmath/functions/bessel.py)
 
 作者 /root/p03。批次 20261201-7c41e938，研究类 F，代码及数据为本批原创，外部依赖 mpmath 采用 BSD 3-Clause。详细阶段见 [研发记录](iterations.md)。
+
+## 给自己的参数选择回推深度
+
+```sh
+python study.py depth 75 15
+python study.py depth 75 15 --max-margin 7
+```
+
+depth 命令逐次移动回推起点，同时比较所需的全部阶数。裕量依次取 0、4、8、16、32，之后每次增加 32，最后一次可截在自选上限。对每阶取相邻两次估值差的绝对值，除以 atol + rtol × 两次估值绝对值的较大值，逐轮报告最大比值和对应阶数。默认绝对容差 1e−16，相对容差 1e−12。两个起点都达到 x 所在转折区后，最大比值连续两次 ≤1 才标 stabilized。若用完预算则标 limit-reached，可据 trace 观察剩余变动。
+
+x=75、n=15 时，裕量 0 的终阶估值约 0.00210166，裕量 96 以后接近 0.00479142，裕量 160 达到两次确认；限定裕量 7 会返回 limit-reached。跨阶变化量的判断只反映起点敏感性。共同舍入偏差或下溢成零不能由这种判断排除，zero_outputs 会报告恰好为零的阶数。如需验证微小分量的相对精度，应取合适的 atol，并用 case 的独立高精参考检查对应阶。 [稳定实例](evidence/depth-75.json) · [预算不足](evidence/depth-capped.json)
+
+[方法与实现评审](reviews/p04.md) · [问题与文献评审](reviews/p02.md) · [独立复现](reviews/p01.md)

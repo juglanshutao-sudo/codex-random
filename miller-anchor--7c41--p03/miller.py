@@ -75,3 +75,41 @@ def validate(x, n, margin):
         raise ValueError('x must be finite and in [1e-12, 1000]')
     if not 0 <= n <= 512 or not 0 <= margin <= 512:
         raise ValueError('order and margin must be integers in [0, 512]')
+
+
+def depth_report(x, n, max_margin=256, rtol=1e-12, atol=1e-16):
+    """Check stabilization of all requested orders as the tail is moved away."""
+    validate(x, n, max_margin)
+    if not (1e-300 <= atol <= 1 and 1e-300 <= rtol <= 1):
+        raise ValueError('atol and rtol must be finite and in [1e-300, 1]')
+    margins = [0]
+    step = 4
+    while margins[-1] < max_margin:
+        margins.append(min(step, max_margin))
+        step += min(step, 32)
+
+    trace = []
+    last = None
+    streak = 0
+    for margin in margins:
+        now = downward(x, n, margin)
+        values = now.dual
+        top = max(1, n + margin)
+        entry = dict(margin=margin, top_order=top, endpoint=values[-1],
+                     zero_outputs=values.count(0.0), rescalings=now.rescalings,
+                     worst_order=None, max_scaled_change=None, confirmations=0)
+        if last is not None:
+            differences = [abs(a - b) / (atol + rtol * max(abs(a), abs(b)))
+                           for a, b in zip(values, last)]
+            k = max(range(len(values)), key=differences.__getitem__)
+            # Both starts must have reached the order/argument turning region.
+            eligible = trace[-1]['top_order'] >= x and top > trace[-1]['top_order']
+            streak = streak + 1 if eligible and differences[k] <= 1 else 0
+            entry.update(worst_order=k, max_scaled_change=differences[k],
+                         confirmations=streak)
+        trace.append(entry)
+        if streak == 2:
+            break
+        last = values
+    return dict(x=x, x_hex=x.hex(), n=n, max_margin=max_margin, rtol=rtol, atol=atol,
+                status='stabilized' if streak >= 2 else 'limit-reached', trace=trace)

@@ -8,7 +8,7 @@ from pathlib import Path
 import platform
 
 import mpmath as mp
-from miller import downward, upward, validate
+from miller import depth_report, downward, upward, validate
 
 
 def reference(x, k):
@@ -53,13 +53,14 @@ def rows(group, x, n, margin, all_orders):
             else:
                 state = 'finite'
             err = abs(mp.mpf(val) - target) if val is not None and math.isfinite(val) else None
+            is_reverse = method.startswith('miller-')
             yield dict(group=group, x=x, x_hex=x.hex(), order=n, k=k, margin=margin,
                        method=method, recurrence_steps=max(0, n - 1) if method in
                        ('ascending', 'direct-seed') else max(1, n + margin),
                        state=state, value=val, oracle=number(target),
                        abs_error=number(err), rel_error=number(err / abs(target)) if
-                       err is not None and target else '', anchor_share_j0=reverse.anchor_share_j0,
-                       rescalings=reverse.rescalings)
+                       err is not None and target else '', anchor_share_j0=(reverse.anchor_share_j0 if method == 'miller-dual' else None),
+                       rescalings=reverse.rescalings if is_reverse else 0)
 
 
 def write_csv(records, dest):
@@ -101,11 +102,20 @@ def main():
     one.add_argument('--margin', type=int, default=30)
     run = subs.add_parser('run', help='regenerate all preregistered and boundary cases')
     run.add_argument('out', type=Path)
+    depth = subs.add_parser('depth', help='compare successive Miller starting orders without an oracle')
+    depth.add_argument('x', type=float)
+    depth.add_argument('n', type=int)
+    depth.add_argument('--max-margin', type=int, default=256)
+    depth.add_argument('--rtol', type=float, default=1e-12)
+    depth.add_argument('--atol', type=float, default=1e-16)
     args = p.parse_args()
     mp.mp.dps = 80
     try:
         if args.command == 'case':
             write_csv(rows('custom', args.x, args.n, args.margin, True), sys.stdout)
+        elif args.command == 'depth':
+            result = depth_report(args.x, args.n, args.max_margin, args.rtol, args.atol)
+            print(json.dumps(result, indent=2, allow_nan=False))
         else:
             experiment(args.out)
     except ValueError as e:
