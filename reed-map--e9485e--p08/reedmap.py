@@ -84,6 +84,10 @@ def wave_data(path, keep=False):
                 if keep:
                     parts.append(data)
                 left -= count
+            # getnframes() floors the data chunk length, excluding a partial frame.
+            # readframes reads the remaining chunk bytes, excluding the RIFF pad.
+            if f.readframes(1):
+                raise MapError("PCM data ends with a partial frame")
     except (OSError, EOFError, wave.Error, MapError) as e:
         raise MapError(f"{path}: {e or 'invalid WAV header'}") from e
     return c, w, rate, frames, b"".join(parts)
