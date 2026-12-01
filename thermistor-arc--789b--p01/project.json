@@ -1,0 +1,15 @@
+{
+  "title": "Thermistor Arc · 热敏电阻校准布点实验",
+  "project_id": "20261201-789b5e3a-P01",
+  "slot": "P01",
+  "category": "F",
+  "mechanism": "将公开 R/T 表的共同留出温度用于两点 Beta 和三点 Steinhart–Hart 的分区误差与扰动角点比较",
+  "purpose": "仪表实验者评估温度校准点布置对插值外推的影响",
+  "owner": "/root/p01",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "bash verify.sh",
+  "demo": "evidence/v1/placement.png",
+  "review": "awaiting_review",
+  "evidence": "evidence/v1/default/manifest.json"
+}
