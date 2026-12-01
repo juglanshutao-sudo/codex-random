@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P06",
+  "slot": "P06",
+  "name": "ServiceFold",
+  "category": "C",
+  "owner": "/root/p06",
+  "path": "servicefold--fe49a5ab--p06",
+  "purpose": "供公交数据发布者核对 GTFS 班次的站序、线路形状与申报里程",
+  "core_mechanism": "按线路段和停靠次序进行动态规划，在每段内连续拟合站点，再按原始单位对照运营方里程。",
+  "keywords": ["GTFS", "shape_dist_traveled", "isotonic regression", "linear referencing"],
+  "version": "V3",
+  "status": "awaiting_independent_recheck",
+  "run": "python3 -B servicefold.py audit examples/hairpin fold",
+  "demo": "evidence/hairpin.txt",
+  "review": "evidence/review-v1.md",
+  "evidence": ["evidence/iterations.md", "evidence/v3-tests.txt", "evidence/full-feed.txt", "evidence/hsl.json"]
+}
