@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "seed": 20261201,
+  "replicates_per_profile": 96,
+  "age": 12.0,
+  "registered_run": true,
+  "hypotheses": {
+    "H1": "supported",
+    "H2": "supported",
+    "H3": "supported"
+  },
+  "burst_differences": {
+    "low_gain": {
+      "observed": 96,
+      "missing": 0,
+      "positive": 96,
+      "median": 119.14039920239351,
+      "median_interval95": [
+        117.08694309787694,
+        124.03020978264604
+      ]
+    },
+    "high_cost": {
+      "observed": 96,
+      "missing": 0,
+      "positive": 96,
+      "median": 22.0772688440952,
+      "median_interval95": [
+        20.939207991363133,
+        23.72478042004647
+      ]
+    }
+  },
+  "max_total_wait_spread": 1.8189894035458565e-12,
+  "max_area_error": 1.8189894035458565e-12,
+  "trace_count": 192,
+  "simulated_dispatches": 131232
+}
