@@ -3,9 +3,9 @@
 import argparse
 from collections import Counter
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation, localcontext
+from fractions import Fraction
 import json
-from math import hypot, isclose
 from pathlib import Path
 import re
 import sys
@@ -185,53 +185,78 @@ def cross(a, b, c):
     return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
 
-def point_segment_distance(point, start, end):
+def point_segment_distance_squared(point, start, end):
     dx, dy = end[0] - start[0], end[1] - start[1]
-    denominator = dx * dx + dy * dy
-    projection = 0 if denominator == 0 else (
-        (point[0] - start[0]) * dx + (point[1] - start[1]) * dy
-    ) / denominator
-    projection = min(1, max(0, projection))
-    return hypot(point[0] - start[0] - projection * dx, point[1] - start[1] - projection * dy)
+    px, py = point[0] - start[0], point[1] - start[1]
+    length_squared = dx * dx + dy * dy
+    along = px * dx + py * dy
+    if along <= 0:
+        return px * px + py * py
+    if along >= length_squared:
+        qx, qy = point[0] - end[0], point[1] - end[1]
+        return qx * qx + qy * qy
+    return (px * dy - py * dx) ** 2 / length_squared
 
 
-def centreline_distance(left, right):
-    a, b, c, d = left.start, left.end, right.start, right.end
+def centreline_distance_squared(left, right):
+    a, b, c, d = (tuple(map(Fraction, point)) for point in (left.start, left.end, right.start, right.end))
     if cross(a, b, c) * cross(a, b, d) < 0 and cross(c, d, a) * cross(c, d, b) < 0:
-        return 0.0
+        return Fraction(0)
     return min(
-        point_segment_distance(a, c, d), point_segment_distance(b, c, d),
-        point_segment_distance(c, a, b), point_segment_distance(d, a, b),
+        point_segment_distance_squared(a, c, d), point_segment_distance_squared(b, c, d),
+        point_segment_distance_squared(c, a, b), point_segment_distance_squared(d, a, b),
     )
 
 
-def findings(features):
-    """Find exact centreline coincidences and pairwise nominal cut interference."""
+def nominal_clearance(squared_distance, radius):
+    with localcontext() as context:
+        context.prec = 60
+        value = Decimal(squared_distance.numerator) / Decimal(squared_distance.denominator)
+        return float(value.sqrt() - radius)
+
+
+def findings(features, minimum):
+    """Classify cuts by exact squared distances and report their signed gaps."""
     active = []
     matches = []
     for bounds, _, feature in sorted((f.bounds(), f.identifier, f) for f in features):
-        active = [(box, other) for box, other in active if box[2] >= bounds[0]]
+        active = [(box, other) for box, other in active if box[2] + minimum >= bounds[0]]
         for box, other in active:
-            if box[1] > bounds[3] or bounds[1] > box[3]:
+            if box[1] > bounds[3] + minimum or bounds[1] > box[3] + minimum:
                 continue
-            clearance = centreline_distance(other, feature) - float((other.diameter + feature.diameter) / 2)
+            squared_distance = centreline_distance_squared(other, feature)
+            radius = (other.diameter + feature.diameter) / 2
+            contact = Fraction(radius) ** 2
             if {feature.start, feature.end} == {other.start, other.end}:
                 code = "role-conflict" if feature.role != other.role else "duplicate-centreline"
-            elif isclose(clearance, 0, abs_tol=1e-9):
+            elif squared_distance == contact:
                 code = "touching"
-            elif clearance < 0:
+            elif squared_distance < contact:
                 code = "overlap"
+            elif squared_distance < (Fraction(radius) + Fraction(minimum)) ** 2:
+                code = "below-minimum-clearance"
             else:
                 continue
             matches.append({
                 "code": code, "features": sorted((feature.identifier, other.identifier)),
-                "nominal_clearance_mm": round(clearance, 9),
+                "nominal_clearance_mm": 0.0 if code == "touching" else nominal_clearance(squared_distance, radius),
             })
         active.append((bounds, feature))
     return sorted(matches, key=lambda item: (item["features"], item["code"]))
 
 
-def audit(pth, npth):
+def clearance_limit(value):
+    try:
+        decimal = Decimal(str(value))
+    except InvalidOperation as exc:
+        raise ValueError("minimum clearance must be a nonnegative decimal in millimetres") from exc
+    if (not decimal.is_finite() or not 0 <= decimal <= Decimal("99999999.999999999999")
+            or decimal.as_tuple().exponent < -12):
+        raise ValueError("minimum clearance must be a nonnegative decimal with at most eight integer and twelve fractional digits")
+    return decimal
+
+def audit(pth, npth, minimum_clearance_mm=0):
+    minimum = clearance_limit(minimum_clearance_mm)
     files = (pth, npth)
     features = pth.features + npth.features
     counts = Counter((feature.role, feature.kind) for feature in features)
@@ -244,6 +269,7 @@ def audit(pth, npth):
     return {
         "schema_version": 1,
         "units": "mm",
+        "minimum_clearance_mm": float(minimum),
         "sources": {
             source.role: {"input_units": source.units, "role_verified": source.role_verified}
             for source in files
@@ -258,7 +284,7 @@ def audit(pth, npth):
         },
         "bounds_mm": extent,
         "features": [feature.as_dict() for feature in features],
-        "findings": findings(features),
+        "findings": findings(features, minimum),
     }
 
 
@@ -300,6 +326,7 @@ def main(argv=None):
     parser.add_argument("--pth", type=Path, required=True, help="plated Excellon file")
     parser.add_argument("--npth", type=Path, required=True, help="non-plated Excellon file")
     parser.add_argument("--out", type=Path, required=True, help="output path prefix for JSON and SVG")
+    parser.add_argument("--minimum-clearance-mm", default="0", help="flag positive gaps below this threshold")
     parser.add_argument("--fail-on-findings", action="store_true", help="exit 2 if the report contains findings")
     args = parser.parse_args(argv)
     json_path = Path(f"{args.out}.json")
@@ -310,7 +337,7 @@ def main(argv=None):
         if any(output.exists() for output in (json_path, svg_path)):
             raise ValueError("output already exists; select a new prefix")
         report = audit(parse(args.pth.read_text(encoding="utf-8"), "PTH"),
-                       parse(args.npth.read_text(encoding="utf-8"), "NPTH"))
+                       parse(args.npth.read_text(encoding="utf-8"), "NPTH"), args.minimum_clearance_mm)
         json_text = json.dumps(report, indent=2) + "\n"
         svg_text = svg(report)
         with json_path.open("x", encoding="utf-8") as file:

@@ -52,6 +52,35 @@ class RegisterTests(unittest.TestCase):
         self.assertIn("overlap", [item["code"] for item in report["findings"]])
         self.assertIn("touching", [item["code"] for item in report["findings"]])
 
+    def test_nominal_contact_is_exact_independently_of_direction(self):
+        pth = self.r.parse(sample("PTH", "X0.0Y0.0"), "PTH")
+        for xy, expected in [
+            ("X1.0000000001Y0.0", None), ("X0.6000000001Y0.8", None),
+            ("X1.0Y0.0", "touching"), ("X0.6Y0.8", "touching"),
+            ("X0.9999999999Y0.0", "overlap"), ("X0.5999999999Y0.8", "overlap"),
+        ]:
+            with self.subTest(xy=xy):
+                npth = self.r.parse(sample("NPTH", xy), "NPTH")
+                findings = self.r.audit(pth, npth)["findings"]
+                self.assertEqual([item["code"] for item in findings], [expected] if expected else [])
+                if expected == "overlap":
+                    self.assertLess(findings[0]["nominal_clearance_mm"], 0)
+
+    def test_clearance_checks_outside_cut_bounds_and_at_threshold(self):
+        from decimal import Decimal
+
+        pth = self.r.parse(sample("PTH", "X0.0Y0.0"), "PTH")
+        for xy, expected in [
+            ("X1.1Y0.0", "below-minimum-clearance"), ("X0.66Y0.88", "below-minimum-clearance"),
+            ("X1.2Y0.0", None), ("X0.72Y0.96", None), ("X1.3Y0.0", None),
+        ]:
+            with self.subTest(xy=xy):
+                npth = self.r.parse(sample("NPTH", xy), "NPTH")
+                findings = self.r.audit(pth, npth, Decimal("0.2"))["findings"]
+                self.assertEqual([item["code"] for item in findings], [expected] if expected else [])
+                if expected:
+                    self.assertAlmostEqual(findings[0]["nominal_clearance_mm"], 0.1)
+
     def test_fails_closed_on_ambiguous_or_mismatched_input(self):
         for role, data in (
             ("PTH", sample("NPTH", "X1.0Y2.0")),
@@ -90,6 +119,25 @@ class RegisterTests(unittest.TestCase):
             root = ET.parse(out.with_suffix(".svg")).getroot()
             self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
             self.assertEqual(len(root.findall(".//{*}circle")) + len(root.findall(".//{*}line")), 4)
+
+
+    def test_clearance_cli_reports_findings_and_preserves_exit_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "audit"
+            command = [
+                sys.executable, str(EXAMPLES.parent / "drill_register.py"),
+                "--pth", str(EXAMPLES / "alignment-PTH.drl"), "--npth", str(EXAMPLES / "alignment-NPTH.drl"),
+                "--out", str(output), "--fail-on-findings", "--minimum-clearance-mm",
+            ]
+            invalid = subprocess.run(command + ["NaN"], capture_output=True, text=True)
+            self.assertEqual(invalid.returncode, 1)
+            self.assertFalse(output.with_suffix(".json").exists())
+            result = subprocess.run(command + ["4"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            data = json.loads(output.with_suffix(".json").read_text())
+            self.assertEqual(data["minimum_clearance_mm"], 4)
+            self.assertIn("below-minimum-clearance", [item["code"] for item in data["findings"]])
+            self.assertTrue(output.with_suffix(".svg").is_file())
 
 
 if __name__ == "__main__":

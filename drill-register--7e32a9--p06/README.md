@@ -17,6 +17,8 @@ python drill_register.py \
 
 退出码 `0` 表示已生成审计报告，`1` 表示输入或输出错误。CI 可传入 `--fail-on-findings`，有诊断时得到退出码 `2`，两份报告仍会生成。跨角色同中心线优先标为 `role-conflict`，同角色同中心线为 `duplicate-centreline`，其余按名义边界的相交和接触分为 `overlap` 和 `touching`。净距为两中心线的最短距离减两半径之和。
 
+通过 `--minimum-clearance-mm 4` 同时报告大于零且低于 4 mm 的净距，等于阈值时通过。默认阈值为 0，输入可含最多八位整数和十二位小数。精确平方距离决定分类，JSON 中的净距以浮点数保存，包含微小正负值。请使用对应板厂规则设置净空。
+
 ## 输入约定
 
 在 KiCad 中选择 Excellon、分开输出镀孔与非镀孔、十进制零格式。两份文件需使用相同的原点和镜像设置。支持毫米或英寸、G85 槽、KiCad 的单段直线路由槽、有角色标记的常规头部，以及由调用者指定角色的最小头部。两份样例来自同一块原创演示板的真实 KiCad 导出。JSON 采用源文件的笛卡尔坐标，SVG 按通常的显示方向翻转纵轴。
@@ -33,6 +35,8 @@ python drill_register.py \
 
 - [真实输入板与钻孔文件](examples/)
 - [JSON 报告](evidence/sample.json) · [可直接打开的 SVG 叠图](evidence/sample.svg)
+- [4 mm 阈值报告](evidence/clearance-4mm.json) · [同阈值叠图](evidence/clearance-4mm.svg)
+- [独立评审及复验状态](review.md)
 - [交叉解析结果](evidence/gerbonara-comparison.txt) · [迭代和复跑说明](ITERATIONS.md)
 
 ```sh

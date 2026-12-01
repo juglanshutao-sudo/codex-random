@@ -8,17 +8,38 @@
   "purpose": "帮助 PCB 制作者核对成对 KiCad 钻孔文件",
   "main_user_action": "载入 PTH 和 NPTH 文件并核对钻孔、工具及槽",
   "core_mechanism": "绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查",
-  "keywords": ["KiCad", "Excellon", "PCB", "drill", "PTH", "NPTH", "SVG"],
+  "keywords": [
+    "KiCad",
+    "Excellon",
+    "PCB",
+    "drill",
+    "PTH",
+    "NPTH",
+    "SVG"
+  ],
   "project_path": "drill-register--7e32a9--p06",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "exploration": false,
   "run": "python drill_register.py --pth examples/alignment-PTH.drl --npth examples/alignment-NPTH.drl --out my-check",
   "demo": "evidence/sample.svg",
-  "evidence": ["evidence/sample.json", "evidence/sample.svg", "evidence/gerbonara-comparison.txt"],
+  "evidence": [
+    "evidence/sample.json",
+    "evidence/sample.svg",
+    "evidence/gerbonara-comparison.txt",
+    "evidence/clearance-4mm.json",
+    "evidence/clearance-4mm.svg"
+  ],
   "demand_sources": [
     "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html",
     "https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/drilled-holes/"
   ],
-  "independent_reviews": []
+  "independent_reviews": [
+    {
+      "agent": "/root/review_p06",
+      "reviewed_revision": "0c744aa",
+      "record": "review.md"
+    }
+  ],
+  "review": "review.md"
 }
