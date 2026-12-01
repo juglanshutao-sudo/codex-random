@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "守恒缺读账本",
+  "category": "F",
+  "claim_event_id": "20261202-18dc73/P01/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 914,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "能源数据分析员",
+  "main_user_action": "从稀疏累计数还原分时负荷",
+  "core_mechanism": "历史日相位估计，整数守恒分配，逐时可行上下界与均分对照",
+  "inputs_outputs": [
+    "累计数、训练负荷",
+    "逐小时估计/可行区间、误差"
+  ],
+  "distinct_from_related_projects": [
+    "tariff-fold按区间计费，本项验证累计读数反演的可辨识性"
+  ],
+  "project_path": "countergap-ledger--18dc73--p01",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.817048+00:00"
+}

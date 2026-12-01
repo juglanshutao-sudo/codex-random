@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "路口转向证词",
+  "category": "C",
+  "claim_event_id": "20261202-18dc73/P05/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 918,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "OSM 地图数据校对者",
+  "main_user_action": "在本地截取的 .osm 上按路口核对每种进出路段组合，并查证被禁止的边。",
+  "core_mechanism": "将有方向的相邻路段编为边，以 via-node、from 和 to 的组合求 no/only 约束，记录支持或排除该转移的 relation ID。",
+  "inputs_outputs": [
+    "OSM XML 小片区、路口 ID",
+    "可转与禁转表、断链/方向冲突、按关系回溯的 CSV"
+  ],
+  "distinct_from_related_projects": [
+    "servicefold 对齐公交站点到线路，tile-pier 找缺瓦。本项在路口重建有向转移集合。"
+  ],
+  "project_path": "turn-relation-book--18dc73--p05",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.817638+00:00"
+}

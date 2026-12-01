@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "透光浮雕制版",
+  "category": "D",
+  "claim_event_id": "20261202-18dc73/P15/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 928,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "制作透光浮雕的小型打印工作室",
+  "main_user_action": "拍下材料厚度阶梯，录入测值，用材料曲线将灰度画像制成可打印浮雕。",
+  "core_mechanism": "把单调的厚度与透光率测量反演为像素厚度，按网格生成顶底面和封边三角形，并正向回读预测亮度。",
+  "inputs_outputs": [
+    "灰度 PGM、厚度/透光标定 CSV、目标毫米尺寸",
+    "闭合 STL 网格、按实际光响应预测的回读图、饱和区域统计"
+  ],
+  "distinct_from_related_projects": [
+    "afterimage-darkroom 模拟相纸加曝光，tray-survey 读已有部件外框。本项用透光材料曲线逆设计实体厚度并输出封闭网格。"
+  ],
+  "project_path": "litho-lamp--18dc73--p15",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.819260+00:00"
+}

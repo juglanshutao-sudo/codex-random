@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "巷道拣选巡回",
+  "category": "F",
+  "claim_event_id": "20261202-18dc73/P04/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 917,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "物流规划研究者",
+  "main_user_action": "在障碍网格上比较订单闭合行走路径",
+  "core_mechanism": "BFS距离闭包和最近邻、2-opt与Held-Karp精确解的配对评估",
+  "inputs_outputs": [
+    "仓储通道图、库位订单",
+    "轨迹、最优性差距和计算成本"
+  ],
+  "distinct_from_related_projects": [
+    "铁路调车涉及编组，本题为障碍诱导距离下的访问次序代价"
+  ],
+  "project_path": "aisle-ledger--18dc73--p04",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.817515+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "掩模交件单",
+  "category": "C",
+  "claim_event_id": "20261202-18dc73/P07/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 920,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "视觉数据标注负责人",
+  "main_user_action": "提交本地 COCO panoptic PNG 与 JSON 目录，对照像素实际用到的分区。",
+  "core_mechanism": "从每个 RGB 三元组还原整数 segment ID，按 ID 汇总像素数和外接框，再与逐图 segments_info、类别和 void 口径联查。",
+  "inputs_outputs": [
+    "全景分割 RGB PNG、小型 COCO JSON",
+    "带 image/segment ID 的 CSV、缺段/冗余/面积与框差异及证据像素"
+  ],
+  "distinct_from_related_projects": [
+    "roi-overlap 从矢量 ROI 创建覆盖。本项消费成品像素 ID 图，对账实例宣告和真实图像。"
+  ],
+  "project_path": "segment-delivery--18dc73--p07",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.817904+00:00"
+}

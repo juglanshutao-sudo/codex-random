@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "分片截止证明",
+  "category": "F",
+  "claim_event_id": "20261202-18dc73/P02/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 915,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "检索系统研究者",
+  "main_user_action": "比较全局排序、惰性归并与按上界开页",
+  "core_mechanism": "多分片页上界与第K项严格界比较，稳定同分排名的停止证据",
+  "inputs_outputs": [
+    "分片排名数据、页元数据",
+    "精确Top K和逐页轨迹"
+  ],
+  "distinct_from_related_projects": [
+    "quill-sort研究外排序，此处研究读取多少页才能证明集合正确"
+  ],
+  "project_path": "shard-cutoff--18dc73--p02",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.817253+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "组提交等待窗",
+  "category": "F",
+  "claim_event_id": "20261202-18dc73/P03/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 916,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "存储系统研究者",
+  "main_user_action": "重放事务并比较持久化确认时延",
+  "core_mechanism": "模拟带容量阈值及最老请求截止时间的单设备组提交与逐条和机会合批基线",
+  "inputs_outputs": [
+    "整数时间戳与刷盘耗时模型",
+    "逐批及逐请求确认时间、积压与P99"
+  ],
+  "distinct_from_related_projects": [
+    "不同于调度公平性，此处隔离设备忙时与主动等待"
+  ],
+  "project_path": "commit-window--18dc73--p03",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.817383+00:00"
+}

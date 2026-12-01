@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "日值旗标簿",
+  "category": "C",
+  "claim_event_id": "20261202-18dc73/P08/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 921,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "使用 NOAA GHCN-Daily 的气候数据分析员",
+  "main_user_action": "把单站 .dly 的月份展开，比较纳入与排除质控标记后的月覆盖率及统计量。",
+  "core_mechanism": "按定宽日槽提取 VALUE、MFLAG、QFLAG、SFLAG，在日历域检查缺失和闰日，按气象要素定义单位及月统计。",
+  "inputs_outputs": [
+    "GHCN-Daily .dly、要素和质控口径",
+    "逐日溯源 CSV、两口径月值、被排除日及观测覆盖率"
+  ],
+  "distinct_from_related_projects": [
+    "cf-lens 在缩放前判断存储域有效性。本项处理月记录日槽、NOAA 质控旗标、迹量与聚合口径。"
+  ],
+  "project_path": "climate-flagbook--18dc73--p08",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.818186+00:00"
+}

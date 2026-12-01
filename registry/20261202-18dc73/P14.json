@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "听音还原旋钮",
+  "category": "E",
+  "claim_event_id": "20261202-18dc73/P14/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 927,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "声音设计师",
+  "main_user_action": "输入一个单音 WAV，试听模型重构和原音，保存可继续编辑的旋钮设置。",
+  "core_mechanism": "用已知单振荡器、包络和低通随机合成有标签音色，从分窗能量和相对谐波比训练多输出岭回归，估计起音、释放及截止参数，在独立校准集用重构残差和参数不可辨识区域确定弃权。",
+  "inputs_outputs": [
+    "自生成的参数与声音配对、待识别单音 WAV",
+    "预设 JSON、重合成 WAV、各参数留出误差和拒答原因"
+  ],
+  "distinct_from_related_projects": [
+    "stem-dictionary 分离混合声源，table-reed 根据参数生成声音。这里拟合从声音到合成参数的映射，并用重合成解释结果。"
+  ],
+  "project_path": "patch-by-ear--18dc73--p14",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.819143+00:00"
+}

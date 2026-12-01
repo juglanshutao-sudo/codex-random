@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "name": "遗漏的分支",
+  "category": "G",
+  "claim_event_id": "20261202-18dc73/P13/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 926,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "为小语言编写模式匹配的开发者",
+  "main_user_action": "声明有限代数数据类型及有序模式，逐条查看新增覆盖和具体漏匹配值。",
+  "core_mechanism": "基于构造子专门化和默认矩阵递归计算模式有用性，生成缺失值见证并由独立首匹配解释器复验。",
+  "inputs_outputs": [
+    "非递归代数类型、元组与通配模式",
+    "各行冗余标记、可作为回归用例的见证值、分解轨迹"
+  ],
+  "distinct_from_related_projects": [
+    "forest-witness 检测语法歧义，unify-trace 求统一替换。本项判断有序模式的覆盖完备性和不可达分支。"
+  ],
+  "project_path": "uncovered-case--18dc73--p13",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.819003+00:00"
+}

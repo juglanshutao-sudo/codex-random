@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "最后一圈",
+  "category": "B",
+  "claim_event_id": "20261202-18dc73/P09/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 922,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "喜欢短局策略的棋手",
+  "main_user_action": "从原创残局入局，先预测翻子方向，再落子、应对电脑，重放失分回合。",
+  "core_mechanism": "八向夹击翻子，双方无合法步时终局，残局精确搜索评价错失的终局分差，分章以行动力与腾挪为主题。",
+  "inputs_outputs": [
+    "原创残局、圈外至圈内的走子序列",
+    "胜负、终局盘面、逐手翻子与残局回放"
+  ],
+  "distinct_from_related_projects": [
+    "shadow-quorum 的棋子按可视线投票。本项会翻转成串旧棋，并以强制跳过和终局计数结算。"
+  ],
+  "project_path": "last-rim--18dc73--p09",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.818313+00:00"
+}

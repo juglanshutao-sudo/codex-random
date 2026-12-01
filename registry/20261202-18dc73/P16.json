@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "四态占时簿",
+  "category": "C",
+  "claim_event_id": "20261202-18dc73/P16/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 929,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "需要定位未知信号时间段的数字电路仿真工程师",
+  "main_user_action": "筛选 VCD 层级信号与时间窗，查出 0、1、X、Z 的驻留时间和切换来源。",
+  "core_mechanism": "在半开时间窗内折叠同刻变更，延续窗前最近一次状态，按 timescale 计量四态驻留并关联层级别名。",
+  "inputs_outputs": [
+    "标量或逐位解读的向量 .vcd、时间窗",
+    "每位四态时长、稳定区段 CSV、同刻活动和源时标"
+  ],
+  "distinct_from_related_projects": [
+    "hazard-relay 模拟逻辑传输延迟，pin-register 生成寄存器行为。本项只读取已有 VCD 在窗口内积分状态占用。"
+  ],
+  "project_path": "trace-residency--18dc73--p16",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.819419+00:00"
+}

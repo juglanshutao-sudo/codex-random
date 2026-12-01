@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "name": "台词抽页室",
+  "category": "D",
+  "claim_event_id": "20261202-18dc73/P11/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 924,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "小剧组场记与排练演员",
+  "main_user_action": "打开 Fountain 剧本，选择角色，导出指定场次的抽页，保留对手提示与合说关系。",
+  "core_mechanism": "按 Fountain 的场景、强制角色、括注与双声部边界建立发言块，围绕角色台词提取前一提示和同说块并保留源行。",
+  "inputs_outputs": [
+    "本地 .fountain、角色与场号",
+    "可打印的角色抽页 HTML、源行索引、模糊解析告警"
+  ],
+  "distinct_from_related_projects": [
+    "choir-rehearsal 处理音符游标与声部。这里从电影剧本文本辨认角色、提示对白和同时发言。"
+  ],
+  "project_path": "rehearsal-sides--18dc73--p11",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:40:12.818670+00:00"
+}
