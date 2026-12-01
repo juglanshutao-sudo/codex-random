@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P03",
+  "project_id": "20261201-b7f31-P03",
+  "owner": "/root/p03",
+  "name": "prefix-trial",
+  "category": "G",
+  "claim_event_id": "78e63138bae741d58d94cc6e341d5508",
+  "transaction_id": "802c15bf2eea48169cabe4f263af8e8a",
+  "claim_sequence": 339,
+  "based_on_coordination_commit": "1e0a1ec9eaa31fd582c94d3fee893d197b36d5b3",
+  "purpose": "字典实现者寻找前缀压缩收益边界",
+  "main_user_action": "字典实现者寻找前缀压缩收益边界，比较普通 trie 与压缩 radix trie 的字符比较、节点数与查找行为，控制共享前缀与负查询",
+  "core_mechanism": "比较普通 trie 与压缩 radix trie 的字符比较、节点数与查找行为，控制共享前缀与负查询",
+  "inputs_outputs": "成组词典和查询→可复现曲线与反例",
+  "project_path": "prefix-trial--b7f31--p03",
+  "distinct_from_related_projects": [
+    "成组词典和查询→可复现曲线与反例；与已有登记按机制比对，关键运算为比较普通 trie 与压缩 radix trie 的字符比较、节点数与查找行为，控制共享前缀与负查询"
+  ],
+  "work_branch": "lab/20261201-b7f31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:02.931566+00:00"
+}

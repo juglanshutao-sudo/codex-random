@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P08",
+  "project_id": "20261201-b7f31-P08",
+  "owner": "/root/p08",
+  "name": "opus-milepost",
+  "category": "C",
+  "claim_event_id": "f3b29170700a40c69dec06d3845284a3",
+  "transaction_id": "802c15bf2eea48169cabe4f263af8e8a",
+  "claim_sequence": 344,
+  "based_on_coordination_commit": "1e0a1ec9eaa31fd582c94d3fee893d197b36d5b3",
+  "purpose": "音频馆员校验 Ogg Opus 档案的可播放长度与串接边界",
+  "main_user_action": "音频馆员校验 Ogg Opus 档案的可播放长度与串接边界，按逻辑流组装跨页包，解释 OpusHead pre-skip 和末页 granule 以导出逐链可听样本数",
+  "core_mechanism": "按逻辑流组装跨页包，解释 OpusHead pre-skip 和末页 granule 以导出逐链可听样本数",
+  "inputs_outputs": "Ogg Opus 文件→逻辑流边界和播放时长账单",
+  "project_path": "opus-milepost--b7f31--p08",
+  "distinct_from_related_projects": [
+    "Ogg Opus 文件→逻辑流边界和播放时长账单；与已有登记按机制比对，关键运算为按逻辑流组装跨页包，解释 OpusHead pre-skip 和末页 granule 以导出逐链可听样本数"
+  ],
+  "work_branch": "lab/20261201-b7f31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:02.932381+00:00"
+}

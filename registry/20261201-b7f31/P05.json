@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P05",
+  "project_id": "20261201-b7f31-P05",
+  "owner": "/root/p05",
+  "name": "tariff-freeze",
+  "category": "C",
+  "claim_event_id": "19fe3573107549e1b563064edbe77f79",
+  "transaction_id": "802c15bf2eea48169cabe4f263af8e8a",
+  "claim_sequence": 341,
+  "based_on_coordination_commit": "1e0a1ec9eaa31fd582c94d3fee893d197b36d5b3",
+  "purpose": "软件发布者比较两次 tar 归档为何不可复现",
+  "main_user_action": "软件发布者比较两次 tar 归档为何不可复现，只读解析 tar 成员并按路径配对区分载荷、顺序、所有者、模式和时间差异，处理重复名",
+  "core_mechanism": "只读解析 tar 成员并按路径配对区分载荷、顺序、所有者、模式和时间差异，处理重复名",
+  "inputs_outputs": "两个 tar→逐成员差异及机器报告",
+  "project_path": "tariff-freeze--b7f31--p05",
+  "distinct_from_related_projects": [
+    "两个 tar→逐成员差异及机器报告；与已有登记按机制比对，关键运算为只读解析 tar 成员并按路径配对区分载荷、顺序、所有者、模式和时间差异，处理重复名"
+  ],
+  "work_branch": "lab/20261201-b7f31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:02.931907+00:00"
+}

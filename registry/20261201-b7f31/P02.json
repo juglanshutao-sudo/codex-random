@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P02",
+  "project_id": "20261201-b7f31-P02",
+  "owner": "/root/p02",
+  "name": "coupon-cabinet",
+  "category": "F",
+  "claim_event_id": "fc908052a1334a62b4f5bf9eeb80a544",
+  "transaction_id": "802c15bf2eea48169cabe4f263af8e8a",
+  "claim_sequence": 338,
+  "based_on_coordination_commit": "1e0a1ec9eaa31fd582c94d3fee893d197b36d5b3",
+  "purpose": "收藏者检验错配补齐稀有卡的预算估计",
+  "main_user_action": "收藏者检验错配补齐稀有卡的预算估计，对非均匀有限卡组作子集动态规划求集齐时间分布，与均匀近似及模拟比对",
+  "core_mechanism": "对非均匀有限卡组作子集动态规划求集齐时间分布，与均匀近似及模拟比对",
+  "inputs_outputs": "卡种权重与抽数→精确完成概率和预算误差",
+  "project_path": "coupon-cabinet--b7f31--p02",
+  "distinct_from_related_projects": [
+    "卡种权重与抽数→精确完成概率和预算误差；与已有登记按机制比对，关键运算为对非均匀有限卡组作子集动态规划求集齐时间分布，与均匀近似及模拟比对"
+  ],
+  "work_branch": "lab/20261201-b7f31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:02.931456+00:00"
+}

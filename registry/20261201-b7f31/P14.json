@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P14",
+  "project_id": "20261201-b7f31-P14",
+  "owner": "/root/p14",
+  "name": "loam-lottery",
+  "category": "B",
+  "claim_event_id": "8b5fc5effa524a96a2cd572492b062eb",
+  "transaction_id": "802c15bf2eea48169cabe4f263af8e8a",
+  "claim_sequence": 350,
+  "based_on_coordination_commit": "1e0a1ec9eaa31fd582c94d3fee893d197b36d5b3",
+  "purpose": "玩家在多季乡村拍卖外的轮作计划中维持粮仓",
+  "main_user_action": "玩家在多季乡村拍卖外的轮作计划中维持粮仓，地块前茬改变收益和地力，预报下选择作物和储粮，有限季节胜负与重放",
+  "core_mechanism": "地块前茬改变收益和地力，预报下选择作物和储粮，有限季节胜负与重放",
+  "inputs_outputs": "播种命令与天气种子→收成账本",
+  "project_path": "loam-lottery--b7f31--p14",
+  "distinct_from_related_projects": [
+    "播种命令与天气种子→收成账本；与已有登记按机制比对，关键运算为地块前茬改变收益和地力，预报下选择作物和储粮，有限季节胜负与重放"
+  ],
+  "work_branch": "lab/20261201-b7f31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:02.933206+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P07",
+  "project_id": "20261201-b7f31-P07",
+  "owner": "/root/p07",
+  "name": "calendar-patch",
+  "category": "C",
+  "claim_event_id": "6360891cb8214ad29749a57325014260",
+  "transaction_id": "802c15bf2eea48169cabe4f263af8e8a",
+  "claim_sequence": 343,
+  "based_on_coordination_commit": "1e0a1ec9eaa31fd582c94d3fee893d197b36d5b3",
+  "purpose": "播客制作人定位订阅源中重发或消失的单集",
+  "main_user_action": "播客制作人定位订阅源中重发或消失的单集，按 RSS GUID 与 enclosure 双重身份关联两版 feed，保守隔离身份歧义和重复",
+  "core_mechanism": "按 RSS GUID 与 enclosure 双重身份关联两版 feed，保守隔离身份歧义和重复",
+  "inputs_outputs": "两个 RSS→单集迁移清单",
+  "project_path": "calendar-patch--b7f31--p07",
+  "distinct_from_related_projects": [
+    "两个 RSS→单集迁移清单；与已有登记按机制比对，关键运算为按 RSS GUID 与 enclosure 双重身份关联两版 feed，保守隔离身份歧义和重复"
+  ],
+  "work_branch": "lab/20261201-b7f31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:02.932273+00:00"
+}

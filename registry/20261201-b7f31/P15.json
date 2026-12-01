@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P15",
+  "project_id": "20261201-b7f31-P15",
+  "owner": "/root/p15",
+  "name": "phoneme-post",
+  "category": "E",
+  "claim_event_id": "a64d252d423c474fb2e14ec6cada59e6",
+  "transaction_id": "802c15bf2eea48169cabe4f263af8e8a",
+  "claim_sequence": 351,
+  "based_on_coordination_commit": "1e0a1ec9eaa31fd582c94d3fee893d197b36d5b3",
+  "purpose": "文字研究者训练并审阅拼写到发音的序列模型",
+  "main_user_action": "文字研究者训练并审阅拼写到发音的序列模型，从配对样本学习可变长度字母音素对齐与带权候选，输出不确定性与留出评估",
+  "core_mechanism": "从配对样本学习可变长度字母音素对齐与带权候选，输出不确定性与留出评估",
+  "inputs_outputs": "公开或原创发音词表→逐词音素候选和对齐",
+  "project_path": "phoneme-post--b7f31--p15",
+  "distinct_from_related_projects": [
+    "公开或原创发音词表→逐词音素候选和对齐；与已有登记按机制比对，关键运算为从配对样本学习可变长度字母音素对齐与带权候选，输出不确定性与留出评估"
+  ],
+  "work_branch": "lab/20261201-b7f31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:02.933410+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P04",
+  "project_id": "20261201-b7f31-P04",
+  "owner": "/root/p04",
+  "name": "ballot-belt",
+  "category": "F",
+  "claim_event_id": "f77d64826afe46b6ba00e7efb960afdc",
+  "transaction_id": "802c15bf2eea48169cabe4f263af8e8a",
+  "claim_sequence": 340,
+  "based_on_coordination_commit": "1e0a1ec9eaa31fd582c94d3fee893d197b36d5b3",
+  "purpose": "抽检者评估有限批次不合格概率",
+  "main_user_action": "抽检者评估有限批次不合格概率，用超几何实际覆盖率对照二项式近似的单侧验收抽样计划，穷举有限总体",
+  "core_mechanism": "用超几何实际覆盖率对照二项式近似的单侧验收抽样计划，穷举有限总体",
+  "inputs_outputs": "批量、抽样、缺陷数→精确误收率与分歧域",
+  "project_path": "ballot-belt--b7f31--p04",
+  "distinct_from_related_projects": [
+    "批量、抽样、缺陷数→精确误收率与分歧域；与已有登记按机制比对，关键运算为用超几何实际覆盖率对照二项式近似的单侧验收抽样计划，穷举有限总体"
+  ],
+  "work_branch": "lab/20261201-b7f31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:02.931805+00:00"
+}
