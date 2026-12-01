@@ -1,4 +1,5 @@
 """Static C3 method resolution for ordinary declared classes."""
+from collections import Counter, deque
 import json
 
 
@@ -77,41 +78,78 @@ def dependencies(classes, target):
     return result, None
 
 
+def precedence_cycle(blocked):
+    """One required predecessor per stuck head must eventually close a loop."""
+    requires = {b["head"]: b["by"][0] for b in blocked}
+    visited = {}
+    path = []
+    head = blocked[0]["head"]
+    while head not in visited:
+        visited[head] = len(path)
+        path.append(head)
+        head = requires[head]["before"]
+    members = reversed(path[visited[head]:])
+    return [{"before": requires[h]["before"], "after": h, "row": requires[h]["row"]}
+            for h in members]
+
+
 def merge(name, bases, inherited, explain):
-    labels = [f"MRO({base})" for base in bases] + [f"bases({name})"]
-    rows = {label: list(seq) for label, seq in zip(labels, [inherited[b] for b in bases] + [bases]) if seq}
-    trace = {"class": name, "rows": {key: row.copy() for key, row in rows.items()}, "steps": []} if explain else None
+    if len(bases) == 1 and not explain:
+        return [name, *inherited[bases[0]]], None, None
+    sequences = {f"MRO({b})": inherited[b] for b in bases}
+    if bases:
+        sequences[f"bases({name})"] = bases
+    rows = {label: deque(seq) for label, seq in sequences.items()}
+    tails = {label: set(seq[1:]) for label, seq in sequences.items()}
+    tail_count = Counter(head for tail in tails.values() for head in tail)
+    trace = {"class": name, "rows": dict(sequences), "steps": []} if explain else None
     order = [name]
+
+    def blockers(heads):
+        return [{"head": h, "by": [{"row": k, "before": row[0]} for k, row in rows.items() if h in tails[k]]}
+                for h in heads]
+
     while rows:
-        blocked = []
+        rejected = []
         for head in dict.fromkeys(row[0] for row in rows.values()):
-            witnesses = [{"row": k, "before": seq[0]} for k, seq in rows.items() if head in seq[1:]]
-            if not witnesses:
+            if not tail_count[head]:
                 break
-            blocked.append({"head": head, "by": witnesses})
+            rejected.append(head)
         else:
-            return None, trace, {"kind": "precedence-conflict", "at": name, "prefix": order,
-                                 "remaining": rows, "blocked": blocked}
-        consumed = [label for label, seq in rows.items() if seq[0] == head]
+            blocked = blockers(rejected)
+            return None, trace, {
+                "kind": "precedence-conflict", "at": name, "prefix": order,
+                "remaining": {k: list(row) for k, row in rows.items()}, "blocked": blocked,
+                "precedence_cycle": precedence_cycle(blocked),
+            }
+        consumed = [label for label, row in rows.items() if row[0] == head]
         if explain:
-            trace["steps"].append({"take": head, "consumed": consumed, "blocked": blocked})
+            trace["steps"].append({"take": head, "consumed": consumed, "blocked": blockers(rejected)})
         order.append(head)
         for label in consumed:
-            rows[label].pop(0)
-            if not rows[label]:
+            row = rows[label]
+            row.popleft()
+            if row:
+                tails[label].remove(row[0])
+                tail_count[row[0]] -= 1
+            else:
                 del rows[label]
     return order, trace, None
 
 
-def analyze(classes, target, method=None, trace=False):
+def analyze(classes, target, method=None, trace=False, all_merges=False):
     sequence, error = dependencies(classes, target)
     report = {"target": target}
     if error:
         return {**report, "ok": False, **error}
     inherited = {}
+    dependents = Counter(base for name in sequence for base in classes[name][0])
+    if all_merges:
+        report["ancestor_traces"] = []
     for name in sequence:
         bases = classes[name][0]
-        order, steps, error = merge(name, bases, inherited, trace and name == target)
+        explain = all_merges or (trace and name == target)
+        order, steps, error = merge(name, bases, inherited, explain)
         if error:
             if trace and steps is None:
                 _, steps, _ = merge(name, bases, inherited, True)
@@ -120,7 +158,14 @@ def analyze(classes, target, method=None, trace=False):
             return {**report, "ok": False, **error}
         inherited[name] = order
         if steps is not None:
-            report["trace"] = steps
+            if name == target:
+                report["trace"] = steps
+            else:
+                report["ancestor_traces"].append(steps)
+        for base in bases:
+            dependents[base] -= 1
+            if not dependents[base]:
+                del inherited[base]
     report.update(ok=True, order=inherited[target])
     if method is not None:
         providers = [name for name in inherited[target] if method in classes[name][1]]

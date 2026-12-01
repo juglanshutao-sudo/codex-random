@@ -19,8 +19,10 @@ def blocked_line(block):
 
 
 def describe(report):
-    trace = report.get("trace")
-    if trace:
+    traces = list(report.get("ancestor_traces", []))
+    if "trace" in report:
+        traces.append(report["trace"])
+    for trace in traces:
         print("Merge", trace["class"])
         for label, values in trace["rows"].items():
             print(" ", label, "=", " > ".join(values))
@@ -43,6 +45,8 @@ def describe(report):
         print("  prefix", " > ".join(report["prefix"]))
         for label, row in report["remaining"].items():
             print(" ", label, "=", " > ".join(row))
+        cycle = report["precedence_cycle"]
+        print("  precedence loop", " < ".join([cycle[0]["before"]] + [edge["after"] for edge in cycle]))
         for block in report["blocked"]:
             print(" ", blocked_line(block))
 
@@ -59,18 +63,20 @@ def main(argv=None):
         sub.add_argument("--method", help="declared method name")
         sub.add_argument("--json", action="store_true", help="produce structured JSON")
         if command == "inspect":
+            sub.add_argument("--all-merges", action="store_true", help="also explain each reachable ancestor")
             sub.add_argument("--trace", action="store_true", help="show each merge choice for the target or failing ancestor")
     args = parser.parse_args(argv)
     try:
         if args.command == "diff" and args.file == args.after == "-":
             raise InputError("only one diff input may use stdin")
-        first = analyze(read_file(args.file), args.target, args.method, getattr(args, "trace", False))
+        first = analyze(read_file(args.file), args.target, args.method, getattr(args, "trace", False),
+                        getattr(args, "all_merges", False))
         if args.command == "diff":
             second = analyze(read_file(args.after), args.target, args.method)
             result = compare(first, second)
         else:
             result = first
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if args.json:

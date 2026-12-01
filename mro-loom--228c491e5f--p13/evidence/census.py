@@ -59,6 +59,12 @@ def verify_trace(report, declarations, python_classes):
         assert set(row[0] for row in rows.values()) == {b["head"] for b in report["blocked"]}
         for block in report["blocked"]:
             assert_witness(block, rows)
+        cycle = report["precedence_cycle"]
+        assert cycle and len({edge["before"] for edge in cycle}) == len(cycle)
+        for index, edge in enumerate(cycle):
+            assert edge["after"] == cycle[(index + 1) % len(cycle)]["before"]
+            row = rows[edge["row"]]
+            assert row.index(edge["before"]) < row.index(edge["after"])
 
 
 def assert_witness(block, rows):
@@ -90,7 +96,7 @@ def main():
     assert perl == [order for _, order in perl_cases]
     print("CPython", platform.python_version(), "ordered DAG descriptions:", sum(counts.values()))
     print("Exact MRO + method owner:", counts["valid"], "; matching rejections:", counts["conflict"])
-    print("All examined trace decisions, tail witnesses and parent subsequences matched.")
+    print("All examined trace decisions, tail witnesses, closed precedence loops and parent subsequences matched.")
     print("Perl", subprocess.check_output(["perl", "-e", "print $^V"], text=True),
           "C3 on every 37th description:", len(perl_cases),
           f"({sum(value is None for value in perl)} conflicts); Python's implicit object excluded.")
