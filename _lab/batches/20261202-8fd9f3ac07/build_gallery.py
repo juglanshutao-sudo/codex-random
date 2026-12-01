@@ -39,8 +39,8 @@ def render():
                       f"**{STATES[p['status']]}**　{link('项目与运行说明', path + '/')}"]
             if p.get("demo"):
                 lines[-1] += " · " + link("演示", path + "/" + p["demo"])
-            if p["review"]:
-                lines[-1] += " · " + link("评审记录", p["review"][0])
+            if p.get("review"):
+                lines[-1] += " · " + link("评审记录", path + "/" + p["review"])
             lines.append("")
     return "\n".join(lines) + "\n"
 
