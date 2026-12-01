@@ -1,0 +1,11 @@
+{
+  "name": "队列观察窗 · Queue Lens",
+  "project_id": "20261201-c7149f02-P03",
+  "category": "F",
+  "mechanisms": ["FCFS event trace replay", "arrival and duration weighted paired histograms", "replicated renewal and alternating intensity controls"],
+  "entrypoint": "queue_lens.py",
+  "status": "V1-ready-for-independent-review",
+  "purpose": "研究同一队列轨迹在到达采样与时间平均下的占用偏差",
+  "demo": "examples/periodic.csv",
+  "evidence": ["docs/protocol.md", "evidence/study/summary.json", "evidence/study/traces.zip", "docs/iterations.md"]
+}
