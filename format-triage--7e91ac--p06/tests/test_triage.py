@@ -56,6 +56,20 @@ class Triage(unittest.TestCase):
         self.assertEqual([(x["objects"],x["occurrences"]) for x in groups],[(1,2),(1,1)])
         self.assertEqual(objects[0]["uri"], "collection/a,b")
 
+    def test_queue_and_reasons_without_diagnostics(self):
+        path = self.input('<repInfo uri="orphan.jp2"><reportingModule>JPEG2000-hul</reportingModule>'
+                          '<status>Not well-formed</status></repInfo><repInfo uri="fallback.bin">'
+                          '<reportingModule>BYTESTREAM</reportingModule><status>Well-Formed and valid'
+                          '</status></repInfo><repInfo uri="unknown"/>')
+        self.assertEqual(self.cli("--fail-on-review", path).returncode, 1)
+        summary = json.loads((self.out/"summary.json").read_text())
+        self.assertEqual(summary["groups"], [])
+        self.assertEqual(summary["review_reason_counts"], {"status_requires_review": 1,
+                         "generic_module": 1, "missing_status": 1, "missing_module": 1})
+        self.assertEqual([(r["uri"], r["review_reasons"]) for r in self.rows("review-queue.csv")],
+                         [("orphan.jp2", "status_requires_review"), ("fallback.bin", "generic_module"),
+                          ("unknown", "missing_status|missing_module")])
+
     def test_late_error_publishes_nothing(self):
         broken = self.tmp/"broken.xml"
         broken.write_text(f'<jhove xmlns="{NS}"><repInfo/>')

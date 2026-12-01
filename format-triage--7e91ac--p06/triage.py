@@ -17,7 +17,7 @@ NS = {"http://hul.harvard.edu/ois/xml/ns/jhove",
 FIELDS = {"reportingModule": "module", "status": "status", "size": "size",
           "format": "format", "mimeType": "mime"}
 OBJECT_COLS = ["report", "ordinal", "uri", "module", "module_release", "format",
-               "mime", "size", "status", "action", "messages"]
+               "mime", "size", "status", "action", "messages", "review_reasons"]
 MSG_COLS = ["report", "ordinal", "uri", "message_no", "signature", "severity",
             "id", "text", "detail", "offset", "info_link"]
 BASE = ("jhove", "repInfo")
@@ -35,6 +35,7 @@ class Collector:
         self.groups = {}
         self.actions = Counter()
         self.total_messages = 0
+        self.reason_counts = Counter()
 
     def record(self, obj, messages):
         seen = set()
@@ -50,10 +51,21 @@ class Collector:
             seen.add(key)
             self.messages.writerow({**{k: obj[k] for k in ("report", "ordinal", "uri")},
                                     **msg, "message_no": i, "signature": key})
-        valid = obj["status"].casefold() == "well-formed and valid"
-        needs_attention = any(m["severity"] != "info" for m in messages)
-        specific_module = obj["module"].strip().casefold() not in ("", "bytestream")
-        obj["action"] = "pass" if valid and specific_module and not needs_attention else "review"
+        reasons = []
+        status = obj["status"].strip().casefold()
+        module = obj["module"].strip().casefold()
+        if status != "well-formed and valid":
+            reasons.append("status_requires_review" if status else "missing_status")
+        if not module:
+            reasons.append("missing_module")
+        elif module == "bytestream":
+            reasons.append("generic_module")
+        for severity in sorted({m["severity"] for m in messages} - {"info"}):
+            reasons.append("message_" + (severity if severity in {"error", "warning"} else "other"))
+        reasons = list(dict.fromkeys(reasons))
+        self.reason_counts.update(reasons)
+        obj["action"] = "review" if reasons else "pass"
+        obj["review_reasons"] = "|".join(reasons)
         self.actions[obj["action"]] += 1
         self.total_messages += len(messages)
         self.objects.writerow({**obj, "messages": len(messages)})
@@ -151,11 +163,21 @@ def run(reports, dest):
                              writer(stack, stage / "messages.csv", MSG_COLS))
             for path in reports:
                 parse_report(path, coll)
+        # Stream the queue from the completed object table. Large collections
+        # do not require keeping every object or filename in memory.
+        with (stage / "objects.csv").open(encoding="utf-8", newline="") as source:
+            with ExitStack() as stack:
+                queue = writer(stack, stage / "review-queue.csv",
+                               ["report", "ordinal", "uri", "module", "status", "review_reasons"])
+                for obj in csv.DictReader(source):
+                    if obj["action"] == "review":
+                        queue.writerow({key: obj[key] for key in queue.fieldnames})
         groups = sorted(coll.groups.values(), key=lambda g: (-g["objects"],
                                                               -g["occurrences"], g["signature"]))
-        summary = {"schema_version": 1, "reports": [str(p) for p in reports],
+        summary = {"schema_version": 2, "reports": [str(p) for p in reports],
                    "objects": sum(coll.actions.values()), "review": coll.actions["review"],
-                   "pass": coll.actions["pass"], "messages": coll.total_messages, "groups": groups}
+                   "pass": coll.actions["pass"], "messages": coll.total_messages, "groups": groups,
+                   "review_reason_counts": dict(sorted(coll.reason_counts.items()))}
         (stage / "summary.json").write_text(json.dumps(summary, ensure_ascii=False,
                                                         indent=2) + "\n", encoding="utf-8")
         stage.rename(dest)

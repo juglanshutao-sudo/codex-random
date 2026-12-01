@@ -35,3 +35,14 @@ P06 属于批次 20261201-7e91ac，负责人为 p06。目标为从多份格式�
 验收覆盖真实三对象结果、两份报告中相同 URI 的分别追踪、消息多次命中对象、嵌套特性、严重度分组与失败后撤销整批输出。[测试](tests/test_triage.py) · [实际输出](evidence/v1-tests.txt) · [样本产生方式](examples/README.md) · [迭代记录](evidence/stages.md)
 
 项目脚本与示例文本为本批次原创。JHOVE 为 LGPL 软件，仅用于生成测试材料，未随项目分发其二进制或源码。使用 Python 标准库、OpenJDK 21、JHOVE、命令行及公开文档进行开发验证。
+
+### 按对象派发复查任务
+
+先打开 `review-queue.csv`。每行是一个需要复查的对象，用 report 和 ordinal 回查完整对象表与消息表。原因键区分缺模块、通用 BYTESTREAM 模块、缺状态、状态异常和消息严重性。summary.json 的 review_reason_counts 按对象计数，一个对象可能触发多个原因。即使 JHOVE 无消息文本，接收员也能查到该对象。版本 2 保留原始消息签名、偏移和对象级状态。
+
+| 阶段 | 实际改进和核验 |
+|---|---|
+| V2 | 独立评审构造零消息但需复查的 JP2 和 BYTESTREAM。现已逐对象解释原因、按原因汇总。六项测试包含二者与缺模块缺状态的对象。 |
+| V3 | 从已关闭的对象表流式派生可直接移交的复查队列，无需载入所有对象。真实样例导出了两个对象，可按报告和序号回查两个不同偏移。[导出](evidence/demo/review-queue.csv) |
+
+新西兰国家图书馆在 iPRES 2021 的工作报告中描述了聚合 JHOVE 问题与向馆藏系统交回对象标识的工作流程。这个离线队列可用于类似的人工移交，未实测与 Rosetta 的平台集成。[工作报告](https://services.phaidra.univie.ac.at/api/object/o%3A1424902/download) · [独立评审](reviews/)

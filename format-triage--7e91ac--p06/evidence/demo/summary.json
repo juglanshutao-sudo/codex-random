@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "reports": [
     "examples/accession.xml"
   ],
@@ -17,5 +17,9 @@
       "occurrences": 2,
       "objects": 2
     }
-  ]
+  ],
+  "review_reason_counts": {
+    "message_error": 2,
+    "status_requires_review": 2
+  }
 }
