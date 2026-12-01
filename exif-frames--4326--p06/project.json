@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P06",
+  "slot": "P06",
+  "category": "C",
+  "owner": "/root/p06",
+  "project_path": "exif-frames--4326--p06",
+  "title": "影像坐标翻面簿",
+  "purpose": "有人工图像标注的档案维护者",
+  "main_user_action": "将存储图像的点与框转换为观看方向坐标并还原",
+  "core_mechanism": "应用 EXIF 八种取向在矩形边界或像素中心上的二面体变换",
+  "keywords": [
+    "EXIF",
+    "坐标变换",
+    "COCO",
+    "标注迁移"
+  ],
+  "version": "V1",
+  "status": "独立审查中",
+  "run": "python3 exif_frames.py inspect examples/raw.json --photos examples/photos",
+  "demo": "README.md",
+  "verified_code": "a2e229da7166c0416aa92012b2e79c8ab7234469",
+  "evidence": [
+    "examples/raw.json",
+    "examples/display.json",
+    "test_frames.py"
+  ],
+  "exploration": false,
+  "demand_evidence": "https://github.com/HumanSignal/label-studio-ml-backend/issues/535",
+  "independent_reviews": []
+}

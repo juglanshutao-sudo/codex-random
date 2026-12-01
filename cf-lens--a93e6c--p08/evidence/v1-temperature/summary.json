@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "tool_version": "1.0.0",
+  "sha256": "c32c0c0eca49d904f8df5fec254affe431ea1b7a6df554ef0c9cdf47d8de5829",
+  "variable": "Temperature",
+  "dimensions": [
+    "Temperature"
+  ],
+  "shape": [
+    15
+  ],
+  "dtype": ">i4",
+  "attributes": {
+    "scale_factor": 0.009999999776482582,
+    "missing_value": 9999,
+    "_FillValue": 9999,
+    "add_offset": 20
+  },
+  "rule": {
+    "fill": 9999,
+    "fill_source": "explicit",
+    "missing": [
+      9999
+    ],
+    "effective_min": null,
+    "effective_max": 9998,
+    "range_source": "inferred from fill",
+    "unsigned": false,
+    "scale": 0.009999999776482582,
+    "offset": 20.0,
+    "warnings": [
+      "Scale and offset attribute types differ; decoded in float64."
+    ]
+  },
+  "total": 15,
+  "counts": {
+    "valid": 14,
+    "fill": 1,
+    "missing": 0,
+    "nonfinite": 0,
+    "below": 0,
+    "above": 0,
+    "overflow": 0
+  },
+  "physical_range": [
+    20.0,
+    29.999999776482582
+  ],
+  "sample_rows": 3,
+  "source_name": "example_2.nc",
+  "size_bytes": 272
+}

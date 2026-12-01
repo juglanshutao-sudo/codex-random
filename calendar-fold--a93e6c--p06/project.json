@@ -1,0 +1,26 @@
+{
+  "project_id": "20261201-a93e6c-P06",
+  "batch_id": "20261201-a93e6c",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "category": "C",
+  "purpose": "排班者预查跨时区周班的空跳和重叠",
+  "core_mechanism": "用时区规则进行双向映射、区间扫描和确定实例导出",
+  "main_user_action": "展开周班、明确歧义策略并检查班次冲突",
+  "inputs_outputs": "有时区的周班表→冲突表、CSV/ICS",
+  "project_path": "calendar-fold--a93e6c--p06",
+  "title": "Calendar Fold",
+  "summary": "排班者预查跨时区周班的空跳和重叠。用时区规则进行双向映射、区间扫描和确定实例导出。",
+  "version": "V1",
+  "status": "独立评审中",
+  "claim_event_id": "20261201-a93e6c-P06-01",
+  "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
+  "research": false,
+  "keywords": [
+    "calendar",
+    "fold"
+  ],
+  "v1_commit": "fca10fdc1bc149007c1e971430f53ad2fe655aca",
+  "demo": "evidence/stages.md",
+  "evidence": "evidence/stages.md"
+}

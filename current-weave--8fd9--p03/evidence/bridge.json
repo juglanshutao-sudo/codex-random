@@ -1,0 +1,60 @@
+{
+  "measurement": {
+    "status": "connected",
+    "effective_ohm": "13/11",
+    "shortest_ohm": "2",
+    "relative_bias": "9/13",
+    "path": [
+      "upper-in",
+      "upper-out"
+    ],
+    "voltage_V": {
+      "s": "13/11",
+      "a": "7/11",
+      "b": "8/11",
+      "t": "0"
+    },
+    "current_A": {
+      "upper-in": "6/11",
+      "upper-out": "7/11",
+      "lower-in": "5/11",
+      "lower-out": "4/11",
+      "cross": "-1/11"
+    },
+    "max_kcl_A": "0",
+    "dissipated_W": "13/11",
+    "power_error_W": "0"
+  },
+  "deletions": [
+    {
+      "edge": "upper-in",
+      "after_status": "connected",
+      "after_ohm": "2",
+      "delta_ohm": "9/11"
+    },
+    {
+      "edge": "upper-out",
+      "after_status": "connected",
+      "after_ohm": "8/3",
+      "delta_ohm": "49/33"
+    },
+    {
+      "edge": "lower-in",
+      "after_status": "connected",
+      "after_ohm": "7/4",
+      "delta_ohm": "25/44"
+    },
+    {
+      "edge": "lower-out",
+      "after_status": "connected",
+      "after_ohm": "5/3",
+      "delta_ohm": "16/33"
+    },
+    {
+      "edge": "cross",
+      "after_status": "connected",
+      "after_ohm": "6/5",
+      "delta_ohm": "1/55"
+    }
+  ]
+}

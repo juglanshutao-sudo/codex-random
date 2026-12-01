@@ -1,0 +1,57 @@
+{
+  "schema": "splicemark/1",
+  "mode": "intersection",
+  "start_date": "2026-12-01",
+  "start_reference": 4665606503,
+  "rate": 96000,
+  "bits": 24,
+  "channels": 3,
+  "frames": 33000,
+  "pcm_bytes": 297000,
+  "sources": [
+    {
+      "file": "demo/inputs/boom.wav",
+      "origination_date": "2026-12-01",
+      "origination_time": "13:30:00",
+      "time_reference": 4665600000,
+      "frames": 48000,
+      "channels_out": [
+        1
+      ],
+      "offset_from_output_start": -6503,
+      "source_frames_used": [
+        6503,
+        39503
+      ],
+      "output_frames_used": [
+        0,
+        33000
+      ],
+      "pad_before": 0,
+      "pad_after": 0
+    },
+    {
+      "file": "demo/inputs/room.wav",
+      "origination_date": "2026-12-01",
+      "origination_time": "13:30:00",
+      "time_reference": 4665606503,
+      "frames": 33000,
+      "channels_out": [
+        2,
+        3
+      ],
+      "offset_from_output_start": 0,
+      "source_frames_used": [
+        0,
+        33000
+      ],
+      "output_frames_used": [
+        0,
+        33000
+      ],
+      "pad_before": 0,
+      "pad_after": 0
+    }
+  ],
+  "pcm_sha256": "41bc36ce5474b7a87f2a2cf4f966c2a2ef2c06b317bb4423131d745be6ca6a25"
+}
