@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f0df"><title>半转邮路 · Halfturn Courier</title>
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="levels.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="mast">
+  <a class="brand" href="#main"><span class="brandmark" aria-hidden="true">↬</span><span>环带邮务</span><small>HALFTURN POST</small></a>
+  <nav aria-label="游戏导航"><button id="routes"><span aria-hidden="true">▤</span> 线路册</button><button id="help"><span aria-hidden="true">ⓘ</span> 玩法</button></nav>
+</div></header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div><p class="eyebrow"><i></i> MÖBIUS MAIL SERVICE</p><h1 id="title">半转邮路<span>.</span></h1>
+    <p class="intro">在莫比乌斯纸带上送一封信。越过接缝，翻面盖章，再抵达邮筒。</p></div>
+    <div class="postage" aria-hidden="true"><div class="vignette"><div class="stamp-edge"><div class="stamp-frame"><b>½</b><img src="ribbon.svg" alt=""><span>MÖBIUS STRIP</span><em>环带邮务</em></div></div></div>
+      <svg class="cancel" viewBox="0 0 140 72"><g fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="35" cy="34" r="30"/><circle cx="35" cy="34" r="25"/><path d="M10 28h50M10 40h50 M59 19c21-13 37 10 65-1m-65 8c21-13 37 10 65-1m-65 8c21-13 37 10 65-1m-65 8c21-13 37 10 65-1"/></g><g text-anchor="middle" fill="currentColor" font-family="monospace" font-size="6"><text x="35" y="23">TRANSIT</text><text x="35" y="37" font-size="9">180°</text><text x="35" y="50">POST</text></g></svg>
+    </div>
+  </section>
+  <div class="workbench">
+    <section class="boardcard" aria-label="游戏棋盘">
+      <div class="boardhead"><div><div class="boardid" id="boardid"></div><h2 id="levelname"></h2></div><span id="face" class="face"></span></div>
+      <div class="mapsurface"><div id="board"></div></div>
+      <div class="navcontrols" role="group" aria-label="移动信使">
+        <button data-move="L"><b>↶</b> 左转 <kbd>←</kbd></button><button class="go" data-move="F"><b>↑</b> 前进 <kbd>↑</kbd></button><button data-move="R"><b>↷</b> 右转 <kbd>→</kbd></button>
+      </div>
+      <div class="boardfoot"><span id="position"></span><strong id="moves"></strong></div>
+    </section>
+    <aside class="dispatch">
+      <div class="stripe"></div><div class="dispatchpad">
+      <div class="eyebrow"><i></i> DISPATCH NOTE</div><h2>投递清单</h2>
+      <ol id="tasks" aria-label="顺序投递目标"></ol>
+      <div class="note" id="status" role="status" aria-live="polite"></div>
+      <button id="next" class="next" hidden></button>
+      <div class="toolrow"><button id="undo">↶ 撤销</button><button id="restart">⟳ 重走</button><button id="hint">? 提示</button></div>
+      </div>
+    </aside>
+  </div>
+  <section class="legend" aria-label="地图图例"><span class="legendtitle">识图</span><span><b class="leg-token">➤</b> 信使</span><span><b class="leg-stamp">①</b> 邮戳</span><span><b class="leg-goal">⚑</b> 邮筒</span><span><b class="leg-wall">▨</b> 封路</span><span><b class="leg-seam">◆</b> 同形接缝</span></section>
+  <details id="journal"><summary>本趟行程 <span id="journalcount"></span></summary><p id="transcript"></p><button id="replay">▶ 回放本趟</button><button id="return" hidden>结束回放</button></details>
+  <details id="textmap"><summary>文字地图</summary><div id="maptext"></div></details>
+</main>
+<dialog id="dialog"><div class="dialogtop"><span class="eyebrow"><i></i> HALFTURN POST</span><button id="close" aria-label="关闭弹窗">×</button></div><h2 id="dialogname"></h2><div id="dialogbody"></div></dialog>
+</body></html>
