@@ -6,7 +6,7 @@
   "name": "ParcelVote · 排序票转移审计",
   "path": "parcel-vote--5abd1a--p13",
   "entry": "README.md",
-  "category": "practical",
+  "category": "F",
   "runtime": "Python 3.10+",
   "purpose": "社群组织者核验单席排序表决逐轮结果",
   "main_user_action": "导入排序票、检查全部并列淘汰结果、离线复核导出的证书",
@@ -20,7 +20,7 @@
   ],
   "usage": "python3 parcel_vote.py count examples/garden.json",
   "version": "V3",
-  "status": "reviewed",
+  "status": "已通过独立评审",
   "public_sample": "examples/ers22.json",
   "demo_output": "evidence/ers22.txt",
   "evidence": "evidence/iterations.md",
@@ -29,5 +29,15 @@
   "tie_example": "evidence/published.txt",
   "independent_review": [
     "../_lab/batches/20261201-5abd1a/reviews/p13-product.md"
-  ]
+  ],
+  "batch_id": "20261201-5abd1a",
+  "project_path": "parcel-vote--5abd1a--p13",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p13-product.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p13-product.md"
+  ],
+  "summary": "社群组织者审计排序选票",
+  "demo": "evidence/ers22.txt",
+  "verified_source_commit": "2d32873f01c5c281cab267beb2f3f6a472ec1ed3",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
 }
