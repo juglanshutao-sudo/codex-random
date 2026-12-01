@@ -1,112 +1,296 @@
 {
   "P01": {
     "owner": "/root/p01",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p11:literature",
       "p12:method",
       "p13:reproduction"
     ],
-    "v1_commit": "130914fc751de8e3182746ace57e037b04532f0b"
+    "review_reports": [
+      "docs/reviews/p11.md",
+      "docs/reviews/p12.md",
+      "docs/reviews/p13.md"
+    ],
+    "v1_commit": "130914fc751de8e3182746ace57e037b04532f0b",
+    "reviewed_code_commit": "f33dd929d60880061db89f875e088f06bba80f5d",
+    "iteration_commits": {
+      "v1": "130914fc751de8e3182746ace57e037b04532f0b",
+      "v3": "f33dd929d60880061db89f875e088f06bba80f5d"
+    },
+    "clean_verification": "verification/P01.txt",
+    "iteration_evidence": "V2 corrections and V3 research or refinement frozen together. See project README and evidence."
   },
   "P02": {
     "owner": "/root/p02",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p09:literature",
       "p08:method",
       "p10:reproduction"
     ],
-    "v1_commit": "fc65b8afe561645a6e54e9ea8a5cfedeb52d4a02"
+    "review_reports": [
+      "docs/reviews/p08.md",
+      "docs/reviews/p09.md",
+      "docs/reviews/p10.md"
+    ],
+    "v1_commit": "fc65b8afe561645a6e54e9ea8a5cfedeb52d4a02",
+    "reviewed_code_commit": "fef67199d830127b0afb4de3a5c3911f684f8996",
+    "iteration_commits": {
+      "v1": "fc65b8afe561645a6e54e9ea8a5cfedeb52d4a02",
+      "v2": "92b916df1fdfcfea45a271950e9f4d98f6db27c9",
+      "v3": "fef67199d830127b0afb4de3a5c3911f684f8996"
+    },
+    "clean_verification": "verification/P02.txt",
+    "revision_contributor": "/root"
   },
   "P03": {
     "owner": "/root/p03",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p08:literature",
       "p09:method",
       "p07:reproduction"
     ],
-    "v1_commit": "8f3e4ed7e8bc9e15b61161c99b7b9b8ed678b24d"
+    "review_reports": [
+      "docs/reviews/p07-reproduction.md",
+      "docs/reviews/p08.md",
+      "docs/reviews/p09.md"
+    ],
+    "v1_commit": "8f3e4ed7e8bc9e15b61161c99b7b9b8ed678b24d",
+    "reviewed_code_commit": "87319467d7c8ec13cea9b5f3cee552ea3fbc5cbd",
+    "iteration_commits": {
+      "v1": "8f3e4ed7e8bc9e15b61161c99b7b9b8ed678b24d",
+      "v2": "dc8427fcbfeef786feb64f2c6cf40676ae0ac8d1",
+      "v3": "87319467d7c8ec13cea9b5f3cee552ea3fbc5cbd"
+    },
+    "clean_verification": "verification/P03.txt",
+    "revision_contributor": "/root"
   },
   "P04": {
     "owner": "/root/p04",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p12:literature",
       "p13:method",
       "p11:reproduction"
     ],
-    "v1_commit": "c4ef487bc1ccac20e8d718c591ae1945346e458d"
+    "review_reports": [
+      "docs/reviews/p11.md",
+      "docs/reviews/p12.md",
+      "docs/reviews/p13.md"
+    ],
+    "v1_commit": "c4ef487bc1ccac20e8d718c591ae1945346e458d",
+    "reviewed_code_commit": "5291905a9ac72c6c3eff41dade6ccaba7115a578",
+    "iteration_commits": {
+      "v1": "c4ef487bc1ccac20e8d718c591ae1945346e458d",
+      "v3": "5291905a9ac72c6c3eff41dade6ccaba7115a578"
+    },
+    "clean_verification": "verification/P04.txt",
+    "iteration_evidence": "V2 corrections and V3 research or refinement frozen together. See project README and evidence."
   },
   "P05": {
     "owner": "/root/p05",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p10:complete"
     ],
-    "v1_commit": "feb156722cc35cda8812a9927d56b157183cb052"
+    "review_reports": [
+      "docs/reviews/p10.md"
+    ],
+    "v1_commit": "feb156722cc35cda8812a9927d56b157183cb052",
+    "reviewed_code_commit": "61e6f3678442047488f3c1a8ae6f5a3ab2c3939a",
+    "iteration_commits": {
+      "v1": "feb156722cc35cda8812a9927d56b157183cb052",
+      "v2": "2e7f49b73e6c69168ba23a796a7873c9e6c8bf6e",
+      "v3": "61e6f3678442047488f3c1a8ae6f5a3ab2c3939a"
+    },
+    "clean_verification": "verification/P05.txt",
+    "revision_contributor": "/root"
   },
   "P06": {
     "owner": "/root/p06",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p12:complete"
     ],
-    "v1_commit": "45024743b8b8a94c5dec07ca1fe7180146647639"
+    "review_reports": [
+      "docs/reviews/p12.md"
+    ],
+    "v1_commit": "45024743b8b8a94c5dec07ca1fe7180146647639",
+    "reviewed_code_commit": "ec478219d8665475f1129a1ca01575178c2ff85e",
+    "iteration_commits": {
+      "v1": "45024743b8b8a94c5dec07ca1fe7180146647639",
+      "v2": "8f4c18297a2201f71d0d49315d47db615186c353",
+      "v3": "ec478219d8665475f1129a1ca01575178c2ff85e"
+    },
+    "clean_verification": "verification/P06.txt",
+    "revision_contributor": "/root"
   },
   "P07": {
     "owner": "/root/p07",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p14:complete"
-    ]
+    ],
+    "review_reports": [
+      "docs/reviews/p14.md"
+    ],
+    "v1_commit": "911b025e5c12846252a622bab9a025fa8e0aca5d",
+    "reviewed_code_commit": "0c31b5dec77c3fc2094ffe197d19f63a7badbccf",
+    "iteration_commits": {
+      "v1": "911b025e5c12846252a622bab9a025fa8e0aca5d",
+      "v2": "773e8130792fcc33921895cfb79abdf5fe3b8ffa",
+      "v3": "0c31b5dec77c3fc2094ffe197d19f63a7badbccf"
+    },
+    "clean_verification": "verification/P07.txt"
   },
   "P08": {
     "owner": "/root/p08",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p15:complete"
-    ]
+    ],
+    "review_reports": [
+      "docs/reviews/p15.md"
+    ],
+    "v1_commit": "45a0b91d761ee7cfeef86e2cfd81cd21885b54c9",
+    "reviewed_code_commit": "d4f5806a8c80cee8ab1b2888e490421960f9d1f6",
+    "iteration_commits": {
+      "v1": "45a0b91d761ee7cfeef86e2cfd81cd21885b54c9",
+      "v2": "81d9381e23b99c97baf54fbaac88c9787c1a0548",
+      "v3": "d4f5806a8c80cee8ab1b2888e490421960f9d1f6"
+    },
+    "clean_verification": "verification/P08.txt",
+    "revision_contributor": "/root"
   },
   "P09": {
     "owner": "/root/p09",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p16:complete+blind"
-    ]
+    ],
+    "review_reports": [
+      "docs/reviews/p16.md"
+    ],
+    "v1_commit": "4e5c511b5380ac904eee4fc804421cdc7eaa0d3d",
+    "reviewed_code_commit": "927562cd39289d81b17e52bd2ab144f580dca377",
+    "iteration_commits": {
+      "v1": "4e5c511b5380ac904eee4fc804421cdc7eaa0d3d",
+      "v2": "d65a50d8fc9b93cd3f3411c1e845b0b568fe679f",
+      "v3": "927562cd39289d81b17e52bd2ab144f580dca377"
+    },
+    "clean_verification": "verification/P09.txt",
+    "additional_observer": "/root (desktop and mobile visual check)"
   },
   "P10": {
     "owner": "/root/p10",
-    "scheduled_reviewers": [
-      "r_visual:complete+blind"
-    ]
+    "independent_reviews": [
+      "p16:complete+blind"
+    ],
+    "review_reports": [
+      "docs/reviews/p16.md"
+    ],
+    "v1_commit": "20bd3960ce835377cbe91b9da908598d0a8422b2",
+    "reviewed_code_commit": "7a9072da8bf3d260c1b88633ee88cca3301b8494",
+    "iteration_commits": {
+      "v1": "20bd3960ce835377cbe91b9da908598d0a8422b2",
+      "v2": "924254d41b5865bcf51155f3f626d3bb5943746d",
+      "v3": "7a9072da8bf3d260c1b88633ee88cca3301b8494"
+    },
+    "clean_verification": "verification/P10.txt"
   },
   "P11": {
     "owner": "/root/p11",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p01:complete"
-    ]
+    ],
+    "review_reports": [
+      "docs/reviews/p01.md"
+    ],
+    "v1_commit": "70d68ac9753abdb639d076644e8e20d643291254",
+    "reviewed_code_commit": "264d10de1febee798377ecec0f2ac38df625cacf",
+    "iteration_commits": {
+      "v1": "70d68ac9753abdb639d076644e8e20d643291254",
+      "v2": "43e6b65aa867481d7a252cdddb03c7dd2c2a4f95",
+      "v3": "264d10de1febee798377ecec0f2ac38df625cacf"
+    },
+    "clean_verification": "verification/P11.txt"
   },
   "P12": {
     "owner": "/root/p12",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p02:complete"
-    ]
+    ],
+    "review_reports": [
+      "docs/reviews/p02.md"
+    ],
+    "v1_commit": "4f995eb0ed1b50df19d274aad9cb9cad20d5c85f",
+    "reviewed_code_commit": "b01d9a919874570532ab528ac0abf3ed0674d6a3",
+    "iteration_commits": {
+      "v1": "4f995eb0ed1b50df19d274aad9cb9cad20d5c85f",
+      "v2": "a13965f6962c488bce425f89972f13e3293850ae",
+      "v3": "b01d9a919874570532ab528ac0abf3ed0674d6a3"
+    },
+    "clean_verification": "verification/P12.txt"
   },
   "P13": {
     "owner": "/root/p13",
-    "scheduled_reviewers": [
-      "p03:complete"
-    ]
+    "independent_reviews": [
+      "p15:complete"
+    ],
+    "review_reports": [
+      "docs/reviews/p15.md"
+    ],
+    "v1_commit": "c5ffb210ca291b2247708006d47c74689d603465",
+    "reviewed_code_commit": "741ad7238059ce0fb2fc2d26ba85051c647914d5",
+    "iteration_commits": {
+      "v1": "c5ffb210ca291b2247708006d47c74689d603465",
+      "v2": "16f0639b6ab8d81c737609622f5be4fb8f650c5e",
+      "v3": "741ad7238059ce0fb2fc2d26ba85051c647914d5"
+    },
+    "clean_verification": "verification/P13.txt"
   },
   "P14": {
     "owner": "/root/p14",
-    "scheduled_reviewers": [
+    "independent_reviews": [
       "p04:complete"
-    ]
+    ],
+    "review_reports": [
+      "docs/reviews/p04.md"
+    ],
+    "v1_commit": "65fd8a87e7120e5d1401b6a76f824799a1ecc2bd",
+    "reviewed_code_commit": "77737be090c9941e0508e2716f43c81a250ac63d",
+    "iteration_commits": {
+      "v1": "65fd8a87e7120e5d1401b6a76f824799a1ecc2bd",
+      "v2": "aef1c2c5a9dd1717c7343808ba58635e77a593d0",
+      "v3": "77737be090c9941e0508e2716f43c81a250ac63d"
+    },
+    "clean_verification": "verification/P14.txt"
   },
   "P15": {
     "owner": "/root/p15",
-    "scheduled_reviewers": [
-      "p05:complete"
-    ]
+    "independent_reviews": [
+      "p10:complete"
+    ],
+    "review_reports": [
+      "docs/reviews/p10.md"
+    ],
+    "v1_commit": "fec0fc5cbeb191784356f37320139d4f6d1bb422",
+    "reviewed_code_commit": "14b0c13dff5a63ea80f87c16bc144fa307185893",
+    "iteration_commits": {
+      "v1": "fec0fc5cbeb191784356f37320139d4f6d1bb422",
+      "v3": "14b0c13dff5a63ea80f87c16bc144fa307185893"
+    },
+    "clean_verification": "verification/P15.txt",
+    "iteration_evidence": "V2 corrections and V3 research or refinement frozen together. See project README and evidence."
   },
   "P16": {
     "owner": "/root/p16",
-    "scheduled_reviewers": [
-      "r_visual:complete+blind"
-    ]
+    "independent_reviews": [
+      "p09:complete+blind"
+    ],
+    "review_reports": [
+      "docs/reviews/p09.md"
+    ],
+    "v1_commit": "7567624f301ada8f17fb933cd5dd53d1da329f99",
+    "reviewed_code_commit": "0c9a19efe898a20f18471a82c0b364e35a8e88b0",
+    "iteration_commits": {
+      "v1": "7567624f301ada8f17fb933cd5dd53d1da329f99",
+      "v2": "39bef8f645ef20c95d374dad5f58c42521c96db4",
+      "v3": "0c9a19efe898a20f18471a82c0b364e35a8e88b0"
+    },
+    "clean_verification": "verification/P16.txt"
   }
 }
