@@ -10,11 +10,23 @@
   "core_mechanism": "Interpret XLIFF inline code constraints within a unit, relate paired and isolated source/target code occurrences, classify permitted edits and produce location-specific diagnostics.",
   "inputs_outputs": "XLIFF 2 source/target bilingual documents → auditable reintegration-readiness report and edge-case examples.",
   "project_path": "inline-vow--4e0021--p08",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
-  "review": []
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "XLIFF 2.0",
+    "localization QA",
+    "inline codes",
+    "code lineage"
+  ],
+  "run": "python inline_vow.py FILE.xlf [--json]",
+  "demo": "python inline_vow.py examples/handoff.xlf --json",
+  "evidence": [
+    "evidence/v0_probe.py",
+    "evidence/v0.txt",
+    "evidence/handoff.json",
+    "evidence/attention.txt",
+    "evidence/tests.txt"
+  ],
+  "review": [],
+  "name": "Inline Vow"
 }
