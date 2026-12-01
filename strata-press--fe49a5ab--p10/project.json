@@ -21,7 +21,7 @@
     "seed",
     "event replay"
   ],
-  "status": "review_pending",
+  "status": "独立复验通过",
   "version": "V3",
   "entry": "index.html",
   "evidence": [
@@ -34,5 +34,16 @@
     "evidence/desktop.png",
     "evidence/mobile.png",
     "evidence/mobile-detail.png"
-  ]
+  ],
+  "core_mechanism": "沉积、侵蚀和分段断层位移合成可重建的二维剖面",
+  "user_action": "观众切入虚构地层，制作断层版画",
+  "summary": "按沉积、侵蚀和断层事件逐步重建剖面，再导出与选定时刻一致的 SVG。",
+  "run": "python -m http.server 3040 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "340594353b450cfdb92bdf3afdee2cb4ceea5e78",
+  "verification_command": "node --test --test-isolation=none tests/model.cjs",
+  "exploratory": false,
+  "documented_demand_quota": false,
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
 }

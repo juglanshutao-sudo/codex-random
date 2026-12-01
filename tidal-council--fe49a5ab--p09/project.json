@@ -22,7 +22,7 @@
     "resource management",
     "seeded replay"
   ],
-  "status": "independent_recheck_pending",
+  "status": "独立复验通过",
   "version": "V3",
   "entry": "index.html",
   "evidence": [
@@ -35,6 +35,16 @@
     "evidence/review.png"
   ],
   "iterations": "docs/iterations.md",
-  "run": "python -m http.server 8000 --bind 127.0.0.1",
-  "references": "docs/design.md"
+  "run": "python -m http.server 3039 --bind 127.0.0.1",
+  "references": "docs/design.md",
+  "core_mechanism": "调度水位和栖地容量，权衡不同鸟群需求，逐轮揭示潮情",
+  "user_action": "玩家在有限轮内经营潮口候鸟停歇地",
+  "summary": "从八潮季节中的某次决策重新分支，看水位和剩余闸门预算怎样改变后续栖息地。",
+  "demo": "index.html",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "bf85386119463b54490274c83cdfaf14f7320fd1",
+  "verification_command": "node tests/model.test.mjs",
+  "exploratory": false,
+  "documented_demand_quota": false,
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
 }

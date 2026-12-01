@@ -20,7 +20,7 @@
     "BOM",
     "inventory"
   ],
-  "status": "final_review_pending",
+  "status": "独立复验通过",
   "version": "V3",
   "evidence": [
     "evidence/rocket.csv",
@@ -31,5 +31,17 @@
     "evidence/tests-v3.txt",
     "evidence/scale-v2.txt",
     "evidence/scale-v3.txt"
-  ]
+  ],
+  "core_mechanism": "解析多文件子模型实例、颜色继承、重复实例的数量与装配路径",
+  "user_action": "积木模型作者核对 LDraw MPD 模型的逐色零件及子组件用量",
+  "summary": "逐行核准真实帝国歼星舰模型的 3037 个零件、205 个件色组合，可回溯指定零件的装配路径。",
+  "run": "python -B brickbill.py examples/10030-1.mpd --catalog examples/10030-parts.txt --trace 4274.dat --trace-limit 3",
+  "demo": "evidence/star-destroyer.csv",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "fd810e57bd5e850208832d876e20e343bfe50401",
+  "verification_command": "python -B -m unittest discover -s tests -q",
+  "exploratory": false,
+  "documented_demand_quota": true,
+  "demand_evidence": "docs/sources.md",
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
 }
