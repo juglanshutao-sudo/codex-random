@@ -1,0 +1,32 @@
+[
+  {
+    "input": "ancestry-2025-export.ged",
+    "url": "https://raw.githubusercontent.com/cacack/gedcom-go/2c3eb6b9bd47211713edbf41f044159dba75adf1/testdata/edge-cases/ancestry-2025-export.ged",
+    "sha256": "f7a6fc3e4efdf5bb2a890aba772ced4e3d8d7f444030232ee865181c8dd92e67",
+    "bytes": 5832,
+    "exit": 0,
+    "summary": {
+      "people": 14,
+      "families": 5,
+      "memberships": 18,
+      "reciprocal": 18,
+      "void_placeholders": 0,
+      "findings": 0
+    }
+  },
+  {
+    "input": "gramps-2025-export.ged",
+    "url": "https://raw.githubusercontent.com/cacack/gedcom-go/2c3eb6b9bd47211713edbf41f044159dba75adf1/testdata/edge-cases/gramps-2025-export.ged",
+    "sha256": "b4d082010b3421bf9438092b9b450ba788930387741df40247f804015efe334c",
+    "bytes": 7220,
+    "exit": 0,
+    "summary": {
+      "people": 14,
+      "families": 5,
+      "memberships": 18,
+      "reciprocal": 18,
+      "void_placeholders": 0,
+      "findings": 0
+    }
+  }
+]

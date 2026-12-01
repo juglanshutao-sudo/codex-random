@@ -5,7 +5,16 @@
   "category": "C",
   "purpose": "迁移前核查 GEDCOM 人物与家族的交叉引用，定位单边记录、断链和祖先环。",
   "mechanism": "合并双方直接声明、隔离歧义引用、在人物家庭二分图中查找强连通分量并回溯证据行。",
-  "version": "V1",
-  "status": "awaiting-independent-review",
-  "commands": {"demo":"python3 kin.py examples/mill.ged", "inspect":"python3 kin.py examples/mill.ged --show @IREN@", "test":"python3 -B -m unittest discover -s tests -v"}
+  "version": "V3",
+  "status": "awaiting-independent-reverification",
+  "commands": {
+    "demo": "python3 kin.py examples/mill.ged",
+    "inspect": "python3 kin.py examples/mill.ged --show @IREN@",
+    "test": "python3 -B -m unittest discover -s tests -v",
+    "run": "python3 kin.py examples/mill.ged"
+  },
+  "project_id": "20261201-b7f31-P06",
+  "batch_id": "20261201-b7f31",
+  "owner": "/root/p06",
+  "entrypoint": "kin.py"
 }

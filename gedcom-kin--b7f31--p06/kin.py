@@ -131,6 +131,63 @@ def issue(code, severity, message, lines, **extra):
     return dict(code=code, severity=severity, lines=sorted(set(lines)), message=message, **extra)
 
 
+def cycle_groups(arcs, include):
+    graph, reverse = defaultdict(list), defaultdict(list)
+    for (a, b), link in arcs.items():
+        if include(link):
+            graph[a].append(b)
+            graph[b]
+            reverse[b].append(a)
+    for targets in graph.values():
+        targets.sort()
+    for group in components(graph, reverse):
+        if len(group) > 1:
+            yield group, cycle_witness(group, graph)
+
+
+def has_uncontested_pair(link):
+    if not link['reciprocal']:
+        return False
+    if link['role'] == 'partner':
+        return True
+    # Multiple FAMC claims can coexist, e.g. adopted/proven and birth/disproven.
+    for claim in link['claims']:
+        if claim['tag'] == 'FAMC':
+            statuses = {q['value'].upper() for q in claim.get('qualifiers', []) if q['tag'] == 'STAT'}
+            if statuses <= {'PROVEN'}:
+                return True
+    return False
+
+
+def cycle_findings(arcs):
+    # A smaller reciprocal cycle can be hidden inside a larger SCC of weak links.
+    groups = list(cycle_groups(arcs, lambda m: True))
+    if not groups:
+        return []
+    owner = {node: index for index, (group, _) in enumerate(groups) for node in group}
+    selected = [('includes-one-sided', path) for _, path in groups]
+    for basis, include in [('reciprocal-qualified', lambda m: m['reciprocal']),
+                           ('reciprocal-uncontested', has_uncontested_pair)]:
+        best = {}
+        for _, path in cycle_groups(arcs, include):
+            index = owner[path[0]]
+            if index not in best or (len(path), path) < (len(best[index]), best[index]):
+                best[index] = path
+        for index, path in best.items():
+            selected[index] = basis, path
+    findings = []
+    for (group, _), (basis, path) in zip(groups, selected):
+        hops = []
+        lines = []
+        for a, b in zip(path, path[1:]):
+            link = arcs[a, b]
+            hops.append(dict(source=a, target=b, **link))
+            lines.extend(c['line'] for c in link['claims'])
+        findings.append(issue('ANCESTRY_CYCLE', 'review', 'Recorded memberships form a loop: ' + ' -> '.join(path), lines,
+                              subjects=sorted(group), path=path, component=sorted(group), basis=basis, hops=hops))
+    return findings
+
+
 def audit(data):
     version, records = parse(data)
     index = defaultdict(list)
@@ -139,9 +196,9 @@ def audit(data):
     findings = []
     for name, same in index.items():
         if len(same) > 1:
-            findings.append(issue('DUPLICATE_ID', 'error', f'{name} identifies several records.', [r.line for r in same]))
+            findings.append(issue('DUPLICATE_ID', 'error', f'{name} identifies several records.', [r.line for r in same], subjects=[name], definitions=[dict(id=r.id, kind=r.kind, line=r.line) for r in same]))
         if name == '@VOID@' and version.startswith('7.'):
-            findings.append(issue('RESERVED_ID', 'error', '@VOID@ is reserved for unknown targets.', [r.line for r in same]))
+            findings.append(issue('RESERVED_ID', 'error', '@VOID@ is reserved for unknown targets.', [r.line for r in same], subjects=[name]))
     pairs = defaultdict(list)
     void_count = 0
     for record in records:
@@ -153,23 +210,23 @@ def audit(data):
                 void_count += 1
                 continue
             prefix = f'{record.id} {tag} {target}'
+            context = dict(subjects=[record.id, target], declaration=claim)
             expected = 'FAM' if record.kind == 'INDI' else 'INDI'
             matches = index.get(target, [])
             if not re.fullmatch(XREF, target):
-                findings.append(issue('BAD_POINTER', 'error', prefix + ' requires one @identifier@.', [n]))
+                findings.append(issue('BAD_POINTER', 'error', prefix + ' requires one @identifier@.', [n], **context))
             elif not matches:
-                findings.append(issue('DANGLING', 'error', prefix + ' has no target record.', [n]))
+                findings.append(issue('DANGLING', 'error', prefix + ' has no target record.', [n], **context))
             elif len(matches) > 1:
-                findings.append(issue('AMBIGUOUS', 'error', prefix + ' has several possible targets.', [n] + [r.line for r in matches]))
+                findings.append(issue('AMBIGUOUS', 'error', prefix + ' has several possible targets.', [n] + [r.line for r in matches], **context))
             elif matches[0].kind != expected:
-                findings.append(issue('WRONG_TYPE', 'error', prefix + f' expects {expected}, found {matches[0].kind}.', [n, matches[0].line]))
+                findings.append(issue('WRONG_TYPE', 'error', prefix + f' expects {expected}, found {matches[0].kind}.', [n, matches[0].line], **context))
             else:
                 person, family = (record.id, target) if record.kind == 'INDI' else (target, record.id)
                 role = 'child' if tag in {'FAMC', 'CHIL'} else 'partner'
                 pairs[person, family, role].append(claim)
     links = []
     arcs = {}
-    graph, reverse = defaultdict(list), defaultdict(list)
     for (person, family, role), claims in sorted(pairs.items()):
         owners = {c['owner'] for c in claims}
         reciprocal = len(owners) == 2
@@ -178,53 +235,65 @@ def audit(data):
         if not reciprocal:
             missing = person if family in owners else family
             expected = ('FAMC' if role == 'child' else 'FAMS') if missing == person else ('CHIL' if role == 'child' else 'HUSB or WIFE')
-            findings.append(issue('ONE_SIDED', 'warning', f'{person} / {family} ({role}): check {expected} in {missing}.', [c['line'] for c in claims] + [index[missing][0].line]))
+            findings.append(issue('ONE_SIDED', 'warning', f'{person} / {family} ({role}): check {expected} in {missing}.', [c['line'] for c in claims] + [index[missing][0].line], subjects=[person, family], person=person, family=family, role=role, missing_side=missing, declarations=claims))
         a, b = (family, person) if role == 'child' else (person, family)
-        graph[a].append(b)
-        graph[b]
-        reverse[b].append(a)
         arcs[a, b] = link
-    for node in graph:
-        graph[node].sort()
-    for group in components(graph, reverse):
-        if len(group) < 2:
-            continue
-        path = cycle_witness(group, graph)
-        hops = [arcs[a, b] for a, b in zip(path, path[1:])]
-        lines = [c['line'] for hop in hops for c in hop['claims']]
-        findings.append(issue('ANCESTRY_CYCLE', 'review', 'Recorded memberships form a loop: ' + ' -> '.join(path), lines, path=path, component=sorted(group)))
+    findings.extend(cycle_findings(arcs))
     findings.sort(key=lambda f: (f['lines'][0], f['code'], f['message']))
     count = Counter(r.kind for r in records)
-    return dict(schema=1, gedcom_version=version, summary=dict(people=count['INDI'], families=count['FAM'], memberships=len(links), reciprocal=sum(link['reciprocal'] for link in links), void_placeholders=void_count, findings=len(findings)), findings=findings, memberships=links, records=[dict(id=r.id, kind=r.kind, line=r.line) for r in records if r.kind in TAGS])
+    return dict(schema=1, gedcom_version=version, summary=dict(people=count['INDI'], families=count['FAM'], memberships=len(links), reciprocal=sum(link['reciprocal'] for link in links), void_placeholders=void_count, findings=len(findings)), findings=findings, memberships=links, records=[dict(id=r.id, kind=r.kind, line=r.line, declarations=r.claims) for r in records if r.kind in TAGS])
 
 
 def text_report(report):
     summary = report['summary']
     print(f"GEDCOM {report['gedcom_version']} | {summary['people']} people, {summary['families']} families | {summary['reciprocal']}/{summary['memberships']} reciprocal memberships | {summary['findings']} findings")
     for finding in report['findings']:
-        lines = ', '.join(str(n) for n in finding['lines'])
-        print(f"[{finding['severity']}] {finding['code']}  {finding['message']}  [lines {lines}]")
+        print_finding(finding)
+
+
+def print_finding(finding):
+    lines = ', '.join(str(n) for n in finding['lines'])
+    print(f"[{finding['severity']}] {finding['code']}  {finding['message']}  [lines {lines}]")
+    if finding['code'] == 'ANCESTRY_CYCLE':
+        print(f"  Witness: {finding['basis']}")
+        for hop in finding['hops']:
+            sides = 'reciprocal' if hop['reciprocal'] else 'one-sided'
+            evidence = []
+            for claim in hop['claims']:
+                detail = f"{claim['tag']} L{claim['line']}"
+                for q in claim.get('qualifiers', []):
+                    detail += f" [{q['tag']} {q['value']} L{q['line']}]"
+                evidence.append(detail)
+            print(f"  {hop['source']} -> {hop['target']} ({sides})  {', '.join(evidence)}")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Trace GEDCOM family links back to their declarations.')
     parser.add_argument('file', help='GEDCOM export or - for standard input')
     parser.add_argument('--json', action='store_true', help='emit a complete, machine-readable evidence report')
-    parser.add_argument('--show', metavar='XREF', help='inspect all resolved direct memberships for one person or family')
+    parser.add_argument('--show', metavar='XREF', help='inspect direct declarations, resolved memberships and findings for an identifier')
     args = parser.parse_args(argv)
     try:
         data = sys.stdin.buffer.read() if args.file == '-' else Path(args.file).read_bytes()
         report = audit(data)
         if args.show:
             selected = [r for r in report['records'] if r['id'] == args.show]
-            if len(selected) != 1:
-                raise InputError(f'Expected one person or family named {args.show}, found {len(selected)}.')
+            if not selected:
+                raise InputError(f'No person or family named {args.show}.')
             links = [m for m in report['memberships'] if args.show in (m['person'], m['family'])]
-            view = {'record': selected[0], 'memberships': links}
+            related = [f for f in report['findings'] if args.show in f['subjects']]
+            view = {'record': selected[0] if len(selected) == 1 else None,
+                    'records': selected, 'memberships': links, 'findings': related}
             if args.json:
                 print(json.dumps(view, ensure_ascii=False, indent=2))
             else:
-                print(f"{args.show} {selected[0]['kind']} [line {selected[0]['line']}] | {len(links)} memberships")
+                for record in selected:
+                    print(f"{record['id']} {record['kind']} [line {record['line']}]")
+                    for declaration in record['declarations']:
+                        print(f"  L{declaration['line']}  {declaration['tag']} {declaration['target']}")
+                print(f'{len(links)} resolved memberships, {len(related)} findings')
+                for finding in related:
+                    print_finding(finding)
                 for link in links:
                     print(f"  {link['person']} / {link['family']} ({link['role']}, {'reciprocal' if link['reciprocal'] else 'one-sided'})")
                     for claim in link['claims']:

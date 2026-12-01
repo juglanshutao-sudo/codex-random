@@ -1,9 +1,23 @@
 GEDCOM 7.0 | 3 people, 2 families | 4/5 reciprocal memberships | 3 findings
 [review] ANCESTRY_CYCLE  Recorded memberships form a loop: @FDOCK@ -> @ISOL@ -> @FHILL@ -> @IREN@ -> @FDOCK@  [lines 7, 8, 12, 13, 19, 20, 23, 24]
+  Witness: reciprocal-uncontested
+  @FDOCK@ -> @ISOL@ (reciprocal)  FAMC L12, CHIL L20
+  @ISOL@ -> @FHILL@ (reciprocal)  FAMS L13, WIFE L23
+  @FHILL@ -> @IREN@ (reciprocal)  FAMC L8 [PEDI ADOPTED L9], CHIL L24
+  @IREN@ -> @FDOCK@ (reciprocal)  FAMS L7, HUSB L19
 [warning] ONE_SIDED  @ITAO@ / @FDOCK@ (child): check CHIL in @FDOCK@.  [lines 16, 18]
 [error] DANGLING  @ITAO@ FAMS @FMISSING@ has no target record.  [lines 17]
 GEDCOM 7.0 | 3 people, 2 families | 4/4 reciprocal memberships | 0 findings
-@IREN@ INDI [line 5] | 2 memberships
+@IREN@ INDI [line 5]
+  L7  FAMS @FDOCK@
+  L8  FAMC @FHILL@
+2 resolved memberships, 1 findings
+[review] ANCESTRY_CYCLE  Recorded memberships form a loop: @FDOCK@ -> @ISOL@ -> @FHILL@ -> @IREN@ -> @FDOCK@  [lines 7, 8, 12, 13, 19, 20, 23, 24]
+  Witness: reciprocal-uncontested
+  @FDOCK@ -> @ISOL@ (reciprocal)  FAMC L12, CHIL L20
+  @ISOL@ -> @FHILL@ (reciprocal)  FAMS L13, WIFE L23
+  @FHILL@ -> @IREN@ (reciprocal)  FAMC L8 [PEDI ADOPTED L9], CHIL L24
+  @IREN@ -> @FDOCK@ (reciprocal)  FAMS L7, HUSB L19
   @IREN@ / @FDOCK@ (partner, reciprocal)
     L7  @IREN@ FAMS @FDOCK@
     L19  @FDOCK@ HUSB @IREN@

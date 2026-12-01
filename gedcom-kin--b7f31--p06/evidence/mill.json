@@ -24,6 +24,12 @@
         24
       ],
       "message": "Recorded memberships form a loop: @FDOCK@ -> @ISOL@ -> @FHILL@ -> @IREN@ -> @FDOCK@",
+      "subjects": [
+        "@FDOCK@",
+        "@FHILL@",
+        "@IREN@",
+        "@ISOL@"
+      ],
       "path": [
         "@FDOCK@",
         "@ISOL@",
@@ -36,6 +42,104 @@
         "@FHILL@",
         "@IREN@",
         "@ISOL@"
+      ],
+      "basis": "reciprocal-uncontested",
+      "hops": [
+        {
+          "source": "@FDOCK@",
+          "target": "@ISOL@",
+          "person": "@ISOL@",
+          "family": "@FDOCK@",
+          "role": "child",
+          "reciprocal": true,
+          "claims": [
+            {
+              "owner": "@ISOL@",
+              "tag": "FAMC",
+              "target": "@FDOCK@",
+              "line": 12
+            },
+            {
+              "owner": "@FDOCK@",
+              "tag": "CHIL",
+              "target": "@ISOL@",
+              "line": 20
+            }
+          ]
+        },
+        {
+          "source": "@ISOL@",
+          "target": "@FHILL@",
+          "person": "@ISOL@",
+          "family": "@FHILL@",
+          "role": "partner",
+          "reciprocal": true,
+          "claims": [
+            {
+              "owner": "@ISOL@",
+              "tag": "FAMS",
+              "target": "@FHILL@",
+              "line": 13
+            },
+            {
+              "owner": "@FHILL@",
+              "tag": "WIFE",
+              "target": "@ISOL@",
+              "line": 23
+            }
+          ]
+        },
+        {
+          "source": "@FHILL@",
+          "target": "@IREN@",
+          "person": "@IREN@",
+          "family": "@FHILL@",
+          "role": "child",
+          "reciprocal": true,
+          "claims": [
+            {
+              "owner": "@IREN@",
+              "tag": "FAMC",
+              "target": "@FHILL@",
+              "line": 8,
+              "qualifiers": [
+                {
+                  "tag": "PEDI",
+                  "value": "ADOPTED",
+                  "line": 9
+                }
+              ]
+            },
+            {
+              "owner": "@FHILL@",
+              "tag": "CHIL",
+              "target": "@IREN@",
+              "line": 24
+            }
+          ]
+        },
+        {
+          "source": "@IREN@",
+          "target": "@FDOCK@",
+          "person": "@IREN@",
+          "family": "@FDOCK@",
+          "role": "partner",
+          "reciprocal": true,
+          "claims": [
+            {
+              "owner": "@IREN@",
+              "tag": "FAMS",
+              "target": "@FDOCK@",
+              "line": 7
+            },
+            {
+              "owner": "@FDOCK@",
+              "tag": "HUSB",
+              "target": "@IREN@",
+              "line": 19
+            }
+          ]
+        }
       ]
     },
     {
@@ -45,7 +149,23 @@
         16,
         18
       ],
-      "message": "@ITAO@ / @FDOCK@ (child): check CHIL in @FDOCK@."
+      "message": "@ITAO@ / @FDOCK@ (child): check CHIL in @FDOCK@.",
+      "subjects": [
+        "@ITAO@",
+        "@FDOCK@"
+      ],
+      "person": "@ITAO@",
+      "family": "@FDOCK@",
+      "role": "child",
+      "missing_side": "@FDOCK@",
+      "declarations": [
+        {
+          "owner": "@ITAO@",
+          "tag": "FAMC",
+          "target": "@FDOCK@",
+          "line": 16
+        }
+      ]
     },
     {
       "code": "DANGLING",
@@ -53,7 +173,17 @@
       "lines": [
         17
       ],
-      "message": "@ITAO@ FAMS @FMISSING@ has no target record."
+      "message": "@ITAO@ FAMS @FMISSING@ has no target record.",
+      "subjects": [
+        "@ITAO@",
+        "@FMISSING@"
+      ],
+      "declaration": {
+        "owner": "@ITAO@",
+        "tag": "FAMS",
+        "target": "@FMISSING@",
+        "line": 17
+      }
     }
   ],
   "memberships": [
@@ -163,27 +293,110 @@
     {
       "id": "@IREN@",
       "kind": "INDI",
-      "line": 5
+      "line": 5,
+      "declarations": [
+        {
+          "owner": "@IREN@",
+          "tag": "FAMS",
+          "target": "@FDOCK@",
+          "line": 7
+        },
+        {
+          "owner": "@IREN@",
+          "tag": "FAMC",
+          "target": "@FHILL@",
+          "line": 8,
+          "qualifiers": [
+            {
+              "tag": "PEDI",
+              "value": "ADOPTED",
+              "line": 9
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "@ISOL@",
       "kind": "INDI",
-      "line": 10
+      "line": 10,
+      "declarations": [
+        {
+          "owner": "@ISOL@",
+          "tag": "FAMC",
+          "target": "@FDOCK@",
+          "line": 12
+        },
+        {
+          "owner": "@ISOL@",
+          "tag": "FAMS",
+          "target": "@FHILL@",
+          "line": 13
+        }
+      ]
     },
     {
       "id": "@ITAO@",
       "kind": "INDI",
-      "line": 14
+      "line": 14,
+      "declarations": [
+        {
+          "owner": "@ITAO@",
+          "tag": "FAMC",
+          "target": "@FDOCK@",
+          "line": 16
+        },
+        {
+          "owner": "@ITAO@",
+          "tag": "FAMS",
+          "target": "@FMISSING@",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "@FDOCK@",
       "kind": "FAM",
-      "line": 18
+      "line": 18,
+      "declarations": [
+        {
+          "owner": "@FDOCK@",
+          "tag": "HUSB",
+          "target": "@IREN@",
+          "line": 19
+        },
+        {
+          "owner": "@FDOCK@",
+          "tag": "CHIL",
+          "target": "@ISOL@",
+          "line": 20
+        },
+        {
+          "owner": "@FDOCK@",
+          "tag": "CHIL",
+          "target": "@VOID@",
+          "line": 21
+        }
+      ]
     },
     {
       "id": "@FHILL@",
       "kind": "FAM",
-      "line": 22
+      "line": 22,
+      "declarations": [
+        {
+          "owner": "@FHILL@",
+          "tag": "WIFE",
+          "target": "@ISOL@",
+          "line": 23
+        },
+        {
+          "owner": "@FHILL@",
+          "tag": "CHIL",
+          "target": "@IREN@",
+          "line": 24
+        }
+      ]
     }
   ]
 }
