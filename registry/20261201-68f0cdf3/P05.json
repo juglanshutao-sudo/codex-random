@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-68f0cdf3-P05-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "2aa7ae8b06ef4c16a2c06e3b342f8dd3",
+  "claim_sequence": 630,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "排版发行者在整套字体装机前找出命名冲突及错误样式链接",
+  "main_user_action": "读取多个 OpenType 文件，比对 PS 名称和四式家族链接并报告证据",
+  "core_mechanism": "跨字体聚合 name ID 1/2/6/16/17 与 OS/2、head 样式位，分辨重复文件、同名异体与粗斜体重位",
+  "inputs_outputs": "真实字体家族 → 冲突分类、字体与名称记录定位、CI 报告",
+  "distinct_from_related_projects": [
+    "已有项目根据 cmap 选最小字体集合或处理可变轴，本题审计安装名与四式样式链接"
+  ],
+  "project_path": "font-rollcall--68f0cdf3--p05",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863066+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "字体点名册",
+  "category": "C"
+}

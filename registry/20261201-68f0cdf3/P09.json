@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-68f0cdf3-P09-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "8aa56ea6d6014c8ba3f7bc75d856fdb9",
+  "claim_sequence": 634,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "让模型作者发现网格拓扑破口",
+  "main_user_action": "读取 OBJ 多边面并跟踪有向半边",
+  "core_mechanism": "边面关联分解边界链、非流形和同向接缝",
+  "inputs_outputs": "OBJ → 边界链和问题面标识",
+  "distinct_from_related_projects": [
+    "既有图形作品做绘制，未审计面拓扑"
+  ],
+  "project_path": "mesh-hem--68f0cdf3--p09",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863429+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "网格折边",
+  "category": "C"
+}

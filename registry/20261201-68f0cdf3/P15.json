@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-68f0cdf3-P15-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "c8b0ab5d1c034dca8ad1971af471490b",
+  "claim_sequence": 640,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "文本保管员修复字符编码缺失的历史资料",
+  "main_user_action": "从已知文本与编码训练字节模型，预测无标签文件，对等价译文和歧义弃判",
+  "core_mechanism": "平滑字节 n-gram 似然与严格解码候选相结合，列出竞争编码和逐段证据，隔离源文留出评估",
+  "inputs_outputs": "已知文本、候选编码与原始字节 → 模型、候选解码、人工复核清单",
+  "distinct_from_related_projects": [
+    "其他项目学习配对偏好或文本标签，本题处理字节级编码复原与相同字节的不可辨识性"
+  ],
+  "project_path": "codec-verdict--68f0cdf3--p15",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.864028+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "字节译判台",
+  "category": "E"
+}

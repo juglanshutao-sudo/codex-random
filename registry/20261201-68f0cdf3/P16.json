@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-68f0cdf3-P16-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "edd7c510abb84e9293d1b3b2191cbf13",
+  "claim_sequence": 641,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "计量实训者选择量块堆出指定正弦规角度",
+  "main_user_action": "给定中心距、角度和有数量限制的量块，比较最接近的可行堆叠",
+  "core_mechanism": "在整数微米库存上组合高度，传播高度与中心距误差界到倾角，处理不可达值",
+  "inputs_outputs": "正弦规参数与量块料架 → 量块组合、实际角度和公差包络",
+  "distinct_from_related_projects": [
+    "组合齿数为乘积速比，本题从加法堆高经反正弦及公差求倾角"
+  ],
+  "project_path": "sine-stack--68f0cdf3--p16",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.864093+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "正弦规量块组",
+  "category": "F"
+}

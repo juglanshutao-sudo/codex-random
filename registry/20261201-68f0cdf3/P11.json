@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-68f0cdf3-P11-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "058778d1086f4628a0a2022294e339d2",
+  "claim_sequence": 636,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "骰子单人策略游戏，按潮汐交付指定盐配方",
+  "main_user_action": "按回合投骰，分配盐到蒸发池并决定及时交货",
+  "core_mechanism": "用有限回合与到期蒸发的暂存池决定逐骰入池及精确配方出货",
+  "inputs_outputs": "种子和动作 → 合约、得分与可回放的终局",
+  "distinct_from_related_projects": [
+    "其他骰池游戏联通枝形或估计概率，此处是蒸发和订单时序控制"
+  ],
+  "project_path": "salt-cairn--68f0cdf3--p11",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863602+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "盐场值班",
+  "category": "B"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-68f0cdf3-P10-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "4659e249af6645ce95410cba55a425ee",
+  "claim_sequence": 635,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "艺术家编排两台胶片幻灯机的叠化演出",
+  "main_user_action": "选择图片、驻留和淡变时长，为两只片仓排片，生成原始画面演示与操作谱",
+  "core_mechanism": "按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加",
+  "inputs_outputs": "图片与叠化谱 → 双托盘装片单、操作时序、连续预演",
+  "distinct_from_related_projects": [
+    "已有拼接或照明控台处理单帧或通道，本作将实拍画面与两套物理片仓和不可见换片条件联结"
+  ],
+  "project_path": "lantern-dissolve--68f0cdf3--p10",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863498+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "双机幻灯谱",
+  "category": "D"
+}

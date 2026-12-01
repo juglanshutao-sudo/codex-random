@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-68f0cdf3-P07-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "0cf44194186946edb1fe9a6e5d93c4f3",
+  "claim_sequence": 632,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "暗房冲洗者对比曝光阶梯与密度曲线",
+  "main_user_action": "读取显影测试的光密度阶梯，重建特性曲线并估计指定密度的曝光及区间斜率",
+  "core_mechanism": "底片底灰扣除、对数曝光插值、未覆盖阈值和不单调诊断",
+  "inputs_outputs": "阶梯曝光和密度 CSV → 曲线、阈值与梯度报告",
+  "distinct_from_related_projects": [
+    "已有暗房软件做局部遮光，本项目从实测阶梯读数作感光测定"
+  ],
+  "project_path": "wedge-ledger--68f0cdf3--p07",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863206+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "感光楔账本",
+  "category": "C"
+}

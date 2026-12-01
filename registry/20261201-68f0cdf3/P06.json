@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-68f0cdf3-P06-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "243fb5ddea6b4d3482455afec2724699",
+  "claim_sequence": 631,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "实验人员从气体置换压力记录复核样品骨架体积与密度",
+  "main_user_action": "输入空白、已知体积标样和样品膨胀前后绝对压力",
+  "core_mechanism": "理想气体等温双腔体积平衡标定，求样品排气体积、重复测量离散和非物理解诊断",
+  "inputs_outputs": "压力和校准体积、质量 → 标定腔容、体积密度及逐次质量报告",
+  "distinct_from_related_projects": [
+    "已有导线项目为空间测量的闭合差，本题反演材料骨架体积"
+  ],
+  "project_path": "helium-cup--68f0cdf3--p06",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863139+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "气容测密账",
+  "category": "F"
+}

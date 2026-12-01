@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-68f0cdf3-P02-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "b5f78e50271745338b153619005c85a7",
+  "claim_sequence": 627,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "研究抽样设计与多维交互",
+  "main_user_action": "以相同求值次数重复抽样并比对误差",
+  "core_mechanism": "各维独立随机排列的拉丁超立方对照 IID，在解析期望上测方差",
+  "inputs_outputs": "样本量、维数、积分模型 → 逐种子估计与误差比",
+  "distinct_from_related_projects": [
+    "已有自适应求积按局部误差分配节点，本题测随机分层对交互项的影响"
+  ],
+  "project_path": "strata-orchard--68f0cdf3--p02",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.862679+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "分层果园",
+  "category": "F"
+}

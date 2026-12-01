@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-68f0cdf3-P14-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "746b104cef4b4e2ba10466882b6b5a3a",
+  "claim_sequence": 639,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "创作者制作圆柱镜装置的版画",
+  "main_user_action": "设定观察点、镜半径与纸面，映射图像并回读",
+  "core_mechanism": "按指定虚拟图像面向圆柱求交、镜面反射和平面交点，反采样输出纸上扭曲图案",
+  "inputs_outputs": "图像和镜体几何 → 可打印图、预览与几何校验",
+  "distinct_from_related_projects": [
+    "与已登记节奏编译或柱镜多视点交织均不同，本项目作圆柱表面镜面反射"
+  ],
+  "project_path": "mirror-annulus--68f0cdf3--p14",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863965+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "圆镜摹印",
+  "category": "D"
+}

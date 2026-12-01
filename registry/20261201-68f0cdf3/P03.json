@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-68f0cdf3-P03-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "7c566a82ddde4384a1da37577b3578f7",
+  "claim_sequence": 628,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "研究稀疏零型确定的结构秩何时高估具体填值的矩阵秩",
+  "main_user_action": "比较相同支撑在独立与相关赋值下的精确秩",
+  "core_mechanism": "二分图最大匹配给结构上界，以有限域消元和可枚举填值统计抵消，与匹配见证对照",
+  "inputs_outputs": "矩阵零型及非零填值族 → 匹配、精确秩、失败比例与反例",
+  "distinct_from_related_projects": [
+    "矩阵带宽重排只改变编号，本题保持零型而改变赋值并检验秩缺失"
+  ],
+  "project_path": "rank-cancellation--68f0cdf3--p03",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.862826+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "消去秩册",
+  "category": "G"
+}

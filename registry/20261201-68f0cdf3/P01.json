@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-68f0cdf3-P01-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "03506a35e7ce492485a403de7fbb521a",
+  "claim_sequence": 626,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "研究时间局部性怎样改变自调整搜索树代价",
+  "main_user_action": "在访问直方图相同而次序不同的轨迹上重放查询",
+  "core_mechanism": "自底向上 splay 的 zig/zig-zig/zig-zag 旋转，对照固定平衡树，分报比较次数与旋转成本",
+  "inputs_outputs": "键序列与局部次序 → 每步成本、树不变量、排序效应实验",
+  "distinct_from_related_projects": [
+    "有序前缀树预先优化静态码字，本项目在线转动存储键的二叉查询树"
+  ],
+  "project_path": "splay-migration--68f0cdf3--p01",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.862257+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "旋树迁徙",
+  "category": "G"
+}

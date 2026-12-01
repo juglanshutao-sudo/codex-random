@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-68f0cdf3-P08-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "59be36fb655b48cc9659618bc50e8bcc",
+  "claim_sequence": 633,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "CI 维护者定位反复失败和重试掩盖的失败",
+  "main_user_action": "载入 JUnit XML 测试报告和重跑记录",
+  "core_mechanism": "解析同项历史与显式重试扩展，区分矛盾与缺失运行",
+  "inputs_outputs": "报告序列 → 测试轨迹、机器报告、门禁结果",
+  "distinct_from_related_projects": [
+    "协调登记内无测试轨迹分析"
+  ],
+  "project_path": "retry-quarry--68f0cdf3--p08",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863277+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "重试采石场",
+  "category": "C"
+}

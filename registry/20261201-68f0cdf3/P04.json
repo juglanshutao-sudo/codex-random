@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-68f0cdf3-P04-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "9f9064e5958f4126b87872e25cb6fca8",
+  "claim_sequence": 629,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "研究传感器采样时间的可辨识性",
+  "main_user_action": "对同一信号施加可控时间扭曲并复原对齐",
+  "core_mechanism": "带约束 DTW 对比全 DTW、时钟对角线，已知真值与不可辨识反例",
+  "inputs_outputs": "成对序列 → 对齐路径、误差与访问量",
+  "distinct_from_related_projects": [
+    "已有音频相关估时延，本题估非线性局部映射"
+  ],
+  "project_path": "tempo-ribbon--68f0cdf3--p04",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.862965+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "时距带",
+  "category": "F"
+}

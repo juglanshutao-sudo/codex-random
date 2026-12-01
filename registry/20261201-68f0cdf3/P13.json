@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-68f0cdf3",
+  "project_id": "20261201-68f0cdf3-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-68f0cdf3-P13-initial",
+  "transaction_id": "aa98e7e6f5d34367b2763f5128421bf5",
+  "attempt_id": "6a40fda8ab324e019657209a7bfb37da",
+  "claim_sequence": 638,
+  "based_on_coordination_commit": "8662c159f7b51ef86b3a29eef2ec28e9ce71d10e",
+  "purpose": "语言工具作者解释 CFG 的语法歧义",
+  "main_user_action": "加载 CNF 文法，解析 token 串并比较派生",
+  "core_mechanism": "CYK 动态规划在共享森林中精确计数，按序号提取不同树",
+  "inputs_outputs": "声明文法与输入 → 图表、派生数与见证树",
+  "distinct_from_related_projects": [
+    "已登记 PEG 比较优先分支，此题处理真正多义 CFG、计数与取树"
+  ],
+  "project_path": "parse-terrace--68f0cdf3--p13",
+  "work_branch": "lab/20261201-68f0cdf3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:08.863873+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 core validation",
+  "name": "句法层台",
+  "category": "G"
+}
