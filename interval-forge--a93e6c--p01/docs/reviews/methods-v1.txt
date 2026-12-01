@@ -1,0 +1,87 @@
+Independent methods review a93e6c P01 • 6bea2cf2572bace04bc3250d494e32b59d97679e
+$ cd /tmp/a93e6c-rmethods-snapshot/interval-forge--a93e6c--p01
+$ OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -B /tmp/a93e6c-rmethods-p01.py
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+independent integer-set oracle + oriented forward scan: 400 mixed cases passed
+sparse index,sweep,forward_emitted [4656, 96, 96]
+dense index,sweep,forward_emitted [9216, 9216, 9216]
+tails index,sweep,forward_emitted [5298, 1202, 1202]
+clusters index,sweep,forward_emitted [5031, 851, 851]
+forge.py join --plan index exit= 0 stdout= b'left_id,right_id,start,end\n"first\rsecond","r,1",-1,1\n' parsed= [['left_id', 'right_id', 'start', 'end'], ['first\rsecond', 'r,1', '-1', '1']]
+forge.py join --plan sweep exit= 0 stdout= b'left_id,right_id,start,end\n"first\rsecond","r,1",-1,1\n' parsed= [['left_id', 'right_id', 'start', 'end'], ['first\rsecond', 'r,1', '-1', '1']]
+same inputs compare exit= 0 matches= 1
+inverted interval exit= 1 stderr= forge: /tmp/tmp_uo7fr9c/left:2: end precedes start
+
+exit=0
+
+===== SELF-CONTAINED PROBE (save as probe.py and run in snapshot project) =====
+import csv, io, itertools, json, os, platform, random, subprocess, sys, tempfile
+from collections import Counter
+from pathlib import Path
+sys.path.insert(0, os.getcwd())
+from joins import Metrics, Row, index_join, sweep_join
+from experiments import workload
+print(platform.platform(), sys.version)
+# Oriented forward scan over two start-sorted arrays: enumerate only later starts
+# inside a window, splitting ties left-first. Endpoints and IDs follow normal contract.
+def forward(left, right):
+    a, b = [sorted((r for r in arr if r.start < r.end), key=lambda r:r.start) for arr in (left,right)]
+    i=j=0
+    out=Counter()
+    while i<len(a) and j<len(b):
+        if a[i].start <= b[j].start:
+            h=j
+            while h<len(b) and b[h].start < a[i].end:
+                out[a[i].id,b[h].id,b[h].start,min(a[i].end,b[h].end)] += 1
+                h+=1
+            i+=1
+        else:
+            h=i
+            while h<len(a) and a[h].start < b[j].end:
+                out[a[h].id,b[j].id,a[h].start,min(a[h].end,b[j].end)] += 1
+                h+=1
+            j+=1
+    return out
+def check(left,right,integers=False):
+    ref=forward(left,right)
+    if integers:
+        truth=Counter()
+        for l,r in itertools.product(left,right):
+            ticks=sorted(set(range(l.start,l.end))&set(range(r.start,r.end)))
+            if ticks:truth[l.id,r.id,ticks[0],ticks[-1]+1]+=1
+        assert ref==truth
+    counts=[]
+    for plan in (index_join,sweep_join):
+        m=Metrics(); assert Counter(plan(left,right,m))==ref
+        counts.append(m.candidate_pairs)
+    assert counts[-1]==ref.total()
+    return counts+[ref.total()]
+rng=random.Random(65537)
+for trial in range(400):
+    tabs=[]
+    for side in 'LR':
+        rows=[]
+        for i in range(rng.randrange(18)):
+            a,b=sorted(rng.choices(range(-9,10),k=2)); rows.append(Row(side+str(i),a,b))
+        tabs.append(rows)
+    check(*tabs,integers=True)
+print('independent integer-set oracle + oriented forward scan: 400 mixed cases passed')
+for kind in ('sparse','dense','tails','clusters'):
+    print(kind,'index,sweep,forward_emitted',check(*workload(kind,96,65537)))
+with tempfile.TemporaryDirectory() as tmp:
+    tabs=[]
+    for name,idx in [('left','first\rsecond'),('right','r,1')]:
+        p=Path(tmp)/name
+        with p.open('w',newline='') as f:
+            w=csv.writer(f);w.writerow(('id','start','end'));w.writerow((idx,-1,1))
+        tabs.append(str(p))
+    for plan in ['index','sweep']:
+        s=subprocess.run([sys.executable,'forge.py','join','--plan',plan,*tabs],capture_output=True,check=True)
+        decoded=list(csv.reader(io.StringIO(s.stdout.decode(),newline='')))
+        print('forge.py join --plan',plan,'exit=',s.returncode,'stdout=',repr(s.stdout),'parsed=',decoded)
+    cmd=subprocess.run([sys.executable,'forge.py','compare',*tabs],capture_output=True,check=True)
+    print('same inputs compare exit=',cmd.returncode,'matches=',json.loads(cmd.stdout)['matches'])
+    p=Path(tabs[0]);p.write_text('id,start,end\nbroken,3,2\n')
+    cmd=subprocess.run([sys.executable,'forge.py','join',*tabs],capture_output=True)
+    print('inverted interval exit=',cmd.returncode,'stderr=',cmd.stderr.decode().strip())
+    assert cmd.returncode!=0
