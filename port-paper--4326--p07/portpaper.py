@@ -167,9 +167,9 @@ def export(folder, name, digest, config, points, min_rl, max_delta, passivity_to
               "| 复核项 | 判据 | 越限频点 | 最差值 | 对应 Hz | 源行 |",
               "|---|---|---:|---:|---:|---:|"]
     for i, (value, p) in enumerate(worst):
-        criterion = f"< {min_rl:g} dB" if i < 2 else f"> {max_delta:g}"
+        criterion = f"< {display(min_rl)} dB" if i < 2 else f"> {display(max_delta)}"
         label = ("端口 1 回损 / dB", "端口 2 回损 / dB", "复数互易偏差")[i]
-        report.append(f"| {label} | {criterion} | {counts[i]} | {value:.9g} | {display(p.hz)} | {p.line} |")
+        report.append(f"| {label} | {criterion} | {counts[i]} | {display(value)} | {display(p.hz)} | {p.line} |")
     report.extend(["", "回损为 −20 log₁₀|Sᵢᵢ|，零反射记作 inf。互易偏差为 |S₂₁ − S₁₂|，无量纲。",
                    "阈值相等时通过。最差值并列时显示频率最低的一点。判据用于筛选复核，解释需结合器件及测量不确定度。", "",
                    "逐点矩阵及指标见 points.csv，逐项越限见 witnesses.csv，Hz / RI 规范化档见 normalized.s2p。"])

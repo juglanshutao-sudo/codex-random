@@ -45,6 +45,6 @@ def write_check(folder, points, tolerance):
             if peak is None or sigma > peak[0]:
                 peak = (sigma, point)
     value, p = peak
-    return (f"相干双端激励复核使用最大奇异值上限 {limit:.12g}，"
-            f"共 {count} 个频点越限。最大值 {value:.9g} 出现在 {p.hz:.12g} Hz（源行 {p.line}）。"
+    return (f"相干双端激励复核使用最大奇异值上限 {limit!r}，"
+            f"共 {count} 个频点越限。最大值 {value!r} 出现在 {p.hz!r} Hz（源行 {p.line}）。"
             "逐点单位入射波激励见 passivity.csv。")

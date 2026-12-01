@@ -32,3 +32,7 @@ python3 -m unittest discover -s tests -v
 `fixtures/thru-100-excerpt.s2p` 源于 scikit-rf v1.6.2 时域反射实验的 **measurement** 目录。实验记录为 2018-02-19 使用 Anritsu MS46524B 对 100 mm FR-4 微带直通件做完整双端口校准后的测量。扫频 1 MHz 至 10 GHz，步长 1 MHz，IF 带宽 1 kHz，功率 0 dBm。保留文件头、首个样点及原始序号 100、200、…、10000 的行与原始精度，共 101 点；所有示例统计仅针对摘样。上游 BSD-3-Clause 通知及免责条款随附。原档 SHA-256 为 `d6cde91d1abc82e8e00d636548e3d437ad7172964bae269fed87f308340213c4`。[实测原档](https://raw.githubusercontent.com/scikit-rf/scikit-rf/v1.6.2/doc/source/examples/networktheory/tdr_measurement_vs_simulation/measurement/P1-MSL_Thru_100-P2.s2p) · [实验说明](https://github.com/scikit-rf/scikit-rf/blob/v1.6.2/doc/source/examples/networktheory/Time%20domain%20reflectometry%2C%20measurement%20vs%20simulation.ipynb) · [上游许可证](fixtures/LICENSE-scikit-rf.txt)
 
 代码、构造的 75 Ω 方向性网络及本项目原创内容使用 [MIT 许可证](LICENSE)。派生的实测摘样及输出保留上游许可。参照、验证命令与阶段证据见[研发记录](docs/development.md)。
+
+## 同相或反相入射会改变结论吗
+
+运行 `python3 portpaper.py fixtures/thru-100-excerpt.s2p coherent-sheet --passivity-tol 0.001`。在两口共同实参考阻抗的前提下，算法计算每个频点散射矩阵的最大奇异值，并给出达到它的一对单位入射复振幅。单独从每个口测得的传输幅度都不超过 1 时，相干组合仍可能得到大于 1 的增益。读者可以把所给激励乘回原矩阵核验。阈值含用户选择的绝对容差；这里只筛查离散测点。[101 个测点及激励见证](evidence/passivity.csv)
