@@ -17,6 +17,7 @@ RULE = "parcelvote.irv.strict-active.parallel-ties.v1"
 MAX_STATES = 16384
 MAX_CANDIDATES = 32
 MAX_ROWS = 20000
+MAX_PROFILE_BYTES = 8 * 1024 * 1024
 
 class Invalid(ValueError):
     pass
@@ -52,8 +53,12 @@ class Profile:
     def members(self, mask):
         return [i for i in range(len(self.names)) if mask & (1 << i)]
 
+def load_profile(path):
+    with path.open("rb") as handle:
+        return parse(handle.read(MAX_PROFILE_BYTES + 1))
+
 def parse(raw):
-    require(len(raw) <= 8 * 1024 * 1024, "profile exceeds 8 MiB")
+    require(len(raw) <= MAX_PROFILE_BYTES, "profile exceeds 8 MiB")
     data = read_json(raw)
     require(type(data) is dict and set(data) == {"candidates", "ballots"}, "expected candidates and ballots")
     names = data["candidates"]
@@ -193,6 +198,20 @@ def verify(profile, cert):
         require(type(cert.get(field)) is type(value) and cert[field] == value, f"wrong {field}")
     return len(checked)
 
+def verified_summary(cert):
+    n = len(cert["nodes"])
+    state = "complete" if cert["complete"] else "partial"
+    lines = [f"Verified {n} states. Search {state}."]
+    if cert["no_active_terminal"]:
+        lines.append(f"No winner: all {cert['total']} ballot weight exhausted.")
+    else:
+        lines.append(f"Confirmed winners {json.dumps(cert['confirmed'], ensure_ascii=False)}.")
+    if not cert["complete"]:
+        unresolved = sorted(set(cert["possible_upper"]) - set(cert["confirmed"]))
+        lines.append(f"{len(cert['frontier'])} unexpanded state(s). Additional candidates still possible "
+                     f"{json.dumps(unresolved, ensure_ascii=False)}. Increase --max-states to explore remaining transfers.")
+    return "\n".join(lines)
+
 def save(path, data, protected=()):
     if path is None:
         print(data, end="")
@@ -227,7 +246,7 @@ def main(argv=None):
     verifying.add_argument("certificate", type=Path)
     args = parser.parse_args(argv)
     try:
-        profile = parse(args.profile.read_bytes())
+        profile = load_profile(args.profile)
         if args.command == "count":
             cert = count(profile, args.max_states)
             save(args.output, json.dumps(cert, ensure_ascii=False, indent=2) + "\n", [args.profile])
@@ -235,9 +254,8 @@ def main(argv=None):
                 print("PARTIAL search; confirmed winners form a lower bound. See frontier and possible_upper.", file=sys.stderr)
             return 0 if cert["complete"] else 3
         cert = read_json(args.certificate.read_bytes())
-        n = verify(profile, cert)
-        print(f"Verified {n} states. Search {'complete' if cert['complete'] else 'partial'}. "
-              f"Confirmed winners {json.dumps(cert['confirmed'], ensure_ascii=False)}.")
+        verify(profile, cert)
+        print(verified_summary(cert))
     except (OSError, ValueError, RecursionError) as exc:
         print(f"ParcelVote: {exc}", file=sys.stderr)
         return 2
