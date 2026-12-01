@@ -9,10 +9,23 @@
   "core_mechanism": "整数别名表与前缀二分的构造和查询成本分解",
   "inputs_outputs": "权重及换表频率→正确质量与回本阈值",
   "project_path": "alias-toll--a9e47c31--p01",
-  "title": "alias-toll",
+  "title": "别名表的重建成本 · Alias Toll",
   "claim_event_id": "4f6b8d9b-43fe-42bb-b1c0-9ba3553f9e42",
   "research": true,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "已登记",
-  "version": "立项"
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "run": "python3 experiment.py --report evidence/run/paired.csv",
+  "demo": "evidence/focus-report.txt",
+  "review": "docs/review-p04.md",
+  "reviews": [
+    "docs/review-p04.md",
+    "docs/review-p05.md",
+    "docs/review-p06.md"
+  ],
+  "value_evidence": "DESIGN.md",
+  "format": "Python CLI／采样摊销实验",
+  "review_baseline": "3fed7bc",
+  "summary": "完整替换权重之后，比较整数别名表和前缀查找需要多少抽样才能收回构表成本。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
 }
