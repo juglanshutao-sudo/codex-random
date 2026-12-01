@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P12",
+  "slot": "P12",
+  "name": "turnpike-proof",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-ef739a/P12/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 492,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "组合数学学习者",
+  "main_user_action": "从成对距离重建线性坐标集",
+  "core_mechanism": "多重集回溯与镜像规范化并给出异构同距解",
+  "inputs_outputs": "距离袋→全部规范解与证书",
+  "distinct_from_related_projects": [
+    "精确覆盖拼块不重建一维点集"
+  ],
+  "project_path": "turnpike-proof--ef739a--p12",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.643025+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "重复距离消耗与反射规范",
+  "validation": "暴力小域与同距反例"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P05",
+  "slot": "P05",
+  "name": "caption-clock",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-ef739a/P05/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 485,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "字幕校时人员",
+  "main_user_action": "把滚动字幕转成可复核的普通字幕和逐句稿",
+  "core_mechanism": "从滚动字幕快照的行后缀与前缀演化恢复稳定发言、对不确定重复保留来源",
+  "inputs_outputs": "滚动字幕快照→稳定字幕、文本和来源映射",
+  "distinct_from_related_projects": [
+    "同期时间映射和剪辑表项目不复原重复显示的行"
+  ],
+  "project_path": "caption-clock--ef739a--p05",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.642045+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "真实重复与滚动复制无法天然区分；时间归属有歧义",
+  "validation": "真实滚动样本、重复话语、重开导出"
+}

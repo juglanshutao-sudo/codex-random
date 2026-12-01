@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P06",
+  "slot": "P06",
+  "name": "tar-members",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-ef739a/P06/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 486,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "归档维护者",
+  "main_user_action": "检查启动镜像中各硬链接实际对应的归档载荷",
+  "core_mechanism": "在未压缩的newc CPIO启动归档分段内按设备与inode聚合硬链接，回填延后出现的载荷并验证组一致性",
+  "inputs_outputs": "newc/CRC CPIO流→含分段、路径及共享载荷来源的清单",
+  "distinct_from_related_projects": [
+    "让出同期tar比较题；本项目解析独立CPIO格式并重建同一镜像的硬链接组，不比较两份tar"
+  ],
+  "project_path": "tar-members--ef739a--p06",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.642149+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "最后成员携带内容、trailer重用inode",
+  "validation": "独立生成样本、跨段硬链、归档损坏与摘要"
+}

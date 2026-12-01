@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P08",
+  "slot": "P08",
+  "name": "folio-dsc",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-ef739a/P08/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 488,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "档案制印人员",
+  "main_user_action": "识别多页PS里可独立定位的物理页及嵌套文档伪页标",
+  "core_mechanism": "依PostScript DSC层次和定长数据块定位顶层物理页，读取trailer后置页数，生成逐页字节区间和逻辑编号审计",
+  "inputs_outputs": "DSC PostScript→物理页索引、原文偏移与一致性报告",
+  "distinct_from_related_projects": [
+    "为避让同期多笔核销改为页面字节索引，PDF PageLabels不解析DSC嵌套和原始数据块"
+  ],
+  "project_path": "folio-dsc--ef739a--p08",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.642292+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "嵌套文档与非文本数据的伪分隔符",
+  "validation": "真实工具生成的PS、嵌套与atend页数"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P11",
+  "slot": "P11",
+  "name": "moire-folio",
+  "category": "A",
+  "owner": "/root/p11",
+  "claim_event_id": "20261202-ef739a/P11/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 491,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "版画体验者",
+  "main_user_action": "叠放可动曲线光栅并输出印页",
+  "core_mechanism": "双层相位场产生可保存与重演的运动摩尔纹",
+  "inputs_outputs": "参数与相位→双层矢量图版与动态预览",
+  "distinct_from_related_projects": [
+    "旧版套色印刷处理颜色分离，不利用相位差合成运动"
+  ],
+  "project_path": "moire-folio--ef739a--p11",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.642573+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "采样混叠与导出对齐",
+  "validation": "操作截图、分层导出回读"
+}

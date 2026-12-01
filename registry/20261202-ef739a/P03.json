@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P03",
+  "slot": "P03",
+  "name": "root-bracket",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-ef739a/P03/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 483,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "数值方法学习者",
+  "main_user_action": "改变根间距及系数扰动，观察预测失效和复根出现",
+  "core_mechanism": "在显式多项式族中扰动幂基系数，比较一阶简单根位移预测与高精度实根或共轭根变化",
+  "inputs_outputs": "多项式与系数扰动→真实位移和线性预测误差",
+  "distinct_from_related_projects": [
+    "同期括区保护割线测收敛，本题测输入条件导致的根敏感性"
+  ],
+  "project_path": "root-bracket--ef739a--p03",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.641878+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "近重根与根配对归属",
+  "validation": "解析或高精度基准、重根和共轭反例"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P09",
+  "slot": "P09",
+  "name": "contact-lineage",
+  "category": "C",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-ef739a/P09/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 489,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "联系人同步维护者",
+  "main_user_action": "比较两个vCard快照中多值属性的稳定来源与修改",
+  "core_mechanism": "用vCard 4 CLIENTPIDMAP把本地PID源号归一到URI，核对跨文件多值联系方式的属性身份、冲突和未映射源",
+  "inputs_outputs": "两份vCard 4→带属性ID来源的属性差异与无法匹配诊断",
+  "distinct_from_related_projects": [
+    "同期iTIP项目处理日历修订；此处处理联系人同卡的多个成员属性和局部号重映射"
+  ],
+  "project_path": "contact-lineage--ef739a--p09",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.642378+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "标识别名与重复属性的歧义",
+  "validation": "RFC6350同步示例、源号重排与折行"
+}

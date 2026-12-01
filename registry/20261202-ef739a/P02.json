@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P02",
+  "slot": "P02",
+  "name": "pivotal-deal",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-ef739a/P02/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 482,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "投票权研究者",
+  "main_user_action": "改变权重与配额、比较等预算采样",
+  "core_mechanism": "排列反转对偶采样与精确子集枢轴概率比较",
+  "inputs_outputs": "投票权重→误差分布和反例",
+  "distinct_from_related_projects": [
+    "同期席位分配研究改变人口的翻转量",
+    "同期精确投票权工具输出联盟见证；本题以精确解为实验基线，目标是检验反序抽样方差而非开发投票权计算器"
+  ],
+  "project_path": "pivotal-deal--ef739a--p02",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.641662+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "配额对称性与预算匹配",
+  "validation": "精确子集基线、多条件多种子"
+}

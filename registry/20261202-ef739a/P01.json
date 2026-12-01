@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P01",
+  "slot": "P01",
+  "name": "scar-front",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-ef739a/P01/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 481,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "字符串算法研究者",
+  "main_user_action": "改变匹配密度观察两种LCS算法开销交叉",
+  "core_mechanism": "稀疏匹配位置链和位并行LCS的密度交叉比较、全矩阵长度验证",
+  "inputs_outputs": "字符串对→最长公共子序列长度、工作量与内存剖面",
+  "distinct_from_related_projects": [
+    "同期已登记带宽编辑距离；本题研究稀疏位置链与位并行LCS，不设编辑阈值"
+  ],
+  "project_path": "scar-front--ef739a--p01",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.641445+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "重复字母与工作量跨表示比较",
+  "validation": "精确长度、重复和反相关序列"
+}

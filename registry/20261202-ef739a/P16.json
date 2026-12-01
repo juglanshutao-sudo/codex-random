@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P16",
+  "slot": "P16",
+  "name": "ice-core-log",
+  "category": "E",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-ef739a/P16/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 496,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "层序标注研究者",
+  "main_user_action": "训练、审查分裂、导出可解释岩相预测",
+  "core_mechanism": "按钻孔分组留出评估地层分类树，并按验证集损失剪枝、导出每次分裂的解释",
+  "inputs_outputs": "有标签的钻孔测井数值→剪枝树、未见钻孔标注及决策路径",
+  "distinct_from_related_projects": [
+    "同期音高和轨迹解码均使用序列模型；本题用树与留孔剪枝检验跨孔迁移"
+  ],
+  "project_path": "ice-core-log--ef739a--p16",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.643608+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "缺测分流与同孔数据泄漏",
+  "validation": "已获许可真实测井资料或明确有界的标注基准、留孔对照"
+}

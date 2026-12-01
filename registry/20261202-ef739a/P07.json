@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P07",
+  "slot": "P07",
+  "name": "braille-cells",
+  "category": "D",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-ef739a/P07/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 487,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "触觉图形制作者",
+  "main_user_action": "编写图元并导出可压印图形",
+  "core_mechanism": "将几何路径光栅化为六点盲文并按物理页分块",
+  "inputs_outputs": "绘图配方→Unicode校样与PEF",
+  "distinct_from_related_projects": [
+    "现有PEF装订处理已有盲文，不把几何制图变为点阵"
+  ],
+  "project_path": "braille-cells--ef739a--p07",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.642221+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "点位方向与页接缝",
+  "validation": "PEF逆解、边缘图案"
+}

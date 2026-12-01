@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P10",
+  "slot": "P10",
+  "name": "terrace-herd",
+  "category": "B",
+  "owner": "/root/p10",
+  "claim_event_id": "20261202-ef739a/P10/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 490,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "完全信息策略游戏玩家",
+  "main_user_action": "在山坡棋图放羊与围虎，切换两派检验困局",
+  "core_mechanism": "依据尼泊尔Bagh-Chal交错对角图的非对称围困与跳吃：山羊投放转移动、虎捕获或受困、原创残局与回放",
+  "inputs_outputs": "棋位与投放、走子或跳吃→合法行动、战局结果与回放",
+  "distinct_from_related_projects": [
+    "偏序巧克力、限步水闸与推理证词均已让出；本题为带投放阶段的非对称图上围猎棋"
+  ],
+  "project_path": "terrace-herd--ef739a--p10",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.642486+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "落点合法与行动阶段、重复局面",
+  "validation": "双阵营实战、投放转移动、跳吃围困和重放"
+}

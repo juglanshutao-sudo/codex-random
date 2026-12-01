@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P15",
+  "slot": "P15",
+  "name": "lantern-meter",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-ef739a/P15/1",
+  "transaction_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "attempt_id": "cb6f0d8a-09ee-4626-91d8-181b30ea6d7d",
+  "claim_sequence": 495,
+  "based_on_coordination_commit": "ee782f185f5aee02674a1b13c9bee20ea0165ebf",
+  "purpose": "诗歌与朗诵创作者",
+  "main_user_action": "按重轻音和休止编排多行朗诵练习",
+  "core_mechanism": "节拍约束动态对齐与带重音的节奏点击轨编译",
+  "inputs_outputs": "标注音节与韵律模板→对齐谱及WAV练习轨",
+  "distinct_from_related_projects": [
+    "元音合成和声部编译不做文本节拍对齐"
+  ],
+  "project_path": "lantern-meter--ef739a--p15",
+  "work_branch": "lab/20261202-ef739a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:01.643496+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证",
+  "risks": "插漏拍与采样时间对齐",
+  "validation": "人工扫描、回读音频"
+}
