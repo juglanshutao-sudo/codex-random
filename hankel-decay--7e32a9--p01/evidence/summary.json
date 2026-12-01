@@ -1,0 +1,31 @@
+{
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "overall": {
+    "trials": 768,
+    "pencil": 639,
+    "hann": 202,
+    "rectangular": 364,
+    "pencil_only": 437,
+    "hann_only": 0,
+    "incomplete_pencil": 9,
+    "decay_mae_per_s": 9.921589128223701,
+    "decay_largest_signed_error_per_s": 1240.4729519889138
+  },
+  "primary": {
+    "trials": 64,
+    "pencil": 64,
+    "hann": 0,
+    "rectangular": 6,
+    "pencil_only": 64,
+    "hann_only": 0,
+    "incomplete_pencil": 0,
+    "decay_mae_per_s": 0.5041244300265798,
+    "decay_largest_signed_error_per_s": 3.0100464842472405,
+    "gain": 1.0,
+    "threshold": 0.25,
+    "supported": true
+  }
+}
