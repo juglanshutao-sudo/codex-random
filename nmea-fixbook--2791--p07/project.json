@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "name": "航迹对钟簿",
+  "category": "C",
+  "project_id": "20261201-2791e7e3-P07",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "purpose": "航迹数据整理者",
+  "main_user_action": "从 NMEA 接收机日志核对带日期与只有时分秒的位置，导出带质量证据的航迹",
+  "core_mechanism": "检查语句校验和，把 GGA 和 RMC 的 UTC 时刻、日期跨午夜配对，保留无效或冲突的固定解",
+  "inputs_outputs": "NMEA 文本→GeoJSON 和逐条异常清单",
+  "project_path": "nmea-fixbook--2791--p07",
+  "title": "航迹对钟簿",
+  "version": "V1",
+  "status": "独立审查中",
+  "exploratory": false,
+  "demo": "demo/midnight/fixes.geojson",
+  "run": "python fixbook.py fixtures/midnight.nmea --out OUTPUT",
+  "validation_evidence": "evidence/v1-ogr.txt",
+  "v1_source_commit": "8367fa2c166ad8b2632b42c164ae01cdd9559c19"
+}

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "weights": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "fanin": 2,
+  "exact_limit": 8,
+  "input_bytes": 9,
+  "sequential": {
+    "written": 18,
+    "depth": 2,
+    "operations": 3,
+    "steps": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "write_amplification": 2.0
+  },
+  "shortest": {
+    "written": 15,
+    "depth": 3,
+    "operations": 3,
+    "steps": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "write_amplification": 1.6666666666666667
+  },
+  "frontier": [
+    {
+      "budget": 0,
+      "minimum_written": null,
+      "steps": []
+    },
+    {
+      "budget": 1,
+      "minimum_written": null,
+      "steps": []
+    },
+    {
+      "budget": 2,
+      "minimum_written": 18,
+      "steps": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "budget": 3,
+      "minimum_written": 15,
+      "steps": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    }
+  ],
+  "pareto": [
+    [
+      2,
+      18
+    ],
+    [
+      3,
+      15
+    ]
+  ]
+}
