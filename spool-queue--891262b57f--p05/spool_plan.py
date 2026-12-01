@@ -50,7 +50,12 @@ def fixed(raw, places):
     return int(whole) * 10**places + int(frac.ljust(places, '0'))
 
 
-def read_table(path, spool):
+def slicer_grams(raw):
+    micrograms = fixed(raw, 6)
+    return (micrograms + 99_999) // 100_000
+
+
+def read_table(path, spool, intake=None):
     fields = SPOOL_FIELDS if spool else JOB_FIELDS
     rows = []
     seen = set()
@@ -70,7 +75,11 @@ def read_table(path, spool):
                     raise PlanError(f'重复 ID {key}')
                 seen.add(key)
                 diameter = fixed(dia, 2)
-                amount = fixed(weight, 1)
+                if not spool and intake is not None:
+                    amount = slicer_grams(weight)
+                    intake.append(dict(job=key, estimate_g=weight, planned_g=grams(amount)))
+                else:
+                    amount = fixed(weight, 1)
                 if not diameter or material == '*' or (spool and color == '*'):
                     raise PlanError('直径须大于零，只有作业颜色允许通配符 *')
                 common = (key, material.casefold(), color.casefold(), diameter)
@@ -96,7 +105,7 @@ def match(spool, job):
             and job.color in ('*', spool.color))
 
 
-def solve(spools, jobs, state_limit=MAX_STATES):
+def solve(spools, jobs, state_limit=MAX_STATES, *, required=None, reference=None):
     if len(spools) > MAX_SPOOLS or len(jobs) > MAX_JOBS:
         raise PlanError('超出精确求解范围（最多 8 卷、20 项作业）')
     compatible = [[i for i, sp in enumerate(spools) if match(sp, job)] for job in jobs]
@@ -106,6 +115,10 @@ def solve(spools, jobs, state_limit=MAX_STATES):
     base = len(jobs) + 1
     weight_unit = sum(job.grams for job in jobs) + 1
     values = [base ** (3 - j.priority) * weight_unit + j.grams for j in jobs]
+
+    # For a replan only, a single primary score point dominates all row edits.
+    if reference is not None:
+        values = [value * base for value in values]
 
     @lru_cache(maxsize=None)
     def best(index, left):
@@ -122,15 +135,24 @@ def solve(spools, jobs, state_limit=MAX_STATES):
                 continue
             following = list(left)
             following[i] -= job.grams
-            score = values[index] + best(index + 1, tuple(following))[0]
+            suffix, _ = best(index + 1, tuple(following))
+            if suffix < 0:
+                continue
+            unchanged = reference is not None and reference[index] == i
+            score = values[index] + suffix + int(unchanged)
             if score > high_score:
                 high_score, choice = score, i
+        if index == required:
+            return high_score, choice
         skip_score = best(index + 1, left)[0]
+        if skip_score >= 0 and reference is not None and reference[index] is None:
+            skip_score += 1
         return (skip_score, None) if skip_score > high_score else (high_score, choice)
 
     left = tuple(sp.usable for sp in spools)
     try:
-        best(0, left)
+        if best(0, left)[0] < 0:
+            raise PlanError('强制作业不能分配给任何一卷')
         path = []
         for k, job in enumerate(jobs):
             _, i = best(k, left)
@@ -143,11 +165,15 @@ def solve(spools, jobs, state_limit=MAX_STATES):
 
 
 def grams(unit):
-    return f'{unit // 10}.{unit % 10}'
+    sign = '-' if unit < 0 else ''
+    return f'{sign}{abs(unit) // 10}.{abs(unit) % 10}'
 
 
 def report(spools, jobs):
-    path, states = solve(spools, jobs)
+    return describe(spools, jobs, *solve(spools, jobs))
+
+
+def describe(spools, jobs, path, states):
     left = [sp.usable for sp in spools]
     placed = []
     counts = [0, 0, 0]
@@ -185,13 +211,71 @@ def report(spools, jobs):
                 searched_states=states, assignments=placed, spools=balances, unassigned=refused)
 
 
+def compare_forced(spools, jobs, job_id):
+    target = next((idx for idx, job in enumerate(jobs) if job.id == job_id), None)
+    if target is None:
+        raise PlanError(f'强制单 ID {job_id!r} 不在队列中')
+    original, states = solve(spools, jobs)
+    baseline = describe(spools, jobs, original, states)
+    result = dict(forced_job=job_id, baseline=baseline)
+    wanted = jobs[target]
+    if not any(match(sp, wanted) and sp.usable >= wanted.grams for sp in spools):
+        stock = []
+        for sp in spools:
+            mismatches = []
+            if sp.material != wanted.material:
+                mismatches.append('material')
+            if wanted.color not in ('*', sp.color):
+                mismatches.append('color')
+            if sp.diameter != wanted.diameter:
+                mismatches.append('diameter_mm')
+            stock.append(dict(spool=sp.id, mismatches=mismatches, initial_usable_g=grams(sp.usable),
+                              minimum_extra_usable_g=None if mismatches else grams(wanted.grams - sp.usable)))
+        result.update(status='infeasible', alternative=None,
+                      witness=dict(required_g=grams(wanted.grams), spools=stock))
+        return result
+    if original[target] is not None:
+        revised = original
+        alternative = baseline
+    else:
+        revised, states = solve(spools, jobs, required=target, reference=original)
+        alternative = describe(spools, jobs, revised, states)
+    admitted, displaced, reassigned = [], [], []
+    count_delta = [0, 0, 0]
+    mass_delta = 0
+    for job, before, after in zip(jobs, original, revised):
+        if before == after:
+            continue
+        if before is None:
+            admitted.append(job.id)
+            count_delta[job.priority - 1] += 1
+            mass_delta += job.grams
+        elif after is None:
+            displaced.append(job.id)
+            count_delta[job.priority - 1] -= 1
+            mass_delta -= job.grams
+        else:
+            reassigned.append(dict(job=job.id, old_spool=spools[before].id, new_spool=spools[after].id))
+    result.update(status='feasible', alternative=alternative, admitted=admitted, displaced=displaced,
+                  reassigned=reassigned, delta=dict(count_by_priority=count_delta,
+                  total_assigned_g=grams(mass_delta)))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description='以整卷兼容和保留克数规划小型打印队列，JSON 写到标准输出。')
     parser.add_argument('spools', help='库存 CSV')
     parser.add_argument('jobs', help='作业 CSV')
+    parser.add_argument('--slicer-precision', action='store_true', help='将切片克数向上取到 0.1 g，输出原始和计划值')
+    parser.add_argument('--force', metavar='JOB_ID', help='比较原排单与指定作业必须接单的精确方案')
     args = parser.parse_args()
     try:
-        plan = report(read_table(args.spools, True), read_table(args.jobs, False))
+        intake = [] if args.slicer_precision else None
+        spools = read_table(args.spools, True)
+        jobs = read_table(args.jobs, False, intake)
+        plan = report(spools, jobs) if args.force is None else compare_forced(spools, jobs, args.force)
+        if intake is not None:
+            plan['slicer_intake'] = intake
     except (OSError, UnicodeError, csv.Error, PlanError) as exc:
         parser.exit(2, f'余丝排单：{exc}\n')
     print(json.dumps(plan, indent=2, ensure_ascii=False))
