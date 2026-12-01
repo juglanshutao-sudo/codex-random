@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P04",
+  "slot": "P04",
+  "name": "候梯时间研究所",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-f9ea0616/P04/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1009,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "运筹研究者",
+  "main_user_action": "回放同一客流比较调度",
+  "core_mechanism": "方向扫描与最近呼叫在容量限制下的等待尾部比较",
+  "inputs_outputs": "到达目的楼层事件→乘客等待分布",
+  "distinct_from_related_projects": [
+    "与换乘表及铁路道岔游戏不同，按乘客请求动态调度"
+  ],
+  "project_path": "lift-traffic--f9ea--p04",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.965725+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "并发上下客时序、右截尾",
+  "validation": "客流守恒及同轨迹复现"
+}

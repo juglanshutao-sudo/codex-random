@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P11",
+  "slot": "P11",
+  "name": "先修课排程册",
+  "category": "G",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-f9ea0616/P11/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1016,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "课程规划者",
+  "main_user_action": "排定有先修关系的课程学期",
+  "core_mechanism": "约束搜索满足学分上限及开课周期，展示最短学制与无解理由",
+  "inputs_outputs": "课程图与学分→排课和不可行解释",
+  "distinct_from_related_projects": [
+    "与铁路调度不同，按先修、有期开课和学分容量优化学期数"
+  ],
+  "project_path": "dependency-docket--f9ea--p11",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.966491+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "周期性开放、优化正确性",
+  "validation": "小规模穷举证书和不可行病例"
+}

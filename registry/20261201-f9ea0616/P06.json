@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P06",
+  "slot": "P06",
+  "name": "叠层文件谱",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-f9ea0616/P06/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1011,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "容器镜像维护者",
+  "main_user_action": "还原镜像层覆盖历史并追溯文件归属",
+  "core_mechanism": "离线解释 OCI tar 层 whiteout 和不透明目录、复原清单及逐路径来源",
+  "inputs_outputs": "镜像层序列→文件谱系和最终清单",
+  "distinct_from_related_projects": [
+    "与包摘要校核不同，按顺序解释命名空间覆盖并给出来源"
+  ],
+  "project_path": "tar-lineage--f9ea--p06",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.965846+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "同层语义、祖先目录遮挡",
+  "validation": "规范样例和对抗顺序"
+}

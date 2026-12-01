@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P16",
+  "slot": "P16",
+  "name": "节拍辨型器",
+  "category": "E",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-f9ea0616/P16/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1021,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "节奏创作者",
+  "main_user_action": "训练轻量序列分类器识别变速节奏",
+  "core_mechanism": "以标注节奏样本实际拟合分类器，留出测试、解释邻近节奏、对不确定样本拒识",
+  "inputs_outputs": "节拍间隔与标签→模型、预测与证据",
+  "distinct_from_related_projects": [
+    "与和弦标注不同，使用节拍间隔、留组分类与未知拒识"
+  ],
+  "project_path": "motif-decode--f9ea--p16",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.966786+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "速度归一化、训练测试泄漏",
+  "validation": "留组与未知类样例"
+}

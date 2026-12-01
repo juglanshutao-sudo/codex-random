@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P12",
+  "slot": "P12",
+  "name": "容器量取证明器",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-f9ea0616/P12/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1017,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "离散算法教学者",
+  "main_user_action": "在带标号的多个量杯中寻找达到指定量的最少操作序列",
+  "core_mechanism": "可配置取水倒空互倒语义、最短路计数和最优路线证书的独立校验",
+  "inputs_outputs": "容量起态目标→最优操作和不可达证据",
+  "distinct_from_related_projects": [
+    "与闸门一次均衡及容量规划不同，证明可重复使用量杯的最短操作数和多条等价路径"
+  ],
+  "project_path": "jug-calendar--f9ea--p12",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.966565+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "多条最短路、大状态界",
+  "validation": "小图穷举与逐步回放"
+}

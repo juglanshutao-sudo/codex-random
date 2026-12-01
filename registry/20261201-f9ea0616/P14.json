@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P14",
+  "slot": "P14",
+  "name": "盐港交易日",
+  "category": "B",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-f9ea0616/P14/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1019,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "策略玩家",
+  "main_user_action": "在有限航程中以航货和现金完成合同",
+  "core_mechanism": "确定种子的港口报价、货舱约束和航程截止形成可重玩的交易游戏",
+  "inputs_outputs": "行动序列→存档与终局账册",
+  "distinct_from_related_projects": [
+    "与公开拍卖不同，各港行程、货舱与交付期限共同约束决策"
+  ],
+  "project_path": "brine-exchange--f9ea--p14",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.966682+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "可解合同生成、策略退化",
+  "validation": "完整试玩、存读与穷举小局"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P05",
+  "slot": "P05",
+  "name": "盲文版面尺",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-f9ea0616/P05/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1010,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "盲文转录校对者",
+  "main_user_action": "审阅 BRF 每页每行占宽及定位点格",
+  "core_mechanism": "按北美 Braille ASCII 解码为六点格，保留换页与行号，定位超限并双向转码",
+  "inputs_outputs": "BRF→有页码的点格预览与诊断",
+  "distinct_from_related_projects": [
+    "与 PEF 转帖页不同，逐字符解码 BRF 与保留版面往返"
+  ],
+  "project_path": "braille-cells--f9ea--p05",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.965788+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "空行换页、字符映射可逆",
+  "validation": "公开规范字母表与分页往返"
+}

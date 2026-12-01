@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P13",
+  "slot": "P13",
+  "name": "夜谱刻版",
+  "category": "A",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-f9ea0616/P13/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1018,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "生成艺术读者",
+  "main_user_action": "用种子和谱式生成可印刷星空长卷",
+  "core_mechanism": "点过程与最小间距、分区排布和星群连线形成可复现原创星图",
+  "inputs_outputs": "种子参数→可缩放原创星图",
+  "distinct_from_related_projects": [
+    "与天文观测台不同，从种子合成架空星图印版"
+  ],
+  "project_path": "nocturne-press--f9ea--p13",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.966618+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "密度与碰撞、构图层次",
+  "validation": "解析 SVG、实渲染查验及种子复现"
+}

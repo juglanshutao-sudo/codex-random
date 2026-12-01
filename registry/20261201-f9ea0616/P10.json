@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P10",
+  "slot": "P10",
+  "name": "双倍收镖簿",
+  "category": "B",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-f9ea0616/P10/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1015,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "飞镖练习者",
+  "main_user_action": "输入余分和手感命中分布，选择可完成 double-out 的投掷路线",
+  "core_mechanism": "以剩余镖数与本轮起分构造 bust 回退及零分双倍规则，动态规划比较确定路线和随机偏镖路径",
+  "inputs_outputs": "局面和投掷概率→行动、胜率及回合重放",
+  "distinct_from_related_projects": [
+    "与牌类期望博弈不同，模拟偏镖与爆镖回退对 double-out 成局策略的影响"
+  ],
+  "project_path": "dart-finish--f9ea--p10",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.966408+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "回退与双倍边界、行动概率归一",
+  "validation": "逐分枚举与比赛实例"
+}

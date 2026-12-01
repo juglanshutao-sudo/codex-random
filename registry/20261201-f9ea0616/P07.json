@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P07",
+  "slot": "P07",
+  "name": "发票舍入账",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-f9ea0616/P07/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1012,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "电子发票接收方",
+  "main_user_action": "导入 UBL 发票检查应付额来源",
+  "core_mechanism": "精确十进制计算行额、折让、税组和应付额，引用条款与原字段",
+  "inputs_outputs": "UBL XML→逐层验算报告",
+  "distinct_from_related_projects": [
+    "与按电价计费不同，从发票各层反算已有账面与税基"
+  ],
+  "project_path": "invoice-rails--f9ea--p07",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.965893+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "舍入阶次、税率分组",
+  "validation": "公共样票与篡改单元"
+}

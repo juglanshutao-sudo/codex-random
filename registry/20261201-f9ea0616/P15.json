@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P15",
+  "slot": "P15",
+  "name": "帘幅对花裁剪台",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-f9ea0616/P15/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1020,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "布艺制作人",
+  "main_user_action": "给定窗高、布幅与花回，比较平接与半落错接的裁剪顺序",
+  "core_mechanism": "在离散循环印花相位上计入折边和可用卷长，给多幅窗帘求相位匹配的切起点、余料与接缝校样",
+  "inputs_outputs": "花回和尺寸→裁剪清单、可验相位及印版",
+  "distinct_from_related_projects": [
+    "与断头切割及布料瑕疵评级不同，解决花回周期在跨幅接缝及折边的对齐与余料"
+  ],
+  "project_path": "curtain-match--f9ea--p15",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.966733+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "半落跨重复、起料相位和上折边",
+  "validation": "实尺寸展开、逐相邻边界回算"
+}

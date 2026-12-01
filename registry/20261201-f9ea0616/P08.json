@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P08",
+  "slot": "P08",
+  "name": "桥牌轮转稽核",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-f9ea0616/P08/1",
+  "transaction_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "attempt_id": "7968389b162a4d34b0daff3dd27f7f77",
+  "claim_sequence": 1013,
+  "based_on_coordination_commit": "8577ace14e3683baec0d1d0d604511dd1605e271",
+  "purpose": "俱乐部桥牌赛事主任",
+  "main_user_action": "逐轮导入桌号、桌上牌组和参赛对",
+  "core_mechanism": "用配对与牌组关联检查重复交手、重复打牌、轮空与遗漏，为每一对生成移动路线卡",
+  "inputs_outputs": "赛程表→逐桌诊断、移动卡、轮次覆盖",
+  "distinct_from_related_projects": [
+    "与定约计分不同，核对每对牌手遇到哪些对手和牌组，生成换桌单"
+  ],
+  "project_path": "movement-docket--f9ea--p08",
+  "work_branch": "lab/20261201-f9ea0616",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:01.966131+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "轮空、同组牌多副语义",
+  "validation": "公开轮转表与篡改单轮"
+}
