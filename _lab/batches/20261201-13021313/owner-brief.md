@@ -6,4 +6,4 @@
 - 分阶段做实质工作。V0 试验最不确定的机制，保存可重复的小输入和输出。在 V1 做完端到端路径及边界测试，及时通知主智能体冻结版本并交给独立评审。V2 根据实际反馈关闭缺陷，独立复验。V3 进一步解决明确的参照差距，用对照数据或使用证据说明结果。提前构思 V3，切勿虚构反馈。每阶段记下目标、实际改动、命令、结果、剩余问题。
 - 研究项目预先固定可否证假设、比较基线、变量、指标和失败条件；提交原始数据、生成命令、环境、独立基准、反例及有限结论。普通项目需一位独立评审，研究项目分别由三位独立评审检查已有工作、方法、复现和反例，均由主智能体调度。作者不签发独立结论。
 - UI 项目实际阅读 codex-designer 分支 feat/codex-wish-native 的 SKILL.md、design-methodology 和 Wish 参考；比较四种真正不同的方向，自主选择，跑通核心、错误与恢复流程，实际截图并准备盲审。运行预览用项目专属端口或 file URL，DevTools/headless 可用于可重复操作。不公开部署。音视频必须真实渲染、解码和查看/播放。
-- 编写 README.md 和 project.json。后者需 id（20261201-13021313-Pxx）、title、category、purpose、mechanism、status、version、keywords、directory（仓库相对）、run、demo、review（这三个为项目相对路径，实际存在才写）。测试及公开报告保留相对路径，避免作者机器的绝对路径、缓存和无权发布的材料。允许英文或中文。独立评审报告由实际评审提供，主智能体协调绑定版本。
+- 编写 README.md 和 project.json。后者需 project_id（20261201-13021313-Pxx）、batch_id（20261201-13021313）、title、category（A–G）、purpose、core_mechanism、status、version、keywords、directory（仓库相对）、run、demo、review（这三个为项目相对路径，实际存在才写）。测试及公开报告保留相对路径，避免作者机器的绝对路径、缓存和无权发布的材料。允许英文或中文。独立评审报告由实际评审提供，主智能体协调绑定版本。
