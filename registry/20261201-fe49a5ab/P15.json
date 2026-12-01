@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P15",
+  "project_id": "20261201-fe49a5ab-P15",
+  "owner": "/root/p15",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P15",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 127,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "玩家通过有限按钮点亮指定星图，获得可解释提示",
+  "main_user_action": "玩家通过有限按钮点亮指定星图，获得可解释提示",
+  "core_mechanism": "GF(2) 状态变换、可达性和解见证，分章目标与自由种子",
+  "inputs_outputs": "灯盘与操作 → 解局、提示与重玩",
+  "distinct_from_related_projects": [
+    "Oddmark 用称量辨假，核心并非二元灯阵操作"
+  ],
+  "project_path": "lantern-parity--fe49a5ab--p15",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P11",
+  "project_id": "20261201-fe49a5ab-P11",
+  "owner": "/root/p11",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P11",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 123,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "弦乐演奏者确定音序在不同把位上的可行指法",
+  "main_user_action": "弦乐演奏者确定音序在不同把位上的可行指法",
+  "core_mechanism": "从调弦与品距生成可选音位，以换把、跨弦和伸展代价解多阶段路径",
+  "inputs_outputs": "单旋律音符与乐器调弦 → 指法表、备选路径与成本解释",
+  "distinct_from_related_projects": [
+    "同期卡农项目编排音符，本作保留音序而求解演奏位置"
+  ],
+  "project_path": "fretwalk--fe49a5ab--p11",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

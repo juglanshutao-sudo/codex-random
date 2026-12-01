@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P13",
+  "project_id": "20261201-fe49a5ab-P13",
+  "owner": "/root/p13",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P13",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 125,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "资料研究人员通过标记相关及不相关文档重新训练检索排序",
+  "main_user_action": "资料研究人员通过标记相关及不相关文档重新训练检索排序",
+  "core_mechanism": "语料拟合 TF-IDF 与 Rocchio 反馈，保留标签、排名变化和原文证据",
+  "inputs_outputs": "文档、查询、人工标注 → 可重开模型、可解释排名与留出评测",
+  "distinct_from_related_projects": [
+    "同时登记的和弦项目估计序列状态，本项目学习检索空间中的相关性方向"
+  ],
+  "project_path": "relevance-desk--fe49a5ab--p13",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

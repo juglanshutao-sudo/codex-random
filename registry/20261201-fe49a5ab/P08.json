@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P08",
+  "project_id": "20261201-fe49a5ab-P08",
+  "owner": "/root/p08",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P08",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 120,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "积木模型作者核对 LDraw MPD 模型的逐色零件及子组件用量",
+  "main_user_action": "积木模型作者核对 LDraw MPD 模型的逐色零件及子组件用量",
+  "core_mechanism": "解析多文件子模型实例、颜色继承、重复实例的数量与装配路径",
+  "inputs_outputs": "MPD 和零件列表 → 可追溯采购清单与缺件、循环诊断",
+  "distinct_from_related_projects": [
+    "其他项目检查 3MF 物体能否放入打印机，本项目计算积木及颜色库存与来源"
+  ],
+  "project_path": "brickbill--fe49a5ab--p08",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

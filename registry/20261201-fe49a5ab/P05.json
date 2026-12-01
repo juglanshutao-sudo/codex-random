@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P05",
+  "project_id": "20261201-fe49a5ab-P05",
+  "owner": "/root/p05",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P05",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 117,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "双语字幕校订者对照两个已上时轴的语言版本",
+  "main_user_action": "双语字幕校订者对照两个已上时轴的语言版本",
+  "core_mechanism": "按时间证据以单调动态规划对齐不同拆句，允许多对一、一对多或缺句，保留疑难组",
+  "inputs_outputs": "两份带时轴 SRT → 对照译稿、原 cue 映射和人工复核表",
+  "distinct_from_related_projects": [
+    "同期字幕项目按剪辑单重定时，这里两份时轴均保持原样，求跨语言句组对应"
+  ],
+  "project_path": "cuepair--fe49a5ab--p05",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

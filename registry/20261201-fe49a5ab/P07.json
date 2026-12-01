@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P07",
+  "project_id": "20261201-fe49a5ab-P07",
+  "owner": "/root/p07",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P07",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 119,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "观测档案人员检查科学相机的多扩展 FITS 图像",
+  "main_user_action": "观测档案人员检查科学相机的多扩展 FITS 图像",
+  "core_mechanism": "以 2880 字节边界遍历 HDU，解析 image 数值缩放、缺失值和二维 cutout",
+  "inputs_outputs": "FITS、HDU、像素窗口 → 结构清单与物理量样本",
+  "distinct_from_related_projects": [
+    "区别于 BagIt 载荷清单检查及既有模拟天文台，读取真实天文图像结构及坐标窗口"
+  ],
+  "project_path": "hduatlas--fe49a5ab--p07",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

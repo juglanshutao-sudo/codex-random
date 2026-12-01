@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P01",
+  "project_id": "20261201-fe49a5ab-P01",
+  "owner": "/root/p01",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P01",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 113,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "数值分析人员核验浮点求和的排列敏感性",
+  "main_user_action": "数值分析人员核验浮点求和的排列敏感性",
+  "core_mechanism": "顺序、配对与补偿求和对照精确二进有理数真值，区分问题条件数与舍入误差",
+  "inputs_outputs": "相消序列及其排列 → 精确误差、可复现反例",
+  "distinct_from_related_projects": [
+    "同期 P05 研究求积节点覆盖，此处输入已经给定，只研究有限精度加法"
+  ],
+  "project_path": "sumledger--fe49a5ab--p01",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

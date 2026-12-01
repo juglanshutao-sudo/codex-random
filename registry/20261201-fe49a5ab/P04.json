@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P04",
+  "project_id": "20261201-fe49a5ab-P04",
+  "owner": "/root/p04",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P04",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 116,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "媒体工程师研究音频采样数分配给分数帧率时的累计偏移",
+  "main_user_action": "媒体工程师研究音频采样数分配给分数帧率时的累计偏移",
+  "core_mechanism": "对照逐帧取整、按分段重置与保留有理相位三种时钟，分离连续节目和独立素材的参考相位",
+  "inputs_outputs": "采样率、帧率、分段清单 → 逐边界偏差、抖动和闭式反例",
+  "distinct_from_related_projects": [
+    "同期压缩项目最小化可逆字节流，在此研究帧与样本数的时钟误差；不是音频章节格式转换"
+  ],
+  "project_path": "tickcarry--fe49a5ab--p04",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

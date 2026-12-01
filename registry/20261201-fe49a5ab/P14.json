@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P14",
+  "project_id": "20261201-fe49a5ab-P14",
+  "owner": "/root/p14",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P14",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 126,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "采样制作者把 WAV 切成可复用的循环音频",
+  "main_user_action": "采样制作者把 WAV 切成可复用的循环音频",
+  "core_mechanism": "搜索边界波形相似度并导出帧精确循环、交叉淡化和账单",
+  "inputs_outputs": "PCM WAV、候选窗口 → WAV 循环与切点清单",
+  "distinct_from_related_projects": [
+    "Roomtone 用声学几何合成混响，此处编辑现有 PCM"
+  ],
+  "project_path": "wavecue--fe49a5ab--p14",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

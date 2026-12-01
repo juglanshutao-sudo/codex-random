@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P16",
+  "project_id": "20261201-fe49a5ab-P16",
+  "owner": "/root/p16",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P16",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 128,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "语言工具开发者压缩有限自动机并找出两个识别器何时分歧",
+  "main_user_action": "语言工具开发者压缩有限自动机并找出两个识别器何时分歧",
+  "core_mechanism": "可达状态划分最小化及乘积自动机 BFS 生成最短区分词，支持部分转移",
+  "inputs_outputs": "DFA、字母表 → 最小化状态映射或最短差异见证",
+  "distinct_from_related_projects": [
+    "同期 PEG 差异搜索是有界语法样例；有限自动机乘积可判定全语言等价，与栈程序项目也不同"
+  ],
+  "project_path": "finiteglass--fe49a5ab--p16",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

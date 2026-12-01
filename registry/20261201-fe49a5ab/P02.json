@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P02",
+  "project_id": "20261201-fe49a5ab-P02",
+  "owner": "/root/p02",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P02",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 114,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "模型评估者比较有限校准样本下的概率解释",
+  "main_user_action": "模型评估者比较有限校准样本下的概率解释",
+  "core_mechanism": "保序回归、分箱与恒等预测在分布变化下的独立留出实验",
+  "inputs_outputs": "得分和标签分布 → 配对风险、逐种子结果",
+  "distinct_from_related_projects": [
+    "既有识别游戏要求推理，此处估计概率失准"
+  ],
+  "project_path": "calibridge--fe49a5ab--p02",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

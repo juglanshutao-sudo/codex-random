@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P06",
+  "project_id": "20261201-fe49a5ab-P06",
+  "owner": "/root/p06",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P06",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 118,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "公交数据维护者找出线路上误配的停站位置",
+  "main_user_action": "公交数据维护者找出线路上误配的停站位置",
+  "core_mechanism": "把有顺序的站点单调配准到 GTFS 线路折线，环线和折返允许经过同一位置多次",
+  "inputs_outputs": "GTFS 路线形状与停站序列 → 每站沿线距离、偏离量与审计",
+  "distinct_from_related_projects": [
+    "同时登记的 P07 使用服务日与换乘时钟，本项目只用几何与停站顺序做位置审计"
+  ],
+  "project_path": "servicefold--fe49a5ab--p06",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}

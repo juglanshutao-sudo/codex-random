@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fe49a5ab",
+  "slot": "P03",
+  "project_id": "20261201-fe49a5ab-P03",
+  "owner": "/root/p03",
+  "claim_event_id": "8e9e14e7abb94a789c866448e14fa766-P03",
+  "transaction_id": "8e9e14e7abb94a789c866448e14fa766",
+  "attempt_id": "8e9e14e7abb94a789c866448e14fa766",
+  "claim_sequence": 115,
+  "based_on_coordination_commit": "183f5a07f27d73e38c724825d854bcd28b3d4017",
+  "purpose": "稀疏计算研究者比较消元次序",
+  "main_user_action": "稀疏计算研究者比较消元次序",
+  "core_mechanism": "模拟符号 Cholesky 补边与峰值前沿，小图最优次序作对照",
+  "inputs_outputs": "图族、排列 → 补边、前沿、见证",
+  "distinct_from_related_projects": [
+    "已有轨道谜题探索调度，此处是稀疏矩阵消元"
+  ],
+  "project_path": "fillfront--fe49a5ab--p03",
+  "work_branch": "lab/20261201-fe49a5ab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:52.307724+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and V1 under assigned project lead"
+}
