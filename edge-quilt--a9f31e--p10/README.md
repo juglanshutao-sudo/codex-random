@@ -60,3 +60,5 @@ python3 tests/browser.py
 作者实际查看了[桌面截图](evidence/desktop.png)、[手机截图](evidence/mobile.png)、[矛盾截图](evidence/conflict.png)及[独立 SVG 栅格预览](evidence/export.png)。手机采用上下排列并提供地图内部缩放，测试覆盖触屏放置、键盘放置、错误文件保留原工程。测试环境的管理策略阻止 `file://` 导航，因此复现路径采用上面的本机 HTTP 入口。详细设计及预设失败条件见[设计记录](evidence/design.md)。
 
 目录负责人为批次 20261202-a9f31e / P10。本目录原创代码和原创样例、插图按 [MIT 许可证](LICENSE) 提供。
+
+[独立评审、修正情况与最终复验](docs/review.md)
