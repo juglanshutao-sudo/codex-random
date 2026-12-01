@@ -1,9 +1,9 @@
-import {BOARDS,initial,legal,place,replay,suggest,pack,unpack} from './engine.mjs';
-import {draw,edgeName,nearest} from './chart.mjs';
+import {BOARDS,initial,legal,place,replay,suggest,pack,unpack,tracePool} from './engine.mjs';
+import {draw,edgeName,nearest,showRoute} from './chart.mjs';
 
 const $ = id => document.getElementById(id), names=['朱珊瑚','青海藻'], storeKey='reef-mosaic.save.v1';
 let board=BOARDS[0], first=0, mode='solo', state=initial(board), cursor=null, selected=null, timer;
-let storageNotice='';
+let storageNotice='', pool=0;
 try {
   const s=localStorage.getItem(storeKey);
   if(s) ({board,mode,first,state}=unpack(JSON.parse(s)));
@@ -50,6 +50,14 @@ function perform(id,focus=false){
   schedule();
 }
 function play(id,focus=false){if(canPlay() && legal(board,state).includes(id))perform(id,focus);}
+function drawWithRoute(s) {
+  draw($('board'),board,s,{active:canPlay(),selected,onEdge:play,onKey:boardKey});
+  if(!$('route-box').open)return;
+  const trace=tracePool(board,first,s,pool);
+  showRoute($('board'),board,trace);
+  const segments=trace.steps.map(step=>board.faces[step.from].id+' —'+board.edges[step.edge].label+'→ ').join('')+'外海';
+  $('route-text').textContent=(trace.cut===null?'当前可通行。':'第 '+trace.turn+' 手封住 '+board.edges[trace.cut].label+'。封闭前的水路：')+' '+segments;
+}
 function render(){
   const s=shown(), review=cursor!==null, choices=legal(board,s);
   if(!choices.includes(selected))selected=choices[0]??null;
@@ -61,7 +69,10 @@ function render(){
   $('s0').textContent=s.scores[0];$('s1').textContent=s.scores[1];
   $('report-title').textContent=s.done?'潮池全部归属':s.moves.length?'上一手':'第一手怎么下';
   $('report').textContent=report(s);
-  draw($('board'),board,s,{active:canPlay(),selected,onEdge:play,onKey:boardKey});
+  if(pool>=board.faces.length)pool=0;
+  $('pool-choice').replaceChildren(...board.faces.map((f,i)=>new Option(f.id+' 池 · '+f.value+' 分'+(s.owners[i]<0?'':' · '+names[s.owners[i]]),i)));
+  $('pool-choice').value=pool;
+  drawWithRoute(s);
   $('edge-list').replaceChildren(...choices.map(n=>new Option(edgeName(board,board.edges[n]),n)));
   if(!choices.length)$('edge-list').append(new Option('所有潮池已结算',''));
   $('edge-list').value=selected??'';
@@ -74,6 +85,8 @@ function render(){
   $('move-list').textContent=s.moves.map((m,i)=>(i+1)+'. '+board.edges[m.edge].label+(m.points?' (+'+m.points+')':'')).join('　');
   $('storage').textContent=storageNotice||'本机自动保存';
 }
+$('route-box').ontoggle=()=>drawWithRoute(shown());
+$('pool-choice').onchange=e=>{pool=Number(e.target.value);drawWithRoute(shown());};
 function at(n){cursor=n;selected=null;render();}
 $('place').onclick=()=>play(Number($('edge-list').value));
 $('edge-list').onchange=e=>setSelected(Number(e.target.value));

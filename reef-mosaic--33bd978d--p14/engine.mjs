@@ -136,3 +136,19 @@ export function unpack(raw) {
     throw Error('无法识别的棋谱格式');
   return {board,mode:raw.mode,first:raw.first,state:replay(board,raw.first,raw.moves)};
 }
+
+// Show a concrete route in the selected position. For an enclosed pool, reconstruct
+// the position immediately before its capture so the lost passage is inspectable.
+export function tracePool(board, first, state, faceIndex) {
+  if(!Number.isInteger(faceIndex) || faceIndex<0 || faceIndex>=board.sea)throw Error('未知的潮池');
+  const captureAt=state.moves.findIndex(m=>m.captured.includes(faceIndex));
+  const before=captureAt<0?state:replay(board,first,state.moves.slice(0,captureAt).map(m=>m.edge));
+  const tree=water(board,before.walls), steps=[];
+  for(let at=faceIndex;at!==board.sea;){
+    const link=tree[at];
+    if(!link)throw Error('水路无法还原');
+    steps.push({from:at,to:link.face,edge:link.edge});
+    at=link.face;
+  }
+  return {steps,cut:captureAt<0?null:state.moves[captureAt].edge,turn:captureAt<0?null:captureAt+1};
+}

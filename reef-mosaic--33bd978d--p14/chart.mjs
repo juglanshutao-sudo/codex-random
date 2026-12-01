@@ -93,3 +93,34 @@ export function nearest(b, options, current, key) {
   }
   return best;
 }
+
+export function showRoute(svg,b,trace) {
+  const g=el('g',{class:'map-print route-overlay','aria-hidden':true});
+  const pts=[], first=b.faces[trace.steps[0].from].center;
+  // Offset pool waypoints vertically so their point values remain legible.
+  pts.push([first[0], first[1]+15]);
+  let cutPoint;
+  for(const step of trace.steps) {
+    const e=b.edges[step.edge],p=b.points[e.a],q=b.points[e.b],mid=[(p[0]+q[0])/2,(p[1]+q[1])/2];
+    pts.push(mid);if(step.edge===trace.cut)cutPoint=mid;
+    if(step.to!==b.sea){
+      const c=b.faces[step.to].center;
+      pts.push([c[0],c[1]+15]);
+    }else{
+      const c=b.faces[step.from].center,dx=mid[0]-c[0],dy=mid[1]-c[1],len=Math.hypot(dx,dy);
+      pts.push([mid[0]+19*dx/len,mid[1]+19*dy/len]);
+    }
+  }
+  const route=pts.map(p=>p.join(',')).join(' '), ink='#234c77';
+  g.append(el('polyline',{points:route,fill:'none',stroke:'#fff8df','stroke-width':5.2,'stroke-linejoin':'round'}),
+    el('polyline',{points:route,fill:'none',stroke:ink,'stroke-width':2.4,'stroke-dasharray':'4 2','stroke-linejoin':'round'}),
+    el('circle',{cx:pts[0][0],cy:pts[0][1],r:3.2,fill:ink,stroke:'#fff8df','stroke-width':1}));
+  const tip=pts.at(-1),tail=pts.at(-2),angle=Math.atan2(tip[1]-tail[1],tip[0]-tail[0])*180/Math.PI;
+  g.append(el('path',{d:'M-5 -3.6L2 0L-5 3.6Z',transform:'translate('+tip.join(' ')+') rotate('+angle+')',fill:ink}));
+  if(cutPoint){
+    const cross=el('g',{transform:'translate('+cutPoint.join(' ')+')','data-cut':trace.cut});
+    cross.append(el('circle',{r:6.5,fill:'#aa4332',stroke:'#fff7dc','stroke-width':1.2}),el('path',{d:'M-2.8 -2.8l5.6 5.6m0-5.6l-5.6 5.6',stroke:'#fff7dc','stroke-width':1.6}));
+    g.append(cross);
+  }
+  svg.append(g);
+}
