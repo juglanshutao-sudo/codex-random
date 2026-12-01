@@ -68,6 +68,19 @@ def main():
         check_bundle(dest)
         q = dest/"instrument.json"
         require(json.loads(run("audit", q))["valid"], "relocated map")
+        require(json.loads(run("compare", p, q))["changed"] == 0, "portable aliases changed sound")
+        revised = json.loads(q.read_text())
+        revised["regions"][0]["root"] += 1
+        edited = dest/"edited.json"
+        edited.write_text(json.dumps(revised))
+        difference = json.loads(run("compare", q, edited))
+        region = revised["regions"][0]
+        count = ((region["keys"][1]-region["keys"][0]+1)
+                 * (region["velocities"][1]-region["velocities"][0]+1))
+        require(difference["changed"] == count and len(difference["rectangles"]) == 1, "changed bindings")
+        rectangle = difference["rectangles"][0]
+        require(rectangle["keys"] == region["keys"] and rectangle["velocities"] == region["velocities"]
+                and rectangle["after"]["root"]-rectangle["before"]["root"] == 1, "root diff rectangle")
         for f in (ROOT/"example/instrument").rglob("*"):
             if f.is_file():
                 require((dest/f.relative_to(ROOT/"example/instrument")).read_bytes() == f.read_bytes(),
