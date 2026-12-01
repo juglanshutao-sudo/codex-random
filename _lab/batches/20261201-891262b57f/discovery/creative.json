@@ -1,0 +1,226 @@
+{
+  "status": "2026-12-01 预登记研究；测试与实体制作均是将来验收计划。对应实际网页已打开。",
+  "guide": "已读 feat/codex-wish-native/SKILL.md、references/design-methodology.md、references/craft-patterns.md、references/wish-toolkit.md、examples/README.md 和 examples/04-kinetic-magazine-stagger.md。首屏动作、可读性、焦点、实际截图与功能／实体独立验收用于未来实施。",
+  "primary": [
+    {
+      "slug": "borrow-a-beat",
+      "title": "把一拍借给我",
+      "field": "参与式声音作品／双人合奏谱",
+      "user_action": "两人面对面，用手掌和桌面排练一段节奏。一人把自己的一击交给对方，分别试听两条声部，再合奏，听相同动机怎样换了发声的人。",
+      "mechanism": "先写一段原创十六格节奏。每个起音恰归一人，休止格保持空白。四段乐章逐步把击点从甲让给乙；让渡次序决定哪一段要频繁交接、哪一段像两人轮流讲话。共用计拍和每格同一时钟。",
+      "input": "十六格击点、4/4 拍速、两种自选敲击音色、四段交接次序。附一首可直接排练的原创短作。",
+      "output": "一段双声道 WAV、同步的甲乙排练 WAV 及两张可印单声部谱。两人只带纸谱也能合奏。",
+      "challenges": [
+        "相同起音表要驱动全部音频和谱面，非整采样间隔用累计时钟，避免末段两人漂开。",
+        "独立声部中的长休止和密集交接很难数，需提供入拍、弱拍位置、换手提示和空小节计数。"
+      ],
+      "uncertainty": "节奏让渡在混合声轨中是否听得出，与音色差异和交接速度有关。最有用的试听是同一动机的两个不同配谱。",
+      "value": "把一个人的节奏交给两个人，成品可以排练、表演和留存；与纸带修缺音、环境声空间导航的用户动作不同。",
+      "acceptance": "先用 90 与 113 BPM 出四段。逐事件验证 A∩B 为空、A∪B 等于原谱，按声道检查导出与分轨样本一致。再打印谱试排两轮，记录丢拍点。未获双人试演时只登记结构验收。",
+      "resources": "两种原创合成打击音、开源音频/排版库或 Python 标准库、耳机。第一阶段 45 分钟检查时间对齐与手工换手示例。",
+      "design": "面向表演的两条平行谱带，拍号与段号用文字，甲乙用实/空形状区分；可用键盘转让，静态纸谱保留所有指令。",
+      "refs": [
+        {
+          "project": "Louis Andriessen, Hoketus",
+          "url": "https://www.boosey.com/pages/cr/catalogue/cat_detail?=&langid=1&musicid=1542",
+          "learn": "两支乐队的击奏在时间上互补，可从空拍塑造整体声响。",
+          "gap": "原作有固定总谱；这里让演奏者重配同一原创动机的声部归属。"
+        },
+        {
+          "project": "Steve Reich, Clapping Music（作曲者节目注，LA Phil）",
+          "url": "https://www.laphil.com/works/clapping-music",
+          "learn": "固定声部与整拍移位使同一节奏产生不同听感，可借鉴易数的重复段落。",
+          "gap": "此作以相位移动组织变奏；本提案固定总起音，只转让演奏者。"
+        },
+        {
+          "project": "Terry Riley, In C（IRCAM 作品分析）",
+          "url": "https://ressources.ircam.fr/en/composer/terry-riley/workcourse",
+          "learn": "共同脉冲让演奏者自行决定模块重复次数。",
+          "gap": "这里固定每一乐章的节奏，创作选择集中在何时交给对方。"
+        }
+      ]
+    },
+    {
+      "slug": "same-page-testimony",
+      "title": "同页异供",
+      "field": "纸上文学／双人删诗写作",
+      "user_action": "甲乙各在同一份虚构证词上圈字，一人读出道歉，一人读出辩解。交换遮片后，只透出两人都保留的第三句话。",
+      "mechanism": "同一份编号词格作为两条子序列的母版。每人依原序挑词，标记共享锚点。两张开窗遮片取交集，得到角色都承认的词。以作者手动圈选和修改为核心，附短小原创的完整范作。",
+      "input": "原创或获准使用的母文、作者自定词格、甲乙两种立场和各自圈选。",
+      "output": "母文与两张对位遮片的 A4 黑白 PDF、甲乙台词、叠合后的第三句，以及可重开编辑的选择索引。",
+      "challenges": [
+        "同词多次出现时用位置而非词面求交，换行和标点在三种读法中均须可追溯。",
+        "纸窗过近会切断边框；用固定格距、校准尺及最小纸桥宽度计算模板。"
+      ],
+      "uncertainty": "两条读法与交集能否都通顺、且表达不同立场，仍依赖作者。首版人工完成一组范作，避免生成器代写。",
+      "value": "把观点的分歧与共识变成一件可以举起来对光阅读的作品；没有分支剧情，也不依赖发音或倒读。",
+      "acceptance": "准备 60–90 字见证稿及两条角色句，核对三个读法确为同一母文的有序索引子集。叠合 PDF 像素蒙版复算交集；纸件以 100% 比例实印、裁出、叠合，缺打印机则把实体试验列为待办。",
+      "resources": "原创证词、中文字体及许可、矢量 PDF；实体复核需普通打印机、纸、小刀及切割垫。45 分钟先试一页。",
+      "design": "版面按读者会拿到的纸页组织，编号词格可键盘选取；角色用边框和符号区分，首屏就能圈词并看到台词。",
+      "refs": [
+        {
+          "project": "Oulipo, Texte, images et manipulations",
+          "url": "https://oulipo.net/fr/texte-images-et-manipulations",
+          "learn": "Queneau 的同位诗行替换把纸上操作变成读法变化。",
+          "gap": "原例换整行；本提案保持母文顺序，以两份选词的位置交集形成第三读法。"
+        },
+        {
+          "project": "Visual Editions, Tree of Codes 制作记录",
+          "url": "https://www.flickr.com/photos/visualeditions/albums/72157623927920452/",
+          "learn": "出版社的模切测试展示实体开窗如何决定能看到哪些词。",
+          "gap": "出版成品的切口已定；此处由两位写作者各自决定位置并生成两张遮片。"
+        },
+        {
+          "project": "Borsuk、Juul、Montfort, The Deletionist",
+          "url": "https://thedeletionist.com/about.html",
+          "learn": "从网页有系统地删字留下诗，说明限定原序的删选就是创作材料。",
+          "gap": "其规则自动作用于网页；这里围绕双重立场手选，并可实物叠合。"
+        }
+      ]
+    },
+    {
+      "slug": "mirror-annulus",
+      "title": "镜中来信",
+      "field": "光学艺术／可印圆柱镜画",
+      "user_action": "作者先在反射画面里画一封带图的信，输入镜筒直径与预定眼位。收到纸的人把亮面圆筒放在校准环内，从标记方向看，纸上散开的笔画才在镜面重聚。",
+      "mechanism": "用眼点向虚拟画面采样的每条光线求与有限圆柱前表面的首次交点，沿法线反射到桌面。三角化有效采样区，将原画按投影网格重采样到平纸，裁掉漏出纸面或镜高的区域。成品附观测距离、方向、眼高和比例尺。",
+      "input": "自画的一行字或单色图、毫米制镜筒半径和高度、纸张、眼点的高度与水平距离。",
+      "output": "可按实际尺寸打印的 A4 环形扇区图及校准标记，带误差或丢失区域提示的镜中预览，以及可复用的参数和原画。",
+      "challenges": [
+        "掠射光线、镜筒背面、平行桌面或落在纸外的光线须分类，避免跨遮挡插值得到幽灵图案。",
+        "大拉伸区域在纸面容易出现锯齿、孔洞或细笔画丢失；必须用物理尺度估计打印分辨率，保持反射方向和汉字手性正确。"
+      ],
+      "uncertainty": "真实筒面圆度、接缝和观看眼位偏差会缩小可辨认范围。先打印有方向的测试图和粗笔画，再测一次眼点横向偏离 10 mm 的影响。",
+      "value": "可寄出的谜画拥有两种读法；改变半径或观看角度就能预见哪些笔画将挤出纸边，作者决定如何留白。",
+      "acceptance": "以非对称 F、方向箭头和九个定位点先做一个镜筒规格。用独立的纸点到镜点反射条件数值求解验证位置，再以导出图采样检查字形方向、打印毫米尺及 2 px 目标栅格定位容差。实体 100% 打印后记录实际筒径、眼位、照片；若缺镜筒只报告数值结果。",
+      "resources": "原创测试字形、二维几何和栅格库、PDF 导出；实体环节需纸、尺和近圆的镜面筒。先限单镜、单眼点、单页，60 分钟验证可映范围。",
+      "design": "以镜中原稿为编辑区、纸上变形稿为结果，两图用同色定位点相连；首笔即可反馈。调整设置显示尺标与不可映区域，可键盘平移眼位。",
+      "refs": [
+        {
+          "project": "Science Museum Group, Anamorphic picture",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co2043/anamorphic-picture-anamorphic-picture-anamorphic-mirror",
+          "learn": "馆藏圆柱镜及配图说明从特定镜面观看能重获可辨识图像，给出最终实物的参照。",
+          "gap": "固定的馆藏作品不提供个人画面与镜筒尺寸的配准工作流。"
+        },
+        {
+          "project": "François De Comité, Anamorphoses: general method",
+          "url": "https://www.cristal.univ-lille.fr/~decomite/anamorphoses/generalMethod.html",
+          "learn": "从眼点经过虚拟画面、镜面到承载平面的射线作图法，可作为几何依据。",
+          "gap": "这里增加一页纸边界、校准及独立反射复算，让收信人能按指定尺寸重现画面。"
+        },
+        {
+          "project": "Phillip Kent, Anamorph Me!",
+          "url": "https://www.anamorphosis.com/software.html",
+          "learn": "作者提供圆柱镜变形软件并说明近似极坐标变形，适合作为可比较的简化方法。",
+          "gap": "本提案将具体眼点、镜高和实际尺寸作为输入，明确警示超出纸面的部分。"
+        }
+      ]
+    },
+    {
+      "slug": "ebb-cache",
+      "title": "退潮以后",
+      "field": "可玩推理游戏／潮间带藏宝",
+      "user_action": "在虚构港湾选一处码头和一个潮位，询问当时步行到藏宝格的最短距离区间。在方格海图上划去不可能处，留下唯一位置再出发挖掘。",
+      "mechanism": "为格点指定离散高程，涨潮淹没低格并改变步行图。码头始终干燥，藏宝格选自高潮仍干燥区域。每次观测返回最短路区间或明确的不可达，消耗一枚观测签。生成器用真值枚举各问答能否区分候选，再编一道预算内可解的题。",
+      "input": "种子、6×6 或 8×8 的虚构港图、三档潮位、可选码头、查询与玩家标记。",
+      "output": "一局带复盘的本地谜题、可分享的种子号、每条线索排除格子的理由以及答后路线。",
+      "challenges": [
+        "岸格的可达性随潮位变化，不可达不能与距离过长合并；答案不应从颜色、初始可见性等意外泄漏。",
+        "唯一解并不保证在问数预算内可推导。小盘先枚举查询决策树，以最坏分支深度约束预算。"
+      ],
+      "uncertainty": "潮位会不会退化成换皮的三张距离表。先只留两种潮位，寻找至少一关必须比较同一码头在两潮的报告才能在预算内分辨。",
+      "value": "玩家通过选择调查时机改变可获得的证据；推理对象是潮间带通路，最终可查看每次观测怎样排除自己划掉的地点。",
+      "acceptance": "先做 6×6 单图的纸面关。用 BFS 枚举全部候选和查询真值，验证预定问数内的决策树、不可达分支和重复种子一致；再请新玩家在协助关闭时解一局，区分数学可解和实际好玩。",
+      "resources": "本地格网、高程种子、BFS 及小规模穷举；图标原创，无真实潮汐数据和天气接口。60 分钟内若找不到潮差有意义的图，改为手工关卡。",
+      "design": "首屏即一张可涂记的潮间图，潮位滑杆只改变通行范围，回放可逐步叠回证据。水线用纹理与格高双编码，键盘能选坐标与码头。",
+      "refs": [
+        {
+          "project": "Matagot, Treasure Island",
+          "url": "https://www.matagot.com/en/family-games/192-321-treasure-island.html",
+          "learn": "把线索直接画在地图上，排除进度成为玩家的空间记忆。",
+          "gap": "其线索来自会误导玩家的 Long John；这里所有报告可信，玩家选择潮位改变问题本身。"
+        },
+        {
+          "project": "Renegade, The Search for Planet X",
+          "url": "https://renegadegamestudios.com/the-search-for-planet-x/",
+          "learn": "调查区域并用结果定位隐藏目标，供玩家自己选择观测。",
+          "gap": "提案用被淹没的路网解释答案，能回放两个潮位之间发生了什么。"
+        },
+        {
+          "project": "Alith Games／Artless Games, 14 Minesweeper Variants",
+          "url": "https://store.steampowered.com/app/1865060/14_Minesweeper_Variants/",
+          "learn": "程序化题目、图上笔记与不同规则的线索可并存。",
+          "gap": "这里观测同一地点可因问询潮时不同而改变结果，并限制主动调查次数。"
+        }
+      ]
+    }
+  ],
+  "backup": [
+    {
+      "slug": "missing-cut",
+      "title": "缺一格的默片",
+      "user_action": "保留同一镜头里的空椅子，分别用两组三秒前后镜头把它剪成等待和告别。邀请另一人先看两条静音片，再写他读出的关系。",
+      "mechanism": "固定中间帧，重排原创建模生成的空间与道具镜头，分别记录排列、停顿和观看者解释。",
+      "input": "同一中间镜、至少四个原创前后镜头与停留时长。",
+      "output": "两条无声短片及逐镜对照联系表。",
+      "challenges": [
+        "固定镜头须逐帧一致，变动只来自上下文。",
+        "不同观众有不同解读，需要记录原话，不能算法判定情绪正确。"
+      ],
+      "uncertainty": "单靠极少的道具，效果可能过弱。",
+      "value": "给剪辑学习者一个可以放映、讨论和反驳的实验。",
+      "acceptance": "导出的两条短片校验共享镜头哈希，邀请观察者自由描述差异；未实测则标为假设。",
+      "resources": "原创图像、视频编码器、参与读片者。",
+      "refs": [
+        {
+          "project": "Murray Smith, The Kuleshov Fallacy",
+          "url": "https://blog.oup.com/2018/06/the-kuleshov-fallacy/",
+          "learn": "固定面部镜头在不同上下文中的经典案例，以及应谨慎解释观众反应的理由。",
+          "gap": "限定为个人剪辑练习，读者描述保留差异。"
+        }
+      ]
+    },
+    {
+      "slug": "foley-double",
+      "title": "一只箱子的两种重量",
+      "user_action": "面对同一段原创默片，用一把钥匙和一张纸分别表演两次相同的提箱动作；只换拟音，让同一只箱子仿佛一轻一重。",
+      "mechanism": "保留相同影像，按落地、滑动与提起三个可见转折标记同步音轨，双版本切换时保持同帧并配平响度。",
+      "input": "8 秒原创短片、录音或自有 WAV、三个同步点。",
+      "output": "两条配音短片、按相同视频时间排序的提示单、保留原录音的剪辑工程。",
+      "challenges": [
+        "录音启动延迟需以画面击点校准并允许滑移。",
+        "比较版本需保持可比响度，同时保留冲击声与拖尾的差异。"
+      ],
+      "uncertainty": "观众能否在不看标题时区分重量，需要实际聆听。",
+      "value": "把声音如何改变对物体的判断变成可互换、可放映的一对作品。",
+      "acceptance": "解码两版影片检查相同帧哈希、三处声画落点和响度；匿名试听描述感到的材料与重量。",
+      "resources": "原创动画、两件家用道具、手机录音或已有 WAV、FFmpeg。",
+      "refs": [
+        {
+          "project": "Skywalker Sound 拟音师 Shelley Roden 访谈",
+          "url": "https://sites.disney.com/lifeatdisney/employee-stories/2025/07/07/storytelling-through-audio-at-skywalker-sound/",
+          "learn": "用日常物件给另一种银幕物件提供声音。",
+          "gap": "本练习固定图像，专门保留两种材料解释。"
+        },
+        {
+          "project": "Warner Bros. Studio Tour, The Art of Foley",
+          "url": "https://www.wbstudiotour.co.uk/schools/resource-hub/the-art-of-foley/",
+          "learn": "区分动作声与单次效果，并为画面同步。",
+          "gap": "本练习保留两次表演的对应落点。"
+        },
+        {
+          "project": "ACMI, Foley sound",
+          "url": "https://www.acmi.net.au/education/school-program-and-resources/foley-sound/",
+          "learn": "以道具实践声音和动作同步，适合作为教学活动先例。",
+          "gap": "导出双版本可交由盲听者独立描述。"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "slug": "blocking-for-words",
+      "reason": "与同批 type-tide 接近，移出备选。"
+    }
+  ]
+}

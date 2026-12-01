@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P06",
+  "slot": "P06",
+  "title": "相机时钟校准",
+  "path": "clock-trail--891262b57f--p06",
+  "category": "C",
+  "purpose": "用校时锚点把照片时间和轨迹对齐",
+  "audience": "野外摄影归档人员",
+  "core_mechanism": "分离偏移与漂移，按时段限制做轨迹插值并标出无法定位的照片",
+  "inputs_outputs": "照片时间表和 GPX 与锚点 → 定位表和质量报告",
+  "owner": "/root/p06",
+  "status": "已登记",
+  "exploration": false,
+  "demand_evidence_required": true,
+  "claim_event_id": "20261201-891262b57f/P06/1",
+  "claim_sequence": 150
+}

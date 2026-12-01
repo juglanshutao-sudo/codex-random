@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P05",
+  "slot": "P05",
+  "title": "余丝排单",
+  "path": "spool-queue--891262b57f--p05",
+  "category": "C",
+  "purpose": "按实际可用线材和打印作业约束规划多次打印",
+  "audience": "3D 打印工坊",
+  "core_mechanism": "在规格兼容和剩余重量的约束下分配整份作业，记录未接单与原因",
+  "inputs_outputs": "耗材表和队列 → 可行分派、剩料和未分配项目",
+  "owner": "/root/p05",
+  "status": "已登记",
+  "exploration": false,
+  "demand_evidence_required": true,
+  "claim_event_id": "20261201-891262b57f/P05/1",
+  "claim_sequence": 149
+}
