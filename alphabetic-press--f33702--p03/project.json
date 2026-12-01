@@ -8,12 +8,25 @@
   "mechanism": "区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举",
   "path": "alphabetic-press--f33702--p03",
   "owner": "/root/p03",
-  "status": "in_review",
+  "status": "reviewed",
   "run": "python3 press.py compare examples/weights.json",
   "verify": "python3 verify.py",
   "demo": "evidence/summary.json",
   "research": true,
   "demand": false,
   "docs": "docs/stages.md",
-  "core_mechanism": "区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举"
+  "core_mechanism": "区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举",
+  "review": "docs/reviews/README.md",
+  "reviewed_commit": "17f8fde5a260906670d7c006302ea5c5493e61ca",
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "p08",
+    "p09",
+    "p10"
+  ],
+  "acceptance": {
+    "delivered": false,
+    "demand": false,
+    "research": true
+  }
 }

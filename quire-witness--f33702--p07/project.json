@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P07",
+  "slot": "P07",
+  "title": "Quire Witness",
+  "category": "C",
+  "purpose": "核对实存册帖中的叶位、叶码、对折纸与缺替记录",
+  "mechanism": "带来源与确信度的叶位配对图，按材料分开替叶及原叶，导出对开、展开与结构图",
+  "path": "quire-witness--f33702--p07",
+  "owner": "/root/p07",
+  "status": "in_review",
+  "run": "python3 -B quire.py show examples/cabinet.json",
+  "verify": "python3 -B -m unittest discover -s tests -v",
+  "demo": "evidence/cabinet/q001-01.svg",
+  "research": false,
+  "demand": true,
+  "docs": "docs/stages.md",
+  "core_mechanism": "带来源与确信度的叶位配对图，按材料分开替叶及原叶，导出对开、展开与结构图"
+}

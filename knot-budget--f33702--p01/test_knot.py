@@ -46,6 +46,19 @@ class Accuracy(unittest.TestCase):
                 self.assertLessEqual(len(s),k)
                 self.assertEqual(score(pts,s),min(e for d,e in reference if len(d)<=k))
 
+    def test_hull_table_matches_direct_irregular_fraction_residuals(self):
+        import random
+        rng = random.Random(32)
+        for size in (2, 5, 17, 41):
+            xs = [F(i*i+2*i, 31) for i in range(size)]
+            ys = [F(rng.randint(-10, 10), rng.randrange(1, 9)) for _ in xs]
+            wide = [F(i*i, (1 << (260+i)) + 1) for i in range(size)]
+            for points in (list(zip(xs, ys)), list(zip(xs, wide)), [(x, x*3/2 - 7) for x in xs]):
+                costs = core.shortcut_costs(points)
+                for left in range(size-1):
+                    for right in range(left+1, size):
+                        self.assertEqual(costs[left][right], score(points, (left,right)))
+
     def test_singleton(self):
         pts = [(F(8),F(1))]
         self.assertEqual(core.optimal(pts,F(0)),(0,))

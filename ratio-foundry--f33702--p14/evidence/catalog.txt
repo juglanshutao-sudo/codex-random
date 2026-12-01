@@ -1,0 +1,13 @@
+Change-gear set 3938 / 127:100 target  |  nearest
+Target |input speed/output speed| = 127/100 ; direction = either
+Stock (teeth x copies): 30x1, 35x1, 40x2, 45x2, 50x1, 55x1, 57x1, 60x1, 65x1, 80x2
+
+Pareto choices (fewer external meshes, lower relative error)
+1 stage(s)  |  opposite output  |  relative error 1/381
+  reduction 19/15  (1 optimal allocation(s))
+    driver->driven: 45->57   signed output/input = -15/19
+2 stage(s)  |  same output  |  relative error 1/8001
+  reduction 80/63  (1 optimal allocation(s))
+    driver->driven: 35->40 / 45->50   signed output/input = 63/80
+
+12133 feasible allocations across 3 eligible stage count(s).

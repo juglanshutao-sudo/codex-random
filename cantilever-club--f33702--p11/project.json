@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P11",
+  "slot": "P11",
+  "title": "Cantilever Club",
+  "category": "B",
+  "purpose": "玩家从公共备选块挑选位置和配重，在有限吊次内争取安全悬挑距离",
+  "mechanism": "逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演",
+  "path": "cantilever-club--f33702--p11",
+  "owner": "/root/p11",
+  "status": "in_review",
+  "run": "python3 -m http.server 18111 --bind 127.0.0.1",
+  "verify": "node tests/engine.cjs && python3 tests/browser.py",
+  "demo": "index.html",
+  "research": false,
+  "demand": false,
+  "docs": "docs/stages.md",
+  "core_mechanism": "逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演"
+}

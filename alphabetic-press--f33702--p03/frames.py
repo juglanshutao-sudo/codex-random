@@ -48,6 +48,8 @@ def inspect_book(book):
         raise ValueError("codebook does not describe a full binary tree")
     if book.get("total_weight") != sum(weights) or book.get("weighted_bits") != weighted_cost(weights, codes):
         raise ValueError("inconsistent codebook totals")
+    if codes != codes_for(weights, book["method"]):
+        raise ValueError("codewords disagree with the declared generation method")
     return dict(zip(symbols, codes)), {c: s for s, c in zip(symbols, codes)}
 
 
