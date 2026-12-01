@@ -177,24 +177,34 @@ class Trace:
         # The independent search does not consume graph edges or topological order.
         by_position = {(e.process, e.seq): e.id for e in self.events.values()}
         receivers = {e.message: e.id for e in self.events.values() if e.kind == "receive"}
-        counts = defaultdict(int)
-        for source in self.events:
+        senders = {e.message: e.id for e in self.events.values() if e.kind == "send"}
+
+        def reachable(source, step, kind, partners):
             reached = set()
             stack = [source]
             while stack:
                 e = self.events[stack.pop()]
-                neighbors = [by_position.get((e.process, e.seq + 1))]
-                if e.kind == "send":
-                    neighbors.append(receivers[e.message])
+                neighbors = [by_position.get((e.process, e.seq + step))]
+                if e.kind == kind:
+                    neighbors.append(partners[e.message])
                 for target in neighbors:
                     if target is not None and target not in reached:
                         reached.add(target)
                         stack.append(target)
+            return reached
+
+        counts = defaultdict(int)
+        for source in self.events:
+            successors = reachable(source, 1, "send", receivers)
+            predecessors = reachable(source, -1, "receive", senders)
             for target in self.events:
+                expected = ("same" if source == target else "before" if target in successors
+                            else "after" if target in predecessors else "concurrent")
                 result = relation(self.clocks[source], self.clocks[target])
-                if (result == "before") != (target in reached) or (result == "same") != (source == target):
+                if result != expected:
                     raise TraceError("audit_failed", "Reachability disagrees with clocks",
-                                     source=source, target=target, clock_relation=result)
+                                     source=source, target=target, clock_relation=result,
+                                     reachability_relation=expected)
                 counts[result] += 1
         return {"events": len(self.events), "ordered_pairs": len(self.events) ** 2,
                 "relations": dict(sorted(counts.items())), "reachability_checked": True}

@@ -35,6 +35,17 @@ def generated(seed):
 
 
 class PostmarkTests(unittest.TestCase):
+    def test_audit_catches_reverse_misclassification(self):
+        from unittest.mock import patch
+        from postmarks import relation
+        tr = Trace([Event("s","A",1,"send","m"), Event("r","B",1,"receive","m")])
+        def broken(a,b):
+            answer = relation(a,b)
+            return "concurrent" if answer == "after" else answer
+        with patch("postmarks.relation", broken), self.assertRaises(TraceError) as error:
+            tr.audit()
+        self.assertEqual(error.exception.report["reachability_relation"], "after")
+
     def setUp(self):
         self.trace = Trace(read_events(SAMPLE))
 
