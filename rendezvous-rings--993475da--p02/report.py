@@ -47,11 +47,18 @@ def report(config, rows):
             wins = reversals = 0
             for seed in config["seeds"]:
                 h, ring = bases[(seed, "hrw")], bases[(seed, "ring")]
-                key_diff = h["key_peak"] - ring["key_peak"]
-                demand_diff = h["demand_peak"] - ring["demand_peak"]
-                wins += int(key_diff < 0)
-                reversals += int(key_diff * demand_diff < 0)
-                lines.append(f"| {seed} | {key_diff:+.4f} | {demand_diff:+.4f} |")
+                # On matching memberships totals are equal. Preserve the strict order
+                # in integer units, then scale the signed difference for display.
+                keys = h["peak_keys"] - ring["peak_keys"]
+                units = h["peak_units"] - ring["peak_units"]
+                wins += int(keys < 0)
+                reversals += int(keys * units < 0)
+                key_diff = n * keys / k
+                demand_diff = n * units / h["total_units"]
+                shown = f"{demand_diff:+.4f}"
+                if units and abs(demand_diff) < 0.00005:
+                    shown = f"{n*units:+d}/{h['total_units']}"
+                lines.append(f"| {seed} | {key_diff:+.4f} | {shown} |")
             lines.extend(["", f"HRW had a strictly lower uniform peak on **{wins}/{len(config['seeds'])}** seeds. "
                           f"Changing the unit from keys to requests strictly reversed the ranking on "
                           f"**{reversals}/{len(config['seeds'])}** seeds. Zero differences are ties.", ""])

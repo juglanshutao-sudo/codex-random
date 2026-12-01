@@ -64,9 +64,13 @@ def evaluate(owners, old, members, survivors, weights):
             survivor_moves += int(old[k] in survivors and owner in survivors)
     n, k, total = len(members), len(owners), sum(weights)
     loads = list(counts.values())
+    peak_keys = max(c for c, _ in loads)
+    peak_units = max(w for _, w in loads)
     metrics = {
-        "key_peak": n * max(c for c, _ in loads) / k,
-        "demand_peak": n * max(w for _, w in loads) / total,
+        "peak_keys": peak_keys,
+        "peak_units": peak_units,
+        "key_peak": n * peak_keys / k,
+        "demand_peak": n * peak_units / total,
         "key_cv2": n * sum(c*c for c, _ in loads) / (k*k) - 1,
         "moved_keys": moved_keys if old is not None else "",
         "moved_units": moved_units if old is not None else "",
