@@ -39,3 +39,13 @@ ski.py 将应用树编码为前缀串，点表示二元应用，字符表示叶�
 | [M. Bendkowski, Normal-order reduction grammars](https://doi.org/10.1017/S0956796816000332) | 查阅论文摘要与导论，以最左最外对可正规化项的保证解释与最左最内策略的区别。未实现论文的文法枚举算法。 |
 
 验收样例包括过饱和与欠饱和、开放项、复制产生的节点上限、最左最内循环见证、两种策略的有限轨迹独立回放与篡改拒绝。V0 小实验通过独立的元组归约器验证上述三步循环。[实验程序](evidence/probe.py) · [输出](evidence/v0.txt) · [回归测试](tests/test_lantern.py)
+
+## 检查收到的证书
+
+发送者提供了起始项和轨迹；读者可给出自己要核实的原题。例如：
+
+```sh
+python lantern.py check examples/discard.json --expect 'K a (S I I (S I I))' --replay
+```
+
+检查器拒绝所有层级重复的 JSON 字段名。先检查终点、停止原因和整条轨迹，再打印已核实的回放，错误证书没有部分成功输出。括号与空白可不同，起始树必须和指定的原题相同。

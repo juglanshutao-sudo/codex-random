@@ -8,6 +8,15 @@ from checker import verify
 from ski import parse, display, run
 
 
+def unique_members(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f'duplicate certificate member {key!r}')
+        obj[key] = value
+    return obj
+
+
 def summary(proof):
     stop = proof['stop']
     kind = stop['kind']
@@ -32,6 +41,7 @@ def main(argv=None):
     p = sub.add_parser('check', help='verify a trace certificate independently')
     p.add_argument('file', type=Path)
     p.add_argument('--replay', action='store_true')
+    p.add_argument('--expect', metavar='TERM', help='require this initial expression')
     a = parser.parse_args(argv)
     try:
         if a.cmd == 'check':
@@ -39,10 +49,15 @@ def main(argv=None):
                 data = f.read(20_000_001)
             if len(data)>20_000_000:
                 raise ValueError('certificate exceeds 20 MB')
-            proof = json.loads(data)
+            proof = json.loads(data, object_pairs_hook=unique_members)
+            verify(proof)
+            if a.expect is not None and parse(a.expect) != proof['initial']:
+                raise ValueError('certificate starts from a different expression')
             def replay(n, path, rule, code):
                 print(f'{n:3d}  {rule} @ {path or "root"}   →  {display(code)}')
-            verify(proof, replay if a.replay else None)
+            if a.replay:
+                print(f"  0  start   {display(proof['initial'])}")
+                verify(proof, replay)
             print('Verified', proof['strategy'], summary(proof))
             return 0
         term = parse(a.term)

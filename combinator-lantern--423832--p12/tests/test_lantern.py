@@ -70,3 +70,26 @@ class Lantern(unittest.TestCase):
                 out=subprocess.run([sys.executable,'-B','lantern.py',*cmd],capture_output=True,text=True)
                 self.assertEqual(out.returncode,0,out.stderr)
                 self.assertIn('x z (y z)',out.stdout)
+
+    def test_ambiguous_json_and_wrong_claim(self):
+        import json
+        proof = run(parse('Ka(SII(SII))'),'applicative')
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/'claim.json'
+            good = json.dumps(proof)
+            cases = [(good.replace('"strategy":', '"strategy":"normal","strategy":'), []),
+                     (good.replace('"kind":', '"kind":"normal-form","kind":'), []),
+                     (good, ['--expect','Ka(Ix)']),
+                     (good.replace('"back_to": 0','"back_to": 1'), ['--replay'])]
+            for data, flags in cases:
+                path.write_text(data)
+                result = subprocess.run([sys.executable,'-B','lantern.py','check',str(path),*flags],
+                                        capture_output=True,text=True)
+                self.assertEqual(result.returncode,2)
+                self.assertEqual(result.stdout,'')
+            path.write_text(good)
+            result = subprocess.run([sys.executable,'-B','lantern.py','check',str(path),
+                                     '--expect','K a ((S I I) (S I I))','--replay'],
+                                    capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertIn('Verified',result.stdout)
