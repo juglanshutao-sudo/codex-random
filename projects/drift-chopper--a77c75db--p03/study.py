@@ -6,7 +6,7 @@ import random
 import statistics
 from pathlib import Path
 
-from drift import ABAB, ABBA, certificate, dot
+from drift import ABAB, ABBA, certificate
 
 SEED, N = 4107, 10_000
 VOLTAGE, OFFSET = 10.0, 12.0

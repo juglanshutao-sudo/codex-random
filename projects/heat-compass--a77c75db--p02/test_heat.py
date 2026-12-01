@@ -51,6 +51,11 @@ class HeatTests(unittest.TestCase):
             got, _ = advance(field, "fd-forward", r, 11)
             np.testing.assert_allclose(got, field*(1-8*r)**11, rtol=1e-13)
 
+    def test_ambiguous_cosine_superposition_is_rejected(self):
+        for modes in ([], [(1, 0, 1.), (-1, 0, .5)], [(1, 0, 0.)]):
+            with self.subTest(modes=modes), self.assertRaises(ValueError):
+                simulate(16, .1, 3, modes, "fd-forward")
+
     def test_zero_mode_ratio_and_aliased_mode_rejected(self):
         with self.assertRaises(ValueError):
             tuned_ratio(0, 0)

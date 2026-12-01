@@ -76,6 +76,27 @@ class DamageTests(unittest.TestCase):
             expected = min((fill(RECTS, g) + price * k, k) for k, g in by_k.items())
             self.assertEqual(chosen[0]['regions'], expected[1])
 
+    def test_frontier_can_skip_a_region_count_at_fractional_break(self):
+        rs = [(4, 7, 5, 8), (1, 2, 2, 3), (2, 5, 3, 6),
+              (1, 4, 2, 5), (5, 7, 6, 8), (6, 2, 7, 3)]
+        steps = intervals(Frame(rs))
+        self.assertEqual([(s['regions'], s['from']) for s in steps],
+                         [(5, '0'), (4, '1'), (3, '4'), (1, '25/2')])
+
+    def test_trajectory_and_stdin_error(self):
+        project = Path(__file__).resolve().parent
+        cmd = [sys.executable, '-B', 'damage.py', '-']
+        data = {'frames': [{'id': 'idle', 'rects': []}, {'id': 'change', 'rects': RECTS}]}
+        proc = subprocess.run(cmd, input=json.dumps(data), cwd=project, text=True,
+                              capture_output=True, check=True)
+        rows = json.loads(proc.stdout)['frames']
+        self.assertEqual([f['methods']['exact']['cost'] for f in rows], [0, 68])
+        data['frames'][1]['id'] = 'idle'
+        bad = subprocess.run(cmd, input=json.dumps(data), cwd=project, text=True, capture_output=True)
+        self.assertEqual(bad.returncode, 2)
+        self.assertIn('duplicate id', bad.stderr)
+        self.assertEqual(bad.stdout, '')
+
     def test_empty_duplicate_negative_and_big_coordinates(self):
         self.assertEqual(Frame([]).compare(10)['exact']['cost'], 0)
         self.assertEqual(intervals(Frame([])), [{'regions': 0, 'fill_pixels': 0, 'from': '0', 'until': None}])

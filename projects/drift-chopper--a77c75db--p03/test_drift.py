@@ -1,4 +1,3 @@
-import csv
 import json
 import math
 import pathlib
@@ -6,7 +5,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from fractions import Fraction
 
 from drift import ABAB, ABBA, certificate, read_cycle
 from exact_check import fit_signal

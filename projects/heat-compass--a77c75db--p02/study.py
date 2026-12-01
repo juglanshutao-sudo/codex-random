@@ -39,7 +39,6 @@ def convergence():
 def equal_radius():
     # Both vectors have length five and hence the same continuum decay.
     # One common T throughout this experiment, including exchanged tunings.
-    # Use short last step only in no part of the protocol: integer counts for both ratios.
     # N=120 permits 337 and 625 steps within an accurately measurable decay range.
     rows = []
     for p, q in ((5, 0), (4, 3)):
