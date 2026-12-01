@@ -57,8 +57,9 @@ with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
     route_seen=False
     for i,n in enumerate(sequence):
         e=page.locator(f'.map-edge[data-edge="{n}"] .hit')
-        midpoint=e.evaluate("""el => {const m=el.getScreenCTM();const p=new DOMPoint((el.x1.baseVal.value+el.x2.baseVal.value)/2,(el.y1.baseVal.value+el.y2.baseVal.value)/2).matrixTransform(m);return [p.x,p.y];}""")
-        page.mouse.click(*midpoint)
+        # Locator actionability scrolls the actual stroked segment into view and waits
+        # until its hit area is stable, even after a previous edge changed layout.
+        e.click()
         page.wait_for_function("count => JSON.parse(localStorage.getItem('reef-mosaic.save.v1')).moves.length === count", arg=i+1)
         if '共得' in page.locator('#report').inner_text() and not capture_seen:
             capture_seen=True
