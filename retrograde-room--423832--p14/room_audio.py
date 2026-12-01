@@ -40,8 +40,14 @@ def render(score, path):
         gain = (voice.velocity / 127) ** 1.6
         for event in part.events:
             if event.pitch is not None:
-                notes.append((frame(event.start), frame(event.end), event.pitch, voice.instrument,
+                first, last = frame(event.start), frame(event.end)
+                if last - first < 3:
+                    raise ValueError(f"{voice.name} source {event.source} spans {last-first} audio frames; "
+                                     "the preview needs at least three. Use --no-audio to keep exact notation and MIDI.")
+                notes.append((first, last, event.pitch, voice.instrument,
                               gain*cos(angle), gain*sin(angle)))
+    if total == 0:
+        raise ValueError("score spans zero audio frames. Use --no-audio to keep exact notation and MIDI.")
     notes.sort()
     active, cursor = [], 0
     level = 1.4 / sqrt(len(score.parts))

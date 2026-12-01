@@ -60,3 +60,22 @@ class ExportTests(unittest.TestCase):
         table, step = oscillator('felt', 127)
         self.assertGreater(max(table), .1)
         self.assertLess(step/len(table)*RATE, RATE/2)
+
+    def test_subsample_note_reports_source_and_preserves_symbolic_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            source = folder / 'ghost.canon'
+            for denominator in (16000, 4000, 2000):
+                source.write_text(f"title Ghost\ntempo 480\nmeter 4/4\nmotif A4:1/{denominator}\nvoice Ghost\n")
+                output = folder / 'out'
+                result = cli('build', source, '-o', output)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn('Ghost source 1', result.stderr)
+                self.assertIn('--no-audio', result.stderr)
+                self.assertFalse(output.exists())
+                symbols = folder / str(denominator)
+                result = cli('build', source, '-o', symbols, '--no-audio')
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertTrue((symbols / 'voices.mid').is_file())
+                self.assertTrue((symbols / 'timeline.tsv').is_file())
+                self.assertFalse((symbols / 'mix.wav').exists())

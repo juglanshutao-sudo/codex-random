@@ -26,6 +26,7 @@ def main(argv=None):
     build = actions.add_parser("build", help="save a playable score bundle to a fresh folder")
     build.add_argument("score", type=Path)
     build.add_argument("-o", "--output", type=Path, required=True)
+    build.add_argument("--no-audio", action="store_true", help="export exact MIDI and ledger without rendering a WAV")
     args = parser.parse_args(argv)
     try:
         source = args.score.read_bytes()
@@ -41,7 +42,8 @@ def main(argv=None):
                 bundle.mkdir()
                 (bundle / "score.canon").write_bytes(source)
                 write_midi(score, bundle / "voices.mid")
-                render(score, bundle / "mix.wav")
+                if not args.no_audio:
+                    render(score, bundle / "mix.wav")
                 write_timeline(score, bundle / "timeline.tsv")
                 bundle.rename(dest)
             print(f"Saved {dest}")

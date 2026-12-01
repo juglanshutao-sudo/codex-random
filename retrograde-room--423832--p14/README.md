@@ -38,6 +38,8 @@ Write pitch and duration together, using a colon. C4 is MIDI 60. Accidentals are
 
 Tempo is integer quarter notes per minute from 10 to 480. The meter denominator is a power of two from 1 to 32. A MIDI file supports 15 melodic voices here, since channel 10 is reserved for percussion. Each score gets a tick grid that exactly accommodates its transformed times. Some combinations of coprime denominators exceed the MIDI limit of 32767 ticks per quarter. The compiler identifies these at the responsible voice and source event. Audio uses the nearest sample to each exact boundary and the microsecond tempo encoded in MIDI.
 
+A sounding event needs at least three PCM frames for the preview’s attack and release. If a score exceeds audio resolution, the error identifies the voice and source event. Add `--no-audio` to build exact MIDI, source and timeline without a WAV.
+
 ### Read a passage
 
 The ledger splits at every event boundary and at every meter-denominator unit. Each row describes a half-open interval. Bar and beat count from 1. In a voice column, `A4@2` attacks note 2, `~A4@2` holds it, `R@8` starts rest 8 and a dot marks time outside the part. The last column gives the signed semitone distance from each sounding voice to each later voice in declaration order.
