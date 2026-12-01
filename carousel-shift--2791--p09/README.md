@@ -51,3 +51,5 @@ bash verify.sh
 详见 [迭代证据与前后对照](docs/refinement.md)。
 
 设计采用 Codex Designer 的 Wish 原生分支 8485e3b 所记录的方法，2026-12-01 实际读取设计方法、Wish 完整说明和纸质目录参考，实际执行 Playwright 浏览器测试。所有工单和图形均为本项目原创。当前内容为六个手工班次；难度排序依据解长与机制增加，人类玩家的体验难度尚未测量。
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

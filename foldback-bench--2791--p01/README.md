@@ -61,3 +61,5 @@ python -B verify.py reproduced
 - 数据为自生成合成信号。测量没有覆盖实时延迟、瞬态振铃、立体声、听觉阈值或商业转换器性能。WAV 只用于试听，定量实验采用浮点样本。起止瞬态与声卡重采样也可能影响实际播放。
 
 [研究问题与三个一手参照](RESEARCH.md) · [迭代记录](ITERATIONS.md) · [最新回归测试](evidence/v3-tests.txt) · [最新全量回读](evidence/v3-artifacts.txt)
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

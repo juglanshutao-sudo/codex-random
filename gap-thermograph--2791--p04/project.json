@@ -13,12 +13,52 @@
   "project_path": "gap-thermograph--2791--p04",
   "title": "失温空窗",
   "version": "V3",
-  "status": "独立复验中",
+  "status": "已完成",
   "exploratory": true,
   "demo": "evidence/v1/figure.png",
   "run": "python thermograph.py run --out OUTPUT",
   "validation_evidence": "evidence/v3/phase-study.json",
   "v1_source_commit": "e4e326d76a66d44fc018e87740d0f4fb6656240e",
   "verified_source_commit": "d805ffb622f38c6873528f90cadd5ef77c9432b1",
-  "review": "reviews/final-p06.md"
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p06.md",
+  "verified_source_tree": "c84b39964757b6edeaf5ac6ee5bc3fcc31ec730c",
+  "independent_reviews": [
+    {
+      "task": "/root/p06",
+      "role": "最终复验",
+      "report": "reviews/final-p06.md"
+    },
+    {
+      "task": "/root/review_methods",
+      "role": "方法、实现与基线",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "task": "/root/review_repro",
+      "role": "独立复现与反例",
+      "report": "reviews/review_repro.md"
+    },
+    {
+      "task": "/root/review_sources",
+      "role": "已有工作、假设与适用范围",
+      "report": "reviews/review_sources.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "audit.py"
+    ]
+  ],
+  "need_driven": false,
+  "research_evidence": "RESEARCH.md"
 }

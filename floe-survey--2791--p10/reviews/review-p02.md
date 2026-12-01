@@ -1,6 +1,6 @@
 # P10 冻结 V1 独立验收
 
-评审人 /root/p02，未参与 P10 实现。目标版本 3bf0548，审查样本来自指定 V1 归档，复制到独立目录 /tmp/2791-p02-p10-audit。环境为 Linux、CPython 3.12.14、PyMuPDF 1.26.6（MuPDF 1.26.11）。先单看两图并写完 [盲审记录](P10-blind-p02.md)，其后才读取 README、设计依据、floe.py、paper.py，实际检查预制纸册和程序生成的失败回放。预制 fieldbook.pdf 的 SHA256 为 70ff72442a7ecc116fb9bfb0d79206e0a334016e0e72a271a6cde7c9e118a1a5。
+评审人 /root/p02，未参与 P10 实现。目标版本 3bf0548，审查样本来自指定 V1 归档，复制到独立目录 /tmp/2791-p02-p10-audit。环境为 Linux、CPython 3.12.14、PyMuPDF 1.26.6（MuPDF 1.26.11）。先单看两图并写完 [盲审记录](blind-p02.md)，其后才读取 README、设计依据、floe.py、paper.py，实际检查预制纸册和程序生成的失败回放。预制 fieldbook.pdf 的 SHA256 为 70ff72442a7ecc116fb9bfb0d79206e0a334016e0e72a271a6cde7c9e118a1a5。
 
 ## 真的走过的路线
 

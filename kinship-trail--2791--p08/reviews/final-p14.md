@@ -102,3 +102,14 @@ for file,data in [('badbytes.ged',b'0 HEAD\n1 NOTE \xff\n'),('jump.ged',b'0 HEAD
 for end,limit in [('NOPE','1'),('U','0')]:
     print('error/2:',run('path','examples/mixed.ged','C',end,'--limit',limit,rc=2))
 ```
+
+## 发布包变更后的独立签字
+
+/root/p14 于 2026-12-01 在另一干净副本复验发布快照 05d83946401832eacf6ee54943780e851b8a6d6a，树 4e75935852c32bae761aa4733326cab9b9e7fa0b。与上述 db3e2057 已验版逐字比较，两版 kinship.py 的 SHA-256 同为 eeb5eec882595e391af54f990e1ab451fac5d6439b348242b0809feed4b225d5。以下补签更新样本和打包结论。
+
+1. 逐一遍历冻结树的 46 个文件，核对路径和文件内容 SHA-256，未命中两份 FamilySearch 原件的文件名或原件哈希。`git ls-tree 05d83946:kinship-trail--2791--p08/examples/upstream` 仅列 LICENSE、pedi-1.ged、xref-case.ged。后两份依 gedcom7code 上游的 Unlicense 随包。[许可原文](https://github.com/gedcom7code/test-files/blob/4418c40978bdf9e56bbf612558548d670c590816/LICENSE)
+2. 对此次独立验收的 Python 进程及其子进程注入审计钩子，阻断 socket 连接、域名解析和数据报发送。预先尝试 getaddrinfo 确认钩子触发，再运行 `sh verify.sh`。15 项测试通过，随包核对 pedi-1.ged、xref-case.ged、harbor.ged 三个哈希，六份报告完整重建。
+3. 运行 `python3 -B kinship.py path examples/harbor.ged LIN JO --json`。对实际数据流计算 SHA-256 为 d6f45f75bc67ae6e7e985b1a336227a86ec5ecbb5e59499cd0c2a9a3d3fc0923，与 CLI 输出一致。两条一步路径均为 partner。逐行对照原始字节，@HARBOR@ 的 6、12 是两位个体各指该家庭，28、29 是 HUSB @JO@、WIFE @LIN@；@QUAY@ 的 8、11 为个体端，21、22 是 WIFE @LIN@、HUSB @JO@。两组均由不同的家庭记录支持。
+4. 保存在发布树外的已获官方样本用于可选复查。`python3 -B tools/check_familysearch.py --local DIR` 取得 remarriage2.ged 的 68500c3d…7f32e，分别支持 @F1@ 的 7、13、21、22 行和 @F3@ 的 9、14、33、34 行；maximal70-tree1.ged 取得 94be2a76…a7b66，支持 @F1@ 的 9、11、34、48 行。向第一份原件末尾增加一个换行再运行，工具退出 2 并报告 unexpected SHA-256 427ccbac…01955c。提供空缺目录退出 2 并报告缺少文件，两次标准输出均空。[固定官方来源](https://github.com/FamilySearch/GEDCOM.io/tree/d56ab29d7fc5d7ebdf6c236b80581224283808a9/testfiles/gedcom70)
+
+**复验判定：发布包通过。** 官方核验本次走本地固定原件；网络下载分支未在此次补签中运行。之前的收养、匿名记录和错误处理复验结论适用于源码完全相同的新版，且离线回归再次覆盖这些行为。
