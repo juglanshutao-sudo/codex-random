@@ -1,0 +1,2790 @@
+{
+  "schema": "glyph-relay/1",
+  "engine": {
+    "icu": "78.3",
+    "unicode": "17.0",
+    "fonttools": "4.61.1",
+    "python_unicode": "15.0.0",
+    "core_sha256": "16b629f31f08fc5920407b71cf997ece76fffc64b854cd5182a1aca1e1ef6a6b"
+  },
+  "text_sha256": "7d2effe1a7b904d4c7eae32b8508029fa5cab259d0aab1c053a9d4ee6e198fd9",
+  "fonts": [
+    {
+      "id": "F1",
+      "file": "Dispatch.ttf",
+      "sha256": "708eafe405edaf037d6d9b53dd382c00313910acfde9de063e10753704730d5e",
+      "family": "Dispatch",
+      "base_cmap": [
+        0,
+        3,
+        4
+      ],
+      "variation_pairs": 0
+    },
+    {
+      "id": "F2",
+      "file": "Archive.ttf",
+      "sha256": "10e84e4d4e92a8cbd3f1d37874adbb216550fc4f81756f3ea9097d38186eb129",
+      "family": "Archive",
+      "base_cmap": [
+        0,
+        3,
+        4
+      ],
+      "variation_pairs": 0
+    },
+    {
+      "id": "F3",
+      "file": "NaskhDesk.ttf",
+      "sha256": "16600c96e2e6dcf76af692ba609ae02c3260c2b827a92ff836b5d0b61791eee8",
+      "family": "NaskhDesk",
+      "base_cmap": [
+        0,
+        3,
+        4
+      ],
+      "variation_pairs": 0
+    },
+    {
+      "id": "F4",
+      "file": "Signals.ttf",
+      "sha256": "f76a20660c8be6406efa272fb2a05fc24bfa40e6361dba4c31416232c9cd78cb",
+      "family": "Signals",
+      "base_cmap": [
+        3,
+        10,
+        12
+      ],
+      "variation_pairs": 3
+    }
+  ],
+  "policy": "ordered-full-cluster-cmap/strict-uvs/no-shaping",
+  "summary": {
+    "clusters": 64,
+    "runs": 22,
+    "candidate": 58,
+    "missing": 3,
+    "layout": 3
+  },
+  "runs": [
+    {
+      "clusters": [
+        0,
+        20
+      ],
+      "scalars": [
+        0,
+        20
+      ],
+      "utf8": [
+        0,
+        20
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        20,
+        21
+      ],
+      "scalars": [
+        20,
+        21
+      ],
+      "utf8": [
+        20,
+        21
+      ],
+      "font": null,
+      "status": "layout"
+    },
+    {
+      "clusters": [
+        21,
+        24
+      ],
+      "scalars": [
+        21,
+        24
+      ],
+      "utf8": [
+        21,
+        24
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        24,
+        25
+      ],
+      "scalars": [
+        24,
+        26
+      ],
+      "utf8": [
+        24,
+        27
+      ],
+      "font": "F2",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        25,
+        28
+      ],
+      "scalars": [
+        26,
+        29
+      ],
+      "utf8": [
+        27,
+        31
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        28,
+        35
+      ],
+      "scalars": [
+        29,
+        36
+      ],
+      "utf8": [
+        31,
+        45
+      ],
+      "font": "F2",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        35,
+        36
+      ],
+      "scalars": [
+        36,
+        37
+      ],
+      "utf8": [
+        45,
+        46
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        36,
+        37
+      ],
+      "scalars": [
+        37,
+        38
+      ],
+      "utf8": [
+        46,
+        48
+      ],
+      "font": "F2",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        37,
+        40
+      ],
+      "scalars": [
+        38,
+        41
+      ],
+      "utf8": [
+        48,
+        52
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        40,
+        46
+      ],
+      "scalars": [
+        41,
+        47
+      ],
+      "utf8": [
+        52,
+        64
+      ],
+      "font": "F3",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        46,
+        47
+      ],
+      "scalars": [
+        47,
+        48
+      ],
+      "utf8": [
+        64,
+        65
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        47,
+        48
+      ],
+      "scalars": [
+        48,
+        49
+      ],
+      "utf8": [
+        65,
+        67
+      ],
+      "font": "F3",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        48,
+        49
+      ],
+      "scalars": [
+        49,
+        50
+      ],
+      "utf8": [
+        67,
+        68
+      ],
+      "font": null,
+      "status": "layout"
+    },
+    {
+      "clusters": [
+        49,
+        53
+      ],
+      "scalars": [
+        50,
+        54
+      ],
+      "utf8": [
+        68,
+        72
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        53,
+        54
+      ],
+      "scalars": [
+        54,
+        57
+      ],
+      "utf8": [
+        72,
+        83
+      ],
+      "font": "F4",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        54,
+        56
+      ],
+      "scalars": [
+        57,
+        59
+      ],
+      "utf8": [
+        83,
+        85
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        56,
+        57
+      ],
+      "scalars": [
+        59,
+        61
+      ],
+      "utf8": [
+        85,
+        91
+      ],
+      "font": "F4",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        57,
+        59
+      ],
+      "scalars": [
+        61,
+        63
+      ],
+      "utf8": [
+        91,
+        93
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        59,
+        60
+      ],
+      "scalars": [
+        63,
+        64
+      ],
+      "utf8": [
+        93,
+        96
+      ],
+      "font": null,
+      "status": "missing"
+    },
+    {
+      "clusters": [
+        60,
+        61
+      ],
+      "scalars": [
+        64,
+        65
+      ],
+      "utf8": [
+        96,
+        97
+      ],
+      "font": "F1",
+      "status": "cmap-candidate"
+    },
+    {
+      "clusters": [
+        61,
+        63
+      ],
+      "scalars": [
+        65,
+        67
+      ],
+      "utf8": [
+        97,
+        103
+      ],
+      "font": null,
+      "status": "missing"
+    },
+    {
+      "clusters": [
+        63,
+        64
+      ],
+      "scalars": [
+        67,
+        68
+      ],
+      "utf8": [
+        103,
+        104
+      ],
+      "font": null,
+      "status": "layout"
+    }
+  ],
+  "clusters": [
+    {
+      "index": 0,
+      "text": "D",
+      "scalars": [
+        0,
+        1
+      ],
+      "utf8": [
+        0,
+        1
+      ],
+      "codes": [
+        "U+0044"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0044",
+              "gid": 37,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 1,
+      "text": "o",
+      "scalars": [
+        1,
+        2
+      ],
+      "utf8": [
+        1,
+        2
+      ],
+      "codes": [
+        "U+006F"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+006F",
+              "gid": 80,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 2,
+      "text": "o",
+      "scalars": [
+        2,
+        3
+      ],
+      "utf8": [
+        2,
+        3
+      ],
+      "codes": [
+        "U+006F"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+006F",
+              "gid": 80,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 3,
+      "text": "r",
+      "scalars": [
+        3,
+        4
+      ],
+      "utf8": [
+        3,
+        4
+      ],
+      "codes": [
+        "U+0072"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0072",
+              "gid": 83,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 4,
+      "text": "s",
+      "scalars": [
+        4,
+        5
+      ],
+      "utf8": [
+        4,
+        5
+      ],
+      "codes": [
+        "U+0073"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0073",
+              "gid": 84,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 5,
+      "text": " ",
+      "scalars": [
+        5,
+        6
+      ],
+      "utf8": [
+        5,
+        6
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 6,
+      "text": "o",
+      "scalars": [
+        6,
+        7
+      ],
+      "utf8": [
+        6,
+        7
+      ],
+      "codes": [
+        "U+006F"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+006F",
+              "gid": 80,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 7,
+      "text": "p",
+      "scalars": [
+        7,
+        8
+      ],
+      "utf8": [
+        7,
+        8
+      ],
+      "codes": [
+        "U+0070"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0070",
+              "gid": 81,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 8,
+      "text": "e",
+      "scalars": [
+        8,
+        9
+      ],
+      "utf8": [
+        8,
+        9
+      ],
+      "codes": [
+        "U+0065"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0065",
+              "gid": 70,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 9,
+      "text": "n",
+      "scalars": [
+        9,
+        10
+      ],
+      "utf8": [
+        9,
+        10
+      ],
+      "codes": [
+        "U+006E"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+006E",
+              "gid": 79,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 10,
+      "text": " ",
+      "scalars": [
+        10,
+        11
+      ],
+      "utf8": [
+        10,
+        11
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 11,
+      "text": "a",
+      "scalars": [
+        11,
+        12
+      ],
+      "utf8": [
+        11,
+        12
+      ],
+      "codes": [
+        "U+0061"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0061",
+              "gid": 66,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 12,
+      "text": "t",
+      "scalars": [
+        12,
+        13
+      ],
+      "utf8": [
+        12,
+        13
+      ],
+      "codes": [
+        "U+0074"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0074",
+              "gid": 85,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 13,
+      "text": " ",
+      "scalars": [
+        13,
+        14
+      ],
+      "utf8": [
+        13,
+        14
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 14,
+      "text": "1",
+      "scalars": [
+        14,
+        15
+      ],
+      "utf8": [
+        14,
+        15
+      ],
+      "codes": [
+        "U+0031"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0031",
+              "gid": 18,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 15,
+      "text": "8",
+      "scalars": [
+        15,
+        16
+      ],
+      "utf8": [
+        15,
+        16
+      ],
+      "codes": [
+        "U+0038"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0038",
+              "gid": 25,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 16,
+      "text": ":",
+      "scalars": [
+        16,
+        17
+      ],
+      "utf8": [
+        16,
+        17
+      ],
+      "codes": [
+        "U+003A"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+003A",
+              "gid": 27,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 17,
+      "text": "3",
+      "scalars": [
+        17,
+        18
+      ],
+      "utf8": [
+        17,
+        18
+      ],
+      "codes": [
+        "U+0033"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0033",
+              "gid": 20,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 18,
+      "text": "0",
+      "scalars": [
+        18,
+        19
+      ],
+      "utf8": [
+        18,
+        19
+      ],
+      "codes": [
+        "U+0030"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0030",
+              "gid": 17,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 19,
+      "text": ".",
+      "scalars": [
+        19,
+        20
+      ],
+      "utf8": [
+        19,
+        20
+      ],
+      "codes": [
+        "U+002E"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+002E",
+              "gid": 15,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 20,
+      "text": "\n",
+      "scalars": [
+        20,
+        21
+      ],
+      "utf8": [
+        20,
+        21
+      ],
+      "codes": [
+        "U+000A"
+      ],
+      "layout_inputs": [
+        "U+000A"
+      ],
+      "candidates": [],
+      "status": "layout",
+      "font": null
+    },
+    {
+      "index": 21,
+      "text": "C",
+      "scalars": [
+        21,
+        22
+      ],
+      "utf8": [
+        21,
+        22
+      ],
+      "codes": [
+        "U+0043"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0043",
+              "gid": 36,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 22,
+      "text": "a",
+      "scalars": [
+        22,
+        23
+      ],
+      "utf8": [
+        22,
+        23
+      ],
+      "codes": [
+        "U+0061"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0061",
+              "gid": 66,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 23,
+      "text": "f",
+      "scalars": [
+        23,
+        24
+      ],
+      "utf8": [
+        23,
+        24
+      ],
+      "codes": [
+        "U+0066"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0066",
+              "gid": 71,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 24,
+      "text": "é",
+      "scalars": [
+        24,
+        26
+      ],
+      "utf8": [
+        24,
+        27
+      ],
+      "codes": [
+        "U+0065",
+        "U+0301"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0065",
+              "gid": 70,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": [
+            {
+              "code": "U+0301",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+0065",
+              "gid": 70,
+              "via": "base-cmap"
+            },
+            {
+              "code": "U+0301",
+              "gid": 150,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 25,
+      "text": " ",
+      "scalars": [
+        26,
+        27
+      ],
+      "utf8": [
+        27,
+        28
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 26,
+      "text": "·",
+      "scalars": [
+        27,
+        28
+      ],
+      "utf8": [
+        28,
+        30
+      ],
+      "codes": [
+        "U+00B7"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+00B7",
+              "gid": 98,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 27,
+      "text": " ",
+      "scalars": [
+        28,
+        29
+      ],
+      "utf8": [
+        30,
+        31
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 28,
+      "text": "Α",
+      "scalars": [
+        29,
+        30
+      ],
+      "utf8": [
+        31,
+        33
+      ],
+      "codes": [
+        "U+0391"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0391",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+0391",
+              "gid": 105,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 29,
+      "text": "ί",
+      "scalars": [
+        30,
+        31
+      ],
+      "utf8": [
+        33,
+        35
+      ],
+      "codes": [
+        "U+03AF"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+03AF",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+03AF",
+              "gid": 107,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 30,
+      "text": "θ",
+      "scalars": [
+        31,
+        32
+      ],
+      "utf8": [
+        35,
+        37
+      ],
+      "codes": [
+        "U+03B8"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+03B8",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+03B8",
+              "gid": 109,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 31,
+      "text": "ο",
+      "scalars": [
+        32,
+        33
+      ],
+      "utf8": [
+        37,
+        39
+      ],
+      "codes": [
+        "U+03BF"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+03BF",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+03BF",
+              "gid": 111,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 32,
+      "text": "υ",
+      "scalars": [
+        33,
+        34
+      ],
+      "utf8": [
+        39,
+        41
+      ],
+      "codes": [
+        "U+03C5"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+03C5",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+03C5",
+              "gid": 113,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 33,
+      "text": "σ",
+      "scalars": [
+        34,
+        35
+      ],
+      "utf8": [
+        41,
+        43
+      ],
+      "codes": [
+        "U+03C3"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+03C3",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+03C3",
+              "gid": 112,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 34,
+      "text": "α",
+      "scalars": [
+        35,
+        36
+      ],
+      "utf8": [
+        43,
+        45
+      ],
+      "codes": [
+        "U+03B1"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+03B1",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+03B1",
+              "gid": 108,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 35,
+      "text": " ",
+      "scalars": [
+        36,
+        37
+      ],
+      "utf8": [
+        45,
+        46
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 36,
+      "text": "Β",
+      "scalars": [
+        37,
+        38
+      ],
+      "utf8": [
+        46,
+        48
+      ],
+      "codes": [
+        "U+0392"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0392",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [
+            {
+              "code": "U+0392",
+              "gid": 106,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F2"
+    },
+    {
+      "index": 37,
+      "text": " ",
+      "scalars": [
+        38,
+        39
+      ],
+      "utf8": [
+        48,
+        49
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 38,
+      "text": "·",
+      "scalars": [
+        39,
+        40
+      ],
+      "utf8": [
+        49,
+        51
+      ],
+      "codes": [
+        "U+00B7"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+00B7",
+              "gid": 98,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 39,
+      "text": " ",
+      "scalars": [
+        40,
+        41
+      ],
+      "utf8": [
+        51,
+        52
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 40,
+      "text": "ا",
+      "scalars": [
+        41,
+        42
+      ],
+      "utf8": [
+        52,
+        54
+      ],
+      "codes": [
+        "U+0627"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0627",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0627",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [
+            {
+              "code": "U+0627",
+              "gid": 6,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F3"
+    },
+    {
+      "index": 41,
+      "text": "ل",
+      "scalars": [
+        42,
+        43
+      ],
+      "utf8": [
+        54,
+        56
+      ],
+      "codes": [
+        "U+0644"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0644",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0644",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [
+            {
+              "code": "U+0644",
+              "gid": 23,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F3"
+    },
+    {
+      "index": 42,
+      "text": "ق",
+      "scalars": [
+        43,
+        44
+      ],
+      "utf8": [
+        56,
+        58
+      ],
+      "codes": [
+        "U+0642"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0642",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0642",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [
+            {
+              "code": "U+0642",
+              "gid": 29,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F3"
+    },
+    {
+      "index": 43,
+      "text": "ا",
+      "scalars": [
+        44,
+        45
+      ],
+      "utf8": [
+        58,
+        60
+      ],
+      "codes": [
+        "U+0627"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0627",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0627",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [
+            {
+              "code": "U+0627",
+              "gid": 6,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F3"
+    },
+    {
+      "index": 44,
+      "text": "ع",
+      "scalars": [
+        45,
+        46
+      ],
+      "utf8": [
+        60,
+        62
+      ],
+      "codes": [
+        "U+0639"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0639",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0639",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [
+            {
+              "code": "U+0639",
+              "gid": 2,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F3"
+    },
+    {
+      "index": 45,
+      "text": "ة",
+      "scalars": [
+        46,
+        47
+      ],
+      "utf8": [
+        62,
+        64
+      ],
+      "codes": [
+        "U+0629"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0629",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0629",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [
+            {
+              "code": "U+0629",
+              "gid": 33,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F3"
+    },
+    {
+      "index": 46,
+      "text": " ",
+      "scalars": [
+        47,
+        48
+      ],
+      "utf8": [
+        64,
+        65
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 47,
+      "text": "ب",
+      "scalars": [
+        48,
+        49
+      ],
+      "utf8": [
+        65,
+        67
+      ],
+      "codes": [
+        "U+0628"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0628",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+0628",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [
+            {
+              "code": "U+0628",
+              "gid": 8,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F3"
+    },
+    {
+      "index": 48,
+      "text": "\n",
+      "scalars": [
+        49,
+        50
+      ],
+      "utf8": [
+        67,
+        68
+      ],
+      "codes": [
+        "U+000A"
+      ],
+      "layout_inputs": [
+        "U+000A"
+      ],
+      "candidates": [],
+      "status": "layout",
+      "font": null
+    },
+    {
+      "index": 49,
+      "text": "L",
+      "scalars": [
+        50,
+        51
+      ],
+      "utf8": [
+        68,
+        69
+      ],
+      "codes": [
+        "U+004C"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+004C",
+              "gid": 45,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 50,
+      "text": "a",
+      "scalars": [
+        51,
+        52
+      ],
+      "utf8": [
+        69,
+        70
+      ],
+      "codes": [
+        "U+0061"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0061",
+              "gid": 66,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 51,
+      "text": "b",
+      "scalars": [
+        52,
+        53
+      ],
+      "utf8": [
+        70,
+        71
+      ],
+      "codes": [
+        "U+0062"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0062",
+              "gid": 67,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 52,
+      "text": " ",
+      "scalars": [
+        53,
+        54
+      ],
+      "utf8": [
+        71,
+        72
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 53,
+      "text": "👩‍🔬",
+      "scalars": [
+        54,
+        57
+      ],
+      "utf8": [
+        72,
+        83
+      ],
+      "codes": [
+        "U+1F469",
+        "U+200D",
+        "U+1F52C"
+      ],
+      "layout_inputs": [
+        "U+200D"
+      ],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+1F469",
+              "reason": "no-glyph"
+            },
+            {
+              "code": "U+1F52C",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+1F469",
+              "reason": "no-glyph"
+            },
+            {
+              "code": "U+1F52C",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+1F469",
+              "reason": "no-glyph"
+            },
+            {
+              "code": "U+1F52C",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F4",
+          "covered": [
+            {
+              "code": "U+1F469",
+              "gid": 8,
+              "via": "base-cmap"
+            },
+            {
+              "code": "U+1F52C",
+              "gid": 9,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F4"
+    },
+    {
+      "index": 54,
+      "text": " ",
+      "scalars": [
+        57,
+        58
+      ],
+      "utf8": [
+        83,
+        84
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 55,
+      "text": " ",
+      "scalars": [
+        58,
+        59
+      ],
+      "utf8": [
+        84,
+        85
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 56,
+      "text": "♥️",
+      "scalars": [
+        59,
+        61
+      ],
+      "utf8": [
+        85,
+        91
+      ],
+      "codes": [
+        "U+2665",
+        "U+FE0F"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+2665 U+FE0F",
+              "reason": "variation-unmapped"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+2665 U+FE0F",
+              "reason": "variation-unmapped"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+2665 U+FE0F",
+              "reason": "variation-unmapped"
+            }
+          ]
+        },
+        {
+          "font": "F4",
+          "covered": [
+            {
+              "code": "U+2665 U+FE0F",
+              "gid": 2,
+              "via": "cmap14-default"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F4"
+    },
+    {
+      "index": 57,
+      "text": " ",
+      "scalars": [
+        61,
+        62
+      ],
+      "utf8": [
+        91,
+        92
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 58,
+      "text": " ",
+      "scalars": [
+        62,
+        63
+      ],
+      "utf8": [
+        92,
+        93
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 59,
+      "text": "→",
+      "scalars": [
+        63,
+        64
+      ],
+      "utf8": [
+        93,
+        96
+      ],
+      "codes": [
+        "U+2192"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+2192",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+2192",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+2192",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F4",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+2192",
+              "reason": "no-glyph"
+            }
+          ]
+        }
+      ],
+      "status": "missing",
+      "font": null
+    },
+    {
+      "index": 60,
+      "text": " ",
+      "scalars": [
+        64,
+        65
+      ],
+      "utf8": [
+        96,
+        97
+      ],
+      "codes": [
+        "U+0020"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [
+            {
+              "code": "U+0020",
+              "gid": 1,
+              "via": "base-cmap"
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "status": "cmap-candidate",
+      "font": "F1"
+    },
+    {
+      "index": 61,
+      "text": "東",
+      "scalars": [
+        65,
+        66
+      ],
+      "utf8": [
+        97,
+        100
+      ],
+      "codes": [
+        "U+6771"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+6771",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+6771",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+6771",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F4",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+6771",
+              "reason": "no-glyph"
+            }
+          ]
+        }
+      ],
+      "status": "missing",
+      "font": null
+    },
+    {
+      "index": 62,
+      "text": "京",
+      "scalars": [
+        66,
+        67
+      ],
+      "utf8": [
+        100,
+        103
+      ],
+      "codes": [
+        "U+4EAC"
+      ],
+      "layout_inputs": [],
+      "candidates": [
+        {
+          "font": "F1",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+4EAC",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F2",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+4EAC",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F3",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+4EAC",
+              "reason": "no-glyph"
+            }
+          ]
+        },
+        {
+          "font": "F4",
+          "covered": [],
+          "gaps": [
+            {
+              "code": "U+4EAC",
+              "reason": "no-glyph"
+            }
+          ]
+        }
+      ],
+      "status": "missing",
+      "font": null
+    },
+    {
+      "index": 63,
+      "text": "\n",
+      "scalars": [
+        67,
+        68
+      ],
+      "utf8": [
+        103,
+        104
+      ],
+      "codes": [
+        "U+000A"
+      ],
+      "layout_inputs": [
+        "U+000A"
+      ],
+      "candidates": [],
+      "status": "layout",
+      "font": null
+    }
+  ]
+}
