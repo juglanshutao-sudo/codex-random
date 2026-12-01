@@ -18,6 +18,19 @@
     "path": "apex-line"
   },
   {
+    "title": "后缀书架",
+    "summary": "BWT、秩检查点与抽样后缀恢复",
+    "category": "G",
+    "status": "registered",
+    "source": "bwt-shelf--8fd9--p14/project.json",
+    "source_sha256": "36b82eef7134dc6b046ccd0937ea13b8358bb103490a7025cda3f3eabce49032",
+    "project_id": "20261202-8fd9f3ac07-P14",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "bwt-shelf--8fd9--p14"
+  },
+  {
     "title": "Calendar Fold",
     "summary": "用时区规则进行双向映射、区间扫描和确定实例导出",
     "category": "C",
@@ -29,6 +42,19 @@
     "demo": "evidence/stages.md",
     "batch_id": "20261201-a93e6c",
     "path": "calendar-fold--a93e6c--p06"
+  },
+  {
+    "title": "卷页编目",
+    "summary": "映射页序及语言标签至 IIIF Presentation 3 画布与补充标注",
+    "category": "C",
+    "status": "in_review",
+    "source": "canvas-folio--8fd9--p06/project.json",
+    "source_sha256": "58b0bc9e4c862d9d7c602d11a4a35b4817716fdc128b88517d02f771e22fb0ea",
+    "project_id": "20261202-8fd9f3ac07-P06",
+    "version": "V1",
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "canvas-folio--8fd9--p06"
   },
   {
     "title": "Cellar Heat",
@@ -83,6 +109,32 @@
     "source": "crossing-lines/README.md",
     "source_sha256": "6c4b96e41b2aecf22063fb007bf6c2de712cd62f44b285f3178d232a7f0246fc",
     "path": "crossing-lines"
+  },
+  {
+    "title": "字幕断行尺",
+    "summary": "保持所有时间不变，按 Unicode 显示宽度和句法断点做约束换行，并列出超速与无法排入的提示",
+    "category": "C",
+    "status": "in_review",
+    "source": "cue-measure--8fd9--p05/project.json",
+    "source_sha256": "3c4ba194ff6f1eaf7eca06fd92114bc94a08b87ddb3c81e89e59de155efcf2da",
+    "project_id": "20261202-8fd9f3ac07-P05",
+    "version": "V1",
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "cue-measure--8fd9--p05"
+  },
+  {
+    "title": "并路电阻簿",
+    "summary": "Kirchhoff 节点解、短路程串联近似与删边灵敏度，考察并联分流",
+    "category": "F",
+    "status": "in_review",
+    "source": "current-weave--8fd9--p03/project.json",
+    "source_sha256": "bf93d42e438f2625c517d41ae339fcb488fc4acadc1005a270f580d7b7a168b4",
+    "project_id": "20261202-8fd9f3ac07-P03",
+    "version": "V1",
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "current-weave--8fd9--p03"
   },
   {
     "title": "倒片室 · Cutback Room",
@@ -145,6 +197,19 @@
     "run": "python3 corridor.py kitten sitting -k 3 --compare",
     "batch_id": "20261201-c1d9afb7",
     "path": "edit-corridor--c1d9afb7--p04"
+  },
+  {
+    "title": "断层对弈",
+    "summary": "分裂棋堆、禁切约束和组合博弈证明性走法",
+    "category": "B",
+    "status": "registered",
+    "source": "faultline-duel--8fd9--p10/project.json",
+    "source_sha256": "72e51598f865b63513ca9881ea2c71003990f2950ba32648ec4a1b91724e2fd8",
+    "project_id": "20261202-8fd9f3ac07-P10",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "faultline-duel--8fd9--p10"
   },
   {
     "title": "浮墨 · Float Ink",
@@ -222,6 +287,19 @@
     "demo": "evidence/compare.txt",
     "batch_id": "20261201-a93e6c",
     "path": "glaze-balance--a93e6c--p05"
+  },
+  {
+    "title": "字模点验",
+    "summary": "解析字符编码和位图度量，按真实语料计算缺字、行进宽度与可视裁切",
+    "category": "C",
+    "status": "registered",
+    "source": "glyph-ration--8fd9--p08/project.json",
+    "source_sha256": "4ab03ae3db5b52ef57899d7bb13417c4ca794544b347fa7e584c5ca6b91e90b5",
+    "project_id": "20261202-8fd9f3ac07-P08",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "glyph-ration--8fd9--p08"
   },
   {
     "title": "Graft Table",
@@ -334,6 +412,19 @@
     "path": "light-post"
   },
   {
+    "title": "水阶庭园",
+    "summary": "有向闸门一次均衡与限步状态搜索",
+    "category": "B",
+    "status": "registered",
+    "source": "lockgarden--8fd9--p15/project.json",
+    "source_sha256": "5af8b0348751339baf130ade717ade34f360f1a7f4e583641eac49d27d75775e",
+    "project_id": "20261202-8fd9f3ac07-P15",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "lockgarden--8fd9--p15"
+  },
+  {
     "title": "错综 · Mispick",
     "summary": "一款关于织物修复的离线推理游戏。同一张织机上，一根经纱穿错综框，整匹布就会反复出现同一道断口。你手里有一块原样、一块次品和一份织机记录。把它们对上，找到出错的那一步。",
     "category": "历史",
@@ -359,6 +450,19 @@
     "source": "narrowframe/README.md",
     "source_sha256": "dbcb699d90568d3e1b0d91a772beb14885dc7cc87a48fb6757c285f5cb4745df",
     "path": "narrowframe"
+  },
+  {
+    "title": "窗后城",
+    "summary": "种子形态语法划分建筑立面，逐户规则控制跨时段灯窗",
+    "category": "A",
+    "status": "registered",
+    "source": "night-facades--8fd9--p11/project.json",
+    "source_sha256": "4e4421f241c8c13c52331a16d633e541bc2657f7d549bf865c4eca1d5c944d64",
+    "project_id": "20261202-8fd9f3ac07-P11",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "night-facades--8fd9--p11"
   },
   {
     "title": "夜班调度室 · Night Shift",
@@ -529,6 +633,19 @@
     "path": "quorum-dice--a93e6c--p03"
   },
   {
+    "title": "图幅落界",
+    "summary": "六参 world file 像素中心仿射映射、半格边界和可逆性诊断",
+    "category": "C",
+    "status": "in_review",
+    "source": "raster-footfall--8fd9--p07/project.json",
+    "source_sha256": "cd0b354f46acba8d52bb48d1d044e10e88da2f65820d3784410be9d259f62cff",
+    "project_id": "20261202-8fd9f3ac07-P07",
+    "version": "V1",
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "raster-footfall--8fd9--p07"
+  },
+  {
     "title": "山脊唱片 · Ridgeline Records",
     "summary": "一件可以演奏虚构地形的离线乐器。把 A、B 放在一条山脊的两侧，旋律就会爬高再落下。换一条穿过海峡的路线，同一张地图会唱出另一段乐句。",
     "category": "历史",
@@ -545,6 +662,19 @@
     "source": "roomtone-lab/README.md",
     "source_sha256": "fbf4dedc55504998f8d871e414e87edea40d01efc85fe7069a066bfec0e0363e",
     "path": "roomtone-lab"
+  },
+  {
+    "title": "重根清点",
+    "summary": "比较固定网格变号扫描与精确有理 Sturm 计数、平方自由分解及区间隔离",
+    "category": "F",
+    "status": "in_review",
+    "source": "root-census--8fd9--p04/project.json",
+    "source_sha256": "18d3a4d051e4aec4f02d8fdce76914eb70999ca2def39abdf2bcd506f3d45fd4",
+    "project_id": "20261202-8fd9f3ac07-P04",
+    "version": "V1",
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "root-census--8fd9--p04"
   },
   {
     "title": "回线印务所 · Roulette Press",
@@ -602,6 +732,19 @@
     "source": "selvedge-repair/README.md",
     "source_sha256": "6d3f6fc3bff280cba8312f6a8ca3f06810b635f41debf8ae30572a840ce864b4",
     "path": "selvedge-repair"
+  },
+  {
+    "title": "编号尽头",
+    "summary": "有限均匀总体的最大次序统计量、无偏修正与精确覆盖区间，测试缺号和偏抽反例",
+    "category": "F",
+    "status": "in_review",
+    "source": "serial-horizon--8fd9--p01/project.json",
+    "source_sha256": "7a4bc33667b91be8c9966074143c18aac968df4541030c77d52befb0cec3e7e0",
+    "project_id": "20261202-8fd9f3ac07-P01",
+    "version": "V1",
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "serial-horizon--8fd9--p01"
   },
   {
     "title": "幕间 · 皮影排演室",
@@ -679,6 +822,19 @@
     "path": "sieve-passport--a93e6c--p07"
   },
   {
+    "title": "寄存器普查",
+    "summary": "固定寄存器预算比较原始 HLL 与线性计数修正并测哈希位宽碰撞",
+    "category": "G",
+    "status": "in_review",
+    "source": "sketch-census--8fd9--p02/project.json",
+    "source_sha256": "d29b05f3cb94553e9f51f03d76c8b75f4f88013903857ceaa4de23146136d53b",
+    "project_id": "20261202-8fd9f3ac07-P02",
+    "version": "V1",
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "sketch-census--8fd9--p02"
+  },
+  {
     "title": "慢波邮局 · Slowpost",
     "summary": "把一张照片变成一段约 115 秒的声音。收件人打开 WAV，便能从音调里还原那张照片。图像、声音和解码都留在浏览器里。",
     "category": "历史",
@@ -746,6 +902,19 @@
     "path": "steady-slew--c1d9afb7--p03"
   },
   {
+    "title": "双目刻片",
+    "summary": "逐扫描线视差等价约束与遮挡检测",
+    "category": "D",
+    "status": "registered",
+    "source": "stereofold--8fd9--p16/project.json",
+    "source_sha256": "e99beafbb2a5169f9495797d6ca25e2ea40a53415a6a884b422b60cc20a9c0ad",
+    "project_id": "20261202-8fd9f3ac07-P16",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "stereofold--8fd9--p16"
+  },
+  {
     "title": "暮航 · 追着日落飞",
     "summary": "黄昏起飞，沿同一条纬线向西飞，能比留在出发地的人多看到多久的太阳？这款中文模拟器把舷窗景色、世界昼夜地图和两条太阳高度曲线放在同一条回放时间轴上。你可以调整城市、日期、起飞时刻、飞行方向、地速和时长。",
     "category": "历史",
@@ -807,6 +976,45 @@
     "source": "tidepost/README.md",
     "source_sha256": "b2fd1ff794a61fd3a566d6283608d84a91bcc4b1578d3dc45fc790b2b6f67aec",
     "path": "tidepost"
+  },
+  {
+    "title": "变迁可达簿",
+    "summary": "逐步使能判定、可达标识 BFS 与可回放反例",
+    "category": "G",
+    "status": "registered",
+    "source": "token-reach--8fd9--p13/project.json",
+    "source_sha256": "cf8bf987b518128d51dafb02b556cce0396dfca36590911dc914c875e792e0a5",
+    "project_id": "20261202-8fd9f3ac07-P13",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "token-reach--8fd9--p13"
+  },
+  {
+    "title": "钟楼谱局",
+    "summary": "place notation 相邻换位、触段编排及重复行真值验证",
+    "category": "D",
+    "status": "registered",
+    "source": "tower-method--8fd9--p09/project.json",
+    "source_sha256": "609bcd1b40868002611f6d90ce3ef4e8f5165e593f9ea3f2adbd7858c24f263e",
+    "project_id": "20261202-8fd9f3ac07-P09",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "tower-method--8fd9--p09"
+  },
+  {
+    "title": "轨迹校对台",
+    "summary": "从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练",
+    "category": "E",
+    "status": "registered",
+    "source": "trail-likelihood--8fd9--p12/project.json",
+    "source_sha256": "3749d1e3a1de429debde5c050f7be84b376e798735602e9b55e9ed60cd7da4cc",
+    "project_id": "20261202-8fd9f3ac07-P12",
+    "version": null,
+    "review": [],
+    "batch_id": "20261202-8fd9f3ac07",
+    "path": "trail-likelihood--8fd9--p12"
   },
   {
     "title": "Type Tide",
