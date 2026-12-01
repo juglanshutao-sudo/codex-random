@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "P01",
+  "title": "单桥采样 · Doorway Chain",
+  "category": "探索实验 / 数值概率",
+  "purpose": "测量双团图瓶颈与均匀全局提议对有限步采样偏差的影响。",
+  "core_mechanism": "配对初态的 Metropolis–Hastings 随机轨迹，与独立枚举的有限状态转移矩阵核对。",
+  "main_user_action": "当前可重放详细平衡的有理数检查，并查看冻结的预注册方案。",
+  "keywords": ["马尔可夫链", "详细平衡", "瓶颈", "蒙特卡洛"],
+  "directory": "doorway-chain--f9ea--p01",
+  "owner": "P01 researcher",
+  "status": "coordination_pending",
+  "version": "V0",
+  "research_result": "实现或实验未完成",
+  "run": "python3 v0.py",
+  "artifact": "v0.py",
+  "evidence": ["PROTOCOL.md","evidence/v0.json"],
+  "reviews": ["../_lab/batches/20261201-f9ea0616/reviews/P01-literature.md","../_lab/batches/20261201-f9ea0616/reviews/P01-methods.md"],
+  "protocol_sha256": "bac2104aea475c169680ff8b7fb44227ae0b86a59cab93246fa913a4e1aa9759"
+}
