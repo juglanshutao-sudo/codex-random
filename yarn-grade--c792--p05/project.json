@@ -1,12 +1,27 @@
 {
-  "batch_id":"20261201-c79237b0b4","slot":"P05","owner":"/root/p05",
-  "title":"色池试织 · Pooling Swatch","directory":"yarn-grade--c792--p05",
-  "category":"practical","demand_driven":true,"exploratory":false,
-  "purpose":"Choose a cast-on width for a measured repeat of variegated knitting yarn",
-  "action":"Measure the dye sequence and swatch consumption, compare candidate widths, export a stitch chart",
-  "mechanism":"Exact cyclic dye phase and mixed-boundary detection, flat-row reversal, finite yarn-use scenarios and alignment scoring",
-  "format":"Python standard-library CLI","keywords":["knitting","planned pooling","variegated yarn","periodic intervals"],
-  "status":"V1 independent review pending","version":"V1",
-  "entry":"pooling.py","demo":"evidence/heather-chart.svg","evidence":"docs/stages.md",
-  "source_version":"evidence/v1-version.txt","references":"docs/research.md"
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "色池试织 · Pooling Swatch",
+  "directory": "yarn-grade--c792--p05",
+  "category": "practical",
+  "demand_driven": true,
+  "exploratory": false,
+  "purpose": "Choose a cast-on width for a measured repeat of variegated knitting yarn",
+  "action": "Measure the dye sequence and swatch consumption, compare candidate widths, export a stitch chart",
+  "mechanism": "Exact cyclic dye phase and mixed-boundary detection, flat-row reversal, finite yarn-use scenarios and alignment scoring",
+  "format": "Python standard-library CLI",
+  "keywords": [
+    "knitting",
+    "planned pooling",
+    "variegated yarn",
+    "periodic intervals"
+  ],
+  "status": "V3 final independent verification pending",
+  "version": "V3",
+  "entry": "pooling.py",
+  "demo": "evidence/heather-chart.svg",
+  "evidence": "docs/stages.md",
+  "source_version": "evidence/v3-version.txt",
+  "references": "docs/research.md"
 }

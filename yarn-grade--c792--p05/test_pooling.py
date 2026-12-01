@@ -11,7 +11,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-from pooling import PlanError, Yarn, compare, fabric, from_right, load, parse, solve
+from pooling import PlanError, Yarn, compare, compatible, fabric, fit_output, from_right, load, parse, solve
 
 ROOT = Path(__file__).resolve().parent
 REAL = ROOT / "examples" / "purple-green.json"
@@ -69,6 +69,66 @@ class PoolingTests(unittest.TestCase):
                              for c,(k,_) in enumerate(row)),760)
         self.assertEqual(result["ranking"],sorted(result["ranking"],
                          key=lambda r:(-F(r["lowest"]),-F(r["nominal"]),r["width"])))
+
+
+    def test_exact_use_bands(self):
+        # Boundary at exactly 1: the needle midpoint changes at the LEFT
+        # of the next dye interval. Exact singletons must survive clipping.
+        j = replace(parse(load(REAL)), runs=(("P",F(1)),("G",F(1))), use=F(2),
+                    offset=F(0), turn=F(0), variation=F(50), first_from="left")
+        self.assertEqual(compatible(j,2,{(1,1):"P"})["compatible_use"],
+                         [{"from":"1","to":"2","include_to":False}])
+        self.assertEqual(compatible(j,2,{(1,1):"G"})["compatible_use"],
+                         [{"from":"2","to":"3","include_to":True}])
+        j = replace(j,variation=F(0))
+        self.assertEqual(compatible(j,2,{(1,1):"G"})["compatible_use"],
+                         [{"from":"2","to":"2","include_to":True}])
+        self.assertEqual(compatible(j,2,{(1,1):"P"})["first_conflict"]["row"],1)
+
+    def test_continuous_fit_agrees_with_independent_sampling(self):
+        j = parse(load(FLAT))
+        w = 37
+        # Literal tape at 0.1 cm resolution; midpoint lookup uses floor.
+        tape = "".join(colour * int(size*10) for colour,size in j.runs)
+        points = [(1,1),(3,12),(6,7),(8,29),(14,29),(24,5)]
+        def symbol(r,c,use):
+            k = w-c if r%2 else c-1
+            pos = j.offset+(r-1)*j.turn+((r-1)*w+k+F(1,2))*use
+            return tape[int(pos*10 % len(tape))]
+        for nominal in (F("1.70"),F("1.725")):
+            seen = {p:symbol(*p,nominal) for p in points}
+            fit = compatible(j,w,seen)
+            def contains(use):
+                return any(F(a["from"]) <= use and (use < F(a["to"]) or
+                           (use == F(a["to"]) and a["include_to"])) for a in fit["compatible_use"])
+            domain = [j.use*(1-j.variation/100),j.use*(1+j.variation/100)]
+            for a in fit["compatible_use"]:
+                domain.extend([F(a["from"]),F(a["to"])])
+            domain.extend(F(i,10000) for i in range(16844,17357))
+            for use in domain:
+                self.assertEqual(contains(use),all(symbol(*p,use)==key for p,key in seen.items()))
+        fit = json.loads(fit_output(ROOT/"evidence/heather-plan.json",ROOT/"examples/heather-observations.csv","json"))
+        self.assertLess(fit["nominal_matches"],fit["observations"])
+        self.assertTrue(any(F(a["from"]) <= F("1.72") < F(a["to"]) for a in fit["compatible_use"]))
+
+    def test_long_svg_labels_and_fit_errors(self):
+        data=load(FLAT)
+        data["name"]="W"*72
+        for en in data["palette"].values():
+            en["name"]="W"*24
+        from pooling import swatch_svg
+        j=parse(data)
+        result,grid,variants=solve(j)
+        svg=ET.fromstring(swatch_svg(j,result,grid,variants))
+        labels=svg.findall("{*}g/{*}text")
+        self.assertEqual("".join(l.text for l in labels if l.get("font-weight")=="600"),j.name)
+        ys=[l.get("y") for l in labels if l.text and l.text.endswith("W"*24) and l.get("font-size")=="13"]
+        self.assertEqual(len(set(ys)),4)
+        with tempfile.TemporaryDirectory() as td:
+            points=Path(td)/"ob.csv"
+            points.write_text("row,column_from_left,colour\n1,2,F\n1,2,F\n")
+            with self.assertRaisesRegex(PlanError,"repeated"):
+                fit_output(ROOT/"evidence/heather-plan.json",points,"text")
 
     def test_invalid_input(self):
         for k,v in (("mode","tube"),("variation_pct",100),("rows",True),("widths",[0,40]),

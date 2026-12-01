@@ -30,3 +30,11 @@ Owner /root/p05 should layout the names for the accepted lengths and preserve th
 ## V2 independent export recheck
 
 Reviewed pooling.py SHA-256 2df2e827423caca422aeafa4913c3f27e5fb9b0aaf8d76b05e242615daa3782e. I reran both SVG exports from the original test inputs and rasterized both with Inkscape. At the 72-character title and 24-character palette maxima the corrected chart has three complete header lines, four distinct full-length palette rows, and visible footer. Ordinary Heather still presents all four names compactly. P05-R1 is closed. [Re-rendered maximum-label chart](assets/P05-v2-long-labels.png)
+
+## V3 independent calibration recheck
+
+Final pooling.py SHA-256 664f781c99aaeba0bd07b8348ff1a30ff8f7c97bc57316d7d24151a0717108ca. I opened the original V1 saved project with the new binary and its CSV still matched. Nine tests passed. The original 6,480 colour/216 score checks passed on this source.
+
+`python3 -B pooling.py fit new-plan.json examples/heather-observations.csv --format json` gave the interval [528/307,11678/6785) with 6 of 12 observations matching the nominal 1.71. For an independent verification I partitioned the whole tension domain at translated dye boundaries for every observed stitch. For each boundary and one interior point between each consecutive boundary I directly evaluated the physical midpoint modulo period and compared all observed symbols with the CLI's reported interval membership. This checks exact endpoint inclusion; the midpoint equations are affine in consumption and colours are constant on the open intervals.
+
+The Heather fixture passed all 71 probes. On F0.4,H0.5,F0.3 with nominal use 2, ±35%, width 4, row overhead .6, offset .2, observations (1,2,F), (2,3,H), (7,1,F), I tested four combinations of row mode and start direction. The answers contained 8–11 disjoint intervals per case and all 944 additional boundary/interior probes passed. A zero-variation fixture returned a closed singleton, and inverting the first required colour yielded an empty result with first conflict exactly at row 1, column 2. These seven independent runs covered 1,017 tested values, including exact ties and absent solutions. Calibration, backward-open, fabric forecast and chart export pass the final independent review. Real handknit agreement has not been measured.

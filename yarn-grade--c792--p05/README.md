@@ -42,6 +42,19 @@ python3 pooling.py plan examples/heather.json --width 35
 
 Heather 样本最低情景匹配率仅 27.03%，即使搜索出来的最优宽度也很难形成整齐的纵向色柱。方案使用平均耗线与固定染段周期。圈织螺旋在接缝处的实际高度差、随机染长波动及逐针主动调松紧需用实物观察。[工艺讲义与试织记录](docs/research.md)
 
+## 用已织出的几针校准耗线
+
+在织物正面认出几个针位的中心色，用 CSV 填入行号、从左数的列号和色码。将它们与当时实际使用的方案核对。
+
+~~~bash
+python3 pooling.py fit my-swatch.json examples/heather-observations.csv
+python3 pooling.py fit my-swatch.json examples/heather-observations.csv --format json -o fit.json
+~~~
+
+随附十二个示例观察来自耗线固定为 1.72 cm/针的**模拟试样**。原计划按 1.71 cm/针预测，十二处中只符合六处。保持起点、颜色周期和转行耗线固定，十二处全部吻合的范围为每针 1.71987 至 1.72115 cm 左右。JSON 提供精确分数和上端点是否计入。多段区间表示这些观察容许多种松紧；空集时会指出按文件行序加入哪处观察后出现矛盾。可以先检查该针的行列、中心色与起始色段。
+
+fit 在设定的耗线区间内按色界求交集，覆盖连续的中间值。它适用于整片维持相近耗线的试样。单针同时混色时应把握好中心色，难以判断的针位可换成附近清楚的一针。[观察文件](examples/heather-observations.csv) · [示例精确结果](evidence/heather-fit.json)
+
 ## 验证与版本
 
 ~~~bash

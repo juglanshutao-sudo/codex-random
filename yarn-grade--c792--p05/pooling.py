@@ -8,12 +8,13 @@ from fractions import Fraction as F
 from html import escape
 import io
 import json
-from math import lcm
+from math import floor, lcm
 import os
 from pathlib import Path
 import re
 import sys
 import tempfile
+import textwrap
 
 FORMAT = "yarn-pooling/1"
 
@@ -252,8 +253,14 @@ def swatch_svg(j, result, grid, variants):
     rh, left, top = cell, 54, 108
     plot_w, plot_h = cell*w, rh*j.rows
     width = max(754, plot_w + left + 34)
+    available = width - left - 30
+    title_lines = textwrap.wrap(j.name, width=max(1, available // 22))
+    extra = (len(title_lines)-1)*25
+    top += extra
     y0 = top + plot_h
-    legend_rows = (len(j.palette)+2)//3
+    legend_cell = max(212, 40 + 15 * (3 + max(len(e["name"]) for e in j.palette.values())))
+    legend_cols = max(1, min(3, available // legend_cell))
+    legend_rows = (len(j.palette) + legend_cols - 1) // legend_cols
     height = y0 + 124 + 24 * legend_rows
     selected = next(item for item in result["ranking"] if item["width"] == w)
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
@@ -265,9 +272,10 @@ def swatch_svg(j, result, grid, variants):
     def label(x, y, value, size=13, anchor="start", weight=400):
         parts.append(f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" '
                      f'font-weight="{weight}">{escape(str(value))}</text>')
-    label(left, 32, j.name, 20, weight=600)
-    label(left, 57, f'{j.mode.title()} · {w} stitches × {j.rows} rows · row 1 starts at the {j.first_from} · drift target {j.shift:+d}')
-    label(left, 80, f'Nominal alignment {percent(selected["nominal"])}   /   Lowest tested {percent(selected["lowest"])}   /   Use ±{float(j.variation):g}%')
+    for i, line in enumerate(title_lines):
+        label(left, 32+i*25, line, 20, weight=600)
+    label(left, 57+extra, f'{j.mode.title()} · {w} stitches × {j.rows} rows · row 1 starts at the {j.first_from} · drift target {j.shift:+d}')
+    label(left, 80+extra, f'Nominal alignment {percent(selected["nominal"])}   /   Lowest tested {percent(selected["lowest"])}   /   Use ±{float(j.variation):g}%')
     for r, row in enumerate(grid):
         y = y0 - (r+1)*rh
         start = 0
@@ -293,7 +301,7 @@ def swatch_svg(j, result, grid, variants):
         label(left+c*cell, y0+18, c+1, 11)
     label(left,y0+45,"Columns from left  ·  row 1 at bottom  ·  slash = dye boundary  ·  dot = tension-sensitive")
     for i,(key, entry) in enumerate(j.palette.items()):
-        x, y = left + (i%3)*222, y0 + 69 + (i//3)*24
+        x, y = left + (i % legend_cols)*legend_cell, y0 + 69 + (i // legend_cols)*24
         parts.append(f'<rect x="{x}" y="{y-11}" width="16" height="12" fill="{entry["hex"]}"/>')
         label(x+22,y,f'{key}  {entry["name"]}')
     label(left,y0+83+legend_rows*24, f'First stitch offset {float(j.offset):g} {j.unit}   /   use {float(j.use):g} {j.unit} per stitch   /   between rows {float(j.turn):g} {j.unit}')
@@ -317,7 +325,7 @@ def load(path):
     return json.loads(b.decode("utf-8"), parse_float=str, object_pairs_hook=unique)
 
 
-def render(path, mode, fmt, chosen=None):
+def project(path, mode, chosen=None):
     raw = load(path)
     design = raw
     if mode == "open":
@@ -330,6 +338,11 @@ def render(path, mode, fmt, chosen=None):
     result, grid, variants = solve(j, chosen)
     if mode == "open" and json.dumps(raw["result"],sort_keys=True) != json.dumps(result,sort_keys=True):
         raise PlanError("saved result differs from recalculation; re-run plan on the design")
+    return design, j, result, grid, variants
+
+
+def render(path, mode, fmt, chosen=None):
+    design, j, result, grid, variants = project(path, mode, chosen)
     if fmt == "json":
         return json.dumps({"format":FORMAT,"design":design,"result":result},ensure_ascii=False,indent=2)+"\n"
     if fmt == "csv":
@@ -337,6 +350,99 @@ def render(path, mode, fmt, chosen=None):
     if fmt == "svg":
         return swatch_svg(j,result,grid,variants)
     return summary(j,result,grid,variants)
+
+
+def observations(path, j, width):
+    with Path(path).open("rb") as stream:
+        data = stream.read(100001)
+    if len(data) > 100000:
+        raise PlanError("observation file exceeds 100 kB")
+    reader = csv.reader(io.StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
+    if next(reader, None) != ["row", "column_from_left", "colour"]:
+        raise PlanError("observation header must be row,column_from_left,colour")
+    seen = {}
+    for n, fields_ in enumerate(reader, 2):
+        if len(fields_) != 3:
+            raise PlanError(f"observation line {n} needs 3 fields")
+        r, c, key = fields_
+        if not r.isascii() or not r.isdigit() or not c.isascii() or not c.isdigit():
+            raise PlanError(f"line {n}: row and column must be positive integers")
+        point = (integer(int(r), 1, j.rows, "observed row"), integer(int(c), 1, width, "observed column"))
+        choice(key, j.palette, "observed colour")
+        if point in seen:
+            raise PlanError(f"repeated observation at row {r}, column {c}")
+        seen[point] = key
+        if len(seen) > 500:
+            raise PlanError("use at most 500 observation points")
+    if not seen:
+        raise PlanError("supply at least one observed midpoint colour")
+    return seen
+
+
+def compatible(j, width, seen):
+    """Intersect physical yarn-use intervals. Lower ends are always included."""
+    period = sum(size for _, size in j.runs)
+    bands = {key: [] for key in j.palette}
+    a = F(0)
+    for key, size in j.runs:
+        bands[key].append((a, a+size))
+        a += size
+    region = [(j.use*(1-j.variation/100), j.use*(1+j.variation/100), True)]
+    nominal_matches, first_conflict, visited = 0, None, 0
+    for (row,col), key in seen.items():
+        r, c = row-1, col-1
+        idx = width-c-1 if from_right(j,r) else c
+        intercept = j.offset + r*j.turn
+        factor = F(2*(r*width+idx)+1,2)
+        phase = (intercept + factor*j.use) % period
+        nominal_matches += any(lo <= phase < hi for lo,hi in bands[key])
+        if not region:
+            continue
+        possible = []
+        for lo, hi, closed in region:
+            first = floor((intercept+factor*lo)/period)
+            last = floor((intercept+factor*hi)/period)
+            visited += (last-first+1)*len(bands[key])
+            if visited > 150000:
+                raise PlanError("calibration spans too many dye cycles; narrow variation_pct or use earlier observations")
+            for repeat in range(first,last+1):
+                for left,right in bands[key]:
+                    start = (repeat*period+left-intercept)/factor
+                    stop = (repeat*period+right-intercept)/factor
+                    x, y = max(lo,start), min(hi,stop)
+                    end_closed = closed and hi < stop
+                    if x < y or (x==y and end_closed and start <= x):
+                        if possible and possible[-1][1] == x:
+                            possible[-1] = (possible[-1][0], y, end_closed)
+                        else:
+                            possible.append((x,y,end_closed))
+        if not possible:
+            first_conflict = {"row":row,"column_from_left":col,"colour":key}
+        region = possible
+    return {"unit":j.unit, "width":width, "observations":len(seen), "nominal_matches":nominal_matches,
+            "nominal_use":str(j.use), "first_conflict":first_conflict,
+            "compatible_use":[{"from":str(a),"to":str(b),"include_to":closed} for a,b,closed in region]}
+
+
+def fit_output(saved, observed, fmt):
+    _, j, p, _, _ = project(saved, "open")
+    fit = compatible(j,p["width"],observations(observed,j,p["width"]))
+    if fmt == "json":
+        return json.dumps(fit,ensure_ascii=False,indent=2)+"\n"
+    lines = [f'{j.name} · {p["width"]} stitches', f'Nominal use {float(j.use):g} {j.unit}/stitch '
+             f'matches {fit["nominal_matches"]}/{fit["observations"]} observed midpoint colours.',
+             f'Compatible constant yarn use within ±{float(j.variation):g}%, holding first offset and between-row use fixed:']
+    for interval in fit["compatible_use"][:16]:
+        end = "]" if interval["include_to"] else ")"
+        lines.append(f'  [{interval["from"]}, {interval["to"]}{end} {j.unit}/stitch '
+                     f'(~{float(F(interval["from"])):.6g} to {float(F(interval["to"])):.6g})')
+    if len(fit["compatible_use"]) > 16:
+        lines.append(f'  {len(fit["compatible_use"])} disjoint intervals total; use --format json to see all.')
+    if fit["first_conflict"]:
+        c = fit["first_conflict"]
+        lines.append(f'  No compatible use. First incompatible addition: row {c["row"]}, '
+                     f'column {c["column_from_left"]}, colour {c["colour"]}.')
+    return "\n".join(lines)+"\n"
 
 
 def publish(path, result, force):
@@ -368,16 +474,26 @@ def main():
         cmd.add_argument("--format",choices=("text","csv","svg","json"),default="text")
         cmd.add_argument("-o","--output")
         cmd.add_argument("--force",action="store_true",help="replace existing output")
+    fit = subs.add_parser("fit",help="infer compatible yarn use from front-view swatch observations")
+    fit.add_argument("file",help="verified saved project JSON")
+    fit.add_argument("observations",help="CSV of row,column_from_left,colour")
+    fit.add_argument("--format",choices=("text","json"),default="text")
+    fit.add_argument("-o","--output")
+    fit.add_argument("--force",action="store_true")
     args = ap.parse_args()
     try:
-        if args.output and Path(args.output).resolve() == Path(args.file).resolve():
+        inputs = [args.file] + ([args.observations] if args.mode == "fit" else [])
+        if args.output and any(Path(args.output).resolve() == Path(p).resolve() for p in inputs):
             raise PlanError("choose an output path different from the input")
-        out = render(args.file,args.mode,args.format,getattr(args,"width",None))
+        if args.mode == "fit":
+            out = fit_output(args.file,args.observations,args.format)
+        else:
+            out = render(args.file,args.mode,args.format,getattr(args,"width",None))
         if args.output:
             publish(args.output,out,args.force)
         else:
             sys.stdout.write(out)
-    except (ValueError,OSError,RecursionError) as e:
+    except (ValueError,OSError,RecursionError,csv.Error) as e:
         print(f"pooling: {e}",file=sys.stderr)
         return 2
     return 0
