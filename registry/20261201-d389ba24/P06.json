@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P06",
+  "project_id": "20261201-d389ba24-P06",
+  "owner": "/root/p06",
+  "name": "场序见证",
+  "category": "C",
+  "purpose": "视频数字化验收员",
+  "main_user_action": "逐窗复核内容场序与标记的矛盾",
+  "core_mechanism": "解码实帧提取 idet 证据，标出混合或低置信区间",
+  "inputs_outputs": "档案视频→时间窗、证据数、复核清单",
+  "distinct_from_related_projects": [
+    "码表对齐与剪辑决策不测场序"
+  ],
+  "risks": "静态画面无判据、容器元数据冲突",
+  "project_path": "field-witness--d389ba24--p06",
+  "claim_event_id": "20261201-d389ba24/P06/1",
+  "claim_sequence": 679,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889364+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

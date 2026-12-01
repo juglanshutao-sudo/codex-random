@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P15",
+  "project_id": "20261201-d389ba24-P15",
+  "owner": "/root/p15",
+  "name": "来函分拣台",
+  "category": "E",
+  "purpose": "文本资料管理员",
+  "main_user_action": "训练本地来函路由器、复核低把握结果并更新样本",
+  "core_mechanism": "有监督多项式朴素贝叶斯，拒识与词项证据，人工纠正后重训",
+  "inputs_outputs": "带类文本→带出处预测和修订模型",
+  "distinct_from_related_projects": [
+    "轨迹 Viterbi 标序列，本题做整份文书的分类与纠正"
+  ],
+  "risks": "评估泄漏、未见词拒识",
+  "project_path": "dispatch-desk--d389ba24--p15",
+  "claim_event_id": "20261201-d389ba24/P15/1",
+  "claim_sequence": 688,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.890207+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

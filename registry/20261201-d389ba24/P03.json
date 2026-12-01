@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P03",
+  "project_id": "20261201-d389ba24-P03",
+  "owner": "/root/p03",
+  "name": "云下采能",
+  "category": "F",
+  "purpose": "采能控制研究者",
+  "main_user_action": "在云影输入下重放传感任务",
+  "core_mechanism": "因果能量预算准入与贪心固定储备比较，计入重启",
+  "inputs_outputs": "光照、到达→服务率、掉电与轨迹",
+  "distinct_from_related_projects": [
+    "比较即时耗能准入和生存时间，区别水库和电网排程"
+  ],
+  "risks": "能量守恒、预测信息公平",
+  "project_path": "sun-admit--d389ba24--p03",
+  "claim_event_id": "20261201-d389ba24/P03/1",
+  "claim_sequence": 676,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889011+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

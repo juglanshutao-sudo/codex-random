@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P09",
+  "project_id": "20261201-d389ba24-P09",
+  "owner": "/root/p09",
+  "name": "断钉棋",
+  "category": "B",
+  "purpose": "组合游戏玩家",
+  "main_user_action": "轮流拿相邻一或二钉分裂连续列，挑战求胜并复盘",
+  "core_mechanism": "分裂局面的 Sprague-Grundy 异或，生成反制和胜负证书",
+  "inputs_outputs": "局面与行动→对局、反制、回放",
+  "distinct_from_related_projects": [
+    "不同于拼接轨道，以独立子游戏的异或解残局"
+  ],
+  "risks": "对称行动、从策略提示到完整对局",
+  "project_path": "pinbreak--d389ba24--p09",
+  "claim_event_id": "20261201-d389ba24/P09/1",
+  "claim_sequence": 682,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889799+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P10",
+  "project_id": "20261201-d389ba24-P10",
+  "owner": "/root/p10",
+  "name": "种盘法庭",
+  "category": "B",
+  "purpose": "播棋玩家",
+  "main_user_action": "按 Kalah 规则播种、夺子、争取连走，挑战电脑并复盘",
+  "core_mechanism": "跨仓播种与空坑捕获、终盘清扫及可解释搜索",
+  "inputs_outputs": "走子序列→比分与复盘",
+  "distinct_from_related_projects": [
+    "不同于 sowing 题材图形，播种和额外回合定义策略"
+  ],
+  "risks": "连走搜索、终局与重放",
+  "project_path": "seed-court--d389ba24--p10",
+  "claim_event_id": "20261201-d389ba24/P10/1",
+  "claim_sequence": 683,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889870+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

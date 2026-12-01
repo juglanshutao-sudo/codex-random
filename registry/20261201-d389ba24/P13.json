@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P13",
+  "project_id": "20261201-d389ba24-P13",
+  "owner": "/root/p13",
+  "name": "钟区演算盘",
+  "category": "G",
+  "purpose": "时序模型作者",
+  "main_user_action": "对定时状态图求可达路径与约束见证",
+  "core_mechanism": "差分界矩阵闭包、重置、时间流逝和守卫相交",
+  "inputs_outputs": "时钟模型→可达区、不可达原因",
+  "distinct_from_related_projects": [
+    "轨道定时是离散玩法，本题实现连续时钟区域语义"
+  ],
+  "risks": "严格不等式、区包含与终止",
+  "project_path": "zone-clock--d389ba24--p13",
+  "claim_event_id": "20261201-d389ba24/P13/1",
+  "claim_sequence": 686,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.890083+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P08",
+  "project_id": "20261201-d389ba24-P08",
+  "owner": "/root/p08",
+  "name": "引文异本",
+  "category": "C",
+  "purpose": "系统综述文献管理员",
+  "main_user_action": "审计两组 RIS 记录重复和元数据冲突",
+  "core_mechanism": "DOI 规范化和保守题名作者年候选，合并策略保留标签出处",
+  "inputs_outputs": "RIS→候选、裁决、导出RIS",
+  "distinct_from_related_projects": [
+    "不同于 PO 翻译记忆，处理多值字段与引文身份"
+  ],
+  "risks": "误合并、重复作者字段顺序",
+  "project_path": "ris-concord--d389ba24--p08",
+  "claim_event_id": "20261201-d389ba24/P08/1",
+  "claim_sequence": 681,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889527+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

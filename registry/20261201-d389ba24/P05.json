@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P05",
+  "project_id": "20261201-d389ba24-P05",
+  "owner": "/root/p05",
+  "name": "地类流转账",
+  "category": "C",
+  "purpose": "土地覆盖数据分析员",
+  "main_user_action": "对齐两期分类栅格后核算类别迁移",
+  "core_mechanism": "成对掩膜分账及面积权重转移矩阵",
+  "inputs_outputs": "两期同格栅格→转移表、分类增减和见证",
+  "distinct_from_related_projects": [
+    "world file 项只查几何，这里核算有效域和类转移"
+  ],
+  "risks": "无效像元与零类别、地理面积",
+  "project_path": "cover-ledger--d389ba24--p05",
+  "claim_event_id": "20261201-d389ba24/P05/1",
+  "claim_sequence": 678,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889284+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

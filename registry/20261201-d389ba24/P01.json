@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P01",
+  "project_id": "20261201-d389ba24-P01",
+  "owner": "/root/p01",
+  "name": "听位之间",
+  "category": "F",
+  "purpose": "声学研究者",
+  "main_user_action": "比较留出听位的频响误差",
+  "core_mechanism": "单位置与多位置正则化 FIR 逆滤波，按位置留出检验",
+  "inputs_outputs": "合成房间、位置→滤波器、误差与增益",
+  "distinct_from_related_projects": [
+    "历史 Roomtone 展示正向声路，本题求逆并在盲区验证"
+  ],
+  "risks": "位置泄漏、因果延迟与逆滤波增益",
+  "project_path": "seatfield--d389ba24--p01",
+  "claim_event_id": "20261201-d389ba24/P01/1",
+  "claim_sequence": 674,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.888563+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

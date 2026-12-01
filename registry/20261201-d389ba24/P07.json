@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P07",
+  "project_id": "20261201-d389ba24-P07",
+  "owner": "/root/p07",
+  "name": "地址拼片",
+  "category": "C",
+  "purpose": "嵌入式制造文件维护者",
+  "main_user_action": "无设备离线校验并合并 Motorola S-record 交付文件",
+  "core_mechanism": "稀疏绝对地址图与逐地址来源，冲突见证和跨宽度重编码",
+  "inputs_outputs": "S-record 文件→合并记录、冲突地址与清单",
+  "distinct_from_related_projects": [
+    "不是归档或实机刷写，核心为地址与记录校验和"
+  ],
+  "risks": "不同地址宽度与终止记录、重叠数据冲突",
+  "project_path": "srec-mosaic--d389ba24--p07",
+  "claim_event_id": "20261201-d389ba24/P07/1",
+  "claim_sequence": 680,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889430+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P02",
+  "project_id": "20261201-d389ba24-P02",
+  "owner": "/root/p02",
+  "name": "埋深热流反演",
+  "category": "F",
+  "purpose": "传热研究者",
+  "main_user_action": "比较表面热流在不同埋深的可辨识性",
+  "core_mechanism": "离散半无限板响应，配对 TSVD 与 Tikhonov 反演",
+  "inputs_outputs": "埋深、温升及噪声→热流、误差",
+  "distinct_from_related_projects": [
+    "稳态热阻及正向温度项目未反演瞬态边界"
+  ],
+  "risks": "离散犯罪、深处病态反演",
+  "project_path": "flux-depth--d389ba24--p02",
+  "claim_event_id": "20261201-d389ba24/P02/1",
+  "claim_sequence": 675,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.888776+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

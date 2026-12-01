@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P11",
+  "project_id": "20261201-d389ba24-P11",
+  "owner": "/root/p11",
+  "name": "钟声伴行",
+  "category": "D",
+  "purpose": "极简音乐创作者",
+  "main_user_action": "以级进旋律设定三和弦伴音规则并导出乐谱与MIDI",
+  "core_mechanism": "tintinnabuli 声部在相对位置选取和弦音，段落镜像",
+  "inputs_outputs": "音列与调式配置→乐谱事件及标准 MIDI",
+  "distinct_from_related_projects": [
+    "与异拍或节拍工房不同，核心是和声位置规则"
+  ],
+  "risks": "音域边界、乐句与 MIDI 对应",
+  "project_path": "bell-orbit--d389ba24--p11",
+  "claim_event_id": "20261201-d389ba24/P11/1",
+  "claim_sequence": 684,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889945+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}

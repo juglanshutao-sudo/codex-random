@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P04",
+  "project_id": "20261201-d389ba24-P04",
+  "owner": "/root/p04",
+  "name": "改稿断点",
+  "category": "F",
+  "purpose": "排版系统研究者",
+  "main_user_action": "替换一个词后比较旧断点保留和行代价",
+  "core_mechanism": "段落最短路径引入断点对称差代价并测折中",
+  "inputs_outputs": "词宽、修改→断行、代价与改动范围",
+  "distinct_from_related_projects": [
+    "字幕受时间约束，本题研究文本微编后的版面稳定"
+  ],
+  "risks": "旧断点身份匹配、质量与局部性代价",
+  "project_path": "breakwater-type--d389ba24--p04",
+  "claim_event_id": "20261201-d389ba24/P04/1",
+  "claim_sequence": 677,
+  "based_on_coordination_commit": "dbce89b7bde97576b4b36f4923ab147ae2336ab3",
+  "transaction_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "attempt_id": "586800b2-7a8d-4e5a-b89d-f9557cdb4d62",
+  "replaces_claim_event": null,
+  "status": "registered",
+  "work_branch": "lab/20261201-d389ba24",
+  "last_material_progress_at": "2026-12-01T18:22:16.889199+00:00",
+  "blocker_or_next_action": "负责人实施并验证核心机制"
+}
