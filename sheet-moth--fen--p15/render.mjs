@@ -13,32 +13,36 @@ function line(c,points,color,width=1,dash=[]) {
 function dot(c,x,y,r,fill,stroke=null,thickness=1.5) {
   c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=thickness;c.stroke();}
 }
-export function toPlane(el,e) {
-  const b=el.getBoundingClientRect(), scale=Math.min(b.width,b.height)/(2*BOUND);
-  return [(e.clientX-b.left-b.width/2)/scale,(b.height/2-(e.clientY-b.top))/scale].map(v=>Math.max(-BOUND,Math.min(BOUND,v)));
+function padScales(w,h,view) {
+  const scale=Math.min(w,h)/(2*view);
+  return [Math.max(scale,w/(2*BOUND)),Math.max(scale,h/(2*BOUND))];
 }
-export function paintPad(el,points,result,progress) {
-  const {ctx:c,w,h}=frame(el), scale=Math.min(w,h)/(2*BOUND), pos=([x,y])=>[w/2+scale*x,h/2-scale*y];
-  for(let i=-Math.ceil(w/(2*scale)*4);i<=Math.ceil(w/(2*scale)*4);i++) {
-    const x=w/2+i*scale/4;line(c,[[x,0],[x,h]],i===0?'#9ba99a':'#dce1d1',i===0?1:0.7);
+export function toPlane(el,e,view) {
+  const b=el.getBoundingClientRect(), [sx,sy]=padScales(b.width,b.height,view);
+  return [(Math.max(0,Math.min(b.width,e.clientX-b.left))-b.width/2)/sx,(b.height/2-Math.max(0,Math.min(b.height,e.clientY-b.top)))/sy].map(v=>Math.max(-BOUND,Math.min(BOUND,v)));
+}
+export function paintPad(el,points,result,progress,view) {
+  const {ctx:c,w,h}=frame(el), [sx,sy]=padScales(w,h,view), pos=([x,y])=>[w/2+sx*x,h/2-sy*y];
+  for(let i=-Math.ceil(w/(2*sx)*4);i<=Math.ceil(w/(2*sx)*4);i++) {
+    const x=w/2+i*sx/4;line(c,[[x,0],[x,h]],i===0?'#9ba99a':'#dce1d1',i===0?1:0.7);
   }
-  for(let i=-Math.ceil(h/(2*scale)*4);i<=Math.ceil(h/(2*scale)*4);i++) {
-    const y=h/2+i*scale/4;line(c,[[0,y],[w,y]],i===0?'#9ba99a':'#dce1d1',i===0?1:0.7);
+  for(let i=-Math.ceil(h/(2*sy)*4);i<=Math.ceil(h/(2*sy)*4);i++) {
+    const y=h/2+i*sy/4;line(c,[[0,y],[w,y]],i===0?'#9ba99a':'#dce1d1',i===0?1:0.7);
   }
   line(c,[[0,h/2],[w/2,h/2]],'#8c7964',1.4,[4,4]);
   const mapped=points.map(pos);line(c,mapped,'#b1b8a4',1.1,[3,3]);
   const idx=Math.min(points.length-1,progress);
   line(c,mapped.slice(0,Math.min(idx+1,result.nodes.length)),'#bb613d',2.8);
   if(result.invalidAt!==null) line(c,mapped.slice(Math.max(0,result.invalidAt-1),idx+1),'#a22e30',2,[4,3]);
-  dot(c,w/2,h/2,Math.max(3,scale*EXCLUSION),'#284538','#e4e8d8');
+  dot(c,w/2,h/2,Math.max(3,Math.min(sx,sy)*EXCLUSION),'#284538','#e4e8d8');
   if(mapped.length) {
     dot(c,...mapped[0],4.5,'#f8f5e7','#4c6255');
     if(idx>=0)dot(c,...mapped[idx],3.1,'#c45d35','#fff7e9',1);
   }
-  c.font='italic 11px Georgia';c.fillStyle='#526356';c.fillText('Re',w-19,h/2-5);c.fillText('Im',w/2+4,12);
+  c.font='italic 11px Georgia';c.fillStyle='#526356';c.fillStyle='#375147';c.fillText('0',w/2+5,h/2+12);c.fillText('Re',w-19,h/2-5);c.fillText('Im',w/2+4,12);
 }
 let lastKey,backing,projectCached;
-function meshBackground(w,h,dpr,extent,bearing) {
+function meshBackground(w,h,dpr,extent,bearing,component) {
   const el=document.createElement('canvas');el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);const c=el.getContext('2d');c.scale(dpr,dpr);
   c.fillStyle='#123145';c.fillRect(0,0,w,h);
   const small=w<450, cx=w*.5, cy=h*.525, elevation=.35, ct=Math.cos(bearing),st=Math.sin(bearing);
@@ -51,7 +55,7 @@ function meshBackground(w,h,dpr,extent,bearing) {
     line(c,[project([-extent,x],0),project([extent,x],0)],'#88a4b21e',.7);
   }
   const n=72, rings=15, facets=[];
-  function pt(rad,phi) {return project([rad*Math.cos(2*phi),rad*Math.sin(2*phi)],Math.sqrt(rad)*Math.cos(phi));}
+  function pt(rad,phi) {return project([rad*Math.cos(2*phi),rad*Math.sin(2*phi)],Math.sqrt(rad)*(component===0?Math.cos(phi):Math.sin(phi)));}
   for(let i=0;i<rings;i++) for(let k=0;k<n;k++) {
     const a=k*TAU/n,b=(k+1)*TAU/n,r=extent*i/rings,s=extent*(i+1)/rings;
     const verts=[pt(r,a),pt(s,a),pt(s,b),pt(r,b)];
@@ -69,20 +73,20 @@ function meshBackground(w,h,dpr,extent,bearing) {
     if(f.k%2===0)line(c,[v[0],v[1]],f.upper?'#c9ebd4a6':'#9acbf0a1',.65);
   }
   const origin=project([0,0],0);dot(c,origin[0],origin[1],2.2,'#f0f1d9');
-  for(const [tx,ty,label] of [[.08,.22,'I'],[.90,.78,'II']]) {
+  for(const [tx,ty,label] of (component===0?[[.08,.22,'I'],[.90,.78,'II']]:[])) {
     const x=w*tx,y=h*ty, left=tx<.5;
     c.font='italic '+(small?15:19)+'px Georgia';c.fillStyle='#c9ddd6';c.fillText(label,x,y);
     line(c,[[x+(left?10:-5),y-4],[x+(left?21:-16),y-4],[x+(left?38:-32),y+(left?6:-12)]],'#7999a0',.8);
   }
   return {el,project};
 }
-export function paintSurface(el,result,idx,extent,bearing) {
+export function paintSurface(el,result,idx,extent,bearing,component) {
   const {ctx:c,w,h}=frame(el),dpr=Math.min(window.devicePixelRatio||1,2);
-  const key=[w,h,dpr,extent,bearing].join('/');
-  if(key!==lastKey){const bg=meshBackground(w,h,dpr,extent,bearing);backing=bg.el;projectCached=bg.project;lastKey=key;}
+  const key=[w,h,dpr,extent,bearing,component].join('/');
+  if(key!==lastKey){const bg=meshBackground(w,h,dpr,extent,bearing,component);backing=bg.el;projectCached=bg.project;lastKey=key;}
   c.drawImage(backing,0,0,w,h);
   if(!result.nodes.length)return;
-  const pts=result.nodes.map(n=>projectCached(n.z,n.w[0]));
+  const pts=result.nodes.map(n=>projectCached(n.z,n.w[component]));
   const traced=pts.slice(0,idx+1);
   line(c,pts,'#f9e7c477',1.15,[3,5]);line(c,traced,'#493e34',4.9);line(c,traced,'#ffb67e',2.8);
   const start=pts[0];dot(c,start[0],start[1],4,'#193a46','#fff0d6',1.4);

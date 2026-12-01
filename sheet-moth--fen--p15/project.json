@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P15",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "title": "双页笔迹 · Sheet Moth · sheet-moth",
+  "category": "A",
+  "directory": "sheet-moth--fen--p15",
+  "purpose": "交互数学艺术体验者",
+  "core_mechanism": "沿用户采样曲线连续延拓复平方根，以绕数与层交换生成双页绘图",
+  "inputs_outputs": "手绘或预置路径 → 两层墨迹与可保存的描迹",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "8032623",
+  "run": "python3 -m http.server 3000",
+  "demo": "index.html",
+  "exploratory": false
+}
