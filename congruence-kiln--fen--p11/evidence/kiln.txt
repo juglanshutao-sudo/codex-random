@@ -1,0 +1,19 @@
+ENTAILED  tray(fire(shale), clay) = tray(brick, ash)
+  #0  ash = clay    (premise 1)
+  #1  clay = shale    (premise 2)
+  #2  fire(ash) = brick    (premise 3)
+  #3  ash = shale    (trans #0, #1)
+  #4  fire(ash) = fire(shale)    (cong #3)
+  #5  fire(shale) = fire(ash)    (sym #4)
+  #6  fire(shale) = brick    (trans #5, #2)
+  #7  clay = ash    (sym #0)
+  #8  tray(fire(shale), clay) = tray(brick, ash)    (cong #6, #7)
+NOT ENTAILED  mold(ash) = cast(ash)
+  separating model values: 8 and 9
+ENTAILED  brick = brick
+  #9  brick = brick    (reflexivity)
+  class 0: ash = clay = shale
+  class 3: fire(ash) = brick = fire(shale)
+  class 6: tray(fire(shale), clay) = tray(brick, ash)
+  class 8: mold(ash)
+  class 9: cast(ash)

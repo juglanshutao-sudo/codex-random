@@ -114,6 +114,20 @@
     "path": "block-atlas--d87c50--p06"
   },
   {
+    "title": "Button Escrow · 纽扣寄售桌",
+    "summary": "共享报价池、过牌累积、不同可兑现颜色和对手有限储备",
+    "category": "B",
+    "status": "独立审查中",
+    "source": "button-escrow--fen--p10/project.json",
+    "source_sha256": "f29f06e585aa821b92c4571862b2ef155f9fca9593a63be6a3afbc7215a6a742",
+    "project_id": "20261201-fen-781d-P10",
+    "version": "V3",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-fen-781d",
+    "path": "button-escrow--fen--p10"
+  },
+  {
     "title": "录音场次切片",
     "summary": "RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移",
     "category": "C",
@@ -320,6 +334,20 @@
     "run": "python study.py reproduction",
     "batch_id": "20261201-d87c50",
     "path": "competing-clocks--d87c50--p04"
+  },
+  {
+    "title": "同余窑 · congruence-kiln",
+    "summary": "并查集加函数同余闭包，导出可复核等式推导",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "congruence-kiln--fen--p11/project.json",
+    "source_sha256": "c7374c362f959635cfee0e65c95da98ff98361affea6ca6f6ee1343f3e3c0f3a",
+    "project_id": "20261201-fen-781d-P11",
+    "version": "V1",
+    "demo": "README.md",
+    "run": "python3 kiln.py solve examples/periods.eq --explain",
+    "batch_id": "20261201-fen-781d",
+    "path": "congruence-kiln--fen--p11"
   },
   {
     "title": "Cord Exchange",
@@ -827,6 +855,20 @@
     "path": "graft-table--a93e6c--p16"
   },
   {
+    "title": "颗粒年鉴 · grain-almanac",
+    "summary": "有种子的窗函数叠加、时间扫描与立体声分布",
+    "category": "D",
+    "status": "独立审查中",
+    "source": "grain-almanac--fen--p12/project.json",
+    "source_sha256": "ad5943b13239a45964eedd74882ae27baec497437b09805f834a2e92eb953230",
+    "project_id": "20261201-fen-781d-P12",
+    "version": "V1",
+    "demo": "samples/edition-37/mix.wav",
+    "run": "python3 grain.py render samples/ruler.wav samples/rain-ruler.json my-rain --seed 37",
+    "batch_id": "20261201-fen-781d",
+    "path": "grain-almanac--fen--p12"
+  },
+  {
     "title": "颗粒标本音乐馆",
     "summary": "逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱",
     "category": "A",
@@ -992,6 +1034,20 @@
     "run": "python3 -B inspection.py",
     "batch_id": "20261202-7e32a9",
     "path": "inspection-clock--7e32a9--p04"
+  },
+  {
+    "title": "意图格 · intent-lattice",
+    "summary": "NextClosure 字典序闭包枚举与对象属性双重导出，导出覆盖边",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "intent-lattice--fen--p09/project.json",
+    "source_sha256": "976e09916feef4e0fb968fd023b6bbf60c74940c0cdcb1b12aa5d47e462270b6",
+    "project_id": "20261201-fen-781d-P09",
+    "version": "V1",
+    "demo": "evidence/lattice.json",
+    "run": "python3 lattice.py verify samples/divisibility.csv",
+    "batch_id": "20261201-fen-781d",
+    "path": "intent-lattice--fen--p09"
   },
   {
     "title": "断续需求试验场",
@@ -1473,6 +1529,20 @@
     "run": "python tide.py export examples/harbor.json take01",
     "batch_id": "20261201-e9485e",
     "path": "palette-tide--e9485e--p12"
+  },
+  {
+    "title": "PAM 元组巡检 · pam-tuplecheck",
+    "summary": "识别 P7 帧头和二字节大端样本，逐帧计算按通道的栅格统计",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "pam-tuplecheck--fen--p08/project.json",
+    "source_sha256": "c1edb4f29f4429368740525c8a48f6d93552b3f9f1104b067ccae8337b5fd84e",
+    "project_id": "20261201-fen-781d-P08",
+    "version": "V1",
+    "demo": "evidence/mixed.jsonl",
+    "run": "python3 tuplecheck.py inspect examples/mixed.pam",
+    "batch_id": "20261201-fen-781d",
+    "path": "pam-tuplecheck--fen--p08"
   },
   {
     "title": "回针 · 残谱修复室",
@@ -2635,6 +2705,20 @@
     "path": "swiss-pair--e9485e--p13"
   },
   {
+    "title": "复位词 · synchrony-word",
+    "summary": "子集图 BFS 加不可合并状态对证书",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "synchrony-word--fen--p13/project.json",
+    "source_sha256": "48c6178fe3c3c5082791f0ecc49033a168e2421642c28bff4c0e1c70c2a40a56",
+    "project_id": "20261201-fen-781d-P13",
+    "version": "V1",
+    "demo": "evidence/cerny4.json",
+    "run": "python3 synchrony.py solve samples/cerny4.json",
+    "batch_id": "20261201-fen-781d",
+    "path": "synchrony-word--fen--p13"
+  },
+  {
     "title": "嵌色账簿 · Tessera Ledger",
     "summary": "《月下青蛾》的背景和翅缘合计需要 961 块松针绿。如果手里只有 480 块，哪些地方最值得保留原色？在嵌色账簿里输入现有砖数，整幅马赛克会重新配色。点一个方格，可以查出它的行列、原色和替代色。",
     "category": "历史",
@@ -2848,12 +2932,13 @@
     "title": "初碰分布 · urn-collision",
     "summary": "泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较",
     "category": "F",
-    "status": "独立审查中",
+    "status": "研发及独立复验通过",
     "source": "urn-collision--fen--p04/project.json",
-    "source_sha256": "1f58c5c4276aa009a506af83fc147180d48c1e1458b75aec1c7ad2775a2f85b0",
+    "source_sha256": "ffc8700925987d7f79e6b2554ad5115c682b21ac04ba0a0f729b9684eeb3ba87",
     "project_id": "20261201-fen-781d-P04",
-    "version": "V1",
-    "demo": "evidence/summary.csv",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-fen-781d/reviews/P04-final.md",
+    "demo": "evidence/survival.png",
     "run": "python3 collision.py case --weights 5,2,2 --draws 4 --fractions",
     "batch_id": "20261201-fen-781d",
     "path": "urn-collision--fen--p04"
@@ -2900,6 +2985,20 @@
     "run": "python replay.py examples/on-call.json",
     "batch_id": "20261201-d87c50",
     "path": "version-weir--d87c50--p15"
+  },
+  {
+    "title": "缩略图集巡检 · vtt-spritesheet",
+    "summary": "联合解析媒体片段 xywh、图像头尺寸和提示时间覆盖",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "vtt-spritesheet--fen--p07/project.json",
+    "source_sha256": "2203268c97030c639e526a399d0208d764b8cddf20d9496216723618d16fbcbc",
+    "project_id": "20261201-fen-781d-P07",
+    "version": "V1",
+    "demo": "examples/atlases/Field Notes.jpg",
+    "run": "python3 atlas_audit.py examples/ready.vtt --end 00:10.000",
+    "batch_id": "20261201-fen-781d",
+    "path": "vtt-spritesheet--fen--p07"
   },
   {
     "title": "候间长度 · waiting-room-length",
