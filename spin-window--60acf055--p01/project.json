@@ -1,0 +1,15 @@
+{
+  "title": "Spin Window · 有限伊辛环的热化窗口",
+  "slug": "spin-window",
+  "category": "F",
+  "slot": "P01",
+  "batch_id": "20261201-60acf055",
+  "owner": "/root/p01",
+  "version": "V1",
+  "status": "in_review",
+  "mechanism": "枚举有限铁磁环，按相同单点预算传播两种马尔可夫核的完整概率分布，比较能量、磁化与总变差的入带时间。",
+  "demo": "evidence/readings.png",
+  "entry": "spin_window.py",
+  "run": "python3 -B spin_window.py --study examples/study.json --out run-study",
+  "review": "iterations.md"
+}
