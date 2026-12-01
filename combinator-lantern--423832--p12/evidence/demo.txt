@@ -1,0 +1,8 @@
+normal   K a (S I I (S I I))
+  1  K @ root   [K a (S I I (S I I))]   →  a
+normal-form after 1 step(s) · no reducible subtree
+applicative   K a (S I I (S I I))
+  1  S @ R   [S I I (S I I)]   →  K a (I (S I I) (I (S I I)))
+  2  I @ RL   [I (S I I)]   →  K a (S I I (I (S I I)))
+  3  I @ RR   [I (S I I)]   →  K a (S I I (S I I))
+cycle after 3 step(s) · identical to step 0; this strategy repeats
