@@ -12,6 +12,7 @@ from statistics import mean, stdev
 
 import numpy as np
 
+from output import new_run
 from compass import BUDGETS, MedianPolicy, hard_search, schedules
 
 FIELDS = "mode,true_flip,budget,method,trial,truth,estimate,lower,upper,queries".split(",")
@@ -82,7 +83,6 @@ def wilson(flags):
 
 
 def write_results(out, trials, seed):
-    out.mkdir(exist_ok=True, parents=True)
     metrics = defaultdict(list)
     with zipped_csv(out / "trials.csv.gz") as file:
         writer = csv.writer(file)
@@ -142,4 +142,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.trials < 2 or args.seed < 0:
         parser.error("at least 2 trials and a nonnegative seed are required")
-    write_results(args.out, args.trials, args.seed)
+    try:
+        with new_run(args.out) as prepared:
+            write_results(prepared, args.trials, args.seed)
+    except OSError as error:
+        parser.exit(1, f'{error}\n')
