@@ -1,0 +1,67 @@
+[
+  {
+    "edge": [
+      "entry",
+      "head"
+    ],
+    "placement": "predecessor_end",
+    "block": "entry",
+    "parallel": {
+      "a__1": "a__0",
+      "b__1": "b__0",
+      "n__1": "n__0"
+    },
+    "scheduled": [
+      [
+        "a__1",
+        "mov",
+        "a__0"
+      ],
+      [
+        "b__1",
+        "mov",
+        "b__0"
+      ],
+      [
+        "n__1",
+        "mov",
+        "n__0"
+      ]
+    ]
+  },
+  {
+    "edge": [
+      "head",
+      "head"
+    ],
+    "placement": "split_edge",
+    "block": "edge_head_to_head",
+    "parallel": {
+      "a__1": "b__1",
+      "b__1": "a__1",
+      "n__1": "n__2"
+    },
+    "scheduled": [
+      [
+        "n__1",
+        "mov",
+        "n__2"
+      ],
+      [
+        "__phi_tmp",
+        "mov",
+        "a__1"
+      ],
+      [
+        "a__1",
+        "mov",
+        "b__1"
+      ],
+      [
+        "b__1",
+        "mov",
+        "__phi_tmp"
+      ]
+    ]
+  }
+]

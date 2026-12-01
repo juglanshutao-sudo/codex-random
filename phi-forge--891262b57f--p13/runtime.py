@@ -10,6 +10,12 @@ def execution_inputs(p, args, fuel):
     require(type(fuel) is int and fuel > 0, "fuel must be a positive block-visit count")
 
 
+def fuel_exhausted(engine, fuel, path, next_block):
+    recent = " -> ".join(path[-6:] + [next_block])
+    return Diagnostic(f"{engine} execution exhausted fuel={fuel} before visiting {next_block}; "
+                      f"recent path (including next): {recent}; rerun with a larger --fuel to extend the trace")
+
+
 def mutable_run(p, args, fuel):
     execution_inputs(p, args, fuel)
     frame = dict(zip(p["params"], args))
@@ -43,7 +49,7 @@ def mutable_run(p, args, fuel):
         if op == "ret":
             return x, path
         pc = targets[0] if x else targets[1]
-    raise Diagnostic(f"mutable execution exhausted fuel={fuel} before visiting {pc}")
+    raise fuel_exhausted("mutable", fuel, path, pc)
 
 
 SSA_OPS = {"mov": lambda x: x, "add": operator.add, "sub": operator.sub, "mul": operator.mul,
@@ -78,4 +84,4 @@ def ssa_run(p, args, fuel, trace=None):
             current = term[2 + int(operand(term[1]) == 0)]
         else:
             current = term[1]
-    raise Diagnostic(f"SSA execution exhausted fuel={fuel} before visiting {current}")
+    raise fuel_exhausted("SSA", fuel, path, current)

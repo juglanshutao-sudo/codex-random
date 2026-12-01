@@ -123,3 +123,39 @@ def dominance(p):
                 frontier[runner].add(target)
                 runner = idom[runner]
     return succ, pred, dom, idom, frontier
+
+
+def cycle_regions(p):
+    """Maximal cyclic SCCs, with external entry edges and entry targets."""
+    check_format(p)
+    succ, pred = graph(p)
+    seen, postorder = set(), []
+    pending = [(p["entry"], False)]
+    while pending:
+        block, exiting = pending.pop()
+        if exiting:
+            postorder.append(block)
+        elif block not in seen:
+            seen.add(block)
+            pending.append((block, True))
+            pending.extend((s, False) for s in sorted(succ[block], reverse=True))
+
+    assigned, regions = set(), []
+    for root in reversed(postorder):
+        if root in assigned:
+            continue
+        region, todo = set(), [root]
+        assigned.add(root)
+        while todo:
+            b = todo.pop()
+            region.add(b)
+            for source in pred[b] - assigned:
+                assigned.add(source)
+                todo.append(source)
+        if len(region) == 1 and root not in succ[root]:
+            continue
+        edges = sorted([src, dst] for dst in region for src in pred[dst] - region)
+        headers = sorted({dst for _, dst in edges})
+        regions.append({"blocks": sorted(region), "entry_edges": edges, "headers": headers,
+                        "multiple_entry": len(headers) > 1})
+    return sorted(regions, key=lambda item: item["blocks"])
