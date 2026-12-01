@@ -70,6 +70,8 @@ def cli(args=None):
         else:
             print(plain(f'{result["state"]}  {opt.query}'))
             print("Pagination source:", plain(", ".join(index.page_sources) or "unspecified"))
+            if result.get("reason"):
+                print(plain(result["reason"]))
             if result.get("basis"):
                 print(plain(f'{result["basis"]} · {result["section"]}'))
             for row in result["pages"]:
@@ -80,7 +82,7 @@ def cli(args=None):
             del result["pages"]
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif opt.format == "csv":
-        cols = ["label", "reference", "status", "marker_label", "section", "file", "position", "source", "listed_href"]
+        cols = ["label", "reference", "status", "marker_label", "section", "file", "position", "source", "listed_href", "text_slot", "utf16_offset"]
         writer = csv.DictWriter(sys.stdout, fieldnames=cols, lineterminator="\n")
         writer.writeheader()
         writer.writerows(result["pages"])

@@ -8,6 +8,8 @@ from urllib.parse import quote, unquote, urlsplit
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
+import cfi
+
 OPF = "{http://www.idpf.org/2007/opf}"
 EPUB = "{http://www.idpf.org/2007/ops}"
 XHTML = "{http://www.w3.org/1999/xhtml}"
@@ -102,6 +104,8 @@ class Page:
     marker_label: str | None
     status: str
     listed_href: str | None = None
+    text_slot: int | None = None
+    utf16_offset: int | None = None
 
 
 @dataclass
@@ -114,24 +118,62 @@ class Document:
     markers: dict = field(default_factory=dict)
     boundaries: dict = field(default_factory=lambda: defaultdict(list))
     positions: list = field(default_factory=list)
+    root: object = None
+    node_positions: dict = field(default_factory=dict)
+    element_steps: list = field(default_factory=list)
 
     def section(self, pos):
         index = bisect_right(self.heading_positions, pos) - 1
         return self.headings[index] if index >= 0 else self.title
 
 
+def inline_text(element):
+    """Include alternative text at the correct position among inline children."""
+    pieces = []
+    pending = [element]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, str):
+            pieces.append(item)
+            continue
+        replacement = item.get("aria-label")
+        if item.tag == XHTML + "img":
+            replacement = item.get("alt", item.get("title", ""))
+        if replacement is not None:
+            pieces.append(replacement)
+            continue
+        if item.text:
+            pieces.append(item.text)
+        elif not len(item) and item.get("title"):
+            pieces.append(item.get("title"))
+        for child in reversed(item):
+            if child.tail:
+                pending.append(child.tail)
+            pending.append(child)
+    return clean("".join(pieces))
+
+
 def element_label(element, ids=None):
     if ids and element.get("aria-labelledby"):
-        names = [content(ids[key]) for key in element.get("aria-labelledby").split() if key in ids]
+        names = [inline_text(ids[key]) for key in element.get("aria-labelledby").split() if key in ids]
         if any(names):
             return clean(" ".join(names))
-    return clean(element.get("aria-label")) or clean(element.get("title")) or content(element)
+    return clean(element.get("aria-label")) or clean(element.get("title")) or inline_text(element)
 
 
 def inspect_document(path, root):
     title = content(root.find(f"{XHTML}head/{XHTML}title")) or content(root.find(SVG + "title")) or path
     document = Document(path, title)
+    document.root = root
     nodes = list(root.iter())
+    document.node_positions = {n: i for i, n in enumerate(nodes)}
+    paths = {root: ()}
+    for node in nodes:
+        prefix = paths.pop(node)
+        document.element_steps.append(prefix)
+        for n, child in enumerate(node, 1):
+            paths[child] = prefix + (2*n,)
+
     id_elements = {}
     for pos, node in enumerate(nodes):
         for key in {node.get("id"), node.get(XML + "id")} - {None, ""}:
@@ -161,6 +203,8 @@ class Crosswalk:
         self.spine = []
         self.nav = None
         self._matched = set()
+        self.package_xml = None
+        self.spine_ids = {}
 
     def issue(self, severity, code, where, detail, action):
         self.issues.append(dict(severity=severity, code=code, location=where, detail=detail, action=action))
@@ -169,7 +213,25 @@ class Crosswalk:
         index = len(self.pages)
         self.pages.append(page)
         if page.position is not None:
-            self.documents[page.file].boundaries[page.position].append(index)
+            doc = self.documents[page.file]
+            point = doc.element_steps[page.position]
+            if page.text_slot is not None:
+                point += (page.text_slot * 2 + 1, page.utf16_offset)
+            doc.boundaries[point].append(index)
+
+    def cfi_destination(self, path, fragment):
+        paths = cfi.parts(fragment)
+        if len(paths) == 2:
+            if path != self.package:
+                raise cfi.UnsupportedCFI("CFI indirection must start at the package")
+            origin = cfi.point(self.package_xml, paths[0])
+            if origin.text_slot is not None or origin.element.tag != OPF + "itemref":
+                raise cfi.InvalidCFI("CFI package step must end at a spine itemref")
+            path = self.spine_ids.get(origin.element.get("idref"))
+        if path not in self.documents:
+            raise cfi.InvalidCFI("CFI does not address an indexed content document")
+        doc = self.documents[path]
+        return doc, cfi.point(doc.root, paths[-1])
 
     def add_link(self, node, ordinal, nav_ids):
         href = node.get("href", "")
@@ -181,27 +243,34 @@ class Crosswalk:
                 raise InputError("Missing page-list href")
             path, fragment = resolve(self.nav, href)
             ref = locator(path, fragment)
-            if path not in self.documents:
-                raise InputError(f"Target is outside the indexed spine or unreadable: {path}")
-            doc = self.documents[path]
+            text_slot = offset = None
             if fragment.startswith("epubcfi("):
-                self.issue("warning", "unsupported-fragment", where, href,
-                           "Inspect this EPUB CFI in a CFI-capable reading system.")
-                self.add(Page(label, ref, path, None, "", "page-list", None, "unchecked", href))
-                return
-            positions = doc.ids.get(fragment, []) if fragment else [0]
-            if len(positions) != 1:
-                problem = "Ambiguous" if positions else "Missing"
-                raise InputError(f"{problem} destination ID {fragment!r} in {path}")
-        except InputError as exc:
+                doc, point = self.cfi_destination(path, fragment)
+                path = doc.file
+                pos = doc.node_positions[point.element]
+                text_slot, offset = point.text_slot, point.utf16_offset
+            else:
+                if path not in self.documents:
+                    raise InputError(f"Target is outside the indexed spine or unreadable: {path}")
+                doc = self.documents[path]
+                positions = doc.ids.get(fragment, []) if fragment else [0]
+                if len(positions) != 1:
+                    problem = "Ambiguous" if positions else "Missing"
+                    raise InputError(f"{problem} destination ID {fragment!r} in {path}")
+                pos = positions[0]
+        except cfi.UnsupportedCFI as exc:
+            self.issue("warning", "unsupported-fragment", where, str(exc),
+                       "Inspect this CFI syntax in a CFI-capable reading system.")
+            self.add(Page(label, ref, path, None, "", "page-list", None, "unchecked", href))
+            return
+        except (InputError, cfi.InvalidCFI) as exc:
             self.issue("error", "unresolved-link", where, str(exc),
                        "Correct the page-list href or the destination ID and rebuild the EPUB.")
             self.add(Page(label, ref, path, None, "", "page-list", None, "unresolved", href))
             return
-        pos = positions[0]
         if not label:
             self.issue("error", "empty-list-label", where, href, "Supply the page label used by the source edition.")
-        marker = doc.markers.get(pos)
+        marker = doc.markers.get(pos) if text_slot is None else None
         marker_label = None
         if marker is None:
             source, status = "page-list", "list-only"
@@ -215,7 +284,7 @@ class Crosswalk:
                 status = "label-conflict"
                 self.issue("warning", "label-conflict", where, f"List {label!r}, marker {marker_label!r} at {ref}",
                            "Compare both labels with the cited edition.")
-        self.add(Page(label, ref, path, pos, doc.section(pos), source, marker_label, status, href))
+        self.add(Page(label, ref, path, pos, doc.section(pos), source, marker_label, status, href, text_slot, offset))
 
     def finish(self):
         for path, doc in self.documents.items():
@@ -236,16 +305,31 @@ class Crosswalk:
         listed = Counter()
         for n, page in enumerate(self.pages):
             for name in {page.label, page.marker_label} - {None, ""}:
-                key = (page.file, page.position) if page.position is not None else ("unresolved", n)
+                key = (page.file, page.position, page.text_slot, page.utf16_offset) if page.position is not None else ("unresolved", n)
                 by_label[name].add(key)
             if page.listed_href is not None and page.position is not None:
-                listed[(page.file, page.position)] += 1
+                listed[(page.file, page.position, page.text_slot, page.utf16_offset)] += 1
+        spine_ranks = {path: i for i, path in enumerate(self.spine)}
+        previous = None
+        for page in self.pages:
+            if page.listed_href is None or page.position is None:
+                continue
+            doc = self.documents[page.file]
+            point = doc.element_steps[page.position]
+            if page.text_slot is not None:
+                point += (page.text_slot * 2 + 1, page.utf16_offset)
+            rank = (spine_ranks[page.file], point)
+            if previous and rank < previous[0]:
+                self.issue("info", "list-order-differs", self.nav,
+                           f"List moves from {previous[1]!r} to an earlier location at {page.label!r}.",
+                           "Confirm whether the page list follows the print edition or digital order.")
+            previous = (rank, page.label)
         for name, locations in by_label.items():
             if len(locations) > 1:
                 self.issue("warning", "ambiguous-label", self.nav or self.package,
                            f"{name!r} has {len(locations)} destinations",
                            "Use the digital reference to select an edition section with this label.")
-        for (path, pos), count in listed.items():
+        for (path, pos, slot, offset), count in listed.items():
             if count > 1:
                 self.issue("warning", "repeated-destination", path, f"{count} page links point to element {pos}",
                            "Check whether the labels intentionally share a destination.")
@@ -256,7 +340,7 @@ class Crosswalk:
 
     @staticmethod
     def query_result(matches, kind, query):
-        positions = {(p.file, p.position) for p in matches}
+        positions = {(p.file, p.position, p.text_slot, p.utf16_offset) for p in matches}
         uncertain = any(p.position is None for p in matches)
         labels = {p.label for p in matches}
         conflicts = any(p.status == "label-conflict" for p in matches)
@@ -272,20 +356,32 @@ class Crosswalk:
 
     def locate(self, reference):
         path, fragment = resolve("", reference)
-        doc = self.documents.get(path)
-        if doc is None:
-            return self.query_result([], "location", reference)
-        locations = doc.ids.get(fragment, []) if fragment else [0]
-        if len(locations) != 1:
-            result = self.query_result([], "location", reference)
-            if locations:
-                result["state"] = "ambiguous"
-            return result
-        i = bisect_right(doc.positions, locations[0]) - 1
+        if fragment.startswith("epubcfi("):
+            try:
+                doc, point = self.cfi_destination(path, fragment)
+            except (cfi.InvalidCFI, cfi.UnsupportedCFI) as exc:
+                result = self.query_result([], "location", reference)
+                result.update(state="unresolved", reason=str(exc))
+                return result
+            pos = doc.node_positions[point.element]
+            coordinate = point.steps
+        else:
+            doc = self.documents.get(path)
+            if doc is None:
+                return self.query_result([], "location", reference)
+            locations = doc.ids.get(fragment, []) if fragment else [0]
+            if len(locations) != 1:
+                result = self.query_result([], "location", reference)
+                if locations:
+                    result["state"] = "ambiguous"
+                return result
+            pos = locations[0]
+            coordinate = doc.element_steps[pos]
+        i = bisect_right(doc.positions, coordinate) - 1
         matches = [self.pages[n] for n in doc.boundaries[doc.positions[i]]] if i >= 0 else []
         result = self.query_result(matches, "location", reference)
-        result["section"] = doc.section(locations[0])
-        result["basis"] = ("exact" if i >= 0 and doc.positions[i] == locations[0] else
+        result["section"] = doc.section(pos)
+        result["basis"] = ("exact" if i >= 0 and doc.positions[i] == coordinate else
                            "preceding-in-document" if i >= 0 else "before-first-boundary")
         return result
 
@@ -309,6 +405,7 @@ def load(filename):
         package = archive.xml(index.package)
         if package.tag != OPF + "package" or package.get("version", "").split(".")[0] != "3":
             raise InputError("A packaged EPUB 3 publication is required")
+        index.package_xml = package
         index.title = content(package.find(f"{OPF}metadata/{DC}title")) or filename
         meta = package.findall(f"{OPF}metadata/{OPF}meta")
         index.page_sources = [content(e) for e in meta if e.get("property") == "pageBreakSource" and content(e)]
@@ -332,6 +429,7 @@ def load(filename):
                     raise InputError(f"Unresolved spine item {key!r}")
                 path, _ = resolve(index.package, elem.get("href"))
                 index.spine.append(path)
+                index.spine_ids[key] = path
                 if elem.get("media-type") not in CONTENT:
                     index.issue("warning", "unindexed-spine", path, elem.get("media-type"),
                                 "Inspect non-XHTML/SVG spine content and its fallback separately.")

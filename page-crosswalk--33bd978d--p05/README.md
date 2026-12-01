@@ -6,7 +6,7 @@
 
 ## 先试一次
 
-原创建好的样书生成器包含罗马页码、带空格和井号的文件名、同一章节的两个分页点。以下命令适用于 Linux、macOS 和 Windows 的常用终端，临时文件可写入你自己的工作目录。
+原创样书生成器包含罗马页码、带空格和井号的文件名、同一章节的两个分页点。以下命令适用于 Linux、macOS 和 Windows 的常用终端，临时文件可写入你自己的工作目录。
 
 ```sh
 python examples/make_book.py field.epub
@@ -37,15 +37,15 @@ python cli.py index proof.epub --format csv > proof.csv
 | `index BOOK --format text/json/csv` | 输出全部导航行，再依书脊顺序输出漏列的正文标记。JSON 保留来源、章节、状态、原始 href、零起始元素序号、文件和数字版 URI。 |
 | `audit BOOK --fail-on error/warning/never` | 查看具体位置、问题及编辑动作。默认发现错误时退出 1。其余命令支持文本和 JSON。 |
 
-`matched` 表示链接与同位置的语义标记标签相同。仅有可用导航目标记为 `list-only`，比方说出版社以章首代替精细页界。漏列的语义标记记为 `marker-only`。冲突标签和重复标签供人工判定。缺失目标记为 `unresolved`，目前没有实现的 EPUB CFI 片段记为 `unchecked`。同一页可以有多条出版方提供的线索。
+`matched` 表示链接与同位置的语义标记标签相同。仅有可用导航目标记为 `list-only`，比方说出版社以章首代替精细页界。漏列的语义标记记为 `marker-only`。冲突标签和重复标签供人工判定。缺失目标记为 `unresolved`，超出支持范围的 EPUB CFI 片段记为 `unchecked`。同一页可以有多条出版方提供的线索。
 
 退出码分别为 0 成功，1 达到审查阈值，2 输入或参数异常，3 无可用匹配，4 有歧义或标签冲突，5 查到了标签但目的地无法解析。JSON 输出可用于构建流程。把 `audit` 与查询结合使用，可识别损坏的脊项造成的不完整范围。
 
 ## 使用边界
 
-处理默认的第一个 rendition、包内 XHTML/SVG 文件以及普通元素 ID。XML 遍历顺序用于比较同一文档的锚点，元素序号可用于定位原始文件。反查只使用当前文件的页界，防止缺少分页信息的下一章沿用上一章末页。章节上下文为最近的前置标题。可信纸本版本需对照报告中的分页来源；来源缺失或写作 `none` 时应向出版方核实。无法从重新流排后的屏幕推算纸本版次或未标注的纸页。
+处理默认的第一个 rendition、包内 XHTML/SVG 文件、普通元素 ID 及 EPUB CFI 点。支持文档内路径、从包经书脊指向正文的单次跳转、元素 ID 断言、UTF-16 文本偏移和简单的前后文断言。XML 遍历顺序用于比较同一文档的锚点，元素序号可用于定位原始文件。反查只使用当前文件的页界，防止缺少分页信息的下一章沿用上一章末页。章节上下文为最近的前置标题。可信纸本版本需对照报告中的分页来源；来源缺失或写作 `none` 时应向出版方核实。无法从重新流排后的屏幕推算纸本版次或未标注的纸页。
 
-配有 DRM 的正文、CFI、脚本生成的分页和浏览器解析的嵌套基址有独立的解析语义；适用输入为可直接读取、按文件相对路径引用的 EPUB。资料不含逐页标记时，前置页界表示目前掌握的最近锚点。工具会保留空列表、歧义和缺失证据。每个 XML 成员上限 24 MiB，累计 XML 读取上限 96 MiB。
+配有 DRM 的正文、CFI 范围/侧偏/转义断言、脚本生成的分页和浏览器解析的嵌套基址有独立的解析语义；适用输入为可直接读取、按文件相对路径引用的 EPUB。资料不含逐页标记时，前置页界表示目前掌握的最近锚点。工具会保留空列表、歧义和缺失证据。每个 XML 成员上限 24 MiB，累计 XML 读取上限 96 MiB。
 
 ## 需求与参照
 
@@ -53,7 +53,7 @@ python cli.py index proof.epub --format csv > proof.csv
 - **Thorium Reader** 的桌面导航通过出版方提供的印刷分页跳转，未声明时可能为空。查阅了阅读指南的 Navigation 小节。本项目进一步提供可导出的双向证据表。[Thorium 阅读指南](https://support.thoriumreader.com/hc/en-us/articles/26749951794460-Reading-Desktop)
 - **WordToEPUB** 有多种分页输入。查阅了该工具对排版页与纸本页保持对应的示例及“同班翻到第 55 页”的使用情景。我们保留源标签及其版次，人工确认与印本对应。[WordToEPUB 分页指南](https://daisy.org/guidance/info-help/guidance-training/daisy-tools/different-ways-to-include-page-numbers-in-wordtoepub/)
 - **IDPF EPUB 3 Samples** 的 Children's Literature 样书把 92 条页码与目录、地标写在同一个导航文档。下载并运行了真实发行文件，独立逐条核对目录中的页码与正文标记并保留哈希。[样书目录](https://idpf.github.io/epub3-samples/30/samples.html)
-- **DAISY Accessible Publishing Knowledge Base** 展示了可见文本与 `aria-label` 等标记方式、以章首为目的地的页码表和新版/旧版分页来源元数据。按页码表的实际先后保留列表，不强加数字排序。[页码表](https://kb.daisy.org/publishing/docs/navigation/pagelist.html) · [分页标记](https://kb.daisy.org/publishing/docs/navigation/pagebreaks.html) · [分页来源](https://kb.daisy.org/publishing/docs/navigation/pagesrc.html)
+- **DAISY Accessible Publishing Knowledge Base** 展示了可见文本与 `aria-label` 等标记方式、以章首为目的地的页码表和新版/旧版分页来源元数据。按页码表的实际先后保留列表；数字版位置向后回跳时给出信息提示，供编辑确认版次之间的编排差异。[页码表](https://kb.daisy.org/publishing/docs/navigation/pagelist.html) · [分页标记](https://kb.daisy.org/publishing/docs/navigation/pagebreaks.html) · [分页来源](https://kb.daisy.org/publishing/docs/navigation/pagesrc.html)
 
 ## 验收与复现
 
@@ -68,3 +68,14 @@ python cli.py locate childrens-literature.epub 'EPUB/s04.xhtml#pgepubid00503'
 ```
 
 官方样书单独下载。校样和程序均为本项目原创。
+
+## 比对同一版内容的两种分页技术
+
+IDPF 的 Georgia CFI 版本用段落中的字符位置表达页界；另一版本用正文标记表达同一位置。实测 752 至 758 共七页，逐一核对目标处接下来 40 个归一化字符，并反查纸页标签。两种编码均可在普通查询入口使用。[配对验证结果](evidence/v3-georgia.json) · [CFI 规范](https://idpf.org/epub/linking/cfi/epub-cfi.html)
+
+```sh
+curl -fL -o georgia-cfi.epub https://github.com/IDPF/epub3-samples/releases/download/20230704/georgia-cfi.epub
+curl -fL -o georgia-marked.epub https://github.com/IDPF/epub3-samples/releases/download/20230704/georgia-pls-ssml.epub
+python evidence/georgia_pair.py georgia-cfi.epub georgia-marked.epub
+python cli.py page georgia-cfi.epub 754
+```

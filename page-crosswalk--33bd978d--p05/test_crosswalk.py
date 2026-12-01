@@ -73,10 +73,10 @@ class CrosswalkTests(unittest.TestCase):
         cw = self.build(changes=[("Book/nav/pages.xhtml", '<li><a href="../text/Opening.xhtml#iv">iv</a></li>', ""),
                                  ("Book/nav/pages.xhtml", "#p2\">2</a></li>", '#p2">2</a></li><li><a href="../text/Opening.xhtml#iv">iv</a></li>')])
         self.assertEqual([p.label for p in cw.pages], ["1", "2", "iv"])
-        self.assertEqual(cw.issues, [])
+        self.assertEqual([(i["code"], i["severity"]) for i in cw.issues], [("list-order-differs", "info")])
 
     def test_cfi_is_unchecked_and_unsafe_paths_are_presented_as_findings(self):
-        cw = self.build(changes=[("Book/nav/pages.xhtml", "#p2\">2", "#epubcfi(/4/6)\">2"),
+        cw = self.build(changes=[("Book/nav/pages.xhtml", "#p2\">2", "#epubcfi(/4/6@50:50)\">2"),
                                  ("Book/nav/pages.xhtml", "Opening.xhtml#iv", "Opening.xhtml%2Ffake#iv")])
         self.assertIn("unsupported-fragment", {f["code"] for f in cw.issues})
         self.assertEqual(next(p for p in cw.pages if p.status == "unchecked").label, "2")
@@ -117,6 +117,39 @@ class CrosswalkTests(unittest.TestCase):
         self.assertIn("unreadable-spine", {f["code"] for f in cw.issues})
         self.assertEqual(cw.lookup("2")["state"], "found")
         self.assertEqual(cw.lookup("iv")["state"], "unresolved")
+
+    def test_image_only_and_mixed_inline_navigation_labels(self):
+        cw = self.build(changes=[("Book/nav/pages.xhtml", '#p1">1</a>', '#p1"><img src="num.svg" alt="1"/></a>'),
+                                 ("Book/nav/pages.xhtml", '#p2">2</a>', '#p2">Plate <i><img src="num.svg" alt="2"/></i>A</a>'),
+                                 ("Book/text/Bay #1.xhtml", 'aria-label="2"', 'aria-label="Plate 2A"')])
+        self.assertEqual(cw.issues, [])
+        self.assertEqual(cw.lookup("1")["pages"][0]["status"], "matched")
+        self.assertEqual(cw.lookup("Plate 2A")["state"], "found")
+
+    def test_cfi_text_offsets_assertions_and_mixed_content(self):
+        url = "Book/text/Bay%20%231.xhtml#epubcfi(/4/6[gauge]/1:"
+        cw = self.build(changes=[("Book/text/Bay #1.xhtml", "Record the depth at the gauge.",
+                                  "🌊abc<em>tidal</em>after"),
+                                 ("Book/nav/pages.xhtml", '#p1">1', '#epubcfi(/4/6[gauge]/1:2[🌊,abc])">1'),
+                                 ("Book/nav/pages.xhtml", '#p2">2', '#epubcfi(/4/6[gauge]/1:4)">2')])
+        first = cw.locate(url + "3)")
+        self.assertEqual(first["pages"][0]["label"], "1")
+        self.assertEqual(first["basis"], "preceding-in-document")
+        self.assertEqual(cw.locate(url + "5)")["pages"][0]["label"], "2")
+        self.assertEqual(cw.locate(url + "6)")["state"], "unresolved")
+        self.assertEqual(cw.locate(url + "2[x,abc])")["state"], "unresolved")
+        tail = cw.locate(url.replace("/1:", "/3:") + "2)")
+        self.assertEqual(tail["pages"][0]["label"], "2")
+        cfis = [p for p in cw.pages if p.utf16_offset is not None]
+        self.assertEqual([(p.text_slot, p.utf16_offset) for p in cfis], [(0, 2), (0, 4)])
+        self.assertNotIn("repeated-destination", {i["code"] for i in cw.issues})
+
+    def test_package_cfi_checks_itemref_and_element_assertions(self):
+        query = "Book/publication.opf#epubcfi(/6/4!/4/4[p1])"
+        cw = self.build()
+        self.assertEqual(cw.locate(query)["pages"][0]["label"], "1")
+        self.assertEqual(cw.locate(query.replace("[p1]", "[p2]"))["state"], "unresolved")
+        self.assertEqual(cw.locate(query.replace("/6/4!", "/2!"))["state"], "unresolved")
 
     def test_unknown_root_and_input_recover_cleanly(self):
         with self.assertRaises(InputError):
