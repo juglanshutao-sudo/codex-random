@@ -1,0 +1,76 @@
+{
+  "format": "samledger-1",
+  "exclude_flags": 1792,
+  "coordinates": "0-based, half-open",
+  "counts": {
+    "included": 1,
+    "filtered": 0,
+    "unmapped": 0,
+    "unavailable": 0,
+    "invalid": 4
+  },
+  "records": [
+    {
+      "line": 2,
+      "name": "badseq",
+      "status": "invalid"
+    },
+    {
+      "line": 3,
+      "name": "middleclip",
+      "status": "invalid"
+    },
+    {
+      "line": 4,
+      "name": "overflow",
+      "status": "invalid"
+    },
+    {
+      "line": 5,
+      "name": "unlisted",
+      "status": "invalid"
+    },
+    {
+      "line": 6,
+      "name": "recovered",
+      "status": "included",
+      "ref": "tileA",
+      "start0": 11,
+      "end0_unrolled": 12,
+      "query_consumed": 1,
+      "reference_consumed": 1,
+      "aligned_bases": 1
+    }
+  ],
+  "diagnostics": [
+    {
+      "line": 2,
+      "code": "query_length",
+      "message": "CIGAR consumes 2 query bases, SEQ has 1"
+    },
+    {
+      "line": 3,
+      "code": "soft_clip_position",
+      "message": "soft clipping must be terminal, inside hard clips"
+    },
+    {
+      "line": 4,
+      "code": "out_of_bounds",
+      "message": "reference coordinates exceed @SQ LN"
+    },
+    {
+      "line": 5,
+      "code": "unknown_reference",
+      "message": "RNAME is absent from the @SQ dictionary"
+    }
+  ],
+  "coverage": {
+    "tileA": [
+      [
+        11,
+        12,
+        1
+      ]
+    ]
+  }
+}

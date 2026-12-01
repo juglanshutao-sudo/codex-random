@@ -1,0 +1,95 @@
+{
+  "format": "samledger-1",
+  "exclude_flags": 1792,
+  "coordinates": "0-based, half-open",
+  "counts": {
+    "included": 3,
+    "filtered": 1,
+    "unmapped": 1,
+    "unavailable": 0,
+    "invalid": 0
+  },
+  "records": [
+    {
+      "line": 4,
+      "name": "outer",
+      "status": "included",
+      "ref": "tileA",
+      "start0": 0,
+      "end0_unrolled": 8,
+      "query_consumed": 7,
+      "reference_consumed": 8,
+      "aligned_bases": 4
+    },
+    {
+      "line": 5,
+      "name": "overlap",
+      "status": "included",
+      "ref": "tileA",
+      "start0": 1,
+      "end0_unrolled": 5,
+      "query_consumed": 4,
+      "reference_consumed": 4,
+      "aligned_bases": 4
+    },
+    {
+      "line": 6,
+      "name": "other",
+      "status": "included",
+      "ref": "tileB",
+      "start0": 9,
+      "end0_unrolled": 10,
+      "query_consumed": 1,
+      "reference_consumed": 1,
+      "aligned_bases": 1
+    },
+    {
+      "line": 7,
+      "name": "placed",
+      "status": "unmapped"
+    },
+    {
+      "line": 8,
+      "name": "duplicate",
+      "status": "filtered",
+      "ref": "tileA",
+      "start0": 1,
+      "end0_unrolled": 2,
+      "query_consumed": 1,
+      "reference_consumed": 1,
+      "aligned_bases": 1
+    }
+  ],
+  "diagnostics": [],
+  "coverage": {
+    "tileA": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        6,
+        1
+      ],
+      [
+        7,
+        8,
+        1
+      ]
+    ],
+    "tileB": [
+      [
+        9,
+        10,
+        1
+      ]
+    ]
+  }
+}
