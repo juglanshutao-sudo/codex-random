@@ -12,10 +12,10 @@
 
 ## 实用独立软件（4）
 
-- [相机时钟校准](../../clock-trail--891262b57f--p06/) · 独立复验中。分离偏移与漂移，按时段限制做轨迹插值并标出无法定位的照片 [体验](../../clock-trail--891262b57f--p06/evidence/v3-ashland/review.csv)
-- [字体子集校样](../../glyph-proof--891262b57f--p08/) · 独立复验中。将复杂文字实际整形，比较归一化轮廓与字位，避开 glyph ID 重编号假差异 [体验](../../glyph-proof--891262b57f--p08/evidence/v3/proof.html)
-- [节目响度交接](../../programme-level--891262b57f--p07/) · 独立复验中。读取实际音频，按声明的响度与峰值规范逐项判定 [体验](../../programme-level--891262b57f--p07/evidence/v3-handoff/peak-events.csv)
-- [余丝排单](../../spool-queue--891262b57f--p05/) · 独立复验中。在规格兼容和剩余重量的约束下分配整份作业，记录未接单与原因 [体验](../../spool-queue--891262b57f--p05/evidence/forced-plan.json)
+- [相机时钟校准](../../clock-trail--891262b57f--p06/) · 研发与独立评审通过。分离偏移与漂移，按时段限制做轨迹插值并标出无法定位的照片 [体验](../../clock-trail--891262b57f--p06/evidence/v3-ashland/review.csv) [审查](../../clock-trail--891262b57f--p06/reviews/README.md)
+- [字体子集校样](../../glyph-proof--891262b57f--p08/) · 研发与独立评审通过。将复杂文字实际整形，比较归一化轮廓与字位，避开 glyph ID 重编号假差异 [体验](../../glyph-proof--891262b57f--p08/evidence/v3/proof.html) [审查](../../glyph-proof--891262b57f--p08/reviews/README.md)
+- [节目响度交接](../../programme-level--891262b57f--p07/) · 研发与独立评审通过。读取实际音频，按声明的响度与峰值规范逐项判定 [体验](../../programme-level--891262b57f--p07/evidence/v3-handoff/peak-events.csv) [审查](../../programme-level--891262b57f--p07/reviews/README.md)
+- [余丝排单](../../spool-queue--891262b57f--p05/) · 研发与独立评审通过。在规格兼容和剩余重量的约束下分配整份作业，记录未接单与原因 [体验](../../spool-queue--891262b57f--p05/evidence/forced-plan.json) [审查](../../spool-queue--891262b57f--p05/reviews/README.md)
 
 ## 创作工具（2）
 
