@@ -1,0 +1,7 @@
+shape,graph,label,seed,method,n,nnz,bandwidth,profile,setup_ns,median_spmv_ns,paired_saving_ns,positive_blocks,break_even_calls
+32x32,grid,shuffled,11,rcm,1024,4992,32,22320,496328,5140.35,99.19,4,
+32x32,grid,shuffled,11,degree,1024,4992,970,298925,260126,5220.66,12.72,4,
+32x32,grid,shuffled,11,input,1024,4992,1014,344467,0,5101.23,0.0,0,
+17,star,natural,11,input,17,49,8,44,0,2388.05,0.0,0,
+17,star,natural,11,degree,17,49,16,16,154179,2080.74,180.07,6,
+17,star,natural,11,rcm,17,49,15,16,124355,2077.84,193.43,5,
