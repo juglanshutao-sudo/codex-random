@@ -1,0 +1,133 @@
+{
+  "original_first": {
+    "contributions": [
+      {
+        "item_readers": 3,
+        "kind": "popularity_prior",
+        "peak_readers": 4,
+        "units": 750
+      },
+      {
+        "item_readers": 3,
+        "kind": "shared_readers",
+        "overlap": 2,
+        "seed": "Reed atlas",
+        "seed_readers": 4,
+        "units": 164957
+      },
+      {
+        "item_readers": 3,
+        "kind": "shared_readers",
+        "overlap": 1,
+        "seed": "Salt pocket",
+        "seed_readers": 2,
+        "units": 68041
+      }
+    ],
+    "item": "Lantern coast",
+    "score_units": 233748
+  },
+  "correction": {
+    "changed": 1,
+    "excluded": 1
+  },
+  "corrected_first": {
+    "contributions": [
+      {
+        "item_readers": 2,
+        "kind": "popularity_prior",
+        "peak_readers": 4,
+        "units": 500
+      },
+      {
+        "item_readers": 2,
+        "kind": "shared_readers",
+        "overlap": 1,
+        "seed": "Reed atlas",
+        "seed_readers": 4,
+        "units": 58926
+      },
+      {
+        "item_readers": 2,
+        "kind": "shared_readers",
+        "overlap": 1,
+        "seed": "Salt pocket",
+        "seed_readers": 2,
+        "units": 83333
+      }
+    ],
+    "item": "Lantern coast",
+    "score_units": 142759
+  },
+  "corrected_holdout": {
+    "cutoff": "2024-01-01",
+    "groups": {
+      "all": {
+        "eligible": 3,
+        "events": 5,
+        "readers": 2,
+        "repeat_training_item": 1,
+        "unseen_catalog": 1
+      },
+      "cold": {
+        "eligible": 2,
+        "events": 2,
+        "readers": 1,
+        "repeat_training_item": 0,
+        "unseen_catalog": 0
+      },
+      "warm": {
+        "eligible": 1,
+        "events": 3,
+        "readers": 1,
+        "repeat_training_item": 1,
+        "unseen_catalog": 1
+      }
+    },
+    "k": 1,
+    "methods": {
+      "neighbor": {
+        "all": {
+          "hit_at_k": 0.2,
+          "hits": 1,
+          "mrr_at_k": 0.2
+        },
+        "catalog_coverage": 0.4,
+        "cold": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        },
+        "distinct_recommended": 2,
+        "warm": {
+          "hit_at_k": 0.3333333333333333,
+          "hits": 1,
+          "mrr_at_k": 0.3333333333333333
+        }
+      },
+      "popularity": {
+        "all": {
+          "hit_at_k": 0.2,
+          "hits": 1,
+          "mrr_at_k": 0.2
+        },
+        "catalog_coverage": 0.4,
+        "cold": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        },
+        "distinct_recommended": 2,
+        "warm": {
+          "hit_at_k": 0.3333333333333333,
+          "hits": 1,
+          "mrr_at_k": 0.3333333333333333
+        }
+      }
+    },
+    "train_events": 12,
+    "train_items": 5,
+    "train_pairs": 4,
+    "train_readers": 7
+  }
+}
