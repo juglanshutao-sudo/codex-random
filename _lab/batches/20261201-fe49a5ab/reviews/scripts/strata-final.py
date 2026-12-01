@@ -56,4 +56,3 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     print('320px inspector, pan x/y, scroll width, viewport width',detail,'fit restored')
     assert not errors
     b.close()
-
