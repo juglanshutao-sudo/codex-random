@@ -1,3 +1,25 @@
 {
-  "project_id":"20261201-b7f31-P14","batch_id":"20261201-b7f31","slot":"P14","name":"loam-lottery","category":"B","owner":"/root/p14","purpose":"在三块田之间权衡轮作、天气与六季交储目标","mechanism":"共用概率天气、逐块前茬与地力、播种开支、收成后的有限仓容分粮、双门槛终局","version":"V1","status":"ready-for-independent-review","entry":"index.html","commands":{"run":"python3 -m http.server 8014 --bind 127.0.0.1","test":"node verify.mjs","demo":"node replay.mjs demo.json","browser":"python browser_check.py"},"screenshots":["evidence/v1-desktop.png","evidence/v1-mobile.png","evidence/v1-allocation.png"]
+  "project_id": "20261201-b7f31-P14",
+  "batch_id": "20261201-b7f31",
+  "slot": "P14",
+  "name": "loam-lottery",
+  "category": "B",
+  "owner": "/root/p14",
+  "purpose": "在三块田之间权衡轮作、天气与六季交储目标",
+  "mechanism": "共用概率天气、逐块前茬与地力、播种开支、收成后的有限仓容分粮、双门槛终局",
+  "version": "V3",
+  "status": "ready-for-independent-retest",
+  "entry": "index.html",
+  "commands": {
+    "run": "python3 -m http.server 8014 --bind 127.0.0.1",
+    "test": "node verify.mjs",
+    "demo": "node replay.mjs demo.json",
+    "browser": "python browser_check.py"
+  },
+  "screenshots": [
+    "evidence/v3-desktop.png",
+    "evidence/v3-mobile.png",
+    "evidence/v3-compare.png",
+    "evidence/v3-allocation.png"
+  ]
 }

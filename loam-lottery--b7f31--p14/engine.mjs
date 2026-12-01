@@ -35,8 +35,21 @@ export function harvestFor(field,crop,weather) {
   const rotation=field.last===crop?-3:field.last==='bean'&&crop!=='bean'?2:0
   return Math.max(0,CROPS[crop].base[weather]+Math.floor((field.soil-3)/2)+rotation)
 }
+export function validPicks(picks) {
+  return Array.isArray(picks) && picks.length === 3 &&
+    [0,1,2].every(i => typeof picks[i] === 'string' && Object.hasOwn(CROPS,picks[i]))
+}
+// The same valley-wide weather applies to all three fields in each scenario.
+export function outlookFor(game,picks) {
+  if(game.phase!=='plant'||!validPicks(picks)) throw Error('Invalid planting plan.')
+  const cost=sum(picks.map(p=>CROPS[p].cost))
+  return WEATHERS.map((_,weather)=>{
+    const harvest=sum(game.fields.map((field,i)=>harvestFor(field,picks[i],weather)))
+    return {harvest,balance:game.stock-cost+harvest-RATIONS[game.season]}
+  })
+}
 export function sow(game,picks) {
-  if(game.phase!=='plant'||!Array.isArray(picks)||picks.length!==3||!picks.every(p=>Object.hasOwn(CROPS,p))) throw Error('Choose a crop for all three fields during planting.')
+  if(game.phase!=='plant'||!validPicks(picks)) throw Error('Choose a crop for all three fields during planting.')
   const cost=sum(picks.map(p=>CROPS[p].cost))
   if(cost>game.stock)throw Error('The seed bill exceeds the grain in store.')
   const {odds,weather}=climate(game.seed,game.season)
@@ -57,12 +70,14 @@ export function settle(game,shipped) {
   const {pending,...rest}=game
   return {...rest,fields:game.fields,season,phase,stock:kept,pledge,history}
 }
+export function advance(game,move) {
+  if(!move || typeof move!=='object' || Array.isArray(move)) throw Error('Invalid season record.')
+  const harvested=sow(game,move.picks)
+  return move.shipped===null?harvested:settle(harvested,move.shipped)
+}
 export function replay(seed,moves) {
   if(!Array.isArray(moves)||moves.length>6)throw Error('Invalid season record.')
   let game=start(seed)
-  for(const move of moves){
-    game=sow(game,move.picks)
-    if(move.shipped!==null)game=settle(game,move.shipped)
-  }
+  for(const move of moves)game=advance(game,move)
   return game
 }
