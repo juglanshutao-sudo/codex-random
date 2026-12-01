@@ -15,6 +15,8 @@ python -m http.server 8000 --bind 127.0.0.1
 3. 展开航测笔记，检查各格为什么与报告不符。可选择在海图上叠加排除结果。选中高地并确认开挖即结案。剩余候选必须唯一，且挖中方可获胜。
 4. 在结案记录点击此前的勘察，可沿当时潮位走一遍路线。报不通时会显示阻断。选择重玩或更换海图，输入同一种子即可向他人描述同一道题。
 
+手机底部的随图勘察台可直接切换组合、发签和查看最近回报，始终显示剩余签。按钮标有「已勘察」或「签已用尽」时，选择另一个组合或点高地开挖。
+
 键盘可用 Tab 移动到海图，再用方向键逐格选中。弹窗用 Esc 关闭。本机浏览器保存当前一局的签数、划记、选择、辅助与判定。新局替换现有存档。私密浏览、清理浏览数据或更换打开方式可能影响存档；`file:` 储存由各浏览器决定。
 
 <details><summary>已解示例，含第一局答案</summary>
@@ -34,6 +36,14 @@ python -m http.server 8000 --bind 127.0.0.1
 | 白鹭沙嘴 | 12 | 2 | 3 | ∞ | ∞ |
 | 双汊浅湾 | 14 | 3 | ∞ | ∞ | ∞ |
 | 沉钟群礁 | 13 | 3 | ∞ | ∞ | ∞ |
+
+## 卡住时如何推演
+
+勘察台的「推演调查策略」先回答：以已经收到的公开报告，最难情况下还要花几签？选择另一组码头和潮位再打开，可比较先用这一签的代价。若想保留挑战，可看到预算判断就关闭。点「看一项调查建议」才会给出一个最优调查及其全部可能回报、候选数量、后续签数。点「预览建议组合」免费；只有发签才会揭示当前局的实际回报。
+
+例如白鹭沙嘴种子 24，开局误用苇栈桥的高潮签会收到「不通」，此时最坏还需两签，但账面只剩一签。提示会区分「仍有机会」与「能保证」。结案时可点「复盘调查决策」，选出调查前或某份报告之后的状态，重新查看当时能知道的分支。
+
+`strategy.js` 接收公共地形产生的观测矩阵、全部可能地点、已经支付的回报以及预算；接口不接收谜底。对每种可能回报的候选集合递归求最优后续深度，以最坏分支为准。浏览器试验让两枚不同的信匣产生相同观察，比较两层提示的完整文本。独立位集判定器复核 18,104 个「公开证据集合 × 已用组合」状态，覆盖 312 条藏点与方向的引导通关路径。详见 `evidence/v3/strategy.json`。
 
 ## 体验依据与设计取舍
 
@@ -61,13 +71,15 @@ python -m http.server 8000 --bind 127.0.0.1
 ```sh
 python experiment.py --check
 node tests/logic.js
-python tests/browser.py --evidence evidence
+node tests/strategy.js
+python tests/browser.py --evidence evidence/v3
+python tests/mobile_station.py --evidence evidence/v3
 ```
 
 Python 3.10+ 的标准库重建候选图与决策深度。Node.js 18+ 运行逻辑检验，含独立 Floyd–Warshall 全点最短路、路线合法性、所有可能藏点、无效输入与存档重演。浏览器测试需 Python Playwright 及 Chromium（本机选择 `chromium` 或 `CHROMIUM_PATH`，否则使用 Playwright 安装的浏览器）。可选安装命令为 `python -m pip install playwright` 与 `python -m playwright install chromium`。浏览器测试以本地 HTTP 服务打开页面，使用相同的持久化用户目录关闭并重启浏览器。
 
 - `evidence/v0.txt` 保存生成实验；`evidence/logic.json` 保存逻辑检验计数；`evidence/browser.json` 记录浏览器结果。
-- `evidence/desktop.png` 与 `evidence/mobile.png` 是实际游戏中的网页截图。
+- 初版截图保存在 `evidence/desktop.png` 和 `evidence/mobile.png`。最终桌面、手机、首局、策略讲解与结案截图位于 `evidence/v3/`；手机原位操作记录为 `evidence/v2/mobile.json`。
 - `experiment.py` 负责编译三份种子海图，`boards.js` 是编译结果，`engine.js` 负责规则与恢复，`chart.js` 绘制海图，`game.js` 驱动界面。编辑地图作者规则后执行 `python experiment.py` 重建并运行测试。
 
 本项目的代码、说明、生成器与地图视觉为原创，按 MIT 许可证提供，见 LICENSE。浏览器调用系统字体，无字体文件或参考作品素材随附。Playwright 使用 Apache-2.0；Chromium 及其组件采用 BSD 类及各自许可证，均为外部测试工具。无遥测、付费 API 或账号服务。

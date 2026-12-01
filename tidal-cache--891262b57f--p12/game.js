@@ -60,6 +60,41 @@ function drawLog() {
   }).join("") : '<p class="empty">尚未收到报告。选择码头和潮位，向测绘员发出第一签。</p>';
   byId("count").textContent=Ebb.remain(chart,state.queries).length+" 处待定";
 }
+let strategyPrefix=0;
+function strategyPanel(recommend=false) {
+  const closed=state.dug!==null, queries=state.queries.slice(0,strategyPrefix);
+  const selected=closed && strategyPrefix<state.queries.length?state.queries[strategyPrefix]:state.dock*3+state.tide;
+  // Only answers already paid for at this point in the log are passed to the planner.
+  const publicReports=queries.map(q=>({q,answer:chart.rows[q][chart.target]}));
+  const data=TideStrategy.investigate(chart.rows,chart.candidates,publicReports,chart.budget,selected);
+  const {remaining,depth,chosen,best}=data;
+  const prefixSelect=closed?'<label class="settings">推演起点<select id="strategyPrefix">'+
+    Array.from({length:state.queries.length+1},(_,i)=>'<option value="'+i+'" '+(i===strategyPrefix?"selected":"")+'>'+
+    (i===0?"出发前":"收到第 "+i+" 份报告后")+'</option>').join("")+'</select></label>':"";
+  const safety=depth===0?"证据已经足够。在笔记核对唯一候选后就能开挖。":
+    depth<=remaining?"你还有保证定位的问法，即使遇到最难区分的回报。":
+    remaining===0?"调查签已耗尽，现有证据仍留下多个可能地点。":"剩余签数已无法保证每种回报都能定位。某些分支仍可能解出。";
+  const used=queries.includes(selected);
+  const current=chosen.branches.length===1?"所有候选都会给出同一回报，这次调查无法缩小范围。":
+    "该组合会分出 "+chosen.branches.length+" 种回报。先用它，最坏共需 "+chosen.cost+" 签。";
+  const guide=best && remaining>0?'<button id="showRecommendation" class="secondary">看一项调查建议</button>':"";
+  let advice="";
+  if (recommend && best && remaining>0) {
+    advice='<div class="strategyAdvice"><h3>可以先问 '+queryName(best.q)+'</h3><p>下表列出每一种可能回报。「后续签」是收到该回报后，保证定位所需的最少签数。</p></div>'+
+      '<table class="branchTable"><thead><tr><th>可能回报</th><th>余下候选</th><th>后续签</th></tr></thead><tbody>'+
+      best.branches.map(b=>'<tr><td>'+Ebb.report(b.answer)+'</td><td>'+b.count+' 处</td><td>'+b.extra+' 签</td></tr>').join("")+
+      '</tbody></table>'+(closed?"":'<button id="previewBest" class="primary" data-suggestion="'+best.q+'">预览建议组合</button>');
+  }
+  modal('<h2>'+(closed?"调查决策复盘":"调查策略推演")+'</h2>'+prefixSelect+
+    '<div class="strategyNumbers"><div><small>当前候选</small><strong>'+data.count+'</strong> 处</div><div><small>剩余预算</small><strong>'+remaining+'</strong> 签</div><div><small>保证定位最少</small><strong>'+depth+'</strong> 签</div></div>'+
+    '<p id="strategyStatus">'+safety+'</p>'+
+    (depth>0?'<p><strong>'+queryName(selected)+'</strong>　'+(used?"此组合已经调查过。":current)+'</p>':"")+
+    (recommend?advice:guide));
+}
+function openStrategy(){
+  strategyPrefix=state.dug===null ? state.queries.length : 0;
+  strategyPanel();
+}
 function drawEnd() {
   const el=byId("debrief");
   el.hidden=state.dug===null;
@@ -72,7 +107,24 @@ function drawEnd() {
   el.innerHTML='<small>勘察结案</small><h3>'+Ebb.outcome(chart,state)+'</h3><p>'+text+'</p>'+
     (paths?'<p>查看原潮位与实走路线</p>'+paths:"")+
     (route?'<p id="reviewRoute">'+queryName(reviewQuery)+'：'+(route.length?route.map(Ebb.label).join(" → ")+"，共 "+(route.length-1)+" 步。":"潮水阻断步行路线。")+'</p>':"")+
-    '<p>'+button("again","重玩本局")+' '+button("newgame","换海图或种子")+'</p>';
+    '<p>'+button("again","重玩本局")+' '+button("newgame","换海图或种子")+' '+button("analyzeRun","复盘调查决策")+'</p>';
+}
+function drawMobileStation(done,left,used) {
+  byId("mobileStation").hidden=done;
+  const q=state.dock*3+state.tide, last=state.queries.at(-1);
+  byId("quickSetup").textContent=queryName(q)+"　⌄";
+  const act=byId("quickAsk");
+  act.disabled=done || !left || used;
+  act.textContent=done?"已结案":!left?"签已用尽":used?"✓ 已勘察":"发签　→";
+  const feedback=last===undefined ? "选择组合后发签" : "最近："+queryName(last)+" → "+Ebb.report(chart.rows[last][chart.target]);
+  byId("quickFeedback").textContent="余 "+left+" 签　·　"+feedback;
+}
+function mobileSetup() {
+  if (state.dug!==null) return;
+  modal('<h2>选择调查组合</h2><div class="settings"><label>出发码头<select id="mobilePort">'+
+    Ebb.ports.map((name,i)=>'<option value="'+i+'" '+(i===state.dock?"selected":"")+'>'+name+' · '+Ebb.label(chart.docks[i])+'</option>').join("")+
+    '</select></label><label>观测潮位<select id="mobileTide">'+Ebb.tides.map((name,i)=>'<option value="'+i+'" '+(i===state.tide?"selected":"")+'>'+name+'</option>').join("")+
+    '</select></label></div><p>预览组合免费，发签才消耗一次勘察。</p><button class="primary" id="applyQuick">预览此组合</button>');
 }
 function render(){
   const done=state.dug!==null,q=state.dock*3+state.tide,used=state.queries.includes(q), left=chart.budget-state.queries.length;
@@ -87,7 +139,7 @@ function render(){
   ask.textContent=done?"本局已结案":!left?"签已用尽 · 选高地开挖":used?"已勘察此组合":"发出勘察签　→";
   byId("hint").textContent=message;
   byId("aid").checked=state.aid;
-  drawMap();drawSelection();drawLog();drawEnd();save();
+  drawMap();drawSelection();drawLog();drawEnd();drawMobileStation(done,left,used);save();
 }
 function pick(i) {state.selected=i;drawMap();drawSelection();save();}
 function newCase(level,seed) {
@@ -113,7 +165,17 @@ document.addEventListener("click",event=>{
     render();byId("chartTitle").scrollIntoView({block:"start"});return;
   }
   switch(btn.id){
-    case "ask": {
+    case "strategy":case "analyzeRun":openStrategy();break;
+    case "showRecommendation":strategyPanel(true);break;
+    case "previewBest":{
+      const suggested=Number(d.suggestion);state.dock=Math.floor(suggested/3);state.tide=suggested%3;
+      byId("dialog").close();message="已预览建议组合。确认调查时再发签。";render();break;
+    }
+    case "quickSetup":mobileSetup();break;
+    case "applyQuick":
+      state.dock=Number(byId("mobilePort").value);state.tide=Number(byId("mobileTide").value);
+      byId("dialog").close();message="";render();break;
+    case "quickAsk":case "ask": {
       const q=state.dock*3+state.tide;
       if (Ebb.ask(chart,state,q)) message=queryName(q)+"：测绘员回报「"+Ebb.report(chart.rows[q][chart.target])+"」。";
       render();break;
@@ -137,6 +199,9 @@ document.addEventListener("click",event=>{
     }
     case "rules":modal('<h2>勘察员手册</h2><ol><li>菱形都是候选高地。信匣始终在其中一格，三码头以罗马数字标示。</li><li>先选码头，再选潮位。切换预览免费，发一签获得到信匣的最短步行距离区间。无法抵达时回报「不通」。</li><li>只能向上下左右走。点任一格，可查看若信匣在此会收到什么回报。与实测不符就划记排除；划记可以撤销。</li><li>展开航测笔记可逐格核查排除理由。辅助叠图会自动画出不相符的地点。</li><li>签数用尽后仍可落铲。证据只支持一格且挖中才算成功。每局都存在预算内的必胜调查策略。</li></ol><p>键盘：Tab 切换工具；方向键在海图逐格移动，Enter 选中。Esc 关闭手册。</p>');break;
   }
+});
+byId("dialogBody").addEventListener("change",event=>{
+  if (event.target.id==="strategyPrefix") {strategyPrefix=Number(event.target.value);strategyPanel();byId("strategyPrefix").focus();}
 });
 byId("cells").addEventListener("keydown",event=>{
   const current=Number(event.target.dataset.tile);
