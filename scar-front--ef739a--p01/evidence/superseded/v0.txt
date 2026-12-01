@@ -1,0 +1,5 @@
+V0 · shortest-edit-path spike, observed in Python 3.12.14
+A queue starts from abca. Each expansion deletes one character, substitutes one character from abc, or inserts one character from abc. Stop expanding at depth two. The first hit on bcab was at depth two.
+Observed path: abca -> bca -> bcab.
+This showed that a finite, independently generated edit graph can check tiny cases, including insertion/deletion shifts, without using a distance recurrence.
+Pre-run protocol file SHA-256: c5da384e148192f213650e5df391e43c56b591645221647590ce5d0c4697d290
