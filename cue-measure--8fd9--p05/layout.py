@@ -147,8 +147,13 @@ def measure(payload):
 def arrange(payload, limit, max_lines):
     try:
         before, count = measure(payload)
-        if sum(bool(re.match(r"\s*(?:[-–—]\s|<v[ .])", line))
-               for line in payload.split("\n")) >= 2:
+        speaker_lines = 0
+        for line in payload.splitlines():
+            leading_tags = re.match(r"\s*(?:<[^>]+>\s*)*", line)
+            visible_start = line[leading_tags.end():]
+            if visible_start.startswith(("-", "–", "—")) or re.search(r"<v[ .]", leading_tags.group()):
+                speaker_lines += 1
+        if speaker_lines >= 2:
             raise Manual("speaker-lines")
         units, gaps = segments(payload)
         cuts = choose([c.width for c in units], [g[1] for g in gaps],

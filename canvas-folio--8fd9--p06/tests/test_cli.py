@@ -74,6 +74,15 @@ class PublishTest(unittest.TestCase):
         self.data["rights"] = "http://creativecommons.org/licenses/invented/4.0/"
         self.invalid("rights")
 
+    def test_repeated_language_variant_is_rejected(self):
+        self.data["label"] = {"de-1901-1901": ["Titel"]}
+        self.invalid("language")
+
+    def test_language_and_region_can_resemble_each_other(self):
+        self.data["label"] = {"de-DE-1901": ["Titel"]}
+        self.build()
+        self.cli("check", self.out)
+
     def test_language(self):
         self.data["label"] = {"en": []}
         self.invalid("nonempty list")

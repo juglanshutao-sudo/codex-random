@@ -19,7 +19,7 @@ CONTEXT = "http://iiif.io/api/presentation/3/context.json"
 DIRECTIONS = {"left-to-right", "right-to-left", "top-to-bottom", "bottom-to-top"}
 FORMATS = {"PNG": ("image/png", ".png"), "JPEG": ("image/jpeg", ".jpg")}
 LANGUAGE = re.compile(
-    r"[A-Za-z]{2,8}(?:-[A-Za-z]{4})?(?:-[A-Za-z]{2}|-[0-9]{3})?(?:-[A-Za-z0-9]{5,8}|-[0-9][A-Za-z0-9]{3})*"
+    r"[A-Za-z]{2,8}(?:-[A-Za-z]{4})?(?:-[A-Za-z]{2}|-[0-9]{3})?(?P<variants>(?:-[A-Za-z0-9]{5,8}|-[0-9][A-Za-z0-9]{3})*)"
 )
 KEY = re.compile(r"[a-z0-9][a-z0-9_-]{0,79}")
 RIGHTS = {
@@ -91,8 +91,12 @@ def langmap(value, where):
     require(type(value) is dict and value, where, "expected nonempty language map")
     seen = set()
     for lang, entries in value.items():
+        parsed = LANGUAGE.fullmatch(lang)
+        if parsed:
+            variants = parsed.group("variants").lower().split("-")[1:]
+            require(len(variants) == len(set(variants)), where, f"repeated language variant in {lang!r}")
         require(
-            lang == "none" or LANGUAGE.fullmatch(lang),
+            lang == "none" or parsed,
             where,
             f"unsupported language {lang!r}",
         )
