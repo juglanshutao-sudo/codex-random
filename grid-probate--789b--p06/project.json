@@ -1,0 +1,15 @@
+{
+  "title": "Grid Probate · Across Lite 交件核验",
+  "project_id": "20261201-789b5e3a-P06",
+  "slot": "P06",
+  "category": "C",
+  "mechanism": "原始字节分区校验、掩码解码、横竖编号与交叉槽映射",
+  "purpose": "文字谜编辑核验跨软件交换的 .puz 文件",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "python3 grid_probate.py samples/corner-1.3.puz",
+  "demo": "evidence/demo.txt",
+  "review": "awaiting_review",
+  "evidence": ["evidence/v0.json", "evidence/oracle.jsonl", "evidence/verification.txt", "evidence/demo.json", "evidence/iterations.md", "evidence/v1.sha256"],
+  "owner": "/root/p06"
+}

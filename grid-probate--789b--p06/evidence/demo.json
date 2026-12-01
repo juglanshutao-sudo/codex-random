@@ -1,0 +1,410 @@
+{
+  "schema": "grid-probate/1",
+  "size": 254,
+  "sha256": "0614e1bc795094585e4effda3f1237dff818286f71f2eafaa80eda0c8c41a930",
+  "header": {
+    "offset": 4,
+    "width": 3,
+    "height": 3,
+    "clue_count": 6,
+    "puzzle_type": 1,
+    "solution_state": 0,
+    "version": "1.3",
+    "encoding": "latin1"
+  },
+  "fields": [
+    {
+      "role": "title",
+      "offset": 74,
+      "nul": 83,
+      "text": "Coin café"
+    },
+    {
+      "role": "author",
+      "offset": 84,
+      "nul": 96,
+      "text": "Grid Probate"
+    },
+    {
+      "role": "copyright",
+      "offset": 97,
+      "nul": 97,
+      "text": ""
+    },
+    {
+      "role": "clue",
+      "offset": 98,
+      "nul": 118,
+      "text": "Preposition on a map"
+    },
+    {
+      "role": "clue",
+      "offset": 119,
+      "nul": 143,
+      "text": "Second-person form of be"
+    },
+    {
+      "role": "clue",
+      "offset": 144,
+      "nul": 158,
+      "text": "Cheap trinkets"
+    },
+    {
+      "role": "clue",
+      "offset": 159,
+      "nul": 179,
+      "text": "A stretch of history"
+    },
+    {
+      "role": "clue",
+      "offset": 180,
+      "nul": 190,
+      "text": "Half an em"
+    },
+    {
+      "role": "clue",
+      "offset": 191,
+      "nul": 204,
+      "text": "Goalie's mesh"
+    },
+    {
+      "role": "notes",
+      "offset": 205,
+      "nul": 235,
+      "text": "The opening square is blocked."
+    }
+  ],
+  "checks": [
+    {
+      "name": "CIB",
+      "ok": true,
+      "stored": 25088,
+      "computed": 25088,
+      "storage_offsets": [
+        18,
+        19
+      ],
+      "regions": [
+        "CIB"
+      ]
+    },
+    {
+      "name": "masked.CIB",
+      "ok": true,
+      "stored": 25088,
+      "computed": 25088,
+      "storage_offsets": [
+        20,
+        24
+      ],
+      "regions": [
+        "CIB"
+      ]
+    },
+    {
+      "name": "masked.solution",
+      "ok": true,
+      "stored": 26779,
+      "computed": 26779,
+      "storage_offsets": [
+        21,
+        25
+      ],
+      "regions": [
+        "solution"
+      ]
+    },
+    {
+      "name": "masked.fill",
+      "ok": true,
+      "stored": 64601,
+      "computed": 64601,
+      "storage_offsets": [
+        22,
+        26
+      ],
+      "regions": [
+        "fill"
+      ]
+    },
+    {
+      "name": "masked.text",
+      "ok": true,
+      "stored": 64745,
+      "computed": 64745,
+      "storage_offsets": [
+        23,
+        27
+      ],
+      "regions": [
+        "text"
+      ]
+    },
+    {
+      "name": "global",
+      "ok": true,
+      "stored": 19894,
+      "computed": 19894,
+      "storage_offsets": [
+        4,
+        5
+      ],
+      "regions": [
+        "CIB",
+        "solution",
+        "fill",
+        "text"
+      ]
+    },
+    {
+      "name": "GEXT@236",
+      "ok": true,
+      "stored": 1,
+      "computed": 1,
+      "storage_offsets": [
+        242,
+        243
+      ],
+      "regions": [
+        [
+          244,
+          253
+        ]
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "code": "GEXT",
+      "offset": 236,
+      "length": 9,
+      "payload_offset": 244,
+      "circled_cells": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "findings": [],
+  "slots": [
+    {
+      "id": "1A",
+      "row": 1,
+      "col": 2,
+      "length": 2,
+      "clue": "Preposition on a map",
+      "clue_offset": 98,
+      "crossings": [
+        {
+          "position": 1,
+          "slot": "1D",
+          "other_position": 1
+        },
+        {
+          "position": 2,
+          "slot": "2D",
+          "other_position": 1
+        }
+      ]
+    },
+    {
+      "id": "1D",
+      "row": 1,
+      "col": 2,
+      "length": 3,
+      "clue": "Second-person form of be",
+      "clue_offset": 119,
+      "crossings": [
+        {
+          "position": 1,
+          "slot": "1A",
+          "other_position": 1
+        },
+        {
+          "position": 2,
+          "slot": "3A",
+          "other_position": 2
+        },
+        {
+          "position": 3,
+          "slot": "4A",
+          "other_position": 2
+        }
+      ]
+    },
+    {
+      "id": "2D",
+      "row": 1,
+      "col": 3,
+      "length": 3,
+      "clue": "Cheap trinkets",
+      "clue_offset": 144,
+      "crossings": [
+        {
+          "position": 1,
+          "slot": "1A",
+          "other_position": 2
+        },
+        {
+          "position": 2,
+          "slot": "3A",
+          "other_position": 3
+        },
+        {
+          "position": 3,
+          "slot": "4A",
+          "other_position": 3
+        }
+      ]
+    },
+    {
+      "id": "3A",
+      "row": 2,
+      "col": 1,
+      "length": 3,
+      "clue": "A stretch of history",
+      "clue_offset": 159,
+      "crossings": [
+        {
+          "position": 1,
+          "slot": "3D",
+          "other_position": 1
+        },
+        {
+          "position": 2,
+          "slot": "1D",
+          "other_position": 2
+        },
+        {
+          "position": 3,
+          "slot": "2D",
+          "other_position": 2
+        }
+      ]
+    },
+    {
+      "id": "3D",
+      "row": 2,
+      "col": 1,
+      "length": 2,
+      "clue": "Half an em",
+      "clue_offset": 180,
+      "crossings": [
+        {
+          "position": 1,
+          "slot": "3A",
+          "other_position": 1
+        },
+        {
+          "position": 2,
+          "slot": "4A",
+          "other_position": 1
+        }
+      ]
+    },
+    {
+      "id": "4A",
+      "row": 3,
+      "col": 1,
+      "length": 3,
+      "clue": "Goalie's mesh",
+      "clue_offset": 191,
+      "crossings": [
+        {
+          "position": 1,
+          "slot": "3D",
+          "other_position": 2
+        },
+        {
+          "position": 2,
+          "slot": "1D",
+          "other_position": 3
+        },
+        {
+          "position": 3,
+          "slot": "2D",
+          "other_position": 3
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    [
+      "#",
+      "1",
+      "2"
+    ],
+    [
+      "3",
+      "",
+      ""
+    ],
+    [
+      "4",
+      "",
+      ""
+    ]
+  ],
+  "byte_regions": {
+    "CIB": [
+      [
+        48,
+        56
+      ]
+    ],
+    "solution": [
+      [
+        56,
+        65
+      ]
+    ],
+    "fill": [
+      [
+        65,
+        74
+      ]
+    ],
+    "text": [
+      [
+        74,
+        84
+      ],
+      [
+        84,
+        97
+      ],
+      [
+        98,
+        118
+      ],
+      [
+        119,
+        143
+      ],
+      [
+        144,
+        158
+      ],
+      [
+        159,
+        179
+      ],
+      [
+        180,
+        190
+      ],
+      [
+        191,
+        204
+      ],
+      [
+        205,
+        236
+      ]
+    ]
+  },
+  "rebus_cells": [],
+  "status": "ok"
+}
