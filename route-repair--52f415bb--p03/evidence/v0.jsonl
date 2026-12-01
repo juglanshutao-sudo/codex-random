@@ -1,0 +1,4 @@
+{"event": "initial", "LPA": {"cost": 3, "path": [0, 1, 2, 5], "valid_pops": 4, "stale_pops": 0}, "Dijkstra": {"cost": 3, "path": [0, 1, 2, 5], "valid_pops": 6, "stale_pops": 0}}
+{"event": "close bridge", "LPA": {"cost": null, "path": [], "valid_pops": 3, "stale_pops": 0}, "Dijkstra": {"cost": null, "path": [], "valid_pops": 5, "stale_pops": 1}}
+{"event": "restore bridge", "LPA": {"cost": 3, "path": [0, 1, 2, 5], "valid_pops": 1, "stale_pops": 0}, "Dijkstra": {"cost": 3, "path": [0, 1, 2, 5], "valid_pops": 6, "stale_pops": 0}}
+{"event": "open bypass", "LPA": {"cost": 4, "path": [0, 1, 4, 5], "valid_pops": 3, "stale_pops": 1}, "Dijkstra": {"cost": 4, "path": [0, 1, 4, 5], "valid_pops": 5, "stale_pops": 1}}

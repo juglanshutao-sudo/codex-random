@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-52f415bb-P12",
+  "batch_id": "20261202-52f415bb",
+  "slot": "P12",
+  "title": "虚拟分派迁移台",
+  "category": "G",
+  "core_mechanism": "按序回放显式 ABC.register 和 singledispatch 注册，比较默认、歧义与覆盖来源",
+  "purpose": "Python 库维护者核对虚拟子类注册变化对泛型函数的影响",
+  "inputs_outputs": "两版封闭类清单和查询类型 → 分派差异与证据",
+  "path": "virtual-dispatch-ledger--52f415bb--p12",
+  "owner": "/root/p12",
+  "research": false,
+  "demand_evidence": "../_lab/batches/20261202-52f415bb/research/p12.md",
+  "version": "登记",
+  "status": "已登记",
+  "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697"
+}

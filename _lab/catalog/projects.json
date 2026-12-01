@@ -1,5 +1,17 @@
 [
   {
+    "title": "退格以后",
+    "summary": "击键和回车合成声演化为取自首段的再录声部",
+    "category": "A",
+    "status": "已登记",
+    "source": "after-backspace--52f415bb--p14/project.json",
+    "source_sha256": "46227f13610c1a05269d960b0be8d03542ed1272ace4bf621e09e8a5685dc5c3",
+    "project_id": "20261202-52f415bb-P14",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "after-backspace--52f415bb--p14"
+  },
+  {
     "title": "余像暗房 · Afterimage",
     "summary": "纽约中央车站的高窗投下几束光。给整张相纸多半档曝光，大厅里的行人就暗下去。要把一个人的轮廓从阴影里找回来，可以用「遮光」笔刷，只让那一小块相纸少见一点光。",
     "category": "历史",
@@ -101,6 +113,18 @@
     "run": "python backfill.py replay examples/follower.csv --capacity 4 --out my-replay",
     "batch_id": "20261202-a9f31e",
     "path": "backfill-lane--a9f31e--p03"
+  },
+  {
+    "title": "两次交付",
+    "summary": "校验各自声明后按内容和路径对齐，保留重复摘要的多解",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "bag-delta--52f415bb--p05/project.json",
+    "source_sha256": "c6bd95134b73e0797a066619eed702eed42820004e0903525dc6a934b88137ae",
+    "project_id": "20261202-52f415bb-P05",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "bag-delta--52f415bb--p05"
   },
   {
     "title": "引文行囊 · Bib Portage",
@@ -273,6 +297,18 @@
     "path": "cf-lens--a93e6c--p08"
   },
   {
+    "title": "时间拼缝",
+    "summary": "CF历法与原点统一后的区间扫描，保留源行证人",
+    "category": "C",
+    "status": "已登记",
+    "source": "cf-seams--52f415bb--p07/project.json",
+    "source_sha256": "b7dfa28e28254fc2482e8e91a3e38f9dc6774a1c7990f3f4990e02941e156c96",
+    "project_id": "20261202-52f415bb-P07",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "cf-seams--52f415bb--p07"
+  },
+  {
     "title": "鸣砂实验台",
     "summary": "在虚拟金属板上撒一把砂，改变驱动频率，看 18,500 颗砂粒聚成克拉尼图形。整个实验都装在一个 HTML 文件里。",
     "category": "历史",
@@ -334,6 +370,18 @@
     "run": "python -B experiment.py inspect examples/two-worlds.csv",
     "batch_id": "20261202-a83f6b",
     "path": "clock-corridor--a83f6b--p01"
+  },
+  {
+    "title": "岸格雨量账",
+    "summary": "球面格交面积与部分覆盖分母归一比较，用解析岸线测局部误差",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "coastal-rain-ledger--52f415bb--p04/project.json",
+    "source_sha256": "2c98613b4f751124bc17f612b6068169b0d6dcafa01617630e5782dfe2ed483c",
+    "project_id": "20261202-52f415bb-P04",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "coastal-rain-ledger--52f415bb--p04"
   },
   {
     "title": "竞逐时钟 · Competing Clocks",
@@ -438,6 +486,18 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "cue-measure--8fd9--p05"
+  },
+  {
+    "title": "过门指挥台",
+    "summary": "局部退出栅格和弱起时长决定入口，弱起前可替换、之后锁定",
+    "category": "D",
+    "status": "已登记",
+    "source": "cueweave--52f415bb--p13/project.json",
+    "source_sha256": "0d86d4735587aeab10300342b8f17b0ea2b3cab9550eb8ee947ac7135e532158",
+    "project_id": "20261202-52f415bb-P13",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "cueweave--52f415bb--p13"
   },
   {
     "title": "并路电阻簿",
@@ -591,6 +651,18 @@
     "path": "edit-corridor--c1d9afb7--p04"
   },
   {
+    "title": "邻声终曲",
+    "summary": "三个声部循环克制，首胜后换成永久返场声部，选择淘汰次序实现指定冠军和碰面对",
+    "category": "B",
+    "status": "已登记",
+    "source": "encore-line--52f415bb--p10/project.json",
+    "source_sha256": "91625691106d2d0d7e99653d15e20e5a58f5403514456f1ed315bc29a9982b0c",
+    "project_id": "20261202-52f415bb-P10",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "encore-line--52f415bb--p10"
+  },
+  {
     "title": "无尽音阶谱 · Endless Stair Score",
     "summary": "用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。",
     "category": "D",
@@ -618,6 +690,18 @@
     "run": "python3 exif_frames.py inspect examples/raw.json --photos examples/photos",
     "batch_id": "20261201-43268cd3",
     "path": "exif-frames--4326--p06"
+  },
+  {
+    "title": "临期账本",
+    "summary": "FIFO库存年龄向量、一期提前期与有限时域动态规划精确基准",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "expiry-ledger--52f415bb--p02/project.json",
+    "source_sha256": "80bcb2589de6b9315b2ad4b7c9196b8725b499d48706e9518161e4f57f1b34b8",
+    "project_id": "20261202-52f415bb-P02",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "expiry-ledger--52f415bb--p02"
   },
   {
     "title": "断层对弈",
@@ -1411,6 +1495,18 @@
     "path": "margin-compass--993475da--p11"
   },
   {
+    "title": "附标落点师",
+    "summary": "从已知 GPOS 锚点和轮廓训练回归模型，隔离同源复合字形并对照几何基线",
+    "category": "E",
+    "status": "已登记",
+    "source": "markseat--52f415bb--p15/project.json",
+    "source_sha256": "fd7161d8f015a0cc8c7f4c1fd4021fad996ad6a8dc8787d03c0d1f484c9d7c7f",
+    "project_id": "20261202-52f415bb-P15",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "markseat--52f415bb--p15"
+  },
+  {
     "title": "名录对簿",
     "summary": "从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定",
     "category": "E",
@@ -1504,6 +1600,18 @@
     "version": "V1",
     "demo": "index.html",
     "path": "museum-of-loans--993475da--p09"
+  },
+  {
+    "title": "万景接页",
+    "summary": "在实际裁线按曲线端点、切向和刀位容差查找最差有向卡对",
+    "category": "D",
+    "status": "已登记",
+    "source": "myriorama-proof--52f415bb--p11/project.json",
+    "source_sha256": "aae7a58aeb1b73bcc027295b3a60004cf8d6ee13cab37a4dfaa9f869a3ad8431",
+    "project_id": "20261202-52f415bb-P11",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "myriorama-proof--52f415bb--p11"
   },
   {
     "title": "窄幅 · Narrowframe",
@@ -2377,6 +2485,18 @@
     "path": "reef-mosaic--33bd978d--p14"
   },
   {
+    "title": "回卷",
+    "summary": "聚合同一源的剪辑区间和媒体帧证据，对歧义候选请求显式选择",
+    "category": "D",
+    "status": "已登记",
+    "source": "reel-reconnect--52f415bb--p09/project.json",
+    "source_sha256": "8a3a33420a53af7bde866b06ca6a1e371c2ef66f3d12168690aa1dfbb1004d53",
+    "project_id": "20261202-52f415bb-P09",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "reel-reconnect--52f415bb--p09"
+  },
+  {
     "title": "折射首达 · Refracted Arrival",
     "summary": "严格凸走时导数二分配合独立高精度直接最小化，测量传播时间误差和 Snell 残差",
     "category": "F",
@@ -2494,6 +2614,18 @@
     "run": "python microscope.py --mode all encode 61440",
     "batch_id": "20261201-2791e7e3",
     "path": "rounding-microscope--2791--p13"
+  },
+  {
+    "title": "封路之后",
+    "summary": "LPA*维护顶点一致性，相同图编辑流上对比重新 A* 并用 Dijkstra 核验",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "route-repair--52f415bb--p03/project.json",
+    "source_sha256": "cbce1d26842347dafb722a2c723cf7106e0251933c461e0966c39f5cfbb6db0a",
+    "project_id": "20261202-52f415bb-P03",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "route-repair--52f415bb--p03"
   },
   {
     "title": "段长、合并轮数与写入量",
@@ -2758,6 +2890,18 @@
     "path": "sketch-census--8fd9--p02"
   },
   {
+    "title": "层面序册",
+    "summary": "以 IOP 叉积投影 IPP，分组报告重位、层距与横移",
+    "category": "C",
+    "status": "已登记",
+    "source": "sliceplane--52f415bb--p08/project.json",
+    "source_sha256": "236f7c3beb7773367beedf9de764ef3d125a9f0c46cb510e1d68f275915fec14",
+    "project_id": "20261202-52f415bb-P08",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "sliceplane--52f415bb--p08"
+  },
+  {
     "title": "慢波邮局 · Slowpost",
     "summary": "把一张照片变成一段约 115 秒的声音。收件人打开 WAV，便能从音调里还原那张照片。图像、声音和解码都留在浏览器里。",
     "category": "历史",
@@ -2977,6 +3121,30 @@
     "path": "stripe-salvage--a9f31e--p13"
   },
   {
+    "title": "纸带校谱室",
+    "summary": "带窗口和硬锚的动态规划按删音数和节奏偏差排序",
+    "category": "D",
+    "status": "独立评审中",
+    "source": "stripwright--52f415bb--p06/project.json",
+    "source_sha256": "bb881a38fa7fe7872af1d7d40f6619a5398d861e0c78294b0b078a753aba0356",
+    "project_id": "20261202-52f415bb-P06",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "stripwright--52f415bb--p06"
+  },
+  {
+    "title": "异读码簿",
+    "summary": "Sardinas–Patterson 残余后缀图搜索，可回放双消息碰撞或封闭集证据",
+    "category": "G",
+    "status": "已登记",
+    "source": "suffix-weft--52f415bb--p16/project.json",
+    "source_sha256": "e64e87da6e9423388f2ed93375c764f912faf7cf498d0cc5b5af59fc4368fec7",
+    "project_id": "20261202-52f415bb-P16",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "suffix-weft--52f415bb--p16"
+  },
+  {
     "title": "日晷时差 · sun-dial-drift",
     "summary": "简谐均时差公式与椭圆轨道及黄赤交角的参考计算逐日对照",
     "category": "F",
@@ -3061,6 +3229,18 @@
     "source": "tessera-ledger/README.md",
     "source_sha256": "4842485d28ee6a587a68f0526153fdd0d123a751ddc03d6bfd95689a8a4779bc",
     "path": "tessera-ledger"
+  },
+  {
+    "title": "热双模采样台",
+    "summary": "优化最坏局部 Fisher 方差并对带噪双指数作有序反演，比对等距和对数采样",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "thermal-twin-design--52f415bb--p01/project.json",
+    "source_sha256": "4fffc59faa63f9a6470e09c8d5d813b6e23add6e42a02cafbefd0431265596b4",
+    "project_id": "20261202-52f415bb-P01",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "thermal-twin-design--52f415bb--p01"
   },
   {
     "title": "封钉续绕台 · 弦像",
@@ -3322,6 +3502,18 @@
     "run": "python replay.py examples/on-call.json",
     "batch_id": "20261201-d87c50",
     "path": "version-weir--d87c50--p15"
+  },
+  {
+    "title": "虚拟分派迁移台",
+    "summary": "按序回放显式 ABC.register 和 singledispatch 注册，比较默认、歧义与覆盖来源",
+    "category": "G",
+    "status": "已登记",
+    "source": "virtual-dispatch-ledger--52f415bb--p12/project.json",
+    "source_sha256": "da6c6491700618e277d67539e4d2566882bc6d1c006d0a0010f4a6567774deb3",
+    "project_id": "20261202-52f415bb-P12",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "virtual-dispatch-ledger--52f415bb--p12"
   },
   {
     "title": "缩略图集巡检 · vtt-spritesheet",
