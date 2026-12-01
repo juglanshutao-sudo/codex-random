@@ -8,15 +8,17 @@
 - [Type Tide](../../type-tide--a93e6c--p15/) · 已登记，研发中。字形遮罩、排版运动与逐镜连续时间合成
 - [Vein Garden](../../vein-garden--a93e6c--p10/) · 已登记，研发中。局部竞争的空间殖民分枝，记录生长结构
 
-## 完整游戏（4）
+## 完整游戏（5）
 
 - [断层对弈](../../faultline-duel--8fd9--p10/) · registered。分裂棋堆、禁切约束和组合博弈证明性走法
 - [Graft Table](../../graft-table--a93e6c--p16/) · 已登记，研发中。骰池选取、旋转枝形和网络连通加分
 - [水阶庭园](../../lockgarden--8fd9--p15/) · registered。有向闸门一次均衡与限步状态搜索
+- [Quarterfall](../../quarterfall--55f5--p09/) · 核心实验已验证，界面开发中。已验证四个方向稳定堆落及两步棋子的身份追踪。
 - [Seed Circuit](../../seed-circuit--a93e6c--p09/) · 已登记，研发中。逐粒播种、末粒触发与可消费的收成合约形成回合策略
 
-## 实用独立软件（12）
+## 实用独立软件（13）
 
+- [AscenderScope](../../ascender-scope--55f5--p07/) · 见项目。定位静态字体越过 Win、Typo 与 hhea 窗口的字形、码点与上下越界量。
 - [Calendar Fold](../../calendar-fold--a93e6c--p06/) · 独立评审中。用时区规则进行双向映射、区间扫描和确定实例导出 [体验](../../calendar-fold--a93e6c--p06/evidence/stages.md)
 - [卷页编目](../../canvas-folio--8fd9--p06/) · in_review。映射页序及语言标签至 IIIF Presentation 3 画布与补充标注
 - [CF Lens](../../cf-lens--a93e6c--p08/) · 独立评审中。按CF约定在存储域判断缺失/有效范围，再应用缩放偏移 [体验](../../cf-lens--a93e6c--p08/evidence/v1-acceptance.txt)
@@ -25,7 +27,7 @@
 - [Glaze Balance](../../glaze-balance--a93e6c--p05/) · 独立评审中。按干粉或灼烧基准折算氧化物克数，求摩尔数与所选熔剂归一化式，追溯各原料对差异的贡献 [体验](../../glaze-balance--a93e6c--p05/evidence/compare.txt)
 - [字模点验](../../glyph-ration--8fd9--p08/) · registered。解析字符编码和位图度量，按真实语料计算缺字、行进宽度与可视裁切
 - [LogStride](../../log-stride--55f5--p05/) · V1 ready for independent review。资料馆可将一份 LAS 测井文件变成分曲线缺测区间表、深度异常清单及带源文件指纹的工单。
-- [MeterWalk](../../meter-walk--55f5--p06/) · 见项目。乐谱编辑者按小节与声部定位越线、缺时及稀疏进入，查看对应 XML 子元素与分数拍位。
+- [MeterWalk](../../meter-walk--55f5--p06/) · V1 已验证，待审查修订。乐谱编辑者按小节与声部定位越线、缺时及稀疏进入，查看对应 XML 子元素与分数拍位。
 - [图幅落界](../../raster-footfall--8fd9--p07/) · in_review。六参 world file 像素中心仿射映射、半格边界和可逆性诊断
 - [Sieve Passport](../../sieve-passport--a93e6c--p07/) · V1 已验证，待独立评审。累计通过率及对数粒径内插，量程外分位删失
 - [同期录音 · Splicemark](../../splicemark-bwf--c1d9afb7--p06/) · 独立审查中。解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道 [体验](../../splicemark-bwf--c1d9afb7--p06/demo/overlap/audition.wav)
@@ -41,10 +43,10 @@
 - [Ink Neighbor](../../ink-neighbor--a93e6c--p12/) · 已登记，研发中。训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · registered。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练
 
-## 工程与科研（13）
+## 工程与科研（14）
 
 - [Cellar Heat](../../cellar-heat--a93e6c--p02/) · 独立评审中。与连续解析解独立对照的有限体积热传导和单热容近似 [体验](../../cellar-heat--a93e6c--p02/evidence/wall-response.png) [审查](../../cellar-heat--a93e6c--p02/docs/reviews/sources-v1.md)
-- [ClockScatter](../../clock-scatter--55f5--p01/) · 见项目。An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo experiment measuring estimator bias and across-trace variance.
+- [ClockScatter](../../clock-scatter--55f5--p01/) · V1 已验证，待审查修订。An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo experiment measuring estimator bias and across-trace variance.
 - [并路电阻簿](../../current-weave--8fd9--p03/) · in_review。Kirchhoff 节点解、短路程串联近似与删边灵敏度，考察并联分流
 - [Deadline Glass](../../deadline-glass--a93e6c--p14/) · 已登记，研发中。独立事件队列模拟抢占式EDF和固定优先级
 - [DecayBench](../../decay-bench--55f5--p03/) · under_review。从房间脉冲响应估计宽带 T20；用配对模拟检验尾噪补偿与原始反向积分。
@@ -53,6 +55,7 @@
 - [排队的代价 · Queue Orbit](../../queue-orbit--c1d9afb7--p02/) · 独立审查中。带老化的优先队列同 FIFO 比较 [体验](../../queue-orbit--c1d9afb7--p02/evidence/example/dispatch.csv)
 - [Quorum Dice](../../quorum-dice--a93e6c--p03/) · 独立评审中。无放回顺序检验的吸收态概率递推和独立核查 [体验](../../quorum-dice--a93e6c--p03/evidence/first-hits.png) [审查](../../quorum-dice--a93e6c--p03/docs/reviews/sources-v1.md)
 - [重根清点](../../root-census--8fd9--p04/) · in_review。比较固定网格变号扫描与精确有理 Sturm 计数、平方自由分解及区间隔离
+- [SeatForge](../../seat-forge--55f5--p04/) · V1 已验证，待审查修订。在固定优先序和学位容量下测量相邻志愿改报机会，复核真实名次、阻挡对及有限市场中的提议方最优性。
 - [编号尽头](../../serial-horizon--8fd9--p01/) · in_review。有限均匀总体的最大次序统计量、无偏修正与精确覆盖区间，测试缺号和偏抽反例
 - [饱和之后 · Steady Slew](../../steady-slew--c1d9afb7--p03/) · 独立审查中。含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略 [体验](../../steady-slew--c1d9afb7--p03/evidence/recovery.png)
 - [TurnWitness](../../turn-witness--55f5--p02/) · awaiting-independent-review。判断三个 binary64 平面点的精确转向，复现浮点抵消与溢出。
@@ -65,14 +68,6 @@
 - [寄存器普查](../../sketch-census--8fd9--p02/) · in_review。固定寄存器预算比较原始 HLL 与线性计数修正并测哈希位宽碰撞
 - [变迁可达簿](../../token-reach--8fd9--p13/) · registered。逐步使能判定、可达标识 BFS 与可回放反例
 - [Unit Forge](../../unit-forge--a93e6c--p13/) · 已登记，研发中。源码位置解析、量纲运算和绝对温度/温差类型语义
-
-## game（1）
-
-- [Quarterfall](../../quarterfall--55f5--p09/) · 见项目。六乘六重力四连棋，每次落子后重力顺时针转向。可挑战电脑、查看终局与逐步回放。
-
-## research（1）
-
-- [SeatForge](../../seat-forge--55f5--p04/) · 见项目。在固定优先序和学位容量下测量相邻志愿改报机会，复核真实名次、阻挡对及有限市场中的提议方最优性。
 
 ## 历史（63）
 

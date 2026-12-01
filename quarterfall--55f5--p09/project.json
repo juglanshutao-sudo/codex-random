@@ -1,3 +1,22 @@
 {
-  "name":"Quarterfall","category":"game","mechanism":"Fixed-grid rotating-gravity connect four with stable compaction after every drop","summary":"六乘六重力四连棋，每次落子后重力顺时针转向。可挑战电脑、查看终局与逐步回放。","slot":"P09","batch_id":"20261201-55f5acddbf","project_id":"20261201-55f5acddbf-P09","entry":"index.html","run":"python -m http.server 8000","evidence":["docs/stages.md","tests/spike.mjs"],"facts":{"board_size":6,"rotation_degrees":90,"players":2}
+  "name": "Quarterfall",
+  "category": "B",
+  "mechanism": "Fixed-grid rotating-gravity connect four with stable compaction after every drop",
+  "summary": "已验证四个方向稳定堆落及两步棋子的身份追踪。",
+  "slot": "P09",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P09",
+  "entry": "tests/spike.mjs",
+  "run": "node tests/spike.mjs",
+  "evidence": [
+    "docs/stages.md",
+    "tests/spike.mjs"
+  ],
+  "facts": {
+    "board_size": 6,
+    "rotation_degrees": 90,
+    "players": 2
+  },
+  "status": "核心实验已验证，界面开发中",
+  "version": "V0"
 }

@@ -8,6 +8,24 @@
   "project_id": "20261201-55f5acddbf-P01",
   "entry": "README.md",
   "run": "python -B clockscatter.py analyze examples/frequency.csv --period 0.25 --m 1 2 8",
-  "evidence": ["docs/protocol.md", "docs/iterations.md", "evidence/frozen/replicates.csv.gz", "evidence/frozen/summary.csv", "evidence/frozen/decisions.json", "evidence/study.png"],
-  "facts": {"seed_base": 550501, "replicates": 512, "trace_length": 256, "models": 4, "methods": 2, "scales": 7, "raw_rows": 28672, "white_m8_variance_ratio": 0.44376122497374776}
+  "evidence": [
+    "docs/protocol.md",
+    "docs/iterations.md",
+    "evidence/frozen/replicates.csv.gz",
+    "evidence/frozen/summary.csv",
+    "evidence/frozen/decisions.json",
+    "evidence/study.png"
+  ],
+  "facts": {
+    "seed_base": 550501,
+    "replicates": 512,
+    "trace_length": 256,
+    "models": 4,
+    "methods": 2,
+    "scales": 7,
+    "raw_rows": 28672,
+    "white_m8_variance_ratio": 0.44376122497374776
+  },
+  "status": "V1 已验证，待审查修订",
+  "version": "V1"
 }
