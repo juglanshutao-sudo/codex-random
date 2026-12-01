@@ -8,6 +8,7 @@ POLICIES = ("ratio", "mass", "uniform", "plain", "all", "fsum")
 ORDERS = ("original", "shuffled", "sign", "magnitude")
 FAMILIES = ("concentrated", "dispersed", "positive")
 SPANS = (16, 64, 256)
+TINY_RULES = ("below-floor", "relative-20")
 
 
 def pairwise(values):
@@ -139,7 +140,16 @@ def split(values, count, budget):
     return [values[i:i+width] for i in range(0, len(values), width)]
 
 
-def base_arrays(span, seed):
+def innovation_shift(span, tiny_rule):
+    if tiny_rule == "relative-20":
+        return 20
+    if tiny_rule == "below-floor":
+        return span + 20
+    raise ValueError(f"未知小量生成规则 {tiny_rule}")
+
+
+def base_arrays(span, seed, tiny_rule="below-floor"):
+    shift = innovation_shift(span, tiny_rule)
     rng = random.Random(span * 1000003 + seed)
     def draw(extra=0):
         sign = rng.choice((-1, 1))
@@ -151,7 +161,7 @@ def base_arrays(span, seed):
         for _ in range(60):
             val = draw()
             block.extend([val, -val])
-        block.extend(draw(span + 20) for _ in range(4))
+        block.extend(draw(shift) for _ in range(4))
         block.extend(draw() for _ in range(4))
         rng.shuffle(block)
         special.append(block)
