@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "package_id": "museum",
+  "scorm_version": "2004 4th Edition",
+  "default_organization": "visitors",
+  "organizations": [
+    {
+      "id": "visitors",
+      "title": "博物馆 · 参观路线"
+    },
+    {
+      "id": "guides",
+      "title": "讲解员"
+    }
+  ],
+  "activities": [
+    {
+      "organization": "visitors",
+      "item": "hall",
+      "trail": [
+        "hall"
+      ],
+      "title": "展厅",
+      "resource": null,
+      "kind": "container",
+      "launch": null,
+      "closure": [],
+      "status": "container"
+    },
+    {
+      "organization": "visitors",
+      "item": "item-light",
+      "trail": [
+        "hall",
+        "item-light"
+      ],
+      "title": "光与色",
+      "resource": "light",
+      "kind": "sco",
+      "launch": "course/modules/light/%E5%85%89.html?mode=1#red",
+      "closure": [
+        "light",
+        "common",
+        "credit"
+      ],
+      "status": "blocked"
+    },
+    {
+      "organization": "visitors",
+      "item": "item-shadow",
+      "trail": [
+        "hall",
+        "item-shadow"
+      ],
+      "title": "投影",
+      "resource": "shadow",
+      "kind": "sco",
+      "launch": "course/modules/shadow/start.html",
+      "closure": [
+        "shadow",
+        "common",
+        "credit"
+      ],
+      "status": "blocked"
+    },
+    {
+      "organization": "guides",
+      "item": "repeat",
+      "trail": [
+        "repeat"
+      ],
+      "title": "复习光与色",
+      "resource": "light",
+      "kind": "sco",
+      "launch": "course/modules/light/%E5%85%89.html?mode=1#red",
+      "closure": [
+        "light",
+        "common",
+        "credit"
+      ],
+      "status": "blocked"
+    },
+    {
+      "organization": "guides",
+      "item": "remote",
+      "trail": [
+        "remote"
+      ],
+      "title": "博物馆在线入口",
+      "resource": "web",
+      "kind": "asset",
+      "launch": "https://example.org/museum",
+      "closure": [
+        "web"
+      ],
+      "status": "external"
+    }
+  ],
+  "resources": {
+    "light": {
+      "kind": "sco",
+      "launch": {
+        "href": "%E5%85%89.html?mode=1#red",
+        "uri": "course/modules/light/%E5%85%89.html?mode=1#red",
+        "path": "course/modules/light/光.html",
+        "status": "present"
+      },
+      "files": [
+        {
+          "href": "光.html",
+          "uri": "course/modules/light/光.html",
+          "path": "course/modules/light/光.html",
+          "status": "present"
+        }
+      ],
+      "dependencies": [
+        "common"
+      ],
+      "referrers": [
+        "visitors/item-light",
+        "guides/repeat"
+      ]
+    },
+    "shadow": {
+      "kind": "sco",
+      "launch": {
+        "href": "start.html",
+        "uri": "course/modules/shadow/start.html",
+        "path": "course/modules/shadow/start.html",
+        "status": "present"
+      },
+      "files": [
+        {
+          "href": "start.html",
+          "uri": "course/modules/shadow/start.html",
+          "path": "course/modules/shadow/start.html",
+          "status": "present"
+        }
+      ],
+      "dependencies": [
+        "common"
+      ],
+      "referrers": [
+        "visitors/item-shadow"
+      ]
+    },
+    "common": {
+      "kind": "asset",
+      "launch": null,
+      "files": [
+        {
+          "href": "projection.txt",
+          "uri": "course/media/projection.txt",
+          "path": "course/media/projection.txt",
+          "status": "present"
+        }
+      ],
+      "dependencies": [
+        "credit"
+      ],
+      "referrers": [
+        "visitors/item-light",
+        "visitors/item-shadow",
+        "guides/repeat"
+      ]
+    },
+    "credit": {
+      "kind": "asset",
+      "launch": null,
+      "files": [
+        {
+          "href": "作者.txt",
+          "uri": "course/credits/作者.txt",
+          "path": "course/credits/作者.txt",
+          "status": "missing_file"
+        }
+      ],
+      "dependencies": [],
+      "referrers": [
+        "visitors/item-light",
+        "visitors/item-shadow",
+        "guides/repeat"
+      ]
+    },
+    "web": {
+      "kind": "asset",
+      "launch": {
+        "href": "https://example.org/museum",
+        "uri": "https://example.org/museum",
+        "path": null,
+        "status": "external"
+      },
+      "files": [],
+      "dependencies": [],
+      "referrers": [
+        "guides/remote"
+      ]
+    }
+  },
+  "diagnostics": [
+    {
+      "code": "missing_file",
+      "severity": "error",
+      "where": "credit/file[1]",
+      "message": "Missing 'course/credits/作者.txt'"
+    }
+  ],
+  "summary": {
+    "activities": 5,
+    "resources": 5,
+    "statuses": {
+      "container": 1,
+      "blocked": 3,
+      "external": 1
+    },
+    "errors": 1
+  }
+}
