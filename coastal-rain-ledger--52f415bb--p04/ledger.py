@@ -58,7 +58,13 @@ def geometry(grid):
         if not 0 < delta <= 360:
             raise ValueError("longitude edges must run eastwards; use +360 for a whole circle")
         lons.append(lons[-1]+delta)
-    if lons[-1]-lons[0] > 360:
+    # A trip around the globe ends at the initial meridian. Avoid summing
+    # rounded widths to decide whether this is a second trip around Earth.
+    wrapped_steps = sum(b < a for a,b in zip(raw_lons, raw_lons[1:]))
+    span = math.fsum((raw_lons[-1], -raw_lons[0], 360.0*wrapped_steps))
+    if span == 360:
+        lons[-1] = lons[0] + 360.0
+    if span > 360:
         raise ValueError("longitude span exceeds one turn")
     sins = [math.sin(math.radians(lat)) for lat in lats]
     cells = [(j,i,Rect(w,e,s,n)) for j,(s,n) in enumerate(zip(sins,sins[1:]))
@@ -92,6 +98,19 @@ def central_chord2(a, b):
     return math.sin((lat-y)/2)**2 + math.cos(lat)*math.cos(y)*math.sin((lon-x)/2)**2
 
 
+def support_bounds(area, fraction, overlap):
+    """Sharp wet-area bounds for a subset with known measure."""
+    wet = fraction*area
+    # Subtract from the smaller total to preserve nearly dry identity cells
+    # and narrow intersections of near-fully-wet cells.
+    if overlap >= wet:
+        lower = wet - (area - overlap)
+    else:
+        lower = overlap - (1.-fraction)*area
+    upper = min(wet, overlap)
+    return max(0., min(lower, upper)), upper
+
+
 def remap(case):
     sources = source_cells(case["source"])
     targets, domain = geometry(case["target"])
@@ -110,7 +129,7 @@ def remap(case):
             seen += overlap
             wet += fraction*overlap
             volume += depth/1000*fraction*overlap
-            lower += depth/1000*max(0., min(wet_source, overlap - (1-fraction)*rect.area))
+            lower += depth/1000*support_bounds(rect.area, fraction, overlap)[0]
             upper += depth/1000*min(wet_source, overlap)
         # Disjoint intersections sum to at most the target area. Project last-bit
         # roundoff back onto the known physical support before exporting it.

@@ -36,6 +36,20 @@ class LedgerTests(unittest.TestCase):
             remap({"source":{"lon":[0,1], "lat":[0,1],"wet_fraction":[[1.01]],"depth_mm":[[10]]},
                    "target":{"lon":[0,1],"lat":[0,1]}})
 
+    def test_nearly_dry_identity_and_decimal_global_longitudes(self):
+        from ledger import remap, geometry
+        for lons in ([154.7,-25.3,154.7], [-11,40.619,331.872,349]):
+            _, domain = geometry({"lon":lons,"lat":[-90,90]})
+            self.assertAlmostEqual(domain.east-domain.west,360)
+        with self.assertRaises(ValueError):
+            geometry({"lon":[-11,40.619,331.872,349.000001],"lat":[-90,90]})
+        for fraction in (2e-17, 1e-12, 1.-1e-12):
+            grid = {"lon":[179,-177],"lat":[-30,30]}
+            rows,_ = remap({"source":{**grid,"wet_fraction":[[fraction]],"depth_mm":[[12]]},
+                            "target":grid})
+            r=rows[0]
+            self.assertTrue(math.isclose(r["lower_m3"],r["upper_m3"],rel_tol=1e-14))
+
     def test_global_area(self):
         from ledger import remap, RADIUS
         rows, _ = remap({"source": {"lon":[0,360], "lat":[-90,90],"wet_fraction":[[1]],"depth_mm":[[1]]},
