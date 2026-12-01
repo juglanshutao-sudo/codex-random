@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P16",
+  "project_id": "20261201-b7f31-P16",
+  "name": "gear-almanac",
+  "title": "齿轮历 Gear Almanac",
+  "category": "G",
+  "project_path": "gear-almanac--b7f31--p16",
+  "owner": "/root/p16",
+  "purpose": "让历算爱好者从已知锚点合成异周期事件，查询首末日期和窗口次数",
+  "main_user_action": "编写具名日周期并查询含负起点的闭区间，必要时追溯两条冲突规则",
+  "core_mechanism": "广义 CRT 合并、原始规则最小冲突见证、整数序列计数及按秩分页",
+  "inputs_outputs": "周期 JSON 和查询边界 → 同余类、命中日与数目或冲突凭证",
+  "keywords": ["历算", "广义中国剩余定理", "日周期", "精确计数"],
+  "format": "Python CLI",
+  "version": "1.0",
+  "status": "v1_ready_for_review",
+  "entrypoint": "almanac.py",
+  "commands": {
+    "demo": "python3 -B almanac.py examples/calendar-round.json --from 1900-01-01 --to 2120-01-01",
+    "verify": "python3 -B probe.py && python3 -B -m unittest -v && sha256sum -c evidence/v1.sha256"
+  },
+  "evidence": ["EVIDENCE.md", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/calendar-round.txt", "evidence/conflict.json", "evidence/big-window.json", "evidence/sympy.txt"]
+}
