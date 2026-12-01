@@ -1,0 +1,50 @@
+.......EEEEE
+======================================================================
+ERROR: test_ticket_preserves_seat_and_personal_outcome (test_score_tie.AuditTests.test_ticket_preserves_seat_and_personal_outcome) (player='C', round=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 125, in test_ticket_preserves_seat_and_personal_outcome
+    self.assertEqual((game["color"], game["outcome"], game["result"]), (color, outcome, result))
+                      ~~~~^^^^^^^^^
+KeyError: 'color'
+
+======================================================================
+ERROR: test_ticket_preserves_seat_and_personal_outcome (test_score_tie.AuditTests.test_ticket_preserves_seat_and_personal_outcome) (player='F', round=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 125, in test_ticket_preserves_seat_and_personal_outcome
+    self.assertEqual((game["color"], game["outcome"], game["result"]), (color, outcome, result))
+                      ~~~~^^^^^^^^^
+KeyError: 'color'
+
+======================================================================
+ERROR: test_ticket_preserves_seat_and_personal_outcome (test_score_tie.AuditTests.test_ticket_preserves_seat_and_personal_outcome) (player='E', round=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 125, in test_ticket_preserves_seat_and_personal_outcome
+    self.assertEqual((game["color"], game["outcome"], game["result"]), (color, outcome, result))
+                      ~~~~^^^^^^^^^
+KeyError: 'color'
+
+======================================================================
+ERROR: test_ticket_preserves_seat_and_personal_outcome (test_score_tie.AuditTests.test_ticket_preserves_seat_and_personal_outcome) (player='F', round=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 125, in test_ticket_preserves_seat_and_personal_outcome
+    self.assertEqual((game["color"], game["outcome"], game["result"]), (color, outcome, result))
+                      ~~~~^^^^^^^^^
+KeyError: 'color'
+
+======================================================================
+ERROR: test_ticket_preserves_seat_and_personal_outcome (test_score_tie.AuditTests.test_ticket_preserves_seat_and_personal_outcome) (player='A', round=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/score-tie--a9f31e--p08/tests/test_score_tie.py", line 125, in test_ticket_preserves_seat_and_personal_outcome
+    self.assertEqual((game["color"], game["outcome"], game["result"]), (color, outcome, result))
+                      ~~~~^^^^^^^^^
+KeyError: 'color'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.432s
+
+FAILED (errors=5)

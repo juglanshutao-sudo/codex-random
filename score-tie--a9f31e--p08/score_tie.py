@@ -2,11 +2,14 @@
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
 from itertools import groupby
 from pathlib import Path
+from typing import Optional
 
 RULESET = "FIDE C.07 2026-03-01 / individual Swiss / standard points / uncut"
 FIELDS = {"round", "white", "black", "result"}
@@ -26,6 +29,16 @@ class Entry:
     opponent: str
     result: str
     units: int
+    color: Optional[str]
+
+    @property
+    def outcome(self):
+        if self.result in BYES:
+            return {"PAB": "pairing bye", "FPB": "full-point bye",
+                    "HPB": "half-point bye", "ZPB": "zero-point bye"}[self.result]
+        if self.result in FORFEITS:
+            return "forfeit win" if self.units else "forfeit loss"
+        return ("loss", "draw", "win")[self.units]
 
     @property
     def voluntary(self):
@@ -96,14 +109,14 @@ def parse_row(row, count):
     if result in BYES:
         if row["black"] != "":
             raise InputError("a bye requires an empty black field")
-        return number, [(white, Entry("", result, BYES[result]))]
+        return number, [(white, Entry("", result, BYES[result], None))]
     if result not in PLAYED and result not in FORFEITS:
         raise InputError(f"unknown result {result!r}")
     black = player_id(row["black"])
     if white == black:
         raise InputError("self-pairing")
     w, b = PLAYED[result] if result in PLAYED else FORFEITS[result]
-    return number, [(white, Entry(black, result, w)), (black, Entry(white, result, b))]
+    return number, [(white, Entry(black, result, w, "white")), (black, Entry(white, result, b, "black"))]
 
 
 def build_cards(count, roster, rows):
@@ -159,7 +172,7 @@ def audit(count, cards, order):
             bh += units
             sb += product
             rounds.append(dict(round=n, opponent=e.opponent or None, result=e.result,
-                               earned=e.units / 2, basis=basis,
+                               earned=e.units / 2, basis=basis, color=e.color, outcome=e.outcome,
                                opponent_points=raw[e.opponent] / 2 if e.opponent else None,
                                opponent_adjusted=adjusted[e.opponent] / 2 if e.opponent else None,
                                cap=cap / 2 if cap is not None else None, BH=units / 2, SB=product / 4))
@@ -190,6 +203,85 @@ def audit(count, cards, order):
                 tied_on_points=groups)
 
 
+def read_published(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        header = reader.fieldnames or []
+        fields = [f for f in header if f != "player"]
+        if ("player" not in header or not fields or len(header) != len(set(header))
+                or set(fields) - {"rank", "points", "BH", "SB"}):
+            raise InputError("published CSV requires player and one or more of rank,points,BH,SB")
+        published = {}
+        for row in reader:
+            try:
+                if None in row:
+                    raise InputError("too many fields")
+                player = player_id(row["player"])
+                if player in published:
+                    raise InputError(f"duplicate player {player!r}")
+                values = {}
+                for field in fields:
+                    value = (row[field] or "").strip()
+                    if not re.fullmatch(r"(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)", value):
+                        raise InputError(f"invalid {field} value {value!r}")
+                    number = Decimal(value)
+                    if field == "rank" and (number < 1 or number != number.to_integral_value()):
+                        raise InputError("rank must be a positive integer")
+                    values[field] = number
+                published[player] = values
+            except InputError as exc:
+                raise InputError(f"published CSV line {reader.line_num}: {exc}") from exc
+    if not published:
+        raise InputError("published CSV contains no player rows")
+    return fields, published
+
+
+def explain_value(player, field, order):
+    if field == "rank":
+        values = ", ".join(f"{key}={player[key]:g}" for key in order)
+        return f"{' > '.join(order)}; {values}; unresolved ties share rank"
+    terms = []
+    for game in player["rounds"]:
+        if field == "SB":
+            term = f"{game['earned']:g} × {game['BH']:g}"
+        else:
+            term = f"{game['earned' if field == 'points' else 'BH']:g}"
+        terms.append(f"R{game['round']}={term}")
+    return " + ".join(terms)
+
+
+def compare(report, path):
+    fields, published = read_published(path)
+    actual = {p["player"]: p for p in report["standings"]}
+    differences = []
+    common = sorted(actual.keys() & published.keys())
+    for player in common:
+        standing = actual[player]
+        for field in fields:
+            expected = published[player][field]
+            if expected != standing[field]:
+                differences.append(dict(player=player, field=field, published=str(expected),
+                                        calculated=standing[field],
+                                        explanation=explain_value(standing, field, report["order"])))
+    return dict(fields=fields, compared_players=len(common),
+                matched_cells=len(common) * len(fields) - len(differences),
+                mismatched_cells=len(differences), differences=differences,
+                missing_from_ledger=sorted(published.keys() - actual.keys()),
+                missing_from_published=sorted(actual.keys() - published.keys()))
+
+
+def display_comparison(comparison):
+    print(f"Published table: {comparison['compared_players']} players compared, "
+          f"{comparison['matched_cells']} cells match, {comparison['mismatched_cells']} differ")
+    for key, label in [("missing_from_ledger", "missing from ledger"),
+                       ("missing_from_published", "missing from published table")]:
+        if comparison[key]:
+            print(f"{label}: {', '.join(comparison[key])}")
+    for diff in comparison["differences"]:
+        print(f"{diff['player']} {diff['field']}: published {diff['published']}, "
+              f"calculated {diff['calculated']:g}  ({diff['explanation']})")
+
+
 def display(report, detail):
     print(report["rules"])
     print("Order:", " > ".join(report["order"]))
@@ -206,7 +298,8 @@ def display(report, detail):
         print(f"\n{detail}: score {p['points']:g}; adjusted for opponents {p['adjusted']:g}; "
               f"zero byes adjusted in rounds {p['adjusted_zero_bye_rounds']}")
         for r in p["rounds"]:
-            print(f"R{r['round']} vs {r['opponent'] or '(bye)'}  {r['result']}  {r['basis']}  "
+            print(f"R{r['round']} vs {r['opponent'] or '(bye)'}  {r['color'] or 'no color'} / {r['outcome']}  "
+                  f"ledger={r['result']}  {r['basis']}  "
                   f"cap={r['cap']}  BH={r['BH']:g}  SB={r['earned']:g} × {r['BH']:g} = {r['SB']:g}")
 
 
@@ -218,6 +311,8 @@ def main(argv=None):
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--detail", metavar="ID", help="show one scorecard after standings")
     output.add_argument("--json", action="store_true", help="emit complete audit report")
+    parser.add_argument("--compare", type=Path, metavar="TABLE.csv",
+                        help="check published points, BH, SB or rank; exit 1 for differences")
     args = parser.parse_args(argv)
     try:
         n, roster, rows = read_file(args.path, args.rounds)
@@ -225,12 +320,20 @@ def main(argv=None):
         if args.detail is not None and args.detail not in cards:
             raise InputError(f"unknown detail player {args.detail!r}")
         report = audit(n, cards, args.order.split(","))
+        if args.compare:
+            report["comparison"] = compare(report, args.compare)
     except (OSError, ValueError, csv.Error, RecursionError) as exc:
         parser.exit(2, f"score-tie: {exc}\n")
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
         display(report, args.detail)
+        if args.compare:
+            display_comparison(report["comparison"])
+    if args.compare:
+        c = report["comparison"]
+        if c["differences"] or c["missing_from_ledger"] or c["missing_from_published"]:
+            return 1
     return 0
 
 
