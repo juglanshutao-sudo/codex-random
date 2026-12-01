@@ -17,8 +17,15 @@
     "evidence/v2/optimized.txt",
     "evidence/v3/adaptive.csv"
   ],
-  "status": "review_pending",
+  "status": "研发与独立评审通过",
   "version": "V3",
   "core_mechanism": "独立瓦片内枚举方向预测器与异常补丁位宽，按序列化字节成本选模，通过偏移目录定点读取",
-  "review": "docs/reviews/"
+  "review": "docs/reviews/",
+  "reviewed_code_commit": "fef67199d830127b0afb4de3a5c3911f684f8996",
+  "independent_reviews": [
+    "docs/reviews/p08.md",
+    "docs/reviews/p09.md",
+    "docs/reviews/p10.md"
+  ],
+  "demo": "evidence/run/comparison.png"
 }
