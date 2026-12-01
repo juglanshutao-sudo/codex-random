@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P15",
+  "slot": "P15",
+  "name": "孔隙目录 · Cavity Catalog",
+  "category": "G",
+  "purpose": "追踪灰度图像中的团与孔跨强度阈值的持续性",
+  "core_mechanism": "正反并查集计算闭像素方块的 H0 和 H1，独立洪泛提供阈值区域位置",
+  "keywords": ["cubical complex", "persistence", "grayscale image", "topology"],
+  "project_path": "cavity-catalog--7e32a9--p15",
+  "status": "in_review",
+  "version": "V1",
+  "run": "python3 catalog.py examples/courtyard.pgm --threshold 15",
+  "demo": "evidence/courtyard.json",
+  "evidence": ["evidence/v1-green.txt", "evidence/gudhi-comparison.json", "evidence/courtyard.json"]
+}
