@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4efdf"><title>盐议会 · The Salt Council</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="headinner"><div class="brand"><span class="brandmark" aria-hidden="true">◇</span><strong>盐议会</strong><span class="en">THE SALT COUNCIL</span></div><nav aria-label="主导航"><button id="rulesButton">玩法</button><button id="bookButton">潮册</button><button id="newButton">新赛季</button></nav></div></header>
+<main><div class="intro"><div><div class="atlaslabel"><i></i> 四区多数策略棋</div><h1>四洲盐场</h1><p>三家盐社，六次涨潮。每潮暗派八人，争取盐票。</p></div><div class="standings" id="standings" aria-label="累计盐票"></div></div>
+<div class="playgrid"><section class="board" aria-label="四区盐田地图"><div class="boardhead"><strong>盐田舆图</strong><span id="boardstatus"></span></div><div class="map" id="map"><img src="art/salt-marsh.webp" alt="手绘盐田舆图，四区沿环堤相邻"><div class="compass" aria-hidden="true"><span>N</span><i></i></div><div id="pins"></div><div class="scale" aria-hidden="true">四洲内湾<div></div></div></div><div class="mapfoot"><span class="legend"><i></i> 环堤相邻</span><span>A — B — C — D — A</span><b>每对独占邻区 ＋2 票</b></div></section>
+<section class="plan" id="plan" aria-labelledby="plantitle"></section></div>
+<div class="below"><section class="calendar"><div class="sectitle"><h2>六潮历</h2><span>每潮各区盐价公开</span></div><div class="tides" id="tides"></div><div id="forecast"></div></section><section class="log"><div class="sectitle"><h2>议事簿</h2><span id="logCount"></span></div><div id="log"></div></section></div>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button class="x" id="close" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden><div id="notice" role="status"></div><a class="mobJump" href="#plan">前往配给 ↓</a>
+</body></html>

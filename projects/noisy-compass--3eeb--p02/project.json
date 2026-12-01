@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P02",
+  "slot": "P02",
+  "title": "带噪罗盘",
+  "category": "F",
+  "owner": "/root/p02",
+  "purpose": "实验者在固定询问次数下定位未知阈值",
+  "main_user_action": "实验者在固定询问次数下定位未知阈值",
+  "core_mechanism": "误答概率错设下比较后验中位数询问与多数二分",
+  "project_path": "projects/noisy-compass--3eeb--p02",
+  "inputs_outputs": "有噪比较→误差及区间覆盖率",
+  "validation": "配对种子与小树枚举",
+  "name": "带噪罗盘",
+  "description": "实验者在固定询问次数下定位未知阈值",
+  "status": "研发验收通过",
+  "version": "e3e2beb",
+  "exploratory": true,
+  "demand_evidence": [],
+  "reviewers": [
+    "p01",
+    "p04",
+    "p11",
+    "p14"
+  ],
+  "run": "python experiment.py --out run",
+  "demo": "evidence/hypotheses.json",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p01.md",
+    "reviews/p04.md",
+    "reviews/p11.md",
+    "reviews/p14.md"
+  ]
+}

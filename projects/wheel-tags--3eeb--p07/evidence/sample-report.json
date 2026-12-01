@@ -1,0 +1,423 @@
+{
+  "format_version": 1,
+  "wheel_count": 5,
+  "targets": {
+    "linux-x64": 69,
+    "windows-x64": 42,
+    "mac-arm64": 420,
+    "linux-arm64": 69
+  },
+  "cells": [
+    {
+      "target": "linux-x64",
+      "requirement": "MarkupSafe>=3",
+      "selected": {
+        "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "version": "3.0.2",
+        "status": "compatible",
+        "rank": 1,
+        "tag": "cp312-cp312-manylinux_2_17_x86_64",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+          "version": "3.0.1",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-win_amd64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-macosx_11_0_arm64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "version": "3.0.2",
+          "status": "compatible",
+          "rank": 1,
+          "tag": "cp312-cp312-manylinux_2_17_x86_64",
+          "build": []
+        }
+      ]
+    },
+    {
+      "target": "linux-x64",
+      "requirement": "MarkupSafe==3.0.2",
+      "selected": {
+        "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "version": "3.0.2",
+        "status": "compatible",
+        "rank": 1,
+        "tag": "cp312-cp312-manylinux_2_17_x86_64",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+          "version": "3.0.1",
+          "status": "version-excluded"
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-macosx_11_0_arm64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "version": "3.0.2",
+          "status": "compatible",
+          "rank": 1,
+          "tag": "cp312-cp312-manylinux_2_17_x86_64",
+          "build": []
+        }
+      ]
+    },
+    {
+      "target": "linux-x64",
+      "requirement": "packaging==24.*",
+      "selected": {
+        "filename": "packaging-24.2-py3-none-any.whl",
+        "version": "24.2",
+        "status": "compatible",
+        "rank": 57,
+        "tag": "py3-none-any",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "packaging-24.1-py3-none-any.whl",
+          "version": "24.1",
+          "status": "compatible",
+          "rank": 57,
+          "tag": "py3-none-any",
+          "build": []
+        },
+        {
+          "filename": "packaging-24.2-py3-none-any.whl",
+          "version": "24.2",
+          "status": "compatible",
+          "rank": 57,
+          "tag": "py3-none-any",
+          "build": []
+        }
+      ]
+    },
+    {
+      "target": "windows-x64",
+      "requirement": "MarkupSafe>=3",
+      "selected": {
+        "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+        "version": "3.0.1",
+        "status": "compatible",
+        "rank": 1,
+        "tag": "cp312-cp312-win_amd64",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+          "version": "3.0.1",
+          "status": "compatible",
+          "rank": 1,
+          "tag": "cp312-cp312-win_amd64",
+          "build": []
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-macosx_11_0_arm64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-manylinux2014_x86_64",
+            "cp312-cp312-manylinux_2_17_x86_64"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "windows-x64",
+      "requirement": "MarkupSafe==3.0.2",
+      "selected": null,
+      "reason": "no-shared-tag",
+      "candidates": [
+        {
+          "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+          "version": "3.0.1",
+          "status": "version-excluded"
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-macosx_11_0_arm64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-manylinux2014_x86_64",
+            "cp312-cp312-manylinux_2_17_x86_64"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "windows-x64",
+      "requirement": "packaging==24.*",
+      "selected": {
+        "filename": "packaging-24.2-py3-none-any.whl",
+        "version": "24.2",
+        "status": "compatible",
+        "rank": 30,
+        "tag": "py3-none-any",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "packaging-24.1-py3-none-any.whl",
+          "version": "24.1",
+          "status": "compatible",
+          "rank": 30,
+          "tag": "py3-none-any",
+          "build": []
+        },
+        {
+          "filename": "packaging-24.2-py3-none-any.whl",
+          "version": "24.2",
+          "status": "compatible",
+          "rank": 30,
+          "tag": "py3-none-any",
+          "build": []
+        }
+      ]
+    },
+    {
+      "target": "mac-arm64",
+      "requirement": "MarkupSafe>=3",
+      "selected": {
+        "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+        "version": "3.0.2",
+        "status": "compatible",
+        "rank": 1,
+        "tag": "cp312-cp312-macosx_11_0_arm64",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+          "version": "3.0.1",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-win_amd64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "3.0.2",
+          "status": "compatible",
+          "rank": 1,
+          "tag": "cp312-cp312-macosx_11_0_arm64",
+          "build": []
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-manylinux2014_x86_64",
+            "cp312-cp312-manylinux_2_17_x86_64"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "mac-arm64",
+      "requirement": "MarkupSafe==3.0.2",
+      "selected": {
+        "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+        "version": "3.0.2",
+        "status": "compatible",
+        "rank": 1,
+        "tag": "cp312-cp312-macosx_11_0_arm64",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+          "version": "3.0.1",
+          "status": "version-excluded"
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "3.0.2",
+          "status": "compatible",
+          "rank": 1,
+          "tag": "cp312-cp312-macosx_11_0_arm64",
+          "build": []
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-manylinux2014_x86_64",
+            "cp312-cp312-manylinux_2_17_x86_64"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "mac-arm64",
+      "requirement": "packaging==24.*",
+      "selected": {
+        "filename": "packaging-24.2-py3-none-any.whl",
+        "version": "24.2",
+        "status": "compatible",
+        "rank": 408,
+        "tag": "py3-none-any",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "packaging-24.1-py3-none-any.whl",
+          "version": "24.1",
+          "status": "compatible",
+          "rank": 408,
+          "tag": "py3-none-any",
+          "build": []
+        },
+        {
+          "filename": "packaging-24.2-py3-none-any.whl",
+          "version": "24.2",
+          "status": "compatible",
+          "rank": 408,
+          "tag": "py3-none-any",
+          "build": []
+        }
+      ]
+    },
+    {
+      "target": "linux-arm64",
+      "requirement": "MarkupSafe>=3",
+      "selected": null,
+      "reason": "no-shared-tag",
+      "candidates": [
+        {
+          "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+          "version": "3.0.1",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-win_amd64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-macosx_11_0_arm64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-manylinux2014_x86_64",
+            "cp312-cp312-manylinux_2_17_x86_64"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "linux-arm64",
+      "requirement": "MarkupSafe==3.0.2",
+      "selected": null,
+      "reason": "no-shared-tag",
+      "candidates": [
+        {
+          "filename": "MarkupSafe-3.0.1-cp312-cp312-win_amd64.whl",
+          "version": "3.0.1",
+          "status": "version-excluded"
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-macosx_11_0_arm64"
+          ]
+        },
+        {
+          "filename": "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "version": "3.0.2",
+          "status": "no-shared-tag",
+          "offered": [
+            "cp312-cp312-manylinux2014_x86_64",
+            "cp312-cp312-manylinux_2_17_x86_64"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "linux-arm64",
+      "requirement": "packaging==24.*",
+      "selected": {
+        "filename": "packaging-24.2-py3-none-any.whl",
+        "version": "24.2",
+        "status": "compatible",
+        "rank": 57,
+        "tag": "py3-none-any",
+        "build": []
+      },
+      "reason": null,
+      "candidates": [
+        {
+          "filename": "packaging-24.1-py3-none-any.whl",
+          "version": "24.1",
+          "status": "compatible",
+          "rank": 57,
+          "tag": "py3-none-any",
+          "build": []
+        },
+        {
+          "filename": "packaging-24.2-py3-none-any.whl",
+          "version": "24.2",
+          "status": "compatible",
+          "rank": 57,
+          "tag": "py3-none-any",
+          "build": []
+        }
+      ]
+    }
+  ],
+  "covered": 9,
+  "total": 12
+}
