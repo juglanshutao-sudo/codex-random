@@ -15,11 +15,16 @@
   "code_commit": "cebf53fe454e80cc1d2b0c011eedd351d780ecdb",
   "exploratory": false,
   "demand_evidence": true,
-  "run": "python block_atlas.py index fixtures/three.bgz",
-  "demo": "fixtures/three.bgz",
+  "run": "python block_atlas.py slice fixtures/three.bgz 3 6",
+  "demo": "evidence/v3-interop.json",
   "review": "REVIEW.md",
   "independent_reviewers": [
     "/root/p12",
     "/root"
-  ]
+  ],
+  "demand_reference": {
+    "batch_note": "discovery/needs.md",
+    "heading": "P06. Build a BGZF .gzi index and seek an uncompressed byte range",
+    "source": "https://www.htslib.org/doc/bgzip.html#EXAMPLES"
+  }
 }

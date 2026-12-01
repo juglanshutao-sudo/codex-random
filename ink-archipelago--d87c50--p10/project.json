@@ -10,12 +10,16 @@
   "core_mechanism": "在岛屿密度场上松弛沃罗诺伊质心，将质量分布刻成可复刻的矢量版画。",
   "purpose": "Printmakers grow a reproducible stippled archipelago from a seeded density field",
   "inputs_outputs": "Seed, plate parameters, density → SVG prints and reproducible provenance",
-  "status": "独立评审中",
-  "version": "V1",
-  "code_commit": "515fdc0af6f3ed919cc02c9011fef272585cbf94",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "acb547bdf68d1dd0c49ac5aa8af7722789ef4909",
   "exploratory": false,
   "demand_evidence": false,
-  "run": "python edition.py --help",
+  "run": "python edition.py --plate narrows --seed 741 --out pulls --png",
   "demo": "editions/narrows-741-4300m-16p-t0.42.png",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/blind",
+    "/root"
+  ]
 }
