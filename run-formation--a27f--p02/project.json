@@ -1,0 +1,16 @@
+{
+  "batch_id":"20261201-a27f6d49",
+  "project_id":"P02",
+  "title":"段长、合并轮数与写入量",
+  "path":"run-formation--a27f--p02",
+  "purpose":"测量段变长时，何时能减少外排合并轮数及逻辑写入量",
+  "main_user_action":"生成固定分布的记录文件，用相同槽位和分路运行两种段生成策略，再复现实验",
+  "core_mechanism":"分块排序与按段号冻结记录的置换选择，共用文件归并与逐条字节计数",
+  "category":"可复现系统算法研究",
+  "keywords":["外部排序","置换选择","合并阈值","文件 I/O"],
+  "entrypoint":"python3 runsort.py --help",
+  "evidence":["evidence/design.md","evidence/primary.jsonl","evidence/sensitivity.jsonl","evidence/tables.md","evidence/stages.md"],
+  "preview":"evidence/thresholds.png",
+  "review_status":"pending independent review",
+  "status":"experiment verified; independent review pending"
+}
