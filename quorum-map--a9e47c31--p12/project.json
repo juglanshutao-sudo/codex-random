@@ -9,11 +9,22 @@
   "core_mechanism": "对嵌套阈值拓扑枚举最小法定集合，给出不相交见证与失效割集",
   "inputs_outputs": "节点组与阈值→交集证书或反例",
   "project_path": "quorum-map--a9e47c31--p12",
-  "title": "quorum-map",
+  "title": "Quorum Map · 法定集合检查器",
   "claim_event_id": "a3982b5d-8c27-4579-a4e7-c4ee1cca5b2d",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "独立评审中",
-  "version": "V1",
-  "review_baseline": "43668e2"
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "review_baseline": "339a01b",
+  "run": "python3 quorum.py analyze examples/shared.json",
+  "demo": "evidence/shared.certificate.json",
+  "review": "docs/review-p11.md",
+  "reviews": [
+    "docs/review-p11.md"
+  ],
+  "value_evidence": "README.md",
+  "format": "Python CLI／集合验证器",
+  "summary": "把嵌套阈值规则变为可复核证书，找出互不相交的读写集合与最小失效割集。",
+  "reviewed_v1_sha256": "823c4e77c915dcdbc847a3c1c94fdd95db9f65dec20ccfccb4cae34f8e037785",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
 }

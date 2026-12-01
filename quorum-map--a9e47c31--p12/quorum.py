@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import math
 import sys
 
 DEFAULT_WORK = 2_000_000
@@ -67,21 +68,69 @@ def inventory(policy):
 
 def minimal(candidates, budget):
     retained = []
-    for candidate in sorted(candidates, key=lambda x: (x.bit_count(), x)):
-        for previous in retained:
-            budget.spend()
-            if previous & candidate == previous:
-                break
-        else:
-            retained.append(candidate)
+    ordered = sorted(set(candidates), key=lambda x: (x.bit_count(), x))
+    for _, group in itertools.groupby(ordered, key=int.bit_count):
+        # Distinct sets of equal size cannot strictly contain one another.
+        same_size = []
+        for candidate in group:
+            for previous in retained:
+                budget.spend()
+                if previous & candidate == previous:
+                    break
+            else:
+                same_size.append(candidate)
+        retained.extend(same_size)
     return retained
+
+
+def small_support(children, k, budget):
+    """When votes overlap heavily, search physical assignments instead of products."""
+    support = 0
+    for family in children:
+        for mask in family:
+            support |= mask
+    count = support.bit_count()
+    if count > 12:
+        return None
+    # Coefficient of x^k in product(1 + len(family) * x) counts product rows.
+    alternatives = [1] + [0] * k
+    for i, family in enumerate(children, 1):
+        for j in range(min(i, k), 0, -1):
+            alternatives[j] += len(family) * alternatives[j - 1]
+    if alternatives[k] <= (1 << count) * len(children):
+        return None
+    winners = []
+    local = support
+    while local:
+        votes = 0
+        for family in children:
+            for mask in family:
+                budget.spend()
+                if mask & local == mask:
+                    votes += 1
+                    break
+            if votes >= k:
+                winners.append(local)
+                break
+        local = (local - 1) & support
+    return minimal(winners, budget)
 
 
 def enumerate_family(node, bits, dual, budget):
     if isinstance(node, str):
         return [bits[node]]
+    items = node['of']
+    k = len(items) - node['k'] + 1 if dual else node['k']
+    if all(isinstance(item, str) for item in items) and len(set(items)) == len(items):
+        combinations = math.comb(len(items), k)
+        if combinations > MAX_CANDIDATES:
+            raise LimitError(f'flat threshold has {combinations} minimal sets (limit {MAX_CANDIDATES})')
+        budget.spend(combinations)
+        return sorted(sum(subset) for subset in itertools.combinations((bits[item] for item in items), k))
     children = [enumerate_family(child, bits, dual, budget) for child in node['of']]
-    k = len(children) - node['k'] + 1 if dual else node['k']
+    fallback = small_support(children, k, budget)
+    if fallback is not None:
+        return fallback
     candidates = set()
     for chosen in itertools.combinations(children, k):
         for row in itertools.product(*chosen):
@@ -95,12 +144,37 @@ def enumerate_family(node, bits, dual, budget):
     return minimal(candidates, budget)
 
 
-def intersection(first, second, budget):
+def compile_rule(node, bits):
+    """Compile a cheap membership predicate for testing quorum complements."""
+    if isinstance(node, str):
+        bit = bits[node]
+        return lambda live: bool(live & bit)
+    children, k = node['of'], node['k']
+    if all(isinstance(child, str) for child in children) and len(set(children)) == len(children):
+        support = sum(bits[child] for child in children)
+        return lambda live: (support & live).bit_count() >= k
+    predicates = [compile_rule(child, bits) for child in children]
+
+    def meets(live):
+        votes = 0
+        for predicate in predicates:
+            votes += predicate(live)
+            if votes >= k:
+                return True
+        return False
+    return meets
+
+
+def intersection(first, second, accepts_second, universe, budget):
     for a in first:
-        for b in second:
-            budget.spend()
-            if not a & b:
-                return (a, b)
+        budget.spend()
+        if accepts_second(universe ^ a):
+            # Canonical witness in the same order as pairwise enumeration.
+            for b in second:
+                budget.spend()
+                if not a & b:
+                    return (a, b)
+            raise AssertionError('satisfying complement contains no minimal quorum')
     return None
 
 
@@ -109,8 +183,17 @@ def analyze(policy, work=DEFAULT_WORK):
     bits = {name: 1 << i for i, name in enumerate(names)}
     budget = Budget(work)
 
+    encoded_cost = {name: len(canonical(name)) + 1 for name in names}
+    # Leave space for headers and the alphabet. Compact output stays reloadable.
+    remaining = 60 * 1024 * 1024
+
     def decode(mask):
-        return [name for name in names if mask & bits[name]]
+        nonlocal remaining
+        members = [name for name in names if mask & bits[name]]
+        remaining -= 3 + sum(encoded_cost[name] for name in members)
+        if remaining < 0:
+            raise LimitError('encoded certificate exceeds the 60 MiB member budget')
+        return members
 
     families, roles = {}, {}
     for role in ('read', 'write'):
@@ -123,8 +206,10 @@ def analyze(policy, work=DEFAULT_WORK):
             'tolerates_any_failures': min(cut.bit_count() for cut in cuts) - 1,
         }
     intersections = {}
+    predicates = {role: compile_rule(tree, bits) for role, tree in policy.items()}
+    universe = (1 << len(names)) - 1
     for left, right in PAIRS:
-        pair = intersection(families[left], families[right], budget)
+        pair = intersection(families[left], families[right], predicates[right], universe, budget)
         intersections[f'{left}/{right}'] = {
             'all_intersect': pair is None,
             'witness': None if pair is None else list(map(decode, pair)),
@@ -176,7 +261,7 @@ def main():
     try:
         policy = load(args.policy)
         if args.command == 'analyze':
-            print(json.dumps(analyze(policy, args.work), indent=2))
+            print(canonical(analyze(policy, args.work)))
         else:
             if args.policy == args.certificate == '-':
                 raise ValueError('only one input may use stdin')

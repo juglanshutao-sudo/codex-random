@@ -33,8 +33,47 @@ def enumerate_sets(policy):
 
 
 if __name__ == '__main__':
+    import argparse
     import json
+    import sys
     from pathlib import Path
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('policy', nargs='?')
+    parser.add_argument('certificate', nargs='?')
+    args = parser.parse_args()
+    if args.policy or args.certificate:
+        if not args.policy or not args.certificate:
+            parser.error('provide policy and certificate, or omit both for the V0 probe')
+        try:
+            policy = json.loads(Path(args.policy).read_text(encoding='utf-8'))
+            text = sys.stdin.read() if args.certificate == '-' else Path(args.certificate).read_text(encoding='utf-8')
+            report = json.loads(text)
+            truth = enumerate_sets(policy)
+            for role, families in truth.items():
+                for field, expected in zip(('minimal_quorums', 'minimal_failure_cuts'), families):
+                    rows = report['roles'][role][field]
+                    if (any(not isinstance(row, list) or len(row) != len(set(row)) for row in rows)
+                        or len(rows) != len(expected) or set(map(frozenset, rows)) != expected):
+                        raise ValueError(f'{role} {field} mismatch')
+                if report['roles'][role]['tolerates_any_failures'] != min(map(len, families[1])) - 1:
+                    raise ValueError(f'{role} tolerance mismatch')
+            for a,b in [('read','write'),('write','write'),('read','read')]:
+                left,right = truth[a][0],truth[b][0]
+                ok = all(x & y for x in left for y in right)
+                got = report['intersections'][f'{a}/{b}']
+                if got['all_intersect'] is not ok:
+                    raise ValueError(f'{a}/{b} status mismatch')
+                if ok:
+                    if got['witness'] is not None:
+                        raise ValueError(f'{a}/{b} unexpected witness')
+                else:
+                    x,y = map(frozenset,got['witness'])
+                    if x not in left or y not in right or x & y:
+                        raise ValueError(f'{a}/{b} bad witness')
+            print('all minimal families, failure tolerances, intersections and witnesses verified by power set')
+        except (ValueError,TypeError,KeyError,OSError) as e:
+            sys.exit(f'oracle: {e}')
+        sys.exit(0)
     policy = json.loads((Path(__file__).resolve().parents[1] / 'examples/shared.json').read_text())
     families = enumerate_sets(policy)
     assert families['read'][0] == {frozenset(['bridge']), frozenset(['east', 'west'])}

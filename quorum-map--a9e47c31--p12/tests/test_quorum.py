@@ -72,6 +72,32 @@ class QuorumTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.api.analyze({'read': tree,'write': 'a'})
 
+    def test_repeated_vote_and_overlapping_groups_with_small_support(self):
+        repeated = {'k': 12, 'of': ['a'] * 24}
+        mixed = {'k': 12, 'of': [{'k': 1, 'of': ['a', 'b']},
+                                  {'k': 1, 'of': ['b', 'c']}] * 12}
+        for gate in (repeated, mixed):
+            policy = {'read': gate, 'write': 'c'}
+            result = self.api.analyze(policy, work=5000)
+            reference = enumerate_sets(policy)['read']
+            for key, truth in zip(('minimal_quorums', 'minimal_failure_cuts'), reference):
+                self.assertEqual(encoded(result['roles']['read'][key]), truth)
+
+    def test_balanced_majority_practical(self):
+        members = [f'r{i:02}' for i in range(13)]
+        rule = {'k': 7, 'of': members}
+        result = self.api.analyze({'read': rule, 'write': rule}, work=30000)
+        self.assertEqual(len(result['roles']['read']['minimal_quorums']), 1716)
+        self.assertTrue(result['intersections']['read/write']['all_intersect'])
+
+    def test_small_oracle_cli_rejects_forged_family(self):
+        policy = ROOT / 'examples/shared.json'
+        cert = self.api.analyze(json.loads(policy.read_text()))
+        cert['roles']['read']['minimal_quorums'].pop()
+        cmd = [sys.executable, '-B', str(ROOT/'tests/oracle.py'), str(policy), '-']
+        run = subprocess.run(cmd, input=json.dumps(cert), capture_output=True, text=True)
+        self.assertNotEqual(run.returncode, 0)
+
     def test_cli_replay(self):
         policy = ROOT / 'examples/shared.json'
         run = subprocess.run([sys.executable,'-B',str(ROOT/'quorum.py'),'analyze',str(policy)], capture_output=True)
