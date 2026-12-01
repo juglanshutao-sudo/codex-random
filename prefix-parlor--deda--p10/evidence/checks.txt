@@ -2,13 +2,16 @@ test_bluff_only_resolves_after_challenge (__main__.Rules.test_bluff_only_resolve
 test_branch_value (__main__.Rules.test_branch_value) ... ok
 test_cap_and_alphabet (__main__.Rules.test_cap_and_alphabet) ... ok
 test_complete_match_and_receipt (__main__.Rules.test_complete_match_and_receipt) ... ok
+test_duo_bluff_and_unlisted_alternative (__main__.Rules.test_duo_bluff_and_unlisted_alternative) ... ok
 test_empty_and_invalid (__main__.Rules.test_empty_and_invalid) ... ok
 test_limited_memory (__main__.Rules.test_limited_memory) ... ok
 test_proof_success_and_failure (__main__.Rules.test_proof_success_and_failure) ... ok
+test_receipt_comparison (__main__.Rules.test_receipt_comparison) ... ok
+test_sealed_only_and_event_numbers (__main__.Rules.test_sealed_only_and_event_numbers) ... ok
 test_terminal_priority_and_floor (__main__.Rules.test_terminal_priority_and_floor) ... ok
 test_unfinished_proof_reload (__main__.Rules.test_unfinished_proof_reload) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.026s
+Ran 12 tests in 0.037s
 
 OK

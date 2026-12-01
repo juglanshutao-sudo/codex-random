@@ -29,6 +29,14 @@ python3 parlor.py --study cla
 | 任意时刻 | `save my game.json`、`quit` | 原子写下本桌动作或退出；未指定自动保存时请先保存 |
 | 查表 | `rules`、`help`、`table` | 规则、命令或重绘牌桌 |
 
+## 谁错估了 CLA？
+
+在任意封盘或终局输入 `compare`，可以看到某一步实际选择和可替代的字母。默认优先选双方判断不同、且公开词库存在更佳走法的一步。输入 `compare 1 4` 可精确选择第一轮回放里的第四条事件。步号包括落字、质疑、举证和结算；只有落字可比较。单人模式展示 Ada 与全库裁判各自的判断；双人模式只使用公开词树。
+
+在示例中，Ada 接 N 后以为玩家必须接 K 完成 CLANK，忽略了更短的 CLAN。接 S 会将 CLAS 留给玩家，此时 H、P、S 都立即成词，然而 Ada 的笔记本根本没有 CLAS 分支。示例线路是双方在相同词表内诚实续字的一种最优走法。质疑及虚张声势仍由玩家自行权衡。
+
+![重载收据后比较 N 和 S 两种选择](evidence/lesson-narrow.png)
+
 ## 可核查的裁判
 
 [馆藏词表](lexicon.txt) 由本项目自行选择、排列常见英文词，包含 2,537 个词条，其中 2,418 个达到门槛。它是公开有限词库，未收录的英语词无法举证。ASH 等三字母词可以经过。若当前片段已经成词，哪怕还可继续延长也立即判负。最长连续虚张声势为 32 手，随后必须质疑。局中可以自行翻看公开词表，双方可先约定是否采用开卷玩法。
@@ -39,10 +47,11 @@ Ada 按种子给词打分，约 42% 进入她的笔记本。她只在自己的�
 
 ```sh
 python3 test_parlor.py
+python3 verify_lesson.py
 python3 probe.py
 python3 parlor.py --replay examples/evening.json
 ```
 
 - [V0 的全部可达分叉](evidence/v0-tree.json) 与 [立项、参照及差距](docs/design.md)。
-- [四轮实际对局记录](evidence/evening-replay.txt)、[可携收据](examples/evening.json)、[37 列实机终端截图](evidence/pocket.png)、[规则校验](evidence/checks.txt) 与 [迭代记录](docs/iterations.md)。
+- [四轮实际对局记录](evidence/evening-replay.txt)、[可携收据](examples/evening.json)、[37 列实机终端截图](evidence/pocket.png)、[规则校验](evidence/checks.txt) 、[两本词树逐边验证与重载记录](evidence/v3-validation.txt) 与 [迭代记录](docs/iterations.md)。
 - 游戏代码、词库选择编排、文稿和本项目截图采用 [MIT 许可](LICENSE)。玩法参考 WordWrangle、Peter Theobald 和 Byrdseed 的公开说明，链接及实际查阅范围见立项文档。标准库外的工具仅用于截图，没有随成品分发。

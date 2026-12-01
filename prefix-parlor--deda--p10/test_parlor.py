@@ -86,4 +86,39 @@ class Rules(TestCase):
         g.input('fold')
         self.assertEqual(g.phase,'interval')
 
+    def test_receipt_comparison(self):
+        from lesson import comparison
+        g=load(Path(__file__).with_name('examples')/'evening.json')
+        actual=comparison(g,'1 4')
+        self.assertIn('PLAYED  +N   CLAN',actual)
+        self.assertIn('  Ada: writer can force a win.',actual)
+        self.assertIn('  House: writer loses immediately.',actual)
+        self.assertIn('ALTERNATIVE  +S   CLAS',actual)
+        self.assertIn('  Ada: no known word on this branch.',actual)
+        self.assertIn('  House: writer can force a win.',actual)
+        self.assertEqual(actual,comparison(g))
+        self.assertEqual(actual,comparison(Match.restore(g.record()),'1'))
+
+    def test_sealed_only_and_event_numbers(self):
+        from lesson import comparison
+        g=Match(426)
+        g.input('c')
+        with self.assertRaises(ValueError):comparison(g,'1 2')
+        g.input('a')
+        for invalid in ['0','-1','1 5','1 0','1 99','2','1 1 1','no']:
+            with self.assertRaises(ValueError):comparison(g,invalid)
+        g.input('next')
+        self.assertIn('ROUND 01  /  MOVE 04  /  Ada',comparison(g,'1 4'))
+        with self.assertRaises(ValueError):comparison(g,'2 1')
+
+    def test_duo_bluff_and_unlisted_alternative(self):
+        from lesson import comparison
+        g=Match(11,'duo')
+        for cmd in ['x','x','challenge','fold']:g.input(cmd)
+        lines=comparison(g,'1 2')
+        self.assertIn('No other listed continuation from this rack.',lines)
+        self.assertIn('  House: no known word on this branch.',lines)
+        self.assertFalse(any('Ada' in l for l in lines))
+
+
 if __name__=='__main__':main(verbosity=2)

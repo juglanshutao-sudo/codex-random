@@ -10,6 +10,7 @@ import tempfile
 import textwrap
 from pathlib import Path
 from engine import Match, HOUSE
+from lesson import comparison
 
 def save(game, path):
     path = Path(path).expanduser()
@@ -78,11 +79,11 @@ class Table:
     def width(self):
         return min(78, max(18, shutil.get_terminal_size((76,24)).columns-2))
 
-    def readout(self, lines):
+    def readout(self, lines, tone='0'):
         for line in lines:
             for part in textwrap.wrap(line, self.width, replace_whitespace=False,
                                       break_long_words=False, break_on_hyphens=False) or ['']:
-                print(part)
+                print(self.ink(part,tone))
 
     def show(self, game, message=''):
         width = self.width
@@ -121,10 +122,11 @@ class Table:
             line('prove WORD  /  fold    •    A wrong word costs the point.','1;38;5;215')
         elif game.phase == 'interval':
             line('Round sealed. Type replay to read its moves and verdict.')
-            line('next  /  replay  /  study PREFIX  /  save FILE','1;38;5;215')
+            line('next  /  replay  /  compare  /  study PREFIX  /  save FILE','1;38;5;215')
         else:
             line(f'{game.names[game.score.index(3)]} won the match. The receipt is ready.')
             line('replay all   Read every round and verdict.','1;38;5;215')
+            line('compare   Inspect a turning point.','1;38;5;215')
             line('save FILE  /  rematch  /  quit','1;38;5;215')
         if message:
             line(message, '1;38;5;213')
@@ -145,6 +147,7 @@ HELP = [
     'prove WORD give one word when challenged; fold concedes',
     'next       begin the next round',
     'replay     read this sealed round; replay N selects a round; replay all reads the full match after it ends',
+    'compare    inspect a sealed turning point; compare 1 4 selects round 1, replay move 4',
     'study PRE  compare continuations between rounds',
     'save FILE  write a portable receipt (replaces that path)',
     'rematch    fresh seed after a completed match',
@@ -193,6 +196,22 @@ def main():
         if cmd in ('quit','exit') and not arg:
             break
         try:
+            if cmd == 'compare':
+                lines = comparison(g,arg)
+                if ui.tty:
+                    print('\033[H\033[2J',end='')
+                print(ui.ink('P R E F I X   P A R L O R','1;38;5;223'))
+                print(ui.ink('Move comparison','38;5;109'))
+                for line in lines:
+                    if line.startswith(('PLAYED', 'ALTERNATIVE')):
+                        ui.readout([line], '1;38;5;222')
+                    elif line.startswith('ROUND'):
+                        ui.readout([line], '38;5;151')
+                    else:
+                        ui.readout([line])
+                print()
+                ui.readout(['table   Return to the match.'])
+                continue
             if cmd in ('help','rules','replay','study'):
                 if cmd in ('study','replay') and g.phase in ('play','proof'):
                     if cmd == 'study' or not arg or not arg.isdecimal() or int(arg)>=g.number:

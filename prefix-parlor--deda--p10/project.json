@@ -1,8 +1,25 @@
 {
-  "id":"20261201-deda2bae-P10","project_id":"20261201-deda2bae-P10","slot":"P10","batch_id":"20261201-deda2bae","name":"半词客厅","category":"B",
-  "user_action":"轮流加英文字母、虚张声势或质疑；提交词证，先得三分，再逐轮复盘。",
-  "mechanism":"有限词库裁判、终词剪枝、部分记忆词典树策略与确定性收据回放",
-  "entry":"parlor.py","run":"python3 parlor.py --seed 426","demo":"python3 parlor.py --replay examples/evening.json",
-  "verification":["python3 test_parlor.py","python3 probe.py","evidence/evening-replay.txt","evidence/table.png","evidence/pocket.png"],
-  "status":"V2-ready-for-independent-recheck"
+  "id": "20261201-deda2bae-P10",
+  "project_id": "20261201-deda2bae-P10",
+  "slot": "P10",
+  "batch_id": "20261201-deda2bae",
+  "name": "半词客厅",
+  "category": "B",
+  "user_action": "轮流加英文字母、虚张声势或质疑；提交词证，先得三分，再逐轮复盘。",
+  "mechanism": "有限词库裁判、终词剪枝、部分记忆词典树策略与确定性收据回放",
+  "entry": "parlor.py",
+  "run": "python3 parlor.py --seed 426",
+  "demo": "python3 parlor.py --replay examples/evening.json",
+  "verification": [
+    "python3 test_parlor.py",
+    "python3 probe.py",
+    "evidence/evening-replay.txt",
+    "evidence/table.png",
+    "evidence/pocket.png",
+    "python3 verify_lesson.py",
+    "evidence/v3-validation.txt",
+    "evidence/lesson.png",
+    "evidence/lesson-narrow.png"
+  ],
+  "status": "V3-ready-for-independent-recheck"
 }
