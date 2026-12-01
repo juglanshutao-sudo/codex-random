@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203e36"><title>Tidal Council · Blackwater Estuary</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="mast"><span class="seal" aria-hidden="true">≋</span><b>Estuary Field Office</b></div><nav><button id="guide">Field guide</button><button id="new" class="outlined">New season</button></nav></header>
+<main>
+<section class="heading"><div><div class="eyebrow"><i></i> Autumn migration</div><h1>Tidal Council</h1><p>Set the water gate to shelter as many birds as you can over eight tides.</p></div><div class="score"><span class="eyebrow">Birds sheltered</span><strong id="score">0</strong></div></section>
+<section class="board">
+<div class="atlas">
+  <div class="map" id="map" role="img" aria-label="Survey map of Blackwater Estuary showing the three habitats">
+    <div class="map-title"><span class="eyebrow">Reserve map</span><h2>Blackwater Estuary</h2></div>
+    <span class="north" aria-hidden="true">N<span>↑</span></span>
+    <span class="pin p0"><b>A</b> Mudflat</span><span class="pin p1"><b>B</b> Reed edge</span><span class="pin p2"><b>C</b> Open pool</span>
+    <div class="map-foot"><span id="water"></span><div class="scale">0 <i></i> 500 m</div></div>
+  </div>
+  <div class="atlas-foot"><span>Blackwater survey <b> / </b> Plot 07</span><span id="seed"></span></div>
+</div>
+<aside class="console" id="console">
+  <div class="c-head"><span class="eyebrow" id="watch"></span><div id="ticks" aria-hidden="true"></div></div>
+  <h2 id="panel-title">Work the sluice</h2><p id="instruction">Preview a gate setting before the flock lands.</p>
+  <div id="controls"><div class="gate-label"><b>Gate setting</b><span id="crew"></span></div>
+  <div class="gates" role="group" aria-label="Gate setting"><button data-gate="0">Drain</button><button data-gate="1">Balance</button><button data-gate="2">Retain</button></div>
+  <div class="projection"><span>Projected shelter</span><strong id="project"></strong></div>
+  <button class="primary" id="commit">Receive flock <span>→</span></button></div>
+  <div class="finished" id="finished" hidden><button id="replay" class="primary">Replay this season <span>↻</span></button></div>
+  <button id="history" class="text-button" hidden>View season log</button>
+</aside>
+</section>
+<section class="lower">
+<div><div class="section-head"><h2 id="flock-title">Incoming flocks</h2><span class="eyebrow" id="tide"></span></div><div id="flocks" class="flocks"></div></div>
+<div class="outlook"><div class="section-head"><h2 id="outlook-title">Next watch</h2></div><div id="forecast"></div></div>
+</section>
+<div class="feedback" id="feedback" role="status"></div>
+</main>
+<dialog id="dialog"><div class="dialog-head"><div class="eyebrow">Estuary field office</div><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+<script type="module" src="app.mjs"></script></body></html>
