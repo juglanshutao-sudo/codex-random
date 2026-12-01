@@ -41,7 +41,7 @@ python3 variant_folio.py audit examples/work-in-progress.xml --policy negative >
 ```sh
 python3 evidence/probe.py
 python3 -m unittest discover -s tests -v
-sha256sum -c evidence/v1.sha256
+sha256sum -c evidence/release.sha256
 ```
 
 [校勘方案与验收](evidence/plan.md) · [三项对照和历史样本来源](evidence/sources.md) · [真实样本矩阵](evidence/chaucer.tsv) · [可回查的 JSON](evidence/chaucer.json) · [阶段记录](evidence/iterations.md)。
