@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P06",
+  "slot": "P06",
+  "title": "Relation Rings",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-88bbedb1/P06/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 743,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "制图人员调试开放地图面边界",
+  "main_user_action": "制图人员调试开放地图面边界；OSM XML→GeoJSON 和未接边证据",
+  "core_mechanism": "按节点 ID 拼接无方向成员 way 成闭环，匹配 inner 外环，显式诊断分叉和不闭合",
+  "inputs_outputs": "OSM XML→GeoJSON 和未接边证据",
+  "distinct_from_related_projects": [
+    "与线路时间配准及等高线取样不同"
+  ],
+  "project_path": "projects/relation-rings--88bb--p06",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.127260+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "成员反向、孔洞归属；解析后验证拓扑"
+}

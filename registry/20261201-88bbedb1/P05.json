@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P05",
+  "slot": "P05",
+  "title": "Minor Planet Desk",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-88bbedb1/P05/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 742,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "小行星观测者复核观测夜报",
+  "main_user_action": "小行星观测者复核观测夜报；观测行→UTC、十进制度、轨迹表与质量诊断",
+  "core_mechanism": "解析 MPC 光学天测 80 列记录，将日的小数、赤经时分秒和有符号赤纬换算，按目标和台站分组输出轨迹与可追溯拒收行",
+  "inputs_outputs": "观测行→UTC、十进制度、轨迹表与质量诊断",
+  "distinct_from_related_projects": [
+    "FITS 字节与像素处理不涉及观测行归算"
+  ],
+  "project_path": "projects/minor-planet-desk--88bb--p05",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.127170+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "负零、跨日与舍入；官方示例独立数值校核"
+}

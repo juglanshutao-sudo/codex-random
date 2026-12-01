@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P08",
+  "slot": "P08",
+  "title": "Perforation Log",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-88bbedb1/P08/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 745,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "纸卷乐器档案人员读取实际钢琴纸卷扫描",
+  "main_user_action": "纸卷乐器档案人员读取实际钢琴纸卷扫描；纸卷栅格图与轨道校准→音符表和 MIDI",
+  "core_mechanism": "按校准轨道和走纸方向从图像测量穿孔首尾，合并分段扫描重叠，转为持续音事件及带轨道证据的 MIDI",
+  "inputs_outputs": "纸卷栅格图与轨道校准→音符表和 MIDI",
+  "distinct_from_related_projects": [
+    "旧项目把旋律输出纸卷，本项目读取扫描孔洞时长"
+  ],
+  "project_path": "projects/perforation-log--88bb--p08",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.127530+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "扫描极性、孔边缘与重复音；回读 MIDI"
+}

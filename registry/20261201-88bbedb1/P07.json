@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P07",
+  "slot": "P07",
+  "title": "Split Journal",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-88bbedb1/P07/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 744,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "记账人核对 QIF 拆分与跨账户调拨",
+  "main_user_action": "记账人核对 QIF 拆分与跨账户调拨；QIF 多账户文件→逐笔分摊与转账对账清单",
+  "core_mechanism": "解释分账户 QIF 拆分的类别/金额归属，把转账对手分录进行一对一匹配，标示金额不守恒和歧义",
+  "inputs_outputs": "QIF 多账户文件→逐笔分摊与转账对账清单",
+  "distinct_from_related_projects": [
+    "其他团队处理 OFX 更正链，本项目核对 QIF 拆分总额及双侧调拨"
+  ],
+  "project_path": "projects/split-journal--88bb--p07",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.127381+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "负数拆分、多个等额对手；守恒及歧义实例"
+}

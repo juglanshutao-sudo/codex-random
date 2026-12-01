@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P12",
+  "slot": "P12",
+  "title": "Keyhand Reader",
+  "category": "E",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-88bbedb1/P12/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 749,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "电码爱好者训练识别自己的手键节奏",
+  "main_user_action": "电码爱好者训练识别自己的手键节奏；时长训练档、未见键迹→候选文本和逐段归因",
+  "core_mechanism": "从标注的按下与松开时长学习点划和字间停顿分布，以词典约束解码未见节奏并输出置信和人工订正",
+  "inputs_outputs": "时长训练档、未见键迹→候选文本和逐段归因",
+  "distinct_from_related_projects": [
+    "不处理音高及调律，学习手键持续时间"
+  ],
+  "project_path": "projects/keyhand-reader--88bb--p12",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.127955+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "速度变化、样本泄漏；按完整发送记录留出"
+}

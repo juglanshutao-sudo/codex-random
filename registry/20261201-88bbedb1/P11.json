@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P11",
+  "slot": "P11",
+  "title": "Pleat Score",
+  "category": "D",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-88bbedb1/P11/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 748,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "手风琴修谱者编写可奏风箱练习",
+  "main_user_action": "手风琴修谱者编写可奏风箱练习；旋律与按钮布局→推拉指法和无解定位",
+  "core_mechanism": "优化双向异音琴的推拉和钮位序列，受可用气量、换向和指距约束，输出分段练习谱",
+  "inputs_outputs": "旋律与按钮布局→推拉指法和无解定位",
+  "distinct_from_related_projects": [
+    "弦乐指法没有风向与气量状态"
+  ],
+  "project_path": "projects/pleat-score--88bb--p11",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.127836+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "气量边界、多解；小谱穷举"
+}

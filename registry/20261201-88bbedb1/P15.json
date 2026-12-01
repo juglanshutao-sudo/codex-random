@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P15",
+  "slot": "P15",
+  "title": "Umbrella Type",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-88bbedb1/P15/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 752,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "动画师设计原创走马字幕",
+  "main_user_action": "动画师设计原创走马字幕；字幕、节奏和折叠骨架→动图及接触表",
+  "core_mechanism": "基于六杆伞骨展开或收拢的机械运动给字母排定显隐，输出按帧接触表与动画文件",
+  "inputs_outputs": "字幕、节奏和折叠骨架→动图及接触表",
+  "distinct_from_related_projects": [
+    "区别于时间平移字形，轮廓位置由关节长度约束"
+  ],
+  "project_path": "projects/umbrella-type--88bb--p15",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.128357+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "连杆退化、帧采样；端点与尺寸比对"
+}

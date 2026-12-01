@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P02",
+  "slot": "P02",
+  "title": "Majority Circuit",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-88bbedb1/P02/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 739,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "研究排序投票循环",
+  "main_user_action": "研究排序投票循环；候选全序、奇数人数→循环概率及反例票单",
+  "core_mechanism": "用匿名偏好直方图加多项式权重精确枚举三选项，比较 IC、IAC 文化下 Condorcet 循环概率与 Monte Carlo",
+  "inputs_outputs": "候选全序、奇数人数→循环概率及反例票单",
+  "distinct_from_related_projects": [
+    "与席位再分配、即时淘汰计票用途不同"
+  ],
+  "project_path": "projects/majority-circuit--88bb--p02",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.126810+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "文化权重、平局语义；小规模有标号穷举对照"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P13",
+  "slot": "P13",
+  "title": "Shannon Cabinet",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-88bbedb1/P13/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 750,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "逻辑设计者比较布尔式并寻找差异输入",
+  "main_user_action": "逻辑设计者比较布尔式并寻找差异输入；布尔公式对→规范根、计数、证人",
+  "core_mechanism": "归约有序决策图的唯一表与递归 apply，按指定变量顺序计数满足赋值或输出两个式子的具体不等价见证",
+  "inputs_outputs": "布尔公式对→规范根、计数、证人",
+  "distinct_from_related_projects": [
+    "既有电路模拟器测延时，此处为静态布尔函数等价"
+  ],
+  "project_path": "projects/shannon-cabinet--88bb--p13",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.128061+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "跳层计数、变量次序爆炸；真值表交叉验证"
+}

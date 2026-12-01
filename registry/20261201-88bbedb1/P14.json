@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-88bbedb1",
+  "project_id": "20261201-88bbedb1-P14",
+  "slot": "P14",
+  "title": "Tally Transducer",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-88bbedb1/P14/1",
+  "transaction_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "attempt_id": "f1315014-76f5-4bca-8cd8-17d58bc01c52",
+  "claim_sequence": 751,
+  "based_on_coordination_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "purpose": "开发者调试带权字符串距离与变换",
+  "main_user_action": "开发者调试带权字符串距离与变换；带权弧与输入词→最优转写和弧证人",
+  "core_mechanism": "用 tropical 半环带权有穷转导器求给定输入的最低代价输出，返回对齐弧迹，检查等代价歧义及 epsilon 循环",
+  "inputs_outputs": "带权弧与输入词→最优转写和弧证人",
+  "distinct_from_related_projects": [
+    "既有有限状态转导器做组合诊断，本作在有输入空边及竞争代价时求输出及最优歧义"
+  ],
+  "project_path": "projects/tally-transducer--88bb--p14",
+  "work_branch": "lab/20261201-88bbedb1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:14.128256+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 核心验证",
+  "risks_and_validation": "零权循环、等价输出去重；小图枚举对拍"
+}
