@@ -1,4 +1,4 @@
-"""Throwaway four-cell probe, before adding a parser, index, CLI or cache."""
+"""Throwaway three-cell probe, before adding a parser, index, CLI or cache."""
 import json
 
 

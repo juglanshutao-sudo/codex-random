@@ -66,6 +66,17 @@ function reason(trick,trump) {
   const top=trick.cards.find(a=>a.seat===trick.winner).card;
   return top[0]===trump && top[0]!==trick.cards[0].card[0] ? '将吃' : '同花最大';
 }
+function firstLoss() {
+  let state=createState(record.board);
+  for(const [index,action] of record.actions.entries()){
+    if(state.turn%2===0){
+      const options=choices(state);
+      if(options[action.card]<Math.max(...Object.values(options))) return index;
+    }
+    state=play(state,action.card);
+  }
+  return -1;
+}
 function render() {
   const b=record.board,n=cursor??record.actions.length;
   const s=replay(b,record.actions.slice(0,n)), complete=s.tricks.length===3;
@@ -74,7 +85,7 @@ function render() {
   $('title').textContent=activeDeal?.name??'自定义残局';
   $('strain').textContent=b.trump==='N'?'NT · 无将':symbols[b.trump]+' '+suitName[b.trump]+'将';
   $('counter').textContent='第 '+Math.min(3,s.tricks.length+1)+' / 3 墩';
-  $('score').textContent=s.won;$('target').textContent=b.target;
+  $('score').textContent=s.won;$('target').textContent=b.target;$('goal').textContent='南北目标 '+b.target+' 墩';
   $('table').replaceChildren(...seats.map((_,i)=>buildSeat(s,i,live)));
   const mid=document.createElement('div');mid.className='middle';
   const table=s.table.length?s.table:last?.cards;
@@ -95,6 +106,7 @@ function render() {
   $('review').textContent=live?'逐着复盘':'返回实战';$('review').disabled=!record.actions.length;
   $('replaybox').hidden=live;
   if(!live){
+    $('mistake').hidden=firstLoss()<0;
     $('cursor').max=record.actions.length;$('cursor').value=n;
     $('next').disabled=n>=record.actions.length;$('prev').disabled=n===0;
     $('branch').disabled=complete||s.turn%2===1||n>=record.actions.length;
@@ -110,6 +122,7 @@ $('puzzles').onchange=()=>{newDeal(deals.find(d=>d.number===$('puzzles').value))
 $('restart').onclick=()=>{install({...record,actions:[]});defend();finishAction();};
 function reviewAt(n){cursor=n;hints=false;finishAction();}
 $('review').onclick=()=>{reviewAt(cursor===null?0:null);if(cursor!==null)$('replaybox').scrollIntoView({block:'nearest'});};
+$('mistake').onclick=()=>{const loss=firstLoss();if(loss>=0)reviewAt(loss);};
 $('prev').onclick=()=>reviewAt(Math.max(0,cursor-1));
 $('next').onclick=()=>reviewAt(Math.min(record.actions.length,cursor+1));
 $('cursor').oninput=()=>reviewAt(Number($('cursor').value));

@@ -18,6 +18,11 @@ function renderTime() {
   render($('paper'),score,paths,elapsed,elapsed<DURATION);
   $('time').value=elapsed;
   $('clock').textContent=elapsed.toFixed(1)+' / 72 s';
+  const beat=Math.min(BEATS-1,Math.floor(elapsed*BEATS/DURATION));
+  const finished=elapsed>=DURATION;
+  $('transport-state').textContent=finished?'全稿已呈现':('第 '+String(beat+1).padStart(2,'0')+' 段 · '+(score.gate[beat]?'触纸书写':'抬笔经过'));
+  $('ink-state').textContent=score.gate.filter(Boolean).length*DURATION/BEATS+' 秒触纸 / '+DURATION+' 秒';
+  [...$('beats').children].forEach((b,i)=>b.classList.toggle('is-current',!finished && i===beat));
   $('play').textContent=playing?'Ⅱ 暂停':elapsed>0 && elapsed<DURATION?'▷ 继续':'▷ 复演';
 }
 function stop() { playing=false;cancelAnimationFrame(frame); }

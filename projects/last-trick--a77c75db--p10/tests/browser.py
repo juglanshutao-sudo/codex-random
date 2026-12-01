@@ -71,6 +71,8 @@ def run():
         assert desktop.locator('#status').inner_text()=='未达目标 · 南北取得 1 墩'
         save(desktop,'trump-loss')
         desktop.locator('#review').click()
+        desktop.locator('#next').click()
+        desktop.locator('#mistake').click()
         assert '少保 2 墩' in desktop.locator('#analysis').inner_text()
         desktop.screenshot(path=OUT/'review.png',full_page=True)
         desktop.reload()

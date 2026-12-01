@@ -84,6 +84,14 @@ def run():
         assert page.locator('#time').input_value()=='0'
         page.keyboard.press('End')
         assert same_plate(page)==final
+        page.locator('#time').evaluate('''el=>{el.value=13;el.dispatchEvent(new Event('input'))}''')
+        assert '抬笔经过' in page.locator('#transport-state').inner_text()
+        page.screenshot(path=EVIDENCE/'pen-up.png',full_page=True)
+        # Replay from 71.2 s to the exact final canvas using real animation frames.
+        page.locator('#time').evaluate('''el=>{el.value=71.2;el.dispatchEvent(new Event('input'))}''')
+        page.locator('#play').click()
+        page.wait_for_function("document.querySelector('#time').value==='72'")
+        assert same_plate(page)==final
         edited=Path(temp)/'edited.json'
         pull(page,'#save',edited)
         content=json.loads(edited.read_text())
@@ -99,7 +107,7 @@ def run():
         assert same_plate(page)==final
         evidence['desktop']={'viewport':[1440,1000],'png_bytes':len(png),'png_dimensions':[3000,2100],
             'default_canvas_sha256':initial,'edited_canvas_sha256':final,'sample_changed':True,
-            'pause_and_resume':True,'scrub_home_end':True,'refresh_and_file_reopen_identical':True,
+            'pause_and_resume':True,'pen_up_at_13s':True,'replay_endpoint_identical':True,'scrub_home_end':True,'refresh_and_file_reopen_identical':True,
             'invalid_file_preserved_score':True,'errors':errors}
         mobile=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,
                                     device_scale_factor=1,reduced_motion='reduce')

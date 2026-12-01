@@ -44,3 +44,13 @@ test('each plate starts and ends on the analytic trajectory on the score grid',(
   assert.deepEqual(point({...s,offset:0},3,0),point({...s,offset:0},3,1));
   assert.equal(DURATION/BEATS,6);
 });
+test('sampled extreme frequency/damping settings stay below 0.31 units chord error',()=>{
+  for(const fx of [.25,1.5]) for(const fy of [.25,1.5])
+    for(const d of [0,.04]) for(const phase of [0,90,180]) {
+      const score={...PRESETS[0],fx,fy,dx:d,dy:d,phase};
+      for(let i=0;i<RATE*2;i++) {
+        const a=point(score,i/RATE,1),b=point(score,(i+1)/RATE,1),m=point(score,(i+.5)/RATE,1);
+        assert.ok(Math.hypot((a[0]+b[0])/2-m[0],(a[1]+b[1])/2-m[1])<.31);
+      }
+    }
+});

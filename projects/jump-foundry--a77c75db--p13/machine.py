@@ -73,8 +73,6 @@ def execute(data, limit=10000, *, trace=True):
     pc = acc = 0
     output, history = [], []
     for count in range(1, limit + 1):
-        if pc not in instructions:
-            raise MachineError(f"execution fell off image at byte {pc}")
         ins = instructions[pc]
         before = acc
         next_pc = pc + ins.size
@@ -93,5 +91,7 @@ def execute(data, limit=10000, *, trace=True):
             history.append(Step(pc, ins.name, before, acc, next_pc))
         if next_pc is None:
             return Result(acc, output, count, history)
+        if next_pc == len(data):
+            raise MachineError(f"execution fell off image at byte {next_pc}")
         pc = next_pc
     raise MachineError(f"step limit {limit} reached at byte {pc}")
