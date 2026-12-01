@@ -52,6 +52,15 @@ class CliTests(unittest.TestCase):
         return subprocess.run([sys.executable, "-B", "smil_clock.py", *args], cwd=HERE,
                               capture_output=True, text=True)
 
+    def test_unknown_xml_encoding_is_input_error(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'unknown.smil'
+            path.write_bytes(b'<?xml version="1.0" encoding="unknown-codec"?><smil><body/></smil>')
+            result = self.run_cli('ledger', str(path))
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, '')
+            self.assertNotIn('Traceback', result.stderr)
+
     def test_demo_evidence(self):
         cases = [("ledger", ["ledger"]), ("seek", ["seek", "2"]),
                  ("locate", ["locate", "examples/media/reader A.mp3", "11.5"])]

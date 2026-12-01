@@ -133,7 +133,7 @@ def compile_book(documents):
     for document in documents:
         try:
             items.extend(read_document(document))
-        except (ET.ParseError, ValueError) as exc:
+        except (ET.ParseError, ValueError, LookupError) as exc:
             raise ValueError(f"{document}: {exc}") from exc
     return Timeline(items)
 
