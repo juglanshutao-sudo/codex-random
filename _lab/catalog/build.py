@@ -1,72 +1,88 @@
-"""Rebuild the Markdown and JSON catalog from tracked project roots.
-
-Run from anywhere inside the checkout after staging project metadata.
-Legacy entries use their own README and its blob identity. No existing work
-is relabelled as having passed the v3 review protocol.
-"""
+"""Rebuild the lab catalogue from project records and legacy README introductions."""
+import argparse
+import hashlib
 import json
-import subprocess
+import re
 from pathlib import Path
+from urllib.parse import quote
 
-ROOT = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
-OUT = Path(__file__).resolve().parent
-
-
-def git(*args):
-    return subprocess.check_output(["git", "-C", ROOT, *args])
-
-
-def summary(lines):
-    for line in lines:
-        value = line.strip().strip("*").strip()
-        if value and not value.startswith(("#", "![", "[", "|", "<", "`", "---", ">")):
-            return value
-    return ""
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+CATEGORIES = dict(A='视觉与交互作品', B='完整游戏', C='实用独立软件', D='创作工具',
+                  E='AI 工作流', F='工程与科研', G='基础系统')
 
 
-def render():
-    blobs = {}
-    for record in git("ls-files", "-s", "-z").decode().split("\0"):
-        if record:
-            info, path = record.split("\t", 1)
-            blobs[path] = info.split()[1]
-    metadata = {str(Path(p).parent) for p in blobs if p.endswith("/project.json") and not p.startswith(("_", "."))}
-    roots = sorted(metadata | {
-        p.split("/")[0] for p in blobs if "/" in p and not p.startswith(("_", "."))
-        and not any(m.startswith(p.split("/")[0] + "/") for m in metadata)
-    })
-    entries = []
-    for name in roots:
-        doc, meta = f"{name}/README.md", f"{name}/project.json"
-        if meta in blobs:
-            data = json.loads(git("show", f":{meta}"))
-            data.update(path=name, metadata_blob=blobs[meta], source=meta)
-            data.setdefault("title", data.get("name", name))
-            data.setdefault("purpose", data.get("summary", data.get("core_mechanism", "")))
-        elif doc in blobs:
-            lines = git("show", f":{doc}").decode().splitlines()
-            title = next((line.lstrip("# ").strip() for line in lines if line.startswith("# ")), name)
-            data = dict(path=name, title=title, purpose=summary(lines), category="历史作品", status="历史记录", source=doc, metadata_blob=blobs[doc])
+def digest(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def legacy(directory, source):
+    lines = source.read_text(encoding='utf-8').splitlines()
+    title = next((s[2:] for s in lines if s.startswith('# ')), directory.name)
+    body = next((s for s in lines[1:] if len(s.strip()) >= 18
+                 and not s.lstrip().startswith(('#', '[', '!', '|', '<', '`', '- ', '**['))), '')
+    return dict(title=title, summary=body, category='历史', status='历史收录',
+                source=source.relative_to(ROOT).as_posix(), source_sha256=digest(source))
+
+
+def records():
+    output = []
+    for directory in sorted(ROOT.iterdir()):
+        if not directory.is_dir() or directory.name.startswith(('.', '_')):
+            continue
+        meta = directory / 'project.json'
+        readme = directory / 'README.md'
+        if meta.exists():
+            data = json.loads(meta.read_text())
+            row = dict(title=data.get('title') or data.get('name') or directory.name,
+                       summary=data.get('core_mechanism') or data.get('summary') or '',
+                       category=data.get('category') or '其他', status=data.get('status') or '见项目',
+                       source=meta.relative_to(ROOT).as_posix(), source_sha256=digest(meta))
+            for key in ('project_id','version','review','demo','run','batch_id'):
+                if key in data:
+                    row[key] = data[key]
+        elif readme.is_file():
+            row = legacy(directory, readme)
         else:
-            data = dict(path=name, title=name, purpose="目录可供查看", category="历史作品", status="未分类", source=name)
-        entries.append(data)
-    (OUT / "index.json").write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n")
-    lines = ["# 实验室作品索引", "", "按类别浏览，或在本页检索用途、机制和项目名。历史作品链接到各自的原始说明。", ""]
-    for category in sorted({e.get("category","未分类") for e in entries}):
-        lines.extend([f"## {category}", ""])
-        for e in entries:
-            if e.get("category","未分类") != category:
-                continue
-            title, path = e.get("title", e["path"]), e["path"]
-            desc = str(e.get("purpose","")).replace("\n"," ")
-            links = []
-            for key, label in (("demo","演示"),("review","评审"),("evidence","验证")):
-                if isinstance(e.get(key),str) and e[key]:
-                    links.append(f'[{label}](../../{path}/{e[key]})')
-            lines.extend([f'- [{title}](../../{path}/) · {e.get("status","未分类")}　{desc} {" · ".join(links)}'.rstrip(), ""])
-    (OUT / "README.md").write_text("\n".join(lines))
-    return len(entries)
+            continue
+        row['path'] = directory.name
+        output.append(row)
+    return output
 
 
-if __name__ == "__main__":
-    print(f"Indexed {render()} project roots")
+def render(rows):
+    lines = ['# 实验室作品索引', '',
+             '按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。', '']
+    for key in [*CATEGORIES, *sorted({str(r['category']) for r in rows} - set(CATEGORIES))]:
+        group = [r for r in rows if r['category'] == key]
+        if not group:
+            continue
+        lines.extend([f"## {CATEGORIES.get(key, key)}（{len(group)}）", ''])
+        for row in group:
+            link = '../../' + quote(row['path']) + '/'
+            summary = ' '.join(str(row['summary']).split())
+            summary = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', summary)
+            text = f"- [{row['title']}]({link}) · {row['status']}。{summary}"
+            for field, label in [('demo','体验'),('review','审查')]:
+                if isinstance(row.get(field),str) and row[field]:
+                    text += f" [{label}]({link}{quote(row[field])})"
+            lines.append(text)
+        lines.append('')
+    return {HERE/'README.md': '\n'.join(lines).rstrip()+'\n',
+            HERE/'projects.json': json.dumps(rows, ensure_ascii=False, indent=2)+'\n'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check',action='store_true',help='signal missing or stale output')
+    check = parser.parse_args().check
+    for path, result in render(records()).items():
+        if check:
+            if not path.exists() or result != path.read_text():
+                raise SystemExit(f'Index needs rebuilding: {path.name}')
+        else:
+            path.write_text(result)
+
+
+if __name__ == '__main__':
+    main()
