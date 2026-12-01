@@ -15,6 +15,17 @@ python3 -m unittest discover -s tests -v
 
 第一条重建 wwPDB 钠离子化学组分的三个循环（7、2、2 行）。第二条可作为审核附件保存、重开。第三条返回 1，第 5 行第二条记录缺少列 `_c`，第 7 行重用了不区分大小写的标签。补上缺值（值确实未知可用裸写的 `?`）并修正标签后，再运行同一命令。成功返回 0，语法或数据文件范围诊断返回 1，输入路径或参数错误返回 2。输出走标准输出。
 
+## 导出一列作复核附件
+
+```sh
+python3 star_ledger.py samples/survey.cif --column surveys _atom_site_note > note-audit.json
+python3 star_ledger.py samples/NA.cif --column NA _pdbx_chem_comp_descriptor.descriptor
+```
+
+指定数据块的名称（不含 `data_`）和环表标签，大小写自由。输出保留原始范围、逐格书写原文 `source_text`、解界定符后的 `cell.value`、行号和文件摘要。例如，示例中第二格原文含两个列首分号，第三格的原文是 `'.'`，可直接与未知值或不适用标记区别。[保存的核对列](evidence/column.json)
+
+残缺行也占一个位置。该列尚无值时 `cell` 为 null、`partial_row` 为 true；这与 CIF 中实际写了 `?` 不同。输出仍包含整份文件的诊断，返回 1。选择缺失、重名或标量标签时会指出原因并返回 2。选择只控制导出范围，目前会解析整个输入。
+
 ## 怎样从格回到原文
 
 以 `survey.cif` 的第一张表为例。第二行、第二列从文件第 7 行第 1 列到第 9 行第 2 列，单元格包含一个换行和两个缩进空格。值的一部分和下一格 `?` 位于不同的物理行。JSON 的 `blocks[].items[]` 按源序保留标量与表。表的 `columns` 与每行位置一一对应，`partial_row` 单放最后未凑齐的行。每格包含：

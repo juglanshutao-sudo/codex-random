@@ -1,4 +1,6 @@
+import codecs
 import json
+import tempfile
 from pathlib import Path
 import subprocess
 import sys
@@ -53,6 +55,22 @@ class LedgerTests(unittest.TestCase):
     def test_cif2_and_empty(self):
         self.assertEqual(Document(b"#\\#CIF_2.0\ndata_new").parse().diagnostics[0]["code"], "unsupported-version")
         self.assertEqual(Document(b"# only comment").parse().diagnostics, [])
+
+    def test_cli_cif2_marker_boundary_and_bom(self):
+        marker = b"#\\#CIF_2.0"
+        for prefix, code in [(marker + b"draft", 0), (codecs.BOM_UTF8 + marker, 1), (marker, 1)]:
+            with self.subTest(prefix=prefix), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "input.cif"
+                path.write_bytes(prefix + b"\ndata_one\n_x 7")
+                p = subprocess.run([sys.executable, ROOT / "star_ledger.py", path, "--json"],
+                                   capture_output=True, text=True)
+                data = json.loads(p.stdout)
+                self.assertEqual(p.returncode, code)
+                if code:
+                    self.assertEqual([d["code"] for d in data["diagnostics"]], ["unsupported-version"])
+                    self.assertEqual(data["blocks"], [])
+                else:
+                    self.assertEqual(data["blocks"][0]["items"][0]["cell"]["value"], "7")
 
     def test_cli_real_damaged_and_unreadable(self):
         for name, expected in [("NA.cif", 0), ("damaged.cif", 1), ("absent.cif", 2)]:
