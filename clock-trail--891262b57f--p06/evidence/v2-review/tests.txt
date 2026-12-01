@@ -1,0 +1,16 @@
+test_public_batch (test_clocktrail.CLI.test_public_batch) ... ok
+test_repeated_gpx_keeps_conflict (test_clocktrail.CLI.test_repeated_gpx_keeps_conflict) ... ok
+test_validation_leaves_no_partial_result (test_clocktrail.CLI.test_validation_leaves_no_partial_result) ... ok
+test_ambiguous_half_turn (test_clocktrail.TimeAndTrack.test_ambiguous_half_turn) ... ok
+test_anchors_piecewise (test_clocktrail.TimeAndTrack.test_anchors_piecewise) ... ok
+test_bad_anchor_session (test_clocktrail.TimeAndTrack.test_bad_anchor_session) ... ok
+test_explicit_zone_and_subseconds (test_clocktrail.TimeAndTrack.test_explicit_zone_and_subseconds) ... ok
+test_gap_and_missing_fix (test_clocktrail.TimeAndTrack.test_gap_and_missing_fix) ... ok
+test_reject_corrupt_track (test_clocktrail.TimeAndTrack.test_reject_corrupt_track) ... ok
+test_single_anchor_horizon_closed (test_clocktrail.TimeAndTrack.test_single_anchor_horizon_closed) ... ok
+test_fractional_and_integral_singleton_with_metadata_collision (test_review.ReviewRegression.test_fractional_and_integral_singleton_with_metadata_collision) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.467s
+
+OK

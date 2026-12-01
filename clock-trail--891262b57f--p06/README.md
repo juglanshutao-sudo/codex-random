@@ -8,7 +8,7 @@
 
 ```bash
 python3 -B clocktrail.py --photos samples/photos.csv --anchors samples/anchors.csv --gpx samples/transect.gpx --out run-01
-python3 -B -m unittest -v test_clocktrail
+python3 -B -m unittest -v
 python3 -B experiments/v0.py
 ```
 
@@ -18,7 +18,7 @@ python3 -B experiments/v0.py
 
 ## 输入约定
 
-CSV 采用 UTF-8、逗号分隔、有表头，可带 BOM。保留额外列，程序仅提取下列必填字段。
+CSV 采用 UTF-8、逗号分隔、有表头，可带 BOM。照片表额外列按原始字符串透传到 review.csv 及定位成功项的 GeoJSON properties；如列名与结果字段重名，依次添加 photo. 前缀直至唯一。quality.json 的 photo_metadata_columns 保存原名到输出名的映射。锚点额外列保存在对应锚点的 metadata。
 
 | 文件 | 必填列 | 填写方法 |
 |---|---|---|
@@ -32,8 +32,9 @@ CSV 采用 UTF-8、逗号分隔、有表头，可带 BOM。保留额外列，程
 
 1. 使用会话固定偏移把相机读数换算成名义 UTC。多锚点时，在前后相邻锚点间按相机经过时间的比例插值参考 UTC；区间外送回人工复核。若区间内相机经过 600 秒而参考钟经过 600.12 秒，斜率偏差为 +200 ppm。复核表的 `offset_s` 是该张照片的修正秒数，`drift_ppm` 是所用区间的率差。正修正表示真实 UTC 较名义时刻晚。
 2. 按相同比例加权两个锚点的误差界，向上取整至微秒。单锚点采用常量偏移，并把“距锚点秒数 × 漂移界 ppm / 10⁶”加到锚点误差。默认单锚点最多支持 21600 秒，漂移界取 100 ppm。用 `--single-max-age` 和 `--single-drift-ppm` 指定有现场依据的值。多锚点结论依赖区间内线性走时和填报的界限。快门分辨率、读表延迟、温度和中途调时需要归档者据实考虑。
-3. 保留 GPX 的设备、轨和段。两个有效点相距超过 `--max-gap` 秒（默认 60）就新开一段；缺失时间或无定位信号的点也断开。单点只覆盖其自身时刻。从不在两个独立段间补线。
-4. 以修正时间为中心检查整个时间界限。仅当它完整落入唯一一个连续段、也不接触其他段时才给出坐标。精确时刻命中原点直接采用该点。其他时刻按纬度和最短方向经度线性插值，正好差 180° 的两端经度无法确定短方向。两端位置间的弯道、停车、GPS 多径均会造成偏差。时间界限和采样间隔均不能换算为绝对定位精度。
+3. 校正 UTC 的插值中心在内部按有理数计算。输出 corrected_utc 四舍六入五成双到整微秒，utc_remainder_us 保留与精确值的差（单位微秒，例如 1/2）。轨段覆盖判定使用精确中心。
+4. 保留 GPX 的设备、轨和段。两个有效点相距超过 `--max-gap` 秒（默认 60）就新开一段；缺失时间或无定位信号的点也断开。单点只覆盖其自身时刻。从不在两个独立段间补线。
+5. 以修正时间为中心检查整个时间界限。仅当它完整落入唯一一个连续段、也不接触其他段时才给出坐标。精确时刻命中原点直接采用该点。其他时刻按纬度和最短方向经度线性插值，正好差 180° 的两端经度无法确定短方向。两端位置间的弯道、停车、GPS 多径均会造成偏差。时间界限和采样间隔均不能换算为绝对定位精度。
 
 ## 交接和复核
 
@@ -44,6 +45,7 @@ CSV 采用 UTF-8、逗号分隔、有表头，可带 BOM。保留额外列，程
 | no_track_support | 照片的时间窗与任何连续段都不相交。查看 quality.json 的各段起止时刻与 split_counts。 |
 | multiple_tracks | 时间窗与多个段接触。用 candidates 找到记录器及轨段，核对交接记录。 |
 | clock_window_crosses_edge | 时间窗只有部分落入唯一候选段，检查起停时刻和误差。 |
+| clock_contradicted | 独立校时观测与该区间的时钟模型冲突。用 failed_checks 的 ID 查 quality.json；核对参考钟和会话后重新归档。 |
 | ambiguous_longitude | 端点经度正好相差 180°，需要更多轨迹点才能选定方向。 |
 
 `quality.json` 还保留输入文件名、SHA-256、阈值、校时点、每条轨段名称与起止。段号 gpx1/t1/s2/r1 分别表示第 1 个 GPX、第 1 条轨、第 2 个原始段、第 1 个有效连续段。所有编号从 1 开始。文件错误返回码 2，逐张复核状态仍属于正常运行。生成的三个文件在计算完成后一起发布，已有输出目录会得到拒绝。撤回一次导出只需移走该次输出目录。源文件只读。
@@ -58,8 +60,25 @@ CSV 采用 UTF-8、逗号分隔、有表头，可带 BOM。保留额外列，程
 | [ExifTool · Geosync](https://github.com/exiftool/exiftool/blob/master/html/geotag.html) | 多同步点按分段线性模型校正，文档明确包含外推。 | 借鉴相邻锚点校时。多个锚点之外保留待复核状态。 |
 | [GPSBabel · track filter](https://www.gpsbabel.org/htmldoc-development/filter_track.html) | split 可按相邻点时间差分段，seg2trk 可保存原段边界，merge 可合并点。 | 把原段、新分段与文件序号一起保存，重叠进入复核单。 |
 
-2026-12-01 核对上述三个上游项目手册。实现、样例、实验与测试由本项目独立编写，无第三方代码或数据拷贝，无地图服务或网络运行依赖。本项目代码和原创样例采用 [MIT 许可](LICENSE)。使用其他来源轨迹或照片时需要另核其授权。
+2026-12-01 核对上述三个上游项目手册。实现、实验、测试和巡查模拟样例由本项目独立编写，运行无地图服务或网络依赖。Ashland 轨迹点取自 TopoGrafix 公开观测，出处、筛选和许可边界见 [数据记录](samples/ashland/ORIGIN.md)。本项目代码和原创样例采用 [MIT 许可](LICENSE)。使用其他来源轨迹或照片时需要另核其授权。
 
 ## 验收记录
 
 V0 中首锚点常量法在构造中点错 0.5 秒，直接平均经度错半圈。V1 端到端测试覆盖三份交付物、整数和亚秒、跨日期、断段、多设备冲突、无校准、固定偏移、不可插值时间、重复导出与源文件哈希。[阶段记录](STAGES.md) · [V0 原始值](evidence/v0.json) · [V1 实测日志](evidence/v1-tests.txt)
+
+
+## 带独立校时观测的归档
+
+可选参数 `--clock-checks` 接受 UTF-8 CSV，必填列为 check_id、camera、session、local、utc、bound_s。当地读数和参考钟 UTC 的写法与锚点一致。检验表独立于拟合表；ID 或同会话时间重复、或与拟合锚点复用同一时间会令整批返回 2。quality.json 的 clock_checks 逐条给出预测时刻、残差（预测减参考）、两项误差界之和以及判定。
+
+当残差绝对值超过模型界与参考界之和，两锚点之间的对应开区间停止产出坐标。单锚点会话在发生矛盾后，除锚点自身的直接观测时刻外全部送回复核。边界相等算一致。无支持区间和未知相机会话在质量报告中列明。检验点稀疏时，其他区间仍可能有未经观测的异常。
+
+在项目根执行以下命令，两次输出均使用新路径：
+
+```bash
+python3 -B clocktrail.py --photos samples/ashland/photos.csv --anchors samples/ashland/anchors.csv --gpx samples/ashland/support.gpx --clock-checks samples/ashland/checks.csv --out ashland-pass
+python3 -B experiments/score_ashland.py ashland-pass
+python3 -B clocktrail.py --photos samples/ashland/photos.csv --anchors samples/ashland/anchors.csv --gpx samples/ashland/support.gpx --clock-checks samples/ashland/checks-contradiction.csv --out ashland-flagged
+```
+
+实录活动轨迹来自 2002 年的一场山地自行车赛。9 个支撑点用于计算，另 8 个 GPS 点用于比较。相机抄录表及校时观测完全模拟。插值相对留出 GPS 点的中位偏差为 5.764 米，最大 16.962 米。模拟读钟对照下 8 张获得坐标，给第二个检验观测加 3 秒后，4 张获坐标、4 张因该区间矛盾待复核。[真实轨迹的来源和选点](samples/ashland/ORIGIN.md) · [正对照输出](evidence/v3-ashland/quality.json) · [局部矛盾复核表](evidence/v3-contradiction/review.csv) · [逐点误差](evidence/v3-distance.json) · [14 项测试](evidence/v3-tests.txt)

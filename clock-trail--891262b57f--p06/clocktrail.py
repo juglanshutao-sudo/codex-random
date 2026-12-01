@@ -5,6 +5,7 @@ import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from fractions import Fraction
 from hashlib import sha256
 from io import StringIO
 import json
@@ -21,7 +22,7 @@ SECOND = 1_000_000
 ISO = r'\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d{1,6})?'
 ZONE = r'(?:Z|[+-]\d\d:\d\d)'
 COLUMNS = ('camera session file local status corrected_utc clock_mode offset_s '
-           'drift_ppm clock_bound_s candidates segment left_utc right_utc gap_s '
+           'drift_ppm clock_bound_s utc_remainder_us failed_checks candidates segment left_utc right_utc gap_s '
            'latitude longitude').split()
 
 
@@ -39,7 +40,7 @@ def timestamp(value, zone=None):
 
 
 def fmt_time(micros):
-    return (EPOCH + timedelta(microseconds=micros)).isoformat().replace('+00:00', 'Z')
+    return (EPOCH + timedelta(microseconds=round(micros))).isoformat().replace('+00:00', 'Z')
 
 
 def number(value, label):
@@ -49,16 +50,18 @@ def number(value, label):
     return n
 
 
-def read_table(data, columns, name):
+def read_table(data, columns, name, extra_fields=None):
     reader = csv.DictReader(StringIO(data.decode('utf-8-sig'), newline=''), strict=True)
     fields = reader.fieldnames or []
-    if len(fields) != len(set(fields)) or not set(columns) <= set(fields):
+    if any(not name.strip() for name in fields) or len(fields) != len(set(fields)) or not set(columns) <= set(fields):
         raise ValueError(f'{name}: required unique columns: {", ".join(columns)}')
+    if extra_fields is not None:
+        extra_fields.extend(k for k in fields if k not in columns)
     rows = []
     for row in reader:
-        if None in row or any(row[k] is None or not row[k].strip() for k in columns):
+        if None in row or None in row.values() or any(not row[k].strip() for k in columns):
             raise ValueError(f'{name}: missing or surplus value at line {reader.line_num}')
-        rows.append({k: row[k].strip() for k in columns})
+        rows.append({k: v.strip() if k in columns else v for k,v in row.items()})
     return rows
 
 
@@ -66,7 +69,8 @@ def read_table(data, columns, name):
 class Anchor:
     cam: int
     utc: int
-    bound: float
+    bound: Fraction
+    metadata: dict
 
 
 @dataclass
@@ -83,30 +87,32 @@ class Clock:
             return a.utc, a.bound, 'anchor', (a.utc-t)/SECOND, None
         if len(self.anchors) == 1:
             a = self.anchors[0]
-            age = abs(t-a.cam)/SECOND
+            age = Fraction(abs(t-a.cam), SECOND)
             if age > max_age:
                 return None
-            return t+a.utc-a.cam, a.bound+age*ppm/1e6, 'single_offset', (a.utc-a.cam)/SECOND, None
+            return t+a.utc-a.cam, a.bound+age*Fraction(str(ppm))/SECOND, 'single_offset', (a.utc-a.cam)/SECOND, None
         if i == 0 or i == len(self.ticks):
             return None
         a, b = self.anchors[i-1:i+1]
-        f = (t-a.cam)/(b.cam-a.cam)
-        delta = round((t-a.cam)*(b.utc-a.utc)/(b.cam-a.cam))
+        f = Fraction(t-a.cam, b.cam-a.cam)
+        delta = f * (b.utc-a.utc)
         utc = a.utc + delta
         drift = ((b.utc-a.utc) - (b.cam-a.cam))/(b.cam-a.cam)*1e6
-        return utc, (1-f)*a.bound+f*b.bound, 'bracket', (utc-t)/SECOND, drift
+        return utc, (1-f)*a.bound+f*b.bound, 'bracket', float((utc-t)/SECOND), drift
 
 
 def clocks(data):
     grouped = defaultdict(list)
     zones = {}
-    for r in read_table(data, ['camera','session','local','zone','utc','bound_s'], 'anchors'):
+    fields = ['camera','session','local','zone','utc','bound_s']
+    for r in read_table(data, fields, 'anchors'):
         key = r['camera'], r['session']
         if key in zones and zones[key] != r['zone']:
             raise ValueError(f'{key}: fixed offset changed within session')
         zones[key] = r['zone']
+        number(r['bound_s'], 'anchor error')
         grouped[key].append(Anchor(timestamp(r['local'], r['zone']), timestamp(r['utc']),
-                                   number(r['bound_s'], 'anchor error')))
+                                   Fraction(r['bound_s']), {k:v for k,v in r.items() if k not in fields}))
     result = {}
     for key, anchors in grouped.items():
         anchors.sort(key=lambda a: a.cam)
@@ -136,7 +142,7 @@ class Run:
         if t == b.time:
             return b, b, b.lat, b.lon
         a = self.points[i-1]
-        f = (t-a.time)/(b.time-a.time)
+        f = float((t-a.time)/(b.time-a.time))
         angle = (b.lon-a.lon+180)%360-180
         if abs(angle) == 180:
             return a,b,None,None
@@ -183,7 +189,55 @@ def read_gpx(data, source, max_gap):
     return runs, breaks
 
 
-def correlate(row, clock, runs, max_age, ppm):
+def clock_span(clock, t):
+    """A failed check blocks the open fitted interval that predicted it."""
+    if len(clock.ticks) == 1:
+        return ('single', 0)
+    i = bisect_left(clock.ticks, t)
+    if i < len(clock.ticks) and t == clock.ticks[i]:
+        return ('anchor', i)
+    return ('interval', i)
+
+
+def assess_checks(data, models, max_age, ppm):
+    fields = ['check_id','camera','session','local','utc','bound_s']
+    checks, blocked, seen_ids, seen_ticks = [], defaultdict(list), set(), set()
+    for row in read_table(data, fields, 'clock checks'):
+        key = (row['camera'], row['session'])
+        model = models.get(key)
+        t = timestamp(row['local'], model.zone if model else 'Z')
+        reference = timestamp(row['utc'])
+        number(row['bound_s'], 'check error')
+        reference_bound = Fraction(row['bound_s'])
+        if row['check_id'] in seen_ids or (key, t) in seen_ticks:
+            raise ValueError('duplicate clock check ID or session timestamp')
+        seen_ids.add(row['check_id'])
+        seen_ticks.add((key,t))
+        if model and t in model.ticks:
+            raise ValueError(f'check {row["check_id"]} repeats a fitted anchor')
+        entry = dict(row, state='no_clock')
+        checks.append(entry)
+        if not model:
+            continue
+        pred = model.predict(row['local'], max_age, ppm)
+        if pred is None:
+            entry['state'] = 'outside_clock_support'
+            continue
+        predicted, bound, mode, _, _ = pred
+        residual = Fraction(predicted - reference, SECOND)
+        allowed = bound + reference_bound
+        span = clock_span(model, t)
+        entry.update(predicted_utc=fmt_time(predicted), utc_remainder_us=str(predicted-round(predicted)),
+                     mode=mode, residual_s=float(residual), combined_bound_s=float(allowed),
+                     state='consistent' if abs(residual) <= allowed else 'contradicted')
+        if span[0] == 'interval':
+            entry['interval_nominal_utc'] = [fmt_time(model.ticks[i]) for i in (span[1]-1,span[1])]
+        if entry['state'] == 'contradicted':
+            blocked[(key,span)].append(row['check_id'])
+    return checks, blocked
+
+
+def correlate(row, clock, runs, max_age, ppm, blocked=None):
     row = dict(row)
     if not re.fullmatch(ISO, row['local']):
         raise ValueError(f'invalid photo timestamp: {row["local"]!r}')
@@ -195,8 +249,13 @@ def correlate(row, clock, runs, max_age, ppm):
         return dict(row, status='outside_clock_support')
     t, bound, mode, offset, drift = prediction
     margin = math.ceil(bound*SECOND)
-    row.update(corrected_utc=fmt_time(t), clock_mode=mode, offset_s=round(offset,6),
+    row.update(corrected_utc=fmt_time(t), utc_remainder_us=str(t-round(t)), clock_mode=mode, offset_s=round(offset,6),
                drift_ppm='' if drift is None else round(drift,6), clock_bound_s=margin/SECOND)
+    if blocked:
+        span = clock_span(clock, timestamp(row['local'], clock.zone))
+        failures = blocked.get(((row['camera'],row['session']),span))
+        if failures and mode != 'anchor':
+            return dict(row,status='clock_contradicted', failed_checks=json.dumps(failures,ensure_ascii=False))
     hits = [r for r in runs if r.times[0] <= t+margin and t-margin <= r.times[-1]]
     row['candidates'] = '|'.join(r.label for r in hits)
     if not hits:
@@ -227,7 +286,19 @@ def batch(args):
         data = path.read_bytes()
         inputs[role] = {'basename':path.name, 'sha256':sha256(data).hexdigest()}
         return data
-    photos = read_table(load('photos', args.photos), ['camera','session','file','local'], 'photos')
+    extra_names = []
+    photos = read_table(load('photos', args.photos), ['camera','session','file','local'], 'photos', extra_names)
+    occupied = set(COLUMNS) | set(extra_names)
+    extra_columns = {}
+    for key in extra_names:
+        name = key
+        if name in COLUMNS:
+            name = 'photo.' + name
+            while name in occupied:
+                name = 'photo.' + name
+        extra_columns[key] = name
+        occupied.add(name)
+    photos = [{extra_columns.get(k,k):v for k,v in row.items()} for row in photos]
     keys = {(r['camera'],r['session'],r['file']) for r in photos}
     if len(keys) != len(photos):
         raise ValueError('duplicate photo identifier within a session')
@@ -240,21 +311,25 @@ def batch(args):
         breaks.update(reasons)
     if not runs:
         raise ValueError('tracks contain no timed valid fixes')
+    checks, blocked = [], {}
+    if args.clock_checks:
+        checks, blocked = assess_checks(load('clock_checks',args.clock_checks), models,
+                                        args.single_max_age, args.single_drift_ppm)
     rows = [correlate(r, models.get((r['camera'],r['session'])), runs,
-                      args.single_max_age, args.single_drift_ppm) for r in photos]
+                      args.single_max_age, args.single_drift_ppm, blocked) for r in photos]
     geo = []
     for r in rows:
         if r['status'] == 'located':
             geo.append(dict(type='Feature', geometry=dict(type='Point',coordinates=[r['longitude'],r['latitude']]),
                             properties={k:v for k,v in r.items() if k not in ('latitude','longitude')}))
-    report = dict(schema=1, inputs=inputs, photos=len(rows), located=len(geo),
+    report = dict(schema=3, inputs=inputs, clock_checks=checks, photo_metadata_columns=extra_columns, photos=len(rows), located=len(geo),
                   status_counts=dict(Counter(r['status'] for r in rows)), split_counts=dict(breaks),
                   settings=dict(max_gap_s=args.max_gap, single_max_age_s=args.single_max_age,
                                 single_drift_ppm=args.single_drift_ppm),
                   uncertainty='Conditional clock-time bounds only. No spatial accuracy estimate.',
                   clocks=[dict(camera=k[0],session=k[1],zone=c.zone,
                                anchors=[dict(nominal_utc=fmt_time(a.cam),reference_utc=fmt_time(a.utc),
-                                             bound_s=a.bound) for a in c.anchors])
+                                             bound_s=float(a.bound), metadata=a.metadata) for a in c.anchors])
                           for k,c in sorted(models.items())],
                   segments=[dict(id=r.label,name=r.name,points=len(r.points),start=fmt_time(r.times[0]),
                                  end=fmt_time(r.times[-1])) for r in runs])
@@ -263,7 +338,7 @@ def batch(args):
         ready = Path(tmp)/'batch'
         ready.mkdir()
         with (ready/'review.csv').open('w',encoding='utf-8',newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=COLUMNS)
+            writer = csv.DictWriter(stream, fieldnames=COLUMNS + list(extra_columns.values()))
             writer.writeheader()
             writer.writerows(rows)
         write_json(ready/'positions.geojson',dict(type='FeatureCollection', features=geo))
@@ -276,6 +351,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     for name in ('photos','anchors','out'):
         ap.add_argument('--'+name, type=Path, required=True)
+    ap.add_argument('--clock-checks',type=Path,help='held-out reference-clock observations CSV')
     ap.add_argument('--gpx',type=Path,action='append',required=True)
     ap.add_argument('--max-gap',type=float,default=60,help='longest connected GPX interval (seconds)')
     ap.add_argument('--single-max-age',type=float,default=21600,help='one-anchor horizon (seconds)')
