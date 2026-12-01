@@ -13,6 +13,15 @@ def cli(*args):
 
 
 class CableExperiment(unittest.TestCase):
+    def test_crossing_exactly_at_sample(self):
+        from cable import crossings_for, study_case
+        resolution = 0.00010559151962712399
+        series = [study_case(100, 12, r, resolution) for r in (.042, .043, .044)]
+        self.assertEqual(series[1]["difference"], 0)
+        for samples in (series, series[:2], series[1:]):
+            roots = crossings_for(samples, 100, 12, resolution)
+            self.assertEqual([root["root"] for root in roots], [.043])
+
     def test_known_horizontal_force(self):
         r = cli("forward", "--span", "400", "--weight", "2", "--force", "4000")
         self.assertEqual(r.returncode, 0, r.stderr)

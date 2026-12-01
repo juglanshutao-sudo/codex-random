@@ -100,16 +100,24 @@ def write_table(path, rows):
 
 def crossings_for(series, span, weight, error):
     roots = []
-    for left, right in zip(series, series[1:]):
-        if left["difference"] * right["difference"] >= 0:
-            continue
-        lo, hi = left["design_ratio"], right["design_ratio"]
-        for _ in range(40):
-            mid = (lo + hi) / 2
-            if study_case(span, weight, mid, error)["difference"] * left["difference"] > 0:
-                lo = mid
-            else:
-                hi = mid
+    for index, left in enumerate(series):
+        right = left
+        lo = hi = left["design_ratio"]
+        if left["difference"] != 0:
+            if index + 1 == len(series):
+                continue
+            right = series[index + 1]
+            # A zero at the right endpoint is emitted when it becomes the left sample.
+            if right["difference"] == 0 or (left["difference"] > 0) == (right["difference"] > 0):
+                continue
+            hi = right["design_ratio"]
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                value = study_case(span, weight, mid, error)["difference"]
+                if value != 0 and (value > 0) == (left["difference"] > 0):
+                    lo = mid
+                else:
+                    hi = mid
         roots.append(dict(span_m=span, resolution_ratio=error, grid_lo=left["design_ratio"],
                           grid_hi=right["design_ratio"], difference_lo=left["difference"],
                           difference_hi=right["difference"], root=(lo + hi) / 2,
