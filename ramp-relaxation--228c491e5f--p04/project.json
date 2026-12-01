@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P04",
+  "slot": "P04",
+  "owner_agent": "/root/p04",
+  "project_path": "ramp-relaxation--228c491e5f--p04",
+  "title": "上升沿之后",
+  "category": "F",
+  "purpose": "流变实验分析者量化有限加载时间导致的权重偏差",
+  "core_mechanism": "比较瞬时阶跃与有限斜坡卷积核恢复 Maxwell 支路权重",
+  "exploratory": true,
+  "demand_driven": false,
+  "status": "独立评审中",
+  "version": "V1",
+  "run": "python study.py --help",
+  "demo": "evidence/formal/summary.json"
+}

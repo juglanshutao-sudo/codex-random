@@ -1,0 +1,16 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P03",
+  "slot": "P03",
+  "owner_agent": "/root/p03",
+  "project_path": "landmark-detour--228c491e5f--p03",
+  "title": "地标绕行",
+  "category": "G",
+  "purpose": "寻路研究者测量地标预处理的收益",
+  "core_mechanism": "在交错缺口墙栅格上对照ALT与曼哈顿启发式并核算摊销查询数",
+  "exploratory": true,
+  "demand_driven": false,
+  "status": "独立评审中",
+  "version": "V1",
+  "run": "python detour.py study --help"
+}
