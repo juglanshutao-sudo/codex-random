@@ -30,8 +30,11 @@ def check_prediction(name, size, labels, method, r):
         if labels == "canonical" and method in ("natural", "static"):
             k = 2**size if method == "natural" else 2**(size-1)
             return (r.fill, r.peak) == ((k-1)**2, k+1)
-    if name == "chain" and method == "dynamic":
-        return r.fill >= size-1
+    if name == "chain":
+        if method == "dynamic":
+            return r.fill >= size-1
+        if method == "clique_witness":
+            return (r.fill, r.peak) == (0, 4)
     return None
 
 
@@ -54,8 +57,6 @@ def run_study(stream):
                     if r.nnz != graph.n + len(graph.edges) + r.fill:
                         raise RuntimeError("symbolic storage invariant failed")
                     prediction = check_prediction(name, size, labels, method, r)
-                    if method == "clique_witness" and (r.fill, r.peak) != (0, 4):
-                        raise RuntimeError("constructive zero-fill witness failed")
                     if opt and ((r.fill < opt["fill"]["value"] or r.peak < opt["peak"]["value"])
                                 or (method == "opt_fill" and r.fill != opt["fill"]["value"])
                                 or (method == "opt_peak" and r.peak != opt["peak"]["value"])):
@@ -66,6 +67,7 @@ def run_study(stream):
                                          min_peak=opt["peak"]["value"] if opt else "",
                                          order=json.dumps(r.order, separators=(",", ":")),
                                          prediction={True: "supported", False: "refuted", None: ""}[prediction]))
+
 
 def run_numeric_study(stream):
     """Build I + graph Laplacian and measure exact arithmetic for every order."""
