@@ -185,3 +185,21 @@ export function replay(r) {
   }
   return s;
 }
+/** A bounded counterfactual audit of the first turn in a built-in study. */
+export function studyProof(id) {
+  const challenge=challenges.find(c=>c.id===id);
+  if(!challenge) throw Error("Unknown study");
+  const initial=challenge.start();
+  const variants=legal(initial).map(action=>{
+    const after=play(initial,action);
+    return {action,newMills:after.newMills,targets:after.pending?targets(after):[],
+      meetsGoal:action.type==="spin" && (challenge.double?after.newMills.length>=2:after.newMills.includes(challenge.target))};
+  });
+  const slides=variants.filter(v=>v.action.type==="move");
+  return {rotations:variants.filter(v=>v.action.type==="spin"),slideCount:slides.length,
+    millFormingSlides:slides.filter(v=>v.newMills.length>0).length};
+}
+export function lineName(id) {
+  const edges=["north","east","south","west"];
+  return id<12?rings[Math.floor(id/4)]+" "+edges[id%4]+" edge":edges[id-12]+" spoke";
+}

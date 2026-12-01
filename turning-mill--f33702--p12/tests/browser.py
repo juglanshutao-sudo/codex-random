@@ -20,7 +20,8 @@ def exercise(base, chromium, screenshots):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base)
     page.get_by_text("The North Gate", exact=True).wait_for()
-    page.screenshot(path=screenshots / "desktop.png", full_page=True)
+    page.screenshot(path=screenshots / "desktop.png")
+    assert page.locator(".players").bounding_box()["y"] + page.locator(".players").bounding_box()["height"] <= 820
     assert page.locator(".node").count() == 24
     page.locator('[data-point="0"]').focus()
     page.keyboard.press("ArrowRight")
@@ -34,6 +35,11 @@ def exercise(base, chromium, screenshots):
     page.locator(".allowed").first.focus()
     page.keyboard.press("Enter")
     assert page.locator("#toMove").text_content() == "Study solved"
+    page.locator("#proofOpen").click()
+    assert page.locator("#proofTable tbody tr").count() == 6
+    assert page.locator("#proofTable .winning").inner_text().endswith("north spoke")
+    page.screenshot(path=screenshots / "solution.png")
+    page.get_by_role("button",name="Close solution").click()
     page.reload()
     page.get_by_text("Study solved", exact=True).wait_for()
     page.locator("#recordOpen").click()
@@ -56,6 +62,14 @@ def exercise(base, chromium, screenshots):
     page.locator("#seed").fill("1109")
     page.get_by_role("button", name="Start match").click()
     page.locator('[data-point="0"]').click()
+    page.locator("#recordOpen").click()
+    assert page.locator("#history li").count() == 1
+    page.wait_for_timeout(700)
+    with page.expect_download() as partial:
+        page.locator("#export").click()
+    saved_step = json.loads(pathlib.Path(partial.value.path()).read_text())
+    assert len(saved_step["actions"]) == page.locator("#history li").count() == 1
+    page.get_by_role("button",name="Close move record").click()
     page.wait_for_function("document.querySelectorAll('.node.cinder').length===1")
     page.get_by_text("Ivory to play", exact=True).wait_for()
     page.locator("#recordOpen").click()
@@ -73,15 +87,23 @@ def exercise(base, chromium, screenshots):
     m.goto(base)
     m.get_by_text("The North Gate",exact=True).wait_for()
     assert m.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert m.locator("#right").bounding_box()["y"] + m.locator("#right").bounding_box()["height"] <= 844
+    assert m.locator("#goal").bounding_box()["y"] < m.locator("#plate").bounding_box()["y"]
     m.screenshot(path=screenshots / "mobile.png",full_page=True)
     m.get_by_role("button",name="Study 3: The Last Outsider").tap()
     m.locator("[data-ring='2']").tap()
     m.locator("#right").tap()
     assert m.locator(".allowed").count() == 1
+    m.evaluate("scrollTo(0, 0)")
+    m.wait_for_timeout(400)
+    m.screenshot(path=screenshots / "mobile-capture.png")
     m.locator('[data-point="0"]').tap()
     assert m.locator("#toMove").text_content() == "Ivory to capture"
     m.locator(".allowed").tap()
     assert m.locator("#toMove").text_content() == "Study solved"
+    m.locator("#proofOpen").tap()
+    assert "Middle E" in m.locator("#proofTargets").inner_text()
+    m.get_by_role("button",name="Close solution").tap()
     m.locator("#rulesOpen").tap()
     m.locator("#rules").wait_for()
     assert m.locator("#rules").evaluate("r=>r.getBoundingClientRect().right <= innerWidth")

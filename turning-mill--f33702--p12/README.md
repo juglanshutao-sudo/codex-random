@@ -10,7 +10,7 @@
 python3 -m http.server 18112 --bind 127.0.0.1
 ```
 
-默认进入 **The North Gate**。象牙色执手。尝试选择一条环轨及旋转方向，再点亮框内的一个对手棋子。想直接核验解答可选 **Middle → Clockwise**。关闭棋谱后可继续当前局面。**New match** 可开局，并选择电脑或同屏对手。**Move record → Open JSON** 可载入项目提供的[整局棋谱](evidence/match-556.json)，用 Previous / Next 逐步回看。输入无效时保留当前对局。浏览器本地存储保存棋谱，刷新恢复。
+默认进入 **The North Gate**。象牙色执手。尝试选择一条环轨及旋转方向，再点亮框内的一个对手棋子。想直接核验解答可选 **Middle → Clockwise**。解题后点 **Examine the solution**，可看六种旋转分别新闭合哪些磨，以及可成磨的普通走法数量。关闭棋谱后可继续当前局面。**New match** 可开局，并选择电脑或同屏对手。**Move record → Open JSON** 可载入项目提供的[整局棋谱](evidence/match-556.json)，用 Previous / Next 逐步回看。输入无效时保留当前对局。浏览器本地存储保存棋谱，刷新恢复。
 
 触屏点按、鼠标以及键盘可混用。Tab 移到棋盘后用方向键切换交点，Enter 或空格选择。常规移动需先选己子再选目的地。Escape 取消选择。非英文读者可配合[中文规则与坐标说明](docs/rules.md)。
 
@@ -19,7 +19,7 @@ python3 -m http.server 18112 --bind 127.0.0.1
 - North Gate 的普通走子都不能成磨。中环顺时针旋转是唯一能闭合北侧径向线的动作。
 - Twin Spokes 同时形成两条径向磨，只取一子。The Last Outsider 三颗受保护的对方棋子围成磨，唯一可取的一颗在中环东侧。
 - 种子 556 的电脑自弈历时 78 个整手、91 个动作，Cinder 以减子取胜。逐步重演所得终局完全一致。结果仅描述该棋谱。
-- [桌面首局](evidence/desktop.png) · [取子阶段](evidence/capture.png) · [触屏布局](evidence/mobile.png)
+- [桌面首局](evidence/desktop.png) · [取子阶段](evidence/capture.png) · [触屏布局](evidence/mobile.png) · [触屏保护子](evidence/mobile-capture.png) · [残局解答审计](evidence/solution.png)
 
 ## 复核
 

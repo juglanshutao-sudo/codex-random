@@ -90,3 +90,13 @@ if(process.argv.includes("--write-sample")) fs.writeFileSync(root,JSON.stringify
 else assert.deepEqual(JSON.parse(fs.readFileSync(root)),sample);
 console.log("PASS independent algebraic board map, protected/all-protected, opponent mill, unchanged mill, flight, blockade, repetition and quiet draw.");
 console.log("PASS all 3 studies with unique successful rotations. Seed 556: "+game.turns+" turns, "+gameActions.length+" actions, "+JSON.stringify(game.result)+", exact full replay.");
+import {studyProof} from "../engine.mjs";
+for(const c of challenges) {
+  const analysis=studyProof(c.id);
+  assert.equal(analysis.rotations.length,6);
+  assert.equal(analysis.rotations.filter(v=>v.meetsGoal).length,1);
+  assert.ok(analysis.slideCount>0);
+}
+assert.equal(studyProof("north").millFormingSlides,0);
+assert.deepEqual(studyProof("guard").rotations.find(v=>v.meetsGoal).targets,[11]);
+console.log("PASS computed study explanations: 18 counterfactual ring turns plus ordinary move baselines.");

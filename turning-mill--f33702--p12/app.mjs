@@ -1,4 +1,4 @@
-import {bearings,bot,challenges,count,legal,lines,mills,notation,play,pointName,record,replay,rings,sides,starting} from "./engine.mjs";
+import {lineName,studyProof,bot,challenges,count,legal,lines,mills,notation,play,pointName,record,replay,rings,sides,starting} from "./engine.mjs";
 const $=id=>document.getElementById(id);
 const coords=Array.from({length:24},(_,n)=>{
   const d=[50,113,181][n>>3], e=500-d;
@@ -61,7 +61,7 @@ function clickNode(n){
   if(s.pending || s.hand[s.player]){
     const a=actions.find(a=>(a.type==="take"||a.type==="place")&&a.to===n);
     if(a) commit(a);
-    else {message=s.pending?"Choose a marked cinder or ivory target outside a protected mill.":"Choose an empty intersection.";render();}
+    else {message=s.pending?"Choose an enemy stone with a dashed halo.":"Choose an empty intersection.";render();}
     return;
   }
   if(s.board[n]===s.player){
@@ -118,6 +118,7 @@ function render(){
   const hints={north:"The north spoke links the top midpoints. Watch what moves into the middle one.",twin:"Count both the north and east spokes after turning the middle ring.",guard:"The inner southwest stone can rotate onto the west spoke. Three outer cinders protect each other."};
   let tip=viewing?"Reviewing saved actions. Return to the table to play.":outcome==="solved"?"Solved. Explore another study or start a full match.":outcome==="miss"?"That turn misses the objective. Restart this study to try another line.":s.result?s.result.reason+". Start a new match to play again.":message || (hint?hints[book.start]:null) || (s.pending?"Mill closed. Take one marked enemy stone.":s.hand[s.player]?"Place a stone on an empty intersection.":s.player===1 && opponent==="bot" && !c?"Cinder is considering its reply.":"Select a ring and direction, or select a stone to move.");
   $("feedback").textContent=tip;$("feedback").classList.toggle("good",outcome==="solved"&&!viewing);
+  $("proofOpen").hidden=outcome!=="solved" || viewing;
   $("hint").hidden=!c;$("hint").disabled=!!outcome||viewing;$("hint").textContent=hint?"Hide hint":"Hint";
   $("restart").textContent=c?"Restart study":"Match setup";$("restart").disabled=viewing;
   $("reviewBar").hidden=!viewing;$("back").disabled=review===0;$("next").disabled=review===book.actions.length;
@@ -143,14 +144,38 @@ $("rulesOpen").onclick=()=>$("rules").showModal();
 $("newOpen").onclick=()=>{$("seed").value=book.seed;$("opponent").value=opponent;$("newMatch").showModal();};
 $("setup").onsubmit=e=>{e.preventDefault();$("newMatch").close();reset("match",Number($("seed").value),$("opponent").value);};
 $("openStudy").onclick=()=>{$("newMatch").close();reset("north",book.seed,opponent);};
+$("proofOpen").onclick=()=>{
+  const audit=studyProof(book.start), c=challenge();
+  $("proofName").textContent=c.name;
+  $("proofIntro").textContent="From the starting position, "+audit.millFormingSlides+" of "+audit.slideCount+" legal stone moves close any mill. Every legal ring turn is listed below.";
+  const table=document.createElement("table"), header=table.createTHead().insertRow();
+  for(const label of ["Ring turn","New Ivory mills"]){
+    const th=document.createElement("th");th.textContent=label;header.append(th);
+  }
+  const body=table.createTBody();
+  for(const v of audit.rotations){
+    const row=body.insertRow();
+    if(v.meetsGoal) row.className="winning";
+    row.insertCell().textContent=notation(v.action);
+    row.insertCell().textContent=v.newMills.map(lineName).join(" + ")||"None";
+  }
+  $("proofTable").replaceChildren(table);
+  const solved=audit.rotations.find(v=>v.meetsGoal);
+  $("proofTargets").textContent=solved.targets.length===1?
+    "Only "+pointName(solved.targets[0])+" can be captured. All other Cinder stones are in a mill.":
+    "The successful turn earns one capture. You could choose any of "+solved.targets.length+" exposed Cinder stones.";
+  $("proofDialog").showModal();
+};
 function openRecord(){
-  $("recordInfo").textContent=(challenge()?.name || "Full match")+" · seed "+book.seed+" · "+book.actions.length+" actions.";
+  clearTimeout(timer);
+  $("recordInfo").textContent=(challenge()?.name || "Full match")+" · seed "+book.seed+" · "+book.actions.length+(book.actions.length===1?" action.":" actions.");
   $("history").replaceChildren();
   let s=starting(book.start);
   for(const a of book.actions){const li=document.createElement("li");li.textContent=sides[s.player]+" · "+notation(a);$("history").append(li);s=play(s,a);}
   $("watch").disabled=!book.actions.length;$("importStatus").textContent="";$("recordDialog").showModal();
 }
 $("recordOpen").onclick=openRecord;
+$("recordDialog").addEventListener("close",schedule);
 $("export").onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(book,null,2)],{type:"application/json"}));
   const a=document.createElement("a");a.href=url;a.download="turning-mill-"+book.start+"-"+book.seed+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
