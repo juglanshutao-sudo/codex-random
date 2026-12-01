@@ -3,11 +3,13 @@
 import argparse
 import base64
 import csv
+import configparser
 from collections import defaultdict
 from email.parser import BytesHeaderParser
 import hashlib
 import io
 import json
+import lzma
 from pathlib import Path
 import re
 import stat
@@ -20,7 +22,7 @@ CONTROL_LIMIT = 8 * 1024**2
 MEMBER_LIMIT = 50_000
 BYTE_LIMIT = 2 * 1024**3
 ALGORITHMS = {"sha256", "sha384", "sha512", "sha3_256", "sha3_384", "sha3_512", "blake2b", "blake2s"}
-READ_ERRORS = (ValueError, OSError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error, csv.Error)
+READ_ERRORS = (ValueError, OSError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error, lzma.LZMAError, csv.Error, configparser.Error)
 
 
 def path_ok(name):
@@ -73,6 +75,32 @@ def parse_record(data, error):
             continue
         records[name] = (tag, size)
     return records
+
+
+def script_claims(path, archive, members, dist_dir, layout, error):
+    name = dist_dir + "/entry_points.txt"
+    if name not in members:
+        return []
+    parser = configparser.ConfigParser(interpolation=None, delimiters=("=",), default_section=":")
+    parser.optionxform = str
+    try:
+        parser.read_string(control(archive, members, name).decode("utf-8"))
+    except READ_ERRORS as exc:
+        error("entry-points", name, str(exc))
+        return []
+    claims = []
+    for group in ("console_scripts", "gui_scripts"):
+        if group not in parser:
+            continue
+        for command, target in parser[group].items():
+            if "/" in command or not path_ok(command) or not target.strip():
+                error("entry-point-name", name, f"invalid launcher declaration {command!r}")
+                continue
+            claims.append({"wheel": str(path), "member": name, "scheme": "scripts",
+                           "destination": layout["scripts"] + "/" + command,
+                           "group": group, "command": command, "target": target.strip(),
+                           "sha256": None, "size": None})
+    return claims
 
 
 def inspect_wheel(path, layout):
@@ -173,6 +201,7 @@ def inspect_wheel(path, layout):
                                           "destination": dest, "sha256": actual.hexdigest(), "size": info.file_size})
                     except READ_ERRORS as exc:
                         error("member-error", name, str(exc))
+                inventory.extend(script_claims(path, archive, members, dist_dir, layout, error))
     except READ_ERRORS as exc:
         error("wheel-error", "", str(exc))
     result["ok"] = not result["issues"]
@@ -187,16 +216,35 @@ def audit(paths, layout, show_inventory=False):
         wheels.append(wheel)
         for entry in entries:
             destinations[entry["destination"]].append(entry)
+    # A payload file also prevents every descendant path from becoming a directory.
+    descendants = defaultdict(list)
+    for dest, owners in sorted(destinations.items()):
+        parent = dest
+        while "/" in parent:
+            parent = parent.rsplit("/", 1)[0]
+            if parent in destinations:
+                descendants[parent].extend(owners)
     conflicts = []
     for dest, owners in sorted(destinations.items()):
         if len(owners) > 1:
             kind = "shared-identical" if len({o["sha256"] for o in owners}) == 1 else "different-content"
+            if any("command" in owner for owner in owners):
+                kind = "launcher-overlap"
             conflicts.append({"kind": kind, "destination": dest, "owners": owners})
+        if dest in descendants:
+            conflicts.append({"kind": "file-directory", "destination": dest,
+                              "owners": owners + descendants[dest]})
     report = {"schema": 1, "layout": layout, "wheels": wheels, "conflicts": conflicts}
     if show_inventory:
         report["inventory"] = [owner for dest in sorted(destinations) for owner in destinations[dest]]
     report["ok"] = all(w["ok"] for w in wheels) and not conflicts
     return report
+
+
+def describe(owner):
+    if "command" in owner:
+        return f"{owner['group']} {owner['command']!r} = {owner['target']!r}"
+    return f"sha256={owner['sha256']}"
 
 
 def render(report):
@@ -208,9 +256,9 @@ def render(report):
     for conflict in report["conflicts"]:
         print(f"{conflict['kind']} {conflict['destination']!r}")
         for owner in conflict["owners"]:
-            print(f"  {owner['wheel']!r} {owner['member']!r}  sha256={owner['sha256']}")
+            print(f"  {owner['wheel']!r} {owner['member']!r} -> {owner['destination']!r}  {describe(owner)}")
     for row in report.get("inventory", []):
-        print(f"FILE {row['destination']!r} <- {row['wheel']!r} {row['member']!r}  sha256={row['sha256']}")
+        print(f"FILE {row['destination']!r} <- {row['wheel']!r} {row['member']!r}  {describe(row)}")
     print(f"{len(report['wheels'])} wheel(s), {len(report['conflicts'])} conflict(s)")
 
 

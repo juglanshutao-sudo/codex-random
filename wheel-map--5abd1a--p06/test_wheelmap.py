@@ -66,6 +66,39 @@ class WheelMapTests(unittest.TestCase):
         issue = audit([bad], self.layout)["wheels"][0]["issues"][0]
         self.assertEqual(issue["member"], "other-1.0.data/unmapped/a")
 
+    def test_generated_launcher_names_and_raw_script_share_the_prefix(self):
+        a = make(self.directory, "atlas", {"atlas-1.0.dist-info/entry_points.txt":
+                 b"[console_scripts]\nPlot = atlas:run\n[plugins]\nignore = atlas:test\n"})
+        b = make(self.directory, "beacon", {"beacon-1.0.dist-info/entry_points.txt":
+                 b"[gui_scripts]\nPlot = beacon:draw\nplot = beacon:view\n"})
+        c = make(self.directory, "cue", {"cue-1.0.data/scripts/Plot": b"sample text"})
+        report = audit([a, b, c], self.layout, True)
+        self.assertEqual(len(report["conflicts"]), 1)
+        clash = report["conflicts"][0]
+        self.assertEqual((clash["kind"], clash["destination"]), ("launcher-overlap", "bin/Plot"))
+        self.assertEqual(len(clash["owners"]), 3)
+        self.assertEqual({o.get("target") for o in clash["owners"]}, {"atlas:run", "beacon:draw", None})
+        self.assertFalse(any(r["destination"] == "bin/ignore" for r in report["inventory"]))
+
+    def test_broken_entry_points_preserve_payload_report(self):
+        a = make(self.directory, "atlas", {"atlas-1.0.dist-info/entry_points.txt": b"junk", "info": b"abc"})
+        report = audit([a], self.layout, True)
+        self.assertEqual(report["wheels"][0]["issues"][0]["code"], "entry-points")
+        self.assertTrue(any(row["member"] == "info" for row in report["inventory"]))
+
+    def test_file_directory_conflict_across_schemes(self):
+        station = make(self.directory, "station", {"survey": b"first", "survey2/leaf": b"ok"})
+        helper = make(self.directory, "helper", {"helper-1.0.data/purelib/survey/convert.py": b"second",
+                                               "survey2/other": b"ok"})
+        report = audit([station, helper], self.layout)
+        self.assertFalse(report["ok"])
+        self.assertEqual(len(report["conflicts"]), 1)
+        clash = report["conflicts"][0]
+        self.assertEqual((clash["kind"], clash["destination"]), ("file-directory", "lib/python3.12/site-packages/survey"))
+        self.assertEqual({o["wheel"] for o in clash["owners"]}, {str(station), str(helper)})
+        both = make(self.directory, "both", {"x": b"file", "both-1.0.data/purelib/x/y": b"another"})
+        self.assertEqual(audit([both], self.layout)["conflicts"][0]["kind"], "file-directory")
+
     def test_same_wheel_can_claim_one_target_twice(self):
         a = make(self.directory, "atlas", {"a": b"x", "atlas-1.0.data/platlib/a": b"y"})
         self.assertEqual(len(audit([a], self.layout)["conflicts"]), 1)
