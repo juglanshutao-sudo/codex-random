@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4eb">
+  <meta name="description" content="挪动音条，让小球的每一次碰撞变成音符。可离线使用的重力作曲台。">
+  <title>落音 Drop Score · 重力作曲台</title>
+  <style>
+:root{
+  --paper:#f6f4ec;--ink:#262923;--sub:#61645b;--line:#c7c8bb;--light-line:#d9dace;
+  --orange:#f18154;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-family:"Instrument Sans","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+  color:var(--ink);background:var(--paper);font-synthesis:none;
+}
+*{box-sizing:border-box}
+body{margin:0;min-width:280px}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=range],input[type=checkbox]{cursor:pointer}
+button{border:0;background:none;line-height:1.2}
+button:disabled{cursor:default}
+button,select,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #b34820;outline-offset:4px}
+svg{display:block}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
+.mono,kbd,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{width:min(1344px,calc(100% - 112px));margin:auto}
+.mast{border-bottom:1px solid var(--line)}
+.topbar,.brand,.topbar nav,.navbutton,.actions,.action,.fieldbar,.field-title,.field-toggle,.section-head,.roll-header,.roll-header>div,.param,.history,.history button,.storage,.slider-head,.steppers,.motion-option{display:flex;align-items:center}
+.topbar{height:68px;justify-content:space-between}
+.brand{gap:10px;line-height:1}
+.brandmark{width:38px;height:35px;margin-right:1px}
+.brand-cn{font-size:25px;font-weight:800;letter-spacing:-.08em}
+.brand-en{font-family:"Instrument Sans","Arial",sans-serif;font-size:20px;font-weight:750;letter-spacing:-1px;margin:4px 0 0 3px}
+.topbar nav{gap:15px}
+.navbutton{font-weight:600;gap:8px;font-size:13px;padding:10px 3px}
+.navbutton:hover,.history button:enabled:hover{color:#a13f1c}
+.navline{height:16px;border-left:1px solid var(--line)}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:34px 0 27px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(38px,3.65vw,56px);line-height:1.17;letter-spacing:-.055em;font-weight:800}
+.intro p{color:var(--sub);margin-top:12px;font-size:15px;letter-spacing:.01em}
+.actions{gap:10px;padding-bottom:1px}
+.action{border:1.3px solid var(--ink);border-radius:5px;height:46px;justify-content:center;gap:9px;padding:0 16px;font-weight:700;font-size:14px;background:#faf9f3;white-space:nowrap}
+.action:enabled:hover{background:#eae9db}
+.action.primary{background:var(--orange);padding:0 15px;box-shadow:0 2px 0 #292a23}
+.action.primary:hover{background:#ff966b}
+.action.primary:active{transform:translateY(1px);box-shadow:none}
+.action:disabled{opacity:.45}
+.action kbd{font-size:10px;font-weight:500;border:1px solid #ad633e;border-radius:3px;line-height:1;padding:4px 5px;margin-left:2px}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) clamp(254px,22.5vw,326px);gap:clamp(23px,2.5vw,38px);align-items:start}
+.instrument,.inspector{min-width:0}
+.field{overflow:hidden;border-radius:9px 9px 0 0;background:#252822;border:1px solid #262922}
+.fieldbar{height:44px;background:#252822;color:#edeee4;padding:0 18px;justify-content:space-between;border-bottom:1px solid #56594e;position:relative;z-index:1}
+.field-title{gap:10px}
+h2{font-size:17px;line-height:1.3;font-weight:750;letter-spacing:-.035em}
+.field h2{font-size:14px;letter-spacing:.025em}
+.pilot,.storage>span:first-child{width:7px;height:7px;border-radius:50%;background:#c9d597}
+.pilot{box-shadow:0 0 0 3px #3f4638}
+.pilot.on{background:#ff9669;box-shadow:0 0 0 3px #5e4232}
+.state-text{border-left:1px solid #626558;padding-left:10px;font-size:12px;color:#c5c8b9}
+.field-toggle{color:#e4e7da;gap:7px;font-size:12px;padding:8px 0}
+.field-toggle:focus-visible{outline-color:#f5ad75}
+.switch{width:25px;height:14px;display:inline-block;background:#484b40;border:1px solid #94998b;border-radius:8px;position:relative}
+.switch:after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border-radius:50%;background:#c1c4b9}
+[aria-checked=true]>.switch{background:#d1d7c4;border-color:#d1d7c4}
+[aria-checked=true]>.switch:after{left:13px;background:#373c31}
+#board{width:100%;height:auto;aspect-ratio:800/460;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#board [data-bar]{touch-action:none}
+.roll-panel{background:#efeee4;border:1px solid #b8bbae;border-top:0;border-radius:0 0 8px 8px;padding:15px 19px 10px;position:relative}
+.roll-header{justify-content:space-between;gap:12px}
+.roll-header>div{gap:8px}
+.roll-header .icon{height:17px;width:17px}
+.roll-header h2{font-size:15px;letter-spacing:.02em}
+#hitCount,#runTime,.roll-times{font-size:12px;color:#53584d}
+#hitCount{margin-left:5px;border-left:1px solid var(--line);padding-left:9px}
+#runTime{font-size:13px}
+#roll{width:100%;height:46px;margin-top:7px;overflow:visible}
+.roll-times{display:flex;justify-content:space-between;font-size:10px;line-height:1.2}
+#empty{position:absolute;left:19px;right:19px;bottom:33px;font-size:12px;background:#efeee4;color:#5d6255;padding:2px 0}
+.inspector{padding-top:1px}
+.layout-section,.bar-section{padding:0 0 21px;border-bottom:1px solid var(--line)}
+.layout-section>h2{margin-bottom:13px}
+.select-shell{position:relative;display:flex;align-items:center}
+.select-shell select{width:100%;appearance:none;-webkit-appearance:none;background:transparent;border:1px solid #aaaE9F;border-radius:4px;line-height:1.35}
+.layout-select select{font-weight:650;font-size:15px;padding:11px 35px 11px 42px;background:#faf9f3}
+.layout-select>.icon:first-child{position:absolute;left:13px;width:18px;z-index:1}
+.select-shell .chevron{position:absolute;right:11px;width:15px}
+.slider-head{justify-content:space-between;margin:19px 0 8px}
+.slider-head label,.param label{font-size:13px;font-weight:600}
+.slider-head output{font-size:13px;color:var(--ink)}
+input[type=range]{--fill:50%;-webkit-appearance:none;appearance:none;width:100%;height:21px;display:block;margin:0;border:0;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(to right,#373b31 var(--fill),#c8cbbe var(--fill))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;margin-top:-6px;border:2px solid var(--ink);background:var(--paper);box-shadow:0 0 0 2px var(--paper)}
+input[type=range]::-moz-range-track{height:3px;background:#c8cbbe}
+input[type=range]::-moz-range-progress{height:3px;background:#373b31}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+.section-head,.param{justify-content:space-between}
+.bar-section{padding-top:18px}
+.steppers{gap:4px}
+.steppers button,.close{width:31px;height:31px;border:1px solid #c1c5b7;border-radius:4px;display:grid;place-items:center}
+.steppers .icon{width:15px}
+.steppers button:hover,.close:hover{background:#e6e7da}
+.selected-bar{display:flex;align-items:center;gap:13px;margin:15px 0 13px;padding:10px 12px;background:#eae9dd;border-radius:4px;border-left:3px solid var(--selected,#ff805b)}
+#keyIcon{width:72px;height:50px}
+.selected-bar>div{display:grid;gap:3px}
+#barName{color:#5a5f53;font-size:12px;font-weight:600}
+
+.pitch-select{width:80px}
+.pitch-select select{font-family:var(--mono);font-weight:700;font-size:24px;line-height:1.15;padding:2px 24px 2px 0;border:0;border-radius:0}.pitch-select .chevron{right:7px}.pitch-select:hover select{color:#954223}
+.range-ends{display:flex;justify-content:space-between;color:var(--sub);font-size:10px;letter-spacing:.015em;margin-top:2px}
+.history{justify-content:space-between;margin-top:14px;gap:7px}
+.history button{gap:7px;color:#484d41;min-height:34px;font-size:13px;padding:4px 0}
+.history button:disabled{color:#787c70;opacity:.75}
+.history .icon{width:15px}
+.storage{font-size:12px;color:#62675c;gap:7px;margin-top:11px}
+.storage>span:first-child{width:6px;height:6px;background:#6a795b}
+.storage.warn>span:first-child{background:#bd562d}
+.notice{font-size:13px;color:#616557;min-height:30px;padding-top:7px}
+#guide{width:min(444px,calc(100vw - 32px));padding:30px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:8px;box-shadow:3px 5px 0 #252922;max-height:85dvh;overflow:auto}
+#guide::backdrop{background:#14181183}
+#guide h2{font-size:26px;margin-bottom:15px}
+#guide p,#guide dd{font-size:14px;line-height:1.7;color:#4f5649}
+#guide dt{font-size:14px;font-weight:700;margin:12px 0 3px}
+#guide dd{margin:0}
+.close{position:absolute;right:13px;top:13px;background:none}
+.close .icon{width:17px}
+.motion-option{gap:8px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;cursor:pointer}
+.motion-option input{width:17px;height:17px;accent-color:var(--ink)}
+@media(min-width:1580px){.intro{margin-top:44px;margin-bottom:32px}}
+@media(max-width:1100px){.wrap{width:calc(100% - 64px)}.workbench{grid-template-columns:minmax(0,1fr) 251px;gap:24px}.intro{margin-top:29px}.bar-section,.layout-section{padding-bottom:15px}.selected-bar{margin:10px 0}.topbar{height:60px}}
+@media(max-width:800px){.wrap{width:calc(100% - 40px)}.workbench{display:block}.inspector{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:25px}.bar-section{padding-top:0}.history,.storage{align-self:start}.storage{justify-self:end;margin-top:22px}.intro{align-items:flex-start;gap:16px}.intro p{font-size:13px}.action{padding:0 12px;height:42px}.action kbd{display:none}h1{font-size:38px}}
+@media(max-width:610px){.topbar{height:54px}.brandmark{width:29px;height:29px}.brand{gap:7px}.brand-cn{font-size:20px}.brand-en{font-size:15px;letter-spacing:-.6px;margin-left:0}.topbar nav{gap:10px}.navbutton{gap:5px;font-size:12px;padding:10px 0}.navbutton .icon{width:17px;height:17px}.navline{display:none}#mute span{display:inline}.intro{display:block;margin:23px 0 16px}h1{font-size:36px}.intro p{font-size:13px;margin-top:8px}.actions{margin-top:16px;gap:9px}.action{height:41px;font-size:13px;gap:7px}.action .icon{width:16px}.fieldbar{height:36px;padding:0 12px}.field-title{gap:8px}.field-toggle,.state-text{font-size:11px}.field h2{font-size:13px}.field{border-radius:6px 6px 0 0}.roll-panel{padding:11px 12px 8px}.roll-header h2{font-size:13px}.roll-header .icon{width:15px}.roll-header>div{gap:6px}#runTime,#hitCount{font-size:11px}#roll{margin-top:5px;height:36px}.roll-times{font-size:9px}.inspector{display:block;margin-top:21px}.layout-section{padding-bottom:13px}.bar-section{padding-top:14px}.slider-head{margin-top:13px;margin-bottom:4px}.selected-bar{padding:6px 12px}.history{justify-content:flex-start;gap:28px}.storage{margin-top:7px}.notice{padding-bottom:10px}#empty{font-size:10px;bottom:23px;left:12px}.wrap{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@media(max-width:610px){
+  .inspector{display:flex;flex-direction:column}
+  .bar-section{order:0;padding-top:0}
+  .layout-section{order:1;padding-top:15px}
+  .history{order:2;align-self:stretch}
+  .storage{order:3;align-self:stretch;justify-self:auto}
+  .pitch-select{width:68px}
+  .pitch-select select{font-size:22px}
+  .topbar nav{gap:11px}
+}
+@media(max-width:355px){.brand-en{display:none}}
+
+</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.9c0-.6.7-1 1.2-.7l12 7.1a.8.8 0 0 1 0 1.4l-12 7.1a.8.8 0 0 1-1.2-.7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c3 2.2 3 5.8 0 8m3-11c4.7 4 4.7 10 0 14"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></symbol>
+      <symbol id="i-guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .7c0 2-2.6 2.1-2.6 4M12 16.5h.01"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24"><path d="m3 6 8 2m1 2 8-2M6 14l7 2m2 2 6-2"/><circle cx="5" cy="2.7" r="1.25" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-track" viewBox="0 0 24 24"><path d="M2 19h20M5 14V6m5 8v-4m5 4V4m5 10V8"/><circle cx="5" cy="6" r="1"/><circle cx="10" cy="10" r="1"/><circle cx="15" cy="4" r="1"/><circle cx="20" cy="8" r="1"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast">
+    <div class="topbar wrap">
+      <div class="brand" aria-label="落音 Drop Score">
+        <svg class="brandmark" viewBox="0 0 46 42" aria-hidden="true"><circle cx="10" cy="6" r="4.6" fill="#e97045"/><g stroke="currentColor" stroke-width="4.2" stroke-linecap="round"><path d="m5 16 18 6m-5 4 22-7M8 32l21 6"/></g></svg>
+        <span class="brand-cn">落音</span><span class="brand-en" lang="en">Drop Score</span>
+      </div>
+      <nav aria-label="声音与操作说明">
+        <button id="mute" class="navbutton" aria-pressed="false" aria-label="静音"><svg class="icon"><use href="#i-sound"/></svg><span>声音开</span></button>
+        <i class="navline" aria-hidden="true"></i>
+        <button id="help" class="navbutton" aria-haspopup="dialog"><svg class="icon"><use href="#i-guide"/></svg><span>操作指南</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>重力作曲台</h1><p>移动音条，让一颗小球的每次碰撞都成为音符。</p></div>
+      <div class="actions">
+        <button id="release" class="action primary" aria-pressed="false"><svg class="icon"><use href="#i-play"/></svg><span>释放小球</span><kbd aria-hidden="true">Space</kbd></button>
+        <button id="download" class="action"><svg class="icon"><use href="#i-export"/></svg><span>导出 WAV</span></button>
+      </div>
+    </div>
+
+    <div class="workbench">
+      <section class="instrument" aria-label="碰撞场与撞击谱">
+        <div class="field">
+          <div class="fieldbar">
+            <div class="field-title"><span class="pilot" id="pilot"></span><h2>碰撞场</h2><span class="state-text" id="runState">待释放</span></div>
+            <button id="trail" class="field-toggle" role="switch" aria-checked="true"><span class="switch"></span>轨迹预览</button>
+          </div>
+          <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" aria-label="碰撞场，可选择并拖动音条" role="group"></svg>
+        </div>
+        <section class="roll-panel" aria-labelledby="rollTitle">
+          <div class="roll-header"><div><svg class="icon"><use href="#i-track"/></svg><h2 id="rollTitle">撞击谱</h2><span id="hitCount"></span></div><span id="runTime" class="mono"></span></div>
+          <svg id="roll" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="按实际时间排列的音符"></svg>
+          <p id="empty" hidden>小球会从音条之间穿过。试着移动发球口，接住第一跳。</p>
+          <div class="roll-times mono"><span>0.0 s</span><span id="rollEnd"></span></div>
+        </section>
+      </section>
+
+      <aside class="inspector" aria-label="谱面编辑">
+        <section class="layout-section">
+          <h2>谱面</h2>
+          <div class="select-shell layout-select"><svg class="icon"><use href="#i-layout"/></svg><select id="layout" aria-label="选择谱面"></select><svg class="icon chevron"><use href="#i-down"/></svg></div>
+          <div class="slider-head"><label for="source">发球口位置</label><output id="sourceRead" for="source"></output></div>
+          <input type="range" id="source" min="18" max="782" step="1">
+        </section>
+        <section class="bar-section">
+          <div class="section-head"><h2>音条调校</h2><div class="steppers"><button id="prevBar" aria-label="上一根音条"><svg class="icon"><use href="#i-left"/></svg></button><button id="nextBar" aria-label="下一根音条"><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+          <div class="selected-bar">
+            <svg id="keyIcon" viewBox="0 0 88 60" aria-hidden="true">
+              <g transform="translate(44 30) rotate(-15)">
+                <rect x="-34" y="-9" width="68" height="24" rx="9" fill="#242923"/>
+                <rect id="keyFace" x="-34" y="-12" width="68" height="23" rx="9" fill="#ff805b" stroke="#242923" stroke-width="1.5"/>
+                <path d="M-24-8h47" stroke="#fff" opacity=".55" stroke-linecap="round"/>
+                <g stroke="#292921" stroke-width="1.5" fill="#e4ddc4"><circle cx="-22" r="3.6"/><circle cx="22" r="3.6"/><path d="m-24 1 4-2m40 2 4-2"/></g>
+              </g>
+            </svg>
+            <div class="selected-info"><label id="barName" for="pitch"></label><div class="select-shell pitch-select"><select id="pitch" aria-label="所选音条的音高"></select><svg class="icon chevron"><use href="#i-down"/></svg></div></div>
+          </div>
+          <div class="slider-head"><label for="angle">倾角</label><output id="angleRead" for="angle"></output></div>
+          <input type="range" id="angle" min="-45" max="45" step="1">
+          <div class="range-ends mono" aria-hidden="true"><span>−45°</span><span>0°</span><span>+45°</span></div>
+        </section>
+        <div class="history">
+          <button id="undo" disabled><svg class="icon"><use href="#i-undo"/></svg>撤销</button>
+          <button id="reset" disabled><svg class="icon"><use href="#i-reset"/></svg>还原本谱</button>
+        </div>
+        <p class="storage"><span id="saveLight"></span><span id="saveText">改动保存到本机</span></p>
+      </aside>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog"><button class="close" aria-label="关闭操作指南"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    <h2 id="guideTitle">操作指南</h2>
+    <p>释放小球后，发球口会把球向右送出。沿虚线看它弹到哪里，听它敲出哪些音。</p>
+    <dl><dt>改变落点</dt><dd>拖动音条，或移动发球口。选中音条后，调节倾角可以改变下一跳，调节音高可以给这一次碰撞换音。</dd>
+      <dt>用键盘演奏</dt><dd>空格释放或停止。Tab 聚焦音条，方向键微移，按住 Shift 加大步幅。Ctrl / ⌘ + Z 撤销。</dd>
+      <dt>带走乐句</dt><dd>三个谱面分别保存在当前浏览器。导出的 WAV 会保留碰撞力度和最后一声的余音。</dd></dl>
+    <label class="motion-option"><input type="checkbox" id="reduced">减少动态效果</label>
+  </dialog>
+  <noscript>请启用 JavaScript 以计算碰撞轨迹和合成声音。</noscript>
+  <script>
+/* Positions are in board units. The feeder releases to the right at 215 units/s. */
+(function (root) {
+  'use strict';
+
+  const constants = Object.freeze({
+    width: 800, height: 460, sourceY: 32, ballRadius: 8, railRadius: 9,
+    launchVX: 215, gravity: 420, restitution: 0.83, maxTime: 8
+  });
+  const { width, height, sourceY, ballRadius, railRadius, launchVX, gravity, restitution, maxTime } = constants;
+  const radius = ballRadius + railRadius;
+  const dt = 1 / 240;
+  const separation = 0.0001;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+  function prepareRail(bar) {
+    const radians = bar.angle * Math.PI / 180;
+    const ux = Math.cos(radians);
+    const uy = Math.sin(radians);
+    const hx = ux * bar.length / 2;
+    const hy = uy * bar.length / 2;
+    return {
+      bar, ux, uy, ax: bar.x - hx, ay: bar.y - hy, bx: bar.x + hx, by: bar.y + hy,
+      left: bar.x - Math.abs(hx) - radius, right: bar.x + Math.abs(hx) + radius,
+      top: bar.y - Math.abs(hy) - radius, bottom: bar.y + Math.abs(hy) + radius
+    };
+  }
+
+  // Sweep the ball center against a rail expanded by its radius. The two offset
+  // faces and the two round caps cover the entire capsule, including grazing hits.
+  function sweepRail(x, y, dx, dy, rail) {
+    if (Math.max(x, x + dx) < rail.left || Math.min(x, x + dx) > rail.right ||
+        Math.max(y, y + dy) < rail.top || Math.min(y, y + dy) > rail.bottom) return null;
+
+    const { ax, ay, bx, by, ux, uy, bar } = rail;
+    const along = (x - ax) * ux + (y - ay) * uy;
+    const side = (y - ay) * ux - (x - ax) * uy;
+    const across = dy * ux - dx * uy;
+    const nearest = clamp(along, 0, bar.length);
+    const nearX = x - (ax + ux * nearest);
+    const nearY = y - (ay + uy * nearest);
+    const dist = Math.hypot(nearX, nearY);
+
+    if (dist < radius - separation / 2) {
+      const nx = dist > 1e-8 ? nearX / dist : uy;
+      const ny = dist > 1e-8 ? nearY / dist : -ux;
+      return { f: 0, nx, ny, push: radius - dist, bar };
+    }
+
+    let first = null;
+    if (Math.abs(across) > 1e-12) {
+      const sign = across < 0 ? 1 : -1;
+      const f = (sign * radius - side) / across;
+      if (f >= 0 && f <= 1) {
+        const s = along + f * (dx * ux + dy * uy);
+        if (s >= 0 && s <= bar.length) first = { f, nx: -sign * uy, ny: sign * ux, bar };
+      }
+    }
+
+    const a = dx * dx + dy * dy;
+    if (a < 1e-16) return first;
+    for (let end = 0; end < 2; end++) {
+      const rx = x - (end ? bx : ax);
+      const ry = y - (end ? by : ay);
+      const b = rx * dx + ry * dy;
+      const c = rx * rx + ry * ry - radius * radius;
+      const disc = b * b - a * c;
+      if (b >= 0 || disc < 0) continue;
+      // Equivalent to (-b - sqrt(disc))/a, stable at near-zero contact times.
+      const f = c / (-b + Math.sqrt(disc));
+      if (f < 0 || f > 1 || (first && f >= first.f)) continue;
+      const movedAlong = along + f * (dx * ux + dy * uy);
+      if (end ? movedAlong < bar.length : movedAlong > 0) continue;
+      first = { f, nx: (rx + f * dx) / radius, ny: (ry + f * dy) / radius, bar };
+    }
+    return first;
+  }
+
+  // Side walls and the ceiling return the ball. The open bottom ends the run
+  // when the whole ball has left the canvas. A trapped edited score stops at 8s.
+  function boundary(x, y, dx, dy) {
+    let contact = null;
+    if (dx < 0 && x + dx <= ballRadius) contact = { f: (ballRadius - x) / dx, nx: 1, ny: 0 };
+    if (dx > 0 && x + dx >= width - ballRadius) contact = { f: (width - ballRadius - x) / dx, nx: -1, ny: 0 };
+    if (dy < 0 && y + dy <= ballRadius) {
+      const f = (ballRadius - y) / dy;
+      if (!contact || f < contact.f) contact = { f, nx: 0, ny: 1 };
+    }
+    if (dy > 0 && y + dy >= height + ballRadius) {
+      const f = (height + ballRadius - y) / dy;
+      if (!contact || f < contact.f) contact = { f, exit: true };
+    }
+    return contact;
+  }
+
+  function simulate(score) {
+    const rails = score.bars.map(prepareRail);
+    let x = clamp(score.sourceX, ballRadius, width - ballRadius);
+    let y = sourceY;
+    let vx = launchVX;
+    let vy = 0;
+    let time = 0;
+    const frames = [];
+    const hits = [];
+    const lastSound = new Map();
+
+    function recordFrame() {
+      const frame = { t: time, x, y };
+      if (frames.length && Math.abs(frames[frames.length - 1].t - time) < 1e-9) {
+        frames[frames.length - 1] = frame;
+      } else {
+        frames.push(frame);
+      }
+    }
+
+    recordFrame();
+    for (let tick = 1; tick <= Math.round(maxTime / dt); tick++) {
+      const end = tick * dt;
+      let remaining = end - time;
+      // The chord of the ballistic arc differs by <0.001 board units per tick.
+      // Resolve successive contacts inside the same tick, including rail/wall corners.
+      for (let encounter = 0; remaining > 1e-9 && encounter < 6; encounter++) {
+        const dx = vx * remaining;
+        const dy = (vy + 0.5 * gravity * remaining) * remaining;
+        let contact = boundary(x, y, dx, dy);
+        for (const rail of rails) {
+          const candidate = sweepRail(x, y, dx, dy, rail);
+          if (candidate && (!contact || candidate.f < contact.f)) contact = candidate;
+        }
+
+        const fraction = contact ? clamp(contact.f, 0, 1) : 1;
+        const elapsed = remaining * fraction;
+        x += dx * fraction;
+        y += dy * fraction;
+        vy += gravity * elapsed;
+        time += elapsed;
+        remaining -= elapsed;
+        if (!contact) break;
+        if (contact.exit) {
+          recordFrame();
+          return { frames, hits, duration: time };
+        }
+
+        const { nx, ny, bar } = contact;
+        const push = contact.push || 0;
+        x += nx * (push + separation);
+        y += ny * (push + separation);
+        const incoming = -(vx * nx + vy * ny);
+        if (incoming <= 0) continue;
+        if (bar) {
+          if (incoming > 32 && time - (lastSound.get(bar.id) ?? -Infinity) > 0.065) {
+            hits.push({
+              t: time, x: x - nx * ballRadius, y: y - ny * ballRadius,
+              barId: bar.id, pitch: bar.pitch, strength: clamp(incoming / 460, 0, 1)
+            });
+            lastSound.set(bar.id, time);
+            recordFrame();
+          }
+          // Keep most tangential velocity, return a fixed fraction along the normal.
+          vx = (vx + incoming * nx) * 0.985 + restitution * incoming * nx;
+          vy = (vy + incoming * ny) * 0.985 + restitution * incoming * ny;
+        } else {
+          vx += (1 + 0.85) * incoming * nx;
+          vy += (1 + 0.85) * incoming * ny;
+          recordFrame();
+        }
+      }
+      time = end;
+      if (tick % 4 === 0) recordFrame();
+    }
+    return { frames, hits, duration: time };
+  }
+
+  const api = { constants, simulate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.DropPhysics = api;
+})(globalThis);
+
+</script>
+  <script>
+(function (root) {
+  'use strict';
+
+  function layout(id, name, sourceX, rails) {
+    const bars = rails.map(([x, y, length, angle, pitch], i) => ({
+      id: 'r' + (i + 1), x, y, length, angle, pitch
+    }));
+    return { id, name, score: { presetId: id, sourceX, bars } };
+  }
+
+  const layouts = [
+    layout('cascade', '折返阶梯', 100, [
+      [218, 116, 140, 16, 0],
+      [434, 183, 145, 13, 2],
+      [714, 250, 125, -25, 4],
+      [493, 320, 135, -30, 6],
+      [280, 388, 128, 14, 3]
+    ]),
+    layout('skipping', '水面跳石', 110, [
+      [224, 107, 112, -5, 2],
+      [431, 152, 124, 2, 4],
+      [706, 247, 110, -25, 7],
+      [477, 348, 133, -22, 5]
+    ]),
+    layout('echo', '回声室', 420, [
+      [554, 112, 150, -44, 5],
+      [308, 199, 149, 9, 2],
+      [151, 258, 153, 35, 5],
+      [410, 332, 145, 35, 2],
+      [525, 395, 145, -10, 0]
+    ])
+  ];
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = layouts;
+  else root.DropLayouts = layouts;
+})(globalThis);
+
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  const rate = 44100;
+  const maxSeconds = 60;
+  const tailFrames = Math.round(1.8 * rate);
+  const pitches = Object.freeze(['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5']);
+  const midi = [60, 62, 64, 67, 69, 72, 74, 76];
+  const voices = [];
+
+  // A damped resonator obeys a two-sample recurrence. Its phase starts at
+  // zero at contact. Upper bending modes lose energy faster than the body.
+  function addMode(target, frequency, seconds, amplitude) {
+    const angle = 2 * Math.PI * frequency / rate;
+    const decay = Math.exp(-1 / (seconds * rate));
+    const feedback = 2 * decay * Math.cos(angle);
+    const damping = decay * decay;
+    let previous = 0;
+    let current = amplitude * decay * Math.sin(angle);
+    for (let i = 1; i < target.length; i++) {
+      target[i] += current;
+      const next = feedback * current - damping * previous;
+      previous = current;
+      current = next;
+    }
+  }
+
+  function getVoice(pitch) {
+    if (voices[pitch]) return voices[pitch];
+    const frequency = 440 * 2 ** ((midi[pitch] - 69) / 12);
+    const body = new Float32Array(tailFrames);
+    const upper = new Float32Array(tailFrames);
+    const sustain = (440 / frequency) ** 0.25;
+    addMode(body, frequency, 0.29 * sustain, 0.83);
+    addMode(body, frequency * 1.005, 0.18 * sustain, 0.17);
+    addMode(upper, frequency * 3.96, 0.12 * sustain, 0.44);
+    addMode(upper, frequency * 9.17, 0.042 * sustain, 0.17);
+
+    const attack = Math.round(rate * 0.0023);
+    const release = Math.round(rate * 0.024);
+    for (let i = 0; i < attack; i++) {
+      const gain = 0.5 - 0.5 * Math.cos(Math.PI * i / attack);
+      body[i] *= gain;
+      upper[i] *= gain;
+    }
+    for (let i = 0; i < release; i++) {
+      const index = tailFrames - 1 - i;
+      const gain = 0.5 - 0.5 * Math.cos(Math.PI * i / release);
+      body[index] *= gain;
+      upper[index] *= gain;
+    }
+    voices[pitch] = { body, upper };
+    return voices[pitch];
+  }
+
+  function audible(hit) {
+    return hit && Number.isFinite(hit.t) && hit.t >= 0 && hit.t <= maxSeconds &&
+      Number.isInteger(hit.pitch) && hit.pitch >= 0 && hit.pitch < pitches.length &&
+      Number.isFinite(hit.strength) && hit.strength > 0;
+  }
+
+  // Use the same sample boundaries for the score ruler, player and file.
+  function frameCount(hits = [], duration = 0) {
+    const seconds = Number.isFinite(duration) ? Math.min(maxSeconds, Math.max(0, duration)) : 0;
+    let frames = Math.ceil(seconds * rate);
+    for (const hit of hits) {
+      if (audible(hit)) frames = Math.max(frames, Math.round(hit.t * rate) + tailFrames);
+    }
+    return frames;
+  }
+
+  function render(hits = [], duration = 0) {
+    const frames = frameCount(hits, duration);
+    const samples = new Float32Array(frames);
+    for (const hit of hits) {
+      if (!audible(hit)) continue;
+      const start = Math.round(hit.t * rate);
+      const pitch = hit.pitch;
+      const strength = Math.min(1, hit.strength);
+      const { body, upper } = getVoice(pitch);
+      const volume = 0.4 * strength ** 0.77;
+      const brightness = volume * (0.1 + 0.9 * strength);
+      for (let i = 0; i < tailFrames; i++) {
+        samples[start + i] += body[i] * volume + upper[i] * brightness;
+      }
+    }
+
+    // Leave a quiet note's waveform intact. Compress only peaks created
+    // by overlapping bars, with a continuous slope at the knee.
+    for (let i = 0; i < frames; i++) {
+      const excess = Math.abs(samples[i]) - 0.68;
+      if (excess > 0) samples[i] = Math.sign(samples[i]) * (0.68 + 0.30 * excess / (0.30 + excess));
+    }
+    return samples;
+  }
+
+  function toWav(samples) {
+    if (!Number.isSafeInteger(samples.length) || samples.length < 0 || samples.length > rate * maxSeconds + tailFrames) {
+      throw new RangeError('PCM exceeds the maximum score length');
+    }
+    const dataSize = samples.length * 2;
+    const bytes = new Uint8Array(44 + dataSize);
+    const view = new DataView(bytes.buffer);
+    function tag(offset, value) {
+      for (let i = 0; i < value.length; i++) bytes[offset + i] = value.charCodeAt(i);
+    }
+    tag(0, 'RIFF');
+    view.setUint32(4, 36 + dataSize, true);
+    tag(8, 'WAVEfmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, rate, true);
+    view.setUint32(28, rate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    tag(36, 'data');
+    view.setUint32(40, dataSize, true);
+    for (let i = 0; i < samples.length; i++) {
+      const sample = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(44 + i * 2, Math.round(sample * (sample < 0 ? 32768 : 32767)), true);
+    }
+    return bytes;
+  }
+
+  const sound = Object.freeze({ rate, pitches, frameCount, render, toWav });
+  if (typeof module !== 'undefined' && module.exports) module.exports = sound;
+  else globalThis.DropSound = sound;
+})();
+
+</script>
+  <script>
+(function (root) {
+  'use strict';
+
+  const width = 800, height = 460, railRadius = 9;
+  const editable = ['x', 'y', 'angle', 'pitch'];
+  const activeKey = 'drop-score.active';
+  const draftKey = id => 'drop-score.draft.' + id;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const inRange = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
+
+  function copyScore(score) {
+    return { ...score, bars: score.bars.map(bar => ({ ...bar })) };
+  }
+
+  function validPatch(patch) {
+    return patch && typeof patch === 'object' && !Array.isArray(patch) &&
+      Object.keys(patch).every(key => editable.includes(key) && Number.isFinite(patch[key]));
+  }
+
+  // The endpoints sit half a rail length from its center. A round cap adds
+  // another radius in each direction, even when the projected length is zero.
+  function normalizeBar(bar, patch) {
+    if (!validPatch(patch)) return { ...bar };
+    const next = { ...bar, ...patch };
+    next.angle = clamp(Math.round(next.angle), -45, 45);
+    next.pitch = clamp(Math.round(next.pitch), 0, 7);
+    const radians = next.angle * Math.PI / 180;
+    const marginX = Math.abs(Math.cos(radians)) * bar.length / 2 + railRadius;
+    const marginY = Math.abs(Math.sin(radians)) * bar.length / 2 + railRadius;
+    next.x = clamp(next.x, marginX, width - marginX);
+    next.y = clamp(next.y, marginY, height - marginY);
+    return next;
+  }
+
+  const sameEdit = (a, b) => editable.every(key => a[key] === b[key]);
+  const sameScore = (a, b) => a.sourceX === b.sourceX &&
+    a.bars.every((bar, i) => sameEdit(bar, b.bars[i]));
+
+  function validScore(score, base) {
+    if (!score || score.presetId !== base.presetId || !inRange(score.sourceX, 18, 782) ||
+        !Array.isArray(score.bars) || score.bars.length !== base.bars.length) return false;
+    return score.bars.every((bar, index) => {
+      const original = base.bars[index];
+      return bar && bar.id === original.id && bar.length === original.length &&
+        editable.every(key => Number.isFinite(bar[key])) && sameEdit(bar, normalizeBar(bar, {}));
+    });
+  }
+
+  function create(layouts, storage) {
+    const sessions = new Map();
+    const readIssues = new Map();
+    const writeIssues = new Map();
+    if (storage === undefined) {
+      try { storage = root.localStorage; } catch { storage = null; }
+    }
+
+    function read(key, valid) {
+      let raw;
+      try {
+        raw = storage.getItem(key);
+      } catch {
+        readIssues.set(key, '浏览器暂时无法读取本地草稿。');
+        return null;
+      }
+      if (raw === null) return null;
+      try {
+        const data = JSON.parse(raw);
+        if (data && data.version === 1 && valid(data)) return data;
+      } catch { /* Malformed JSON follows the same fallback as an invalid score. */ }
+      readIssues.set(key, key === activeKey
+        ? '上次的谱面选择无法读取，已打开第一张谱面。'
+        : '这张谱面的草稿无法读取，已载入原谱。');
+      return null;
+    }
+
+    function write(key, data) {
+      try {
+        storage.setItem(key, JSON.stringify({ version: 1, ...data }));
+        writeIssues.delete(key);
+        readIssues.delete(key);
+      } catch {
+        writeIssues.set(key, key === activeKey
+          ? '浏览器暂时无法记住当前选中的谱面。'
+          : '浏览器暂时无法保存这张谱面，改动保留在当前页面。');
+      }
+    }
+
+    for (const layout of layouts) {
+      const base = copyScore(layout.score);
+      const saved = read(draftKey(layout.id), data => validScore(data.score, base));
+      // Restore only the editable fields, preserving the authored instrument
+      // identity and geometry even when a stored document has extra properties.
+      const score = saved ? {
+        ...base, sourceX: saved.score.sourceX,
+        bars: base.bars.map((bar, index) => {
+          const { x, y, angle, pitch } = saved.score.bars[index];
+          return { ...bar, x, y, angle, pitch };
+        })
+      } : base;
+      sessions.set(layout.id, { base, score, history: [] });
+    }
+    const selection = read(activeKey, data => sessions.has(data.activeId));
+    let activeId = selection ? selection.activeId : layouts[0].id;
+    const current = () => sessions.get(activeId);
+    const issue = issues => issues.get(draftKey(activeId)) || issues.get(activeKey) || null;
+
+    function commit(next) {
+      const session = current();
+      if (sameScore(next, session.score)) return false;
+      session.history.push(session.score);
+      session.score = next;
+      write(draftKey(activeId), { score: next });
+      return true;
+    }
+
+    return {
+      get score() { return copyScore(current().score); },
+      get activeId() { return activeId; },
+      get canUndo() { return current().history.length > 0; },
+      get dirty() { return !sameScore(current().score, current().base); },
+      get loadIssue() { return issue(readIssues); },
+      get saveIssue() { return issue(writeIssues); },
+      select(id) {
+        if (!sessions.has(id) || id === activeId) return false;
+        activeId = id;
+        write(activeKey, { activeId });
+        return true;
+      },
+      updateBar(id, patch) {
+        const { score } = current();
+        const index = score.bars.findIndex(bar => bar.id === id);
+        if (index < 0 || !validPatch(patch)) return false;
+        const bars = score.bars.slice();
+        bars[index] = normalizeBar(bars[index], patch);
+        return commit({ ...score, bars });
+      },
+      setSource(x) {
+        if (!Number.isFinite(x)) return false;
+        return commit({ ...current().score, sourceX: clamp(x, 18, 782) });
+      },
+      reset() { return commit(current().base); },
+      undo() {
+        const session = current();
+        if (!session.history.length) return false;
+        session.score = session.history.pop();
+        write(draftKey(activeId), { score: session.score });
+        return true;
+      }
+    };
+  }
+
+  const api = { create, normalizeBar };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.DropEditor = api;
+})(globalThis);
+
+</script>
+  <script>
+/* The instrument uses the same 800 × 460 coordinates as the collision solver. */
+(function (root) {
+  'use strict';
+
+  const notes = root.DropSound?.pitches || ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'];
+  // Lacquer face, shadow edge and upper bevel for each pitch.
+  const palette = [
+    ['#ff805b', '#a94834', '#ffb294'], ['#709aff', '#405595', '#acc5ff'],
+    ['#80d2b3', '#487e69', '#b0e9ce'], ['#f3c75d', '#a07931', '#ffe3a0'],
+    ['#b99be3', '#72568b', '#ddc6f4'], ['#ed97ab', '#975c70', '#fac6d2'],
+    ['#76a4ed', '#465f91', '#b5d0f8'], ['#b4d580', '#688647', '#d7ebb6']
+  ];
+  const svgNS = 'http://www.w3.org/2000/svg';
+  let instanceCount = 0;
+
+  function pitchIndex(pitch) {
+    if (Number.isInteger(pitch) && pitch >= 0 && pitch < notes.length) return pitch;
+    return Math.max(0, notes.indexOf(pitch));
+  }
+
+  function color(pitch) {
+    return palette[pitchIndex(pitch)][0];
+  }
+
+  function svgNode(name, attrs) {
+    const node = document.createElementNS(svgNS, name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  }
+
+  function faceMarkup(prefix) {
+    const ref = name => 'url(#' + prefix + name + ')';
+    const gradients = palette.map(([face, edge, bright], index) =>
+      '<linearGradient id="' + prefix + 'pitch' + index + '" x2="0" y2="1" gradientUnits="objectBoundingBox">' +
+      '<stop stop-color="' + bright + '"/><stop offset=".19" stop-color="' + face + '"/>' +
+      '<stop offset=".80" stop-color="' + face + '"/><stop offset="1" stop-color="' + edge + '"/></linearGradient>'
+    ).join('');
+
+    let ticks = '';
+    for (let y = 40; y <= 420; y += 10) {
+      const extent = y % 50 === 0 ? 8 : y % 20 === 0 ? 5 : 3;
+      ticks += 'M8 ' + y + 'h' + extent + 'M792 ' + y + 'h-' + extent;
+    }
+    const screws = [[13, 13, 25], [787, 13, -24], [13, 447, -20], [787, 447, 34]]
+      .map(([x, y, r]) => '<use href="#' + prefix + 'screw" transform="translate(' + x + ' ' + y + ') rotate(' + r + ')" />').join('');
+
+    return `
+      <defs>
+        <linearGradient id="${prefix}face" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#363a32"/><stop offset=".52" stop-color="#2d312b"/><stop offset="1" stop-color="#262922"/>
+        </linearGradient>
+        <linearGradient id="${prefix}steel" x2="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#a5a498"/><stop offset=".24" stop-color="#65685c"/><stop offset=".74" stop-color="#464a40"/><stop offset="1" stop-color="#272b24"/>
+        </linearGradient>
+        <radialGradient id="${prefix}marble" cx=".30" cy=".23" r=".85">
+          <stop stop-color="#fffceb"/><stop offset=".42" stop-color="#f5eac4"/><stop offset=".77" stop-color="#d6c89b"/><stop offset="1" stop-color="#968c6a"/>
+        </radialGradient>
+        <radialGradient id="${prefix}glow">
+          <stop offset=".32" stop-color="#f8efc9" stop-opacity=".18"/><stop offset="1" stop-color="#f8efc9" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="${prefix}holes" width="22" height="22" patternUnits="userSpaceOnUse" x="4" y="4">
+          <circle cx="11" cy="11.7" r="1.22" fill="#eee8d3" opacity=".16"/>
+          <circle cx="11" cy="11" r="1.2" fill="#191d18"/>
+          <circle cx="11" cy="10.6" r=".67" fill="#121611" opacity=".7"/>
+        </pattern>
+        <pattern id="${prefix}grain" width="13" height="17" patternUnits="userSpaceOnUse">
+          <path d="M1 2h.45m5 4h.5m3 8h.6" stroke="#e8e7cf" stroke-width=".58" opacity=".11"/>
+          <path d="M8 2h.6M2 13h.6" stroke="#10150f" stroke-width=".7" opacity=".26"/>
+        </pattern>
+        <g id="${prefix}screw">
+          <circle cy=".7" r="3.25" fill="#76786c" opacity=".55"/>
+          <circle r="3.25" fill="#1d211c"/><circle cy="-.15" r="2.45" fill="${ref('steel')}"/>
+          <path d="M-1.45 0h2.9" stroke="#22261e" stroke-width=".85" stroke-linecap="round"/>
+        </g>
+        ${gradients}
+      </defs>
+      <style>
+        .db-scenery,.db-trail,.db-contacts,.db-moving,.db-next,.db-mobile-pitch {pointer-events:none}
+        .db-bar {cursor:grab;outline:none;touch-action:none}
+        .db-bar>* {pointer-events:none}
+        .db-bar .db-hitbox {pointer-events:stroke;touch-action:none;stroke-width:30px;vector-effect:non-scaling-stroke}
+        .db-bar:active,.db-dragging .db-bar {cursor:grabbing}
+        .db-rim,.db-keyfocus,.db-sounding {display:none}
+        .db-bar[data-selected] .db-rim,.db-bar:hover .db-rim,.db-bar:focus-visible .db-keyfocus,
+        .db-bar[data-sounding] .db-sounding {display:block}
+        .db-trigger {outline:none}
+        .db-trigger[role=button] {cursor:pointer}
+        .db-trigger:focus-visible .db-keyfocus {display:block}
+        @media (pointer:coarse) {.db-bar .db-hitbox {stroke-width:44px}}
+      </style>
+      <g class="db-scenery" aria-hidden="true">
+        <rect width="800" height="460" fill="${ref('face')}"/>
+        <rect x="4" y="4" width="792" height="452" fill="${ref('grain')}"/>
+        <rect x="20" y="8" width="760" height="444" fill="${ref('holes')}"/>
+        <rect x=".7" y=".7" width="798.6" height="458.6" rx="2" fill="none" stroke="#121610" stroke-opacity=".72"/>
+        <path d="M2 458V2H798" fill="none" stroke="#9b9f8e" stroke-opacity=".17"/>
+        <path d="${ticks}" fill="none" stroke="#929586" stroke-width=".85" opacity=".65"/>
+        ${screws}
+      </g>
+      <g class="db-trail" aria-hidden="true">
+        <path fill="none" stroke="#e8e5cf" stroke-width="2" stroke-opacity=".51" stroke-linecap="round" stroke-dasharray=".3 6.8"/>
+        <path class="db-flight" fill="none" stroke="#f8edc9" stroke-width="2.35" stroke-linecap="round" stroke-dasharray="1 4.5"/>
+        <path class="db-arrow" d="m-4-3.2 4.8 3.2-4.8 3.2" fill="none" stroke="#fff2cf" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g class="db-bars"></g>
+      <g class="db-contacts" aria-hidden="true"></g>
+      <g class="db-next" aria-hidden="true">
+        <path class="db-leader" fill="none" stroke="#ece3c5" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <g class="db-number">
+          <circle r="8.2" fill="#f7edce" stroke="#24281e" stroke-width="1.4"/>
+          <text y="3.7" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#272b21"></text>
+        </g>
+      </g>
+      <g class="db-mobile-pitch" aria-hidden="true" display="none">
+        <rect x="-11" y="-7.5" width="22" height="15" rx="2" fill="#282c25" stroke-width=".8"/>
+        <text y="3.7" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700"></text>
+      </g>
+      <g class="db-trigger">
+        <rect x="-49" y="-21" width="66" height="43" rx="5" fill="transparent"/>
+        <rect class="db-keyfocus" x="-50" y="-22" width="69" height="45" rx="6" fill="none" stroke="#fff1bb" stroke-dasharray="3 3"/>
+        <g class="db-housing">
+        <path d="M-43-14h24l6 6h9v3h-12v10H4v4h-19l-5 6h-23z" transform="translate(1 2.5)" fill="#141913" opacity=".75"/>
+        <path d="M-44-16h24l7 7h9v4h-12V5H4v4h-18l-6 7h-24z" fill="${ref('steel')}" stroke="#20241d" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M-43-15h23l7 7h8M-16 6H3" fill="none" stroke="#b5b3a2" stroke-width="1.1" opacity=".8"/>
+        <rect x="-40" y="-10" width="19" height="20" rx="3" fill="#292c25" stroke="#808276" stroke-width=".7"/>
+        <path d="M-36-6v12m4-12v12m4-12v12m4-12v12" fill="none" stroke="#606455" stroke-width="1.5"/>
+        <circle cx="-38" cy="-13" r="1.1" fill="#b7b7a5"/><circle cx="-38" cy="13" r="1.1" fill="#33372c"/>
+        <path d="M-13-3h7v6h-7z" fill="#9b9a85" stroke="#44463b" stroke-width=".8"/>
+        </g>
+        <g class="db-compact-housing" display="none">
+          <path d="M-15-19h8v12h5v3h-5v9H4v4h-19z" fill="${ref('steel')}" stroke="#23271e" stroke-width="1.2"/>
+          <path d="M-14-18h6m-6 4h5m-5 3h5M-8 6H3" stroke="#a3a392" stroke-width="1.1"/>
+        </g>
+      </g>
+      <g class="db-moving" aria-hidden="true">
+        <circle class="db-impact" fill="none" stroke="#fff2bd" stroke-width="1.6" display="none"/>
+        <g class="db-ball">
+          <circle r="18" fill="${ref('glow')}"/><ellipse cx="1" cy="4" rx="8.8" ry="7" fill="#181b13" opacity=".63"/>
+          <circle r="8" fill="${ref('marble')}" stroke="#f6edcd" stroke-opacity=".75" stroke-width=".8"/>
+          <ellipse cx="-2.3" cy="-3.1" rx="2.15" ry="1.2" transform="rotate(-27 -2.3 -3.1)" fill="#fffef4"/>
+        </g>
+      </g>`;
+  }
+
+  function makeBar(id, prefix) {
+    const node = svgNode('g', {
+      class: 'db-bar', 'data-bar': id, tabindex: 0, role: 'button', 'aria-pressed': 'false'
+    });
+    node.innerHTML = `
+      <rect class="db-shadow" fill="#10150f" opacity=".56" rx="10"/>
+      <rect class="db-keyfocus" fill="none" stroke="#fff3b7" stroke-width="2" rx="14.5"/>
+      <rect class="db-rim" fill="none" stroke="#f7ecd0" stroke-opacity=".9" stroke-dasharray="3 3.5" stroke-width="1" rx="12.5"/>
+      <rect class="db-lip" rx="9" stroke="#151913" stroke-width="1.3"/>
+      <rect class="db-face" rx="8.4"/>
+      <path class="db-glint" fill="none" stroke="#fff4db" stroke-opacity=".44" stroke-linecap="round" stroke-width=".8"/>
+      <g class="db-fasteners" fill="#292d26" pointer-events="none"></g>
+      <text class="db-note" y="3.1" dominant-baseline="auto" fill="#22261f" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="700" font-size="12" letter-spacing=".45"></text>
+      <path class="db-grip" fill="none" stroke="#23261e" stroke-opacity=".32" stroke-linecap="round" stroke-width="1.05"/>
+      <rect class="db-sounding" rx="9" fill="#fff9d4" fill-opacity=".20" stroke="#fff2bc" stroke-width="1.5"/>
+      <path class="db-hitbox" stroke="transparent" stroke-linecap="round" fill="none"/>
+    `;
+    const part = name => node.querySelector('.db-' + name);
+    const els = Object.fromEntries(['shadow', 'keyfocus', 'rim', 'lip', 'face', 'glint', 'fasteners', 'note', 'grip', 'sounding', 'hitbox'].map(k => [k, part(k)]));
+    for (let i = 0; i < 2; i++) {
+      const pin = svgNode('g', {});
+      pin.innerHTML = '<circle cy=".45" r="3.35" fill="#fff8df" opacity=".35"/>' +
+        '<circle r="3.15" fill="#3a3c31"/><circle cy="-.05" r="2.35" fill="url(#' + prefix + 'steel)"/>' +
+        '<path d="M-1.45 .55l2.9-1.1" stroke="#272b23" stroke-width=".8" stroke-linecap="round"/>';
+      els.fasteners.appendChild(pin);
+    }
+    return { node, els, length: null, pitch: null };
+  }
+
+  function setAttrs(node, attrs) {
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  }
+
+  function updateBar(draw, bar, selected, prefix, index) {
+    const { node, els } = draw;
+    node.setAttribute('transform', 'translate(' + bar.x + ' ' + bar.y + ') rotate(' + bar.angle + ')');
+    node.toggleAttribute('data-selected', selected);
+    node.setAttribute('aria-pressed', String(selected));
+    const p = pitchIndex(bar.pitch);
+    if (draw.pitch !== p || draw.index !== index) {
+      els.lip.setAttribute('fill', palette[p][1]);
+      els.face.setAttribute('fill', 'url(#' + prefix + 'pitch' + p + ')');
+      els.note.textContent = notes[p];
+      node.setAttribute('aria-label', '音条 ' + (index + 1) + '，' + notes[p] + '。方向键移动，按住 Shift 加大步幅。');
+      draw.pitch = p;
+      draw.index = index;
+    }
+    if (draw.length === bar.length) return;
+    draw.length = bar.length;
+    const half = bar.length / 2;
+    const rect = (part, x, y, width, height) => setAttrs(els[part], { x, y, width, height });
+    rect('shadow', -half - 8, -6, bar.length + 18, 19);
+    rect('keyfocus', -half - 14.5, -14.5, bar.length + 29, 29);
+    rect('rim', -half - 12.5, -12.5, bar.length + 25, 25);
+    rect('lip', -half - 9, -9, bar.length + 18, 18);
+    rect('face', -half - 8.6, -8.8, bar.length + 17.2, 15.8);
+    rect('sounding', -half - 9, -9, bar.length + 18, 18);
+    els.glint.setAttribute('d', 'M' + (-half + 1) + ' -7.6H' + (half - 1));
+    els.fasteners.children[0].setAttribute('transform', 'translate(' + (-half + 1) + ' -.5)');
+    els.fasteners.children[1].setAttribute('transform', 'translate(' + (half - 1) + ' -.5)');
+    els.note.setAttribute('x', -half + 13);
+    let grip = '';
+    for (let i = 0; i < 3; i++) grip += 'M' + (half - 22 + i * 3) + ' -3v5';
+    els.grip.setAttribute('d', grip);
+    els.hitbox.setAttribute('d', 'M' + (-half) + ' 0H' + half);
+  }
+
+  // Return the index of the last sample at or before the supplied time.
+  function sampleIndex(samples, time) {
+    let lo = -1;
+    let hi = samples.length;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1;
+      if (samples[mid].t <= time) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function trace(frames) {
+    return frames.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join('');
+  }
+
+  function railDistance(p, bar) {
+    const a = bar.angle * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+    const dx = p.x - bar.x, dy = p.y - bar.y;
+    const along = Math.max(-bar.length / 2, Math.min(bar.length / 2, dx * ux + dy * uy));
+    return Math.hypot(dx - along * ux, dy - along * uy);
+  }
+
+  function create(svg, callbacks = {}) {
+    const prefix = 'drop-board-' + (++instanceCount) + '-';
+    svg.setAttribute('viewBox', '0 0 800 460');
+    svg.innerHTML = faceMarkup(prefix);
+    const inBoard = selector => svg.querySelector('.db-' + selector);
+    const barsLayer = inBoard('bars');
+    const trail = inBoard('trail');
+    const contacts = inBoard('contacts');
+    const trigger = inBoard('trigger');
+    const ball = inBoard('ball');
+    const impact = inBoard('impact');
+    const flight = inBoard('flight');
+    const arrow = inBoard('arrow');
+    const next = inBoard('next');
+    const leader = inBoard('leader');
+    const number = inBoard('number');
+    const mobilePitch = inBoard('mobile-pitch');
+    const path = trail.querySelector('path');
+    const drawings = new Map();
+    let score, simulation, selected, drag;
+    let playingBar = null;
+    let atTime = null;
+    let prefersReduced = false;
+    let previewRequest = 0;
+    let trailVisible = true, indicated = -2;
+    let boardWidth = svg.getBoundingClientRect().width || 800;
+
+    // Annotations keep their screen size while their anchors stay in physics coordinates.
+    function placePitch(scale, marker) {
+      const b = score.bars.find(bar => bar.id === selected);
+      if (!b || boardWidth > 540) {
+        mobilePitch.setAttribute('display', 'none');
+        return;
+      }
+      const a = b.angle * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+      const end = b.length / 2 + 9 + 15 * scale, side = 9 + 12 * scale;
+      const candidates = [[-end, 0], [end, 0], [-b.length / 4, side], [-b.length / 4, -side]];
+      let best, bestRoom = -Infinity;
+      for (const [u, v] of candidates) {
+        const x = Math.max(13 * scale, Math.min(800 - 13 * scale, b.x + ux * u - uy * v));
+        const y = Math.max(10 * scale, Math.min(460 - 10 * scale, b.y + uy * u + ux * v));
+        const room = Math.min(...score.bars.map(rail => railDistance({ x, y }, rail) - 9 - 12 * scale),
+          marker ? Math.hypot(x - marker.x, y - marker.y) - 21 * scale : Infinity);
+        if (room > bestRoom) {
+          best = { x, y };
+          bestRoom = room;
+        }
+        if (room >= 0) break;
+      }
+      setAttrs(mobilePitch, { display: 'inline', transform: 'translate(' + best.x + ' ' + best.y + ') scale(' + scale + ')' });
+      mobilePitch.querySelector('rect').setAttribute('stroke', color(b.pitch));
+      const label = mobilePitch.querySelector('text');
+      label.setAttribute('fill', color(b.pitch));
+      label.textContent = notes[pitchIndex(b.pitch)];
+    }
+
+    function indicate(index) {
+      if (index === indicated) return;
+      indicated = index;
+      const scale = Math.min(4, Math.max(.75, 800 / boardWidth));
+      const hit = trailVisible && simulation.hits[index];
+      next.setAttribute('display', hit ? 'inline' : 'none');
+      arrow.setAttribute('display', 'none');
+      if (!hit) {
+        flight.removeAttribute('d');
+        placePitch(scale, null);
+        return;
+      }
+      const frames = simulation.frames;
+      const start = index ? sampleIndex(frames, simulation.hits[index - 1].t) : 0;
+      const end = sampleIndex(frames, hit.t);
+      flight.setAttribute('d', trace(frames.slice(start, end + 1)));
+      const stop = frames[end];
+      const normal = Math.atan2(stop.y - hit.y, stop.x - hit.x);
+      const mx = Math.max(10 * scale, Math.min(800 - 10 * scale, hit.x + (Math.cos(normal) * 21 + 7) * scale));
+      const my = Math.max(10 * scale, Math.min(460 - 10 * scale, hit.y + Math.sin(normal) * 21 * scale));
+      leader.setAttribute('d', 'M' + hit.x + ' ' + hit.y + 'L' + mx + ' ' + my);
+      number.setAttribute('transform', 'translate(' + mx + ' ' + my + ') scale(' + scale + ')');
+      number.querySelector('text').textContent = index + 1;
+      const middle = Math.floor((start + end) / 2);
+      const p = frames[middle], q = frames[middle + 1];
+      if (q && Math.hypot(p.x - stop.x, p.y - stop.y) > 18 * scale &&
+          Math.hypot(p.x - frames[start].x, p.y - frames[start].y) > 16 * scale) {
+        const degrees = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        setAttrs(arrow, { display: 'inline', transform: 'translate(' + p.x + ' ' + p.y + ') rotate(' + degrees + ') scale(' + scale + ')' });
+      }
+      placePitch(scale, { x: mx, y: my });
+    }
+
+    new ResizeObserver(entries => {
+      const width = entries[0].contentRect.width;
+      if (!width || width === boardWidth) return;
+      boardWidth = width;
+      indicated = -2;
+      if (simulation) frame(atTime, prefersReduced);
+    }).observe(svg);
+
+    if (callbacks.play) {
+      setAttrs(trigger, { role: 'button', tabindex: 0, 'aria-label': '释放滚珠' });
+      trigger.addEventListener('click', () => callbacks.play());
+      trigger.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!e.repeat) callbacks.play();
+        }
+      });
+    } else {
+      trigger.setAttribute('aria-hidden', 'true');
+    }
+
+    function frame(time, reducedMotion = false) {
+      atTime = time;
+      prefersReduced = reducedMotion;
+      if (!score || !simulation) return;
+      const hitIndex = time == null ? -1 : sampleIndex(simulation.hits, time);
+      indicate(hitIndex + 1);
+      const hit = simulation.hits[hitIndex];
+      const age = hit ? time - hit.t : Infinity;
+      const barId = age < .24 ? hit.barId : null;
+      if (playingBar !== barId) {
+        drawings.get(playingBar)?.node.removeAttribute('data-sounding');
+        drawings.get(barId)?.node.setAttribute('data-sounding', '');
+        playingBar = barId;
+      }
+      let { x, y } = simulation.frames[0];
+      if (time != null && simulation.frames.length) {
+        const t = reducedMotion && time < simulation.duration ? (hit ? hit.t : 0) : time;
+        const samples = simulation.frames;
+        const idx = Math.max(0, sampleIndex(samples, t));
+        const a = samples[idx], b = samples[idx + 1] || a;
+        const blend = b.t > a.t ? Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t))) : 0;
+        x = a.x + (b.x - a.x) * blend;
+        y = a.y + (b.y - a.y) * blend;
+      }
+      ball.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+      const pulse = Boolean(hit && !reducedMotion && age < .25);
+      if (pulse) {
+        setAttrs(impact, { cx: hit.x, cy: hit.y, r: (5 + age * 62).toFixed(2), opacity: (.85 * (1 - age / .25)).toFixed(3), display: 'inline' });
+      } else {
+        impact.setAttribute('display', 'none');
+      }
+    }
+
+    function render(nextScore, nextSimulation, selectedId, showTrail = true) {
+      const changed = nextSimulation !== simulation;
+      score = nextScore;
+      selected = selectedId;
+      simulation = nextSimulation;
+      trailVisible = showTrail;
+      indicated = -2;
+      const live = new Set(score.bars.map(bar => bar.id));
+      for (const [id, draw] of drawings) {
+        if (!live.has(id)) {
+          draw.node.remove();
+          drawings.delete(id);
+        }
+      }
+      score.bars.forEach((bar, i) => {
+        if (!drawings.has(bar.id)) {
+          const draw = makeBar(bar.id, prefix);
+          drawings.set(bar.id, draw);
+          barsLayer.appendChild(draw.node);
+        }
+        updateBar(drawings.get(bar.id), bar, bar.id === selected, prefix, i);
+      });
+      if (changed) {
+        path.setAttribute('d', trace(simulation.frames));
+        contacts.replaceChildren(...simulation.hits.map(hit =>
+          svgNode('circle', { cx: hit.x, cy: hit.y, r: 2.1, fill: '#fcf0cf', stroke: '#34382e', 'stroke-width': .8 })));
+      }
+      trail.setAttribute('display', showTrail ? 'inline' : 'none');
+      contacts.setAttribute('display', showTrail ? 'inline' : 'none');
+      trigger.setAttribute('transform', 'translate(' + score.sourceX + ' 32)');
+      inBoard('housing').setAttribute('display', score.sourceX < 45 ? 'none' : 'inline');
+      inBoard('compact-housing').setAttribute('display', score.sourceX < 45 ? 'inline' : 'none');
+      frame(atTime, prefersReduced);
+    }
+
+    function point(e) {
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return null;
+      const coords = svg.createSVGPoint();
+      coords.x = e.clientX;
+      coords.y = e.clientY;
+      return coords.matrixTransform(matrix.inverse());
+    }
+
+    function barAt(p) {
+      // Choose the nearest centerline when enlarged touch targets overlap.
+      let best, nearest = Infinity;
+      for (const b of score.bars) {
+        const distance = railDistance(p, b);
+        if (distance < nearest) {
+          nearest = distance;
+          best = b;
+        }
+      }
+      return best;
+    }
+
+    function track(e) {
+      const p = point(e);
+      if (!p) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.clientX, e.clientY - drag.clientY) < 3) return;
+      drag.moved = true;
+      drag.x = p.x - drag.offsetX;
+      drag.y = p.y - drag.offsetY;
+    }
+
+    function finish(e, cancel) {
+      if (!drag || (e.pointerId != null && e.pointerId !== drag.pointerId)) return;
+      if (!cancel) track(e);
+      const previous = drag;
+      drag = null;
+      if (previewRequest) cancelAnimationFrame(previewRequest);
+      previewRequest = 0;
+      svg.classList.remove('db-dragging');
+      if (svg.hasPointerCapture(previous.pointerId)) svg.releasePointerCapture(previous.pointerId);
+      if (cancel) callbacks.cancelMove?.();
+      else if (previous.moved) callbacks.commitMove?.(previous.id, previous.x, previous.y);
+    }
+
+    svg.addEventListener('pointerdown', e => {
+      if (drag || !e.isPrimary || e.button !== 0 || !e.target.closest('[data-bar]')) return;
+      const p = point(e);
+      if (!p) return;
+      const bar = barAt(p);
+      if (!bar) return;
+      e.preventDefault();
+      if (selected !== bar.id) callbacks.select?.(bar.id);
+      drawings.get(bar.id)?.node.focus({ preventScroll: true });
+      drag = {
+        id: bar.id, pointerId: e.pointerId, clientX: e.clientX, clientY: e.clientY,
+        offsetX: p.x - bar.x, offsetY: p.y - bar.y, x: bar.x, y: bar.y, moved: false
+      };
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add('db-dragging');
+    });
+
+    // Some touch browsers start scrolling on an SVG shape even when it has
+    // touch-action:none. Keep ordinary page scrolling available on the board face.
+    svg.addEventListener('touchstart', e => {
+      if (drag && e.cancelable) e.preventDefault();
+    }, { passive: false });
+
+    svg.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      track(e);
+      if (drag.moved && !previewRequest) {
+        previewRequest = requestAnimationFrame(() => {
+          previewRequest = 0;
+          if (drag) callbacks.previewMove?.(drag.id, drag.x, drag.y);
+        });
+      }
+    });
+    svg.addEventListener('pointerup', e => finish(e, false));
+    svg.addEventListener('pointercancel', e => finish(e, true));
+    svg.addEventListener('lostpointercapture', e => finish(e, true));
+    svg.addEventListener('click', e => {
+      // Assistive technologies can activate SVG buttons without a pointer.
+      if (e.detail !== 0) return;
+      const el = e.target.closest('[data-bar]');
+      const bar = el && score.bars.find(b => String(b.id) === el.dataset.bar);
+      if (bar && selected !== bar.id) callbacks.select?.(bar.id);
+    });
+    svg.addEventListener('keydown', e => {
+      if (drag && e.key === 'Escape') {
+        e.preventDefault();
+        finish(e, true);
+        return;
+      }
+      const el = e.target.closest('[data-bar]');
+      if (!el) return;
+      const id = score.bars.find(bar => String(bar.id) === el.dataset.bar)?.id;
+      if (id == null) return;
+      const vectors = { ArrowUp: [0, -1], ArrowRight: [1, 0], ArrowDown: [0, 1], ArrowLeft: [-1, 0] };
+      if (e.key === 'Enter' || e.key === ' ' || vectors[e.key]) {
+        e.preventDefault();
+        if ((e.key === 'Enter' || e.key === ' ') && e.repeat) return;
+        if (selected !== id) callbacks.select?.(id);
+        if (e.key === ' ') callbacks.play?.();
+        if (vectors[e.key]) {
+          const [dx, dy] = vectors[e.key];
+          const unit = e.shiftKey ? 10 : 2;
+          callbacks.nudge?.(id, dx * unit, dy * unit);
+        }
+      }
+    });
+    return { render, frame, focusBar: id => drawings.get(id)?.node.focus({ preventScroll: true }) };
+  }
+
+  root.DropBoard = { create, color };
+})(globalThis);
+
+</script>
+  <script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const model = DropEditor.create(DropLayouts);
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  let selected = model.score.bars[0].id;
+  let score, simulation, pcm, scoreDuration;
+  let muted = false;
+  let reduced = motionQuery.matches;
+  let trail = true;
+  let context, gain, source, animation;
+  let run = null;
+  let finished = false;
+  let lastTime = null;
+  let cursor = null;
+  let emphasized = null;
+  let markers = [];
+  let dragged = false;
+
+  const board = DropBoard.create($('board'), {
+    select: selectBar,
+    previewMove(id, x, y) {
+      dragged = true;
+      previewBar(id, { x, y });
+    },
+    commitMove(id, x, y) {
+      dragged = false;
+      model.updateBar(id, { x, y });
+      refresh();
+    },
+    cancelMove() { dragged = false; refresh(); },
+    nudge(id, dx, dy) {
+      const bar = model.score.bars.find(b => b.id === id);
+      if (bar) editBar(id, { x: bar.x + dx, y: bar.y + dy });
+    },
+    play: release
+  });
+
+  for (const layout of DropLayouts) $('layout').add(new Option(layout.name, layout.id));
+  DropSound.pitches.forEach((note, index) => $('pitch').add(new Option(note, index)));
+
+  function svgNode(name, attrs) {
+    const node = document.createElementNS(svgNS, name);
+    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+    return node;
+  }
+
+  function drawRoll() {
+    const roll = $('roll');
+    const w = Math.max(120, roll.clientWidth);
+    const h = roll.clientHeight || 46;
+    const duration = scoreDuration;
+    roll.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    const content = document.createDocumentFragment();
+    const pos = t => 3 + t / duration * (w - 6);
+    let lines = '';
+    for (let t = 0; t < duration; t += 0.25) {
+      const x = pos(t);
+      const size = t % 1 === 0 ? 7 : 3;
+      lines += 'M' + x + ' ' + (h - 1) + 'v-' + size;
+    }
+    content.append(svgNode('path', { d: lines, stroke: '#a4a999', fill: 'none', 'stroke-width': 1 }));
+    content.append(svgNode('path', { d: 'M2 ' + (h - 1) + 'H' + (w - 2), stroke: '#b3b7a8' }));
+    const labelEnds = [-Infinity, -Infinity];
+    const description = [];
+    markers = [];
+    emphasized = null;
+    for (const hit of simulation.hits) {
+      const note = DropSound.pitches[hit.pitch];
+      const x = pos(hit.t);
+      const mark = svgNode('g', { 'data-hit': hit.barId, 'data-t': hit.t.toFixed(5) });
+      const title = svgNode('title', {});
+      title.textContent = note + ' · ' + hit.t.toFixed(3) + ' 秒';
+      description.push(title.textContent);
+      mark.append(title);
+      const stemY = h - 9 - hit.strength * 9;
+      mark.append(svgNode('path', { d: 'M' + x + ' ' + (h - 1) + 'V' + stemY, stroke: '#6a7064' }));
+      mark.append(svgNode('circle', { cx: x, cy: stemY - 1, r: 3.5, fill: DropBoard.color(hit.pitch), stroke: '#343b30', 'stroke-width': 1 }));
+      const lane = labelEnds.findIndex(end => end < x - 7);
+      if (lane >= 0) {
+        const label = svgNode('text', { x, y: lane ? 19 : 10, 'text-anchor': 'middle', fill: '#4e5549', 'font-family': 'monospace', 'font-size': 10 });
+        label.textContent = note;
+        mark.append(label);
+        labelEnds[lane] = x + 8;
+      }
+      const ring = svgNode('circle', { cx: x, cy: stemY - 1, r: 6, fill: 'none', stroke: '#424a37', 'stroke-width': 1, visibility: 'hidden' });
+      mark.append(ring);
+      markers.push({ ring, label: mark.querySelector('text'), note });
+      content.append(mark);
+    }
+    cursor = svgNode('line', { x1: 0, x2: 0, y1: 0, y2: h, stroke: '#9d441f', 'stroke-width': 1.5, visibility: 'hidden' });
+    content.append(cursor);
+    roll.replaceChildren(content);
+    roll.setAttribute('aria-label', description.length ? '撞击时间：' + description.join('，') : '本次没有撞击');
+    $('empty').hidden = simulation.hits.length > 0;
+    $('hitCount').textContent = '预计 ' + simulation.hits.length + ' 击';
+    nextMarker(0);
+    $('runTime').textContent = duration.toFixed(2) + ' s';
+    $('rollEnd').textContent = duration.toFixed(1) + ' s';
+    if (finished) showComplete();
+    else if (run && lastTime !== null) showFrame(lastTime);
+
+  }
+
+  function nextMarker(index) {
+    if (emphasized === index) return;
+    const before = markers[emphasized];
+    if (before) {
+      before.ring.setAttribute('visibility', 'hidden');
+      if (before.label) { before.label.textContent = before.note; before.label.removeAttribute('font-weight'); }
+    }
+    const next = markers[index];
+    if (next) {
+      next.ring.setAttribute('visibility', 'visible');
+      if (next.label) {
+        next.label.textContent = (index + 1) + '·' + next.note;
+        next.label.setAttribute('font-weight', 'bold');
+      }
+    }
+    emphasized = index;
+  }
+
+  function showFrame(t) {
+    lastTime = t;
+    board.frame(t, reduced);
+    if (t === null) {
+      cursor?.setAttribute('visibility', 'hidden');
+      $('hitCount').textContent = '预计 ' + simulation.hits.length + ' 击';
+      nextMarker(0);
+      return;
+    }
+    const next = simulation.hits.findIndex(hit => hit.t > t);
+    const count = next === -1 ? simulation.hits.length : next;
+    const countText = '已响 ' + count + ' / ' + simulation.hits.length + ' 击';
+    if ($('hitCount').textContent !== countText) $('hitCount').textContent = countText;
+    nextMarker(next);
+    const x = 3 + (Math.max(120, $('roll').clientWidth) - 6) * Math.min(1, t / scoreDuration);
+    cursor.setAttribute('x1', x);
+    cursor.setAttribute('x2', x);
+    cursor.setAttribute('visibility', reduced ? 'hidden' : 'visible');
+  }
+
+  function showComplete() {
+    board.frame(scoreDuration, reduced);
+    cursor?.setAttribute('visibility', 'hidden');
+    nextMarker(-1);
+    $('hitCount').textContent = '已响 ' + simulation.hits.length + ' 击';
+    $('runState').textContent = '播放完毕';
+  }
+
+  function renderInspector() {
+    const index = score.bars.findIndex(bar => bar.id === selected);
+    const bar = score.bars[index];
+    const color = DropBoard.color(bar.pitch);
+    $('barName').textContent = '音条 ' + String(index + 1).padStart(2, '0') + ' · 音高';
+    $('keyFace').setAttribute('fill', color);
+    $('keyIcon').parentElement.style.setProperty('--selected', color);
+    $('angle').value = bar.angle;
+    $('pitch').value = bar.pitch;
+    $('source').value = score.sourceX;
+    $('layout').value = model.activeId;
+    const percent = Math.round(score.sourceX / DropPhysics.constants.width * 100);
+    $('sourceRead').textContent = percent + '%';
+    $('source').setAttribute('aria-valuetext', '场宽的 ' + percent + '%');
+    $('angleRead').textContent = (bar.angle > 0 ? '+' : '') + bar.angle + '°';
+    $('angle').setAttribute('aria-valuetext', bar.angle + ' 度');
+    for (const id of ['angle', 'source']) {
+      const input = $(id);
+      input.style.setProperty('--fill', (input.value - input.min) / (input.max - input.min) * 100 + '%');
+    }
+    $('undo').disabled = !model.canUndo;
+    $('reset').disabled = !model.dirty;
+    $('download').disabled = simulation.hits.length === 0;
+    $('download').title = simulation.hits.length ? '下载当前谱面的 44.1 kHz WAV' : '发生碰撞后可导出 WAV';
+    const problem = model.saveIssue || model.loadIssue;
+    $('saveText').textContent = problem || (model.dirty ? '本谱改动已保存到本机' : '改动保存到本机');
+    $('saveText').parentElement.classList.toggle('warn', Boolean(problem));
+  }
+
+  function refresh(next = model.score) {
+    stop();
+    score = next;
+    $('notice').textContent = '';
+    simulation = DropPhysics.simulate(score);
+    scoreDuration = DropSound.frameCount(simulation.hits, simulation.duration) / DropSound.rate;
+    pcm = null;
+    board.render(score, simulation, selected, trail);
+    renderInspector();
+    drawRoll();
+    showFrame(null);
+  }
+
+  function selectBar(id) {
+    if (!score.bars.some(bar => bar.id === id)) return;
+    selected = id;
+    board.render(score, simulation, selected, trail);
+    renderInspector();
+  }
+
+  function editBar(id, patch) {
+    model.updateBar(id, patch);
+    refresh();
+  }
+
+  function previewBar(id, patch) {
+    const draft = model.score;
+    draft.bars = draft.bars.map(bar => bar.id === id ? DropEditor.normalizeBar(bar, patch) : bar);
+    refresh(draft);
+  }
+
+  function stepBar(delta) {
+    const index = score.bars.findIndex(bar => bar.id === selected);
+    selectBar(score.bars[(index + delta + score.bars.length) % score.bars.length].id);
+  }
+
+  function samples() {
+    if (!pcm) pcm = DropSound.render(simulation.hits, simulation.duration);
+    return pcm;
+  }
+
+  function setRunning(isPlaying) {
+    $('release').setAttribute('aria-pressed', String(isPlaying));
+    $('release').querySelector('use').setAttribute('href', isPlaying ? '#i-stop' : '#i-play');
+    $('release').querySelector('span').textContent = isPlaying ? '停止播放' : '释放小球';
+    $('runState').textContent = isPlaying ? '播放中' : '待释放';
+    $('pilot').classList.toggle('on', isPlaying);
+  }
+
+  function stop() {
+    run = null;
+    finished = false;
+    cancelAnimationFrame(animation);
+    if (source) {
+      source.stop();
+      source.disconnect();
+      source = null;
+    }
+    setRunning(false);
+    if (simulation && cursor) showFrame(null);
+  }
+
+  async function release() {
+    if (dragged) return;
+    if (run) { stop(); return; }
+    const session = { started: performance.now(), audioStart: null };
+    run = session;
+    finished = false;
+    setRunning(true);
+    $('notice').textContent = simulation.hits.length ? '' : '本次无撞击，可以移动发球口或音条再试。';
+    const data = samples();
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!context) {
+        context = new Audio();
+        gain = context.createGain();
+        gain.connect(context.destination);
+      }
+      if (context.state !== 'running') {
+        let timeout;
+        try {
+          await Promise.race([context.resume(), new Promise((_, reject) => {
+            timeout = setTimeout(() => reject(new Error('音频输出未就绪')), 1500);
+          })]);
+        } finally { clearTimeout(timeout); }
+      }
+      if (run !== session) return;
+      gain.gain.value = muted ? 0 : 0.88;
+      const buffer = context.createBuffer(1, data.length, DropSound.rate);
+      buffer.copyToChannel(data, 0);
+      source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(gain);
+      session.audioStart = context.currentTime;
+      source.start();
+    } catch {
+      if (run !== session) return;
+      $('notice').textContent = '声音输出暂不可用，可查看碰撞轨迹并导出 WAV。';
+    }
+    session.started = performance.now();
+    function tick() {
+      if (run !== session) return;
+      const time = session.audioStart === null ? (performance.now() - session.started) / 1000 : context.currentTime - session.audioStart;
+      if (time >= data.length / DropSound.rate) {
+        stop();
+        finished = true;
+        showComplete();
+        return;
+      }
+      showFrame(time);
+      animation = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  $('pitch').addEventListener('change', () => editBar(selected, { pitch: Number($('pitch').value) }));
+  $('angle').addEventListener('input', () => previewBar(selected, { angle: Number($('angle').value) }));
+  $('angle').addEventListener('change', () => editBar(selected, { angle: Number($('angle').value) }));
+  $('source').addEventListener('input', () => {
+    const draft = model.score;
+    draft.sourceX = Number($('source').value);
+    refresh(draft);
+  });
+  $('source').addEventListener('change', () => { model.setSource(Number($('source').value)); refresh(); });
+  $('layout').addEventListener('change', () => {
+    model.select($('layout').value);
+    selected = model.score.bars[0].id;
+    refresh();
+  });
+  $('prevBar').onclick = () => stepBar(-1);
+  $('nextBar').onclick = () => stepBar(1);
+  $('undo').onclick = () => { model.undo(); refresh(); };
+  $('reset').onclick = () => { model.reset(); refresh(); $('notice').textContent = '本谱已还原，可撤销这次操作。'; };
+  $('release').onclick = release;
+  $('download').onclick = () => {
+    if (!simulation.hits.length) return;
+    try {
+      const wav = DropSound.toWav(samples());
+      const url = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '落音-' + DropLayouts.find(layout => layout.id === model.activeId).name + '.wav';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      $('notice').textContent = '已生成 WAV：' + link.download;
+    } catch { $('notice').textContent = '浏览器未能生成下载文件，请重新导出。'; }
+  };
+  $('trail').onclick = () => {
+    trail = !trail;
+    $('trail').setAttribute('aria-checked', String(trail));
+    board.render(score, simulation, selected, trail);
+  };
+  $('mute').onclick = () => {
+    muted = !muted;
+    if (gain) gain.gain.setTargetAtTime(muted ? 0 : 0.88, context.currentTime, 0.012);
+    $('mute').setAttribute('aria-pressed', String(muted));
+    $('mute').setAttribute('aria-label', muted ? '取消静音' : '静音');
+    $('mute').querySelector('span').textContent = muted ? '已静音' : '声音开';
+    $('mute').querySelector('use').setAttribute('href', muted ? '#i-muted' : '#i-sound');
+  };
+  $('help').onclick = () => { stop(); $('guide').showModal(); };
+  $('guide').addEventListener('click', e => {
+    if (e.target !== $('guide')) return;
+    const box = $('guide').getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) $('guide').close();
+  });
+  $('reduced').checked = reduced;
+  $('reduced').onchange = () => { reduced = $('reduced').checked; };
+  motionQuery.addEventListener('change', e => { reduced = e.matches; $('reduced').checked = reduced; });
+  document.addEventListener('keydown', e => {
+    if ($('guide').open || e.defaultPrevented || e.isComposing) return;
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
+      if (model.canUndo) { e.preventDefault(); model.undo(); refresh(); }
+      return;
+    }
+    if (e.code === 'Space' && !e.repeat && !e.target.closest('button,select,input,[role=button]')) {
+      e.preventDefault();
+      release();
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && run) stop(); });
+  refresh();
+  new ResizeObserver(drawRoll).observe($('roll'));
+})();
+
+</script>
+</body>
+</html>
