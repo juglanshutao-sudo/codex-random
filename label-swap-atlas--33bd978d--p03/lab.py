@@ -3,9 +3,10 @@ import argparse
 import csv
 from hashlib import sha256
 import json
+import io
 from pathlib import Path
 import platform
-from statistics import median
+from statistics import median, quantiles
 from time import perf_counter_ns
 
 from atlas import Map, SOLVERS, graph
@@ -62,9 +63,15 @@ def aggregate(rows):
     gain = total["swap"] - total["first_fit"]
     gaps = sorted(o-l for o, l in zip(counts["exact"], counts["swap"]))
     worst = max(gaps)
+    quartiles = quantiles(gaps, n=4, method="inclusive") if len(gaps)>1 else gaps*3
+    paired = list(zip(counts["swap"], counts["low_degree"]))
     return {"maps": len(rows), "total": total, "deficit": deficit, "recovered": gain,
             "recovery": gain/deficit if deficit else None,
             "improved": sum(l > g for l, g in zip(counts["swap"], counts["first_fit"])),
+            "remaining_gap_quartiles": quartiles,
+            "swap_vs_low_degree": {"wins": sum(l>d for l,d in paired),
+                                   "ties": sum(l==d for l,d in paired),
+                                   "losses": sum(l<d for l,d in paired)},
             "reached_optimum": gaps.count(0), "median_remaining_gap": median(gaps),
             "worst_remaining_gap": worst,
             "worst_examples": [r["name"] for r in rows
@@ -83,6 +90,8 @@ def summarize(rows):
     primary = [r for r in ordinary if r["family"] in ("corridor", "cluster")]
     if primary:
         cohorts["crowded"] = aggregate(primary)
+        cohorts["crowded_reversed"] = aggregate([r for r in rows if r["order"] == "reverse"
+                                                 and r["family"] in ("corridor", "cluster")])
     reverse = {(r["name"], r["order"]): r for r in rows}
     order_changed = {m: sum(r["methods"][m]["count"] !=
                      reverse[r["name"], "reverse"]["methods"][m]["count"]
@@ -90,17 +99,18 @@ def summarize(rows):
     return {"cohorts": cohorts, "reversal_changed_seeded_counts": order_changed}
 
 
-def flatten(rows, out):
-    with (out/"scores.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(["case", "family", "order", "solver", "coverage", "candidates", "edges",
-                         "median_solve_ns", "median_graph_ns", "work"])
-        for r in rows:
-            for method in SOLVERS:
-                val = r["methods"][method]
-                writer.writerow([r["name"], r["family"], r["order"], method, val["count"],
-                                 r["candidates"], r["edges"], median(val["ns"]),
-                                 median(r["build_ns"]), json.dumps(val["work"], sort_keys=True)])
+def csv_report(rows):
+    f = io.StringIO(newline='')
+    writer = csv.writer(f)
+    writer.writerow(["case", "family", "order", "solver", "coverage", "candidates", "edges",
+                     "median_solve_ns", "median_graph_ns", "work"])
+    for r in rows:
+        for method in SOLVERS:
+            val = r["methods"][method]
+            writer.writerow([r["name"], r["family"], r["order"], method, val["count"],
+                             r["candidates"], r["edges"], median(val["ns"]),
+                             median(r["build_ns"]), json.dumps(val["work"], sort_keys=True)])
+    return f.getvalue().encode('utf-8')
 
 
 def benchmark(out, cases, repeats):
@@ -116,7 +126,7 @@ def benchmark(out, cases, repeats):
             "corpus_sha256": sha256((out/"maps.json").read_bytes()).hexdigest()}
     write(out/"runs.json", {"environment": meta, "rows": rows})
     write(out/"summary.json", summarize(rows))
-    flatten(rows, out)
+    (out/"scores.csv").write_bytes(csv_report(rows))
     return summarize(rows)
 
 
@@ -143,6 +153,7 @@ def check(out):
             assert record["count"] == len(picks) and record["picks"] == picks, (case.name, name)
             assert record["work"] == result.work, (case.name, name)
             assert len(record["ns"]) == raw["environment"]["warm_repeats"] and min(record["ns"]) > 0
+    assert (out/"scores.csv").read_bytes() == csv_report(raw["rows"]), "scores.csv differs from runs.json"
     assert summarize(raw["rows"]) == read(out/"summary.json")
     small = [map_case(f, s, n=6) for f in ("sparse", "corridor", "cluster") for s in range(12)]
     for case in small:

@@ -1,6 +1,10 @@
 """Typed argument bindings for the supported POSIX C printf conversions."""
 import re
 
+class InvalidBinding(ValueError):
+    """An argument addressing rule known to violate the contract."""
+
+
 DIRECTIVE = re.compile(
     r'%(?:(?P<position>[1-9]\d*)\$)?[-+ #0\x27]*'
     r'(?P<width>\*(?:(?P<wpos>[1-9]\d*)\$)?|\d+)?'
@@ -30,12 +34,12 @@ def bindings(text):
         nonlocal sequential, mode
         current = 'numbered' if position else 'sequential'
         if mode and mode != current:
-            raise ValueError('mixed numbered and sequential arguments')
+            raise InvalidBinding('mixed numbered and sequential arguments')
         mode = current
         number = int(position) if position else sequential
         sequential += int(position is None)
         if number in args and args[number] != kind:
-            raise ValueError(f'argument {number} has conflicting types')
+            raise InvalidBinding(f'argument {number} has conflicting types')
         args[number] = kind
 
     while (offset := text.find('%', cursor)) >= 0:
@@ -51,5 +55,5 @@ def bindings(text):
         bind(match['position'], conversion_type(match['length'] or '', match['conversion']))
         cursor = match.end()
     if args and len(args) != max(args):
-        raise ValueError('gap in numbered arguments')
+        raise InvalidBinding('gap in numbered arguments')
     return args
