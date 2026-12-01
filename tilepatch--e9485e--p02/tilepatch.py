@@ -16,6 +16,7 @@ U32 = struct.Struct('<I')
 PATCH = struct.Struct('<HH')
 PRED_HEADER = struct.Struct('<BBH')
 METHODS = ('tilepatch', 'nopatch', 'raw', 'zlib', 'predzlib')
+PACK_METHODS = METHODS + ("adaptive",)
 # Tags: 0 raw; 1..3 bit-packed; 4 unfiltered zlib; 5..7 predicted zlib.
 MAGIC = b'TP01'
 
@@ -82,6 +83,12 @@ def pack_residuals(values, kind, width):
 
 
 def pack_tile(values, width, method):
+    if method == "adaptive":
+        # Existing payload tags keep old decoders compatible. Only the
+        # encoder spends extra work on comparing alternative payloads.
+        candidates = (pack_tile(values, width, candidate)
+                      for candidate in ("tilepatch", "zlib", "predzlib"))
+        return min(candidates, key=len)
     raw = words(values)
     if method == 'raw':
         return b'\x00' + raw
@@ -162,7 +169,7 @@ def unpack_tile(payload, w, h):
 
 
 def encode(rows, tile=32, signed=False, method='tilepatch'):
-    if not rows or not rows[0] or not 1 <= tile <= 128 or method not in METHODS:
+    if not rows or not rows[0] or not 1 <= tile <= 128 or method not in PACK_METHODS:
         raise ValueError('nonempty raster, known method and tile size 1..128 required')
     height, width = len(rows), len(rows[0])
     low, high = (-32768, 32767) if signed else (0, 65535)
@@ -266,6 +273,7 @@ def main():
     enc.add_argument('output')
     enc.add_argument('--tile',type=int,default=32)
     enc.add_argument('--signed',action='store_true')
+    enc.add_argument('--method', choices=PACK_METHODS, default='tilepatch')
     dec = sub.add_parser('read',help='extract a window to CSV')
     dec.add_argument('input')
     dec.add_argument('output')
@@ -277,7 +285,7 @@ def main():
         if args.command == 'pack':
             with open(args.input, newline='') as f:
                 rows = [[int(v) for v in row] for row in csv.reader(f)]
-            data = encode(rows,args.tile,args.signed)
+            data = encode(rows,args.tile,args.signed,args.method)
             publish(args.output,data)
             print(json.dumps({'archive_bytes':len(data),'shape':[len(rows),len(rows[0])]}))
         else:

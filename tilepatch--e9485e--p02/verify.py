@@ -46,6 +46,12 @@ def main():
         require((t/'full.csv').read_bytes()==source.read_bytes(),'full CLI decode')
         run('tilepatch.py','read',sample,t/'cut.csv','--window',-1,0,5,7,expected=2)
         require((t/'cut.csv').read_bytes()==(ROOT/'examples/window.csv').read_bytes(),'failed extract overwrote output')
+        run("tilepatch.py","pack",source,t/"adaptive.tpa","--tile",16,"--method","adaptive")
+        run("tilepatch.py","read",t/"adaptive.tpa",t/"adaptive.csv")
+        require((t/"adaptive.csv").read_bytes()==source.read_bytes(), "adaptive CLI decode")
+        run("-O","adaptive_study.py","--out",t/"v3.csv")
+        if json.loads((ROOT/"evidence/run/summary.json").read_text())["zlib_runtime"] == zlib.ZLIB_RUNTIME_VERSION:
+            require((t/"v3.csv").read_bytes()==(ROOT/"evidence/v3/adaptive.csv").read_bytes(),"adaptive sizes or I/O changed")
         observed=measure(t)
         reference=json.loads((ROOT/'evidence/run/summary.json').read_text())
         same_zlib=reference['zlib_runtime']==zlib.ZLIB_RUNTIME_VERSION
