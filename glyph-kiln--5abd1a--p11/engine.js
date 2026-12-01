@@ -22,7 +22,7 @@
        /[\u0000-\u001f\u007f-\u009f\ud800-\udfff\ufffe\uffff]/u.test(s.title)) throw Error('Use a title of 1–30 printable characters.');
     if (!Number.isInteger(s.seed) || s.seed<0 || s.seed>999999) throw Error('Seed must be a whole number from 0 to 999999.');
     if (!Number.isInteger(s.depth) || s.depth<0 || s.depth>4) throw Error('Passes must be 0–4.');
-    if (!Object.hasOwn(palettes,s.palette)) throw Error('Choose a listed ink set.');
+    if (typeof s.palette!=='string' || !Object.hasOwn(palettes,s.palette)) throw Error('Choose a listed ink set.');
     if (typeof s.axiom!=='string' || !/^[A-Da-d.]{4}\/[A-Da-d.]{4}$/.test(s.axiom)) throw Error('Starting grid needs two rows of four symbols separated by /.');
     const rules={};
     for (const a of alphabet) {
@@ -69,7 +69,8 @@
   function layer(id,label,fill,body) {
     return '<g id="'+id+'" inkscape:groupmode="layer" inkscape:label="'+label+'" fill="'+fill+'">'+body+'</g>';
   }
-  function render(input) {
+  function render(input,film=0) {
+    if(!Number.isInteger(film)||film<0||film>3)throw Error('Film index must be 0–3.');
     const s=validate(input), {tiles,side}=compile(s), pal=palettes[s.palette], inkPaths=[[],[],[]];
     for(const t of tiles) {
       const k=160/side, x=40+t.x*k, y=115+t.y*k;
@@ -88,11 +89,17 @@
     const titleSize=Math.min(53,550/Math.max(1,advance));
     const titleWidth=(titleSize*advance).toFixed(2);
     const head='<g font-family="monospace" font-size="10" letter-spacing="1.25"><text x="40" y="37">GK  /  PRINT EDITION</text><text x="680" y="37" text-anchor="end">THREE-INK SERIES</text></g><text x="38" y="94" font-family="Georgia,serif" font-style="italic" font-size="'+titleSize.toFixed(2)+'" textLength="'+titleWidth+'" lengthAdjust="spacingAndGlyphs">'+text+'</text>';
-    const swatches=pal.colors.map((color,i)=>'<rect x="'+(625+i*18)+'" y="78" width="15" height="15" fill="'+color+'"/>');
-    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 720 516" width="360mm" height="258mm" role="img" aria-label="'+text+' generative print"><title>'+text+'</title><metadata id="glyph-kiln-recipe">'+escapeXML(JSON.stringify(s))+'</metadata>'+
-      layer('paper','Paper',pal.paper,'<rect width="720" height="516"/>')+
-      inkPaths.map((a,i)=>layer('ink-'+(i+1),'Ink '+(i+1),pal.colors[i],a.join('')+swatches[i]+(i===0?'<g color="'+pal.colors[0]+'">'+head+reg+footer+'</g>':''))).join('')+'</svg>';
+    const output=film?' – ink '+film+' film':'';
+    const artwork=inkPaths.map((paths,i)=>{
+      if(film && film!==i+1)return '';
+      const color=film?'#000000':pal.colors[i];
+      const swatch='<rect x="'+(625+i*18)+'" y="78" width="15" height="15"/>';
+      const furniture='<g color="'+color+'">'+(i===0?head+footer:'')+((film||i===0)?reg:'')+'</g>';
+      return layer('ink-'+(i+1),'Ink '+(i+1),color,paths.join('')+swatch+furniture);
+    }).join('');
+    const paper=film?'':layer('paper','Paper',pal.paper,'<rect width="720" height="516"/>');
+    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 720 516" width="360mm" height="258mm" role="img" aria-label="'+text+output+' generative print"><title>'+text+output+'</title><metadata id="glyph-kiln-recipe">'+escapeXML(JSON.stringify(s))+'</metadata>'+paper+artwork+'</svg>';
   }
-  const api={alphabet,palettes,presets,clone,validate,compile,render,marks};
+  const api={alphabet,palettes,presets,clone,validate,compile,render,marks,square};
   if(typeof module!=='undefined' && module.exports) module.exports=api; else root.Kiln=api;
 })(globalThis);

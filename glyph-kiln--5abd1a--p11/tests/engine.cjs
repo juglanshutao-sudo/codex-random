@@ -1,6 +1,4 @@
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
 const crypto=require('node:crypto');
 const K=require('../engine.js');
 const checksum=s=>crypto.createHash('sha256').update(s).digest('hex');
@@ -32,6 +30,6 @@ for(const t of mixed.tiles)for(let y=t.y;y<t.y+t.size;y++)for(let x=t.x;x<t.x+t.
   const key=x+','+y;assert(!occupied.has(key));occupied.add(key);
 }
 assert.equal(occupied.size,32);
-for(const delta of [{format:'other'},{version:2},{title:' '},{title:'x\u0000y'},{rules:{...baseline.rules,A:'bb/b.'+'C'}},{axiom:'AAAA'},{depth:-1},{depth:5},{seed:NaN},{seed:1000000},{palette:'constructor'}])assert.throws(()=>K.validate({...baseline,...delta}));
+for(const delta of [{format:'other'},{version:2},{title:' '},{title:'x\u0000y'},{rules:{...baseline.rules,A:'bb/b.'+'C'}},{axiom:'AAAA'},{depth:-1},{depth:5},{seed:NaN},{seed:1000000},{palette:'constructor'},{palette:['ember']}])assert.throws(()=>K.validate({...baseline,...delta}));
 assert(K.render({...baseline,title:'A < B & C'}).includes('A &lt; B &amp; C'));
 console.log('Depths 0–4 tiled 8–2048 distinct integer cells. Mixed sizes 1, 2, 4 exactly covered 32. Void-only, changed seed, replay, invalid parameters and XML escaping passed.');

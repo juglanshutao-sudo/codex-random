@@ -1,4 +1,4 @@
-"""Run a local-file studio workflow. Browser executable may be set with CHROMIUM."""
+"""Run the studio on an ephemeral loopback HTTP server. Browser executable may be set with CHROMIUM."""
 import os, sys, json, tempfile, threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -21,6 +21,7 @@ with sync_playwright() as p:
     page.goto(url)
     page.locator('#sheet svg').wait_for()
     page.screenshot(path=str(out/'desktop.png'))
+    page.context.set_offline(True)
     page.get_by_role('button', name='Rule editor').click()
     for title in ['W'*30,'寬'*30,'🌿'*30]:
         page.locator('#printTitle').fill(title);page.locator('.apply').click()
@@ -49,8 +50,19 @@ with sync_playwright() as p:
         page.locator('#preset').select_option('1');page.locator('#file').set_input_files(fp)
         page.wait_for_function("document.querySelector('#sheet title').textContent==='Proof & Pull'")
         assert json.loads(page.locator('#sheet metadata').text_content())==meta
+        for i in range(1,4):
+            with page.expect_download() as film: page.locator(f'[data-film="{i}"]').click()
+            filmfile=Path(tmp)/f'ink-{i}.svg';film.value.save_as(filmfile)
+            tree=ET.parse(filmfile).getroot()
+            groups=tree.findall('s:g',ns);assert [g.get('id') for g in groups]==[f'ink-{i}']
+            assert groups[0].get('fill')=='#000000' and json.loads(tree.find('s:metadata',ns).text)==meta
+        page.locator('#preset').select_option('2');page.locator('#file').set_input_files(filmfile)
+        page.wait_for_function("document.querySelector('#sheet title').textContent==='Proof & Pull'")
+        page.context.set_offline(False)
         page.reload();assert json.loads(page.locator('#sheet metadata').text_content())==meta
-    page.locator('#preset').select_option('0')
+    page.locator('#grammarTab').click();page.locator('[data-plate="2"]').click()
+    page.screenshot(path=str(out/'rule-editor-ink.png'))
+    page.locator('#composeTab').click();page.locator('#preset').select_option('0')
     page.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
     assert 'version 1' in page.locator('#notice').inner_text()
     assert page.locator('#sheet title').text_content()=='Signal Bloom'
@@ -60,5 +72,5 @@ with sync_playwright() as p:
     mobile.get_by_text('Controls ↓').tap();mobile.locator('#shuffleSeed').tap()
     assert mobile.locator('#seed').input_value()!='214'
     assert not errors,errors
-    print(json.dumps({'chromium':browser.version,'desktop':[1440,950],'mobile':[390,844],'passed':['wide title fit (W, CJK, emoji)','grammar draft survives compose','invalid grammar','new grammar + title','seed + passes + palette','plate isolation','editable layered export','SVG import','reload draft','invalid import preserves plate','390px no overflow','touch controls'],'pageErrors':errors},indent=2))
+    print(json.dumps({'chromium':browser.version,'desktop':[1440,950],'mobile':[390,844],'passed':['wide title fit (W, CJK, emoji)','grammar draft survives compose','invalid grammar','new grammar + title','seed + passes + palette','plate isolation','offline editing and download','editable layered export','three transparent film exports','film reopening','SVG import','reload draft','invalid import preserves plate','390px no overflow','touch controls'],'pageErrors':errors},indent=2))
     browser.close()

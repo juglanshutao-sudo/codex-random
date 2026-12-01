@@ -49,6 +49,31 @@ const names=['Arc','Stripe','Quarter','Step'];
  const input=document.createElement('input');input.id='rule'+a;input.setAttribute('aria-label','Rule '+a);input.spellcheck=false;input.autocomplete='off';label.append(input);$('rules').append(label);
  const el=document.createElement('div');el.className='glyph';el.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#3c3f34" d="'+K.marks[a]+'"/></svg><div><b>'+a+'</b><span>'+names[i]+'</span></div>';$('glyphs').append(el);
 });
+// Thumbnails use the exact same knockout paths as the scalable output.
+const thumbPaths=Object.fromEntries([...K.alphabet].map(a=>[a,[
+ new Path2D(K.square+' '+K.marks[a]),new Path2D(K.marks[a])
+]]));
+for(let i=1;i<=3;i++){
+ const b=button('',()=>downloadPrint(i),$('films'));b.dataset.film=i;
+ b.setAttribute('aria-label','Download black film for ink '+i);
+ const canvas=document.createElement('canvas');canvas.width=160;canvas.height=80;canvas.setAttribute('aria-hidden','true');
+ const caption=document.createElement('span');caption.textContent='Ink 0'+i+' ↓';
+ b.append(canvas,caption);
+}
+function thumbnails() {
+ const {side,tiles}=K.compile(recipe);
+ for(const b of $('films').children){
+   const film=Number(b.dataset.film)-1, canvas=b.querySelector('canvas'),ctx=canvas.getContext('2d');
+   ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#252622';
+   const unit=canvas.width/(4*side);
+   for(const t of tiles){
+     if(t.bg!==film && t.fg!==film)continue;
+     ctx.save();ctx.translate(t.x*unit,t.y*unit);ctx.scale(t.size*unit/64,t.size*unit/64);
+     ctx.translate(32,32);ctx.rotate(t.rotation*Math.PI/2);ctx.translate(-32,-32);
+     ctx.fill(thumbPaths[t.mark][t.fg===film?1:0],'evenodd');ctx.restore();
+   }
+ }
+}
 function previewPlate(){
  const colors=K.palettes[recipe.palette].colors;
  for(const b of $('plateChoices').children){
@@ -57,7 +82,7 @@ function previewPlate(){
  }
 }
 function draw(syncDraft=false){
- $('sheet').innerHTML=K.render(recipe);previewPlate();
+ $('sheet').innerHTML=K.render(recipe);previewPlate();thumbnails();
  presetSelect.value=activePreset;$('seed').value=recipe.seed;
  for(const b of $('passes').children)b.setAttribute('aria-pressed',String(Number(b.dataset.pass)===recipe.depth));
  for(const b of $('palettes').children)b.setAttribute('aria-pressed',String(b.dataset.palette===recipe.palette));
@@ -83,10 +108,14 @@ $('grammarPanel').onsubmit=e=>{
    recipe=K.validate({...recipe,title:$('printTitle').value,axiom:$('axiom').value,rules});activePreset=-1;draw(true);save('Rules applied.');
  }catch(error){notify(error.message,true);}
 };
-$('exportBtn').onclick=()=>{
- const blob=new Blob([K.render(recipe)],{type:'image/svg+xml'}), url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download=recipe.title.toLowerCase().replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+recipe.seed+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Layered SVG exported with its editable recipe.');
-};
+function downloadPrint(film=0){
+ const blob=new Blob([K.render(recipe,film)],{type:'image/svg+xml'}), url=URL.createObjectURL(blob);
+ const slug=recipe.title.toLowerCase().replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,40)||'glyph-kiln';
+ const a=document.createElement('a');a.href=url;a.download=slug+'-'+recipe.seed+(film?'-ink-'+film:'')+'.svg';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ notify(film?'Black film for ink '+film+' exported.':'Layered SVG exported with its editable recipe.');
+}
+$('exportBtn').onclick=()=>downloadPrint();
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async()=>{
  const f=$('file').files[0];if(!f)return;

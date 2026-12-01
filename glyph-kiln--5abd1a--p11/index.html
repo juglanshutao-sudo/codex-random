@@ -10,14 +10,14 @@
 <symbol id="controls-icon" viewBox="0 0 24 24"><path d="M3 6h9m5 0h4M3 17h4m5 0h9"/><circle cx="14" cy="6" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
 <symbol id="rulers" viewBox="0 0 24 24"><path d="M3 8h18v9H3zm4 0v4m4-4v3m4-3v4"/></symbol>
 </defs></svg>
-<header><div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><span>Glyph Kiln</span></div><div class="tag">Generative print studio</div><div class="head-actions"><button id="open"><svg><use href="#folder"/></svg><span>Open print</span></button><button id="exportBtn"><svg><use href="#export"/></svg><span>Export SVG</span></button><input id="file" type="file" accept=".svg,.json,image/svg+xml,application/json" hidden></div></header>
+<header><div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><span>Glyph Kiln</span></div><div class="tag">Generative print studio</div><div class="head-actions"><button id="open"><svg><use href="#folder"/></svg><span>Open print</span></button><button id="exportBtn" title="Export a three-ink SVG with its editable recipe"><svg><use href="#export"/></svg><span>Export print</span></button><input id="file" type="file" accept=".svg,.json,image/svg+xml,application/json" hidden></div></header>
 <main>
 <div class="heading"><div><p class="eyebrow"><i></i> PRINTMAKING WORKSPACE</p><h1>Plate studio<span>.</span></h1></div><p class="intro">Build a print from a handful of glyphs.<br>Change the rules and pull a new impression.</p><a class="mobilejump" href="#press">Controls ↓</a></div>
 <div class="workspace">
 <section class="proof" aria-labelledby="proofTitle">
 <div class="bar"><h2 id="proofTitle"><span class="live"></span> Live proof</h2><span class="dim"><svg><use href="#rulers"/></svg> 360 × 258 mm</span></div>
 <div class="bed"><div class="sheet" id="sheet"></div></div>
-<div class="proof-foot"><span><svg><use href="#layers"/></svg> Plate view</span><div id="plateChoices" class="plate-choices" role="group" aria-label="Preview an ink plate"></div></div>
+<div class="proof-foot"><span><svg><use href="#layers"/></svg> Preview inks</span><div id="plateChoices" class="plate-choices" role="group" aria-label="Preview an ink plate"></div></div>
 </section>
 <section id="press" class="press" aria-labelledby="pressTitle">
 <div class="press-head"><svg><use href="#controls-icon"/></svg><h2 id="pressTitle">Press controls</h2></div>
@@ -35,6 +35,8 @@
 <div class="field"><span class="label">Replacement rules <small>2 × 2</small></span><div class="rule-inputs" id="rules"></div></div>
 <button class="apply" type="submit">Apply rules <span>→</span></button>
 </form>
+<div class="films"><div class="films-title"><h3>Film positives</h3><svg aria-hidden="true"><use href="#export"/></svg></div><p>Download a black separation with registration marks.</p><div class="film-grid" id="films"></div></div>
+<p class="output-note">Export print saves all three inks and the editable recipe.</p>
 <p id="notice" role="status" aria-live="polite"></p>
 </section>
 </div>
