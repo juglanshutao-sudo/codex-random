@@ -4,11 +4,11 @@ from collections import deque
 
 def inverse_distance(machine, limit):
     # A word sends all states to t exactly when its reversed preimages reach Q.
+    if len(machine.states) > limit:
+        return None
     full = frozenset(machine.states)
     queue = deque((frozenset([q]), 0) for q in machine.states)
     seen = {subset for subset, _ in queue}
-    if len(seen) > limit:
-        return None
     while queue:
         current, distance = queue.popleft()
         if current == full:
