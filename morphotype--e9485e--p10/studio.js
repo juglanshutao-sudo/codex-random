@@ -12,7 +12,7 @@ function draw(scale=3){
 }
 function play(value){
   running=value;
-  el("run").textContent=value?"Ⅱ  Pause":"▶  Run";
+  el("run").textContent=value?"Ⅱ  Pause":"▶︎  Run";
   el("motion").textContent=value?"Running":"Paused";
   el("step").disabled=value;
 }
@@ -27,7 +27,7 @@ function update(){
   el("number").textContent=String(field.plate+1).padStart(2,"0");
   el("title").textContent=p.name;el("inkname").textContent=p.ink;
   el("ink").style.background='linear-gradient(90deg,rgb('+p.colors[3]+') 50%,rgb('+p.colors[5]+') 50%)';
-  el("seed").value=field.seed;
+  el("seed").value=field.seed;clearSeedError();
   for(const name of ["feed","kill"]){el(name).value=field[name];el(name+"val").textContent=field[name].toFixed(4);}
   for(const b of el("samples").children)b.setAttribute("aria-pressed",String(+b.dataset.id===field.plate));
   play(false);draw();
@@ -42,6 +42,10 @@ el("confirm").onclose=()=>{
 };
 function setPlate(index,seed,feed=plates[index].feed,kill=plates[index].kill){
   field=new Field(index,seed);field.feed=feed;field.kill=kill;field.start();dirty=false;update();say("");
+  if(matchMedia("(max-width:650px)").matches){
+    el("title").focus({preventScroll:true});
+    document.querySelector(".work").scrollIntoView({block:"start"});
+  }
 }
 for(const [i,p] of plates.entries()){
   const button=document.createElement("button");button.dataset.id=i;
@@ -49,9 +53,11 @@ for(const [i,p] of plates.entries()){
   button.append(img,document.createTextNode(p.name));
   button.title="Open "+p.name;button.onclick=()=>ask(()=>setPlate(i,p.seed));el("samples").append(button);
 }
+function clearSeedError(){el("seederror").textContent="";el("seed").removeAttribute("aria-invalid");}
+el("seed").oninput=clearSeedError;
 el("restart").onclick=()=>{
   const n=el("seed").valueAsNumber;
-  if(!Number.isInteger(n)||n<0||n>4294967295){say("Enter a whole seed between 0 and 4294967295.");return;}
+  if(!Number.isInteger(n)||n<0||n>4294967295){el("seederror").textContent="Enter a whole seed between 0 and 4294967295.";el("seed").setAttribute("aria-invalid","true");el("seed").focus();return;}
   ask(()=>setPlate(field.plate,n,field.feed,field.kill));
 };
 el("run").onclick=()=>{play(!running);if(!running)draw();};

@@ -7,7 +7,18 @@
   "purpose": "为生成图像艺术爱好者提供可编辑、可续演并能带走印样的在线反应工作台。",
   "mechanism": "双场 Gray–Scott 数值演进、确定性原创构图、可编辑局部无通量屏障与墨色映射。",
   "run": "python3 -m http.server 8010 --bind 127.0.0.1",
-  "evidence": ["evidence/v0/result.json", "evidence/numerics.txt", "evidence/ui/desktop.png", "evidence/ui/mobile.png", "evidence/ui/desktop-field.json", "evidence/ui/desktop-edited.png", "evidence/browser.py", "docs/design.md", "verify.py"],
+  "evidence": [
+    "evidence/v0/result.json",
+    "evidence/numerics.txt",
+    "evidence/ui/desktop.png",
+    "evidence/ui/mobile.png",
+    "evidence/ui/desktop-field.json",
+    "evidence/ui/desktop-edited.png",
+    "evidence/browser.py",
+    "docs/design.md",
+    "verify.py",
+    "evidence/v2/browser.txt"
+  ],
   "status": "review_pending",
-  "version": "V1"
+  "version": "V2"
 }

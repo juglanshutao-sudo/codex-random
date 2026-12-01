@@ -46,6 +46,18 @@ def main():
             assert page.locator('#age').inner_text()==age
             with page.expect_download() as d:page.locator('#export').click()
             d.value.save_as(args.out/f'{name}-edited.png')
+            if name=='mobile':
+                page.locator('.choose').tap()
+                page.get_by_role('button',name='Glacial drift').tap()
+                page.get_by_role('button',name='Replace field').tap()
+                page.wait_for_function("document.getElementById('title').textContent==='Glacial drift'")
+                assert canvas.bounding_box()['y']<175
+                page.locator('#seed').fill('-1');page.locator('#restart').tap()
+                assert page.locator('#seed').get_attribute('aria-invalid')=='true'
+                assert page.locator('#seederror').inner_text()
+                page.locator('#seed').fill('100');page.locator('#restart').tap()
+                assert canvas.bounding_box()['y']<175
+                print('mobile select and regrow canvas y:',canvas.bounding_box()['y'],'seed:',page.locator('#seed').input_value())
             assert not errors,errors
             print(name,'wall cells',sum(saved['wall']),'reopened identical; paused',age,'PNG exported')
             page.close()
