@@ -22,6 +22,36 @@
     "links": {}
   },
   {
+    "path": "bell-orchard--e903cee0--p05",
+    "title": "Bell Orchard",
+    "category": "B",
+    "description": "从回声重建钟声乐谱。Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules.",
+    "status": "独立审查中",
+    "source": "bell-orchard--e903cee0--p05/project.json",
+    "source_sha256": "cf40532dd667820c9a4de1f64e488616721fb4ff335861a9062c3289885f9ab3",
+    "readme": "bell-orchard--e903cee0--p05/README.md",
+    "links": {
+      "demo": "bell-orchard--e903cee0--p05/index.html",
+      "evidence": "bell-orchard--e903cee0--p05/evidence/v1-desktop.png"
+    },
+    "project_id": "20261201-e903cee0-P05"
+  },
+  {
+    "path": "bloom-orchard--e903cee0--p01",
+    "title": "Bloom Orchard",
+    "category": "G",
+    "description": "位块式布隆过滤器会多报多少次命中。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing.",
+    "status": "独立审查中",
+    "source": "bloom-orchard--e903cee0--p01/project.json",
+    "source_sha256": "c9c75327535995d07e95cfafb5ee694e094e368d0851ed0a728c2e55e01ceff8",
+    "readme": "bloom-orchard--e903cee0--p01/README.md",
+    "links": {
+      "demo": "bloom-orchard--e903cee0--p01/evidence/summary.csv",
+      "evidence": "bloom-orchard--e903cee0--p01/evidence/trials.csv"
+    },
+    "project_id": "20261201-e903cee0-P01"
+  },
+  {
     "path": "chladni-sand-lab",
     "title": "鸣砂实验台",
     "category": "legacy",
@@ -53,6 +83,21 @@
     "source_sha256": "6c4b96e41b2aecf22063fb007bf6c2de712cd62f44b285f3178d232a7f0246fc",
     "readme": "crossing-lines/README.md",
     "links": {}
+  },
+  {
+    "path": "curve-budget--e903cee0--p04",
+    "title": "Curve Budget",
+    "category": "F",
+    "description": "在固定顶点预算下保留峰值与形状。Triangle-area, extrema and uniform selectors scored independently on spikes and shape.",
+    "status": "独立审查中",
+    "source": "curve-budget--e903cee0--p04/project.json",
+    "source_sha256": "0e3df0cb8e7528dafe93ca3ecd1ed2fedd15603653c33c96decdf3605484a947",
+    "readme": "curve-budget--e903cee0--p04/README.md",
+    "links": {
+      "demo": "curve-budget--e903cee0--p04/results/witnesses.svg",
+      "evidence": "curve-budget--e903cee0--p04/results/raw.csv"
+    },
+    "project_id": "20261201-e903cee0-P04"
   },
   {
     "path": "cutback-room",
@@ -154,6 +199,21 @@
     "links": {}
   },
   {
+    "path": "impact-almanac--e903cee0--p02",
+    "title": "Impact Almanac",
+    "category": "F",
+    "description": "碰撞在哪一个时间步被看见。Compare event-aligned analytic impacts against discretized collision handling including finite accumulation time.",
+    "status": "独立审查中",
+    "source": "impact-almanac--e903cee0--p02/project.json",
+    "source_sha256": "76eb7f523b328bfdee9f57b37b521ed178090e896f4c2774d4921e4f52f102ad",
+    "readme": "impact-almanac--e903cee0--p02/README.md",
+    "links": {
+      "demo": "impact-almanac--e903cee0--p02/docs/impact-errors.png",
+      "evidence": "impact-almanac--e903cee0--p02/data/checks.json"
+    },
+    "project_id": "20261201-e903cee0-P02"
+  },
+  {
     "path": "inverse-weave-lab",
     "title": "梭间 · 纹样反推工作台",
     "category": "legacy",
@@ -185,6 +245,21 @@
     "source_sha256": "4d347efed29bfee8bf63c3ef3a65e20a481b52c4ecb67b6738aafec3ccd0c76c",
     "readme": "kiln-profile/README.md",
     "links": {}
+  },
+  {
+    "path": "lantern-survival--e903cee0--p03",
+    "title": "Lantern Survival",
+    "category": "F",
+    "description": "删失如何改变平均存活时长。Kaplan–Meier restricted mean versus complete-case and censor-as-event estimates on generated event/censor clocks.",
+    "status": "独立审查中",
+    "source": "lantern-survival--e903cee0--p03/project.json",
+    "source_sha256": "9df14b307dfaa25207244b704ccd342188319f307f27747faace007bd0ddf3f2",
+    "readme": "lantern-survival--e903cee0--p03/README.md",
+    "links": {
+      "demo": "lantern-survival--e903cee0--p03/evidence/bias.png",
+      "evidence": "lantern-survival--e903cee0--p03/evidence/summary.csv"
+    },
+    "project_id": "20261201-e903cee0-P03"
   },
   {
     "path": "last-switch",
@@ -416,6 +491,21 @@
     "source_sha256": "48b6fca2512f737d48fd6dd6d5ce835f9329d963bc0542b83c839344dcf93300",
     "readme": "punch-tape/README.md",
     "links": {}
+  },
+  {
+    "path": "reed-atlas--e903cee0--p06",
+    "title": "Reed Atlas",
+    "category": "D",
+    "description": "把 ABC 旋律编成哨笛指法谱与 MIDI。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI.",
+    "status": "独立审查中",
+    "source": "reed-atlas--e903cee0--p06/project.json",
+    "source_sha256": "cf7987d602d7475edf0fb3e01ac4c369e7c4684a9b46e96a96741dd068b50c75",
+    "readme": "reed-atlas--e903cee0--p06/README.md",
+    "links": {
+      "demo": "reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg",
+      "evidence": "reed-atlas--e903cee0--p06/evidence/estuary.ogg"
+    },
+    "project_id": "20261201-e903cee0-P06"
   },
   {
     "path": "ridgeline-records",

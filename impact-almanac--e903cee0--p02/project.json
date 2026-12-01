@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P02",
+  "slot": "P02",
+  "name": "Impact Almanac",
+  "summary": "碰撞在哪一个时间步被看见。Compare event-aligned analytic impacts against discretized collision handling including finite accumulation time.",
+  "category": "F",
+  "purpose": "Simulation students evaluating collisions",
+  "main_user_action": "Vary integration timestep and restitution of a bouncing ball",
+  "core_mechanism": "Compare event-aligned analytic impacts against discretized collision handling including finite accumulation time",
+  "inputs_outputs": "Gravity/height/restitution to impact times, apex and energy error",
+  "path": "impact-almanac--e903cee0--p02",
+  "owner": "/root/p02",
+  "status": "独立审查中",
+  "research": true,
+  "claim_sequence": 210,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "67ac826e2b759e421555bbd17da00671d8f0ead6",
+  "demo": "docs/impact-errors.png",
+  "evidence": "data/checks.json",
+  "run": "python almanac.py sweep --out /tmp/impact-results",
+  "checks": [
+    "python -B -m unittest discover -s tests -v"
+  ]
+}

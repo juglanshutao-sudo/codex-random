@@ -14,4 +14,21 @@
 
 ## 当前进度
 
-登记 16，第一波 P01—P06 已发出；最终验收计数暂为 0。本批尚在执行，候选名单和派单均不代表交付。待证据形成后记录精确版本、审查和运行命令。
+| 槽位 | 项目及运行入口 | 类别 | 核心体验 | 阶段 | 工件或数据 | 独立评审 |
+|---|---|---|---|---|---|---|
+| P01 | [Bloom Orchard](../../../bloom-orchard--e903cee0--p01/README.md) | G | 位块式布隆过滤器会多报多少次命中 | V1 已保存，审查中 | [打开](../../../bloom-orchard--e903cee0--p01/evidence/summary.csv) | — |
+| P02 | [Impact Almanac](../../../impact-almanac--e903cee0--p02/README.md) | F | 碰撞在哪一个时间步被看见 | V1 已保存，审查中 | [打开](../../../impact-almanac--e903cee0--p02/docs/impact-errors.png) | — |
+| P03 | [Lantern Survival](../../../lantern-survival--e903cee0--p03/README.md) | F | 删失如何改变平均存活时长 | V1 已保存，审查中 | [打开](../../../lantern-survival--e903cee0--p03/evidence/bias.png) | — |
+| P04 | [Curve Budget](../../../curve-budget--e903cee0--p04/README.md) | F | 在固定顶点预算下保留峰值与形状 | V1 已保存，审查中 | [打开](../../../curve-budget--e903cee0--p04/results/witnesses.svg) | — |
+| P05 | [Bell Orchard](../../../bell-orchard--e903cee0--p05/README.md) | B | 从回声重建钟声乐谱 | V1 已保存，审查中 | [打开](../../../bell-orchard--e903cee0--p05/index.html) | — |
+| P06 | [Reed Atlas](../../../reed-atlas--e903cee0--p06/README.md) | D | 把 ABC 旋律编成哨笛指法谱与 MIDI | V1 已保存，审查中 | [打开](../../../reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg) | — |
+| P07 | Cue Loom | C | 按多个同步点校准字幕时轴 | 已登记 | — | — |
+| P08 | Axis Cabinet | C | 读出可变字体的轴、命名实例与坐标 | 已登记 | — | — |
+| P09 | Lumen Rake | C | 从配光测量积分各角区光通量 | 已登记 | — | — |
+| P10 | Marc Folio | C | 可逆编辑 MARC21 二进制书目记录 | 已登记 | — | — |
+| P11 | Cycle Cast | E | 在时间留出集检验自行车需求预测 | 已登记 | — | — |
+| P12 | Fivefold Press | A | 用五组网格制作非周期菱形版画 | 已登记 | — | — |
+| P13 | Version Cairn | G | 给出依赖版本解或最小冲突证据 | 已登记 | — | — |
+| P14 | Linkage Almanac | F | 检查四杆机构支路与极限位置 | 已登记 | — | — |
+| P15 | Kerf Folio | D | 用实尺试片校准激光切割接缝 | 已登记 | — | — |
+| P16 | Parcel Divide | B | 切分果园并让对手先挑一块 | 已登记 | — | — |

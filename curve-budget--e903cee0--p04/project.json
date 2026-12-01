@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e903cee0",
+  "project_id": "20261201-e903cee0-P04",
+  "slot": "P04",
+  "name": "Curve Budget",
+  "summary": "在固定顶点预算下保留峰值与形状。Triangle-area, extrema and uniform selectors scored independently on spikes and shape.",
+  "category": "F",
+  "purpose": "Visualization engineers selecting a curve representation",
+  "main_user_action": "Reduce a sampled curve under a strict vertex budget",
+  "core_mechanism": "Triangle-area, extrema and uniform selectors scored independently on spikes and shape",
+  "inputs_outputs": "Timestamped samples to vertices and comparative study",
+  "path": "curve-budget--e903cee0--p04",
+  "owner": "/root/p04",
+  "status": "独立审查中",
+  "research": true,
+  "claim_sequence": 212,
+  "initial_claim_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "v1_code_commit": "ef00d8a0540330fea3f0b0dc578cb7c3be72561a",
+  "demo": "results/witnesses.svg",
+  "evidence": "results/raw.csv",
+  "run": "python study.py --help",
+  "checks": [
+    "python -B -m unittest discover -s tests -v"
+  ]
+}

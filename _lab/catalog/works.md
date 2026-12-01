@@ -2,6 +2,26 @@
 
 点击项目名查看运行或复现步骤。可按分类浏览，也可在本页搜索用途和机制。[机器索引](works.json)
 
+## 完整游戏（1）
+
+- [Bell Orchard](../../bell-orchard--e903cee0--p05/README.md) （独立审查中） 从回声重建钟声乐谱。Each instrument emits a causal motif with delayed echoes and cooldown, inverse score reconstruction with exact feasible schedules. [体验](../../bell-orchard--e903cee0--p05/index.html) [验证](../../bell-orchard--e903cee0--p05/evidence/v1-desktop.png)
+
+## 创作工具（1）
+
+- [Reed Atlas](../../reed-atlas--e903cee0--p06/README.md) （独立审查中） 把 ABC 旋律编成哨笛指法谱与 MIDI。Rational duration parser maps written notes to six-hole patterns and synchronized MIDI. [体验](../../reed-atlas--e903cee0--p06/examples/estuary/sheet-01.svg) [验证](../../reed-atlas--e903cee0--p06/evidence/estuary.ogg)
+
+## 工程与科研（3）
+
+- [Curve Budget](../../curve-budget--e903cee0--p04/README.md) （独立审查中） 在固定顶点预算下保留峰值与形状。Triangle-area, extrema and uniform selectors scored independently on spikes and shape. [体验](../../curve-budget--e903cee0--p04/results/witnesses.svg) [验证](../../curve-budget--e903cee0--p04/results/raw.csv)
+
+- [Impact Almanac](../../impact-almanac--e903cee0--p02/README.md) （独立审查中） 碰撞在哪一个时间步被看见。Compare event-aligned analytic impacts against discretized collision handling including finite accumulation time. [体验](../../impact-almanac--e903cee0--p02/docs/impact-errors.png) [验证](../../impact-almanac--e903cee0--p02/data/checks.json)
+
+- [Lantern Survival](../../lantern-survival--e903cee0--p03/README.md) （独立审查中） 删失如何改变平均存活时长。Kaplan–Meier restricted mean versus complete-case and censor-as-event estimates on generated event/censor clocks. [体验](../../lantern-survival--e903cee0--p03/evidence/bias.png) [验证](../../lantern-survival--e903cee0--p03/evidence/summary.csv)
+
+## 基础系统（1）
+
+- [Bloom Orchard](../../bloom-orchard--e903cee0--p01/README.md) （独立审查中） 位块式布隆过滤器会多报多少次命中。Compare global versus blocked Bloom probes with analytic false-positive predictions and empirical occupancy mixing. [体验](../../bloom-orchard--e903cee0--p01/evidence/summary.csv) [验证](../../bloom-orchard--e903cee0--p01/evidence/trials.csv)
+
 ## 历史作品（63）
 
 - [余像暗房 · Afterimage](../../afterimage-darkroom/README.md) （历史收录，未在本批复验） 纽约中央车站的高窗投下几束光。给整张相纸多半档曝光，大厅里的行人就暗下去。要把一个人的轮廓从阴影里找回来，可以用「遮光」笔刷，只让那一小块相纸少见一点光。
