@@ -29,24 +29,32 @@ def length(text):
 
 
 def fit(docs):
-    counts, ratios, ids = Counter(), [], []
+    counts, ratios, ids, content_hashes = Counter(), [], [], []
     if not isinstance(docs, list):
         raise ValueError("expected a list of documents")
     for doc in docs:
         if not isinstance(doc["id"], str) or not doc["id"] or doc["id"] in ids:
             raise ValueError("each training document needs a unique nonempty id")
         ids.append(doc["id"])
+        source, target = [], []
         for link in doc["links"]:
             s, t = segments(link["s"]), segments(link["t"])
+            source.extend(s)
+            target.extend(t)
             if (len(s), len(t)) not in MOVES:
                 raise ValueError(f"unsupported training move in {doc['id']}")
             counts[f"{len(s)}:{len(t)}"] += 1
             if s and t:
                 ratios.append(math.log(sum(map(length, t))/sum(map(length, s))))
+        signature = fingerprint([source, target])
+        if signature in content_hashes:
+            raise ValueError("duplicate training document content")
+        content_hashes.append(signature)
     if not ratios:
         raise ValueError("training requires at least one paired link")
     total = sum(counts.values())
     return {"format": "needle.length.v1", "train_ids": ids, "training_sha256": fingerprint(docs),
+            "train_document_sha256": content_hashes,
             "links": total, "counts": {k: counts[k] for k in KEYS},
             "ratio": math.exp(statistics.mean(ratios)), "sigma": max(.12, statistics.pstdev(ratios)),
             "priors": {k: (counts[k]+.5)/(total+len(MOVES)*.5) for k in KEYS}}

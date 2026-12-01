@@ -5,15 +5,43 @@
   "owner": "/root/p11",
   "category": "E",
   "purpose": "从配套文本学习句段对齐",
-  "main_user_action": "从配套文本学习句段对齐",
+  "main_user_action": "训练长度与合并模型，复核歧义、锁定纠正并导出 TMX",
   "core_mechanism": "用平行例句学习长度比例与离散合并先验，动态规划对齐双语文本并输出歧义",
   "inputs_outputs": "双语训练对与两份文本→对齐及追溯",
   "project_path": "needle-align--a9e47c31--p11",
-  "title": "needle-align",
+  "title": "Needle Align · 双语句段对齐",
   "claim_event_id": "bdb2692e-3c27-4771-bcd3-b19341800e9f",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "独立评审中",
-  "version": "V1",
-  "review_baseline": "43668e2"
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "review_baseline": "43668e2",
+  "keywords": [
+    "supervised sentence alignment",
+    "dynamic programming",
+    "parallel corpus",
+    "TMX",
+    "exact edge marginals"
+  ],
+  "demo": "examples/review.tmx",
+  "value_evidence": "README.md",
+  "reviews": [
+    "docs/review-p12.md"
+  ],
+  "evidence": [
+    "evidence/holdout.json",
+    "evidence/diagnostics.json",
+    "evidence/release.txt"
+  ],
+  "runtime": "Python 3 标准库，实测 3.12.14",
+  "source": [
+    "needle.py",
+    "cli.py"
+  ],
+  "need_evidence": "OmegaT 手册记录从已经翻译的成对文档生成翻译记忆的步骤，工作流见 README。",
+  "run": "python3 cli.py train data/train.json -o model.json",
+  "review": "docs/review-p12.md",
+  "format": "Python 离线训练及对齐 CLI",
+  "summary": "从有配对的句段学习分合概率，给译者候选映射与不确定度，锁定修订后导出翻译记忆。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
 }
