@@ -1,0 +1,26 @@
+{
+  "id": "P04",
+  "batch": "20261201-5abd1a",
+  "title": "弦差 · Chord Error",
+  "directory": "chord-error--5abd1a--p04",
+  "owner": "p04",
+  "category": "research",
+  "status": "reviewed",
+  "version": "V3",
+  "keywords": [
+    "Bézier",
+    "de Casteljau",
+    "curve flattening",
+    "fixed-output budget"
+  ],
+  "purpose": "比较三次平面曲线等线段数外形误差",
+  "operation": "运行命令重建曲线和折线并核对逐例误差",
+  "mechanism": "按有限弦距离进行二分，独立以几何距离评分",
+  "entry": "README.md",
+  "run": "python chord.py output",
+  "evidence": "evidence/final/summary.json",
+  "protocol": "PROTOCOL.md",
+  "result": "假设被反驳",
+  "figure": "evidence/witness.png",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p04-method.md"
+}

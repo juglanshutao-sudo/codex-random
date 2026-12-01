@@ -82,13 +82,13 @@ def ratio(candidate, baseline):
     return candidate / baseline
 
 
-def run(dest, samples):
+def run(dest, samples, budgets=(4, 8, 16)):
     dest.mkdir(parents=True, exist_ok=True)
     grid = np.linspace(0., 1., samples)
     examples = dict(corpus())
     data = {name: [[z.real, z.imag] for z in pts] for name, pts in examples.items()}
     (dest/"curves.json").write_text(json.dumps(data, indent=2) + "\n")
-    groups = {4: [], 8: [], 16: []}
+    groups = {k: [] for k in budgets}
     with (dest/"trials.csv").open("w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(("curve", "segments", "method", "max_distance_normalized", "worst_t", "knots"))
@@ -101,19 +101,31 @@ def run(dest, samples):
                     knots, points = method(p, k)
                     error, t = score(points, reference, grid, scale)
                     errors.append(error)
+                    if method is uniform:
+                        uniform_knots = knots
                     writer.writerow((name, k, method.__name__, error, t, json.dumps(knots)))
                 if name.startswith("random-"):
                     u, a = errors
-                    groups[k].append((ratio(a, u), u-a > 1e-12, name))
+                    groups[k].append((ratio(a, u), u-a, name, knots == uniform_knots))
     summary = {}
     for k, pairs in groups.items():
-        summary[k] = {"median_ratio": median(x[0] for x in pairs),
-                      "wins": sum(x[1] for x in pairs), "n": len(pairs),
-                      "worst_ratio": max(pairs)[0], "worst_curve": max(pairs)[2]}
-    primary = summary[8]
-    met = int(primary["median_ratio"] <= .85) + int(primary["wins"]/primary["n"] >= .65)
-    result = {"samples": samples, "random_curves": summary,
-              "conclusion": ["refuted", "partial", "supported_within_design"][met]}
+        losing = [row for row in pairs if row[1] < -1e-12]
+        wins = sum(delta > 1e-12 for _, delta, _, _ in pairs)
+        worst_loss = max(losing, default=None)
+        summary[k] = {
+            "median_ratio": median(row[0] for row in pairs),
+            "wins": wins, "ties": len(pairs)-wins-len(losing), "losses": len(losing),
+            "n": len(pairs), "identical_knots": sum(row[3] for row in pairs),
+            "largest_loss_ratio": worst_loss[0] if worst_loss else None,
+            "largest_loss_curve": worst_loss[2] if worst_loss else None,
+        }
+    result = {"samples": samples, "random_curves": summary}
+    if samples == 2049 and set(budgets) == {4, 8, 16}:
+        primary = summary[8]
+        met = int(primary["median_ratio"] <= .85) + int(primary["wins"]/primary["n"] >= .65)
+        result["conclusion"] = ["refuted", "partial", "supported_within_design"][met]
+    else:
+        result["analysis"] = "sensitivity"
     (dest/"summary.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 
@@ -122,7 +134,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path, help="directory for CSV and JSON files")
     parser.add_argument("--samples", type=int, default=2049, help="grid points including both endpoints")
+    parser.add_argument("--budgets", nargs="+", type=int, default=[4, 8, 16],
+                        help="positive segment counts for sensitivity analysis")
     args = parser.parse_args()
+    if min(args.budgets) < 1 or len(set(args.budgets)) != len(args.budgets):
+        parser.error("budgets must be distinct positive integers")
     if args.samples < 2:
         parser.error("need at least two reference points")
-    print(json.dumps(run(args.out, args.samples), indent=2))
+    print(json.dumps(run(args.out, args.samples, args.budgets), indent=2))
