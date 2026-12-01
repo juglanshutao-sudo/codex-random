@@ -1,0 +1,13 @@
+{
+  "id": "20261201-7ef6eccb27-P09",
+  "name": "Warp Letter · 名字织谱",
+  "category": "D",
+  "use": "Turn a personal phrase into a four-shaft loom work order and recoverable vector textile study.",
+  "mechanism": "Letter-group shaft mapping, minimum cyclic parity bridges and two-face cyclic float enumeration",
+  "status": "in_review",
+  "version": "V1",
+  "keywords": ["namedraft","weaving","textile","cyclic floats","SVG"],
+  "run": "python warp.py name 'Wren Alder' my-wren",
+  "evidence": ["evidence/v0.json","evidence/v1.json","verify.py","evidence/bracken.png","evidence/reed.png"],
+  "demo": ["examples/bracken/plate.svg","examples/reed/plate.svg","examples/bracken/instructions.txt"]
+}
