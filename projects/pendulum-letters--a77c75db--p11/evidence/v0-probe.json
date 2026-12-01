@@ -1,0 +1,44 @@
+{
+  "canvas_units": [
+    1000,
+    700
+  ],
+  "gate": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "down_intervals_s": [
+    [
+      0,
+      12
+    ],
+    [
+      18,
+      24
+    ],
+    [
+      36,
+      54
+    ],
+    [
+      60,
+      72
+    ]
+  ],
+  "max_midpoint_error_units": {
+    "24": 2.28682,
+    "60": 0.36843,
+    "120": 0.09219
+  },
+  "predeclared_limit": "0.15 canvas units at 120 samples/s, four independent strokes"
+}

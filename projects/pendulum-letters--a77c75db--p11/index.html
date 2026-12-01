@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183d4a">
+<title>摆写信笺 · Pendulum Letters</title>
+<link rel="stylesheet" href="./style.css">
+<header><div class="wrap mast"><div class="wordmark"><i aria-hidden="true">∿</i> 摆写信笺</div><span class="brand-en">PENDULUM LETTERS</span><button id="open" class="ghost">↥ 打开谱本</button><input hidden type="file" id="file" accept="application/json,.json"></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow"><span></span> CORRESPONDENCE STUDIO</div><h1>未寄出的信<span>。</span></h1><p>让两只摆替你落笔，把一段振动写成信。</p></div><div class="archive"><span>信笺样本</span><select id="presets" aria-label="载入信笺样本"><option value="">选择样本</option></select></div></div>
+<div class="workbench">
+<section class="letter" aria-label="信笺预览与播放"><div class="mat"><div class="surface-label"><span>信面 / RECTO</span><span>10 ∶ 7</span></div><canvas width="1500" height="1050" id="paper" role="img" aria-label="当前双摆信笺图版"></canvas><div class="surface-foot"><span>●</span> <span id="ink-caption"></span></div></div>
+<div class="transport"><button id="play" class="primary">▷ 复演</button><div class="scrub"><label for="time">书写进度 <output id="clock"></output></label><input type="range" id="time" min="0" max="72" step=".1" value="72"></div></div></section>
+<aside aria-label="动作谱编辑器">
+<h2><span class="line-mark"></span>动作谱</h2>
+<label for="title" class="field-label">信题</label><input type="text" id="title" maxlength="36">
+<div class="section-heading"><h3>双摆调音</h3><small>OSCILLATORS</small></div>
+<div id="waves"></div>
+<details id="advanced"><summary>阻尼与初相位</summary><div id="decay"></div></details>
+<div class="section-heading"><h3>抬落笔</h3><small>12 段 × 6 秒</small></div>
+<div id="beats" aria-label="十二段抬落笔"></div><div class="key"><span><b></b> 触纸</span><span><b></b> 抬笔</span></div>
+<div class="section-heading"><h3>相位叠印</h3><small>OVERPRINT</small></div>
+<div class="editions" role="group" aria-label="墨版数量"></div><div id="offset-control"></div>
+<div class="actions"><button id="save">↓ 保存谱本</button><button id="png" class="primary">↓ 导出图版</button></div>
+<p class="status" id="status" role="status">本机自动留存 · PNG 3000 × 2100</p>
+</aside></div></main><script type="module" src="./studio.mjs"></script></html>
