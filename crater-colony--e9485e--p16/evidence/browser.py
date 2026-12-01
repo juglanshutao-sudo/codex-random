@@ -31,6 +31,9 @@ def run(out):
                 p.wait_for_function("document.getElementById('ply').textContent==='已走 2 手'")
                 assert p.locator('#entries li').count()==2
                 s=p.locator('#entries').inner_text()
+                assert 'E1、F2' in s and 'C7' in s
+                assert p.locator('.flip-marker.a').count()==2 and p.locator('.flip-marker.b').count()==1
+                assert p.locator('#flipKey').is_visible()
                 if out:p.screenshot(path=out/(name+'-reply.png'))
                 p.reload();p.wait_for_function("document.getElementById('ply').textContent==='已走 2 手'")
                 press('#files')
@@ -52,6 +55,13 @@ def run(out):
                 press('#files');p.locator('#file').set_input_files({'name':'saved.json','mimeType':'application/json','buffer':json.dumps(record).encode()})
                 p.wait_for_function("document.getElementById('ply').textContent==='已走 2 手'")
                 assert p.locator('#entries').inner_text()==s
+                press('#files');p.locator('#file').set_input_files(str(ROOT/'samples/vesper-24.json'))
+                p.wait_for_function("document.getElementById('phase').textContent==='琥珀获胜'")
+                p.reload();press('#review')
+                assert p.locator('#board button[tabindex="0"]').count()==1
+                p.locator('#board button[tabindex="0"]').focus();p.keyboard.press('ArrowRight')
+                assert p.locator('#board button:focus').get_attribute('data-i')=='1'
+                print(name,'extinction import + refresh + replay keyboard A1 to B1',flush=True)
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth') and not errors,errors
                 p.close()
             browser.close()

@@ -11,7 +11,7 @@ function save(){
 function replace(record,write=true){
   const trace=replay(record);
   clearTimeout(timer);rec=record;history=trace;selected=null;cursor=null;
-  focused=history.states.at(-1).board.indexOf('A');
+  focused=Math.max(0,history.states.at(-1).board.indexOf('A'));
   if(write)save();
   $('panel').close();draw();schedule();
 }
@@ -35,12 +35,21 @@ function nameSide(s){return s==='A'?'青礁':'琥珀';}
 function summary(i){
   const m=rec.moves[i],effect=history.effects[i],before=history.states[i],after=history.states[i+1];
   const id=before.side==='A'?0:1, delta=score(after.board)[id]-score(before.board)[id];
-  return {side:before.side,text:m?(effect.type==='clone'?'复制 ':'跳步 ')+coord(m[0])+' → '+coord(m[1])+' · 同化 '+effect.flips.length+' · 领地 '+countSign(delta):'无合法落点 · 强制停着'};
+  return {side:before.side,text:m?(effect.type==='clone'?'复制 ':'跳步 ')+coord(m[0])+' → '+coord(m[1])+' · 同化 '+effect.flips.length+(effect.flips.length?'（'+effect.flips.map(coord).join('、')+'）':'')+' · 领地 '+countSign(delta):'无合法落点 · 强制停着'};
+}
+function convertedCells(shown){
+  const cells=new Map();
+  const start=shown-1-((shown-1)%2);
+  for(let i=Math.max(0,start);i<shown;i++){
+    for(const square of history.effects[i].flips)cells.set(square,history.states[i].side);
+  }
+  return cells;
 }
 function drawBoard(s,moves,shown){
   const active=cursor===null&&!s.reason&&s.side==='A';
   const dests=new Map(moves.filter(m=>m[0]===selected).map(m=>[m[1],dist(...m)===1?'clone':'jump']));
   const last=rec.moves[shown-1],activeFocus=document.activeElement?.closest('#board button')!==null&&$('board').contains(document.activeElement);
+  const changed=convertedCells(shown);
   const buttons=[...s.board].map((v,i)=>{
     const button=document.createElement('button');
     button.className='cell';button.type='button';button.dataset.i=i;
@@ -51,6 +60,12 @@ function drawBoard(s,moves,shown){
     if(dests.has(i))button.classList.add(dests.get(i));
     let description=v==='#'?'裂谷':v==='.'?'空地':nameSide(v)+'棋子';
     if(dests.has(i))description=dests.get(i)==='clone'?'复制落点':'跳步落点';
+    if(changed.has(i)){
+      const side=changed.get(i);
+      const marker=document.createElement('span');marker.className='flip-marker '+side.toLowerCase();
+      marker.setAttribute('aria-hidden','true');marker.textContent='↺';button.append(marker);
+      description+='，本轮被'+nameSide(side)+'同化';
+    }
     button.setAttribute('aria-label',coord(i)+' '+description);
     if(v==='A'||v==='B'){
       const piece=document.createElement('i');piece.className='token '+v.toLowerCase();button.append(piece);
@@ -97,6 +112,7 @@ function draw(){
   $('review').hidden=cursor!==null;$('review').disabled=!rec.moves.length;
   $('replay').hidden=cursor===null;
   $('slider').max=rec.moves.length;$('slider').value=shown;$('prev').disabled=shown===0;$('next').disabled=shown===rec.moves.length;
+  $('flipKey').hidden=!convertedCells(shown).size;
   $('saved').textContent=saveNote;
 }
 function jump(n){clearTimeout(timer);selected=null;cursor=Math.min(rec.moves.length,Math.max(0,n));draw();}
@@ -134,4 +150,4 @@ $('files').onclick=()=>{
 };
 try{const text=localStorage.getItem(key);if(text){const saved=JSON.parse(text);history=replay(saved);rec=saved;saveNote='已恢复本地对局';}}
 catch{saveNote='旧存档无法恢复，可从棋谱文件载入';}
-focused=history.states.at(-1).board.indexOf('A');draw();schedule();
+focused=Math.max(0,history.states.at(-1).board.indexOf('A'));draw();schedule();

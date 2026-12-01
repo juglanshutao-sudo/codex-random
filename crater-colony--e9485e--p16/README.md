@@ -43,3 +43,9 @@ python3 -B evidence/browser.py --out /tmp/crater-captures
 | Larienna’s Library · Virus Ataxx | Java 桌面游戏，支持 Virus/Ataxx 与 Negamax 电脑；该页说明一方无合法步时终局，本作改为强制停着；本作也没有双规则切换。 | [作者说明与 GPL-3.0 声明](https://lariennalibrary.itch.io/virus-ataxx)。未复用代码、图片或文字。 |
 
 按指定 Codex Designer 自主创作版比较四个界面方向；桌面、手机图片已由作者打开检查。等高线底图由数学地形生成，运行游戏使用随附 JPG，重新制作时才需 NumPy 与 Pillow。[四方向记录](docs/design.md) · [地形生成脚本](evidence/make_terrain.py)
+
+## V2 翻色回执
+
+截图盲审者能辨认双方棋色与比分，但无法从应手后的棋面定位同化格。现在最近一轮被同化的格子显示 ↺ 及执行方颜色，行动记录保留每一手所有被同化坐标。E4→E2 的青礁同化 E1、F2；随后 C4→B6 的琥珀同化 C7。若同一格本轮两度翻面，地图显示最后归属，两笔记录分别保留；回放只呈现所选进度及以前的信息。[桌面](evidence/v2/desktop-reply.png) · [手机](evidence/v2/mobile-reply.png) · [实操记录](evidence/v2/run.txt)
+
+另修复灭方终局导入后，青礁棋子数为零导致键盘入口消失的问题。自带 0∶10 样本导入并刷新后，回看开局，棋盘有一个可 Tab 的格位，方向键可从 A1 移到 B1。

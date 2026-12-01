@@ -7,7 +7,7 @@
   "purpose": "让领地棋玩家在裂谷间权衡复制和跳步，逐手回看双方邻接同化的得失。",
   "mechanism": "三张原创地图，偏移为 1 的复制、偏移为 2 的跳步与八邻同化；两层极小极大搜索、强制停着及三次重复结算，种子与双方动作重建棋局。",
   "run": "python3 -m http.server 8016 --bind 127.0.0.1",
-  "evidence": ["evidence/v0/probe.py", "evidence/v0/output.txt", "evidence/checks.txt", "evidence/ui/desktop.png", "evidence/ui/mobile.png", "evidence/ui/desktop-reply.png", "evidence/ui/mobile-reply.png", "evidence/ui/run.txt", "evidence/browser.py", "samples/vesper-24.json", "docs/design.md", "verify.py"],
+  "evidence": ["evidence/v0/probe.py", "evidence/v0/output.txt", "evidence/checks.txt", "evidence/ui/desktop.png", "evidence/ui/mobile.png", "evidence/ui/desktop-reply.png", "evidence/ui/mobile-reply.png", "evidence/ui/run.txt", "evidence/browser.py", "samples/vesper-24.json", "docs/design.md", "evidence/v2/desktop-reply.png", "evidence/v2/mobile-reply.png", "evidence/v2/run.txt", "verify.py"],
   "status": "review_pending",
-  "version": "V1"
+  "version": "V2"
 }
