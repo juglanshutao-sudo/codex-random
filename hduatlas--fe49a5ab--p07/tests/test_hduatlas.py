@@ -54,6 +54,10 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual([r[4] for r in rows], [9,10,11,"",Decimal("74.25"),Decimal("9.5")])
         self.assertEqual(rows[3], (0,1,2,-32768,"","blank","adu/s"))
 
+    def test_decimal_scale_preserves_small_offset(self):
+        data = image(8,1,1,[("BSCALE","1D+120"),("BZERO","1")],bytes([1]))
+        self.assertEqual(read((1,1,1,1),data)[0][4],10**120+1)
+
     def test_exact_unsigned_64(self):
         data = image(64, 2, 1, [("BZERO", "9223372036854775808")],
                      struct.pack(">2q", -(2**63), 2**63-1))

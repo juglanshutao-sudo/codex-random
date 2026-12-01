@@ -187,7 +187,17 @@ def pixel_rows(f, h, x1, y1, x2, y2):
     unit = h.fields.get("BUNIT", "")
     fmt = struct.Struct(">" + FORMATS[h.bits])
     with localcontext() as ctx:
-        ctx.prec = 100
+        if h.bits > 0 and (isinstance(scale, Decimal) or isinstance(zero, Decimal)):
+            # Integer storage has at most 20 significant decimal digits.
+            # Align the least significant decimal places before the addition.
+            coefficients = [Decimal(value) for value in (scale, zero) if value]
+            if coefficients:
+                low = min(value.as_tuple().exponent for value in coefficients)
+                high = max(value.adjusted() for value in coefficients) + 21
+                required = max(1, high-low+1)
+                if required > 10000:
+                    raise FitsError("integer scaling exceeds 10000-digit exact arithmetic limit")
+                ctx.prec = required
         for y in range(y1, y2+1):
             f.seek(h.data + ((y-1)*width + x1-1) * fmt.size)
             for x in range(x1, x2+1, 4096):
