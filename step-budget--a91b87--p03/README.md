@@ -52,3 +52,11 @@ JSON 输入为非空整数数组。K 在 1 至样本数之间，可选 exact、g
 3. 阅读 ruptures 的 Binseg 源码文档，借鉴按父段和子段代价差排序、缓存区间最优切点。为保证公平，本实验全网格、允许最短段长 1，并固定平局规则。未安装或跑分 ruptures 库。[Binseg source reference](https://centre-borelli.github.io/ruptures-docs/code-reference/detection/binseg-reference/)
 
 三份参照均于 2026-12-01 在线阅读，仅作算法与实验依据。程序、合成数据和图表由本项目生成，无外部数据和复制的代码。Python 使用 PSF 许可，选用的 Matplotlib 使用其项目许可。[Python 许可](https://docs.python.org/3/license.html) · [Matplotlib 许可](https://matplotlib.org/stable/project/license.html)
+
+## 评审后的回放与边界再优化
+
+V2 把复现评审中的大偏置反例筛查固化为 `python3 -B stress_witness.py`。基于逐段 Fraction 残差的完全枚举复核了 810 个输入/预算组合，其中 86 个有多个全局最优分割。受检实现与独立目标值一致。V1 的三名评审分别检查过问题与文献、方法、复现与反例。[评审记录](reviews/README.md)
+
+V3 提供三种成本之间的实测比较。执行 `python3 -B step_budget.py evidence/ramp.json -k 3 --method refine`，先以贪心求得起点，再逐个移动内边界至相邻两段总误差最低的位置。只接受严格下降，有限个分割保证终止。一遍无改善后返回局部最优；不同边界必须一起移动时仍可能输给全局解。
+
+在原先固定的 288 个样本预算组合上，60 个比贪心严格降低误差，261 个达到全局目标值，27 个仍留有差距。以上为原注册实验之后添加的比较，不改变预设假设。执行 `python3 -B refinement_study.py` 可重建 [逐例扩展结果](evidence/refinement.csv)。额外的穷举测试用 243 个不同输入核验局部最优条件及目标区间。

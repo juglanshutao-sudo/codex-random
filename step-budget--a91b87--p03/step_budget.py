@@ -81,15 +81,42 @@ def _greedy(cost, n, pieces):
     return Fit(tuple(ends), Fraction(score, cost.scale), candidates)
 
 
+def _refine(cost, n, pieces):
+    initial = _greedy(cost, n, pieces)
+    ends = list(initial.ends)
+    candidates = initial.candidates
+    changed = True
+    while changed:
+        changed = False
+        for index in range(pieces - 1):
+            left = 0 if index == 0 else ends[index - 1]
+            current, right = ends[index], ends[index + 1]
+            cut_cost = cost(left, current) + cost(current, right)
+            best = current
+            for split in range(left + 1, right):
+                if split == current:
+                    continue
+                candidates += 1
+                trial = cost(left, split) + cost(split, right)
+                if trial < cut_cost:
+                    cut_cost, best = trial, split
+            if best != current:
+                ends[index] = best
+                changed = True
+    objective = sum(cost(a, b) for a, b in zip([0] + ends[:-1], ends))
+    return Fit(tuple(ends), Fraction(objective, cost.scale), candidates)
+
+
 def solve(values, pieces, method):
     if not isinstance(values, (list, tuple)) or not values or any(type(v) is not int for v in values):
         raise ValueError('samples must be a nonempty sequence of integers')
     if type(pieces) is not int or not 1 <= pieces <= len(values):
         raise ValueError('require 1 <= pieces <= sample count')
-    if method not in ('exact', 'greedy'):
-        raise ValueError('method must be exact or greedy')
+    methods = {'exact': _exact, 'greedy': _greedy, 'refine': _refine}
+    if method not in methods:
+        raise ValueError('method must be exact, greedy or refine')
     cost = IntervalCost(values)
-    return (_exact if method == 'exact' else _greedy)(cost, len(values), pieces)
+    return methods[method](cost, len(values), pieces)
 
 
 def describe(values, fit):
@@ -105,7 +132,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('file', help='JSON integer array, or - for stdin')
     parser.add_argument('-k', '--pieces', required=True, type=int)
-    parser.add_argument('--method', choices=('exact', 'greedy', 'both'), default='both')
+    parser.add_argument('--method', choices=('exact', 'greedy', 'refine', 'both'), default='both')
     args = parser.parse_args()
     try:
         if args.file == '-':
