@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "state": "paired",
+        "utc": "2021-03-06T10:36:07Z",
+        "gga_minus_rmc_ms": 0.0,
+        "separation_m": 0.0,
+        "sources": [
+          {
+            "line": 2,
+            "raw": "$GNRMC,103607.00,A,5327.03942,N,00214.42462,W,0.046,,060321,,,A,V*0F",
+            "talker": "GN",
+            "kind": "RMC",
+            "clock": "103607.00",
+            "defects": [],
+            "coordinates": [
+              -2.240410333333333,
+              53.450657
+            ],
+            "date": "2021-03-06",
+            "status": "A",
+            "mode": "A",
+            "nav_status": "V"
+          },
+          {
+            "line": 5,
+            "raw": "$GNGGA,103607.00,5327.03942,N,00214.42462,W,1,06,5.88,56.0,M,48.5,M,,*64",
+            "talker": "GN",
+            "kind": "GGA",
+            "clock": "103607.00",
+            "defects": [],
+            "coordinates": [
+              -2.240410333333333,
+              53.450657
+            ],
+            "quality": 1,
+            "satellites": 6,
+            "hdop": 5.88,
+            "alt_msl_m": 56.0,
+            "geoid_m": 48.5
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.240410333333333,
+          53.450657
+        ]
+      }
+    }
+  ]
+}

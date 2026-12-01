@@ -1,0 +1,21 @@
+test_bench (unittest.loader._FailedTest.test_bench) ... ERROR
+
+======================================================================
+ERROR: test_bench (unittest.loader._FailedTest.test_bench)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_bench
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/lab-2791/foldback-bench--2791--p01/test_bench.py", line 7, in <module>
+    from foldback import Converter, folded_hz, measure, tone_probe
+ModuleNotFoundError: No module named 'foldback'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

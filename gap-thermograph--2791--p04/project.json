@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "name": "失温空窗",
+  "category": "F",
+  "project_id": "20261201-2791e7e3-P04",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "purpose": "传感记录研究者",
+  "main_user_action": "遮住轨迹后估计累计超温时长",
+  "core_mechanism": "保持、线性、形状保持分段曲线求交及同观测异真值下界",
+  "inputs_outputs": "可复现热响应与缺测窗→分条件偏差和反例",
+  "project_path": "gap-thermograph--2791--p04",
+  "title": "失温空窗",
+  "version": "V1",
+  "status": "独立审查中",
+  "exploratory": true,
+  "demo": "evidence/v1/figure.png",
+  "run": "python thermograph.py run --out OUTPUT",
+  "validation_evidence": "evidence/v1/run.txt",
+  "v1_source_commit": "e4e326d76a66d44fc018e87740d0f4fb6656240e"
+}

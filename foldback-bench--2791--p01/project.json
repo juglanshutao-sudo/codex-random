@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "name": "Foldback Bench 折返音台",
+  "category": "F",
+  "project_id": "20261201-2791e7e3-P01",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "purpose": "音频研究者",
+  "main_user_action": "试听、测量三种采样率转换",
+  "core_mechanism": "带限窗化核相对线性插值的通带与混叠逐频证伪",
+  "inputs_outputs": "合成波形和速比→频率响应、误差表、WAV",
+  "project_path": "foldback-bench--2791--p01",
+  "title": "Foldback Bench 折返音台",
+  "version": "V1",
+  "status": "独立审查中",
+  "exploratory": true,
+  "demo": "results/two-tone-linear.wav",
+  "run": "python bench.py run --out OUTPUT",
+  "validation_evidence": "results/verdict.json",
+  "v1_source_commit": "ddcf113df921458ec79301fa17d0c0a4565892e8"
+}

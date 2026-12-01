@@ -116,6 +116,20 @@
     "path": "chladni-sand-lab"
   },
   {
+    "title": "合唱分谱台",
+    "summary": "处理声部游标回退和和弦时值，将目标音符写入 SMF",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "choir-rehearsal--2791--p06/project.json",
+    "source_sha256": "c9a1c156c8d38009ab061654954e5175c4fd9300a356efeb00e66b8aa6217b9c",
+    "project_id": "20261201-2791e7e3-P06",
+    "version": "V1",
+    "demo": "demo/first-entry/lane-001.mid",
+    "run": "python choir.py export examples/rehearsal.musicxml OUTPUT",
+    "batch_id": "20261201-2791e7e3",
+    "path": "choir-rehearsal--2791--p06"
+  },
+  {
     "title": "封路棋 · Countermarch",
     "summary": "棋子移动后将格子变为障碍的隔离博弈、对弈搜索",
     "category": "B",
@@ -294,6 +308,20 @@
     "path": "float-ink"
   },
   {
+    "title": "Foldback Bench 折返音台",
+    "summary": "带限窗化核相对线性插值的通带与混叠逐频证伪",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "foldback-bench--2791--p01/project.json",
+    "source_sha256": "dd9fdf5400fea2caf8a698849cdefb6890d2a7e1ee14cd263bdb138cdcd860c9",
+    "project_id": "20261201-2791e7e3-P01",
+    "version": "V1",
+    "demo": "results/two-tone-linear.wav",
+    "run": "python bench.py run --out OUTPUT",
+    "batch_id": "20261201-2791e7e3",
+    "path": "foldback-bench--2791--p01"
+  },
+  {
     "title": "褶页 Foldroom",
     "summary": "一张 A4 纸可以装下八页故事。褶页是一座小型口袋书编辑台，打开就是原创图文小志《夜蛾来信》。你可以读它、改写它，再把自己的版本印成一张纸，只剪一刀就能折成册。",
     "category": "历史",
@@ -358,6 +386,20 @@
     "project_id": "20261201-33bd978d-P02",
     "batch_id": "20261201-33bd978d",
     "path": "gap-allan--33bd978d--p02"
+  },
+  {
+    "title": "失温空窗",
+    "summary": "保持、线性、形状保持分段曲线求交及同观测异真值下界",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "gap-thermograph--2791--p04/project.json",
+    "source_sha256": "70c8eafae880634a9d546eb3a8cb13abe9513f33190b63dd39665d9eceb1cc8c",
+    "project_id": "20261201-2791e7e3-P04",
+    "version": "V1",
+    "demo": "evidence/v1/figure.png",
+    "run": "python thermograph.py run --out OUTPUT",
+    "batch_id": "20261201-2791e7e3",
+    "path": "gap-thermograph--2791--p04"
   },
   {
     "title": "表计字节账",
@@ -726,6 +768,20 @@
     "path": "night-yard"
   },
   {
+    "title": "航迹对钟簿",
+    "summary": "检查语句校验和，把 GGA 和 RMC 的 UTC 时刻、日期跨午夜配对，保留无效或冲突的固定解",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "nmea-fixbook--2791--p07/project.json",
+    "source_sha256": "dc6f0ad1047a54afd718687e1ddd43fd7984a95f573ce6e4d5b7fe25f56d32f7",
+    "project_id": "20261201-2791e7e3-P07",
+    "version": "V1",
+    "demo": "demo/midnight/fixes.geojson",
+    "run": "python fixbook.py fixtures/midnight.nmea --out OUTPUT",
+    "batch_id": "20261201-2791e7e3",
+    "path": "nmea-fixbook--2791--p07"
+  },
+  {
     "title": "插值节点席",
     "summary": "重心多项式插值的等距与 Chebyshev–Lobatto 节点，区分函数逼近和数据扰动放大",
     "category": "F",
@@ -1023,6 +1079,20 @@
     "path": "roulette-press"
   },
   {
+    "title": "归并账本",
+    "summary": "精确枚举与广义最短优先、顺序策略比较写放大与最大深度",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "run-merge-atlas--2791--p03/project.json",
+    "source_sha256": "63ed2e6f9ea7397c3ff8244fd82ee6a26f2a5d81da0225dd1b0f610e120ee3fa",
+    "project_id": "20261201-2791e7e3-P03",
+    "version": "V1",
+    "demo": "evidence/disk.json",
+    "run": "python atlas.py plan --fanin 2 --disk 1 1 2 5",
+    "batch_id": "20261201-2791e7e3",
+    "path": "run-merge-atlas--2791--p03"
+  },
+  {
     "title": "同岁线 · Ring Register",
     "summary": "两棵树长在同一片林子里，木头粗细可以不同，遇到生长不利的年份却可能一起留下窄轮。《同岁线》给你三块失去年份标签的模拟木样，以及各自林地有年份的参照年表。找出每块木样最里侧的年轮生于哪一年，给它补上标签。",
     "category": "历史",
@@ -1285,6 +1355,34 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "stereofold--8fd9--p16"
+  },
+  {
+    "title": "暗房试条账",
+    "summary": "几何挡位量化到秒表刻度，以真实遮盖序列积分纸区剂量",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "stopstrip-ledger--2791--p05/project.json",
+    "source_sha256": "edae755874972f6c8718a82f351c9f6682342bb9ca30728b6b6cb93c24ce0f12",
+    "project_id": "20261201-2791e7e3-P05",
+    "version": "V1",
+    "demo": "examples/thirds.svg",
+    "run": "bash verify.sh",
+    "batch_id": "20261201-2791e7e3",
+    "path": "stopstrip-ledger--2791--p05"
+  },
+  {
+    "title": "库容的代价",
+    "summary": "有限水量格点的预知上界与预测、因果储备策略同目标比较",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "storage-foresight--2791--p02/project.json",
+    "source_sha256": "203b208bde30ab0d64b2577401b40d4883e1e1fd68e23f5aae8847f89769fbc6",
+    "project_id": "20261201-2791e7e3-P02",
+    "version": "V1",
+    "demo": "evidence/tradeoffs.png",
+    "run": "python study.py --output OUTPUT --sweep",
+    "batch_id": "20261201-2791e7e3",
+    "path": "storage-foresight--2791--p02"
   },
   {
     "title": "条带复原 · Stripe Salvage",
