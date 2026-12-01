@@ -3,7 +3,7 @@ import argparse
 import csv
 from dataclasses import dataclass
 from fractions import Fraction as F
-from math import lcm
+from math import gcd, lcm
 from pathlib import Path
 import sys
 
@@ -45,6 +45,9 @@ class Phase:
         self.numerator, self.denominator = 1, 2
 
     def set_rate(self, duration):
+        common = gcd(self.numerator, self.denominator)
+        self.numerator //= common
+        self.denominator //= common
         units = lcm(self.denominator, duration.denominator)
         self.numerator *= units // self.denominator
         self.denominator = units
