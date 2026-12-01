@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>悬衡 · Counterpoise — 悬挂雕塑工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23273430'/%3E%3Cpath d='M32 5v12M10 24l44-13M13 23v15m38-26v13' fill='none' stroke='%23f6f2e7' stroke-width='2'/%3E%3Ccircle cx='13' cy='45' r='9' fill='%23dd6549'/%3E%3Cpath d='M40 25h22a11 11 0 0 1-22 0' fill='%23d3a54d'/%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3.2-.9 6.3-.4 9 1.3 2.7-1.7 5.8-2.2 9-1.3v13c-3.5-.8-6.3-.4-9 1.3-2.7-1.7-5.5-2.1-9-1.3zm9 1.3v13"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h16m-4-4 4 4-4 4M21 17H5m4-4-4 4 4 4"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .7 7M4 4v6h6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<header class="mast"><div class="mast-inner">
+<div class="brand"><svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1v9M4 17l39-11M9 16v12M39 8v13" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1 31c0-5 4-8 9-8 4 0 7 4 7 8 0 5-4 9-9 9-4 0-7-4-7-9Z" fill="#c24c32"/><path d="M29 20h18a9 9 0 0 1-18 0Z" fill="currentColor"/></svg><b>悬衡</b><span class="wordmark">Counterpoise</span></div>
+<nav aria-label="工作台工具"><button class="text-button" id="manual-open"><svg class="icon"><use href="#i-book"/></svg><span>平衡原理</span></button><button class="export" id="export"><svg class="icon"><use href="#i-download"/></svg>导出图版</button></nav>
+</div></header>
+<main class="page">
+<div class="intro"><div><div class="overline"><span class="red-line"></span>KINETIC SCULPTURE LAB</div><h1>悬挂雕塑工作台</h1><p>拖动圆形悬点，交换吊片，让每一根横杆回到水平。</p></div>
+<div class="collection-tag"><span>馆藏习作</span><span id="folio" class="folio">01 <i>/ 03</i></span></div></div>
+<div class="workspace">
+<section class="plate" aria-label="当前雕塑">
+<div class="art-frame">
+<div class="sheet-heading"><span class="fig" id="fig"></span><h2 id="study-title"></h2><i id="study-en" lang="en"></i></div>
+<div class="register r1"></div><div class="register r2"></div><div class="register r3"></div><div class="register r4"></div>
+<svg id="art" aria-label="雕塑正视图，选择悬点可移动，交换模式下可选择吊片" role="group"></svg>
+<span class="view-label" aria-hidden="true">正视图 / FRONT ELEVATION</span>
+<div class="sheet-scale" aria-hidden="true"><span>5 cm</span></div>
+</div>
+<div class="board-tools"><button id="guides" class="toggle-button" type="button" aria-pressed="true"><span class="switch"><i></i></span>水平基准线</button><button id="swap" class="flat-button" type="button" aria-pressed="false"><svg class="icon"><use href="#i-swap"/></svg><span>交换吊片</span></button></div>
+<div id="swap-panel" hidden><p id="swap-message"></p><div id="slots" role="group" aria-label="选择要交换的两枚吊片"></div></div>
+</section>
+<section class="console" aria-labelledby="control-title"><div class="console-head"><div class="overline">SUSPENSION</div><h2 id="control-title">悬点调校</h2></div>
+<div class="progress"><span class="status-dot"></span><span id="progress"></span><span id="progress-bars" aria-hidden="true"></span></div>
+<div class="arm-caption">选择横杆</div>
+<div class="arm-list" id="arm-list" role="group" aria-label="选择横杆"></div>
+<div class="adjust"><div class="adjust-title"><label for="pivot">悬点位置</label><output id="value" for="pivot"></output></div>
+<div class="slider-line"><button id="minus" class="nudge" aria-label="悬点左移 0.1">−</button><input id="pivot" type="range" step="0.1" min="10" max="90" aria-describedby="advice"><button id="plus" class="nudge" aria-label="悬点右移 0.1">+</button></div>
+<div class="ticks"><span>10</span><span>50</span><span>90</span></div>
+<p id="advice"></p></div>
+<button id="reset" class="reset"><svg class="icon"><use href="#i-reset"/></svg>复位本件习作</button>
+</section></div>
+<section class="shelf" aria-labelledby="shelf-title"><div class="shelf-head"><h2 id="shelf-title">选择习作</h2><span>STUDY COLLECTION</span></div><div id="studies" class="cards" role="group" aria-label="馆藏习作"></div></section>
+</main>
+<dialog id="manual"><div class="dialog-head"><div class="overline">FIELD NOTES</div><button id="manual-close" class="icon-only" aria-label="关闭平衡原理"><svg class="icon"><use href="#i-close"/></svg></button></div><h2>平衡原理</h2>
+<p>先看哪边低，再把悬点往低的一边移。当悬点正好位于整根横杆的重心上方，横杆就会水平。</p>
+<div class="formula">x̄ = Σ(mx) / Σm</div><p>每件吊片的质量乘以它的位置，相加后除以总质量，就得到重心刻度。横杆自身的质量算在刻度 50。挂着另一根横杆的地方，承受下方整组的总重量。</p>
+<h3>试一次交换</h3><p>交换两根杆上的吊片，看看哪些杆一起倾斜。再只移动下层杆的悬点，上层杆承受的总重量保持相同。</p>
+<p class="small-note">每根横杆与高出杆身的吊耳视为刚体。面板显示静止倾角，左右偏差在 1.5° 内即判平衡。模型忽略风、碰撞与摆动。</p></dialog>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<noscript>此工作台需要开启 JavaScript。</noscript>
+<!-- SCRIPTS -->
+</body></html>

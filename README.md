@@ -21,4 +21,8 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 
 [窄幅 · Narrowframe](narrowframe/) — 给照片里的主体涂上保护标记，比较低能量切缝重构与中心裁切，导出指定宽度的 PNG。下载项目内的 `index.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 体验。
 
+[悬衡 · Counterpoise](counterpoise/) — 移动悬点、交换吊片，调平三件原创悬挂雕塑，把当前造型与受力读数导出为 SVG 图版。下载项目内的 `index.html`，或在其目录运行 `python3 -m http.server 3000 --bind 127.0.0.1` 体验。
+
+[回线印务所 · Roulette Press](roulette-press/) — 转动齿轮描出闭合纹样，叠印不同齿比与墨色，导出自己的矢量版画。下载项目内的 `index.html` 即可离线制版。
+
 [回声测绘室 · Roomtone](roomtone-lab/) — 摆放声源与听者，比较同一记拍手在软毡、木板和石墙间的回声，导出 WAV。下载项目内的 `Roomtone.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 开始。
