@@ -1,0 +1,68 @@
+test_book_three_part_example (test_desk.Analysis.test_book_three_part_example) ... FAIL
+test_empty_key_and_empty_determinant (test_desk.Analysis.test_empty_key_and_empty_determinant) ... FAIL
+test_independent_verdicts (test_desk.Analysis.test_independent_verdicts) ... FAIL
+test_indirect_projection_chain (test_desk.Analysis.test_indirect_projection_chain) ... FAIL
+test_key_minimality_and_query_order (test_desk.Analysis.test_key_minimality_and_query_order) ... FAIL
+test_tampered_or_incomplete_chase_rejected (test_desk.Analysis.test_tampered_or_incomplete_chase_rejected) ... FAIL
+test_validation (test_desk.Analysis.test_validation) ... FAIL
+
+======================================================================
+FAIL: test_book_three_part_example (test_desk.Analysis.test_book_three_part_example)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_desk.py", line 14, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("desk"), "Missing analysis API")
+AssertionError: unexpectedly None : Missing analysis API
+
+======================================================================
+FAIL: test_empty_key_and_empty_determinant (test_desk.Analysis.test_empty_key_and_empty_determinant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_desk.py", line 14, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("desk"), "Missing analysis API")
+AssertionError: unexpectedly None : Missing analysis API
+
+======================================================================
+FAIL: test_independent_verdicts (test_desk.Analysis.test_independent_verdicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_desk.py", line 14, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("desk"), "Missing analysis API")
+AssertionError: unexpectedly None : Missing analysis API
+
+======================================================================
+FAIL: test_indirect_projection_chain (test_desk.Analysis.test_indirect_projection_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_desk.py", line 14, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("desk"), "Missing analysis API")
+AssertionError: unexpectedly None : Missing analysis API
+
+======================================================================
+FAIL: test_key_minimality_and_query_order (test_desk.Analysis.test_key_minimality_and_query_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_desk.py", line 14, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("desk"), "Missing analysis API")
+AssertionError: unexpectedly None : Missing analysis API
+
+======================================================================
+FAIL: test_tampered_or_incomplete_chase_rejected (test_desk.Analysis.test_tampered_or_incomplete_chase_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_desk.py", line 14, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("desk"), "Missing analysis API")
+AssertionError: unexpectedly None : Missing analysis API
+
+======================================================================
+FAIL: test_validation (test_desk.Analysis.test_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_desk.py", line 14, in setUp
+    self.assertIsNotNone(importlib.util.find_spec("desk"), "Missing analysis API")
+AssertionError: unexpectedly None : Missing analysis API
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=7)

@@ -1,0 +1,4 @@
+binary schemas=3 attributes; domain=2; distinct relations=256
+FD sets=64; decompositions=4; plans=256; legal relation/plan pairs=6460
+lossless,preserved -> plan counts: [((False, False), 87), ((False, True), 10), ((True, False), 18), ((True, True), 141)]
+verified 2048 query closures, 256 key sets, both verdicts, witnesses and replay
