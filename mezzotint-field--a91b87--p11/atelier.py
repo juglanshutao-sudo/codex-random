@@ -72,10 +72,10 @@ def printed_page(pdf, file, row, seed, total):
     pdf.setFillColor(INK)
     pdf.setFont("Times-Italic", 17)
     pdf.drawString(58, 40, "The Ebb Shell")
-    pdf.setFont("Times-Roman", 11)
+    pdf.setFont("Times-Roman", 14)
     pdf.drawCentredString(page_w / 2, 42, row["label"])
     pdf.setFillColor(RUST)
-    pdf.setFont("Courier", 9)
+    pdf.setFont("Courier", 11)
     pdf.drawRightString(page_w - 58, 42, f"{seed}  /  {row['state']:02} OF {total:02}")
     pdf.showPage()
 
@@ -91,7 +91,13 @@ def pull(folder, width, height, seed, exposure, steps, gains):
         tone, lifted = plate.impression(current)
         file = folder / f"state-{i+1:02}.png"
         Image.fromarray(tone).save(file, dpi=(300, 300))
-        label = "Rocked ground" if i == 0 else ("Final impression" if i == steps-1 else "Scraped proof")
+        if i == 0:
+            label = "Rocked ground"
+        elif i == steps - 1:
+            label = "Final impression"
+        else:
+            newly_lifted = lifted - rows[-1]["fully_lifted"]
+            label = f"Scrape {i:02} / +{newly_lifted:,} cleared"
         row = dict(state=i+1, label=label, exposure=float(current), file=file.name,
                    fully_lifted=lifted, mean_luminance=round(float(tone.mean()), 6),
                    sha256=hashlib.sha256(file.read_bytes()).hexdigest())
