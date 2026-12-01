@@ -1,0 +1,37 @@
+{
+  "id": "20261202-c7a91-P03",
+  "project_id": "20261202-c7a91-P03",
+  "slot": "P03",
+  "name": "路径平均的控制变量",
+  "category": "F",
+  "description": "用等路径预算和独立算术参考检验离散亚洲期权的几何控制变量。",
+  "core_mechanism": "在独立先导拟合几何控制系数，比较同正态增量回放的成对方差与独立批次均价误差。",
+  "main_user_action": "重放预登记实验或改变先导预算，检查原始重复、区间及效率。",
+  "entrypoint": "study.py",
+  "run": "python -B study.py --out my-study",
+  "test": "python -B -m unittest -v",
+  "project_path": "asian-control--c7a91--p03",
+  "owner": "/root/p03",
+  "version": "1.0.0",
+  "status": "review",
+  "type": "research",
+  "keywords": [
+    "Monte Carlo",
+    "Asian option",
+    "variance reduction",
+    "control variate"
+  ],
+  "evidence": [
+    "evidence/v0-batches.csv",
+    "evidence/study/summary.json",
+    "evidence/study/trials.csv",
+    "evidence/study/reference.csv",
+    "evidence/study/diagnostic.png"
+  ],
+  "source_sha256": {
+    "asian.py": "c65d64af18257c837e24103375b48516b21bdf49f754b7b03c35d5d711f611ec",
+    "study.py": "05c9bd5553df664760313a7463c07abc5d58e380e71f8e44b6d46bf3351c30f2",
+    "preregistration.json": "89b21aee7f90a6989cb9aeedeb17f64ee74c26865c0728d71954ee5ff99052c2"
+  },
+  "license": "MIT"
+}
