@@ -115,7 +115,7 @@ def hash_file(path, algorithms):
     return {a: h.hexdigest() for a, h in hashes.items()}, before.st_size
 
 
-def inspect(root):
+def inspect(root, sizes=None):
     errors = []
     claims = defaultdict(dict)
     payload = {}
@@ -158,6 +158,8 @@ def inspect(root):
                     errors.append(f"{source}: checksum mismatch {p!r}; expected {expected}, got {digests[algo]}")
             if p.startswith("data/"):
                 payload[p] = digests["sha256"]
+                if sizes is not None:
+                    sizes[digests["sha256"]] = length
                 size += length
                 if fetch.get(p) is not None and fetch[p] != length:
                     errors.append(f"fetch.txt: declared {fetch[p]} bytes for {p!r}, found {length}")
@@ -201,13 +203,26 @@ def content_delta(old, new):
 
 
 def compare(old_root, new_root):
-    left, old, old_tags = inspect(old_root)
-    right, new, new_tags = inspect(new_root)
+    sizes = {}
+    left, old, old_tags = inspect(old_root, sizes)
+    right, new, new_tags = inspect(new_root, sizes)
     report = dict(schema="bag-delta/1", before=left, after=right, comparison=None)
     if not (left["checks_passed"] and right["checks_passed"]):
         return report, 2
     paths = path_delta(old, new)
-    report["comparison"] = dict(payload_paths=paths, content_groups=content_delta(old, new),
+    groups = content_delta(old, new)
+    volume = dict(copy_bytes_gained=0, copy_bytes_lost=0, new_distinct_bytes=0, retired_distinct_bytes=0)
+    for group in groups:
+        size = sizes[group["sha256"]]
+        group["bytes_per_copy"] = size
+        change = group["copy_count_change"] * size
+        volume["copy_bytes_gained"] += max(0, change)
+        volume["copy_bytes_lost"] += max(0, -change)
+        if not group["before"]:
+            volume["new_distinct_bytes"] += size
+        elif not group["after"]:
+            volume["retired_distinct_bytes"] += size
+    report["comparison"] = dict(payload_paths=paths, content_groups=groups, content_volume_bytes=volume,
                                 tag_paths=path_delta(old_tags, new_tags))
     return report, int(old != new)
 
@@ -226,6 +241,8 @@ def brief(report):
         for label in ("added", "removed", "changed"):
             for item in delta[label]:
                 print(f"  {label} {json.dumps(item if isinstance(item, str) else item['path'], ensure_ascii=False)}")
+    volume = comp["content_volume_bytes"]
+    print("content_volume_bytes: " + " ".join(f"{key}={value}" for key, value in volume.items()))
     for group in comp["content_groups"]:
         print(f"{group['kind']} {group['sha256'][:12]} "
               f"{json.dumps(group['before'], ensure_ascii=False)} -> {json.dumps(group['after'], ensure_ascii=False)}")

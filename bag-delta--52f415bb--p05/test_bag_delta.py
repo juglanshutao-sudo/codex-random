@@ -37,6 +37,18 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(groups["unique_relocation_candidate"]["before"], ["data/old route.txt"])
         self.assertIn("data/maps/route 100%.txt", cli.stdout)
 
+    def test_copy_volume_and_distinct_content(self):
+        bag(self.old, {"keep": b"ABC", "lost": b"old", "from": b"move"})
+        bag(self.new, {"keep": b"ABC", "second": b"ABC", "to": b"move",
+                       "new1": b"novel", "new2": b"novel"})
+        report, code = compare(self.old, self.new)
+        self.assertEqual(code, 1)
+        volume = report["comparison"]["content_volume_bytes"]
+        self.assertEqual(volume, {"copy_bytes_gained": 13, "copy_bytes_lost": 3,
+                                  "new_distinct_bytes": 5, "retired_distinct_bytes": 3})
+        self.assertEqual(volume["copy_bytes_gained"] - volume["copy_bytes_lost"],
+                         report["after"]["payload_bytes"] - report["before"]["payload_bytes"])
+
     def test_genuine_loc_bag(self):
         fixture = HERE / "examples/loc-basic"
         r, code = compare(fixture, fixture)
