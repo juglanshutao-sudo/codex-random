@@ -1,0 +1,5 @@
+# HSL tram geometry excerpt
+
+© Helsinki Regional Transport Authority (HSL), 2026. Licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). HSL requests the data owner and delivery time in the credit. The source feed reports version **2026-12-01 05:43:27**, effective 2026-11-30 to 2027-01-28. [HSL Open Data and terms](https://www.hsl.fi/en/hsl/open-data) · [Daily GTFS download](https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip).
+
+The downloaded ZIP had SHA-256 `66a44f736d33a3c5ca9dc5b93eaadad0351e2387ca9959367144102fdffec149`. HSL replaces this daily URL. This folder preserves four reduced tables for trip `1001_20261130_Ke_1_0537` and shape `1001_20261109_1`. Modifications consist of retaining one trip, its 27 stop visits, their 27 stop records, and the shape's 241 vertices, selecting only geometry and ID fields, and rewriting CSV quoting, line endings, and encoding as UTF-8. Coordinate and distance values are copied from HSL. The subset can be used offline for geometry auditing. It omits other tables required for a complete timetable feed. ServiceFold is independent of HSL.

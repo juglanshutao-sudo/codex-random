@@ -1,0 +1,25 @@
+test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix (test_audition.ListeningExport.test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix) ... FAIL
+test_reference_never_changes_region_choice_and_clip_is_sample_aligned (test_audition.ListeningExport.test_reference_never_changes_region_choice_and_clip_is_sample_aligned) ... FAIL
+
+======================================================================
+FAIL: test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix (test_audition.ListeningExport.test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_audition.py", line 52, in test_old_export_falls_back_to_ambiguity_and_rejects_unrelated_mix
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/stem-dictionary--2791--p15/audition.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_reference_never_changes_region_choice_and_clip_is_sample_aligned (test_audition.ListeningExport.test_reference_never_changes_region_choice_and_clip_is_sample_aligned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_audition.py", line 31, in test_reference_never_changes_region_choice_and_clip_is_sample_aligned
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/stem-dictionary--2791--p15/audition.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.482s
+
+FAILED (failures=2)

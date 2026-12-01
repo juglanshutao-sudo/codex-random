@@ -1,0 +1,7 @@
+# Development record
+
+**V0.** The highest-risk questions were whether the stored phase survived PCM and whether removing harmonics at playback pitch suppressed a predictable alias. The standalone probe wrote and reopened a 1024-sample PCM16 cycle and compared a 5 kHz oscillator with and without its seventh partial at 48 kHz. The phase error was 0.000124° and the 13 kHz fold amplitude dropped from 0.30 to 2.11 × 10⁻¹⁶. The executable includes pass bounds. It covered one carrier and one frame. [Probe](v0_probe.py) · [actual output](v0.json)
+
+**V1.** Implemented build, import, audit and scan around an original four-key voice. Added real signed 24-bit cycles, a cue-marked bank, an editable inverse Fourier import, a decoded spectrum and pitched filtered playback. Eight automated cases exercise size validation, third-party float input, crossing phase zero, opposite-phase cancellation, cycle wrap, exact Nyquist exclusion and file integrity. Independent FFmpeg decoding reproduced the 17 physical rows exactly and reconstructed import agreed within one PCM24 LSB. FFplay ran through the full four-second file with SDL dummy. Physical speaker listening and DAW loading remain unverified. [Tests](v1-tests.txt) · [sample-level comparison](v1-measurements.json) · [playback](playback.txt)
+
+V1 is ready for independent review. The reviewer and later versions are recorded separately when they occur.

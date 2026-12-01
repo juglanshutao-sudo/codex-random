@@ -100,7 +100,10 @@ def read_csv(body):
         for cells in reader:
             if len(cells) != len(PROPERTIES):
                 raise InputError(f"CSV row {reader.line_num}: wrong field count")
-            store_row(result, dict(zip(PROPERTIES, (v.removeprefix("'") for v in cells))))
+            values = [cell.removeprefix("'") for cell in cells]
+            if [csv_cell(value) for value in values] != cells:
+                raise InputError(f"CSV row {reader.line_num}: noncanonical text escaping")
+            store_row(result, dict(zip(PROPERTIES, values)))
     except csv.Error as exc:
         raise InputError(f"Invalid CSV at line {reader.line_num}: {exc}") from exc
     return result

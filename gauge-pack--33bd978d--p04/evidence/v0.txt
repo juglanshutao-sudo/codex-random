@@ -1,0 +1,6 @@
+delta [0, 63, 127, 254, 254] 47504b010105007e8001fe0100 13 Accounting(header=6, warmup=2, selectors=0, residuals=5, first_blocks=0, second_blocks=0)
+second [0, 63, 127, 254, 254] 47504b010205007e027efd01 12 Accounting(header=6, warmup=2, selectors=0, residuals=4, first_blocks=0, second_blocks=0)
+adaptive [0, 63, 127, 254, 254] 47504b01030502007e02027e0100 14 Accounting(header=7, warmup=2, selectors=2, residuals=3, first_blocks=1, second_blocks=1)
+delta [-2147483648, 2147483647, -2147483648, 2147483647] 47504b010104ffffffff0ffeffffff1ffdffffff1ffeffffff1f 26 Accounting(header=6, warmup=10, selectors=0, residuals=10, first_blocks=0, second_blocks=0)
+second [-2147483648, 2147483647, -2147483648, 2147483647] 47504b010204ffffffff0ffeffffff1ffbffffff3ffcffffff3f 26 Accounting(header=6, warmup=10, selectors=0, residuals=10, first_blocks=0, second_blocks=0)
+adaptive [-2147483648, 2147483647, -2147483648, 2147483647] 47504b01030402ffffffff0ffeffffff1f01fdffffff1ffeffffff1f 28 Accounting(header=7, warmup=10, selectors=1, residuals=10, first_blocks=1, second_blocks=0)

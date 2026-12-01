@@ -1,0 +1,29 @@
+{
+  "rate": 12000,
+  "samples": 39600,
+  "iterations": 60,
+  "names": [
+    "left_player",
+    "right_player"
+  ],
+  "frames": 311,
+  "mix_peak_fs": 0.14593505859375,
+  "wave_sum_max_abs_error": 6.6513727472238495e-18,
+  "relative_magnitude_fit_error": 0.020104779870969945,
+  "ambiguous_energy_fraction": 1.0,
+  "max_cross_source_atom_cosine": 1.0000000000000004,
+  "tracks": {
+    "left_player": {
+      "rms_fs": 0.026792588666787315,
+      "peak_fs": 0.072967529296875,
+      "mask_energy_share": 0.4999999999999999
+    },
+    "right_player": {
+      "rms_fs": 0.026792588666787315,
+      "peak_fs": 0.072967529296875,
+      "mask_energy_share": 0.5000000000000001
+    }
+  },
+  "input_sha256": "787b8187e007d6e11e74cc8afb73d76c3715fa1b09420c8704208c9e3791a233",
+  "model_sha256": "572da6cbe303ec8a128779468a312b45a46e8f7b96c8ee4cd019d0d384dc0e77"
+}

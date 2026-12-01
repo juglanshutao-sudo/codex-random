@@ -1,0 +1,32 @@
+@STRING{ site = "Inlet" }
+
+@string( meeting = site # " Field Assembly" )
+
+@string{ keyprefix = "tidal-" }
+
+@preamble{ "\newcommand{\inlet}{Inlet}" }
+
+@book{atlas,
+  author    = {Alma Shore},
+  title     = {Notes from the {\inlet} stations},
+  publisher = {North Pier Press},
+  year      = 2023
+}
+
+@inproceedings(north,
+  title    = "Surveying the {North \"{O}}resund station",
+  author   = "Robin Field",
+  pages    = {1--7},
+  crossref = keyprefix # "24"
+)
+
+@inproceedings{south,
+  title={Interpreting {tidal} strata}, author={Rae Vale},
+  pages = "8--15", crossref={tidal-24}
+}
+
+@proceedings{tidal-24,
+  title = meeting, booktitle = meeting,
+  editor = {Lee Marsh}, publisher = {North Pier Press},
+  month = mar, year = 2024
+}

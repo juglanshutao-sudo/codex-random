@@ -1,0 +1,100 @@
+Python 3.12.14
+Linux 6.18.64 x86_64 GNU/Linux
+u=4/5 w=19/10 half_trace=-12599/10000 det=1
+  n=12 frobenius=4845.86011
+  n=24 frobenius=23215639.6
+  n=48 frobenius=5.32844163e+14
+u=27/20 w=27/20 half_trace=-314959/320000 det=1
+  n=12 frobenius=1.50766505
+  n=24 frobenius=1.51991973
+  n=48 frobenius=1.49385256
+u=8/5 w=9/10 half_trace=-1 det=1
+  n=12 frobenius=10.1995196
+  n=24 frobenius=20.2514396
+  n=48 frobenius=40.4287424
+test_cli_bad_input (test_step_pair.Regression.test_cli_bad_input) ... ok
+test_cli_export (test_step_pair.Regression.test_cli_export) ... ok
+test_exact_edge_distinguishes_eigenvector_from_general_state (test_step_pair.Regression.test_exact_edge_distinguishes_eigenvector_from_general_state) ... ok
+test_fraction_inside_band_when_float_trace_rounds_to_minus_one (test_step_pair.Regression.test_fraction_inside_band_when_float_trace_rounds_to_minus_one) ... ok
+test_long_exponential_record_is_finite (test_step_pair.Regression.test_long_exponential_record_is_finite) ... ok
+test_physical_time_and_energy (test_step_pair.Regression.test_physical_time_and_energy) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.317s
+
+OK
+{
+  "checks": {
+    "far_classification": true,
+    "far_growth": true,
+    "identity": true,
+    "linear": true,
+    "mean": true,
+    "one_period": true,
+    "swapping": true,
+    "unstable": true
+  },
+  "far_count": 1426,
+  "far_exponential": 242,
+  "far_misses": 0,
+  "finite_windows": {
+    "32": {
+      "correct": 1481,
+      "unresolved": 40,
+      "wrong": 0
+    },
+    "128": {
+      "correct": 1517,
+      "unresolved": 4,
+      "wrong": 0
+    },
+    "512": {
+      "correct": 1521,
+      "unresolved": 0,
+      "wrong": 0
+    }
+  },
+  "grid_size": 1521,
+  "labels": {
+    "bounded": 1235,
+    "exponential": 282,
+    "linear": 4
+  },
+  "linear_norm_ratio": 1.9999676979737713,
+  "max_c_error": 7.216449660063518e-16,
+  "max_det_error": 6.661338147750939e-16,
+  "max_far_exp_slope_error": 5.828670879282072e-16,
+  "sqrt2_numeric_norm": 1.414213562373095,
+  "swap_misses": 0
+}
+mkdir -p failed for path /home/agent/.config/matplotlib: [Errno 30] Read-only file system: '/home/agent/.config/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-l7rfro4v because there was an issue with the default path (/home/agent/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories

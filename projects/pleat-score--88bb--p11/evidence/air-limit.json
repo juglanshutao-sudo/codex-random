@@ -1,0 +1,37 @@
+{
+  "playable": false,
+  "title": "A held D with a closed bellows",
+  "layout": "D/G 21-button treble, accidentals, third-button start",
+  "event": 3,
+  "phrase": 1,
+  "phrase_name": "Check the second downbeat",
+  "phrase_event": 3,
+  "tick": 6,
+  "note": "D4",
+  "air_before_range": [
+    0,
+    0
+  ],
+  "rejections": {
+    "air": 4
+  },
+  "hints": [
+    "adjust starting air/capacity or shorten the held note"
+  ],
+  "candidate": {
+    "button": 3,
+    "direction": "push",
+    "air_before": 0,
+    "air_after": -2,
+    "capacity": 8,
+    "reach_needed": 0,
+    "reach_allowed": 3,
+    "turns_needed": 0,
+    "turns_allowed": 1024,
+    "locked_direction": null,
+    "violations": [
+      "air"
+    ],
+    "row": "D outer"
+  }
+}

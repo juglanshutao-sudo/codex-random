@@ -51,3 +51,7 @@ python -B demo.py
 ```
 
 查看 [方案与来源](docs/design.md)、[阶段与验证记录](evidence/stages.md)、[CSV 实例](examples/autumn.csv)、[ICS 实例](examples/autumn.ics)。班表样例为本项目构造，时区来自 IANA 数据。政府更改规则或数据库版本不同时，将来时刻可能改变；已导出的 UTC 实例固定。计划只表达周重复、固定实际工时、单一资源和全计划歧义策略。排班者决定有意并行的资源和覆盖区间，软件不推断劳动合同、最低覆盖需求或第三方日历的优先级。
+
+## 在交接前比较两种换钟策略
+
+`python3 calendar_fold.py compare examples/autumn.json --fold late` 按同一个班次 UID 对齐两份结果，列出移动、新增或跳过的实例，再列出发生变化的资源冲突及精确 UTC 交集。示例中纽约值班后移一小时，与伦敦交接新增 15 分钟重叠；下一周相同的冲突会从差异报告中省略。历史时区存在秒级跳变，审阅输出会保留涉及秒的当地时刻和交叠长度。[示例差异](evidence/v3-policy.txt) · [修订记录](evidence/stages.md)

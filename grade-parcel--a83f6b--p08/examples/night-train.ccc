@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ColorCorrectionCollection xmlns="urn:ASC:CDL:v1.2" xmlns:lab="urn:gradeparcel:illustrative-metadata">
+  <InputDescription>LogC3 / ALEXA Wide Gamut 3</InputDescription>
+  <ViewingDescription>Editorial monitor / Rec.709</ViewingDescription>
+  <ColorCorrection id="platform/cool">
+    <Description>Under the platform clock — retain the cyan practical.</Description>
+    <SOPNode>
+      <Slope>0.910 1.03 1.14</Slope>
+      <Offset>-0.018 0.005 0.024</Offset>
+      <Power>1.04 0.97 1.02</Power>
+    </SOPNode>
+    <SatNode><Saturation>0.83</Saturation></SatNode>
+    <lab:Note lab:author="DIT">match wide shot</lab:Note>
+  </ColorCorrection>
+  <ColorCorrection id="cabin/warm">
+    <Description>Carriage interior — keep the lamp warm.</Description>
+    <SOPNode>
+      <Slope>1.125 1.01 0.89</Slope>
+      <Offset>0.012 -0.004 -0.021</Offset>
+      <Power>0.96 1.01 1.07</Power>
+    </SOPNode>
+    <SatNode><Saturation>1.08</Saturation></SatNode>
+  </ColorCorrection>
+</ColorCorrectionCollection>

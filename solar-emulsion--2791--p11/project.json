@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "name": "日迹底片",
+  "category": "A",
+  "project_id": "20261201-2791e7e3-P11",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "purpose": "长曝光影像欣赏者",
+  "main_user_action": "将一季太阳的行迹印成有天气空缺和地平线遮挡的负片",
+  "core_mechanism": "逐时求太阳高度方位投影到固定相机，按每日云隙累积光化密度形成可复现的影像",
+  "inputs_outputs": "经纬度、季节和生成种子→正负片 PNG 与逐日曝光表",
+  "project_path": "solar-emulsion--2791--p11",
+  "title": "日迹底片",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": false,
+  "demo": "evidence/v3/reading-print.jpg",
+  "run": "python3 emulsion.py --lat 31.23 --lon 121.47 --season autumn --year 2025 --seed 507 --output shanghai-print",
+  "validation_evidence": "evidence/v3/replay.txt",
+  "v1_source_commit": "4799da4cd87232e06acdb101a0a117a74c53a00e",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p09.md",
+  "verified_source_commit": "0ec584385ad9e681715dd2c2a99de7c277e01eef",
+  "verified_source_tree": "4be552a2b277e2380217c71ffdc648cde1671dbc",
+  "independent_reviews": [
+    {
+      "task": "/root/p09",
+      "role": "视觉盲审",
+      "report": "reviews/blind-p09.md"
+    },
+    {
+      "task": "/root/p09",
+      "role": "最终复验",
+      "report": "reviews/final-p09.md"
+    },
+    {
+      "task": "/root/p09",
+      "role": "独立功能与边界审查",
+      "report": "reviews/review-p09.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "need_driven": false
+}

@@ -1,0 +1,235 @@
+{
+  "category": "research",
+  "selected": [
+    {
+      "title": "Panel Rank Weighting",
+      "slug": "panel-rank-weighting",
+      "user_action": "A methods researcher compares ballot-level and group-level weighting on panels of correlated assessors and inspects an instance where their best-ranked choices diverge.",
+      "mechanism": "Generate complete orders from a planted permutation using independent group prototypes followed by within-group adjacent swaps. Build weighted pairwise costs and solve for each possible first choice by subset dynamic programming. Weight a group equally by giving each of its ballots reciprocal group-size weight.",
+      "input": "Named full permutations with group IDs, or a seeded panel specification with group sizes, prototype error and individual jitter.",
+      "output": "Optimal scores by first choice, all tied winners, one optimum order, distance to planted order for simulations, and paired accuracy by duplication regime.",
+      "hard_parts": [
+        "Carry group weighting exactly to preserve ties and reconstruct a deterministic witness without granting it unique-winner status.",
+        "Separate copied ballots from independently generated evidence while keeping the group sizes and each paired test instance identical across methods."
+      ],
+      "uncertainty": "Giving a large group less influence may restore independence when its ballots are copies. It can discard genuine additional evidence if its members are independent.",
+      "hypothesis": "Under unequal group sizes and strongly correlated within-group rankings, equal group weights improve tie-aware top-choice recovery over equal ballot weights.",
+      "baseline": "Ballot-weighted Kemeny with the same solver and same profiles. Equal-size and independently drawn panels are controls.",
+      "falsification": "Reject improvement if mean group-minus-ballot top-choice credit is at most zero in the imbalanced correlated condition. Give 1/k credit when the planted winner occurs among k tied winners and report ties separately.",
+      "test": "Use paired seeds in independent and prototype-copy regimes, hold out at least 60 profiles per condition, cross-check the subset solver against all permutations for up to seven candidates, and verify invariance to duplicating every ballot of one group under group weighting.",
+      "conditions": "Full strict ballots with known group affiliation. Small candidate sets allow exact optimization. Synthetic planted preferences are an evaluation model, not an estimate of what an actual panel believes.",
+      "novelty": "Tests sensitivity of a consensus outcome to the unit of evidence using a controlled dependence intervention. Its discrete optimization recovers all possible winning first choices.",
+      "value": "Quantifies the cost of treating near-duplicate assessments as independent votes.",
+      "references": [
+        [
+          "Preferential Voting Tools, Kemeny–Young",
+          "https://pref-voting.readthedocs.io/en/stable/other_methods.html",
+          "Examined the definitions and examples of marginal and Kendall-distance scoring. The method can return multiple candidates who head different optimal rankings."
+        ],
+        [
+          "Corankco",
+          "https://corankco.readthedocs.io/en/latest/corankco.html",
+          "Inspected Dataset weights and repetitions, Consensus representation and inversion-based Kemeny score computation. The library supports generalized scoring for incomplete orders and ties."
+        ],
+        [
+          "ConsRank",
+          "https://cran.r-project.org/web/packages/ConsRank/refman/ConsRank.html",
+          "Examined the package description and median ranking methods. The package offers branch-and-bound and heuristic searches over permutations or tied rankings."
+        ]
+      ],
+      "registry_comparison": "20261201-b50fa832-P08 The Last Seat also concerns collective outcomes, but allocates fixed seats from population counts. This optimizes pairwise contradictions among full rankings and tests within-group dependence."
+    },
+    {
+      "title": "Burst or Step",
+      "slug": "burst-or-step",
+      "user_action": "An instrumentation analyst varies the duration of a transient beside a genuine level change and inspects when a segmentation method switches from ignoring the transient to labeling it as a new regime.",
+      "mechanism": "Fit a piecewise-constant model over a declared finite level grid with penalized optimal partitioning. Precompute cumulative squared and capped-squared losses for each level to price every segment. Change the loss while holding the minimum segment duration fixed.",
+      "input": "Regularly sampled scalar values, discrete candidate instrument levels, minimum duration and per-cut penalty, or seeded synthetic step and burst settings.",
+      "output": "Boundaries and level fits for each loss, objective value, spurious boundary counts, matched recall of planted persistent steps, and the shortest detected burst in each parameter cell.",
+      "hard_parts": [
+        "Solve the bounded, nonconvex location cost exactly on the stated grid and verify the partition against exhaustive enumeration of short records.",
+        "Attribute cuts to underlying steps using one-to-one distance matching so two nearby false boundaries cannot both count as correct."
+      ],
+      "uncertainty": "A cap should suppress large isolated artifacts but several consecutive capped samples can still finance two boundaries. A true short-lived state and a transient can produce observationally identical samples.",
+      "hypothesis": "Capping squared loss reduces mean extra cuts under isolated artifacts while retaining genuine-step recall to within 10 percentage points of least squares.",
+      "baseline": "Optimal penalized squared loss on the same level grid, with the same data, minimum duration and penalty. Include an uncontaminated case.",
+      "falsification": "Reject if extra cuts do not fall in the single-sample condition or if true-step recall falls by more than 0.10. Report the burst duration at which the bounded-loss method begins adding a segment.",
+      "test": "Sweep positive bursts of 1, 2, 4 and 8 samples at two amplitudes, plus no-burst and genuine short-state controls. Compare partitions with exhaustive enumeration on small hand-checkable signals.",
+      "conditions": "Finite, regularly sampled scalar data; calibrated levels include the planted plateaus and artifact level; noise, cap, penalty and matching tolerance fixed ahead of held-out seeds. Exactness applies to the finite grid.",
+      "novelty": "An empirical separation boundary for transient duration versus the penalty on documented instrument levels. The estimator targets ordered time boundaries, unlike the ranking solver.",
+      "value": "Shows when a robust fit would conceal a real short event or interpret an artifact as a persistent shift.",
+      "references": [
+        [
+          "Fearnhead and Rigaill, Changepoint Detection in the Presence of Outliers",
+          "https://arxiv.org/abs/1609.07363",
+          "Inspected the abstract and introduction on penalized segmentation, bounded loss and spurious changes from outliers. The work gives the theoretical reason to vary artifact duration."
+        ],
+        [
+          "ruptures, CostL1",
+          "https://centre-borelli.github.io/ruptures-docs/user-guide/costs/costl1/",
+          "Inspected the median-based absolute-deviation segment cost. It supplies a documented example of how changing the segment objective changes what location shifts are detected."
+        ],
+        [
+          "R changepoint, cpt.mean",
+          "https://search.r-project.org/CRAN/refmans/changepoint/html/cpt.mean.html",
+          "Inspected the documented manual-penalty and minimum-segment-length settings, PELT and SegNeigh exact options, and the convention used to report change times."
+        ]
+      ],
+      "registry_comparison": "20261201-c345d13252-P04 measures streaming detection delay of Page–Hinkley versus a window under calibrated alarm rates. This consumes completed records, fits all calibrated regimes jointly, and estimates the minimum duration at which a transient receives its own segment."
+    },
+    {
+      "title": "Rounded Data and Bootstrap Coverage",
+      "slug": "rounded-bootstrap-coverage",
+      "user_action": "Vary measurement resolution and sample size to compare interval coverage around a known continuous median.",
+      "mechanism": "Quantize paired IID draws onto a grid with a selectable offset. For odd sample sizes compute the percentile-bootstrap median interval exactly by inverting the binomial CDF of the empirical order statistic. Compare it with order-statistic sign intervals and a version expanded by half the bin width.",
+      "input": "Distribution parameters, bin width and offset, sample size, replicate count, seed.",
+      "output": "Coverage and interval width by resolution, tie rate, and a seed that produced a collapsed interval.",
+      "hard_parts": [
+        "Account for the distinction between a rounded and latent estimand.",
+        "Implement exact binomial index limits and boundary conventions."
+      ],
+      "uncertainty": "Quantization bias competes with finite-sample uncertainty and is sensitive to bin alignment.",
+      "baseline": "Unrounded samples and exact sign-test intervals under the continuous model.",
+      "falsification": "Reject the hypothesis if the raw-minus-rounded coverage difference is below 0.05 in the prespecified cell. Include a paired uncertainty interval.",
+      "conditions": "IID measurements; declared no-coverage interpretation for a latent estimand without a model for rounding.",
+      "novelty": "Uses resampling and order statistics rather than partitioning a signal.",
+      "value": "Can reveal resolution limits on uncertainty claims.",
+      "hypothesis": "On N(0,1) data at n=51, bin width 2 and offset 0.4, the percentile-bootstrap interval covers the latent median at least 5 percentage points less often than the same procedure on the unrounded draws.",
+      "test": "Cross-check the median CDF against enumeration of all resamples at n=3 and 5; validate exact sign-test coverage on continuous draws. For n=15 and 51, pair at least 300 independently seeded samples across widths 0, 0.5, 1, 2 and offsets 0 and 0.2 times width. Record the known rounded and latent medians, empirical coverage and Monte Carlo standard errors separately.",
+      "references": [
+        [
+          "DescTools MedianCI",
+          "https://andrisignorell.github.io/DescTools/reference/MedianCI.html",
+          "Inspected the exact and boot modes. The package exposes two-sided and one-sided intervals and its exact mode also appears in SignTest."
+        ],
+        [
+          "SciPy bootstrap",
+          "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+          "Inspected the with-replacement sampling and percentile method steps. The API distinguishes percentile, basic and BCa methods."
+        ],
+        [
+          "NumPy percentile",
+          "https://numpy.org/doc/stable/reference/generated/numpy.percentile.html",
+          "Inspected the list of quantile conventions, particularly the discrete inverted CDF and linear interpolation. With rounded data they can return different endpoints."
+        ]
+      ],
+      "registry_comparison": "20261201-b50fa832-P07 reconstructs rainfall localization from tipping-bucket timestamps. This uses IID rounded scalar replicates, exact order-statistic bootstrap probabilities and coverage against a known latent median."
+    },
+    {
+      "title": "Spanning Tree Route Stretch",
+      "slug": "tree-route-stretch",
+      "user_action": "Generate a planar lattice with holes and locate pairs whose shortest path becomes much longer after replacing the graph by a spanning tree.",
+      "mechanism": "Generate uniform spanning trees with loop-erased random walks and stabilized tie-broken breadth-first trees, then map shortest-path stretch over held-out endpoint pairs.",
+      "input": "Rectangular grid, blocked cells, root, seed and endpoint pairs.",
+      "output": "Distance and stretch distribution, longest witnessed detour, distinct tree samples and component diagnostics.",
+      "hard_parts": [
+        "Erase loops correctly and preserve the uniform spanning-tree sampling law on connected unweighted graphs.",
+        "Use identical endpoint pairs for both tree families, condition on connectivity, and stratify by baseline distance."
+      ],
+      "uncertainty": "Breadth-first trees preserve routes from the chosen root but may severely inflate short routes between adjacent branches.",
+      "baseline": "Shortest path in the original grid and a uniformly randomized neighbor-order breadth-first tree.",
+      "falsification": "Reject an expected tail-stretch reduction if the uniform-tree median over replicate 95th-percentile stretch does not improve on the breadth-first tree for screened near-neighbor pairs.",
+      "conditions": "Finite connected undirected grids, fixed root and obstacle masks; root-endpoint routes are reported as controls.",
+      "novelty": "Uniform stochastic graph sampling and path-distortion witnesses.",
+      "value": "Quantifies how a sparse routing backbone distorts local travel.",
+      "hypothesis": "For adjacent-grid endpoint pairs on corner-rooted open square lattices, Wilson trees yield a smaller median 95th-percentile stretch across replicates than randomly tie-broken breadth-first trees.",
+      "test": "Use every graph edge as an endpoint pair. Pair 60 seeded trees per algorithm on open and perforated connected 10x10 grids, test root-to-vertex controls, and verify each tree has |V|-1 unique edges and reaches all vertices. A four-cycle permits an exhaustive four-tree support and frequency check.",
+      "references": [
+        [
+          "Boost.Graph random_spanning_tree",
+          "https://www.boost.org/latest/libs/graph/doc/html/graph/algorithms/spanning_trees/random_spanning_tree.html",
+          "Inspected the description of Wilson's loop-erased random walk and the graph-to-root reachability requirement."
+        ],
+        [
+          "NetworkX random_spanning_tree",
+          "https://networkx.org/documentation/networkx-3.1/reference/algorithms/generated/networkx.algorithms.tree.mst.random_spanning_tree.html",
+          "Inspected weight and seed parameters and the explicit uniform distribution when no edge weights are specified."
+        ],
+        [
+          "Elkin, Emek, Spielman and Teng, Lower-Stretch Spanning Trees",
+          "https://www.cs.bgu.ac.il/~elkinm/sicomp_final.pdf",
+          "Inspected the first-page definition of edge stretch as tree distance divided by edge length, and the average-stretch criterion. This motivates testing a tail quantile as a separate endpoint."
+        ]
+      ],
+      "registry_comparison": "20261201-c345d13252-P07 joins scheduled transit events under calendar constraints. Here static undirected grids generate random spanning trees whose induced edge distances give empirical stretch distributions."
+    }
+  ],
+  "alternatives": [
+    {
+      "title": "Quadrature Blind Spots",
+      "slug": "quadrature-blindspots",
+      "user_action": "A numerical analyst sweeps feature widths and translated peak centers under an evaluation cap, then replays the center that gave a misleading convergence result.",
+      "mechanism": "Compare an adaptive Simpson pair against the same refinement rule initialized on four equal panels or four randomly jittered panels. Cache evaluations and track estimated error on the live partition. Draw knot jitter independently of the peak center.",
+      "input": "Peak family, width, center or seed, absolute tolerance, evaluation cap and initial panel strategy.",
+      "output": "Partition, sample coordinates, estimated and analytic integrals, reported and measured error, acceptance or budget status and a stratified false-convergence table.",
+      "hard_parts": [
+        "Ensure the evaluation cap is honored even on an attempted split and preserve a complete partition on exhaustion.",
+        "Construct exact integrals for truncated off-center Gaussians and triangular pulses and distinguish a false acceptance from a run that reported budget exhaustion."
+      ],
+      "uncertainty": "Jitter can break geometric aliasing or create an unsampled interval wider than the regular panel width. The balance should depend on peak width and positioning.",
+      "hypothesis": "At the same call cap, jittered initialization gives fewer false acceptances than single-panel adaptation on randomly located narrow peaks.",
+      "baseline": "Single-panel adaptive Simpson and a four-panel equal partition with identical refinement policy, tolerance and cap. Report actual calls for each.",
+      "falsification": "Reject the claim if the paired false-acceptance rate for jittered initialization is at least that of single-panel Simpson in the preregistered narrow-width stratum. Report regular-panel results and whether jitter redistributes misses by center.",
+      "test": "Use identical translated triangular and Gaussian integrands for each strategy with at least 40 held-out centers per width. Check polynomials of degree at most three, cross-check known areas, and retain worst witnesses and seeds.",
+      "conditions": "[0,1], finite function values and exact truth for benchmark families. Predefine widths of 0.005, 0.02 and 0.08, cap 129 and absolute tolerance 1e-5. No confidence statement for arbitrary integrands.",
+      "novelty": "Location-conditioned false-convergence audit with exact failure witnesses and a matched deterministic initialization baseline. It evaluates sampling geometry, a mechanism absent from the other three.",
+      "value": "Helps explain why a small reported error may accompany a large integration error and which extra evaluations change the result.",
+      "references": [
+        [
+          "SciPy integration tutorial",
+          "https://docs.scipy.org/doc/scipy/tutorial/integrate.html",
+          "Examined the Gaussian example where the wide finite integration bounds obscure the region containing its mass. The tutorial recommends restricting bounds or dividing the interval."
+        ],
+        [
+          "Gander and Gautschi, Adaptive Quadrature—Revisited",
+          "https://www.cs.purdue.edu/homes/wxg/selected_works/section_07/160.pdf",
+          "Examined the abstract and first section on paired estimates, recursive subdivision and stopping criteria. The authors explicitly describe why a finite point-sampling algorithm can miss a feature."
+        ],
+        [
+          "GSL manual, QAG adaptive integration",
+          "https://www.math.utah.edu/software/gsl/gsl-ref_233.html",
+          "Examined the routine specification and subdivision rule. QAG prioritizes the interval with largest estimated error and lets the caller set the workspace limit and Gauss–Kronrod rule."
+        ]
+      ],
+      "disposition": "Rejected against 20261201-b50fa832-P05 Hidden Peak Quadrature. Same end user, adversarial narrow features, adaptive integration and call-budget comparison."
+    },
+    {
+      "title": "Cache Admission Crossover",
+      "slug": "cache-admission-crossover",
+      "user_action": "A storage engineer replays a key trace with bounded two-hit admission and finds where protection against one-time scans delays adaptation to a new hot set.",
+      "mechanism": "Replay online LRU and a bounded ghost-key policy: remember the last G distinct nonresident misses and admit a key to the LRU resident cache on the second sighting. A disjoint hot-set switch and unique-key scan share one timeline.",
+      "input": "Trace of equal-size object keys or seeded hot-set, scan-length and phase-duration settings, resident capacity C and ghost-key capacity G.",
+      "output": "Per-phase misses and admission counts, misses indexed from each switch, occupancy and ghost metadata peaks, and per-seed crossover statistics.",
+      "hard_parts": [
+        "Bound ghost entries independently from resident objects and define how a miss, hit, admission, eviction and ghost eviction update both stores.",
+        "Keep warm-up traffic, per-phase misses and global counts reconcilable, and charge identification metadata so extra bounded memory is visible."
+      ],
+      "uncertainty": "Long scans favor delayed admission, whereas short hot phases may end before newly relevant objects are admitted. Aggregate hit rates can hide a cost immediately after a switch.",
+      "hypothesis": "At resident capacity C and G=C, the two-hit gate reduces misses on traces with repeated stable hot phases separated by long unique-key scans, but increases misses at the start of a switched hot phase with no scan.",
+      "baseline": "Ordinary LRU with the same C and keys, plus a no-scan control and explicit per-policy metadata counts.",
+      "falsification": "Reject this crossover if either sign of the paired miss difference fails to appear in the prespecified scan-heavy and switch-only regimes. Include all seeds and report ambiguous cells.",
+      "test": "Sweep scan lengths 0,C,4C and phase lengths C,4C,16C, independently shuffle a complete pass over each hot set, and retain paired per-phase traces. Verify resident and ghost disjointness, occupancy limits and request=hits+misses.",
+      "conditions": "Equal-size keys, fully associative resident store, simulated request counts and a bounded metadata directory. Reusing a hot set after a scan and switching to a disjoint hot set are independent factors.",
+      "novelty": "Maps the workload boundary between scan protection and switch recovery by attributing misses to individual phases. Other projects do not model online resource allocation.",
+      "value": "Lets maintainers see the time-local price of a cache policy and the memory needed to get the benefit.",
+      "references": [
+        [
+          "Megiddo and Modha, ARC",
+          "https://www.usenix.org/conference/fast-03/arc-self-tuning-low-overhead-replacement-cache",
+          "Examined the USENIX abstract on uniform page sizes, adaptive recency/frequency balance, scan resistance and the comparison with LRU across real traces."
+        ],
+        [
+          "Caffeine efficiency notes",
+          "https://github.com/ben-manes/caffeine/wiki/Efficiency",
+          "Examined the W-TinyLFU section on the admission window, historical frequency sketch, space overhead and adaptation to bursts."
+        ],
+        [
+          "libCacheSim quickstart",
+          "https://github.com/cacheMon/libCacheSim/blob/develop/doc/quickstart_cachesim.md",
+          "Examined support for multiple policies on a shared trace, equal-object-size mode, oracle trace requirements for Belady and CSV trace fields."
+        ]
+      ],
+      "disposition": "Rejected against 20261201-c345d13252-P02. Same hotspot and scan trace replay, admission memory tradeoff and post-scan recovery endpoint."
+    }
+  ]
+}

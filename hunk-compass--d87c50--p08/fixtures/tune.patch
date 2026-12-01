@@ -1,0 +1,13 @@
+--- a/maintenance.ini
++++ b/maintenance.ini
+@@ -2,3 +2,4 @@
+ codec = gzip
+-level = 4
++level = 6
++verify = yes
+ retain = 7
+@@ -10,3 +11,3 @@
+ [retry]
+-attempts = 2
++attempts = 4
+ delay_ms = 250

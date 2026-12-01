@@ -1,0 +1,43 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P04",
+  "slot": "P04",
+  "name": "Tickcarry",
+  "path": "tickcarry--fe49a5ab--p04",
+  "owner": "/root/p04",
+  "category": "F",
+  "purpose": "量化逐帧取整及片段、包边界重置对音频样本分配的影响",
+  "form": "Python 标准库 CLI",
+  "operations": [
+    "逐帧生成分配表",
+    "比较四种分配与两套时钟",
+    "保留裁剪素材源入点的分数相位"
+  ],
+  "mechanism": "整数余数状态机与绝对有理时钟交叉校验",
+  "keywords": [
+    "sampling",
+    "rational time",
+    "quantization",
+    "media editing"
+  ],
+  "version": "V3",
+  "status": "独立复验通过",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/study.csv",
+    "evidence/demo.csv",
+    "evidence/trim.csv",
+    "evidence/tests-v3.txt"
+  ],
+  "core_mechanism": "对照逐帧取整、按分段重置与保留有理相位三种时钟，分离连续节目和独立素材的参考相位",
+  "user_action": "媒体工程师研究音频采样数分配给分数帧率时的累计偏移",
+  "summary": "独立素材从不同位置剪入，两段同样长的半采样帧会分别分到 1、0 个采样。",
+  "run": "python -B tickcarry.py study",
+  "demo": "evidence/trim.csv",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "4d44d5bddf55e29b57a3963ca12dcc33400e8a59",
+  "verification_command": "python -B -m unittest -q",
+  "exploratory": true,
+  "documented_demand_quota": false,
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
+}

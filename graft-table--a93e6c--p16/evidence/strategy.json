@@ -1,0 +1,201 @@
+{
+  "seeds": "1..40",
+  "turnChecks": 960,
+  "summary": {
+    "fruit": {
+      "fruit": 24.55,
+      "network": 23.45
+    },
+    "sites": {
+      "fruit": 0.525,
+      "network": 2.975
+    },
+    "cycles": {
+      "fruit": 0.05,
+      "network": 0.825
+    },
+    "contracts": {
+      "fruit": 12.825,
+      "network": 20.475
+    },
+    "total": {
+      "fruit": 39.625,
+      "network": 58.3
+    }
+  },
+  "wins": {
+    "fruit": 0,
+    "network": 40
+  },
+  "ties": 0,
+  "examples": [
+    {
+      "seed": 1,
+      "fruit": {
+        "fruit": 22,
+        "tips": 3,
+        "sites": 0,
+        "depth": 4,
+        "cycles": 0,
+        "contracts": 17,
+        "connected": 9,
+        "total": 39,
+        "moves": [
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 6,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 2,
+            "rot": 1,
+            "pos": 7
+          },
+          {
+            "face": 6,
+            "rot": 3,
+            "pos": 8
+          },
+          {
+            "face": 1,
+            "rot": 3,
+            "pos": 13
+          },
+          {
+            "rest": true
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 17
+          },
+          {
+            "face": 1,
+            "rot": 0,
+            "pos": 22
+          },
+          {
+            "face": 2,
+            "rot": 0,
+            "pos": 22
+          },
+          {
+            "face": 2,
+            "rot": 3,
+            "pos": 23
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 18
+          },
+          {
+            "face": 3,
+            "rot": 1,
+            "pos": 13
+          }
+        ]
+      },
+      "network": {
+        "fruit": 22,
+        "tips": 2,
+        "sites": 3,
+        "depth": 6,
+        "cycles": 1,
+        "contracts": 22,
+        "connected": 13,
+        "total": 59,
+        "moves": [
+          {
+            "face": 4,
+            "rot": 1,
+            "pos": 11
+          },
+          {
+            "face": 6,
+            "rot": 2,
+            "pos": 6
+          },
+          {
+            "face": 2,
+            "rot": 1,
+            "pos": 7
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 16
+          },
+          {
+            "face": 4,
+            "rot": 0,
+            "pos": 21
+          },
+          {
+            "face": 2,
+            "rot": 0,
+            "pos": 20
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 15
+          },
+          {
+            "face": 1,
+            "rot": 2,
+            "pos": 10
+          },
+          {
+            "face": 4,
+            "rot": 0,
+            "pos": 8
+          },
+          {
+            "face": 2,
+            "rot": 1,
+            "pos": 3
+          },
+          {
+            "face": 4,
+            "rot": 0,
+            "pos": 22
+          },
+          {
+            "face": 3,
+            "rot": 0,
+            "pos": 17
+          }
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "fruit": {
+        "fruit": 26,
+        "tips": 4,
+        "sites": 0,
+        "depth": 2,
+        "cycles": 0,
+        "contracts": 10,
+        "connected": 9,
+        "total": 36
+      },
+      "network": {
+        "fruit": 23,
+        "tips": 2,
+        "sites": 3,
+        "depth": 4,
+        "cycles": 1,
+        "contracts": 22,
+        "connected": 13,
+        "total": 60
+      }
+    }
+  ]
+}

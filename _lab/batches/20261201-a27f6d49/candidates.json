@@ -1,0 +1,729 @@
+{
+  "batch": "a27f",
+  "scope": "P05–P16 在已登记基线的候选研究及 A01–A06 备选，P01–P04 由各自负责人维护。",
+  "basis": "查阅文献、工具文档和作者说明。此文件保留验收规划，实际实验证据另存。最终题名与类别取自登记提交 89206873700f8e83bcc48e3ae3e3940eda4cb649。",
+  "selected": [
+    {
+      "slot": "P05",
+      "working_slug": "hex-strata",
+      "category": "C",
+      "audience_experience": "嵌入式发布工程师在电脑上核对多个 Intel HEX 文件重叠的存储区，把指定地址窗口导出为带来源标记的二进制镜像。",
+      "mechanism": "核验记录字节数和校验和，解析扩展段/线性基址，以绝对地址合并稀疏覆盖，逐范围区分相同字节、冲突、空洞和填充。",
+      "inputs": "有序 HEX 输入、闭开地址窗口、冲突和填充策略",
+      "outputs": "二进制、来源区段以及逐地址冲突清单",
+      "local_novelty": "合并的是离线映像表示。核心区别在地址覆盖、空洞和可追踪合并决策。",
+      "technical_challenges": [
+        "扩展地址切换和跨界的规范语义",
+        "稀疏极端地址不能导致不受控的致密分配。"
+      ],
+      "biggest_uncertainty": "无地址单位声明的特殊设备 HEX 变体会否被误当成标准字节寻址。",
+      "verification_plan": "手算跨 64 KiB、字节相等/相异重叠夹具和损坏校验；支持范围对照 IntelHex，验证同一输出可重建输入来源，非法输入不产出镜像。",
+      "conditions": "本地 Python、原创小型标准 HEX、明确导出窗口。",
+      "value": "需求",
+      "evidence_and_inference": "Keil 直接记录将两个应用文件合并的问题和重叠处理；IntelHex 明确提供重叠政策。可观察改进是能定位每个分歧的源文件、行号和字节，并避免手工检索。",
+      "sources": [
+        {
+          "url": "https://www.keil.com/support/docs/2666.htm",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Keil support note • 使用 srec_cat 合并两份应用 HEX 的具体流程，展示基址及重叠处理。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://python-intelhex.readthedocs.io/en/latest/part2-6.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "IntelHex merge • error/ignore/replace 三项覆盖政策作为可重放冲突基线。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://onlinedocs.microchip.com/oxy/GUID-C3F66E96-7CDD-47A0-9AB7-9068BADB46C0-en-US-4/GUID-DF9E479D-6BA8-49E3-A2A5-997BBA49D34D.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Microchip Hexmate • 记录标记、字节数、地址、类型、数据与补码校验作为解析参照。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "working_slug": "ilbm-plate",
+      "category": "C",
+      "audience_experience": "档案员从 Amiga 数据盘里的索引色 ILBM 还原像素、调色板和透明区域，逐块核对来源。",
+      "mechanism": "读大端 IFF FORM/ILBM 的块和偶数字节填充，以扫描行内逐位平面的顺序解码 BODY 和逐行 ByteRun1；分别解释额外蒙版平面或透明调色索引。",
+      "inputs": "标准索引色 ILBM，含 BMHD、CMAP、BODY，可选 CAMG",
+      "outputs": "便携彩色图、独立 PBM 透明遮罩、包含块偏移及位平面说明的清单",
+      "local_novelty": "复原已存档的 Amiga 交织位平面与透明语义，不按视觉推断颜色或生成新图案。",
+      "technical_challenges": [
+        "像素宽不同于字对齐的平面行宽，压缩行的边界、空操作与奇长度块的填充不可混用。",
+        "颜色索引模式与独立蒙版平面提供不同的透明信息；HAM/EHB、动画 delta 需正确识别支持范围。"
+      ],
+      "biggest_uncertainty": "旧文件缺块、少量调色项或带专用显示模式时，简单补色可能产生貌似正常的错误图像。",
+      "verification_plan": "用手算 17 像素宽位平面、0/1 填充行、重复色的不同索引及指定透明索引，验证每个像素及遮罩；无压缩和 ByteRun1 编码应产生相同像素；用 Netpbm 的相同支持子集交叉检查。",
+      "conditions": "有合法使用权的索引色 ILBM、明确遮罩黑白约定；自造独立位平面测试数据可避免原图授权问题。",
+      "value": "需求",
+      "evidence_and_inference": "Netpbm 的 ilbmtoppm 提供从 Amiga ILBM 导出 PPM 及另存 PBM 遮罩的明确操作，AmigaFFH 提供读写 IFF 的维护工作流；推断逐块偏移和独立遮罩有助于解释错误导出，通过像素与蒙版参照校验。",
+      "sources": [
+        {
+          "url": "https://wiki.amigaos.net/wiki/ILBM_IFF_Interleaved_Bitmap",
+          "inspection": "查阅规范或项目手册",
+          "finding": "AmigaOS IFF ILBM 规范 • 给出 BMHD、CMAP、BODY、扫描行内交织、透明枚举及 ByteRun1。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://netpbm.sourceforge.net/doc/ilbmtoppm.html",
+          "inspection": "查阅规范或项目手册",
+          "finding": "Netpbm ilbmtoppm • 对照独立图像及 PBM 遮罩输出的黑白约定。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://cran.r-universe.dev/AmigaFFH/doc/manual.html",
+          "inspection": "查阅规范或项目手册",
+          "finding": "AmigaFFH 项目手册 • IFF 位图、调色板的读写与解释，可作独立复核。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "working_slug": "tempo-inverse",
+      "category": "C",
+      "audience_experience": "乐谱或注释工具作者查询某个 MIDI tick 的播放时间，或反查给定媒体时间对应的 tick，并查看当时生效的速度事件。",
+      "mechanism": "按轨累加 delta tick，对 PPQN 格式 0/1 归并速度改变，构造以有理数累计微秒的分段索引，双向二分定位并声明反查舍入。",
+      "inputs": "标准 MIDI 文件、tick 或秒数、舍入及冲突策略",
+      "outputs": "速度区段、双向查询和源事件定位",
+      "local_novelty": "读取既有时序并转换坐标，与历史 Drop Score 播放物理碰撞音不同。",
+      "technical_challenges": [
+        "running status 与可变长 delta 的正确边界",
+        "同 tick 冲突、缺省速度和多轨绝对时刻。"
+      ],
+      "biggest_uncertainty": "非标准文件把多份冲突速度写在多轨上，缺乏普适合理的赢家。",
+      "verification_plan": "用两个已知速度段手算；穷举一段范围使 tick→时间→tick 恒等；将分界前后与 Mido/pretty_midi 的支持范围对照；显式拒绝 type 2/SMPTE 或清楚声明支持。",
+      "conditions": "本地 Python、小型自制 MIDI 文件，可单独使用第三方工具作验收。",
+      "value": "需求",
+      "evidence_and_inference": "Mido 文档区分轨上 delta tick 和播放秒，Microsoft 区分 tempo 与 time division。推断事件定位报告和明确的舍入能帮助把已有音乐对齐注释。",
+      "sources": [
+        {
+          "url": "https://mido.github.io/mido/files/midi.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Mido MIDI files • 区分消息 delta tick 与秒，说明缺省速度 500000 微秒/四分音符。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows/win32/multimedia/timing-information",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Microsoft Win32 timing • 区分 PPQN 与 SMPTE 时间基准，以及 tempo 和 time division。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://craffel.github.io/pretty-midi/",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "pretty_midi author documentation • MIDI 解析及时间序列分析工作流；其 Python API 可作为独立比较。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "working_slug": "dxf-arcbook",
+      "category": "C",
+      "audience_experience": "CAD 制图员从 ASCII DXF 直接导出轻量多段线的逐段弧心、半径、长度及闭合实体的有向面积，并按原实体句柄查回。",
+      "mechanism": "在 ENTITIES 节解析 LWPOLYLINE，按起点 bulge 得到有符号扫角 θ=4 atan(b)，组合弦的有向面积与圆弧修正 r²(θ−sinθ)/2。闭合标志决定是否采用末点 bulge 回到首点。",
+      "inputs": "ASCII DXF 内受支持的平面 LWPOLYLINE、可选实体句柄及长度单位说明",
+      "outputs": "逐实体句柄/段号的几何清单、总曲线长与闭合有向面积，明确坐标系和计算单位",
+      "local_novelty": "恢复并测量既有 CAD 圆弧实体，和历史从新设计出发的旋坯、鲸跃机及二维折页拼版有别。",
+      "technical_challenges": [
+        "负 bulge 与 |b|>1 的优弧必须保留扫角，不能总取较短的圆弧。",
+        "接近直线时 θ−sinθ 会出现消去；旋转的 OCS、未标单位和自交闭线的有向面积需要准确解释。"
+      ],
+      "biggest_uncertainty": "实体未声明物理单位或绘图含嵌套块时，单个轻量多段线的绘图单位不足以证明成品的实际尺寸。",
+      "verification_plan": "对直线、半圆、90° 与 270° 圆弧、闭合两半圆和反向闭线手算。用大平移测试有向面积稳定性；核对开放路径末 bulge 不起作用，对照 ezdxf 圆弧性质和原始句柄。",
+      "conditions": "受支持的 ASCII DXF、有限非退化顶点、约定原点/OCS/单位；仅在信息充分时给出实际物理单位。",
+      "value": "需求",
+      "evidence_and_inference": "Autodesk 社区用户明确要求导出弧形多段线的坐标与半径，回答者指出端点与半径不足以消除优劣弧歧义。Lee Mac 提供逐段 CSV 的 CAD 内流程。推断不打开 CAD 的按句柄审核可减少重复选取，可通过弧段匹配率、长度和面积误差核验。",
+      "sources": [
+        {
+          "url": "https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-DXF/files/GUID-748FC305-F3F2-4F74-825A-61F04D757A50.htm",
+          "inspection": "查阅技术文档、作者实现说明或用户原始讨论",
+          "finding": "Autodesk DXF LWPOLYLINE • 组码 90 顶点数、70 闭合位、10/20 OCS 顶点、42 bulge 及挤出法向量。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://ezdxf.readthedocs.io/en/stable/dxfentities/lwpolyline.html",
+          "inspection": "查阅技术文档、作者实现说明或用户原始讨论",
+          "finding": "ezdxf LWPolyline • bulge 与起始顶点绑定，末点属性仅在闭合时定义回到首点的段。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://www.lee-mac.com/bulgeconversion.html",
+          "inspection": "查阅技术文档、作者实现说明或用户原始讨论",
+          "finding": "Lee Mac Bulge Conversion • 用弦长及有符号圆心角计算圆心、半径；两种推导可作数值比较。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://forums.autodesk.com/t5/autocad-forum/export-coordinates-and-radius-of-a-polyline/m-p/12578980",
+          "inspection": "查阅技术文档、作者实现说明或用户原始讨论",
+          "finding": "Autodesk Community, Export coordinates and radius of a polyline • 实际用户要求以文本导出坐标和半径，讨论大小圆弧及方向的歧义。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://www.lee-mac.com/polyinfo.html",
+          "inspection": "查阅技术文档、作者实现说明或用户原始讨论",
+          "finding": "Lee Mac Polyline Information • 在 CAD 中逐段导出表格、文本或 CSV 的现有工作流。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "working_slug": "dockshift",
+      "category": "B",
+      "audience_experience": "在原创码头关卡中，玩家要按货类把箱子送至对应泊位，安排何时通过一次性闸门，能撤销和逐步重放整场搬运。",
+      "mechanism": "状态包含箱子标识、人物位置及已使用闸门。推箱和进出闸门的事务产生确定后继，从状态搜索中提取可被独立重放的证书。",
+      "inputs": "原创关卡、方向或撤销/提示命令、可选重放",
+      "outputs": "关卡状态、最少推动数和可验证通关路线",
+      "local_novelty": "批次内唯一以箱子占位与推手可达性为核心的空间游戏。",
+      "technical_challenges": [
+        "同一地图与箱位可能有不同门位掩码，不能合并为一个状态",
+        "避免错误的角落剪枝和目标货物误配。"
+      ],
+      "biggest_uncertainty": "求解时间上限内能否提供有用提示并维持原创关卡的难度梯度。",
+      "verification_plan": "逐关验证可解；小图与穷举逐步移动作对照；重放证书、撤销和重新开局检查；独立试玩前三关和终局。",
+      "conditions": "标准终端、小型 ASCII 关卡、原创地图。",
+      "value": "体验",
+      "evidence_and_inference": "JSoko 展示常见死锁，YASS 公开可工作的求解器。它们确立玩法和正确性参照，趣味和教学曲线需另行试玩。",
+      "sources": [
+        {
+          "url": "https://jsokoapplet.sourceforge.io/sokoban/deadlocks.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "JSoko Deadlocks • 复杂死锁类型、目标角格的例外和撤销使用场景。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://github.com/joriswit/YASS",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "YASS README • 已公开的求解器、死锁模式和搜索技术，提供标准无闸门玩法的比较对象。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://ijcai.org/proceedings/1999/82",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Junghanns/Schaeffer, IJCAI 1999 • Sokoban 特化单代理搜索增强，水平基准是准确的可解状态与提示。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "working_slug": "refrain-press",
+      "category": "D",
+      "audience_experience": "写作者编排一首可反复朗读的回环诗，替换一个母行、固定某行或换种子，然后对照它在相邻诗节中的回声。",
+      "mechanism": "构建跨诗节的等价行实例，允许通过同一母行传播修改，以种子选择原创主题词库与兼容句型，导出出处映射。",
+      "inputs": "创作配置、种子、手写句行或锁定操作",
+      "outputs": "独立可读的诗稿和按诗行回溯的结构图（文本/JSON）",
+      "local_novelty": "用重复所在语境产生意义，与历史 Forkbook 的分支跳页机制不同。",
+      "technical_challenges": [
+        "关闭环形时避免同一位置冲突",
+        "保证复现同时让词库组合在语义上有可辨变化。"
+      ],
+      "biggest_uncertainty": "结构成立后，重复是否真的令读者获得新的理解。",
+      "verification_plan": "逐行验证形式、换词传播与闭合；同种子字节一致；两名读者对三份未编辑诗稿分别描述意象回归发生在哪里。",
+      "conditions": "UTF-8 终端，自写可再发布语料及原创样稿。",
+      "value": "表达",
+      "evidence_and_inference": "诗艺来源描述四行节间行文重复，现成生成诗展示词库/句型如何支持多个版本。读者体验仍待验证。",
+      "sources": [
+        {
+          "url": "https://poets.org/glossary/pantoum",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Academy of American Poets, Pantoum • 跨节第二/四行复现，并列举语境和标点更换产生的语言效果。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://github.com/galaxykate/tracery",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Kate Compton, Tracery • 语法与词汇分离的生成文本参照，比较替换和构句表达力。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://nickm.com/post/index.html%3Fp%3D1802.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Nick Montfort, Who Grabbed My Gorge • 作者说明同一生成形式的多次主题改写，是语料替换的创作参照。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "working_slug": "decay-room",
+      "category": "F",
+      "audience_experience": "声学学习者读取房间脉冲响应的 PCM WAV，分别查看 EDT、T20、T30 的衰减曲线、拟合区间和无法可信估计时的原因。",
+      "mechanism": "在指定通道/起点对 h² 从后向前求和并转为相对 dB；对 0…−10、−5…−25 和 −5…−35 dB 时间窗拟合斜率，记录外推到 60 dB 的估计、拟合残差和噪声/可用动态范围。",
+      "inputs": "PCM WAV、通道及可配置噪声尾窗、估计设置",
+      "outputs": "宽带 EDC 时间表及各拟合的时段、点数、斜率、质量和拒绝原因",
+      "local_novelty": "历史 Roomtone 合成房间声音，Echo Survey 从反射峰反演墙面。本课题从已有脉冲响应辨别晚期衰减估计何时可信。",
+      "technical_challenges": [
+        "反向积分必然在有限记录尾部下落，尾部噪声或截断可造成虚假的 T30 拟合。",
+        "多重衰减与近直达声使 EDT/T20/T30 系统性分离；R² 与真正有效动态范围须分别报告。"
+      ],
+      "biggest_uncertainty": "在无静音尾段或真实双斜率响应时，仅靠一条有限波形估计噪声底和分界存在不可识别性。",
+      "verification_plan": "以解析指数衰减与不同采样率、长度、增益、噪声种子构造矩阵，比较误差及拒绝率；加入双斜率、全零、冲激、短尾及噪声平台。噪声过高的 T30 必须标记不可用，保留可用的较浅窗口。",
+      "conditions": "以已知合成 RIR 为量值基准；外部 WAV 需具备授权和采样率信息。宽带分析不等同于分频段场地测量。",
+      "value": "研究",
+      "evidence_and_inference": "REW 定义三段拟合并解释小房间早期变化；MATLAB 对同一个响应报告互异的估计及非线性/曲率；python-acoustics 提供可检查实现。推断显式拒绝条件能减少噪声污染的错误外推，需用已知衰减合成实验验证。",
+      "sources": [
+        {
+          "url": "https://www.roomeqwizard.com/help/help/html/graph_rt60.html",
+          "inspection": "查阅文档、公开案例或实现源码",
+          "finding": "Room EQ Wizard RT60 Graph • 反向能量积分、三种区间及早段与晚期衰减不同的原因。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://python-acoustics.github.io/python-acoustics/_modules/acoustics/room.html",
+          "inspection": "查阅文档、公开案例或实现源码",
+          "finding": "python-acoustics t60_impulse 源码 • 可对比平方能量、Schroeder 累计和线性回归步骤。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://www.mathworks.com/help/audio/ref/rt60.html",
+          "inspection": "查阅文档、公开案例或实现源码",
+          "finding": "MathWorks rt60 • 同时输出 EDT/T20/T30，给出不同拟合区间及非线性、曲率指标。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "working_slug": "stack-scope",
+      "category": "F",
+      "audience_experience": "工程学习者输入尺寸链和有向系数，观察装配间隙的最坏边界、均值方差及假设改变后预测的变化。",
+      "mechanism": "在线性有符号链上精确求区间端点，按显式分布做固定种子 Monte Carlo，与独立件解析方差及枚举边界比较。",
+      "inputs": "JSON 尺寸名、名义值、非对称上下偏差、系数、支持的分布和样本数",
+      "outputs": "边界见证、均值/方差/分位数和按贡献排序的 JSON/CSV",
+      "local_novelty": "研究对象是制造分散性与公差传播，和插值、外排、重算、寄存器分配的变量及基线不同。",
+      "technical_challenges": [
+        "负系数时端点颠倒",
+        "区分设计允许区间、统计分布与不确定度。"
+      ],
+      "biggest_uncertainty": "真实零件分布及相关性未知，仿真能回答的仅是所给模型。",
+      "verification_plan": "小链穷举全部端点，均匀独立量用解析方差验算；在离散种子和样本规模上测误差，公示数据与置信范围。",
+      "conditions": "本地 Python、自制有解析解的尺寸链。",
+      "value": "研究",
+      "evidence_and_inference": "NIST 记录线性装配响应、统计传播和 Monte Carlo；Scholz 讨论不同堆栈方法前提。物理装配表现需要实测。",
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6524.pdf",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "NIST IR 6524 • 装配响应的线性方差传播与 Monte Carlo 方法、独立假设。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://faculty.washington.edu/fscholz/Reports/babytol.pdf",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Fritz Scholz, Tolerance Stack Analysis Methods • 最坏情况与统计公差传播的方法、前提及比较。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://physics.nist.gov/cuu/Uncertainty/combination.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "NIST Reference on Constants, Units, and Uncertainty • 测量方程、灵敏度和不确定度传播。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "working_slug": "blade-ledger",
+      "category": "G",
+      "audience_experience": "几何代数学习者输入一个有度规符号的稀疏多向量表达式，逐项追踪几何积与外积中每个符号及抵消项的来源。",
+      "mechanism": "用基刃的索引集合及有理系数表示多向量。计算交换奇偶、公共向量的度规乘积和对称差，分别处理几何积、外积、反转，保留每一项贡献。",
+      "inputs": "对角签名、有限维稀疏基刃及精确系数或表达式",
+      "outputs": "分级展开式、符号来源、抵消项以及可验证的运算轨迹",
+      "local_novelty": "度规驱动的反交换及基刃乘法不同于普通交换多项式，也不同于项目 P04 的表达式调度。",
+      "technical_challenges": [
+        "重复基向量既改变符号又可能因零度规而消失，不能仅以对称差决策。",
+        "独立矩阵作用判定需要另一条语义构造路线，否则相同的符号错误会在两个实现中重现。"
+      ],
+      "biggest_uncertainty": "维数增加导致完整外代数矩阵按 2^n 膨胀，独立验证的可覆盖范围有限。",
+      "verification_plan": "对小签名逐对枚举基刃，比较楔入及度规缩并构成的左正规作用矩阵。加入欧氏/负/退化基向量平方、反交换、结合律、反转反同态及系数抵消例。",
+      "conditions": "本地 Python、有界维数、显式对角度规、整系数或有理数样本。",
+      "value": "技术",
+      "evidence_and_inference": "Geometric Algebra for Computer Science 的参考实现区分欧氏与一般度规乘法；clifford 以签名构造布局和乘法；ganja.js 展示代数生成和多向量乘积。拟议差异在逐项精确的来源说明。",
+      "sources": [
+        {
+          "url": "https://geometricalgebra.org/reference_impl.html",
+          "inspection": "查阅作者参考实现或项目文档",
+          "finding": "GA for CS reference • 列出位图基刃、欧氏/非欧氏几何积和合并同类基刃。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://clifford.readthedocs.io/en/stable/api/clifford.Layout.html",
+          "inspection": "查阅作者参考实现或项目文档",
+          "finding": "clifford Layout • 按签名构造布局及乘法表，提供微型枚举基线。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://github.com/enkimute/ganja.js",
+          "inspection": "查阅作者参考实现或项目文档",
+          "finding": "ganja.js 作者项目 • 按代数签名生成算子，包含几何积、外积及反转。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "working_slug": "last-post",
+      "category": "B",
+      "audience_experience": "你在末班列车网络中安排一班投递工作，决定哪封信等得起、哪一班车必须赶，结局记住被照顾或错过的人。",
+      "mechanism": "用绝对分钟推进离散事件，对固定时刻发车、步行时间、送件窗口和单次叙事标记作确定性归并。",
+      "inputs": "开局种子或固定时刻表、玩家动作与选择",
+      "outputs": "可重放班次记录、送达/错过事件和不同角色的结局",
+      "local_novelty": "历史 Forkbook 的核心是编辑分支并打印册页，此作以实际交通时钟和有代价的任务选择生成游戏过程。",
+      "technical_challenges": [
+        "精确定义截止时刻等于到达时刻的优先级",
+        "让时刻表约束与角色叙事实际互相影响。"
+      ],
+      "biggest_uncertainty": "玩家是否能在不反复试错的情况下预见错过转车的后果。",
+      "verification_plan": "对每个结局给出独立可重放动作串，穷举小世界排除无意义死路；检验晚点、刚好转车、连续等待，试玩者复述一次牺牲。",
+      "conditions": "终端、自创交通网及完整剧本。",
+      "value": "体验",
+      "evidence_and_inference": "inkle 文档与 80 Days 展示变量控制选择、旅行路线与时间代价；GTFS 定义营业日跨午夜的时刻表达。",
+      "sources": [
+        {
+          "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "inkle Writing With Ink • 条件选项、变量、读次数等驱动叙事，作为可重放后果的叙事参照。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://www.inklestudios.com/80days/",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "inkle 80 Days • 在时限内选择路线、管理资金与健康，作为旅行取舍的比较对象。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://gtfs.org/documentation/schedule/reference/",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "GTFS Schedule reference • service day 可跨午夜，以大于 24:00:00 的值表示夜间班次。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "working_slug": "thin-witness",
+      "category": "C",
+      "audience_experience": "位图分析者将黑白 PBM 线条细化，查看哪些迭代删掉了哪些像素，并核对连通分量、孔洞与端点。",
+      "mechanism": "在同时删除的两个子迭代中按邻域判定是否可删，固定前景八连通和背景四连通，在加边的有限图上前后计数。",
+      "inputs": "PBM 二值图及界限或输出选项",
+      "outputs": "细化 PBM、每轮删除数、连通分量和孔洞变化报告",
+      "local_novelty": "离散拓扑和删除顺序决定结果，历史 Narrowframe 通过能量最小路径裁图。",
+      "technical_challenges": [
+        "带宽非八倍数的 P4 填充位和黑白极性",
+        "触边、斜连、细环和同时删除时的拓扑破坏。"
+      ],
+      "biggest_uncertainty": "特定细化规则是否在所有微小图案上保留拓扑，特别是 2×2 块及对角接触。",
+      "verification_plan": "检测幂等、前景子集和预定图案的孔洞/分量；逐枚举小图寻找反例并把限制显式化；与 ImageJ/scikit-image 对照时区分具体算法及边界政策。",
+      "conditions": "本地 Python、合成几何图案、声明二值化及边界约定。",
+      "value": "研究",
+      "evidence_and_inference": "ImageJ 和 scikit-image 独立文档都展示骨架化工作流，PBM 提供可交换的二值输入；不同方法的输出像素未必逐点相同。",
+      "sources": [
+        {
+          "url": "https://netpbm.sourceforge.net/doc/pbm.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Netpbm PBM specification • 二值像素黑白含义、行序和 P4 末字节填充。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://scikit-image.org/docs/stable/auto_examples/edges/plot_skeleton.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "scikit-image skeletonize • 演示 Zhang 与 Lee 对照和骨架化；用于说明算法与预期结果须配对。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://imagej.net/ij/docs/guide/146-29.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "ImageJ Process/Binary • 提供常用形态学、骨架化流程，可作为不同实现的对照。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "working_slug": "life-orbit",
+      "category": "G",
+      "audience_experience": "生命游戏爱好者输入 RLE，得到静物、振荡子、平移飞船、灭绝或达到观察上限的判定及可重放的周期。",
+      "mechanism": "B3/S23 无限平面用稀疏邻居计数演化，按最小坐标平移归一后比较精确形状；重复时保留首现代、最小周期及原点位移。",
+      "inputs": "RLE、最大代数、活细胞/内存预算",
+      "outputs": "分类、代数、周期、位移、可核验的两个状态及预算停止原因",
+      "local_novelty": "以归一状态相等后的平移量识别动力系统，不是图像骨架或像素作画。",
+      "technical_challenges": [
+        "灭绝和规范化空集有独立语义",
+        "平移后形状相同不代表在绝对位置振荡。"
+      ],
+      "biggest_uncertainty": "无限期增长或长暂态在给定预算内没有证明，分类必须保持未观测到重复。",
+      "verification_plan": "以 block、blinker、glider、瞬时灭绝和超预算情况测试；独立稠密参考重放一周期验证位移，输入平移也保持周期。",
+      "conditions": "Conway 单一规则、无限空白背景、小型本地 Python 样本。",
+      "value": "研究",
+      "evidence_and_inference": "Golly 文档描述 RLE 和实际使用的模式；oscillator/ship 识别算法作方法参照，观测预算不能证明非周期。",
+      "sources": [
+        {
+          "url": "https://golly.sourceforge.io/Help/formats.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Golly file formats • 使用 RLE 头、运行长度及模式编码作为输入参照。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://conwaylife.njohnston.ca/wiki/Period",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "LifeWiki Period • 区分振荡与位移复现，指出 blinker 周期 2 及 glider 周期 4、方向不等价。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://conwaylife.njohnston.ca/wiki/Tutorials/lifelib",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "LifeWiki lifelib tutorial • 展示独立库的 period/displacement，可作为已知样本交叉检查。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://pypi.org/project/python-lifelib/2.0.26/",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "lifelib 发布说明 • 作者例示 B3/S23 模式与世代演化，适合独立重放。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    }
+  ],
+  "alternates": [
+    {
+      "slot": "A01",
+      "working_slug": "busyfold",
+      "category": "C",
+      "audience_experience": "排班员在给定 UTC 窗口内检查公开日历何时有共同空档。",
+      "mechanism": "把受支持的 VEVENT、有限重复及 EXDATE 投影成半开时间段，再归并繁忙段求补集。",
+      "inputs": "UTC ICS 文件、起止窗口、最短空档",
+      "outputs": "繁忙段来源、共同空档 JSON",
+      "local_novelty": "基于日历重复集合的区间布尔运算；P14 使用虚构交通时刻与人物结局。",
+      "technical_challenges": [
+        "例外日期与实例重复",
+        "日事件、透明事件及窗口边界。"
+      ],
+      "biggest_uncertainty": "时区实现、浮动时间和 VTIMEZONE 的范围。",
+      "verification_plan": "以 RFC 示例、相交/相切/取消事件检验，并与 dateutil 支持的 RRULE 对照。",
+      "conditions": "合规公开或自有日历、限定时间表示。",
+      "value": "需求",
+      "evidence_and_inference": "RFC 定义忙闲与事件，icalendar、dateutil 展示解析及有限展开。推断离线、可说明来源的空档报告适合安排小组活动。",
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc5545.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "IETF RFC 5545 • VEVENT、RRULE/EXDATE、freebusy、TRANSP 的交换语义。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://icalendar.readthedocs.io/en/latest/",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "icalendar 项目文档 • 读取和构造 iCalendar 的参考。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://dateutil.readthedocs.io/en/stable/rrule.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "python-dateutil rrule • 有限展开、按窗口取得实例与不合法日期规则。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "A02",
+      "working_slug": "temperament-kit",
+      "category": "D",
+      "audience_experience": "音乐人读入两份 Scala 音阶，以同一根音听相邻音和和弦，请求指定级数的偏差。",
+      "mechanism": "有理频率比/音分转换，对齐隐含根音并按自有重复周期扩展音阶，以限幅波表合成试听。",
+      "inputs": "两个 .scl、根音 Hz、音级序列",
+      "outputs": "对照 WAV 和逐音高、音分差 TSV",
+      "local_novelty": "研究音高与调律，P07 处理播放时间而无音高合成。",
+      "technical_challenges": [
+        "区分比率形式的整数与含小数点的音分",
+        "处理非八度音阶、负级数和隐含 1/1。"
+      ],
+      "biggest_uncertainty": "不同音阶级数对应的比较策略是否直观。",
+      "verification_plan": "12-TET、纯律五度、非八度周期手算，FFT 或零交叉检验导出的稳定段音高；同音阶对比偏差为零。",
+      "conditions": "合成试听设备和原创音阶。",
+      "value": "创作",
+      "evidence_and_inference": "SuperCollider 和 Surge 都支持 Scala；创作价值在把调律差异变为可听音程。",
+      "sources": [
+        {
+          "url": "https://doc.sccode.org/Classes/Scala.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "SuperCollider Scala • 明确无点整数、分数和音分的表示，根音隐含。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://surge-synthesizer.github.io/tuning-guide/",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Surge Synth Team Tuning Guide • 解释 SCL/KBM 各自负责的量及调律试听例。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://github.com/xenharmonic-devs/scale-workshop",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Scale Workshop • 可交换音阶及试听的作者项目说明。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "A03",
+      "working_slug": "patchsolver",
+      "category": "B",
+      "audience_experience": "拼块爱好者给定孔洞棋盘和拼块，比较镜像政策并检查是否有唯一的镶嵌。",
+      "mechanism": "枚举允许朝向和平移，棋盘格及拼块使用次数作为精确覆盖列，以最少候选列约束搜索和等价姿态去重。",
+      "inputs": "字符棋盘、多格骨牌、镜像政策",
+      "outputs": "布局、原始/对称等价方案数或无解证明搜索统计",
+      "local_novelty": "静态铺满精确覆盖与 P09 有时序的推箱游戏不同。",
+      "technical_challenges": [
+        "孔洞破坏对称性导致错误等价",
+        "手性拼块及重复拼块的去重。"
+      ],
+      "biggest_uncertainty": "较大棋盘的完整计数可能超出预算。",
+      "verification_plan": "几种可手数的棋盘与 Sage 的平铺解集合对照；独立重放每个摆放，镜像政策切换后检查计数。",
+      "conditions": "原创小棋盘、已定义拼块和具体枚举预算。",
+      "value": "体验",
+      "evidence_and_inference": "Knuth 的精确覆盖、Sage Tiling 和 Burkardt 拼块表示提供算法与棋盘参照。",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/cs/0011047",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Knuth, Dancing Links • 覆盖矩阵与可回退搜索，文中包括拼块问题。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/tiling.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Sage Tiling Solver • 旋转、反射及多格骨牌覆盖的操作和用例。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://people.sc.fsu.edu/~jburkardt/py_src/pentominoes/pentominoes.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Burkardt pentominoes • 基本拼块表示、变换与可用数据例。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "A04",
+      "working_slug": "loomdraft",
+      "category": "D",
+      "audience_experience": "织作者用穿综、系结、踏板序列预测经纬交织，翻面或修改一处系结后查看组织图并交换 WIF 草图。",
+      "mechanism": "将每根经线分配给综框，每纬的踏板选择经系结并集生成提升综框集合；按 rising/sinking shed 解释。",
+      "inputs": "支持子集的 WIF 1.1 或显式草图，颜色及组织配置",
+      "outputs": "ASCII 组织图、浮长清单和可交换 WIF",
+      "local_novelty": "历史 Threadprint/Threadform 绕钉子成像，此作在经纬交点上计算综框运动，不是绕线。",
+      "technical_challenges": [
+        "上升/下降式开口语义和底面方向",
+        "多踏板同时作用与经纬行列编号一致。"
+      ],
+      "biggest_uncertainty": "不同 WIF 生产软件对缺项、颜色、LIFTPLAN 和 TREADLING 的约定。",
+      "verification_plan": "手算平纹/斜纹组织图与最长浮长，导入导出再导入保持语义；同一草图翻面两次返回原样。",
+      "conditions": "原创小样、WIF 文档、可比对的独立实现。",
+      "value": "创作",
+      "evidence_and_inference": "WIF 文件用于软件间互通；从织造顺序推断浮长报告有创作价值，需织作者核对，不宣称已上机织造。",
+      "sources": [
+        {
+          "url": "https://github.com/erys/wif-weave",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "wif-weave crate • 说明 WIF 1.1 草图解析及 threading/treadling/liftplan。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://schachtspindle.com/blogs/faqs/what-is-a-weaving-draft-and-how-do-i-use-it",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Schacht weaving draft FAQ • 定义穿综、踏板、开口及组织图。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://cran.r-project.org/web/packages/weaveDraft/refman/weaveDraft.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "weaveDraft package • 重建组织并比对不同表示，支持浮长指标。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "A05",
+      "working_slug": "dotproof",
+      "category": "D",
+      "audience_experience": "印刷设计学习者比较同一灰度图在有序网屏和误差扩散下的细节、平均灰度与条纹方向。",
+      "mechanism": "阈值矩阵、蛇形 Floyd–Steinberg 误差扩散分别生成二值像素，再统计滑动窗口灰度偏差。",
+      "inputs": "PGM、算法及网屏方向、块大小",
+      "outputs": "PBM 印刷样张、局部偏差 CSV",
+      "local_novelty": "将连续灰度转为二值外观；P15 已从二值输入，目标是保连通的骨架。",
+      "technical_challenges": [
+        "边界余误与反向扫描权重",
+        "gamma 编码值与线性光强的意义。"
+      ],
+      "biggest_uncertainty": "显示/打印的真实网点增大尚无测量。",
+      "verification_plan": "用常量、渐变、细线及小宽度测平均黑度，手算 4×4 阈值图，比较 Netpbm 转换；分别报告输入值空间与输出模型。",
+      "conditions": "本地 Python、自制灰度图；实物效果另需打印机。",
+      "value": "创作",
+      "evidence_and_inference": "Netpbm 明示不同半色调方案与 PGM 编码，ImageMagick 说明量化和抖动取舍。",
+      "sources": [
+        {
+          "url": "https://netpbm.sourceforge.net/doc/pgm.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Netpbm PGM • 灰度值范围与编码。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://netpbm.sourceforge.net/doc/pamditherbw.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Netpbm pamditherbw • 从灰度变换为不同类型的二值网屏并控制阈值。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://imagemagick.org/script/quantize.php",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "ImageMagick quantize • 调色板与抖动方法的输出特性。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "A06",
+      "working_slug": "thermalstep",
+      "category": "F",
+      "audience_experience": "实验课程将两个被动热容和热导组合成台阶加热问题，比较不同时间步预测的温度和能量误差。",
+      "mechanism": "由热流和能量守恒建立二节点热网络 ODE，采用显式欧拉与后向欧拉，在输入有跳变时将步长停在事件边界。",
+      "inputs": "热容、热导、环境温度及分段热流",
+      "outputs": "温度/能量残差 CSV 和步长收敛表",
+      "local_novelty": "研究瞬态能量收支，不同于静态尺寸链、插值或生命游戏。",
+      "technical_challenges": [
+        "刚性情况下显式法失稳",
+        "事件时刻的热流跳变和离散积分能量一致性。"
+      ],
+      "biggest_uncertainty": "真实热源、边界条件和参数估计的可辨识性。",
+      "verification_plan": "绝热均温、单时间常数解析解、二节点守恒及减半步长对照高精度参考；在指定刚性例检查失稳是否发生。",
+      "conditions": "理想集中热容、合成已知模型、本地 Python；如无实测只讨论数值模型。",
+      "value": "研究",
+      "evidence_and_inference": "Modelica 定义热容与导热元件，Buildings 实际用等效 RC，SciPy 提供高精度数值交叉检查。",
+      "sources": [
+        {
+          "url": "https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Thermal_HeatTransfer_Components.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Modelica Thermal.HeatTransfer.Components • 热容和热导元件是可构成集总模型的基本组件。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "SciPy solve_ivp • 不同求解器、容差及稠密输出的实验对照。",
+          "accessed": "2026-12-01"
+        },
+        {
+          "url": "https://build.openmodelica.org/Documentation/Buildings.ThermalZones.ReducedOrder.RC.html",
+          "inspection": "查阅文献、文档或作者说明",
+          "finding": "Buildings ReducedOrder.RC • 等效热网络的应用资料；物理参数与验证需另行取得。",
+          "accessed": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

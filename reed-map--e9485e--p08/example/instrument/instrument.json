@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "Pocket Reeds · 双力度口琴",
+  "keys": [
+    69,
+    83
+  ],
+  "regions": [
+    {
+      "id": "soft-c",
+      "sample": "samples/take-0001.wav",
+      "keys": [
+        69,
+        75
+      ],
+      "velocities": [
+        1,
+        70
+      ],
+      "root": 72
+    },
+    {
+      "id": "normal-c",
+      "sample": "samples/take-0002.wav",
+      "keys": [
+        69,
+        75
+      ],
+      "velocities": [
+        71,
+        127
+      ],
+      "root": 72
+    },
+    {
+      "id": "soft-g",
+      "sample": "samples/take-0003.wav",
+      "keys": [
+        76,
+        83
+      ],
+      "velocities": [
+        1,
+        70
+      ],
+      "root": 79
+    },
+    {
+      "id": "normal-g",
+      "sample": "samples/take-0004.wav",
+      "keys": [
+        76,
+        83
+      ],
+      "velocities": [
+        71,
+        127
+      ],
+      "root": 79
+    }
+  ]
+}

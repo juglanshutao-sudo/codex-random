@@ -1,0 +1,119 @@
+test_bad_plan_and_quantization_collision (test_cli.Workflow.test_bad_plan_and_quantization_collision) ... FAIL
+test_card_quantized_thirds_and_spatial_masks (test_cli.Workflow.test_card_quantized_thirds_and_spatial_masks) ... FAIL
+test_early_stop_and_fully_covered_burst (test_cli.Workflow.test_early_stop_and_fully_covered_burst) ... FAIL
+test_ilford_replay_from_disk (test_cli.Workflow.test_ilford_replay_from_disk) ... FAIL
+test_invalid_journal_diagnostic (test_cli.Workflow.test_invalid_journal_diagnostic) ... FAIL
+test_overwrite_guard (test_cli.Workflow.test_overwrite_guard) ... FAIL
+test_rounding_drift (test_cli.Workflow.test_rounding_drift) ... FAIL
+test_wrong_order_and_extra_burst (test_cli.Workflow.test_wrong_order_and_extra_burst) ... FAIL
+
+======================================================================
+FAIL: test_bad_plan_and_quantization_collision (test_cli.Workflow.test_bad_plan_and_quantization_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 76, in test_bad_plan_and_quantization_collision
+    self.assertIn('tick', error.stderr)
+AssertionError: 'tick' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/stopstrip-ledger--2791--p05/stopstrip.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_card_quantized_thirds_and_spatial_masks (test_cli.Workflow.test_card_quantized_thirds_and_spatial_masks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 59, in test_card_quantized_thirds_and_spatial_masks
+    self.plan('--base','8','--step','1/3','--tick','0.1')
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 29, in plan
+    return self.cli('plan', '--base', '2', '--step', '1', '--bands', '4',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 24, in cli
+    self.assertEqual(run.returncode, code, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/stopstrip-ledger--2791--p05/stopstrip.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_early_stop_and_fully_covered_burst (test_cli.Workflow.test_early_stop_and_fully_covered_burst)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 54, in test_early_stop_and_fully_covered_burst
+    self.plan()
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 29, in plan
+    return self.cli('plan', '--base', '2', '--step', '1', '--bands', '4',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 24, in cli
+    self.assertEqual(run.returncode, code, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/stopstrip-ledger--2791--p05/stopstrip.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_ilford_replay_from_disk (test_cli.Workflow.test_ilford_replay_from_disk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 40, in test_ilford_replay_from_disk
+    self.plan()
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 29, in plan
+    return self.cli('plan', '--base', '2', '--step', '1', '--bands', '4',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 24, in cli
+    self.assertEqual(run.returncode, code, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/stopstrip-ledger--2791--p05/stopstrip.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_invalid_journal_diagnostic (test_cli.Workflow.test_invalid_journal_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 82, in test_invalid_journal_diagnostic
+    self.plan()
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 29, in plan
+    return self.cli('plan', '--base', '2', '--step', '1', '--bands', '4',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 24, in cli
+    self.assertEqual(run.returncode, code, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/stopstrip-ledger--2791--p05/stopstrip.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_overwrite_guard (test_cli.Workflow.test_overwrite_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 89, in test_overwrite_guard
+    self.plan()
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 29, in plan
+    return self.cli('plan', '--base', '2', '--step', '1', '--bands', '4',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 24, in cli
+    self.assertEqual(run.returncode, code, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/stopstrip-ledger--2791--p05/stopstrip.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_rounding_drift (test_cli.Workflow.test_rounding_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 96, in test_rounding_drift
+    self.plan('--base','8','--step','1/3','--bands','7','--tick','1')
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 29, in plan
+    return self.cli('plan', '--base', '2', '--step', '1', '--bands', '4',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 24, in cli
+    self.assertEqual(run.returncode, code, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/stopstrip-ledger--2791--p05/stopstrip.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_wrong_order_and_extra_burst (test_cli.Workflow.test_wrong_order_and_extra_burst)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 47, in test_wrong_order_and_extra_burst
+    self.plan()
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 29, in plan
+    return self.cli('plan', '--base', '2', '--step', '1', '--bands', '4',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/stopstrip-ledger--2791--p05/tests/test_cli.py", line 24, in cli
+    self.assertEqual(run.returncode, code, run.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-2791/stopstrip-ledger--2791--p05/stopstrip.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.248s
+
+FAILED (failures=8)

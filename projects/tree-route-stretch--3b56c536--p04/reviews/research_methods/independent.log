@@ -1,0 +1,13 @@
+case                    Wilson median p95    BFS median p95
+six                                   3                 5
+Wrote /tmp/tmpb2gw9cux/out
+wilson exact support 15 trees 4096 TV to independently enumerated law 0.02404
+counts by mask [(31, 297), (55, 271), (61, 293), (62, 268), (79, 279), (87, 289), (91, 255), (103, 251), (109, 282), (110, 292), (115, 248), (117, 276), (118, 256), (121, 275), (122, 264)]
+bfs exact support 3 trees 4096 TV to independently enumerated law 0.01367
+counts by mask [(31, 968), (79, 1065), (103, 2063)]
+disconnected: 2 error: six is disconnected; component sizes [2, 2] exists= False
+('open', 'bfs') tree count 60 median of edge p95 15.0 route rows 17100
+('open', 'wilson') tree count 60 median of edge p95 19.0 route rows 17100
+('perforated', 'bfs') tree count 60 median of edge p95 15.0 route rows 13260
+('perforated', 'wilson') tree count 60 median of edge p95 19.0 route rows 13260
+BFS root controls 10920

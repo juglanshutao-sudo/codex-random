@@ -1,0 +1,14 @@
+{
+  "initial": {"x": 2, "copy": 0},
+  "transactions": {
+    "reader": [{"read": "x", "as": "first"}, {"read": "x", "as": "second"}, {"write": "copy", "from": "second"}],
+    "writer": [{"write": "x", "value": 4}, {"read": "x", "as": "mine"}],
+    "cancel": [{"write": "copy", "value": 99}]
+  },
+  "schedule": [
+    ["reader", "begin"], ["writer", "begin"], ["writer", "next"], ["reader", "next"],
+    ["writer", "next"], ["writer", "commit"], ["reader", "next"], ["reader", "next"],
+    ["cancel", "begin"], ["cancel", "next"], ["cancel", "abort"], ["reader", "commit"]
+  ],
+  "invariant": {"sum": ["copy"], "at_least": 0}
+}

@@ -1,0 +1,12 @@
+c Lamp rules. 1=power 2=relay 3=lamp. 4 is a spare.
+c 1 power is on
+c 2 power implies relay
+c 3 relay implies lamp
+c 4 lamp is off during inspection
+c 5 spare is either on or off
+p cnf 4 5
+1 0
+-1 2 0
+-2 3 0
+-3 0
+4 -4 0

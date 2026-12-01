@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P14",
+  "slot": "P14",
+  "title": "礁盘围界",
+  "name": "礁盘围界",
+  "version": "V3+",
+  "category": "B",
+  "project_path": "reef-mosaic--33bd978d--p14",
+  "owner": "/root/p14",
+  "status": "研发与独立审查通过",
+  "purpose": "双人及单人对弈，轮流铺珊瑚围合潮池",
+  "main_user_action": "每回合选边封界，被封闭的区域结算潮池价值",
+  "core_mechanism": "平面图对偶连通性、区域分割计分、会交出连环区域的回合策略",
+  "inputs_outputs": "地图与落边 → 对局、结算与回放",
+  "research": false,
+  "demand_evidenced": false,
+  "claim_sequence": 94,
+  "code_revision": "8c928f4b58997c67542f09e6a2f4d0ed33ec8f63",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/route-final.png",
+  "stage_log": "JOURNAL.md",
+  "result": "三张海图累计验证 144 盘合法历史。示例第 11 手封住三个潮池得 9 分，可回查断开的海口；最终 10 比 9 的完整对局可导出和重放。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p09",
+      "role": "截图盲审、围池计分与完整对局复验",
+      "path": "reviews/P14-p09.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/match.json": "4160e55ca60889057a2ca1025edf65c74b03b0edfee9796bf1232f2cfd19ef82",
+    "evidence/route-final.png": "41329bc964d27eac8f8cbc8c7da0e6a41988eab9abf9371fcbd23dec6435b486",
+    "evidence/desktop-final.png": "4153bed6c47b77e4e184480bdabe10ba93f6e7c315d6d6bdefec017472b22b71",
+    "evidence/mobile-final.png": "448d26d8df3623f22b160e04738a0ca1cfae4c5c4f4afd31171c1de21823eba5",
+    "evidence/capture-final.png": "1accc98fda55905a2a56893e594f4ec86fdb64499f1856c9c4b5fefe24736bd8"
+  }
+}

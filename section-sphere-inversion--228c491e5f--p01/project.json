@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-228c491e5f",
+  "project_id": "20261201-228c491e5f-P01",
+  "slot": "P01",
+  "owner_agent": "/root/p01",
+  "project_path": "section-sphere-inversion--228c491e5f--p01",
+  "title": "截面里的球",
+  "category": "F",
+  "purpose": "材料截面统计者反演三维球群粒径构成",
+  "core_mechanism": "用球半径加权命中概率与随机截距核联合估算群体比例",
+  "exploratory": true,
+  "demand_driven": false,
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "run": "python spheres.py --help",
+  "demo": "evidence/rmse.png",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "61d4e7750b1cc2af7562565d5b5b0096c692e9dc",
+  "independent_reviewers": [
+    "/root/methods",
+    "/root/literature",
+    "/root/reproduce"
+  ]
+}

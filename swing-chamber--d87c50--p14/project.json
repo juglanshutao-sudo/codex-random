@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P14",
+  "slot": "P14",
+  "title": "关键一票 · Swing Chamber",
+  "category": "F",
+  "owner": "/root/p14",
+  "path": "swing-chamber--d87c50--p14",
+  "core_mechanism": "精确计算加权投票中的摇摆权力与关键排列，并给出联盟见证。",
+  "purpose": "Civics students explain why voting weight and coalition power diverge in threshold bodies",
+  "inputs_outputs": "Integer weights, quota and labels → power fractions, witness coalitions and quota sweep",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "9ab6c31882b11ede4d32ae1c4264c49eb3fc5e6b",
+  "exploratory": false,
+  "demand_evidence": false,
+  "run": "python swing.py report examples/river-council.json",
+  "demo": "evidence/demo.txt",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p15",
+    "/root"
+  ]
+}

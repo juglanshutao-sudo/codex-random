@@ -1,0 +1,129 @@
+8eee21612d80bb1057ba4fe1d1b66f6faa219474
+va-final-p09-suite.txt
+{
+  "scrollY": 169,
+  "viewport": 640,
+  "selected": [
+    63.234375,
+    107.234375
+  ],
+  "confirm": [
+    338.890625,
+    381.890625
+  ],
+  "focus": "pit sel"
+}
+{
+  "scores": [
+    "11",
+    "8"
+  ],
+  "finalHistoryNewestFirst": [
+    "08 轮\n园丁从 E 播到 F，收 1 金粟。交付「双籽拼袋」得 4 合约分。",
+    "08 轮\n你从 D 播到 E，无收成。留仓。",
+    "07 轮\n园丁从 C 播到 D，无收成。留仓。",
+    "07 轮\n你从 E 播到 F，无收成。留仓。",
+    "06 轮\n园丁从 B 播到 C，无收成。留仓。",
+    "06 轮\n你从 A 播到 B，收 1 金粟。留仓。",
+    "05 轮\n园丁从 G 播到 B，无收成。留仓。",
+    "05 轮\n你从 D 播到 E，无收成。留仓。",
+    "04 轮\n园丁从 F 播到 H，无收成。留仓。",
+    "04 轮\n你从 C 播到 D，收 1 金粟。留仓。",
+    "03 轮\n园丁从 B 播到 C，无收成。留仓。",
+    "03 轮\n你从 A 播到 B，收 1 金粟。留仓。",
+    "02 轮\n园丁从 E 播到 A，收 3 青豆。交付「青豆小包」得 3 合约分。",
+    "02 轮\n你从 C 播到 G，收 1 青豆。交付「磨坊配粮」得 8 合约分。",
+    "01 轮\n园丁从 F 播到 G，收 1 青豆。留仓。",
+    "01 轮\n你从 D 播到 F，收 3 金粟。留仓。"
+  ],
+  "keyboardSowing": true,
+  "pendingReload": true,
+  "finishedReload": true,
+  "sameAndNewSeason": true,
+  "legacyDecisionPreserved": true,
+  "counterfactualDidNotMutate": true,
+  "studyScores": [
+    4,
+    6,
+    8
+  ],
+  "reviewFromActualMove": true,
+  "outcomes": {
+    "loss": [
+      9,
+      17
+    ],
+    "win": [
+      12,
+      10
+    ],
+    "draw": [
+      15,
+      15
+    ]
+  },
+  "touchSowingAndDelivery": true,
+  "mobileViewport": [
+    360,
+    800
+  ],
+  "desktopViewport": [
+    1280,
+    960
+  ],
+  "pageErrors": [],
+  "browser": "156.0.8078.79"
+}
+
+va-final-p09-own.txt
+Study F initial alternatives ['总分 3', '总分 4']
+All 8 rounds inspected with alternative pits; original localStorage unchanged.
+Human actions (pit 0..7, slot -1=hold,0..2=market): [[5, -1], [0, 1], [5, -1], [7, -1], [5, -1], [6, -1], [5, 1], [7, -1]] => 双方同分 · 9 比 9 stock [[0, 0], [0, 0]] vp [9, 9] paid 10 remaining [0, 1, 7, 0, 2, 0, 0, 0]
+16 log entries; restored final score; restarted same/new; corrupted storage reset: A → D，末坑落成 3 粒，留 1 收 2 金粟。 旧棋谱无法读取，已开启新季。 pageErrors []
+Study F initial alternatives ['总分 3', '总分 4']
+After jump + touch delivery, next turn geometry {'scrollY': 169, 'viewport': 640, 'pitTop': 63, 'actTop': 339, 'focus': 'pit sel'}
+All 8 rounds inspected with alternative pits; original localStorage unchanged.
+Human actions (pit 0..7, slot -1=hold,0..2=market): [[5, 0], [0, -1], [5, -1], [4, -1], [2, -1], [3, -1], [4, 1], [2, -1]] => 你赢得本季 · 10 比 7 stock [[1, 1], [3, 0]] vp [8, 4] paid 7 remaining [0, 0, 0, 0, 1, 0, 1, 6]
+16 log entries; restored final score; restarted same/new; corrupted storage reset: A → D，末坑落成 3 粒，留 1 收 2 金粟。 旧棋谱无法读取，已开启新季。 pageErrors []
+Study F initial alternatives ['总分 3', '总分 4']
+All 8 rounds inspected with alternative pits; original localStorage unchanged.
+Human actions (pit 0..7, slot -1=hold,0..2=market): [[2, -1], [2, -1], [6, 1], [0, -1], [6, -1], [2, -1], [3, -1], [7, -1]] => 园丁赢得本季 · 5 比 19 stock [[0, 1], [0, 0]] vp [4, 19] paid 12 remaining [1, 1, 1, 0, 1, 1, 1, 1]
+16 log entries; restored final score; restarted same/new; corrupted storage reset: A → D，末坑落成 3 粒，留 1 收 2 金粟。 旧棋谱无法读取，已开启新季。 pageErrors []
+
+va-final-p09-pub.txt
+Replayed opening G first contract in seed 2; checked 16 next-card replacements x 7 legal studies. All identical. Original gardener action { pit: 0, slot: 0 }
+{
+  "case": "LOT 002 / G / first contract",
+  "actual": {
+    "pit": 0,
+    "slot": 0
+  },
+  "swapped": {
+    "pit": 0,
+    "slot": 0
+  },
+  "privateGetterProbes": 192
+}
+{
+  "openingsVerified": 8,
+  "multiLap": true,
+  "replyPits": [
+    "D",
+    "D",
+    "A",
+    "F",
+    "A",
+    "E",
+    "F",
+    "A"
+  ],
+  "pairedGames": 48,
+  "depthTwoVsOne": {
+    "wins": 36,
+    "draws": 2,
+    "losses": 10
+  },
+  "contracts": 192,
+  "conservationEveryTurn": true,
+  "replayEveryGame": true
+}

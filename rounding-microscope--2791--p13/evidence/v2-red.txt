@@ -1,0 +1,301 @@
+test_bracket_order (test_microscope.Boundaries.test_bracket_order) ... ok
+test_even_both_sides (test_microscope.Boundaries.test_even_both_sides) ... ok
+test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) ... 
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=124, mode='even') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=124, mode='zero') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=124, mode='up') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=124, mode='down') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=252, mode='even') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=252, mode='zero') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=252, mode='up') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=252, mode='down') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=124, mode='even') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=124, mode='zero') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=124, mode='up') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=124, mode='down') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=252, mode='even') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=252, mode='zero') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=252, mode='up') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=252, mode='down') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=124, mode='even') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=124, mode='zero') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=124, mode='up') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=124, mode='down') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=252, mode='even') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=252, mode='zero') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=252, mode='up') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=252, mode='down') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=124, mode='even') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=124, mode='zero') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=124, mode='up') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=124, mode='down') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=252, mode='even') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=252, mode='zero') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=252, mode='up') ... FAIL
+  test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=252, mode='down') ... FAIL
+test_invalid_inputs (test_microscope.Boundaries.test_invalid_inputs) ... ok
+test_overflow (test_microscope.Boundaries.test_overflow) ... ok
+test_signs (test_microscope.Boundaries.test_signs) ... ok
+test_special_arithmetic (test_microscope.Boundaries.test_special_arithmetic) ... ok
+test_subnormal_carry (test_microscope.Boundaries.test_subnormal_carry) ... ok
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=124, mode='even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=124, mode='zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=124, mode='up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=124, mode='down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=252, mode='even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=252, mode='zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=252, mode='up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=0, b=252, mode='down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=124, mode='even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=124, mode='zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=124, mode='up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=124, mode='down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=252, mode='even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=252, mode='zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=252, mode='up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=128, b=252, mode='down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=124, mode='even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=124, mode='zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=124, mode='up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=124, mode='down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=252, mode='even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=252, mode='zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=252, mode='up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=60, b=252, mode='down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=124, mode='even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=124, mode='zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=124, mode='up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=124, mode='down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=252, mode='even')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=252, mode='zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=252, mode='up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+======================================================================
+FAIL: test_infinite_divisor_rule (test_microscope.Boundaries.test_infinite_divisor_rule) (a=188, b=252, mode='down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/rounding-microscope--2791--p13/test_microscope.py", line 61, in test_infinite_divisor_rule
+    self.assertEqual(cert.get("reason"), "infinite-divisor")
+AssertionError: None != 'infinite-divisor'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.007s
+
+FAILED (failures=32)

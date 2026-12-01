@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P12",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "title": "颗粒年鉴 · grain-almanac",
+  "category": "D",
+  "directory": "grain-almanac--fen--p12",
+  "purpose": "声音创作者",
+  "core_mechanism": "有种子的窗函数叠加、时间扫描与立体声分布",
+  "inputs_outputs": "PCM 与乐谱 → 立体声 WAV 和渲染配方",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "333c971",
+  "run": "python3 grain.py render samples/ruler.wav samples/rain-ruler.json my-rain --seed 37",
+  "demo": "samples/edition-37/mix.wav",
+  "exploratory": false
+}

@@ -1,0 +1,197 @@
+snapshot 8eee21612d80bb1057ba4fe1d1b66f6faa219474 project 06 /tmp/a93e6c-rtools-final-p06-export
+platform Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+third party icalendar 6.3.2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v 
+test_fold (test_calendar.TransitionTest.test_fold) ... ok
+test_gap (test_calendar.TransitionTest.test_gap) ... ok
+test_half_hour_jump (test_calendar.TransitionTest.test_half_hour_jump) ... ok
+test_invalid_zone (test_cli.CommandTest.test_invalid_zone) ... ok
+test_workflow (test_cli.CommandTest.test_workflow) ... ok
+test_fall_policy_changes_overlap (test_exchange.ExportTest.test_fall_policy_changes_overlap) ... ok
+test_malformed (test_exchange.ExportTest.test_malformed) ... ok
+test_roundtrip_and_tampering (test_exchange.ExportTest.test_roundtrip_and_tampering) ... ok
+test_changed_policy_reports_only_changed_intersections (test_policy_delta.PolicyDelta.test_changed_policy_reports_only_changed_intersections) ... ok
+test_csv_requires_the_writer_representation (test_policy_delta.PolicyDelta.test_csv_requires_the_writer_representation) ... ok
+test_historical_subminute_gap_and_overlap (test_policy_delta.PolicyDelta.test_historical_subminute_gap_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.103s
+
+OK
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py audit examples/autumn.json --fold early 
+overnight-desk | 2024-10-27 through 2024-11-10 | gap=skip fold=early
+6 requested | 6 scheduled | 0 skipped | 1 conflicts
+
+INSTANCES · local request → actual start/end in Etc/UTC
+  2024-10-27 01:30  America/New_York  [normal]  New York dispatch (Desk 7)
+    2024-10-27T05:30+00:00 → 2024-10-27T06:15+00:00  (45m)
+  2024-10-27 06:15  Europe/London  [normal]  London handoff (Desk 7)
+    2024-10-27T06:15+00:00 → 2024-10-27T06:45+00:00  (30m)
+  2024-11-03 01:30  America/New_York  [fold-early]  New York dispatch (Desk 7)
+    possible UTC: 2024-11-03T05:30:00Z or 2024-11-03T06:30:00Z
+    2024-11-03T05:30+00:00 → 2024-11-03T06:15+00:00  (45m)
+  2024-11-03 06:15  Europe/London  [normal]  London handoff (Desk 7)
+    2024-11-03T06:15+00:00 → 2024-11-03T06:45+00:00  (30m)
+  2024-11-10 01:30  America/New_York  [normal]  New York dispatch (Desk 7)
+    2024-11-10T06:30+00:00 → 2024-11-10T07:15+00:00  (45m)
+  2024-11-10 06:15  Europe/London  [normal]  London handoff (Desk 7)
+    2024-11-10T06:15+00:00 → 2024-11-10T06:45+00:00  (30m)
+
+RESOURCE CONFLICTS · UTC intersections
+  Desk 7: 2024-11-10T06:30:00Z → 2024-11-10T06:45:00Z (15m)
+    overnight-desk.handoff.20241110@calendarfold.local × overnight-desk.dispatch.20241110@calendarfold.local
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py audit examples/autumn.json --fold late 
+overnight-desk | 2024-10-27 through 2024-11-10 | gap=skip fold=late
+6 requested | 6 scheduled | 0 skipped | 2 conflicts
+
+INSTANCES · local request → actual start/end in Etc/UTC
+  2024-10-27 01:30  America/New_York  [normal]  New York dispatch (Desk 7)
+    2024-10-27T05:30+00:00 → 2024-10-27T06:15+00:00  (45m)
+  2024-10-27 06:15  Europe/London  [normal]  London handoff (Desk 7)
+    2024-10-27T06:15+00:00 → 2024-10-27T06:45+00:00  (30m)
+  2024-11-03 01:30  America/New_York  [fold-late]  New York dispatch (Desk 7)
+    possible UTC: 2024-11-03T05:30:00Z or 2024-11-03T06:30:00Z
+    2024-11-03T06:30+00:00 → 2024-11-03T07:15+00:00  (45m)
+  2024-11-03 06:15  Europe/London  [normal]  London handoff (Desk 7)
+    2024-11-03T06:15+00:00 → 2024-11-03T06:45+00:00  (30m)
+  2024-11-10 01:30  America/New_York  [normal]  New York dispatch (Desk 7)
+    2024-11-10T06:30+00:00 → 2024-11-10T07:15+00:00  (45m)
+  2024-11-10 06:15  Europe/London  [normal]  London handoff (Desk 7)
+    2024-11-10T06:15+00:00 → 2024-11-10T06:45+00:00  (30m)
+
+RESOURCE CONFLICTS · UTC intersections
+  Desk 7: 2024-11-03T06:30:00Z → 2024-11-03T06:45:00Z (15m)
+    overnight-desk.handoff.20241103@calendarfold.local × overnight-desk.dispatch.20241103@calendarfold.local
+  Desk 7: 2024-11-10T06:30:00Z → 2024-11-10T06:45:00Z (15m)
+    overnight-desk.handoff.20241110@calendarfold.local × overnight-desk.dispatch.20241110@calendarfold.local
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py audit examples/spring.json --gap shift 
+spring-coverage | 2024-03-03 through 2024-03-17 | gap=shift fold=early
+6 requested | 6 scheduled | 0 skipped | 2 conflicts
+
+INSTANCES · local request → actual start/end in Etc/UTC
+  2024-03-03 02:15  America/Chicago  [normal]  Chicago overnight check (Bridge)
+    2024-03-03T08:15+00:00 → 2024-03-03T09:00+00:00  (45m)
+  2024-03-03 08:30  Etc/UTC  [normal]  UTC relief desk (Bridge)
+    2024-03-03T08:30+00:00 → 2024-03-03T09:00+00:00  (30m)
+  2024-03-10 02:15  America/Chicago  [gap-shift]  Chicago overnight check (Bridge)
+    gap +60m → 2024-03-10T03:15-05:00
+    2024-03-10T08:15+00:00 → 2024-03-10T09:00+00:00  (45m)
+  2024-03-10 08:30  Etc/UTC  [normal]  UTC relief desk (Bridge)
+    2024-03-10T08:30+00:00 → 2024-03-10T09:00+00:00  (30m)
+  2024-03-17 02:15  America/Chicago  [normal]  Chicago overnight check (Bridge)
+    2024-03-17T07:15+00:00 → 2024-03-17T08:00+00:00  (45m)
+  2024-03-17 08:30  Etc/UTC  [normal]  UTC relief desk (Bridge)
+    2024-03-17T08:30+00:00 → 2024-03-17T09:00+00:00  (30m)
+
+RESOURCE CONFLICTS · UTC intersections
+  Bridge: 2024-03-03T08:30:00Z → 2024-03-03T09:00:00Z (30m)
+    spring-coverage.chicago.20240303@calendarfold.local × spring-coverage.utc-desk.20240303@calendarfold.local
+  Bridge: 2024-03-10T08:30:00Z → 2024-03-10T09:00:00Z (30m)
+    spring-coverage.chicago.20240310@calendarfold.local × spring-coverage.utc-desk.20240310@calendarfold.local
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py audit examples/lord-howe.json 
+island-crew | 2024-10-06 through 2024-10-06 | gap=shift fold=early
+1 requested | 1 scheduled | 0 skipped | 0 conflicts
+
+INSTANCES · local request → actual start/end in Etc/UTC
+  2024-10-06 02:15  Australia/Lord_Howe  [gap-shift]  Lord Howe morning relief (Harbour)
+    gap +30m → 2024-10-06T02:45+11:00
+    2024-10-05T15:45+00:00 → 2024-10-05T16:45+00:00  (60m)
+
+RESOURCE CONFLICTS · UTC intersections
+  None.
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py export examples/autumn.json /tmp/a93e6c-rtools-p06-run-1w581g9f/shifts.csv --fold late 
+Wrote 6 instances to /tmp/a93e6c-rtools-p06-run-1w581g9f/shifts.csv (0 skipped)
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py verify examples/autumn.json /tmp/a93e6c-rtools-p06-run-1w581g9f/shifts.csv --fold late 
+Verified 6 instances · UID, titles, resource, zone, policy and timestamps match.
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py export examples/autumn.json /tmp/a93e6c-rtools-p06-run-1w581g9f/shifts.ics --fold late 
+Wrote 6 instances to /tmp/a93e6c-rtools-p06-run-1w581g9f/shifts.ics (0 skipped)
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py verify examples/autumn.json /tmp/a93e6c-rtools-p06-run-1w581g9f/shifts.ics --fold late 
+Verified 6 instances · UID, titles, resource, zone, policy and timestamps match.
+exit 0
+third-party VCALENDAR and CSV match {'overnight-desk.dispatch.20241027@calendarfold.local': ('2024-10-27T05:30:00Z', '2024-10-27T06:15:00Z'), 'overnight-desk.handoff.20241027@calendarfold.local': ('2024-10-27T06:15:00Z', '2024-10-27T06:45:00Z'), 'overnight-desk.dispatch.20241103@calendarfold.local': ('2024-11-03T06:30:00Z', '2024-11-03T07:15:00Z'), 'overnight-desk.handoff.20241103@calendarfold.local': ('2024-11-03T06:15:00Z', '2024-11-03T06:45:00Z'), 'overnight-desk.dispatch.20241110@calendarfold.local': ('2024-11-10T06:30:00Z', '2024-11-10T07:15:00Z'), 'overnight-desk.handoff.20241110@calendarfold.local': ('2024-11-10T06:15:00Z', '2024-11-10T06:45:00Z')}
+independent dateutil 2024-11-03T05:30:00+00:00 2024-11-03T06:30:00+00:00
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py verify examples/autumn.json /tmp/a93e6c-rtools-p06-run-1w581g9f/shifts.csv --fold early 
+4 differences
+overnight-desk.dispatch.20241103@calendarfold.local actual: expected '2024-11-03T01:30:00-04:00', got '2024-11-03T01:30:00-05:00'
+overnight-desk.dispatch.20241103@calendarfold.local policy: expected 'fold-early', got 'fold-late'
+overnight-desk.dispatch.20241103@calendarfold.local start_utc: expected '2024-11-03T05:30:00Z', got '2024-11-03T06:30:00Z'
+overnight-desk.dispatch.20241103@calendarfold.local end_utc: expected '2024-11-03T06:15:00Z', got '2024-11-03T07:15:00Z'
+exit 1
+/tmp/a93e6c-rtools-p06-run-1w581g9f/formula.json {"id": "overnight-desk", "from": "2024-10-27", "through": "2024-11-10", "gap": "skip", "fold": "early", "rules": [{"id": "dispatch", "title": "=1+1", "resource": "Desk 7", "zone": "America/New_York", "weekday": 7, "at": "01:30", "minutes": 45}, {"id": "handoff", "title": "London handoff", "resource": "Desk 7", "zone": "Europe/London", "weekday": 7, "at": "06:15", "minutes": 30}]}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py export /tmp/a93e6c-rtools-p06-run-1w581g9f/formula.json /tmp/a93e6c-rtools-p06-run-1w581g9f/formula.csv 
+Wrote 6 instances to /tmp/a93e6c-rtools-p06-run-1w581g9f/formula.csv (0 skipped)
+exit 0
+edited cell stripped leading quote. Raw row: overnight-desk.dispatch.20241027@calendarfold.local,=1+1,Desk 7,America/New_York,2024-10-27T01:30,2024-10-27T01:30:00-04:00,normal,2024-10-27T05:30:00Z,2024-10-27T06:15:00Z
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py verify /tmp/a93e6c-rtools-p06-run-1w581g9f/formula.json /tmp/a93e6c-rtools-p06-run-1w581g9f/formula.csv 
+Calendar Fold: CSV row 2: noncanonical text escaping
+exit 2
+/tmp/a93e6c-rtools-p06-run-1w581g9f/nozone.json {"id": "overnight-desk", "from": "2024-10-27", "through": "2024-11-10", "gap": "skip", "fold": "early", "rules": [{"id": "dispatch", "title": "=1+1", "resource": "Desk 7", "zone": "Missing/Zone", "weekday": 7, "at": "01:30", "minutes": 45}, {"id": "handoff", "title": "London handoff", "resource": "Desk 7", "zone": "Europe/London", "weekday": 7, "at": "06:15", "minutes": 30}]}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py audit /tmp/a93e6c-rtools-p06-run-1w581g9f/nozone.json 
+Calendar Fold: Rule 1: Unknown IANA time zone: 'Missing/Zone'
+exit 2
+/tmp/a93e6c-rtools-p06-run-1w581g9f/monrovia.json {"id": "overnight-desk", "from": "1972-01-07", "through": "1972-01-07", "gap": "shift", "fold": "early", "rules": [{"id": "dispatch", "title": "Monrovia", "resource": "Desk 7", "zone": "Africa/Monrovia", "weekday": 5, "at": "00:00", "minutes": 1}, {"id": "handoff", "title": "London handoff", "resource": "Desk 7", "zone": "UTC", "weekday": 5, "at": "00:45", "minutes": 1}]}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py audit /tmp/a93e6c-rtools-p06-run-1w581g9f/monrovia.json 
+overnight-desk | 1972-01-07 through 1972-01-07 | gap=shift fold=early
+2 requested | 2 scheduled | 0 skipped | 1 conflicts
+
+INSTANCES · local request → actual start/end in Etc/UTC
+  1972-01-07 00:00  Africa/Monrovia  [gap-shift]  Monrovia (Desk 7)
+    gap +44m30s → 1972-01-07T00:44:30+00:00
+    1972-01-07T00:44:30+00:00 → 1972-01-07T00:45:30+00:00  (1m)
+  1972-01-07 00:45  UTC  [normal]  London handoff (Desk 7)
+    1972-01-07T00:45+00:00 → 1972-01-07T00:46+00:00  (1m)
+
+RESOURCE CONFLICTS · UTC intersections
+  Desk 7: 1972-01-07T00:45:00Z → 1972-01-07T00:45:30Z (30s)
+    overnight-desk.dispatch.19720107@calendarfold.local × overnight-desk.handoff.19720107@calendarfold.local
+exit 0
+$ zdump -i -c 1972,1973 Africa/Monrovia 
+
+TZ="Africa/Monrovia"
+-	-	-004430	MMT
+1972-01-07	00:44:30	+00	GMT
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py audit /tmp/a93e6c-rtools-p06-run-1w581g9f/monrovia.json 
+overnight-desk | 1972-01-07 through 1972-01-07 | gap=shift fold=early
+2 requested | 2 scheduled | 0 skipped | 1 conflicts
+
+INSTANCES · local request → actual start/end in Etc/UTC
+  1972-01-07 00:00  Africa/Monrovia  [gap-shift]  Monrovia (Desk 7)
+    gap +44m30s → 1972-01-07T00:44:30+00:00
+    1972-01-07T00:44:30+00:00 → 1972-01-07T00:45:30+00:00  (1m)
+  1972-01-07 00:45  UTC  [normal]  London handoff (Desk 7)
+    1972-01-07T00:45+00:00 → 1972-01-07T00:46+00:00  (1m)
+
+RESOURCE CONFLICTS · UTC intersections
+  Desk 7: 1972-01-07T00:45:00Z → 1972-01-07T00:45:30Z (30s)
+    overnight-desk.dispatch.19720107@calendarfold.local × overnight-desk.handoff.19720107@calendarfold.local
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py compare /tmp/a93e6c-rtools-p06-run-1w581g9f/monrovia.json --gap skip 
+gap=shift, fold=early → gap=skip, fold=early
+1 changed instance · 1 changed conflict
+  overnight-desk.dispatch.19720107@calendarfold.local: 1972-01-07T00:44:30Z → skipped
+  overnight-desk.dispatch.19720107@calendarfold.local × overnight-desk.handoff.19720107@calendarfold.local
+    before: 1972-01-07T00:45:00Z → 1972-01-07T00:45:30Z (30s)
+    after: no overlap
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py compare examples/autumn.json --fold late 
+gap=skip, fold=early → gap=skip, fold=late
+1 changed instance · 1 changed conflict
+  overnight-desk.dispatch.20241103@calendarfold.local: 2024-11-03T05:30:00Z → 2024-11-03T06:30:00Z
+  overnight-desk.dispatch.20241103@calendarfold.local × overnight-desk.handoff.20241103@calendarfold.local
+    before: no overlap
+    after: 2024-11-03T06:30:00Z → 2024-11-03T06:45:00Z (15m)
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B calendar_fold.py compare examples/autumn.json 
+gap=skip, fold=early → gap=skip, fold=early
+0 changed instances · 0 changed conflicts
+exit 0
+FINAL INDEPENDENT CHECKS COMPLETED

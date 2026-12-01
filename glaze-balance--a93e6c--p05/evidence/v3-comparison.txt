@@ -1,0 +1,68 @@
+
+archive    100 g dry batch
+Oxides 89.8020 g   LOI 10.2860 g   Closure residual -0.0880 g
+Unity denominator 0.2642315 mol  [BaO, CaO, K2O, Li2O, MgO, Na2O, SrO, ZnO]
+Oxide        grams        mol        UMF   oxide wt%
+Al2O3      10.9800    0.10769    0.40755     12.227
+CaO        11.2920    0.20137    0.76208     12.574
+Fe2O3       0.0400    0.00025    0.00095      0.045
+K2O         3.8080    0.04043    0.15300      4.240
+MgO         0.0200    0.00050    0.00188      0.022
+Na2O        1.3600    0.02194    0.08304      1.514
+P2O5        0.1320    0.00093    0.00352      0.147
+SiO2       62.1700    1.03472    3.91595     69.230
+  Custer-A · 40 g · https://www.ronroy.net/analyses/custer-article-.pdf p.12, pre-2000 sample A (SGS XRF)
+    SiO2 27.4400 g / 1.72839 UMF  Al2O3 6.9600 g / 0.25834 UMF  Fe2O3 0.0400 g / 0.00095 UMF  K2O 3.8080 g / 0.15300 UMF  Na2O 1.3600 g / 0.08304 UMF  CaO 0.0720 g / 0.00486 UMF  MgO 0.0200 g / 0.00188 UMF  P2O5 0.1320 g / 0.00352 UMF
+  Silica · 30 g · https://help.glazy.org/concepts/analyses textbook idealized analysis
+    SiO2 30.0000 g / 1.88963 UMF
+  Whiting · 20 g · https://help.glazy.org/concepts/analyses textbook idealized analysis
+    CaO 11.2200 g / 0.75722 UMF
+  Kaolin · 10 g · https://help.glazy.org/concepts/analyses textbook illustrative analysis
+    SiO2 4.7300 g / 0.29793 UMF  Al2O3 4.0200 g / 0.14921 UMF
+
+replacement    100 g dry batch
+Oxides 89.6540 g   LOI 10.3060 g   Closure residual +0.0400 g
+Unity denominator 0.2538293 mol  [BaO, CaO, K2O, Li2O, MgO, Na2O, SrO, ZnO]
+Oxide        grams        mol        UMF   oxide wt%
+Al2O3      10.2200    0.10023    0.39489     11.399
+CaO        11.3640    0.20265    0.79837     12.675
+Fe2O3       0.1040    0.00065    0.00257      0.116
+K2O         3.1440    0.03338    0.13149      3.507
+MgO         0.0360    0.00089    0.00352      0.040
+Na2O        1.0480    0.01691    0.06662      1.169
+P2O5        0.0480    0.00034    0.00133      0.054
+SiO2       63.6900    1.06002    4.17610     71.040
+  Custer-1 · 40 g · https://www.ronroy.net/analyses/custer-article-.pdf p.13, 2000–2012 sample 1 (SGS XRF)
+    SiO2 28.9600 g / 1.89888 UMF  Al2O3 6.2000 g / 0.23956 UMF  Fe2O3 0.1040 g / 0.00257 UMF  K2O 3.1440 g / 0.13149 UMF  Na2O 1.0480 g / 0.06662 UMF  CaO 0.1440 g / 0.01012 UMF  MgO 0.0360 g / 0.00352 UMF  P2O5 0.0480 g / 0.00133 UMF
+  Silica · 30 g · https://help.glazy.org/concepts/analyses textbook idealized analysis
+    SiO2 30.0000 g / 1.96707 UMF
+  Whiting · 20 g · https://help.glazy.org/concepts/analyses textbook idealized analysis
+    CaO 11.2200 g / 0.78825 UMF
+  Kaolin · 10 g · https://help.glazy.org/concepts/analyses textbook illustrative analysis
+    SiO2 4.7300 g / 0.31014 UMF  Al2O3 4.0200 g / 0.15533 UMF
+
+B minus A              grams         UMF
+Al2O3                -0.7600    -0.01266
+  Per equal dry mass: oxide -0.02879 UMF, flux denominator +0.01612 UMF
+  Custer-1 +0.23956  Custer-A -0.25834  Kaolin +0.00611
+CaO                  +0.0720    +0.03629
+  Per equal dry mass: oxide +0.00496 UMF, flux denominator +0.03133 UMF
+  Custer-1 +0.01012  Custer-A -0.00486  Whiting +0.03103
+Fe2O3                +0.0640    +0.00162
+  Per equal dry mass: oxide +0.00155 UMF, flux denominator +0.00007 UMF
+  Custer-1 +0.00257  Custer-A -0.00095
+K2O                  -0.6640    -0.02150
+  Per equal dry mass: oxide -0.02722 UMF, flux denominator +0.00572 UMF
+  Custer-1 +0.13149  Custer-A -0.15300
+MgO                  +0.0160    +0.00164
+  Per equal dry mass: oxide +0.00153 UMF, flux denominator +0.00011 UMF
+  Custer-1 +0.00352  Custer-A -0.00188
+Na2O                 -0.3120    -0.01643
+  Per equal dry mass: oxide -0.01944 UMF, flux denominator +0.00301 UMF
+  Custer-1 +0.06662  Custer-A -0.08304
+P2O5                 -0.0840    -0.00219
+  Per equal dry mass: oxide -0.00229 UMF, flux denominator +0.00010 UMF
+  Custer-1 +0.00133  Custer-A -0.00352
+SiO2                 +1.5200    +0.26014
+  Per equal dry mass: oxide +0.09770 UMF, flux denominator +0.16244 UMF
+  Custer-1 +1.89888  Custer-A -1.72839  Kaolin +0.01221  Silica +0.07744

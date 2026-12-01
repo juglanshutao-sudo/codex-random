@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "citations": [
+    {
+      "key": "atlas",
+      "source": "paper.aux",
+      "line": 2
+    },
+    {
+      "key": "north",
+      "source": "chapters/tides.aux",
+      "line": 2
+    },
+    {
+      "key": "south",
+      "source": "chapters/tides.aux",
+      "line": 3
+    }
+  ],
+  "aux_files": [
+    "paper.aux",
+    "chapters/tides.aux"
+  ],
+  "databases": [
+    "abbreviations.bib",
+    "library.bib"
+  ],
+  "style": {
+    "name": "plain",
+    "path": "/usr/share/texlive/texmf-dist/bibtex/bst/base/plain.bst",
+    "abbreviations_used": [
+      "mar"
+    ]
+  },
+  "records": [
+    {
+      "kind": "string",
+      "key": "site",
+      "source": "abbreviations.bib",
+      "line": 1,
+      "bytes": [
+        0,
+        25
+      ],
+      "sha256": "0107b62d78651436df2ff9df68250fd495ec3e8965ec74ab6b2f3c1210a47155",
+      "retained_for": [
+        "string used by meeting"
+      ]
+    },
+    {
+      "kind": "string",
+      "key": "meeting",
+      "source": "abbreviations.bib",
+      "line": 2,
+      "bytes": [
+        26,
+        71
+      ],
+      "sha256": "45f68ff8f1ee9934851cbec108fece6ae32f3525847f61f0e1e14eb00dfa22f3",
+      "retained_for": [
+        "string used by tidal-24"
+      ]
+    },
+    {
+      "kind": "string",
+      "key": "keyprefix",
+      "source": "abbreviations.bib",
+      "line": 3,
+      "bytes": [
+        72,
+        103
+      ],
+      "sha256": "4762a1d1f92211a9804be9f57581c6f5c60c4d468c7fd6c39cd42f422c3bc731",
+      "retained_for": [
+        "string used by north"
+      ]
+    },
+    {
+      "kind": "preamble",
+      "key": "",
+      "source": "abbreviations.bib",
+      "line": 5,
+      "bytes": [
+        158,
+        199
+      ],
+      "sha256": "a3f109203916e362a2319fadbc3d468881370ac445e40c50f1e57bf9e2291559",
+      "retained_for": [
+        "global preamble"
+      ]
+    },
+    {
+      "kind": "book",
+      "key": "atlas",
+      "source": "library.bib",
+      "line": 1,
+      "bytes": [
+        0,
+        145
+      ],
+      "sha256": "10bb30ee3f0344412997624d456e0a6ab734a14fb8ae879e484480c293602a71",
+      "retained_for": [
+        "cited"
+      ]
+    },
+    {
+      "kind": "inproceedings",
+      "key": "north",
+      "source": "library.bib",
+      "line": 7,
+      "bytes": [
+        146,
+        306
+      ],
+      "sha256": "16842dfdb30f574203b2f66441d588f04b303bbe0f9095fce02a2c6bdda5a311",
+      "retained_for": [
+        "cited"
+      ]
+    },
+    {
+      "kind": "inproceedings",
+      "key": "south",
+      "source": "library.bib",
+      "line": 13,
+      "bytes": [
+        307,
+        427
+      ],
+      "sha256": "3c4e2a86e20b5f69b1a15759662652de0c96461fa8c0eb5816227ca81d86d982",
+      "retained_for": [
+        "cited"
+      ]
+    },
+    {
+      "kind": "proceedings",
+      "key": "tidal-24",
+      "source": "library.bib",
+      "line": 17,
+      "bytes": [
+        428,
+        575
+      ],
+      "sha256": "48a2479a71e959ec4811f988a0e98e9d7f764952c63746209ab45ab7c64b9df0",
+      "retained_for": [
+        "crossref from north",
+        "crossref from south"
+      ]
+    }
+  ],
+  "warnings": [],
+  "output_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571"
+}

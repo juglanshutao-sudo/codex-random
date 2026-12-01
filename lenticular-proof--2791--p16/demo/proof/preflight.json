@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "scope": "digital scanline placement and PNG density",
+  "interlaced_sha256": "4b0dca1d24b70ee14808d16058bad764ba6ea69d1951169e5af16f8aac0bad33",
+  "pixels": [
+    1200,
+    780
+  ],
+  "nominal_size_mm": [
+    50.8,
+    33.02
+  ],
+  "dpi_requested": "600",
+  "dpi_read": [
+    599.9988,
+    599.9988
+  ],
+  "density_passed": true,
+  "lpi": "50.2",
+  "pitch_pixels_exact": "3000/251",
+  "phase_cycles_normalized": "0.125",
+  "ridges": "vertical",
+  "order": "forward",
+  "views": [
+    {
+      "view": 1,
+      "source": "shoal-1.png",
+      "source_sha256": "e4414f0778112c8ef2c370a5a8ca1cb9db0bcf0f05b365d904749c8ee46d93e8",
+      "sample_lines": 300,
+      "tested_pixels": 234000,
+      "wrong_pixels": 0,
+      "nearest_fill_mae_0_to_255": 0.90612,
+      "reconstructed": "view-01.png"
+    },
+    {
+      "view": 2,
+      "source": "shoal-2.png",
+      "source_sha256": "e48c79754f8f202f7349d0c6258dd2731f6cb472852d2979309305d22cc49054",
+      "sample_lines": 303,
+      "tested_pixels": 236340,
+      "wrong_pixels": 0,
+      "nearest_fill_mae_0_to_255": 0.54906,
+      "reconstructed": "view-02.png"
+    },
+    {
+      "view": 3,
+      "source": "shoal-3.png",
+      "source_sha256": "ec65f7daf6c43e9c51156ef88c362b39d9a8b1d63e50dd32ae70c30ac57d4360",
+      "sample_lines": 300,
+      "tested_pixels": 234000,
+      "wrong_pixels": 0,
+      "nearest_fill_mae_0_to_255": 1.0459,
+      "reconstructed": "view-03.png"
+    },
+    {
+      "view": 4,
+      "source": "shoal-4.png",
+      "source_sha256": "7f4bbefa291702b20ce2f6c7549ff1bbc75f121ebab59ac5a8f0446d0c70bbab",
+      "sample_lines": 297,
+      "tested_pixels": 231660,
+      "wrong_pixels": 0,
+      "nearest_fill_mae_0_to_255": 0.66051,
+      "reconstructed": "view-04.png"
+    }
+  ]
+}

@@ -11,13 +11,28 @@
   "project_path": "deadline-glass--a93e6c--p14",
   "title": "Deadline Glass",
   "summary": "实时系统学生定位抢占时序中的首次超期。独立事件队列模拟抢占式EDF和固定优先级。",
-  "version": "登记",
-  "status": "已登记，研发中",
+  "version": "V3",
+  "status": "独立评审中",
   "claim_event_id": "20261201-a93e6c-P14-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
   "keywords": [
     "deadline",
     "glass"
-  ]
+  ],
+  "v1_commit": "1bb078459773756f7c7e0c936b22bbf10c196052",
+  "evidence": "evidence/v3-verification.txt",
+  "demo": "evidence/review-fp-h13.json",
+  "verification": "sh verify.sh",
+  "review": "docs/reviews/independent-v1.md",
+  "code_version": "e85730127f3029986a3fda0f5f3e0ec0fadcfea2",
+  "v3_commit": "e85730127f3029986a3fda0f5f3e0ec0fadcfea2",
+  "run": "python3 glass.py audit evidence/review-fp-h13.json",
+  "verify_commands": [
+    [
+      "sh",
+      "verify.sh"
+    ]
+  ],
+  "demand_sources": []
 }

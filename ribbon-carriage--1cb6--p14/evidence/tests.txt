@@ -1,0 +1,22 @@
+test_all_six_densities_are_physically_consistent (test_ribbon.Forensics.test_all_six_densities_are_physically_consistent) ... ok
+test_all_truncations_and_unsupported_parameters (test_ribbon.Forensics.test_all_truncations_and_unsupported_parameters) ... ok
+test_cutoff_separates_carriage_from_commanded_position (test_ribbon.Forensics.test_cutoff_separates_carriage_from_commanded_position) ... ok
+test_empty_forms_and_page_length (test_ribbon.Forensics.test_empty_forms_and_page_length) ... ok
+test_fractional_last_step_before_margin_and_bottom_pins (test_ribbon.Forensics.test_fractional_last_step_before_margin_and_bottom_pins) ... ok
+test_lookup_reconstructs_the_two_offsets_that_hit_one_point (test_ribbon.Forensics.test_lookup_reconstructs_the_two_offsets_that_hit_one_point) ... ok
+test_sample_offsets_recover_every_impact (test_ribbon.Forensics.test_sample_offsets_recover_every_impact) ... ok
+test_unknown_command_stops_without_resync (test_ribbon.Forensics.test_unknown_command_stops_without_resync) ... ok
+test_default_feed_and_reset (test_ribbon.Geometry.test_default_feed_and_reset) ... ok
+test_form_feed_keeps_impressions (test_ribbon.Geometry.test_form_feed_keeps_impressions) ... ok
+test_index_inside_payload (test_ribbon.Geometry.test_index_inside_payload) ... ok
+test_line_spacing_and_cr_overstrike (test_ribbon.Geometry.test_line_spacing_and_cr_overstrike) ... ok
+test_little_endian_column_count (test_ribbon.Geometry.test_little_endian_column_count) ... ok
+test_pin_order_and_pitch (test_ribbon.Geometry.test_pin_order_and_pitch) ... ok
+test_printer_controls_are_data_inside_graphics (test_ribbon.Geometry.test_printer_controls_are_data_inside_graphics) ... ok
+test_truncated_command_has_exact_failing_offset (test_ribbon.Geometry.test_truncated_command_has_exact_failing_offset) ... ok
+test_width_overrun_consumes_full_command (test_ribbon.Geometry.test_width_overrun_consumes_full_command) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.056s
+
+OK

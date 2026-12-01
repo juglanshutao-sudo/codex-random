@@ -1,0 +1,18 @@
+Detentbench | synth | 4 edges/detent | 1600 us
+Reference: signed decode of all 17 input rows. Truth: signed motion recipe.
+ period  phase  observed  whole  residual  ref-gap  truth-gap  diagonals  collapsed
+    100      0         8      2         0        0          0          0          0
+    200      0         0      0         0        8          8          8          8
+    first diagonal      (0, 200] us 00 -> 11, 2 source changes, observed 0, ref 2, truth 2
+    first collapsed     (0, 200] us 00 -> 11, 2 source changes, observed 0, ref 2, truth 2
+    first reference_gap (0, 200] us 00 -> 11, 2 source changes, observed 0, ref 2, truth 2
+    first truth_gap     (0, 200] us 00 -> 11, 2 source changes, observed 0, ref 2, truth 2
+    300      0        -4     -1         0       12         12          0          5
+    first collapsed     (0, 300] us 00 -> 10, 3 source changes, observed -1, ref 3, truth 3
+    first reference_gap (0, 300] us 00 -> 10, 3 source changes, observed -1, ref 3, truth 3
+    first truth_gap     (0, 300] us 00 -> 10, 3 source changes, observed -1, ref 3, truth 3
+    400      0         0      0         0        8          8          0          4
+    first collapsed     (0, 400] us 00 -> 00, 4 source changes, observed 0, ref 4, truth 4
+    first reference_gap (0, 400] us 00 -> 00, 4 source changes, observed 0, ref 4, truth 4
+    first truth_gap     (0, 400] us 00 -> 00, 4 source changes, observed 0, ref 4, truth 4
+Direct reference: 8 edges, 0 diagonals. Gaps are signed reference or truth minus observed in edges.

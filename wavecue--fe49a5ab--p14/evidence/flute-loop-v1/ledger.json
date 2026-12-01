@@ -1,0 +1,68 @@
+{
+  "format": "wavecue/1",
+  "input": {
+    "filename": "flute-g6.wav",
+    "sha256": "286c12164a8bf4baa093a93f70f15fe272e6ff9db6cb11657321da470c800c57",
+    "frames": 9320,
+    "rate_hz": 22500,
+    "channels": 1,
+    "bits": 16
+  },
+  "windows_inclusive": {
+    "start": [
+      3800,
+      4050
+    ],
+    "end": [
+      7850,
+      8100
+    ]
+  },
+  "floor_dbfs": -72,
+  "source_start": 3841,
+  "source_end_exclusive": 8047,
+  "crossfade_frames": 64,
+  "search": {
+    "score": 0.029337409905716684,
+    "active_starts": 251,
+    "active_ends": 251,
+    "activity_span": 64,
+    "context_offsets": [
+      -24,
+      -12,
+      -6,
+      -3,
+      2,
+      5,
+      11,
+      23
+    ]
+  },
+  "raw_seam": {
+    "jump_lsb": [
+      -665
+    ],
+    "slope_change_lsb": [
+      174
+    ],
+    "tangent_residual_lsb": [
+      278.0
+    ]
+  },
+  "exported_seam": {
+    "jump_lsb": [
+      235
+    ],
+    "slope_change_lsb": [
+      891
+    ],
+    "tangent_residual_lsb": [
+      -472.5
+    ]
+  },
+  "output": {
+    "file": "loop.wav",
+    "frames": 4142,
+    "sha256": "b0d6492d3c3cdfe30eba9f49d9319b3a6f1e9e87278f64b58edc3638ee3eb843"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-af1d1e5384",
+  "project_id": "20261201-af1d1e5384-P13",
+  "title": "Cell Reckoner",
+  "category": "G",
+  "core_mechanism": "Parse cell formulas, replace dependency edges, dirty propagation, strongly connected cycle witnesses and downstream error recovery",
+  "purpose": "Run a recalculating workbook and explain edit impacts",
+  "inputs_outputs": "workbook and edit stream → values, recomputation trace, cycle proof",
+  "owner_task": "/root/p13",
+  "project_path": "cell-reckoner--af1d--p13",
+  "status": "开发中",
+  "version": "claim",
+  "research": false
+}

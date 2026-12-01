@@ -1,0 +1,7 @@
+$ python3 runsort.py generate sample.bin --shape uniform --size 513 --seed 0
+$ python3 runsort.py sort sample.bin sorted.bin --method replacement --slots 32 --fan-in 4
+{"method": "replacement", "slots": 32, "fan_in": 4, "formation": {"lengths": [53, 63, 73, 56, 63, 70, 69, 59, 7], "peak_slots": 32, "drain_run": 7, "traffic": {"read": 8208, "written": 8208}}, "passes": [{"group_sizes": [4, 4, 1], "traffic": {"read": 8096, "written": 8096}}, {"group_sizes": [3], "traffic": {"read": 8208, "written": 8208}}]}
+$ python3 runsort.py sort sample.bin baseline.bin --method chunk --slots 32 --fan-in 4
+{"method": "chunk", "slots": 32, "fan_in": 4, "formation": {"lengths": [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 1], "peak_slots": 32, "drain_run": null, "traffic": {"read": 8208, "written": 8208}}, "passes": [{"group_sizes": [4, 4, 4, 4, 1], "traffic": {"read": 8192, "written": 8192}}, {"group_sizes": [4, 1], "traffic": {"read": 8192, "written": 8192}}, {"group_sizes": [2], "traffic": {"read": 8208, "written": 8208}}]}
+$ cmp sorted.bin baseline.bin
+exit 0

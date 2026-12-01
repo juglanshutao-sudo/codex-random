@@ -1,0 +1,21 @@
+ACTIVE  "critique@studio.example"  master
+  revision 1 at 20261201T090000Z  "Weekly critique"
+  head 1/20261201T090000Z
+    REQUEST  "examples/bundles/series-and-two-moves.ics" VEVENT[1]
+
+CANCELLED  "critique@studio.example"  UTC 20261216T100000Z
+  revision 2 at 20261202T090000Z  "Critique on hold"
+  head 2/20261202T090000Z
+    CANCEL  "examples/bundles/cancel-two-occurrences.ics" VEVENT[1]
+  older 1/20261201T090000Z
+    REQUEST  "examples/bundles/series-and-two-moves.ics" VEVENT[2]
+
+ACTIVE  "critique@studio.example"  UTC 20261223T100000Z
+  revision 1 at 20261201T090000Z  "Lunchtime critique"
+  head 1/20261201T090000Z
+    REQUEST  "examples/bundles/series-and-two-moves.ics" VEVENT[3]
+
+CANCELLED  "critique@studio.example"  UTC 20261230T100000Z
+  revision 2 at 20261202T090000Z  "Critique on hold"
+  head 2/20261202T090000Z
+    CANCEL  "examples/bundles/cancel-two-occurrences.ics" VEVENT[2]

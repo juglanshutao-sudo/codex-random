@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-a9f31e",
+  "project_id": "20261202-a9f31e-P09",
+  "slot": "P09",
+  "project_path": "countermarch--a9f31e--p09",
+  "category": "B",
+  "purpose": "抽象战略棋玩家：在缩小的棋盘上轮流移动并阻隔对手",
+  "main_user_action": "在缩小的棋盘上轮流移动并阻隔对手",
+  "core_mechanism": "棋子移动后将格子变为障碍的隔离博弈、对弈搜索",
+  "inputs_outputs": "布局和走子→胜负、可重放记录",
+  "claim_event_id": "20261202-a9f31e-P09-1",
+  "claim_sequence": 201,
+  "title": "封路棋 · Countermarch",
+  "owner_task": "/root/p09",
+  "status": "完成",
+  "version": "V3",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
+  "v1_commit": "18050b0577f603874cf26c5945deac102a01dca0",
+  "research": false,
+  "demand": false,
+  "release_candidate": "85c5e4f96390daed68d50df5704af4ac8e247f0e",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "iteration_record": "ITERATIONS.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p13"
+  ],
+  "verified_files": {
+    "app.js": "f030c39cc9d449058800c057e6b4c0f4f2373af8fe358c94b2a89f03fcd2d89e",
+    "engine.js": "2fb82b9fd0d8000d5e1b61104fcd70bc708564c5def3d652b85452757740549e",
+    "evidence/v2-branches.json": "24718c4eddf08f7189f33eb3d9168d232520989329cf55ee0a28c49557069bda",
+    "evidence/v3-study.json": "42fa6efe7ab8b96bfa1776c8b1fdbdded5c78d61417c44aea80baf08dae5db5d"
+  }
+}

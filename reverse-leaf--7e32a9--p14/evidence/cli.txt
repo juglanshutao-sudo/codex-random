@@ -1,0 +1,20 @@
+{"pc":0,"halted":false,"stack":null,"output":null,"cursor":0,"tip":0,"next":{"op":"read"}}
+{"pc":1,"halted":false,"stack":[9],"output":null,"cursor":1,"tip":1,"next":{"op":"dup"}}
+{"pc":2,"halted":false,"stack":[9,9],"output":null,"cursor":2,"tip":2,"next":{"op":"jz","arg":5}}
+{"pc":3,"halted":false,"stack":[9],"output":null,"cursor":3,"tip":3,"next":{"op":"push","arg":3}}
+{"pc":4,"halted":false,"stack":[9,3],"output":null,"cursor":4,"tip":4,"next":{"op":"add"}}
+{"pc":5,"halted":false,"stack":[12],"output":null,"cursor":5,"tip":5,"next":{"op":"out"}}
+{"pc":6,"halted":false,"stack":[],"output":[12],"cursor":6,"tip":6,"next":{"op":"halt"}}
+{"pc":5,"halted":false,"stack":[12],"output":[],"cursor":5,"tip":6,"next":{"op":"out"}}
+{"pc":4,"halted":false,"stack":[9,3],"output":[],"cursor":4,"tip":6,"next":{"op":"add"}}
+{"pc":3,"halted":false,"stack":[9],"output":[],"cursor":3,"tip":6,"next":{"op":"push","arg":3}}
+{"pc":2,"halted":false,"stack":[9,9],"output":[],"cursor":2,"tip":6,"next":{"op":"jz","arg":5}}
+{"pc":1,"halted":false,"stack":[9],"output":[],"cursor":1,"tip":6,"next":{"op":"dup"}}
+{"pc":0,"halted":false,"stack":[],"output":[],"cursor":0,"tip":6,"next":{"op":"read"}}
+{"pc":1,"halted":false,"stack":[0],"output":[],"cursor":1,"tip":1,"next":{"op":"dup"}}
+{"pc":2,"halted":false,"stack":[0,0],"output":[],"cursor":2,"tip":2,"next":{"op":"jz","arg":5}}
+{"pc":5,"halted":false,"stack":[0],"output":[],"cursor":3,"tip":3,"next":{"op":"out"}}
+{"pc":6,"halted":false,"stack":[],"output":[0],"cursor":4,"tip":4,"next":{"op":"halt"}}
+{"pc":7,"halted":true,"stack":[],"output":[0],"cursor":5,"tip":5,"next":null}
+branches: 1
+1: fork at step 0, archived 6 steps

@@ -1,0 +1,57 @@
+{
+  "title": "Portglass",
+  "slug": "portglass",
+  "category": "B",
+  "audience": "Logic puzzle players investigating hidden mirrors",
+  "action": "Probe ports and deduce the concealed mirror placement, request a discriminating hint",
+  "mechanism": "Ray traces on a finite mirror grid become observations restricting hidden placements; exhaustive candidates drive minimax clue selection",
+  "io": "Board and observed port pairs → logical possibilities, hint, guess validation and progression",
+  "difference": [
+    "Prism Post and Light Post orient visible mirrors to route colors. Portglass infers hidden mirrors from black-box boundary probes with minimax queries."
+  ],
+  "project_id": "20261201-3b56c536-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/portglass--3b56c536--p15",
+  "card": {
+    "title": "Portglass",
+    "slug": "portglass",
+    "role": "primary",
+    "category": "finite-state deduction puzzle",
+    "user": "A solo puzzle player or puzzle setter composing a small logic challenge for another person.",
+    "action": "Probe the labelled perimeter of a hidden mirror box, record where each ray exits, and deduce orientations of the marked mirror sockets. Request the probe whose worst-case response leaves the least ambiguity.",
+    "core_mechanism": "Trace the discrete grid by (cell, direction); enumerate both mirror diagonals over fixed sockets. Partition candidates by observed port pairs, deduplicate equivalent responses and rank remaining probes by maximum bucket size, with stable ties.",
+    "inputs_outputs": "ASCII level with known socket positions, visible fixed elements and hidden orientations, plus interactive or scripted probe/guess/hint commands → port clues, board, surviving candidate count and solved or ambiguous outcome.",
+    "hard_parts": [
+      "Exact ray reflection and edge numbering on non-square boards, preserving directional state for explicit interior-cycle diagnostics.",
+      "Model information, not hidden truth, for advice. A hint depends only on observed exits, recognizes observationally equivalent arrangements, and deterministic tie handling can be checked."
+    ],
+    "risk": "Unseen or isolated mirrors may never affect boundary rays, causing impossible uniqueness goals. Picking a hidden solution to generate advice would leak information.",
+    "acceptance": [
+      "On a 1×1 socket, fire from left. A slash exits at top and a backslash exits at bottom. Every boundary link has a reverse partner on a lossless mirror board.",
+      "Across all 2^k assignments in tested authored levels, compare hint ranking against an independent direct partition oracle. Every probe preserves the hidden solution and never increases survivor count.",
+      "Ship at least three original levels of ascending complexity, each checked for its stated unique answer from all ports. A deliberately observationally equivalent fixture yields a distinct ambiguity message and accepts any fully equivalent solution when equivalence mode is enabled. Include repeat probes and invalid entries."
+    ],
+    "conditions": "Bound k, e.g. 12 unknown sockets. Mirrors are fixed-location two-sided 90-degree reflectors. Specify exact guessing and equivalence behavior, offer fixed authored challenges and a noninteractive script for headless review.",
+    "value": "Players can reason about the value of an experiment and replay a full deduction. Setters can detect invisible ambiguities before sharing a puzzle.",
+    "real_need": "ThinkFun and Lazors demonstrate demand for mirror-routing play. Simon Tatham's Black Box explicitly handles multiple arrangements with identical peripheral responses. This work makes ambiguity and probe selection part of play.",
+    "references": [
+      [
+        "Simon Tatham, Black Box rules",
+        "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/blackbox.html",
+        "The game infers hidden balls from perimeter observations and accepts equivalent beam behavior where placement can be ambiguous."
+      ],
+      [
+        "ThinkFun Laser Maze",
+        "https://www.ravensburger.us/en-US/pdp/44001014",
+        "The published game uses challenge cards and physical mirrors, splitters, checkpoints and targets to shape beam paths."
+      ],
+      [
+        "Pyrosphere, Lazors",
+        "https://store.steampowered.com/app/341290/Lazors/",
+        "Players move blocks with different ray behavior, including mirrors and portals, to hit targets on the board."
+      ]
+    ]
+  }
+}

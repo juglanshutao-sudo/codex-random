@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="408" viewBox="0 0 380 408">
+<defs>
+  <pattern id="dash" width="13" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)"><path d="M1 4H8" stroke="#d1c395" stroke-width="1.15"/></pattern>
+  <pattern id="rake" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M1 2V8" stroke="#f6d29f" stroke-width="1.7"/></pattern>
+  <pattern id="grain" width="71" height="69" patternUnits="userSpaceOnUse"><path d="M5 12h2m24 10h1m17-18h2m13 37h2M8 48h1m10 17h2m30-8h1m-8-15h2M4 17h1" fill="none" stroke="#f2e5bd" opacity=".45" stroke-width="1"/><path d="M16 6h2m26 22h1M63 55h2" stroke="#212a27" opacity=".55"/></pattern>
+  <clipPath id="lamp"><path d="M157 95C106 100 80 140 79 189c-1 50 26 91 78 108 31 7 66 7 97-3 44-16 66-57 65-103-1-49-26-84-76-97z"/></clipPath>
+  <g id="cloud" fill="none" stroke-linecap="round"><path d="M0 10h21c1-5 8-7 13-4 1-11 20-14 25-2 6-3 12 0 13 5h17M20 15h46m5 0h11M5 20h36" stroke="#d5c490" stroke-width="1.35"/></g>
+  <g id="star" fill="#ddc895"><path d="m0-5 1.25 3.75L5 0 1.25 1.25 0 5-1.25 1.25-5 0l3.75-1.25Z"/></g>
+</defs>
+<path fill="#273e3d" d="M0 0h380v408H0z"/>
+<circle cx="61" cy="83" r="47" fill="#e7d4a4"/><path d="M25 52c14-14 35-20 51-15M20 59c14-17 30-22 44-24m-46 31 8-10" stroke="#aa9e78" fill="none" stroke-width="1.4"/>
+<use href="#cloud" transform="translate(-17 103)"/><use href="#cloud" transform="translate(307 174) scale(.85)"/><use href="#cloud" transform="translate(268 49) scale(.84)"/>
+<g><use href="#star" transform="translate(126 55)"/><use href="#star" transform="translate(337 97) scale(.65)"/><use href="#star" transform="translate(59 171) scale(.7)"/><use href="#star" transform="translate(276 18) scale(.55)"/><use href="#star" transform="translate(35 237) scale(.55)"/><use href="#star" transform="translate(345 224)"/></g>
+<g fill="#d4bb84"><circle cx="304" cy="102" r="1.4"/><circle cx="119" cy="144" r="1.3"/><circle cx="16" cy="149" r="1.1"/><circle cx="90" cy="19" r="1.2"/><circle cx="147" cy="26" r="1.6"/><circle cx="289" cy="71" r="1.2"/><circle cx="52" cy="194" r="1.2"/><circle cx="332" cy="29" r="1.3"/></g>
+<path d="M0 303 30 281l16 5 42-45 63 66 45-24 49 18 55-60 25 8 29-32 26-15v119H0Z" fill="#65796a"/><path d="m0 303 30-22 16 5 42-45 40 43-35-34-10 17 1-8-18 22 4-12-22 25-16-8Zm260-18 40-44 25 8 29-32 26-15-28 28 4-8-27 33-15-3-14-6-9 14 2-7Z" fill="#e6dab4"/>
+<path d="M0 318q27-8 51-29 19-15 33-13 16 0 41 23 40 32 66 21 29-10 51-30 22-19 49-10 30 8 48 4 20-6 41-21v61H0Z" fill="#a4ad8c"/><path d="M0 319q35-17 61-36 17-10 29-7t34 22m102 5 24-20q18-10 37-4" fill="none" stroke="#203837" stroke-width="2"/>
+<path d="M0 321q81-35 160 2t220-17v102H0Z" fill="#d7c99c"/><path d="M0 329q64-16 119-2t113 7q62-4 148-23v9q-82 22-149 22t-111-9q-62-15-120 3z" fill="#718270"/><path d="M0 346q76-15 150 3t230-22v81H0Z" fill="#38504a"/><path d="M0 353q75-20 150 3t230-23v75H0Z" fill="url(#dash)" opacity=".82"/>
+<path d="M0 381q77-29 138-7t115 11 127-28v51H0Z" fill="#233b39"/><path d="M0 385q77-29 138-7t115 11 127-28" fill="none" stroke="#b4ad86" stroke-width="2"/>
+<!-- The print's cord, bamboo ribs and tassel share one central axis. -->
+<path d="M193-3v56l-17 23m17-23 24 23" stroke="#1a302f" stroke-width="7" fill="none"/><path d="M192-3v56l-14 22m15-23 21 21" stroke="#ddc69a" stroke-width="2" fill="none"/>
+<path d="M151 77q47-11 95-1l-2 22q-43 9-86 0Z" fill="#233836" stroke="#dbc491" stroke-width="2"/><path d="M156 81q43-9 84-1m-81 12q43 4 78-1" fill="none" stroke="#d7bc88" stroke-width="2"/>
+<path d="M157 95C106 100 80 140 79 189c-1 50 26 91 78 108 31 7 66 7 97-3 44-16 66-57 65-103-1-49-26-84-76-97Z" fill="#c7583b" stroke="#203330" stroke-width="5"/>
+<g clip-path="url(#lamp)">
+<path d="M86 126q9 62 2 118l-10 0-12-102Zm52-31q-44 95 0 200l-17-9q-37-100 8-189Zm106-2q63 96 6 204l19-9q52-101-17-195Zm46 11q68 83 3 178l18-13q58-95-8-153Z" fill="#903e30"/>
+<path d="M156 93q-61 103 1 204M178 94q-35 104-3 207m38-208q43 102 4 207m26-207q73 101 8 201M133 96q-65 96-4 195m146-196q75 104 3 189" stroke="#e8a16c" stroke-width="2" fill="none"/>
+<g fill="none" stroke="#803b2f" stroke-width="2"><path d="M66 123q126-52 271-3M60 138q146-47 276 0M58 155q144-35 279-1M58 174q153-26 281 2M59 193q143-13 275 5M67 214q124 3 264 3M70 230q123 16 259 2M71 249q141 20 256 0M74 264q130 27 248-2M84 278q111 34 219-3"/></g>
+<g fill="none" stroke="#efab75" stroke-width="1.4"><path d="M70 125q127-52 260-5M60 141q146-47 277 0M58 158q145-35 279-1M58 177q153-26 281 1M60 196q143-13 275 5M67 217q125 3 263 2M70 233q123 16 259 2M71 252q141 20 256 0M74 267q130 27 248-2M84 281q111 34 219-3"/></g>
+<path d="M148 114q50-11 100 0l-6 3q-40-10-87 1Zm-11 162q56 11 101 0l-5 4q-40 10-94 0Z" fill="#e8b379"/>
+</g>
+<g transform="translate(198 197)" fill="#e8b787" stroke="#963d2e" stroke-width="2"><path d="M0-38c8 8 13 15 11 23 9-7 19-7 28-6-2 14-9 23-19 25 8 4 13 12 15 22-13 2-23-1-29-9 0 10-4 17-10 24-10-9-14-19-11-28-7 6-18 8-29 5 4-15 13-22 23-23-8-6-13-15-14-23 14-1 24 4 29 12-1-8 1-15 6-22Z"/><circle r="8" fill="#9c4733"/></g>
+<path d="M155 292q43 15 93-3l-3 16q-44 14-83 1Z" fill="#223936" stroke="#d3ba88" stroke-width="2"/><path d="M165 302q40 11 73-1" fill="none" stroke="#a99c72" stroke-width="2"/>
+<path d="M201 309v15" stroke="#d9b67d" stroke-width="3"/><circle cx="201" cy="326" r="5" fill="#bd573b" stroke="#efd199" stroke-width="1.5"/><path d="M198 332q4-3 7 0l6 36q-7-2-12 1l1-19-4 18-6-2Z" fill="#bb553a" stroke="#283a33" stroke-width="1.5"/><path d="m200 335-6 29m9-28 3 29" stroke="#e9ad73" stroke-width="1.5"/>
+<path fill="url(#grain)" d="M0 0h380v408H0Z"/>
+</svg>

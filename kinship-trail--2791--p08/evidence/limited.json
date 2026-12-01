@@ -1,0 +1,74 @@
+{
+  "file": "examples/mixed.ged",
+  "sha256": "edfc3a56907e48d76b775fad82a9b853e189a80ae0546f2e6af7f413023a7ca7",
+  "diagnostics": [],
+  "start": "@C@",
+  "end": "@SIB@",
+  "distance": 2,
+  "total_paths": 2,
+  "truncated": true,
+  "paths": [
+    [
+      {
+        "from": "@C@",
+        "to": "@P@",
+        "type": "to_parent",
+        "family": "@B@",
+        "pedigree": "BIRTH",
+        "evidence": [
+          {
+            "line": 6,
+            "text": "1 FAMC @B@"
+          },
+          {
+            "line": 7,
+            "text": "2 PEDI BIRTH"
+          },
+          {
+            "line": 20,
+            "text": "1 FAMS @B@"
+          },
+          {
+            "line": 33,
+            "text": "1 HUSB @P@"
+          },
+          {
+            "line": 35,
+            "text": "1 CHIL @C@"
+          }
+        ],
+        "citations": []
+      },
+      {
+        "from": "@P@",
+        "to": "@SIB@",
+        "type": "to_child",
+        "family": "@B@",
+        "pedigree": "BIRTH",
+        "evidence": [
+          {
+            "line": 16,
+            "text": "1 FAMC @B@"
+          },
+          {
+            "line": 17,
+            "text": "2 PEDI BIRTH"
+          },
+          {
+            "line": 20,
+            "text": "1 FAMS @B@"
+          },
+          {
+            "line": 33,
+            "text": "1 HUSB @P@"
+          },
+          {
+            "line": 36,
+            "text": "1 CHIL @SIB@"
+          }
+        ],
+        "citations": []
+      }
+    ]
+  ]
+}

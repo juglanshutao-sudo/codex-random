@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: reverse-leaf
+cpu: AMD EPYC 9V74 80-Core Processor
+BenchmarkGrowingStack/legacy-5         	       3	 204269366 ns/op	42636808 B/op	   20625 allocs/op
+BenchmarkGrowingStack/legacy-5         	       3	 186228166 ns/op	42567501 B/op	   20596 allocs/op
+BenchmarkGrowingStack/legacy-5         	       3	 194155561 ns/op	42707301 B/op	   20648 allocs/op
+BenchmarkGrowingStack/incremental-5    	       3	   2282692 ns/op	 2475538 B/op	   12352 allocs/op
+BenchmarkGrowingStack/incremental-5    	       3	   2811673 ns/op	 2475538 B/op	   12352 allocs/op
+BenchmarkGrowingStack/incremental-5    	       3	   2437566 ns/op	 2475506 B/op	   12352 allocs/op
+PASS
+ok  	reverse-leaf	2.399s

@@ -1,0 +1,43 @@
+{
+  "rules": "club-swiss/1",
+  "players": [
+    "A",
+    "B",
+    "C"
+  ],
+  "rounds": [
+    {
+      "absent": [],
+      "bye": "A",
+      "games": [
+        [
+          "B",
+          "C",
+          "draw"
+        ]
+      ]
+    },
+    {
+      "absent": [],
+      "bye": "B",
+      "games": [
+        [
+          "A",
+          "C",
+          "draw"
+        ]
+      ]
+    },
+    {
+      "absent": [],
+      "bye": "C",
+      "games": [
+        [
+          "A",
+          "B",
+          "draw"
+        ]
+      ]
+    }
+  ]
+}

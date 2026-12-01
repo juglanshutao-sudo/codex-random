@@ -1,0 +1,15 @@
+# Synthetic CIF1 workbench for provenance exercises
+data_surveys
+_cell_length_a 5.12(3)
+loop_
+_atom_site_label _atom_site_note _atom_site_occupancy
+C1 "data_apparent" 1.0 O2
+;two lines including # text
+  keep this indent
+; ?
+'loop_' '.' .
+_atom_site_comment 'donor's label'
+data_comparison
+loop_
+_reading_id _reading_status
+A ? B "?"

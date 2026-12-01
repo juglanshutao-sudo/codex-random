@@ -1,0 +1,99 @@
+{
+  "fonts": [
+    {
+      "id": "A",
+      "formats": [
+        4
+      ],
+      "positive_scalars": [
+        "U+0061",
+        "U+0062",
+        "U+0063",
+        "U+0064"
+      ]
+    },
+    {
+      "id": "B",
+      "formats": [
+        4
+      ],
+      "positive_scalars": [
+        "U+0061",
+        "U+0062",
+        "U+0065"
+      ]
+    },
+    {
+      "id": "C",
+      "formats": [
+        4
+      ],
+      "positive_scalars": [
+        "U+0063",
+        "U+0064",
+        "U+0066"
+      ]
+    },
+    {
+      "id": "Conflict",
+      "formats": [
+        4,
+        12
+      ],
+      "positive_scalars": [
+        "U+0042",
+        "U+1F642"
+      ]
+    },
+    {
+      "id": "D",
+      "formats": [
+        4
+      ],
+      "positive_scalars": [
+        "U+0061",
+        "U+0062",
+        "U+0065"
+      ]
+    },
+    {
+      "id": "Edge",
+      "formats": [
+        4,
+        12
+      ],
+      "positive_scalars": [
+        "U+0020",
+        "U+0065",
+        "U+0301",
+        "U+1F642"
+      ]
+    },
+    {
+      "id": "Legacy",
+      "formats": [
+        0
+      ],
+      "positive_scalars": []
+    }
+  ],
+  "greedy": [
+    "A",
+    "B",
+    "C"
+  ],
+  "enumerated_feasible_subsets": [
+    [
+      "B",
+      "C"
+    ],
+    [
+      "A",
+      "B",
+      "C"
+    ]
+  ],
+  "unresolved": [
+    "U+0021"
+  ]
+}

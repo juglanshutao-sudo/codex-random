@@ -1,0 +1,14 @@
+Field Notes on Tides
+Pagination source: Field Notes, handout edition A
+Page entries: 1 label-conflict, 1 list-only, 1 marker-only, 2 matched, 1 unresolved
+Findings: 5
+[warning] label-conflict • Book/nav/pages.xhtml [page-list link 3] • List '1', marker '2' at Book/text/Bay%20%231.xhtml#p2
+    Compare both labels with the cited edition.
+[error] unresolved-link • Book/nav/pages.xhtml [page-list link 4] • Missing destination ID 'gone' in Book/text/Bay #1.xhtml
+    Correct the page-list href or the destination ID and rebuild the EPUB.
+[info] list-only • Book/nav/pages.xhtml [page-list link 5] • Book/text/Bay%20%231.xhtml#extra
+    Confirm this intentional page destination or add a semantic page break.
+[warning] marker-only • Book/text/Bay%20%231.xhtml#p3 • Marker '3' at element 9
+    Give the marker a unique ID and include its destination in the page list.
+[warning] ambiguous-label • Book/nav/pages.xhtml • '1' has 2 destinations
+    Use the digital reference to select an edition section with this label.

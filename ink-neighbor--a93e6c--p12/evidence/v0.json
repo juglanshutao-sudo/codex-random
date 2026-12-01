@@ -1,0 +1,16 @@
+{
+  "fit": 840,
+  "validation": 237,
+  "source": "train partition only, no final test indices",
+  "seed": 7,
+  "prototype_rule": "unscaled maximum probability >= 0.70",
+  "n": 237,
+  "accepted": 212,
+  "rejected": 25,
+  "wrong": 11,
+  "accepted_wrong": 3,
+  "accuracy": 0.9535864978902954,
+  "coverage": 0.8945147679324894,
+  "selective_error": 0.014150943396226415,
+  "nearest_correct": 230
+}

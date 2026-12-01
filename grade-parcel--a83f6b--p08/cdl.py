@@ -1,0 +1,122 @@
+"""Read an explicit ASC CDL collection and extract standalone corrections."""
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+import math
+import re
+from xml.dom import Node, XMLNS_NAMESPACE, XML_NAMESPACE
+from xml.dom.expatbuilder import ExpatBuilderNS
+from xml.parsers.expat import ExpatError
+
+ASC_NAMESPACES = {None, "urn:ASC:CDL:v1.01", "urn:ASC:CDL:v1.2"}
+DECIMAL_TOKEN = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[Ee][+-]?[0-9]+)?\Z")
+TEXT = {Node.TEXT_NODE, Node.CDATA_SECTION_NODE}
+
+
+class ParcelError(ValueError):
+    """An input or output cannot meet the handoff contract."""
+
+
+class CollectionParser(ExpatBuilderNS):
+    def start_doctype_decl_handler(self, *args):
+        raise ParcelError("DOCTYPE is outside the exchange profile")
+
+
+def elements(node):
+    return [child for child in node.childNodes if child.nodeType == Node.ELEMENT_NODE]
+
+
+def single(parent, name):
+    matches = [child for child in elements(parent)
+               if child.namespaceURI == parent.namespaceURI and child.localName == name]
+    if len(matches) != 1:
+        raise ParcelError(f"{parent.localName} requires one {name}, found {len(matches)}")
+    return matches[0]
+
+
+def tokens(parent, name, count):
+    node = single(parent, name)
+    if elements(node):
+        raise ParcelError(f"{name} requires plain numeric text")
+    raw = "".join(child.data for child in node.childNodes if child.nodeType in TEXT)
+    parts = raw.split()
+    if len(parts) != count:
+        raise ParcelError(f"{name} requires {count} values, found {len(parts)}")
+    for part in parts:
+        if not DECIMAL_TOKEN.fullmatch(part):
+            raise ParcelError(f"{name} has invalid decimal {part!r}")
+        try:
+            value = Decimal(part)
+            as_double = float(value)
+        except (InvalidOperation, OverflowError, ValueError):
+            raise ParcelError(f"{name} has an unrepresentable value {part!r}") from None
+        if not math.isfinite(as_double) or (as_double == 0 and value != 0):
+            raise ParcelError(f"{name} is outside finite double range: {part!r}")
+        if name == "Power" and value <= 0:
+            raise ParcelError("Power must be positive")
+        if name in {"Slope", "Saturation"} and value < 0:
+            raise ParcelError(f"{name} must be non-negative")
+    return parts
+
+
+def standalone(node):
+    """Bring inherited namespaces and XML attributes into a detached subtree."""
+    copy = node.cloneNode(True)
+    parent = node.parentNode
+    while parent.nodeType == Node.ELEMENT_NODE:
+        for attr in parent.attributes.values():
+            if (attr.namespaceURI in {XMLNS_NAMESPACE, XML_NAMESPACE}
+                    and not copy.hasAttribute(attr.name)):
+                copy.setAttributeNS(attr.namespaceURI, attr.name, attr.value)
+        parent = parent.parentNode
+    return copy.toxml()
+
+
+@dataclass
+class Grade:
+    xml: bytes
+    values: dict
+
+
+@dataclass
+class Collection:
+    grades: dict
+    metadata: list
+
+    def select(self, grade_id):
+        try:
+            return self.grades[grade_id]
+        except KeyError:
+            raise ParcelError(f"unknown grade ID {grade_id!r}") from None
+
+
+def read_collection(data):
+    try:
+        root = CollectionParser().parseString(data).documentElement
+    except (ExpatError, LookupError, UnicodeError) as exc:
+        raise ParcelError(f"invalid XML: {exc}") from None
+    if root.localName != "ColorCorrectionCollection" or root.namespaceURI not in ASC_NAMESPACES:
+        raise ParcelError("expected ColorCorrectionCollection with supported ASC namespace")
+    grades, metadata = {}, []
+    for child in elements(root):
+        if child.localName != "ColorCorrection" or child.namespaceURI != root.namespaceURI:
+            if child.namespaceURI == root.namespaceURI and child.localName not in {
+                    "Description", "InputDescription", "ViewingDescription"}:
+                raise ParcelError(f"unsupported collection element {child.tagName!r}")
+            metadata.append(standalone(child))
+            continue
+        grade_id = child.getAttribute("id")
+        if not grade_id.strip() or grade_id != grade_id.strip():
+            raise ParcelError("each ColorCorrection needs a nonblank ID without edge spaces")
+        if grade_id in grades:
+            raise ParcelError(f"duplicate grade ID {grade_id!r}")
+        try:
+            sop, sat = single(child, "SOPNode"), single(child, "SatNode")
+            values = {name: tokens(sop, name, 3) for name in ("Slope", "Offset", "Power")}
+            values["Saturation"] = tokens(sat, "Saturation", 1)
+        except ParcelError as exc:
+            raise ParcelError(f"grade {grade_id!r}: {exc}") from None
+        xml = ('<?xml version="1.0" encoding="UTF-8"?>\n' + standalone(child) + "\n").encode()
+        grades[grade_id] = Grade(xml, values)
+    if not grades:
+        raise ParcelError("collection contains no corrections")
+    return Collection(grades, metadata)

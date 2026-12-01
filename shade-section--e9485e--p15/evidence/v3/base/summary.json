@@ -1,0 +1,125 @@
+{
+  "inputs": {
+    "site": "Flagstaff, Arizona",
+    "latitude": 35.1983,
+    "longitude": -111.6513,
+    "utc_offset_hours": -7,
+    "dates": [
+      "2026-06-21",
+      "2026-12-21"
+    ],
+    "step_minutes": 15,
+    "section_time": "10:00",
+    "width_m": 2,
+    "height_m": 1.5,
+    "facade_azimuth_deg": 180,
+    "gap_m": 0.2,
+    "depth_m": 0.85,
+    "overhang_width_m": 2.5,
+    "center_offset_m": 0
+  },
+  "days": [
+    {
+      "sampled_direct_intervals": [
+        [
+          "2026-06-21T09:00:00-07:00",
+          "2026-06-21T12:00:00-07:00"
+        ],
+        [
+          "2026-06-21T13:00:00-07:00",
+          "2026-06-21T16:00:00-07:00"
+        ]
+      ],
+      "date": "2026-06-21",
+      "midpoint_step_minutes": 15,
+      "front_facing_h": 7.0,
+      "any_direct_h": 6.0,
+      "equivalent_full_sun_h": 0.880126,
+      "snapshot": {
+        "local_time": "2026-06-21T10:00:00-07:00",
+        "altitude_deg": 55.801651,
+        "azimuth_deg": 99.908809,
+        "state": "partial",
+        "sunlit_m2": 0.58899429,
+        "shadow_polygon_xz_m": [
+          [
+            0.0,
+            1.32654245
+          ],
+          [
+            0.88801423,
+            0.0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1.5
+          ],
+          [
+            0,
+            1.5
+          ]
+        ]
+      },
+      "refined_direct_intervals": [
+        [
+          "2026-06-21T09:00:07.851-07:00",
+          "2026-06-21T11:52:43.007-07:00"
+        ],
+        [
+          "2026-06-21T13:04:16.289-07:00",
+          "2026-06-21T15:56:51.914-07:00"
+        ]
+      ],
+      "refined_any_direct_h": 5.752995
+    },
+    {
+      "sampled_direct_intervals": [
+        [
+          "2026-12-21T07:30:00-07:00",
+          "2026-12-21T17:15:00-07:00"
+        ]
+      ],
+      "date": "2026-12-21",
+      "midpoint_step_minutes": 15,
+      "front_facing_h": 9.75,
+      "any_direct_h": 9.75,
+      "equivalent_full_sun_h": 8.611443,
+      "snapshot": {
+        "local_time": "2026-12-21T10:00:00-07:00",
+        "altitude_deg": 22.076504,
+        "azimuth_deg": 144.222722,
+        "state": "partial",
+        "sunlit_m2": 2.59522003,
+        "shadow_polygon_xz_m": [
+          [
+            0.36252705,
+            1.27507081
+          ],
+          [
+            2.0,
+            1.27507081
+          ],
+          [
+            2,
+            1.5
+          ],
+          [
+            0.03829606,
+            1.5
+          ]
+        ]
+      },
+      "refined_direct_intervals": [
+        [
+          "2026-12-21T07:35:55.898-07:00",
+          "2026-12-21T17:13:41.835-07:00"
+        ]
+      ],
+      "refined_any_direct_h": 9.629427
+    }
+  ]
+}

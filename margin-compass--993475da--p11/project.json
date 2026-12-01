@@ -1,0 +1,12 @@
+{
+  "name": "Margin Compass",
+  "slot": "P11",
+  "category": "E",
+  "description": "扫描编辑在本机估计印刷页斜率，对照预览、确认或覆盖角度，并导出可追溯的纠偏图。",
+  "mechanism": "按已知角度渲染原创页，提取笔画的行投影特征，以岭回归拟合连续角度，隔离字体、种子及版式执行留出验证。",
+  "entrypoint": "python -m margin_compass --help",
+  "status": "V1",
+  "preview": "example/review/preview.png",
+  "example_output": "example/final/corrected.png",
+  "evidence": ["evidence/holdout.json", "evidence/real-scan.json", "example/final/provenance.json"]
+}

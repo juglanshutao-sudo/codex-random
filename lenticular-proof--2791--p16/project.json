@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "name": "柱镜校样台",
+  "category": "D",
+  "project_id": "20261201-2791e7e3-P16",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "purpose": "柱镜印刷创作者",
+  "main_user_action": "校准栅距并将多帧图像交错成可实尺寸印刷的样条",
+  "core_mechanism": "亚像素栅距与相位驱动的列采样，分离视角重读校验",
+  "inputs_outputs": "图像帧、DPI/LPI/相位→栅距测试条、交错 PNG、预检",
+  "project_path": "lenticular-proof--2791--p16",
+  "title": "柱镜校样台",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": false,
+  "demo": "demo/contact.png",
+  "run": "python3 proof.py build demo/shoal.json my-proof",
+  "validation_evidence": "evidence/rebuild.txt",
+  "v1_source_commit": "8f40480214cb381b6dc60625ce4697e4341132e4",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p13.md",
+  "verified_source_commit": "cda51f5d0412f823aa5ac546688cecc9ced0246b",
+  "verified_source_tree": "74b33ffe1673aa9b28331e73b8e6ec44bb512014",
+  "independent_reviews": [
+    {
+      "task": "/root/p13",
+      "role": "视觉盲审",
+      "report": "reviews/blind-p13.md"
+    },
+    {
+      "task": "/root/p13",
+      "role": "最终复验",
+      "report": "reviews/final-p13.md"
+    },
+    {
+      "task": "/root/p13",
+      "role": "独立功能与边界审查",
+      "report": "reviews/review-p13.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "reproduce.py"
+    ],
+    [
+      "python",
+      "-B",
+      "calibration_study.py"
+    ]
+  ],
+  "need_driven": false
+}

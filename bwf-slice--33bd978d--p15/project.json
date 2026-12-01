@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P15",
+  "slot": "P15",
+  "title": "录音场次切片",
+  "name": "录音场次切片",
+  "version": "V3+",
+  "category": "C",
+  "project_path": "bwf-slice--33bd978d--p15",
+  "owner": "/root/p15",
+  "status": "研发与独立审查通过",
+  "purpose": "现场录音师按标记切割音频且保留原始时码",
+  "main_user_action": "拆分 PCM Broadcast WAVE 并复核起始样本",
+  "core_mechanism": "RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移",
+  "inputs_outputs": "带标记 BWF → 分段音频及可核对样本清单",
+  "research": false,
+  "demand_evidenced": true,
+  "claim_sequence": 95,
+  "code_revision": "41976742f26b179c4e20eafc32682eb8bbee45b5",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "examples/manifest.json",
+  "stage_log": "evidence/notes.md",
+  "result": "实际 BWF 切片保持样本级时码，声道精度、分段波形与重组母带通过独立验证。包括六声道与跨 32 位时码进位。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p08",
+      "role": "多声道、元数据完整性及完整字节重拼",
+      "path": "reviews/P15-p08.md"
+    }
+  ],
+  "verified_artifacts": {
+    "examples/foley-reel.wav": "bf772b6816de088fa793904b16e5d1098c7e5637f172ae6d4799d88d78bad2f2",
+    "evidence/v3.txt": "c03ef16e3c62b28b64ba80d4f8af33ea192fd87bcc56515dd1dec4936fe874f8"
+  }
+}

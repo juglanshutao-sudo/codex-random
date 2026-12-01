@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "name": "暗房试条账",
+  "category": "C",
+  "project_id": "20261201-2791e7e3-P05",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "purpose": "手工放大摄影师",
+  "main_user_action": "规划遮纸动作并核算实际各区受光",
+  "core_mechanism": "几何挡位量化到秒表刻度，以真实遮盖序列积分纸区剂量",
+  "inputs_outputs": "挡距和动作→打印操作卡、实际秒数与差异",
+  "project_path": "stopstrip-ledger--2791--p05",
+  "title": "暗房试条账",
+  "version": "V3",
+  "status": "已完成",
+  "exploratory": false,
+  "demo": "examples/thirds.svg",
+  "run": "python3 stopstrip.py plan --base 8 --step 1/3 --bands 7 --tick 0.1 --out session.json",
+  "validation_evidence": "evidence/v3/print-proof.txt",
+  "v1_source_commit": "d626ee8d3ad92fafc515e4ae85ed62a7bb9d201f",
+  "verified_source_commit": "e685c1ec8bf90f416fcd1321e4896e270f39ea1a",
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p14.md",
+  "verified_source_tree": "3cde54d1fbc7a274710aefa683cede3a3874f318",
+  "independent_reviews": [
+    {
+      "task": "/root/p14",
+      "role": "最终复验",
+      "report": "reviews/final-p14.md"
+    },
+    {
+      "task": "/root/review_methods",
+      "role": "方法、实现与基线",
+      "report": "reviews/review_methods.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "bash",
+      "verify.sh"
+    ],
+    [
+      "python",
+      "-B",
+      "experiments/printcheck.py"
+    ]
+  ],
+  "need_driven": true,
+  "need_evidence": "docs/research.md"
+}

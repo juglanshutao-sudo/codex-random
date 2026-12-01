@@ -1,0 +1,28 @@
+P16 · crater-colony--e9485e--p16
+Reviewed code 0c9a19efe898a20f18471a82c0b364e35a8e88b0
+git archive of this project only, fresh temporary directory.
+$ python -B verify.py --browser
+desktop counterfactual 6-2 to 3-5; archive byte-identical; replay cursor 0
+desktop reply 02 琥珀 跳步 C4 → B6 · 同化 1（C7） · 领地 +1 01 青礁 跳步 E4 → E2 · 同化 2（E1、F2） · 领地 +2 finish 棋盘填满 · 最终比分 16 ∶ 31
+desktop extinction import + refresh + replay keyboard A1 to B1
+mobile counterfactual 6-2 to 3-5; archive byte-identical; replay cursor 0
+mobile reply 02 琥珀 跳步 C4 → B6 · 同化 1（C7） · 领地 +1 01 青礁 跳步 E4 → E2 · 同化 2（E1、F2） · 领地 +2 finish 棋盘填满 · 最终比分 16 ∶ 31
+mobile extinction import + refresh + replay keyboard A1 to B1
+rows
+....B..
+.A...B.
+..#....
+..B.A..
+....#..
+....B..
+..A....
+legal 44 immediate-first ((25, 31), 4, -2) two-ply-first ((25, 11), 3, -1)
+best guaranteed reply gap -1 greedy guarantee -2
+vesper orientations 8 plies 6 result 一方清空 0-10 board 1c894150ba397fea7c8a
+causeway orientations 4 plies 20 result 一方清空 0-18 board 54ed6f31495ea61f7c53
+basin orientations 8 plies 9 result 棋盘填满 16-31 board 6b9910e8ffa7a216266c
+Alternative E4>D5: immediate 6-2, reply 3-5; recorded E4>E2: 5-2, then 4-3. Terminal and forced-pass alternatives checked.
+44 legal source/destination pairs; minimax 25 > 11 value -1 nodes 398
+Clone, leap, eight adjacent only, pass, blocked pair, repetition, extinction, invalid import and full replay passed.
+
+Exit 0

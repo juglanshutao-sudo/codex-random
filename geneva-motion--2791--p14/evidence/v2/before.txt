@@ -1,0 +1,44 @@
+test_bad_inputs (test_geneva.Geometry.test_bad_inputs) ... ok
+test_edges_are_one_sided (test_geneva.Geometry.test_edges_are_one_sided) ... ok
+test_four_slot_checkpoints (test_geneva.Geometry.test_four_slot_checkpoints) ... ok
+test_one_ulp_around_events (test_geneva.Geometry.test_one_ulp_around_events) ... FAIL
+test_slot_order_and_derivatives (test_geneva.Geometry.test_slot_order_and_derivatives) ... ok
+test_thousand_turn_window_is_inclusive (test_geneva.Geometry.test_thousand_turn_window_is_inclusive) ... ERROR
+test_units_and_event_sampling (test_geneva.Geometry.test_units_and_event_sampling) ... ok
+
+======================================================================
+ERROR: test_thousand_turn_window_is_inclusive (test_geneva.Geometry.test_thousand_turn_window_is_inclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/geneva-motion--2791--p14/test_geneva.py", line 68, in test_thousand_turn_window_is_inclusive
+    rows = list(series(m, lo, hi, 1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/geneva-motion--2791--p14/geneva.py", line 81, in series
+    raise ValueError("window must have positive length and span at most 1000 turns")
+ValueError: window must have positive length and span at most 1000 turns
+
+======================================================================
+FAIL: test_one_ulp_around_events (test_geneva.Geometry.test_one_ulp_around_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/geneva-motion--2791--p14/test_geneva.py", line 83, in test_one_ulp_around_events
+    self.assertEqual([r['time_s'] for r in rows], [lo,t,hi])
+AssertionError: Lists differ: [-477.20930232558146, -477.20930232558135] != [-477.20930232558146, -477.2093023255814, -477.20930232558135]
+
+First differing element 1:
+-477.20930232558135
+-477.2093023255814
+
+Second list contains 1 additional elements.
+First extra element 2:
+-477.20930232558135
+
+- [-477.20930232558146, -477.20930232558135]
++ [-477.20930232558146, -477.2093023255814, -477.20930232558135]
+?                       ++++++++++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+FAILED (failures=1, errors=1)

@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P03",
+  "slot": "P03",
+  "name": "Fillfront",
+  "path": "fillfront--fe49a5ab--p03",
+  "category": "G",
+  "owner": "/root/p03",
+  "core_mechanism": "模拟符号 Cholesky 补边与峰值前沿，小图最优次序作对照",
+  "user_action": "稀疏计算研究者比较消元次序",
+  "summary": "符号结构预测 6 个非零项的正定三阶矩阵，精确数值分解只有 5 个。",
+  "version": "V4",
+  "status": "独立复验通过",
+  "run": "python -B fillfront.py demo",
+  "demo": "evidence/numeric-cancellation.json",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "a1f9a445294c75ffe172d80239c1151b9cb2df6b",
+  "verification_command": "python -B -m unittest -q",
+  "exploratory": true,
+  "documented_demand_quota": false,
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
+}

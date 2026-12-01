@@ -1,0 +1,1520 @@
+{
+  "schema": "calframe-match/1",
+  "profile": {
+    "name": "West RC8 / CCD-A example",
+    "unknown_labels": [
+      "?",
+      "n/a",
+      "none",
+      "undefined",
+      "unknown"
+    ],
+    "required": [
+      "dark",
+      "flat",
+      "bias"
+    ],
+    "aliases": {
+      "kind": [
+        "IMAGETYP",
+        "FRAME"
+      ],
+      "detector": [
+        "INSTRUME",
+        "CAMERA"
+      ],
+      "bin_x": [
+        "XBINNING"
+      ],
+      "bin_y": [
+        "YBINNING"
+      ],
+      "gain": [
+        "GAIN"
+      ],
+      "offset": [
+        "OFFSET"
+      ],
+      "filter": [
+        "FILTER",
+        "FILTERID"
+      ],
+      "train": [
+        "OPTTRAIN"
+      ],
+      "exposure_s": [
+        "EXPTIME",
+        "EXPOSURE"
+      ],
+      "temperature_C": [
+        "CCD-TEMP",
+        "SENSOR-T"
+      ]
+    },
+    "units": {
+      "EXPTIME": "s",
+      "EXPOSURE": "s",
+      "CCD-TEMP": "C",
+      "SENSOR-T": "C"
+    },
+    "types": {
+      "light frame": "light",
+      "light": "light",
+      "master dark": "dark",
+      "master flat": "flat",
+      "master bias": "bias"
+    },
+    "filters": {
+      "r": "R",
+      "red": "R",
+      "b": "B",
+      "blue": "B"
+    },
+    "tolerances": {
+      "exposure_s": "0.1",
+      "temperature_C": "1"
+    }
+  },
+  "summary": {
+    "ready": false,
+    "lights": 3,
+    "covered": 1,
+    "masters": 5,
+    "problems": 0
+  },
+  "lights": [
+    {
+      "light": "sample/lights/night-1/L001.fits",
+      "covered": true,
+      "masters": {
+        "dark": {
+          "state": "assigned",
+          "best": [
+            "sample/masters/common/M002.fits"
+          ],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M002.fits",
+              "state": "compatible",
+              "reasons": [],
+              "distance": {
+                "exposure_s": "0",
+                "temperature_C": "0"
+              },
+              "score": "0"
+            },
+            {
+              "master": "sample/masters/gaps/M004.fits",
+              "state": "mismatch",
+              "reasons": [
+                {
+                  "field": "exposure_s",
+                  "test": "mismatch",
+                  "light": "60",
+                  "master": "120",
+                  "delta": "60",
+                  "tolerance": "0.1"
+                },
+                {
+                  "field": "temperature_C",
+                  "test": "mismatch",
+                  "light": "-10",
+                  "master": "-4",
+                  "delta": "6",
+                  "tolerance": "1"
+                }
+              ],
+              "distance": {
+                "exposure_s": "60",
+                "temperature_C": "6"
+              },
+              "score": null
+            }
+          ]
+        },
+        "flat": {
+          "state": "assigned",
+          "best": [
+            "sample/masters/common/M003.fits"
+          ],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M003.fits",
+              "state": "compatible",
+              "reasons": [],
+              "distance": {},
+              "score": "0"
+            },
+            {
+              "master": "sample/masters/gaps/M005.fits",
+              "state": "mismatch",
+              "reasons": [
+                {
+                  "field": "bin_y",
+                  "test": "unknown",
+                  "light": "known",
+                  "master": "absent"
+                },
+                {
+                  "field": "filter",
+                  "test": "mismatch",
+                  "light": "R",
+                  "master": "B"
+                }
+              ],
+              "distance": {},
+              "score": null
+            }
+          ]
+        },
+        "bias": {
+          "state": "assigned",
+          "best": [
+            "sample/masters/common/M001.fits"
+          ],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M001.fits",
+              "state": "compatible",
+              "reasons": [],
+              "distance": {},
+              "score": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "light": "sample/lights/night-2/L002.fit",
+      "covered": false,
+      "masters": {
+        "dark": {
+          "state": "missing",
+          "best": [],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M002.fits",
+              "state": "mismatch",
+              "reasons": [
+                {
+                  "field": "exposure_s",
+                  "test": "mismatch",
+                  "light": "120",
+                  "master": "60",
+                  "delta": "60",
+                  "tolerance": "0.1"
+                }
+              ],
+              "distance": {
+                "exposure_s": "60",
+                "temperature_C": "0"
+              },
+              "score": null
+            },
+            {
+              "master": "sample/masters/gaps/M004.fits",
+              "state": "mismatch",
+              "reasons": [
+                {
+                  "field": "temperature_C",
+                  "test": "mismatch",
+                  "light": "-10",
+                  "master": "-4",
+                  "delta": "6",
+                  "tolerance": "1"
+                }
+              ],
+              "distance": {
+                "exposure_s": "0",
+                "temperature_C": "6"
+              },
+              "score": null
+            }
+          ]
+        },
+        "flat": {
+          "state": "unknown",
+          "best": [],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M003.fits",
+              "state": "mismatch",
+              "reasons": [
+                {
+                  "field": "filter",
+                  "test": "mismatch",
+                  "light": "B",
+                  "master": "R"
+                }
+              ],
+              "distance": {},
+              "score": null
+            },
+            {
+              "master": "sample/masters/gaps/M005.fits",
+              "state": "unknown",
+              "reasons": [
+                {
+                  "field": "bin_y",
+                  "test": "unknown",
+                  "light": "known",
+                  "master": "absent"
+                }
+              ],
+              "distance": {},
+              "score": null
+            }
+          ]
+        },
+        "bias": {
+          "state": "assigned",
+          "best": [
+            "sample/masters/common/M001.fits"
+          ],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M001.fits",
+              "state": "compatible",
+              "reasons": [],
+              "distance": {},
+              "score": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "light": "sample/lights/night-2/L003.fts",
+      "covered": false,
+      "masters": {
+        "dark": {
+          "state": "missing",
+          "best": [],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M002.fits",
+              "state": "mismatch",
+              "reasons": [
+                {
+                  "field": "exposure_s",
+                  "test": "mismatch",
+                  "light": "120",
+                  "master": "60",
+                  "delta": "60",
+                  "tolerance": "0.1"
+                }
+              ],
+              "distance": {
+                "exposure_s": "60",
+                "temperature_C": "0"
+              },
+              "score": null
+            },
+            {
+              "master": "sample/masters/gaps/M004.fits",
+              "state": "mismatch",
+              "reasons": [
+                {
+                  "field": "temperature_C",
+                  "test": "mismatch",
+                  "light": "-10",
+                  "master": "-4",
+                  "delta": "6",
+                  "tolerance": "1"
+                }
+              ],
+              "distance": {
+                "exposure_s": "0",
+                "temperature_C": "6"
+              },
+              "score": null
+            }
+          ]
+        },
+        "flat": {
+          "state": "unknown",
+          "best": [],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M003.fits",
+              "state": "mismatch",
+              "reasons": [
+                {
+                  "field": "filter",
+                  "test": "mismatch",
+                  "light": "B",
+                  "master": "R"
+                }
+              ],
+              "distance": {},
+              "score": null
+            },
+            {
+              "master": "sample/masters/gaps/M005.fits",
+              "state": "unknown",
+              "reasons": [
+                {
+                  "field": "bin_y",
+                  "test": "unknown",
+                  "light": "known",
+                  "master": "absent"
+                }
+              ],
+              "distance": {},
+              "score": null
+            }
+          ]
+        },
+        "bias": {
+          "state": "assigned",
+          "best": [
+            "sample/masters/common/M001.fits"
+          ],
+          "candidates": [
+            {
+              "master": "sample/masters/common/M001.fits",
+              "state": "compatible",
+              "reasons": [],
+              "distance": {},
+              "score": "0"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "needs": [
+    {
+      "kind": "dark",
+      "target": {
+        "detector": "CCD-A/West",
+        "width": "48",
+        "height": "32",
+        "bin_x": "1",
+        "bin_y": "1",
+        "gain": "100",
+        "offset": "20",
+        "exposure_s": "120",
+        "temperature_C": "-10"
+      },
+      "lights": [
+        "sample/lights/night-2/L002.fit",
+        "sample/lights/night-2/L003.fts"
+      ],
+      "inspect_masters": []
+    },
+    {
+      "kind": "flat",
+      "target": {
+        "detector": "CCD-A/West",
+        "width": "48",
+        "height": "32",
+        "bin_x": "1",
+        "bin_y": "1",
+        "gain": "100",
+        "offset": "20",
+        "filter": "B",
+        "train": "RC8/reducer A"
+      },
+      "lights": [
+        "sample/lights/night-2/L002.fit",
+        "sample/lights/night-2/L003.fts"
+      ],
+      "inspect_masters": [
+        "sample/masters/gaps/M005.fits"
+      ]
+    }
+  ],
+  "inspect_lights": [],
+  "input_problems": [],
+  "inventory": [
+    {
+      "path": "sample/lights/night-1/L001.fits",
+      "role": "lights",
+      "kind": "light",
+      "facts": {
+        "kind": {
+          "state": "known",
+          "value": "light",
+          "observations": [
+            {
+              "card": "IMAGETYP",
+              "raw": "LIGHT FRAME",
+              "normalized": "light"
+            }
+          ]
+        },
+        "detector": {
+          "state": "known",
+          "value": "CCD-A/West",
+          "observations": [
+            {
+              "card": "INSTRUME",
+              "raw": "CCD-A/West",
+              "normalized": "CCD-A/West"
+            }
+          ]
+        },
+        "bin_x": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "XBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "bin_y": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "YBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "gain": {
+          "state": "known",
+          "value": "100",
+          "observations": [
+            {
+              "card": "GAIN",
+              "raw": "100",
+              "normalized": "100"
+            }
+          ]
+        },
+        "offset": {
+          "state": "known",
+          "value": "20",
+          "observations": [
+            {
+              "card": "OFFSET",
+              "raw": "20",
+              "normalized": "20"
+            }
+          ]
+        },
+        "filter": {
+          "state": "known",
+          "value": "R",
+          "observations": [
+            {
+              "card": "FILTER",
+              "raw": "Red",
+              "normalized": "R"
+            }
+          ]
+        },
+        "train": {
+          "state": "known",
+          "value": "RC8/reducer A",
+          "observations": [
+            {
+              "card": "OPTTRAIN",
+              "raw": "RC8/reducer A",
+              "normalized": "RC8/reducer A"
+            }
+          ]
+        },
+        "exposure_s": {
+          "state": "known",
+          "value": "60",
+          "observations": [
+            {
+              "card": "EXPTIME",
+              "raw": "60",
+              "normalized": "60"
+            }
+          ]
+        },
+        "temperature_C": {
+          "state": "known",
+          "value": "-10",
+          "observations": [
+            {
+              "card": "CCD-TEMP",
+              "raw": "-10.0",
+              "normalized": "-10"
+            }
+          ]
+        },
+        "width": {
+          "state": "known",
+          "value": "48",
+          "observations": [
+            {
+              "card": "NAXIS1",
+              "raw": "48",
+              "normalized": "48"
+            }
+          ]
+        },
+        "height": {
+          "state": "known",
+          "value": "32",
+          "observations": [
+            {
+              "card": "NAXIS2",
+              "raw": "32",
+              "normalized": "32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/lights/night-2/L002.fit",
+      "role": "lights",
+      "kind": "light",
+      "facts": {
+        "kind": {
+          "state": "known",
+          "value": "light",
+          "observations": [
+            {
+              "card": "IMAGETYP",
+              "raw": "LIGHT FRAME",
+              "normalized": "light"
+            }
+          ]
+        },
+        "detector": {
+          "state": "known",
+          "value": "CCD-A/West",
+          "observations": [
+            {
+              "card": "INSTRUME",
+              "raw": "CCD-A/West",
+              "normalized": "CCD-A/West"
+            }
+          ]
+        },
+        "bin_x": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "XBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "bin_y": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "YBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "gain": {
+          "state": "known",
+          "value": "100",
+          "observations": [
+            {
+              "card": "GAIN",
+              "raw": "100",
+              "normalized": "100"
+            }
+          ]
+        },
+        "offset": {
+          "state": "known",
+          "value": "20",
+          "observations": [
+            {
+              "card": "OFFSET",
+              "raw": "20",
+              "normalized": "20"
+            }
+          ]
+        },
+        "filter": {
+          "state": "known",
+          "value": "B",
+          "observations": [
+            {
+              "card": "FILTER",
+              "raw": "Blue",
+              "normalized": "B"
+            }
+          ]
+        },
+        "train": {
+          "state": "known",
+          "value": "RC8/reducer A",
+          "observations": [
+            {
+              "card": "OPTTRAIN",
+              "raw": "RC8/reducer A",
+              "normalized": "RC8/reducer A"
+            }
+          ]
+        },
+        "exposure_s": {
+          "state": "known",
+          "value": "120",
+          "observations": [
+            {
+              "card": "EXPTIME",
+              "raw": "120",
+              "normalized": "120"
+            }
+          ]
+        },
+        "temperature_C": {
+          "state": "known",
+          "value": "-10",
+          "observations": [
+            {
+              "card": "CCD-TEMP",
+              "raw": "-10.0",
+              "normalized": "-10"
+            }
+          ]
+        },
+        "width": {
+          "state": "known",
+          "value": "48",
+          "observations": [
+            {
+              "card": "NAXIS1",
+              "raw": "48",
+              "normalized": "48"
+            }
+          ]
+        },
+        "height": {
+          "state": "known",
+          "value": "32",
+          "observations": [
+            {
+              "card": "NAXIS2",
+              "raw": "32",
+              "normalized": "32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/lights/night-2/L003.fts",
+      "role": "lights",
+      "kind": "light",
+      "facts": {
+        "kind": {
+          "state": "known",
+          "value": "light",
+          "observations": [
+            {
+              "card": "IMAGETYP",
+              "raw": "LIGHT FRAME",
+              "normalized": "light"
+            }
+          ]
+        },
+        "detector": {
+          "state": "known",
+          "value": "CCD-A/West",
+          "observations": [
+            {
+              "card": "CAMERA",
+              "raw": "CCD-A/West",
+              "normalized": "CCD-A/West"
+            }
+          ]
+        },
+        "bin_x": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "XBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "bin_y": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "YBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "gain": {
+          "state": "known",
+          "value": "100",
+          "observations": [
+            {
+              "card": "GAIN",
+              "raw": "100",
+              "normalized": "100"
+            }
+          ]
+        },
+        "offset": {
+          "state": "known",
+          "value": "20",
+          "observations": [
+            {
+              "card": "OFFSET",
+              "raw": "20",
+              "normalized": "20"
+            }
+          ]
+        },
+        "filter": {
+          "state": "known",
+          "value": "B",
+          "observations": [
+            {
+              "card": "FILTER",
+              "raw": "B",
+              "normalized": "B"
+            }
+          ]
+        },
+        "train": {
+          "state": "known",
+          "value": "RC8/reducer A",
+          "observations": [
+            {
+              "card": "OPTTRAIN",
+              "raw": "RC8/reducer A",
+              "normalized": "RC8/reducer A"
+            }
+          ]
+        },
+        "exposure_s": {
+          "state": "known",
+          "value": "120",
+          "observations": [
+            {
+              "card": "EXPTIME",
+              "raw": "120",
+              "normalized": "120"
+            }
+          ]
+        },
+        "temperature_C": {
+          "state": "known",
+          "value": "-10",
+          "observations": [
+            {
+              "card": "CCD-TEMP",
+              "raw": "-10.0",
+              "normalized": "-10"
+            }
+          ]
+        },
+        "width": {
+          "state": "known",
+          "value": "48",
+          "observations": [
+            {
+              "card": "NAXIS1",
+              "raw": "48",
+              "normalized": "48"
+            }
+          ]
+        },
+        "height": {
+          "state": "known",
+          "value": "32",
+          "observations": [
+            {
+              "card": "NAXIS2",
+              "raw": "32",
+              "normalized": "32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/masters/common/M001.fits",
+      "role": "masters",
+      "kind": "bias",
+      "facts": {
+        "kind": {
+          "state": "known",
+          "value": "bias",
+          "observations": [
+            {
+              "card": "IMAGETYP",
+              "raw": "MASTER BIAS",
+              "normalized": "bias"
+            }
+          ]
+        },
+        "detector": {
+          "state": "known",
+          "value": "CCD-A/West",
+          "observations": [
+            {
+              "card": "INSTRUME",
+              "raw": "CCD-A/West",
+              "normalized": "CCD-A/West"
+            }
+          ]
+        },
+        "bin_x": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "XBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "bin_y": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "YBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "gain": {
+          "state": "known",
+          "value": "100",
+          "observations": [
+            {
+              "card": "GAIN",
+              "raw": "100",
+              "normalized": "100"
+            }
+          ]
+        },
+        "offset": {
+          "state": "known",
+          "value": "20",
+          "observations": [
+            {
+              "card": "OFFSET",
+              "raw": "20",
+              "normalized": "20"
+            }
+          ]
+        },
+        "filter": {
+          "state": "absent",
+          "value": null,
+          "observations": []
+        },
+        "train": {
+          "state": "known",
+          "value": "RC8/reducer A",
+          "observations": [
+            {
+              "card": "OPTTRAIN",
+              "raw": "RC8/reducer A",
+              "normalized": "RC8/reducer A"
+            }
+          ]
+        },
+        "exposure_s": {
+          "state": "known",
+          "value": "0",
+          "observations": [
+            {
+              "card": "EXPTIME",
+              "raw": "0",
+              "normalized": "0"
+            }
+          ]
+        },
+        "temperature_C": {
+          "state": "known",
+          "value": "-10",
+          "observations": [
+            {
+              "card": "CCD-TEMP",
+              "raw": "-10.0",
+              "normalized": "-10"
+            }
+          ]
+        },
+        "width": {
+          "state": "known",
+          "value": "48",
+          "observations": [
+            {
+              "card": "NAXIS1",
+              "raw": "48",
+              "normalized": "48"
+            }
+          ]
+        },
+        "height": {
+          "state": "known",
+          "value": "32",
+          "observations": [
+            {
+              "card": "NAXIS2",
+              "raw": "32",
+              "normalized": "32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/masters/common/M002.fits",
+      "role": "masters",
+      "kind": "dark",
+      "facts": {
+        "kind": {
+          "state": "known",
+          "value": "dark",
+          "observations": [
+            {
+              "card": "IMAGETYP",
+              "raw": "MASTER DARK",
+              "normalized": "dark"
+            }
+          ]
+        },
+        "detector": {
+          "state": "known",
+          "value": "CCD-A/West",
+          "observations": [
+            {
+              "card": "INSTRUME",
+              "raw": "CCD-A/West",
+              "normalized": "CCD-A/West"
+            }
+          ]
+        },
+        "bin_x": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "XBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "bin_y": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "YBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "gain": {
+          "state": "known",
+          "value": "100",
+          "observations": [
+            {
+              "card": "GAIN",
+              "raw": "100",
+              "normalized": "100"
+            }
+          ]
+        },
+        "offset": {
+          "state": "known",
+          "value": "20",
+          "observations": [
+            {
+              "card": "OFFSET",
+              "raw": "20",
+              "normalized": "20"
+            }
+          ]
+        },
+        "filter": {
+          "state": "absent",
+          "value": null,
+          "observations": []
+        },
+        "train": {
+          "state": "known",
+          "value": "RC8/reducer A",
+          "observations": [
+            {
+              "card": "OPTTRAIN",
+              "raw": "RC8/reducer A",
+              "normalized": "RC8/reducer A"
+            }
+          ]
+        },
+        "exposure_s": {
+          "state": "known",
+          "value": "60",
+          "observations": [
+            {
+              "card": "EXPTIME",
+              "raw": "60",
+              "normalized": "60"
+            }
+          ]
+        },
+        "temperature_C": {
+          "state": "known",
+          "value": "-10",
+          "observations": [
+            {
+              "card": "CCD-TEMP",
+              "raw": "-10.0",
+              "normalized": "-10"
+            }
+          ]
+        },
+        "width": {
+          "state": "known",
+          "value": "48",
+          "observations": [
+            {
+              "card": "NAXIS1",
+              "raw": "48",
+              "normalized": "48"
+            }
+          ]
+        },
+        "height": {
+          "state": "known",
+          "value": "32",
+          "observations": [
+            {
+              "card": "NAXIS2",
+              "raw": "32",
+              "normalized": "32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/masters/common/M003.fits",
+      "role": "masters",
+      "kind": "flat",
+      "facts": {
+        "kind": {
+          "state": "known",
+          "value": "flat",
+          "observations": [
+            {
+              "card": "IMAGETYP",
+              "raw": "MASTER FLAT",
+              "normalized": "flat"
+            }
+          ]
+        },
+        "detector": {
+          "state": "known",
+          "value": "CCD-A/West",
+          "observations": [
+            {
+              "card": "INSTRUME",
+              "raw": "CCD-A/West",
+              "normalized": "CCD-A/West"
+            }
+          ]
+        },
+        "bin_x": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "XBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "bin_y": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "YBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "gain": {
+          "state": "known",
+          "value": "100",
+          "observations": [
+            {
+              "card": "GAIN",
+              "raw": "100",
+              "normalized": "100"
+            }
+          ]
+        },
+        "offset": {
+          "state": "known",
+          "value": "20",
+          "observations": [
+            {
+              "card": "OFFSET",
+              "raw": "20",
+              "normalized": "20"
+            }
+          ]
+        },
+        "filter": {
+          "state": "known",
+          "value": "R",
+          "observations": [
+            {
+              "card": "FILTER",
+              "raw": "R",
+              "normalized": "R"
+            }
+          ]
+        },
+        "train": {
+          "state": "known",
+          "value": "RC8/reducer A",
+          "observations": [
+            {
+              "card": "OPTTRAIN",
+              "raw": "RC8/reducer A",
+              "normalized": "RC8/reducer A"
+            }
+          ]
+        },
+        "exposure_s": {
+          "state": "known",
+          "value": "1.5",
+          "observations": [
+            {
+              "card": "EXPTIME",
+              "raw": "1.5",
+              "normalized": "1.5"
+            }
+          ]
+        },
+        "temperature_C": {
+          "state": "known",
+          "value": "-10",
+          "observations": [
+            {
+              "card": "CCD-TEMP",
+              "raw": "-10.0",
+              "normalized": "-10"
+            }
+          ]
+        },
+        "width": {
+          "state": "known",
+          "value": "48",
+          "observations": [
+            {
+              "card": "NAXIS1",
+              "raw": "48",
+              "normalized": "48"
+            }
+          ]
+        },
+        "height": {
+          "state": "known",
+          "value": "32",
+          "observations": [
+            {
+              "card": "NAXIS2",
+              "raw": "32",
+              "normalized": "32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/masters/gaps/M004.fits",
+      "role": "masters",
+      "kind": "dark",
+      "facts": {
+        "kind": {
+          "state": "known",
+          "value": "dark",
+          "observations": [
+            {
+              "card": "IMAGETYP",
+              "raw": "MASTER DARK",
+              "normalized": "dark"
+            }
+          ]
+        },
+        "detector": {
+          "state": "known",
+          "value": "CCD-A/West",
+          "observations": [
+            {
+              "card": "INSTRUME",
+              "raw": "CCD-A/West",
+              "normalized": "CCD-A/West"
+            }
+          ]
+        },
+        "bin_x": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "XBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "bin_y": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "YBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "gain": {
+          "state": "known",
+          "value": "100",
+          "observations": [
+            {
+              "card": "GAIN",
+              "raw": "100",
+              "normalized": "100"
+            }
+          ]
+        },
+        "offset": {
+          "state": "known",
+          "value": "20",
+          "observations": [
+            {
+              "card": "OFFSET",
+              "raw": "20",
+              "normalized": "20"
+            }
+          ]
+        },
+        "filter": {
+          "state": "absent",
+          "value": null,
+          "observations": []
+        },
+        "train": {
+          "state": "known",
+          "value": "RC8/reducer A",
+          "observations": [
+            {
+              "card": "OPTTRAIN",
+              "raw": "RC8/reducer A",
+              "normalized": "RC8/reducer A"
+            }
+          ]
+        },
+        "exposure_s": {
+          "state": "known",
+          "value": "120",
+          "observations": [
+            {
+              "card": "EXPTIME",
+              "raw": "120",
+              "normalized": "120"
+            }
+          ]
+        },
+        "temperature_C": {
+          "state": "known",
+          "value": "-4",
+          "observations": [
+            {
+              "card": "CCD-TEMP",
+              "raw": "-4",
+              "normalized": "-4"
+            }
+          ]
+        },
+        "width": {
+          "state": "known",
+          "value": "48",
+          "observations": [
+            {
+              "card": "NAXIS1",
+              "raw": "48",
+              "normalized": "48"
+            }
+          ]
+        },
+        "height": {
+          "state": "known",
+          "value": "32",
+          "observations": [
+            {
+              "card": "NAXIS2",
+              "raw": "32",
+              "normalized": "32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/masters/gaps/M005.fits",
+      "role": "masters",
+      "kind": "flat",
+      "facts": {
+        "kind": {
+          "state": "known",
+          "value": "flat",
+          "observations": [
+            {
+              "card": "IMAGETYP",
+              "raw": "MASTER FLAT",
+              "normalized": "flat"
+            }
+          ]
+        },
+        "detector": {
+          "state": "known",
+          "value": "CCD-A/West",
+          "observations": [
+            {
+              "card": "INSTRUME",
+              "raw": "CCD-A/West",
+              "normalized": "CCD-A/West"
+            }
+          ]
+        },
+        "bin_x": {
+          "state": "known",
+          "value": "1",
+          "observations": [
+            {
+              "card": "XBINNING",
+              "raw": "1",
+              "normalized": "1"
+            }
+          ]
+        },
+        "bin_y": {
+          "state": "absent",
+          "value": null,
+          "observations": []
+        },
+        "gain": {
+          "state": "known",
+          "value": "100",
+          "observations": [
+            {
+              "card": "GAIN",
+              "raw": "100",
+              "normalized": "100"
+            }
+          ]
+        },
+        "offset": {
+          "state": "known",
+          "value": "20",
+          "observations": [
+            {
+              "card": "OFFSET",
+              "raw": "20",
+              "normalized": "20"
+            }
+          ]
+        },
+        "filter": {
+          "state": "known",
+          "value": "B",
+          "observations": [
+            {
+              "card": "FILTER",
+              "raw": "B",
+              "normalized": "B"
+            }
+          ]
+        },
+        "train": {
+          "state": "known",
+          "value": "RC8/reducer A",
+          "observations": [
+            {
+              "card": "OPTTRAIN",
+              "raw": "RC8/reducer A",
+              "normalized": "RC8/reducer A"
+            }
+          ]
+        },
+        "exposure_s": {
+          "state": "known",
+          "value": "2.4",
+          "observations": [
+            {
+              "card": "EXPTIME",
+              "raw": "2.4",
+              "normalized": "2.4"
+            }
+          ]
+        },
+        "temperature_C": {
+          "state": "known",
+          "value": "-10",
+          "observations": [
+            {
+              "card": "CCD-TEMP",
+              "raw": "-10.0",
+              "normalized": "-10"
+            }
+          ]
+        },
+        "width": {
+          "state": "known",
+          "value": "48",
+          "observations": [
+            {
+              "card": "NAXIS1",
+              "raw": "48",
+              "normalized": "48"
+            }
+          ]
+        },
+        "height": {
+          "state": "known",
+          "value": "32",
+          "observations": [
+            {
+              "card": "NAXIS2",
+              "raw": "32",
+              "normalized": "32"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

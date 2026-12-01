@@ -1,0 +1,154 @@
+V3 independent methods review a93e6c P02 • ba1cfdb0518f93a053353281649110ea3180b521
+$ cd /tmp/a93e6c-rmethods-final-snapshot/cellar-heat--a93e6c--p02
+$ OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -B /tmp/a93e6c-rmethods-final-p02.py
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] scipy 1.17.0 numpy 2.3.5
+18 preregistered plus 15 off-grid asymmetric/random material cases; max analytic vs collocation relative error 4.962587506109989e-12
+FV73 film reversal maximum relative discrepancy 2.720158330771549e-15 FV1 vs 2R1C 3.725515182777631e-16
+Independent dual-tolerance count 6 / 18
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--ro', '0', '--ri', '.25', '--period', '13', '--thickness', '.11', '--cells', '1'] status= 0 Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.11 m | Period 13 h | U 2.4828 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum        1.7679    0.71205     2.2303             0.000      0.0000
+2R1C             1.4553    0.58616     1.9542           -17.681     -0.2761
+FV(1)            1.4553    0.58616     1.9542           -17.681     -0.2761
+FV storage balance residual 0.00e+00; lag refers to a single cycle.
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--cells', '0'] status= 2 usage: case.py [-h] [--thickness THICKNESS] [--period PERIOD]
+               [--conductivity CONDUCTIVITY] [--capacity CAPACITY] [--ro RO]
+               [--ri RI] [--amplitude AMPLITUDE] [--cells CELLS]
+               [--flux-resolution FLUX_RESOLUTION]
+case.py: error: Choose an integer grid size between 1 and 4096.
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--period', '0'] status= 2 usage: case.py [-h] [--thickness THICKNESS] [--period PERIOD]
+               [--conductivity CONDUCTIVITY] [--capacity CAPACITY] [--ro RO]
+               [--ri RI] [--amplitude AMPLITUDE] [--cells CELLS]
+               [--flux-resolution FLUX_RESOLUTION]
+case.py: error: Period in hours must be finite and positive.
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--period', '1e308'] status= 2 usage: case.py [-h] [--thickness THICKNESS] [--period PERIOD]
+               [--conductivity CONDUCTIVITY] [--capacity CAPACITY] [--ro RO]
+               [--ri RI] [--amplitude AMPLITUDE] [--cells CELLS]
+               [--flux-resolution FLUX_RESOLUTION]
+case.py: error: Supported period (h) range: [0.0166667, 876600].
+low-frequency lag from Taylor expansion 6.635999999999999
+period 10000000000.0 omega 1.7453292519943296e-13 analytic lag h 6.635999999999999
+period 1e+100 omega 1.7453292519943295e-103 analytic lag h 6.635999999999998
+period 1e+300 omega 1.7453292519943294e-303 analytic lag h 6.635999999999999
+period 1e+308 omega 1.7453292519943e-311 analytic lag h 6.6359999999997115
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-B', 'study.py', '--out', '/tmp/tmpun8sf15u'] Rows read back: 144. Cases: 18. FV rows: 108.
+128-cell maximum complex relative error: 0.200529%.
+128-cell maximum lag error / period: 0.021403%.
+Fine-grid failures: 0. Maximum energy-balance residual: 2.716e-15.
+Order for 0.18 m / 24 h / air films, 32→64 and 64→128: 1.99953, 1.99988.
+2R1C cases within joint 10% amplitude and 2%-of-period peak tolerance: 6 / 18.
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-B', 'diagnostics.py', '--out', '/tmp/tmpun8sf15u'] Read back 25 teaching thresholds and 164 frequency samples.
+Modal product: 1024 eigenvalues; max phase interval width 0.000183596 rad; max log-attenuation interval width 1.4424e-06.
+Shortest period 0.5 h: folded 0.545959 cycles, continued 3.545959 cycles.
+all 25 threshold cells matched independent collocation
+55-digit matrix exponential: periods 164 max cycle difference 4.440892098500626e-16 smallest margin in angle/decay bracket 9.421716878899034e-17 final cycles 3.545958612351096
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--thickness', '.36', '--period', '.5', '--flux-resolution', '.001'] Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.36 m | Period 0.5 h | U 1.4925 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum    1.4847e-09    0.00000     0.2730             0.000      0.0000
+2R1C          0.0047759    0.00320     0.1247     321670762.783     -0.1482
+FV(64)        1.202e-09    0.00000     0.2543           -19.039     -0.0187
+Reference amplitude 1.48471e-09 W/m² is below the specified resolution 0.001 W/m²; peak timing is unresolved at that resolution.
+FV storage balance residual 6.21e-16; lag refers to a single cycle.
+
+80-digit circuit matrix power Wall(thickness=0.0001, conductivity=1000, capacity=1000.0, outside_film=10, inside_film=10) 876600 4096 relative FV error 5.287437181214494e-14 balance 1.407599616492823e-16
+80-digit circuit matrix power Wall(thickness=0.0001, conductivity=1000, capacity=100000000.0, outside_film=10, inside_film=0) 0.016666666666666666 128 relative FV error 8.326672885855731e-16 balance 7.756228388682791e-16
+80-digit circuit matrix power Wall(thickness=0.06, conductivity=0.001, capacity=1000.0, outside_film=0, inside_film=10) 25 17 relative FV error 6.079612703889675e-16 balance 5.602427808767394e-16
+
+exit=0
+
+===== SELF-CONTAINED PROBE (save as probe.py and run in snapshot project) =====
+import cmath, math, os, platform, random, subprocess, sys
+import numpy as np
+import scipy
+from scipy.integrate import solve_bvp
+sys.path.insert(0,os.getcwd())
+from conduction import Wall, finite_volume, exact, one_capacity, frequency
+print(platform.platform(),sys.version,'scipy',scipy.__version__,'numpy',np.__version__)
+# Solve real and imaginary parts with a simultaneous adaptive collocation BVP.
+# No analytic transfer matrix, single-ended ODE integration or FV recurrence here.
+def collocation(w, omega):
+    def fun(x,y):
+        u,v,p,q=y
+        return np.array([-p/w.conductivity,-q/w.conductivity,omega*w.capacity*v,-omega*w.capacity*u])
+    def bc(a,b):
+        return [a[0]+w.outside_film*a[2]-1,a[1]+w.outside_film*a[3],
+                b[0]-w.inside_film*b[2],b[1]-w.inside_film*b[3]]
+    x=np.linspace(0,w.thickness,25);z=solve_bvp(fun,bc,x,np.zeros((4,25)),tol=1e-9,max_nodes=10000)
+    assert z.success
+    return complex(*z.y[2:,-1])
+worst=0; mirror=0;n1err=0;passed=0;primary=0; rng=random.Random(9283)
+rows=[(Wall(l,outside_film=o,inside_film=i),p) for o,i in [(0,0),(.04,.13)] for l in (.06,.18,.36) for p in (6,24,168)]
+for j in range(15):
+    rows.append((Wall(rng.uniform(.03,.28),rng.uniform(.5,1.5),rng.uniform(6e5,1.5e6),
+                    0 if j%2 else rng.uniform(.02,.19), 0 if j%3 else rng.uniform(.01,.12)),rng.uniform(9,90)))
+for idx,(w,p) in enumerate(rows):
+    om=frequency(p); ref=collocation(w,om); f=exact(w,om); g=one_capacity(w,om)
+    worst=max(worst,abs(f-ref)/abs(ref))
+    mirrored=Wall(w.thickness,w.conductivity,w.capacity,w.inside_film,w.outside_film)
+    mirror=max(mirror,abs(finite_volume(w,om,73).indoor_flux-finite_volume(mirrored,om,73).indoor_flux)/abs(ref))
+    n1err=max(n1err,abs(finite_volume(w,om,1).indoor_flux-g)/abs(g))
+    if idx<18:
+        primary+=1
+        passed+=abs(abs(g)-abs(ref))/abs(ref)<=.10 and abs(cmath.phase(g/ref))/(2*math.pi)<=.02
+print('18 preregistered plus 15 off-grid asymmetric/random material cases; max analytic vs collocation relative error',worst)
+print('FV73 film reversal maximum relative discrepancy',mirror,'FV1 vs 2R1C',n1err)
+print('Independent dual-tolerance count',passed,'/',primary)
+assert worst<1e-7 and mirror<1e-9 and n1err<1e-12 and passed==6
+for opts in [('--ro','0','--ri','.25','--period','13','--thickness','.11','--cells','1'),('--cells','0'),('--period','0'),('--period','1e308')]:
+    cmd=[sys.executable,'case.py',*opts];p=subprocess.run(cmd,capture_output=True,text=True)
+    print(cmd,'status=',p.returncode,(p.stdout+p.stderr).strip())
+from conduction import lag_hours
+w=Wall(); L=w.thickness; k=w.conductivity; c=w.capacity; ro=w.outside_film; ri=w.inside_film
+asymptotic=(c*L**3/(6*k**2)+c*L**2*(ro+ri)/(2*k)+c*L*ro*ri)*w.steady_gain/3600
+print('low-frequency lag from Taylor expansion',asymptotic)
+for period in (1e10,1e100,1e300,1e308):
+    omega=frequency(period)
+    print('period',period,'omega',omega,'analytic lag h',lag_hours(exact(w,omega),period))
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import csv,mpmath as mp
+mp.mp.dps=55
+with TemporaryDirectory() as dest:
+    for name in ('study.py','diagnostics.py'):
+        cmd=[sys.executable,'-B',name,'--out',dest]; print(cmd,subprocess.check_output(cmd,text=True).strip())
+    def rowsfor(name):return list(csv.DictReader((Path(dest)/name).open()))
+    resp=rowsfor('responses.csv'); senses=rowsfor('thresholds.csv')
+    for r in senses:
+        amp=float(r['amplitude_limit_pct']); frac=float(r['phase_limit_pct_period'])/100
+        good=0
+        for j,(wall,p) in enumerate(rows[:18]):
+            gain=one_capacity(wall,frequency(p)); reference=collocation(wall,frequency(p))
+            good+=abs(abs(gain/reference)-1)<=amp/100 and abs(cmath.phase(gain/reference)/math.tau)<=frac
+        assert good==int(r['joint_pass'])
+    print('all 25 threshold cells matched independent collocation')
+    sweep=rowsfor('phase-sweep.csv');ang=0;diff=0;min_margin=float('inf')
+    for r in sweep:
+        p=mp.mpf(r['period_h']);om=2*mp.pi/(p*3600);L=mp.mpf('.36')
+        # State at outer surface propagated to inner by a general matrix exponential.
+        M=mp.expm(L*mp.matrix([[0,-1/mp.mpf('.72')],[-1j*om*1512000,0]]))
+        # Use outer boundary T=1-.04*q and inner boundary T=.13*q.
+        b=mp.mpf('.13'); a=mp.mpf('.04')
+        q0=-(M[0,0]-b*M[1,0])/(M[0,1]-a*M[0,0]-b*(M[1,1]-a*M[1,0]))
+        q=M[1,0]*(1-a*q0)+M[1,1]*q0
+        principal=float(-mp.arg(q)/(2*mp.pi)); trueangle=(principal+round(ang-principal));ang=trueangle
+        diff=max(diff,abs(ang-float(r['continued_cycles'])))
+        theta=ang*2*math.pi; decay=float(mp.log(1/(mp.mpf('.04')+L/mp.mpf('.72')+mp.mpf('.13'))/abs(q)))
+        min_margin=min(min_margin,theta-float(r['phase_lo_rad']),float(r['phase_hi_rad'])-theta,
+                       decay-float(r['log_decay_lo']),float(r['log_decay_hi'])-decay)
+    print('55-digit matrix exponential: periods',len(sweep),'max cycle difference',diff,
+          'smallest margin in angle/decay bracket',min_margin,'final cycles',ang)
+    assert diff<1e-11 and min_margin>=-1e-11
+cmd=[sys.executable,'case.py','--thickness','.36','--period','.5','--flux-resolution','.001']
+out=subprocess.check_output(cmd,text=True);print(cmd,out);assert 'unresolved' in out
+mp.mp.dps=80
+for w,p,cells in [(Wall(.0001,1000,1e3,10,10),876600,4096),(Wall(.0001,1000,1e8,10,0),1/60,128),(Wall(.06,.001,1e3,0,10),25,17)]:
+    r=mp.mpf(w.thickness)/(w.conductivity*cells)
+    mid=mp.j*(2*mp.pi/(p*3600))*w.thickness*w.capacity/cells
+    resistor=lambda r:mp.matrix([[1,r],[0,1]])
+    m=resistor(w.outside_film)*(resistor(r/2)*mp.matrix([[1,0],[mid,1]])*resistor(r/2))**cells*resistor(w.inside_film)
+    ref=complex(1/m[0,1]); actual=finite_volume(w,frequency(p),cells)
+    dr=abs(ref-actual.indoor_flux)/abs(ref)
+    print('80-digit circuit matrix power',w,p,cells,'relative FV error',dr,'balance',actual.balance_residual)
+    assert dr<1e-11 and actual.balance_residual<1e-11

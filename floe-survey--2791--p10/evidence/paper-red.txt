@@ -1,0 +1,20 @@
+======================================================================
+FAIL: test_bundle (test_paper.PaperTests.test_bundle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_paper.py", line 22, in test_bundle
+    self.assertIsNotNone(importlib.util.find_spec("paper"), "A4 generator missing")
+AssertionError: unexpectedly None : A4 generator missing
+
+======================================================================
+FAIL: test_printed_gameplay_matches_seed_and_trace (test_paper.PaperTests.test_printed_gameplay_matches_seed_and_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_paper.py", line 6, in test_printed_gameplay_matches_seed_and_trace
+    self.assertIsNotNone(importlib.util.find_spec("paper"), "A4 generator missing")
+AssertionError: unexpectedly None : A4 generator missing
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P03",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "title": "差值溪流 · delta-rill",
+  "category": "G",
+  "directory": "delta-rill--fen--p03",
+  "purpose": "数据压缩研究者",
+  "core_mechanism": "按块 Rice 商余数编码与逐差值 LEB128 对照",
+  "inputs_outputs": "时间戳 → 可逆码流和配对统计",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "0c6b7d8",
+  "run": "python3 experiment.py --out results",
+  "demo": "evidence/summary.csv",
+  "exploratory": true
+}

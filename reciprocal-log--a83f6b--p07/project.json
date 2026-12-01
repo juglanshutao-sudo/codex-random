@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P07",
+  "slot": "P07",
+  "name": "Reciprocal Log",
+  "category": "C",
+  "purpose": "业余无线电练习赛组织者交叉核对双方提交的联络日志",
+  "main_user_action": "读入多个 Cabrillo 日志，逐条定位缺失或交换值不符的对台记录",
+  "core_mechanism": "按双方呼号、频段和时间容差构造候选，互证收发交换并隔离重复、缺失和歧义",
+  "inputs_outputs": "本地练习赛日志 → 双向配对清单与可追溯异议",
+  "path": "reciprocal-log--a83f6b--p07",
+  "owner": "/root/p07",
+  "exploratory": false,
+  "status": "V1 待独立审查",
+  "acceptance": "pending",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "3f23f189-2e7d-4e27-a779-71dfcb2fe7c5",
+  "versions": {
+    "v1": "0954168b10290c5b62bedcb3c88bef6445004402"
+  },
+  "version": "0954168b10290c5b62bedcb3c88bef6445004402",
+  "demo": "evidence/demo.txt",
+  "source": "README.md",
+  "run": "python3 reciprocal.py examples/A.log examples/B.log examples/C.log"
+}

@@ -1,0 +1,17 @@
+{
+  "project_id": "20261201-fen-781d-P10",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "purpose": "桌游玩家",
+  "core_mechanism": "共享报价池、过牌累积、不同可兑现颜色和对手有限储备",
+  "inputs_outputs": "动作与局面 → 结算、复盘和电脑对局",
+  "title": "Button Escrow · 纽扣寄售桌",
+  "directory": "button-escrow--fen--p10",
+  "category": "B",
+  "version": "V3",
+  "status": "独立审查中",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "exploratory": false
+}

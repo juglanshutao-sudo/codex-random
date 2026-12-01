@@ -1,0 +1,37 @@
+{
+  "thresholds": [
+    {
+      "pulse_level": 3,
+      "loss": "squared",
+      "first_tested_majority": 1
+    },
+    {
+      "pulse_level": 3,
+      "loss": "capped",
+      "first_tested_majority": 4
+    },
+    {
+      "pulse_level": 5,
+      "loss": "squared",
+      "first_tested_majority": 1
+    },
+    {
+      "pulse_level": 5,
+      "loss": "capped",
+      "first_tested_majority": 4
+    }
+  ],
+  "one_sample": {
+    "squared": {
+      "mean_extra": 1.9166666666666667,
+      "step_recall": 1
+    },
+    "capped": {
+      "mean_extra": 0,
+      "step_recall": 1
+    }
+  },
+  "hypothesis_supported_on_grid": true,
+  "raw_rows": 816,
+  "independent_noise_traces": 24
+}
