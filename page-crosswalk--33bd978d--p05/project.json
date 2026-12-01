@@ -1,18 +1,39 @@
 {
   "schema_version": "1.0",
-  "project_id": "20261201-33bd978d-P05",
   "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P05",
   "slot": "P05",
-  "owner": "/root/p05",
-  "claim_sequence": 85,
-  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
-  "category": "C",
   "title": "纸电页码对照簿",
+  "name": "纸电页码对照簿",
+  "version": "V3+",
+  "category": "C",
+  "project_path": "page-crosswalk--33bd978d--p05",
+  "owner": "/root/p05",
+  "status": "研发与独立审查通过",
   "purpose": "有无障碍需求的教材读者和编辑对照纸版页码",
   "main_user_action": "按纸版页标定位电子段落并反查段落所属纸页，审查页表分歧",
   "core_mechanism": "把 EPUB page-list 与内容中的 pagebreak 按标识和文档位置匹配，构造双向索引，保留罗马数字等标签",
   "inputs_outputs": "含页标 EPUB → 双向纸电页码表及 unmatched/ambiguous 报告",
-  "project_path": "page-crosswalk--33bd978d--p05",
-  "status": "独立评审与复验中",
-  "review_candidate": "439a968"
+  "research": false,
+  "demand_evidenced": true,
+  "claim_sequence": 85,
+  "code_revision": "439a968ffa2a720ae0484e3282909f7b5204b83a",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/v3-georgia.json",
+  "stage_log": "evidence/stages.md",
+  "result": "IDPF 样书 92 对页标相符。另一教材的两个版本在全部 7 个定位点匹配相同的后续文本。图片目录名和页序提示的修正已经复验。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p06",
+      "role": "编辑工作流、实现、真实 EPUB 与边界复验",
+      "path": "reviews/P05-p06.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/v3-georgia.json": "ef24f3c45c058783420a75dd8658973a1a33e56f1bd785e7fdc395154506a849",
+    "evidence/idpf-audit.json": "63ec83ca6f61c216711562ec28c838479cf06138a44fb73112e24cb2267b16bc",
+    "evidence/v3-tests.txt": "be40fe81b7667454e26e5c279181d73b0b03fc8dfb2920a2c9bc67bcbbc53dd7"
+  }
 }
