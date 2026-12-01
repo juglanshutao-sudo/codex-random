@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="352" viewBox="0 0 650 352" role="img" aria-labelledby="title desc">
+<title id="title">Calendar bucket probes on phase-switch traces</title>
+<desc id="desc">Horizontal bars give adaptive probes divided by fixed-width-eight probes. The dashed line marks equal work.</desc>
+<style>text{font:14px system-ui,sans-serif;fill:#1c2935}.heading{font-size:21px;font-weight:650}.note{font-size:12px;fill:#40515e}</style>
+<rect width="650" height="352" fill="#fbfaf5"/>
+<text class="heading" x="20" y="32">Bucket visits after a change of pace</text>
+<text class="note" x="20" y="56">Adaptive / fixed-width 8 probes per hold · lower values mean fewer bucket visits</text>
+<path d="M516.0 74 V339" stroke="#547376" stroke-dasharray="3 3"/>
+<text x="20" y="94">N=32 · seed 11</text>
+<rect x="191" y="81" width="106.64" height="16" fill="#12796e"/>
+<text x="304.6" y="94">0.328</text>
+<text x="20" y="134">N=32 · seed 23</text>
+<rect x="191" y="121" width="91.66" height="16" fill="#12796e"/>
+<text x="289.7" y="134">0.282</text>
+<text x="20" y="174">N=32 · seed 47</text>
+<rect x="191" y="161" width="91.73" height="16" fill="#12796e"/>
+<text x="289.7" y="174">0.282</text>
+<text x="20" y="214">N=128 · seed 11</text>
+<rect x="191" y="201" width="101.22" height="16" fill="#12796e"/>
+<text x="299.2" y="214">0.311</text>
+<text x="20" y="254">N=128 · seed 23</text>
+<rect x="191" y="241" width="92.22" height="16" fill="#12796e"/>
+<text x="290.2" y="254">0.284</text>
+<text x="20" y="294">N=128 · seed 47</text>
+<rect x="191" y="281" width="89.27" height="16" fill="#12796e"/>
+<text x="287.3" y="294">0.275</text>
+</svg>
