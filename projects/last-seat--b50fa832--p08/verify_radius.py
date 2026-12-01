@@ -21,7 +21,9 @@ def feasible(population, allocation, house):
 
 def verify(names, population, report):
     house=report["house"]
-    if type(house) is not int or report["tie_rule"]!="earlier input row":
+    if not population or len(names)!=len(population) or any(type(n) is not int or n<1 for n in population):
+        raise ValueError("expected a nonempty list of positive integer populations")
+    if type(house) is not int or house<len(names) or report["tie_rule"]!="earlier input row":
         raise ValueError("unsupported house or tie rule")
     if set(report["seats"])!=set(names): raise ValueError("state roster differs")
     seats=[report["seats"][s] for s in names]
