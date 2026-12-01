@@ -7,12 +7,12 @@
 | 槽位 | 项目 | 类别 | 用户实际操作 | 已保存阶段及证据 |
 |---|---|---|---|---|
 | P01 | Passage Clock | F | 调整出生死亡链偏置与边界，观察首达条件和稀有事件误差 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/3ae7ffc96681296a21c1b6124931b1ba4f600f4b/passage-clock--fadabdc2--p01/evidence) |
-| P02 | Window Gauge | G | 改变滑窗宽度，查询分位数并回放突变后的恢复 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P02.json) |
+| P02 | Window Gauge | G | 改变滑窗宽度，查询分位数并回放突变后的恢复 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/342aaea6b1f7657dcc4d50d043e001e3a237d301/window-gauge--fadabdc2--p02/evidence) |
 | P03 | Issue Clock | G | 在同一依赖图改变延迟与资源配置，比较关键路径优先和压力感知列表调度及最优值 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/49f8ab344a167d87fcdf8bc2fb99b00b9b8d9ee0/issue-clock--fadabdc2--p03/evidence) |
-| P04 | Particle Order | F | 对同一粒子云重排，比较不同重采样方法 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P04.json) |
-| P05 | Aperture Card | C | 指定星像中心、目标孔径与天空圆环并复核每一笔背景扣除 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P05.json) |
-| P06 | Margin Anchor | C | 在文稿修订后核对旧批注还能否定位原引文，并输出可复核的重定位建议 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P06.json) |
-| P07 | Standby Book | C | 把排练提示单变成可追溯GO时间谱，比较一次手动触发或更改时长影响哪些提示 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P07.json) |
+| P04 | Particle Order | F | 对同一粒子云重排，比较不同重采样方法 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/7465b56316a845999e44e7f8dba479956fc7babb/particle-order--fadabdc2--p04/evidence) |
+| P05 | Aperture Card | C | 指定星像中心、目标孔径与天空圆环并复核每一笔背景扣除 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/5d7978e5681575eb18c6e79187935361328f5378/aperture-card--fadabdc2--p05/evidence) |
+| P06 | Margin Anchor | C | 在文稿修订后核对旧批注还能否定位原引文，并输出可复核的重定位建议 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/780b75bc7661bd816bae0e406f933ab9a59ea34a/margin-anchor--fadabdc2--p06/evidence) |
+| P07 | Standby Book | C | 把排练提示单变成可追溯GO时间谱，比较一次手动触发或更改时长影响哪些提示 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/5d7978e5681575eb18c6e79187935361328f5378/standby-book--fadabdc2--p07/evidence) |
 | P08 | Concert Page | C | 检查MusicXML移调乐器的书写音是否给出预期实音并导出逐事件核对表 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/3ae7ffc96681296a21c1b6124931b1ba4f600f4b/concert-page--fadabdc2--p08/evidence) |
 | P09 | Reedline | B | 在原创残局及整盘对弈中选择趋近或退离吃子，并决定继续连走或停手 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/f1cd3d3ebb9371205fdf10318fbbe504dbe5bac9/reedline--fadabdc2--p09/evidence) |
 | P10 | Carbon Chorus | A | 渲染一部用碳笔轨迹集体合写的短动画并可按种子再版 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P10.json) |
