@@ -1,5 +1,6 @@
 """Direct kick–drift–kick trajectories. This module has no spectral dependencies."""
-from math import cos, exp, hypot, log, sin
+from math import copysign, cos, exp, hypot, isfinite, log, sin
+from sys import float_info
 
 
 def kick_drift_kick(x, p, s):
@@ -53,7 +54,15 @@ def trajectories(omega, h1, h2, cycles, x0=1., v0=0.):
     u, w = omega*h1, omega*h2
     initial_p = v0/omega
     initial_scale = max(abs(x0), abs(initial_p))
-    if initial_scale == 0:
+    if v0 and (not isfinite(initial_p) or abs(initial_p) < float_info.min):
+        # Normalize before materializing v/omega when that ratio cannot be
+        # represented with full precision in physical coordinates.
+        log_x = log(abs(x0)) if x0 else float("-inf")
+        log_p = log(abs(v0)) - log(omega)
+        log_scale = max(log_x, log_p)
+        x = copysign(exp(log_x-log_scale), x0)
+        p = copysign(exp(log_p-log_scale), v0)
+    elif initial_scale == 0:
         x, p, log_scale = 0., 0., 0.
     else:
         x, p, log_scale = x0/initial_scale, initial_p/initial_scale, log(initial_scale)

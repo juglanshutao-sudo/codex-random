@@ -15,6 +15,16 @@ HERE = Path(__file__).resolve().parent
 
 
 class Regression(unittest.TestCase):
+    def test_extreme_velocity_scales(self):
+        for omega, velocity in [(1e90, 1e-300), (1e-90, -1e300)]:
+            with self.subTest(omega=omega, velocity=velocity):
+                rows = list(trajectories(omega, .8/omega, 1./omega, 1, 0., velocity))
+                exact = 2*math.log(abs(velocity)) - math.log(2.)
+                for row in rows:
+                    if row["cycle"] == 0 or row["scheme"] == "continuous":
+                        self.assertAlmostEqual(row["log_energy"], exact, places=10)
+                    self.assertTrue(math.isfinite(row["log_energy"]))
+
     def test_fraction_inside_band_when_float_trace_rounds_to_minus_one(self):
         u, w = Q(8, 5), Q(9, 10) + Q(1, 10**20)
         c, mode, growth, _ = floquet(u, w)
