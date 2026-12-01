@@ -6,16 +6,17 @@
       "title": "细梁锁定实验",
       "category": "F",
       "owner": "/root/p01",
-      "status": "V1 已冻结并保存到批次分支，独立评审中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": true,
       "reviews": [
+        "reviews/final.md",
         "reviews/literature.md",
         "reviews/methods-p07.md",
         "reviews/repro-root.md"
       ],
-      "tested_commit": null,
-      "source_commit": "f9e01e4f5c4550d5db1808f66a3643a218672deb",
-      "evidence": "results/sweep.csv"
+      "tested_commit": "7a2236b6f8a6f269f160ff487b861d07cd2a2441",
+      "source_commit": "7a2236b6f8a6f269f160ff487b861d07cd2a2441",
+      "evidence": "results/graded.csv"
     },
     "P02": {
       "directory": "posting-run--13021313--p02",
