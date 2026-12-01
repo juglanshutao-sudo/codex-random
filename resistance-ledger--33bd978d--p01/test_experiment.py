@@ -36,6 +36,21 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(result.fluxes, [-2, -2])
         self.assertEqual(result.temperatures, [.5])
 
+    def test_arithmetic_loss_is_scale_invariant(self):
+        for scale in (1e-150, 1, 1e150):
+            with self.subTest(scale=scale):
+                case = Case("scaled", (0,.5,1), (0,.5,1), (scale,2*scale), (1,0))
+                row = analyze(case, "arithmetic").row
+                self.assertAlmostEqual(row["predicted_excess"], 1/17)
+                self.assertAlmostEqual(row["flux_ratio"], 18/17)
+
+    def test_large_contrast_reports_flux_recovery_conditioning(self):
+        case = Case("high-k", tuple(i/8 for i in range(9)), (0,.5,1), (1e14,1), (1,0))
+        row = analyze(case, "harmonic").row
+        self.assertAlmostEqual(row["network_flux"], 2/(1+1e-14))
+        self.assertTrue(row["recovery_warning"])
+        self.assertGreater(row["recovery_discrepancy"], 1e-3)
+
     def test_model_rejects_invalid_input(self):
         for cells, layers, k, bc in [
             ((0, 0, 1), (0, 1), (1,), (1, 0)),

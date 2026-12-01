@@ -77,8 +77,12 @@ def face_resistances(case, method):
         if method == "harmonic":
             value = a/kl + b/kr
         elif method == "arithmetic":
-            value = (a+b)**2/(a*kl+b*kr)
-            deficits.append(a*b*(kl-kr)**2/(kl*kr*(a*kl+b*kr)))
+            scale = max(kl, kr)
+            left_scaled, right_scaled = kl/scale, kr/scale
+            weighted = a*left_scaled+b*right_scaled
+            value = ((a+b)/weighted)*(a+b)/scale
+            # Factor out the larger k before evaluating the square and product.
+            deficits.append((a*b/weighted)*(left_scaled-right_scaled)**2/min(kl, kr))
         else:
             value = .5*(a+b)*(1/kl+1/kr)
         result.append(value)
@@ -122,12 +126,16 @@ def analyze(case, method):
     q_mean = fsum(fluxes)/len(fluxes)
     drop = abs(case.boundary[0]-case.boundary[1])
     ratio = q_mean/q_star
+    network_flux = (case.boundary[0]-case.boundary[1])/fsum(rs)
+    recovery_discrepancy = max(abs(q-network_flux) for q in fluxes)/abs(network_flux)
     prediction = None
     if method == "arithmetic" and case.aligned:
         loss = fsum(deficits)
         prediction = loss/(drop/abs(q_star)-loss)
     row = dict(case=case.name, cells=len(temps), aligned=case.aligned, law=method,
-               oracle_flux=q_star, mean_flux=q_mean, flux_ratio=ratio,
+               oracle_flux=q_star, mean_flux=q_mean, flux_ratio=ratio, network_flux=network_flux,
+               recovery_discrepancy=recovery_discrepancy,
+               recovery_warning=recovery_discrepancy > 1e-8,
                relative_flux_error=abs(ratio-1),
                flux_spread=(max(fluxes)-min(fluxes))/abs(q_star),
                center_error=max(abs(t-s) for t,s in zip(temps, t_star))/drop,

@@ -80,6 +80,9 @@ def main():
     except (OSError, ValueError, TypeError) as exc:
         parser.exit(2, f"input/output error: {exc}\n")
     print(f"{len(cases)} cases × {len(METHODS)} laws = {len(rows)} measurements")
+    warned = sum(r["recovery_warning"] for r in rows)
+    if warned:
+        print(f"{warned} rows exceed the 1e-8 flux-recovery tolerance; compare mean_flux and network_flux.")
     if args.command == "suite":
         checks = hypotheses(rows)
         (args.out/"hypotheses.json").write_text(json.dumps(checks, indent=2)+"\n")
