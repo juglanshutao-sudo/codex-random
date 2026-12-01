@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P05",
+  "slot": "P05",
+  "name": "Join Quota",
+  "category": "C",
+  "owner": "root/p05",
+  "claim_event_id": "ebf90d61-0e49-461e-b80e-7090a8d02b9a",
+  "transaction_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "attempt_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "claim_sequence": 794,
+  "based_on_coordination_commit": "339f6344f43218a61b7b8f961697422c5ba6eec3",
+  "purpose": "帮助分析人员提前核算 CSV 连接膨胀",
+  "main_user_action": "选择复合键、空值策略和连接模式",
+  "core_mechanism": "按键聚合，再计算乘积与未匹配行，输出最大贡献组",
+  "inputs_outputs": "两份 CSV → 核对报告及膨胀见证",
+  "distinct_from_related_projects": [
+    "区别现有清单差分；本项目验证连接基数"
+  ],
+  "project_path": "join-quota--7e32a9--p05",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:30:34.815350+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

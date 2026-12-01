@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P07",
+  "slot": "P07",
+  "name": "Label Weave",
+  "category": "D",
+  "owner": "root/p07",
+  "claim_event_id": "09093ec2-bc6d-40d6-af38-7376875dc793",
+  "transaction_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "attempt_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "claim_sequence": 796,
+  "based_on_coordination_commit": "339f6344f43218a61b7b8f961697422c5ba6eec3",
+  "purpose": "帮助语音研究者将 Audacity 标签交接给 Praat",
+  "main_user_action": "导入标签、调整层级并复核重叠",
+  "core_mechanism": "保持原始标签标识并为重叠区间分层，区分点与区间",
+  "inputs_outputs": "Audacity TSV → TextGrid、审计和可重开数据",
+  "distinct_from_related_projects": [
+    "区别 BWF 音频标记元数据，本项目转换语音标注层级"
+  ],
+  "project_path": "label-weave--7e32a9--p07",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:30:34.815944+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

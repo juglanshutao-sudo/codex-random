@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P08",
+  "slot": "P08",
+  "name": "SVG Viewport Lens",
+  "category": "D",
+  "owner": "root/p08",
+  "claim_event_id": "b0940046-2871-4b14-9a2e-3c8235fe2da8",
+  "transaction_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "attempt_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "claim_sequence": 797,
+  "based_on_coordination_commit": "339f6344f43218a61b7b8f961697422c5ba6eec3",
+  "purpose": "帮助 SVG 作者核对不同容器形状下的布局",
+  "main_user_action": "输入 SVG 并比较多个视口",
+  "core_mechanism": "基于规范推导变换，检查剪切和留白并核对浏览器坐标",
+  "inputs_outputs": "SVG 与尺寸组 → 变换、影响报告及模型预览",
+  "distinct_from_related_projects": [
+    "区别现有裁切编辑和模板制作；本项目诊断 SVG 视口行为"
+  ],
+  "project_path": "svg-viewport-lens--7e32a9--p08",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:30:34.816089+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

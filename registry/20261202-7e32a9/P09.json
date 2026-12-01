@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P09",
+  "slot": "P09",
+  "name": "Form Collision Ledger",
+  "category": "C",
+  "owner": "root/p09",
+  "claim_event_id": "86fce354-a27d-47d6-b7ce-6ad119774e32",
+  "transaction_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "attempt_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "claim_sequence": 798,
+  "based_on_coordination_commit": "339f6344f43218a61b7b8f961697422c5ba6eec3",
+  "purpose": "帮助表单维护者在合并 PDF 时保留字段身份和数据",
+  "main_user_action": "列出相同字段名并执行有命名空间的合并",
+  "core_mechanism": "区分层级字段和多页 widget，按来源加前缀并重读验证",
+  "inputs_outputs": "多个 AcroForm PDF → 冲突报告、字段映射与合并 PDF",
+  "distinct_from_related_projects": [
+    "区别已有 PDF 页序及排版工具，核对字段标识和值"
+  ],
+  "project_path": "form-collision-ledger--7e32a9--p09",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:30:34.816217+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

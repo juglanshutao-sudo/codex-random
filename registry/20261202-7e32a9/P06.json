@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P06",
+  "slot": "P06",
+  "name": "Drill Register",
+  "category": "C",
+  "owner": "root/p06",
+  "claim_event_id": "d0abc7cb-62d8-426e-a731-e5981899be25",
+  "transaction_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "attempt_id": "3a26c814-60ad-4325-94fb-7f4f77dad9ca",
+  "claim_sequence": 795,
+  "based_on_coordination_commit": "339f6344f43218a61b7b8f961697422c5ba6eec3",
+  "purpose": "帮助 PCB 制作者核对导出钻孔数据",
+  "main_user_action": "载入镀孔及非镀孔 Excellon 并检查记录",
+  "core_mechanism": "精确解析 KiCad 方言几何，叠图并检查孔、槽和位置",
+  "inputs_outputs": "成对 Excellon → 孔槽统计、冲突报告及叠图",
+  "distinct_from_related_projects": [
+    "区别已有传感器与控制项目；本项目核对制造钻孔"
+  ],
+  "project_path": "drill-register--7e32a9--p06",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:30:34.815599+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}
