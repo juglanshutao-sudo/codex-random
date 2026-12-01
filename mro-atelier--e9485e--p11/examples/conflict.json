@@ -1,0 +1,9 @@
+{
+  "classes": {
+    "PrintAndArchive": {"bases": ["Printer", "Archiver"]},
+    "Printer": {"bases": ["Stamp", "Preview"]},
+    "Archiver": {"bases": ["Preview", "Stamp"]},
+    "Stamp": {},
+    "Preview": {}
+  }
+}

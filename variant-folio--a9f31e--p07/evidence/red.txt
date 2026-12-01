@@ -1,0 +1,66 @@
+test_ambiguity_and_negative_lemma (test_folio.Folio.test_ambiguity_and_negative_lemma) ... FAIL
+test_branch_reachability_and_missing_omission (test_folio.Folio.test_branch_reachability_and_missing_omission) ... ERROR
+test_chaucer_all_four (test_folio.Folio.test_chaucer_all_four) ... FAIL
+test_invalid_method_and_xml_and_selection (test_folio.Folio.test_invalid_method_and_xml_and_selection) ... FAIL
+test_markup_boundaries_and_rows (test_folio.Folio.test_markup_boundaries_and_rows) ... FAIL
+
+======================================================================
+ERROR: test_branch_reachability_and_missing_omission (test_folio.Folio.test_branch_reachability_and_missing_omission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/variant-folio--a9f31e--p07/tests/test_folio.py", line 45, in test_branch_reachability_and_missing_omission
+    j = json.loads(self.run_cli('audit', xml).stdout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_ambiguity_and_negative_lemma (test_folio.Folio.test_ambiguity_and_negative_lemma)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/variant-folio--a9f31e--p07/tests/test_folio.py", line 54, in test_ambiguity_and_negative_lemma
+    self.assertEqual(r.returncode, 1, r.stderr)
+AssertionError: 2 != 1 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/variant-folio--a9f31e--p07/variant_folio.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_chaucer_all_four (test_folio.Folio.test_chaucer_all_four)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/variant-folio--a9f31e--p07/tests/test_folio.py", line 32, in test_chaucer_all_four
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/codex-random/variant-folio--a9f31e--p07/variant_folio.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_invalid_method_and_xml_and_selection (test_folio.Folio.test_invalid_method_and_xml_and_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/variant-folio--a9f31e--p07/tests/test_folio.py", line 80, in test_invalid_method_and_xml_and_selection
+    self.assertIn('Ellesmere',self.run_cli('witnesses',REAL).stdout)
+AssertionError: 'Ellesmere' not found in ''
+
+======================================================================
+FAIL: test_markup_boundaries_and_rows (test_folio.Folio.test_markup_boundaries_and_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/variant-folio--a9f31e--p07/tests/test_folio.py", line 67, in test_markup_boundaries_and_rows
+    self.assertEqual(r.stdout,'Unbreakable. olde\nEast\nWest\nxay\n')
+AssertionError: '' != 'Unbreakable. olde\nEast\nWest\nxay\n'
++ Unbreakable. olde
++ East
++ West
++ xay
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.172s
+
+FAILED (failures=4, errors=1)

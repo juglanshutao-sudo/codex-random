@@ -1,0 +1,21 @@
+test_emulsion (unittest.loader._FailedTest.test_emulsion) ... ERROR
+
+======================================================================
+ERROR: test_emulsion (unittest.loader._FailedTest.test_emulsion)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_emulsion
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/lab-2791/solar-emulsion--2791--p11/tests/test_emulsion.py", line 12, in <module>
+    import emulsion as e
+ModuleNotFoundError: No module named 'emulsion'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

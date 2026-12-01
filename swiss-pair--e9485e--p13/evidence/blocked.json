@@ -1,0 +1,40 @@
+{
+  "event_sha256": "bebfd2f99631c7e9806051f11d18ad1c058514df6b1815537dddaf3d8cf7a1ec",
+  "rules": "club-swiss/1",
+  "round": 4,
+  "status": "blocked",
+  "absent": [],
+  "cost": {
+    "rematch_boards": 1,
+    "bye_previous_count": 1,
+    "previous_meetings_sum": 1,
+    "bye_score2": 4,
+    "board_gap2_sum": 0
+  },
+  "equally_optimal": 3,
+  "explanation": [
+    "在当前出席名单的所有完整配对中，至少 1 桌必须重赛。",
+    "在达到最少重赛桌数的方案中，轮空者最少也曾轮空 1 次。",
+    "当前仅展示最低代价的例外草案。可结束赛事，或按本俱乐部规则以 --relax 签发。"
+  ],
+  "bye": "C",
+  "bye_history": [
+    3
+  ],
+  "boards": [
+    {
+      "players": [
+        "A",
+        "B"
+      ],
+      "points_before": [
+        2.0,
+        2.0
+      ],
+      "met_in_rounds": [
+        3
+      ],
+      "result": null
+    }
+  ]
+}

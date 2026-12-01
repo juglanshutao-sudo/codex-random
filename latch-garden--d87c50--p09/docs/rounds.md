@@ -1,0 +1,6 @@
+# Rounds
+
+| Round | Implementation and evidence |
+| --- | --- |
+| V0 · 1 Dec 2026 | Risk under test was whether apparent gates actually forced planning. The first candidate search surfaced long walks in which some plate families were dispensable. The refined constraints require each installed family and, in the final three rooms, a repeat plate entry. Independent coordinate-and-state BFS solved all six. The passable-without-gates baseline gives distances 6, 4, 11, 9, 5, 5. The actual minima are 14, 26, 29, 29, 33, 31. [Routes](../evidence/solutions.json) · [Counterfactual checks](../evidence/depth.json) |
+| V1 · 1 Dec 2026 | Shipped six chambers, original Canvas artwork, visible open/closed gate geometry, family guide, directional input, immediate undo, restart, progress restoration, personal bests and replay. Chromium cleared all chambers with keyboard input. The first chamber also cleared with mobile touch, including a direct tap on a stone and an undo after reloading. The ordinary desktop first frame and a mobile plate activation were captured at 1440 × 900 and 390 × 844. A separate 320 × 640 run completed from a loopback launch with the browser disconnected. [Desktop](../evidence/desktop.png) · [Mobile](../evidence/mobile.png) · [Interaction results](../evidence/browser.json) · [Offline result](../evidence/offline.json) |

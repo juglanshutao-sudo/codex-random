@@ -1,0 +1,6 @@
+Before DFS ['Before', 'Stamp', 'Document', 'object', 'Preview', 'Document', 'object']
+MRO ['Before', 'Stamp', 'Preview', 'Document', 'object'] call ['Stamp', 'Preview']
+After DFS ['After', 'Preview', 'Document', 'object', 'Stamp', 'Document', 'object']
+MRO ['After', 'Preview', 'Stamp', 'Document', 'object'] call ['Preview']
+Clash Cannot create a consistent method resolution
+order (MRO) for bases Stamp, Preview

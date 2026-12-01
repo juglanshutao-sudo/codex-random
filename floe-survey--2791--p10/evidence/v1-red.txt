@@ -1,0 +1,44 @@
+======================================================================
+FAIL: test_cache_and_end_order (test_floe.ExpeditionTests.test_cache_and_end_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_floe.py", line 13, in setUp
+    self.assertIsNotNone(floe, "expedition engine missing")
+AssertionError: unexpectedly None : expedition engine missing
+
+======================================================================
+FAIL: test_certificates_and_optimum (test_floe.ExpeditionTests.test_certificates_and_optimum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_floe.py", line 13, in setUp
+    self.assertIsNotNone(floe, "expedition engine missing")
+AssertionError: unexpectedly None : expedition engine missing
+
+======================================================================
+FAIL: test_cli_replay_and_invalid_input (test_floe.ExpeditionTests.test_cli_replay_and_invalid_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_floe.py", line 13, in setUp
+    self.assertIsNotNone(floe, "expedition engine missing")
+AssertionError: unexpectedly None : expedition engine missing
+
+======================================================================
+FAIL: test_invalid_seed (test_floe.ExpeditionTests.test_invalid_seed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_floe.py", line 13, in setUp
+    self.assertIsNotNone(floe, "expedition engine missing")
+AssertionError: unexpectedly None : expedition engine missing
+
+======================================================================
+FAIL: test_reverse_crossing_and_replay_boundaries (test_floe.ExpeditionTests.test_reverse_crossing_and_replay_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/floe-survey--2791--p10/test_floe.py", line 13, in setUp
+    self.assertIsNotNone(floe, "expedition engine missing")
+AssertionError: unexpectedly None : expedition engine missing
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=5)

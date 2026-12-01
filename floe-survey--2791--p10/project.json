@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "name": "冰湖测线",
+  "category": "B",
+  "project_id": "20261201-2791e7e3-P10",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "purpose": "纸笔策略玩家",
+  "main_user_action": "沿薄冰测线打取样点，回收队伍",
+  "core_mechanism": "一次性冰边消耗、返程补给和带奖赏的绕路选择，离线回放",
+  "inputs_outputs": "有种子地图与命令→回营分数、可复查记录",
+  "project_path": "floe-survey--2791--p10",
+  "title": "冰湖测线",
+  "version": "V1",
+  "status": "独立审查中",
+  "exploratory": false,
+  "demo": "fieldbook.pdf",
+  "run": "python floe.py play 17",
+  "validation_evidence": "evidence/v1-all.txt",
+  "v1_source_commit": "3bf05482481a427ebe27a14d80d88a9f9aa8a041",
+  "review": "reviews/blind-p02.md"
+}

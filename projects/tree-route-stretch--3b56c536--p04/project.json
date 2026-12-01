@@ -1,0 +1,16 @@
+{
+  "project_id": "20261201-3b56c536-P04",
+  "batch_id": "20261201-3b56c536",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "Tree Route Stretch",
+  "category": "F",
+  "mechanism": "Wilson loop-erased random walks and randomized breadth-first routing backbones on controlled grids",
+  "summary": "Compare seeded tree-route detours with exact graph distances and reconstruct the journeys behind the largest stretches.",
+  "status": "review_pending",
+  "version": "V1",
+  "entry": "study.py",
+  "verify_argv": ["python3", "-B", "verify.py"],
+  "evidence": ["evidence/probe.json", "evidence/study/summary.json", "evidence/study/trials.csv", "evidence/study/routes.csv.gz", "evidence/results.png", "evidence/verification-v1.txt"],
+  "screenshot": "evidence/results.png"
+}

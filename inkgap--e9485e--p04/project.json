@@ -1,0 +1,13 @@
+{
+  "project_id": "20261201-e9485e-P04",
+  "batch_id": "20261201-e9485e",
+  "slot": "P04",
+  "name": "InkGap · 断点笔迹复核实验",
+  "category": "E",
+  "purpose": "检验新书写者的笔迹在重采样坐标缺失时能否受益于遮挡增强，并以固定预算完成可追溯的人工复核。",
+  "mechanism": "CPU ExtraTrees、成对内部点遮挡、共享插值特征、书写者聚类配对实验和按分差复核。",
+  "run": "python inkgap.py predict examples/trace.json",
+  "verify": "python verify.py --retrain",
+  "evidence": ["docs/protocol.md", "evidence/v0-smoke.json", "evidence/rows.csv.gz", "evidence/summary.json", "evidence/counterexamples.json", "evidence/results.png", "evidence/demo-resolved.json"],
+  "status": "review_pending"
+}

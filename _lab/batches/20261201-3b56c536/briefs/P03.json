@@ -1,0 +1,55 @@
+{
+  "title": "Rounded Bootstrap Coverage",
+  "slug": "rounded-bootstrap-coverage",
+  "category": "F",
+  "audience": "Applied statisticians reporting median uncertainty from rounded instruments",
+  "action": "Vary quantization and sample size, then test finite-sample confidence-interval coverage",
+  "mechanism": "Compare bootstrap median intervals and order-statistic/sign bounds on controlled distributions with discrete ties and a stated median estimand",
+  "io": "Fixed sampling model and quantization → interval bounds, empirical coverage and uncertainty",
+  "difference": [
+    "Quadrat Richness estimates an ecological unseen count. Here the outcome is confidence interval coverage under measurement quantization."
+  ],
+  "project_id": "20261201-3b56c536-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/rounded-bootstrap-coverage--3b56c536--p03",
+  "card": {
+    "title": "Rounded Data and Bootstrap Coverage",
+    "slug": "rounded-bootstrap-coverage",
+    "user_action": "Vary measurement resolution and sample size to compare interval coverage around a known continuous median.",
+    "mechanism": "Quantize paired IID draws onto a grid with a selectable offset. For odd sample sizes compute the percentile-bootstrap median interval exactly by inverting the binomial CDF of the empirical order statistic. Compare it with order-statistic sign intervals and a version expanded by half the bin width.",
+    "input": "Distribution parameters, bin width and offset, sample size, replicate count, seed.",
+    "output": "Coverage and interval width by resolution, tie rate, and a seed that produced a collapsed interval.",
+    "hard_parts": [
+      "Account for the distinction between a rounded and latent estimand.",
+      "Implement exact binomial index limits and boundary conventions."
+    ],
+    "uncertainty": "Quantization bias competes with finite-sample uncertainty and is sensitive to bin alignment.",
+    "baseline": "Unrounded samples and exact sign-test intervals under the continuous model.",
+    "falsification": "Reject the hypothesis if the raw-minus-rounded coverage difference is below 0.05 in the prespecified cell. Include a paired uncertainty interval.",
+    "conditions": "IID measurements; declared no-coverage interpretation for a latent estimand without a model for rounding.",
+    "novelty": "Uses resampling and order statistics rather than partitioning a signal.",
+    "value": "Can reveal resolution limits on uncertainty claims.",
+    "hypothesis": "On N(0,1) data at n=51, bin width 2 and offset 0.4, the percentile-bootstrap interval covers the latent median at least 5 percentage points less often than the same procedure on the unrounded draws.",
+    "test": "Cross-check the median CDF against enumeration of all resamples at n=3 and 5; validate exact sign-test coverage on continuous draws. For n=15 and 51, pair at least 300 independently seeded samples across widths 0, 0.5, 1, 2 and offsets 0 and 0.2 times width. Record the known rounded and latent medians, empirical coverage and Monte Carlo standard errors separately.",
+    "references": [
+      [
+        "DescTools MedianCI",
+        "https://andrisignorell.github.io/DescTools/reference/MedianCI.html",
+        "Inspected the exact and boot modes. The package exposes two-sided and one-sided intervals and its exact mode also appears in SignTest."
+      ],
+      [
+        "SciPy bootstrap",
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+        "Inspected the with-replacement sampling and percentile method steps. The API distinguishes percentile, basic and BCa methods."
+      ],
+      [
+        "NumPy percentile",
+        "https://numpy.org/doc/stable/reference/generated/numpy.percentile.html",
+        "Inspected the list of quantile conventions, particularly the discrete inverted CDF and linear interpolation. With rounded data they can return different endpoints."
+      ]
+    ],
+    "registry_comparison": "20261201-b50fa832-P07 reconstructs rainfall localization from tipping-bucket timestamps. This uses IID rounded scalar replicates, exact order-statistic bootstrap probabilities and coverage against a known latent median."
+  }
+}

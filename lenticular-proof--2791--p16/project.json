@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "name": "柱镜校样台",
+  "category": "D",
+  "project_id": "20261201-2791e7e3-P16",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "purpose": "柱镜印刷创作者",
+  "main_user_action": "校准栅距并将多帧图像交错成可实尺寸印刷的样条",
+  "core_mechanism": "亚像素栅距与相位驱动的列采样，分离视角重读校验",
+  "inputs_outputs": "图像帧、DPI/LPI/相位→栅距测试条、交错 PNG、预检",
+  "project_path": "lenticular-proof--2791--p16",
+  "title": "柱镜校样台",
+  "version": "V1",
+  "status": "独立审查中",
+  "exploratory": false,
+  "demo": "demo/contact.png",
+  "run": "python reproduce.py",
+  "validation_evidence": "evidence/rebuild.txt",
+  "v1_source_commit": "8f40480214cb381b6dc60625ce4697e4341132e4"
+}

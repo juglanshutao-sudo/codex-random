@@ -27,7 +27,11 @@ def legacy(directory, source):
 
 def records():
     output = []
-    for directory in sorted(ROOT.iterdir()):
+    directories = list(ROOT.iterdir())
+    projects = ROOT / "projects"
+    if projects.is_dir():
+        directories.extend(meta.parent for meta in projects.glob("*/project.json"))
+    for directory in sorted(directories):
         if not directory.is_dir() or directory.name.startswith(('.', '_')):
             continue
         meta = directory / 'project.json'
@@ -45,7 +49,7 @@ def records():
             row = legacy(directory, readme)
         else:
             continue
-        row['path'] = directory.name
+        row['path'] = directory.relative_to(ROOT).as_posix()
         output.append(row)
     return output
 

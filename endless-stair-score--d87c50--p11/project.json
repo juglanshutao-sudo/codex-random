@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P11",
+  "slot": "P11",
+  "title": "无尽音阶谱 · Endless Stair Score",
+  "category": "D",
+  "owner": "/root/p11",
+  "path": "endless-stair-score--d87c50--p11",
+  "core_mechanism": "用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。",
+  "purpose": "Sound artists design editable auditory staircases with an apparent continuous rise or fall",
+  "inputs_outputs": "Editable section score → rendered stereo WAV, timing ledger and spectral checks",
+  "status": "独立评审中",
+  "version": "V1",
+  "code_commit": "515fdc0af6f3ed919cc02c9011fef272585cbf94",
+  "exploratory": false,
+  "demand_evidence": false,
+  "run": "python stair.py examples/the-third-landing.json take",
+  "demo": "examples/the-third-landing/cue.wav",
+  "review": "REVIEW.md"
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Tree Route Stretch",
+  "slug": "tree-route-stretch",
+  "category": "F",
+  "audience": "Graph researchers comparing compact routing backbones",
+  "action": "Sample spanning trees and measure path elongation between specified terminal pairs",
+  "mechanism": "Loop-erased random walks generate uniform spanning trees; compare route stretch on controlled graphs to alternative spanning-tree constructions and exact small-graph checks",
+  "io": "Graph topology and seeded trials → distance/stretch distributions and extremal route witnesses",
+  "difference": [
+    "Previous rail puzzles optimize shunting operations on fixed tracks; this studies distortion induced by replacing a graph with a sampled tree."
+  ],
+  "project_id": "20261201-3b56c536-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/tree-route-stretch--3b56c536--p04",
+  "card": {
+    "title": "Spanning Tree Route Stretch",
+    "slug": "tree-route-stretch",
+    "user_action": "Generate a planar lattice with holes and locate pairs whose shortest path becomes much longer after replacing the graph by a spanning tree.",
+    "mechanism": "Generate uniform spanning trees with loop-erased random walks and stabilized tie-broken breadth-first trees, then map shortest-path stretch over held-out endpoint pairs.",
+    "input": "Rectangular grid, blocked cells, root, seed and endpoint pairs.",
+    "output": "Distance and stretch distribution, longest witnessed detour, distinct tree samples and component diagnostics.",
+    "hard_parts": [
+      "Erase loops correctly and preserve the uniform spanning-tree sampling law on connected unweighted graphs.",
+      "Use identical endpoint pairs for both tree families, condition on connectivity, and stratify by baseline distance."
+    ],
+    "uncertainty": "Breadth-first trees preserve routes from the chosen root but may severely inflate short routes between adjacent branches.",
+    "baseline": "Shortest path in the original grid and a uniformly randomized neighbor-order breadth-first tree.",
+    "falsification": "Reject an expected tail-stretch reduction if the uniform-tree median over replicate 95th-percentile stretch does not improve on the breadth-first tree for screened near-neighbor pairs.",
+    "conditions": "Finite connected undirected grids, fixed root and obstacle masks; root-endpoint routes are reported as controls.",
+    "novelty": "Uniform stochastic graph sampling and path-distortion witnesses.",
+    "value": "Quantifies how a sparse routing backbone distorts local travel.",
+    "hypothesis": "For adjacent-grid endpoint pairs on corner-rooted open square lattices, Wilson trees yield a smaller median 95th-percentile stretch across replicates than randomly tie-broken breadth-first trees.",
+    "test": "Use every graph edge as an endpoint pair. Pair 60 seeded trees per algorithm on open and perforated connected 10x10 grids, test root-to-vertex controls, and verify each tree has |V|-1 unique edges and reaches all vertices. A four-cycle permits an exhaustive four-tree support and frequency check.",
+    "references": [
+      [
+        "Boost.Graph random_spanning_tree",
+        "https://www.boost.org/latest/libs/graph/doc/html/graph/algorithms/spanning_trees/random_spanning_tree.html",
+        "Inspected the description of Wilson's loop-erased random walk and the graph-to-root reachability requirement."
+      ],
+      [
+        "NetworkX random_spanning_tree",
+        "https://networkx.org/documentation/networkx-3.1/reference/algorithms/generated/networkx.algorithms.tree.mst.random_spanning_tree.html",
+        "Inspected weight and seed parameters and the explicit uniform distribution when no edge weights are specified."
+      ],
+      [
+        "Elkin, Emek, Spielman and Teng, Lower-Stretch Spanning Trees",
+        "https://www.cs.bgu.ac.il/~elkinm/sicomp_final.pdf",
+        "Inspected the first-page definition of edge stretch as tree distance divided by edge length, and the average-stretch criterion. This motivates testing a tail quantile as a separate endpoint."
+      ]
+    ],
+    "registry_comparison": "20261201-c345d13252-P07 joins scheduled transit events under calendar constraints. Here static undirected grids generate random spanning trees whose induced edge distances give empirical stretch distributions."
+  }
+}

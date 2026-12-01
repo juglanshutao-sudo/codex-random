@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P01",
+  "slot": "P01",
+  "title": "比值罗盘 · Ratio Compass",
+  "category": "F",
+  "owner": "/root/p01",
+  "path": "ratio-compass--d87c50--p01",
+  "core_mechanism": "检查相关均值之比的 Fieller 置信集在分母变弱时如何分裂或变得无界。",
+  "purpose": "Metrology students quantify uncertainty in the ratio of two correlated mean measurements",
+  "inputs_outputs": "Known means/covariance and seeded observations → empirical coverage, topology, uncertainty and failure examples",
+  "status": "独立评审中",
+  "version": "V1",
+  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "exploratory": true,
+  "demand_evidence": false,
+  "run": "python compass.py case --x 0 --y 3",
+  "demo": "evidence/coverage.png",
+  "review": "REVIEW.md"
+}

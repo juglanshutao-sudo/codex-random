@@ -1,0 +1,44 @@
+{
+  "conditions": 320,
+  "threshold_count": 32,
+  "observed_count": 7,
+  "supported": false,
+  "by_penalty": [
+    {
+      "penalty": 0,
+      "conditions": 64,
+      "above_or_at_5pct": 0,
+      "greedy_optimal": 64
+    },
+    {
+      "penalty": 4,
+      "conditions": 64,
+      "above_or_at_5pct": 0,
+      "greedy_optimal": 63
+    },
+    {
+      "penalty": 12,
+      "conditions": 64,
+      "above_or_at_5pct": 4,
+      "greedy_optimal": 56
+    },
+    {
+      "penalty": 24,
+      "conditions": 64,
+      "above_or_at_5pct": 3,
+      "greedy_optimal": 60
+    },
+    {
+      "penalty": 48,
+      "conditions": 64,
+      "above_or_at_5pct": 0,
+      "greedy_optimal": 64
+    }
+  ],
+  "highest_relative_gap": {
+    "frame": "seed-28",
+    "penalty": 12,
+    "greedy": 51,
+    "exact": 43
+  }
+}

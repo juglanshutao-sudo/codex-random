@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P08",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_sequence": 88,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "C",
+  "title": "打印盘坐标核对",
+  "purpose": "3D 打印人员检查组装模型在给定设备体积内的摆放",
+  "main_user_action": "输入 3MF 与打印机边界，为每一实例追溯模型引用和实际越界顶点",
+  "core_mechanism": "复合对象与仿射坐标逐层合成，按文件单位换算，计算精确实例空间极值与见证顶点",
+  "inputs_outputs": "3MF 和打印空间 → 实例级尺寸、越界与见证报告",
+  "project_path": "tray-survey--33bd978d--p08",
+  "status": "已登记，待开发波次"
+}

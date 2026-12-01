@@ -1,0 +1,57 @@
+{
+  "width": 320,
+  "height": 512,
+  "camg": "0x00021804",
+  "planes": 6,
+  "plane_row_bytes": 40,
+  "masking": 0,
+  "compression": 1,
+  "palette_policy": "file",
+  "aspect": [
+    44,
+    22
+  ],
+  "palette_entries": 16,
+  "operations": {
+    "palette": 21572,
+    "blue": 32446,
+    "red": 29161,
+    "green": 80661
+  },
+  "transparent_pixels": 0,
+  "source_sha256": "51af144e85369aaf08a82721bebf9397f8d528b0c7a23c44534d55fdc4cdef69",
+  "rgb_sha256": "7a28fe878e17a85de53084883133a9228a273daa429f67bf74062f58cfc90626",
+  "rgba_sha256": "47ee5c1546fc55dcf290fcd8d5cab8b9c7c68bd9b05c8cd49f0252b588f4eb07",
+  "chunks": [
+    {
+      "id": "BMHD",
+      "offset": 12,
+      "size": 20
+    },
+    {
+      "id": "ANNO",
+      "offset": 40,
+      "size": 72
+    },
+    {
+      "id": "CAMG",
+      "offset": 120,
+      "size": 4
+    },
+    {
+      "id": "CMAP",
+      "offset": 132,
+      "size": 48
+    },
+    {
+      "id": "DPI ",
+      "offset": 188,
+      "size": 4
+    },
+    {
+      "id": "BODY",
+      "offset": 200,
+      "size": 113252
+    }
+  ]
+}

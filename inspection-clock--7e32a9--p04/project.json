@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P04",
+  "slot": "P04",
+  "name": "Inspection Clock · 时点检验台",
+  "category": "F",
+  "status": "已完成",
+  "version": "V3",
+  "owner": "root/p04",
+  "core_mechanism": "使用平稳更新过程比较事件索引、时点长度加权与有限窗口完整区间删失",
+  "keywords": [
+    "renewal process",
+    "inspection paradox",
+    "length bias",
+    "censoring"
+  ],
+  "run": "python3 -B inspection.py",
+  "review": "ITERATIONS.md",
+  "evidence": [
+    "evidence/baseline.json",
+    "evidence/baseline.txt",
+    "evidence/coverage.json",
+    "evidence/coverage.txt"
+  ],
+  "research": true,
+  "demand_driven": false,
+  "reviewed_baseline": "9197111",
+  "sha256": {
+    "evidence/baseline.json": "384480691dd7c76133e9f3e968e19a4b8ca0923bdfb37ee9e1486af9965056fa",
+    "evidence/baseline.txt": "1dae50508a17d0b0a92ee3f9b1cb4d08429fb0b0958aba9f1f0e0f1dca75de69",
+    "evidence/coverage.json": "63a1b1c5861f5f52210cde6c60ab1e8562aa93dcf7e41163be8f6a43542763a6",
+    "evidence/coverage.txt": "a621ce6e0e7e34e1a31889c0234dc920e9553e462b161553e858d360b7df58b8"
+  },
+  "verified_revision": "7ddcabc"
+}

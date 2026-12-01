@@ -1,0 +1,243 @@
+{
+  "renderer": "Chromium 156.0.8078.79",
+  "viewport": [
+    640,
+    360
+  ],
+  "device_scale_factor": 1,
+  "playwright": "1.62.0",
+  "results": [
+    {
+      "seconds": 2,
+      "active_ids": [
+        "arrival"
+      ],
+      "painted_bbox_px": [
+        225,
+        29,
+        415,
+        49
+      ],
+      "screenshot": "native-01.png",
+      "painted_bands_px": {
+        "upper": [
+          225,
+          29,
+          415,
+          49
+        ]
+      },
+      "checks": [
+        {
+          "cue": "arrival",
+          "predicted_envelope_px": [
+            60.8,
+            27.0,
+            579.2,
+            54.0
+          ],
+          "observed_paint_px": [
+            225,
+            29,
+            415,
+            49
+          ],
+          "paint_intersects": []
+        }
+      ]
+    },
+    {
+      "seconds": 6,
+      "active_ids": [
+        "scale"
+      ],
+      "painted_bbox_px": [
+        216,
+        281,
+        424,
+        301
+      ],
+      "screenshot": "native-02.png",
+      "painted_bands_px": {
+        "lower": [
+          216,
+          281,
+          424,
+          301
+        ]
+      },
+      "checks": [
+        {
+          "cue": "scale",
+          "predicted_envelope_px": [
+            60.8,
+            279.0,
+            579.2,
+            306.0
+          ],
+          "observed_paint_px": [
+            216,
+            281,
+            424,
+            301
+          ],
+          "paint_intersects": []
+        }
+      ]
+    },
+    {
+      "seconds": 9,
+      "active_ids": [
+        "hold"
+      ],
+      "painted_bbox_px": [
+        244,
+        339,
+        396,
+        359
+      ],
+      "screenshot": "native-03.png",
+      "painted_bands_px": {
+        "lower": [
+          244,
+          339,
+          396,
+          359
+        ]
+      },
+      "checks": [
+        {
+          "cue": "hold",
+          "predicted_envelope_px": null,
+          "observed_paint_px": [
+            244,
+            339,
+            396,
+            359
+          ],
+          "paint_intersects": [
+            "Full-frame lesson slide"
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 11.5,
+      "active_ids": [
+        "guide",
+        "guest"
+      ],
+      "painted_bbox_px": [
+        231,
+        29,
+        409,
+        301
+      ],
+      "screenshot": "native-04.png",
+      "painted_bands_px": {
+        "upper": [
+          231,
+          29,
+          409,
+          49
+        ],
+        "lower": [
+          239,
+          281,
+          401,
+          301
+        ]
+      },
+      "checks": [
+        {
+          "cue": "guide",
+          "predicted_envelope_px": [
+            60.8,
+            27.0,
+            579.2,
+            54.0
+          ],
+          "observed_paint_px": [
+            231,
+            29,
+            409,
+            49
+          ],
+          "paint_intersects": []
+        },
+        {
+          "cue": "guest",
+          "predicted_envelope_px": [
+            60.8,
+            279.0,
+            579.2,
+            306.0
+          ],
+          "observed_paint_px": [
+            239,
+            281,
+            401,
+            301
+          ],
+          "paint_intersects": []
+        }
+      ]
+    },
+    {
+      "seconds": 15,
+      "active_ids": [
+        "settle"
+      ],
+      "painted_bbox_px": [
+        264,
+        281,
+        376,
+        301
+      ],
+      "screenshot": "native-05.png",
+      "painted_bands_px": {
+        "lower": [
+          264,
+          281,
+          376,
+          301
+        ]
+      },
+      "checks": [
+        {
+          "cue": "settle",
+          "predicted_envelope_px": [
+            60.8,
+            279.0,
+            579.2,
+            306.0
+          ],
+          "observed_paint_px": [
+            264,
+            281,
+            376,
+            301
+          ],
+          "paint_intersects": []
+        }
+      ]
+    }
+  ],
+  "conservative_counterexample": {
+    "cue": "lower in V0 calibration",
+    "rect": [
+      0.12,
+      0.79,
+      0.16,
+      0.82
+    ],
+    "planner": "review",
+    "measured_paint_px": [
+      260,
+      281,
+      380,
+      301
+    ],
+    "native_paint_intersection_px2": 0
+  }
+}

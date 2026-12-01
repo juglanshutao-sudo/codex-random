@@ -1,0 +1,229 @@
+{
+  "first_seed": 1000,
+  "seeds": 32,
+  "paths_per_seed": 256,
+  "registered_cohort": true,
+  "primary_checks": {
+    "sample_shortfall": true,
+    "exact_shortfall": true
+  },
+  "hypothesis_supported": true,
+  "cells": [
+    {
+      "law": "constant",
+      "window": 16,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "4",
+        "inspected_gap": "4",
+        "full_wait": "5/2",
+        "recorded_wait": "75/32",
+        "censored": "3/32",
+        "full_variance": "5/4"
+      },
+      "sample": {
+        "ordinary_gap": 4.0,
+        "inspected_gap": 4.0,
+        "full_wait": 2.51708984375,
+        "recorded_wait": 2.3660888671875,
+        "censored": 0.0906982421875
+      },
+      "sample_shortfall": 0.05356445312500002,
+      "exact_shortfall": 0.0625,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.012352647110032733
+    },
+    {
+      "law": "constant",
+      "window": 64,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "4",
+        "inspected_gap": "4",
+        "full_wait": "5/2",
+        "recorded_wait": "315/128",
+        "censored": "3/128",
+        "full_variance": "5/4"
+      },
+      "sample": {
+        "ordinary_gap": 4.0,
+        "inspected_gap": 4.0,
+        "full_wait": 2.4898681640625,
+        "recorded_wait": 2.447998046875,
+        "censored": 0.025146484375
+      },
+      "sample_shortfall": 0.020800781249999956,
+      "exact_shortfall": 0.015625,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.012352647110032733
+    },
+    {
+      "law": "constant",
+      "window": 256,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "4",
+        "inspected_gap": "4",
+        "full_wait": "5/2",
+        "recorded_wait": "1275/512",
+        "censored": "3/512",
+        "full_variance": "5/4"
+      },
+      "sample": {
+        "ordinary_gap": 4.0,
+        "inspected_gap": 4.0,
+        "full_wait": 2.5142822265625,
+        "recorded_wait": 2.501953125,
+        "censored": 0.0069580078125
+      },
+      "sample_shortfall": -0.0007812499999999556,
+      "exact_shortfall": 0.00390625,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.012352647110032733
+    },
+    {
+      "law": "two_point",
+      "window": 16,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "31/16",
+        "inspected_gap": "271/31",
+        "full_wait": "151/31",
+        "recorded_wait": "7/2",
+        "censored": "15/62",
+        "full_variance": "24040/961"
+      },
+      "sample": {
+        "ordinary_gap": 1.9466552734375,
+        "inspected_gap": 8.74169921875,
+        "full_wait": 4.9012451171875,
+        "recorded_wait": 3.4937744140625,
+        "censored": 0.2481689453125
+      },
+      "sample_shortfall": 0.2827350540666391,
+      "exact_shortfall": 0.2814569536423841,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.05525995997445865
+    },
+    {
+      "law": "two_point",
+      "window": 64,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "31/16",
+        "inspected_gap": "271/31",
+        "full_wait": "151/31",
+        "recorded_wait": "1123/248",
+        "censored": "15/248",
+        "full_variance": "24040/961"
+      },
+      "sample": {
+        "ordinary_gap": 1.88623046875,
+        "inspected_gap": 8.646484375,
+        "full_wait": 4.8428955078125,
+        "recorded_wait": 4.4852294921875,
+        "censored": 0.0626220703125
+      },
+      "sample_shortfall": 0.07919129630587751,
+      "exact_shortfall": 0.07036423841059603,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.05525995997445865
+    },
+    {
+      "law": "two_point",
+      "window": 256,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "31/16",
+        "inspected_gap": "271/31",
+        "full_wait": "151/31",
+        "recorded_wait": "4747/992",
+        "censored": "15/992",
+        "full_variance": "24040/961"
+      },
+      "sample": {
+        "ordinary_gap": 1.85693359375,
+        "inspected_gap": 8.650146484375,
+        "full_wait": 4.8336181640625,
+        "recorded_wait": 4.7491455078125,
+        "censored": 0.0152587890625
+      },
+      "sample_shortfall": 0.025009862634519875,
+      "exact_shortfall": 0.017591059602649006,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.05525995997445865
+    },
+    {
+      "law": "capped_power",
+      "window": 16,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "256/151",
+        "inspected_gap": "16",
+        "full_wait": "17/2",
+        "recorded_wait": "42051/15872",
+        "censored": "2727/15872",
+        "full_variance": "2965/4"
+      },
+      "sample": {
+        "ordinary_gap": 1.76171875,
+        "inspected_gap": 15.9381103515625,
+        "full_wait": 8.2880859375,
+        "recorded_wait": 2.6422119140625,
+        "censored": 0.17138671875
+      },
+      "sample_shortfall": 0.6891515395220589,
+      "exact_shortfall": 0.6883079340607211,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.30080661419028837
+    },
+    {
+      "law": "capped_power",
+      "window": 64,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "256/151",
+        "inspected_gap": "16",
+        "full_wait": "17/2",
+        "recorded_wait": "71955/15872",
+        "censored": "1287/15872",
+        "full_variance": "2965/4"
+      },
+      "sample": {
+        "ordinary_gap": 1.6375732421875,
+        "inspected_gap": 16.4317626953125,
+        "full_wait": 8.8394775390625,
+        "recorded_wait": 4.57373046875,
+        "censored": 0.0850830078125
+      },
+      "sample_shortfall": 0.4619140625,
+      "exact_shortfall": 0.46665233633776093,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.30080661419028837
+    },
+    {
+      "law": "capped_power",
+      "window": 256,
+      "n": 8192,
+      "theory": {
+        "ordinary_gap": "256/151",
+        "inspected_gap": "16",
+        "full_wait": "17/2",
+        "recorded_wait": "3547/512",
+        "censored": "15/512",
+        "full_variance": "2965/4"
+      },
+      "sample": {
+        "ordinary_gap": 1.6295166015625,
+        "inspected_gap": 16.1402587890625,
+        "full_wait": 8.3216552734375,
+        "recorded_wait": 6.843994140625,
+        "censored": 0.0281982421875
+      },
+      "sample_shortfall": 0.19482421875,
+      "exact_shortfall": 0.18497242647058823,
+      "full_wait_four_se_check": true,
+      "full_wait_se": 0.30080661419028837
+    }
+  ]
+}

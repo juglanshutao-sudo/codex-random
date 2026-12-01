@@ -1,0 +1,6 @@
+# Iteration record
+
+| Pass | Goal | Change | Executed check and outcome | Remaining |
+| --- | --- | --- | --- | --- |
+| V0 | Determine whether rank inversion works on small samples and whether the coarse cell can lose coverage. | Wrote a standalone integer CDF and brute-force pilot. | `python probe.py` reproduced enumeration for n = 3 and 5. Using pilot seeds 8300–8331, 31 raw intervals and 2 rounded intervals covered zero in 32 samples. Exact ranks and all pilot endpoints are in the [pilot output](../evidence/v0-probe.json). | The pilot is exploratory. The main run needs independent seeds, both estimands, a sign baseline and explicit Monte Carlo uncertainty. |
+| V1 | Run the registered paired experiment and expose its evidence offline. | Added a CLI, three methods, model, controls, rational bin-edge handling, trial records, summary, plot, error paths and verification. | `python -B verify.py` regenerated 42,000 trial rows and 42 summary rows, matched sign theory on raw samples and reproduced the paired 86.7-point primary loss. | Independent review pending. One reference gap is a closed-form population check for rounded coverage beyond the raw sign oracle, including near-bin-edge alignments. |

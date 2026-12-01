@@ -1,0 +1,12 @@
+{
+  "initial": {"stock": 3, "receipt": 0},
+  "transactions": {
+    "early": [{"write": "stock", "value": 2}, {"write": "receipt", "value": 10}],
+    "late": [{"write": "stock", "value": 1}]
+  },
+  "schedule": [
+    ["early", "begin"], ["early", "next"], ["late", "begin"], ["late", "next"],
+    ["late", "commit"], ["early", "next"], ["early", "commit"]
+  ],
+  "invariant": {"sum": ["stock"], "at_least": 0}
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P03",
+  "slot": "P03",
+  "category": "F",
+  "owner": "/root/p03",
+  "project_path": "intermittent-desk--4326--p03",
+  "title": "断续需求试验场",
+  "purpose": "库存预测研究者",
+  "main_user_action": "按预测时点比较间歇序列的需求率",
+  "core_mechanism": "无前视滚动回测 Croston、SBA 与基线，区分稳态和变点",
+  "keywords": [
+    "间歇需求",
+    "Croston",
+    "SBA",
+    "滚动预测"
+  ],
+  "version": "V1",
+  "status": "独立审查中",
+  "run": "python3 -B desk.py benchmark --out reproduced",
+  "demo": "README.md",
+  "verified_code": "a2e229da7166c0416aa92012b2e79c8ab7234469",
+  "evidence": [
+    "PROTOCOL.md",
+    "reference/hypotheses.json",
+    "reference/seeds.csv"
+  ],
+  "exploration": true,
+  "demand_evidence": null,
+  "independent_reviews": []
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P14",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_sequence": 94,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "B",
+  "title": "礁盘围界",
+  "purpose": "双人及单人对弈，轮流铺珊瑚围合潮池",
+  "main_user_action": "每回合选边封界，被封闭的区域结算潮池价值",
+  "core_mechanism": "平面图对偶连通性、区域分割计分、会交出连环区域的回合策略",
+  "inputs_outputs": "地图与落边 → 对局、结算与回放",
+  "project_path": "reef-mosaic--33bd978d--p14",
+  "status": "开发中"
+}

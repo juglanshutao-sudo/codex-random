@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "name": "分轨试音台",
+  "category": "E",
+  "project_id": "20261201-2791e7e3-P15",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "purpose": "多轨声音教学与混音练习者",
+  "main_user_action": "提供孤立示范音训练音色字典，从混合录音估计并导出分轨以供逐轨核听",
+  "core_mechanism": "从示范音谱学习非负字典，分帧非负激活估计和相位掩蔽重建，记录能量与模糊分配",
+  "inputs_outputs": "单声部训练录音和混音 WAV→学习字典、分轨 WAV、误差报告",
+  "project_path": "stem-dictionary--2791--p15",
+  "title": "分轨试音台",
+  "version": "V1",
+  "status": "独立审查中",
+  "exploratory": false,
+  "demo": "evidence/v1/bench/round/reed.wav",
+  "run": "sh verify.sh",
+  "validation_evidence": "evidence/v1/verify.txt",
+  "v1_source_commit": "87c05feda267bd123de330edcd4b4dd24961cb70"
+}

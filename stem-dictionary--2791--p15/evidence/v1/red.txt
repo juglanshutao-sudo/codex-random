@@ -1,0 +1,84 @@
+test_fresh_process_can_reopen_without_examples_or_truth (test_stems.AudioWorkflow.test_fresh_process_can_reopen_without_examples_or_truth) ... FAIL
+test_identical_labels_split_symmetrically (test_stems.AudioWorkflow.test_identical_labels_split_symmetrically) ... FAIL
+test_keep_existing_output (test_stems.AudioWorkflow.test_keep_existing_output) ... FAIL
+test_one_sample_and_zero_mix (test_stems.AudioWorkflow.test_one_sample_and_zero_mix) ... FAIL
+test_reject_rate_and_stereo_without_partial_results (test_stems.AudioWorkflow.test_reject_rate_and_stereo_without_partial_results) ... FAIL
+test_reject_silent_training (test_stems.AudioWorkflow.test_reject_silent_training) ... FAIL
+
+======================================================================
+FAIL: test_fresh_process_can_reopen_without_examples_or_truth (test_stems.AudioWorkflow.test_fresh_process_can_reopen_without_examples_or_truth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 47, in test_fresh_process_can_reopen_without_examples_or_truth
+    self.train()
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 40, in train
+    self.ok('train', self.p / 'train', self.model)
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 37, in ok
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/stem-dictionary--2791--p15/stems.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_identical_labels_split_symmetrically (test_stems.AudioWorkflow.test_identical_labels_split_symmetrically)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 60, in test_identical_labels_split_symmetrically
+    self.train()
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 40, in train
+    self.ok('train', self.p / 'train', self.model)
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 37, in ok
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/stem-dictionary--2791--p15/stems.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_keep_existing_output (test_stems.AudioWorkflow.test_keep_existing_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 88, in test_keep_existing_output
+    self.train()
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 40, in train
+    self.ok('train', self.p / 'train', self.model)
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 37, in ok
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/stem-dictionary--2791--p15/stems.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_one_sample_and_zero_mix (test_stems.AudioWorkflow.test_one_sample_and_zero_mix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 68, in test_one_sample_and_zero_mix
+    self.train()
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 40, in train
+    self.ok('train', self.p / 'train', self.model)
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 37, in ok
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/stem-dictionary--2791--p15/stems.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_reject_rate_and_stereo_without_partial_results (test_stems.AudioWorkflow.test_reject_rate_and_stereo_without_partial_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 73, in test_reject_rate_and_stereo_without_partial_results
+    self.train()
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 40, in train
+    self.ok('train', self.p / 'train', self.model)
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 37, in ok
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/stem-dictionary--2791--p15/stems.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_reject_silent_training (test_stems.AudioWorkflow.test_reject_silent_training)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_stems.py", line 84, in test_reject_silent_training
+    self.assertIn('silent', result.stderr.lower())
+AssertionError: 'silent' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/stem-dictionary--2791--p15/stems.py': [errno 2] no such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.143s
+
+FAILED (failures=6)

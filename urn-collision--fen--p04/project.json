@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P04",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "初碰分布 · urn-collision",
+  "category": "F",
+  "directory": "urn-collision--fen--p04",
+  "purpose": "概率实验者",
+  "core_mechanism": "泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较",
+  "inputs_outputs": "类别权重、抽样次数 → 真值、误差与模拟",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "4941a23",
+  "run": "python3 collision.py case --weights 5,2,2 --draws 4 --fractions",
+  "demo": "evidence/summary.csv",
+  "exploratory": true
+}
