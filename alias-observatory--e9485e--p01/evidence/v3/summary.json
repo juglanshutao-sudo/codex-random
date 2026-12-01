@@ -1,0 +1,89 @@
+{
+  "primary_holdout_decision": "positive",
+  "holdout": {
+    "nominal": {
+      "alternating_edges": {
+        "design_rate": 0.82666015625,
+        "baseline_rate": 0.7880859375,
+        "gain": 0.03857421875,
+        "ci95": [
+          0.01904296875,
+          0.0576171875
+        ],
+        "wins": 245,
+        "losses": 166,
+        "ties": 1637,
+        "per_truth_gain": {
+          "0.22": 0.0302734375,
+          "0.78": 0.046875
+        }
+      },
+      "random": {
+        "design_rate": 0.82666015625,
+        "baseline_rate": 0.67529296875,
+        "gain": 0.1513671875,
+        "ci95": [
+          0.1259765625,
+          0.177734375
+        ],
+        "wins": 539,
+        "losses": 229,
+        "ties": 1280,
+        "per_truth_gain": {
+          "0.22": 0.1318359375,
+          "0.78": 0.1708984375
+        }
+      }
+    },
+    "narrow": {
+      "alternating_edges": {
+        "design_rate": 0.552734375,
+        "baseline_rate": 0.560546875,
+        "gain": -0.0078125,
+        "ci95": [
+          -0.02978515625,
+          0.013671875
+        ],
+        "wins": 241,
+        "losses": 257,
+        "ties": 1550,
+        "per_truth_gain": {
+          "0.22": -0.015625,
+          "0.78": 0.0
+        }
+      },
+      "random": {
+        "design_rate": 0.552734375,
+        "baseline_rate": 0.5380859375,
+        "gain": 0.0146484375,
+        "ci95": [
+          -0.0126953125,
+          0.042102050781249734
+        ],
+        "wins": 419,
+        "losses": 389,
+        "ties": 1240,
+        "per_truth_gain": {
+          "0.22": 0.013671875,
+          "0.78": 0.015625
+        }
+      }
+    }
+  },
+  "exploratory_v1_edge_comparison": {
+    "design_rate": 0.828125,
+    "baseline_rate": 0.818359375,
+    "gain": 0.009765625,
+    "ci95": [
+      -0.025390625,
+      0.045361328124998934
+    ],
+    "wins": 47,
+    "losses": 42,
+    "ties": 423,
+    "per_truth_gain": {
+      "0.22": 0.01171875,
+      "0.78": 0.0078125
+    }
+  }
+}

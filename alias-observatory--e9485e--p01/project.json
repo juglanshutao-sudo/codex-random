@@ -8,11 +8,32 @@
   "user": "有候选周期与离散观测时隙的观测者、信号实验人员",
   "mechanism": "异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验",
   "form": "Python CLI / 离线复现实验",
-  "keywords": ["aliasing", "active sampling", "experimental design"],
+  "keywords": [
+    "aliasing",
+    "active sampling",
+    "experimental design"
+  ],
   "directory": "alias-observatory--e9485e--p01",
   "run": "python plan.py examples/history.csv --slots examples/night1.csv --frequencies .22 .78",
   "verify": "python verify.py --full",
-  "version": "V1",
+  "version": "V3",
   "status": "review_pending",
-  "evidence": ["PROTOCOL.md", "evidence/v0/stdout.txt", "evidence/v1/trials.csv.gz", "evidence/v1/summary.json", "evidence/v1/recovery.png", "evidence/demo/result.json", "evidence/v1/verification.txt"]
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/v0/stdout.txt",
+    "evidence/v1/trials.csv.gz",
+    "evidence/v1/summary.json",
+    "evidence/v1/recovery.png",
+    "evidence/demo/result.json",
+    "evidence/v1/verification.txt",
+    "docs/reviews/p11.md",
+    "docs/reviews/p12.md",
+    "docs/reviews/p13.md",
+    "docs/iterations.md",
+    "evidence/v3/PROTOCOL.md",
+    "evidence/v2/regression.txt",
+    "evidence/v3/pairs.csv",
+    "evidence/v3/summary.json",
+    "evidence/v3/verification.txt"
+  ]
 }
