@@ -95,6 +95,33 @@ def solve(profile, mode):
         "winners": winners,
         "witness": witness,
     }
+    truth_rank = {label: index for index, label in enumerate(profile.get("truth", []))}
+    @lru_cache(maxsize=None)
+    def family(mask):
+        """Number of optimal suffixes and extreme distances to the known order."""
+        if not mask:
+            return 1, 0, 0
+        count, least, greatest = 0, None, 0
+        for head in indices(mask):
+            if head_cost(mask, head) != optimum(mask):
+                continue
+            tail = mask ^ (1 << head)
+            ways, lower, upper = family(tail)
+            inversions = (sum(truth_rank[labels[other]] < truth_rank[labels[head]]
+                              for other in indices(tail)) if truth_rank else 0)
+            count += ways
+            least = inversions + lower if least is None else min(least, inversions + lower)
+            greatest = max(greatest, inversions + upper)
+        return count, least, greatest
+
+    count, least, greatest = family(full)
+    result["optimal_orders"] = count
+    result["optimal_orders_by_first"] = {
+        label: family(full ^ (1 << i))[0] if by_first[i] == best else 0
+        for i, label in enumerate(labels)}
+    if truth_rank:
+        result["optimal_truth_distance_range"] = [least, greatest]
+    family.cache_clear()
     if "truth" in profile:
         truth = profile["truth"]
         result["credit"] = str(Fraction(int(truth[0] in winners), len(winners)))

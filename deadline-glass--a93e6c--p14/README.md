@@ -1,6 +1,6 @@
 # Deadline Glass
 
-在单核实时调度练习中，找出第一个错过截止时间的**作业实例**，查看抢占前后的处理器分配，并算出它在截止前究竟还差几格。输入一份周期任务 JSON，即可比较抢占式 EDF 和显式固定优先级（FP），导出能逐时刻查询的轨迹。Python 3.10+，仅标准库；开发及复验环境为 Python 3.12.14 / Linux。
+在单核实时调度练习中，找出第一个错过截止时间的**作业实例**，查看抢占前后的处理器分配，并算出它在截止前究竟还差几格。输入一份周期任务 JSON，即可比较抢占式 EDF 和显式固定优先级（FP），导出能逐时刻查询的轨迹。当前版本 V3，兼容 V1 的轨迹格式。Python 3.10+，仅标准库；开发及复验环境为 Python 3.12.14 / Linux。
 
 ## 用一组作业追问一次失约
 
@@ -11,6 +11,7 @@ python3 -B glass.py compare examples/uppsala.json
 python3 -B glass.py run examples/uppsala.json --policy fp --horizon 9 --out fp.json
 python3 -B glass.py replay fp.json --from 5 --to 8
 python3 -B glass.py at fp.json 7
+python3 -B glass.py audit fp.json
 python3 -B glass.py explain fp.json
 python3 -B glass.py jobs fp.json --task B
 ```
@@ -47,13 +48,38 @@ A 每 5 格请求 2 格，B 每 7 格请求 4 格，两者的相对截止等于�
 | 命令 | 回答的问题 |
 |---|---|
 | `compare scenario.json [--horizon H]` | 用相同输入分别运行两策略，显示观察窗内的首失约、各任务最大已完成响应和最早不同调度。 |
-| `run scenario.json --policy edf\|fp [--out trace.json]` | 产生摘要，按需原子写入 JSON（覆盖指定轨迹文件）。 |
+| `run scenario.json --policy edf\|fp [--out trace.json]` | 产生摘要，按需原子创建 JSON。已有文件会保留；显式加 `--replace` 可覆盖目标轨迹。输入情景始终受保护。 |
 | `replay trace.json --from L --to R` | 显示 [L,R] 内事件及与 [L,R) 相交的执行片段。 |
 | `at trace.json t` | 快进到 t，查看事件结算后的运行作业和按调度顺序排列的就绪作业、欠账、比较键。t=H 时只列窗口末的待处理作业。 |
 | `explain trace.json [--job 'A#2']` | 输出某个实例到完成、截止或窗口末三者最早时刻的 CPU 分配及最终响应。默认调查首失约组中按名称排序的第一个。 |
+| `audit trace.json [--job ID]` | 展开首次失约组中的一个实例，显示其等待期间每一段的获选理由和算式，复算同一作业在另一策略下的欠账与响应。 |
 | `jobs trace.json [--task A]` | 列出全部或单个任务的释放、绝对截止、完成、响应、剩余工作与截止时欠账。“—”代表尚未完成或没有观察到失约，按列解读。 |
 
 [任意截止/积压示例](examples/backlog.json) 允许旧实例延续到后续周期。[德累斯顿课题](examples/dresden.json) 在 12 格中涵盖三个周期任务。可编辑副本，保持其他参数不变，对照改变执行量后的轨迹。JSON 轨迹带有原始输入、策略、版本、事件、连续区间与每个实例；读入时重算检查内容，后续查询取自保存的记录。单个有限窗口作业全都按时只说明该窗口的观测。
+
+## 截止时缺了时间，还是策略把时间给了别的作业？
+
+```sh
+python3 -B glass.py audit evidence/review-fp-h13.json
+python3 -B glass.py pressure examples/review-offsets.json --through 4
+python3 -B glass.py pressure examples/review-offsets.json
+python3 -B glass.py pressure examples/review-offsets.json --interval 1 4
+```
+
+评审例中，FP 在 4 让 α#1 欠下 2 格。观察 [1,4) 的 CPU，A#1 占 2 格、B#1 占 1 格，两者的固定优先级都高于 α#1。EDF 在相同输入上让 α#1 于 3 完成。只考察截止不晚于 4 的作业，每个区间里的必须执行量都能装进单核时间。把界限放到 5，出现首个**与策略无关的容量缺口**：[0,5) 内 A#1、B#1、α#1 的需求加起来是 7，只有 5 格可用。任何调度都至少欠下 2 格；具体哪个作业欠多少由策略决定。
+
+`pressure` 对给定释放相位和截止进行区间计数。只有释放不早于左端、截止不晚于右端的作业才贡献完整需求。自动扫描选择最早出现超载的截止，在同一截止选缺口最大、再选最晚起点的区间；`--interval A B` 可指定一个区间手工复核。单个区间有余量仅描述这个区间，`--through B` 则检查截止不晚于 B 的所有候选。
+
+## 一项任务每次最多能请求几格？
+
+```sh
+python3 -B glass.py budget examples/dresden.json --task T3
+python3 -B glass.py budget examples/dresden-thirds.json --task T3
+```
+
+`budget` 固定其他任务与释放相位，返回通过有限窗口全部区间需求不等式的最大整数执行量，并给出再加 1 格时首个失败区间。原题以 1 秒为格时，T3 上界为 1；改用每格 1/3 秒、同步放大周期、截止、执行时间和 H 后，上界是 4 格（4/3 秒）。尝试 5 格时，[0,36) 需要 39 格。该输出只约束指定的工作需求与窗口。固定优先级依然可能在某个更小的执行量下错过截止，可用 `run` 对照。
+
+若其他任务本身已出现过载，命令会报告将待选任务执行量降至零的见证。若其他任务未过载且待选任务在窗口内没有截止，报告该窗口没有给出有限上界。支持 `--through t` 缩短扫描。
 
 ## 复验
 
@@ -61,4 +87,6 @@ A 每 5 格请求 2 格，B 每 7 格请求 4 格，两者的相对截止等于�
 ./verify.sh
 ```
 
-脚本复算两道公开课题，运行独立逐格参照，检查 500 个固定种子配置的两种策略、同刻完成和共同失约、超载延续、十亿格稀疏窗口、损坏的轨迹及命令行导出回读。测试逐格核对运行者、整个队列每个作业的剩余量，以及全部作业的边界、响应和截止欠账。[复验记录](evidence/verification.txt) · [V0 小试](evidence/v0.txt) · [需求、来源与验收约定](docs/charter.md) · [验证说明](docs/validation.md)
+脚本复算两道公开课题，运行 18 项测试。500 个情景 × 两种策略逐格对照，另有 180 组情景穷举整数区间端点、各任务执行预算，并对照独立的 EDF 逐格首失约时间。它还验证同刻事件、超载延续、十亿格稀疏时间、20,000 次释放、两个并发导出的保护、已保存的 V1/V2 轨迹及审计账目的回读。
+
+[当前复验记录](evidence/v3-verification.txt) · [V2/V3 改进与推导](docs/iterations.md) · [独立 V1 评审](docs/reviews/independent-v1.md) · [历史 V1 记录](evidence/verification.txt) · [V0 小试](evidence/v0.txt) · [需求与来源](docs/charter.md) · [原调度器验证方法](docs/validation.md)

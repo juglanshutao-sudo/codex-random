@@ -21,9 +21,26 @@
     "quilt"
   ],
   "v1_commit": "0a4adfbb4153a2ca20b6f33bc91729edb84bf5f5",
-  "evidence": "evidence/acceptance-v1.json",
+  "evidence": "evidence/v3-edges.txt",
   "demo": "example/compiled/preview.png",
-  "verification": "python3 tests/acceptance.py",
+  "verification": "python3 -B tests/acceptance.py && python3 -B tests/render_edges.py",
   "review": "docs/reviews/independent-v1.md",
-  "v3_commit": "2f17d6db3852e349772438cf938545712cd26be5"
+  "v3_commit": "2f17d6db3852e349772438cf938545712cd26be5",
+  "code_version": "2f17d6db3852e349772438cf938545712cd26be5",
+  "run": "python3 quilt.py build example/moth/quilt.json build-01 --extrude",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "tests/acceptance.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "tests/render_edges.py"
+    ]
+  ],
+  "demand_sources": [
+    "https://github.com/aigengame/aseprite-automation/issues/48"
+  ]
 }

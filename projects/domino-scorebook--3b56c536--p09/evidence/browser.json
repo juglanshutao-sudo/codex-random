@@ -1,0 +1,115 @@
+{
+  "browser": "156.0.8078.79",
+  "network": "only loopback permitted by test",
+  "desktop": [
+    1380,
+    875
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "keyboard_route": [
+        [
+          "A",
+          "L",
+          "B",
+          5
+        ],
+        [
+          "C",
+          "L",
+          "D",
+          7
+        ],
+        [
+          "E",
+          "R",
+          null,
+          6
+        ]
+      ],
+      "terminal_score": 18,
+      "undo_redo": true,
+      "stepped_replay": true
+    },
+    {
+      "chapter": 2,
+      "keyboard_route": [
+        [
+          "G",
+          "R",
+          "F",
+          6
+        ],
+        [
+          "A",
+          "R",
+          "E",
+          3
+        ],
+        [
+          "C",
+          "R",
+          "B",
+          7
+        ],
+        [
+          "D",
+          "L",
+          null,
+          10
+        ]
+      ],
+      "terminal_score": 26,
+      "undo_redo": true,
+      "stepped_replay": true
+    },
+    {
+      "chapter": 3,
+      "keyboard_route": [
+        [
+          "E",
+          "R",
+          "D",
+          1
+        ],
+        [
+          "B",
+          "R",
+          "A",
+          6
+        ],
+        [
+          "C",
+          "L",
+          "F",
+          3
+        ],
+        [
+          "I",
+          "L",
+          "G",
+          9
+        ],
+        [
+          "H",
+          "L",
+          null,
+          9
+        ]
+      ],
+      "terminal_score": 28,
+      "undo_redo": true,
+      "stepped_replay": true
+    }
+  ],
+  "forged_replay": "Move 2: Tile E is burned.",
+  "replayed_import_score": 28,
+  "greedy_terminal_score": 19,
+  "mobile_touch_score": 1,
+  "uncaught_errors": []
+}

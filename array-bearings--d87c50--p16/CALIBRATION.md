@@ -1,0 +1,11 @@
+# Two known loudspeaker directions calibrate a synthetic board
+
+## Prespecified comparison
+
+V3 removes the assumption that the geometry supplied to the scanner always matches the physical simulation. The nominal board is copied from the classroom sheet. Several microphone placements are perturbed by 4–14 mm. Two separate synthetic 420 Hz pilot takes come from 0° and 90°. Eight other directions provide held-out, clean broadband tests. The calibration receives pilot samples and directions but never receives the perturbed coordinates or test bearings. Compare the nominal map, the recovered map, and the true-map upper benchmark on the exact same target pressures and 1° grid.
+
+A microphone i relative to microphone 0 accumulates positive received phase 2π f (rᵢ − r₀)·u / c. Take the angle of Xᵢ times the conjugate of X₀ in the pilot bin, convert to a path length using c/(2π f), and solve both projection equations for x and y by least squares. Require a declared bound on each reference-to-sensor distance strictly below half a pilot wavelength, and well-separated pilot directions. Positions are identifiable only up to common translation. Direction estimates are interval-scale degrees on a circle. Use the shortest circular difference.
+
+**Predictions before running.** In clean pilot data, the relative recovered coordinates should match the true ones to within one micrometre and recover the exact-grid held-out bearings, lowering mean error relative to nominal geometry. On independent Gaussian pilot noise (−15, −5, +10 dB sample-domain SNR), position errors should generally increase as SNR falls. At low SNR a measured calibration may perform worse than the nominal map. A rank-deficient set of pilot directions must fail. Wide-aperture phase wrapping must be rejected before attempting the experiment. The declared bound refers to the simulated layout. Real deployments would need independent knowledge of that bound.
+
+Each noisy point uses 16 fixed seeds and the same 800-frame pilot duration. SNR is defined from the unit-peak cosine's mean square (½) relative to the expected noise variance in each independent microphone and pilot. Targets stay clean to isolate calibration error. Varying pilot headings, noise, placement or the tone in the JSON creates a new comparison. These experiments do not estimate sampling-clock or direction-label errors.

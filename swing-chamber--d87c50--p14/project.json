@@ -10,12 +10,16 @@
   "core_mechanism": "精确计算加权投票中的摇摆权力与关键排列，并给出联盟见证。",
   "purpose": "Civics students explain why voting weight and coalition power diverge in threshold bodies",
   "inputs_outputs": "Integer weights, quota and labels → power fractions, witness coalitions and quota sweep",
-  "status": "独立评审中",
-  "version": "V1",
-  "code_commit": "3db73f019a32390d43441ec71a7b9dacc8b513a4",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "9ab6c31882b11ede4d32ae1c4264c49eb3fc5e6b",
   "exploratory": false,
   "demand_evidence": false,
   "run": "python swing.py report examples/river-council.json",
   "demo": "evidence/demo.txt",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p15",
+    "/root"
+  ]
 }

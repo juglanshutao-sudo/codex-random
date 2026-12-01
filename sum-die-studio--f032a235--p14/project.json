@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P14",
+  "slot": "P14",
+  "title": "总点数推断 · Sum Die Studio",
+  "category": "E",
+  "path": "sum-die-studio--f032a235--p14",
+  "purpose": "概率教学者从只保留总点数的重复投掷学习同一枚骰子的面概率并解释隐藏组合",
+  "core_mechanism": "在卷积系数上训练潜在独立同分布面的 EM 模型，逐回合总点数产生条件面数后验和样本外对数似然",
+  "inputs_outputs": "每回合投掷次数、总和及人工订正 → 可保存模型、下一组总和预测和隐含面数解释",
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_versions": {
+    "V1": "1855e58adf17b4a694528a8a0022e3c4476e1dd2"
+  },
+  "owner": "/root/p14",
+  "review": "reviews/README.md",
+  "run": "见 README 的复现命令",
+  "demo": "README.md",
+  "research": false
+}

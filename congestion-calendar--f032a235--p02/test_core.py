@@ -95,6 +95,21 @@ class Checks(unittest.TestCase):
             self.assertTrue(ex["proven"])
             self.assertEqual(ex["lower"], optimum)
 
+    def test_integer_pressure_at_rounding_boundary(self):
+        n = 2**54
+        jobs = [{"id": name, "duration": 2 if name == "A" else 1,
+                 "demand": {"x": n - (name == "A")}} for name in "ABCD"]
+        p = Project.read({"capacity": {"x": n}, "tasks": jobs})
+        first = schedule(p, "switch", 4, trace=True)["decisions"][0]
+        self.assertEqual((first["branch"], first["job"]), ("tail", "A"))
+        jobs = [
+            {"id": "A", "duration": 1, "demand": {"x": n - 1, "y": 0}},
+            {"id": "B", "duration": 1, "demand": {"x": 0, "y": n}},
+        ]
+        p = Project.read({"capacity": {"x": n, "y": n}, "tasks": jobs})
+        first = schedule(p, "scarce", trace=True)["decisions"][0]
+        self.assertEqual((first["resource"], first["job"]), ("y", "B"))
+
     def test_budget_and_threshold(self):
         p = Project.read(bench())
         limited = solve(p, 1)

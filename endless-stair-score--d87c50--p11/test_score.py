@@ -9,6 +9,7 @@ import numpy as np
 
 from inspect_cue import inspect
 from stair import blocks, compile_score, render
+from verify_edits import channel_trials, edit_trials
 
 
 class StairTests(unittest.TestCase):
@@ -45,11 +46,22 @@ class StairTests(unittest.TestCase):
                 stream.writeframes(pcm.tobytes())
             self.assertFalse(inspect(variant, dest)["seams"][0]["pass"])
 
+    def test_channel_integrity_follows_scored_width(self):
+        with tempfile.TemporaryDirectory() as directory:
+            outcomes = channel_trials(Path(directory))
+            self.assertTrue(outcomes["pass"], outcomes)
+
+    def test_curved_performance_controls(self):
+        with tempfile.TemporaryDirectory() as directory:
+            outcomes = edit_trials(Path(directory))
+            self.assertTrue(outcomes["pass"], outcomes)
+
     def test_invalid_controls_preserve_existing_master(self):
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory) / "cue.wav"
             destination.write_bytes(b"existing master")
-            for changes in [{"seconds": 0}, {"reed": float("nan")}, {"travel_oct": 50}, {"typo": 1}]:
+            for changes in [{"seconds": 0}, {"reed": float("nan")}, {"travel_oct": 50}, {"typo": 1},
+                            {"motion": "unknown"}, {"motion": "push", "seconds": 1, "travel_oct": 3}]:
                 bad = copy.deepcopy(self.score)
                 bad["sections"][0].update(changes)
                 with self.assertRaises(ValueError):

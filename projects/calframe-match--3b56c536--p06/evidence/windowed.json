@@ -1,0 +1,49 @@
+{
+  "ready": true,
+  "best": [
+    "dark-ok.fits"
+  ],
+  "candidates": [
+    {
+      "master": "dark-ok.fits",
+      "state": "compatible",
+      "reasons": []
+    },
+    {
+      "master": "fast.fits",
+      "state": "mismatch",
+      "reasons": [
+        {
+          "field": "readout_mode",
+          "test": "mismatch",
+          "light": "slow",
+          "master": "fast"
+        }
+      ]
+    },
+    {
+      "master": "no-origin.fits",
+      "state": "unknown",
+      "reasons": [
+        {
+          "field": "roi_x",
+          "test": "unknown",
+          "light": "known",
+          "master": "absent"
+        }
+      ]
+    },
+    {
+      "master": "same-size-shifted.fits",
+      "state": "mismatch",
+      "reasons": [
+        {
+          "field": "roi_x",
+          "test": "mismatch",
+          "light": "40",
+          "master": "0"
+        }
+      ]
+    }
+  ]
+}

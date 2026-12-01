@@ -194,7 +194,43 @@ def cycle_oracle():
     check(max(abs(n / p['draws'] - 0.25) for n in counts.values()) < 0.04, 'cycle frequency diagnostic')
 
 
+def check_census():
+    from fractions import Fraction
+    from census import census
+    # Compute an independent matrix-tree cofactor via fraction-preserving elimination.
+    for w,h in [(2,2),(3,2),(4,3)]:
+        size=w*h-1
+        a=[[Fraction(0) for j in range(size)] for i in range(size)]
+        for u in range(w*h):
+            for v in ([u+1] if u%w+1<w else []) + ([u+w] if u+w<w*h else []):
+                if u<size:a[u][u]+=1
+                if v<size:a[v][v]+=1
+                if v<size and u<size:a[v][u]-=1;a[u][v]-=1
+        determinant=Fraction(1)
+        for i in range(size):
+            pivot=a[i][i]
+            determinant*=pivot
+            for j in range(i+1,size):
+                ratio=a[j][i]/pivot
+                for k in range(i+1,size):
+                    a[j][k]-=ratio*a[i][k]
+        rows,summary=census(w,h)
+        check(len(rows)==determinant,'exact census count vs matrix tree')
+    keyed={r['mask']:r for r in rows}
+    pair=summary['strict_metric_reversal']
+    first=keyed[pair['smaller_mean_larger_p95']];second=keyed[pair['larger_mean_smaller_p95']]
+    check(Fraction(first['edge_mean'])<Fraction(second['edge_mean']) and first['edge_p95']>second['edge_p95'],'metric reversal')
+    import tempfile,subprocess,sys
+    with tempfile.TemporaryDirectory() as tmp:
+        dest=Path(tmp)/'out'
+        subprocess.run([sys.executable,'-B',str(HERE/'census.py'),'4','3',str(dest)],check=True)
+        for f in ('trees.csv','summary.json'):
+            check((dest/f).read_bytes()==(HERE/'evidence'/'census'/f).read_bytes(),f)
+    print('PASS: matrix-tree counts on three grids and full census of 2415 trees')
+
+
 if __name__ == '__main__':
+    check_census()
     cycle_oracle()
     replay_and_errors()
     trials, routes = oracle_audit()

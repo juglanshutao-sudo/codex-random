@@ -18,3 +18,5 @@ else
 fi
 test ! -s "$scratch/stdout"
 diff -u evidence/bad-load.txt "$scratch/diagnostic"
+python3 unit_forge.py examples/acceptance.uf > "$scratch/contracts.txt"
+diff -u evidence/v3-contract.txt "$scratch/contracts.txt"

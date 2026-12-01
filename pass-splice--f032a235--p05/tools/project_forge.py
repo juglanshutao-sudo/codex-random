@@ -11,7 +11,7 @@ ZIP_SHA = "f691f38279c40193c89a82183570262211ab38b150cddeee792c7cf48d0261d9"
 CURVES = ["DEPT", "GR_STGC", "CALI", "PHIX"]
 
 
-def project(archive, output):
+def project(archive, output, full=False):
     blob = archive.read_bytes()
     if hashlib.sha256(blob).hexdigest() != ZIP_SHA:
         raise ValueError("archive checksum mismatch")
@@ -32,7 +32,7 @@ def project(archive, output):
             records = []
             for number, line in enumerate(lines[data+1:], data+2):
                 values = line.split()
-                if Decimal("3199.5") <= Decimal(values[0]) <= Decimal("3205"):
+                if full or Decimal("3199.5") <= Decimal(values[0]) <= Decimal("3205"):
                     records.append((number, [values[i] for i in columns]))
             filename = label.lower() + ".las"
             header = ["~Version", "VERS. 2.0 : version", "WRAP. NO : one record per line",
@@ -54,5 +54,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--full",action="store_true",help="retain every measured depth in the two original runs")
     args = parser.parse_args()
-    project(args.archive, args.output)
+    project(args.archive, args.output, args.full)

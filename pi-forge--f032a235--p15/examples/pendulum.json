@@ -1,0 +1,9 @@
+{
+  "dimensions": ["L", "T"],
+  "repeating": ["g", "ell"],
+  "variables": [
+    {"name": "period", "powers": {"T": 1}},
+    {"name": "g",      "powers": {"L": 1, "T": -2}},
+    {"name": "ell",    "powers": {"L": 1}}
+  ]
+}

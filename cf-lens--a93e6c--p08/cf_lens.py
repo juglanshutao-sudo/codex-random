@@ -3,6 +3,8 @@
 import argparse
 import csv
 import hashlib
+import io
+import re
 import json
 import math
 import os
@@ -14,8 +16,10 @@ from pathlib import Path
 import numpy as np
 from scipy.io import netcdf_file
 
+from provenance import FILES, check_native_codes, report_id
 
-VERSION = "1.0.0"
+
+VERSION = "3.0.0"
 STATES = ("valid", "fill", "missing", "nonfinite", "below", "above", "overflow")
 DEFAULT_FILL = {"i1": -127, "i2": -32767, "i4": -2147483647,
                 "f4": 9.969209968386869e36, "f8": 9.969209968386869e36}
@@ -56,6 +60,16 @@ def open_data(path):
         yield dataset
 
 
+def read_data(path, operation, *args):
+    """Let failing scan frames release views before closing SciPy's mmap."""
+    with open_data(path) as dataset:
+        try:
+            return operation(dataset, *args)
+        except (ValueError, TypeError, IndexError, OverflowError) as exc:
+            message = str(exc)
+    raise ValueError(message)
+
+
 class Rule:
     """Reasons are mutually exclusive. Stored equality is exact, including NaN fill."""
     def __init__(self, var):
@@ -67,7 +81,16 @@ class Rule:
         flag = str(public(attrs.get("_Unsigned", "false"))).lower()
         if flag not in ("false", "true") or (flag == "true" and self.dtype.kind != "i"):
             raise ValueError("_Unsigned must be true/false and true requires signed integer storage")
-        self.unsigned = flag == "true"
+        # Appendix A permits wider signed-integer attributes on NC_BYTE.
+        # An upper bound such as short(250) declares an unsigned byte domain
+        # even in older files which predate the explicit _Unsigned attribute.
+        bounds = ("valid_range", "valid_min", "valid_max")
+        def wider_byte_bound(values):
+            return key == "i1" and values.dtype.kind == "i" and values.dtype.itemsize > 1
+
+        wide = [np.asarray(attrs[n]) for n in bounds if n in attrs]
+        implies_unsigned = any(wider_byte_bound(v) and np.any(v > 127) for v in wide)
+        self.unsigned = flag == "true" or ("_Unsigned" not in attrs and implies_unsigned)
         self.packed_type = np.dtype(self.dtype.str.replace("i", "u")) if self.unsigned else self.dtype
         self.warnings = []
 
@@ -79,6 +102,11 @@ class Rule:
 
         def codes(name, count=None):
             values = numbers(name, count)
+            if name in bounds and wider_byte_bound(values):
+                limits = np.iinfo(self.packed_type)
+                if any(not limits.min <= int(v) <= limits.max for v in values):
+                    raise ValueError(f"{name} outside interpreted byte domain {limits.min}..{limits.max}")
+                return values.tolist()
             if self.dtype.kind == "i":
                 limits = np.iinfo(self.dtype)
                 if any(not math.isfinite(float(v)) or int(v) != v or
@@ -239,7 +267,10 @@ def scan(dataset, name, points, per_status, chunk_size, sha):
                 sha, name, compact(ids), compact(coordinates), public(raw[local]), public(packed[local]),
                 STATES[states[local]], float(physical[local]) if states[local] == 0 else "",
                 public(var._attributes.get("units", "")), "requested" if position in requested else "example")))
-    summary = {"schema_version": 1, "tool_version": VERSION, "sha256": sha,
+    sample_plan = {"per_status": per_status,
+                   "requested": [[int(i) for i in np.unravel_index(n, shape)]
+                                 if shape else [] for n in sorted(requested)]}
+    summary = {"schema_version": 2, "sampling": sample_plan, "tool_version": VERSION, "sha256": sha,
                "variable": name, **describe(var), "rule": rule.description(),
                "total": total, "counts": dict(zip(STATES, map(int, counts))),
                "physical_range": extrema, "sample_rows": len(samples)}
@@ -251,11 +282,96 @@ def file_state(path):
     return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
 
 
+def encoded_point(indices):
+    if not isinstance(indices, list) or any(type(n) is not int or n < 0 for n in indices):
+        raise ValueError("report index must be a list of nonnegative integers")
+    return ",".join(map(str, indices)) or "scalar"
+
+
+def verify_report(path, directory, expected_id, chunk_size):
+    before = file_state(path)
+    contents = {name: (directory / name).read_bytes() for name in FILES}
+    receipt = report_id(contents)
+    if expected_id is not None:
+        if not re.fullmatch(r"[0-9a-fA-F]{64}", expected_id):
+            raise ValueError("expected-id must be 64 hexadecimal digits")
+        if receipt != expected_id.lower():
+            raise ValueError("report receipt differs from expected-id")
+    summary = json.loads(contents["summary.json"])
+    if not isinstance(summary, dict):
+        raise ValueError("summary.json must contain an object")
+    reader = csv.DictReader(io.StringIO(contents["samples.csv"].decode("utf-8"), newline=""), strict=True)
+    if reader.fieldnames != list(FIELDS):
+        raise ValueError("unexpected samples.csv column names or order")
+    rows = list(reader)
+    if any(None in row or None in row.values() for row in rows):
+        raise ValueError("malformed samples.csv row")
+    if chunk_size < 1:
+        raise ValueError("chunk-size must be positive")
+    if len(rows) != summary.get("sample_rows"):
+        raise ValueError("sample row count differs from summary")
+    sha = digest(path)
+    if (sha, before[2]) != (summary.get("sha256"), summary.get("size_bytes")):
+        raise ValueError("source SHA-256 or byte length differs from report")
+    variable = summary.get("variable")
+    if not isinstance(variable, str):
+        raise ValueError("missing variable name in summary")
+    if not isinstance(summary.get("source_name"), str) or not summary["source_name"]:
+        raise ValueError("missing original source name")
+    schema = summary.get("schema_version")
+    if schema == 2 and summary.get("tool_version") == VERSION:
+        plan = summary.get("sampling")
+        if not isinstance(plan, dict) or not isinstance(plan.get("requested"), list):
+            raise ValueError("invalid sampling plan")
+        per_status = plan.get("per_status")
+        if type(per_status) is not int or not 0 <= per_status <= 10000:
+            raise ValueError("invalid per_status in sampling plan")
+        points = [encoded_point(index) for index in plan["requested"]]
+    elif schema == 1 and summary.get("tool_version") in ("1.0.0", "2.0.0"):
+        # Older reports predate a saved sample plan. Verify the supplied locations.
+        points = [encoded_point(json.loads(row["index"])) for row in rows]
+        per_status = 0
+    else:
+        raise ValueError("unsupported report schema or tool version")
+    calculated, wanted = read_data(path, scan, variable, points, per_status, chunk_size, sha)
+    # An identical source may be renamed. Its original name is descriptive.
+    calculated.update(size_bytes=before[2], source_name=summary["source_name"])
+    if schema == 1:
+        calculated.pop("sampling")
+        calculated.update(schema_version=1, tool_version=summary["tool_version"])
+    for field in sorted(summary.keys() | calculated.keys()):
+        if field not in summary or field not in calculated:
+            raise ValueError(f"summary field set differs from source replay: {field}")
+        if json.dumps(summary[field], sort_keys=True) != json.dumps(calculated[field], sort_keys=True):
+            raise ValueError(f"summary field differs from source replay: {field}")
+    if len(rows) != len(wanted):
+        raise ValueError("sample count differs from replay")
+    for line, (observed, expected) in enumerate(zip(rows, wanted), 2):
+        if schema == 1:
+            if observed["selection"] not in ("requested", "example"):
+                raise ValueError(f"samples.csv line {line}: invalid selection")
+            expected["selection"] = observed["selection"]
+        for field in FIELDS:
+            if observed[field] != str(expected[field]):
+                raise ValueError(f"samples.csv line {line}, field {field} differs from source replay")
+    native_version = check_native_codes(path, variable, rows)
+    if file_state(path) != before:
+        raise ValueError("source file changed during verification")
+    result = {"status": "verified", "sha256": sha, "report_id": receipt,
+              "variable": variable, "scanned_values": calculated["total"],
+              "native_sample_reads": len(rows), "netcdf_c": native_version,
+              "sampling": "replayed" if schema == 2 else "legacy rows only",
+              "receipt_matched": expected_id is not None}
+    print(json.dumps(result, indent=2))
+
+
 def run(args):
     path = Path(args.file)
+    if args.command == "verify":
+        verify_report(path, Path(args.report), args.expected_id, args.chunk_size)
+        return
     if args.command == "list":
-        with open_data(path) as dataset:
-            info = {k: describe(v) for k, v in dataset.variables.items()}
+        info = read_data(path, lambda ds: {k: describe(v) for k, v in ds.variables.items()})
         print(json.dumps(info, ensure_ascii=False, indent=2))
         return
     if args.chunk_size < 1 or not 0 <= args.per_status <= 10000:
@@ -265,21 +381,22 @@ def run(args):
         raise ValueError(f"destination exists: {output}")
     before = file_state(path)
     sha = digest(path)
-    with open_data(path) as dataset:
-        summary, rows = scan(dataset, args.variable, args.point, args.per_status, args.chunk_size, sha)
+    summary, rows = read_data(path, scan, args.variable, args.point, args.per_status, args.chunk_size, sha)
     if file_state(path) != before:
         raise ValueError("source file changed during scan")
     summary.update(source_name=path.name, size_bytes=before[2])
     with tempfile.TemporaryDirectory(prefix=".cf-lens-", dir=output.parent) as tmp:
         staging = Path(tmp) / "report"
         staging.mkdir()
-        (staging / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+        (staging / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         with (staging / "samples.csv").open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, FIELDS)
             writer.writeheader()
             writer.writerows(rows)
+        receipt = report_id({name: (staging / name).read_bytes() for name in FILES})
         os.rename(staging, output)
     print(f"{summary['total']} values; {summary['counts']['valid']} valid; {len(rows)} sample rows → {output}")
+    print(f"report_id={receipt}")
 
 
 def main():
@@ -294,9 +411,14 @@ def main():
     audit.add_argument("--point", action="append", default=[], help="zero-based indices in native dimension order, e.g. 0,1; 'scalar' for 0-D")
     audit.add_argument("--per-status", type=int, default=1, help="first N examples of each status in native order (default 1)")
     audit.add_argument("--chunk-size", type=int, default=65536, help="maximum values per decoding block")
+    verify = subs.add_parser("verify", help="replay a report against its source and read sample codes via netCDF-C")
+    verify.add_argument("file")
+    verify.add_argument("report", help="directory with summary.json and samples.csv")
+    verify.add_argument("--expected-id", help="trusted report_id printed by audit")
+    verify.add_argument("--chunk-size", type=int, default=65536)
     try:
         run(parser.parse_args())
-    except (ValueError, OSError, TypeError, IndexError, EOFError, OverflowError) as exc:
+    except (ValueError, OSError, TypeError, IndexError, EOFError, OverflowError, csv.Error) as exc:
         parser.exit(2, f"cf-lens: {exc}\n")
 
 

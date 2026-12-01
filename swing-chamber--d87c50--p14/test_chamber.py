@@ -80,3 +80,55 @@ class Correctness(unittest.TestCase):
     def test_single_player_and_zero_weight(self):
         self.compare([6], 1)
         self.compare([0,0,6], 6)
+
+
+class DualBoundary(unittest.TestCase):
+    def test_18_districts_at_both_quota_extremes(self):
+        # Here each integer subtotal uniquely identifies its coalition as a bit mask.
+        weights = [1 << i for i in range(18)]
+        total = sum(weights)
+        members = voters(weights)
+        for q in [1, 4, total - 3, total]:
+            rows = analyze(members, q)['members']
+            for i, row in enumerate(rows):
+                w = weights[i]
+                counts = [0] * 18
+                for mask in range(max(0, q-w), q):
+                    if not mask & w:
+                        counts[mask.bit_count()] += 1
+                self.assertEqual(row['swings_by_predecessor_count'], counts)
+                pivots = sum(c * math.factorial(k) * math.factorial(17-k) for k, c in enumerate(counts))
+                self.assertEqual(row['pivotal_orders'], pivots)
+                wit = row['witness']
+                if any(counts):
+                    before = wit['losing']
+                    self.assertNotIn(members[i][0], before)
+                    self.assertEqual(len(set(before)), len(before))
+                    self.assertEqual(wit['winning'], before + [members[i][0]])
+                    self.assertEqual(wit['before_weight'], sum(dict(members)[name] for name in before))
+                    self.assertEqual(wit['after_weight'], wit['before_weight'] + w)
+                    self.assertLess(wit['before_weight'], q)
+                    self.assertGreaterEqual(wit['after_weight'], q)
+                else:
+                    self.assertIsNone(wit)
+
+
+class SweepReuse(unittest.TestCase):
+    def test_counts_match_brute_and_build_once_per_positive_weight_member(self):
+        from unittest.mock import patch
+        from fractions import Fraction
+        import chamber
+        from swing import sweep_rows
+        weights = [0, 1, 3, 7, 8]
+        members = voters(weights)
+        for first, last in [(1, 8), (4, 15), (15, 19), (19, 19)]:
+            with patch.object(chamber, 'predecessor_table', wraps=chamber.predecessor_table) as builds:
+                rows = list(sweep_rows(members, first, last))
+            self.assertEqual(builds.call_count, 4)
+            expected = []
+            for q in range(first, last + 1):
+                swings, pivots, _ = brute(weights, q)
+                for i, (name, weight) in enumerate(members):
+                    expected.append((q, name, weight, swings[i], str(Fraction(swings[i], sum(swings))),
+                                     str(Fraction(swings[i], 16)), pivots[i], str(Fraction(pivots[i], 120))))
+            self.assertEqual(rows, expected)

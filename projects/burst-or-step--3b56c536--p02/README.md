@@ -54,3 +54,9 @@ Clean records returned the correct step and level at every sample for both fits.
 - The R changepoint documentation describes manual penalties, minimum segment lengths, exact PELT and SegNeigh searches and the convention of identifying the last observation in a regime. Our explicit zero-based interval output and fixed-penalty comparison make boundary conventions auditable. A remaining gap at V1 is the sensitivity of reported pulse thresholds to the manual penalty. [cpt.mean](https://search.r-project.org/CRAN/refmans/changepoint/html/cpt.mean.html)
 
 The code, synthetic data and figure in this directory were created for this experiment; the included [0BSD license](LICENSE) covers them. The linked paper and documentation retain their authors' terms. No external implementation, dataset, diagram or text is redistributed. [Iteration history](ITERATIONS.md)
+
+## How far does the four-sample threshold travel?
+
+Run `python3 -B sensitivity.py /tmp/new-burst-sensitivity` to sweep three cut penalties, three loss caps, two burst amplitudes and all durations from one through twelve on the same 24 noise traces. With cap 2.25, penalties 2, 4 and 6 first recover a majority of bursts at durations 2, 4 and 6 respectively. With cap 1 and penalty 6, neither amplitude reaches majority within the tested range.
+
+For an isolated noiseless pulse between sufficiently long correctly fitted background plateaus, the extra segment pays two cut penalties. Equality favors the fit with fewer cuts. The first integer duration giving a strict saving is one plus the floor of twice the penalty divided by the capped squared level difference. The observed majority thresholds agreed in all 16 cells where that predicted duration was tested; the other two cells ended before the predicted duration of 13. This comparison applies to the tested levels, noise and tolerance. [Thresholds and paired observations](results/sensitivity/)

@@ -1,0 +1,47 @@
+Batch lead /root fresh-archive launch checks; browser projects reference their full interaction logs.
+
+P01 · 0bc59697f1fd7209ebbbbe317c0a1cebff62b53f · python compass.py case --x 0 --y 3
+exit 0; stdout 202 bytes; first line: {
+
+P02 · 999bac27bd797de5bec10c01cb86a9050b754db3 · python ledger.py experiment --out reproduced
+exit 0; stdout 910 bytes; first line: {
+
+P03 · c8a9442d759a61828b716cbf507ae5f360eb12aa · python experiment.py --out reproduced
+exit 0; stdout 1284 bytes; first line: {
+
+P04 · 1d89a820487df2b4e6d7c14a570ab92608d0fe44 · python study.py reproduction
+exit 0; stdout 484 bytes; first line: id,scenario,quantity,mean,lower,upper,margin_low,margin_high,decision
+
+P05 · a9047b62d6abb04b23603d8b8614685a77845854 · python reliquary.py samples/lantern-shoal.apng my-stills
+exit 0; stdout 51 bytes; first line: 7 displayed frames, 97/60 s per play → my-stills
+
+P06 · cebf53fe454e80cc1d2b0c011eedd351d780ecdb · python block_atlas.py slice fixtures/three.bgz 3 6
+exit 0; stdout 6 bytes; first line: dEFGhi
+
+P07 · 2f918cdc5f3aefcfbeaeb1913fb607b5a7a2716a · python invite.py examples/inbox/*.ics
+exit 0; stdout 1706 bytes; first line: ACTIVE  "critique@studio.example"  master
+
+P08 · 2f918cdc5f3aefcfbeaeb1913fb607b5a7a2716a · python compass.py fixtures/current.ini fixtures/tune.patch
+exit 0; stdout 921 bytes; first line: {
+
+P09 · acb547bdf68d1dd0c49ac5aa8af7722789ef4909 · index.html exercised through the browser, see P09_testlog.txt
+
+P10 · acb547bdf68d1dd0c49ac5aa8af7722789ef4909 · python edition.py --plate narrows --seed 741 --out pulls --png
+exit 0; stdout 115 bytes; first line: pulls/narrows-741-4300m-16p-t0.42.json
+
+P11 · acb547bdf68d1dd0c49ac5aa8af7722789ef4909 · python stair.py examples/freight-return.json take
+exit 0; stdout 68 bytes; first line: The Third Landing / Freight Return — 4 sections, 9.250 s → take
+
+P12 · acb547bdf68d1dd0c49ac5aa8af7722789ef4909 · python prefix.py audit examples/counts.json --max-bits 4
+exit 0; stdout 1592 bytes; first line: {
+
+P13 · acb547bdf68d1dd0c49ac5aa8af7722789ef4909 · index.html exercised through the browser, see P13_testlog.txt
+
+P14 · 9ab6c31882b11ede4d32ae1c4264c49eb3fc5e6b · python swing.py report examples/river-council.json
+exit 0; stdout 889 bytes; first line: River council | 6 votes to pass, 9 available
+
+P15 · 2e292c587945a44b86ddf909e4ec2ab5c99ce4d5 · python replay.py examples/on-call.json
+exit 0; stdout 1752 bytes; first line: SNAPSHOT REPLAY
+
+P16 · 992bbc23bf112c1140f36a43e308e0d19d834674 · python bearings.py examples/classroom.json --out run
+exit 0; stdout 307 bytes; first line: board-8k           single-peak  candidates [37]

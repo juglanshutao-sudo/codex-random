@@ -1,0 +1,15 @@
+{
+  "initial": {"x": 1, "y": 1, "z": 1},
+  "transactions": {
+    "A": [{"read": "y", "as": "r"}, {"write": "x", "value": 0, "when": ["r", "==", 1]}],
+    "B": [{"read": "z", "as": "r"}, {"write": "y", "value": 0, "when": ["r", "==", 1]}],
+    "C": [{"read": "x", "as": "r"}, {"write": "z", "value": 0, "when": ["r", "==", 1]}]
+  },
+  "schedule": [
+    ["A", "begin"], ["B", "begin"], ["C", "begin"],
+    ["A", "next"], ["B", "next"], ["C", "next"],
+    ["A", "next"], ["B", "next"], ["C", "next"],
+    ["A", "commit"], ["B", "commit"], ["C", "commit"]
+  ],
+  "invariant": {"sum": ["x", "y", "z"], "at_least": 1}
+}

@@ -1,7 +1,9 @@
 (() => {
   'use strict';
   const G=VeinGarden, el=id=>document.getElementById(id);
-  let recipe=G.validate(G.initial), state=G.at(recipe), timer=null, tool='add';
+  const opening={...G.initial,frame:75,view:'difference',events:[{at:37,tool:'add',x:680,y:292}]};
+  let recipe=G.validate(opening), state=G.at(recipe), timer=null, tool='add';
+  let baseline=null, lensEvent=null;
   let position={x:450,y:275}, cursorOn=false, bedKey='';
   const status=message=>{el('status').textContent=message;};
   function setRecipeValues(){
@@ -16,12 +18,31 @@
       el('fig').textContent=form.plate;el('latin').textContent=form.name;el('specimen').textContent=form.zh;
     }
     el('living').innerHTML=Plate.living(state,el('sources').checked);
+    const comparing=recipe.view==='difference';
+    el('plain').setAttribute('aria-pressed',!comparing);
+    el('diff').setAttribute('aria-pressed',comparing);
+    el('legend').hidden=!comparing;
+    lensEvent=null;
+    if(comparing){
+      if(!baseline || baseline.frame>state.frame) baseline=G.start({...recipe,events:[]});
+      while(baseline.frame<state.frame) G.step(baseline);
+      const delta=G.compare(state,baseline);
+      for(const event of recipe.events){
+        if(event.at<=state.frame && (!lensEvent || event.at>=lensEvent.at)) lensEvent=event;
+      }
+      el('comparison').innerHTML=Plate.comparison(delta,lensEvent);
+      el('addedCount').textContent=delta.added.length;
+      el('absentCount').textContent=delta.absent.length;
+    }else el('comparison').replaceChildren();
     el('nodes').textContent=state.nodes.length.toLocaleString('en-US');
     el('events').textContent=recipe.events.length;
     el('frame').max=G.endFrame(recipe);el('frame').value=state.frame;
     el('clock').textContent=String(state.frame).padStart(3,'0')+' / '+String(G.endFrame(recipe)).padStart(3,'0');
     el('undo').disabled=!recipe.events.length;
     el('play').textContent=timer!==null?'Ⅱ 暂停生长':state.frame>=G.endFrame(recipe)?'▶ 从头生长':'▶ 继续生长';
+    drawCursor();
+  }
+  function drawCursor(){
     el('cursor').setAttribute('transform','translate('+position.x+' '+position.y+')');
     el('cursor').setAttribute('visibility',cursorOn?'visible':'hidden');
     el('cursor').querySelector('circle').setAttribute('r',tool==='erase'?44:34);
@@ -44,7 +65,7 @@
     },100);
     draw();
   }
-  function rebuild(){stop();recipe.frame=Math.min(recipe.frame,G.endFrame(recipe));state=G.at(recipe);setRecipeValues();draw();}
+  function rebuild(){stop();baseline=null;recipe.frame=Math.min(recipe.frame,G.endFrame(recipe));state=G.at(recipe);setRecipeValues();draw();}
   function setTool(which){
     tool=which;el('add').setAttribute('aria-pressed',which==='add');
     el('erase').setAttribute('aria-pressed',which==='erase');
@@ -66,20 +87,31 @@
   }
   el('plate').addEventListener('click',e=>{
     const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(el('plate').getScreenCTM().inverse());
+    if(p.x<0 || p.x>800 || p.y<0 || p.y>560) return;
+    if(lensEvent){
+      const cx=lensEvent.x<240 && lensEvent.y<260?675:122;
+      if(Math.hypot(p.x-cx,p.y-157)<=68){
+        p.x=lensEvent.x+(p.x-cx)/2.4;
+        p.y=lensEvent.y+(p.y-157)/2.4;
+      }
+    }
     position={x:G.clamp(Math.round(p.x),0,800),y:G.clamp(Math.round(p.y),0,560)};
     cursorOn=true;apply();
   });
-  el('plate').addEventListener('focus',()=>{cursorOn=true;draw();});
-  el('plate').addEventListener('blur',()=>{cursorOn=false;draw();});
+  el('plate').addEventListener('focus',()=>{cursorOn=true;drawCursor();});
+  el('plate').addEventListener('blur',()=>{cursorOn=false;drawCursor();});
   el('plate').addEventListener('keydown',e=>{
     const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     if(arrows[e.key]){
       e.preventDefault();const [dx,dy]=arrows[e.key], size=e.shiftKey?40:10;
       position={x:G.clamp(position.x+dx*size,0,800),y:G.clamp(position.y+dy*size,0,560)};
-      cursorOn=true;draw();
+      cursorOn=true;drawCursor();
     }else if(e.key==='Enter'){e.preventDefault();apply();}
     else if(e.code==='Space'){e.preventDefault();play();}
   });
+  for(const [button,view] of [['plain','specimen'],['diff','difference']]){
+    el(button).onclick=()=>{recipe.view=view;draw();};
+  }
   el('add').onclick=()=>setTool('add');el('erase').onclick=()=>setTool('erase');
   el('play').onclick=()=>play();el('replay').onclick=()=>play(true);
   el('undo').onclick=()=>{recipe.events.pop();rebuild();status('已撤销最后一笔干预。');};
@@ -101,8 +133,10 @@
     const file=el('file').files[0];if(!file) return;
     try{
       if(file.size>65536) throw Error('档案超出 64 KiB');
-      const loaded=G.validate(JSON.parse(await file.text()));recipe=loaded;
-      rebuild();status('已打开档案，恢复到第 '+recipe.frame+' 帧。');
+      const loaded=G.validate(JSON.parse(await file.text()));
+      const restored=G.at(loaded);
+      stop();recipe=loaded;state=restored;baseline=null;
+      setRecipeValues();draw();status('已打开档案，恢复到第 '+recipe.frame+' 帧。');
     }catch(err){status('无法打开档案。'+(err instanceof SyntaxError?'JSON 文本无效。':err.message));}
     el('file').value='';
   };
@@ -122,4 +156,5 @@
   el('guide').onclick=()=>{stop();draw();el('help').showModal();};
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();draw();}});
   setRecipeValues();draw();
+  status('示范标本 · 第 37 帧投放一笔。拖动进度可以查看分岔的起点。');
 })();

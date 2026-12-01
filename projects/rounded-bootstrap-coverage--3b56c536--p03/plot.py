@@ -1,5 +1,6 @@
-"""Render the two coverage targets for the prespecified measurement grid."""
+"""Render percentile interval coverage by observed sample size and instrument phase."""
 import csv
+import math
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -9,33 +10,45 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 
 
-def render(summary, destination):
+def figure(summary):
     with summary.open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["method"] == "percentile"]
-    fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.75), sharey=True)
-    for ax, n in zip(axes, (15, 51)):
+    sizes = sorted({int(row["n"]) for row in rows})
+    if not sizes:
+        raise ValueError("no percentile interval observations to plot")
+    cols = min(2, len(sizes))
+    nrows = math.ceil(len(sizes)/cols)
+    fig, grid = plt.subplots(nrows, cols, squeeze=False, sharey=True,
+                             figsize=(5.2 * cols, 3.8 * nrows + 0.3), layout="constrained")
+    for ax, n in zip(grid.flat, sizes):
         selected = [r for r in rows if int(r["n"]) == n]
-        for phase, metric, name, color, style, marker in (
-                (0, "latent", "Latent, centered grid", "#178072", "-", "s"),
-                (.2, "rounded", "Rounded, shifted grid", "#7257a8", "--", "^"),
-                (.2, "latent", "Latent, shifted grid", "#b54122", "-", "o")):
-            points = sorted((r for r in selected if float(r["phase"]) == phase or float(r["width"]) == 0),
-                            key=lambda r: float(r["width"]))
-            x = [float(r["width"]) for r in points]
-            y = [float(r[f"{metric}_coverage"]) for r in points]
-            errors = [float(r[f"{metric}_mcse"]) for r in points]
-            ax.errorbar(x, y, yerr=errors, marker=marker, linestyle=style, color=color,
-                        lw=2, label=name, capsize=3, markersize=5)
-        ax.axhline(.95, color="#6b7076", linestyle=":", linewidth=1, zorder=0)
-        ax.set(title=f"n = {n}", xlabel="Bin width (normal SD units)", xticks=[0, .5, 1, 2], ylim=(-.025,1.055))
+        baseline = [r for r in selected if float(r["width"]) == 0]
+        positive = [r for r in selected if float(r["width"]) > 0]
+        phases = sorted({float(r["phase"]) for r in positive})
+        for i, phase in enumerate(phases or [0]):
+            series = baseline + [r for r in positive if float(r["phase"]) == phase]
+            points = sorted(series, key=lambda r: float(r["width"]))
+            for metric, style, marker in (("latent", "-", "o"), ("rounded", "--", "^")):
+                ax.errorbar([float(r["width"]) for r in points],
+                            [float(r[metric + "_coverage"]) for r in points],
+                            yerr=[float(r[metric + "_mcse"]) for r in points],
+                            color=f"C{i%10}", linestyle=style, marker=marker, capsize=3,
+                            label=f"{metric.capitalize()}, phase {phase:g}" if phases else metric.capitalize())
+        ax.axhline(.95, color="0.4", linestyle=":", lw=1)
+        ax.set(title=f"n = {n}", xlabel="Bin width (measurement units)", ylim=(-.025, 1.055))
         ax.yaxis.set_major_formatter(PercentFormatter(1))
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="y", alpha=.18)
-    axes[0].set_ylabel("Interval coverage")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.suptitle("Percentile median interval coverage changes with grid alignment", fontsize=14, y=.98)
-    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(.5,.006))
-    fig.subplots_adjust(top=.78, bottom=.25, left=.09, right=.98, wspace=.12)
+        ax.legend(fontsize=8)
+        ax.set_ylabel("Interval coverage")
+    for unused in list(grid.flat)[len(sizes):]:
+        unused.set_visible(False)
+    fig.suptitle("Median interval coverage across measurement grids")
+    return fig
+
+
+def render(summary, destination):
+    fig = figure(summary)
     fig.savefig(destination, dpi=145)
     plt.close(fig)
 
