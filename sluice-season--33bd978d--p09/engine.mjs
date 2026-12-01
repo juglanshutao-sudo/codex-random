@@ -49,3 +49,20 @@ export function step(s,level,gate=-1,amount=0) {
 export function audit(s) {
   return s.input-s.water-sum(s.stock)-sum(s.queue.map(p=>p.amount))-s.used-s.spill;
 }
+
+// Isolate one village so later shortages can be inspected even if another village would end the run.
+export function outlook(s,level,g,amount=0) {
+  let stock=s.stock[g];
+  const proposalDay=s.day+routes[g].delay;
+  const rows=[];
+  for(let day=s.day;day<=level.needs.length;day++){
+    const scheduled=s.queue.filter(p=>p.to===g&&p.due===day).reduce((total,p)=>total+p.amount,0);
+    const arrivals=scheduled+(day===proposalDay?amount:0);
+    const available=Math.min(routes[g].cap,stock+arrivals);
+    const demand=level.needs[day-1][g];
+    const lack=Math.max(0,demand-available);
+    stock=Math.max(0,available-demand);
+    rows.push({day,demand,available,lack,stock});
+  }
+  return rows;
+}

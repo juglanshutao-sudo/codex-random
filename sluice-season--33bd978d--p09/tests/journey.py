@@ -40,6 +40,10 @@ with contextlib.ExitStack() as stack:
         if args.shots: page.screenshot(path=args.shots/(name+".png"),full_page=True)
     page.goto(url)
     page.locator("#release").wait_for()
+    assert "则缺 2 格" in page.locator("#trial").inner_text()
+    page.locator("#size").select_option("1")
+    assert "仍缺 1 格" in page.locator("#trial").inner_text()
+    page.locator("#size").select_option("2")
     shot("desktop")
     page.locator("#rules").click()
     assert page.locator("#manual").is_visible()
@@ -57,6 +61,7 @@ with contextlib.ExitStack() as stack:
                 page.reload()
                 assert page.locator("#day").inner_text()==before
                 assert page.locator(".packet").count()==1
+                assert "望坪 3 格 · 第 5 日到" in page.locator("#inflight").inner_text()
                 shot("transit")
                 page.locator("#restart").click()
                 page.locator("#cancel").click()
@@ -65,6 +70,7 @@ with contextlib.ExitStack() as stack:
         page.locator("#endReplay").click()
         assert "0 /" in page.locator("#play").inner_text()
         page.locator("#next").click()
+        assert page.locator(".pin.sel").get_attribute("data-g")==str(path[0][0])
         assert "1 /" in page.locator("#play").inner_text()
         page.locator("#live").click()
         if i<2: page.locator("#continue").click()
@@ -75,12 +81,22 @@ with contextlib.ExitStack() as stack:
     page.goto(url)
     page.locator('.pin[data-g="3"]').tap()
     assert page.locator("#release").inner_text()=="开丁闸放水"
+    badge=page.locator('.pin[data-g="1"]')
+    assert badge.locator("strong").evaluate("(e)=>e.clientHeight<=20")
+    assert badge.bounding_box()["x"]+badge.bounding_box()["width"]<390
+    assert "第 5 日需 3 格" in page.locator("#trial").inner_text()
     shot("mobile")
     page.locator("#hold").tap()
     page.locator("#hold").tap()
     assert "柳埠缺 2 格" in page.locator("#play").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
     shot("loss")
+    page.locator("#retryOrder").tap()
+    assert page.locator("#day").inner_text()=="第 01 日"
+    page.locator("#release").tap()
+    assert page.locator("#day").inner_text()=="第 02 日"
+    page.locator("#journal").locator("summary").tap()
+    assert "日末库余 3" in page.locator("#entries").inner_text()
     page.evaluate("localStorage.setItem('sluice-season.1', JSON.stringify({season:0,orders:[[9,2]]}))")
     page.reload()
     assert "无法读取" in page.locator("#last").inner_text()
