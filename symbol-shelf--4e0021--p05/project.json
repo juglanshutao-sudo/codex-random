@@ -10,11 +10,23 @@
   "core_mechanism": "Match ELF GNU build IDs and GNU debuglink CRC with deterministic ambiguity reporting; export a portable .build-id layout and reproduce source-line lookup using standard binutils.",
   "inputs_outputs": "Owned build artifacts, candidate debug objects and sample addresses → auditable symbol bundle and resolved example.",
   "project_path": "symbol-shelf--4e0021--p05",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "ELF",
+    "release engineering",
+    "debuglink",
+    "GNU build ID",
+    "DWARF",
+    "addr2line"
+  ],
+  "run": "python shelf.py --help",
+  "demo": "python example/demo.py /tmp/shelf-example",
+  "evidence": [
+    "evidence/charter.md",
+    "evidence/v0.txt",
+    "evidence/demo.json",
+    "evidence/tests-v1.txt"
+  ],
   "review": []
 }
