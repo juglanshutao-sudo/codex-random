@@ -73,6 +73,14 @@ class Geometry:
                 f"yllcorner {fmt(self.y)}\ncellsize {fmt(self.size)}\nNODATA_value {missing}\n")
 
 
+def checksum(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def projection(path):
     matches = [p for p in path.parent.iterdir()
                if p.suffix.lower() == ".prj" and p.stem == path.stem]
@@ -247,7 +255,8 @@ def render(folder, tiles, policy, missing, limit):
         sources.append(dict(id=idx, name=tile.path.name, sha256=tile.digest.hexdigest(),
                             origin=tile.form, nodata=fmt(tile.nodata), left_column=left, top_row=top,
                             width=tile.geom.width, height=tile.geom.height))
-    manifest = dict(schema=1, policy=policy, nodata=fmt(missing), sources=sources, stats=stats,
+    files = {p.name: checksum(p) for p in sorted(folder.iterdir())}
+    manifest = dict(schema=2, files_sha256=files, policy=policy, nodata=fmt(missing), sources=sources, stats=stats,
                     width=geom.width, height=geom.height, cellsize=fmt(geom.size),
                     xllcorner=fmt(geom.x), yllcorner=fmt(geom.y),
                     projection="provided" if tiles[0].prj is not None else "unspecified")
