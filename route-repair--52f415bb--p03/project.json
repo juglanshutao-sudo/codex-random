@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-52f415bb-P03",
+  "batch_id": "20261202-52f415bb",
+  "slot": "P03",
+  "title": "封路之后",
+  "category": "F",
+  "core_mechanism": "LPA*维护顶点一致性，相同图编辑流上对比重新 A* 并用 Dijkstra 核验",
+  "purpose": "研究人员重复封闭与恢复边并比较增量寻路",
+  "inputs_outputs": "网格与封路轨迹 → 路径代价、扩展工作量及反例",
+  "path": "route-repair--52f415bb--p03",
+  "owner": "/root/p03",
+  "research": true,
+  "demand_evidence": null,
+  "version": "登记",
+  "status": "已登记",
+  "claim_commit": "9a015bcc51482811a0ba0ba2ef058057a31e1697"
+}
