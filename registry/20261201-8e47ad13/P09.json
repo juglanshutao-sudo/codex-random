@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P09",
+  "slot": "P09",
+  "name": "pebble-vault",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "ebc72de2ff2b4650806c6f57e8c0b5ce",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 970,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "解开有容量上限的依赖图搬石谜题",
+  "main_user_action": "解开有容量上限的依赖图搬石谜题",
+  "core_mechanism": "仅当前驱齐备可放石，释放重算以在石数约束内到达目标，搜索最优操作",
+  "inputs_outputs": "关卡图→可玩纸笔战役与解证",
+  "distinct_from_related_projects": [
+    "解开有容量上限的依赖图搬石谜题；仅当前驱齐备可放石，释放重算以在石数约束内到达目标，搜索最优操作。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "pebble-vault--8e47ad13--p09",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.995294+00:00"
+}

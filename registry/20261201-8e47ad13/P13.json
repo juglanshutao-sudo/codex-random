@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P13",
+  "slot": "P13",
+  "name": "necklace-rank",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "b601a6c4872f4a8d9d67266955ba0639",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 974,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "查找重复符号排列在字典序的位置",
+  "main_user_action": "查找重复符号排列在字典序的位置",
+  "core_mechanism": "多项式系数分块进行多重集精确rank和unrank及前缀范围",
+  "inputs_outputs": "符号袋、排列与序号→互逆索引及区间",
+  "distinct_from_related_projects": [
+    "查找重复符号排列在字典序的位置；多项式系数分块进行多重集精确rank和unrank及前缀范围。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "necklace-rank--8e47ad13--p13",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.995954+00:00"
+}

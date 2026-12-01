@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P05",
+  "slot": "P05",
+  "name": "bdf-kerntable",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "ddef7a8ad66e4866af2b0cd60ecb79d3",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 966,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "给TeX旧字体维护者对账字符间距表",
+  "main_user_action": "给TeX旧字体维护者对账字符间距表",
+  "core_mechanism": "沿TeX TFM的lig_kern跳转解析定点字宽、联字与字偶距，定位非法索引与终止",
+  "inputs_outputs": "TFM文件与字符代码→逐步间距解释和字偶清单",
+  "distinct_from_related_projects": [
+    "给TeX旧字体维护者对账字符间距表；沿TeX TFM的lig_kern跳转解析定点字宽、联字与字偶距，定位非法索引与终止。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "bdf-kerntable--8e47ad13--p05",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.994720+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P03",
+  "slot": "P03",
+  "name": "mass-ruler",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "c9757e5f527d4001ad2270a5363c22dd",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 964,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "辨认直方图平移与远距离污染",
+  "main_user_action": "辨认直方图平移与远距离污染",
+  "core_mechanism": "按积分CDF距离与总变差对候选排名，检验质量移动分歧边界",
+  "inputs_outputs": "窄峰与污染直方图→解析分界和采样不确定性",
+  "distinct_from_related_projects": [
+    "辨认直方图平移与远距离污染；按积分CDF距离与总变差对候选排名，检验质量移动分歧边界。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "mass-ruler--8e47ad13--p03",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.994437+00:00"
+}

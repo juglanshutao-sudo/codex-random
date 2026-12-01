@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P12",
+  "slot": "P12",
+  "name": "ideal-witness",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "dda6d360ed8340a3b753b8ebbde959b0",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 973,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "取得多项式理想成员的可复算证书",
+  "main_user_action": "取得多项式理想成员的可复算证书",
+  "core_mechanism": "有理数二元多项式的Buchberger完备化同步追踪生成元组合，检验标准余式及乘子",
+  "inputs_outputs": "生成元和查询多项式→基、余式、组合见证",
+  "distinct_from_related_projects": [
+    "取得多项式理想成员的可复算证书；有理数二元多项式的Buchberger完备化同步追踪生成元组合，检验标准余式及乘子。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "ideal-witness--8e47ad13--p12",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.995861+00:00"
+}

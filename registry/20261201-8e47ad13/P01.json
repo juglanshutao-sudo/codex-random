@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P01",
+  "slot": "P01",
+  "name": "lead-tail",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "8b9831afd9854146a48adada694e8c2d",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 962,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "检验采购交期尾部分布怎样影响再订货点",
+  "main_user_action": "检验采购交期尾部分布怎样影响再订货点",
+  "core_mechanism": "固定交期均值与方差，用离散随机和精确分布对照正态安全库存和模拟缺货率",
+  "inputs_outputs": "需求及交期概率表→服务水平曲线、精确分位数、反例",
+  "distinct_from_related_projects": [
+    "检验采购交期尾部分布怎样影响再订货点；固定交期均值与方差，用离散随机和精确分布对照正态安全库存和模拟缺货率。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "lead-tail--8e47ad13--p01",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.993862+00:00"
+}

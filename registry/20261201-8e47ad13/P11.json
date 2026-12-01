@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P11",
+  "slot": "P11",
+  "name": "scribe-split",
+  "category": "E",
+  "owner": "/root/p11",
+  "claim_event_id": "bd49b364829d4ceb894fe822e5f96cb0",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 972,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "判断混合文稿中风格交接的位置",
+  "main_user_action": "判断混合文稿中风格交接的位置",
+  "core_mechanism": "分作者训练平滑字符N元模型，在切换代价下解码段落作者并对自有留出文本复核",
+  "inputs_outputs": "已标来源文体样本和混合文稿→分段归属、分数与人工修订",
+  "distinct_from_related_projects": [
+    "判断混合文稿中风格交接的位置；分作者训练平滑字符N元模型，在切换代价下解码段落作者并对自有留出文本复核。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "scribe-split--8e47ad13--p11",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.995689+00:00"
+}

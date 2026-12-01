@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P04",
+  "slot": "P04",
+  "name": "token-seam",
+  "category": "G",
+  "owner": "/root/p04",
+  "claim_event_id": "9c18e4b94fe4489e8cb4c1096b5684f7",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 965,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "在内存受限时复原文本编辑对齐",
+  "main_user_action": "在内存受限时复原文本编辑对齐",
+  "core_mechanism": "中列分割重建全局最优路径，对照全矩阵空间及代价",
+  "inputs_outputs": "token序列→脚本、重放、时间内存数据",
+  "distinct_from_related_projects": [
+    "在内存受限时复原文本编辑对齐；中列分割重建全局最优路径，对照全矩阵空间及代价。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "token-seam--8e47ad13--p04",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.994546+00:00"
+}

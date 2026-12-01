@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P07",
+  "slot": "P07",
+  "name": "segy-tracebook",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "dd97506a56ab4b6ebb35092ad7d8c894",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 968,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "读取地震档案定位逐道样本位置",
+  "main_user_action": "读取地震档案定位逐道样本位置",
+  "core_mechanism": "解析 SEG-Y rev1 大端文件头与每道样本数、坐标倍率，构建可定位的道目录",
+  "inputs_outputs": "地球物理数据文件→字节区间和逐道几何清册",
+  "distinct_from_related_projects": [
+    "读取地震档案定位逐道样本位置；解析 SEG-Y rev1 大端文件头与每道样本数、坐标倍率，构建可定位的道目录。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "segy-tracebook--8e47ad13--p07",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.994946+00:00"
+}

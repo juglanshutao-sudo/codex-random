@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P08",
+  "slot": "P08",
+  "name": "paula-map",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "21e8e526a7be4504a26fed25f7be7811",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 969,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "音乐档案馆定位四声道MOD里的乐器与循环",
+  "main_user_action": "音乐档案馆定位四声道MOD里的乐器与循环",
+  "core_mechanism": "循ProTracker序列表索引图样，解包四字节单元和乐器号，定位样本循环并交叉核对被引用的乐器",
+  "inputs_outputs": "四声道MOD→逐图样使用清册和样本范围",
+  "distinct_from_related_projects": [
+    "音乐档案馆定位四声道MOD里的乐器与循环；循ProTracker序列表索引图样，解包四字节单元和乐器号，定位样本循环并交叉核对被引用的乐器。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "paula-map--8e47ad13--p08",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.995055+00:00"
+}

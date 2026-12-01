@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P06",
+  "slot": "P06",
+  "name": "bottle-flags",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "e9d8bcf7228a4c8bb7f1053818d2920e",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 967,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "海洋调查者核对瓶采水文数据",
+  "main_user_action": "海洋调查者核对瓶采水文数据",
+  "core_mechanism": "按WHP Exchange参数名与单位行配对，绑定CTD和瓶样质量旗及采站瓶号，保留缺测逐单元格来源",
+  "inputs_outputs": "CCHDO Exchange瓶采CSV→按站质量账与可复核样本",
+  "distinct_from_related_projects": [
+    "海洋调查者核对瓶采水文数据；按WHP Exchange参数名与单位行配对，绑定CTD和瓶样质量旗及采站瓶号，保留缺测逐单元格来源。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "bottle-flags--8e47ad13--p06",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.994839+00:00"
+}

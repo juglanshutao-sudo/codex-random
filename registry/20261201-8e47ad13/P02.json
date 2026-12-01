@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P02",
+  "slot": "P02",
+  "name": "wal-readmark",
+  "category": "G",
+  "owner": "/root/p02",
+  "claim_event_id": "38da510525c54301b5a5aea211f513e4",
+  "transaction_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "attempt_id": "98c739bd7b424dddb73f2a20a236f8eb",
+  "claim_sequence": 963,
+  "based_on_coordination_commit": "f29746685b1db2eae748337470ead722441ac367",
+  "purpose": "定位读快照阻碍日志回收的条件",
+  "main_user_action": "定位读快照阻碍日志回收的条件",
+  "core_mechanism": "双读者按相反顺序释放，比较检查点回填帧与截断字节",
+  "inputs_outputs": "快照与提交序列→逐步帧账和延迟",
+  "distinct_from_related_projects": [
+    "定位读快照阻碍日志回收的条件；双读者按相反顺序释放，比较检查点回填帧与截断字节。已比对 main 旧项目入口及基线登记。"
+  ],
+  "project_path": "wal-readmark--8e47ad13--p02",
+  "work_branch": "lab/20261201-8e47ad13",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:09.994299+00:00"
+}
