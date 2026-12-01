@@ -6,13 +6,13 @@
 | --- | --- | --- | --- | --- |
 | P01 | [消去与求和](../../../sum-order--891262b57f--p01/) · F | 在置换和大指数跨度下测量求和误差 | 独立评审中 | [示例](../../../sum-order--891262b57f--p01/README.md) · [证据](../../../sum-order--891262b57f--p01/evidence/registered/summary.json) |
 | P02 | [八度误判谱](../../../octave-trace--891262b57f--p02/) · F | 学习提示既有音高估计发生八度错误的风险 | 独立评审中 | [示例](../../../octave-trace--891262b57f--p02/evidence/octave-example.wav) · [证据](../../../octave-trace--891262b57f--p02/evidence/main) |
-| P03 | [六面剪影预算](../../../outline-budget--891262b57f--p03/) · F | 对同一网格在相同三角形预算下比较剪影损失 | 已登记 | 待记录 |
+| P03 | [六面剪影预算](../../../outline-budget--891262b57f--p03/) · F | 对同一网格在相同三角形预算下比较剪影损失 | 独立评审中 | [示例](../../../outline-budget--891262b57f--p03/evidence/example.png) · [证据](../../../outline-budget--891262b57f--p03/evidence/result.json) |
 | P04 | [残差重启实验](../../../residual-ledger--891262b57f--p04/) · F | 比较递推残差和真实残差失配导致的过早收敛 | 独立评审中 | [示例](../../../residual-ledger--891262b57f--p04/evidence/overview.png) · [证据](../../../residual-ledger--891262b57f--p04/evidence/report.json) |
 | P05 | [余丝排单](../../../spool-queue--891262b57f--p05/) · C | 按实际可用线材和打印作业约束规划多次打印 | 待独立评审 | [示例](../../../spool-queue--891262b57f--p05/evidence/shift.json) · [证据](../../../spool-queue--891262b57f--p05/evidence/v0.json) |
 | P06 | [相机时钟校准](../../../clock-trail--891262b57f--p06/) · C | 用校时锚点把照片时间和轨迹对齐 | 待独立评审 | [示例](../../../clock-trail--891262b57f--p06/evidence/v1-demo/review.csv) · [证据](../../../clock-trail--891262b57f--p06/evidence/v1-tests.txt) |
 | P07 | [节目响度交接](../../../programme-level--891262b57f--p07/) · C | 批量测量节目交付响度并导出可核对的 QC 记录 | 待独立评审 | [示例](../../../programme-level--891262b57f--p07/examples/media/harbor-ident.mka) · [证据](../../../programme-level--891262b57f--p07/evidence/v1-handoff/ledger.json) |
 | P08 | [字体子集校样](../../../glyph-proof--891262b57f--p08/) · C | 比对原字体与子集在真实排印下的差异 | 独立评审中 | [示例](../../../glyph-proof--891262b57f--p08/evidence/lost-liga/proof.html) · [证据](../../../glyph-proof--891262b57f--p08/evidence/controls.json) |
-| P09 | [把一拍借给我](../../../borrow-a-beat--891262b57f--p09/) · A | 将一段原创节奏拆给两人，练习后共同演奏 | 已登记 | 待记录 |
+| P09 | [把一拍借给我](../../../borrow-a-beat--891262b57f--p09/) · A | 将一段原创节奏拆给两人，练习后共同演奏 | 待独立评审 | [示例](../../../borrow-a-beat--891262b57f--p09/index.html) · [证据](../../../borrow-a-beat--891262b57f--p09/evidence/browser.json) |
 | P10 | [同页异供](../../../common-testimony--891262b57f--p10/) · D | 在同一原创证词上各自涂销，叠起两版看共同保留的词 | 已登记 | 待记录 |
 | P11 | [柱镜画室](../../../mirror-annulus--891262b57f--p11/) · D | 在镜像画面作画，导出围绕实物圆柱镜铺放的等大畸变画纸 | 已登记 | 待记录 |
 | P12 | [退潮以后](../../../tidal-cache--891262b57f--p12/) · B | 选择潮位与调查地点，以有代价的勘察推断唯一藏物处 | 已登记 | 待记录 |
