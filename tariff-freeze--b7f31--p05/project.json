@@ -1,8 +1,18 @@
 {
-  "project_id":"20261201-b7f31-P05", "batch_id":"20261201-b7f31", "slot":"P05",
-  "name":"tariff-freeze", "category":"C", "version":"1.0.0","status":"v1-ready-for-independent-review",
-  "purpose":"从两份发布 tarball 定位不可复现的原因",
-  "mechanism":"不解包，分块哈希并逐出现配对成员；通过最长递增子序列解释相对顺序",
-  "commands":{"run":"python3 tariff_freeze.py LEFT RIGHT","demo":"python3 examples/build_pair.py /tmp/tariff-release-demo","test":"python3 -m unittest -v"},
-  "entrypoint":"tariff_freeze.py","owner":"/root/p05"
+  "project_id": "20261201-b7f31-P05",
+  "batch_id": "20261201-b7f31",
+  "slot": "P05",
+  "name": "tariff-freeze",
+  "category": "C",
+  "version": "3.0.0",
+  "status": "v3-ready-for-independent-reverification",
+  "purpose": "从两份发布 tarball 定位不可复现的原因",
+  "mechanism": "不解包，分块哈希并逐出现配对成员；通过最长递增子序列解释相对顺序",
+  "commands": {
+    "run": "python3 tariff_freeze.py LEFT RIGHT",
+    "demo": "python3 examples/build_pair.py /tmp/tariff-release-demo",
+    "test": "python3 -m unittest -v"
+  },
+  "entrypoint": "tariff_freeze.py",
+  "owner": "/root/p05"
 }

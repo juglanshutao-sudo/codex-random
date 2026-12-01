@@ -1,5 +1,6 @@
 import bz2
 import gzip
+import hashlib
 import io
 import itertools
 import json
@@ -81,11 +82,51 @@ class ArchiveTests(unittest.TestCase):
                     row("doc", pax_headers={"mtime":"1700000000.000000002", "vendor.foo":"2"}))
         self.assertEqual(self.compare(a, b)["counts"], {"link": 1, "time": 1, "pax": 1})
 
+    def test_equivalent_pax_decimal_keeps_spelling_and_real_nanoseconds(self):
+        def tar(stamp):
+            return archive(row("r", b"x", pax_headers={"mtime":stamp}))
+        for left, right in [("1700000000.1000","1700000000.10000000"), ("-00.000","+000.0"),
+                            ("-001.2500","-1.25")]:
+            r = self.compare(tar(left), tar(right))
+            self.assertEqual(r["verdict"], "representation-only")
+            self.assertEqual(r["counts"], {})
+            self.assertEqual(r["equal_time_spellings"][0]["spellings"], [left, right])
+        r = self.compare(tar("1700000000.000000001"), tar("1700000000.000000002"))
+        self.assertEqual(r["counts"], {"time": 1})
+
+    def test_compressed_stream_sequences_and_tail_validation(self):
+        raw = archive(row("sample", b"A" * (3 * tf.CHUNK)))
+        a = self.put("plain", raw)
+        for codec, compress in (("xz", lzma.compress), ("bz2", bz2.compress)):
+            piece1, piece2 = compress(raw[:100]), compress(raw[100:])
+            for gap, tail in [(b"", b""), (b"\0"*4, b"\0"*8)] if codec == "xz" else [(b"", b"")]:
+                self.assertEqual(self.compare(raw, piece1+gap+piece2+tail)["verdict"], "representation-only")
+            for tail in (b"JUNKTAIL", piece2[:8], b"\0"):
+                proc = self.invoke("--json", a, self.put("bad", piece1+piece2+tail))
+                self.assertEqual((proc.returncode, proc.stdout), (2, b""), proc.stderr)
+
     def test_empty_and_compressed_archives(self):
         raw = archive()
         for encoded in (gzip.compress(raw, mtime=0), bz2.compress(raw), lzma.compress(raw)):
             self.assertEqual(self.compare(raw, encoded)["verdict"], "representation-only")
             self.assertEqual(self.compare(encoded, encoded)["verdict"], "identical")
+
+    def test_attribution_matches_independent_byte_digests(self):
+        plain = archive(row("sample", b"read me"))
+        padded = plain + bytes(512)
+        later = gzip.compress(plain, mtime=1700000100)
+        earlier = gzip.compress(plain, mtime=1700000000)
+        for a, b, decoded, level in [
+                (earlier, later, plain, "compression-only"),
+                (earlier, bz2.compress(plain), plain, "compression-only"),
+                (plain, lzma.compress(padded), padded, "tar-encoding"),
+                (later, later, plain, "identical")]:
+            r = self.compare(a, b)
+            self.assertEqual(r["attribution"]["deepest_difference"], level)
+            self.assertEqual(r["right"]["sha256"], hashlib.sha256(b).hexdigest())
+            self.assertEqual(r["right"]["tar_sha256"], hashlib.sha256(decoded).hexdigest())
+        delta = self.compare(earlier, later)["attribution"]["first_gzip_header_delta"]
+        self.assertEqual(delta, {"mtime": [1700000000, 1700000100]})
 
     def test_failure_has_no_partial_json_or_traceback(self):
         good = archive(row("a"), row("b"))
