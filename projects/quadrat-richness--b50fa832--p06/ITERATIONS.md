@@ -9,3 +9,7 @@ The fixture checked geometry and margins only. The remaining V1 task was to vali
 ## V1 · Paired finite-landscape experiment
 
 The full run added all registered sampling regimes, both occupancy distributions, fixed-edge sensitivity, plot indices, travel, empirical coverage, bootstrap intervals, coordinate CSV input, a CLI and independent analytical checks. The design-by-estimator table contains 378 entries. The pooled difference was 18.86 species (95% map-bootstrap interval 18.42–19.28). Independent cell placement and thin habitat bands reversed its sign. Eleven regression tests passed, including exhaustive species/jackknife comparisons and CLI failures. Numerical evidence and two inspected figures are archived in [evidence](evidence). The oracle’s largest simulation residual was 0.68 species, within 1.86 map-level standard errors for that comparison. Equal travel budgets, field data and imperfect detection remain open questions.
+
+## V2 · reject incomplete experiment input
+
+The reproduction reviewer removed paired records from one benchmark map. V1 silently omitted the map and generated changed confidence limits. Analysis now validates the full preregistered cross-product, including map, replicate, regime number, base seed, budget and all three designs. Deliberately nondefault experiment sizes can be supplied explicitly. Regressions remove both paired design records while keeping the comparison design, duplicate a uniform draw and splice a foreign seed. Verification recomputed the original primary table byte-for-byte; see evidence/v2-tests.txt.
