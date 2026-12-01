@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "run_order": [
+    "build-81",
+    "build-82",
+    "build-83"
+  ],
+  "counts": {
+    "flaky": 2,
+    "persistent": 2,
+    "single-failure": 0,
+    "missing": 1,
+    "ambiguous": 1,
+    "skipped": 1
+  },
+  "tests": [
+    {
+      "identity": {
+        "scope": "java",
+        "suite": [
+          [
+            "",
+            "Settlement"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "Batch",
+        "file": "",
+        "name": "duplicate"
+      },
+      "flags": [
+        "ambiguous"
+      ],
+      "runs": {
+        "build-81": {
+          "state": "unobserved",
+          "records": []
+        },
+        "build-82": {
+          "state": "unobserved",
+          "records": []
+        },
+        "build-83": {
+          "state": "ambiguous",
+          "records": [
+            {
+              "path": "surefire.xml",
+              "case": 3,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": []
+            },
+            {
+              "path": "surefire.xml",
+              "case": 4,
+              "attempts": [
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "failure",
+                  "message": "conflicting shard",
+                  "type": ""
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "java",
+        "suite": [
+          [
+            "",
+            "Settlement"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "Batch",
+        "file": "",
+        "name": "exhausted"
+      },
+      "flags": [
+        "persistent"
+      ],
+      "runs": {
+        "build-81": {
+          "state": "unobserved",
+          "records": []
+        },
+        "build-82": {
+          "state": "unobserved",
+          "records": []
+        },
+        "build-83": {
+          "state": "failed",
+          "records": [
+            {
+              "path": "surefire.xml",
+              "case": 2,
+              "attempts": [
+                "error",
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "error",
+                  "message": "queue closed",
+                  "type": ""
+                },
+                {
+                  "tag": "rerunFailure",
+                  "message": "missing batch",
+                  "type": ""
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "java",
+        "suite": [
+          [
+            "",
+            "Settlement"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "Batch",
+        "file": "",
+        "name": "recovered"
+      },
+      "flags": [
+        "flaky"
+      ],
+      "runs": {
+        "build-81": {
+          "state": "unobserved",
+          "records": []
+        },
+        "build-82": {
+          "state": "unobserved",
+          "records": []
+        },
+        "build-83": {
+          "state": "recovered",
+          "records": [
+            {
+              "path": "surefire.xml",
+              "case": 1,
+              "attempts": [
+                "failure",
+                "error",
+                "pass"
+              ],
+              "markers": [
+                {
+                  "tag": "flakyFailure",
+                  "message": "lease expired",
+                  "type": ""
+                },
+                {
+                  "tag": "flakyError",
+                  "message": "",
+                  "type": "TimeoutException"
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "node",
+        "suite": [
+          [
+            "",
+            "ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "ledger",
+        "file": "ledger.test.cjs",
+        "name": "arrival"
+      },
+      "flags": [
+        "flaky"
+      ],
+      "runs": {
+        "build-81": {
+          "state": "failed",
+          "records": [
+            {
+              "path": "wave-1.xml",
+              "case": 2,
+              "attempts": [
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "failure",
+                  "message": "shipment not received",
+                  "type": "testCodeFailure"
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-82": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "wave-2.xml",
+              "case": 2,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-83": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "wave-3.xml",
+              "case": 2,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "node",
+        "suite": [
+          [
+            "",
+            "ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "ledger",
+        "file": "ledger.test.cjs",
+        "name": "legacy receipt"
+      },
+      "flags": [
+        "missing"
+      ],
+      "runs": {
+        "build-81": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "wave-1.xml",
+              "case": 5,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-82": {
+          "state": "missing",
+          "records": []
+        },
+        "build-83": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "wave-3.xml",
+              "case": 5,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "node",
+        "suite": [
+          [
+            "",
+            "ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "ledger",
+        "file": "ledger.test.cjs",
+        "name": "remote sync"
+      },
+      "flags": [
+        "skipped"
+      ],
+      "runs": {
+        "build-81": {
+          "state": "skipped",
+          "records": [
+            {
+              "path": "wave-1.xml",
+              "case": 4,
+              "attempts": [
+                "skipped"
+              ],
+              "markers": [
+                {
+                  "tag": "skipped",
+                  "message": "true",
+                  "type": "skipped"
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-82": {
+          "state": "skipped",
+          "records": [
+            {
+              "path": "wave-2.xml",
+              "case": 4,
+              "attempts": [
+                "skipped"
+              ],
+              "markers": [
+                {
+                  "tag": "skipped",
+                  "message": "true",
+                  "type": "skipped"
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-83": {
+          "state": "skipped",
+          "records": [
+            {
+              "path": "wave-3.xml",
+              "case": 4,
+              "attempts": [
+                "skipped"
+              ],
+              "markers": [
+                {
+                  "tag": "skipped",
+                  "message": "true",
+                  "type": "skipped"
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "node",
+        "suite": [
+          [
+            "",
+            "ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "ledger",
+        "file": "ledger.test.cjs",
+        "name": "tax"
+      },
+      "flags": [
+        "persistent"
+      ],
+      "runs": {
+        "build-81": {
+          "state": "failed",
+          "records": [
+            {
+              "path": "wave-1.xml",
+              "case": 3,
+              "attempts": [
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "failure",
+                  "message": "Expected values to be strictly equal:\n\n10 !== 9",
+                  "type": "testCodeFailure"
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-82": {
+          "state": "failed",
+          "records": [
+            {
+              "path": "wave-2.xml",
+              "case": 3,
+              "attempts": [
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "failure",
+                  "message": "Expected values to be strictly equal:\n\n10 !== 9",
+                  "type": "testCodeFailure"
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-83": {
+          "state": "failed",
+          "records": [
+            {
+              "path": "wave-3.xml",
+              "case": 3,
+              "attempts": [
+                "failure"
+              ],
+              "markers": [
+                {
+                  "tag": "failure",
+                  "message": "Expected values to be strictly equal:\n\n10 !== 9",
+                  "type": "testCodeFailure"
+                }
+              ],
+              "conflicts": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "identity": {
+        "scope": "node",
+        "suite": [
+          [
+            "",
+            "ledger"
+          ]
+        ],
+        "xml_namespace": "",
+        "classname": "ledger",
+        "file": "ledger.test.cjs",
+        "name": "total"
+      },
+      "flags": [],
+      "runs": {
+        "build-81": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "wave-1.xml",
+              "case": 1,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-82": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "wave-2.xml",
+              "case": 1,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": []
+            }
+          ]
+        },
+        "build-83": {
+          "state": "pass",
+          "records": [
+            {
+              "path": "wave-3.xml",
+              "case": 1,
+              "attempts": [
+                "pass"
+              ],
+              "markers": [],
+              "conflicts": []
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "gate": {
+    "limits": {
+      "flaky": 0,
+      "ambiguous": 0
+    },
+    "violations": [
+      "ambiguous",
+      "flaky"
+    ]
+  }
+}
