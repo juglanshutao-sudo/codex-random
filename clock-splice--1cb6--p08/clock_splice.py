@@ -154,10 +154,23 @@ def parse_fragment(data):
             raise InputError(f"unsupported block or invalid cue timing: {lines[0]!r}")
         start, end = ms(timing[1]), ms(timing[2])
         payload = "\n".join(lines[pos + 1:])
-        if start >= end or re.search(r"<[0-9]", payload):
-            raise InputError("invalid interval or unsupported inline cue timestamp")
+        if start >= end:
+            raise InputError("invalid interval")
         cues.append(Cue(start, end, lines[0] if pos else None, timing[3] or "", payload))
     return mapping, cues
+
+
+def map_inline(cue, offset):
+    """Presentation timestamps embedded in cue text share the cue's local clock."""
+    previous = cue.start
+    def shift(match):
+        nonlocal previous
+        moment = ms(match.group(1))
+        if not previous < moment < cue.end:
+            raise InputError("inline timestamps must advance strictly within their cue")
+        previous = moment
+        return "<" + stamp(offset + moment * 90) + ">"
+    return re.sub(r"<([0-9][^<>]*)>", shift, cue.payload)
 
 
 def render(cues):
@@ -196,7 +209,7 @@ def reconstruct(path, origin_pts=None):
                                unwrapped_pts=tick, epoch=tick // PERIOD, input_cues=len(cues)))
             current = defaultdict(deque)
             for number, cue in enumerate(cues, 1):
-                mapped = Cue(offset + cue.start * 90, offset + cue.end * 90, cue.identifier, cue.settings, cue.payload)
+                mapped = Cue(offset + cue.start * 90, offset + cue.end * 90, cue.identifier, cue.settings, map_inline(cue, offset))
                 if mapped.start < 0:
                     raise InputError(f"cue {number} precedes output zero; supply an earlier --origin-pts")
                 key = (mapped.start, mapped.end, mapped.identifier,

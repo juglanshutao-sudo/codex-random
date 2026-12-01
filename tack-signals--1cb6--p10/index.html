@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4e9"><title>Pennant Reach · 风标对航</title><link rel="stylesheet" href="regatta.css"></head>
+<body><main>
+<header>
+ <div class="masthead"><svg viewBox="0 0 70 70" aria-hidden="true"><path fill="#ee503c" d="M33 3 5 48h27z"/><path fill="#173e42" d="m37 8 24 41H37zM3 53h60L52 62H17z"/><path d="M4 67q8-5 16-1t16 0 16 0 14 0" stroke="#173e42" fill="none" stroke-width="2"/></svg><div><div class="kicker">MATCH RACING CLUB</div><h1>Pennant <i>Reach</i></h1></div></div>
+ <nav><button id="courseOpen">Race desk</button><button id="rulesOpen"><span aria-hidden="true">ⓘ</span> Sailing rules</button></nav>
+</header>
+<div class="layout">
+ <section class="chart-panel" aria-labelledby="courseHeading"><div class="chart-head"><div><div class="kicker">RACE COURSE</div><h2 id="courseHeading">Meridian Sound</h2></div><span id="courseNumber"></span></div>
+ <div class="chart-shell"><svg id="chart" viewBox="0 0 852 444" role="img" aria-label="Race chart"></svg></div>
+ <div class="legend"><span><b class="boat-swatch your"></b> You · Sirocco</span><span><b class="boat-swatch rival"></b> Rival · Mistral</span><span class="gate-key">┊ Mark gate</span></div>
+ <div id="ticker" aria-live="polite"></div>
+ </section>
+ <section class="locker" aria-labelledby="signalHeading"><div class="headrow"><span class="kicker">SIGNAL LOCKER</span><span id="roundNo"></span></div><h2 id="signalHeading">Set your flags.</h2>
+ <div id="currentGoal"></div><div class="wind-top"><strong>Wind from</strong><button id="forecastOpen">Forecast ↗</button></div><div id="weather"></div>
+ <div id="pickInfo">Choose two flags in sailing order.</div><div id="flags"></div><div id="orders"></div><button class="action" id="commit">Hoist signals <span>→</span></button><div id="safe" role="status"></div>
+ </section>
+</div>
+<footer><button id="reviewOpen">Race log &amp; replay <span>↗</span></button><span id="footerStatus"></span></footer>
+</main>
+<dialog id="dialog"><div class="dlg-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog>
+<script src="rules.js"></script><script src="chart.js"></script><script src="ui.js"></script></body></html>
