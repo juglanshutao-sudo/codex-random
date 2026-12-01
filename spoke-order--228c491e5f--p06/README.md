@@ -10,14 +10,14 @@
 
 ```sh
 python3 spoke_order.py plan examples/rear.json examples/stock.csv
-python3 spoke_order.py confirm examples/rear.json examples/stock.csv --left A14-294 --by "演示技师" > decision.json
+python3 spoke_order.py confirm examples/rear.json examples/stock.csv --left A14-294 --by "演示技师" --output decision.json
 python3 spoke_order.py order examples/rear.json examples/stock.csv decision.json
-python3 spoke_order.py order examples/rear.json examples/stock.csv decision.json --format csv > order.csv
+python3 spoke_order.py order examples/rear.json examples/stock.csv decision.json --format csv --output order.csv
 python3 spoke_order.py compare examples/rear.json examples/replacement.json examples/stock.csv
 python3 -B -m unittest discover -s tests -v
 ```
 
-将演示单里的轮圈、花鼓、测量人和规格表复制到新文件再编辑。标准输出可重定向，错误写到标准错误并返回码 2。需要脚本读取时，`plan`、`order`、`compare` 支持 `--format json`。JSON 采购单包含完整测量、候选的最坏偏差、逐侧选择、经办人、时间和汇总行。可直接重放仓库里的[演示确认单](examples/decision.json)。[更换轮圈后的实际差异](evidence/change.txt)
+将演示单里的轮圈、花鼓、测量人和规格表复制到新文件再编辑。使用 --output 保存或重签，计算与校验均成功后才原子替换目标，失败时原文件仍可重开。标准输出可用于管道，错误写到标准错误并返回码 2。需要脚本读取时，`plan`、`order`、`compare` 支持 `--format json`。JSON 采购单包含完整测量、候选的最坏偏差、逐侧选择、经办人、时间和汇总行。可直接重放仓库里的[演示确认单](examples/decision.json)。[更换轮圈后的实际差异](evidence/change.txt)
 
 ## 填写工单
 
@@ -58,3 +58,7 @@ python3 -B -m unittest discover -s tests -v
 ## 验证与演示
 
 查阅[阶段与复现记录](evidence/stages.md)、[几何测试](tests/test_geometry.py)和[命令行测试](tests/test_workflow.py)。可选的厂商复查另需 Playwright Python、Chromium 和网络，运行 `python3 evidence/check_son.py`。公开网页发生变化时，仍可查看原始表单字段与响应快照。开发采用测试先行和交付核验方法，由 Python 标准库执行核心验证，Playwright 实际操作厂商网页。
+
+## 哪项重测最有价值
+
+运行 `python3 spoke_order.py remeasure examples/rear.json examples/stock.csv`。此命令依次把一项测量固定在当前中心值，保持其余公差和供货目录，重新计算几何包络与订货建议。它衡量单项测量精度的潜在作用；新读数若移出原中心，仍须重新填写工单。示例中单独固定 ERD 可使左侧选定 A14-294，单独固定法兰尺寸仍需人工复核。[逐项结果](evidence/remeasure.txt)

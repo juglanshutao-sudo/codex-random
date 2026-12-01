@@ -224,3 +224,25 @@ def compare(a, b):
         changes[side] = {"delta_mm": new["length_mm"] - old["length_mm"],
                          "before": {k: old[k] for k in keys}, "after": {k: new[k] for k in keys}}
     return {"before_job": a["measurements"]["job"], "after_job": b["measurements"]["job"], "sides": changes}
+
+
+def remeasurement(report, stock):
+    """Compare one-at-a-time exact-center scenarios using the validated geometry."""
+    from copy import deepcopy
+    job = report["measurements"]
+    results = {s: [] for s in SIDES}
+    for side in SIDES:
+        low, high = report["sides"][side]["range_mm"]
+        for field in ("erd_mm", "pcd_mm", "center_mm", "bore_mm"):
+            trial = deepcopy(job)
+            holder = trial if field == "erd_mm" else trial[side]
+            value = holder[field]
+            if not isinstance(value, dict) or not value["plus_minus"]:
+                continue
+            holder[field] = value["value"]
+            new = plan(trial, stock)["sides"][side]
+            a, b = new["range_mm"]
+            results[side].append(dict(field=field, range_mm=[a, b], shrink_mm=(high-low)-(b-a),
+                                      nearest_skus=new["nearest_skus"], suggested_sku=new["suggested_sku"]))
+        results[side].sort(key=lambda row: -row["shrink_mm"])
+    return results
