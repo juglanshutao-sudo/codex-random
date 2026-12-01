@@ -1,0 +1,14 @@
+{"gcd": 1, "normalized_modulus": 6, "normalized": {"frobenius": 43, "conductor": 44, "genus": 22}, "ambient": {"cofinite": true, "frobenius": 43, "conductor": 44, "genus": 22}, "normalized_residues": [{"residue": 0, "minimum": 0, "parent_coin": null, "predecessor": null, "gaps": {"first": null, "last": null, "step": 6, "count": 0}}, {"residue": 1, "minimum": 49, "parent_coin": 20, "predecessor": 5, "gaps": {"first": 1, "last": 43, "step": 6, "count": 8}}, {"residue": 2, "minimum": 20, "parent_coin": 20, "predecessor": 0, "gaps": {"first": 2, "last": 14, "step": 6, "count": 3}}, {"residue": 3, "minimum": 9, "parent_coin": 9, "predecessor": 0, "gaps": {"first": 3, "last": 3, "step": 6, "count": 1}}, {"residue": 4, "minimum": 40, "parent_coin": 20, "predecessor": 2, "gaps": {"first": 4, "last": 34, "step": 6, "count": 6}}, {"residue": 5, "minimum": 29, "parent_coin": 20, "predecessor": 3, "gaps": {"first": 5, "last": 23, "step": 6, "count": 4}}]}
+test_command_roundtrip (__main__.MintTests.test_command_roundtrip) ... ok
+test_edges (__main__.MintTests.test_edges) ... ok
+test_exhaustive_oracle (__main__.MintTests.test_exhaustive_oracle) ... ok
+test_failed_write_preserves_receipt (__main__.MintTests.test_failed_write_preserves_receipt) ... ok
+test_json_table (__main__.MintTests.test_json_table) ... ok
+test_mutations (__main__.MintTests.test_mutations) ... ok
+test_reference_examples (__main__.MintTests.test_reference_examples) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.932s
+
+OK
+Oracle: 793 generator sets; 143533 membership decisions, including witnesses.
