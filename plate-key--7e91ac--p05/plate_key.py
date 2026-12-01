@@ -56,6 +56,14 @@ def inspect_scans(folder, rule, extensions):
     exceptions = []
     ignored = Counter()
     for root, dirs, files in os.walk(folder, onerror=raise_walk_error):
+        # Reports are UTF-8 interchange files; provide the exact bytes needed
+        # to locate a legacy name before emitting any partial manifest.
+        for entry in [*dirs, *files]:
+            try:
+                entry.encode("utf-8")
+            except UnicodeEncodeError as error:
+                rel = (Path(root) / entry).relative_to(folder)
+                raise ValueError(f"non-UTF-8 filename, relative path bytes (hex): {os.fsencode(rel).hex()}") from error
         dirs.sort()
         for subdir in dirs[:]:
             if (Path(root) / subdir).is_symlink():
@@ -142,7 +150,7 @@ def audit(contact, directory, pattern=DEFAULT_PATTERN, extensions=EXTENSIONS):
 
 
 def report_csv(report, output):
-    writer = csv.writer(output, lineterminator="\n")
+    writer = csv.writer(output, lineterminator="\r\n")
     writer.writerow(["roll", "frame", "status", "issues", "selected", "contact_records_json",
                      "scan_records_json", "unassigned_path"])
     compact = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
@@ -153,18 +161,32 @@ def report_csv(report, output):
         writer.writerow(["", "", "review", item["reason"], "", "[]", "[]", item["path"]])
 
 
+def handoff_csv(report, output):
+    """Export exactly the unique usable scan chosen for each contact row."""
+    writer = csv.writer(output, lineterminator="\r\n")
+    writer.writerow(["roll", "frame", "source_line", "selected_scan", "version", "bytes"])
+    for row in report["frames"]:
+        if row["selected"] is None:
+            continue
+        selected = next(item for item in row["scans"] if item["path"] == row["selected"])
+        writer.writerow([row["roll"], row["frame"], row["contact"][0]["line"],
+                         selected["path"], selected["version"], selected["bytes"]])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("contact", type=Path, help="UTF-8 CSV, columns roll,frame[,location,…]")
     parser.add_argument("scans", type=Path, help="root directory of scans (searched recursively)")
     parser.add_argument("--pattern", default=DEFAULT_PATTERN, help="Python regexp matching the entire relative POSIX path")
     parser.add_argument("--extensions", default=EXTENSIONS, help="comma-separated candidate file extensions")
-    parser.add_argument("--format", choices=["json", "csv"], default="json")
+    parser.add_argument("--format", choices=["json", "csv", "handoff"], default="json")
     parser.add_argument("--strict", action="store_true", help="exit 1 if any review item exists")
     args = parser.parse_args(argv)
     try:
         report = audit(args.contact, args.scans, args.pattern, args.extensions)
-        if args.format == "csv":
+        if args.format == "handoff":
+            handoff_csv(report, sys.stdout)
+        elif args.format == "csv":
             report_csv(report, sys.stdout)
         else:
             json.dump(report, sys.stdout, indent=2, ensure_ascii=False)

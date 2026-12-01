@@ -45,3 +45,9 @@ python3 plate_key.py contact.csv incoming --extensions tif,tiff \
 | V1 | 只读递归盘点、严格 CSV、字段保留、保守选版、双格式报告与退出码 | [原始测试输出](evidence/v1-tests.txt)，七项测试含候选守恒、边界及端到端字节重现 | 等待独立审查和复验 |
 
 两个难点是分清同名物理位置与重扫版本，以及在扩展名、大小写、版本号混杂时将每个候选文件准确归到一个位置或异常清单。重建示例可用 `python3 demo/make_scans.py /tmp/plate-key-scans`，目标目录需尚不存在。程序、测试与样例由本项目编写，样例未使用外部照片。运行时仅依赖 Python 标准库。
+
+## 交给下游扫描流程
+
+`python3 plate_key.py demo/contact.csv demo/scans --format handoff` 导出有唯一选定版本的帧，保留物理接触表的源行、选定文件、版本和实际字节数。样例有两帧满足交付条件，其余帧的冲突或缺失可在完整报告逐项处理。加上 `--strict` 可在整批尚有待核项时返回 1。见[实际交接单](evidence/handoff.csv)。
+
+V2 修复了旧 POSIX 文件名可能产生不可解码 JSON 的问题。遇到非 UTF-8 名称时，在写入报告前返回 2，并给出可逆的相对路径字节十六进制。V3 将已解决帧导出成可直接移交的清单。九项测试包括三种输出格式的旧字节文件名回归，并从交接单重新打开每个样本核对长度。物理条带上相同帧号的人工消歧仍需库房记录。[独立审查](reviews/)
