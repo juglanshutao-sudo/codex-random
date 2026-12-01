@@ -14,7 +14,8 @@
   "core_mechanism": "以大端 16 位字偏移走查记录、核对 100 字节混合端序首部",
   "inputs_outputs": "SHP 与可选 SHX → 索引文件与定位报告",
   "distinct_from_related_projects": [
-    "raster-footfall 处理影像仿射，此处重建矢量记录位置"
+    "raster-footfall 处理影像仿射，此处重建矢量记录位置",
+    "shapeledger (序号 376) 检查 SHP、SHX、DBF 三文件一致性；本项目从孤立 SHP 恢复可独立部署的二进制 SHX，验证真实随机读取及失败不破坏原文件。独立复核 /root/p03。"
   ],
   "project_path": "shape-offset--a91b87--p07",
   "work_branch": "lab/20261201-a91b87",

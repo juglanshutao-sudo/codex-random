@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-a91b87-P14-1",
+  "transaction_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "attempt_id": "63f27772ad4149f9a7a57f8339f032c5",
+  "claim_sequence": 430,
+  "based_on_coordination_commit": "15bf115d05566c5fac4233ae74b35d79c1280163",
+  "purpose": "数据库学习者追踪修改如何影响物化视图",
+  "main_user_action": "以事务增删有重数的数据后比较增量和全算视图",
+  "core_mechanism": "整数重数传播双侧联接差量、原子事务边界",
+  "inputs_outputs": "关系操作流 → 视图变化及快照",
+  "distinct_from_related_projects": [
+    "bucket-join 离线分桶处理大表；此处维护可撤销的双侧更新、重数与交叉项"
+  ],
+  "project_path": "delta-join--a91b87--p14",
+  "work_branch": "lab/20261201-a91b87",
+  "status": "replaced",
+  "last_material_progress_at": "2026-12-01T18:16:08.169805+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按并发名额派发负责人完成 V0 与 V1",
+  "title": "增量联接台账",
+  "category": "G",
+  "replacement_reason": "与更早 sequence 397 的 delta-choir 核心机制重合。独立评审 /root/p04 确认。"
+}
