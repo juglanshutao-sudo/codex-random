@@ -1,0 +1,7 @@
+# Independent restore review
+
+Reviewer /root/p06. Author /root/p05. Reviewed V1 source SHA-256 f4bb050873c2c16387bd13209552dbd28969bf3b1ccd163744cfe499670bd33e and bundled archive 9325519893a3dd6012af10196f7acbc411eca06449cdb01e299ca77b69851baa. Replayed nine tests, including 24 GNU restores. The three recorded V1 hashes matched.
+
+I ran both CLI output modes, compared the text to the recorded demo and parsed the JSON after saving it. GNU tar 1.35 extracted the bundled archive into a fresh directory using its stated unlink-first policy. Traversing the actual inodes yielded cover (6 bytes), edition/master (7 bytes) and the linked pair edition/proof + edition/review (6 bytes). First and second edition contents were verified independently. Extra fixtures that re-established the same backward link and linked the original name to its alias matched GNU.
+
+**Issue P06-T.** A fresh standard-library USTAR fixture contained, in order, a directory named a, two-byte file a/b, another directory named a, and backward link c to a/./b. The planner exited 0 and predicted one two-byte cohort [a/b,c]. GNU tar exited 2 with “a: Cannot unlink: Directory not empty”. The result cannot represent a successful restore under the declared policy. Requested detection of populated explicit or implicit directory replacement, including tests of empty directory replacement and the root special case. Awaiting independent recheck.

@@ -24,23 +24,36 @@ class GridError(ValueError):
     pass
 
 
-def number(token, location):
-    if len(token) > 80 or not NUMBER.fullmatch(token):
+def number(token, location, coordinate=False):
+    if len(token) > 512 or not NUMBER.fullmatch(token):
         raise GridError(f"{location}: expected a finite decimal, got {token[:40]!r}")
-    # Bounded decimal precision keeps transforms and output formatting lossless.
     try:
         value = Decimal(token.decode("ascii"))
     except ArithmeticError as exc:
         raise GridError(f"{location}: decimal is out of range") from exc
+    if not value:
+        return Decimal(0)
+    # Ignore insignificant trailing zeros when checking representability. Check
+    # bounds before normalizing so context rounding can never change a value.
     digits = value.as_tuple()
-    if len(digits.digits) > 48 or abs(digits.exponent) > 64:
-        raise GridError(f"{location}: number exceeds 48 digits or exponent range ±64")
-    return value
+    significant = len(digits.digits)
+    while significant > 1 and digits.digits[significant-1] == 0:
+        significant -= 1
+    last_place = digits.exponent + len(digits.digits) - significant
+    if coordinate:
+        valid = value.adjusted() <= 150 and last_place >= -128
+    else:
+        valid = significant <= 48 and value.adjusted() <= 111 and last_place >= -64
+    if not valid:
+        raise GridError(f"{location}: number outside supported decimal range")
+    return value.normalize()
 
 
 def fmt(value):
-    text = format(value, "f")
-    return text.rstrip("0").rstrip(".") if "." in text else text
+    value = value.normalize()
+    if value.adjusted() >= 20 or value.adjusted() <= -12:
+        return str(value)
+    return format(value, "f")
 
 
 @dataclass
@@ -100,7 +113,7 @@ class Tile:
         self.form = "center" if keys == center else "corner"
 
         def field(key):
-            return number(headers[key], f"{path} {key.decode()}")
+            return number(headers[key], f"{path} {key.decode()}", coordinate=key.startswith((b"xll", b"yll")))
 
         dimensions = []
         for key in (b"ncols", b"nrows"):
@@ -114,6 +127,9 @@ class Tile:
         shift = size / 2 if self.form == "center" else Decimal(0)
         x = field(f"xll{self.form}".encode()) - shift
         y = field(f"yll{self.form}".encode()) - shift
+        # The normalized corner must be readable as a future input.
+        x = number(fmt(x).encode(), f"{path} normalized x", coordinate=True)
+        y = number(fmt(y).encode(), f"{path} normalized y", coordinate=True)
         self.geom = Geometry(*dimensions, x, y, size)
         self.nodata = number(headers.get(b"nodata_value", b"-9999"), f"{path} NoData")
         self.prj = projection(path)
@@ -245,7 +261,7 @@ def merge(paths, target, policy, missing, limit):
     if len(set(path.resolve() for path in paths)) != len(paths):
         raise GridError("input file listed more than once")
     with localcontext() as ctx, ExitStack() as stack:
-        ctx.prec = 256
+        ctx.prec = 384
         tiles = [Tile(path,stack) for path in paths]
         with tempfile.TemporaryDirectory(dir=target.parent,prefix=".seam-") as scratch:
             bundle = Path(scratch)/"bundle"

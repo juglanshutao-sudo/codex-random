@@ -8,7 +8,7 @@ import sys
 import time
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean, median
+from statistics import median
 
 from sampling import Alias, Cumulative, audit, expected_bisections
 
@@ -57,7 +57,42 @@ def save_csv(path, rows):
 
 def read_csv(path):
     with path.open(newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        return list(csv.DictReader(f, strict=True))
+
+
+def validate_preregistered(rows):
+    """Validate cohort identity and positive paired timings before any H1 report."""
+    expected = {(n, shape, draws, rep) for n in SIZES for shape in SHAPES
+                for draws in DRAWS for rep in range(REPEATS)}
+    seen = set()
+    for line, row in enumerate(rows, start=2):
+        try:
+            n, shape = int(row["n"]), row["shape"]
+            draws, rep = int(row["draws"]), int(row["rep"])
+            key = (n, shape, draws, rep)
+            if key not in expected:
+                raise ValueError(f"unregistered observation {key}")
+            if key in seen:
+                raise ValueError(f"duplicate observation {key}")
+            shape_index = SHAPES.index(shape)
+            seed = MASTER + n * 1000 + shape_index * 100 + rep
+            epochs = SNAPSHOTS * max(1, 4096 // (n + draws))
+            alias_first = (rep + DRAWS.index(draws) + shape_index) % 2
+            if (int(row["weight_seed"]), int(row["draw_seed"])) != (seed, seed * 65537 + draws):
+                raise ValueError("seed differs from registered pair")
+            if int(row["epochs"]) != epochs or row["first"] != ("Alias" if alias_first else "Cumulative"):
+                raise ValueError("epoch count or method order differs from design")
+            if min(int(row["cdf_ns"]), int(row["alias_ns"])) <= 0:
+                raise ValueError("paired durations must be positive")
+            limit = epochs * draws * (n - 1)
+            for column in ("cdf_checksum", "alias_checksum"):
+                if not 0 <= int(row[column]) <= limit:
+                    raise ValueError("out-of-range sample checksum")
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"line {line}: {exc}") from exc
+        seen.add(key)
+    if seen != expected:
+        raise ValueError(f"missing {len(expected - seen)} of {len(expected)} registered observations")
 
 
 def summarize(raw):
@@ -132,6 +167,7 @@ def run(out):
                                     draw_seed=draw_seed, epochs=len(versions) * cycles, first=order[0].__name__,
                                     cdf_ns=timed[Cumulative][0], alias_ns=timed[Alias][0],
                                     cdf_checksum=timed[Cumulative][1], alias_checksum=timed[Alias][1]))
+    validate_preregistered(raw)
     save_csv(out / "paired.csv", raw)
     save_csv(out / "operations.csv", operations)
     summary = summarize(raw)
@@ -150,7 +186,12 @@ def main():
     parser.add_argument("--report", type=Path, metavar="PAIRED_CSV", help="summarize an existing run")
     args = parser.parse_args()
     if args.report:
-        describe(summarize(read_csv(args.report)))
+        try:
+            rows = read_csv(args.report)
+            validate_preregistered(rows)
+        except (csv.Error, OSError, UnicodeError, ValueError) as exc:
+            parser.exit(2, f"invalid primary experiment: {exc}\n")
+        describe(summarize(rows))
     else:
         run(args.out)
 

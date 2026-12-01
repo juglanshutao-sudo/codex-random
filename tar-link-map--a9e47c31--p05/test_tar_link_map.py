@@ -45,10 +45,78 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(report["cohorts"][0]["names"], ["edition/proof", "edition/review"])
         self.assertEqual(report["live_payload_bytes"], 19)
 
+    def test_selective_restore(self):
+        sample = BASE / "examples/edition.tar"
+        model = scan(sample)
+        selection = model.select(["edition/review"])
+        self.assertEqual([r["number"] for r in selection["members"]], [2,3,5])
+        self.assertEqual(selection["extra_file_names"], ["edition/master","edition/proof"])
+        self.assertEqual(selection["payload_bytes"], 6)
+        for requested in (["edition/review"], ["edition/master","edition/review"],
+                          ["cover","edition/proof","./cover"], list(model.bindings)):
+            selection = model.select(requested)
+            expected = {name: model.rows[bound-1]["origin"] for name,bound in model.bindings.items()}
+            merged = self.base/"cut.tar"
+            with sample.open("rb") as source, merged.open("wb") as sink:
+                for row in selection["members"]:
+                    source.seek(row["header_offset"])
+                    sink.write(source.read(row["span_bytes"]))
+                sink.write(bytes(1024))
+            dest = self.base / ("restore-"+str(len(requested)))
+            dest.mkdir()
+            subprocess.run(["tar","--unlink-first","-xf",merged,"-C",dest],
+                           check=True,env=dict(os.environ,TAR_OPTIONS="",LC_ALL="C"))
+            by_inode = {}
+            for name in selection["requested"]:
+                self.assertEqual(selection["resulting_bindings"][name], expected[name])
+            source = sample.read_bytes()
+            for name,origin in selection["resulting_bindings"].items():
+                file = dest/name
+                start = model.entries[origin-1].header_offset + 512
+                size = model.entries[origin-1].size
+                self.assertEqual(file.read_bytes(), source[start:start+size])
+                inode = (file.stat().st_dev, file.stat().st_ino)
+                by_inode.setdefault(inode, set()).add(origin)
+            self.assertEqual(len(by_inode), len(set(selection["resulting_bindings"].values())))
+            self.assertTrue(all(len(origins)==1 for origins in by_inode.values()))
+            self.assertEqual(set(selection["resulting_bindings"]),
+                             {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()})
+        for name in ("missing", "edition"):
+            with self.assertRaisesRegex(PlanError, "no live file"):
+                model.select([name])
+
+    def test_select_cli(self):
+        args = [sys.executable, BASE/"tar_link_map.py", BASE/"examples/edition.tar", "--json","--select"]
+        data = json.loads(subprocess.check_output([*args,"edition/review"]))
+        self.assertEqual(len(data["members"]), 3)
+        p = subprocess.run([*args,"missing"],capture_output=True)
+        self.assertEqual((p.returncode,p.stdout),(2,b""))
+
     def test_empty_root_and_directories(self):
         for records in ([], [(b"5", "./", None), (b"5", "a", None), (b"5", "./a", None)]):
             write_tar(self.archive, records)
             self.assertEqual(scan(self.archive).report()["live_inodes"], 0)
+
+    def test_gnu_directory_revisit(self):
+        cases = [
+            ([(b"5", ".", None), (b"0", "f", b"x"), (b"5", ".", None)], True),
+            ([(b"5", "a", None), (b"5", "a", None)], True),
+            ([(b"5", "a", None), (b"0", "a/b", b"x"), (b"5", "a", None)], False),
+            ([(b"0", "a/b", b"x"), (b"5", "a", None)], False),
+            ([(b"5", "a/b", None), (b"5", "a", None)], False),
+        ]
+        for i, (records, accepted) in enumerate(cases):
+            dest = self.base / f"dir-{i}"
+            dest.mkdir()
+            write_tar(self.archive, records)
+            ref = subprocess.run(["tar","--unlink-first","-xf",self.archive,"-C",dest],
+                                 capture_output=True, env=dict(os.environ, TAR_OPTIONS="", LC_ALL="C"))
+            self.assertEqual(ref.returncode == 0, accepted)
+            if accepted:
+                scan(self.archive)
+            else:
+                with self.assertRaisesRegex(PlanError, "nonempty directory"):
+                    scan(self.archive)
 
     def test_member_errors(self):
         cases = [

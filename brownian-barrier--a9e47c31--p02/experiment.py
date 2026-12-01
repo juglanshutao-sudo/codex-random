@@ -12,13 +12,26 @@ import scipy
 from scipy.special import erfcx
 
 
+def scaled(value, sigma, time_scale):
+    """Compute value / sigma / time_scale without under/overflow in intermediates."""
+    v, ev = math.frexp(value)
+    vol, es = math.frexp(sigma)
+    time, et = math.frexp(time_scale)
+    try:
+        result = math.ldexp(v / vol / time, ev - es - et)
+    except OverflowError as exc:
+        raise ValueError('standardized parameter exceeds binary64 range') from exc
+    if (result == 0. and value != 0.) or abs(result) > 1e150:
+        raise ValueError('standardized parameter outside supported numerical range')
+    return result
+
+
 def continuous(h, mu, sigma, horizon):
     """First-passage probability for X(t) = mu*t + sigma*W(t), X(0)=0."""
     if h <= 0:
         return 1.
-    scale = sigma * math.sqrt(horizon)
-    a = h / scale
-    b = mu * math.sqrt(horizon) / sigma
+    a = scaled(h, sigma, math.sqrt(horizon))
+    b = scaled(mu, sigma, 1/math.sqrt(horizon))
     upper = (a - b) / math.sqrt(2)
     lower = (a + b) / math.sqrt(2)
     # Rescale the Gaussian tail before multiplying, even for large positive drift.
@@ -50,6 +63,8 @@ def moments(values):
 
 
 def mean_se(total, square, n):
+    if not math.isfinite(total) or not math.isfinite(square):
+        raise ValueError('nonfinite sample moments')
     mean = total/n
     # Clamp a possible tiny negative from roundoff for a constant sample.
     variance = max(0., (square - total*mean)/(n-1))
@@ -58,15 +73,16 @@ def mean_se(total, square, n):
 
 def replicate(seed, paths, grids, barriers, mu, sigma, horizon):
     finest = max(grids)
-    dt = horizon/finest
+    drift = scaled(mu, sigma, 1/math.sqrt(horizon))
     rng = np.random.Generator(np.random.PCG64(seed))
-    increments = rng.standard_normal((paths, finest))*sigma*math.sqrt(dt) + mu*dt
+    increments = rng.standard_normal((paths, finest))*math.sqrt(1/finest) + drift/finest
     endpoints = np.column_stack((np.zeros(paths), increments.cumsum(axis=1)))
     records = []
     for h in barriers:
+        level = scaled(h, sigma, math.sqrt(horizon))
         for grid in grids:
             points = endpoints[:, ::finest//grid]
-            discrete, bridge = scores(points, h, sigma*sigma*horizon/grid)
+            discrete, bridge = scores(points, level, 1/grid)
             bsum, bsq = moments(bridge)
             dsum, dsq = moments(bridge - discrete)
             records.append(dict(seed=seed, barrier=h, intervals=grid, n=paths,
@@ -90,7 +106,9 @@ def summarize(records, mu, sigma, horizon):
         b, b_se = mean_se(total('bridge_sum'), total('bridge_square_sum'), n)
         gap, gap_se = mean_se(total('gap_sum'), total('gap_square_sum'), n)
         z = (b - exact) / b_se if b_se else None
-        terminal = 0.5*math.erfc((h-mu*horizon)/(sigma*math.sqrt(2*horizon)))
+        level = scaled(h, sigma, math.sqrt(horizon))
+        drift = scaled(mu, sigma, 1/math.sqrt(horizon))
+        terminal = 0.5*math.erfc((level-drift)/math.sqrt(2))
         summary.append(dict(barrier=h, intervals=grid, n=n, continuous_exact=exact,
                             discrete_exact=terminal if grid == 1 else None,
                             discrete=d, discrete_se=d_se, bridge=b, bridge_se=b_se,
@@ -128,11 +146,14 @@ def main():
     if not math.isfinite(args.drift) or any(not math.isfinite(x) or x <= 0
                                             for x in [args.horizon, args.sigma, *args.barriers]):
         parser.error('drift must be finite; horizon, sigma and barriers finite and positive')
-    results = []
-    for seed in args.seeds:
-        results.extend(replicate(seed, args.paths, args.grids, args.barriers, args.drift,
-                                 args.sigma, args.horizon))
-    rows = summarize(results, args.drift, args.sigma, args.horizon)
+    try:
+        results = []
+        for seed in args.seeds:
+            results.extend(replicate(seed, args.paths, args.grids, args.barriers, args.drift,
+                                     args.sigma, args.horizon))
+        rows = summarize(results, args.drift, args.sigma, args.horizon)
+    except ValueError as err:
+        parser.error(str(err))
     args.output.mkdir(parents=True, exist_ok=True)
     write_csv(args.output/'replicates.csv', results)
     write_csv(args.output/'summary.csv', rows)

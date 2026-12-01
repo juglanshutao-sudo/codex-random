@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "policy": "first",
+  "nodata": "-9999",
+  "sources": [
+    {
+      "id": 1,
+      "name": "west.asc",
+      "sha256": "ba63c40a72cd0a86ed963ac1dc3c5f6517bcf303022060c7803c4a94afbe1aaf",
+      "origin": "corner",
+      "nodata": "-9",
+      "left_column": 0,
+      "top_row": 0,
+      "width": 14,
+      "height": 16
+    },
+    {
+      "id": 2,
+      "name": "east.asc",
+      "sha256": "59e6b69da445e163aa163bfa03d3e8e485dcd4021028dfe200814842fa0f0092",
+      "origin": "center",
+      "nodata": "-32768",
+      "left_column": 10,
+      "top_row": 0,
+      "width": 14,
+      "height": 16
+    }
+  ],
+  "stats": {
+    "valid_cells": 384,
+    "missing_cells": 0,
+    "overlap_cells": 62,
+    "conflict_cells": 1
+  },
+  "width": 24,
+  "height": 16,
+  "cellsize": "1",
+  "xllcorner": "0",
+  "yllcorner": "0",
+  "projection": "unspecified"
+}

@@ -102,10 +102,38 @@ class MergeTest(unittest.TestCase):
         out = self.run_cli([a],"--nodata=-8888")
         self.assertEqual(rows(out/"dem.asc"),[["-8888","-9999"],["0","-1"]])
 
+    def test_export_reopens_for_large_decimals_and_derived_origin(self):
+        source = self.tile("wide", "1e50 123456789012345678901234567890.5",
+                           x="1e50", y="0.5", form="center", width=2, height=1)
+        first = self.run_cli([source])
+        second = self.run_cli([first/"dem.asc"], out="again")
+        self.assertEqual((first/"dem.asc").read_bytes(), (second/"dem.asc").read_bytes())
+        from decimal import Decimal
+        values = rows(first/"dem.asc")[0]
+        self.assertEqual([Decimal(v) for v in values],
+                         [Decimal("1e50"), Decimal("123456789012345678901234567890.5")])
+
     def test_malformed_ambiguous_origin(self):
         a = self.tile("a","1 2 3 4")
         a.write_text(a.read_text().replace("yllcorner","yllcenter"))
         self.assertIn("origin", self.run_cli([a],ok=False))
+
+    def test_portable_bundle_verification(self):
+        a = self.tile("a","1 2 3 4")
+        a.with_suffix(".prj").write_text('LOCAL_CS["test"]')
+        bundle = self.run_cli([a])
+        def check(*inputs):
+            return subprocess.run([sys.executable, ROOT/"verify.py", bundle, *inputs],
+                                  capture_output=True, text=True)
+        self.assertEqual(check(a).returncode, 0)
+        a.write_text(a.read_text().replace("1 2 3 4","1 2 3 5"))
+        self.assertIn("source 1", check(a).stderr)
+        self.assertEqual(check().returncode, 0)
+        (bundle/"source.prj").write_bytes(b"CORRUPTED")
+        self.assertIn("source.prj", check().stderr)
+        (bundle/"source.prj").write_bytes(a.with_suffix(".prj").read_bytes())
+        (bundle/"dem.asc").write_bytes(b"")
+        self.assertIn("dem.asc", check().stderr)
 
     def test_real_terrain(self):
         source = ROOT/"examples"

@@ -38,6 +38,16 @@ class BarrierTests(unittest.TestCase):
         self.assertAlmostEqual(mean, np.mean(samples))
         self.assertAlmostEqual(se, np.std(samples, ddof=1) / 2)
 
+    def test_change_of_length_unit(self):
+        settings = dict(seed=41, paths=64, grids=[1, 4], mu=0., horizon=1.)
+        usual = e.replicate(barriers=[1.], sigma=1., **settings)
+        for scale in [1e-200, 1e200]:
+            scaled = e.replicate(barriers=[scale], sigma=scale, **settings)
+            for original, converted in zip(usual, scaled):
+                for field in ('discrete_count', 'bridge_sum', 'gap_square_sum'):
+                    self.assertEqual(original[field], converted[field])
+            self.assertEqual(e.continuous(scale, 0., scale, 1.), e.continuous(1., 0., 1., 1.))
+
     def test_seed_replay_and_nested_grid(self):
         params = dict(paths=40, grids=[1, 4], barriers=[0.5], mu=0., sigma=1., horizon=1.)
         first = e.replicate(17, **params)

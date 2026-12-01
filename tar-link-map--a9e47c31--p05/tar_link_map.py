@@ -92,6 +92,7 @@ class Map:
         self.rows = []
         self.bindings = {}
         self.directories = {"."}
+        self.nonempty_directories = set()
 
     def append(self, entry):
         name = entry.name
@@ -102,9 +103,12 @@ class Map:
             if parent in self.bindings:
                 raise PlanError(f"{where}: file {parent!r} used as a directory")
             self.directories.add(parent)
+            self.nonempty_directories.add(parent)
         previous = self.bindings.get(name)
         origin = source = None
         if entry.kind == "directory":
+            if name in self.nonempty_directories:
+                raise PlanError(f"{where}: cannot replace a nonempty directory under unlink-first")
             if previous is not None:
                 raise PlanError(f"{where}: directory collides with an existing file")
             self.directories.add(name)
@@ -125,6 +129,34 @@ class Map:
         row.update(origin=origin, source=source, replaces=previous)
         self.entries.append(entry)
         self.rows.append(row)
+
+    def select(self, names):
+        requested = sorted({clean_name(name) for name in names})
+        for name in requested:
+            if name not in self.bindings:
+                raise PlanError(f"no live file named {name!r}")
+
+        # Each link points to one earlier binding. Shared chains are visited once.
+        required = set()
+        for name in requested:
+            record = self.bindings[name]
+            while record is not None and record not in required:
+                required.add(record)
+                record = self.rows[record-1]["source"]
+
+        replay = {}
+        members = []
+        for record in sorted(required):
+            row = self.rows[record-1]
+            replay[row["name"]] = row["origin"]
+            span = BLOCK + ((row["size"] + BLOCK - 1) // BLOCK) * BLOCK
+            members.append(dict(number=record, kind=row["kind"], name=row["name"],
+                                target=row["target"], source=row["source"], origin=row["origin"],
+                                header_offset=row["header_offset"], span_bytes=span))
+        return dict(policy="gnu-unlink-first/empty-posix", requested=requested,
+                    members=members, resulting_bindings=dict(sorted(replay.items())),
+                    extra_file_names=sorted(set(replay) - set(requested)),
+                    payload_bytes=sum(self.entries[i-1].size for i in required))
 
     def report(self):
         groups = defaultdict(list)
@@ -167,17 +199,36 @@ def text_report(report):
     return "\n".join(lines)
 
 
+def text_selection(plan):
+    lines = ["Restore selection  " + ", ".join(json.dumps(n, ensure_ascii=False) for n in plan["requested"]),
+             "Required records in archive order"]
+    for member in plan["members"]:
+        note = f" (needs #{member['source']})" if member["source"] is not None else ""
+        lines.append(f"  #{member['number']} {member['kind']:5} "
+                     f"{json.dumps(member['name'], ensure_ascii=False)}{note}")
+    lines.append("Additional file names created  " +
+                 (", ".join(json.dumps(n, ensure_ascii=False) for n in plan["extra_file_names"]) or "none"))
+    lines.append(f"{len(plan['members'])} records / {plan['payload_bytes']} payload bytes")
+    return "\n".join(lines)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--json", action="store_true", help="emit a machine-readable report")
+    parser.add_argument("--select", metavar="NAME", action="append",
+                        help="plan the exact records needed for a live file name (repeatable)")
     args = parser.parse_args(argv)
     try:
-        report = scan(args.archive).report()
+        model = scan(args.archive)
+        report = model.select(args.select) if args.select else model.report()
     except (OSError, PlanError) as error:
         print(f"tar-link-map: {error}", file=sys.stderr)
         return 2
-    print(json.dumps(report, indent=2, ensure_ascii=True) if args.json else text_report(report))
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=True))
+    else:
+        print(text_selection(report) if args.select else text_report(report))
     return 0
 
 
