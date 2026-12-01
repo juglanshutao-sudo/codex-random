@@ -13,9 +13,20 @@
   "validation": "几何回读和小图代价证书",
   "name": "针路编译器",
   "description": "刺绣设计者将线段图转换成分色针路与跳针清单",
-  "status": "独立评审中",
-  "version": "a7ac76e",
+  "status": "研发验收通过",
+  "version": "157eca4",
   "exploratory": false,
-  "demand_evidence": [],
-  "reviewers": []
+  "demand_evidence": [
+    "https://inkstitch.org/tutorials/autoroute_unicorn/",
+    "https://docs.wilcom.com/embroiderystudio/26/en/OnlineHelp/Modifying/functions/Digitize_stitches.htm"
+  ],
+  "reviewers": [
+    "p13"
+  ],
+  "run": "python stitch.py examples/shorebird.json my-heron --max-stitch-mm 2.5",
+  "demo": "examples/shorebird-job/index.html",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p13.md"
+  ]
 }
