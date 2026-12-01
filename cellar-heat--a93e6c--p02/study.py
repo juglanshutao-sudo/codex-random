@@ -1,4 +1,4 @@
-"""Reproduce the preregistered 18-case study and render plots from its CSV."""
+"""Reproduce the registered 18-case study and render plots from its CSV."""
 import argparse
 import csv
 import math
@@ -10,7 +10,7 @@ LENGTHS = (0.06, 0.18, 0.36)
 PERIODS = (6, 24, 168)
 GRIDS = (4, 8, 16, 32, 64, 128)
 BOUNDARIES = {"surface": (0., 0.), "air-film": (0.04, 0.13)}
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "evidence"
+DEFAULT_OUTPUT = Path(__file__).resolve().parent / "evidence" / "v3"
 
 
 def evaluate():
@@ -54,8 +54,9 @@ def case_rows(rows, length, period, boundary):
     return [r for r in rows if (r["thickness_m"], r["period_h"], r["boundary"]) == (length, period, boundary)]
 
 
-def acceptable(row):
-    return abs(row["amplitude_error_pct"]) <= 10 and abs(row["lag_error_h"]) <= 0.02 * row["period_h"]
+def acceptable(row, amplitude_pct=10, phase_pct=2):
+    return (abs(row["amplitude_error_pct"]) <= amplitude_pct
+            and abs(row["lag_error_h"]) <= phase_pct / 100 * row["period_h"])
 
 
 def assess(rows):
@@ -94,7 +95,7 @@ def plot(rows, path):
     fig = plt.figure(figsize=(12.0, 8.5), facecolor="#fbfaf5")
     layout = fig.add_gridspec(2, 2, left=.085, right=.97, top=.836, bottom=.095,
                               hspace=.68, wspace=.32, height_ratios=[1.18, 1])
-    fig.text(.085, .951, "When does heat reach the cellar?", fontsize=25, weight="bold")
+    fig.text(.085, .951, "When does the indoor heat flux peak?", fontsize=25, weight="bold")
     fig.text(.085, .907, "Periodic conduction in a synthetic masonry slab    /    outdoor amplitude 1 K    /    indoor temperature fixed",
              fontsize=11, color="#40565a")
     ax = fig.add_subplot(layout[0, :], facecolor="#fbfaf5")
