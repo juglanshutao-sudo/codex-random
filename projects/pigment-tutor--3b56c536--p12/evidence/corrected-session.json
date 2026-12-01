@@ -1,0 +1,604 @@
+{
+  "format": "pigment-tutor/1",
+  "active": "tendril",
+  "threshold": 0.5,
+  "model": {
+    "schema": 1,
+    "revision": 2,
+    "mode": "texture",
+    "features": [
+      "red",
+      "green",
+      "blue",
+      "mean-light-r1",
+      "spread-light-r1",
+      "mean-light-r4",
+      "spread-light-r4",
+      "central-edge"
+    ],
+    "mean": [
+      0.6457644495706777,
+      0.6085095476098931,
+      0.49020889401512285,
+      0.6089974665014884,
+      0.03603607044745934,
+      0.6330781627832283,
+      0.06305178084838563,
+      0.036679410221480885
+    ],
+    "scale": [
+      0.15335427659818335,
+      0.11428120454060667,
+      0.10145602955004018,
+      0.11423017067207202,
+      0.020223054412731582,
+      0.08758821602834374,
+      0.04050736739824797,
+      0.027936086735920112
+    ],
+    "weights": [
+      -0.42125953895680457,
+      -0.36838126217117223,
+      -0.2776113083242191,
+      -0.4823297252054576,
+      0.6696137300123213,
+      -0.47892698658825833,
+      0.5407858893216144,
+      0.4455672221595308,
+      0.3021024861063276
+    ],
+    "l2": 0.08,
+    "sources": [
+      {
+        "id": "sprig",
+        "size": [
+          288,
+          192
+        ],
+        "pixels_sha256": "8cae1674c6b7e03000a889d98ff0df70c0e1700acff4581d3c6ce05fc8ebaebf",
+        "strokes": [
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                148,
+                46
+              ],
+              [
+                152,
+                46
+              ]
+            ]
+          },
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                215,
+                15
+              ],
+              [
+                219,
+                15
+              ]
+            ]
+          },
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                144,
+                83
+              ],
+              [
+                148,
+                83
+              ]
+            ]
+          },
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                188,
+                56
+              ],
+              [
+                192,
+                56
+              ]
+            ]
+          },
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                269,
+                56
+              ],
+              [
+                273,
+                56
+              ]
+            ]
+          },
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                227,
+                107
+              ],
+              [
+                231,
+                107
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                166,
+                103
+              ],
+              [
+                170,
+                103
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                121,
+                81
+              ],
+              [
+                125,
+                81
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                99,
+                186
+              ],
+              [
+                103,
+                186
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                167,
+                93
+              ],
+              [
+                171,
+                93
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                179,
+                90
+              ],
+              [
+                183,
+                90
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                102,
+                94
+              ],
+              [
+                106,
+                94
+              ]
+            ]
+          }
+        ],
+        "counts": [
+          102,
+          102
+        ]
+      },
+      {
+        "id": "tendril",
+        "size": [
+          288,
+          192
+        ],
+        "pixels_sha256": "f4cff56557ea907741f58c20f846043cecea8154cb0f0115d2e09ab8fb17f49d",
+        "strokes": [
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                232,
+                52
+              ],
+              [
+                236,
+                52
+              ]
+            ]
+          },
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                86,
+                63
+              ],
+              [
+                90,
+                63
+              ]
+            ]
+          },
+          {
+            "label": "paper",
+            "radius": 1,
+            "points": [
+              [
+                208,
+                126
+              ],
+              [
+                212,
+                126
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                165,
+                158
+              ],
+              [
+                169,
+                158
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                255,
+                87
+              ],
+              [
+                259,
+                87
+              ]
+            ]
+          },
+          {
+            "label": "pigment",
+            "radius": 1,
+            "points": [
+              [
+                182,
+                173
+              ],
+              [
+                186,
+                173
+              ]
+            ]
+          }
+        ],
+        "counts": [
+          51,
+          51
+        ]
+      }
+    ],
+    "counts": [
+      153,
+      153
+    ]
+  },
+  "plates": [
+    {
+      "id": "sprig",
+      "name": "Sprig proof",
+      "strokes": [
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              148,
+              46
+            ],
+            [
+              152,
+              46
+            ]
+          ]
+        },
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              215,
+              15
+            ],
+            [
+              219,
+              15
+            ]
+          ]
+        },
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              144,
+              83
+            ],
+            [
+              148,
+              83
+            ]
+          ]
+        },
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              188,
+              56
+            ],
+            [
+              192,
+              56
+            ]
+          ]
+        },
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              269,
+              56
+            ],
+            [
+              273,
+              56
+            ]
+          ]
+        },
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              227,
+              107
+            ],
+            [
+              231,
+              107
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              166,
+              103
+            ],
+            [
+              170,
+              103
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              121,
+              81
+            ],
+            [
+              125,
+              81
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              99,
+              186
+            ],
+            [
+              103,
+              186
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              167,
+              93
+            ],
+            [
+              171,
+              93
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              179,
+              90
+            ],
+            [
+              183,
+              90
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              102,
+              94
+            ],
+            [
+              106,
+              94
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tendril",
+      "name": "Tendril proof",
+      "strokes": [
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              232,
+              52
+            ],
+            [
+              236,
+              52
+            ]
+          ]
+        },
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              86,
+              63
+            ],
+            [
+              90,
+              63
+            ]
+          ]
+        },
+        {
+          "label": "paper",
+          "radius": 1,
+          "points": [
+            [
+              208,
+              126
+            ],
+            [
+              212,
+              126
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              165,
+              158
+            ],
+            [
+              169,
+              158
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              255,
+              87
+            ],
+            [
+              259,
+              87
+            ]
+          ]
+        },
+        {
+          "label": "pigment",
+          "radius": 1,
+          "points": [
+            [
+              182,
+              173
+            ],
+            [
+              186,
+              173
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
