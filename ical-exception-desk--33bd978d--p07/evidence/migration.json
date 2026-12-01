@@ -1,0 +1,59 @@
+[
+  {
+    "uid": "desk-rounds@example.org",
+    "original": "2026-03-09T13:00:00Z",
+    "change": "retimed",
+    "before": {
+      "state": "scheduled",
+      "start": "2026-03-10T15:00:00Z",
+      "end": "2026-03-10T15:45:00Z",
+      "title": "Conservation studio rounds",
+      "source": "RECURRENCE-ID"
+    },
+    "after": {
+      "state": "scheduled",
+      "start": "2026-03-10T15:30:00Z",
+      "end": "2026-03-10T16:30:00Z",
+      "title": "Conservation studio rounds",
+      "source": "RECURRENCE-ID"
+    }
+  },
+  {
+    "uid": "desk-rounds@example.org",
+    "original": "2026-03-16T13:00:00Z",
+    "change": "restored",
+    "before": {
+      "state": "cancelled",
+      "start": "2026-03-16T13:00:00Z",
+      "end": "2026-03-16T13:45:00Z",
+      "title": "Conservation studio rounds",
+      "source": "RECURRENCE-ID"
+    },
+    "after": {
+      "state": "scheduled",
+      "start": "2026-03-16T13:00:00Z",
+      "end": "2026-03-16T13:45:00Z",
+      "title": "Conservation studio rounds",
+      "source": "master"
+    }
+  },
+  {
+    "uid": "desk-rounds@example.org",
+    "original": "2026-03-30T13:00:00Z",
+    "change": "restored",
+    "before": {
+      "state": "excluded",
+      "start": "2026-03-30T13:00:00Z",
+      "end": "2026-03-30T13:45:00Z",
+      "title": "Conservation studio rounds",
+      "source": "EXDATE"
+    },
+    "after": {
+      "state": "scheduled",
+      "start": "2026-03-30T13:00:00Z",
+      "end": "2026-03-30T13:45:00Z",
+      "title": "Conservation studio rounds",
+      "source": "master"
+    }
+  }
+]
