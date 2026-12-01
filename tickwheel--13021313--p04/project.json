@@ -4,10 +4,19 @@
   "category": "G",
   "purpose": "在相同的离散事件轨迹上，检验自适应日历桶是否减少切换期间的出队探测。",
   "mechanism": "单优先级 FIFO hold、循环日历和时间窗复位、因果桶宽估计、参考堆逐项重放。",
-  "status": "V1 ready for independent review",
+  "status": "独立评审中",
   "version": "1.0",
-  "keywords": ["离散事件", "日历队列", "测量", "同刻事件"],
+  "keywords": [
+    "离散事件",
+    "日历队列",
+    "测量",
+    "同刻事件"
+  ],
   "directory": "tickwheel--13021313--p04",
   "run": "tickwheel.py",
-  "demo": "evidence/full/results.md"
+  "demo": "evidence/full/results.md",
+  "project_id": "20261201-13021313-P04",
+  "batch_id": "20261201-13021313",
+  "core_mechanism": "单优先级 FIFO hold、循环日历和时间窗复位、因果桶宽估计、参考堆逐项重放。",
+  "source_commit": "671658b2a3f8ccecb87b3aa99ca677d77507b6a3"
 }
