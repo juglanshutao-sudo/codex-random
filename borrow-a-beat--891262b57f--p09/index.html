@@ -19,7 +19,7 @@
   </div>
   <p id="instruction"></p>
   <div id="grid" aria-label="十六格节奏"></div>
-  <div class="legend"><span><i class="dot"></i>甲</span><span><i class="diamond"></i>乙</span><span><i class="dash"></i>休止</span><div><button id="undo" disabled>↶ 撤销</button><button id="redo" disabled>↷ 重做</button></div></div>
+  <div class="legend"><span><i class="dot"></i>甲</span><span><i class="diamond"></i>乙</span><span><i class="dash"></i>休止</span><div class="history" role="group" aria-label="编辑记录"><b>编辑记录</b><button id="undo" disabled>↶ 撤销</button><button id="redo" disabled>↷ 重做</button></div></div>
 </section>
 <section class="transport" aria-label="试听台">
   <div class="listen"><label for="track">试听声部</label><select id="track"><option value="duet">双人合奏</option><option value="A">甲独练</option><option value="B">乙独练</option></select></div>
@@ -27,6 +27,14 @@
   <div><label for="tempo">速度 · BPM</label><input type="number" id="tempo" min="45" max="200" step="1" required></div>
   <button id="play" class="primary">▶ 试听</button>
   <output id="clock" aria-live="off">就绪 · 四拍预备</output>
+</section>
+<section class="relay" aria-labelledby="relay-title">
+  <div class="relay-intro"><div><p class="kicker" lang="en">PLAY-ALONG</p><h2 id="relay-title">四轮接替</h2></div>
+    <p>同一段连奏四轮。第二轮随轻声示范敲，第三轮由你独自接替，第四轮再与原声校对。</p></div>
+  <ol class="passes" aria-label="练习顺序"><li>听示范</li><li>轻声跟奏</li><li>接替演奏</li><li>合奏校对</li></ol>
+  <div class="relay-control"><label>我来演奏 <select id="relay-voice"><option value="A">甲声部</option><option value="B">乙声部</option></select></label>
+    <button id="relay-play" class="primary">▶ 开始接替</button><button id="relay-save">↓ 导出本练习</button></div>
+  <p id="relay-entry"></p><output id="relay-status" role="status" aria-live="polite" aria-atomic="true"></output>
 </section>
 <section class="takeaway" id="takeaway"><div><p class="kicker" lang="en">REHEARSAL PACK</p><h2>把谱带走</h2><p>两条独练 WAV、一条立体声合奏、两张可印分谱、谱面文件和起音表。每条录音都从同样的四拍预备开始。</p>
 <button id="download" class="ink">↓ 下载排练包</button></div>
