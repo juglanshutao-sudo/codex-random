@@ -1,0 +1,22 @@
+{
+  "batch_id":"20261201-b19e74a3",
+  "project_id":"20261201-b19e74a3-P16",
+  "slot":"P16",
+  "title":"Bitter Rectangle",
+  "category":"B",
+  "project_path":"bitter-rectangle--b19e--p16",
+  "owner":"/root/p16",
+  "purpose":"玩家挑战巧克力毒角的有限策略博弈",
+  "main_user_action":"选择方格吃去右下区域，读提示证明，和电脑交手并重放",
+  "core_mechanism":"Ferrers 偏序理想、转置规范化、精确胜负和最优距离、策略证明 DAG",
+  "inputs_outputs":"初始行宽和合法操作→人机对局、胜负、证书和回放",
+  "distinct_from_related_projects":"历史称重谜题及铁路开关没有毒格偏序博弈。",
+  "keywords":["Chomp","Ferrers diagram","strategy DAG","transposition","impartial game"],
+  "status":"待独立评审",
+  "version":"V1",
+  "demo":"index.html",
+  "run":"python -m http.server 8000",
+  "research":false,
+  "iterations":"ITERATIONS.md",
+  "evidence":["evidence/v0-engine.txt","evidence/v1-browser.txt","evidence/desktop-v1.png","evidence/mobile-v1.png","demo/first-batch.txt","evidence/v1-sources.sha256"]
+}
