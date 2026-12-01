@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-3bac1db6-P04-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 645,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Simulation practitioners measure uncertainty of differences between staffing policies.",
+  "main_user_action": "Estimate a queue-policy difference with coupled versus independent randomness.",
+  "core_mechanism": "Compare common per-customer variates against independent streams across independent replications of a finite queue.",
+  "inputs_outputs": "Arrival/service settings and seeds to raw queue costs, variance ratios and intervals.",
+  "distinct_from_related_projects": [
+    "Different from systematic sampling or change detection, manipulates coupling across queue policies."
+  ],
+  "project_path": "paired-queue--3bac--p04",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Paired Queue",
+  "category": "F",
+  "last_material_progress_at": "2026-12-01T18:21:34.694841+00:00"
+}

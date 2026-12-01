@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-3bac1db6-P08-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 649,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Maintainers inspect which changed executable lines their coverage run exercised.",
+  "main_user_action": "Join a unified diff to LCOV and examine per-hunk gaps.",
+  "core_mechanism": "Combine new-side hunk coordinates with coverage counters and distinguish absent instrumentation.",
+  "inputs_outputs": "Unified diff and LCOV to annotated changed lines and machine-readable result.",
+  "distinct_from_related_projects": [
+    "Unlike cue or timeline editing, correlates code coverage with the changed side of patches."
+  ],
+  "project_path": "hunk-lamp--3bac--p08",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Hunk Lamp",
+  "category": "C",
+  "last_material_progress_at": "2026-12-01T18:21:34.782215+00:00"
+}

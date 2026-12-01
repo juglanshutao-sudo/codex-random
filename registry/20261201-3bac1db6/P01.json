@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-3bac1db6-P01-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 642,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Metrology researchers choose where to acquire a fixed number of points on a known partial aperture.",
+  "main_user_action": "Design acquisition locations and compare radius information under one fixed estimator.",
+  "core_mechanism": "Replicate at endpoints and midpoint versus uniform angle coverage under the same circular arc, sample budget and estimator; investigate systematic placement or measurement deviations.",
+  "inputs_outputs": "Angle design, aperture, seed and noise model to paired errors and stratified design comparison.",
+  "distinct_from_related_projects": [
+    "Earlier d87c50/P03 compares estimators on the same data. This compares physical acquisition designs with one fixed estimator."
+  ],
+  "project_path": "arc-design--3bac--p01",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Arc Design",
+  "category": "F",
+  "last_material_progress_at": "2026-12-01T18:21:34.636135+00:00"
+}

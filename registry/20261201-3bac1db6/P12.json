@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-3bac1db6-P12-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 653,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Logic teaching labs need to know which single stuck-at line faults are distinguishable with a set of input vectors.",
+  "main_user_action": "Supply a small acyclic combinational circuit and test vector set, group faults by observable signature and propose separating vectors.",
+  "core_mechanism": "Evaluate single stuck-at faults and fault-free circuit, partition signatures, and synthesize distinguishing input vectors or exhaustively certify equivalence within a stated limit.",
+  "inputs_outputs": "Netlist, outputs, input patterns to detection matrix, unresolved fault classes, witnesses and reusable test batch.",
+  "distinct_from_related_projects": [
+    "Unlike propagation-delay timing and sequential control, studies functional indistinguishability of manufacturing faults across input vectors."
+  ],
+  "project_path": "fault-choir--3bac--p12",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Fault Choir",
+  "category": "G",
+  "last_material_progress_at": "2026-12-01T18:21:34.859618+00:00"
+}

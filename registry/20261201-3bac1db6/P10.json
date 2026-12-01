@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-3bac1db6-P10-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 651,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Dance makers compose a quartet in which movements start from another dancer's cue.",
+  "main_user_action": "Edit performer movement phrases and cue dependencies, replay a spatial score and export it.",
+  "core_mechanism": "Resolve performers' start dependencies and offsets to timelines, expose timing cycles and simultaneous spatial situations.",
+  "inputs_outputs": "Authored phrases, positions and dependencies to saved choreography, notation and staged playback.",
+  "distinct_from_related_projects": [
+    "Different from hocket beat interleaving (#153), one dancer's cue changes dependent phrase timing and position."
+  ],
+  "project_path": "cue-quartet--3bac--p10",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Cue Quartet",
+  "category": "D",
+  "last_material_progress_at": "2026-12-01T18:21:34.823568+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-3bac1db6-P14-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 655,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Teaching labs reduce four-terminal van der Pauw readings and inspect reciprocity before quoting sheet resistance.",
+  "main_user_action": "Import terminal labels, forward/reverse currents and voltage readings, then reconcile offsets and reciprocal configurations.",
+  "core_mechanism": "Derive resistance from current reversal and solve the van der Pauw exponential equation robustly for unequal directional resistances.",
+  "inputs_outputs": "Raw signed V and I observations with terminal identities to per-configuration estimates and sheet resistance report.",
+  "distinct_from_related_projects": [
+    "Unlike general resistor network solving, reduces a thin-sheet four-terminal measurement protocol."
+  ],
+  "project_path": "sheet-ohms--3bac--p14",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Sheet Ohms",
+  "category": "F",
+  "last_material_progress_at": "2026-12-01T18:21:34.900084+00:00"
+}

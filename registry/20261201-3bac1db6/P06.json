@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-3bac1db6-P06-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 647,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Color technicians inspect ICC profiles that share or misaddress tag payloads.",
+  "main_user_action": "Map tag records to byte ranges and find aliases, overlaps and out-of-bounds records.",
+  "core_mechanism": "Classify exact shared ICC tag blocks, decode representative typed tags and diagnose structural inconsistencies.",
+  "inputs_outputs": "ICC bytes to auditable tag table with payload ranges, values and diagnostics.",
+  "distinct_from_related_projects": [
+    "Compared with Lab color measurement (#135) this investigates profile storage relationships and types."
+  ],
+  "project_path": "profile-atlas--3bac--p06",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Profile Atlas",
+  "category": "C",
+  "last_material_progress_at": "2026-12-01T18:21:34.737233+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-3bac1db6-P13-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 654,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Solo players redesign die faces over a short contract campaign.",
+  "main_user_action": "Roll, allocate resources and refit faces between contracts.",
+  "core_mechanism": "Persistent physical die-face replacement trades future roll distributions against current order rewards.",
+  "inputs_outputs": "Run seed and tactical choices to evolving dice, campaign outcome and replay.",
+  "distinct_from_related_projects": [
+    "Separate from auction games by probability-shaping permanent die crafting."
+  ],
+  "project_path": "die-atelier--3bac--p13",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Die Atelier",
+  "category": "B",
+  "last_material_progress_at": "2026-12-01T18:21:34.881043+00:00"
+}

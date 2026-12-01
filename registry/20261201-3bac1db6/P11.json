@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-3bac1db6-P11-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 652,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Language technology learners train and audit a small byte-pair tokenizer on their own corpus.",
+  "main_user_action": "Learn ranked merges, inspect learned pair counts, encode text and roundtrip unseen UTF-8.",
+  "core_mechanism": "Fit a ranked byte-pair model from weighted word sequences with deterministic tie handling and token-offset lineage.",
+  "inputs_outputs": "Corpus and held-out documents to persisted trained model, explanations and held-out token costs.",
+  "distinct_from_related_projects": [
+    "Unlike hyphen classification (#191) or OCR fusion this learns reversible byte segmentations."
+  ],
+  "project_path": "merge-lexicon--3bac--p11",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Merge Lexicon",
+  "category": "E",
+  "last_material_progress_at": "2026-12-01T18:21:34.841773+00:00"
+}

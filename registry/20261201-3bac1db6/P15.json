@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-3bac1db6-P15-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 656,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Image codec students inspect exactly how a QOI file decompresses and which operations cost bytes.",
+  "main_user_action": "Encode a raster, decode each opcode, inspect pixel history and compare a reference reader.",
+  "core_mechanism": "QOI 64-entry hashed pixel cache, run and modular deltas over RGB(A) with per-op attribution and strict end-marker validation.",
+  "inputs_outputs": "QOI or portable raw sample to roundtripped pixel stream plus exact opcode byte/pixel ledger.",
+  "distinct_from_related_projects": [
+    "Unlike PNG row-filter studies this explains QOI state transitions and cache collisions per pixel."
+  ],
+  "project_path": "pixel-opbook--3bac--p15",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Pixel Opbook",
+  "category": "G",
+  "last_material_progress_at": "2026-12-01T18:21:34.918058+00:00"
+}

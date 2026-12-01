@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-3bac1db6-P05-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 646,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Cube puzzle designers need an explanation when an entered pocket cube cannot be reached by turns.",
+  "main_user_action": "Import 24 facelets, identify corner pieces and verify reachability, apply or reverse a turn sequence.",
+  "core_mechanism": "Decode oriented corner triples, test piece inventory and twist sum, apply verified face rotations without treating odd permutation as illegal.",
+  "inputs_outputs": "Facelets or move sequence to decoded pieces, invalidity witness and verified reconstructed facelets.",
+  "distinct_from_related_projects": [
+    "Unlike rolling stamp-cube games this models a fixed-centre convention for twistable corner cubies."
+  ],
+  "project_path": "corner-census--3bac--p05",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Corner Census",
+  "category": "G",
+  "last_material_progress_at": "2026-12-01T18:21:34.716043+00:00"
+}

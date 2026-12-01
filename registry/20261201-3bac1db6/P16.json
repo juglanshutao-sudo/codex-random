@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-3bac1db6",
+  "project_id": "20261201-3bac1db6-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-3bac1db6-P16-001",
+  "transaction_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "attempt_id": "0a02fbfac0604b749ed36f6c5fcef823",
+  "claim_sequence": 657,
+  "based_on_coordination_commit": "d0d6d256a31391a269c943e924538fe105fb4b98",
+  "purpose": "Sailing crews reconcile masthead apparent-wind logs with speed over ground and heading.",
+  "main_user_action": "Read a CSV leg, declare angle/speed conventions, recover true ground wind and optionally water-relative wind and export a trace.",
+  "core_mechanism": "Rotate apparent wind-from vectors by vessel heading, add motion vectors by course and reference frame, preserve calm/unknown direction and cross-check reverse projection.",
+  "inputs_outputs": "Heading, COG/SOG and apparent angle/speed plus optional through-water motion to true vectors and diagnostic residuals.",
+  "distinct_from_related_projects": [
+    "Distinct from drift timing or sailboat games, solves a measured rotating-frame velocity triangle with separate ground and water references."
+  ],
+  "project_path": "wind-triangle--3bac--p16",
+  "work_branch": "lab/20261201-3bac1db6",
+  "status": "registered",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Validate core mechanism",
+  "name": "Wind Triangle",
+  "category": "C",
+  "last_material_progress_at": "2026-12-01T18:21:34.936562+00:00"
+}
