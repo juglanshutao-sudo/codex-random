@@ -1,0 +1,11 @@
+{
+  "id": "overnight-desk",
+  "from": "2024-10-27",
+  "through": "2024-11-10",
+  "gap": "skip",
+  "fold": "early",
+  "rules": [
+    {"id": "dispatch", "title": "New York dispatch", "resource": "Desk 7", "zone": "America/New_York", "weekday": 7, "at": "01:30", "minutes": 45},
+    {"id": "handoff", "title": "London handoff", "resource": "Desk 7", "zone": "Europe/London", "weekday": 7, "at": "06:15", "minutes": 30}
+  ]
+}
