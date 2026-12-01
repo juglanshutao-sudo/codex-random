@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-13021313-P06",
+  "batch_id": "20261201-13021313",
+  "title": "爬升账本 · RidgeLedger",
+  "category": "C",
+  "purpose": "核查公开徒步 GPX 的累计爬升、下降及高程断点",
+  "core_mechanism": "连续轨段上的极值迟滞、显式首尾计量与逐笔可追溯导出",
+  "status": "v1-review-ready",
+  "version": "V1",
+  "keywords": ["GPX", "徒步", "高程", "迟滞", "转折", "CSV"],
+  "directory": "ridgeledger--13021313--p06",
+  "run": "ridgeledger.py",
+  "demo": "samples/puhoi-track.gpx"
+}
