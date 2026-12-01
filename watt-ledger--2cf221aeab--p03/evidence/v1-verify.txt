@@ -1,0 +1,17 @@
+test_bad_input (test_ledger.LedgerTests.test_bad_input) ... ok
+test_budget_and_invalid_paths (test_ledger.LedgerTests.test_budget_and_invalid_paths) ... ok
+test_different_denominators (test_ledger.LedgerTests.test_different_denominators) ... ok
+test_published_frege_example (test_ledger.LedgerTests.test_published_frege_example) ... ok
+test_tie_and_error_sign (test_ledger.LedgerTests.test_tie_and_error_sign) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.067s
+
+OK
+{
+  "domain_size": 3375,
+  "largest_gap_Wh": "1/4",
+  "H1_equal_on_domain": false,
+  "H2_below_half": true
+}
+Verified published example, exact oracle, trace, full study, and invalid-input path.
