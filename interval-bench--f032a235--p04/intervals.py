@@ -1,5 +1,6 @@
 """Stratum-specific, independent-binomial risk difference intervals."""
 from dataclasses import dataclass
+from fractions import Fraction
 
 import numpy as np
 from scipy.fft import irfft, rfft
@@ -31,24 +32,71 @@ def agresti_caffo(x0, n0, x1, n1):
     return np.maximum(-1, p1 - p0 - radius), np.minimum(1, p1 - p0 + radius)
 
 
+def equal_n_prior(x, n, cap):
+    """Use integer moments and cross-products for equal denominators."""
+    m = x.shape[-1] - 1
+    mn = m * n
+    # This overbounds intermediate products; CLI-scale counts can exceed int64.
+    bound = 2 * mn**2 * max(1_000_000, (cap+1) * m*m*n, 40)
+    if bound > np.iinfo(np.int64).max:
+        x = x.astype(object)
+    total = x.sum(axis=-1, keepdims=True) - x
+    squares = x*x
+    total_sq = squares.sum(axis=-1, keepdims=True) - squares
+    variance_num = (m*total_sq-total**2)*(n-1) - (n*total-total_sq)*(m-1)
+    mean_product = total*(mn-total)
+    strength = np.full(x.shape, 2, dtype=np.int64)
+    for candidate in (4, 8, 16):
+        if candidate <= cap:
+            # mu(1-mu) >= (candidate+1) * max(corrected variance, 1e-6).
+            pass_variance = mean_product*(m-1)*(n-1) >= (candidate+1)*m*variance_num
+            pass_floor = mean_product*1_000_000 >= (candidate+1)*mn**2
+            strength[pass_variance & pass_floor] = candidate
+    center = np.clip(5*((40*total+mn)//(2*mn)), 1, 99).astype(np.int64)
+    fallback = (total == 0) | (total == mn) | (n == 1)
+    return np.where(fallback, 50, strength*center), np.where(fallback, 50, strength*(100-center))
+
+
+def mixed_n_prior(x, n, cap):
+    """Compute exact rational peer moments when sample sizes vary across lines."""
+    m = len(x) - 1
+    sizes = [int(i) for i in n]
+    rates = [Fraction(int(count), size) for count, size in zip(x, sizes)]
+    noises = [r*(1-r)/(size-1) if size > 1 else 0 for r,size in zip(rates,sizes)]
+    total, squares, noise = sum(rates), sum(r*r for r in rates), sum(noises)
+    singletons = sizes.count(1)
+    prior_a, prior_b = [], []
+    for rate, err, size in zip(rates,noises,sizes):
+        avg = (total-rate)/m
+        if avg in (0,1) or singletons > (size == 1):
+            prior_a.append(50)
+            prior_b.append(50)
+            continue
+        var = (squares - rate**2 - m*avg**2)/(m-1) - (noise-err)/m
+        var = max(var, Fraction(1, 1_000_000))
+        concentration = avg*(1-avg)/var - 1
+        strength = max(k for k in (2,4,8,16) if k == 2 or k <= min(cap,concentration))
+        center = max(1,min(99,5*int(20*avg+Fraction(1,2))))
+        prior_a.append(strength*center)
+        prior_b.append(strength*(100-center))
+    return prior_a, prior_b
+
+
 def prior(x, n, cap):
-    """Beta parameters as integer hundredths. Leave out the last-axis target."""
-    peers = x.shape[-1] - 1
-    weak = np.full_like(x, 50, dtype=np.int64)
-    if peers < 2:
+    """Exact peer-only Beta parameters as integer hundredths, along the last axis."""
+    x = np.asarray(x, dtype=np.int64)
+    n = np.asarray(n, dtype=np.int64)
+    if x.shape[-1] < 3:
+        weak = np.full_like(x, 50)
         return weak, weak
-    rate = x / n
-    excluded_sum = lambda a: a.sum(axis=-1, keepdims=True) - a
-    avg = excluded_sum(rate) / peers
-    var = (excluded_sum(rate**2) - peers * avg**2) / (peers - 1)
-    noise = excluded_sum(rate * (1 - rate) / np.maximum(1, n - 1)) / peers
-    concentration = np.clip(avg * (1 - avg) / np.maximum(1e-6, var - noise) - 1, 2, cap)
-    strength = np.exp2(np.floor(np.log2(concentration))).astype(np.int64)
-    # A small tolerance makes rational halfway cases insensitive to summation order.
-    center = np.clip(5 * np.floor(avg * 20 + .5 + 1e-12).astype(np.int64), 1, 99)
-    fallback = ((excluded_sum(x) == 0) | (excluded_sum(n - x) == 0)
-                | (excluded_sum((n == 1).astype(int)) > 0))
-    return np.where(fallback, 50, strength * center), np.where(fallback, 50, strength * (100-center))
+    if np.all(n == n.flat[0]):
+        return equal_n_prior(x, int(n.flat[0]), cap)
+    size = x.shape[-1]
+    sizes = np.broadcast_to(n, x.shape).reshape(-1,size)
+    a, b = np.empty_like(x), np.empty_like(x)
+    for i, (counts, totals) in enumerate(zip(x.reshape(-1,size), sizes)):
+        a.reshape(-1,size)[i], b.reshape(-1,size)[i] = mixed_n_prior(counts, totals, cap)
+    return a, b
 
 
 @dataclass

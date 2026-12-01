@@ -1,5 +1,6 @@
 """Runnable checks on the estimator, count boundaries, and persisted observations."""
 import csv
+from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -35,6 +36,36 @@ class Checks(unittest.TestCase):
         x[3] += 5
         aa,bb = prior(x,n,8)
         self.assertEqual((a[3],b[3]),(aa[3],bb[3]))
+
+    def test_exact_strength_boundaries_do_not_use_target(self):
+        fixtures = [([0,1,4,4,6],10,(120,280)), ([2,6],11,(140,260))]
+        for peers,n,expected in fixtures:
+            rows = np.array([peers+[k] for k in range(n+1)])
+            for idx in range(len(peers)+1):
+                x = np.roll(rows, idx+1, axis=1)
+                a,b = prior(x, np.full(x.shape[1],n),16)
+                np.testing.assert_array_equal(a[:,idx], np.full(n+1,expected[0]))
+                np.testing.assert_array_equal(b[:,idx], np.full(n+1,expected[1]))
+
+    def test_integer_and_unequal_sizes_against_fraction_reference(self):
+        rng=np.random.default_rng(828)
+        for n in (np.full(6,10),np.full(6,80),np.full(6,1_000_000),
+                  np.array([11,12,17,18,23,24]),np.array([1,8,17,12,13,21])):
+            rows=rng.binomial(n,rng.uniform(.002,.998,size=(7,6)))
+            a,b=prior(rows,n,16)
+            for i,row in enumerate(rows):
+                for j in range(len(row)):
+                    peer=[(Fraction(int(v),int(k)),int(k)) for t,(v,k) in enumerate(zip(row,n)) if t!=j]
+                    m=len(peer)
+                    avg=sum(p for p,k in peer)/m
+                    want=(50,50)
+                    if avg not in (0,1) and min(k for p,k in peer)>1:
+                        v=sum((p-avg)**2 for p,k in peer)/(m-1)-sum(p*(1-p)/(k-1) for p,k in peer)/m
+                        ess=avg*(1-avg)/max(v,Fraction(1,1_000_000))-1
+                        strength=max(k for k in (2,4,8,16) if k<=max(2,ess))
+                        center=min(99,max(1,5*int(20*avg+Fraction(1,2))))
+                        want=(center*strength,(100-center)*strength)
+                    self.assertEqual((a[i,j],b[i,j]),want)
 
     def test_extremes_one_line_and_single_peer_observation(self):
         for x,n in [(np.array([0]),np.array([1])),(np.array([10,10,10]),np.full(3,10)),
