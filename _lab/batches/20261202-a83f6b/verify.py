@@ -45,6 +45,10 @@ def audit():
         identities = {r["reviewer"] for r in reviewers if r.get("verdict") == "pass"}
         if data["owner"] in identities or len(identities) < (3 if research else 1):
             errors.append(f"{slot}: independent review count or ownership")
+        if not all(d.get("revision") == data.get("version") for d in reviewers if d.get("verdict") == "pass"):
+            errors.append(f"{slot}: final pass points to a different revision")
+        if data.get("demand_evidence") and not project_file(path.parent, data["demand_evidence"]):
+            errors.append(f"{slot}: demand evidence cannot be opened")
         for review in reviewers:
             if not project_file(path.parent, review.get("report")) or not review.get("revision"):
                 errors.append(f"{slot}: unresolved report or revision")
