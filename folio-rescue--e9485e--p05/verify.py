@@ -65,6 +65,29 @@ class RecoveryTests(unittest.TestCase):
                 self.assertEqual(set(entries), {'bagit.txt','bag-info.txt','recovery.json','manifest-sha256.txt'})
         self.assertIn(f"Payload-Oxum: {sum(map(len, expected.values()))}.3", (self.bag/'bag-info.txt').read_text())
 
+    def test_multiblock_sha256_aliases(self):
+        content = bytes(range(253)) * 8701
+        self.first.write_bytes(content)
+        inventory = self.obj / "inventory.json"
+        inv = json.loads(inventory.read_bytes())
+        checksum = hashlib.sha256(content).hexdigest()
+        inv["digestAlgorithm"] = "sha256"
+        inv["manifest"] = {checksum: ["v001/bits/scan-01"]}
+        inv["versions"] = {"v001": {**inv["versions"]["v001"], "state": {checksum: ["large/α", "large/β"]}}}
+        inv["head"] = "v001"
+        inventory.write_text(json.dumps(inv))
+        (self.obj/"inventory.json.sha512").unlink()
+        (self.obj/"inventory.json.sha256").write_text(sha(inventory,"sha256")+"  inventory.json\n")
+        self.assertEqual(self.run_cli("check")["byte_count"], 4402706)
+        self.run_cli("restore", self.bag)
+        self.assertIn("Payload-Oxum: 4402706.2",(self.bag/"bag-info.txt").read_text())
+        for entry in ("α","β"):
+            self.assertEqual((self.bag/"data/large"/entry).read_bytes(),content)
+        self.first.write_bytes(content[:-1])
+        broken = self.run_cli("restore",self.work/"second",code=1)
+        self.assertEqual(broken["unrecoverable"], ["large/α","large/β"])
+        self.assertFalse((self.work/"second").exists())
+
     def test_bad_first_copy(self):
         self.first.write_bytes(b'wrong')
         report = self.run_cli('check')

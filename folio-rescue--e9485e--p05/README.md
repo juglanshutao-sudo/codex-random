@@ -57,3 +57,7 @@ python evidence/baseline.py "$FIXTURES" "$(command -v ocfl-object.py)" "$(comman
 ```
 
 20261201-e9485e 批次，P05。项目负责人为 P05 实现者。V1 进入独立评审，尚无生产库操作或真实接收单位采纳数据。
+
+### V2 恢复大文件及同内容多文件名
+
+根据独立接收方的实测，将 SHA-256 库存、大于两块的 2,201,353 字节载荷和两个 Unicode 逻辑名组成永久回归样本。测试重新读取包的两个结果文件，确认共 4,402,706 字节；原对象截去最后一个字节时，另一个目标不会发布。[评审记录](docs/reviews/p10.md) · [运行结果](evidence/v2-acceptance.txt)
