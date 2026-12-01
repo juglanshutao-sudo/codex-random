@@ -32,6 +32,17 @@ class Scheduling(unittest.TestCase):
         r = run([(0,"A",5),(5,"B",5)])
         self.assertIsNone(window(r, 6)["max_share_error"])
 
+    def test_dynamic_backlog_and_half_open_endpoint(self):
+        r = run([(0,"A",2),(0,"B",2),(1,"A",12),(1,"B",12)])
+        w = window(r, 5)
+        self.assertEqual(w["bytes"], {"A": 3, "B": 2})
+        self.assertFalse(w["initial_backlog_certified"])
+        self.assertTrue(w["continuous_backlog_certified"])
+        self.assertEqual((w["max_share_error"], w["peak_lag_bytes"]), (0.1, 1))
+        gap = run([(0,"A",2),(0,"B",2),(3,"A",12),(3,"B",12)])
+        self.assertFalse(window(gap, 5)["continuous_backlog_certified"])
+        self.assertTrue(window(gap, 2)["continuous_backlog_certified"])
+
     def test_bad_trace(self):
         for body in ["", "0,a,0", "1,a,1\n0,b,1", "4,,2", "0,A,2,surplus"]:
             with self.subTest(body=body), self.assertRaises(ValueError):

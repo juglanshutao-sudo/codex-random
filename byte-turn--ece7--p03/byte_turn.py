@@ -114,9 +114,17 @@ def replay(packets, quantum=None):
 
 
 def window(run, horizon):
-    """Cut partial service exactly. Certify backlog using the initial supply."""
+    """Cut partial service; certify nonempty byte backlog throughout [0, horizon)."""
     if not 0 < horizon <= run.events[-1].end:
         raise ValueError("window must fall inside the simulated duration")
+    # FIFO ordering within each flow makes the next packet in its own
+    # service ledger sufficient to certify replenishment at each departure.
+    next_arrival = {}
+    exhausted_until = {}
+    for e in reversed(run.events):
+        exhausted_until[e.packet.seq] = next_arrival.get(e.packet.flow)
+        next_arrival[e.packet.flow] = e.packet.arrival
+    continuous = all(first == 0 for first in next_arrival.values())
     initial = Counter()
     for e in run.events:
         initial[e.packet.flow] += e.packet.size if e.packet.arrival == 0 else 0
@@ -127,13 +135,18 @@ def window(run, horizon):
         if e.start >= horizon:
             break
         end = min(e.end, horizon)
+        if e.end < horizon:
+            following = exhausted_until[e.packet.seq]
+            if following is None or following > e.end:
+                continuous = False
         sent[e.packet.flow] += end - e.start
         lag_numerator = max(lag_numerator, end - count * min(sent.values()))
     certified = all(initial[f] > sent[f] for f in initial)
     error = max(abs(count * b - horizon) for b in sent.values()) / (count * horizon)
     return {"horizon": horizon, "bytes": sent, "initial_backlog_certified": certified,
-            "max_share_error": error if certified else None,
-            "peak_lag_bytes": lag_numerator / count if certified else None}
+            "continuous_backlog_certified": continuous,
+            "max_share_error": error if continuous else None,
+            "peak_lag_bytes": lag_numerator / count if continuous else None}
 
 
 def metrics(run):
