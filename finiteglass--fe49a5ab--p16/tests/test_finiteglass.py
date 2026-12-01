@@ -2,12 +2,14 @@ from itertools import combinations_with_replacement, product
 import json
 from pathlib import Path
 import re
+import random
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from finiteglass import DFA, compare, minimize, read_machine, unique_object
+from finiteglass import DFA, compare, minimize, partition, reachable, read_machine, unique_object
+from benchmark import blocks, signatures, chain
 
 BASE = Path(__file__).resolve().parents[1]
 
@@ -99,6 +101,22 @@ class Checks(unittest.TestCase):
                 self.assertEqual(bad.returncode, 2)
                 self.assertEqual(bad.stdout, '')
                 self.assertIn('report', bad.stderr)
+
+    def test_splitter_against_full_table(self):
+        generator = random.Random(17016)
+        for _ in range(180):
+            states = list(map(str, range(generator.randint(3, 60))))
+            alphabet = list('abcd')[:generator.randrange(5)]
+            edges = {q: {a: generator.choice(states) for a in alphabet if generator.random() < .8}
+                     for q in states}
+            machine = DFA({'states': states, 'start': '0', 'alphabet': alphabet, 'transitions': edges,
+                           'accept': [q for q in states if generator.randrange(3) == 0]})
+            reached = reachable(machine)
+            self.assertEqual(blocks(signatures(machine, reached)), blocks(partition(machine, reached)))
+        machine = chain(5000)
+        result = minimize(machine)
+        self.assertEqual(len(result['machine']['states']), 5001)
+        self.assertTrue(compare(machine, DFA(result['machine']))['equivalent'])
 
     def test_errors(self):
         with self.assertRaisesRegex(ValueError, 'duplicate'):

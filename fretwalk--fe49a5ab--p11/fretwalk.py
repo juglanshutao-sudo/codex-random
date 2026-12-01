@@ -5,19 +5,24 @@ import json
 from pathlib import Path
 import sys
 
+from musicxml import export_xml
 from score import parse_pitch, read_score
 from solver import Weights, measures, ranked
 
 
 def report(events, tuning, frets, span, weights, k, transpose):
     pitches = [event.pitch for event in events if event.pitch is not None]
+    pins = [event.string for event in events if event.pitch is not None]
     neck = [parse_pitch(note) for note in tuning]
     for i, event in enumerate(events, 1):
+        if event.string is not None and (event.string > len(neck)
+                or not 0 <= event.pitch - neck[-event.string] <= frets):
+            raise ValueError(f"bar {event.bar}, event {i}: {event.label} cannot be played on requested string {event.string}")
         if event.pitch is not None and not any(0 <= event.pitch - p <= frets for p in neck):
             raise ValueError(f"bar {event.bar}, event {i}: {event.label} (sounding MIDI {event.pitch}) "
                              f"is unreachable on {' '.join(tuning)} with frets 0..{frets}")
     routes = []
-    for cost, states in ranked(pitches, neck, frets, span, weights, k):
+    for cost, states in ranked(pitches, neck, frets, span, weights, k, pins):
         performance = []
         previous = None
         total = dict(shift=0, cross=0, reach=0)
@@ -30,6 +35,8 @@ def report(events, tuning, frets, span, weights, k, transpose):
                 for key, value in units.items():
                     total[key] += value
                 row.update(state._asdict(), units=units)
+                if event.string is not None:
+                    row["pinned_string"] = event.string
                 previous = state
             performance.append(row)
         routes.append(dict(cost=cost, units=total, events=performance))
@@ -73,11 +80,14 @@ def main():
     parser.add_argument("--transpose", type=int, default=0, help="written to sounding semitones")
     for name, default in Weights()._asdict().items():
         parser.add_argument("--" + name, type=int, default=default, help=f"{name} cost per unit (default {default})")
-    parser.add_argument("--format", choices=("tab", "json"), default="tab")
+    parser.add_argument("--format", choices=("tab", "json", "musicxml"), default="tab")
+    parser.add_argument("--pick", type=int, help="MusicXML route number to export (1..12; default 1)")
     args = parser.parse_args()
     try:
         if not 0 <= args.frets <= 36 or not 1 <= args.span <= 8 or not 1 <= args.routes <= 12:
             raise ValueError("use frets 0..36, span 1..8 and routes 1..12")
+        if args.pick is not None and (args.format != "musicxml" or not 1 <= args.pick <= 12):
+            raise ValueError("--pick accepts 1..12 with --format musicxml")
         tuning = [token.strip() for token in args.tuning.split(",")]
         if not 1 <= len(tuning) <= 12:
             raise ValueError("use one to twelve strings")
@@ -85,9 +95,12 @@ def main():
         if min(weights) < 0:
             raise ValueError("cost weights must be nonnegative")
         source = sys.stdin.read() if args.score == "-" else Path(args.score).read_text(encoding="utf-8")
+        route_count = (args.pick or 1) if args.format == "musicxml" else args.routes
         data = report(read_score(source, args.transpose), tuning, args.frets, args.span,
-                      weights, args.routes, args.transpose)
-        if args.format == "json":
+                      weights, route_count, args.transpose)
+        if args.format == "musicxml":
+            print(export_xml(data, args.pick or 1))
+        elif args.format == "json":
             print(json.dumps(data, ensure_ascii=False, indent=2))
         else:
             render(data)

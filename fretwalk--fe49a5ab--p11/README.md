@@ -19,6 +19,17 @@ python3 -B -m unittest -v
 
 默认把音名当作实际发声音高。若输入是经典吉他高八度记谱，传 `--transpose -12`，表中继续显示原音名，JSON 的 midi 是实际发声音高。调弦总是按实际音高、按物理弦 N 至 1 输入，允许回入式调弦和同音弦。输出从弦 1 向下，数字 0 表示空弦，pos 为左手把位。休止保留拍数，前后两个被弹出的音仍按相邻音计算动作。时值不改变动作单价。
 
+## 保留自己想弹的音色，并把成谱带走
+
+将 E4 改为 E4@1，可以指定这一拍使用第一根弦。其余音会围绕这个选择重新优化；同时指定时值时写 E4@1:1/2。固定到不存在的弦或该弦够不到的音会提示小节、事件与弦号。例如下句自由选弦时最优成本为 7，指定 E4 用第一弦时变为 8，首个 C4 也从第三弦第五品改到第二弦第一品。
+
+```sh
+printf 'C4 D4 E4@1 C4 | R:1/2 Bb3:3/2\n' | python3 -B fretwalk.py - --routes 1
+python3 -B fretwalk.py examples/frere-jacques.mel --format musicxml --pick 2 > /tmp/frere.musicxml
+```
+
+[可在记谱软件中打开的第二条路线](evidence/frere-jacques.musicxml) 包含八小节、实际调弦、谱线、音高、节奏及逐音弦品。把位、动作成本和固定弦标记保存在 JSON。MusicXML 保留同音异名和升降记号；输入移调时按发声音高用升号重拼。任意正分数的拍值按整数 divisions 精确表示，并用音符类型、附点或连音时值比例表示谱面节奏。原始短句无拍号，导出为自由节拍，沿用指定小节线。MusicXML 4.0 的书写八度限于 0–9；超界时提示所涉音高。缺省导出第一条路线，`--pick` 指定第几条；若该谱仅有一条走法，选第二条会收到明确提示。[W3C 指板谱交换示例](https://www.w3.org/2021/06/musicxml40/tutorial/tablature/)
+
 ## 选择和比较路线
 
 `--frets` 指最高品（含），`--span` 是同一把位可覆盖的连续品数，把位 p 可按 p 至 p+span−1 品。空弦允许手停在任一把位；初始把位自由。弦数限 1–12，最高品 0–36，跨度 1–8 品。相邻状态的成本为以下三项之和，权重分别由 `--shift`、`--cross`、`--reach` 设置为非负整数。
@@ -39,7 +50,7 @@ python3 -B -m unittest -v
 
 阅读《An Algorithm for Optimal Guitar Fingering》方法章节的分层图、换把状态和空弦例子。Fretwalk 实现了每个把位的空弦，以及多个同音序异弦谱的排名；论文还讨论手指及教师评估，本项目没有校准生理舒适度。[论文 PDF](https://www.diva-portal.org/smash/get/diva2%3A668903/FULLTEXT01.pdf)
 
-查阅 W3C MusicXML 4.0 弦号约定，采用传统吉他从高音侧物理弦开始编号的方向。与 MusicXML 完整记谱相比，手写格式较适合迅速改一句，JSON 可以保存每音的弦品和评分依据。[MusicXML 弦号](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/string/)
+查阅 W3C MusicXML 4.0 弦号约定，采用传统吉他从高音侧物理弦开始编号的方向。与 MusicXML 完整记谱相比，手写格式用于迅速改一句，MusicXML 导出一个单声部 TAB 声部，JSON 另存每音的把位和评分依据。[MusicXML 弦号](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/string/)
 
 示例是公版法国轮唱《Frère Jacques》单声部旋律的独立 C 调转录；曲目页面记载约 1772 年手稿及 1811 年印本。仓库不含现代编配、歌词和扫描图。Python 实现、示范排谱与测试均为本项目编写，工具为 Python、shell、文献检索及源码检查。[IMSLP 曲目及早期来源](https://imslp.org/wiki/Fr%C3%A8re_Jacques_(Rameau,_Jean-Philippe))
 

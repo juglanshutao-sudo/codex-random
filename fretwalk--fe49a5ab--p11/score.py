@@ -26,6 +26,7 @@ class Event:
     pitch: int | None
     beats: Fraction
     bar: int
+    string: int | None = None
 
 
 def read_score(text, transpose=0):
@@ -43,19 +44,22 @@ def read_score(text, transpose=0):
             if pending_bar:
                 bar += 1
                 pending_bar = False
-            name, sep, duration = token.partition(":")
+            head, sep, duration = token.partition(":")
+            name, at, pin = head.partition("@")
             try:
                 if sep and not DURATION_RE.fullmatch(duration):
                     raise ValueError("use a positive integer or fraction for beats")
                 beats = Fraction(duration) if sep else Fraction(1)
                 if beats <= 0:
                     raise ValueError("beats must be positive")
+                if at and (not re.fullmatch(r"[1-9][0-9]?", pin) or name.upper() == "R"):
+                    raise ValueError("pin a pitched note to a string with e.g. E4@2")
                 value = None if name.upper() == "R" else parse_pitch(name) + transpose
                 if value is not None and not 0 <= value <= 127:
                     raise ValueError("transposed pitch outside MIDI range 0–127")
             except (ValueError, ZeroDivisionError) as exc:
                 raise ValueError(f"line {line_no}, token {token!r}: {exc}") from exc
-            events.append(Event(name, value, beats, bar))
+            events.append(Event(name, value, beats, bar, int(pin) if at else None))
     if not any(event.pitch is not None for event in events):
         raise ValueError("score needs at least one pitched note")
     return events

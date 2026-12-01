@@ -71,16 +71,44 @@ def reachable(machine):
 
 
 def partition(machine, states):
-    groups = {q: int(q in machine.accept) for q in states}
-    while True:
-        signatures = {}
-        refined = {}
-        for q in states:
-            signature = (groups[q], tuple(groups[machine.step(q, a)] for a in machine.alphabet))
-            refined[q] = signatures.setdefault(signature, len(signatures))
-        if len(set(groups.values())) == len(signatures):
-            return refined
-        groups = refined
+    """Hopcroft refinement with symbol-indexed predecessor lists."""
+    finals = set(states) & machine.accept
+    others = set(states) - finals
+    blocks = [group for group in (finals, others) if group]
+    owner = {state: index for index, block in enumerate(blocks) for state in block}
+    if len(blocks) == 1:
+        return owner
+
+    predecessors = {symbol: defaultdict(list) for symbol in machine.alphabet}
+    for state in states:
+        for symbol, index in predecessors.items():
+            index[machine.step(state, symbol)].append(state)
+
+    pending = {min(range(len(blocks)), key=lambda index: len(blocks[index]))}
+    while pending:
+        # This block can itself be split while processing an earlier symbol.
+        splitter = tuple(blocks[pending.pop()])
+        for index in predecessors.values():
+            touched = defaultdict(set)
+            for target in splitter:
+                for source in index.get(target, ()):
+                    touched[owner[source]].add(source)
+            for original, inside in touched.items():
+                outside = blocks[original]
+                if len(inside) == len(outside):
+                    continue
+                outside.difference_update(inside)
+                new = len(blocks)
+                blocks.append(inside)
+                for source in inside:
+                    owner[source] = new
+                # If the old block was due for processing, both halves are due.
+                # Otherwise the smaller half suffices because the parent was processed.
+                if original in pending or len(inside) <= len(outside):
+                    pending.add(new)
+                else:
+                    pending.add(original)
+    return owner
 
 
 def minimize(machine):

@@ -51,11 +51,12 @@ def measures(previous, current):
     )
 
 
-def ranked(pitches, tuning, frets, span, weights, k):
+def ranked(pitches, tuning, frets, span, weights, k, pins=None):
     """Return (score, states) in score order, with unique tablature per route."""
     previous = {}
     for index, pitch in enumerate(pitches):
-        layer = list(candidates(pitch, tuning, frets, span))
+        pin = pins[index] if pins else None
+        layer = [s for s in candidates(pitch, tuning, frets, span) if pin is None or s.string == pin]
         if not layer:
             raise ValueError(f"pitched note {index + 1} (MIDI {pitch}) is unreachable on this neck")
         current = {}
