@@ -71,3 +71,5 @@ V3 用固定 96 个种子交换双方座位，将采样策略与均匀随机合�
 | [The Crew: Mission Deep Sea · KOSMOS](https://www.thamesandkosmos.co.uk/wp-content/uploads/2021/02/691869_Crew_Deep-Sea_Manual.pdf) | 任务赋予具体赢墩条件，沟通受限。这里将个人目标保持私密并在六墩后共同揭晓，目标类型少于该作的任务牌。 |
 
 2026-12-01 读取 Codex Designer 原生 Wish 的流程、设计收敛、材质和交付参考，版本 `8485e3b`，使用本机 Chromium 与 Playwright 完成截图。牌背、三花色、牌桌等深线和 UI 均为本项目原创。引用游戏未向项目提供图像、字体或代码。运行时仅加载随项目提供的静态 SVG；`python assets/make_art.py` 可重新生成。源码、原创图形和本项目生成的示例按 [MIT 许可](LICENSE) 提供。
+
+[独立评审、修正情况与最终复验](docs/review.md)

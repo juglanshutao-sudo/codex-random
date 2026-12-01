@@ -69,3 +69,5 @@ python3 -B stream_bench.py --mib 64 --cap-mib 48
 三行是同一环境各运行一次的记录。V2 测量未加限额；另用 48 MiB 限额时，它在读取 32 MiB 输入的编码阶段触发 MemoryError。流式版的两次运行均在限额内完成。[V2 原始测量](evidence/v2-baseline.json) · [V3 32 MiB](evidence/v3-32mib.json) · [V3 64 MiB](evidence/v3-64mib.json)
 
 新读写器沿用 V1 的字节布局与 JSON。单元测试含由 V1 生成的固定历史向量。若另有历史代码，运行 `python3 verify_compat.py /path/to/old/salvage.py`，旧文件同目录应带有其 `field.py`。已用 V1 冻结版本 f7cb96a500 分别编码给对方读取，覆盖空文件、跨块、五份数据片全失与总共 256 片的配置。[兼容复验](evidence/v3-interop.txt)
+
+[独立评审、修正情况与最终复验](docs/review.md)
