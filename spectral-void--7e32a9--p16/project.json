@@ -1,0 +1,16 @@
+{
+  "schema_version":"1.0",
+  "batch_id":"20261202-7e32a9",
+  "project_id":"20261202-7e32a9-P16",
+  "slot":"P16",
+  "name":"频域留白 · Spectral Void",
+  "category":"A",
+  "owner":"/root/p16",
+  "status":"in_review",
+  "version":"V1",
+  "purpose":"让声音创作者编辑并试听声音频谱中的留白",
+  "core_mechanism":"时频掩膜笔刷、窗平方归一化重叠相加，以及原声/差分试听",
+  "run":"python3 -m http.server 3000 --bind 127.0.0.1",
+  "demo":"evidence/edited-demo.wav",
+  "evidence":["evidence/v0-red.txt","evidence/v0-green.txt","evidence/browser.txt","evidence/desktop.png","evidence/mobile.png"]
+}

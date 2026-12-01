@@ -35,6 +35,36 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "grayscale"):
                 load_image(path)
 
+    def test_reject_non_native_gray_depth(self):
+        import struct
+        import zlib
+        try:
+            import PIL
+        except ImportError:
+            self.skipTest("Pillow is an optional PNG decoder")
+
+        def chunk(kind, data):
+            return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+        with TemporaryDirectory() as directory:
+            for depth in (2, 4):
+                path = Path(directory) / f"gray{depth}.png"
+                header = struct.pack(">IIBBBBB", 2, 1, depth, 0, 0, 0, 0)
+                path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+                                 + chunk(b"IDAT", zlib.compress(bytes([0, 0x13]))) + chunk(b"IEND", b""))
+                with self.subTest(depth=depth), self.assertRaisesRegex(ValueError, "8- or 16-bit grayscale"):
+                    load_image(path)
+
+    def test_bind_active_bars_to_regions(self):
+        image = [[0, 2, 0, 2], [2, 8, 2, 7], [0, 2, 0, 2], [2, 4, 2, 8]]
+        bars = catalog(image)
+        for level in range(-1, 10):
+            match = section(image, level, bars=bars)
+            for dim, key in enumerate(("components", "holes")):
+                live = [i for i, b in enumerate(bars[dim])
+                        if b["birth"] <= level and (b["death"] is None or level < b["death"])]
+                self.assertCountEqual([r["bar"] for r in match[key]], live)
+
     def test_bad_pgm(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "image.pgm"

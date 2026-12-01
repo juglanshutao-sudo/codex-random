@@ -26,11 +26,11 @@ def compare(image):
     checks = 0
     values = sorted({value for row in image for value in row})
     for threshold in [values[0] - 1, *values]:
-        readout = section(image, threshold)
+        readout = section(image, threshold, bars=ours)
         for dimension, field in enumerate(("components", "holes")):
-            count = sum(b["birth"] <= threshold and
-                        (b["death"] is None or threshold < b["death"]) for b in ours[dimension])
-            if len(readout[field]) != count:
+            live = [number for number, bar in enumerate(ours[dimension])
+                    if bar["birth"] <= threshold and (bar["death"] is None or threshold < bar["death"])]
+            if sorted(region["bar"] for region in readout[field]) != live:
                 raise AssertionError(f"threshold {threshold}, {field}, input {image}")
             checks += 1
     return [len(bars) for bars in ours], checks

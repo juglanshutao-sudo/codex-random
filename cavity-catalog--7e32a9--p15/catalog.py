@@ -103,9 +103,16 @@ def catalog(image):
     return [sweep(values, width, height), sweep(values, width, height, reverse=True)]
 
 
-def section(image, threshold):
+def section(image, threshold, *, bars=None):
     width, height = image_shape(image)
     remaining = set(range(width * height))
+    live_witnesses = {}
+    if bars is not None:
+        for dimension, intervals in enumerate(bars):
+            for number, bar in enumerate(intervals):
+                if bar["birth"] <= threshold and (bar["death"] is None or threshold < bar["death"]):
+                    x, y = bar["birth_pixel" if dimension == 0 else "death_pixel"]
+                    live_witnesses[y * width + x] = number
     components, holes = [], []
     for start in range(width * height):
         if start not in remaining:
@@ -116,10 +123,15 @@ def section(image, threshold):
         queue = deque([start])
         remaining.remove(start)
         size = 0
+        bar_index = None
         while queue:
             current = queue.popleft()
             x, y = xy(current, width)
             size += 1
+            if current in live_witnesses:
+                if bar_index is not None:
+                    raise ValueError("multiple live bar witnesses in one threshold region")
+                bar_index = live_witnesses[current]
             xmin, ymin = min(xmin, x), min(ymin, y)
             xmax, ymax = max(xmax, x), max(ymax, y)
             for point in neighbors(current, width, height, EIGHT if foreground else FOUR):
@@ -128,10 +140,13 @@ def section(image, threshold):
                     remaining.remove(point)
                     queue.append(point)
         region = {"size": size, "witness": xy(start, width), "bounds": [xmin, ymin, xmax, ymax]}
-        if foreground:
-            components.append(region)
-        elif xmin > 0 and ymin > 0 and xmax < width - 1 and ymax < height - 1:
-            holes.append(region)
+        bounded = xmin > 0 and ymin > 0 and xmax < width - 1 and ymax < height - 1
+        if foreground or bounded:
+            if bars is not None:
+                if bar_index is None:
+                    raise ValueError("threshold region lacks a live bar witness")
+                region["bar"] = bar_index
+            (components if foreground else holes).append(region)
     return {"threshold": threshold, "components": components, "holes": holes}
 
 
@@ -169,15 +184,22 @@ def load_image(path):
     if path.stat().st_size > 16_000_000:
         raise ValueError("PNG file exceeds 16 MB")
     try:
-        with Image.open(path, formats=["PNG"]) as source:
-            width, height = source.size
-            if not 1 <= width * height <= MAX_PIXELS:
-                raise ValueError(f"expected an image of 1 to {MAX_PIXELS} pixels")
-            if source.mode not in ("L", "I;16"):
+        with path.open("rb") as stream:
+            header = stream.read(26)
+            if len(header) != 26 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR":
+                raise ValueError("expected a PNG signature and IHDR")
+            if header[24] not in (8, 16) or header[25] != 0:
                 raise ValueError("expected 8- or 16-bit grayscale PNG")
-            if getattr(source, "n_frames", 1) != 1:
-                raise ValueError("expected a single-frame grayscale PNG")
-            values = list(source.get_flattened_data())
+            stream.seek(0)
+            with Image.open(stream, formats=["PNG"]) as source:
+                width, height = source.size
+                if not 1 <= width * height <= MAX_PIXELS:
+                    raise ValueError(f"expected an image of 1 to {MAX_PIXELS} pixels")
+                if source.mode not in ("L", "I;16"):
+                    raise ValueError("expected 8- or 16-bit grayscale PNG")
+                if getattr(source, "n_frames", 1) != 1:
+                    raise ValueError("expected a single-frame grayscale PNG")
+                values = list(source.get_flattened_data())
     except Image.DecompressionBombError as error:
         raise ValueError("PNG dimensions exceed decoder safety limit") from error
     return [values[start:start + width] for start in range(0, len(values), width)]
@@ -193,9 +215,9 @@ def main():
         image = load_image(args.image)
         width, height = image_shape(image)
         bars = catalog(image)
-        report = {"schema_version": 1, "width": width, "height": height,
+        report = {"schema_version": 2, "width": width, "height": height,
                   "bars": {"H0": bars[0], "H1": bars[1]},
-                  "sections": [section(image, level) for level in args.threshold]}
+                  "sections": [section(image, level, bars=bars) for level in args.threshold]}
     except (OSError, ValueError) as error:
         parser.exit(2, f"catalog: {error}\n")
     print(json.dumps(report, indent=2))

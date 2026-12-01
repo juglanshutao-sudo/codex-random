@@ -7,11 +7,23 @@
   "category": "G",
   "purpose": "追踪灰度图像中的团与孔跨强度阈值的持续性",
   "core_mechanism": "正反并查集计算闭像素方块的 H0 和 H1，独立洪泛提供阈值区域位置",
-  "keywords": ["cubical complex", "persistence", "grayscale image", "topology"],
+  "keywords": [
+    "cubical complex",
+    "persistence",
+    "grayscale image",
+    "topology"
+  ],
   "project_path": "cavity-catalog--7e32a9--p15",
   "status": "in_review",
-  "version": "V1",
+  "version": "V3",
   "run": "python3 catalog.py examples/courtyard.pgm --threshold 15",
   "demo": "evidence/courtyard.json",
-  "evidence": ["evidence/v1-green.txt", "evidence/gudhi-comparison.json", "evidence/courtyard.json"]
+  "evidence": [
+    "evidence/v1-green.txt",
+    "evidence/gudhi-comparison.json",
+    "evidence/courtyard.json",
+    "evidence/v2-v3-red.txt",
+    "evidence/v2-v3-green.txt"
+  ],
+  "review": "ITERATIONS.md"
 }
