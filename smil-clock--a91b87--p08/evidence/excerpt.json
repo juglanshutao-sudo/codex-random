@@ -1,0 +1,36 @@
+{
+  "time_unit": "microsecond",
+  "duration_us": 2000000,
+  "parts": [
+    {
+      "document": "examples/01.smil",
+      "anchor": "start",
+      "source": "examples/media/reader A.mp3",
+      "begin_us": 11500000,
+      "end_us": 12000000,
+      "occurrence": 1,
+      "book_begin_us": 1500000,
+      "book_end_us": 2000000
+    },
+    {
+      "document": "examples/01.smil",
+      "anchor": "break",
+      "source": "examples/media/bell.mp3",
+      "begin_us": 1000000,
+      "end_us": 2000000,
+      "occurrence": 2,
+      "book_begin_us": 2000000,
+      "book_end_us": 3000000
+    },
+    {
+      "document": "examples/part-two/02.smil",
+      "anchor": "reprise",
+      "source": "examples/media/reader A.mp3",
+      "begin_us": 11000000,
+      "end_us": 11500000,
+      "occurrence": 3,
+      "book_begin_us": 3000000,
+      "book_end_us": 3500000
+    }
+  ]
+}

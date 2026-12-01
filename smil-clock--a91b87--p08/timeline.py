@@ -69,6 +69,24 @@ class Timeline:
         return [position(clip, time - clip.begin_us) for clip in self.by_source.get(source, ())
                 if clip.begin_us <= time < clip.end_us]
 
+    def excerpt(self, start, end):
+        if not 0 <= start < end <= self.duration:
+            raise ValueError(f"excerpt requires 0 <= start < end <= {self.duration} microseconds")
+        parts = []
+        index = bisect_right(self.ends, start)
+        while index < len(self.clips):
+            clip = self.clips[index]
+            if clip.book_begin_us >= end:
+                break
+            lo, hi = max(start, clip.book_begin_us), min(end, clip.book_end_us)
+            row = asdict(clip)
+            row.update(book_begin_us=lo, book_end_us=hi,
+                       begin_us=clip.begin_us + lo - clip.book_begin_us,
+                       end_us=clip.begin_us + hi - clip.book_begin_us)
+            parts.append(row)
+            index += 1
+        return {"time_unit": "microsecond", "duration_us": end - start, "parts": parts}
+
     def ledger(self):
         rows = []
         previous = {}

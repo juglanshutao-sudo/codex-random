@@ -147,7 +147,10 @@ def main():
     locate = commands.add_parser("locate", help="find every book occurrence of a source time")
     locate.add_argument("source", help="local media path copied from the ledger")
     locate.add_argument("time", help="source clock, e.g. 11.5s")
-    for cmd in (ledger, seek, locate):
+    excerpt = commands.add_parser("excerpt", help="map a book interval to an ordered source edit list")
+    excerpt.add_argument("start")
+    excerpt.add_argument("end")
+    for cmd in (ledger, seek, locate, excerpt):
         cmd.add_argument("documents", type=Path, nargs="+", help="local SMIL files in playback order")
     args = parser.parse_args()
     try:
@@ -156,6 +159,8 @@ def main():
             output = book.ledger()
         elif args.command == "seek":
             output = book.seek(micros(args.time))
+        elif args.command == "excerpt":
+            output = book.excerpt(micros(args.start), micros(args.end))
         else:
             source = local_path(args.source)
             time = micros(args.time)

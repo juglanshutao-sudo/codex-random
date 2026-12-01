@@ -61,6 +61,17 @@ class CliTests(unittest.TestCase):
             self.assertEqual(result.stdout, '')
             self.assertNotIn('Traceback', result.stderr)
 
+    def test_clip_list_spans_seams_without_merging_repeated_sources(self):
+        result = self.run_cli('excerpt', '1.5', '3.5', *DOCS)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = json.loads(result.stdout)['parts']
+        self.assertEqual([(r['occurrence'], r['book_begin_us'], r['book_end_us']) for r in rows],
+                         [(1, 1500000, 2000000), (2, 2000000, 3000000), (3, 3000000, 3500000)])
+        self.assertEqual([(r['begin_us'], r['end_us']) for r in rows],
+                         [(11500000, 12000000), (1000000, 2000000), (11000000, 11500000)])
+        for a, b in [('2', '2'), ('4', '3'), ('2', '90')]:
+            self.assertEqual(self.run_cli('excerpt', a, b, *DOCS).returncode, 2)
+
     def test_demo_evidence(self):
         cases = [("ledger", ["ledger"]), ("seek", ["seek", "2"]),
                  ("locate", ["locate", "examples/media/reader A.mp3", "11.5"])]
