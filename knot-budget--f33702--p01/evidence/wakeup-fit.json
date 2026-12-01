@@ -1,0 +1,406 @@
+{
+  "samples": 40,
+  "epsilon": "5",
+  "solutions": {
+    "greedy": {
+      "segments": 30,
+      "knots": [
+        {
+          "index": 0,
+          "source_row": 2,
+          "time": "1151",
+          "value": "143"
+        },
+        {
+          "index": 1,
+          "source_row": 3,
+          "time": "5245",
+          "value": "83"
+        },
+        {
+          "index": 3,
+          "source_row": 5,
+          "time": "14524",
+          "value": "83"
+        },
+        {
+          "index": 4,
+          "source_row": 6,
+          "time": "17604",
+          "value": "76"
+        },
+        {
+          "index": 6,
+          "source_row": 8,
+          "time": "24773",
+          "value": "80"
+        },
+        {
+          "index": 10,
+          "source_row": 12,
+          "time": "39120",
+          "value": "93"
+        },
+        {
+          "index": 11,
+          "source_row": 13,
+          "time": "42251",
+          "value": "121"
+        },
+        {
+          "index": 12,
+          "source_row": 14,
+          "time": "47373",
+          "value": "118"
+        },
+        {
+          "index": 13,
+          "source_row": 15,
+          "time": "49466",
+          "value": "84"
+        },
+        {
+          "index": 15,
+          "source_row": 17,
+          "time": "54648",
+          "value": "89"
+        },
+        {
+          "index": 16,
+          "source_row": 18,
+          "time": "56732",
+          "value": "77"
+        },
+        {
+          "index": 17,
+          "source_row": 19,
+          "time": "63837",
+          "value": "102"
+        },
+        {
+          "index": 18,
+          "source_row": 20,
+          "time": "67006",
+          "value": "147"
+        },
+        {
+          "index": 19,
+          "source_row": 21,
+          "time": "72093",
+          "value": "81"
+        },
+        {
+          "index": 20,
+          "source_row": 22,
+          "time": "74170",
+          "value": "73"
+        },
+        {
+          "index": 22,
+          "source_row": 24,
+          "time": "79379",
+          "value": "119"
+        },
+        {
+          "index": 23,
+          "source_row": 25,
+          "time": "81460",
+          "value": "77"
+        },
+        {
+          "index": 24,
+          "source_row": 26,
+          "time": "88645",
+          "value": "183"
+        },
+        {
+          "index": 25,
+          "source_row": 27,
+          "time": "91734",
+          "value": "86"
+        },
+        {
+          "index": 27,
+          "source_row": 29,
+          "time": "98910",
+          "value": "82"
+        },
+        {
+          "index": 28,
+          "source_row": 30,
+          "time": "99985",
+          "value": "72"
+        },
+        {
+          "index": 29,
+          "source_row": 31,
+          "time": "104074",
+          "value": "86"
+        },
+        {
+          "index": 30,
+          "source_row": 32,
+          "time": "106154",
+          "value": "77"
+        },
+        {
+          "index": 31,
+          "source_row": 33,
+          "time": "113248",
+          "value": "91"
+        },
+        {
+          "index": 32,
+          "source_row": 34,
+          "time": "116368",
+          "value": "115"
+        },
+        {
+          "index": 33,
+          "source_row": 35,
+          "time": "121495",
+          "value": "123"
+        },
+        {
+          "index": 34,
+          "source_row": 36,
+          "time": "123969",
+          "value": "467"
+        },
+        {
+          "index": 35,
+          "source_row": 37,
+          "time": "125067",
+          "value": "88"
+        },
+        {
+          "index": 37,
+          "source_row": 39,
+          "time": "131243",
+          "value": "83"
+        },
+        {
+          "index": 38,
+          "source_row": 40,
+          "time": "138368",
+          "value": "118"
+        },
+        {
+          "index": 39,
+          "source_row": 41,
+          "time": "141456",
+          "value": "84"
+        }
+      ],
+      "max_error": "29843/7169",
+      "witness": {
+        "index": 5,
+        "source_row": 7,
+        "time": "22689",
+        "value": "83",
+        "fitted": "565184/7169",
+        "segment_indices": [
+          4,
+          6
+        ]
+      }
+    },
+    "optimal": {
+      "segments": 29,
+      "knots": [
+        {
+          "index": 0,
+          "source_row": 2,
+          "time": "1151",
+          "value": "143"
+        },
+        {
+          "index": 1,
+          "source_row": 3,
+          "time": "5245",
+          "value": "83"
+        },
+        {
+          "index": 2,
+          "source_row": 4,
+          "time": "7437",
+          "value": "83"
+        },
+        {
+          "index": 7,
+          "source_row": 9,
+          "time": "25853",
+          "value": "77"
+        },
+        {
+          "index": 10,
+          "source_row": 12,
+          "time": "39120",
+          "value": "93"
+        },
+        {
+          "index": 11,
+          "source_row": 13,
+          "time": "42251",
+          "value": "121"
+        },
+        {
+          "index": 12,
+          "source_row": 14,
+          "time": "47373",
+          "value": "118"
+        },
+        {
+          "index": 13,
+          "source_row": 15,
+          "time": "49466",
+          "value": "84"
+        },
+        {
+          "index": 15,
+          "source_row": 17,
+          "time": "54648",
+          "value": "89"
+        },
+        {
+          "index": 16,
+          "source_row": 18,
+          "time": "56732",
+          "value": "77"
+        },
+        {
+          "index": 17,
+          "source_row": 19,
+          "time": "63837",
+          "value": "102"
+        },
+        {
+          "index": 18,
+          "source_row": 20,
+          "time": "67006",
+          "value": "147"
+        },
+        {
+          "index": 19,
+          "source_row": 21,
+          "time": "72093",
+          "value": "81"
+        },
+        {
+          "index": 20,
+          "source_row": 22,
+          "time": "74170",
+          "value": "73"
+        },
+        {
+          "index": 22,
+          "source_row": 24,
+          "time": "79379",
+          "value": "119"
+        },
+        {
+          "index": 23,
+          "source_row": 25,
+          "time": "81460",
+          "value": "77"
+        },
+        {
+          "index": 24,
+          "source_row": 26,
+          "time": "88645",
+          "value": "183"
+        },
+        {
+          "index": 25,
+          "source_row": 27,
+          "time": "91734",
+          "value": "86"
+        },
+        {
+          "index": 27,
+          "source_row": 29,
+          "time": "98910",
+          "value": "82"
+        },
+        {
+          "index": 28,
+          "source_row": 30,
+          "time": "99985",
+          "value": "72"
+        },
+        {
+          "index": 29,
+          "source_row": 31,
+          "time": "104074",
+          "value": "86"
+        },
+        {
+          "index": 30,
+          "source_row": 32,
+          "time": "106154",
+          "value": "77"
+        },
+        {
+          "index": 31,
+          "source_row": 33,
+          "time": "113248",
+          "value": "91"
+        },
+        {
+          "index": 32,
+          "source_row": 34,
+          "time": "116368",
+          "value": "115"
+        },
+        {
+          "index": 33,
+          "source_row": 35,
+          "time": "121495",
+          "value": "123"
+        },
+        {
+          "index": 34,
+          "source_row": 36,
+          "time": "123969",
+          "value": "467"
+        },
+        {
+          "index": 35,
+          "source_row": 37,
+          "time": "125067",
+          "value": "88"
+        },
+        {
+          "index": 37,
+          "source_row": 39,
+          "time": "131243",
+          "value": "83"
+        },
+        {
+          "index": 38,
+          "source_row": 40,
+          "time": "138368",
+          "value": "118"
+        },
+        {
+          "index": 39,
+          "source_row": 41,
+          "time": "141456",
+          "value": "84"
+        }
+      ],
+      "max_error": "11439/2302",
+      "witness": {
+        "index": 5,
+        "source_row": 7,
+        "time": "22689",
+        "value": "83",
+        "fitted": "179627/2302",
+        "segment_indices": [
+          2,
+          7
+        ]
+      }
+    }
+  }
+}

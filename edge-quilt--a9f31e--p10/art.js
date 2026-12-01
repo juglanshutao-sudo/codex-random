@@ -1,6 +1,8 @@
 "use strict";
 const QuiltArt = (() => {
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[c]);
+  // XML 1.0 Char production, including valid supplementary Unicode scalars.
+  const forbiddenXml=/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
+  const esc=s=>String(s).replace(forbiddenXml,"�").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[c]);
   const f=n=>Math.round(n*10)/10;
   function rng(key){
     let h=37;

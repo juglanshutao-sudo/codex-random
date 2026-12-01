@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Ink Neighbor — Digit inspection</title><link rel="stylesheet" href="web/style.css"><script defer src="web/model.js"></script><script defer src="web/app.js"></script></head>
+<body><header><div class="wrap"><a class="brand" href="#specimen"><span class="mark" aria-hidden="true">▧</span> Ink Neighbor</a><nav><a href="#specimen">Inspect</a><a href="#stress">Stress test</a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="kicker">Handwriting field notes</p><h1>Digit inspection</h1><p>Compare a handwritten digit with its closest training examples.</p></div><label class="upload">Open an image<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<p id="feedback" role="status"></p>
+<section id="specimen" aria-label="Inspect a digit">
+<div class="controls"><label for="cases">Specimen</label><select id="cases"></select><span id="source"></span></div>
+<div class="plate"><div class="spec"><span class="kicker">Model input</span><canvas width="256" height="256" id="query" role="img" aria-label="Input digit in its 8 by 8 grid"></canvas><div class="axis">8 × 8 <span>normalized pixels</span></div></div>
+<div class="verdict" aria-live="polite"><div class="rlabel"><span class="kicker">Classifier decision</span><strong id="status"></strong></div><div class="result"><span id="guess"></span><div><span>Leading digit</span><b id="truth"></b></div></div><div class="measures"><div><small>Calibrated score</small><b id="confidence"></b></div><div><small>Nearest distance</small><b id="distance"></b></div></div><p id="reason"></p></div></div>
+<div class="neighbors-head"><h2>Nearest handwriting</h2><p>Training examples · Euclidean pixel distance</p></div>
+<div id="neighbors"></div><p id="agreement"></p>
+<details><summary>How to prepare an image</summary><p>Crop a single upright digit closely on a uniform background. Upload a PNG, JPEG or WebP, up to 8 MB and 4096 pixels per side. The full frame fits inside the grid and wide margins remain. Border brightness determines ink polarity. Transparent pixels are placed on white. Files stay in this browser.</p></details>
+</section>
+<section id="stress"><p class="kicker">Held-out evaluation</p><h2>What a one-pixel shift costs</h2><p>Each row reuses the same 360 labeled digits. Held samples count toward total errors when the classifier is forced to answer.</p><div class="tablebox"><table><thead><tr><th>Input</th><th>All errors</th><th>Answered</th><th>Errors among answered</th><th>1-NN errors</th></tr></thead><tbody id="report"></tbody></table></div><a href="evidence/test-predictions.csv" download>Download the 1,800 predictions ↓</a></section>
+<footer><span>Digit images · Alpaydin &amp; Kaynak, UCI, 1998</span><a href="DATA-LICENSE.md">Data &amp; license</a></footer>
+</main></body></html>

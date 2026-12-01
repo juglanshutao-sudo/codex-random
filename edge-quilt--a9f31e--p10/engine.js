@@ -106,6 +106,17 @@ const QuiltEngine = (() => {
     const valid=propagate(Array.from({length:total},(_,i)=>i)) && search();
     return {status:valid?"solved":limited?"limit":"conflict",map:valid?Array.from(domains,b=>tiles[bitIndex(b)].id):null,witness:valid||limited?null:witness,stats};
   }
-  return {edgeNames,motifs,sample,validate,solve};
+  function placementAt(p,cell) {
+    const {width,height,tiles,pins}=p, x=cell%width, y=Math.floor(cell/width);
+    const neighbors=[y>0?cell-width:-1,x<width-1?cell+1:-1,y<height-1?cell+width:-1,x>0?cell-1:-1];
+    const seams=[];
+    neighbors.forEach((neighbor,direction)=>{
+      const fixed=tiles.find(t=>t.id===pins[neighbor]);
+      if(fixed)seams.push({direction,neighbor,edge:fixed.edges[(direction+2)%4]});
+    });
+    const choices=tiles.filter(t=>seams.every(s=>t.edges[s.direction]===s.edge)).map(t=>t.id);
+    return {seams,choices};
+  }
+  return {edgeNames,motifs,sample,validate,solve,placementAt};
 })();
 if(typeof module!=="undefined")module.exports=QuiltEngine;

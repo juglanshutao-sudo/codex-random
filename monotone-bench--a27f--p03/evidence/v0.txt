@@ -1,0 +1,13 @@
+test_internal_reversal_without_escape (test_study.Metrics.test_internal_reversal_without_escape) ... ok
+test_natural_plateau_closed_form (test_study.Metrics.test_natural_plateau_closed_form) ... ok
+test_physical_domain_integration (test_study.Metrics.test_physical_domain_integration) ... ok
+test_two_point_constant_and_affine (test_study.Metrics.test_two_point_constant_and_affine) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.020s
+
+OK
+Closed-form natural escape on [0,1,2,3] with y=[0,0,1,1]: 0.12830005981991685
+linear {'escape': 0.0, 'escape_x': 0.0, 'drawdown': 0.0, 'peak_x': 0.0, 'trough_x': 0.0}
+pchip {'escape': 0.0, 'escape_x': 0.0, 'drawdown': 0.0, 'peak_x': 0.0, 'trough_x': 0.0}
+natural {'escape': 0.12830005981991688, 'escape_x': 2.4226497308103743, 'drawdown': 0.1283000598199171, 'peak_x': 2.4226497308103743, 'trough_x': 3.0}

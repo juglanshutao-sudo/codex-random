@@ -1,0 +1,98 @@
+2026-12-01T18:19:34+00:00
+Linux 6.18.64 x86_64 GNU/Linux
+Python 3.12.14
+Repository /workspace/lab-a93e6c, archive 6bea2cf2572bace04bc3250d494e32b59d97679e:cellar-heat--a93e6c--p02 in private empty /tmp/a93e6c-rrepro/cellar-heat--a93e6c--p02
+3d9c890ebbfc30ccc6662f10e3ad967e68d894c1
+SQLite 3.53.1 NumPy 2.3.5 Matplotlib 3.10.8 SciPy 1.17.0
+import csv,math,subprocess,sys
+from itertools import groupby
+from operator import itemgetter
+import numpy as np
+from scipy.linalg import expm
+from conduction import Wall,exact,finite_volume,frequency,one_capacity,errors
+
+with open("evidence/responses.csv") as f: rows=list(csv.DictReader(f))
+groups=groupby(rows,key=itemgetter("boundary","thickness_m","period_h"))
+n=0; max_deviation=[0,0,0]; simple=[]; limits=[]
+for (boundary,L,P),g in groups:
+    g=list(g); L,P=map(float,(L,P))
+    ro,ri,k,c=(float(g[0][s]) for s in ("ro_m2K_W","ri_m2K_W","k_W_mK","capacity_J_m3K"))
+    omega=2*math.pi/(3600*P)
+    transform=expm(np.array([[0,1/k],[1j*omega*c,0]])*L)
+    reference=1/(np.array([1,ro])@transform@np.array([ri,1]))
+    l,r=ro+L/(2*k),ri+L/(2*k)
+    cap_temperature=(1/l)/(1/l+1/r+1j*omega*c*L)
+    approx=cap_temperature/r
+    simple.append(abs(abs(approx/reference)-1)<=.1 and abs(np.angle(approx/reference))<=.02*2*math.pi)
+    for row in g:
+        gain=complex(float(row["real_gain"]),float(row["imag_gain"]))
+        if row["method"]=="continuum": j=0; check=reference
+        elif row["method"]=="2R1C": j=1; check=approx
+        else:
+            j=2; cells=int(row["cells"]); dx=L/cells
+            edges=np.r_[1/(ro+dx/(2*k)),np.repeat(k/dx,cells-1),1/(ri+dx/(2*k))]
+            A=np.diag(edges[:-1]+edges[1:]+1j*omega*c*dx)+np.diag(-edges[1:-1],1)+np.diag(-edges[1:-1],-1)
+            b=np.zeros(cells); b[0]=edges[0]
+            check=np.linalg.solve(A,b)[-1]*edges[-1]
+            if cells==128: limits.append(abs(check/reference-1)*100)
+        deviation=abs(check/gain-1)
+        assert deviation<1e-9,(row,deviation)
+        max_deviation[j]=max(max_deviation[j],deviation); n+=1
+print("Independent matrix exponential, storage balance at central node and dense linear solve:",n,"rows; relative discrepancy per method",max_deviation)
+print("Independent threshold pass:",sum(simple),"/",len(simple),"; max 128-cell complex error %",max(limits))
+# Same length/same material on reversing the air-film resistances must transmit equally.
+for P in (.5,12,2000):
+    a=Wall(.27,.51,1.8e6,0,.22); b=Wall(.27,.51,1.8e6,.22,0)
+    om=frequency(P)
+    a_and_b=[(f(a,om),f(b,om)) for f in (exact,one_capacity)]+[(finite_volume(a,om,256).indoor_flux,finite_volume(b,om,256).indoor_flux)]
+    delta=[abs(x/y-1) for x,y in a_and_b]; assert max(delta)<1e-9
+    ratio=errors(a_and_b[1][0],a_and_b[0][0],P)
+    print("Reversed mixed surface/film; 0.27m, period",P,"hours; transmission asymmetries",delta,"2R1C amplitude error %",ratio["amplitude_error_pct"],"shortest lag error h",ratio["lag_error_h"])
+for args in (["--period","0"],["--cells","4097"]):
+    p=subprocess.run([sys.executable,"case.py",*args],capture_output=True,text=True)
+    assert p.returncode==2; print("CLI",args,p.returncode,p.stderr.splitlines()[-1])
++ cp -a . ../p02-rerun
++ cd ../p02-rerun
++ ./reproduce.sh
+test_full_matrix_and_split (test_conduction.ConductionTests.test_full_matrix_and_split) ... ok
+test_independent_shooting_for_robin_boundaries (test_conduction.ConductionTests.test_independent_shooting_for_robin_boundaries) ... ok
+test_invalid_inputs (test_conduction.ConductionTests.test_invalid_inputs) ... ok
+test_one_cell_is_2r1c (test_conduction.ConductionTests.test_one_cell_is_2r1c) ... ok
+test_period_crossing (test_conduction.ConductionTests.test_period_crossing) ... ok
+test_series_resistance (test_conduction.ConductionTests.test_series_resistance) ... ok
+test_surface_closed_form (test_conduction.ConductionTests.test_surface_closed_form) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+OK
+Rows read back: 144. Cases: 18. FV rows: 108.
+128-cell maximum complex relative error: 0.200529%.
+128-cell maximum lag error / period: 0.021403%.
+Fine-grid failures: 0. Maximum energy-balance residual: 1.080e-13.
+Order for 0.18 m / 24 h / air films, 32→64 and 64→128: 1.99953, 1.99988.
+2R1C cases within joint 10% amplitude and 2%-of-period peak tolerance: 6 / 18.
++ diff -qr ../cellar-heat--a93e6c--p02/evidence evidence
++ sha256sum evidence/acceptance.txt evidence/example.txt evidence/pilot-v0.txt evidence/responses.csv evidence/wall-response.png
+44fe37a6183e2e19ecd7e8ec8a9a2d18b8b63068c22494374c69d3e1ebf1041b  evidence/acceptance.txt
+43eebd73780989ebcd15ee5a17f4aed6814105e9829beb26509a351fd928ceb7  evidence/example.txt
+ed8a4df56b58ea44e67de36367b3acef6bb0137a2da8d6103fb621136926b7d0  evidence/pilot-v0.txt
+33d9b0f71117a2ec93d6d5ee7cab23bf0aa50efa6a01546033d5c6d994089a20  evidence/responses.csv
+dd27671018237186058e605736452b014f508cfad39737f977b4101f72420c6c  evidence/wall-response.png
++ python -B case.py --thickness .18 --period 24 --amplitude 5
+Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.18 m | Period 24 h | U 2.381 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum        7.3067    0.61376     5.3488             0.000      0.0000
+2R1C              5.361    0.45032     4.2157           -26.629     -1.1331
+FV(64)           7.3057    0.61368     5.3486            -0.014     -0.0002
+FV storage balance residual 6.40e-15; lag refers to a single cycle.
++ python -B ../check-p02.py
+Independent matrix exponential, storage balance at central node and dense linear solve: 144 rows; relative discrepancy per method [np.float64(1.2010979898589981e-15), 2.668644028324481e-16, np.float64(8.686876164058274e-14)]
+Independent threshold pass: 6 / 18 ; max 128-cell complex error % 0.2005293943382793
+Reversed mixed surface/film; 0.27m, period 0.5 hours; transmission asymmetries [0.0, 2.220446049250313e-16, 4.385896915824831e-14] 2R1C amplitude error % 85387508.1954857 shortest lag error h -0.05733711756284266
+Reversed mixed surface/film; 0.27m, period 12 hours; transmission asymmetries [0.0, 0.0, 3.2037630952371266e-14] 2R1C amplitude error % 19.551601863995938 shortest lag error h -5.009331282405792
+Reversed mixed surface/film; 0.27m, period 2000 hours; transmission asymmetries [0.0, 1.0400177451268012e-17, 1.7880841970108367e-13] 2R1C amplitude error % -0.1778015860660398 shortest lag error h 4.1738883217284775
+CLI ['--period', '0'] 2 case.py: error: Period in hours must be finite and positive.
+CLI ['--cells', '4097'] 2 case.py: error: Choose an integer grid size between 1 and 4096.
+PIL independently verified and decoded regenerated PNG: (1860, 1317) RGBA; upper-left pixel (251, 250, 245, 255)

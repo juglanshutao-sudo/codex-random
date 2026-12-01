@@ -1,0 +1,15 @@
+# DOE worked example: inlet 65 degF, outlet 105 degF, flow 2 US gal/min.
+let inlet = degF(65)
+let outlet = degF(105)
+let flow = 2[galUS/min]
+let rise = outlet - inlet
+show rise -> [dF]
+show rise -> [dK]
+show flow -> [L/min]
+
+# Illustrative constant-density, constant-heat-capacity liquid-water model.
+let density = 1[kg/L]
+let cp = 4.186[kJ/(kg*dK)]
+let power = density * flow * cp * rise
+show power -> [kW]
+show power * 10[min] -> [kWh]

@@ -1,0 +1,112 @@
+Independent methods review a93e6c P04 • 6bea2cf2572bace04bc3250d494e32b59d97679e
+$ cd /tmp/a93e6c-rmethods-snapshot/pitch-ledger--a93e6c--p04
+$ OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -B /tmp/a93e6c-rmethods-p04.py
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] NumPy 2.3.5
+8401 harmonic {'n': 15, 'yin': 15, 'acf': 6, 'independent_max': 6, 'earliest_near_max': 15}
+8401 missing_f0 {'n': 15, 'yin': 15, 'acf': 6, 'independent_max': 6, 'earliest_near_max': 15}
+8401 weak_odd {'n': 15, 'yin': 0, 'acf': 6, 'independent_max': 6, 'earliest_near_max': 0}
+8401 even_only {'n': 15, 'yin': 15, 'acf': 0, 'independent_max': 0, 'earliest_near_max': 15}
+8401 snr20 {'n': 15, 'yin': 15, 'acf': 4, 'independent_max': 4, 'earliest_near_max': 15}
+8401 snr12 {'n': 15, 'yin': 15, 'acf': 4, 'independent_max': 4, 'earliest_near_max': 15}
+8401 snr6 {'n': 15, 'yin': 4, 'acf': 4, 'independent_max': 4, 'earliest_near_max': 15}
+8401 snr0 {'n': 15, 'yin': 0, 'acf': 0, 'independent_max': 0, 'earliest_near_max': 0}
+8401 noise {'n': 3, 'yin': 0, 'acf': 0, 'independent_max': 0, 'earliest_near_max': 0}
+8401 silence {'n': 1, 'yin': 0, 'acf': 0, 'independent_max': 0, 'earliest_near_max': 0}
+89291 harmonic {'n': 15, 'yin': 15, 'acf': 6, 'independent_max': 6, 'earliest_near_max': 15}
+89291 missing_f0 {'n': 15, 'yin': 15, 'acf': 6, 'independent_max': 6, 'earliest_near_max': 15}
+89291 weak_odd {'n': 15, 'yin': 0, 'acf': 6, 'independent_max': 6, 'earliest_near_max': 0}
+89291 even_only {'n': 15, 'yin': 15, 'acf': 0, 'independent_max': 0, 'earliest_near_max': 15}
+89291 snr20 {'n': 15, 'yin': 15, 'acf': 4, 'independent_max': 4, 'earliest_near_max': 15}
+89291 snr12 {'n': 15, 'yin': 15, 'acf': 4, 'independent_max': 4, 'earliest_near_max': 15}
+89291 snr6 {'n': 15, 'yin': 5, 'acf': 4, 'independent_max': 4, 'earliest_near_max': 15}
+89291 snr0 {'n': 15, 'yin': 0, 'acf': 0, 'independent_max': 0, 'earliest_near_max': 0}
+89291 noise {'n': 3, 'yin': 0, 'acf': 0, 'independent_max': 0, 'earliest_near_max': 0}
+89291 silence {'n': 1, 'yin': 0, 'acf': 0, 'independent_max': 0, 'earliest_near_max': 0}
+pure clean tone angular phases: count accurate out of 16; search nominal 60..1000 Hz
+60.0 {'yin_correct': 16, 'acf_miss': 8, 'acf_correct': 8}
+60.01 {'yin_correct': 16, 'acf_correct': 16}
+61.0 {'yin_correct': 16, 'acf_correct': 16}
+999.0 {'yin_other': 16, 'acf_correct': 16}
+999.99 {'yin_other': 16, 'acf_correct': 8, 'acf_other': 8}
+1000.0 {'yin_other': 16, 'acf_correct': 8, 'acf_other': 8}
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'study.py', 'export', 'even_only-p2-r1', '/tmp/tmpvykzy6x8/one.wav', '--seed', '89291'] status= 0 /tmp/tmpvykzy6x8/one.wav
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'study.py', 'measure', '/tmp/tmpvykzy6x8/one.wav'] status= 0 yin  293.672816 Hz     first_trough
+acf  146.827005 Hz     strongest_peak
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'study.py', 'export', 'fake-case', '/tmp/tmpvykzy6x8/one.wav'] status= 2 usage: study.py [-h] {run,export,measure} ...
+study.py: error: unknown case ID; see cases.csv
+Hz 998.0 YIN first interpolated lag 16.00178161404387 final Hz 999.8886615198955
+Hz 999.0 YIN first interpolated lag 15.986153859097877 final Hz 499.7337138867964
+Hz 1000.0 YIN first interpolated lag 15.970541004070272 final Hz 500.2254363568189
+nominal cents -1250 actual label and computed cents ('octave_down', -1250.0)
+nominal cents -1150 actual label and computed cents ('octave_down', -1150.0)
+nominal cents -50 actual label and computed cents ('other_pitch', -50.000000000000014)
+nominal cents 50 actual label and computed cents ('other_pitch', 50.00000000000008)
+nominal cents 1150 actual label and computed cents ('octave_up', 1150.0)
+nominal cents 1250 actual label and computed cents ('octave_up', 1250.0)
+
+exit=0
+
+===== SELF-CONTAINED PROBE (save as probe.py and run in snapshot project) =====
+import itertools, math, os, platform, sys, tempfile, subprocess
+import numpy as np
+from pathlib import Path
+from collections import Counter
+sys.path.insert(0,os.getcwd())
+from estimators import estimate, FRAME
+from signals import cases, RATE, central, synthesize
+print(platform.platform(),sys.version,'NumPy',np.__version__)
+# Independent ACF with the same aperture and acceptance threshold as the study.
+def alt_acf(x,atol=.02):
+    y=x-x.mean()
+    if np.std(y)<.0001:return None
+    y0=y[:756]
+    rho=[]
+    for tau in range(269):
+        a=y[tau:tau+756]; norm=np.linalg.norm(y0)*np.linalg.norm(a)
+        rho.append(np.dot(y0,a)/norm if norm else 0.)
+    choices=[]
+    for k in range(16,268):
+        if rho[k]>rho[k-1] and rho[k]>=rho[k+1]:
+            delta=.5*(rho[k-1]-rho[k+1])/(rho[k-1]+rho[k+1]-2*rho[k])
+            lag=k+delta
+            if 16<=lag<=16000/60:
+                choices.append((rho[k],16000/lag))
+    if not choices:return None
+    hi=max(p[0] for p in choices)
+    near=next(p for p in choices if hi-p[0]<=atol)
+    return near[1] if near[0]>=.65 else None
+def good(r,f): return f is not None and abs(1200*math.log2(f/r))<=50
+for seed in (8401,89291):
+    data={}
+    for c in cases():
+        x=central(synthesize(c,seed)[0],1024)
+        y=estimate(x,RATE)
+        obs=(y['yin'].hz,y['acf'].hz,alt_acf(x,0),alt_acf(x))
+        bucket=data.setdefault(c.kind,Counter())
+        bucket['n']+=1
+        for m,f in zip(['yin','acf','independent_max','earliest_near_max'],obs):
+            if c.reference:bucket[m]+=good(c.reference,f)
+            else:bucket[m]+=int(f is not None)
+    for kind,row in data.items():print(seed,kind,dict(row))
+print('pure clean tone angular phases: count accurate out of 16; search nominal 60..1000 Hz')
+for hz in (60.,60.01,61.,999.,999.99,1000.):
+    counts=Counter()
+    for phase in np.linspace(0,2*np.pi,16,endpoint=False):
+        x=.8*np.sin(2*np.pi*hz*np.arange(FRAME)/RATE+phase)
+        for m,s in estimate(x,RATE).items():
+            group='correct' if good(hz,s.hz) else 'miss' if s.hz is None else 'other'
+            counts[m+'_'+group]+=1
+    print(hz,dict(counts))
+with tempfile.TemporaryDirectory() as tmp:
+    wav=Path(tmp)/'one.wav'
+    for opts in [('export','even_only-p2-r1',str(wav),'--seed','89291'),('measure',str(wav)),('export','fake-case',str(wav))]:
+        cmd=[sys.executable,'study.py',*opts];p=subprocess.run(cmd,capture_output=True,text=True)
+        print(cmd,'status=',p.returncode,(p.stdout+p.stderr).strip())
+from estimators import curves, turn
+from study import classify
+for hz in (998.,999.,1000.):
+    x=.8*np.sin(2*np.pi*hz*np.arange(FRAME)/RATE)
+    print('Hz',hz,'YIN first interpolated lag',turn(curves(x,268)[0],16),'final Hz',estimate(x,RATE)['yin'].hz)
+for cents in [-1250,-1150,-50,50,1150,1250]:
+    f=196*2**(cents/1200)
+    print('nominal cents',cents,'actual label and computed cents',classify(196,f))

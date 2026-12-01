@@ -1,0 +1,155 @@
+{
+  "format": "sieve-passport/1",
+  "input": {
+    "name": "CIVL 1101 · 表 2",
+    "initial_g": 450,
+    "tolerance_pct": 0.5,
+    "pan_g": 278.99,
+    "target_pct": 50,
+    "sieves": [
+      {
+        "mm": 2,
+        "retained_g": 0
+      },
+      {
+        "mm": 1.18,
+        "retained_g": 9.9
+      },
+      {
+        "mm": 0.6,
+        "retained_g": 24.66
+      },
+      {
+        "mm": 0.425,
+        "retained_g": 17.6
+      },
+      {
+        "mm": 0.25,
+        "retained_g": 23.9
+      },
+      {
+        "mm": 0.15,
+        "retained_g": 35.1
+      },
+      {
+        "mm": 0.075,
+        "retained_g": 59.85
+      }
+    ]
+  },
+  "result": {
+    "basis": "recovered_mass",
+    "initial_g": 450,
+    "recovered_g": 450,
+    "pan_g": 278.99,
+    "delta_g": 0,
+    "delta_pct": 0,
+    "tolerance_pct": 0.5,
+    "status": "within_tolerance",
+    "rows": [
+      {
+        "mm": 2,
+        "retained_g": 0,
+        "cumulative_retained_g": 0,
+        "passing_pct": 100
+      },
+      {
+        "mm": 1.18,
+        "retained_g": 9.9,
+        "cumulative_retained_g": 9.9,
+        "passing_pct": 97.8
+      },
+      {
+        "mm": 0.6,
+        "retained_g": 24.66,
+        "cumulative_retained_g": 34.56,
+        "passing_pct": 92.32
+      },
+      {
+        "mm": 0.425,
+        "retained_g": 17.6,
+        "cumulative_retained_g": 52.16,
+        "passing_pct": 88.4088888888889
+      },
+      {
+        "mm": 0.25,
+        "retained_g": 23.9,
+        "cumulative_retained_g": 76.06,
+        "passing_pct": 83.09777777777778
+      },
+      {
+        "mm": 0.15,
+        "retained_g": 35.1,
+        "cumulative_retained_g": 111.16,
+        "passing_pct": 75.29777777777778
+      },
+      {
+        "mm": 0.075,
+        "retained_g": 59.85,
+        "cumulative_retained_g": 171.01,
+        "passing_pct": 61.99777777777778
+      }
+    ],
+    "percentiles": [
+      {
+        "percent": 10,
+        "kind": "below",
+        "upper_mm": 0.075,
+        "points": [
+          {
+            "mm": 0.075,
+            "passing_pct": 61.99777777777778
+          }
+        ]
+      },
+      {
+        "percent": 30,
+        "kind": "below",
+        "upper_mm": 0.075,
+        "points": [
+          {
+            "mm": 0.075,
+            "passing_pct": 61.99777777777778
+          }
+        ]
+      },
+      {
+        "percent": 50,
+        "kind": "below",
+        "upper_mm": 0.075,
+        "points": [
+          {
+            "mm": 0.075,
+            "passing_pct": 61.99777777777778
+          }
+        ]
+      },
+      {
+        "percent": 60,
+        "kind": "below",
+        "upper_mm": 0.075,
+        "points": [
+          {
+            "mm": 0.075,
+            "passing_pct": 61.99777777777778
+          }
+        ]
+      },
+      {
+        "percent": 90,
+        "kind": "interpolated",
+        "mm": 0.4890068749482491,
+        "points": [
+          {
+            "mm": 0.425,
+            "passing_pct": 88.4088888888889
+          },
+          {
+            "mm": 0.6,
+            "passing_pct": 92.32
+          }
+        ]
+      }
+    ]
+  }
+}

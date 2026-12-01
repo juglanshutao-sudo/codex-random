@@ -77,6 +77,17 @@ const Tide = (() => {
     }
     return {move, score: move === null ? -10000 + state.ply : score, nodes, depth};
   }
+  function alternatives(state) {
+    // Search each root move with its own open window so every reported score is exact
+    // at the stated horizon, including moves an ordinary root search could prune.
+    return legal(state).map(move=>{
+      const child=step(state,move);
+      const reply=search(child,2);
+      const end=reply.move===null?child:step(child,reply.move);
+      return {move,reply:reply.move,score:-reply.score,
+        ownExits:legal(end,state.turn).length,theirExits:legal(end,1-state.turn).length};
+    }).sort((a,b)=>b.score-a.score);
+  }
   function signature(payload) {
     let hash = 2166136261;
     for (const char of payload) hash = Math.imul(hash ^ char.charCodeAt(0),16777619);
@@ -102,6 +113,6 @@ const Tide = (() => {
     }
     return {layout:parts[1],depth,moves,states};
   }
-  return {SIZE,names,layouts,initial,legal,step,search,encode,decode,signature};
+  return {SIZE,names,layouts,initial,legal,step,search,alternatives,encode,decode,signature};
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = Tide;

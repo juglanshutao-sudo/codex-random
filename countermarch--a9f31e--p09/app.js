@@ -2,11 +2,11 @@
   'use strict';
   const E=Tide, $=id=>document.getElementById(id);
   const levels={2:'入门搜索',3:'标准搜索',4:'深度搜索'};
-  const key='countermarch.tideline.session.v1';
+  const codeOf=line=>E.encode(line.layout,line.depth,line.moves);
   const fresh=(layout='strait',depth=3)=>({layout,depth,moves:[],states:[E.initial(layout)]});
-  const load=()=>{try {const value=localStorage.getItem(key);return value?E.decode(value):fresh();} catch {return fresh();}};
+  const load=()=>{try {return TideStore.load()||fresh();} catch {return fresh();}};
   let game=load(), review=null, cursor=0, focusCell=game.states.at(-1).pos[0], timer=null;
-  let lastSearch=null;
+  let lastSearch=null, study=null;
   const state=()=>review?review.states[cursor]:game.states.at(-1);
   const active=()=>review||game;
   const sheet=$('sheet'), body=$('sheet-body'), board=$('board');
@@ -33,10 +33,33 @@
     });
     buttons.push(button);board.append(button);
   }
-  function persist(){
-    try{localStorage.setItem(key,E.encode(game.layout,game.depth,game.moves));$('save-note').textContent='对局自动保存在此浏览器';}
-    catch{$('save-note').textContent='浏览器存储不可用，可在棋谱中复制记录';}
+  function savedLines() {
+    try {return TideStore.lines();} catch {return [];}
   }
+  function saveNote() {
+    const count=savedLines().length;
+    $('save-note').textContent=count>1?'本机保有 '+count+' 条棋谱，可在「棋谱」中续弈':'对局自动保存在此浏览器';
+  }
+  function persist(parent) {
+    try {TideStore.save(codeOf(game),parent);saveNote();}
+    catch {$('save-note').textContent='存储不可用，请在棋谱中复制当前记录';}
+  }
+  function fillSaved() {
+    const select=$('saved-games');
+    if(!select)return;
+    const saved=savedLines(), selected=select.value||codeOf(game);
+    $('saved-panel').hidden=saved.length<2;
+    select.replaceChildren();
+    for(const {code,parsed} of saved) {
+      const seq=parsed.moves, ends=seq.length?E.names[seq[0]]+' → '+E.names[seq.at(-1)]:'开局';
+      const label=E.layouts[parsed.layout].name+' · '+ends+' · '+seq.length+' 手 · '+code.slice(-4);
+      select.add(new Option(label,code));
+    }
+    if(saved.some(item=>item.code===selected))select.value=selected;
+  }
+  window.addEventListener('storage',event=>{
+    if(TideStore.changed(event.key)){saveNote();fillSaved();}
+  });
   function render(changed=false) {
     const s=state(), moves=E.legal(s), a=active();
     const previous=review?review.states[cursor-1]:game.states.at(-2);
@@ -44,10 +67,11 @@
     const priorSquare=previous?.pos[1-s.turn];
     const last=previous?s.pos[1-s.turn]:-1;
     buttons.forEach((btn,i)=>{
-      const side=s.pos.indexOf(i), target=!review&&human&&moves.includes(i);
+      const side=s.pos.indexOf(i), target=moves.includes(i)&&((!review&&human)||Boolean(review&&study));
       const water=!!s.water[i];
       btn.className=['cell',water?'water':'',target?'target':'',i===last?'last':'',
-        changed&&i===last?'arrive':'',changed&&i===priorSquare?'flooded':''].filter(Boolean).join(' ');
+        changed&&i===last?'arrive':'',changed&&i===priorSquare?'flooded':'',
+        review&&study&&i===review.moves[cursor]?'in-book':'',review&&study&&i===study.pick?'candidate':''].filter(Boolean).join(' ');
       btn.replaceChildren();if(side>=0)btn.append(piece(side));
       btn.setAttribute('aria-label',E.names[i]+' '+(side===0?'赤灯，你的棋子':side===1?'青标，电脑棋子':water?'已淹没':target?'可走格':'浅滩'));
       btn.setAttribute('aria-disabled',String(!target));
@@ -66,18 +90,33 @@
     $('cue').textContent=over?(human?'赤灯已无路可走。':'青标已无路可走。')+'双方共行 '+s.ply+' 手。':
       review?(s.ply?'上一手走至 '+E.names[last]+'，原格已被潮水淹没。':'初始布局，赤灯先行。'):
       human?'点选橙色圆环，可走 '+moves.length+' 格。':'电脑正在搜索双方的后续走法。';
-    $('board-status').textContent=review?'棋谱回放':title;
+    if(review&&study) {
+      $('turn').textContent=(human?'赤灯':'青标')+'变着研习';
+      $('cue').textContent='点选棋盘上的橙环，比较这一步与原谱。';
+    }
+    $('board-status').textContent=review?(study?'点橙环比较':'棋谱回放'):title;
     $('replay-controls').hidden=!review;
     if(review){$('frame').textContent=cursor+' / '+review.moves.length+' 手';$('prev').disabled=!cursor;$('next').disabled=cursor===review.moves.length;}
+    $('study-panel').hidden=!(review&&study);
+    document.body.classList.toggle('is-study',Boolean(review&&study));
+    if(review) {
+      $('study-toggle').disabled=over;
+      $('study-toggle').textContent=study?'结束比较':'比较走法';
+      if(study)drawStudy();
+    }
     $('new').innerHTML=over&&!review?'<span aria-hidden="true">↻</span> 再来一局':'<span aria-hidden="true">＋</span> 新对局';
   }
   function play(i) {
     const s=state();
-    if(review||s.turn!==0||!E.legal(s).includes(i))return;
+    if(review) {
+      if(study&&study.lines.some(line=>line.move===i)){study.pick=i;focusCell=i;render();}
+      return;
+    }
+    if(s.turn!==0||!E.legal(s).includes(i))return;
     focusCell=i;apply(i);scheduleAI();
   }
   function apply(to) {
-    game.states.push(E.step(game.states.at(-1),to));game.moves.push(to);persist();render(true);
+    const parent=codeOf(game);game.states.push(E.step(game.states.at(-1),to));game.moves.push(to);persist(parent);render(true);
   }
   function cancelAI() {clearTimeout(timer);timer=null;}
   function scheduleAI() {
@@ -103,7 +142,7 @@
     for(const [id,config] of Object.entries(E.layouts))$('layout-choice').add(new Option(config.name+' · '+config.english,id));
     for(const [depth,label] of Object.entries(levels))$('level-choice').add(new Option(label+' · '+depth+' 层',depth));
     $('layout-choice').value=game.layout;$('level-choice').value=String(game.depth);
-    $('replace-note').textContent=game.moves.length?'新局将替换本机当前对局。可先打开棋谱复制留存。':'';
+    $('replace-note').textContent=game.moves.length?'本局会留在本机，可从「棋谱」继续。':'';
     $('start').onclick=()=>{
       game=fresh($('layout-choice').value,Number($('level-choice').value));review=null;lastSearch=null;
       focusCell=game.states[0].pos[0];persist();sheet.close();render();buttons[focusCell].focus({preventScroll:true});
@@ -119,10 +158,19 @@
     $('log-summary').textContent='共 '+a.moves.length+' 手 · '+(E.legal(final).length?'对弈中':final.turn===0?'青标获胜':'赤灯获胜');
     if(!a.moves.length)$('moves').textContent='开局尚未走子。';
     a.moves.forEach((to,i)=>{
-      const span=document.createElement('span');
+      const span=document.createElement('button');span.className='jump-move';
+      span.title='回放至第 '+(i+1)+' 手';span.onclick=()=>openReview(code,i+1);
       span.textContent=(i+1)+'. '+(i%2?'青':'赤')+' '+E.names[a.states[i].pos[i%2]]+'→'+E.names[to];
       $('moves').append(span);
     });
+    body.insertAdjacentHTML('beforeend','<section id="saved-panel" class="saved-panel" hidden><label for="saved-games">本机保存的棋谱</label><div class="archive-row"><select id="saved-games"></select><button class="flat" id="resume-save">继续此局</button></div></section>');
+    fillSaved();
+    $('resume-save').onclick=()=>{
+      try {
+        game=E.decode($('saved-games').value);review=null;lastSearch=null;
+        focusCell=state().pos[0];persist();sheet.close();render();scheduleAI();
+      }catch(err){$('record-error').textContent=err.message;}
+    };
     $('record-code').value=code;
     if(lastSearch&&!review)$('search-info').textContent='上次青标搜索 '+lastSearch.depth+' 层，检查 '+lastSearch.nodes+' 个节点。';
     $('copy').onclick=async()=>{
@@ -132,15 +180,68 @@
     };
     $('verify').onclick=()=>{
       try{
-        review=E.decode($('record-code').value);cursor=0;focusCell=review.states[0].pos[0];sheet.close();render();
-        $('map-name').scrollIntoView({block:'nearest'});
+        openReview($('record-code').value,0);
       }catch(err){$('record-error').textContent=err.message;}
     };
   }
+  function openReview(code,ply) {
+    review=E.decode(code);cursor=ply;study=null;
+    focusCell=state().pos[state().turn];sheet.close();render();
+    $('map-name').scrollIntoView({block:'nearest'});
+  }
+  function beginStudy() {
+    const lines=E.alternatives(state());
+    if(!lines.length){study=null;return;}
+    const book=review.moves[cursor], alternative=lines.find(line=>line.move!==book);
+    study={lines,pick:(alternative||lines[0]).move};
+  }
+  function drawStudy() {
+    $('study-title').textContent=(state().turn?'青标':'赤灯')+' · 走法对照';
+    const trial=study.lines.find(line=>line.move===study.pick);
+    const book=study.lines.find(line=>line.move===review.moves[cursor]);
+    function row(id,label,line) {
+      const el=$(id);el.replaceChildren();
+      const score=line?(Math.abs(line.score)>9000?(line.score>0?'可逼胜':'遇败势'):String(line.score)):'—';
+      for(const value of [label,line?E.names[line.move]:'—',line?.reply!=null?E.names[line.reply]:'—',score]){
+        const cell=document.createElement('span');cell.setAttribute('role','cell');cell.textContent=value;el.append(cell);
+      }
+    }
+    row('book-line','原谱',book);row('trial-line','试走',trial);
+    const own=state().turn?'青标':'赤灯',other=state().turn?'赤灯':'青标';
+    $('study-explain').textContent=trial.reply===null?
+      '走至 '+E.names[trial.move]+' 后，'+other+' 无路可走。':
+      '按预计应对，'+own+'有 '+trial.ownExits+' 个出口，'+other+'有 '+trial.theirExits+' 个。评分越高越有利。';
+    $('fork-error').textContent='';
+  }
+  function travel(index) {
+    if(!review||index<0||index>review.moves.length)return;
+    cursor=index;
+    if(study)beginStudy();
+    render(true);
+  }
   $('record').onclick=$('open-log').onclick=showRecord;
-  $('prev').onclick=()=>{if(review&&cursor>0){cursor--;render(true);}};
-  $('next').onclick=()=>{if(review&&cursor<review.moves.length){cursor++;render(true);}};
-  $('exit-review').onclick=()=>{review=null;focusCell=state().pos[0];render();scheduleAI();};
+  $('prev').onclick=()=>travel(cursor-1);
+  $('next').onclick=()=>travel(cursor+1);
+  $('study-toggle').onclick=()=>{
+    if(study)study=null;else beginStudy();
+    render();
+    if(study)$('study-panel').scrollIntoView({block:'nearest'});
+  };
+  $('fork').onclick=()=>{
+    if(!review||!study)return;
+    const parent=review;
+    const moves=parent.moves.slice(0,cursor).concat(study.pick);
+    const branch=E.decode(E.encode(parent.layout,parent.depth,moves));
+    try {
+      TideStore.archive(codeOf(game));TideStore.archive(codeOf(parent));
+      TideStore.save(codeOf(branch));
+    }catch{
+      $('fork-error').textContent='存储空间不可用，请先复制原棋谱。';return;
+    }
+    game=branch;review=null;study=null;lastSearch=null;focusCell=state().pos[0];
+    saveNote();render(true);scheduleAI();
+  };
+  $('exit-review').onclick=()=>{review=null;study=null;focusCell=state().pos[0];render();scheduleAI();};
   function training(lesson) {
     if(!lesson){
       lesson=E.initial();lesson.pos=[7,0];lesson.water.fill(1);
@@ -164,5 +265,5 @@
     if(!done)body.querySelector('.target').focus();
   }
   $('rules').onclick=()=>training();
-  render();scheduleAI();
+  saveNote();render();scheduleAI();
 })();

@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P11",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "title": "同余窑 · congruence-kiln",
+  "category": "G",
+  "directory": "congruence-kiln--fen--p11",
+  "purpose": "等式推理学习者",
+  "core_mechanism": "并查集加函数同余闭包，导出可复核等式推导",
+  "inputs_outputs": "等式与询问 → 等价类或推导",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "671712e",
+  "run": "python3 kiln.py solve examples/periods.eq --explain",
+  "demo": "README.md",
+  "exploratory": false
+}

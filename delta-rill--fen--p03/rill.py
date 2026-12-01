@@ -9,7 +9,8 @@ import tempfile
 
 
 LIMIT = (1 << 64) - 1
-CODECS = {"leb": 0, "rice": 1}
+CODECS = {"leb": 0, "rice": 1, "hybrid": 2}
+LEB_BLOCK = 255
 HEADER = struct.Struct(">4sBI")
 
 
@@ -20,6 +21,7 @@ class Budget:
     tags: int = 0
     payload_bits: int = 0
     pad_bits: int = 0
+    escaped_blocks: int = 0
 
     @property
     def total_bytes(self):
@@ -130,7 +132,14 @@ def encode(stamps, codec="rice", block_size=32):
         for start in range(0, len(deltas), block_size):
             block = deltas[start:start + block_size]
             k, cost = best_parameter(block)
-            encoded, pad = rice_payload(block, k)
+            leb_cost = 8 * sum(max(1, (value.bit_length() + 6) // 7) for value in block)
+            if codec == "hybrid" and leb_cost < (cost + 7) // 8 * 8:
+                k = LEB_BLOCK
+                encoded = b"".join(leb_bytes(value) for value in block)
+                cost, pad = leb_cost, 0
+                budget.escaped_blocks += 1
+            else:
+                encoded, pad = rice_payload(block, k)
             out.append(k)
             out.extend(encoded)
             budget.tags += 1
@@ -162,13 +171,18 @@ def decode(data):
         if not 1 <= block_size <= 4096:
             raise ValueError("invalid block size")
     while len(stamps) < count:
+        reader = None
         if mode:
-            if offset >= len(data) or data[offset] > 63:
-                raise ValueError("missing or invalid Rice parameter")
+            if offset >= len(data):
+                raise ValueError("missing block tag")
             k = data[offset]
-            reader = BitReader(data, offset + 1)
+            offset += 1
+            if k <= 63:
+                reader = BitReader(data, offset)
+            elif mode != CODECS["hybrid"] or k != LEB_BLOCK:
+                raise ValueError("invalid block tag")
         for _ in range(min(block_size, count - len(stamps))):
-            if mode:
+            if reader is not None:
                 delta = reader.rice(k)
             else:
                 delta, offset = read_leb(data, offset)
@@ -176,7 +190,7 @@ def decode(data):
             if value > LIMIT:
                 raise ValueError("decoded timestamp exceeds u64")
             stamps.append(value)
-        if mode:
+        if reader is not None:
             offset = reader.align()
     if offset != len(data):
         raise ValueError("trailing bytes")
@@ -188,9 +202,10 @@ def read_text(path):
     for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.partition("#")[0].strip()
         if line:
-            if not line.isascii() or not line.isdecimal() or len(line) > 20:
+            digits = line.lstrip("0") or "0"
+            if not line.isascii() or not line.isdecimal() or len(digits) > 20 or int(digits) > LIMIT:
                 raise ValueError(f"line {lineno}: expected a decimal u64 timestamp")
-            stamps.append(int(line))
+            stamps.append(int(digits))
     return stamps
 
 

@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P09",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "title": "意图格 · intent-lattice",
+  "category": "G",
+  "directory": "intent-lattice--fen--p09",
+  "purpose": "形式概念分析学习者",
+  "core_mechanism": "NextClosure 字典序闭包枚举与对象属性双重导出，导出覆盖边",
+  "inputs_outputs": "布尔形式背景 → 概念格、覆盖关系与蕴含见证",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "4c29100",
+  "run": "python3 lattice.py verify samples/divisibility.csv",
+  "demo": "evidence/lattice.json",
+  "exploratory": false
+}

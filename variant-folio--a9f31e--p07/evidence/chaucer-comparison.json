@@ -1,0 +1,103 @@
+{
+  "schema": "variant-folio/compare-1",
+  "source": {
+    "file": "chaucer.xml",
+    "sha256": "331c68f5c597a4ee4cc6db07da261c831c0a47b35a249b70a74a82d5da79bc17",
+    "title": "The Wife of Bath's Prologue — opening line"
+  },
+  "witnesses": [
+    "La",
+    "Hg"
+  ],
+  "policy": "positive",
+  "counts": {
+    "agreement": 0,
+    "variant": 3,
+    "unresolved": 0,
+    "inactive": 0
+  },
+  "rows": [
+    {
+      "locus": "word1",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]",
+        "line": 16,
+        "xml_id": "word1"
+      },
+      "class": "variant",
+      "left": {
+        "status": "explicit",
+        "text": "Experiment",
+        "selected": {
+          "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+          "line": 16,
+          "xml_id": null
+        }
+      },
+      "right": {
+        "status": "explicit",
+        "text": "Experience",
+        "selected": {
+          "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}lem",
+          "line": 16,
+          "xml_id": null
+        }
+      }
+    },
+    {
+      "locus": "word2",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]",
+        "line": 17,
+        "xml_id": "word2"
+      },
+      "class": "variant",
+      "left": {
+        "status": "explicit",
+        "text": "thouh",
+        "selected": {
+          "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[3]",
+          "line": 17,
+          "xml_id": null
+        }
+      },
+      "right": {
+        "status": "explicit",
+        "text": "thogh",
+        "selected": {
+          "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+          "line": 17,
+          "xml_id": null
+        }
+      }
+    },
+    {
+      "locus": "word3",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]",
+        "line": 18,
+        "xml_id": "word3"
+      },
+      "class": "variant",
+      "left": {
+        "status": "explicit",
+        "text": "none auctorite",
+        "selected": {
+          "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+          "line": 18,
+          "xml_id": null
+        }
+      },
+      "right": {
+        "status": "explicit",
+        "text": "noon Auctorite",
+        "selected": {
+          "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+          "line": 18,
+          "xml_id": null
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

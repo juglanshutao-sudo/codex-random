@@ -3,6 +3,7 @@
 import argparse
 import csv
 import math
+from fractions import Fraction
 from pathlib import Path
 import sys
 
@@ -82,9 +83,21 @@ def main():
     single.add_argument("--trials", type=int, default=TRIALS)
     single.add_argument("--seed", type=int, default=SEEDS[0])
     single.add_argument("--fractions", action="store_true", help="include exact rational survival")
+    moments = commands.add_parser("moments", help="explain the third-draw survival by inclusion-exclusion")
+    moments.add_argument("--weights", required=True, help="comma-separated rational weights")
     study = commands.add_parser("sweep", help="reproduce the frozen seven-case experiment")
     study.add_argument("--out", type=Path, required=True)
     opt = parser.parse_args()
+    if opt.command == "moments":
+        try:
+            urn = Urn(opt.weights.split(","))
+        except ValueError as exc:
+            parser.error(str(exc))
+        triple = Fraction(sum(w**3 for w in urn.weights), urn.total**3)
+        print(f"q2 = {urn.pair}")
+        print(f"q3 = {triple}")
+        print(f"survival at draw 3 = {1 - 3 * urn.pair + 2 * triple}")
+        return
     if opt.command == "sweep":
         count = sweep(opt.out)
         print(f"{count} draw-level records in {opt.out}")

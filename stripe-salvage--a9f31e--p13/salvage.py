@@ -131,7 +131,7 @@ def encode(source, dest, k, m):
 
 
 def scan(archive, meta):
-    good, missing, corrupt = {}, [], []
+    good, missing, corrupt, unreadable = {}, [], [], []
     for i, expected in enumerate(meta["shard_sha256"]):
         try:
             path = archive / part(i)
@@ -147,6 +147,9 @@ def scan(archive, meta):
             corrupt.append(i)
             continue
         except OSError as error:
+            if error.errno in (errno.EACCES, errno.EPERM, errno.EIO):
+                unreadable.append(i)
+                continue
             if error.errno == errno.ELOOP:
                 corrupt.append(i)
                 continue
@@ -155,7 +158,7 @@ def scan(archive, meta):
             good[i] = data
         else:
             corrupt.append(i)
-    return good, missing, corrupt
+    return good, missing, corrupt, unreadable
 
 
 def unpack(archive, action, dest=None):
@@ -163,15 +166,15 @@ def unpack(archive, action, dest=None):
         check_target(dest, archive)
     meta = manifest(archive)
     k, m = meta["k"], meta["m"]
-    good, missing, corrupt = scan(archive, meta)
+    good, missing, corrupt, unreadable = scan(archive, meta)
     available = len(good) >= k
-    status = dict(k=k, m=m, missing=missing, corrupt=corrupt, valid=list(good),
+    status = dict(k=k, m=m, missing=missing, corrupt=corrupt, unreadable=unreadable, valid=list(good),
                   recoverable_by_count=available, manifest_sha256=meta["manifest_sha256"])
     if action == "inspect":
         return dict(status="inspected", **status)
     if not available:
         raise ValueError(f"insufficient verified shards: {len(good)} available, {k} required; "
-                         f"missing={missing}, corrupt={corrupt}")
+                         f"missing={missing}, corrupt={corrupt}, unreadable={unreadable}")
     nodes = tuple(good)[:k]
     basis = [good[i] for i in nodes]
     # Validate even surplus, checksum-valid parity against the unique polynomial.

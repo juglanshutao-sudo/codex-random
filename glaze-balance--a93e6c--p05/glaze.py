@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 # g/mol; oxide formula units. Provenance and rounding in README.
@@ -67,11 +68,14 @@ def analysis(material, label):
         if oxide not in MASS:
             raise InputError(f"{label}: unsupported oxide {oxide}")
         number(percent, f"{label}.{oxide}", 100)
-    total = math.fsum(oxides.values()) + (loi if basis == "dry" else 0)
-    if abs(100 - total) > 2:
+    # Preserve declared decimal assay precision at the inclusive limits.
+    total = sum(Decimal(str(pct)) for pct in oxides.values())
+    if basis == "dry":
+        total += Decimal(str(loi))
+    if not 98 <= total <= 102:
         raise InputError(f"{label}: analysis closes at {total:.5g}% on {basis} basis "
                          "(accepted range 98–102%); check units or missing oxides")
-    return loi, (1 - loi / 100 if basis == "ignited" else 1), total
+    return loi, (1 - loi / 100 if basis == "ignited" else 1), float(total)
 
 
 def calculate(book, name, flux):
@@ -120,6 +124,9 @@ def calculate(book, name, flux):
 
 def difference(a, b):
     oxides = sorted(a["oxides"].keys() | b["oxides"].keys())
+    # Compare equal dry masses. Doubling a batch changes neither cause.
+    inverse_flux_a = a["batch_g"] / a["flux_mol"]
+    inverse_flux_b = b["batch_g"] / b["flux_mol"]
     delta = {}
     for o in oxides:
         left, right = (r["oxides"].get(o, {}) for r in (a, b))
@@ -130,7 +137,14 @@ def difference(a, b):
             d = after.get("umf", 0) - before.get("umf", 0)
             if d:
                 contributors[k] = d
-        delta[o] = {"delta_g": right.get("g", 0) - left.get("g", 0),
+        per_gram_a = left.get("mol", 0) / a["batch_g"]
+        per_gram_b = right.get("mol", 0) / b["batch_g"]
+        # Symmetric product difference: Δ(xy) = mean(y)Δx + mean(x)Δy.
+        composition = (per_gram_b - per_gram_a) * (inverse_flux_a + inverse_flux_b) / 2
+        normalization = (inverse_flux_b - inverse_flux_a) * (per_gram_a + per_gram_b) / 2
+        delta[o] = {"oxide_composition_effect_umf": composition,
+                    "flux_normalization_effect_umf": normalization,
+                    "delta_g": right.get("g", 0) - left.get("g", 0),
                     "delta_umf": right.get("umf", 0) - left.get("umf", 0),
                     "material_delta_umf": contributors}
     return delta
@@ -156,6 +170,8 @@ def report(data, trace=False):
         for o, d in data["difference"].items():
             print(f"{o:<17} {d['delta_g']:+10.4f} {d['delta_umf']:+11.5f}")
             if trace:
+                print(f"  Per equal dry mass: oxide {d['oxide_composition_effect_umf']:+.5f} UMF,"
+                      f" flux denominator {d['flux_normalization_effect_umf']:+.5f} UMF")
                 print("  " + "  ".join(f"{k} {v:+.5f}" for k, v in d["material_delta_umf"].items()))
 
 

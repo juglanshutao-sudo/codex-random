@@ -1,0 +1,7 @@
+# A sensor correction is an interval expressed in Fahrenheit degrees.
+let reading = degC(-10)
+let corrected = reading + 9[dF]
+show corrected -> [degC]
+show corrected -> [degF]
+show corrected -> [K]
+show corrected - reading -> [dK]

@@ -106,3 +106,65 @@ class AuditTests(unittest.TestCase):
                 result = run(*args)
                 self.assertEqual(result.returncode,2)
                 self.assertFalse(result.stdout)
+
+    def test_ticket_preserves_seat_and_personal_outcome(self):
+        path = ROOT / "examples/arbiter.json"
+        report = run(path, "--json")
+        self.assertEqual(report.returncode, 0, report.stderr)
+        cards = {p["player"]: p["rounds"] for p in json.loads(report.stdout)["standings"]}
+        cases = [
+            ("C", 2, "black", "forfeit loss", "+-"),
+            ("F", 2, "black", "win", "0-1"),
+            ("E", 1, "white", "draw", "1/2-1/2"),
+            ("F", 1, "black", "draw", "1/2-1/2"),
+            ("A", 3, None, "pairing bye", "PAB"),
+        ]
+        for player, number, color, outcome, result in cases:
+            with self.subTest(player=player, round=number):
+                game = cards[player][number - 1]
+                self.assertEqual((game["color"], game["outcome"], game["result"]), (color, outcome, result))
+                detail = run(path, "--detail", player)
+                line = next(s for s in detail.stdout.splitlines() if s.startswith(f"R{number} "))
+                self.assertIn(f"{color or 'no color'} / {outcome}", line)
+                self.assertIn(f"ledger={result}", line)
+
+    def test_compare_published_all(self):
+        result = run(ROOT / "examples/sepadu.csv", "--rounds", 3, "--order", "BH",
+                     "--compare", ROOT / "examples/sepadu-published.csv", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        comp = json.loads(result.stdout)["comparison"]
+        self.assertEqual((comp["matched_cells"], comp["mismatched_cells"], comp["differences"]), (16, 0, []))
+
+    def test_compare_discrepancies_and_roster(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "tests") as loc:
+            path = Path(loc) / "posted.csv"
+            path.write_text("player,rank,points,BH,SB\nA,2,2,3.5,3\nG,1,3,4,4\n")
+            result = run(ROOT / "examples/arbiter.json", "--compare", path, "--json")
+            self.assertEqual(result.returncode, 1, result.stderr)
+            c = json.loads(result.stdout)["comparison"]
+            self.assertEqual(c["missing_from_ledger"], ["G"])
+            self.assertEqual(c["missing_from_published"], list("BCDEF"))
+            self.assertEqual(c["mismatched_cells"], 4)
+            d = {x["field"]:x for x in c["differences"]}
+            self.assertIn("R2=1",d["BH"]["explanation"])
+            self.assertIn("1 × 1.5",d["SB"]["explanation"])
+            self.assertEqual(d["BH"]["calculated"], 4)
+            self.assertEqual(d["BH"]["published"], "3.5")
+            self.assertIn("points > BH > SB",d["rank"]["explanation"])
+            self.assertIn("R2=1", d["points"]["explanation"])
+            text_report = run(ROOT / "examples/arbiter.json", "--compare", path)
+            self.assertEqual(text_report.returncode, 1)
+            self.assertIn("missing from ledger: G", text_report.stdout)
+            self.assertIn("A BH: published 3.5, calculated 4", text_report.stdout)
+
+    def test_compare_invalid_publications(self):
+        for data in ["player\nA\n", "player,BH,BH\nA,1,1\n", "player,GP\nA,1\n",
+                     "player,BH\nA,NaN\n","player,BH\nA,0\nA,0\n",
+                     "player,rank\nA,1.5\n","player,BH\nA,\n","player,BH\n"]:
+            with self.subTest(data=data), tempfile.TemporaryDirectory(dir=ROOT/"tests") as loc:
+                path = Path(loc) / "table.csv"
+                path.write_text(data)
+                result = run(ROOT/"examples/arbiter.json","--compare", path)
+                self.assertEqual(result.returncode,2)
+                self.assertFalse(result.stdout)
+                self.assertIn("published",result.stderr)

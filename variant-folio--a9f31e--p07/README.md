@@ -41,7 +41,11 @@ python3 variant_folio.py audit examples/work-in-progress.xml --policy negative >
 ```sh
 python3 evidence/probe.py
 python3 -m unittest discover -s tests -v
-sha256sum -c evidence/v1.sha256
+sha256sum -c evidence/release.sha256
 ```
 
 [校勘方案与验收](evidence/plan.md) · [三项对照和历史样本来源](evidence/sources.md) · [真实样本矩阵](evidence/chaucer.tsv) · [可回查的 JSON](evidence/chaucer.json) · [阶段记录](evidence/iterations.md)。
+
+### 两份见证逐处对读
+
+`python3 variant_folio.py compare examples/chaucer.xml La Hg` 生成带 XML 定位的 JSON 对照。两列保留读法文本、归属方式与所选节点。明确的脱文算可读空值；缺失或多义归入 unresolved，只有一方走到的嵌套处分到 inactive。子层仍未确定的外层也会标明未决。这些数值计的是编码位置，嵌套处并非相互独立。真实 Chaucer 示例的 La 和 Hg 在三个位置均有差异。[示例对照表](evidence/chaucer-comparison.json)

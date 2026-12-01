@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "profile": "horizontal-640x360-v1",
+  "coordinates": "normalized xyxy",
+  "intervals": "start inclusive, end exclusive",
+  "cost": 5,
+  "regions": [
+    {
+      "label": "Name strap",
+      "start_ms": 0,
+      "end_ms": 4000,
+      "rect": [
+        0,
+        0.67,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Top chart",
+      "start_ms": 4000,
+      "end_ms": 8000,
+      "rect": [
+        0,
+        0,
+        1,
+        0.33
+      ]
+    },
+    {
+      "label": "Full-frame lesson slide",
+      "start_ms": 8000,
+      "end_ms": 10000,
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ],
+  "review_count": 1,
+  "joint_conflicts": [],
+  "cues": [
+    {
+      "number": 1,
+      "id": "arrival",
+      "start_ms": 0,
+      "end_ms": 4000,
+      "mode": "automatic",
+      "candidates": [
+        {
+          "pose": "lower",
+          "rect": [
+            0.095,
+            0.775,
+            0.905,
+            0.85
+          ],
+          "conflicts": [
+            {
+              "label": "Name strap",
+              "start_ms": 0,
+              "end_ms": 4000
+            }
+          ],
+          "outside": false
+        },
+        {
+          "pose": "upper",
+          "rect": [
+            0.095,
+            0.075,
+            0.905,
+            0.15
+          ],
+          "conflicts": [],
+          "outside": false
+        }
+      ],
+      "status": "placed",
+      "pose": "upper",
+      "reason": null
+    },
+    {
+      "number": 2,
+      "id": "scale",
+      "start_ms": 4000,
+      "end_ms": 8000,
+      "mode": "automatic",
+      "candidates": [
+        {
+          "pose": "lower",
+          "rect": [
+            0.095,
+            0.775,
+            0.905,
+            0.85
+          ],
+          "conflicts": [],
+          "outside": false
+        },
+        {
+          "pose": "upper",
+          "rect": [
+            0.095,
+            0.075,
+            0.905,
+            0.15
+          ],
+          "conflicts": [
+            {
+              "label": "Top chart",
+              "start_ms": 4000,
+              "end_ms": 8000
+            }
+          ],
+          "outside": false
+        }
+      ],
+      "status": "placed",
+      "pose": "lower",
+      "reason": null
+    },
+    {
+      "number": 3,
+      "id": "hold",
+      "start_ms": 8000,
+      "end_ms": 10000,
+      "mode": "automatic",
+      "candidates": [
+        {
+          "pose": "lower",
+          "rect": [
+            0.095,
+            0.775,
+            0.905,
+            0.85
+          ],
+          "conflicts": [
+            {
+              "label": "Full-frame lesson slide",
+              "start_ms": 8000,
+              "end_ms": 10000
+            }
+          ],
+          "outside": false
+        },
+        {
+          "pose": "upper",
+          "rect": [
+            0.095,
+            0.075,
+            0.905,
+            0.15
+          ],
+          "conflicts": [
+            {
+              "label": "Full-frame lesson slide",
+              "start_ms": 8000,
+              "end_ms": 10000
+            }
+          ],
+          "outside": false
+        }
+      ],
+      "status": "review",
+      "pose": null,
+      "reason": "cue 3 has no individually admissible constant position"
+    },
+    {
+      "number": 4,
+      "id": "guide",
+      "start_ms": 10000,
+      "end_ms": 13000,
+      "mode": "authored placement",
+      "candidates": [
+        {
+          "pose": "locked",
+          "rect": [
+            0.095,
+            0.075,
+            0.905,
+            0.15
+          ],
+          "conflicts": [],
+          "outside": false
+        }
+      ],
+      "status": "locked",
+      "pose": "locked",
+      "reason": null
+    },
+    {
+      "number": 5,
+      "id": "guest",
+      "start_ms": 11000,
+      "end_ms": 14000,
+      "mode": "automatic",
+      "candidates": [
+        {
+          "pose": "lower",
+          "rect": [
+            0.095,
+            0.775,
+            0.905,
+            0.85
+          ],
+          "conflicts": [],
+          "outside": false
+        },
+        {
+          "pose": "upper",
+          "rect": [
+            0.095,
+            0.075,
+            0.905,
+            0.15
+          ],
+          "conflicts": [],
+          "outside": false
+        }
+      ],
+      "status": "placed",
+      "pose": "lower",
+      "reason": null
+    },
+    {
+      "number": 6,
+      "id": "settle",
+      "start_ms": 14000,
+      "end_ms": 16000,
+      "mode": "automatic",
+      "candidates": [
+        {
+          "pose": "lower",
+          "rect": [
+            0.095,
+            0.775,
+            0.905,
+            0.85
+          ],
+          "conflicts": [],
+          "outside": false
+        },
+        {
+          "pose": "upper",
+          "rect": [
+            0.095,
+            0.075,
+            0.905,
+            0.15
+          ],
+          "conflicts": [],
+          "outside": false
+        }
+      ],
+      "status": "placed",
+      "pose": "lower",
+      "reason": null
+    }
+  ]
+}

@@ -61,22 +61,26 @@ def boundary(d, method):
 
 def distributions(d, method):
     """For every K, count complete orders by the number of tickets read."""
-    region = boundary(d, method)
-    by_k = [[0] * (d.n + 1) for _ in range(d.n + 1)]
+    return first_hits(d.n, boundary(d, method))
+
+
+def first_hits(n, region):
+    """Count complete orders given a fixed set of pre-census stopping states."""
+    by_k = [[0] * (n + 1) for _ in range(n + 1)]
     live = Counter({0: 1})
-    for t in range(1, d.n + 1):
+    for t in range(1, n + 1):
         branches = Counter()
         for s, prefixes in live.items():
             branches[s] += prefixes
             branches[s + 1] += prefixes
         live = Counter()
         for s, prefixes in branches.items():
-            if t == d.n or (t, s) in region:
-                for remaining_blue in range(d.n - t + 1):
-                    by_k[s + remaining_blue][t] += prefixes * comb(d.n - t, remaining_blue)
+            if t == n or (t, s) in region:
+                for remaining_blue in range(n - t + 1):
+                    by_k[s + remaining_blue][t] += prefixes * comb(n - t, remaining_blue)
             else:
                 live[s] = prefixes
-    if any(sum(row) != comb(d.n, k) for k, row in enumerate(by_k)):
+    if any(sum(row) != comb(n, k) for k, row in enumerate(by_k)):
         raise ArithmeticError("First-hit counts do not partition all orders")
     return tuple(tuple(row) for row in by_k)
 

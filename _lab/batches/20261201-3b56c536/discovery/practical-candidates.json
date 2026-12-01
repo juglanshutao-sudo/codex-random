@@ -1,0 +1,259 @@
+{
+  "research_date_utc": "2026-12-01",
+  "status": "Selected candidate research only. No development, claims, or remote actions.",
+  "candidates": [
+    {
+      "slug": "plural-bridge",
+      "title": "Plural Bridge",
+      "audience": "Release engineers and translators maintaining gettext PO catalogs across a language-rule or dependency upgrade.",
+      "purpose": "Determine which existing translations still select the same text after a Plural-Forms header change, and generate a review queue with example counts for the others.",
+      "main_user_action": "Compare the catalog against a proposed header, inspect counterexamples, and export a proposed catalog and reviewer worksheet.",
+      "core_mechanism": "Parse a restricted GNU plural-expression grammar, derive a finite proof domain from raw-count thresholds and the least common multiple of literal modulo divisors, and build the old-index/new-index relation with the smallest count witnessing every reachable pair. In each entry, carry identical non-fuzzy source translations across the relation only when the target has a single distinct candidate value; flag split classes for linguistic review.",
+      "inputs_outputs": "Old UTF-8 PO and new Plural-Forms declaration → coverage matrix and proof bounds, conflict rows keyed by context and msgid, candidate PO with unresolved entries marked fuzzy, optional JSON. Untouched singular entries and source metadata round-trip.",
+      "hard_parts": [
+        "Prove the periodic tail for the accepted expression grammar, including boundaries at raw thresholds; apply a period/resource cap and report unproved rules rather than projecting a finite sample.",
+        "Map all reachable old strings to each new slot per context. Case splits can preserve runtime strings and still warrant a translator decision. Preserve translator flags, multiline strings, empty values and obsolete entries."
+      ],
+      "uncertainty": "A proof of index/string preservation cannot establish grammatical appropriateness after a language-rule change. Catalogs using unsupported arithmetic, placeholders or plural expressions need explicit handling.",
+      "acceptance": "For old `plural=(n != 1)` and new `plural=(n == 1 ? 1 : 0)`, swap slots, demonstrate identical lookups for n=0,1,2,101 and verify the symbolic proof. For old `n != 1` and new `(n % 10 == 1 ? 0 : 1)`, new slot 0 has witnesses 1 and 11 with different old strings, so emit both as a conflict. An unsupported expression containing variable-by-variable multiplication receives no universal claim. Reopen candidate PO with an independent reader and verify contexts/flags survive.",
+      "conditions": "Integer counts ≥0, GNU-style UTF-8 PO, documented grammar of Boolean conditions over n and n % positive literals plus integer result branches, with capped period. If the proof cannot complete, the output is a diagnostic.",
+      "value": "Converts an upgrade regression that can hide behind fully populated plural slots into exact failing counts and a catalog the translator can review.",
+      "differentiation": "The existing PEG revision project finds grammar acceptance changes in test strings. This product audits real catalogs, evaluates number selections for all supported counts, and produces per-message translation decisions. Weblate's documented completeness check and Babel's catalog API are complementary.",
+      "alternatives": [
+        "Enumerate counts to 1,000 as a diagnostic. Fast but misses rules with distant exceptions.",
+        "Run a PO linter and rely on locale defaults. Convenient baseline, insufficient for a catalog carrying an explicit older rule."
+      ],
+      "evidence": [
+        {
+          "title": "Django ticket #30439, translation issues after upgrade",
+          "url": "https://code.djangoproject.com/ticket/30439",
+          "accessed_utc": "2026-12-01",
+          "observation": "Maintainers and translators describe plural formulas from Django and third-party catalogs diverging, with Czech and Polish examples and several categories of runtime failure.",
+          "limitation": "A specific resolved incident, useful evidence of failure mode rather than frequency."
+        },
+        {
+          "title": "GNU gettext, Additional functions for plural forms",
+          "url": "https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html",
+          "accessed_utc": "2026-12-01",
+          "observation": "Plural-Forms declares the number of plural slots and an executable number-to-index rule. The examples include modulo tests and exceptional integer values.",
+          "limitation": "The GNU format accepts more expressions than a bounded-period proof subset should promise to support."
+        },
+        {
+          "title": "Babel, Messages and Catalogs",
+          "url": "https://babel.pocoo.org/en/stable/api/messages/catalog.html",
+          "accessed_utc": "2026-12-01",
+          "observation": "Babel exposes plural expressions and number of forms for catalogs, with locale-dependent examples. Its reader/model provides an independent output check.",
+          "limitation": "Babel's locale defaults do not prove compatibility for an application's custom old header."
+        },
+        {
+          "title": "Weblate translation checks",
+          "url": "https://docs.weblate.org/en/latest/user/checks.html",
+          "accessed_utc": "2026-12-01",
+          "observation": "Weblate checks whether translators filled all plural forms and explains that missing variants can display blank. This provides a useful baseline for completeness checks.",
+          "limitation": "Populated variants can still select different strings after changing an expression. This page documents checks, not incidence."
+        }
+      ]
+    },
+    {
+      "slug": "calframe-match",
+      "title": "Calibration Frame Coverage",
+      "audience": "Astrophotographers and observatory technicians preparing mixed-session FITS files for image reduction.",
+      "purpose": "Identify lights missing compatible master darks/flats before a reduction run and enumerate the specific missing calibration combinations to obtain.",
+      "main_user_action": "Scan a light-frame directory and master library with an explicit camera profile, then inspect a per-light assignment plus the smallest deduplicated acquisition list for uncovered groups.",
+      "core_mechanism": "Extract primary-image FITS header metadata; evaluate type-specific predicates for detector, binning, dimensions, gain, offset, filter, exposure and detector-temperature tolerances. Separate known mismatches from missing metadata. Aggregate unsatisfied groups and rank compatible masters by explicitly reported distance with ties retained.",
+      "inputs_outputs": "FITS light and master files plus JSON profile of header aliases, filter normalization and tolerances → per-light machine-readable assignments and reasons for rejecting near candidates, grouped missing masters, and a human-readable readiness report.",
+      "hard_parts": [
+        "Normalize camera-specific cards, including quoted values, numeric units and aliases; classify absent or conflicting header values as unknown rather than treating them as wildcards.",
+        "Differentiate dark-specific exposure/temperature tests and flat-specific filter/optical-configuration tests. Make groups reproducible when masters tie or tuples appear across nights."
+      ],
+      "uncertainty": "Header agreement cannot reveal a moved dust mote, changed optical train without a header tag, or damaged pixels. Bias subtraction and dark scaling depend on detector behavior; target initial mode is exact/tolerance matching of already-created masters.",
+      "acceptance": "Use actual FITS-formatted test files with two lights (R/60 s and B/120 s), an R flat, 60 s compatible dark, a 120 s dark at the wrong detector temperature, and a B flat with an unknown binning field. Expect complete coverage for R, an unknown B-flat candidate, and an explicit dark-temperature mismatch for B. Duplicate B lights must not duplicate the shopping list. Replace the two bad masters with compatible versions: all lights become ready, with input file hashes identical. Repeat with equally compatible darks to demonstrate reported ties.",
+      "conditions": "Conventional two-dimensional primary-image FITS inputs, one camera profile and declared units. Consume prebuilt masters. Temperatures, filter matching and unknown-field policies are visible in the report.",
+      "value": "Lets operators see which missing masters affect the most lights before losing observing time or running a large reduction. The real references contain both manual decision examples and a prior diagnostic feature request fulfilled in ASTAP.",
+      "differentiation": "ASTAP already offers many compatibility rules. The proposed product's narrower benefit is a portable whole-session readiness manifest and deduplicated reshoot list. It operates on image frame attributes and acquisition choices; the registry's EpochWeave joins seismic waveforms against calibration epochs.",
+      "alternatives": [
+        "Use ASTAP's built-in classifications inside the stacking session. A strong option when that is the operator's only reduction pipeline.",
+        "Group solely by filenames and directory. Easier to configure but loses evidence when multiple cameras or naming schemes share a folder."
+      ],
+      "evidence": [
+        {
+          "title": "Astropy CCD Reduction Guide, Calibrate dark images",
+          "url": "https://www.astropy.org/ccd-reduction-and-photometry-guide/v/2.0.1/notebooks/03-05-Calibrate-dark-images.html",
+          "accessed_utc": "2026-12-01",
+          "observation": "The worked notebook compares the available dark exposure times to lights/flats, deciding that 70.011 s and 70.0 s are close enough for this dataset.",
+          "limitation": "The numerical tolerance in this example is an acquisition-specific judgment."
+        },
+        {
+          "title": "Siril 1.4 calibration guide",
+          "url": "https://siril.readthedocs.io/en/stable/preprocessing/calibration.html",
+          "accessed_utc": "2026-12-01",
+          "observation": "Siril requires master bias, dark and flat inputs for its sequence workflow, describes temperature-sensitive dark current and shows contrasting approaches to dark optimization.",
+          "limitation": "Detector-dependent scaling can change whether a master is acceptable."
+        },
+        {
+          "title": "ASTAP stacking and calibration manual",
+          "url": "https://www.hnsky.org/astap.htm",
+          "accessed_utc": "2026-12-01",
+          "observation": "The manual describes selecting darks by exposure/temperature, flats by filter, rejecting mismatched dimensions, and using nearest date among compatible darks.",
+          "limitation": "Substantial incumbent feature overlap; the proposed feature must earn its value in cross-session planning."
+        },
+        {
+          "title": "ASTAP project history, 2023-07-28",
+          "url": "https://www.hnsky.org/history_astap.htm",
+          "accessed_utc": "2026-12-01",
+          "observation": "The project records the addition of an issue column explaining incompatibilities between lights and darks/flats.",
+          "limitation": "A shipping feature documents demand within this software and cannot quantify broader market demand."
+        },
+        {
+          "title": "ccdproc 2.5.0, ImageFileCollection",
+          "url": "https://ccdproc.readthedocs.io/en/2.5.0/api/ccdproc.ImageFileCollection.html",
+          "accessed_utc": "2026-12-01",
+          "observation": "The API can select by FITS keywords and the examples retrieve red light frames. It supplies a practical baseline for header inventory.",
+          "limitation": "Filtering provides building blocks; operators still choose the calibration policy."
+        }
+      ]
+    },
+    {
+      "slug": "caption-clearance",
+      "title": "Caption Clearance",
+      "audience": "Caption editors preparing instructional or broadcast-derived videos with name straps, diagrams, or essential on-screen text.",
+      "purpose": "Place WebVTT cues around editor-marked visual content and identify intervals where no supported position works.",
+      "main_user_action": "Supply a timed protected-region track, preview pose choices for conflicting cues, and export a revised WebVTT track plus an exception report for human review.",
+      "core_mechanism": "Intersect cue and protected-box time intervals first, then compute overlap for a finite set of caption rectangles at each cue. Solve a minimum-cost placement path for preferred position and reading continuity, with hard forbidden intersections and explicit fallback diagnostics for fully blocked cues. An optional user-locked cue occupies its own rectangle.",
+      "inputs_outputs": "WebVTT plus normalized rectangles with start/end, label, and viewport/caption geometry profile → a WebVTT with placement settings and a report containing decision coordinates, conflict time ranges and labels. Dialogue, cue IDs, timestamps, voice spans and unaffected settings survive.",
+      "hard_parts": [
+        "Solve interacting placements including simultaneous cues and graphics that change mid-cue. Retain a full-interval certificate, with watchlisted cues where no constant position clears the interval.",
+        "Preserve author-supplied WebVTT settings and unsupported region/vertical layout explicitly. Distinguish the geometry profile's prediction from device-dependent player rendering."
+      ],
+      "uncertainty": "Subtitle footprint depends on font, wrapping, custom CSS and viewer preferences. Annotations require editor work. A geometry report can support measured tests on named rendering profiles, not a blanket accessibility or broadcast-compliance claim.",
+      "acceptance": "Over 0–4 s mark a bottom-third name graphic, 4–8 s a top chart and 8–10 s the entire viewport. For single-line cues spanning those exact intervals, place the first two in a zero-intersection location, list the third as unresolved and identify the blocked interval. A 3–5 s cue with only top/bottom candidates must report no constant placement if both become blocked during its lifetime. Include simultaneous cues, touching time endpoints and a positioned voice-tagged cue. Diff input/output for exact text/ID/timing preservation; compare geometry predictions to a screenshot in one explicitly chosen renderer before making a placement claim.",
+      "conditions": "User-drawn time-bounded regions in normalized viewport coordinates; explicit horizontal WebVTT profile, discrete candidate positions and cue-size assumptions. Required inputs are feasible before film distribution; source video and automated face detection are unnecessary.",
+      "value": "Reduces hand-positioning of repeated lower-third conflicts while preserving review for fully occupied frames and multi-speaker cases.",
+      "differentiation": "The registered `cut-audit` validates edit lists and `cutback-room` concerns media edits. Caption Clearance handles subtitle spatial occlusion and leaves the timeline untouched. The FCC order and DCMP guidelines provide the problem statement, WebVTT the interchange model.",
+      "alternatives": [
+        "Run a manual placement pass cue by cue in Subtitle Edit or Kdenlive; the editor can use visual cues beyond explicit boxes.",
+        "Always put subtitles along the top when a lower third appears. Works for a single band, fails with full-screen slides, overlapping speakers or a changing protected area."
+      ],
+      "evidence": [
+        {
+          "title": "DCMP Captioning Key, Text",
+          "url": "https://dcmp.org/learn/597-captioning-key---text",
+          "accessed_utc": "2026-12-01",
+          "observation": "Guidance directs editors to move captions when they cover essential graphics, names, or faces and describes using alternate areas when top and bottom conflict.",
+          "limitation": "Editorial guidance leaves room for human judgment."
+        },
+        {
+          "title": "FCC 14-12, Closed Captioning of Video Programming, 2014",
+          "url": "https://docs.fcc.gov/public/attachments/fcc-14-12a1.pdf",
+          "accessed_utc": "2026-12-01",
+          "observation": "The order records actual viewer complaints about captions obscuring lips, faces and information such as TV listings, and discusses placement quality.",
+          "limitation": "US broadcast context. Use the documented complaints as user evidence, not a cross-jurisdictional compliance guarantee."
+        },
+        {
+          "title": "WebVTT W3C Candidate Recommendation Draft, 2026-05-20",
+          "url": "https://www.w3.org/TR/2026/CRD-webvtt1-20260520/",
+          "accessed_utc": "2026-12-01",
+          "observation": "WebVTT describes cue box placement, line/position/size and rendering behavior, and recognizes that user agents may allow viewers to override positions.",
+          "limitation": "A candidate recommendation draft; native players and individual settings can yield differing geometry."
+        },
+        {
+          "title": "Subtitle Edit, WebVTT reference",
+          "url": "https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/reference/webvtt.md",
+          "accessed_utc": "2026-12-01",
+          "observation": "The tool documents VTT line and position controls and their interoperability with subtitle authoring workflows.",
+          "limitation": "Shows existing authoring support. Does not quantify the savings from annotation or batch placement."
+        },
+        {
+          "title": "DCMP, The Closed Captioning Process",
+          "url": "https://dcmp.org/learn/29-the-closed-captioning-process",
+          "accessed_utc": "2026-12-01",
+          "observation": "The process guide describes the editorial step of moving captions during timecoding, checking that essential material stays visible while identifying speakers.",
+          "limitation": "Documents labor, without an estimate of time spent per production."
+        }
+      ]
+    },
+    {
+      "slug": "batch-balance",
+      "title": "Batch Balance",
+      "audience": "Bookkeepers and finance operations staff who compare bank deposits to signed postings exported by a ledger or payment processor.",
+      "purpose": "Find exact single- and multiple-posting explanations of statement lines, and flag competing assignments with witnesses before an operator records a reconciliation.",
+      "main_user_action": "Load two CSV exports, set currency precision/date window/group size, apply any known locks, and review unique matches, alternatives, and residuals.",
+      "core_mechanism": "Normalize signed fixed-point amounts and partition by account/currency/date eligibility. Enumerate bounded subset sums and construct connected conflict components using posting IDs. Solve an exact disjoint allocation maximizing matched statement count, reporting uniqueness across all optimal solutions by re-solving with an alternative forced. Emit two witnesses whenever an ambiguity exists and incomplete when search budgets run out.",
+      "inputs_outputs": "Bank/ledger CSV with stable ID, date, amount, account and currency, optional pinned matches → JSON and CSV containing statement-to-posting links, competing allocations, unused rows, date evidence, exact sums, and completeness status.",
+      "hard_parts": [
+        "Prevent the same posting from explaining two statement lines, preserve negative fees as signed values, and distinguish identical amounts on genuine separate postings.",
+        "Avoid exponential enumeration presenting a false unique answer. Bound group size and component search, track exhausted regions, and produce auditable ambiguity witnesses."
+      ],
+      "uncertainty": "A mathematically unique allocation within the supplied rows and bounds can still be an accounting coincidence. Data exports vary in amount sign, currency scale, reference quality, and settlement delays.",
+      "acceptance": "With bank A=100.00 and B=60.00 and ledger IDs x=60.00,y=40.00,z=100.00 (same currency/date), only the global full-cardinality solution A→z,B→x survives, though A alone also fits x+y. Add w=60.00 and verify ambiguity has two disjoint witness assignments. Separate a 100.50 + (−0.50) net deposit case. Row order must not alter canonical output. A capped search says incomplete, cross-account/currency pairs are ineligible, and locked conflicting IDs get a diagnostic.",
+      "conditions": "Single account/currency per match, fixed-point amounts with configured decimal scale, one-to-many signed postings, configurable date window and group limit. Output is a proposed reconciliation and does not post to accounts.",
+      "value": "Shows why a plausible greedy match would consume an item required elsewhere, helping a reviewer separate genuine ambiguity from missing deposits.",
+      "differentiation": "Documented enterprise and desktop matching solutions are strong incumbents. The proposed portable read-only tool supplies explicit competing whole-component allocations and budget-aware proof status for CSV exports; the registry's Vintage Ledger concerns provenance of revised economic statistics.",
+      "alternatives": [
+        "Greedy oldest/closest-date assignment. Easy to explain locally; the A/B fixture shows it can miss a complete reconciliation.",
+        "Use the accounting system's existing manual match picker. Effective inside that installation, but may require imports and manual combinatorial review."
+      ],
+      "evidence": [
+        {
+          "title": "GnuCash 5 manual, Importing Transactions from Files",
+          "url": "https://www.gnucash.org/docs/v5/C/gnucash-manual/trans-import.html",
+          "accessed_utc": "2026-12-01",
+          "observation": "The Match Picker presents multiple existing candidate transactions, confidence and a recommended row, and allows an operator to override it.",
+          "limitation": "Documents import-time candidate review, not the proposed global optimization."
+        },
+        {
+          "title": "Microsoft Dynamics 365 Finance, Set up bank reconciliation matching rules",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/finance/cash-bank-management/set-up-bank-reconciliation-matching-rules",
+          "accessed_utc": "2026-12-01",
+          "observation": "The documented default selects the first matching bank document; a setting requires manual review when several match on amount.",
+          "limitation": "Specific Dynamics behavior, not evidence that every incumbent resolves ties this way."
+        },
+        {
+          "title": "Adyen, Batch-level reconciliation",
+          "url": "https://docs.adyen.com/reporting/settlement-reconciliation/batch-level/",
+          "accessed_utc": "2026-12-01",
+          "observation": "An actual settlement workflow compares batch information with the bank statement, calculates net payments/fees and checks separate acquirers or unsettled weekend transactions when numbers differ.",
+          "limitation": "Reference-rich merchant settlements may usually be reconciled by direct ID and should use those links when present."
+        },
+        {
+          "title": "Microsoft Business Central, Match Bank Rec. Lines",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/codeunit/microsoft.bank.reconciliation.match-bank-rec.-lines",
+          "accessed_utc": "2026-12-01",
+          "observation": "Its application API documents one-to-many/many-to-one relationships and date/amount/text criteria, confirming this is a shipping workflow.",
+          "limitation": "It is an API description and does not characterize the provider's global search strategy."
+        },
+        {
+          "title": "hledger, Import command",
+          "url": "https://github.com/hledgerorg/hledger/blob/main/hledger/Hledger/Cli/Commands/Import.md",
+          "accessed_utc": "2026-12-01",
+          "observation": "The importer documents overlapping bank CSV exports, import state, manual fixups and post-import balance reconciliation.",
+          "limitation": "Overlap detection is an upstream concern; actual IDs and provenance need a declared input contract."
+        }
+      ]
+    }
+  ],
+  "declined_alternatives": [
+    {
+      "slug": "service-day-delta",
+      "title": "GTFS service-day change review",
+      "action": "Compare route-level departures on a named service day after resolving calendar exceptions and times beyond 24 hours.",
+      "sources": [
+        "https://gtfs.org/documentation/schedule/reference/",
+        "https://www.transit.land/data/feeds/archive",
+        "https://diff.gtfs.jp/"
+      ],
+      "decision": "Existing registry work already uses GTFS timetable reasoning and a direct external semantic-diff competitor covers feed-version changes. Prefer a different problem in this batch."
+    },
+    {
+      "slug": "folio-constraints",
+      "title": "Booklet signature planning",
+      "action": "Choose folio signature boundaries and blank placement under recto and sheet-count constraints.",
+      "sources": [
+        "https://momijizukamori.github.io/bookbinder-js/",
+        "https://helpx.adobe.com/indesign/desktop/print/print-booklets/booklet-types.html",
+        "https://www.reddit.com/r/bookbinding/comments/1ff6cdg/"
+      ],
+      "decision": "Existing gather-proof and EmbossFold registration covers sheet imposition and duplex pagination. The additional constraint optimization would still share too much of the main action."
+    }
+  ]
+}

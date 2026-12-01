@@ -1,6 +1,6 @@
 # Sample provenance
 
-workshop.tmx is an original demonstration catalog of maintenance instructions. phrase.json and fuzzy.tsv are outputs produced from that catalog.
+workshop.tmx and captions.tmx are original demonstration catalogs of maintenance instructions and embedded captions. subflows.json was generated from captions.tmx. phrase.json and fuzzy.tsv are outputs produced from that catalog.
 
 CG6400-cs.tmx is an unchanged copy of the English–Czech LibreOffice Calc Guide translation memory maintained in the LibreOffice documentation project's OmegaT repository. The document credits the LibreOffice documentation contributors and offers reuse under GNU GPL v3 or later or Creative Commons Attribution 4.0 or later. This copy is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source file is identified by its upstream commit and digest below.
 

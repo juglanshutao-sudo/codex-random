@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "source_commit": "36bfbe02b95d71303c9b3cf0722eaac99f820d70",
+  "scope": "该提交中每个根级项目目录的 README.md。机制摘要用于选题查重，项目运行状态须另查对应版本的验收材料。",
+  "root_readme_blob": "e972a8aabb2547adc41e30eae16c33c502612f5d",
+  "coverage": {
+    "project_directories": 63,
+    "project_readmes": 63,
+    "root_readme_listed_projects": 27,
+    "root_readme_unlisted_projects": 36
+  },
+  "root_readme_entries": [
+    {
+      "label": "异重印局 · Oddmark",
+      "directory": "oddmark-inquest",
+      "description": "自行分配两只秤盘，用三次称量从十二枚铜印中辨出唯一的异印及其轻重，并导出推理案卷。下载项目内的 `index.html` 即可体验。",
+      "line": 59
+    },
+    {
+      "label": "潮间检索簿 · Intertidal Key",
+      "directory": "tidepool-key",
+      "description": "观察六幅潮池版画，用可见特征鉴定标本；替换特征后，重新生成并打印二歧检索表。下载项目内的 `index.html` 即可体验。",
+      "line": 61
+    },
+    {
+      "label": "透物室 · Section Room",
+      "directory": "section-room",
+      "description": "采集不同角度的投影，重建鹦鹉螺、玛瑙或莲蓬的切面。下载项目内的 `index.html` 即可离线体验。",
+      "line": 63
+    },
+    {
+      "label": "褶页 · Foldroom",
+      "directory": "foldroom",
+      "description": "把八页文字和插画拼成一张能剪折成书的 A4 纸。下载项目内的 `index.html` 开始编辑，或直接打印《夜蛾来信》样刊。",
+      "line": 65
+    },
+    {
+      "label": "转瞬印社 · Spindle Atlas",
+      "directory": "spindle-atlas",
+      "description": "把十二个动物姿态排成诡盘，试出顺行、倒放与定格，再导出 A4 纸盘。下载项目内的 `index.html` 开始排片，或直接打印水母样张。",
+      "line": 67
+    },
+    {
+      "label": "分水岭图志 · Divide Atlas",
+      "directory": "divide-atlas",
+      "description": "在三幅合成山地上落雨，削低山口，看同一个落点何时改投另一条河。下载项目内的 `index.html`，或在项目目录运行 `python -m http.server 8000 --bind 127.0.0.1` 体验。",
+      "line": 69
+    },
+    {
+      "label": "虫灯夜班 · Moth Census",
+      "directory": "moth-census",
+      "description": "根据翅纹辨认两夜里重逢的飞蛾，用自己的登记估算种群，再与模拟真值核对。下载项目内的 `index.html`，用浏览器打开即可开始。",
+      "line": 71
+    },
+    {
+      "label": "岔页 · Forkbook",
+      "directory": "forkbook",
+      "description": "试玩《街角寻鸟》的三个结局，改写选择、检查被困的路线，再把可跳页的故事印成口袋书。下载项目内的 `index.html` 即可体验。",
+      "line": 73
+    },
+    {
+      "label": "枝问 · Forkleaf",
+      "directory": "forkleaf-key",
+      "description": "你向馆员提问，馆员每次保留最难区分的图版。试着用三问迫出唯一答案，也可改表挑战或导出完整检索路径。下载项目内的 `index.html` 即可体验。",
+      "line": 75
+    },
+    {
+      "label": "嵌色账簿 · Tessera Ledger",
+      "directory": "tessera-ledger",
+      "description": "把图像编成十色马赛克，按手边的色砖库存重新配色，导出逐格施工图与实际用料表。下载项目内的 ZIP，解压后打开 `index.html` 即可体验。",
+      "line": 77
+    },
+    {
+      "label": "窄幅 · Narrowframe",
+      "directory": "narrowframe",
+      "description": "给照片里的主体涂上保护标记，比较低能量切缝重构与中心裁切，导出指定宽度的 PNG。下载项目内的 `index.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 体验。",
+      "line": 79
+    },
+    {
+      "label": "悬衡 · Counterpoise",
+      "directory": "counterpoise",
+      "description": "移动悬点、交换吊片，调平三件原创悬挂雕塑，把当前造型与受力读数导出为 SVG 图版。下载项目内的 `index.html`，或在其目录运行 `python3 -m http.server 3000 --bind 127.0.0.1` 体验。",
+      "line": 81
+    },
+    {
+      "label": "回线印务所 · Roulette Press",
+      "directory": "roulette-press",
+      "description": "转动齿轮描出闭合纹样，叠印不同齿比与墨色，导出自己的矢量版画。下载项目内的 `index.html` 即可离线制版。",
+      "line": 83
+    },
+    {
+      "label": "回声测绘室 · Roomtone",
+      "directory": "roomtone-lab",
+      "description": "摆放声源与听者，比较同一记拍手在软毡、木板和石墙间的回声，导出 WAV。下载项目内的 `Roomtone.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 开始。",
+      "line": 85
+    },
+    {
+      "label": "旋坯 · Kiln Profile",
+      "directory": "kiln-profile",
+      "description": "拖动陶坯轮廓，观察同一杯水在罐、瓶、钵里的深度，导出 1:1 的 A4 截面图。下载项目内的 `index.html` 即可体验。",
+      "line": 87
+    },
+    {
+      "label": "听尺 · Echo Survey",
+      "directory": "echo-survey",
+      "description": "比较仪器从原点东移、北移一米后的匿名回声，把四个峰归给对应墙面，复原并导出带尺寸的房间图纸。下载项目内的 `index.html` 即可体验。",
+      "line": 89
+    },
+    {
+      "label": "缺行谱 · Lacuna",
+      "directory": "oddweight-archive",
+      "description": "改写天平称量谱，让任意一行读数丢失后仍能辨认全部异常，导出可独立使用的译码表。下载项目内的 `index.html`，从「三枚校样」开始。",
+      "line": 91
+    },
+    {
+      "label": "晚刹 · Late Apex",
+      "directory": "late-apex",
+      "description": "拖动六个弯道控制点，让自己的走线和参考车影同场跑一圈，比较更短的路与更快的弯，并留下每条赛道的个人最佳。",
+      "line": 93
+    },
+    {
+      "label": "浮墨 · Float Ink",
+      "directory": "float-ink",
+      "description": "把颜料滴入水槽，用针或七齿梳牵动原有色带，再把这一槽纹样揭成 1800 × 1200 的环衬纸。下载项目内的 `index.html` 即可离线体验。",
+      "line": 95
+    },
+    {
+      "label": "鲸跃机 · Whale Lift",
+      "directory": "whale-lift",
+      "description": "拖动八个升程节点，为纸鲸编一圈浮沉，看凸轮实际托起多高，再导出可按 1∶1 打印的纸样。下载项目内的 `index.html` 即可离线试转。",
+      "line": 97
+    },
+    {
+      "label": "引线 · Threadprint",
+      "directory": "threadprint",
+      "description": "把底稿算成一根不断开的绕线，回放月神蛾双翼成形的过程，导出可打印的等大钉位图和逐段绕线谱。",
+      "line": 99
+    },
+    {
+      "label": "弯心 · 雁岭能量赛",
+      "directory": "apex-line",
+      "description": "在八个赛段分配电助力，让车带着 400 kJ 余量冲线，再和全部 6,561 种策略中的最快合格解比较。下载项目内的 `index.html` 即可离线体验。",
+      "line": 101
+    },
+    {
+      "label": "偏光室 · Polar Room",
+      "directory": "polar-room",
+      "description": "转动检偏片，看透明薄膜拼成的晶簇、银杏和蝶翼显出干涉色；移动叠层，导出当前光学图版。下载项目内的 `index.html` 即可体验。",
+      "line": 103
+    },
+    {
+      "label": "落音 · Drop Score",
+      "directory": "drop-score",
+      "description": "移动斜放的音条，让小球每一次反弹都成为乐句中的一击，再把自己的谱面导出为 WAV。下载项目内的 `index.html` 即可体验。",
+      "line": 105
+    },
+    {
+      "label": "借星 · Flyby",
+      "directory": "gravity-post",
+      "description": "改变入射偏距与余速，用同一颗行星为探测器加速或减速，在两个参考系中回放飞越，带走逐点轨迹 CSV。",
+      "line": 107
+    },
+    {
+      "label": "封钉续绕台 · 弦像",
+      "directory": "threadform",
+      "description": "钉线画绕到半途，五枚钉位封闭。保住已绕的线和原工单的步次，逐处核对替代落钉，导出修订谱。",
+      "line": 109
+    },
+    {
+      "label": "同岁线 · Ring Register",
+      "directory": "sapwood-register",
+      "description": "点选木材截面上的窄轮，移动参照年表，为三份模拟木样找出生长年代，并导出附逐年毫米读数的 SVG 观测记录。下载项目内的 `index.html` 即可离线使用。",
+      "line": 111
+    }
+  ],
+  "projects": [
+    {
+      "directory": "afterimage-darkroom",
+      "title": "余像暗房 · Afterimage",
+      "topic": "影像与制版",
+      "mechanism": "用分档试条挑选曝光，再用遮光和加光笔刷修整黑白相纸的局部影调。",
+      "readme": "afterimage-darkroom/README.md",
+      "readme_blob": "b62c5e762d1ff070227383c5b367cd98ca8face2",
+      "root_readme_line": null
+    },
+    {
+      "directory": "apex-line",
+      "title": "弯心 · 雁岭能量赛",
+      "topic": "交通与调度",
+      "mechanism": "给八段赛道分配电助力，在冲线剩余电量约束下比较圈时，并用穷举结果核对策略。",
+      "readme": "apex-line/README.md",
+      "readme_blob": "254f3f19f9587c300793527382bcfd106bdf277e",
+      "root_readme_line": 101
+    },
+    {
+      "directory": "chladni-sand-lab",
+      "title": "鸣砂实验台",
+      "topic": "物理与观测",
+      "mechanism": "调节金属板驱动频率，观察模拟砂粒沿克拉尼振型的节线聚集。",
+      "readme": "chladni-sand-lab/README.md",
+      "readme_blob": "90f3807bb16b41fa3ca3e565428d5690a7eec3f5",
+      "root_readme_line": null
+    },
+    {
+      "directory": "counterpoise",
+      "title": "悬衡 · Counterpoise",
+      "topic": "物理与观测",
+      "mechanism": "移动悬点或交换吊片，让载荷变化沿多层横杆传递，再根据倾角调平雕塑。",
+      "readme": "counterpoise/README.md",
+      "readme_blob": "d142cdf5082be26943b33b6908d86b9d27a20543",
+      "root_readme_line": 81
+    },
+    {
+      "directory": "crossing-lines",
+      "title": "交会线 · Crossing Lines",
+      "topic": "交通与调度",
+      "mechanism": "在列车运行图上调整各站停车时间，消解单线区间的迎面冲突并满足收车时限。",
+      "readme": "crossing-lines/README.md",
+      "readme_blob": "10d2a9bf6bbb7536d51d32f7b77723ecfd9e5e13",
+      "root_readme_line": null
+    },
+    {
+      "directory": "cutback-room",
+      "title": "倒片室 · Cutback Room",
+      "topic": "叙事与动画",
+      "mechanism": "依据场记为五格底片排序，将两段录音配回相应事件，再播放整段场景。",
+      "readme": "cutback-room/README.md",
+      "readme_blob": "529b7e0be1af488d0b6923e1df94706d48bdbd78",
+      "root_readme_line": null
+    },
+    {
+      "directory": "divide-atlas",
+      "title": "分水岭图志 · Divide Atlas",
+      "topic": "物理与观测",
+      "mechanism": "固定降雨点、下切山口，对比水流路径、汇入河流与集水面积。",
+      "readme": "divide-atlas/README.md",
+      "readme_blob": "532c9eabdc0689dd178745ab86a80d8728456dcf",
+      "root_readme_line": 69
+    },
+    {
+      "directory": "drop-score",
+      "title": "落音 · Drop Score",
+      "topic": "声音与音乐",
+      "mechanism": "移动斜音条，改变小球弹跳的碰撞顺序与时刻，以碰撞触发音符并导出乐句。",
+      "readme": "drop-score/README.md",
+      "readme_blob": "0d5c691342d175f8b845bd97566b3e593272003f",
+      "root_readme_line": 105
+    },
+    {
+      "directory": "echo-survey",
+      "title": "听尺 · Echo Survey",
+      "topic": "物理与观测",
+      "mechanism": "比较多个已知测点的匿名回声到达时间，为峰值指派墙面，反推出房间尺寸。",
+      "readme": "echo-survey/README.md",
+      "readme_blob": "929e18d8fb93adba3e6ecd73feea08d1ad2d7881",
+      "root_readme_line": 89
+    },
+    {
+      "directory": "float-ink",
+      "title": "浮墨 · Float Ink",
+      "topic": "影像与制版",
+      "mechanism": "依次滴入颜料使已有色带向外移动，再用针或多齿梳拖动水纹，输出水拓图。",
+      "readme": "float-ink/README.md",
+      "readme_blob": "cbfd937981548d2727dd0e630265b76ee649b421",
+      "root_readme_line": 95
+    },
+    {
+      "directory": "foldroom",
+      "title": "褶页 Foldroom",
+      "topic": "纸艺与工艺",
+      "mechanism": "编辑八页图文，按折页方向拼版为一张可打印、单刀剪折的 A4 小志。",
+      "readme": "foldroom/README.md",
+      "readme_blob": "df941a0387cc3f3c2c8e0df23042ee30e1a3e53b",
+      "root_readme_line": 65
+    },
+    {
+      "directory": "forkbook",
+      "title": "岔页 · Forkbook",
+      "topic": "叙事与动画",
+      "mechanism": "编辑八页分岔故事的跳转选择，试读不同结局、检查受困路线，打印含页码的小书。",
+      "readme": "forkbook/README.md",
+      "readme_blob": "96070df60a163b9f2959cf00a9e20dff7f519375",
+      "root_readme_line": 73
+    },
+    {
+      "directory": "forkleaf-key",
+      "title": "枝问 · Forkleaf",
+      "topic": "观察与推理",
+      "mechanism": "询问植物特征，由馆员保留仍符合历史回答且最难区分的分组，生成检索路径。",
+      "readme": "forkleaf-key/README.md",
+      "readme_blob": "bac0ff17a282ffaccbfb72145271f02965c286c5",
+      "root_readme_line": 75
+    },
+    {
+      "directory": "gravity-post",
+      "title": "借星 · Flyby",
+      "topic": "物理与观测",
+      "mechanism": "调整探测器入射偏距与余速，在行星和日心参考系中对比飞越前后的速度。",
+      "readme": "gravity-post/README.md",
+      "readme_blob": "0578ff96a6b8963782b89a79940f1c8b7b71e4b1",
+      "root_readme_line": 107
+    },
+    {
+      "directory": "inverse-weave-lab",
+      "title": "梭间 · 纹样反推工作台",
+      "topic": "纺织",
+      "mechanism": "从目标经纬交织图反推出穿综、绑综、踏序，检查四综织机能否织出该图。",
+      "readme": "inverse-weave-lab/README.md",
+      "readme_blob": "519be1ea0211131246c04c5e98c2a8d68c3aadef",
+      "root_readme_line": null
+    },
+    {
+      "directory": "kepler-18-observatory",
+      "title": "Kepler-18 · 恒星的三种节拍",
+      "topic": "物理与观测",
+      "mechanism": "对开普勒 Q0–Q17 测光记录进行凌星周期折叠，测量计时偏差，并按前后半段复查候选。",
+      "readme": "kepler-18-observatory/README.md",
+      "readme_blob": "c3f05fb10d9e171f3cfb8bd52dc77774088849bc",
+      "root_readme_line": null
+    },
+    {
+      "directory": "kiln-profile",
+      "title": "旋坯 · Kiln Profile",
+      "topic": "纸艺与工艺",
+      "mechanism": "拖动器物纵截面的坯点，估算内腔容积与定量注水深度，输出等大截面纸样。",
+      "readme": "kiln-profile/README.md",
+      "readme_blob": "f67521ed224be8a4ae21f3ae53db3f8d7b6aeac8",
+      "root_readme_line": 87
+    },
+    {
+      "directory": "last-switch",
+      "title": "末班调度 · Last Switch",
+      "topic": "交通与调度",
+      "mechanism": "根据实时发车表在列车进入岔心前切换轨道，把不同始发口的车送往目的地。",
+      "readme": "last-switch/README.md",
+      "readme_blob": "df99e384d09b2fc0ee2e3681353a680b283bb18f",
+      "root_readme_line": null
+    },
+    {
+      "directory": "last-train",
+      "title": "末班调度 · Last Train",
+      "topic": "交通与调度",
+      "mechanism": "在离散回合中扳动道岔、让车站留车，再同步推进所有列车，安排相向车避让。",
+      "readme": "last-train/README.md",
+      "readme_blob": "efa2dcb17b7a07623718b4ff188063230f4764bc",
+      "root_readme_line": null
+    },
+    {
+      "directory": "late-apex",
+      "title": "晚刹 · Late Apex",
+      "topic": "交通与调度",
+      "mechanism": "拖动弯道控制点改变走线，用同一圈速模型对比行驶距离、用时及参考车影。",
+      "readme": "late-apex/README.md",
+      "readme_blob": "d6171c4b2f564d4690778e7eee9676166d1014b1",
+      "root_readme_line": 93
+    },
+    {
+      "directory": "light-post",
+      "title": "折光邮局 · Light Post",
+      "topic": "光路谜题",
+      "mechanism": "转动分拣盘上的光学元件，追踪折返的亮线，把指定颜色的光送到收件窗。",
+      "readme": "light-post/README.md",
+      "readme_blob": "b8fb516d85b8cab666d39c7f2fb25b23fe5a2f2f",
+      "root_readme_line": null
+    },
+    {
+      "directory": "mispick",
+      "title": "错综 · Mispick",
+      "topic": "纺织",
+      "mechanism": "对照原样、次品和织机记录，由重复的异常交织点定位并修正织谱中的错步。",
+      "readme": "mispick/README.md",
+      "readme_blob": "73d0236147707812136827e96cc3c5a61173dd36",
+      "root_readme_line": null
+    },
+    {
+      "directory": "moth-census",
+      "title": "虫灯夜班 · Moth Census",
+      "topic": "观察与推理",
+      "mechanism": "根据翅纹辨认两夜样本中的重访个体，用再捕获数估算种群并与模拟真值核对。",
+      "readme": "moth-census/README.md",
+      "readme_blob": "14f9e65b9eb5cbea9e48bf72e249997ea4b7c4d1",
+      "root_readme_line": 71
+    },
+    {
+      "directory": "narrowframe",
+      "title": "窄幅 · Narrowframe",
+      "topic": "影像与制版",
+      "mechanism": "涂抹主体保护区，逐道移除低能量像素切缝以收窄图像，与同宽中心裁切对照。",
+      "readme": "narrowframe/README.md",
+      "readme_blob": "a30bf72c1fcff74af0aed6e3e395cb191a8d0ebe",
+      "root_readme_line": 79
+    },
+    {
+      "directory": "night-shift-yard",
+      "title": "夜班调度室 · Night Shift",
+      "topic": "交通与调度",
+      "mechanism": "按分钟推进或回拨时钟，安排道岔将时刻表中的多趟列车送到对应站台。",
+      "readme": "night-shift-yard/README.md",
+      "readme_blob": "0fafcf097f51a7a7424f267826630712b83edff2",
+      "root_readme_line": null
+    },
+    {
+      "directory": "night-switch",
+      "title": "夜班道岔 · Night Switch",
+      "topic": "交通与调度",
+      "mechanism": "在连续班次之间按分钟扳换共用道岔，按列车目的地选择支路。",
+      "readme": "night-switch/README.md",
+      "readme_blob": "eec59629c6c61e4219e6d50d15ec0e6f7f0ad04c",
+      "root_readme_line": null
+    },
+    {
+      "directory": "night-switchyard",
+      "title": "夜班调车场 · Night Switchyard",
+      "topic": "交通与调度",
+      "mechanism": "在三条股道上牵出、推入货车，按货单编组，回看或导出调车过程。",
+      "readme": "night-switchyard/README.md",
+      "readme_blob": "6ad0bacc99a39332f7b388bcbf4832cb7bed0945",
+      "root_readme_line": null
+    },
+    {
+      "directory": "night-yard",
+      "title": "编组夜班 · Night Yard",
+      "topic": "交通与调度",
+      "mechanism": "从某股道左端选至多三节车厢成组转线，在容量限制内排出运单车号前缀。",
+      "readme": "night-yard/README.md",
+      "readme_blob": "8382cbd6f006cddd27a8d886fbe7481bbd8e9b68",
+      "root_readme_line": null
+    },
+    {
+      "directory": "north-siding",
+      "title": "北岔调车场 · North Siding",
+      "topic": "交通与调度",
+      "mechanism": "按 Inglenook 三股道和牵出线容量执行牵出、推入，把指定货车依序送入 A 道。",
+      "readme": "north-siding/README.md",
+      "readme_blob": "765a2ffab6adc6fe321cc6a672eeb4c8ded4c6e9",
+      "root_readme_line": null
+    },
+    {
+      "directory": "oddmark-inquest",
+      "title": "异重印局 · Oddmark",
+      "topic": "观察与推理",
+      "mechanism": "自行分配天平两盘，以最多三次三值称量从十二枚铜印中识别异常者及轻重。",
+      "readme": "oddmark-inquest/README.md",
+      "readme_blob": "0fbb005d1c2f58f735fc14a298b33fc414b51f39",
+      "root_readme_line": 59
+    },
+    {
+      "directory": "oddweight-archive",
+      "title": "缺行谱 · Lacuna",
+      "topic": "观察与推理",
+      "mechanism": "设计四次称量的分盘谱，逐行模拟读数丢失，查找歧义反例并输出译码表。",
+      "readme": "oddweight-archive/README.md",
+      "readme_blob": "585caef2e695b4fe97f2683797463d053941d5d6",
+      "root_readme_line": 91
+    },
+    {
+      "directory": "overprint-studio",
+      "title": "叠色印务 · Overprint Studio",
+      "topic": "影像与制版",
+      "mechanism": "移动和开关三张油墨色版，观察套准偏移及油墨叠合对原稿的影响。",
+      "readme": "overprint-studio/README.md",
+      "readme_blob": "aa51102314233393f69369c44763afda7ae6a218",
+      "root_readme_line": null
+    },
+    {
+      "directory": "paimon-star-cruise",
+      "title": "派蒙的星海巡航 · 七元素重建版",
+      "topic": "动作游戏",
+      "mechanism": "在三条航路间移动角色，依次命中目标以附着元素、触发反应并拦截敌人。",
+      "readme": "paimon-star-cruise/README.md",
+      "readme_blob": "d78ca190aa904319dab69436f27cc5874e3336c3",
+      "root_readme_line": null
+    },
+    {
+      "directory": "paper-chime",
+      "title": "回针 · 残谱修复室",
+      "topic": "声音与音乐",
+      "mechanism": "比听原段与损坏纸带的同一小节，定位漏孔或错音，并在栅格上修补旋律。",
+      "readme": "paper-chime/README.md",
+      "readme_blob": "b6ffd1d8c0ab3d86a6cbd05bf17e97cb64e9b020",
+      "root_readme_line": null
+    },
+    {
+      "directory": "paper-pianola",
+      "title": "孔谱工房 · 纸带音乐盒",
+      "topic": "声音与音乐",
+      "mechanism": "在十五行、三十二格纸带上打孔，以手摇或播放方式扫描各列，试听音符与和弦。",
+      "readme": "paper-pianola/README.md",
+      "readme_blob": "21958198e895f793a651c255f1c60636ddf51c66",
+      "root_readme_line": null
+    },
+    {
+      "directory": "polar-room",
+      "title": "偏光室 · Polar Room",
+      "topic": "物理与观测",
+      "mechanism": "移动各层透明薄膜并转动检偏片，计算叠层位置的干涉色，构成偏振拼贴图版。",
+      "readme": "polar-room/README.md",
+      "readme_blob": "fcee1d78077a43776b4f2adfec48504d55aa45e0",
+      "root_readme_line": 103
+    },
+    {
+      "directory": "prism-post",
+      "title": "折光邮局 · Prism Post",
+      "topic": "光路谜题",
+      "mechanism": "旋转反射镜与分光镜，把多路光束分拆或叠色，使收件口得到精确指定的颜色。",
+      "readme": "prism-post/README.md",
+      "readme_blob": "29c1da88ce2d30e499c2d90ffd9fac6b39655574",
+      "root_readme_line": null
+    },
+    {
+      "directory": "punch-tape",
+      "title": "孔谱 · Punch Tape",
+      "topic": "声音与音乐",
+      "mechanism": "把 MIDI 改编到十五音机芯音域，在纸带上编辑音孔，导出对应音符与打孔纸样。",
+      "readme": "punch-tape/README.md",
+      "readme_blob": "bf74d0ec1ab171c6178b0b853511aa7ea1c1754e",
+      "root_readme_line": null
+    },
+    {
+      "directory": "ridgeline-records",
+      "title": "山脊唱片 · Ridgeline Records",
+      "topic": "声音与音乐",
+      "mechanism": "在虚构等高线图上选择路线，采样地形高程剖面并转换成可回放的旋律。",
+      "readme": "ridgeline-records/README.md",
+      "readme_blob": "e4cdbff650ae49a5953072cd51d873eb982d0795",
+      "root_readme_line": null
+    },
+    {
+      "directory": "roomtone-lab",
+      "title": "Roomtone · 回声测绘室",
+      "topic": "声音与音乐",
+      "mechanism": "移动声源和听者、更换墙材，计算反射声路与到达时间，用同一段声音对比房间回响。",
+      "readme": "roomtone-lab/README.md",
+      "readme_blob": "4f4395b3961693daa52c4bb7d4dd9abbf6750db4",
+      "root_readme_line": 85
+    },
+    {
+      "directory": "roulette-press",
+      "title": "回线印务所 · Roulette Press",
+      "topic": "影像与制版",
+      "mechanism": "选齿轮比和笔孔位置绘制闭合滚圆轨迹，将一至四层矢量线条套印。",
+      "readme": "roulette-press/README.md",
+      "readme_blob": "06a96fb536b303959f8bc24816b13bc20d28a267",
+      "root_readme_line": 83
+    },
+    {
+      "directory": "sapwood-register",
+      "title": "同岁线 · Ring Register",
+      "topic": "观察与推理",
+      "mechanism": "将木样的窄轮与已知年份的林地参照曲线对齐，推定起始年份并导出读数。",
+      "readme": "sapwood-register/README.md",
+      "readme_blob": "fc1815c8fb1d89808ba355d8390409fc9751603c",
+      "root_readme_line": 111
+    },
+    {
+      "directory": "section-room",
+      "title": "透物室 · Section Room",
+      "topic": "物理与观测",
+      "mechanism": "从多个角度采集标本沿射线累积的投影，逐条反投影以重建内部切面。",
+      "readme": "section-room/README.md",
+      "readme_blob": "9abd3a2d139186167518f1dd27a984ba32c8246a",
+      "root_readme_line": 63
+    },
+    {
+      "directory": "selvedge-loom",
+      "title": "Selvedge 织样室 · 织谱反推台",
+      "topic": "纺织",
+      "mechanism": "绘制目标布面，计算所需综框和踏板数量，生成可在四综四踏织机上执行的织谱。",
+      "readme": "selvedge-loom/README.md",
+      "readme_blob": "22ed95a0a286151ab554efa1e754f3a01e49683f",
+      "root_readme_line": null
+    },
+    {
+      "directory": "selvedge-repair",
+      "title": "梭间织样修复所 · Selvedge Repair",
+      "topic": "纺织",
+      "mechanism": "比对旧布签样与当前试织的交点差异，定位错误穿综等织谱问题并校验修复。",
+      "readme": "selvedge-repair/README.md",
+      "readme_blob": "e4cec3436dfbf3bd4a92294100604b72300e64e6",
+      "root_readme_line": null
+    },
+    {
+      "directory": "shadowplay-studio",
+      "title": "幕间 · 皮影排演室",
+      "topic": "叙事与动画",
+      "mechanism": "在选定时刻移动皮影角色和转动肢体，编排动作关键姿态，回放戏折并导出动画。",
+      "readme": "shadowplay-studio/README.md",
+      "readme_blob": "20a3bbeea7503f490d5d7748c85213a76cb58c70",
+      "root_readme_line": null
+    },
+    {
+      "directory": "sherd-room",
+      "title": "合器 · The Sherd Room",
+      "topic": "纸艺与工艺",
+      "mechanism": "依据纹饰、器形与断口线索移动陶片，拼回三件原器的轮廓。",
+      "readme": "sherd-room/README.md",
+      "readme_blob": "b14384be5ce1b44d3d9c98ea93d352c90099b9d8",
+      "root_readme_line": null
+    },
+    {
+      "directory": "shunt-yard",
+      "title": "折返货场 · Shunt Yard",
+      "topic": "交通与调度",
+      "mechanism": "在三条股道间移动八节货车，以较少步数组成目标五节车列，并把自制局面导出为货票。",
+      "readme": "shunt-yard/README.md",
+      "readme_blob": "7b43a07285234edba857cd42fef9fe05ac6d9645",
+      "root_readme_line": null
+    },
+    {
+      "directory": "shunting-puzzle-press",
+      "title": "夜班调车场 · Night Shift Yard",
+      "topic": "交通与调度",
+      "mechanism": "利用有限牵出线和三条股道整理车厢，完成指定车号与顺序，也可将自制班次编码分享。",
+      "readme": "shunting-puzzle-press/README.md",
+      "readme_blob": "62c0540cf15551b649f81fa17cfa705de98b1b35",
+      "root_readme_line": null
+    },
+    {
+      "directory": "shuttle-atlas",
+      "title": "梭谱 · Shuttle Atlas",
+      "topic": "纺织",
+      "mechanism": "在四综织谱中修改穿综等组织参数，按格绘制重复布样，查看局部改动在整布上的效果。",
+      "readme": "shuttle-atlas/README.md",
+      "readme_blob": "2fabe3c220a1562926bfaa6a307859a9942835e8",
+      "root_readme_line": null
+    },
+    {
+      "directory": "shuttle-loom",
+      "title": "梭间 · 织物验布室",
+      "topic": "纺织",
+      "mechanism": "比较签样和待验布沿经纬向重复的偏差，诊断穿综或踏序故障并改回织造图纸。",
+      "readme": "shuttle-loom/README.md",
+      "readme_blob": "a94b29ea7e53fffe964ddd54eebc7bd4670a2b8b",
+      "root_readme_line": null
+    },
+    {
+      "directory": "shuttle-score",
+      "title": "梭间 · Shuttle Score",
+      "topic": "声音与音乐",
+      "mechanism": "翻动织谱格，同时改变对应的经纬关系与音符，再按循环播放织物谱面。",
+      "readme": "shuttle-score/README.md",
+      "readme_blob": "bed0056ec88714c7279c4a6af241a0e7a8bf659e",
+      "root_readme_line": null
+    },
+    {
+      "directory": "slowpost",
+      "title": "慢波邮局 · Slowpost",
+      "topic": "声音与音乐",
+      "mechanism": "将图片逐行编码成变调 WAV，收件端再从声音解码出图像。",
+      "readme": "slowpost/README.md",
+      "readme_blob": "c86787114ea607a0827824c05f5a6fad1cb30439",
+      "root_readme_line": null
+    },
+    {
+      "directory": "sounding-isles",
+      "title": "盲听群岛 · The Sounding Isles",
+      "topic": "观察与推理",
+      "mechanism": "转舵对准雾号，在两个船位记录方位，用两条方位线的交点定位隐蔽灯塔。",
+      "readme": "sounding-isles/README.md",
+      "readme_blob": "1e733d5e3a8d4ba59b87ac79fc6b3f33f344e872",
+      "root_readme_line": null
+    },
+    {
+      "directory": "spindle-atlas",
+      "title": "转瞬印社 · Spindle Atlas",
+      "topic": "纸艺与工艺",
+      "mechanism": "编排十二幅动物姿态在诡盘上的次序，在镜窗观察正转、倒放或定格，打印纸盘。",
+      "readme": "spindle-atlas/README.md",
+      "readme_blob": "ea4ed3a4f1804adc686d3c63d27a0b3cd0b2b31d",
+      "root_readme_line": 67
+    },
+    {
+      "directory": "sunset-chaser",
+      "title": "暮航 · 追着日落飞",
+      "topic": "物理与观测",
+      "mechanism": "设置纬向航线的出发时刻、方向和地速，同轴回放机上与地面的太阳高度及日照时长。",
+      "readme": "sunset-chaser/README.md",
+      "readme_blob": "b3be2c7d45cec67aa48d9f9cc0afca3fa4ae0821",
+      "root_readme_line": null
+    },
+    {
+      "directory": "tessera-ledger",
+      "title": "嵌色账簿 · Tessera Ledger",
+      "topic": "纸艺与工艺",
+      "mechanism": "用手头各色砖块库存约束马赛克配色，逐格查看替代色并导出施工图与用料表。",
+      "readme": "tessera-ledger/README.md",
+      "readme_blob": "6785cf3d97d822e0aa964784e89514970cd380bb",
+      "root_readme_line": 77
+    },
+    {
+      "directory": "threadform",
+      "title": "封钉续绕台 · 弦像",
+      "topic": "纸艺与工艺",
+      "mechanism": "保留钉线画已绕段与工单步次，为封闭钉位后的受影响线段逐段选择替代落钉。",
+      "readme": "threadform/README.md",
+      "readme_blob": "9966d241b00d09868af87ce5865321c6bbe709f9",
+      "root_readme_line": 109
+    },
+    {
+      "directory": "threadprint",
+      "title": "引线 · Threadprint",
+      "topic": "纸艺与工艺",
+      "mechanism": "从图像计算沿圆周钉位连续绕行的弦线序列，回放交叠成像并输出钉位及绕线谱。",
+      "readme": "threadprint/README.md",
+      "readme_blob": "739d585e5123b0595098c48ab9ce3278c8da171c",
+      "root_readme_line": 99
+    },
+    {
+      "directory": "tide-press",
+      "title": "潮汐版画室 · Tide Press",
+      "topic": "影像与制版",
+      "mechanism": "调整浪形母版、太阳位置、刻线密度与套色，生成可输出的数字木刻风景。",
+      "readme": "tide-press/README.md",
+      "readme_blob": "d811d67cefcd35d3be1f8634afe1c27d60a24b84",
+      "root_readme_line": null
+    },
+    {
+      "directory": "tidepool-key",
+      "title": "潮间检索簿 · Intertidal Key",
+      "topic": "观察与推理",
+      "mechanism": "对照潮池版画回答二元特征问题，编辑可用特征后生成并打印新的二歧检索表。",
+      "readme": "tidepool-key/README.md",
+      "readme_blob": "c65bb6fa8c79d92de8f4d7fd0d4c8842ce921d05",
+      "root_readme_line": 61
+    },
+    {
+      "directory": "tidepost",
+      "title": "潮汐邮局 · Tidepost",
+      "topic": "交通与调度",
+      "mechanism": "在按四班潮周期开放的岛际航线上选择航行和等待，规划载信投递路线。",
+      "readme": "tidepost/README.md",
+      "readme_blob": "ee3d44f18a23513907d34cf9f7c9cc3280ead85c",
+      "root_readme_line": null
+    },
+    {
+      "directory": "whale-lift",
+      "title": "鲸跃机 · Whale Lift",
+      "topic": "纸艺与工艺",
+      "mechanism": "编辑纸鲸一周动作的升程节点，比较目标曲线与凸轮实际顶升高度，并输出等大制作纸样。",
+      "readme": "whale-lift/README.md",
+      "readme_blob": "fa463cd17c1aee1d46a4bfb485bd239eccbba311",
+      "root_readme_line": 97
+    }
+  ]
+}

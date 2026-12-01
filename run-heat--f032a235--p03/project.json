@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P03",
+  "slot": "P03",
+  "title": "热区压实 · Run Heat",
+  "category": "F",
+  "path": "run-heat--f032a235--p03",
+  "purpose": "存储引擎研究者比较压实策略的成本",
+  "core_mechanism": "由近期查询热度及有序段键区间重叠选择压实，结合版本和墓碑检查取值",
+  "inputs_outputs": "版本化读写轨迹 → 合并轨迹、数据正确性及读写放大",
+  "status": "独立审查中",
+  "version": "V1",
+  "verified_code_versions": {
+    "V1": "f4e14a016ab96840a69aba8ae1e8f4d7c2630d70"
+  },
+  "owner": "/root/p03",
+  "review": "reviews/README.md",
+  "run": "见 README 的复现命令",
+  "demo": "README.md",
+  "research": true
+}

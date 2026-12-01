@@ -39,6 +39,19 @@ CSV 首行写 `round,white,black,result`，每局一行；传入赛程总轮数 
 
 本版覆盖已结束的个人瑞士制。团体赛、自定义计分、临时排名、BH-C1、SB-C1 和赛事另定的 16.6 条款需采用相应赛制的计算程序。
 
+## 与已公布表逐人核对
+
+从公开交叉表转录指标列到独立 CSV。用起始编号对应同一人，即使公布表已按名次排序也可以核对。保留 `player` 和实际公布的任意指标列 `points`、`BH`、`SB`、`rank`，每行一人，表头区分大小写。数值使用十进制小数点。如需比较 rank，应按比赛公布的破同分顺序运行；主办方另行抽签产生的顺序会与本地并列名次产生差异。
+
+```sh
+python3 score_tie.py examples/sepadu.csv --rounds 3 --order BH --compare examples/sepadu-published.csv
+python3 score_tie.py examples/arbiter.json --compare examples/arbiter-disputed.csv --detail A
+```
+
+第一条从独立转录的实表核对八人，十六项吻合。第二条使用特意写错两个值的练习表，重算后指出 A 的 BH 与 SB 均是 4，列出三轮加数；选手卡同时显示执色、本人赛果、原始白方记号及未赛上限。遇到只在一张表里的选手，报告会列出相应 ID。若需保存可解析的核对结果，将 `--detail A` 换成 `--json`。退出码 0 表示全部可比项和名单吻合，1 表示找到差异，2 表示输入错误。汇总表只提供最终数，逐轮公式说明了本地数值的来历；查对方的录入或设置需取得其原始对局记录。
+
 ## 交付与证据
 
 负责人为 20261202-a9f31e / P08，目录 score-tie--a9f31e--p08。入口为 score_tie.py，样本在 examples，测试在 tests。V0 的上限实验可用 `python3 evidence/v0.py` 重跑。V1 含完整真实赛事 JSON 报告、未赛局示例选手卡及测试结果。目标、价值依据和参照对标见 [立项记录](evidence/proposal.md)，运行原件见 [V0](evidence/v0.txt)、[V1 测试](evidence/v1-tests.txt)、[真实比赛逐轮明细](evidence/sepadu-audit.json) 与 [未赛局复核](evidence/arbiter-card.txt)。
+
+V2 修复了个人选手卡的执色与赛果视角，V3 添加公布表核对。详见 [独立评审复验](evidence/v2-review.md) 和 [V3 验收](evidence/v3-reconciliation.md)。

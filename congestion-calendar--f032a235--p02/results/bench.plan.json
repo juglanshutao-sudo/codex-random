@@ -1,0 +1,88 @@
+{
+  "rule": "tail",
+  "threshold": 4,
+  "seed": null,
+  "lower_bound": 8,
+  "makespan": 8,
+  "start": {
+    "calibrate": 0,
+    "prepare": 0,
+    "measure": 3,
+    "signoff": 6
+  },
+  "load": {
+    "bench": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0
+    ],
+    "technician": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "decisions": [
+    {
+      "job": "prepare",
+      "eligible": [
+        "calibrate",
+        "prepare"
+      ],
+      "branch": "tail",
+      "pressure": 1.0,
+      "resource": "bench",
+      "precedence_release": 0,
+      "start": 0,
+      "finish": 3
+    },
+    {
+      "job": "measure",
+      "eligible": [
+        "calibrate",
+        "measure"
+      ],
+      "branch": "tail",
+      "pressure": 2.0,
+      "resource": "bench",
+      "precedence_release": 3,
+      "start": 3,
+      "finish": 6
+    },
+    {
+      "job": "calibrate",
+      "eligible": [
+        "calibrate",
+        "signoff"
+      ],
+      "branch": "tail",
+      "pressure": 1.0,
+      "resource": "bench",
+      "precedence_release": 0,
+      "start": 0,
+      "finish": 3
+    },
+    {
+      "job": "signoff",
+      "eligible": [
+        "signoff"
+      ],
+      "branch": "tail",
+      "pressure": 1.0,
+      "resource": "technician",
+      "precedence_release": 6,
+      "start": 6,
+      "finish": 8
+    }
+  ]
+}
