@@ -3,3 +3,13 @@
 ## V0 · Can the geometry disagree with stored bounds?
 
 Predeclared probe in an original binary font: one quadratic with analytically known maximum 750, one point-attached mark extending a 700-unit body by 120 and a nested copy raised 160. Generated eight glyphs with real TrueType component records, reloaded them from disk, expanded the coordinates and compared curve and control bounds. Run `python examples/make_fixture.py && python evidence/v0.py`. Observed 750 vs 1500 for the quadratic and exact 820 and 980 for the composites in [v0.txt](v0.txt). This establishes a way to measure static outlines. It says nothing about positioned marks or rendered pixels.
+
+## V1 · Release triage of a compiled face
+
+Built a CLI with sorted glyph witnesses, Unicode aliases, components, upper/lower deltas, three policies, suggested Win coverage and a worst-case two-line vertical clearance. Added optional CI exit status, full JSON, glyph scope and indexed collections. Shipped an unmodified licensed font, provenance, source comparisons, dated public production workflow, and reproducible test font.
+
+- `python ascenderscope.py examples/DejaVuSansMono.ttf --limit 3` measured 3377 glyphs; 415, 1069 and 415 crossed Win, Typo and hhea windows respectively. See [terminal output](dejavu.txt).
+- `python ascenderscope.py examples/adversary.ttf` found two Win witnesses and four in each spacing window. Typo clearance −220 and hhea clearance −160 match independent hand arithmetic. See [terminal output](adversary.txt).
+- `python -B -m unittest -v` passed eight tests including exact binary rebuild, cubic CFF, point attachments, two-sided overflow, missing metrics, corrupt input and collection selection. See [test log](tests.txt).
+
+Limits at this stage include variable instances, shape positioning, pixel rendering and family-wide regression. The two-line result is a geometric envelope warning.

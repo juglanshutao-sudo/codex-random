@@ -1,0 +1,13 @@
+{
+  "name": "AscenderScope",
+  "category": "C",
+  "mechanism": "Curve extrema of decomposed OpenType outlines versus three metric windows and a signed interline clearance witness.",
+  "summary": "定位静态字体越过 Win、Typo 与 hhea 窗口的字形、码点与上下越界量。",
+  "slot": "P07",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P07",
+  "entry": "ascenderscope.py",
+  "run": "python ascenderscope.py examples/adversary.ttf",
+  "evidence": ["evidence/stages.md", "evidence/adversary.txt", "evidence/dejavu.txt", "evidence/tests.txt"],
+  "facts": ["DejaVu Sans Mono 2.37: 415 Win-window findings among 3377 glyphs.", "Nested point-attached fixture reaches 980 while an unrelated quadratic control point reaches 1500.", "Complete JSON and optional CI exit status."]
+}

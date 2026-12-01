@@ -1,0 +1,25 @@
+DejaVu Sans Mono | 2048 units/em | 3355/3377 glyphs have contours
+USE_TYPO_METRICS=False | design units, unhinted outlines
+
+WIN [-483, 1901] | 415 glyphs outside
+  uni0318 (U+0318) y=[-767, -277] above=0 below=284
+  uni0319 (U+0319) y=[-767, -277] above=0 below=284
+  uni031F (U+031F) y=[-767, -277] above=0 below=284
+  412 more; use --format json for all findings.
+  To encompass audited outlines: usWinAscent=2106, usWinDescent=767. Check the target renderer.
+
+TYPO [-492, 1556] | 1069 glyphs outside
+  uniFE83 (U+FE83) y=[0, 2105.02] above=549.021 below=0 components=[uni0627, uni0654]
+  uniFE84 (U+FE84) y=[0, 2105.02] above=549.021 below=0 components=[uni0654, uniFE8E]
+  uni0623 (U+0623) y=[0, 2045.02] above=489.021 below=0 components=[uni0627, uni0654]
+  1066 more; use --format json for all findings.
+  Baseline step 2458 (lineGap 410); upper uni0318 / lower uniFE83: signed vertical clearance -414.021.
+
+HHEA [-483, 1901] | 415 glyphs outside
+  uni0318 (U+0318) y=[-767, -277] above=0 below=284
+  uni0319 (U+0319) y=[-767, -277] above=0 below=284
+  uni031F (U+031F) y=[-767, -277] above=0 below=284
+  412 more; use --format json for all findings.
+  Baseline step 2384 (lineGap 0); upper uni0318 / lower uniFE83: signed vertical clearance -488.021.
+
+Negative clearance flags possible interline overlap. Recheck shaped text in the target app.
