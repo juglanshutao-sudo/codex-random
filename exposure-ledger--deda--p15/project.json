@@ -9,6 +9,13 @@
   "entry": "shoot.py",
   "run": "python shoot.py render demo take-01",
   "demo": "evidence/tide-signal.png",
-  "verification": ["checks/replay.py", "evidence/v0.txt", "evidence/v1.txt", "docs/rounds.md"],
-  "status": "V1 ready for independent review"
+  "verification": [
+    "checks/replay.py",
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "docs/rounds.md",
+    "checks/quotes.py",
+    "evidence/v2.txt"
+  ],
+  "status": "V2 ready for independent retest"
 }

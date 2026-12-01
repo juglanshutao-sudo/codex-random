@@ -25,6 +25,21 @@ class Shot:
     rows: list
 
 
+def records(reader):
+    index = 0
+    while True:
+        start_line = reader.line_num + 1
+        try:
+            row = next(reader)
+        except StopIteration:
+            return
+        except csv.Error as exc:
+            label = '表头' if index == 0 else f'第 {index} 格'
+            raise ValueError(f'sheet.csv {label}（起始行 {start_line}）：{exc}') from exc
+        yield row
+        index += 1
+
+
 def load(folder):
     config = json.loads((folder / 'shot.json').read_text(encoding='utf-8'))
     if not isinstance(config, dict) or config.get('version') != 1:
@@ -43,7 +58,7 @@ def load(folder):
     rows, cels = [], {}
     state = [None] * len(layers)
     with (folder / 'sheet.csv').open(encoding='utf-8-sig', newline='') as src:
-        reader = csv.reader(src, strict=True)
+        reader = records(csv.reader(src, strict=True))
         if next(reader, []) != ['frame', *layers, 'note']:
             raise ValueError('sheet.csv 表头应为 ' + ','.join(['frame', *layers, 'note']))
         for frame, row in enumerate(reader, 1):
