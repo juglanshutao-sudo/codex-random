@@ -1,17 +1,39 @@
 {
   "schema_version": "1.0",
-  "project_id": "20261201-33bd978d-P16",
   "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P16",
   "slot": "P16",
-  "owner": "/root/p16",
-  "claim_sequence": 96,
-  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
-  "category": "A",
   "title": "颗粒标本音乐馆",
+  "name": "颗粒标本音乐馆",
+  "version": "V3+",
+  "category": "A",
+  "project_path": "grain-museum--33bd978d--p16",
+  "owner": "/root/p16",
+  "status": "研发与独立审查通过",
   "purpose": "作曲者用音粒库拼出另一条声音轮廓",
   "main_user_action": "从自己的短录音取粒，匹配目标节奏与音色轮廓、渲染试听",
   "core_mechanism": "逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱",
   "inputs_outputs": "原料 WAV 与目标 WAV → 重组作品、音粒来源时间谱",
-  "project_path": "grain-museum--33bd978d--p16",
-  "status": "已登记，待开发波次"
+  "research": false,
+  "demand_evidenced": false,
+  "claim_sequence": 96,
+  "code_revision": "41976742f26b179c4e20eafc32682eb8bbee45b5",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "work/after-closing/mosaic.wav",
+  "stage_log": "evidence/iterations.md",
+  "result": "三套音粒路径输出均按来源谱独立重建，最大 PCM 差为零。提供原作、最近邻与随机对照；已检查播放流程和电平，未作主观听感鉴定。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p13",
+      "role": "音源谱、独立合成器、三种输出与边界复验",
+      "path": "reviews/P16-p13.md"
+    }
+  ],
+  "verified_artifacts": {
+    "work/after-closing/mosaic.wav": "3e469f9552a67ed1c6f0131a231c5c6fc91ed3315452736e0abcd329ddc41614",
+    "work/after-closing/score.svg": "1ad88b2e1c6c39c030e3b62f05aad6df870b3ee8d4d0b56886656ebad75c0076",
+    "evidence/v3-measure.txt": "e6245a7016cc8fdefa62b14c050b006b9cbb10838756e146f19f078774e7e6e7"
+  }
 }

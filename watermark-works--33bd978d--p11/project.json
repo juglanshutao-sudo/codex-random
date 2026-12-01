@@ -1,17 +1,38 @@
 {
   "schema_version": "1.0",
-  "project_id": "20261201-33bd978d-P11",
   "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P11",
   "slot": "P11",
-  "owner": "/root/p11",
-  "claim_sequence": 91,
-  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
-  "category": "G",
   "title": "迟到事件工坊",
+  "name": "迟到事件工坊",
+  "version": "V3+",
+  "category": "G",
+  "project_path": "watermark-works--33bd978d--p11",
+  "owner": "/root/p11",
+  "status": "研发与独立审查通过",
   "purpose": "工程学习者研究事件时间聚合语义",
   "main_user_action": "投递乱序事件、推进水位、保存恢复、查看输出订正",
   "core_mechanism": "显式水位与允许延迟、窗口重发、迟到旁路和可重放快照",
   "inputs_outputs": "带键事件日志 → 窗口增量、过迟事件及可重开的状态",
-  "project_path": "watermark-works--33bd978d--p11",
-  "status": "已登记，待开发波次"
+  "research": false,
+  "demand_evidenced": false,
+  "claim_sequence": 91,
+  "code_revision": "395f66b0daa60a709dd96740fa7777705a132835",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "examples/turnstiles.jsonl",
+  "stage_log": "evidence/stages.md",
+  "result": "迟到订正和恢复后输出可逐行核对。独立 2007 事件试验的 803 条输出与预言机相符，六个断点恢复一致。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p10",
+      "role": "提前水位、恢复、失败重试与独立负载验证",
+      "path": "reviews/P11-p10.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/v0-oracle.jsonl": "2da762bc865f835d82a3005499d1e662be55b5ad2025295292c14a91b736d06b",
+    "evidence/v3-benchmark.json": "f31880f46004f188487194494df147c961f4532e98ecc21b482527845bf0b1eb"
+  }
 }

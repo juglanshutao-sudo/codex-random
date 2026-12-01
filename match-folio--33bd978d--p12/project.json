@@ -1,17 +1,43 @@
 {
   "schema_version": "1.0",
-  "project_id": "20261201-33bd978d-P12",
   "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P12",
   "slot": "P12",
-  "owner": "/root/p12",
-  "claim_sequence": 92,
-  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
-  "category": "E",
   "title": "名录对簿",
+  "name": "名录对簿",
+  "version": "V3+",
+  "category": "E",
+  "project_path": "match-folio--33bd978d--p12",
+  "owner": "/root/p12",
+  "status": "研发与独立审查通过",
   "purpose": "档案编辑核对两份拼写和字段不一致的名录",
   "main_user_action": "训练成对字段比较模型、查看冲突和接受/驳回匹配",
   "core_mechanism": "从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定",
   "inputs_outputs": "两份 CSV 与独立标签 → 可改写核对表与可追溯决策",
-  "project_path": "match-folio--33bd978d--p12",
-  "status": "开发中"
+  "research": false,
+  "demand_evidenced": true,
+  "claim_sequence": 92,
+  "code_revision": "c6e53ca7f5da65e38171d136f9eaae599b884f98",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/sample-history.csv",
+  "stage_log": "evidence/stages.md",
+  "result": "3600 个模拟候选对的留出测试中模型识别 46/48 个真配对，另有 2 个误报。人可复核证据、驳回或重开，亦可比较禁止一条建议引起的全局改派。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p14",
+      "role": "训练、人工裁决、边界及复验",
+      "path": "reviews/P12-p14.md"
+    },
+    {
+      "reviewer": "/root/p11",
+      "role": "复核拒答与全局替代配对",
+      "path": "reviews/P12-p11.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/v1-evaluation.json": "96ca4f37acbc380fa7fad7b54352e7abd9019cfb88d45235c50990550b512acd",
+    "evidence/alternative.json": "b27dbac6fd96bfd7ba840f363f887d33458f8f6c36d5a354b73432a9efeec05a"
+  }
 }
