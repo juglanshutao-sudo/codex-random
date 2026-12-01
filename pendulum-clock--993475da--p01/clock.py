@@ -24,7 +24,7 @@ class Trajectory:
     calls: int
 
 
-def integrate(method, amplitude, periods, calls_per_period):
+def integrate(method, amplitude, periods, calls_per_period, release="turning"):
     reference = period(amplitude)
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}")
@@ -33,13 +33,21 @@ def integrate(method, amplitude, periods, calls_per_period):
     if not isinstance(calls_per_period, int) or calls_per_period < 4 or calls_per_period % 4:
         raise ValueError("calls per period must be a positive multiple of four")
 
+    if release == "turning":
+        angle, momentum = amplitude, 0.0
+    elif release == "bottom":
+        angle, momentum = 0.0, 2 * math.sin(amplitude / 2)
+        if momentum == 2:
+            raise ValueError("bottom release rounds onto the separatrix at this amplitude")
+    else:
+        raise ValueError(f"unknown release phase {release!r}")
+
     budget = periods * calls_per_period
     steps = {"euler": budget, "verlet": budget - 1, "rk4": budget // 4}[method]
     times = np.linspace(0.0, periods * reference, steps + 1)
     step = times[-1].item() / steps
     angles = np.empty(steps + 1)
     momenta = np.empty(steps + 1)
-    angle, momentum = amplitude, 0.0
     angles[0], momenta[0] = angle, momentum
     count = 0
 

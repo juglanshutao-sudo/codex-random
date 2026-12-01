@@ -17,6 +17,7 @@ python -m pip install -r requirements.txt
 python study.py case --amplitude 2.5 --periods 8 --calls 64 --out output/example
 python study.py sweep --out output/sweep
 python figure.py output/sweep/runs.csv output/clock-errors.png
+python phase_study.py --out output/phase
 python -m unittest discover -s tests -v
 python protocol/v0_probe.py
 ```
@@ -44,6 +45,26 @@ The thresholds and experiment matrix were recorded before the production runs. A
 | H3. Do the best energy and timing methods ever differ? | Yes. Six of the 15 eligible amplitude/budget groups had distinct unique winners. The remaining group, 3.12 rad at 32 calls/period, crossed the barrier in every method. |
 
 At 3.12 rad the initial energy is only 0.0002331 below the separatrix energy of 2. Even at 256 calls/period, RK4 recorded 142 descending crossings in 80 physical periods. Its 80th crossing arrived 30.90 periods early. Energy loss shortens the period of a nonlinear libration, so a modest fractional energy error can produce a large timing error there. The record concerns a deterministic, undamped mathematical pendulum. It does not quantify errors from drag, forcing, measurement noise, or finite precision at the separatrix itself.
+
+## Same orbit, different release point
+
+The turning-point experiment starts at (A, 0). A second launch at the bottom with upward speed 2 sin(A/2) lies on the same constant-energy orbit. Its first descending crossing is at P/2. Holding the integration mesh fixed within each pair isolates sensitivity to the starting point. The extension covers five angles, four budgets and three solvers over 80 periods. [Phase protocol](protocol/phase-study.md) · [Paired outcomes](evidence/phase/pairs.csv) · [Per-launch measurements](evidence/phase/runs.csv) · [Raw events](evidence/phase/crossings.csv)
+
+| Orbit amplitude (rad) | Both confined | Bottom launch alone escaped | Both escaped |
+| ---: | ---: | ---: | ---: |
+| 0.30 | 12 | 0 | 0 |
+| 2.50 | 12 | 0 | 0 |
+| 3.00 | 7 | 5 | 0 |
+| 3.08 | 3 | 9 | 0 |
+| 3.12 | 3 | 6 | 3 |
+
+**Release phase changed survival in 20 of 60 deterministic pairs.** All 20 were bottom-only escapes. At A = 3.12 and 256 calls/period, the exact energy gap below the barrier was 0.000233112. Velocity Verlet’s bottom launch first stepped outside the initial well at t = 4.71375. Its turning-point launch completed 80 descending crossings within the well. Symplectic Euler also escaped only from the bottom at this budget. RK4 remained in the well for both starts but its 80th crossings arrived 30.90 and 31.12 cycles early. These times and rankings describe the stated meshes and 80-period horizon.
+
+The 37 pairs confined in both launches supply timing comparisons. The other 23 retain their measured escape and energy diagnostics, with paired libration timing left blank. Escape time is the first sampled endpoint at or beyond ±π. The threshold can be crossed between endpoints. The extension records absolute unwrapped angle, event count and initial energy so this distinction can be audited. Run a chosen orbit with `python phase_study.py --amplitudes 3.12 --calls 256 --periods 80 --out output/near-barrier`.
+
+## Independent checks
+
+Three V1 reviewers checked the literature, implementation and reproducibility at commit `864d26c`. Reproduction regenerated the main sweep, figure and sample trajectory byte-for-byte. Two reviewers identified loss of precision in custom very-small-amplitude energy estimates. The V2 change normalizes subnormal-energy trajectories before squaring. At 4×10⁻¹⁶² rad and 256 calls/period, peak relative errors are 0.0124234 (Euler), 0.000150745 (Verlet) and 0.00000635934 (RK4). The V1 archive still matches its original hashes. The original thresholds and data first appeared in the same Git snapshot, so Git history alone cannot establish their order. [Literature](reviews/literature.md) · [Methods](reviews/methods.md) · [Reproduction](reviews/replication.md)
 
 ## References and scope
 
