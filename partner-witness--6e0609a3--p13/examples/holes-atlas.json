@@ -1,0 +1,509 @@
+{
+  "decisions": [
+    {
+      "must_beat_left": [],
+      "must_beat_right": [
+        "B"
+      ],
+      "pair": [
+        "A",
+        "y"
+      ],
+      "partial_matching": {
+        "C": "w",
+        "D": "z"
+      },
+      "proposals": [
+        [
+          "C",
+          "w",
+          null
+        ],
+        [
+          "D",
+          "z",
+          null
+        ]
+      ],
+      "status": "rejected",
+      "unmatched_left": [
+        "B"
+      ],
+      "unmatched_right": [
+        "x"
+      ]
+    },
+    {
+      "matching": {
+        "A": "x",
+        "B": "y",
+        "C": "w",
+        "D": "z"
+      },
+      "pair": [
+        "A",
+        "x"
+      ],
+      "status": "supported"
+    },
+    {
+      "matching": {
+        "A": "w",
+        "B": "y",
+        "C": "x",
+        "D": "z"
+      },
+      "pair": [
+        "A",
+        "w"
+      ],
+      "status": "supported"
+    },
+    {
+      "must_beat_left": [
+        "y",
+        "x",
+        "w"
+      ],
+      "must_beat_right": [
+        "C",
+        "D",
+        "B"
+      ],
+      "pair": [
+        "A",
+        "z"
+      ],
+      "partial_matching": {
+        "B": "y",
+        "C": "x"
+      },
+      "proposals": [
+        [
+          "B",
+          "y",
+          null
+        ],
+        [
+          "C",
+          "x",
+          null
+        ]
+      ],
+      "status": "rejected",
+      "unmatched_left": [
+        "D"
+      ],
+      "unmatched_right": [
+        "w"
+      ]
+    },
+    {
+      "matching": {
+        "A": "x",
+        "B": "y",
+        "C": "w",
+        "D": "z"
+      },
+      "pair": [
+        "B",
+        "y"
+      ],
+      "status": "supported"
+    },
+    {
+      "must_beat_left": [
+        "y"
+      ],
+      "must_beat_right": [
+        "D"
+      ],
+      "pair": [
+        "B",
+        "x"
+      ],
+      "partial_matching": {
+        "A": "w",
+        "C": "z"
+      },
+      "proposals": [
+        [
+          "A",
+          "w",
+          null
+        ],
+        [
+          "C",
+          "w",
+          "C"
+        ],
+        [
+          "D",
+          "z",
+          null
+        ],
+        [
+          "C",
+          "z",
+          "D"
+        ]
+      ],
+      "status": "rejected",
+      "unmatched_left": [
+        "D"
+      ],
+      "unmatched_right": [
+        "y"
+      ]
+    },
+    {
+      "must_beat_left": [
+        "y",
+        "x"
+      ],
+      "must_beat_right": [
+        "C",
+        "D"
+      ],
+      "pair": [
+        "B",
+        "z"
+      ],
+      "partial_matching": {
+        "A": "w"
+      },
+      "proposals": [
+        [
+          "A",
+          "w",
+          null
+        ],
+        [
+          "C",
+          "w",
+          "C"
+        ]
+      ],
+      "status": "rejected",
+      "unmatched_left": [
+        "C",
+        "D"
+      ],
+      "unmatched_right": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "must_beat_left": [
+        "y",
+        "x",
+        "z"
+      ],
+      "must_beat_right": [
+        "D",
+        "A"
+      ],
+      "pair": [
+        "B",
+        "w"
+      ],
+      "partial_matching": {
+        "C": "z",
+        "D": "x"
+      },
+      "proposals": [
+        [
+          "C",
+          "z",
+          null
+        ],
+        [
+          "D",
+          "z",
+          "D"
+        ],
+        [
+          "D",
+          "x",
+          null
+        ]
+      ],
+      "status": "rejected",
+      "unmatched_left": [
+        "A"
+      ],
+      "unmatched_right": [
+        "y"
+      ]
+    },
+    {
+      "matching": {
+        "A": "x",
+        "B": "y",
+        "C": "w",
+        "D": "z"
+      },
+      "pair": [
+        "C",
+        "w"
+      ],
+      "status": "supported"
+    },
+    {
+      "must_beat_left": [
+        "w"
+      ],
+      "must_beat_right": [
+        "B",
+        "A"
+      ],
+      "pair": [
+        "C",
+        "y"
+      ],
+      "partial_matching": {
+        "D": "z"
+      },
+      "proposals": [
+        [
+          "D",
+          "z",
+          null
+        ]
+      ],
+      "status": "rejected",
+      "unmatched_left": [
+        "A",
+        "B"
+      ],
+      "unmatched_right": [
+        "w",
+        "x"
+      ]
+    },
+    {
+      "matching": {
+        "A": "w",
+        "B": "y",
+        "C": "x",
+        "D": "z"
+      },
+      "pair": [
+        "C",
+        "x"
+      ],
+      "status": "supported"
+    },
+    {
+      "matching": {
+        "A": "w",
+        "B": "y",
+        "C": "z",
+        "D": "x"
+      },
+      "pair": [
+        "C",
+        "z"
+      ],
+      "status": "supported"
+    },
+    {
+      "matching": {
+        "A": "x",
+        "B": "y",
+        "C": "w",
+        "D": "z"
+      },
+      "pair": [
+        "D",
+        "z"
+      ],
+      "status": "supported"
+    },
+    {
+      "must_beat_left": [
+        "z"
+      ],
+      "must_beat_right": [
+        "B",
+        "A",
+        "C"
+      ],
+      "pair": [
+        "D",
+        "y"
+      ],
+      "partial_matching": {
+        "C": "w"
+      },
+      "proposals": [
+        [
+          "C",
+          "w",
+          null
+        ]
+      ],
+      "status": "rejected",
+      "unmatched_left": [
+        "A",
+        "B"
+      ],
+      "unmatched_right": [
+        "x",
+        "z"
+      ]
+    },
+    {
+      "matching": {
+        "A": "w",
+        "B": "y",
+        "C": "z",
+        "D": "x"
+      },
+      "pair": [
+        "D",
+        "x"
+      ],
+      "status": "supported"
+    },
+    {
+      "must_beat_left": [
+        "z",
+        "y",
+        "x"
+      ],
+      "must_beat_right": [],
+      "pair": [
+        "D",
+        "w"
+      ],
+      "partial_matching": {
+        "B": "y",
+        "C": "z"
+      },
+      "proposals": [
+        [
+          "A",
+          "y",
+          null
+        ],
+        [
+          "B",
+          "y",
+          "A"
+        ],
+        [
+          "C",
+          "y",
+          "C"
+        ],
+        [
+          "C",
+          "z",
+          null
+        ]
+      ],
+      "status": "rejected",
+      "unmatched_left": [
+        "A"
+      ],
+      "unmatched_right": [
+        "x"
+      ]
+    }
+  ],
+  "extremes": {
+    "left": {
+      "matching": {
+        "A": "x",
+        "B": "y",
+        "C": "w",
+        "D": "z"
+      },
+      "proposals": [
+        [
+          "A",
+          "y",
+          null
+        ],
+        [
+          "B",
+          "y",
+          "A"
+        ],
+        [
+          "C",
+          "w",
+          null
+        ],
+        [
+          "D",
+          "z",
+          null
+        ],
+        [
+          "A",
+          "x",
+          null
+        ]
+      ]
+    },
+    "right": {
+      "matching": {
+        "A": "w",
+        "B": "y",
+        "C": "z",
+        "D": "x"
+      },
+      "proposals": [
+        [
+          "w",
+          "D",
+          null
+        ],
+        [
+          "x",
+          "D",
+          "w"
+        ],
+        [
+          "y",
+          "B",
+          null
+        ],
+        [
+          "z",
+          "C",
+          null
+        ],
+        [
+          "w",
+          "A",
+          null
+        ]
+      ]
+    }
+  },
+  "format": "partner-witness/1",
+  "kind": "atlas",
+  "partners": {
+    "A": [
+      "x",
+      "w"
+    ],
+    "B": [
+      "y"
+    ],
+    "C": [
+      "w",
+      "x",
+      "z"
+    ],
+    "D": [
+      "z",
+      "x"
+    ]
+  },
+  "profile_sha256": "73214444c957f36c351e47212e85acfabf613f5ede5fb923f4aa1069b9bb6686"
+}

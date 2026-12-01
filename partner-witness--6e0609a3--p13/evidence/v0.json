@@ -1,0 +1,36 @@
+{
+  "seed": 47,
+  "trial": 41,
+  "participant": "C",
+  "preference": [
+    "w",
+    "y",
+    "x",
+    "z"
+  ],
+  "supported": [
+    "w",
+    "x",
+    "z"
+  ],
+  "stable_matchings": [
+    {
+      "A": "w",
+      "B": "y",
+      "C": "x",
+      "D": "z"
+    },
+    {
+      "A": "w",
+      "B": "y",
+      "C": "z",
+      "D": "x"
+    },
+    {
+      "A": "x",
+      "B": "y",
+      "C": "w",
+      "D": "z"
+    }
+  ]
+}
