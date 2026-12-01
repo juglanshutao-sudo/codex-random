@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P11",
+  "transaction_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281",
+  "attempt_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281",
+  "claim_sequence": 668,
+  "based_on_coordination_commit": "4aecfe59c543a1f8db18a2ea8ba8d81a11857438",
+  "purpose": "纸艺和剧场书制作者",
+  "main_user_action": "按视窗尺寸编排多层剪影，生成对应折距的双侧风琴支架和层板",
+  "core_mechanism": "按视锥约束检查层间裁切与留框，按纸张生成带折线和粘贴定位的成套图纸",
+  "inputs_outputs": "原创轮廓与层距→有尺寸的层板、折架、组装预览",
+  "distinct_from_related_projects": [
+    "历史 Zine 折页排文字；同期日晷、立体图、模板连桥均不生成隧道书层架"
+  ],
+  "project_path": "tunnel-folio--003c--p11",
+  "work_branch": "lab/20261201-003cd6c1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:58.565271+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立负责人做核心验证",
+  "title": "Tunnel Folio",
+  "category": "D"
+}

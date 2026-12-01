@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P09",
+  "transaction_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281",
+  "attempt_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281",
+  "claim_sequence": 666,
+  "based_on_coordination_commit": "4aecfe59c543a1f8db18a2ea8ba8d81a11857438",
+  "purpose": "单人骰子策略玩家",
+  "main_user_action": "掷骰后挑选总和匹配的一组数字窗扇合上，规划余下投掷并完成多局挑战",
+  "core_mechanism": "子集和合法步与掷骰概率的期望动态规划，逐回合比较选择代价",
+  "inputs_outputs": "种子、合窗选择→剩余窗、得分和可复盘的策略建议",
+  "distinct_from_related_projects": [
+    "先注册诈唬游戏要求猜私骰，本题以公开点数对子集和局面做风险决策"
+  ],
+  "project_path": "last-shutter--003c--p09",
+  "work_branch": "lab/20261201-003cd6c1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:58.565271+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立负责人做核心验证",
+  "title": "Last Shutter",
+  "category": "B"
+}

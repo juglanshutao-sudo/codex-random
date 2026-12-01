@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P06",
+  "transaction_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281",
+  "attempt_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281",
+  "claim_sequence": 663,
+  "based_on_coordination_commit": "4aecfe59c543a1f8db18a2ea8ba8d81a11857438",
+  "purpose": "自然史馆藏整理人员",
+  "main_user_action": "将标本坐标同馆址匹配以安排人工复核",
+  "core_mechanism": "按机构标识和球面距离结合定位不确定度区分可疑与待定",
+  "inputs_outputs": "出现记录、机构坐标→逐条有来源的复核表",
+  "distinct_from_related_projects": [
+    "较早批次负责 BagIt 文件完整性，本题核查采集坐标的空间意义"
+  ],
+  "project_path": "specimen-radius--003c--p06",
+  "work_branch": "lab/20261201-003cd6c1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:58.565271+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立负责人做核心验证",
+  "title": "Specimen Radius",
+  "category": "C"
+}

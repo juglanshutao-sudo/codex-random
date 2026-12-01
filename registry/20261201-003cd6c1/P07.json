@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P07",
+  "transaction_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281",
+  "attempt_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281",
+  "claim_sequence": 664,
+  "based_on_coordination_commit": "4aecfe59c543a1f8db18a2ea8ba8d81a11857438",
+  "purpose": "仓储扫码接口维护者",
+  "main_user_action": "解读扫描器输出的 GS1 物流标签并检查批次、日期和数量有无丢失",
+  "core_mechanism": "依据应用标识符的定长与变长规则、组分隔符和校验位生成有来源的结构化字段",
+  "inputs_outputs": "扫描字符串或带括号的可读标签→字段、错误位置与可回读编码",
+  "distinct_from_related_projects": [
+    "较早 GTFS 项目做日历差分，本题验证 GS1 物流标识的语义与归一"
+  ],
+  "project_path": "crate-ais--003c--p07",
+  "work_branch": "lab/20261201-003cd6c1",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:21:58.565271+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立负责人做核心验证",
+  "title": "Crate AIs",
+  "category": "C"
+}
