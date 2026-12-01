@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-891262b57f/P05/1",
+  "transaction_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "attempt_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "claim_sequence": 149,
+  "based_on_coordination_commit": "40653bc14e3e2394af58cfde418be813e090183d",
+  "name": "余丝排单",
+  "purpose": "3D 打印工坊",
+  "category": "C",
+  "main_user_action": "按实际可用线材和打印作业约束规划多次打印",
+  "core_mechanism": "在规格兼容和剩余重量的约束下分配整份作业，记录未接单与原因",
+  "inputs_outputs": "耗材表和队列 → 可行分派、剩料和未分配项目",
+  "distinct_from_related_projects": [
+    "与其他批 spool-plan 章节时标转换无关，使用耗材分配算法"
+  ],
+  "project_path": "spool-queue--891262b57f--p05",
+  "work_branch": "lab/20261201-891262b57f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:45.708215+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行 V0 核心验证"
+}

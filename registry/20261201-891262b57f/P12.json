@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-891262b57f/P12/1",
+  "transaction_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "attempt_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "claim_sequence": 156,
+  "based_on_coordination_commit": "40653bc14e3e2394af58cfde418be813e090183d",
+  "name": "退潮以后",
+  "purpose": "逻辑谜题玩家",
+  "category": "B",
+  "main_user_action": "选择潮位与调查地点，以有代价的勘察推断唯一藏物处",
+  "core_mechanism": "生成可复核的潮位访问线索，以可达集合排除候选位置",
+  "inputs_outputs": "谜面、潮位与探查 → 剩余位置、判定与复盘",
+  "distinct_from_related_projects": [
+    "tidepost 按周期送信，本游戏通过调查消去藏宝候选，目标为证明唯一位置"
+  ],
+  "project_path": "tidal-cache--891262b57f--p12",
+  "work_branch": "lab/20261201-891262b57f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:45.710987+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行 V0 核心验证"
+}

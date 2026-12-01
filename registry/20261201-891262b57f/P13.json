@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-891262b57f/P13/1",
+  "transaction_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "attempt_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "claim_sequence": 157,
+  "based_on_coordination_commit": "40653bc14e3e2394af58cfde418be813e090183d",
+  "name": "控制流铸印",
+  "purpose": "编译器学习者",
+  "category": "G",
+  "main_user_action": "把含分支与循环的程序变成 SSA 并核对运行结果",
+  "core_mechanism": "基于支配关系布置 phi、重命名并与原始解释器对拍",
+  "inputs_outputs": "基本块程序 → SSA、验证结果和运行轨迹",
+  "distinct_from_related_projects": [
+    "同批 Datalog 处理集合推导，此作处理控制流和值定义"
+  ],
+  "project_path": "phi-forge--891262b57f--p13",
+  "work_branch": "lab/20261201-891262b57f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:45.711065+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行 V0 核心验证"
+}

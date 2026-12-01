@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-891262b57f/P14/1",
+  "transaction_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "attempt_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "claim_sequence": 158,
+  "based_on_coordination_commit": "40653bc14e3e2394af58cfde418be813e090183d",
+  "name": "歧义见证林",
+  "purpose": "语法设计者",
+  "category": "G",
+  "main_user_action": "解析一段输入并找出两个不同的具体推导",
+  "core_mechanism": "通过 Earley 图表和压缩共享推导森林表示歧义并抽取不同解析树",
+  "inputs_outputs": "文法、输入 → 识别结果、森林与两棵对应同一输入的树",
+  "distinct_from_related_projects": [
+    "peg-witness 对比有序选择解析器，此项目检测同一上下文无关文法内部歧义"
+  ],
+  "project_path": "forest-witness--891262b57f--p14",
+  "work_branch": "lab/20261201-891262b57f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:45.711453+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行 V0 核心验证"
+}

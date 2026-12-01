@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-891262b57f/P02/1",
+  "transaction_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "attempt_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "claim_sequence": 146,
+  "based_on_coordination_commit": "40653bc14e3e2394af58cfde418be813e090183d",
+  "name": "八度误判谱",
+  "purpose": "音乐信号研究者",
+  "category": "F",
+  "main_user_action": "学习提示既有音高估计发生八度错误的风险",
+  "core_mechanism": "冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数",
+  "inputs_outputs": "含噪合成音和真值 → 逐帧估计、八度错误和分层结果",
+  "distinct_from_related_projects": [
+    "pitch-ledger 比较两种音高算法的误差；本项目保持估计不变，训练并评价错误概率提示"
+  ],
+  "project_path": "octave-trace--891262b57f--p02",
+  "work_branch": "lab/20261201-891262b57f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:45.707488+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行 V0 核心验证"
+}

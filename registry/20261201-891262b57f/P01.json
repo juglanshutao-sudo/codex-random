@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-891262b57f/P01/1",
+  "transaction_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "attempt_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "claim_sequence": 145,
+  "based_on_coordination_commit": "40653bc14e3e2394af58cfde418be813e090183d",
+  "name": "消去与求和",
+  "purpose": "数值算法研究者",
+  "category": "F",
+  "main_user_action": "在置换和大指数跨度下测量求和误差",
+  "core_mechanism": "在相同分块与补偿预算下按消去强度挑选四块重算，以精确有理数参考比较正确舍入率",
+  "inputs_outputs": "浮点序列与排列种子 → 正确舍入结果、逐序列误差与反例",
+  "distinct_from_related_projects": [
+    "sumledger 比较整串求和算法；此项固定所有块的算法与补偿额度，并检验按局部消去强度分配四个重算名额能否优于均匀或质量排名"
+  ],
+  "project_path": "sum-order--891262b57f--p01",
+  "work_branch": "lab/20261201-891262b57f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:45.706602+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行 V0 核心验证"
+}

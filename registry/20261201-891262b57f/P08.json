@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-891262b57f/P08/1",
+  "transaction_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "attempt_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "claim_sequence": 152,
+  "based_on_coordination_commit": "40653bc14e3e2394af58cfde418be813e090183d",
+  "name": "字体子集校样",
+  "purpose": "多文字字体发行人员",
+  "category": "C",
+  "main_user_action": "比对原字体与子集在真实排印下的差异",
+  "core_mechanism": "将复杂文字实际整形，比较归一化轮廓与字位，避开 glyph ID 重编号假差异",
+  "inputs_outputs": "字体对、脚本与样文 → 成对校样与逐项差异报告",
+  "distinct_from_related_projects": [
+    "字模游戏和字形文法不比较字体子集前后的真实整形"
+  ],
+  "project_path": "glyph-proof--891262b57f--p08",
+  "work_branch": "lab/20261201-891262b57f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:45.709999+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行 V0 核心验证"
+}

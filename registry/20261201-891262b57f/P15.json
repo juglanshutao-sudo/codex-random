@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-891262b57f",
+  "project_id": "20261201-891262b57f-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-891262b57f/P15/1",
+  "transaction_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "attempt_id": "82fa24c4-b160-474c-8162-75cc292345ed",
+  "claim_sequence": 159,
+  "based_on_coordination_commit": "40653bc14e3e2394af58cfde418be813e090183d",
+  "name": "有序层实验台",
+  "purpose": "存储引擎学习者",
+  "category": "G",
+  "main_user_action": "对磁盘键值库写删查并观察合并和恢复",
+  "core_mechanism": "带序号的有序运行文件、墓碑、原子版本清单与合并",
+  "inputs_outputs": "键值与操作序列 → 持久数据及合并统计",
+  "distinct_from_related_projects": [
+    "与 scan-gate 的内存缓存准入不同，核心是持久文件层合并"
+  ],
+  "project_path": "run-strata--891262b57f--p15",
+  "work_branch": "lab/20261201-891262b57f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:08:45.711843+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行 V0 核心验证"
+}
