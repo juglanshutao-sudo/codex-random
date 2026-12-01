@@ -1,0 +1,292 @@
+{
+  "format_version": 1,
+  "playback_pass": 1,
+  "parts": {
+    "P1": {
+      "measures": 4,
+      "notes": 23
+    }
+  },
+  "locations": {
+    "P1/m1/n1": {
+      "measure": "1",
+      "ordinal": 1,
+      "note": 1,
+      "quarter": "0",
+      "duration": "1",
+      "pitch": "G4",
+      "sounding_semitone": "67",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m1/n5": {
+      "measure": "1",
+      "ordinal": 1,
+      "note": 5,
+      "quarter": "1",
+      "duration": "1/2",
+      "pitch": "G4",
+      "sounding_semitone": "67",
+      "voice": "2",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m1/n4": {
+      "measure": "1",
+      "ordinal": 1,
+      "note": 4,
+      "quarter": "3",
+      "duration": "1",
+      "pitch": "A#4",
+      "sounding_semitone": "70",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m2/n1": {
+      "measure": "2",
+      "ordinal": 2,
+      "note": 1,
+      "quarter": "0",
+      "duration": "1",
+      "pitch": "Bb4",
+      "sounding_semitone": "70",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m2/n4": {
+      "measure": "2",
+      "ordinal": 2,
+      "note": 4,
+      "quarter": "5/2",
+      "duration": "1/2",
+      "pitch": "E4",
+      "sounding_semitone": "64",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m2/n5": {
+      "measure": "2",
+      "ordinal": 2,
+      "note": 5,
+      "quarter": "3",
+      "duration": "1/2",
+      "pitch": "G4",
+      "sounding_semitone": "67",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m2/n6": {
+      "measure": "2",
+      "ordinal": 2,
+      "note": 6,
+      "quarter": "7/2",
+      "duration": "1/2",
+      "pitch": "C5",
+      "sounding_semitone": "72",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m3/n1": {
+      "measure": "3",
+      "ordinal": 3,
+      "note": 1,
+      "quarter": "0",
+      "duration": "2",
+      "pitch": "E4",
+      "sounding_semitone": "64",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m3/n2": {
+      "measure": "3",
+      "ordinal": 3,
+      "note": 2,
+      "quarter": "0",
+      "duration": "2",
+      "pitch": "G4",
+      "sounding_semitone": "67",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m3/n3": {
+      "measure": "3",
+      "ordinal": 3,
+      "note": 3,
+      "quarter": "0",
+      "duration": "2",
+      "pitch": "C5",
+      "sounding_semitone": "72",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    },
+    "P1/m4/n2": {
+      "measure": "4",
+      "ordinal": 4,
+      "note": 2,
+      "quarter": "1",
+      "duration": "1/2",
+      "pitch": "G5",
+      "sounding_semitone": "79",
+      "voice": "1",
+      "staff": "1",
+      "instrument": null
+    }
+  },
+  "chains": [
+    {
+      "channel": "print",
+      "number": "1",
+      "notes": [
+        "P1/m1/n1",
+        "P1/m1/n5"
+      ],
+      "waypoints": [],
+      "status": "closed"
+    },
+    {
+      "channel": "print",
+      "number": "1",
+      "notes": [
+        "P1/m1/n4",
+        "P1/m2/n1"
+      ],
+      "waypoints": [],
+      "status": "closed"
+    },
+    {
+      "channel": "print",
+      "number": "1",
+      "notes": [
+        "P1/m2/n4",
+        "P1/m3/n1"
+      ],
+      "waypoints": [],
+      "status": "closed"
+    },
+    {
+      "channel": "print",
+      "number": "1",
+      "notes": [
+        "P1/m2/n5",
+        "P1/m3/n2"
+      ],
+      "waypoints": [],
+      "status": "closed"
+    },
+    {
+      "channel": "print",
+      "number": "1",
+      "notes": [
+        "P1/m2/n6",
+        "P1/m3/n3"
+      ],
+      "waypoints": [],
+      "status": "closed"
+    }
+  ],
+  "comparison": [
+    {
+      "start": "P1/m1/n1",
+      "stop": "P1/m1/n5",
+      "sound": 0,
+      "print": 1,
+      "status": "print-only"
+    },
+    {
+      "start": "P1/m1/n4",
+      "stop": "P1/m2/n1",
+      "sound": 0,
+      "print": 1,
+      "status": "print-only"
+    },
+    {
+      "start": "P1/m2/n4",
+      "stop": "P1/m3/n1",
+      "sound": 0,
+      "print": 1,
+      "status": "print-only"
+    },
+    {
+      "start": "P1/m2/n5",
+      "stop": "P1/m3/n2",
+      "sound": 0,
+      "print": 1,
+      "status": "print-only"
+    },
+    {
+      "start": "P1/m2/n6",
+      "stop": "P1/m3/n3",
+      "sound": 0,
+      "print": 1,
+      "status": "print-only"
+    }
+  ],
+  "special": [
+    {
+      "kind": "let-ring",
+      "at": "P1/m4/n2",
+      "number": "1"
+    }
+  ],
+  "findings": [
+    {
+      "code": "print-only",
+      "severity": "review",
+      "channel": "comparison",
+      "at": "P1/m1/n1",
+      "candidates": [
+        "P1/m1/n5"
+      ],
+      "message": "Compare sounding and engraved markings."
+    },
+    {
+      "code": "print-only",
+      "severity": "review",
+      "channel": "comparison",
+      "at": "P1/m1/n4",
+      "candidates": [
+        "P1/m2/n1"
+      ],
+      "message": "Compare sounding and engraved markings."
+    },
+    {
+      "code": "print-only",
+      "severity": "review",
+      "channel": "comparison",
+      "at": "P1/m2/n4",
+      "candidates": [
+        "P1/m3/n1"
+      ],
+      "message": "Compare sounding and engraved markings."
+    },
+    {
+      "code": "print-only",
+      "severity": "review",
+      "channel": "comparison",
+      "at": "P1/m2/n5",
+      "candidates": [
+        "P1/m3/n2"
+      ],
+      "message": "Compare sounding and engraved markings."
+    },
+    {
+      "code": "print-only",
+      "severity": "review",
+      "channel": "comparison",
+      "at": "P1/m2/n6",
+      "candidates": [
+        "P1/m3/n3"
+      ],
+      "message": "Compare sounding and engraved markings."
+    }
+  ]
+}
