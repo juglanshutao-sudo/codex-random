@@ -1,0 +1,18 @@
+{
+  "title": "Quiet Ladder · 弱音的八位量化实验",
+  "project_id": "20261201-789b5e3a-P04",
+  "slot": "P04",
+  "category": "F",
+  "mechanism": "在固定满刻度与 256 个端点量化级下，逐档成对比较连续 µ-law 与线性量化",
+  "purpose": "音频工程师定量检查弱信号分辨率、强音代价及过载失真",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "bash verify.sh",
+  "demo": "evidence/sweep.png",
+  "review": "awaiting_review",
+  "evidence": "evidence/run.json",
+  "owner": "/root/p04",
+  "project_path": "quiet-ladder--789b--p04",
+  "keywords": ["audio", "companding", "quantization", "SQNR"],
+  "research": true
+}
