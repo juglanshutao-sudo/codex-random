@@ -117,3 +117,9 @@ QUADPACK's DQK21 source documents a 21-point Kronrod rule embedding ten Gauss no
 SciPy's QMC integration reference distinguishes the number of independent randomized estimates from the points per estimate and counts their product as total cost. That accounting motivated the explicit per-call comparisons here. Our randomized baseline uses one jittered point per one-dimensional stratum. [SciPy qmc_quad manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.qmc_quad.html)
 
 Original project code, synthetic data and figures are released under the [MIT license](LICENSE). The cited sources are linked for context. SciPy is distributed under its [BSD license](https://github.com/scipy/scipy/blob/main/LICENSE.txt). No SciPy or Netlib code or constants are bundled.
+
+## A certificate when a slope bound is known
+
+The embedded indicator in the experiment can vanish between samples. If an external physical or mathematical argument gives a global Lipschitz constant L, the same point samples support a sharp integral interval. Run `python certificate.py examples/hidden-nodes.csv --slope-limit 16`. Five evenly spaced zeros allow every integral from −1 to 1 under that slope constraint, including both endpoints. Reducing the spacing reduces uncertainty. The observed slopes alone do not establish a global L.
+
+For two successive observations (a,u) and (b,v), let h=b−a. The upper curve is the minimum of u+L(x−a) and v+L(b−x); the lower curve is the maximum of the two downward cones. Both are feasible, piecewise-linear curves, and adjacent curves meet at their sampled endpoints. Integrating these two envelopes gives trapezoidal area h(u+v)/2 plus or minus (L²h²−(v−u)²)/(4L). A zero slope bound admits only constant samples. Inconsistent slopes and missing endpoints are rejected. This post-study exact-rational tool uses extra information and is outside the preregistered comparisons. [Verified examples](evidence/v3-certificate.txt)
