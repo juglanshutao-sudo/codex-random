@@ -73,6 +73,11 @@ def write_rows(path, rows):
         writer.writerows(rows)
 
 
+def require_equal(actual, expected, operation):
+    if actual != expected:
+        raise ValueError(f"{operation} did not reproduce the source samples")
+
+
 def measure(out, with_dem=False):
     out.mkdir(parents=True,exist_ok=True)
     metrics, reads, ratios = [], [], []
@@ -93,7 +98,7 @@ def measure(out, with_dem=False):
                     file.write_bytes(whole)
                     with file.open('rb',buffering=0) as f:
                         incoming=f.read()
-                    assert zlib.decompress(incoming[HEADER.size+4:]) == raw
+                    require_equal(zlib.decompress(incoming[HEADER.size+4:]), raw, "whole stream")
                     for label, rect in windows:
                         x0,y0,x1,y1 = rect
                         # Each cold request must get through at least the requested rows.
@@ -102,19 +107,20 @@ def measure(out, with_dem=False):
                             full = f.read()
                         values=zlib.decompress(full[HEADER.size+4:])
                         gathered=b''.join(values[2*(y*width+x0):2*(y*width+x1)] for y in range(y0,y1))
-                        assert gathered == words([v & 65535 for row in grid[y0:y1] for v in row[x0:x1]])
+                        expected = words([v & 65535 for row in grid[y0:y1] for v in row[x0:x1]])
+                        require_equal(gathered, expected, "whole stream window")
                         reads.append(dict(**tag,method=method,window=label,tiles_read=1,
                                           metadata_bytes=HEADER.size+4,bytes_read=len(full)))
                 else:
                     archive = encode(grid,tile,signed,method)
                     file.write_bytes(archive)
                     with file.open('rb',buffering=0) as f:
-                        assert Archive(f).read() == grid
+                        require_equal(Archive(f).read(), grid, "full tile archive")
                     for label, rect in windows:
                         x0,y0,x1,y1 = rect
                         with file.open('rb',buffering=0) as f:
                             a=Archive(f)
-                            assert a.read(*rect) == [r[x0:x1] for r in grid[y0:y1]]
+                            require_equal(a.read(*rect), [r[x0:x1] for r in grid[y0:y1]], "tile window")
                         reads.append(dict(**tag,method=method,window=label,tiles_read=a.tiles_read,
                                           metadata_bytes=a.start,bytes_read=a.bytes_read))
                 sizes[method]=file.stat().st_size
