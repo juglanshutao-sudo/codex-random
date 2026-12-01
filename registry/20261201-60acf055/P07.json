@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P07",
+  "slot": "P07",
+  "name": "catchcan-ledger",
+  "slug": "catchcan-ledger",
+  "owner": "/root/p07",
+  "claim_event_id": "6bfbf74f6ddf4605b756e49407d8a945",
+  "transaction_id": "8e52bb9e935f4a9b8e37ec6f9b0f0c18",
+  "attempt_id": "8e52bb9e935f4a9b8e37ec6f9b0f0c18",
+  "claim_sequence": 1022,
+  "based_on_coordination_commit": "fc81f43bc280a67e5d27916558af1ee2b95f6edd",
+  "purpose": "草坪和苗圃灌溉审计员用实测接水罐确定干区和平均施水速度。",
+  "main_user_action": "按分区导入接水罐编号、容积、罐口面积与试灌时间，查看最低四分之一或最低一半样本，比较分区及预设水深所需运行时间。",
+  "core_mechanism": "把每罐毫升除以受水面积换算毫米，按深度排序后核算干区均值与全区均值之比，再由分钟数计算平均和干区施水率。以同分处理与排除理由保留完整样本贡献。",
+  "inputs_outputs": "分区接水 CSV、罐口面积和运行分钟、可选目标水深 → 逐罐水深/最低组标志、DU、mm/h、运行时间及质量说明。",
+  "distinct_from_related_projects": [
+    "c704164 登记中 c7149f02/P09 的灌溉是集体决策游戏。此处按现场接水体积评估喷头覆盖，逐罐可复算。"
+  ],
+  "project_path": "catchcan-ledger--60acf055--p07",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:08+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

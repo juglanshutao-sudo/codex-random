@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P10",
+  "slot": "P10",
+  "name": "slit-orchestra",
+  "slug": "slit-orchestra",
+  "owner": "/root/p10",
+  "claim_event_id": "82e7deaffbac44deb0407b271eb64606",
+  "transaction_id": "8e52bb9e935f4a9b8e37ec6f9b0f0c18",
+  "attempt_id": "8e52bb9e935f4a9b8e37ec6f9b0f0c18",
+  "claim_sequence": 1024,
+  "based_on_coordination_commit": "fc81f43bc280a67e5d27916558af1ee2b95f6edd",
+  "purpose": "《缝光乐团》是一首三乐章手绘光学声轨作品：售票窗的齿轮、夜场的长廊、末班散场。观众可以用眼辨认产生一段声音的墨迹。",
+  "main_user_action": "听完整作品，查看每个乐章的声轨图；在一段可编辑的实际图轨上抹去、加宽或替换图形，再通过读片器听出变化。",
+  "core_mechanism": "以时轴方向的像素行和横向黑白/灰度面积表示曝光，读片器直接打开成品图像，积分每行透光量，再以有限狭缝宽度进行纵向平均，去直流并输出 PCM。谱中梳齿、收束波带、锯口和留白以变长、叠合、疏密和回返构成三幕。",
+  "inputs_outputs": "带原创几何笔画和时间刻度的三幕图谱，或经用户编辑的声轨光栅 → 可听 WAV，实际参与解码的无损 PNG/PGM 条带，独立查看用的分镜印张与段落时码",
+  "distinct_from_related_projects": [
+    "剪纸打孔乐器把离散孔位映到音高，波表台插值周期音色，本作连续积分同一幅图像的透光面积，几何重复本身构成声波，可从仅有的光栅文件重新听到整部作品。"
+  ],
+  "project_path": "slit-orchestra--60acf055--p10",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:08+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}
