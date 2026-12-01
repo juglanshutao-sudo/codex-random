@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-33bd978d-P11-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 91,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "工程学习者研究事件时间聚合语义",
+  "main_user_action": "投递乱序事件、推进水位、保存恢复、查看输出订正",
+  "core_mechanism": "显式水位与允许延迟、窗口重发、迟到旁路和可重放快照",
+  "inputs_outputs": "带键事件日志 → 窗口增量、过迟事件及可重开的状态",
+  "distinct_from_related_projects": [
+    "clause-kiln 推导关系闭包，本题实现实时事件时间窗口语义。"
+  ],
+  "project_path": "watermark-works--33bd978d--p11",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.687242+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-33bd978d-P01-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 81,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "研究分层材料上的稳态热传导",
+  "main_user_action": "比较网格面参数与热流误差",
+  "core_mechanism": "非均匀半单元串联热阻、算术面值和闭式误差归因",
+  "inputs_outputs": "层厚、导率、边温 → 温度与逐面热阻缺口",
+  "distinct_from_related_projects": [
+    "kiln-profile 计算容积，本题分析跨材料界面通量。 cellar-heat 以单热容基线做瞬态热响应，heat-ledger 对照时间离散；本题检验稳态分层材料的界面热阻缺口恒等式。"
+  ],
+  "project_path": "resistance-ledger--33bd978d--p01",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.685602+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}

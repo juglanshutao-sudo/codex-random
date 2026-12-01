@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-33bd978d-P02-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 82,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "研究时钟频率观测缺口对 Allan 偏差的影响",
+  "main_user_action": "对比完整频率序列和三种缺失样本处理规则",
+  "core_mechanism": "按连续窗口计算重叠 Allan 偏差并与前值填充、压缩时间及完整真值对照",
+  "inputs_outputs": "带种子时钟序列和缺口模式 → 各尺度偏差、有效样本对数与反例",
+  "distinct_from_related_projects": [
+    "echo-lock 估双通道声延时，本题研究振荡器频率稳定度；epoch-weave 核对元数据有效期。"
+  ],
+  "project_path": "gap-allan--33bd978d--p02",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.685880+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}

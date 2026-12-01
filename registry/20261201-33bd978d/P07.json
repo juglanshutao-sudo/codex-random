@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-33bd978d-P07-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 87,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "日历迁移人员核对重复会议迁移后的变化",
+  "main_user_action": "在指定本地日期窗口展开两份 iCalendar 并逐次对照",
+  "core_mechanism": "保留原始 RECURRENCE-ID，合并取消、改期、排除日期和夏令时",
+  "inputs_outputs": "两份 ICS 与窗口 → 各次会议实际起止变化及原因",
+  "distinct_from_related_projects": [
+    "transfer-clock 检查公共交通接续，本题对照日历例外身份和时区。 calendar-fold 生成时间实例，本题比较迁移前后 ICS，关联改期/取消的原始实例身份。"
+  ],
+  "project_path": "ical-exception-desk--33bd978d--p07",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.686658+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}

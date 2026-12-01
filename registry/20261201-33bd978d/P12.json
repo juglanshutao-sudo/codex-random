@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-33bd978d-P12-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 92,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "档案编辑核对两份拼写和字段不一致的名录",
+  "main_user_action": "训练成对字段比较模型、查看冲突和接受/驳回匹配",
+  "core_mechanism": "从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定",
+  "inputs_outputs": "两份 CSV 与独立标签 → 可改写核对表与可追溯决策",
+  "distinct_from_related_projects": [
+    "ocr-jury 纠正文字识别，chord-notary 识别音乐，本题对齐跨表实体。"
+  ],
+  "project_path": "match-folio--33bd978d--p12",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.687401+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-33bd978d-P16-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 96,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "作曲者用音粒库拼出另一条声音轮廓",
+  "main_user_action": "从自己的短录音取粒，匹配目标节奏与音色轮廓、渲染试听",
+  "core_mechanism": "逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱",
+  "inputs_outputs": "原料 WAV 与目标 WAV → 重组作品、音粒来源时间谱",
+  "distinct_from_related_projects": [
+    "porcelain-hours 合成共振，fugue-deck 编写对位，本题从录音取粒再拼接。"
+  ],
+  "project_path": "grain-museum--33bd978d--p16",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.688262+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}

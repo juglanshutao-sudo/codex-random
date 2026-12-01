@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-33bd978d-P06-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 86,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "译者定位版本间新增的本地化退化",
+  "main_user_action": "比较同语种发布前后的 PO",
+  "core_mechanism": "上下文键、复数槽、模糊状态和 printf 参数绑定差分",
+  "inputs_outputs": "两版 PO → 逐条回归和改善",
+  "distinct_from_related_projects": [
+    "历史短索引没有 PO 目录差分。 plural-press 检验单份格式字符串，本题以两版退化、修复、继承债和覆盖不变时的新增掉译为核心。"
+  ],
+  "project_path": "po-release-delta--33bd978d--p06",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.686560+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}

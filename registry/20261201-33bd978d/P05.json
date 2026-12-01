@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-33bd978d-P05-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 85,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "有无障碍需求的教材读者和编辑对照纸版页码",
+  "main_user_action": "按纸版页标定位电子段落并反查段落所属纸页，审查页表分歧",
+  "core_mechanism": "把 EPUB page-list 与内容中的 pagebreak 按标识和文档位置匹配，构造双向索引，保留罗马数字等标签",
+  "inputs_outputs": "含页标 EPUB → 双向纸电页码表及 unmatched/ambiguous 报告",
+  "distinct_from_related_projects": [
+    "spine-walk 审计目录可达性，本题以纸书页码和分页标记互证，独立于 TOC。"
+  ],
+  "project_path": "page-crosswalk--33bd978d--p05",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.686292+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}

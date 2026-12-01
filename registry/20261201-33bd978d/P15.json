@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-33bd978d-P15-1",
+  "transaction_id": "014c354c6218400099e22a6ecbbda6a5",
+  "attempt_id": "014c354c6218400099e22a6ecbbda6a5",
+  "claim_sequence": 95,
+  "based_on_coordination_commit": "44e18f905597f412b0416b0c56c2132b21bd138f",
+  "purpose": "现场录音师按标记切割音频且保留原始时码",
+  "main_user_action": "拆分 PCM Broadcast WAVE 并复核起始样本",
+  "core_mechanism": "RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移",
+  "inputs_outputs": "带标记 BWF → 分段音频及可核对样本清单",
+  "distinct_from_related_projects": [
+    "roomtone-lab 合成回声，本题处理既有录音元数据。 runfold 编辑原件标记，本题无损分割音频并平移 BWF 原始时码，产物是可无损重拼的录音分段。"
+  ],
+  "project_path": "bwf-slice--33bd978d--p15",
+  "work_branch": "lab/20261201-33bd978d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:06:39.688016+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人开展核心验证，随后独立评审"
+}
