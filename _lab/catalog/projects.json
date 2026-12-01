@@ -859,6 +859,21 @@
     "path": "drop-score"
   },
   {
+    "title": "标本附表对账 · DwC Link",
+    "summary": "Descriptor-driven dialects, exact foreign-key lookup, row provenance and fingerprinted reviewer decisions",
+    "category": "C",
+    "status": "已完成并通过独立复验",
+    "source": "dwc-link--13021313--p05/project.json",
+    "source_sha256": "f32e3b4520116b64b1910428c76625f946d0fb96081cc3677bf3111a54f015b5",
+    "project_id": "20261201-13021313-P05",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "evidence/estuary-handoff.json",
+    "run": "dwc_link.py",
+    "batch_id": "20261201-13021313",
+    "path": "dwc-link--13021313--p05"
+  },
+  {
     "title": "听尺 · Echo Survey",
     "summary": "一间看不见平面图的阅览室，四束没有墙名的回声。仪器向东移动一米，有两束回声仍在原来的时刻抵达。它们来自哪两面墙？《听尺》让你从少量观测中复原一间房，最后带走一张有尺寸、测点和原始读数的 SVG 图纸。",
     "category": "历史",
@@ -3511,6 +3526,21 @@
     "run": "python print_job.py render examples/tide.prn my-proof --paper 4 3",
     "batch_id": "20261201-1cb6b284",
     "path": "ribbon-carriage--1cb6--p14"
+  },
+  {
+    "title": "爬升账本 · RidgeLedger",
+    "summary": "连续轨段上的极值迟滞、显式首尾计量与逐笔可追溯导出",
+    "category": "C",
+    "status": "已完成并通过独立复验",
+    "source": "ridgeledger--13021313--p06/project.json",
+    "source_sha256": "3b496a7fee0cff7041d5b2792995ec9479d758165cd95ffd74edddc940a3d382",
+    "project_id": "20261201-13021313-P06",
+    "version": "3.0",
+    "review": "reviews/final.md",
+    "demo": "samples/puhoi-track.gpx",
+    "run": "ridgeledger.py",
+    "batch_id": "20261201-13021313",
+    "path": "ridgeledger--13021313--p06"
   },
   {
     "title": "山脊唱片 · Ridgeline Records",
