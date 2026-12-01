@@ -24,7 +24,9 @@ TABLES = {
 }
 OPTIONAL = {"calendar", "calendar_dates", "frequencies", "transfers"}
 FIELDS = ("arr_date arr_time arr_trip arr_route arr_service arr_seq dep_date dep_time dep_trip "
-          "dep_route dep_service dep_seq wait_s minimum_s slack_s rule status").split()
+          "dep_route dep_service dep_seq wait_s minimum_s slack_s rule status "
+          "arr_stop arr_record arr_utc arr_calendar arr_terminal_stop arr_terminal_seq "
+          "dep_stop dep_record dep_utc dep_calendar dep_origin_stop dep_origin_seq").split()
 
 
 def seconds(s):
@@ -53,19 +55,22 @@ def calendar(weekly, exceptions):
     if not weekly and not exceptions:
         raise ValueError("need calendar.txt or calendar_dates.txt service records")
     by_day = {}
-    for r in exceptions:
+    for record, r in enumerate(exceptions, 2):
         key = (r["date"], r["service_id"])
         if key in by_day or r["exception_type"] not in ("1", "2"):
             raise ValueError(f"ambiguous or invalid calendar_dates entry {key}")
-        by_day[key] = r["exception_type"]
+        by_day[key] = (r["exception_type"], record)
 
     def active(day):
         key = day.strftime("%Y%m%d")
-        ids = {r["service_id"] for r in weekly if r["start_date"] <= key <= r["end_date"]
-               and r[WEEK[day.weekday()]] == "1"}
-        for (d, sid), kind in by_day.items():
+        ids = {r["service_id"]: f"calendar.txt#{i}" for i, r in enumerate(weekly, 2)
+               if r["start_date"] <= key <= r["end_date"] and r[WEEK[day.weekday()]] == "1"}
+        for (d, sid), (kind, record) in by_day.items():
             if d == key:
-                (ids.add if kind == "1" else ids.discard)(sid)
+                if kind == "1":
+                    ids[sid] = f"calendar_dates.txt#{record}"
+                else:
+                    ids.pop(sid, None)
         return ids
     return active
 
@@ -81,9 +86,16 @@ def specificity(rule):
     return int(bool(fr)) + int(bool(tr))
 
 
-def evaluate(rules, arrival, departure, wait, fallback):
+def evaluate(rules, arrival, departure, endpoints, wait, fallback):
     keys = [arrival["trip"], departure["trip"], arrival["route"], departure["route"]]
-    matches = [r for r in rules if all(not r.get(k) or r[k] == v for k, v in zip(KEYS, keys))]
+    matches = []
+    linked_ends = (arrival["seq"] == endpoints[arrival["trip"]][1][0]
+                   and departure["seq"] == endpoints[departure["trip"]][0][0])
+    for r in rules:
+        if r["transfer_type"] in ("4", "5") and not linked_ends:
+            continue
+        if all(not r.get(k) or r[k] == v for k, v in zip(KEYS, keys)):
+            matches.append(r)
     if matches:
         score = max(map(specificity, matches))
         top = [r for r in matches if specificity(r) == score]
@@ -145,16 +157,22 @@ def audit(a):
         rules = []
         for line, r in enumerate(read("transfers"), 2):
             linked = r["transfer_type"] in ("4", "5")
-            if all(r.get(k) in ancestors(sid) or (linked and not r.get(k))
-                   for k, sid in [("from_stop_id", a.from_stop), ("to_stop_id", a.to_stop)]):
-                rules.append(dict(r, _line=line))
+            if linked:
+                if not (r.get("from_trip_id") and r.get("to_trip_id")):
+                    raise ValueError(f"transfers.txt#{line}: linked trips require both trip IDs")
+                if r.get("from_stop_id") not in ("", None, a.from_stop) or r.get("to_stop_id") not in ("", None, a.to_stop):
+                    continue
+            elif r.get("from_stop_id") not in ancestors(a.from_stop) or r.get("to_stop_id") not in ancestors(a.to_stop):
+                continue
+            rules.append(dict(r, _line=line))
         events = {"arr": [], "dep": []}
-        limits = {}
+        endpoints = {}
         excluded = Counter()
-        for r in read("stop_times"):
+        for record, r in enumerate(read("stop_times"), 2):
             tid, seq = r["trip_id"], int(r["stop_sequence"])
-            low, high = limits.get(tid, (seq, seq))
-            limits[tid] = min(seq, low), max(seq, high)
+            place = (seq, r["stop_id"])
+            low, high = endpoints.get(tid, (place, place))
+            endpoints[tid] = min(place, low), max(place, high)
             for side, sid, field, access in [
                 ("arr", a.from_stop, "arrival_time", "drop_off_type"),
                 ("dep", a.to_stop, "departure_time", "pickup_type")]:
@@ -165,36 +183,43 @@ def audit(a):
                     why = "frequency" if tid in frequency else ("blank_clock" if not r[field] else access)
                     excluded[side + "_" + why] += 1
                     continue
-                events[side].append(dict(trip=tid, seq=seq, sec=seconds(r[field]), time=r[field],
+                events[side].append(dict(trip=tid, seq=seq, stop=sid, record=record, sec=seconds(r[field]), time=r[field],
                                          service=trip["service_id"], route=trip["route_id"]))
     arrival_services = active(a.date)
     arrivals = [e for e in events["arr"] if e["service"] in arrival_services
-                and start <= e["sec"] < end and e["seq"] > limits[e["trip"]][0]]
+                and start <= e["sec"] < end and e["seq"] > endpoints[e["trip"]][0][0]]
     arrivals.sort(key=lambda e: (e["sec"], e["trip"], e["seq"]))
-    dep = [e for e in events["dep"] if e["seq"] < limits[e["trip"]][1]]
+    dep = [e for e in events["dep"] if e["seq"] < endpoints[e["trip"]][1][0]]
     base = anchor(a.date, tz)
     timetable = []
     max_days = max((e["sec"] // 86400 for e in dep), default=0)
     for offset in range(start // 86400 - max_days - 2, (end + a.window) // 86400 + 3):
         day = a.date + timedelta(days=offset)
         services, shift = active(day), anchor(day, tz) - base
-        timetable.extend((shift + e["sec"], day, e) for e in dep
+        timetable.extend((shift + e["sec"], day, e, services[e["service"]]) for e in dep
                          if e["service"] in services and start <= shift + e["sec"] < end + a.window)
     timetable.sort(key=lambda v: (v[0], v[2]["trip"], v[2]["seq"]))
     clocks = [v[0] for v in timetable]
     rows = []
-    def leg(prefix, day, event):
-        return {prefix + "_" + k: (day.isoformat() if k == "date" else event[k])
-                for k in ("date", "time", "trip", "route", "service", "seq")}
+    def leg(prefix, day, event, clock, calendar_ref):
+        arrival = prefix == "arr"
+        end = "terminal" if arrival else "origin"
+        seq, stop = endpoints[event["trip"]][1 if arrival else 0]
+        proof = {k: event[k] for k in ("time", "trip", "route", "service", "seq", "stop", "record")}
+        proof.update(date=day.isoformat(), calendar=calendar_ref,
+                     utc=datetime.fromtimestamp(clock, timezone.utc).isoformat())
+        proof[end + "_seq"], proof[end + "_stop"] = seq, stop
+        return {prefix + "_" + k: v for k, v in proof.items()}
+
     for arr in arrivals:
-        origin = leg("arr", a.date, arr)
+        origin = leg("arr", a.date, arr, base + arr["sec"], arrival_services[arr["service"]])
         before = len(rows)
-        for clock, day, event in timetable[bisect_left(clocks, arr["sec"]):bisect_right(clocks, arr["sec"] + a.window)]:
+        for clock, day, event, service_ref in timetable[bisect_left(clocks, arr["sec"]):bisect_right(clocks, arr["sec"] + a.window)]:
             if (a.date, arr["trip"]) == (day, event["trip"]):
                 continue
             wait = clock - arr["sec"]
-            status, minimum, slack, rule = evaluate(rules, arr, event, wait, a.assume_min)
-            rows.append({**origin, **leg("dep", day, event), "wait_s": wait, "status": status,
+            status, minimum, slack, rule = evaluate(rules, arr, event, endpoints, wait, a.assume_min)
+            rows.append({**origin, **leg("dep", day, event, base + clock, service_ref), "wait_s": wait, "status": status,
                          "rule": rule, "minimum_s": minimum, "slack_s": slack})
         if len(rows) == before:
             rows.append({**origin, "status": "no_departure"})
@@ -212,6 +237,7 @@ def cli():
         p.add_argument("--" + flag, required=True)
     p.add_argument("--window", type=int, default=900, help="inclusive candidate wait in seconds (0–86400)")
     p.add_argument("--assume-min", type=int, help="auditor minimum in seconds for unlisted/type 0")
+    p.add_argument("--explain", action="store_true", help="show original records, endpoint sequences and service calendars in text view")
     p.add_argument("--format", choices=["text", "csv", "json"], default="text")
     a = p.parse_args()
     try:
@@ -231,6 +257,14 @@ def cli():
             disp = {k: "—" if v is None else str(v) for k, v in r.items()}
             print(("{arr_time}  {arr_route:10}  {dep_date:10} {dep_time:8}                "
                    "{dep_route:10}  {wait_s:>5}  {minimum_s:>5} {slack_s:>7}  {status} {rule}").format(**disp))
+            if a.explain:
+                for prefix, edge in [("arr", "terminal"), ("dep", "origin")]:
+                    if r[prefix + "_record"] is None:
+                        continue
+                    print(f"  {prefix}: {r[prefix + '_date']} {r[prefix + '_trip']} "
+                          f"{r[prefix + '_stop']}[{r[prefix + '_seq']}] "
+                          f"stop_times.txt#{r[prefix + '_record']} · {r[prefix + '_calendar']} · "
+                          f"{edge}={r[prefix + '_' + edge + '_stop']}[{r[prefix + '_' + edge + '_seq']}]")
     if result["excluded_stop_time_records_feedwide"] and a.format != "json":
         print("Excluded records (all service dates at selected platforms):",
               result["excluded_stop_time_records_feedwide"], file=sys.stderr)
