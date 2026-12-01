@@ -5,9 +5,37 @@
   "name": "Level Loop · 水准手簿复核",
   "category": "F",
   "purpose": "让闭合与附合水准测量的技术员由测站读数和控制点得到可追溯的成果表与超限诊断。",
-  "mechanism": "验证单路线测站衔接，由原始后前视计算闭合差，以精确平方比较检查任务限差，在毫米格点按累计距离比例配分。",
+  "mechanism": "按原始测站行归算高差，分别检查全路线与相邻已知基点之间的闭合差，以整毫米累计距离配分保持各个控制高程。",
   "run": "python3 -B level.py samples/courtyard.json samples/courtyard.csv",
   "verify": "python3 -B verify.py",
-  "evidence": ["v0/probe.py", "v0/results.txt", "samples/courtyard.csv", "samples/canal.csv", "samples/canal-over.csv", "samples/icsm-table6.csv", "evidence/courtyard.txt", "evidence/canal.txt", "evidence/canal-over.txt", "evidence/icsm-table6.txt", "evidence/verification.txt", "docs/sources.md"],
-  "status": "review_pending"
+  "evidence": [
+    "v0/probe.py",
+    "v0/results.txt",
+    "samples/courtyard.csv",
+    "samples/canal.csv",
+    "samples/canal-over.csv",
+    "samples/icsm-table6.csv",
+    "evidence/courtyard.txt",
+    "evidence/canal.txt",
+    "evidence/canal-over.txt",
+    "evidence/icsm-table6.txt",
+    "evidence/verification.txt",
+    "docs/sources.md",
+    "samples/courtyard-control.json",
+    "samples/courtyard-compensating.csv",
+    "evidence/checkpoint-pass.txt",
+    "evidence/checkpoint-over.txt",
+    "evidence/verification-v2.txt",
+    "evidence/verification-v3.txt",
+    "docs/reviews/p04.md"
+  ],
+  "status": "研发与独立评审通过",
+  "version": "V3",
+  "reviewed_code_commit": "77737be090c9941e0508e2716f43c81a250ac63d",
+  "core_mechanism": "按原始测站行归算高差，分别检查全路线与相邻已知基点之间的闭合差，以整毫米累计距离配分保持各个控制高程。",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p04.md"
+  ],
+  "demo": "evidence/checkpoint-over.txt"
 }

@@ -8,6 +8,25 @@
   "mechanism": "CPU ExtraTrees、成对内部点遮挡、共享插值特征、书写者聚类配对实验和按分差复核。",
   "run": "python inkgap.py predict examples/trace.json",
   "verify": "python verify.py --retrain",
-  "evidence": ["docs/protocol.md", "evidence/v0-smoke.json", "evidence/rows.csv.gz", "evidence/summary.json", "evidence/counterexamples.json", "evidence/results.png", "evidence/demo-resolved.json"],
-  "status": "review_pending"
+  "evidence": [
+    "docs/protocol.md",
+    "evidence/v0-smoke.json",
+    "evidence/rows.csv.gz",
+    "evidence/summary.json",
+    "evidence/counterexamples.json",
+    "evidence/results.png",
+    "evidence/demo-resolved.json",
+    "evidence/batch-sensitivity.json"
+  ],
+  "status": "研发与独立评审通过",
+  "version": "V3",
+  "reviewed_code_commit": "5291905a9ac72c6c3eff41dade6ccaba7115a578",
+  "core_mechanism": "CPU ExtraTrees、成对内部点遮挡、共享插值特征、书写者聚类配对实验和按分差复核。",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p11.md",
+    "docs/reviews/p12.md",
+    "docs/reviews/p13.md"
+  ],
+  "demo": "evidence/results.png"
 }

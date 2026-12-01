@@ -18,6 +18,20 @@ python tide.py export slow-tide.json take01
 
 打开 `sunset.png` 检查第 5 刻的构图。缓潮版让水纹每 3 刻反向跨过两个槽位，并提前一个颜色槽，与倒影和灯火重新对齐。重开该版可看到三个分周期均为 12；打开 `take01/loop.gif` 预览时长 0.96 秒，`frames/0000.png` 至 `0011.png` 和 GIF 帧一一对应。色带名相同即编辑已有条目；工程另存到别的目录时会更新 PNG 的相对路径。分发工程时将引用的源图一同提供。
 
+## 把工程移交给合作者
+
+发送单张 GIF 可供观看；若对方需要继续改色带，运行 pack，然后将生成的整个目录交给对方。包内的 score.json 固定引用同目录 source.png，收件人可以把文件夹移动或改名，再检查接收内容。源图已从不透明索引与色表重新编码，作者备注、ICC 及其他 PNG 附加数据不随包传递。
+
+```sh
+python tide.py pack slow-tide.json harbor-delivery
+python tide.py check harbor-delivery
+python tide.py frame harbor-delivery/score.json recipient-preview.png 5
+python tide.py band harbor-delivery/score.json recipient-version.json 引航灯 --phase 1
+python tide.py pack recipient-version.json harbor-delivery-2
+```
+
+check 独立核对工程与源图文件、色表和索引矩阵的 SHA-256、尺寸与周期。纯重压缩可改变文件摘要；调换两个颜色会额外报告 palette_sha256；改一个像素索引会额外报告 index_sha256。这些记录用于对照双方认可的移交清单，清单本身未签名。接手者可以用普通命令继续创作并为下一版生成新的清单。 [可搬移的完整示例](evidence/handoff/) · [核对输出](evidence/v3-handoff.txt)
+
 ## 从自己的索引画开始
 
 ```sh
@@ -47,6 +61,6 @@ ffprobe -v error -count_frames -show_entries stream=width,height,nb_read_frames,
 
 V0 的双带探查发现 Pillow 会把 12 刻合为 6 个延时更长的 GIF 图像块。V1 只编码一次全帧 LZW 索引数据，然后为每刻写入对应的局部色表和显示时长。即使两刻外观一致，交付帧号仍可直接对应时间轴。FFprobe 独立读得 24 帧、1.920000 秒。自验通过公开命令从空白建谱、更改方向/步幅/相位、重新打开项目，并用独立的原表项到目标槽映射逐帧检查 PNG 像素索引、色表、GIF 的 RGB 与时长。同时检查暂停、重色、重叠区间、已有输出和超长周期。 [V0 实测](evidence/v0/output.txt) · [V1 核验](evidence/verification.txt)
 
-单图上限 400 万像素，完整导出上限 4096 刻和 1.8 亿像素·刻；show 仍可查看更长周期，frame 可单独渲染所需刻。GIF 的基础时钟为 10ms；某些播放器会拉长很短的逐帧延迟。当前样例使用 80ms/刻。 [参照、立项取舍和素材来源](docs/choices.md) · [可复画的原图脚本](examples/paint.py)
+单图上限 400 万像素。GIF 宽、高各自最多 65535 像素，任一轴超过此值仍可用 frame 获取单张 PNG。完整导出上限 4096 刻和 1.8 亿像素·刻；show 仍可查看更长周期，frame 可单独渲染所需刻。GIF 的基础时钟为 10ms；某些播放器会拉长很短的逐帧延迟。当前样例使用 80ms/刻。 [参照、立项取舍和素材来源](docs/choices.md) · [可复画的原图脚本](examples/paint.py)
 
-批次 20261201-e9485e，负责人 P12。V1 已交独立评审。
+批次 20261201-e9485e，负责人 P12。V1 独立评审指出两处输入边界。V2 已修正，V3 加入可搬移工程与内容核对。 [初审与后续复验](docs/reviews/p02.md) · [逐阶段变更与验证](docs/iterations.md)

@@ -38,3 +38,11 @@ for plate in sorted((root/'plates').iterdir()):
     if abs(total-sum(float(r['effective_min']) for r in rows)) > .002:
         raise ValueError(f'energy ledger mismatch in {plate}')
     print(f'{plate.name} {size} days={len(rows)} effective_min={total:.3f} pixels_lit={np.count_nonzero(raw)} byte_replay=OK inverse=OK occlusion=OK')
+
+import reading
+with tempfile.TemporaryDirectory() as out:
+    reading.make(Path(out))
+    for name in ('reading-print.jpg','sightings.csv'):
+        if (Path(out)/name).read_bytes() != (root/'evidence/v3'/name).read_bytes():
+            raise ValueError(f'Annotated print replay mismatch: {name}')
+    print('reading print + six sky coordinates byte_replay=OK')

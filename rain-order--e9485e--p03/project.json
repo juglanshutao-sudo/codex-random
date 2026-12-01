@@ -21,9 +21,15 @@
     "results/experiment.png",
     "results/burst_position.csv"
   ],
-  "status": "review_pending",
+  "status": "研发与独立评审通过",
   "version": "V3",
   "core_mechanism": "Green–Ampt 单湿润锋模型：分段求积水阈值，再对供水边界和积水入渗积分，与恒定入渗容量比较。",
   "review": "docs/reviews/",
-  "demo": "results/experiment.png"
+  "demo": "results/experiment.png",
+  "reviewed_code_commit": "87319467d7c8ec13cea9b5f3cee552ea3fbc5cbd",
+  "independent_reviews": [
+    "docs/reviews/p07-reproduction.md",
+    "docs/reviews/p08.md",
+    "docs/reviews/p09.md"
+  ]
 }

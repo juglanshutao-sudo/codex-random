@@ -31,3 +31,11 @@ python3 -B -m unittest -v
 种子从 0 到 4294967295。生成器先构造含补给和至少两个样点的返程环，再连通其他冰站；穷举裁判搜索合法行走序列，包括边已走过、剩余口粮与样点领取状态。V0 在 256 个种子上对照任意删边与保护返程环的生成器，得到 51 与 256 个可解地图。V1 增加完整计分、CLI 续局、可核验的 PDF 游戏册和种子回放。[立项、参照与设计](DESIGN.md) · [V0 原始结果](evidence/v0.txt) · [V1 核验](evidence/v1-all.txt)
 
 纸册已经逐页渲染，验证限于数字 PDF，尚未实物打印。[教程样张](evidence/guide.png)
+
+## 复盘岔路
+
+`python3 floe.py debrief 9 EABC` 比较已经走到 C 时的两个选择。去 D 会取得补给，却无法再把样本带回营地。去 G 仍可拿 23 分，工具会给出可逐步重放的返营路线。复盘也接受已结束的路线。V2 的已填任务单按成功、受困和途中分别显示入库分数。V3 的岔路比较从当前状态穷举所有合法返程。参见[复盘实录](evidence/v3/fork.txt)和[测试结果](evidence/v3/tests.txt)。
+
+## 纸册字体
+
+游戏册和已填路线 PDF 将中文字体 Droid Sans Fallback 按用到的字形生成子集。原字体由 Android Open Source Project 以 Apache License 2.0 发布，随 PyMuPDF 1.26.6 所用的 MuPDF 1.26.11 提供。生成器取出的原字体与该版上游 Git blob `cc7d41d3483cafbbbda246ee4a2bb93f88a51835` 一致。再分发纸册 PDF 时请随附项目中的字体版权通知与许可文本。[随附原始通知及完整许可](third-party/DroidSansFallback-NOTICE.txt) · [上游字体](https://github.com/ArtifexSoftware/mupdf/blob/1.26.11/resources/fonts/droid/DroidSansFallback.ttf) · [上游通知](https://github.com/ArtifexSoftware/mupdf/blob/1.26.11/resources/fonts/droid/NOTICE)

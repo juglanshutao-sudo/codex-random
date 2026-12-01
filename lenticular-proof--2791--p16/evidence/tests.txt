@@ -1,3 +1,6 @@
+test_16_bit_rgb_rejected_in_both_roles_before_downconversion (test_proof.Workflow.test_16_bit_rgb_rejected_in_both_roles_before_downconversion) ... ok
+test_chart_readback_reports_adjacent_differences_for_both_orientations (test_proof.Workflow.test_chart_readback_reports_adjacent_differences_for_both_orientations) ... ok
+test_colliding_chart_candidates_name_actual_duplicate_groups (test_proof.Workflow.test_colliding_chart_candidates_name_actual_duplicate_groups) ... ok
 test_exact_columns_png_density_and_readback (test_proof.Workflow.test_exact_columns_png_density_and_readback) ... ok
 test_initialise_reopen_and_output_collision (test_proof.Workflow.test_initialise_reopen_and_output_collision) ... ok
 test_mismatched_and_transparent_sources_fail_cleanly (test_proof.Workflow.test_mismatched_and_transparent_sources_fail_cleanly) ... ok
@@ -5,10 +8,11 @@ test_missing_density_fails (test_proof.Workflow.test_missing_density_fails) ... 
 test_noninteger_half_pixel_boundary_phase_and_reversed_rows (test_proof.Workflow.test_noninteger_half_pixel_boundary_phase_and_reversed_rows) ... ok
 test_pitch_chart_physical_tick_spacing_and_five_distinct_bands (test_proof.Workflow.test_pitch_chart_physical_tick_spacing_and_five_distinct_bands) ... ok
 test_reaudit_finds_corruption_and_phase_error (test_proof.Workflow.test_reaudit_finds_corruption_and_phase_error) ... ok
+test_rejects_rotated_output_despite_correct_payload_and_density (test_proof.Workflow.test_rejects_rotated_output_despite_correct_payload_and_density) ... ok
 test_rejects_undersampled_plan_without_partial_outputs (test_proof.Workflow.test_rejects_undersampled_plan_without_partial_outputs) ... ok
 test_true_fractional_period (test_proof.Workflow.test_true_fractional_period) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.844s
+Ran 13 tests in 2.686s
 
 OK

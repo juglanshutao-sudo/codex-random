@@ -1,0 +1,10 @@
+P06 · clickmap--e9485e--p06
+Reviewed code ec478219d8665475f1129a1ca01575178c2ff85e
+git archive of this project only, fresh temporary directory.
+$ python -B verify.py
+PASS: 7/8 extract, three passes and one lead-in; 16 clicks; drift 0.184 samples.
+PASS: draft/edit/reopen/reorder/remove/count-in; 15 impulses, maximum offset 0.032 samples.
+PASS: original example, 44 clicks, 16.065792 s, offset 0.496 samples.
+PASS: Tchaikovsky cello practice, 61 clicks, 44.791680 s, offset 0.488 samples.
+
+Exit 0

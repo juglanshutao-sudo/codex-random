@@ -1,0 +1,33 @@
+test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) ... 
+  test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) (parent='B') ... FAIL
+  test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) (parent='D') ... FAIL
+  test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) (parent='E') ... FAIL
+
+======================================================================
+FAIL: test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) (parent='B')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_sources.py", line 25, in test_multiple_families_roles_and_archival_rows
+    self.assertEqual(citation.get("evidence"), [
+AssertionError: None != [{'line': 8, 'text': '1 ADOP'}, {'line': [220 chars]er'}]
+
+======================================================================
+FAIL: test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) (parent='D')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_sources.py", line 25, in test_multiple_families_roles_and_archival_rows
+    self.assertEqual(citation.get("evidence"), [
+AssertionError: None != [{'line': 13, 'text': '1 ADOP'}, {'line':[224 chars]ex'}]
+
+======================================================================
+FAIL: test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) (parent='E')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_sources.py", line 25, in test_multiple_families_roles_and_archival_rows
+    self.assertEqual(citation.get("evidence"), [
+AssertionError: None != [{'line': 20, 'text': '1 ADOP'}, {'line':[216 chars]er'}]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.295s
+
+FAILED (failures=3)

@@ -9,3 +9,5 @@
 | [NGS LOCUS，Description of Output Files](https://www.ngs.noaa.gov/locus/outputfiles.xhtml) | .ph1 报表包括起算高程、沿线距离与观测成果；.adj 标注约束和调整报告，以残差及归一化指标标出待检段。[服务说明](https://ngs.noaa.gov/locus/LOCUS.xhtml) | 本工具给使用普通 CSV 手簿的技术员，在同一行并列原始与改后量，提供简单单路线分配。LOCUS 还处理重力及观测系统改正和测网约束。仅查阅美国政府服务的公开说明，未上传观测，未调用其处理引擎或复制其软件。 |
 
 院区、支渠及超限转录均为作者编写的练习数据，文件中的基点和任务单为虚构示例。四份文本成果由本项目程序生成。运行时只依赖 Python 标准库。
+
+V3 的中间基点复核还参考 NOAA 手册中对沿线已知点进行比较的做法。原书说明控制点之间出现高程差跳变可提示异常；本项目针对有独立已知高程的简单路线，报告相邻控制点的分段实测差、限差与原始行号。各段与全线同时通过是本项目的任务规则。教学用 TP-2 高程卡和正反读数为本项目新编。[NOAA Geodetic Leveling，控制点比对](https://www.ngs.noaa.gov/pub/corbin/precise%20leveling%20materials/precise-leveling-workshop/Manuals/Geodetic_Leveling_NOS_NGS_3.pdf#page=180)

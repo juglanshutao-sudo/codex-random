@@ -39,6 +39,23 @@ class ExpeditionTests(unittest.TestCase):
         low = floe.Lake(0, ('AE','AB'), {}, frozenset(), 1,'')
         self.assertEqual(floe.replay(low, 'EA')[-1].status, 'empty')
 
+    def test_debrief_compares_returnable_and_dead_end_branches(self):
+        lake = floe.generate(9)
+        prefix = 'EABC'
+        options = floe.alternatives(lake, floe.replay(lake,prefix)[-1])
+        self.assertTrue(any(r['destination']=='D' and r['best_score'] is None for r in options))
+        self.assertEqual({r['destination']: r['best_score'] for r in options}, {'D': None, 'G': 23})
+        cli = subprocess.run([sys.executable, 'floe.py', 'debrief', '9', prefix],
+                             check=True, capture_output=True, text=True)
+        self.assertIn('无法带足样本回营', cli.stdout)
+        self.assertIn('最高 23 分', cli.stdout)
+        for option in options:
+            if option['best_score'] is not None:
+                end=floe.replay(lake,option['witness'])[-1]
+                self.assertTrue(end.route.startswith(prefix+option['destination']))
+                self.assertEqual((end.status,end.score),('landed',option['best_score']))
+        self.assertEqual(floe.alternatives(lake,floe.replay(lake,'EABCGFE')[-1]),[])
+
     def test_invalid_seed(self):
         for value in [-1, 2**32, True, 'a']:
             with self.assertRaises(ValueError):

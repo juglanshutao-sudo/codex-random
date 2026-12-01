@@ -9,6 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import numpy as np
+import holdout
 from experiment import CONDITIONS, POLICIES, run, summarize, trial
 
 ROOT=Path(__file__).resolve().parent
@@ -52,13 +53,25 @@ def verify(full=False):
     assert ci[0] < .1 < ci[1] and summary["nominal_10pp_hypothesis"]=="inconclusive"
     pilot=subprocess.check_output([sys.executable,str(ROOT/"evidence/v0/probe.py")],text=True)
     assert pilot==(ROOT/"evidence/v0/stdout.txt").read_text()
+    holdout_dir=ROOT/"evidence/v3"
+    saved=json.loads((holdout_dir/"summary.json").read_text())
+    with (holdout_dir/"pairs.csv").open(newline="") as file:
+        holdout_rows=list(csv.DictReader(file))
+    assert len(holdout_rows)==4096
+    compare(saved,holdout.summarize(holdout_rows))
+    strong=saved["exploratory_v1_edge_comparison"]
+    assert (strong["wins"],strong["losses"],strong["ties"])==(47,42,423)
     if full:
+        with TemporaryDirectory() as tmp:
+            compare(saved,holdout.run(Path(tmp)))
+            with (Path(tmp)/"pairs.csv").open(newline="") as file:
+                assert holdout_rows==list(csv.DictReader(file))
         with TemporaryDirectory() as tmp:
             result=run(Path(tmp))
             compare(summary,result)
             for row,new in zip(raw,read_raw(Path(tmp)/"trials.csv.gz"),strict=True):
                 compare(row,new)
-    print(f"{len(raw)} strategy trajectories verified; every aggregate matches.")
+    print(f"{len(raw)} strategy trajectories verified; every aggregate matches. {len(holdout_rows)} holdout pairs verified.")
 
 
 if __name__=="__main__":
