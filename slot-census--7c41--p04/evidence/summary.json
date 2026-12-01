@@ -1,0 +1,454 @@
+{
+  "design": {
+    "populations": [
+      0,
+      1,
+      4,
+      16,
+      32,
+      64,
+      128,
+      512
+    ],
+    "seeds": "0..127",
+    "initial_frame": 32,
+    "budget": 4096,
+    "paired_bootstrap_draws": 4000,
+    "bootstrap_seed": 24031,
+    "cost": "full frame on success; full budget on censoring",
+    "numpy": "2.3.5",
+    "python": "3.12.14"
+  },
+  "primary": {
+    "population": 128,
+    "method": "schoute",
+    "runs": 128,
+    "completed": 128,
+    "mean_cost": 399.328125,
+    "mean_remaining": 0.0,
+    "reduction": 0.45015060240963856,
+    "paired_bootstrap95": [
+      0.44183798575311917,
+      0.45863879713813915
+    ]
+  },
+  "supported": true,
+  "groups": [
+    {
+      "population": 0,
+      "method": "fixed",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 0,
+      "method": "schoute",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 0,
+      "method": "vacancy",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 0,
+      "method": "oracle",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 1,
+      "method": "fixed",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 1,
+      "method": "schoute",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 1,
+      "method": "vacancy",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 1,
+      "method": "oracle",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 4,
+      "method": "fixed",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 38.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 4,
+      "method": "schoute",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.5625,
+      "mean_remaining": 0.0,
+      "reduction": 0.14309210526315785,
+      "paired_bootstrap95": [
+        0.09484265734265729,
+        0.1867333074534162
+      ]
+    },
+    {
+      "population": 4,
+      "method": "vacancy",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.5625,
+      "mean_remaining": 0.0,
+      "reduction": 0.14309210526315785,
+      "paired_bootstrap95": [
+        0.09484265734265729,
+        0.1867333074534162
+      ]
+    },
+    {
+      "population": 4,
+      "method": "oracle",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 32.5625,
+      "mean_remaining": 0.0,
+      "reduction": 0.14309210526315785,
+      "paired_bootstrap95": [
+        0.09484265734265729,
+        0.1867333074534162
+      ]
+    },
+    {
+      "population": 16,
+      "method": "fixed",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 80.5,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 16,
+      "method": "schoute",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 47.46875,
+      "mean_remaining": 0.0,
+      "reduction": 0.41032608695652173,
+      "paired_bootstrap95": [
+        0.38741655729841984,
+        0.4327651515151515
+      ]
+    },
+    {
+      "population": 16,
+      "method": "vacancy",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 48.6875,
+      "mean_remaining": 0.0,
+      "reduction": 0.3951863354037267,
+      "paired_bootstrap95": [
+        0.3718344287568971,
+        0.41811008981578485
+      ]
+    },
+    {
+      "population": 16,
+      "method": "oracle",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 47.359375,
+      "mean_remaining": 0.0,
+      "reduction": 0.4116847826086957,
+      "paired_bootstrap95": [
+        0.38886598670360395,
+        0.43378142170329664
+      ]
+    },
+    {
+      "population": 32,
+      "method": "fixed",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 120.0,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 32,
+      "method": "schoute",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 85.484375,
+      "mean_remaining": 0.0,
+      "reduction": 0.2876302083333333,
+      "paired_bootstrap95": [
+        0.26500416181973396,
+        0.3096959548861038
+      ]
+    },
+    {
+      "population": 32,
+      "method": "vacancy",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 87.125,
+      "mean_remaining": 0.0,
+      "reduction": 0.2739583333333333,
+      "paired_bootstrap95": [
+        0.2507963852970172,
+        0.2961350068377866
+      ]
+    },
+    {
+      "population": 32,
+      "method": "oracle",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 85.0625,
+      "mean_remaining": 0.0,
+      "reduction": 0.2911458333333333,
+      "paired_bootstrap95": [
+        0.2683662328085595,
+        0.3125
+      ]
+    },
+    {
+      "population": 64,
+      "method": "fixed",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 223.75,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 64,
+      "method": "schoute",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 190.046875,
+      "mean_remaining": 0.0,
+      "reduction": 0.15062849162011172,
+      "paired_bootstrap95": [
+        0.135851110778307,
+        0.16479143798024154
+      ]
+    },
+    {
+      "population": 64,
+      "method": "vacancy",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 187.015625,
+      "mean_remaining": 0.0,
+      "reduction": 0.16417597765363123,
+      "paired_bootstrap95": [
+        0.14835009213038008,
+        0.18001970849405788
+      ]
+    },
+    {
+      "population": 64,
+      "method": "oracle",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 182.171875,
+      "mean_remaining": 0.0,
+      "reduction": 0.18582402234636874,
+      "paired_bootstrap95": [
+        0.16920382411042326,
+        0.20250585343885533
+      ]
+    },
+    {
+      "population": 128,
+      "method": "fixed",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 726.25,
+      "mean_remaining": 0.0,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 128,
+      "method": "schoute",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 399.328125,
+      "mean_remaining": 0.0,
+      "reduction": 0.45015060240963856,
+      "paired_bootstrap95": [
+        0.44183798575311917,
+        0.45863879713813915
+      ]
+    },
+    {
+      "population": 128,
+      "method": "vacancy",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 388.09375,
+      "mean_remaining": 0.0,
+      "reduction": 0.4656196213425129,
+      "paired_bootstrap95": [
+        0.45582177928426504,
+        0.47541059811239383
+      ]
+    },
+    {
+      "population": 128,
+      "method": "oracle",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 370.171875,
+      "mean_remaining": 0.0,
+      "reduction": 0.49029690189328745,
+      "paired_bootstrap95": [
+        0.4821921580185275,
+        0.49873893890911863
+      ]
+    },
+    {
+      "population": 512,
+      "method": "fixed",
+      "runs": 128,
+      "completed": 0,
+      "mean_cost": 4096.0,
+      "mean_remaining": 511.984375,
+      "reduction": 0.0,
+      "paired_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "population": 512,
+      "method": "schoute",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 1705.203125,
+      "mean_remaining": 0.0,
+      "reduction": 0.5836906433105469,
+      "paired_bootstrap95": [
+        0.581607723236084,
+        0.585872745513916
+      ]
+    },
+    {
+      "population": 512,
+      "method": "vacancy",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 1596.453125,
+      "mean_remaining": 0.0,
+      "reduction": 0.6102409362792969,
+      "paired_bootstrap95": [
+        0.6081579208374024,
+        0.61224365234375
+      ]
+    },
+    {
+      "population": 512,
+      "method": "oracle",
+      "runs": 128,
+      "completed": 128,
+      "mean_cost": 1426.640625,
+      "mean_remaining": 0.0,
+      "reduction": 0.6516990661621094,
+      "paired_bootstrap95": [
+        0.649722957611084,
+        0.6536867141723632
+      ]
+    }
+  ]
+}
