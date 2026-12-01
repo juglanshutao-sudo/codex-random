@@ -259,6 +259,8 @@ class Matcher:
 
     def run(self, notes, playback_pass):
         endpoint_refs = defaultdict(list)
+        available = Counter()
+        surplus_stops = Counter()
         for _, group in groupby(notes, key=lambda n: n.position()):
             operations = defaultdict(list)
             for n in group:
@@ -298,6 +300,16 @@ class Matcher:
                             operations[(kind, key)].append(n)
                             if kind in ('start', 'stop'):
                                 endpoint_refs[(kind, key)].append(n.ref)
+            # Stops at an onset cannot consume starts at that same or a later onset.
+            # Ignore staff/instrument identity here to obtain a proven lower bound.
+            for (kind, key), requests in operations.items():
+                if kind == 'stop':
+                    paired = min(available[key], len(requests))
+                    available[key] -= paired
+                    surplus_stops[key] += len(requests) - paired
+            for (kind, key), requests in operations.items():
+                if kind == 'start':
+                    available[key] += len(requests)
             ended = {}
             for kind in ('continue', 'stop'):
                 for (op, key), requests in operations.items():
@@ -323,13 +335,13 @@ class Matcher:
         for key in sorted(self.ambiguous_keys):
             starts = endpoint_refs[('start', key)]
             stops = endpoint_refs[('stop', key)]
-            difference = len(starts) - len(stops)
-            if difference:
-                kind, refs = ('start', starts) if difference > 0 else ('stop', stops)
-                self.finding('unmatched-' + kind + '-count', refs[0],
-                             f'Group has {len(starts)} starts and {len(stops)} stops; '
-                             f'at least {abs(difference)} {kind} endpoint(s) are unmatched. '
-                             'The location identifies the group, not the surplus note.', refs)
+            for kind, count, refs in [('start', available[key], starts),
+                                      ('stop', surplus_stops[key], stops)]:
+                if count:
+                    self.finding('unmatched-' + kind + '-count', refs[0],
+                                 f'Group has {len(starts)} starts and {len(stops)} stops. '
+                                 f'In score order at least {count} {kind} endpoint(s) are unmatched. '
+                                 'The location identifies the group, not the surplus note.', refs)
 
 
 

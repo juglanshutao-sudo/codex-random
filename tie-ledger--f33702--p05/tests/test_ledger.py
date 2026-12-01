@@ -142,3 +142,10 @@ class IndependentReviewCases(unittest.TestCase):
                 errors = [f for f in r['findings'] if f['severity']=='error']
                 self.assertEqual([f['code'] for f in errors],
                                  ['unmatched-'+expected+'-count'] if expected else [])
+
+    def test_later_ambiguous_groups_cannot_repair_earlier_deficit(self):
+        from ledger import audit
+        r = audit(score(note('start'), note('stop') + note('stop', chord=True),
+                        note('start') + note('start', chord=True), note('stop')))
+        errors = [f['code'] for f in r['findings'] if f['severity'] == 'error']
+        self.assertCountEqual(errors, ['unmatched-start-count', 'unmatched-stop-count'])
