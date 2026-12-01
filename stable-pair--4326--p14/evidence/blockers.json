@@ -1,0 +1,61 @@
+{
+  "stable": false,
+  "blocking_pairs": [
+    {
+      "pair": [
+        "柏",
+        "装帧"
+      ],
+      "left": {
+        "current": null,
+        "current_rank": null,
+        "witness_rank": 1
+      },
+      "right": {
+        "current": null,
+        "current_rank": null,
+        "witness_rank": 2
+      }
+    },
+    {
+      "pair": [
+        "柏",
+        "版画"
+      ],
+      "left": {
+        "current": null,
+        "current_rank": null,
+        "witness_rank": 2
+      },
+      "right": {
+        "current": "安",
+        "current_rank": 2,
+        "witness_rank": 1
+      }
+    },
+    {
+      "pair": [
+        "竹",
+        "摄影"
+      ],
+      "left": {
+        "current": null,
+        "current_rank": null,
+        "witness_rank": 1
+      },
+      "right": {
+        "current": "荷",
+        "current_rank": 2,
+        "witness_rank": 1
+      }
+    }
+  ],
+  "unmatched_left": [
+    "柏",
+    "竹"
+  ],
+  "unmatched_right": [
+    "织物",
+    "装帧"
+  ]
+}
