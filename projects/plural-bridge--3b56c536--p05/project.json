@@ -8,8 +8,21 @@
   "mechanism": "Certified periodic class relation and context-keyed per-slot text consensus",
   "summary": "Migrate plural translations to a changed gettext rule and export least-count witnesses for reviewer decisions.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "bridge.py",
-  "verify_argv": ["python", "-B", "verify.py"],
-  "evidence": ["evidence/v0.txt", "evidence/v1-tests.txt", "samples/changed/review.json", "samples/permuted/candidate.po"]
+  "verify_argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ],
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "samples/changed/review.json",
+    "samples/permuted/candidate.po",
+    "evidence/v2-repro.txt",
+    "evidence/v3-tests.txt",
+    "samples/polish-upgrade/triage.txt",
+    "evidence/polish-baseline.txt"
+  ]
 }

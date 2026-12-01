@@ -9,6 +9,7 @@ import tempfile
 
 from catalog import migrate
 from rules import Diagnostic
+from triage import worksheet
 
 
 def main(argv=None):
@@ -25,6 +26,7 @@ def main(argv=None):
         stage = Path(tempfile.mkdtemp(prefix='.plural-bridge-', dir=args.out.parent))
         (stage / 'candidate.po').write_bytes(candidate)
         (stage / 'review.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        (stage / 'triage.txt').write_text(worksheet(report), encoding='utf-8')
         stage.rename(args.out)
         stage = None
     except (ValueError, OSError) as exc:
@@ -35,7 +37,7 @@ def main(argv=None):
             shutil.rmtree(stage, ignore_errors=True)
     entries = report['entries']
     fuzzy = sum(e['candidate_fuzzy'] for e in entries)
-    print(f"{len(entries)} plural entries, {fuzzy} fuzzy. Review {args.out / 'review.json'}")
+    print(f"{len(entries)} plural entries, {fuzzy} fuzzy. Review {args.out / 'triage.txt'}")
     return 0
 
 

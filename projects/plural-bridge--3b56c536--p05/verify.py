@@ -13,6 +13,7 @@ import unittest
 from catalog import migrate
 from rules import Diagnostic, Rule, evaluate, relation
 from vendor import polib
+from triage import worksheet
 
 ROOT = Path(__file__).resolve().parent
 SRC = (ROOT / 'samples/source.po').read_bytes()
@@ -71,6 +72,7 @@ class OutputTests(unittest.TestCase):
             golden = ROOT / 'samples' / name
             self.assertEqual(result, (golden / 'candidate.po').read_bytes())
             self.assertEqual(report, json.loads((golden / 'review.json').read_text()))
+            self.assertEqual(worksheet(report), (golden / 'triage.txt').read_text())
             po = polib.pofile(result.decode())
             self.assertEqual(po.metadata, {**old_po.metadata, 'Plural-Forms': declaration})
             self.assertEqual(str(po[0]), str(old_po[0]))
@@ -93,6 +95,51 @@ class OutputTests(unittest.TestCase):
                 self.assertTrue(d['split_review'])
                 self.assertFalse(report['entries'][1]['candidate_fuzzy'])
                 self.assertEqual(report['entries'][3]['slots'][0]['status'], 'source_incomplete')
+
+    def test_fuzzy_flags_across_blank_lines(self):
+        src = SRC.replace(b'#, python-format\n#|', b'#, python-format, fuzzy\n\n#|')
+        result, report = migrate(src, PERMUTED)
+        assert report['entries'][0]['context'] == 'cart'
+        entry = report['entries'][0]
+        self.assertTrue(entry['candidate_fuzzy'])
+        self.assertEqual([s['status'] for s in entry['slots']], ['source_fuzzy'] * 2)
+        self.assertEqual(entry['source_slots'], {'0': '%d parcel', '1': '%d parcels'})
+        for data in [src, result]:
+            po = polib.pofile(data.decode())
+            item = po.find('%d item', msgctxt='cart')
+            self.assertEqual(set(item.flags), {'fuzzy', 'python-format'})
+            self.assertEqual(item.occurrences, [('cart.py', '37')])
+            self.assertEqual(item.previous_msgid, 'one item')
+            translations = gettext.GNUTranslations(io.BytesIO(po.to_binary()))
+            self.assertEqual(translations.npgettext('cart', '%d item', '%d items', 11), '%d items')
+        for space in (b'\n', b'\n\n', b'   \n'):
+            with self.assertRaisesRegex(Diagnostic, 'fuzzy catalog header'):
+                migrate(b'#, fuzzy\n' + space + SRC, PERMUTED)
+
+    def test_polish_release_triage(self):
+        source = ROOT / 'samples/polish.po'
+        rule = (ROOT / 'samples/polish-new.txt').read_text().strip()
+        golden = ROOT / 'samples/polish-upgrade'
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'result'
+            subprocess.run([sys.executable, '-B', str(ROOT / 'bridge.py'), str(source),
+                            '--rule', rule, '--out', str(out)], capture_output=True, check=True)
+            for name in ('candidate.po', 'review.json', 'triage.txt'):
+                self.assertEqual((out / name).read_bytes(), (golden / name).read_bytes())
+            output = polib.pofile(str(out / 'candidate.po'))
+            self.assertTrue(output.find('file').fuzzy)
+            self.assertFalse(output.find('unit').fuzzy)
+            mo = gettext.GNUTranslations(io.BytesIO(output.to_binary()))
+            for n in (0, 1, 2, 12, 114, 100000013):
+                self.assertEqual(mo.npgettext('units', 'unit', 'units', n), 'szt.')
+            triage = (out / 'triage.txt').read_text()
+            self.assertIn('Unresolved slots: 1. Copied slots requiring split review: 3.', triage)
+            self.assertIn('n=12  old[1] = "pliki"', triage)
+            self.assertNotIn('New slot 0', triage)
+        observation = subprocess.check_output([sys.executable, '-B', str(ROOT / 'evidence/polish_baseline.py')])
+        self.assertEqual(observation, (ROOT / 'evidence/polish-baseline.txt').read_bytes())
+        self.assertIn(b'[12, 13, 14, 112, 113, 114]', observation)
+        self.assertIn(b'units: complete=True, header-only string changes for n=0..199: []', observation)
 
     def test_unreachable_and_missing(self):
         data = SRC.replace(b'msgstr[1] "jours"', b'').replace(b'msgstr[1] ""\n', b'')
@@ -120,7 +167,7 @@ class OutputTests(unittest.TestCase):
     def test_cli_transaction(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'new'
-            base = [sys.executable, str(ROOT / 'bridge.py'), str(ROOT / 'samples/source.po'), '--out', str(out)]
+            base = [sys.executable, '-B', str(ROOT / 'bridge.py'), str(ROOT / 'samples/source.po'), '--out', str(out)]
             def run(rule):
                 return subprocess.run(base + ['--rule', rule], capture_output=True)
             self.assertEqual(run('nplurals=2; plural=n*n;').returncode, 2)

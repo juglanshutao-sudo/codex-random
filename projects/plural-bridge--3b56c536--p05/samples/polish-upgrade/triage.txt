@@ -1,0 +1,26 @@
+Plural Bridge release worksheet
+Old selector  nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 ? 1 : 2);
+New selector  nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);
+Checked all nonnegative counts using a prefix of 2 and period 100.
+Unresolved slots: 1. Copied slots requiring split review: 3.
+
+Resolve before clearing the fuzzy flag
+--------------------------------------
+Context "files" | msgid "file" | plural "files"
+  New slot 2 (conflict, entry fuzzy) = ""
+    n=12  old[1] = "pliki"
+    n=0  old[2] = "plików"
+    Also check wording for a split old class.
+
+Check wording of copied split classes
+-------------------------------------
+Context "files" | msgid "file" | plural "files"
+  New slot 1 (copied, entry fuzzy) = "pliki"
+    n=2  old[1] = "pliki"
+Context "units" | msgid "unit" | plural "units"
+  New slot 1 (copied, entry non-fuzzy) = "szt."
+    n=2  old[1] = "szt."
+Context "units" | msgid "unit" | plural "units"
+  New slot 2 (copied, entry non-fuzzy) = "szt."
+    n=12  old[1] = "szt."
+    n=0  old[2] = "szt."

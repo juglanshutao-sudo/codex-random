@@ -1,6 +1,6 @@
 # Plural Bridge
 
-A changed gettext plural selector can leave every translation slot populated while serving the wrong word for some counts. Plural Bridge creates a candidate UTF-8 PO and a JSON worksheet for the release engineer and translator reviewing that change. For each new slot, the worksheet shows every reachable old slot, its text, and the smallest count that selects the pair.
+A changed gettext plural selector can leave every translation slot populated while serving the wrong word for some counts. Plural Bridge creates a candidate UTF-8 PO, a plain-text release worksheet and a full JSON record for the release engineer and translator reviewing that change. For each new slot, the worksheet shows every reachable old slot, its text, and the smallest count that selects the pair.
 
 ## Run a migration
 
@@ -11,7 +11,7 @@ python bridge.py samples/source.po --rule 'nplurals=2; plural=(n % 10 == 1 ? 0 :
 python -B verify.py
 ```
 
-Open `proposal/review.json` alongside `proposal/candidate.po`. Exit 0 means the proof and export succeeded. The summary reports how many entries need fuzzy review. Exit 2 prints a diagnostic for unsupported rules, invalid input or file errors. The output's parent directory must exist. Each run stages both files and publishes the completed directory. Existing output paths are refused.
+Open `proposal/triage.txt` alongside `proposal/candidate.po`. The worksheet lists unresolved slots first, followed by copied slots whose split warrants linguistic review. `proposal/review.json` contains the complete relation and source text. Exit 0 means the proof and export succeeded. The summary reports how many entries need fuzzy review. Exit 2 prints a diagnostic for unsupported rules, invalid input or file errors. The output's parent directory must exist. Each run stages all three files and publishes the completed directory. Existing output paths are refused.
 
 ### What the worksheet tells the translator
 
@@ -28,6 +28,17 @@ In the supplied cart context, new slot 0 gets old slot 0 at count 1 (`%d parcel`
 A slot with `split_review: true` receives text from an old class that has split across multiple new indices. A copied value preserves the old string, while the new grammatical distinction can still require editing. Review those rows even when the candidate is non-fuzzy. One unresolved slot marks the whole entry fuzzy, so gettext compilers normally omit it until a translator resolves all slots and clears the flag. The `source_slots` map retains supplied text, including unreachable old slots. JSON null in a candidate row means a missing old slot. An empty string means an explicitly empty translation.
 
 [Original catalog](samples/source.po) · [Changed-rule example](samples/changed/review.json) · [Slot permutation](samples/permuted/candidate.po)
+
+## Three-form release rehearsal
+
+The original synthetic Polish fixture uses the last digit to choose its “few” form. The proposed selector adds the teen exception. Both entries pass a non-fuzzy, nonempty-three-slot completeness check. Compiling an unchanged-slot catalog with the new header changes the file label at 12, 13, 14, 112, 113 and 114 within the tested range 0–199. The abbreviated unit remains identical at all 200 counts. The certified worksheet covers all nonnegative counts, flags the file-label conflict at new slot 2 with witnesses 0 and 12, and identifies three copied slots for split review. This tests two artificial messages and makes no claim about the incidence of upgrade bugs in Polish catalogs.
+
+```sh
+python bridge.py samples/polish.po --rule "$(cat samples/polish-new.txt)" --out release-pl
+python -B evidence/polish_baseline.py
+```
+
+[Release worksheet](samples/polish-upgrade/triage.txt) · [Full relation](samples/polish-upgrade/review.json) · [Compiled lookup baseline](evidence/polish-baseline.txt)
 
 ## Why a finite scan proves the relation
 
@@ -46,6 +57,6 @@ UTF-8 PO support includes context, comments, flags, previous-message comments, m
 
 ## Reproduce the evidence
 
-`python evidence/v0_probe.py` reproduces the three baseline probes. `python -B verify.py` regenerates each candidate in memory, compares both published sample outputs, reopens them with polib 1.2.0, compiles MO data and compares live gettext lookups. Further tests cover invalid declarations, proof cap exhaustion, missing and fuzzy source text, split flags, preserved metadata and failed output transactions. See [iteration history](ITERATIONS.md) and [test transcript](evidence/v1-tests.txt).
+`python evidence/v0_probe.py` reproduces the three baseline probes. `python -B verify.py` regenerates the example candidates, compares the published outputs, reopens them with polib 1.2.0, compiles MO data and compares live gettext lookups. Further tests cover invalid declarations, proof cap exhaustion, missing and fuzzy source text, split flags, preserved metadata and failed output transactions. See [iteration history](ITERATIONS.md) and [test transcript](evidence/v3-tests.txt).
 
 Original code, fixtures and text are under the [MIT license](LICENSE). The verification-only [polib](https://pypi.org/project/polib/1.2.0/) dependency is shipped unmodified from its 1.2.0 wheel with its [MIT notice](vendor/polib-LICENSE.txt). Linked reference materials belong to their publishers.

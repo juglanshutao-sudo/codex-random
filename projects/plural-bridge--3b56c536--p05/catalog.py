@@ -55,7 +55,7 @@ def entries(lines):
                 current = Entry()
             if s.startswith('#,'):
                 current.flag_lines.append(i)
-            elif not s or s.startswith('#~'):
+            elif s.startswith('#~'):
                 current.flag_lines.clear()
             last = None
             continue

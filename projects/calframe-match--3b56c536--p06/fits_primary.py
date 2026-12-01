@@ -56,7 +56,7 @@ def read_primary(path):
             if len(vals) != 1 or not re.fullmatch(r"[+-]?\d+", vals[0]):
                 raise ValueError("invalid FITS structural keyword " + key)
             return int(vals[0])
-        if values["SIMPLE"] != ["T"] or integer("NAXIS") != 2 or "T" in values.get("GROUPS", []):
+        if values.get("SIMPLE") != ["T"] or integer("NAXIS") != 2 or "T" in values.get("GROUPS", []):
             raise ValueError("expected SIMPLE primary 2-D image")
         bits, width, height = (integer(k) for k in ("BITPIX", "NAXIS1", "NAXIS2"))
         if bits not in (8, 16, 32, 64, -32, -64) or min(width, height) < 1:
