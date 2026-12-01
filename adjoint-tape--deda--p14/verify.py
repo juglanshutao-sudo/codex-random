@@ -4,12 +4,14 @@ import json
 import math
 import subprocess
 import sys
+import tempfile
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
 import numpy as np
 
-from tape import ProgramError, run
+from tape import ProgramError, run, local_contributions
 
 BASE = Path(__file__).resolve().parent
 
@@ -97,6 +99,80 @@ class Semantics(unittest.TestCase):
         self.assertEqual(p.returncode, 2)
         self.assertIn("seed", p.stderr)
         self.assertNotIn("Traceback", p.stderr)
+
+    def test_strict_json_and_replay_overrides(self):
+        with tempfile.TemporaryDirectory() as folder:
+            graph = Path(folder) / "graph.json"
+            cmd = [sys.executable, "-B", str(BASE / "run.py"), str(graph), "--json"]
+            invalid = [
+                ('{"inputs":{"x":2,"x":4},"output":"x","nodes":[]}', [], "重复"),
+                ('{"inputs":{"x":[1,true]},"nodes":[],"output":"x","seed":[1,1]}', [], "布尔"),
+                (json.dumps(example("branches")), ["--direction", '{"b":[1,2,3],"b":[0,0,1]}'], "重复"),
+                (json.dumps(example("branches")), ["--direction", '{"x":[[1],[false]]}'], "布尔"),
+                (json.dumps(example("branches")), ["--seed", "[true,1]"], "布尔"),
+            ]
+            for source, extra, expected in invalid:
+                graph.write_text(source)
+                p = subprocess.run(cmd + extra, capture_output=True, text=True)
+                self.assertEqual(p.returncode, 2)
+                self.assertIn(expected, p.stderr)
+            graph.write_text(json.dumps(example("branches")))
+            def checked(*opts):
+                p = subprocess.run(cmd + list(opts), capture_output=True, text=True, check=True)
+                return json.loads(p.stdout)
+            first = checked("--direction", '{"b":[1,0,-1]}', "--step", "0.0002", "--seed", "[3,-4]")
+            info = first["check"]
+            self.assertEqual(info["direction"], {"x":[[0],[0]], "b":[1,0,-1]})
+            second = checked("--direction", json.dumps(info["direction"]), "--step", str(info["step"]),
+                             "--seed", json.dumps(first["seed"]))
+            self.assertEqual(first, second)
+
+    def test_full_jacobian_by_index(self):
+        data = example("contrasting-rows")
+        audit = run(data, jacobian=True)["jacobian"]
+        self.assertEqual(audit["shape"], [6, 10])
+        for row, (i, k) in enumerate(audit["rows"]):
+            x = data["inputs"]["x"][i][0][0]
+            b = data["inputs"]["b"]
+            ds = sum((a[k]-x)**2 + (a[k]-x) for a in b)
+            slope = [2 * (2*(a[k]-x)+1) for a in b]
+            for col, coord in enumerate(audit["columns"]):
+                idx = coord["index"]
+                expected = 0.
+                if coord["input"] == "x" and idx[0] == i:
+                    expected = -sum(slope)
+                elif coord["input"] == "b" and idx[1] == k:
+                    expected = slope[idx[0]]
+                elif coord["input"] == "s":
+                    expected = ds
+                self.assertEqual(audit["reverse"][row][col], expected)
+                self.assertAlmostEqual(audit["centered"][row][col], expected, places=7)
+        self.assertTrue(audit["passed"])
+        print(f"full 6x10 Jacobian, worst difference {audit['max_error']:.3g} at {audit['worst']}")
+
+    def test_projection_can_hide_a_wrong_rule(self):
+        data = dict(inputs={"x":2,"b":3}, nodes=[node("y","add","x","b")],
+                    output="y", direction={"x":1,"b":1})
+        def broken_rule(step, values, bar):
+            if step.op == "add":
+                return [2*bar, 0*bar]
+            return local_contributions(step, values, bar)
+        with patch("tape.local_contributions", broken_rule):
+            report = run(data, jacobian=True)
+        self.assertTrue(report["check"]["passed"])
+        self.assertEqual(report["jacobian"]["failed"], [[0,0], [0,1]])
+        print("deliberate wrong add rule: directional pass, Jacobian failed coordinates [[0, 0], [0, 1]]")
+
+    def test_jacobian_size_and_rounding(self):
+        for n in (17, 25):
+            data = dict(inputs={"x":[1]*n}, nodes=[], output="x", seed=[1]*n)
+            with self.assertRaisesRegex(ProgramError, "最多"):
+                run(data, jacobian=True)
+        with self.assertRaisesRegex(ProgramError, "不可区分"):
+            run(dict(inputs={"x":1}, nodes=[], output="x"), step_size=1e-24, jacobian=True)
+        empty = run(dict(inputs={"x":[]}, nodes=[], output="x", seed=[]), jacobian=True)
+        self.assertEqual(empty["jacobian"]["shape"], [0,0])
+        self.assertIsNone(empty["jacobian"]["worst"])
 
     def test_rejections(self):
         base = example("branches")

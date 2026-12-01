@@ -37,6 +37,34 @@ python -B verify.py
 
 方向检查比较 ⟨Jᵀv,d⟩ 和 ⟨v,[f(x+hd)−f(x−hd)]/(2h)⟩。后者只执行前向图。默认 h 为 1e-5，可用 `--step` 变更；尺度极端时，舍入和截断都可能使差分失真，一个方向也只能检查一次投影。[verify.py](verify.py) 另用 Python math 逐元素推导并核对 32 张不同形状非线性图的全部输出与输入梯度。
 
+## 从一个方向查到每个坐标
+
+```sh
+python -B run.py examples/contrasting-rows.json --jacobian
+python -B run.py examples/contrasting-rows.json --jacobian --json > replay.json
+```
+
+[难例](examples/contrasting-rows.json) 取自本批独立审查。两个样本各有三个输出，四组输入共有十个实数，所以报告包含 6×10 个偏导数。每一行以一个输出坐标为种子做反向计算；每一列只扰动一个输入坐标，执行两次纯前向计算。两种计算共享原值语义，差分不使用任何反向规则。坐标顺序是图中的输入顺序，数组按末轴最快遍历。报告内 `rows` 和 `columns` 给出完整坐标，`reverse` 和 `centered` 保留两组数值，`failed` 列出超过容差的零基行列对。
+
+例如第 0 行对应输出 o[0,0]，沿 x[0,0,0] 的偏导是 −24，沿 b[0,0] 的偏导是 14，沿孤立输入 dead 的偏导为零。全部 60 项与单独编写的标量公式核对。测试还故意把加法反向的两项贡献改为 2 和 0；方向 (1,1) 得到正确的投影 2，逐坐标检查准确指出两个错误。原始数值见 [Jacobian 报告](evidence/jacobian.json)。
+
+每侧最多 24 个坐标、总计最多 256 项。对于 m 个输出和 n 个输入，审计额外执行 m 次反向和 2n 次前向。第 j 个输入坐标用 h = step × max(1, |xⱼ|)，分母采用实际可表示的正负点间距，写入 `spans`。两点合并时返回错误。输出中大数相消仍会影响差分精度；每项独立比较误差上限 1e-7 + 1e-5 × |中心差分|。这里的完整覆盖限于给定输入点和这六种算子。
+
+普通方向检查的有效方向（含补零）、步长和输出种子都可从导出的报告读取。可在原图上逐字复演覆盖值，例如：
+
+```sh
+python -B run.py examples/branches.json --seed '[3,-4]' --direction '{"b":[1,0,-1]}' --step 0.0002 --json > replay.json
+python -B - <<'PYTHON'
+import json, subprocess, sys
+with open('replay.json') as stream:
+    r = json.load(stream)
+cmd = [sys.executable, '-B', 'run.py', 'examples/branches.json', '--json',
+       '--seed', json.dumps(r['seed']), '--direction', json.dumps(r['check']['direction']),
+       '--step', str(r['check']['step'])]
+assert json.loads(subprocess.check_output(cmd)) == r
+PYTHON
+```
+
 ## 来源与进度
 
 本项目程序、图、数据和教程均为本次原创，采用 [MIT 许可](LICENSE)。唯一第三方运行依赖 NumPy（BSD-3-Clause），按 [requirements.txt](requirements.txt) 安装。三项参照的实读范围、工作流、技术差距和预定验收见 [立项目标](docs/design.md)。
@@ -44,4 +72,6 @@ python -B verify.py
 | 轮次 | 实际目标与证据 | 当前余项 |
 |---|---|---|
 | V0 | [最小探查](evidence/probe.py) 在整数例上检验共享与双向广播，[原始输出](evidence/v0.txt) | 当时仅固定图 |
-| V1 | 通用 JSON 图、逐边重放、CLI 换种子、保存报告、方向差分与独立公式校验。[验证记录](evidence/v1.txt) | 待独立评审；后续考虑覆盖完整 Jacobian 的验证 |
+| V1 | 通用 JSON 图、逐边重放、CLI 换种子、保存报告、方向差分与独立公式校验。[验证记录](evidence/v1.txt) | 独立产品评审发现输入与回放缺口，见后两轮 |
+| V2 | 复现并修正重复 JSON 键、混合布尔张量及方向报告缺失，图与命令行覆盖均有回归。[修正前](evidence/v2-before.txt) · [修正后](evidence/v2-after.txt) | 核验方向仍限一次投影，由 V3 扩展 |
+| V3 | 导出带坐标及步距的完整小型 Jacobian，加入独立逐元素公式与错误局部规则试验。[十组验证](evidence/v3.txt) | 已交冻结候选，待外部复验与主控保存 |
