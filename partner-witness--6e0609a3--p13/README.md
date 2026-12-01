@@ -62,3 +62,7 @@ python -B oracle_sweep.py
 ```
 
 独立穷举程序直接枚举双射并从偏好定义检查稳定性。对 n=1、2、3 遍历所有有标号偏好表，对 n=4 至 7 取固定种子的偏好样本，每个样本仍枚举全部 n! 个双射。共对照 46,789 张表、359,169 个双射、422,837 个逐对决定。穷举只用于验证。样例生成使用种子 47 找到第 41 张表，争用样例由种子 301 对 A–D、w–z 顺次随机排列得到第一张表。[穷举输出](evidence/oracle-v1.txt) · [单元与 CLI 往返测试](evidence/tests-v1.txt) · [版本记录](ITERATIONS.md)
+
+### 用原始排名解释一个结果
+
+运行 `python3 partner_witness.py explain examples/contested.json D w` 可查看 C 的每个原始选项。每个选项均给出占用、会导致阻挡的两人，或在第几次提议中被哪位排名更高的人取代。对于可行查询，输出完整分配及双方各自的名次。解释直接取自通过验证的证书，可使用 `-o FILE` 留存。[D–w 争用实例](evidence/v3-contested.txt)

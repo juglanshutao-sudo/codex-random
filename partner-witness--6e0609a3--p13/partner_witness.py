@@ -8,6 +8,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 from audit import verify
+from explanation import explain
 from matching import Invalid, Profile, atlas, certificate
 
 
@@ -23,7 +24,7 @@ def load(path):
 
 
 def save(report, destination):
-    content = json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    content = report if isinstance(report, str) else json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     if destination is None:
         sys.stdout.write(content)
         return
@@ -45,10 +46,11 @@ def main(argv=None):
                     "pair": "decide whether a specified left/right pair can occur",
                     "check": "find blocking pairs in a user-supplied bijection",
                     "verify": "verify an exported map or pair against the original preferences"}
+    descriptions["explain"] = "explain a forced pair in original rank order"
     for name, help_text in descriptions.items():
         cmd = commands.add_parser(name, help=help_text)
         cmd.add_argument("profile", type=Path)
-        if name == "pair":
+        if name in ("pair", "explain"):
             cmd.add_argument("left")
             cmd.add_argument("right")
         if name in ("check", "verify"):
@@ -67,6 +69,8 @@ def main(argv=None):
             report = atlas(profile)
         elif args.command == "pair":
             report = certificate(profile, args.left, args.right)
+        elif args.command == "explain":
+            report = "\n".join(explain(profile, certificate(profile, args.left, args.right))) + "\n"
         elif args.command == "verify":
             count = verify(profile, load(args.document))
             report = {"verified": True, "decisions_checked": count}

@@ -16,3 +16,13 @@ class CertificateFields(unittest.TestCase):
             doc["decision"].update(extra)
             with self.assertRaisesRegex(Invalid, "fields"):
                 verify(profile, doc)
+
+    def test_show_exhaustion_and_positive_witness(self):
+        from explanation import explain
+        for source, a, b, phrases in [
+            ("contested", "D", "w", ["左侧 C", "次提议被拒", "会形成阻挡对", "已经为 D 保留"]),
+            ("holes", "C", "x", ["存在稳定完整分配", "C → x（左第 3"])]:
+            profile = Profile(json.loads(Path(f"examples/{source}.json").read_text()))
+            result = "\n".join(explain(profile, certificate(profile, a, b)))
+            for phrase in phrases:
+                self.assertIn(phrase, result)
