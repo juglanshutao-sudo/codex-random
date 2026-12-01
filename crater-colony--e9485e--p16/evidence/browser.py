@@ -43,6 +43,25 @@ def run(out):
                 p.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"format":"bad"}'})
                 p.wait_for_function("document.getElementById('problem').textContent.includes('未载入')")
                 press('#close');press('#review');assert p.locator('#slider').input_value()=='0'
+                saved_before=p.evaluate("localStorage.getItem('crater-colony-game-v1')")
+                press('#trial');p.locator('#trialMove').select_option('25,31')
+                assert p.locator('#actualScore').inner_text()=='5 ∶ 2' and p.locator('#testScore').inner_text()=='6 ∶ 2'
+                press('#answered')
+                assert p.locator('#actualScore').inner_text()=='4 ∶ 3' and p.locator('#testScore').inner_text()=='3 ∶ 5'
+                assert 'C4、E4、D5' in p.locator('#trialDesc').inner_text()
+                assert p.locator('#trialBoard .difference').count()>0
+                if out:p.screenshot(path=out/(name+'-trial.png'))
+                p.locator('#trialMove').select_option('25,11')
+                assert p.locator('#trialBoard .difference').count()==0
+                press('#close')
+                assert p.locator('#slider').input_value()=='0'
+                press('#files')
+                with p.expect_download() as after_trial:press('#download')
+                archive=Path(after_trial.value.path()).read_bytes()
+                assert archive==Path(download.value.path()).read_bytes()
+                assert p.evaluate("localStorage.getItem('crater-colony-game-v1')")==saved_before
+                print(name,'counterfactual 6-2 to 3-5; archive byte-identical; replay cursor 0',flush=True)
+                press('#close')
                 press('#next');assert 'E4' in p.locator('#hint').inner_text()
                 press('#live');press('#new')
                 p.locator('#map').select_option('basin');p.locator('#seed').fill('24');press('#start')

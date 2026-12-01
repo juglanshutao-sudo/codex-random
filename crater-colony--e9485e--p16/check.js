@@ -57,5 +57,16 @@ for(const map of G.maps){
     assert.deepEqual(record,JSON.parse(fs.readFileSync(dest)));
   }
 }
+const baseRecord=G.create(),baseBefore=JSON.stringify(baseRecord),starting=G.fresh();
+const actual=G.trial(starting,[25,11],0),alt=G.trial(starting,[25,31],0);
+assert.deepEqual(G.score(actual.first.state.board),[5,2]);assert.deepEqual(G.score(actual.reply.state.board),[4,3]);
+assert.deepEqual(G.score(alt.first.state.board),[6,2]);assert.deepEqual(G.score(alt.reply.state.board),[3,5]);
+assert.deepEqual(alt.first.effect.flips.map(G.coord),['C4','E6']);
+assert.deepEqual(alt.reply.effect.flips.map(G.coord),['C4','E4','D5']);
+assert.equal(G.trial(custom(['AB.....','.......','.......','.......','.......','.......','.......']),[0,7],0).reply,null);
+const passTrial=G.trial(custom(['A..####','...####','#######','#######','#######','#######','######B']),[0,1],0);
+assert.equal(passTrial.answer,null);assert.equal(passTrial.reply.effect.type,'pass');
+assert.equal(baseBefore,JSON.stringify(baseRecord));assert.equal(starting.seen.size,1);
+console.log('Alternative E4>D5: immediate 6-2, reply 3-5; recorded E4>E2: 5-2, then 4-3. Terminal and forced-pass alternatives checked.');
 console.log('44 legal source/destination pairs; minimax',best.move.join(' > '),'value',best.value,'nodes',best.nodes);
 console.log('Clone, leap, eight adjacent only, pass, blocked pair, repetition, extinction, invalid import and full replay passed.');

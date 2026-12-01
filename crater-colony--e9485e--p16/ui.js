@@ -111,6 +111,7 @@ function draw(){
   }
   $('review').hidden=cursor!==null;$('review').disabled=!rec.moves.length;
   $('replay').hidden=cursor===null;
+  $('trial').hidden=cursor===null||s.side!=='A'||!rec.moves[shown]||!moves.length;
   $('slider').max=rec.moves.length;$('slider').value=shown;$('prev').disabled=shown===0;$('next').disabled=shown===rec.moves.length;
   $('flipKey').hidden=!convertedCells(shown).size;
   $('saved').textContent=saveNote;
@@ -151,3 +152,56 @@ $('files').onclick=()=>{
 try{const text=localStorage.getItem(key);if(text){const saved=JSON.parse(text);history=replay(saved);rec=saved;saveNote='已恢复本地对局';}}
 catch{saveNote='旧存档无法恢复，可从棋谱文件载入';}
 focused=Math.max(0,history.states.at(-1).board.indexOf('A'));draw();schedule();
+
+// Compare one player move and one deterministic reply with the recorded timeline.
+function trialDialog(){
+  const at=cursor,state=history.states[at],original=rec.moves[at];
+  const options=legal(state.board,'A');
+  const notation=move=>move?coord(move[0])+' → '+coord(move[1]):'停着';
+  const coords=xs=>xs.length?xs.map(coord).join('、'):'无';
+  modal('替代落点推演','<p id="originMove"></p><label for="trialMove">试走着法</label><select id="trialMove"></select><div class="compare-controls"><button id="immediate">青礁落子后</button><button id="answered">琥珀应手后</button></div><div class="trial-scores"><span>原谱 <b id="actualScore"></b></span><span>试走 <b id="testScore"></b></span></div><p id="trialDesc"></p><figure class="trial-figure"><div id="trialBoard" role="img" aria-label="试走棋面，方框标示与原谱不同的格位"></div><figcaption>方框为与原谱不同的格位 · A–G 从左到右，1–7 从上到下</figcaption></figure><p id="difference" aria-live="polite"></p>');
+  $('originMove').textContent='第 '+(at+1)+' 手，原谱青礁 '+notation(original)+'。';
+  for(const m of options){
+    const label=notation(m)+' · '+(dist(...m)===1?'复制':'跳步')+(String(m)===String(original)?'（原谱）':'');
+    $('trialMove').add(new Option(label,m.join(',')));
+  }
+  // Start at an alternative from the same source; the complete list stays accessible.
+  const choice=options.find(m=>m[0]===original[0]&&m[1]!==original[1])||options[0];
+  $('trialMove').value=choice.join(',');
+  let variation,stage='first';
+  function renderTrial(){
+    const first=variation.first,reply=variation.reply,after=stage==='reply';
+    const alternate=after&&reply?reply.state:first.state;
+    // A recorded terminal ends at its last state even when the variation continues.
+    const actual=history.states[after?Math.min(at+2,history.states.length-1):at+1];
+    const differences=[];
+    const cells=[...alternate.board].map((v,i)=>{
+      const cell=document.createElement('span');cell.className='cell';
+      if(v==='#')cell.classList.add('pit');
+      if(v==='A'||v==='B'){
+        const piece=document.createElement('i');piece.className='token '+v.toLowerCase();cell.append(piece);
+      }
+      if(v!==actual.board[i]){cell.classList.add('difference');differences.push(i);}
+      cell.title=coord(i);return cell;
+    });
+    $('trialBoard').replaceChildren(...cells);
+    $('actualScore').textContent=score(actual.board).join(' ∶ ');
+    $('testScore').textContent=score(alternate.board).join(' ∶ ');
+    $('immediate').setAttribute('aria-pressed',String(!after));
+    $('answered').setAttribute('aria-pressed',String(after));
+    $('answered').disabled=!history.states[at+2]&&!history.states[at+1].reason;
+    const report='青礁同化 '+coords(first.effect.flips)+'。';
+    $('trialDesc').textContent=after?(reply?report+' 琥珀 '+notation(variation.answer)+'，同化 '+coords(reply.effect.flips)+'。':report+' 试走已终局。'):report;
+    $('difference').textContent='与原谱不同 '+differences.length+' 格'+(differences.length?' · '+coords(differences):'')+'。';
+  }
+  function calculate(){
+    const m=$('trialMove').value.split(',').map(Number);
+    variation=Colony.trial(state,m,rec.seed);
+    if(!history.states[at+2]&&!history.states[at+1].reason)stage='first';
+    renderTrial();
+  }
+  $('trialMove').onchange=calculate;
+  $('immediate').onclick=()=>{stage='first';renderTrial();};
+  $('answered').onclick=()=>{stage='reply';renderTrial();};calculate();
+}
+$('trial').onclick=trialDialog;

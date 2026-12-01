@@ -107,6 +107,13 @@ const Colony = (() => {
     }
     return {move,nodes,value:best};
   }
-  return {maps,fresh,score,coord,dist,legal,place,advance,search,create,replay};
+  function trial(state,move,seed){
+    if(state.side!=='A'||move===null)throw Error('推演需要青礁的合法落子');
+    const first=advance(state,move);
+    if(first.state.reason)return {first,reply:null,answer:null};
+    const answer=search(first.state,seed).move;
+    return {first,reply:advance(first.state,answer),answer};
+  }
+  return {maps,fresh,score,coord,dist,legal,place,advance,search,create,replay,trial};
 })();
 if(typeof module!=='undefined')module.exports=Colony;
