@@ -1,0 +1,10 @@
+{
+  "id": "20261201-deda2bae-P04", "slot": "P04", "batch_id": "20261201-deda2bae",
+  "name": "双库补货前沿", "category": "F",
+  "main_user_action": "改变补货策略、两段提前期与缓冲，重放积欠和运输轨迹",
+  "core_mechanism": "显式双运输管线、旧欠单优先、相同外生需求配对补货政策",
+  "entry": "study.py", "run": "python study.py study run",
+  "demo": "python study.py trace --scenario flip --seed 0 --policy seasonal",
+  "evidence": ["evidence/study.json","evidence/paired.csv","evidence/study.sha256","evidence/study.png","check.py"],
+  "status": "v1_ready_for_independent_review"
+}
