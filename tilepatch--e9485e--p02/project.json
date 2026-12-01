@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-e9485e-P02",
+  "batch_id": "20261201-e9485e",
+  "slot": "P02",
+  "name": "TilePatch",
+  "category": "G",
+  "purpose": "对带离群像元的 16 位栅格进行可复现的无损编码与窗口读取研究",
+  "mechanism": "独立瓦片内枚举方向预测器与异常补丁位宽，按序列化字节成本选模，通过偏移目录定点读取",
+  "run": "python verify.py",
+  "evidence": ["evidence/v0/observed.txt", "evidence/run/summary.json", "evidence/run/sizes.csv", "evidence/run/reads.csv", "evidence/run/comparison.png", "examples/ridge.tpa"],
+  "status": "review_pending"
+}
