@@ -62,6 +62,11 @@ function rack(frame){
   const released=history.some(e=>e.kind==="drop");
   const level=k=>released?0:(last(k)?.step||0);
   const trunk=released?0:(last("hunt")?.port||0);
+  const displayed=n=>n?String(n).padStart(2,"0"):"—";
+  $("groupLevel").textContent=displayed(level("rise"));
+  $("outlet").textContent=trunk ? displayed(trunk)+(last("seize")?" 已接":score.config.trunks[trunk-1]==="1"?" 忙":" 闲"):"—";
+  $("finalLevel").textContent=displayed(level("level"));
+  $("contact").textContent=displayed(level("rotate"));
   const ink="#9eb29b",low="#526b5d",shade="#293f37",warm="#edb36b";
   for(let x=0;x<w;x+=17)for(let y=8;y<h;y+=17)rect(x,y,1,1,"#3a5349");
   function coil(x,y){
