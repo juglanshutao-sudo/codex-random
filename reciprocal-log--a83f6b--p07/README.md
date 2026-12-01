@@ -51,3 +51,28 @@ CSV 的 `peer_sources` 与 `station_minus_peer_min` 按相同顺序排列。源�
 |---|---|---|
 | V0 | 在重复行、全窗口及跨越并列情况下找出每种最优候选。运行 `python3 spike.py`，将独立穷举所有匹配的结果与排序动态规划逐条比对。3,675 组一致，含三类具体反例。[原始结果](evidence/v0.txt) | 每侧最多三行的独立穷举 |
 | V1 | 加入 Cabrillo 输入、波段归类、双向值差异、X-QSO、重复与相对时差提示，生成完整文本与 CSV。运行上述三台真实入口和 `python3 -m unittest -v`。覆盖 SSB、跨日、超窗、重复、过密组及错误文件。[测试记录](evidence/v1-tests.txt) | 只在自制练习日志验证；日期归属和正式判分由组织者负责 |
+
+### V2 · 提交覆盖度与成对复核
+
+独立评审先从原始 Cabrillo 和 CSV 复核了 40 场合成赛次的 322 行，包括所有候选源行、时差符号和 X-QSO。复现种子为 619310。运行 `python3 -B replay_review.py` 可从临时空目录重建这些赛次并对照穷举结果。[评审原件](docs/reviews/P07-workflows.md) · [复跑汇总](evidence/v2-review.txt)
+
+评审另外发现实际使用中最占篇幅的是对台未提交。取 2024 CQ WW CW 四份公开站志，14,281 行里有 14,263 行的对台未在这个四站子集提交。V2 增加三条复核入口。汇总可看到每对参赛站的异常种类、数量及第一条源行。按呼号对过滤可逐行定位，所有输入仍先参与同一次配对。
+
+```sh
+python3 -B reciprocal.py --format summary examples/*.log
+python3 -B reciprocal.py --view issues --pair AA1TST CC3TST examples/*.log
+python3 -B reciprocal.py --view submitted --format csv examples/*.log > submitted.csv
+```
+
+`all` 是完整日志，`submitted` 仅列有对台提交的行，`issues` 再去掉已确认的行。整个真实子集有 18 行可直接互查，构成 9 次通联。独立从原始文件按物理行读取双方呼号、时分与日期、波段、模式、双向交换值，逐行核对 CSV 以及相反方向的行号和时差。18 行全部吻合，issues 视图为空。不能据此估算整场比赛的确认率。复核真实数据时仅保存摘要，原始日志、联系行与个人头字段均未打包。[主办方公开日志目录](https://cqww.com/publiclogs/2024cw/) · [文件 SHA-256 及逐行复核汇总](evidence/v2-field.txt) · [原创样例汇总界面](evidence/summary.txt)
+
+复跑使用独立临时输入目录。下面命令需能访问主办方网页；导入后的各项检查可离线完成。
+
+```sh
+radio_sample=$(mktemp -d)
+for call in 2e0cvn ha1ag om0wr vy2tt; do
+  curl --fail --silent --show-error "https://cqww.com/publiclogs/2024cw/$call.log" -o "$radio_sample/$call.log" || exit 1
+done
+python3 -B field_check.py "$radio_sample"/*.log
+python3 -B reciprocal.py --format summary "$radio_sample"/*.log
+```

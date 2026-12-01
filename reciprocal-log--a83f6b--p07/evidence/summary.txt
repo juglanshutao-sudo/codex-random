@@ -1,0 +1,13 @@
+CQ-WW-CW | 3 submissions | 12 total rows | ±3 min UTC
+1 rows lack a submitted peer; 11 have a submitted peer.
+12 rows in selected view.
+No-submission rows by submitting station: AA1TST 1
+AA1TST ↔ BB2TST  |  3 rows  |  --pair AA1TST BB2TST
+    confirmed: 2; first source A.log:4
+    no-reciprocal: 1; first source A.log:7
+AA1TST ↔ CC3TST  |  2 rows  |  --pair AA1TST CC3TST
+    exchange-mismatch: 2; first source A.log:5
+BB2TST ↔ CC3TST  |  6 rows  |  --pair BB2TST CC3TST
+    ambiguous: 3; first source B.log:5
+    confirmed: 2; first source B.log:8
+    unpaired-competing: 1; first source B.log:7

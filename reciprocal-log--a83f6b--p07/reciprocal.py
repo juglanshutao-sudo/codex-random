@@ -214,9 +214,42 @@ def clock_notes(contacts, findings):
     return notes
 
 
-def report(result, window, fmt, out):
+def summary(result, selected, window, out):
+    contest, stations, contacts, findings, _ = result
+    counts = Counter(findings[q].status for q in contacts)
+    print(f'{contest} | {len(stations)} submissions | {len(contacts)} total rows | ±{window} min UTC', file=out)
+    print(f"{counts['no-submission']} rows lack a submitted peer; "
+          f"{len(contacts) - counts['no-submission']} have a submitted peer.", file=out)
+    print(f'{len(selected)} rows in selected view.', file=out)
+    missing = Counter()
+    pairs = defaultdict(list)
+    for q in selected:
+        if findings[q].status == 'no-submission':
+            missing[q.station] += 1
+        else:
+            pairs[tuple(sorted((q.station, q.peer)))].append(q)
+    if missing:
+        print('No-submission rows by submitting station: ' +
+              ', '.join(f'{k} {v}' for k, v in sorted(missing.items())), file=out)
+    for pair, rows in sorted(pairs.items()):
+        grouped = defaultdict(list)
+        for q in rows:
+            grouped[findings[q].status].append(q)
+        print(f'{" ↔ ".join(pair)}  |  {len(rows)} rows  |  --pair {" ".join(pair)}', file=out)
+        for status, members in sorted(grouped.items()):
+            print(f'    {status}: {len(members)}; first source {members[0].ref}', file=out)
+
+
+def report(result, window, fmt, out, view='all', pair=None):
     contest, stations, contacts, findings, repeated = result
     clock = clock_notes(contacts, findings)
+    selected = [q for q in contacts
+                if (pair is None or {q.station, q.peer} == set(pair))
+                and (view == 'all' or findings[q].status != 'no-submission')
+                and (view != 'issues' or findings[q].status != 'confirmed')]
+    if fmt == 'summary':
+        summary(result, selected, window, out)
+        return
     headings = ('source', 'station', 'worked', 'utc', 'khz', 'band', 'mode',
                 'sent', 'copied', 'status', 'peer_sources', 'station_minus_peer_min',
                 'optional_in_optimum', 'repeat_on_band', 'excluded_by_submitter', 'detail', 'station_clock_hint')
@@ -225,11 +258,13 @@ def report(result, window, fmt, out):
         writer.writerow(headings)
     else:
         print(f'{contest}   |   {len(stations)} submitted logs   |   {len(contacts)} source rows   |   ±{window} min UTC', file=out)
-        counts = Counter(f.status for f in findings.values())
+        if view != 'all' or pair is not None:
+            print(f'Selected {len(selected)} of {len(contacts)} source rows.', file=out)
+        counts = Counter(findings[q].status for q in selected)
         print('Rows: ' + ', '.join(f'{k} {v}' for k, v in sorted(counts.items())), file=out)
         for name in sorted(clock):
             print(*clock[name], sep='\n', file=out)
-    for q in contacts:
+    for q in selected:
         f = findings[q]
         refs = ' '.join(p.ref for p in f.peers)
         gaps = ' '.join(f'{q.minute - p.minute:+d}' for p in f.peers)
@@ -254,13 +289,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('logs', nargs='+', type=Path, help='one local Cabrillo 3.0 log per station')
     parser.add_argument('--minutes', type=int, default=3, help='inclusive symmetric UTC tolerance, 0–60 (default 3)')
-    parser.add_argument('--format', choices=['text', 'csv'], default='text')
+    parser.add_argument('--format', choices=['text', 'csv', 'summary'], default='text')
+    parser.add_argument('--view', choices=['all', 'submitted', 'issues'], default='all',
+                        help='all rows, rows with participating peers, or their unresolved/disputed rows')
+    parser.add_argument('--pair', nargs=2, metavar=('CALL1', 'CALL2'), type=str.upper,
+                        help='show only rows between two calls, in either direction')
     args = parser.parse_args()
+    if args.pair and (args.pair[0] == args.pair[1] or not all(CALL.fullmatch(c) for c in args.pair)):
+        parser.error('--pair needs two distinct callsigns')
     if not 0 <= args.minutes <= 60:
         parser.error('--minutes must be 0–60')
     try:
         result = audit(args.logs, args.minutes)
-        report(result, args.minutes, args.format, sys.stdout)
+        report(result, args.minutes, args.format, sys.stdout, args.view, args.pair)
     except (ValueError, OSError) as exc:
         parser.exit(2, f'error: {exc}\n')
 
