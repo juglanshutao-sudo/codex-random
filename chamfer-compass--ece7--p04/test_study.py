@@ -56,5 +56,18 @@ class StudyTest(unittest.TestCase):
             self.assertEqual((dest / "summary.json").read_bytes(), original)
 
 
+class EuclideanTies(unittest.TestCase):
+    def test_different_angles_can_resolve_an_exact_tie(self):
+        from study import evaluate
+        rows = evaluate(8, 6, [(7, 1), (5, 5)])
+        for row in rows:
+            self.assertEqual(row["euclidean_ties"], sum(row[k] for k in (
+                "preserved_ties", "narrowed_ties", "expanded_ties", "changed_ties")))
+        knight = next(row for row in rows if row["mask"] == "5-7-11")
+        self.assertGreater(knight["narrowed_ties"], 0)
+        self.assertEqual(knight["assignment_witness"]["narrowed-tie"],
+                         {"x": 0, "y": 0, "oracle": (0, 1), "mask": (1,)})
+
+
 if __name__ == "__main__":
     unittest.main()

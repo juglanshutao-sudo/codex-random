@@ -52,7 +52,8 @@ def score(width, height, geometry, sources, oracle, mask, raw):
     worst = None
     flags = dict(path_mismatches=0, bound_violations=0, threshold_flips=0,
                  unique_with_competitor=0, certified=0, switches=0, added_ties=0,
-                 certified_errors=0)
+                 certified_errors=0, euclidean_ties=0, preserved_ties=0,
+                 narrowed_ties=0, expanded_ties=0, changed_ties=0)
     scale = mask.minimax_scale
     witness = {}
     low, high = map(math.sqrt, (mask.low_squared, mask.high_squared))
@@ -91,6 +92,23 @@ def score(width, height, geometry, sources, oracle, mask, raw):
                 flags["added_ties"] += 1
             if relation != "stable":
                 flags["certified_errors"] += certified
+                witness.setdefault(relation, {"x": x, "y": y, "oracle": exact, "mask": approximate})
+        elif second is not None:
+            flags["euclidean_ties"] += 1
+            original, estimated = set(exact), set(approximate)
+            if estimated == original:
+                relation = "preserved-tie"
+                flags["preserved_ties"] += 1
+            elif estimated < original:
+                relation = "narrowed-tie"
+                flags["narrowed_ties"] += 1
+            elif estimated > original:
+                relation = "expanded-tie"
+                flags["expanded_ties"] += 1
+            else:
+                relation = "changed-tie"
+                flags["changed_ties"] += 1
+            if relation != "preserved-tie":
                 witness.setdefault(relation, {"x": x, "y": y, "oracle": exact, "mask": approximate})
         if raw:
             raw.writerow((geometry, width, height, mask.name, x, y, squared, second, ticks,
