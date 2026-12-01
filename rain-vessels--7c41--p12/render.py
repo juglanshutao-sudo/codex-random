@@ -8,11 +8,14 @@ import math
 from pathlib import Path
 import random
 import re
+import tempfile
+import os
 import subprocess
 
 import numpy as np
 
 from acoustics import parameters, save_wav, voice
+from draw_score import draw
 
 BASE = Path(__file__).resolve().parent
 
@@ -160,7 +163,7 @@ def table(path, names, rows):
         writer.writerows(rows)
 
 
-def render(scene, seed, out):
+def write_performance(scene, seed, out):
     validate(scene)
     events, spans = itinerary(scene, seed)
     records = hydrology(scene, events)
@@ -194,11 +197,35 @@ def render(scene, seed, out):
     score = dict(scene)
     score["seed"] = seed
     (out/"performance.json").write_text(json.dumps(score, ensure_ascii=False, indent=2)+"\n")
+    draw(out)
     hashes = {str(path.relative_to(out)): hashlib.sha256(path.read_bytes()).hexdigest()
-              for path in [out/"rain-vessels.wav",out/"events.csv",out/"weather.csv",out/"performance.json",
+              for path in [out/"rain-vessels.wav",out/"events.csv",out/"weather.csv",out/"performance.json",out/"score.svg",
                            *(stem_dir/f"{key}.flac" for key in stems)]}
     manifest = dict(seed=seed, sample_rate=rate, frames=frames, drops=len(records), common_gain=gain, sha256=hashes)
     (out/"manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
+    return manifest
+
+
+def render(scene, seed, out):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # Build a complete take before replacing any previously published tracks.
+    with tempfile.TemporaryDirectory(dir=out.parent, prefix=".rain-render-") as tmp:
+        stage = Path(tmp)
+        manifest = write_performance(scene, seed, stage)
+        out.mkdir(exist_ok=True)
+        prior_manifest = out / "manifest.json"
+        old_stems = set()
+        if prior_manifest.exists():
+            prior = json.loads(prior_manifest.read_text())
+            old_stems = {path for path in prior.get("sha256", {})
+                         if re.fullmatch(r"stems/[a-z][a-z0-9_-]{0,23}\.flac", path)}
+        for name in manifest["sha256"]:
+            target = out/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(stage/name, target)
+        for obsolete in old_stems - set(manifest["sha256"]):
+            (out/obsolete).unlink(missing_ok=True)
+        os.replace(stage/"manifest.json", prior_manifest)
     return manifest
 
 

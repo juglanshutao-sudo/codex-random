@@ -14,12 +14,12 @@
 
 ## 在本地重演
 
-直接打开母带即可播放、暂停和拖动。无损 FLAC 分轨都有与母带相同的起点和长度，拖入音频编辑器即可逐件静音或叠听。合成需 Python、NumPy 和 PATH 上的 FFmpeg。轨谱绘制另用 Matplotlib，软件实播复验用 FFplay。实际环境为 Linux、Python 3.12、NumPy 2.3。只需本地文件。
+直接打开母带即可播放、暂停和拖动。无损 FLAC 分轨都有与母带相同的起点和长度，拖入音频编辑器即可逐件静音或叠听。合成及配套轨谱需 Python、NumPy、Matplotlib 和 PATH 上的 FFmpeg。软件实播复验用 FFplay。实际环境为 Linux、Python 3.12、NumPy 2.3。只需本地文件。
 
 ```sh
 python render.py --out /tmp/rain-original
 python render.py --scene scene.json --seed 74 --out /tmp/rain-74
-python draw_score.py /tmp/rain-74
+python score_check.py
 python evidence_probe.py
 python verify.py
 python verify.py --playback
@@ -50,5 +50,6 @@ python verify.py --playback
 | V0 核心验证 | 同三枚釉盏滴，先播液位 8%，然后播 86%，滴量、时刻与随机种子固定。第一枚始终击壁，低液位在 150–250 ms 的尾音 RMS 为高液位的 10.43 倍。第二枚从击壁转为水面，第三枚始终击水。 | [6 秒配对 WAV](evidence/paired-fill.wav) · [逐滴数值](evidence/paired-fill.json) · [复演脚本](evidence_probe.py) |
 | V1 完整演奏 | 种子 24617、223 滴、768,000 个双声道帧。三分轨解码求和与母带最多相差 1 个 16-bit 量化单位。同配方重新生成的 7 个文件校验和一致。无雨全静、泄流接近排空、容量饱和、换种子改变时序均已核对。 | [逐项实测](evidence/v1-audit.json) · [复验程序](verify.py) |
 | V1 播放与动态 | 32 秒 FFplay 实时播放进入 SDL 文件音频设备，读回首末非零之间的 713,345 帧，和母带逐帧一致。FFmpeg 测得综合 −18.9 LUFS、真峰值 −1.6 dBFS。测试机没有实体扬声器，软件链验证留存采样，听众能否盲辨液位仍需真人测听。 | [实播放行记录](evidence/v1-audit.json) · [响度测量](evidence/loudness.txt) |
+| V2 指数泄流图谱 | 独审以初始满水、泄流强度 1/s、无雨 10 秒复现折线误差。旧图在第 5 秒显示 50.0023%，真实值为 0.673795%。现按指数二阶导数界递归取点，包括首滴前及末滴后。2001 个采样点的最大偏差为满量程的 0.0187 个百分点，受滴时仍有垂直跃变。一次 render 同时重建 SVG 并将其列入八文件清单。 | [回归样例](score_check.py) · [图线误差](evidence/v2-score.txt) · [完整复验](evidence/v2-audit.json) |
 
 P12 负责人为 `/root/p12`。过程轨谱以同一时间轴依次列出瞬时到达率、逐滴接触类型、各器皿液位。后续独审重点是拥挤段的辨识度和参数改动是否能从音轨追溯。

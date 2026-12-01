@@ -10,6 +10,35 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
+def fill_path(vessel, rows, duration):
+    """Piecewise exponential drainage and instantaneous jumps, to 0.02% full scale."""
+    x, y = [0.0], [vessel["initial"]]
+    k = vessel["leak_per_s"]
+    tolerance = 0.0002
+
+    def drain(start, initial, end):
+        # Linear interpolation error is bounded by max |f''| * interval² / 8.
+        # For exponential decay the left endpoint bounds |f''| throughout.
+        span = end - start
+        if span <= 0:
+            return
+        if initial > tolerance and initial * (k*span)**2 / 8 > tolerance:
+            mid = start + span / 2
+            drain(start, initial, mid)
+            drain(mid, initial * np.exp(-k*(mid-start)), end)
+        else:
+            x.append(end)
+            y.append(initial * np.exp(-k*span))
+
+    for row in rows:
+        time = float(row["time_s"])
+        drain(x[-1], y[-1], time)
+        x.append(time)
+        y.append(float(row["fill_after"]))
+    drain(x[-1], y[-1], duration)
+    return x, y
+
+
 def draw(folder):
     def read(name):
         with (folder/name).open(encoding="utf-8") as file:
@@ -42,12 +71,7 @@ def draw(folder):
                 hits = [float(e["time_s"]) for e in rows if e["contact"] == mode]
                 axes[1].scatter(hits,[i]*len(hits),s=82 if mode=="wall" else 15,
                                 marker=marker,color=color,linewidths=1.3 if mode=="wall" else 0, alpha=0.85)
-            x = [0.0]
-            y = [v["initial"]]
-            for e in rows:
-                at = float(e["time_s"])
-                x.extend([at,at]); y.extend([float(e["fill_before"]),float(e["fill_after"])])
-            x.append(duration); y.append(y[-1] * np.exp(-v["leak_per_s"]*(duration-x[-2])))
+            x, y = fill_path(v, rows, duration)
             axes[2].plot(x,np.array(y)*100,color=color,lw=1.5,label=v["id"])
         axes[1].set_ylim(-0.5,len(scene["vessels"])-0.5)
         axes[1].set_yticks(range(len(scene["vessels"])),[v["id"] for v in scene["vessels"]])
