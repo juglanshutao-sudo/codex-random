@@ -3,12 +3,14 @@
 import argparse
 import sys
 
+from endgame import report
 from journal import Journal, SEATS
 from kalah import DEPTHS, END, NAMES, STARTS, choose, describe, legal, sow
 
 HELP = """Enter a pit number 1-6 to sow. The numbers increase toward your store.
 preview 3   Inspect the landing, capture and next turn before choosing.
 hint        Ask the search player for a move at the current level.
+study       Compare exact finals for every pit when at most 8 seeds remain.
 undo / redo Step between human decisions, including computer replies.
 history     Read the move record up to this position.
 save FILE   Create a new replay including redo history. Spaces in paths work.
@@ -103,6 +105,8 @@ def interact(game, linear):
                     raise ValueError("Supply a file path, e.g. save match.json")
                 game.save(argument, replace_game=cmd == "resave")
                 print(f"Saved {game.cursor}/{len(game.events)} moves to {argument}.")
+            elif cmd == "study":
+                print(report(state))
             elif cmd == "hint":
                 decision = choose(state, DEPTHS[game.level])
                 print(f"Hint: {describe(state, sow(state, decision.pit))}")
@@ -136,19 +140,28 @@ def main():
     io = parser.add_mutually_exclusive_group()
     io.add_argument("--load", metavar="FILE", help="continue at the saved cursor")
     io.add_argument("--replay", metavar="FILE", help="print a recorded game and exit")
-    parser.add_argument("--at", type=int, metavar="MOVE", help="stop replay at this many sows; default is the whole line")
+    io.add_argument("--endgame", metavar="FILE", help="compare exact endgame moves at the saved cursor")
+    parser.add_argument("--at", type=int, metavar="MOVE", help="select a move count for replay or endgame analysis")
     args = parser.parse_args()
-    if args.at is not None and not args.replay:
-        parser.error("--at requires --replay")
+    if args.at is not None and not (args.replay or args.endgame):
+        parser.error("--at requires --replay or --endgame")
     try:
-        if args.replay:
-            game = Journal.load(args.replay)
-            stop = len(game.events) if args.at is None else args.at
+        if args.replay or args.endgame:
+            game = Journal.load(args.replay or args.endgame)
+            default_stop = game.cursor if args.endgame else len(game.events)
+            stop = default_stop if args.at is None else args.at
             if not 0 <= stop <= len(game.events):
                 raise ValueError(f"Choose a replay position from 0 to {len(game.events)}.")
-            print(f"CAIRN PASS  /  replay | move {stop} of {len(game.events)}")
-            print_history(game, stop)
-            print(render(game.positions[stop], args.linear))
+            state = game.positions[stop]
+            if args.endgame:
+                analysis = report(state)
+                print(f"CAIRN PASS  /  endgame | move {stop} of {len(game.events)}")
+                print(render(state, args.linear))
+                print(analysis)
+            else:
+                print(f"CAIRN PASS  /  replay | move {stop} of {len(game.events)}")
+                print_history(game, stop)
+                print(render(state, args.linear))
         else:
             game = Journal.load(args.load) if args.load else Journal(args.start, args.first, args.seat, args.level)
             interact(game, args.linear)

@@ -2,7 +2,7 @@
 from functools import lru_cache
 from typing import NamedTuple
 
-from kalah import END, NORTH, SOUTH, NAMES, legal, sow
+from kalah import END, SOUTH, NAMES, legal, sow
 
 MAX_LIVE = 8
 

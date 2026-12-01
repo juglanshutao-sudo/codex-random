@@ -13,6 +13,8 @@ def validate(projects):
     assert {p["slot"] for p in projects} == {f"P{i:02}" for i in range(1, 17)}
     assert len({p["owner"] for p in projects}) == 16
     assert len({p["project_path"] for p in projects}) == 16
+    assert sum(p["exploratory"] for p in projects) >= 4
+    assert sum(bool(p["demand_evidence"]) for p in projects) >= 4
     for project in projects:
         directory = ROOT / project["project_path"]
         assert (directory / project["readme"]).is_file(), directory
@@ -20,6 +22,12 @@ def validate(projects):
         assert project["claim"].startswith(BATCH.name + "/" + project["slot"] + "/")
         assert all((ROOT / path).is_file() for path in project["reviews"])
         assert len(project["reviews"]) >= (3 if project["slot"] <= "P04" else 1)
+        reviewers = project["reviewers"]
+        assert project["owner"] not in reviewers
+        assert len(set(reviewers)) >= (3 if project["exploratory"] else 1)
+        assert (directory / project["demo"]).is_file()
+        if project["demand_evidence"]:
+            assert (directory / project["demand_evidence"]).is_file()
         assert project["evidence"] and all((directory / path).is_file() for path in project["evidence"])
         for command in project.get("verification", []):
             print(directory.name, *command, flush=True)

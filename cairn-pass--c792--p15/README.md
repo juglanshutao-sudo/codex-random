@@ -67,6 +67,27 @@ Saving includes the start, seats, difficulty, move list and current cursor.
 Loading validates every move from the start, including any redo line. Full
 replay shows all recorded moves, even if the saved cursor was rewound.
 
+### Solve the endgame
+
+Type `study` during a game with eight or fewer seeds still in the pits. The
+analyst examines every possible continuation through the final sweep,
+including bonus turns. It lists each legal move's final score under optimal
+play and gives one line you can play out. A star marks every equally best
+move. Scores include seeds already in the stores. The regular search hint
+remains available earlier in the game.
+
+```sh
+python3 play.py --endgame evidence/endgame.json
+python3 play.py --load evidence/endgame.json
+```
+
+In this saved position from a three-seed opening, North trails 13–15 with
+eight seeds in play. North 5 forces a 20–16 win, North 3 wins 19–17, and
+North 6 gives South a 20–16 win. Compare the [exact lines](evidence/endgame.txt)
+or read the [operated session](evidence/endgame-terminal.txt). From the prompt,
+try `study`, `5`, then `undo` to return to North's decision.
+`--endgame FILE` uses the saved cursor; `--at N` selects another move count.
+
 ### A recorded game
 
 Expert South faced Guide North from a four-seed opening. South won 35–13
@@ -85,11 +106,14 @@ python3 -B evidence/v0_ring.py
 python3 -B evidence/record.py
 ```
 
-The last command recreates the recordings and the complete replay using a
+The last command recreates the three recordings and the complete replay using a
 POSIX pseudo-terminal. Playing the game and running the unit tests require
 only standard Python. Tests compare every move in 240 seeded full games
-against a second sowing calculation. See the [development record](STAGES.md)
-and [test transcript](evidence/v1-tests.txt).
+against a second sowing calculation. A separate exhaustive solver checks
+final scores and every step in each printed endgame line for all 2,802
+nonterminal layouts and sides with two to four live seeds, plus 48 sampled
+five-to-eight-seed positions. See the [development record](STAGES.md)
+and [test transcript](evidence/v3-tests.txt).
 
 * GoProgs gives two worked examples: the four-seed opening from South 3 and
   a five-seed capture using a single stone from South 1. Both are concrete

@@ -2,9 +2,12 @@
 from functools import lru_cache
 from itertools import combinations_with_replacement
 from pathlib import Path
+import random
+import subprocess
+import sys
 import unittest
 
-from endgame import MAX_LIVE, analyze
+from endgame import MAX_LIVE, analyze, report
 from journal import Journal
 from kalah import END, NORTH, SOUTH, Position, initial
 from test_cairn import reference
@@ -56,6 +59,37 @@ class ExactEndgame(unittest.TestCase):
                     self.check_position(Position(pits[:6] + (7,) + pits[6:] + (11,), side))
                     positions += 1
         self.assertEqual(positions, 72 + 504 + 2226)
+
+    def test_larger_endgames_both_seats_and_tied_optima(self):
+        rng = random.Random(145693)
+        for total in range(5, MAX_LIVE + 1):
+            for _ in range(6):
+                layout = [rng.randrange(6), rng.randrange(6, 12)]
+                layout.extend(rng.randrange(12) for _ in range(total - 2))
+                pits = tuple(layout.count(i) for i in range(12))
+                for side in (SOUTH, NORTH):
+                    self.check_position(Position(pits[:6] + (10,) + pits[6:] + (11,), side))
+        state = Position((1,1,0,0,0,0,0,0,1,0,0,0,0,0), SOUTH)
+        self.assertIn("Pit 1 *:", report(state))
+        self.assertIn("Pit 2 *:", report(state))
+
+    def test_public_analysis_entrypoints(self):
+        root = Path(__file__).parent
+        path = str(root / "evidence/endgame.json")
+        def run(options, commands=""):
+            return subprocess.run([sys.executable, "-B", str(root/"play.py"), *options],
+                                  input=commands, capture_output=True, text=True)
+        exact = run(["--endgame", path, "--at", "20", "--linear"])
+        self.assertEqual(exact.returncode, 0)
+        self.assertIn("Pit 3: win by 2", exact.stdout)
+        self.assertIn("North store 13", exact.stdout)
+        early = run(["--endgame", path, "--at", "0"])
+        self.assertEqual(early.returncode, 2)
+        self.assertIn("36 seeds remain", early.stderr)
+        interactive = run(["--load", path], "study\n5\nundo\nstudy\nquit\n")
+        self.assertEqual(interactive.returncode, 0)
+        self.assertEqual(interactive.stdout.count("Pit 5 *: win by 4"), 2)
+        self.assertIn("Move 20 of 21", interactive.stdout)
 
     def test_ceiling_replay_has_wins_and_a_loss(self):
         game = Journal.load(Path(__file__).parent / "evidence/endgame.json")

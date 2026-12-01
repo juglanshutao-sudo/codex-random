@@ -1,0 +1,29 @@
+--- a/card.py
++++ b/card.py
+@@ -94,14 +94,15 @@
+     def at(distance):
+         return x1 - (x1-x0) * (anchor/distance)
+ 
++    row_spacing = 4.9
+     for k in range(5):
+         t = k / 4
+         val = math.inf if k == 4 else anchor/(1-t)
+         pos = x0 + (x1-x0)*t
+         p.text(pos, 61, d(val), 7, color=MUTED, align="center")
+-        p.line(pos, 62, pos, 63+len(rows)*5.5, .14)
++        p.line(pos, 62, pos, 63+len(rows)*row_spacing, .14)
+     for i, r in enumerate(rows):
+-        y = 67+i*5.5
++        y = 67+i*row_spacing
+         color = ACCENT if r is selected else INK
+         font = "VeraBold" if r is selected else "Vera"
+         for x, val in [(10,f"f/{r.stop:g}"),(31,d(r.near)),(54,d(r.far)),(79,d(r.hyperfocal))]:
+@@ -112,7 +113,7 @@
+             p.line(xpos, y-2.25, xpos, y+.25, .4, color)
+         for xpos in [at(setup.near),at(setup.far)]:
+             p.box(xpos-.35, y-2.5, .7, 3, "#657D80")
+-    p.text(108, 67+len(rows)*5.5, "Bars show focus limits. Vertical ticks mark subject bounds.", 7, color=MUTED)
++    p.text(108, 67+len(rows)*row_spacing, "Bars show focus limits. Vertical ticks mark subject bounds.", 7, color=MUTED)
+     p.line(10, 111, 200, 111, .4, INK)
+     draw_ruler(p, setup)
+     p.c.showPage()

@@ -41,3 +41,33 @@ game and an intentional update. [Ten tests passed](evidence/v2-tests.txt).
 V1 is preserved at batch commit
 `5e0e0c935137173193092b64964a4f216f03f2e2`. [V2 source manifest](evidence/v2.sha256)
 SHA-256 `e0d99e509d855d45850441e6d082ce4a019534b3acd0c667cecf9d866e32561f`.
+
+All four V2 manifest files match commit
+`677c95a162bae8c6c6d478bdfe12059bcd42d9fd`. The independent reviewer reran R1 on unrelated bytes, then updated
+and loaded a valid three-sow replay. They confirmed R2's ordinary handoff.
+
+## V3 · exact endgame analysis
+
+A player can now compare the final scores for all legal choices in an
+endgame, from an interactive prompt or a saved replay. The analyst
+enumerates the full reachable tree with memoization and follows an
+optimal reply at each position to produce a complete line. Depth is
+unrestricted within a domain of at most eight live seeds. The upper bound
+keeps interactive analysis predictable. A position from an actual 20-sow
+opening distinguishes a four-point win, a two-point win and a four-point
+loss for North. See [the report](evidence/endgame.txt) and
+[operated session](evidence/endgame-terminal.txt).
+
+Fifteen tests passed. The separate bulk-distribution rule oracle and
+an independently written terminal minimax verified each candidate score
+and every reply on the printed continuation. Coverage includes all
+2,802 playable layouts with two to four live seeds when both possible
+movers are counted, plus 48 deterministic five-to-eight-seed samples.
+Bounds, ties, both CLI entry points and nonmutating study were checked.
+[Full transcript](evidence/v3-tests.txt).
+[V3 source manifest](evidence/v3.sha256) SHA-256
+`76bf81051b6c87d36d7aa093e610ed981212f60be67cd370ff7802b699a9c868`.
+
+Positions with more than eight live seeds use depth-limited hints. The
+endgame analyst returns one optimal continuation per first move; tied
+continuations beyond the first move are resolved by lowest pit number.
