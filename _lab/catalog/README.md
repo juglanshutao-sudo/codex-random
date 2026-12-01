@@ -13,7 +13,7 @@
 
 ## 实用独立软件（6）
 
-- [卷页编目](../../canvas-folio--8fd9--p06/) · registered。映射页序及语言标签至 IIIF Presentation 3 画布与补充标注
+- [卷页编目](../../canvas-folio--8fd9--p06/) · in_review。映射页序及语言标签至 IIIF Presentation 3 画布与补充标注
 - [字幕断行尺](../../cue-measure--8fd9--p05/) · in_review。保持所有时间不变，按 Unicode 显示宽度和句法断点做约束换行，并列出超速与无法排入的提示
 - [馆藏复核 · Folio Sort](../../folio-sort--c1d9afb7--p05/) · 独立审查中。限定 MARCXML 的控制号和 ISBN 联合检索 [体验](../../folio-sort--c1d9afb7--p05/examples/review.json)
 - [字模点验](../../glyph-ration--8fd9--p08/) · registered。解析字符编码和位图度量，按真实语料计算缺字、行进宽度与可视裁切
