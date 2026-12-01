@@ -1,1 +1,32 @@
-{"schema_version":"1.0","project_id":"20261201-7c41e938-P04","batch_id":"20261201-7c41e938","slot":"P04","name":"Slot Census · 盘点时隙","category":"F","project_path":"slot-census--7c41--p04","owner":"/root/p04","purpose":"研究完整帧时隙盘点中的未知标签量反馈","core_mechanism":"标签定址随机位、按空单碰撞观测调整整帧、配对预算受限成本","inputs_outputs":"规模/种子/帧长/预算到逐帧轨迹、超时和成本","keywords":["RFID","ALOHA","Monte Carlo"],"version":"V1","status":"in_review","entry":"README.md","evidence":["evidence/runs.csv","evidence/summary.json","evidence/traces.json","evidence/core-check.txt"],"exploration":true,"demand_driven":false}
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-7c41e938-P04",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P04",
+  "name": "Slot Census · 盘点时隙",
+  "category": "F",
+  "project_path": "slot-census--7c41--p04",
+  "owner": "/root/p04",
+  "purpose": "研究完整帧时隙盘点中的未知标签量反馈",
+  "core_mechanism": "标签定址随机位、按空单碰撞观测调整整帧、配对预算受限成本",
+  "inputs_outputs": "规模/种子/帧长/预算到逐帧轨迹、超时和成本",
+  "keywords": [
+    "RFID",
+    "ALOHA",
+    "Monte Carlo"
+  ],
+  "version": "V3",
+  "status": "in_review",
+  "entry": "README.md",
+  "evidence": [
+    "evidence/runs.csv",
+    "evidence/summary.json",
+    "evidence/traces.json",
+    "evidence/core-check.txt",
+    "evidence/heldout-pairs.csv",
+    "evidence/backlog-error.csv",
+    "evidence/sensitivity.json"
+  ],
+  "exploration": true,
+  "demand_driven": false
+}

@@ -42,3 +42,21 @@ Barletta、Borgonovo 与 Filippini 对有限首帧下 Schoute 的渐近效率损
 Barletta、Borgonovo 与 Cesana 的已知标签数分析启发了信息优势对照。我们的 oracle 也受离散帧长与相同首帧限制，其输出用于比较，没有求解预算约束下的全局最优控制。[已知标签数理论](https://arxiv.org/abs/1202.3914)
 
 静态标签不增减、无丢包、无捕获效应；所有结论的单位是时隙。代码和模拟数据为本项目原创。实验依赖 NumPy（BSD-3-Clause），文献以链接引用。版本进展见[迭代记录](docs/iterations.md)。
+
+## 反例与静态帧长的选择
+
+种子配对能看见平均值隐去的代价。原实验 N=32 时 Schoute 相对固定 32 的胜/平/负为 120/5/3，N=64 为 124/0/4。运行下列两条命令可重放 N=64 最大的劣化见证。固定读者用了 192 时隙，反馈读者用了 220。汇总文件给出每组最大劣化的种子和实际成本，存在并列时取最小种子。
+
+```sh
+python slot_census.py trace --population 64 --seed 37 --method fixed
+python slot_census.py trace --population 64 --seed 37 --method schoute
+python sensitivity.py /tmp/slot-census-sensitivity
+```
+
+固定 32 可能让高密度标签盘点陷入过载。追加的探索性比较针对六种标签数，给静态方法每种规模独立选择一个帧长的优势。对双方先发同一 32 槽探测帧，静态方之后固定使用 4…512 八种二次幂之一。每个候选只看训练种子 2000…2031 的总受限成本，平手选小帧，随后在 0…127 的种子上出分。原实验的代码路径、统计定义与主门槛保留。附加比较在看到原实验结果后设计，结论仅供敏感性分析。
+
+N=128 的静态帧选中 64。此时 Schoute 平均仍少 84.67 槽，成对百分位区间为少 78.89…90.78 槽；相对固定 32 的平均差曾是 326.92 槽。N=512 选 256 后平均差为 312.80 槽。另将 Schoute 非终止帧的剩余量估计减去帧后实际库存，按轮报告条件样本数、偏差与绝对误差。N=512 首帧平均低估 435.52 个标签，N=32 首帧平均低估 0.029 个。占满 32 个碰撞槽时该估计固定为 76.48，无法在单帧中分辨不同的高负载。
+
+[训练帧长评分](evidence/fixed-training.csv) · [留出种子逐对数据](evidence/heldout-pairs.csv) · [逐轮估计误差](evidence/backlog-error.csv) · [敏感性汇总](evidence/sensitivity.json)
+
+独立审查分别覆盖[问题与文献](reviews/p01.md)、[方法与实现](reviews/p02.md)、[复现与反例](reviews/p03.md)。

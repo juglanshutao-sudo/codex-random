@@ -61,11 +61,16 @@ def classify(slots, length):
     return Observation(length, int(empty), int(single), int(length - empty - single)), counts[slots] > 1
 
 
-def simulate(population, seed, method, start=32, budget=4096, trace=False):
+def simulate(population, seed, method, start=32, budget=4096, trace=False, fixed_after_first=None):
     if population < 0 or population > 1_000_000 or seed < 0 or seed > MASK:
         raise ValueError("population must be 0..1,000,000; seed must fit uint64")
     if method not in METHODS or budget < 1 or not 1 <= start <= MAX_FRAME or start & (start - 1):
         raise ValueError("choose a listed strategy, positive budget and power-of-two frame ≤65536")
+    if fixed_after_first is not None and (
+        method != "fixed" or not 1 <= fixed_after_first <= MAX_FRAME
+        or fixed_after_first & (fixed_after_first - 1)
+    ):
+        raise ValueError("fixed-after-first requires fixed method and a positive power-of-two frame ≤65536")
     tags = np.arange(population, dtype=np.int64)
     length, used, rounds, done = start, 0, 0, False
     history = []
@@ -80,7 +85,9 @@ def simulate(population, seed, method, start=32, budget=4096, trace=False):
         done = obs.collisions == 0
         next_length, estimate = None, None
         if not done:
-            if method == "oracle":
+            if fixed_after_first is not None:
+                next_length = fixed_after_first
+            elif method == "oracle":
                 estimate = len(tags)
                 next_length = frame_for(estimate)
             else:
@@ -108,7 +115,13 @@ def summarize(records, population, method, resamples):
     a, b = (np.asarray([r["cost"] for r in group]) for group in (pair, base))
     reduction = 1 - a.mean()/b.mean()
     ci = interval(1 - a[resamples].mean(axis=1)/b[resamples].mean(axis=1))
+    delta = a - b
+    worst = int(np.argmax(delta))
+    witness = (dict(seed=pair[worst]["seed"], cost=int(a[worst]), fixed_cost=int(b[worst]),
+                    extra_slots=int(delta[worst])) if delta[worst] > 0 else None)
     return dict(population=population, method=method, runs=len(pair),
+                wins=int(np.sum(delta < 0)), ties=int(np.sum(delta == 0)), losses=int(np.sum(delta > 0)),
+                largest_loss=witness,
                 completed=sum(r["completed"] for r in pair), mean_cost=float(a.mean()),
                 mean_remaining=float(np.mean([r["remaining"] for r in pair])),
                 reduction=float(reduction), paired_bootstrap95=ci)
@@ -151,6 +164,7 @@ def main():
     run.add_argument("--method", choices=METHODS, default="schoute")
     run.add_argument("--frame", type=int, default=32)
     run.add_argument("--budget", type=int, default=4096)
+    run.add_argument("--fixed-after-first", type=int, help="fixed comparator length after the common first frame")
     job = commands.add_parser("experiment", help="run the preregistered study")
     job.add_argument("destination", type=Path)
     args = parser.parse_args()
@@ -158,7 +172,7 @@ def main():
         experiment(args.destination)
     else:
         try:
-            result, history = simulate(args.population, args.seed, args.method, args.frame, args.budget, True)
+            result, history = simulate(args.population, args.seed, args.method, args.frame, args.budget, True, args.fixed_after_first)
         except ValueError as exc:
             parser.error(str(exc))
         print(json.dumps(dict(result=result, frames=history), indent=2))

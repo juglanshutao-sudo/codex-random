@@ -47,6 +47,18 @@ class Model(unittest.TestCase):
                 self.assertEqual(h["before"]-h["singles"], h["remaining"])
             self.assertEqual(r["completed"], not hist[-1]["collisions"])
 
+    def test_tuned_comparator_shares_first_probe(self):
+        for n in (1, 32, 128, 512):
+            adaptive, frames = simulate(n, 17, "schoute", trace=True)
+            tuned, other = simulate(n, 17, "fixed", trace=True, fixed_after_first=64)
+            for key in ("singles", "collisions", "empty", "remaining"):
+                self.assertEqual(other[0][key], frames[0][key])
+            self.assertTrue(all(row["length"] == 64 for row in other[1:]))
+            baseline = simulate(n, 17, "fixed", trace=True)
+            self.assertEqual(baseline, simulate(n, 17, "fixed", trace=True, fixed_after_first=32))
+        with self.assertRaises(ValueError):
+            simulate(8, 0, "schoute", fixed_after_first=32)
+
     def test_feedback_and_saturation(self):
         self.assertEqual(frame_for(3), 4)
         self.assertEqual(feedback("schoute", Observation(32, 0, 0, 32))[0], 64)
