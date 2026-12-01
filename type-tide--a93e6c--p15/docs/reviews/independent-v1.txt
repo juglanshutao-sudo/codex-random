@@ -1,0 +1,131 @@
+$ python -V
+Python 3.12.14
+$ ffmpeg -version | head -n 1
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+$ python -c 'import numpy,PIL;print(numpy.__version__,PIL.__version__)'
+2.3.5 13.0.0
+$ sha256sum film/*.mp4
+f6f4213124bd4bfc8f404619e6d2065d40494fa177beda3207349e4b18a0de68  film/salt-in-the-teeth.mp4
+$ ffprobe -v error -count_frames -select_streams v -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate,nb_read_frames,duration -of json film/salt-in-the-teeth.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "24/1",
+            "duration": "27.000000",
+            "nb_read_frames": "648"
+        }
+    ]
+}
++ python make.py check
+{
+  "codec": "h264",
+  "pixel_format": "yuv420p",
+  "size": [
+    960,
+    540
+  ],
+  "fps": "24/1",
+  "decoded_frames": 648,
+  "duration": 27.0,
+  "audio_streams": 0
+}
++ python verify.py
+{
+  "frames_read": 648,
+  "join_mean_RGB_difference": {
+    "120": 0.01,
+    "240": 0.081,
+    "372": 0.004,
+    "504": 0.0
+  },
+  "poster_matches_independent_frame_selection": [
+    [
+      0.02,
+      0
+    ],
+    [
+      7.75,
+      186
+    ],
+    [
+      13.78,
+      330
+    ],
+    [
+      26.99,
+      647
+    ]
+  ]
+}
++ python make.py contact --output /tmp/a93e6c-review-p15-contact.jpg
++ sha256sum /tmp/a93e6c-review-p15-contact.jpg film/contact.jpg
+382a5e3c38cb649e8b700aa62c232a44d0d3032cba3d86ddf33ae678d65306fe  /tmp/a93e6c-review-p15-contact.jpg
+382a5e3c38cb649e8b700aa62c232a44d0d3032cba3d86ddf33ae678d65306fe  film/contact.jpg
++ python make.py poster 26.999999 /tmp/a93e6c-visual-last.png
++ python make.py poster 27 /tmp/a93e6c-visual-too-late.png
+Traceback (most recent call last):
+  File "/tmp/a93e6c-visual-p15/make.py", line 93, in <module>
+    main()
+  File "/tmp/a93e6c-visual-p15/make.py", line 90, in main
+    decode(a.film,a.seconds).save(a.output)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/a93e6c-visual-p15/make.py", line 43, in decode
+    raise ValueError(f"time must be in [0, {STARTS[-1]:g})")
+ValueError: time must be in [0, 27)
++ python make.py poster -0.25 /tmp/a93e6c-visual-too-early.png
+Traceback (most recent call last):
+  File "/tmp/a93e6c-visual-p15/make.py", line 93, in <module>
+    main()
+  File "/tmp/a93e6c-visual-p15/make.py", line 90, in main
+    decode(a.film,a.seconds).save(a.output)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/a93e6c-visual-p15/make.py", line 43, in decode
+    raise ValueError(f"time must be in [0, {STARTS[-1]:g})")
+ValueError: time must be in [0, 27)
++ python make.py poster nan /tmp/a93e6c-visual-nan.png
+Traceback (most recent call last):
+  File "/tmp/a93e6c-visual-p15/make.py", line 93, in <module>
+    main()
+  File "/tmp/a93e6c-visual-p15/make.py", line 90, in main
+    decode(a.film,a.seconds).save(a.output)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/a93e6c-visual-p15/make.py", line 43, in decode
+    raise ValueError(f"time must be in [0, {STARTS[-1]:g})")
+ValueError: time must be in [0, 27)
++ python make.py render --film /tmp/a93e6c-visual-reprint.mp4
++ sha256sum /tmp/a93e6c-visual-reprint.mp4 film/salt-in-the-teeth.mp4
+329f73933a9376a075bf34a9dee58c25562dd7e881f810362e156d046b0b162d  /tmp/a93e6c-visual-reprint.mp4
+f6f4213124bd4bfc8f404619e6d2065d40494fa177beda3207349e4b18a0de68  film/salt-in-the-teeth.mp4
+film/salt-in-the-teeth.mp4 format {'major_brand': 'isom', 'minor_version': '512', 'compatible_brands': 'isomiso2avc1mp41', 'title': 'Salt in the Teeth', 'encoder': 'Lavf61.7.103'} streams [('High', {'language': 'und', 'handler_name': 'VideoHandler', 'vendor_id': '[0][0][0][0]', 'encoder': 'Lavc61.19.101 libx264'})]
+/tmp/a93e6c-visual-reprint.mp4 format {'major_brand': 'isom', 'minor_version': '512', 'compatible_brands': 'isomiso2avc1mp41', 'title': 'Salt in the Teeth', 'encoder': 'Lavf61.7.103'} streams [('High', {'language': 'und', 'handler_name': 'VideoHandler', 'vendor_id': '[0][0][0][0]', 'encoder': 'Lavc61.19.101 libx264'})]
+frame 0 RGB MAE 0.0 peak 0
+frame 66 RGB MAE 0.0 peak 0
+frame 186 RGB MAE 0.4181 peak 35
+frame 330 RGB MAE 0.0 peak 0
+frame 450 RGB MAE 0.0 peak 0
+frame 588 RGB MAE 0.0 peak 0
+frame 647 RGB MAE 0.0 peak 0
+per-frame MAE from decoded full size RGB: 648 frames of which identical 546 mean 0.063484 largest 0.840153 max absolute channel pixel 47
+CHRONOLOGICAL DECODE 648 RGB frames; inspected strips at all half seconds + final frame, 55 images. Exact-identical sequential display runs: [(19, 629, 647), (8, 620, 627), (3, 617, 619), (3, 613, 615), (3, 609, 611), (3, 368, 370), (3, 116, 118), (2, 605, 606)]
+127.0.0.1 - - [01/Dec/2026 18:48:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 18:48:40] code 404, message File not found
+127.0.0.1 - - [01/Dec/2026 18:48:40] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [01/Dec/2026 18:48:41] "GET /salt-in-the-teeth.mp4 HTTP/1.1" 200 -
+Full speed native video playback {"ended": true, "duration": 27, "clock": 31.865700000000185, "width": 960, "height": 540, "marks": [0, 4, 8, 12, 16, 20, 24], "presented": 648, "dropped": 244}
+329f73933a9376a075bf34a9dee58c25562dd7e881f810362e156d046b0b162d  /tmp/a93e6c-visual-reprint.mp4
+b9a7da259f2cd2d11afbb865b87590fb7e4c6c1c88629b890dea08767bbafc20  /tmp/a93e6c-visual-reprint2.mp4
+f6f4213124bd4bfc8f404619e6d2065d40494fa177beda3207349e4b18a0de68  film/salt-in-the-teeth.mp4
+731d69870e22ac8379ea34fe1996836f4ee1d4814398aaa1bb89b32b00d27cf5  /tmp/a93e6c-p15-v0-end.png
+731d69870e22ac8379ea34fe1996836f4ee1d4814398aaa1bb89b32b00d27cf5  evidence/v0-end.png
+erase dot-region ink pixels 238 median RGB [36.0, 58.0, 70.0]
+carry dot-region ink pixels 214 median RGB [168.0, 72.0, 54.0]
