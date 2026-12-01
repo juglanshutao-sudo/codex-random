@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f2e8"><title>Mirror Disk — Hyperbolic print studio</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="mast"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1A19 19 0 1 0 39 20C28 25 15 15 20 1Z" fill="currentColor"/><path d="M23 1a17 17 0 0 0 16 16A20 20 0 0 0 23 1Z" fill="currentColor"/></svg><h1>Mirror Disk</h1><span class="strap">Hyperbolic print studio</span></div>
+<div class="file-actions"><button id="open" class="outline"><svg viewBox="0 0 24 24"><path d="M3 18V6h6l2 2h9v3M3 19l3-8h15l-3 8z"/></svg><span>Open print</span></button><input id="file" type="file" accept=".svg,image/svg+xml" hidden><button id="export" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export SVG</button></div></header>
+<main><section class="sheet" aria-labelledby="sheet-title">
+<div class="sheet-head"><div class="plate-label"><span class="dot"></span>Live impression</div><span id="plateRef">MD / 05</span></div>
+<div id="stage"><div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div><svg id="drawing" viewBox="-107 -107 214 214" role="img" aria-label="Fish motifs reflected across the Poincaré disk"></svg></div>
+<div class="caption"><div><span class="small-label">Plate study</span><h2 id="sheet-title">Shoal in a disk</h2></div><div class="count"><strong id="count">—</strong><span>visible motifs</span></div></div></section>
+<aside aria-label="Print settings"><div class="aside-title"><span class="small-label">Studio controls</span><h2>Print settings</h2></div>
+<div class="control-group"><h3>Mirror chamber</h3><div id="systems" class="options" role="group" aria-label="Number of mirror sides"></div><label class="depth-label" for="depth">Reflection depth <output id="depthVal" for="depth"></output></label><input id="depth" type="range" min="0" max="5" step="1"><div class="ends"><span>Seed only</span><span>5 layers</span></div><label class="check"><input id="guides" type="checkbox"> Show mirror seams</label></div>
+<div class="control-group"><h3>Print inks</h3><div id="palettes" class="palette-list" role="group" aria-label="Ink palette"></div></div>
+<div class="control-group motif-group"><h3>Master motif</h3><p>Shape one fish to change the whole shoal.</p><button id="edit" class="outline" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 20l5-1L20 8l-4-4L5 15zM14 6l4 4"/></svg>Edit motif</button></div>
+</aside></main>
+<p id="status" aria-live="polite" role="status"></p>
+<dialog id="editor" aria-labelledby="edit-title"><div class="dialog-title"><div><span class="small-label">Master motif</span><h2 id="edit-title">Cut the fish</h2></div><button id="done" class="primary">Done</button></div><p>Drag a handle or select it and use the arrow keys.</p><svg id="editorSvg" viewBox="-125 -105 250 210" aria-label="Motif control points"></svg><div class="editor-foot"><span id="pointName">Tail, head and fin</span><button id="reset" class="text-btn">Reset shape</button></div></dialog>
+<script src="geometry.js"></script><script src="motif.js"></script><script src="studio.js"></script></body></html>
