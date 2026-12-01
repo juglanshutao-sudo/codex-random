@@ -4,9 +4,9 @@
 
 | 验收项 | 数量 |
 | --- | ---: |
-| 已交付项目 | 0 / 16 |
+| 已交付项目 | 1 / 16 |
 | 探索研发达标项目 | 0 / 4 |
-| 需求有据达标项目 | 0 / 4 |
+| 需求有据达标项目 | 1 / 4 |
 
 ## P01 · [KnotBudget · 节点预算实验室](../../../knot-budget--f33702--p01/)
 
@@ -14,7 +14,7 @@
 
 核验不规则时序保留点，实测在线切段的成本及时间坐标敏感性。有理数斜率约束、有向捷径图、固定预算极小极大动态规划和全子集小样本基线。
 
-项目树 `68c3cb6f833e`
+项目树 `7c8064ace632`
 
 [运行说明](../../../knot-budget--f33702--p01/README.md) · [演示](../../../knot-budget--f33702--p01/README.md) · [验证材料](../../../knot-budget--f33702--p01/evidence) · 审查记录待补 · [迭代记录](../../../knot-budget--f33702--p01/docs/stages.md) · [项目元数据](../../../knot-budget--f33702--p01/project.json)
 
@@ -26,7 +26,7 @@
 
 热传导研究者比较熔化界面定位方法。一维焓有限体积与两套连续相似解对照，分开网格误差与温区偏差。
 
-项目树 `fbc3b967bb27`
+项目树 `2ff3c53a8fa6`
 
 [运行说明](../../../stefan-front--f33702--p02/README.md) · [演示](../../../stefan-front--f33702--p02/data/summary.json) · 审查记录待补 · [迭代记录](../../../stefan-front--f33702--p02/docs/stages.md) · [项目元数据](../../../stefan-front--f33702--p02/project.json)
 
@@ -38,7 +38,7 @@
 
 编码研究者在必须保持符号字典顺序时测量二叉前缀码的额外期望长度。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举。
 
-项目树 `bfe37f027cf9`
+项目树 `fba32461be27`
 
 [运行说明](../../../alphabetic-press--f33702--p03/README.md) · [演示](../../../alphabetic-press--f33702--p03/evidence/summary.json) · [验证材料](../../../alphabetic-press--f33702--p03/evidence) · 审查记录待补 · [迭代记录](../../../alphabetic-press--f33702--p03/docs/stages.md) · [项目元数据](../../../alphabetic-press--f33702--p03/project.json)
 
@@ -50,7 +50,7 @@
 
 研究高偏心率椭圆近拱点的求解误差如何影响真近点角与位置。。以精确二进制输入和 90 位十进制参考解，对照两种 Newton 初值、二分和残差提前停止。。
 
-项目树 `f84c0d3a84c5`
+项目树 `6f779075cded`
 
 [运行说明](../../../periapsis-bench--f33702--p04/README.md) · [演示](../../../periapsis-bench--f33702--p04/evidence/periapsis.png) · [验证材料](../../../periapsis-bench--f33702--p04/evidence) · 审查记录待补 · [迭代记录](../../../periapsis-bench--f33702--p04/docs/stages.md) · [项目元数据](../../../periapsis-bench--f33702--p04/project.json)
 
@@ -62,7 +62,7 @@
 
 核对 MusicXML 中声音与印刷延音线的跨小节完整性。按分数时点与发声音高匹配独立的声音和印刷端点，保留重叠同音的歧义。
 
-项目树 `76c42193622a`
+项目树 `b4accc01b291`
 
 [运行说明](../../../tie-ledger--f33702--p05/README.md) · [演示](../../../tie-ledger--f33702--p05/evidence/arpeggio.json) · [验证材料](../../../tie-ledger--f33702--p05/evidence) · 审查记录待补 · [迭代记录](../../../tie-ledger--f33702--p05/docs/stages.md) · [项目元数据](../../../tie-ledger--f33702--p05/project.json)
 
@@ -70,51 +70,75 @@
 
 ## P06 · [Service Almanac](../../../service-almanac--f33702--p06/)
 
-实用独立软件 · reviewed
+实用独立软件 · 已完成
 
 公交数据编辑核查同一份 GTFS 中的节假日及跨午夜始发变化。覆写周历的日期例外、机构时区的民用日映射、确定及相位不确定频率窗口的首站计数。
 
-V3 + V2复验 · 项目树 `8ed0100f022d`
+V3 + V2复验 · 项目树 `c2a05252f8d8`
 
 [运行说明](../../../service-almanac--f33702--p06/README.md) · [演示](../../../service-almanac--f33702--p06/evidence/cairns-christmas.txt) · [验证材料](../../../service-almanac--f33702--p06/evidence) · [审查](../../../service-almanac--f33702--p06/docs/independent-review.md) · [迭代记录](../../../service-almanac--f33702--p06/docs/stages.md) · [项目元数据](../../../service-almanac--f33702--p06/project.json)
 
 在项目目录运行 <code>python -B almanac.py examples/cairns-20261201.zip 2026-12-04 2026-12-25</code>
 
-## P07 · Quire Witness
+## P07 · [Quire Witness](../../../quire-witness--f33702--p07/)
 
-实用独立软件 · 已登记，待保存
+实用独立软件 · 目录已保存，状态待补
 
 特藏编目员将册帖中整张对折纸、单叶、缺叶与替换叶对应到装订位置。把逐帖叶位与物理共轭关系建成配对图，区分存叶页码与缺叶占位并生成对开检视表。
 
-## P08 · Dice Foundry
+项目树 `2aadb596527d`
 
-创作工具 · 已登记，待保存
+[验证材料](../../../quire-witness--f33702--p07/evidence) · 审查记录待补
+
+## P08 · [Dice Foundry](../../../dice-foundry--f33702--p08/)
+
+创作工具 · 目录已保存，状态待补
 
 桌游作者为自制非传递骰组编配面值并打印试玩纸样。以精确枚举计算任意两颗多面骰的胜和负，按用户指定优势环搜索可行面值配置，给出逐对见证。
 
-## P09 · Segment Ring Press
+项目树 `ee4bf395b2ae`
 
-创作工具 · 已登记，待保存
+审查记录待补
+
+## P09 · [Segment Ring Press](../../../segment-ring--f33702--p09/)
+
+创作工具 · 目录已保存，状态待补
 
 木工设计者为逐层分段木碗排出切段清单与库存用量。由内外半径、等边环片数反解斜接长短边，跨板材按锯缝分配切段，导出 1:1 环形拼样。
 
-## P10 · Mileage Intervals
+项目树 `d22245d0bb5b`
 
-AI 工作流应用 · 已登记，待保存
+[验证材料](../../../segment-ring--f33702--p09/evidence) · 审查记录待补
+
+## P10 · [Mileage Intervals](../../../mileage-intervals--f33702--p10/)
+
+AI 工作流应用 · 目录已保存，状态待补
 
 数据教学者用历史汽车属性训练油耗模型，为新记录复查预测和经验区间。实训回归、独立留出共形残差校准、分年代覆盖审计及更改输入后重算。
 
-## P11 · Cantilever Club
+项目树 `a053ba3e3abc`
 
-完整游戏 · 已登记，待保存
+[验证材料](../../../mileage-intervals--f33702--p10/evidence) · 审查记录待补
+
+## P11 · [Cantilever Club](../../../cantilever-club--f33702--p11/)
+
+完整游戏 · 目录已保存，状态待补
 
 玩家从公共备选块挑选位置和配重，与对手或关卡目标争夺悬挑距离。逐接触面对上方整叠算力矩与支承区间，每手改变所有下层的安全余量，达标或倾覆结束。
 
-## P12 · Turning Mill
+项目树 `c55add791886`
 
-完整游戏 · 已登记，待保存
+审查记录待补
+
+## P12 · [Turning Mill](../../../turning-mill--f33702--p12/)
+
+完整游戏 · 目录已保存，状态待补
 
 玩家布子、移子或选择转动连通的环轨，制造三连并限制对手机动。有限旋转令牌改变环上棋子与径向三连关系；分阶段布子走子，成磨取子，重复与无路可走结算。
+
+项目树 `b7b1fab6d298`
+
+审查记录待补
 
 ## P13 · Carbon Rubbing Atlas
 
