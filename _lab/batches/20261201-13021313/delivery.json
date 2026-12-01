@@ -70,14 +70,16 @@
       "title": "标本附表对账",
       "category": "C",
       "owner": "/root/p05",
-      "status": "V1 已冻结并独立评审，正在修正",
+      "status": "研发和独立复验通过，等待主分支整合",
       "exploration": false,
       "reviews": [
-        "reviews/ordinary.md"
+        "reviews/ordinary.md",
+        "reviews/final.md"
       ],
-      "tested_commit": null,
-      "source_commit": "d740f7878738e59eb77f33282f2492375d8df313",
-      "evidence": "README.md"
+      "tested_commit": "d71bab39384cd28c4340d8a2bf3e105fe163a660",
+      "source_commit": "d71bab39384cd28c4340d8a2bf3e105fe163a660",
+      "evidence": "evidence/estuary-handoff.json",
+      "demand_evidence": "docs/design.md"
     },
     "P06": {
       "directory": "ridgeledger--13021313--p06",
@@ -112,10 +114,12 @@
       "title": "形档验收台",
       "category": "C",
       "owner": "/root/p08",
-      "status": "负责人开发中",
+      "status": "V1 已冻结，独立评审中",
       "exploration": false,
       "reviews": [],
-      "tested_commit": null
+      "tested_commit": null,
+      "source_commit": "d71bab39384cd28c4340d8a2bf3e105fe163a660",
+      "evidence": "README.md"
     },
     "P09": {
       "directory": "brassbluff--13021313--p09",
@@ -151,8 +155,8 @@
       "directory": "rendeztrace--13021313--p12",
       "title": "会合轨迹机",
       "category": "G",
-      "owner": null,
-      "status": "已登记，等待派发",
+      "owner": "/root/p12",
+      "status": "负责人开发中",
       "exploration": false,
       "reviews": [],
       "tested_commit": null

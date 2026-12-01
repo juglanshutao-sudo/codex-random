@@ -4,8 +4,8 @@
   "category": "C",
   "purpose": "Audit biodiversity archive core and extension links before publication",
   "mechanism": "Descriptor-driven dialects, exact foreign-key lookup, row provenance and fingerprinted reviewer decisions",
-  "status": "in_review",
-  "version": "V3",
+  "status": "研发与独立复验通过，批次分支待整合",
+  "version": "3.0",
   "keywords": [
     "Darwin Core",
     "biodiversity",
@@ -15,9 +15,10 @@
   ],
   "directory": "dwc-link--13021313--p05",
   "run": "dwc_link.py",
-  "demo": "examples/plazi-draposa.zip",
+  "demo": "evidence/estuary-handoff.json",
   "project_id": "20261201-13021313-P05",
   "batch_id": "20261201-13021313",
   "core_mechanism": "Descriptor-driven dialects, exact foreign-key lookup, row provenance and fingerprinted reviewer decisions",
-  "review": "reviews/ordinary.md"
+  "review": "reviews/final.md",
+  "source_commit": "d71bab39384cd28c4340d8a2bf3e105fe163a660"
 }
