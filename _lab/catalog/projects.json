@@ -944,6 +944,21 @@
     "path": "hazard-relay--a9f31e--p14"
   },
   {
+    "title": "Hex Strata · 固件档案地址核对",
+    "summary": "处理段基址或线性基址及记录和校验，合并重叠地址并归因",
+    "category": "C",
+    "status": "独立复核通过",
+    "source": "hex-strata--a27f--p05/project.json",
+    "source_sha256": "48cbb182c549300c878c4406390f2e8a013a1abf3b545bd27096d1d938d042dd",
+    "project_id": "20261201-a27f6d49-P05",
+    "version": "b0e2dd3bcdcfff0eba239988f43406ce549036c5",
+    "review": "docs/review.md",
+    "demo": "evidence/v1-demo.txt",
+    "run": "python demo.py",
+    "batch_id": "20261201-a27f6d49",
+    "path": "hex-strata--a27f--p05"
+  },
+  {
     "title": "House Step",
     "summary": "最大余数与 Webster 对照，以整数证书区分并列和无并列的增额悖论",
     "category": "F",
@@ -1332,6 +1347,21 @@
     "run": "python monofold.py scan examples/session.wav -o review.json",
     "batch_id": "20261202-a9f31e",
     "path": "mono-fold--a9f31e--p05"
+  },
+  {
+    "title": "阈间 · Monotone Bench",
+    "summary": "三种插值在抖动网格的区间极值、倒退与积分误差",
+    "category": "F",
+    "status": "独立复核通过",
+    "source": "monotone-bench--a27f--p03/project.json",
+    "source_sha256": "e9e8fedd3caa5ad813efbbdd849c3e5fca882a20b56f9b51490c26c0439dadf8",
+    "project_id": "20261201-a27f6d49-P03",
+    "version": "08f1da5d6136bcda7ccfad50aeb6bf11b7606db3",
+    "review": "docs/review-question.md",
+    "demo": "evidence/registered/study.png",
+    "run": "python bench.py run --out results",
+    "batch_id": "20261201-a27f6d49",
+    "path": "monotone-bench--a27f--p03"
   },
   {
     "title": "Morphotype",
@@ -2260,6 +2290,21 @@
     "run": "python microscope.py --mode all encode 61440",
     "batch_id": "20261201-2791e7e3",
     "path": "rounding-microscope--2791--p13"
+  },
+  {
+    "title": "段长、合并轮数与写入量",
+    "summary": "相同记录槽数下冻结替换选择与固定长度切块，观察跨越归并层数阈值",
+    "category": "F",
+    "status": "独立复核通过",
+    "source": "run-formation--a27f--p02/project.json",
+    "source_sha256": "72af3745ad7d6a6752968da0b932ff8c42348442118edfc17cc3794043908fb4",
+    "project_id": "20261201-a27f6d49-P02",
+    "version": "9e5356cc9eba6d2ff60f1d471e1057b964c0bdd5",
+    "review": "docs/review-question.md",
+    "demo": "evidence/thresholds.png",
+    "run": "python study.py",
+    "batch_id": "20261201-a27f6d49",
+    "path": "run-formation--a27f--p02"
   },
   {
     "title": "归并账本",
