@@ -1,0 +1,71 @@
+{
+  "title": "The Ebb Shell",
+  "width": 960,
+  "height": 660,
+  "seed": 619,
+  "exposure": 1.0,
+  "steps": 6,
+  "region_gains": {
+    "sky": 1.0,
+    "shoal": 1.0,
+    "shell": 1.0
+  },
+  "exclusion_radius_px": 2,
+  "burrs": 87297,
+  "states": [
+    {
+      "state": 1,
+      "label": "Rocked ground",
+      "exposure": 0.0,
+      "file": "state-01.png",
+      "fully_lifted": 0,
+      "mean_luminance": 15.255556,
+      "sha256": "f08706825f45ee14c13c941d72fb049d71def96876be67c2f2033b5e67dfd3f6"
+    },
+    {
+      "state": 2,
+      "label": "Scraped proof",
+      "exposure": 0.2,
+      "file": "state-02.png",
+      "fully_lifted": 46,
+      "mean_luminance": 21.343355,
+      "sha256": "c5b6f1f476df7b0aebc8057d71861835bf29120eac8cadb69ed67a8c480c9cc4"
+    },
+    {
+      "state": 3,
+      "label": "Scraped proof",
+      "exposure": 0.4,
+      "file": "state-03.png",
+      "fully_lifted": 300,
+      "mean_luminance": 29.367124,
+      "sha256": "34a4990e0583a4d7ced98f61f6e92caecb5abbb825529ede1a4c017365fe0716"
+    },
+    {
+      "state": 4,
+      "label": "Scraped proof",
+      "exposure": 0.6000000000000001,
+      "file": "state-04.png",
+      "fully_lifted": 1006,
+      "mean_luminance": 38.450688,
+      "sha256": "671138dad7ad886c4f7a4a8e1c75bc57ac9dd428569202b05d5360b810bfe1fb"
+    },
+    {
+      "state": 5,
+      "label": "Scraped proof",
+      "exposure": 0.8,
+      "file": "state-05.png",
+      "fully_lifted": 2276,
+      "mean_luminance": 47.853594,
+      "sha256": "0e5d315592091ae954115c349afb2acecbc6489d865b3e83f4208a88f3335f84"
+    },
+    {
+      "state": 6,
+      "label": "Final impression",
+      "exposure": 1.0,
+      "file": "state-06.png",
+      "fully_lifted": 4375,
+      "mean_luminance": 56.962554,
+      "sha256": "cf0a9aa4739e64b988a166c980d7ce58d29b5676617ee0590e3f2ca2e8d25b2b"
+    }
+  ]
+}
