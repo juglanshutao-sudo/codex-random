@@ -21,7 +21,9 @@ def render(source, target):
         left.plot(frac, positions, "o", color="#167264", label="Observed, 95% Wilson interval")
         left.plot([float(r["predicted_zero"]) for r in rows],positions, "|",
                   color="#ba4a17", markersize=15, mew=2,label="Predicted")
-        left.set(xlabel="Share of 64-path batches with zero upper hits", xlim=(-0.04,1.04))
+        batch_sizes = {int(r["paths"]) // int(r["batches"]) for r in rows}
+        description = f"{batch_sizes.pop()}-path batches" if len(batch_sizes) == 1 else "batches"
+        left.set(xlabel=f"Share of {description} with zero upper hits", xlim=(-0.04,1.04))
         left.xaxis.set_major_formatter(PercentFormatter(1))
         right.plot([float(r["mean_t"]) for r in rows], positions, "o",
                    color="#354b89", label="Either boundary")

@@ -4,6 +4,8 @@ import csv
 import hashlib
 import json
 import math
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
+from fractions import Fraction
 from pathlib import Path
 from random import Random
 from statistics import NormalDist
@@ -39,6 +41,38 @@ def simulate(left, right, start, n, seed):
             upper_squares += steps * steps
     return dict(hits=hits, steps=total, steps_sq=squares,
                 upper_steps=upper, upper_steps_sq=upper_squares)
+
+
+def first_detection_budget(probability):
+    """Smallest n with (1 - probability)**n <= 1/20, for exact rational input."""
+    miss = 1 - probability
+    if miss <= Fraction(1, 20):
+        return 1
+    # Bound log(20) / log(1/miss). Decimal.ln is correctly rounded to nearest;
+    # expanding it by one representable value encloses the exact logarithm.
+    # For n>1, no rational miss has miss**n == 1/20 (the exponent of 5 is 1).
+    precision = 32
+    while True:
+        with localcontext() as ctx:
+            ctx.prec = precision
+            numerator, denominator = Decimal(miss.denominator), Decimal(miss.numerator)
+            ctx.rounding = ROUND_FLOOR
+            base_lo = numerator / denominator
+            ctx.rounding = ROUND_CEILING
+            base_hi = numerator / denominator
+            if base_lo > 1:
+                log_lo = ctx.ln(base_lo).next_minus()
+                log_hi = ctx.ln(base_hi).next_plus()
+                log_twenty = ctx.ln(Decimal(20))
+                ctx.rounding = ROUND_FLOOR
+                lo = log_twenty.next_minus() / log_hi
+                ctx.rounding = ROUND_CEILING
+                hi = log_twenty.next_plus() / log_lo
+                low_n = lo.to_integral_value(rounding=ROUND_CEILING)
+                high_n = hi.to_integral_value(rounding=ROUND_CEILING)
+                if low_n == high_n:
+                    return int(low_n)
+        precision *= 2
 
 
 def wilson(count, n):
@@ -98,7 +132,7 @@ def study(config, output):
         log_miss = (math.log1p(-probability) if probability <= 0.5
                     else math.log(float(1-exact[0][start])))
         predicted = math.exp(n*log_miss)
-        n95 = math.ceil(math.log(0.05) / log_miss)
+        n95 = first_detection_budget(exact[0][start])
         miss_consistent = abs(zeros-repeats*predicted) <= (
             1 + 4*math.sqrt(repeats*predicted*(1-predicted)))
         summary.append(dict(case=name, width=case["width"], start=start,

@@ -18,6 +18,20 @@ def main():
         result = study(cfg, replay)
         for name in ("states","batches","summary"):
             assert (replay/f"{name}.csv").read_bytes() == (ROOT/"evidence"/f"{name}.csv").read_bytes(), name
+    # Exact fractions on opposite sides of the one-path detection boundary
+    # must stay distinct. The rare control exceeds binary64 integer precision.
+    edges = [
+        ("19/20", 1),
+        ("949999999999999999/1000000000000000000", 2),
+        ("950000000000000001/1000000000000000000", 1),
+        ("1/100000000000000000", 299573227355399098),
+    ]
+    edge_config = {"seed": 12, "paths_per_batch": 4, "batches": 4, "cases": [
+        {"name": str(i), "width": 2, "start": 1, "up": up}
+        for i, (up, _) in enumerate(edges)]}
+    with TemporaryDirectory() as tmp:
+        test_rows = study(edge_config, Path(tmp))
+        assert [r["n95"] for r in test_rows] == [n for _, n in edges], test_rows
     for case in cfg["cases"]:
         width, start = case["width"], case["start"]
         left, right = transitions(case)

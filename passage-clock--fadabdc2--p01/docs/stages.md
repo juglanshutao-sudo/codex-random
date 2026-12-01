@@ -17,3 +17,9 @@ python3 -B figure.py
 Verification produced 9 cases, 101 interior states and 36,864 simulated paths. All closed-form, holding, solver-agreement, miss-frequency and budget-neighbor checks passed. The three regenerated CSV files matched the archived copies byte for byte. The largest observed solver discrepancy was 2.67e−15. The rarest event had zero observations, leaving its empirical conditional duration unavailable.
 
 Independent review and V3 refinement remain open. The registered law family assumes constant holding probability throughout each chain. Each batch record stores sufficient sums and its seed, while individual path histories can be regenerated from that seed.
+
+## V2 · certify the integer budget and render the actual batch size
+
+All three independent reviewers reproduced the archived experiments and found a supported custom input where binary64 rounding yielded too few trajectories. The integration agent changed the budget decision to interval arithmetic on the logarithm of the exact rational miss probability. Directed decimal bounds expand in precision until their integer ceilings coincide; the exact one-trial boundary is tested before taking logarithms. A probability of 949999999999999999/1000000000000000000 now needs two trials. A probability of one in 10¹⁷ needs 299573227355399098. In addition to the regression inputs, 1,770 rational inputs with denominators 2–60 satisfied both threshold inequalities by exact exponentiation. All three registered CSVs still reproduce byte for byte.
+
+The figure renderer now obtains the number of trajectories per batch from the supplied CSV. Alpha's four-path input produced the expected four-path axis label. The registered study uses 64 trajectories per batch.
