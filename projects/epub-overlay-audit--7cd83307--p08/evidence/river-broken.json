@@ -1,0 +1,257 @@
+{
+  "schema": "readalong-atlas/1",
+  "package": "EPUB/book.opf",
+  "chapters": [
+    {
+      "spine": 1,
+      "idref": "a",
+      "linear": "yes",
+      "passages": [
+        {
+          "par": 1,
+          "id": null,
+          "location": "EPUB/timing/one.smil:par[1]",
+          "text_src": "../text/river%20watch.xhtml#river",
+          "dom": "/html[1]/body[1]/p[1]",
+          "run_range": [
+            1,
+            4
+          ],
+          "phrase": "The river rose at dawn.",
+          "playback": "recording",
+          "audio_src": "../sound/river.mp3",
+          "clip_begin": "0",
+          "clip_end": "3s",
+          "asset": "EPUB/sound/river.mp3",
+          "begin_s": "0",
+          "end_s": "3",
+          "duration_s": "3"
+        },
+        {
+          "par": 2,
+          "id": null,
+          "location": "EPUB/timing/one.smil:par[2]",
+          "text_src": "../text/river%20watch.xhtml#title",
+          "dom": "/html[1]/body[1]/h1[1]",
+          "run_range": [
+            0,
+            1
+          ],
+          "phrase": "River watch.",
+          "playback": "recording",
+          "audio_src": "../sound/river.mp3",
+          "clip_begin": "2s",
+          "clip_end": "4s",
+          "asset": "EPUB/sound/river.mp3",
+          "begin_s": "2",
+          "end_s": "4",
+          "duration_s": "2"
+        },
+        {
+          "par": 3,
+          "id": null,
+          "location": "EPUB/timing/one.smil:par[3]",
+          "text_src": "../text/river%20watch.xhtml#word",
+          "dom": "/html[1]/body[1]/p[1]/em[1]",
+          "run_range": [
+            2,
+            3
+          ],
+          "phrase": "rose",
+          "playback": "recording",
+          "audio_src": "../sound/river.mp3",
+          "clip_begin": "5s",
+          "clip_end": "4s",
+          "asset": "EPUB/sound/river.mp3",
+          "duration_s": null
+        },
+        {
+          "par": 4,
+          "id": null,
+          "location": "EPUB/timing/one.smil:par[4]",
+          "text_src": "../text/river%20watch.xhtml#removed",
+          "playback": "recording",
+          "audio_src": "../sound/river.mp3",
+          "clip_begin": "4s",
+          "clip_end": null,
+          "asset": "EPUB/sound/river.mp3",
+          "begin_s": "4",
+          "end_s": null,
+          "duration_s": null
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "dom": "/html[1]/body[1]/h1[1]/text()[1]",
+          "text": "River watch.",
+          "targeted_by": [
+            2
+          ],
+          "recorded_by": [
+            2
+          ]
+        },
+        {
+          "index": 1,
+          "dom": "/html[1]/body[1]/p[1]/text()[1]",
+          "text": "The river ",
+          "targeted_by": [
+            1
+          ],
+          "recorded_by": [
+            1
+          ]
+        },
+        {
+          "index": 2,
+          "dom": "/html[1]/body[1]/p[1]/em[1]/text()[1]",
+          "text": "rose",
+          "targeted_by": [
+            1,
+            3
+          ],
+          "recorded_by": [
+            1
+          ]
+        },
+        {
+          "index": 3,
+          "dom": "/html[1]/body[1]/p[1]/em[1]/following-sibling::text()[1]",
+          "text": " at dawn.",
+          "targeted_by": [
+            1
+          ],
+          "recorded_by": [
+            1
+          ]
+        },
+        {
+          "index": 4,
+          "dom": "/html[1]/body[1]/p[2]/text()[1]",
+          "text": "Unmarked bank.",
+          "targeted_by": [],
+          "recorded_by": []
+        }
+      ],
+      "document": "EPUB/text/river watch.xhtml",
+      "overlay": "EPUB/timing/one.smil",
+      "duration_s": null,
+      "known_clip_sum_s": "5",
+      "coverage": {
+        "eligible": 5,
+        "targeted": 4,
+        "recorded": 4
+      }
+    },
+    {
+      "spine": 2,
+      "idref": "b",
+      "linear": "yes",
+      "passages": [
+        {
+          "par": 1,
+          "id": null,
+          "location": "EPUB/timing/two.smil:par[1]",
+          "text_src": "../text/bridge.xhtml#bridge",
+          "dom": "/html[1]/body[1]/p[1]",
+          "run_range": [
+            0,
+            1
+          ],
+          "phrase": "We marked the bridge.",
+          "playback": "recording",
+          "audio_src": "../sound/river.mp3",
+          "clip_begin": "00:06",
+          "clip_end": "0:00:09",
+          "asset": "EPUB/sound/river.mp3",
+          "begin_s": "6",
+          "end_s": "9",
+          "duration_s": "3"
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "dom": "/html[1]/body[1]/p[1]/text()[1]",
+          "text": "We marked the bridge.",
+          "targeted_by": [
+            1
+          ],
+          "recorded_by": [
+            1
+          ]
+        }
+      ],
+      "document": "EPUB/text/bridge.xhtml",
+      "overlay": "EPUB/timing/two.smil",
+      "duration_s": "3",
+      "known_clip_sum_s": "3",
+      "coverage": {
+        "eligible": 1,
+        "targeted": 1,
+        "recorded": 1
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "code": "reading-order",
+      "location": "EPUB/timing/one.smil:par[2]",
+      "detail": "Target precedes the preceding passage in the XHTML.",
+      "previous_start": 1,
+      "current_start": 0
+    },
+    {
+      "severity": "warning",
+      "code": "audio-overlap-or-rewind",
+      "location": "EPUB/timing/one.smil:par[2]",
+      "detail": "Reused audio begins before its last clip ended.",
+      "previous": "EPUB/timing/one.smil:par[1]",
+      "previous_end_s": "3",
+      "begin_s": "2"
+    },
+    {
+      "severity": "warning",
+      "code": "repeated-text",
+      "location": "EPUB/timing/one.smil:par[3]",
+      "detail": "Text also occurs in an earlier passage.",
+      "runs": [
+        2
+      ],
+      "earlier_pars": [
+        1
+      ]
+    },
+    {
+      "severity": "error",
+      "code": "invalid-audio",
+      "location": "EPUB/timing/one.smil:par[3]",
+      "detail": "Clip end must follow clip begin",
+      "src": "../sound/river.mp3"
+    },
+    {
+      "severity": "error",
+      "code": "unresolved-target",
+      "location": "EPUB/timing/one.smil:par[4]",
+      "detail": "Fragment 'removed' resolves to 0 elements",
+      "src": "../text/river%20watch.xhtml#removed"
+    },
+    {
+      "severity": "warning",
+      "code": "unmapped-text",
+      "location": "EPUB/text/river watch.xhtml",
+      "detail": "Eligible text has no overlay target.",
+      "runs": [
+        4
+      ]
+    }
+  ],
+  "duration_s": null,
+  "known_clip_sum_s": "8",
+  "counts": {
+    "warning": 4,
+    "error": 2
+  }
+}
