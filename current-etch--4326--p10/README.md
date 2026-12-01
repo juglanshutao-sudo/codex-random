@@ -26,6 +26,7 @@ python3 -m http.server 4410 --bind 127.0.0.1
 
 ```sh
 node tests/core.cjs
+node tests/plot.cjs
 python3 tests/browser.py
 ```
 

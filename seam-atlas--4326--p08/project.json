@@ -10,13 +10,38 @@
   "purpose": "制图与数据交换人员",
   "main_user_action": "把跨 180° 经线的轨迹导出为 GeoJSON 多段线与可审计的切点报告",
   "core_mechanism": "逐边按短经差展开，切点有理数插值，折返及沿边界行走按进入侧分组",
-  "keywords": ["GeoJSON", "日界线", "轨迹", "RFC 7946"],
-  "version": "V1",
-  "status": "可独立评审",
+  "keywords": [
+    "GeoJSON",
+    "日界线",
+    "轨迹",
+    "RFC 7946"
+  ],
+  "version": "V3",
+  "status": "独立复验通过",
   "run": "python3 seam_atlas.py fixtures/kilo.geojson /tmp/kilo-cut",
-  "demo": "README.md",
+  "demo": "evidence/kilo/with-bbox.geojson",
   "exploration": false,
   "demand_evidence": "https://maplibre.org/maplibre-gl-js/docs/examples/display-line-that-crosses-180th-meridian/",
-  "evidence": ["evidence/v0.txt", "evidence/v1-tests.txt", "evidence/kilo/geometry.geojson", "evidence/kilo/cuts.json"],
-  "independent_reviews": []
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/kilo/geometry.geojson",
+    "evidence/kilo/cuts.json",
+    "evidence/kilo/with-bbox.geojson",
+    "tests/test_bounds.py"
+  ],
+  "independent_reviews": [
+    {
+      "role": "review",
+      "reviewer": "/root/p11",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P08-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p11",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P08-final.md"
+    }
+  ],
+  "verified_code": "4563de65f8e42a792084953168c5db9315c4e610",
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P08-final.md"
 }

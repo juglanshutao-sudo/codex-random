@@ -17,9 +17,9 @@
     "实尺寸印版"
   ],
   "version": "V3",
-  "status": "待独立复验",
+  "status": "独立复验通过",
   "run": "python3 -m http.server 4411 --bind 127.0.0.1",
-  "demo": "index.html",
+  "demo": "fixtures/handkerchief.svg",
   "exploration": false,
   "demand_evidence": "https://sakepuppets.com/2013/10/02/hitomezashi-sashiko-a-tutorial/",
   "evidence": [
@@ -31,10 +31,27 @@
     "evidence/mobile-edit.png",
     "evidence/return-route.png",
     "evidence/v3-core.txt",
-    "evidence/v3-print.txt"
+    "evidence/v3-print.txt",
+    "evidence/regions.png",
+    "fixtures/handkerchief-return.txt"
   ],
   "independent_reviews": [
-    "../_lab/batches/20261201-43268cd3/reviews/P11-visual.md",
-    "../_lab/batches/20261201-43268cd3/reviews/P11-review.md"
-  ]
+    {
+      "role": "visual",
+      "reviewer": "/root/p16",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P11-visual.md"
+    },
+    {
+      "role": "review",
+      "reviewer": "/root/p16",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P11-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p16",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P11-final.md"
+    }
+  ],
+  "verified_code": "8bec75ed9d544044e60ca5c4558371622f4916e5",
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P11-final.md"
 }
