@@ -35,6 +35,25 @@ def generated(seed):
 
 
 class PostmarkTests(unittest.TestCase):
+    def test_cut_reports_exact_message_boundaries(self):
+        from itertools import product
+        seq = [Event("s","A",1,"send","m"),Event("work","A",2,"local"),
+               Event("r","B",1,"receive","m"),Event("ack","B",2,"send","n"),
+               Event("done","C",1,"receive","n")]
+        tr = Trace(seq)
+        for a,b,c in product(range(3),range(3),range(2)):
+            limits = dict(A=a,B=b,C=c)
+            covered = {e.id for e in seq if e.seq<=limits[e.process]}
+            ends = [e.id for e in seq if e.seq==limits[e.process]]
+            row = tr.cut(ends)
+            self.assertEqual(row["events_in_cut"],len(covered))
+            self.assertEqual(row["consistent"],not ((b>=1 and a==0) or (c==1 and b<2)))
+            self.assertEqual({e["label"] for e in row["sent_not_received"]},
+                             {m for send,recv,m in [("s","r","m"),("ack","done","n")]
+                              if send in covered and recv not in covered})
+        with self.assertRaises(TraceError):
+            tr.cut(["s","work"])
+
     def test_audit_catches_reverse_misclassification(self):
         from unittest.mock import patch
         from postmarks import relation

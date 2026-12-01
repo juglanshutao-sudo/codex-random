@@ -172,6 +172,29 @@ class Trace:
         return {"event": event, "concurrent_with": [i for i in self.order
                 if relation(clock, self.clocks[i]) == "concurrent"]}
 
+    def cut(self, frontiers):
+        """Inspect one per-process prefix, including exactly the messages in flight."""
+        limits = dict.fromkeys(self.processes, 0)
+        for event_id in frontiers:
+            self.require(event_id)
+            edge = self.events[event_id]
+            if limits[edge.process]:
+                raise TraceError("duplicate_frontier", "Give one frontier per process", process=edge.process)
+            limits[edge.process] = edge.seq
+        included = {e.id for e in self.events.values() if e.seq <= limits[e.process]}
+        in_flight, violations = [], []
+        for source in self.order:
+            for edge in self.out[source]:
+                if edge.kind != "message":
+                    continue
+                if edge.start in included and edge.end not in included:
+                    in_flight.append(asdict(edge))
+                if edge.start not in included and edge.end in included:
+                    violations.append(asdict(edge))
+        return {"frontiers": limits, "events_in_cut": len(included),
+                "consistent": not violations, "receives_without_send": violations,
+                "sent_not_received": in_flight}
+
     def audit(self):
         # Traverse directly from process sequence numbers and message endpoint IDs.
         # The independent search does not consume graph edges or topological order.
@@ -258,8 +281,12 @@ def main(argv=None):
     for name, help_text in [("clocks", "export all events, vectors and direct edges"),
                             ("compare", "explain a pair of events"),
                             ("concurrent", "list events incomparable with one event"),
+                            ("cut", "inspect a consistent-cut candidate and channel state"),
                             ("audit", "cross-check every ordered pair by reachability")]:
         sub = subs.add_parser(name, help=help_text)
+        if name == "cut":
+            sub.add_argument("--through", action="append", default=[], metavar="EVENT",
+                             help="include this process through EVENT (repeat for other processes)")
         if name == "compare":
             sub.add_argument("left")
             sub.add_argument("right")
@@ -273,6 +300,8 @@ def main(argv=None):
             result = trace.compare(args.left, args.right)
         elif args.command == "concurrent":
             result = trace.concurrent(args.event)
+        elif args.command == "cut":
+            result = trace.cut(args.through)
         elif args.command == "audit":
             result = trace.audit()
         else:

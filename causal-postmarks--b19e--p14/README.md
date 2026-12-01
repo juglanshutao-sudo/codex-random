@@ -42,3 +42,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 建图时加入相邻本地事件边和消息投递边。拓扑就绪时所有前驱向量已逐分量取最大值，随后仅将当前进程的分量增加一。每个分量记录已见的该进程序号上界。从这一定义及进程内连续次序，可归纳得到每个向量精确编码该事件的因果过去（含自身）。不同事件的向量逐分量非严格递增即严格先发生。相同事件单列为 same。
 
 设 N 个事件、P 个进程、E 条直接边。排序及就绪堆最多用 O(N log N)，传播为 O(P(N+E))，空间 O(NP+E)。有序查询通过广度优先搜索返回一条最少直接边的证明。并发查询以 O(P) 的分量比较取得两处相反不等式。audit 逐源遍历，约 O(N(N+E+NP)) 时间，面向课堂规模的完整对拍。源码及示例均为本项目原创。[参照与迭代](NOTES.md)
+
+## 检查分布式快照
+
+`python postmarks.py cut --through pitch --through coffee --through plates examples/desk.jsonl examples/editor.jsonl examples/press.jsonl` 同时截取各进程至指定事件，省略的进程取空前缀。每进程只能给出一个截止点。消息已经发送且尚未接收时进入 `sent_not_received`；已接收却未发送时，`consistent` 为 false 并给出消息两端。模型的全部因果边由进程内次序和消息构成，逐进程前缀已满足前者，因此检查跨切口的消息边即可判定因果闭合。该命令离线检查现有日志中的候选切口。[一致切口](evidence/snapshot.json) · [不一致见证](evidence/inconsistent-cut.json)
