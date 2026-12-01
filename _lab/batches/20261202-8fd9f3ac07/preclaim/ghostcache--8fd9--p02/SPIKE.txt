@@ -1,0 +1,5 @@
+bounded feasibility only; independent three-slot LRU check
+requests [0, 1, 2, 0, 1, 2, 17, 18, 19, 0, 1, 2] hit flags [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+stride 88 capacity 64 model bytes 5696
+stride 96 capacity 58 model bytes 5632
+stride 92 capacity 61 model bytes 5676

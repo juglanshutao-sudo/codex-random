@@ -1,0 +1,40 @@
+{
+  "id": "20261201-c1d9afb7-P05",
+  "batch": "20261201-c1d9afb7",
+  "slot": "P05",
+  "name": "Folio Sort",
+  "directory": "folio-sort--c1d9afb7--p05",
+  "category": "C",
+  "purpose": "图书馆员找出 MARC 导入中的重复标识",
+  "interaction": "输入一份或多份 MARCXML，阅读逐字段的人工审查报告或导出 JSON",
+  "mechanism": "按机构加控制号及校验后的 ISBN-13 建立独立直接证据组",
+  "form": "Python CLI",
+  "keywords": [
+    "MARCXML",
+    "cataloging",
+    "ISBN",
+    "identifier audit"
+  ],
+  "status": "独立审查中",
+  "stage": "V1",
+  "owner": "/root/p05",
+  "entry": "folio.py",
+  "demo": "examples/review.json",
+  "evidence": [
+    "WORKLOG.md",
+    "evidence/v0-reference.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v1-sha256.txt"
+  ],
+  "references": "WORKLOG.md",
+  "demand": true,
+  "exploratory": false,
+  "project_id": "20261201-c1d9afb7-P05",
+  "batch_id": "20261201-c1d9afb7",
+  "title": "馆藏复核 · Folio Sort",
+  "core_mechanism": "限定 MARCXML 的控制号和 ISBN 联合检索",
+  "inputs_outputs": "记录 → 冲突集合",
+  "version": "V1",
+  "reviewed_candidate": "04e681bf717de2c3c6f33fc8bdf8f0669c002bb0",
+  "run": "python3 folio.py --help"
+}

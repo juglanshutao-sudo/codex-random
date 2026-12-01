@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "size_per_side": 256,
+  "runs": [
+    {
+      "distribution": "sparse",
+      "seed": 7,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 256,
+      "oracle_sha256": "c832a39ca6f85f2704652552f2eeef054bb199083e40d1de9737d9f39560e0b2",
+      "plans": {
+        "index": {
+          "candidate_pairs": 32896,
+          "emitted_pairs": 256,
+          "binary_comparisons": 2049,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 256,
+          "emitted_pairs": 256,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 2
+        }
+      }
+    },
+    {
+      "distribution": "dense",
+      "seed": 7,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 65536,
+      "oracle_sha256": "60cc69be000c0acc31ee4a6d4c2e576dfb33952fa5559c79a6ae59e4ad58eea5",
+      "plans": {
+        "index": {
+          "candidate_pairs": 65536,
+          "emitted_pairs": 65536,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 65536,
+          "emitted_pairs": 65536,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 512
+        }
+      }
+    },
+    {
+      "distribution": "tails",
+      "seed": 7,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 8456,
+      "oracle_sha256": "1af3dee844814abee22eb9d60e73cc57fece128f1985c17eeb3cd864189e5bf5",
+      "plans": {
+        "index": {
+          "candidate_pairs": 36677,
+          "emitted_pairs": 8456,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 8456,
+          "emitted_pairs": 8456,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 67
+        }
+      }
+    },
+    {
+      "distribution": "clusters",
+      "seed": 7,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 5393,
+      "oracle_sha256": "317f5f6889daa30d8dc9e092ca5377f713e145c3cf55a9a90373d3df89913744",
+      "plans": {
+        "index": {
+          "candidate_pairs": 36775,
+          "emitted_pairs": 5393,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 5393,
+          "emitted_pairs": 5393,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 42
+        }
+      }
+    },
+    {
+      "distribution": "sparse",
+      "seed": 19,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 256,
+      "oracle_sha256": "c4978f2d22ccc635df246b474fdedf0eaa6783bcd6df8688806816c74db67f88",
+      "plans": {
+        "index": {
+          "candidate_pairs": 32896,
+          "emitted_pairs": 256,
+          "binary_comparisons": 2049,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 256,
+          "emitted_pairs": 256,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 2
+        }
+      }
+    },
+    {
+      "distribution": "dense",
+      "seed": 19,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 65536,
+      "oracle_sha256": "95162eec1ccda0c1d5bb6e4d7348af0116a0f407683bf18189fe4bbcdcd20fd2",
+      "plans": {
+        "index": {
+          "candidate_pairs": 65536,
+          "emitted_pairs": 65536,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 65536,
+          "emitted_pairs": 65536,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 512
+        }
+      }
+    },
+    {
+      "distribution": "tails",
+      "seed": 19,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 7999,
+      "oracle_sha256": "35aea4aa209436406a044d53ffccc936d1932616d7da3e16fada451d615043aa",
+      "plans": {
+        "index": {
+          "candidate_pairs": 35841,
+          "emitted_pairs": 7999,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 7999,
+          "emitted_pairs": 7999,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 65
+        }
+      }
+    },
+    {
+      "distribution": "clusters",
+      "seed": 19,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 5846,
+      "oracle_sha256": "262e64d4e10d5e5ec47ebfcd2b6cf016785c881d106af3b4da6da0fe5ea71655",
+      "plans": {
+        "index": {
+          "candidate_pairs": 39310,
+          "emitted_pairs": 5846,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 5846,
+          "emitted_pairs": 5846,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 51
+        }
+      }
+    },
+    {
+      "distribution": "sparse",
+      "seed": 43,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 256,
+      "oracle_sha256": "83b0773c30e6a1073126f2675abe656e754d8d0e54498e719a989a27a94cbfff",
+      "plans": {
+        "index": {
+          "candidate_pairs": 32896,
+          "emitted_pairs": 256,
+          "binary_comparisons": 2049,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 256,
+          "emitted_pairs": 256,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 2
+        }
+      }
+    },
+    {
+      "distribution": "dense",
+      "seed": 43,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 65536,
+      "oracle_sha256": "d0bfaeb05e30fa202bca90ef8bddf0ca0365d0460bf430065f26b4fa5897e93c",
+      "plans": {
+        "index": {
+          "candidate_pairs": 65536,
+          "emitted_pairs": 65536,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 65536,
+          "emitted_pairs": 65536,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 512
+        }
+      }
+    },
+    {
+      "distribution": "tails",
+      "seed": 43,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 8998,
+      "oracle_sha256": "a2bf44057b91b9cfcf633dc4daf2c56de0e44909734a389cf9cc7cbfe9e44585",
+      "plans": {
+        "index": {
+          "candidate_pairs": 38915,
+          "emitted_pairs": 8998,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 8998,
+          "emitted_pairs": 8998,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 68
+        }
+      }
+    },
+    {
+      "distribution": "clusters",
+      "seed": 43,
+      "left_rows": 256,
+      "right_rows": 256,
+      "matches": 5151,
+      "oracle_sha256": "e0fede736e07a1021308f223a2c9cabb7e981631a7ba0415f7c11215bf179a85",
+      "plans": {
+        "index": {
+          "candidate_pairs": 33352,
+          "emitted_pairs": 5151,
+          "binary_comparisons": 2048,
+          "index_entries": 256,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 5151,
+          "emitted_pairs": 5151,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1024,
+          "peak_active": 43
+        }
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "seed": 7,
+      "H1_sparse": true,
+      "H2_dense": true,
+      "H3_tails": true
+    },
+    {
+      "seed": 19,
+      "H1_sparse": true,
+      "H2_dense": true,
+      "H3_tails": true
+    },
+    {
+      "seed": 43,
+      "H1_sparse": true,
+      "H2_dense": true,
+      "H3_tails": true
+    }
+  ]
+}
