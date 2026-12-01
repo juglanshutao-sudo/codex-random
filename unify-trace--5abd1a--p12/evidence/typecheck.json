@@ -1,0 +1,84 @@
+{
+  "format": "unifytrace/1",
+  "source_sha256": "1586b2b55c00ad5373839e8110490ec990dc0301923db6afc09df001fd9c8d3f",
+  "status": "conflict",
+  "kind": "constructor",
+  "line": 5,
+  "path": [],
+  "positions": {
+    "left": {
+      "column": 1,
+      "source_path": []
+    },
+    "right": {
+      "column": 6,
+      "source_path": []
+    }
+  },
+  "derivation": [
+    {
+      "line": 2,
+      "path": [
+        1,
+        1
+      ],
+      "bind": "?a"
+    },
+    {
+      "line": 2,
+      "path": [
+        1,
+        2
+      ],
+      "bind": "?b"
+    },
+    {
+      "line": 2,
+      "path": [
+        2,
+        1
+      ],
+      "bind": "?t"
+    },
+    {
+      "line": 2,
+      "path": [
+        2,
+        2
+      ],
+      "bind": "?c"
+    },
+    {
+      "line": 4,
+      "path": [],
+      "bind": "?u"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "string",
+      "args": []
+    },
+    {
+      "name": "list",
+      "args": [
+        0
+      ]
+    },
+    {
+      "name": "option",
+      "args": [
+        0
+      ]
+    }
+  ],
+  "terms": [
+    1,
+    2
+  ],
+  "core_lines": [
+    2,
+    4,
+    5
+  ]
+}

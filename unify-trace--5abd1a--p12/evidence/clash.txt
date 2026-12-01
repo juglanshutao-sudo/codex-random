@@ -1,0 +1,9 @@
+Conflict at line 2, columns 1 and 6 (path root)
+  red = blue
+  The two constructors have different names or arities.
+Necessary equations in this conflict
+     1 | pair(?x, ?y) = pair(red, blue)
+     2 | ?x = ?y
+Bindings used in the derivation
+  line 1, path 1: bind ?x
+  line 1, path 2: bind ?y

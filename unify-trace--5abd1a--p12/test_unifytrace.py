@@ -3,7 +3,7 @@ import random
 import unittest
 
 from syntax import InputError, parse
-from unifytrace import run
+from unifytrace import render, run
 from verify import Invalid, check, classes
 
 
@@ -75,6 +75,30 @@ class UnifyTest(unittest.TestCase):
             variables = {n for n in range(len(arena.nodes)) if arena.variable(n)}
             expected = "conflict" if classes(arena, eq, variables) is None else "solved"
             self.checked(s, expected)
+
+    def test_minimal_source(self):
+        text = "?unrelated=alpha\n?x=f(?a)\n?other=g(?a)\n?r=ok\n?x=g(?b)"
+        cert = self.checked(text, "conflict")
+        self.assertEqual(cert["core_lines"], [2, 5])
+        bad = dict(cert, core_lines=[1, 2, 5])
+        with self.assertRaisesRegex(Invalid, "redundant"):
+            check(text, bad)
+        self.assertIn("f(?a) = g(?b)", render(text, cert))
+
+    def test_source_anchor_after_expansion(self):
+        source = "?x=f(g(a))\n?y=f(g(b))\n   ?x = ?y"
+        cert = self.checked(source, "conflict")
+        self.assertEqual(cert["path"], [1, 1])
+        self.assertEqual(cert["positions"], {"left": {"column": 4, "source_path": []},
+                                             "right": {"column": 9, "source_path": []}})
+
+    def test_source_digest_uses_original_newlines(self):
+        import hashlib
+        source = "?x = red\r\n?y = blue\r\n"
+        result = self.checked(source, "solved")
+        self.assertEqual(result["source_sha256"], hashlib.sha256(source.encode()).hexdigest())
+        with self.assertRaisesRegex(Invalid, "digest"):
+            check(source.replace("\r", ""), result)
 
     def test_doubling(self):
         s = "\n".join(f"?x{i}=f(?x{i+1},?x{i+1})" for i in range(90))

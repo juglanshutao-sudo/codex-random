@@ -163,6 +163,8 @@ def check_conflict(arena, equations, cert, variables):
             and lines == sorted(set(lines)), "bad conflict source lines")
     subset = [by_line[i] for i in lines]
     require(classes(arena, subset, variables) is None, "conflict lines are satisfiable")
+    for i in range(len(subset)):
+        require(classes(arena, subset[:i] + subset[i+1:], variables) is not None, "redundant core line")
     require(type(cert.get("line")) is int and cert.get("line") == lines[-1], "conflict location is outside the last constraint")
     nodes = decode(arena, cert.get("nodes"))
     terms = cert.get("terms")
@@ -199,7 +201,7 @@ def main():
     p.add_argument("certificate")
     args = p.parse_args()
     try:
-        source = Path(args.source).read_text(encoding="utf-8")
+        source = Path(args.source).read_bytes().decode("utf-8")
         result = json.loads(Path(args.certificate).read_text(encoding="utf-8"))
         check(source, result)
     except (ValueError, OSError) as exc:

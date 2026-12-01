@@ -44,7 +44,7 @@ def locate(eq, path):
     return out
 
 
-def solve(arena, equations):
+def solve(arena, equations, decision_only=False):
     bindings = {}
     proof = []
     cache = {}
@@ -62,7 +62,8 @@ def solve(arena, equations):
             if arena.variable(left) or arena.variable(right):
                 var, image = (left, right) if arena.variable(left) else (right, left)
                 if var not in arena.reachable([image]):
-                    proof.append({"line": eq.line, "path": list(path), "bind": arena.nodes[var][0]})
+                    if not decision_only:
+                        proof.append({"line": eq.line, "path": list(path), "bind": arena.nodes[var][0]})
                     bindings[var] = image
                     cache.clear()
                     continue
@@ -73,10 +74,14 @@ def solve(arena, equations):
                 continue
             else:
                 kind = "constructor"
+            if decision_only:
+                return False
             nodes, terms = encode(arena, [left, right])
             return {"status": "conflict", "kind": kind, "line": eq.line, "path": list(path),
                     "positions": locate(eq, path), "derivation": proof, "nodes": nodes, "terms": terms,
                     "core_lines": [e.line for e in equations if e.line <= eq.line]}
+    if decision_only:
+        return True
     domain = sorted(bindings, key=lambda n: arena.nodes[n][0])
     images = [normalize(arena, bindings[n], bindings, cache) for n in domain]
     nodes, indices = encode(arena, images)
@@ -84,23 +89,85 @@ def solve(arena, equations):
             "bindings": {arena.nodes[n][0]: t for n, t in zip(domain, indices)}}
 
 
+def minimize(arena, prefix):
+    """Try deleting blocks, subdividing only blocks containing a necessary line."""
+    live = {eq.line for eq in prefix}
+    todo = [[eq.line for eq in prefix]]
+    while todo:
+        block = todo.pop()
+        trial = live.difference(block)
+        if not solve(arena, [e for e in prefix if e.line in trial], decision_only=True):
+            live = trial
+        elif len(block) > 1:
+            mid = len(block) // 2
+            todo.extend([block[mid:], block[:mid]])
+    return [e for e in prefix if e.line in live]
+
+
+def render(source, result):
+    """Show short terms inline; switch long images to shared DAG references."""
+    texts = []
+    for i, node in enumerate(result["nodes"]):
+        children = [texts[c] for c in node["args"]]
+        size = len(node["name"]) + sum(map(len, children)) + 2 * len(children)
+        if size > 96 or any("@" in child for child in children):
+            texts.append(f"@{i}")
+        else:
+            texts.append(node["name"] + ("(" + ", ".join(children) + ")" if children else ""))
+    lines = []
+    if result["status"] == "solved":
+        lines.append("Most-general finite-tree substitution")
+        lines.extend(f"  {name} = {texts[i]}" for name, i in result["bindings"].items())
+        if not result["bindings"]:
+            lines.append("  identity (all variables remain free)")
+    else:
+        n = result["line"]
+        left, right = [texts[i] for i in result["terms"]]
+        pos = result["positions"]
+        path = ".".join(map(str, result["path"])) or "root"
+        lines.append(f"Conflict at line {n}, columns {pos['left']['column']} and {pos['right']['column']} (path {path})")
+        lines.append(f"  {left} = {right}")
+        if result["kind"] == "occurs":
+            lines.append("  A variable occurs inside its own proposed image; a finite tree cannot satisfy this equation.")
+        else:
+            lines.append("  The two constructors have different names or arities.")
+        raw = source.splitlines()
+        lines.append("Necessary equations in this conflict")
+        lines.extend(f"  {i:>4} | {raw[i-1]}" for i in result["core_lines"])
+        if result["derivation"]:
+            lines.append("Bindings used in the derivation")
+            for step in result["derivation"]:
+                path = ".".join(map(str, step["path"])) or "root"
+                lines.append(f"  line {step['line']}, path {path}: bind {step['bind']}")
+    for i, node in enumerate(result["nodes"]):
+        if texts[i] == f"@{i}":
+            args = ", ".join(texts[c] for c in node["args"])
+            lines.append(f"  @{i} = {node['name']}({args})")
+    return "\n".join(lines)
+
+
 def run(source):
     arena, equations = parse(source)
+    result = solve(arena, equations)
+    if result["status"] == "conflict":
+        prefix = [eq for eq in equations if eq.line <= result["line"]]
+        result = solve(arena, minimize(arena, prefix))
     return {"format": "unifytrace/1", "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
-            **solve(arena, equations)}
+            **result}
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", help="UTF-8 equation file or - for stdin")
+    p.add_argument("--explain", action="store_true", help="print a human-readable derivation instead of JSON")
     args = p.parse_args()
     try:
-        source = sys.stdin.read() if args.source == "-" else Path(args.source).read_text(encoding="utf-8")
+        source = (sys.stdin.buffer.read() if args.source == "-" else Path(args.source).read_bytes()).decode("utf-8")
         result = run(source)
     except (InputError, OSError, UnicodeError) as exc:
         print(exc, file=sys.stderr)
         return 2
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(render(source, result) if args.explain else json.dumps(result, ensure_ascii=False, indent=2))
     return int(result["status"] == "conflict")
 
 
