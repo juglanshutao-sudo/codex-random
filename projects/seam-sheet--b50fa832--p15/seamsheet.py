@@ -138,6 +138,8 @@ def rank(cfg, edges, scores, locks):
     seq=itertools.permutations(range(1,n+1))
     top=[]
     count=0
+    contenders=[]
+    best_seen=-math.inf
     while batch:=list(itertools.islice(seq,8192)):
         arr=np.array(batch,dtype=np.uint8)
         # For indistinguishable holes retain one canonical ordering.
@@ -155,10 +157,44 @@ def rank(cfg, edges, scores, locks):
         for i,j,d in edges:
             totals+=scores[d,arr[:,i],arr[:,j]]
         count+=len(arr)
+        # Keep every layout inside the decision margin. The running best can
+        # only rise, so layouts discarded here cannot return to the final set.
+        best_seen=max(best_seen,float(totals.max()))
+        near=(best_seen-totals)<MIN_GAP
+        if near.any():
+            contenders.append((totals[near],arr[near]))
         best=np.argsort(-totals,kind="stable")[:5]
         top.extend((float(totals[k]),arr[k].tolist()) for k in best)
         top=sorted(top,key=lambda item:(-item[0],item[1]))[:5]
-    return top,count
+    near=np.concatenate([layouts[(best_seen-totals)<MIN_GAP] for totals,layouts in contenders])
+    return top,count,near
+
+
+def review_anchor(near,cfg):
+    """Minimise the largest remaining group after one known page/cell observation."""
+    if len(near)<2:
+        return None
+    ids=cfg["pages"]
+    best=None
+    for cell in range(near.shape[1]):
+        counts=np.bincount(near[:,cell],minlength=len(ids)+1)
+        if np.count_nonzero(counts)<2:
+            continue
+        worst=int(counts.max())
+        key=(worst,int(counts @ counts),cell)
+        if best is None or key<best[0]:
+            best=(key,cell,counts)
+    if best is None:
+        return None
+    _,cell,counts=best
+    row,col=divmod(cell,cfg["columns"])
+    options=[]
+    for index,count in enumerate(counts):
+        if count:
+            page=ids[index-1] if index else None
+            options.append({"page":page,"near_layouts":int(count),
+                            "lock_file":f"anchor-r{row+1}-c{col+1}-p{page or 'hole'}.json"})
+    return {"row":row+1,"column":col+1,"options":options,"worst_remaining":int(counts.max())}
 
 
 def recover(doc,raw,source_hash,locks=None):
@@ -179,7 +215,7 @@ def recover(doc,raw,source_hash,locks=None):
                     scores[d,i,j]=val
                     details[d,i,j]=(kind,match)
     edges=edge_map(rows,cols)
-    top,count=rank(cfg,edges,scores,fixed)
+    top,count,near=rank(cfg,edges,scores,fixed)
     def as_grid(layout):
         pages=[ids[q-1] if q else None for q in layout]
         return [pages[i:i+cols] for i in range(0,len(pages),cols)]
@@ -213,7 +249,7 @@ def recover(doc,raw,source_hash,locks=None):
         issues.append("ambiguous-layout")
     report={"format":"seamsheet-report-v1","input_sha256":source_hash,"context":context,
         "geometry":cfg,"status":"review" if issues else "resolved","issues":issues,
-        "layouts_scored":count,"locks_applied":locks["placements"] if locks else [],
+        "layouts_scored":count,"near_layouts":len(near),"suggested_anchor":review_anchor(near,cfg),"locks_applied":locks["placements"] if locks else [],
         "layout":as_grid(layout),"alternatives":[{"score":round(s,6),"grid":as_grid(v)} for s,v in top[1:]],
         "score":round(best,6),"runner_up_gap":None if gap is None else round(gap,6),
         "seams":seams,"holes":sum(not q for q in layout)}
@@ -252,6 +288,17 @@ def export(doc,report,trim,output):
     manifest=[]
     with pdf.open() as assembled:
         page=assembled.new_page(width=sheet.width,height=sheet.height)
+        # Install the label font directly in this page's resource scope before
+        # importing any pattern forms, which can use the same base font name.
+        for owner,dest in regions:
+            if owner is None:
+                page.draw_rect(dest,color=None,fill=(.98,.94,.88))
+                if dest.width>110 and dest.height>22:
+                    size=min(24,dest.height*.42,dest.width*.11)
+                    label="MISSING TILE"
+                    w=pdf.get_text_length(label,fontname="hebo",fontsize=size)
+                    pos=pdf.Point((dest.x0+dest.x1-w)/2,(dest.y0+dest.y1)/2+size*.35)
+                    page.insert_text(pos,label,fontsize=size,fontname="hebo",color=(.56,.2,.1))
         for owner,dest in regions:
             entry={"destination_pt":list(dest)}
             if owner:
@@ -261,9 +308,6 @@ def export(doc,report,trim,output):
                 entry.update(page=p,source_pt=list(clip))
             else:
                 entry.update(page=None)
-                page.draw_rect(dest,color=None,fill=(.98,.94,.88))
-                if dest.width>110 and dest.height>22:
-                    page.insert_text(dest.tl+(7,16),"MISSING TILE",fontsize=9,color=(.56,.2,.1))
             manifest.append(entry)
         assembled.save(output,deflate=True,garbage=4,no_new_id=True)
     return {"size_mm":[sheet.width/MM,sheet.height/MM],"regions":manifest}
@@ -282,12 +326,23 @@ def run(source,config,out,locks=None,accept_holes=False):
         ready=report["status"]=="resolved" and (accept_holes or not report["holes"])
         report["export_status"]="written" if ready else ("confirm-holes" if report["status"]=="resolved" else "withheld")
         out.mkdir(parents=True)
+        generated=[]
         try:
+            anchor=report["suggested_anchor"]
+            if anchor:
+                for option in anchor["options"]:
+                    lock={"format":FORM,"context":report["context"],"placements":[*report["locks_applied"],
+                          {"row":anchor["row"],"column":anchor["column"],"page":option["page"]}]}
+                    path=out/option["lock_file"]
+                    generated.append(path)
+                    path.write_text(json.dumps(lock,indent=2)+"\n",encoding="utf-8")
             if ready:
                 report["composite"]=export(doc,report,trim,out/"assembled.pdf")
             for name,value in [("report.json",report),("locks-template.json",{"format":FORM,"context":report["context"],"placements":[]})]:
                 (out/name).write_text(json.dumps(value,indent=2,allow_nan=False)+"\n",encoding="utf-8")
         except Exception:
+            for path in generated:
+                path.unlink(missing_ok=True)
             for name in ["report.json","locks-template.json","assembled.pdf"]:
                 (out/name).unlink(missing_ok=True)
             out.rmdir()
@@ -312,6 +367,10 @@ def main():
     print(f"{report['status']} | {report['export_status']} | {report['layouts_scored']} layouts")
     for row in report["layout"]:
         print(" ".join(f"{p or '--':>3}" for p in row))
+    if anchor:=report["suggested_anchor"]:
+        print(f"{report['near_layouts']} close layouts. Check row {anchor['row']}, column {anchor['column']}:")
+        for option in anchor["options"]:
+            print(f"  page {option['page'] or 'hole'}: {option['near_layouts']} layouts; --locks {args.output/option['lock_file']}")
     for issue in report["issues"]:
         print(issue)
     return 0 if report["export_status"]=="written" else 3

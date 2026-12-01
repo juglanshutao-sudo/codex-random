@@ -59,6 +59,20 @@ python seamsheet.py examples/missing.pdf examples/geometry.json checked --locks 
 
 The SHA-256 context binds a lock file to the input bytes, page selection, trim, overlap and grid. Each applied lock is copied to the report. A lock constrains the candidate set. It cannot turn a blank or conflicting overlap into supported evidence. A plausible incorrect manual lock can still select an incorrect arrangement where repeated artwork looks identical.
 
+### Walk through a real tie
+
+The [cord-band fixture](examples/band.pdf) has three pages, each with two matching cut lines. Every one of the six orders earns the same score. The pattern key calls for **STUD at the left, FOLD in the centre, SOCKET at the right**. These labels are visible inside the pages. They give a sewist independent evidence for two placements.
+
+```sh
+python seamsheet.py examples/band.pdf examples/band-geometry.json band1
+python seamsheet.py examples/band.pdf examples/band-geometry.json band2 --locks band1/anchor-r1-c1-p2.json
+python seamsheet.py examples/band.pdf examples/band-geometry.json band3 --locks band2/anchor-r1-c2-p3.json
+```
+
+The first two runs exit 3 with six and two near-best arrangements. The third writes the 160 × 50 mm sheet with page order `2 3 1`. The 36 mm wide strip has snap centres 100 mm apart. Both observations are recorded in the final report. This fixture is an original illustration of repeated edges. Generate it with `python make_band.py /tmp/cord-band.pdf`. [Chosen band](examples/band-final/assembled.pdf) · [First decision](examples/band-review/report.json) · [Final audit](examples/band-final/report.json)
+
+`near_layouts` counts **all** placements within the strict 0.25-unit score gap, including placements outside the five displayed grids. `suggested_anchor` identifies the cell whose possible values minimise the largest remaining group of these candidates. Ties favour the smaller sum of squared option counts, then reading order. Each suggested page or hole has an exact count and a ready-to-use lock file, carrying forward any existing locks. Consult an independent page map, piece label or other clue before choosing. The option counts describe the current margin; after locking a lower-scoring choice, the leading score and margin can both shift. Evidence checks still apply after every choice.
+
 ## How recovery works
 
 1. Render the trimmed pages to grayscale at 2 pixels/mm. Threshold the ink and extract the four edge strips.
@@ -78,7 +92,9 @@ python make_example.py /tmp/seamsheet-inputs
 python evidence/v0.py
 ```
 
-[Raw test output](evidence/v1-tests.txt) · [Iteration notes](ITERATIONS.md) · [Rendered incomplete sheet](evidence/hole-assembled.png)
+Install Poppler utilities (`pdftotext` and `pdftoppm`) to run the two independent rendering checks. Without them unittest reports these checks as skipped. The final suite includes ten tests.
+
+[Current test output](evidence/v3-tests.txt) · [V1 baseline](evidence/v1-tests.txt) · [Iteration notes](ITERATIONS.md) · [Rendered incomplete sheet](evidence/hole-assembled.png)
 
 ## Related tools and demand
 

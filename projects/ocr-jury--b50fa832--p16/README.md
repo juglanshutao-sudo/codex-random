@@ -41,6 +41,29 @@ Supply custom names with `python3 jury.py train labeled.tsv model.json --sources
 
 Run `inspect SESSION` for all lines with a source dispute or an abstention. `--all` also shows complete readings and unanimous lines. The bracketed index is a zero-based alignment column. Each source label points to a zero-based offset in its own raw line. An empty string and absent offset identify a gap. REVIEW means the decision falls below the threshold learned from calibration pages. Advisory disagreements are available even when the threshold automatically accepts every decision. These decisions always describe the **draft**. The exported human-reviewed status applies to the updated whole line.
 
+## Recover missing lines and audit an editorial batch
+
+Use `inspect SESSION --pending` for unresolved mandatory page checks across a batch. Add `--document ID` to work one document at a time. A line with no observed characters comes first, followed by a completely suppressed consensus and then by low-support readings. For a proposed deletion, each source offset still points to the material the draft would omit. Accepting an actual blank requires an explicit edit with `--text ''`, an editor and a reason. A confirmed blank and a wholly unread line have distinct export statuses. These rules also apply when opening an older session.
+
+The [extra crop experiment](corpus/crop-check/lines.tsv) was acquired after V1 scoring. Three new original lines include a misplaced crop, a genuinely blank line and a clear control. Tesseract processed nine images. The [full first line](corpus/crop-check/01-original.png) shows “Transfer slip 26.”, but its [recognized crop](corpus/crop-check/01-gray.png) contains only the margin. All three passes returned an empty string on this line and on the legitimate blank. Only the original page distinguishes them.
+
+```sh
+out=$(mktemp -d)
+python3 jury.py decode example/channel.json corpus/crop-check/lines.tsv "$out/draft.json"
+python3 jury.py inspect "$out/draft.json" --pending
+python3 jury.py edit "$out/draft.json" crop-check 01 "$out/inserted.json" \
+  --text 'Transfer slip 26.' --editor desk --reason 'Read the full uncropped line.'
+python3 jury.py edit "$out/inserted.json" crop-check 02 "$out/done.json" \
+  --text '' --editor desk --reason 'Confirmed empty on the original page.'
+python3 jury.py export "$out/done.json" "$out/corrected.tsv"
+python3 jury.py audit example/channel.json corpus/crop-check/lines.tsv "$out/audit.json"
+python3 -m json.tool "$out/audit.json"
+```
+
+The audit uses the frozen model, unchanged threshold and labeled draft predictions. Each calibration and test document has its own counts, with a pooled summary for each partition. It reports automatic and deferred **lines**, wrong lines, edits and reference characters in each group. At column level it reports accepted and deferred counts and errors, proposed gaps, and reference characters absent from the decision alignment. Ratios with empty denominators are JSON null. A reviewed correction changes the editor export; audit measures the model's original draft.
+
+For the crop check, all 14 observed columns were accepted and correct. Yet only 1/3 lines qualified for automatic export, and the lost crop accounted for 17 unmatched reference characters. After checking both source images, the export retains one human-supplied transcription and one human-confirmed blank. Compare the [queue](evidence/crop-queue.txt), [draft policy audit](evidence/crop-audit.json), [reviewed export](evidence/crop-reviewed.tsv), and [history](evidence/crop-reviewed.json). The [original corpus audit](evidence/document-audit.json) covers the two calibration and three test documents. Reproduce the nine extra OCR passes with `OMP_THREAD_LIMIT=1 python3 corpus/crop-check/recognize.py "$out/scans"` and `cmp "$out/scans/lines.tsv" corpus/crop-check/lines.tsv` using the acquisition dependencies below. A lost line can only be queued if its ID is present in the input table.
+
 ## Model and scoring
 
 The first source anchors a global unit-cost Levenshtein alignment. When two other sources both insert text at the same boundary, their insertion runs are aligned separately. Diagonal, deletion and insertion form the deterministic traceback tie order. Source order affects alignment and voting ties.
