@@ -38,6 +38,18 @@ class Weights(unittest.TestCase):
         saved = json.loads((BASE/"examples/rxte-report.json").read_text())
         self.assertEqual(r["rows"], saved["rows"])
 
+    def test_disk_count_units(self):
+        g = table(self.here/"g", [("START","D","s",[0]), ("STOP","D","s",[2])], "GTI")
+        for i, unit in enumerate((None, "count", "ct", "counts", "count/s", "mJy")):
+            b = table(self.here/f"b{i}", [("START","D","s",[0]), ("STOP","D","s",[2]),
+                      ("COUNTS","J",unit,[6])], "RATE")
+            with self.subTest(unit=unit):
+                if unit in ("count/s", "mJy"):
+                    with self.assertRaisesRegex(ValueError, "COUNTS.*unit"):
+                        inspect(b, g)
+                else:
+                    self.assertEqual(inspect(b,g)["rows"][0]["rate_count_s"], "3")
+
     def test_ambiguous_names(self):
         with self.assertRaisesRegex(ValueError, "2 matches"):
             inspect(BINS, GTI)

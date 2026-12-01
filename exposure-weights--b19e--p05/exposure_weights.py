@@ -76,6 +76,11 @@ def inspect(bins_path, gti_path, bins_hdu="RATE", gti_hdu="GTI"):
             bc_cols, gc_cols = Columns(bh, bc), Columns(gh, gc)
             merged = Coverage(list(edges(gc_cols, gc.origin(bc.epoch), bins=False)))
             has_counts = "COUNTS" in bc_cols.indices
+            if has_counts:
+                unit = bh.columns[bc_cols.indices["COUNTS"]].unit
+                if unit and unit.strip().lower() not in {"ct", "count", "counts"}:
+                    raise ValueError(f"COUNTS unit {unit!r} is incompatible with event counts. "
+                                     "Supply counts per bin before exposure normalization.")
             counts = bc_cols.values("COUNTS", nullable=True) if has_counts else itertools.repeat(None)
             rows = []
             for i, ((a, b), count) in enumerate(zip(edges(bc_cols, bc.origin(bc.epoch), bins=True), counts), 1):
