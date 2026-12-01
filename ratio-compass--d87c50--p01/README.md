@@ -41,3 +41,14 @@ This is a simulation with known covariance and no selection. A covariance matrix
 ## Provenance
 
 The study design, code, fixtures, simulation arrays and figure were created for this project. Numerical methods are attributed in the source comparisons. NumPy is a separately installed BSD-licensed dependency. Figure rendering optionally uses Matplotlib 3.10.8 under its own license; run `python3 figure.py` to regenerate the included PNG from the saved summary. The CLI and verification use only Python and NumPy. No source paper text, figures or third-party datasets are bundled.
+
+## Tangency stress test
+
+A second panel targets ellipses just touching the origin and denominator-zero axis. Against exact rational geometry, the first solver misclassified 24 of 838 deliberately difficult input tuples. The revised solver uses exact rational signs for ill-conditioned comparisons and 80-digit decimal arithmetic for their boundary roots. On this Linux build it classified all 838 correctly, including correlations one binary64 step from ±1 and a factor of 2⁴⁰ between measurement units. All 4,190 tested slope memberships matched the exact contrast inequality. This adversarial panel measures numerical reliability on chosen fixtures. The original 27-cell simulation supplies the coverage estimates. [Sensitivity protocol](SENSITIVITY.md) · [Full panel](evidence/stress/panel.csv) · [Earlier mismatches](evidence/stress/v2-mismatches.csv)
+
+```sh
+python3 stress.py --out /tmp/ratio-compass-stress
+python3 compass.py case --x 2 --y 1 --confidence 1e-18
+```
+
+Tiny positive confidence levels use the central normal probability directly. The example yields a bounded set straddling 0.5. A confidence level too narrow to produce distinct endpoints in this build's floating-point format yields an explicit precision error. Endpoint rounding and the representation of long doubles depend on the target platform.
