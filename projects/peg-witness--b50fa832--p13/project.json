@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b50fa832-P13",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P13",
+  "title": "PEG Revision Witness",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "Grammar maintainers find short inputs exposing incompatible grammar revisions.",
+  "core_mechanism": "Bounded differential search over ordered-choice parsers produces minimized concrete parse or tree differences.",
+  "inputs_outputs": "Two grammars and bounds → classified witnesses with parse evidence.",
+  "distinct_from_related_projects": [
+    "Unlike Forkleaf information-gain challenge, compares language recognition and trees."
+  ],
+  "project_path": "projects/peg-witness--b50fa832--p13",
+  "schema_version": "1.0",
+  "status": "registered",
+  "exploratory": false,
+  "review": [],
+  "version": null
+}

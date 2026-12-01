@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b50fa832-P07",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P07",
+  "title": "Where Did the Rain Fall?",
+  "category": "F",
+  "owner": "/root/p07",
+  "purpose": "Hydrologists bound how much rain can be localized inside tipping-bucket intervals.",
+  "core_mechanism": "Compute sharp per-bin feasible accumulation bounds under finite maximum intensity; compare point estimates with alternative compatible rain histories.",
+  "inputs_outputs": "Tip times, bucket depth and cap → bin bounds, baselines and identifying counterexamples.",
+  "distinct_from_related_projects": [
+    "Unlike Divide Atlas terrain flow, this studies time-sensor identifiability."
+  ],
+  "project_path": "projects/rain-interval--b50fa832--p07",
+  "schema_version": "1.0",
+  "status": "registered",
+  "exploratory": true,
+  "review": [],
+  "version": null
+}

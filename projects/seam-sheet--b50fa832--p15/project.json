@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b50fa832-P15",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P15",
+  "title": "SeamSheet",
+  "category": "D",
+  "owner": "/root/p15",
+  "purpose": "Sewists reconstruct a large drawing from overlapping tiled pattern PDFs.",
+  "core_mechanism": "Recover shuffled and missing tiles from overlap features, check ambiguity, assemble a physical-scale page with diagnostics.",
+  "inputs_outputs": "Tiled vector or raster PDF and geometry → large-scale composite and alignment report.",
+  "distinct_from_related_projects": [
+    "Unlike lattice weaving inversion, this registers drawing fragments in physical units."
+  ],
+  "project_path": "projects/seam-sheet--b50fa832--p15",
+  "schema_version": "1.0",
+  "status": "registered",
+  "exploratory": false,
+  "review": [],
+  "version": null
+}

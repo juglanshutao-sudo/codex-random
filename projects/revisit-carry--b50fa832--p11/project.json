@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b50fa832-P11",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P11",
+  "title": "RevisitCarry",
+  "category": "C",
+  "owner": "/root/p11",
+  "purpose": "Web archivists export a selection that still resolves deduplicated HTTP captures offline.",
+  "core_mechanism": "Resolve WARC revisit records against their payload origins, trace dependencies, surface missing or ambiguous records and export a self-contained subset.",
+  "inputs_outputs": "WARC inputs and record selection → closure, portable archive and origin manifest.",
+  "distinct_from_related_projects": [
+    "Unlike the concurrent BagIt manifest auditor, this resolves cross-record web capture semantics and referenced bodies."
+  ],
+  "project_path": "projects/revisit-carry--b50fa832--p11",
+  "schema_version": "1.0",
+  "status": "registered",
+  "exploratory": false,
+  "review": [],
+  "version": null
+}

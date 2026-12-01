@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b50fa832-P01",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P01",
+  "title": "EpochWeave",
+  "category": "C",
+  "owner": "/root/p01",
+  "purpose": "Seismic data curators align waveform coverage with instrument calibration epochs.",
+  "core_mechanism": "Intersect sample-clock intervals with StationXML channel epochs and classify uncovered, multiply covered and boundary samples.",
+  "inputs_outputs": "StationXML and segment coverage → sample-indexed audit and exception report.",
+  "distinct_from_related_projects": [
+    "Unlike Echo Survey room-echo inversion, this audits temporal instrument metadata."
+  ],
+  "project_path": "projects/epoch-weave--b50fa832--p01",
+  "schema_version": "1.0",
+  "status": "registered",
+  "exploratory": false,
+  "review": [],
+  "version": null
+}

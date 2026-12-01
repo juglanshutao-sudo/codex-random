@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b50fa832-P03",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P03",
+  "title": "Index00",
+  "category": "C",
+  "owner": "/root/p03",
+  "purpose": "Audio archivists map CD track pregaps when preparing track exports.",
+  "core_mechanism": "Allocate INDEX 00/01 sectors across file and track boundaries with explicit pregap attribution.",
+  "inputs_outputs": "CUE and PCM WAVE → source span ledger and verifiable track exports.",
+  "distinct_from_related_projects": [
+    "Unlike Roomtone Lab acoustic simulation, this addresses sample ownership and reconstruction."
+  ],
+  "project_path": "projects/index00--b50fa832--p03",
+  "schema_version": "1.0",
+  "status": "registered",
+  "exploratory": false,
+  "review": [],
+  "version": null
+}

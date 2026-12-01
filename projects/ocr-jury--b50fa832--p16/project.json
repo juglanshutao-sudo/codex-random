@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b50fa832-P16",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P16",
+  "title": "OCR Jury",
+  "category": "E",
+  "owner": "/root/p16",
+  "purpose": "Digitization editors reconcile conflicting OCR transcripts with accountable learned confidence.",
+  "core_mechanism": "Train an offline statistical character-error model from aligned labeled data, fuse multiple OCR hypotheses and expose uncertainty and provenance.",
+  "inputs_outputs": "Training examples and competing OCR lines → editable consensus and evaluation.",
+  "distinct_from_related_projects": [
+    "Unlike glyph art and image filters, this is a trained text recognition postprocessor."
+  ],
+  "project_path": "projects/ocr-jury--b50fa832--p16",
+  "schema_version": "1.0",
+  "status": "registered",
+  "exploratory": false,
+  "review": [],
+  "version": null
+}

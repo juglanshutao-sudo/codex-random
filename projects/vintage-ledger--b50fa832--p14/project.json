@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-b50fa832-P14",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P14",
+  "title": "Vintage Ledger",
+  "category": "G",
+  "owner": "/root/p14",
+  "purpose": "Analysts replay historical releases and quantify corrections in published statistics.",
+  "core_mechanism": "Store observations with reference and release dates and reconstruct as-of views with revision attribution.",
+  "inputs_outputs": "Release rows and cutoffs → historically correct snapshot and changed-report audit.",
+  "distinct_from_related_projects": [
+    "Unlike physical-material ledgers, this is a data revision engine."
+  ],
+  "project_path": "projects/vintage-ledger--b50fa832--p14",
+  "schema_version": "1.0",
+  "status": "registered",
+  "exploratory": false,
+  "review": [],
+  "version": null
+}
