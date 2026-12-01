@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import json
 import math
+import os
 import re
 import struct
 import sys
@@ -269,20 +270,60 @@ def table(report):
     return "\n".join(lines)
 
 
+EXIT = {"verified": 0, "failed": 1, "io_error": 2, "unverified": 3}
+
+
+def audit_file(path):
+    source = contextlib.nullcontext(sys.stdin.buffer) if path == "-" else open(path, "rb")
+    with source as stream:
+        return audit(stream)
+
+
+def audit_batch(paths):
+    counts = dict.fromkeys(EXIT, 0)
+    files = []
+    for path in paths:
+        try:
+            result = audit_file(path)
+        except OSError as exc:
+            result = {"status": "io_error", "error": str(exc)}
+        counts[result["status"]] += 1
+        files.append({"path": path, **result})
+    status = next(state for state in ("io_error", "failed", "unverified", "verified") if counts[state])
+    return {"schema": "hdu-ledger/batch-1", "status": status, "counts": counts, "files": files}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Audit physical FITS headers, data blocks and checksums.")
-    parser.add_argument("file", help="uncompressed FITS path, or - for stdin")
+    parser.add_argument("files", nargs="+", help="uncompressed FITS paths, or - for stdin")
     parser.add_argument("--json", action="store_true", help="write structured report to stdout")
     args = parser.parse_args()
+    if args.files.count("-") > 1:
+        parser.error("stdin can only be consumed once")
     try:
-        source = contextlib.nullcontext(sys.stdin.buffer) if args.file == "-" else open(args.file, "rb")
-        with source as stream:
-            report = audit(stream)
-        print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else table(report))
+        if len(args.files) == 1:
+            report = audit_file(args.files[0])
+            output = json.dumps(report, indent=2, ensure_ascii=False) if args.json else table(report)
+        else:
+            report = audit_batch(args.files)
+            if args.json:
+                output = json.dumps(report, indent=2, ensure_ascii=False)
+            else:
+                sections = [item["path"] + "\n" + (item.get("error") or table(item))
+                            for item in report["files"]]
+                sections.append("Files: " + ", ".join(f"{state}={n}" for state, n in report["counts"].items()))
+                output = "\n\n".join(sections)
+        print(output, flush=True)
+    except BrokenPipeError as exc:
+        # Stop Python's final buffer flush from changing the documented exit code.
+        with open(os.devnull, "wb") as sink:
+            os.dup2(sink.fileno(), sys.stdout.fileno())
+        print(f"hdu-ledger: {exc}", file=sys.stderr)
+        return 2
     except OSError as exc:
         print(f"hdu-ledger: {exc}", file=sys.stderr)
         return 2
-    return {"verified": 0, "failed": 1, "unverified": 3}[report["status"]]
+    return EXIT[report["status"]]
 
 
 if __name__ == "__main__":

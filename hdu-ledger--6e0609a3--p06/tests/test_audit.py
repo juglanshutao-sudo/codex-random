@@ -1,5 +1,6 @@
 import ctypes.util
 import io
+import os
 import json
 from pathlib import Path
 import struct
@@ -127,6 +128,29 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(0xff000000, row["datasum"]["computed"])
         self.assertEqual(MASK, add_words(0, b"\xff" * BLOCK))
         self.assertEqual(1, add_words(MASK, struct.pack(">I", 1)))
+
+    def test_cli_reports_closed_output(self):
+        for flags in ([], ["--json"]):
+            read_end, write_end = os.pipe()
+            os.close(read_end)
+            with os.fdopen(write_end, "wb") as dest:
+                result = subprocess.run([sys.executable, str(ROOT / "hdu_ledger.py"),
+                                         *flags, str(SAMPLE)], stdout=dest, stderr=subprocess.PIPE)
+            self.assertEqual(2, result.returncode, result.stderr)
+
+    def test_batch_reports_all_files_and_exit_priority(self):
+        with tempfile.TemporaryDirectory() as temp:
+            invalid = Path(temp) / "short.fits"
+            invalid.write_bytes(RAW[:-1])
+            missing = str(Path(temp) / "missing")
+            args = [sys.executable, str(ROOT / "hdu_ledger.py"), "--json",
+                    str(SAMPLE), missing, str(invalid)]
+            result = subprocess.run(args, capture_output=True)
+            report = json.loads(result.stdout)
+            self.assertEqual(2, result.returncode)
+            self.assertEqual(["verified", "io_error", "failed"], [x["status"] for x in report["files"]])
+            self.assertEqual({"verified": 1, "io_error": 1, "failed": 1, "unverified": 0},
+                             report["counts"])
 
     def test_cli_json_saved_and_reopened(self):
         cli = [sys.executable, "-B", str(ROOT / "hdu_ledger.py")]
