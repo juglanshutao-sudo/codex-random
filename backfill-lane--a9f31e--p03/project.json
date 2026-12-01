@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261202-a9f31e",
+  "project_id": "20261202-a9f31e-P03",
+  "slot": "P03",
+  "project_path": "backfill-lane--a9f31e--p03",
+  "category": "F",
+  "purpose": "集群调度研究者：比较大小作业并行占槽时队首预留带来的等待/利用率权衡",
+  "main_user_action": "比较大小作业并行占槽时队首预留带来的等待/利用率权衡",
+  "core_mechanism": "多处理槽的 EASY backfill 对照严格 FIFO，按请求宽度和时长进行离散事件预约仿真",
+  "inputs_outputs": "有宽度时长的作业→甘特表、等待分布、资源占用率和反例",
+  "claim_event_id": "20261202-a9f31e-P03-1",
+  "claim_sequence": 195,
+  "title": "预约回填实验 · Backfill Lane",
+  "owner_task": "/root/p03",
+  "status": "审查中",
+  "version": "V1",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
+  "v1_commit": "f892e5c338d63772af9487f06155d5b8afeeb6a2"
+}
