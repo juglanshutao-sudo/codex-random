@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b24">
+  <title>晚刹 · Late Apex — 赛车走线实验室</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="map.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-mark" viewBox="0 0 40 32"><path d="M1 26 18 5h9L10 26zM15 26 32 5h7L22 26z" fill="currentColor"/><path d="m29 26 6-8h4l-1 8z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2.5-9-1v14c3-1.5 6-1 9 1 3-2 6-2.5 9-1V5c-3-1.5-6-1-9 1Zm0 0v14"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 19h14M7 15H5a3 3 0 0 1-.2-6A6.1 6.1 0 0 1 16 6a4.5 4.5 0 0 1 3 8.5M9 12.5l2.3 2.4 4.7-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 21V3m1 1c6-4 10 4 15 0v10c-6 4-10-4-15 0"/><path d="M8 4.1v4l3 .5v-4zm3 4.6v4l3 1v-4zm3-3.1v4l3 .4V6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5"/><path d="M12 13.5 15 10M9 2h6m-3 0v4m5.5 1.2 2-2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4v16m10-16v16" stroke-width="4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 .5 7M3 4v6h6"/></symbol>
+    <symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 5v14m16-14v14M3 12h18"/><circle cx="12" cy="12" r="3.2" fill="var(--panel,#fff)"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><path d="M2 18h20M2 13h4l3-6 4 8 3-5h6"/></symbol>
+    <symbol id="i-touch" viewBox="0 0 24 24"><path d="M7 12.5V5a1.5 1.5 0 0 1 3 0v6-2a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v3c0 3-2 6-5 6h-2c-2 0-3-1-4-2l-5-6a1.5 1.5 0 0 1 2-2l3 3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs></svg>
+
+  <header class="mast"><div class="mast-inner">
+    <a href="#workbench" class="brand" aria-label="Pitwall 走线工作台"><svg viewBox="0 0 40 32" aria-hidden="true"><use href="#i-mark"/></svg><span>PITWALL</span></a>
+    <div class="workspace-tag"><b></b> 走线工作台</div>
+    <div class="mast-actions">
+      <button class="guide-link" id="open-guide"><svg class="icon"><use href="#i-book"/></svg>使用手册</button>
+      <span class="save"><svg class="icon"><use href="#i-save"/></svg><span id="save-status">本地存档</span></span>
+    </div>
+  </div></header>
+
+  <main id="workbench">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-text"><div class="eyebrow"><i></i> 赛车走线实验室</div><h1 id="page-title" lang="en">Late Apex<span>.</span></h1>
+        <p>拖动弯道上的编号点，比较圈速，再与车影对跑。</p></div>
+      <img class="hero-car" src="car.svg" alt="" width="330" height="86">
+      <label class="track-picker">
+        <svg id="track-picker-graphic" viewBox="0 0 1000 620" aria-hidden="true"></svg>
+        <span><small>选择赛道</small><strong data-track-name>盐湾码头</strong></span>
+        <svg class="icon chevron"><use href="#i-down"/></svg>
+        <select id="track" aria-label="选择赛道"></select>
+      </label>
+    </section>
+
+    <div class="bench">
+      <div class="drawing-column">
+      <section class="circuit panel" aria-labelledby="track-name">
+        <div class="plate">
+          <div class="plate-index" lang="en">CIRCUIT <span id="track-no">01</span></div>
+          <div class="plate-name"><h2 id="track-name">盐湾码头</h2><span id="track-en" lang="en">SALT QUAY</span></div>
+          <svg class="icon plate-flag"><use href="#i-flag"/></svg>
+        </div>
+        <svg id="circuit-map" viewBox="0 0 1000 620" aria-label="赛道走线编辑图" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="map-key">
+          <span class="key"><i class="line current"></i>我的走线</span><span class="key"><i class="line reference"></i>参考车影</span>
+          <span class="map-hint"><svg class="icon"><use href="#i-touch"/></svg>沿横杆拖动编号点</span>
+        </div>
+        <div class="race-strip"><span>对跑计时 <b id="map-race-time">0:00.000</b></span><button id="map-transport">暂停</button><button id="map-return">回到调校</button></div>
+      </section>
+
+      <section class="telemetry panel" aria-labelledby="telemetry-title">
+        <div class="telemetry-head"><h2 id="telemetry-title"><svg class="icon"><use href="#i-profile"/></svg>沿途速度</h2><div class="chart-unit">km/h</div></div>
+        <div class="chart"><div class="chart-ticks"><span id="profile-max">—</span><span id="profile-mid">—</span><span>0</span></div><svg id="profile" viewBox="0 0 640 60" preserveAspectRatio="none" role="img" aria-label="当前走线与参考走线按一圈进度的速度曲线"></svg></div>
+        <div class="chart-x"><span>起点</span><span>半圈</span><span>终点</span></div>
+      </section>
+      </div>
+      <div class="control-column">
+      <aside class="rail panel" aria-label="走线调校与圈速">
+        <div class="rail-head"><h2><svg class="icon"><use href="#i-timer"/></svg>圈速台</h2><span class="micro" lang="en">LAP TIMING</span></div>
+        <section class="timing">
+          <div class="time-heading"><span id="lap-caption">预计圈速</span><span id="lap-delta" class="delta">—</span></div>
+          <div id="lap-time" class="big-time" aria-label="当前走线圈速">—</div>
+          <div class="metrics"><div><small>走线长度</small><b id="distance">—</b><em>m</em></div><div><small>最高速度</small><b id="top-speed">—</b><em>km/h</em></div></div>
+        </section>
+        <section class="ghost-row">
+          <div class="ghost-choice"><label for="reference">对跑车影</label><div class="small-select"><select id="reference"><option value="center">赛道中心线</option><option value="best">个人最佳</option></select><svg class="icon"><use href="#i-down"/></svg></div></div>
+          <div class="ref-clock"><span>参考圈速</span><b id="reference-time">—</b></div>
+        </section>
+        <section class="gate-section" aria-label="控制点调整">
+          <div class="gate-title"><h3><svg class="icon"><use href="#i-gate"/></svg>弯道调校</h3>
+            <div class="gate-step"><button id="prev-gate" aria-label="上一个控制点"><svg class="icon"><use href="#i-left"/></svg></button><button id="next-gate" aria-label="下一个控制点"><svg class="icon"><use href="#i-right"/></svg></button></div>
+          </div>
+          <div class="gate-readout"><b id="gate-number">01</b><strong id="gate-name">—</strong><output id="offset-label" for="offset">—</output></div>
+          <div class="slider"><button id="minus" aria-label="向左移动走线">−</button><input id="offset" type="range" aria-label="当前控制点横向偏移" min="-100" max="100" step="1" value="0"><button id="plus" aria-label="向右移动走线">+</button></div>
+        </section>
+        <div class="transport">
+          <button id="run" class="primary"><svg class="icon play-icon"><use href="#i-play"/></svg><svg class="icon pause-icon"><use href="#i-pause"/></svg><span data-label>对跑一圈</span><span class="speed-factor" lang="en">6×</span></button>
+          <div class="transport-meta"><button id="secondary"><svg class="icon"><use href="#i-reset"/></svg><span data-label>恢复初始走线</span></button><button id="jump" hidden>直接结算</button><span id="race-time" aria-label="回放计时">0:00.000</span></div>
+          <p id="status" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+
+      <section class="record panel" aria-label="本赛道个人最佳"><div><h2><svg class="icon"><use href="#i-flag"/></svg>个人最佳</h2><small>完成对跑后记录</small></div><strong id="best-time">—</strong></section>
+      </div>
+    </div>
+    <noscript>此实验室需要启用 JavaScript 才能计算走线和圈速。</noscript>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top"><span class="micro" lang="en">DRIVER’S HANDBOOK</span><button aria-label="关闭手册" id="close-guide"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <h2 id="guide-title">走线手册</h2>
+    <h3>先试一个弯</h3><p>选择一个编号点，沿横杆向两边移动，也可以用滑杆或加减键微调。橙线会穿过新位置。留意预计圈速、与车影的差值，以及速度图的谷底。</p>
+    <h3>为什么短线也会慢？</h3><p>弯越急，允许速度越低。入弯前需要制动，出弯后也需要距离加速。计算器把整圈分成 600 段，将每段距离与可达速度换算成时间。</p>
+    <h3>和上一圈较量</h3><p>对跑以六倍速播放，可暂停或直接结算。本赛道的完赛最佳走线会留在此浏览器，之后可切换为参考车影。三条赛道分别保存。</p>
+    <p class="model-note">本作使用平面质点模型与虚构赛道。车宽、轮胎温度、空气动力和纵横向抓地耦合均未建模。</p>
+  </dialog>
+</body>
+</html>
