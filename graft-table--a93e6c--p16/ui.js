@@ -1,20 +1,52 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const saveKey = 'orchard.graft-table.v1';
+const saveKey = 'orchard.graft-table.v3', legacyKey = 'orchard.graft-table.v1';
 const freshSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
-let state, face, rot, frame=null, notice='', storageWarning='';
-try {
-  const raw = localStorage.getItem(saveKey);
-  if(raw) {
-    const saved=JSON.parse(raw);
-    state=Graft.replay(saved.seed,saved.log);
-    notice='已从上次的行动记录恢复果园。';
+let state, face, rot, frame=null, notice='', storageWarning='', draft=0;
+let baseline=null, stale=false, busy=false, incoming=null;
+let shared=!!navigator.locks;
+function loadCurrent() {
+  baseline=localStorage.getItem(saveKey);
+  const raw=baseline ?? localStorage.getItem(legacyKey);
+  state=raw ? Graft.decode(raw) : Graft.start(1601);
+  notice=raw?'已从上次的行动记录恢复果园。':'';
+  stale=false;
+}
+try {loadCurrent();}
+catch {state=Graft.start(1601);notice='未能读取上次的果园。';}
+function memoryWarning() {storageWarning='此页仅在内存中继续，请使用棋谱交接保存。';}
+if(!shared) memoryWarning();
+function externalUpdate() {
+  if(shared && localStorage.getItem(saveKey)!==baseline) {stale=true;render();}
+}
+window.addEventListener('storage', e=>{
+  if(e.key===saveKey || e.key===null) externalUpdate();
+});
+// Check inside the origin-wide lock. Events alone can arrive after a second tab's click.
+async function write(next,message) {
+  if(stale || busy) return false;
+  busy=true;
+  let applied=false;
+  try {
+    if(shared) {
+      await navigator.locks.request(saveKey,()=>{
+        if(localStorage.getItem(saveKey)!==baseline) {stale=true;return;}
+        const value=JSON.stringify({...JSON.parse(Graft.encode(next)),revision:crypto.randomUUID()});
+        localStorage.setItem(saveKey,value);
+        baseline=value;
+        applied=true;
+      });
+    } else applied=true;
+  } catch {
+    shared=false;memoryWarning();applied=true;
+  } finally {
+    busy=false;
   }
-} catch { notice='未能读取上次的果园。'; }
-if(!state) state=Graft.start(1601);
-function save() {
-  try {localStorage.setItem(saveKey,JSON.stringify({seed:state.seed,log:state.log}));storageWarning='';}
-  catch {storageWarning='当前浏览器无法保存进度。';}
+  if(applied) {
+    state=next;notice=message;frame=null;draft=0;firstChoice();
+  }
+  render();
+  return applied;
 }
 function firstChoice() {
   face=Graft.pool(state)[0];rot=0;
@@ -44,14 +76,29 @@ const pipPattern=['','4','08','048','0268','02468','023568'];
 function pips(number) {
   return '<span class="pips" aria-hidden="true">'+Array.from({length:9},(_,i)=>'<i class="'+(pipPattern[number].includes(i)?'on':'')+'"></i>').join('')+'</span>';
 }
-function describe(move) {
+function describe(move,before) {
+  if(move?.rest && before) {
+    const gain=Math.min(5-before.sap,2);
+    return gain?'养根，补入 '+gain+' 滴树液。':'养根一手，树液已满（+0）。';
+  }
   return !move?'尚未接枝。':move.rest?'养根，补充树液。':
     Graft.faces[move.face].name+' 接在 '+Graft.coord(move.pos)+'，顺时针 '+move.rot*90+'°。';
 }
 function render() {
   const s = frame===null ? state : Graft.replay(state.seed,state.log.slice(0,frame));
-  const st=Graft.stats(s), season=Math.min(3,Math.floor(s.turn/3)), goal=Graft.goals[season];
+  const st=Graft.stats(s), season=Math.min(3,Math.floor(s.turn/3));
+  const canChoose=frame===null && s.turn<12 && s.turn%3===0 && !stale;
+  const offers=Graft.offers(s.seed,season);
+  const which=canChoose?draft:Graft.choiceAt(s,season),goal=offers[which];
   const finished=s.turn===12, viewing=frame!==null;
+  $('conflict').hidden=!stale;
+  $('new').disabled=$('restart').disabled=stale;
+  $('rest').disabled=stale;
+  $('restGain').textContent=s.sap===5?'已满 +0':('+'+Math.min(2,5-s.sap)+' 树液');
+  $('term').textContent='季节委托 · '+(canChoose?'本季首手签约':s.turn%3===0 && !finished?'待签约':'已签约');
+  $('offers').hidden=!canChoose;
+  $('offers').innerHTML=canChoose?offers.map((g,i)=>'<button data-contract="'+i+'" aria-pressed="'+(which===i)+'">'+g.text+' <b>+'+g.points+'</b></button>').join(''):'';
+  $('calendar').innerHTML=Graft.seasons.map((name,i)=>'<p><b>'+name+'季</b> · '+Graft.offers(s.seed,i).map(g=>g.text+'（+'+g.points+'）').join(' 或 ')+'</p>').join('');
   $('seed').textContent='园号 '+s.seed;
   $('season').innerHTML='<span class="seasonName">'+Graft.seasons[season]+'季</span><span class="seasonDots">'+Graft.seasons.map((_,i)=>'<i class="'+(i<=season?'on':'')+'"></i>').join('')+'</span><span>'+(viewing?'复盘 · 第 '+frame+' 手':finished?'收成已结':'第 '+(s.turn+1)+' / 12 手')+'</span>';
   $('sap').textContent=s.sap+' / 5'; $('score').textContent=st.total;
@@ -60,11 +107,13 @@ function render() {
   if(!finished && !viewing) {
     const f=Graft.faces[face];
     $('dice').innerHTML=Graft.pool(s).map(n=>'<button class="die" data-face="'+n+'" aria-label="骰 '+n+'，'+Graft.faces[n].name+'" aria-pressed="'+(face===n)+'">'+pips(n)+'<span>'+Graft.faces[n].name+'</span></button>').join('');
-    available=Graft.placeable(s,face,rot);
+    available=stale?[]:Graft.placeable(s,face,rot);
     $('sample').innerHTML=branch(face,Graft.rotate(f.mask,rot));
     $('name').textContent=f.name;
-    $('cost').textContent='收 '+f.fruit+' 果 · 耗 '+f.sap+' 滴树液';
-    $('hint').textContent=s.sap<f.sap?'树液不足，可换骰或养根。':available.length?(available.some(i=>s.board[i])?'点 + 接枝；橙圈可换枝。':'点园中 + 接枝（'+available.length+' 处）'):'此朝向无接点，可旋转或换骰。';
+    const mask=Graft.rotate(f.mask,rot);
+    const ports=['北','东','南','西'].filter((_,d)=>mask & 1<<d).join('');
+    $('cost').textContent='收 '+f.fruit+' 果 · 耗 '+f.sap+' 滴 · '+ports+'口';
+    $('hint').textContent=stale?'载入最新棋谱后可继续接枝。':s.sap<f.sap?'树液不足，可换骰或养根。':available.length?(available.some(i=>s.board[i])?'点 + 接枝；橙圈可换枝。':(s.turn===0?'从中央砧木旁的 + 接第一枝。':'点园中 + 接枝（'+available.length+' 处）')):'此朝向无接点，可旋转或换骰。';
     $('rotate').setAttribute('aria-label','顺时针旋转 90 度，当前 '+rot*90+' 度');
   }
   $('board').innerHTML=s.board.map((tile,i)=>{
@@ -78,36 +127,53 @@ function render() {
   const lines=[['果实',st.fruit],['果圃 · '+st.sites+' 座',st.sites*4],['回路 · '+st.cycles+' 环',st.cycles*3],['委托 · '+s.awards.filter(Boolean).length+' 季',st.contracts]];
   $('breakdown').innerHTML=lines.map(([a,b])=>'<div class="points"><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
   $('end').hidden=!finished || viewing;
-  if(finished) $('end').innerHTML='<strong>冬藏结算 · '+st.total+' 分</strong><p>'+s.awards.map((a,i)=>Graft.seasons[i]+' '+(a?'+'+a:'未达成')).join(' ／ ')+'</p>';
+  if(finished) {
+    const receipts=s.awards.map((points,i)=>{
+      const contract=Graft.offers(s.seed,i)[Graft.choiceAt(s,i)];
+      return '<li><b>'+Graft.seasons[i]+'</b> '+contract.text+' <span>'+(points?'+'+points+' 分':'未达成')+'</span></li>';
+    });
+    $('end').innerHTML='<strong>冬藏结算 · '+st.total+' 分</strong><ul>'+receipts.join('')+'</ul>';
+  }
   $('review').disabled=state.turn===0 || viewing;
   $('reviewPanel').hidden=!viewing;
   if(viewing) {
     $('cursor').textContent=frame+' / '+state.turn;
     $('scrub').max=state.turn;$('scrub').value=frame;
-    $('action').textContent=describe(s.log.at(-1));
+    $('action').textContent=describe(s.log.at(-1),s.turn?Graft.replay(s.seed,s.log.slice(0,-1)):null);
   }
   $('status').textContent=(viewing?'正在回看第 '+frame+' 手。':notice || '从砧木出发，每季可接三手。')+' '+storageWarning;
 }
-function commit(move) {
-  if(frame!==null || state.turn>=12) return;
-  state=Graft.play(state,move);
-  notice='第 '+state.turn+' 手 · '+describe(move);
-  if(state.turn%3===0) notice+=' '+Graft.seasons[state.turn/3-1]+'季委托'+(state.awards.at(-1)?'完成。':'已错过。');
-  firstChoice();save();render();
+async function commit(move) {
+  if(frame!==null || state.turn>=12 || stale || busy) return false;
+  if(state.turn%3===0 && draft) move={...move,contract:draft};
+  const next=Graft.play(state,move);
+  let message='第 '+next.turn+' 手 · '+describe(move,state);
+  if(next.turn%3===0) message+=' '+Graft.seasons[next.turn/3-1]+'季委托'+(next.awards.at(-1)?'完成。':'已错过。');
+  return write(next,message);
 }
+$('offers').onclick=e=>{
+  const b=e.target.closest('button[data-contract]');
+  if(!b)return;
+  draft=Number(b.dataset.contract);render();$('offers').children[draft].focus({preventScroll:true});
+};
+$('sync').onclick=()=>{
+  try {loadCurrent();frame=null;draft=0;firstChoice();notice='已载入其他标签的最新棋谱。';}
+  catch {notice='共享棋谱损坏。可先交接当前页的原局。';}
+  render();
+};
 $('dice').onclick=e=>{
   const b=e.target.closest('button[data-face]');
   if(!b) return;
   face=Number(b.dataset.face);rot=0;render();$('dice').querySelector('[data-face="'+face+'"]').focus({preventScroll:true});
 };
 $('rotate').onclick=()=>{rot=(rot+1)%4;render();};
-$('board').onclick=e=>{
+$('board').onclick=async e=>{
   const b=e.target.closest('button.legal');
   if(!b)return;
   const pos=Number(b.dataset.pos);
   if(state.board[pos] && !confirm('换下这枝会扣除原有 '+Graft.faces[state.board[pos].face].fruit+' 果，另耗 1 滴树液。继续？')) return;
-  commit({face,rot,pos});
-  if(state.turn<12) $('dice').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  const applied=await commit({face,rot,pos});
+  if(applied && state.turn<12) $('dice').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
 };
 $('rest').onclick=()=>commit({rest:true});
 $('review').onclick=()=>{frame=state.turn;render();$('scrub').focus();};
@@ -115,10 +181,31 @@ $('scrub').oninput=()=>{frame=Number($('scrub').value);render();};
 $('resume').onclick=()=>{frame=null;render();$('review').focus();};
 function reset(seed) {
   if(state.turn>0 && !confirm('这将替换当前果园及其复盘记录。继续？')) return;
-  state=Graft.start(seed);frame=null;notice='新一局已经开始。';firstChoice();save();render();
+  return write(Graft.start(seed),'新一局已经开始。');
 }
 $('restart').onclick=()=>reset(state.seed);
 $('new').onclick=()=>reset(freshSeed());
-$('manual').querySelector('#calendar').innerHTML=Graft.goals.map((g,i)=>Graft.seasons[i]+'季 · '+g.text+'（+'+g.points+'）').join('<br>');
+$('transfer').onclick=()=>{
+  incoming=null;$('accept').hidden=true;$('receipt').textContent='';
+  $('record').value=Graft.encode(state);$('handoff').showModal();
+};
+$('selectRecord').onclick=()=>{$('record').focus();$('record').select();};
+$('record').oninput=()=>{incoming=null;$('accept').hidden=true;$('receipt').textContent='';};
+$('inspect').onclick=()=>{
+  incoming=null;$('accept').hidden=true;
+  try {
+    incoming=Graft.decode($('record').value);
+    $('receipt').textContent='园号 '+incoming.seed+' · '+incoming.turn+' / 12 手 · '+Graft.stats(incoming).total+' 分';
+    if(stale) $('receipt').textContent+='。请先载入最新棋谱。';
+    else $('accept').hidden=false;
+  } catch {$('receipt').textContent='棋谱核验失败，当前果园仍可继续。';}
+};
+$('accept').onclick=async ()=>{
+  if(!incoming || stale || busy) return;
+  if(state.turn && !confirm('接续核验过的棋谱，将替换当前果园。继续？')) return;
+  if(await write(incoming,'交接完成，已接续棋谱。')) $('handoff').close();
+  else {$('receipt').textContent='另一标签已更新。请先载入最新棋谱。';$('accept').hidden=true;}
+};
+$('dismiss').onclick=()=>$('handoff').close();
 $('rules').onclick=()=>$('manual').showModal();$('close').onclick=()=>$('manual').close();
 firstChoice();render();
