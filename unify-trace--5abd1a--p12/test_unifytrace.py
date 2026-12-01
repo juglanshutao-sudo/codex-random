@@ -1,0 +1,70 @@
+import copy
+import random
+import unittest
+
+from syntax import InputError, parse
+from unifytrace import run
+from verify import Invalid, check, classes
+
+
+class UnifyTest(unittest.TestCase):
+    def checked(self, source, expected):
+        result = run(source)
+        self.assertEqual(result["status"], expected)
+        check(source, result)
+        return result
+
+    def test_composition(self):
+        out = self.checked("?x=f(?y,?y)\n?y=g(?z)\n?z=a", "solved")
+        self.assertEqual(set(out["bindings"]), {"?x", "?y", "?z"})
+        self.assertEqual(len(out["nodes"]), 3)
+
+    def test_identities(self):
+        for source in ("", "# hi", "?x=?x", "f()=f", "?x=?y\n?y=?x"):
+            self.checked(source, "solved")
+
+    def test_clashes(self):
+        for source in ("?a=f(?a)", "?x=?y\n?y=f(?x)", "f(a)=f(b)", "f(a)=f(a,a)"):
+            self.checked(source, "conflict")
+
+    def test_bad_input(self):
+        for s in ("f(a,)=x", "?x(a)=a", "a=b=c", "a=", "f(=f", "a$=b", "x"):
+            with self.assertRaisesRegex(InputError, r"line 1, column"):
+                parse(s)
+
+    def test_overspecialization(self):
+        src = "?x=?y"
+        result = run(src)
+        result.update(nodes=[{"name": "ground", "args": []}], bindings={"?x": 0, "?y": 0})
+        with self.assertRaisesRegex(Invalid, "overspecializes"):
+            check(src, result)
+
+    def test_digest_and_cyclic_dag(self):
+        doc = run("?x=f(?y)")
+        with self.assertRaisesRegex(Invalid, "digest"):
+            check("?x=f(?z)", doc)
+        doc["nodes"][0]["args"] = [0]
+        with self.assertRaisesRegex(Invalid, "earlier"):
+            check("?x=f(?y)", doc)
+
+    def test_independent_agreement(self):
+        rng = random.Random(512)
+        def term(d):
+            if d == 0 or rng.randrange(4) < 3:
+                return rng.choice(["a", "b", "?x", "?y", "?z"])
+            return rng.choice(["f", "g"]) + "(" + ",".join(term(d-1) for _ in range(rng.randint(1, 2))) + ")"
+        for _ in range(350):
+            s = "\n".join(term(3) + "=" + term(3) for _ in range(rng.randrange(7)))
+            arena, eq = parse(s)
+            variables = {n for n in range(len(arena.nodes)) if arena.variable(n)}
+            expected = "conflict" if classes(arena, eq, variables) is None else "solved"
+            self.checked(s, expected)
+
+    def test_doubling(self):
+        s = "\n".join(f"?x{i}=f(?x{i+1},?x{i+1})" for i in range(90))
+        out = self.checked(s, "solved")
+        self.assertEqual(len(out["nodes"]), 91)
+
+
+if __name__ == "__main__":
+    unittest.main()
