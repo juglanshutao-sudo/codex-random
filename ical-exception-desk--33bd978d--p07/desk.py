@@ -45,7 +45,7 @@ def field_value(event, name):
     return raw
 
 
-def duration(event, start, fallback):
+def duration(event, start, fallback, zone):
     end = field_value(event, "DTEND")
     declared = event.get("DURATION")
     if end is not None and declared is not None:
@@ -55,12 +55,14 @@ def duration(event, start, fallback):
             raise ValueError("DTSTART and DTEND have different value types")
         if isinstance(start, datetime) and bool(start.tzinfo) != bool(end.tzinfo):
             raise ValueError("mixed floating and zoned endpoints")
-        span = end - start
+        absolute = isinstance(start,datetime)
+        span = (instant(end,zone).astimezone(UTC) - instant(start,zone).astimezone(UTC)
+                if absolute else end - start)
     else:
-        span = declared.dt if declared is not None else fallback
+        span, absolute = (declared.dt, False) if declared is not None else fallback
     if span < timedelta() or (not isinstance(start,datetime) and (span.seconds or span.microseconds)):
         raise ValueError("invalid event duration")
-    return span
+    return span, absolute
 
 
 def date_list(event, name):
@@ -68,6 +70,8 @@ def date_list(event, name):
         for item in group.dts:
             if not isinstance(item.dt, date):
                 raise ValueError(f"{name} periods are unsupported")
+            if group.params.get("TZID") and isinstance(item.dt,datetime) and item.dt.tzinfo is None:
+                raise ValueError(f"unresolved TZID on {name}")
             yield item.dt
 
 
@@ -82,7 +86,12 @@ def occurrences(event, until, zone):
     for rule in fields(event,"RRULE"):
         # Use wall-clock recurrence; offset conversion happens per occurrence.
         rule_start = start if isinstance(start,datetime) else datetime.combine(start,time.min)
-        parsed = rrulestr(rule.to_ical().decode("ascii"), dtstart=rule_start)
+        parts = rule.to_ical().decode("ascii").split(";")
+        count = int(rule["COUNT"][0]) if "COUNT" in rule else None
+        if count is not None and (count <= 0 or "UNTIL" in rule):
+            raise ValueError("invalid COUNT or COUNT with UNTIL")
+        parsed = rrulestr(";".join(p for p in parts if not p.startswith("COUNT=")), dtstart=rule_start)
+        emitted = 0
         for index, wall in enumerate(parsed):
             if index >= LIMIT:
                 raise ValueError(f"recurrence exceeds {LIMIT} instances before the window end")
@@ -93,6 +102,9 @@ def occurrences(event, until, zone):
             if not datetime_exists(when):
                 continue
             yield raw
+            emitted += 1
+            if emitted == count:
+                break
 
 
 def load_calendar(path):
@@ -127,11 +139,13 @@ def expand(path, first, stop, zone, wanted=frozenset()):
     def store(uid, original, start, span, title, state, origin):
         original_dt = instant(original,zone).astimezone(UTC)
         actual = instant(start,zone).astimezone(UTC)
-        end = instant(start+span,zone).astimezone(UTC)
+        delta, absolute = span
+        local_end = actual + delta if absolute else start + delta
+        end = instant(local_end,zone).astimezone(UTC)
         visible = low <= original_dt < high or low <= actual < high or actual < low < end
         ident = (uid,key(original,zone))
         if visible or ident in wanted:
-            records[ident]=dict(state=state,start=key(start,zone),end=key(start+span,zone),
+            records[ident]=dict(state=state,start=key(start,zone),end=key(local_end,zone),
                                 title=title,source=origin)
         else:
             records.pop(ident,None)
@@ -142,7 +156,7 @@ def expand(path, first, stop, zone, wanted=frozenset()):
         master = masters[0]
         initial = field_value(master,"DTSTART")
         if initial is None: raise ValueError(f"{uid}: missing DTSTART")
-        base_span = duration(master,initial,timedelta() if isinstance(initial,datetime) else DAY)
+        base_span = duration(master,initial,(timedelta() if isinstance(initial,datetime) else DAY,False),zone)
         title = str(master.get("SUMMARY",""))
         excluded = {key(x,zone) for x in date_list(master,"EXDATE")}
         for original in occurrences(master,horizons.get(uid,high),zone):
@@ -162,7 +176,7 @@ def expand(path, first, stop, zone, wanted=frozenset()):
             if start is None and not cancelled:
                 raise ValueError(f"{uid}: moved exception has no DTSTART")
             start = original if start is None else start
-            store(uid,original,start,duration(override,start,base_span),str(override.get("SUMMARY",title)),
+            store(uid,original,start,duration(override,start,base_span,zone),str(override.get("SUMMARY",title)),
                   "cancelled" if cancelled else "scheduled","RECURRENCE-ID")
     return records
 
