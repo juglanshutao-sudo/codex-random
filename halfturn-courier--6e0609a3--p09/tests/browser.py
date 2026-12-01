@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright, expect
+from save_cases import check_saved_games
 
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -40,6 +41,7 @@ with sync_playwright() as pw:
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(args.url)
+    check_saved_games(page)
     expect(page.locator('#levelname')).to_have_text('接缝来信')
     page.screenshot(path=out/'desktop.png',animations='disabled')
     page.keyboard.press('ArrowLeft')

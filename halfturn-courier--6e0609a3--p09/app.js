@@ -22,11 +22,18 @@ try{
     const obj=JSON.parse(raw);
     if(!obj || typeof obj!=='object') throw Error('format');
     if(Number.isInteger(obj.active)&&levels[obj.active]) disk.active=obj.active;
+    let repaired=false;
     for(let i=0;i<levels.length;i++){
       const path=obj.paths?.[i], best=obj.best?.[i];
-      if(path!==undefined){if(trace(levels[i],path)) disk.paths[i]=path;else notice='已忽略损坏的行程。';}
-      if(best!==undefined){const states=trace(levels[i],best);if(states && E.won(levels[i],states.at(-1))) disk.best[i]=best;else notice='已忽略损坏的回执。';}
+      const current=trace(levels[i],path);
+      if(current) disk.paths[i]=path;
+      else if(path!==undefined) {notice='已忽略损坏的行程。';repaired=true;}
+      if(best!==undefined){const states=trace(levels[i],best);if(states && E.won(levels[i],states.at(-1))) disk.best[i]=best;else {notice='已忽略损坏的回执。';repaired=true;}}
+      if(current && E.won(levels[i],current.at(-1)) && (disk.best[i]===undefined || path.length<disk.best[i].length)){
+        disk.best[i]=path;repaired=true;notice='已根据妥投行程恢复回执。';
+      }
     }
+    if(repaired){try{localStorage.setItem(key,JSON.stringify(disk));}catch{notice='已在本次会话修复记录，浏览器未能保存。';}}
   }
 }catch{notice='未能读取本地存档，已启用本次会话。';}
 let index=disk.active, level, path, history, replay=null, timer=null, message='', heading='';
@@ -80,10 +87,14 @@ function draw(){
   hatch.append(makeSvg('path',{d:'M-2 2l4-4M0 6l6-6M4 8l4-4',stroke:'#879282','stroke-width':1}));defs.append(hatch);
   add('rect',{x:X-12,y:Y-3,width:w*C+24,height:h*C+7,fill:'#0d292d'});
   add('rect',{x:X-12,y:Y-5,width:w*C+24,height:h*C+9,fill:'#e8e5cd',stroke:'#929b85'});
-  for(let x=0;x<w;x++) text(cx(x),Y-12,pad(x+1),{'font-size':10});
+  for(let x=0;x<w;x++) text(cx(x),Y-12,pad(x+1),{'font-size':13});
   for(let y=0;y<h;y++){
-    text(10,cy(y)+4,row(y),{'font-size':11,'font-weight':'bold'});
-    for(const [x,sym] of [[X-6,pairs[y]],[X+w*C+6,pairs[h-1-y]]]) text(x,cy(y)+3,sym,{fill:'#415c50','font-size':9});
+    text(9,cy(y)+5,row(y),{'font-size':15,'font-weight':'bold'});
+    for(const [x,id] of [[X-16,y],[X+w*C+16,h-1-y]]){
+      const colors=['#f5ba92','#c8db9d','#9ed7d5','#e0bdde'];
+      add('rect',{x:x-12,y:cy(y)-13,width:24,height:26,rx:3,fill:colors[id],stroke:'#172f33','stroke-width':1.6});
+      text(x,cy(y)+6,pairs[id],{fill:'#203b40','font-size':18,'font-weight':'bold'});
+    }
     for(let x=0;x<w;x++){
       const p={x:X+x*C,y:Y+y*C,width:C,height:C},closed=level.map[y][x]==='#';
       add('rect',{...p,fill:closed?'#adb4a1':(x+y)%2?'#f4efda':'#ede9d3',stroke:'#a5aa93','stroke-width':.8});
@@ -110,17 +121,18 @@ function draw(){
     text(x,y+11,faces[g.face],{fill:'#305644','font-size':9,'font-family':'sans-serif'});
   }
   level.stamps.forEach((t,i)=>{
-    const x=cx(t.x),y=cy(t.y),done=i<st.stamp,c=done?'#4f7656':'#a84433';
-    add('circle',{cx:x,cy:y,r:17,fill:done?'#dfe8c7':'#f4e1c9',stroke:c,'stroke-width':2});
-    add('circle',{cx:x,cy:y,r:13,fill:'none',stroke:c,'stroke-dasharray':'2.5 2.4'});
-    text(x,y+5,done?'✓':String(i+1),{fill:c,'font-size':16,'font-weight':'bold'});
+    const occupied=E.at(t,st.x,st.y),x=cx(t.x)-(occupied?10:0),y=cy(t.y)-(occupied?10:0);
+    const done=i<st.stamp,c=done?'#315941':'#a84433',r=occupied?14:17;
+    add('circle',{cx:x,cy:y,r,fill:done?'#d8e9bd':'#f4e1c9',stroke:c,'stroke-width':2});
+    add('circle',{cx:x,cy:y,r:r-3,fill:'none',stroke:c,'stroke-dasharray':'2.5 2.4'});
+    text(x,y+5,done?'✓':String(i+1),{fill:c,'font-size':done?18:16,'font-weight':'bold'});
     if(t.dir!==undefined) text(x+17,y-14,arrows[t.dir],{fill:'#8c3326','font-size':14,'font-weight':'bold'});
   });
   const gx=cx(level.goal.x),gy=cy(level.goal.y);
   add('path',{d:'M'+(gx-10)+' '+(gy+15)+'v-30l23 3-6 6 6 5-19-2',fill:'#315b57',stroke:'#193b39','stroke-width':2,'stroke-linejoin':'round'});
   add('path',{d:'M'+(gx-14)+' '+(gy+16)+'h12',stroke:'#264a45','stroke-width':3});
   const x=cx(st.x),y=cy(st.y), overlaps=level.stamps.some(t=>E.at(t,st.x,st.y))||E.at(level.goal,st.x,st.y)||level.gates.some(t=>E.at(t,st.x,st.y));
-  const g=add('g',{transform:'translate('+(x+(overlaps?9:0))+' '+(y+(overlaps?8:0))+') rotate('+(st.dir*90)+') scale('+(overlaps?.72:1)+')'});
+  const g=add('g',{transform:'translate('+(x+(overlaps?12:0))+' '+(y+(overlaps?12:0))+') rotate('+(st.dir*90)+') scale('+(overlaps?.67:1)+')'});
   g.append(makeSvg('circle',{r:21,fill:'#fbf6df',stroke:'#bb4936','stroke-width':1.5}));
   g.append(makeSvg('path',{d:'M-14 -10 L17 0 -14 10 -8 0Z',fill:'#b63e2b',stroke:'#77271f','stroke-width':1.2,'stroke-linejoin':'round'}));
   g.append(makeSvg('path',{d:st.face?'M-8 0l-4 11 11-7':'M-8 0l-4-11 11 7',fill:'#412e2a',stroke:'#fbf6df','stroke-width':1}));
@@ -140,6 +152,13 @@ function render(){
   $('face').textContent=(s.face?'◒ 反面':'◐ 正面')+'朝上';$('face').classList.toggle('flipped',!!s.face);
   $('position').textContent=coord(s)+'  ·  朝'+directions[s.dir]+' '+arrows[s.dir];
   $('moves').textContent=pad(length)+' 步';
+  const last=length>0?history[length-1]:null,mirrored=level.map.length-1-s.y;
+  const crossed=last && last.face!==s.face;
+  const stampMark=last && s.stamp>last.stamp?' · ✓ 已盖章':'';
+  $('pairinfo').textContent=crossed?'穿缝 '+coord(last)+' → '+coord(s)+' · '+faces[last.face]+' → '+faces[s.face]+stampMark:
+    '同形接缝　'+(s.dir===2?'左 '+row(s.y)+' ↔ 右 '+row(mirrored):'右 '+row(s.y)+' ↔ 左 '+row(mirrored))+stampMark;
+  $('pairinfo').classList.toggle('crossed',!!crossed);
+
   $('tasks').replaceChildren(...level.stamps.map((t,i)=>task(t,i,false)),task(level.goal,level.stamps.length,true));
   $('status').replaceChildren();const b=document.createElement('b');
   b.textContent=replay!==null?'行程回放':won?'此封已妥投':heading;
