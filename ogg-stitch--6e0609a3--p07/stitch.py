@@ -48,12 +48,6 @@ class Inspector:
         self.issues.append(dict(code=code, offset=p.start, chain=self.chain,
                                 serial=p.serial, sequence=p.sequence, **details))
 
-    def break_pending(self, reason):
-        for track in self.tracks.values():
-            if track.pending:
-                track.detached_prefix = True
-                track.finish(self.packets, reason=reason)
-
     def track_for(self, p):
         bos = bool(p.flags & 2)
         if bos and self.tracks and all(s.ended for s in self.tracks.values()):
@@ -169,7 +163,8 @@ class Inspector:
                 self.read_page(item)
             else:
                 self.issues.append(item)
-                self.break_pending('physical_gap')
+                # Physical gaps may belong to a different multiplexed stream. Each
+                # track's next CRC-valid sequence and continuation flag decide recovery.
         for track in self.tracks.values():
             if not track.ended:
                 self.issues.append(dict(code='missing_eos', offset=len(data), chain=self.chain,

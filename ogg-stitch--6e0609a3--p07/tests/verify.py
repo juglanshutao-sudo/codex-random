@@ -69,6 +69,16 @@ class Verify(unittest.TestCase):
             self.assertEqual(payload(data, rows['0/17/3']), b'end')
             self.assertEqual(payload(data, rows['1/51/1']), b'chain2')
 
+    def test_corruption_of_other_serial_keeps_contiguous_packet(self):
+        parts = pages()
+        broken = bytearray(parts[3])
+        broken[-1] ^= 1
+        data = b"".join([*parts[:3], broken, *parts[4:]])
+        report = inspect(data)
+        spanning = next(p for p in report["packets"] if p["id"] == "0/17/1")
+        self.assertEqual("intact", spanning["status"])
+        self.assertEqual(bytes(range(255)), payload(data, spanning))
+
     def test_continuation_conflict(self):
         data = b''.join([pages()[0], pages()[2], page(17, 2, 4, 1, [1, 1], b'yz')])
         report = inspect(data)

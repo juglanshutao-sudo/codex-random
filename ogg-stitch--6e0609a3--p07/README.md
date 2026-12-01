@@ -56,3 +56,5 @@ python3 -B tests/verify.py
 ```
 
 合成 Ogg 页由本项目按位计算 CRC 并构造，无需下载样本。真实录音样例来自 FFmpeg 的 440 Hz、660 Hz 测试音和 libopus，每段 0.10 秒。重制需要 FFmpeg 的 libopus 编码器，跨版本编码字节可能不同。核心测试独立读回仓库样例，逐包与 libogg 对照，并比较 FFprobe 输出的 SHA-256。[版本实验记录](evidence/versions.md) · [V0 实际输出](evidence/v0.txt) · [V1 八组检验](evidence/v1.txt)
+
+V2 复验时发现，物理层某个坏页可能只属于另一条逻辑轨。现在先保留各轨待续片段，等同一 serial 的下一张 CRC 通过页，以序号与 continuation 判定能否接续。确认序号缺失时仍拒绝跨断点拼接。
