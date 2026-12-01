@@ -22,7 +22,7 @@
     "p05",
     "p12"
   ],
-  "run": "python shelf.py examples/week.csv",
+  "run": "python shelf.py fit examples/week.csv --demand-ceiling 12",
   "demo": "evidence/week.json",
   "review": "reviews/",
   "review_files": [
