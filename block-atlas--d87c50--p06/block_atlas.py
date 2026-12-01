@@ -1,4 +1,5 @@
 """Recover and query BGZF block boundaries in local files."""
+from bisect import bisect_right
 import struct
 import zlib
 
@@ -92,6 +93,7 @@ def encode_index(pairs):
 def load_index(index, marker_address):
     import os
 
+    index.seek(0)
     header = index.read(8)
     if len(header) != 8:
         raise FormatError('index missing 64-bit entry count')
@@ -129,34 +131,51 @@ def verify(source, index):
     return len(actual), total
 
 
-def extract(source, index, offset, length, output):
-    from bisect import bisect_right
+class RangeReader:
+    """Reuse one structurally checked sidecar and the last inflated block across slices."""
 
-    if min(offset, length) < 0:
-        raise FormatError('offset and length must be nonnegative')
-    end = find_marker(source)
-    pairs = load_index(index, end)
-    row = bisect_right(pairs, offset, key=lambda pair: pair[1]) - 1
-    address, absolute = pairs[row]
-    source.seek(address)
-    remain = length
-    while True:
-        address, data = next_data(source, end)
-        if data and row and (row >= len(pairs) or pairs[row] != (address, absolute)):
-            raise FormatError('index disagrees at a crossed block boundary')
-        skip = offset - absolute
-        if skip > len(data):
-            raise FormatError('requested offset exceeds the indexed data')
-        chunk = data[skip:skip + remain]
-        output.write(chunk)
-        remain -= len(chunk)
-        if not remain:
-            return
-        if not data:
-            raise FormatError('requested interval extends beyond EOF')
-        offset += len(chunk)
-        absolute += len(data)
-        row += 1
+    def __init__(self, source, index):
+        self.source = source
+        self.end = find_marker(source)
+        self.pairs = load_index(index, self.end)
+        self.cached_start = None
+        self.cached_block = None
+
+    def block(self, start):
+        if self.cached_start != start:
+            self.source.seek(start)
+            address, data = next_data(self.source, self.end)
+            self.cached_block = address, data, self.source.tell()
+            self.cached_start = start
+        return self.cached_block
+
+    def extract(self, offset, length, output):
+        if min(offset, length) < 0:
+            raise FormatError('offset and length must be nonnegative')
+        row = bisect_right(self.pairs, offset, key=lambda pair: pair[1]) - 1
+        compressed, absolute = self.pairs[row]
+        remain = length
+        while True:
+            address, data, compressed = self.block(compressed)
+            if data and row and (row >= len(self.pairs) or self.pairs[row] != (address, absolute)):
+                raise FormatError('index disagrees at a crossed block boundary')
+            skip = offset - absolute
+            if skip > len(data):
+                raise FormatError('requested offset exceeds the indexed data')
+            chunk = data[skip:skip + remain]
+            output.write(chunk)
+            remain -= len(chunk)
+            if not remain:
+                return
+            if not data:
+                raise FormatError('requested interval extends beyond EOF')
+            offset += len(chunk)
+            absolute += len(data)
+            row += 1
+
+
+def extract(source, index, offset, length, output):
+    RangeReader(source, index).extract(offset, length, output)
 
 
 def publish(path, producer):
@@ -196,6 +215,8 @@ def main():
         cmd.add_argument('-i', '--index', type=Path, help='sidecar path (default ARCHIVE.gzi)')
     read.add_argument('offset', type=int)
     read.add_argument('length', type=int)
+    read.add_argument('--also', nargs=2, type=int, action='append', default=[],
+                      metavar=('OFFSET', 'LENGTH'), help='append another slice, in argument order')
     read.add_argument('-o', '--output', type=Path, help='write atomically to this path (default stdout)')
     args = parser.parse_args()
     location = args.index or Path(str(args.archive) + '.gzi')
@@ -211,12 +232,20 @@ def main():
                 if args.action == 'verify':
                     count, total = verify(source, index)
                     print(f'verified {count} entries, {total} uncompressed bytes')
-                elif args.output:
+                    return 0
+                reader = RangeReader(source, index)
+
+                def write_slices(out):
+                    reader.extract(args.offset, args.length, out)
+                    for offset, length in args.also:
+                        reader.extract(offset, length, out)
+
+                if args.output:
                     reject_alias(args.output, args.archive, location)
-                    publish(args.output, lambda out: extract(source, index, args.offset, args.length, out))
+                    publish(args.output, write_slices)
                 else:
                     with tempfile.TemporaryFile() as tmp:
-                        extract(source, index, args.offset, args.length, tmp)
+                        write_slices(tmp)
                         tmp.seek(0)
                         shutil.copyfileobj(tmp, sys.stdout.buffer)
         return 0
