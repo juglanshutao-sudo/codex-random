@@ -15,7 +15,7 @@
     "CLI",
     "quota"
   ],
-  "status": "in_review",
+  "status": "独立评审通过，工作分支",
   "version": "0.3.0",
   "entrypoint": "join_quota.py",
   "references": [
@@ -32,5 +32,9 @@
     "evidence/v2-red.txt",
     "evidence/v2.txt",
     "evidence/v2-review.md"
-  ]
+  ],
+  "review": "evidence/v2-review.md",
+  "core_mechanism": "按复合键分别聚合并精确计算乘积，再用数据库实际连接复核",
+  "run": "python3 join_quota.py --help",
+  "verified_revision": "50e39b3"
 }

@@ -9,4 +9,4 @@
 
 先运行 `python3 -m unittest -v test_join_quota.JoinQuotaTests.test_explicit_key_pair_and_large_field` 观察失败，然后加入修正并复跑所有测试。新用例验证默认上限的报错、显式调高后的成功、字面键对及复合键顺序。见 [修正前](v2-red.txt) 和 [修正后](v2.txt)。
 
-独立复验等待评审者执行。
+独立评审者 `/root/review_p05` 从冻结提交 `50e39b3` 重跑 5 项测试。独立构造 CRLF、BOM、多行表头与记录、131,073 个汉字字段，验证默认上限、提高后的导入、含等号键名和 CLI 混合参数顺序。样例四类连接计数为 6、7、7、8，见证行号左侧 [3, 5]、右侧 [4, 5]，文本与 JSON 一致。V2 的两项问题均关闭，V3 见证行号检查通过。
