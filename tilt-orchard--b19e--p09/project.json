@@ -18,8 +18,8 @@
     "campaign",
     "replay"
   ],
-  "status": "审查中",
-  "version": "V1",
+  "status": "V3 作者复验通过，待独立复核",
+  "version": "V3",
   "demo": "index.html",
   "run": "python -m http.server 8000",
   "research": false,
@@ -28,8 +28,16 @@
     "evidence/v1-browser.txt",
     "evidence/v1-sources.sha256",
     "evidence/desktop-v1.png",
-    "evidence/mobile-v1.png"
+    "evidence/mobile-v1.png",
+    "evidence/v2-regressions.txt",
+    "evidence/v3-engine.txt",
+    "evidence/v3-browser.txt",
+    "evidence/v3-regressions.txt",
+    "evidence/scout-v3.png",
+    "evidence/mobile-320-v3.png",
+    "evidence/v3-sources.sha256"
   ],
   "iterations": "ITERATIONS.md",
-  "v1_source_commit": "96e1fec29886b8e960c2c9623cdaed85fda1edc0"
+  "v1_source_commit": "96e1fec29886b8e960c2c9623cdaed85fda1edc0",
+  "review": "reviews/independent.md"
 }

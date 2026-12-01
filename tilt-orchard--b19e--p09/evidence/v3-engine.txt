@@ -1,0 +1,10 @@
+V0: simultaneous trains harvest in the same tilt; occupied frontier stops followers; no-op, invalid input and post-win routes rejected.
+Windfall Lane | shortest LU | budget 4 | 82 states | 328 oracle transitions | 0 occupancy-dependent tilts on this route
+The Crooked Row | shortest RULD | budget 6 | 117 states | 468 oracle transitions | 0 occupancy-dependent tilts on this route
+Hedgerow Gate | shortest DRUDR | budget 7 | 51 states | 204 oracle transitions | 1 occupancy-dependent tilts on this route
+Plum Crossing | shortest RLULUR | budget 8 | 691 states | 2764 oracle transitions | 2 occupancy-dependent tilts on this route
+Terrace Steps | shortest RURDRURD | budget 10 | 544 states | 2176 oracle transitions | 3 occupancy-dependent tilts on this route
+Switchback Hill | shortest LURDRULDR | budget 10 | 730 states | 2920 oracle transitions | 2 occupancy-dependent tilts on this route
+The Long Acre | shortest URDRULDRDLU | budget 12 | 836 states | 3344 oracle transitions | 2 occupancy-dependent tilts on this route
+Last Light | shortest LULULDLDRUDRU | budget 14 | 758 states | 3032 oracle transitions | 5 occupancy-dependent tilts on this route
+V3: every forecast endpoint and distance agrees with the independent clock, including stationary and harvested fruit.

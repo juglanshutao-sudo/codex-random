@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {directions, parse, replay, solve, tilt, won} from '../engine.mjs';
+import {forecast} from '../scout.mjs';
 import {levels} from '../levels.mjs';
 
 // Independent clocked cellular oracle. All mobile fruit advance exactly one cell
@@ -46,6 +47,14 @@ for (const b of levels) {
     for(const dir of Object.keys(directions)){
       const want=clock(b,queue[i],dir);
       assert.deepEqual(tilt(b,queue[i],dir).next,want, b.name+' '+dir);
+      const preview=forecast(b,queue[i],dir);
+      for(const item of preview.traces){
+        const {id,to,distance,stop}=item;
+        assert.equal(to,want[id]<0?b.goals[id]:want[id]);
+        assert.equal(distance,Math.abs(to%b.width-item.from%b.width)+Math.abs(Math.floor(to/b.width)-Math.floor(item.from/b.width)));
+        assert(stop, 'All predicted stops must have an explanation');
+        if(want[id]<0) assert.equal(stop,'basket');
+      }
       const key=want.join();
       if(!seen.has(key)){seen.add(key);queue.push(want);}
       checked++;
@@ -66,3 +75,5 @@ for (const b of levels) {
   if(levels.indexOf(b)>=2) assert(occupiedStops>0);
   console.log(b.name+' | shortest '+path+' | budget '+b.budget+' | '+seen.size+' states | '+checked+' oracle transitions | '+occupiedStops+' occupancy-dependent tilts on this route');
 }
+
+console.log('V3: every forecast endpoint and distance agrees with the independent clock, including stationary and harvested fruit.');

@@ -12,15 +12,15 @@
 <section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow"><i></i> Harvest puzzles</p><h1>Tilt Orchard</h1><p class="tagline">Tilt the grove. Gather each fruit in its matching basket.</p></div></div></section>
 <div class="wrap game">
 <section class="plot" aria-labelledby="plot-title">
-<div class="plot-title"><div><div id="plot-number" class="eyebrow"></div><h2 id="plot-title"></h2></div><button id="hint" class="textbutton">Get a hint <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 10 7-7M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+<div class="plot-title"><div><div class="plot-meta"><span id="plot-number" class="eyebrow"></span><span id="board-budget"></span></div><h2 id="plot-title"></h2></div><button id="hint" class="textbutton">Get a hint <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 10 7-7M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
 <div id="board" role="img" tabindex="0" aria-describedby="board-details"></div><p class="sr" id="board-details"></p>
-<div class="tools"><button id="undo"><span class="tool-icon" aria-hidden="true">↶</span> Undo</button><button id="restart"><span class="tool-icon" aria-hidden="true">⟳</span> Restart</button><button id="replay"><span class="tool-icon" aria-hidden="true">▷</span> Replay</button></div>
+<div class="tools"><button id="scout" aria-pressed="false">Scout a tilt</button><button id="undo"><span class="tool-icon" aria-hidden="true">↶</span> Undo</button><button id="restart"><span class="tool-icon" aria-hidden="true">⟳</span> Restart</button><button id="replay"><span class="tool-icon" aria-hidden="true">▷</span> Replay</button></div>
 </section>
 <aside class="notes" aria-label="Plot controls">
 <div class="ledger"><h3>Harvest ledger</h3><div class="stats">
 <div><label>Tilts left</label><strong id="left"></strong></div><div><label>Harvested</label><strong id="count"></strong></div><div><label>Par</label><strong id="par"></strong></div></div><div id="harvest-list"></div></div>
 <div class="control"><h3>Tilt the board</h3><p>Use the arrows, WASD, or swipe the board.</p><div class="pad" aria-label="Tilt directions"><button data-dir="U" aria-label="Tilt up">↑</button><button data-dir="L" aria-label="Tilt left">←</button><button data-dir="D" aria-label="Tilt down">↓</button><button data-dir="R" aria-label="Tilt right">→</button></div></div>
-<div class="feedback" id="feedback" aria-live="polite" aria-atomic="true"></div><div id="actions"></div>
+<div class="feedback" id="feedback" aria-live="polite" aria-atomic="true"></div><div id="actions"></div><div id="replay-tools" hidden><button class="light" id="prev-step">Previous</button><button class="light" id="next-step">Next tilt</button><button class="action" id="end-replay">Return to play</button></div>
 </aside></div>
 </main>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
