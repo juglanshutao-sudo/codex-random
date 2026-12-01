@@ -90,6 +90,12 @@ def verify_examples():
     ]:
         report = cli(args, code)
         assert report == json.loads((ROOT / "evidence" / "v1" / (path+".json")).read_text())
+    repeated = cli(["diff", "examples/before.json", "examples/after.json", "Report", "--method",
+                    "render", "--method", "footer", "--method", "render", "--fail-on-change"], 1)
+    assert [item["method"] for item in repeated["dispatch_changes"]] == ["render"]
+    ordered = cli(["inspect", "examples/before.json", "Report", "--method", "footer", "--method",
+                   "render", "--method", "footer"], 0)
+    assert list(ordered["dispatch"]) == ["footer", "render"]
     old = read(ROOT / "examples/before.json")
     new = read(ROOT / "examples/after.json")
     assert describe(old, "Report")["dispatch"]["render"]["calls"] == ["Report", "Stamp", "Preview"]

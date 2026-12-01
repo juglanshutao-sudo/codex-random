@@ -177,6 +177,8 @@ def compare(before, after, name, methods=None):
     old, new = analyze(before, name), analyze(after, name)
     if methods is None:
         methods = sorted(available(before, old) | available(after, new))
+    else:
+        methods = list(dict.fromkeys(methods))
     changed_methods = []
     for method in methods:
         pair = []
