@@ -152,13 +152,30 @@ def coverage(samples, calendar):
     for left,right in zip(endpoints,endpoints[1:]):
         active.difference_update(ends[left])
         active.update(starts[left])
-        span = {"start":label(left,calendar), "end":label(right,calendar),
+        span = {"start":label(left,calendar), "end":label(right,calendar), "duration_us":right-left,
                 "kind": "gap" if not active else "single" if len(active)==1 else "overlap",
                 "sources": sorted(active)}
         if not active:
             span.update(left_sources=sorted(ends[left]), right_sources=sorted(starts[right]))
         spans.append(span)
     return spans
+
+
+def interval_budget(spans):
+    """Exact duration accounting inside the observed envelope of bounded rows."""
+    if not spans:
+        return None
+    totals = defaultdict(int)
+    for span in spans:
+        totals[len(span["sources"])] += span["duration_us"]
+    return {
+        "envelope_us": sum(totals.values()),
+        "gap_us": totals.get(0,0),
+        "union_us": sum(t for k,t in totals.items() if k),
+        "overlap_us": sum(t for k,t in totals.items() if k>1),
+        "redundant_row_us": sum((k-1)*t for k,t in totals.items() if k>1),
+        "by_source_count_us": dict(sorted(totals.items())),
+    }
 
 
 def group_report(calendar, samples, step):
@@ -195,7 +212,7 @@ def group_report(calendar, samples, step):
             if "unexpected_spacing" not in issues:
                 issues.append("unexpected_spacing")
         spacing.append(entry)
-    return {"calendar":calendar,"rows":rows,"coverage":spans,"duplicates":duplicates,
+    return {"calendar":calendar,"rows":rows,"coverage":spans,"interval_budget":interval_budget(spans),"duplicates":duplicates,
             "spacing":spacing,"issues":issues}
 
 
