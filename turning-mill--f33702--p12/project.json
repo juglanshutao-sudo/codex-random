@@ -1,8 +1,19 @@
 {
-  "batch_id":"20261201-f33702","project_id":"20261201-f33702-P12","slot":"P12",
-  "title":"Turning Mill","category":"B","purpose":"玩家布子、移子或转动环轨，制造三连并限制对手机动。",
-  "mechanism":"有限令牌驱动环上双方棋子换位；以新磨取子、保护子、封锁及重复结算。",
-  "path":"turning-mill--f33702--p12","owner":"p12","status":"in_review",
-  "run":"python3 -m http.server 18112 --bind 127.0.0.1","verify":"node tests/core.mjs && python3 tests/browser.py",
-  "demo":"index.html","research":false,"demand":false,"docs":"docs/stages.md"
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P12",
+  "slot": "P12",
+  "title": "Turning Mill",
+  "category": "B",
+  "purpose": "玩家布子、移子或转动环轨，制造三连并限制对手机动。",
+  "mechanism": "有限令牌驱动环上双方棋子换位；以新磨取子、保护子、封锁及重复结算。",
+  "path": "turning-mill--f33702--p12",
+  "owner": "p12",
+  "status": "in_review",
+  "run": "python3 -m http.server 18112 --bind 127.0.0.1",
+  "verify": "node tests/core.mjs && python3 tests/browser.py",
+  "demo": "index.html",
+  "research": false,
+  "demand": false,
+  "docs": "docs/stages.md",
+  "core_mechanism": "有限令牌驱动环上双方棋子换位；以新磨取子、保护子、封锁及重复结算。"
 }
