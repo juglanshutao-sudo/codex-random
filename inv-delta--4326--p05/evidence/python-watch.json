@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "old": {
+    "project": "Python",
+    "version": "3.12",
+    "entries": 16733,
+    "sha256": "8745104c851435ca3dbb6fd47e11f5dfb6361d74500b32c04f3f6b23bc0e4673"
+  },
+  "new": {
+    "project": "Python",
+    "version": "3.13",
+    "entries": 18683,
+    "sha256": "2e3c489c92d5106932cac65ad8dcac47afd35b751be912bc5c0426c63ec3ee60"
+  },
+  "scope": "watch",
+  "fail_on": "loss",
+  "counts": {
+    "removed": 1,
+    "absent": 0,
+    "moved": 2,
+    "added": 1,
+    "unchanged": 0
+  },
+  "blockers": 1,
+  "results": [
+    {
+      "type": "py:function",
+      "name": "abs",
+      "status": "moved",
+      "before": "library/functions.html#abs",
+      "after": "builtins/functions.html#abs",
+      "blocking": false,
+      "same_uri_additions": [],
+      "watches": [
+        {
+          "line": 3,
+          "consumer": "upgrade-checklist:numeric"
+        }
+      ]
+    },
+    {
+      "type": "py:function",
+      "name": "aifc.open",
+      "status": "removed",
+      "before": "library/aifc.html#aifc.open",
+      "after": null,
+      "blocking": true,
+      "same_uri_additions": [],
+      "watches": [
+        {
+          "line": 1,
+          "consumer": "upgrade-checklist:audio"
+        }
+      ]
+    },
+    {
+      "type": "py:function",
+      "name": "copy.replace",
+      "status": "added",
+      "before": null,
+      "after": "library/copy.html#copy.replace",
+      "blocking": false,
+      "same_uri_additions": [],
+      "watches": [
+        {
+          "line": 2,
+          "consumer": "upgrade-checklist:records"
+        }
+      ]
+    },
+    {
+      "type": "py:method",
+      "name": "str.join",
+      "status": "moved",
+      "before": "library/stdtypes.html#str.join",
+      "after": "builtins/stdtypes.html#str.join",
+      "blocking": false,
+      "same_uri_additions": [],
+      "watches": [
+        {
+          "line": 4,
+          "consumer": "upgrade-checklist:strings"
+        }
+      ]
+    }
+  ]
+}

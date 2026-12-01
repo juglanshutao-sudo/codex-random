@@ -210,6 +210,20 @@
     "path": "edit-corridor--c1d9afb7--p04"
   },
   {
+    "title": "影像坐标翻面簿",
+    "summary": "应用 EXIF 八种取向在矩形边界或像素中心上的二面体变换",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "exif-frames--4326--p06/project.json",
+    "source_sha256": "a08b1b337ccceff7c6003b91d648e355cdeb427561ca967693232b60d8445c53",
+    "project_id": "20261201-43268cd3-P06",
+    "version": "V1",
+    "demo": "README.md",
+    "run": "python3 exif_frames.py inspect examples/raw.json --photos examples/photos",
+    "batch_id": "20261201-43268cd3",
+    "path": "exif-frames--4326--p06"
+  },
+  {
     "title": "断层对弈",
     "summary": "分裂棋堆、禁切约束和组合博弈证明性走法",
     "category": "B",
@@ -401,6 +415,20 @@
     "path": "ink-neighbor--a93e6c--p12"
   },
   {
+    "title": "断续需求试验场",
+    "summary": "无前视滚动回测 Croston、SBA 与基线，区分稳态和变点",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "intermittent-desk--4326--p03/project.json",
+    "source_sha256": "cef57f7bae375c8bf4eee37b256210e8d460ae04c8314f4a5a5d0f096a2e9087",
+    "project_id": "20261201-43268cd3-P03",
+    "version": "V1",
+    "demo": "README.md",
+    "run": "python3 -B desk.py benchmark --out reproduced",
+    "batch_id": "20261201-43268cd3",
+    "path": "intermittent-desk--4326--p03"
+  },
+  {
     "title": "Interval Forge",
     "summary": "活动区间扫描与按起点二分的索引基线，独立暴力对账",
     "category": "G",
@@ -413,6 +441,20 @@
     "demo": "evidence/study.json",
     "batch_id": "20261201-a93e6c",
     "path": "interval-forge--a93e6c--p01"
+  },
+  {
+    "title": "文档失链预检",
+    "summary": "按域、角色和限定名解析 Sphinx inventory v2 的压缩记录，计算缺失和目标 URI 迁移",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "inv-delta--4326--p05/project.json",
+    "source_sha256": "f9fccb99cbb68b547f9a7131cc152e8635e6962f7e4c0bfc8d489a5b52eb22bb",
+    "project_id": "20261201-43268cd3-P05",
+    "version": "V1",
+    "demo": "evidence/harbor-watch.json",
+    "run": "python3 inv_delta.py examples/old.inv examples/new.inv --watch examples/watch.tsv",
+    "batch_id": "20261201-43268cd3",
+    "path": "inv-delta--4326--p05"
   },
   {
     "title": "梭间 · 纹样反推工作台",
@@ -600,6 +642,20 @@
     "path": "night-yard"
   },
   {
+    "title": "插值节点席",
+    "summary": "重心多项式插值的等距与 Chebyshev–Lobatto 节点，区分函数逼近和数据扰动放大",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "node-verdict--4326--p01/project.json",
+    "source_sha256": "6ea312daa4f04f76ddd7276d7dccc230f232d9950f3a4d4cab1afef1e38f62fe",
+    "project_id": "20261201-43268cd3-P01",
+    "version": "V1",
+    "demo": "comparison.png",
+    "run": "python3 experiment.py reproduced",
+    "batch_id": "20261201-43268cd3",
+    "path": "node-verdict--4326--p01"
+  },
+  {
     "title": "北岔调车场 · North Siding",
     "summary": "一台机车，三条尽头线，八节货车。你值守北岔站的六个货运班次，要用有限的线长，把每班要发的车厢排进 A 道。玩法取材于经典的 Inglenook Sidings 调车谜题。",
     "category": "历史",
@@ -697,6 +753,20 @@
     "project_id": "20261201-33bd978d-P06",
     "batch_id": "20261201-33bd978d",
     "path": "po-release-delta--33bd978d--p06"
+  },
+  {
+    "title": "残差之外",
+    "summary": "制造解和独立离散谱解对照 Jacobi 与松弛扫掠",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "poisson-bench--4326--p02/project.json",
+    "source_sha256": "9af35b7aba3a81676d9aa9dabca41bbc07618bb41a221a44e5d1fcf4fc214342",
+    "project_id": "20261201-43268cd3-P02",
+    "version": "V1",
+    "demo": "README.md",
+    "run": "node bench.mjs suite --format checks",
+    "batch_id": "20261201-43268cd3",
+    "path": "poisson-bench--4326--p02"
   },
   {
     "title": "偏光室 · Polar Room",
@@ -1180,6 +1250,20 @@
     "project_id": "20261201-33bd978d-P08",
     "batch_id": "20261201-33bd978d",
     "path": "tray-survey--33bd978d--p08"
+  },
+  {
+    "title": "软判格路",
+    "summary": "同一卷积编码噪声帧软硬 Viterbi 与小块最大似然核对",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "trellis-margin--4326--p04/project.json",
+    "source_sha256": "a171301df0393ad408d552f80bda0c2273f09b686285329da19e7a27c39b8d91",
+    "project_id": "20261201-43268cd3-P04",
+    "version": "V1",
+    "demo": "README.md",
+    "run": "python3 experiment.py replay 2 41 14",
+    "batch_id": "20261201-43268cd3",
+    "path": "trellis-margin--4326--p04"
   },
   {
     "title": "Type Tide",

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P02",
+  "slot": "P02",
+  "category": "F",
+  "owner": "/root/p02",
+  "project_path": "poisson-bench--4326--p02",
+  "title": "残差之外",
+  "purpose": "数值工程学习者",
+  "main_user_action": "选择矩形网格复现求解并比较离散与代数误差",
+  "core_mechanism": "制造解和独立离散谱解对照 Jacobi 与松弛扫掠",
+  "keywords": [
+    "泊松方程",
+    "残差",
+    "网格收敛"
+  ],
+  "version": "V1",
+  "status": "独立审查中",
+  "run": "node bench.mjs suite --format checks",
+  "demo": "README.md",
+  "verified_code": "a2e229da7166c0416aa92012b2e79c8ab7234469",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/checks.json",
+    "evidence/runs.csv"
+  ],
+  "exploration": true,
+  "demand_evidence": null,
+  "independent_reviews": []
+}
