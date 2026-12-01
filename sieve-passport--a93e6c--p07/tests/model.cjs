@@ -82,3 +82,31 @@ test('V3 exact tare arithmetic, rejection of negative or conflicting measurement
   assert.throws(()=>S.report({...a,pan_g:19}),/不一致/);
   assert.throws(()=>S.report({...a,sieves:[{mm:1,retained_g:80,weighing:{tare_g:10,gross_g:89}}]}),/不一致/);
 });
+test('V3.1 top-level metadata round trips independently of the regenerated report fields',()=>{
+  const doc={...S.report(flat),lab_record_id:'LAB-712',attachments:{ids:['测-1']},result:{status:'stale'}};
+  Object.defineProperty(doc,'__proto__',{value:{literal:'kept as data'},enumerable:true});
+  doc.constructor={lot:'C9'};
+  const edited=S.readReport(doc);
+  edited.target_pct=35;
+  doc.attachments.ids[0]='altered after import';
+  const exported=S.report(edited);
+  assert.equal(exported.lab_record_id,'LAB-712');
+  assert.deepEqual(exported.attachments.ids,['测-1']);
+  assert.equal(exported.result.status,'within_tolerance');
+  assert.equal(exported.input.target_pct,35);
+  assert.ok(exported.result.percentiles.some(q=>q.percent===35));
+  assert.deepEqual(exported.__proto__,{literal:'kept as data'});
+  assert.deepEqual(exported.constructor,{lot:'C9'});
+  assert.equal(Object.getPrototypeOf(exported),Object.prototype);
+  exported.attachments.ids[0]='mutated export';
+  const again=JSON.parse(S.serialize(S.readReport(JSON.parse(S.serialize(edited)))));
+  assert.deepEqual(again.attachments.ids,['测-1']);
+  assert.equal(again.lab_record_id,'LAB-712');
+  assert.equal(Object.hasOwn(S.report(flat),'lab_record_id'),false);
+});
+test('V3.1 report-level and input-level metadata share the 1 MiB cap',()=>{
+  const doc={format:'sieve-passport/1',input:{...flat,note:'a'.repeat(540000)},extra:'粒'.repeat(180000)};
+  assert.throws(()=>S.readReport(doc),/1 MiB/);
+  const small=S.readReport({...doc,extra:'粒'.repeat(150000)});
+  assert.equal(JSON.parse(S.serialize(small)).extra.length,150000);
+});

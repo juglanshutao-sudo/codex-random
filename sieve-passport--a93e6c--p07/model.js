@@ -3,6 +3,9 @@ const Sieve = (() => {
   const scale = 1000000n;
   const maxFileBytes = 2 * 1024 * 1024;
   const metadataBudget = 1024 * 1024;
+  // Keep envelope fields separate from editable sample fields without changing
+  // the existing readReport -> edit input -> serialize API.
+  const envelopeMetadata = new WeakMap();
   function target(value) {
     const p = units(read(value, "目标分位", 100));
     if (p <= 0 || p >= 100) throw Error("目标分位需在 0 与 100 之间。");
@@ -101,8 +104,8 @@ const Sieve = (() => {
     if (!extras.length) return 0;
     return new TextEncoder().encode(JSON.stringify(Object.fromEntries(extras))).length;
   }
-  function canonicalInput(s, r) {
-    let bytes = extraBytes(s, inputKeys);
+  function canonicalInput(s, r, envelope) {
+    let bytes = extraBytes(s, inputKeys) + extraBytes(envelope, []);
     function canonicalPair(pair) {
       bytes += extraBytes(pair, ["tare_g", "gross_g"]);
       return {...pair, tare_g:Number(pair.tare_g), gross_g:Number(pair.gross_g)};
@@ -121,7 +124,8 @@ const Sieve = (() => {
   }
   function report(s) {
     const result = analyze(s);
-    return {format:"sieve-passport/1", input:canonicalInput(s,result), result};
+    const envelope = envelopeMetadata.get(s) ?? {};
+    return {...structuredClone(envelope), format:"sieve-passport/1", input:canonicalInput(s,result,envelope), result};
   }
   function serialize(s) {
     const text = JSON.stringify(report(s))+"\n";
@@ -130,7 +134,12 @@ const Sieve = (() => {
   }
   function readReport(doc) {
     if (doc?.format !== "sieve-passport/1") throw Error("记录格式须为 sieve-passport/1。");
-    return report(doc.input).input;
+    const {format, input, result, ...envelope} = doc;
+    const sample = canonicalInput(input, analyze(input), envelope);
+    // Object rest and spread preserve own JSON keys such as "__proto__" as data.
+    // Cloning isolates both the imported file and each subsequent exported copy.
+    envelopeMetadata.set(sample, structuredClone(envelope));
+    return sample;
   }
   return {analyze,report,readReport,serialize,maxFileBytes,target,netWeighing};
 })();

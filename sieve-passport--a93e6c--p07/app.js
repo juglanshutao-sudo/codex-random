@@ -37,7 +37,7 @@ function buildStack(){
   $("count").textContent=sample.sieves.length+" 层 + 底盘"; syncVessels();
 }
 function useSample(s){
-  sample=structuredClone(s); dirty=false; lastField=null;
+  sample=s; dirty=false; lastField=null;
   inputKeys.forEach(k=>$(k).value=sample[k]);
   $("vessel").replaceChildren();
   buildStack(); setView("weigh",false); calculate();
@@ -224,7 +224,7 @@ $("examples").onchange=e=>{
     const next={name:"",initial_g:"",pan_g:"",target_pct:50,tolerance_pct:sample.tolerance_pct,
       sieves:sample.sieves.map(r=>({mm:r.mm,retained_g:""}))};
     useSample(next);$("name").focus();say("已沿用筛孔，新样品质量待填写。");
-  }else{useSample(SAMPLES[Number(choice)]);say("已载入参考样表。");}
+  }else{useSample(structuredClone(SAMPLES[Number(choice)]));say("已载入参考样表。");}
 };
 $("open").onclick=()=>$("file").click();
 $("file").onchange=async e=>{
@@ -240,4 +240,4 @@ $("save").onclick=()=>{
   link.download=(sample.name.replace(/[^\p{L}\p{N}._-]+/gu,"-")||"sample")+".sieve.json";link.click();dirty=false;
   setTimeout(()=>URL.revokeObjectURL(url),1000);say("报告已生成，包含原始称量、闭合结果和分位依据。");
 };
-useSample(SAMPLES[0]); new ResizeObserver(plot).observe($("plot"));
+useSample(structuredClone(SAMPLES[0])); new ResizeObserver(plot).observe($("plot"));

@@ -9,7 +9,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "evidence" / "v3"
+OUT = Path(os.getenv("SIEVE_EVIDENCE_DIR", ROOT / "evidence" / "v3"))
 OUT.mkdir(exist_ok=True)
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -170,6 +170,45 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT)
     assert json.loads(out.read_bytes())["input"]["lab_note"] == stress["lab_note"]
     assert page.locator("#name").input_value()=="岩"*160
     print(f"128 sieves + tare/gross pairs + 349500 UTF-8 metadata characters: reopened {out.stat().st_size} bytes")
+    # Top-level extensions belong to this imported file, separate from input/result.
+    envelope = {"format":"sieve-passport/1", "input":{**base["input"],"name":"V3.1 顶层记录","lab_note":"内层备注"},
+        "result":{"status":"old false result"}, "lab_record_id":"LAB-712",
+        "routing":{"labels":["东区",4]}, "__proto__":{"marker":"opaque"}, "constructor":{"batch":"X"}}
+    source = Path(tmp)/"envelope.sieve.json"
+    source.write_text(json.dumps(envelope,ensure_ascii=False))
+    before = source.read_bytes()
+    page.locator("#file").set_input_files(source)
+    page.wait_for_function("document.getElementById('name').value === 'V3.1 顶层记录'")
+    page.get_by_label("底盘净质量 g").fill("22")
+    with page.expect_download() as dl:
+        page.locator("#save").click()
+    rewritten = Path(tmp)/"envelope-checked.sieve.json"
+    dl.value.save_as(rewritten)
+    document = json.loads(rewritten.read_bytes())
+    for key in ("lab_record_id","routing","__proto__","constructor"):
+        assert document[key]==envelope[key],key
+    assert document["input"]["pan_g"]==22 and document["result"]["status"]=="review_required"
+    assert source.read_bytes()==before and not page.evaluate("Object.hasOwn(Object.prototype,'marker')")
+    page.reload()
+    page.locator("#file").set_input_files(rewritten)
+    page.wait_for_selector("#notice:has-text('已导入')")
+    too_large={**envelope,"lab_note":"A"*550000,"input":{**envelope["input"],"note":"B"*550000}}
+    page.locator("#file").set_input_files({"name":"over.json","mimeType":"application/json",
+        "buffer":json.dumps(too_large).encode()})
+    page.wait_for_selector("#notice:has-text('1 MiB')")
+    assert page.get_by_label("底盘净质量 g").input_value()=="22"
+    with page.expect_download() as dl:
+        page.locator("#save").click()
+    unchanged=Path(tmp)/"unchanged.sieve.json"
+    dl.value.save_as(unchanged)
+    assert json.loads(unchanged.read_bytes())==document
+    page.get_by_label("载入参考样表").select_option("0")
+    with page.expect_download() as dl:
+        page.locator("#save").click()
+    fresh=Path(tmp)/"fresh.sieve.json"
+    dl.value.save_as(fresh)
+    assert set(json.loads(fresh.read_bytes()))=={"format","input","result"}
+    print("V3.1: LAB-712, nested routing, __proto__ and constructor survived download/reopen; stale result recomputed; 1 MiB combined limit protected active sheet; no metadata carried into new sample")
     assert not errors, errors
     print("V3: gross/tare sieve and pan round trip; manual change clears evidence; bracket jump returns exact focused row; protected new sheet; 390px has no overflow or page exceptions")
     browser.close()
