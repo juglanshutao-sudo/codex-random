@@ -53,3 +53,11 @@ Archivematica 1.18 的操作手册要求工作人员按转入材料在 Transfer 
 在 Linux 与 CPython 3.12.14 上实测，只依赖 Python 标准库。固定样本的初次摘要由 GNU coreutils 的 sha256sum 和 sha512sum 从文件字节独立产生。两个目录及其清单均已提交，复验不会重写或重新签署样本。[测试入口](verify.py) · [阶段记录](evidence/stages.md) · [原始测试输出](evidence/verification.txt)
 
 本目录的原创程序、教学馆藏数据、测试和文字使用 MIT 许可。三个对照项目、规范及外部文档沿用各自许可，本目录仅提供链接和概述。[MIT 许可证](LICENSE)
+
+## 跨工具复核一件真实馆藏图像
+
+V2 修复不区分大小写的 Payload-Oxum 重复声明，报告保留首次与重复声明的行号，即使两值都正确也会暂缓接收。可重复的普通标识符仍按规范读取。
+
+V3 用国会图书馆的 bagit-python 在此环境中从其测试集的真实公有领域图像制作了双摘要包，并用该实现重新验证。执行 `python3 witness.py fixtures/loc-reference --checks` 得到包括通过项目在内的逐项回执，可根据行号找回每条声明和实测摘要。回执只列确实计算的摘要，漏列和缺件保存在 findings 中。项目自带核验再逐条独立计算各文件摘要。[原始图像与公有领域标记](https://github.com/LibraryOfCongress/bagit-python/tree/4bd2713cedbe1f8e634567c20ef0dded9622011d/test-data) · [馆藏原件](https://www.flickr.com/photos/library_of_congress/2478433644/) · [回执](evidence/loc-checks.json) · [参照运行记录](evidence/reference-interop.txt)
+
+此图像依上游标注为公有领域。参照实现不属于工具运行依赖。用上游提交 4bd2713c 安装 bagit，再运行 `python3 evidence/reference-check.py verify fixtures/loc-reference` 可复验。create 操作仅适用于新建的专用目录，会将其原有内容转换成包。

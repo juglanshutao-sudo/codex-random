@@ -86,8 +86,9 @@ def decoded_path(raw):
 
 
 class Audit:
-    def __init__(self, tree):
+    def __init__(self, tree, include_checks=False):
         self.tree = tree
+        self.checks = [] if include_checks else None
         self.findings = []
         self.count = 0
         self.records = 0
@@ -186,9 +187,16 @@ class Audit:
             fields.append((key, [value[1:]], number))
             previous = key
         actual = f"{self.summary['payload_bytes']}.{len(self.payload)}"
+        first_oxum = None
         for key, fragments, number in fields:
             value = "".join(fragments)
-            if key.casefold() == "payload-oxum" and value != actual:
+            if key.casefold() != "payload-oxum":
+                continue
+            if first_oxum is not None:
+                self.issue("duplicate-oxum", "bag-info.txt", line=number, first_line=first_oxum)
+            else:
+                first_oxum = number
+            if value != actual:
                 self.issue("oxum-mismatch", "bag-info.txt", expected=value, actual=actual, line=number)
 
     def run(self):
@@ -236,6 +244,10 @@ class Audit:
             self.summary["bytes_hashed"] += read
             for algo, (expected, manifest, line) in rows.items():
                 actual = hashes[algo].hexdigest()
+                if self.checks is not None:
+                    self.checks.append(dict(path=path, algorithm=algo, manifest=manifest,
+                                            line=line, expected=expected, actual=actual,
+                                            matched=actual == expected))
                 if actual != expected:
                     self.issue("digest-mismatch", path, manifest=manifest, line=line,
                                algorithm=algo, expected=expected, actual=actual)
@@ -243,13 +255,16 @@ class Audit:
                     self.summary["checks_matched"] += 1
 
     def report(self):
-        return dict(profile="bag-witness/local-1.0", accepted=self.count == 0, summary=self.summary,
+        report = dict(profile="bag-witness/local-1.0", accepted=self.count == 0, summary=self.summary,
                     manifests=self.manifests, finding_count=self.count, findings=self.findings,
                     omitted_findings=self.count - len(self.findings))
+        if self.checks is not None:
+            report["checks"] = self.checks
+        return report
 
 
-def inspect(directory):
-    audit = Audit(None)
+def inspect(directory, include_checks=False):
+    audit = Audit(None, include_checks)
     try:
         fd = os.open(directory, DIR_FLAGS)
         try:
@@ -268,9 +283,10 @@ def main():
     parser = argparse.ArgumentParser(description="核对已解包的 BagIt 1.0 交接目录。")
     parser.add_argument("bag", help="含 bagit.txt 的目录")
     parser.add_argument("--json", action="store_true", help="输出 JSON 验收记录")
+    parser.add_argument("--checks", action="store_true", help="输出 JSON，并逐条保存已执行摘要的清单行、声明值与实测值")
     args = parser.parse_args()
-    report = inspect(args.bag)
-    if args.json:
+    report = inspect(args.bag, include_checks=args.checks)
+    if args.json or args.checks:
         print(json.dumps(report, ensure_ascii=True, indent=2))
     else:
         print("验收通过" if report["accepted"] else "暂缓接收")
@@ -280,7 +296,7 @@ def main():
         for item in report["findings"]:
             labels = {"digest-mismatch": "摘要不符", "file-missing": "文件缺失",
                       "unlisted-payload": "清单漏列载荷", "unlisted-manifest": "标签清单漏列载荷清单",
-                      "duplicate-path": "路径重复", "oxum-mismatch": "载荷总量不符"}
+                      "duplicate-oxum": "载荷总量重复声明", "duplicate-path": "路径重复", "oxum-mismatch": "载荷总量不符"}
             where = json.dumps(item["path"], ensure_ascii=False)
             source = item.get("manifest", "")
             if "line" in item:

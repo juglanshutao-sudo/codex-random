@@ -45,6 +45,17 @@ def cases():
         assert got == json.loads((ROOT / "evidence" / (report + ".json")).read_text())
         print(name, "accepted=" + str(got["accepted"]), "findings=" + str(got["finding_count"]))
 
+    external = ROOT / "fixtures/loc-reference"
+    proc = subprocess.run([sys.executable, str(CLI), str(external), "--checks"],
+                          check=True, capture_output=True, text=True)
+    receipt = json.loads(proc.stdout)
+    assert receipt == json.loads((ROOT/"evidence/loc-checks.json").read_text())
+    assert receipt["checks"] and all(c["matched"] for c in receipt["checks"])
+    for c in receipt["checks"]:
+        measured = hashlib.new(c["algorithm"], (external/c["path"]).read_bytes()).hexdigest()
+        assert measured == c["actual"] == c["expected"]
+    print("LOC bagit-python folio, per-check ledger and independent digest recomputation: PASS")
+
     def check(label, make, expect=None):
         with tempfile.TemporaryDirectory() as tmp:
             bag = Path(tmp)
@@ -82,6 +93,13 @@ def cases():
     check("declaration missing", lambda b,m: (b/"bagit.txt").unlink(), {"required-file"})
     check("bad metadata", lambda b,m: (b/"bag-info.txt").write_text("orphan\n"), {"metadata-syntax"})
     check("oxum discrepancy", lambda b,m: (b/"bag-info.txt").write_text("Payload-Oxum: 0.0\n"), {"oxum-mismatch"})
+    def repeated_info(bag, manifest):
+        files = [f for f in (bag/"data").rglob("*") if f.is_file()]
+        actual = f"{sum(f.stat().st_size for f in files)}.{len(files)}"
+        (bag/"bag-info.txt").write_text(f"Payload-Oxum: {actual}\npAYLOAD-oXUM: {actual}\n")
+    check("duplicate mixed-case identical oxum", repeated_info, {"duplicate-oxum"})
+    check("permitted repeated external identifiers",
+          lambda b,m: (b/"bag-info.txt").write_text("External-Identifier: A\nExternal-Identifier: B\n"))
     check("symlinked directory", lambda b,m: (b/"data/link").symlink_to(b.parent), {"nonregular-entry"})
     check("named pipe", lambda b,m: os.mkfifo(b/"data/pipe"), {"nonregular-entry"})
     def long_tag(bag, manifest):
