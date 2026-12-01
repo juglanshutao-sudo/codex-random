@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-13021313-P07",
+  "batch_id": "20261201-13021313",
+  "title": "灯光走谱 · Cuefade",
+  "category": "D",
+  "purpose": "Rehearse a stage lighting cue stack offline and inspect DMX values and call provenance.",
+  "core_mechanism": "Sparse channel tracking with exact rational handoff at interrupted fades, then sampled DMX readback.",
+  "status": "v1-review",
+  "version": "1.0",
+  "keywords": ["lighting", "DMX", "cue stack", "move fade", "theatre"],
+  "directory": "cuefade--13021313--p07",
+  "run": "cuefade.py",
+  "demo": "examples/last-ferry.json"
+}
