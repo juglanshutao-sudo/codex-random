@@ -4,8 +4,8 @@
 
 ## 视觉与交互作品（6）
 
-- [颗粒标本音乐馆](../../grain-museum--33bd978d--p16/) · 已登记，待开发波次。逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱
-- [生长版画](../../growth-press--33bd978d--p10/) · 已登记，待开发波次。受自间斥力、边长重采样与边界约束驱动的封闭曲线
+- [颗粒标本音乐馆](../../grain-museum--33bd978d--p16/) · 研发与独立审查通过。逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱 [体验](../../grain-museum--33bd978d--p16/work/after-closing/mosaic.wav) [审查](../../grain-museum--33bd978d--p16/reviews/README.md)
+- [生长版画](../../growth-press--33bd978d--p10/) · 研发与独立审查通过。受自间斥力、边长重采样与边界约束驱动的封闭曲线 [体验](../../growth-press--33bd978d--p10/examples/proof.png) [审查](../../growth-press--33bd978d--p10/reviews/README.md)
 - [窗后城](../../night-facades--8fd9--p11/) · registered。种子形态语法划分建筑立面，逐户规则控制跨时段灯窗
 - [波光灯室 · Ripple Lantern](../../ripple-lantern--a9f31e--p16/) · 已登记。根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理
 - [Type Tide](../../type-tide--a93e6c--p15/) · 已登记，研发中。字形遮罩、排版运动与逐镜连续时间合成
@@ -24,7 +24,7 @@
 
 ## 实用独立软件（24）
 
-- [录音场次切片](../../bwf-slice--33bd978d--p15/) · 已登记，待开发波次。RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移
+- [录音场次切片](../../bwf-slice--33bd978d--p15/) · 研发与独立审查通过。RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移 [体验](../../bwf-slice--33bd978d--p15/examples/foley-reel.wav) [审查](../../bwf-slice--33bd978d--p15/reviews/README.md)
 - [Calendar Fold](../../calendar-fold--a93e6c--p06/) · 独立评审中。用时区规则进行双向映射、区间扫描和确定实例导出 [体验](../../calendar-fold--a93e6c--p06/evidence/stages.md)
 - [卷页编目](../../canvas-folio--8fd9--p06/) · in_review。映射页序及语言标签至 IIIF Presentation 3 画布与补充标注
 - [CF Lens](../../cf-lens--a93e6c--p08/) · 独立评审中。按CF约定在存储域判断缺失/有效范围，再应用缩放偏移 [体验](../../cf-lens--a93e6c--p08/evidence/v1-acceptance.txt)
@@ -46,7 +46,7 @@
 - [同期录音 · Splicemark](../../splicemark-bwf--c1d9afb7--p06/) · 独立审查中。解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道 [体验](../../splicemark-bwf--c1d9afb7--p06/demo/overlap/audition.wav)
 - [暗房试条账](../../stopstrip-ledger--2791--p05/) · 独立审查中。几何挡位量化到秒表刻度，以真实遮盖序列积分纸区剂量 [体验](../../stopstrip-ledger--2791--p05/examples/thirds.svg)
 - [翻译记忆检索 · TM Concord](../../tm-concord--a9f31e--p06/) · 在研。TMX 混合内容的源目标配对与语言方向、精确词短语/模糊检索、来源定位
-- [打印盘坐标核对](../../tray-survey--33bd978d--p08/) · 已登记，待开发波次。复合对象与仿射坐标逐层合成，按文件单位换算，计算精确实例空间极值与见证顶点
+- [打印盘坐标核对](../../tray-survey--33bd978d--p08/) · 研发与独立审查通过。复合对象与仿射坐标逐层合成，按文件单位换算，计算精确实例空间极值与见证顶点 [体验](../../tray-survey--33bd978d--p08/samples/wedge-report.json) [审查](../../tray-survey--33bd978d--p08/reviews/README.md)
 - [Variant Folio · 见证读本与校勘表](../../variant-folio--a9f31e--p07/) · V1 冻结待审。解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本 [体验](../../variant-folio--a9f31e--p07/evidence/chaucer.tsv)
 
 ## 创作工具（5）
@@ -60,7 +60,7 @@
 ## AI 工作流（4）
 
 - [Ink Neighbor](../../ink-neighbor--a93e6c--p12/) · 已登记，研发中。训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验
-- [名录对簿](../../match-folio--33bd978d--p12/) · 开发中。从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定
+- [名录对簿](../../match-folio--33bd978d--p12/) · 研发与独立审查通过。从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定 [体验](../../match-folio--33bd978d--p12/evidence/sample-history.csv) [审查](../../match-folio--33bd978d--p12/reviews/README.md)
 - [书架邻居 · Shelf Neighbor](../../shelf-neighbor--a9f31e--p11/) · 已登记。物品共现的收缩余弦邻居模型与贡献账目、冷启动回退、时间切分
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · registered。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练
 
@@ -104,7 +104,7 @@
 - [条带复原 · Stripe Salvage](../../stripe-salvage--a9f31e--p13/) · 已登记。GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组
 - [变迁可达簿](../../token-reach--8fd9--p13/) · registered。逐步使能判定、可达标识 BFS 与可回放反例
 - [Unit Forge](../../unit-forge--a93e6c--p13/) · 已登记，研发中。源码位置解析、量纲运算和绝对温度/温差类型语义
-- [迟到事件工坊](../../watermark-works--33bd978d--p11/) · 已登记，待开发波次。显式水位与允许延迟、窗口重发、迟到旁路和可重放快照
+- [迟到事件工坊](../../watermark-works--33bd978d--p11/) · 研发与独立审查通过。显式水位与允许延迟、窗口重发、迟到旁路和可重放快照 [体验](../../watermark-works--33bd978d--p11/examples/turnstiles.jsonl) [审查](../../watermark-works--33bd978d--p11/reviews/README.md)
 
 ## 历史（63）
 
