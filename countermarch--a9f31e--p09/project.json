@@ -19,7 +19,7 @@
   "research": false,
   "demand": false,
   "release_candidate": "85c5e4f96390daed68d50df5704af4ac8e247f0e",
-  "run": "python -m http.server 3000，访问目录中的 index.html",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
   "iteration_record": "ITERATIONS.md",
   "review": "docs/review.md",
