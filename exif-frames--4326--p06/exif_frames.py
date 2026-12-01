@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -133,6 +134,34 @@ def read_manifest(document):
     return result
 
 
+def map_mask(mask, frame):
+    """Transform a COCO uncompressed column-major RLE without changing its labels."""
+    check(mask.get("size") == [frame.height, frame.width], "RLE dimensions disagree with source frame")
+    counts = mask.get("counts")
+    check(isinstance(counts, list) and all(integer(n) and n >= 0 for n in counts),
+          "expected uncompressed RLE with nonnegative integer counts")
+    total = frame.width * frame.height
+    check(sum(counts) == total, "RLE counts do not cover exactly the source raster")
+    check(total <= 32_000_000, "RLE mask exceeds 32 million pixel limit")
+    flat = bytearray(total)
+    start = 0
+    for index, count in enumerate(counts):
+        if index % 2:
+            flat[start:start + count] = bytes([1]) * count
+        start += count
+    transpose = Image.Transpose
+    raster = Image.frombytes("L", (frame.height, frame.width), bytes(flat)).transpose(transpose.TRANSPOSE)
+    transforms = (None, transpose.FLIP_LEFT_RIGHT, transpose.ROTATE_180, transpose.FLIP_TOP_BOTTOM,
+                  transpose.TRANSPOSE, transpose.ROTATE_270, transpose.TRANSVERSE, transpose.ROTATE_90)
+    move = transforms[frame.orientation - 1]
+    if move is not None:
+        raster = raster.transpose(move)
+    packed = raster.transpose(transpose.TRANSPOSE).tobytes()
+    encoded = [0] if packed[0] else []
+    encoded.extend(match.end() - match.start() for match in re.finditer(rb"\x00+|\x01+", packed))
+    return {"size": [raster.height, raster.width], "counts": encoded}
+
+
 def map_shapes(annotation, frame):
     present = any(key in annotation for key in ("bbox", "keypoints", "segmentation"))
     check(present, "expected bbox, keypoints or polygon segmentation")
@@ -151,7 +180,10 @@ def map_shapes(annotation, frame):
                 check((x, y) == (0, 0), "unlabeled keypoint requires 0,0,0")
     if "segmentation" in annotation:
         contours = annotation["segmentation"]
-        check(isinstance(contours, list), "RLE masks are unsupported; expected polygon list")
+        if isinstance(contours, dict):
+            annotation["segmentation"] = map_mask(contours, frame)
+            return
+        check(isinstance(contours, list), "expected polygon list or uncompressed RLE mask")
         for contour in contours:
             check(isinstance(contour, list) and len(contour) >= 6 and len(contour) % 2 == 0,
                   "polygon requires at least three XY pairs")
