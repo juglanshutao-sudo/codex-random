@@ -1,0 +1,41 @@
+{
+  "premise": [
+    "even"
+  ],
+  "conclusion": [
+    "multiple4"
+  ],
+  "holds": false,
+  "vacuous": false,
+  "support": [
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12"
+  ],
+  "premise_closure": [
+    "even"
+  ],
+  "counterexamples": [
+    {
+      "object": "2",
+      "missing": [
+        "multiple4"
+      ]
+    },
+    {
+      "object": "6",
+      "missing": [
+        "multiple4"
+      ]
+    },
+    {
+      "object": "10",
+      "missing": [
+        "multiple4"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 """Frozen workloads, exhaustive comparison and repeatable experiment report."""
 from collections import Counter
-from dataclasses import asdict
 import hashlib
 import json
 import random
@@ -34,21 +33,22 @@ def workload(kind: str, size: int, seed: int) -> tuple[list[Row], list[Row]]:
     return tables[0], tables[1]
 
 
-def compare(left: list[Row], right: list[Row]) -> dict:
+def compare(left: list[Row], right: list[Row], plans=PLANS) -> dict:
     reference = Counter(oracle(left, right))
     digest = hashlib.sha256()
     for pair, multiplicity in sorted(reference.items()):
         digest.update(json.dumps([list(pair), multiplicity], ensure_ascii=True).encode("ascii"))
         digest.update(b"\n")
     results = {}
-    for name, plan in PLANS.items():
+    for name in plans:
+        plan = PLANS[name]
         metrics = Metrics()
         observed = Counter(plan(left, right, metrics))
         if observed != reference:
             missing = next(iter(reference - observed), None)
             extra = next(iter(observed - reference), None)
             raise ValueError(f"{name} differs from oracle: missing {missing}, extra {extra}")
-        results[name] = asdict(metrics)
+        results[name] = metrics.report(name)
     return {"left_rows": len(left), "right_rows": len(right), "matches": reference.total(),
             "oracle_sha256": digest.hexdigest(), "plans": results}
 
@@ -58,7 +58,7 @@ def run_study() -> dict:
     for seed in (7, 19, 43):
         observations = {}
         for kind in ("sparse", "dense", "tails", "clusters"):
-            result = compare(*workload(kind, 256, seed))
+            result = compare(*workload(kind, 256, seed), plans=("index", "sweep"))
             observations[kind] = result
             runs.append({"distribution": kind, "seed": seed, **result})
         sparse = observations["sparse"]["plans"]

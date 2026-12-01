@@ -1,0 +1,73 @@
+{
+  "grid": [
+    360,
+    240
+  ],
+  "densities": {
+    "reference_fixed": 8,
+    "legacy_fixed": 2,
+    "adaptive": 2
+  },
+  "records": [
+    {
+      "scenario": "estuary",
+      "before": {
+        "mean_absolute": 0.024980051925080328,
+        "rms": 0.03626215117781261,
+        "peak_absolute": 0.3530147075653076,
+        "mean_flux": 0.9999999988150968
+      },
+      "after": {
+        "mean_absolute": 0.005666583438869566,
+        "rms": 0.00948710715967691,
+        "peak_absolute": 0.13214826583862305,
+        "mean_flux": 0.9999999997165503
+      },
+      "milliseconds": {
+        "reference": 126,
+        "fixed": 10,
+        "adaptive": 25
+      }
+    },
+    {
+      "scenario": "blue-four",
+      "before": {
+        "mean_absolute": 0.02119138478966542,
+        "rms": 0.030604716154153788,
+        "peak_absolute": 0.2525162696838379,
+        "mean_flux": 0.9999999985541109
+      },
+      "after": {
+        "mean_absolute": 0.006241568279521608,
+        "rms": 0.010091347462183365,
+        "peak_absolute": 0.14056015014648438,
+        "mean_flux": 0.9999999998244284
+      },
+      "milliseconds": {
+        "reference": 104,
+        "fixed": 9,
+        "adaptive": 24
+      }
+    },
+    {
+      "scenario": "oblique",
+      "before": {
+        "mean_absolute": 0.07400617701471665,
+        "rms": 0.10554870097619388,
+        "peak_absolute": 1.2397496700286865,
+        "mean_flux": 1.0000000001585811
+      },
+      "after": {
+        "mean_absolute": 0.005398321520683735,
+        "rms": 0.008140423042582416,
+        "peak_absolute": 0.10652923583984375,
+        "mean_flux": 1.0000000011412151
+      },
+      "milliseconds": {
+        "reference": 108,
+        "fixed": 10,
+        "adaptive": 42
+      }
+    }
+  ]
+}

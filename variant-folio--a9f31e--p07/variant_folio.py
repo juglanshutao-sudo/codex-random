@@ -103,15 +103,15 @@ class Edition:
             for cand in self.candidates[app]:
                 if not cand.get("wit"):
                     descendants = set()
-                    for nested in cand.iterdescendants(TEI+"app"):
-                        if nested not in self.candidates:
-                            continue
-                        # Skip nested apps reached only through another app here:
-                        # its direct candidate set already accounts for reachability.
-                        if next(nested.iterancestors(TEI+"app"), None) is not app:
-                            continue
+
+                    def collect(nested):
                         for child in self.candidates[nested]:
-                            descendants.update(self.support[child] | self.derived.get(child,set()))
+                            descendants.update(self.support[child] | self.derived.get(child, set()))
+                        return ""
+
+                    # Walk the same editorial choices as the text renderer. Its
+                    # app callback visits the first active apparatus on each path.
+                    self.render(cand, collect)
                     self.derived[cand] = descendants
 
     def where(self, node):
@@ -211,6 +211,42 @@ class Edition:
                 "texts":texts, "matrix":list(rows.values()), "diagnostics":issues}
 
 
+def pair_comparison(report, witnesses):
+    left, right = witnesses
+    unresolved = {w: [] for w in witnesses}
+    for diagnostic in report["diagnostics"]:
+        w = diagnostic.get("witness")
+        if w in unresolved and diagnostic["code"] in {"missing", "ambiguous"}:
+            unresolved[w].append(diagnostic["source"]["path"])
+
+    def incomplete(cell, witness):
+        if cell["status"] in {"missing", "ambiguous"}:
+            return True
+        if cell["selected"] is None:
+            return False
+        prefix = cell["selected"]["path"] + "/"
+        return any(path.startswith(prefix) for path in unresolved[witness])
+
+    rows = []
+    counts = dict(agreement=0, variant=0, unresolved=0, inactive=0)
+    for locus in report["matrix"]:
+        a, b = (locus["cells"][w] for w in witnesses)
+        if "inactive" in {a["status"], b["status"]}:
+            classification = "inactive"
+        elif incomplete(a, left) or incomplete(b, right):
+            classification = "unresolved"
+        elif a["text"] == b["text"]:
+            classification = "agreement"
+        else:
+            classification = "variant"
+        counts[classification] += 1
+        rows.append({"locus": locus["locus"], "source": locus["source"],
+                     "class": classification, "left": a, "right": b})
+    return {"schema": "variant-folio/compare-1", "source": report["source"],
+            "witnesses": witnesses, "policy": report["policy"],
+            "counts": counts, "rows": rows, "diagnostics": report["diagnostics"]}
+
+
 def output_table(report, witnesses):
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
     columns = [s for w in witnesses for s in (w, w+".status")]
@@ -224,10 +260,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version",action="version",version=VERSION)
     sub = parser.add_subparsers(dest="command", required=True)
-    for cmd in ("witnesses","read","table","audit"):
+    for cmd in ("witnesses","read","table","audit","compare"):
         p = sub.add_parser(cmd, help={"witnesses":"list witness IDs and descriptions","read":"render one witness",
-                                     "table":"export the aligned locus matrix as TSV","audit":"emit full evidence as JSON"}[cmd])
+                                     "table":"export the aligned locus matrix as TSV","audit":"emit full evidence as JSON",
+                                     "compare":"compare two witness layers with coverage and source locations"}[cmd])
         p.add_argument("file", type=Path)
+        if cmd == "compare":
+            p.add_argument("witness", nargs=2, metavar="ID")
         if cmd == "read":
             p.add_argument("witness", metavar="ID")
         if cmd in {"table","audit"}:
@@ -245,12 +284,15 @@ def main():
             return 0
         witnesses = ([args.witness] if args.command == "read" else args.witness) or list(edition.witnesses)
         witnesses = list(dict.fromkeys(witnesses))
+        if args.command == "compare" and len(witnesses) != 2:
+            raise InputError("Select two distinct witness IDs.")
         for w in witnesses:
             if w not in edition.witnesses:
                 raise InputError(f"Unknown witness {w!r}. Available: {', '.join(edition.witnesses)}")
         report = edition.report(witnesses, args.policy)
-        if args.command == "audit":
-            print(json.dumps(report, ensure_ascii=False, indent=2))
+        if args.command in {"audit", "compare"}:
+            result = pair_comparison(report, witnesses) if args.command == "compare" else report
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             if args.command == "read":
                 print(report["texts"][witnesses[0]])

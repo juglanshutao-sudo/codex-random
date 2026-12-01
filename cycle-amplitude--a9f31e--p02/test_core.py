@@ -28,6 +28,25 @@ class CoreTests(unittest.TestCase):
         data = map(D, ["-0.3","-0.1","0.1","0.3"])
         self.assertEqual(list(measured(data,D(".2"))),list(map(D,["-.4","0","0",".4"])))
 
+    def test_just_off_half_grid(self):
+        # These literals differ at digits beyond the default Decimal context.
+        samples = list(map(D, ["0.500000000000000000000000000001",
+                               "-0.500000000000000000000000000001",
+                               "1.499999999999999999999999999999",
+                               "-1.499999999999999999999999999999"]))
+        self.assertEqual(list(measured(samples, D(1))), list(map(D, ["1","-1","1","-1"])))
+
+    def test_fine_grid_at_large_origin(self):
+        origin = D("100.000000000000000000000000000001")
+        step = D("0.000000000000000000000000000002")
+        data = list(map(D, ["100.000000000000000000000000000002",
+                            "100.0000000000000000000000000000020000000000001",
+                            "100.000000000000000000000000000000",
+                            "99.9999999999999999999999999999999999999999999"]))
+        self.assertEqual(list(measured(data, step, origin)),
+                         [origin, D("100.000000000000000000000000000003"),
+                          origin, D("99.999999999999999999999999999999")])
+
     def test_conservation(self):
         rng = random.Random(781)
         for _ in range(80):

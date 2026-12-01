@@ -12,8 +12,26 @@
   "claim_sequence": 194,
   "title": "循环谱与测量刻度 · Cycle Amplitude",
   "owner_task": "/root/p02",
-  "status": "审查中",
-  "version": "V1",
+  "status": "完成",
+  "version": "V3",
   "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
-  "v1_commit": "5fa53f30da3b4d289b6e653e97beea7001cf3f01"
+  "v1_commit": "5fa53f30da3b4d289b6e653e97beea7001cf3f01",
+  "research": true,
+  "demand": false,
+  "release_candidate": "6f53d5bd378ac092d4a30dcbda9f0243bdddd2f0",
+  "run": "python cycle_lab.py experiment --out my-experiment",
+  "demo": "evidence/resolution.png",
+  "iteration_record": "docs/stages.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p01",
+    "/root/p03",
+    "/root/p04"
+  ],
+  "verified_files": {
+    "cycle_lab.py": "b0d6a56647568f6eca4e628d89259eea1ea34369c525bced2b1e0f0b6f953676",
+    "sensitivity.py": "6bc2119768235595fcc56439a0406dc4f536d910f2a513492fc1e7ff275d762c",
+    "evidence/grid-origins.csv": "4074373bd80500b39b6251d29d42165d6856c827a5cc69e1008a5d2f5b122cec"
+  },
+  "experiment": "PROTOCOL.md"
 }

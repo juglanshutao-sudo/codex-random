@@ -1,5 +1,6 @@
 {
-  "schema": "tm-concord/1",
+  "schema": "tm-concord/2",
+  "scope": "main",
   "query": "Help menu",
   "from": "en",
   "to": "cs",
@@ -41,7 +42,12 @@
       },
       "props": [],
       "match": "exact",
-      "score": 1.0
+      "score": 1.0,
+      "hit": {
+        "flow": "main",
+        "index": null,
+        "text": "Help menu"
+      }
     }
   ]
 }

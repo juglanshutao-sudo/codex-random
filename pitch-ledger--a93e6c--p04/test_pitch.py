@@ -38,6 +38,37 @@ class PitchTests(unittest.TestCase):
         self.assertEqual(classify(220, 220 * 2**(49.999 / 1200))[0], "correct")
         self.assertEqual(classify(220, 220 * 2**(50.001 / 1200))[0], "other_pitch")
 
+    def test_inclusive_bin_endpoints(self):
+        for midpoint, label in [(0, "correct"), (-1200, "octave_down"), (1200, "octave_up")]:
+            for direction in (-1, 1):
+                for offset, expected in [(50, label), (50.000001, "other_pitch")]:
+                    hz = 196 * 2**((midpoint + offset * direction) / 1200)
+                    self.assertEqual(classify(196, hz)[0], expected)
+
+    def test_search_limits_on_quantized_sinusoids(self):
+        t = np.arange(FRAME) / RATE
+        for hz in (60, 999, 1000):
+            for phase in np.arange(16) * (2 * np.pi / 16):
+                wave = np.rint(24000 * np.sin(2*np.pi*hz*t + phase)) / 32768
+                values = estimate(wave, RATE)
+                self.assertEqual(classify(hz, values["yin"].hz)[0], "correct")
+                if hz == 60:
+                    self.assertEqual(classify(hz, values["acf"].hz)[0], "correct")
+                for reading in values.values():
+                    if reading.hz is not None:
+                        self.assertLessEqual(60, reading.hz)
+                        self.assertLessEqual(reading.hz, 1000)
+
+    def test_both_peak_priorities_on_identical_pcm(self):
+        for kind, old, new in [("harmonic", "other_pitch", "correct"),
+                               ("weak_odd", "other_pitch", "octave_up")]:
+            c = next(c for c in cases() if c.kind == kind and c.nominal == 196 and c.rep == 0)
+            pcm, _ = synthesize(c, 8401)
+            start = (len(pcm) - FRAME) // 2
+            r = estimate(pcm[start:start + FRAME] / 32768, RATE)
+            self.assertEqual(classify(c.reference, r["acf"].hz)[0], old)
+            self.assertEqual(classify(c.reference, r["acf_early"].hz)[0], new)
+
     def test_curve_against_direct_time_domain(self):
         x = np.random.default_rng(72).normal(size=FRAME)
         cmnd, rho = curves(x, 269)

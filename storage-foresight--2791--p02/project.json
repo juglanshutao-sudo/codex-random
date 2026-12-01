@@ -20,8 +20,8 @@
   ],
   "exploratory": true,
   "need_driven": false,
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "独立复验中",
+  "version": "V3",
   "entry": "README.md",
   "implementation": [
     "reservoir.py",
@@ -41,6 +41,8 @@
   "title": "库容的代价",
   "demo": "evidence/tradeoffs.png",
   "run": "python study.py --output OUTPUT --sweep",
-  "validation_evidence": "evidence/results/summary.csv",
-  "v1_source_commit": "e82bc3226864ac1cb2f0b26387cb754ca4083143"
+  "validation_evidence": "evidence/v3-audit.txt",
+  "v1_source_commit": "e82bc3226864ac1cb2f0b26387cb754ca4083143",
+  "verified_source_commit": "331dfdb2ffb93d98e7b905fae37b405854fce7fd",
+  "review": "reviews/review_methods.md"
 }

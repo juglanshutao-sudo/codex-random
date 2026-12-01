@@ -1,0 +1,126 @@
+snapshot fca10fdc1bc149007c1e971430f53ad2fe655aca project 05 /tmp/a93e6c-rtools-p05-export
+platform Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v 
+test_bad_denominator (test_balance.Balance.test_bad_denominator) ... ok
+test_bad_materials (test_balance.Balance.test_bad_materials) ... ok
+test_invalid_input (test_balance.Balance.test_invalid_input) ... ok
+test_published_example (test_balance.Balance.test_published_example) ... ok
+test_published_lots_and_balance (test_balance.Balance.test_published_lots_and_balance) ... ok
+test_same_assay_reported_on_two_bases (test_balance.Balance.test_same_assay_reported_on_two_bases) ... ok
+test_scale_and_common_denominator (test_balance.Balance.test_scale_and_common_denominator) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.007s
+
+OK
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B evidence/probe.py 
+{
+  "source": "https://help.glazy.org/concepts/analyses",
+  "grams": {
+    "K2O": 6.800000000000001,
+    "CaO": 11.22,
+    "Al2O3": 11.34,
+    "SiO2": 60.65
+  },
+  "flux_mol": 0.27218683651804676,
+  "published_umf": {
+    "K2O": 0.26,
+    "CaO": 0.74,
+    "Al2O3": 0.41,
+    "SiO2": 3.71
+  },
+  "umf_minus_published": {
+    "K2O": 0.005211,
+    "CaO": -0.005211,
+    "Al2O3": -0.001544,
+    "SiO2": -0.002431
+  }
+}
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B glaze.py examples/studio.json archive replacement --trace 
+
+archive    100 g dry batch
+Oxides 89.8020 g   LOI 10.2860 g   Closure residual -0.0880 g
+Unity denominator 0.2642315 mol  [BaO, CaO, K2O, Li2O, MgO, Na2O, SrO, ZnO]
+Oxide        grams        mol        UMF   oxide wt%
+Al2O3      10.9800    0.10769    0.40755     12.227
+CaO        11.2920    0.20137    0.76208     12.574
+Fe2O3       0.0400    0.00025    0.00095      0.045
+K2O         3.8080    0.04043    0.15300      4.240
+MgO         0.0200    0.00050    0.00188      0.022
+Na2O        1.3600    0.02194    0.08304      1.514
+P2O5        0.1320    0.00093    0.00352      0.147
+SiO2       62.1700    1.03472    3.91595     69.230
+  Custer-A · 40 g · https://www.ronroy.net/analyses/custer-article-.pdf p.12, pre-2000 sample A (SGS XRF)
+    SiO2 27.4400 g / 1.72839 UMF  Al2O3 6.9600 g / 0.25834 UMF  Fe2O3 0.0400 g / 0.00095 UMF  K2O 3.8080 g / 0.15300 UMF  Na2O 1.3600 g / 0.08304 UMF  CaO 0.0720 g / 0.00486 UMF  MgO 0.0200 g / 0.00188 UMF  P2O5 0.1320 g / 0.00352 UMF
+  Silica · 30 g · https://help.glazy.org/concepts/analyses textbook idealized analysis
+    SiO2 30.0000 g / 1.88963 UMF
+  Whiting · 20 g · https://help.glazy.org/concepts/analyses textbook idealized analysis
+    CaO 11.2200 g / 0.75722 UMF
+  Kaolin · 10 g · https://help.glazy.org/concepts/analyses textbook illustrative analysis
+    SiO2 4.7300 g / 0.29793 UMF  Al2O3 4.0200 g / 0.14921 UMF
+
+replacement    100 g dry batch
+Oxides 89.6540 g   LOI 10.3060 g   Closure residual +0.0400 g
+Unity denominator 0.2538293 mol  [BaO, CaO, K2O, Li2O, MgO, Na2O, SrO, ZnO]
+Oxide        grams        mol        UMF   oxide wt%
+Al2O3      10.2200    0.10023    0.39489     11.399
+CaO        11.3640    0.20265    0.79837     12.675
+Fe2O3       0.1040    0.00065    0.00257      0.116
+K2O         3.1440    0.03338    0.13149      3.507
+MgO         0.0360    0.00089    0.00352      0.040
+Na2O        1.0480    0.01691    0.06662      1.169
+P2O5        0.0480    0.00034    0.00133      0.054
+SiO2       63.6900    1.06002    4.17610     71.040
+  Custer-1 · 40 g · https://www.ronroy.net/analyses/custer-article-.pdf p.13, 2000–2012 sample 1 (SGS XRF)
+    SiO2 28.9600 g / 1.89888 UMF  Al2O3 6.2000 g / 0.23956 UMF  Fe2O3 0.1040 g / 0.00257 UMF  K2O 3.1440 g / 0.13149 UMF  Na2O 1.0480 g / 0.06662 UMF  CaO 0.1440 g / 0.01012 UMF  MgO 0.0360 g / 0.00352 UMF  P2O5 0.0480 g / 0.00133 UMF
+  Silica · 30 g · https://help.glazy.org/concepts/analyses textbook idealized analysis
+    SiO2 30.0000 g / 1.96707 UMF
+  Whiting · 20 g · https://help.glazy.org/concepts/analyses textbook idealized analysis
+    CaO 11.2200 g / 0.78825 UMF
+  Kaolin · 10 g · https://help.glazy.org/concepts/analyses textbook illustrative analysis
+    SiO2 4.7300 g / 0.31014 UMF  Al2O3 4.0200 g / 0.15533 UMF
+
+B minus A              grams         UMF
+Al2O3                -0.7600    -0.01266
+  Custer-1 +0.23956  Custer-A -0.25834  Kaolin +0.00611
+CaO                  +0.0720    +0.03629
+  Custer-1 +0.01012  Custer-A -0.00486  Whiting +0.03103
+Fe2O3                +0.0640    +0.00162
+  Custer-1 +0.00257  Custer-A -0.00095
+K2O                  -0.6640    -0.02150
+  Custer-1 +0.13149  Custer-A -0.15300
+MgO                  +0.0160    +0.00164
+  Custer-1 +0.00352  Custer-A -0.00188
+Na2O                 -0.3120    -0.01643
+  Custer-1 +0.06662  Custer-A -0.08304
+P2O5                 -0.0840    -0.00219
+  Custer-1 +0.00133  Custer-A -0.00352
+SiO2                 +1.5200    +0.26014
+  Custer-1 +1.89888  Custer-A -1.72839  Kaolin +0.01221  Silica +0.07744
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B glaze.py examples/studio.json archive replacement --json > /tmp/a93e6c-rtools-p05-run-qay91uvb/compare.json
+exit 0
+Reopened JSON source SHA 0f0848b9a7623474fd03e75b0c204abfab3e24da400736f6fdd2582b96a7656e
+archive independent decimal {'SiO2': Decimal('62.17'), 'Al2O3': Decimal('10.98'), 'Fe2O3': Decimal('0.04'), 'K2O': Decimal('3.808'), 'Na2O': Decimal('1.36'), 'CaO': Decimal('11.292'), 'MgO': Decimal('0.02'), 'P2O5': Decimal('0.132')} LOI 10.286 residual -0.088 flux 0.2642314688007564698801059962
+replacement independent decimal {'SiO2': Decimal('63.69'), 'Al2O3': Decimal('10.22'), 'Fe2O3': Decimal('0.104'), 'K2O': Decimal('3.144'), 'Na2O': Decimal('1.048'), 'CaO': Decimal('11.364'), 'MgO': Decimal('0.036'), 'P2O5': Decimal('0.048')} LOI 10.306 residual 0.040 flux 0.2538293058720435417586176691
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B glaze.py examples/studio.json textbook --json > /tmp/a93e6c-rtools-p05-run-qay91uvb/textbook.json
+exit 0
+textbook baseline exact object match
+/tmp/a93e6c-rtools-p05-run-qay91uvb/lower.json {"materials": {"m": {"basis": "dry", "source": "review", "loi_pct": 33.91, "oxides_pct": {"CaO": 0.02, "SiO2": 64.07}}}, "recipes_g": {"A": {"m": 100}}}
+exact decimal closure 98.00
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B glaze.py /tmp/a93e6c-rtools-p05-run-qay91uvb/lower.json A 
+glaze: m: analysis closes at 98% on dry basis (accepted range 98–102%); check units or missing oxides
+exit 2
+/tmp/a93e6c-rtools-p05-run-qay91uvb/ignited.json {"materials": {"m": {"basis": "ignited", "source": "review", "loi_pct": 43.9, "oxides_pct": {"CaO": 100}}}, "recipes_g": {"A": {"m": 100}}}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B glaze.py /tmp/a93e6c-rtools-p05-run-qay91uvb/ignited.json A --json > /tmp/a93e6c-rtools-p05-run-qay91uvb/calcite.json
+exit 0
+calcite 100g ignited input: oxide, loss, residual,UMF 56.099999999999994 43.9 7.105427357601002e-15 1.0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B glaze.py /tmp/a93e6c-rtools-p05-run-qay91uvb/ignited.json A --flux Na2O 
+glaze: A: zero moles in selected flux group (Na2O)
+exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B glaze.py /tmp/a93e6c-rtools-p05-run-qay91uvb/dupe.json A 
+glaze: duplicate JSON key 'materials'
+exit 2
+completed

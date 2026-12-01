@@ -1,0 +1,59 @@
+{
+  "format": "AIFF",
+  "channels": 2,
+  "bits": 16,
+  "frames": 24000,
+  "rate_hz": "16000",
+  "pcm_byte_offset": 79,
+  "ssnd_offset": 3,
+  "ssnd_block_size": 0,
+  "markers": [
+    {
+      "id": 22,
+      "frame": 14800,
+      "name": "Tail"
+    },
+    {
+      "id": 7,
+      "frame": 4000,
+      "name": "Held"
+    },
+    {
+      "id": 36,
+      "frame": 22000,
+      "name": "Out"
+    },
+    {
+      "id": 19,
+      "frame": 12000,
+      "name": "Turn"
+    }
+  ],
+  "instrument": {
+    "base_note": 57,
+    "detune_cents": -3,
+    "low_note": 36,
+    "high_note": 84,
+    "low_velocity": 1,
+    "high_velocity": 127,
+    "gain_db": -2
+  },
+  "loops": {
+    "sustain": {
+      "mode": "forward",
+      "begin_id": 7,
+      "end_id": 19,
+      "start": 4000,
+      "end": 12000,
+      "frames": 8000
+    },
+    "release": {
+      "mode": "alternating",
+      "begin_id": 22,
+      "end_id": 36,
+      "start": 14800,
+      "end": 22000,
+      "frames": 7200
+    }
+  }
+}

@@ -1,0 +1,85 @@
+Independent methods review a93e6c P03 • 6bea2cf2572bace04bc3250d494e32b59d97679e
+$ cd /tmp/a93e6c-rmethods-snapshot/quorum-dice--a93e6c--p03
+$ OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -B /tmp/a93e6c-rmethods-p03.py
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+N 8 a 8 alpha 1/9 step 3 look 1 fixed orders 256 max composite null risk 0
+N 8 a 8 alpha 1/9 step 3 look 1 peek orders 256 max composite null risk 1/14
+N 8 a 8 alpha 1/9 step 3 look 1 lr orders 256 max composite null risk 1/14
+N 11 a 6 alpha 3/11 step 2 look 9 fixed orders 2048 max composite null risk 3/11
+N 11 a 6 alpha 3/11 step 2 look 9 peek orders 2048 max composite null risk 5/14
+N 11 a 6 alpha 3/11 step 2 look 9 lr orders 2048 max composite null risk 1/77
+N 11 a 10 alpha 1/3 step 11 look 3 fixed orders 2048 max composite null risk 2/33
+N 11 a 10 alpha 1/3 step 11 look 3 peek orders 2048 max composite null risk 0
+N 11 a 10 alpha 1/3 step 11 look 3 lr orders 2048 max composite null risk 0
+N 12 a 9 alpha 7/37 step 3 look 8 fixed orders 4096 max composite null risk 1/33
+N 12 a 9 alpha 7/37 step 3 look 8 peek orders 4096 max composite null risk 157/924
+N 12 a 9 alpha 7/37 step 3 look 8 lr orders 4096 max composite null risk 37/924
+N24 true K16 with fixed look varied, otherwise main design
+10 fixed mean 20.71718939291964 risk 0.01803742091802396
+12 fixed mean 19.99892313904967 risk 0.019562850663940985
+15 fixed mean 17.9923273657289 risk 0.04468972943868623
+16 fixed mean 19.574460447794678 risk 0.013595369497913581
+18 fixed mean 19.91470771791138 risk 0.006864988558352402
+20 fixed mean 20.0 risk 0.046583850931677016
+N24 lr primary mean 16.2383139511959
+quorum.py --n 11 --alt 6 --step 11 --look 8 --blue 6 exit 0 N=11, H0: K<=5, K1=6, alpha=1/20, fixed look=8, sequential spacing=11
+true K  rule   early confirmation  false confirm   mean draws
+     6  fixed            6.0606%        0.0000%      10.8182
+     6  peek             0.0000%        0.0000%      11.0000
+     6  lr               0.0000%        0.0000%      11.0000
+quorum.py --n 11 --replay BB? exit 2 usage: quorum.py [-h] [--n N] [--alt ALT] [--alpha ALPHA] [--step STEP]
+                 [--look LOOK] [--blue BLUE] [--replay BY...]
+quorum.py: error: sequence must contain exactly N letters, B or Y
+
+exit=0
+
+===== SELF-CONTAINED PROBE (save as probe.py and run in snapshot project) =====
+import itertools, math, os, platform, subprocess, sys
+from collections import Counter
+from fractions import Fraction as F
+sys.path.insert(0,os.getcwd())
+from quorum import Design, distributions, metrics
+print(platform.platform(),sys.version)
+# Build frequencies by complete physical color order (small N); no combinatorial PMF,
+# threshold function or DP from the implementation. Memoize per (t,s) frequencies.
+def direct(d):
+    paths=list(itertools.product((0,1),repeat=d.n))
+    ks=list(map(sum,paths)); denom=Counter(ks)
+    frequencies={k:Counter() for k in (d.n//2,d.alt)}
+    for p,k in zip(paths,ks):
+        if k in frequencies:
+            for t,s in enumerate(itertools.accumulate(p),1):frequencies[k][t,s]+=1
+    curves={}
+    for t in range(1,d.n):
+        for s in range(t+1):
+            fb,fa=frequencies.values()
+            b=d.n//2; a=d.alt
+            tail=F(sum(fb[t,v] for v in range(s,t+1)),denom[b])
+            p0=F(fb[t,s],denom[b]);p1=F(fa[t,s],denom[a])
+            curves[t,s]=(tail<=d.alpha,s>b or (p0>0 and p1/p0>=1/d.alpha))
+    for rule in ('fixed','peek','lr'):
+        bins=Counter()
+        for p,k in zip(paths,ks):
+            stop=d.n
+            for t,s in enumerate(itertools.accumulate(p[:-1]),1):
+                if (t==d.look if rule=='fixed' else t%d.step==0) and curves[t,s][rule=='lr']:
+                    stop=t;break
+            bins[k,stop]+=1
+        observed=distributions(d,rule)
+        assert all(bins[k,t]==val for k,row in enumerate(observed) for t,val in enumerate(row))
+        risk=[metrics(row)[0] for row in observed[:d.n//2+1]]
+        assert risk==sorted(risk)
+        if rule!='peek':assert max(risk)<=d.alpha
+        print('N',d.n,'a',d.alt,'alpha',d.alpha,'step',d.step,'look',d.look,rule,
+              'orders',len(paths),'max composite null risk',max(risk))
+for spec in [(8,8,F(1,9),3,1),(11,6,F(3,11),2,9),(11,10,F(1,3),11,3),(12,9,F(7,37),3,8)]:
+    direct(Design(*spec))
+print('N24 true K16 with fixed look varied, otherwise main design')
+for l in (10,12,15,16,18,20):
+    d=Design(24,16,F(1,20),1,l)
+    counts=distributions(d,'fixed')
+    print(l,'fixed mean',float(metrics(counts[16])[1]),'risk',float(metrics(counts[12])[0]))
+print('N24 lr primary mean',float(metrics(distributions(Design(24,16,F(1,20),1,12),'lr')[16])[1]))
+for opts in [('--n','11','--alt','6','--step','11','--look','8','--blue','6'),('--n','11','--replay','BB?')]:
+    p=subprocess.run([sys.executable,'quorum.py',*opts],capture_output=True,text=True)
+    print('quorum.py',*opts,'exit',p.returncode,(p.stdout+p.stderr).strip())

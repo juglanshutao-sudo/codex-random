@@ -1,0 +1,55 @@
+{
+  "title": "Panel Rank Weighting",
+  "slug": "panel-rank-weighting",
+  "category": "F",
+  "audience": "Researchers aggregating rankings from correlated panels",
+  "action": "Reweight correlated voters and compare exact consensus rankings against a known latent order",
+  "mechanism": "Exact Kemeny aggregation under panel-balanced versus voter-balanced weights, checked against an exhaustive small oracle",
+  "io": "Known-order synthetic panel rankings → paired order errors, ties and counterexamples",
+  "difference": [
+    "Last Seat searches apportionment perturbations; this evaluates rank aggregation with correlated voters."
+  ],
+  "project_id": "20261201-3b56c536-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/panel-rank-weighting--3b56c536--p01",
+  "card": {
+    "title": "Panel Rank Weighting",
+    "slug": "panel-rank-weighting",
+    "user_action": "A methods researcher compares ballot-level and group-level weighting on panels of correlated assessors and inspects an instance where their best-ranked choices diverge.",
+    "mechanism": "Generate complete orders from a planted permutation using independent group prototypes followed by within-group adjacent swaps. Build weighted pairwise costs and solve for each possible first choice by subset dynamic programming. Weight a group equally by giving each of its ballots reciprocal group-size weight.",
+    "input": "Named full permutations with group IDs, or a seeded panel specification with group sizes, prototype error and individual jitter.",
+    "output": "Optimal scores by first choice, all tied winners, one optimum order, distance to planted order for simulations, and paired accuracy by duplication regime.",
+    "hard_parts": [
+      "Carry group weighting exactly to preserve ties and reconstruct a deterministic witness without granting it unique-winner status.",
+      "Separate copied ballots from independently generated evidence while keeping the group sizes and each paired test instance identical across methods."
+    ],
+    "uncertainty": "Giving a large group less influence may restore independence when its ballots are copies. It can discard genuine additional evidence if its members are independent.",
+    "hypothesis": "Under unequal group sizes and strongly correlated within-group rankings, equal group weights improve tie-aware top-choice recovery over equal ballot weights.",
+    "baseline": "Ballot-weighted Kemeny with the same solver and same profiles. Equal-size and independently drawn panels are controls.",
+    "falsification": "Reject improvement if mean group-minus-ballot top-choice credit is at most zero in the imbalanced correlated condition. Give 1/k credit when the planted winner occurs among k tied winners and report ties separately.",
+    "test": "Use paired seeds in independent and prototype-copy regimes, hold out at least 60 profiles per condition, cross-check the subset solver against all permutations for up to seven candidates, and verify invariance to duplicating every ballot of one group under group weighting.",
+    "conditions": "Full strict ballots with known group affiliation. Small candidate sets allow exact optimization. Synthetic planted preferences are an evaluation model, not an estimate of what an actual panel believes.",
+    "novelty": "Tests sensitivity of a consensus outcome to the unit of evidence using a controlled dependence intervention. Its discrete optimization recovers all possible winning first choices.",
+    "value": "Quantifies the cost of treating near-duplicate assessments as independent votes.",
+    "references": [
+      [
+        "Preferential Voting Tools, Kemeny–Young",
+        "https://pref-voting.readthedocs.io/en/stable/other_methods.html",
+        "Examined the definitions and examples of marginal and Kendall-distance scoring. The method can return multiple candidates who head different optimal rankings."
+      ],
+      [
+        "Corankco",
+        "https://corankco.readthedocs.io/en/latest/corankco.html",
+        "Inspected Dataset weights and repetitions, Consensus representation and inversion-based Kemeny score computation. The library supports generalized scoring for incomplete orders and ties."
+      ],
+      [
+        "ConsRank",
+        "https://cran.r-project.org/web/packages/ConsRank/refman/ConsRank.html",
+        "Examined the package description and median ranking methods. The package offers branch-and-bound and heuristic searches over permutations or tied rankings."
+      ]
+    ],
+    "registry_comparison": "20261201-b50fa832-P08 The Last Seat also concerns collective outcomes, but allocates fixed seats from population counts. This optimizes pairwise contradictions among full rankings and tests within-group dependence."
+  }
+}

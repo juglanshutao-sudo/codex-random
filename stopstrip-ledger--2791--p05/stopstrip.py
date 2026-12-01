@@ -5,6 +5,7 @@ import csv
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from fractions import Fraction
+import hashlib
 import io
 import json
 import os
@@ -72,6 +73,13 @@ class Plan:
     def letters(self):
         return ALPHABET[:self.bands]
 
+    @property
+    def plan_id(self):
+        # Use canonical settings so reformatting JSON or decimal text preserves identity.
+        fields = ("stopstrip-v1", fmt(self.base), self.step, str(self.bands), fmt(self.tick))
+        digest = hashlib.sha256("|".join(fields).encode("ascii")).hexdigest().upper()
+        return digest[:6] + "-" + digest[6:12]
+
     def pulses(self):
         previous = D(0)
         for covered, target in enumerate(self.totals):
@@ -101,7 +109,7 @@ def write_new(path, content):
 
 
 def worksheet(plan):
-    lines = ['STOPSTRIP / STOPWATCH SHEET', f'Left to right: {" ".join(plan.letters)}',
+    lines = [f'STOPSTRIP / STOPWATCH SHEET    Plan {plan.plan_id}', f'Left to right: {" ".join(plan.letters)}',
              'Lamp OFF to set opaque card. Cover from LEFT. Reset timer for each burst.',
              'Step | Cover left | Open bands | Lamp on (s) | Cumulative on (s)']
     for i, duration, total in plan.pulses():
@@ -134,14 +142,14 @@ def card(plan):
     line(12, 23, 198, 23, .65)
     label(12, 32, f'Shortest {fmt(plan.base)} s    /    {plan.step} stop    /    '
                   f'{plan.bands} bands    /    Timer tick {fmt(plan.tick)} s', 4.3)
-    label(12, 42, 'Read your processed strip from left to right', 4.2, 700)
+    label(12, 42, 'Exposure by band (seconds), left to right', 4.2, 700)
     width = 186 / plan.bands
     for i, target in enumerate(plan.totals):
         x = 12 + i*width
         node(svg, 'rect', x=x, y=46, width=width, height=14, stroke='#333',
              stroke_width=.35, fill='white')
         label(x+width/2, 52, plan.letters[i], 4.6, 700, 'middle')
-        label(x+width/2, 57.7, fmt(target)+' s', 3.1, anchor='middle')
+        label(x+width/2, 57.7, fmt(target), 3.1, anchor='middle')
     label(12, 71, 'Lamp OFF to move the card. Cover bands from the LEFT.', 4.3, 700)
     label(12, 78, 'Dark cells = covered. White cells = open. Restart the timer for every burst.', 3.6)
     label(12, 89, 'Step', 3.3, 700)
@@ -174,7 +182,7 @@ def card(plan):
     label(12, foot+8, 'Selected band ______      Actual exposure ______ s      Filter / aperture _________________', 3.7)
     label(12, foot+16, 'Record one line per actual burst, including repeats. Count covered bands from the left.', 3.4)
     line(12, 278, 198, 278)
-    label(12, 285, 'STOPSTRIP LEDGER    /    Exposure worksheet', 3.3)
+    label(12, 285, f'STOPSTRIP LEDGER    /    Plan {plan.plan_id}', 3.3)
     label(198, 285, 'A4    /    Print at 100%', 3.3, anchor='end')
     return tostring(svg, encoding='unicode') + '\n'
 
@@ -183,7 +191,14 @@ def audit(plan, path):
     totals = [D(0)] * plan.bands
     with open(path, encoding='utf-8-sig', newline='') as source:
         reader = csv.reader(source, strict=True)
-        if next(reader, None) != ['seconds','covered_left']:
+        header = next(reader, None)
+        if header and header[0] == 'stopstrip_plan':
+            if header != ['stopstrip_plan', plan.plan_id]:
+                raise ValueError('plan ID mismatch; check the code on the printed card')
+            header = next(reader, None)
+        else:
+            print('stopstrip: legacy journal; plan identity unconfirmed', file=sys.stderr)
+        if header != ['seconds','covered_left']:
             raise ValueError('CSV header must be seconds,covered_left')
         bursts = 0
         for fields in reader:
@@ -229,6 +244,9 @@ def main():
     print_card.add_argument('plan')
     print_card.add_argument('--out', required=True)
     subs.add_parser('sheet', help='print the stopwatch instructions').add_argument('plan')
+    journal = subs.add_parser('journal', help='create a blank CSV bound to this exposure plan')
+    journal.add_argument('plan')
+    journal.add_argument('--out', required=True)
     check = subs.add_parser('audit', help='reconstruct actual exposures from a CSV journal')
     check.add_argument('plan')
     check.add_argument('journal')
@@ -244,6 +262,9 @@ def main():
             plan = read_plan(args.plan)
             if args.command == 'card':
                 write_new(args.out, card(plan))
+                print(args.out)
+            elif args.command == 'journal':
+                write_new(args.out, f'stopstrip_plan,{plan.plan_id}\nseconds,covered_left\n')
                 print(args.out)
             elif args.command == 'sheet':
                 print(worksheet(plan))

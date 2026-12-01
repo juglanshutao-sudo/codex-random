@@ -12,7 +12,24 @@
   "claim_sequence": 202,
   "title": "边色图块工坊 · Edge Quilt",
   "owner_task": "/root/p10",
-  "status": "已登记",
-  "version": "登记",
-  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9"
+  "status": "完成",
+  "version": "V3",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
+  "v1_commit": "32a97dca38ffb7e9bccf7f1221d7997d84079453",
+  "research": false,
+  "demand": true,
+  "release_candidate": "a1d8c7e54e7e047407902dafcdd571b830127c69",
+  "run": "python -m http.server 3000，访问目录中的 index.html",
+  "demo": "index.html",
+  "iteration_record": "README.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p13"
+  ],
+  "verified_files": {
+    "studio.js": "88ba28495e41236d2b85586a2da8b25ceef8ad38022f6a4ca18ca6cb382e95f0",
+    "engine.js": "74b7e405a8f954a750a1f123cd621f714c620e9092fe8316ea5e4feae18e24f9",
+    "evidence/mobile-placement.png": "759a98a5ac3f551d09413a0fd68293f7439b4db4360e093089fbe530b0b1ab02"
+  },
+  "demand_evidence": "README.md"
 }

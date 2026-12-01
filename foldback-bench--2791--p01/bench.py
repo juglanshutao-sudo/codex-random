@@ -110,6 +110,8 @@ def run(out):
     (out/"verdict.json").write_text(contents+"\n", encoding="utf-8")
     draw(rows, out/"response.png")
     listening(out)
+    from bandwidth import run_study
+    run_study(out, RATES, PHASES)
     print(contents)
     return int(bool(result["violations"]))
 

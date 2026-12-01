@@ -1,0 +1,67 @@
+import csv
+import json
+import math
+from pathlib import Path
+from fractions import Fraction as Q
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from model import floquet
+from timepath import cycle, observe, trajectories
+
+HERE = Path(__file__).resolve().parent
+
+
+class Regression(unittest.TestCase):
+    def test_fraction_inside_band_when_float_trace_rounds_to_minus_one(self):
+        u, w = Q(8, 5), Q(9, 10) + Q(1, 10**20)
+        c, mode, growth, _ = floquet(u, w)
+        self.assertEqual(float(c), -1.)
+        self.assertEqual(mode, "exponential")
+        self.assertGreater(growth, 0.)
+
+    def test_exact_edge_distinguishes_eigenvector_from_general_state(self):
+        # (x,p)=(20,-9) spans ker(P+I) for u=8/5,w=9/10.
+        self.assertEqual(cycle(Q(20), Q(-9), Q(8,5), Q(9,10)), (-20, 9))
+        c, mode, _, _ = floquet(Q(8, 5), Q(9, 10))
+        self.assertEqual((c, mode), (-1, "linear"))
+
+    def test_physical_time_and_energy(self):
+        paths = list(trajectories(2, .4, .95, 9, .75, -1.25))
+        alternate = [r for r in paths if r["scheme"] == "alternate"]
+        mean = [r for r in paths if r["scheme"] == "fixed_mean"]
+        self.assertEqual([r["time"] for r in alternate], [r["time"] for r in mean])
+        initial_energy = ((2*.75)**2+1.25**2)/2
+        for r in paths:
+            if r["scheme"] == "continuous" or r["cycle"] == 0:
+                self.assertAlmostEqual(math.exp(r["log_energy"]), initial_energy)
+        zero = list(trajectories(1., .7, 1.5, 2, 0., 0.))
+        self.assertTrue(all(r["log_energy"] == -math.inf for r in zero))
+
+    def test_long_exponential_record_is_finite(self):
+        result = observe(.8, 1.9, [2048, 4096])
+        self.assertAlmostEqual((result[4096][0]-result[2048][0])/2048, .7062047246068743)
+
+    def test_cli_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"trace.csv"
+            proc = subprocess.run([sys.executable, str(HERE/"step_pair.py"), "--omega", "2",
+                                   "--h1", "2/5", "--h2", ".95", "--cycles", "3", "--csv", str(path)],
+                                  capture_output=True, text=True, check=True)
+            answer = json.loads(proc.stdout)
+            self.assertEqual(answer["half_trace_exact"], "-12599/10000")
+            self.assertAlmostEqual(answer["log_growth_per_time"], .7062047246068743/1.35)
+            with path.open(newline="") as f:
+                self.assertEqual(len(list(csv.DictReader(f))), 20)
+
+    def test_cli_bad_input(self):
+        for h in ("0", "2", "nan", "5/0", "1e9999999"):
+            proc = subprocess.run([sys.executable, str(HERE/"step_pair.py"),
+                                   "--h1", h, "--h2", ".7"], capture_output=True)
+            self.assertEqual(proc.returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

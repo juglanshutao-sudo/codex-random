@@ -1,0 +1,22 @@
+...EE
+======================================================================
+ERROR: test_blind_holdout_by_family_and_noise_seed (test_extensions.Generalization.test_blind_holdout_by_family_and_noise_seed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/storage-foresight--2791--p02/tests/test_extensions.py", line 53, in test_blind_holdout_by_family_and_noise_seed
+    from research import split_fold, select_setting
+ImportError: cannot import name 'split_fold' from 'research' (/workspace/lab-2791/storage-foresight--2791--p02/research.py)
+
+======================================================================
+ERROR: test_window_cost_only_changes_truncated_planning (test_extensions.Generalization.test_window_cost_only_changes_truncated_planning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/storage-foresight--2791--p02/tests/test_extensions.py", line 47, in test_window_cost_only_changes_truncated_planning
+    rows = replay(days, cfg, "rolling", horizon=4, window_cost=window_cost)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: replay() got an unexpected keyword argument 'window_cost'
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.382s
+
+FAILED (errors=2)

@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P07",
+  "slot": "P07",
+  "title": "旧图逐点校样",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_sequence": 567,
+  "project_path": "projects/ham-lantern--a77c75db--p07",
+  "purpose": "数字艺术馆修复人员查看 Amiga HAM6 图像的单个像素为何影响其后颜色",
+  "core_mechanism": "解析 IFF ILBM 位平面和 ByteRun1，逐行解出 HAM6 基色或单分量修改链，追踪每个 RGB 分量的来源横坐标",
+  "inputs_outputs": "ILBM/HAM6→全幅 PNG、像素谱系与行边界诊断",
+  "schema_version": "1.0",
+  "name": "旧图逐点校样",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "在研",
+  "version": "V1",
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [],
+  "reviews": [],
+  "evidence": [
+    "evidence/historical.json"
+  ],
+  "source_commit": "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+  "demo": "evidence/historical.json"
+}

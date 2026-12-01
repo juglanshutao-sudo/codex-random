@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-e9485e-P08",
+  "batch_id": "20261201-e9485e",
+  "slot": "P08",
+  "name": "Reed Map · 双力度口琴",
+  "category": "D",
+  "purpose": "让采样音色制作者编排、核查真实录音的根音与力度层，再带样本导出可弹奏 SFZ。",
+  "mechanism": "整数闭区间矩形分区、唯一选样与十二平均律速率移调、便携 SFZ 打包和独立主机回放。",
+  "run": "python3 -B reedmap.py probe example/reeds.json 75 71",
+  "evidence": ["evidence/v0/observed.txt", "evidence/audit.json", "evidence/selected.json", "evidence/D5-normal.wav", "example/instrument/instrument.sfz", "example/instrument/keyboard.csv", "evidence/host_results.csv", "evidence/verification.txt", "SOURCES.md"],
+  "status": "review_pending"
+}

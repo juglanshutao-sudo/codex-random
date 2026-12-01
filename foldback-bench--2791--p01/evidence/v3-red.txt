@@ -1,0 +1,19 @@
+test_bandwidth (unittest.loader._FailedTest.test_bandwidth) ... ERROR
+
+======================================================================
+ERROR: test_bandwidth (unittest.loader._FailedTest.test_bandwidth)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_bandwidth
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/foldback-bench--2791--p01/test_bandwidth.py", line 9, in <module>
+    from bandwidth import study_grid, crossing
+ModuleNotFoundError: No module named 'bandwidth'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

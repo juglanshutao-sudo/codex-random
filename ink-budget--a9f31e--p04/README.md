@@ -27,3 +27,9 @@ python -m unittest -v
 37% 平场上的方向功率差异指标由 Bayer 的 0.56837 降到单向扩散的 0.32054、蛇形的 0.26339。法向夹角 30° 的阶跃上，相距边线 ±8 像素的 16 个密度箱平均绝对偏差分别为 Bayer 0.0044 和蛇形 0.0282，法向 0° 时分别为 0.2031 和 0.0323。选择筛网、角度和相位会改变这一结论。[频谱表](evidence/default/spectra.csv) · [边缘剖面表](evidence/default/edge_profiles.csv)
 
 [研究立项与三个参照](docs/proposal.md) · [算法、单位和指标边界](docs/protocol.md) · [已运行参数与环境](evidence/default/run.json) · [V0 反例探查](evidence/v0/result.txt)
+
+## 改变观察尺度
+
+在 64、96、128、192、256、320、384 像素宽下重新从原始照片生成全部四种网点，用固定 8 像素和近似图宽 1/24 两种窗口复算。蛇形的 RMSE 在这 14 种设置下均低于 Bayer。64 像素宽时，单向扩散在两种窗口下都排第一，因此“蛇形在所有方法中最优”不成立。这是同一幅照片的分辨率敏感性实验。运行 `python -B resolution.py my-scale-study.csv` 可从原图重建全部 56 行。[分辨率数据](evidence/resolution.csv) · [迭代记录](docs/iterations.md)
+
+[独立评审、修正情况与最终复验](docs/review.md)

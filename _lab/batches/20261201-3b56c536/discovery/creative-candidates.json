@@ -1,0 +1,326 @@
+{
+  "research_date": "2026-12-01",
+  "scope": "Candidate discovery only; three or more primary reference artifacts inspected for each candidate. Baseline comparison included the current root README and 32 registered signatures across two peer batches.",
+  "candidates": [
+    {
+      "slug": "borrowed-footsteps",
+      "title": "Borrowed Footsteps / 借步",
+      "category": "B",
+      "status": "rejected-peer-overlap",
+      "user_action": "Record a short path through an abandoned orchard, seal it, then steer a second keeper while the first replays the path. Reach two bell tiles on exactly the same beat.",
+      "mechanism": "One committed movement tape, one live actor and a beat-indexed occupancy rule. An open pressure gate samples both positions at the start of each beat; an exhausted tape waits on its final tile. Each authored level changes which actor must wait, stand or cross.",
+      "inputs_outputs": "Authored board, recorded actions, live actions → synchronized turn trace, win/failure, undo and plain-text replay.",
+      "hard_parts": [
+        "Precisely order gate sampling, tape advance, waits and undo; ensure scripted and live moves use identical rules.",
+        "Author escalating boards that require time coordination; independently solve the joint action space or verify winning witnesses and failed near-misses."
+      ],
+      "uncertainty": "Short routes could make the second phase trivial or leave the delayed gate hard to read.",
+      "acceptance": "In the first spike, demonstrate one board where moving one beat earlier loses and an inserted wait wins. Ship three or more authored boards with distinct coordination requirements; independently replay winners and fail a near-miss, then undo/replay to the identical state.",
+      "conditions": "Works offline with keyboard or command input; provide help and an explicit terminal outcome. If graphical, capture actual desktop and small-screen play.",
+      "value": "A player can turn a past mistake into a deliberately timed future collaborator. The two-keeper orchard and one permanently committed tape focus the puzzle on phase and anticipation.",
+      "novelty": "The indexed railway projects route trains through turnouts and the registered Understudy schedules actors; neither replays a player-authored beat sequence to operate gates. Chronotron is prior art for time copies; timing tiles and a single immutable tape bound this design.",
+      "resources": "Original maps, standard-library or browser state machine; no external game assets.",
+      "references": [
+        {
+          "name": "Chronotron author page",
+          "url": "https://www.newgrounds.com/portal/view/439647",
+          "observation": "The developer describes recording a player's movements and replaying previous selves after using the time pod; paradoxes follow if a prior return becomes impossible."
+        },
+        {
+          "name": "PuzzleScript rules",
+          "url": "https://www.puzzlescript.net/Documentation/rules.html",
+          "observation": "Directional intent is explicit in rewrite patterns, and late rules can cancel a turn when movement failed. This makes the choice of phase order inspectable."
+        },
+        {
+          "name": "Into the Breach",
+          "url": "https://subsetgames.com/itb.html",
+          "observation": "The developer describes telegraphing every opposing attack before a turn. Apply the legibility principle to the next ghost step and gate state."
+        }
+      ],
+      "rejection": "Latest coordination contained an earlier registered player-route/echo/door game (288)."
+    },
+    {
+      "slug": "foley-quilt",
+      "title": "Foley Quilt / 拟音拼台",
+      "category": "D",
+      "status": "rejected-peer-overlap",
+      "user_action": "Arrange named object recordings into a timed scene, then render a stereo master and open its region labels in a sound editor.",
+      "mechanism": "Compile a declarative cue sheet into frame intervals; trim source ranges, apply per-cue ramps and stereo pan, and mix overlapping cues. Emit the audio, portable cue labels and a measured peak report.",
+      "inputs_outputs": "Local PCM WAV files and structured cue sheet → stereo PCM WAV, Audacity region-label TSV and render report with source/scene bounds.",
+      "hard_parts": [
+        "Map sample rates and decimal times to frame bounds without accumulating drift; keep overlapping cue intervals correct.",
+        "Apply pan/gain/fades predictably and detect clipping or apply a documented whole-mix attenuation rather than silently flattening the mix."
+      ],
+      "uncertainty": "Common mono/stereo and short-cue cases could produce silent samples, seam clicks or inconsistent phase; predeclare supported rates, widths and trim behavior.",
+      "acceptance": "Render a six-to-ten-second original scene with at least three overlapping cues. On a separate impulse fixture, prove left/right onset, trim, output duration and fade endpoints, reopen the output and compare with the timeline.",
+      "conditions": "Run via documented CLI without cloud services. Reject a missing source and out-of-bounds trim with named cues and no partial export; retain the original source recordings.",
+      "value": "A rehearsal editor can share the mixed scene and editable timing labels and reproduce a revision by changing a cue sheet. QLab documents precise level/timing/routing needs for show playback; Audacity documents exchanging region labels between applications.",
+      "novelty": "Roomtone simulates reflected paths from positions; Drop Score sonifies bouncing balls; registered Index00 splits CD gaps. This authors a new multitrack sound scene from recordings.",
+      "resources": "Python wave/array/math or NumPy; author or synthesize original foley fixtures and label them accurately. No sample-library license obligation when fixtures are original.",
+      "references": [
+        {
+          "name": "QLab audio cues",
+          "url": "https://qlab.app/docs/v5/audio/audio-cues/",
+          "observation": "Audio cues connect a specific source and output patch, with controls for timing and levels; WAV is among recommended formats for precise playback."
+        },
+        {
+          "name": "Audacity label interchange",
+          "url": "https://manual.audacityteam.org/man/importing_and_exporting_labels.html",
+          "observation": "Default region labels use three tab-separated columns: start seconds, end seconds, text. Point labels repeat the start time. The manual documents transferring timing information into other applications."
+        },
+        {
+          "name": "FFmpeg adelay",
+          "url": "https://ffmpeg.org/ffmpeg-filters.html#adelay",
+          "observation": "The filter fills delayed channels with silence and supports sample-exact delays by suffixing an integer with S, providing an independent offset oracle."
+        }
+      ],
+      "rejection": "Latest coordination contained an earlier registered timed-event Foley mix (286)."
+    },
+    {
+      "slug": "salt-negative",
+      "title": "Salt Negative / 盐影三联",
+      "category": "A",
+      "status": "recommended",
+      "user_action": "Render three named mineral prints from a shared edition seed, change one nucleation mask, and compare where branches grew and when each ink appeared.",
+      "mechanism": "Random walkers attach by four-neighbor contact to an initial line, arc or island seed. Store arrival order and parent cell at every attachment. Use the evolving skeleton, elapsed growth and a designed pigment sequence to produce negative-space plates from the same recorded history.",
+      "inputs_outputs": "Edition number, named mask, particle target and pigment score → triptych artwork, individual vector/raster plates and a compressed growth log or replay strip.",
+      "hard_parts": [
+        "Keep walkers productive near a sparse aggregate without introducing wraparound or disconnected attachments; bound attempts and launch geometry.",
+        "Design distinct silhouettes and visible age layers at print size; reproducible randomness and stable serialization must survive re-renders."
+      ],
+      "uncertainty": "Unconstrained walkers may overgrow the frame or make all three plates visually interchangeable.",
+      "acceptance": "Generate a fixed edition twice with matching artifact digests. Verify every nonseed pixel is unique, in bounds and adjacent to an earlier deposited cell. Independently inspect the three prints at print resolution and check that mask changes alter geometry. Include at least one completed ensemble.",
+      "conditions": "Offline render with a hard attempt budget and a visible partial-result/error diagnostic for exhausted budgets. The work is algorithmic art, without mineral-physics validation claims.",
+      "value": "The space the crystals failed to reach becomes the subject; the successive colors preserve the history of an irreversible event.",
+      "novelty": "Float Ink deforms existing pigment under brush actions, Roulette Press builds periodic curves and the registered contour project extracts isolines. Here the result is an irreversible discrete growth history controlled by seed boundaries.",
+      "resources": "Seeded PRNG, integer occupancy, Python SVG writer and optional Pillow preview. All plate geometry and pigment choices original.",
+      "references": [
+        {
+          "name": "Witten & Sander, Diffusion-limited aggregation",
+          "url": "https://journals.aps.org/prb/abstract/10.1103/PhysRevB.27.5686",
+          "observation": "The paper defines DLA as irreversible attachment limited by diffusion and describes branching scale-invariant objects; it supports the mechanism, not a quantitative mineral claim."
+        },
+        {
+          "name": "NetLogo Models Library DLA",
+          "url": "https://ccl.northwestern.edu/netlogo/models/DLA",
+          "observation": "Its seed starts at the center, new particles replace stuck ones, and walkers may launch near the aggregate's enclosing circle to reduce waiting; it stops before wraparound distorts the result."
+        },
+        {
+          "name": "The Coding Train DLA",
+          "url": "https://thecodingtrain.com/challenges/34-diffusion-limited-aggregation",
+          "observation": "The visual coding challenge demonstrates random walkers forming clusters around one or multiple seed points; using different artist-designed seed boundaries is technically plausible."
+        }
+      ]
+    },
+    {
+      "slug": "ink-neighbors",
+      "title": "Ink Neighbors / 墨迹邻居",
+      "category": "E",
+      "status": "rejected-peer-overlap",
+      "user_action": "Classify an 8×8 digit, inspect similar real training examples, change the rejection threshold to see accuracy versus coverage, and label a personal glyph for a revised model.",
+      "mechanism": "Fit a small ten-class regularized softmax model on UCI Optdigits pixels, reserve separate calibration rows for threshold selection and expose the top-two margin with nearest labeled training exemplars. Persist corrections separately; an explicit refit produces a new model digest.",
+      "inputs_outputs": "UCI original training/test splits, 64-value glyph and optional user corrections → fitted weights, predictions or abstentions, exemplar distances, per-class confusion and accuracy/coverage report.",
+      "hard_parts": [
+        "Keep fit, score-threshold selection, personal corrections and the original writer-disjoint test distinct. Label scores accurately, and disclose coverage on ambiguous examples.",
+        "Implement stable multiclass optimization and reproducible model serialization; one personalized example must change model parameters without accidentally adding test labels to the training set."
+      ],
+      "uncertainty": "A digit recognizer can score well on the catalog and poorly on freehand input; the model only claims results on prescribed normalization and the stated benchmark.",
+      "acceptance": "Train using the catalog's 30-writer source split and measure once on its 13 unseen writers; beat the training-majority baseline materially, with a target of 90% accuracy, otherwise disclose the achieved result. Confirm blanks abstain, correction refit alters the model, serialization round-trips, and increasing rejection threshold cannot increase coverage.",
+      "conditions": "The actual official zip has been fetched to /tmp/ink-neighbors-source.zip and its optdigits.names inspected. Archive contains 3,823 train and 1,797 test records. Package an attributed copy or a reproducible download path. Never treat scikit-learn load_digits as the official train set.",
+      "value": "Learners inspect a recognizer's real errors and choose the cost of abstaining instead of assuming every top prediction deserves a label. A separate benchmark and correction history let them assess the consequence of personalization.",
+      "novelty": "Registered OCR Jury reconciles multiple transcript strings; registered chord annotator decodes note sequences. Here pixels directly drive a trained ten-class model; the meaningful result is a ranked recognition and risk–coverage curve.",
+      "resources": "UCI Optical Recognition of Handwritten Digits, E. Alpaydin and C. Kaynak, CC BY 4.0. NumPy or a transparent CPU learner; no external model service. The original archive is https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip.",
+      "references": [
+        {
+          "name": "UCI Optdigits catalog",
+          "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+          "observation": "The 32×32 handwriting forms were pooled into 8×8 blocks with counts 0–16. Thirty writers supplied training data, thirteen others supplied test data. UCI specifies CC BY 4.0."
+        },
+        {
+          "name": "scikit-learn digit classification example",
+          "url": "https://scikit-learn.org/stable/auto_examples/classification/plot_digits_classification.html",
+          "observation": "The worked example compares predicted and true digit labels, then presents a confusion matrix and per-class precision/recall; its numerical result is not our benchmark."
+        },
+        {
+          "name": "Keras simple MNIST convnet",
+          "url": "https://keras.io/examples/vision/mnist_convnet/",
+          "observation": "The example explicitly separates training/validation from evaluation on x_test/y_test, reporting test loss and accuracy after training. Its larger MNIST input and CNN are outside the proposed scope."
+        },
+        {
+          "name": "scikit-learn probability calibration",
+          "url": "https://scikit-learn.org/stable/modules/calibration.html",
+          "observation": "The guide distinguishes classifier scores from calibrated likelihoods and compares prediction bins with observed frequencies; the proposed interface labels raw margins as scores."
+        }
+      ],
+      "rejection": "Coordination advanced after discovery; an earlier peer claim now covers the same pixel digit-recognition and exemplar workflow (ink-neighbor)."
+    },
+    {
+      "slug": "pivot-pantry",
+      "title": "Pivot Pantry / 动帧对轴",
+      "category": "D",
+      "status": "rejected-peer-overlap",
+      "user_action": "Give an atlas packer a sequence of transparent sprite frames and foot anchors; pack them tightly, then reconstruct and compare the registered sequence.",
+      "mechanism": "Trim alpha bounds, transform pivot coordinates into trimmed space, pack non-overlapping rectangles with padding, and emit enough offset information to recover original positions and timing.",
+      "inputs_outputs": "RGBA PNG sequence and per-frame origin/duration manifest → packed PNG atlas, machine-readable rectangles/anchors and reconstructed proof frames.",
+      "hard_parts": [
+        "Track trim origin, original size and pivot when the anchor falls outside the visible pixels or a frame is empty.",
+        "Deterministically place padded rectangles within an atlas bound and make a separate reader reconstruct source samples exactly for supported inputs."
+      ],
+      "uncertainty": "Many tools already pack sprites; the added value depends on practical, independently verifiable proof of pivot stability and output compatibility.",
+      "acceptance": "Use a stepping animation with changing bboxes and a fixed planted heel. Reconstruct each frame and compare visible RGBA pixels and world-space pivots, including empty/one-pixel frames; reject an undersized atlas.",
+      "conditions": "Publish the exact schema and a source/proof contact sheet. Claim engine import only for formats actually imported and verified. Document equivalent transparent-color handling.",
+      "value": "Game artists can combine frames without moving a planted foot when a trim rectangle changes. TexturePacker documents preserving original size on trim, Godot exposes region and margin, and Aseprite demonstrates production use of sprite-sheet plus metadata exports.",
+      "novelty": "Spindle Atlas prints animation poses on a rotating disc. This alternate handles variable raster extents and reversible sprite registration, with a separate readback check.",
+      "resources": "Python, Pillow; author original frames and simple input JSON.",
+      "references": [
+        {
+          "name": "Aseprite CLI",
+          "url": "https://aseprite.org/docs/cli/",
+          "observation": "The CLI can emit a sheet PNG plus JSON metadata; its atlas layout modes include packed and it can split frames/layers."
+        },
+        {
+          "name": "TexturePacker command line",
+          "url": "https://www.codeandweb.com/texturepacker/documentation/commandline/parameters",
+          "observation": "Trim keeps the original sprite size in metadata while Crop uses the trimmed size; edge extrusion addresses sampling gaps."
+        },
+        {
+          "name": "Godot AtlasTexture",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_atlastexture.html",
+          "observation": "An atlas resource selects a rectangle and has a separate margin; its documentation cites reducing texture memory and rendering calls as reasons for packing."
+        }
+      ],
+      "rejection": "Coordination advanced after discovery; an earlier peer claim now covers the same trimmed animation sprite atlas workflow (sprite-quilt)."
+    },
+    {
+      "slug": "pigment-tutor",
+      "title": "Pigment Tutor / 图版习色",
+      "category": "E",
+      "status": "recommended",
+      "user_action": "On an original decorative plate, mark a few examples of ink and substrate. Train a classifier, inspect its uncertain patches, apply it to a second plate and add correction strokes before exporting an editable mask.",
+      "mechanism": "Train a small regularized logistic classifier on sparse labeled pixels. Compare an RGB-only baseline against the same learner with fixed multiscale local means, spread and edge features. Normalize from training labels only, fit class-balanced weights, export model scores, and retrain with corrected labels. Record where new ink decisions extend beyond the stroke itself.",
+      "inputs_outputs": "Local plate raster plus labeled strokes keyed to image coordinates and class → reproducible fitted parameters, per-pixel score raster, thresholded mask, correction log and per-plate comparison.",
+      "hard_parts": [
+        "Fit and apply texture features consistently at image edges and across plates while retaining fine ink contours. Label model estimates as scores or uncalibrated probabilities.",
+        "Separate sparse training strokes and corrected plates from untouched reference masks. Evaluate before/after on untouched plates or withheld correction regions so that painting over an error cannot masquerade as model generalization."
+      ],
+      "uncertainty": "Multiscale evidence can erase small marks and can overfit the paper texture of one plate. Compare thin-line recall, whole-region IoU, true spatial transfer and a hard image with ambiguous paper or ink.",
+      "acceptance": "Pre-register fixed independent training, correction and evaluation plates. Compare both feature modes on identical strokes and a frozen test set. Report plate-level foreground IoU, thin-stroke recall and a threshold sweep. A correction must change a scored pixel outside its brush footprint, and saving/reloading the model must reproduce the output. Include one negative case or explicit failure to beat RGB. On the museum scan export an actual annotated region and mask; without a reference mask make only a qualitative observation.",
+      "conditions": "Offline. Plot or return usable probability/uncertainty maps, adjustable threshold, brush editing and actual mask export. Require both classes and report malformed/empty labels. Constrain image resolution and record downsampling method and transforms. A held-out test image used for scoring must remain absent from fit and parameter tuning.",
+      "value": "A decorative-print editor can isolate painted motifs from streaked, aged paper and revise the same classifier on similar material. ilastik and Weka explicitly document this sparse correction and reapplication workflow. Its usefulness for this particular collection is a testable adaptation.",
+      "novelty": "Tessera Ledger redistributes colors to fixed inventory, registered ink-neighbor classifies entire handwritten digits, and sprite-quilt packs known RGBA sprites. Pigment Tutor learns dense per-pixel ink masks from sparse corrections and tests transfer between plates.",
+      "resources": "Original seeded plates with known masks for quantitative evaluation. Real public-domain image: Japan, Textile Design for Stencil, 17th century, paint on paper, Rogers Fund 1920, Met 20.98.1 / object 68421. Observed dark green clustered motifs, pale birds and irregular stained/creased tan substrate. Official 479×625 JPEG obtained and opened at /tmp/pigment-tutor-met-68421.jpg; SHA256 f6d413f669d0539cec9b07d233e2c1302ea8d8337f58a5b604996c6ee9cd9596. Original metadata at /tmp/pigment-tutor-source.json. Distinguish a scan-derived mask from museum ground truth.",
+      "references": [
+        {
+          "name": "ilastik pixel classification",
+          "url": "https://www.ilastik.org/documentation/pixelclassification/pixelclassification",
+          "observation": "The workflow fits a random forest to annotated pixels using intensity, edge and texture features. It displays uncertainty and reuses a trained classifier on previously unseen images."
+        },
+        {
+          "name": "Trainable Weka Segmentation",
+          "url": "https://imagej.net/plugins/tws/",
+          "observation": "The plugin provides a toggled prediction overlay, separate most-likely-class and per-class probability outputs, and a saved classifier that can be applied to another image or stack."
+        },
+        {
+          "name": "scikit-image trainable segmentation",
+          "url": "https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_trainable_segmentation.html",
+          "observation": "The worked example trains on nonzero sparse mask labels with multiscale local-intensity, edge and texture features, then predicts the unlabelled pixels."
+        },
+        {
+          "name": "The Met, Textile Design for Stencil",
+          "url": "https://www.metmuseum.org/art/collection/search/68421",
+          "observation": "The object record identifies Japan, paint on paper, 17th century and explicitly labels the image Public Domain. Its collection API independently returns isPublicDomain=true and a working image URL."
+        },
+        {
+          "name": "Met Open Access JPEG",
+          "url": "https://images.metmuseum.org/CRDImages/as/web-large/DP14480.jpg",
+          "observation": "Downloaded and visually inspected. The visible recurring green foliage is distinct from some background stains but fine, near-paper-tone strokes complicate a simple binary definition."
+        }
+      ]
+    },
+    {
+      "slug": "domino-scorebook",
+      "title": "Domino Scorebook / 翻骨牌簿",
+      "category": "B",
+      "status": "recommended",
+      "user_action": "Choose a domino from a face-up ring and attach it to the left or right end of a chain. Preview which neighbor that direction will permanently turn down, then decide whether a quick score is worth losing that tile.",
+      "mechanism": "Single-player, full information. A fixed starting domino supplies ordered left and right ends. On each move choose a live rack position and L or R whose exposed pip matches one end of that tile; flip the tile as needed so the unused pip becomes the new endpoint. Doubles add no branch. Remove the played tile from its rack slot. A left attachment turns down the next still-face-up tile clockwise from that slot; a right attachment turns down the next still-face-up tile counterclockwise. Skip empty or face-down slots and wrap the ring. If no other tile remains, burn nothing. Burned tiles stay unavailable until restart. Pips, order and burn previews are public. Score 1 plus the newly exposed pip, plus 3 when the resulting two ends match. End immediately when no face-up tile can attach. A replay records rack IDs and placement side; a blocked hand can be reviewed or replayed.",
+      "inputs_outputs": "Ordered seed and face-up rack, player choices of tile ID and side → oriented chain, burn ledger, score and terminal status. A replay includes board ID/version, then moves; readback recomputes moves and score.",
+      "hard_parts": [
+        "Treat L and R separately even if displayed endpoint pips agree: they can burn different neighbors. Make ID, orientation, clockwise direction, wrap-around, depleted ring and undo/redos explicit.",
+        "Find authored puzzles in which a tempting high exposed pip destroys a necessary future move. Compare optimal continuation with immediate-gain greedy play on exactly the same boards, not curated score text."
+      ],
+      "uncertainty": "Optimal strategy may collapse to maximizing the new pip or never changing ends. Reject or revise boards without a validated greedy trap or genuinely distinct opposite-side outcome.",
+      "acceptance": "Three authored challenge boards teach matching, directional sacrifice, and a delayed bonus in turn; suggested rack sizes 5, 7 and 9. Independently enumerate legal terminal histories for each; record optimum, witness and one lower-scoring legal play. First board introduces play, second must have a rack tile playable on both sides with different burned IDs, final must have greedy score strictly below optimum. In playable mode finish, undo, replay to the same score, then reject a forged move for a burned piece. Provide a target score established from real solver output, and either a hint or replay of the winning line.",
+      "conditions": "Finite double-six port (integer pips 0–6) with stable position IDs, no hidden state or chance. Ring can be played with paper dominoes and an ordered table. If browser-based, use clear text labels for score/side/rack and verify keyboard and mobile play.",
+      "value": "The visible price of each move makes route planning intelligible before committing. A short campaign and witness replay turn a failed hand into an explanation of the move that burned a useful tile.",
+      "novelty": "Block and Muggins provide endpoint matching or scoring; Kingdomino assigns public choices affecting subsequent selection. This original solitaire links left/right placement to mandatory opposite-direction removal of a neighboring unplayed tile. It differs from the coordination ghost/door game, signal routing, auctions and print-shop inventory.",
+      "resources": "Original boards and rules; Python/JS finite state machine plus exhaustive small-state oracle. No game art or external platform required.",
+      "references": [
+        {
+          "name": "Block Dominoes",
+          "url": "https://www.pagat.com/domino/line/block.html",
+          "observation": "Pagat documents matching on the ends of a line and blocked hands; its strategy section explains why controlling suits at visible endpoints changes later options."
+        },
+        {
+          "name": "Muggins",
+          "url": "https://www.pagat.com/domino/line/muggins.html",
+          "observation": "After placement, Muggins scores the then-exposed ends (multiples of five). Nonspinner doubles keep a two-ended layout. This motivates legible endpoint-dependent scoring."
+        },
+        {
+          "name": "Kingdomino official rulebook",
+          "url": "https://blueorangegames.eu/wp-content/uploads/2023/04/Kingdomino-Rules-EN.pdf",
+          "observation": "A public ordered display of terrain dominoes is drafted with kings, alongside local matching and spatial score constraints. Distinguish the public choice from an unseen draw."
+        },
+        {
+          "name": "Azul, Spiel des Jahres jury",
+          "url": "https://www.spiel-des-jahres.de/en/games/azul/",
+          "observation": "Each pick takes all tiles of one type from a factory; the remaining market and overstock risk create effects beyond the chosen tile. This informs a visible cost preview."
+        }
+      ]
+    },
+    {
+      "slug": "pinch-recorder",
+      "title": "Pinch Recorder / 唱纹纸样",
+      "category": "D",
+      "status": "recommended",
+      "user_action": "Select a short mono PCM passage and choose a displacement scale, RPM, radial pitch bounds and blank width. Compare a fixed-pitch layout with adaptive spacing, zoom the least-clear angular sectors, and export the spiral as a print and annotated proof.",
+      "mechanism": "Map time to revolution and angular sector via RPM. Each sector retains the maximum absolute normalized PCM amplitude of its entire interval; use a declared scale in micrometres/full scale, plus a base half-width, to obtain a conservative lateral envelope. For turn k, center radius inside a revolution is R[k]-f*p[k], with R[k+1]=R[k]-p[k]. Adjacent centers at equal phase f are separated by (1-f)*p[k]+f*p[k+1]. In each angular bin use the smaller endpoint separation minus both same-angle half-envelopes as a certified lower bound on the modeled radial land. Feed neighboring-turn envelope bounds into a bounded variable-pitch authoring strategy; report remaining deficits if even maximum pitch cannot accommodate them. Option: use a conservative max-adjacent-demand schedule and identify that it need not be optimally tight. Compare with fixed pitch at equal declared criteria.",
+      "inputs_outputs": "Mono PCM WAV, RPM, base half-width, micrometres-per-unit displacement, land target, min/max pitch and radial band → model SVG paper proof, per-sector CSV/JSON containing both source time windows, envelope, separation and modeled land, plus used/available band and any shortfall.",
+      "hard_parts": [
+        "Keep turn-to-turn angular bins aligned through noninteger samples per revolution; cover every sample, handle a final partial turn, and keep stereo conversion or rejection explicit.",
+        "Variable pitch makes centerline spacing interpolate two neighboring pitch values. A bound using only the current pitch is wrong when pitch changes; compare an independent equal-angle sampler with the exported lower bounds, paying attention to adjacent turn boundaries."
+      ],
+      "uncertainty": "Independent maximum amplitudes in adjacent windows can overestimate required clearance for anti-phased peaks. The comparison should reveal this conservatism. Raw PCM is not cutter displacement without an explicit scale and model.",
+      "acceptance": "On silence and constant amplitude, reproduce analytic fixed-pitch land p - 2*(base_half_width + scale*abs_amplitude). A brief impulse affects only source bins sharing that angular neighborhood and their paired neighbors. Test two RPMs and a noninteger samples-per-revolution case, plus an inadequate maximum pitch and a final partial turn. Independently rederive phase-indexed separation from exported radii and compare to reported lower bounds. A mixed quiet/loud piece must yield visibly different artwork under fixed/adaptive layouts and show the space/clearance tradeoff; if adaptive uses more band in a case, report it.",
+      "conditions": "Offline. Offline PCM treated as abstract radial displacement; output is a quantitative paper proof of this discrete mono envelope model. Real cutting applies velocity/EQ, depth, stylus geometry and machine limits; field validation would require specialist equipment. Export no machine-control files or claims about playable/masterable media. Provide audio-derived examples plus a readable print.",
+      "value": "Recorded disc cutting uses advance signals to budget spacing before loud passages and visual inspection to check available land. Musicians and print artists can turn that real editing decision into an inspectable, reproducible work on paper and compare the radial cost of design decisions.",
+      "novelty": "Prior indexed foley mixes and timing tools place recordings on timelines. This project takes an existing recording as geometry-driving material, resolves adjacent revolutions at equal angle and turns their clearance constraints into a printable proof.",
+      "resources": "Standard PCM and a small authored sound passage; deterministic CPU geometry and SVG generation; NumPy/Pillow optional. Documents a simplified amplitude-to-displacement convention, not reproduction of a commercial simulation.",
+      "references": [
+        {
+          "name": "Professional studio workflow, Neptune Mastering",
+          "url": "https://neptunemastering.com/process-cutting-lacquers/",
+          "observation": "The studio describes an advance signal reaching pitch/depth controls ahead of cutting, and relates radial band width, lines per mm and RPM to playing time. It distinguishes average planning pitch from real controller settings."
+        },
+        {
+          "name": "TDR SimuLathe CUT",
+          "url": "https://www.tokyodawn.net/tdr-simulathe-cut/",
+          "observation": "The manufacturer exposes groove excursion, width, velocity, a virtual microscope and disc heatmaps including land. A manual playhead supports inspecting a selected position."
+        },
+        {
+          "name": "Haynes and Brennan, db Magazine, November 1979",
+          "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-DB-Magazine/70s/DB-1979-11.pdf#page=50",
+          "observation": "The original technical article describes separate preview and delayed program signals for the spacing servo and cutter, and explains why louder passages take more lateral space."
+        }
+      ]
+    }
+  ],
+  "designer": {
+    "skill": "https://github.com/juglanshutao-sudo/codex-designer/blob/feat/codex-wish-native/SKILL.md",
+    "full_wish": "https://github.com/juglanshutao-sudo/codex-designer/blob/feat/codex-wish-native/prompts/wish-mode-full.zh-CN.md",
+    "toolkit": "https://github.com/juglanshutao-sudo/codex-designer/blob/feat/codex-wish-native/references/wish-toolkit.md",
+    "methodology": "https://github.com/juglanshutao-sudo/codex-designer/blob/feat/codex-wish-native/references/design-methodology.md",
+    "craft": "https://github.com/juglanshutao-sudo/codex-designer/blob/feat/codex-wish-native/references/craft-patterns.md",
+    "delivery": "https://github.com/juglanshutao-sudo/codex-designer/blob/feat/codex-wish-native/references/delivery.md"
+  }
+}

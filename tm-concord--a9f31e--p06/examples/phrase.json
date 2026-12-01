@@ -1,5 +1,6 @@
 {
-  "schema": "tm-concord/1",
+  "schema": "tm-concord/2",
+  "scope": "main",
   "query": "air filter",
   "from": "en-US",
   "to": "zh-CN",
@@ -47,7 +48,12 @@
         }
       ],
       "match": "phrase",
-      "score": 1.0
+      "score": 1.0,
+      "hit": {
+        "flow": "main",
+        "index": null,
+        "text": "Air filter status"
+      }
     },
     {
       "file": "examples/workshop.tmx",
@@ -74,7 +80,12 @@
         }
       ],
       "match": "phrase",
-      "score": 1.0
+      "score": 1.0,
+      "hit": {
+        "flow": "main",
+        "index": null,
+        "text": "Remove the air filter."
+      }
     },
     {
       "file": "examples/workshop.tmx",
@@ -101,7 +112,12 @@
         }
       ],
       "match": "phrase",
-      "score": 1.0
+      "score": 1.0,
+      "hit": {
+        "flow": "main",
+        "index": null,
+        "text": "Replace the air filter."
+      }
     }
   ]
 }

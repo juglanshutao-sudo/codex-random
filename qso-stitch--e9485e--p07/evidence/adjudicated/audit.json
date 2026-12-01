@@ -1,0 +1,306 @@
+{
+  "inputs": {
+    "L": {
+      "filename": "field.adi",
+      "sha256": "846054731f3a8d62e15cc02e475618f38e0f113b75497f5cd75f874b63a20a1f",
+      "records": 5,
+      "header": "Field laptop export\n<PROGRAMID:8>FieldLog<USERDEF1:8:S>Rig note<EOH>"
+    },
+    "R": {
+      "filename": "shack.adi",
+      "sha256": "5c18f0f0a65c0887a3e234fef4ffa11c5dff512ff348e32714981dd2e1b412c6",
+      "records": 5,
+      "header": "Shack log, retrieved confirmation export\n<PROGRAMID:5>Shack<USERDEF1:9:N>Rig watts<EOH>"
+    }
+  },
+  "tolerance_seconds": 15,
+  "summary": {
+    "left": 5,
+    "right": 5,
+    "candidates": 5,
+    "ambiguous_candidates": 4,
+    "merged_pairs": 3,
+    "invalid_keys": 1,
+    "output": 7
+  },
+  "invalid_keys": {
+    "L5": "invalid UTC date/time 20261018 2461"
+  },
+  "candidates": [
+    {
+      "left": "L1",
+      "right": "R1",
+      "delta_seconds_right_minus_left": 8,
+      "isolated": true,
+      "left_start": [
+        "20261017",
+        "235958"
+      ],
+      "right_start": [
+        "20261018",
+        "000006"
+      ],
+      "call": "N0LAB/P",
+      "band": "20M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {
+        "CALL": {
+          "left": {
+            "name": "CALL",
+            "type": "",
+            "value": "N0LAB/P"
+          },
+          "right": {
+            "name": "CALL",
+            "type": "",
+            "value": "n0lab/p"
+          }
+        },
+        "BAND": {
+          "left": {
+            "name": "BAND",
+            "type": "",
+            "value": "20M"
+          },
+          "right": {
+            "name": "BAND",
+            "type": "",
+            "value": "20m"
+          }
+        },
+        "QSO_DATE": {
+          "left": {
+            "name": "QSO_DATE",
+            "type": "",
+            "value": "20261017"
+          },
+          "right": {
+            "name": "QSO_DATE",
+            "type": "",
+            "value": "20261018"
+          }
+        },
+        "TIME_ON": {
+          "left": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "235958"
+          },
+          "right": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "000006"
+          }
+        },
+        "RST_RCVD": {
+          "left": {
+            "name": "RST_RCVD",
+            "type": "",
+            "value": "579"
+          },
+          "right": {
+            "name": "RST_RCVD",
+            "type": "",
+            "value": "599"
+          }
+        }
+      },
+      "action": "merge",
+      "take_right": [
+        "@START",
+        "RST_RCVD"
+      ]
+    },
+    {
+      "left": "L2",
+      "right": "R2",
+      "delta_seconds_right_minus_left": 9,
+      "isolated": false,
+      "left_start": [
+        "20261018",
+        "010000"
+      ],
+      "right_start": [
+        "20261018",
+        "010009"
+      ],
+      "call": "N0RPT",
+      "band": "40M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {
+        "TIME_ON": {
+          "left": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "010000"
+          },
+          "right": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "010009"
+          }
+        }
+      },
+      "action": "merge",
+      "take_right": []
+    },
+    {
+      "left": "L2",
+      "right": "R3",
+      "delta_seconds_right_minus_left": 11,
+      "isolated": false,
+      "left_start": [
+        "20261018",
+        "010000"
+      ],
+      "right_start": [
+        "20261018",
+        "010011"
+      ],
+      "call": "N0RPT",
+      "band": "40M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {
+        "TIME_ON": {
+          "left": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "010000"
+          },
+          "right": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "010011"
+          }
+        }
+      },
+      "action": "hold",
+      "take_right": []
+    },
+    {
+      "left": "L3",
+      "right": "R2",
+      "delta_seconds_right_minus_left": -11,
+      "isolated": false,
+      "left_start": [
+        "20261018",
+        "010020"
+      ],
+      "right_start": [
+        "20261018",
+        "010009"
+      ],
+      "call": "N0RPT",
+      "band": "40M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {
+        "TIME_ON": {
+          "left": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "010020"
+          },
+          "right": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "010009"
+          }
+        }
+      },
+      "action": "hold",
+      "take_right": []
+    },
+    {
+      "left": "L3",
+      "right": "R3",
+      "delta_seconds_right_minus_left": -9,
+      "isolated": false,
+      "left_start": [
+        "20261018",
+        "010020"
+      ],
+      "right_start": [
+        "20261018",
+        "010011"
+      ],
+      "call": "N0RPT",
+      "band": "40M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {
+        "TIME_ON": {
+          "left": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "010020"
+          },
+          "right": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "010011"
+          }
+        }
+      },
+      "action": "merge",
+      "take_right": []
+    }
+  ],
+  "outputs": [
+    {
+      "output": 1,
+      "sources": [
+        "L1",
+        "R1"
+      ],
+      "reason": "isolated-pair"
+    },
+    {
+      "output": 2,
+      "sources": [
+        "L2",
+        "R2"
+      ],
+      "reason": "operator-pair"
+    },
+    {
+      "output": 3,
+      "sources": [
+        "L3",
+        "R3"
+      ],
+      "reason": "operator-pair"
+    },
+    {
+      "output": 4,
+      "sources": [
+        "L4"
+      ],
+      "reason": "no-candidate"
+    },
+    {
+      "output": 5,
+      "sources": [
+        "L5"
+      ],
+      "reason": "invalid-key"
+    },
+    {
+      "output": 6,
+      "sources": [
+        "R4"
+      ],
+      "reason": "no-candidate"
+    },
+    {
+      "output": 7,
+      "sources": [
+        "R5"
+      ],
+      "reason": "no-candidate"
+    }
+  ]
+}

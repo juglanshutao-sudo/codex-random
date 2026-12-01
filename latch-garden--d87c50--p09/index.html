@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f0e5">
+<title>Latch Garden · A botanical puzzle</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="garden.css">
+<script defer src="chambers.js"></script><script defer src="art.js"></script><script defer src="garden.js"></script>
+</head>
+<body>
+<div class="page">
+<header class="mast"><div class="wordmark"><canvas id="seal" width="56" height="54" aria-hidden="true"></canvas><span>Latch <i>Garden</i></span></div><nav aria-label="Garden navigation"><button id="index" class="navbtn"><span aria-hidden="true">▦</span> Garden index</button><button id="help" class="navbtn"><b class="qmark" aria-hidden="true">?</b> Field guide</button></nav></header>
+<main>
+<div class="play-layout">
+<section class="intro" aria-labelledby="title"><div class="eyebrow"><span class="dot"></span><span id="chapter"></span></div><h1 id="title"></h1><p id="lesson"></p>
+<div class="key"><h2 class="smallcap">Field key</h2><div class="key-list"><div><canvas data-icon="plate" width="32" height="32"></canvas><span id="plate-label">Rose plate</span></div><div><canvas data-icon="gate" width="32" height="32"></canvas><span>Thorn gate</span></div><div><canvas data-icon="flower" width="32" height="32"></canvas><span>Moonflower</span></div></div></div>
+</section>
+<section class="play" aria-label="Chamber play area"><div class="board-frame"><div class="scene"><canvas id="board" width="384" height="236" tabindex="0" role="application" aria-label="Garden board" aria-describedby="accessible-state"></canvas></div><div class="board-foot"><div class="stepbox"><span class="smallcap">Steps</span><strong id="steps">00</strong></div><div class="edit"><button id="undo" title="Undo the last step (Z)"><span aria-hidden="true">↶</span> Undo</button><button id="restart" title="Restart this chamber (R)"><span aria-hidden="true">⟳</span> Restart</button></div></div></div>
+<div class="input-line"><div class="move-hint"><span class="arrowkeys" aria-hidden="true">↑ ↓ ← →</span><span class="desktop-hint">Arrow keys or WASD to move</span><span class="mobile-hint">Tap an adjacent stone or use the arrows.</span></div><div id="notice" role="status"></div></div>
+<div id="dpad" aria-label="Movement controls"><button class="up" data-dir="U" aria-label="Move up">↑</button><button class="left" data-dir="L" aria-label="Move left">←</button><button class="down" data-dir="D" aria-label="Move down">↓</button><button class="right" data-dir="R" aria-label="Move right">→</button></div>
+<p class="sr" id="accessible-state" aria-live="polite"></p></section>
+</div>
+<section class="journey" aria-labelledby="path-label"><div class="journey-head"><h2 id="path-label" class="smallcap">Garden path</h2><span id="progress"></span></div><div id="trail"></div></section>
+</main></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button id="dismiss" aria-label="Close dialog">×</button><div id="dialog-content"></div></div></dialog>
+</body></html>

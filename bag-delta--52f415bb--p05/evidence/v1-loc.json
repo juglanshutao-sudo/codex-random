@@ -1,0 +1,38 @@
+{
+  "schema": "bag-delta/1",
+  "before": {
+    "path": "examples/loc-basic",
+    "checks_passed": true,
+    "errors": [],
+    "payload_files": 1,
+    "payload_bytes": 6,
+    "manifest_algorithms": [
+      "sha512"
+    ]
+  },
+  "after": {
+    "path": "examples/loc-basic",
+    "checks_passed": true,
+    "errors": [],
+    "payload_files": 1,
+    "payload_bytes": 6,
+    "manifest_algorithms": [
+      "sha512"
+    ]
+  },
+  "comparison": {
+    "payload_paths": {
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "unchanged_count": 1
+    },
+    "content_groups": [],
+    "tag_paths": {
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "unchanged_count": 3
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P01",
+  "slot": "P01",
+  "title": "重绘面积实验",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_sequence": 561,
+  "project_path": "projects/damage-atlas--a77c75db--p01",
+  "purpose": "渲染工程师决定何时合并失效矩形",
+  "core_mechanism": "对比逐矩形、包围盒与考虑调用成本的贪心/精确分组，以真实覆盖并集与重复绘制像素计代价",
+  "inputs_outputs": "矩形轨迹和调用代价→覆盖损耗、分组及小规模最优差距",
+  "schema_version": "1.0",
+  "name": "重绘面积实验",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "待独立审查",
+  "version": "V1",
+  "exploration": true,
+  "demand_evidence": [],
+  "references": [],
+  "reviews": [],
+  "evidence": [
+    "evidence/summary.json"
+  ],
+  "source_commit": "6d0077e24ef3a88473401361dd02474d7b60b7e7",
+  "demo": "evidence/summary.json"
+}

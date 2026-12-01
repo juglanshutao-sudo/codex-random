@@ -1,0 +1,13 @@
+{
+  "project_id": "20261201-e9485e-P14",
+  "batch_id": "20261201-e9485e",
+  "slot": "P14",
+  "name": "Level Loop · 水准手簿复核",
+  "category": "F",
+  "purpose": "让闭合与附合水准测量的技术员由测站读数和控制点得到可追溯的成果表与超限诊断。",
+  "mechanism": "验证单路线测站衔接，由原始后前视计算闭合差，以精确平方比较检查任务限差，在毫米格点按累计距离比例配分。",
+  "run": "python3 -B level.py samples/courtyard.json samples/courtyard.csv",
+  "verify": "python3 -B verify.py",
+  "evidence": ["v0/probe.py", "v0/results.txt", "samples/courtyard.csv", "samples/canal.csv", "samples/canal-over.csv", "samples/icsm-table6.csv", "evidence/courtyard.txt", "evidence/canal.txt", "evidence/canal-over.txt", "evidence/icsm-table6.txt", "evidence/verification.txt", "docs/sources.md"],
+  "status": "review_pending"
+}

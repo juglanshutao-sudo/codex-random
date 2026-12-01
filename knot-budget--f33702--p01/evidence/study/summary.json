@@ -1,0 +1,46 @@
+{
+  "conditions": 96,
+  "h1_violations": 0,
+  "h2_violations": 41,
+  "regular_increases": 31,
+  "regular_decreases": 38,
+  "regular_unchanged": 27,
+  "families": {
+    "affine_noise": {
+      "conditions": 24,
+      "h1_violations": 0,
+      "h2_violations": 15,
+      "max_segment_ratio": "9",
+      "regular_increases": 13,
+      "regular_decreases": 11,
+      "regular_unchanged": 0
+    },
+    "staircase": {
+      "conditions": 24,
+      "h1_violations": 0,
+      "h2_violations": 12,
+      "max_segment_ratio": "11/5",
+      "regular_increases": 8,
+      "regular_decreases": 4,
+      "regular_unchanged": 12
+    },
+    "pulse": {
+      "conditions": 24,
+      "h1_violations": 0,
+      "h2_violations": 4,
+      "max_segment_ratio": "11/8",
+      "regular_increases": 10,
+      "regular_decreases": 2,
+      "regular_unchanged": 12
+    },
+    "oscillatory": {
+      "conditions": 24,
+      "h1_violations": 0,
+      "h2_violations": 10,
+      "max_segment_ratio": "5/4",
+      "regular_increases": 0,
+      "regular_decreases": 21,
+      "regular_unchanged": 3
+    }
+  }
+}

@@ -1,0 +1,85 @@
+Independent methods review a93e6c P02 • 6bea2cf2572bace04bc3250d494e32b59d97679e
+$ cd /tmp/a93e6c-rmethods-snapshot/cellar-heat--a93e6c--p02
+$ OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python -B /tmp/a93e6c-rmethods-p02.py
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] scipy 1.17.0 numpy 2.3.5
+18 preregistered plus 15 off-grid asymmetric/random material cases; max analytic vs collocation relative error 4.962587506109989e-12
+FV73 film reversal maximum relative discrepancy 1.3367511525982573e-13 FV1 vs 2R1C 3.725515182777631e-16
+Independent dual-tolerance count 6 / 18
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--ro', '0', '--ri', '.25', '--period', '13', '--thickness', '.11', '--cells', '1'] status= 0 Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.11 m | Period 13 h | U 2.4828 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum        1.7679    0.71205     2.2303             0.000      0.0000
+2R1C             1.4553    0.58616     1.9542           -17.681     -0.2761
+FV(1)            1.4553    0.58616     1.9542           -17.681     -0.2761
+FV storage balance residual 1.66e-16; lag refers to a single cycle.
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--cells', '0'] status= 2 usage: case.py [-h] [--thickness THICKNESS] [--period PERIOD]
+               [--conductivity CONDUCTIVITY] [--capacity CAPACITY] [--ro RO]
+               [--ri RI] [--amplitude AMPLITUDE] [--cells CELLS]
+case.py: error: Choose an integer grid size between 1 and 4096.
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--period', '0'] status= 2 usage: case.py [-h] [--thickness THICKNESS] [--period PERIOD]
+               [--conductivity CONDUCTIVITY] [--capacity CAPACITY] [--ro RO]
+               [--ri RI] [--amplitude AMPLITUDE] [--cells CELLS]
+case.py: error: Period in hours must be finite and positive.
+['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'case.py', '--period', '1e308'] status= 0 Indoor heat flux under a sinusoidal outdoor load; indoor air held constant.
+Thickness 0.18 m | Period 1e+308 h | U 2.381 W/(m² K)
+method        peak W/m²     gain/U      lag h   amplitude err %   lag err h
+continuum         2.381    1.00000     0.0000             0.000     -0.0000
+2R1C              2.381    1.00000     0.0000             0.000     -0.0000
+FV(64)            2.381    1.00000     0.0000             0.000     -0.0000
+FV storage balance residual 2.85e-14; lag refers to a single cycle.
+low-frequency lag from Taylor expansion 6.635999999999999
+period 10000000000.0 omega 1.7453292519943296e-13 analytic lag h 6.636000022625586
+period 1e+100 omega 1.7453292519943295e-103 analytic lag h 4.761
+period 1e+300 omega 1.7453292519943294e-303 analytic lag h 4.761
+period 1e+308 omega 0.0 analytic lag h 0.0
+
+exit=0
+
+===== SELF-CONTAINED PROBE (save as probe.py and run in snapshot project) =====
+import cmath, math, os, platform, random, subprocess, sys
+import numpy as np
+import scipy
+from scipy.integrate import solve_bvp
+sys.path.insert(0,os.getcwd())
+from conduction import Wall, finite_volume, exact, one_capacity, frequency
+print(platform.platform(),sys.version,'scipy',scipy.__version__,'numpy',np.__version__)
+# Solve real and imaginary parts with a simultaneous adaptive collocation BVP.
+# No analytic transfer matrix, single-ended ODE integration or FV recurrence here.
+def collocation(w, omega):
+    def fun(x,y):
+        u,v,p,q=y
+        return np.array([-p/w.conductivity,-q/w.conductivity,omega*w.capacity*v,-omega*w.capacity*u])
+    def bc(a,b):
+        return [a[0]+w.outside_film*a[2]-1,a[1]+w.outside_film*a[3],
+                b[0]-w.inside_film*b[2],b[1]-w.inside_film*b[3]]
+    x=np.linspace(0,w.thickness,25);z=solve_bvp(fun,bc,x,np.zeros((4,25)),tol=1e-9,max_nodes=10000)
+    assert z.success
+    return complex(*z.y[2:,-1])
+worst=0; mirror=0;n1err=0;passed=0;primary=0; rng=random.Random(9283)
+rows=[(Wall(l,outside_film=o,inside_film=i),p) for o,i in [(0,0),(.04,.13)] for l in (.06,.18,.36) for p in (6,24,168)]
+for j in range(15):
+    rows.append((Wall(rng.uniform(.03,.28),rng.uniform(.5,1.5),rng.uniform(6e5,1.5e6),
+                    0 if j%2 else rng.uniform(.02,.19), 0 if j%3 else rng.uniform(.01,.12)),rng.uniform(9,90)))
+for idx,(w,p) in enumerate(rows):
+    om=frequency(p); ref=collocation(w,om); f=exact(w,om); g=one_capacity(w,om)
+    worst=max(worst,abs(f-ref)/abs(ref))
+    mirrored=Wall(w.thickness,w.conductivity,w.capacity,w.inside_film,w.outside_film)
+    mirror=max(mirror,abs(finite_volume(w,om,73).indoor_flux-finite_volume(mirrored,om,73).indoor_flux)/abs(ref))
+    n1err=max(n1err,abs(finite_volume(w,om,1).indoor_flux-g)/abs(g))
+    if idx<18:
+        primary+=1
+        passed+=abs(abs(g)-abs(ref))/abs(ref)<=.10 and abs(cmath.phase(g/ref))/(2*math.pi)<=.02
+print('18 preregistered plus 15 off-grid asymmetric/random material cases; max analytic vs collocation relative error',worst)
+print('FV73 film reversal maximum relative discrepancy',mirror,'FV1 vs 2R1C',n1err)
+print('Independent dual-tolerance count',passed,'/',primary)
+assert worst<1e-7 and mirror<1e-9 and n1err<1e-12 and passed==6
+for opts in [('--ro','0','--ri','.25','--period','13','--thickness','.11','--cells','1'),('--cells','0'),('--period','0'),('--period','1e308')]:
+    cmd=[sys.executable,'case.py',*opts];p=subprocess.run(cmd,capture_output=True,text=True)
+    print(cmd,'status=',p.returncode,(p.stdout+p.stderr).strip())
+from conduction import lag_hours
+w=Wall(); L=w.thickness; k=w.conductivity; c=w.capacity; ro=w.outside_film; ri=w.inside_film
+asymptotic=(c*L**3/(6*k**2)+c*L**2*(ro+ri)/(2*k)+c*L*ro*ri)*w.steady_gain/3600
+print('low-frequency lag from Taylor expansion',asymptotic)
+for period in (1e10,1e100,1e300,1e308):
+    omega=frequency(period)
+    print('period',period,'omega',omega,'analytic lag h',lag_hours(exact(w,omega),period))

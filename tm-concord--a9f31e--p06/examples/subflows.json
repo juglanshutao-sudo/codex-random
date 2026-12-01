@@ -1,0 +1,101 @@
+{
+  "schema": "tm-concord/2",
+  "scope": "subflows",
+  "query": "Filter diagram",
+  "from": "en",
+  "to": "fr",
+  "mode": "phrase",
+  "threshold": 0.45,
+  "limit": 15,
+  "total_hits": 2,
+  "files": [
+    {
+      "file": "examples/captions.tmx",
+      "units": 2,
+      "pairs": 2,
+      "without_pair": 0,
+      "languages": {
+        "en": 2,
+        "fr": 2
+      },
+      "header_source": "*all*"
+    }
+  ],
+  "results": [
+    {
+      "file": "examples/captions.tmx",
+      "unit": 1,
+      "tuid": "panel-1",
+      "source": {
+        "index": 1,
+        "lang": "en",
+        "text": "Service panel",
+        "subflows": [
+          "Fan diagram",
+          "Filter diagram"
+        ],
+        "props": []
+      },
+      "target": {
+        "index": 2,
+        "lang": "fr",
+        "text": "Tableau d’entretien",
+        "subflows": [
+          "Schéma du filtre",
+          "Schéma du ventilateur"
+        ],
+        "props": []
+      },
+      "props": [
+        {
+          "type": "document",
+          "value": "Maintenance console",
+          "lang": "en"
+        },
+        {
+          "type": "document",
+          "value": "Console de maintenance",
+          "lang": "fr"
+        }
+      ],
+      "match": "exact",
+      "score": 1.0,
+      "hit": {
+        "flow": "subflow",
+        "index": 2,
+        "text": "Filter diagram"
+      }
+    },
+    {
+      "file": "examples/captions.tmx",
+      "unit": 2,
+      "tuid": "icon",
+      "source": {
+        "index": 1,
+        "lang": "en",
+        "text": "",
+        "subflows": [
+          "Filter diagram"
+        ],
+        "props": []
+      },
+      "target": {
+        "index": 2,
+        "lang": "fr",
+        "text": "",
+        "subflows": [
+          "Vue du filtre"
+        ],
+        "props": []
+      },
+      "props": [],
+      "match": "exact",
+      "score": 1.0,
+      "hit": {
+        "flow": "subflow",
+        "index": 1,
+        "text": "Filter diagram"
+      }
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 """Finite-load rainflow cycles. Stresses and quantizer levels are decimal MPa."""
 from collections import deque
 from dataclasses import dataclass
-from decimal import Decimal, ROUND_HALF_EVEN
+from decimal import Decimal, localcontext
+from fractions import Fraction
 from math import fsum
 
 ZERO = Decimal(0)
@@ -24,12 +25,20 @@ def measured(values, step=ZERO, origin=ZERO):
     """Nearest quantizer code, ties to even. Zero step bypasses quantization."""
     if not step.is_finite() or step < 0 or not origin.is_finite():
         raise ValueError("step must be nonnegative and origin finite")
+    origin_ratio, step_ratio = Fraction(origin), Fraction(step)
     for value in values:
         if not value.is_finite():
             raise ValueError("stress must be finite")
         if step:
-            code = ((value - origin) / step).to_integral_value(rounding=ROUND_HALF_EVEN)
-            yield origin + step * code
+            # Fraction preserves the side of a half-grid boundary before rounding.
+            code = round((Fraction(value) - origin_ratio) / step_ratio)
+            # Reconstruct the lattice point without rounding small offsets away.
+            lower_digit = min(step.as_tuple().exponent, origin.as_tuple().exponent)
+            upper_digit = max(origin.adjusted(), step.adjusted(), value.adjusted())
+            with localcontext() as ctx:
+                ctx.prec = max(ctx.prec, upper_digit - lower_digit + 4)
+                point = origin + step * code
+            yield point
         else:
             yield value
 

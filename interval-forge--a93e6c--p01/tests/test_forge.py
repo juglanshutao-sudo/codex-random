@@ -43,10 +43,32 @@ class IntervalTests(unittest.TestCase):
         self.assertEqual(before["plans"]["index"]["candidate_pairs"], 0)
         self.assertEqual(after["plans"]["index"]["candidate_pairs"], 400)
 
-    def test_v0_fixture_replayed_through_both_cli_plans(self):
+    def test_forward_ties_and_empty_intervals(self):
+        from collections import Counter
+        from joins import Metrics, forward_join
+        far = 2 ** 100
+        a = [Row("a", -far, 0), Row("b", 0, 2), Row("c", 0, 2), Row("z", 1, 1)]
+        b = [Row("p", 0, far), Row("q", 2, 3), Row("r", 0, 1)]
+        m = Metrics()
+        got = Counter(forward_join(a, b, m))
+        expected = Counter((i, j, 0, k) for i in ("b", "c") for j, k in (("p", 2), ("r", 1)))
+        self.assertEqual(got, expected)
+        self.assertEqual(m.candidate_pairs, 4)
+        self.assertGreaterEqual(m.forward_bounds, m.candidate_pairs)
+        self.assertGreater(m.start_order_comparisons, 0)
+
+    def test_pairwise_summary_uses_within_block_ratio(self):
+        from timing import summarize
+        blocks = [[{"plan": k, "total_ns": n} for k, n in
+                   zip(("forward", "sweep", "index"), times)] for times in
+                  ((1, 1, 4), (100, 95, 4), (101, 1000, 4), (102, 1001, 4))]
+        summary = summarize(blocks)
+        self.assertAlmostEqual(summary["paired_forward_over_sweep"]["median"], (1 + 102/1001) / 2)
+
+    def test_v0_fixture_replayed_through_all_cli_plans(self):
         with (ROOT / "evidence/v0-pairs.csv").open(newline="") as expected:
             fixture = list(csv.reader(expected))
-        for plan in ("index", "sweep"):
+        for plan in ("index", "sweep", "forward"):
             out = command("join", "--plan", plan, "examples/alerts.csv", "examples/releases.csv")
             self.assertEqual(out.returncode, 0, out.stderr)
             rows = list(csv.reader(StringIO(out.stdout)))

@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P03",
+  "slot": "P03",
+  "title": "正反读数台",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_sequence": 563,
+  "project_path": "projects/drift-chopper--a77c75db--p03",
+  "purpose": "仪表研究者在缓慢漂移中测量微弱信号",
+  "core_mechanism": "同一模拟传感器按 AB 与 ABBA 极性反转序列测量，比较线性漂移抵消及不等间距时间加权方法在二次漂移下的失效",
+  "inputs_outputs": "时间/极性/零点漂移/噪声→估计误差、方差与解析漂移泄漏证书",
+  "schema_version": "1.0",
+  "name": "正反读数台",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "待独立审查",
+  "version": "V1",
+  "exploration": true,
+  "demand_evidence": [],
+  "references": [],
+  "reviews": [],
+  "evidence": [
+    "evidence/summary.json"
+  ],
+  "source_commit": "6d0077e24ef3a88473401361dd02474d7b60b7e7",
+  "demo": "evidence/summary.json"
+}

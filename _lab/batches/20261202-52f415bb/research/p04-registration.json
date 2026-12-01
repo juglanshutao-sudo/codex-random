@@ -1,0 +1,32 @@
+{
+  "slot": "P04",
+  "owner": "/root/p04",
+  "category": "F",
+  "research": true,
+  "title": "岸格雨量账 / Coastal Rain Ledger",
+  "slug": "coastal-rain-ledger",
+  "purpose": "量化空间重网格中总雨量守恒时仍可能存在的沿岸局地误差。 / Measure coastal rainfall errors that persist even when spatial remapping conserves the total volume.",
+  "main_user_action": "研究者改变海岸几何、源目标经纬格的边界和错位幅度，重放实验并检查单格强度、覆盖与水量。 / Researchers vary the coastline, spatial grid boundaries and grid offset, replay a case and inspect each cell’s intensity, coverage and volume.",
+  "core_mechanism": "球面经纬矩形求交，同时传递有雨水量与有效面积；以源格已知覆盖分数及交叠面积为约束，计算每个目标格合法水量范围并与已知亚栅格海岸对照。 / Intersect spherical latitude–longitude rectangles, propagate rainfall volume and observed area together, then bound each target cell’s feasible mass from source fractions and overlaps and compare it against resolved coastlines.",
+  "inputs_outputs": "源目标网格边界、源格湿润分数、覆盖区雨深、合成海岸几何 → 目标格雨深、有效面积、水量、逐格上下界、局地误差图和总量账。 / Source and target edges, wet fractions, rain depth on the covered area and synthetic coast geometry → target depth, area, volume, per-cell bounds, local error maps and a common-domain budget.",
+  "distinct_from_related_projects": [
+    "20261201-d389ba24/P05 对齐两期分类地表并统计类别转移。本案在不同分辨率之间转移连续雨量并给出亚格不确定区间。 / P05 counts categorical changes between aligned land-cover maps. Here continuous rain depth is transferred between different spatial grids with subcell uncertainty bounds.",
+    "20261201-heliograph-4e0021/P15 在年历的时间区间间转移量。本案计算球面交叠、海岸有效面积和空间未知海岸分布的界。 / Calendar Remap transfers time-bin totals between calendars. This project treats spherical spatial overlap and unknown subcell coastal support.",
+    "20261201-e9485e/P03 计算降雨入渗与径流的时间演化。本案改变观测空间网格并保持降水样本本身固定。 / P03 models infiltration and runoff in time. Here precipitation samples are fixed while observational grids change."
+  ],
+  "references": [
+    {"url": "https://earthsystemmodeling.org/regrid/", "inspection": "阅读一阶保守重网格、面积、掩膜、未映射点及归一化选项。 / Inspected first-order conservation, area selection, masks, unmapped points and normalization options."},
+    {"url": "https://gmd.copernicus.org/articles/17/415/2024/", "inspection": "阅读第 3–4 节的面积分数、水量总量与加权平均的区别、分母为零的处理。 / Read sections 3–4 on carrying area fractions, preserving integrals versus means and zero denominators."},
+    {"url": "https://xesmf.readthedocs.io/en/stable/notebooks/Masking.html", "inspection": "阅读 ROMS 网格示例中缺失值扩散、两种保守归一化和动态掩膜的输出及限制。 / Inspected the ROMS example showing missing-value bleed, both conservative normalizations, and adaptive masking."}
+  ],
+  "history_check": "核对本地协调快照 c1bebc812581a15f10ef5f16a01093c798ac3a8e 的 567 条记录及 main 文件树。提交事务时需再次读取最新登记。 / Checked 567 registration records at this snapshot and the main file tree. Refresh the shared head at claim time.",
+  "hypothesis": "即使区域总量相对误差低于 1e-10，把源格内湿区视为均匀分布仍会在预先冻结的跨岸粗细格案例中产生超过单个满雨目标格水量 0.1 的局地误差；对源格湿区未知位置导出的逐格界在所有已解析真值案例上应覆盖该误差。 / Even when total volume closes to 1e-10 relative, uniform within-cell wet support can give a local error above 0.1 full wet target-cell volumes in a fixed coarse-to-fine coastal case. Bounds based on uncertain wet-support location should contain every resolved reference volume.",
+  "baselines": "均匀湿区的一阶守恒、已知精确几何的诊断组、最近邻，以及按整格和湿区面积各自正确核算的强度。 / Compare uniform-support conservative remapping, an oracle with exact geometry, nearest neighbor and both full-area and wet-area intensity conventions using their matching budget denominators.",
+  "critical_difficulties": [
+    "跨日期线和纬带的球面面积连续性，裁剪域与零覆盖的处理。 / Geographic area continuity across the dateline and latitude, including clipping and zero coverage.",
+    "海岸未知形状令局地水量不可辨识；逐格可达上下界不一定可由同一个全域海岸同时取到。 / Unknown geometry makes local mass underdetermined. Individual cell extremes can be attained independently but need not coexist globally."
+  ],
+  "uncertainty_and_validation": "在解析矩形和由经度、sin(纬度)定义的斜线海岸上独立计算真值。冻结粗细格错位、海岸朝向和雨深。逐例落盘 CSV，比较总量残差、峰值误差、界宽、覆盖率和不可辨识对例。任一界漏掉真值即推翻包络条件；局地误差若未过预定阈值，则报告该量级未获支持。 / Compute reference masses independently on analytic rectangles and oblique coasts expressed in longitude and sine latitude. Freeze grid offsets, coastline orientations and rain depth. Save raw rows and compare closure, peak local error, interval width and containment. Any exclusion refutes the bounds claim. An error below the stated threshold fails the magnitude claim.",
+  "requirements_and_limits": "Python 与绘图库，离线合成数据。定半径球，平行圈和经线作格边，每个源格有效区内雨深恒定，部分覆盖来自可回放的几何。 / Python and a plotting library, offline synthetic fixtures. Fixed-radius sphere, meridian/parallel cell edges, constant rain depth over wet support within each source cell, and reproducible partial coverage.",
+  "registration_status": "待主智能体提交共享事务 / Awaiting coordinator transaction"
+}

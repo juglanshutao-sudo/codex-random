@@ -1,4 +1,4 @@
-"""Rebuild both publication figures from the stored individual results."""
+"""Rebuild the publication figures from the stored individual results."""
 import argparse
 import csv
 from itertools import groupby
@@ -43,6 +43,21 @@ def chart(root):
     fig.suptitle('EASY minus FIFO  ·  mean and full range across paired seeds', fontsize=12)
     fig.savefig(root / 'width-effects.png', dpi=150)
     plt.close(fig)
+    grid_path = root / 'follower-grid.csv'
+    if grid_path.exists():
+        with grid_path.open() as stream:
+            rows = list(csv.DictReader(stream))
+        cells = [[int(row['delta_horizon']) for row in rows if int(row['width']) == width]
+                 for width in range(1, 5)]
+        scale = max(abs(value) for line in cells for value in line)
+        fig, ax = plt.subplots(figsize=(8.2, 2.7), layout='constrained')
+        im = ax.imshow(cells, origin='lower', aspect='auto', interpolation='nearest',
+                       cmap='RdBu_r', vmin=-scale, vmax=scale, extent=(.5, 40.5, .5, 4.5))
+        ax.set(xlabel='Following job duration (ticks)', ylabel='Requested slots', yticks=range(1, 5),
+               title='Change in drain time with EASY versus FIFO')
+        fig.colorbar(im, ax=ax, label='EASY minus FIFO (ticks)')
+        fig.savefig(root / 'follower-grid.png', dpi=150)
+        plt.close(fig)
 
 
 if __name__ == '__main__':

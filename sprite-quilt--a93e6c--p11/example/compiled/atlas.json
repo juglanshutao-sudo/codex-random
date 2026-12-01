@@ -1,0 +1,114 @@
+{
+  "format": "sprite-quilt/atlas-1",
+  "canvas": [
+    48,
+    32
+  ],
+  "sheet": [
+    71,
+    26
+  ],
+  "atlas_sha256": "42002880b804c9aed12068943ad17f2cd5762c8bb03e2a5390e1e94452b6dae8",
+  "tiles": [
+    [
+      43,
+      1,
+      27,
+      21
+    ],
+    [
+      1,
+      1,
+      23,
+      24
+    ],
+    [
+      26,
+      1,
+      15,
+      24
+    ]
+  ],
+  "frames": [
+    {
+      "name": "settle",
+      "ms": 187,
+      "tile": 0,
+      "offset": [
+        5,
+        8
+      ],
+      "rgba_sha256": "22e9f6d5ef396d1e51d93b1959837a4fbc29e87dea62e162ab93277d22cfb100"
+    },
+    {
+      "name": "hold",
+      "ms": 93,
+      "tile": 0,
+      "offset": [
+        5,
+        8
+      ],
+      "rgba_sha256": "22e9f6d5ef396d1e51d93b1959837a4fbc29e87dea62e162ab93277d22cfb100"
+    },
+    {
+      "name": "lift",
+      "ms": 67,
+      "tile": 1,
+      "offset": [
+        11,
+        5
+      ],
+      "rgba_sha256": "24ebd0e770fb325d518d9e93d919feeb62442d96d344a32657165c07119fd6dc"
+    },
+    {
+      "name": "apex",
+      "ms": 81,
+      "tile": 2,
+      "offset": [
+        20,
+        2
+      ],
+      "rgba_sha256": "d014c579e79095338bdaeceb01b2b3acff68fdd5937af78f0b8580228cf02892"
+    },
+    {
+      "name": "glide",
+      "ms": 112,
+      "tile": 1,
+      "offset": [
+        21,
+        3
+      ],
+      "rgba_sha256": "8e87d23a14940424f1b5f4e29b2932771de18a5d6fb608a73e86b3612b5e30a9"
+    },
+    {
+      "name": "turn",
+      "ms": 143,
+      "tile": 0,
+      "offset": [
+        17,
+        8
+      ],
+      "rgba_sha256": "8452597a7f8f4d6efa35124ed391df6f0ca8c73aaa354296432da229461103ca"
+    },
+    {
+      "name": "afterglow",
+      "ms": 71,
+      "tile": null,
+      "offset": [
+        0,
+        0
+      ],
+      "rgba_sha256": "fd9243e1ba57263ed469c3bdbd7ade6ec5254e7ed924a9f5737fa44749933cc0"
+    },
+    {
+      "name": "return",
+      "ms": 104,
+      "tile": 1,
+      "offset": [
+        10,
+        6
+      ],
+      "rgba_sha256": "cc703ce5d50488a45ea92651317c63053cb4eca86c8d8d1a7f0e283eaa8b62c7"
+    }
+  ]
+}

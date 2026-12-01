@@ -1,0 +1,66 @@
+{
+  "draw": {
+    "positions": {
+      "shooter": 7.983333
+    },
+    "ticks": 480,
+    "hits": [],
+    "max_residual": 0.0
+  },
+  "hit": {
+    "positions": {
+      "red": 15.027049,
+      "shooter": 7.730987
+    },
+    "ticks": 644,
+    "hits": [
+      [
+        "red",
+        "shooter"
+      ]
+    ],
+    "max_residual": 0.0
+  },
+  "guard": {
+    "positions": {
+      "red": 14.184493,
+      "guard": 7.739828,
+      "shooter": 5.153853
+    },
+    "ticks": 613,
+    "hits": [
+      [
+        "guard",
+        "shooter"
+      ],
+      [
+        "red",
+        "guard"
+      ]
+    ],
+    "max_residual": 0.0
+  },
+  "train": {
+    "positions": {
+      "r1": 7.035565,
+      "r2": 14.284942,
+      "shooter": 6.732315
+    },
+    "ticks": 613,
+    "hits": [
+      [
+        "r1",
+        "shooter"
+      ],
+      [
+        "r1",
+        "r2"
+      ],
+      [
+        "r1",
+        "shooter"
+      ]
+    ],
+    "max_residual": 6.714e-06
+  }
+}

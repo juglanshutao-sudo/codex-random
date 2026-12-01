@@ -1,0 +1,69 @@
+{
+  "seed": 48041,
+  "generator": "numpy.random.PCG64",
+  "noise_rows": 20736,
+  "h1_ratio": 0.15284221536587986,
+  "h1_pass": true,
+  "h2_four_hits": 6764,
+  "h2_two_hits": 4151,
+  "h2_total": 6912,
+  "h2_pass": true,
+  "correct_label_diagnostic_positive_over_total": {
+    "0.0": [
+      0,
+      27
+    ],
+    "0.001": [
+      0,
+      6912
+    ],
+    "0.005": [
+      0,
+      6912
+    ],
+    "0.02": [
+      4014,
+      6912
+    ]
+  },
+  "missing_second_diagnostic_positive_over_total": [
+    27,
+    27
+  ],
+  "max_final_pinned_FEM_error": 7.621502693400117e-07,
+  "strata": {
+    "tertile_1": [
+      "C03",
+      "C11",
+      "C12",
+      "C15",
+      "C20",
+      "C21",
+      "C23",
+      "C24",
+      "C27"
+    ],
+    "tertile_2": [
+      "C02",
+      "C06",
+      "C10",
+      "C14",
+      "C17",
+      "C18",
+      "C19",
+      "C22",
+      "C26"
+    ],
+    "tertile_3": [
+      "C01",
+      "C04",
+      "C05",
+      "C07",
+      "C08",
+      "C09",
+      "C13",
+      "C16",
+      "C25"
+    ]
+  }
+}

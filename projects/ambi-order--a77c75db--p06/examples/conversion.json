@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "from": "fuma",
+  "to": "ambix",
+  "input_order": "WXYZ",
+  "output_order": "WYZX",
+  "frames": 36000,
+  "sample_rate_hz": 12000,
+  "bits_per_sample": 24,
+  "input_speaker_mask": 0,
+  "input_peak_lsb": {
+    "W": 1767767,
+    "X": 2500000,
+    "Y": 2500000,
+    "Z": 2500000
+  },
+  "output_peak_lsb": {
+    "W": 2500000,
+    "Y": 2500000,
+    "Z": 2500000,
+    "X": 2500000
+  },
+  "unclamped_w_peak_lsb": 2500000,
+  "clipped_w_samples": 0,
+  "first_clip_frame": null,
+  "rounded_w_samples": 35817,
+  "max_rounding_error_lsb": 0.49997048991759996,
+  "input_pcm_sha256": "5cb419faf9eb108c2bf582e9a5782f9a05e93fcbe4a14e6778011e4818208666",
+  "output_pcm_sha256": "8e3e51bacd39bd0ded4814c4f050290a0e8e95b394ec4a9a5bf47204ea5ad8bf",
+  "action": "convert",
+  "clip_policy": "reject"
+}

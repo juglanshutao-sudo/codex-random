@@ -1,0 +1,35 @@
+{
+  "time_origin_s": 0.0,
+  "span_s": 4.0,
+  "sequence": "ABBA",
+  "equal": {
+    "weights": [
+      0.25,
+      -0.25,
+      -0.25,
+      0.25
+    ],
+    "gain": 1.0,
+    "offset": 0.0,
+    "linear": 0.25,
+    "quadratic": 2.75,
+    "noise_factor": 0.25,
+    "estimate_uv": 10.25,
+    "standard_uncertainty_uv": 0.5
+  },
+  "linear_corrected": {
+    "weights": [
+      0.3088235294117647,
+      -0.23529411764705885,
+      -0.2647058823529412,
+      0.19117647058823534
+    ],
+    "gain": 1.0,
+    "offset": 2.7755575615628914e-17,
+    "linear": 1.3877787807814457e-16,
+    "quadratic": 1.7647058823529418,
+    "noise_factor": 0.2573529411764706,
+    "estimate_uv": 10.000000000000002,
+    "standard_uncertainty_uv": 0.5072996561958923
+  }
+}

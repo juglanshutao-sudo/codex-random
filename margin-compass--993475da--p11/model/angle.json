@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "feature_version": "row-linear-bins-v1",
+  "feature_names": [
+    "peak_deg",
+    "near_peak_centroid_deg",
+    "parabolic_peak_deg"
+  ],
+  "algorithm": "sklearn.linear_model.Ridge",
+  "alpha": 0.001,
+  "sklearn_version": "1.8.0",
+  "coefficients": [
+    -0.012459695550505433,
+    1.0822804389570848,
+    -0.06941336847169857
+  ],
+  "intercept": 0.016377923886377724,
+  "fonts": [
+    "DejaVuSans.ttf",
+    "DejaVuSerif.ttf"
+  ],
+  "layouts": [
+    "memo",
+    "index"
+  ],
+  "seed_range": [
+    1031,
+    1126
+  ],
+  "training_rows": 96
+}

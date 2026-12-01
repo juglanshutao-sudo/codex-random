@@ -29,3 +29,9 @@ python3 -m unittest discover -s tests -v
 ## 研制和验证
 
 负责人 20261202-a9f31e / P05。[立项、需求和三个参照](evidence/proposal.md) · [V0 数值探查](evidence/v0.txt) · [真实外录扫描](evidence/robin.json) · [可执行验收](tests/test_monofold.py)
+
+## 检查被同相背景遮盖的频段
+
+`python3 monofold.py scan examples/masked.wav --band-hz 1200 1600 -o band.json` 找到 0 至 1 秒的损失。试样由较响的 200 Hz 居中音和较轻的 1400 Hz 反相音叠加。宽频扫描返回零个事件；同一段音频在目标频带损失约 86 dB。每个窗用同一组实数 DFT 频点投影左右声道，边界频点计入，随后计算带内 Mid/Side 能量。窗宽决定频率分辨率，非周期信号会有频谱泄漏。试听始终导出原始素材的全频单声道平均，以便与实际节目对照。[宽频与带内证据](evidence/masked-band.json) · [版本记录](evidence/iterations.md)
+
+[独立评审、修正情况与最终复验](docs/review.md)

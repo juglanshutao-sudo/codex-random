@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Studio Exchange//EN
+METHOD:CANCEL
+BEGIN:VEVENT
+UID:workshop@studio.example
+ORGANIZER;CN="Studio: South":mailto:host@studio.example
+ATTENDEE:mailto:maintainer@studio.example
+SEQUENCE:3
+DTSTAMP:20261201T090000Z
+SUMMARY:Workshop closed
+STATUS:CANCELLED
+END:VEVENT
+END:VCALENDAR

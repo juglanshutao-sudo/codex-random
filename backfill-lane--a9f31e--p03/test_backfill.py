@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 from backfill import Job, generate, metrics, read_jobs, simulate
+from stress import prefix_work
 
 
 class ScheduleTests(unittest.TestCase):
@@ -40,7 +41,7 @@ class ScheduleTests(unittest.TestCase):
             jobs = generate(seed, 120, .95, .6, 2)
             for policy in ('easy', 'fifo'):
                 runs, p = simulate(jobs, 8, policy)
-                self.assertEqual(len(runs), len({r.job.id for r in runs}), len(jobs))
+                self.assertEqual(len(runs), len({r.job.id for r in runs}))
                 self.assertEqual(len(runs), len(jobs))
                 self.assertEqual(metrics(runs, p, 8)['violations'], 0)
                 for slot in range(8):
@@ -49,6 +50,15 @@ class ScheduleTests(unittest.TestCase):
                         self.assertGreaterEqual(r.start, max(end, r.job.arrival))
                         self.assertEqual(len(set(r.slots)), r.job.width)
                         end = r.end
+
+    def test_common_horizon_and_follower(self):
+        jobs = read_jobs(Path(__file__).parent / 'examples/follower.csv')
+        for policy, expected_horizon, busy_at_four in [('fifo', 25, 8), ('easy', 38, 11)]:
+            runs, p = simulate(jobs, 4, policy)
+            self.assertEqual(max(r.end for r in runs), expected_horizon)
+            self.assertEqual(prefix_work(runs, 4), busy_at_four)
+            self.assertEqual(prefix_work(runs, expected_horizon), 90)
+            self.assertEqual(metrics(runs, p, 4)['violations'], 0)
 
     def test_invalid_and_single_width(self):
         for bad in [Job('x', 0, 5, 1, 1), Job('x', 0, 1, 5, 2), Job('x', -1, 1, 1, 1)]:

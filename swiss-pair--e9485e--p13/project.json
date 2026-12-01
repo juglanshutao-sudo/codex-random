@@ -1,0 +1,13 @@
+{
+  "project_id": "20261201-e9485e-P13",
+  "batch_id": "20261201-e9485e",
+  "slot": "P13",
+  "name": "Swiss Pair",
+  "category": "C",
+  "purpose": "为小型俱乐部训练赛逐轮排桌、登记结果、复核过往对手及轮空",
+  "mechanism": "从每轮结果重建积分与相遇历史，用子集动态规划求精确词典序最优带轮空匹配，严格约束无解时列明最低代价",
+  "run": "python swiss.py next examples/club.json",
+  "verify": "python verify.py",
+  "evidence": ["evidence/v0.txt", "evidence/club-round4.json", "evidence/club-after4.json", "evidence/club-replay.json", "evidence/blocked.json", "examples/public-practice.json", "evidence/public-replay.json", "evidence/verification.txt"],
+  "status": "review_pending"
+}

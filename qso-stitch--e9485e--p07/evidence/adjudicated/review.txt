@@ -1,0 +1,34 @@
+QSO STITCH / OPERATOR REVIEW
+5 left + 5 right | 7 output records
+Delta = right minus left in UTC seconds. Hold keeps both source records.
+IDs count records from 1 in each original log.
+
+L1 / R1  N0LAB/P  20M  CW   +8s  isolated -> merge
+  L1: CALL="N0LAB/P" BAND="20M" MODE="CW" QSO_DATE="20261017" TIME_ON="235958" RST_RCVD="579" Rig note="wire by oak" APP_FIELD_NOTE="CQ <EOR>\r\nagain"
+  R1: CALL="n0lab/p" BAND="20m" MODE="CW" QSO_DATE="20261018" TIME_ON="000006" RST_RCVD="599" QSL_RCVD="Y" Rig watts="10" APP_SHACK_REF="IDX-83"
+  Conflicting fields: CALL, BAND, QSO_DATE, TIME_ON, RST_RCVD
+  Take right: @START, RST_RCVD
+
+L2 / R2  N0RPT  40M  CW   +9s  ambiguous -> merge
+  L2: CALL="N0RPT" BAND="40M" MODE="CW" QSO_DATE="20261018" TIME_ON="010000" STX="6"
+  R2: CALL="N0RPT" BAND="40M" MODE="CW" QSO_DATE="20261018" TIME_ON="010009" SRX="31"
+  Conflicting fields: TIME_ON
+
+L2 / R3  N0RPT  40M  CW   +11s  ambiguous -> hold
+  L2: CALL="N0RPT" BAND="40M" MODE="CW" QSO_DATE="20261018" TIME_ON="010000" STX="6"
+  R3: CALL="N0RPT" BAND="40M" MODE="CW" QSO_DATE="20261018" TIME_ON="010011" SRX="65"
+  Conflicting fields: TIME_ON
+
+L3 / R2  N0RPT  40M  CW   -11s  ambiguous -> hold
+  L3: CALL="N0RPT" BAND="40M" MODE="CW" QSO_DATE="20261018" TIME_ON="010020" STX="7"
+  R2: CALL="N0RPT" BAND="40M" MODE="CW" QSO_DATE="20261018" TIME_ON="010009" SRX="31"
+  Conflicting fields: TIME_ON
+
+L3 / R3  N0RPT  40M  CW   -9s  ambiguous -> merge
+  L3: CALL="N0RPT" BAND="40M" MODE="CW" QSO_DATE="20261018" TIME_ON="010020" STX="7"
+  R3: CALL="N0RPT" BAND="40M" MODE="CW" QSO_DATE="20261018" TIME_ON="010011" SRX="65"
+  Conflicting fields: TIME_ON
+
+Kept L5 separately: invalid UTC date/time 20261018 2461
+
+Edit a copy of decisions.template.json to adjudicate, then use --decisions with a fresh --out.

@@ -8,12 +8,13 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+from appendix import render
+from boundary_probe import run as run_edges
 from signals import cases, load_wav, synthesize, RATE
 from study import run
 
 
-def main():
-    evidence = Path(__file__).parent / "evidence" / "reference"
+def check_seed(evidence):
     seed = json.loads((evidence / "environment.json").read_text())["seed"]
     with (evidence / "cases.csv").open() as source:
         rows = list(csv.DictReader(source))
@@ -21,7 +22,7 @@ def main():
         summaries = list(csv.DictReader(source))
     counts = Counter((r["case"], r["method"]) for r in rows)
     grid = list(cases())
-    labels = {(c.id, m) for c in grid for m in ("yin", "acf")}
+    labels = {(c.id, m) for c in grid for m in ("yin", "acf", "acf_early")}
     assert counts == Counter(labels)
     by_case = {r["case"]: r for r in rows if r["method"] == "yin"}
     for case in grid:
@@ -57,8 +58,27 @@ def main():
         for file in evidence.rglob("*"):
             if file.is_file() and file.name != "environment.json":
                 assert file.read_bytes() == (other / file.relative_to(evidence)).read_bytes(), file
-    print(f"{len(grid)} PCM hashes, {len(rows)} case/method pairs, {len(summaries)} summary rows, "
+    print(f"Seed {seed}: {len(grid)} PCM hashes, {len(rows)} case/method pairs, {len(summaries)} summary rows, "
           "three harmonic-spectrum checks and bytewise reproduction verified.")
+
+
+def main():
+    evidence = Path(__file__).parent / "evidence"
+    for seed in (8401, 217, 27):
+        check_seed(evidence / "v3" / str(seed))
+    with (evidence / "reference/cases.csv").open() as source:
+        frozen = list(csv.DictReader(source))
+    with (evidence / "v3/8401/cases.csv").open() as source:
+        current = [r for r in csv.DictReader(source) if r["method"] in ("acf", "yin")]
+    assert frozen == current
+    assert render(evidence) == (evidence / "sensitivity.md").read_text()
+    with TemporaryDirectory(dir=Path(__file__).parent) as temp:
+        run_edges(Path(temp))
+        for saved in (evidence / "edges-v3").iterdir():
+            assert saved.read_bytes() == (Path(temp) / saved.name).read_bytes()
+            if saved.suffix == ".wav":
+                assert saved.read_bytes() == (evidence / "edges-v1" / saved.name).read_bytes()
+    print("248 frozen primary records unchanged; 384 phase-sweep rows and the sensitivity appendix reproduced.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,662 @@
+{
+  "half-west": {
+    "source_shape": [
+      1,
+      1
+    ],
+    "target_shape": [
+      2,
+      1
+    ],
+    "west": 174.0,
+    "south": 43.0,
+    "north": 51.0,
+    "boundary": 0.5,
+    "slope": 0,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "half-east": {
+    "source_shape": [
+      1,
+      1
+    ],
+    "target_shape": [
+      2,
+      1
+    ],
+    "west": 174.0,
+    "south": 43.0,
+    "north": 51.0,
+    "boundary": 0.5,
+    "slope": 0,
+    "shift": 0.0,
+    "east_wet": true,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "cropped-half": {
+    "source_shape": [
+      1,
+      1
+    ],
+    "target_shape": [
+      2,
+      1
+    ],
+    "west": 174.0,
+    "south": 43.0,
+    "north": 51.0,
+    "boundary": 0.5,
+    "slope": 0,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      0.5
+    ]
+  },
+  "all-dry": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43.0,
+    "north": 51.0,
+    "boundary": -2.0,
+    "slope": 0.8,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "all-wet": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43.0,
+    "north": 51.0,
+    "boundary": 2.0,
+    "slope": 0.8,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "aligned": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      3,
+      2
+    ],
+    "west": 174.0,
+    "south": 43.0,
+    "north": 51.0,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-fall-edge-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": -0.9,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-fall-edge-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": -0.9,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-fall-offset-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": -0.9,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-fall-offset-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": -0.9,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-vertical-edge-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": 0.0,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-vertical-edge-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": 0.0,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-vertical-offset-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": 0.0,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-vertical-offset-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": 0.0,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-rise-edge-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-rise-edge-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-rise-offset-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "mid-rise-offset-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 43,
+    "north": 51,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-fall-edge-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": -0.9,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-fall-edge-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": -0.9,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-fall-offset-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": -0.9,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-fall-offset-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": -0.9,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-vertical-edge-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": 0.0,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-vertical-edge-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": 0.0,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-vertical-offset-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": 0.0,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-vertical-offset-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": 0.0,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-rise-edge-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-rise-edge-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.0,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-rise-offset-flat": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": false,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  },
+  "polar-rise-offset-step": {
+    "source_shape": [
+      3,
+      2
+    ],
+    "target_shape": [
+      8,
+      5
+    ],
+    "west": 174.0,
+    "south": 80,
+    "north": 88,
+    "boundary": 0.48,
+    "slope": 0.8,
+    "shift": 0.35,
+    "east_wet": false,
+    "gradient": true,
+    "crop": [
+      0.0,
+      1.0
+    ]
+  }
+}

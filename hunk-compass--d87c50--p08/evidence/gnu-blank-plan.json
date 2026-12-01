@@ -1,0 +1,28 @@
+{
+  "status": "written",
+  "source": "fixtures/blank-before.txt",
+  "source_sha256": "44b8c5fdf24c200908adca845f13abba711f6607a1be2c55972d2bb5a6741dc7",
+  "patch": "fixtures/gnu-blank.patch",
+  "patch_sha256": "69baf4625293bb67b0d9a378557ce0da896b6c96c2efb12d9861fd5c585425d2",
+  "patch_labels": [
+    "old",
+    "new"
+  ],
+  "hunks": [
+    {
+      "number": 1,
+      "header": "@@ -1,4 +1,4 @@",
+      "declared_old_start": 1,
+      "old_lines": 4,
+      "new_lines": 4,
+      "status": "unique",
+      "candidates": [
+        1
+      ],
+      "offset": 0
+    }
+  ],
+  "problems": [],
+  "result_sha256": "d4eb849cea7b8f45ffdfcc0c89e1c7062ecf7fbe0b889b882e8a5b6fea984141",
+  "output": "evidence/blank-reconstructed.txt"
+}

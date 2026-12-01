@@ -48,6 +48,16 @@ class Folio(unittest.TestCase):
         self.assertEqual(j['matrix'][1]['cells']['C']['status'], 'inactive')
         self.assertEqual(j['matrix'][1]['cells']['B']['status'], 'omission')
 
+    def test_hidden_normalization_cannot_assign_a_parent_reading(self):
+        body = ('<p><app xml:id="outer"><rdg><choice><orig>old</orig><reg>'
+                '<app xml:id="hidden"><rdg wit="#B">hidden B</rdg></app>'
+                '</reg></choice></rdg><rdg wit="#B">B text</rdg></app></p>')
+        result = self.run_cli('audit', fixture(body), '-w', 'B', '--strict')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data['texts']['B'], 'B text')
+        self.assertEqual(data['matrix'][1]['cells']['B']['status'], 'inactive')
+
     def test_ambiguity_and_negative_lemma(self):
         xml = fixture('<p><app xml:id="x"><lem>base</lem><rdgGrp><rdg wit="#A #Z">a</rdg><rdg wit="#A">b</rdg></rdgGrp></app></p>')
         r = self.run_cli('audit', xml, '--policy','negative','--strict')
@@ -70,6 +80,19 @@ class Folio(unittest.TestCase):
         self.assertEqual((rows[0]['A'], rows[0]['C']),('a','b'))
         self.assertEqual(rows[0]['C.status'],'explicit')
         self.assertIn('path',rows[0])
+
+    def test_pairwise_comparison_preserves_coverage_and_real_omissions(self):
+        body = ('<app xml:id="one"><rdg wit="#A">x</rdg><rdg wit="#B"/></app>'
+                '<app xml:id="two"><rdg wit="#A">y</rdg></app>'
+                '<app xml:id="three"><rdg wit="#AB">z</rdg></app>'
+                '<app xml:id="four"><rdg wit="#AB"><app xml:id="inner">'
+                '<rdg wit="#A">x</rdg></app></rdg></app>')
+        r = self.run_cli('compare', fixture(body), 'A', 'B')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        data = json.loads(r.stdout)
+        self.assertEqual(data['counts'], {'agreement': 1, 'variant': 1, 'unresolved': 3, 'inactive': 0})
+        self.assertEqual(data['rows'][0]['right']['status'], 'omission')
+        self.assertEqual(data['rows'][3]['class'], 'unresolved')
 
     def test_invalid_method_and_xml_and_selection(self):
         for xml in ('<wrong/>','<TEI>',fixture('<p/>','location-referenced'),fixture('<p><app from="#s"/></p>'),fixture('<p><lacunaStart/></p>')):

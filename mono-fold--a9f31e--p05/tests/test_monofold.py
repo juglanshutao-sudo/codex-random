@@ -1,5 +1,7 @@
 """Run from project root with python -m unittest discover -s tests -v."""
 from pathlib import Path
+from unittest.mock import patch
+import hashlib
 import contextlib
 import io
 import json
@@ -103,6 +105,63 @@ class FoldTest(unittest.TestCase):
         self.error("scan",self.source,"-o",out)
         self.assertEqual(out.read_bytes(), b"existing")
         self.error("scan",self.source,"-o",self.source,"--force")
+
+    def test_report_tracks_open_recording_after_atomic_save(self):
+        path = self.path / "program.wav"
+        path.write_bytes(self.source.read_bytes())
+        original_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        silence = self.path / "new.wav"
+        write_pcm(silence, np.zeros((64000, 2)), rate=16000)
+        read = mf.samples
+
+        def replace_during_read(stream, count):
+            if silence.exists():
+                silence.replace(path)
+            return read(stream, count)
+
+        with patch.object(mf, "samples", replace_during_read):
+            report = mf.scan(path, 100, 200, 6, -60)
+        self.assertEqual(report["sha256"], original_hash)
+        report_file = self.path / "scan.json"
+        report_file.write_text(json.dumps(report))
+        self.error("listen", path, "--report", report_file, "--event", 1,
+                   "-o", self.path / "wrong.wav")
+
+    def test_audition_uses_the_open_file_when_input_path_is_replaced(self):
+        path = self.path / "program.wav"
+        path.write_bytes(self.source.read_bytes())
+        report, clip = self.path/"report.json", self.path/"clip.wav"
+        self.invoke("scan", path, "-o", report)
+        silence = self.path / "silence.wav"
+        write_pcm(silence, np.zeros((64000, 2)), rate=16000)
+        verify = mf.report_range
+
+        def replace_then_verify(*args):
+            silence.replace(path)
+            return verify(*args)
+
+        with patch.object(mf, "report_range", replace_then_verify):
+            self.invoke("listen", path, "--report", report, "--event", 1,
+                        "--pad", .125, "-o", clip)
+        with wave.open(str(clip)) as recorded:
+            pcm = np.frombuffer(recorded.readframes(recorded.getnframes()), "<i2")
+        self.assertTrue(pcm[:2000].any())
+        self.assertFalse(pcm[2000:-2000].any())
+        self.error("listen", path, "--report", report, "--event", 1, "-o", self.path/"next.wav")
+
+    def test_band_detects_a_masked_antiphase_component(self):
+        rate = 8000
+        t = np.arange(rate) / rate
+        center = 12000 * np.sin(2 * np.pi * 200 * t)
+        side = 3000 * np.sin(2 * np.pi * 1400 * t)
+        path = self.path / "masked.wav"
+        write_pcm(path, np.rint(np.column_stack((center + side, center - side))), rate)
+        self.assertFalse(mf.scan(path, 100, 200, 6, -60)["events"])
+        focused = mf.scan(path, 100, 200, 6, -60, band=(1200, 1600))
+        self.assertEqual([(e["start_frame"], e["end_frame"]) for e in focused["events"]], [(0, rate)])
+        self.assertFalse(mf.scan(path, 100, 200, 6, -60, band=(100, 300))["events"])
+        with self.assertRaises(mf.AudioError):
+            mf.scan(path, 100, 200, 6, -60, band=(4000, 5000))
 
     def test_manual_noninteger_preview(self):
         out = self.path/"clip.wav"

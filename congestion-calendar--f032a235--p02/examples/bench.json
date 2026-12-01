@@ -1,0 +1,9 @@
+{
+  "capacity": {"bench": 2, "technician": 1},
+  "tasks": [
+    {"id": "prepare", "duration": 3, "demand": {"bench": 0, "technician": 1}},
+    {"id": "measure", "duration": 3, "demand": {"bench": 2, "technician": 0}, "after": ["prepare"]},
+    {"id": "calibrate", "duration": 3, "demand": {"bench": 2, "technician": 0}},
+    {"id": "signoff", "duration": 2, "demand": {"bench": 0, "technician": 1}, "after": ["measure"]}
+  ]
+}
