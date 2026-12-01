@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>视口校样 · SVG Viewport Lens</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="lens.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><div><p class="brand">SVG VIEWPORT LENS</p><h1>视口校样</h1></div><p class="intro">换三种画幅，找出 SVG 在哪里留白、拉伸或裁切。</p></header>
+<div class="bench">
+<section class="settings" aria-labelledby="settings-title">
+<h2 id="settings-title">校样设置</h2>
+<label for="file">打开 SVG</label><input id="file" type="file" accept=".svg,image/svg+xml">
+<label for="source">SVG 源码</label><textarea id="source" spellcheck="false" rows="10"></textarea>
+<label for="sizes">视口尺寸 <span>宽×高，逗号分隔</span></label>
+<input id="sizes" value="320×160, 210×210, 135×270">
+<label for="mode">根视口缩放</label>
+<select id="mode"><option value="">保留源设置</option><option>xMidYMid meet</option><option>xMidYMid slice</option><option>xMinYMin slice</option><option>none</option></select>
+<div class="actions"><button id="audit">生成校样</button><button id="reset" type="button">还原样例</button></div>
+<p id="message" role="status"></p><a href="#results-title" class="jump">查看画幅对照 ↓</a>
+</section>
+<section class="results" aria-labelledby="results-title">
+<div class="results-top"><h2 id="results-title">画幅对照</h2><button id="download" disabled>导出 JSON</button></div>
+<div class="legend"><span>虚线为视口边界</span><span>斜纹为留白</span></div>
+<div id="plates"></div>
+<div id="table" tabindex="0" aria-label="审计结果表"></div>
+</section>
+</div>
+</main>
+</body>
+</html>
