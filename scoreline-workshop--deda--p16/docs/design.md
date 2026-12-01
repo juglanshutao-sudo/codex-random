@@ -16,3 +16,7 @@
 |2026-12-01|[SciPy Skellam 文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.skellam.html)，查看差分分布与 pmf、cdf、sf|以全分布的胜平负核查有限比分表的尾部；差分分布本身并不能检验足球数据是否满足独立假设。|
 |2026-12-01|[openfootball/football.json](https://github.com/openfootball/football.json)，查看赛季文件格式、数据源及贡献说明|按实际日期、主客、最终比分建表，提供两季的离线快照。覆盖范围及更新频率低于原库。|
 |2026-12-01|[Football-Data England](https://football-data.co.uk/englandm.php)，查看按赛季导出 CSV 与 Excel 使用说明|支持表格工作流，逐场保存预测及实际结果。本项目只使用 CC0 的 openfootball 数据，未引入 Football-Data 文件。|
+
+## V3 对照预设
+
+保持原始训练起点、留出集、L2=8 和平滑。以每个比赛日为单位，用最初 380 场和此前已经结束的所有比赛重新估计同一模型；当日全部预测写齐后才将赛果并入下一天的历史。移动基线也只用当日可见数据。比较逐日攻防、逐日主客均值、冻结攻防、冻结均值在同一 380 场的三个指标。并按初始训练是否见过交战双方分组。接受逐日更新可能变差的结果；不调窗口、不按事后表现选参数。

@@ -3,6 +3,7 @@ import argparse
 import csv
 from datetime import date
 import hashlib
+from itertools import groupby
 import json
 import math
 import os
@@ -12,6 +13,7 @@ import tempfile
 
 import numpy as np
 from scipy.optimize import minimize
+from scipy.special import i0e, ive
 from scipy.stats import poisson, skellam
 
 FIELDS = "date season home away home_goals away_goals".split()
@@ -129,14 +131,44 @@ def rates(model, home, away):
 
 
 def outcomes(h, a):
-    return [float(skellam.sf(0, h, a)), float(skellam.pmf(0, h, a)), float(skellam.cdf(-1, h, a))]
+    # Evaluate each win as a lower tail; 1 - CDF loses small but representable wins.
+    direct = [float(skellam.cdf(-1, a, h)), float(skellam.pmf(0, h, a)), float(skellam.cdf(-1, h, a))]
+    return [p if p > 0 else math.exp(log_outcome(h, a, i, 0.0)) for i,p in enumerate(direct)]
+
+
+def log_outcome(h, a, outcome, probability):
+    if probability >= sys.float_info.min:
+        return math.log(probability)
+    # A float probability can genuinely underflow. Factor exp(-(sqrt(h)-sqrt(a))²)
+    # out of every Skellam mass, and sum the winning side in the scaled domain.
+    z = 2 * math.sqrt(h) * math.sqrt(a)
+    shift = -(math.sqrt(h) - math.sqrt(a))**2
+    if outcome == 1:
+        return shift + math.log(i0e(z))
+    winner, loser = (h, a) if outcome == 0 else (a, h)
+    log_ratio = (math.log(winner) - math.log(loser)) / 2
+    if log_ratio >= 0:
+        raise ValueError("胜负概率计算异常")
+    total = -math.inf
+    k = 1
+    while True:
+        bessel = ive(k, z)
+        if bessel == 0:
+            break
+        term = math.log(bessel) + k * log_ratio
+        total = float(np.logaddexp(total, term))
+        # I_(k+1)(z) <= I_k(z), so the remaining tail admits a geometric bound.
+        if term + log_ratio - math.log(-math.expm1(log_ratio)) < total - 37:
+            break
+        k += 1
+    return shift + total
 
 
 def score(hg, ag, rate_pair, probabilities):
     outcome = 0 if hg > ag else 1 if hg == ag else 2
     # logpmf keeps exact-score losses meaningful even outside the displayed grid.
     nll = -sum(poisson.logpmf([hg, ag], rate_pair))
-    return dict(score_nll=float(nll), result_nll=-math.log(probabilities[outcome]),
+    return dict(score_nll=float(nll), result_nll=-log_outcome(*rate_pair, outcome, probabilities[outcome]),
                 brier=sum((p - (i == outcome))**2 for i, p in enumerate(probabilities)))
 
 
@@ -213,6 +245,53 @@ def run(args):
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
+def online(args):
+    """Compare daily expanding-history fits with the two frozen forecasts."""
+    if args.out.exists():
+        raise ValueError("输出目录已存在，请指定一个新目录")
+    cutoff, data, train, test = load_split(args)
+    if not test:
+        raise ValueError("逐日对照需要截止日或之后的已完赛记录")
+    frozen = fit(train, cutoff, args.penalty)
+    history = list(train)
+    records = []
+    for day, matches in groupby(test, key=lambda r: r["date"]):
+        today = list(matches)
+        daily = fit(history, day, args.penalty)
+        for row in today:
+            current = score_row(daily, row)
+            static = score_row(frozen, row)
+            current.update(train_n=len(history), last_training_date=daily["last_training_date"],
+                           train_sha256=daily["training_sha256"],
+                           initially_cold=int(bool(static["cold_home"] or static["cold_away"])))
+            current.update({"fixed_" + k:v for k,v in static.items() if k not in row})
+            records.append(current)
+        history.extend(today)
+
+    report = dict(cutoff=cutoff, dataset_sha256=digest(data), initial_train=len(train),
+                  test_n=len(test), dates=len({r["date"] for r in test}),
+                  currently_cold=sum(bool(r["cold_home"] or r["cold_away"]) for r in records))
+    for group, rows in (("all", records), ("initial_cold", [r for r in records if r["initially_cold"]]),
+                        ("initial_known", [r for r in records if not r["initially_cold"]])):
+        result = {"n":len(rows)}
+        if rows:
+            for key,prefix in (("daily_team",""),("daily_baseline","base_"),
+                               ("frozen_team","fixed_"),("frozen_baseline","fixed_base_")):
+                result[key] = {m: math.fsum(r[prefix+m] for r in rows)/len(rows) for m in METRICS}
+            result["daily_team_worse_score_nll_matches"] = sum(r["score_nll"] > r["fixed_score_nll"] for r in rows)
+        report[group] = result
+    with tempfile.TemporaryDirectory(dir=args.out.parent) as folder:
+        staged = Path(folder)/"run"
+        staged.mkdir()
+        write_json(staged/"report.json", report)
+        with (staged/"predictions.csv").open("w", newline="", encoding="utf8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+            writer.writeheader()
+            writer.writerows(records)
+        staged.rename(args.out)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
 def predict(args):
     model = json.loads(args.model.read_text(encoding="utf8"))
     check_artifact(model, "model_id", "scoreline.model.v1")
@@ -256,7 +335,10 @@ def main():
     subs = parser.add_subparsers(required=True)
     cmd = subs.add_parser("run", help="按日期训练并导出整个留出集")
     live = subs.add_parser("train", help="仅用截止日前的赛果建模，供下一场预测")
-    for fit_cmd in (cmd,live):
+    roll = subs.add_parser("online", help="按日扩展训练，与冻结模型逐场对照")
+    roll.add_argument("--cutoff", default="2023-08-01")
+    roll.set_defaults(work=online)
+    for fit_cmd in (cmd,live,roll):
         fit_cmd.add_argument("--data", required=True, type=Path)
         fit_cmd.add_argument("--penalty", default=8., type=float)
     live.add_argument("--cutoff", required=True)
@@ -274,7 +356,7 @@ def main():
     for arg in ("home-goals","away-goals"):
         rec.add_argument("--"+arg, required=True)
     rec.set_defaults(work=record)
-    for sub in (cmd,live,pred,rec):
+    for sub in (cmd,live,roll,pred,rec):
         sub.add_argument("--out", type=Path, required=True, help="尚未存在的输出路径，父目录须存在")
     args = parser.parse_args()
     try:

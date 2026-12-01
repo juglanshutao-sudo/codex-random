@@ -10,6 +10,15 @@
   "entry": "scoreline.py",
   "run": "python scoreline.py run --data data/matches.csv --out my-run",
   "demo": "evidence/demo/report.json",
-  "evidence": ["evidence/demo/predictions.csv", "evidence/corrected.json", "evidence/verify.txt", "evidence/v0.json"],
-  "status": "V1_ready_for_independent_review"
+  "evidence": [
+    "evidence/demo/predictions.csv",
+    "evidence/corrected.json",
+    "evidence/verify.txt",
+    "evidence/v0.json",
+    "evidence/v2-tail.txt",
+    "evidence/online/predictions.csv",
+    "evidence/online/report.json",
+    "evidence/verify-updates.txt"
+  ],
+  "status": "V3_ready_for_independent_recheck"
 }
