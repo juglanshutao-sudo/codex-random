@@ -50,7 +50,7 @@ The held-out passages are the final two chapters of *Alice's Adventures in Wonde
 | Unigram | 3,564 | 1,054 | 78 | .772 | .979 | .863 | 159 / 387 |
 | Longest-match | 3,419 | 1,452 | 223 | .702 | .939 | .803 | 116 / 387 |
 
-Gold appeared in the top three on 169 of 387 lines. Counts pool internal boundaries across lines, excluding start and end. An undefined metric appears as JSON null. The 328 unseen gold tokens help explain the high number of extra cuts. These figures cover a single normalized book and edition. [Corpus provenance](data/README.md) · [Full results and error examples](evidence/heldout.json)
+Gold appeared in the top three on 169 of 387 lines. Every saved evaluation identifies the exact canonical model, base corpus, correction count and held-out file by digest where applicable. Counts pool internal boundaries across lines, excluding start and end. An undefined metric appears as JSON null. The 328 unseen gold tokens help explain the high number of extra cuts. These figures cover a single normalized book and edition. [Corpus provenance](data/README.md) · [Full results and error examples](evidence/heldout.json)
 
 ## Why this workflow
 

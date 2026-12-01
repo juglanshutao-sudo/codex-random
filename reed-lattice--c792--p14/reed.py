@@ -122,6 +122,8 @@ def logsum(values):
 
 class Decoder:
     def __init__(self, model):
+        self.identity = {"sha256": digest(encoded(model)), "base_corpus_sha256": model["corpus_sha256"],
+                         "corrections": len(model["corrections"])}
         self.counts = Counter(model["base_counts"])
         for event in model["corrections"]:
             for w in event["tokens"]:
@@ -233,7 +235,7 @@ def evaluate(decoder, heldout, k):
                       recall=tp/(tp+fn) if tp+fn else None,
                       boundary_f1=2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else None,
                       exact_rate=scores["exact"]/rows)
-    return {"heldout_sha256": digest(raw), "lines": rows, "gold_tokens": tokens,
+    return {"model": decoder.identity, "heldout_sha256": digest(raw), "lines": rows, "gold_tokens": tokens,
             "oov_tokens": oov, "k": k, "gold_in_top_k": hits, "metrics": metrics, "errors": errors}
 
 
