@@ -1,0 +1,53 @@
+import unittest
+from fractions import Fraction
+from area import measure
+
+
+class SquareDiagnostics(unittest.TestCase):
+    def test_product_loss_precedes_input_loss(self):
+        unit = [(0, 0), (1, 0), (1, 1), (0, 1)]
+        first = {row["method"]: row for row in measure(unit, 2**30)}
+        self.assertEqual(first["world_plain"]["returned_m2"], 0)
+        self.assertEqual(first["world_fsum"]["returned_m2"], 0)
+        self.assertEqual(first["local_plain"]["returned_m2"], 1)
+        self.assertEqual(first["local_fsum"]["input_delta_m2"], 0)
+        for row in measure(unit, 2**53):
+            self.assertEqual(row["represented_m2"], 0)
+            self.assertEqual(row["input_delta_m2"], Fraction(-1))
+            self.assertEqual(row["arithmetic_delta_m2"], 0)
+
+
+class Suite(unittest.TestCase):
+    def test_full_factorial_and_oracles(self):
+        from study import suite_rows
+        rows = list(suite_rows())
+        self.assertEqual(len(rows), 352)
+        keyed = {(r["shape"], r["offset_m"], r["direction"], r["method"]): r for r in rows}
+        self.assertEqual(len(keyed), len(rows))
+        expected = {"unit": 1, "elbow": 20, "needle": Fraction(1, 2), "strip": 2**56 + 16}
+        for (shape, offset, direction, method), row in keyed.items():
+            self.assertEqual(row["ideal_m2"], expected[shape] * (1 if direction == "ccw" else -1))
+            self.assertEqual(row["input_delta_m2"] + row["arithmetic_delta_m2"], row["total_delta_m2"])
+            if direction == "ccw":
+                self.assertEqual(row["represented_m2"], -keyed[shape, offset, "cw", method]["represented_m2"])
+
+    def test_different_failures_with_exact_inputs(self):
+        from study import suite_rows
+        probe = {(r["shape"], r["method"]): r for r in suite_rows()
+                 if r["offset_m"] == 0 and r["direction"] == "ccw"}
+        self.assertEqual(probe["needle", "local_fsum"]["arithmetic_delta_m2"], Fraction(-1, 2))
+        self.assertEqual(probe["strip", "world_plain"]["arithmetic_delta_m2"], -16)
+        self.assertEqual(probe["strip", "world_fsum"]["arithmetic_delta_m2"], 0)
+
+    def test_custom_decimal_and_fraction_are_preserved(self):
+        from study import parse_ring
+        ring = parse_ring('[[0,0],[0.1,0],[0,"1/3"]]')
+        row = next(measure(ring, Fraction(1, 7)))
+        self.assertEqual(row["ideal_m2"], Fraction(1, 60))
+
+    def test_invalid_coordinates(self):
+        from study import parse_ring
+        for source in ("{}", "[[true, 0],[0,1],[1,0]]", "[[0,0],[0,1]]",
+                       "[[0,0],[NaN,1],[1,0]]", '[[0,0],[1,"1/0"],[1,0]]'):
+            with self.subTest(source=source), self.assertRaises(ValueError):
+                parse_ring(source)
