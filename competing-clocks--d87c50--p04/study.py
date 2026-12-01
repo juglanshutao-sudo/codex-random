@@ -72,10 +72,17 @@ def generate(directory):
     return groups
 
 
+def error_metrics(errors):
+    if not errors:
+        return None, None, None
+    return st.fmean(errors), st.fmean(map(abs, errors)), math.sqrt(st.fmean(e*e for e in errors))
+
+
 def write_analysis(groups, directory):
     descriptive = ("scenario", "horizon", "fleets", "supported", "risk_mean", "risk_min",
                    "aj_bias", "aj_mae", "aj_rmse", "km_bias", "km_mae", "km_rmse",
-                   "paired_mae_gain", "km_bias_vs_net")
+                   "paired_mae_gain", "km_bias_vs_net", "aj_supported", "km_supported",
+                   "paired_supported")
     requests = (("H1", "strong", "aj_bias", -.01, .01),
                 ("H2", "strong", "mae_gain", .04, None),
                 ("H3", "weak", "estimate_gap", -.01, .01),
@@ -88,37 +95,43 @@ def write_analysis(groups, directory):
                 rows = groups[scenario, horizon]
                 if len(rows) != FLEETS or {r["replicate"] for r in rows} != set(range(FLEETS)):
                     raise ValueError("missing or duplicated fleet")
-                good = [r for r in rows if r["aj"] is not None and r["one_minus_km"] is not None]
+                aj_errors, km_errors, net_errors, gains, gaps = [], [], [], [], []
                 for row in rows:
-                    if row["aj"] is None or row["one_minus_km"] is None:
-                        unsupported.append((scenario, row["replicate"], horizon))
-                a = [r["aj"] - r["truth"] for r in good]
-                k = [r["one_minus_km"] - r["truth"] for r in good]
-                if not all(math.isfinite(x) for x in a + k):
+                    aj_error = km_error = None
+                    if row["aj"] is None:
+                        unsupported.append((scenario, row["replicate"], horizon, "aj"))
+                    else:
+                        aj_error = row["aj"] - row["truth"]
+                        aj_errors.append(aj_error)
+                    if row["one_minus_km"] is None:
+                        unsupported.append((scenario, row["replicate"], horizon, "one_minus_km"))
+                    else:
+                        km_error = row["one_minus_km"] - row["truth"]
+                        km_errors.append(km_error)
+                        net_errors.append(row["one_minus_km"] - row["net_truth"])
+                    if aj_error is not None and km_error is not None:
+                        gains.append(abs(km_error) - abs(aj_error))
+                        gaps.append(km_error - aj_error)
+                if not all(math.isfinite(x) for x in aj_errors + km_errors + net_errors):
                     raise ValueError("nonfinite estimate")
-                gains = [abs(y) - abs(x) for x,y in zip(a, k)]
-                gaps = [y - x for x,y in zip(a, k)]
                 risk = [r["at_risk"] for r in rows]
-                line = [scenario, horizon, len(rows), len(good), st.mean(risk), min(risk)]
-                metrics = []
-                if good:
-                    for errors in (a, k):
-                        metrics.extend((st.fmean(errors), st.fmean(map(abs, errors)),
-                                        math.sqrt(st.fmean(e*e for e in errors))))
-                    metrics.extend((st.fmean(gains), st.fmean(r["one_minus_km"] - r["net_truth"]
-                                                             for r in good)))
-                out.writerow(line + (metrics or [None]*8))
-                if horizon == 5 and len(good) == FLEETS:
-                    endpoints[scenario] = dict(aj_bias=a, mae_gain=gains, estimate_gap=gaps)
-    with csv_output(directory / "unsupported.csv", ("scenario", "replicate", "horizon")) as out:
+                out.writerow((scenario, horizon, len(rows), len(gains), st.mean(risk), min(risk),
+                              *error_metrics(aj_errors), *error_metrics(km_errors),
+                              st.fmean(gains) if gains else None,
+                              st.fmean(net_errors) if net_errors else None,
+                              len(aj_errors), len(km_errors), len(gains)))
+                if horizon == 5:
+                    endpoints[scenario] = dict(aj_bias=aj_errors, mae_gain=gains, estimate_gap=gaps)
+    with csv_output(directory / "unsupported.csv", ("scenario", "replicate", "horizon", "estimator")) as out:
         out.writerows(unsupported)
     with csv_output(directory / "decisions.csv", ("id", "scenario", "quantity", "mean", "lower",
              "upper", "margin_low", "margin_high", "decision")) as out:
         for name, scenario, metric, low, high in requests:
-            if scenario not in endpoints:
+            values = endpoints[scenario][metric]
+            if len(values) != FLEETS:
                 out.writerow((name, scenario, metric, None, None, None, low, high, "invalid"))
                 continue
-            mean, lo, hi = interval(endpoints[scenario][metric])
+            mean, lo, hi = interval(values)
             out.writerow((name, scenario, metric, mean, lo, hi, low, high, classify(lo, hi, low, high)))
 
 
