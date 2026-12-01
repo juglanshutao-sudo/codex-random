@@ -9,3 +9,5 @@
 | [Gideon Weiss, Scheduling and Control of Queueing Networks, §§1.2–1.3](https://assets.cambridge.org/97811084/15323/excerpt/9781108415323_excerpt.pdf) | FCFS 递推给出出队时间，Example 1.2 给出稳定 M/M/1 的几何分布和适用负载。 | 导出各状态原始停留时长和到达次数，可逐格校准直方图。 |
 
 参照材料版权归作者或出版方。仓库仅链接并自行概述相关知识，不收录其文字、图片、数据或实现。研究 CSV、合成负载、程序和分析由本项目生成。本研究只处理单服务台、无优先级、无丢弃、从空系统开始的记录。到达采样所见人数和真实等待时长是不同指标。
+
+项目原创代码、文档、合成数据和结果图按项目 [MIT 许可证](../LICENSE) 发布，可保留版权声明再分发。实现与核验使用 Python 标准库、unittest、Matplotlib 和 verification-before-completion 工作流程。

@@ -63,6 +63,25 @@ def trace_csv(jobs):
     return output.getvalue()
 
 
+def schedule(jobs, end):
+    """Replay FCFS service while validating the complete input sequence."""
+    last_arrival = -1.0
+    available = 0.0
+    for index, (arrival, service) in enumerate(jobs, start=1):
+        if not (math.isfinite(arrival) and arrival >= 0 and
+                math.isfinite(service) and service > 0 and arrival >= last_arrival):
+            raise ValueError(f"job {index}: need ordered nonnegative finite arrivals and positive finite services")
+        last_arrival = arrival
+        if arrival >= end:
+            continue
+        service_start = max(available, arrival)
+        finish = service_start + service
+        if not math.isfinite(finish) or finish <= service_start:
+            raise ValueError(f"job {index}: completion exceeds clock precision or range")
+        yield arrival, service_start, finish
+        available = finish
+
+
 def measure(jobs, start, end):
     if not (math.isfinite(start) and math.isfinite(end) and 0 <= start < end):
         raise ValueError("window requires finite 0 <= start < end")
@@ -70,7 +89,6 @@ def measure(jobs, start, end):
     counts = Counter()
     durations = Counter()
     cursor = start
-    last_arrival = -1.0
 
     def advance(until):
         nonlocal cursor
@@ -79,23 +97,13 @@ def measure(jobs, start, end):
             durations[len(departures)] += stop - cursor
             cursor = stop
 
-    for index, (arrival, service) in enumerate(jobs, start=1):
-        if not (math.isfinite(arrival) and arrival >= 0 and
-                math.isfinite(service) and service > 0 and arrival >= last_arrival):
-            raise ValueError(f"job {index}: need ordered nonnegative finite arrivals and positive finite services")
-        last_arrival = arrival
-        if arrival >= end:
-            continue
+    for arrival, _, finish in schedule(jobs, end):
         while departures and departures[0] <= arrival:
             advance(departures[0])
             departures.popleft()
         advance(arrival)
         if arrival >= start:
             counts[len(departures)] += 1
-        service_start = departures[-1] if departures else arrival
-        finish = service_start + service
-        if not math.isfinite(finish) or finish <= service_start:
-            raise ValueError(f"job {index}: completion exceeds clock precision or range")
         departures.append(finish)
     while departures and departures[0] < end:
         advance(departures[0])
