@@ -1,0 +1,6281 @@
+{
+  "protocol": "SHA256 of lower-case first five characters; buckets 0,1 held out",
+  "counts": {
+    "train": 1234,
+    "dev": 160,
+    "test": 359
+  },
+  "model": {
+    "words": 359,
+    "boundaries": 3060,
+    "tp": 371,
+    "fp": 192,
+    "fn": 296,
+    "precision": 0.65897,
+    "recall": 0.55622,
+    "f1": 0.60325,
+    "exact_words": 97,
+    "exact_rate": 0.27019,
+    "errors": [
+      {
+        "word": "acrylaldehyde",
+        "source": "acryl-alde-hyde",
+        "prediction": "acryl-al-dehyde",
+        "extra": [
+          7
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "acrylamides",
+        "source": "acryl-amides",
+        "prediction": "acryl-am-ides",
+        "extra": [
+          7
+        ],
+        "missing": []
+      },
+      {
+        "word": "almanac",
+        "source": "al-ma-nac",
+        "prediction": "al-manac",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "almanack",
+        "source": "al-ma-nack",
+        "prediction": "al-manack",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "almanacks",
+        "source": "al-ma-nacks",
+        "prediction": "al-manacks",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "almanacs",
+        "source": "al-ma-nacs",
+        "prediction": "al-manacs",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "amphetamine",
+        "source": "am-phet-a-mine",
+        "prediction": "am-phe-ta-m-ine",
+        "extra": [
+          5,
+          8
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "amphetamines",
+        "source": "am-phet-a-mines",
+        "prediction": "am-phe-ta-m-ines",
+        "extra": [
+          5,
+          8
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "analect",
+        "source": "an-a-lect",
+        "prediction": "ana-lect",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "analects",
+        "source": "an-a-lects",
+        "prediction": "ana-lects",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "antipodes",
+        "source": "an-tip-o-des",
+        "prediction": "anti-podes",
+        "extra": [
+          4
+        ],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "appendices",
+        "source": "ap-pen-di-ces",
+        "prediction": "append-ices",
+        "extra": [
+          6
+        ],
+        "missing": [
+          2,
+          5,
+          7
+        ]
+      },
+      {
+        "word": "appendix",
+        "source": "ap-pen-dix",
+        "prediction": "appen-dix",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "appendixes",
+        "source": "ap-pen-dixes",
+        "prediction": "appen-dixes",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "archetypal",
+        "source": "ar-che-typ-al",
+        "prediction": "archety-pal",
+        "extra": [
+          7
+        ],
+        "missing": [
+          2,
+          5,
+          8
+        ]
+      },
+      {
+        "word": "archetype",
+        "source": "ar-che-type",
+        "prediction": "archetype",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "archetypes",
+        "source": "ar-che-types",
+        "prediction": "archetypes",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "archetypical",
+        "source": "ar-che-typ-i-cal",
+        "prediction": "archetyp-i-cal",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "assignable",
+        "source": "as-sign-a-ble",
+        "prediction": "as-sig-nable",
+        "extra": [
+          5
+        ],
+        "missing": [
+          6,
+          7
+        ]
+      },
+      {
+        "word": "assignor",
+        "source": "as-sign-or",
+        "prediction": "as-signor",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "assignors",
+        "source": "as-sign-ors",
+        "prediction": "as-signors",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "atmosphere",
+        "source": "at-mos-phere",
+        "prediction": "at-mo-sphere",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "atmospheres",
+        "source": "at-mos-pheres",
+        "prediction": "at-mo-spheres",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "automata",
+        "source": "au-tom-a-ta",
+        "prediction": "auto-mata",
+        "extra": [
+          4
+        ],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "automation",
+        "source": "au-to-ma-tion",
+        "prediction": "auto-ma-tion",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "automaton",
+        "source": "au-tom-a-ton",
+        "prediction": "auto-maton",
+        "extra": [
+          4
+        ],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "avoirdupois",
+        "source": "av-oir-du-pois",
+        "prediction": "avoir-du-pois",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "backpedal",
+        "source": "back-pedal",
+        "prediction": "back-pe-dal",
+        "extra": [
+          6
+        ],
+        "missing": []
+      },
+      {
+        "word": "backpedaling",
+        "source": "back-pedal-ing",
+        "prediction": "back-pe-da-ling",
+        "extra": [
+          6,
+          8
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "backpedals",
+        "source": "back-pedals",
+        "prediction": "back-pe-dals",
+        "extra": [
+          6
+        ],
+        "missing": []
+      },
+      {
+        "word": "bandleader",
+        "source": "band-lead-er",
+        "prediction": "band-leader",
+        "extra": [],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "bandleaders",
+        "source": "band-lead-ers",
+        "prediction": "band-leaders",
+        "extra": [],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "bedienung",
+        "source": "be-die-nung",
+        "prediction": "be-di-enung",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "bigelow",
+        "source": "big-elow",
+        "prediction": "bi-gelow",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "biomathematics",
+        "source": "bio-math-e-mat-ics",
+        "prediction": "bio-math-e-ma-t-ics",
+        "extra": [
+          10
+        ],
+        "missing": []
+      },
+      {
+        "word": "brownian",
+        "source": "brown-ian",
+        "prediction": "brow-n-ian",
+        "extra": [
+          4
+        ],
+        "missing": []
+      },
+      {
+        "word": "burckhardt",
+        "source": "burck-hardt",
+        "prediction": "burckhardt",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "bussing",
+        "source": "bussing",
+        "prediction": "bus-sing",
+        "extra": [
+          3
+        ],
+        "missing": []
+      },
+      {
+        "word": "butted",
+        "source": "butted",
+        "prediction": "but-ted",
+        "extra": [
+          3
+        ],
+        "missing": []
+      },
+      {
+        "word": "caller",
+        "source": "call-er",
+        "prediction": "cal-ler",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "callers",
+        "source": "call-ers",
+        "prediction": "callers",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "cameramen",
+        "source": "cam-era-men",
+        "prediction": "cameramen",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "caribbean",
+        "source": "car-ib-bean",
+        "prediction": "carib-bean",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "cauliflower",
+        "source": "cau-li-flow-er",
+        "prediction": "cau-liflower",
+        "extra": [],
+        "missing": [
+          5,
+          9
+        ]
+      },
+      {
+        "word": "coassociative",
+        "source": "co-asso-cia-tive",
+        "prediction": "coas-so-cia-tive",
+        "extra": [
+          4
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "comparaison",
+        "source": "com-pa-rai-son",
+        "prediction": "com-paraison",
+        "extra": [],
+        "missing": [
+          5,
+          8
+        ]
+      },
+      {
+        "word": "comparand",
+        "source": "com-par-and",
+        "prediction": "com-parand",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "comparands",
+        "source": "com-par-ands",
+        "prediction": "com-parands",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "componentwise",
+        "source": "com-po-nent-wise",
+        "prediction": "com-po-n-ent-wise",
+        "extra": [
+          6
+        ],
+        "missing": []
+      },
+      {
+        "word": "corticosteroid",
+        "source": "cor-ti-co-steroid",
+        "prediction": "cor-ti-coster-oid",
+        "extra": [
+          11
+        ],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "customer",
+        "source": "cus-tom-er",
+        "prediction": "cus-to-mer",
+        "extra": [
+          5
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "customers",
+        "source": "cus-tom-ers",
+        "prediction": "cus-to-mers",
+        "extra": [
+          5
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "customizable",
+        "source": "cus-tom-iz-a-ble",
+        "prediction": "cus-to-mi-z-able",
+        "extra": [
+          5,
+          7
+        ],
+        "missing": [
+          6,
+          9
+        ]
+      },
+      {
+        "word": "customize",
+        "source": "cus-tom-ize",
+        "prediction": "cus-to-mize",
+        "extra": [
+          5
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "customized",
+        "source": "cus-tom-ized",
+        "prediction": "cus-to-mized",
+        "extra": [
+          5
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "customizes",
+        "source": "cus-tom-izes",
+        "prediction": "cus-to-mizes",
+        "extra": [
+          5
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "damselflies",
+        "source": "dam-sel-flies",
+        "prediction": "dam-self-lies",
+        "extra": [
+          7
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "damselfly",
+        "source": "dam-sel-fly",
+        "prediction": "dam-self-ly",
+        "extra": [
+          7
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "demos",
+        "source": "demos",
+        "prediction": "dem-os",
+        "extra": [
+          3
+        ],
+        "missing": []
+      },
+      {
+        "word": "derivation",
+        "source": "der-i-va-tion",
+        "prediction": "deriv-a-tion",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "derivational",
+        "source": "der-i-va-tion-al",
+        "prediction": "deriv-a-tional",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3,
+          4,
+          10
+        ]
+      },
+      {
+        "word": "derivations",
+        "source": "der-i-va-tions",
+        "prediction": "deriv-a-tions",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "derivative",
+        "source": "de-riv-a-tive",
+        "prediction": "deriv-a-tive",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "derivatives",
+        "source": "de-riv-a-tives",
+        "prediction": "deriv-a-tives",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "diatom",
+        "source": "di-a-tom",
+        "prediction": "dia-tom",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "diatomaceous",
+        "source": "di-a-to-ma-ceous",
+        "prediction": "dia-to-maceous",
+        "extra": [],
+        "missing": [
+          2,
+          7
+        ]
+      },
+      {
+        "word": "diatoms",
+        "source": "di-a-toms",
+        "prediction": "dia-toms",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "dollish",
+        "source": "doll-ish",
+        "prediction": "dol-lish",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "driftage",
+        "source": "drift-age",
+        "prediction": "driftage",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "dromedaries",
+        "source": "drom-e-daries",
+        "prediction": "dro-medar-ies",
+        "extra": [
+          3,
+          8
+        ],
+        "missing": [
+          4,
+          5
+        ]
+      },
+      {
+        "word": "dromedary",
+        "source": "drom-e-dary",
+        "prediction": "dro-med-ary",
+        "extra": [
+          3,
+          6
+        ],
+        "missing": [
+          4,
+          5
+        ]
+      },
+      {
+        "word": "economics",
+        "source": "eco-nom-ics",
+        "prediction": "econom-ics",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "ephemera",
+        "source": "ephem-era",
+        "prediction": "eph-e-mera",
+        "extra": [
+          3,
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "ephemerides",
+        "source": "ephem-er-i-des",
+        "prediction": "eph-e-merides",
+        "extra": [
+          3,
+          4
+        ],
+        "missing": [
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "word": "ephemeris",
+        "source": "ephem-eris",
+        "prediction": "eph-e-meris",
+        "extra": [
+          3,
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "epigraphs",
+        "source": "epi-graphs",
+        "prediction": "epigraphs",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "ethynyl",
+        "source": "ethy-nyl",
+        "prediction": "eth-ynyl",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "ethynylation",
+        "source": "ethy-nyl-a-tion",
+        "prediction": "eth-ynyl-a-tion",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "eulerian",
+        "source": "euler-ian",
+        "prediction": "eu-ler-ian",
+        "extra": [
+          2
+        ],
+        "missing": []
+      },
+      {
+        "word": "eversible",
+        "source": "ever-si-ble",
+        "prediction": "ever-sible",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "everted",
+        "source": "evert-ed",
+        "prediction": "ever-ted",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "everting",
+        "source": "evert-ing",
+        "prediction": "ever-ting",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "finitely",
+        "source": "fi-nite-ly",
+        "prediction": "finite-ly",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "formidable",
+        "source": "for-mi-da-ble",
+        "prediction": "form-id-a-ble",
+        "extra": [
+          4,
+          6
+        ],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "formidably",
+        "source": "for-mi-da-bly",
+        "prediction": "form-id-a-bly",
+        "extra": [
+          4,
+          6
+        ],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "forthright",
+        "source": "forth-right",
+        "prediction": "for-thright",
+        "extra": [
+          3
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "fragility",
+        "source": "fra-gil-i-ty",
+        "prediction": "fragil-ity",
+        "extra": [],
+        "missing": [
+          3,
+          7
+        ]
+      },
+      {
+        "word": "freesia",
+        "source": "free-sia",
+        "prediction": "freesia",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "freesias",
+        "source": "free-sias",
+        "prediction": "freesias",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "funktsional",
+        "source": "funk-tsional",
+        "prediction": "funk-t-sional",
+        "extra": [
+          5
+        ],
+        "missing": []
+      },
+      {
+        "word": "gaussian",
+        "source": "gauss-ian",
+        "prediction": "gaus-sian",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "granjon",
+        "source": "gran-jon",
+        "prediction": "granjon",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "grievous",
+        "source": "griev-ous",
+        "prediction": "grievous",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "grievously",
+        "source": "griev-ous-ly",
+        "prediction": "grievously",
+        "extra": [],
+        "missing": [
+          5,
+          8
+        ]
+      },
+      {
+        "word": "grothendieck",
+        "source": "grothen-dieck",
+        "prediction": "gro-thendieck",
+        "extra": [
+          3
+        ],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "grouplike",
+        "source": "group-like",
+        "prediction": "grou-plike",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "hairstylist",
+        "source": "hair-styl-ist",
+        "prediction": "hair-sty-list",
+        "extra": [
+          7
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "hairstylists",
+        "source": "hair-styl-ists",
+        "prediction": "hair-sty-lists",
+        "extra": [
+          7
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "hemoglobin",
+        "source": "he-mo-glo-bin",
+        "prediction": "he-mo-g-lo-bin",
+        "extra": [
+          5
+        ],
+        "missing": []
+      },
+      {
+        "word": "hepatic",
+        "source": "he-pat-ic",
+        "prediction": "hepatic",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "hepatica",
+        "source": "he-pat-ica",
+        "prediction": "hepat-ica",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "heroes",
+        "source": "he-roes",
+        "prediction": "heroes",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "heterointerface",
+        "source": "het-ero-in-ter-face",
+        "prediction": "heteroin-ter-face",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "heterointerfaces",
+        "source": "het-ero-in-ter-faces",
+        "prediction": "heteroin-ter-faces",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "horseradish",
+        "source": "horse-rad-ish",
+        "prediction": "hor-ser-a-dish",
+        "extra": [
+          3,
+          6,
+          7
+        ],
+        "missing": [
+          5,
+          8
+        ]
+      },
+      {
+        "word": "hydrothermal",
+        "source": "hy-dro-ther-mal",
+        "prediction": "hyd-ro-ther-mal",
+        "extra": [
+          3
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "idiolect",
+        "source": "id-i-o-lect",
+        "prediction": "idio-lect",
+        "extra": [],
+        "missing": [
+          2,
+          3
+        ]
+      },
+      {
+        "word": "idiolects",
+        "source": "id-i-o-lects",
+        "prediction": "idio-lects",
+        "extra": [],
+        "missing": [
+          2,
+          3
+        ]
+      },
+      {
+        "word": "infinitely",
+        "source": "in-fin-ite-ly",
+        "prediction": "in-fi-nite-ly",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "infinitesimal",
+        "source": "in-fin-i-tes-i-mal",
+        "prediction": "in-fi-nite-si-mal",
+        "extra": [
+          4,
+          8
+        ],
+        "missing": [
+          5,
+          6,
+          9
+        ]
+      },
+      {
+        "word": "installer",
+        "source": "in-stall-er",
+        "prediction": "in-stal-ler",
+        "extra": [
+          6
+        ],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "installers",
+        "source": "in-stall-ers",
+        "prediction": "in-stal-lers",
+        "extra": [
+          6
+        ],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "integrity",
+        "source": "in-teg-rity",
+        "prediction": "in-tegrity",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "irrevocable",
+        "source": "ir-rev-o-ca-ble",
+        "prediction": "ir-revo-c-able",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5,
+          8
+        ]
+      },
+      {
+        "word": "jisuan",
+        "source": "ji-suan",
+        "prediction": "jis-uan",
+        "extra": [
+          3
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "karlsruhe",
+        "source": "karls-ruhe",
+        "prediction": "karlsruhe",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "leafhopper",
+        "source": "leaf-hop-per",
+        "prediction": "leafhop-per",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "leafhoppers",
+        "source": "leaf-hop-pers",
+        "prediction": "leafhop-pers",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "lipschitzian",
+        "source": "lip-schitz-ian",
+        "prediction": "lip-schit-zian",
+        "extra": [
+          8
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "lobotomize",
+        "source": "lo-bot-om-ize",
+        "prediction": "lo-bo-to-mize",
+        "extra": [
+          4,
+          6
+        ],
+        "missing": [
+          5,
+          7
+        ]
+      },
+      {
+        "word": "lobotomy",
+        "source": "lo-bot-omy",
+        "prediction": "lo-bo-to-my",
+        "extra": [
+          4,
+          6
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "lookahead",
+        "source": "look-ahead",
+        "prediction": "lookahead",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "louisiana",
+        "source": "lou-i-si-ana",
+        "prediction": "loui-s-iana",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "macroeconomic",
+        "source": "macro-eco-nomic",
+        "prediction": "macro-econom-ic",
+        "extra": [
+          11
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "macroeconomics",
+        "source": "macro-eco-nomics",
+        "prediction": "macro-econom-ics",
+        "extra": [
+          11
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "macroeconomy",
+        "source": "macro-econ-omy",
+        "prediction": "macro-econo-my",
+        "extra": [
+          10
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "magellan",
+        "source": "ma-gel-lan",
+        "prediction": "magel-lan",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "malayalam",
+        "source": "mal-a-ya-lam",
+        "prediction": "mal-aya-lam",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "markup",
+        "source": "mark-up",
+        "prediction": "mar-kup",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "metaphorical",
+        "source": "meta-phor-i-cal",
+        "prediction": "meta-pho-r-i-cal",
+        "extra": [
+          7
+        ],
+        "missing": []
+      },
+      {
+        "word": "metaphorically",
+        "source": "meta-phor-i-cal-ly",
+        "prediction": "meta-pho-r-i-cal-ly",
+        "extra": [
+          7
+        ],
+        "missing": []
+      },
+      {
+        "word": "metastability",
+        "source": "meta-sta-bil-ity",
+        "prediction": "meta-s-ta-bil-ity",
+        "extra": [
+          5
+        ],
+        "missing": []
+      },
+      {
+        "word": "methamphetamine",
+        "source": "meth-am-phet-a-mine",
+        "prediction": "meth-am-phe-ta-m-ine",
+        "extra": [
+          9,
+          12
+        ],
+        "missing": [
+          10
+        ]
+      },
+      {
+        "word": "microeconomic",
+        "source": "micro-eco-nomic",
+        "prediction": "mic-ro-econom-ic",
+        "extra": [
+          3,
+          11
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "microeconomics",
+        "source": "micro-eco-nomics",
+        "prediction": "mic-ro-econom-ics",
+        "extra": [
+          3,
+          11
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "microeconomy",
+        "source": "micro-econ-omy",
+        "prediction": "mic-ro-econo-my",
+        "extra": [
+          3,
+          10
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "microenterprise",
+        "source": "micro-en-ter-prise",
+        "prediction": "mic-ro-en-ter-prise",
+        "extra": [
+          3
+        ],
+        "missing": []
+      },
+      {
+        "word": "microenterprises",
+        "source": "micro-en-ter-prises",
+        "prediction": "mic-ro-en-ter-prises",
+        "extra": [
+          3
+        ],
+        "missing": []
+      },
+      {
+        "word": "microfiche",
+        "source": "mi-cro-fiche",
+        "prediction": "microfiche",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "microfiches",
+        "source": "mi-cro-fiches",
+        "prediction": "microfi-ches",
+        "extra": [
+          7
+        ],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "microorganism",
+        "source": "micro-organ-ism",
+        "prediction": "mic-roor-gan-ism",
+        "extra": [
+          3,
+          7
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "microorganisms",
+        "source": "micro-organ-isms",
+        "prediction": "mic-roor-gan-isms",
+        "extra": [
+          3,
+          7
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "microsoft",
+        "source": "mi-cro-soft",
+        "prediction": "mic-ro-soft",
+        "extra": [
+          3
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "microstructure",
+        "source": "mi-cro-struc-ture",
+        "prediction": "mic-ro-struc-ture",
+        "extra": [
+          3
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "millage",
+        "source": "mill-age",
+        "prediction": "mil-lage",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "milliliter",
+        "source": "mil-li-liter",
+        "prediction": "mil-lilit-er",
+        "extra": [
+          8
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "milliliters",
+        "source": "mil-li-liters",
+        "prediction": "mil-lilit-ers",
+        "extra": [
+          8
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "minesweeper",
+        "source": "mine-sweeper",
+        "prediction": "mines-wee-per",
+        "extra": [
+          5,
+          8
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "minesweepers",
+        "source": "mine-sweepers",
+        "prediction": "mines-wee-pers",
+        "extra": [
+          5,
+          8
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "molecular",
+        "source": "mo-lec-u-lar",
+        "prediction": "mole-cu-lar",
+        "extra": [
+          4
+        ],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "molecule",
+        "source": "mol-e-cule",
+        "prediction": "mole-cule",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "molecules",
+        "source": "mol-e-cules",
+        "prediction": "mole-cules",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "monaco",
+        "source": "mon-aco",
+        "prediction": "monaco",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "montagnard",
+        "source": "mon-ta-gnard",
+        "prediction": "mon-tag-nard",
+        "extra": [
+          6
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "montagnards",
+        "source": "mon-ta-gnards",
+        "prediction": "mon-tag-nards",
+        "extra": [
+          6
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "montreal",
+        "source": "mont-real",
+        "prediction": "mon-treal",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "moronism",
+        "source": "mo-ron-ism",
+        "prediction": "moronism",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "nachrichten",
+        "source": "nach-rich-ten",
+        "prediction": "nachrich-ten",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "noetherian",
+        "source": "noe-ther-ian",
+        "prediction": "noether-ian",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "noname",
+        "source": "no-name",
+        "prediction": "non-ame",
+        "extra": [
+          3
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "nonarchimedean",
+        "source": "non-ar-chi-me-dean",
+        "prediction": "non-ar-chi-medean",
+        "extra": [],
+        "missing": [
+          10
+        ]
+      },
+      {
+        "word": "nonemergency",
+        "source": "non-emer-gency",
+        "prediction": "non-e-mer-gen-cy",
+        "extra": [
+          4,
+          10
+        ],
+        "missing": []
+      },
+      {
+        "word": "notowidigdo",
+        "source": "noto-wi-digdo",
+        "prediction": "noto-wi-dig-do",
+        "extra": [
+          9
+        ],
+        "missing": []
+      },
+      {
+        "word": "orangutan",
+        "source": "orang-utan",
+        "prediction": "orangutan",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "orangutans",
+        "source": "orang-utans",
+        "prediction": "orangutans",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "painlessly",
+        "source": "pain-less-ly",
+        "prediction": "pain-les-s-ly",
+        "extra": [
+          7
+        ],
+        "missing": []
+      },
+      {
+        "word": "penalize",
+        "source": "pen-al-ize",
+        "prediction": "pen-a-lize",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "penalty",
+        "source": "pen-al-ty",
+        "prediction": "pen-alty",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "petroleum",
+        "source": "pe-tro-le-um",
+        "prediction": "petro-leum",
+        "extra": [],
+        "missing": [
+          2,
+          7
+        ]
+      },
+      {
+        "word": "petrovski",
+        "source": "pe-trov-ski",
+        "prediction": "petrov-ski",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "phosphoric",
+        "source": "phos-phor-ic",
+        "prediction": "pho-spho-ric",
+        "extra": [
+          3,
+          7
+        ],
+        "missing": [
+          4,
+          8
+        ]
+      },
+      {
+        "word": "picador",
+        "source": "pic-a-dor",
+        "prediction": "pi-ca-dor",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "picadors",
+        "source": "pic-a-dors",
+        "prediction": "pi-ca-dors",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "plateau",
+        "source": "pla-teau",
+        "prediction": "plateau",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "plateaus",
+        "source": "pla-teaus",
+        "prediction": "plateaus",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "plugin",
+        "source": "plug-in",
+        "prediction": "plu-gin",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "plugins",
+        "source": "plug-ins",
+        "prediction": "plugins",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "posthumous",
+        "source": "post-hu-mous",
+        "prediction": "posthu-mous",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "postural",
+        "source": "pos-tur-al",
+        "prediction": "postur-al",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "preamble",
+        "source": "pre-am-ble",
+        "prediction": "pream-ble",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "preambles",
+        "source": "pre-am-bles",
+        "prediction": "pream-bles",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "prepended",
+        "source": "pre-pend-ed",
+        "prediction": "pre-pen-ded",
+        "extra": [
+          6
+        ],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "propeller",
+        "source": "pro-pel-ler",
+        "prediction": "propel-ler",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "propellers",
+        "source": "pro-pel-lers",
+        "prediction": "propellers",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "propelling",
+        "source": "pro-pel-ling",
+        "prediction": "propel-ling",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "protolanguage",
+        "source": "pro-to-lan-guage",
+        "prediction": "pro-tolan-guage",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "prototypal",
+        "source": "pro-to-typ-al",
+        "prediction": "pro-to-ty-pal",
+        "extra": [
+          7
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "prowess",
+        "source": "prow-ess",
+        "prediction": "pro-wess",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "pubescence",
+        "source": "pu-bes-cence",
+        "prediction": "pubes-cence",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "pythagoras",
+        "source": "py-thag-o-ras",
+        "prediction": "pythagoras",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "word": "pythagorean",
+        "source": "py-thag-o-re-an",
+        "prediction": "pythago-rean",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          9
+        ]
+      },
+      {
+        "word": "quadratic",
+        "source": "qua-drat-ic",
+        "prediction": "quad-ratic",
+        "extra": [
+          4
+        ],
+        "missing": [
+          3,
+          7
+        ]
+      },
+      {
+        "word": "quadratics",
+        "source": "qua-drat-ics",
+        "prediction": "quad-rat-ics",
+        "extra": [
+          4
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "quadrature",
+        "source": "quad-ra-ture",
+        "prediction": "quadra-ture",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "quadrilateral",
+        "source": "quad-ri-lat-er-al",
+        "prediction": "quad-ri-later-al",
+        "extra": [],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "quadrilaterals",
+        "source": "quad-ri-lat-er-als",
+        "prediction": "quad-ri-later-als",
+        "extra": [],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "quadriplegic",
+        "source": "quad-ri-pleg-ic",
+        "prediction": "quad-rip-le-gic",
+        "extra": [
+          7,
+          9
+        ],
+        "missing": [
+          6,
+          10
+        ]
+      },
+      {
+        "word": "quintessence",
+        "source": "quin-tes-sence",
+        "prediction": "quint-es-sence",
+        "extra": [
+          5
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "quintessences",
+        "source": "quin-tes-sences",
+        "prediction": "quint-es-sences",
+        "extra": [
+          5
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "quintessential",
+        "source": "quin-tes-sen-tial",
+        "prediction": "quint-es-sen-tial",
+        "extra": [
+          5
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "raffish",
+        "source": "raff-ish",
+        "prediction": "raffish",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "raffishly",
+        "source": "raff-ish-ly",
+        "prediction": "raffish-ly",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "ravikumar",
+        "source": "ravi-kumar",
+        "prediction": "raviku-mar",
+        "extra": [
+          6
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "rectangle",
+        "source": "rec-tan-gle",
+        "prediction": "rec-tangle",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "rectangles",
+        "source": "rec-tan-gles",
+        "prediction": "rec-tangles",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "redirection",
+        "source": "re-di-rect-ion",
+        "prediction": "re-di-rec-tion",
+        "extra": [
+          7
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "restorable",
+        "source": "re-stor-able",
+        "prediction": "res-to-r-able",
+        "extra": [
+          3,
+          5
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "reusable",
+        "source": "re-us-able",
+        "prediction": "re-us-a-ble",
+        "extra": [
+          5
+        ],
+        "missing": []
+      },
+      {
+        "word": "scalar",
+        "source": "sca-lar",
+        "prediction": "scalar",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "scalars",
+        "source": "sca-lars",
+        "prediction": "scalars",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "seller",
+        "source": "sell-er",
+        "prediction": "sel-ler",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "sellers",
+        "source": "sell-ers",
+        "prediction": "sellers",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "semaphore",
+        "source": "sem-a-phore",
+        "prediction": "semapho-re",
+        "extra": [
+          7
+        ],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "semaphores",
+        "source": "sem-a-phores",
+        "prediction": "semapho-res",
+        "extra": [
+          7
+        ],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "semester",
+        "source": "se-mes-ter",
+        "prediction": "semes-ter",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "semidefinite",
+        "source": "semi-def-i-nite",
+        "prediction": "semi-de-finite",
+        "extra": [
+          6
+        ],
+        "missing": [
+          7,
+          8
+        ]
+      },
+      {
+        "word": "semidirect",
+        "source": "semi-di-rect",
+        "prediction": "semi-direct",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "semistable",
+        "source": "semi-sta-ble",
+        "prediction": "semi-st-able",
+        "extra": [
+          6
+        ],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "shoreditch",
+        "source": "shore-ditch",
+        "prediction": "sho-re-ditch",
+        "extra": [
+          3
+        ],
+        "missing": []
+      },
+      {
+        "word": "signage",
+        "source": "sign-age",
+        "prediction": "sig-nage",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "singaporean",
+        "source": "singa-po-re-an",
+        "prediction": "singa-po-rean",
+        "extra": [],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "singaporeans",
+        "source": "singa-po-re-ans",
+        "prediction": "singa-po-reans",
+        "extra": [],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "spectroscopy",
+        "source": "spec-tros-co-py",
+        "prediction": "spec-tros-copy",
+        "extra": [],
+        "missing": [
+          10
+        ]
+      },
+      {
+        "word": "speller",
+        "source": "spell-er",
+        "prediction": "spel-ler",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "spellers",
+        "source": "spell-ers",
+        "prediction": "spellers",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "spelling",
+        "source": "spell-ing",
+        "prediction": "spel-ling",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "spicily",
+        "source": "spic-i-ly",
+        "prediction": "spicily",
+        "extra": [],
+        "missing": [
+          4,
+          5
+        ]
+      },
+      {
+        "word": "straphanger",
+        "source": "strap-hanger",
+        "prediction": "straphan-ger",
+        "extra": [
+          8
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "stuttgart",
+        "source": "stutt-gart",
+        "prediction": "stuttgart",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "superderivation",
+        "source": "super-deri-va-tion",
+        "prediction": "su-per-deriv-a-tion",
+        "extra": [
+          2,
+          10
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "superderivations",
+        "source": "super-deri-va-tions",
+        "prediction": "su-per-deriv-a-tions",
+        "extra": [
+          2,
+          10
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "superego",
+        "source": "super-ego",
+        "prediction": "su-pere-go",
+        "extra": [
+          2,
+          6
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "superegos",
+        "source": "super-egos",
+        "prediction": "su-pere-gos",
+        "extra": [
+          2,
+          6
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "superellipse",
+        "source": "super-el-lipse",
+        "prediction": "su-per-el-lipse",
+        "extra": [
+          2
+        ],
+        "missing": []
+      },
+      {
+        "word": "superellipses",
+        "source": "super-el-lipses",
+        "prediction": "su-per-el-lipses",
+        "extra": [
+          2
+        ],
+        "missing": []
+      },
+      {
+        "word": "superelliptical",
+        "source": "super-ellip-ti-cal",
+        "prediction": "su-per-el-lip-t-i-cal",
+        "extra": [
+          2,
+          7,
+          11
+        ],
+        "missing": []
+      },
+      {
+        "word": "superelliptically",
+        "source": "super-ellip-ti-cally",
+        "prediction": "su-per-el-lip-t-i-cal-ly",
+        "extra": [
+          2,
+          7,
+          11,
+          15
+        ],
+        "missing": []
+      },
+      {
+        "word": "superellipticalness",
+        "source": "super-ellip-ti-cal-ness",
+        "prediction": "su-per-el-lip-t-i-cal-ness",
+        "extra": [
+          2,
+          7,
+          11
+        ],
+        "missing": []
+      },
+      {
+        "word": "supremacist",
+        "source": "su-prem-a-cist",
+        "prediction": "su-pre-macist",
+        "extra": [
+          5
+        ],
+        "missing": [
+          6,
+          7
+        ]
+      },
+      {
+        "word": "supremacists",
+        "source": "su-prem-a-cists",
+        "prediction": "su-pre-macists",
+        "extra": [
+          5
+        ],
+        "missing": [
+          6,
+          7
+        ]
+      },
+      {
+        "word": "surveillance",
+        "source": "sur-veil-lance",
+        "prediction": "sur-veil-l-ance",
+        "extra": [
+          8
+        ],
+        "missing": []
+      },
+      {
+        "word": "tableau",
+        "source": "tab-leau",
+        "prediction": "tableau",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "tableaux",
+        "source": "tab-leaux",
+        "prediction": "tableaux",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "tarpaulins",
+        "source": "tar-pau-lins",
+        "prediction": "tar-pau-l-ins",
+        "extra": [
+          7
+        ],
+        "missing": []
+      },
+      {
+        "word": "tenure",
+        "source": "ten-ure",
+        "prediction": "tenure",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "textheight",
+        "source": "text-height",
+        "prediction": "tex-theight",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "topoisomerase",
+        "source": "topo-iso-mer-ase",
+        "prediction": "topoiso-merase",
+        "extra": [],
+        "missing": [
+          4,
+          10
+        ]
+      },
+      {
+        "word": "topoisomerases",
+        "source": "topo-iso-mer-ases",
+        "prediction": "topoiso-mer-ases",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "tounicode",
+        "source": "to-unicode",
+        "prediction": "touni-code",
+        "extra": [
+          5
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "tractable",
+        "source": "trac-ta-ble",
+        "prediction": "trac-table",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "traitorous",
+        "source": "trai-tor-ous",
+        "prediction": "trai-to-rous",
+        "extra": [
+          6
+        ],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "triethylamine",
+        "source": "tri-ethyl-amine",
+        "prediction": "trieth-yl-am-ine",
+        "extra": [
+          6,
+          10
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "typal",
+        "source": "typ-al",
+        "prediction": "ty-pal",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "unfriendlier",
+        "source": "un-friend-li-er",
+        "prediction": "un-friend-lier",
+        "extra": [],
+        "missing": [
+          10
+        ]
+      },
+      {
+        "word": "vidiassov",
+        "source": "vid-ias-sov",
+        "prediction": "vi-diassov",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "warmer",
+        "source": "warm-er",
+        "prediction": "war-mer",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "warmest",
+        "source": "warm-est",
+        "prediction": "war-mest",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "weblogs",
+        "source": "web-logs",
+        "prediction": "weblogs",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "whitesided",
+        "source": "white-sided",
+        "prediction": "whitesided",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "william",
+        "source": "will-iam",
+        "prediction": "wil-liam",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "williams",
+        "source": "will-iams",
+        "prediction": "wil-liams",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "wordspacing",
+        "source": "word-spac-ing",
+        "prediction": "word-spacing",
+        "extra": [],
+        "missing": [
+          8
+        ]
+      }
+    ]
+  },
+  "adjacent_majority": {
+    "words": 359,
+    "boundaries": 3060,
+    "tp": 89,
+    "fp": 100,
+    "fn": 578,
+    "precision": 0.4709,
+    "recall": 0.13343,
+    "f1": 0.20794,
+    "exact_words": 12,
+    "exact_rate": 0.03343,
+    "errors": [
+      {
+        "word": "accusative",
+        "source": "ac-cu-sa-tive",
+        "prediction": "accusative",
+        "extra": [],
+        "missing": [
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "word": "acrylaldehyde",
+        "source": "acryl-alde-hyde",
+        "prediction": "acrylaldehy-de",
+        "extra": [
+          11
+        ],
+        "missing": [
+          5,
+          9
+        ]
+      },
+      {
+        "word": "acrylamide",
+        "source": "acryl-amide",
+        "prediction": "acrylamide",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "acrylamides",
+        "source": "acryl-amides",
+        "prediction": "acrylamides",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "almanac",
+        "source": "al-ma-nac",
+        "prediction": "al-manac",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "almanack",
+        "source": "al-ma-nack",
+        "prediction": "al-manack",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "almanacks",
+        "source": "al-ma-nacks",
+        "prediction": "al-manacks",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "almanacs",
+        "source": "al-ma-nacs",
+        "prediction": "al-manacs",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "amphetamine",
+        "source": "am-phet-a-mine",
+        "prediction": "amphetamine",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "word": "amphetamines",
+        "source": "am-phet-a-mines",
+        "prediction": "amphetamines",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "word": "analect",
+        "source": "an-a-lect",
+        "prediction": "analec-t",
+        "extra": [
+          6
+        ],
+        "missing": [
+          2,
+          3
+        ]
+      },
+      {
+        "word": "analects",
+        "source": "an-a-lects",
+        "prediction": "analec-ts",
+        "extra": [
+          6
+        ],
+        "missing": [
+          2,
+          3
+        ]
+      },
+      {
+        "word": "antipodes",
+        "source": "an-tip-o-des",
+        "prediction": "antipodes",
+        "extra": [],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "appendices",
+        "source": "ap-pen-di-ces",
+        "prediction": "ap-pendices",
+        "extra": [],
+        "missing": [
+          5,
+          7
+        ]
+      },
+      {
+        "word": "appendix",
+        "source": "ap-pen-dix",
+        "prediction": "ap-pendix",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "appendixes",
+        "source": "ap-pen-dixes",
+        "prediction": "ap-pendixes",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "archetypal",
+        "source": "ar-che-typ-al",
+        "prediction": "ar-chety-pal",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5,
+          8
+        ]
+      },
+      {
+        "word": "archetype",
+        "source": "ar-che-type",
+        "prediction": "ar-chety-pe",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "archetypes",
+        "source": "ar-che-types",
+        "prediction": "ar-chety-pes",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "archetypical",
+        "source": "ar-che-typ-i-cal",
+        "prediction": "ar-chety-pical",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5,
+          8,
+          9
+        ]
+      },
+      {
+        "word": "assignable",
+        "source": "as-sign-a-ble",
+        "prediction": "assignable",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "word": "assignor",
+        "source": "as-sign-or",
+        "prediction": "assignor",
+        "extra": [],
+        "missing": [
+          2,
+          6
+        ]
+      },
+      {
+        "word": "assignors",
+        "source": "as-sign-ors",
+        "prediction": "assignors",
+        "extra": [],
+        "missing": [
+          2,
+          6
+        ]
+      },
+      {
+        "word": "atmosphere",
+        "source": "at-mos-phere",
+        "prediction": "at-mo-sphere",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "atmospheres",
+        "source": "at-mos-pheres",
+        "prediction": "at-mo-spheres",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "automata",
+        "source": "au-tom-a-ta",
+        "prediction": "auto-mata",
+        "extra": [
+          4
+        ],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "automation",
+        "source": "au-to-ma-tion",
+        "prediction": "auto-mation",
+        "extra": [],
+        "missing": [
+          2,
+          6
+        ]
+      },
+      {
+        "word": "automatisierter",
+        "source": "auto-ma-ti-sier-ter",
+        "prediction": "auto-matisier-ter",
+        "extra": [],
+        "missing": [
+          6,
+          8
+        ]
+      },
+      {
+        "word": "automaton",
+        "source": "au-tom-a-ton",
+        "prediction": "auto-maton",
+        "extra": [
+          4
+        ],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "avoirdupois",
+        "source": "av-oir-du-pois",
+        "prediction": "a-voirdupois",
+        "extra": [
+          1
+        ],
+        "missing": [
+          2,
+          5,
+          7
+        ]
+      },
+      {
+        "word": "backpedal",
+        "source": "back-pedal",
+        "prediction": "backpedal",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "backpedaling",
+        "source": "back-pedal-ing",
+        "prediction": "backpedaling",
+        "extra": [],
+        "missing": [
+          4,
+          9
+        ]
+      },
+      {
+        "word": "backpedals",
+        "source": "back-pedals",
+        "prediction": "backpedals",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "bandleader",
+        "source": "band-lead-er",
+        "prediction": "band-leader",
+        "extra": [],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "bandleaders",
+        "source": "band-lead-ers",
+        "prediction": "band-leaders",
+        "extra": [],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "bedienung",
+        "source": "be-die-nung",
+        "prediction": "bedienung",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "bigelow",
+        "source": "big-elow",
+        "prediction": "bigelow",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "biomathematics",
+        "source": "bio-math-e-mat-ics",
+        "prediction": "bio-mathematics",
+        "extra": [],
+        "missing": [
+          7,
+          8,
+          11
+        ]
+      },
+      {
+        "word": "bowditch",
+        "source": "bow-ditch",
+        "prediction": "bowditch",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "bringhurst",
+        "source": "bring-hurst",
+        "prediction": "bringhurst",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "brownian",
+        "source": "brown-ian",
+        "prediction": "brownian",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "burckhardt",
+        "source": "burck-hardt",
+        "prediction": "bur-ck-hard-t",
+        "extra": [
+          3,
+          9
+        ],
+        "missing": []
+      },
+      {
+        "word": "butted",
+        "source": "butted",
+        "prediction": "but-ted",
+        "extra": [
+          3
+        ],
+        "missing": []
+      },
+      {
+        "word": "caller",
+        "source": "call-er",
+        "prediction": "caller",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "callers",
+        "source": "call-ers",
+        "prediction": "callers",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "cameramen",
+        "source": "cam-era-men",
+        "prediction": "cameramen",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "caribbean",
+        "source": "car-ib-bean",
+        "prediction": "caribbean",
+        "extra": [],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "cauliflower",
+        "source": "cau-li-flow-er",
+        "prediction": "cauliflower",
+        "extra": [],
+        "missing": [
+          3,
+          5,
+          9
+        ]
+      },
+      {
+        "word": "coassociative",
+        "source": "co-asso-cia-tive",
+        "prediction": "coassociative",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          9
+        ]
+      },
+      {
+        "word": "cohen",
+        "source": "cohen",
+        "prediction": "co-hen",
+        "extra": [
+          2
+        ],
+        "missing": []
+      },
+      {
+        "word": "comparaison",
+        "source": "com-pa-rai-son",
+        "prediction": "co-mparaison",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3,
+          5,
+          8
+        ]
+      },
+      {
+        "word": "comparand",
+        "source": "com-par-and",
+        "prediction": "co-mparand",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "comparands",
+        "source": "com-par-ands",
+        "prediction": "co-mparands",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "componentwise",
+        "source": "com-po-nent-wise",
+        "prediction": "co-mponent-wise",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "congress",
+        "source": "con-gress",
+        "prediction": "congress",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "congresses",
+        "source": "con-gresses",
+        "prediction": "congresses",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "corticosteroid",
+        "source": "cor-ti-co-steroid",
+        "prediction": "cor-tico-steroid",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "cotangent",
+        "source": "co-tan-gent",
+        "prediction": "cotangent",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "cryptogram",
+        "source": "cryp-to-gram",
+        "prediction": "cry-pto-gram",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "cryptograms",
+        "source": "cryp-to-grams",
+        "prediction": "cry-pto-grams",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "customer",
+        "source": "cus-tom-er",
+        "prediction": "custo-mer",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "customers",
+        "source": "cus-tom-ers",
+        "prediction": "custo-mers",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "customizable",
+        "source": "cus-tom-iz-a-ble",
+        "prediction": "custo-mi-zable",
+        "extra": [
+          5,
+          7
+        ],
+        "missing": [
+          3,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "word": "customize",
+        "source": "cus-tom-ize",
+        "prediction": "custo-mi-ze",
+        "extra": [
+          5,
+          7
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "customized",
+        "source": "cus-tom-ized",
+        "prediction": "custo-mi-zed",
+        "extra": [
+          5,
+          7
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "customizes",
+        "source": "cus-tom-izes",
+        "prediction": "custo-mi-zes",
+        "extra": [
+          5,
+          7
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "damselflies",
+        "source": "dam-sel-flies",
+        "prediction": "damselflies",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "damselfly",
+        "source": "dam-sel-fly",
+        "prediction": "damselfly",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "database",
+        "source": "data-base",
+        "prediction": "database",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "databases",
+        "source": "data-bases",
+        "prediction": "databases",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "demos",
+        "source": "demos",
+        "prediction": "demo-s",
+        "extra": [
+          4
+        ],
+        "missing": []
+      },
+      {
+        "word": "derivation",
+        "source": "der-i-va-tion",
+        "prediction": "derivation",
+        "extra": [],
+        "missing": [
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "word": "derivational",
+        "source": "der-i-va-tion-al",
+        "prediction": "derivational",
+        "extra": [],
+        "missing": [
+          3,
+          4,
+          6,
+          10
+        ]
+      },
+      {
+        "word": "derivations",
+        "source": "der-i-va-tions",
+        "prediction": "derivations",
+        "extra": [],
+        "missing": [
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "word": "derivative",
+        "source": "de-riv-a-tive",
+        "prediction": "derivative",
+        "extra": [],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "derivatives",
+        "source": "de-riv-a-tives",
+        "prediction": "derivatives",
+        "extra": [],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "diatom",
+        "source": "di-a-tom",
+        "prediction": "diato-m",
+        "extra": [
+          5
+        ],
+        "missing": [
+          2,
+          3
+        ]
+      },
+      {
+        "word": "diatomaceous",
+        "source": "di-a-to-ma-ceous",
+        "prediction": "diato-maceous",
+        "extra": [],
+        "missing": [
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "word": "diatoms",
+        "source": "di-a-toms",
+        "prediction": "diato-ms",
+        "extra": [
+          5
+        ],
+        "missing": [
+          2,
+          3
+        ]
+      },
+      {
+        "word": "dollish",
+        "source": "doll-ish",
+        "prediction": "dollish",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "driftage",
+        "source": "drift-age",
+        "prediction": "driftage",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "dromedaries",
+        "source": "drom-e-daries",
+        "prediction": "dro-medaries",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4,
+          5
+        ]
+      },
+      {
+        "word": "dromedary",
+        "source": "drom-e-dary",
+        "prediction": "dro-medary",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4,
+          5
+        ]
+      },
+      {
+        "word": "economics",
+        "source": "eco-nom-ics",
+        "prediction": "econo-mics",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "economies",
+        "source": "econ-o-mies",
+        "prediction": "econo-mies",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "economist",
+        "source": "econ-o-mist",
+        "prediction": "econo-mist",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "economists",
+        "source": "econ-o-mists",
+        "prediction": "econo-mists",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "ephemera",
+        "source": "ephem-era",
+        "prediction": "ephemera",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "ephemerides",
+        "source": "ephem-er-i-des",
+        "prediction": "ephemerides",
+        "extra": [],
+        "missing": [
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "word": "ephemeris",
+        "source": "ephem-eris",
+        "prediction": "ephemeris",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "epigraphs",
+        "source": "epi-graphs",
+        "prediction": "epigraphs",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "ethane",
+        "source": "eth-ane",
+        "prediction": "ethane",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "ethynyl",
+        "source": "ethy-nyl",
+        "prediction": "ethynyl",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "ethynylation",
+        "source": "ethy-nyl-a-tion",
+        "prediction": "ethynylation",
+        "extra": [],
+        "missing": [
+          4,
+          7,
+          8
+        ]
+      },
+      {
+        "word": "eulerian",
+        "source": "euler-ian",
+        "prediction": "eulerian",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "eversible",
+        "source": "ever-si-ble",
+        "prediction": "eversible",
+        "extra": [],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "evert",
+        "source": "evert",
+        "prediction": "ever-t",
+        "extra": [
+          4
+        ],
+        "missing": []
+      },
+      {
+        "word": "everted",
+        "source": "evert-ed",
+        "prediction": "ever-ted",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "everting",
+        "source": "evert-ing",
+        "prediction": "ever-ting",
+        "extra": [
+          4
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "everts",
+        "source": "everts",
+        "prediction": "ever-ts",
+        "extra": [
+          4
+        ],
+        "missing": []
+      },
+      {
+        "word": "facelift",
+        "source": "face-lift",
+        "prediction": "facelift",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "facelifting",
+        "source": "face-lift-ing",
+        "prediction": "facelifting",
+        "extra": [],
+        "missing": [
+          4,
+          8
+        ]
+      },
+      {
+        "word": "facelifts",
+        "source": "face-lifts",
+        "prediction": "facelifts",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "finitely",
+        "source": "fi-nite-ly",
+        "prediction": "finitely",
+        "extra": [],
+        "missing": [
+          2,
+          6
+        ]
+      },
+      {
+        "word": "fontenc",
+        "source": "font-enc",
+        "prediction": "fonten-c",
+        "extra": [
+          6
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "formidable",
+        "source": "for-mi-da-ble",
+        "prediction": "for-midable",
+        "extra": [],
+        "missing": [
+          5,
+          7
+        ]
+      },
+      {
+        "word": "formidably",
+        "source": "for-mi-da-bly",
+        "prediction": "for-midably",
+        "extra": [],
+        "missing": [
+          5,
+          7
+        ]
+      },
+      {
+        "word": "forthright",
+        "source": "forth-right",
+        "prediction": "for-thright",
+        "extra": [
+          3
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "fragility",
+        "source": "fra-gil-i-ty",
+        "prediction": "fragility",
+        "extra": [],
+        "missing": [
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "word": "freesia",
+        "source": "free-sia",
+        "prediction": "freesia",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "freesias",
+        "source": "free-sias",
+        "prediction": "freesias",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "funktsional",
+        "source": "funk-tsional",
+        "prediction": "f-unktsional",
+        "extra": [
+          1
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "gaussian",
+        "source": "gauss-ian",
+        "prediction": "gaussian",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "granjon",
+        "source": "gran-jon",
+        "prediction": "granjon",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "grievance",
+        "source": "griev-ance",
+        "prediction": "grievan-ce",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "grievances",
+        "source": "griev-ances",
+        "prediction": "grievan-ces",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "grievous",
+        "source": "griev-ous",
+        "prediction": "grievous",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "grievously",
+        "source": "griev-ous-ly",
+        "prediction": "grievous-ly",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "grothendieck",
+        "source": "grothen-dieck",
+        "prediction": "grothendieck",
+        "extra": [],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "grouplike",
+        "source": "group-like",
+        "prediction": "grouplike",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "hairstyle",
+        "source": "hair-style",
+        "prediction": "hairstyle",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "hairstyles",
+        "source": "hair-styles",
+        "prediction": "hairstyles",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "hairstylist",
+        "source": "hair-styl-ist",
+        "prediction": "hairstylist",
+        "extra": [],
+        "missing": [
+          4,
+          8
+        ]
+      },
+      {
+        "word": "hairstylists",
+        "source": "hair-styl-ists",
+        "prediction": "hairstylists",
+        "extra": [],
+        "missing": [
+          4,
+          8
+        ]
+      },
+      {
+        "word": "hedrick",
+        "source": "hed-rick",
+        "prediction": "hedrick",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "hemoglobin",
+        "source": "he-mo-glo-bin",
+        "prediction": "hemo-g-lo-bin",
+        "extra": [
+          5
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "hepatic",
+        "source": "he-pat-ic",
+        "prediction": "hepatic",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "hepatica",
+        "source": "he-pat-ica",
+        "prediction": "hepatica",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "heroes",
+        "source": "he-roes",
+        "prediction": "hero-es",
+        "extra": [
+          4
+        ],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "heterointerface",
+        "source": "het-ero-in-ter-face",
+        "prediction": "heterointerface",
+        "extra": [],
+        "missing": [
+          3,
+          6,
+          8,
+          11
+        ]
+      },
+      {
+        "word": "heterointerfaces",
+        "source": "het-ero-in-ter-faces",
+        "prediction": "heterointerfaces",
+        "extra": [],
+        "missing": [
+          3,
+          6,
+          8,
+          11
+        ]
+      },
+      {
+        "word": "hewlett",
+        "source": "hew-lett",
+        "prediction": "hewlet-t",
+        "extra": [
+          6
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "horseradish",
+        "source": "horse-rad-ish",
+        "prediction": "horseradish",
+        "extra": [],
+        "missing": [
+          5,
+          8
+        ]
+      },
+      {
+        "word": "hydrothermal",
+        "source": "hy-dro-ther-mal",
+        "prediction": "hy-drother-mal",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "idiolect",
+        "source": "id-i-o-lect",
+        "prediction": "idiolec-t",
+        "extra": [
+          7
+        ],
+        "missing": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "word": "idiolects",
+        "source": "id-i-o-lects",
+        "prediction": "idiolec-ts",
+        "extra": [
+          7
+        ],
+        "missing": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "word": "infinitely",
+        "source": "in-fin-ite-ly",
+        "prediction": "in-finitely",
+        "extra": [],
+        "missing": [
+          5,
+          8
+        ]
+      },
+      {
+        "word": "infinitesimal",
+        "source": "in-fin-i-tes-i-mal",
+        "prediction": "in-finitesimal",
+        "extra": [],
+        "missing": [
+          5,
+          6,
+          9,
+          10
+        ]
+      },
+      {
+        "word": "installer",
+        "source": "in-stall-er",
+        "prediction": "installer",
+        "extra": [],
+        "missing": [
+          2,
+          7
+        ]
+      },
+      {
+        "word": "installers",
+        "source": "in-stall-ers",
+        "prediction": "installers",
+        "extra": [],
+        "missing": [
+          2,
+          7
+        ]
+      },
+      {
+        "word": "integrity",
+        "source": "in-teg-rity",
+        "prediction": "integrity",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "irrevocable",
+        "source": "ir-rev-o-ca-ble",
+        "prediction": "irrevocable",
+        "extra": [],
+        "missing": [
+          2,
+          5,
+          6,
+          8
+        ]
+      },
+      {
+        "word": "jisuan",
+        "source": "ji-suan",
+        "prediction": "jisuan",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "karlsruhe",
+        "source": "karls-ruhe",
+        "prediction": "kar-lsruhe",
+        "extra": [
+          3
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "leafhopper",
+        "source": "leaf-hop-per",
+        "prediction": "leafhop-per",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "leafhoppers",
+        "source": "leaf-hop-pers",
+        "prediction": "leafhop-pers",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "leaflet",
+        "source": "leaf-let",
+        "prediction": "leaflet",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "leaflets",
+        "source": "leaf-lets",
+        "prediction": "leaflets",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "lipschitz",
+        "source": "lip-schitz",
+        "prediction": "lipschitz",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "lipschitzian",
+        "source": "lip-schitz-ian",
+        "prediction": "lipschitzian",
+        "extra": [],
+        "missing": [
+          3,
+          9
+        ]
+      },
+      {
+        "word": "lobotomize",
+        "source": "lo-bot-om-ize",
+        "prediction": "lo-boto-mi-ze",
+        "extra": [
+          6,
+          8
+        ],
+        "missing": [
+          5,
+          7
+        ]
+      },
+      {
+        "word": "lobotomy",
+        "source": "lo-bot-omy",
+        "prediction": "lo-boto-my",
+        "extra": [
+          6
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "longest",
+        "source": "long-est",
+        "prediction": "longest",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "lookahead",
+        "source": "look-ahead",
+        "prediction": "lookahead",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "louisiana",
+        "source": "lou-i-si-ana",
+        "prediction": "louisiana",
+        "extra": [],
+        "missing": [
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "word": "macroeconomic",
+        "source": "macro-eco-nomic",
+        "prediction": "macro-econo-mic",
+        "extra": [
+          10
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "macroeconomics",
+        "source": "macro-eco-nomics",
+        "prediction": "macro-econo-mics",
+        "extra": [
+          10
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "macroeconomy",
+        "source": "macro-econ-omy",
+        "prediction": "macro-econo-my",
+        "extra": [
+          10
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "macros",
+        "source": "mac-ros",
+        "prediction": "macro-s",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "magellan",
+        "source": "ma-gel-lan",
+        "prediction": "magellan",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "malayalam",
+        "source": "mal-a-ya-lam",
+        "prediction": "malayalam",
+        "extra": [],
+        "missing": [
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "word": "markup",
+        "source": "mark-up",
+        "prediction": "markup",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "maxwell",
+        "source": "max-well",
+        "prediction": "maxwell",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "metaphor",
+        "source": "meta-phor",
+        "prediction": "metaphor",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "metaphorical",
+        "source": "meta-phor-i-cal",
+        "prediction": "metaphorical",
+        "extra": [],
+        "missing": [
+          4,
+          8,
+          9
+        ]
+      },
+      {
+        "word": "metaphorically",
+        "source": "meta-phor-i-cal-ly",
+        "prediction": "metaphorically",
+        "extra": [],
+        "missing": [
+          4,
+          8,
+          9,
+          12
+        ]
+      },
+      {
+        "word": "metaphors",
+        "source": "meta-phors",
+        "prediction": "metaphors",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "metastability",
+        "source": "meta-sta-bil-ity",
+        "prediction": "metastability",
+        "extra": [],
+        "missing": [
+          4,
+          7,
+          10
+        ]
+      },
+      {
+        "word": "metastable",
+        "source": "meta-stable",
+        "prediction": "metastable",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "methamphetamine",
+        "source": "meth-am-phet-a-mine",
+        "prediction": "methamphetamine",
+        "extra": [],
+        "missing": [
+          4,
+          6,
+          10,
+          11
+        ]
+      },
+      {
+        "word": "methane",
+        "source": "meth-ane",
+        "prediction": "methane",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "microeconomic",
+        "source": "micro-eco-nomic",
+        "prediction": "micro-econo-mic",
+        "extra": [
+          10
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "microeconomics",
+        "source": "micro-eco-nomics",
+        "prediction": "micro-econo-mics",
+        "extra": [
+          10
+        ],
+        "missing": [
+          8
+        ]
+      },
+      {
+        "word": "microeconomy",
+        "source": "micro-econ-omy",
+        "prediction": "micro-econo-my",
+        "extra": [
+          10
+        ],
+        "missing": [
+          9
+        ]
+      },
+      {
+        "word": "microenterprise",
+        "source": "micro-en-ter-prise",
+        "prediction": "micro-enter-prise",
+        "extra": [],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "microenterprises",
+        "source": "micro-en-ter-prises",
+        "prediction": "micro-enter-prises",
+        "extra": [],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "microfiche",
+        "source": "mi-cro-fiche",
+        "prediction": "microfiche",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "microfiches",
+        "source": "mi-cro-fiches",
+        "prediction": "microfiches",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "microorganism",
+        "source": "micro-organ-ism",
+        "prediction": "microor-ganism",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5,
+          10
+        ]
+      },
+      {
+        "word": "microorganisms",
+        "source": "micro-organ-isms",
+        "prediction": "microor-ganisms",
+        "extra": [
+          7
+        ],
+        "missing": [
+          5,
+          10
+        ]
+      },
+      {
+        "word": "microsoft",
+        "source": "mi-cro-soft",
+        "prediction": "micro-soft",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "microstructure",
+        "source": "mi-cro-struc-ture",
+        "prediction": "micro-struc-ture",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "millage",
+        "source": "mill-age",
+        "prediction": "millage",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "milliliter",
+        "source": "mil-li-liter",
+        "prediction": "milliliter",
+        "extra": [],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "milliliters",
+        "source": "mil-li-liters",
+        "prediction": "milliliters",
+        "extra": [],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "minesweeper",
+        "source": "mine-sweeper",
+        "prediction": "mines-weeper",
+        "extra": [
+          5
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "minesweepers",
+        "source": "mine-sweepers",
+        "prediction": "mines-weepers",
+        "extra": [
+          5
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "minkowski",
+        "source": "min-kow-ski",
+        "prediction": "minkowski",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "molecular",
+        "source": "mo-lec-u-lar",
+        "prediction": "molecular",
+        "extra": [],
+        "missing": [
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "word": "molecule",
+        "source": "mol-e-cule",
+        "prediction": "molecule",
+        "extra": [],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "molecules",
+        "source": "mol-e-cules",
+        "prediction": "molecules",
+        "extra": [],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "monaco",
+        "source": "mon-aco",
+        "prediction": "monaco",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "montagnard",
+        "source": "mon-ta-gnard",
+        "prediction": "montagnard",
+        "extra": [],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "montagnards",
+        "source": "mon-ta-gnards",
+        "prediction": "montagnards",
+        "extra": [],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "montreal",
+        "source": "mont-real",
+        "prediction": "montreal",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "moronism",
+        "source": "mo-ron-ism",
+        "prediction": "moronism",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "nachrichten",
+        "source": "nach-rich-ten",
+        "prediction": "nachrichten",
+        "extra": [],
+        "missing": [
+          4,
+          8
+        ]
+      },
+      {
+        "word": "namespace",
+        "source": "name-space",
+        "prediction": "namespace",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "namespaces",
+        "source": "name-spaces",
+        "prediction": "namespaces",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "netbsd",
+        "source": "net-bsd",
+        "prediction": "net-b-sd",
+        "extra": [
+          4
+        ],
+        "missing": []
+      },
+      {
+        "word": "netscape",
+        "source": "net-scape",
+        "prediction": "netscape",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "nijmegen",
+        "source": "nij-me-gen",
+        "prediction": "nijmegen",
+        "extra": [],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "noetherian",
+        "source": "noe-ther-ian",
+        "prediction": "no-etherian",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3,
+          7
+        ]
+      },
+      {
+        "word": "noname",
+        "source": "no-name",
+        "prediction": "noname",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "nonarchimedean",
+        "source": "non-ar-chi-me-dean",
+        "prediction": "nonar-chimedean",
+        "extra": [],
+        "missing": [
+          3,
+          8,
+          10
+        ]
+      },
+      {
+        "word": "nonarithmetic",
+        "source": "non-ar-ith-met-ic",
+        "prediction": "nonarithmetic",
+        "extra": [],
+        "missing": [
+          3,
+          5,
+          8,
+          11
+        ]
+      },
+      {
+        "word": "nonemergency",
+        "source": "non-emer-gency",
+        "prediction": "nonemer-gen-cy",
+        "extra": [
+          10
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "nonisomorphic",
+        "source": "non-iso-mor-phic",
+        "prediction": "noniso-mor-phic",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "notowidigdo",
+        "source": "noto-wi-digdo",
+        "prediction": "notowidigdo",
+        "extra": [],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "orangutan",
+        "source": "orang-utan",
+        "prediction": "orangutan",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "orangutans",
+        "source": "orang-utans",
+        "prediction": "orangutans",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "painlessly",
+        "source": "pain-less-ly",
+        "prediction": "painless-ly",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "penalize",
+        "source": "pen-al-ize",
+        "prediction": "penali-ze",
+        "extra": [
+          6
+        ],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "penalties",
+        "source": "pen-al-ties",
+        "prediction": "penal-ties",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "penalty",
+        "source": "pen-al-ty",
+        "prediction": "penal-ty",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "pentagon",
+        "source": "pen-ta-gon",
+        "prediction": "pentagon",
+        "extra": [],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "pentagons",
+        "source": "pen-ta-gons",
+        "prediction": "pentagons",
+        "extra": [],
+        "missing": [
+          3,
+          5
+        ]
+      },
+      {
+        "word": "petroleum",
+        "source": "pe-tro-le-um",
+        "prediction": "petroleum",
+        "extra": [],
+        "missing": [
+          2,
+          5,
+          7
+        ]
+      },
+      {
+        "word": "petrovski",
+        "source": "pe-trov-ski",
+        "prediction": "petrovski",
+        "extra": [],
+        "missing": [
+          2,
+          6
+        ]
+      },
+      {
+        "word": "pfaffian",
+        "source": "pfaff-ian",
+        "prediction": "pfaffian",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "phosphoric",
+        "source": "phos-phor-ic",
+        "prediction": "pho-sphoric",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4,
+          8
+        ]
+      },
+      {
+        "word": "picador",
+        "source": "pic-a-dor",
+        "prediction": "picador",
+        "extra": [],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "picadors",
+        "source": "pic-a-dors",
+        "prediction": "picadors",
+        "extra": [],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "plateau",
+        "source": "pla-teau",
+        "prediction": "plateau",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "plateaus",
+        "source": "pla-teaus",
+        "prediction": "plateaus",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "plugin",
+        "source": "plug-in",
+        "prediction": "plugin",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "plugins",
+        "source": "plug-ins",
+        "prediction": "plugins",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "portuguese",
+        "source": "por-tu-guese",
+        "prediction": "por-tuguese",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "posthumous",
+        "source": "post-hu-mous",
+        "prediction": "po-sthumous",
+        "extra": [
+          2
+        ],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "postural",
+        "source": "pos-tur-al",
+        "prediction": "po-stural",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "preamble",
+        "source": "pre-am-ble",
+        "prediction": "pream-ble",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "preambles",
+        "source": "pre-am-bles",
+        "prediction": "pream-bles",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "prepend",
+        "source": "pre-pend",
+        "prediction": "prepend",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "prepended",
+        "source": "pre-pend-ed",
+        "prediction": "prepended",
+        "extra": [],
+        "missing": [
+          3,
+          7
+        ]
+      },
+      {
+        "word": "prepending",
+        "source": "pre-pend-ing",
+        "prediction": "prepending",
+        "extra": [],
+        "missing": [
+          3,
+          7
+        ]
+      },
+      {
+        "word": "prepends",
+        "source": "pre-pends",
+        "prediction": "prepends",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "prewrap",
+        "source": "pre-wrap",
+        "prediction": "prewrap",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "prewrapped",
+        "source": "pre-wrapped",
+        "prediction": "prewrap-ped",
+        "extra": [
+          7
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "propeller",
+        "source": "pro-pel-ler",
+        "prediction": "propeller",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "propellers",
+        "source": "pro-pel-lers",
+        "prediction": "propellers",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "propelling",
+        "source": "pro-pel-ling",
+        "prediction": "propelling",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "protolanguage",
+        "source": "pro-to-lan-guage",
+        "prediction": "protolanguage",
+        "extra": [],
+        "missing": [
+          3,
+          5,
+          8
+        ]
+      },
+      {
+        "word": "prototypal",
+        "source": "pro-to-typ-al",
+        "prediction": "prototy-pal",
+        "extra": [
+          7
+        ],
+        "missing": [
+          3,
+          5,
+          8
+        ]
+      },
+      {
+        "word": "prowess",
+        "source": "prow-ess",
+        "prediction": "prowess",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "pubescence",
+        "source": "pu-bes-cence",
+        "prediction": "pubescen-ce",
+        "extra": [
+          8
+        ],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "pythagoras",
+        "source": "py-thag-o-ras",
+        "prediction": "pythagoras",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "word": "pythagorean",
+        "source": "py-thag-o-re-an",
+        "prediction": "pythagorean",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "word": "quadratic",
+        "source": "qua-drat-ic",
+        "prediction": "quadratic",
+        "extra": [],
+        "missing": [
+          3,
+          7
+        ]
+      },
+      {
+        "word": "quadratics",
+        "source": "qua-drat-ics",
+        "prediction": "quadratics",
+        "extra": [],
+        "missing": [
+          3,
+          7
+        ]
+      },
+      {
+        "word": "quadrature",
+        "source": "quad-ra-ture",
+        "prediction": "quadrature",
+        "extra": [],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "quadrilateral",
+        "source": "quad-ri-lat-er-al",
+        "prediction": "quadrilateral",
+        "extra": [],
+        "missing": [
+          4,
+          6,
+          9,
+          11
+        ]
+      },
+      {
+        "word": "quadrilaterals",
+        "source": "quad-ri-lat-er-als",
+        "prediction": "quadrilaterals",
+        "extra": [],
+        "missing": [
+          4,
+          6,
+          9,
+          11
+        ]
+      },
+      {
+        "word": "quadriplegic",
+        "source": "quad-ri-pleg-ic",
+        "prediction": "quadriplegic",
+        "extra": [],
+        "missing": [
+          4,
+          6,
+          10
+        ]
+      },
+      {
+        "word": "quadruped",
+        "source": "quad-ru-ped",
+        "prediction": "quadruped",
+        "extra": [],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "quadrupeds",
+        "source": "quad-ru-peds",
+        "prediction": "quadrupeds",
+        "extra": [],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "quadrupole",
+        "source": "quad-ru-pole",
+        "prediction": "quadrupole",
+        "extra": [],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "quadrupoles",
+        "source": "quad-ru-poles",
+        "prediction": "quadrupoles",
+        "extra": [],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "quintessence",
+        "source": "quin-tes-sence",
+        "prediction": "quintessen-ce",
+        "extra": [
+          10
+        ],
+        "missing": [
+          4,
+          7
+        ]
+      },
+      {
+        "word": "quintessences",
+        "source": "quin-tes-sences",
+        "prediction": "quintessen-ces",
+        "extra": [
+          10
+        ],
+        "missing": [
+          4,
+          7
+        ]
+      },
+      {
+        "word": "quintessential",
+        "source": "quin-tes-sen-tial",
+        "prediction": "quintessential",
+        "extra": [],
+        "missing": [
+          4,
+          7,
+          10
+        ]
+      },
+      {
+        "word": "raffish",
+        "source": "raff-ish",
+        "prediction": "raffish",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "raffishly",
+        "source": "raff-ish-ly",
+        "prediction": "raffishly",
+        "extra": [],
+        "missing": [
+          4,
+          7
+        ]
+      },
+      {
+        "word": "ravikumar",
+        "source": "ravi-kumar",
+        "prediction": "ra-vikumar",
+        "extra": [
+          2
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "rectangle",
+        "source": "rec-tan-gle",
+        "prediction": "rec-tang-le",
+        "extra": [
+          7
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "rectangles",
+        "source": "rec-tan-gles",
+        "prediction": "rec-tang-les",
+        "extra": [
+          7
+        ],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "rectangular",
+        "source": "rec-tan-gu-lar",
+        "prediction": "rec-tangular",
+        "extra": [],
+        "missing": [
+          6,
+          8
+        ]
+      },
+      {
+        "word": "redirect",
+        "source": "re-di-rect",
+        "prediction": "redirec-t",
+        "extra": [
+          7
+        ],
+        "missing": [
+          2,
+          4
+        ]
+      },
+      {
+        "word": "redirection",
+        "source": "re-di-rect-ion",
+        "prediction": "redirec-tion",
+        "extra": [
+          7
+        ],
+        "missing": [
+          2,
+          4,
+          8
+        ]
+      },
+      {
+        "word": "reecho",
+        "source": "re-echo",
+        "prediction": "reecho",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "restorable",
+        "source": "re-stor-able",
+        "prediction": "restorable",
+        "extra": [],
+        "missing": [
+          2,
+          6
+        ]
+      },
+      {
+        "word": "reusable",
+        "source": "re-us-able",
+        "prediction": "reusable",
+        "extra": [],
+        "missing": [
+          2,
+          4
+        ]
+      },
+      {
+        "word": "rewrite",
+        "source": "re-write",
+        "prediction": "rewrite",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "scalar",
+        "source": "sca-lar",
+        "prediction": "scalar",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "scalars",
+        "source": "sca-lars",
+        "prediction": "scalars",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "schottische",
+        "source": "schot-ti-sche",
+        "prediction": "schot-tische",
+        "extra": [],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "seller",
+        "source": "sell-er",
+        "prediction": "seller",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "sellers",
+        "source": "sell-ers",
+        "prediction": "sellers",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "semaphore",
+        "source": "sem-a-phore",
+        "prediction": "semaphore",
+        "extra": [],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "semaphores",
+        "source": "sem-a-phores",
+        "prediction": "semaphores",
+        "extra": [],
+        "missing": [
+          3,
+          4
+        ]
+      },
+      {
+        "word": "semester",
+        "source": "se-mes-ter",
+        "prediction": "semester",
+        "extra": [],
+        "missing": [
+          2,
+          5
+        ]
+      },
+      {
+        "word": "semidefinite",
+        "source": "semi-def-i-nite",
+        "prediction": "semidefinite",
+        "extra": [],
+        "missing": [
+          4,
+          7,
+          8
+        ]
+      },
+      {
+        "word": "semidirect",
+        "source": "semi-di-rect",
+        "prediction": "semidirec-t",
+        "extra": [
+          9
+        ],
+        "missing": [
+          4,
+          6
+        ]
+      },
+      {
+        "word": "semisimple",
+        "source": "semi-sim-ple",
+        "prediction": "semisimple",
+        "extra": [],
+        "missing": [
+          4,
+          7
+        ]
+      },
+      {
+        "word": "semiskilled",
+        "source": "semi-skilled",
+        "prediction": "semiskilled",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "semistable",
+        "source": "semi-sta-ble",
+        "prediction": "semistable",
+        "extra": [],
+        "missing": [
+          4,
+          7
+        ]
+      },
+      {
+        "word": "shapable",
+        "source": "shap-able",
+        "prediction": "shapable",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "shoplifter",
+        "source": "shop-lift-er",
+        "prediction": "shoplifter",
+        "extra": [],
+        "missing": [
+          4,
+          8
+        ]
+      },
+      {
+        "word": "shoplifting",
+        "source": "shop-lift-ing",
+        "prediction": "shoplifting",
+        "extra": [],
+        "missing": [
+          4,
+          8
+        ]
+      },
+      {
+        "word": "shoreditch",
+        "source": "shore-ditch",
+        "prediction": "shoreditch",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "shuxue",
+        "source": "shu-xue",
+        "prediction": "shuxue",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "signage",
+        "source": "sign-age",
+        "prediction": "signage",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "singapore",
+        "source": "singa-pore",
+        "prediction": "singapore",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "singaporean",
+        "source": "singa-po-re-an",
+        "prediction": "singaporean",
+        "extra": [],
+        "missing": [
+          5,
+          7,
+          9
+        ]
+      },
+      {
+        "word": "singaporeans",
+        "source": "singa-po-re-ans",
+        "prediction": "singaporeans",
+        "extra": [],
+        "missing": [
+          5,
+          7,
+          9
+        ]
+      },
+      {
+        "word": "spectroscopy",
+        "source": "spec-tros-co-py",
+        "prediction": "spec-tro-scopy",
+        "extra": [
+          7
+        ],
+        "missing": [
+          8,
+          10
+        ]
+      },
+      {
+        "word": "speller",
+        "source": "spell-er",
+        "prediction": "speller",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "spellers",
+        "source": "spell-ers",
+        "prediction": "spellers",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "spelling",
+        "source": "spell-ing",
+        "prediction": "spelling",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "spicily",
+        "source": "spic-i-ly",
+        "prediction": "spicily",
+        "extra": [],
+        "missing": [
+          4,
+          5
+        ]
+      },
+      {
+        "word": "stokessche",
+        "source": "stokes-sche",
+        "prediction": "stokessche",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "straphanger",
+        "source": "strap-hanger",
+        "prediction": "straphanger",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "stuttgart",
+        "source": "stutt-gart",
+        "prediction": "stut-tgar-t",
+        "extra": [
+          4,
+          8
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "superderivation",
+        "source": "super-deri-va-tion",
+        "prediction": "superderivation",
+        "extra": [],
+        "missing": [
+          5,
+          9,
+          11
+        ]
+      },
+      {
+        "word": "superderivations",
+        "source": "super-deri-va-tions",
+        "prediction": "superderivations",
+        "extra": [],
+        "missing": [
+          5,
+          9,
+          11
+        ]
+      },
+      {
+        "word": "superego",
+        "source": "super-ego",
+        "prediction": "superego",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "superegos",
+        "source": "super-egos",
+        "prediction": "superego-s",
+        "extra": [
+          8
+        ],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "superellipse",
+        "source": "super-el-lipse",
+        "prediction": "superellipse",
+        "extra": [],
+        "missing": [
+          5,
+          7
+        ]
+      },
+      {
+        "word": "superellipses",
+        "source": "super-el-lipses",
+        "prediction": "superellipses",
+        "extra": [],
+        "missing": [
+          5,
+          7
+        ]
+      },
+      {
+        "word": "superelliptical",
+        "source": "super-ellip-ti-cal",
+        "prediction": "superelliptical",
+        "extra": [],
+        "missing": [
+          5,
+          10,
+          12
+        ]
+      },
+      {
+        "word": "superelliptically",
+        "source": "super-ellip-ti-cally",
+        "prediction": "superelliptically",
+        "extra": [],
+        "missing": [
+          5,
+          10,
+          12
+        ]
+      },
+      {
+        "word": "superellipticalness",
+        "source": "super-ellip-ti-cal-ness",
+        "prediction": "superellipticalness",
+        "extra": [],
+        "missing": [
+          5,
+          10,
+          12,
+          15
+        ]
+      },
+      {
+        "word": "supremacist",
+        "source": "su-prem-a-cist",
+        "prediction": "supremacist",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "word": "supremacists",
+        "source": "su-prem-a-cists",
+        "prediction": "supremacists",
+        "extra": [],
+        "missing": [
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "word": "surveillance",
+        "source": "sur-veil-lance",
+        "prediction": "sur-veillan-ce",
+        "extra": [
+          10
+        ],
+        "missing": [
+          7
+        ]
+      },
+      {
+        "word": "sylvester",
+        "source": "syl-ves-ter",
+        "prediction": "sylvester",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "tableau",
+        "source": "tab-leau",
+        "prediction": "tableau",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "tableaux",
+        "source": "tab-leaux",
+        "prediction": "tableaux",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "tarpaulin",
+        "source": "tar-pau-lin",
+        "prediction": "tar-paulin",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "tarpaulins",
+        "source": "tar-pau-lins",
+        "prediction": "tar-paulins",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "tenure",
+        "source": "ten-ure",
+        "prediction": "tenure",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "textheight",
+        "source": "text-height",
+        "prediction": "textheight",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "tiger",
+        "source": "ti-ger",
+        "prediction": "tiger",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "tigers",
+        "source": "ti-gers",
+        "prediction": "tigers",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "topoisomerase",
+        "source": "topo-iso-mer-ase",
+        "prediction": "topoiso-merase",
+        "extra": [],
+        "missing": [
+          4,
+          10
+        ]
+      },
+      {
+        "word": "topoisomerases",
+        "source": "topo-iso-mer-ases",
+        "prediction": "topoiso-merases",
+        "extra": [],
+        "missing": [
+          4,
+          10
+        ]
+      },
+      {
+        "word": "toques",
+        "source": "toques",
+        "prediction": "to-ques",
+        "extra": [
+          2
+        ],
+        "missing": []
+      },
+      {
+        "word": "tounicode",
+        "source": "to-unicode",
+        "prediction": "tounicode",
+        "extra": [],
+        "missing": [
+          2
+        ]
+      },
+      {
+        "word": "tractable",
+        "source": "trac-ta-ble",
+        "prediction": "trac-table",
+        "extra": [],
+        "missing": [
+          6
+        ]
+      },
+      {
+        "word": "traitorous",
+        "source": "trai-tor-ous",
+        "prediction": "traitorous",
+        "extra": [],
+        "missing": [
+          4,
+          7
+        ]
+      },
+      {
+        "word": "triethylamine",
+        "source": "tri-ethyl-amine",
+        "prediction": "triethylamine",
+        "extra": [],
+        "missing": [
+          3,
+          8
+        ]
+      },
+      {
+        "word": "typal",
+        "source": "typ-al",
+        "prediction": "ty-pal",
+        "extra": [
+          2
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "unfriendlier",
+        "source": "un-friend-li-er",
+        "prediction": "un-friend-lier",
+        "extra": [],
+        "missing": [
+          10
+        ]
+      },
+      {
+        "word": "vidiassov",
+        "source": "vid-ias-sov",
+        "prediction": "vidiassov",
+        "extra": [],
+        "missing": [
+          3,
+          6
+        ]
+      },
+      {
+        "word": "warmer",
+        "source": "warm-er",
+        "prediction": "war-mer",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "warmest",
+        "source": "warm-est",
+        "prediction": "war-mest",
+        "extra": [
+          3
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "waveguide",
+        "source": "wave-guide",
+        "prediction": "wa-veguide",
+        "extra": [
+          2
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "waveguides",
+        "source": "wave-guides",
+        "prediction": "wa-veguides",
+        "extra": [
+          2
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "weblike",
+        "source": "web-like",
+        "prediction": "weblike",
+        "extra": [],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "weblog",
+        "source": "web-log",
+        "prediction": "weblo-g",
+        "extra": [
+          5
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "weblogs",
+        "source": "web-logs",
+        "prediction": "weblo-g-s",
+        "extra": [
+          5,
+          6
+        ],
+        "missing": [
+          3
+        ]
+      },
+      {
+        "word": "whitesided",
+        "source": "white-sided",
+        "prediction": "whitesided",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "whitespace",
+        "source": "white-space",
+        "prediction": "whitespace",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "whitespaces",
+        "source": "white-spaces",
+        "prediction": "whitespaces",
+        "extra": [],
+        "missing": [
+          5
+        ]
+      },
+      {
+        "word": "william",
+        "source": "will-iam",
+        "prediction": "william",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "williams",
+        "source": "will-iams",
+        "prediction": "williams",
+        "extra": [],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "wingdings",
+        "source": "wing-dings",
+        "prediction": "wingding-s",
+        "extra": [
+          8
+        ],
+        "missing": [
+          4
+        ]
+      },
+      {
+        "word": "wordspacing",
+        "source": "word-spac-ing",
+        "prediction": "wordspacing",
+        "extra": [],
+        "missing": [
+          4,
+          8
+        ]
+      }
+    ]
+  }
+}
