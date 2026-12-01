@@ -1,13 +1,37 @@
 {
-  "schema_version":"1.0", "id":"20261202-18dc73-P06", "slot":"P06",
-  "batch_id":"20261202-18dc73", "slug":"basepath-record", "title":"垒间事件簿", "name":"垒间事件簿",
-  "category":"C", "owner":"/root/p06", "path":"basepath-record--18dc73--p06",
-  "purpose":"解释历史 Retrosheet 比赛记录中的跑者移动和得分，定位无法确定的半局。",
-  "main_user_action":"输入 EVx，查逐事件垒位和得分人，回到其原始 play 行。",
-  "core_mechanism":"从同一原始垒位快照解析隐式行动和显式推进，原子应用并校验结果，在无法判定的半局截断。",
-  "technology":"Python 3.10+ CLI，标准库", "keywords":["Retrosheet","baseball","play-by-play","provenance"],
-  "run":"python basepath.py examples/DET198404100.EVA",
-  "demo":"evidence/real-trace.txt", "test":"python -B verify.py",
-  "version":"V1", "status":"review_pending",
-  "evidence":["evidence/v0.txt","evidence/v1-sha256.txt","evidence/tests-v1.txt","evidence/retrosheet-expected.csv","evidence/cut-trace.txt","evidence/stages.md"]
+  "schema_version": "1.0",
+  "id": "20261202-18dc73-P06",
+  "slot": "P06",
+  "batch_id": "20261202-18dc73",
+  "slug": "basepath-record",
+  "title": "垒间事件簿",
+  "name": "垒间事件簿",
+  "category": "C",
+  "owner": "/root/p06",
+  "path": "basepath-record--18dc73--p06",
+  "purpose": "解释历史 Retrosheet 比赛记录中的跑者移动和得分，定位无法确定的半局。",
+  "main_user_action": "输入 EVx，查逐事件垒位和得分人，回到其原始 play 行。",
+  "core_mechanism": "从同一原始垒位快照解析隐式行动和显式推进，原子应用并校验结果，在无法判定的半局截断。",
+  "technology": "Python 3.10+ CLI，标准库",
+  "keywords": [
+    "Retrosheet",
+    "baseball",
+    "play-by-play",
+    "provenance"
+  ],
+  "run": "python basepath.py examples/DET198404100.EVA",
+  "demo": "evidence/scoring-trails.csv",
+  "test": "python -B verify.py",
+  "version": "V3",
+  "status": "pending independent retest",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1-sha256.txt",
+    "evidence/tests-v1.txt",
+    "evidence/retrosheet-expected.csv",
+    "evidence/cut-trace.txt",
+    "evidence/stages.md"
+  ],
+  "project_id": "20261202-18dc73-P06",
+  "review": "docs/review.md"
 }

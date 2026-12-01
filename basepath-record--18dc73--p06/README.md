@@ -30,3 +30,9 @@ python -B verify.py
 ## 设计与复现
 
 [立项与三项以上对标](registration.md)记录 Retrosheet 资料员如何重建比赛，Chadwick 如何表示赛况，以及资料来源。除有归属的数据外，程序和合成边界样本为本项目原创。实际工具为 Python、CSV、ZIP、标准库 unittest 与公开资料检索。项目、证据版本和审查状态见 [project.json](project.json) 和 [阶段日志](evidence/stages.md)。
+
+### 回查一分如何形成
+
+运行 `python basepath.py examples/DET198404100.EVA --scoring-csv --strict`。每行是已确认得分的一步，按比赛、半局、最终得分人和得分原行组合。首分的 Bell 在原档第 52 行上一垒、第 53 行进二垒，第 54 行回本垒。代跑接续原跑者路径，加赛安置跑者以安置行开始。对已经截断的半局，只导出截断前可确认的得分。[完整得分路径](evidence/scoring-trails.csv)
+
+独立评审发现滞留于二垒的跑者可被一垒跑者超越，以及含换行的 CSV 注释会使后续原行偏移。两个问题的回归和新增得分链用例已纳入 `verify.py`。[评审](docs/review.md) · [十一项检查](evidence/tests-v3.txt)

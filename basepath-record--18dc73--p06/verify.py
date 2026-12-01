@@ -81,6 +81,17 @@ class Boundaries(unittest.TestCase):
         self.assertEqual([e['before']['bases'] for e in g['events']], [{},{'1':'p'},{'2':'q'}])
         self.assertEqual(g['observed_runs'],[2,1])
 
+    def test_scoring_trails_keep_pitch_runner_identity_and_source(self):
+        from basepath import scoring_rows
+        games = replay(io.StringIO('id,G\nstart,a,Smith,0,1,8\nplay,1,0,a,,,S\n'
+                                   'sub,p,New,0,1,12\nplay,1,0,b,,,HR\nradj,q,2\nplay,1,1,c,,,D.2-H\n'))
+        rows = list(scoring_rows(games))
+        self.assertEqual([(r["line"], r["runner"]) for r in rows if r["scorer"] == "p"],
+                         [(3, "a"), (4, "p"), (5, "p")])
+        self.assertEqual([(r["line"], r["from"], r["to"]) for r in rows if r["scorer"] == "q"],
+                         [(6, "placed", "2"), (7, "2", "H")])
+        self.assertEqual(sum(r["to"] == "H" for r in rows), 3)
+
     def test_safe_extra_base_and_two_outs(self):
         bases, outs, scores, _ = transition({'2':'a'},0,'b','S7.2-H;B-2')
         self.assertEqual((bases,outs,scores),({'2':'b'},0,['a']))

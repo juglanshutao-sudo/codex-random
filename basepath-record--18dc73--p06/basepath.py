@@ -191,23 +191,27 @@ def replay(stream):
             continue
         try:
             adjustments = []
+            entries = []
             for typ, origin, details in pending:
                 if typ == "placed" and fresh and len(details) == 2:
                     player, base = details
                     if base not in list(BASES) or base in bases or not player or player in bases.values():
                         raise Unresolved(f"invalid placed runner at line {origin}")
                     bases[base] = player
+                    entries.append(dict(line=origin, runner=player, source="placed", base=base))
                 elif typ == "pinch":
                     team, outgoing, player = details
                     match = [b for b, runner in bases.items() if runner == outgoing]
                     if team != side or len(match) != 1 or player in bases.values():
                         raise Unresolved(f"cannot identify pinch-runner replacement at line {origin}")
                     bases[match[0]] = player
+                    entries.append(dict(line=origin, runner=player, source=outgoing, base=match[0]))
                 else:
                     raise Unresolved(f"unsupported adjustment {details!r} at line {origin}")
                 adjustments.append(origin)
             if adjustments:
                 result["adjustment_lines"] = adjustments
+                result["runner_entries"] = entries
             result["before"] = state(bases, outs)
             bases, outs, scored, moves = transition(bases, outs, batter, event)
             result.update(status="ok", after=state(bases, outs), scored=scored, moves=moves)
@@ -231,6 +235,40 @@ def replay(stream):
     return games
 
 
+SCORE_FIELDS = ["game", "inning", "side", "scorer", "score_line", "step", "line", "runner", "from", "to", "basis"]
+
+
+def scoring_rows(games):
+    """Emit the source steps that carried each confirmed run across the plate."""
+    for game in games:
+        trails = {}
+        half = None
+        for event in game["events"]:
+            key = (event["inning"], event["side"])
+            if key != half:
+                half, trails = key, {}
+            if event["status"] != "ok":
+                continue
+            for entry in event.get("runner_entries", []):
+                base = entry["base"]
+                trail = trails.setdefault(base, [])
+                trail.append((entry["line"], entry["runner"], entry["source"], base, "runner adjustment"))
+            new_trails = trails.copy()
+            for move in event["moves"]:
+                new_trails.pop(move["from"], None)
+            for move in event["moves"]:
+                src, dest = move["from"], move["to"]
+                history = list(trails.get(src, []))
+                history.append((event["line"], move["runner"], src, dest, move["basis"]))
+                if dest == "H":
+                    for step, detail in enumerate(history, 1):
+                        values = (game["game"], *key, move["runner"], event["line"], step, *detail)
+                        yield dict(zip(SCORE_FIELDS, values))
+                elif dest != "out":
+                    new_trails[dest] = history
+            trails = new_trails
+
+
 def short(s):
     return f'{s["outs"]} out, ' + " ".join(s["bases"].get(b, "-") for b in BASES)
 
@@ -252,7 +290,9 @@ def print_text(games):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path, help="Retrosheet event file")
-    parser.add_argument("--json", action="store_true", help="emit half summaries, movements, runs and cuts")
+    formats = parser.add_mutually_exclusive_group()
+    formats.add_argument("--scoring-csv", action="store_true", help="one source movement per step of each confirmed scoring run")
+    formats.add_argument("--json", action="store_true", help="emit half summaries, movements, runs and cuts")
     parser.add_argument("--game", help="display one game ID")
     parser.add_argument("--strict", action="store_true", help="exit 1 if a selected half has a cut")
     args = parser.parse_args()
@@ -263,7 +303,11 @@ def main():
             games = [g for g in games if g["game"] == args.game]
             if not games:
                 raise ValueError(f"game {args.game!r} not present")
-        if args.json:
+        if args.scoring_csv:
+            writer = csv.DictWriter(sys.stdout, fieldnames=SCORE_FIELDS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(scoring_rows(games))
+        elif args.json:
             print(json.dumps(games, ensure_ascii=False, indent=2))
         else:
             print_text(games)
