@@ -22,6 +22,19 @@ python3 loopledger.py audition samples/bell.aiff release bounce.wav --cycles 2
 
 样例的 `sustain` 引用标记 7 与 19，对应双声道帧区间 [4000, 12000)。在 16000 Hz 下恰好半秒。`release` 引用标记 22 与 36，对应 [14800, 22000)。每个往返周期包含 7200 个正向帧和 7198 个反向内部帧。转向时两个端点各播放一次。对于只有一帧的循环，每周期播放该帧一次。试音直接使用源幅值和速率，保留 MIDI 音高、力度和增益字段供查阅。
 
+## 批量迁移核查
+
+```sh
+python3 loopledger.py catalog samples > source-inventory.json
+python3 loopledger.py catalog samples --target trinity-pbs > trinity-inventory.json
+```
+
+`catalog` 递归检查扩展名为 .aif、.aiff 和 .aifc 的普通文件，跳过链接，按相对路径排序。每行音色记录显示活动循环、原始乐器字段、结构诊断与预期播放差异。损坏或格式不受支持的文件保留在报告中，其余音色继续检查。查看 `scan_errors` 可定位读取失败的子目录。
+
+`source` 只检查源文件。选用 `trinity-pbs` 时，松键循环会标记为在该机型上忽略，往返保持循环会提示在该机型上按正向播放。样例报告有一个需要复核的音色。核查依据是 Trinity PBS 指南所述的循环行为；音量包络、音高映射、插值和不同固件的听感需在相应设备上检查。[样例迁移清单](evidence/catalog.json) · [Korg 指南](https://cdn.korg.com/us/support/download/files/09191bb1b4d91667196a8750bd827288.pdf#page=38)
+
+目录报告状态码为 0 表示完整扫描且无发现，1 表示已输出报告并有待查项，2 表示命令或目录无效。单文件操作中，超界 MIDI 音符、音分、力度或倒置范围会作为结构化 `warnings` 同时出现在查看和导出回执中，附原值、字段名与约束。循环端点有效时仍可导出 PCM，严重结构错误以 2 退出。
+
 ## 文件与时序
 
 - 支持 FORM AIFF 中单声道或双声道、8/16/24/32 位有符号大端整数 PCM。输出 WAV 采用小端整数，8 位数据转换为无符号。AIFC、浮点、其他位深或声道布局会报错。分数采样率能查看，导出时会提示 WAV 的整数采样率限制。
@@ -43,6 +56,6 @@ python3 -m unittest -v
 python3 evidence/v0.py       # 需要 ffmpeg
 ```
 
-[源码](loopledger.py) · [样例生成器](samples/make_demo.py) · [自动化测试](test_loopledger.py) · [阶段与验收记录](STAGES.md)
+[源码](loopledger.py) · [样例生成器](samples/make_demo.py) · [自动化测试](test_loopledger.py) · [阶段与验收记录](STAGES.md) · [独立审查](../_lab/batches/20261201-fen-781d/reviews/P06-review.md)
 
 项目 `20261201-fen-781d-P06`，负责人 `/root/p06`。Python 实现、夹具和音色为本项目原创。外部格式规范及手册仅用于行为对照，未打包其代码、文本或样本。
