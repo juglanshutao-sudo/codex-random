@@ -2,6 +2,43 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
+## 视觉与交互作品（1）
+
+- [窗后城](../../night-facades--8fd9--p11/) · registered。种子形态语法划分建筑立面，逐户规则控制跨时段灯窗
+
+## 完整游戏（2）
+
+- [断层对弈](../../faultline-duel--8fd9--p10/) · registered。分裂棋堆、禁切约束和组合博弈证明性走法
+- [水阶庭园](../../lockgarden--8fd9--p15/) · registered。有向闸门一次均衡与限步状态搜索
+
+## 实用独立软件（4）
+
+- [卷页编目](../../canvas-folio--8fd9--p06/) · registered。映射页序及语言标签至 IIIF Presentation 3 画布与补充标注
+- [字幕断行尺](../../cue-measure--8fd9--p05/) · in_review。保持所有时间不变，按 Unicode 显示宽度和句法断点做约束换行，并列出超速与无法排入的提示
+- [字模点验](../../glyph-ration--8fd9--p08/) · registered。解析字符编码和位图度量，按真实语料计算缺字、行进宽度与可视裁切
+- [图幅落界](../../raster-footfall--8fd9--p07/) · in_review。六参 world file 像素中心仿射映射、半格边界和可逆性诊断
+
+## 创作工具（2）
+
+- [双目刻片](../../stereofold--8fd9--p16/) · registered。逐扫描线视差等价约束与遮挡检测
+- [钟楼谱局](../../tower-method--8fd9--p09/) · registered。place notation 相邻换位、触段编排及重复行真值验证
+
+## AI 工作流（1）
+
+- [轨迹校对台](../../trail-likelihood--8fd9--p12/) · registered。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练
+
+## 工程与科研（3）
+
+- [并路电阻簿](../../current-weave--8fd9--p03/) · in_review。Kirchhoff 节点解、短路程串联近似与删边灵敏度，考察并联分流
+- [重根清点](../../root-census--8fd9--p04/) · in_review。比较固定网格变号扫描与精确有理 Sturm 计数、平方自由分解及区间隔离
+- [编号尽头](../../serial-horizon--8fd9--p01/) · in_review。有限均匀总体的最大次序统计量、无偏修正与精确覆盖区间，测试缺号和偏抽反例
+
+## 基础系统（3）
+
+- [后缀书架](../../bwt-shelf--8fd9--p14/) · registered。BWT、秩检查点与抽样后缀恢复
+- [寄存器普查](../../sketch-census--8fd9--p02/) · in_review。固定寄存器预算比较原始 HLL 与线性计数修正并测哈希位宽碰撞
+- [变迁可达簿](../../token-reach--8fd9--p13/) · registered。逐步使能判定、可达标识 BFS 与可回放反例
+
 ## 历史（63）
 
 - [余像暗房 · Afterimage](../../afterimage-darkroom/) · 历史收录。纽约中央车站的高窗投下几束光。给整张相纸多半档曝光，大厅里的行人就暗下去。要把一个人的轮廓从阴影里找回来，可以用「遮光」笔刷，只让那一小块相纸少见一点光。
