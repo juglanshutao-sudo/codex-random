@@ -1,0 +1,37 @@
+{
+  "model": "piecewise linear transmission; independent grid samples",
+  "source_name": "night-heron.pgm",
+  "source_sha256": "1fa185300e264d3c33219bb231dddbca9dc9fda6a5c8f557e912c2069b2e6835",
+  "curve_name": "illustrative.csv",
+  "curve_sha256": "121a2b72c6e978c66cf2889f1c7d997eb2293bb33cc22f88ad3ca470f9e8686a",
+  "encoding_for_input_and_prediction": "bt709",
+  "pixels_xy": [
+    105,
+    139
+  ],
+  "size_xy_mm": [
+    78.0,
+    103.5
+  ],
+  "grid_pitch_xy_mm": [
+    0.75,
+    0.75
+  ],
+  "z_step_mm": 0.1,
+  "thickness_range_mm": [
+    0.8,
+    3.2
+  ],
+  "usable_linear_transmission": [
+    0.11,
+    0.81
+  ],
+  "pixels": 14595,
+  "clipped_dark": 1977,
+  "clipped_bright": 1202,
+  "in_range": 11416,
+  "rmse_linear_all": 0.0258064256971409,
+  "rmse_linear_in_range": 0.010510870002978692,
+  "triangles": 30156,
+  "measurement_status": "prediction; validate physically with the actual print and light"
+}

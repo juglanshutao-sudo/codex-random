@@ -38,3 +38,11 @@ python3 -B -m unittest -v
 ## 验证
 
 测试启动独立 CLI 进程，从磁盘重新读取 CSV 并核对边界和数字。另一次全站运行选择了 5,095 个要素月记录，共 155,086 个日值，screened 排除 896 个缺测和 9 个带质量旗标的非缺测值。可对同一源摘要的完整站档运行 `python3 flagbook.py USC00368449.dly --out station-report` 比较。当前工具处理单站的三个要素，采用严格的完整月定义，其他要素和多日累计字段计入跳过记录数。[全站运行](evidence/full-station.json) · [测试输出](evidence/test-run.txt) · [需求与参照](registration.md) · [版本变化](evidence/stages.md)
+
+## 核查推定零对月覆盖的影响
+
+若已下载同版本站档，运行 `python extract_sample.py USC00368449.dly > rebuilt.dly`。程序核对站档摘要、记录键和切片摘要后才输出五行原始字节。独立评审重下的 3,417,390 字节文件通过核对；输入其他版本会报告差异。[源版本与行号](examples/source.json)
+
+在 `flagbook.py` 命令中增加 `--presumed-zero-sensitivity`，可为降水同时导出另一种覆盖口径：在 screened 基础上把标为 P 的推定零视为未观测。州立学院 1984 年 2 月有 8 个这样的日值；去除后仍观测到 127.1 mm，但仅覆盖 21/29 天，不再给完整月值。全站 1,697 个降水月中，489 个月的覆盖天数变化，478 个原本完整的月变为不完整。两种口径共享原始记录。[逐月结果](evidence/presumed-zero-study.json) · [六项测试](evidence/v3-tests.txt)
+
+V2 将评审使用的来源行复核流程实现为可重建切片的命令，拒绝不匹配的整站文件。V3 增加可选的降水敏感性口径并重跑整站；默认导出与 V1 四份文件保持字节一致。评审原版的逐行核对可在审查记录复现。[评审](docs/review.md)

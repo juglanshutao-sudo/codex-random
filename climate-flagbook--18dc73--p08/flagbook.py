@@ -64,6 +64,8 @@ def summarize(key, days, policy):
     present = [day for day in days if day["value"] is not None]
     flagged = sum(bool(day["qflag"]) for day in present)
     used = present if policy == "all" else [day for day in present if not day["qflag"]]
+    if policy == "screened_without_presumed_zero":
+        used = [day for day in used if day["state"] != "presumed_zero"]
     n = len(used)
     statistic = "sum" if element == "PRCP" else "mean"
     observed = ""
@@ -81,7 +83,7 @@ def summarize(key, days, policy):
                 complete_month_value=observed if status == "complete" else "")
 
 
-def export(source, output, selected):
+def export(source, output, selected, presumed_zero_sensitivity=False):
     if os.path.lexists(output):
         raise ValueError(f"output already exists: {output}; choose a new directory")
     seen = set()
@@ -117,7 +119,10 @@ def export(source, output, selected):
                         reason = "missing" if day["value"] is None else "quality"
                         writers["excluded"].writerow(dict(day, reason=reason))
                         rejected += 1
-                for policy in ("all", "screened"):
+                policies = ["all", "screened"]
+                if presumed_zero_sensitivity and key[2] == "PRCP":
+                    policies.append("screened_without_presumed_zero")
+                for policy in policies:
                     writers["monthly"].writerow(summarize(key, days, policy))
                 count += len(days)
         if not seen:
@@ -126,6 +131,9 @@ def export(source, output, selected):
                       selected=sorted(selected), source_lines=total_lines, selected_records=len(seen),
                       skipped_records=total_lines-len(seen), daily_rows=count, monthly_rows=2*len(seen),
                       screened_exclusions=rejected)
+        if presumed_zero_sensitivity:
+            report["additional_monthly_policy"] = "screened_without_presumed_zero"
+            report["monthly_rows"] += sum(key[2] == "PRCP" for key in seen)
         (stage / "source.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         stage.rename(output)
     return report
@@ -136,9 +144,10 @@ def main():
     parser.add_argument("source", type=Path, help="GHCN-Daily station .dly file")
     parser.add_argument("--out", required=True, type=Path, help="new report directory inside an existing parent")
     parser.add_argument("--element", choices=sorted(UNITS), action="append", help="repeat to select elements (default: all three)")
+    parser.add_argument("--presumed-zero-sensitivity", action="store_true", help="compare how excluding presumed zeros changes PRCP coverage")
     args = parser.parse_args()
     try:
-        report = export(args.source, args.out, set(args.element or UNITS))
+        report = export(args.source, args.out, set(args.element or UNITS), args.presumed_zero_sensitivity)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"flagbook: {exc}\n")
     print(f"{report['station']}: {report['daily_rows']} daily rows, {report['monthly_rows']} monthly rows, "
