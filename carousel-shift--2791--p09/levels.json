@@ -1,0 +1,8 @@
+[
+  {"id":"01","title":"首件托运","lesson":"先让 A 顺时针到 01 号桥，按「移交」送入内环，再逆时针送到 06 号出口。","bridges":[0],"bags":[{"start":5,"exit":5,"due":5}]},
+  {"id":"02","title":"间歇放行","lesson":"01 号桥每三拍只开放一次。先将 A 运到桥口，利用「等一拍」对齐开放窗口。","bridges":[null,0,null],"bags":[{"start":4,"exit":5,"due":9}]},
+  {"id":"03","title":"南北换乘","lesson":"01 与 04 号桥交替开放。比较从两处转入内环后，到出口还要走几格。","bridges":[0,null,3],"bags":[{"start":4,"exit":2,"due":12}]},
+  {"id":"04","title":"同轴双件","lesson":"转环时，同一环上的行李会一起移动。先看当前桥边的 B，再安排 A 的移交。","bridges":[0,3,null],"bags":[{"start":4,"exit":5,"due":9},{"start":0,"exit":2,"due":14}]},
+  {"id":"05","title":"错峰调度","lesson":"A 的期限更早。内环桥位若被占用，先转内环腾出空位；切换桥位有时能省下一圈。","bridges":[0,null,3,null],"bags":[{"start":3,"exit":5,"due":10},{"start":2,"exit":2,"due":15}]},
+  {"id":"06","title":"末班交运","lesson":"三件行李分别前往 06、03、05 号出口。用一次转动同时推进多件行李，赶上最后的交运窗口。","bridges":[0,null,3,null],"bags":[{"start":1,"exit":5,"due":14},{"start":4,"exit":2,"due":17},{"start":3,"exit":4,"due":20}]}
+]

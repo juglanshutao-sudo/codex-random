@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1d3731"><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"><title>滑架信号 · Carousel Shift</title></head>
+<body><main>
+<header><div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span><span>输送调度室</span></div><button id="guide">操作手册 <b aria-hidden="true">↗</b></button></header>
+<div class="mast"><div><p class="over">CAROUSEL SHIFT</p><h1>滑架信号<span>.</span></h1></div><label class="chapter-label">选择班次<select id="chapter" aria-label="选择班次"></select></label></div>
+<div class="layout"><section class="machine" aria-label="输送环与操作">
+<div class="machinehead"><span><i class="light"></i>共轴输送盘</span><strong id="clock">第 01 拍</strong></div>
+<svg id="board" viewBox="0 0 560 370" role="img" aria-labelledby="boardTitle boardDesc"></svg>
+<div class="legend"><span><i class="sw yellow"></i>开放桥</span><span><i class="sw bag"></i>行李</span><span><i class="sw exit"></i>出口</span></div>
+<div class="controls"><button data-op="O"><b>↻</b>转外环<kbd>1</kbd></button><button data-op="I"><b>↺</b>转内环<kbd>2</kbd></button><button data-op="T"><b>⇥</b>移交<kbd>3</kbd></button><button data-op="W"><b>Ⅱ</b>等一拍<kbd>4</kbd></button></div>
+</section>
+<aside><div class="ticket"><div class="ticketcap"><span>班次工单</span><b id="serial">01 / 06</b></div><h2 id="levelname"></h2><p id="lesson"></p><div class="rule"></div><h3>行李清单</h3><div id="manifest"></div><div class="rule"></div><div class="line"><h3>桥位预告</h3><small>当前 → 后续三拍</small></div><div id="schedule"></div></div>
+<div class="tools"><button id="hint">提示一步</button><button id="undo">撤销</button><button id="reset">重开</button></div>
+</aside></div>
+<section class="message" id="notice" role="status" aria-live="polite"></section>
+<section id="result" hidden><div><p class="over" id="endtag"></p><h2 id="endtitle"></h2><p id="enddetail"></p></div><button id="next">下一班 →</button></section>
+<section class="record"><div class="line"><h3>操作记录</h3><button id="replays">查看重放 ↗</button></div><p id="history"></p></section>
+<footer><span>CAROUSEL SHIFT</span><span id="saved"></span></footer></main>
+<dialog id="dialog"><div class="line"><h2 id="dialogtitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogbody"></div></dialog>
+<script type="module" src="./app.mjs"></script></body></html>
