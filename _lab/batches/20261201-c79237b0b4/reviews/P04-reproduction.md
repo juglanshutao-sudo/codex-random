@@ -77,3 +77,9 @@ d7599ce6d83671ee87a617c5bfce548744ff0f24883924a7fc7d4df9e8b87deb  turnstile.py
 989d93f9df1e09972ffbec50d1202c1a117c9e5dce90ba02c4af766a2bb02f23  evidence/v1/summary.csv
 97339090fe1f56a54dffba32ef3eb3536ae26f101ef42974c0be40d59243c5fd  evidence/v1/findings.txt
 ```
+
+## Independent V2/V3 retest
+
+The new `python3 -B exact.py oracle gate --moves 16` reproduced the saved JSON byte for byte and agrees with the independent gate distribution above. `python3 -B exact.py certificate all --chips 509` produced a byte-identical certificate file. All 15 tests passed. Reviewed exact.py SHA-256 `7d77adce23fb58e2b3935e0a562ff2c1393d2502b8da716fe74dfbaaa5e0d328`; certificate artifact SHA-256 `4afe00c261586824abed6b698bbfc33a15c32910b990558b968a191c95939ed4`.
+
+To test an additional topology, used A→[R,B,B], B→[L,A,L,R], starting at A. The independent equations 3a=1+2b and 4b=a+1 give a=3/5. Enumerated every one of the 3×4 initial rotor cursor configurations in a separate direct walker and evaluated each of 91 completed chips. The greatest absolute hit-count discrepancy across 1,092 completions was 4/5, within the reported all-phase bound of 1. No further change requested.

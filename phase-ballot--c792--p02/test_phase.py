@@ -11,6 +11,7 @@ import numpy as np
 
 from spectral import estimate
 from study import SPEC, frame_for
+from supplement import matched_control, sweep_cells, summarize_sweep
 
 ROOT = Path(__file__).parent
 
@@ -56,6 +57,13 @@ class SpectralTests(unittest.TestCase):
             tiny_or_large = estimate(scale * tone, 8192)
             self.assertAlmostEqual(tiny_or_large.quadratic_bin, normal.quadratic_bin)
             self.assertAlmostEqual(tiny_or_large.bin_amplitude / scale, normal.bin_amplitude)
+
+    def test_subnormal_hz_conversion(self):
+        wave = np.cos(2 * np.pi * 37 * np.arange(256) / 256)
+        r = estimate(wave, 1e-322)
+        self.assertGreater(r.integer_hz, 0)
+        self.assertEqual(r.integer_hz, (37 / 256) * 1e-322)
+        self.assertEqual(r.quadratic_hz, r.integer_hz)
 
     def test_reject_invalid_frames(self):
         for samples, rate in [(np.zeros(100), 1), (np.ones(7), 2), (np.ones(8), 0),
@@ -107,6 +115,31 @@ class WorkflowTests(unittest.TestCase):
             self.assertAlmostEqual(result["mae_ratio"], official["mae_ratio"], places=10)
             self.assertEqual(result["counterexample_count"], official["counterexample_count"])
             self.assertEqual(self.invoke("study", str(out)).returncode, 2)
+
+    def test_matched_control_replays_registered_mixtures(self):
+        matches = matched_control()
+        with (ROOT / "evidence/registered/trials.csv").open() as f:
+            original = [r for r in csv.DictReader(f) if r["condition"] == "unresolved" and r["window"] == "hann"]
+        self.assertEqual(len(original), len(matches))
+        for old, pair in zip(original, matches):
+            self.assertEqual(pair["replicate"], int(old["replicate"]))
+            self.assertAlmostEqual(pair["mixture_quadratic_bin"], float(old["quadratic_bin"]), places=12)
+        # Recreate the removed signal using the independent analytical expression.
+        _, full = frame_for(4, 0, 7, SPEC["seed"])
+        _, control = frame_for(4, 0, 7, SPEC["seed"], include_neighbor=False)
+        rng = np.random.Generator(np.random.PCG64([SPEC["seed"], 4, 0, 7]))
+        phi = rng.uniform(0, 2*np.pi, size=2)[1]
+        adjacent = .75*np.cos(37.75*np.arange(256)*2*np.pi/256 + phi)
+        np.testing.assert_allclose(full-control, adjacent, atol=1e-13)
+
+    def test_supplement_odd_nyquist_endpoint(self):
+        cells = list(summarize_sweep(list(sweep_cells())))
+        self.assertEqual(len(cells), 42)
+        odd = next(c for c in cells if c["length"] == 129 and c["condition"] == "clean"
+                   and c["carrier"] == "nyq-0.45")
+        self.assertAlmostEqual(odd["target_bin"], 64.05)
+        self.assertEqual(odd["n"], 32)
+        self.assertGreater(odd["edge_fallbacks"], 0)
 
     def test_sampling_streams(self):
         a = frame_for(1, 2, 0, 32)[1]

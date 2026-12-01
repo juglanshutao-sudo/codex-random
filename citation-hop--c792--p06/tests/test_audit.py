@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -116,6 +117,19 @@ class ManuscriptTest(unittest.TestCase):
         original = self.lib.read_bytes()
         self.assertEqual(2, self.cli("-o", self.lib).returncode)
         self.assertEqual(original, self.lib.read_bytes())
+
+    def test_physical_library_counted_once(self):
+        self.check(document(cite("used")), refs("used"))
+        alias = self.d / "alias.json"
+        alias.symlink_to(self.lib)
+        hard_link = self.d / "hard-link.json"
+        os.link(self.lib, hard_link)
+        report = audit(self.doc, [self.lib, self.lib, alias, hard_link])
+        self.assertEqual(report["duplicates"], [])
+        self.assertEqual(report["libraries"], [str(self.lib)])
+        another = self.d / "separate.json"
+        another.write_bytes(self.lib.read_bytes())
+        self.assertEqual(audit(self.doc, [self.lib, another])["duplicates"], ["used"])
 
     def test_invalid_input_outputs_nothing(self):
         self.check(document(), [])

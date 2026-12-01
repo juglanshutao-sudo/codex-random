@@ -26,3 +26,7 @@ Computing with fractions, for physical column c, zero-based row r and width w, s
 **P05-R1 · SVG truncates valid names.** Set name to 72 W characters and every palette name to 24 W characters on the Heather fixture. The planner accepts these strings. The rasterized exported SVG cuts off the title and overlaps the first and second legend labels, with the last label extending beyond the canvas. [Observed V1 render](assets/P05-v1-long-labels.png)
 
 Owner /root/p05 should layout the names for the accepted lengths and preserve their full content in the printable export. Recheck at the declared maxima and inspect the actual render, including normal-length labels. The fabric recurrence, width ranking, serialization and checked moderate-length export pass V1. Final export disposition is pending the correction and independent re-render.
+
+## V2 independent export recheck
+
+Reviewed pooling.py SHA-256 2df2e827423caca422aeafa4913c3f27e5fb9b0aaf8d76b05e242615daa3782e. I reran both SVG exports from the original test inputs and rasterized both with Inkscape. At the 72-character title and 24-character palette maxima the corrected chart has three complete header lines, four distinct full-length palette rows, and visible footer. Ordinary Heather still presents all four names compactly. P05-R1 is closed. [Re-rendered maximum-label chart](assets/P05-v2-long-labels.png)

@@ -8,6 +8,7 @@ import sys
 from contextlib import nullcontext
 from pathlib import Path
 
+from supplement import run as run_supplement
 from spectral import estimate
 from study import SPEC, experiment, frame_for, offsets_for
 
@@ -40,6 +41,8 @@ def main():
     study = commands.add_parser("study", help="write paired rows, summary and tests of the frozen criteria")
     study.add_argument("output", type=Path, help="new results directory")
     study.add_argument("--seed", type=int, default=SPEC["seed"])
+    secondary = commands.add_parser("supplement", help="run the matched control and endpoint sweep")
+    secondary.add_argument("output", type=Path, help="new results directory")
     replay = commands.add_parser("frame", help="reconstruct a study frame as CSV on standard output")
     replay.add_argument("condition", choices=[c["name"] for c in SPEC["conditions"]])
     replay.add_argument("offset", type=float, help="offset in FFT bins from the registered grid")
@@ -53,6 +56,8 @@ def main():
             result = asdict(estimate(read_samples(args.input), args.rate, args.window))
         elif args.action == "study":
             result = experiment(args.output, args.seed)
+        elif args.action == "supplement":
+            result = run_supplement(args.output)
         else:
             ci = next(i for i, c in enumerate(SPEC["conditions"]) if c["name"] == args.condition)
             offsets = offsets_for(SPEC["conditions"][ci])

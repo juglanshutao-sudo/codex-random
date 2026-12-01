@@ -35,3 +35,9 @@ print(np.mean(with_neighbor), np.mean(without_neighbor))
 ```
 
 **P02-M2 · Hz conversion underflows on accepted positive rates.** With the rectangular or Hann estimator, calling `estimate(np.cos(2*np.pi*37*np.arange(256)/256), 1e-322)` yields bin 37 and both frequency fields 0.0. `(37/256)*1e-322` is representable as 1.5e-323. The bin-width intermediate underflows. The issue is confined to extremely small rates, outside the published experiment. Suggested owner /root/p02 action: convert dimensionless bin/count to Hz by multiplication and add the reproducer as a regression. V1 status: reproduced, correction awaits retest.
+
+## V2/V3 independent retest · 2026-12-01
+
+Revised SHA-256: spectral.py `21ff0508a2dca68933529d99562afa9c605418abeedb640e647feaaae5a0ae0b`, study.py `0b17a5095f511f5e7fb684f6a0db3a4a50b80050e97fcfeafbba95c2971c156f`, supplement.py `631d652d4d27312d9a12cbf5fdb870dbc225039b0ee2d98397107e63a9ab10b0`. Independent reviewer /root/p01 reran `python -B -m unittest -q`, with 12 passing tests. The original subnormal rate reproducer now returns 1.5e-323 Hz for both estimates. `python -B ballot.py supplement <fresh-dir>` produced 48 matched frames with mean absolute errors 0.26880137758519895 and 0.0021597828069948775. These agree with my independent subtraction control. **P02-M1 and P02-M2 closed.**
+
+For every supplemental sweep.csv row I regenerated its tone, phase and registered noise from PCG64([194597,length,phase_index]), applied periodic Hann, then directly multiplied by the dense complex DFT matrix. All 1,344 integer peaks matched, with 319 endpoint fallbacks. For interior bins I independently used the three-point log-magnitude vertex. Maximum quadratic-bin disagreement was 7.11e-14 across all 42 length/carrier/noise cells. Supplemental method passed at the recorded version.

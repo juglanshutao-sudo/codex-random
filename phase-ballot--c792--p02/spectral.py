@@ -65,6 +65,6 @@ def estimate(samples, sample_rate, window="hann"):
     amplitude = float(factor * center / weights.sum()) * scale
     if not np.isfinite(amplitude):
         raise ValueError("peak amplitude exceeds the supported numeric range")
-    width = sample_rate / count
-    return Measurement(peak, peak + delta, peak * width, (peak + delta) * width,
+    return Measurement(peak, peak + delta, (peak / count) * sample_rate,
+                       ((peak + delta) / count) * sample_rate,
                        float(weights.mean()), amplitude, status)

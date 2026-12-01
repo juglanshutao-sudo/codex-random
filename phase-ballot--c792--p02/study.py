@@ -21,7 +21,7 @@ def offsets_for(condition):
     return SPEC["off_bin_offsets"] if condition["offsets"] == "off_bin" else condition["offsets"]
 
 
-def frame_for(condition_index, offset_index, replicate, seed):
+def frame_for(condition_index, offset_index, replicate, seed, *, include_neighbor=True):
     condition = SPEC["conditions"][condition_index]
     offset = offsets_for(condition)[offset_index]
     if not 0 <= replicate < SPEC["replicates_per_offset"]:
@@ -34,7 +34,8 @@ def frame_for(condition_index, offset_index, replicate, seed):
     if "neighbor_amplitude" in condition:
         neighbor_phase = rng.uniform(0, 2 * np.pi)
         neighbor = truth + condition["neighbor_offset_bins"]
-        samples += condition["neighbor_amplitude"] * np.cos(neighbor * t + neighbor_phase)
+        if include_neighbor:
+            samples += condition["neighbor_amplitude"] * np.cos(neighbor * t + neighbor_phase)
     if condition["snr_db"] is not None:
         sigma = 1 / math.sqrt(2 * 10 ** (condition["snr_db"] / 10))
         samples += rng.normal(0, sigma, SPEC["length"])

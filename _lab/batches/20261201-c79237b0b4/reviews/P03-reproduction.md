@@ -65,3 +65,9 @@ d6f385d559d21659cd5760f656fa36ed5aabe6dd2b4c804af95ecf58a115729f  evidence/regis
 736e6ab388b9ea1045ec297455401717db6b5160db52c8902082a83d61a98f29  evidence/registered/summary.json
 d18d8ae2f1231995a4fafab467de0178c131a1cf5a5c776950dcde96aac955fc  evidence/registered/blocks.csv.gz
 ```
+
+## Independent V2/V3 retest — closed
+
+On the revised audit.py (SHA-256 `74ccaa7a80197581299ca79c591e76130eabf61182fbcea1093746ae57fdb8b0`), the original one-field H2 corruption now exited 1 with the diagnostic “hypotheses inconsistent with exact results”. Twenty-one tests passed in a fresh project copy. The original flaw in verification coverage is closed.
+
+Also tested the new exact frontier (`urn_frontier.py`, SHA-256 `b11760406017396089cd98ea06554132681b94994e43d1920a8db92d0a58e2ca`) with an independent exhaustive coupling oracle. Used Python `Random(777013)`, 20 triples of payoff values sampled without replacement from −5 through 5; each distribution was obtained from six label draws on A/B/C. For each fixed set of left tickets I enumerated every distinct permutation of the right tickets, calculated agreement and variance rationally for each match, and considered binary mixtures of these points at each half-ticket agreement cutoff. This spans the convex hull of all ticket matchings, with fixed marginals. The program returned the exact independently obtained optimum on all 192 thresholds, including eight where a mixture strictly improves upon any individual feasible permutation.

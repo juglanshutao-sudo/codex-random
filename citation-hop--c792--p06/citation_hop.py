@@ -27,9 +27,18 @@ def invalid_number(token):
     raise InputError(f"invalid JSON number {token}")
 
 
-def read_json(path):
+ALREADY_READ = object()
+
+
+def read_json(path, identities=None):
     try:
         with open(path, encoding="utf-8-sig") as source:
+            if identities is not None:
+                stat = os.fstat(source.fileno())
+                identity = stat.st_dev, stat.st_ino
+                if identity in identities:
+                    return ALREADY_READ
+                identities.add(identity)
             return json.load(source, object_pairs_hook=unique_fields, parse_float=Decimal,
                              parse_constant=invalid_number)
     except (ValueError, UnicodeError, OSError, RecursionError) as error:
@@ -45,10 +54,16 @@ def location(file, pointer):
     return {"file": str(file), "pointer": pointer}
 
 
-def library_locations(paths):
+def read_libraries(paths, keep_records):
     by_id = defaultdict(list)
+    records = []
+    identities = set()
+    sources = []
     for path in paths:
-        items = read_json(path)
+        items = read_json(path, identities)
+        if items is ALREADY_READ:
+            continue
+        sources.append(str(path))
         if not isinstance(items, list):
             raise InputError(f"{path}: expected a CSL-JSON array of records")
         for i, item in enumerate(items):
@@ -62,7 +77,9 @@ def library_locations(paths):
             if not isinstance(key, str) or not key.strip():
                 raise InputError(f"{path}: /{i}/id: expected a nonempty string or integer")
             by_id[key].append(location(path, f"/{i}/id"))
-    return by_id
+            if keep_records:
+                records.append((key, item))
+    return by_id, sources, records
 
 
 def citations(node, pointer, role, file):
@@ -86,7 +103,7 @@ def citations(node, pointer, role, file):
             yield from citations(value, child(pointer, i), role, file)
 
 
-def audit(doc_path, libraries):
+def reconcile(doc_path, libraries, keep_records=False):
     document = read_json(doc_path)
     if not isinstance(document, dict):
         raise InputError(f"{doc_path}: expected a Pandoc JSON document object")
@@ -109,7 +126,7 @@ def audit(doc_path, libraries):
         occurrences.extend(citations(value, child("/meta", key), role, doc_path))
     occurrences.extend(citations(blocks, "/blocks", "body", doc_path))
 
-    definitions = library_locations(libraries)
+    definitions, sources, records = read_libraries(libraries, keep_records)
     requested = set()
     wildcard = False
     for item in occurrences:
@@ -117,14 +134,32 @@ def audit(doc_path, libraries):
             wildcard = True
         else:
             requested.add(item["id"])
-    return {
+    report = {
         "schema_version": 1, "document": str(doc_path), "pandoc_api_version": version,
-        "libraries": [str(path) for path in libraries], "wildcard": wildcard,
+        "libraries": sources, "wildcard": wildcard,
         "occurrences": occurrences, "definitions": dict(sorted(definitions.items())),
         "missing": sorted(requested - definitions.keys()),
         "unused": [] if wildcard else sorted(definitions.keys() - requested),
         "duplicates": sorted(k for k, entries in definitions.items() if len(entries) > 1),
     }
+    selected = [record for key, record in records if wildcard or key in requested]
+    return report, selected
+
+
+def audit(doc_path, libraries):
+    report, _ = reconcile(doc_path, libraries)
+    return report
+
+
+def exact_json(value):
+    """Preserve decimal and large-integer metadata across a CSL-JSON export."""
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, list):
+        return "[" + ", ".join(exact_json(v) for v in value) + "]"
+    if isinstance(value, dict):
+        return "{" + ", ".join(json.dumps(k) + ": " + exact_json(v) for k, v in value.items()) + "}"
+    return json.dumps(value, allow_nan=False)
 
 
 def text_report(report):
@@ -163,13 +198,22 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("document", type=Path, help="Pandoc JSON AST, before citeproc")
     parser.add_argument("libraries", type=Path, nargs="+", help="CSL-JSON record arrays")
-    parser.add_argument("--format", choices=("text", "json"), default="text")
+    parser.add_argument("--format", choices=("text", "json", "csljson"), default="text",
+                        help="findings, machine report or a clean manuscript bibliography")
     parser.add_argument("-o", "--output", type=Path, help="create a new report file (default: stdout)")
     parser.add_argument("--strict-unused", action="store_true", help="also fail for unused IDs")
     args = parser.parse_args(argv)
     try:
-        report = audit(args.document, args.libraries)
-        if args.format == "json":
+        exporting = args.format == "csljson"
+        report, selected = reconcile(args.document, args.libraries, keep_records=exporting)
+        failed = bool(report["missing"] or report["duplicates"] or (args.strict_unused and report["unused"]))
+        if exporting and failed:
+            print("citation-hop: subset export blocked. Review these findings:", file=sys.stderr)
+            print(text_report(report), end="", file=sys.stderr)
+            return 1
+        if exporting:
+            content = "[\n" + ",\n".join("  " + exact_json(record) for record in selected) + "\n]\n"
+        elif args.format == "json":
             content = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
         else:
             content = text_report(report)
@@ -180,7 +224,7 @@ def main(argv=None):
     except (OSError, ValueError, RecursionError) as error:
         print(f"citation-hop: {error}", file=sys.stderr)
         return 2
-    return int(bool(report["missing"] or report["duplicates"] or (args.strict_unused and report["unused"])))
+    return int(failed)
 
 
 if __name__ == "__main__":

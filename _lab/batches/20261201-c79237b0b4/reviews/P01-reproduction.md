@@ -71,3 +71,9 @@ eea4593319b73de34b0fd4196903e48cbc8cb0a89b58e91c9d3a4b814d955b9e  test_raking.py
 2352eca44b69f9a39507343ce900e107bb17a57935a3695b0e34ffc31d726592  evidence/study/metrics.csv
 f6a1efc5741aa9a8f24a9e9c6c8ab3f4df22e0bd470d6cbe4aa8f8dd2f6b197c  evidence/study/summary.json
 ```
+
+## Independent V2/V3 retest — closed
+
+Took a fresh copy of the revised project. `sha256sum -c evidence/v3.sha256` passed all seven hashes; core `raking.py` SHA-256 was `1fcfad3b520bcc9357cd1ed4ddabdeb36be1fc1e97b31d92ff48064287cb0367` and `bounds.py` was `20276361264b40b006e33bb6814b369d43591c8ef3b9304c6e1233e3a102e005`. The original extreme one-row input now returns [[1e230,1e-128]] in one sweep with zero reported error. All 13 tests passed; a new `bench.py study replay` matched all original artifacts byte for byte.
+
+Independently checked the new bounds against SciPy 1.17.0 HiGHS linear programs. Used NumPy `default_rng(18891)`, 23 size draws with each dimension between 2 and 5, integer witness entries from 0 through 4 masked by fresh uniform values above 0.4. Derived row/column constraints from the witness and restricted prohibited cells to zero. Minimized and maximized each coordinate separately. All 588 reported interval endpoints agreed to absolute tolerance 1e-8. The numerical issue is closed and this test supports the sharp-bound calculations on additional sparse and dense inputs.

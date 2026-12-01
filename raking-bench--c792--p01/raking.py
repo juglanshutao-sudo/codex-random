@@ -1,6 +1,8 @@
 """Two-way marginal fitting with a support certificate for small tables."""
 
+from decimal import Decimal, localcontext
 from itertools import combinations
+from sys import float_info
 from math import fsum, isfinite, ulp
 
 
@@ -27,31 +29,35 @@ def check_inputs(seed, rows, columns):
     return seed, rows, columns
 
 
-def support_cut(seed, rows, columns):
+def support_cut(seed, rows, columns, exact=False):
     """A Hall cut certifies impossibility without fitting or using the truth."""
+    add = sum if exact else fsum
     for size in range(1, len(rows) + 1):
         for chosen in combinations(range(len(rows)), size):
             reachable = [j for j in range(len(columns)) if any(seed[i][j] > 0 for i in chosen)]
-            demand = fsum(rows[i] for i in chosen)
-            capacity = fsum(columns[j] for j in reachable)
-            if demand > capacity and (capacity == 0 or demand-capacity > 16 * ulp(demand)):
+            demand = add(rows[i] for i in chosen)
+            capacity = add(columns[j] for j in reachable)
+            if demand > capacity and (exact or capacity == 0 or demand-capacity > 16 * ulp(demand)):
                 return {"rows": list(chosen), "reachable_columns": reachable, "demand": demand,
                         "capacity": capacity, "deficit": demand-capacity}
     return None
 
 
-def rescale_lines(table, targets):
+def rescale_lines(table, targets, wide):
     scaled = []
     for line, target in zip(table, targets):
         if target == 0:
-            scaled.append([0.0] * len(line))
+            scaled.append([target] * len(line))
             continue
-        mass = fsum(line)
+        mass = sum(line) if wide else fsum(line)
         if mass == 0:
             raise ValueError("positive target has no representable weight on its support")
-        values = [x / mass * target for x in line]
+        fractions = [x / mass for x in line]
+        if not wide and any(x and ratio < float_info.min for x, ratio in zip(line, fractions)):
+            raise ArithmeticError("cell ratio requires an extended exponent range")
+        values = [ratio * target for ratio in fractions]
         if any(x and not y for x, y in zip(line, values)):
-            raise ValueError("scaling underflows a positive cell; rescale the input")
+            raise ArithmeticError("scaling underflows a positive cell")
         scaled.append(values)
     return scaled
 
@@ -71,25 +77,49 @@ def compare(seed, rows, columns, tolerance=1e-10, max_sweeps=500):
         raise ValueError("tolerance must be strictly between zero and one")
     if type(max_sweeps) is not int or not 1 <= max_sweeps <= 100000:
         raise ValueError("max_sweeps must be an integer between 1 and 100000")
-    table, rows, columns = check_inputs(seed, rows, columns)
-    cut = support_cut(table, rows, columns)
+    table, row_targets, column_targets = check_inputs(seed, rows, columns)
+    integral = all(type(x) is int for x in [*rows, *columns])
+    if integral and sum(rows) != sum(columns):
+        raise ValueError("integer row and column totals must agree exactly")
+    cut = support_cut(table, rows, columns, exact=True) if integral else support_cut(table, row_targets, column_targets)
     if cut:
         return {"status": "infeasible", "cut": cut}
+    try:
+        return iterate(table, row_targets, column_targets, tolerance, max_sweeps, wide=False)
+    except ArithmeticError:
+        # Retry from the unmodified seed. A cell can be temporarily smaller
+        # than binary64 and recover in the next column or row adjustment.
+        with localcontext() as context:
+            context.prec = 80
+            wide_table = [[Decimal.from_float(x) for x in line] for line in table]
+            return iterate(wide_table, list(map(Decimal.from_float, row_targets)),
+                           list(map(Decimal.from_float, column_targets)), tolerance, max_sweeps, wide=True)
+
+
+def iterate(table, rows, columns, tolerance, max_sweeps, wide):
+    public_rows = list(map(float, rows))
+    public_columns = list(map(float, columns))
     history = []
     for sweep in range(1, max_sweeps + 1):
-        by_row = rescale_lines(table, rows)
-        by_col = rescale_lines(zip(*by_row), columns)
+        by_row = rescale_lines(table, rows, wide)
+        by_col = rescale_lines(zip(*by_row), columns, wide)
         table = list(map(list, zip(*by_col)))
-        error = margin_error(table, rows, columns)
+        public_table = [list(map(float, line)) for line in table] if wide else table
+        error = margin_error(public_table, public_rows, public_columns)
         history.append(error)
         if sweep == 1:
             first = {"table": table, "error": error, "sweeps": 1}
         if error <= tolerance:
             break
-    return {"status": "evaluated", "one_sweep": first,
-            "ipf": {"table": table, "error": error, "sweeps": sweep,
-                    "status": "converged" if error <= tolerance else "budget_exhausted"},
-            "error_by_sweep": history}
+    final = {"table": table, "error": error, "sweeps": sweep,
+             "status": "converged" if error <= tolerance else "budget_exhausted"}
+    if wide:
+        for result in (first, final):
+            binary_table = [list(map(float, line)) for line in result["table"]]
+            if any(x and not y for line, out in zip(result["table"], binary_table) for x, y in zip(line, out)):
+                raise ValueError("positive fitted cell lies below the binary64 output range")
+            result["table"] = binary_table
+    return {"status": "evaluated", "one_sweep": first, "ipf": final, "error_by_sweep": history}
 
 
 def total_variation(a, b):
