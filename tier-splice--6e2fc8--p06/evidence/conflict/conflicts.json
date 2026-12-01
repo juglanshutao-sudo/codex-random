@@ -1,0 +1,51 @@
+{
+  "code": "target-overlap",
+  "message": "Move a segment or change its source interval",
+  "collisions": [
+    {
+      "tier": "speech",
+      "left": [
+        "jetty-line",
+        "a3"
+      ],
+      "right": [
+        "slipway-answer",
+        "a3"
+      ],
+      "overlap_ms": [
+        700,
+        1200
+      ]
+    },
+    {
+      "tier": "word",
+      "left": [
+        "jetty-line",
+        "a9"
+      ],
+      "right": [
+        "slipway-answer",
+        "a7"
+      ],
+      "overlap_ms": [
+        700,
+        980
+      ]
+    },
+    {
+      "tier": "word",
+      "left": [
+        "jetty-line",
+        "a9"
+      ],
+      "right": [
+        "slipway-answer",
+        "a9"
+      ],
+      "overlap_ms": [
+        1080,
+        1200
+      ]
+    }
+  ]
+}

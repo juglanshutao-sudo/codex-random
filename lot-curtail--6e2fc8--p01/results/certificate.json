@@ -1,0 +1,54 @@
+{
+  "N_max": 8,
+  "modes": [
+    "fixed",
+    "reject-only",
+    "accept-only",
+    "both"
+  ],
+  "by_N": [
+    {
+      "N": 1,
+      "parameter_sets": 6,
+      "ordered_lot_cases": 6
+    },
+    {
+      "N": 2,
+      "parameter_sets": 18,
+      "ordered_lot_cases": 24
+    },
+    {
+      "N": 3,
+      "parameter_sets": 40,
+      "ordered_lot_cases": 80
+    },
+    {
+      "N": 4,
+      "parameter_sets": 75,
+      "ordered_lot_cases": 240
+    },
+    {
+      "N": 5,
+      "parameter_sets": 126,
+      "ordered_lot_cases": 672
+    },
+    {
+      "N": 6,
+      "parameter_sets": 196,
+      "ordered_lot_cases": 1792
+    },
+    {
+      "N": 7,
+      "parameter_sets": 288,
+      "ordered_lot_cases": 4608
+    },
+    {
+      "N": 8,
+      "parameter_sets": 405,
+      "ordered_lot_cases": 11520
+    }
+  ],
+  "joint_distributions_compared": 4616,
+  "path_decisions_compared": 75768,
+  "mismatches": 0
+}

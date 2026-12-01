@@ -1,0 +1,224 @@
+{
+  "lot": 40,
+  "defects": 6,
+  "sample": 15,
+  "accept": 2,
+  "plans": {
+    "fixed": {
+      "p_accept": "1265/2109",
+      "p_reject": "844/2109",
+      "mean_inspected": "15",
+      "mean_saved": "0",
+      "p_early": "0",
+      "stop": [
+        {
+          "t": 15,
+          "decision": "accept",
+          "probability": "1265/2109"
+        },
+        {
+          "t": 15,
+          "decision": "reject",
+          "probability": "844/2109"
+        }
+      ]
+    },
+    "reject-only": {
+      "p_accept": "1265/2109",
+      "p_reject": "844/2109",
+      "mean_inspected": "66229/4921",
+      "mean_saved": "7586/4921",
+      "p_early": "243/703",
+      "stop": [
+        {
+          "t": 3,
+          "decision": "reject",
+          "probability": "1/494"
+        },
+        {
+          "t": 4,
+          "decision": "reject",
+          "probability": "51/9139"
+        },
+        {
+          "t": 5,
+          "decision": "reject",
+          "probability": "187/18278"
+        },
+        {
+          "t": 6,
+          "decision": "reject",
+          "probability": "2992/191919"
+        },
+        {
+          "t": 7,
+          "decision": "reject",
+          "probability": "1364/63973"
+        },
+        {
+          "t": 8,
+          "decision": "reject",
+          "probability": "248/9139"
+        },
+        {
+          "t": 9,
+          "decision": "reject",
+          "probability": "899/27417"
+        },
+        {
+          "t": 10,
+          "decision": "reject",
+          "probability": "348/9139"
+        },
+        {
+          "t": 11,
+          "decision": "reject",
+          "probability": "783/18278"
+        },
+        {
+          "t": 12,
+          "decision": "reject",
+          "probability": "33/703"
+        },
+        {
+          "t": 13,
+          "decision": "reject",
+          "probability": "495/9842"
+        },
+        {
+          "t": 14,
+          "decision": "reject",
+          "probability": "260/4921"
+        },
+        {
+          "t": 15,
+          "decision": "accept",
+          "probability": "1265/2109"
+        },
+        {
+          "t": 15,
+          "decision": "reject",
+          "probability": "115/2109"
+        }
+      ]
+    },
+    "accept-only": {
+      "p_accept": "1265/2109",
+      "p_reject": "844/2109",
+      "mean_inspected": "215879/14763",
+      "mean_saved": "5566/14763",
+      "p_early": "1265/4218",
+      "stop": [
+        {
+          "t": 13,
+          "decision": "accept",
+          "probability": "759/9842"
+        },
+        {
+          "t": 14,
+          "decision": "accept",
+          "probability": "3289/14763"
+        },
+        {
+          "t": 15,
+          "decision": "accept",
+          "probability": "1265/4218"
+        },
+        {
+          "t": 15,
+          "decision": "reject",
+          "probability": "844/2109"
+        }
+      ]
+    },
+    "both": {
+      "p_accept": "1265/2109",
+      "p_reject": "844/2109",
+      "mean_inspected": "193121/14763",
+      "mean_saved": "28324/14763",
+      "p_early": "2723/4218",
+      "stop": [
+        {
+          "t": 3,
+          "decision": "reject",
+          "probability": "1/494"
+        },
+        {
+          "t": 4,
+          "decision": "reject",
+          "probability": "51/9139"
+        },
+        {
+          "t": 5,
+          "decision": "reject",
+          "probability": "187/18278"
+        },
+        {
+          "t": 6,
+          "decision": "reject",
+          "probability": "2992/191919"
+        },
+        {
+          "t": 7,
+          "decision": "reject",
+          "probability": "1364/63973"
+        },
+        {
+          "t": 8,
+          "decision": "reject",
+          "probability": "248/9139"
+        },
+        {
+          "t": 9,
+          "decision": "reject",
+          "probability": "899/27417"
+        },
+        {
+          "t": 10,
+          "decision": "reject",
+          "probability": "348/9139"
+        },
+        {
+          "t": 11,
+          "decision": "reject",
+          "probability": "783/18278"
+        },
+        {
+          "t": 12,
+          "decision": "reject",
+          "probability": "33/703"
+        },
+        {
+          "t": 13,
+          "decision": "accept",
+          "probability": "759/9842"
+        },
+        {
+          "t": 13,
+          "decision": "reject",
+          "probability": "495/9842"
+        },
+        {
+          "t": 14,
+          "decision": "accept",
+          "probability": "3289/14763"
+        },
+        {
+          "t": 14,
+          "decision": "reject",
+          "probability": "260/4921"
+        },
+        {
+          "t": 15,
+          "decision": "accept",
+          "probability": "1265/4218"
+        },
+        {
+          "t": 15,
+          "decision": "reject",
+          "probability": "115/2109"
+        }
+      ]
+    }
+  }
+}
