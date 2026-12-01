@@ -1,0 +1,73 @@
+{
+  "e": 0.9999999997671694,
+  "M": 3.552713678800501e-15,
+  "e_hex": "0x1.fffffffe00000p-1",
+  "M_hex": "0x1.0000000000000p-48",
+  "E_reference": "0.00001349826355616713413107373351101731049030886603434720017",
+  "results": [
+    {
+      "method": "mean",
+      "tolerance": "",
+      "E": 1.3498263556167135e-05,
+      "evaluations": 6,
+      "bisections": 0,
+      "status": "unchanged",
+      "float_residual": 2.465190328815662e-31,
+      "ref_residual": 3.494650813630483e-31,
+      "E_error": 1.0788216730779918e-21,
+      "true_anomaly": 1.117949708868793,
+      "angle_error": 3.964716984494825e-17,
+      "x": 1.4172908413937797e-10,
+      "y": 2.9128154583629155e-10,
+      "position_error": 1.644801107462007e-26
+    },
+    {
+      "method": "cubic",
+      "tolerance": "",
+      "E": 1.3498263556167135e-05,
+      "evaluations": 2,
+      "bisections": 0,
+      "status": "unchanged",
+      "float_residual": 2.465190328815662e-31,
+      "ref_residual": 3.494650813630483e-31,
+      "E_error": 1.0788216730779918e-21,
+      "true_anomaly": 1.117949708868793,
+      "angle_error": 3.964716984494825e-17,
+      "x": 1.4172908413937797e-10,
+      "y": 2.9128154583629155e-10,
+      "position_error": 1.644801107462007e-26
+    },
+    {
+      "method": "bisect",
+      "tolerance": "",
+      "E": 1.3498263556167135e-05,
+      "evaluations": 53,
+      "bisections": 52,
+      "status": "adjacent",
+      "float_residual": 2.465190328815662e-31,
+      "ref_residual": 3.494650813630483e-31,
+      "E_error": 1.0788216730779918e-21,
+      "true_anomaly": 1.117949708868793,
+      "angle_error": 3.964716984494825e-17,
+      "x": 1.4172908413937797e-10,
+      "y": 2.9128154583629155e-10,
+      "position_error": 1.644801107462007e-26
+    },
+    {
+      "method": "loose",
+      "tolerance": 1e-14,
+      "E": 3.552713678800501e-15,
+      "evaluations": 1,
+      "bisections": 0,
+      "status": "residual",
+      "float_residual": 3.5527136779733203e-15,
+      "ref_residual": 3.5527136779733203e-15,
+      "E_error": 1.349826355261442e-05,
+      "true_anomaly": 3.2927225397219346e-10,
+      "angle_error": 1.1179497085395207,
+      "x": 2.3283064365386963e-10,
+      "y": 7.666467082970623e-20,
+      "position_error": 3.051957290757688e-10
+    }
+  ]
+}
