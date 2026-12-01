@@ -10,7 +10,7 @@ from symbolic import METHODS, eliminate
 CASES = {"tree": (2, 3, 4, 5, 6, 7), "chain": (2, 4, 8, 16),
          "cycle": (4, 6, 12), "grid": (2, 3, 4, 8)}
 FIELDS = ("family", "size", "labels", "n", "m", "method", "fill", "peak", "nnz",
-          "min_fill", "min_peak", "order")
+          "min_fill", "min_peak", "order", "prediction")
 
 
 def chain_witness(blocks):
@@ -31,7 +31,7 @@ def check_prediction(name, size, labels, method, r):
             return (r.fill, r.peak) == ((k-1)**2, k+1)
     if name == "chain" and method == "dynamic":
         return r.fill >= size-1
-    return True
+    return None
 
 
 def run_study(stream):
@@ -52,8 +52,7 @@ def run_study(stream):
                     r = eliminate(graph, order)
                     if r.nnz != graph.n + len(graph.edges) + r.fill:
                         raise RuntimeError("symbolic storage invariant failed")
-                    if not check_prediction(name, size, labels, method, r):
-                        raise RuntimeError(f"claim refuted: {name} {size} {labels} {method} {r.fill} {r.peak}")
+                    prediction = check_prediction(name, size, labels, method, r)
                     if method == "clique_witness" and (r.fill, r.peak) != (0, 4):
                         raise RuntimeError("constructive zero-fill witness failed")
                     if opt and ((r.fill < opt["fill"]["value"] or r.peak < opt["peak"]["value"])
@@ -64,4 +63,5 @@ def run_study(stream):
                                          m=len(graph.edges), method=method, fill=r.fill, peak=r.peak,
                                          nnz=r.nnz, min_fill=opt["fill"]["value"] if opt else "",
                                          min_peak=opt["peak"]["value"] if opt else "",
-                                         order=json.dumps(r.order, separators=(",", ":"))))
+                                         order=json.dumps(r.order, separators=(",", ":")),
+                                         prediction={True: "supported", False: "refuted", None: ""}[prediction]))
