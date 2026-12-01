@@ -113,18 +113,24 @@ def load_calendar(path):
     return groups
 
 
-def expand(path, first, stop, zone):
+def expand(path, first, stop, zone, wanted=frozenset()):
     if first >= stop:
         raise ValueError("window must have positive length")
     low,high = instant(first,zone).astimezone(UTC),instant(stop,zone).astimezone(UTC)
     records = {}
+    horizons = {}
+    for uid, original in wanted:
+        # A detached event may move a future original occurrence into the window.
+        stamp = datetime.fromisoformat(original) if "T" in original else date.fromisoformat(original)
+        boundary = instant(stamp, zone).astimezone(UTC) + timedelta(seconds=1)
+        horizons[uid] = max(horizons.get(uid, high), boundary)
     def store(uid, original, start, span, title, state, origin):
         original_dt = instant(original,zone).astimezone(UTC)
         actual = instant(start,zone).astimezone(UTC)
         end = instant(start+span,zone).astimezone(UTC)
         visible = low <= original_dt < high or low <= actual < high or actual < low < end
         ident = (uid,key(original,zone))
-        if visible:
+        if visible or ident in wanted:
             records[ident]=dict(state=state,start=key(start,zone),end=key(start+span,zone),
                                 title=title,source=origin)
         else:
@@ -139,7 +145,7 @@ def expand(path, first, stop, zone):
         base_span = duration(master,initial,timedelta() if isinstance(initial,datetime) else DAY)
         title = str(master.get("SUMMARY",""))
         excluded = {key(x,zone) for x in date_list(master,"EXDATE")}
-        for original in occurrences(master,high,zone):
+        for original in occurrences(master,horizons.get(uid,high),zone):
             state = "cancelled" if str(master.get("STATUS","")).upper()=="CANCELLED" else "scheduled"
             if key(original,zone) in excluded: state="excluded"
             store(uid,original,original,base_span,title,state,"EXDATE" if state=="excluded" else "master")
@@ -163,8 +169,15 @@ def expand(path, first, stop, zone):
 
 def compare(before, after, first, stop, zone, include_unchanged=False):
     left,right=(expand(path,first,stop,zone) for path in (before,after))
+    identities = left.keys() | right.keys()
+    # Reconcile the same identity on the opposite side even if its actual time
+    # lies completely outside the local audit window.
+    if missing := right.keys() - left.keys():
+        left.update({k:v for k,v in expand(before, first, stop, zone, missing).items() if k in missing})
+    if missing := left.keys() - right.keys():
+        right.update({k:v for k,v in expand(after, first, stop, zone, missing).items() if k in missing})
     output=[]
-    for uid,original in sorted(left.keys()|right.keys()):
+    for uid,original in sorted(identities):
         a,b=left.get((uid,original)),right.get((uid,original))
         if not a: change="added"
         elif not b: change="removed"
