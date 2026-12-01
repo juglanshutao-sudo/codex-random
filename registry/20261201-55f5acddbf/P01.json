@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P01",
+  "project_id": "20261201-55f5acddbf-P01",
+  "owner": "/root/p01",
+  "name": "ClockScatter",
+  "category": "F",
+  "claim_event_id": "20261201-55f5acddbf/P01/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 353,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "计量研究者估计时钟稳定度",
+  "main_user_action": "在同一频率序列上改变平均时长并比较方差估计",
+  "core_mechanism": "重叠及不重叠 Allan 方差的偏差、跨试验方差及独立样本解释",
+  "inputs_outputs": "分数频率序列→分尺度估计与蒙特卡洛原始表",
+  "distinct_from_related_projects": [
+    "GapAllan 研究缺测插补的偏差，本作比较相同采样时长下两类估计量的统计效率和有效自由度；主试验为连续序列"
+  ],
+  "project_path": "clock-scatter--55f5--p01",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.652054+00:00",
+  "risks": "相关窗口下的误差解释；边界与漂移",
+  "validation": "白噪声真值与随机游走对照，交叉软件或解析核验",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

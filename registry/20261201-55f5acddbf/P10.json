@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P10",
+  "project_id": "20261201-55f5acddbf-P10",
+  "owner": "/root/p10",
+  "name": "KerfNest",
+  "category": "D",
+  "claim_event_id": "20261201-55f5acddbf/P10/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 362,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "激光切割设计者制作有指接的盒体",
+  "main_user_action": "设置内部尺寸、材料、锯缝和接榫，预览导出",
+  "core_mechanism": "相配面边用互补奇数指接，补偿锯缝并排版真实尺寸切割图",
+  "inputs_outputs": "尺寸→可编辑设计与毫米级 SVG 刀路",
+  "distinct_from_related_projects": [
+    "KerfFolio 生成校准槽宽样片，本作对六张不同面板的有向相邻边生成互补接缝"
+  ],
+  "project_path": "kerf-nest--55f5--p10",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.653936+00:00",
+  "risks": "配合和刀缝；闭合轮廓",
+  "validation": "配对端点和物理比例验证，导出重开，无实物结论",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

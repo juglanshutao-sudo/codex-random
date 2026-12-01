@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P13",
+  "project_id": "20261201-55f5acddbf-P13",
+  "owner": "/root/p13",
+  "name": "Trace Lantern",
+  "category": "G",
+  "claim_event_id": "20261201-55f5acddbf/P13/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 365,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "测试工程师检查有限事件记录的时序约束",
+  "main_user_action": "写时序公式并在每个时间点定位满足或违例的子式",
+  "core_mechanism": "对有限轨迹反向计算强 next、until、always、eventually 等子式真值并抽取有限见证",
+  "inputs_outputs": "公式与布尔事件序列→真值表、子式解释及反例位置",
+  "distinct_from_related_projects": [
+    "TokenReach 穷举网模型状态，本作在给定观测轨迹上解释时序逻辑；BranchBuffer 维护编辑历史"
+  ],
+  "project_path": "trace-lantern--55f5--p13",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.654524+00:00",
+  "risks": "有限端点语义；嵌套直到的证明回溯",
+  "validation": "短轨迹穷举与直接语义预言机、反例重放",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

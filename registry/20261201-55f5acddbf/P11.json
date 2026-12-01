@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P11",
+  "project_id": "20261201-55f5acddbf-P11",
+  "owner": "/root/p11",
+  "name": "Flip Register",
+  "category": "D",
+  "claim_event_id": "20261201-55f5acddbf/P11/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 363,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "逐帧画师制作低分辨率动作",
+  "main_user_action": "绘制、复制帧、洋葱皮、调时并导出精灵图",
+  "core_mechanism": "索引色像素帧时间线和前帧叠加，独立检验导出顺序与速度",
+  "inputs_outputs": "笔画与帧时序→可恢复工程、PNG 图集及时序清单",
+  "distinct_from_related_projects": [
+    "Shadowplay 编排剪影骨骼，此处逐像素逐帧修改"
+  ],
+  "project_path": "flip-register--55f5--p11",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.654072+00:00",
+  "risks": "指针与坐标映射；保存和重放一致",
+  "validation": "制作多帧片段，重开并解码导出图",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

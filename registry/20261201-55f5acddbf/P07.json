@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P07",
+  "project_id": "20261201-55f5acddbf-P07",
+  "owner": "/root/p07",
+  "name": "AscenderScope",
+  "category": "C",
+  "claim_event_id": "20261201-55f5acddbf/P07/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 359,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "字体生产者在发版前核查垂直裁切",
+  "main_user_action": "检查实际字体轮廓与选定度量窗口",
+  "core_mechanism": "遍历复合字形轮廓边界并对照 hhea、OS/2 的垂直度量",
+  "inputs_outputs": "OpenType 字体→越界幅度、码点及修整建议",
+  "distinct_from_related_projects": [
+    "InkCensus 管理实体字粒存量，此处检查字体轮廓坐标"
+  ],
+  "project_path": "ascender-scope--55f5--p07",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.653325+00:00",
+  "risks": "复合字形；不同平台度量策略",
+  "validation": "真实开放字体与人为构造的极端字形",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

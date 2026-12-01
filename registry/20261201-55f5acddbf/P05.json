@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P05",
+  "project_id": "20261201-55f5acddbf-P05",
+  "owner": "/root/p05",
+  "name": "LogStride",
+  "category": "C",
+  "claim_event_id": "20261201-55f5acddbf/P05/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 357,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "地球科学资料馆清理井曲线",
+  "main_user_action": "读取 LAS 测井文件，定位各曲线缺测深度段",
+  "core_mechanism": "对 WRAP、空值哨兵、升降深度和实测步长关联解析",
+  "inputs_outputs": "LAS 2.0→分曲线断段、逐行诊断和 CSV",
+  "distinct_from_related_projects": [
+    "CF Lens 解释 NetCDF 存储属性，此处还原钻孔深度序列与折行记录"
+  ],
+  "project_path": "log-stride--55f5--p05",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.653018+00:00",
+  "risks": "折行与缺测；升降深度定位",
+  "validation": "读取开放样例并与独立库或手算的深度对照",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

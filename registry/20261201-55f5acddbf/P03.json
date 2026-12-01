@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P03",
+  "project_id": "20261201-55f5acddbf-P03",
+  "owner": "/root/p03",
+  "name": "DecayBench",
+  "category": "F",
+  "claim_event_id": "20261201-55f5acddbf/P03/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 355,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "声学研究者估计混响衰减",
+  "main_user_action": "从脉冲响应拟合 T20 并检查尾噪",
+  "core_mechanism": "倒向积分和尾部噪声补偿对衰减斜率的影响",
+  "inputs_outputs": "WAV 或已知衰减试样→估计、适用性和误差表",
+  "distinct_from_related_projects": [
+    "Roomtone 合成房间路径，EchoLock 找延迟；此处估计整段脉冲响应衰减"
+  ],
+  "project_path": "decay-bench--55f5--p03",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.652524+00:00",
+  "risks": "尾底噪与截断；双斜率失配",
+  "validation": "多种子多信噪比、沉默及双段衰减",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

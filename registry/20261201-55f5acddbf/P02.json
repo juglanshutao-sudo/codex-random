@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P02",
+  "project_id": "20261201-55f5acddbf-P02",
+  "owner": "/root/p02",
+  "name": "TurnWitness",
+  "category": "F",
+  "claim_event_id": "20261201-55f5acddbf/P02/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 354,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "几何计算开发者判断浮点点集的方向",
+  "main_user_action": "提交三点并检查是否触发精确回退",
+  "core_mechanism": "带误差界的方向过滤器与二进制有理数行列式预言机",
+  "inputs_outputs": "浮点三元组→符号、计算路径与对抗样本结果",
+  "distinct_from_related_projects": [
+    "鞍点项目连接等值线，此处研究方向谓词符号认证"
+  ],
+  "project_path": "turn-witness--55f5--p02",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.652313+00:00",
+  "risks": "下溢与取消；后备计算开销",
+  "validation": "可逆缩放、近共线与极端指数对照",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

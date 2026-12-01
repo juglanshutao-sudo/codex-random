@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P09",
+  "project_id": "20261201-55f5acddbf-P09",
+  "owner": "/root/p09",
+  "name": "Quarterfall",
+  "category": "B",
+  "claim_event_id": "20261201-55f5acddbf/P09/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 361,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "玩家与对手下会随重力翻转的四连棋",
+  "main_user_action": "选择落子通道，预测每步后九十度转向和整盘沉降",
+  "core_mechanism": "按固定转向稳定压实每条线，在沉降前后按显式规则判胜，考虑双赢与无可落位并回放",
+  "inputs_outputs": "行动序列和难度→棋盘、完整终局和战术复盘",
+  "distinct_from_related_projects": [
+    "WickPress 和 CipherTide 候选按隐藏密码消解，本作有公开棋盘和轮换重力；FourfoldGift 选择对手棋子"
+  ],
+  "project_path": "quarterfall--55f5--p09",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.653779+00:00",
+  "risks": "稳定重排；双赢和预测对手",
+  "validation": "手算棋例、完整对局回放、移动端落子和终局截图",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

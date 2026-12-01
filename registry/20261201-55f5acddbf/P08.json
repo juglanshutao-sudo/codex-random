@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P08",
+  "project_id": "20261201-55f5acddbf-P08",
+  "owner": "/root/p08",
+  "name": "LicenseFork",
+  "category": "C",
+  "claim_event_id": "20261201-55f5acddbf/P08/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 360,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "发行工程师核对包清单是否符合许可选择策略",
+  "main_user_action": "为 SPDX 表达式输入允许、拒绝和需审查的标识",
+  "core_mechanism": "保留 AND、OR、WITH 语义的选择证书，逐包给出可行分支及无法决定的原因",
+  "inputs_outputs": "SPDX 表达式与用户政策→可审计选择及位置诊断",
+  "distinct_from_related_projects": [
+    "ClauseKiln 求关系闭包；此处是许可证分支见证和三值策略"
+  ],
+  "project_path": "license-fork--55f5--p08",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.653583+00:00",
+  "risks": "例外绑定；未知标识与策略边界",
+  "validation": "官方示例及嵌套真值表核验",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

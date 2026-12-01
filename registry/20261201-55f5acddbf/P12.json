@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P12",
+  "project_id": "20261201-55f5acddbf-P12",
+  "owner": "/root/p12",
+  "name": "Mirror Folio",
+  "category": "A",
+  "claim_event_id": "20261201-55f5acddbf/P12/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 364,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "观者以一束轨迹作动力几何版画",
+  "main_user_action": "选择反射边界与出发方向、暂停或重绘并留版",
+  "core_mechanism": "多边形台球边界事件求交，累积反射路径构图并记录奇异顶点",
+  "inputs_outputs": "几何参数和种子→可重放的轨迹和版画",
+  "distinct_from_related_projects": [
+    "Prism Post 追求折射命中，本作积累反射轨迹探索几何重复"
+  ],
+  "project_path": "mirror-folio--55f5--p12",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.654334+00:00",
+  "risks": "掠射与顶点歧义；高步数重放",
+  "validation": "反射不变量、参数重放、导出核查",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}

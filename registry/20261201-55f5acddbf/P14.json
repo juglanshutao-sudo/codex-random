@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-55f5acddbf",
+  "slot": "P14",
+  "project_id": "20261201-55f5acddbf-P14",
+  "owner": "/root/p14",
+  "name": "UnitQuill",
+  "category": "G",
+  "claim_event_id": "20261201-55f5acddbf/P14/1",
+  "transaction_id": "6668e6907026409093729945a361b25a",
+  "attempt_id": "6668e6907026409093729945a361b25a",
+  "claim_sequence": 366,
+  "based_on_coordination_commit": "cfc58cd682f933fefe4c42f4aee790ea033c119e",
+  "purpose": "物理模型作者在运算前检查变量量纲",
+  "main_user_action": "编译声明与方程，定位可推导或冲突的单位",
+  "core_mechanism": "表达式量纲约束转有理系数线性方程，输出冲突来源及自由度",
+  "inputs_outputs": "模型文本→量纲解、约束和源码位置",
+  "distinct_from_related_projects": [
+    "UnitForge 对既有单位作静态运算，此处由整组未知量方程反推自由参数和矛盾子集"
+  ],
+  "project_path": "unit-quill--55f5--p14",
+  "work_branch": "lab/20261201-55f5acddbf",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:14:26.654763+00:00",
+  "risks": "欠定方程；冲突证据",
+  "validation": "已知物理定律、欠定与矛盾模型",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "分波启动项目负责人、验证核心机制"
+}
