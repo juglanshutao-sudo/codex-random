@@ -56,3 +56,21 @@ class AuditTests(unittest.TestCase):
         model = NESTED.replace('</vertices>', '<vertex x="900" y="0" z="0"/></vertices>')
         proc = run(self.sample(model), (-10,40,0,10,70,20))
         self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_inclusive_decimal_tolerance_at_upper_face(self):
+        file = self.sample()
+        self.assertEqual(run(file,(-10,40,0,10,69.99,20),'--tolerance','0.01').returncode, 0)
+        self.assertEqual(run(file,(-10,40,0,10,69.98999,20),'--tolerance','0.01').returncode, 1)
+        # Inch coordinates exercise a second decimal scale and exact world-box edge.
+        inch = NESTED.replace('centimeter','inch')
+        self.assertEqual(run(self.sample(inch),(-30,0,0,25.39,200,60),'--tolerance','0.01').returncode, 0)
+
+    def test_unsupported_encoding_is_input_error(self):
+        proc = run(self.sample('<?xml version="1.0" encoding="unsupported-codec"?>'+NESTED))
+        self.assertEqual(proc.returncode, 2)
+        self.assertNotIn('Traceback', proc.stderr)
+
+    def test_cannot_place_nonmanufacturable_mesh(self):
+        proc = run(self.sample(NESTED.replace('name="wedge"','type="other"')))
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn('other',proc.stderr)

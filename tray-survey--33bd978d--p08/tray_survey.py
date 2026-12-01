@@ -113,7 +113,11 @@ def measure(points, matrix, scale, low, high, tolerance):
     violations = []
     for i, axis in enumerate(AXES):
         for face, excess, witness in [('min', low[i]-mins[i], lows[i]), ('max', maxs[i]-high[i], highs[i])]:
-            if finite(excess) > tolerance:
+            # Compare to the inclusive expanded face. Subtracting two large,
+            # near-equal coordinates first can spuriously exceed a decimal tolerance.
+            outside = mins[i] < low[i]-tolerance if face == 'min' else maxs[i] > high[i]+tolerance
+            if outside:
+                finite(excess)
                 violations.append({'face':f'{axis}_{face}', 'excess_mm':excess, 'vertex':witness[0], 'world_mm':witness[1]})
     return {'bounds_mm':[mins,maxs], 'size_mm':[finite(b-a) for a,b in zip(mins,maxs)],
             'extreme_vertices':{'min':[v[0] for v in lows], 'max':[v[0] for v in highs]},
@@ -165,6 +169,8 @@ def audit(file, bed, tolerance):
         if (mesh is None) == (components is None):
             raise AuditError(f'{path}: expected either mesh or components')
         if mesh is not None:
+            if obj.get('type', 'model') not in {'model', 'solidsupport', 'support', 'surface'}:
+                raise AuditError(f"{path}: cannot manufacture mesh of type {obj.get('type')!r}")
             if oid not in cache:
                 cache[oid] = indexed_vertices(mesh)
             points = cache[oid]
@@ -211,7 +217,7 @@ def main():
     try:
         result = audit(args.model, args.bed, args.tolerance)
         output = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) if args.json else readable(result)
-    except (OSError, ValueError, KeyError, RuntimeError, ET.ParseError, zipfile.BadZipFile) as exc:
+    except (OSError, ValueError, LookupError, RuntimeError, ET.ParseError, zipfile.BadZipFile) as exc:
         print(f'tray-survey: {exc}', file=sys.stderr)
         return 2
     print(output)
