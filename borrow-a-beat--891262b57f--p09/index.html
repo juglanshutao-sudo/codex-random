@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f2e6">
+<title>把一拍借给我 · 双人击奏谱</title>
+<link rel="stylesheet" href="style.css">
+<header class="mast"><div class="brand"><i aria-hidden="true"></i> 双人击奏谱</div><a href="#takeaway">排练包 ↓</a></header>
+<main>
+<section class="cover" aria-labelledby="title">
+  <div class="cover-copy"><p class="kicker" lang="en">BORROW A BEAT</p><h1 id="title">把一拍借给我<span>。</span></h1>
+  <p>把同一句节奏分给两个人。点一下击点，让对方接住。</p></div>
+  <div class="sleeve"><canvas id="cover-art" role="img" aria-label="两条交接线，实心圆与空心菱形随本段分配变化"></canvas></div>
+</section>
+<fieldset class="movement"><legend>选择乐段</legend><div id="movements"></div></fieldset>
+<section class="desk" aria-label="节奏编辑">
+  <div class="desk-head"><div><p class="kicker" id="bar-index"></p><h2 id="bar-title"></h2></div>
+    <div class="mode" aria-label="编辑方式"><button id="assign" aria-pressed="true">交接击点</button><button id="compose" aria-pressed="false">改写动机</button></div>
+  </div>
+  <p id="instruction"></p>
+  <div id="grid" aria-label="十六格节奏"></div>
+  <div class="legend"><span><i class="dot"></i>甲</span><span><i class="diamond"></i>乙</span><span><i class="dash"></i>休止</span><div><button id="undo" disabled>↶ 撤销</button><button id="redo" disabled>↷ 重做</button></div></div>
+</section>
+<section class="transport" aria-label="试听台">
+  <div class="listen"><label for="track">试听声部</label><select id="track"><option value="duet">双人合奏</option><option value="A">甲独练</option><option value="B">乙独练</option></select></div>
+  <div><label for="scope">范围</label><select id="scope"><option value="one">本段</option><option value="all">全曲四段</option></select></div>
+  <div><label for="tempo">速度 · BPM</label><input type="number" id="tempo" min="45" max="200" step="1" required></div>
+  <button id="play" class="primary">▶ 试听</button>
+  <output id="clock" aria-live="off">就绪 · 四拍预备</output>
+</section>
+<section class="takeaway" id="takeaway"><div><p class="kicker" lang="en">REHEARSAL PACK</p><h2>把谱带走</h2><p>两条独练 WAV、一条立体声合奏、两张可印分谱、谱面文件和起音表。每条录音都从同样的四拍预备开始。</p>
+<button id="download" class="ink">↓ 下载排练包</button></div>
+<div class="settings"><h3>声部音色</h3><div class="voices"><label for="voice-A">甲<select id="voice-A"><option value="wood">木块</option><option value="palm">掌根</option></select></label><label for="voice-B">乙<select id="voice-B"><option value="rim">杯沿</option><option value="tap">指扣</option></select></label></div>
+<h3>合演校核</h3><p id="verify"></p><div class="files"><button id="save">存谱 JSON</button><button id="import">载入谱面</button><input type="file" id="infile" accept=".json,application/json" hidden></div></div></section>
+<p id="notice" role="status"></p>
+</main>
+<script src="score.js"></script><script src="studio.js"></script>
+</html>
