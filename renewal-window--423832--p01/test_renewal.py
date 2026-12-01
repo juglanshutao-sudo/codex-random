@@ -49,6 +49,16 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(rw.witness(8)["total_variation"],"0")
         self.assertNotEqual(rw.witness(20)["total_variation"],"0")
 
+    def test_first_separation_reveals_observations(self):
+        self.assertIsNone(rw.first_distinguishing_width(19)["first_distinguishable"])
+        result = rw.first_distinguishing_width(20)
+        self.assertEqual(result["first_distinguishable"], 20)
+        row = result["evidence"]
+        self.assertEqual(row["best_equal_prior_accuracy"], "18/35")
+        for key, relation in (("favors_A", 1), ("favors_B", -1)):
+            example = row[key]
+            self.assertGreater(relation * (F(example["mass_A"]) - F(example["mass_B"])), 0)
+
     def test_replay_and_committed_results(self):
         evidence=Path(__file__).resolve().parent/"evidence"
         with tempfile.TemporaryDirectory() as temp:

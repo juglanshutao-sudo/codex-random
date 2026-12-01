@@ -219,9 +219,26 @@ def witness(width):
     a,b = signature_law(A,width),signature_law(B,width)
     keys = set(a)|set(b)
     tv = sum(abs(a[k]-b[k]) for k in keys)/2
+    # Exhibit the observations behind the distance: each row is a whole
+    # finite-window event pattern with its exact stationary probability.
+    def strongest(direction):
+        signature = max(sorted(keys), key=lambda k: direction * (a[k] - b[k]))
+        if a[signature] == b[signature]:
+            return None
+        return dict(events=list(signature), mass_A=str(a[signature]), mass_B=str(b[signature]))
+
     return dict(width=width, signature_count=len(keys), probability_mass=[str(sum(a.values())),str(sum(b.values()))],
-                total_variation=str(tv), mean=[str(sum(d*p for d,p in m.items())) for m in (A,B)],
+                total_variation=str(tv), best_equal_prior_accuracy=str((1 + tv) / 2),
+                favors_A=strongest(1), favors_B=strongest(-1), mean=[str(sum(d*p for d,p in m.items())) for m in (A,B)],
                 second_moment=[str(sum(d*d*p for d,p in m.items())) for m in (A,B)])
+
+
+def first_distinguishing_width(limit):
+    for width in range(1, limit + 1):
+        row = witness(width)
+        if row["total_variation"] != "0":
+            return dict(searched_through=width, first_distinguishable=width, evidence=row)
+    return dict(searched_through=limit, first_distinguishable=None, evidence=None)
 
 
 def main():
@@ -236,6 +253,8 @@ def main():
     o.add_argument("file",type=Path)
     w = cmd.add_parser("witness",help="compare exact stationary window pattern probabilities")
     w.add_argument("--width",type=int,default=8,choices=range(1,25),metavar="1..24")
+    search = cmd.add_parser("detect", help="find the shortest window distinguishing the two specified tail laws")
+    search.add_argument("--through", type=int, default=24, choices=range(1, 25), metavar="1..24")
     args = cli.parse_args()
     try:
         if args.command=="study":
@@ -247,6 +266,8 @@ def main():
             if not isinstance(data,dict):
                 raise ValueError("Input must be a JSON object.")
             result=observe(data)
+        elif args.command == "detect":
+            result = first_distinguishing_width(args.through)
         else:
             result=witness(args.width)
         print(json_text(result),end="")
