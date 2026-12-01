@@ -1,0 +1,8 @@
+def check
+  pop 3
+end
+run
+  call check
+  push 5
+  call check
+end

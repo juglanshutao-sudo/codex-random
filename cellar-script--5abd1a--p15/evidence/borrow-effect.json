@@ -1,0 +1,21 @@
+{
+  "steps": 4,
+  "forward": {
+    "input_height": [
+      1,
+      255
+    ],
+    "net_change": 1,
+    "peak_above_input": 1,
+    "literal_guards": 0
+  },
+  "inverse": {
+    "input_height": [
+      2,
+      256
+    ],
+    "net_change": -1,
+    "peak_above_input": 0,
+    "literal_guards": 1
+  }
+}

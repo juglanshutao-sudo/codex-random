@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from cellar import compile_source, execute, inverse, LanguageError, read_stack
+from cellar import compile_source, execute, inverse, LanguageError, read_stack, stack_effect
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -121,6 +121,49 @@ class CellarTests(unittest.TestCase):
             self.assertEqual(failure["context"][0]["line"], 7)
             self.assertEqual(failure["line"], 2)
             self.assertEqual(failure["op"], "pop 3")
+
+    def test_effect_against_height_machine(self):
+        # Independent model actually pops and pushes dummy cells at every step.
+        rng = random.Random(504)
+        effects = {"push 0": (0,1), "pop 0": (1,0), "swap": (2,2), "rot": (3,3)}
+        for _ in range(80):
+            words = rng.choices(list(effects), k=rng.randint(1,16))
+            code = source("\n".join(words))
+            viable = []
+            for height in range(257):
+                current = [None] * height
+                for word in words:
+                    reads, writes = effects[word]
+                    if len(current) < reads:
+                        break
+                    for _ in range(reads):
+                        current.pop()
+                    current.extend([None] * writes)
+                    if len(current) > 256:
+                        break
+                else:
+                    viable.append(height)
+            effect = stack_effect(code)
+            self.assertEqual(viable, list(range(effect["input_height"][0], effect["input_height"][1]+1)))
+            back = stack_effect(inverse(code))
+            self.assertEqual(back["input_height"], [h + effect["net_change"] for h in [viable[0],viable[-1]]])
+
+    def test_effect_check_cli_and_impossible_interval(self):
+        result = run_cli("check", ROOT/"examples"/"borrow.cell")
+        self.assertEqual(result.returncode, 0)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["forward"], dict(input_height=[1,255], net_change=1,
+                                                 peak_above_input=1, literal_guards=0))
+        self.assertEqual(report["inverse"]["input_height"], [2,256])
+        self.assertEqual(report["inverse"]["literal_guards"], 1)
+        code = source("repeat 257\npush 0\nend")
+        self.assertIsNone(stack_effect(code)["input_height"])
+        self.assertIsNone(stack_effect(inverse(code))["input_height"])
+        # A syntactically valid height does not promise particular cell values.
+        code = source("push 2\npop 3")
+        self.assertEqual(stack_effect(code)["input_height"], [0,255])
+        with self.assertRaises(LanguageError):
+            execute(code, [], "run")
 
     def test_cli_export_reload_diagnostic(self):
         with tempfile.TemporaryDirectory() as directory:

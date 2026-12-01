@@ -174,6 +174,24 @@ def compile_source(source):
     return main
 
 
+def stack_effect(code):
+    """Exact interval for input *height* alone, independent of word values."""
+    delta = 0
+    minimum = 0
+    peak = 0
+    guards = 0
+    for op in code:
+        _, needed, change = WORDS[op.name]
+        minimum = max(minimum, needed - delta)
+        delta += change
+        peak = max(peak, delta)
+        guards += op.name == "pop"
+    upper = MAX_STACK - peak
+    domain = [minimum, upper] if minimum <= upper else None
+    return {"input_height": domain, "net_change": delta, "peak_above_input": peak,
+            "literal_guards": guards}
+
+
 def read_stack(text):
     try:
         values = json.loads(text)
@@ -257,15 +275,19 @@ def load_source(path):
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ("run", "back", "roundtrip", "invert"):
+    for command in ("run", "back", "roundtrip", "invert", "check"):
         p = sub.add_parser(command)
         p.add_argument("file", type=Path)
-        if command != "invert":
+        if command not in {"invert", "check"}:
             p.add_argument("stack", help="JSON byte stack, top at right")
             p.add_argument("--trace", action="store_true", help="write one JSON step per line to stderr")
     args = parser.parse_args()
     try:
         code = compile_source(load_source(args.file))
+        if args.command == "check":
+            print(json.dumps({"steps": len(code), "forward": stack_effect(code),
+                              "inverse": stack_effect(inverse(code))}, indent=2))
+            return 0
         if args.command == "invert":
             print("run")
             for op in inverse(code):

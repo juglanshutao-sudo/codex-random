@@ -65,3 +65,40 @@ python3 cellar.py run returned.cell '[127,8]'
 - [相邻 Fibonacci 数](examples/fibonacci.cell) 验证两格协同算术和固定重复。
 - [借用临时格](examples/borrow.cell) 和[保存的逆程序](examples/return.cell) 验证带常量守卫的部分可逆变换。
 - [换基加一](examples/conjugate.cell) 把一字节的表示转两位，进行加法，再调用同一定义的逆。编辑中间的常量，可以改变变换而保留可逆性。
+
+## 执行前检查栈高
+
+```sh
+python3 cellar.py check examples/borrow.cell
+```
+
+`forward.input_height` 为 `[1,255]`。程序至少需要一个输入格，而且要为临时格留出一格。净增长是 1，相对初始高度的最大增长也是 1。逆向区间是 `[2,256]`，净增长为 −1，结束前需要通过一个常量守卫。返回的数组表示含两端的区间，`null` 表示任何合法栈高都会越界。这个检查只计算高度。比如 `push 2` 接 `pop 3` 有可行高度，但没有可以满足守卫的数据。[实测输出](evidence/borrow-effect.json)
+
+对第 i 个原语，令 d 为截至该步之前的累计高度变化，r 为其所需格数。输入栈高 h 必须满足 h ≥ r − d。对所有原语取最大下界，同时用最大累计增长 p 给出 h ≤ 256 − p。这些不等式同时覆盖了全部执行前缀，所以高度区间是精确的。展开后的检查对指令数线性。
+
+## 追踪同一处定义的多次调用
+
+```sh
+python3 cellar.py run examples/guard.cell '[3]' --trace
+```
+
+定义第 2 行的 `pop 3` 在第 5 行调用时成功，在第 7 行调用时看见 5 并失败。最后一个 JSON 对象含 `error`，其中的 `context` 指出调用位置，能区分哪一次调用出错。重复块还记录从 1 开始的源程序迭代号。逆执行时可看到迭代号递减。调用极深时显示最外面 32 层，另报隐藏层数，原语定义行仍单独保留。[错误轨迹](evidence/call-site-error.jsonl) · [完整 Fibonacci 往返轨迹](evidence/fibonacci-trace.jsonl)
+
+## 立项、参照与验证
+
+本项目属于编程语言教学工具，批次 `20261201-5abd1a`，槽位 P15，负责人 `/root/p15`。价值来自可独立复算的小实验。下列教学材料展示了实际练习场景，没有进行用户访谈或用户收益测量。关键难点是把嵌套组合逆序降为可重跑的代码，并让失败能回到具体调用处。最初的不确定性是两个格子都参与更新时，反向是否需要保留轨迹。V0 用有限状态枚举验证了最小实例。
+
+| 2026-12-01 实际查阅的材料 | 对本项目产生的具体影响与边界 |
+|---|---|
+| [T. Yokoyama, Reversible Computation and Reversible Programming Languages, §2](https://people.cs.rutgers.edu/~uli/cs516/spring2020/readings/ReversibleComputing-TheoreticalCompSci2010.pdf) | 阅读其 Janus 的过程逆调用和 Fibonacci 对案例。把该案例写成字节栈的迭代变换，独立导出逆源码。这里选用定长重复，覆盖范围限于有限展开程序。 |
+| [Gforth Manual · Stack Manipulation](https://www.complang.tuwien.ac.at/forth/gforth/Docs-html/Stack-Manipulation-Tutorial.html) | 阅读以栈操作前后值作解释和练习的章节。沿用从左至右读栈的方式和 swap、rot 的排列，让每步轨迹可以在纸面上重算。 |
+| [Factor Handbook · Stack effect checking](https://docs.factorcode.org/content/article-inference.html) 与 [声明说明](https://docs.factorcode.org/content/article-effects.html) | 阅读编译期栈效应检查与输入输出记法。V3 用同一个程序计算正逆两个方向的高度区间；这里只分析数目，值约束交给带源位置的运行诊断。 |
+
+源码、程序和测试在本项目独立编写，引用的论文、手册与外站内容保留各自版权。执行依赖仅有 Python 标准库。实际验证环境为 Linux、CPython 3.12.14。使用资料检索查阅参照，并通过命令行、unittest 和完成前验证流程检查交付物。
+
+```sh
+python3 evidence/probe.py
+python3 -m unittest discover -s tests -v
+```
+
+验收覆盖全部 65536 个八位字对的八步 Fibonacci 结果及其逆、临时字守卫、两种方向的嵌套调用定位、独立进程打开导出的源码和 20560 个高度检查。项目测试使用矩阵幂公式对照正向结果，用独立的栈格模拟对照静态检查。上述枚举针对指定程序。语言整体的可逆性来自各原语的部分双射及其组合。[迭代记录](ITERATIONS.md) · [测试原始输出](evidence/v3-tests.txt) · [独立评审](../_lab/batches/20261201-5abd1a/reviews/p15-product.md)

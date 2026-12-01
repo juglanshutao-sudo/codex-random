@@ -1,0 +1,28 @@
+{
+  "id": "P15",
+  "batch": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P15",
+  "title": "可逆栈工坊 · CellarScript",
+  "directory": "cellar-script--5abd1a--p15",
+  "category": "language-tool",
+  "owner": "/root/p15",
+  "status": "reviewed",
+  "version": "V3",
+  "purpose": "语言学习者编写可逆栈程序并逆向执行",
+  "operation": "编写小程序，查看逐步栈值、检验正逆栈高，保存逆源码并从结果还原输入",
+  "mechanism": "将具名调用、逆调用与定长重复编译为带源位置的部分双射指令序列",
+  "keywords": [
+    "reversible programming",
+    "stack machine",
+    "stack effects",
+    "bytecode",
+    "source provenance"
+  ],
+  "entry": "README.md",
+  "run": "python3 cellar.py roundtrip examples/fibonacci.cell '[0,1]' --trace",
+  "demo": "evidence/fibonacci-trace.jsonl",
+  "source": "cellar.py",
+  "evidence": "evidence/v3-tests.txt",
+  "iterations": "ITERATIONS.md",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p15-product.md"
+}
