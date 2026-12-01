@@ -9,11 +9,21 @@
   "core_mechanism": "逐块解读原生 FLAC CUESHEET，累加轨偏移与索引样本偏移，核查 lead-out 与总长",
   "inputs_outputs": "原生 FLAC→样本定位表及核查报告",
   "project_path": "flac-cuesmith--a9e47c31--p07",
-  "title": "flac-cuesmith",
+  "title": "轨内刻度 · FLAC Cuesmith",
   "claim_event_id": "48b40d66-73e6-4c23-b9f6-3a22de272110",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "独立评审中",
-  "version": "V1",
-  "review_baseline": "2a03295"
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "review_baseline": "2a03295",
+  "run": "python3 cuesmith.py examples/two-pulses.flac",
+  "demo": "examples/regions.csv",
+  "review": "docs/review-p08.md",
+  "reviews": [
+    "docs/review-p08.md"
+  ],
+  "value_evidence": "README.md",
+  "format": "Python CLI／原生 FLAC",
+  "summary": "读取内嵌的音轨索引，把预间隙与节目区换算为可核对的逐样本剪辑区间。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
 }

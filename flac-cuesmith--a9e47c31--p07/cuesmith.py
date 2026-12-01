@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit embedded CUESHEET metadata in native FLAC files."""
 import argparse
+import csv
 import json
 import re
 import struct
@@ -226,10 +227,36 @@ def display(report):
         print("No native CUESHEET metadata block found.")
 
 
+def write_regions(report, destination):
+    """One half-open [start, stop) interval per index, ending at its next boundary."""
+    writer = csv.writer(destination, lineterminator="\n")
+    writer.writerow(("sheet_byte", "track", "index", "role", "start_sample", "stop_sample",
+                     "length_samples", "start_seconds", "stop_seconds", "duration_seconds", "cd_file_msf"))
+    rate = report["streaminfo"]["sample_rate"]
+    for sheet in report["sheets"]:
+        tracks = sheet["tracks"]
+        for track, following in zip(tracks, tracks[1:]):
+            indexes = track["indexes"]
+            for i, point in enumerate(indexes):
+                start = point["stream_sample"]
+                stop = indexes[i + 1]["stream_sample"] if i + 1 < len(indexes) else following["offset_sample"]
+                msf = ""
+                if sheet["cd_da"]:
+                    minutes, frames = divmod(start // 588, 75 * 60)
+                    sec, frame = divmod(frames, 75)
+                    msf = f"{minutes:02}:{sec:02}:{frame:02}"
+                number = point["number"]
+                role = "pregap" if number == 0 and sheet["cd_da"] else "index"
+                writer.writerow((sheet["byte"], track["number"], f"{number:02}", role, start, stop,
+                                 stop - start, point["seconds"], seconds(stop, rate), seconds(stop - start, rate), msf))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", help="native FLAC file, or - for stdin")
-    parser.add_argument("--json", action="store_true", help="emit a machine-readable audit with byte locations")
+    formats = parser.add_mutually_exclusive_group()
+    formats.add_argument("--csv", action="store_true", help="export validated half-open index regions")
+    formats.add_argument("--json", action="store_true", help="emit a machine-readable audit with byte locations")
     args = parser.parse_args(argv)
     try:
         if args.file == "-":
@@ -240,7 +267,14 @@ def main(argv=None):
     except OSError as exc:
         print(f"cuesmith: {exc}", file=sys.stderr)
         return 2
-    if args.json:
+    if args.csv:
+        for entry in report["issues"]:
+            print(f"{entry['severity']}: {entry['code']} at byte {entry['byte']}: {entry['message']}", file=sys.stderr)
+        if report["status"] == "ok":
+            write_regions(report, sys.stdout)
+        elif report["status"] == "no_cuesheet":
+            print("No native CUESHEET metadata block found.", file=sys.stderr)
+    elif args.json:
         print(json.dumps(report, indent=2))
     else:
         display(report)

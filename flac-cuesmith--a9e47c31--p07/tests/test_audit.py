@@ -85,3 +85,34 @@ class AuditTests(unittest.TestCase):
                 code, result = run(altered(pos, bytes([DATA[pos] | 1])))
                 self.assertEqual(code, 1)
                 self.assertIn((name, pos), [(i["code"], i["byte"]) for i in result["issues"]])
+
+    def test_csv_export_intervals(self):
+        import csv
+        import io
+        cli = [sys.executable, str(ROOT / "cuesmith.py"), "--csv", "-"]
+        p = subprocess.run(cli, input=DATA, capture_output=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        rows = list(csv.DictReader(io.StringIO(p.stdout.decode())))
+        self.assertEqual(len(rows), 5)
+        self.assertEqual([r["index"] for r in rows], ["00","01","00","01","02"])
+        self.assertEqual([r["stop_sample"] for r in rows[:-1]], [r["start_sample"] for r in rows[1:]])
+        self.assertEqual((rows[3]["duration_seconds"], rows[3]["cd_file_msf"]), ("4/15","00:02:20"))
+        self.assertEqual(sum(int(r["length_samples"]) for r in rows), 176400)
+        p = subprocess.run(cli, input=altered(OUT+8, b"\xff"), capture_output=True)
+        self.assertEqual(p.returncode, 1)
+        self.assertEqual(p.stdout, b"")
+        self.assertIn(b"cue.leadout_number", p.stderr)
+
+    def test_general_sample_precision(self):
+        import csv
+        import io
+        data = bytearray(DATA)
+        data[CUE+128:CUE+137] = bytes(9)
+        data[OUT+8] = 255
+        data[SECOND+36+12:SECOND+36+20] = (1).to_bytes(8, "big")
+        p = subprocess.run([sys.executable, str(ROOT / "cuesmith.py"), "--csv", "-"],
+                           input=data, capture_output=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        rows = list(csv.DictReader(io.StringIO(p.stdout.decode())))
+        self.assertEqual(rows[3]["cd_file_msf"], "")
+        self.assertEqual(rows[2]["duration_seconds"], "1/44100")

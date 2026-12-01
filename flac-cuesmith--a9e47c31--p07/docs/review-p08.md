@@ -12,3 +12,9 @@ Executed the actual JSON CLI through stdin, all seven V1 tests and the supplied 
 2. Changing just file byte 440 (last byte in the sheet's reserved area) to 7 yields exit 1 as expected but reports `cue.reserved @182`. That address points 258 bytes before the byte needing repair. The same combined-fields technique is used for track reserved storage. Return the actual first nonzero byte or an explicit field range in diagnostics.
 
 Both cases were executed with the JSON CLI on temporary in-memory copies. Findings delivered to the author for correction and recheck.
+
+## Retest and disposition
+
+On the author's V2 manifest, all hashes matched. Independently reran the JSON stdin cases. Four mutations at file bytes 182, 440, 476 and 489 now report precisely those bytes. Audio with a zero rate exits 1 with `stream.audio_rate` at byte 18. Type both program tracks as data and the same zero-rate input exits 0 with sample 99960 and a null time. Both findings are closed.
+
+Final V3 `cuesmith.py` SHA-256 `dab05b615b6b0d8ac1b066c553b7fa05f843ff3dba4fc911b55af3ff7303fe25`. Ran 11 tests, all passed. Independently saved the CLI's CSV to a temporary file, reopened it with Python's CSV reader and verified the five consecutive starts (0, 5880, 88200, 99960, 111720), sample lengths and rational durations against the 44100 Hz PCM. They cover exactly 176400 samples. Piping four Ogg signature bytes to `--csv -` exited 1, wrote no CSV, and identified byte 0 on stderr. The read-only native-cuesheet audit and index-interval handoff satisfy the documented scope.
