@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "显微图层映射簿",
+  "category": "C",
+  "claim_event_id": "20261202-18dc73/P12/1",
+  "transaction_id": "e6d0ec8e-1c71-417d-84f7-46e7a9c78a56",
+  "claim_sequence": 925,
+  "based_on_coordination_commit": "cab2cc34b06953d88d844a56d5975b02102b8daa",
+  "purpose": "显微数据管理员",
+  "main_user_action": "打开 OME-TIFF，按 Z、T、C 查询相应 TIFF 页或反查冲突。",
+  "core_mechanism": "把 DimensionOrder 编成混合进位坐标，再用 TiffData 的 FirstZ/T/C、IFD 和 PlaneCount 对照物理页数。",
+  "inputs_outputs": [
+    "本地 OME-TIFF 与本地关联文件",
+    "逐平面 CSV、冲突缺位诊断、来源标签"
+  ],
+  "distinct_from_related_projects": [
+    "HDU Ledger 校验 FITS 中的数据块，此处恢复多维逻辑层与实际 TIFF 页之间的索引。"
+  ],
+  "project_path": "plane-docket--18dc73--p12",
+  "work_branch": "lab/20261202-18dc73",
+  "status": "implemented_awaiting_review",
+  "last_material_progress_at": "2026-12-01T18:40:12.818847+00:00",
+  "title": "显微图层映射簿",
+  "version": "V1",
+  "run": "python plane_docket.py examples/official/tubhiswt_C0.ome.tif",
+  "demo": "evidence/official.csv",
+  "tests": "python -m unittest discover -s tests -v",
+  "references": "docs/design.md",
+  "iterations": "docs/iterations.md",
+  "sources": "examples/SOURCES.md",
+  "technology": [
+    "Python 3.10+ standard library"
+  ],
+  "progress_evidence": "evidence/v1-run.txt"
+}

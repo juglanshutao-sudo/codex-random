@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e7"><title>最后一圈 · Last Rim</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>LAST RIM</b><span class="brand-cn">最后一圈</span></div><div class="menu"><button id="chapBtn">章节目录 <span>▾</span></button><button id="rulesBtn">玩法 <span>?</span></button></div></header>
+<div class="hero"><div><p class="eyebrow"><span class="line"></span><span id="study"></span></p><h1 id="title"></h1><p id="theme"></p></div><div class="chapter-stamp" aria-hidden="true"><div class="arcs"></div><span id="stamp"></span><small>/ 03</small></div></div>
+<div class="workbench">
+<section class="arena" aria-label="残局棋盘"><div class="strap"><div><span class="lamp"></span><b id="boardTag">实战棋盘</b></div><span id="empty"></span></div>
+<div class="frame"><div class="cols" aria-hidden="true"></div><div class="rows" aria-hidden="true"></div><div id="board" role="group" aria-label="选择落点"></div></div>
+<div class="scoreboard"><div><i class="stone black"></i><span id="blackRole"></span><b id="blackScore"></b></div><span class="divider">/</span><div><i class="stone white"></i><span id="whiteRole"></span><b id="whiteScore"></b></div></div></section>
+<aside><section class="analysis"><div class="strip"><span>决策台</span><span>MOVE DESK</span></div>
+<div id="desk" aria-live="polite"></div><div class="pad" id="pad" aria-label="勾选预测翻子方向"></div><button class="primary" id="commit"></button><p class="feedback" id="feedback" aria-live="polite"></p></section>
+<section class="log"><div class="strip"><span>棋谱</span><span id="logN">MOVE LOG</span></div><div id="history"></div><button class="thin" id="restart">↺　重开本章</button></section></aside></div>
+<footer><span><i class="key"></i> 合法落点</span><span><i class="key latest"></i> 最新落子</span><span class="folio">LAST RIM <em> / </em> REVERSI</span></footer>
+</main><dialog id="dialog"><section><div class="modal-top"><span class="eyebrow">LAST RIM</span><button id="close" aria-label="关闭">×</button></div><div id="modal"></div></section></dialog>
+<script src="engine.js"></script><script src="chapters.js"></script><script src="app.js"></script></body></html>
