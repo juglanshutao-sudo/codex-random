@@ -61,3 +61,27 @@ class AuditTests(unittest.TestCase):
         code, result = run(altered(SECOND + 36 + 12 + 8, b"\x04"))
         self.assertEqual(code, 1)
         self.assertIn("cue.index_number", [i["code"] for i in result["issues"]])
+
+    def test_zero_rate_non_cd_audio_and_data(self):
+        data = bytearray(DATA)
+        data[18:20] = bytes(2)
+        data[20] &= 15
+        data[CUE+128:CUE+137] = bytes(9)
+        data[OUT+8] = 255
+        code, report = run(data)
+        self.assertEqual(code, 1)
+        self.assertIn("stream.audio_rate", [i["code"] for i in report["issues"]])
+        for pos in (CUE + 396, SECOND):
+            data[pos + 21] = 128
+        code, report = run(data)
+        self.assertEqual(code, 0)
+        self.assertIsNone(report["sheets"][0]["tracks"][1]["indexes"][1]["seconds"])
+
+    def test_reserved_error_byte(self):
+        for pos, name in ((CUE+394, "cue.reserved"), (CUE+136, "cue.reserved"),
+                          (SECOND+34, "cue.track_reserved"), (SECOND+21, "cue.track_reserved"),
+                          (SECOND+36+11, "cue.index_reserved")):
+            with self.subTest(pos=pos):
+                code, result = run(altered(pos, bytes([DATA[pos] | 1])))
+                self.assertEqual(code, 1)
+                self.assertIn((name, pos), [(i["code"], i["byte"]) for i in result["issues"]])

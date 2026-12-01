@@ -48,6 +48,13 @@ def issue(report, code, byte, message, severity="error"):
     report["issues"].append(dict(code=code, byte=byte, message=message, severity=severity))
 
 
+def check_reserved(report, code, base, values):
+    for i, value in enumerate(values):
+        if value:
+            issue(report, code, base + i, f"Reserved bits are set (0x{value:02x}).")
+            return
+
+
 def unpack(spec, data, pos, base):
     if len(data) < pos + spec.size:
         raise ParseError("cue.truncated", base + pos, f"Incomplete {spec.size}-byte CUESHEET record.")
@@ -89,8 +96,7 @@ def parse_sheet(data, base, report):
         issue(report, "cue.catalog", base, "Catalog contains non-printable ASCII or embedded padding.")
     if cd and sheet["catalog"] and not re.fullmatch(r"[0-9]{13}", sheet["catalog"]):
         issue(report, "cd.catalog", base, "Populated CD catalog must contain 13 digits.")
-    if flags & 127 or any(reserved):
-        issue(report, "cue.reserved", base + 136, "Reserved CUESHEET bits are set.")
+    check_reserved(report, "cue.reserved", base + 136, bytes([flags & 127]) + reserved)
     if cd and (lead_in < 88200 or lead_in % 588):
         issue(report, "cd.lead_in", base + 128, "CD lead-in requires at least 88200 samples on a 588-sample boundary.")
     if not cd and lead_in:
@@ -114,8 +120,9 @@ def parse_sheet(data, base, report):
         tracks.append(track)
         if any(isrc) and not re.fullmatch(rb"[A-Za-z0-9]{12}", isrc):
             issue(report, "cue.isrc", byte + 9, "ISRC must be empty or 12 alphanumeric characters.")
-        if flags & 63 or any(reserved):
-            issue(report, "cue.track_reserved", byte + 21, "Reserved track bits are set.")
+        check_reserved(report, "cue.track_reserved", byte + 21, bytes([flags & 63]) + reserved)
+        if not leadout and rate == 0 and track["type"] == "audio":
+            issue(report, "stream.audio_rate", 18, f"Track {number} contains audio but STREAMINFO has no sample rate.")
         if number in seen:
             issue(report, "cue.duplicate_track", byte + 8, f"Track number {number} repeats.")
         seen.add(number)
@@ -131,8 +138,7 @@ def parse_sheet(data, base, report):
             absolute_byte = base + pos
             relative, index, reserved = unpack(INDEX, data, pos, base)
             pos += INDEX.size
-            if any(reserved):
-                issue(report, "cue.index_reserved", absolute_byte + 9, "Reserved index bits are set.")
+            check_reserved(report, "cue.index_reserved", absolute_byte + 9, reserved)
             if cd and relative % 588:
                 issue(report, "cd.index_alignment", absolute_byte, f"Index {index} offset falls between CD frames.")
             if (j == 0 and index > 1) or (j and index != indexes[-1]["number"] + 1):
