@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-7c41e938",
+  "project_id": "20261201-7c41e938-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "project_path": "decimal-witness--7c41--p16",
+  "purpose": "算术语言",
+  "core_mechanism": "逐指令重放十进制上下文、舍入标志与陷阱并检验quantum",
+  "inputs_outputs": "算式与上下文→值、逐步标志、失败见证",
+  "schema_version": "1.0",
+  "title": "Decimal Witness · 十进制逐笔复演",
+  "category": "G",
+  "status": "in_review",
+  "version": "V1",
+  "entry": "witness.py",
+  "run": "python3 witness.py run examples/settlement.dw",
+  "evidence": [
+    "evidence/settlement.txt",
+    "evidence/trap.txt",
+    "evidence/replay.txt",
+    "evidence/comparison.json"
+  ]
+}
