@@ -207,6 +207,8 @@ def audit_stack(group, records, options, colliding_uids):
     planes = plane_groups(records, normal, options.mm)
     stack["planes"] = planes
     stack["affine_fit"] = affine_fit(planes, options.mm)
+    if stack["affine_fit"].get("max_corner_error_mm", 0.) > options.mm:
+        stack["issues"].append("affine_corner_mismatch")
     gaps = [b["center_mm"] - a["center_mm"] for a, b in pairwise(planes)]
     spacing = options.expected_mm if options.expected_mm is not None else (median(gaps) if gaps else None)
     stack["spacing_reference_mm"] = spacing

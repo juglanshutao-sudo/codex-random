@@ -97,6 +97,14 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("column_row_slice_to_patient_mm",bad)
         self.assertAlmostEqual(bad["max_corner_error_mm"],.5)
 
+    def test_cumulative_subtolerance_shifts_raise_volume_issue(self):
+        for k,shift in enumerate((0,.008,.016,.008,0)):
+            write_slice(self.work / str(k),60+k,(32+2*k,shift,0))
+        stack=self.invoke(self.work,expected=1)["stacks"][0]
+        self.assertEqual(stack["status"],"review")
+        self.assertIn("affine_corner_mismatch",stack["issues"])
+        self.assertAlmostEqual(stack["affine_fit"]["max_corner_error_mm"],.016)
+
     def test_tolerance_chain_is_ambiguous(self):
         for i, x in enumerate([0, 0.009, 0.018, 2]):
             write_slice(self.work / str(i), i + 20, (x, 0, 0))
