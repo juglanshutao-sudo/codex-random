@@ -8,9 +8,21 @@
   "mechanism": "Wilson loop-erased random walks and randomized breadth-first routing backbones on controlled grids",
   "summary": "Compare seeded tree-route detours with exact graph distances and reconstruct the journeys behind the largest stretches.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "entry": "study.py",
-  "verify_argv": ["python3", "-B", "verify.py"],
-  "evidence": ["evidence/probe.json", "evidence/study/summary.json", "evidence/study/trials.csv", "evidence/study/routes.csv.gz", "evidence/results.png", "evidence/verification-v1.txt"],
+  "verify_argv": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "evidence": [
+    "evidence/probe.json",
+    "evidence/study/summary.json",
+    "evidence/study/trials.csv",
+    "evidence/study/routes.csv.gz",
+    "evidence/results.png",
+    "evidence/verification-v1.txt",
+    "evidence/census/summary.json"
+  ],
   "screenshot": "evidence/results.png"
 }
