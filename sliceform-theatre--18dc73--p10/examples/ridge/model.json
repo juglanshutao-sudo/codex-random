@@ -1,0 +1,36 @@
+{
+  "shape": "ridge",
+  "settings": {
+    "width": 144,
+    "aspect": 1,
+    "spacing": 12,
+    "thickness": 0.38,
+    "clearance": 0.16,
+    "relief": 0.08
+  },
+  "units": "mm",
+  "fixed": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05"
+  ],
+  "descending_order": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09"
+  ],
+  "slot_pairs": 45,
+  "paper_pages": 3,
+  "orthogonal_pairs_checked": 45,
+  "sweep": "continuous vertical translation; conservative polygon envelopes",
+  "final_collisions": 0,
+  "digital_only": true
+}
