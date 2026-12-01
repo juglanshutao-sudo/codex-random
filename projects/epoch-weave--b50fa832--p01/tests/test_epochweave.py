@@ -168,3 +168,89 @@ class Pipeline(unittest.TestCase):
             self.runcli('audit',FIX/'handover.xml',path,'-o',out)
             row = json.loads((out/'intervals.json').read_text())['records'][0]
             self.assertEqual(row['record_start_utc'],expected)
+
+    def test_invalid_tolerance_cli(self):
+        for invalid in ('1/0', '-2', 'NaN'):
+            p = self.runcli('audit', FIX/'handover.xml', FIX/'handover.mseed',
+                            '-o', self.out, '--rate-ppm', invalid, good=False)
+            self.assertIn('rate', p.stderr)
+            self.assertFalse(self.out.exists())
+
+    def test_replay_rejects_changed_clock_and_identity_before_csv(self):
+        from copy import deepcopy
+        doc = self.audit()
+        for field, value in [('rate_hz', '100'), ('nslc','XX.FORGED..BHZ'),
+                             ('record_start_utc','2020-01-01T00:00:00Z'),
+                             ('record', 99), ('samples', 91), ('rate_source','blockette100')]:
+            altered = deepcopy(doc)
+            altered['records'][0][field] = value
+            audit = self.base/'changed.json'
+            audit.write_text(json.dumps(altered))
+            result = self.runcli('select', audit, FIX/'handover.mseed', '--record', 0, '--slice', 1, good=False)
+            self.assertEqual(result.stdout, '')
+        for field,value in [('stop_index',21),('first_unix_s','0'),('slice', 4),
+                            ('candidates',['n1.s1.c4'])]:
+            altered = deepcopy(doc)
+            altered['records'][0]['slices'][1][field] = value
+            audit.write_text(json.dumps(altered))
+            result = self.runcli('select', audit, FIX/'handover.mseed', '--record', 0, '--slice', 1, good=False)
+            self.assertEqual(result.stdout, '')
+
+    def test_verified_rational_and_blockette100_boundary_selection(self):
+        for i,(raw,rate) in enumerate(((packet(20,-3),F(20,3)), (packet(1,1,order='<',rate100=6.25),F(25,4)))):
+            doc = ET.parse(FIX/'handover.xml')
+            ch = doc.find('.//'+ew.NS+'Channel')
+            ch.find(ew.NS+'SampleRate').text = str(float(rate))
+            ch.set('endDate', '2024-01-01T00:00:00.45Z')
+            second = doc.findall('.//'+ew.NS+'Channel')[1]
+            second.set('startDate','2023-12-31T19:00:00.45-05:00')
+            second.find(ew.NS+'SampleRate').text = str(float(rate))
+            xml,wave,out = self.base/f'{i}.xml',self.base/f'{i}.ms',self.base/f'r{i}'
+            doc.write(xml); wave.write_bytes(raw)
+            self.runcli('audit',xml,wave,'-o',out)
+            d = json.loads((out/'intervals.json').read_text())
+            rows = d['records'][0]['slices']
+            self.assertEqual(any(r['status']=='boundary_review' and r['start_index']==3 for r in rows),i==0)
+            next_slice = next(r for r in rows if r['candidates']==['n1.s1.c2'])
+            result = self.runcli('select',out/'intervals.json',wave,'--record',0,'--slice',next_slice['slice'])
+            for sample in csv.DictReader(io.StringIO(result.stdout)):
+                j=int(sample['sample_index'])
+                self.assertEqual(F(sample['unix_seconds']),1704067200+j/rate)
+                self.assertEqual(int(sample['value']),j)
+            d['records'][0]['rate_hz'] = '100'
+            tamper = self.base/f'changed{i}.json'
+            tamper.write_text(json.dumps(d))
+            result = self.runcli('select',tamper,wave,'--record',0,'--slice',next_slice['slice'],good=False)
+            self.assertEqual(result.stdout,'')
+
+    def test_explain_boundary_gap_and_parent_dates(self):
+        self.audit()
+        args = ['explain',self.out/'intervals.json',FIX/'handover.mseed',FIX/'handover.xml','--record',0]
+        boundary = json.loads(self.runcli(*args,'--sample',20).stdout)
+        self.assertEqual(boundary['status'],'boundary_review')
+        self.assertEqual(boundary['index_range'],[20,21])
+        self.assertEqual([ep['id'] for ep in boundary['candidates']],['n1.s1.c2','n1.s1.c3'])
+        self.assertEqual(boundary['candidates'][0]['end_limited_by'],['channel'])
+        gap = json.loads(self.runcli(*args,'--sample',36).stdout)
+        self.assertEqual(gap['candidates'],[])
+        prev, nxt = gap['nearest_previous'][0], gap['nearest_next'][0]
+        self.assertEqual((prev['distance_seconds'],prev['end_limited_by']), ('1/10',['station']))
+        self.assertEqual((nxt['distance_seconds'],nxt['start_limited_by']), ('2/5',['station']))
+        tail = json.loads(self.runcli(*args,'--sample',99).stdout)
+        self.assertEqual(tail['nearest_previous'][0]['end_limited_by'], ['network'])
+        self.assertEqual(tail['nearest_next'],[])
+        self.assertEqual(self.runcli(*args,'--sample',100,good=False).stdout,'')
+
+    def test_verified_original_metadata_and_recorded_response(self):
+        doc = self.audit('anmo-bh.xml','anmo-bhz.mseed')
+        args = ['select',self.out/'intervals.json',FIX/'anmo-bhz.mseed','--record',4,'--slice',0,'--inventory']
+        result = self.runcli(*args, FIX/'anmo-bh.xml')
+        samples = list(csv.DictReader(io.StringIO(result.stdout)))
+        self.assertEqual((len(samples),samples[0]['value'],samples[-1]['value']), (467,'-500','-222'))
+        self.assertEqual(self.runcli(*args,FIX/'anmo-lhz.xml',good=False).stdout,'')
+        candidate = 'n1.s1.c9'
+        doc['epochs'][candidate]['response_xpath'] = doc['epochs']['n1.s1.c8']['response_xpath']
+        (self.out/'intervals.json').write_text(json.dumps(doc))
+        result = self.runcli(*args,FIX/'anmo-bh.xml',good=False)
+        self.assertIn('catalog',result.stderr)
+        self.assertEqual(result.stdout,'')

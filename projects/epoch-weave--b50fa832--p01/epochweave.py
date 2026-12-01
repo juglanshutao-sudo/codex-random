@@ -57,6 +57,19 @@ class Epoch:
     info: dict
 
 
+def intersect_bounds(bounds, ident):
+    starts, ends = [], []
+    for a, b in bounds:
+        start, end = instant(a), instant(b)
+        if start is not None:
+            starts.append(start)
+        if end is not None:
+            ends.append(end)
+        if start is not None and end is not None and start > end:
+            raise ValueError(f'{ident}: reversed epoch {a} to {b}')
+    return max(starts, default=None), min(ends, default=None)
+
+
 def inventory(path):
     raw = path.read_bytes()
     root = ET.fromstring(raw)
@@ -70,11 +83,7 @@ def inventory(path):
                 key = (net.attrib['code'], sta.attrib['code'], cha.attrib['locationCode'], cha.attrib['code'])
                 ident = f'n{n}.s{s}.c{c}'
                 bounds = [[x.get('startDate'), x.get('endDate')] for x in nodes]
-                for a, b in bounds:
-                    if a and b and instant(a) > instant(b):
-                        raise ValueError(f'{ident}: reversed epoch {a} to {b}')
-                start = max((instant(a) for a, _ in bounds if a), default=None)
-                end = min((instant(b) for _, b in bounds if b), default=None)
+                start, end = intersect_bounds(bounds, ident)
                 possible = start is None or end is None or start <= end
                 rate_text = cha.findtext(NS + 'SampleRate')
                 ratio = cha.find(NS + 'SampleRateRatio')
@@ -179,7 +188,15 @@ def slices(start, rate, count, epochs, ppm):
                    status=status, reason=reason, candidates=sorted(active))
 
 
-def record_audit(rec, path, offset, seq, channels, ppm):
+@dataclass
+class Clock:
+    start: Fraction
+    rate: Fraction
+    source: str
+    key: tuple
+
+
+def record_clock(rec):
     if rec.formatversion != 2:
         raise ValueError('expected miniSEED 2')
     if rec.samplecnt <= 0 or rec.encoding == 0:
@@ -190,13 +207,24 @@ def record_audit(rec, path, offset, seq, channels, ppm):
     swapped = rec.swapflag_dict()['header_swapped']
     order = '>' if (sys.byteorder == 'big') != swapped else '<'
     rate, rate_source = sample_rate(raw, order)
-    start = Fraction(rec.starttime, 10**9)
-    key = sourceid2nslc(rec.sourceid)
-    info = dict(record=seq, waveform=str(path), byte_offset=offset, byte_length=rec.reclen,
-                sha256=hashlib.sha256(raw).hexdigest(), nslc='.'.join(key),
-                record_start_utc=rec.starttime_str(), rate_hz=str(rate))
-    parts = [dict(slice=i, **v) for i,v in enumerate(slices(start, rate, rec.samplecnt, channels[key], ppm))]
-    return dict(**info, rate_source=rate_source, samples=rec.samplecnt, slices=parts)
+    return Clock(Fraction(rec.starttime, 10**9), rate, rate_source, sourceid2nslc(rec.sourceid))
+
+
+def numbered_slices(clock, count, epochs, ppm):
+    parts = slices(clock.start, clock.rate, count, epochs, ppm)
+    return [dict(slice=i, **part) for i, part in enumerate(parts)]
+
+
+def record_identity(rec, clock):
+    return dict(byte_length=rec.reclen, nslc='.'.join(clock.key), record_start_utc=rec.starttime_str(),
+                rate_hz=str(clock.rate), rate_source=clock.source, samples=rec.samplecnt)
+
+
+def record_audit(rec, path, offset, seq, channels, ppm):
+    clock = record_clock(rec)
+    parts = numbered_slices(clock, rec.samplecnt, channels[clock.key], ppm)
+    return dict(record=seq, waveform=str(path), byte_offset=offset,
+                sha256=hashlib.sha256(rec.record).hexdigest(), **record_identity(rec, clock), slices=parts)
 
 
 def audit(args):
@@ -253,31 +281,134 @@ def audit(args):
     print(json.dumps(dict(records=nrecords, samples=sum(totals.values()), by_status=totals), sort_keys=True))
 
 
-def select(args):
+def tolerance(text):
+    try:
+        ppm = Fraction(text)
+    except (ValueError, ZeroDivisionError) as e:
+        raise ValueError('rate tolerance must be a finite nonnegative number with a nonzero denominator') from e
+    if ppm < 0:
+        raise ValueError('rate tolerance must be nonnegative')
+    return ppm
+
+
+def tolerance_arg(text):
+    try:
+        return tolerance(text)
+    except ValueError as e:
+        raise argparse.ArgumentTypeError(str(e)) from e
+
+
+def catalog_epochs(report, key):
+    result = []
+    for ident, info in report['epochs'].items():
+        if info['nslc'] != '.'.join(key):
+            continue
+        bounds = [info[name+'_bounds'] for name in ('network', 'station', 'channel')]
+        a, b = intersect_bounds(bounds, ident)
+        possible = a is None or b is None or a <= b
+        if (info['effective_start_unix_s'], info['effective_end_unix_s'], info['valid_intersection']) != (
+                str(a) if a is not None else None, str(b) if b is not None else None, possible):
+            raise ValueError(f'{ident}: inconsistent effective bounds in report')
+        if possible:
+            rate = decimal_rate(info['rate_hz']) if info['rate_hz'] is not None else None
+            result.append(Epoch(ident, a, b, rate, info['response_xpath'] is not None, info))
+    return result
+
+
+def read_verified_record(args, unpack):
     with args.report.open(encoding='utf-8') as f:
         report = json.load(f)
-    if min(args.record, args.slice) < 0 or report['schema'] != 1:
-        raise ValueError('expected schema 1 report and nonnegative record/slice index')
+    if args.record < 0 or report['schema'] != 1:
+        raise ValueError('expected schema 1 report and nonnegative record index')
     row = report['records'][args.record]
-    part = row['slices'][args.slice]
-    if part['status'] != 'unique':
-        raise ValueError(f"selection requires a unique response; got {part['status']}")
+    offset, length = row['byte_offset'], row['byte_length']
+    if type(offset) is not int or type(length) is not int or offset < 0 or length < 48:
+        raise ValueError('invalid record byte range')
     with args.waveform.open('rb') as f:
-        f.seek(row['byte_offset'])
-        raw = f.read(row['byte_length'])
+        if offset + length > os.fstat(f.fileno()).st_size:
+            raise ValueError('record byte range exceeds waveform length')
+        f.seek(offset)
+        raw = f.read(length)
     if hashlib.sha256(raw).hexdigest() != row['sha256']:
         raise ValueError('selected record SHA-256 differs from audit')
-    rec = MS3Record.parse(raw, unpack_data=True)
-    a,b = part['start_index'], part['stop_index']
-    if not 0 <= a < b <= rec.numsamples:
-        raise ValueError('slice bounds exceed decoded record')
+    rec = MS3Record.parse(raw, unpack_data=unpack)
+    clock = record_clock(rec)
+    identity = dict(record=args.record, **record_identity(rec, clock))
+    for field, expected in identity.items():
+        if row[field] != expected or type(row[field]) is not type(expected):
+            raise ValueError(f'record {field} differs from waveform or requested ordinal')
+    if args.inventory is None:
+        epochs = catalog_epochs(report, clock.key)
+    else:
+        channels, source_catalog, digest = inventory(args.inventory)
+        if digest != report['stationxml_sha256']:
+            raise ValueError('supplied StationXML SHA-256 differs from audit')
+        def for_channel(catalog):
+            return {k: v for k, v in catalog.items() if v['nslc'] == identity['nslc']}
+        if for_channel(report['epochs']) != for_channel(source_catalog) or report['xpath_ns'] != {'s': NS[1:-1]}:
+            raise ValueError('epoch catalog for record differs from supplied StationXML')
+        epochs = channels[clock.key]
+    parts = numbered_slices(clock, rec.samplecnt, epochs, tolerance(report['rate_tolerance_ppm']))
+    if parts != row['slices']:
+        raise ValueError('record slices differ from verified sample clock and epoch catalog')
+    return rec, clock, parts, epochs, row, report['stationxml_sha256']
+
+
+def select(args):
+    if args.slice < 0:
+        raise ValueError('expected a nonnegative slice index')
+    rec, clock, parts, _, _, _ = read_verified_record(args, unpack=True)
+    part = parts[args.slice]
+    if part['status'] != 'unique':
+        raise ValueError(f"selection requires a unique response; got {part['status']}")
+    if rec.numsamples != rec.samplecnt:
+        raise ValueError('decoded sample count differs from record header')
     writer = csv.writer(sys.stdout, lineterminator='\n')
     writer.writerow(('sample_index', 'unix_seconds', 'value'))
-    rate = Fraction(row['rate_hz'])
     samples = rec.datasamples
-    start = Fraction(rec.starttime, 10**9)
-    for i in range(a,b):
-        writer.writerow((i, str(start + i/rate), samples[i]))
+    for i in range(part['start_index'], part['stop_index']):
+        writer.writerow((i, str(clock.start + i / clock.rate), samples[i]))
+
+
+def epoch_evidence(epoch):
+    info = epoch.info
+    bounds = {level: info[level+'_bounds'] for level in ('network', 'station', 'channel')}
+    def limiting(which, value):
+        if value is None:
+            return []
+        return [level for level, pair in bounds.items() if instant(pair[which]) == value]
+    return dict(id=epoch.id, channel_xpath=info['channel_xpath'], response_xpath=info['response_xpath'],
+                rate_hz=info['rate_hz'], original_bounds=bounds,
+                effective_start_unix_s=info['effective_start_unix_s'],
+                effective_end_unix_s=info['effective_end_unix_s'],
+                start_limited_by=limiting(0, epoch.start), end_limited_by=limiting(1, epoch.end))
+
+
+def explain(args):
+    rec, clock, parts, epochs, row, xml_hash = read_verified_record(args, unpack=False)
+    if not 0 <= args.sample < rec.samplecnt:
+        raise ValueError('sample index outside the physical record')
+    moment = clock.start + args.sample / clock.rate
+    part = next(p for p in parts if p['start_index'] <= args.sample < p['stop_index'])
+    candidates = [epoch_evidence(e) for e in epochs if e.id in part['candidates']]
+    details = dict(nslc=row['nslc'], record=args.record, byte_offset=row['byte_offset'],
+                   stationxml_sha256=xml_hash, xpath_ns={'s': NS[1:-1]},
+                   record_sha256=row['sha256'], sample_index=args.sample, unix_seconds=str(moment),
+                   rate_hz=str(clock.rate), rate_source=clock.source, status=part['status'],
+                   reason=part['reason'], slice=part['slice'],
+                   index_range=[part['start_index'], part['stop_index']], candidates=candidates)
+    if part['reason'] == 'no_epoch':
+        previous = [e for e in epochs if e.end is not None and e.end < moment]
+        following = [e for e in epochs if e.start is not None and e.start > moment]
+        def neighbors(items, bound, nearest):
+            if not items:
+                return []
+            edge = nearest(getattr(e, bound) for e in items)
+            return [dict(**epoch_evidence(e), distance_seconds=str(abs(moment-edge)))
+                    for e in items if getattr(e, bound) == edge]
+        details['nearest_previous'] = neighbors(previous, 'end', max)
+        details['nearest_next'] = neighbors(following, 'start', min)
+    print(json.dumps(details, indent=2))
 
 
 def main():
@@ -287,16 +418,23 @@ def main():
     au.add_argument('inventory', type=Path)
     au.add_argument('waveforms', type=Path, nargs='+')
     au.add_argument('--output', '-o', required=True, type=Path)
-    au.add_argument('--rate-ppm', type=Fraction, default=Fraction(1))
+    au.add_argument('--rate-ppm', type=tolerance_arg, default=Fraction(1))
     sel = sub.add_parser('select', help='decode a unique record slice as CSV')
     sel.add_argument('report', type=Path)
     sel.add_argument('waveform', type=Path)
     sel.add_argument('--record', type=int, required=True)
     sel.add_argument('--slice', type=int, required=True)
+    sel.add_argument('--inventory', type=Path, help='verify assignments against the original StationXML')
+    ex = sub.add_parser('explain', help='trace one sample assignment against the original StationXML')
+    ex.add_argument('report', type=Path)
+    ex.add_argument('waveform', type=Path)
+    ex.add_argument('inventory', type=Path)
+    ex.add_argument('--record', type=int, required=True)
+    ex.add_argument('--sample', type=int, required=True)
     args = parser.parse_args()
     try:
-        (audit if args.command == 'audit' else select)(args)
-    except (ValueError, KeyError, IndexError, OSError, struct.error, ET.ParseError, PymseedError) as e:
+        {'audit': audit, 'select': select, 'explain': explain}[args.command](args)
+    except (ValueError, TypeError, ZeroDivisionError, KeyError, IndexError, OSError, struct.error, ET.ParseError, PymseedError) as e:
         parser.exit(2, f'epochweave: {e}\n')
 
 

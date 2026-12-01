@@ -201,7 +201,7 @@ def pack(sections, budget, max_cols=None, max_rows=None):
     return volumes
 
 
-def select_sheets(sections, selectors):
+def requested_sheets(sections, selectors):
     available = {(s.volume, sh.number) for s in sections for sh in s.sheets}
     requested = set()
     for spec in selectors:
@@ -212,6 +212,10 @@ def select_sheets(sections, selectors):
         if first > last or (v, first) not in available or (v, last) not in available:
             raise PlanError(f"selection {spec!r} outside source volume sheet range")
         requested.update((v, i) for i in range(first, last + 1))
+    return requested
+
+
+def select_sheets(sections, requested):
     volumes = []
     previous = None
     for section in sections:
@@ -225,6 +229,23 @@ def select_sheets(sections, selectors):
     return volumes
 
 
+def copy_with_bindings(source, parent):
+    # An extension may use a prefix only in attribute text. Transplanting an
+    # existing node lets libxml2 discard such declarations or merge aliases.
+    # Construct each node under its final parent with the original bindings.
+    inherited = parent.nsmap
+    declarations = {prefix: uri for prefix, uri in source.nsmap.items()
+                    if inherited.get(prefix) != uri}
+    copied = ET.SubElement(parent, source.tag, attrib=source.attrib, nsmap=declarations)
+    copied.text, copied.tail = source.text, source.tail
+    for child in source:
+        if isinstance(child.tag, str):
+            copy_with_bindings(child, copied)
+        else:
+            copied.append(deepcopy(child))
+    return copied
+
+
 def materialize(tree, plan):
     output = deepcopy(tree.getroot())
     body = output.find(PEF+"body")
@@ -235,8 +256,7 @@ def materialize(tree, plan):
         volume = ET.SubElement(body, PEF+"volume", **sections[0][0].layout.attributes())
         number = 0
         for s, (source, selected) in enumerate(sections, 1):
-            section = deepcopy(source.element)
-            volume.append(section)
+            section = copy_with_bindings(source.element, volume)
             section.attrib.update(source.layout.attributes())
             keep = {p.position for sheet in selected for p in (sheet.front, sheet.back) if p}
             for index, page in enumerate(section.findall(PEF+"page"), 1):
@@ -292,21 +312,33 @@ def main(argv=None):
     r = subs.add_parser("replace", help="extract physical sheets from a source PEF")
     r.add_argument("--sheet", action="append", required=True, metavar="V:S[-E]",
                    help="source volume and inclusive sheet number(s), repeatable")
-    for sub in (p, r):
+    v = subs.add_parser("verify", help="verify a finished PEF and sheet ledger against the source")
+    v.add_argument("job", type=Path, metavar="JOB", help="directory containing book.pef and sheets.csv")
+    intent = v.add_mutually_exclusive_group(required=True)
+    intent.add_argument("--sheets-per-volume", type=positive_arg, help="original pack budget")
+    intent.add_argument("--sheet", action="append", metavar="V:S[-E]", help="original replacement selection")
+    for sub in (p, r, v):
         sub.add_argument("input", type=Path)
-        sub.add_argument("--out", required=True, type=Path, help="new output directory")
         sub.add_argument("--schema", type=Path, help="validate input and output using local PEF Relax NG")
+    for sub in (p, r):
+        sub.add_argument("--out", required=True, type=Path, help="new output directory")
     args = parser.parse_args(argv)
     try:
         schema = ET.RelaxNG(ET.parse(str(args.schema))) if args.schema else None
         tree, sections = read_book(args.input, schema)
+        if args.command == "verify":
+            from verify_job import verify
+            output_tree, _ = read_book(args.job/"book.pef", schema)
+            requested = requested_sheets(sections, args.sheet) if args.sheet else None
+            print(verify(tree, output_tree, args.job/"sheets.csv", args.sheets_per_volume, requested))
+            return 0
         if args.command == "pack":
             plan = pack(sections, args.sheets_per_volume, args.max_cols, args.max_rows)
         else:
-            plan = select_sheets(sections, args.sheet)
+            plan = select_sheets(sections, requested_sheets(sections, args.sheet))
         output, rows = materialize(tree, plan)
         write_bundle(args.out, output, rows, schema)
-    except (OSError, ValueError, ET.Error) as exc:
+    except (OSError, ValueError, ET.Error, csv.Error) as exc:
         print(f"embossfold: {exc}", file=sys.stderr)
         return 2
     pages = sum(1 + (row["verso_state"] == "source-page") for row in rows)

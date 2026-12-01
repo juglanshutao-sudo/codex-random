@@ -54,6 +54,11 @@ def main():
             subprocess.run(base+[str(local),"--schema",str(schema),"--out",str(strict_out)],
                            capture_output=True, text=True, check=True)
             assert signatures(source)==signatures(strict_out/"book.pef")
+            check = [sys.executable, str(ROOT/"embossfold.py"), "verify", "--sheets-per-volume", "10"]
+            verified = subprocess.check_output(check + [str(out),str(source)], text=True).strip()
+            subprocess.run(check + [str(strict_out),str(local),"--schema",str(schema)],
+                           capture_output=True, text=True, check=True)
+            print(f"{name}: {verified}")
             print(f"{name}: raw RNG rejected dc:date 2013-08-20+02:00; raw pack {got.strip()}; "
                   "all page rows, gaps and layouts identical; metadata-only derivative and output both RNG-valid")
 if __name__ == "__main__":

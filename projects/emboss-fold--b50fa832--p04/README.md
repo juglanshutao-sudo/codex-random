@@ -24,12 +24,23 @@ Each command creates a new directory with `book.pef` and UTF-8 `sheets.csv`. The
 
 The second command retrieves the last sheet of the first duplex section, the empty simplex page and the final duplex pair. Each selection refers to the PEF supplied on that command. To reprint sheet 2 from output volume 2 after binding, run `python embossfold.py replace packed-job/book.pef --sheet 2:2 --out repair-bound-job`. Ranges such as `--sheet 1:2-4` are inclusive. Repeated or overlapping selections print each sheet once in book order.
 
+## Verify a finished binding or replacement job
+
+The operator can check the two files that will travel together before sending the PEF to the embosser. Supply the source, the finished directory and the original job limit or the requested damaged-sheet list. The checker reads each XML separately, resolves the rows and line gaps, assigns fronts and backs from page parity and compares the results with every row of the CSV.
+
+```sh
+python embossfold.py verify packed-job examples/workbook.pef --sheets-per-volume 3
+python embossfold.py verify repair-job examples/workbook.pef --sheet 1:2 --sheet 1:4 --sheet 2:1
+```
+
+For the workbook the first check reports five sheets in volumes of two and three sheets. Three sheets changed volume-local address. Verification checks the volume budget, paper size, intact sections, justified volume cuts, full selection, exact braille row sequences, implicit blank sides and every CSV coordinate and digest. A mismatch exits 2 and identifies the first affected sheet when possible. These checks cover the physical plan and row data. Use the optional `--schema` when the job also requires published PEF grammar validation.
+
 ## Production rules
 
 - Every section begins on a fresh recto. Each pair of duplex pages uses one sheet. An odd final duplex page consumes a sheet, as does every simplex page. An empty page element consumes its assigned side.
 - Sections stay intact and in reading order. Starting at the first section, each volume takes the longest prefix that fits the budget and has identical effective column and row dimensions. Under these constraints this yields the fewest volumes. Any valid first volume ends no later than the greedy cut. Moving the cut forward leaves a suffix that fits within the remaining volumes, and the argument repeats. The last volume can be short. Duplex and row gap may change at section starts within one volume.
 - Optional `--max-cols 40 --max-rows 25` on `pack` enforce an equipment envelope in braille cells and rows. A section exceeding either limit or the sheet budget fails with its original volume/section address. Each page also has to fit its own declared geometry. Each row costs four dot-height units plus its resolved following row gap, including the final row's gap, consistent with the DAISY Schematron check.
-- The document metadata and section/page/row content are carried forward. Inherited geometry, duplex and row gaps are resolved before sections move. A copied section has explicit defaults, while page and row overrides keep their scope. No normalizing braille whitespace, wrapping lines or changing page text. The output retains the source identifier. The source and job directory identify which physical plan an audit belongs to.
+- The document metadata and section/page/row content are carried forward. Inherited geometry, duplex and row gaps are resolved before sections move. A copied section has explicit defaults, while page and row overrides keep their scope. Extension attributes retain in-scope XML prefix bindings, including aliases and locally shadowed names used in attribute values. No normalizing braille whitespace, wrapping lines or changing page text. The output retains the source identifier. The source and job directory identify which physical plan an audit belongs to.
 - This profile covers straight-bound simplex and interpoint sheets. Covers, separator stock, saddle-stitch imposition, driver-added blanks, printed-in-braille volume labels and device feed direction require production decisions outside this planner. A transcriber should check any pre-existing volume references after rebinding. File-level conditions were verified. No physical embosser or binding operator participated in the test.
 
 ## Read the crosswalk
@@ -50,7 +61,7 @@ python tests/interop.py
 
 The first two run offline. The last downloads the published schema and three hash-checked DAISY test fixtures into a temporary directory. For an offline rerun, provide `--inputs path/to/local-samples --schema path/to/pef-2008-1.rng`. Download paths and expected SHA-256 values are in `tests/interop.py`. The fixtures come from DAISY project interoperability tests, not a production customer book. Their raw XML dates include a timezone suffix rejected by the normative PEF date pattern. The probe confirms strict rejection, compares every page after packing the untouched input, and separately tests strict processing on a disposable copy that changes only the date. No third-party test documents or schema are redistributed. [Pinned DAISY fixture directory](https://github.com/daisy/pipeline-mod-braille/tree/4aa40ac0c1106e6b8ff03e4dbe79967c90affa2a/pef-utils/pef-utils/src/test/resources)
 
-`examples/workbook.pef` is original synthetic verification material. `evidence/packed/` and `evidence/replacements/` contain real outputs from it. Unit tests include malformed input, geometry transitions, section and row-level inheritance, Unicode and a brute-force cut oracle. See [test output](evidence/v1-tests.txt) and [DAISY interoperability results](evidence/v1-interop.txt).
+`examples/workbook.pef` is original synthetic verification material. `evidence/packed/` and `evidence/replacements/` contain real outputs from it. Unit tests include malformed input, geometry transitions, section and row-level inheritance, Unicode and a brute-force cut oracle. See [release test output](evidence/v3-tests.txt), [verification examples](evidence/v3-job-check.txt) and [DAISY interoperability results](evidence/v3-interop.txt).
 
 ## Place in a braille workflow
 

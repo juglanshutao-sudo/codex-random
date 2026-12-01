@@ -13,13 +13,15 @@ python -m pip install -r requirements.txt
 
 python epochweave.py audit fixtures/handover.xml fixtures/handover.mseed -o tutorial
 cat tutorial/exceptions.csv
+python epochweave.py explain tutorial/intervals.json fixtures/handover.mseed \
+  fixtures/handover.xml --record 0 --sample 36
 python epochweave.py select tutorial/intervals.json fixtures/handover.mseed \
   --record 0 --slice 1 > chosen.csv
 cat chosen.csv
 
 python epochweave.py audit fixtures/anmo-bh.xml fixtures/anmo-bhz.mseed -o anmo
 python epochweave.py select anmo/intervals.json fixtures/anmo-bhz.mseed \
-  --record 0 --slice 0 > observed.csv
+  --record 0 --slice 0 --inventory fixtures/anmo-bh.xml > observed.csv
 python epochweave.py audit fixtures/anmo-lhz.xml fixtures/anmo-lhz-record.mseed -o lhz
 python -m unittest discover -s tests -v
 ```
@@ -46,6 +48,12 @@ In the invented 10 Hz tutorial, the first instrument ends 1.03 seconds after rec
 | ambiguous | Multiple epochs overlap. Even a nonzero overlap containing only one sampled instant belongs here. |
 | rate_mismatch | The sole response declares a conflicting sample rate. |
 | rate_unknown | The sole response has no declared sample rate. |
+
+### Trace one decision to its source
+
+Run `explain` with the original StationXML and the zero-based record and sample index. For tutorial sample 36, the previous channel's own end is open. Its parent station closes 0.1 seconds before the sample and the next station opens 0.4 seconds after it. The JSON gives source and record hashes, exact distances, each original date, the hierarchy level that limits the start and end, and response XPaths. Tied nearest epochs are all returned. For sample 20 it instead shows the two candidates that touch on the 10 Hz clock. [Recorded gap explanation](evidence/v3-gap.json)
+
+Replay always checks the physical record digest and header identity, derives the sample times from the physical clock, and reconstructs the slices against the manifest's epoch catalog. Add `--inventory ORIGINAL.xml` to `select` to check the inventory digest, target-channel catalog and response paths against your source file. `explain` always uses both source files. These checks establish consistency with the inputs you supply. Keep the input files and tolerance with a report that will be used later. Replay currently reads the full JSON manifest into memory.
 
 ### Time policy
 
