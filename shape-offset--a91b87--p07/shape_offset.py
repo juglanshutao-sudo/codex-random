@@ -94,7 +94,39 @@ def revision(st):
     return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
 
 
-def operate(shp, index, output):
+def explain_offsets(source, size, kind, differences):
+    """Map reported offsets to known record boundaries, never to guesses in payload bytes."""
+    pending = []
+    for difference in differences:
+        if difference['code'] != 'offset_words':
+            continue
+        pos = difference['actual'] * 2
+        if pos < 0:
+            difference['lands_in'] = {'region': 'before_file'}
+        elif pos < 100:
+            difference['lands_in'] = {'region': 'file_header', 'byte_in_region': pos}
+        elif pos >= size:
+            difference['lands_in'] = {'region': 'end_of_file' if pos == size else 'past_eof'}
+        else:
+            pending.append((pos, difference))
+    pending.sort(key=lambda row: row[0], reverse=True)
+    if not pending:
+        return
+    for number, (start_words, length_words) in enumerate(entries(source, size, kind), 1):
+        start = 2 * start_words
+        end = start + 8 + 2 * length_words
+        while pending and pending[-1][0] < end:
+            pos, difference = pending.pop()
+            if pos < start + 8:
+                region, base = 'record_header', start
+            else:
+                region, base = 'record_contents', start + 8
+            difference['lands_in'] = dict(region=region, record=number, byte_in_region=pos-base)
+        if not pending:
+            break
+
+
+def operate(shp, index, output, explain=False):
     if shp.suffix.lower() != '.shp' or (output and output.suffix.lower() != '.shx'):
         raise OperationError('expected_shp_input_and_shx_output')
     index = companion(shp, index)
@@ -122,6 +154,8 @@ def operate(shp, index, output):
                 staged.write(struct.pack('>ii', *pair))
         expected_header = header[:24] + struct.pack('>i', 50 + 4 * count) + header[28:]
         report = comparison.finish(expected_header, count)
+        if explain:
+            explain_offsets(source, size, kind, report['first_differences'])
         if staged:
             staged.seek(0)
             staged.write(expected_header)
@@ -143,11 +177,13 @@ def main(argv=None):
         sub = commands.add_parser(command)
         sub.add_argument('shp', type=Path)
         sub.add_argument('--index', type=Path, help='index to compare (default: matching basename)')
+        if command == 'audit':
+            sub.add_argument('--explain', action='store_true', help='identify which source record a stale offset addresses')
         if command == 'rebuild':
             sub.add_argument('--out', type=Path, required=True, help='fresh .shx destination')
     args = parser.parse_args(argv)
     try:
-        result = operate(args.shp, args.index, getattr(args, 'out', None))
+        result = operate(args.shp, args.index, getattr(args, 'out', None), getattr(args, 'explain', False))
         code = int(args.action == 'audit' and result['inspected_index']['status'] != 'matching')
     except FormatError as exc:
         result = dict(error=exc.code, shp_byte=exc.offset, record=exc.record, published=False)

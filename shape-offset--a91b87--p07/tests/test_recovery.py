@@ -86,6 +86,23 @@ class Recovery(unittest.TestCase):
         self.assertEqual(result['error'], 'output_exists')
         self.assertEqual(self.shx.read_bytes(), b'sentinel')
 
+    def test_explain_follows_actual_pointer_into_validated_record_regions(self):
+        self.cli('rebuild', '--out', self.shx, code=0)
+        correct = self.shx.read_bytes()
+        for words, expected in [
+            (-1, {'region': 'before_file'}), (2, {'region': 'file_header', 'byte_in_region': 4}),
+            (64, {'region': 'record_header', 'record': 2, 'byte_in_region': 0}),
+            (72, {'region': 'record_header', 'record': 3, 'byte_in_region': 4}),
+            (75, {'region': 'record_contents', 'record': 3, 'byte_in_region': 2}),
+            (84, {'region': 'end_of_file'}), (90000, {'region': 'past_eof'})]:
+            with self.subTest(words=words):
+                bad = bytearray(correct)
+                struct.pack_into('>i', bad, 100, words)
+                self.shx.write_bytes(bad)
+                diff = self.cli('audit', '--explain', code=1)['inspected_index']['first_differences']
+                self.assertEqual(diff[0]['lands_in'], expected)
+                self.assertEqual(self.shx.read_bytes(), bad)
+
     def test_missing_tail_is_complete_even_after_first_details_are_capped(self):
         self.shp.write_bytes(source([POINT] * 40))
         self.cli('rebuild', '--out', self.shx, code=0)
