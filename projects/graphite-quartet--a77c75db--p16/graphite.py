@@ -74,7 +74,7 @@ def paper_noise(x, y, grain, seed):
     return result
 
 
-def contact(knots, seconds, pencil=PENCILS[0], seed=2591, turn_gain=1.0):
+def contact(knots, seconds, pencil=PENCILS[0], seed=2591, turn_gain=1.0, *, with_contact_mask=False):
     x, y, pressure, speed, turn = gesture(knots, seconds)
     paper = paper_noise(x, y, pencil.grain, seed)
     # Remove the DC component of the height profile and color the sounding
@@ -100,4 +100,7 @@ def contact(knots, seconds, pencil=PENCILS[0], seed=2591, turn_gain=1.0):
     signal = pencil.gain * edge * (envelope * shaft + pressure * (knock + corner))
     pan = np.clip(pencil.pan + .17 * (x - 45) / 60, -.96, .96)
     theta = (pan + 1) * np.pi / 4
-    return np.column_stack((signal * np.cos(theta), signal * np.sin(theta)))
+    stereo = np.column_stack((signal * np.cos(theta), signal * np.sin(theta)))
+    if with_contact_mask:
+        return stereo, pressure > 0
+    return stereo

@@ -62,7 +62,7 @@ def make_plate(work, groups, destination):
             last[voice] = xy[-1]
         gx,gw = 409,638
         unit = gw / ch["seconds"]
-        for tick in range(0,ch["seconds"]+1,2):
+        for tick in range(0,int(ch["seconds"])+1,2):
             xx = gx + tick*unit
             line(xx,Y,xx,Y+146,"#d6d3c8",.8)
             label(xx-3,Y+165,tick,10,QUIET)

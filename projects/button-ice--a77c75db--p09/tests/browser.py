@@ -72,8 +72,12 @@ def main():
             saved = json.loads(archive.read_text())
             assert len(saved["shots"]) == 12
             page.get_by_role("button", name="回看比赛").click()
-            page.get_by_role("button", name="下一投").click()
+            page.get_by_role("button", name="下一投").focus()
+            page.keyboard.press("Enter")
             page.wait_for_function("() => document.querySelector('#summary b').textContent==='1'")
+            assert page.evaluate("document.activeElement.id") == "next"
+            page.keyboard.press("Enter")
+            page.wait_for_function("() => document.querySelector('#summary b').textContent==='2'")
             page.get_by_role("button", name="连续回放").click()
             page.wait_for_function("() => document.querySelector('#summary b').textContent==='12'")
             assert page.locator("#scoreSheet").inner_text() == summary
@@ -111,7 +115,7 @@ def main():
             report = dict(browser=browser.version, desktop="1360x850", mobile="390x844",
                           shots=len(saved["shots"]), summary=summary, mobile_replay=mobile_score, errors=errors,
                           checks=["rules", "keyboard angle/power and pointer aim", "refresh on turn 3",
-                                  "two ends", "full replay", "export, restart and import",
+                                  "two ends", "consecutive keyboard replay steps", "full replay", "export, restart and import",
                                   "mobile touch, house zoom and no horizontal overflow"])
             print(json.dumps(report, ensure_ascii=False, indent=2))
             browser.close()

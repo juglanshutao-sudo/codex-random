@@ -1,0 +1,17 @@
+test_fractional_rest (__main__.ScoreRendering.test_fractional_rest) ... FAIL
+
+======================================================================
+FAIL: test_fractional_rest (__main__.ScoreRendering.test_fractional_rest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-batch/projects/graphite-quartet--a77c75db--p16/test_render.py", line 74, in test_fractional_rest
+    report,data = self.render_fixture([],seconds=.125)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-batch/projects/graphite-quartet--a77c75db--p16/test_render.py", line 36, in render_fixture
+    self.assertEqual(run.returncode,0,run.stderr.splitlines()[-1:] or run.stdout)
+AssertionError: 1 != 0 : ["TypeError: 'float' object cannot be interpreted as an integer"]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.845s
+
+FAILED (failures=1)

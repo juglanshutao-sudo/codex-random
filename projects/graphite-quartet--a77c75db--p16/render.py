@@ -44,8 +44,8 @@ def load_score(directory):
                                "dur":duration,"knots":knots,"motif":row["motif"]})
     for chapter in chapters:
         prev = [0.0] * 4
-        if not np.isfinite(chapter["seconds"]) or chapter["seconds"] <= 0:
-            raise ValueError("chapter duration must be positive")
+        if not np.isfinite(chapter["seconds"]) or round(chapter["seconds"] * RATE) < 1:
+            raise ValueError("chapter duration must span at least one sample")
         for event in sorted(groups[chapter["id"]], key=lambda e: e["start"]):
             v = event["voice"]
             end = event["start"] + event["dur"]
@@ -72,6 +72,10 @@ def write_indexes(out, chapters):
     (out / "chapters.cue").write_text("\n".join(cue) + "\n")
 
 
+def dbfs(amplitude):
+    return round(float(20 * np.log10(amplitude)), 2) if amplitude > 0 else None
+
+
 def render(score, out, seed=None, wav=False):
     work, groups = load_score(score)
     seed = work["seed"] if seed is None else seed
@@ -86,21 +90,22 @@ def render(score, out, seed=None, wav=False):
         voices = sorted({e["voice"] for e in events})
         for event in events:
             voice = event["voice"]
-            sound = contact(event["knots"], event["dur"], PENCILS[voice], seed)
+            sound, touching = contact(event["knots"], event["dur"], PENCILS[voice], seed,
+                                      with_contact_mask=True)
             begin = round(event["start"] * RATE)
             data[begin:begin + len(sound)] += sound
-            activity[begin:begin + len(sound)] += 1
-        if activity.max() != len(voices) or not voices:
-            raise ValueError(f"no common ensemble contact in {chapter['id']}")
+            activity[begin:begin + len(sound)] += touching
+        overlap = np.count_nonzero(activity == len(voices)) if voices else 0
         c = dict(chapter, start_s=cursor / RATE, end_s=(cursor+n)/RATE,
                  voices=[NAMES[i] for i in voices], strokes=len(events),
-                 all_active_s=round(float(np.mean(activity == len(voices)) * n / RATE),4))
+                 all_active_s=round(overlap / RATE,4))
         page.append(data)
         chapters.append(c)
         cursor += n
     # One gain for the entire performance keeps the chapter dynamics intact.
     piece = np.concatenate(page)
-    gain = .87 / np.max(np.abs(piece))
+    peak = float(np.max(np.abs(piece)))
+    gain = .87 / peak if peak else 1.0
     pcm = np.rint(piece * gain * 32767).astype("<i2")
     flac = out / "graphite-quartet.flac"
     subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","s16le",
@@ -114,18 +119,20 @@ def render(score, out, seed=None, wav=False):
     for c in chapters:
         block = pcm[round(c["start_s"] * RATE):round(c["end_s"] * RATE)] / 32768.
         rms = np.sqrt(np.mean(block**2,axis=0))
-        f,p = welch(block.mean(axis=1),fs=RATE,nperseg=1024)
-        c["rms_dbfs_lr"] = np.round(20 * np.log10(rms),2).tolist()
-        c["peak_dbfs"] = round(float(20*np.log10(np.abs(block).max())),2)
-        c["centroid_hz"] = round(float(f @ p / p.sum()),2)
-        c["energy_3k_12k_percent"] = round(float(100*p[(f>=3000)&(f<12000)].sum()/p.sum()),4)
+        f,p = welch(block.mean(axis=1), fs=RATE, nperseg=min(1024, len(block)))
+        total_power = p.sum()
+        c["rms_dbfs_lr"] = [dbfs(level) for level in rms]
+        c["peak_dbfs"] = dbfs(np.abs(block).max())
+        c["centroid_hz"] = round(float(f @ p / total_power),2) if total_power else None
+        high_power = p[(f>=3000)&(f<12000)].sum()
+        c["energy_3k_12k_percent"] = round(float(100*high_power/total_power),4) if total_power else None
     report = {"title":work["title"],"seed":seed,"sample_rate":RATE,"channels":2,
               "samples_per_channel":len(pcm),"duration_s":len(pcm)/RATE,
               "master_gain":round(float(gain),7),
               "pcm_s16le_sha256":hashlib.sha256(pcm.tobytes()).hexdigest(),
               "peak_pcm":int(np.abs(pcm).max()),"chapters":chapters}
-    (out / "master.json").write_text(json.dumps(report,indent=2,ensure_ascii=False) + "\n")
-    print(f"{work['title']} / {len(pcm)/RATE:.2f} s / {sum(c['strokes'] for c in chapters)} strokes / {flac}")
+    (out / "master.json").write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False) + "\n")
+    print(f"{work['title']} / {len(pcm)/RATE:.2f} s / {sum(c['strokes'] for c in chapters)} strokes / {flac.name}")
 
 
 if __name__ == "__main__":
