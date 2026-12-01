@@ -34,5 +34,23 @@
   "validation_environment": "Linux, CPython 3.12.14",
   "v1_commit": "58facc2a6a3e1c2c2a90ad8ad4135b80d3751000",
   "v3_commit": "747a4df09395b5f285e7e752f404a2e52ac244fb",
-  "review": "docs/reviews/independent-v1.md"
+  "review": "docs/reviews/independent-v1.md",
+  "code_version": "747a4df09395b5f285e7e752f404a2e52ac244fb",
+  "run": "python3 glaze.py examples/studio.json archive replacement --trace",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ]
+  ],
+  "verification": "python3 -B -m unittest discover -s tests -v",
+  "demand_sources": [
+    "https://www.ronroy.net/analyses/custer-article-.pdf"
+  ]
 }

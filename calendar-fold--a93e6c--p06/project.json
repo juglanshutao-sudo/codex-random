@@ -24,5 +24,29 @@
   "demo": "evidence/v3-policy.txt",
   "evidence": "evidence/v3-tests.txt",
   "v3_commit": "e6b1382af87cac414c7d0d36cbaad286db2e187a",
-  "review": "docs/reviews/independent-v1.md"
+  "review": "docs/reviews/independent-v1.md",
+  "code_version": "e6b1382af87cac414c7d0d36cbaad286db2e187a",
+  "run": "python3 calendar_fold.py compare examples/autumn.json --fold late",
+  "verify_commands": [
+    [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    [
+      "python3",
+      "-B",
+      "demo.py"
+    ]
+  ],
+  "verification": "python3 -B -m unittest discover -s tests -v && python3 -B demo.py",
+  "demand_sources": [
+    "https://community.atlassian.com/forums/discussion/2112844/timezones-and-dst-in-opsgenie",
+    "https://github.com/apache/airflow/issues/38098"
+  ]
 }
