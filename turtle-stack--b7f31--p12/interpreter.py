@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 
-from affine import IDENTITY, bounded, concat, point, transform
+from affine import IDENTITY, bounded, concat, device_probe, point, transform
 
 SCHEMA = "turtle-stack/trace-1"
 MAX_SOURCE = 262144
@@ -219,7 +219,7 @@ def display(events):
     return {"canvas": canvas, "paths": paths}
 
 
-def explain(events, step, probe=None):
+def explain(events, step, probe=None, device=None):
     event = events[step-1]
     chain = []
     origin = event["origin"]
@@ -230,4 +230,6 @@ def explain(events, step, probe=None):
     result = {"event":event, "transforms":list(reversed(chain))}
     if probe is not None:
         result["probe"] = {"local":list(probe), "device":point(event["ctm"], *probe)}
+    if device is not None:
+        result["device_probe"] = device_probe(event["ctm"], *device)
     return result

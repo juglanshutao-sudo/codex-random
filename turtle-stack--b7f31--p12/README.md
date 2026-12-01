@@ -30,6 +30,21 @@ python verify.py
 
 轨迹包含源文件文本、其 UTF-8 SHA-256、每步操作数、当前矩阵、活动矩阵来源步骤、显式栈深度、由外到内的调用行和新产生的设备路径段。重开时重新解析、执行并逐项比对。坐标记录遭改写会返回错误。这个检查验证内部一致性，不能证明文件作者身份。SVG 和 JSON 先计算完成，再以同目录临时文件替换目标。语法和运行错误返回状态码 2，诊断给出行号和适用的调用链。
 
+## 从 SVG 坐标反查与测量
+
+```sh
+python turtle_stack.py explain examples/inverse.trace.json --step 7 --device-point -5 9
+python turtle_stack.py explain examples/inverse.trace.json --step 14 --device-point -5 11
+python turtle_stack.py run examples/arch.tstk --format bounds
+python turtle_stack.py replay examples/iris.trace.json --format bounds --step 40
+```
+
+镜像样例的第 7 步把设备点 `(-5,9)` 还原为局部点 `(1,4)`。第 14 步横轴已折叠，设备点 `(-5,11)` 的原像是 `(0,4) + t(1,0)`；把设备 y 改为 10 就无解。第 17 步恢复了父矩阵，设备点 `(-5,9)` 此时对应 `(-2,12)`。输出同时带有矩阵和来源行，可区分同一位置在不同执行时刻的含义。
+
+`device_probe.rank` 指线性部分的秩。`preimage` 取 `point`、`line`、`plane` 或 `empty`。原像直线由 `anchor + t × direction` 表示，整个平面意味着矩阵把所有局部点压到同一设备点。探针用有理数对**轨迹中实际储存的二进制浮点系数和输入点**求秩与像空间成员关系。传入近似坐标时不会自动吸附至一条近邻直线。结果坐标在 ±10¹² 内以 JSON 数值返回，超界采用精确有理数字符串；`local_in_range` 标出唯一解能否作为源程序坐标。
+
+`bounds` 给出每条路径及其并集的 `geometry_box`（曲线几何）和 `control_box`（包含控制点），顺序都是 `[xmin,ymin,xmax,ymax]`。拱形样例两个控制点在设备 y=15，曲线最高点实际为 y=30。该点所属指令在源码第 6 行，执行步 5，参数 t=0.5。每个方向的极值均保留对应步号，可接着用 `explain` 查矩阵。实现对二、三次曲线求导数的区间内零点，利用 de Casteljau 求值；同值取最先遇到的候选。统计对象是设备空间中已绘出的几何中心线，包含零长线段，忽略孤立移动、描边扩张、画布裁切和填充可见性。没有已绘线段的前缀返回 `null`。
+
 ## 语言
 
 每行一条指令，`//` 后为注释。名字由 ASCII 字母或下划线开头，后续可含数字、短横线；最多 64 字符。数值支持小数和十进制指数。SVG 的 x 轴向右、y 轴向下，画布和描边均按设备单位计量。
@@ -57,8 +72,8 @@ python verify.py
 | 实际查阅或运行 | 采用的具体能力 | 差距 |
 | --- | --- | --- |
 | [fontTools TransformPen](https://fonttools.readthedocs.io/en/latest/pens/transformPen.html) 与 [RecordingPen](https://fonttools.readthedocs.io/en/latest/pens/recordingPen.html)，另实际运行 4.61.1 的 Transform | 逐控制点仿射映射、录制与重播。附带数值对照 | fontTools 可读真实字体并分解复合字形；这里输入为教学语言 |
-| [Cairo Transformations](https://www.cairographics.org/manual/cairo-Transformations.html)，读 translate、rotate、user_to_device 和 distance 函数契约 | 追加局部变换、对点进行设备坐标探测 | Cairo 同时提供逆变换、向量查询与完整绘图后端 |
-| [FreeType Tutorial II §2b–c、§5b](https://freetype.org/freetype2/docs/tutorial/step2.html)，读变换副本与边界计算示例 | 同一片段以不同位置和方向实例化 | FreeType 能读取真实轮廓并区分控制盒与精确边界；此版本提供设备路径段 |
+| [Cairo Transformations](https://www.cairographics.org/manual/cairo-Transformations.html)，读 translate、rotate、user_to_device 和 distance 函数契约 | 追加局部变换、对点双向探测，奇异时给出原像集合 | Cairo 另有向量空间查询与完整绘图后端 |
+| [FreeType Tutorial II §2b–c、§5b](https://freetype.org/freetype2/docs/tutorial/step2.html)，读变换副本与边界计算示例 | 同一片段多次实例化，对照控制盒与含曲线内部极值的几何盒 | FreeType 提供字体的度量、定点精度与像素对齐 |
 | [W3C SVG 2 §9.3](https://www.w3.org/TR/SVG2/paths.html#PathData)，读路径、子路径和 Bézier 定义 | 导出 M/L/Q/C/Z，原样保留曲线和孔洞；Inkscape 1.4 实际打开并栅格化样例 | SVG 还支持更多命令、样式和绘制语义 |
 
 ## 交付与验证
@@ -66,5 +81,5 @@ python verify.py
 实现、六瓣印花和坐标样例均为本项目原创。项目采用 MIT 许可证。运行时只需 Python；可选的 V0 对照需 fontTools，重新渲染展示图需 Inkscape。工具并未随项目分发。
 
 - [输入样例](examples/iris.tstk)、[可编辑 SVG](examples/iris.svg)、[完整轨迹](examples/iris.trace.json)。
-- [迭代与验收](evidence/stages.md)、[端到端与回归原始输出](evidence/v1.txt)、[矩阵原型对照](evidence/v0.txt)、[本机编译计时](evidence/performance-v1.txt)。
-- 确定性复验使用 `python verify.py`，比较两个真实输入的编译和重播、固定导出、手推坐标、层级恢复和错误处理。附带的矩阵原型可用 `python -m evidence.v0_probe` 重跑。
+- [迭代与验收](evidence/stages.md)、[V3 端到端与回归原始输出](evidence/v3.txt)、[逆探针样例](evidence/v2.txt)、[255 条独立实现数值对照](evidence/bounds-oracle.csv)、[矩阵原型对照](evidence/v0.txt)、[本机编译计时](evidence/performance-v1.txt)。
+- 确定性复验使用 `python verify.py`，比较两个真实输入的编译和重播、固定导出、手推坐标、层级恢复和错误处理。附带的矩阵原型可用 `python -m evidence.v0_probe` 重跑。安装 fontTools 4.61.1 后运行 `python -m evidence.bounds_oracle` 可输出完整逐轮廓对照 CSV。

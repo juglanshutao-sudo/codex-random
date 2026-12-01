@@ -37,5 +37,15 @@ if __name__ == "__main__":
     matches(cli("run", "examples/order.tstk","--format","paths"), "examples/order.paths.json")
     matches(cli("replay","examples/order.trace.json","--format","steps"), "evidence/order.steps")
     matches(cli("explain","examples/order.trace.json","--step","7","--point","10","10"), "evidence/order.probe.json")
+    inverse_trace = cli("run", "examples/inverse.tstk","--format","trace")
+    matches(inverse_trace, "examples/inverse.trace.json")
+    for step, xy, preimage in [(7,["-5","9"],"point"), (14,["-5","11"],"line"),
+                               (14,["-5","10"],"empty"), (17,["-5","9"],"point")]:
+        probe = json.loads(cli("explain","-","--step",str(step),"--device-point",*xy,data=inverse_trace))
+        assert probe["device_probe"]["preimage"] == preimage
+        print("inverse step",step,probe["device_probe"])
+    arch = cli("run","examples/arch.tstk","--format","trace")
+    matches(cli("replay","-","--format","bounds",data=arch),"examples/arch.bounds.json")
+    assert json.loads(cli("replay","-","--step","4","--format","bounds",data=arch))["geometry_box"] is None
     doc = json.loads((ROOT/"examples/iris.trace.json").read_bytes())
     print("iris expanded steps", len(doc["events"]), "max symbol depth", max(len(e["calls"]) for e in doc["events"]))

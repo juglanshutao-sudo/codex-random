@@ -39,3 +39,44 @@ def transform(op, args):
             cos, sin = math.cos(math.radians(angle)), math.sin(math.radians(angle))
         return (cos, sin, -sin, cos, 0, 0)
     return tuple(args)
+
+
+def device_probe(matrix, x, y):
+    """Solve the stored binary-float affine system, including rank-deficient cases."""
+    from fractions import Fraction
+
+    a, b, c, d, e, f = map(Fraction, matrix)
+    u, v = Fraction(x) - e, Fraction(y) - f
+    result = {"device": [x, y]}
+    determinant = a*d - b*c
+
+    def coordinates(values):
+        # Preserve mathematical solutions too large for the input domain or float64.
+        return [float(n) if abs(n) <= LIMIT else str(n) for n in values]
+
+    if determinant:
+        local = ((u*d-c*v)/determinant, (a*v-b*u)/determinant)
+        result.update(rank=2, preimage="point", local=coordinates(local),
+                      local_in_range=all(abs(n) <= LIMIT for n in local))
+        return result
+
+    if not any((a, b, c, d)):
+        result.update(rank=0, preimage="empty" if u or v else "plane",
+                      reason="the transform maps every local point to its translation")
+        return result
+
+    if a*v != b*u or c*v != d*u:
+        result.update(rank=1, preimage="empty",
+                      reason="the device point lies outside the image line")
+        return result
+
+    # Solve a single surviving row. Give the closest point to the local origin
+    # plus the free direction, normalized to keep its largest component at one.
+    h, k, rhs = (a, c, u) if a or c else (b, d, v)
+    squared_length = h*h + k*k
+    scale = max(abs(h), abs(k))
+    result.update(rank=1, preimage="line",
+                  anchor=coordinates((h*rhs/squared_length, k*rhs/squared_length)),
+                  direction=coordinates((-k/scale, h/scale)),
+                  reason="one local direction collapses to zero")
+    return result

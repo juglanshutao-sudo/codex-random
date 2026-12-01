@@ -8,6 +8,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
+from geometry import bounds
 from interpreter import MAX_SOURCE, ProgramError, compile_source, display, explain, number, verified_trace
 
 
@@ -41,6 +42,8 @@ def render(doc, form, step=None):
     if form == "steps":
         return "\n".join(f'{e["step"]:4}  L{e["line"]:<4}  {e["op"]:<10}  stack={e["depth"]}  '
                          f'origin={e["origin"] or "-"}  calls={e["calls"]}' for e in events)
+    if form == "bounds":
+        return json.dumps(bounds(events), ensure_ascii=False, indent=2, allow_nan=False)
     scene = display(events)
     if form == "paths":
         return json.dumps(scene, ensure_ascii=False, indent=2, allow_nan=False)
@@ -87,9 +90,11 @@ def main(argv=None):
         sub.add_argument("-o", "--output", default="-", help="output file (default stdout)")
         if command == "explain":
             sub.add_argument("--step", type=int, required=True)
-            sub.add_argument("--point", type=number, nargs=2, metavar=("X","Y"))
+            probes = sub.add_mutually_exclusive_group()
+            probes.add_argument("--point", type=number, nargs=2, metavar=("X","Y"), help="local to device")
+            probes.add_argument("--device-point", type=number, nargs=2, metavar=("X","Y"), help="device to local, including singular preimages")
         else:
-            formats = ["svg", "paths", "steps"]
+            formats = ["svg", "paths", "steps", "bounds"]
             if command == "run":
                 formats.append("trace")
             else:
@@ -104,7 +109,7 @@ def main(argv=None):
         if opts.command == "explain":
             if not 1 <= opts.step <= len(doc["events"]):
                 raise ProgramError(f"step must be in 1..{len(doc['events'])}")
-            value = json.dumps(explain(doc["events"], opts.step, opts.point), ensure_ascii=False, indent=2)
+            value = json.dumps(explain(doc["events"], opts.step, opts.point, opts.device_point), ensure_ascii=False, indent=2)
         else:
             value = render(doc, opts.format, getattr(opts, "step", None))
         write_output(value, opts.output, opts.input)
