@@ -35,6 +35,19 @@ With N observed tokens, a known word has weight count/(N+1). An unseen one-code-
 
 A second recurrence sums the weights of **all** legal paths through the same lattice in log space. Each reported share is a path weight divided by that total. Increasing k reveals more paths without inflating the share of an individual path. The unknown class scores all unseen single characters equally. Shares describe this model's preference for a fixed spelling. Their relationship to a human's intended meaning has not been calibrated. A novel name can get split into many tokens even when the decoder appears certain.
 
+## Find boundaries worth reviewing
+
+```sh
+python3 reed.py review evidence/workshop.model.json data/review-list.txt --limit 4
+python3 reed.py inspect evidence/workshop.model.json sealamp --boundaries -k 2
+```
+
+Supply one unspaced spelling per line. The queue ranks each spelling by the binary entropy of its most disputed interior cut. Zero bits means the model's paths agree. One bit means half the mass places a cut there. Line numbers point back to the input. `--json` retains the raw spelling and numeric shares. For a one-character spelling the focus is null. The unknown-character column counts fallback tokens in the leading path, including those in spellings where entropy is low.
+
+For **sealamp**, 45.958% of the mass places a cut after **sea**, so the queue shows offset 3. A forward pass sums all paths to each offset. Multiplying this prefix mass by the suffix mass and dividing by the total spelling mass gives the cut share, independent of the number of displayed paths. The two neighboring positions can both be boundaries in one path. Review the competing splits before recording a correction using the command above. [Queue output](evidence/review-queue.txt) · [Full boundary table](evidence/ambiguity.txt)
+
+On the 387 held-out book lines, the 25 highest-priority lines contained 22 actual segmentation errors. Reviewing the first 25 in file order encountered 16. The highlighted cut itself disagreed with the original spacing in 13 of the 25 priority lines. This is one retrospective comparison on a single text with a review budget of 25. Reproduce it with `python3 evidence/check_queue.py`. [Observed counts](evidence/queue-heldout.txt)
+
 ## Held-out evaluation
 
 ```sh
@@ -62,4 +75,4 @@ A developer described roughly a thousand concatenated labels whose case and punc
 | WordSegment | Distributes curated lowercase unigram and bigram frequency data and offers a batch command | A supplied corpus defines vocabulary and preserves its exact spelling. [Project](https://github.com/grantjenks/python-wordsegment) |
 | WordNinja | Supports custom gzipped lists ordered by frequency and returns a split | Train directly on spaced observations and carry an auditable, replayable correction history. [Project](https://github.com/keredson/wordninja) |
 
-[Stage notes](STAGES.md) · [V1 verification transcript](evidence/v1-validation.txt) · [Artifact digests](evidence/v1-sha256.txt)
+[Stage notes](STAGES.md) · [Final verification transcript](evidence/v3-validation.txt) · [Final artifact digests](evidence/v3-sha256.txt)

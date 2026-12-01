@@ -1,0 +1,55 @@
++ export PYTHONDONTWRITEBYTECODE=1
++ PYTHONDONTWRITEBYTECODE=1
++ python3 --version
+Python 3.12.14
++ python3 -m unittest discover -s tests -v
+test_cli (test_reed.LatticeTests.test_cli) ... ok
+test_corrections_are_replayable_and_idempotent (test_reed.LatticeTests.test_corrections_are_replayable_and_idempotent) ... ok
+test_evaluation_identifies_model_even_when_predictions_match (test_reed.LatticeTests.test_evaluation_identifies_model_even_when_predictions_match) ... ok
+test_every_cut_oracle (test_reed.LatticeTests.test_every_cut_oracle) ... ok
+test_invalid_inputs (test_reed.LatticeTests.test_invalid_inputs) ... ok
+test_metrics_by_hand (test_reed.LatticeTests.test_metrics_by_hand) ... ok
+test_unknown_and_unicode (test_reed.LatticeTests.test_unknown_and_unicode) ... ok
+test_all_marginals_match_independent_rational_sum (test_review.BoundaryReviewTests.test_all_marginals_match_independent_rational_sum) ... ok
+test_queue_priority_and_empty (test_review.BoundaryReviewTests.test_queue_priority_and_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.163s
+
+OK
++ python3 reed.py review evidence/workshop.model.json data/review-list.txt --limit 4
+Reviewing 4 of 6 spellings
+ line   offset   cut share    entropy   unknown   best split
+    3        3    45.958%    0.995b         0   seal amp
+    2        1    11.776%    0.523b         0   lamp
+    4        1     0.148%    0.016b         0   sea shanty
+    6        5     0.111%    0.012b         0   tube amp
+Offsets count Unicode code points from the start. Entropy measures disagreement among model paths.
++ python3 reed.py inspect evidence/workshop.model.json sealamp -k 2 --boundaries
+Input  sealamp     Count denominator  15
+
+ 1. seal amp    log score -3.33666    share 53.982%
+    [0,4)  'seal'             lexical       count     2   -2.01490
+    [4,7)  'amp'              lexical       count     4   -1.32176
+
+ 2. sea lamp    log score -3.62434    share 40.486%
+    [0,3)  'sea'              lexical       count     3   -1.60944
+    [3,7)  'lamp'             lexical       count     2   -2.01490
+
+Remaining model share  5.532%
+Shares normalize over every legal split under this unigram model. Human correctness is uncalibrated.
+
+  offset   cut share   entropy (bits)
+       1     0.068%    0.0081
+       2     0.068%    0.0081
+       3    45.958%    0.9953
+       4    59.454%    0.9741
+       5     0.066%    0.0079
+       6     0.066%    0.0079
++ python3 evidence/check_queue.py
+entropy first 25: 22/25 lines need edits; 13/25 highlighted cuts disagree with gold.
+file first 25: 16/25 lines need edits; 3/25 highlighted cuts disagree with gold.
+all: 228/387 lines need edits; 52/387 highlighted cuts disagree with gold.
++ cmp evidence/corrected.model.json evidence/replayed.model.json
++ python3 reed.py evaluate evidence/alice.model.json data/heldout.txt -k 3
++ cmp - evidence/heldout.json
