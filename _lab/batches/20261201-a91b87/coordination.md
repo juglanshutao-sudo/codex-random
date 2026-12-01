@@ -5,3 +5,7 @@
 本批登记事务 63f27772ad4149f9a7a57f8339f032c5；基线 15bf115d05566c5fac4233ae74b35d79c1280163，远端提交 de5bb92c65d7f569d4ace66361596e8025c6cbd0。回读远端、列出 P01—P16 并比对 16 份 JSON 全文，一致。首轮登记序号 417—432。项目变动按新的事件序号记录。
 
 [共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-a91b87)
+
+## 登记后的交叉复核
+
+P07 由 /root/p03 对照较早的 shapeledger，确认两者交付有实质区别。P07 从仅存的 SHP 重建可部署的二进制索引，要求 OGR 随机读取、失败保护和原文件不变。P14 由 /root/p04 对照先登记项目 delta-choir，确认两者均使用带重数的双侧联接差量与事务快照。原序号 430 已归档为 replaced；新题弱键堆实验机在最新登记上取得序号 593，复核提交 65b26c1eea4dfba07276fd4fc93ad1bd94adecd2。研究对象改为弱键及条件可达性的最小不动点，须以单遍错误与不可达强环作反例。

@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P06",
+  "slot": "P06",
+  "title": "光盘路径双账",
+  "owner": "/root/p06",
+  "category": "C",
+  "purpose": "归档人员核对 ISO 9660 文件系统的目录可达性",
+  "main_user_action": "交叉读取主卷路径表和根目录记录并按层级定位分歧",
+  "core_mechanism": "按逻辑块与父序号解码大小端路径表并交叉核对目录项",
+  "inputs_outputs": "只读 ISO 镜像 → 目录树、交叉核对和定位报告",
+  "project_path": "disc-pathbook--a91b87--p06",
+  "claim_event_id": "20261201-a91b87-P06-1",
+  "schema_version": 1,
+  "version": "registration",
+  "status": "已登记",
+  "research": false,
+  "keywords": [
+    "光盘路径双账",
+    "C"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P06.json"
+}

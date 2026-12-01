@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P02",
+  "slot": "P02",
+  "title": "回卷水表反演",
+  "owner": "/root/p02",
+  "category": "F",
+  "purpose": "计量研究者判断累计读数间是否可能跨过多个表盘回卷",
+  "main_user_action": "改变采样间隔、表盘模数与最大流量，核验全部可能的用量",
+  "core_mechanism": "模约束与物理速率上界枚举可行增量，比较默认单回卷解的可辨识区间",
+  "inputs_outputs": "带缺口的模读数与流量上限 → 可行集合和点估计失败率",
+  "project_path": "rollover-gauge--a91b87--p02",
+  "claim_event_id": "20261201-a91b87-P02-1",
+  "schema_version": 1,
+  "version": "registration",
+  "status": "已登记",
+  "research": true,
+  "keywords": [
+    "回卷水表反演",
+    "F"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P02.json"
+}

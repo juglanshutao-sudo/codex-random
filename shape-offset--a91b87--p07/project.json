@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P07",
+  "slot": "P07",
+  "title": "地物索引修复台",
+  "owner": "/root/p07",
+  "category": "C",
+  "purpose": "GIS 人员修复缺失或不一致的 SHX",
+  "main_user_action": "检查 SHP 记录并重建配对索引",
+  "core_mechanism": "以大端 16 位字偏移走查记录、核对 100 字节混合端序首部",
+  "inputs_outputs": "SHP 与可选 SHX → 索引文件与定位报告",
+  "project_path": "shape-offset--a91b87--p07",
+  "claim_event_id": "20261201-a91b87-P07-1",
+  "schema_version": 1,
+  "version": "registration",
+  "status": "已登记",
+  "research": false,
+  "keywords": [
+    "地物索引修复台",
+    "C"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P07.json"
+}

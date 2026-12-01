@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-a91b87",
+  "project_id": "20261201-a91b87-P15",
+  "slot": "P15",
+  "title": "缺文补字台",
+  "owner": "/root/p15",
+  "category": "E",
+  "purpose": "创作者用自己的语料为定长文字缺口生成可选择的补字",
+  "main_user_action": "训练正反向字符模型，按两侧上下文排序并接受或更改建议",
+  "core_mechanism": "平滑字符 n-gram 与受约束的双向候选评分，提供候选来源与相对分数",
+  "inputs_outputs": "自有语料与含缺口的文本 → 模型、留出评估与可编辑复原稿",
+  "project_path": "lacuna-type--a91b87--p15",
+  "claim_event_id": "20261201-a91b87-P15-1",
+  "schema_version": 1,
+  "version": "registration",
+  "status": "已登记",
+  "research": false,
+  "keywords": [
+    "缺文补字台",
+    "E"
+  ],
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P15.json"
+}
