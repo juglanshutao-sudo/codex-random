@@ -20,7 +20,7 @@ def svg_report(report, out):
     height = 148 + len(notes) * 25
     def x(t):
         return 175 + 615 * t / max(1, final_ms)
-    print(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {height}" width="1000" height="{height}">', file=out)
+    print(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 {height}" width="1050" height="{height}">', file=out)
     print('''<title>Pedal Ledger — MIDI release timeline</title>
 <desc>Blue lines show keys held, orange lines show pedal tails. A question mark marks an unresolved endpoint.</desc>
 <style>text{font:13px monospace;fill:#112938}.title{font:bold 25px sans-serif}.sub{font:15px sans-serif}</style>
@@ -36,11 +36,11 @@ def svg_report(report, out):
         a = x(events[n["onset"]]["ms"])
         b = x(events[n["release"]]["ms"] if n["release"] else final_ms)
         c = x(events[n["end"]]["ms"] if n["end"] else final_ms)
-        print(f'<g><title>{escape(str(dict((k,n[k]) for k in ("onset","release","pedal","end"))))}</title>'
+        print(f'<g><title>{escape(str(dict((k,n[k]) for k in ("onset","release","pedal","end","alternate"))))}</title>'
               f'<text x="26" y="{y+4}">#{n["id"]} P{n["port"]}/C{n["channel"]} N{n["pitch"]}</text>'
               f'<path d="M{a:.2f} {y}H{b:.2f}" stroke="#1a6582" stroke-width="7"/>'
               f'<path d="M{b:.2f} {y}H{c:.2f}" stroke="#b45a19" stroke-width="7"/>'
-              f'<text x="806" y="{y+4}">{n["end"] or "?"} {n["end_reason"]}</text></g>', file=out)
+              f'<text x="806" y="{y+4}">{n["end"] or "?"} {n["end_reason"]}{" *" if n["alternate"] else ""}</text></g>', file=out)
     print('</svg>', file=out)
 
 
@@ -49,9 +49,14 @@ def write(report, fmt, out):
         json.dump(report, out, indent=2)
         print(file=out)
     elif fmt == "csv":
-        writer = csv.DictWriter(out, FIELDS, extrasaction="ignore", lineterminator="\n")
+        alt_fields = ("alt_end", "alt_key_ms", "alt_sounding_ms", "alt_end_reason")
+        writer = csv.DictWriter(out, (*FIELDS, "order_sensitive", *alt_fields),
+                                extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
-        writer.writerows(report["notes"])
+        for row in report["notes"]:
+            alternate = row["alternate"] or {}
+            other = {k: alternate.get(k[4:]) for k in alt_fields}
+            writer.writerow({**row, **other, "order_sensitive": bool(alternate)})
     elif fmt == "svg":
         svg_report(report, out)
     else:
@@ -63,6 +68,10 @@ def write(report, fmt, out):
             refs = " / ".join(n[k] or "—" for k in ("onset","release","pedal","end"))
             print(f'{n["id"]:3} {n["port"]:3}/{n["channel"]:<2} {n["pitch"]:4} {ms("key_ms"):10}'
                   f' {ms("sounding_ms"):10} {ms("tail_ms"):9}   {refs} [{n["end_reason"]}]', file=out)
+            if n["alternate"]:
+                alt = n["alternate"]
+                print(f'    ↳ reverse track order: key={alt["key_ms"]} ms, sounding={alt["sounding_ms"]} ms, '
+                      f'end={alt["end"]} [{alt["end_reason"]}]', file=out)
         for w in report["warnings"]:
             print("! " + " ".join(f"{k}={v}" for k,v in w.items()), file=out)
 

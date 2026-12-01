@@ -33,5 +33,11 @@ STUDY = [
     [(0, "913034"), (600, "813020"), (960, "913730"), (1320, "813720"), (1680, "ff2f00")],
 ]
 
+BOUNDARY = [
+    [(0, "903c50"), (240, "803c20"), (480, "ff2f00")],
+    [(240, "b04040"), (480, "403f"), (480, "ff2f00")],
+]
+
 if __name__ == "__main__":
     Path(__file__).with_name("study.mid").write_bytes(make_midi(STUDY))
+    Path(__file__).with_name("boundary.mid").write_bytes(make_midi(BOUNDARY))

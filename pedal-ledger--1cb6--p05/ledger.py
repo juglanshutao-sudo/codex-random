@@ -36,8 +36,12 @@ def cross_track_ties(events):
             # simultaneous attack in isolation cannot change a pedal capture.
             if pedals and releases and len({e.track for e in pedals + releases}) > 1:
                 add("pedal_and_release", [e for e in items if e.kind in ("cc", "off")])
-            if len({e.data[1] >= 64 for e in pedals}) > 1:
+            if pedals:
                 add("pedal_state_order", pedals)
+            pedal_up = [e for e in pedals if e.data[1] < 64]
+            attacks = [e for e in items if e.kind == "on"]
+            if pedal_up and attacks:
+                add("pedal_up_and_attack", [e for e in items if e.kind == "on" or (e.kind == "cc" and e.data[1] < 64)])
             by_pitch = defaultdict(list)
             for e in items:
                 if e.kind in ("on", "off"):
@@ -50,6 +54,20 @@ def cross_track_ties(events):
 def analyze(blob):
     form, ppqn, count, events = parse(blob)
     ties = cross_track_ties(events)
+    result = build_report(events, form, ppqn, count, ties, sha256(blob).hexdigest())
+    result["alternate_order"] = "tick, descending track, in-track event"
+    if ties:
+        alternate_events = sorted(events, key=lambda e: (e.tick, -e.track, e.index))
+        alternate = build_report(alternate_events, form, ppqn, count, [], result["sha256"])
+        by_onset = {n["onset"]: n for n in alternate["notes"]}
+    fields = ("release", "pedal", "end", "end_reason", "pairing", "key_ms", "sounding_ms", "tail_ms", "observed_ms")
+    for n in result["notes"]:
+        different = ties and any(n[k] != by_onset[n["onset"]][k] for k in fields)
+        n["alternate"] = {k: by_onset[n["onset"]][k] for k in fields} if different else None
+    return result
+
+
+def build_report(events, form, ppqn, count, ties, digest):
     rows, warnings, sources, tempos = [], ties.copy(), {}, []
     keys = defaultdict(deque)
     tails = defaultdict(dict)
@@ -136,7 +154,7 @@ def analyze(blob):
         if end is None:
             warn("open_at_eof", row["onset"], note_id=row["id"],
                  waiting_for="key_up" if release is None else "pedal_up_or_restrike")
-    return dict(schema=2, order="tick, ascending track, in-track event", sha256=sha256(blob).hexdigest(), format=form, ppqn=ppqn,
+    return dict(schema=2, order="tick, ascending track, in-track event", sha256=digest, format=form, ppqn=ppqn,
                 tracks=count, eof_tick=last_tick, eof_events=endings,
                 default_us_per_quarter=500000, tempos=tempos, notes=rows, warnings=warnings,
                 events=sources)

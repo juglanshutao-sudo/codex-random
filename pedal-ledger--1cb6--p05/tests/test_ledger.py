@@ -97,6 +97,7 @@ class LedgerTest(unittest.TestCase):
         first = report(notes, pedal, ppqn=480)
         second = report(pedal, notes, ppqn=480)
         self.assertEqual([r["notes"][0]["sounding_ms"] for r in (first,second)], [250,500])
+        self.assertEqual([r["notes"][0]["alternate"]["sounding_ms"] for r in (first,second)], [500,250])
         for r in (first,second):
             issue = next(w for w in r["warnings"] if w["code"] == "cross_track_tie")
             self.assertEqual((issue["reason"], issue["tick"]), ("pedal_and_release", 240))

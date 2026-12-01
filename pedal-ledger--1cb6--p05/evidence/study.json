@@ -1,5 +1,6 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "order": "tick, ascending track, in-track event",
   "sha256": "e005469d9391e0d987aed2402279447fffcd0dc2c502845085bd9f66dd7c179b",
   "format": 1,
   "ppqn": 480,
@@ -40,7 +41,8 @@
       "key_ms": 250.0,
       "sounding_ms": 375.0,
       "tail_ms": 125.0,
-      "observed_ms": 375.0
+      "observed_ms": 375.0,
+      "alternate": null
     },
     {
       "id": 2,
@@ -57,7 +59,8 @@
       "key_ms": 750.0,
       "sounding_ms": 750.0,
       "tail_ms": 0.0,
-      "observed_ms": 750.0
+      "observed_ms": 750.0,
+      "alternate": null
     },
     {
       "id": 3,
@@ -74,7 +77,8 @@
       "key_ms": 187.5,
       "sounding_ms": 1125.0,
       "tail_ms": 937.5,
-      "observed_ms": 1125.0
+      "observed_ms": 1125.0,
+      "alternate": null
     },
     {
       "id": 4,
@@ -91,7 +95,8 @@
       "key_ms": 375.0,
       "sounding_ms": 875.0,
       "tail_ms": 500.0,
-      "observed_ms": 875.0
+      "observed_ms": 875.0,
+      "alternate": null
     },
     {
       "id": 5,
@@ -108,7 +113,8 @@
       "key_ms": 500.0,
       "sounding_ms": 500.0,
       "tail_ms": 0.0,
-      "observed_ms": 500.0
+      "observed_ms": 500.0,
+      "alternate": null
     },
     {
       "id": 6,
@@ -125,7 +131,8 @@
       "key_ms": 750.0,
       "sounding_ms": 750.0,
       "tail_ms": 0.0,
-      "observed_ms": 750.0
+      "observed_ms": 750.0,
+      "alternate": null
     },
     {
       "id": 7,
@@ -142,7 +149,8 @@
       "key_ms": 625.0,
       "sounding_ms": null,
       "tail_ms": null,
-      "observed_ms": 1000.0
+      "observed_ms": 1000.0,
+      "alternate": null
     }
   ],
   "warnings": [
@@ -470,5 +478,6 @@
       "kind": "eot",
       "data": []
     }
-  }
+  },
+  "alternate_order": "tick, descending track, in-track event"
 }
