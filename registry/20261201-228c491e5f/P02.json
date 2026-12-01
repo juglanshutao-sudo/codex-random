@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-228c491e5f",
+  "slot": "P02",
+  "project_id": "20261201-228c491e5f-P02",
+  "owner": "20261201-228c491e5f/P02-lead",
+  "claim_event_id": "20261201-228c491e5f/P02/1",
+  "transaction_id": "8701ad1c-7401-4a02-b18b-690161cd11f7",
+  "attempt_id": "8701ad1c-7401-4a02-b18b-690161cd11f7",
+  "claim_sequence": 899,
+  "based_on_coordination_commit": "0f285c747d33b37442aca3c6fc85f2332fab63f2",
+  "category": "F",
+  "name": "catenary-bias",
+  "purpose": "结构工程学习者用垂跨测量反推索的水平张力",
+  "main_user_action": "结构工程学习者用垂跨测量反推索的水平张力",
+  "core_mechanism": "悬链线解析真值与小垂度抛物模型的误差随垂跨比改变",
+  "inputs_outputs": "跨度自重垂度→张力和误差曲线",
+  "distinct_from_related_projects": [
+    "注册项目8c7d55fa/P16从不等高锚点和已知链长反解索形，本研究用垂跨比量化近似水平张力反演偏差与仪器分辨率阈值"
+  ],
+  "project_path": "catenary-bias--228c491e5f--p02",
+  "work_branch": "batch/20261201-228c491e5f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:42.031141+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发核心验证，远端接纳后生效"
+}

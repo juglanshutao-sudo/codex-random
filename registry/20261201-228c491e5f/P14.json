@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-228c491e5f",
+  "slot": "P14",
+  "project_id": "20261201-228c491e5f-P14",
+  "owner": "20261201-228c491e5f/P14-lead",
+  "claim_event_id": "20261201-228c491e5f/P14/1",
+  "transaction_id": "8701ad1c-7401-4a02-b18b-690161cd11f7",
+  "attempt_id": "8701ad1c-7401-4a02-b18b-690161cd11f7",
+  "claim_sequence": 911,
+  "based_on_coordination_commit": "0f285c747d33b37442aca3c6fc85f2332fab63f2",
+  "category": "C",
+  "name": "roll-inspect",
+  "purpose": "纺织收货员逐卷定位疵点并复核验收",
+  "main_user_action": "纺织收货员逐卷定位疵点并复核验收",
+  "core_mechanism": "按实际幅宽长度归一化四分制疵点记录、合并逐卷和批次验收",
+  "inputs_outputs": "卷尺码及疵点坐标长度→可定位检查表、面积加权分数与签收报告",
+  "distinct_from_related_projects": [
+    "不同于织机图样设计和纱线修补"
+  ],
+  "project_path": "roll-inspect--228c491e5f--p14",
+  "work_branch": "batch/20261201-228c491e5f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:42.032995+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发核心验证，远端接纳后生效"
+}

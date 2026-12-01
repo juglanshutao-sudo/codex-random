@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-228c491e5f",
+  "slot": "P03",
+  "project_id": "20261201-228c491e5f-P03",
+  "owner": "20261201-228c491e5f/P03-lead",
+  "claim_event_id": "20261201-228c491e5f/P03/1",
+  "transaction_id": "8701ad1c-7401-4a02-b18b-690161cd11f7",
+  "attempt_id": "8701ad1c-7401-4a02-b18b-690161cd11f7",
+  "claim_sequence": 900,
+  "based_on_coordination_commit": "0f285c747d33b37442aca3c6fc85f2332fab63f2",
+  "category": "G",
+  "name": "landmark-detour",
+  "purpose": "寻路研究者测量地标预处理的收益",
+  "main_user_action": "寻路研究者测量地标预处理的收益",
+  "core_mechanism": "在交错缺口墙栅格上对照ALT与曼哈顿启发式并核算摊销查询数",
+  "inputs_outputs": "墙形栅格及配对端点→展开数、路径真值与预处理回收点",
+  "distinct_from_related_projects": [
+    "不同于轨道调度游戏与迷宫生成"
+  ],
+  "project_path": "landmark-detour--228c491e5f--p03",
+  "work_branch": "batch/20261201-228c491e5f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:39:42.031354+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发核心验证，远端接纳后生效"
+}
