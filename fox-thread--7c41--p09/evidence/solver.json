@@ -1,0 +1,94 @@
+{
+  "reference": "Boundary propagation + independent backward arc tracing",
+  "signedBraidCases": 374,
+  "trefoil": {
+    "all": 9,
+    "trivial": 3,
+    "nontrivial": 6
+  },
+  "contradictoryClueSolutions": 0,
+  "plates": [
+    {
+      "plate": "The trefoil",
+      "crossings": 3,
+      "arcs": 3,
+      "unclued": 6,
+      "unique": 1,
+      "withoutEachClue": [
+        4,
+        2
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "plate": "The long loop",
+      "crossings": 4,
+      "arcs": 4,
+      "unclued": 6,
+      "unique": 1,
+      "withoutEachClue": [
+        4,
+        2
+      ],
+      "solution": [
+        0,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "plate": "Mirror splice",
+      "crossings": 6,
+      "arcs": 6,
+      "unclued": 24,
+      "unique": 1,
+      "withoutEachClue": [
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "solution": [
+        0,
+        2,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "plate": "The ninefold",
+      "crossings": 9,
+      "arcs": 9,
+      "unclued": 78,
+      "unique": 1,
+      "withoutEachClue": [
+        6,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "solution": [
+        0,
+        2,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
