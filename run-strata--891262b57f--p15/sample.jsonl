@@ -1,0 +1,13 @@
+{"op":"put","key":"alpha","value":"old"}
+{"op":"put","key":"theta","value":"stable"}
+{"op":"flush"}
+{"op":"delete","key":"alpha"}
+{"op":"put","key":"omega","value":"v1"}
+{"op":"flush"}
+{"op":"put","key":"beta","value":"new"}
+{"op":"put","key":"omega","value":"v2"}
+{"op":"flush"}
+{"op":"compact","count":2}
+{"op":"get","key":"alpha"}
+{"op":"scan","start":"beta","end":"theta"}
+{"op":"inspect"}
