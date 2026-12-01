@@ -43,6 +43,25 @@ class Workflow(unittest.TestCase):
         self.assertEqual([float(r['actual_s']) for r in rows], [2,4,8,16])
         self.assertEqual([float(r['delta_s']) for r in rows], [0]*4)
 
+    def test_bound_journal_matches_paper_and_rejects_another_plan(self):
+        self.plan()
+        self.cli('journal', 'p.json', '--out', 'bound.csv')
+        log = self.cwd/'bound.csv'
+        token = log.read_text().splitlines()[0].split(',')[1]
+        self.cli('card','p.json','--out','card.svg')
+        self.assertIn(token,(self.cwd/'card.svg').read_text())
+        log.write_text(log.read_text() + '2,0\n')
+        self.cli('audit', 'p.json', 'bound.csv', '--csv')
+        self.plan('--bands','7','--out','other.json')
+        self.assertIn('plan ID mismatch',self.cli('audit','other.json','bound.csv',code=2).stderr)
+
+    def test_legacy_journal_indicates_unconfirmed_plan(self):
+        self.plan()
+        self.journal('2,0\n')
+        result = self.cli('audit','p.json','run.csv','--csv')
+        self.assertIn('unconfirmed',result.stderr)
+        self.assertEqual(len(list(csv.DictReader(io.StringIO(result.stdout)))),4)
+
     def test_wrong_order_and_extra_burst(self):
         self.plan()
         self.journal('2,0\n2,3\n4,2\n8,1\n0.125,2\n')
