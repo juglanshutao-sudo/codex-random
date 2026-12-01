@@ -15,6 +15,7 @@ SCORES = tuple((i + 0.5) / 41 for i in range(41))
 SCENARIOS = ("stable", "tail_shift", "concept_shift", "calibrated", "folded")
 METHODS = ("identity", "bins", "pav")
 EPS = 0.01
+MIN_INTERVAL_REPEATS = 30
 
 
 def law(scenario, target):
@@ -104,10 +105,11 @@ def csv_write(path, rows):
         writer.writerows(rows)
 
 
-def simulate(out, sizes, seeds, test_size):
+def simulate(out, sizes, seeds, test_size, seed_start=0):
     """Emit grouped raw counts, paired measurements and replicate-level contrasts."""
     out.mkdir(parents=True, exist_ok=False)
-    run = {"schema": 1, "seeds": list(range(seeds)), "fit_sizes": sizes,
+    seed_ids = range(seed_start, seed_start + seeds)
+    run = {"schema": 1, "seeds": list(seed_ids), "fit_sizes": sizes,
            "test_size": test_size, "scenarios": SCENARIOS, "log_clip": EPS,
            "fixed_width_bins": 8, "grid_points": len(SCORES)}
     (out/"design.json").write_text(json.dumps(run, indent=2)+"\n", encoding="utf-8")
@@ -116,7 +118,7 @@ def simulate(out, sizes, seeds, test_size):
         mass, truth = law(scene, True)
         for size in sizes:
             pairs = {}
-            for seed in range(seeds):
+            for seed in seed_ids:
                 n,h = tally(observations(scene, size, seed, "fit"))
                 tn,th = tally(observations(scene, test_size, seed, "test"))
                 key = {"scenario": scene, "n_fit": size, "seed": seed}
@@ -136,7 +138,8 @@ def simulate(out, sizes, seeds, test_size):
                 se = statistics.stdev(values)/math.sqrt(seeds)
                 contrasts.append({"scenario":scene, "n_fit":size, "method": method,
                                   "baseline":base, "metric":metric, "delta":mean, "mcse":se,
-                                  "lo":mean-1.96*se, "hi":mean+1.96*se,
+                                  "lo":mean-1.96*se if seeds >= MIN_INTERVAL_REPEATS else None,
+                                  "hi":mean+1.96*se if seeds >= MIN_INTERVAL_REPEATS else None,
                                   "win_seeds":sum(v < 0 for v in values)})
     csv_write(out/"groups.csv", groups)
     csv_write(out/"trials.csv", trials)
@@ -151,6 +154,7 @@ def main():
     run.add_argument("--out", type=Path, required=True)
     run.add_argument("--sizes", type=int, nargs="+", default=[32,1024])
     run.add_argument("--seeds", type=int, default=32)
+    run.add_argument("--seed-start", type=int, default=0, help="first simulation seed (inclusive)")
     run.add_argument("--test-size", type=int, default=2048)
     sample = subs.add_parser("sample", help="replay exactly one labeled stream as CSV")
     sample.add_argument("scenario", choices=SCENARIOS)
@@ -170,16 +174,20 @@ def main():
         parser.error("fit sizes must be distinct positive integers")
     if args.seeds < 2 or args.test_size < 1:
         parser.error("at least two seeds and a positive test size are required")
+    if args.seed_start < 0:
+        parser.error("first seed must be nonnegative")
     try:
-        rows = simulate(args.out,args.sizes,args.seeds,args.test_size)
+        rows = simulate(args.out,args.sizes,args.seeds,args.test_size,args.seed_start)
     except FileExistsError:
         parser.error("output path already exists; choose a fresh directory")
     print("Paired target Brier regret difference (PAV minus identity)")
-    print("scenario        fit     mean delta     MC 95% interval")
+    print("scenario        fit     mean delta     approximate 95% MC interval")
     for row in rows:
         if (row["method"],row["baseline"],row["metric"]) == ("pav","identity","regret"):
-            print(f'{row["scenario"]:14s} {row["n_fit"]:4d} {row["delta"]:+13.6f}  '
-                  f'[{row["lo"]:+.6f}, {row["hi"]:+.6f}]')
+            interval = "insufficient repeats for normal approximation"
+            if row["lo"] is not None:
+                interval = f'[{row["lo"]:+.6f}, {row["hi"]:+.6f}]'
+            print(f'{row["scenario"]:14s} {row["n_fit"]:4d} {row["delta"]:+13.6f}  {interval}')
 
 
 if __name__ == "__main__":
