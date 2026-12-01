@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P15",
+  "slot": "P15",
+  "title": "水阶庭园",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-8fd9f3ac07-P15-01",
+  "claim_sequence": 111,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "玩家规划水闸顺序以有限的蓄量灌满不同梯田",
+  "main_user_action": "玩家规划水闸顺序以有限的蓄量灌满不同梯田",
+  "core_mechanism": "有向闸门一次均衡与限步状态搜索",
+  "inputs_outputs": "关卡、开闸序列 → 水量局面与回放",
+  "distinct_from_related_projects": [
+    "分水岭改变地形，铁路切换路线，此处消耗有限液量解目标容积"
+  ],
+  "project_path": "lockgarden--8fd9--p15",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.389307+00:00"
+}

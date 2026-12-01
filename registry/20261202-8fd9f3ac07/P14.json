@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P14",
+  "slot": "P14",
+  "title": "后缀书架",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-8fd9f3ac07-P14-01",
+  "claim_sequence": 110,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "索引学习者对静态文本建压缩检索索引并定位子串",
+  "main_user_action": "索引学习者对静态文本建压缩检索索引并定位子串",
+  "core_mechanism": "BWT、秩检查点与抽样后缀恢复",
+  "inputs_outputs": "文本与查询 → 可重开索引、计数和位置",
+  "distinct_from_related_projects": [
+    "无既有作品实现后缀索引"
+  ],
+  "project_path": "bwt-shelf--8fd9--p14",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.389226+00:00"
+}

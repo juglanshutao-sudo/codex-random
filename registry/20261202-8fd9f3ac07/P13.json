@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P13",
+  "slot": "P13",
+  "title": "变迁可达簿",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-8fd9f3ac07-P13-01",
+  "claim_sequence": 109,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "离散系统学习者寻找有界 Petri 网的死锁和最短见证",
+  "main_user_action": "离散系统学习者寻找有界 Petri 网的死锁和最短见证",
+  "core_mechanism": "逐步使能判定、可达标识 BFS 与可回放反例",
+  "inputs_outputs": "加权网、初始标识与边界 → 状态图、死锁见证或截断说明",
+  "distinct_from_related_projects": [
+    "另一批 Datalog 派生事实单调增长；这里令牌消耗改变使能状态"
+  ],
+  "project_path": "token-reach--8fd9--p13",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.389154+00:00"
+}

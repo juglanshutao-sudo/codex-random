@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P07",
+  "slot": "P07",
+  "title": "图幅落界",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-8fd9f3ac07-P07-01",
+  "claim_sequence": 103,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "GIS 资料接收员核对扫描栅格的落位和反算像素",
+  "main_user_action": "GIS 资料接收员核对扫描栅格的落位和反算像素",
+  "core_mechanism": "六参 world file 像素中心仿射映射、半格边界和可逆性诊断",
+  "inputs_outputs": "图像尺寸及坐标参数 → 足迹几何、查询位置与诊断",
+  "distinct_from_related_projects": [
+    "他批地图工具没有交付栅格定位及像素中心语义"
+  ],
+  "project_path": "raster-footfall--8fd9--p07",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.388477+00:00"
+}

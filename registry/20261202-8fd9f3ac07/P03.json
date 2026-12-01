@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P03",
+  "slot": "P03",
+  "title": "并路电阻簿",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-8fd9f3ac07-P03-01",
+  "claim_sequence": 99,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "电路学习者测量电阻网中单一路径近似何时失准",
+  "main_user_action": "电路学习者测量电阻网中单一路径近似何时失准",
+  "core_mechanism": "Kirchhoff 节点解、短路程串联近似与删边灵敏度，考察并联分流",
+  "inputs_outputs": "电阻网与端点 → 等效电阻、支路电流及误差与能量证书",
+  "distinct_from_related_projects": [
+    "另批比较热传导单热容；此处研究电阻网络拓扑与多路径近似，无热方程"
+  ],
+  "project_path": "current-weave--8fd9--p03",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.388049+00:00"
+}

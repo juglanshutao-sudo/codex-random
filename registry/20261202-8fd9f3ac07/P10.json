@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P10",
+  "slot": "P10",
+  "title": "断层对弈",
+  "owner": "/root/p10",
+  "claim_event_id": "20261202-8fd9f3ac07-P10-01",
+  "claim_sequence": 106,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "双人或单人棋手选择切口争取最后合法一步",
+  "main_user_action": "双人或单人棋手选择切口争取最后合法一步",
+  "core_mechanism": "分裂棋堆、禁切约束和组合博弈证明性走法",
+  "inputs_outputs": "局面与切口 → 子堆、胜负和完整棋谱",
+  "distinct_from_related_projects": [
+    "不同于天平谜题和铁路最短调度"
+  ],
+  "project_path": "faultline-duel--8fd9--p10",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.388713+00:00"
+}

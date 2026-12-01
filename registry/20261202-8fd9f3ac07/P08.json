@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P08",
+  "slot": "P08",
+  "title": "字模点验",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-8fd9f3ac07-P08-01",
+  "claim_sequence": 104,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "嵌入式显示制作者检查目标界面文案能否由 BDF 字模完整渲染",
+  "main_user_action": "嵌入式显示制作者检查目标界面文案能否由 BDF 字模完整渲染",
+  "core_mechanism": "解析字符编码和位图度量，按真实语料计算缺字、行进宽度与可视裁切",
+  "inputs_outputs": "BDF 与 UTF-8 文案 → 行/字符来源、覆盖报告和点阵校样",
+  "distinct_from_related_projects": [
+    "他批 PO 查格式参数；此处检查实际像素与字形覆盖"
+  ],
+  "project_path": "glyph-ration--8fd9--p08",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.388568+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P06",
+  "slot": "P06",
+  "title": "卷页编目",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-8fd9f3ac07-P06-01",
+  "claim_sequence": 102,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "数字馆藏制作员编排带转录的扫描卷册",
+  "main_user_action": "数字馆藏制作员编排带转录的扫描卷册",
+  "core_mechanism": "映射页序及语言标签至 IIIF Presentation 3 画布与补充标注",
+  "inputs_outputs": "带页尺寸及转录的资产表 → 可核对的标准清单",
+  "distinct_from_related_projects": [
+    "同批次外的 BagIt 交付校验字节；本项目编码展示顺序与阅读语义"
+  ],
+  "project_path": "canvas-folio--8fd9--p06",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.388398+00:00"
+}

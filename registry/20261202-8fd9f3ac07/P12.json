@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P12",
+  "slot": "P12",
+  "title": "轨迹校对台",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-8fd9f3ac07-P12-01",
+  "claim_sequence": 108,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "轨迹研究者从有标签散步记录训练道路匹配器并复核含歧义观测",
+  "main_user_action": "轨迹研究者从有标签散步记录训练道路匹配器并复核含歧义观测",
+  "core_mechanism": "从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练",
+  "inputs_outputs": "小型步道网络、带噪 GPS 轨迹和校正标签 → 带证据的路径与误配报告",
+  "distinct_from_related_projects": [
+    "他批工单分类与 OCR 融合不涉及空间路网和轨迹连续性"
+  ],
+  "project_path": "trail-likelihood--8fd9--p12",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.389055+00:00"
+}

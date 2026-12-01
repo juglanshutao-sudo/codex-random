@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P02",
+  "slot": "P02",
+  "title": "寄存器普查",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-8fd9f3ac07-P02-01",
+  "claim_sequence": 98,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "数据系统研究者估计流中不同元素数",
+  "main_user_action": "数据系统研究者估计流中不同元素数",
+  "core_mechanism": "固定寄存器预算比较原始 HLL 与线性计数修正并测哈希位宽碰撞",
+  "inputs_outputs": "重复元素流和位宽 → 偏差与误差分布",
+  "distinct_from_related_projects": [
+    "另一批估计缓存命中，此处近似去重计数，无淘汰机制"
+  ],
+  "project_path": "sketch-census--8fd9--p02",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.387943+00:00"
+}

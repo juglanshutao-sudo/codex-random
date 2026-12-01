@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P05",
+  "slot": "P05",
+  "title": "字幕断行尺",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-8fd9f3ac07-P05-01",
+  "claim_sequence": 101,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "字幕编辑逐条检查并改排长台词",
+  "main_user_action": "字幕编辑逐条检查并改排长台词",
+  "core_mechanism": "保持所有时间不变，按 Unicode 显示宽度和句法断点做约束换行，并列出超速与无法排入的提示",
+  "inputs_outputs": "WebVTT与显示约束 → 同时间轴字幕、宽度和阅读速率诊断",
+  "distinct_from_related_projects": [
+    "另一批切分时间重排；这里不改时间轴，以原词序进行排版"
+  ],
+  "project_path": "cue-measure--8fd9--p05",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.388227+00:00"
+}

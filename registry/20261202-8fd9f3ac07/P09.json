@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-8fd9f3ac07",
+  "project_id": "20261202-8fd9f3ac07-P09",
+  "slot": "P09",
+  "title": "钟楼谱局",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-8fd9f3ac07-P09-01",
+  "claim_sequence": 105,
+  "transaction_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "attempt_id": "61ae7e55a79c4b9fbf36d77ebc0c47c8",
+  "based_on_coordination_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "purpose": "钟乐编排者把换钟法记号和段落连接成可演奏的谱",
+  "main_user_action": "钟乐编排者把换钟法记号和段落连接成可演奏的谱",
+  "core_mechanism": "place notation 相邻换位、触段编排及重复行真值验证",
+  "inputs_outputs": "钟位数、方法段及触段 → 行列谱、回环证明和 MIDI",
+  "distinct_from_related_projects": [
+    "另批编译乐句逆行移调，此处对钟位排列实施受限交换"
+  ],
+  "project_path": "tower-method--8fd9--p09",
+  "work_branch": "lab/20261202-8fd9f3ac07",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:07:02.388652+00:00"
+}
