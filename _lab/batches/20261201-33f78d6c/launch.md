@@ -15,3 +15,5 @@
 Linux x86-64；可运行 Python、NumPy、SciPy、scikit-learn、Matplotlib、Pillow、Node、GCC、G++、Chromium、Playwright、FFmpeg、Git。初始文件系统约 30 GiB 可用；未发现 Cargo。未申请付费服务或使用实体硬件。网络使用宿主按命令授予的网络权限或已连接 GitHub 工具。界面项目引用 Codex Designer 的 feat/codex-wish-native 提交 `8485e3bc873d5c6395afc0cfbcbae52560ca8ce3`，采用四种方向比较、实际操作截图和独立盲审。[设计分支](https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3)
 
 宿主允许包含主智能体在内共 7 个并发槽。负责人按 P01—P16 分波，各自只写项目目录；评审按实际版本另行派单。实验采用各自定义的基线、精度与失败条件，否定结果也保留。最终状态见批次报告。
+
+默认分支随后已有其他团队发布的共同索引。整合时复用该索引生成器，保留本次对 63 份旧作 README 的[分类及来源校验值](historical_categories.json)。

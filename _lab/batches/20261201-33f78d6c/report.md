@@ -1,6 +1,6 @@
 # 批次 20261201-33f78d6c
 
-独立工作分支为 `lab/20261201-33f78d6c`。[开工与查重记录](launch.md) · [共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-33f78d6c) · [按类别浏览仓库](../../catalog/works.md)
+独立工作分支为 `lab/20261201-33f78d6c`。[开工与查重记录](launch.md) · [共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261201-33f78d6c) · [按类别浏览仓库](../../catalog/README.md)
 
 | 槽位 | 项目 / 源码 | 分类 | 用户操作与机制 | 研发状态 | 证据 |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 | P12 | Interval Choir | C | 按成员及 IANA 时区合并可用区间、扫描人数阈值与连续最短窗口 | 候选已登记，待版本冻结 | — |
 | P13 | Unspool Vm | G | 基于栈式字节码和可撤销日志还原指令前的控制与内存状态 | 候选已登记，待版本冻结 | — |
 | P14 | [Shadow Quorum](../../../shadow-quorum--33f78d6c--p14/README.md) | B | 轮流安放会沿视线投票的棋子、阻隔已占格，结算连通区 | 独立审查中 | [体验](../../../shadow-quorum--33f78d6c--p14/index.html) · [验证](../../../shadow-quorum--33f78d6c--p14/evidence/browser.json) |
-| P15 | Vowel Glass | A | 按时间插值声门激励与多级共振峰参数编译离线声谱 | 候选已登记，待版本冻结 | — |
+| P15 | [Vowel Glass](../../../vowel-glass--33f78d6c--p15/README.md) | A | 按时间插值声门激励与多级共振峰参数编译离线声谱 | 独立审查中 | [体验](../../../vowel-glass--33f78d6c--p15/performance/voice.wav) · [验证](../../../vowel-glass--33f78d6c--p15/evidence/v1.json) |
 | P16 | Quill Sort | G | 限内存生成游程并按多路归并计量 I/O | 候选已登记，待版本冻结 | — |
 
 按远端核对状态计数，已交付 0/16，探索项目 0，具备需求证据的项目 0。
