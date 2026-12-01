@@ -2,6 +2,7 @@
 """Measure one-dimensional interpolation on paired samples and perturbations."""
 import argparse
 import csv
+from decimal import Decimal
 import gzip
 import io
 import json
@@ -74,7 +75,6 @@ def experiment(args, folder):
                             profile(key+[name,x,y,v,err])
                         k = max(edge,key=errors.__getitem__)
                         ref = decimal_reference(xs,ys,grid[k],kind,args.degree)
-                        from decimal import Decimal
                         gap = abs(Decimal.from_float(estimates[k])-ref)
                         measure(key+[name,errors[k],grid[k],max(errors[j] for j in interior),max(errors),ref,estimates[k],gap])
                         for seed,delta in perturb.items():
