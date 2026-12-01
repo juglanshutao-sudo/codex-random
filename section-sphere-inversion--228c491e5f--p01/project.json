@@ -10,8 +10,16 @@
   "core_mechanism": "用球半径加权命中概率与随机截距核联合估算群体比例",
   "exploratory": true,
   "demand_driven": false,
-  "status": "独立评审中",
-  "version": "V1",
+  "status": "研发与独立复验通过",
+  "version": "V3",
   "run": "python spheres.py --help",
-  "demo": "evidence/rmse.png"
+  "demo": "evidence/rmse.png",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "61d4e7750b1cc2af7562565d5b5b0096c692e9dc",
+  "independent_reviewers": [
+    "/root/methods",
+    "/root/literature",
+    "/root/reproduce"
+  ]
 }

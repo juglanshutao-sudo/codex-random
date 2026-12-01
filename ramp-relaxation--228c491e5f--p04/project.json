@@ -10,8 +10,16 @@
   "core_mechanism": "比较瞬时阶跃与有限斜坡卷积核恢复 Maxwell 支路权重",
   "exploratory": true,
   "demand_driven": false,
-  "status": "独立评审中",
-  "version": "V1",
+  "status": "研发与独立复验通过",
+  "version": "V3",
   "run": "python study.py --help",
-  "demo": "evidence/formal/summary.json"
+  "demo": "evidence/exploratory/sensitivity.png",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "verified_revision": "61d4e7750b1cc2af7562565d5b5b0096c692e9dc",
+  "independent_reviewers": [
+    "/root/methods",
+    "/root/literature",
+    "/root/reproduce"
+  ]
 }

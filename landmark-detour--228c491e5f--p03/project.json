@@ -10,7 +10,16 @@
   "core_mechanism": "在交错缺口墙栅格上对照ALT与曼哈顿启发式并核算摊销查询数",
   "exploratory": true,
   "demand_driven": false,
-  "status": "独立评审中",
-  "version": "V1",
-  "run": "python detour.py study --help"
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "run": "python detour.py study --help",
+  "research_validated": true,
+  "review": "reviews/README.md",
+  "demo": "evidence/sensitivity/groups.csv",
+  "verified_revision": "61d4e7750b1cc2af7562565d5b5b0096c692e9dc",
+  "independent_reviewers": [
+    "/root/methods",
+    "/root/literature",
+    "/root/reproduce"
+  ]
 }
