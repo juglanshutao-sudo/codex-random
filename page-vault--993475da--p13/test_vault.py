@@ -61,6 +61,19 @@ class VaultTests(unittest.TestCase):
             db.batch([["put", "x", ""], ["del", "missing"]])
             self.assertEqual(db.get("x"), "")
 
+    def test_root_collapse_follows_previously_flushed_children(self):
+        for ops in (
+            [["put", f"K{i:03}", "v"] for i in range(200)],
+            [["del", f"K{i:03}"] for i in range(1, 64)],
+            [["del", f"K{i:03}"] for i in range(64, 200)],
+        ):
+            with Vault(self.path, True) as db:
+                db.batch(ops)
+        with Vault(self.path) as db:
+            top = db.check()["slots"][db.generation % 2]
+            self.assertEqual(list(db.scan()), [("K000", "v")])
+            self.assertEqual((top["height"], top["reachable_pages"]), (1, 1))
+
     def test_invalid_input_rolls_back_and_noop_publishes_a_generation(self):
         with Vault(self.path, True) as db:
             for invalid in [["x"], ["put", "", "v"], ["put", "k", "x" * 321],

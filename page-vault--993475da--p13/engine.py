@@ -211,8 +211,13 @@ class Vault:
                 root = Node(False, tuple(replacements))
             else:
                 root = replacements[0][1] if replacements else 0
-            while isinstance(root, Node) and not root.leaf and len(root.items) == 1:
-                root = root.items[0][1]
+        # A surviving subtree may have been flushed in an earlier transaction.
+        # Canonicalize the final root without copying its unmodified pages.
+        while root:
+            node = self._node(root)
+            if node.leaf or len(node.items) != 1:
+                break
+            root = node.items[0][1]
         next_page = max(2, (os.fstat(self.fd).st_size + PAGE - 1) // PAGE)
 
         def flush(ref):
