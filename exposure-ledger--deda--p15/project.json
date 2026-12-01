@@ -1,0 +1,14 @@
+{
+  "id": "20261201-deda2bae-P15",
+  "slot": "P15",
+  "batch_id": "20261201-deda2bae",
+  "name": "逐格曝光单",
+  "category": "D",
+  "user_action": "编辑摄影表、重开镜头并按格导出",
+  "mechanism": "各层换画、保持或清空，再以明确次序叠合成逐帧 RGBA 与有理数时长 APNG",
+  "entry": "shoot.py",
+  "run": "python shoot.py render demo take-01",
+  "demo": "evidence/tide-signal.png",
+  "verification": ["checks/replay.py", "evidence/v0.txt", "evidence/v1.txt", "docs/rounds.md"],
+  "status": "V1 ready for independent review"
+}
