@@ -1,0 +1,69 @@
+[
+  {
+    "status": "periodic",
+    "schedule": [
+      "Pack",
+      "Pack",
+      "Frame",
+      "Pack",
+      "Frame"
+    ],
+    "markings": [
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "remaining": [
+      0,
+      0
+    ]
+  },
+  {
+    "status": "blocked",
+    "schedule": [
+      "Pack"
+    ],
+    "markings": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "remaining": [
+      2,
+      2
+    ]
+  },
+  {
+    "status": "inconsistent",
+    "ratios": [
+      "2/3",
+      "1"
+    ]
+  }
+]

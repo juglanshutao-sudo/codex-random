@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    0,
+    4095
+  ],
+  "draws": 4096,
+  "uniform_expected_per_tree": 1024,
+  "counts_by_omitted_edge": {
+    "0-1": 1021,
+    "0-2": 1013,
+    "1-3": 1078,
+    "2-3": 984
+  },
+  "erased_walk_vertices": 4103,
+  "max_probability_error": 0.01318359375
+}

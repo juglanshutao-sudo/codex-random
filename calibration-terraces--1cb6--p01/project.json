@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P01",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "project_path": "calibration-terraces--1cb6--p01",
+  "category": "F",
+  "claim_sequence": 177,
+  "purpose": "标定实验者",
+  "main_user_action": "比较单调和无约束拟合",
+  "inputs_outputs": "重复观测→逐种子 RMSE 和置信区间",
+  "distinct_from_related_projects": [
+    "同期概率校准研究分箱与预测概率；本题是重复仪器读数、异方差加权和物理平台曲线，量化逐点精密度加权效用"
+  ],
+  "core_mechanism": "逆方差加权 PAVA 与线性插值在平台及漂移条件下配对测试",
+  "outcome": "两种稳定平台曲线的平均误差减少约 42%；平台漂移后仅减少 5.13%，并有 20/80 个种子变差。",
+  "exploration": true,
+  "demand_counted": false,
+  "demo": "results/overview.svg",
+  "run": "python run.py --no-plot",
+  "research_result": "在两个指定稳定曲线族获得支持，漂移敏感",
+  "title": "阶台标定",
+  "name": "阶台标定",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "0772cf36f035b32fc3bd9f28e27b9de0c39f2e29",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p02",
+    "/root/p03",
+    "/root/p04"
+  ],
+  "references": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.isotonic_regression.html",
+    "https://scikit-learn.org/stable/modules/isotonic.html",
+    "https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd452.htm"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "F",
+    "比较单调和无约束拟合"
+  ],
+  "evidence": [
+    "results/overview.svg",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "format": "invite-ledger/1",
+  "head_conflicts": 0,
+  "events": [
+    {
+      "uid": "critique@studio.example",
+      "recurrence_id": null,
+      "organizer": "mailto:host@studio.example",
+      "sequence": 1,
+      "dtstamp": "20261201T090000Z",
+      "decision": "active",
+      "record_decision": "active",
+      "summary": "Weekly critique",
+      "history": [
+        {
+          "sequence": 1,
+          "dtstamp": "20261201T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Weekly critique",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261209T100000Z",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "RRULE:FREQ=WEEKLY;COUNT=4",
+                "SUMMARY:Weekly critique"
+              ],
+              "sources": [
+                "examples/inbox/03-series.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/inbox/03-series.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "critique@studio.example",
+      "recurrence_id": {
+        "type": "UTC",
+        "value": "20261216T100000Z"
+      },
+      "organizer": "mailto:host@studio.example",
+      "sequence": 2,
+      "dtstamp": "20261202T090000Z",
+      "decision": "cancelled",
+      "record_decision": "cancelled",
+      "summary": "Critique on hold",
+      "history": [
+        {
+          "sequence": 2,
+          "dtstamp": "20261202T090000Z",
+          "variants": [
+            {
+              "method": "CANCEL",
+              "summary": "Critique on hold",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "STATUS:CANCELLED",
+                "SUMMARY:Critique on hold"
+              ],
+              "sources": [
+                "examples/inbox/04-occurrence.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/inbox/04-occurrence.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "open-day@studio.example",
+      "recurrence_id": null,
+      "organizer": "mailto:host@studio.example",
+      "sequence": 3,
+      "dtstamp": "20261203T090000Z",
+      "decision": "active",
+      "record_decision": "active",
+      "summary": "Open day restored",
+      "history": [
+        {
+          "sequence": 3,
+          "dtstamp": "20261203T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Open day restored",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261209T100000Z",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "SUMMARY:Open day restored"
+              ],
+              "sources": [
+                "examples/inbox/09-reinvite.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/inbox/09-reinvite.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "dtstamp": "20261202T090000Z",
+          "variants": [
+            {
+              "method": "CANCEL",
+              "summary": "Open day cancelled",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "STATUS:CANCELLED",
+                "SUMMARY:Open day cancelled"
+              ],
+              "sources": [
+                "examples/inbox/08-cancel-open-day.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/inbox/08-cancel-open-day.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "proof@studio.example",
+      "recurrence_id": null,
+      "organizer": "mailto:host@studio.example",
+      "sequence": 1,
+      "dtstamp": "20261202T090000Z",
+      "decision": "active",
+      "record_decision": "active",
+      "summary": "Press proof in room B",
+      "history": [
+        {
+          "sequence": 1,
+          "dtstamp": "20261202T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Press proof in room B",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261209T100000Z",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "SUMMARY:Press proof in room B"
+              ],
+              "sources": [
+                "examples/inbox/06-revised-room.ics",
+                "examples/inbox/07-second-copy.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/inbox/06-revised-room.ics",
+                  "vevent": 1
+                },
+                {
+                  "file": "examples/inbox/07-second-copy.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 1,
+          "dtstamp": "20261201T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Press proof in room A",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261209T100000Z",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "SUMMARY:Press proof in room A"
+              ],
+              "sources": [
+                "examples/inbox/05-initial-room.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/inbox/05-initial-room.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "workshop@studio.example",
+      "recurrence_id": null,
+      "organizer": "mailto:host@studio.example",
+      "sequence": 3,
+      "dtstamp": "20261201T090000Z",
+      "decision": "cancelled",
+      "record_decision": "cancelled",
+      "summary": "Workshop closed",
+      "history": [
+        {
+          "sequence": 3,
+          "dtstamp": "20261201T090000Z",
+          "variants": [
+            {
+              "method": "CANCEL",
+              "summary": "Workshop closed",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "STATUS:CANCELLED",
+                "SUMMARY:Workshop closed"
+              ],
+              "sources": [
+                "examples/inbox/01-closure.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/inbox/01-closure.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "dtstamp": "20261202T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Type workshop",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261209T100000Z",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "SUMMARY:Type workshop"
+              ],
+              "sources": [
+                "examples/inbox/02-late-invite.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/inbox/02-late-invite.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

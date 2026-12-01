@@ -1,0 +1,4 @@
+['interleaved'] {'ada': 0, 'ben': 0} {'Ada': [['read', 'ben', 1], ['write', 'ada', 0]], 'Ben': [['read', 'ada', 1], ['write', 'ben', 0]]}
+['Ada', 'Ben'] {'ada': 0, 'ben': 1} {'Ada': [['read', 'ben', 1], ['write', 'ada', 0]], 'Ben': [['read', 'ada', 0], ['write', 'ben', None]]}
+['Ben', 'Ada'] {'ada': 1, 'ben': 0} {'Ben': [['read', 'ada', 1], ['write', 'ben', 0]], 'Ada': [['read', 'ben', 0], ['write', 'ada', None]]}
+same-key mutation {'step': 8, 'tx': 'Ben', 'action': 'commit', 'status': 'aborted', 'reason': 'write_conflict', 'snapshot': 0, 'conflicts': {'ada': {'version': 1, 'writer': 'Ada', 'value': 0}}, 'discarded': {'ada': 0}}

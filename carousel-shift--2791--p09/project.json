@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "name": "滑架信号",
+  "category": "B",
+  "project_id": "20261201-2791e7e3-P09",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "purpose": "策略解谜玩家",
+  "main_user_action": "转动共轴输送环，在交会位移交有期限的行李",
+  "core_mechanism": "周期错位、有限动作和可证最短解的货物交接",
+  "inputs_outputs": "关卡/动作→胜负、最短解和重放",
+  "project_path": "carousel-shift--2791--p09",
+  "title": "滑架信号",
+  "version": "V1",
+  "status": "独立审查中",
+  "exploratory": false,
+  "demo": "evidence/desktop.png",
+  "run": "python -m http.server 4309 --bind 127.0.0.1",
+  "validation_evidence": "evidence/browser.txt",
+  "v1_source_commit": "452b998e8b8fa9aae1279574c621475488145657",
+  "review": "reviews/blind-p12.md"
+}

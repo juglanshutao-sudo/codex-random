@@ -1,0 +1,17 @@
+{
+  "predicted_max_tangent_cutoff": 0.2,
+  "at_or_below_cutoff": {
+    "rows": 78,
+    "max_crossing_error_over_offset": 0.0023784717649702357,
+    "median_relative_quadratic_time_error": 3.4541181492016664e-09,
+    "max_relative_quadratic_time_error": 1.64524814025872e-05,
+    "max_relative_exact_time_regret": 1.0683230763032306e-07
+  },
+  "above_cutoff": {
+    "rows": 111,
+    "max_crossing_error_over_offset": 0.6883494320015174,
+    "median_relative_quadratic_time_error": 0.0606601717798213,
+    "max_relative_quadratic_time_error": 3.0330018646184733,
+    "max_relative_exact_time_regret": 0.820820607240064
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "margin-compass-export",
+  "created_utc": "2026-12-01T18:24:51+00:00",
+  "review_sha256": "513bcb88758c4a6445dd18b6c9ca65d0d929c357311eb6a5aa127087022ac74d",
+  "source_name": "press-sheet.jpg",
+  "input_sha256": "daa1c69f33896f2e9c94ba061329fe3396b5231f0e466b082753f7c45470ab66",
+  "model_sha256": "03993312e4567be9e1e47a26bfdacbb2b1fd7d51fa5d1bf8cf35785f9ccd2335",
+  "suggested_source_skew_ccw_deg": 3.2084,
+  "review_status": "suggested",
+  "review_reasons": [],
+  "decision": "override",
+  "reviewer": "Demo operator",
+  "note": "Use the sample generator's known +3.2-degree source skew.",
+  "confirmed_source_skew_ccw_deg": 3.2,
+  "applied_rotation_ccw_deg": -3.2,
+  "resampling": "bicubic / expand / white",
+  "source_size": [
+    860,
+    1000
+  ],
+  "output_size": [
+    916,
+    1048
+  ],
+  "output_sha256": "4106a81e7a23c5f41a748c91bcc675c48a85e2970a0b147b7ae1ee6ed96e5f54"
+}

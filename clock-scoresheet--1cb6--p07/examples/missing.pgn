@@ -1,0 +1,20 @@
+[Event "Two clocks, one gap"]
+[White "River"]
+[Black "Ash"]
+[TimeControl "60+2"]
+[Result "*"]
+
+1. e4 { [%clk 0:00:59] } e5 { [%clk 0:00:57] }
+2. Nf3 { a missing clock } (2. Bc4 { [%clk 0:00:10] } (2. d4 { [%clk 0:00:05] }))
+2... Nc6 { [%clk 0:00:58] }
+3. Bb5 { [%clk 0:00:51] } a6 { [%clk 0:00:54] }
+4. Ba4 { [%clk 0:00:52] [%emt 0:00:01] } Nf6 *
+
+[Event "Midgame excerpt"]
+[SetUp "1"]
+[FEN "r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 2 8"]
+[TimeControl "180+2"]
+[Result "*"]
+
+8... Be7 { [%clk 0:01:10.250] }
+9. Nbd2 { [%clk 0:01:23] } Nf6 { [%clk 0:01:09.750] } *

@@ -1,0 +1,76 @@
+{
+  "title": "Calframe Match",
+  "slug": "calframe-match",
+  "category": "C",
+  "audience": "Amateur astrophotographers preparing a calibration stack",
+  "action": "Audit a session for compatible calibration frames and identify specific reasons for gaps",
+  "mechanism": "Group raw light, dark, bias and flat frames using FITS metadata, hard constraints and declared tolerances; expose ties and missing header facts",
+  "io": "FITS session → calibration candidates per light and a reasoned coverage report",
+  "difference": [
+    "HDU Atlas decodes image cutouts; Epoch Weave matches time epochs. This project matches distinct calibration exposures for science frames with scientific compatibility and explanation."
+  ],
+  "project_id": "20261201-3b56c536-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "batch_id": "20261201-3b56c536",
+  "project_path": "projects/calframe-match--3b56c536--p06",
+  "card": {
+    "slug": "calframe-match",
+    "title": "Calibration Frame Coverage",
+    "audience": "Astrophotographers and observatory technicians preparing mixed-session FITS files for image reduction.",
+    "purpose": "Identify lights missing compatible master darks/flats before a reduction run and enumerate the specific missing calibration combinations to obtain.",
+    "main_user_action": "Scan a light-frame directory and master library with an explicit camera profile, then inspect a per-light assignment plus the smallest deduplicated acquisition list for uncovered groups.",
+    "core_mechanism": "Extract primary-image FITS header metadata; evaluate type-specific predicates for detector, binning, dimensions, gain, offset, filter, exposure and detector-temperature tolerances. Separate known mismatches from missing metadata. Aggregate unsatisfied groups and rank compatible masters by explicitly reported distance with ties retained.",
+    "inputs_outputs": "FITS light and master files plus JSON profile of header aliases, filter normalization and tolerances → per-light machine-readable assignments and reasons for rejecting near candidates, grouped missing masters, and a human-readable readiness report.",
+    "hard_parts": [
+      "Normalize camera-specific cards, including quoted values, numeric units and aliases; classify absent or conflicting header values as unknown rather than treating them as wildcards.",
+      "Differentiate dark-specific exposure/temperature tests and flat-specific filter/optical-configuration tests. Make groups reproducible when masters tie or tuples appear across nights."
+    ],
+    "uncertainty": "Header agreement cannot reveal a moved dust mote, changed optical train without a header tag, or damaged pixels. Bias subtraction and dark scaling depend on detector behavior; target initial mode is exact/tolerance matching of already-created masters.",
+    "acceptance": "Use actual FITS-formatted test files with two lights (R/60 s and B/120 s), an R flat, 60 s compatible dark, a 120 s dark at the wrong detector temperature, and a B flat with an unknown binning field. Expect complete coverage for R, an unknown B-flat candidate, and an explicit dark-temperature mismatch for B. Duplicate B lights must not duplicate the shopping list. Replace the two bad masters with compatible versions: all lights become ready, with input file hashes identical. Repeat with equally compatible darks to demonstrate reported ties.",
+    "conditions": "Conventional two-dimensional primary-image FITS inputs, one camera profile and declared units. Consume prebuilt masters. Temperatures, filter matching and unknown-field policies are visible in the report.",
+    "value": "Lets operators see which missing masters affect the most lights before losing observing time or running a large reduction. The real references contain both manual decision examples and a prior diagnostic feature request fulfilled in ASTAP.",
+    "differentiation": "ASTAP already offers many compatibility rules. The proposed product's narrower benefit is a portable whole-session readiness manifest and deduplicated reshoot list. It operates on image frame attributes and acquisition choices; the registry's EpochWeave joins seismic waveforms against calibration epochs.",
+    "alternatives": [
+      "Use ASTAP's built-in classifications inside the stacking session. A strong option when that is the operator's only reduction pipeline.",
+      "Group solely by filenames and directory. Easier to configure but loses evidence when multiple cameras or naming schemes share a folder."
+    ],
+    "evidence": [
+      {
+        "title": "Astropy CCD Reduction Guide, Calibrate dark images",
+        "url": "https://www.astropy.org/ccd-reduction-and-photometry-guide/v/2.0.1/notebooks/03-05-Calibrate-dark-images.html",
+        "accessed_utc": "2026-12-01",
+        "observation": "The worked notebook compares the available dark exposure times to lights/flats, deciding that 70.011 s and 70.0 s are close enough for this dataset.",
+        "limitation": "The numerical tolerance in this example is an acquisition-specific judgment."
+      },
+      {
+        "title": "Siril 1.4 calibration guide",
+        "url": "https://siril.readthedocs.io/en/stable/preprocessing/calibration.html",
+        "accessed_utc": "2026-12-01",
+        "observation": "Siril requires master bias, dark and flat inputs for its sequence workflow, describes temperature-sensitive dark current and shows contrasting approaches to dark optimization.",
+        "limitation": "Detector-dependent scaling can change whether a master is acceptable."
+      },
+      {
+        "title": "ASTAP stacking and calibration manual",
+        "url": "https://www.hnsky.org/astap.htm",
+        "accessed_utc": "2026-12-01",
+        "observation": "The manual describes selecting darks by exposure/temperature, flats by filter, rejecting mismatched dimensions, and using nearest date among compatible darks.",
+        "limitation": "Substantial incumbent feature overlap; the proposed feature must earn its value in cross-session planning."
+      },
+      {
+        "title": "ASTAP project history, 2023-07-28",
+        "url": "https://www.hnsky.org/history_astap.htm",
+        "accessed_utc": "2026-12-01",
+        "observation": "The project records the addition of an issue column explaining incompatibilities between lights and darks/flats.",
+        "limitation": "A shipping feature documents demand within this software and cannot quantify broader market demand."
+      },
+      {
+        "title": "ccdproc 2.5.0, ImageFileCollection",
+        "url": "https://ccdproc.readthedocs.io/en/2.5.0/api/ccdproc.ImageFileCollection.html",
+        "accessed_utc": "2026-12-01",
+        "observation": "The API can select by FITS keywords and the examples retrieve red light frames. It supplies a practical baseline for header inventory.",
+        "limitation": "Filtering provides building blocks; operators still choose the calibration policy."
+      }
+    ]
+  }
+}

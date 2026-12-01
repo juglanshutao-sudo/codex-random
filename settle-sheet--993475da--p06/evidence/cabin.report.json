@@ -1,0 +1,164 @@
+{
+  "balances": {
+    "ada": 14315,
+    "bo": -6555,
+    "cai": -8125,
+    "dee": 365
+  },
+  "currency": "USD",
+  "digits": 2,
+  "entries": [
+    {
+      "amount": 40001,
+      "delta": {
+        "ada": 16666,
+        "bo": -13333,
+        "cai": -6667,
+        "dee": 3334
+      },
+      "id": "lodge",
+      "note": "Two nights, two couples and two solo shares",
+      "paid": {
+        "ada": 30000,
+        "dee": 10001
+      },
+      "shares": {
+        "ada": 13334,
+        "bo": 13333,
+        "cai": 6667,
+        "dee": 6667
+      },
+      "type": "expense",
+      "weights": {
+        "ada": 2,
+        "bo": 2,
+        "cai": 1,
+        "dee": 1
+      }
+    },
+    {
+      "amount": 5595,
+      "delta": {
+        "bo": 2797,
+        "cai": -2797
+      },
+      "id": "fuel",
+      "note": "Drivers only",
+      "paid": {
+        "bo": 5595
+      },
+      "shares": {
+        "bo": 2798,
+        "cai": 2797
+      },
+      "type": "expense",
+      "weights": {
+        "bo": 1,
+        "cai": 1
+      }
+    },
+    {
+      "amount": 999,
+      "delta": {
+        "bo": -499,
+        "cai": 499
+      },
+      "id": "snacks",
+      "note": "Road snacks",
+      "paid": {
+        "cai": 999
+      },
+      "shares": {
+        "bo": 499,
+        "cai": 500
+      },
+      "type": "expense",
+      "weights": {
+        "bo": 1,
+        "cai": 1
+      }
+    },
+    {
+      "amount": 1231,
+      "delta": {
+        "ada": -820,
+        "bo": 410,
+        "cai": 205,
+        "dee": 205
+      },
+      "expense": "lodge",
+      "id": "rebate-1",
+      "note": "First cabin credit to Ada",
+      "received": {
+        "ada": 1231
+      },
+      "shares": {
+        "ada": 411,
+        "bo": 410,
+        "cai": 205,
+        "dee": 205
+      },
+      "type": "refund"
+    },
+    {
+      "amount": 2800,
+      "delta": {
+        "ada": -2800,
+        "bo": 2800
+      },
+      "from": "bo",
+      "id": "wire",
+      "note": "Bo already paid Ada",
+      "to": "ada",
+      "type": "payment"
+    },
+    {
+      "amount": 3809,
+      "delta": {
+        "ada": 1269,
+        "bo": 1270,
+        "cai": 635,
+        "dee": -3174
+      },
+      "expense": "lodge",
+      "id": "rebate-2",
+      "note": "Remaining cabin discount to Dee",
+      "received": {
+        "dee": 3809
+      },
+      "shares": {
+        "ada": 1269,
+        "bo": 1270,
+        "cai": 635,
+        "dee": 635
+      },
+      "type": "refund"
+    }
+  ],
+  "format": "settle-sheet/1",
+  "members": {
+    "ada": "Ada",
+    "bo": "Bo",
+    "cai": "Cai",
+    "dee": "Dee"
+  },
+  "source_sha256": "f2339788c70ba57e2b5b6295ba40ea0845fb93790f1dbabc4a6a78b62484f736",
+  "title": "Rainier cabin weekend",
+  "transfers": [
+    {
+      "amount": 8125,
+      "from": "cai",
+      "to": "ada"
+    },
+    {
+      "amount": 6190,
+      "from": "bo",
+      "to": "ada"
+    },
+    {
+      "amount": 365,
+      "from": "bo",
+      "to": "dee"
+    }
+  ]
+}

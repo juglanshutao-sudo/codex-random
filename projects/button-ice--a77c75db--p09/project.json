@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261201-a77c75db",
+  "project_id": "20261201-a77c75db-P09",
+  "slot": "P09",
+  "title": "冰壶末局",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_sequence": 569,
+  "project_path": "projects/button-ice--a77c75db--p09",
+  "purpose": "玩家在有限投壶中争夺圆心、封路与清场",
+  "core_mechanism": "瞄准并配置投掷力，推进等步长圆体碰撞与摩擦，按离中心最近的同色壶逐局计分",
+  "inputs_outputs": "角度/力度/局面→最终石位、逐局分数与可重放投掷",
+  "schema_version": "1.0",
+  "name": "冰壶末局",
+  "coordination_commit": "13ce8dd7f113e12b36bb5dc7ae630baf314104aa",
+  "status": "在研",
+  "version": "V1",
+  "exploration": false,
+  "demand_evidence": [],
+  "references": [],
+  "reviews": [],
+  "evidence": [
+    "evidence/engine-results.json"
+  ],
+  "source_commit": "24d3793c3affd901839f9562e5f8dbc12ca9acc5",
+  "demo": "index.html"
+}

@@ -1,0 +1,29 @@
+test_equal_speeds_match_straight_line (test_refracted.TraceTest.test_equal_speeds_match_straight_line) ... ok
+test_grazing_with_one_ulp_velocity_contrast (test_refracted.TraceTest.test_grazing_with_one_ulp_velocity_contrast) ... FAIL
+test_invalid_inputs (test_refracted.TraceTest.test_invalid_inputs) ... ok
+test_mirror_and_reverse (test_refracted.TraceTest.test_mirror_and_reverse) ... ok
+test_near_grazing (test_refracted.TraceTest.test_near_grazing) ... ok
+test_normal_incidence (test_refracted.TraceTest.test_normal_incidence) ... ok
+test_rounded_straight_time_cannot_imply_negative_penalty (test_refracted.TraceTest.test_rounded_straight_time_cannot_imply_negative_penalty) ... FAIL
+test_velocity_contrast_beats_straight_line (test_refracted.TraceTest.test_velocity_contrast_beats_straight_line) ... ok
+
+======================================================================
+FAIL: test_grazing_with_one_ulp_velocity_contrast (test_refracted.TraceTest.test_grazing_with_one_ulp_velocity_contrast)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/refracted-arrival--7e32a9--p03/test_refracted.py", line 45, in test_grazing_with_one_ulp_velocity_contrast
+    self.assertAlmostEqual(result.source_run_m, 4.745313281212577, places=12)
+AssertionError: 4.656612873077393 != 4.745313281212577 within 12 places (0.08870040813518454 difference)
+
+======================================================================
+FAIL: test_rounded_straight_time_cannot_imply_negative_penalty (test_refracted.TraceTest.test_rounded_straight_time_cannot_imply_negative_penalty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/refracted-arrival--7e32a9--p03/test_refracted.py", line 56, in test_rounded_straight_time_cannot_imply_negative_penalty
+    self.assertGreaterEqual(result.straight_penalty_percent, 0)
+AssertionError: -1.5115741309077176e-14 not greater than or equal to 0
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.009s
+
+FAILED (failures=2)

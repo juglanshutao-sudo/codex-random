@@ -1,0 +1,66 @@
+Commit 117d0242150a4ad1c4b4364ff490acdea3ac857a
+First sandbox execution
+Traceback (most recent call last):
+  File "/tmp/rvisual-a93e6c-p09/tests/browser.py", line 13, in <module>
+    server=ThreadingHTTPServer(('127.0.0.1',4109),partial(QuietHandler,directory=root))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+Rerun of bundled suite with local loopback
+{
+  "scores": [
+    "11",
+    "8"
+  ],
+  "finalHistoryNewestFirst": [
+    "08 轮\n园丁从 E 播到 F，收 1 金粟。交付「双籽拼袋」得 4 合约分。",
+    "08 轮\n你从 D 播到 E，无收成。留仓。",
+    "07 轮\n园丁从 C 播到 D，无收成。留仓。",
+    "07 轮\n你从 E 播到 F，无收成。留仓。",
+    "06 轮\n园丁从 B 播到 C，无收成。留仓。",
+    "06 轮\n你从 A 播到 B，收 1 金粟。留仓。",
+    "05 轮\n园丁从 G 播到 B，无收成。留仓。",
+    "05 轮\n你从 D 播到 E，无收成。留仓。",
+    "04 轮\n园丁从 F 播到 H，无收成。留仓。",
+    "04 轮\n你从 C 播到 D，收 1 金粟。留仓。",
+    "03 轮\n园丁从 B 播到 C，无收成。留仓。",
+    "03 轮\n你从 A 播到 B，收 1 金粟。留仓。",
+    "02 轮\n园丁从 E 播到 A，收 3 青豆。交付「青豆小包」得 3 合约分。",
+    "02 轮\n你从 C 播到 G，收 1 青豆。交付「磨坊配粮」得 8 合约分。",
+    "01 轮\n园丁从 F 播到 G，收 1 青豆。留仓。",
+    "01 轮\n你从 D 播到 F，收 3 金粟。留仓。"
+  ],
+  "keyboardSowing": true,
+  "pendingReload": true,
+  "finishedReload": true,
+  "sameAndNewSeason": true,
+  "touchSowingAndDelivery": true,
+  "mobileViewport": [
+    360,
+    800
+  ],
+  "desktopViewport": [
+    1280,
+    960
+  ],
+  "pageErrors": [],
+  "browser": "156.0.8078.79"
+}
+
+Independent browser cases
+After jump + touch delivery, next turn geometry {'scrollY': 573, 'viewport': 640, 'pitTop': -341, 'actTop': -65, 'focus': 'pit sel'}
+Human actions (pit 0..7, slot -1=hold,0..2=market): [[5, 0], [0, -1], [4, 0], [2, -1], [3, -1], [7, -1], [3, -1], [1, -1]] => 双方同分 · 14 比 14 stock [[5, 0], [0, 0]] vp [9, 14] paid 13 remaining [0, 0, 0, 1, 0, 1, 0, 0]
+16 log entries; restored final score; restarted same/new; corrupted storage reset: A → D，3 粒沿环播种，可收 2 金粟。 旧棋谱无法读取，已开启新季。 pageErrors []
+After jump + touch delivery, next turn geometry {'scrollY': 573, 'viewport': 640, 'pitTop': -341, 'actTop': -65, 'focus': 'pit sel'}
+Human actions (pit 0..7, slot -1=hold,0..2=market): [[5, 0], [0, -1], [5, -1], [4, -1], [2, -1], [3, -1], [4, 1], [2, -1]] => 你赢得本季 · 10 比 7 stock [[1, 1], [3, 0]] vp [8, 4] paid 7 remaining [0, 0, 0, 0, 1, 0, 1, 6]
+16 log entries; restored final score; restarted same/new; corrupted storage reset: A → D，3 粒沿环播种，可收 2 金粟。 旧棋谱无法读取，已开启新季。 pageErrors []
+Human actions (pit 0..7, slot -1=hold,0..2=market): [[2, -1], [2, -1], [6, 1], [0, -1], [6, -1], [2, -1], [3, -1], [7, -1]] => 园丁赢得本季 · 5 比 19 stock [[0, 1], [0, 0]] vp [4, 19] paid 12 remaining [1, 1, 1, 0, 1, 1, 1, 1]
+16 log entries; restored final score; restarted same/new; corrupted storage reset: A → D，3 粒沿环播种，可收 2 金粟。 旧棋谱无法读取，已开启新季。 pageErrors []
+
+Hidden-deck control
+{"seed":2,"turn":1,"history":[[6,0]],"board":[1,2,3,4,1,4,0,2],"stock":[[0,0],[0,0]],"market":[3,7,1],"cursor":4,"visibleOrders":["金粟小包","金粟整筐","双籽拼袋"],"nextCard":"磨坊配粮","alternateNextCard":"青豆小包","base":{"pit":0,"slot":0},"alt":{"pit":7,"slot":-1},"swappedAt":[4,5]}

@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P05",
+  "slot": "P05",
+  "title": "Tie Ledger",
+  "category": "C",
+  "purpose": "核对 MusicXML 中声音与印刷延音线的跨小节完整性",
+  "mechanism": "按分数时点与发声音高匹配独立的声音和印刷端点，保留重叠同音的歧义",
+  "path": "tie-ledger--f33702--p05",
+  "owner": "/root/p05",
+  "status": "in_review",
+  "run": "python3 -B tie_ledger.py examples/33k-Tie-Types.xml",
+  "verify": "python3 -B -m unittest discover -s tests -v",
+  "demo": "evidence/arpeggio.json",
+  "research": false,
+  "demand": true,
+  "docs": "docs/stages.md",
+  "core_mechanism": "按分数时点与发声音高匹配独立的声音和印刷端点，保留重叠同音的歧义"
+}

@@ -1,0 +1,78 @@
+{
+  "grid_cases": 40,
+  "median_evaluations": {
+    "mean": 6.0,
+    "cubic": 2.0,
+    "bisect": 53.0,
+    "loose": 2.0
+  },
+  "limits": {
+    "mean": 0,
+    "cubic": 0,
+    "bisect": 0,
+    "loose": 0
+  },
+  "H1": true,
+  "cubic_slower": 0,
+  "cubic_tied": 0,
+  "H2": true,
+  "H2_witnesses": 22,
+  "worst_witness": {
+    "group": "grid",
+    "k": 53,
+    "q": 100,
+    "e": 0.9999999999999999,
+    "M": 1.1698100408045762e-22,
+    "e_hex": "0x1.fffffffffffffp-1",
+    "M_hex": "0x1.1ad7bc01366b8p-73",
+    "E_reference": "0.00000008637221799707630079170254063460076708525165581253519683",
+    "method": "loose",
+    "tolerance": 1e-14,
+    "E": 1.1698100408045762e-22,
+    "evaluations": 1,
+    "bisections": 0,
+    "status": "residual",
+    "float_residual": 1.169810040804576e-22,
+    "ref_residual": 1.169810040804576e-22,
+    "ref_residual_decimal": "1.169810040804576086e-22",
+    "E_error": 8.637221799707619e-08,
+    "true_anomaly": 1.570092458683775e-14,
+    "angle_error": 2.799910867384321,
+    "x": 1.1102230246251565e-16,
+    "y": 1.7431527984210494e-30,
+    "position_error": 3.945882062507359e-15,
+    "position_error_over_radius": 1.027278559735628
+  },
+  "max_angle_error_rad": {
+    "mean": 2.92381578798159e-16,
+    "cubic": 2.7475053039128243e-16,
+    "bisect": 2.92381578798159e-16,
+    "loose": 2.799910867384321
+  },
+  "max_position_error_a": {
+    "mean": 2.2783449050294954e-16,
+    "cubic": 2.2783449050294954e-16,
+    "bisect": 2.2783449050294954e-16,
+    "loose": 3.051957290757688e-10
+  },
+  "sensitivity": {
+    "1e-10": {
+      "large_angle_small_residual": 28,
+      "max_angle_error_rad": 2.799910867384321
+    },
+    "1e-14": {
+      "large_angle_small_residual": 22,
+      "max_angle_error_rad": 2.799910867384321
+    },
+    "1e-18": {
+      "large_angle_small_residual": 17,
+      "max_angle_error_rad": 2.799910867384321
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "mpmath": "1.3.0",
+    "float_mantissa_bits": 53,
+    "oracle_dps": 90
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "trial_rows": 288,
+  "h1": {
+    "edge": {
+      "optimal": 138,
+      "huffman": 138,
+      "greedy": 138
+    },
+    "middle": {
+      "optimal": 194,
+      "huffman": 138,
+      "greedy": 194
+    },
+    "increase_bits_per_symbol": "56/79",
+    "threshold": "2/5",
+    "supported": true
+  },
+  "h2": {
+    "threshold_bits_per_symbol": "1/50",
+    "required": 8,
+    "trials": 16,
+    "passing_seeds": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "8",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "supported": true
+  },
+  "largest_observed_greedy_gap": {
+    "bits_per_symbol": "435/1381",
+    "row": {
+      "n": 32,
+      "family": "harmonic",
+      "order": "4",
+      "weights": "44 1024 48 102 42 68 204 85 60 34 512 51 170 37 64 53 46 36 341 146 39 33 256 32 113 78 73 93 35 56 128 40",
+      "total_weight": 4143,
+      "optimal": 18268,
+      "huffman": 17244,
+      "greedy": 19573,
+      "order_loss": 1024,
+      "split_loss": 1305
+    }
+  }
+}

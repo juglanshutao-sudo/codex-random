@@ -1,0 +1,73 @@
+{
+  "seed": 3612,
+  "calibration": {
+    "temp": 0.42227950787731655,
+    "cutoff": 0.939759536317001,
+    "distance_limit": 1.8100565590563105
+  },
+  "splits": {
+    "train": 1077,
+    "temperature": 180,
+    "rule": 180,
+    "test": 360
+  },
+  "metrics": {
+    "clean": {
+      "n": 360,
+      "accepted": 330,
+      "rejected": 30,
+      "wrong": 15,
+      "accepted_wrong": 4,
+      "accuracy": 0.9583333333333334,
+      "coverage": 0.9166666666666666,
+      "selective_error": 0.012121212121212121,
+      "one_nn_wrong": 2,
+      "test_nll_raw": 0.13767727241890854,
+      "test_nll_calibrated": 0.13021059417138672
+    },
+    "rotate +15\u00b0": {
+      "n": 360,
+      "accepted": 239,
+      "rejected": 121,
+      "wrong": 49,
+      "accepted_wrong": 12,
+      "accuracy": 0.8638888888888889,
+      "coverage": 0.6638888888888889,
+      "selective_error": 0.0502092050209205,
+      "one_nn_wrong": 35
+    },
+    "rotate \u221215\u00b0": {
+      "n": 360,
+      "accepted": 212,
+      "rejected": 148,
+      "wrong": 66,
+      "accepted_wrong": 17,
+      "accuracy": 0.8166666666666667,
+      "coverage": 0.5888888888888889,
+      "selective_error": 0.08018867924528301,
+      "one_nn_wrong": 41
+    },
+    "right 1 px": {
+      "n": 360,
+      "accepted": 59,
+      "rejected": 301,
+      "wrong": 207,
+      "accepted_wrong": 7,
+      "accuracy": 0.425,
+      "coverage": 0.1638888888888889,
+      "selective_error": 0.11864406779661017,
+      "one_nn_wrong": 115
+    },
+    "down 1 px": {
+      "n": 360,
+      "accepted": 74,
+      "rejected": 286,
+      "wrong": 204,
+      "accepted_wrong": 9,
+      "accuracy": 0.43333333333333335,
+      "coverage": 0.20555555555555555,
+      "selective_error": 0.12162162162162163,
+      "one_nn_wrong": 121
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P07",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_sequence": 87,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "C",
+  "title": "日历例外对账",
+  "purpose": "日历迁移人员核对重复会议迁移后的变化",
+  "main_user_action": "在指定本地日期窗口展开两份 iCalendar 并逐次对照",
+  "core_mechanism": "保留原始 RECURRENCE-ID，合并取消、改期、排除日期和夏令时",
+  "inputs_outputs": "两份 ICS 与窗口 → 各次会议实际起止变化及原因",
+  "project_path": "ical-exception-desk--33bd978d--p07",
+  "status": "开发中"
+}

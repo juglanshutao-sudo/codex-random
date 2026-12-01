@@ -1,0 +1,14 @@
+test_csv_quoted_ids_and_invalid_rows (test_forge.IntervalTests.test_csv_quoted_ids_and_invalid_rows) ... ok
+test_forward_ties_and_empty_intervals (test_forge.IntervalTests.test_forward_ties_and_empty_intervals) ... ok
+test_generate_csv_and_compare (test_forge.IntervalTests.test_generate_csv_and_compare) ... ok
+test_generated_bags_against_oracle (test_forge.IntervalTests.test_generated_bags_against_oracle) ... ok
+test_pairwise_summary_uses_within_block_ratio (test_forge.IntervalTests.test_pairwise_summary_uses_within_block_ratio) ... ok
+test_same_output_size_different_histories (test_forge.IntervalTests.test_same_output_size_different_histories) ... ok
+test_v0_fixture_replayed_through_all_cli_plans (test_forge.IntervalTests.test_v0_fixture_replayed_through_all_cli_plans) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.132s
+
+OK
+Verified V0/V1 evidence, 12 original trials, and 162 V3 timings per capture.
+Recorded verdicts {'E1_narrow_forward': True, 'E2_wide_sweep': False} new capture {'E1_narrow_forward': True, 'E2_wide_sweep': True}

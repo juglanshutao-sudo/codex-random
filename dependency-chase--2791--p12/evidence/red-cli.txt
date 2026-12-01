@@ -1,0 +1,36 @@
+test_input_errors (test_cli.Interface.test_input_errors) ... ok
+test_instance_empty_mixed_and_invalid (test_cli.Interface.test_instance_empty_mixed_and_invalid) ... FAIL
+test_instance_surplus_and_violations (test_cli.Interface.test_instance_surplus_and_violations) ... FAIL
+test_json_pipe_and_replay (test_cli.Interface.test_json_pipe_and_replay) ... FAIL
+
+======================================================================
+FAIL: test_instance_empty_mixed_and_invalid (test_cli.Interface.test_instance_empty_mixed_and_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_cli.py", line 48, in test_instance_empty_mixed_and_invalid
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/dependency-chase--2791--p12/main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_instance_surplus_and_violations (test_cli.Interface.test_instance_surplus_and_violations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_cli.py", line 35, in test_instance_surplus_and_violations
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/dependency-chase--2791--p12/main.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_json_pipe_and_replay (test_cli.Interface.test_json_pipe_and_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_cli.py", line 20, in test_json_pipe_and_replay
+    self.assertEqual(analyzed.returncode, 0, analyzed.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-2791/dependency-chase--2791--p12/main.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.881s
+
+FAILED (failures=3)

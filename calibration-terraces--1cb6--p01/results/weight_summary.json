@@ -1,0 +1,68 @@
+{
+  "A": {
+    "joint_known_worse_than_raw_seeds": 0,
+    "mean_rmse": {
+      "equal": 0.03128681451958136,
+      "count_only": 0.029255428009416634,
+      "variance_only": 0.02753483265305568,
+      "joint_known": 0.02647100721130207,
+      "inverse_mistake": 0.035956107115571796,
+      "joint_band_estimate": 0.026490114624436473,
+      "joint_knot_estimate": 0.03315951802946479
+    },
+    "band_estimate_gain_vs_equal": {
+      "gain": 0.15331378309999544,
+      "lo": 0.1315063202316592,
+      "hi": 0.1756754719362427
+    },
+    "band_estimate_gain_vs_known": {
+      "gain": -0.0007218241822790628,
+      "lo": -0.001916630984259504,
+      "hi": 0.00013685393990313374
+    }
+  },
+  "B": {
+    "joint_known_worse_than_raw_seeds": 0,
+    "mean_rmse": {
+      "equal": 0.031788233627772014,
+      "count_only": 0.02907406615205928,
+      "variance_only": 0.028247989101322313,
+      "joint_known": 0.02642891996076554,
+      "inverse_mistake": 0.03478537570060176,
+      "joint_band_estimate": 0.026439457461838112,
+      "joint_knot_estimate": 0.034197990339907475
+    },
+    "band_estimate_gain_vs_equal": {
+      "gain": 0.16826276755626035,
+      "lo": 0.14321925190456367,
+      "hi": 0.19481061899251123
+    },
+    "band_estimate_gain_vs_known": {
+      "gain": -0.00039871099871713334,
+      "lo": -0.0011140641203678803,
+      "hi": 0.00029001950329869073
+    }
+  },
+  "shift": {
+    "joint_known_worse_than_raw_seeds": 20,
+    "mean_rmse": {
+      "equal": 0.11149841905968368,
+      "count_only": 0.11262950922796207,
+      "variance_only": 0.11202491912981065,
+      "joint_known": 0.1118478239875768,
+      "inverse_mistake": 0.11356767414608426,
+      "joint_band_estimate": 0.11182065651473697,
+      "joint_knot_estimate": 0.11086441783993392
+    },
+    "band_estimate_gain_vs_equal": {
+      "gain": -0.0028900629961470248,
+      "lo": -0.019328347850718956,
+      "hi": 0.013357728672601986
+    },
+    "band_estimate_gain_vs_known": {
+      "gain": 0.00024289674909416803,
+      "lo": -0.00022029744787767093,
+      "hi": 0.0007346328951178836
+    }
+  }
+}

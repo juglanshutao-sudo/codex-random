@@ -1,0 +1,105 @@
+Python 3.12.14
+Linux 6.18.64 x86_64 GNU/Linux
+{
+  "unique_horizon_8": [
+    {
+      "calibrate": 0,
+      "prepare": 0,
+      "measure": 3,
+      "signoff": 6
+    }
+  ],
+  "insertion": [
+    [
+      "prepare",
+      0
+    ],
+    [
+      "measure",
+      3
+    ],
+    [
+      "calibrate",
+      0
+    ],
+    [
+      "signoff",
+      6
+    ]
+  ],
+  "bound": 8
+}
+test_all_rules_and_half_open_handoff (test_core.Checks.test_all_rules_and_half_open_handoff) ... ok
+test_budget_and_threshold (test_core.Checks.test_budget_and_threshold) ... ok
+test_cli_round_trip_and_failure (test_core.Checks.test_cli_round_trip_and_failure) ... ok
+test_exact_vs_independent_start_time_product (test_core.Checks.test_exact_vs_independent_start_time_product) ... ok
+test_input_validation (test_core.Checks.test_input_validation) ... ok
+test_successor_diamond (test_core.Checks.test_successor_diamond) ... ok
+test_tampered_schedule (test_core.Checks.test_tampered_schedule) ... ok
+test_unconstrained_zero_demand (test_core.Checks.test_unconstrained_zero_demand) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.249s
+
+OK
+{
+  "test_projects": 288,
+  "audited_test_schedules": 5760,
+  "fixed": "tail",
+  "threshold": 4,
+  "mean_gain_percent": 0.44552316115711155,
+  "ci95": [
+    0.21295277146966407,
+    0.692957580150598
+  ],
+  "supported": false,
+  "wins": 60,
+  "ties": 197,
+  "losses": 31,
+  "mean_percent_above_bound": {
+    "tail": 19.187550078255676,
+    "successors": 21.072420875564458,
+    "scarce": 23.721167466939765,
+    "switch": 18.619981319337157,
+    "random": 29.129201189021703,
+    "tail4": 17.902438559176765,
+    "successors4": 18.735119516238218,
+    "scarce4": 23.13146391863204,
+    "switch4": 17.952226945555182,
+    "random4": 23.858406075449974
+  },
+  "exact_projects": 16,
+  "certified": 16,
+  "switch_optimal": 14
+}
+makespan 8  |  lower bound 8  |  feasible
+job                    start   end
+calibrate                  0     3
+prepare                    0     3
+measure                    3     6
+signoff                    6     8
+resource               peak / cap    full-capacity intervals [start,end)
+bench                    2 / 2      [0,6)
+technician               1 / 1      [0,3) [6,8)
+makespan 8  |  lower bound 8  |  feasible
+job                    start   end
+calibrate                  0     3
+prepare                    0     3
+measure                    3     6
+signoff                    6     8
+resource               peak / cap    full-capacity intervals [start,end)
+bench                    2 / 2      [0,6)
+technician               1 / 1      [0,3) [6,8)
+{
+  "proven": true,
+  "lower": 8,
+  "upper": 8,
+  "nodes": 5,
+  "budget": 50000,
+  "start": {
+    "calibrate": 0,
+    "prepare": 0,
+    "measure": 3,
+    "signoff": 6
+  }
+}

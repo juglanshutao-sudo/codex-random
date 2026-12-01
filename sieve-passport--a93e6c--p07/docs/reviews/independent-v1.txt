@@ -1,0 +1,79 @@
+Commit 117d0242150a4ad1c4b4364ff490acdea3ac857a
+First sandbox execution
+D10 < 0.5 mm; D35 = 0.707106781187 mm; D50 = [1,2] mm; D90 > 4 mm
+✔ Memphis §2.8 seven printed values and three independently read diameters (9.737211ms)
+✔ Memphis Table 2 bottom fraction and independently reported passing (0.893998ms)
+✔ exact thresholds, both censored tails and nonunique inverse (2.373159ms)
+✔ mass gain and loss on inclusive checkbox boundary, no normalization of QA (2.478557ms)
+✔ invalid inputs never generate a report; single sieve supported (3.064755ms)
+✔ file round trip reanalyses input, ignores stale conclusions (3.897198ms)
+✔ all committed reports reproduce directly from current implementation (1.559247ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.686648
+memphis-617 source_g 617 recovered_g 617
+max published passing difference, percentage points: 0.011183
+D10: computed 0.144139 mm; source graph 0.14 mm
+D30: computed 0.271982 mm; source graph 0.27 mm
+D60: computed 0.424184 mm; source graph 0.42 mm
+memphis-450 source_g 450 recovered_g 450.0
+max published passing difference, percentage points: 0.002222
+D50: below 0.075 mm; source pan share rounds to 62.00%
+Traceback (most recent call last):
+  File "/tmp/rvisual-a93e6c-p07/tests/browser.py", line 17, in <module>
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT)) as http, sync_playwright() as pw, TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+Rerun of bundled suite with local loopback
+D10 < 0.5 mm; D35 = 0.707106781187 mm; D50 = [1,2] mm; D90 > 4 mm
+✔ Memphis §2.8 seven printed values and three independently read diameters (3.352139ms)
+✔ Memphis Table 2 bottom fraction and independently reported passing (1.173475ms)
+✔ exact thresholds, both censored tails and nonunique inverse (2.35035ms)
+✔ mass gain and loss on inclusive checkbox boundary, no normalization of QA (1.03431ms)
+✔ invalid inputs never generate a report; single sieve supported (1.123179ms)
+✔ file round trip reanalyses input, ignores stale conclusions (2.281424ms)
+✔ all committed reports reproduce directly from current implementation (1.478149ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22.177856
+memphis-617 source_g 617 recovered_g 617
+max published passing difference, percentage points: 0.011183
+D10: computed 0.144139 mm; source graph 0.14 mm
+D30: computed 0.271982 mm; source graph 0.27 mm
+D60: computed 0.424184 mm; source graph 0.42 mm
+memphis-450 source_g 450 recovered_g 450.0
+max published passing difference, percentage points: 0.002222
+D50: below 0.075 mm; source pan share rounds to 62.00%
+Reference: 7 sieve rows rendered; D50 = 0.3658 mm
+Plateau and censoring, QA withholding, add/delete, invalidation, JSON download and reload: verified
+390px mobile: no page overflow; median censored below 0.075 mm; page exceptions: 0
+
+Independent browser cases
+Hand entered masses 20/100/40, pan 40, initial 200. Passing: ['90.00', '40.00', '20.00'] D65 D65 · 筛间对数内插　2 mm / 40.00% → 8 mm / 90.00%
+pan 39 质量闭合在容差内差 -1 g · -0.5% 4.019
+pan 38.999999 质量闭合超差差 -1.000001 g · -0.5000005% 暂缓
+pan 41 质量闭合在容差内差 +1 g · +0.5% 3.981
+pan 41.000001 质量闭合超差差 +1.000001 g · +0.5000005% 暂缓
+Empty optional query: 数据待补全目标分位需为 0 至 100 的数值，最多六位小数。 live plot count 0 save disabled True
+Downloaded 质量核查-Q4.sieve.json bytes 2542 D65 result {'percent': 65, 'kind': 'interpolated', 'mm': 3.999999999999999, 'points': [{'mm': 2, 'passing_pct': 40}, {'mm': 8, 'passing_pct': 90}]}
+Independent JSON reopened after reload. Re-entered name and D65 match.
+Wrong schema rejected without replacing sheet; edited cached result 999 recomputed to 4.
+Round-trip boundary: accepted 149289 bytes; own output 151562 bytes; re-import: 导入失败 · 记录超过 150 KB。
+Large raw decimal accepted and exported 153506
+Page errors: []

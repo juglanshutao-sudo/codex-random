@@ -1,0 +1,196 @@
+{
+  "scoring": "six hand-scored fixtures passed",
+  "physics": {
+    "drawX": 7.945208333333365,
+    "chainContacts": [
+      "b/r",
+      "b/c"
+    ],
+    "maxObservedOverlap": 1.1102230246251565e-16
+  },
+  "choices": [
+    {
+      "name": "clean",
+      "tactic": "靠营",
+      "candidates": 45,
+      "shot": {
+        "angle": 0,
+        "power": 43,
+        "spin": 0
+      }
+    },
+    {
+      "name": "takeout",
+      "tactic": "击打",
+      "candidates": 60,
+      "shot": {
+        "angle": 0,
+        "power": 100,
+        "spin": 0
+      }
+    },
+    {
+      "name": "covered",
+      "tactic": "靠营",
+      "candidates": 60,
+      "shot": {
+        "angle": -4,
+        "power": 46,
+        "spin": 1
+      }
+    },
+    {
+      "name": "protect",
+      "tactic": "靠营",
+      "candidates": 46,
+      "shot": {
+        "angle": -3,
+        "power": 43,
+        "spin": 0
+      }
+    }
+  ],
+  "ends": [
+    {
+      "team": "blue",
+      "points": 3,
+      "ids": [
+        "1-2",
+        "1-4",
+        "1-6"
+      ],
+      "hammer": "blue",
+      "end": 1
+    },
+    {
+      "team": "blue",
+      "points": 2,
+      "ids": [
+        "2-5",
+        "2-1"
+      ],
+      "hammer": "red",
+      "end": 2
+    }
+  ],
+  "finishes": [
+    [
+      {
+        "id": "1-2",
+        "team": "blue",
+        "x": 7.938196229867828,
+        "y": -0.09828861661275708
+      },
+      {
+        "id": "1-4",
+        "team": "blue",
+        "x": 8.07241848670207,
+        "y": 0.2683083568790648
+      },
+      {
+        "id": "1-6",
+        "team": "blue",
+        "x": 7.258667250020972,
+        "y": 0.10324932146528105
+      }
+    ],
+    [
+      {
+        "id": "2-1",
+        "team": "blue",
+        "x": 8.395765277777812,
+        "y": 0
+      },
+      {
+        "id": "2-2",
+        "team": "red",
+        "x": 9.372061964555943,
+        "y": -1.5313775786883252
+      },
+      {
+        "id": "2-3",
+        "team": "blue",
+        "x": 9.133398037805511,
+        "y": 1.9390163025079512
+      },
+      {
+        "id": "2-4",
+        "team": "red",
+        "x": 8.315828305428953,
+        "y": 0.543039615499321
+      },
+      {
+        "id": "2-5",
+        "team": "blue",
+        "x": 7.913931944444474,
+        "y": 0
+      }
+    ]
+  ],
+  "archive": {
+    "ruleset": "button-ice-1",
+    "shots": [
+      {
+        "angle": 0,
+        "power": 42,
+        "spin": 0
+      },
+      {
+        "angle": 0,
+        "power": 100,
+        "spin": 0
+      },
+      {
+        "angle": 4,
+        "power": 46,
+        "spin": 0
+      },
+      {
+        "angle": 3,
+        "power": 64,
+        "spin": 0
+      },
+      {
+        "angle": -6,
+        "power": 64,
+        "spin": 0
+      },
+      {
+        "angle": 4,
+        "power": 39,
+        "spin": -1
+      },
+      {
+        "angle": 0,
+        "power": 43,
+        "spin": 0
+      },
+      {
+        "angle": 0,
+        "power": 42,
+        "spin": 0
+      },
+      {
+        "angle": 2,
+        "power": 83,
+        "spin": 0
+      },
+      {
+        "angle": 4,
+        "power": 46,
+        "spin": 0
+      },
+      {
+        "angle": 0,
+        "power": 43,
+        "spin": 0
+      },
+      {
+        "angle": -6,
+        "power": 64,
+        "spin": 0
+      }
+    ],
+    "advanced": true
+  }
+}

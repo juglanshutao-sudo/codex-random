@@ -1,0 +1,18 @@
+{
+  "psychrolib": "2.5.0",
+  "seed": 15321,
+  "cases": 544,
+  "fog_cases": 73,
+  "maximum_absolute_errors": {
+    "temperature_error_c": 0.0005814632101071027,
+    "vapor_error_g_kg_da": 0.07027319283248179,
+    "liquid_error_g_kg_da": 0.0003329491508434479,
+    "rh_error_percent_points": 0.004920532112407727
+  },
+  "tolerances": {
+    "temperature_error_c": 0.012,
+    "vapor_error_g_kg_da": 0.1,
+    "liquid_error_g_kg_da": 0.02,
+    "rh_error_percent_points": 0.04
+  }
+}

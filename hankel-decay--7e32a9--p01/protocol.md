@@ -1,0 +1,17 @@
+# Hankel Decay implementation plan
+
+Two real damped sinusoids, sampled at 1 kHz for 96 samples, share equal initial amplitudes and have independent phases. Their midpoint is uniform from 165 to 195 Hz. We compare a rank-four SVD matrix pencil to a Hann-windowed, 16× zero-padded periodogram with local peaks and log-parabolic refinement. Both receive the correct count of two modes. The pencil assumes constant exponential decay, while the FFT baseline only estimates frequency.
+
+- V0 uses exact noiseless poles at 7 Hz separation. Both frequency and decay must match to within 0.001 in their respective units.
+- V1 runs 32 fixed replicates per cell at separations 5, 9, 15, 26 Hz, slow decay pairs (7, 11) s⁻¹ or fast pairs (22, 33) s⁻¹, and realized SNR 10, 20, or 35 dB. Each signal, perturbation, and phase is shared across estimators. The Gaussian draw determines the noise direction. Scaling it to a fixed norm to realize the target SNR couples the sample values. Seeds are reused across cells to share midpoint, phases, and unscaled noise direction. Record per-trial output, aggregate denominators and paired outcomes.
+- A trial meets both frequency tolerances when each sorted absolute frequency error is within 2 Hz. This is an error criterion and does not impose any additional estimate-separation threshold. Primary contrast pools the two slow-decay cells at 5 and 9 Hz separation and 35 dB with equal weighting. A gain of at least 0.25 over the FFT supports the prespecified claim for this grid. A smaller gain fails the stated threshold. No other cell rescues the primary contrast.
+- Record damping MAE and signed worst error separately and identify failed pole estimates. Do not interpret the sweep as a universal resolution bound. Index cells and trials, preserve raw estimates, score a separate rectangular FFT variant as a sensitivity check, and use paired wins and losses to clarify the comparison.
+- V2 requires independent problem/prior-art review, independent method review and independent reproduction. V3 will investigate a substantive gap using evidence from V1 and V2.
+
+## V3 comparison defined before running
+
+For each trial with two pencil frequencies, hold those frequencies fixed and fit two decay rates in [0, 80] s⁻¹. Eliminate the four sine and cosine coefficients by least squares at every candidate pair of decay rates. Start once at the clipped pencil estimates and once at a neutral 20 s⁻¹ per tone. Return the converged solution with the smaller squared waveform residual. If both starts fail, record the fallback and retain the pencil rates. The fixed frequency estimates prevent the damping step from changing the frequency-tolerance outcome.
+
+The [0, 80] s⁻¹ interval describes the intended physically decaying signal family. At 80 s⁻¹, fewer than 13 samples support one e-fold at the specified sample rate. This explicit prior excludes growth and very rapid decay. The fit is evaluated under that prior with no access to phase, amplitudes, truth, the target SNR or the cell label.
+
+The criterion for adopting the refinement is at least 25% lower pooled damping MAE on trials with two pencil frequencies, with no more than a 10% increase in damping MAE on the subset that meets both frequency tolerances. Among fitted trials, retain original and fitted rates, residual and fallback status, and separately report result coverage. These are paired descriptive comparisons on the existing grid after inspecting the V1 aggregate. A subsequent held-out check is needed for generalization.

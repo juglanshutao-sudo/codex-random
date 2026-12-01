@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f0e4">
+<title>潮界 Tideline · 封路棋</title>
+<link rel="icon" href="assets/beacon.png"><link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script><script src="storage.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <div class="wordmark"><span class="mark" aria-hidden="true">✦</span><strong>封路棋</strong><span class="mast-en">COUNTERMARCH</span></div>
+  <nav aria-label="对局工具"><button id="rules"><span aria-hidden="true" class="book"></span>玩法</button><button id="record"><span aria-hidden="true" class="log-icon">☷</span>棋谱</button></nav>
+</div></header>
+<main>
+<section class="hero"><div class="hero-text"><h1>潮界 <em>Tideline</em></h1><p>走过的浅滩会被潮水淹没。让对手先无路可走。</p></div><img src="assets/headland.png" alt="" class="headland"></section>
+<div class="game-layout">
+<section class="board-section" aria-labelledby="map-name">
+<div class="panel-heading"><div><span class="tiny" id="chart-no">CHART 01</span><h2 id="map-name">双灯浅滩</h2></div><span class="map-tag"><span id="board-status"></span><span class="map-size">7 × 7</span></span></div>
+<div class="map-field"><div class="map-inner">
+<span class="map-north" aria-hidden="true">N<i>↑</i></span>
+<div class="axes"><div id="cols" aria-hidden="true"></div><div id="rows" aria-hidden="true"></div><div id="board" role="group" aria-label="潮界棋盘，方向键选格，回车落子"></div></div>
+<span class="map-scale" aria-hidden="true">┝━━┿━━┥</span></div></div>
+<div class="legend"><span><i class="sample-open"></i>浅滩</span><span><i class="sample-target"></i>可走格</span><span><i class="sample-water">≈</i>淹没</span></div>
+
+</section>
+<aside>
+<div class="panel-heading"><div><span class="tiny">PILOT'S LOG</span><h2>领航日志</h2></div></div>
+<section class="status"><i class="rose" aria-hidden="true"></i><div class="watch" id="watch">第 01 回合</div><h3 id="turn" aria-live="polite">轮到你行棋</h3><p id="cue">点选橙色标记的相邻浅滩。</p></section>
+<section id="study-panel" hidden aria-labelledby="study-title">
+<div class="study-heading"><h3 id="study-title">变着研习</h3><span>三层搜索</span></div>
+<div class="study-table" role="table" aria-label="比较原谱与试走">
+<div class="study-row study-labels" role="row"><span>走法</span><span>落点</span><span>预计应对</span><span>评分</span></div>
+<div id="book-line" class="study-row" role="row"></div><div id="trial-line" class="study-row" role="row"></div></div>
+<p id="study-explain" aria-live="polite"></p><button id="fork" class="flat">沿试走另开一局 ↗</button><span id="fork-error" role="status"></span>
+</section>
+<div id="replay-controls" hidden><div class="review-nav"><button id="prev" aria-label="上一步">←</button><strong id="frame"></strong><button id="next" aria-label="下一步">→</button></div><div class="review-tools"><button id="study-toggle" class="primary">比较走法</button><button id="exit-review" class="flat">返回对局</button></div></div>
+<div class="players"><div class="player"><img src="assets/beacon.png" alt=""><div><b>赤灯 <small>你</small></b><span>灯塔</span></div><strong id="p0loc">C3</strong></div>
+<div class="player"><img src="assets/buoy.png" alt=""><div><b>青标 <small>AI</small></b><span id="ai-name">标准搜索</span></div><strong id="p1loc">E5</strong></div></div>
+<section class="tide-meter"><div><h3>潮水进度</h3><span><b id="flood-n"></b> / 49 格</span></div><div class="meter" role="meter" aria-label="已淹没格数" aria-valuemin="0" aria-valuemax="49" aria-valuenow="12"><i id="meter-fill"></i></div></section>
+<div class="actions"><button id="new" class="primary"><span aria-hidden="true">＋</span> 新对局</button><button id="open-log" class="flat">查看棋谱 <span aria-hidden="true">↗</span></button></div>
+</aside></div>
+<footer><span class="footer-brand">Tideline</span><span id="save-note">对局自动保存在此浏览器</span></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title"><header><h2 id="sheet-title"></h2><button id="close" aria-label="关闭">×</button></header><div id="sheet-body"></div></dialog>
+</body></html>

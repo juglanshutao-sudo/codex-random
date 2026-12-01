@@ -1,0 +1,27 @@
+{
+  "project_id": "20261201-a93e6c-P08",
+  "batch_id": "20261201-a93e6c",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "category": "C",
+  "purpose": "地学数据使用者在分析前核对打包后的观测值",
+  "core_mechanism": "按CF约定在存储域判断缺失/有效范围，再应用缩放偏移",
+  "main_user_action": "读取NetCDF变量，复算缺测与比例转换，抽查和导出可追踪样点",
+  "inputs_outputs": "NetCDF文件与变量→原码/物理值对照及汇总",
+  "project_path": "cf-lens--a93e6c--p08",
+  "title": "CF Lens",
+  "summary": "地学数据使用者在分析前核对打包后的观测值。按CF约定在存储域判断缺失/有效范围，再应用缩放偏移。",
+  "version": "V1",
+  "status": "独立评审中",
+  "claim_event_id": "20261201-a93e6c-P08-01",
+  "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
+  "research": false,
+  "keywords": [
+    "cf",
+    "lens"
+  ],
+  "v1_commit": "d83ce72ebd14d43d383037a8eea83c6feb3e1592",
+  "demo": "evidence/v1-acceptance.txt",
+  "evidence": "evidence/v1-acceptance.txt",
+  "review": "docs/reviews/independent-v1.md"
+}

@@ -1,0 +1,15 @@
+.....F
+======================================================================
+FAIL: test_witness_does_not_expand_full_join (test_cli.Interface.test_witness_does_not_expand_full_join)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/dependency-chase--2791--p12/tests/test_cli.py", line 45, in test_witness_does_not_expand_full_join
+    self.assertEqual(found.returncode, 0, found.stderr)
+AssertionError: 2 != 0 : usage: main.py [-h] {analyze,replay,instance} ...
+main.py: error: argument command: invalid choice: 'witness' (choose from analyze, replay, instance)
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.862s
+
+FAILED (failures=1)

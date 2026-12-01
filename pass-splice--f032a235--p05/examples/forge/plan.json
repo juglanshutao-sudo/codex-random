@@ -1,0 +1,57 @@
+{
+  "well": "FORGE 78B-32",
+  "datum": "KB",
+  "depth_unit": "M",
+  "sources": {
+    "main": {
+      "file": "main.las"
+    },
+    "repeat": {
+      "file": "repeat.las"
+    }
+  },
+  "channels": [
+    {
+      "name": "gamma",
+      "unit": "GAPI",
+      "priority": [
+        {
+          "source": "main",
+          "curve": "GR_STGC"
+        },
+        {
+          "source": "repeat",
+          "curve": "GR_STGC"
+        }
+      ]
+    },
+    {
+      "name": "caliper",
+      "unit": "MM",
+      "priority": [
+        {
+          "source": "repeat",
+          "curve": "CALI"
+        },
+        {
+          "source": "main",
+          "curve": "CALI"
+        }
+      ]
+    },
+    {
+      "name": "crossplot_porosity",
+      "unit": "%",
+      "priority": [
+        {
+          "source": "main",
+          "curve": "PHIX"
+        },
+        {
+          "source": "repeat",
+          "curve": "PHIX"
+        }
+      ]
+    }
+  ]
+}

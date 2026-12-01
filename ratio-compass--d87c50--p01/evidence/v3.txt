@@ -1,0 +1,42 @@
+test_central_mass_matches_erf (test_ratio.RatioTests.test_central_mass_matches_erf) ... ok
+test_cli_rejects_invalid_uncertainty (test_ratio.RatioTests.test_cli_rejects_invalid_uncertainty) ... ok
+test_delta_covariance (test_ratio.RatioTests.test_delta_covariance) ... ok
+test_denominator_crossing_threshold (test_ratio.RatioTests.test_denominator_crossing_threshold) ... ok
+test_exact_shapes (test_ratio.RatioTests.test_exact_shapes) ... ok
+test_invalid_inputs (test_ratio.RatioTests.test_invalid_inputs) ... ok
+test_nearly_tangent_ellipse_in_both_directions (test_ratio.RatioTests.test_nearly_tangent_ellipse_in_both_directions) ... ok
+test_sign_and_scale (test_ratio.RatioTests.test_sign_and_scale) ... ok
+test_tiny_positive_confidence_at_cli (test_ratio.RatioTests.test_tiny_positive_confidence_at_cli) ... ok
+test_too_narrow_for_numeric_endpoints_is_explicit (test_ratio.RatioTests.test_too_narrow_for_numeric_endpoints_is_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.338s
+
+OK
+Wrote 27 cells × 8192 trials to /tmp/tmplonqocm3
+27 cells × 8192 membership and boundedness checks passed. Saved summaries and raw arrays reproduced.
+cases 838
+topology_mismatches 0
+strict_probes 4136
+strict_mismatches 0
+boundary_probes 54
+boundary_mismatches 0
+{
+  "confidence": 1e-18,
+  "topology": "bounded",
+  "fieller": [
+    [
+      "0.4999999999999999993",
+      "0.5000000000000000007"
+    ]
+  ],
+  "delta": [
+    "0.4999999999999999993",
+    "0.5000000000000000007"
+  ]
+}
+2c39e312912308a58c9f386412ce5cbf38b642987733386e727dbfbf07b750bc  PROTOCOL.md
+19bb43b290fdcf8c90f1ee7e681fb270ea96bb294a1f8c982d9c4e119987fdc2  results/summary.csv
+66952bdce7fcd41a5ff01104cdeed23e0a2172a7b5b16d6332e535ee6e05c8c4  results/raw.npz
+b4e64a1d3dc2ba649d724222d4414f88ab5571190f64c485b066750883497d5e  results/report.md
+a1a09c468cd2966e7344337cfa7cf0f828e6d18d8ccc1c0b7d9addabc6eaa7b5  evidence/stress/panel.csv

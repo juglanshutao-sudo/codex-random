@@ -1,0 +1,121 @@
+test_ambiguous_database_keys (test_portage.ExportTest.test_ambiguous_database_keys) ... FAIL
+test_aux_cycle (test_portage.ExportTest.test_aux_cycle) ... FAIL
+test_closure_verbatim_and_provenance (test_portage.ExportTest.test_closure_verbatim_and_provenance) ... FAIL
+test_cycle (test_portage.ExportTest.test_cycle) ... FAIL
+test_existing_bundle_survives (test_portage.ExportTest.test_existing_bundle_survives) ... ok
+test_missing_crossref (test_portage.ExportTest.test_missing_crossref) ... FAIL
+test_parent_order_repair (test_portage.ExportTest.test_parent_order_repair) ... FAIL
+test_redefinitions_bound_at_use (test_portage.ExportTest.test_redefinitions_bound_at_use) ... FAIL
+test_syntax_error (test_portage.ExportTest.test_syntax_error) ... FAIL
+test_texlive_examples (test_portage.ExportTest.test_texlive_examples) ... 
+  test_texlive_examples (test_portage.ExportTest.test_texlive_examples) (subset='article-crossref,book-crossref,inbook-full') ... FAIL
+  test_texlive_examples (test_portage.ExportTest.test_texlive_examples) (subset='*') ... FAIL
+test_undefined_macro (test_portage.ExportTest.test_undefined_macro) ... FAIL
+test_wildcard (test_portage.ExportTest.test_wildcard) ... FAIL
+
+======================================================================
+FAIL: test_ambiguous_database_keys (test_portage.ExportTest.test_ambiguous_database_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 60, in test_ambiguous_database_keys
+    self.assertIn('duplicate', p.stderr)
+AssertionError: 'duplicate' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_aux_cycle (test_portage.ExportTest.test_aux_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 99, in test_aux_cycle
+    self.assertIn('cycle', p.stderr)
+AssertionError: 'cycle' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_closure_verbatim_and_provenance (test_portage.ExportTest.test_closure_verbatim_and_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 39, in test_closure_verbatim_and_provenance
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_cycle (test_portage.ExportTest.test_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 76, in test_cycle
+    self.assertIn('x -> y -> x', p.stderr)
+AssertionError: 'x -> y -> x' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_missing_crossref (test_portage.ExportTest.test_missing_crossref)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 70, in test_missing_crossref
+    self.assertIn('unknown', p.stderr)
+AssertionError: 'unknown' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_parent_order_repair (test_portage.ExportTest.test_parent_order_repair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 103, in test_parent_order_repair
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_redefinitions_bound_at_use (test_portage.ExportTest.test_redefinitions_bound_at_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 52, in test_redefinitions_bound_at_use
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_syntax_error (test_portage.ExportTest.test_syntax_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 81, in test_syntax_error
+    self.assertIn('master.bib:1', p.stderr)
+AssertionError: 'master.bib:1' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_texlive_examples (test_portage.ExportTest.test_texlive_examples) (subset='article-crossref,book-crossref,inbook-full')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 115, in test_texlive_examples
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_texlive_examples (test_portage.ExportTest.test_texlive_examples) (subset='*')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 115, in test_texlive_examples
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_undefined_macro (test_portage.ExportTest.test_undefined_macro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 86, in test_undefined_macro
+    self.assertIn('unknown', p.stderr)
+AssertionError: 'unknown' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_wildcard (test_portage.ExportTest.test_wildcard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-993475da/bib-portage--993475da--p07/tests/test_portage.py", line 64, in test_wildcard
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.149s
+
+FAILED (failures=12)

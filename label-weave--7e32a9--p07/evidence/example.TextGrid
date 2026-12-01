@@ -1,0 +1,123 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 14
+tiers? <exists>
+size = 5
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "Intervals 1"
+        xmin = 0
+        xmax = 14
+        intervals: size = 9
+        intervals [1]:
+            xmin = 0
+            xmax = 0.4
+            text = ""
+        intervals [2]:
+            xmin = 0.4
+            xmax = 4.65
+            text = "Opening narration"
+        intervals [3]:
+            xmin = 4.65
+            xmax = 5.5
+            text = ""
+        intervals [4]:
+            xmin = 5.5
+            xmax = 8.73
+            text = "Guest reply"
+        intervals [5]:
+            xmin = 8.73
+            xmax = 9.15
+            text = ""
+        intervals [6]:
+            xmin = 9.15
+            xmax = 11.4
+            text = "Closing narration"
+        intervals [7]:
+            xmin = 11.4
+            xmax = 11.55
+            text = ""
+        intervals [8]:
+            xmin = 11.55
+            xmax = 12
+            text = "Room tone tail"
+        intervals [9]:
+            xmin = 12
+            xmax = 14
+            text = ""
+    item [2]:
+        class = "IntervalTier"
+        name = "Intervals 2"
+        xmin = 0
+        xmax = 14
+        intervals: size = 7
+        intervals [1]:
+            xmin = 0
+            xmax = 2.55
+            text = ""
+        intervals [2]:
+            xmin = 2.55
+            xmax = 3.5
+            text = "footstep detail"
+        intervals [3]:
+            xmin = 3.5
+            xmax = 3.7
+            text = ""
+        intervals [4]:
+            xmin = 3.7
+            xmax = 5.23
+            text = "street fades in"
+        intervals [5]:
+            xmin = 5.23
+            xmax = 6.32
+            text = ""
+        intervals [6]:
+            xmin = 6.32
+            xmax = 7.49
+            text = "“Morning light”"
+        intervals [7]:
+            xmin = 7.49
+            xmax = 14
+            text = ""
+    item [3]:
+        class = "IntervalTier"
+        name = "Words ""detail"""
+        xmin = 0
+        xmax = 14
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0
+            xmax = 1.1
+            text = ""
+        intervals [2]:
+            xmin = 1.1
+            xmax = 2.26
+            text = "garden gate"
+        intervals [3]:
+            xmin = 2.26
+            xmax = 14
+            text = ""
+    item [4]:
+        class = "TextTier"
+        name = "Points 1"
+        xmin = 0
+        xmax = 14
+        points: size = 2
+        points [1]:
+            number = 8.7
+            mark = "edit click"
+        points [2]:
+            number = 10.05
+            mark = "background bell"
+    item [5]:
+        class = "TextTier"
+        name = "Points 2"
+        xmin = 0
+        xmax = 14
+        points: size = 1
+        points [1]:
+            number = 8.7
+            mark = "desk cue"

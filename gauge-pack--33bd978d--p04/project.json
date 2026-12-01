@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33bd978d",
+  "project_id": "20261201-33bd978d-P04",
+  "slot": "P04",
+  "title": "表计字节账",
+  "name": "表计字节账",
+  "version": "V3+",
+  "category": "G",
+  "project_path": "gauge-pack--33bd978d--p04",
+  "owner": "/root/p04",
+  "status": "研发与独立审查通过",
+  "purpose": "研究整数遥测压缩的切换代价",
+  "main_user_action": "对比两种固定预测器与按块选择",
+  "core_mechanism": "有符号残差 ZigZag/ULEB128、选择符和尾块逐字节核算",
+  "inputs_outputs": "整数序列 → 可逆字节流、逐轨基线比",
+  "research": true,
+  "demand_evidenced": false,
+  "claim_sequence": 84,
+  "code_revision": "d07e750977c77b187269d621a93f079ef770dc85",
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "run": "README.md",
+  "review": "reviews/README.md",
+  "demo": "evidence/selector-costs.png",
+  "stage_log": "README.md",
+  "result": "16 条预定轨迹上按块选择比最优固定基线少 11718 字节；两条实测表计轨迹都由固定编码器得到更小文件。",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p03",
+      "role": "问题与已有工作",
+      "path": "reviews/P04-p03.md"
+    },
+    {
+      "reviewer": "/root/p01",
+      "role": "方法与实现",
+      "path": "reviews/P04-p01.md"
+    },
+    {
+      "reviewer": "/root/p02",
+      "role": "独立复现与反例",
+      "path": "reviews/P04-p02.md"
+    }
+  ],
+  "verified_artifacts": {
+    "evidence/results/decision.json": "eba26d8a7e11f7d6b281df085654450cc8ca03f4616662d87186229edc37da2b",
+    "evidence/results/traces.csv": "7e9144de5bae46bb6728eeb447e8127291240eab45fc0f8d934af6f4ffd93249",
+    "evidence/selector-costs.png": "9a4312f4c51a2bb7e9c17e371d61ceb2495b3b5293274f95aaf1fe5bcc88c057"
+  }
+}

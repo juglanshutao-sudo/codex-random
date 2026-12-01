@@ -1,0 +1,427 @@
+{
+  "origin": "original additive synthesis; no acoustic recordings",
+  "rate": 12000,
+  "encoding": "mono PCM16",
+  "training": [
+    {
+      "path": "train/reed/55.wav",
+      "midi": 55,
+      "seed": 100,
+      "sha256": "39432f537cfa78b73af52f660db546d600cc8c914fb9427491ae6f676fde13f2"
+    },
+    {
+      "path": "train/reed/57.wav",
+      "midi": 57,
+      "seed": 101,
+      "sha256": "e8fd7f1adf5d576f81c3c58647f1a9756541536f976b48ff07d711523535756d"
+    },
+    {
+      "path": "train/reed/60.wav",
+      "midi": 60,
+      "seed": 102,
+      "sha256": "147a2a1ff7e2930442232cd25b5e0d1c5f4010e0b4ff8182c2ea629813343808"
+    },
+    {
+      "path": "train/reed/62.wav",
+      "midi": 62,
+      "seed": 103,
+      "sha256": "75d80733f3ff767bd88f537cd800dca3c54be561c5b967f8c3eeb97294a9f213"
+    },
+    {
+      "path": "train/reed/64.wav",
+      "midi": 64,
+      "seed": 104,
+      "sha256": "26113e33f8701aa8f6245824cd668241f0f6a126ded3245628fb0aa7089e560e"
+    },
+    {
+      "path": "train/wood/48.wav",
+      "midi": 48,
+      "seed": 110,
+      "sha256": "c5d51b11f76eac54b40fe1ecf1a96c41bf182099fefcb5d53a05e72e2172779a"
+    },
+    {
+      "path": "train/wood/52.wav",
+      "midi": 52,
+      "seed": 111,
+      "sha256": "8c6781dd460d533a44de49bca067c2740a733c55c286427a3d3d3ddc1c533e38"
+    },
+    {
+      "path": "train/wood/55.wav",
+      "midi": 55,
+      "seed": 112,
+      "sha256": "a7f029c0d858d44adbbba5735ef91000f5fe4370738792b9fd6d138dd699c952"
+    },
+    {
+      "path": "train/wood/57.wav",
+      "midi": 57,
+      "seed": 113,
+      "sha256": "87dcb6aa3a1653f5a6babaa217c59320392abfa8649d2a142804e83c0aec35fd"
+    },
+    {
+      "path": "train/wood/60.wav",
+      "midi": 60,
+      "seed": 114,
+      "sha256": "04b775ae27b276ecaafe127bce1470fdc5ec6ff0d3c7bfaef05d74be0fdf7d6e"
+    },
+    {
+      "path": "train/glass/60.wav",
+      "midi": 60,
+      "seed": 120,
+      "sha256": "dfbef0ed94be7b6177eba842e3ab82a67ff3f7bcf56753db43d2b3d94dca070e"
+    },
+    {
+      "path": "train/glass/64.wav",
+      "midi": 64,
+      "seed": 121,
+      "sha256": "a3fe11e236df4aea089061eda51ce53749653eb83303c3c9c39389fa20133e8e"
+    },
+    {
+      "path": "train/glass/67.wav",
+      "midi": 67,
+      "seed": 122,
+      "sha256": "9de817b8148e6b2d68a1e2b819a27ed05543777a497d7428346bbcea9ee13a33"
+    },
+    {
+      "path": "train/glass/69.wav",
+      "midi": 69,
+      "seed": 123,
+      "sha256": "9919ea884a081346bc55655f9bd45d29ce311a0dd52ec11c6d2c11f418dd85e6"
+    },
+    {
+      "path": "train/glass/72.wav",
+      "midi": 72,
+      "seed": 124,
+      "sha256": "592505bafe88fa5627b5ec47f83364e6285183cf4c4c2fe07e256530a0c48e7f"
+    }
+  ],
+  "cases": {
+    "round": {
+      "events": {
+        "reed": [
+          {
+            "midi": 60,
+            "start_sample": 0,
+            "samples": 7800,
+            "gain": 0.75,
+            "seed": 1000
+          },
+          {
+            "midi": 57,
+            "start_sample": 8640,
+            "samples": 5040,
+            "gain": 0.62,
+            "seed": 1001
+          },
+          {
+            "midi": 62,
+            "start_sample": 14040,
+            "samples": 6120,
+            "gain": 0.85,
+            "seed": 1002
+          },
+          {
+            "midi": 55,
+            "start_sample": 21120,
+            "samples": 9360,
+            "gain": 0.68,
+            "seed": 1003
+          },
+          {
+            "midi": 64,
+            "start_sample": 31200,
+            "samples": 6240,
+            "gain": 0.72,
+            "seed": 1004
+          }
+        ],
+        "wood": [
+          {
+            "midi": 52,
+            "start_sample": 2160,
+            "samples": 6480,
+            "gain": 0.78,
+            "seed": 1010
+          },
+          {
+            "midi": 57,
+            "start_sample": 9840,
+            "samples": 8400,
+            "gain": 0.83,
+            "seed": 1011
+          },
+          {
+            "midi": 48,
+            "start_sample": 18240,
+            "samples": 5520,
+            "gain": 0.62,
+            "seed": 1012
+          },
+          {
+            "midi": 55,
+            "start_sample": 24240,
+            "samples": 10080,
+            "gain": 0.87,
+            "seed": 1013
+          },
+          {
+            "midi": 60,
+            "start_sample": 33240,
+            "samples": 5400,
+            "gain": 0.67,
+            "seed": 1014
+          }
+        ],
+        "glass": [
+          {
+            "midi": 69,
+            "start_sample": 960,
+            "samples": 8760,
+            "gain": 0.63,
+            "seed": 1020
+          },
+          {
+            "midi": 60,
+            "start_sample": 11040,
+            "samples": 6000,
+            "gain": 0.8,
+            "seed": 1021
+          },
+          {
+            "midi": 67,
+            "start_sample": 18720,
+            "samples": 9840,
+            "gain": 0.76,
+            "seed": 1022
+          },
+          {
+            "midi": 72,
+            "start_sample": 28920,
+            "samples": 9240,
+            "gain": 0.74,
+            "seed": 1023
+          }
+        ]
+      },
+      "sha256": {
+        "reed": "787b8187e007d6e11e74cc8afb73d76c3715fa1b09420c8704208c9e3791a233",
+        "wood": "8485639fb4de7c88e1b72bc72e200bc51c309c8d7cf46487133accde2733513d",
+        "glass": "dfe7faf3cbe112993bd12ebcd2e3b205d9b228917446c6cc3fb77f35420a6e58",
+        "mix": "999318b7b62b293c2dd6b2e869b3e25bc5d42fc6385b5caa57d6e049a7e21e67"
+      }
+    },
+    "crossing": {
+      "events": {
+        "reed": [
+          {
+            "midi": 55,
+            "start_sample": 1200,
+            "samples": 8400,
+            "gain": 0.75,
+            "seed": 1100
+          },
+          {
+            "midi": 64,
+            "start_sample": 10440,
+            "samples": 7560,
+            "gain": 0.83,
+            "seed": 1101
+          },
+          {
+            "midi": 60,
+            "start_sample": 19320,
+            "samples": 9000,
+            "gain": 0.58,
+            "seed": 1102
+          },
+          {
+            "midi": 57,
+            "start_sample": 29280,
+            "samples": 8640,
+            "gain": 0.86,
+            "seed": 1103
+          }
+        ],
+        "wood": [
+          {
+            "midi": 55,
+            "start_sample": 1200,
+            "samples": 8280,
+            "gain": 0.79,
+            "seed": 1110
+          },
+          {
+            "midi": 60,
+            "start_sample": 10440,
+            "samples": 7680,
+            "gain": 0.68,
+            "seed": 1111
+          },
+          {
+            "midi": 55,
+            "start_sample": 19320,
+            "samples": 8880,
+            "gain": 0.62,
+            "seed": 1112
+          },
+          {
+            "midi": 57,
+            "start_sample": 29280,
+            "samples": 8400,
+            "gain": 0.76,
+            "seed": 1113
+          }
+        ],
+        "glass": [
+          {
+            "midi": 60,
+            "start_sample": 1200,
+            "samples": 8640,
+            "gain": 0.69,
+            "seed": 1120
+          },
+          {
+            "midi": 64,
+            "start_sample": 10440,
+            "samples": 7680,
+            "gain": 0.78,
+            "seed": 1121
+          },
+          {
+            "midi": 69,
+            "start_sample": 19320,
+            "samples": 9240,
+            "gain": 0.82,
+            "seed": 1122
+          },
+          {
+            "midi": 67,
+            "start_sample": 29280,
+            "samples": 8760,
+            "gain": 0.62,
+            "seed": 1123
+          }
+        ]
+      },
+      "sha256": {
+        "reed": "95eccffc6f9355e9c0b3c1c23ac219ca915131a6f10aecb152947749b00c843e",
+        "wood": "c024d01414ec9653a53eb996ad1808d473f66257d333a053d5c5a38f5c305b0f",
+        "glass": "d47d88d17edbd0729b61f2bc7bd07381db5eb36a11086e966b87dba49de6a109",
+        "mix": "581a9d531b54b03755087f246dc795f9420e496caef239549495538dbdaad565"
+      }
+    },
+    "shifted": {
+      "events": {
+        "reed": [
+          {
+            "midi": 63,
+            "start_sample": 0,
+            "samples": 7800,
+            "gain": 0.75,
+            "seed": 1200
+          },
+          {
+            "midi": 60,
+            "start_sample": 8640,
+            "samples": 5040,
+            "gain": 0.62,
+            "seed": 1201
+          },
+          {
+            "midi": 65,
+            "start_sample": 14040,
+            "samples": 6120,
+            "gain": 0.85,
+            "seed": 1202
+          },
+          {
+            "midi": 58,
+            "start_sample": 21120,
+            "samples": 9360,
+            "gain": 0.68,
+            "seed": 1203
+          },
+          {
+            "midi": 67,
+            "start_sample": 31200,
+            "samples": 6240,
+            "gain": 0.72,
+            "seed": 1204
+          }
+        ],
+        "wood": [
+          {
+            "midi": 55,
+            "start_sample": 2160,
+            "samples": 6480,
+            "gain": 0.78,
+            "seed": 1210
+          },
+          {
+            "midi": 60,
+            "start_sample": 9840,
+            "samples": 8400,
+            "gain": 0.83,
+            "seed": 1211
+          },
+          {
+            "midi": 51,
+            "start_sample": 18240,
+            "samples": 5520,
+            "gain": 0.62,
+            "seed": 1212
+          },
+          {
+            "midi": 58,
+            "start_sample": 24240,
+            "samples": 10080,
+            "gain": 0.87,
+            "seed": 1213
+          },
+          {
+            "midi": 63,
+            "start_sample": 33240,
+            "samples": 5400,
+            "gain": 0.67,
+            "seed": 1214
+          }
+        ],
+        "glass": [
+          {
+            "midi": 72,
+            "start_sample": 960,
+            "samples": 8760,
+            "gain": 0.63,
+            "seed": 1220
+          },
+          {
+            "midi": 63,
+            "start_sample": 11040,
+            "samples": 6000,
+            "gain": 0.8,
+            "seed": 1221
+          },
+          {
+            "midi": 70,
+            "start_sample": 18720,
+            "samples": 9840,
+            "gain": 0.76,
+            "seed": 1222
+          },
+          {
+            "midi": 75,
+            "start_sample": 28920,
+            "samples": 9240,
+            "gain": 0.74,
+            "seed": 1223
+          }
+        ]
+      },
+      "sha256": {
+        "reed": "cdd855b200fc517fd2730f7dc1d1acd40eb7ed4ad0710b9c0af73a02983252ca",
+        "wood": "eca1bbb04ce2481129a21452a5ebabf70eab78496b92d7f94f95b781953311af",
+        "glass": "0add472f37928c65a0acf55b2d17e7580faaadc4d0b1a7ef1887ebeac5c0c6ee",
+        "mix": "4f92870c380de9215a43214b891fc3f58de722aec269658c1e80f9bdfb8c0d14"
+      }
+    }
+  }
+}

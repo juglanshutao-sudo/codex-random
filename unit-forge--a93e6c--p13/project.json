@@ -1,0 +1,28 @@
+{
+  "project_id": "20261201-a93e6c-P13",
+  "batch_id": "20261201-a93e6c",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "category": "G",
+  "purpose": "科学计算者执行能诊断量纲及仿射温标的表达式",
+  "core_mechanism": "源码位置解析、量纲运算和绝对温度/温差类型语义",
+  "main_user_action": "声明带单位的量、计算并在错误位置得到解释",
+  "inputs_outputs": "表达式程序→值或定位的类型错误",
+  "project_path": "unit-forge--a93e6c--p13",
+  "title": "Unit Forge",
+  "summary": "科学计算者执行能诊断量纲及仿射温标的表达式。源码位置解析、量纲运算和绝对温度/温差类型语义。",
+  "version": "V1",
+  "status": "独立评审中",
+  "claim_event_id": "20261201-a93e6c-P13-01",
+  "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
+  "research": false,
+  "keywords": [
+    "unit",
+    "forge"
+  ],
+  "v1_commit": "8712e7ddab911494ba5618c5c261c3693f60e3ad",
+  "evidence": "evidence/tankless.json",
+  "demo": "evidence/tankless.json",
+  "verification": "./verify.sh",
+  "review": "docs/reviews/independent-v1.md"
+}

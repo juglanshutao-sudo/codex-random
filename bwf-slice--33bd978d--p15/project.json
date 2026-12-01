@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P15",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_sequence": 95,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "C",
+  "title": "录音场次切片",
+  "purpose": "现场录音师按标记切割音频且保留原始时码",
+  "main_user_action": "拆分 PCM Broadcast WAVE 并复核起始样本",
+  "core_mechanism": "RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移",
+  "inputs_outputs": "带标记 BWF → 分段音频及可核对样本清单",
+  "project_path": "bwf-slice--33bd978d--p15",
+  "status": "已登记，待开发波次"
+}

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#3c2535"><title>Pip Parlor · 骰社</title><link rel="stylesheet" href="style.css"><script defer src="game.js"></script><script defer src="ui.js"></script></head>
+<body><header class="mast"><a class="brand" href="#table" aria-label="骰社棋桌"><i class="mark" aria-hidden="true">⚄</i> Pip Parlor<span>骰社</span></a><nav aria-label="牌桌工具"><button id="rules">玩法</button><button id="archive">棋谱</button><button class="new" id="new">开新局 <b>＋</b></button></nav></header>
+<main id="table"><div class="heading"><div><p class="eyebrow" id="mode">策略残局</p><h1 id="title">双四之争</h1></div><div class="edition"><span>TABLE</span><strong id="tableNo">1932</strong></div></div>
+<div class="layout"><section class="board" aria-label="双方棋盘"><div id="north" class="side-label"></div><div id="upper" class="lanes opponent"></div><div class="seam"><i></i><span>◆</span><i></i></div><div id="lower" class="lanes player"></div><div id="south" class="side-label"></div></section>
+<aside class="ticket"><div class="ticket-head"><p class="eyebrow" id="turn">当前手骰</p><b id="ply"></b></div><div class="roll"><div id="currentDie"></div><div><h2 id="action"></h2><p id="subAction"></p></div></div><div id="liveControls"></div><div id="status" role="status" aria-live="polite"></div></aside>
+</div><div class="table-foot"><span id="saved"></span><button id="replay">回看棋局 ↗</button></div></main>
+<dialog id="dialog"><form method="dialog" class="dialog-head"><h2 id="dialogTitle"></h2><button aria-label="关闭" value="close">×</button></form><div id="dialogBody"></div></dialog>
+</body></html>

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P07",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "project_path": "clock-scoresheet--1cb6--p07",
+  "category": "C",
+  "claim_sequence": 183,
+  "purpose": "比赛棋谱整理者",
+  "main_user_action": "还原有逐手时钟批注的耗时",
+  "inputs_outputs": "PGN 主线棋钟、时限→逐手与缺测段报告",
+  "distinct_from_related_projects": [
+    "与音轨及视频时间处理不同，重建双方独立增益棋钟"
+  ],
+  "core_mechanism": "以双方独立的剩余用时序列和 Fischer 增益还原可确定的耗时，对缺测只给跨步区间",
+  "outcome": "真实棋谱逐手还原独立棋钟，给缺测区间标出合计、矛盾和唯一可推的剩余用时。",
+  "demo": "evidence/v3-residual.txt",
+  "run": "python scoresheet.py examples/yyznGmXs.pgn",
+  "exploration": false,
+  "demand_counted": true,
+  "title": "棋钟记谱",
+  "name": "棋钟记谱",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "aec06531c22946c7244b915d2b3ea5a05ff5583c",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p08"
+  ],
+  "references": [
+    "https://ironwoodchess.com/changelog/2026-10-29-pgn-move-timings/",
+    "https://python-chess.readthedocs.io/en/latest/pgn.html",
+    "https://database.lichess.org/"
+  ],
+  "demand_evidence": [
+    "https://ironwoodchess.com/changelog/2026-10-29-pgn-move-timings/"
+  ],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "C",
+    "还原有逐手时钟批注的耗时"
+  ],
+  "evidence": [
+    "evidence/v3-residual.txt",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

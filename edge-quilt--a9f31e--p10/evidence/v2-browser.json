@@ -1,0 +1,52 @@
+{
+  "conflict": "No compatible map. Last blocked seam: A01 east (Water) meets B01 (Meadow). Edit an edge or lift a pin.",
+  "roundtrip": {
+    "dimensions": [
+      7,
+      5
+    ],
+    "pins": {
+      "0": "t4"
+    },
+    "sameRenderedSVG": true,
+    "customTile": {
+      "id": "t13",
+      "name": "Ferry crossing",
+      "edges": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "motif": "field"
+    }
+  },
+  "xml10Exports": [
+    {
+      "case": 1,
+      "normalizedSvgTitle": "Field\ufffdSurvey",
+      "jsonTitlePreserved": true
+    },
+    {
+      "case": 2,
+      "normalizedSvgTitle": "\u6d45\u6ee9 \ud83c\udf0a <&>\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd",
+      "jsonTitlePreserved": true
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "viewport": [
+    1366,
+    920
+  ],
+  "phone": [
+    390,
+    844
+  ],
+  "directIndexHTTP": true,
+  "svgCells": 54,
+  "mobileWrap": true,
+  "touchPin": true,
+  "keyboardPin": true,
+  "invalidImportKeptMap": true,
+  "runtimeErrors": []
+}

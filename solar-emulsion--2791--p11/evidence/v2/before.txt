@@ -1,0 +1,25 @@
+test_continuous_midnight (test_review.Review.test_continuous_midnight) ... FAIL
+test_overlap_and_camera_seam (test_review.Review.test_overlap_and_camera_seam) ... ok
+test_zenith_coverage (test_review.Review.test_zenith_coverage) ... ERROR
+
+======================================================================
+ERROR: test_zenith_coverage (test_review.Review.test_zenith_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/solar-emulsion--2791--p11/tests/test_review.py", line 11, in test_zenith_coverage
+    dense,_=e.collect(a,date(2025,3,21),1,mask,step=.5/60,adaptive=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: collect() got an unexpected keyword argument 'step'
+
+======================================================================
+FAIL: test_continuous_midnight (test_review.Review.test_continuous_midnight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/solar-emulsion--2791--p11/tests/test_review.py", line 26, in test_continuous_midnight
+    self.assertLess(abs(p-n),lim)
+AssertionError: np.float64(0.5584559448846562) not less than 1e-12
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.048s
+
+FAILED (failures=1, errors=1)

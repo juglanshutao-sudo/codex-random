@@ -1,0 +1,201 @@
+{
+  "unit": "micrometre",
+  "strip_width_um": 41000,
+  "radius_um": 1000.0,
+  "holes": [
+    {
+      "id": "bass1",
+      "pitch": "C4",
+      "x": 16000,
+      "y": 6500
+    },
+    {
+      "id": "arrival",
+      "pitch": "C5",
+      "x": 16000,
+      "y": 20500
+    },
+    {
+      "id": "middle",
+      "pitch": "C5",
+      "x": 25000,
+      "y": 20500
+    },
+    {
+      "id": "reply",
+      "pitch": "C5",
+      "x": 34000,
+      "y": 20500
+    },
+    {
+      "id": "accent",
+      "pitch": "C5",
+      "x": 43000,
+      "y": 20500
+    },
+    {
+      "id": "bell1",
+      "pitch": "E5",
+      "x": 52000,
+      "y": 24500
+    },
+    {
+      "id": "bass2",
+      "pitch": "G4",
+      "x": 64000,
+      "y": 14500
+    },
+    {
+      "id": "bell2",
+      "pitch": "G5",
+      "x": 64000,
+      "y": 28500
+    },
+    {
+      "id": "turn",
+      "pitch": "A5",
+      "x": 76000,
+      "y": 30500
+    },
+    {
+      "id": "turn2",
+      "pitch": "G5",
+      "x": 88000,
+      "y": 28500
+    },
+    {
+      "id": "cadence",
+      "pitch": "E5",
+      "x": 100000,
+      "y": 24500
+    },
+    {
+      "id": "echo1",
+      "pitch": "F5",
+      "x": 109000,
+      "y": 26500
+    },
+    {
+      "id": "bass3",
+      "pitch": "F4",
+      "x": 112000,
+      "y": 12500
+    },
+    {
+      "id": "echo2",
+      "pitch": "F5",
+      "x": 118000,
+      "y": 26500
+    },
+    {
+      "id": "echo3",
+      "pitch": "F5",
+      "x": 127000,
+      "y": 26500
+    },
+    {
+      "id": "answer",
+      "pitch": "E5",
+      "x": 136000,
+      "y": 24500
+    },
+    {
+      "id": "down",
+      "pitch": "D5",
+      "x": 148000,
+      "y": 22500
+    },
+    {
+      "id": "bass4",
+      "pitch": "C4",
+      "x": 160000,
+      "y": 6500
+    },
+    {
+      "id": "return",
+      "pitch": "C5",
+      "x": 160000,
+      "y": 20500
+    },
+    {
+      "id": "last1",
+      "pitch": "G4",
+      "x": 184000,
+      "y": 14500
+    },
+    {
+      "id": "last2",
+      "pitch": "D5",
+      "x": 196000,
+      "y": 22500
+    },
+    {
+      "id": "end1",
+      "pitch": "C5",
+      "x": 208000,
+      "y": 20500
+    },
+    {
+      "id": "end2",
+      "pitch": "E5",
+      "x": 208000,
+      "y": 24500
+    },
+    {
+      "id": "end3",
+      "pitch": "G5",
+      "x": 208000,
+      "y": 28500
+    }
+  ],
+  "segments": [
+    {
+      "segment": 1,
+      "page": 1,
+      "start_um": 0,
+      "end_um": 190000,
+      "page_origin_mm": [
+        10,
+        42.0
+      ],
+      "note_ids": [
+        "bass1",
+        "arrival",
+        "middle",
+        "reply",
+        "accent",
+        "bell1",
+        "bass2",
+        "bell2",
+        "turn",
+        "turn2",
+        "cadence",
+        "echo1",
+        "bass3",
+        "echo2",
+        "echo3",
+        "answer",
+        "down",
+        "bass4",
+        "return",
+        "last1"
+      ]
+    },
+    {
+      "segment": 2,
+      "page": 1,
+      "start_um": 190000,
+      "end_um": 222000,
+      "page_origin_mm": [
+        10,
+        102.0
+      ],
+      "note_ids": [
+        "last2",
+        "end1",
+        "end2",
+        "end3"
+      ]
+    }
+  ]
+}

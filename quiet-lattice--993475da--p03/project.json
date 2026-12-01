@@ -1,0 +1,9 @@
+{
+  "project_id": "20261201-993475da-P03",
+  "name": "Quiet Lattice",
+  "category": "audio DSP research",
+  "description": "A paired synthetic experiment measuring coherent harmonic error, noise power, and conditional error distributions in three 8-bit PCM quantizers.",
+  "mechanism": "Signed saturating quantization with matched random streams, coherent FFT and DC conditional error distributions",
+  "entrypoint": "quiet_lattice.py",
+  "status": "V1 implemented; independent review pending"
+}

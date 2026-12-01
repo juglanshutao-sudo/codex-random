@@ -1,0 +1,112 @@
+======================================================================
+ERROR: test_cli_scope (test_receipts.ReceiptTests.test_cli_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 59, in test_cli_scope
+    self.assertIs(result["plan_verified"], True)
+                  ~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'plan_verified'
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk'], value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'expected_sha256'], value='bogus')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'shortest', 'written'], value=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'shortest', 'written'], value=999999)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'shortest', 'written'], value=16.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'shortest', 'sha256'], value='0000000000000000000000000000000000000000000000000000000000000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'shortest', 'step_bytes'], value=[2, 14])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'shortest', 'step_bytes'], value=[3.0, 13])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'shortest', 'final_bytes'], value=14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts) (path=['disk', 'shortest'], value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 39, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_receipts (test_receipts.ReceiptTests.test_bad_receipts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/run-merge-atlas--2791--p03/test_receipts.py", line 44, in test_bad_receipts
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.432s
+
+FAILED (failures=11, errors=1)

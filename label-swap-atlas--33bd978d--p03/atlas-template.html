@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地图标注交换图谱 · Label Swap Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#203631;font:16px/1.55 "Source Sans 3","Noto Sans CJK SC",system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:38px 4vw 55px}h1{font:600 clamp(30px,5vw,54px)/1.1 "Source Sans 3","Noto Sans CJK SC",system-ui,sans-serif;letter-spacing:-.045em;margin:.4em 0}p{max-width:78ch;margin:.35rem 0 1rem}h2{margin:0;font-size:1.1rem}.controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:end;border-block:1px solid #aebbb4;padding:18px 0;margin:24px 0}label{font-size:14px;font-weight:650}select{display:block;background:#fffdf7;color:#203631;min-height:40px;font:inherit;padding:6px 12px;border:1px solid #89968c;border-radius:4px;max-width:100%}#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{padding:16px;border:1px solid #bcc6ba;background:#fffefa;border-radius:5px}article header{display:flex;align-items:center;justify-content:space-between;gap:.5rem}figure{margin:12px 0 8px;overflow:auto}figure.zoomed svg{width:200%;max-width:none}article button{background:#f3f6f0;border:1px solid #93a597;border-radius:4px;color:#234b3b;font:inherit;padding:4px 12px;min-height:38px;cursor:pointer}article button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #a34d26;outline-offset:2px}.diff{font-size:14px;color:#40564c;margin:.55rem 0}.tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}svg{display:block;width:100%;height:auto;background:#f4f5ed;border:1px solid #c5cbc0}svg text{font:600 11px system-ui;fill:#19483c}summary{color:#285545;cursor:pointer}.count{color:#376653;font-variant-numeric:tabular-nums}.note{min-height:1.6em}.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:#465b53;font-size:14px}.dot{color:#c55736}.swatch{color:#37715d}footer{margin-top:26px;font-size:14px;color:#40554c}code{font:14px ui-monospace,monospace}@media(max-width:690px){#cards{grid-template-columns:1fr}main{padding:18px 15px}article{padding:12px}}
+</style>
+<main><h1>地图标注交换图谱</h1>
+<p>当地图容不下所有标注时，撤下一个已有标注，能否换来两个？用相同点位比较四种算法，查看漏标发生在哪里。</p>
+<div class="controls"><label>布局<select id="case"></select></label><label>点位处理顺序<select id="order"><option value="forward">原始顺序</option><option value="reverse">反向顺序</option></select></label></div>
+<p id="note" class="note" aria-live="polite"></p><p class="legend"><span class="swatch">▰ 已选标签框</span><span>● 已标注点</span><span class="dot">× 未标注点</span><span>框内数字为点位编号</span></p>
+<section id="cards" aria-label="四种算法的选点结果"></section>
+<footer>地图使用整数坐标。矩形可接触边界，内部不能相交，也不能覆盖其他点位的中心。图中沿纵向向上为北。</footer></main>
+<script type="application/json" id="corpus"><!--MAP_DATA--></script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('corpus').textContent);
+const caseSelect=document.getElementById('case'), orderSelect=document.getElementById('order');
+const familyNames={sparse:'稀疏对照',corridor:'走廊',cluster:'聚簇'};
+const methodNames={first_fit:'首次可行',swap:'单换双搜索',low_degree:'最小剩余度',exact:'精确最优'};
+const notes={'one-blocker':'一个标签挡住两个彼此兼容的候选。原始顺序下，一次交换即可补回漏标。','two-blockers':'三个兼容标签被两个现有标签挡住。原始顺序下，撤下其中任何一个都不能提高覆盖数。'};
+for (const name of Object.keys(data.maps)) {
+ const parts=name.split('-');const label=name==='one-blocker'?'证例 A · 单个阻挡':name==='two-blockers'?'证例 B · 两个阻挡':familyNames[parts[0]]?familyNames[parts[0]]+' · '+parts[1]:name;
+ caseSelect.add(new Option(label,name));
+}
+function node(tag,t){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e}
+function shape(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e}
+function picture(m,picks){
+ const W=460,H=184,margin=16,scale=Math.min((W-2*margin)/m.width,(H-2*margin)/m.height);
+ const left=(W-m.width*scale)/2,bottom=(H+m.height*scale)/2;
+ const svg=shape('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'所选标签 '+picks.length+' 个，共 '+m.features.length+' 个点'});
+ const sx=x=>left+x*scale,sy=y=>bottom-y*scale,selected=new Map(picks),font=Math.min(18,Math.max(11,scale*2.8));
+ svg.append(shape('rect',{x:left,y:sy(m.height),width:m.width*scale,height:m.height*scale,fill:'#fffef8',stroke:'#9daea0'}));
+ for(const f of m.features){
+  const c=selected.get(f.i); if(!c)continue;
+  const x=f.x-(c[1]==='W'?f.w:0), y=f.y-(c[0]==='S'?f.h:0);
+  const box=shape('rect',{x:sx(x),y:sy(y+f.h),width:f.w*scale,height:f.h*scale,fill:'#c9dfcd',stroke:'#426d58','stroke-width':1});
+  const title=shape('title',{});title.textContent='点 '+f.i+' · '+c;box.append(title);svg.append(box);
+  const id=shape('text',{x:sx(x+f.w/2),y:sy(y+f.h/2),'dominant-baseline':'central','text-anchor':'middle'});id.style.fontSize=font+'px';id.textContent=f.i;svg.append(id)
+ }
+ for(const f of m.features){
+  const x=sx(f.x),y=sy(f.y);
+  svg.append(selected.has(f.i)?shape('circle',{cx:x,cy:y,r:2.5,fill:'#193f37'}):shape('path',{d:'M '+(x-3)+' '+(y-3)+' l 6 6 m 0 -6 l -6 6',stroke:'#ae4326','stroke-width':2}));
+ }
+ return svg;
+}
+function update(){
+ const id=caseSelect.value,m=data.maps[id],r=data.views[id][orderSelect.value],cards=document.getElementById('cards');
+ cards.replaceChildren();const missing=r.exact.length-r.first_fit.length, recovered=r.swap.length-r.first_fit.length;
+ document.getElementById('note').textContent=(notes[id]||'此布局含 '+m.features.length+' 个点。')+' 当前顺序下，首次可行距最优差 '+missing+' 个，单换双补回 '+recovered+' 个。';
+ const fit=new Set(r.first_fit.map(p=>p[0]));
+ for(const [name,label] of Object.entries(methodNames)){
+  const a=node('article'),head=node('header'),count=node('span',r[name].length+' / '+m.features.length);count.className='count';head.append(node('h2',label),count);
+  const fig=node('figure');fig.append(picture(m,r[name]));const det=node('details'),selected=new Map(r[name]),omitted=m.features.filter(f=>!selected.has(f.i)).map(f=>f.i);
+  det.append(node('summary','点位与朝向'),node('p',r[name].map(p=>p[0]+' '+p[1]).join('，')||'无选中标签'),node('p','漏标 '+(omitted.length?omitted.join('，'):'无')));
+  const gained=[...selected.keys()].filter(i=>!fit.has(i)),lost=[...fit].filter(i=>!selected.has(i));
+  const diff=node('p',name==='first_fit'?'后面三幅图以此方案的点位为基准。':'相对首次可行 · 新增 '+(gained.length?gained.join('、'):'无')+' · 移除 '+(lost.length?lost.join('、'):'无'));diff.className='diff';
+  const zoom=node('button','放大地图');zoom.type='button';zoom.setAttribute('aria-pressed','false');zoom.addEventListener('click',()=>{const on=fig.classList.toggle('zoomed');zoom.setAttribute('aria-pressed',String(on));zoom.textContent=on?'还原地图':'放大地图';});
+  a.append(head,fig,diff,zoom,det);cards.append(a);
+ }
+}
+caseSelect.addEventListener('change',update);orderSelect.addEventListener('change',update);update();
+</script></html>

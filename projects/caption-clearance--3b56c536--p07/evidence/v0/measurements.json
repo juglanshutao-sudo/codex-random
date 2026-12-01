@@ -1,0 +1,74 @@
+{
+  "renderer": "Chromium 156.0.8078.79",
+  "viewport": [
+    640,
+    360
+  ],
+  "device_scale_factor": 1,
+  "playwright": "1.62.0",
+  "results": [
+    {
+      "seconds": 1,
+      "active_ids": [
+        "upper"
+      ],
+      "painted_bbox_px": [
+        260,
+        29,
+        380,
+        49
+      ],
+      "screenshot": "native-01.png",
+      "painted_bands_px": {
+        "upper": [
+          260,
+          29,
+          380,
+          49
+        ]
+      }
+    },
+    {
+      "seconds": 3,
+      "active_ids": [
+        "lower"
+      ],
+      "painted_bbox_px": [
+        260,
+        281,
+        380,
+        301
+      ],
+      "screenshot": "native-02.png",
+      "painted_bands_px": {
+        "lower": [
+          260,
+          281,
+          380,
+          301
+        ]
+      }
+    },
+    {
+      "seconds": 5,
+      "active_ids": [
+        "stacked"
+      ],
+      "painted_bbox_px": [
+        243,
+        281,
+        397,
+        343
+      ],
+      "screenshot": "native-03.png",
+      "painted_bands_px": {
+        "lower": [
+          243,
+          281,
+          397,
+          343
+        ]
+      }
+    }
+  ]
+}

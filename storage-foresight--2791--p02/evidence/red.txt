@@ -1,0 +1,41 @@
+test_study (unittest.loader._FailedTest.test_study) ... ERROR
+
+======================================================================
+ERROR: test_study (unittest.loader._FailedTest.test_study)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_study
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/lab-2791/storage-foresight--2791--p02/tests/test_study.py", line 10, in <module>
+    from reservoir import Config, Day, optimal_actions, replay, summarize, read_cases
+ModuleNotFoundError: No module named 'reservoir'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+test_cli_replay (test_study.Interface.test_cli_replay) ... ok
+test_new_run_preserves_existing_results (test_study.Interface.test_new_run_preserves_existing_results) ... FAIL
+test_reject_gap_and_negative (test_study.Interface.test_reject_gap_and_negative) ... ok
+test_each_row_balances_and_converts_to_mwh (test_study.Physics.test_each_row_balances_and_converts_to_mwh) ... ok
+test_fork_and_nonanticipation (test_study.Physics.test_fork_and_nonanticipation) ... ok
+test_limits_and_terminal (test_study.Physics.test_limits_and_terminal) ... ok
+test_short_horizons_agree_with_independent_enumeration (test_study.Physics.test_short_horizons_agree_with_independent_enumeration) ... ok
+
+======================================================================
+FAIL: test_new_run_preserves_existing_results (test_study.Interface.test_new_run_preserves_existing_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/storage-foresight--2791--p02/tests/test_study.py", line 101, in test_new_run_preserves_existing_results
+    self.assertNotEqual(run.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.138s
+
+FAILED (failures=1)

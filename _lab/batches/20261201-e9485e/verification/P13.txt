@@ -1,0 +1,18 @@
+P13 · swiss-pair--e9485e--p13
+Reviewed code 741ad7238059ce0fb2fc2d26ba85051c647914d5
+git archive of this project only, fresh temporary directory.
+$ python -B verify.py
+test_competing_allocations (__main__.Checks.test_competing_allocations) ... ok
+test_full_cli (__main__.Checks.test_full_cli) ... ok
+test_issued_rounds (__main__.Checks.test_issued_rounds) ... ok
+test_permutation_oracle (__main__.Checks.test_permutation_oracle) ... ok
+test_public_tournament (__main__.Checks.test_public_tournament) ... ok
+test_v0_and_size_limit (__main__.Checks.test_v0_and_size_limit) ... ok
+test_validation (__main__.Checks.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.827s
+
+OK
+
+Exit 0

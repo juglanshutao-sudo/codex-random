@@ -1,0 +1,264 @@
+Linux 6.18.64 x86_64 GNU/Linux
+Python 3.12.14
+0a4adfbb4153a2ca20b6f33bc91729edb84bf5f5
+Python 3.12.14
+test_export_replay_and_invalid_records (test_glass.EndToEnd.test_export_replay_and_invalid_records) ... ok
+test_500_seeded_scenarios_two_policies (test_glass.Simulator.test_500_seeded_scenarios_two_policies) ... ok
+test_horizon_completion_meets_deadline_and_no_release (test_glass.Simulator.test_horizon_completion_meets_deadline_and_no_release) ... ok
+test_invalid_input (test_glass.Simulator.test_invalid_input) ... ok
+test_no_release_and_observation_end (test_glass.Simulator.test_no_release_and_observation_end) ... ok
+test_overlapping_instances_and_service_evidence (test_glass.Simulator.test_overlapping_instances_and_service_evidence) ... ok
+test_simultaneous_misses_and_truncation (test_glass.Simulator.test_simultaneous_misses_and_truncation) ... ok
+test_sparse_horizon_uses_five_boundaries (test_glass.Simulator.test_sparse_horizon_uses_five_boundaries) ... ok
+test_tie_stability_and_absolute_deadlines (test_glass.Simulator.test_tie_stability_and_absolute_deadlines) ... ok
+test_uppsala_comparison_and_independent_fp_response (test_glass.Simulator.test_uppsala_comparison_and_independent_fp_response) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.972s
+
+OK
+EDF   window [0,35]   CPU busy 34/35
+No deadline miss observed through 35.
+task  released  completed  missed  pending  max completed response
+A  7  7  0  0  4
+B  5  5  0  0  6
+
+FP   window [0,35]   CPU busy 34/35
+First deadline miss at 7   B#1 (owed 1)
+task  released  completed  missed  pending  max completed response
+A  7  7  0  0  2
+B  5  5  1  0  8
+
+First different dispatch at 5   EDF B#1   FP A#2
+FP   window [0,9]   CPU busy 9/9
+First deadline miss at 7   B#1 (owed 1)
+task  released  completed  missed  pending  max completed response
+A  2  2  0  0  2
+B  2  1  1  1  8
+FP events [5,8]
+     5  deadline_met  A#1
+     5  release       A#2 deadline=10
+     5  preempt       B#1 by=A#2 remaining=1
+     5  dispatch      A#2
+     7  complete      A#2 response=2
+     7  miss          B#1 remaining=1
+     7  release       B#2 deadline=14
+     7  dispatch      B#1
+     8  complete      B#1 response=8
+     8  dispatch      B#2
+CPU intervals [5,8)
+  [5,7)  A#2
+  [7,8)  B#1
+t=7   CPU B#1
+Ready in dispatch order (including running job)
+  B#1  remaining=1  rank=(2,0,B)  MISSED
+  B#2  remaining=4  rank=(2,7,B)
+B#1   released 0   absolute deadline 7   demand 4
+CPU account over [0,7)
+  interference A#1  2
+  self         B#1  3
+  interference A#2  2
+Service received 3 / 4
+Deadline missed at 7, owed 1.
+Finish 8   response 8   tardiness 1
+job  release  due  finish  response  remaining  owed-at-deadline
+B#1  0  7  8  8  0  1
+B#2  7  14  —  —  3  —
+EDF   window [0,12]   CPU busy 11/12
+No deadline miss observed through 12.
+task  released  completed  missed  pending  max completed response
+T1  2  2  0  0  4
+T2  4  4  0  0  2
+T3  3  3  0  0  2
+EDF   window [0,15]   CPU busy 15/15
+First deadline miss at 4   ingest#1 (owed 1), sync#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+ingest  5  2  4  3  9
+sync  3  1  2  2  5
+
+FP   window [0,15]   CPU busy 15/15
+First deadline miss at 4   ingest#1 (owed 3)
+task  released  completed  missed  pending  max completed response
+ingest  5  2  4  3  11
+sync  3  2  0  1  2
+
+First different dispatch at 2   EDF ingest#1   FP sync#1
+independent scenario {"horizon": 13, "tasks": [{"id": "B", "execution": 3, "period": 4, "deadline": 5, "priority": 1}, {"id": "α", "execution": 2, "period": 6, "deadline": 3, "offset": 1, "priority": 2}, {"id": "A", "execution": 2, "period": 5, "deadline": 4, "offset": 1, "priority": 0}, {"id": "OUT", "execution": 600, "period": 1, "deadline": 1, "offset": 13, "priority": 0}]}
+$ glass.py compare new.json => 0 
+EDF   window [0,13]   CPU busy 13/13
+First deadline miss at 5   A#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  2  2  1  6
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  1  1  1  2
+
+FP   window [0,13]   CPU busy 13/13
+First deadline miss at 4   α#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  3  0  0  2
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  0  2  2  —
+
+First different dispatch at 1   EDF α#1   FP A#1
+$ glass.py run new.json --policy edf --out edf.json => 0 
+EDF   window [0,13]   CPU busy 13/13
+First deadline miss at 5   A#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  2  2  1  6
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  1  1  1  2
+independent tick CPU ['B#1', 'α#1', 'α#1', 'B#1', 'B#1', 'A#1', 'A#1', 'B#2', 'B#2', 'B#2', 'A#2', 'A#2', 'α#2'] all 9 jobs compared
+$ glass.py at edf.json 13 => 0 
+t=13   CPU END OF WINDOW
+Ready in dispatch order (including running job)
+  α#2  remaining=1  rank=(10,7,α)  MISSED
+  B#3  remaining=3  rank=(13,8,B)  MISSED
+  A#3  remaining=2  rank=(15,11,A)
+  B#4  remaining=3  rank=(17,12,B)
+$ glass.py at edf.json 4 => 0 
+t=4   CPU B#1
+Ready in dispatch order (including running job)
+  B#1  remaining=1  rank=(5,0,B)
+  A#1  remaining=2  rank=(5,1,A)
+  B#2  remaining=3  rank=(9,4,B)
+$ glass.py explain edf.json => 0 
+A#1   released 1   absolute deadline 5   demand 2
+CPU account over [1,5)
+  interference α#1  2
+  interference B#1  2
+Service received 0 / 2
+Deadline missed at 5, owed 2.
+Finish 7   response 6   tardiness 2
+$ glass.py jobs edf.json --task α => 0 
+job  release  due  finish  response  remaining  owed-at-deadline
+α#1  1  4  3  2  0  —
+α#2  7  10  —  —  1  2
+$ glass.py run new.json --policy fp --out fp.json => 0 
+FP   window [0,13]   CPU busy 13/13
+First deadline miss at 4   α#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  3  3  0  0  2
+B  4  2  2  2  6
+OUT  0  0  0  0  —
+α  2  0  2  2  —
+independent tick CPU ['B#1', 'A#1', 'A#1', 'B#1', 'B#1', 'B#2', 'A#2', 'A#2', 'B#2', 'B#2', 'B#3', 'A#3', 'A#3'] all 9 jobs compared
+$ glass.py at fp.json 13 => 0 
+t=13   CPU END OF WINDOW
+Ready in dispatch order (including running job)
+  B#3  remaining=2  rank=(1,8,B)  MISSED
+  B#4  remaining=3  rank=(1,12,B)
+  α#1  remaining=2  rank=(2,1,α)  MISSED
+  α#2  remaining=2  rank=(2,7,α)  MISSED
+$ glass.py at fp.json 4 => 0 
+t=4   CPU B#1
+Ready in dispatch order (including running job)
+  B#1  remaining=1  rank=(1,0,B)
+  B#2  remaining=3  rank=(1,4,B)
+  α#1  remaining=2  rank=(2,1,α)  MISSED
+$ glass.py explain fp.json => 0 
+α#1   released 1   absolute deadline 4   demand 2
+CPU account over [1,4)
+  interference A#1  2
+  interference B#1  1
+Service received 0 / 2
+Deadline missed at 4, owed 2.
+Unfinished at horizon; remaining 2, response unknown.
+$ glass.py jobs fp.json --task α => 0 
+job  release  due  finish  response  remaining  owed-at-deadline
+α#1  1  4  —  —  2  2
+α#2  7  10  —  —  2  2
+$ glass.py run /tmp/a93e6c-rruntime-i9I1Yk/deadline-glass--a93e6c--p14/examples/uppsala.json --policy fp --horizon 9 --out saved.json => 0 
+FP   window [0,9]   CPU busy 9/9
+First deadline miss at 7   B#1 (owed 1)
+task  released  completed  missed  pending  max completed response
+A  2  2  0  0  2
+B  2  1  1  1  8
+Uppsala regenerated JSON byte-identical to archive
+$ glass.py replay corrupt.json => 2 
+error: recorded trace disagrees with its scenario; regenerate it with run
+$ glass.py at saved.json 10 => 2 
+error: time must be in [0, 9]
+$ glass.py run new.json --policy fp --out saved.json => 2 
+error: horizon must be an integer >= 1
+existing trace preserved after invalid request
+$ glass.py run new.json --policy fp --out saved.json => 0 
+FP   window [0,7]   CPU busy 7/7
+First deadline miss at 4   α#1 (owed 2)
+task  released  completed  missed  pending  max completed response
+A  2  1  0  1  2
+B  2  1  0  1  5
+OUT  0  0  0  0  —
+α  1  0  1  1  —
+$ glass.py replay saved.json --from 4 --to 4 => 0 
+FP events [4,4]
+     4  miss          α#1 remaining=2
+     4  release       B#2 deadline=9
+CPU intervals [4,4)
+Independent P14 observations reproduced.
+
+--- Independent review script; place beside the extracted project directory ---
+import json, subprocess, sys, tempfile
+from pathlib import Path
+app=Path(__file__).parent/'deadline-glass--a93e6c--p14'/'glass.py'
+ex=app.parent/'examples'
+def call(wd,*args,code=0):
+    r=subprocess.run([sys.executable,'-B',str(app),*map(str,args)],cwd=wd,text=True,capture_output=True)
+    print('$ glass.py',*args,'=>',r.returncode,'\n'+(r.stdout+r.stderr).strip()); assert r.returncode==code
+    return r.stdout
+def dump(path,o): path.write_text(json.dumps(o,ensure_ascii=False))
+# Interval results computed by repeatedly scanning all static releases at each tick.
+def oracle(spec,policy):
+    H=spec['horizon']
+    jobs={}
+    for t in spec['tasks']:
+        for num,r in enumerate(range(t.get('offset',0),H,t['period']),1):
+            job=t['id']+'#'+str(num)
+            jobs[job]={'release':r,'deadline':r+t['deadline'],'remaining':t['execution'],'finish':None,'miss_remaining':None,'task':t['id'],'priority':t['priority']}
+    cpu=[]
+    for now in range(H+1):
+        for j in jobs.values():
+            if j['deadline']==now and j['remaining']: j['miss_remaining']=j['remaining']
+        candidates=[(name,j) for name,j in jobs.items() if j['release']<=now and j['remaining']]
+        if now<H:
+            if not candidates: cpu.append(None); continue
+            col='deadline' if policy=='edf' else 'priority'
+            name,j=min(candidates,key=lambda p:(p[1][col],p[1]['release'],p[1]['task']))
+            cpu.append(name); j['remaining']-=1
+            if not j['remaining']: j['finish']=now+1
+    return jobs,cpu
+with tempfile.TemporaryDirectory() as tmp:
+    wd=Path(tmp); scenario=wd/'new.json'
+    spec={'horizon':13,'tasks':[{'id':'B','execution':3,'period':4,'deadline':5,'priority':1},{'id':'α','execution':2,'period':6,'deadline':3,'offset':1,'priority':2},{'id':'A','execution':2,'period':5,'deadline':4,'offset':1,'priority':0},{'id':'OUT','execution':600,'period':1,'deadline':1,'offset':13,'priority':0}]}
+    dump(scenario,spec);print('independent scenario',json.dumps(spec,ensure_ascii=False))
+    call(wd,'compare','new.json')
+    for policy in ['edf','fp']:
+        call(wd,'run','new.json','--policy',policy,'--out',policy+'.json')
+        trace=json.loads((wd/(policy+'.json')).read_text())
+        expected,cpu=oracle(spec,policy)
+        got=[s['job'] for s in trace['segments'] for _ in range(s['start'],s['end'])]
+        assert got==cpu
+        assert {j['id'] for j in trace['jobs']}==set(expected)
+        for j in trace['jobs']:
+            e=expected[j['id']]
+            for k in ['release','deadline','remaining','finish','miss_remaining']:
+                assert e[k]==j[k]
+            assert j['response']==(e['finish']-e['release'] if e['finish'] is not None else None)
+        print('independent tick CPU',cpu,'all',len(expected),'jobs compared')
+        call(wd,'at',policy+'.json','13')
+        call(wd,'at',policy+'.json','4')
+        call(wd,'explain',policy+'.json')
+        call(wd,'jobs',policy+'.json','--task','α')
+    call(wd,'run',ex/'uppsala.json','--policy','fp','--horizon',9,'--out','saved.json')
+    original=(wd/'saved.json').read_bytes(); assert original==(app.parent/'evidence/uppsala-fp-h9.json').read_bytes(); print('Uppsala regenerated JSON byte-identical to archive')
+    broken=json.loads(original); broken['jobs'][0]['response']=999; dump(wd/'corrupt.json',broken)
+    call(wd,'replay','corrupt.json',code=2)
+    call(wd,'at','saved.json',10,code=2)
+    spec['horizon']=False; dump(scenario,spec)
+    call(wd,'run','new.json','--policy','fp','--out','saved.json',code=2); assert (wd/'saved.json').read_bytes()==original; print('existing trace preserved after invalid request')
+    spec['horizon']=7; dump(scenario,spec)
+    call(wd,'run','new.json','--policy','fp','--out','saved.json')
+    call(wd,'replay','saved.json','--from',4,'--to',4)
+print('Independent P14 observations reproduced.')

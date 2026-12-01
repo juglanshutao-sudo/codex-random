@@ -1,0 +1,5 @@
+(0, 1) start rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1 end rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3
+(0, 1, 0, 1) start rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2 end r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3
+'1. e4 e5 (1... Bh3) *' errors ["illegal san: 'Bh3' in rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "invalid san: '*'"] parsed 2
+'1. e4 e5 (1... c5 *' errors ["invalid san: '*'"] parsed 2
+'1. e4 wrong e5 *' errors [] parsed 2

@@ -1,0 +1,20 @@
+Python 3.12.14; Pillow 13.0.0
+saved shoal.json | 4 ordered views
+PASS | 4 views | 0 wrong sampled pixels | density OK | proof/preflight.json
+OPEN contact.png: PNG, (976, 756), 1 frame(s)
+OPEN frames/shoal-1.png: PNG, (1200, 780), 1 frame(s)
+OPEN frames/shoal-2.png: PNG, (1200, 780), 1 frame(s)
+OPEN frames/shoal-3.png: PNG, (1200, 780), 1 frame(s)
+OPEN frames/shoal-4.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/interlaced.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/pitch-chart.png: PNG, (3661, 1818), 1 frame(s)
+OPEN proof/view-01.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/view-02.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/view-03.png: PNG, (1200, 780), 1 frame(s)
+OPEN proof/view-04.png: PNG, (1200, 780), 1 frame(s)
+OPEN tilt.gif: GIF, (600, 390), 6 frame(s)
+14 matching published files (SHA-256)
+PASS | 4 views | 0 wrong sampled pixels | density OK | reopen/preflight.json
+FAIL | 4 views | 591960 wrong sampled pixels | density OK | wrong-phase/preflight.json
+quarter-cycle offset wrong pixels by view: [147634, 147830, 148321, 148175]
+physical print: not measured

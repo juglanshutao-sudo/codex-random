@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "name": "舍入显微镜",
+  "category": "G",
+  "project_id": "20261201-2791e7e3-P13",
+  "batch_id": "20261201-2791e7e3",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "purpose": "数值系统学习者",
+  "main_user_action": "在微型浮点格式中对照不同舍入方式，追踪算术的相邻候选与误差",
+  "core_mechanism": "精确有理中间数、由整数舍入生成 FP8 位型，对次正规/溢出/中点给出证书",
+  "inputs_outputs": "十进制或原始位、操作与舍入模式→编码、解码和邻值",
+  "project_path": "rounding-microscope--2791--p13",
+  "title": "舍入显微镜",
+  "version": "V1",
+  "status": "独立审查中",
+  "exploratory": false,
+  "demo": "evidence/top-midpoint.json",
+  "run": "python microscope.py --mode all encode 61440",
+  "validation_evidence": "evidence/v1-verify.txt",
+  "v1_source_commit": "4799da4cd87232e06acdb101a0a117a74c53a00e"
+}

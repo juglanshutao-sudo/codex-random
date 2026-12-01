@@ -1,0 +1,62 @@
+{
+  "window_count": 1260,
+  "method_rows": 3780,
+  "threshold_C": 8.0,
+  "H1": {
+    "n_windows": 243,
+    "hold_mae": 15.422136907202393,
+    "linear_mae": 5.4724243293749115,
+    "mean_hold_minus_linear_min": 9.949712577827482,
+    "linear_wins": 225,
+    "ties": 0,
+    "hold_wins": 18,
+    "supported": true
+  },
+  "H2": {
+    "n_windows": 72,
+    "method_estimates": 216,
+    "nonzero_estimates": 0,
+    "supported": true
+  },
+  "pair": {
+    "visible_flat": [
+      [
+        -1,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        40,
+        5
+      ],
+      [
+        41,
+        5
+      ]
+    ],
+    "visible_pulse": [
+      [
+        -1,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        40,
+        5
+      ],
+      [
+        41,
+        5
+      ]
+    ],
+    "flat_min": 0,
+    "pulse_min": 20.0,
+    "minimax_lower_min": 10.0
+  }
+}
