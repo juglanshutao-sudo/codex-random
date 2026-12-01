@@ -1,0 +1,20 @@
+======================================================================
+FAIL: test_nearly_certain_input_log (test_forward.ForwardTests.test_nearly_certain_input_log)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-orbit/forward-ledger--d87c50--p02/test_forward.py", line 66, in test_nearly_certain_input_log
+    self.assertLess(abs(forward(model, seq, 'log').logp - ref), 1e-12 * abs(ref))
+AssertionError: 3e-18 not less than 3e-30
+
+======================================================================
+FAIL: test_subnormal_input_log (test_forward.ForwardTests.test_subnormal_input_log)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-orbit/forward-ledger--d87c50--p02/test_forward.py", line 60, in test_subnormal_input_log
+    self.assertLess(abs(forward(model, seq, 'log').logp - decimal_log(model, seq)), 1e-8)
+AssertionError: 0.49888592002150745 not less than 1e-08
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.007s
+
+FAILED (failures=2)

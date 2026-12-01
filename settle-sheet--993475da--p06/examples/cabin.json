@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "title": "Rainier cabin weekend",
+  "currency": "USD",
+  "digits": 2,
+  "members": {"ada": "Ada", "bo": "Bo", "cai": "Cai", "dee": "Dee"},
+  "events": [
+    {"id":"lodge","type":"expense","note":"Two nights, two couples and two solo shares","paid":{"ada":"300.00","dee":"100.01"},"weights":{"ada":2,"bo":2,"cai":1,"dee":1}},
+    {"id":"fuel","type":"expense","note":"Drivers only","paid":{"bo":"55.95"},"weights":{"bo":1,"cai":1}},
+    {"id":"snacks","type":"expense","note":"Road snacks","paid":{"cai":"9.99"},"weights":{"bo":1,"cai":1}},
+    {"id":"rebate-1","type":"refund","note":"First cabin credit to Ada","expense":"lodge","received":{"ada":"12.31"}},
+    {"id":"wire","type":"payment","note":"Bo already paid Ada","from":"bo","to":"ada","amount":"28.00"},
+    {"id":"rebate-2","type":"refund","note":"Remaining cabin discount to Dee","expense":"lodge","received":{"dee":"38.09"}}
+  ]
+}

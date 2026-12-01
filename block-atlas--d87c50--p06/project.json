@@ -10,12 +10,16 @@
   "core_mechanism": "重建 BGZF 压缩成员的字节位置索引，校验并跨块提取指定字节。",
   "purpose": "Data engineers rebuild a binary random-access index for BGZF streams",
   "inputs_outputs": "BGZF stream and byte queries → compatible .gzi and exact slices",
-  "status": "独立评审中",
-  "version": "V1",
-  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "cebf53fe454e80cc1d2b0c011eedd351d780ecdb",
   "exploratory": false,
   "demand_evidence": true,
   "run": "python block_atlas.py index fixtures/three.bgz",
   "demo": "fixtures/three.bgz",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p12",
+    "/root"
+  ]
 }

@@ -1,0 +1,17 @@
+{
+  "project_id": "20261201-993475da-P14",
+  "batch_id": "20261201-993475da",
+  "path": "palace-of-sums--993475da--p14",
+  "slot": "P14",
+  "category": "B",
+  "owner": "/root/p14",
+  "name": "Palace of Sums",
+  "description": "单人、多进制密码算式游戏，七个进制七道宫门。",
+  "mechanism": "按列回溯、数码全异及末位进位约束验证唯一解，两级推理提示后依请求揭示单个字母。",
+  "entrypoint": "index.html",
+  "demo": "evidence/desktop.png",
+  "review": "docs/verification.md",
+  "status": "V1 complete; awaiting independent review",
+  "version": "V1",
+  "evidence": ["evidence/v0-proof.json","evidence/rules.txt","evidence/browser.txt","evidence/desktop.png","evidence/mobile.png","evidence/finale.png"]
+}

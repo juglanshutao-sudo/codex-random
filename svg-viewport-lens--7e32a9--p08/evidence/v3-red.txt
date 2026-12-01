@@ -1,0 +1,25 @@
+✔ meet, slice, none, and nonzero origin (2.242758ms)
+✔ letterboxing and source crop use distinct units (0.230908ms)
+✔ reject syntax or dimensions outside the contract (1.242801ms)
+✖ independent and ancestor clipping restrict the visible viewBox (0.469277ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.992149
+
+✖ failing tests:
+
+test at core-test.cjs:21:1
+✖ independent and ancestor clipping restrict the visible viewBox (0.469277ms)
+  TypeError [Error]: scopedVisibility is not a function
+      at TestContext.<anonymous> (/workspace/work/lab-1202-7e32a9/svg-viewport-lens--7e32a9--p08/core-test.cjs:22:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

@@ -4,8 +4,8 @@
   "name": "Arc Calipers",
   "directory": "arc-calipers--d87c50--p03",
   "category": "F",
-  "status": "独立评审中",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "exploratory": true,
   "purpose": "Metrology students infer a circle radius from noisy partial arc measurements",
   "operation": "Fit CSV points with two estimators and reproduce a seeded paired study.",
@@ -20,13 +20,17 @@
   "entry": "README.md",
   "source": [
     "circles.py",
-    "experiment.py"
+    "experiment.py",
+    "sensitivity.py"
   ],
   "evidence": [
     "evidence/decisions.json",
     "evidence/fits.csv.gz",
     "evidence/radius-errors.png",
-    "LEDGER.md"
+    "LEDGER.md",
+    "evidence/line_comparisons.csv",
+    "evidence/tail_resampling.json",
+    "evidence/h3_curvature_fits.csv"
   ],
   "schema_version": "1.0",
   "slot": "P03",
@@ -35,9 +39,14 @@
   "path": "arc-calipers--d87c50--p03",
   "core_mechanism": "从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。",
   "inputs_outputs": "Seeded point clouds and subtended angles → fit failure rate, radius bias/error and conditioning",
-  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "code_commit": "c8a9442d759a61828b716cbf507ae5f360eb12aa",
   "demand_evidence": false,
   "run": "python experiment.py --out reproduced",
   "demo": "evidence/summary.csv",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/designscan",
+    "/root/sources",
+    "/root"
+  ]
 }

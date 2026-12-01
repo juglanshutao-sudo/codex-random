@@ -39,7 +39,7 @@ class ExportTests(unittest.TestCase):
             raw = (out / row["file"]).read_bytes()
             self.assertEqual(sha256(raw).hexdigest(), row["sha256"])
             with Image.open(BytesIO(raw)) as im:
-                pixels.extend(im.getdata())
+                pixels.extend(struct.iter_unpack("4B", im.tobytes()))
         self.assertEqual(pixels, EXPECTED)
         self.assertEqual(m["frames"][1]["delay_raw"], [1,0])
         self.assertEqual([Fraction(x["start_s"]) for x in m["frames"]],
@@ -55,13 +55,13 @@ class ExportTests(unittest.TestCase):
         self.assertTrue(m["separate_poster"])
         for row, expected in zip(m["frames"], [[T,R,T],[T,T,R]], strict=True):
             with Image.open(out / row["file"]) as im:
-                self.assertEqual(list(im.getdata()), expected)
+                self.assertEqual(list(struct.iter_unpack("4B", im.tobytes())), expected)
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "FFmpeg required for independent pixel oracle")
     def test_ffmpeg_both_poster_modes(self):
         for name in ("operations.apng", "operations-poster.apng"):
             src = sample.ROOT / "samples" / name
-            raw = subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-fps_mode","passthrough",
+            raw = subprocess.check_output(["ffmpeg","-v","error","-i",str(src),"-vf","setpts=N/TB","-fps_mode","passthrough",
                                            "-f","rawvideo","-pix_fmt","rgba","-"])
             self.assertEqual(raw, b"".join(bytes(pixel) for pixel in EXPECTED))
             out = self.root / name
@@ -81,7 +81,7 @@ class ExportTests(unittest.TestCase):
                 record(b"IDAT", zlib.compress(bytes([0,0b01100000]))) + record(b"IEND", b""))
         out, m = self.run_export(data)
         with Image.open(out / m["frames"][0]["file"]) as im:
-            self.assertEqual(list(im.getdata()), [(85,0),(170,255)])
+            self.assertEqual(list(struct.iter_unpack("2B", im.tobytes())), [(85,0),(170,255)])
 
     def test_corruption_and_existing_output(self):
         src = self.root / "bad.apng"

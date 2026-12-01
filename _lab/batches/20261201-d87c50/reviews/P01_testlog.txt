@@ -1,0 +1,49 @@
+Independent clean Git archive. Reviewer /root. ratio-compass--d87c50--p01 0bc59697f1fd7209ebbbbe317c0a1cebff62b53f
+$ python -B -m unittest discover -v
+test_central_mass_matches_erf (test_ratio.RatioTests.test_central_mass_matches_erf) ... ok
+test_cli_rejects_invalid_uncertainty (test_ratio.RatioTests.test_cli_rejects_invalid_uncertainty) ... ok
+test_delta_covariance (test_ratio.RatioTests.test_delta_covariance) ... ok
+test_denominator_crossing_threshold (test_ratio.RatioTests.test_denominator_crossing_threshold) ... ok
+test_exact_shapes (test_ratio.RatioTests.test_exact_shapes) ... ok
+test_invalid_inputs (test_ratio.RatioTests.test_invalid_inputs) ... ok
+test_nearly_tangent_ellipse_in_both_directions (test_ratio.RatioTests.test_nearly_tangent_ellipse_in_both_directions) ... ok
+test_sign_and_scale (test_ratio.RatioTests.test_sign_and_scale) ... ok
+test_tiny_positive_confidence_at_cli (test_ratio.RatioTests.test_tiny_positive_confidence_at_cli) ... ok
+test_too_narrow_for_numeric_endpoints_is_explicit (test_ratio.RatioTests.test_too_narrow_for_numeric_endpoints_is_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.253s
+
+OK
+exit 0
+
+$ python -B verify.py
+Wrote 27 cells × 8192 trials to /tmp/tmp4glxdhw_
+27 cells × 8192 membership and boundedness checks passed. Saved summaries and raw arrays reproduced.
+exit 0
+
+$ python -B stress.py --out fresh-stress
+cases 838
+topology_mismatches 0
+strict_probes 4136
+strict_mismatches 0
+boundary_probes 54
+boundary_mismatches 0
+exit 0
+
+$ python -B compass.py case --x 2 --y 1 --confidence 1e-18
+{
+  "confidence": 1e-18,
+  "topology": "bounded",
+  "fieller": [
+    [
+      "0.4999999999999999993",
+      "0.5000000000000000007"
+    ]
+  ],
+  "delta": [
+    "0.4999999999999999993",
+    "0.5000000000000000007"
+  ]
+}
+exit 0

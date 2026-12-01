@@ -89,9 +89,9 @@ def unfold(data):
 
 def envelope(data):
     calendar = defaultdict(list)
-    event = defaultdict(list)
+    events = []
     stack = []
-    seen_calendar = seen_event = False
+    seen_calendar = False
     for p in unfold(data):
         if p.name in {'BEGIN', 'END'}:
             component = p.value.upper()
@@ -103,18 +103,18 @@ def envelope(data):
             elif component == 'VCALENDAR' and not stack and not seen_calendar:
                 stack.append(component)
                 seen_calendar = True
-            elif component == 'VEVENT' and stack == ['VCALENDAR'] and not seen_event:
+            elif component == 'VEVENT' and stack == ['VCALENDAR']:
                 stack.append(component)
-                seen_event = True
+                events.append(defaultdict(list))
             else:
                 raise InputError(f'unsupported or repeated component: {component}')
         elif stack:
-            (event if stack[-1] == 'VEVENT' else calendar)[p.name].append(p)
+            (events[-1] if stack[-1] == 'VEVENT' else calendar)[p.name].append(p)
         else:
             raise InputError('property outside VCALENDAR')
-    if stack or not seen_event:
-        raise InputError('expected a complete VCALENDAR with one VEVENT')
-    return calendar, event
+    if stack or not events:
+        raise InputError('expected a complete VCALENDAR with at least one VEVENT')
+    return calendar, events
 
 
 def one(fields, name, required=False):
@@ -160,8 +160,8 @@ def unescape(value):
     return re.sub(r'\\(.|$)', decode, value)
 
 
-def parse(data, source):
-    cal, event = envelope(data)
+def parse_message(data, source):
+    cal, events = envelope(data)
     if plain(one(cal, 'VERSION', True)) != '2.0':
         raise InputError('expected VERSION:2.0')
     method = plain(one(cal, 'METHOD', True)).upper()
@@ -171,6 +171,31 @@ def parse(data, source):
     if scale and plain(scale).upper() != 'GREGORIAN':
         raise InputError('only Gregorian calendars are supported')
 
+    records = []
+    identities = set()
+    for index, event in enumerate(events, 1):
+        try:
+            record = parse_event(event, method, source, index)
+            if records and record.uid != records[0].uid:
+                raise InputError('all VEVENT components in a scheduling message must share one UID')
+            if record.recurrence in identities:
+                raise InputError('repeated master or occurrence identity in one scheduling message')
+        except InputError as exc:
+            raise InputError(f'VEVENT[{index}]: {exc}') from exc
+        records.append(record)
+        identities.add(record.recurrence)
+    return records
+
+
+def parse(data, source):
+    """Read the original one-record API, preserving its return type."""
+    records = parse_message(data, source)
+    if len(records) != 1:
+        raise InputError('single-record reader received multiple VEVENTs')
+    return records[0]
+
+
+def parse_event(event, method, source, index):
     uid = unescape(plain(one(event, 'UID', True)))
     if not uid.strip():
         raise InputError('UID is empty')
@@ -190,10 +215,11 @@ def parse(data, source):
         raise InputError('DTSTAMP must be a UTC DATE-TIME')
     rid = one(event, 'RECURRENCE-ID')
     recurrence = typed_date(rid) if rid else None
-    for name in ('DTSTART', 'DTEND'):
-        p = one(event, name, name == 'DTSTART' and method == 'REQUEST')
-        if p:
-            typed_date(p)
+    start = one(event, 'DTSTART', method == 'REQUEST')
+    start_kind = typed_date(start)[0] if start else None
+    end = one(event, 'DTEND')
+    if end:
+        typed_date(end)
     status = one(event, 'STATUS')
     if status:
         status.value = plain(status).upper()
@@ -213,4 +239,4 @@ def parse(data, source):
                 p.value = (text.replace('\\', '\\\\').replace('\n', '\\n')
                            .replace(',', '\\,').replace(';', '\\;'))
             payload.append(p.line())
-    return Record(uid, recurrence, organizer, int(digits), stamp, method, tuple(sorted(payload)), title, source)
+    return Record(uid, recurrence, organizer, int(digits), stamp, method, tuple(sorted(payload)), title, source, start_kind, index)

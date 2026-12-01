@@ -1,0 +1,31 @@
+{
+  "project_id": "20261201-88bbedb1-P02",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P02",
+  "title": "Majority Circuit · 多数循环",
+  "owner": "/root/p02",
+  "category": "F",
+  "category_code": "F",
+  "purpose": "在两种排序投票文化下精确复现严格多数循环的概率，解释匿名票单权重与平局的作用",
+  "core_mechanism": "对六项偏好直方图进行精确枚举，以多项式系数还原有编号选票的概率质量，并用有编号序列、独立动态规划与解析式校验",
+  "main_user_action": "检查自定义票数，查看净多数票与胜者，重建两种文化下的精确概率、随机对照和反例",
+  "inputs_outputs": "三个候选人的六种严格排序的票数或选民人数 → 多数图净边、事件质量、精确分数与逐条件结果",
+  "technical_form": "Python CLI、可复现数值实验、原始 CSV 和研究图",
+  "keywords": [
+    "Condorcet",
+    "社会选择",
+    "IC",
+    "IAC",
+    "精确计数"
+  ],
+  "status": "研发及独立复验通过",
+  "version": "V3，核心 SHA-256 7a16f941ec10e980b84056f88c1e3a6d0180df12f2ed3e6ff82d2fd413e9fdea",
+  "run": "README.md",
+  "demo": "evidence/cycle-rates.png",
+  "review": "docs/review.md",
+  "research": true,
+  "demand_driven": false,
+  "research_result": "在声明范围内获得支持",
+  "evidence": "evidence/census.csv",
+  "project_path": "projects/majority-circuit--88bb--p02"
+}

@@ -1,0 +1,75 @@
+Independent clean Git archive. Reviewer /root. arc-calipers--d87c50--p03 c8a9442d759a61828b716cbf507ae5f360eb12aa
+$ python -B -m unittest discover -v
+test_collinear_and_repeated (test_circles.CircleTests.test_collinear_and_repeated) ... ok
+test_extreme_coordinate_scales (test_circles.CircleTests.test_extreme_coordinate_scales) ... ok
+test_invalid (test_circles.CircleTests.test_invalid) ... ok
+test_line_competition_and_condition (test_circles.CircleTests.test_line_competition_and_condition) ... ok
+test_output_outside_float_range (test_circles.CircleTests.test_output_outside_float_range) ... ok
+test_reduced_jacobian (test_circles.CircleTests.test_reduced_jacobian) ... ok
+test_signed_curvature_chart (test_circles.CircleTests.test_signed_curvature_chart) ... ok
+test_three_noncollinear_points (test_circles.CircleTests.test_three_noncollinear_points) ... ok
+test_translation_scale (test_circles.CircleTests.test_translation_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.035s
+
+OK
+exit 0
+
+$ python -B experiment.py --out recheck
+{
+  "rows": 5760,
+  "independent_clouds": 1440,
+  "decisions": [
+    {
+      "hypothesis": "H1",
+      "decision": "30\u00b0 K\u00e5sa median signed error < \u22120.20",
+      "left": -0.42355200289515343,
+      "right": -0.2,
+      "measured_difference": -0.22355200289515342,
+      "supported": true
+    },
+    {
+      "hypothesis": "H2",
+      "decision": "60\u00b0 geometric median absolute error < K\u00e5sa",
+      "left": 0.021445735582805492,
+      "right": 0.04994864091399476,
+      "measured_difference": -0.028502905331189266,
+      "supported": true
+    },
+    {
+      "hypothesis": "H3",
+      "decision": "10\u00b0 geometric q95 absolute error > K\u00e5sa",
+      "left": 32.57511490327518,
+      "right": 0.9482032776889363,
+      "measured_difference": 31.626911625586242,
+      "supported": true
+    }
+  ],
+  "failures": 0,
+  "translation": {
+    "kasa": {
+      "pairs": 1440,
+      "finite_pairs": 1440,
+      "status_mismatches": 0,
+      "p95_radius_difference": 1.8022796588468282e-08,
+      "max_radius_difference": 1.5300218947356115e-07
+    },
+    "geometric": {
+      "pairs": 1440,
+      "finite_pairs": 1440,
+      "status_mismatches": 0,
+      "p95_radius_difference": 9.205716289262256e-08,
+      "max_radius_difference": 2475.3548476903197
+    }
+  }
+}
+exit 0
+
+$ cmp evidence/summary.csv recheck/summary.csv
+
+exit 0
+
+$ cmp evidence/tail_resampling.json recheck/tail_resampling.json
+
+exit 0

@@ -49,3 +49,5 @@ sha256sum -c evidence/release.sha256
 ### 两份见证逐处对读
 
 `python3 variant_folio.py compare examples/chaucer.xml La Hg` 生成带 XML 定位的 JSON 对照。两列保留读法文本、归属方式与所选节点。明确的脱文算可读空值；缺失或多义归入 unresolved，只有一方走到的嵌套处分到 inactive。子层仍未确定的外层也会标明未决。这些数值计的是编码位置，嵌套处并非相互独立。真实 Chaucer 示例的 La 和 Hg 在三个位置均有差异。[示例对照表](evidence/chaucer-comparison.json)
+
+[独立评审、修正情况与最终复验](docs/review.md)

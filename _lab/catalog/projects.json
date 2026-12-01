@@ -1,5 +1,17 @@
 [
   {
+    "title": "退格以后",
+    "summary": "击键和回车合成声演化为取自首段的再录声部",
+    "category": "A",
+    "status": "已登记",
+    "source": "after-backspace--52f415bb--p14/project.json",
+    "source_sha256": "46227f13610c1a05269d960b0be8d03542ed1272ace4bf621e09e8a5685dc5c3",
+    "project_id": "20261202-52f415bb-P14",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "after-backspace--52f415bb--p14"
+  },
+  {
     "title": "余像暗房 · Afterimage",
     "summary": "纽约中央车站的高窗投下几束光。给整张相纸多半档曝光，大厅里的行人就暗下去。要把一个人的轮廓从阴影里找回来，可以用「遮光」笔刷，只让那一小块相纸少见一点光。",
     "category": "历史",
@@ -61,11 +73,11 @@
     "title": "短弧量规 · Arc Calipers",
     "summary": "从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。",
     "category": "F",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "arc-calipers--d87c50--p03/project.json",
-    "source_sha256": "c56aacb867993b792340d6eb7cc9bffbdb39471b3238956383cb4d6928c86655",
+    "source_sha256": "6ab8d02cba64f73f45ebf53e104b55ec7448a9cd583eaad44557e08174b69a6e",
     "project_id": "20261201-d87c50-P03",
-    "version": "V1",
+    "version": "V3",
     "review": "REVIEW.md",
     "demo": "evidence/summary.csv",
     "run": "python experiment.py --out reproduced",
@@ -78,9 +90,10 @@
     "category": "F",
     "status": "独立评审中",
     "source": "array-bearings--d87c50--p16/project.json",
-    "source_sha256": "56699270e77b0b01d6fbf483594d5e7b6950aca6fed354448e8fcdaf0e9ed6e4",
+    "source_sha256": "edafb66df166758af413adccd88a9b61ed95f5b6d3ef41959a33df4d5d63fa44",
     "project_id": "20261201-d87c50-P16",
     "version": "V1",
+    "review": "REVIEW.md",
     "demo": "evidence/classroom/line-whistle/response.png",
     "run": "python bearings.py examples/classroom.json --out run",
     "batch_id": "20261201-d87c50",
@@ -102,14 +115,37 @@
     "path": "backfill-lane--a9f31e--p03"
   },
   {
+    "title": "两次交付",
+    "summary": "校验各自声明后按内容和路径对齐，保留重复摘要的多解",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "bag-delta--52f415bb--p05/project.json",
+    "source_sha256": "c6bd95134b73e0797a066619eed702eed42820004e0903525dc6a934b88137ae",
+    "project_id": "20261202-52f415bb-P05",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "bag-delta--52f415bb--p05"
+  },
+  {
+    "title": "引文行囊 · Bib Portage",
+    "summary": "",
+    "category": "C",
+    "status": "V1_review_pending",
+    "source": "bib-portage--993475da--p07/project.json",
+    "source_sha256": "f51453c44edc0681d67ac7605c3a715b80240b963e7aea2905eec5a503c0f1e0",
+    "project_id": "20261201-993475da-P07",
+    "demo": "evidence/demo/transfer/references.bib",
+    "path": "bib-portage--993475da--p07"
+  },
+  {
     "title": "分块索引图 · Block Atlas",
     "summary": "重建 BGZF 压缩成员的字节位置索引，校验并跨块提取指定字节。",
     "category": "C",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "block-atlas--d87c50--p06/project.json",
-    "source_sha256": "911571e4cef554011de29130fd37862ac3fb2efc896c21377cecdffcca3a4fc8",
+    "source_sha256": "cf28fa58efb2d59cf9a97516555d86bdf59c659d17f43ced9e13bd802c8db46b",
     "project_id": "20261201-d87c50-P06",
-    "version": "V1",
+    "version": "V3",
     "review": "REVIEW.md",
     "demo": "fixtures/three.bgz",
     "run": "python block_atlas.py index fixtures/three.bgz",
@@ -265,6 +301,18 @@
     "path": "cf-lens--a93e6c--p08"
   },
   {
+    "title": "时间拼缝",
+    "summary": "CF历法与原点统一后的区间扫描，保留源行证人",
+    "category": "C",
+    "status": "已登记",
+    "source": "cf-seams--52f415bb--p07/project.json",
+    "source_sha256": "b7dfa28e28254fc2482e8e91a3e38f9dc6774a1c7990f3f4990e02941e156c96",
+    "project_id": "20261202-52f415bb-P07",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "cf-seams--52f415bb--p07"
+  },
+  {
     "title": "鸣砂实验台",
     "summary": "在虚拟金属板上撒一把砂，改变驱动频率，看 18,500 颗砂粒聚成克拉尼图形。整个实验都装在一个 HTML 文件里。",
     "category": "历史",
@@ -328,14 +376,26 @@
     "path": "clock-corridor--a83f6b--p01"
   },
   {
+    "title": "岸格雨量账",
+    "summary": "球面格交面积与部分覆盖分母归一比较，用解析岸线测局部误差",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "coastal-rain-ledger--52f415bb--p04/project.json",
+    "source_sha256": "2c98613b4f751124bc17f612b6068169b0d6dcafa01617630e5782dfe2ed483c",
+    "project_id": "20261202-52f415bb-P04",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "coastal-rain-ledger--52f415bb--p04"
+  },
+  {
     "title": "竞逐时钟 · Competing Clocks",
     "summary": "使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。",
     "category": "F",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "competing-clocks--d87c50--p04/project.json",
-    "source_sha256": "e04eb091d6162d73cfcb355f032c477990437185d4c584e0f71246d134f93cc9",
+    "source_sha256": "84cd5d882024f2e4dacbeda527628e32fcd710ca527c93abb51c02b427e7bd26",
     "project_id": "20261201-d87c50-P04",
-    "version": "V1",
+    "version": "V3",
     "review": "REVIEW.md",
     "demo": "results/decisions.csv",
     "run": "python study.py reproduction",
@@ -432,6 +492,18 @@
     "path": "cue-measure--8fd9--p05"
   },
   {
+    "title": "过门指挥台",
+    "summary": "局部退出栅格和弱起时长决定入口，弱起前可替换、之后锁定",
+    "category": "D",
+    "status": "已登记",
+    "source": "cueweave--52f415bb--p13/project.json",
+    "source_sha256": "0d86d4735587aeab10300342b8f17b0ea2b3cab9550eb8ee947ac7135e532158",
+    "project_id": "20261202-52f415bb-P13",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "cueweave--52f415bb--p13"
+  },
+  {
     "title": "并路电阻簿",
     "summary": "Kirchhoff 节点解、短路程串联近似与删边灵敏度，考察并联分流",
     "category": "F",
@@ -521,6 +593,21 @@
     "path": "divide-atlas"
   },
   {
+    "title": "双落工事 · Double Bastion",
+    "summary": "每回合同时部署一块薄板和一个锚点，通过六邻接的本方锚点撑起薄板，再判定两侧贯通",
+    "category": "B",
+    "status": "已完成",
+    "source": "double-bastion--7e32a9--p10/project.json",
+    "source_sha256": "3f259026b89ab2749edb039634219f0b80090f625024d6043765aba279567594",
+    "project_id": "20261202-7e32a9-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "README.md",
+    "run": "python3 -m http.server 3000",
+    "batch_id": "20261202-7e32a9",
+    "path": "double-bastion--7e32a9--p10"
+  },
+  {
     "title": "Drill Register",
     "summary": "绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查",
     "category": "C",
@@ -583,6 +670,18 @@
     "path": "edit-corridor--c1d9afb7--p04"
   },
   {
+    "title": "邻声终曲",
+    "summary": "三个声部循环克制，首胜后换成永久返场声部，选择淘汰次序实现指定冠军和碰面对",
+    "category": "B",
+    "status": "已登记",
+    "source": "encore-line--52f415bb--p10/project.json",
+    "source_sha256": "91625691106d2d0d7e99653d15e20e5a58f5403514456f1ed315bc29a9982b0c",
+    "project_id": "20261202-52f415bb-P10",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "encore-line--52f415bb--p10"
+  },
+  {
     "title": "无尽音阶谱 · Endless Stair Score",
     "summary": "用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。",
     "category": "D",
@@ -610,6 +709,18 @@
     "run": "python3 exif_frames.py inspect examples/raw.json --photos examples/photos",
     "batch_id": "20261201-43268cd3",
     "path": "exif-frames--4326--p06"
+  },
+  {
+    "title": "临期账本",
+    "summary": "FIFO库存年龄向量、一期提前期与有限时域动态规划精确基准",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "expiry-ledger--52f415bb--p02/project.json",
+    "source_sha256": "80bcb2589de6b9315b2ad4b7c9196b8725b499d48706e9518161e4f57f1b34b8",
+    "project_id": "20261202-52f415bb-P02",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "expiry-ledger--52f415bb--p02"
   },
   {
     "title": "断层对弈",
@@ -663,6 +774,19 @@
     "path": "floe-survey--2791--p10"
   },
   {
+    "title": "Fog Mixer",
+    "summary": "",
+    "category": "F",
+    "status": "V1 complete; awaiting independent review",
+    "source": "fog-mixer--993475da--p15/project.json",
+    "source_sha256": "be8eb3c2b652c3158b8ba37b54672b997891ba4a1dd32b87388a1c419bf5b610",
+    "project_id": "20261201-993475da-P15",
+    "version": "V1",
+    "demo": "demo.py",
+    "batch_id": "20261201-993475da",
+    "path": "fog-mixer--993475da--p15"
+  },
+  {
     "title": "Foldback Bench 折返音台",
     "summary": "带限窗化核相对线性插值的通带与混叠逐频证伪",
     "category": "F",
@@ -685,6 +809,17 @@
     "source": "foldroom/README.md",
     "source_sha256": "72ad14c8921b2adf788452c555a7ce19bc4b8c149734ab2b7a31b5c7dea56083",
     "path": "foldroom"
+  },
+  {
+    "title": "页标簿 · Folio Map",
+    "summary": "",
+    "category": "C",
+    "status": "V1_review_pending",
+    "source": "folio-map--993475da--p05/project.json",
+    "source_sha256": "d3e5dcd6566d2447d13b19cdafbf53d84b779cf9598ff0cee2c96662e3f9810a",
+    "project_id": "20261201-993475da-P05",
+    "demo": "examples/north-inlet-labelled.pdf",
+    "path": "folio-map--993475da--p05"
   },
   {
     "title": "Folio Rescue",
@@ -734,14 +869,28 @@
     "path": "forkleaf-key"
   },
   {
+    "title": "Form Collision Ledger",
+    "summary": "按 AcroForm 字段树归并多页控件，命名空间合并后重读检查字段与页面定位",
+    "category": "C",
+    "status": "已完成",
+    "source": "form-collision-ledger--7e32a9--p09/project.json",
+    "source_sha256": "d9c5571bb23453a46dfe9a140b739a217b8828a41b344c155ae2884eee02c7f8",
+    "project_id": "20261202-7e32a9-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "run": "python -B ledger.py --help",
+    "batch_id": "20261202-7e32a9",
+    "path": "form-collision-ledger--7e32a9--p09"
+  },
+  {
     "title": "前向账簿 · Forward Ledger",
     "summary": "对照精确路径和高精度参考，找出隐马尔可夫模型前向概率下溢的条件。",
     "category": "F",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "forward-ledger--d87c50--p02/project.json",
-    "source_sha256": "c75a1e8a16842f9f63e1f3d798577dfc416346f93be150de16d6e1c95add56d4",
+    "source_sha256": "0966e411add3fdc149d5339d0ef5c81a2d87d4b0683f9fbbba752dcd58264821",
     "project_id": "20261201-d87c50-P02",
-    "version": "V1",
+    "version": "V3",
     "review": "REVIEW.md",
     "demo": "evidence/results/summary.json",
     "run": "python ledger.py experiment --out reproduced",
@@ -752,11 +901,11 @@
     "title": "逐帧典藏 · Frame Reliquary",
     "summary": "依 APNG 的局部帧、混合和恢复规则重建逐帧静画与精确时长。",
     "category": "C",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "frame-reliquary--d87c50--p05/project.json",
-    "source_sha256": "3d40817668e4647d29d7ad977150d2299bd8672883b86b480d484ed5f8d00c78",
+    "source_sha256": "5af86fdd101938d5589aaa97ab23d226b304b643fd59a137b6613441b94fb928",
     "project_id": "20261201-d87c50-P05",
-    "version": "V1",
+    "version": "V3",
     "review": "REVIEW.md",
     "demo": "evidence/lantern-shoal/frame-00004.png",
     "run": "python reliquary.py samples/lantern-shoal.apng my-stills",
@@ -1003,11 +1152,11 @@
     "title": "补丁罗盘 · Hunk Compass",
     "summary": "在已漂移的源文件中寻找统一差异的完整上下文，歧义时列出多个位置。",
     "category": "G",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "hunk-compass--d87c50--p08/project.json",
-    "source_sha256": "1c523137912bc2a6b47f712d3873c1bd470707f77876745e019fa0e484b93e40",
+    "source_sha256": "99139e6b3c6a24048b9da78e44a4b118ab7fbc6df7922f96bd8ea9b8beb97a07",
     "project_id": "20261201-d87c50-P08",
-    "version": "V1",
+    "version": "V3",
     "review": "REVIEW.md",
     "demo": "fixtures/tune.patch",
     "run": "python compass.py fixtures/current.ini fixtures/tune.patch",
@@ -1183,11 +1332,11 @@
     "title": "邀约修订簿 · Invite Ledger",
     "summary": "按组织者邀请、取消消息的修订顺序还原当前版本及冲突。",
     "category": "C",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "invite-ledger--d87c50--p07/project.json",
-    "source_sha256": "ce9e10b1b8d3dfec89a2febc65f2a96102ca5cddb977315609333076e3d06a54",
+    "source_sha256": "159a78363b89224394a6e7f47ce487975de9f714c417507b4dba81155b7608f9",
     "project_id": "20261201-d87c50-P07",
-    "version": "V1",
+    "version": "V3",
     "review": "REVIEW.md",
     "demo": "evidence/inbox.txt",
     "run": "python invite.py examples/inbox/*.ics",
@@ -1255,6 +1404,19 @@
     "path": "knot-budget--f33702--p01"
   },
   {
+    "title": "Knot Cabinet",
+    "summary": "",
+    "category": "A",
+    "status": "V3 ready for independent retest",
+    "source": "knot-cabinet--993475da--p10/project.json",
+    "source_sha256": "61eb4514b94424677f2dbe032c0558d1f22379e24535b458366c3139634ed1d6",
+    "project_id": "20261201-993475da-P10",
+    "review": "docs/verification.md",
+    "demo": "evidence/figure-eight-low.svg",
+    "batch_id": "20261201-993475da",
+    "path": "knot-cabinet--993475da--p10"
+  },
+  {
     "title": "标注交换图谱",
     "summary": "矩形冲突图、1换2局部搜索、分支限界预言机",
     "category": "F",
@@ -1268,6 +1430,21 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "label-swap-atlas--33bd978d--p03"
+  },
+  {
+    "title": "Label Weave · 标签织层",
+    "summary": "把重叠区间和同时间点标签分配到可编辑的独立层并保留源行标识",
+    "category": "D",
+    "status": "已完成",
+    "source": "label-weave--7e32a9--p07/project.json",
+    "source_sha256": "149266cfe85fb357bf08793cf15e9552aec671706e9a4e95b07072b38123b31c",
+    "project_id": "20261202-7e32a9-P07",
+    "version": "0.3.0",
+    "review": "evidence/review.md",
+    "demo": "evidence/desktop.png",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261202-7e32a9",
+    "path": "label-weave--7e32a9--p07"
   },
   {
     "title": "末班调度 · Last Switch",
@@ -1360,6 +1537,36 @@
     "path": "lockgarden--8fd9--p15"
   },
   {
+    "title": "双列观察站 · Lotline",
+    "summary": "",
+    "category": "探索研究",
+    "status": "V1 awaiting independent review",
+    "source": "lotline--993475da--p04/project.json",
+    "source_sha256": "31c63544de38e2522fd953aa50ce1cd6224af34b86fe7458672a299491c1dbc3",
+    "path": "lotline--993475da--p04"
+  },
+  {
+    "title": "Margin Compass",
+    "summary": "",
+    "category": "E",
+    "status": "V1",
+    "source": "margin-compass--993475da--p11/project.json",
+    "source_sha256": "7f3d57d5b8f6ffb29fc72ec36ca3c40c3987f12eb402c9e2009af41c28d21739",
+    "path": "margin-compass--993475da--p11"
+  },
+  {
+    "title": "附标落点师",
+    "summary": "从已知 GPOS 锚点和轮廓训练回归模型，隔离同源复合字形并对照几何基线",
+    "category": "E",
+    "status": "已登记",
+    "source": "markseat--52f415bb--p15/project.json",
+    "source_sha256": "fd7161d8f015a0cc8c7f4c1fd4021fad996ad6a8dc8787d03c0d1f484c9d7c7f",
+    "project_id": "20261202-52f415bb-P15",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "markseat--52f415bb--p15"
+  },
+  {
     "title": "名录对簿",
     "summary": "从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定",
     "category": "E",
@@ -1448,6 +1655,29 @@
     "path": "mro-atelier--e9485e--p11"
   },
   {
+    "title": "Museum of Loans · 借展博物馆",
+    "summary": "",
+    "category": "B",
+    "status": "V1 awaiting independent review",
+    "source": "museum-of-loans--993475da--p09/project.json",
+    "source_sha256": "fcdcbedbfb2d51897f9580010f9c0a143862e2fcf2175fd3dc0fc26da1b78a5d",
+    "version": "V1",
+    "demo": "index.html",
+    "path": "museum-of-loans--993475da--p09"
+  },
+  {
+    "title": "万景接页",
+    "summary": "在实际裁线按曲线端点、切向和刀位容差查找最差有向卡对",
+    "category": "D",
+    "status": "已登记",
+    "source": "myriorama-proof--52f415bb--p11/project.json",
+    "source_sha256": "aae7a58aeb1b73bcc027295b3a60004cf8d6ee13cab37a4dfaa9f869a3ad8431",
+    "project_id": "20261202-52f415bb-P11",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "myriorama-proof--52f415bb--p11"
+  },
+  {
     "title": "窄幅 · Narrowframe",
     "summary": "把一张横幅照片收窄，原本靠边的主体还能留下多少？在《窄幅》里，可以看见算法准备拿走的像素，亲手给主体画保护区，再用相同尺寸的中心裁切作对照。",
     "category": "历史",
@@ -1526,9 +1756,10 @@
     "category": "B",
     "status": "独立评审中",
     "source": "ninefold-dice--d87c50--p13/project.json",
-    "source_sha256": "a339053b47e88f82b1d59b5b5ab05c5fc730711a773295664fcf79b5813c70c4",
+    "source_sha256": "5894095ac7e21091c238c172185acf14b4b190df21fc5c08313da6e79928bfe9",
     "project_id": "20261201-d87c50-P13",
     "version": "V1",
+    "review": "REVIEW.md",
     "demo": "evidence/desktop-draft.png",
     "run": "Open index.html or serve the directory over local HTTP",
     "batch_id": "20261201-d87c50",
@@ -1615,6 +1846,19 @@
     "path": "page-crosswalk--33bd978d--p05"
   },
   {
+    "title": "Page Vault",
+    "summary": "",
+    "category": "G",
+    "status": "V1 complete; awaiting independent review",
+    "source": "page-vault--993475da--p13/project.json",
+    "source_sha256": "25c054c446212bae190c106f0d736af1336d765ea1e7dd89392d3a527584b670",
+    "project_id": "20261201-993475da-P13",
+    "version": "V1",
+    "demo": "demo.py",
+    "batch_id": "20261201-993475da",
+    "path": "page-vault--993475da--p13"
+  },
+  {
     "title": "派蒙的星海巡航 · 七元素重建版",
     "summary": "21 项规则测试与 25 项模拟器检查通过。Windows 官方编辑器加载与实机试玩待验。[验收记录](docs/VALIDATION.md) · [Windows 交接步骤](docs/WINDOWS.md) · [找回的历史版本](https://github.com/juglanshutao-sudo/codex-random/tree/main/paimon-star-cruise/archive)",
     "category": "历史",
@@ -1622,6 +1866,20 @@
     "source": "paimon-star-cruise/README.md",
     "source_sha256": "6b91304ba1dc24ebabff275dc22c39c62f3259231f5a16205341ae18ad72e5c0",
     "path": "paimon-star-cruise"
+  },
+  {
+    "title": "Palace of Sums",
+    "summary": "",
+    "category": "B",
+    "status": "V1 complete; awaiting independent review",
+    "source": "palace-of-sums--993475da--p14/project.json",
+    "source_sha256": "673b84c184be6a06b522446a88321325c13d66542cd5d2df0699e3cf5b225a7a",
+    "project_id": "20261201-993475da-P14",
+    "version": "V1",
+    "review": "docs/verification.md",
+    "demo": "evidence/desktop.png",
+    "batch_id": "20261201-993475da",
+    "path": "palace-of-sums--993475da--p14"
   },
   {
     "title": "Palette Tide · 归航灯",
@@ -1668,6 +1926,16 @@
     "path": "paper-pianola"
   },
   {
+    "title": "Parquet Sieve",
+    "summary": "",
+    "category": "C",
+    "status": "V1 complete; awaiting independent review",
+    "source": "parquet-sieve--993475da--p08/project.json",
+    "source_sha256": "485562fe9ffa652ad826338a0d93bcc552955ddcc685f7c547803acfa2508520",
+    "version": "V1",
+    "path": "parquet-sieve--993475da--p08"
+  },
+  {
     "title": "多趟测井拼接 · Pass Splice",
     "summary": "按深度轴、显式单位、曲线出现次序和来源解决重叠及缺失",
     "category": "C",
@@ -1683,6 +1951,20 @@
     "path": "pass-splice--f032a235--p05"
   },
   {
+    "title": "Patch Parlor",
+    "summary": "",
+    "category": "D",
+    "status": "V1 complete; ready for independent acceptance",
+    "source": "patch-parlor--993475da--p16/project.json",
+    "source_sha256": "345cab12f9dc1ce9c23a782dd170a78e49f0be703e0b11fc73f6239ab2e2c496",
+    "project_id": "20261201-993475da-P16",
+    "version": "V1",
+    "review": "evidence/review.md",
+    "demo": "evidence/contact-sheet.png",
+    "batch_id": "20261201-993475da",
+    "path": "patch-parlor--993475da--p16"
+  },
+  {
     "title": "Pattern Berth",
     "summary": "从已观测前缀估计互补规格的空间预留，与在线 best fit 和离线最优比较",
     "category": "F",
@@ -1695,6 +1977,15 @@
     "run": "python3 -B berth.py ablate --out /tmp/berth-ablation",
     "batch_id": "20261202-a83f6b",
     "path": "pattern-berth--a83f6b--p02"
+  },
+  {
+    "title": "Pendulum Clock",
+    "summary": "",
+    "category": "Research / numerical simulation",
+    "status": "V3 awaiting independent retest",
+    "source": "pendulum-clock--993475da--p01/project.json",
+    "source_sha256": "dce6ee5c2ffd5e8be43428f75d6535cd6923be12902843b01aa6ab1b4e150569",
+    "path": "pendulum-clock--993475da--p01"
   },
   {
     "title": "Periapsis Bench",
@@ -1779,9 +2070,10 @@
     "category": "G",
     "status": "独立评审中",
     "source": "prefix-pottery--d87c50--p12/project.json",
-    "source_sha256": "51b3f515781942f76ca2f8e7d045be8c88d9ef0bc085c4f6703931ad06298513",
+    "source_sha256": "ba8cd39604768d5f98e51307e8d683508d9de2b720fae5e40f44646a7091e21b",
     "project_id": "20261201-d87c50-P12",
     "version": "V1",
+    "review": "REVIEW.md",
     "demo": "evidence/v1.txt",
     "run": "python -B verify.py",
     "batch_id": "20261201-d87c50",
@@ -2010,6 +2302,51 @@
     "path": "projects/last-trick--a77c75db--p10"
   },
   {
+    "title": "Majority Circuit · 多数循环",
+    "summary": "对六项偏好直方图进行精确枚举，以多项式系数还原有编号选票的概率质量，并用有编号序列、独立动态规划与解析式校验",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "projects/majority-circuit--88bb--p02/project.json",
+    "source_sha256": "abbdc0e3c2e8a5512c256afeb7b1b3c181044faa597f80c14c81d1954202c558",
+    "project_id": "20261201-88bbedb1-P02",
+    "version": "V3，核心 SHA-256 7a16f941ec10e980b84056f88c1e3a6d0180df12f2ed3e6ff82d2fd413e9fdea",
+    "review": "docs/review.md",
+    "demo": "evidence/cycle-rates.png",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/majority-circuit--88bb--p02"
+  },
+  {
+    "title": "Median Furnace · 中位数熔炉",
+    "summary": "对双侧污染计数条件化，用均匀顺序统计量联合矩算出精确有理数风险，以配对模拟与反向案例检查优势交点",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "projects/median-furnace--88bb--p03/project.json",
+    "source_sha256": "5b864209daf2a652104663b503b1f91f0cd92bca029d6e0ec936c809d0f8cce0",
+    "project_id": "20261201-88bbedb1-P03",
+    "version": "V3，灵敏度代码 SHA-256 9135c8253d8af33c0f83114067ad88e5a8bde118f4e0e488c53fdcd1fb9f54ec",
+    "review": "docs/review.md",
+    "demo": "evidence/crossovers.png",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/median-furnace--88bb--p03"
+  },
+  {
+    "title": "Minor Planet Desk",
+    "summary": "解析 MPC 光学天测 80 列记录，将日的小数、赤经时分秒和有符号赤纬换算，按目标和台站分组输出轨迹与可追溯拒收行",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "projects/minor-planet-desk--88bb--p05/project.json",
+    "source_sha256": "c1e349cbdece8105c91f6467aad12d3976ddc3912a0061468038dfc2b913a0f9",
+    "project_id": "20261201-88bbedb1-P05",
+    "version": "V3",
+    "review": "evidence/validation.md",
+    "demo": "evidence/yr4/tracks.csv",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/minor-planet-desk--88bb--p05"
+  },
+  {
     "title": "Panel Rank Weighting",
     "summary": "A matched 480-profile study tests top-choice recovery when 13 of 16 ballots share a panel. Compare named profiles and inspect all optimal heads.",
     "category": "F",
@@ -2034,6 +2371,21 @@
     "path": "projects/pendulum-letters--a77c75db--p11"
   },
   {
+    "title": "Queue Glass · 队列剖面镜",
+    "summary": "在同一有限到达序列中比较非抢占 FCFS、真时长 SJF 及受控对数相关性的预测 SJF",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "projects/queue-glass--88bb--p04/project.json",
+    "source_sha256": "8554ada46e04191b41196b3470345e1786a583e864ba6a9a1360d04da4ee3bf4",
+    "project_id": "20261201-88bbedb1-P04",
+    "version": "1.0.0",
+    "review": "REVIEW.md",
+    "demo": "evidence/queue-glass.png",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/queue-glass--88bb--p04"
+  },
+  {
     "title": "Rounded Bootstrap Coverage",
     "summary": "In the specified n=51, width=2, offset=0.4 normal cell, raw percentile coverage of the latent median exceeded rounded coverage by 86.7 percentage points across 1,000 paired samples.",
     "category": "F",
@@ -2044,6 +2396,21 @@
     "version": "V1",
     "batch_id": "20261201-3b56c536",
     "path": "projects/rounded-bootstrap-coverage--3b56c536--p03"
+  },
+  {
+    "title": "Theta Ledger",
+    "summary": "由两个 bottom-k 恢复并集采样，与多盐 MinHash 在相同 64 位槽预算下作配对比较",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "projects/theta-ledger--88bb--p01/project.json",
+    "source_sha256": "9291b537bcca5b023dc2642745dd605652751abacc853c1be4c9fb547b98cbef",
+    "project_id": "20261201-88bbedb1-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/comparison.png",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/theta-ledger--88bb--p01"
   },
   {
     "title": "Tree Route Stretch",
@@ -2131,6 +2498,16 @@
     "path": "queue-orbit--c1d9afb7--p02"
   },
   {
+    "title": "Quiet Lattice",
+    "summary": "",
+    "category": "audio DSP research",
+    "status": "V1 implemented; independent review pending",
+    "source": "quiet-lattice--993475da--p03/project.json",
+    "source_sha256": "477fa789c2a714fe39dc707cf4c3b742b0476d0decbecc99153e88dd614aa4ac",
+    "project_id": "20261201-993475da-P03",
+    "path": "quiet-lattice--993475da--p03"
+  },
+  {
     "title": "Quorum Dice",
     "summary": "无放回顺序检验的吸收态概率递推和独立核查",
     "category": "F",
@@ -2202,11 +2579,11 @@
     "title": "比值罗盘 · Ratio Compass",
     "summary": "检查相关均值之比的 Fieller 置信集在分母变弱时如何分裂或变得无界。",
     "category": "F",
-    "status": "独立评审中",
+    "status": "已完成",
     "source": "ratio-compass--d87c50--p01/project.json",
-    "source_sha256": "3abff79c2757ca28fb874c683e61ee6e138dec52e8d5a71cbed5b2cbba753e5e",
+    "source_sha256": "32a120d032d44d0988044dd99f8c3cc6fb21187453adb6fe0582ab389cca3945",
     "project_id": "20261201-d87c50-P01",
-    "version": "V1",
+    "version": "V3",
     "review": "REVIEW.md",
     "demo": "evidence/coverage.png",
     "run": "python compass.py case --x 0 --y 3",
@@ -2255,6 +2632,18 @@
     "path": "reef-mosaic--33bd978d--p14"
   },
   {
+    "title": "回卷",
+    "summary": "聚合同一源的剪辑区间和媒体帧证据，对歧义候选请求显式选择",
+    "category": "D",
+    "status": "已登记",
+    "source": "reel-reconnect--52f415bb--p09/project.json",
+    "source_sha256": "8a3a33420a53af7bde866b06ca6a1e371c2ef66f3d12168690aa1dfbb1004d53",
+    "project_id": "20261202-52f415bb-P09",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "reel-reconnect--52f415bb--p09"
+  },
+  {
     "title": "折射首达 · Refracted Arrival",
     "summary": "严格凸走时导数二分配合独立高精度直接最小化，测量传播时间误差和 Snell 残差",
     "category": "F",
@@ -2284,6 +2673,15 @@
     "path": "relay-hex--a83f6b--p10"
   },
   {
+    "title": "Rendezvous Rings",
+    "summary": "",
+    "category": "基础系统研究",
+    "status": "independent-review-pending",
+    "source": "rendezvous-rings--993475da--p02/project.json",
+    "source_sha256": "666830614f941466d3e7312cdc3d3249394e345681edb46a615cfe7a88c000b9",
+    "path": "rendezvous-rings--993475da--p02"
+  },
+  {
     "title": "热阻账本",
     "summary": "非均匀半单元串联热阻、算术面值和闭式误差归因",
     "category": "F",
@@ -2311,11 +2709,14 @@
     "title": "波光灯室 · Ripple Lantern",
     "summary": "根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理",
     "category": "A",
-    "status": "审查中",
+    "status": "完成",
     "source": "ripple-lantern--a9f31e--p16/project.json",
-    "source_sha256": "b04ed62bca02a45bab535a23706e568df8bcbb2501d97b279faade4453f837d2",
+    "source_sha256": "fb727043ae2bf8c0b3d9004e7df63e94fe7672df22f8ea887ea79bc63568ba00",
     "project_id": "20261202-a9f31e-P16",
-    "version": "V1",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
     "batch_id": "20261202-a9f31e",
     "path": "ripple-lantern--a9f31e--p16"
   },
@@ -2363,6 +2764,18 @@
     "run": "python microscope.py --mode all encode 61440",
     "batch_id": "20261201-2791e7e3",
     "path": "rounding-microscope--2791--p13"
+  },
+  {
+    "title": "封路之后",
+    "summary": "LPA*维护顶点一致性，相同图编辑流上对比重新 A* 并用 Dijkstra 核验",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "route-repair--52f415bb--p03/project.json",
+    "source_sha256": "cbce1d26842347dafb722a2c723cf7106e0251933c461e0966c39f5cfbb6db0a",
+    "project_id": "20261202-52f415bb-P03",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "route-repair--52f415bb--p03"
   },
   {
     "title": "段长、合并轮数与写入量",
@@ -2422,11 +2835,14 @@
     "title": "Score Tie · 瑞士制同分复核",
     "summary": "根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献",
     "category": "C",
-    "status": "已验证",
+    "status": "完成",
     "source": "score-tie--a9f31e--p08/project.json",
-    "source_sha256": "11d8c7d5953feea42c5becb3fefbb4544906c75e5cb1430ed52ad33f23807195",
+    "source_sha256": "b18eedc4fb14b80947b7fc9ce2ebe0e7c9da6f6766ef0a6132036b4808f62b49",
     "project_id": "20261202-a9f31e-P08",
     "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/v3-published-check.txt",
+    "run": "python3 score_tie.py examples/sepadu.csv --rounds 3 --order BH --compare examples/sepadu-published.csv",
     "batch_id": "20261202-a9f31e",
     "path": "score-tie--a9f31e--p08"
   },
@@ -2499,6 +2915,18 @@
     "run": "python -B almanac.py examples/cairns-20261201.zip 2026-12-04 2026-12-25",
     "batch_id": "20261201-f33702",
     "path": "service-almanac--f33702--p06"
+  },
+  {
+    "title": "Settle Sheet",
+    "summary": "",
+    "category": "C",
+    "status": "review_pending",
+    "source": "settle-sheet--993475da--p06/project.json",
+    "source_sha256": "7d0be16cf111777e0a44b9de786cd3f9041fda2cf19243c9f1739b5428400c5a",
+    "project_id": "20261201-993475da-P06",
+    "version": "V1",
+    "batch_id": "20261201-993475da",
+    "path": "settle-sheet--993475da--p06"
   },
   {
     "title": "Shadow Foundry",
@@ -2613,6 +3041,18 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "sketch-census--8fd9--p02"
+  },
+  {
+    "title": "层面序册",
+    "summary": "以 IOP 叉积投影 IPP，分组报告重位、层距与横移",
+    "category": "C",
+    "status": "已登记",
+    "source": "sliceplane--52f415bb--p08/project.json",
+    "source_sha256": "236f7c3beb7773367beedf9de764ef3d125a9f0c46cb510e1d68f275915fec14",
+    "project_id": "20261202-52f415bb-P08",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "sliceplane--52f415bb--p08"
   },
   {
     "title": "慢波邮局 · Slowpost",
@@ -2838,6 +3278,30 @@
     "path": "stripe-salvage--a9f31e--p13"
   },
   {
+    "title": "纸带校谱室",
+    "summary": "带窗口和硬锚的动态规划按删音数和节奏偏差排序",
+    "category": "D",
+    "status": "独立评审中",
+    "source": "stripwright--52f415bb--p06/project.json",
+    "source_sha256": "bb881a38fa7fe7872af1d7d40f6619a5398d861e0c78294b0b078a753aba0356",
+    "project_id": "20261202-52f415bb-P06",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "stripwright--52f415bb--p06"
+  },
+  {
+    "title": "异读码簿",
+    "summary": "Sardinas–Patterson 残余后缀图搜索，可回放双消息碰撞或封闭集证据",
+    "category": "G",
+    "status": "已登记",
+    "source": "suffix-weft--52f415bb--p16/project.json",
+    "source_sha256": "e64e87da6e9423388f2ed93375c764f912faf7cf498d0cc5b5af59fc4368fec7",
+    "project_id": "20261202-52f415bb-P16",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "suffix-weft--52f415bb--p16"
+  },
+  {
     "title": "日晷时差 · sun-dial-drift",
     "summary": "简谐均时差公式与椭圆轨道及黄赤交角的参考计算逐日对照",
     "category": "F",
@@ -2861,14 +3325,30 @@
     "path": "sunset-chaser"
   },
   {
+    "title": "视口校样 · SVG Viewport Lens",
+    "summary": "独立推导根与嵌套 SVG 视口变换，叠加真实 Chromium CTM 校验",
+    "category": "D",
+    "status": "已完成",
+    "source": "svg-viewport-lens--7e32a9--p08/project.json",
+    "source_sha256": "cdf5e8f305278546c8eebc3dee6d243056387bcb18fb55dd8d59df7199832c68",
+    "project_id": "20261202-7e32a9-P08",
+    "version": "V3",
+    "review": "DESIGN.md",
+    "demo": "evidence/desktop.png",
+    "run": "python3 -m http.server 4178 --bind 127.0.0.1",
+    "batch_id": "20261202-7e32a9",
+    "path": "svg-viewport-lens--7e32a9--p08"
+  },
+  {
     "title": "关键一票 · Swing Chamber",
     "summary": "精确计算加权投票中的摇摆权力与关键排列，并给出联盟见证。",
     "category": "F",
     "status": "独立评审中",
     "source": "swing-chamber--d87c50--p14/project.json",
-    "source_sha256": "69cba370f1193704922f19126281804e1b419b8e080277b961203c80dcadf38d",
+    "source_sha256": "ff75cfaed9fb6be18b64c2ba459470b2e671c6ded24f75040757ebb699825d41",
     "project_id": "20261201-d87c50-P14",
     "version": "V1",
+    "review": "REVIEW.md",
     "demo": "evidence/demo.txt",
     "run": "python swing.py report examples/river-council.json",
     "batch_id": "20261201-d87c50",
@@ -2901,6 +3381,19 @@
     "path": "synchrony-word--fen--p13"
   },
   {
+    "title": "Table Reed",
+    "summary": "",
+    "category": "D",
+    "status": "independent_review_pending",
+    "source": "table-reed--993475da--p12/project.json",
+    "source_sha256": "c36d657b999a1cc314afe94a4ffc9b7fb4e4a90c5ab4e68827b2484063f2cd0c",
+    "project_id": "20261201-993475da-P12",
+    "version": "V1",
+    "demo": "examples/estuary-scan.wav",
+    "batch_id": "20261201-993475da",
+    "path": "table-reed--993475da--p12"
+  },
+  {
     "title": "嵌色账簿 · Tessera Ledger",
     "summary": "《月下青蛾》的背景和翅缘合计需要 961 块松针绿。如果手里只有 480 块，哪些地方最值得保留原色？在嵌色账簿里输入现有砖数，整幅马赛克会重新配色。点一个方格，可以查出它的行列、原色和替代色。",
     "category": "历史",
@@ -2908,6 +3401,18 @@
     "source": "tessera-ledger/README.md",
     "source_sha256": "4842485d28ee6a587a68f0526153fdd0d123a751ddc03d6bfd95689a8a4779bc",
     "path": "tessera-ledger"
+  },
+  {
+    "title": "热双模采样台",
+    "summary": "优化最坏局部 Fisher 方差并对带噪双指数作有序反演，比对等距和对数采样",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "thermal-twin-design--52f415bb--p01/project.json",
+    "source_sha256": "4fffc59faa63f9a6470e09c8d5d813b6e23add6e42a02cafbefd0431265596b4",
+    "project_id": "20261202-52f415bb-P01",
+    "version": "V1",
+    "batch_id": "20261202-52f415bb",
+    "path": "thermal-twin-design--52f415bb--p01"
   },
   {
     "title": "封钉续绕台 · 弦像",
@@ -2986,11 +3491,14 @@
     "title": "翻译记忆检索 · TM Concord",
     "summary": "TMX 混合内容的源目标配对与语言方向、精确词短语/模糊检索、来源定位",
     "category": "C",
-    "status": "审查中",
+    "status": "完成",
     "source": "tm-concord--a9f31e--p06/project.json",
-    "source_sha256": "22489d51d8e8dddbac9a35b172a1c02ae6980a5a7ed00a497c905a8a2f6062b4",
+    "source_sha256": "4edc7ab9f89966fe4b5f9e3ca40f9ae2d7b30bdcf268d6c59999563422c6d839",
     "project_id": "20261202-a9f31e-P06",
-    "version": "V1",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/real.json",
+    "run": "python3 concord.py examples/CG6400-cs.tmx --from en --to cs -q 'Help menu' --mode phrase",
     "batch_id": "20261202-a9f31e",
     "path": "tm-concord--a9f31e--p06"
   },
@@ -3134,13 +3642,14 @@
     "title": "Variant Folio · 见证读本与校勘表",
     "summary": "解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本",
     "category": "C",
-    "status": "审查中",
+    "status": "完成",
     "source": "variant-folio--a9f31e--p07/project.json",
-    "source_sha256": "8935d340ca74c265ba185a08a900df2876b2e22ae3e0009a6e9fd36b72bb54dc",
+    "source_sha256": "11be8239d24972a18302c5c536bffb71d9226e8524122847f0d8e827abbd4ba5",
     "project_id": "20261202-a9f31e-P07",
-    "version": "V1",
-    "demo": "evidence/chaucer.tsv",
-    "run": "python3 variant_folio.py read examples/chaucer.xml La",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/chaucer-comparison.json",
+    "run": "python3 variant_folio.py compare examples/chaucer.xml La Hg",
     "batch_id": "20261202-a9f31e",
     "path": "variant-folio--a9f31e--p07"
   },
@@ -3165,13 +3674,26 @@
     "category": "G",
     "status": "独立评审中",
     "source": "version-weir--d87c50--p15/project.json",
-    "source_sha256": "8d401dfa0a64f18355480be0f82f93a44653ecc353e2b02976bc3afa67098231",
+    "source_sha256": "7571e401153eb99bf99cc6c7514c56ae93ee3ae0b3acb1fa91c25cf7bdc9c72b",
     "project_id": "20261201-d87c50-P15",
     "version": "V1",
+    "review": "REVIEW.md",
     "demo": "evidence/on-call.txt",
     "run": "python replay.py examples/on-call.json",
     "batch_id": "20261201-d87c50",
     "path": "version-weir--d87c50--p15"
+  },
+  {
+    "title": "虚拟分派迁移台",
+    "summary": "按序回放显式 ABC.register 和 singledispatch 注册，比较默认、歧义与覆盖来源",
+    "category": "G",
+    "status": "已登记",
+    "source": "virtual-dispatch-ledger--52f415bb--p12/project.json",
+    "source_sha256": "da6c6491700618e277d67539e4d2566882bc6d1c006d0a0010f4a6567774deb3",
+    "project_id": "20261202-52f415bb-P12",
+    "version": "登记",
+    "batch_id": "20261202-52f415bb",
+    "path": "virtual-dispatch-ledger--52f415bb--p12"
   },
   {
     "title": "缩略图集巡检 · vtt-spritesheet",

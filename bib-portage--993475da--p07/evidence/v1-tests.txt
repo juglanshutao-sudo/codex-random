@@ -1,0 +1,25 @@
+test_ambiguous_database_keys (test_portage.ExportTest.test_ambiguous_database_keys) ... ok
+test_aux_cycle (test_portage.ExportTest.test_aux_cycle) ... ok
+test_case_and_punctuation_in_key (test_portage.ExportTest.test_case_and_punctuation_in_key) ... ok
+test_closure_verbatim_and_provenance (test_portage.ExportTest.test_closure_verbatim_and_provenance) ... ok
+test_cycle (test_portage.ExportTest.test_cycle) ... ok
+test_deep_strings_and_external_style (test_portage.ExportTest.test_deep_strings_and_external_style) ... ok
+test_existing_bundle_survives (test_portage.ExportTest.test_existing_bundle_survives) ... ok
+test_missing_crossref (test_portage.ExportTest.test_missing_crossref) ... ok
+test_missing_direct_citation (test_portage.ExportTest.test_missing_direct_citation) ... ok
+test_parent_order_repair (test_portage.ExportTest.test_parent_order_repair) ... ok
+test_redefinitions_bound_at_use (test_portage.ExportTest.test_redefinitions_bound_at_use) ... ok
+test_reordered_parent_would_change_macro_meaning (test_portage.ExportTest.test_reordered_parent_would_change_macro_meaning) ... ok
+test_self_referential_string (test_portage.ExportTest.test_self_referential_string) ... ok
+test_style_macro_and_quoted_nested_braces (test_portage.ExportTest.test_style_macro_and_quoted_nested_braces) ... ok
+test_syntax_error (test_portage.ExportTest.test_syntax_error) ... ok
+test_texlive_examples (test_portage.ExportTest.test_texlive_examples) ... ok
+test_undefined_macro (test_portage.ExportTest.test_undefined_macro) ... ok
+test_wildcard (test_portage.ExportTest.test_wildcard) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.960s
+
+OK
+TeX Live xampl.bib, citations article-crossref,book-crossref,inbook-full: 6 retained, identical .bbl 80ec952c24adfec2a1ce3d4c39028995c7c2c72f6d44be55f18c9860ba809530
+TeX Live xampl.bib, citations *: 40 retained, identical .bbl d3fc3a1e5f9bd61883c42fe8d68de642e95816960d733f0985f2d9fb8ef2f84d

@@ -1,0 +1,14 @@
+✔ a diagonal axial neighbor never wraps a row (1.776719ms)
+✔ a connected row with an unsupported plate cannot win (4.865526ms)
+✔ turns are atomic, replayable, and reject invalid records (0.993598ms)
+✔ search takes an immediate winning turn and games terminate (104.969233ms)
+✔ invalid replay size cannot silently initialize a new match (0.264569ms)
+✔ search avoids a one-turn defeat when a defense is available (7.894182ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.877464

@@ -48,3 +48,14 @@ test("100 different deals, independent winner and points tally, all replay prefi
     }
   }
 });
+test("unicode deal seeds use both surrogate code units; original replay remains exact",()=>{
+  const newer=R.create("太阳🌊"), other=R.create("太阳🌴");
+  assert.notEqual(R.hash(newer.seed),R.hash(other.seed));
+  assert.notDeepEqual(newer.deck,other.deck);
+  assert.equal(R.record(newer).format,"undertow-2");
+  const old={format:"undertow-1",seed:"太阳🌊",actions:[0,1,"next",3,2,"next",6,10,"next",7,12,"next",17,18,"next",14,21,"next",4,9,"next",5,11,"next",8,19,"next",13,20,"next",15,22,"next",16,23]};
+  const end=R.replay(old);
+  assert.deepEqual(end.deck,[17,21,1,6,7,3,0,2,14,12,10,18,4,8,15,5,16,13,20,11,23,22,9,19]);
+  assert.equal(end.phase,"end");assert.deepEqual(R.record(end),old);
+  assert.deepEqual([0,1].map(p=>[0,1].map(t=>R.detail(end,t,p).points)),[[0,1],[2,-3]]);
+});

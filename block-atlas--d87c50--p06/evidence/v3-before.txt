@@ -1,0 +1,30 @@
+test_order_and_failure_atomicity (test_repeat.Repeat.test_order_and_failure_atomicity) ... FAIL
+test_reusable_reader_after_failed_range (test_repeat.Repeat.test_reusable_reader_after_failed_range) ... ERROR
+
+======================================================================
+ERROR: test_reusable_reader_after_failed_range (test_repeat.Repeat.test_reusable_reader_after_failed_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-orbit/block-atlas--d87c50--p06/test_repeat.py", line 24, in test_reusable_reader_after_failed_range
+    from block_atlas import FormatError, RangeReader
+ImportError: cannot import name 'RangeReader' from 'block_atlas' (/workspace/lab-orbit/block-atlas--d87c50--p06/block_atlas.py)
+
+======================================================================
+FAIL: test_order_and_failure_atomicity (test_repeat.Repeat.test_order_and_failure_atomicity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-orbit/block-atlas--d87c50--p06/test_repeat.py", line 14, in test_order_and_failure_atomicity
+    self.assertEqual((result.returncode, result.stdout), (0, b'hidEFGhiabc'))
+AssertionError: Tuples differ: (2, b'') != (0, b'hidEFGhiabc')
+
+First differing element 0:
+2
+0
+
+- (2, b'')
++ (0, b'hidEFGhiabc')
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.035s
+
+FAILED (failures=1, errors=1)
