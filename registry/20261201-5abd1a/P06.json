@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-5abd1a-P06-01",
+  "transaction_id": "20261201-5abd1a-claim-01",
+  "attempt_id": "38a33cd74344",
+  "claim_sequence": 54,
+  "based_on_coordination_commit": "38a33cd7434430ae6fda25baf7ffd5c5d671e3df",
+  "purpose": "打包者安装前核对 wheel 内清单与潜在同路径冲突",
+  "main_user_action": "打包者安装前核对 wheel 内清单与潜在同路径冲突",
+  "core_mechanism": "校验 RECORD 并映射 wheel 安装方案",
+  "inputs_outputs": "多个 wheel 到逐包证据和路径冲突",
+  "distinct_from_related_projects": [
+    "历史目录以轨道、编织、图版等交互项目为主。此题以校验 RECORD 并映射 wheel 安装方案为核心；按输入和产物区分：多个 wheel 到逐包证据和路径冲突"
+  ],
+  "project_path": "wheel-map--5abd1a--p06",
+  "work_branch": "lab/20261201-5abd1a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:06.534809+00:00"
+}

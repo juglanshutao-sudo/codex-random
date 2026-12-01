@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-5abd1a-P04-01",
+  "transaction_id": "20261201-5abd1a-claim-01",
+  "attempt_id": "38a33cd74344",
+  "claim_sequence": 52,
+  "based_on_coordination_commit": "38a33cd7434430ae6fda25baf7ffd5c5d671e3df",
+  "purpose": "图形实现者比较定额折线近似误差",
+  "main_user_action": "图形实现者比较定额折线近似误差",
+  "core_mechanism": "在相同线段预算比较均匀参数与自适应 de Casteljau 细分",
+  "inputs_outputs": "三次 Bézier 控制点到几何误差和线段记录",
+  "distinct_from_related_projects": [
+    "历史目录以轨道、编织、图版等交互项目为主。此题以在相同线段预算比较均匀参数与自适应 de Casteljau 细分为核心；按输入和产物区分：三次 Bézier 控制点到几何误差和线段记录"
+  ],
+  "project_path": "chord-error--5abd1a--p04",
+  "work_branch": "lab/20261201-5abd1a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:06.534591+00:00"
+}

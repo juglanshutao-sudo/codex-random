@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-5abd1a-P08-01",
+  "transaction_id": "20261201-5abd1a-claim-01",
+  "attempt_id": "38a33cd74344",
+  "claim_sequence": 56,
+  "based_on_coordination_commit": "38a33cd7434430ae6fda25baf7ffd5c5d671e3df",
+  "purpose": "电能数据分析者按分时费率复算区间电表账单",
+  "main_user_action": "电能数据分析者按分时费率复算区间电表账单",
+  "core_mechanism": "等功率假设下切分计量区间并按本地时钟计费",
+  "inputs_outputs": "有时区的区间用电与费率表到账单明细",
+  "distinct_from_related_projects": [
+    "历史目录以轨道、编织、图版等交互项目为主。此题以等功率假设下切分计量区间并按本地时钟计费为核心；按输入和产物区分：有时区的区间用电与费率表到账单明细"
+  ],
+  "project_path": "tariff-fold--5abd1a--p08",
+  "work_branch": "lab/20261201-5abd1a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:06.535123+00:00"
+}

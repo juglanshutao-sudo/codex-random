@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-5abd1a-P07-01",
+  "transaction_id": "20261201-5abd1a-claim-01",
+  "attempt_id": "38a33cd74344",
+  "claim_sequence": 55,
+  "based_on_coordination_commit": "38a33cd7434430ae6fda25baf7ffd5c5d671e3df",
+  "purpose": "测序数据工程师核对既有 SAM 比对记录的坐标一致性",
+  "main_user_action": "测序数据工程师核对既有 SAM 比对记录的坐标一致性",
+  "core_mechanism": "解析 CIGAR 消耗量对齐序列长度与参考区间并生成覆盖统计",
+  "inputs_outputs": "文本 SAM 到质量诊断和稀疏覆盖区段",
+  "distinct_from_related_projects": [
+    "历史目录以轨道、编织、图版等交互项目为主。此题以解析 CIGAR 消耗量对齐序列长度与参考区间并生成覆盖统计为核心；按输入和产物区分：文本 SAM 到质量诊断和稀疏覆盖区段"
+  ],
+  "project_path": "sam-ledger--5abd1a--p07",
+  "work_branch": "lab/20261201-5abd1a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:06.535009+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-5abd1a-P02-01",
+  "transaction_id": "20261201-5abd1a-claim-01",
+  "attempt_id": "38a33cd74344",
+  "claim_sequence": 50,
+  "based_on_coordination_commit": "38a33cd7434430ae6fda25baf7ffd5c5d671e3df",
+  "purpose": "流处理开发者核对分位数估计",
+  "main_user_action": "流处理开发者核对分位数估计",
+  "core_mechanism": "确定性摘要和种子蓄水池的秩误差对照",
+  "inputs_outputs": "数值流到内存与秩误差表",
+  "distinct_from_related_projects": [
+    "历史目录以轨道、编织、图版等交互项目为主。此题以确定性摘要和种子蓄水池的秩误差对照为核心；按输入和产物区分：数值流到内存与秩误差表"
+  ],
+  "project_path": "rank-ribbon--5abd1a--p02",
+  "work_branch": "lab/20261201-5abd1a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:06.533937+00:00"
+}

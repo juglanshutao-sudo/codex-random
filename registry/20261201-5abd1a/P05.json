@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-5abd1a-P05-01",
+  "transaction_id": "20261201-5abd1a-claim-01",
+  "attempt_id": "38a33cd74344",
+  "claim_sequence": 53,
+  "based_on_coordination_commit": "38a33cd7434430ae6fda25baf7ffd5c5d671e3df",
+  "purpose": "剪辑者将已有字幕映射到重排后的片段",
+  "main_user_action": "剪辑者将已有字幕映射到重排后的片段",
+  "core_mechanism": "按保留区间分割字幕并重建时间轴与来源映射",
+  "inputs_outputs": "SRT和剪辑清单到新SRT和映射",
+  "distinct_from_related_projects": [
+    "历史目录以轨道、编织、图版等交互项目为主。此题以按保留区间分割字幕并重建时间轴与来源映射为核心；按输入和产物区分：SRT和剪辑清单到新SRT和映射"
+  ],
+  "project_path": "caption-splice--5abd1a--p05",
+  "work_branch": "lab/20261201-5abd1a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:06.534707+00:00"
+}

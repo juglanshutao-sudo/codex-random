@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-5abd1a-P14-01",
+  "transaction_id": "20261201-5abd1a-claim-01",
+  "attempt_id": "38a33cd74344",
+  "claim_sequence": 62,
+  "based_on_coordination_commit": "38a33cd7434430ae6fda25baf7ffd5c5d671e3df",
+  "purpose": "播客制作人核对长节目音频章节",
+  "main_user_action": "播客制作人核对长节目音频章节",
+  "core_mechanism": "按有理数时基编译章节边界并核对多种交付格式",
+  "inputs_outputs": "章节表到FFmetadata和其他章节文本及对账",
+  "distinct_from_related_projects": [
+    "历史目录以轨道、编织、图版等交互项目为主。此题以按有理数时基编译章节边界并核对多种交付格式为核心；按输入和产物区分：章节表到FFmetadata和其他章节文本及对账"
+  ],
+  "project_path": "spool-plan--5abd1a--p14",
+  "work_branch": "lab/20261201-5abd1a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:06.536105+00:00"
+}
