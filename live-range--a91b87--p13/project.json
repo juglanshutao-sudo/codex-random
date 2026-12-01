@@ -12,12 +12,16 @@
   "project_path": "live-range--a91b87--p13",
   "claim_event_id": "20261201-a91b87-P13-1",
   "schema_version": 1,
-  "version": "registration",
-  "status": "已登记",
+  "version": "V1",
+  "status": "独立审查与改进中",
   "research": false,
   "keywords": [
     "寄存器着色工作台",
     "G"
   ],
-  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P13.json"
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P13.json",
+  "delivery_gate": "in_review",
+  "verified_revision": "431d66433aa30d574629d76d7648dc7a4f45ec62",
+  "demo": "evidence/loop-k2.txt",
+  "run": "python3 -B workbench.py --help"
 }

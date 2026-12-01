@@ -12,12 +12,17 @@
   "project_path": "weak-key-heap--a91b87--p14",
   "claim_event_id": "20261201-a91b87-P14-2",
   "schema_version": 1,
-  "version": "registration",
-  "status": "已登记",
+  "version": "V1",
+  "status": "独立审查与改进中",
   "research": false,
   "keywords": [
     "弱键堆实验机",
     "G"
   ],
-  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P14.json"
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P14.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "in_review",
+  "verified_revision": "3248532890268715a5a969f86f4c9ff949996aba",
+  "demo": "evidence/demo.txt",
+  "run": "python3 -B workbench.py examples/compiler.heap"
 }

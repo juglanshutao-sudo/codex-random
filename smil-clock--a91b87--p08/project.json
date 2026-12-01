@@ -12,12 +12,17 @@
   "project_path": "smil-clock--a91b87--p08",
   "claim_event_id": "20261201-a91b87-P08-1",
   "schema_version": 1,
-  "version": "registration",
-  "status": "已登记",
+  "version": "V3",
+  "status": "独立审查与改进中",
   "research": false,
   "keywords": [
     "朗读时钟簿",
     "C"
   ],
-  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P08.json"
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P08.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "in_review",
+  "verified_revision": "32036b258f3796a5025bd8b05865cc3bafd6f4bb",
+  "demo": "evidence/excerpt.json",
+  "run": "python3 -B smil_clock.py ledger examples/01.smil examples/part-two/02.smil"
 }

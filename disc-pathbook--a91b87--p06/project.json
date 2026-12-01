@@ -13,7 +13,7 @@
   "claim_event_id": "20261201-a91b87-P06-1",
   "schema_version": 1,
   "version": "V1",
-  "status": "独立审查中",
+  "status": "独立审查与改进中",
   "research": false,
   "keywords": [
     "光盘路径双账",
@@ -21,5 +21,9 @@
   ],
   "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P06.json",
   "reviewed_input": "e342fc420e40cb70d3f9c64287fca0528e453a91",
-  "demo": "evidence/session.txt"
+  "demo": "evidence/session.txt",
+  "review": "reviews/README.md",
+  "delivery_gate": "in_review",
+  "verified_revision": "e342fc420e40cb70d3f9c64287fca0528e453a91",
+  "run": "python3 -B demo/replay.py"
 }

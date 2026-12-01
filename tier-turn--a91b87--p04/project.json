@@ -12,8 +12,8 @@
   "project_path": "tier-turn--a91b87--p04",
   "claim_event_id": "20261201-a91b87-P04-1",
   "schema_version": 1,
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "独立审查与改进中",
   "research": true,
   "keywords": [
     "冷热页迁移实验",
@@ -21,5 +21,9 @@
   ],
   "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P04.json",
   "reviewed_input": "2c1f898025b84a0d273e7236623cf0315985e7a3",
-  "demo": "evidence/demo-ledger.csv"
+  "demo": "evidence/sensitivity.csv",
+  "review": "reviews/README.md",
+  "delivery_gate": "in_review",
+  "verified_revision": "69ef425bf85b56ef2afd055dcbb849e56314e81d",
+  "run": "python3 -B tierturn.py replay demo.csv --capacity 1"
 }

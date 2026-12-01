@@ -12,12 +12,17 @@
   "project_path": "thermal-lockin--a91b87--p01",
   "claim_event_id": "20261201-a91b87-P01-1",
   "schema_version": 1,
-  "version": "registration",
-  "status": "已登记",
+  "version": "V3",
+  "status": "独立审查与改进中",
   "research": true,
   "keywords": [
     "热波测深实验",
     "F"
   ],
-  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P01.json"
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P01.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "in_review",
+  "verified_revision": "5d77ca5311876aa370af6ffc9e3756f73f5c7cfe",
+  "demo": "evidence/spacing.png",
+  "run": "python3 -B study.py run"
 }

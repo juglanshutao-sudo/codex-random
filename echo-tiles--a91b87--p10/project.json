@@ -12,12 +12,17 @@
   "project_path": "echo-tiles--a91b87--p10",
   "claim_event_id": "20261201-a91b87-P10-1",
   "schema_version": 1,
-  "version": "registration",
-  "status": "已登记",
+  "version": "V1",
+  "status": "独立审查与改进中",
   "research": false,
   "keywords": [
     "回声地砖",
     "B"
   ],
-  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P10.json"
+  "coordination": "https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-a91b87/P10.json",
+  "review": "reviews/README.md",
+  "delivery_gate": "in_review",
+  "verified_revision": "e46d1f1685c4725898ef6bc91b26322d1920cc49",
+  "demo": "evidence/desktop.png",
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1"
 }
