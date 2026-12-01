@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Studio Exchange//EN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:delivery@studio.example
+ORGANIZER;CN="Studio: South":mailto:host@studio.example
+ATTENDEE:mailto:maintainer@studio.example
+SEQUENCE:6
+DTSTAMP:20261203T090000Z
+SUMMARY:Print delivery
+LOCATION:North entrance
+DTSTART:20261209T100000Z
+END:VEVENT
+END:VCALENDAR
