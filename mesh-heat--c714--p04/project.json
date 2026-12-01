@@ -19,7 +19,7 @@
     "reproducible experiment"
   ],
   "entrypoint": "mesh_heat.py",
-  "status": "V3 implemented; independent review pending",
+  "status": "研发及独立复验通过",
   "version": "3.0",
   "demo": "examples/study.json",
   "evidence": [
@@ -31,5 +31,14 @@
     "docs/refinement.md",
     "results/barrier/summary.csv",
     "results/barrier-decision.txt"
+  ],
+  "batch_id": "20261201-c7149f02",
+  "core_mechanism": "分层一维导热离散，调和及算术面导率与串联热阻解对照",
+  "review": "docs/independent-review/README.md",
+  "reviewed_source_commit": "d2d9362df91333a090d0d2f58391395441927cc5",
+  "reviewers": [
+    "/root/discovery",
+    "/root/methods",
+    "/root/history"
   ]
 }

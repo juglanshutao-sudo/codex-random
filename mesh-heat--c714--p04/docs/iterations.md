@@ -11,3 +11,7 @@
 Independent reproduction found a NaN residual in a later CSV row could pass H4. The coordinator reproduced this with a failing CLI test. Both adjudicators now reject nonfinite values, or negative magnitudes, before reporting results. Regression inputs include NaN, infinity and a negative residual. The original study and barrier output still pass.
 
 G2 supplied a decimal midpoint at .45 in the interval [.2, .7]. The binary refinement operation produced an adjacent, distinct float and generated a sliver with no interior coordinate. Reproduced first with a failing end-to-end solver test. The fitted mesh now snaps only a generated midpoint within one floating-point step of a declared interior interface. Base faces and physical interfaces remain explicit. The fixture passes at three levels.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `d2d9362df91333a090d0d2f58391395441927cc5`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。
