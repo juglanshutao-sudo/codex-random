@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P06",
+  "slot": "P06",
+  "name": "cue-splice",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-2cf221aeab/P06/1",
+  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "claim_sequence": 1047,
+  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
+  "purpose": "舞台提示编辑",
+  "main_user_action": "把旧剪辑触发点套到新时间线",
+  "core_mechanism": "半开匹配区间及精确drop-frame帧算术",
+  "inputs_outputs": "时间码提示单与编辑段→有歧义和删除证据的新提示单",
+  "distinct_from_related_projects": [
+    "不同于音频样本时间戳齐轨"
+  ],
+  "project_path": "cue-splice--2cf221aeab--p06",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:35.684059+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证"
+}

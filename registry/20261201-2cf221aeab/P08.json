@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P08",
+  "slot": "P08",
+  "name": "frame-relay-fits",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-2cf221aeab/P08/1",
+  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "claim_sequence": 1049,
+  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
+  "purpose": "科学成像处理人员",
+  "main_user_action": "裁出保留标定关系的检测器子图",
+  "core_mechanism": "带方向切片的像素重排与线性WCS仿射转移",
+  "inputs_outputs": "FITS与切片→子图及世界坐标回算证据",
+  "distinct_from_related_projects": [
+    "hduatlas与hdu-ledger不转移标定输出子图"
+  ],
+  "project_path": "frame-relay-fits--2cf221aeab--p08",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:35.684502+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证"
+}

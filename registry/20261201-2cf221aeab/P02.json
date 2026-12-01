@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P02",
+  "slot": "P02",
+  "name": "runweir",
+  "category": "G",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-2cf221aeab/P02/1",
+  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "claim_sequence": 1043,
+  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
+  "purpose": "流式数据研究者",
+  "main_user_action": "重放乱序流并比较迟到处置",
+  "core_mechanism": "在延迟分布突变时比较固定水位与过去延迟分位数自适应水位",
+  "inputs_outputs": "事件时间和到达流→迟到丢弃、缓冲峰值及成对实验",
+  "distinct_from_related_projects": [
+    "外排成段生成使用完全不同的驻留与输出语义"
+  ],
+  "project_path": "runweir--2cf221aeab--p02",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:35.683385+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证"
+}

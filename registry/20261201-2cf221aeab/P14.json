@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P14",
+  "slot": "P14",
+  "name": "corner-cartographer",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-2cf221aeab/P14/1",
+  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "claim_sequence": 1055,
+  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
+  "purpose": "栅格地图作者",
+  "main_user_action": "将像素岛及孔洞编为规范边界",
+  "core_mechanism": "整数半边拼接与四邻接相切环拆分",
+  "inputs_outputs": "二值图→嵌套面环与面积核查",
+  "distinct_from_related_projects": [
+    "不同于按高程找流域"
+  ],
+  "project_path": "corner-cartographer--2cf221aeab--p14",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:35.688045+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证"
+}

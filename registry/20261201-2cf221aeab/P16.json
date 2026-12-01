@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P16",
+  "slot": "P16",
+  "name": "sonogram-letterpress",
+  "category": "D",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-2cf221aeab/P16/1",
+  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "claim_sequence": 1057,
+  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
+  "purpose": "声音版画作者",
+  "main_user_action": "把灰度手稿压成可听频谱",
+  "core_mechanism": "连续相位分音和包络插值，重开PCM作STFT重建",
+  "inputs_outputs": "灰度目标→WAV与恢复图版、泄漏指标",
+  "distinct_from_related_projects": [
+    "钟序与共振峰合成没有图像编码和反读"
+  ],
+  "project_path": "sonogram-letterpress--2cf221aeab--p16",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:35.689349+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2cf221aeab",
+  "project_id": "20261201-2cf221aeab-P03",
+  "slot": "P03",
+  "name": "watt-ledger",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-2cf221aeab/P03/1",
+  "transaction_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "attempt_id": "5495f425-9a3f-4511-b78b-dcbc3715a01e",
+  "claim_sequence": 1044,
+  "based_on_coordination_commit": "27269147d404f1f17e26a2260da6c8c43b458d9f",
+  "purpose": "研究离散公平分配的读者",
+  "main_user_action": "重放变化权重下逐单位归属",
+  "core_mechanism": "在线债务与逐期舍入对照精确离线最小最大前缀误差",
+  "inputs_outputs": "权重流→最坏前缀与最优见证",
+  "distinct_from_related_projects": [
+    "已有席位敏感性研究用静态人口，本题为在线入账"
+  ],
+  "project_path": "watt-ledger--2cf221aeab--p03",
+  "work_branch": "lab/20261201-2cf221aeab",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:35.683626+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "核心验证"
+}
