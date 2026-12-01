@@ -1,0 +1,16 @@
+{
+  "title": "Window Proof · DICOM 灰阶核验",
+  "project_id": "20261201-789b5e3a-P05",
+  "slot": "P05",
+  "category": "C",
+  "mechanism": "显式还原存储位、符号、模态线性变换和 VOI 窗，输出对应像素与可表示码域样带",
+  "purpose": "用非诊断合成样本复现影像档案显示映射",
+  "owner": "/root/p05",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "bash run.sh render examples/phantom.dcm result",
+  "demo": "evidence/demo/image.png",
+  "review": "awaiting_review",
+  "evidence": "evidence/iterations.md",
+  "verify": "bash verify.sh"
+}
