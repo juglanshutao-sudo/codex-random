@@ -11,7 +11,8 @@ preview 3   Inspect the landing, capture and next turn before choosing.
 hint        Ask the search player for a move at the current level.
 undo / redo Step between human decisions, including computer replies.
 history     Read the move record up to this position.
-save FILE   Save the game and its redo history. Spaces in paths work.
+save FILE   Create a new replay including redo history. Spaces in paths work.
+resave FILE Replace an existing, valid Cairn Pass replay with this game.
 board       Show the board again.   list  Read both banks in pit order.
 rules       Explain the rules.       quit  Leave this session."""
 
@@ -97,17 +98,23 @@ def interact(game, linear):
             elif cmd in ("undo", "redo"):
                 getattr(game, cmd)()
                 print(f"Move {game.cursor} of {len(game.events)}.")
-            elif cmd == "save":
+            elif cmd in ("save", "resave"):
                 if not argument:
                     raise ValueError("Supply a file path, e.g. save match.json")
-                game.save(argument)
+                game.save(argument, replace_game=cmd == "resave")
                 print(f"Saved {game.cursor}/{len(game.events)} moves to {argument}.")
             elif cmd == "hint":
                 decision = choose(state, DEPTHS[game.level])
                 print(f"Hint: {describe(state, sow(state, decision.pit))}")
                 print(f"Searched {decision.visited} nodes, up to {DEPTHS[game.level]} sows.")
             elif cmd == "preview":
-                print("Preview: " + describe(state, sow(state, int(argument))))
+                event = sow(state, int(argument))
+                message = describe(state, event)
+                if event.after.side == END:
+                    message += " " + result(event.after)
+                elif event.after.side != state.side:
+                    message += f" {NAMES[event.after.side]} would sow next."
+                print("Preview: " + message)
             elif cmd in ("", "board"):
                 pass
             elif cmd in tuple("123456") and not argument:

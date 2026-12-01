@@ -29,3 +29,15 @@ positions from both sides. Test and engine source checksums are in
 Residual limitation: an eight-sow hint cannot guarantee optimal full-game
 play. An exact endgame analyst could rank every legal move near the end by
 its final store margin and expose an optimal continuation.
+
+## V2 · protect existing files
+
+Independent terminal review R1 found that `save` could replace an unrelated
+notebook. A temporary notebook reproduced the loss in V1. Ordinary save now
+creates a fully written file using an atomic, create-only hard link. A
+separate `resave` command validates an existing regular replay before
+replacing it. R2 found that ordinary move previews left the next player implicit. Preview now names the next mover and prints both final scores when a move ends the game. An entry-point regression covers the ordinary handoff. The save regression exercises an unrelated notebook, an existing
+game and an intentional update. [Ten tests passed](evidence/v2-tests.txt).
+V1 is preserved at batch commit
+`5e0e0c935137173193092b64964a4f216f03f2e2`. [V2 source manifest](evidence/v2.sha256)
+SHA-256 `e0d99e509d855d45850441e6d082ce4a019534b3acd0c667cecf9d866e32561f`.

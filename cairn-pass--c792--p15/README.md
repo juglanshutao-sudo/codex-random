@@ -59,6 +59,10 @@ python3 play.py --replay evidence/match.json --at 7
 python3 play.py --replay evidence/match.json
 ```
 
+`save FILE` creates a new file. To update a saved match, type
+`resave FILE`. Resave first validates that the destination is a Cairn Pass
+replay.
+
 Saving includes the start, seats, difficulty, move list and current cursor.
 Loading validates every move from the start, including any redo line. Full
 replay shows all recorded moves, even if the saved cursor was rewound.

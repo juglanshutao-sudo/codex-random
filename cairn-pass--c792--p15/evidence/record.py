@@ -64,7 +64,7 @@ def main():
         assert (event.after, event.captured) == (oracle, captured)
         visited[state.side] += analysis.visited
     path = HERE / "match.json"
-    game.save(path)
+    game.save(path, replace_game=path.exists())
     replay = subprocess.check_output([sys.executable,"-B","play.py","--replay",str(path)],
                                      text=True, cwd=ROOT)
     (HERE/"match.txt").write_text(replay)

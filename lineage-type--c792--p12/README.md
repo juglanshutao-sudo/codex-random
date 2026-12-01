@@ -17,6 +17,9 @@ python3 lineage.py examples/capture-error.lin
 # examples/capture-error.lin:4:20: type-mismatch: argument requires Bool, found Int
 #   (succ alias, not alias)
 #                    ^^^^^
+# examples/capture-error.lin:4:9: note: earlier argument constraint
+#   (succ alias, not alias)
+#         ^^^^^
 
 python3 lineage.py < examples/principal.lin
 # 'a -> ('a, 'a)
@@ -63,7 +66,17 @@ The language covers pure rank-one terms and nonrecursive bindings. The checker r
 python3 -m unittest discover -s tests -v
 python3 evidence/v0_probe.py
 sha256sum -c evidence/V0.sha256
-sha256sum -c evidence/V1.sha256
+sha256sum -c evidence/V3.sha256
 ```
 
 The suite checks Damas and Milner's polymorphic self-application, a reported implementation bug involving captured variables, input channel behavior, precise error spans and generated terms against independently constructed ground types. See [research](RESEARCH.md) for references and [stage evidence](STAGES.md) for reproduction details.
+
+If an expression type-checks and its type is too large to print, `render-limit` identifies the result expression. Oversized type descriptions inside other diagnostics are abbreviated. Parser nesting and inference nesting have separate diagnostic codes.
+
+## Follow an earlier constraint
+
+Run `python3 lineage.py examples/constraint-trail-error.lin`. The checker locates the integer on line 5, then shows the Boolean on line 4 that fixed the shared function's argument type. Unification attaches the source of each new constraint to a type-variable link. Path compression carries that information forward. Instantiating a partially generalized function keeps the relevant evidence from the surrounding scope.
+
+Notes can identify a previous argument, a binding definition, a use as a function, or the matching branch of a conditional. Builtin signatures have no user source location. The notes describe contributors to the first reported conflict and can be inspected programmatically via `Problem.related` (character offsets with exclusive end).
+
+Run `sh evidence/check-v3.sh` to repeat the full test suite and all five CLI examples. Archived V1 and V2 checksums apply to the corresponding snapshots; see [stage evidence](STAGES.md).

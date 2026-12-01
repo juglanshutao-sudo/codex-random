@@ -9,10 +9,17 @@ Use Python 3.10 or newer. The program uses the standard library and runs offline
 ```sh
 python3 divvy.py allocate examples/expedition.json -o my-certificate.json
 python3 divvy.py verify examples/expedition.json my-certificate.json
+python3 divvy.py replay examples/expedition.json my-certificate.json --step 13
 python3 -m unittest discover -s tests -v
 ```
 
 The verifier prints `Verified 12 goods, 15 steps and 20 ordered EF1 comparisons.` The three rotations include a four-way exchange of two-item bundles. Bao ends up with Lead line, Chronometer and Anemometer, worth 17 to Bao. Bao values Ada's three items at 20. Hypothetically removing Chart, worth 9 to Bao, leaves 11. The allocation itself keeps the Chart with Ada. Read the [complete generated certificate](examples/expedition.cert.json) or try the [three-way ring](examples/ring.json) by hand.
+
+### Trace a whole-bundle exchange
+
+At step 13 Bao receives Dee’s Lead line and Chronometer in exchange for the Logbook and Telescope that pass to Eli. From Bao's own values the change is 15 to 16. The other three traders' utilities rise from 10 to 14, 10 to 12 and 6 to 10. Each comparison uses one person's own score scale.
+
+Omit `--step 13` for the [complete narrated replay](examples/expedition.replay.txt), including every gift, each changed holding, final bundles and the arithmetic for all 20 ordered witnesses. Replay verifies the entire certificate before printing even one selected step. A step outside the trace exits 2. A falsified trace or witness exits 1.
 
 ## Enter another instance
 
