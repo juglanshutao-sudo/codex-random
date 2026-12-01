@@ -52,6 +52,13 @@ class Sfz(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(MapError):
                 self.read(text)
 
+    def test_indexed_gain_has_provenance_without_changing_eligibility(self):
+        valid = self.read("<group> amp_velcurve_0=0 <region> sample=x amp_velcurve_127=1")[0]
+        self.assertEqual(evaluate(valid, self.ctx), [])
+        self.assertEqual(valid.describe()["provenance"]["amp_velcurve_0"]["scope"], "group")
+        unknown = self.read("<region> sample=x amp_velcurve_128=1 mystery=1")[0]
+        self.assertEqual(set(unknown.unknown), {"amp_velcurve_128", "mystery"})
+
     def test_pitch_bounds(self):
         self.assertEqual([note(x) for x in ["C-1","Db4","C#4","G9"]], [0,61,61,127])
         with self.assertRaises(ValueError):

@@ -69,6 +69,7 @@ ampeg_attack ampeg_decay ampeg_hold ampeg_sustain ampeg_release ampeg_delay
 amp_veltrack loop_mode loop_start loop_end offset end cutoff resonance fil_type
 group off_by off_mode output sample_quality polyphony note_polyphony
 global_label master_label group_label region_label""".split())
+PLAYBACK.update(f"amp_velcurve_{index}" for index in range(128))
 MODELED = {"lokey", "hikey", "lovel", "hivel", "sample", "trigger",
            "lorand", "hirand", "seq_length", "seq_position"}
 CC = re.compile(r"(lo|hi)cc(\d+)\Z")

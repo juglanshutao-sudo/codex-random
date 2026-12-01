@@ -14,3 +14,7 @@
 - `python -B keybed.py probe examples/forge-bells.sfz C5 82 --strike 2 --cc 64=127` — [实际条件查询](evidence/v1-pedal.txt)
 
 对标差距中，模块化乐器使用的 include/define 和无法确定的条件范围值得继续处理。验证侧重静态映射，不声称跨引擎播放一致或验证了真实音频。
+
+## V2 力度曲线
+
+独立评审的四层鼓映射在 V1 产生 95 个条件点、32 个确定点。将 0 到 127 的索引式力度增益曲线纳入播放字段后，四层边界原样保留，127 个力度各有一个确定区域。非法索引与未识别的触发条件仍列为待定。曲线在区域参数来源中可回查。[输入](examples/four-layers.sfz) · [复测](evidence/v2-gain.txt)
