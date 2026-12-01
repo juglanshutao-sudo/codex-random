@@ -24,6 +24,31 @@ python -m margin_compass export example/press-sheet.jpg my-review/review.json --
 
 输出目录含 `corrected.png` 和 `provenance.json`。记录包含输入、模型、复核记录与输出的 SHA-256、建议角、确认角、实际旋转方向、操作者和理由。源文件字节变化会使旧复核记录失效。每次导出都从原图重新采样一次。输入可用单页 PNG、JPEG、TIFF 等 Pillow 支持的栅格格式；EXIF 方向会先归一化，透明像素合成于白底，输出为 RGB。多页 TIFF 需要先拆页。输出按像素保存，专业印前所需的 ICC、DPI 等元数据应另行管理。
 
+## 批量复核与恢复
+
+同一批扫描含有封面、双向拼页和留白页时，用一个清单逐页决定。每张图都有独立的复核记录与预览。同名文件通过页 ID 区分。以下命令列出的顺序就是清单的页序。
+
+```sh
+python -m margin_compass queue folder/page01.png folder/page02.jpg folder/page03.tif --out shift-review
+```
+
+打开 `shift-review/decisions.csv`，按 `preview` 列中的相对路径查看预览。保留页 ID，填写以下列，其余列仅供阅读。可用电子表格编辑，再存为 UTF-8 CSV。
+
+| action | source_angle | reviewer | note | 本次处理 |
+| --- | --- | --- | --- | --- |
+| 留空 | 留空 | 可留空 | 可留空 | 留待下次复核 |
+| `accept` | 留空 | 姓名或缩写 | 可选 | 接受 `suggested` 页的模型角度 |
+| `override` | 原图逆时针倾角 | 姓名或缩写 | 理由 | 采用测得角度；留白页可填 0 |
+| `skip` | 留空 | 姓名或缩写 | 理由 | 记录跳过，保留该页审核来历 |
+
+```sh
+python -m margin_compass release shift-review --out shift-release
+```
+
+清单可分几次填写。每次用同一个输出目录执行 `release`，命令列出各页的 `exported`、`skipped`、`pending`、`already_final` 或 `error`。同一批里，错误页可单独修复，其他已确认页能照常导出。退出码 1 表示有页出错，0 表示本次无错误，未决定数见 `pending`。入队时读不到的文件会留下一行 `intake_error`，修复后可单独建新队列；原图在复核后变更则需恢复原始字节或按新版输入重建队列。
+
+每个输出页目录保存自己的决定与哈希。重复执行时验证源图、复核记录、预览、已有决定与导出图哈希。已完成的决定需要修改时，使用新的输出目录保留原批次记录。移动文件后请保持输入与队列之间的相对路径。也可用 `--decisions edited.csv` 指定外部编辑副本。因为图片和表格各自独立，未打开电子表格软件的环境也可用文字编辑器完成复核。
+
 ## 何时需要人工判断
 
 自动估角面向接近水平、单一主方向的深色印刷文字，训练角度为 ±5.8°。程序检查笔画连通域、投影峰强度、可见行数与上下半页的一致性。`suggested` 可由操作者接受或覆盖。`review` 要求明确提供确认角和理由；对于有意留白的页面可输入 0°。诊断是启发式信号，尚未校准成置信概率。
@@ -77,3 +102,20 @@ python -m margin_compass.probe /path/to/scikit-image/page.png --out scan-check.j
 - OCRmyPDF 将小幅偏斜修正和整页方向旋转设为两个独立操作。这决定了本工具的工作角度与输入约定。[OCRmyPDF Cookbook](https://ocrmypdf.readthedocs.io/en/latest/cookbook.html#correct-page-rotation)
 - Leptonica 的 skew 实现说明了相邻行像素数差的平方和如何用于衡量扫描文本的对齐程度。本项目独立实现投影特征，使用已知角度学习连续估计。[Leptonica skew.c](https://github.com/DanBloomberg/leptonica/blob/master/src/skew.c)
 - scikit-image 将其真实印刷页用于演示背景照明不均的问题。此页用于独立实图回放，原始真值保持未知。[scikit-image 0.25.2 数据目录](https://scikit-image.org/docs/0.25.x/api/skimage.data.html#skimage.data.page)
+
+## 版本与实验记录
+
+| 阶段 | 可检查的改变 | 验证结果 |
+| --- | --- | --- |
+| V0 | 以 0.5° 网格扫描行投影，选离散峰作为原型 | 40 张独立留出页上的 MAE 0.1222° |
+| V1 | 训练连续角度回归器，增加复核预览、覆盖与源图重渲染 | 96 页训练、40 页测试、7 个回归测试；真实页旋转增量误差至多 0.0539° |
+| V2 | 独立验收后加入局部重心与抛物线两项连续基准 | 此留出集的抛物线 MAE 为 0.0367°，优于学习模型的 0.0523° |
+| V3 | 增加逐页复核清单、明确跳过决定、局部失败恢复、归档哈希复检 | 实图、已知旋转页、混合方向页和空白页共同重放；最终有 3 个已回读 PNG 和 1 个跳过记录 |
+
+V3 回放先替换一个待导出源文件，并对上下方向相差 6° 的页面尝试直接接受。第一次执行成功导出实际扫描页，两页报错，一页仍待处理；恢复原字节、更正决定后，第二次执行补齐另外两张 PNG，跳过混合方向页，再次运行四条记录均报告已完成。这次本机测得四页入队 0.583 秒，修正后的第二次执行 0.354 秒。用时包含预览或导出读写，只代表该环境的单次观测。V1 至 V3 使用同一份模型。
+
+[批量回放逐页记录](evidence/batch-replay.json) · [独立验收记录](reviews/acceptance.md)
+
+```sh
+python -m margin_compass.batch_probe /path/to/scikit-image/page.png --out batch-check.json
+```
