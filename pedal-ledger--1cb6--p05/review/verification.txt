@@ -1,0 +1,23 @@
+Code commit 596f3bb51b28bb009e6b8f35237b4e0cc4a99ad0
+Project pedal-ledger--1cb6--p05
+Fresh git archive, Linux x86_64
+$ python -B -m unittest discover -s tests -v
+test_all_eot_not_first_eot_is_boundary (test_ledger.LedgerTest.test_all_eot_not_first_eot_is_boundary) ... ok
+test_cc64_boundaries_and_repeated_down_preserves_witness (test_ledger.LedgerTest.test_cc64_boundaries_and_repeated_down_preserves_witness) ... ok
+test_cli_failure_no_partial_stdout (test_ledger.LedgerTest.test_cli_failure_no_partial_stdout) ... ok
+test_demo_fixture_and_independent_hand_calculations (test_ledger.LedgerTest.test_demo_fixture_and_independent_hand_calculations) ... ok
+test_format0_zero_duration_and_export (test_ledger.LedgerTest.test_format0_zero_duration_and_export) ... ok
+test_no_phantom_tail_if_pedal_after_release (test_ledger.LedgerTest.test_no_phantom_tail_if_pedal_after_release) ... ok
+test_rejects_truncated_events_type2_smpte_and_bad_vlq (test_ledger.LedgerTest.test_rejects_truncated_events_type2_smpte_and_bad_vlq) ... ok
+test_running_status_sysex_and_meta (test_ledger.LedgerTest.test_running_status_sysex_and_meta) ... ok
+test_same_channel_different_ports (test_ledger.LedgerTest.test_same_channel_different_ports) ... ok
+test_same_pitch_overlap_uses_fifo_with_warning (test_ledger.LedgerTest.test_same_pitch_overlap_uses_fifo_with_warning) ... ok
+test_simultaneous_cross_track_sustain_and_release (test_ledger.LedgerTest.test_simultaneous_cross_track_sustain_and_release) ... ok
+test_unreleased_key_at_eof (test_ledger.LedgerTest.test_unreleased_key_at_eof) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.075s
+
+OK
+
+Exit code 0

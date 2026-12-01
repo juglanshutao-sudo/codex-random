@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P06",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "project_path": "note-return--1cb6--p06",
+  "category": "C",
+  "claim_sequence": 182,
+  "purpose": "电子书编辑",
+  "main_user_action": "审查书脊文档里的脚注往返",
+  "inputs_outputs": "EPUB→带文档与锚点的审校报告",
+  "distinct_from_related_projects": [
+    "分支纸书检查故事可达，本题验证标准 EPUB 跨文档引用及回链"
+  ],
+  "core_mechanism": "解析 EPUB 包和相对路径，追踪 noteref 和 backlink 到原引用定位断点",
+  "outcome": "找出前向和回程链接的断点；对《战争与和平》393 个书脊文档中的 137 处脚注逐一核对。",
+  "exploration": false,
+  "demand_counted": true,
+  "demo": "evidence/v3.txt",
+  "run": "python note_return.py examples/workshop.epub",
+  "title": "脚注回航",
+  "name": "脚注回航",
+  "version": "V3+",
+  "review": "review/README.md",
+  "verified_code_commit": "115fd4304b1be0f306b878f43b922d843d808662",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p05"
+  ]
+}
