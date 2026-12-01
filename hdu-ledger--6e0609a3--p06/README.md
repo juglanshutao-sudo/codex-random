@@ -58,3 +58,5 @@ sha256sum /tmp/night-rebuilt.fits examples/night.fits
 `python hdu_ledger.py --json night1.fits night2.fits night3.fits > receipt.json` 按参数顺序核查每个文件。批次收据列出来源、各 HDU 及四种文件状态计数。无法打开的文件保留错误信息，后面的文件仍会处理。单文件 JSON 保持原有结构。多文件退出优先级依次为 I/O 错误 2、无效或失配 1、声明不全 3、全部核验 0。参数可包含一次标准输入。
 
 当前可验证的数据限于常规 HDU。最后一个 HDU 后的完整非 XTENSION 记录可能属于 FITS 标准 §3.5 的特殊记录，此工具会在其开始处报告当前解析器无法确认的头。不能凭此判断该记录是否获得标准批准。截断的常规 HDU 仍按截断报错。
+
+V4 独立复测发现写满设备在解释器退出时会重试刷新，把已处理的错误码 2 覆盖为 120。现在将输出刷新错误统一处理，在 Linux 的 /dev/full 上以文本、JSON 两条路径重新测试，均返回 2。[故障回归](tests/test_output.py)

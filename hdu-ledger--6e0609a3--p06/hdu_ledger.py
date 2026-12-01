@@ -313,14 +313,15 @@ def main():
                             for item in report["files"]]
                 sections.append("Files: " + ", ".join(f"{state}={n}" for state, n in report["counts"].items()))
                 output = "\n\n".join(sections)
+    except OSError as exc:
+        print(f"hdu-ledger: {exc}", file=sys.stderr)
+        return 2
+    try:
         print(output, flush=True)
-    except BrokenPipeError as exc:
+    except OSError as exc:
         # Stop Python's final buffer flush from changing the documented exit code.
         with open(os.devnull, "wb") as sink:
             os.dup2(sink.fileno(), sys.stdout.fileno())
-        print(f"hdu-ledger: {exc}", file=sys.stderr)
-        return 2
-    except OSError as exc:
         print(f"hdu-ledger: {exc}", file=sys.stderr)
         return 2
     return EXIT[report["status"]]
