@@ -27,6 +27,14 @@ def suite_rows():
                     yield {"shape": name, "offset_m": offset, "direction": direction, **row}
 
 
+def starting_points(vertices, offset):
+    """Keep winding and edges fixed while moving the first vertex."""
+    for first in range(len(vertices)):
+        ring = vertices[first:] + vertices[:first]
+        for row in measure(ring, offset):
+            yield {"first_vertex": first, **row}
+
+
 def parse_ring(source):
     points = json.loads(source, parse_float=Fraction)
     if not isinstance(points, list) or len(points) < 3:
@@ -112,9 +120,13 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     suite = commands.add_parser("run", help="运行预注册的全部实验")
     suite.add_argument("--out", type=Path, required=True, help="输出 rows.csv 和 report.md 的目录")
-    inspect = commands.add_parser("inspect", help="诊断单个自定义坐标环，CSV 写入标准输出")
-    inspect.add_argument("ring", type=Path, help="JSON 顶点数组")
-    inspect.add_argument("--offset", default="0", help="两个轴同时增加的有理数米数，默认 0")
+    for name, description in (
+        ("inspect", "诊断单个自定义坐标环，CSV 写入标准输出"),
+        ("rotate", "保持边与方向不变，检查每个起始顶点和累加起点"),
+    ):
+        command = commands.add_parser(name, help=description)
+        command.add_argument("ring", type=Path, help="JSON 顶点数组")
+        command.add_argument("--offset", default="0", help="两个轴同时增加的有理数米数，默认 0")
     args = parser.parse_args()
     if (sys.float_info.radix, sys.float_info.mant_dig, sys.float_info.max_exp) != (2, 53, 1024):
         parser.exit(2, "错误：实验要求 binary64 浮点数\n")
@@ -129,7 +141,8 @@ def main():
         else:
             vertices = parse_ring(args.ring.read_text(encoding="utf-8"))
             offset = Fraction(args.offset)
-            rows = [{"offset_m": offset, **r} for r in measure(vertices, offset)]
+            analyze = starting_points if args.command == "rotate" else measure
+            rows = [{"offset_m": offset, **r} for r in analyze(vertices, offset)]
             csv_rows(rows, sys.stdout)
     except (OSError, ValueError, ZeroDivisionError, OverflowError) as error:
         parser.exit(2, f"错误：{error}\n")

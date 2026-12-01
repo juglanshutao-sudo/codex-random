@@ -53,6 +53,15 @@ class Suite(unittest.TestCase):
                      and r["direction"] == "ccw" and r["method"] == "world_plain")
         self.assertEqual([strip[k] for k in phases], [0, 0, 0, -16, 0])
 
+    def test_rotating_vertices_leaves_both_exact_oracles_invariant(self):
+        from study import SHAPES, starting_points
+        rows = list(starting_points(SHAPES["strip"], 0))
+        self.assertEqual(len(rows), 4 * len(SHAPES["strip"]))
+        self.assertEqual({r["represented_m2"] for r in rows}, {2**56 + 16})
+        self.assertEqual({r["ideal_m2"] for r in rows}, {2**56 + 16})
+        self.assertGreater(len({r["returned_m2"] for r in rows
+                                if r["method"] == "world_plain"}), 1)
+
     def test_custom_decimal_and_fraction_are_preserved(self):
         from study import parse_ring
         ring = parse_ring('[[0,0],[0.1,0],[0,"1/3"]]')
