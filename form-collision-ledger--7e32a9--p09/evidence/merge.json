@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source": "samples/one.pdf",
+      "namespace": "doc1",
+      "page_count": 1,
+      "fields": [
+        {
+          "name": "person",
+          "type": "/Tx",
+          "value": "Ada",
+          "default": "Ada",
+          "flags": 0,
+          "widgets": [
+            {
+              "page": 1,
+              "rect": [
+                50.0,
+                660.0,
+                170.0,
+                696.0
+              ],
+              "appearance_state": null,
+              "has_normal_appearance": true
+            }
+          ]
+        },
+        {
+          "name": "approved",
+          "type": "/Btn",
+          "value": {
+            "name": "/Yes"
+          },
+          "default": null,
+          "flags": 2,
+          "widgets": [
+            {
+              "page": 1,
+              "rect": [
+                50.0,
+                610.0,
+                70.0,
+                630.0
+              ],
+              "appearance_state": {
+                "name": "/Yes"
+              },
+              "has_normal_appearance": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "samples/two.pdf",
+      "namespace": "doc2",
+      "page_count": 1,
+      "fields": [
+        {
+          "name": "person",
+          "type": "/Tx",
+          "value": "Grace",
+          "default": "Grace",
+          "flags": 0,
+          "widgets": [
+            {
+              "page": 1,
+              "rect": [
+                50.0,
+                660.0,
+                170.0,
+                696.0
+              ],
+              "appearance_state": null,
+              "has_normal_appearance": true
+            }
+          ]
+        },
+        {
+          "name": "approved",
+          "type": "/Btn",
+          "value": {
+            "name": "/Off"
+          },
+          "default": null,
+          "flags": 2,
+          "widgets": [
+            {
+              "page": 1,
+              "rect": [
+                50.0,
+                610.0,
+                70.0,
+                630.0
+              ],
+              "appearance_state": {
+                "name": "/Off"
+              },
+              "has_normal_appearance": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "collisions": {
+    "person": [
+      "doc1",
+      "doc2"
+    ],
+    "approved": [
+      "doc1",
+      "doc2"
+    ]
+  },
+  "output": "samples/merged.pdf",
+  "fields_verified": 4,
+  "widgets_verified": 4,
+  "output_fields": [
+    {
+      "name": "doc1.person",
+      "type": "/Tx",
+      "value": "Ada",
+      "default": "Ada",
+      "flags": 0,
+      "widgets": [
+        {
+          "page": 1,
+          "rect": [
+            50.0,
+            660.0,
+            170.0,
+            696.0
+          ],
+          "appearance_state": null,
+          "has_normal_appearance": true
+        }
+      ]
+    },
+    {
+      "name": "doc1.approved",
+      "type": "/Btn",
+      "value": {
+        "name": "/Yes"
+      },
+      "default": null,
+      "flags": 2,
+      "widgets": [
+        {
+          "page": 1,
+          "rect": [
+            50.0,
+            610.0,
+            70.0,
+            630.0
+          ],
+          "appearance_state": {
+            "name": "/Yes"
+          },
+          "has_normal_appearance": true
+        }
+      ]
+    },
+    {
+      "name": "doc2.person",
+      "type": "/Tx",
+      "value": "Grace",
+      "default": "Grace",
+      "flags": 0,
+      "widgets": [
+        {
+          "page": 2,
+          "rect": [
+            50.0,
+            660.0,
+            170.0,
+            696.0
+          ],
+          "appearance_state": null,
+          "has_normal_appearance": true
+        }
+      ]
+    },
+    {
+      "name": "doc2.approved",
+      "type": "/Btn",
+      "value": {
+        "name": "/Off"
+      },
+      "default": null,
+      "flags": 2,
+      "widgets": [
+        {
+          "page": 2,
+          "rect": [
+            50.0,
+            610.0,
+            70.0,
+            630.0
+          ],
+          "appearance_state": {
+            "name": "/Off"
+          },
+          "has_normal_appearance": true
+        }
+      ]
+    }
+  ]
+}
