@@ -44,6 +44,13 @@ class ThreadTests(unittest.TestCase):
         self.assertIn("[missing]", render_tree(doc))
         self.assertEqual(doc["sources"][0]["references"], ["<start@field.invalid>", "<gap@field.invalid>", "<branch@field.invalid>"])
 
+    def test_non_ascii_quoted_id_is_retained_as_header_evidence(self):
+        doc = self.analyze(['Message-ID: <"café"@x>'])
+        self.assertEqual(doc["nodes"][0]["key"], "record:1")
+        serialized = json.dumps(doc, ensure_ascii=False).encode("utf-8").decode()
+        self.assertIn('café', serialized)
+        self.assertTrue(any(i["kind"] == "missing-id" for i in doc["issues"]))
+
     def test_id_lexer(self):
         self.assertEqual(identifiers('(nested (skip <x@x>)) <"abc"@X> <A@x> <a@x> junk <bad..local@x>'),
                          ["<abc@X>", "<A@x>", "<a@x>"])

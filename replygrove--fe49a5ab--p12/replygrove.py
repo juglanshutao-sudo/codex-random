@@ -13,7 +13,7 @@ from tempfile import NamedTemporaryFile
 
 ATOM = r"[a-zA-Z0-9!#$%&'*+/=?^_\x60{|}~-]+"
 DOT = rf"{ATOM}(?:\.{ATOM})*"
-QLOCAL = r'"(?:[^"\\\r\n]|\\[ -~])*"'
+QLOCAL = r'"(?:[ -!#-\x5b\x5d-~]|\\[ -~])*"'
 LITERAL = r"\[(?:[!-Z^-~]|\\[ -~])*\]"
 ID = re.compile(rf"<({DOT}|{QLOCAL})@({DOT}|{LITERAL})>")
 
@@ -73,11 +73,29 @@ def read_sources(path):
                 fields[key.lower()].append(re.sub(r"\r?\n[ \t]+", " ", value))
         def listed(key):
             return [mid for value in fields[key] for mid in identifiers(value)]
+        # raw_items exposes non-ASCII header bytes using surrogateescape.
+        # Decode display evidence independently from the ASCII identifier grammar.
+        display = {}
+        undecodable = {}
+        for key, values in fields.items():
+            if not values:
+                continue
+            display[key] = []
+            for index, value in enumerate(values):
+                encoded = value.encode("utf-8", "surrogateescape")
+                try:
+                    text = encoded.decode("utf-8")
+                except UnicodeDecodeError:
+                    text = encoded.decode("utf-8", "backslashreplace")
+                    undecodable[f"{key}[{index}]"] = encoded.hex()
+                display[key].append(text)
         sources.append(dict(ordinal=len(sources)+1, offset=start,
                             subject=one_line(str(msg.get("Subject", ""))),
                             message_ids=listed("message-id"), references=listed("references"),
                             in_reply_to=listed("in-reply-to"),
-                            raw_headers={k:v for k,v in fields.items() if v}))
+                            raw_headers=display))
+        if undecodable:
+            sources[-1]["undecodable_header_hex"] = undecodable
 
     offset = 0
     with Path(path).open("rb") as stream:
