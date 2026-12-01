@@ -56,6 +56,17 @@ class CliTests(unittest.TestCase):
                 data = report(BALANCED.replace('<InstdAmt Ccy="EUR">0.10</InstdAmt>', replacement), 1)
                 self.assertIsNone(data['group']['measured_eur'])
 
+    def test_partial_totals_never_masquerade_as_a_reconciled_total(self):
+        sample = (SAMPLE / 'unmeasurable.xml').read_bytes()
+        data = report(sample, 1)
+        group = data['group']
+        self.assertEqual((group['measurable_count'], group['known_eur']), (3, '30.35'))
+        self.assertIsNone(group['measured_eur'])
+        self.assertIsNone(group['sum_delta_eur'])
+        self.assertEqual([(r['measurable_count'], r['known_eur']) for r in data['batches']],
+                         [(2, '10.20'), (1, '20.15')])
+        self.assertIn(b'3/5 measurable; known EUR 30.35', run(sample).stdout)
+
     def test_control_errors_are_independent(self):
         damaged = BALANCED.replace('<NbOfTxs>5</NbOfTxs>', '<NbOfTxs>6</NbOfTxs>')
         damaged = damaged.replace('<CtrlSum>10.30</CtrlSum>', '')

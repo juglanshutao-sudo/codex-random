@@ -50,3 +50,9 @@ python3 -B -m unittest discover -vs tests
 作者在 Python 3.12.14 上运行了这三个合成案例。原始报告为 [balanced.json](evidence/balanced.json)、[offset.json](evidence/offset.json) 和 [unmeasurable.json](evidence/unmeasurable.json)。`demo.py` 从 XML 独立调用 CLI，复核三个退出码并将每个完整 JSON 与已保存证据比较。[演示结果](evidence/demo.txt) 和 [命令行回归测试](evidence/tests.txt) 记录了作者验证结果。[V0 核心探针](evidence/v0.txt) 记录了最先完成的 0.10 加 0.20 欧元核对。
 
 程序、测试及示例均为本批次原创；所有测试数据均为合成数据。示例文件故意省略账户和结算字段，便于分发与核对。外部规范仅作行为依据，未分发其代码、XSD、客户清单或数据文件。运行时使用 Python 标准库（Python Software Foundation License）；项目未引入第三方包。
+
+## 审查后的改进
+
+V2 修正数值词法。对账只裁去 XML 的空格、制表符和换行，不换行空格包围的金额会定位到该笔 InstdAmt。独立评审最先在 V1 复现了误接收，修正以同一 CLI 输入和合法 XML 空白作对照。
+
+V3 对含无法计量交易的批次另外报告可计量笔数及已知 EUR 小计。示例 unmeasurable.xml 中 5 笔有 3 笔可计量，已知 30.35 欧元，文件全额和差额仍显示 unknown。操作员能够先核对可计量部分，再处理余下两笔；只有各笔都有合法 EUR 金额时才给出完整差额。JSON 的 measurable_count 和 known_eur 在文件头和各批次使用相同语义。

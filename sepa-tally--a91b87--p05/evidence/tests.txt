@@ -8,9 +8,11 @@ test_namespace_prefix_does_not_change_results (test_cli.CliTests.test_namespace_
 test_no_sensitive_identifiers_in_report (test_cli.CliTests.test_no_sensitive_identifiers_in_report) ... ok
 test_offset_errors_survive_balancing_group (test_cli.CliTests.test_offset_errors_survive_balancing_group) ... ok
 test_one_bad_amount_suppresses_its_parent_totals_only (test_cli.CliTests.test_one_bad_amount_suppresses_its_parent_totals_only) ... ok
+test_only_xml_whitespace_is_collapsed_in_amounts (test_cli.CliTests.test_only_xml_whitespace_is_collapsed_in_amounts) ... ok
+test_partial_totals_never_masquerade_as_a_reconciled_total (test_cli.CliTests.test_partial_totals_never_masquerade_as_a_reconciled_total) ... ok
 test_reconciled_group_and_each_batch (test_cli.CliTests.test_reconciled_group_and_each_batch) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.811s
+Ran 13 tests in 0.914s
 
 OK

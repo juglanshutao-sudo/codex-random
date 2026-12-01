@@ -82,7 +82,8 @@ def audit_transfer(tx, path, findings):
         return None
 
 
-def controls(node, path, observed_count, measured, findings):
+def controls(node, path, observed_count, measurable_count, known_cents, findings):
+    measured = known_cents if measurable_count == observed_count else None
     declared_count = read_control(node, 'NbOfTxs', path, parse_count, findings)
     declared_sum = read_control(node, 'CtrlSum', path, cents, findings)
     count_delta = None if declared_count is None else declared_count - observed_count
@@ -93,6 +94,7 @@ def controls(node, path, observed_count, measured, findings):
         findings.append({'path': path + '/CtrlSum', 'reason': f'declared minus measured = EUR {euros(sum_delta)}'})
     return {
         'path': path,
+        'measurable_count': measurable_count, 'known_eur': euros(known_cents),
         'declared_count': declared_count, 'observed_count': observed_count, 'count_delta': count_delta,
         'declared_eur': None if declared_sum is None else euros(declared_sum),
         'measured_eur': None if measured is None else euros(measured),
@@ -111,10 +113,12 @@ def reconcile(raw):
         raise InputError('expected at least one PmtInf')
     batches, findings = [], []
     count = 0
+    measurable_count = 0
     grand_total = 0
     for index, block in enumerate(payment_blocks, 1):
         path = f'PmtInf[{index}]'
         transfers = []
+        measurable_in_batch = 0
         subtotal = 0
         transactions = nodes(block, 'CdtTrfTxInf')
         if not transactions:
@@ -122,14 +126,17 @@ def reconcile(raw):
         for position, tx in enumerate(transactions, 1):
             tx_path = f'{path}/CdtTrfTxInf[{position}]'
             amount = audit_transfer(tx, tx_path, findings)
-            subtotal = None if amount is None or subtotal is None else subtotal + amount
+            if amount is not None:
+                measurable_in_batch += 1
+                subtotal += amount
             transfers.append({'path': tx_path, 'amount_eur': None if amount is None else euros(amount)})
-        batch = controls(block, path, len(transfers), subtotal, findings)
+        batch = controls(block, path, len(transfers), measurable_in_batch, subtotal, findings)
         batch['transfers'] = transfers
         batches.append(batch)
         count += len(transfers)
-        grand_total = None if grand_total is None or subtotal is None else grand_total + subtotal
-    group = controls(header, 'GrpHdr', count, grand_total, findings)
+        measurable_count += measurable_in_batch
+        grand_total += subtotal
+    group = controls(header, 'GrpHdr', count, measurable_count, grand_total, findings)
     return {'report_version': 1, 'profile': 'pain.001.001.09/EUR-InstdAmt',
             'status': 'differences' if findings else 'reconciled_controls',
             'group': group, 'batches': batches, 'findings': findings}
@@ -146,6 +153,8 @@ def text_report(data):
         count = f"{fmt(row['declared_count'])} / {row['observed_count']}"
         amounts = f"{fmt(row['declared_eur'])} / {fmt(row['measured_eur'])}"
         lines.append(f"{row['path']:<12}{count:<30}{amounts:<29}{fmt(row['sum_delta_eur'])}")
+        if row['measured_eur'] is None:
+            lines.append(f"  {row['measurable_count']}/{row['observed_count']} measurable; known EUR {row['known_eur']}")
     for problem in data['findings']:
         lines.append(f"  {problem['path']}  {problem['reason']}")
     return '\n'.join(lines)
