@@ -32,10 +32,16 @@ def estimates(y, m):
     phase = np.concatenate((zero, np.cumsum(centered, axis=-1)), axis=-1)
     averages = (phase[..., m:] - phase[..., :-m]) / m
     first = averages[..., m:] - averages[..., :-m]
-    result = {"oavar": np.mean(first**2, axis=-1) / 2}
+    def mean_square(differences, norm):
+        variance = np.mean(differences**2, axis=-1) / norm
+        if np.any((variance == 0) & np.any(differences != 0, axis=-1)):
+            raise ValueError("nonzero variance is below the supported numeric range")
+        return variance
+
+    result = {"oavar": mean_square(first, 2)}
     if 3*m <= n:
         second = first[..., m:] - first[..., :-m]
-        result["ohvar"] = np.mean(second**2, axis=-1) / 6
+        result["ohvar"] = mean_square(second, 6)
     return result
 
 
@@ -82,6 +88,8 @@ def read_trace(path):
             if field == "phase_s":
                 samples = [(b-a)/step for a,b,step in zip(samples,samples[1:],steps)]
             values = [np.longdouble(str(x)) for x in samples]
+            if any(y == 0 and original != 0 for y,original in zip(values, samples)):
+                raise ValueError("nonzero input is below the supported numeric range")
             seconds = float(dt)
         except (DecimalException, OverflowError) as error:
             raise ValueError("time or sample magnitude exceeds numeric range") from error
@@ -100,6 +108,8 @@ def analyze(path, factors):
         for name, blocks, _ in METHODS:
             if name in results:
                 tau, variance = m*dt, float(results[name])
+                if variance == 0 and results[name] != 0:
+                    raise ValueError("nonzero variance is below the binary64 output range")
                 if not math.isfinite(tau) or not math.isfinite(variance):
                     raise ValueError("time scale or variance cannot be represented by a finite output")
                 rows.append([m, tau, name, len(values)-blocks*m+1, variance])

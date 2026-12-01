@@ -52,6 +52,20 @@ class DriftNullChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "numeric range"):
                 read_trace(p)
 
+    def test_cli_variance_representation(self):
+        import subprocess, sys
+        with tempfile.TemporaryDirectory() as folder:
+            trace = Path(folder)/"range.csv"
+            for value, status in [("0",0),("1e-160",0),("1e-162",2),("1e-200",2),("1e250",2)]:
+                trace.write_text(f"time_s,fractional_frequency\n0,0\n1,{value}\n")
+                out = subprocess.run([sys.executable,str(Path(__file__).with_name("drift_null.py")),
+                                      "analyze",str(trace)],capture_output=True,text=True)
+                self.assertEqual(out.returncode,status,out.stderr)
+                if status:
+                    self.assertEqual(out.stdout,"")
+                elif value != "0":
+                    self.assertGreater(float(out.stdout.splitlines()[1].split(",")[-1]),0)
+
     def test_invalid_trace(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/"trace.csv"
