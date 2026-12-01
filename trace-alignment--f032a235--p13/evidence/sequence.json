@@ -1,0 +1,436 @@
+{
+  "format": "trace-alignment/1",
+  "model": "release-abc",
+  "model_sha256": "e55293738eef4df0ef0e662cc7e780e01a45bfa12ebdde4e9a46e1e0824ea75b",
+  "places": [
+    "received",
+    "review",
+    "authorize",
+    "closed"
+  ],
+  "costs": {
+    "sync": 0,
+    "model": 1,
+    "log": 1,
+    "tau": 0
+  },
+  "max_states": 100000,
+  "cases": [
+    {
+      "case": "complete",
+      "trace_sha256": "06bb1f20bebb715ee831ba33864cd2f16e17a7d8b190a2414432df18fe042ffd",
+      "status": "optimal",
+      "states_seen": 10,
+      "states_settled": 4,
+      "cost": 0,
+      "steps": [
+        {
+          "kind": "sync",
+          "cost": 0,
+          "transition": "file",
+          "label": "A",
+          "cursor": 0,
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "event": [
+            10,
+            "A"
+          ]
+        },
+        {
+          "kind": "sync",
+          "cost": 0,
+          "transition": "approve",
+          "label": "B",
+          "cursor": 1,
+          "before": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "event": [
+            20,
+            "B"
+          ]
+        },
+        {
+          "kind": "sync",
+          "cost": 0,
+          "transition": "release",
+          "label": "C",
+          "cursor": 2,
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "event": [
+            30,
+            "C"
+          ]
+        }
+      ],
+      "deviations": [],
+      "lower_bound": []
+    },
+    {
+      "case": "missing",
+      "trace_sha256": "60e37026ac8726b6438d6108c9f7bcd039e86039cdb4694e4481f934077cc54a",
+      "status": "optimal",
+      "states_seen": 11,
+      "states_settled": 7,
+      "cost": 1,
+      "steps": [
+        {
+          "kind": "sync",
+          "cost": 0,
+          "transition": "file",
+          "label": "A",
+          "cursor": 0,
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "event": [
+            10,
+            "A"
+          ]
+        },
+        {
+          "kind": "model",
+          "cost": 1,
+          "transition": "approve",
+          "label": "B",
+          "cursor": 1,
+          "before": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "event": null
+        },
+        {
+          "kind": "sync",
+          "cost": 0,
+          "transition": "release",
+          "label": "C",
+          "cursor": 1,
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "event": [
+            30,
+            "C"
+          ]
+        }
+      ],
+      "deviations": [
+        2
+      ],
+      "lower_bound": [
+        [
+          0,
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "case": "extra",
+      "trace_sha256": "ee6ce8f1e90678790023575c52239025bc974a928f9b544a9f243bbc4e651bca",
+      "status": "optimal",
+      "states_seen": 15,
+      "states_settled": 8,
+      "cost": 1,
+      "steps": [
+        {
+          "kind": "sync",
+          "cost": 0,
+          "transition": "file",
+          "label": "A",
+          "cursor": 0,
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "event": [
+            10,
+            "A"
+          ]
+        },
+        {
+          "kind": "log",
+          "cost": 1,
+          "transition": null,
+          "label": null,
+          "cursor": 1,
+          "before": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "event": [
+            20,
+            "X"
+          ]
+        },
+        {
+          "kind": "sync",
+          "cost": 0,
+          "transition": "approve",
+          "label": "B",
+          "cursor": 2,
+          "before": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "event": [
+            30,
+            "B"
+          ]
+        },
+        {
+          "kind": "sync",
+          "cost": 0,
+          "transition": "release",
+          "label": "C",
+          "cursor": 3,
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "event": [
+            40,
+            "C"
+          ]
+        }
+      ],
+      "deviations": [
+        2
+      ],
+      "lower_bound": [
+        [
+          0,
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          1,
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "case": "empty",
+      "trace_sha256": "6f1012524dec07b7e5771fc35fb1e4be9c53f8a0e126c3ab474e86640d9a2c24",
+      "status": "optimal",
+      "states_seen": 4,
+      "states_settled": 4,
+      "cost": 3,
+      "steps": [
+        {
+          "kind": "model",
+          "cost": 1,
+          "transition": "file",
+          "label": "A",
+          "cursor": 0,
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "event": null
+        },
+        {
+          "kind": "model",
+          "cost": 1,
+          "transition": "approve",
+          "label": "B",
+          "cursor": 0,
+          "before": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "event": null
+        },
+        {
+          "kind": "model",
+          "cost": 1,
+          "transition": "release",
+          "label": "C",
+          "cursor": 0,
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "event": null
+        }
+      ],
+      "deviations": [
+        1,
+        2,
+        3
+      ],
+      "lower_bound": [
+        [
+          0,
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          0,
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          0,
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          2
+        ]
+      ]
+    }
+  ]
+}

@@ -44,8 +44,6 @@ def main():
     try:
         half, label, growth, rho = floquet(u, w)
         frequency = float(args.omega)
-        if not math.isfinite(args.v0/frequency):
-            raise ValueError("v0/omega exceeds floating point range")
         period = float(args.h1 + args.h2)
         if not math.isfinite(2*max(float(args.h1), float(args.h2))*args.cycles):
             raise ValueError("physical time exceeds floating point range")

@@ -10,6 +10,7 @@ def schedule(p, rule, threshold=4, seed=None, trace=False):
     if rule not in RULES:
         raise ValueError("unknown priority rule")
     threshold_value(threshold)
+    threshold_num, threshold_den = threshold.as_integer_ratio()
     n = len(p.ids)
     ranks = sorted(range(n), key=p.ids.__getitem__)
     if seed is not None or rule == "random":
@@ -22,11 +23,14 @@ def schedule(p, rule, threshold=4, seed=None, trace=False):
     log = []
     while remaining:
         ready = [i for i in remaining if all(finish[j] >= 0 for j in p.pred[i])]
-        ratios = [sum(p.demand[i][r] for i in ready) / c for r, c in enumerate(p.cap)]
-        r = max(range(len(ratios)), key=ratios.__getitem__)
+        totals = [sum(p.demand[i][r] for i in ready) for r in range(len(p.cap))]
+        r = 0
+        for candidate in range(1, len(p.cap)):
+            if totals[candidate] * p.cap[r] > totals[r] * p.cap[candidate]:
+                r = candidate
         branch = rule
         if rule == "switch":
-            branch = "scarce" if ratios[r] >= threshold else "tail"
+            branch = "scarce" if totals[r] * threshold_den >= threshold_num * p.cap[r] else "tail"
 
         def priority(i):
             if branch == "tail":
@@ -56,7 +60,8 @@ def schedule(p, rule, threshold=4, seed=None, trace=False):
         remaining.remove(i)
         if trace:
             log.append(dict(job=p.ids[i], eligible=sorted(p.ids[j] for j in ready),
-                            branch=branch, pressure=ratios[r], resource=p.resources[r],
+                            branch=branch, pressure=totals[r] / p.cap[r], resource=p.resources[r],
+                            pressure_units=totals[r], resource_capacity=p.cap[r],
                             precedence_release=release, start=t, finish=finish[i]))
     end = max(finish)
     result = dict(rule=rule, threshold=threshold, seed=seed, lower_bound=p.bound,

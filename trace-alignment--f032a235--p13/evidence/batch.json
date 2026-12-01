@@ -1,0 +1,24 @@
+{
+  "cases": 1000,
+  "events": 3667,
+  "templates": 3,
+  "wall_seconds": {
+    "align": [
+      0.358351,
+      0.374388,
+      0.340329
+    ],
+    "verify": [
+      0.361204,
+      0.314069,
+      0.235654
+    ]
+  },
+  "report_bytes": 3104624,
+  "verify_stdout": "verified optimal=1000 unreachable=0 incomplete=0",
+  "environment": [
+    "3.12.14",
+    "x86_64",
+    "Linux"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "depth_unit": "M",
+  "grid": {
+    "origin": "0",
+    "step": "1",
+    "tolerance": "0.55"
+  },
+  "mergeable": false,
+  "sources": {
+    "survey": {
+      "file": "survey.las",
+      "sha256": "e3307d9cc4db572fd68c5adf8ca1f6691623b03ff8be831deffb405975e72616",
+      "rows": 5,
+      "max_abs_nearest_shift": "0.49",
+      "states": {
+        "ambiguous": 1,
+        "collision": 2,
+        "exact": 1,
+        "shifted": 1
+      }
+    }
+  }
+}

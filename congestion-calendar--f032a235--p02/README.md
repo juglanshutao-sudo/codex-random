@@ -68,3 +68,20 @@ python3 -B cli.py plan /tmp/case-201308.json --rule switch --out /tmp/case-switc
 - `exact.py` 独立遍历拓扑优先序，用已排区间的开始/结束事件检验插入位置。任取一份最优日程，按其开工时间排序（正工期保证前驱严格在先）。依序左移时，在本任务原开工及其后的时段，之前各项都已在原日程开工，向左移动只会提前结束；原时段仍可用。故至少有一个枚举顺序不晚于最优日程。搜索只在最长剩余路径达不到更优上界时剪枝，预算耗尽会保留可行见证。
 - V0 对四任务案例独立穷举全部至第 8 期的开工向量，发现唯一可行排期；串行生成器确实填回早期时隙。V1 增加验证、日程导出回读、多基线、留出与精确解实验。8 项回归覆盖多前驱、零需求、无效输入、篡改和独立开工穷举。数据覆盖范围仍限于这里的生成器。[V0 原始结果](results/v0.json) · [测试记录](results/tests.txt) · [训练原始数据](results/train.csv) · [精确解的可行开工见证](results/exact-witnesses.json)
 - 负责人为本批 P02 开发者。源码、夹具及实验输出为本项目原创，使用 Python、命令行、Git 工作区与公开研究资料。不含第三方项目数据、论文图表或外部运行时。源码许可见 [LICENSE](LICENSE)。
+
+### V2 · 整数边界上的决策
+
+方法评审在容量 2⁵⁴ 的场景发现误判：需求总量比阈值少一单位，二进制浮点除法会将两者舍入相等。排程器现在以整数交叉相乘比较资源饱和度和阈值，并在每步记录需求总数及容量，读者可重建决定。两个独立边界场景已加入回归，9 项测试通过，重新生成的全部 8 个实验文件与 V1 逐字节一致。合成库以外的表现仍待检验。[测试记录](results/v2-tests.txt)
+
+### V3 · 在有已知最优解的外部基准上复核
+
+冻结现有策略后，将其用于 PSPLIB J30 全部 480 例，逐一核对公开的最优工期。单次比较只有 1 例改善，479 例持平；两种策略各有 246 例达到最优，平均差距分别为 4.9213%（固定）和 4.9115%（切换）。四次取优时两组各有 254 例达到最优。该基准上的收益比内部生成器更小。在最初 288 个留出项目中，以同样四次预算比较，切换平均收益也从 +0.4455% 变成 −0.0387%。稳定改进 3% 的预定目标仍未达到。[逐例结果](results/j30.csv) · [完整摘要](results/j30-summary.txt) · [外部验证协议](docs/external-protocol.md)
+
+以下命令获取基准源文件，在新路径重建结果。工具校验两份输入的 SHA-256，并独立检查每份所排日程的容量、前驱及工期。原始实例与最优表从 PSPLIB 官方获取。[J30 官方入口](https://www.om-db.wi.tum.de/psplib/getdata.php?mode=sm)
+
+```sh
+curl -fL 'https://www.om-db.wi.tum.de/psplib/download_dataset.php?format=zip&mode=sm&set=j30' -o /tmp/j30.zip
+curl -fL 'https://www.om-db.wi.tum.de/psplib/download_solution.php?mode=sm&set=j30&type=opt' -o /tmp/j30opt.txt
+python3 -B psplib_j30.py /tmp/j30.zip /tmp/j30opt.txt /tmp/j30-reproduced.csv
+cmp /tmp/j30-reproduced.csv results/j30.csv
+```
