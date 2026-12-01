@@ -1,0 +1,11 @@
+OK 'evidence/sample/atlas-1.0-py3-none-any.whl'  4 verified / 5 files
+OK 'evidence/sample/beacon-1.0-py3-none-any.whl'  4 verified / 5 files
+INVALID 'evidence/sample/drift-1.0-py3-none-any.whl'  2 verified / 4 files
+  hash-mismatch 'calibration.csv'  'expected sha256=LSf7306Mogevv6OIypFy-8xscOU0ryR2s7cE-H3rrc8, observed sha256=gdtntqVwK5to8AFvBhxAm_P7FtBi_IVNG0JLtOnCjFY'
+shared-identical 'lib/python3.12/site-packages/shared/license.txt'
+  'evidence/sample/atlas-1.0-py3-none-any.whl' 'shared/license.txt'  sha256=eb9c26baee47f19e4993a77bca936d0ff09e355a82d3db79bf154ebff1a80604
+  'evidence/sample/beacon-1.0-py3-none-any.whl' 'beacon-1.0.data/purelib/shared/license.txt'  sha256=eb9c26baee47f19e4993a77bca936d0ff09e355a82d3db79bf154ebff1a80604
+different-content 'lib/python3.12/site-packages/shared/units.txt'
+  'evidence/sample/atlas-1.0-py3-none-any.whl' 'shared/units.txt'  sha256=b60fb423059e44621ecf99faea1c44f1384df4e646ef5823bd894fe63ad789f1
+  'evidence/sample/beacon-1.0-py3-none-any.whl' 'beacon-1.0.data/purelib/shared/units.txt'  sha256=f570ecec91e4df7a69c5303c2866514a66fa13701176750e7a49694aeeebe2a8
+3 wheel(s), 2 conflict(s)
