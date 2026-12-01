@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P02",
+  "slot": "P02",
+  "title": "Projection Offset",
+  "slug": "projection-offset",
+  "owner": "/root/p02",
+  "category": "F",
+  "purpose": "比较可行点与二维凸多面体的欧氏最近点",
+  "summary": "运行循环投影和 Dykstra，从轨迹、解析基准和最优性残差观察差异。",
+  "core_mechanism": "带非负修正乘子的 Dykstra、二维活跃集枚举和逐轮对偶下界",
+  "inputs_outputs": "目标与半空间参数 → 真实迭代轨迹、解析基准和误差报告",
+  "project_path": "projection-offset--7e32a9--p02",
+  "claim_sequence": 787,
+  "coordination_commit": "339f6344f43218a61b7b8f961697422c5ba6eec3",
+  "keywords": ["Dykstra", "convex projection", "active set", "KKT"],
+  "status": "in_review",
+  "version": "V1",
+  "exploration": true,
+  "demand_evidence": [],
+  "review": [],
+  "references": [
+    "https://github.com/PyLops/pyproximal/blob/main/pyproximal/projection/Intersection.py",
+    "https://www.cvxpy.org/examples/basic/quadratic_program.html",
+    "https://web.stanford.edu/~boyd/cvxbook/"
+  ],
+  "evidence": ["evidence/benchmark.json", "evidence/hand.json", "evidence/verification.txt"],
+  "run": "python projection.py solve example.json"
+}
