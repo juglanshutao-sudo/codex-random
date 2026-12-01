@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P16",
+  "slot": "P16",
+  "title": "异读码簿",
+  "slug": "suffix-weft",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-52f415bb-P16-1",
+  "claim_sequence": 945,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "编码设计者检查有限变长码表是否存在分词歧义",
+  "main_user_action": "编码设计者检查有限变长码表是否存在分词歧义",
+  "core_mechanism": "Sardinas–Patterson 残余后缀图搜索，可回放双消息碰撞或封闭集证据",
+  "inputs_outputs": "码字与符号 → 碰撞消息对或唯一可译证明",
+  "distinct_from_related_projects": [
+    "既有码树优化长度，此项判定任意非前缀码的消息可辨性"
+  ],
+  "project_path": "suffix-weft--52f415bb--p16",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

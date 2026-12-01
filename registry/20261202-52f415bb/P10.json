@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P10",
+  "slot": "P10",
+  "title": "邻声终曲",
+  "slug": "encore-line",
+  "category": "B",
+  "owner": "/root/p10",
+  "claim_event_id": "20261202-52f415bb-P10-1",
+  "claim_sequence": 939,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "玩家指挥一排歌者并选择相邻决斗的排演顺序",
+  "main_user_action": "玩家指挥一排歌者并选择相邻决斗的排演顺序",
+  "core_mechanism": "三个声部循环克制，首胜后换成永久返场声部，选择淘汰次序实现指定冠军和碰面对",
+  "inputs_outputs": "座次双声部与演出契约 → 最终独唱者、交手记录和证书",
+  "distinct_from_related_projects": [
+    "签名牌序翻转已撤回；新作通过有状态的相邻淘汰取得不同终局"
+  ],
+  "project_path": "encore-line--52f415bb--p10",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

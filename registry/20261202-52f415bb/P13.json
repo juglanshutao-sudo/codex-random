@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P13",
+  "slot": "P13",
+  "title": "过门指挥台",
+  "slug": "cueweave",
+  "category": "D",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-52f415bb-P13-1",
+  "claim_sequence": 942,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "作曲者用游戏状态请求排练乐段衔接",
+  "main_user_action": "作曲者用游戏状态请求排练乐段衔接",
+  "core_mechanism": "局部退出栅格和弱起时长决定入口，弱起前可替换、之后锁定",
+  "inputs_outputs": "可编辑乐段及请求 → 配乐 WAV 与事件因果记录",
+  "distinct_from_related_projects": [
+    "灯控队列与循环节拍未模拟状态请求抢占和弱起"
+  ],
+  "project_path": "cueweave--52f415bb--p13",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

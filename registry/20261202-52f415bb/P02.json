@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P02",
+  "slot": "P02",
+  "title": "临期账本",
+  "slug": "expiry-ledger",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261202-52f415bb-P02-1",
+  "claim_sequence": 931,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "研究人员为有限货架寿命商品比较订货政策",
+  "main_user_action": "研究人员为有限货架寿命商品比较订货政策",
+  "core_mechanism": "FIFO库存年龄向量、一期提前期与有限时域动态规划精确基准",
+  "inputs_outputs": "需求分布和报废成本 → 可重复策略代价表",
+  "distinct_from_related_projects": [
+    "有易腐竞价游戏及欠单仿真，本题隔离库龄校正与最优订货的差距"
+  ],
+  "project_path": "expiry-ledger--52f415bb--p02",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

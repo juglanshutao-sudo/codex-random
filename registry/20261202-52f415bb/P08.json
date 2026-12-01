@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P08",
+  "slot": "P08",
+  "title": "层面序册",
+  "slug": "sliceplane",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-52f415bb-P08-1",
+  "claim_sequence": 937,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "影像数据工程师检验非诊断用途的空间切序",
+  "main_user_action": "影像数据工程师检验非诊断用途的空间切序",
+  "core_mechanism": "以 IOP 叉积投影 IPP，分组报告重位、层距与横移",
+  "inputs_outputs": "单帧 DICOM 文件 → 带源文件的几何质量记录",
+  "distinct_from_related_projects": [
+    "区别于基于文件名和实例号排序"
+  ],
+  "project_path": "sliceplane--52f415bb--p08",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

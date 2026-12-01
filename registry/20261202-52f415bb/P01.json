@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P01",
+  "slot": "P01",
+  "title": "热双模采样台",
+  "slug": "thermal-twin-design",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261202-52f415bb-P01-1",
+  "claim_sequence": 930,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "研究者在固定观测预算下设计热松弛实验的采样日程",
+  "main_user_action": "研究者在固定观测预算下设计热松弛实验的采样日程",
+  "core_mechanism": "优化最坏局部 Fisher 方差并对带噪双指数作有序反演，比对等距和对数采样",
+  "inputs_outputs": "混合权重与常数比 → 采样时刻、逐种子估计及失效区",
+  "distinct_from_related_projects": [
+    "已有 Hankel 振荡极点辨识与墙体周期响应反演均不设计双热松弛的时域采样"
+  ],
+  "project_path": "thermal-twin-design--52f415bb--p01",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

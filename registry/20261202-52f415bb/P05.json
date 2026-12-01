@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P05",
+  "slot": "P05",
+  "title": "两次交付",
+  "slug": "bag-delta",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261202-52f415bb-P05-1",
+  "claim_sequence": 934,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "数字档案员核对两个 BagIt 交付包的内容沿革",
+  "main_user_action": "数字档案员核对两个 BagIt 交付包的内容沿革",
+  "core_mechanism": "校验各自声明后按内容和路径对齐，保留重复摘要的多解",
+  "inputs_outputs": "两份包 → 新增删除修改和不确定搬移凭据",
+  "distinct_from_related_projects": [
+    "既有 BagIt 工具验证单个包，本作判读双版本差异"
+  ],
+  "project_path": "bag-delta--52f415bb--p05",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

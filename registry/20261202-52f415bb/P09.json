@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P09",
+  "slot": "P09",
+  "title": "回卷",
+  "slug": "reel-reconnect",
+  "category": "D",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-52f415bb-P09-1",
+  "claim_sequence": 938,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "剪辑助理在移动素材后重连时间线",
+  "main_user_action": "剪辑助理在移动素材后重连时间线",
+  "core_mechanism": "聚合同一源的剪辑区间和媒体帧证据，对歧义候选请求显式选择",
+  "inputs_outputs": "OTIO、媒体目录与确认 → 重连副本及证据清单",
+  "distinct_from_related_projects": [
+    "已有剪辑表审计检查行间间隙，不重连素材"
+  ],
+  "project_path": "reel-reconnect--52f415bb--p09",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

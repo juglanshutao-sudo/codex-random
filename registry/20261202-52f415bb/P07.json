@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P07",
+  "slot": "P07",
+  "title": "时间拼缝",
+  "slug": "cf-seams",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-52f415bb-P07-1",
+  "claim_sequence": 936,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "气候数据员拼接前检查来自任意文件的时间覆盖",
+  "main_user_action": "气候数据员拼接前检查来自任意文件的时间覆盖",
+  "core_mechanism": "CF历法与原点统一后的区间扫描，保留源行证人",
+  "inputs_outputs": "netCDF切片 → 空档、重叠、重复时间戳与安全次序",
+  "distinct_from_related_projects": [
+    "既有 CF 工作处理缩放后的数值，本作使用坐标及 bounds"
+  ],
+  "project_path": "cf-seams--52f415bb--p07",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

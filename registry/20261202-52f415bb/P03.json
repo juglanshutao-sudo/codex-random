@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P03",
+  "slot": "P03",
+  "title": "封路之后",
+  "slug": "route-repair",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261202-52f415bb-P03-1",
+  "claim_sequence": 932,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "研究人员重复封闭与恢复边并比较增量寻路",
+  "main_user_action": "研究人员重复封闭与恢复边并比较增量寻路",
+  "core_mechanism": "LPA*维护顶点一致性，相同图编辑流上对比重新 A* 并用 Dijkstra 核验",
+  "inputs_outputs": "网格与封路轨迹 → 路径代价、扩展工作量及反例",
+  "distinct_from_related_projects": [
+    "静态寻路与网络拓扑工具不测固定端点下历史状态复用"
+  ],
+  "project_path": "route-repair--52f415bb--p03",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

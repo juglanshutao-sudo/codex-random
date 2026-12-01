@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P04",
+  "slot": "P04",
+  "title": "岸格雨量账",
+  "slug": "coastal-rain-ledger",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-52f415bb-P04-1",
+  "claim_sequence": 933,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "地学研究者改变海岸掩膜和网格观察降水量守恒",
+  "main_user_action": "地学研究者改变海岸掩膜和网格观察降水量守恒",
+  "core_mechanism": "球面格交面积与部分覆盖分母归一比较，用解析岸线测局部误差",
+  "inputs_outputs": "岸线雨场与网格 → 总量及局部误差",
+  "distinct_from_related_projects": [
+    "已有土地覆盖图对齐比较，不对海岸格作守恒重映射"
+  ],
+  "project_path": "coastal-rain-ledger--52f415bb--p04",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}

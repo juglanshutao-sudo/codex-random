@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-52f415bb",
+  "project_id": "20261202-52f415bb-P12",
+  "slot": "P12",
+  "title": "虚拟分派迁移台",
+  "slug": "virtual-dispatch-ledger",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-52f415bb-P12-1",
+  "claim_sequence": 941,
+  "based_on_coordination_commit": "4e20dcfa796345fe73cc0eb677c8a7f7b84bd0e0",
+  "transaction_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "attempt_id": "f87630dcffa5430ab9d0324fa51c7da4",
+  "purpose": "Python 库维护者核对虚拟子类注册变化对泛型函数的影响",
+  "main_user_action": "Python 库维护者核对虚拟子类注册变化对泛型函数的影响",
+  "core_mechanism": "按序回放显式 ABC.register 和 singledispatch 注册，比较默认、歧义与覆盖来源",
+  "inputs_outputs": "两版封闭类清单和查询类型 → 分派差异与证据",
+  "distinct_from_related_projects": [
+    "C3 方法查找无法解释实际 MRO 不变时的虚拟基类变化"
+  ],
+  "project_path": "virtual-dispatch-ledger--52f415bb--p12",
+  "work_branch": "batch/20261202-52f415bb",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:42:17.705576+00:00",
+  "replaces_claim_event": null
+}
