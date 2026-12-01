@@ -14,7 +14,7 @@
 
 核验不规则时序保留点，实测在线切段的成本及时间坐标敏感性。有理数斜率约束、有向捷径图、固定预算极小极大动态规划和全子集小样本基线。
 
-项目树 `7c8064ace632`
+项目树 `69351b1e5b84`
 
 [运行说明](../../../knot-budget--f33702--p01/README.md) · [演示](../../../knot-budget--f33702--p01/README.md) · [验证材料](../../../knot-budget--f33702--p01/evidence) · 审查记录待补 · [迭代记录](../../../knot-budget--f33702--p01/docs/stages.md) · [项目元数据](../../../knot-budget--f33702--p01/project.json)
 
@@ -34,13 +34,13 @@
 
 ## P03 · [Alphabetic Press](../../../alphabetic-press--f33702--p03/)
 
-基础系统 · 审查中
+基础系统 · reviewed
 
 编码研究者在必须保持符号字典顺序时测量二叉前缀码的额外期望长度。区间 DP、有序贪心切分、Huffman 和 Catalan 树形穷举。
 
-项目树 `fba32461be27`
+V3 · 独立复验 · 项目树 `97f4bd978941`
 
-[运行说明](../../../alphabetic-press--f33702--p03/README.md) · [演示](../../../alphabetic-press--f33702--p03/evidence/summary.json) · [验证材料](../../../alphabetic-press--f33702--p03/evidence) · 审查记录待补 · [迭代记录](../../../alphabetic-press--f33702--p03/docs/stages.md) · [项目元数据](../../../alphabetic-press--f33702--p03/project.json)
+[运行说明](../../../alphabetic-press--f33702--p03/README.md) · [演示](../../../alphabetic-press--f33702--p03/evidence/summary.json) · [验证材料](../../../alphabetic-press--f33702--p03/evidence) · [审查](../../../alphabetic-press--f33702--p03/docs/reviews/README.md) · [迭代记录](../../../alphabetic-press--f33702--p03/docs/stages.md) · [项目元数据](../../../alphabetic-press--f33702--p03/project.json)
 
 在项目目录运行 <code>python3 press.py compare examples/weights.json</code>
 
@@ -58,13 +58,13 @@
 
 ## P05 · [Tie Ledger](../../../tie-ledger--f33702--p05/)
 
-实用独立软件 · 审查中
+实用独立软件 · reviewed
 
 核对 MusicXML 中声音与印刷延音线的跨小节完整性。按分数时点与发声音高匹配独立的声音和印刷端点，保留重叠同音的歧义。
 
-项目树 `b4accc01b291`
+V3 · 独立复验 · 项目树 `1a0d68622ce7`
 
-[运行说明](../../../tie-ledger--f33702--p05/README.md) · [演示](../../../tie-ledger--f33702--p05/evidence/arpeggio.json) · [验证材料](../../../tie-ledger--f33702--p05/evidence) · 审查记录待补 · [迭代记录](../../../tie-ledger--f33702--p05/docs/stages.md) · [项目元数据](../../../tie-ledger--f33702--p05/project.json)
+[运行说明](../../../tie-ledger--f33702--p05/README.md) · [演示](../../../tie-ledger--f33702--p05/evidence/arpeggio.json) · [验证材料](../../../tie-ledger--f33702--p05/evidence) · [审查](../../../tie-ledger--f33702--p05/docs/reviews/README.md) · [迭代记录](../../../tie-ledger--f33702--p05/docs/stages.md) · [项目元数据](../../../tie-ledger--f33702--p05/project.json)
 
 在项目目录运行 <code>python3 -B tie_ledger.py examples/33k-Tie-Types.xml</code>
 
@@ -82,63 +82,75 @@ V3 + V2复验 · 项目树 `c2a05252f8d8`
 
 ## P07 · [Quire Witness](../../../quire-witness--f33702--p07/)
 
-实用独立软件 · 目录已保存，状态待补
+实用独立软件 · 审查中
 
-特藏编目员将册帖中整张对折纸、单叶、缺叶与替换叶对应到装订位置。把逐帖叶位与物理共轭关系建成配对图，区分存叶页码与缺叶占位并生成对开检视表。
+核对实存册帖中的叶位、叶码、对折纸与缺替记录。带来源与确信度的叶位配对图，按材料分开替叶及原叶，导出对开、展开与结构图。
 
-项目树 `2aadb596527d`
+项目树 `6f49e6fd8705`
 
-[验证材料](../../../quire-witness--f33702--p07/evidence) · 审查记录待补
+[运行说明](../../../quire-witness--f33702--p07/README.md) · [演示](../../../quire-witness--f33702--p07/evidence/cabinet/q001-01.svg) · [验证材料](../../../quire-witness--f33702--p07/evidence) · 审查记录待补 · [迭代记录](../../../quire-witness--f33702--p07/docs/stages.md) · [项目元数据](../../../quire-witness--f33702--p07/project.json)
+
+在项目目录运行 <code>python3 -B quire.py show examples/cabinet.json</code>
 
 ## P08 · [Dice Foundry](../../../dice-foundry--f33702--p08/)
 
-创作工具 · 目录已保存，状态待补
+创作工具 · reviewed
 
-桌游作者为自制非传递骰组编配面值并打印试玩纸样。以精确枚举计算任意两颗多面骰的胜和负，按用户指定优势环搜索可行面值配置，给出逐对见证。
+桌游作者按库存配制有指定优势关系的自制骰组，并打印试玩。。多重集约束分配、逐面对精确胜和负证明、配对纸模接缝与重开审计。。
 
-项目树 `ee4bf395b2ae`
+V3 · 独立复验 · 项目树 `0be07f1588d7`
 
-审查记录待补
+[运行说明](../../../dice-foundry--f33702--p08/README.md) · [演示](../../../dice-foundry--f33702--p08/proof/table-kit/table-kit.pdf) · [审查](../../../dice-foundry--f33702--p08/docs/reviews/README.md) · [迭代记录](../../../dice-foundry--f33702--p08/docs/stages.md) · [项目元数据](../../../dice-foundry--f33702--p08/project.json)
 
-## P09 · [Segment Ring Press](../../../segment-ring--f33702--p09/)
+在项目目录运行 <code>python3 demo.py</code>
 
-创作工具 · 目录已保存，状态待补
+## P09 · [Segment Ring Press · 分段木碗排料单](../../../segment-ring--f33702--p09/)
 
-木工设计者为逐层分段木碗排出切段清单与库存用量。由内外半径、等边环片数反解斜接长短边，跨板材按锯缝分配切段，导出 1:1 环形拼样。
+创作工具 · reviewed
 
-项目树 `d22245d0bb5b`
+逐层设计分段木碗并核对手头短料能否切齐每一片。外边相切与内孔顶点约束、带斜锯缝和两端楔损的方端批料、跨板整数分配与毫米拼样。
 
-[验证材料](../../../segment-ring--f33702--p09/evidence) · 审查记录待补
+V3 · 独立复验 · 项目树 `b402f2d0791b`
+
+[运行说明](../../../segment-ring--f33702--p09/README.md) · [演示](../../../segment-ring--f33702--p09/examples/packet/layer-02-belly.svg) · [验证材料](../../../segment-ring--f33702--p09/evidence) · [审查](../../../segment-ring--f33702--p09/docs/reviews/README.md) · [迭代记录](../../../segment-ring--f33702--p09/docs/stages.md) · [项目元数据](../../../segment-ring--f33702--p09/project.json)
+
+在项目目录运行 <code>python3 -B press.py examples/copper-beech.json &quot;$(mktemp -d)&quot;</code>
 
 ## P10 · [Mileage Intervals](../../../mileage-intervals--f33702--p10/)
 
-AI 工作流应用 · 目录已保存，状态待补
+AI 工作流应用 · 审查中
 
-数据教学者用历史汽车属性训练油耗模型，为新记录复查预测和经验区间。实训回归、独立留出共形残差校准、分年代覆盖审计及更改输入后重算。
+教师用真实汽车资料训练连续油效回归并检验预测区间的时间迁移。训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计。
 
-项目树 `a053ba3e3abc`
+项目树 `7bee051e3a54`
 
-[验证材料](../../../mileage-intervals--f33702--p10/evidence) · 审查记录待补
+[运行说明](../../../mileage-intervals--f33702--p10/README.md) · [演示](../../../mileage-intervals--f33702--p10/evidence/audit.txt) · [验证材料](../../../mileage-intervals--f33702--p10/evidence) · 审查记录待补 · [迭代记录](../../../mileage-intervals--f33702--p10/docs/stages.md) · [项目元数据](../../../mileage-intervals--f33702--p10/project.json)
+
+在项目目录运行 <code>python -B mileage.py predict evidence/model.json examples/citroen.json</code>
 
 ## P11 · [Cantilever Club](../../../cantilever-club--f33702--p11/)
 
-完整游戏 · 目录已保存，状态待补
+完整游戏 · 审查中
 
-玩家从公共备选块挑选位置和配重，与对手或关卡目标争夺悬挑距离。逐接触面对上方整叠算力矩与支承区间，每手改变所有下层的安全余量，达标或倾覆结束。
+玩家从公共备选块挑选位置和配重，在有限吊次内争取安全悬挑距离。逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演。
 
-项目树 `c55add791886`
+项目树 `dc5b6e4ca4b9`
 
-审查记录待补
+[运行说明](../../../cantilever-club--f33702--p11/README.md) · [演示](../../../cantilever-club--f33702--p11/index.html) · [验证材料](../../../cantilever-club--f33702--p11/evidence) · 审查记录待补 · [迭代记录](../../../cantilever-club--f33702--p11/docs/stages.md) · [项目元数据](../../../cantilever-club--f33702--p11/project.json)
+
+在项目目录运行 <code>python3 -m http.server 18111 --bind 127.0.0.1</code>
 
 ## P12 · [Turning Mill](../../../turning-mill--f33702--p12/)
 
-完整游戏 · 目录已保存，状态待补
+完整游戏 · 审查中
 
-玩家布子、移子或选择转动连通的环轨，制造三连并限制对手机动。有限旋转令牌改变环上棋子与径向三连关系；分阶段布子走子，成磨取子，重复与无路可走结算。
+玩家布子、移子或转动环轨，制造三连并限制对手机动。。有限令牌驱动环上双方棋子换位；以新磨取子、保护子、封锁及重复结算。。
 
-项目树 `b7b1fab6d298`
+项目树 `3b91f17f0956`
 
-审查记录待补
+[运行说明](../../../turning-mill--f33702--p12/README.md) · [演示](../../../turning-mill--f33702--p12/index.html) · [验证材料](../../../turning-mill--f33702--p12/evidence) · 审查记录待补 · [迭代记录](../../../turning-mill--f33702--p12/docs/stages.md) · [项目元数据](../../../turning-mill--f33702--p12/project.json)
+
+在项目目录运行 <code>python3 -m http.server 18112 --bind 127.0.0.1</code>
 
 ## P13 · Carbon Rubbing Atlas
 
@@ -146,11 +158,17 @@ AI 工作流应用 · 目录已保存，状态待补
 
 观者在暗藏浮雕上反复拓印，以笔触方向和压力显出多层纹理。由原创浮雕高度与局部梯度、纸纹和重复摩擦积累沉积石墨，保存逐笔配方和可重放印样。
 
-## P14 · Ratio Foundry
+## P14 · [Ratio Foundry](../../../ratio-foundry--f33702--p14/)
 
-工程与科研 · 已登记，待保存
+工程与科研 · 审查中
 
 制作者按库存、级数和误差选择复合齿轮减速链。按实物数量组合多级齿比，用有理数精确排序、保留误差与复杂性取舍。
+
+项目树 `b93957c5c07f`
+
+[运行说明](../../../ratio-foundry--f33702--p14/README.md) · [演示](../../../ratio-foundry--f33702--p14/evidence/catalog.txt) · [验证材料](../../../ratio-foundry--f33702--p14/evidence) · 审查记录待补 · [迭代记录](../../../ratio-foundry--f33702--p14/docs/stages.md) · [项目元数据](../../../ratio-foundry--f33702--p14/project.json)
+
+在项目目录运行 <code>python3 ratio_foundry.py examples/catalog-3938.json</code>
 
 ## P15 · Journal Kiln
 
