@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "title": "Causal Post",
+  "category": "G",
+  "purpose": "分布式系统学习者",
+  "main_user_action": "乱序投递多个副本的本地事件，查看每个节点哪些消息暂缓及何时释放",
+  "core_mechanism": "向量时钟依赖门限、逐节点保留缓冲、幂等去重与因果广播日志",
+  "inputs_outputs": "副本操作及投递顺序→本地已交付序列、未满足依赖与回放",
+  "project_path": "causal-post--003c--p13",
+  "claim_sequence": 670,
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P13",
+  "distinct_from_related_projects": [
+    "先前时钟工具重建已发生事件的偏序；本系统在线缓冲、释放及幂等广播，验证可观察的投递语义"
+  ],
+  "status": "已登记",
+  "version": "立项",
+  "exploratory": false,
+  "review": null,
+  "demo": null,
+  "run": null
+}

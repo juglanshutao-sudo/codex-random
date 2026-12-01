@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "Marble Parish",
+  "category": "B",
+  "purpose": "独立孔明棋玩家",
+  "main_user_action": "在不规则孔板上越过相邻弹珠移除它，尝试在指定终点只剩一珠",
+  "core_mechanism": "掩码记录珠位、每次跨跳减一，线性位置类不变量可快速反驳错误终点，并搜索可行残局并打印",
+  "inputs_outputs": "孔板和起止局→可玩挑战、逐跳解、不可达证据和题纸",
+  "project_path": "marble-parish--003c--p14",
+  "claim_sequence": 671,
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P14",
+  "distinct_from_related_projects": [
+    "先注册摩天楼按拉丁排列和可见数解题，本题利用跳吃的代数不变量和单子终局"
+  ],
+  "status": "已登记",
+  "version": "立项",
+  "exploratory": false,
+  "review": null,
+  "demo": null,
+  "run": null
+}

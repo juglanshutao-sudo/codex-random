@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261201-003cd6c1",
+  "project_id": "20261201-003cd6c1-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "Heel Table",
+  "category": "F",
+  "purpose": "船体静力学学习者",
+  "main_user_action": "在指定排水面积与重心下改变横倾角并读取二维横剖面的复原力臂",
+  "core_mechanism": "水平面裁切有序剖面多边形，二分求吃水并从浸没形心得到带符号力臂",
+  "inputs_outputs": "闭合剖面、面积、重心和角→水线、浸没形心和稳性曲线",
+  "project_path": "heel-table--003c--p16",
+  "claim_sequence": 673,
+  "claim_event_id": "43af2f8d-08b3-4ed3-bbf2-a54ad6da3281-P16",
+  "distinct_from_related_projects": [
+    "较早四杆登记使用圆交点，本题为二维棱柱船体静力平衡"
+  ],
+  "status": "已登记",
+  "version": "立项",
+  "exploratory": false,
+  "review": null,
+  "demo": null,
+  "run": null
+}
