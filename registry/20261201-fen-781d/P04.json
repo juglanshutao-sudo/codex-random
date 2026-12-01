@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "5e715ee94cd544e981ac4cea99a5e324",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 757,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "概率实验者",
+  "main_user_action": "从重复抽号的首次碰撞时刻判断生日近似失效区间",
+  "core_mechanism": "泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较",
+  "inputs_outputs": "类别权重、抽样次数 → 真值、误差与模拟",
+  "distinct_from_related_projects": [
+    "不同于集合基数摘要，估计第一次重复的整条分布"
+  ],
+  "project_path": "urn-collision--fen--p04",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.164217+00:00"
+}

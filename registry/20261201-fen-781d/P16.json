@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "4d6ce0e0cd954da0a9fbede70230c5f1",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 769,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "喜欢推理的玩家",
+  "main_user_action": "以公开房间邻接与主人陈述在送信前找出唯一目的地",
+  "core_mechanism": "逐轮消耗询问额度，依据图距离与门牌奇偶的真假陈述排除地址",
+  "inputs_outputs": "带证书的谜面和询问动作 → 最终送信及推理解答",
+  "distinct_from_related_projects": [
+    "与旧分支问答树相比，谜题由距离方程和一个可能说谎的证人构成"
+  ],
+  "project_path": "palace-parcel--fen--p16",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.165899+00:00"
+}

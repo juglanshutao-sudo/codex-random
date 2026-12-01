@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "9c2ae6bc009a4be1b94f5aa823321273",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 767,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "维护多语料的编辑",
+  "main_user_action": "训练字节 n 元语言识别模型并逐段复核混合语言",
+  "core_mechanism": "平滑字符语言模型按段计算交叉熵，校准拒答并跟踪人工覆盖",
+  "inputs_outputs": "按语言标记文本、段落 → 可审阅语言标签及证据",
+  "distinct_from_related_projects": [
+    "其他组的分类基于带权词向量，本题按字符条件似然对短片段判语种"
+  ],
+  "project_path": "folio-language--fen--p14",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.165692+00:00"
+}

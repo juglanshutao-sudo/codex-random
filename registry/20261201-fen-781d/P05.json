@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "b4a5842cf4ff47c0992b8f83b62ac308",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 758,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "科学数据整理人员",
+  "main_user_action": "将 CIF 晶体学文件转换为按数据块和环表组织的可复核清单",
+  "core_mechanism": "STAR 分词区分引用、分号文本和缺失符号，按 loop_ 列重建单元格来源",
+  "inputs_outputs": "CIF1 文件 → 带行号的表与病态诊断",
+  "distinct_from_related_projects": [
+    "同批二进制格式检查不同，本题保存晶体数据循环语义"
+  ],
+  "project_path": "star-section-ledger--fen--p05",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.164354+00:00"
+}

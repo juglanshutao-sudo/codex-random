@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "b71c35de2b884f28ba4018a405a5700a",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 754,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "天文计时研究者",
+  "main_user_action": "对比不同季节太阳过中天的日晷时差近似",
+  "core_mechanism": "简谐均时差公式与椭圆轨道及黄赤交角的参考计算逐日对照",
+  "inputs_outputs": "日期与轨道参数 → 分钟误差、反例",
+  "distinct_from_related_projects": [
+    "数值对象是日晷平太阳时间，与其他组时钟回归不同"
+  ],
+  "project_path": "sun-dial-drift--fen--p01",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.163676+00:00"
+}

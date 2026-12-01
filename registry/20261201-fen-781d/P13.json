@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "df07e9f9e5954f469a520143d8547c2c",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 766,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "自动机学习者",
+  "main_user_action": "为确定有限自动机求最短复位词或诊断不可同步",
+  "core_mechanism": "子集图 BFS 加不可合并状态对证书",
+  "inputs_outputs": "状态转移与字母表 → 复位词、轨迹或障碍",
+  "distinct_from_related_projects": [
+    "不同于 Petri 可达性，本题令所有可能初态同时汇合"
+  ],
+  "project_path": "synchrony-word--fen--p13",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.165569+00:00"
+}

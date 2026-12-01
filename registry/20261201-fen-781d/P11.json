@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "6455b1960c6b49c9930d12c06c63e9c0",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 764,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "等式推理学习者",
+  "main_user_action": "输入基项方程并查询等价性与解释",
+  "core_mechanism": "并查集加函数同余闭包，导出可复核等式推导",
+  "inputs_outputs": "等式与询问 → 等价类或推导",
+  "distinct_from_related_projects": [
+    "不同于含变量的合一，传播已知基项等式"
+  ],
+  "project_path": "congruence-kiln--fen--p11",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.165239+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "1d7ca1b78c4e4a6a8f58b33f3ceff970",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 755,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "排队论研究者",
+  "main_user_action": "从时刻抽样和逐客抽样估计更新过程的等待时间",
+  "core_mechanism": "普通与长度偏倚间隔抽样对照解析剩余寿命",
+  "inputs_outputs": "离散到达间隔与观测时刻 → 等待分布与偏差",
+  "distinct_from_related_projects": [
+    "相较其他组有限总体分层抽样，本题估计时刻抽样的前向剩余寿命"
+  ],
+  "project_path": "waiting-room-length--fen--p02",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.163869+00:00"
+}

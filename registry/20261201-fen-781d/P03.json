@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "687a348d5e19492db3b2756596d6b39d",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 756,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "数据压缩研究者",
+  "main_user_action": "编码再解码单调测量时钟并比对码长",
+  "core_mechanism": "按块 Rice 商余数编码与逐差值 LEB128 对照",
+  "inputs_outputs": "时间戳 → 可逆码流和配对统计",
+  "distinct_from_related_projects": [
+    "登记的 PNG 滤波研究以像素行和 DEFLATE 为对象"
+  ],
+  "project_path": "delta-rill--fen--p03",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.163987+00:00"
+}

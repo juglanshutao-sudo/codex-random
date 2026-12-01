@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "3cbeaff9137a4bfcb666b4c7aac70e49",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 762,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "形式概念分析学习者",
+  "main_user_action": "从对象属性表枚举闭合意图并定位蕴含失败见证",
+  "core_mechanism": "NextClosure 字典序闭包枚举与对象属性双重导出，导出覆盖边",
+  "inputs_outputs": "布尔形式背景 → 概念格、覆盖关系与蕴含见证",
+  "distinct_from_related_projects": [
+    "相较候选键和一般合一，本题求对象属性二元关系的所有 Galois 闭对"
+  ],
+  "project_path": "intent-lattice--fen--p09",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.164969+00:00"
+}

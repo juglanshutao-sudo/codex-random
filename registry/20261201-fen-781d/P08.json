@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "d62b3c157627426aa703c5ce01f3852f",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 761,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "图像管道开发者",
+  "main_user_action": "拆解可串接的 Netpbm PAM 流并核查像素元组",
+  "core_mechanism": "识别 P7 帧头和二字节大端样本，逐帧计算按通道的栅格统计",
+  "inputs_outputs": "拼接 PAM → 分帧输出、像素范围和错误偏移",
+  "distinct_from_related_projects": [
+    "不同于图像裁切与图集核对，本题按二进制像素协议分界"
+  ],
+  "project_path": "pam-tuplecheck--fen--p08",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.164857+00:00"
+}

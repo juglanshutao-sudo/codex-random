@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "9428d207a7ef4a3c998d03978ae18891",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 759,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "采样音色档案维护者",
+  "main_user_action": "查验 AIFF 乐器循环指针并提取真实循环 PCM",
+  "core_mechanism": "按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置",
+  "inputs_outputs": "AIFF 乐器 → 端点证据与循环试音 WAV",
+  "distinct_from_related_projects": [
+    "不同于其他组 Ogg、RIFF 和整轨切分，本题重建硬件采样器的 AIFF 音色循环"
+  ],
+  "project_path": "aiff-loopledger--fen--p06",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.164610+00:00"
+}

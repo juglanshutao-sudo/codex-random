@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fen-781d",
+  "project_id": "20261201-fen-781d-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "c9b13b9243a64e5d89e79c6b48f2bbdc",
+  "transaction_id": "4004f7dd51084f29a81f06fe213ec457",
+  "attempt_id": "4004f7dd51084f29a81f06fe213ec457",
+  "claim_sequence": 760,
+  "based_on_coordination_commit": "6357e7f70cc2c238ca74c24ffd951a86f7239fbb",
+  "purpose": "视频编辑",
+  "main_user_action": "把播放器缩略图 WebVTT 图集裁切引用与实际图集核对",
+  "core_mechanism": "联合解析媒体片段 xywh、图像头尺寸和提示时间覆盖",
+  "inputs_outputs": "VTT 与图集 → 溢出、链路和空窗定位报告",
+  "distinct_from_related_projects": [
+    "其他组字幕时间编辑着重文本与播放，本题验证图集裁切与尺寸"
+  ],
+  "project_path": "vtt-spritesheet--fen--p07",
+  "work_branch": "batch/fen-781d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:16.164742+00:00"
+}
