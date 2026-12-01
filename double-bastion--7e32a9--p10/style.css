@@ -29,3 +29,12 @@ details{margin:19px 0;padding:15px 0;border-top:1px solid var(--line);border-bot
 details p{color:var(--fog);font-size:.86rem;margin:8px 0}.mark{color:var(--lime);font-weight:900;padding-right:4px}
 #error{color:#ffc087;font-size:.85rem}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:780px){main{grid-template-columns:1fr;gap:15px;padding:24px 16px}header{padding:12px 16px}.board-frame{padding:12px 8px 10px}.dispatch{margin-top:12px}aside{padding-top:0}}
+
+.hex small{bottom:8%;font-size:.82em}
+@media(max-width:780px){
+ .dispatch{padding:11px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+ .dispatch .kicker,.dispatch h2,.dispatch p:not(.kicker){grid-column:1/-1}
+ .dispatch h2{font-size:1.6rem;margin-top:0}
+ .dispatch p:not(.kicker){min-height:0;margin:0 0 4px;font-size:.85rem}
+ #undo{margin-top:0}
+}

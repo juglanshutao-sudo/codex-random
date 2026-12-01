@@ -42,3 +42,20 @@ test('search takes an immediate winning turn and games terminate', () => {
   assert.ok(game.turns.length <= 13);
   assert.throws(() => play(game,[0,1]), /finished/);
 });
+
+test('invalid replay size cannot silently initialize a new match', () => {
+  assert.throws(() => decode('{"version":1,"turns":[]}'), /size/);
+});
+
+test('search avoids a one-turn defeat when a defense is available', () => {
+  const game = [[14,12],[23,5],[3,13]].reduce(play,newGame(5));
+  assert.equal(play(play(game,[0,10]),[11,15]).outcome.winner,0);
+  const defense = play(game,chooseTurn(game));
+  if (defense.outcome) return;
+  const free = boardAt(defense).flatMap((piece,i) => piece===null ? [i] : []);
+  for (const plate of free) {
+    for (const anchor of free) {
+      if (plate!==anchor) assert.notEqual(play(defense,[plate,anchor]).outcome?.winner,0);
+    }
+  }
+});

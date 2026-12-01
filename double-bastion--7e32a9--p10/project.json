@@ -6,12 +6,20 @@
   "name": "双落工事 · Double Bastion",
   "category": "B",
   "status": "in_review",
-  "version": "V1",
+  "version": "V3",
   "project_path": "double-bastion--7e32a9--p10",
   "owner": "/root/p10",
   "purpose": "在六角棋盘上部署异质材料并布置可承重的贯通路径",
   "core_mechanism": "每回合同时部署一块薄板和一个锚点，通过六邻接的本方锚点撑起薄板，再判定两侧贯通",
   "run": "python3 -m http.server 3000",
   "demo": "README.md",
-  "evidence": ["evidence/v0.txt", "evidence/browser.txt", "evidence/desktop.png", "evidence/mobile.png"]
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/mobile-ready.png",
+    "evidence/v2-v3-green.txt"
+  ],
+  "review": "REVIEW.md"
 }

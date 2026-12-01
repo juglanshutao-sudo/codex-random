@@ -3,6 +3,16 @@ import {boardAt, chooseTurn, decode, newGame, play, replay, supported} from './m
 const get = id => document.getElementById(id);
 const board = get('board');
 const sides = ['Brass','Moss'];
+const mobile = matchMedia('(max-width: 780px)');
+const dispatch = document.querySelector('.dispatch');
+const replayControls = document.querySelector('.replay');
+const manual = document.querySelector('details');
+
+function placeDispatch() {
+  (mobile.matches ? replayControls : manual).before(dispatch);
+}
+mobile.addEventListener('change',placeDispatch);
+placeDispatch();
 let game = newGame();
 let mode = 'cpu';
 let point = 0;
@@ -44,7 +54,7 @@ function render() {
     button.textContent = material ? material==='anchor' ? '✚' : '○' : coord;
     if (unstable) {
       const dot = document.createElement('small');
-      dot.textContent = '•';
+      dot.textContent = '!';
       dot.setAttribute('aria-hidden','true');
       button.append(dot);
     }
@@ -76,14 +86,15 @@ function render() {
   get('frame').textContent = `${point} / ${game.turns.length}`;
 }
 
-function setGame(next) {
+function setGame(next, preserveView = false) {
+  const historicalPoint = preserveView && point !== game.turns.length ? point : null;
   clearTimeout(timer);
   game = next;
-  point = game.turns.length;
+  point = historicalPoint ?? game.turns.length;
   pending = [];
   render();
   if (!game.outcome && mode==='cpu' && game.turns.length%2===1) {
-    timer = setTimeout(() => setGame(play(game,chooseTurn(game))),80);
+    timer = setTimeout(() => setGame(play(game,chooseTurn(game)),true),80);
   }
 }
 

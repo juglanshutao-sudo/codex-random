@@ -82,7 +82,8 @@ export function replay(game, turns) {
 
 export function decode(text) {
   const record = JSON.parse(text);
-  const game = newGame(record?.size);
+  if (![5,7].includes(record?.size)) throw new Error('Invalid replay size.');
+  const game = newGame(record.size);
   if (record.version!==1 || !Array.isArray(record.turns) || record.turns.length>Math.ceil(game.size**2/2)) {
     throw new Error('Unsupported match record.');
   }
@@ -115,28 +116,49 @@ function connectionCost(board,size,side) {
   return Infinity;
 }
 
+function freeSites(board) {
+  return board.flatMap((piece,i) => piece===null ? [i] : []);
+}
+
+function* legalTurns(free) {
+  if (free.length===1) yield free;
+  else {
+    for (const plate of free) {
+      for (const anchor of free) {
+        if (plate!==anchor) yield [plate,anchor];
+      }
+    }
+  }
+}
+
+function hasImmediateWin(board, size, side) {
+  for (const pair of legalTurns(freeSites(board))) {
+    if (winningPath(put(board,side,pair),size,side).length) return true;
+  }
+  return false;
+}
+
 export function chooseTurn(game) {
   if (game.outcome) throw new Error('This match is finished.');
   const board = boardAt(game);
   const side = game.turns.length%2;
-  const free = board.flatMap((piece,i) => piece===null ? [i] : []);
-  if (free.length===1) return free;
-  let best;
-  let bestScore = -Infinity;
-  for (const plate of free) {
-    for (const anchor of free) {
-      if (plate===anchor) continue;
-      const next = put(board,side,[plate,anchor]);
-      if (winningPath(next,game.size,side).length) return [plate,anchor];
-      const own = connectionCost(next,game.size,side);
-      const rival = connectionCost(next,game.size,1-side);
-      const teamwork = supported(next,game.size,plate) ? .18 : 0;
-      const score = 1.08 * Math.min(rival,game.size*4) - 1.4 * Math.min(own,game.size*4) + teamwork;
-      if (score>bestScore) {
-        best = [plate,anchor];
-        bestScore = score;
-      }
-    }
+  const free = freeSites(board);
+  const ranked = [];
+  for (const pair of legalTurns(free)) {
+    const next = put(board,side,pair);
+    if (winningPath(next,game.size,side).length) return pair;
+    const own = connectionCost(next,game.size,side);
+    const rival = connectionCost(next,game.size,1-side);
+    const teamwork = supported(next,game.size,pair[0]) ? .18 : 0;
+    const score = 1.08 * Math.min(rival,game.size*4) - 1.4 * Math.min(own,game.size*4) + teamwork;
+    ranked.push({pair,score});
   }
-  return best;
+  ranked.sort((a,b) => b.score-a.score);
+  // A blocking turn cannot create a new opposing route or change its support.
+  // Search replies only if the opposing side already has a one-turn threat.
+  if (hasImmediateWin(board,game.size,1-side)) {
+    const safe = ranked.find(({pair}) => !hasImmediateWin(put(board,side,pair),game.size,1-side));
+    if (safe) return safe.pair;
+  }
+  return ranked[0].pair;
 }

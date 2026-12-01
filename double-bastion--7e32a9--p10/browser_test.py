@@ -1,4 +1,5 @@
 """Run from this directory with Playwright installed and Chromium on PATH."""
+from datetime import datetime, timedelta
 import functools
 import http.server
 import json
@@ -26,6 +27,9 @@ def match(page, dimensions, name, base):
     for plate, anchor in [[0, 1], [20, 21], [2, 3], [22, 23], [4, 9]]:
         page.locator(f'[data-index="{plate}"]').click()
         page.locator(f'[data-index="{anchor}"]').click()
+        if plate == 0:
+            expect(page.locator("#state")).to_have_text("Pair ready")
+            page.screenshot(path=ROOT / f"evidence/{name}-ready.png", full_page=True)
         page.locator("#commit").click()
     expect(page.locator("#state")).to_have_text("Brass wins")
     assert page.locator('[data-path="true"]').count() >= 5
@@ -41,7 +45,7 @@ def match(page, dimensions, name, base):
     expect(page.locator("#frame")).to_have_text("4 / 4")
     page.locator("#load").set_input_files({"name": "match.json", "mimeType": "application/json", "buffer": record})
     expect(page.locator("#state")).to_have_text("Brass wins")
-    page.locator("#load").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": b'{"version":9}'})
+    page.locator("#load").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": b'{"version":1,"turns":[]}'})
     expect(page.locator("#error")).to_contain_text("Could not open")
     expect(page.locator("#state")).to_have_text("Brass wins")
     page.locator("#opponent").select_option("cpu")
@@ -52,7 +56,21 @@ def match(page, dimensions, name, base):
     expect(page.locator("#frame")).to_have_text("2 / 2")
     page.locator("#undo").click()
     expect(page.locator("#frame")).to_have_text("0 / 0")
-    print(f"{name} {dimensions}: win, path, download, replay, undo, valid/invalid import, CPU response and pair undo passed")
+    page.clock.install()
+    page.clock.pause_at(datetime.now() + timedelta(seconds=1))
+    page.locator("#size").select_option("7")
+    page.locator("#new").click()
+    page.locator('[data-index="0"]').click()
+    page.locator('[data-index="1"]').click()
+    page.locator("#commit").click()
+    page.locator("#back").click()
+    expect(page.locator("#frame")).to_have_text("0 / 1")
+    page.clock.run_for(100)
+    expect(page.locator("#frame")).to_have_text("0 / 2")
+    expect(page.locator("#state")).to_have_text("After turn 0")
+    page.locator("#live").click()
+    expect(page.locator("#frame")).to_have_text("2 / 2")
+    print(f"{name} {dimensions}: win, path, download, replay, undo, valid/invalid import, CPU response, pair undo and CPU replay retention passed")
 
 
 with http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=ROOT)) as server:
