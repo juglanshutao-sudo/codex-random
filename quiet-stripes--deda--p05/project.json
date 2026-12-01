@@ -1,0 +1,14 @@
+{
+  "id": "20261201-deda2bae-P05",
+  "slot": "P05",
+  "batch_id": "20261201-deda2bae",
+  "name": "条纹留白尺",
+  "category": "C",
+  "user_action": "在标签 PNG 上指定扫描行，按模组和像素位置复核条纹与左右留白",
+  "mechanism": "独立逐行阈值、游程网格、护栏、L/G/R 字母表及校验反解，连续亮区和跨行差异",
+  "entry": "stripecheck.py",
+  "run": "python stripecheck.py samples/proof.png",
+  "demo": "python stripecheck.py samples/scuff.png --rows 42,87,99 --json report.json",
+  "verification": ["evidence/v0.json","evidence/v1-tests.txt","evidence/demo.txt","evidence/scuff.json","evidence/zbar.json"],
+  "status": "v1_ready_for_independent_review"
+}
