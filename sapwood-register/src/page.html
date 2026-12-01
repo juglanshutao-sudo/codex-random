@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a22">
+  <meta name="description" content="同岁线是一部交叉定年野外手记。检查三份合成木芯的年轮，将它们与参照年表对齐。">
+  <title>同岁线 · Ring Register</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23172a22'/%3E%3Cg fill='none' stroke='%23d8a66a' stroke-width='1.7'%3E%3Cpath d='M16 3C23 1 29 9 29 16s-4 12-12 13S2 23 3 15 9 4 16 3Z'/%3E%3Cpath d='M16 8c6-1 9 4 8 10s-6 8-11 6-7-5-5-10 4-6 8-6Z'/%3E%3Cpath d='M16 13c4 0 4 3 3 5s-5 3-6 0 0-5 3-5Z'/%3E%3C/g%3E%3C/svg%3E">
+  <!--STYLE-->
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M9.5 9.4a2.5 2.5 0 0 1 5 .1c0 2.2-2.5 2.3-2.5 4.4"/><circle cx="12" cy="16.6" r=".85" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v11m-4.2-4.2 4.2 4.3 4.2-4.3M4.3 14.8v4.7h15.4v-4.7"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.3 6.5 6.3 6.5"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.3 6.5-6.3 6.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <div class="brand" aria-label="同岁线 Ring Register">
+        <svg class="emblem" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true">
+          <path d="M22.7 2.8c6.8-2.1 14.7 2.7 19.3 7.7 5.3 5.8 6.3 12 4.7 19.7-1.6 8-8.1 14-16.2 16.1-8.7 2.2-15.1-.3-21.1-5.3C3.3 36 1.3 29.4 3.1 21.1 4.9 12.7 13.3 5.8 22.7 2.8Z"/>
+          <path d="M23 8.3c6.1-1.4 12.6 2.5 15.8 6.7 3.6 4.7 4.1 10.2 2.7 15.5-2 6.8-7.4 10.8-14.3 11.7-6.2.8-11.3-1.4-15.1-5.3-4.6-4.7-5.7-10.1-3.8-16 1.7-5.7 8.1-11 14.7-12.6Z"/>
+          <path d="M23.1 14c4.9-1.3 10.4 1.6 12.9 5.5 3.1 4.9 1.7 11.7-3 15.2-4.2 3-10.3 3.7-14.5.8-3.9-2.7-5.9-6.7-4.9-11.3 1.1-5.4 4-8.6 9.5-10.2Z"/>
+          <path d="M23.9 19.1c4.2-1.1 8.6 1.9 8.5 6.4 0 4.3-3.8 7.1-7.5 6.8-4.1-.2-6.8-3.4-6.5-6.7.2-3.1 2.6-5.7 5.5-6.5Z"/>
+          <path d="M25 23.8c2.7-1 4.1 2.6 1.5 3.8-1.8.8-3.5-1.6-1.5-3.8Z"/>
+        </svg>
+        <span class="word-cn">同岁线</span><em lang="en">Ring Register</em>
+      </div>
+      <div class="header-actions">
+        <button id="help" type="button" title="操作指南" aria-label="操作指南"><svg class="icon"><use href="#i-help"/></svg><span>操作指南</span></button>
+        <button id="export" type="button" aria-label="导出记录" title="导出记录"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg><span>导出<span class="export-detail">记录</span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="specimen-register">
+      <p class="register-label">标本索引</p>
+      <nav id="samples" aria-label="选择木芯标本"></nav>
+    </div>
+    <div class="bench">
+      <section class="specimen" aria-labelledby="sampleName">
+        <div class="specimen-heading">
+          <p class="catalog-key"><span>模拟标本</span><span id="sampleCode">NS-01</span></p>
+          <h1><span id="sampleName">北坡残桩</span><em id="english" lang="en">North Slope Stump</em></h1>
+          <p id="sampleDesc">坡面上的松木残桩。两道明显收紧的窄轮之间，夹着几年的宽轮。</p>
+        </div>
+        <figure class="wood-record">
+          <div class="wood-mount">
+            <canvas id="wood" width="960" height="600" aria-label="标本横切面与选中的年轮">标本的年轮宽度可通过下方读数逐轮查阅。</canvas>
+            <span id="woodLabel" aria-hidden="true">第 04 轮</span>
+          </div>
+          <figcaption class="ring-reader">
+            <div class="ring-selector">
+              <span class="reading-label">观察年轮</span>
+              <div class="stepper">
+                <button id="ringPrev" type="button" aria-label="上一道年轮" title="上一道年轮"><svg class="icon"><use href="#i-left"/></svg></button>
+                <strong id="ringIndex">01 / 16</strong>
+                <button id="ringNext" type="button" aria-label="下一道年轮" title="下一道年轮"><svg class="icon"><use href="#i-right"/></svg></button>
+              </div>
+            </div>
+            <div class="ring-reading"><span class="reading-label">轮宽</span><strong id="ringWidth">—</strong></div>
+            <div class="ring-reading"><span class="reading-label" id="ringYearLabel">候选年份</span><strong id="ringYear">—</strong></div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="sheet" aria-labelledby="sheetTitle">
+        <div class="sheet-heading">
+          <h2 id="sheetTitle">交叉定年</h2>
+          <div class="date-window"><span>对照区间</span><strong id="spanYears">—</strong></div>
+        </div>
+        <div class="plot-area">
+          <div id="plot" tabindex="0" role="group" aria-label="年轮变化曲线" aria-describedby="plotHint"></div>
+          <span id="plotHint">点击曲线或用左右方向键逐轮查看。</span>
+        </div>
+        <div class="measures" aria-label="拟合读数">
+          <div><span>相关系数 <i lang="en">r</i></span><strong id="correlation">—</strong></div>
+          <div><span>变化同向率</span><strong id="agreement">—</strong></div>
+        </div>
+        <div class="placement">
+          <div class="placement-heading"><label for="startYear">样本起年</label><div class="year-steps"><button id="back" type="button" aria-label="起年减一年" title="起年减一年"><svg class="icon"><use href="#i-left"/></svg></button><output id="startValue" for="startYear">—</output><button id="next" type="button" aria-label="起年加一年" title="起年加一年"><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+          <div class="overview-caption">基准全谱，柱越高年轮越窄</div>
+          <div id="overview" aria-label="完整参照年表与当前比对区间"></div>
+          <input type="range" id="startYear" min="1892" max="1932" value="1896" step="1">
+          <div class="range-ends" aria-hidden="true"><span id="rangeMin">1892</span><span id="rangeMax">1932</span></div>
+        </div>
+        <div class="commit-row"><div class="trials"><span id="attempts">已试 0 个位置</span><div id="trialList" aria-label="已试起年"></div></div><button type="button" id="submit"><span>登记此起年</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <p id="feedback" aria-live="polite" role="status"></p>
+      </section>
+    </div>
+    <footer class="archive-footer"><span class="save"><i aria-hidden="true"></i><span id="saveState" role="status">本机记录</span></span><span id="progress">0 / 3 份已定年</span></footer>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-title"><h2 id="helpTitle">操作指南</h2><button type="button" id="closeHelp" aria-label="关闭指南"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-text">
+      <h3>读木芯</h3><p>三份木芯各有一组独立的合成轮宽与参照年表。直接点选木材上的年轮或曲线上的点，也可用剖面下方的箭头或键盘逐轮阅读。画面、轮宽和对应年份会随选择一起更新。</p>
+      <h3>对齐年份</h3><p>移动「样本起年」滑块，或横向拖动全谱上的框，比较不同的年份区间。滑块的左右键每次移动一年，曲线图的左右键每次移动一道年轮。留意连续窄轮和宽轮的先后次序。</p>
+      <h3>登记与保存</h3><p>相关系数 <i>r</i> 越接近 +1，两组轮宽的逐年变化越相似。同向率表示两组同时变宽或变窄的比例。对齐后选择「登记此起年」，再切换另一份标本。记录保存在本机，「导出记录」可保存当前标本的 SVG 记录。</p>
+    </div>
+  </dialog>
+  <!--SCRIPTS-->
+</body>
+</html>
