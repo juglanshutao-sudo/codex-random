@@ -58,7 +58,26 @@ def tokens(parent, name, count):
     return parts
 
 
-def standalone(node):
+ASC_ELEMENTS = {"ColorCorrection", "SOPNode", "Slope", "Offset", "Power", "SatNode",
+                "Saturation", "Description", "InputDescription", "ViewingDescription"}
+
+
+def normalize_core(node, asc_uri, source_default="", output_default=""):
+    """Use unprefixed CDL names for OCIO and restore vendor namespace context."""
+    if node.hasAttribute("xmlns"):
+        source_default = output_default = node.getAttribute("xmlns")
+    is_core = node.namespaceURI == asc_uri and node.localName in ASC_ELEMENTS
+    desired_default = (asc_uri or "") if is_core else source_default
+    if desired_default != output_default:
+        node.setAttributeNS(XMLNS_NAMESPACE, "xmlns", desired_default)
+    if is_core:
+        if node.prefix:
+            node.ownerDocument.renameNode(node, asc_uri, node.localName)
+        for child in elements(node):
+            normalize_core(child, asc_uri, source_default, desired_default)
+
+
+def standalone(node, *, correction=False):
     """Bring inherited namespaces and XML attributes into a detached subtree."""
     copy = node.cloneNode(True)
     parent = node.parentNode
@@ -68,6 +87,8 @@ def standalone(node):
                     and not copy.hasAttribute(attr.name)):
                 copy.setAttributeNS(attr.namespaceURI, attr.name, attr.value)
         parent = parent.parentNode
+    if correction:
+        normalize_core(copy, node.namespaceURI)
     return copy.toxml()
 
 
@@ -115,7 +136,7 @@ def read_collection(data):
             values["Saturation"] = tokens(sat, "Saturation", 1)
         except ParcelError as exc:
             raise ParcelError(f"grade {grade_id!r}: {exc}") from None
-        xml = ('<?xml version="1.0" encoding="UTF-8"?>\n' + standalone(child) + "\n").encode()
+        xml = ('<?xml version="1.0" encoding="UTF-8"?>\n' + standalone(child, correction=True) + "\n").encode()
         grades[grade_id] = Grade(xml, values)
     if not grades:
         raise ParcelError("collection contains no corrections")

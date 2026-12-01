@@ -75,6 +75,22 @@ class Handoff(unittest.TestCase):
                 self.assertIn(expected, result.stderr)
                 self.assertFalse(self.out.exists())
 
+    def test_prefixed_grade_preserves_extension_context(self):
+        self.ccc.write_bytes((ROOT / "examples/prefixed.ccc").read_bytes())
+        self.shots.write_bytes((ROOT / "examples/prefixed.csv").read_bytes())
+        result = self.run_cli("pack", self.shots, self.ccc, self.out)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = (self.out / "Q_019.cc").read_bytes()
+        self.assertIn(b"<ColorCorrection ", data)
+        self.assertNotIn(b"<g:SOPNode", data)
+        tree = ET.fromstring(data)
+        self.assertEqual(tree.tag, "{urn:ASC:CDL:v1.2}ColorCorrection")
+        self.assertEqual(tree.get("{urn:production:camera}id"), "int-07")
+        memo = tree.find("{urn:production:camera}Memo")
+        self.assertEqual(memo.find("{urn:production:camera}Filter").text, "ND.6")
+        self.assertEqual(memo.find("Free").text, "Rain")
+        self.assertEqual(tree.find(".//{urn:ASC:CDL:v1.2}Offset").text, "-0.013 0.021 +0.005")
+
     def test_csv_cases(self):
         for rows, expected in [
             ("", "no shots"), ("A1,cabin/warm\na1,cabin/warm", "collides"),

@@ -47,5 +47,8 @@ python -m unittest -v
 |---|---|---|
 | V0 | 实现校色筛选、校色参数域检查及携带继承声明的子树拆分。用独立的 ElementTree 逐一匹配 3 条选择的 30 个预期数值文本和 vendor 注记，并证实三个负例失败。[原始记录](evidence/v0.txt) | 整包发布失败时的数据一致性。 |
 | V1 | 新增 CSV 审查、来源及侧车 SHA-256、集合元数据、CLI 及独占目录发布。[审查示例](evidence/audit.txt)；[端到端测试记录](evidence/v1-tests.txt)。注入第二份侧车磁盘写入失败与发布竞态，均保全原目的地并清理暂存。实际用 OpenColorIO 2.5.1 打开三份默认命名空间样品。该读取器忽略并警告自定义 lab:Note，但从 CC 读出了预期斜率和饱和度。 | 下游读取器对 prefixed ASC 元素和厂商扩展的处理、接收端复验流程。 |
+| V2 | 修复独立评审发现的显式前缀侧车在 OpenColorIO 报 Missing CDL tag 的问题。标准 ASC 标签输出为默认命名空间下的无前缀名称，vendor 子树保留原来的默认命名空间、属性和标签。用另一套手写的带前缀样本检验继承命名空间及无命名空间扩展。OpenColorIO 2.5.1 的 ASC clamped CPU 变换对四份 CC、每份四个像素，与独立标量公式的最大分量差为 0.00000592。[实测记录](evidence/v2-ocio.txt) | 接收人复验整包。 |
+
+可选的 [OpenColorIO 验证程序](evidence/ocio_probe.py) 在额外安装 opencolorio==2.5.1 的 Python 环境运行。使用 `python evidence/ocio_probe.py`，脚本生成临时交付目录，复核 ID、十个参数、厂商注记和实际像素变换。选用 ASC clamped 模式；读取器对于自定义元数据的告警保留在原始记录中。
 
 程序、虚构的 Night Train 镜头与数值、测试及文档为本项目原创，按 [MIT 许可证](LICENSE) 发布。参考资料由各自作者提供，未打包其源码、素材或文档。主程序及默认测试仅用 Python 标准库。
