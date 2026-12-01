@@ -1,0 +1,10 @@
+case=audit unsigned-byte.nc status=2
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/io/_netcdf.py:327: RuntimeWarning: Cannot close a netcdf_file opened with mmap=True, when netcdf_variables or arrays referring to its data still exist. All data arrays obtained from such files refer directly to data on disk, and must be copied before the file can be cleanly closed. (See netcdf_file docstring for more information on mmap.)
+  self.close()
+cf-lens: valid_range cannot be represented in stored int8
+case=audit example_2.nc status=2
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/io/_netcdf.py:327: RuntimeWarning: Cannot close a netcdf_file opened with mmap=True, when netcdf_variables or arrays referring to its data still exist. All data arrays obtained from such files refer directly to data on disk, and must be copied before the file can be cleanly closed. (See netcdf_file docstring for more information on mmap.)
+  self.close()
+cf-lens: point '15' is outside zero-based shape (15,)
+case=list truncated.nc status=2
+cf-lens: buffer size must be a multiple of element size
