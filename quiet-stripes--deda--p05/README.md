@@ -58,3 +58,7 @@ python stripecheck.py samples/offcenter.png --rows 150,174,200 --json offcenter-
 本例的三个中心序列和 ZBar 号码一致。中间行的模组 21 缺墨两像素，模组 32 多墨一像素，另两行正常；程序退出 1。样图由 288 dpi PDF 栅格化后添加已知尺寸的缺陷。此项检测补充了电子样稿在可读码时对可见缺陷的定位，未使用光学仪器所需的孔径或反射率校准。[V2 同图输出](evidence/v3-before.txt)、[V3 同图输出](evidence/v3-after.txt)、[解码器差异](evidence/v3-decoder.patch)、[14 项回归](evidence/v3-tests.txt)。
 
 阶段差异保留为统一补丁，可在临时目录复制 stripecheck.py，以 `patch -R stripecheck.py < v3-decoder.patch` 从 V3 重建 V2，再用同样方式逆用 v2-decoder.patch 重建 V1。[复现与余留问题](docs/iterations.md)。
+
+## 独立验收
+
+复验源码为 `66d47896410d`，项目树为 `6767398e1cb8`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P05/)。
