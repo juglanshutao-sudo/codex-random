@@ -2,6 +2,12 @@
 
 点击项目名查看运行或复现步骤。可按分类浏览，也可在本页搜索用途和机制。[机器索引](works.json)
 
+## 实用软件（2）
+
+- [Runfold](../../runfold--33f78d6c--p05/README.md) （独立审查中） 声音档案员检查并批量编辑 WAVE 标记。按 RIFF 分块对照 cue 与 adtl 并保留无关内容。
+
+- [Sheet Provenance](../../sheet-provenance--33f78d6c--p06/README.md) （独立审查中） 科研数据整理者按显式列映射合并异构表并拆回。用逐行来源标识连接统一表与各源的结构描述。
+
 ## 工程与科研（4）
 
 - [Clock Orchard](../../clock-orchard--33f78d6c--p03/README.md) （独立审查中） 测量软件作者估计离线时钟漂移。成对时间戳拟合稳健仿射映射并测量少数与多数迟到标记的影响。
