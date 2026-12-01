@@ -1,0 +1,66 @@
+{
+  "width": 2,
+  "keys": 4,
+  "kick_budget": 1,
+  "walk_seed": 1,
+  "decision": "budget_exhausted_on_feasible_prefix",
+  "full_graph": {
+    "feasible": true,
+    "maximum_placed": 4,
+    "layout": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "hall_obstructions": []
+  },
+  "walk": {
+    "completed": false,
+    "first_failed_key": 3,
+    "layout": [
+      0,
+      3,
+      1,
+      null
+    ],
+    "probes": 7,
+    "committed_evictions": 0,
+    "failed_attempt": {
+      "tentative_evictions": 1,
+      "blocked_key": 2,
+      "blocked_slot": 3,
+      "steps": [
+        {
+          "slot": 1,
+          "incoming": 3,
+          "displaced": 2
+        }
+      ]
+    }
+  },
+  "augment": {
+    "completed": true,
+    "first_failed_key": null,
+    "layout": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "probes": 8,
+    "committed_evictions": 2,
+    "max_depth": 2
+  },
+  "failed_prefix_oracle": {
+    "feasible": true,
+    "maximum_placed": 4,
+    "layout": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "hall_obstructions": []
+  }
+}

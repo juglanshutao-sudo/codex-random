@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "width": 64,
+  "key_counts": [
+    48,
+    60,
+    64,
+    72,
+    80
+  ],
+  "budgets": [
+    0,
+    2,
+    8,
+    32
+  ],
+  "trials": 128,
+  "master_seed": 47017,
+  "raw_rows": 2560,
+  "certificate_checks": "passed",
+  "hypotheses": {
+    "H1_gap_reduction": {
+      "pairs": 128,
+      "estimate": 0.546875,
+      "paired_95_percentile": [
+        0.4609375,
+        0.6328125
+      ],
+      "minimum": 0.1,
+      "observed_threshold_met": true
+    },
+    "H2_structural_increase": {
+      "pairs": 128,
+      "estimate": 0.484375,
+      "paired_95_percentile": [
+        0.3984375,
+        0.5703125
+      ],
+      "minimum": 0.25,
+      "observed_threshold_met": true
+    }
+  }
+}
