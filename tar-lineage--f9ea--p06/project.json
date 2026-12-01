@@ -1,0 +1,14 @@
+{
+  "id": "20261201-f9ea0616-P06",
+  "title": "叠层文件谱 · Tar Lineage",
+  "category": "C",
+  "purpose": "离线解释 OCI 镜像分层中的路径来源及删除原因",
+  "main_user_action": "按顺序传入本地层归档，查询最终清单或一个路径的历史",
+  "core_mechanism": "两阶段白化与不透明目录的命名空间重放，记录祖先替换及逐路径成员来源",
+  "keywords": ["OCI", "tar", "whiteout", "opaque directory", "provenance"],
+  "status": "review-pending",
+  "version": "V1",
+  "artifact": "lineage.py",
+  "run": "python3 lineage.py trace /share/cache/fr/list examples/*.tar.gz",
+  "review": "Pending independent review"
+}
