@@ -37,12 +37,12 @@ def trace(args):
         print("".join((col[i] if i < len(col) else "").ljust(32) for col in columns).rstrip())
 
 
-def experiment_rows(seed, count, size):
+def experiment_rows(seed, count, size, budgets=(2, 3, 4)):
     rng = random.Random(seed)
     for shape in ("random", "left", "right", "balanced"):
         for i in range(count if shape == "random" else 1):
             tree = tree_sample(rng, size, shape)
-            for budget in (2, 3, 4):
+            for budget in budgets:
                 row = {"seed": seed, "shape": shape, "case": i, "registers": budget,
                        "leaves": size, "expression": notation(tree)}
                 for order in ("ltr", "su"):
@@ -52,7 +52,8 @@ def experiment_rows(seed, count, size):
 
 
 def experiment(args):
-    rows = list(experiment_rows(args.seed, args.count, args.leaves))
+    budgets = list(dict.fromkeys(args.registers))
+    rows = list(experiment_rows(args.seed, args.count, args.leaves, budgets))
     if args.csv:
         writer = csv.DictWriter(sys.stdout, fieldnames=rows[0])
         writer.writeheader()
@@ -61,7 +62,7 @@ def experiment(args):
     print(f"seed={args.seed} random_cases={args.count} leaves={args.leaves}")
     print("shape      K cases   LTR     SU    saved   wins ties losses")
     for shape in ("random", "left", "right", "balanced"):
-        for budget in (2, 3, 4):
+        for budget in budgets:
             group = [r for r in rows if (r["shape"], r["registers"]) == (shape, budget)]
             a = sum(r["ltr_accesses"] for r in group)
             b = sum(r["su_accesses"] for r in group)
@@ -83,11 +84,15 @@ def main():
     bench.add_argument("--seed", type=int, default=4107)
     bench.add_argument("--count", type=int, default=100)
     bench.add_argument("--leaves", type=int, default=16)
+    bench.add_argument("--registers", type=int, nargs="+", default=[2, 3, 4], metavar="K",
+                       help="budgets to compare (default 2 3 4)")
     bench.add_argument("--csv", action="store_true", help="write all paired rows to stdout")
     bench.set_defaults(run=experiment)
     args = parser.parse_args()
     if args.mode == "experiment" and not (1 <= args.count <= 2000 and 1 <= args.leaves <= 128):
         parser.error("count must be in 1..2000 and leaves in 1..128")
+    if args.mode == "experiment" and any(k < 2 or k > 32 for k in args.registers):
+        parser.error("each register budget must be in 2..32")
     try:
         args.run(args)
     except ValueError as exc:
