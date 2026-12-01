@@ -1,0 +1,4 @@
+480 exhaustive cases 360 feasible 120 infeasible 5 tied; both emitted layouts reconstructed/scored
+CLI CRLF+blank+soft/NBSP roundtrip 23 bytes, costs 1768 1768
+2 input error: offset 5: unsupported character U+0009
+1 {'status': 'infeasible', 'furthest_reachable_offset': 0, 'next_break_offset': 3, 'next_span': 'a\xa0b', 'next_break_kind': 'end', 'minimum_next_line_quarters': 12, 'target_quarters': 8}

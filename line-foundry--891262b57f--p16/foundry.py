@@ -158,8 +158,14 @@ class Paragraph:
                 node = self.extend(node, *choice)
             return self.witness(node)
 
+        finalists, furthest = self.optimal_candidates(track_counts=False)
+        if not finalists:
+            return self.failure(furthest)
+        return self.witness(min(finalists.values(), key=lambda n: n.total))
+
+    def optimal_candidates(self, track_counts):
         states = [{} for _ in self.breaks]
-        states[0][None] = root
+        states[0][(None, 0)] = Node(0, None, 0, None, {})
         furthest = 0
         for start, records in enumerate(states[:-1]):
             if not records:
@@ -167,14 +173,13 @@ class Paragraph:
             furthest = start
             for end, fit in self.options(start):
                 # The endpoint already determines the previous hyphen flag.
-                for node in records.values():
+                for (_, count), node in records.items():
+                    key = (fit.fitness, count + 1 if track_counts else 0)
                     candidate = self.extend(node, end, fit)
-                    best = states[end].get(fit.fitness)
+                    best = states[end].get(key)
                     if best is None or candidate.total < best.total:
-                        states[end][fit.fitness] = candidate
-        if not states[-1]:
-            return self.failure(furthest)
-        return self.witness(min(states[-1].values(), key=lambda n: n.total))
+                        states[end][key] = candidate
+        return states[-1], furthest
 
     def witness(self, node):
         total = node.total
@@ -201,12 +206,67 @@ class Paragraph:
         return {"status": "ok", "total_cost": total, "lines": lines[::-1]}
 
 
-def compose(text, policy):
+@dataclass
+class Allocation:
+    total: int
+    previous: object
+    paragraph: object
+    last_line: object
+
+
+def count_layouts(paragraphs, requested):
+    # Each mandatory break resets fitness and the previous-hyphen flag. Only
+    # total line count couples one hard segment to the following segment.
+    allocations = {0: Allocation(0, None, None, None)}
+    for paragraph in paragraphs:
+        endpoints, _ = paragraph.optimal_candidates(track_counts=True)
+        by_count = {}
+        for (_, count), endpoint in endpoints.items():
+            if count not in by_count or endpoint.total < by_count[count].total:
+                by_count[count] = endpoint
+        next_allocations = {}
+        for before, prefix in allocations.items():
+            for local_count, endpoint in by_count.items():
+                count = before + local_count
+                cost = prefix.total + endpoint.total
+                if count not in next_allocations or cost < next_allocations[count].total:
+                    next_allocations[count] = Allocation(cost, prefix, paragraph, endpoint)
+        allocations = next_allocations
+        if not allocations:
+            break
+    frontier = [{"lines": count, "minimum_cost": allocations[count].total}
+                for count in sorted(allocations)]
+    result = {"frontier": frontier}
+    if requested is None:
+        return result
+    allocation = allocations.get(requested)
+    if allocation is None:
+        result["exact"] = {"status": "infeasible", "requested_lines": requested,
+                           "reason": "line_count_unreachable" if frontier else "width_infeasible"}
+        return result
+    parts = []
+    result["exact"] = {"status": "ok", "requested_lines": requested,
+                       "total_cost": allocation.total}
+    while allocation.previous is not None:
+        part = allocation.paragraph.witness(allocation.last_line)
+        parts.append(part["lines"])
+        allocation = allocation.previous
+    result["exact"]["lines"] = [line for part in reversed(parts) for line in part]
+    return result
+
+
+def compose(text, policy, exact_lines=None, frontier=False):
     validate(text)
+    if exact_lines is not None and (type(exact_lines) is not int or exact_lines < 0):
+        raise ValueError("exact line count must be a nonnegative integer")
+    count_requested = exact_lines is not None or frontier
+    paragraphs = []
     engines = {"optimal": {"status": "ok", "total_cost": 0, "lines": []},
                "greedy": {"status": "ok", "total_cost": 0, "lines": []}}
     for offset, raw, ending in segments(text):
         paragraph = Paragraph(raw, offset, ending, policy)
+        if count_requested:
+            paragraphs.append(paragraph)
         for name, layout in engines.items():
             if layout["status"] != "ok":
                 continue
@@ -216,13 +276,26 @@ def compose(text, policy):
                 continue
             layout["lines"].extend(part["lines"])
             layout["total_cost"] += part["total_cost"]
+    if count_requested:
+        if engines["optimal"]["status"] == "ok":
+            engines.update(count_layouts(paragraphs, exact_lines))
+        else:
+            engines["frontier"] = []
+            if exact_lines is not None:
+                engines["exact"] = {"status": "infeasible", "requested_lines": exact_lines,
+                                   "reason": "width_infeasible"}
     return {"schema": 1, "policy": asdict(policy), "source_length": len(text), **engines}
 
 
 def format_preview(report):
     sections = []
-    for name in ("optimal", "greedy"):
+    for name in ("optimal", "greedy", "exact"):
+        if name not in report:
+            continue
         result = report[name]
+        if name == "exact" and result["status"] != "ok":
+            sections.append(f"[exact] {result['requested_lines']} lines: {result['reason']}")
+            continue
         if result["status"] != "ok":
             sections.append(f"[{name}] infeasible at offset {result['furthest_reachable_offset']}, "
                             f"next span {result['next_span']!r}, minimum {result['minimum_next_line_quarters']}/4 cells")
@@ -232,6 +305,9 @@ def format_preview(report):
             nonzero = " + ".join(f"{k}={v}" for k, v in line["charges"].items() if v)
             sections.append(f"{line['preview']}\n  {line['span']} {line['break']} | "
                             f"adjust {line['adjustment_quarters']}/4 | margin {line['right_margin_quarters']}/4 | {nonzero}")
+    if "frontier" in report:
+        sections.append("[frontier] lines | minimum cost")
+        sections.extend(f"{row['lines']:5} | {row['minimum_cost']}" for row in report["frontier"])
     return "\n".join(sections)
 
 
@@ -242,14 +318,16 @@ def main():
     cli.add_argument("--hyphen", type=int, default=45)
     cli.add_argument("--consecutive", type=int, default=160)
     cli.add_argument("--fitness-jump", type=int, default=70)
+    cli.add_argument("--lines", type=int, help="optimize subject to this exact total line count")
+    cli.add_argument("--frontier", action="store_true", help="list minimum cost for every feasible total line count")
     cli.add_argument("--json", action="store_true", help="emit machine-readable witnesses")
     args = cli.parse_args()
     try:
         policy = Policy(args.width, args.hyphen, args.consecutive, args.fitness_jump)
         data = sys.stdin.buffer.read() if args.file == "-" else Path(args.file).read_bytes()
-        report = compose(data.decode("utf-8"), policy)
+        report = compose(data.decode("utf-8"), policy, args.lines, args.frontier)
         print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_preview(report))
-        return 0 if report["optimal"]["status"] == "ok" else 1
+        return 0 if report.get("exact", report["optimal"])["status"] == "ok" else 1
     except (ValueError, OSError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
