@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P06",
+  "slot": "P06",
+  "slug": "ufo-dependencies",
+  "name": "UFO 字体源组件闭包",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "4105ac73f262487dba73ba28ad6b0135",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 294,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "UFO 字体源组件闭包",
+  "main_user_action": "从设计源的指定图层与目标字形追溯全部组件，给出缺基字与循环路径并导出自足子集",
+  "core_mechanism": "沿 UFO3 layercontents、contents.plist 和 GLIF component 建有向图，保留菱形共享节点并检查层内依赖闭包",
+  "inputs_outputs": "UFO 字体源与选中字形→依赖证书、异常路径及可重开的最小 UFO",
+  "distinct_from_related_projects": [
+    "登记152比较发布字体整形结果，本题处理设计源的依赖闭包和子集打包，无轮廓差分"
+  ],
+  "project_path": "ufo-dependencies--bcb7c28963--p06",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.404806+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

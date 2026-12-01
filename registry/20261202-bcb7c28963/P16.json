@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P16",
+  "slot": "P16",
+  "slug": "folio-splits",
+  "name": "谱系树分裂比较",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "6892caccb50148969b22e881fa88e6cd",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 304,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "谱系树分裂比较",
+  "main_user_action": "核对两棵 Newick 树的共有分裂和冲突见证",
+  "core_mechanism": "用无根二分的规范表示消除根位置和子序影响，构造不兼容四叶见证",
+  "inputs_outputs": "两棵标号树→RF 距离、分裂及四叶反例",
+  "distinct_from_related_projects": [
+    "馆藏分类问答不做树拓扑等价和冲突证书"
+  ],
+  "project_path": "folio-splits--bcb7c28963--p16",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.406644+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

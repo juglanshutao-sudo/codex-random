@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P02",
+  "slot": "P02",
+  "slug": "freight-lots",
+  "name": "固定启运成本下库存调拨",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "f6bcbb78d05c485cb972e8b3c5215479",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 290,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "固定启运成本下库存调拨",
+  "main_user_action": "比较有启运费的整批与逐件调拨并核对小例最优",
+  "core_mechanism": "固定费用流分配的供应站状态动态规划及贪心配对实验",
+  "inputs_outputs": "库存、需求与成本→调运单、成本与最优差距",
+  "distinct_from_related_projects": [
+    "历史列车路径游戏不处理固定费库存配置"
+  ],
+  "project_path": "freight-lots--bcb7c28963--p02",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.403695+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

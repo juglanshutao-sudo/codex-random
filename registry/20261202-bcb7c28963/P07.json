@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P07",
+  "slot": "P07",
+  "slug": "stitch-envelope",
+  "name": "DST 刺绣机走针预检",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "7d630272ac94485a8c903972cceabcba",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 295,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "DST 刺绣机走针预检",
+  "main_user_action": "检查缝线、跳针与换色并诊断出绣框的位置",
+  "core_mechanism": "Tajima 三字节带符号平衡编码累积坐标及逐段绣框几何",
+  "inputs_outputs": "绣花 DST 与绣框尺寸→逐针诊断、线段路径与分色摘要",
+  "distinct_from_related_projects": [
+    "经纬织谱、悬线画不处理绣花机机码及跳针"
+  ],
+  "project_path": "stitch-envelope--bcb7c28963--p07",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.404944+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

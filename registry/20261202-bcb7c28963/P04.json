@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P04",
+  "slot": "P04",
+  "slug": "bitmap-census",
+  "name": "压缩位图集合查询",
+  "category": "G",
+  "owner": "/root/p04",
+  "claim_event_id": "adf5384ccb0d463cbf32963c6189cbbc",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 292,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "压缩位图集合查询",
+  "main_user_action": "选择容器表示并观察交集计算的成本",
+  "core_mechanism": "分块稀疏数组及密集位图的交集基数，比较固定表示和阈值",
+  "inputs_outputs": "整数集合和查询→交集基数、存储字节及工作量",
+  "distinct_from_related_projects": [
+    "同行研究像素预测编码，本题研究集合交集与索引表示"
+  ],
+  "project_path": "bitmap-census--bcb7c28963--p04",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.404478+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

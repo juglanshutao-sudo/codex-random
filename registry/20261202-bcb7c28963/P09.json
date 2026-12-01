@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P09",
+  "slot": "P09",
+  "slug": "reed-ferry",
+  "name": "苇渡摆渡棋",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "b42fd729af854d4f850e900a08fe34e3",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 297,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "苇渡摆渡棋",
+  "main_user_action": "在一个渡季指挥自带重量与潮位约束的载客渡船",
+  "core_mechanism": "货物配载影响吃水，前瞻潮窗并平衡两岸等候与限期",
+  "inputs_outputs": "航班选择→航行结果、旅客结算和可回放航海日志",
+  "distinct_from_related_projects": [
+    "tidepost 在岛链寻路，此题是固定两岸的载重配舱与吃水调度"
+  ],
+  "project_path": "reed-ferry--bcb7c28963--p09",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.405253+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

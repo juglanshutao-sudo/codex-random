@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P12",
+  "slot": "P12",
+  "slug": "board-traveller",
+  "name": "复式桥牌成绩旅行表",
+  "category": "C",
+  "owner": "/root/p12",
+  "claim_event_id": "86e94839b9ba491ba90c2bbc4bfefe88",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 300,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "复式桥牌成绩旅行表",
+  "main_user_action": "在同牌多桌比较中核算合约得分与整场名次并追溯并列得分",
+  "core_mechanism": "定约、局况、加倍及墩数推导原始分后逐牌计算含同分的比赛分",
+  "inputs_outputs": "牌桌成绩→双方得分、逐牌旅行表与排名",
+  "distinct_from_related_projects": [
+    "历史称量或投票作品不做复式桥牌合约评分与逐牌交叉核算"
+  ],
+  "project_path": "board-traveller--bcb7c28963--p12",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.405871+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

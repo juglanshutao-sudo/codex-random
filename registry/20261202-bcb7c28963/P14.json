@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P14",
+  "slot": "P14",
+  "slug": "canopy-council",
+  "name": "林冠演替策略棋",
+  "category": "B",
+  "owner": "/root/p14",
+  "claim_event_id": "cd475ca8c24f4bdd9dae23449eeb9b3f",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 302,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "林冠演替策略棋",
+  "main_user_action": "轮流播种、封荫与结籽，在季末竞争林冠",
+  "core_mechanism": "分龄生长与遮阴邻接规则改变下一轮可播种格及结实收益",
+  "inputs_outputs": "落子与季节→林地状态、对手决策及结局",
+  "distinct_from_related_projects": [
+    "shadow-quorum 靠视线投票，此棋按年级演替与资源反馈"
+  ],
+  "project_path": "canopy-council--bcb7c28963--p14",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.406379+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

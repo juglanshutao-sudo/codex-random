@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P08",
+  "slot": "P08",
+  "slug": "memo-fieldbook",
+  "name": "dBASE 备忘字段档案恢复",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "f8026a8606474c83802e0811a9b9089c",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 296,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "dBASE 备忘字段档案恢复",
+  "main_user_action": "把旧式表格的逻辑行与外置备忘录块对应并导出保存副本",
+  "core_mechanism": "dBASE III DBF 软删除标记、DBT 指针、块终止与逐单元格来源追踪",
+  "inputs_outputs": "DBF、DBT 与字符集→逐行可追溯导出、失效引用与删除标记",
+  "distinct_from_related_projects": [
+    "MARC 目录在变长记录内部，本题关联外置块存储与逻辑删除行"
+  ],
+  "project_path": "memo-fieldbook--bcb7c28963--p08",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.405091+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

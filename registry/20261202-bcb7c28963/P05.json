@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P05",
+  "slot": "P05",
+  "slug": "findingaid-pulls",
+  "name": "EAD 馆藏调卷单",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "1cb3fb80db48459b870801e11fb028a1",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 293,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "EAD 馆藏调卷单",
+  "main_user_action": "按层级或关键词选档案单元并生成去重保留来源的实体盒夹调卷单",
+  "core_mechanism": "解析 EAD3 component 与 container 父子标识、继承式馆藏层级和实体容器树，显式诊断断链歧义",
+  "inputs_outputs": "档案检索指南 XML 与单元选择→盒夹顺序、来源链与缺项说明",
+  "distinct_from_related_projects": [
+    "MARC 字节目录、METS 页面映射均不做实体档案盒夹的派卷"
+  ],
+  "project_path": "findingaid-pulls--bcb7c28963--p05",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.404632+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P13",
+  "slot": "P13",
+  "slug": "stack-contours",
+  "name": "表达式编译栈上限",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "3b792a7de5554b5da4b85baa4ea5205c",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 301,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "表达式编译栈上限",
+  "main_user_action": "编译纯算术表达式，比较求值次序、验证栈高度并执行",
+  "core_mechanism": "Sethi–Ullman 次序规划与操作数方向保真栈机、字节码静态验算",
+  "inputs_outputs": "表达式与变量→指令、值和栈深证明",
+  "distinct_from_related_projects": [
+    "unspool-vm 回滚历史，本项目编译求值调度并给出最小栈界"
+  ],
+  "project_path": "stack-contours--bcb7c28963--p13",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.406196+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

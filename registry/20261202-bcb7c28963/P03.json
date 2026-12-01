@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P03",
+  "slot": "P03",
+  "slug": "wall-inverse",
+  "name": "墙体热响应反演",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "009c109719da4b3da879ff3ea9c1087c",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 291,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "墙体热响应反演",
+  "main_user_action": "以一组和两组激励频率推断被动围护结构的材料参数并检查可辨识性",
+  "core_mechanism": "复传递矩阵生成观测并比较单频和双频参数残差面上的等效解集与误差",
+  "inputs_outputs": "周期激励与模拟观测→反演区间、等效参数对与反例",
+  "distinct_from_related_projects": [
+    "登记 66、81 研究正向离散误差，本题是反问题中的非唯一性"
+  ],
+  "project_path": "wall-inverse--bcb7c28963--p03",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.404337+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

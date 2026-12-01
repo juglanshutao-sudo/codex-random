@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P01",
+  "slot": "P01",
+  "slug": "interval-mass",
+  "name": "区间删失观测分布",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "b918e7c764614250922dc273366856ff",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 289,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "区间删失观测分布",
+  "main_user_action": "用访问区间重建事件时间分布并检查不可辨识区间",
+  "core_mechanism": "Turnbull 质量分配与中点替代经验分布的覆盖和误差对照",
+  "inputs_outputs": "检查区间与删失模式→估计曲线、似然及误差表",
+  "distinct_from_related_projects": [
+    "pulse-sieve 估计频率，本项目估计事件时间分布；登记211研究右删失限制均值，不求区间删失质量和不可辨识包络"
+  ],
+  "project_path": "interval-mass--bcb7c28963--p01",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.403444+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}

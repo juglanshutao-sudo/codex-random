@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P15",
+  "slot": "P15",
+  "slug": "orbit-etch",
+  "name": "仿射轨道版画",
+  "category": "A",
+  "owner": "/root/p15",
+  "claim_event_id": "a75955dcf747472eb41b8aba588d95c5",
+  "transaction_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "attempt_id": "21f83ba55d1b4d34b1fe3c466bd8ff1d",
+  "claim_sequence": 303,
+  "based_on_coordination_commit": "930c541e1b3d54856e89ed1599973954ba55c31f",
+  "purpose": "仿射轨道版画",
+  "main_user_action": "用有记忆的随机迭代函数生成分层密度版画",
+  "core_mechanism": "带转移约束的仿射迭代、分位密度映色和可重现种子",
+  "inputs_outputs": "矩阵与转移谱→可复刻数字版画和参数档",
+  "distinct_from_related_projects": [
+    "roulette-press 齿轮轨迹，不含随机条件转移和密度叠印"
+  ],
+  "project_path": "orbit-etch--bcb7c28963--p15",
+  "work_branch": "lab/20261202-bcb7c28963",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:57.406507+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "开发并验证核心机制"
+}
