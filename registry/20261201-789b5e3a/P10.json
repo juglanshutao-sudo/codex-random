@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P10",
+  "project_id": "20261201-789b5e3a-P10",
+  "title": "transmission-relief",
+  "category": "D",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-789b5e3a-P10/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1067,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "透光浮雕制作者将灰度图转为可打印薄板",
+  "main_user_action": "透光浮雕制作者将灰度图转为可打印薄板",
+  "core_mechanism": "按透射衰减反演厚度、生成有界 watertight STL、照明前向重建核对",
+  "inputs_outputs": "灰度图与透射标定→闭合网格及模拟透光图",
+  "distinct_from_related_projects": [
+    "浮雕摩擦画输出二维石墨图，而非可打印的厚度结构"
+  ],
+  "project_path": "transmission-relief--789b--p10",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.557262+00:00",
+  "risks": "封闭网格法向；动态范围截断",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

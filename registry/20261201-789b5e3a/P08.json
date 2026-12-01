@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P08",
+  "project_id": "20261201-789b5e3a-P08",
+  "title": "branch-goban",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-789b5e3a-P08/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1065,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "围棋棋谱编辑检查非主线变招",
+  "main_user_action": "围棋棋谱编辑检查非主线变招",
+  "core_mechanism": "沿 SGF FF4 变化树重播落子、提子、设置与劫，分支内保留独立棋盘",
+  "inputs_outputs": "棋谱与分支路径→棋盘、着手记录与逐节点诊断",
+  "distinct_from_related_projects": [
+    "轨迹/树形词条工具不实现围棋局部合法性"
+  ],
+  "project_path": "branch-goban--789b--p08",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.557028+00:00",
+  "risks": "提子后判自杀；兄弟节点污染",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

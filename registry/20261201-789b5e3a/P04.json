@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P04",
+  "project_id": "20261201-789b5e3a-P04",
+  "title": "quiet-ladder",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-789b5e3a-P04/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1061,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "音频工程师测量有限位宽下的弱音细节",
+  "main_user_action": "音频工程师测量有限位宽下的弱音细节",
+  "core_mechanism": "固定满量程的 8 位 μ-law 和线性量化在扫幅与过载上比较信噪比",
+  "inputs_outputs": "信号与振幅→误差分布、响度分层和过载曲线",
+  "distinct_from_related_projects": [
+    "其他重采样实验比较时间插值，此处不更改采样率"
+  ],
+  "project_path": "quiet-ladder--789b--p04",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.556548+00:00",
+  "risks": "量化器公平；低电平及削波",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

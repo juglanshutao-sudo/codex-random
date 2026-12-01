@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P16",
+  "project_id": "20261201-789b5e3a-P16",
+  "title": "integer-volume",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-789b5e3a-P16/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1073,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "整数线性代数开发者核验大型整数矩阵行列式",
+  "main_user_action": "整数线性代数开发者核验大型整数矩阵行列式",
+  "core_mechanism": "以模素数消元和 Hadamard 界用 CRT 重建唯一有符号整数，独立 Bareiss 或余数验证",
+  "inputs_outputs": "方阵→行列式、界、逐素数余数证据",
+  "distinct_from_related_projects": [
+    "与新登记的指派对偶证书处理完全不同的输入语义"
+  ],
+  "project_path": "integer-volume--789b--p16",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.558054+00:00",
+  "risks": "整数界过早终止；换行符号与奇异素数",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

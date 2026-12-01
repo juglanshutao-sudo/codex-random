@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P02",
+  "project_id": "20261201-789b5e3a-P02",
+  "title": "pinch-mean",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-789b5e3a-P02/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1059,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "热工学习者量化换热器近夹点的估算偏差",
+  "main_user_action": "热工学习者量化换热器近夹点的估算偏差",
+  "core_mechanism": "并流与逆流恒物性模型中比较算术温差与稳定对数平均温差，独立以微元能量守恒检验",
+  "inputs_outputs": "容量率和单元传热系数→换热量、温差曲线和误差图",
+  "distinct_from_related_projects": [
+    "已有近抛物求根改为换热设备对数均温与热平衡"
+  ],
+  "project_path": "pinch-mean--789b--p02",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.556254+00:00",
+  "risks": "近相等端差消减；容量率相等和强换热",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

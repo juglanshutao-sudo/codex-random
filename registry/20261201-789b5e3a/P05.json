@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P05",
+  "project_id": "20261201-789b5e3a-P05",
+  "title": "window-proof",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-789b5e3a-P05/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1062,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "影像档案开发者核对灰度显示传递而不做诊断",
+  "main_user_action": "影像档案开发者核对灰度显示传递而不做诊断",
+  "core_mechanism": "按储存位深、符号、模态线性变换与 VOI 窗函数输出灰阶样带和可溯源像素",
+  "inputs_outputs": "非压缩合成 DICOM 单色图→渲染图与数值追踪",
+  "distinct_from_related_projects": [
+    "FITS 切片无 DICOM VOI 边界语义"
+  ],
+  "project_path": "window-proof--789b--p05",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.556693+00:00",
+  "risks": "窗宽一；有符号与光度反转",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

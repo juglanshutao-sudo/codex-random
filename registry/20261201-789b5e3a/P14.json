@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P14",
+  "project_id": "20261201-789b5e3a-P14",
+  "title": "slit-album",
+  "category": "D",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-789b5e3a-P14/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1071,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "纸艺创作者将动画编译成可打印的栅栏动画",
+  "main_user_action": "纸艺创作者将动画编译成可打印的栅栏动画",
+  "core_mechanism": "将多个原始帧按物理相位交错制图、输出匹配缝栅并数值重建各帧",
+  "inputs_outputs": "图像序列与栅距→交错印版、遮栅、相位预演",
+  "distinct_from_related_projects": [
+    "狭缝扫描输出单张时序画，不靠独立活动遮片恢复各帧"
+  ],
+  "project_path": "slit-album--789b--p14",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.557817+00:00",
+  "risks": "打印尺度；物理相位与串扰",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P11",
+  "project_id": "20261201-789b5e3a-P11",
+  "title": "shift-isolator",
+  "category": "E",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-789b5e3a-P11/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1068,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "工况分析员在保留工况时间顺序下复核异常读数",
+  "main_user_action": "工况分析员在保留工况时间顺序下复核异常读数",
+  "core_mechanism": "训练 Isolation Forest、按期外隔离深度排序，核对分裂路径并与边际 MAD 比较",
+  "inputs_outputs": "训练及待评传感器表→可重载模型、可复查异常队列",
+  "distinct_from_related_projects": [
+    "与目录匹配及词项主题分解的模型任务完全不同"
+  ],
+  "project_path": "shift-isolator--789b--p11",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.557364+00:00",
+  "risks": "异常分数归一化；时间泄漏",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

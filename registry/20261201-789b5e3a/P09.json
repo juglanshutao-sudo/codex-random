@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P09",
+  "project_id": "20261201-789b5e3a-P09",
+  "title": "rack-and-reckon",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-789b5e3a-P09/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1066,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "玩家用齿条覆盖赛道数字对抗电脑争夺目标总值",
+  "main_user_action": "玩家用齿条覆盖赛道数字对抗电脑争夺目标总值",
+  "core_mechanism": "轮流放置有方向和齿距的齿条，封锁共用刻度并按覆盖数值组合计分",
+  "inputs_outputs": "棋局与动作→有限回合胜负、可验证重放",
+  "distinct_from_related_projects": [
+    "道闸与水位游戏未用共享数字占位逼近目标"
+  ],
+  "project_path": "rack-and-reckon--789b--p09",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.557145+00:00",
+  "risks": "局面策略；结束条件与对手",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

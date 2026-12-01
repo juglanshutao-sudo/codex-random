@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P01",
+  "project_id": "20261201-789b5e3a-P01",
+  "title": "thermistor-arc",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-789b5e3a-P01/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1058,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "仪表实验者评估温度校准点布置对插值外推的影响",
+  "main_user_action": "仪表实验者评估温度校准点布置对插值外推的影响",
+  "core_mechanism": "由 NTC 标称电阻表取校准点，比较两点 Beta 与三点 Steinhart-Hart 模型在保留温度的误差和噪声敏感性",
+  "inputs_outputs": "公开 R/T 表及受控电阻扰动→逐温度误差和分区误差统计",
+  "distinct_from_related_projects": [
+    "与已登记的热电偶冷端换算和随机应答研究量测机制不同"
+  ],
+  "project_path": "thermistor-arc--789b--p01",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.556014+00:00",
+  "risks": "真实表舍入；训练校准点与验证点隔离",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

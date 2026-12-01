@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P03",
+  "project_id": "20261201-789b5e3a-P03",
+  "title": "overlap-census",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-789b5e3a-P03/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1060,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "实验设计者评估捕获重捕估计在不可见个体异质性下的偏差",
+  "main_user_action": "实验设计者评估捕获重捕估计在不可见个体异质性下的偏差",
+  "core_mechanism": "两轮独立或异质捕获的小总体上以精确重叠分布评估 Lincoln–Petersen 与 Chapman、零重叠处理和覆盖",
+  "inputs_outputs": "样本量、分层捕获概率→条件期望误差、零重叠率和原始重复",
+  "distinct_from_related_projects": [
+    "历史 moth-census 做观察体验，本实验穷算超几何偏差并隔离异质性"
+  ],
+  "project_path": "overlap-census--789b--p03",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.556403+00:00",
+  "risks": "零重叠条件选择；异质性与有效总体",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P12",
+  "project_id": "20261201-789b5e3a-P12",
+  "title": "conductor-clock",
+  "category": "D",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-789b5e3a-P12/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1069,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "录音剪辑师把 SMF 的标记对到视频剪辑时间码",
+  "main_user_action": "录音剪辑师把 SMF 的标记对到视频剪辑时间码",
+  "core_mechanism": "从 tempo map 精确积分 tick 到秒，并输出 29.97 丢帧等制式的 SMPTE 定位表",
+  "inputs_outputs": "多轨 MIDI 与起始时间码→带原始 tick 的标记表",
+  "distinct_from_related_projects": [
+    "既有踏板项目处理音符释放；本项目对齐速度轨与视频时码"
+  ],
+  "project_path": "conductor-clock--789b--p12",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.557465+00:00",
+  "risks": "变速段；丢帧分钟界",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

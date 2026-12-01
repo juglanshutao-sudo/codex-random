@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P15",
+  "project_id": "20261201-789b5e3a-P15",
+  "title": "salt-dice",
+  "category": "B",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-789b5e3a-P15/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1072,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "玩家在盐滩勘探中决定押注、止盈与区域勘测",
+  "main_user_action": "玩家在盐滩勘探中决定押注、止盈与区域勘测",
+  "core_mechanism": "有限袋无放回抽取、可查风险与跨回合有限配给",
+  "inputs_outputs": "种子和策略动作→可重播航程和结局",
+  "distinct_from_related_projects": [
+    "拍卖与调车没有无放回风险条件分布"
+  ],
+  "project_path": "salt-dice--789b--p15",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.557922+00:00",
+  "risks": "风险准确性；长期策略平衡",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

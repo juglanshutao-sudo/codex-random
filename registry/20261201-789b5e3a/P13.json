@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P13",
+  "project_id": "20261201-789b5e3a-P13",
+  "title": "component-count",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-789b5e3a-P13/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1070,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "布尔约束系统作者精确计数可行配置",
+  "main_user_action": "布尔约束系统作者精确计数可行配置",
+  "core_mechanism": "连通分解与单元传播的 DPLL 对剩余变量加权回计",
+  "inputs_outputs": "DIMACS→精确模型数与分解统计",
+  "distinct_from_related_projects": [
+    "PEG 解析和 Datalog 推导不计算满足赋值的数目"
+  ],
+  "project_path": "component-count--789b--p13",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.557608+00:00",
+  "risks": "自由变量；分解后变量遗漏",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

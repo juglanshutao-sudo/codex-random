@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P06",
+  "project_id": "20261201-789b5e3a-P06",
+  "title": "grid-probate",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-789b5e3a-P06/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1063,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "文字谜编辑核验跨软件交换的 .puz 文件",
+  "main_user_action": "文字谜编辑核验跨软件交换的 .puz 文件",
+  "core_mechanism": "按原文件字节计算多类校验和、给黑白格编号并将提示关联到交叉槽",
+  "inputs_outputs": "Across Lite 文件→校验诊断和提示地图",
+  "distinct_from_related_projects": [
+    "已有 cross-slot 由词库求解，本项目验证交换格式"
+  ],
+  "project_path": "grid-probate--789b--p06",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.556803+00:00",
+  "risks": "NUL 字段边界；掩码校验和",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}

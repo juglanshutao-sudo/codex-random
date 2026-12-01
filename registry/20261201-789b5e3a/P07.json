@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-789b5e3a",
+  "slot": "P07",
+  "project_id": "20261201-789b5e3a-P07",
+  "title": "glyph-relay",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-789b5e3a-P07/1",
+  "transaction_id": "6155a263bfc64afc826ba6e779114ec9",
+  "attempt_id": "6155a263bfc64afc826ba6e779114ec9",
+  "claim_sequence": 1064,
+  "based_on_coordination_commit": "32f59bb7013b6a5c58a40e9a92b2f12bebce7697",
+  "purpose": "排字者给多语文本选择实际可用的备用字体",
+  "main_user_action": "排字者给多语文本选择实际可用的备用字体",
+  "core_mechanism": "读取 cmap 后按字簇约束分配字体并合并连续运行",
+  "inputs_outputs": "字体与文本→字体区段与缺字清单",
+  "distinct_from_related_projects": [
+    "与纸张拼版及印刷制版工具的核心输入和输出不同"
+  ],
+  "project_path": "glyph-relay--789b--p07",
+  "work_branch": "lab/20261201-789b5e3a",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:49.556926+00:00",
+  "risks": "组合字符；字体不覆盖的报告",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证与端到端实现"
+}
