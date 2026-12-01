@@ -10,7 +10,7 @@
   "purpose": "利用绕柱和绳长约束完成五座仓库的原创推箱谜题",
   "core_mechanism": "按路径历史维护锚定绳，空方格可收紧，绕柱会保留绳长，验证求解以全路径为状态",
   "version": "V3",
-  "status": "in_review",
+  "status": "独立评审通过，工作分支",
   "run": "python -m http.server 8091 --bind 127.0.0.1",
   "demo": "evidence/desktop.png",
   "evidence": [
@@ -22,5 +22,6 @@
     "evidence/v2-red.txt",
     "evidence/v3-core.txt"
   ],
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "verified_revision": "a91004a9"
 }
