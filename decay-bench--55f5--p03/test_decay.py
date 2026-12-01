@@ -1,0 +1,66 @@
+import json
+import math
+import subprocess
+import sys
+import tempfile
+import unittest
+import wave
+from pathlib import Path
+
+from decay import estimate, read_wav
+from study import RATE, measurement, write_example
+
+
+class DecayTests(unittest.TestCase):
+    def test_exact_geometric_envelope(self):
+        rt = 0.8
+        data = [10 ** (-3 * i / (rt * RATE)) for i in range(2 * RATE)]
+        self.assertAlmostEqual(estimate(data, RATE)["baseline"]["t20_s"], rt, places=8)
+
+    def test_noisy_recovery_and_scale_invariance(self):
+        data = measurement(0.7, 35, 105)
+        first = estimate(data, RATE)
+        scaled = estimate([-1e-12 * x for x in data], RATE)
+        self.assertLess(abs(first["compensated"]["t20_s"] - 0.7), 0.06)
+        self.assertGreater(first["baseline"]["t20_s"], 1.0)
+        for key in first:
+            self.assertAlmostEqual(first[key]["t20_s"], scaled[key]["t20_s"])
+
+    def test_hard_inputs(self):
+        self.assertEqual(estimate([0.0] * 100, RATE)["baseline"]["reason"], "zero_energy")
+        for samples, rate in [([], RATE), ([1, math.nan], RATE), ([1], 0)]:
+            with self.assertRaises(ValueError):
+                estimate(samples, rate)
+        result = estimate(measurement(0.7, 42, 101, kind="changing_noise"), RATE)
+        self.assertEqual(result["compensated"]["reason"], "nonstationary_tail")
+
+    def test_channels_and_integer_widths(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "stereo.wav"
+            for width in (1, 2, 3, 4):
+                half = 2 ** (8 * width - 1)
+                values = (-half, 0, 0, half // 2)  # L0, R0, L1, R1
+                with wave.open(str(path), "wb") as wav:
+                    wav.setparams((2, width, RATE, 2, "NONE", "uncompressed"))
+                    wav.writeframes(b"".join((v + (128 if width == 1 else 0)).to_bytes(
+                        width, "little", signed=width > 1) for v in values))
+                self.assertEqual(read_wav(path, 1), ([-1.0, 0.0], RATE))
+                self.assertEqual(read_wav(path, 2), ([0.0, 0.5], RATE))
+                with self.assertRaises(ValueError):
+                    read_wav(path, 3)
+
+    def test_cli_reports_wav_and_rejects_damaged_header(self):
+        cli = Path(__file__).with_name("decay.py")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "example.wav"
+            write_example(path)
+            run = subprocess.run([sys.executable, cli, path], capture_output=True, check=True)
+            self.assertEqual(json.loads(run.stdout)["compensated"]["status"], "ok")
+            path.write_bytes(b"bogus")
+            run = subprocess.run([sys.executable, cli, path], capture_output=True)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn(b"input error", run.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

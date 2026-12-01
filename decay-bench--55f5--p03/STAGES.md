@@ -1,0 +1,6 @@
+# Stage record
+
+| Stage | Goal and change | Verification and observation | Remaining question |
+| --- | --- | --- | --- |
+| V0 · executable feasibility | Does a geometric residual exactly compensate the integration endpoint when slope and floor are known? Implemented an analytic probe with an uncorrected control. | CPython 3.12.14, Linux, owner ran `python v0_probe.py`. At the −25 dB sample full-record energy bias was +190.73%, and corrected energy matched the analytic sum to printed precision. [Output](evidence/v0.json) | An oracle does not estimate its parameters. |
+| V1 · end-to-end research tool | Implemented parameter estimation, multi-depth and multichannel PCM input, paired grid, adverse inputs, per-fit diagnostics and CLI. Added analytical and WAV tests. | `python study.py /tmp/decaybench-reproduction`, `python -m unittest -v`, `python decay.py evidence/v1/example.wav`. All 72 grid rows retained, 48/48 qualifying paired rows and 99.14% relative reduction in paired median absolute relative error. All five test methods passed. [Tests](evidence/v1/tests.txt) · [Summary](evidence/v1/summary.json) | The two-slope simulation returns an apparently strong linear fit. External room accuracy remains unmeasured. Awaiting independent problem, implementation and counterexample reviews. |

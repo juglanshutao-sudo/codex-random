@@ -1,0 +1,16 @@
+{
+  "name": "DecayBench",
+  "slot": "P03",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P03",
+  "category": "F",
+  "summary": "从房间脉冲响应估计宽带 T20；用配对模拟检验尾噪补偿与原始反向积分。",
+  "mechanism": "Schroeder energy regression versus tail-noise subtraction, intersection truncation and exponential residual integration",
+  "entry": "README.md",
+  "run": "python decay.py evidence/v1/example.wav",
+  "owner": "P03",
+  "status": "under_review",
+  "version": "V1",
+  "evidence": ["DESIGN.md", "STAGES.md", "evidence/v0.json", "evidence/v1/grid.csv", "evidence/v1/adverse.csv", "evidence/v1/summary.json", "evidence/v1/wav-result.json", "evidence/v1/tests.txt"],
+  "facts": {"language": "Python", "runtime": "stdlib", "fixed_grid_cases": 72, "primary_cases": 48, "adversarial_cases": 4, "primary_candidate_coverage": 1, "hypothesis": "supported within the frozen synthetic experiment"}
+}
