@@ -4,17 +4,23 @@ import argparse
 from contextlib import ExitStack
 from itertools import zip_longest
 import json
+import os
 import sys
-from certificate import Invalid, SCHEMA, record, require, verify
+from certificate import Alphabet, Invalid, ORDERED_SCHEMA, SCHEMA, record, require, verify
 from words import factor_runs, least_shift, root_length
 
 
-def issue(source, word):
-    shift = least_shift(word)
+def issue(source, word, alphabet=None, ordered=None):
+    if ordered is None:
+        ordered = alphabet.encode(word) if alphabet is not None else word
+    shift = least_shift(ordered)
     period = root_length(word)
-    return {"schema": SCHEMA, "source": source, "representative": word[shift:] + word[:shift],
+    cert = {"schema": SCHEMA, "source": source, "representative": word[shift:] + word[:shift],
             "left_shift": shift, "period": period, "exponent": len(word) // period if period else 0,
-            "orbit_size": period or 1, "primitive_root": word[:period], "factor_runs": factor_runs(word)}
+            "orbit_size": period or 1, "primitive_root": word[:period], "factor_runs": factor_runs(ordered)}
+    if alphabet is not None:
+        cert.update(schema=ORDERED_SCHEMA, alphabet=alphabet.values)
+    return cert
 
 
 def unique_object(pairs):
@@ -34,33 +40,43 @@ def read_lines(stream, label):
         yield line_no, obj
 
 
-def input_words(stream, label):
+def input_words(stream, label, alphabet=None):
     for line, source in read_lines(stream, label):
         try:
             word = record(source)
+            ordered = alphabet.encode(word) if alphabet is not None else word
         except (ValueError, RecursionError) as exc:
             raise Invalid(f"{label}:{line}: {exc}") from None
-        yield line, source, word
+        yield line, source, word, ordered
 
 
 def emit(value):
     raw = json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    sys.stdout.buffer.write(raw.encode("utf-8") + b"\n")
+    # Own the complete write: buffering a broken stream would make CPython
+    # retry it at shutdown and change the caller-visible exit status to 120.
+    pending = memoryview(raw.encode("utf-8") + b"\n")
+    while pending:
+        written = os.write(sys.stdout.fileno(), pending)
+        if not written:
+            raise OSError("zero-length stdout write")
+        pending = pending[written:]
 
 
-def groups(rows):
+def groups(rows, alphabet):
     classes = {}
-    for line, source, word in rows:
-        shift = least_shift(word)
+    for line, source, word, ordered in rows:
+        shift = least_shift(ordered)
         key = tuple(word[shift:] + word[:shift])
         if key not in classes:
             classes[key] = {"representative": list(key), "period": root_length(word), "members": []}
+            if alphabet is not None:
+                classes[key]["alphabet"] = alphabet.values
         classes[key]["members"].append({"line": line, "id": source["id"], "left_shift": shift})
     for entry in classes.values():
         emit(entry)
 
 
-def verify_stream(stream, label, originals):
+def verify_stream(stream, label, originals, alphabet):
     certificates = read_lines(stream, label)
     count = 0
     if originals is None:
@@ -71,14 +87,17 @@ def verify_stream(stream, label, originals):
         require(row is not None, f"{label}: missing certificate at row {count + 1}")
         line, cert = row
         try:
-            verify(cert)
+            verify(cert, alphabet)
             if originals is not None:
                 require(original is not None and original[1] == cert["source"],
                         "certificate differs from original input row")
         except (ValueError, RecursionError) as exc:
             raise Invalid(f"{label}:{line}: {exc}") from None
         count += 1
-    emit({"verified": count, "source_checked": originals is not None})
+    summary = {"verified": count, "source_checked": originals is not None}
+    if alphabet is not None:
+        summary["alphabet_checked"] = True
+    emit(summary)
 
 
 def main():
@@ -89,6 +108,7 @@ def main():
                             ("verify", "validate certificates and optionally bind to original input")):
         part = commands.add_parser(name, help=help_text)
         part.add_argument("file", nargs="?", default="-", help="UTF-8 JSONL path or - for stdin")
+        part.add_argument("--alphabet", metavar="JSON", help="JSON file listing symbols from least to greatest")
         if name == "verify":
             part.add_argument("--source", help="original input JSONL, checked row for row")
     args = parser.parse_args()
@@ -97,19 +117,25 @@ def main():
             def open_input(path):
                 return sys.stdin.buffer if path == "-" else stack.enter_context(open(path, "rb"))
 
+            alphabet = None
+            if args.alphabet is not None:
+                try:
+                    with open(args.alphabet, encoding="utf-8") as order_file:
+                        alphabet = Alphabet(json.load(order_file))
+                except ValueError as exc:
+                    raise Invalid(f"{args.alphabet}: {exc}") from None
             stream = open_input(args.file)
             if args.command == "verify":
                 originals = None
                 if args.source is not None:
                     require((args.source, args.file) != ("-", "-"), "only one input may use stdin")
                     originals = input_words(open_input(args.source), args.source)
-                verify_stream(stream, args.file, originals)
+                verify_stream(stream, args.file, originals, alphabet)
             elif args.command == "group":
-                groups(input_words(stream, args.file))
+                groups(input_words(stream, args.file, alphabet), alphabet)
             else:
-                for _, source, word in input_words(stream, args.file):
-                    emit(issue(source, word))
-        sys.stdout.buffer.flush()
+                for _, source, word, ordered in input_words(stream, args.file, alphabet):
+                    emit(issue(source, word, alphabet, ordered))
         return 0
     except BrokenPipeError:
         return 1

@@ -1,5 +1,6 @@
 """Check the mathematics of a certificate without invoking the issuing algorithms."""
 SCHEMA = "necklace-lex/certificate-1"
+ORDERED_SCHEMA = "necklace-lex/certificate-2"
 
 
 class Invalid(ValueError):
@@ -18,6 +19,22 @@ def symbols(word):
         require(isinstance(s, str) and s != "", "symbols must be nonempty strings")
         s.encode("utf-8")
     return result
+
+
+class Alphabet:
+    """An explicit smallest-to-largest order of complete symbol strings."""
+
+    def __init__(self, values):
+        require(type(values) is list, "alphabet must be a JSON array")
+        self.values = symbols(values)
+        self.ranks = {s: i for i, s in enumerate(self.values)}
+        require(len(self.ranks) == len(self.values), "duplicate symbol in alphabet")
+
+    def encode(self, word):
+        try:
+            return [self.ranks[s] for s in word]
+        except KeyError as exc:
+            raise Invalid(f"symbol outside alphabet: {exc.args[0]!r}") from None
 
 
 def record(value):
@@ -45,12 +62,19 @@ def is_lyndon(word):
     return True
 
 
-def verify(cert):
+def verify(cert, expected_alphabet=None):
     fields = {"schema", "source", "representative", "left_shift", "period", "exponent",
               "orbit_size", "primitive_root", "factor_runs"}
-    require(type(cert) is dict and set(cert) == fields, "unexpected certificate fields")
-    require(cert["schema"] == SCHEMA, "unsupported certificate schema")
+    require(type(cert) is dict, "certificate must be an object")
+    schema = cert.get("schema")
+    require(schema in (SCHEMA, ORDERED_SCHEMA), "unsupported certificate schema")
+    if schema == ORDERED_SCHEMA:
+        fields.add("alphabet")
+    require(set(cert) == fields, "unexpected certificate fields")
     word = record(cert["source"])
+    if expected_alphabet is not None:
+        require(cert.get("alphabet") == expected_alphabet.values, "certificate alphabet differs from expected order")
+    ordered = Alphabet(cert["alphabet"]).encode(word) if schema == ORDERED_SCHEMA else word
     size = len(word)
     for field in ("left_shift", "period", "exponent", "orbit_size"):
         require(type(cert[field]) is int, f"{field} must be an integer")
@@ -70,7 +94,8 @@ def verify(cert):
         # A power of a Lyndon word is least in its rotation orbit. A Lyndon
         # word is primitive, which also certifies true period and earliest tie.
         root = rep[:period]
-        require(is_lyndon(root), "canonical root fails strict Lyndon suffix inequalities")
+        canonical_ordered = ordered[shift:] + ordered[:shift]
+        require(is_lyndon(canonical_ordered[:period]), "canonical root fails strict Lyndon suffix inequalities")
         require(all(rep[i] == root[i % period] for i in range(period, size)),
                 "representative is not a power of its claimed canonical root")
     runs = cert["factor_runs"]
@@ -82,10 +107,10 @@ def verify(cert):
         width, count = item
         end = start + width * count
         require(end <= size, "factor run exceeds source")
-        piece = word[start:start + width]
+        piece = ordered[start:start + width]
         require(is_lyndon(piece), "factor is not Lyndon")
         require(previous is None or previous > piece, "factors must descend between runs")
-        require(all(word[i] == piece[(i - start) % width] for i in range(start + width, end)),
+        require(all(ordered[i] == piece[(i - start) % width] for i in range(start + width, end)),
                 "factor run repetitions disagree")
         start, previous = end, piece
     require(start == size, "factorization leaves uncovered symbols")

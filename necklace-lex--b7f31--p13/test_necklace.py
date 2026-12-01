@@ -1,10 +1,12 @@
 from itertools import permutations, product
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import unittest
-from certificate import Invalid, is_lyndon, record, verify
+from certificate import Alphabet, Invalid, is_lyndon, record, verify
+from check_core import factor_partitions
 from necklace import issue
 from words import factor_runs, least_shift, root_length
 
@@ -60,6 +62,27 @@ class Algebra(unittest.TestCase):
             verify(lying)
         self.assertEqual(root_length("ababa"), 5)
 
+    def test_custom_order_against_offline_definitions(self):
+        tokens = ("雨", "x y", "🌀")
+        for order in permutations(tokens):
+            alphabet = Alphabet(list(order))
+            for size in range(5):
+                for raw in product(tokens, repeat=size):
+                    src = {"id": "multi", "word": list(raw)}
+                    cert = issue(src, record(src), alphabet)
+                    verify(cert, alphabet)
+                    ranked = tuple(order.index(s) for s in raw)
+                    candidates = [ranked[i:] + ranked[:i] for i in range(size)] or [()]
+                    self.assertEqual(cert["left_shift"], candidates.index(min(candidates)))
+                    pieces, pos = [], 0
+                    for width, count in cert["factor_runs"]:
+                        pieces.extend([ranked[pos:pos + width]] * count)
+                        pos += width * count
+                    self.assertEqual(list(factor_partitions(ranked)), [pieces])
+        for values in (["a", "a"], "abc", None, ["a", 7], [""]):
+            with self.assertRaises(Invalid):
+                Alphabet(values)
+
     def test_large_almost_periodic_and_long_run(self):
         for word, expected in (("a" * 100000 + "ba", 100001),
                                ("xy" * 50000, 0), ("雨" * 120000, 0)):
@@ -101,6 +124,51 @@ class FileWorkflow(unittest.TestCase):
         got = cli("group", data="\n".join(map(json.dumps, records)).encode())
         groups = list(map(json.loads, got.stdout.splitlines()))
         self.assertEqual([[m["line"] for m in g["members"]] for g in groups], [[1, 3], [2], [4], [5]])
+
+    @unittest.skipUnless(os.name == "posix", "requires a POSIX pipe")
+    def test_write_failure_exit_status(self):
+        cmd = [sys.executable, "-B", str(ROOT / "necklace.py"), "analyze",
+               str(ROOT / "examples/observations.jsonl")]
+        reader, writer = os.pipe()
+        os.close(reader)
+        with os.fdopen(writer, "wb", buffering=0) as stream:
+            broken = subprocess.run(cmd, stdout=stream, stderr=subprocess.PIPE)
+        self.assertEqual((broken.returncode, broken.stderr), (1, b""))
+        if Path("/dev/full").exists():
+            with open("/dev/full", "wb", buffering=0) as stream:
+                full = subprocess.run(cmd, stdout=stream, stderr=subprocess.PIPE)
+            self.assertEqual(full.returncode, 1)
+            self.assertNotIn(b"Exception ignored", full.stderr)
+
+    def test_explicit_order_end_to_end_and_tampering(self):
+        base = ROOT / "examples"
+        order = base / "reverse-binary.json"
+        source = base / "ordered-words.jsonl"
+        made = cli("analyze", source, "--alphabet", order)
+        self.assertEqual(made.stdout, (base / "ordered-certificates.jsonl").read_bytes())
+        self.assertEqual(made.returncode, 0, made.stderr)
+        docs = list(map(json.loads, made.stdout.splitlines()))
+        self.assertEqual(docs[0]["factor_runs"], [[1, 1], [14, 1]])
+        for extra in ([], ["--alphabet", order]):
+            checked = cli("verify", "--source", source, *extra, data=made.stdout)
+            self.assertEqual(checked.returncode, 0, checked.stderr)
+        classes = cli("group", source, "--alphabet", order)
+        self.assertEqual([m["left_shift"] for m in json.loads(classes.stdout)["members"]], [1, 0])
+        docs[0]["alphabet"].reverse()
+        for extra in ([], ["--alphabet", order]):
+            bad = cli("verify", *extra, data=json.dumps(docs[0]).encode())
+            self.assertEqual(bad.returncode, 1)
+        unknown = cli("group", "--alphabet", order, data=b'{"id":"x","word":"q"}')
+        self.assertIn(b"-:1: symbol outside alphabet", unknown.stderr)
+        empty_order = Alphabet([])
+        verify(issue({"id": "e", "word": ""}, [], empty_order), empty_order)
+        with self.assertRaises(Invalid):
+            verify(analyze(""), empty_order)
+        # An equally valid but different order on unused symbols needs an external binding.
+        cert = issue({"id": "x", "word": "a"}, ["a"], Alphabet(["a", "b"]))
+        verify(cert, Alphabet(["a", "b"]))
+        with self.assertRaisesRegex(Invalid, "expected order"):
+            verify(cert, Alphabet(["b", "a"]))
 
     def test_bad_rows_and_locations(self):
         good = b'{"id":"ok","word":[]}\n'

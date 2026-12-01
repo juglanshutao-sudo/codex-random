@@ -8,12 +8,13 @@
   "owner": "/root/p13",
   "purpose": "符号动力系统学习者归并环词的旋转等价类",
   "mechanism": "双候选最小循环移位、原根整除周期、Lyndon 因子与独立后缀验算",
-  "version": "V1",
-  "status": "ready_for_independent_review",
+  "version": "V3",
+  "status": "ready_for_final_independent_retest",
   "commands": {
     "demo": "python3 -B necklace.py group examples/observations.jsonl",
     "test": "python3 -B -m unittest -v",
     "oracle": "python3 -B check_core.py",
-    "verify": "python3 -B necklace.py verify examples/certificates.jsonl --source examples/observations.jsonl"
+    "verify": "python3 -B necklace.py verify examples/certificates.jsonl --source examples/observations.jsonl",
+    "ordered_demo": "python3 -B necklace.py verify examples/ordered-certificates.jsonl --source examples/ordered-words.jsonl --alphabet examples/reverse-binary.json"
   }
 }
