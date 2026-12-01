@@ -5,9 +5,9 @@
   "category": "F",
   "core_mechanism": "BFS距离闭包和最近邻、2-opt与Held-Karp精确解的配对评估",
   "run": "python aisle.py evidence/experiment/worst-order.json",
-  "demo": "evidence/experiment/worst-order.json",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "demo": "evidence/detours.json",
+  "version": "V3",
+  "status": "pending independent retest",
   "owner": "/root/p04",
   "claim_sequence": 917,
   "registration_commit": "f316340",
@@ -15,5 +15,6 @@
   "source_evidence": "registration.md",
   "raw_results": "evidence/experiment/raw.jsonl",
   "reproduce": "python experiment.py reproduced",
-  "test": "python -m unittest -v"
+  "test": "python -m unittest -v",
+  "review": "docs/review-method.md"
 }
