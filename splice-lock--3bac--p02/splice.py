@@ -5,6 +5,8 @@ from fractions import Fraction
 from itertools import accumulate
 from pathlib import Path
 
+from law import law_report
+
 
 class Code:
     def __init__(self, words):
@@ -98,18 +100,24 @@ def main():
     p = ops.add_parser("trace", help="compare boundaries after one chosen deletion")
     p.add_argument("channel")
     p.add_argument("case", help="JSON object containing message, drop and horizon")
+    p = ops.add_parser("law", help="compute the exact finite-horizon tail under iid typical-bit sampling")
+    p.add_argument("channel")
+    p.add_argument("--horizon", type=int, default=12)
     args = parser.parse_args()
     try:
         weights, books = channel(read(args.channel))
-        case = read(args.case)
-        if not isinstance(case, dict) or not {"message","drop","horizon"} <= case.keys():
-            raise ValueError("case must contain message, drop and horizon")
-        book = next(iter(books.values()))
-        rate = Fraction(sum(w * len(book.words[s]) for s, w in weights.items()), sum(weights.values()))
-        result = {"bits_per_symbol": str(rate), "books": {
-            name: trace(b, case["message"], case["drop"], case["horizon"])
-            for name, b in books.items()
-        }}
+        if args.command == "law":
+            result = law_report(weights, books, args.horizon)
+        else:
+            case = read(args.case)
+            if not isinstance(case, dict) or not {"message","drop","horizon"} <= case.keys():
+                raise ValueError("case must contain message, drop and horizon")
+            book = next(iter(books.values()))
+            rate = Fraction(sum(w * len(book.words[s]) for s, w in weights.items()), sum(weights.values()))
+            result = {"bits_per_symbol": str(rate), "books": {
+                name: trace(b, case["message"], case["drop"], case["horizon"])
+                for name, b in books.items()
+            }}
         print(json.dumps(result, indent=2))
     except (ValueError, OSError) as err:
         parser.exit(2, f"splice: {err}\n")

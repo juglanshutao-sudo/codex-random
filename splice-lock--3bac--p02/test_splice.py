@@ -41,3 +41,36 @@ class Cases(unittest.TestCase):
             channel({"weights": {"A": 1, "B": 2, "C": 1, "D": 2},
                      "books": {"x": dict(A="00", B="01", C="10", D="11"),
                                "y": dict(A="00", C="01", B="10", D="11")}})
+
+
+class LawTests(unittest.TestCase):
+    def test_enumerated_weighted_paths(self):
+        from fractions import Fraction
+        from itertools import product
+        from math import prod
+        from law import exact_survival
+        weights = dict(A=6, B=3, C=2, D=1)
+        horizon = 4
+        for words in [dict(A="0", B="10", C="110", D="111"),
+                      dict(A="0", B="11", C="100", D="101")]:
+            unresolved = [0] * (horizon + 1)
+            total = 0
+            # Four following symbols always provide at least four surviving bits.
+            for original, word in words.items():
+                for d in range(len(word)):
+                    for follow in product(weights, repeat=horizon):
+                        mass = weights[original] * prod(weights[s] for s in follow)
+                        lag = oracle_delay(words, (original,) + follow, d, horizon)
+                        total += mass
+                        for t in range(horizon + 1):
+                            if lag is None or lag > t:
+                                unresolved[t] += mass
+            self.assertEqual(exact_survival(words, weights, horizon),
+                             [Fraction(count, total) for count in unresolved])
+
+    def test_fixed_width_law(self):
+        from law import exact_survival
+        words = dict(A="00", B="01", C="10", D="11")
+        self.assertEqual(exact_survival(words, dict.fromkeys(words, 1), 15), [1] * 16)
+        words = dict(A="1", B="0")
+        self.assertEqual(exact_survival(words, dict.fromkeys(words, 1), 0), [0])

@@ -43,6 +43,12 @@ Each row covers 64 complete paired traces of 320 offered requests. Here Δ is th
 
 The [prospective protocol](PROTOCOL.md) specifies the decision rule, inputs and three consulted reference works. The [per-seed results](evidence/panel/pairs.csv), [strata](evidence/panel/strata.csv) and [complete offered lifetimes](evidence/panel/traces.csv.gz) reproduce the decision. The trace archive has two leading fields, family and seed, followed by the four input fields. To select a single panel input, run the generator with its family and seed.
 
+## Measured library trace and conformance
+
+The [zlib transfer experiment](native/README.md) captures 240 actual internal allocations while 48 compression streams roundtrip their data. On the captured schedule both policies had zero fragmentation rejections at all three budgets. At 75% of observed peak requested bytes each also rejected 17 requests for lack of capacity. The measured schedule is outside the fixed hypothesis.
+
+Run `python3 -B audit.py evidence/panel` to compare 491,520 event tuples against the occupied-cell oracle and reconstruct all 384 pairs from archived offered lifetimes. See the [iteration record](ITERATIONS.md) for the V0 hand check, complete study and transfer case.
+
 ## Scope and provenance
 
 Freefield isolates a placement decision relevant to allocator researchers, educators and trace authors. The tests include a separately represented occupied-cell oracle, hand-derived reversals, tie rules, malformed CSV and full drain. Hole scans take linear time in the number of free intervals per event. Timings of this simulator cannot estimate allocator throughput. Capacity and fragmentation labels describe the particular request's pre-state. The exposed traces are open-loop. Feedback, alignment, object headers, multiple arenas, concurrent calls, growing heaps, compaction and allocator-local bins fall outside the model.
