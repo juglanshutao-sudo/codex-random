@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P01",
+  "slot": "P01",
+  "name": "SumLedger",
+  "path": "sumledger--fe49a5ab--p01",
+  "category": "F",
+  "owner": "/root/p01",
+  "core_mechanism": "顺序、配对与补偿求和对照精确二进有理数真值，区分问题条件数与舍入误差",
+  "user_action": "数值分析人员核验浮点求和的排列敏感性",
+  "summary": "浮点求和在同一个五项向量的全部 120 种排列上可以产生不同结果。",
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "python -B sumledger.py inspect nested",
+  "demo": "evidence/nested-trace.txt",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "4cab8ce4361b17493b6dbfef90cefcccdc7b7448",
+  "verification_command": "python -B -m unittest -q",
+  "exploratory": true
+}

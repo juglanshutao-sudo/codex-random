@@ -7,11 +7,34 @@
   "category": "C",
   "owner": "/root/p12",
   "purpose": "邮件档案编辑者从本地 mbox 恢复会话与原件映射",
-  "operations": ["打开本地档案", "追溯缺信或冲突边", "导出树或 JSON"],
+  "operations": [
+    "打开本地档案",
+    "追溯缺信或冲突边",
+    "导出树或 JSON"
+  ],
   "mechanism": "直接父项优先的祖先关系归并、并查集环检查与源字节偏移",
   "form": "Python 标准库 CLI",
-  "keywords": ["mbox", "邮件归档", "References", "RFC 5256"],
-  "status": "review_pending",
-  "version": "V1",
-  "evidence": ["evidence/v0.txt", "evidence/demo.txt", "evidence/demo.json", "evidence/public-archive.md"]
+  "keywords": [
+    "mbox",
+    "邮件归档",
+    "References",
+    "RFC 5256"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/demo.txt",
+    "evidence/demo.json",
+    "evidence/public-archive.md"
+  ],
+  "core_mechanism": "用 Message-ID、References 和 In-Reply-To 构造显式缺失节点的会话森林并处理环和重复",
+  "user_action": "邮件档案编辑者从本地邮件集合恢复会话脉络",
+  "summary": "从任意会话节点追到原件字节偏移，区别直接声明、推断父项与冲突。",
+  "run": "python -B replygrove.py examples/field-notes.mbox",
+  "demo": "evidence/ancestry.txt",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "967e81bcea29d3ae24ed6632dd6e9a9be53537b6",
+  "verification_command": "python -B -m unittest -q",
+  "exploratory": false
 }

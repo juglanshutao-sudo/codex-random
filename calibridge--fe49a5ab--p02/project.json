@@ -4,7 +4,7 @@
   "slot": "P02",
   "name": "Calibridge",
   "path": "calibridge--fe49a5ab--p02",
-  "category": "E/F",
+  "category": "F",
   "owner": "/root/p02",
   "purpose": "二元预测概率在有限校准样本与分布漂移下的受控实验",
   "operations": [
@@ -20,7 +20,7 @@
     "distribution shift",
     "Brier score"
   ],
-  "status": "independent_recheck_pending",
+  "status": "独立复验通过",
   "version": "V3",
   "evidence": [
     "evidence/demo.txt",
@@ -33,7 +33,15 @@
     "evidence/decomposition.png"
   ],
   "iterations": "docs/iterations.md",
-  "run": "python calibridge.py run --out results",
+  "run": "python -B calibridge.py run --out results",
   "references": "docs/sources.md",
-  "entry": "README.md"
+  "entry": "README.md",
+  "core_mechanism": "保序回归、分箱与恒等预测在分布变化下的独立留出实验",
+  "user_action": "模型评估者比较有限校准样本下的概率解释",
+  "summary": "在额外 64 个种子的稳定条件下，保序校准使 Brier 差值均值降低约 0.01148。",
+  "demo": "evidence/decomposition.png",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "2e5dec9c1106821b6a24106ce6604bc433942902",
+  "verification_command": "python -B -m unittest discover -s tests -q",
+  "exploratory": true
 }

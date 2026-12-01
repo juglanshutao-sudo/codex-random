@@ -24,7 +24,7 @@
     "BLANK"
   ],
   "version": "V3",
-  "status": "independent_recheck_pending",
+  "status": "独立复验通过",
   "entrypoint": "python hduatlas.py --help",
   "tests": "python -m unittest discover -s tests -v",
   "evidence": [
@@ -38,5 +38,14 @@
     "evidence/aperture-stamp.fits",
     "evidence/v3-stamp.txt",
     "evidence/v3-tests.txt"
-  ]
+  ],
+  "core_mechanism": "以 2880 字节边界遍历 HDU，解析 image 数值缩放、缺失值和二维 cutout",
+  "user_action": "观测档案人员检查科学相机的多扩展 FITS 图像",
+  "summary": "从 Kepler 孔径图导出的 4×3 FITS 窗口可用 CFITSIO 复开，逐个像素核对。",
+  "run": "python -B hduatlas.py --help",
+  "demo": "evidence/aperture-stamp.fits",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "539b5b32db84318ae4fe6e90efcaf42916681f10",
+  "verification_command": "python -B -m unittest discover -s tests -q",
+  "exploratory": false
 }

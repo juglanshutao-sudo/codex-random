@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P05",
+  "slot": "P05",
+  "name": "CuePair",
+  "path": "cuepair--fe49a5ab--p05",
+  "category": "C",
+  "owner": "/root/p05",
+  "core_mechanism": "按时间证据以单调动态规划对齐不同拆句，允许多对一、一对多或缺句，保留疑难组",
+  "user_action": "双语字幕校订者对照两个已上时轴的语言版本",
+  "summary": "同片 NASA 字幕有 113 对时间匹配；另一个配音版本的 29 组全部保留供复核。",
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "python -B cuepair.py --help",
+  "demo": "examples/porch-transcript.txt",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "84e99e6626a7a406552874def0314dda57a1e706",
+  "verification_command": "python -B -m unittest -q",
+  "exploratory": false
+}
