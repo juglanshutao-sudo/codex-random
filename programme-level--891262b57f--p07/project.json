@@ -11,9 +11,16 @@
   "core_mechanism": "读取实际音频，按声明的响度与峰值规范逐项判定",
   "inputs_outputs": "音频文件以及交付目标 → 逐文件测量结果和异常清单",
   "owner": "/root/p07",
-  "status": "已登记",
+  "status": "V1 实现，待独立评审",
   "exploration": false,
   "demand_evidence_required": true,
   "claim_event_id": "20261201-891262b57f/P07/1",
-  "claim_sequence": 151
+  "claim_sequence": 151,
+  "version": "1.0",
+  "entry": "ledger.py",
+  "evidence": [
+    "evidence/v0-crosscheck.json",
+    "evidence/v1-handoff/ledger.json"
+  ],
+  "review_status": "pending"
 }
