@@ -1,0 +1,256 @@
+"""Inspect local FITS HDUs and export physical pixel values in FITS image coordinates."""
+import argparse
+import csv
+import json
+import math
+import os
+import re
+import struct
+import sys
+from dataclasses import dataclass
+from decimal import Decimal, DecimalException, localcontext
+
+BLOCK = 2880
+FORMATS = {8: "B", 16: "h", 32: "i", 64: "q", -32: "f", -64: "d"}
+FIELDS = {"SIMPLE", "XTENSION", "BITPIX", "NAXIS", "PCOUNT", "GCOUNT", "GROUPS",
+          "EXTNAME", "BUNIT", "BSCALE", "BZERO", "BLANK", "ZIMAGE"}
+
+
+class FitsError(ValueError):
+    pass
+
+
+def padded(size):
+    return (size + BLOCK - 1) // BLOCK * BLOCK
+
+
+def card_value(field, key):
+    field = field.lstrip()
+    if field.startswith("'"):
+        match = re.match(r"'((?:''|[^'])*)'\s*(?:/.*)?$", field)
+        if not match:
+            raise FitsError(f"invalid quoted {key} value")
+        return match[1].replace("''", "'").rstrip()
+    token = field.partition("/")[0].strip()
+    if token in ("T", "F"):
+        return token == "T"
+    if re.fullmatch(r"[+-]?\d+", token):
+        return int(token)
+    if re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[ED][+-]?\d+)?", token):
+        return Decimal(token.replace("D", "E"))
+    raise FitsError(f"invalid {key} value {token!r}")
+
+
+def header(f, index):
+    fields = {}
+    first = True
+    while True:
+        block = f.read(BLOCK)
+        if len(block) != BLOCK:
+            raise FitsError(f"HDU {index}: incomplete header block or missing END")
+        for pos in range(0, BLOCK, 80):
+            try:
+                card = block[pos:pos+80].decode("ascii")
+            except UnicodeDecodeError as exc:
+                raise FitsError(f"HDU {index}: non-ASCII header at byte {f.tell()-BLOCK+pos}") from exc
+            if first:
+                expected = "SIMPLE" if index == 0 else "XTENSION"
+                if card[:10] != f"{expected:<8}= ":
+                    raise FitsError(f"HDU {index}: expected {expected} at byte {f.tell()-BLOCK}")
+                first = False
+            key = card[:8].rstrip()
+            if key == "END":
+                if card[8:].strip() or block[pos+80:].strip(b" "):
+                    raise FitsError(f"HDU {index}: invalid END or header padding")
+                return fields
+            if key in FIELDS or re.fullmatch(r"NAXIS\d+", key):
+                if key in fields or card[8:10] != "= ":
+                    raise FitsError(f"HDU {index}: duplicate or malformed {key}")
+                fields[key] = card_value(card[10:], key)
+
+
+def integer(fields, key, default=None):
+    value = fields.get(key, default)
+    if type(value) is not int:
+        raise FitsError(f"{key} must be an integer")
+    return value
+
+
+@dataclass
+class HDU:
+    index: int
+    kind: str
+    name: str
+    axes: tuple
+    bits: int
+    start: int
+    data: int
+    size: int
+    fields: dict
+
+    def summary(self):
+        return {"index": self.index, "kind": self.kind, "name": self.name,
+                "axes": self.axes, "bitpix": self.bits, "header_byte": self.start,
+                "data_byte": self.data, "data_bytes": self.size,
+                "unit": self.fields.get("BUNIT", ""),
+                "bscale": str(self.fields.get("BSCALE", 1)),
+                "bzero": str(self.fields.get("BZERO", 0)), "blank": self.fields.get("BLANK")}
+
+
+def walk(f):
+    f.seek(0, os.SEEK_END)
+    end = f.tell()
+    if end == 0:
+        raise FitsError("empty file")
+    f.seek(0)
+    hdus = []
+    while f.tell() < end:
+        index, start = len(hdus), f.tell()
+        fields = header(f, index)
+        kind = fields.get("XTENSION", "PRIMARY")
+        if index == 0 and fields.get("SIMPLE") is not True:
+            raise FitsError("SIMPLE must be true")
+        if not isinstance(kind, str) or not kind:
+            raise FitsError(f"HDU {index}: invalid extension type")
+        bits = integer(fields, "BITPIX")
+        rank = integer(fields, "NAXIS")
+        if bits not in FORMATS or not 0 <= rank <= 999:
+            raise FitsError(f"HDU {index}: unsupported BITPIX or NAXIS")
+        axes = tuple(integer(fields, f"NAXIS{i+1}") for i in range(rank))
+        pcount = integer(fields, "PCOUNT", 0 if index == 0 else None)
+        gcount = integer(fields, "GCOUNT", 1 if index == 0 else None)
+        if any(n < 0 for n in axes) or pcount < 0 or gcount < 1:
+            raise FitsError(f"HDU {index}: invalid axes, PCOUNT or GCOUNT")
+        groups = fields.get("GROUPS", False)
+        if type(groups) is not bool:
+            raise FitsError(f"HDU {index}: GROUPS must be logical")
+        if groups:
+            if index or rank < 2 or axes[0] != 0:
+                raise FitsError("invalid random-groups primary array")
+            kind = "GROUPS"
+        if kind in ("PRIMARY", "IMAGE") and (pcount or gcount != 1):
+            raise FitsError(f"HDU {index}: invalid image parameter counts")
+        if kind in ("BINTABLE", "TABLE") and (rank != 2 or bits != 8 or gcount != 1):
+            raise FitsError(f"HDU {index}: invalid table structure")
+        if kind == "BINTABLE" and fields.get("ZIMAGE") is True:
+            kind = "COMPRESSED_IMAGE"
+        name = fields.get("EXTNAME", "PRIMARY" if index == 0 else "")
+        if not isinstance(name, str):
+            raise FitsError(f"HDU {index}: EXTNAME must be a string")
+        if not isinstance(fields.get("BUNIT", ""), str):
+            raise FitsError(f"HDU {index}: BUNIT must be a string")
+        if "BLANK" in fields:
+            blank = integer(fields, "BLANK")
+            low, high = (0, 255) if bits == 8 else (-(1 << (abs(bits)-1)), (1 << (abs(bits)-1))-1)
+            if bits < 0 or not low <= blank <= high:
+                raise FitsError(f"HDU {index}: BLANK outside integer storage range")
+        count = math.prod(axes[1:] if groups else axes) if rank else 0
+        size = abs(bits) // 8 * gcount * (pcount + count)
+        data = f.tell()
+        following = data + padded(size)
+        if following > end:
+            raise FitsError(f"HDU {index}: incomplete payload or data padding at byte {end}")
+        hdus.append(HDU(index, kind, name, axes, bits, start, data, size, fields))
+        f.seek(following)
+    return hdus
+
+
+def select(hdus, selector):
+    if re.fullmatch(r"[0-9]+", selector):
+        i = int(selector)
+        if i < len(hdus):
+            return hdus[i]
+    else:
+        matches = [h for h in hdus if h.name.casefold() == selector.casefold()]
+        if len(matches) == 1:
+            return matches[0]
+        if len(matches) > 1:
+            raise FitsError(f"multiple HDUs named {selector!r}; select an index")
+    raise FitsError(f"no HDU {selector!r}; use inspect to list HDUs")
+
+
+def pixel_rows(f, h, x1, y1, x2, y2):
+    if h.kind not in ("IMAGE", "PRIMARY") or len(h.axes) != 2:
+        raise FitsError(f"HDU {h.index} is {h.kind} with {len(h.axes)} axes; select a 2-D image")
+    width, height = h.axes
+    if not (1 <= x1 <= x2 <= width and 1 <= y1 <= y2 <= height):
+        raise FitsError(f"window outside 1..{width} by 1..{height}, or reversed corners")
+    scale = h.fields.get("BSCALE", 1)
+    zero = h.fields.get("BZERO", 0)
+    if any(type(v) not in (Decimal, int) for v in (scale, zero)):
+        raise FitsError("BSCALE and BZERO must be numeric")
+    blank = h.fields.get("BLANK")
+    if h.bits < 0:
+        scale, zero = float(scale), float(zero)
+        if not (math.isfinite(scale) and math.isfinite(zero)):
+            raise FitsError("floating image scaling exceeds binary64 range")
+    unit = h.fields.get("BUNIT", "")
+    fmt = struct.Struct(">" + FORMATS[h.bits])
+    with localcontext() as ctx:
+        ctx.prec = 100
+        for y in range(y1, y2+1):
+            f.seek(h.data + ((y-1)*width + x1-1) * fmt.size)
+            for x in range(x1, x2+1, 4096):
+                count = min(4096, x2-x+1)
+                data = f.read(count * fmt.size)
+                if len(data) != count * fmt.size:
+                    raise FitsError(f"short pixel read at ({x},{y})")
+                for dx, (stored,) in enumerate(fmt.iter_unpack(data)):
+                    if stored == blank:
+                        value, status = "", "blank"
+                    elif h.bits < 0 and math.isnan(stored):
+                        value, status = "", "nan"
+                    else:
+                        value = stored * scale + zero
+                        status = "ok"
+                        if h.bits < 0 and not math.isfinite(value):
+                            if math.isnan(value):
+                                value, status = "", "nan"
+                            else:
+                                status = "infinite"
+                    yield h.index, x+dx, y, stored, value, status, unit
+
+
+def run(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    inspect = commands.add_parser("inspect", help="list HDUs, on-disk offsets and dimensions")
+    inspect.add_argument("file")
+    inspect.add_argument("--json", action="store_true")
+    for action, coords in (("pixel", ("x", "y")), ("cutout", ("x1", "y1", "x2", "y2"))):
+        command = commands.add_parser(action, help="export CSV in one-based image coordinates")
+        command.add_argument("file")
+        command.add_argument("hdu", help="zero-based HDU index or unique EXTNAME")
+        for coord in coords:
+            command.add_argument(coord, type=int, help="one-based inclusive FITS coordinate")
+    args = parser.parse_args(argv)
+    with open(args.file, "rb") as f:
+        hdus = walk(f)
+        if args.action == "inspect":
+            if args.json:
+                print(json.dumps([h.summary() for h in hdus], indent=2))
+            else:
+                writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+                writer.writerow(["HDU", "TYPE", "NAME", "AXES", "BITPIX", "HEADER", "DATA", "BYTES", "UNIT"])
+                for h in hdus:
+                    writer.writerow([h.index, h.kind, h.name, "x".join(map(str, h.axes)) or "-",
+                                     h.bits, h.start, h.data, h.size, h.fields.get("BUNIT", "")])
+            return
+        h = select(hdus, args.hdu)
+        window = ((args.x, args.y, args.x, args.y) if args.action == "pixel"
+                  else (args.x1, args.y1, args.x2, args.y2))
+        rows = pixel_rows(f, h, *window)
+        first = next(rows)
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(["hdu", "x", "y", "stored", "physical", "status", "unit"])
+        writer.writerow(first)
+        writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    try:
+        run()
+    except BrokenPipeError:
+        sys.exit(1)
+    except (OSError, ValueError, DecimalException) as exc:
+        sys.exit(f"hduatlas: {exc}")
