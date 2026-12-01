@@ -1,0 +1,1 @@
+{"error": "cycle", "message": "Constraints contain a directed cycle", "cycle": [{"start": "ar", "end": "as", "kind": "local", "label": "A"}, {"start": "as", "end": "br", "kind": "message", "label": "x"}, {"start": "br", "end": "bs", "kind": "local", "label": "B"}, {"start": "bs", "end": "ar", "kind": "message", "label": "y"}]}
