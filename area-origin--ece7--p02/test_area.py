@@ -39,6 +39,20 @@ class Suite(unittest.TestCase):
         self.assertEqual(probe["strip", "world_plain"]["arithmetic_delta_m2"], -16)
         self.assertEqual(probe["strip", "world_fsum"]["arithmetic_delta_m2"], 0)
 
+    def test_each_independent_rounding_stage_closes(self):
+        from study import suite_rows
+        rows = list(suite_rows())
+        phases = ["input_delta_m2", "origin_delta_m2", "determinant_delta_m2",
+                  "summation_delta_m2", "halving_delta_m2"]
+        for row in rows:
+            self.assertEqual(sum(row[k] for k in phases), row["total_delta_m2"])
+        needle = next(r for r in rows if r["shape"] == "needle" and r["offset_m"] == 0
+                      and r["direction"] == "ccw" and r["method"] == "local_fsum")
+        self.assertEqual([needle[k] for k in phases], [0, 0, Fraction(-1, 2), 0, 0])
+        strip = next(r for r in rows if r["shape"] == "strip" and r["offset_m"] == 0
+                     and r["direction"] == "ccw" and r["method"] == "world_plain")
+        self.assertEqual([strip[k] for k in phases], [0, 0, 0, -16, 0])
+
     def test_custom_decimal_and_fraction_are_preserved(self):
         from study import parse_ring
         ring = parse_ring('[[0,0],[0.1,0],[0,"1/3"]]')

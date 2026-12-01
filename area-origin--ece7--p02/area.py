@@ -37,9 +37,15 @@ def measure(points, offset):
     x0, y0 = floats[0]
     local = [(x - x0, y - y0) for x, y in floats]
     for origin, ring in (("world", floats), ("local", local)):
+        # Subtracting the chosen origin may itself round when signs differ.
+        local_exact = exact_fan([(Fraction(x), Fraction(y)) for x, y in ring])
         terms = list(edge_terms(ring))
+        if not all(isfinite(term) for term in terms):
+            raise ValueError("浮点边行列式超出有限数范围")
+        rounded_edge_area = sum(map(Fraction, terms), Fraction()) / 2
         for summation, accumulate in (("plain", left_fold), ("fsum", fsum)):
-            value = accumulate(terms) * 0.5
+            twice_area = accumulate(terms)
+            value = twice_area * 0.5
             if not isfinite(value):
                 raise ValueError("浮点边项、累加结果或面积超出有限数范围")
             result = Fraction(value)
@@ -51,6 +57,10 @@ def measure(points, offset):
                 "represented_m2": represented,
                 "returned_m2": result,
                 "input_delta_m2": represented - ideal,
+                "origin_delta_m2": local_exact - represented,
+                "determinant_delta_m2": rounded_edge_area - local_exact,
+                "summation_delta_m2": Fraction(twice_area) / 2 - rounded_edge_area,
+                "halving_delta_m2": result - Fraction(twice_area) / 2,
                 "arithmetic_delta_m2": result - represented,
                 "total_delta_m2": result - ideal,
             }

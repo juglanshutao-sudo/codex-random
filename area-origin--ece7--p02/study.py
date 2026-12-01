@@ -74,6 +74,8 @@ def report(rows):
         "| 预测 | 形状及偏移（米） | 方法 | 预期 | 实测 | 结论 |",
         "|---|---|---|---|---|---|",
     ])
+    phases = ["input_delta_m2", "origin_delta_m2", "determinant_delta_m2",
+              "summation_delta_m2", "halving_delta_m2"]
     keys = {(r["shape"], r["offset_m"], r["direction"], r["method"]): r for r in rows}
     expected = [
         (1, "unit", 2**30, 1, 1, (0, 0, 1, 1)),
@@ -96,7 +98,13 @@ def report(rows):
             lines.append(f"| {number} | {shape}，{offset} | {method} | {display(target)} "
                          f"| {display(actual)} | {verdict} |")
     lines.extend(["", "方向、偏移和方法的完整记录见同目录 rows.csv；条件与单位见 PROTOCOL.md。", ""])
-    return "\n".join(lines)
+    lines.extend(["## 精确误差账", "", "下表记录各阶段产生非零有符号误差的行数。单行可跨多列。每行各项之和均等于面积总误差。", "",
+                  "|方法|输入|局部化|边行列式|求和|除二|", "|---|---:|---:|---:|---:|---:|"])
+    for method in ("world_plain", "world_fsum", "local_plain", "local_fsum"):
+        group = [r for r in rows if r["method"] == method]
+        counts = [sum(r[column] != 0 for r in group) for column in phases]
+        lines.append("|" + "|".join([method, *map(str, counts)]) + "|")
+    return "\n".join([*lines, ""])
 
 
 def main():
