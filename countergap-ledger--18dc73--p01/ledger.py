@@ -2,6 +2,7 @@
 import argparse
 import csv
 import os
+import re
 import sys
 import tempfile
 from collections import Counter
@@ -26,6 +27,8 @@ def read_anchors(path):
         anchors = []
         for line, row in enumerate(reader, 2):
             try:
+                if any(digits[6:].strip('0') for digits in re.findall(r'[.,](\d+)', row['time'])):
+                    raise ValueError('timestamp precision exceeds the supported microsecond grid')
                 t = datetime.fromisoformat(row['time'].replace('Z', '+00:00'))
                 if t.tzinfo is None:
                     raise ValueError('include timezone offset')
@@ -84,6 +87,11 @@ def shares(total, weights, cap):
 def reconstruct(anchors, training=(), method='phase', cap=None, min_samples=3):
     if training and training[-1][0] > anchors[0][0]:
         raise ValueError('training extends past first target anchor')
+    if training:
+        last_time, last_reading = training[-1]
+        first_time, first_reading = anchors[0]
+        if first_reading < last_reading or (first_time == last_time and first_reading != last_reading):
+            raise ValueError('inconsistent cumulative readings between training and target')
     if min_samples < 1 or (cap is not None and cap < 0):
         raise ValueError('min-samples must be positive and max-per-hour nonnegative')
     profile = fit(training)

@@ -38,6 +38,19 @@ class LedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'extends past'):
             list(reconstruct(counter([1]), counter([1])))
 
+    def test_history_and_target_are_one_counter(self):
+        for delta, first in [(0, 11), (0, 9), (1, 9)]:
+            target = [(BASE + delta*HOUR, first), (BASE + (delta+1)*HOUR, first+3)]
+            with self.subTest(delta=delta, first=first), self.assertRaises(ValueError):
+                list(reconstruct(target, [(BASE-HOUR, 0), (BASE, 10)]))
+
+    def test_submicrosecond_time_is_not_on_grid(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "anchors.csv"
+            p.write_text("time,reading_ticks\n2024-01-01T00:00:00.0000009Z,0\n2024-01-01T01:00Z,1\n")
+            with self.assertRaises(ValueError):
+                read_anchors(p)
+
     def test_huge_counter_precision(self):
         n = 10 ** 24
         rows = list(reconstruct([(BASE, n), (BASE + 4 * HOUR, n + 7)]))
