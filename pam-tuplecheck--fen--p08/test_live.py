@@ -1,4 +1,3 @@
-import io
 import select
 import subprocess
 import sys
