@@ -71,6 +71,38 @@ class SourceBehavior(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"already exists"):
                 rp.export(src,dst,0.5,1000)
 
+    def test_bind_both_contexts_and_freeze_transparency(self):
+        raw = ggr("0 .25 .5 0 0 0 1 1 1 1 1 0 0 2 3",
+                  ".5 .75 1 0 0 0 1 1 1 1 1 0 0 1 4")
+        _, segments = rp.parse(raw,"dynamic","#ff0000","#0000ff")
+        self.assertEqual(segments[0].sample(0), (1,0,0,0))
+        self.assertEqual(segments[0].sample(.25), (.5,0,.5,.5))
+        self.assertEqual(segments[1].sample(.5), (1,0,0,1))
+        self.assertEqual(segments[1].sample(1), (0,0,1,0))
+        for fg,bg in ((None,"#000000"),("#ffffff",None),("white","blue")):
+            with self.assertRaises(ValueError):
+                rp.parse(raw, "dynamic", fg, bg)
+        with self.assertRaisesRegex(ValueError,"unknown endpoint type"):
+            rp.parse(ggr(row()+" 5 0"),"invalid")
+
+    def test_proof_images_are_decodable_png_streams(self):
+        import base64
+        import struct
+        import zlib
+        source = Path(__file__).resolve().parents[1]/"examples/tidal-ink.ggr"
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)/"fresh"
+            rp.export(source,out,1,200,"#075985","#e7ad62")
+            proof = ET.parse(out/"proof.svg")
+            images = proof.findall(".//{"+rp.NS+"}image")
+            self.assertEqual(len(images),3)
+            for image, height in zip(images,(48,48,1)):
+                png = base64.b64decode(image.get("{http://www.w3.org/1999/xlink}href").split(",",1)[1])
+                self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(struct.unpack(">II",png[16:24]), (1000,height))
+                size = int.from_bytes(png[33:37],"big")
+                self.assertEqual(len(zlib.decompress(png[41:41+size])),height*3001)
+
     def test_original_workflow(self):
         source = Path(__file__).resolve().parents[1]/"examples/quayside.ggr"
         with tempfile.TemporaryDirectory() as tmp:

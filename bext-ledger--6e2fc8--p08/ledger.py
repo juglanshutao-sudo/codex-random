@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only handoff inventory for integer PCM Broadcast WAVE."""
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 import csv
 import hashlib
 import io
@@ -11,6 +11,8 @@ from pathlib import Path
 import re
 import struct
 import sys
+
+import core_catalog
 
 
 IDENTITY = "originator_reference"
@@ -82,18 +84,49 @@ def read_format(stream, size):
     return dict(zip(FORMAT, map(str, (channels, rate, bits, valid_bits, channel_mask)))), align
 
 
+def read_ds64(stream, file_size):
+    tag, length = struct.unpack("<4sI", exact(stream, 8))
+    start = stream.tell()
+    if tag != b"ds64" or length < 28 or start + length + length % 2 > file_size:
+        raise Problem("RF64 requires a valid leading ds64 chunk")
+    riff_size, data_size, _, count = struct.unpack("<QQQI", exact(stream, 28))
+    if count * 12 > min(length - 28, CHUNK):
+        raise Problem("invalid or oversized ds64 table")
+    sizes = defaultdict(deque)
+    for _ in range(count):
+        name, size = struct.unpack("<4sQ", exact(stream, 12))
+        if name == b"data":
+            raise Problem("unexpected data entry in ds64 optional size table")
+        sizes[name].append(size)
+    stream.seek(start + length + length % 2)
+    sizes[b"data"].append(data_size)
+    return riff_size, sizes
+
+
 def inspect(path):
     with path.open("rb") as stream:
         stat_before = os.fstat(stream.fileno())
         rid, size, wave = struct.unpack("<4sI4s", exact(stream, 12))
-        if (rid, wave) != (b"RIFF", b"WAVE"):
-            raise Problem("expected little-endian RIFF/WAVE")
+        if rid not in (b"RIFF", b"RF64") or wave != b"WAVE":
+            raise Problem("expected little-endian RIFF or RF64 WAVE")
+        sizes = {}
+        if rid == b"RF64":
+            riff_size, sizes = read_ds64(stream, stat_before.st_size)
+            if size == 0xffffffff:
+                size = riff_size
         end = 8 + size
         if end != stat_before.st_size or end < 12:
             raise Problem("RIFF size disagrees with file size")
         seen, row = set(), {}
         while stream.tell() < end:
             tag, length = struct.unpack("<4sI", exact(stream, 8))
+            if rid == b"RF64":
+                if tag == b"ds64":
+                    raise Problem("duplicate ds64 chunk")
+                if length == 0xffffffff:
+                    if not sizes.get(tag):
+                        raise Problem(f"no ds64 size for {tag!r}")
+                    length = sizes[tag].popleft()
             next_chunk = stream.tell() + length + length % 2
             if next_chunk > end:
                 raise Problem(f"chunk {tag!r} overruns RIFF boundary")
@@ -150,6 +183,7 @@ def scan(root):
 
 
 def catalog(path):
+    csv.field_size_limit(CHUNK)
     with path.open(encoding="utf-8-sig", newline="") as source:
         table = csv.DictReader(source, strict=True)
         if sorted(table.fieldnames or []) != sorted(COLUMNS):
@@ -191,9 +225,13 @@ def snapshot(rows, errors):
     sys.stdout.write(output.getvalue())
 
 
-def compare(expected, found, errors):
+def compare(expected, found, errors, core=None):
     left, right = grouped(expected), grouped(found)
     results = []
+    unknown = {error["path"]: error["reason"] for error in errors}
+    for row in found:
+        if not row[IDENTITY].strip():
+            unknown[row["path"]] = "empty originator reference"
     for key in sorted(left.keys() | right.keys()):
         before, after = left[key], right[key]
         item = {"reference": key, "catalog_paths": sorted(x["path"] for x in before),
@@ -203,7 +241,17 @@ def compare(expected, found, errors):
         elif len(before) > 1 or len(after) > 1:
             flags = ["duplicate_reference"]
         elif not after:
-            flags = ["missing"]
+            if unknown:
+                flags = ["unverified"]
+                path = before[0]["path"]
+                if path in unknown:
+                    item["uncertainty"] = {"basis": "unknown_identity_at_catalog_path",
+                                           "path": path, "reason": unknown[path]}
+                else:
+                    item["uncertainty"] = {"basis": "possible_unidentified_rename",
+                                           "see": "unresolved_candidates"}
+            else:
+                flags = ["missing"]
         elif not before:
             flags = ["unexpected"]
         else:
@@ -219,10 +267,15 @@ def compare(expected, found, errors):
             if "pcm_sha256" in delta or "pcm_bytes" in delta:
                 flags.append("pcm_changed")
             item["differences"] = delta
+            if core is not None:
+                item["core"] = core_catalog.differences(core[key], new)
+                if item["core"]["differences"]:
+                    flags.append("core_disagrees")
         item["findings"] = flags or ["verified"]
         results.append(item)
     counts = Counter(flag for item in results for flag in item["findings"])
     return {"schema": "bext-ledger/audit-1", "catalog_assets": len(expected),
+            "unresolved_candidates": [{"path": p, "reason": unknown[p]} for p in sorted(unknown)],
             "readable_files": len(found), "read_errors": errors,
             "finding_counts": dict(sorted(counts.items())), "assets": results}
 
@@ -235,17 +288,28 @@ def main(argv=None):
     audit = commands.add_parser("audit", help="compare baseline to a received directory; output JSON")
     audit.add_argument("catalog", type=Path)
     audit.add_argument("directory", type=Path)
+    audit.add_argument("--core", type=Path, metavar="CORE.csv",
+                       help="also compare BWF MetaEdit CORE metadata by OriginatorReference")
     args = parser.parse_args(argv)
     try:
         if args.command == "snapshot":
             snapshot(*scan(args.directory))
             return 0
-        report = compare(catalog(args.catalog), *scan(args.directory))
+        baseline = catalog(args.catalog)
+        records, coverage = None, None
+        if args.core is not None:
+            identities = {row[IDENTITY] for row in baseline}
+            if len(identities) != len(baseline):
+                raise Problem("CORE join requires a baseline with unique references")
+            records, coverage = core_catalog.load(args.core, identities)
+        report = compare(baseline, *scan(args.directory), core=records)
+        if coverage is not None:
+            report["core_catalog"] = coverage
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if report["read_errors"]:
             return 2
         return int(bool(set(report["finding_counts"]) - {"verified", "renamed"}))
-    except (OSError, Problem, csv.Error, UnicodeError) as exc:
+    except (OSError, ValueError, csv.Error) as exc:
         print(f"bext-ledger: {exc}", file=sys.stderr)
         return 2
 

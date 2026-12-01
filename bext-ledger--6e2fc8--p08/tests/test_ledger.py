@@ -1,6 +1,5 @@
 import csv
 import hashlib
-import io
 import json
 from pathlib import Path
 import shutil
@@ -117,6 +116,24 @@ class LedgerTests(unittest.TestCase):
         path.unlink()
         self.assertTrue(self.run_cli("snapshot", self.base, code=0).stdout)
 
+    def test_unreadable_expected_and_renamed_paths_are_unverified(self):
+        (self.base / "gate.wav").write_bytes(b"bad")
+        report = json.loads(self.run_cli("audit", CATALOG, self.base, code=2).stdout)
+        by_id = {asset["reference"]: asset for asset in report["assets"]}
+        self.assertEqual(report["finding_counts"], {"unverified": 5})
+        self.assertEqual(by_id["REEL-002"]["uncertainty"]["path"], "gate.wav")
+        self.assertEqual(by_id["REEL-001"]["uncertainty"]["basis"], "possible_unidentified_rename")
+        self.assertEqual(report["unresolved_candidates"], report["read_errors"])
+        (self.base / "gate.wav").unlink()
+        clean = json.loads(self.run_cli("audit", CATALOG, self.base, code=1).stdout)
+        self.assertEqual(clean["finding_counts"], {"missing": 5})
+
+    def test_unidentified_readable_can_also_be_renamed(self):
+        self.sample((b"fmt ", PCM8), (b"data", b"a"), (b"bext", make_bext(ref=b"")))
+        report = json.loads(self.run_cli("audit", CATALOG, self.base, code=1).stdout)
+        self.assertEqual(report["finding_counts"], {"unidentified": 1, "unverified": 5})
+        self.assertEqual(report["unresolved_candidates"][0]["path"], "test.wav")
+
     def test_extensible_pcm(self):
         fmt = struct.pack("<HHIIHHHHI", 65534, 2, 48000, 288000, 6, 24, 22, 20, 3) + ledger.PCM_GUID
         p = self.sample((b"fmt ", fmt), (b"data", bytes(12)), (b"bext", make_bext()))
@@ -148,7 +165,6 @@ class LedgerTests(unittest.TestCase):
         p.write_bytes(p.read_bytes()[:-1])
         with self.assertRaisesRegex(ledger.Problem, "file size"):
             ledger.inspect(p)
-        self.assertIn(b"columns", self.run_cli("audit", p, SOURCE, code=2).stderr or b"columns")
 
     def test_bad_catalog(self):
         path = self.base / "bad.csv"

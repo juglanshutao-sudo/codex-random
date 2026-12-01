@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Translate GIMP segmented gradients into a portable, sampled SVG ramp."""
 import argparse
+import base64
 from bisect import bisect_right
 import colorsys
 from dataclasses import dataclass
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+import zlib
 
 
 CURVES = ("linear", "curved", "sine", "sphere-increasing", "sphere-decreasing", "step")
@@ -69,7 +73,27 @@ class Segment:
         return (*colorsys.hsv_to_rgb((h1 + sweep*t) % 1, s, v), a)
 
 
-def parse(data, fallback_name):
+def hex_color(value):
+    if value is None:
+        return None
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+        raise ValueError("context colors must be written as #RRGGBB")
+    return tuple(int(value[i:i+2], 16)/255 for i in (1, 3, 5)) + (1.0,)
+
+
+def endpoint(stored, kind, foreground, background):
+    if kind == 0:
+        return stored
+    if kind not in range(1, 5):
+        raise ValueError(f"unknown endpoint type {kind}")
+    color, flag = (foreground, "--fg") if kind in (1, 2) else (background, "--bg")
+    if color is None:
+        raise ValueError(f"dynamic endpoint requires {flag} '#RRGGBB'")
+    return (*color[:3], 0.0) if kind in (2, 4) else color
+
+
+def parse(data, fallback_name, fg=None, bg=None):
+    foreground, background = hex_color(fg), hex_color(bg)
     lines = data.decode("utf-8-sig").strip().splitlines()
     if not lines or lines[0].strip() != "GIMP Gradient":
         raise ValueError("expected a GIMP Gradient header")
@@ -99,9 +123,10 @@ def parse(data, fallback_name):
                 raise ValueError("unknown blend curve or coloring mode")
             if r-l < EPS or (curve != 5 and min(m-l, r-m) <= EPS*(r-l)):
                 raise ValueError("collapsed segments and continuous midpoints at an endpoint are unsupported")
-            if any(int(v) != 0 for v in fields[13:]):
-                raise ValueError("dynamic FG/BG endpoint requires a fixed color")
-            segments.append(Segment(l, m, r, tuple(coords[3:7]), tuple(coords[7:11]), curve, space))
+            types = tuple(map(int, fields[13:])) if len(fields) == 15 else (0, 0)
+            start = endpoint(tuple(coords[3:7]), types[0], foreground, background)
+            end = endpoint(tuple(coords[7:11]), types[1], foreground, background)
+            segments.append(Segment(l, m, r, start, end, curve, space))
             right = r
         except ValueError as exc:
             raise ValueError(f"segment {i} (line {head+i+1}): {exc}") from exc
@@ -200,7 +225,65 @@ def audit(svg, segments):
                 distinct_positions=len(probes))
 
 
-def export(source, dest, budget, limit):
+def png_strip(rows):
+    """Encode opaque RGB scan lines using only the standard library."""
+    def chunk(kind, data):
+        return (struct.pack(">I", len(data)) + kind + data
+                + struct.pack(">I", zlib.crc32(kind+data)))
+    width = len(rows[0]) // 3
+    header = struct.pack(">IIBBBBB", width, len(rows), 8, 2, 0, 0, 0)
+    raster = zlib.compress(b"".join(b"\0" + row for row in rows), 9)
+    return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",header)+chunk(b"IDAT",raster)+chunk(b"IEND",b"")
+
+
+def proof_sheet(segments, svg, report):
+    """Pixel-center swatches on a checkerboard plus the sampled RGBA residual."""
+    width = 1000
+    stops = read_stops(svg)
+    offsets = [x for x, color in stops]
+    starts = [seg.left for seg in segments]
+    source, target, heat = [], [], bytearray()
+    budget = report["requested_error_codes"]
+    for i in range(width):
+        x = (i+0.5)/width
+        ref = segments[bisect_right(starts, x)-1].sample(x)
+        out = svg_sample(stops, offsets, x)
+        source.append(ref)
+        target.append(out)
+        level = min(1, difference(ref, out)/budget)
+        heat.extend(round(v) for v in mix((241,239,233), (160,33,22), level))
+    root = ET.Element("svg", {"xmlns": NS, "xmlns:xlink": "http://www.w3.org/1999/xlink",
+        "width":"1064", "height":"358", "viewBox":"0 0 1064 358"})
+    ET.SubElement(root, "title").text = report["name"]+" / gradient proof"
+    ET.SubElement(root, "rect", width="1064", height="358", fill="#f1efe9")
+    def label(x, y, text, size):
+        node = ET.SubElement(root, "text", {"x":str(x), "y":str(y), "font-size":str(size),
+                             "font-family":"sans-serif", "fill":"#252723"})
+        node.text = text
+    def strip(y, data, h):
+        uri = "data:image/png;base64,"+base64.b64encode(data).decode("ascii")
+        ET.SubElement(root,"image", {"x":"32","y":str(y),"width":str(width),"height":str(h),
+                      "preserveAspectRatio":"none","xlink:href":uri})
+    label(32,42,report["name"],27)
+    for top, title, values in ((73,"GGR source model",source),(159,"Reopened SVG stops",target)):
+        label(32,top,title,15)
+        rows = []
+        for y in (0,1):
+            pixels = bytearray()
+            for i,c in enumerate(values):
+                bg = 0.92 if (i//12+y)%2 else 0.72
+                pixels.extend(round(255*(v*c[3]+bg*(1-c[3]))) for v in c[:3])
+            rows.append(bytes(pixels))
+        strip(top+9, png_strip([rows[(y//12)%2] for y in range(48)]), 48)
+    label(32,248,"Channel error   /   pale = 0, red = requested tolerance",15)
+    strip(259, png_strip([bytes(heat)]), 16)
+    label(32,308,f'{report["stop_count"]} stops    ·    requested {budget:g} / 255    ·    '
+          f'maximum audited {report["audit"]["max_error_codes"]:.4f} / 255',17)
+    label(32,334,"Swatches sample 1000 pixel centers. The numerical audit also checks stops and interval interiors.",13)
+    return ET.tostring(root,encoding="utf-8",xml_declaration=True)+b"\n"
+
+
+def export(source, dest, budget, limit, fg=None, bg=None):
     if not math.isfinite(budget) or not 0.001 <= budget <= 255:
         raise ValueError("--error must be a finite number within 0.001..255 code values")
     if not 2 <= limit <= 65536:
@@ -208,7 +291,7 @@ def export(source, dest, budget, limit):
     if dest.exists():
         raise ValueError(f"output already exists: {dest}; choose a new bundle directory")
     data = source.read_bytes()
-    name, segments = parse(data, source.stem)
+    name, segments = parse(data, source.stem, fg, bg)
     stops = stops_for(segments, budget, limit)
     svg = make_svg(name, stops)
     result = audit(svg, segments)
@@ -217,12 +300,14 @@ def export(source, dest, budget, limit):
     report = {"name": name, "input_sha256": hashlib.sha256(data).hexdigest(),
               "svg_sha256": hashlib.sha256(svg).hexdigest(), "requested_error_codes": budget,
               "stop_count": len(stops), "segment_count": len(segments), "audit": result,
+              "context_srgb": {"foreground": fg, "background": bg},
               "metric": "max absolute straight sRGB or alpha component difference times 255",
               "scope": "finite sample grid plus each stop interval and both sides of boundaries"}
     with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".ramp-") as tmp:
         bundle = Path(tmp)/"bundle"
         bundle.mkdir()
         (bundle/"gradient.svg").write_bytes(svg)
+        (bundle/"proof.svg").write_bytes(proof_sheet(segments, svg, report))
         (bundle/"audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
         (bundle/"stops.csv").write_text("offset,red,green,blue,alpha\n"+"".join(
             ",".join(map(str, (x,*rgba)))+"\n" for x,rgba in read_stops(svg)), encoding="utf-8")
@@ -236,9 +321,11 @@ def main():
     cli.add_argument("output", type=Path, help="new output directory, parent must exist")
     cli.add_argument("--error", type=float, default=1, help="channel tolerance in 0..255 units (default 1)")
     cli.add_argument("--max-stops", type=int, default=4096, help="fail if this many stops are insufficient")
+    cli.add_argument("--fg", metavar="#RRGGBB", help="foreground for dynamic GGR endpoints")
+    cli.add_argument("--bg", metavar="#RRGGBB", help="background for dynamic GGR endpoints")
     args = cli.parse_args()
     try:
-        report = export(args.input, args.output, args.error, args.max_stops)
+        report = export(args.input, args.output, args.error, args.max_stops, args.fg, args.bg)
     except (ValueError, OSError, ET.ParseError) as exc:
         cli.exit(2, f"ramp-porter: {exc}\n")
     print(f'{report["name"]}: {report["stop_count"]} stops, maximum sampled error '

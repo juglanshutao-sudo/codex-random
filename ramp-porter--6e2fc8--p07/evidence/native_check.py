@@ -16,12 +16,15 @@ import ramp_porter as rp
 GIMP_SCRIPT = """
 import json, os
 from pathlib import Path
-from gi.repository import Gio
+from gi.repository import Gegl
 src = Path(os.environ["RAMP_NATIVE_PATH"])
 name = os.environ["RAMP_NATIVE_NAME"]
 gradient = Gimp.Gradient.get_by_name(name)
 if gradient is None:
     raise RuntimeError("GIMP did not find the staged gradient: "+name)
+for var, setter in (("RAMP_FG", Gimp.context_set_foreground), ("RAMP_BG", Gimp.context_set_background)):
+    if os.environ.get(var):
+        assert setter(Gegl.Color.new(os.environ[var])), var
 positions = [(i+0.5)/1000 for i in range(1000)]
 def encode(v):
     return 12.92*v if v <= 0.0031308 else 1.055*(v**(1/2.4))-0.055
@@ -33,9 +36,9 @@ src.write_text(json.dumps(sampled))
 """
 
 
-def check(source, keep_png=None):
+def check(source, keep_png=None, fg=None, bg=None):
     from PIL import Image
-    name, segments = rp.parse(source.read_bytes(), source.stem)
+    name, segments = rp.parse(source.read_bytes(), source.stem, fg, bg)
     with tempfile.TemporaryDirectory() as directory:
         temp = Path(directory)
         grad_dir = temp/"config/GIMP/3.0/gradients"
@@ -49,7 +52,7 @@ def check(source, keep_png=None):
         samples = temp/"native.json"
         env = dict(os.environ, XDG_CONFIG_HOME=str(temp/"config"),
                    XDG_CACHE_HOME=str(temp/"cache"), XDG_DATA_HOME=str(temp/"data"),
-                   RAMP_NATIVE_PATH=str(samples), RAMP_NATIVE_NAME="Ramp Porter native test")
+                   RAMP_FG=fg or "", RAMP_BG=bg or "", RAMP_NATIVE_PATH=str(samples), RAMP_NATIVE_NAME="Ramp Porter native test")
         script = temp/"native.py"
         script.write_text(GIMP_SCRIPT)
         subprocess.run(["gimp-console", "-nif", "--batch-interpreter=python-fu-eval",
@@ -57,7 +60,7 @@ def check(source, keep_png=None):
                        check=True, env=env, stdout=sys.stderr)
         native = json.loads(samples.read_text())
         bundle = temp/"svg"
-        rp.export(source, bundle, 1, 4096)
+        rp.export(source, bundle, 1, 4096, fg, bg)
         svg = (bundle/"gradient.svg").read_bytes()
         stops = rp.read_stops(svg)
         offsets = [x for x,c in stops]
@@ -81,7 +84,7 @@ def check(source, keep_png=None):
                 if delta > worst[key][0]:
                     worst[key] = (delta, i)
         result = {"name":name, "source_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),
-                  "svg_sha256":hashlib.sha256(svg).hexdigest(), "samples":len(native),
+                  "svg_sha256":hashlib.sha256(svg).hexdigest(), "samples":len(native), "fg":fg, "bg":bg,
                   "inkscape":subprocess.check_output(["inkscape","--version"],env=env,text=True).strip(),
                   "gimp":subprocess.check_output(["gimp-console","--version"],env=env,text=True).strip(),
                   "maximum_codes_and_pixel_columns":worst}
@@ -97,5 +100,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source",type=Path)
     parser.add_argument("--png",type=Path)
+    parser.add_argument("--fg")
+    parser.add_argument("--bg")
     args = parser.parse_args()
-    print(json.dumps(check(args.source, args.png),indent=2))
+    print(json.dumps(check(args.source, args.png, args.fg, args.bg),indent=2))

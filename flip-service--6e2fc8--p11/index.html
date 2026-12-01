@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5efdd"><title>翻盘夜班 · Flip Service</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="mast"><a class="brand" href="./" aria-label="翻盘夜班首页"><i class="logo" aria-hidden="true"><b></b><b></b><b></b></i>NIGHT WINDOW</a><button id="rules" class="bare">玩法说明 <b aria-hidden="true">?</b></button></div></header>
+<main><section class="hero"><div><div class="kicker"><span></span> DINER PUZZLE CLUB</div><h1>Flip Service<span>.</span></h1></div><div class="hero-side"><strong>翻盘夜班</strong><span>单人策略谜题</span></div></section>
+<div class="layout"><section class="station" aria-labelledby="station-title"><div class="awning"></div><div class="station-head"><div><span class="label">THE PASS</span><h2 id="station-title">翻盘出餐口</h2></div><span class="meter" id="meter"></span></div>
+<div class="window"><div class="window-label"><span>BEHIND THE COUNTER</span><span id="clock"></span></div>
+<div id="stack" role="group" aria-label="从上到下的盘组"></div><div class="shelf"></div></div>
+<div class="legend"><span><i class="dot front"></i>正面朝上</span><span><i class="dot back"></i>背面朝上</span><span class="top-note">盘号由小到大出餐</span></div>
+<div class="feedback"><strong id="state-title"></strong><span id="tip" role="status" aria-live="polite"></span></div>
+<div class="bar"><button id="hint">下一步提示</button><button id="undo">撤销</button><button id="retry">重做本单</button></div>
+</section><aside class="receipt" aria-labelledby="ordername"><div class="receipt-head"><div class="label">NIGHT WINDOW DINER</div><div class="ticket-brand">Guest Check</div><div class="receipt-id"><span>SERVICE TICKET</span><span id="number"></span></div></div>
+<div class="receipt-main"><div class="label" id="stage"></div><h2 id="ordername"></h2><p id="brief"></p><div class="goal" id="goal"></div>
+<dl><div><dt>翻盘限额</dt><dd id="limit"></dd></div><div><dt>最少步数</dt><dd id="par"></dd></div></dl>
+<div class="log"><div class="label">FLIP LOG <span>操作记录</span></div><p id="history"></p></div>
+<div class="receipt-actions"><button id="advance" class="primary" hidden></button><button id="replay">查看最短回放</button><button id="export">下载本单凭据</button></div></div><div class="receipt-foot"><span aria-hidden="true" class="barcode"></span><small id="serial"></small></div></aside></div>
+<footer><span>NIGHT WINDOW DINER</span><span>营业进度保存在本机</span></footer></main>
+<dialog id="dialog"><button class="close" id="close" aria-label="关闭">×</button><div id="dialog-content"></div></dialog><script type="module" src="game.mjs"></script></body></html>
