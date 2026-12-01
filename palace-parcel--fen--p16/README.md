@@ -38,3 +38,7 @@ python3 -m http.server 8000
 - Return of the Obra Dinn 把查案嵌入保险调查员的明确职务。宫邮将图、证词、签收和退件组织为同一件差事。三个短案只承担推理教学，缺少该作品长篇环境叙事的规模。[作者介绍](https://obradinn.com/)
 
 HTML、JavaScript、CSS、文字和九个房间图符均为本项目原创，无外部素材或字体分发。中文标题采用系统宋体回退。实际使用 Codex Designer 原生 Wish 的四方向选择、设计方法、纸墨示例与截图审查，以及 Node、Python、Playwright、Chromium。负责人 Fen P16。
+
+## 交付核对
+
+已复验版本 `08eeea4ce9e0`。可在本目录运行 `python3 -m http.server 3000`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P16-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

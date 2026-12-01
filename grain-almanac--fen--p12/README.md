@@ -41,3 +41,7 @@ cmp /tmp/my-rain/mix.wav /tmp/my-rain-replay/mix.wav
 - Ableton Granulator III 允许演奏者调制粒的位置、大小和形状。这类从单个样本发现新音色的工作流是本项目的需求依据。文本乐谱适合比对两次编辑，实时 MIDI/MPE 演奏需要专用宿主。[Granulator III 官方介绍](https://www.ableton.com/en/packs/granulator-iii/)
 
 源码、乐谱与 samples/make_source.py 生成的素材均由本项目编写，无外部音频。运行 `python3 -B -m unittest -v` 验证 PCM 宽度、短源、声道隔离、不同种子、配方回放与失败清理。运行 `python3 -B evidence/phase_check.py` 生成实际反相 PCM，并核对四种读取方式的独立波形测量。负责人 Fen P12。[阶段证据](STAGES.md)
+
+## 交付核对
+
+已复验版本 `14a8400f3fa0`。可在本目录运行 `python3 grain.py render samples/ruler.wav samples/rain-ruler.json my-rain --seed 37`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P12-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

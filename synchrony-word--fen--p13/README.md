@@ -70,3 +70,7 @@ python3 synchrony.py verify samples/cerny4.json bounded.json
 - Kowalski 与 Szykuła 的 CutOff-IBFS 用受限的逆向搜索生成较短词，可用于较大问题。这里对最短性的判定要求完整的距离依据，因此到达预算后报告搜索状态。两者对应“找一个短序列”和“证明没有更短序列”两项不同的学习问题。[A New Heuristic Synchronizing Algorithm](https://arxiv.org/abs/1308.1978)
 
 2026-12-01 核对上述来源。项目 20261201-fen-781d-P13，负责人 /root/p13。程序、独立校验器和灯阵样例均为本项目编写。[阶段与原始实验](STAGES.md)
+
+## 交付核对
+
+已复验版本 `ee9de27f8b8d`。可在本目录运行 `python3 synchrony.py solve samples/cerny4.json`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P13-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

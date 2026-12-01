@@ -59,3 +59,7 @@ python3 evidence/verify_plyr_pixels.py /tmp/plyr-atlas
 ~~~
 
 项目 20261201-fen-781d-P07，目录 vtt-spritesheet--fen--p07，负责人 /root/p07。登记的重点是时间、媒体片段与物理图集的交叉核对。核心难点为多层目录下的 URI、非零时间原点及图像边缘；验收包括真实播放器资源、故障夹具、路径边界、JSON 保存重读与 CLI 退出码。[阶段记录](STAGES.md)
+
+## 交付核对
+
+已复验版本 `3e6d213f2c29`。可在本目录运行 `python3 atlas_audit.py examples/ready.vtt --end 00:10.000`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P07-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

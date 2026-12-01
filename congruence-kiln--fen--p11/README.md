@@ -52,3 +52,7 @@ python3 kiln.py model examples/kiln.eq evidence/kiln.json --term 'mold(ash)' --t
 示例中 shale 的值为 0，fire(0) 的值为 3，遗漏的参数组一律映为 0，所以 fire(fire(shale)) 的值为 0。这是一种满足前提的解释。换一个也满足前提的解释，某些项的值可以变化。可重复传入 `--term`，使用题单中已有符号，任意组合它们。[模型输出](evidence/model.txt)
 
 保存整份证书时，每棵树上的成员共享到代表项的推导。验证 640 条相邻常量等式、查询第一个常量等于自己时，证书从 V1 的 4,539,838 字节减到 33,244 字节。运行 `python3 -B bench_members.py` 可复现当前数字；命令会独立回放每份证书。[复现实验](bench_members.py) · [完整对照](STAGES.md)
+
+## 交付核对
+
+已复验版本 `c760b0393ddc`。可在本目录运行 `python3 kiln.py solve examples/periods.eq --explain`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P11-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

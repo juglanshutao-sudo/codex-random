@@ -9,10 +9,44 @@
   "purpose": "交互数学艺术体验者",
   "core_mechanism": "沿用户采样曲线连续延拓复平方根，以绕数与层交换生成双页绘图",
   "inputs_outputs": "手绘或预置路径 → 两层墨迹与可保存的描迹",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "8032623",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "reviewed_candidate": "81255febc3f767eb54797c675e23681ef881e7c5",
   "run": "python3 -m http.server 3000",
   "demo": "index.html",
-  "exploratory": false
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P15-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p16"
+    ],
+    "commands": [
+      [
+        "node",
+        "test.mjs"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "57e1e9011ebcc943a8e33748b68c2ed8e1cd3ffa4ef700ffa85e6b443fab7cb2",
+      "app.mjs": "ee9166079e1639d15a396536241d2c3a3acaeef457a0e4761759895c8353bfad",
+      "evidence/desktop.png": "0e16cf1fd386d413813964e3d7b19590673cad2db54703a6fafee558e80259e5",
+      "evidence/imaginary-height.png": "b5ed6e790459d95195bb2ca49339db07ae2debe2e65d4026b5305253cc9e83b0",
+      "evidence/mobile.png": "bb4d2d04fd38e35d551d8d2423db0d3b1375852eaf5f90016b3df527d43c3dca",
+      "evidence/v0.txt": "b20beeefb99857ccf630df21467031c583f9ef7e62c2110e36e698306b916c73",
+      "evidence/v1-desktop.png": "f5cd535a4b07258c543bdfd63dcb97815b2aaf6ac43977e4058f98ceabf529ef",
+      "evidence/v1-mobile.png": "dae6c0995856bbf651d56b9a22b4fca0f7a719661d6649c8c146182dd35be2a9",
+      "evidence/v1-ui.txt": "ab6453c0e963f1704c131667800e0b5ee7cbefe84748b302c803ba108d1b3147",
+      "evidence/v3-model.txt": "978a0f91e2cf87191a6dcffb39156e701967c1e28878647e0b607c4cdf3f7255",
+      "evidence/v3-ui.txt": "ff86518a066745e366441c4c3138733be89883d554cadb03ff71d6515fa6007a",
+      "examples/double.json": "9f5586ac4e75c454eb50019f24b784546c1ccf3f71b2e82c1da95072838fb1d4",
+      "examples/island.json": "1f8bcff5e5497ca36a2ece1a4ecfebe484691887ec0d19e94217b2f7c9051665",
+      "examples/rosette.json": "ea90f695374f58a34140d4c854d2ae7e8623df7d05897515a023ec38ee91517d",
+      "index.html": "1e6aa4907d46563546f74509d0fe2b45be237ca41d4e6f221f10eb9d11e55612",
+      "render.mjs": "0a6edd5f65123f834d4d523cf9c878aa945601817fb989e3b1939a89d81183bb",
+      "root.mjs": "36cf52117354c5d7905cecd6b14597af21e610452ba9b0cd43c9951ff96d3c46",
+      "style.css": "c4baa618ceab680880004ad15ea688f0b140dec58ee8ce36c1de8c819b0be7ba",
+      "test.mjs": "f6e441935dc3bb039266c1d88441753036a2dd33129dad5e1c04415c0b44e682",
+      "verify_ui.py": "cd15b00f103a81d9b66c0b0fcbb0800af459c0349814195aee61b3734dc10bd5"
+    }
+  }
 }

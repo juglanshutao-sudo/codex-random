@@ -59,3 +59,7 @@ python3 evidence/v0.py       # 需要 ffmpeg
 [源码](loopledger.py) · [样例生成器](samples/make_demo.py) · [自动化测试](test_loopledger.py) · [阶段与验收记录](STAGES.md) · [独立审查](../_lab/batches/20261201-fen-781d/reviews/P06-review.md)
 
 项目 `20261201-fen-781d-P06`，负责人 `/root/p06`。Python 实现、夹具和音色为本项目原创。外部格式规范及手册仅用于行为对照，未打包其代码、文本或样本。
+
+## 交付核对
+
+已复验版本 `3bebe0947c4a`。可在本目录运行 `python3 loopledger.py inspect samples/bell.aiff`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P06-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

@@ -67,3 +67,7 @@ python3 startup.py --out /tmp/waiting-room-p02-startup
 ```
 
 图中线为精确均值，点为模拟均值，误差棒为两个解析标准误。如需重绘，安装 Matplotlib 后运行 `python3 figure.py evidence/startup.csv /tmp/p02-startup.png`。主要实验和精确计算均仅依赖标准库。
+
+## 交付核对
+
+已复验版本 `572d35056e9f`。可在本目录运行 `python3 experiment.py --out results`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P02-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

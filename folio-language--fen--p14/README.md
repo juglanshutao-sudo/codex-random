@@ -89,3 +89,7 @@ python3 -B evidence/compare_calibration.py
 - fastText 提供支持 176 种语言的预训练识别模型，使用 UTF-8 输入。本项目的候选集合由编辑提供的标注文本决定；附带示例只训练三种语言。这里没有运行 fastText 或 Lingua 的准确率对照实验。[fastText 语言识别模型](https://fasttext.cc/docs/en/language-identification.html)
 
 项目 20261201-fen-781d-P14，负责人 /root/p14。模型、样例、复验脚本均为本项目编写。模型与校准均在本机运行。[阶段记录](STAGES.md)
+
+## 交付核对
+
+已复验版本 `c12cec1824b4`。可在本目录运行 `python3 folio.py train examples/train.jsonl examples/calibration.jsonl model.json`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P14-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

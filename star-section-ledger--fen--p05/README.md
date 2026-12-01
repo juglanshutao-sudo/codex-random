@@ -56,3 +56,7 @@ python3 star_ledger.py samples/NA.cif --column NA _pdbx_chem_comp_descriptor.des
 ## 验收与证据
 
 负责人为 P05 软件作者。承诺覆盖跨行环表、独立引用与缺值语义、每格原文定位、残缺行诊断与后续标签恢复。主要难点是标点依当前位置与后续空白改变意义，使用词法扫描、按列宽分组和区间回查三步核验。超出样本的晶体学科学结论需词典及领域验证。入口为本文件、`star_ledger.py`、`samples/`、`tests/` 和 [分阶段证据](STAGES.md)。
+
+## 交付核对
+
+已复验版本 `1cd12edf4b29`。可在本目录运行 `python3 star_ledger.py samples/NA.cif`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P05-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

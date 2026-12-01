@@ -59,3 +59,7 @@ python3 verify_ui.py --capture        # 重做最终截图
 测试用现代 Node（支持 toReversed）、Python Playwright 和系统 Chromium。可用 CHROMIUM_PATH 指定浏览器二进制。作者已实际运行并查看 1280 × 870 与触摸设备 390 × 844 的截图。详见 [阶段记录](STAGES.md)、[模型输出](evidence/v3-model.txt)、[交互输出](evidence/v3-ui.txt)、[手机截图](evidence/mobile.png) 与 [虚部高度](evidence/imaginary-height.png)。
 
 所有图形来自本项目的参数化 Canvas、原创轮廓和 CSS，不需网络字体、素材或 API。使用系统字体回退。采用 Codex Designer 原生版的方法、Wish 工具选择与设计收敛文档、纸墨目录参考和实际 Playwright；未安装其列举的整套第三方创作系统。归属目录 sheet-moth--fen--p15，批次 20261201-fen-781d，负责人 /root/p15。共享登记、元数据与最终仓库保存由批次整合处理。
+
+## 交付核对
+
+已复验版本 `81255febc3f7`。可在本目录运行 `python3 -m http.server 3000`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P15-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)
