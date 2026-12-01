@@ -32,3 +32,22 @@ def audit_bins(grid, ray, chords, count):
                          estimated_weight=str(estimate), exact_weight=str(true_weight),
                          signed_error_weight=str(delta)))
     return rows
+
+
+def variation_bound(grid, ray, chords, count):
+    """Midpoint error bound in exact parameter weights and squared physical units."""
+    variation = Fraction(0)
+    isolated = 0
+    for before, after in zip(chords, chords[1:]):
+        t = after.start
+        cell = tuple((p + t * d - o) // h for p, d, o, h in
+                     zip(ray.start, ray.direction, grid.origin, grid.spacing))
+        left, at, right = (grid.value(c) for c in (before.cell, cell, after.cell))
+        variation += abs(at - left) + abs(right - at)
+        isolated += at < min(left, right) or at > max(left, right)
+    width = chords[-1].stop - chords[0].start if chords else 0
+    bound = width * variation / (2 * count)
+    squared = bound**2 * sum(d*d for d in ray.direction)
+    return dict(total_variation=str(variation), isolated_extrema=isolated,
+                max_error_weight=str(bound), squared_physical_bound=str(squared),
+                physical_bound=ray.length(bound))

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from geometry import Grid, Ray, integral, midpoint, trace
 from study import run_benchmark
-from quadrature import audit_bins
+from quadrature import audit_bins, variation_bound
 
 
 def trace_file(path, n, show_bins=False):
@@ -32,6 +32,7 @@ def trace_file(path, n, show_bins=False):
                                     for c in chords]))
         if show_bins:
             results[-1]["bins"] = audit_bins(grid, ray, chords, n)
+            results[-1]["error_bound"] = variation_bound(grid, ray, chords, n)
     return dict(rays=results)
 
 
