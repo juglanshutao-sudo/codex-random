@@ -2,7 +2,7 @@
 
 一座渡口撤了站牌，还剩最后一趟船。你是北岸售票窗的经手人。从白瓷扣、渡字戳和铜铃舌中挑一件，读到第五章，再决定把它带走还是留下。母亲在簿上留下的笔迹，会在江面上再出现一次。
 
-[阅读入口](index.html) · [一页 A4 样书](evidence/folio.pdf) · [纯文字样书](evidence/sample.txt) · [桌面](evidence/desktop.png) · [手机](evidence/mobile.png) · [第五章的选择](evidence/decision.png)
+[阅读入口](index.html) · [一页 A4 样书](evidence/folio.pdf) · [纯文字样书](evidence/sample.txt) · [桌面](evidence/desktop.png) · [手机](evidence/mobile.png) · [读者落笔前](evidence/awaiting-choice.png) · [对读本](evidence/paired-edition.html)
 
 ## 读一卷
 
@@ -12,7 +12,7 @@
 python3 -m http.server 8010 --bind 127.0.0.1
 ```
 
-输入 1–40 个可见字符作为种子，选择物件并按「用这枚种子排印」。第五章后的两项去向可反复比较。改写去向保留前五章。收藏地址栏可以复读。下载文本末尾也附书签。用「打印此卷」打开浏览器的打印或保存 PDF 对话框；A4 默认边距已排定，建议关闭浏览器页眉页脚。纸本尾注记录谱本、种子、交接物与去向。
+输入 1–40 个可见字符作为种子，选择物件并按「用这枚种子排印」。第五章后初次打开时两种去向都留白；选定一岸，第六章才排印。选择可改，前五章保留。打开「对读两种封底」，相同句子在两岸之间起笔、收拢，变化的句子分别排在岸名下。下载独立 HTML 可保存整卷与两个书签，单卷文本文件名也标出去向。收藏地址栏可以复读。未决定去向时收藏此卷，重开仍留白；历史版本中已有去向的书签直接展卷。下载文本末尾也附书签。用「打印此卷」打开浏览器的打印或保存 PDF 对话框；A4 默认边距已排定，建议关闭浏览器页眉页脚。纸本尾注记录谱本、种子、交接物与去向。
 
 Node.js 18 或更新版本可以独立排印。网页与命令行读取同一部谱本。`--format json` 同时输出感官轨迹与回指位置，位置从 0 起计。
 
@@ -51,5 +51,9 @@ python3 tests/browser.py
 |---|---|---|---|
 | V0 | 先建立可复现的感官路径，使上章结尾决定下章入口 | [256 种子 × 3 起点](evidence/v0-probe.txt)；六种有向边均出现，156 条独特路径 | 此阶段只有路径，没有故事 |
 | V1 | 六章原创正文、两道回指、第五章分支、重放书签、命令行、下载和打印 | [组合回归](evidence/core-v1.txt)、[浏览器实测](evidence/browser-v1.json)、[一页六章 PDF](evidence/folio.pdf)；三物两结尾均覆盖 | 统计检查能定位失配词，但不同读者对隐喻衔接的感受还待独立审读 |
+| V2 | 据 V1 独立审读将初读和已决定书签分开。新卷五章止笔，选择后才可印、下载；旧卷的同一物件与去向仍逐字相同 | [实际 Chromium 流程](evidence/browser-v2.json)，关闭前保存待决定书签并重开仍无选项；显式 V1 书签恢复旧蓝线的结尾 | 同一窗口内仍需手工切换两个结果 |
+| V3 | 将 ink 重聚的方法用于对读。封底按完整句对齐，分别列出两岸的动作；可存完整共读五章、分歧与重聚、双书签成独立 HTML | [桌面夹页](evidence/paired-endings.png)、[手机夹页](evidence/mobile-comparison.png)、[独立样本](evidence/paired-edition.html)、[实测](evidence/browser-v3.json)。两列分别拼接共同上下文，逐字等于各自单卷；重新解析下载件，核对六章、两书签与无外部资源 | 故事是一夜六章，两个去向只改变物件在封底的去处。实体打印机与跨浏览器字形未实测 |
+
+V1 的独立审读由批次主控完成，记录在仓库根目录的 `_lab/batches/20261201-b7f31/reviews/P10-root.md`。V2、V3 已做作者复验并交给主控复核。
 
 负责人为本批次 P10。项目不依赖其他批次目录。设计采用 Codex Designer 的自主创作分支方法，实际执行工具为 Node.js、Python、Chromium、Playwright 和 Poppler。阶段状态见 [project.json](project.json)。

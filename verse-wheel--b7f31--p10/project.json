@@ -1,7 +1,30 @@
 {
-  "id":"20261201-b7f31-P10", "project_id":"20261201-b7f31-P10","name":"verse-wheel","title":"停渡簿","category":"A","owner":"/root/p10","version":"V1","status":"awaiting_independent_review",
-  "purpose":"读者生成可重复的原创散文乐章",
-  "mechanism":"六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本",
-  "entrypoint":"index.html","commands":{"read":"node cli.cjs","serve":"python3 -m http.server 8010 --bind 127.0.0.1","verify":"node tests/core.cjs && python3 tests/cli.py","browser":"python3 tests/browser.py"},
-  "artifacts":["evidence/folio.pdf","evidence/sample.txt","evidence/desktop.png","evidence/mobile.png","evidence/decision.png"]
+  "id": "20261201-b7f31-P10",
+  "project_id": "20261201-b7f31-P10",
+  "name": "verse-wheel",
+  "title": "停渡簿",
+  "category": "A",
+  "owner": "/root/p10",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
+  "purpose": "读者生成可重复的原创散文乐章",
+  "mechanism": "六站感官转移、双线长距离回指，种子与去向生成相同文本与纸本",
+  "entrypoint": "index.html",
+  "commands": {
+    "read": "node cli.cjs",
+    "serve": "python3 -m http.server 8010 --bind 127.0.0.1",
+    "verify": "node tests/core.cjs && python3 tests/cli.py",
+    "browser": "python3 tests/browser.py"
+  },
+  "artifacts": [
+    "evidence/folio.pdf",
+    "evidence/sample.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/decision.png",
+    "evidence/awaiting-choice.png",
+    "evidence/paired-endings.png",
+    "evidence/paired-edition.html",
+    "evidence/mobile-comparison.png"
+  ]
 }
