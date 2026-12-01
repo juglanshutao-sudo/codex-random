@@ -28,6 +28,11 @@ def main():
         obs[22 + delay:n - 22 + delay] = ref[22:-22]
         assert estimate(ref, obs) == dict.fromkeys(METHODS, delay)
     print("通过：41 个已知有符号延迟，含两个搜索边界")
+    for amplitude in (1e-309, 1e-160, 1e160, 1e308):
+        pulse = np.zeros(40)
+        pulse[[8, 13]] = amplitude
+        assert estimate(pulse, np.roll(pulse, 3), 8) == dict.fromkeys(METHODS, 3)
+    print("通过：从次正规数到接近浮点上限的脉冲，四个尺度均正确返回 +3")
     ref, obs = rng.normal(size=(2, n))
     idx, (raw, _) = scores(ref, obs, 20)
     expected = np.correlate(obs - obs.mean(), ref - ref.mean(), "full")
@@ -54,6 +59,11 @@ def main():
         def hits(method):
             return sum(abs(int(r[method]) - int(r["truth"])) <= 1 for r in primary)
         assert report["primary"]["delta"] == (hits("phat") - hits("raw")) / len(primary)
+        subprocess.run([sys.executable, "confirmation.py", "--out", str(tmp)], check=True,
+                       capture_output=True)
+        for name in ("confirmation.csv", "confirmation.json"):
+            assert (tmp / name).read_bytes() == (Path("evidence") / name).read_bytes()
+        print("通过：16,384 对独立确认样本及配对区间逐字节复现")
         replay = json.loads(cli("replay", 17, 6, "--out", tmp))
         assert replay == json.loads(Path("evidence/case.json").read_text())
         for name in ("pair.csv", "peaks.csv"):

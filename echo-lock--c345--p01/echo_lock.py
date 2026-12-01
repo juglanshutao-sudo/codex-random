@@ -23,7 +23,15 @@ def scores(ref, obs, limit):
         raise ValueError("观测须为有限数字")
     if np.all(ref == ref[0]) or np.all(obs == obs[0]):
         raise ValueError("恒定或无声通道无法估计时差")
-    ref, obs = ref - ref.mean(), obs - obs.mean()
+    # Positive powers of two preserve peak order. Rescale extreme channels
+    # before centering so neither the mean nor the FFT product over/underflows.
+    def center(channel):
+        exponent = int(np.frexp(np.max(np.abs(channel)))[1])
+        if abs(exponent) > 200:
+            channel = np.ldexp(channel, -exponent)
+        return channel - channel.mean()
+
+    ref, obs = center(ref), center(obs)
     size = 1 << (2 * len(ref) - 2).bit_length()
     cross = np.fft.rfft(obs, size) * np.conj(np.fft.rfft(ref, size))
     mag = abs(cross)
