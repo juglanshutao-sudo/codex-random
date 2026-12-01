@@ -24,6 +24,13 @@
     "evidence/v3-verification.txt",
     "docs/iterations.md"
   ],
-  "status": "independent_recheck_pending",
-  "stage": "V3"
+  "status": "研发与独立评审通过",
+  "stage": "V3",
+  "version": "V3",
+  "reviewed_code_commit": "741ad7238059ce0fb2fc2d26ba85051c647914d5",
+  "core_mechanism": "从每轮结果重建积分与相遇历史，用子集动态规划求精确词典序最优带轮空匹配，严格约束无解时列明最低代价",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p15.md"
+  ]
 }
