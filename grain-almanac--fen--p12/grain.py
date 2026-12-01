@@ -12,7 +12,9 @@ from tempfile import mkdtemp
 import wave
 
 
-ENGINE = "grain-almanac/1"
+LEGACY_ENGINE = "grain-almanac/1"
+ENGINE = "grain-almanac/2"
+CHANNELS = ("auto", "mid", "side", "left", "right")
 MAX_FRAMES = 6_000_000
 MAX_TAPS = 24_000_000
 
@@ -36,7 +38,10 @@ def pair(v, low, high, where):
 
 
 def inspect_score(score, sr):
-    fields(score, "title sections", "score")
+    keys = "title sections"
+    if isinstance(score, dict) and "source_channel" in score:
+        keys += " source_channel"
+    fields(score, keys, "score")
     if not isinstance(score["title"], str) or not score["title"].strip():
         raise ValueError("missing score title")
     sections = score["sections"]
@@ -66,7 +71,22 @@ def inspect_score(score, sr):
     return frames
 
 
-def read_source(path):
+def pcm_values(wav, channels, width, frames):
+    for start in range(0, frames, 8192):
+        count = min(8192, frames - start)
+        block = wav.readframes(count)
+        if len(block) != count * channels * width:
+            raise ValueError("truncated PCM data")
+        if width == 1:
+            yield from (v - 128 for v in block)
+        else:
+            yield from (int.from_bytes(block[i:i+width], "little", signed=True)
+                        for i in range(0, len(block), width))
+
+
+def read_source(path, mode="mid"):
+    if mode not in CHANNELS:
+        raise ValueError(f"source_channel must be one of {', '.join(CHANNELS)}")
     with path.open("rb") as raw:
         digest = hashlib.file_digest(raw, "sha256").hexdigest()
         raw.seek(0)
@@ -75,23 +95,36 @@ def read_source(path):
             if (channels not in (1, 2) or width not in (1, 2, 3, 4) or compression != "NONE"
                     or not 8000 <= sr <= 96000 or not 1 <= n <= MAX_FRAMES):
                 raise ValueError("expected mono/stereo integer PCM, 8–96 kHz, 1..6000000 frames")
-            signal = array("d")
-            for start in range(0, n, 8192):
-                count = min(8192, n - start)
-                block = wav.readframes(count)
-                if len(block) != count * channels * width:
-                    raise ValueError("truncated PCM data")
-                if width == 1:
-                    values = (v - 128 for v in block)
-                else:
-                    values = (int.from_bytes(block[i:i+width], "little", signed=True)
-                              for i in range(0, len(block), width))
-                scale = 2 ** (8 * width - 1)
-                if channels == 2:
-                    signal.extend((a + b) / (2 * scale) for a, b in zip(values, values))
-                else:
-                    signal.extend(a / scale for a in values)
-    return signal, sr, digest
+            scale = 2 ** (8 * width - 1)
+            values = pcm_values(wav, channels, width, n)
+            if channels == 1:
+                if mode in ("right", "side"):
+                    raise ValueError(f"source_channel {mode} requires a stereo source")
+                return array("d", (x / scale for x in values)), sr, digest, "mono"
+            selected = mode
+            if mode == "auto":
+                # Integer energy comparison is independent of PCM depth and rounding.
+                left_energy = right_energy = sum_energy = 0
+                for left, right in zip(values, values):
+                    left_energy += left * left
+                    right_energy += right * right
+                    sum_energy += (left + right) ** 2
+                strongest = max(left_energy, right_energy)
+                selected = "mid"
+                if 4 * sum_energy < strongest:
+                    selected = "left" if left_energy >= right_energy else "right"
+                wav.rewind()
+                values = pcm_values(wav, channels, width, n)
+            pairs = zip(values, values)
+            if selected == "mid":
+                data = ((a + b) / (2 * scale) for a, b in pairs)
+            elif selected == "side":
+                data = ((a - b) / (2 * scale) for a, b in pairs)
+            elif selected == "left":
+                data = (a / scale for a, _ in pairs)
+            else:
+                data = (b / scale for _, b in pairs)
+            return array("d", data), sr, digest, selected
 
 
 def read_at(signal, position):
@@ -172,11 +205,36 @@ def load_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def verify_recipe(saved, rendered, path="recipe"):
+    if type(saved) is not type(rendered):
+        raise ValueError(f"{path} differs from rendered recipe")
+    if isinstance(rendered, dict):
+        for key in sorted(saved.keys() ^ rendered.keys()):
+            raise ValueError(f"{path}.{key} differs from rendered recipe (missing or unexpected field)")
+        for key, value in rendered.items():
+            verify_recipe(saved[key], value, f"{path}.{key}")
+    elif isinstance(rendered, list):
+        if len(saved) != len(rendered):
+            raise ValueError(f"{path} length differs from rendered recipe")
+        for i, (a, b) in enumerate(zip(saved, rendered)):
+            verify_recipe(a, b, f"{path}[{i}]")
+    elif saved != rendered:
+        raise ValueError(f"{path} differs from rendered recipe")
+
+
 def make_bundle(source_path, score, seed, out, expected=None):
     if out.exists():
         raise ValueError(f"choose a new output directory: {out}")
-    source, sr, source_digest = read_source(source_path)
-    if expected and expected.get("source_sha256") != source_digest:
+    if not isinstance(score, dict):
+        raise ValueError("expected a JSON score object")
+    engine = expected.get("engine") if expected is not None else ENGINE
+    if engine not in (ENGINE, LEGACY_ENGINE):
+        raise ValueError("unknown render engine in recipe")
+    if engine == LEGACY_ENGINE and "source_channel" in score:
+        raise ValueError("source_channel is unavailable in version 1 recipes")
+    mode = "mid" if engine == LEGACY_ENGINE else score.get("source_channel", "auto")
+    source, sr, source_digest, selected = read_source(source_path, mode)
+    if expected is not None and expected.get("source_sha256") != source_digest:
         raise ValueError("source SHA-256 differs from recipe")
     if type(seed) is not int:
         raise ValueError("seed must be an integer")
@@ -187,10 +245,12 @@ def make_bundle(source_path, score, seed, out, expected=None):
         summary = render_audio(path, source, sr, score, seed)
         with path.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        if expected and expected.get("wav_sha256") != digest:
-            raise ValueError("render SHA-256 differs from recipe")
-        recipe = dict(engine=ENGINE, source_sha256=source_digest, seed=seed, score=score,
+        recipe = dict(engine=engine, source_sha256=source_digest, seed=seed, score=score,
                       sample_rate=sr, sections=summary, wav_sha256=digest)
+        if engine == ENGINE:
+            recipe["channel_used"] = selected
+        if expected is not None:
+            verify_recipe(expected, recipe)
         (tmp / "recipe.json").write_text(json.dumps(recipe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.rename(out)
     finally:
@@ -217,7 +277,7 @@ def main():
             result = make_bundle(a.source, load_json(a.score), a.seed, a.out)
         else:
             saved = load_json(a.recipe)
-            if not isinstance(saved, dict) or saved.get("engine") != ENGINE:
+            if not isinstance(saved, dict) or saved.get("engine") not in (ENGINE, LEGACY_ENGINE):
                 raise ValueError(f"expected recipe for {ENGINE}")
             result = make_bundle(a.source, saved["score"], saved["seed"], a.out, saved)
         print(f'{a.out}/mix.wav  {sum(s["grains"] for s in result["sections"])} grains  SHA-256 {result["wav_sha256"]}')

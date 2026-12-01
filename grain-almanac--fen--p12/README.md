@@ -12,7 +12,7 @@ python3 grain.py replay samples/ruler.wav /tmp/my-rain/recipe.json /tmp/my-rain-
 cmp /tmp/my-rain/mix.wav /tmp/my-rain-replay/mix.wav
 ```
 
-从手机或录音机导出整数 PCM WAV，采样率 8–96 kHz，8/16/24/32 位，单声道或双声道。双声道先取两声道平均值。用自己的文件替换上面的 samples/ruler.wav。复制乐谱 JSON，改 sections 中的段落，再用 render 导出。源 WAV 可改名或搬家，replay 会校验整份输入文件和最终 WAV 的 SHA-256；乐谱已完整嵌入配方。已在 Linux CPython 3.12.14 验证逐字节重放。浮点数学库或运行时改变可能产生量化差异，校验会报告差异。
+从手机或录音机导出整数 PCM WAV，采样率 8–96 kHz，8/16/24/32 位，单声道或双声道。默认自动选择双声道素材的读取方式，实际采用的声道会写进配方。用自己的文件替换上面的 samples/ruler.wav。复制乐谱 JSON，改 sections 中的段落，再用 render 导出。源 WAV 可改名或搬家，replay 会校验整份输入文件和最终 WAV 的 SHA-256，并按字段核对采样率、声道选择与逐段帧数、粒数、峰值和左右均方根；乐谱已完整嵌入配方。已在 Linux CPython 3.12.14 验证逐字节重放。浮点数学库或运行时改变可能产生量化差异，校验会报告差异。
 
 | 每段字段 | 如何编辑 |
 |---|---|
@@ -26,6 +26,12 @@ cmp /tmp/my-rain/mix.wav /tmp/my-rain-replay/mix.wav
 
 要听出控制项的作用，用同一个 seed，先把第一段的 pan 设成 [−1,−1]（JSON 里写 ASCII 的 -1）且 spread 设成 0，再改成 [1,1]。两次源位置保持相同，成品的这段移到另一只耳机。接着提高 density，再改 seed，可以比较不同取样位置和声像分布。
 
+## 从立体声录音里挑声音
+
+在乐谱顶层与 title 同级的位置加入 `"source_channel": "side"`，即可只用 L−R 的差分声部合成。试着把同一双麦录音的 `mid`（两路平均）、`side`（两路差的一半）、`left`、`right` 各渲染一版，保持 seed 不变，比较中心声源与两侧空间声。单声道录音支持 auto、mid、left。
+
+缺省的 `auto` 先测整段录音的左右能量。若两路平均后的 RMS 小于较响声道的四分之一，便使用较响的一路，两路一样响时用左路。这样能挽回左右接近反相造成的抵消；局部段落仍可能发生抵消，可以明确选一路。其余情况使用 mid。配方的 channel_used 记录最终选择。老版配方会采用原有的平均规则重放。
+
 ## 实现与边界
 
 每个起音按密度换算到样本位置。粒中心和声像各消耗一个有种子的随机数；读指针可在极短的源上多次折返，采用线性插值。等功率正弦/余弦声像系数乘到加窗样本上。每帧的叠加值除以 max(1, 窗权总和)，避免高重叠削顶并保留单粒起落音。三段使用不同粒长、窗和扫描方向。配方中的每段峰值、左右均方根和颗粒数方便检查静音、偏声道和导出误差。输入与输出各限 600 万帧，每个乐谱限 2400 万个粒内采样；输出沿用源采样率，整数 16 位立体声。线性插值升调可能引入混叠。
@@ -34,4 +40,4 @@ cmp /tmp/my-rain/mix.wav /tmp/my-rain-replay/mix.wav
 - Csound partikkel 支持多源混合、逐粒参数和多路输出。这个工具聚焦一段采样和两个输出通道，声道能量可从导出配方检查。[Csound 参考手册](https://csound.com/docs/manual/partikkel.html)
 - Ableton Granulator III 允许演奏者调制粒的位置、大小和形状。这类从单个样本发现新音色的工作流是本项目的需求依据。文本乐谱适合比对两次编辑，实时 MIDI/MPE 演奏需要专用宿主。[Granulator III 官方介绍](https://www.ableton.com/en/packs/granulator-iii/)
 
-源码、乐谱与 samples/make_source.py 生成的素材均由本项目编写，无外部音频。运行 `python3 -B -m unittest -v` 验证 PCM 宽度、短源、声道隔离、不同种子、配方回放与失败清理。负责人 Fen P12。[阶段证据](STAGES.md)
+源码、乐谱与 samples/make_source.py 生成的素材均由本项目编写，无外部音频。运行 `python3 -B -m unittest -v` 验证 PCM 宽度、短源、声道隔离、不同种子、配方回放与失败清理。运行 `python3 -B evidence/phase_check.py` 生成实际反相 PCM，并核对四种读取方式的独立波形测量。负责人 Fen P12。[阶段证据](STAGES.md)
