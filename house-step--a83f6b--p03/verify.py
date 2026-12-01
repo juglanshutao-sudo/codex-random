@@ -10,12 +10,16 @@ from math import gcd
 from pathlib import Path
 
 
+def webster_winners(weights, limit):
+    # Inverse priority sorts ascending. Group index resolves exact ties.
+    priorities = sorted((Fraction(2 * s + 1, w), i)
+                        for i, w in enumerate(weights) for s in range(limit))
+    return [i for _, i in priorities[:limit]]
+
+
 def oracle(weights):
     total = sum(weights)
-    # Sort the entire global list of possible awards, comparing exact rationals.
-    priority = sorted((Fraction(-(2 * s + 1), w), -i)
-                      for i, w in enumerate(weights) for s in range(31))
-    winners = [-entry[1] for entry in reversed(priority)]
+    winners = webster_winners(weights, 31)
     for h in range(3,32):
         numerator = [h*w for w in weights]
         floor = [n//total for n in numerator]
@@ -37,6 +41,29 @@ def oracle(weights):
 
 def label_losers(old, new):
     return "".join("ABC"[i] for i in range(3) if old[i]>new[i])
+
+
+def verify_certificate(kind, cert, weights, h, old, new):
+    winners = webster_winners(weights, h + 1)
+    total = sum(weights)
+    stages = []
+    for n, (hamilton, webster, tie) in ((h, old), (h + 1, new)):
+        floors = [n * w // total for w in weights]
+        stages.append(dict(h=n, denominator=total, floors=floors,
+                           residues=[n * w % total for w in weights],
+                           surplus=n - sum(floors), Hamilton=list(hamilton),
+                           Webster=list(webster), tie=tie))
+    expected = dict(weights=list(weights), stages=stages,
+                    Hamilton_losers=label_losers(old[0], new[0]),
+                    Webster_round_winners=["ABC"[i] for i in winners],
+                    Webster_priorities_at_h=[
+                        f"{w}/{2 * winners[:h].count(i) + 1}" for i, w in enumerate(weights)])
+    if set(cert) != set(expected):
+        raise ValueError(f"{kind}: certificate fields do not match")
+    for field, value in expected.items():
+        # Canonical JSON keeps booleans distinct from integer counts.
+        if json.dumps(cert[field], sort_keys=True) != json.dumps(value, sort_keys=True):
+            raise ValueError(f"{kind}: incorrect {field}")
 
 
 def audit(directory):
@@ -82,14 +109,7 @@ def audit(directory):
     assert {str(h):dict(v) for h,v in by_seats.items()} == summary["by_initial_seats"]
     assert set(first) == set(witnesses)
     for k,(w,h,old,new) in first.items():
-        cert = witnesses[k]
-        assert list(w) == cert["weights"] and cert["Hamilton_losers"] == label_losers(old[0],new[0])
-        for step,state,n in zip(cert["stages"],(old,new),(h,h+1)):
-            assert step["h"] == n and step["denominator"] == sum(w)
-            assert step["floors"] == [n*x//sum(w) for x in w]
-            assert step["residues"] == [n*x%sum(w) for x in w]
-            assert step["surplus"] == n-sum(step["floors"])
-            assert (tuple(step["Hamilton"]),tuple(step["Webster"]),step["tie"]) == state
+        verify_certificate(k, witnesses[k], w, h, old, new)
     assert summary["H1"] == ("strict" in first and sum(first["strict"][0]) <= 25 and totals["Webster_losses"] == 0)
     assert summary["H2"] == (totals["Hamilton_losses"] > 0 and 3*totals["strict_losses"] >= totals["Hamilton_losses"])
     print(f"Verified {len(weights_list)} triples, {len(seen)} ratios, {totals['transitions']} transitions, "

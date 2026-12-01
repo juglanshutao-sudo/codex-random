@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#234a41"><link rel="icon" href="data:,"><title>Cord Exchange · Briarwick Telephone Co.</title>
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="desk.js"></script></head>
+<body><main>
+<header><a class="brand" href="#console"><svg viewBox="0 0 48 42" aria-hidden="true"><path d="M4 25a20 20 0 0 1 40 0M10 24a14 14 0 0 1 28 0M16 23a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 28h9l3-5h14l3 5h9v7H5z" fill="currentColor"/><circle cx="24" cy="29" r="3" fill="#f7f2e4"/></svg><span>Briarwick<br>Telephone Co.</span></a>
+<button class="link" id="help" type="button">Operator's guide <span aria-hidden="true">↗</span></button></header>
+<div class="heading"><div><h1>Cord Exchange<span>.</span></h1><p>Work the town switchboard, one connection at a time.</p></div>
+<label class="shift"><span class="micro">Your shift</span><select id="shift"><option value="0">Morning desk</option><option value="1">Market rush</option></select></label></div>
+<div class="workbench">
+<section id="console" aria-label="Telephone switchboard" class="cabinet">
+<div class="plate"><i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+<div class="plate-head"><span class="maker">Briarwick</span><span class="engraved">SUBSCRIBER EXCHANGE</span></div>
+<div class="jacks" id="jacks"></div>
+<div class="divider"><span></span><b>CORD PAIRS</b><span></span></div>
+<div id="cords" class="cords"></div><svg class="wires" aria-hidden="true" id="wires"></svg>
+</div></section>
+<aside class="paper"><div class="paper-head"><h2>Operator's slip</h2><span id="slipno" class="micro"></span></div>
+<div class="statistics"><div><span class="micro">Beat</span><strong id="beat"></strong></div><div><span class="micro">Served</span><strong id="score"></strong></div><div><span class="micro">Missed</span><strong id="misses"></strong></div></div>
+<section class="instruction"><span class="micro" id="context"></span><h3 id="cue"></h3><p id="detail"></p><button id="primary" class="primary"></button></section>
+<div class="lower"><div class="lower-head"><h3>Line log</h3><button id="history" class="smalllink">Review shift</button></div><ol id="log"></ol></div>
+</aside></div>
+<footer><span id="saved">Progress saved on this device</span><button id="restart" class="smalllink">Restart shift</button></footer>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<dialog id="dialog"><div class="modal-head"><h2 id="modalTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="modalBody"></div></dialog>
+</main></body></html>

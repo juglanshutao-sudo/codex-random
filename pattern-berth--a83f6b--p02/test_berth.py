@@ -112,3 +112,54 @@ class EntryPointTests(unittest.TestCase):
             self.assertTrue((dest / "worst.csv").is_file())
             self.assertIn("H2", (dest / "report.md").read_text())
             self.assertEqual(self.command("study", "--out", dest).returncode, 2)
+
+
+class MutationTests(unittest.TestCase):
+    def test_best_fit_cannot_open_avoidable_boxes(self):
+        stream = [4] * 4
+        frames = packing.replay([4], stream)
+        forged = [f._replace(best_bin=i, best_count=i, best_remaining=6)
+                  for i, f in enumerate(frames, 1)]
+        with self.assertRaisesRegex(ValueError, "best.*step 2"):
+            packing.audit([4], stream, forged)
+
+    def test_reservation_cannot_change_pools_even_at_same_final_cost(self):
+        history, stream = [4, 4, 6], [4] * 4
+        correct = packing.replay(history, stream)
+        forged = [f._replace(reserve_bin=b, reserve_count=c, reserve_remaining=r)
+                  for f, (b,c,r) in zip(correct, [(1,1,6), (1,1,2), (2,2,6), (3,3,6)])]
+        self.assertEqual(correct[-1].reserve_count, forged[-1].reserve_count)
+        with self.assertRaisesRegex(ValueError, "reserve.*step 2"):
+            packing.audit(history, stream, forged)
+
+    def test_earliest_tiebreak_for_each_policy(self):
+        stream = [6, 6, 4]
+        for policy in ("best", "reserve"):
+            with self.subTest(policy=policy):
+                frames = packing.replay([6], stream)
+                frames[-1] = frames[-1]._replace(**{policy + "_bin": 2})
+                with self.assertRaisesRegex(ValueError, policy + ".*step 3"):
+                    packing.audit([6], stream, frames)
+
+
+class AblationTests(unittest.TestCase):
+    def test_fixed_rate_control_matches_raw_study_for_all_256_rows(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder) / "ablation"
+            run = subprocess.run([sys.executable, "-B", str(CLI), "ablate", "--out", str(dest)],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            with (CLI.parent / "evidence/v1/raw.csv").open() as file:
+                original = list(csv.DictReader(file))
+            with (dest / "raw.csv").open() as file:
+                rows = list(csv.DictReader(file))
+            self.assertEqual(len(rows), 256)
+            for a, b in zip(original, rows, strict=True):
+                for key in ("seed", "p_large", "order", "order_sha256", "best_bins",
+                            "reserve_bins", "offline"):
+                    self.assertEqual(a[key], b[key])
+                fixed = max(int(a["small"]), int(a["large"]))
+                self.assertEqual(int(b["fixed_bins"]), fixed)
+                self.assertEqual(float(b["history_gain"]), 100*(fixed-int(a["reserve_bins"]))/512)
+                self.assertAlmostEqual(float(a["delta_per_100"]),
+                                       float(b["fixed_vs_best"]) + float(b["history_gain"]))

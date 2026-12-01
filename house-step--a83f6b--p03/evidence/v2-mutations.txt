@@ -1,0 +1,8 @@
+V1 before repair: empty stages returned 0 (reproduced).
+pristine: exit 0; Verified 3561 triples, 2968 ratios, 99708 transitions, 4 minimum certificates and both hypothesis decisions.
+empty: exit 1; ValueError: strict: incorrect stages
+short: exit 1; ValueError: strict: incorrect stages
+long: exit 1; ValueError: strict: incorrect stages
+content: exit 1; ValueError: strict: incorrect stages
+winners: exit 1; ValueError: strict: incorrect Webster_round_winners
+priorities: exit 1; ValueError: strict: incorrect Webster_priorities_at_h
