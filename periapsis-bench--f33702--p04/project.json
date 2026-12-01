@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P04",
+  "slot": "P04",
+  "title": "Periapsis Bench",
+  "category": "F",
+  "purpose": "研究高偏心率椭圆近拱点的求解误差如何影响真近点角与位置。",
+  "mechanism": "以精确二进制输入和 90 位十进制参考解，对照两种 Newton 初值、二分和残差提前停止。",
+  "path": "periapsis-bench--f33702--p04",
+  "owner": "/root/p04",
+  "status": "in_review",
+  "run": "python bench.py case 0x1.fffffffe00000p-1 0x1.0p-48",
+  "verify": "python -m unittest -v",
+  "demo": "evidence/periapsis.png",
+  "research": true,
+  "demand": false,
+  "docs": "docs/stages.md"
+}

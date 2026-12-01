@@ -82,12 +82,6 @@ class Similarity:
         return 2*(1-self.width)*math.sqrt(t)/(SQRT_PI*math.erf(self.b))
 
 
-def constitutive(h, latent, width):
-    """Invert H=T+latent*f, including the sharp latent plateau."""
-    fraction = max(0., min(1., h/(latent+width)))
-    return h-latent*fraction, fraction
-
-
 def half_front(fraction, dx):
     """Linearly interpolate cell centres, including the fully liquid hot wall."""
     left_x, left_f = 0., 1.
@@ -117,6 +111,7 @@ def simulate(ste, width, n, length, fourier, times):
     if dt_max == 0 or times[-1] / dt_max * n > 100_000_000:
         raise ValueError("case exceeds 100 million cell updates; reduce time or cell count")
     latent = 1/ste
+    mush_diffusivity = width/(latent+width)
     enthalpy = [0.]*n
     temp = [0.]*n
     # Zero normal flux at the right face. Boundary flux is evaluated at the old time.
@@ -136,7 +131,7 @@ def simulate(ste, width, n, length, fourier, times):
             enthalpy[-1] += fourier_step*incoming
             # Evaluate temperatures after every cell has used the old flux field.
             # The algebraic piecewise form avoids cancellation on the sharp plateau.
-            temp = [h if h < 0 else h*regular.d if h <= latent+width else h-latent
+            temp = [h if h < 0 else h*mush_diffusivity if h <= latent+width else h-latent
                     for h in enthalpy]
         time = endpoint
         steps += count

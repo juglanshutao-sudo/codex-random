@@ -4,7 +4,6 @@ import argparse
 import csv
 import json
 import math
-import sys
 from pathlib import Path
 
 from model import Similarity, simulate
@@ -110,7 +109,15 @@ def run_study(out):
     csv_rows(out/"sweep.csv", rows)
     csv_rows(out/"halvings.csv", pairs)
     csv_rows(out/"convergence.csv", rms)
-    csv_rows(out/"sensitivity.csv", sensitivity(result["largest_half_front_worsening"]))
+    controls = [dict(scenario="largest_worsening", **r)
+                for r in sensitivity(result["largest_half_front_worsening"])]
+    # Stress tail reflection at the largest diffusivity/longest time, with sharp control.
+    for control, n, length, fo in (("default", 64, 1., .25), ("half_dt", 64, 1., .125),
+                                   ("double_domain_fixed_dx", 128, 2., .25)):
+        for width in (0., .2):
+            r = simulate(3., width, n, length, fo, TIMES)[-1][0]
+            controls.append(dict(scenario="broad_tail", control=control, **r))
+    csv_rows(out/"sensitivity.csv", controls)
     (out/"summary.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 

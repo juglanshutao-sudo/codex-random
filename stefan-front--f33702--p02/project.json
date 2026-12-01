@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P02",
+  "slot": "P02",
+  "title": "Stefan Front Bench",
+  "category": "F",
+  "purpose": "热传导研究者比较熔化界面定位方法",
+  "mechanism": "一维焓有限体积与两套连续相似解对照，分开网格误差与温区偏差",
+  "path": "stefan-front--f33702--p02",
+  "owner": "/root/p02",
+  "status": "in_review",
+  "run": "python bench.py case --out /tmp/stefan-f33702-demo",
+  "verify": "python -m unittest -v",
+  "demo": "data/summary.json",
+  "research": true,
+  "demand": false,
+  "docs": "docs/stages.md"
+}
