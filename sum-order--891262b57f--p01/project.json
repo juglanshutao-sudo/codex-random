@@ -11,9 +11,14 @@
   "core_mechanism": "在相同分块与补偿预算下按消去强度挑选四块重算，以精确有理数参考比较正确舍入率",
   "inputs_outputs": "浮点序列与排列种子 → 正确舍入结果、逐序列误差与反例",
   "owner": "/root/p01",
-  "status": "已登记",
+  "status": "独立评审中",
   "exploration": true,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P01/1",
-  "claim_sequence": 145
+  "claim_sequence": 145,
+  "version": "V1",
+  "validated_code": "733674a9bdd1f0b0a9055e109e3e510e4053a826",
+  "demo": "README.md",
+  "evidence": "evidence/registered/summary.json",
+  "run": "python3 -B experiment.py study --out study-results"
 }
