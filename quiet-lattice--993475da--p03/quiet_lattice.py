@@ -36,7 +36,11 @@ def quantize(source, method, u, v):
         offset = u
     else:
         raise ValueError(f"Unknown method {method}")
-    unbounded = np.floor(source + offset + 0.5)
+    shifted = source + offset
+    lower = np.floor(shifted)
+    # At a half step, adding 0.5 to the input can round its lower neighbor up.
+    # Compare to the exactly representable boundary of the current PCM cell.
+    unbounded = lower + (shifted >= lower + 0.5)
     codes = unbounded.clip(-128, 127).astype(np.int8)
     decoded = codes.astype(float) - (u if method == "sub" else 0.0)
     return codes, decoded, unbounded != codes
