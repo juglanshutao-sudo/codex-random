@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Label Weave — TextGrid transfer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <div class="title">
+      <div aria-hidden="true" class="brand"><i></i><i></i><i></i></div>
+      <h1>Label Weave</h1>
+    </div>
+    <p>Audacity labels <span aria-hidden="true">→</span> <span class="visually-hidden">to</span> Praat TextGrid</p>
+  </header>
+
+  <section aria-label="Open a label project" class="source">
+    <div class="file-summary">
+      <span class="caption">Source file</span>
+      <strong id="filename">No labels loaded</strong>
+      <span id="summary">Open a UTF-8 label export or a saved project.</span>
+    </div>
+    <div class="open-actions">
+      <label class="button primary upload">
+        Open labels or project
+        <input id="input-file" type="file" accept=".txt,.tsv,.json">
+      </label>
+      <button id="sample" type="button">Load example</button>
+    </div>
+  </section>
+
+  <p id="error" role="alert" hidden></p>
+  <p id="status" role="status" class="visually-hidden"></p>
+
+  <div id="workspace" hidden>
+    <section class="timeline-panel" aria-labelledby="timeline-title">
+      <header class="section-head">
+        <div>
+          <h2 id="timeline-title">Tier map</h2>
+          <p>Overlapping intervals and coincident points get separate tracks.</p>
+        </div>
+        <div class="controls">
+          <label for="grid-end">Grid end <span>(s)</span></label>
+          <input type="number" id="grid-end" min="0" step="any">
+          <button id="set-end" type="button">Set end</button>
+        </div>
+      </header>
+      <div id="timeline"></div>
+      <div class="key"><span><i class="interval-symbol"></i> Interval</span><span><i class="point-symbol"></i> Point</span><span>Unmarked spans export as empty intervals.</span></div>
+    </section>
+
+    <div class="workbench">
+      <section class="handoff" aria-labelledby="handoff-title">
+        <h2 id="handoff-title">Source labels</h2>
+        <div class="table-frame" tabindex="0" aria-label="Scrollable source labels">
+          <table>
+            <thead><tr><th scope="col">Line</th><th scope="col">Label</th><th scope="col">Start → end (s)</th><th scope="col">Tier</th></tr></thead>
+            <tbody id="labels"></tbody>
+          </table>
+        </div>
+      </section>
+      <aside aria-labelledby="inspect-title">
+        <h2 id="inspect-title">Label details</h2>
+        <p id="detail-prompt">Select a mark or a source label to edit its destination.</p>
+        <div id="inspector" hidden>
+          <p id="selected-label"></p>
+          <p id="selected-time"></p>
+          <p id="selected-frequency"></p>
+          <label for="destination">Destination tier</label>
+          <select id="destination"></select>
+          <label for="tier-name">Tier name</label>
+          <input id="tier-name" maxlength="100" placeholder="Use default name">
+          <button id="apply" type="button">Apply tier change</button>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="export">
+      <span>Export files</span>
+      <div>
+        <button id="textgrid" class="primary" type="button">TextGrid</button>
+        <button id="csv" type="button">Audit CSV</button>
+        <button id="save" type="button">Save project</button>
+      </div>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
