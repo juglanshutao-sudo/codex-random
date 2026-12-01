@@ -41,3 +41,18 @@ These examples use 16,384 grid points. Across all conditions, doubling the grid 
 - [Frozen criteria and three inspected sources](CONTRACT.md) include the MIT Fejér kernel and 0/1 Gibbs derivations and Harvey Mudd’s independent square-wave treatment. Compared with their single-wave examples this study varies duty, measures width and verifies smooth-mode bias. Those references provide broader theory.
 - [All pulse conditions](evidence/pulses.csv), [smooth and DC controls](evidence/controls.csv), [analytical peak comparisons](evidence/witness.csv), [sampling sensitivity](evidence/sensitivity.csv) and [machine verdict](evidence/verdict.json).
 - [Iteration record](ITERATIONS.md). Code, numerical fixtures and figure are original to this batch. Source papers were read for methods. No external signal files or source code were copied.
+
+## Continuous excursion and full-period error
+
+The `continuous` object in each custom comparison estimates how much excursion the grid could miss. In exact arithmetic a twice differentiable reconstruction g differs from its linear interpolant by at most max|g″|/(8N²) on a periodic N-point grid. For Fourier coefficients cₖ and method weights wₖ, summing 2(2πk)²|cₖwₖ| bounds max|g″| with phase in turns. Consequently the continuous excursion lies between the sampled value and that value plus the interpolation bound. These floating-point bounds cover the mathematical grid spacing error. Roundoff is additional. Fejér’s positive kernel gives the sharper theoretical excursion of exactly zero. The curvature estimate concerns **amplitude** and supplies no bound on threshold position. [Stony Brook AMS 527, piecewise interpolation error](https://www.ams.stonybrook.edu/~jiao/teaching/ams527/lectures/10_PiecewiseInterp.pdf)
+
+Mean squared error measures fidelity over the whole period, including both plateaus and both edges. Orthogonality gives the hard-cutoff error as d(1−d)−2Σ|cₖ|² for 1≤k≤K. Averaging adds the energy 2Σ(1−wₖ)²|cₖ|² of the changes to retained harmonics. At half duty and K=31, Fejér averaging increased the integrated squared error from 0.00316526 to 0.00633154. This complements its improvement in range preservation. [MIT 18.103, Fourier orthogonality](https://math.mit.edu/~jerison/103/handouts/fseries1.pdf)
+
+```sh
+python review_checks.py
+python continuous_checks.py reproduced/continuous.csv
+```
+
+The second command checks each Fourier error estimate against phase-space Gauss–Legendre integration, splitting panels at the jumps. It also tests a fourfold denser grid against the amplitude bound. The last pair of rows uses an extra 22%-duty case whose coarse Dirichlet grid misses an excursion visible on refinement. [All continuum checks](evidence/continuous.csv)
+
+[Independent source review](reviews/literature.md) · [method review](reviews/method.md) · [reproduction review](reviews/reproduction.md)

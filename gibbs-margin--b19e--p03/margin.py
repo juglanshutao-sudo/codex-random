@@ -6,6 +6,7 @@ from fractions import Fraction
 import json
 from pathlib import Path
 
+from diagnostics import continuum_metrics
 from gibbs import METHODS, analyze, compare_with_resolution, independent_peak, smooth_controls
 
 
@@ -91,7 +92,12 @@ def main():
     duty = float(args.duty)
     if not 0 < duty < 1:
         parser.error("duty is too close to 0 or 1 to represent")
-    print(json.dumps([compare_with_resolution(duty, args.budget, args.points, m) for m in METHODS], indent=2))
+    rows = []
+    for method in METHODS:
+        row = compare_with_resolution(duty, args.budget, args.points, method)
+        row["continuous"] = continuum_metrics(row)
+        rows.append(row)
+    print(json.dumps(rows, indent=2))
     return 0
 
 
