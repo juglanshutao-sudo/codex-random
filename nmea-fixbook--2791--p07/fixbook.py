@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, deque
 from contextlib import nullcontext
 from datetime import date, datetime, timedelta
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import math
@@ -11,6 +12,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+from typing import NamedTuple
 
 DAY_US = 86_400_000_000
 DECIMAL = re.compile(r"-?\d+(?:\.\d+)?\Z", re.ASCII)
@@ -163,9 +165,37 @@ def timestamp(dt):
     return dt.isoformat() + "Z"
 
 def separation(a,b):
-    lon1, lat1, lon2, lat2 = map(math.radians, [*a,*b])
-    h = math.sin((lat2-lat1)/2)**2 + math.cos(lat1)*math.cos(lat2)*math.sin((lon2-lon1)/2)**2
-    return 12_742_017.6 * math.asin(math.sqrt(min(1.0,h)))
+    # Both meridian labels describe the same line. Longitude vanishes at a pole.
+    lat1, lat2 = map(math.radians, (a[1], b[1]))
+    delta_lon = math.radians(math.remainder(b[0] - a[0], 360.0))
+    h = math.sin((lat2 - lat1) / 2) ** 2
+    if abs(a[1]) != 90 and abs(b[1]) != 90:
+        h += math.cos(lat1) * math.cos(lat2) * math.sin(delta_lon / 2) ** 2
+    return 12_742_017.6 * math.asin(math.sqrt(min(1.0, h)))
+
+def report_distance(metres):
+    # Preserve sub-millimetre discrepancies when the selected tolerance is zero.
+    return round(metres, 3) or metres
+
+def tolerance(text):
+    try:
+        value = Decimal(text)
+    except InvalidOperation:
+        raise argparse.ArgumentTypeError("时差必须为十进制毫秒") from None
+    if not value.is_finite() or not 0 <= value <= 10000:
+        raise argparse.ArgumentTypeError("时差须在 0–10000 ms 内")
+    return value
+
+def maximum_microseconds(value):
+    if value < Decimal("0.001"):
+        return 0
+    numerator, denominator = value.as_integer_ratio()
+    return numerator * 1000 // denominator
+
+class Candidate(NamedTuple):
+    line: int
+    delta_us: int
+    gga_date: str
 
 def candidates(rows, tolerance_us, line_window):
     edges = {r["line"]:[] for r in rows}
@@ -182,24 +212,45 @@ def candidates(rows, tolerance_us, line_window):
             delta = (g["time_us"] - r["time_us"] + DAY_US//2) % DAY_US - DAY_US//2
             if abs(delta) <= tolerance_us:
                 g_day = utc(r["date"],r["time_us"] + delta).date().isoformat()
-                edges[g["line"]].append((abs(delta), r["line"],g_day))
-                edges[r["line"]].append((abs(delta), g["line"],g_day))
+                edges[g["line"]].append(Candidate(r["line"], delta, g_day))
+                edges[r["line"]].append(Candidate(g["line"], delta, g_day))
         recent.append(row)
     best = {}
+    decisions = {}
     for row in rows:
-        options = sorted(edges[row["line"]])
+        line = row["line"]
+        options = edges[line]
         if not options:
             continue
-        if row["kind"] == "GGA" and len({x[2] for x in options}) > 1:
-            continue
-        if len(options) == 1 or options[0][0] < options[1][0]:
-            best[row["line"]] = options[0][1]
-    return edges, {i:j for i,j in best.items() if best.get(j)==i}
+        nearest = min(abs(edge.delta_us) for edge in options)
+        closest = [edge.line for edge in options if abs(edge.delta_us) == nearest]
+        if row["kind"] == "GGA" and len({edge.gga_date for edge in options}) > 1:
+            decisions[line] = "multiple_dates"
+        elif len(closest) > 1:
+            decisions[line] = "equal_nearest"
+        else:
+            best[line] = closest[0]
+            decisions[line] = "unique_nearest"
+    pairs = {i:j for i,j in best.items() if best.get(j) == i}
+    return edges, pairs, decisions, best
 
-def reconcile(stream, tolerance_us, line_window, conflict_m):
+def ambiguity(row, options, decisions, best):
+    line = row["line"]
+    reason = "not_reciprocal" if line in best else decisions[line]
+    evidence = []
+    for edge in sorted(options):
+        evidence.append({
+            "line": edge.line, "gga_minus_rmc_ms": edge.delta_us / 1000,
+            "gga_date": edge.gga_date, "peer_decision": decisions[edge.line],
+            "peer_best_line": best.get(edge.line),
+        })
+    return problem(row, "ambiguous", reason=reason, candidates=evidence,
+                   candidate_lines=[item["line"] for item in evidence])
+
+def reconcile(stream, tolerance_ms, line_window, conflict_m):
     rows, issues, summary = decode(stream)
     index = {row["line"]:row for row in rows}
-    edges, pairs = candidates(rows,tolerance_us,line_window)
+    edges, pairs, decisions, best = candidates(rows, maximum_microseconds(tolerance_ms), line_window)
     features = []
     for row in rows:
         n = row["line"]
@@ -224,7 +275,7 @@ def reconcile(stream, tolerance_us, line_window, conflict_m):
         if conflicting:
             for item in sources:
                 issues.append(problem(item,"position_conflict",source_lines=[x["line"] for x in sources],
-                                      separation_m=round(distance,3)))
+                                      separation_m=report_distance(distance)))
         if invalid:
             state = "invalid"
         elif conflicting:
@@ -238,17 +289,21 @@ def reconcile(stream, tolerance_us, line_window, conflict_m):
             if r:
                 coords = r["coordinates"]
         if partner is None:
-            reason = "ambiguous" if edges[n] else ("gga_only" if g else "rmc_only")
-            issues.append(problem(row,reason,candidate_lines=sorted(x[1] for x in edges[n])))
+            if edges[n]:
+                issues.append(ambiguity(row, edges[n], decisions, best))
+            else:
+                issues.append(problem(row, "gga_only" if g else "rmc_only", candidate_lines=[]))
         props = {"state":state,"utc":stamp,"gga_minus_rmc_ms":signed_ms,
-                 "separation_m":round(distance,3) if distance is not None else None,
+                 "separation_m":report_distance(distance) if distance is not None else None,
                  "sources":[{k:v for k,v in x.items() if k!="time_us"} for x in sources]}
         features.append({"type":"Feature","id":n,"properties":props,
                          "geometry":{"type":"Point","coordinates":coords} if coords else None})
     issues.sort(key=lambda i:i["line"])
     summary.update(features=len(features), mapped=sum(f["geometry"] is not None for f in features),
                    states=dict(Counter(f["properties"]["state"] for f in features)),issue_count=len(issues),
-                   settings={"tolerance_ms":tolerance_us/1000,"line_window":line_window,"conflict_m":conflict_m})
+                   settings={"tolerance_ms":float(tolerance_ms),"line_window":line_window,"conflict_m":conflict_m})
+    if Decimal(str(float(tolerance_ms))) != tolerance_ms:
+        summary["settings"]["tolerance_ms_exact"] = str(tolerance_ms)
     return {"type":"FeatureCollection","features":features}, issues, summary
 
 def export(target, geo, issues, summary):
@@ -275,12 +330,12 @@ def main():
     parser = argparse.ArgumentParser(description="航迹对钟簿 · 从 NMEA 日志重建可审计的定位观测")
     parser.add_argument("input",help="ASCII NMEA 日志，或 - 以读取标准输入")
     parser.add_argument("--out",required=True,type=Path,help="新建结果目录，父目录须已存在")
-    parser.add_argument("--tolerance-ms",default=350,type=float,help="最大时差，毫秒，默认 350")
+    parser.add_argument("--tolerance-ms",default=Decimal("350"),type=tolerance,help="最大时差，毫秒，默认 350")
     parser.add_argument("--line-window",default=64,type=int,help="候选最大物理行距，默认 64")
     parser.add_argument("--conflict-m",default=25,type=float,help="坐标分歧阈值，米，默认 25")
     args = parser.parse_args()
-    if not 0 <= args.tolerance_ms <= 10000 or not 1 <= args.line_window <= 4096:
-        parser.error("时差须在 0–10000 ms 内，行距须在 1–4096 内")
+    if not 1 <= args.line_window <= 4096:
+        parser.error("行距须在 1–4096 内")
     if not math.isfinite(args.conflict_m) or args.conflict_m < 0:
         parser.error("距离阈值须为非负有限数")
     try:
@@ -288,7 +343,7 @@ def main():
             parser.error(f"结果目录已存在：{args.out}")
         source = nullcontext(sys.stdin.buffer) if args.input == "-" else open(args.input,"rb")
         with source as stream:
-            geo,issues,stats = reconcile(stream, round(args.tolerance_ms*1000),args.line_window,args.conflict_m)
+            geo,issues,stats = reconcile(stream, args.tolerance_ms,args.line_window,args.conflict_m)
         export(args.out,geo,issues,stats)
     except OSError as exc:
         parser.exit(2,f"无法处理文件：{exc}\n")

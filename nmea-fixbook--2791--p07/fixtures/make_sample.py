@@ -25,3 +25,11 @@ if __name__ == "__main__":
              gga("000007", q="6"), rmc("000007", "010125", mode="E"),
              frame("GPVTG,0,T,,M,0,N,0,K,A")]
     Path(__file__).with_name("midnight.nmea").write_text("\n".join(lines)+"\n", encoding="ascii")
+
+    # Three independent decision cases: competing calendar dates, tied nearest
+    # times within a date, and a neighbour already paired to a closer record.
+    ambiguity = [rmc("235959.900", "311224"), gga("000000.050"),
+                 rmc("000000.100", "020125"), gga("120000.100"),
+                 rmc("120000.200", "010125"), rmc("120000.000", "010125"),
+                 gga("180000.100"), rmc("180000.000", "010125"), gga("180000.000")]
+    Path(__file__).with_name("ambiguity.nmea").write_text("\n".join(ambiguity)+"\n", encoding="ascii")

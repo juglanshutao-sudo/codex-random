@@ -50,3 +50,15 @@ ogrinfo -ro -al -so demo/midnight/fixes.geojson
 ```
 
 OGR 是独立可选读回工具，实测 GDAL 3.10.3，读取 10 个 Point 类型要素，包括空几何。代码与示例按单台设备、单段连续采集设计。缺 GPS 日期、孤立 GGA 或已知中断请查原日志；同 talker 的多台设备混接、系统性的错误日期和接收机本身报告的错误位置无法由一对语句排除。程序在内存中保留来源与结果，适合分段文件。未接硬件，测试样本不代表硬件精度。[需求与参照](research/brief.md) · [迭代记录](research/iterations.md)
+
+## 复核一个有歧义的定位
+
+运行 `python fixbook.py fixtures/ambiguity.nmea --out audit-dates`。[完整异常清单](demo/ambiguity/issues.jsonl) 包含以下三个可独立追溯的判断。
+
+| 行号 | reason | 查看 candidates |
+| --- | --- | --- |
+| 2 | multiple_dates | 第 1 行 RMC 导出 1 月 1 日（+150 ms），第 3 行 RMC 导出 1 月 2 日（−50 ms）。程序保留两个可能日期。 |
+| 4 | equal_nearest | 两个候选来自同一天，对应 −100、+100 ms，等距。 |
+| 7 | not_reciprocal | 第 8 行 RMC 优先与时刻完全相同的第 9 行 GGA 配对，peer_best_line 为 9。 |
+
+gga_minus_rmc_ms 始终按 GGA 减 RMC 给出符号。peer_decision 指对方的独立判定，peer_best_line 为对方的唯一首选；如果对方也处于等距或异日歧义，此字段为空。精确十进制时差 0.0006 ms 会排除相差 1 微秒的句对。零米容差将 +180° 与 −180° 经线的同一点和同一极点识别为重合。
