@@ -9,6 +9,16 @@
   "entry": "slewbound.py",
   "run": "python slewbound.py examples/dropout.csv --floor 0 --ceiling 1 --slew 1",
   "demo": "evidence/demo.json",
-  "verification": ["test_slewbound.py", "experiment.py", "evidence/runs.csv", "evidence/summary.json", "docs/results.md"],
-  "status": "V1 ready for independent review"
+  "verification": [
+    "test_slewbound.py",
+    "experiment.py",
+    "evidence/runs.csv",
+    "evidence/summary.json",
+    "docs/results.md",
+    "test_planning.py",
+    "verify_plan.py",
+    "evidence/planning-runs.csv",
+    "evidence/priorities.json"
+  ],
+  "status": "V3 ready for independent verification"
 }

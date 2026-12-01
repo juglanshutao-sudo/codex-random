@@ -37,3 +37,14 @@ python -B experiment.py --out reproduction
 ## 来源与许可
 
 本项目代码、示例及合成数据由本批次原创，按 [MIT 许可](LICENSE) 提供。实验基线通过 SciPy 官方 API 调用 PCHIP；SciPy 采用 BSD-3-Clause，依赖未随源码分发。变化速度包络基于 McShane–Whitney 理论。对标的工具、论文、链接与访问日期见预注册记录。
+
+## 给积分区间设定宽度预算
+
+若设备缓存允许在每个原始缺口取回一个中点读数，可用下列命令找到达到目标保证所需的最少补点数。下例预算为 9.1，CLI 选中时刻 7。即使读到最不利的 6/5，剩余总宽度也只有 9.05。计算仅需标准库。
+
+```bash
+python slewbound.py examples/priorities.csv --floor 0 --ceiling 4 --slew 1 --width-budget 91/10
+python -B verify_plan.py > planning-replay.csv
+```
+
+第二条命令使用实验依赖 SciPy，重放 212 种条件下的独立优化。各候选点的保证收益、不可满足的预算和“最宽缺口优先”的反例见[补测推导与实验](docs/planning.md)。
