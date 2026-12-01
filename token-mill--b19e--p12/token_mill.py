@@ -75,6 +75,31 @@ def machine_table(m):
                     "next": row} for i, row in enumerate(m.transitions)]}
 
 
+def compact_table(table):
+    """Merge states with equal future transition and complete acceptance behavior."""
+    states = table["states"]
+
+    def partition(keys):
+        ids = {}
+        return [ids.setdefault(key, len(ids)) for key in keys]
+
+    groups = partition(tuple(row["accepts"]) for row in states)
+    while True:
+        keys = ((groups[i], tuple(-1 if dst < 0 else groups[dst] for dst in row["next"]))
+                for i, row in enumerate(states))
+        refined = partition(keys)
+        if refined == groups:
+            break
+        groups = refined
+    result = []
+    for i, group in enumerate(groups):
+        if group == len(result):
+            row = states[i]
+            result.append({"id": group, "accepts": row["accepts"],
+                           "next": [-1 if dst < 0 else groups[dst] for dst in row["next"]]})
+    return {**table, "start": groups[table["start"]], "states": result}
+
+
 def trace(m, source):
     """Audit the first token decision, including any nonaccepting lookahead."""
     state, best = 0, None
@@ -108,6 +133,8 @@ def main(args=None):
         sub.add_argument("rules", help="ordered JSON rule file or - for stdin")
         if command in ("scan", "trace"):
             sub.add_argument("input", help="ASCII input file or - for stdin")
+        if command == "table":
+            sub.add_argument("--compact", action="store_true", help="merge behaviorally indistinguishable states")
         if command == "scan":
             sub.add_argument("--show-skipped", action="store_true")
     cfg = parser.parse_args(args)
@@ -119,6 +146,8 @@ def main(args=None):
             result = m.inspect()
         elif cfg.command == "table":
             result = machine_table(m)
+            if cfg.compact:
+                result = compact_table(result)
         else:
             limit = MAX_INPUT if cfg.command == "scan" else 4096
             source = decode(read_bytes(cfg.input, limit), "ascii", cfg.input)

@@ -4,7 +4,7 @@ import json
 import unittest
 
 from mill import Machine, MillError, Rule
-from token_mill import machine_table
+from token_mill import machine_table, compact_table
 
 
 def replay(table, text, show_skipped):
@@ -46,3 +46,16 @@ class ExportTests(unittest.TestCase):
                     except MillError as error:
                         ref = ("error",error.detail["offset"])
                     self.assertEqual(replay(table,text,skipped),ref)
+
+
+    def test_compaction_preserves_full_acceptance_and_failures(self):
+        machine = Machine([Rule("END","(ab|cb|db)e"),Rule("ALT","(ab|cb|db)e"),Rule("WS"," +",True)])
+        full = machine_table(machine)
+        tiny = compact_table(full)
+        self.assertLess(len(tiny["states"]),len(full["states"]))
+        self.assertEqual(tiny,compact_table(tiny))
+        self.assertTrue(any(s["accepts"] == ["END","ALT"] for s in tiny["states"]))
+        for n in range(5):
+            for seq in itertools.product("abcde ", repeat=n):
+                text = "".join(seq)
+                self.assertEqual(replay(full,text,True),replay(tiny,text,True))

@@ -52,3 +52,11 @@ python -m unittest discover -s tests -v
 | [Russ Cox · Regular Expression Matching Can Be Simple And Fast](https://swtch.com/~rsc/regexp/regexp1.html) | Thompson 状态和并行推进提供构造依据。此实现一次确定化多条规则，保留全部接受标签，利用可达图生成冲突证据。将表达式模拟推广为词元分析后，回退另有成本 |
 
 源码和原创示例采用 [MIT](LICENSE)。源文档仅作设计对照。V0 的实际核心探针及当时的源码摘要见 [V0 记录](evidence/v0.txt)。
+
+## 可移植的转换表
+
+`table` 输出的 `rules` 按优先级携带词元名与 skip 动作。表中的 start/dead、ASCII 字符类、状态转移和全部接受标签足以在编译器外重放词元流，含回退和错误位置。选择 `table --compact` 进行保留完整接受标签的划分细化。示例 `python token_mill.py table examples/compact.json --compact` 将 9 个状态合并为 5 个，保留 END 与 ALT 的重叠记录。为追踪原始子集状态仍可使用默认输出。[紧凑表](evidence/compact-table.json)
+
+V2 修正评审发现的跳过动作遗失。独立表读取器在 781 个输入上分别打开和关闭 skip 展示，对照编译器扫描结果与错误偏移。[V2 检查](evidence/v2-tests.txt)
+
+V3 以 re2c 的生成器优化为参照，在相同动作和所有后续转移等价时合并 DFA 状态。对 1,555 个短串独立重放原始和精简两表，并检查再精简不改变结果。[V3 检查](evidence/v3-tests.txt)
