@@ -1,0 +1,57 @@
+git version 2.56.1
+diff (GNU diffutils) 3.10
+sha256sum (GNU coreutils) 9.7
+$ git -c core.quotepath=false diff --no-index -M100% --name-status intake catalogued
+A	catalogued/借展/授权副本.txt
+R100	intake/借展/旧标签.txt	catalogued/借展/新标签.txt
+D	intake/内部草稿.txt
+R100	intake/底片袋/清单.tsv	catalogued/已编目底片/清单.tsv
+R100	intake/底片袋/说明.txt	catalogued/已编目底片/说明.txt
+M	intake/当期索引
+A	catalogued/新入藏/说明.txt
+R100	intake/藏品/图版-01.txt	catalogued/藏品/A-311.txt
+M	intake/藏品/索引.tsv
+[status 1]
+$ diff --brief --recursive --no-dereference intake catalogued
+Only in catalogued/借展: 授权副本.txt
+Only in catalogued/借展: 新标签.txt
+Only in intake/借展: 旧标签.txt
+Only in intake: 内部草稿.txt
+Only in catalogued: 已编目底片
+Only in intake: 底片袋
+Symbolic links intake/当期索引 and catalogued/当期索引 differ
+Only in catalogued: 待补图
+Only in catalogued: 新入藏
+Only in catalogued/藏品: A-311.txt
+Only in intake/藏品: 图版-01.txt
+Files intake/藏品/索引.tsv and catalogued/藏品/索引.tsv differ
+[status 1]
+$ sha256sum -- 借展/旧标签.txt 内部草稿.txt 底片袋/清单.tsv 底片袋/说明.txt 恒温库/展签副本.txt 恒温库/恒温记录.csv 授权/条款.txt 藏品/图版-01.txt 藏品/索引.tsv
+834e1baaba864b3eb5f569cae4a1de5e425aad24bb70483e1eee26ffded7472c  借展/旧标签.txt
+30f24c5a7dcdd1afe3b0763157fc41078f6c11ee70a0e5ee0c34b4b31a6d1a2e  内部草稿.txt
+9ca3750b78cf531cc3b1993ca2ad5425168ce3401eecd1969d6f9ad08583d9d0  底片袋/清单.tsv
+ba55d9f90c731e10f03452db12f29f02220481d0cbe578b372db1740c3eb5928  底片袋/说明.txt
+834e1baaba864b3eb5f569cae4a1de5e425aad24bb70483e1eee26ffded7472c  恒温库/展签副本.txt
+37530ac5e6cc86f3444e714583a3ab2619b115ac3dd979f416743f5301d5e745  恒温库/恒温记录.csv
+ea6c829d70127d2e3d0bfec5dfc42af2723e574c05c4cb50b178aab0d100dbbd  授权/条款.txt
+ffb1a4e001fb8870f67e2e80ae2f2328af5f40c5e4618016bf7250d5b47a5846  藏品/图版-01.txt
+9f48b61f75c8cf282e1c50f27f241b86808a6a9c42611045d249d6a85ec76afd  藏品/索引.tsv
+[status 0]
+$ sha256sum --check ../manifest.sha256
+sha256sum: 借展/旧标签.txt: No such file or directory
+借展/旧标签.txt: FAILED open or read
+sha256sum: 内部草稿.txt: No such file or directory
+内部草稿.txt: FAILED open or read
+sha256sum: 底片袋/清单.tsv: No such file or directory
+底片袋/清单.tsv: FAILED open or read
+sha256sum: 底片袋/说明.txt: No such file or directory
+底片袋/说明.txt: FAILED open or read
+恒温库/展签副本.txt: OK
+恒温库/恒温记录.csv: OK
+授权/条款.txt: OK
+sha256sum: 藏品/图版-01.txt: No such file or directory
+藏品/图版-01.txt: FAILED open or read
+藏品/索引.tsv: FAILED
+sha256sum: WARNING: 5 listed files could not be read
+sha256sum: WARNING: 1 computed checksum did NOT match
+[status 1]
