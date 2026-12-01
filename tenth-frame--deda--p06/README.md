@@ -32,6 +32,23 @@ python3 ledger.py export lane.json > lane.tsv
 - 输出中 `·` 表示待结。红利来源 `9.1=10` 表示第九格第一球提供十瓶。空局显示下一球提示。TSV 导出截至当前有记录的格；空的格分及累计保留空单元格。
 - 文件保存完整投球与更正事件，重开时重放并校验。新建会拒绝覆盖已有文件。修改在本机目录锁内执行，通过临时文件替换原记录。使用本地文件系统。导出重定向请另取文件名。
 
+## 交班回看与改分预演
+
+`history` 每行开头是成功写入的事件号。一次录入一批球算一个事件。用 `show --at N` 回看该事件刚完成时的记分卡，用 `export --at N` 导出同一时点的 TSV。0 表示空局；回看仍校验整份存档。已有 V1 格式文件可直接打开。
+
+以下示例使用新的本地文件。先看红利归属、格分和累计差异，再用预演给出的事件号提交。若另一位记分员先行记录了投球或更正，提交会显示实际事件号并退出，此时重跑预演。
+
+```sh
+python3 ledger.py new desk.json
+python3 ledger.py roll desk.json X X X X X X X X X X X X
+python3 ledger.py preview desk.json 9 8/
+python3 ledger.py fix desk.json 9 8/ --if-event 1
+python3 ledger.py show desk.json --at 1
+python3 ledger.py export desk.json --at 2 > corrected.tsv
+```
+
+预演把第九格从全中改为补中，第八格红利由「第九格第一球 10、第十格第一球 10」变为「第九格第一球 8、第九格第二球 2」。第七、八、九格各减 2、10、10 分，总分从 300 降至 278。第十格自身仍得 30 分。若把终格改回待补球，预演将终局显示为未完赛。运行 `sh examples/review.sh` 可复现本例、错误输入和两次历史回看。[真实改分记录](evidence/v2-v3-demo.txt) · [包含并发双端提交的测试结果](evidence/v3-tests.txt)
+
 ## 复核与范围
 
 ```sh

@@ -111,3 +111,56 @@ class Commands(unittest.TestCase):
         self.assertEqual([child.wait() for child in children], [0] * 10)
         self.assertEqual(len(json.loads(self.file.read_text())["events"]), 10)
         self.assertIn("第 6 格第 1 球", self.run_cli("show"))
+
+    def test_history_snapshots_and_invalid_suffix(self):
+        self.run_cli("new")
+        self.run_cli("roll", "X", "X", "8/", "54")
+        self.run_cli("fix", "3", "72")
+        old = self.file.read_bytes()
+        self.assertIn("第 1 格第 1 球", self.run_cli("show", "--at", "0"))
+        self.assertIn("回看 · 事件 1 / 2", self.run_cli("show", "--at", "1"))
+        def totals(at):
+            output = self.run_cli("export", "--at", str(at))
+            return [int(line.split("\t")[3]) for line in output.splitlines()[1:]]
+        self.assertEqual(totals(1), [28, 48, 63, 72])
+        self.assertEqual(totals(2), [27, 46, 55, 64])
+        self.assertEqual(self.run_cli("export", "--at", "2"), self.run_cli("export"))
+        for wrong in ("3", "-1", "one"):
+            self.run_cli("show", "--at", wrong, ok=False)
+        self.assertEqual(old, self.file.read_bytes())
+        record = json.loads(old)
+        record["events"].append({"op": "roll", "balls": [12]})
+        self.file.write_text(json.dumps(record))
+        self.assertIn("事件 3 无效", self.run_cli("show", "--at", "1", ok=False))
+
+    def test_preview_shifted_sources_and_commit(self):
+        self.run_cli("new")
+        self.run_cli("roll", *(["X"] * 12))
+        original = self.file.read_bytes()
+        preview = self.run_cli("preview", "9", "8/")
+        self.assertIn("基于事件 1", preview)
+        self.assertIn("8.1=10 9.1=10 → 8.1=10 9.1=8", preview)
+        self.assertIn("9.1=10 10.1=10 → 9.1=8 9.2=2", preview)
+        self.assertIn("10.1=10 10.2=10 → 10.1=10", preview)
+        self.assertIn("终局  300 分 → 278 分（-22）", preview)
+        self.run_cli("preview", "9", "99", ok=False)
+        self.assertEqual(self.file.read_bytes(), original)
+        self.run_cli("fix", "9", "8/", "--if-event", "1")
+        self.assertIn("完赛 · 278 分", self.run_cli("show"))
+        self.assertIn("完赛 · 300 分", self.run_cli("show", "--at", "1"))
+        self.assertIn("278 分 → 未完赛", self.run_cli("preview", "10", "X-"))
+
+    def test_concurrent_corrections_to_previewed_event(self):
+        self.run_cli("new")
+        self.run_cli("roll", *(["X"] * 12))
+        self.run_cli("preview", "9", "8/")
+        self.run_cli("preview", "9", "7/")
+        jobs = [subprocess.Popen([sys.executable, str(BASE / "ledger.py"), "fix",
+                                  str(self.file), "9", marks, "--if-event", "1"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                for marks in ("8/", "7/")]
+        messages = [job.communicate() for job in jobs]
+        self.assertEqual(sorted(job.returncode for job in jobs), [0, 2])
+        self.assertTrue(any("预期事件 1，实际为 2" in stderr for _, stderr in messages))
+        self.assertEqual(len(json.loads(self.file.read_text())["events"]), 2)
+        self.assertEqual(self.run_cli("show", "--at", "1").splitlines()[-1], "完赛 · 300 分")
