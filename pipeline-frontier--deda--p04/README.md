@@ -8,7 +8,7 @@
 
 ## 复现
 
-进入本目录，使用 Python 3.12（实测 3.12.14）。实验与检查仅用标准库。以下命令依次生成四期手算探查、跑六项模型契约测试、重算完整实验并核验摘要。study 会写入指定目录的四个命名结果文件，复算请选择独立目录。
+进入本目录，使用 Python 3.12（实测 3.12.14）。实验与检查仅用标准库。以下命令依次生成四期手算探查、跑八项模型契约测试、重算完整实验并核验摘要。study 会写入指定目录的四个命名结果文件，复算请选择独立目录。
 
 ```sh
 python probe.py
@@ -24,6 +24,25 @@ python study.py trace --scenario flip --seed 0 --policy seasonal --store-lead 2 
 diff replay.csv evidence/flip-seasonal.csv
 python study.py trace --help
 ```
+
+## 翻相后要等多久才持续清欠？
+
+V3 在第 72 至 119 期跟踪全部策略与种子。确认条件是一整个季节（连续 12 个期末）没有顾客积欠。从翻相期算起，最早在第 12 个观察期确认，观察到第 48 期仍未确认的记录右删失。各策略在固定运输提前期 (2,3)、每级缓冲 4 的结果如下。
+
+| 策略 | 确认 / 24 | 右删失 | 累计半数确认所需期数 | 48 期内受限平均等待 |
+|---|---:|---:|---:|---:|
+| 滚动均值 | 0 | 24 | 窗口内未达到 | 48.00 |
+| 同季朴素 | 24 | 0 | 29 | 31.29 |
+| 残差修正 | 18 | 6 | 38 | 35.92 |
+
+同季朴素在冲击首周期表现较差，仍是所有 24 个种子都在观察窗内完成持续清欠的唯一候选策略。滚动均值可以在个别期还清旧单，但没有连续保持完整一季。表中的 48 期仅是每条删失轨迹被观察的长度。此终点衡量第一次达到观察条件，之后可以再次积欠。两段运输时间在本试验中固定，因此第 75 期在途件数与欠单的同现不能识别某段运输的因果作用。
+
+```sh
+python recovery.py replay-recovery
+(cd replay-recovery && sha256sum -c ../evidence/recovery.sha256)
+```
+
+查看[事前定义](docs/recovery-protocol.md)、[72 条确认或删失记录](evidence/recovery-cases.csv)、[3456 行逐期源数据](evidence/recovery-traces.csv.gz)及[确认时间分布](evidence/recovery.json)。
 
 ## 怎么读账本
 
@@ -46,6 +65,6 @@ python study.py trace --help
 | [原型账本](evidence/probe.csv)、[检查记录](evidence/checks.txt) | 延迟两期、积欠优先、未来输入干预、分段流量守恒 |
 | [成对差值](evidence/paired.csv)、[总表](evidence/frontier.csv)、[逐种子数据](evidence/seeds.csv.gz) | 每个缓冲/提前期的原始指标与不同策略的服务成本折中 |
 | [研究结果](evidence/study.json)、[两策略轨迹之一](evidence/flip-mean.csv)、[另一条](evidence/flip-seasonal.csv) | 区间、失败种子和可回放的 120 期物流 |
-| [版本记录](docs/iterations.md) | V0、V1 的目标与实测结果 |
+| [版本记录](docs/iterations.md) | V0 至 V3 的目标、外审意见与实测结果 |
 
 源码、需求生成程序、实验数据与图均为本项目原创，采用 [MIT 许可](LICENSE)。参照链接指向原站，仅引用机制与方法。重绘图表可选装 Matplotlib 3.10.8 后运行 `python figure.py`。打印图表和查看原始数据无需安装绘图包。

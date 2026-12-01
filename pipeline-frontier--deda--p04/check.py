@@ -1,7 +1,10 @@
 """Model contract checks. Run with python check.py."""
 import unittest
+from fractions import Fraction
+from math import ceil
 from inventory import POLICIES, SCENARIOS, demand_path, simulate, targets
 from study import mark_fronts
+from recovery import first_clear_window, aggregate
 
 
 class Contracts(unittest.TestCase):
@@ -54,6 +57,30 @@ class Contracts(unittest.TestCase):
                      for policy in POLICIES]
             self.assertEqual(paths[0], paths[1])
             self.assertEqual(paths[0], paths[2])
+
+    def test_exact_integer_targets(self):
+        n = 2**53 + 1
+        for policy in POLICIES:
+            self.assertEqual(targets([n]*24, policy, 2, 3, 4), (3*n+4, 6*n+8))
+        history = [n+5]*12 + [n-1]*10 + [n+1, n+3]
+        correction = sum(history[-i]-history[-i-12] for i in (1, 2, 3)) * Fraction(1, 3)
+        for policy in POLICIES:
+            slots = ({"mean": [Fraction(sum(history[-12:]), 12)]*12,
+                      "seasonal": history[-12:],
+                      "corrected": [max(0, x+correction) for x in history[-12:]]})[policy]
+            expected = tuple(ceil(sum(slots[t % 12] for t in range(h))) for h in (16, 30))
+            self.assertEqual(targets(history, policy, 15, 14, 0), expected)
+
+    def test_recovery_censoring(self):
+        self.assertEqual(first_clear_window([0]*48), 12)
+        self.assertEqual(first_clear_window([0]*11 + [1] + [0]*12), 24)
+        self.assertEqual(first_clear_window([1]*36 + [0]*12), 48)
+        self.assertIsNone(first_clear_window([1]*37 + [0]*11))
+        records = [dict(event=True, observed_periods=12), dict(event=False, observed_periods=48)]
+        self.assertEqual(aggregate(records)["median_confirmation"], 12)
+        records.append(dict(event=False, observed_periods=48))
+        self.assertIsNone(aggregate(records)["median_confirmation"])
+        self.assertEqual(aggregate(records)["restricted_mean_wait_48"], 36)
 
     def test_boundary(self):
         self.assertEqual(targets(list(range(12))*2, "seasonal", 12, 1, 0), (66, 67))

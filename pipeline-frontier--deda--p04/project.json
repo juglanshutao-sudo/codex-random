@@ -5,6 +5,6 @@
   "core_mechanism": "显式双运输管线、旧欠单优先、相同外生需求配对补货政策",
   "entry": "study.py", "run": "python study.py study run",
   "demo": "python study.py trace --scenario flip --seed 0 --policy seasonal",
-  "evidence": ["evidence/study.json","evidence/paired.csv","evidence/study.sha256","evidence/study.png","check.py"],
-  "status": "v1_ready_for_independent_review"
+  "evidence": ["evidence/study.json","evidence/paired.csv","evidence/study.sha256","evidence/study.png","evidence/recovery.json","evidence/recovery.sha256","check.py"],
+  "status": "v3_ready_for_independent_reverification"
 }

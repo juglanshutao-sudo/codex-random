@@ -1,7 +1,6 @@
 """Serial inventory experiment. All flows are integer units."""
 from collections import deque
 from dataclasses import dataclass
-import math
 import random
 
 POLICIES = ("mean", "seasonal", "corrected")
@@ -28,18 +27,22 @@ def demand_path(scenario, seed):
 def targets(history, policy, retail_lead, supply_lead, buffer):
     """Order before the demand in history's next (unobserved) period."""
     if policy == "mean":
-        cycle = [sum(history[-PERIOD:]) / PERIOD] * PERIOD
-    elif policy in ("seasonal", "corrected"):
-        adjustment = 0
-        if policy == "corrected":
-            adjustment = sum(history[-i] - history[-PERIOD-i] for i in (1, 2, 3)) / 3
-        cycle = [max(0, x + adjustment) for x in history[-PERIOD:]]
+        denominator = PERIOD
+        numerators = [sum(history[-PERIOD:])] * PERIOD
+    elif policy == "seasonal":
+        denominator = 1
+        numerators = history[-PERIOD:]
+    elif policy == "corrected":
+        denominator = 3
+        residual_sum = sum(history[-i] - history[-PERIOD-i] for i in (1, 2, 3))
+        numerators = [max(0, 3 * x + residual_sum) for x in history[-PERIOD:]]
     else:
         raise ValueError("unknown policy")
 
     def cover(horizon):
         cycles, suffix = divmod(horizon, PERIOD)
-        return math.ceil(cycles * sum(cycle) + sum(cycle[:suffix]) - 1e-9)
+        demand_numerator = cycles * sum(numerators) + sum(numerators[:suffix])
+        return (demand_numerator + denominator - 1) // denominator
 
     return cover(retail_lead + 1) + buffer, cover(retail_lead + supply_lead + 1) + 2 * buffer
 
