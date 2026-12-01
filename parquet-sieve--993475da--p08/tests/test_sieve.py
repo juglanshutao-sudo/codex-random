@@ -80,6 +80,18 @@ class PruningTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     explain(path, [invalid], False)
 
+    def test_cli_option_shaped_literals(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "dash.parquet"
+            pq.write_table(pa.table({"f": [-11., -5., 4.], "s": ["--missing", "ok", "--json"]}), path)
+            for tokens, expected in [(["f", "gt", "-1e1"], 2),
+                                     (["s", "eq", "--missing"], 1), (["s", "eq", "--json"], 1)]:
+                result = subprocess.run([sys.executable, str(ROOT / "sieve.py"), str(path),
+                                         "--where", *tokens, "--verify", "--json"],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout)["summary"]["matching_rows"], expected)
+
     def test_cli_report_and_errors(self):
         command = [sys.executable, str(ROOT / "sieve.py"), str(ROOT / "examples/sorted.parquet")]
         result = subprocess.run(command + ["--where", "reading", "is-null", "--json"],

@@ -179,15 +179,35 @@ def display(report):
               f"{s['kept_empty_groups']} kept groups had no matches.")
 
 
+def pack_where_args(arguments, parser):
+    # A typed comparison consumes its literal even if it looks like a CLI flag.
+    # Give argparse one attached value per clause after recognizing that grammar.
+    packed = []
+    tokens = iter(arguments)
+    for token in tokens:
+        if token != "--where":
+            packed.append(token)
+            continue
+        try:
+            column, operator = next(tokens), next(tokens)
+            clause = [column, operator]
+            if operator in COMPARISONS:
+                clause.append(next(tokens))
+        except StopIteration:
+            parser.error("--where requires COLUMN OP and one literal for comparisons")
+        packed.append("--where=" + json.dumps(clause))
+    return packed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
-    parser.add_argument("--where", metavar="TOKEN", action="append", nargs="+", required=True,
+    parser.add_argument("--where", metavar="COLUMN OP [VALUE]", action="append", type=json.loads, required=True,
                         help="COLUMN OP [VALUE]; repeat for AND. Operators: eq, ne, lt, le, "
                              "gt, ge, is-null, not-null, is-nan.")
     parser.add_argument("--verify", action="store_true", help="independently scan all predicate rows")
     parser.add_argument("--json", action="store_true", help="emit machine-readable report")
-    args = parser.parse_args()
+    args = parser.parse_args(pack_where_args(sys.argv[1:], parser))
     try:
         report = explain(args.file, args.where, args.verify)
     except (OSError, ValueError, OverflowError, pa.ArrowException) as exc:
