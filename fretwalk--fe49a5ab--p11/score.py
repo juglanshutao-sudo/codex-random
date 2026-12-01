@@ -30,11 +30,16 @@ class Event:
 
 def read_score(text, transpose=0):
     events, bar, pending_bar = [], 1, False
+    previous_bar = False
     for line_no, line in enumerate(text.splitlines(), 1):
         for token in line.split(";", 1)[0].replace("|", " | ").split():
             if token == "|":
+                if previous_bar:
+                    raise ValueError(f"line {line_no}: repeated barline; put a timed rest (e.g. R:4) in an empty measure")
+                previous_bar = True
                 pending_bar = bool(events)
                 continue
+            previous_bar = False
             if pending_bar:
                 bar += 1
                 pending_bar = False

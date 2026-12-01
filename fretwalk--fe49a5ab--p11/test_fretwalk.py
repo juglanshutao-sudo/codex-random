@@ -54,6 +54,12 @@ class NeckTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=bad):
                 read_score(bad)
 
+    def test_preserve_intent_at_barlines(self):
+        self.assertEqual([e.bar for e in read_score("| C4 | R:4 | D4 |")], [1, 2, 3])
+        for bad in ("C4 | | D4", "| | C4", "D4 ||", "C4 |\n; comment\n | D4"):
+            with self.assertRaisesRegex(ValueError, "line .*timed rest"):
+                read_score(bad)
+
     def test_cli_score_roundtrip(self):
         result = subprocess.run([sys.executable, "-B", str(HERE/"fretwalk.py"), str(HERE/"examples/frere-jacques.mel"),
                                  "--format", "json"], capture_output=True, text=True, check=True)
