@@ -1,7 +1,7 @@
 """A deterministic, score-driven chamber organ. Requires Python 3.10+ and NumPy."""
 import argparse
 import csv
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import json
 import math
 from pathlib import Path
@@ -9,6 +9,8 @@ import re
 import wave
 
 import numpy as np
+
+from atlas import draw
 
 ROOT = Path(__file__).resolve().parent
 RATE = 32000
@@ -97,7 +99,12 @@ def render(notes, bars, duration, stops, seed, mode="shared", solo=None):
         p=np.interp(onset/RATE+x,grid,pressure)
         rng=np.random.default_rng([seed, sum(n.rank.encode()), n.midi, onset])
         tone=440*2**((n.midi-69)/12)
-        attack=1-np.exp(-4*x/stop["attack"])
+        # Wide, low pipes speak more slowly. The supply available as the
+        # pallet opens sets the transient, independently of steady-state sag.
+        octaves=(n.midi-62)/12
+        speech_time=stop["attack"]*2**(-stop.get("attack_octave",0)*octaves)
+        speech_time*=1+stop.get("wind_attack",0)*(1-p[0])
+        attack=1-np.exp(-4*x/speech_time)
         release=np.clip(1-np.maximum(0,x-n.duration)/stop["release"],0,1)**2
         freq=tone*2**((stop["bend"]*(p-1) - 13*np.exp(-x/.034))/1200)
         phase=2*np.pi*np.cumsum(freq)/RATE
@@ -105,8 +112,10 @@ def render(notes, bars, duration, stops, seed, mode="shared", solo=None):
         for h,weight in enumerate(stop["partials"],1):
             if tone*h >= RATE*.47:
                 break
-            color=p**(.25*(h-1))
-            speech=1-np.exp(-4*x/(stop["attack"]*(.75+.28*h)))
+            # Voicing across the compass: upper keys taper the bright partials.
+            registration=2**(-stop.get("spectral_octave",0)*octaves*np.log2(h))
+            color=registration*p**(.25*(h-1))
+            speech=1-np.exp(-4*x/(speech_time*(.75+.28*h)))
             wavelet += weight*speech*color*np.sin(h*phase+rng.uniform(-.2,.2))
         noise=rng.normal(0,1,len(x))
         edged=np.r_[0,np.diff(noise)]
@@ -140,6 +149,7 @@ def main():
     ap.add_argument("--stops",type=Path,default=ROOT/"stops.json")
     ap.add_argument("--seed",type=int,default=641)
     ap.add_argument("--wind",choices=["shared","rigid"],default="shared")
+    ap.add_argument("--title",help="title shown on the score and pressure atlas")
     ap.add_argument("--solo",help="listen to a rank while all keys still consume wind")
     args=ap.parse_args()
     try:
@@ -157,8 +167,11 @@ def main():
         for b in bars:
             ns=[n for n in notes if n.bar==b["bar"]]
             listing.append({**b,"ranks":{r:sum(n.rank==r for n in ns) for r in stops}})
+        title=args.title or ("Intake" if args.score.resolve()==ROOT/"score.tsv" else args.score.stem)
         (args.output/"registration.json").write_text(json.dumps(dict(seed=args.seed,wind=args.wind,
-            solo=args.solo,frames=len(data),rate=RATE,bars=listing),indent=2)+"\n")
+            solo=args.solo,frames=len(data),rate=RATE,bars=listing,title=title,
+            ranks=list(stops),notes=[asdict(n) for n in notes]),indent=2)+"\n")
+        draw(args.output)
         print(f"{len(notes)} notes, {len(data)} frames, {duration:.3f}s, peak {abs(data).max():.4f}, pressure {p.min():.4f}–{p.max():.4f}")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         ap.exit(2,f"error: {exc}\n")
