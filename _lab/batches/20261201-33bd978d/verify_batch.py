@@ -17,6 +17,8 @@ def check(condition, message):
 def main():
     files = sorted(ROOT.glob("*--33bd978d--p*/project.json"))
     check(len(files) == 16, f"expected 16 records, found {len(files)}")
+    receipt = json.loads((HERE / "receipt.json").read_text())
+    check(receipt["batch_id"] == BATCH and receipt["project_count"] == 16, "release receipt")
     slots = set()
     research = demand = 0
     for source in files:
@@ -25,7 +27,14 @@ def main():
         project = source.parent
         check(slot not in slots, f"duplicate {slot}")
         slots.add(slot)
+        saved = receipt["projects"][slot]
+        check(saved["reviewed_revision"] == data["code_revision"] and saved["path"] == project.name, slot + " release pin")
+        check(hashlib.sha256(source.read_bytes()).hexdigest() == saved["metadata_sha256"], slot + " metadata hash")
+        tree = subprocess.check_output(["git", "rev-parse", receipt["verified_main_delivery"] + ":" + project.name],
+                                       cwd=ROOT, text=True).strip()
+        check(tree == saved["tree"], slot + " saved Git tree")
         check(data["project_id"] == BATCH + "-" + slot and data["project_path"] == project.name, slot)
+        check(data["claim_sequence"] == 80 + int(slot[1:]), slot + " claim sequence")
         check(data["status"] == "研发与独立审查通过", slot + " pending")
         evidence = [data["demo"], data["review"], data["stage_log"], "README.md"]
         reports = data["independent_reviews"]
@@ -42,6 +51,8 @@ def main():
             check(file.is_relative_to(project) and file.is_file() and file.stat().st_size, slot + ": " + path)
         check(len(data["code_revision"]) == 40, slot + " missing code revision")
         subprocess.run(["git", "cat-file", "-e", data["code_revision"] + "^{commit}"], cwd=ROOT, check=True)
+        subprocess.run(["git", "cat-file", "-e", data["code_revision"] + ":" + project.name], cwd=ROOT, check=True)
+        check(data["verified_artifacts"], slot + " missing artifact hashes")
         for rel, digest in data["verified_artifacts"].items():
             file = (project / rel).resolve()
             check(file.is_relative_to(project) and file.is_file(), f"{slot} missing {rel}")
