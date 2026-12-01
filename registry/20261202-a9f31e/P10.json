@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P10",
+  "project_id": "20261202-a9f31e-P10",
+  "owner": "batch 20261202-a9f31e / P10",
+  "claim_event_id": "20261202-a9f31e-P10-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 202,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "图块地图设计者：编辑王氏图块的边色库、钉住格子、求兼容地图并导出图与工程",
+  "main_user_action": "编辑王氏图块的边色库、钉住格子、求兼容地图并导出图与工程",
+  "core_mechanism": "共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位",
+  "inputs_outputs": "图块四边和钉点→可重复地图、矢量导出和工程文件",
+  "distinct_from_related_projects": [
+    "同期栅印与历史编织提花皆未对自定义四边邻接图块做约束求解"
+  ],
+  "project_path": "edge-quilt--a9f31e--p10",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.346560+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "D"
+}

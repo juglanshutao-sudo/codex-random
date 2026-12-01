@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P06",
+  "project_id": "20261202-a9f31e-P06",
+  "owner": "batch 20261202-a9f31e / P06",
+  "claim_event_id": "20261202-a9f31e-P06-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 198,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "翻译员：在双语翻译记忆中查找片段与近似先例，导出含来源的候选",
+  "main_user_action": "在双语翻译记忆中查找片段与近似先例，导出含来源的候选",
+  "core_mechanism": "TMX 混合内容的源目标配对与语言方向、精确词短语/模糊检索、来源定位",
+  "inputs_outputs": "TMX 加查询→可核对的原译对与出处",
+  "distinct_from_related_projects": [
+    "同期 gettext 静态质检；本工具检索已有双语语料，无 PO 诊断"
+  ],
+  "project_path": "tm-concord--a9f31e--p06",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.346050+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "C"
+}

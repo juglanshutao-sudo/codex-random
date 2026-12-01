@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P11",
+  "project_id": "20261202-a9f31e-P11",
+  "owner": "batch 20261202-a9f31e / P11",
+  "claim_event_id": "20261202-a9f31e-P11-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 203,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "社区图书策展者：用匿名借阅数据训练推荐器、对隐藏借阅测排名、标记纠错后重训",
+  "main_user_action": "用匿名借阅数据训练推荐器、对隐藏借阅测排名、标记纠错后重训",
+  "core_mechanism": "物品共现的收缩余弦邻居模型与贡献账目、冷启动回退、时间切分",
+  "inputs_outputs": "借阅事件→相关图书、读者推荐及贡献与评价",
+  "distinct_from_related_projects": [
+    "其他团队 OCR 与文本分类训练文本模型，本工具基于协同过滤的隐式反馈"
+  ],
+  "project_path": "shelf-neighbor--a9f31e--p11",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.346730+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "E"
+}

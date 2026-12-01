@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P13",
+  "project_id": "20261202-a9f31e-P13",
+  "owner": "batch 20261202-a9f31e / P13",
+  "claim_event_id": "20261202-a9f31e-P13-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 205,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "存储课程学习者：将普通文件分条并验证缺块后的恢复",
+  "main_user_action": "将普通文件分条并验证缺块后的恢复",
+  "core_mechanism": "GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组",
+  "inputs_outputs": "文件和数据校验参数→分片集、重组字节和校验凭证",
+  "distinct_from_related_projects": [
+    "并行团队 Scala 调律与历史音乐工具无纠删编码功能"
+  ],
+  "project_path": "stripe-salvage--a9f31e--p13",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.346960+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "G"
+}

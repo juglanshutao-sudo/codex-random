@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P15",
+  "project_id": "20261202-a9f31e-P15",
+  "owner": "batch 20261202-a9f31e / P15",
+  "claim_event_id": "20261202-a9f31e-P15-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 207,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "纸牌策略玩家：打完一副牌，跟随花色并避开自己的暗流合约",
+  "main_user_action": "打完一副牌，跟随花色并避开自己的暗流合约",
+  "core_mechanism": "两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演",
+  "inputs_outputs": "牌种子、出牌动作→计分、战报和重放",
+  "distinct_from_related_projects": [
+    "同期模环与 GF2 是代数状态游戏，本游戏的核心是未知牌下的跟牌和避墩"
+  ],
+  "project_path": "undertow-tricks--a9f31e--p15",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.347207+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "B"
+}

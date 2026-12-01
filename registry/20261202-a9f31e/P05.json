@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P05",
+  "project_id": "20261202-a9f31e-P05",
+  "owner": "batch 20261202-a9f31e / P05",
+  "claim_event_id": "20261202-a9f31e-P05-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 197,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "播客后期编辑：检查立体声节目折叠到单声道后哪些片段丢失人声或音效",
+  "main_user_action": "检查立体声节目折叠到单声道后哪些片段丢失人声或音效",
+  "core_mechanism": "分窗 Mid/Side 能量、声道相关性及导出同一时间范围的单声道试听",
+  "inputs_outputs": "双声道 PCM WAV→定位报告、试听 WAV",
+  "distinct_from_related_projects": [
+    "同期章节时间转换与本工具信号相消测量完全不同"
+  ],
+  "project_path": "mono-fold--a9f31e--p05",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.345942+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "C"
+}

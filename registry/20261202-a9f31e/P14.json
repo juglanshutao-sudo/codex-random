@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P14",
+  "project_id": "20261202-a9f31e-P14",
+  "owner": "batch 20261202-a9f31e / P14",
+  "claim_event_id": "20261202-a9f31e-P14-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 206,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "数字逻辑学生：改变门延迟并回放组合电路中的竞争毛刺",
+  "main_user_action": "改变门延迟并回放组合电路中的竞争毛刺",
+  "core_mechanism": "事件堆、同步事件分批、惯性延迟与传输延迟比较",
+  "inputs_outputs": "门网表和输入沿→逻辑波形、窄脉冲证据",
+  "distinct_from_related_projects": [
+    "同期可逆 VM 调试内存，本项目仿真门电路传播时序"
+  ],
+  "project_path": "hazard-relay--a9f31e--p14",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.347105+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "G"
+}

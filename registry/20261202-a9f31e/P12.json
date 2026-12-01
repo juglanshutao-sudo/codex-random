@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P12",
+  "project_id": "20261202-a9f31e-P12",
+  "owner": "batch 20261202-a9f31e / P12",
+  "claim_event_id": "20261202-a9f31e-P12-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 204,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "压缩索引课程学生：为整数序列建索引后在任意子区间查询第 k 小及数值范围计数",
+  "main_user_action": "为整数序列建索引后在任意子区间查询第 k 小及数值范围计数",
+  "core_mechanism": "坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映",
+  "inputs_outputs": "整数流、区间→索引文件、分位数和逐层查询见证",
+  "distinct_from_related_projects": [
+    "同期 Earley 图表解释语法，FM 索引查文本；本项目回答静态子数组值域统计"
+  ],
+  "project_path": "quantile-weft--a9f31e--p12",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.346827+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "G"
+}

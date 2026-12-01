@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P01",
+  "project_id": "20261202-a9f31e-P01",
+  "owner": "batch 20261202-a9f31e / P01",
+  "claim_event_id": "20261202-a9f31e-P01-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 193,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "辐射换热建模者：给定起始温差和环境，比较冷却至目标温度的时间",
+  "main_user_action": "给定起始温差和环境，比较冷却至目标温度的时间",
+  "core_mechanism": "Stefan-Boltzmann 非线性积分与固定线化传热系数的偏差，检验温差范围与反例",
+  "inputs_outputs": "初始/目标温度、热容→时间曲线与误差相图",
+  "distinct_from_related_projects": [
+    "已登记的多层热阻比较空间传导，本项目只研究绝对温度四次方辐射的时间非线性"
+  ],
+  "project_path": "radiant-rest--a9f31e--p01",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.345067+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "F"
+}

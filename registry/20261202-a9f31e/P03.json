@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P03",
+  "project_id": "20261202-a9f31e-P03",
+  "owner": "batch 20261202-a9f31e / P03",
+  "claim_event_id": "20261202-a9f31e-P03-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 195,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "集群调度研究者：比较大小作业并行占槽时队首预留带来的等待/利用率权衡",
+  "main_user_action": "比较大小作业并行占槽时队首预留带来的等待/利用率权衡",
+  "core_mechanism": "多处理槽的 EASY backfill 对照严格 FIFO，按请求宽度和时长进行离散事件预约仿真",
+  "inputs_outputs": "有宽度时长的作业→甘特表、等待分布、资源占用率和反例",
+  "distinct_from_related_projects": [
+    "同期老化优先队列是单队列逐作业，本题关键是多槽同时可用、预留窗口和回填"
+  ],
+  "project_path": "backfill-lane--a9f31e--p03",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.345478+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "F"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P09",
+  "project_id": "20261202-a9f31e-P09",
+  "owner": "batch 20261202-a9f31e / P09",
+  "claim_event_id": "20261202-a9f31e-P09-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 201,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "抽象战略棋玩家：在缩小的棋盘上轮流移动并阻隔对手",
+  "main_user_action": "在缩小的棋盘上轮流移动并阻隔对手",
+  "core_mechanism": "棋子移动后将格子变为障碍的隔离博弈、对弈搜索",
+  "inputs_outputs": "布局和走子→胜负、可重放记录",
+  "distinct_from_related_projects": [
+    "oddmark-inquest 单人称量推断，与对抗式领地不同"
+  ],
+  "project_path": "countermarch--a9f31e--p09",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.346343+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "B"
+}

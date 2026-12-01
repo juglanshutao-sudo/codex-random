@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a9f31e",
+  "slot": "P07",
+  "project_id": "20261202-a9f31e-P07",
+  "owner": "batch 20261202-a9f31e / P07",
+  "claim_event_id": "20261202-a9f31e-P07-1",
+  "transaction_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "attempt_id": "7f87db02-4aae-4463-a639-34c915cc3e04",
+  "claim_sequence": 199,
+  "based_on_coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "purpose": "数字校勘编辑：选择手稿见证并读回其异文、定位缺失的见证",
+  "main_user_action": "选择手稿见证并读回其异文、定位缺失的见证",
+  "core_mechanism": "解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本",
+  "inputs_outputs": "TEI XML→重建读本、异文表和出处",
+  "distinct_from_related_projects": [
+    "同期 EPUB、METS 处理出版结构；本工具重建同一段落的不同文本版本"
+  ],
+  "project_path": "variant-folio--a9f31e--p07",
+  "work_branch": "batch/20261202-a9f31e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:55.346162+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 verification",
+  "category": "C"
+}
