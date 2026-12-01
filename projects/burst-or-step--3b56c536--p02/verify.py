@@ -91,6 +91,22 @@ def check_review_regressions():
         assert "one sample" not in saved["event_rule"]
 
 
+def check_penalty_sensitivity():
+    import gzip
+    from sensitivity import sweep
+    protocol = json.loads((ROOT/"protocol.json").read_text())
+    with tempfile.TemporaryDirectory() as tmp:
+        output = Path(tmp)/"sensitivity"
+        result = sweep(protocol, output)
+        assert len(result) == 18
+        for f in ("thresholds.csv","observations.csv.gz","protocol.json"):
+            assert (output/f).read_bytes() == (ROOT/"results/sensitivity"/f).read_bytes()
+        with gzip.open(output/"observations.csv.gz","rt") as stream:
+            assert len(list(csv.DictReader(stream))) == 3*3*2*12*24
+        assert all(r[3] == (r[4] if r[4] <= 12 else "") for r in result)
+    print("PASS 5,184 held-out penalty/cap observations and 18 threshold comparisons")
+
+
 def check_io():
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)
@@ -125,4 +141,5 @@ if __name__ == "__main__":
     check_fitter()
     check_match()
     check_review_regressions()
+    check_penalty_sensitivity()
     check_io()

@@ -11,3 +11,7 @@
 ### V2 — numerical output and protocol alignment
 
 The methods reviewer observed a positive exact loss reported as zero for a 1e−200 residual. The fit now rejects an unrepresentable positive JSON objective with a diagnostic. The literature reviewer changed the matching tolerance to zero and obtained an export that still described a one-sample tolerance. The export now derives its event rule from the resolved tolerance and its decision rule from the implemented estimator. Recorded primary fits did not change. The executable regression creates the tiny fit and runs a zero-tolerance protocol. It also reproduces every main trial.
+
+### V3 — empirical penalty and cap sensitivity
+
+The original run held penalty and cap fixed. A new paired sweep records all 5,184 event observations over nine penalty/cap combinations. Checked byte-for-byte regeneration and compared the 18 amplitude/parameter thresholds with an independent two-cut cost calculation derived for isolated noiseless pulses. The observed threshold depends on both parameters; two experimental cells have no majority within the duration range.

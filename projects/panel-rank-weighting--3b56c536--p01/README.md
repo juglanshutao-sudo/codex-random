@@ -41,6 +41,12 @@ Four groups rank five candidates. Each cell contains the same 120 seeds. Both me
 
 The [fixed protocol](docs/protocol.md) specifies endpoint, noise model, seed interval and rejection criterion. [Raw trials](evidence/trials.csv) include planted truth, all winners, witness, distances, fractional credits and paired delta for every seed. The [summary](evidence/summary.json) contains cell means and counts. [Four replayable cases](evidence/counterexamples.json) retain both gains and losses under unequal sizes, selected by earliest seed of each sign.
 
+## Reading tied outcomes
+
+The literature reviewer exhaustively scored 120 orders for all 480 released profiles. In the unequal-size, shared-prototype condition, 63 of 120 group-weighted panels admit equally optimal orders at different distances from the planted order. The published witness is one reproducible member. Across those 120 profiles, the mean of the least and greatest distances ranges from 1.1583 to 1.8583 for equal group weights and from 2.3417 to 2.3583 for equal ballot weights. This secondary comparison survives every optimal tie resolution on these instances. It need not persist on other populations. [Independent enumeration](reviews/research_literature/independent.txt)
+
+The CLI reports the number of optimal orders, counts by first candidate and, when supplied with truth, the full attainable distance range. At each optimal first choice it adds the number of optimal suffixes. Adding that head's inversions to the attainable suffix minimum and maximum gives the distance bounds. Every optimal order is counted once. Four candidates with one forward and one reverse ballot give 24 optimal orders, six per first candidate, spanning all six pair inversions.
+
 ## Exact solver and validation
 
 For each ordered pair (a,b), C[a,b] counts the weighted number of ballots ranking b before a. For group weighting a ballot from group g has weight 1/|g|. Scaling by the least common multiple of group sizes makes every DP cost an integer. For subset S and proposed first candidate a, define H(S,a) = F(S minus a) + sum of C[a,b] over other b in S. The optimal suffix value F(S) is the minimum of H(S,a) over all heads, with F(empty) = 0. Every permutation starts with a head and pays all its head disagreements once. Induction over subset size establishes optimality. All minimizers at the full set are possible winning names. Backtracking the first minimizing head at each subset gives the displayed witness. Witness distance may vary across equally good orders.

@@ -9,7 +9,7 @@
   "summary": "Paired offline experiments measure when a transient on a calibrated instrument acquires a segment, how many extra boundaries it creates and what happens to genuine short states.",
   "audience": "Instrumentation and signal analysts",
   "status": "review_pending",
-  "version": "V2",
+  "version": "V3",
   "entry": "README.md",
   "evidence": [
     "protocol.json",
@@ -19,7 +19,8 @@
     "results/summary.json",
     "results/duration-response.png",
     "verify.py",
-    "ITERATIONS.md"
+    "ITERATIONS.md",
+    "results/sensitivity/thresholds.csv"
   ],
   "verify_argv": [
     "python3",
