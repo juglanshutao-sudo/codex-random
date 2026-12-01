@@ -2,7 +2,7 @@
 
 已收录 16/16 个项目目录。每项状态取自对应版本的项目元数据。
 
-registered 16
+registered 10 · review_pending 6
 
 [机器可读索引](gallery.json)
 
@@ -22,11 +22,19 @@ Blind alternating illustration with deliberately restricted seam visibility, anc
 
 ### P09 · [Prefix Post](../../../prefix-post--4e0021--p09/)
 
-registered · claim
+review_pending · V1
 
 For players competing to operate a telegraph dispatch office.
 
 Prefix-free code-tree capacity is both the shared play surface and the routing resource; shorter routes earn more but remove capacity for later dispatches.
+
+```
+python3 -m http.server 8000 --bind 127.0.0.1, then open http://127.0.0.1:8000/
+```
+
+体验 · [sample-edition.json](../../../prefix-post--4e0021--p09/evidence/sample-edition.json)
+
+证据 · [charter.md](../../../prefix-post--4e0021--p09/charter.md) · [v0.txt](../../../prefix-post--4e0021--p09/evidence/v0.txt) · [model.txt](../../../prefix-post--4e0021--p09/evidence/model.txt) · [browser.txt](../../../prefix-post--4e0021--p09/evidence/browser.txt) · [desktop.png](../../../prefix-post--4e0021--p09/evidence/desktop.png) · [mobile.png](../../../prefix-post--4e0021--p09/evidence/mobile.png) · [desktop-replay.png](../../../prefix-post--4e0021--p09/evidence/desktop-replay.png) · [mobile-replay.png](../../../prefix-post--4e0021--p09/evidence/mobile-replay.png)
 
 [源码](../../../prefix-post--4e0021--p09/) · [项目元数据](../../../prefix-post--4e0021--p09/project.json)
 
@@ -44,11 +52,17 @@ A physical-conjugacy constraint solver checks shuffled or missing leaf evidence 
 
 ### P05 · [Symbol Shelf](../../../symbol-shelf--4e0021--p05/)
 
-registered · claim
+review_pending · V1
 
 For Linux maintainers archiving separate debug files for their own stripped releases.
 
 Match ELF GNU build IDs and GNU debuglink CRC with deterministic ambiguity reporting; export a portable .build-id layout and reproduce source-line lookup using standard binutils.
+
+```
+python shelf.py --help
+```
+
+证据 · [charter.md](../../../symbol-shelf--4e0021--p05/evidence/charter.md) · [v0.txt](../../../symbol-shelf--4e0021--p05/evidence/v0.txt) · [demo.json](../../../symbol-shelf--4e0021--p05/evidence/demo.json) · [tests-v1.txt](../../../symbol-shelf--4e0021--p05/evidence/tests-v1.txt)
 
 [源码](../../../symbol-shelf--4e0021--p05/) · [项目元数据](../../../symbol-shelf--4e0021--p05/project.json)
 
@@ -108,11 +122,19 @@ Compile author cue/recording pairs into a single extended audio-description edit
 
 ### P16 · [Steel Triage](../../../steel-triage--4e0021--p16/)
 
-registered · claim
+review_pending · 1.0.0
 
 For learners and inspection analysts reviewing labeled steel surface measurements.
 
 Fit a measured multiclass model with distinct evaluation/calibration data, score confidence and retain traceable per-row model explanations and overrides.
+
+```
+python demo.py /tmp/steel-review-demo
+```
+
+体验 · [demo-log.json](../../../steel-triage--4e0021--p16/evidence/demo-log.json)
+
+证据 · [v0.txt](../../../steel-triage--4e0021--p16/evidence/v0.txt) · [evaluation.json](../../../steel-triage--4e0021--p16/evidence/benchmark/evaluation.json) · [test_predictions.csv](../../../steel-triage--4e0021--p16/evidence/benchmark/test_predictions.csv) · [case.json](../../../steel-triage--4e0021--p16/evidence/case.json) · [review.csv](../../../steel-triage--4e0021--p16/evidence/review.csv) · [ATTRIBUTION.md](../../../steel-triage--4e0021--p16/data/ATTRIBUTION.md) · [test_workflow.py](../../../steel-triage--4e0021--p16/tests/test_workflow.py) · [replay-check.json](../../../steel-triage--4e0021--p16/evidence/replay-check.json)
 
 [源码](../../../steel-triage--4e0021--p16/) · [项目元数据](../../../steel-triage--4e0021--p16/project.json)
 
@@ -120,31 +142,51 @@ Fit a measured multiclass model with distinct evaluation/calibration data, score
 
 ### P01 · [Binomial Coverage Atlas](../../../binomial-atlas--4e0021--p01/)
 
-registered · claim
+review_pending · V1
 
 For statistical instructors evaluating interval claims in small samples.
 
 Sum binomial mass over accepted counts for closed Wilson, Wald and exact equal-tailed intervals, examining limits on both sides of jumps.
 
+```
+python atlas.py audit --n 10 --method wilson --domain .05 .95
+```
+
+体验 · [README.md](../../../binomial-atlas--4e0021--p01/README.md)
+
+证据 · [summary.csv](../../../binomial-atlas--4e0021--p01/evidence/study/summary.csv) · [decisions.json](../../../binomial-atlas--4e0021--p01/evidence/study/decisions.json) · [comparison.png](../../../binomial-atlas--4e0021--p01/evidence/study/comparison.png) · [verification.txt](../../../binomial-atlas--4e0021--p01/evidence/verification.txt)
+
 [源码](../../../binomial-atlas--4e0021--p01/) · [项目元数据](../../../binomial-atlas--4e0021--p01/project.json)
 
 ### P02 · [Braess Court](../../../braess-court--4e0021--p02/)
 
-registered · claim
+review_pending · V1
 
 For transportation and network-science students investigating why an extra road can worsen total travel time.
 
 Solve the affine Wardrop equilibrium on parallel and overlapping routes via convex potential minimization and compare identical networks to total-latency minimization, checking unused-route inequalities.
 
+```
+python lab.py compare
+```
+
+证据 · [protocol.md](../../../braess-court--4e0021--p02/protocol.md) · [v0.txt](../../../braess-court--4e0021--p02/evidence/v0.txt) · [sweep.csv](../../../braess-court--4e0021--p02/evidence/sweep.csv) · [phase.txt](../../../braess-court--4e0021--p02/evidence/phase.txt) · [diamond.json](../../../braess-court--4e0021--p02/evidence/diamond.json) · [parallel.json](../../../braess-court--4e0021--p02/evidence/parallel.json) · [tests.txt](../../../braess-court--4e0021--p02/evidence/tests.txt)
+
 [源码](../../../braess-court--4e0021--p02/) · [项目元数据](../../../braess-court--4e0021--p02/project.json)
 
 ### P03 · [Edge Echo](../../../edge-echo--4e0021--p03/)
 
-registered · claim
+review_pending · 1.0.0
 
 For signal analysts deciding how much of a short forward-backward filtered recording can be trusted.
 
 Compare forward-backward Butterworth initial states from Gustafsson's method versus odd, even and constant reflection against the same interior of a much longer reference; hold samples fixed while varying unseen continuation.
+
+```
+python edge_echo.py study --out my-results
+```
+
+证据 · [PROTOCOL.md](../../../edge-echo--4e0021--p03/PROTOCOL.md) · [v0.json](../../../edge-echo--4e0021--p03/evidence/v0.json) · [twins.png](../../../edge-echo--4e0021--p03/evidence/twins.png) · [cases.csv](../../../edge-echo--4e0021--p03/evidence/study/cases.csv) · [samples.csv.gz](../../../edge-echo--4e0021--p03/evidence/study/samples.csv.gz) · [twins.csv.gz](../../../edge-echo--4e0021--p03/evidence/study/twins.csv.gz) · [decisions.json](../../../edge-echo--4e0021--p03/evidence/study/decisions.json) · [test_edge_echo.py](../../../edge-echo--4e0021--p03/test_edge_echo.py)
 
 [源码](../../../edge-echo--4e0021--p03/) · [项目元数据](../../../edge-echo--4e0021--p03/project.json)
 

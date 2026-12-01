@@ -7,52 +7,91 @@
       "slot": "P01",
       "title": "Binomial Coverage Atlas",
       "category": "F",
-      "status": "registered",
-      "version": "claim",
+      "status": "review_pending",
+      "version": "V1",
       "purpose": "For statistical instructors evaluating interval claims in small samples.",
       "mechanism": "Sum binomial mass over accepted counts for closed Wilson, Wald and exact equal-tailed intervals, examining limits on both sides of jumps.",
-      "run": null,
-      "demo": null,
-      "evidence": [],
+      "run": "python atlas.py audit --n 10 --method wilson --domain .05 .95",
+      "demo": "README.md",
+      "evidence": [
+        "evidence/study/summary.csv",
+        "evidence/study/decisions.json",
+        "evidence/study/comparison.png",
+        "evidence/verification.txt"
+      ],
       "review": [],
-      "keywords": [],
+      "keywords": [
+        "binomial",
+        "confidence intervals",
+        "exact coverage",
+        "grid error",
+        "统计研究"
+      ],
       "project": "binomial-atlas--4e0021--p01",
       "source": "binomial-atlas--4e0021--p01/project.json",
-      "source_sha256": "9be6b8eea141dfa7d71c3d11bc4d9efca5d076aad10d3da9191eca2b8bb56367"
+      "source_sha256": "0ad2357e86a0860ecaee1bade978e843b5619e4886117ef2b61ad65c9674b2a6"
     },
     {
       "slot": "P02",
       "title": "Braess Court",
       "category": "F",
-      "status": "registered",
-      "version": "claim",
+      "status": "review_pending",
+      "version": "V1",
       "purpose": "For transportation and network-science students investigating why an extra road can worsen total travel time.",
       "mechanism": "Solve the affine Wardrop equilibrium on parallel and overlapping routes via convex potential minimization and compare identical networks to total-latency minimization, checking unused-route inequalities.",
-      "run": null,
-      "demo": null,
-      "evidence": [],
+      "run": "python lab.py compare",
+      "demo": "python lab.py sweep",
+      "evidence": [
+        "protocol.md",
+        "evidence/v0.txt",
+        "evidence/sweep.csv",
+        "evidence/phase.txt",
+        "evidence/diamond.json",
+        "evidence/parallel.json",
+        "evidence/tests.txt"
+      ],
       "review": [],
-      "keywords": [],
+      "keywords": [
+        "Wardrop equilibrium",
+        "Braess paradox",
+        "price of anarchy",
+        "exact rational arithmetic"
+      ],
       "project": "braess-court--4e0021--p02",
       "source": "braess-court--4e0021--p02/project.json",
-      "source_sha256": "408347d391cb422f71d78a090b76c04fda9f112d6f35d9cdd297d7168cf6b6fb"
+      "source_sha256": "ce1646a1b4465d09250e2f38175094f52522824190d31505a79e49e4552f3517"
     },
     {
       "slot": "P03",
       "title": "Edge Echo",
       "category": "F",
-      "status": "registered",
-      "version": "claim",
+      "status": "review_pending",
+      "version": "1.0.0",
       "purpose": "For signal analysts deciding how much of a short forward-backward filtered recording can be trusted.",
       "mechanism": "Compare forward-backward Butterworth initial states from Gustafsson's method versus odd, even and constant reflection against the same interior of a much longer reference; hold samples fixed while varying unseen continuation.",
-      "run": null,
-      "demo": null,
-      "evidence": [],
-      "review": [],
-      "keywords": [],
+      "run": "python edge_echo.py study --out my-results",
+      "demo": "python edge_echo.py twins",
+      "evidence": [
+        "PROTOCOL.md",
+        "evidence/v0.json",
+        "evidence/twins.png",
+        "evidence/study/cases.csv",
+        "evidence/study/samples.csv.gz",
+        "evidence/study/twins.csv.gz",
+        "evidence/study/decisions.json",
+        "test_edge_echo.py"
+      ],
+      "review": null,
+      "keywords": [
+        "Butterworth",
+        "forward-backward filtering",
+        "boundary error",
+        "Gustafsson",
+        "cropped signals"
+      ],
       "project": "edge-echo--4e0021--p03",
       "source": "edge-echo--4e0021--p03/project.json",
-      "source_sha256": "3da14512613c1f29eaf3f75de1f2ed5e7b77517604dede0244f31a99e6867839"
+      "source_sha256": "cddcc73f86ecd234a1cb3850da87423e25ce356017ff1e3fd6ba49da78e29215"
     },
     {
       "slot": "P04",
@@ -75,18 +114,30 @@
       "slot": "P05",
       "title": "Symbol Shelf",
       "category": "C",
-      "status": "registered",
-      "version": "claim",
+      "status": "review_pending",
+      "version": "V1",
       "purpose": "For Linux maintainers archiving separate debug files for their own stripped releases.",
       "mechanism": "Match ELF GNU build IDs and GNU debuglink CRC with deterministic ambiguity reporting; export a portable .build-id layout and reproduce source-line lookup using standard binutils.",
-      "run": null,
-      "demo": null,
-      "evidence": [],
+      "run": "python shelf.py --help",
+      "demo": "python example/demo.py /tmp/shelf-example",
+      "evidence": [
+        "evidence/charter.md",
+        "evidence/v0.txt",
+        "evidence/demo.json",
+        "evidence/tests-v1.txt"
+      ],
       "review": [],
-      "keywords": [],
+      "keywords": [
+        "ELF",
+        "release engineering",
+        "debuglink",
+        "GNU build ID",
+        "DWARF",
+        "addr2line"
+      ],
       "project": "symbol-shelf--4e0021--p05",
       "source": "symbol-shelf--4e0021--p05/project.json",
-      "source_sha256": "25d71419cf5ad1379d712c57f2a2f0cd2334a86ff3be61d92b67b8a6fef043bf"
+      "source_sha256": "3b8e655e9c8c46ced7e0e0d790184c2c91780e375ea9af20caebdea9ec17bd73"
     },
     {
       "slot": "P06",
@@ -143,18 +194,33 @@
       "slot": "P09",
       "title": "Prefix Post",
       "category": "B",
-      "status": "registered",
-      "version": "claim",
+      "status": "review_pending",
+      "version": "V1",
       "purpose": "For players competing to operate a telegraph dispatch office.",
       "mechanism": "Prefix-free code-tree capacity is both the shared play surface and the routing resource; shorter routes earn more but remove capacity for later dispatches.",
-      "run": null,
-      "demo": null,
-      "evidence": [],
+      "run": "python3 -m http.server 8000 --bind 127.0.0.1, then open http://127.0.0.1:8000/",
+      "demo": "evidence/sample-edition.json",
+      "evidence": [
+        "charter.md",
+        "evidence/v0.txt",
+        "evidence/model.txt",
+        "evidence/browser.txt",
+        "evidence/desktop.png",
+        "evidence/mobile.png",
+        "evidence/desktop-replay.png",
+        "evidence/mobile-replay.png"
+      ],
       "review": [],
-      "keywords": [],
+      "keywords": [
+        "strategy game",
+        "prefix code",
+        "turn-based",
+        "alpha-beta",
+        "offline replay"
+      ],
       "project": "prefix-post--4e0021--p09",
       "source": "prefix-post--4e0021--p09/project.json",
-      "source_sha256": "06152283ccd4bcee312f300fec4ebe56b5d970d1f16563bf850ac34e2db7743b"
+      "source_sha256": "50cdf51c35cc3c77ecc678965085bd5e792aa62edae35d8e1ff0d6a1f88dedb5"
     },
     {
       "slot": "P10",
@@ -262,18 +328,34 @@
       "slot": "P16",
       "title": "Steel Triage",
       "category": "E",
-      "status": "registered",
-      "version": "claim",
+      "status": "review_pending",
+      "version": "1.0.0",
       "purpose": "For learners and inspection analysts reviewing labeled steel surface measurements.",
       "mechanism": "Fit a measured multiclass model with distinct evaluation/calibration data, score confidence and retain traceable per-row model explanations and overrides.",
-      "run": null,
-      "demo": null,
-      "evidence": [],
+      "run": "python demo.py /tmp/steel-review-demo",
+      "demo": "evidence/demo-log.json",
+      "evidence": [
+        "evidence/v0.txt",
+        "evidence/benchmark/evaluation.json",
+        "evidence/benchmark/test_predictions.csv",
+        "evidence/case.json",
+        "evidence/review.csv",
+        "data/ATTRIBUTION.md",
+        "tests/test_workflow.py",
+        "evidence/replay-check.json"
+      ],
       "review": [],
-      "keywords": [],
+      "keywords": [
+        "steel",
+        "multiclass",
+        "temperature calibration",
+        "abstention",
+        "operator review",
+        "traceability"
+      ],
       "project": "steel-triage--4e0021--p16",
       "source": "steel-triage--4e0021--p16/project.json",
-      "source_sha256": "84ced7c4036b25fbd51b87ea094747f27e083dd82bc8f2a88ea99f9fff40a8c2"
+      "source_sha256": "76fd945b655e2fd6291776701f74b43cb86fe01a29ae189d82c76cbd11e2a942"
     }
   ]
 }
