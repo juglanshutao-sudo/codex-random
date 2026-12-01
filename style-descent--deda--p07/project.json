@@ -1,0 +1,16 @@
+{
+  "id": "20261201-deda2bae-P07",
+  "project_id": "20261201-deda2bae-P07",
+  "slot": "P07",
+  "batch_id": "20261201-deda2bae",
+  "name": "样式继承检视器",
+  "category": "D",
+  "main_user_action": "按正文段号定位并检查样式，再对比两稿的声明值和来源变化",
+  "core_mechanism": "分作用域读取段落样式，沿命名父链收集每个显式属性的声明历史，检测缺失和循环，逐属性比对值、来源和遮盖历史",
+  "entry": "style_descent.py",
+  "run": "python style_descent.py --help",
+  "demo": "python style_descent.py diff examples/field-before.odt examples/field-after.odt 2",
+  "verify": "python -B -m unittest discover -s tests -v",
+  "evidence": ["evidence/compare.json", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/pandoc-workflow.txt"],
+  "status": "v1_ready_for_independent_review"
+}
