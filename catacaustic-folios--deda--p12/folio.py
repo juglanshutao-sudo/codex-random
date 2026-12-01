@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-from optics import intersections, mirror, reflect
+from optics import first_hit_distances, intersections, mirror, reflect
 
 
 def number(x, lo, hi):
@@ -30,6 +30,7 @@ def load_recipe(path):
         a, b = m['aperture']
         require(number(a,-720,720) and number(b,-720,720) and .1<=b-a<=360, 'aperture must span 0.1 to 360 degrees')
         require(s['kind'] in ('point','parallel') and number(s['radius'],0,8) and number(s['angle'],-720,720) and number(s['swing'],0,180), 'invalid source')
+        require(type(r.get('stop_at_mirror',False)) is bool, 'stop_at_mirror must be true or false')
         require(number(r['reach'],.05,10) and number(r['shutter'],0,90), 'invalid ray reach or shutter')
         cx,cy,span,tilt = r['view']
         require(number(cx,-8,8) and number(cy,-8,8) and number(span,.2,16) and number(tilt,-720,720), 'invalid view')
@@ -68,6 +69,8 @@ def field(r, width, phase):
     count = max(240,round(width*.88))
     t = np.deg2rad(np.linspace(*r['mirror']['aperture'],count))
     p,tan = mirror(t,r['mirror'])
+    if r.get('stop_at_mirror',False):
+        collision_mesh,_ = mirror(np.linspace(t[0],t[-1],2*count-1),r['mirror'])
     px = project(p,r['view'],width,h)
     center = r['source']['angle'] + r['source']['swing']*np.sin(2*np.pi*phase)
     rng = np.random.default_rng(r['seed'])
@@ -84,13 +87,17 @@ def field(r, width, phase):
     fade = np.minimum(1,(1-dist)*4)**2 * np.exp(-.85*dist)
     for channel, delta in enumerate([-.5,0,.5]):
         direction = reflect(p,tan,dict(r['source'],angle=center+r['shutter']*delta))
+        limit = np.full(count,r['reach'])
+        if r.get('stop_at_mirror',False):
+            limit = first_hit_distances(p,direction,collision_mesh,r['reach'])
         end = project(p+r['reach']*direction,r['view'],width,h)
         ink = np.array(ImageColor.getrgb(r['inks'][channel]))/255
         layer = np.zeros((h,width),dtype=np.float32)
         for a in range(0,count,64):
             points = px[a:a+64,None,:]+(end-px)[a:a+64,None,:]*dist[None,:,None]
-            deposit(layer,points,transmission[a:a+64,None]*fade*length_px/steps*.37)
-        q = project(intersections(p,direction,r['reach']),r['view'],width,h)
+            visible = r['reach']*dist[None,:] <= limit[a:a+64,None]
+            deposit(layer,points,visible*transmission[a:a+64,None]*fade*length_px/steps*.37)
+        q = project(intersections(p,direction,limit),r['view'],width,h)
         deposit(layer,q,np.full(len(q),.36))
         light += layer[:,:,None]*ink
     # Warm paper fog, a slight chemical grain fixed between animation frames.
@@ -115,19 +122,38 @@ def compose(r,width,phase=0):
     def px(v): return round(v*unit)
     sheet = Image.new('RGB',(width,px(1160)), '#ede9de')
     draw = ImageDraw.Draw(sheet)
-    def txt(x,y,s,size,face='mono',fill='#322f2a',anchor='lt'):
-        draw.text((px(x),px(y)),s,font=font(max(5,px(size)),face),fill=fill,anchor=anchor)
-    txt(38,22,'CATACAUSTIC FOLIOS',15)
-    txt(962,22,'STUDIES IN REFLECTED LIGHT',13,anchor='rt')
+    compact = width <= 480
+    def txt(x,y,s,size,face='mono',fill='#322f2a',anchor='lt',available=None):
+        size = max(5,px(size))
+        f = font(size,face)
+        if available is not None:
+            limit = px(available)
+            while size > 1:
+                left,_,right,_ = f.getbbox(s)
+                if right-left <= limit:
+                    break
+                size -= 1
+                f = font(size,face)
+        draw.text((px(x),px(y)),s,font=f,fill=fill,anchor=anchor)
+    txt(38,21,'CATACAUSTIC FOLIOS',21 if compact else 15)
+    txt(962,21,'REFLECTED LIGHT' if compact else 'STUDIES IN REFLECTED LIGHT',19 if compact else 13,anchor='rt')
     sheet.paste(panel,(0,px(59)))
     y = 946
-    txt(38,y+3,'PLATE '+r['plate'],14)
-    txt(960,y+3,'SINGLE REFLECTION   /   03 INKS',13,anchor='rt')
-    txt(33,981,r['title'],73,'serif')
-    txt(39,1078,r['subtitle'],19,'sans')
+    txt(38,y+3,'PLATE '+r['plate'],20 if compact else 14)
+    txt(960,y+3,'03 INKS' if compact else 'SINGLE REFLECTION   /   03 INKS',19 if compact else 13,anchor='rt')
+    txt(33,981,r['title'],73,'serif',available=929)
+    txt(39,1078,r['subtitle'],22 if compact else 19,'sans',available=923)
     draw.line((px(38),px(1122),px(962),px(1122)), fill='#918b7f',width=max(1,px(1)))
-    txt(38,1134,f"{r['source']['kind'].upper()} SOURCE   /   {angle:+06.1f} DEG",12)
-    txt(962,1134,f"APERTURE   {r['mirror']['aperture'][0]:+g} TO {r['mirror']['aperture'][1]:+g} DEG",12,anchor='rt')
+    # A side-on direction dial keeps the changing source legible at thumbnail size.
+    cx,cy,rad = px(51),px(1140),max(3,px(11))
+    theta = np.deg2rad(angle)
+    tip = (cx+round(rad*np.cos(theta)),cy-round(rad*np.sin(theta)))
+    draw.ellipse((cx-rad,cy-rad,cx+rad,cy+rad),outline='#9c9688')
+    draw.line(((cx,cy),tip),fill='#37312c',width=max(1,px(2)))
+    tip_radius = max(1,px(2))
+    draw.ellipse((tip[0]-tip_radius,tip[1]-tip_radius,tip[0]+tip_radius,tip[1]+tip_radius),fill='#37312c')
+    txt(75,1133,f"{r['source']['kind'].upper()} SOURCE   /   {angle:+06.1f} DEG",17 if compact else 12)
+    txt(962,1134,f"APERTURE   {r['mirror']['aperture'][0]:+g} TO {r['mirror']['aperture'][1]:+g} DEG",16 if compact else 12,anchor='rt')
     return sheet
 
 
