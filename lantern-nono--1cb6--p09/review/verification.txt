@@ -1,12 +1,9 @@
-Code commit fac781c2a27c307184c00b35d082e6056817314a
+Code commit d4d0fe9803b316a6d9241baf98c602b7f7e9f6af
 Project lantern-nono--1cb6--p09
 Fresh git archive, Linux x86_64
-$ node tests/oracle.js
-PASS exhaustive ternary-line oracle for lengths 1–6
-PASS 团灯 5×5: 1 exact solution from clues alone, 19 individually proven moves from empty
-PASS 锦鲤 6×6: 1 exact solution from clues alone, 33 individually proven moves from empty
-PASS 纸燕 7×7: 1 exact solution from clues alone, 42 individually proven moves from empty
-PASS 重檐 8×8: 1 exact solution from clues alone, 61 individually proven moves from empty
-PASS flags propagated conflict even when all ten individual lines have a candidate
+$ python -B tests/browser.py
+Run artifacts: /tmp/lantern-check-d3_2vw2_
+PASS evidence inspector (all-row selector, column click, 2 candidate pages, current versus consensus), 8×8 at width 320 with cells ≥26px, collection thumbnails, resumed replay, corrupt/denied storage recovery.
+PASS offline Chromium desktop 1280x850, mobile 390x844, real pointer stroke and grouped undo, keyboard, touch, right-click, hint and apply, reload with undo, stage locks, 4 solved stages, 4/4 ending and replay after reload.
 
 Exit code 0

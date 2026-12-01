@@ -4,4 +4,4 @@
 
 - [独立记录 p11](p11.md) · 任务 `/root/p11`
 
-最终源码验证基于 [`fac781c2a`](https://github.com/juglanshutao-sudo/codex-random/commit/fac781c2a27c307184c00b35d082e6056817314a)。见[干净检出的运行记录](verification.txt)和[使用说明](../README.md)。
+最终源码验证基于 [`d4d0fe980`](https://github.com/juglanshutao-sudo/codex-random/commit/d4d0fe9803b316a6d9241baf98c602b7f7e9f6af)。见[干净检出的运行记录](verification.txt)和[使用说明](../README.md)。

@@ -22,7 +22,7 @@
   "research_result": "固定数据族和宽度下两项假设获得支持",
   "title": "碰撞计数台",
   "name": "碰撞计数台",
-  "version": "V3+",
+  "version": "V3",
   "review": "review/README.md",
   "verified_code_commit": "e0d80bba6327d454ea147bb792d8a2dd10e9f70b",
   "status": "已完成研发与独立复验",
@@ -32,5 +32,21 @@
     "/root/p01",
     "/root/p02",
     "/root/p04"
+  ],
+  "references": [
+    "https://dsf.berkeley.edu/cs286/papers/countmin-latin2004.pdf",
+    "https://people.eecs.berkeley.edu/~sylvia/papers/varghese-newdirs.pdf",
+    "https://arxiv.org/abs/2203.15496"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "G",
+    "比较两种频次草图更新策略"
+  ],
+  "evidence": [
+    "evidence/collision-errors.png",
+    "review/verification.txt",
+    "review/README.md"
   ]
 }

@@ -22,7 +22,7 @@
   "research_result": "在两个指定稳定曲线族获得支持，漂移敏感",
   "title": "阶台标定",
   "name": "阶台标定",
-  "version": "V3+",
+  "version": "V3",
   "review": "review/README.md",
   "verified_code_commit": "0772cf36f035b32fc3bd9f28e27b9de0c39f2e29",
   "status": "已完成研发与独立复验",
@@ -32,5 +32,21 @@
     "/root/p02",
     "/root/p03",
     "/root/p04"
+  ],
+  "references": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.isotonic_regression.html",
+    "https://scikit-learn.org/stable/modules/isotonic.html",
+    "https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd452.htm"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "F",
+    "比较单调和无约束拟合"
+  ],
+  "evidence": [
+    "results/overview.svg",
+    "review/verification.txt",
+    "review/README.md"
   ]
 }

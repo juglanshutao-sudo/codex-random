@@ -22,7 +22,10 @@
   "research": false,
   "exploration": false,
   "demand_counted": true,
-  "demand_evidence": "https://gis.stackexchange.com/questions/295068/auto-generating-waypoints-to-a-gpx-file-along-track-hiking-path-not-as-crow-f",
+  "demand_evidence": [
+    "https://gis.stackexchange.com/questions/295068/auto-generating-waypoints-to-a-gpx-file-along-track-hiking-path-not-as-crow-f",
+    "https://doc.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html#points-along-geometry"
+  ],
   "technology": "Python 3.10+ 标准库 GPX CLI",
   "keywords": [
     "GPX",
@@ -34,9 +37,9 @@
   "entry": "trail_stations.py",
   "readme": "README.md",
   "preview": "evidence/stone-stations.png",
-  "demo": "evidence/stone-final/stations.csv",
-  "run": "python trail_stations.py examples/stone-mountain.gpx --spacing 250 --out field-sheet",
-  "outcome": "实测 2,400 点轨迹产生 12 桩，PROJ 复算最大坐标差 0.062 毫米；在停录段延续里程且保留两端观测。",
+  "demo": "evidence/stone-stations.png",
+  "run": "python trail_stations.py examples/stone-mountain.gpx --spacing 250 --out my-stations",
+  "outcome": "沿 2,400 个实测轨迹点每 250 米设站，生成 12 个桩，可从每一桩回查两个原始观测点。",
   "evidence": [
     "evidence/stone-final/stations.gpx",
     "evidence/stone-final/stations.csv",
@@ -44,5 +47,18 @@
     "evidence/schema.txt",
     "evidence/v3-tests.txt",
     "evidence/independent-review.md"
+  ],
+  "review": "review/README.md",
+  "verified_code_commit": "b03f185eee3cdc32b42f2f5b461c7f8f574276f8",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p10"
+  ],
+  "references": [
+    "https://gis.stackexchange.com/questions/295068/auto-generating-waypoints-to-a-gpx-file-along-track-hiking-path-not-as-crow-f",
+    "https://doc.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html#points-along-geometry",
+    "https://postgis.net/docs/ST_LineInterpolatePoints.html",
+    "https://www.topografix.com/gpx/1/1/#type_trksegType"
   ]
 }

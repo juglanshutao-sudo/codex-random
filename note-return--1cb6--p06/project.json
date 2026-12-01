@@ -21,7 +21,7 @@
   "run": "python note_return.py examples/workshop.epub",
   "title": "脚注回航",
   "name": "脚注回航",
-  "version": "V3+",
+  "version": "V3",
   "review": "review/README.md",
   "verified_code_commit": "115fd4304b1be0f306b878f43b922d843d808662",
   "status": "已完成研发与独立复验",
@@ -29,5 +29,24 @@
   "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
   "independent_reviewers": [
     "/root/p05"
+  ],
+  "references": [
+    "https://github.com/w3c/epubcheck",
+    "https://github.com/daisy/ace",
+    "https://github.com/standardebooks/tools"
+  ],
+  "demand_evidence": [
+    "https://kb.daisy.org/publishing/docs/html/reflinks.html",
+    "https://kb.daisy.org/publishing/docs/html/notes.html"
+  ],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "C",
+    "审查书脊文档里的脚注往返"
+  ],
+  "evidence": [
+    "evidence/v3.txt",
+    "review/verification.txt",
+    "review/README.md"
   ]
 }

@@ -22,7 +22,7 @@
   "research_result": "在预登记集获得支持，追加样本显示外推边界",
   "title": "消失的细线",
   "name": "消失的细线",
-  "version": "V3+",
+  "version": "V3",
   "review": "review/README.md",
   "verified_code_commit": "0772cf36f035b32fc3bd9f28e27b9de0c39f2e29",
   "status": "已完成研发与独立复验",
@@ -32,5 +32,21 @@
     "/root/p01",
     "/root/p03",
     "/root/p04"
+  ],
+  "references": [
+    "https://cs.nyu.edu/~fergus/teaching/comp_photo/readings/AvidanShamir2007-SeamCarving.pdf",
+    "https://www.merl.com/publications/docs/TR2008-064.pdf",
+    "https://igl.ethz.ch/projects/retargeting/RetargetMe/retBenchmark.pdf"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "F",
+    "比较两种切缝代价并检查反例"
+  ],
+  "evidence": [
+    "evidence/comparison.png",
+    "review/verification.txt",
+    "review/README.md"
   ]
 }

@@ -21,7 +21,7 @@
   "demand_counted": true,
   "title": "棋钟记谱",
   "name": "棋钟记谱",
-  "version": "V3+",
+  "version": "V3",
   "review": "review/README.md",
   "verified_code_commit": "aec06531c22946c7244b915d2b3ea5a05ff5583c",
   "status": "已完成研发与独立复验",
@@ -29,5 +29,23 @@
   "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
   "independent_reviewers": [
     "/root/p08"
+  ],
+  "references": [
+    "https://ironwoodchess.com/changelog/2026-10-29-pgn-move-timings/",
+    "https://python-chess.readthedocs.io/en/latest/pgn.html",
+    "https://database.lichess.org/"
+  ],
+  "demand_evidence": [
+    "https://ironwoodchess.com/changelog/2026-10-29-pgn-move-timings/"
+  ],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "C",
+    "还原有逐手时钟批注的耗时"
+  ],
+  "evidence": [
+    "evidence/v3-residual.txt",
+    "review/verification.txt",
+    "review/README.md"
   ]
 }

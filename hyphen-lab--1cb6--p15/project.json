@@ -17,15 +17,36 @@
   "title": "断词工坊",
   "name": "断词工坊",
   "version": "V3",
-  "outcome": "用真实出版例外训练断词模型，检查每个分割建议并按版心余栏试排，将本社勘误存回可重载模型。",
+  "outcome": "用 1,753 个真实排版例外词训练和验证断词模型，可追查特征、纠正标注并在版面宽度内选择断点。",
   "demo": "evidence/workflow.txt",
-  "run": "python hyphen_lab.py fit Hyphenation 7",
+  "run": "python hyphen_lab.py predict proofreader --explain",
   "exploration": false,
   "demand_counted": true,
   "status": "已完成研发与独立复验",
-  "review": "review/P15-p16.md",
-  "verification": "evidence/tests.txt",
+  "review": "review/README.md",
+  "verification": "review/verification.txt",
   "independent_reviewers": [
     "/root/p16"
+  ],
+  "verified_code_commit": "41e206e2651631370a406144bb868de2c7e276f4",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "references": [
+    "https://ctan.org/pkg/hyphenex",
+    "https://www.tug.org/docs/liang/liang-thesis.pdf",
+    "https://pyphen.org/"
+  ],
+  "demand_evidence": [
+    "https://ctan.org/pkg/hyphenex",
+    "https://pyphen.org/"
+  ],
+  "technology": "Python、离线平均感知机",
+  "keywords": [
+    "E",
+    "用标注断词样本训练模型并逐词检查边界"
+  ],
+  "evidence": [
+    "evidence/workflow.txt",
+    "review/verification.txt",
+    "review/README.md"
   ]
 }

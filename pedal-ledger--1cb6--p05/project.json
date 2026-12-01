@@ -21,7 +21,7 @@
     "note release"
   ],
   "status": "已完成研发与独立复验",
-  "version": "V3+",
+  "version": "V3",
   "entry": "pedal_ledger.py",
   "readme": "README.md",
   "preview": "evidence/study.svg",
@@ -32,7 +32,9 @@
     "evidence/independent-review.md",
     "evidence/v3-tests.txt"
   ],
-  "demand_evidence": "https://midi.org/community/getting-started-with-midi-1/repairing-midis",
+  "demand_evidence": [
+    "https://midi.org/community/getting-started-with-midi-1/repairing-midis"
+  ],
   "research": false,
   "claim_sequence": 181,
   "inputs_outputs": "标准 MIDI 文件→键长和踏板延音清单、原事件依据",
@@ -51,5 +53,12 @@
   "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
   "independent_reviewers": [
     "/root/p06"
+  ],
+  "references": [
+    "https://midi.org/midi-1-0-control-change-messages",
+    "https://mido.readthedocs.io/en/1.3.1/files/midi.html",
+    "https://craffel.github.io/pretty-midi/_modules/pretty_midi/instrument.html",
+    "https://github.com/magenta/magenta-js/blob/master/music/src/core/sequences.ts",
+    "https://www.fluidsynth.org/api/group__midi__player.html"
   ]
 }

@@ -21,7 +21,7 @@
   "demand_counted": false,
   "title": "开关时刻",
   "name": "开关时刻",
-  "version": "V3+",
+  "version": "V3",
   "review": "review/README.md",
   "verified_code_commit": "aec06531c22946c7244b915d2b3ea5a05ff5583c",
   "status": "已完成研发与独立复验",
@@ -31,5 +31,21 @@
     "/root/p01",
     "/root/p05",
     "/root/p06"
+  ],
+  "references": [
+    "https://cnls.lanl.gov/gridscience/media/Lectures/Lecture_8_Callaway.pdf",
+    "https://doi.org/10.1155/2017/5031505",
+    "https://sundials.readthedocs.io/en/v7.1.0/cvode/Mathematics_link.html#rootfinding"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "F",
+    "用解析周期检查离散步长"
+  ],
+  "evidence": [
+    "figures/switch-hour.png",
+    "review/verification.txt",
+    "review/README.md"
   ]
 }
