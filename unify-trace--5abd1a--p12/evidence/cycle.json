@@ -1,0 +1,57 @@
+{
+  "format": "unifytrace/1",
+  "source_sha256": "633a01caf9dd9f1baf803d30d4cf067b7c4e5033d192013d9dcad1d8a9f4a21f",
+  "status": "conflict",
+  "kind": "occurs",
+  "line": 5,
+  "path": [],
+  "positions": {
+    "left": {
+      "column": 1,
+      "source_path": []
+    },
+    "right": {
+      "column": 6,
+      "source_path": []
+    }
+  },
+  "nodes": [
+    {
+      "name": "?z",
+      "args": []
+    },
+    {
+      "name": "box",
+      "args": [
+        0
+      ]
+    },
+    {
+      "name": "tip",
+      "args": []
+    },
+    {
+      "name": "node",
+      "args": [
+        1
+      ]
+    },
+    {
+      "name": "pair",
+      "args": [
+        2,
+        3
+      ]
+    }
+  ],
+  "terms": [
+    0,
+    4
+  ],
+  "core_lines": [
+    2,
+    3,
+    4,
+    5
+  ]
+}
