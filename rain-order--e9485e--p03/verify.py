@@ -123,6 +123,23 @@ def main():
         require(exercise(tmp / "constant-rain", config).returncode == 0, "equal-intensity CLI")
         zero = json.loads((tmp / "constant-rain/decision.json").read_text())["late_minus_early_mm"]
         close(zero, 0, 1e-8, "identical storms")
+        for row in rows(tmp / "constant-rain/field_comparison.csv"):
+            require(not row["simulation_minus_field"] and "custom forcing" in row["comparison_scope"],
+                    "different forcing incorrectly compared with published field ratios")
+        for capillary, ponded in ((2, False), (2 - 1e-6, True), (2 + 1e-6, False)):
+            for traced in (False, True):
+                summary, _ = simulate([(2, 60), (0, 1)], 1, capillary, trace=traced)
+                require((summary["first_ponding_min"] is not None) == ponded, "endpoint ponding")
+        null = dict(design, weak_rate_mm_h=1.234, burst_rate_mm_h=12.345,
+                    conductivity_mm_h=1.111, moisture_deficit=0,
+                    grid_conductivity_mm_h=[1.111], grid_moisture_deficit=[0],
+                    hypothesis_threshold_mm=0)
+        config.write_text(json.dumps(null))
+        require(exercise(tmp / "threshold", config).returncode == 0, "zero threshold")
+        null_decision = json.loads((tmp / "threshold/decision.json").read_text())
+        require(null_decision["late_minus_early_mm"] == 0 and null_decision["exceeds_or_equals_threshold"]
+                and null_decision["grid_at_or_above_threshold"] == 1, "analytic zero decision")
+        print("Custom field comparison, exact ponding boundary and adjacent thresholds, numeric zero passed.")
         config.write_text(json.dumps(dict(custom, weak_rate_mm_h=0, burst_rate_mm_h=0)))
         require(exercise(tmp / "dry", config).returncode == 0, "dry CLI")
         for row in rows(tmp / "dry/events.csv"):

@@ -80,12 +80,17 @@ def run(design, output):
     paired = {row["storm"]: row for row in totals if row["model"] == "green_ampt"}
     with (ROOT / "inputs/field_summary.csv").open() as file:
         observation = list(csv.DictReader(file))
-    contrast = [{"storm": row["storm"], "field_ratio": float(row["field_runoff_ratio"]),
-                 "simulated_ratio": paired[row["storm"]]["runoff_ratio"],
-                 "simulation_minus_field": (paired[row["storm"]]["runoff_ratio"] -
-                                            float(row["field_runoff_ratio"])
-                                            if paired[row["storm"]]["runoff_ratio"] is not None
-                                            else None)} for row in observation]
+    reference_storms = storms(read_design(DEFAULT_INPUT))
+    same_forcing = rain == reference_storms
+    contrast = []
+    for row in observation:
+        event = row["storm"]
+        observed = float(row["field_runoff_ratio"])
+        simulated = paired[event]["runoff_ratio"]
+        contrast.append({"storm": event, "field_ratio": observed, "simulated_ratio": simulated,
+                         "simulation_minus_field": simulated - observed if same_forcing else None,
+                         "comparison_scope": "published profile classes; illustrative" if same_forcing else
+                                             "custom forcing; no field residual"})
     write_rows(output / "field_comparison.csv", contrast)
     effect = paired["late"]["runoff_mm"] - paired["early"]["runoff_mm"]
     threshold = design["hypothesis_threshold_mm"]
