@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P14",
+  "slot": "P14",
+  "name": "Palette Pact 配色约束求解器",
+  "category": "颜色计算与约束优化",
+  "owner": "/root/p14",
+  "claim_event_id": "a5c7aca850b34a0283bc188a20146a34",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 699,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "在整套主题中同时修复多条相邻颜色的对比度。",
+  "main_user_action": "指定颜色和使用关系，锁定品牌色，求满足约束的最小改动方案。",
+  "core_mechanism": "以相对亮度验证每条边，在量化候选色集上分支定界，并报告导致不可行的边组。",
+  "inputs_outputs": "主题色、边的对比阈值、锁定色 → 可行配色、逐边证据或冲突子集。",
+  "distinct_from_related_projects": [
+    "历史 #135 量测现有对比，#272 色彩聚类、#500 调色板几何均缺少约束求解。本题同时限制文本与非文本多条边，并求离散调色板上最小改动，保留可以独立复算的不可行证据。"
+  ],
+  "project_path": "palette-pact--6f39c2--p14",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P01",
+  "slot": "P01",
+  "name": "连续批次的继电器合检",
+  "category": "运筹与概率研究",
+  "owner": "/root/p01",
+  "claim_event_id": "35c8c2ce570a4d72a97ada66182499df",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 690,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "评估继电器批次存在成串断路时，利用工序相关性规划分组能否减少检测夹具调用。",
+  "main_user_action": "输入批长、稳态缺陷率、相邻相关及夹具容量，生成相邻分组，依次执行组检和逐个确认，比较每批成本与最终缺陷位置。",
+  "core_mechanism": "虚拟夹具用 OR 返回一组是否含断路件。用两态平稳 Markov 链求各连续组阴性概率，以动态规划最小化有限批长的期望总检测数，检查逐件确认与单件终组的成本；和同一物理顺序下假设独立的最优组规划及全逐件检测比较。",
+  "inputs_outputs": "批长、p、ρ、容量或显式位串 → 分组、组检及复检计数、缺陷索引与重复试验的配对成本。",
+  "distinct_from_related_projects": [
+    "研究相关缺陷序列上的有限批长组检与全部复检预算；同批序与完整终检对照。登记检索未找到已有的 Dorfman 批次分组研究。"
+  ],
+  "project_path": "relay-pool-trials--6f39c2--p01",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

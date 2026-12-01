@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P16",
+  "slot": "P16",
+  "name": "RoomRotor 稳定搭档配对与反证",
+  "category": "组合算法与匹配",
+  "owner": "/root/p16",
+  "claim_event_id": "ec93772779a84081998fe462bbeac22b",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 701,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "在同一组人各自给出偏好排序后，找出没有私下换搭档动机的配对，或解释无解过程。",
+  "main_user_action": "录入偶数人各自的完整严格偏好表，执行求解，检查候选配对里的阻塞对或回放消除过程。",
+  "core_mechanism": "实现 Irving 两阶段算法，双向删边并消除暴露的 rotation，独立验证最终匹配或逐步核对导致表空的轨迹。",
+  "inputs_outputs": "匿名成员编号与完整排序 → 配对或无解消除轨迹；给定配对 → 所有阻塞对。",
+  "distinct_from_related_projects": [
+    "单侧偏好市场中稳定解可能不存在；整数分配或总满意度最大化无法替代对阻塞对的逐项判定。。同期 roster-rank (#276) 处理志愿与职位容量，RoomRotor 双方都是同一集合的成员，检验阻塞对而非覆盖与福利。"
+  ],
+  "project_path": "roomrotor--6f39c2--p16",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P06",
+  "slot": "P06",
+  "name": "ForkLeg 定向赛分段复盘",
+  "category": "体育赛事计时",
+  "owner": "/root/p06",
+  "claim_event_id": "378a19661cb5423b91cfcbafe64d6ce0",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 695,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "定向俱乐部教练和计时员比较个人赛中可比线路的打卡区间，找出明显慢于同组的赛段。",
+  "main_user_action": "读取 IOF 结果，按组别和路线分支输出各赛段用时、名次、与中位数之差及不可比原因。",
+  "core_mechanism": "将累计秒数差分，以有序控制点序列划分叉线，用打卡状态中断差分链；只在同一路线及位置聚合，再计算秩与中位数。",
+  "inputs_outputs": "IOF 3.0 ResultList XML → 赛段复盘 CSV 或 JSON，含控制点对和分母。",
+  "distinct_from_related_projects": [
+    "针对路线重复打卡、分叉与漏打卡造成的错误横向比较。"
+  ],
+  "project_path": "forkleg--6f39c2--p06",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

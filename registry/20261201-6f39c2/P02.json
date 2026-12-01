@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P02",
+  "slot": "P02",
+  "name": "沙堆雪崩的两把尺",
+  "category": "离散动力系统研究",
+  "owner": "/root/p02",
+  "claim_event_id": "c06de997c30b4722ab382ba63b238774",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 691,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "检验有限开边界阿贝尔沙堆中，倾倒总量和同步轮数是否会把同一底盘上的两次单粒扰动排成相反顺序。",
+  "main_user_action": "向稳定方阵的指定格加一粒沙，用逐格队列和每轮并行倾倒各回放一次；在同一已达再生类的底盘分别向边界和内部投沙，统计严重度排序逆转。",
+  "core_mechanism": "每格达四粒即向四邻各送一粒，越界进入汇点。核对串行及并行最终格高、逐格总倾倒和汇点损失；同步步开始时的每个不稳定格仅倾倒一次。用总倾倒和非空同步轮数作两种严重度。",
+  "inputs_outputs": "整数稳定方阵及投放行列，或预设尺寸、种子、快照数 → 终盘、各格倾倒数、每轮活跃格数、总倾倒、并行时长、出界粒数、配对样本表和可回放逆序反例。",
+  "distinct_from_related_projects": [
+    "实时协调分支检索 sandpile/沙堆/砂堆/阿贝尔/筹码发射无相关登记。核心为开边界守恒、稳定化序无关性及同底盘两种严重度的直接排序检验。"
+  ],
+  "project_path": "toppling-clocks--6f39c2--p02",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P07",
+  "slot": "P07",
+  "name": "Ancestor Slots 家谱重复祖先审阅",
+  "category": "家谱档案整理",
+  "owner": "/root/p07",
+  "claim_event_id": "c823d07526fa4d27b56d709eaf9f7396",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 696,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "帮助整理者在系谱中定位同一祖先经多条代际路径出现的位置。",
+  "main_user_action": "选择 GEDCOM 起始人物和代数，生成每代已知位置、唯一人物、重复祖先及两条可复查的亲属链。",
+  "core_mechanism": "解析人物与家庭交叉引用，按代传播路径计数，检测环并保留两条证据路径。",
+  "inputs_outputs": "UTF-8 GEDCOM 7 家谱 + 起始 ID、深度 → 代际表与重复人物路径清单。",
+  "distinct_from_related_projects": [
+    "以起始人物为根，分代输出已知槽位、唯一祖先、重叠路径及多条定位链；同期项目分别求最短亲缘路径、校验外键及检查出生日期。"
+  ],
+  "project_path": "ancestor-slots--6f39c2--p07",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

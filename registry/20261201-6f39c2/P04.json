@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P04",
+  "slot": "P04",
+  "name": "异质计数的尾部抽样",
+  "category": "随机模拟研究",
+  "owner": "/root/p04",
+  "claim_event_id": "3cc5a7e9577d4cb7a5ef56320b253969",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 693,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "测量指定计数阈值在朴素抽样预算内不可见时，指数倾斜能否给出可校准估计。",
+  "main_user_action": "输入一组成功概率和阈值，比较等预算抽样、倾斜强度与精确尾概率。",
+  "core_mechanism": "用二分求统一 log-odds 偏移令新分布期望落在阈值处，以对数似然比回权；动态规划独立计算尾概率和估计器二阶矩。",
+  "inputs_outputs": "独立伯努利概率、阈值和预算 → 尾概率、零命中率、重复试验误差与理论方差。",
+  "distinct_from_related_projects": [
+    "加入低估与过度倾斜的消融，并对照由原分布概率质量函数得到的精确方差。 与 #67 的序贯决策检验不同，这里估计固定独立伯努利和的右尾，用精确卷积及二阶矩校准。"
+  ],
+  "project_path": "tail-tilt-bench--6f39c2--p04",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

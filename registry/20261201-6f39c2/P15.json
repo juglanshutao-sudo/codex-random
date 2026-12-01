@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P15",
+  "slot": "P15",
+  "name": "LoopLedger 针织线圈生命周期追踪器",
+  "category": "纺织机器指令解释",
+  "owner": "/root/p15",
+  "claim_event_id": "c46da38b6ed745458e06f28cd9f63650",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 700,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "在小样上逐行定位翻针、漏针和意外掉圈。",
+  "main_user_action": "输入针织指令，检查某针的现存线圈与形成路径。",
+  "core_mechanism": "解释 knit、tuck、xfer、drop、rack 子集，在前后针床维护线圈栈，记录穿套祖先和转移位置。",
+  "inputs_outputs": "Knitout 子集 .k → 线圈图、逐针回放、出错源码行及针床状态。",
+  "distinct_from_related_projects": [
+    "织机综框追踪经纬交叉；该工具关注针织成圈、含圈转移和掉圈后拓扑关系。"
+  ],
+  "project_path": "loopledger--6f39c2--p15",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

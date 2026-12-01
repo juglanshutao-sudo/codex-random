@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P13",
+  "slot": "P13",
+  "name": "PatchKiln 缺损照片的图像块字典",
+  "category": "离线无监督学习与图像恢复",
+  "owner": "/root/p13",
+  "claim_event_id": "2d490ee7df5a4531b4698b533084abd1",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 698,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "从独立照片学习局部纹理，把有缺损掩膜的灰度照片补回并评估局限。",
+  "main_user_action": "训练纹理字典、输入照片和掩膜、比较修补图及基线。",
+  "core_mechanism": "无监督训练小图像块原子，按每块可见像素投影并用正交匹配追踪求稀疏系数，重叠融合到未知区域，已知像素原样输出。",
+  "inputs_outputs": "干净训练照片、待修复图与缺损掩膜 → 字典与重构图、仅缺损区域的误差评估。",
+  "distinct_from_related_projects": [
+    "历史 #76 预测数字类别和拒答；此处无标签学习连续纹理，利用缺损掩膜预测连续灰度。历史行预测编码测码长，此处生成缺损像素。"
+  ],
+  "project_path": "patch-kiln--6f39c2--p13",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

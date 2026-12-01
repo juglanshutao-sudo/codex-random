@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P03",
+  "slot": "P03",
+  "name": "等和骰子的补集对偶与循环谱",
+  "category": "组合概率研究",
+  "owner": "/root/p03",
+  "claim_event_id": "6fe7dd5ff5dd42ea9682e1906ad52455",
+  "transaction_id": "e8c0233b325947fbbfbd47566631faa5",
+  "attempt_id": "e8c0233b325947fbbfbd47566631faa5",
+  "claim_sequence": 692,
+  "based_on_coordination_commit": "5ce00057295b4c04cabbcf2006c8a59143bedb2f",
+  "purpose": "研究固定点数预算的骰子全集中，每种三循环最弱优势出现多少次；解释互异面值设计取补集为何保留全图的整数优势，却改变归一化强度。",
+  "main_user_action": "输入面数、上限、总和与重复规则，导出全部环的最弱边频数、极值见证和负对照。互异面值时枚举补集参数并逐边检验原图和对偶图。",
+  "core_mechanism": "在有序面标签上计算整数量 Δ=胜数−负数，比较各阈值的有向三角环数并差分得到精确循环谱。互异设计取 {1,…,M} 中的补集，对比 Δ、循环谱与分母变化。独立逐骰面/逐三元组穷举核验。",
+  "inputs_outputs": "d、M、S、可否重复 → 骰子数、循环谱（整数最弱边及个数）、严格三循环数、最优最弱边与胜平负见证或零解证书；互异模式输出补集参数、整数边核验及归一化比率。",
+  "distinct_from_related_projects": [
+    "既有 #552 dice-foundry 为用户指定的优势循环合成骰子。本研究枚举给定预算下的整个设计空间，计算每一级弱边的环数，并证明互异骰补集对偶保留整张图及其循环谱。无目标图输入；见证仅用于核查极值。"
+  ],
+  "project_path": "pip-cycle-atlas--6f39c2--p03",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:36.108049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}
