@@ -1,0 +1,3 @@
+read quorums [['bridge'], ['east', 'west']] cuts [['bridge', 'east'], ['bridge', 'west']]
+write quorums [['bridge', 'east'], ['bridge', 'west'], ['east', 'west']] cuts [['bridge', 'east'], ['bridge', 'west'], ['east', 'west']]
+disjoint witness verified: True
