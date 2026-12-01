@@ -1,0 +1,401 @@
+{
+  "collections": [
+    {
+      "rounds": [
+        [
+          "Cache",
+          "Editor",
+          "File"
+        ],
+        [
+          "AST",
+          "Memo",
+          "Token"
+        ],
+        [
+          "IR"
+        ],
+        [
+          "Preview"
+        ]
+      ],
+      "witness": {
+        "Cache": {
+          "kind": "root",
+          "round": 0
+        },
+        "Editor": {
+          "kind": "root",
+          "round": 0
+        },
+        "File": {
+          "kind": "strong",
+          "from": "Editor",
+          "round": 0
+        },
+        "AST": {
+          "kind": "entry",
+          "table": "Cache",
+          "key": "File",
+          "round": 1
+        },
+        "Memo": {
+          "kind": "strong",
+          "from": "AST",
+          "round": 1
+        },
+        "Token": {
+          "kind": "strong",
+          "from": "AST",
+          "round": 1
+        },
+        "IR": {
+          "kind": "entry",
+          "table": "Memo",
+          "key": "Token",
+          "round": 2
+        },
+        "Preview": {
+          "kind": "entry",
+          "table": "Cache",
+          "key": "IR",
+          "round": 3
+        }
+      },
+      "live": [
+        "AST",
+        "Cache",
+        "Editor",
+        "File",
+        "IR",
+        "Memo",
+        "Preview",
+        "Token"
+      ],
+      "dead": [
+        "ClosedFile",
+        "Notes",
+        "Orphan",
+        "Stats"
+      ],
+      "cleared_weak": [
+        [
+          "Editor",
+          "ClosedFile"
+        ]
+      ],
+      "removed_entries": [
+        [
+          "Cache",
+          "ClosedFile",
+          "Notes"
+        ]
+      ],
+      "blocked_entries": [
+        {
+          "table": "Cache",
+          "key": "ClosedFile",
+          "value": "Notes",
+          "missing": [
+            "key"
+          ]
+        },
+        {
+          "table": "Orphan",
+          "key": "File",
+          "value": "Stats",
+          "missing": [
+            "table"
+          ]
+        }
+      ],
+      "single_wave": {
+        "missed": [
+          "IR",
+          "Preview"
+        ]
+      },
+      "one_pass": {
+        "missed": [
+          "IR",
+          "Preview"
+        ]
+      },
+      "strong_table": {
+        "extra": [
+          "ClosedFile",
+          "Notes"
+        ],
+        "extra_witness": {
+          "ClosedFile": {
+            "kind": "strong-key",
+            "table": "Cache",
+            "round": 0
+          },
+          "Notes": {
+            "kind": "strong-value",
+            "table": "Cache",
+            "key": "ClosedFile",
+            "round": 0
+          }
+        }
+      },
+      "name": "document_open",
+      "after": {
+        "objects": [
+          "AST",
+          "Cache",
+          "Editor",
+          "File",
+          "IR",
+          "Memo",
+          "Preview",
+          "Token"
+        ],
+        "roots": [
+          "Cache",
+          "Editor"
+        ],
+        "strong": [
+          [
+            "AST",
+            "Memo"
+          ],
+          [
+            "AST",
+            "Token"
+          ],
+          [
+            "Editor",
+            "File"
+          ]
+        ],
+        "weak": [
+          [
+            "Editor",
+            "Preview"
+          ]
+        ],
+        "entries": [
+          [
+            "Cache",
+            "IR",
+            "Preview"
+          ],
+          [
+            "Memo",
+            "Token",
+            "IR"
+          ],
+          [
+            "Cache",
+            "File",
+            "AST"
+          ]
+        ]
+      }
+    },
+    {
+      "rounds": [
+        [
+          "Cache",
+          "Editor"
+        ]
+      ],
+      "witness": {
+        "Cache": {
+          "kind": "root",
+          "round": 0
+        },
+        "Editor": {
+          "kind": "root",
+          "round": 0
+        }
+      },
+      "live": [
+        "Cache",
+        "Editor"
+      ],
+      "dead": [
+        "AST",
+        "File",
+        "IR",
+        "Memo",
+        "Preview",
+        "Token"
+      ],
+      "cleared_weak": [
+        [
+          "Editor",
+          "Preview"
+        ]
+      ],
+      "removed_entries": [
+        [
+          "Cache",
+          "File",
+          "AST"
+        ],
+        [
+          "Cache",
+          "IR",
+          "Preview"
+        ]
+      ],
+      "blocked_entries": [
+        {
+          "table": "Cache",
+          "key": "File",
+          "value": "AST",
+          "missing": [
+            "key"
+          ]
+        },
+        {
+          "table": "Cache",
+          "key": "IR",
+          "value": "Preview",
+          "missing": [
+            "key"
+          ]
+        },
+        {
+          "table": "Memo",
+          "key": "Token",
+          "value": "IR",
+          "missing": [
+            "table",
+            "key"
+          ]
+        }
+      ],
+      "single_wave": {
+        "missed": []
+      },
+      "one_pass": {
+        "missed": []
+      },
+      "strong_table": {
+        "extra": [
+          "AST",
+          "File",
+          "IR",
+          "Memo",
+          "Preview",
+          "Token"
+        ],
+        "extra_witness": {
+          "AST": {
+            "kind": "strong-value",
+            "table": "Cache",
+            "key": "File",
+            "round": 0
+          },
+          "File": {
+            "kind": "strong-key",
+            "table": "Cache",
+            "round": 0
+          },
+          "IR": {
+            "kind": "strong-key",
+            "table": "Cache",
+            "round": 0
+          },
+          "Memo": {
+            "kind": "strong",
+            "from": "AST",
+            "round": 0
+          },
+          "Preview": {
+            "kind": "strong-value",
+            "table": "Cache",
+            "key": "IR",
+            "round": 0
+          },
+          "Token": {
+            "kind": "strong",
+            "from": "AST",
+            "round": 0
+          }
+        }
+      },
+      "name": "document_closed",
+      "after": {
+        "objects": [
+          "Cache",
+          "Editor"
+        ],
+        "roots": [
+          "Cache",
+          "Editor"
+        ],
+        "strong": [],
+        "weak": [],
+        "entries": []
+      }
+    },
+    {
+      "rounds": [
+        [
+          "Cache",
+          "Editor",
+          "File"
+        ]
+      ],
+      "witness": {
+        "Cache": {
+          "kind": "root",
+          "round": 0
+        },
+        "Editor": {
+          "kind": "root",
+          "round": 0
+        },
+        "File": {
+          "kind": "strong",
+          "from": "Editor",
+          "round": 0
+        }
+      },
+      "live": [
+        "Cache",
+        "Editor",
+        "File"
+      ],
+      "dead": [],
+      "cleared_weak": [],
+      "removed_entries": [],
+      "blocked_entries": [],
+      "single_wave": {
+        "missed": []
+      },
+      "one_pass": {
+        "missed": []
+      },
+      "strong_table": {
+        "extra": [],
+        "extra_witness": {}
+      },
+      "name": "document_reopened",
+      "after": {
+        "objects": [
+          "Cache",
+          "Editor",
+          "File"
+        ],
+        "roots": [
+          "Cache",
+          "Editor"
+        ],
+        "strong": [
+          [
+            "Editor",
+            "File"
+          ]
+        ],
+        "weak": [],
+        "entries": []
+      }
+    }
+  ]
+}

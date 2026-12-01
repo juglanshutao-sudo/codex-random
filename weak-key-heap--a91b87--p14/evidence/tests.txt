@@ -1,0 +1,15 @@
+test_chain_and_self_reference (test_heap.CoreProbe.test_chain_and_self_reference) ... ok
+test_in_place_scan_depends_on_entry_order (test_oracle.SemanticTests.test_in_place_scan_depends_on_entry_order) ... ok
+test_model_intersection (test_oracle.SemanticTests.test_model_intersection) ... ok
+test_table_can_itself_be_conditionally_retained (test_oracle.SemanticTests.test_table_can_itself_be_conditionally_retained) ... ok
+test_collection_edits_sweep_and_order (test_workbench.WorkbenchTests.test_collection_edits_sweep_and_order) ... ok
+test_dead_key_drops_entry_even_when_value_has_own_root (test_workbench.WorkbenchTests.test_dead_key_drops_entry_even_when_value_has_own_root) ... ok
+test_invalid_late_edit_has_no_partial_output (test_workbench.WorkbenchTests.test_invalid_late_edit_has_no_partial_output) ... ok
+test_reference_edits_and_table_replacement (test_workbench.WorkbenchTests.test_reference_edits_and_table_replacement) ... ok
+test_replaced_value_dies_while_live_key_keeps_new_value (test_workbench.WorkbenchTests.test_replaced_value_dies_while_live_key_keeps_new_value) ... ok
+test_uncollected_edits_and_missing_files (test_workbench.WorkbenchTests.test_uncollected_edits_and_missing_files) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.391s
+
+OK
