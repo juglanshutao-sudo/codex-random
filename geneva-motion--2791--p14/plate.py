@@ -13,7 +13,13 @@ def draw(m, path):
     fig.suptitle(f"External Geneva wheel  /  {m.slots} slots", x=.02, ha='left',
                  size=20, weight='bold', color=ink)
     gs = fig.add_gridspec(4, 2, width_ratios=[1.05, 1.32], height_ratios=[1, 1, 1, .35])
-    geo = fig.add_subplot(gs[:3, 0], aspect='equal')
+    detail = None
+    if m.ratio < .15:
+        geometry_panels = gs[:3, 0].subgridspec(2, 1)
+        geo = fig.add_subplot(geometry_panels[0], aspect='equal')
+        detail = fig.add_subplot(geometry_panels[1], aspect='equal')
+    else:
+        geo = fig.add_subplot(gs[:3, 0], aspect='equal')
     c, r = m.center, m.radius
     geo.add_patch(Circle((0, 0), r, fill=False, color='#9ca9ae', ls='--', lw=1))
     min_r, max_r = c-r, c*math.cos(m.half_step)
@@ -29,21 +35,40 @@ def draw(m, path):
         geo.plot(p['pin_x_mm'], p['pin_y_mm'], 'o', color=color, ms=5)
     phases = [-m.beta+2*m.beta*j/160 for j in range(161)]
     geo.plot([r*math.cos(u) for u in phases], [r*math.sin(u) for u in phases],
-             color=orange, lw=3, label='Pin path during index')
+             color=orange, lw=3, label='Pin path · counterclockwise')
+    # A large slot count makes the pin tiny in the full shaft-to-shaft view.
+    # In that case use a second, equally scaled x/y panel centred on the crank.
+    labels_ax = geo
+    if detail is not None:
+        labels_ax = detail
+        detail.plot([r*math.cos(u) for u in phases], [r*math.sin(u) for u in phases],
+                    color=orange, lw=2.6)
+        detail.add_patch(Circle((0,0), r, fill=False, color='#9ca9ae', ls='--', lw=.8))
+        detail.plot(0,0,'o',color=ink,ms=4)
+        detail.set(xlim=(-1.6*r,2.1*r), ylim=(-1.6*r,1.6*r), xlabel='x  [mm]', ylabel='y  [mm]')
+        detail.set_title('Crank detail  /  enlarged', loc='left', size=10)
+    for fraction, label, offset in [(0, 'Entry', (8,-10)), (1, 'Exit', (8,6))]:
+        point = m.at(fraction*m.moving_fraction*m.period)
+        labels_ax.annotate(label, (point['pin_x_mm'],point['pin_y_mm']),
+                           xytext=offset, textcoords='offset points', color=ink, fontsize=9)
+    labels_ax.annotate('', xy=(r*math.cos(.36*m.beta),r*math.sin(.36*m.beta)),
+                       xytext=(r*math.cos(.08*m.beta),r*math.sin(.08*m.beta)),
+                       arrowprops=dict(arrowstyle='-|>',color=orange,lw=2))
     geo.plot([0,r], [0,0], color=orange, lw=1.3)
     geo.plot([0,c], [0,0], 'o', color=ink, ms=4)
     for x, label, offset in [(0, 'A · crank', (-8, 10)), (c, 'B · wheel', (3, 10))]:
         geo.annotate(label, (x,0), xytext=offset, textcoords='offset points', color=ink)
-    geo.set_title('Pin and slot centreline', loc='left', color=ink, weight='bold')
+    geo.set_title('One slot at entry, midpoint and exit', loc='left', color=ink, weight='bold')
     geo.set_xlabel('x  [mm]'); geo.set_ylabel('y  [mm]')
-    geo.legend(loc='lower left', fontsize=8, frameon=False)
+    if detail is None:
+        geo.legend(loc='lower left', fontsize=8, frameon=False)
     geo.margins(.09)
     # Separate segments at each transition to avoid drawing fictitious alpha values.
     cut = 360*m.moving_fraction
     fields = [('wheel_rad', 'Wheel angle  [°]', 180/math.pi),
               ('omega_rad_s', 'Velocity  [rad/s]', 1),
               ('alpha_rad_s2', 'Acceleration  [rad/s²]', 1)]
-    rows = [m.at(m.moving_fraction*m.period*j/320) for j in range(321)]
+    rows = [m.at(m.moving_fraction*m.period*(j/320)) for j in range(321)]
     for i, (key, title, scale) in enumerate(fields):
         ax = fig.add_subplot(gs[i, 1])
         ax.axvspan(0, cut, color='#dcefea')

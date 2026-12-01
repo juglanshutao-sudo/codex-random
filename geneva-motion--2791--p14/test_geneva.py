@@ -61,6 +61,44 @@ class Geometry(unittest.TestCase):
         self.assertEqual([p['state'] for p in data].count('exit'), 2)
         self.assertEqual(sorted(set(p['time_s'] for p in data)), [p['time_s'] for p in data])
 
+    def test_thousand_turn_window_is_inclusive(self):
+        m = Geneva(4, 80, 43)
+        for cycle in (0, -231, 30000, 601234):
+            lo, hi = cycle*m.period, (cycle+1000)*m.period
+            rows = list(series(m, lo, hi, 1))
+            self.assertEqual(len(rows), 2001)
+            self.assertEqual((rows[0]['time_s'], rows[-1]['time_s']), (lo, hi))
+            with self.assertRaises(ValueError):
+                list(series(m, lo, hi+.000001*m.period, 1))
+
+    def test_one_ulp_around_events(self):
+        for rpm in (43, 60, 97):
+            m = Geneva(4, 80, rpm)
+            for k in (-342, 0, 1, 95432):
+                for f, expected in [(0, ('dwell','entry','drive')),
+                                    (m.moving_fraction, ('drive','exit','dwell'))]:
+                    t = (k+f)*m.period
+                    lo, hi = math.nextafter(t, -math.inf), math.nextafter(t, math.inf)
+                    rows = list(series(m, lo, hi, 1))
+                    self.assertEqual([r['time_s'] for r in rows], [lo,t,hi])
+                    self.assertEqual([r['state'] for r in rows], list(expected))
+
+    def test_window_segments_against_hand_and_dense_grid(self):
+        from geneva import window_segments
+        m = Geneva(6, 80, 30)
+        data = list(window_segments(m, -.4, 2.8))
+        self.assertEqual([r['state'] for r in data], ['dwell','drive','dwell','drive','dwell'])
+        self.assertEqual([r['slot'] for r in data], [None,0,None,1,None])
+        self.assertAlmostEqual(sum(r['duration_s'] for r in data), 3.2)
+        self.assertAlmostEqual(sum(r['wheel_delta_rad'] for r in data), -2*math.pi/3)
+        for r in data:
+            self.assertAlmostEqual(r['min_omega_rad_s'], -math.pi if r['state']=='drive' else 0)
+        for lo, hi in ((.04,.31),(.41,.55),(.21,.48),(-.16,.1)):
+            for row in window_segments(m, lo, hi):
+                sampled = [p['omega_rad_s'] for p in series(m,row['from_s'],row['to_s'],500)]
+                self.assertAlmostEqual(row['min_omega_rad_s'], min(sampled), delta=.00005)
+                self.assertAlmostEqual(m.at(row['min_omega_time_s'])['omega_rad_s'],row['min_omega_rad_s'])
+
     def test_bad_inputs(self):
         for vals in [(2, 10, 40), (4.5, 10, 40), (4, 0, 20), (4, 2, -3),
                      (4, float('inf'), 60), (4, 2, float('nan'))]:
