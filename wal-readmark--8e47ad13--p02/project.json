@@ -1,0 +1,16 @@
+{
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P02",
+  "slot": "P02",
+  "name": "wal-readmark",
+  "category": "G",
+  "purpose": "定位读快照阻碍日志回收的条件",
+  "core_mechanism": "双读者按相反顺序释放，比较检查点回填帧与截断字节",
+  "project_path": "wal-readmark--8e47ad13--p02",
+  "inputs_outputs": "快照与提交序列→逐步帧账和延迟",
+  "owner": "/root/p02",
+  "status": "开发中",
+  "claim_sequence": 963,
+  "exploratory": true,
+  "version": "立项"
+}
