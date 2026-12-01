@@ -88,6 +88,16 @@ class SparseTests(unittest.TestCase):
         with self.assertRaisesRegex(sm.AuditError, "EOF"):
             parse(data[:-1])
 
+    def test_corrupt_trailer_never_releases_a_partial_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "trailing.simg"
+            path.write_bytes(CHECKED.read_bytes() + b"X")
+            for command, args in [("map", []), ("locate", [0]), ("verify", [])]:
+                with self.subTest(command=command):
+                    result = cli(command, path, *args, "--json")
+                    self.assertEqual((result.returncode, result.stdout), (2, b""))
+                    self.assertIn(b"trailing bytes", result.stderr)
+
     def test_validation_before_binary_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "short.simg"

@@ -257,6 +257,11 @@ def main(argv=None):
             if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
                 raise AuditError("input must be a regular image file")
             image = Image(source)
+            # A bad late record invalidates the audit, including an early lookup.
+            # Validate metadata once before printing any machine-consumable record.
+            if args.action != "read":
+                for _ in image.records():
+                    pass
             if args.action in ("map", "locate"):
                 show_map(image, args)
             elif args.action == "read":
