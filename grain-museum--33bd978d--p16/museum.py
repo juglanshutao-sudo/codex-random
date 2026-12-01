@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
+from scipy.ndimage import uniform_filter1d
 from scipy.signal import resample_poly
 
 BANDS = [0, 90, 160, 280, 450, 700, 1100, 1700, 2600, 4000, 6500, 10000, np.inf]
@@ -51,7 +52,7 @@ def describe(grains, rate):
                             for lo, hi in zip(BANDS, BANDS[1:])])
     bands = np.sqrt(sums / np.maximum(sums.sum(axis=1, keepdims=True), 1e-15))
     half = size // 2
-    early = np.sqrt(np.mean(grains[:, :half]**2, axis=1))
+    early = np.sqrt(np.mean(grains[:, :max(1, half)]**2, axis=1))
     late = np.sqrt(np.mean(grains[:, half:]**2, axis=1))
     slope = .32 * (late - early) / np.maximum(early + late, 1e-8)
     level = .65 * np.maximum(-72, 20*np.log10(np.maximum(rms, 1e-8))) / 36
@@ -144,16 +145,28 @@ def make_score_svg(score):
     return '\n'.join(elements+['</g></svg>'])
 
 
-def build(target_path, source_paths, out, mode="path", grain_ms=96, jump=.22, repeat=.36, seed=37):
+def follow_envelope(mix, target, rate):
+    """Use 8 ms moving RMS to control the gain of the source-only mosaic."""
+    window = max(3, round(.008 * rate))
+    target_power = uniform_filter1d(target**2, window, mode='constant')
+    mix_power = uniform_filter1d(mix**2, window, mode='constant')
+    ratio = np.sqrt(np.maximum(0, target_power) / np.maximum(1e-12, mix_power))
+    # A local hole caused by destructive overlap must not create a gain spike.
+    return mix * np.minimum(ratio, 2.4)
+
+
+def build(target_path, source_paths, out, mode="path", grain_ms=96, jump=.22, repeat=.36, seed=37, contour="detail"):
     out = Path(out)
     if out.exists():
         raise ValueError(f"output already exists: {out}. Choose a new directory.")
+    if contour not in {"grain", "detail"}:
+        raise ValueError("expected grain or detail contour")
     if mode not in {"path","nearest","shuffle"} or not 20 <= grain_ms <= 350:
         raise ValueError("expected path/nearest/shuffle and 20–350 ms grains")
     if not all(np.isfinite(v) and v >= 0 for v in (jump,repeat)) or seed < 0:
         raise ValueError("penalties and seed must be finite, nonnegative")
     rate, target = read_sound(target_path)
-    size = max(8, round(grain_ms*rate/1000))
+    size = min(len(target), max(8, round(grain_ms*rate/1000)))
     hop = max(1, size//4)
     positions = np.arange(0, len(target), hop)
     target_features, levels = analyse(target, positions, size, rate)
@@ -196,9 +209,11 @@ def build(target_path, source_paths, out, mode="path", grain_ms=96, jump=.22, re
                          distance=float(((target_features[i]-corpus[idx])**2).sum()))
         events.append(event)
     mix = mix[:len(target)] / weights[:len(target)]
+    if contour == "detail":
+        mix = follow_envelope(mix, target, rate)
     peak_gain = min(1., .95/max(1e-8,np.max(np.abs(mix))))
     audio = np.rint(mix*peak_gain*32767).astype('<i2')
-    score = dict(format="grain-museum/1",mode=mode,sample_rate=rate,samples=len(target),
+    score = dict(format="grain-museum/1",mode=mode,contour=contour,sample_rate=rate,samples=len(target),
                  target=Path(target_path).name, target_sha256=hashlib.sha256(Path(target_path).read_bytes()).hexdigest(),
                  grain=size,hop=hop,penalties=dict(jump=jump,repeat=repeat),seed=seed,
                  peak_gain=peak_gain,sources=specs,events=events)
@@ -230,9 +245,11 @@ def main():
     parser.add_argument('--jump',type=float,default=.22)
     parser.add_argument('--repeat',type=float,default=.36)
     parser.add_argument('--seed',type=int,default=37)
+    parser.add_argument('--contour', choices=['detail','grain'], default='detail',
+                        help='8 ms RMS detail or a single gain per grain')
     args=parser.parse_args()
     try:
-        score=build(args.target,args.sources,args.out,args.mode,args.grain_ms,args.jump,args.repeat,args.seed)
+        score=build(args.target,args.sources,args.out,args.mode,args.grain_ms,args.jump,args.repeat,args.seed,args.contour)
     except (ValueError,OSError,EOFError) as exc:
         parser.exit(2,f"grain-museum: {exc}\n")
     print(f"{len(score['events'])} grains • {score['samples']/score['sample_rate']:.3f} s • {args.out}/mosaic.wav")
