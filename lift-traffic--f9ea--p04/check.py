@@ -1,5 +1,9 @@
 """Hand-calculated timing, information boundaries and capacity checks."""
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 from lift import Rider, replay
 
 
@@ -40,6 +44,25 @@ class Calibration(unittest.TestCase):
             run = replay(trace((0, 0, 1), (3999, 0, 1), (4000, 0, 1)), policy)
             self.assertEqual(run.rides, {0: (0, 11000), 1: (3999, 11000), 2: (4000, 11000)})
             self.assertEqual(run.stops, 3)
+
+    def test_alternative_close_boundary(self):
+        for policy in ["nearest", "sweep"]:
+            run = replay(trace((0, 0, 1), (3999, 0, 1), (4000, 0, 1)), policy,
+                         admit_at_close=True)
+            self.assertEqual(run.rides[2], (4000, 7000))
+            self.assertEqual(run.stops, 2)
+
+    def test_csv_width_error_reports_line_number(self):
+        program = Path(__file__).with_name("study.py")
+        for row in ("0,0,0", "0,0,0,1,2"):
+            with self.subTest(row=row), tempfile.TemporaryDirectory() as temp:
+                sample = Path(temp) / "broken.csv"
+                sample.write_text("id,arrival_ms,origin,destination\n" + row + "\n")
+                job = subprocess.run([sys.executable, program, "replay", sample],
+                                     text=True, capture_output=True)
+                self.assertEqual(job.returncode, 2)
+                self.assertIn("line 2", job.stderr)
+                self.assertNotIn("Traceback", job.stderr)
 
 
 if __name__ == "__main__":

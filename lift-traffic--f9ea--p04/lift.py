@@ -50,7 +50,8 @@ def dispatch(policy, floor, heading, car_calls, hall_calls):
     return -heading
 
 
-def replay(riders, policy, *, capacity=6, floors=12, travel_ms=3000, dwell_ms=4000):
+def replay(riders, policy, *, capacity=6, floors=12, travel_ms=3000, dwell_ms=4000,
+           admit_at_close=False):
     if policy not in ("sweep", "nearest"):
         raise ValueError("policy must be sweep or nearest")
     if min(capacity, travel_ms, dwell_ms) < 1 or floors < 2:
@@ -100,7 +101,8 @@ def replay(riders, policy, *, capacity=6, floors=12, travel_ms=3000, dwell_ms=40
                 if not queues[here]:
                     del queues[here]
             close = t + dwell_ms
-            while pending and pending[0].arrival_ms < close:
+            last_admission = close if admit_at_close else close - 1
+            while pending and pending[0].arrival_ms <= last_admission:
                 r = pending.popleft()
                 if (r.origin, r.direction) == here and len(onboard) < capacity:
                     board(r, r.arrival_ms)

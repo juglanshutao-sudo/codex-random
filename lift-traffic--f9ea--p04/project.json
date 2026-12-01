@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "候梯时间研究所",
+  "category": "F · 仿真与运筹研究",
+  "project_path": "lift-traffic--f9ea--p04",
+  "purpose": "量化方向扫描和最近呼叫对乘客候梯尾部的影响及容量引起的反转",
+  "core_mechanism": "受载客方向约束的离散事件回放、匹配客流、逐乘客时间与配对自助区间",
+  "main_user_action": "回放相同客流，逐人检查，重建十二组实验",
+  "inputs_outputs": "乘客到达、起终楼层和轿厢参数 → 上下车记录、时间分布与车厢负载",
+  "keywords": [
+    "电梯",
+    "排队",
+    "方向扫描",
+    "离散事件",
+    "候梯时间"
+  ],
+  "version": "V3",
+  "status": "实验与敏感性分析完成，最终审查中",
+  "run": "python3 study.py replay examples/near-call.csv",
+  "artifact": [
+    "study.py",
+    "lift.py",
+    "sensitivity.py"
+  ],
+  "evidence": [
+    "evidence/preregistration.md",
+    "evidence/v1.sha256",
+    "evidence/baseline/groups.json",
+    "evidence/v3.sha256",
+    "evidence/sensitivity/groups.json"
+  ],
+  "reviews": [
+    "../_lab/batches/20261201-f9ea0616/reviews/P04-literature.md",
+    "../_lab/batches/20261201-f9ea0616/reviews/P04-methods.md",
+    "../_lab/batches/20261201-f9ea0616/reviews/P04-reproduction.md"
+  ]
+}

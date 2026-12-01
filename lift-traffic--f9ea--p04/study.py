@@ -41,10 +41,21 @@ def arrivals(profile, rate, seed):
 
 def read_trace(path):
     with path.open(newline="") as file:
-        rows = csv.DictReader(file)
-        if rows.fieldnames != list(TRACE_FIELDS):
-            raise ValueError("expected CSV header " + ",".join(TRACE_FIELDS))
-        return [Rider(*(int(row[k]) for k in TRACE_FIELDS)) for row in rows]
+        rows = csv.reader(file, strict=True)
+        try:
+            if next(rows, []) != list(TRACE_FIELDS):
+                raise ValueError("expected CSV header " + ",".join(TRACE_FIELDS))
+            passengers = []
+            for row in rows:
+                if len(row) != len(TRACE_FIELDS):
+                    raise ValueError(f"line {rows.line_num}: expected four fields, got {len(row)}")
+                try:
+                    passengers.append(Rider(*(int(value) for value in row)))
+                except ValueError as exc:
+                    raise ValueError(f"line {rows.line_num}: expected integer fields") from exc
+            return passengers
+        except csv.Error as exc:
+            raise ValueError(f"line {rows.line_num}: {exc}") from exc
 
 
 def save_rows(path, fields, rows):
@@ -122,6 +133,8 @@ def main():
     play.add_argument("--floors", type=int, default=12)
     play.add_argument("--travel-ms", type=int, default=3000)
     play.add_argument("--dwell-ms", type=int, default=4000)
+    play.add_argument("--admit-at-close", action="store_true",
+                      help="admit a rider at the exact close instant without reopening")
     play.add_argument("--window-ms", type=int, default=HORIZON)
     args = parser.parse_args()
     try:
@@ -139,7 +152,8 @@ def main():
             outputs = {}
             for policy in POLICIES:
                 run = replay(trace, policy, capacity=args.capacity, floors=args.floors,
-                             travel_ms=args.travel_ms, dwell_ms=args.dwell_ms)
+                             travel_ms=args.travel_ms, dwell_ms=args.dwell_ms,
+                             admit_at_close=args.admit_at_close)
                 outputs[policy] = {"summary": metrics(trace, run, args.capacity, args.window_ms),
                                    "board_exit_ms_by_id": run.rides}
             print(json.dumps(outputs, indent=2))
