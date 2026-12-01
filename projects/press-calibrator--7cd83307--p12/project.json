@@ -1,0 +1,14 @@
+{
+  "id": "20261201-7cd83307-P12",
+  "title": "Tint Apprentice",
+  "category": "E",
+  "version": "1.0.0",
+  "status": "v1_ready_for_independent_review",
+  "summary": "Train, invert and update a single-black-ink lightness calibration from labeled patch measurements.",
+  "mechanism": "Sheet-weighted decreasing isotonic projection and interpolation, whole-group validation of knot budgets, interval-valued inverse and independent proof evaluation.",
+  "entrypoint": "python3 -B tint.py --help",
+  "reproduction": "sh examples/proof.sh /tmp/tint-proof",
+  "evidence": ["data/fogra-sources.json","history/protocol.md","evidence/v0.json","evidence/demo/proof.json","evidence/demo/fogra-transfer.json","evidence/demo/correction.csv","evidence/demo/after.json"],
+  "history": "history/versions.md",
+  "reviews": []
+}

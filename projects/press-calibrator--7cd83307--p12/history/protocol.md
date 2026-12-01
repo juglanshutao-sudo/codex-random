@@ -1,0 +1,5 @@
+# Calibration checks fixed before fitting
+
+At fixed simulator seed 9420 the underlying single-ink tone response is curved. Hypothesis: a monotone piecewise-linear curve with knot count chosen by whole-sheet validation reduces mean absolute L* error versus an endpoint straight line on three reserved sheets. Any equal or higher mean sheet MAE falsifies that hypothesis for this dataset. Use the same input rows, group weights, test patches and units for both. An independent seeded new-stock feedback group tests refitting. Keep it out of the first fit and reserve further new-stock proof groups for measurement after feedback. Record both directions of change. The public Fogra comparison holds out a whole printing condition, a transfer stress test with no presumption of improvement. No measured same-press repeatability is available here.
+
+Main factors: K percentage, sheet-level paper/solid shifts, midtone drift and independent patch noise. Report per-group MAE and maximum absolute residual, range status and inverse plateaus. Different stock, ink, backing, or illumination can invalidate a previous curve.
