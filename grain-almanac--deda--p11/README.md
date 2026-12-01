@@ -31,3 +31,5 @@ python evidence/verify.py
 ```
 
 第二条需要 FFmpeg 与 FFplay，实测 7.1.5。它用独立进程重演全部文件，检查样本、左右声道、头尾、读源范围、种子隔离与错误谱。另以 FFmpeg 完整解码五条 WAV，再用 FFplay 的 SDL 虚拟声卡试播每条 0.5 秒。此次环境没有实体声卡。[V0 原始记录](evidence/v0.txt) · [V1 复核记录](evidence/v1.txt) · [渲染统计](album/render.json)
+
+V2 改谱检查会报出章 ID、从 0 算起的控制点索引和错误值。试运行 `python evidence/edit_checks.py` 可见拼错字段、密度越界、时间点倒序时如何定位；三例均保留原演奏。[改前](evidence/v2-before.txt) · [改后](evidence/v2-after.txt) · [回归](evidence/v2-regression.txt)

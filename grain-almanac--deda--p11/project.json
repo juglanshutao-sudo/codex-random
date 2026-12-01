@@ -9,6 +9,6 @@
   "entry": "README.md",
   "run": "python render.py --score score.json --out my-performance",
   "demo": "album.m3u8",
-  "verification": ["evidence/v0.txt", "evidence/v1.txt", "evidence/verify.py", "album/render.json"],
-  "status": "v1_ready_for_independent_review"
+  "verification": ["evidence/v0.txt", "evidence/v1.txt", "evidence/v2-before.txt", "evidence/v2-after.txt", "evidence/v2-regression.txt", "evidence/verify.py", "album/render.json"],
+  "status": "v2_ready_for_independent_recheck"
 }

@@ -2,7 +2,6 @@
 import argparse
 import csv
 import json
-import math
 import random
 import re
 import tempfile
@@ -52,13 +51,22 @@ def validate(score):
             number(pitch, -24, 24, "pitch")
         points = m["points"]
         require(type(points) is list and 2 <= len(points) <= 128, "expected 2..128 control points")
-        for point in points:
-            require(type(point) is dict and set(point) == set(CONTROLS), "unexpected control point fields")
+        last_at = None
+        for index, point in enumerate(points):
+            path = f"{name}.points[{index}]"
+            require(type(point) is dict, f"{path}: expected an object")
+            missing = sorted(CONTROLS.keys() - point.keys())
+            extra = sorted(point.keys() - CONTROLS.keys())
+            require(not missing and not extra, f"{path}: missing {missing}, unexpected {extra}")
             for key, (lo, hi) in CONTROLS.items():
-                number(point[key], lo, hi, key)
-        times = [p["at"] for p in points]
-        require(times[0] == 0 and times[-1] == 1 and all(a < b for a, b in zip(times, times[1:])),
-                "control points must increase from 0 to 1")
+                number(point[key], lo, hi, f"{path}.{key} ({point[key]!r})")
+            at = point["at"]
+            require(last_at is None or at > last_at,
+                    f"{path}.at ({at}) must increase from previous value ({last_at})")
+            if index in (0, len(points) - 1):
+                boundary = int(index != 0)
+                require(at == boundary, f"{path}.at ({at}) must be {boundary}")
+            last_at = at
 
 
 def original(sr):
