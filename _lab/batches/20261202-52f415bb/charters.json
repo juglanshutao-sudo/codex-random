@@ -1,0 +1,178 @@
+[
+  {
+    "slot": "P01",
+    "owner": "/root/p01",
+    "title": "热双模采样台",
+    "category": "F",
+    "project_path": "thermal-twin-design--52f415bb--p01",
+    "purpose": "研究者在固定观测预算下设计热松弛实验的采样日程",
+    "mechanism": "优化最坏局部 Fisher 方差并对带噪双指数作有序反演，比对等距和对数采样",
+    "input_output": "混合权重与常数比 → 采样时刻、逐种子估计及失效区",
+    "distinction": "已有 Hankel 振荡极点辨识与墙体周期响应反演均不设计双热松弛的时域采样"
+  },
+  {
+    "slot": "P02",
+    "owner": "/root/p02",
+    "title": "临期账本",
+    "category": "F",
+    "project_path": "expiry-ledger--52f415bb--p02",
+    "purpose": "研究人员为有限货架寿命商品比较订货政策",
+    "mechanism": "FIFO库存年龄向量、一期提前期与有限时域动态规划精确基准",
+    "input_output": "需求分布和报废成本 → 可重复策略代价表",
+    "distinction": "有易腐竞价游戏及欠单仿真，本题隔离库龄校正与最优订货的差距"
+  },
+  {
+    "slot": "P03",
+    "owner": "/root/p03",
+    "title": "封路之后",
+    "category": "F",
+    "project_path": "route-repair--52f415bb--p03",
+    "purpose": "研究人员重复封闭与恢复边并比较增量寻路",
+    "mechanism": "LPA*维护顶点一致性，相同图编辑流上对比重新 A* 并用 Dijkstra 核验",
+    "input_output": "网格与封路轨迹 → 路径代价、扩展工作量及反例",
+    "distinction": "静态寻路与网络拓扑工具不测固定端点下历史状态复用"
+  },
+  {
+    "slot": "P04",
+    "owner": "/root/p04",
+    "title": "岸格雨量账",
+    "category": "F",
+    "project_path": "coastal-rain-ledger--52f415bb--p04",
+    "purpose": "地学研究者改变海岸掩膜和网格观察降水量守恒",
+    "mechanism": "球面格交面积与部分覆盖分母归一比较，用解析岸线测局部误差",
+    "input_output": "岸线雨场与网格 → 总量及局部误差",
+    "distinction": "已有土地覆盖图对齐比较，不对海岸格作守恒重映射"
+  },
+  {
+    "slot": "P05",
+    "owner": "/root/p05",
+    "title": "两次交付",
+    "category": "C",
+    "project_path": "bag-delta--52f415bb--p05",
+    "purpose": "数字档案员核对两个 BagIt 交付包的内容沿革",
+    "mechanism": "校验各自声明后按内容和路径对齐，保留重复摘要的多解",
+    "input_output": "两份包 → 新增删除修改和不确定搬移凭据",
+    "distinction": "既有 BagIt 工具验证单个包，本作判读双版本差异"
+  },
+  {
+    "slot": "P06",
+    "owner": "/root/p06",
+    "title": "纸带校谱室",
+    "category": "D",
+    "project_path": "stripwright--52f415bb--p06",
+    "purpose": "八音盒编曲者锁定重音并修复密集同排复奏",
+    "mechanism": "带窗口和硬锚的动态规划按删音数和节奏偏差排序",
+    "input_output": "工程与机芯尺寸 → 优化清单、试听及毫米纸谱",
+    "distinction": "历史 punch-tape 移调吸附，paper-pianola 编辑音格，均未给出约束最优修复"
+  },
+  {
+    "slot": "P07",
+    "owner": "/root/p07",
+    "title": "时间拼缝",
+    "category": "C",
+    "project_path": "cf-seams--52f415bb--p07",
+    "purpose": "气候数据员拼接前检查来自任意文件的时间覆盖",
+    "mechanism": "CF历法与原点统一后的区间扫描，保留源行证人",
+    "input_output": "netCDF切片 → 空档、重叠、重复时间戳与安全次序",
+    "distinction": "既有 CF 工作处理缩放后的数值，本作使用坐标及 bounds"
+  },
+  {
+    "slot": "P08",
+    "owner": "/root/p08",
+    "title": "层面序册",
+    "category": "C",
+    "project_path": "sliceplane--52f415bb--p08",
+    "purpose": "影像数据工程师检验非诊断用途的空间切序",
+    "mechanism": "以 IOP 叉积投影 IPP，分组报告重位、层距与横移",
+    "input_output": "单帧 DICOM 文件 → 带源文件的几何质量记录",
+    "distinction": "区别于基于文件名和实例号排序"
+  },
+  {
+    "slot": "P09",
+    "owner": "/root/p09",
+    "title": "回卷",
+    "category": "D",
+    "project_path": "reel-reconnect--52f415bb--p09",
+    "purpose": "剪辑助理在移动素材后重连时间线",
+    "mechanism": "聚合同一源的剪辑区间和媒体帧证据，对歧义候选请求显式选择",
+    "input_output": "OTIO、媒体目录与确认 → 重连副本及证据清单",
+    "distinction": "已有剪辑表审计检查行间间隙，不重连素材"
+  },
+  {
+    "slot": "P10",
+    "owner": "/root/p10",
+    "title": "邻声终曲",
+    "category": "B",
+    "project_path": "encore-line--52f415bb--p10",
+    "purpose": "玩家指挥一排歌者并选择相邻决斗的排演顺序",
+    "mechanism": "三个声部循环克制，首胜后换成永久返场声部，选择淘汰次序实现指定冠军和碰面对",
+    "input_output": "座次双声部与演出契约 → 最终独唱者、交手记录和证书",
+    "distinction": "签名牌序翻转已撤回；新作通过有状态的相邻淘汰取得不同终局"
+  },
+  {
+    "slot": "P11",
+    "owner": "/root/p11",
+    "title": "万景接页",
+    "category": "D",
+    "project_path": "myriorama-proof--52f415bb--p11",
+    "purpose": "画坊教师将多人画稿校验成任意两张都可相接的风景卡组",
+    "mechanism": "在实际裁线按曲线端点、切向和刀位容差查找最差有向卡对",
+    "input_output": "卡面、图层与毫米容差 → 拼卡校样、印版与修正清单",
+    "distinction": "Wang 图块只需寻找一种合法相邻安排，本作校验任意排列"
+  },
+  {
+    "slot": "P12",
+    "owner": "/root/p12",
+    "title": "虚拟分派迁移台",
+    "category": "G",
+    "project_path": "virtual-dispatch-ledger--52f415bb--p12",
+    "purpose": "Python 库维护者核对虚拟子类注册变化对泛型函数的影响",
+    "mechanism": "按序回放显式 ABC.register 和 singledispatch 注册，比较默认、歧义与覆盖来源",
+    "input_output": "两版封闭类清单和查询类型 → 分派差异与证据",
+    "distinction": "C3 方法查找无法解释实际 MRO 不变时的虚拟基类变化"
+  },
+  {
+    "slot": "P13",
+    "owner": "/root/p13",
+    "title": "过门指挥台",
+    "category": "D",
+    "project_path": "cueweave--52f415bb--p13",
+    "purpose": "作曲者用游戏状态请求排练乐段衔接",
+    "mechanism": "局部退出栅格和弱起时长决定入口，弱起前可替换、之后锁定",
+    "input_output": "可编辑乐段及请求 → 配乐 WAV 与事件因果记录",
+    "distinction": "灯控队列与循环节拍未模拟状态请求抢占和弱起"
+  },
+  {
+    "slot": "P14",
+    "owner": "/root/p14",
+    "title": "退格以后",
+    "category": "A",
+    "project_path": "after-backspace--52f415bb--p14",
+    "purpose": "听众听一部关于排字员删改末行的四段立体声音作",
+    "mechanism": "击键和回车合成声演化为取自首段的再录声部",
+    "input_output": "原创文字与手写力度谱 → 固定成曲、事件时间谱、聆听说明",
+    "distinction": "区别于通用拟音场景编辑与打孔纸带"
+  },
+  {
+    "slot": "P15",
+    "owner": "/root/p15",
+    "title": "附标落点师",
+    "category": "E",
+    "project_path": "markseat--52f415bb--p15",
+    "purpose": "字体设计师为缺顶部锚点的基字提议可校订位置",
+    "mechanism": "从已知 GPOS 锚点和轮廓训练回归模型，隔离同源复合字形并对照几何基线",
+    "input_output": "字体与选中基字 → 留出误差、建议坐标及可编译更正",
+    "distinction": "已有字距与裁切工具不训练附标落点模型"
+  },
+  {
+    "slot": "P16",
+    "owner": "/root/p16",
+    "title": "异读码簿",
+    "category": "G",
+    "project_path": "suffix-weft--52f415bb--p16",
+    "purpose": "编码设计者检查有限变长码表是否存在分词歧义",
+    "mechanism": "Sardinas–Patterson 残余后缀图搜索，可回放双消息碰撞或封闭集证据",
+    "input_output": "码字与符号 → 碰撞消息对或唯一可译证明",
+    "distinction": "既有码树优化长度，此项判定任意非前缀码的消息可辨性"
+  }
+]
