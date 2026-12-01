@@ -42,6 +42,29 @@ function fit(box, width, height, rule) {
   };
 }
 
+function intersect(a,b) {
+  if (!a || !b) return null;
+  const x = Math.max(a[0],b[0]);
+  const y = Math.max(a[1],b[1]);
+  const right = Math.min(a[0]+a[2],b[0]+b[2]);
+  const bottom = Math.min(a[1]+a[3],b[1]+b[3]);
+  return right > x && bottom > y ? [x,y,right-x,bottom-y] : null;
+}
+
+function scopedVisibility(viewport,matrix,box,parentClip) {
+  const effectiveViewport = parentClip === undefined ? viewport : intersect(viewport,parentClip);
+  const [sx,sy,tx,ty] = matrix;
+  const [x,y,w,h] = box;
+  const sourceInRoot = [x*sx+tx,y*sy+ty,w*sx,h*sy];
+  const visible = intersect(effectiveViewport,sourceInRoot);
+  return {
+    effectiveViewport,
+    visibleSource: visible ? [(visible[0]-tx)/sx,(visible[1]-ty)/sy,visible[2]/sx,visible[3]/sy] : null,
+    ancestorClipped: parentClip !== undefined && (
+      !effectiveViewport || effectiveViewport.some((value,i) => Math.abs(value-viewport[i]) > 1e-9))
+  };
+}
+
 const SHAPES = new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon']);
 const GEOMETRY = new Set(['x','y','width','height','rx','ry','cx','cy','r','x1','x2','y1','y2']);
 const PAINT = /^(?:#[0-9a-f]{3,8}|[a-z]+|rgba?\([0-9.,% /+-]+\))$/i;
@@ -88,9 +111,11 @@ function safeSVG(source) {
       const geometry = ['x','y','width','height'].map((key,i) => {
         if (!parent) return 0;
         const raw = node.getAttribute(key) ?? (i < 2 ? '0' : '');
-        const n = Number(raw.replace(/px$/i,''));
-        if (!raw.trim() || !NUMERIC.test(raw.trim()) || raw.includes('%') || !Number.isFinite(n) ||
+        const trimmed = raw.trim();
+        const n = Number(trimmed.replace(/px$/i,''));
+        if (!trimmed || !NUMERIC.test(trimmed) || trimmed.includes('%') || !Number.isFinite(n) ||
             Math.abs(n) > 1e6 || (i >= 2 && n <= 0)) throw new Error('嵌套 SVG 需要正数 width/height 及可选 x/y（用户单位或 px）。');
+        clean.setAttribute(key,trimmed);
         return n;
       });
       scope = { index: scopes.length, parent, box, rawAspect, geometry, element: clean };
@@ -108,4 +133,4 @@ function safeSVG(source) {
   return {element, scopes, skipped:[...skipped].sort()};
 }
 
-if (typeof module !== 'undefined') module.exports = { fit, aspect, viewBox };
+if (typeof module !== 'undefined') module.exports = { fit, aspect, viewBox, scopedVisibility };

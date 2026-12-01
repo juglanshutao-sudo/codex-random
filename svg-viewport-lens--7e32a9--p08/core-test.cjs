@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { fit, aspect, viewBox } = require('./lens.js');
+const { fit, aspect, viewBox, scopedVisibility } = require('./lens.js');
 
 test('meet, slice, none, and nonzero origin', () => {
   assert.deepEqual(fit([10,-5,100,50], 100,100,'xMaxYMax meet').matrix, [1,1,-10,55]);
@@ -16,4 +16,16 @@ test('reject syntax or dimensions outside the contract', () => {
   assert.throws(() => viewBox('0,0,0,10'));
   assert.throws(() => viewBox('0,,0,10,10'));
   assert.throws(() => fit([0,0,1,1],Infinity,10,'none'));
+});
+
+test('independent and ancestor clipping restrict the visible viewBox', () => {
+  assert.deepEqual(scopedVisibility(
+    [80,10,40,20],[1,1,80,10],[0,0,40,20],[0,0,100,100]),
+    {effectiveViewport:[80,10,20,20],visibleSource:[0,0,20,20],ancestorClipped:true});
+  assert.deepEqual(scopedVisibility(
+    [0,0,100,100],[1,1,0,25],[0,0,100,50],undefined),
+    {effectiveViewport:[0,0,100,100],visibleSource:[0,0,100,50],ancestorClipped:false});
+  assert.deepEqual(scopedVisibility(
+    [100,10,20,20],[1,1,100,10],[0,0,20,20],[0,0,100,100]),
+    {effectiveViewport:null,visibleSource:null,ancestorClipped:true});
 });

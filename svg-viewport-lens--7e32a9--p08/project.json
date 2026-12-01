@@ -9,8 +9,16 @@
   "purpose": "核对 SVG 在不同容器中的留白、裁切和坐标变换",
   "core_mechanism": "独立推导根与嵌套 SVG 视口变换，叠加真实 Chromium CTM 校验",
   "status": "in_review",
-  "version": "V1",
+  "version": "V3",
   "run": "python3 -m http.server 4178 --bind 127.0.0.1",
   "demo": "evidence/desktop.png",
-  "evidence": ["evidence/v0-green.txt", "evidence/v1-browser.txt", "evidence/desktop.png", "evidence/mobile.png"]
+  "evidence": [
+    "evidence/v0-green.txt",
+    "evidence/v1-browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/v2-browser.txt",
+    "evidence/v3-core.txt",
+    "evidence/v3-browser.txt"
+  ]
 }

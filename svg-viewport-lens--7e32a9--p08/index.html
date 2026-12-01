@@ -11,7 +11,7 @@
 </head>
 <body>
 <main>
-<header><div><p class="brand">SVG VIEWPORT LENS</p><h1>视口校样</h1></div><p class="intro">换三种画幅，找出 SVG 在哪里留白、拉伸或裁切。</p></header>
+<header><div><p class="brand">SVG VIEWPORT LENS</p><h1>视口校样</h1></div><div class="intro"><p>换三种画幅，找出 SVG 在哪里留白、拉伸或裁切。</p><a id="results-shortcut" class="jump" href="#results-title">查看画幅对照 ↓</a></div></header>
 <div class="bench">
 <section class="settings" aria-labelledby="settings-title">
 <h2 id="settings-title">校样设置</h2>
@@ -26,7 +26,7 @@
 </section>
 <section class="results" aria-labelledby="results-title">
 <div class="results-top"><h2 id="results-title">画幅对照</h2><button id="download" disabled>导出 JSON</button></div>
-<div class="legend"><span>虚线为视口边界</span><span>斜纹为留白</span></div>
+<div class="legend"><span>虚线为视口边界</span><span>斜纹是预览衬底，可透过透明图元和留白</span><span>框内编号对应嵌套视口</span></div>
 <div id="plates"></div>
 <div id="table" tabindex="0" aria-label="审计结果表"></div>
 </section>
