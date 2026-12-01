@@ -1,0 +1,7 @@
+CPython 3.12.14, Linux x86_64
+python3 pilot.py | diff - evidence/v0-pilot.txt
+exit 0, no differences
+python3 study.py run .v1-author-repeat
+18 conditions × 1024 paired replicates -> .v1-author-repeat
+diff -r .v1-author-repeat evidence/main
+exit 0, no differences
