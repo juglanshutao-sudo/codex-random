@@ -8,17 +8,17 @@
 |---|---|---|---|---|
 | P01 | Passage Clock | F | 调整出生死亡链偏置与边界，观察首达条件和稀有事件误差 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/3ae7ffc96681296a21c1b6124931b1ba4f600f4b/passage-clock--fadabdc2--p01/evidence) |
 | P02 | Window Gauge | G | 改变滑窗宽度，查询分位数并回放突变后的恢复 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P02.json) |
-| P03 | Issue Clock | G | 在同一依赖图改变延迟与资源配置，比较关键路径优先和压力感知列表调度及最优值 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P03.json) |
+| P03 | Issue Clock | G | 在同一依赖图改变延迟与资源配置，比较关键路径优先和压力感知列表调度及最优值 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/49f8ab344a167d87fcdf8bc2fb99b00b9b8d9ee0/issue-clock--fadabdc2--p03/evidence) |
 | P04 | Particle Order | F | 对同一粒子云重排，比较不同重采样方法 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P04.json) |
 | P05 | Aperture Card | C | 指定星像中心、目标孔径与天空圆环并复核每一笔背景扣除 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P05.json) |
 | P06 | Margin Anchor | C | 在文稿修订后核对旧批注还能否定位原引文，并输出可复核的重定位建议 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P06.json) |
 | P07 | Standby Book | C | 把排练提示单变成可追溯GO时间谱，比较一次手动触发或更改时长影响哪些提示 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P07.json) |
 | P08 | Concert Page | C | 检查MusicXML移调乐器的书写音是否给出预期实音并导出逐事件核对表 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/3ae7ffc96681296a21c1b6124931b1ba4f600f4b/concert-page--fadabdc2--p08/evidence) |
-| P09 | Reedline | B | 在原创残局及整盘对弈中选择趋近或退离吃子，并决定继续连走或停手 | [V0 已验证](https://github.com/juglanshutao-sudo/codex-random/tree/5708a9fa3c42c87f78c588b1579843d371caacf8/reedline--fadabdc2--p09/evidence) |
+| P09 | Reedline | B | 在原创残局及整盘对弈中选择趋近或退离吃子，并决定继续连走或停手 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/f1cd3d3ebb9371205fdf10318fbbe504dbe5bac9/reedline--fadabdc2--p09/evidence) |
 | P10 | Carbon Chorus | A | 渲染一部用碳笔轨迹集体合写的短动画并可按种子再版 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P10.json) |
-| P11 | Office Interval | E | 从有独立占用标签的室内读数训练概率模型并复核未来时间段的预测误判 | [V0 已验证](https://github.com/juglanshutao-sudo/codex-random/tree/8198544c8a823a4929f11a843496d499056bf54b/office-interval--fadabdc2--p11/evidence) |
+| P11 | Office Interval | E | 从有独立占用标签的室内读数训练概率模型并复核未来时间段的预测误判 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/f1cd3d3ebb9371205fdf10318fbbe504dbe5bac9/office-interval--fadabdc2--p11/evidence) |
 | P12 | Cover Clause | G | 比较布尔函数的最小积之和，还原覆盖证书 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/3ae7ffc96681296a21c1b6124931b1ba4f600f4b/cover-clause--fadabdc2--p12/evidence) |
-| P13 | Press Trace | D | 编写舞者队形关键位及换位，自动排练和导出走位谱 | [V0 已验证](https://github.com/juglanshutao-sudo/codex-random/tree/8198544c8a823a4929f11a843496d499056bf54b/press-trace--fadabdc2--p13/evidence) |
+| P13 | Press Trace | D | 编写舞者队形关键位及换位，自动排练和导出走位谱 | [V1，独立审查阶段](https://github.com/juglanshutao-sudo/codex-random/tree/3a0571d7448f73ef2ef9317d8400727ceec403ed/press-trace--fadabdc2--p13/evidence) |
 | P14 | Rational Lantern | G | 给出测量区间，找该区间中分母最小的精确分数并核查证明 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P14.json) |
 | P15 | Proof of Weights | B | 在多轮议会中通过有限提案权和投票计数推断隐藏偏好并达成章程 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P15.json) |
 | P16 | Knotfolio | D | 编写多股辫子的交叉谱，校验末端顺序，导出可重印的编织指令 | [共同登记](https://github.com/juglanshutao-sudo/codex-random/blob/1b4bd5c04280af0ccdeb293be8a441a873b08e9a/registry/20261201-fadabdc2/P16.json) |
