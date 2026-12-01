@@ -27,7 +27,7 @@ def layouts(n):
     return sorted(found)
 
 
-def oracle(event, absent):
+def oracle(event, absent, forced=None):
     active = [p for p in event["players"] if p not in absent]
     points = dict.fromkeys(event["players"], 0)
     meetings, byes = [], []
@@ -41,6 +41,8 @@ def oracle(event, absent):
             points[b] += {"draw": 1, "1-0": 0, "0-1": 2}[result]
     evaluations = []
     for arrangement in layouts(len(active)):
+        if forced is not None and forced not in arrangement:
+            continue
         bye = None
         previous, gaps = [], []
         for a, b in arrangement:
@@ -156,6 +158,51 @@ class Checks(unittest.TestCase):
             p = Path(tmp) / "malformed.json"
             p.write_text('{"rules":"club-swiss/1","players":["A","B"],"rounds":[],"rounds":[]}')
             self.assertIn("duplicate key", cli("replay", p, code=2))
+
+    def test_competing_allocations(self):
+        rng = random.Random(91832)
+        cases = 0
+        for n in range(2, 9):
+            for _ in range(12):
+                event = random_event(rng, n)
+                absent = rng.sample(event["players"], rng.randrange(n-1))
+                active = [p for p in event["players"] if p not in absent]
+                target = rng.choice(active)
+                report = swiss.explain(event, target, absent)
+                best = tuple(report["optimal_cost"].values())
+                self.assertEqual(len(report["options"]), len(active)-1 + len(active)%2)
+                count = 0
+                for opt in report["options"]:
+                    partner = opt["partner"]
+                    j = len(active) if partner is None else active.index(partner)
+                    forced = tuple(sorted((active.index(target), j)))
+                    expected, ways, chosen, _ = oracle(event, absent, forced)
+                    self.assertEqual(tuple(opt["best_cost"].values()), expected)
+                    self.assertEqual(opt["optimal_count_with_choice"], ways)
+                    boards = [tuple(active.index(x) for x in edge) for edge in opt["witness"]["boards"]]
+                    bye = opt["witness"]["bye"]
+                    if bye is not None:
+                        boards.append((active.index(bye), len(active)))
+                    self.assertEqual(sorted(boards), list(chosen))
+                    first = next((i for i, (x,y) in enumerate(zip(best, expected)) if x != y), None)
+                    if first is None:
+                        count += ways
+                        self.assertIsNone(opt["first_worse"])
+                    else:
+                        self.assertEqual(opt["first_worse"]["criterion"], swiss.FIELDS[first])
+                        self.assertGreater(opt["first_worse"]["forced"], opt["first_worse"]["global"])
+                    cases += 1
+                self.assertEqual(count, report["global_optimal_count"])
+        self.assertEqual(cases, 278)
+        result = cli("explain", ROOT / "examples/club.json", "E")
+        self.assertEqual(result, load("evidence/why-e.json"))
+        printed = subprocess.check_output([sys.executable, ROOT / "swiss.py", "explain",
+                                           ROOT / "examples/club.json", "E", "--text"], text=True)
+        self.assertEqual(printed, (ROOT / "evidence/why-e.txt").read_text())
+        self.assertIn("轮空者既往轮空数 0 → 1", printed)
+        forced_bye = next(o for o in result["options"] if o["partner"] is None)
+        self.assertEqual(forced_bye["first_worse"]["criterion"], "bye_previous_count")
+        self.assertIn("present", cli("explain", ROOT / "examples/club.json", "G", "--absent", "G", code=2))
 
     def test_issued_rounds(self):
         e = {"rules": "club-swiss/1", "players": ["青", "金"], "rounds": []}

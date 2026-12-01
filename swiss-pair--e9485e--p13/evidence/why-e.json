@@ -1,0 +1,252 @@
+{
+  "rules": "club-swiss/1",
+  "round": 4,
+  "player": "E",
+  "absent": [],
+  "global_status": "strict",
+  "optimal_cost": {
+    "rematch_boards": 0,
+    "bye_previous_count": 0,
+    "previous_meetings_sum": 0,
+    "bye_score2": 3,
+    "board_gap2_sum": 3
+  },
+  "global_optimal_count": 5,
+  "options": [
+    {
+      "partner": "A",
+      "selected": false,
+      "previous_rounds": [],
+      "best_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 3,
+        "board_gap2_sum": 3
+      },
+      "first_worse": null,
+      "optimal_count_with_choice": 1,
+      "witness": {
+        "boards": [
+          [
+            "A",
+            "E"
+          ],
+          [
+            "B",
+            "G"
+          ],
+          [
+            "C",
+            "F"
+          ]
+        ],
+        "bye": "D"
+      }
+    },
+    {
+      "partner": "B",
+      "selected": false,
+      "previous_rounds": [],
+      "best_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 3,
+        "board_gap2_sum": 3
+      },
+      "first_worse": null,
+      "optimal_count_with_choice": 1,
+      "witness": {
+        "boards": [
+          [
+            "A",
+            "F"
+          ],
+          [
+            "B",
+            "E"
+          ],
+          [
+            "C",
+            "G"
+          ]
+        ],
+        "bye": "D"
+      }
+    },
+    {
+      "partner": "C",
+      "selected": false,
+      "previous_rounds": [
+        3
+      ],
+      "best_cost": {
+        "rematch_boards": 1,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 1,
+        "bye_score2": 3,
+        "board_gap2_sum": 3
+      },
+      "first_worse": {
+        "criterion": "rematch_boards",
+        "global": 0,
+        "forced": 1
+      },
+      "optimal_count_with_choice": 1,
+      "witness": {
+        "boards": [
+          [
+            "A",
+            "F"
+          ],
+          [
+            "B",
+            "G"
+          ],
+          [
+            "C",
+            "E"
+          ]
+        ],
+        "bye": "D"
+      }
+    },
+    {
+      "partner": "D",
+      "selected": false,
+      "previous_rounds": [],
+      "best_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 3,
+        "board_gap2_sum": 3
+      },
+      "first_worse": null,
+      "optimal_count_with_choice": 1,
+      "witness": {
+        "boards": [
+          [
+            "A",
+            "F"
+          ],
+          [
+            "C",
+            "G"
+          ],
+          [
+            "D",
+            "E"
+          ]
+        ],
+        "bye": "B"
+      }
+    },
+    {
+      "partner": "F",
+      "selected": false,
+      "previous_rounds": [
+        1
+      ],
+      "best_cost": {
+        "rematch_boards": 1,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 1,
+        "bye_score2": 3,
+        "board_gap2_sum": 5
+      },
+      "first_worse": {
+        "criterion": "rematch_boards",
+        "global": 0,
+        "forced": 1
+      },
+      "optimal_count_with_choice": 1,
+      "witness": {
+        "boards": [
+          [
+            "A",
+            "D"
+          ],
+          [
+            "C",
+            "G"
+          ],
+          [
+            "E",
+            "F"
+          ]
+        ],
+        "bye": "B"
+      }
+    },
+    {
+      "partner": "G",
+      "selected": true,
+      "previous_rounds": [],
+      "best_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 3,
+        "board_gap2_sum": 3
+      },
+      "first_worse": null,
+      "optimal_count_with_choice": 2,
+      "witness": {
+        "boards": [
+          [
+            "A",
+            "D"
+          ],
+          [
+            "C",
+            "F"
+          ],
+          [
+            "E",
+            "G"
+          ]
+        ],
+        "bye": "B"
+      }
+    },
+    {
+      "partner": null,
+      "selected": false,
+      "previous_rounds": [
+        2
+      ],
+      "best_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 1,
+        "previous_meetings_sum": 0,
+        "bye_score2": 2,
+        "board_gap2_sum": 2
+      },
+      "first_worse": {
+        "criterion": "bye_previous_count",
+        "global": 0,
+        "forced": 1
+      },
+      "optimal_count_with_choice": 1,
+      "witness": {
+        "boards": [
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "G"
+          ],
+          [
+            "C",
+            "F"
+          ]
+        ],
+        "bye": "E"
+      }
+    }
+  ]
+}

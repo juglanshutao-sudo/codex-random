@@ -8,6 +8,22 @@
   "mechanism": "从每轮结果重建积分与相遇历史，用子集动态规划求精确词典序最优带轮空匹配，严格约束无解时列明最低代价",
   "run": "python swiss.py next examples/club.json",
   "verify": "python verify.py",
-  "evidence": ["evidence/v0.txt", "evidence/club-round4.json", "evidence/club-after4.json", "evidence/club-replay.json", "evidence/blocked.json", "examples/public-practice.json", "evidence/public-replay.json", "evidence/verification.txt"],
-  "status": "review_pending"
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/club-round4.json",
+    "evidence/club-after4.json",
+    "evidence/club-replay.json",
+    "evidence/blocked.json",
+    "examples/public-practice.json",
+    "evidence/public-replay.json",
+    "evidence/verification.txt",
+    "evidence/issuance-audit.txt",
+    "evidence/v2-verification.txt",
+    "evidence/why-e.txt",
+    "evidence/why-e.json",
+    "evidence/v3-verification.txt",
+    "docs/iterations.md"
+  ],
+  "status": "independent_recheck_pending",
+  "stage": "V3"
 }

@@ -197,6 +197,62 @@ def plan(state, number, absent, relax):
             "bye": bye, "bye_history": bye_history, "boards": boards}
 
 
+def explain(event, player, absent):
+    """Partition every pairing by one player's opponent, including a possible bye."""
+    state = restore(event)
+    active = present(state, absent)
+    require(player in active, "explain requires a present player from this roster")
+    best, count, pairing = optimum(state, active)
+    chosen = next(b if a == player else a for a, b in pairing if player in (a, b))
+    partners = [p for p in active if p != player]
+    if len(active) % 2:
+        partners.append(None)
+
+    order = {p: i for i, p in enumerate(active)}
+    options = []
+    for partner in partners:
+        remaining = [p for p in active if p != player and p != partner]
+        suffix, ways, submatch = optimum(state, remaining)
+        value = tuple(x + y for x, y in zip(edge(state, player, partner), suffix))
+        first_worse = next(({"criterion": key, "global": before, "forced": after}
+                            for key, before, after in zip(FIELDS, best, value) if after != before), None)
+        full = [(player, partner), *submatch]
+        boards = [sorted((a, b), key=order.get) for a, b in full if b is not None]
+        boards.sort(key=lambda b: order[b[0]])
+        bye = next((a for a, b in full if b is None), None)
+        previous = state.byes[player] if partner is None else state.met.get(pair_key(player, partner), [])
+        options.append({"partner": partner, "selected": partner == chosen,
+                        "previous_rounds": list(previous), "best_cost": dict(zip(FIELDS, value)),
+                        "first_worse": first_worse, "optimal_count_with_choice": ways,
+                        "witness": {"boards": boards, "bye": bye}})
+    return {"rules": RULE, "round": len(event["rounds"]) + 1, "player": player,
+            "absent": [p for p in state.names if p in absent],
+            "global_status": "strict" if best[:2] == (0, 0) else "requires_exception",
+            "optimal_cost": dict(zip(FIELDS, best)), "global_optimal_count": count, "options": options}
+
+
+def explain_text(report):
+    labels = dict(zip(FIELDS, ("重赛桌数", "轮空者既往轮空数", "既往相遇次数总和",
+                               "轮空者赛前积分（半分单位）", "桌间积分差之和（半分单位）")))
+    player = report["player"]
+    state = "有严格解" if report["global_status"] == "strict" else "需要例外"
+    lines = [f"第 {report['round']} 轮 · {player} · {state} · 全场有 {report['global_optimal_count']} 种并列最优配对"]
+    for opt in report["options"]:
+        opponent = "本轮轮空" if opt["partner"] is None else f"对 {opt['partner']}"
+        change = opt["first_worse"]
+        if change:
+            why = f"首个代价差为{labels[change['criterion']]} {change['global']} → {change['forced']}"
+        else:
+            why = "本轮选定" if opt["selected"] else "同代价备选"
+        witness = opt["witness"]
+        allocation = "，".join("–".join(pair) for pair in witness["boards"])
+        if witness["bye"] is not None:
+            allocation += f"，{witness['bye']} 轮空"
+        lines.append(f"{player} {opponent}，{why}。固定此选择后的最优方案数 {opt['optimal_count_with_choice']}。")
+        lines.append(f"  可以安排 {allocation}")
+    return "\n".join(lines)
+
+
 def card(event, absent, relax):
     state = restore(event)
     return {"event_sha256": digest(event), **plan(state, len(event["rounds"])+1, absent, relax)}
@@ -251,25 +307,33 @@ def replay(event):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("next", "record", "replay"):
+    for name in ("next", "record", "replay", "explain"):
         sub = commands.add_parser(name)
         sub.add_argument("event", type=Path)
         if name in ("next", "record"):
             sub.add_argument("--relax", action="store_true", help="allow the minimum necessary exceptions")
-        if name == "next":
+        if name in ("next", "explain"):
             sub.add_argument("--absent", action="append", default=[], metavar="ID")
         if name == "record":
             sub.add_argument("card", type=Path)
+        if name == "explain":
+            sub.add_argument("player", help="inspect each possible opponent or bye for this player")
+            sub.add_argument("--text", action="store_true", help="print a human-readable comparison")
     args = parser.parse_args()
     try:
         event = read(args.event)
         if args.command == "next":
             output = card(event, args.absent, args.relax)
+        elif args.command == "explain":
+            output = explain(event, args.player, args.absent)
         elif args.command == "record":
             output = record(event, read(args.card), args.relax)
         else:
             output = replay(event)
-        print(json.dumps(output, indent=2, ensure_ascii=False))
+        if args.command == "explain" and args.text:
+            print(explain_text(output))
+        else:
+            print(json.dumps(output, indent=2, ensure_ascii=False))
         return 3 if output.get("status") == "blocked" else 0
     except (OSError, ValueError) as exc:
         print(f"swiss: {exc}", file=sys.stderr)
