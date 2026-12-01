@@ -38,3 +38,15 @@ class LetterReviewTests(unittest.TestCase):
         result = predict(model, 'prize ' * 200, (0.01, 0))
         self.assertGreater(result['raw_log_odds'], 60)
         self.assertAlmostEqual(result['calibrated_probability'], 1/(1+math.exp(-0.6)))
+
+    def test_extreme_wrong_logits_and_bom(self):
+        from letter_review import metrics, parse_rows, sigmoid
+
+        self.assertEqual(parse_rows('\ufeffham\thello'), [('ham', 'hello')])
+        scores = [(sigmoid(80), 0, 80), (sigmoid(-80), 1, -80)]
+        self.assertAlmostEqual(metrics(scores)['log_loss'], 80)
+        model = fit([('spam', 'prize prize'), ('ham', 'meeting today')])
+        out = predict(model, 'prize ' * 200, (2., 0.))
+        self.assertEqual(out['calibrated_log_odds'], 120.)
+        self.assertAlmostEqual(metrics([(out['calibrated_probability'], 0,
+                                         out['calibrated_log_odds'])])['log_loss'], 120.)

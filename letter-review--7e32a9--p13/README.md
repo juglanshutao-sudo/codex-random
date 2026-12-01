@@ -13,9 +13,9 @@ python -B letter_review.py --uci --mistakes
 printf '%s\n' 'Claim bonus prize near the office' | python -B letter_review.py --tsv examples/synthetic.tsv --explain
 ```
 
-`--uci` 通过 HTTPS 下载约 200 KB 的 UCI ZIP，在内存校验 SHA-256 并解析。不联网时可用 `--uci-zip PATH` 指向相同的 ZIP。也可以用 `--tsv PATH` 读自有 UTF-8 语料，每行由 `ham` 或 `spam`、一个制表符及消息组成。每类至少需要五组独立、标签一致的短信。输入错误时返回 2。
+`--uci` 通过 HTTPS 下载约 200 KB 的 UCI ZIP，在内存校验 SHA-256 并解析。不联网时可用 `--uci-zip PATH` 指向相同的 ZIP。也可以用 `--tsv PATH` 读自有 UTF-8 语料（支持文件开头的 BOM），每行由 `ham` 或 `spam`、一个制表符及消息组成。每类至少需要五组独立、标签一致的短信。输入错误时返回 2。
 
-默认 JSON 输出混淆矩阵、Brier 分数、对数损失、分箱校准误差及各箱计数。用 `--mistakes` 查看两个模型凡有一方预测错误的留出项局部序号、人工标签与两种概率。序号仅对应当前数据、种子和拆分。用 `--explain` 从标准输入读一条自有短信，返回模型先验、每个已知词项的次数和加权贡献。解释输出包含来自该条输入的词，请按本地工作文件处理。
+默认 JSON 输出混淆矩阵、Brier 分数、对数损失、分箱校准误差及各箱计数。对数损失使用有符号对数几率的数值稳定 softplus，保留极端误判的实际损失。用 `--mistakes` 查看两个模型凡有一方预测错误的留出项局部序号、人工标签与两种概率。序号仅对应当前数据、种子和拆分。用 `--explain` 从标准输入读一条自有短信，返回模型先验、每个已知词项的次数和加权贡献。解释输出包含来自该条输入的词，请按本地工作文件处理。
 
 ## 机制和证据
 
@@ -48,4 +48,11 @@ cmp reproduced.json evidence/uci.json
 python -B verify_sklearn.py
 ```
 
-最后一个交叉核对命令可选，需 scikit-learn 1.8.0。真实评估记录来自 Python 3.12.14。V0 检查分组隔离、手工可重建的词项贡献、隐私边界。V1 加入独立校准、错误序号和真实数据工作流。针对长消息补了校准输入变换一致性回归测试。V2 和 V3 等待独立评审。
+最后一个交叉核对命令可选，需 scikit-learn 1.8.0。真实评估记录来自 Python 3.12.14。V0 检查分组隔离、手工可重建的词项贡献、隐私边界。V1 加入独立校准、错误序号和真实数据工作流。针对长消息补了校准输入变换一致性回归测试。V2 修复极端预测损失和 BOM 解析。V3 用 8 个新种子重复划分及训练。独立初审及修订证据见 [REVIEW.md](REVIEW.md)，V2、V3 等待独立复验。
+
+V3 八个拆分中，对数损失均下降，差值范围为 −0.05921 至 −0.01256，中位数 −0.04714。Brier 在 7 个拆分下降，十箱 ECE 在 6 个拆分下降。保留固定主拆分上两者均上升的结果。每个种子对同一语料做分组留出，拆分之间共享语料，故这些次数只描述拆分敏感性。 [方案](V3.md) · [逐拆分数据](evidence/sensitivity.json)
+
+```sh
+python -B sensitivity.py > produced.json
+cmp produced.json evidence/sensitivity.json
+```

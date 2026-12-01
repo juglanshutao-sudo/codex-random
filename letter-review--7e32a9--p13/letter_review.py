@@ -26,7 +26,7 @@ def normalize(message):
 
 def parse_rows(text):
     rows = []
-    for number, line in enumerate(text.split('\n'), 1):
+    for number, line in enumerate(text.removeprefix('\ufeff').split('\n'), 1):
         if not line.strip():
             continue
         label, separator, message = line.rstrip('\r').partition('\t')
@@ -106,15 +106,16 @@ def predict(model, message, calibration=None):
     ]
     contributions.sort(key=lambda item: (-abs(item['log_odds']), item['token']))
     raw = model.prior + math.fsum(item['log_odds'] for item in contributions)
-    calibrated = sigmoid(raw)
+    calibrated_logit = raw
     if calibration is not None:
         slope, intercept = calibration
-        calibrated = sigmoid(slope * calibration_score(raw) + intercept)
+        calibrated_logit = slope * calibration_score(raw) + intercept
     return {
         'prior_log_odds': model.prior,
         'raw_log_odds': raw,
         'raw_probability': sigmoid(raw),
-        'calibrated_probability': calibrated,
+        'calibrated_log_odds': calibrated_logit,
+        'calibrated_probability': sigmoid(calibrated_logit),
         'contributions': contributions,
         'unseen_count': sum(count for word, count in words.items() if word not in model.weights),
     }
@@ -159,10 +160,15 @@ def fit_calibration(scores):
     return a, b
 
 
+def log_loss(score, label):
+    signed = -score if label else score
+    return max(signed, 0.) + math.log1p(math.exp(-abs(signed)))
+
+
 def metrics(probs, threshold=0.5):
     bins = [{'count': 0, 'sum_probability': 0., 'spam_count': 0} for _ in range(10)]
     confusion = dict(tp=0, fp=0, tn=0, fn=0)
-    for p, y in probs:
+    for p, y, _ in probs:
         key = ('t' if (p >= threshold) == bool(y) else 'f') + ('p' if p >= threshold else 'n')
         confusion[key] += 1
         bin_record = bins[min(9, int(p * 10))]
@@ -171,8 +177,8 @@ def metrics(probs, threshold=0.5):
         bin_record['spam_count'] += y
     return {
         'confusion': confusion,
-        'brier': math.fsum((p - y)**2 for p, y in probs) / len(probs),
-        'log_loss': -math.fsum(math.log(max(1e-15, p if y else 1 - p)) for p, y in probs) / len(probs),
+        'brier': math.fsum((p - y)**2 for p, y, _ in probs) / len(probs),
+        'log_loss': math.fsum(log_loss(score, y) for _, y, score in probs) / len(probs),
         'ece_10': sum(abs(record['sum_probability'] - record['spam_count']) for record in bins) / len(probs),
         'bins': bins,
     }
@@ -193,9 +199,9 @@ def evaluate(rows, seed):
         'splits': [len(training), len(validation), len(test)],
         'spam_by_split': [sum(label == 'spam' for label, _ in part) for part in (training, validation, test)],
         'calibration': {'slope': a, 'intercept': b},
-        'majority_prior': metrics([(baseline, y) for _, y in scored]),
-        'raw': metrics([(record['raw_probability'], y) for record, y in scored]),
-        'calibrated': metrics([(record['calibrated_probability'], y) for record, y in scored]),
+        'majority_prior': metrics([(baseline, y, model.prior) for _, y in scored]),
+        'raw': metrics([(record['raw_probability'], y, record['raw_log_odds']) for record, y in scored]),
+        'calibrated': metrics([(record['calibrated_probability'], y, record['calibrated_log_odds']) for record, y in scored]),
     }
     return result, model, (a, b)
 
