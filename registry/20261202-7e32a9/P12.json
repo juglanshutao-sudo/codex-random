@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P12",
+  "slot": "P12",
+  "name": "余弦琴桥",
+  "category": "A",
+  "owner": "root/p12",
+  "claim_event_id": "c8051289-46d4-44ae-a080-96b06cf9b7d0",
+  "transaction_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "attempt_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "claim_sequence": 810,
+  "based_on_coordination_commit": "599e1375d78b32f570c0ccd081a85d8ea48f306a",
+  "purpose": "让听众创作双弦耦合声音",
+  "main_user_action": "拨动两弦、调整共同琴桥并导出乐句",
+  "core_mechanism": "双向延迟线和公共琴桥散射生成长短时共振",
+  "inputs_outputs": "拨弦参数和乐句 → 实际音频与确定性 WAV",
+  "distinct_from_related_projects": [
+    "区别拍手房间回声与泛音合成；能量经桥在两根弦之间交换"
+  ],
+  "project_path": "bridge-resonance--7e32a9--p12",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:31:27.212223+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

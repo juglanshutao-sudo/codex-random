@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P14",
+  "slot": "P14",
+  "name": "逆页机",
+  "category": "G",
+  "owner": "root/p14",
+  "claim_event_id": "4dbfd1a6-aedd-4c5e-8341-601939b0ac1a",
+  "transaction_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "attempt_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "claim_sequence": 812,
+  "based_on_coordination_commit": "599e1375d78b32f570c0ccd081a85d8ea48f306a",
+  "purpose": "展示可逆调试与日志分支如何工作",
+  "main_user_action": "运行小型字节码，反步并从历史分叉",
+  "core_mechanism": "每条指令生成状态反向增量，失败时保持原子性",
+  "inputs_outputs": "字节码及输入日志 → 可前后遍历的状态和回放",
+  "distinct_from_related_projects": [
+    "区别跳转编译与文本编辑分支；本项目恢复虚拟机运行状态"
+  ],
+  "project_path": "reverse-leaf--7e32a9--p14",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:31:27.212491+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

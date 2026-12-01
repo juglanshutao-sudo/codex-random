@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P10",
+  "slot": "P10",
+  "name": "双落工事",
+  "category": "B",
+  "owner": "root/p10",
+  "claim_event_id": "912bc641-2293-415a-af2e-bedc6d694da6",
+  "transaction_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "attempt_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "claim_sequence": 808,
+  "based_on_coordination_commit": "599e1375d78b32f570c0ccd081a85d8ea48f306a",
+  "purpose": "原创六边形双人策略对弈",
+  "main_user_action": "每回合布置两件异质材料并检查受力通路",
+  "core_mechanism": "六角连接与材料支撑同时判胜，计算机对手搜索",
+  "inputs_outputs": "棋步 → 胜负、回放与可复盘棋谱",
+  "distinct_from_related_projects": [
+    "区别既有路线竞速和订单棋局；规则以双落与支撑合取为核心"
+  ],
+  "project_path": "double-bastion--7e32a9--p10",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:31:27.211824+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

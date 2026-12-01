@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P11",
+  "slot": "P11",
+  "name": "绳径仓",
+  "category": "B",
+  "owner": "root/p11",
+  "claim_event_id": "0f75778e-9824-4195-9e5e-4fc9257b190e",
+  "transaction_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "attempt_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "claim_sequence": 809,
+  "based_on_coordination_commit": "599e1375d78b32f570c0ccd081a85d8ea48f306a",
+  "purpose": "在受绳长和绕柱约束的仓库解谜",
+  "main_user_action": "移动、推箱、利用反向绕行解开柱接触",
+  "core_mechanism": "路径拓扑、接触序列和物资到达条件联动",
+  "inputs_outputs": "原创关卡和按键 → 客观通关与可验证操作回放",
+  "distinct_from_related_projects": [
+    "区别既有单纯推移或轨道调车；历史路径决定绳接触及后续可能性"
+  ],
+  "project_path": "tether-depot--7e32a9--p11",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:31:27.212067+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

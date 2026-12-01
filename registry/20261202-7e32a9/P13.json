@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P13",
+  "slot": "P13",
+  "name": "信件复核",
+  "category": "E",
+  "owner": "root/p13",
+  "claim_event_id": "6bdef93d-24d5-4fb1-b804-3584cad03754",
+  "transaction_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "attempt_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "claim_sequence": 811,
+  "based_on_coordination_commit": "599e1375d78b32f570c0ccd081a85d8ea48f306a",
+  "purpose": "用公开短信基准展示可核查的分类和校准",
+  "main_user_action": "训练、核查词项贡献并比较留出错误",
+  "core_mechanism": "真实概率分类模型、重复分组与训练留出、概率可靠性比较",
+  "inputs_outputs": "公开标注短信 → 模型指标、可追溯分类和贡献",
+  "distinct_from_related_projects": [
+    "区别既有关键词静态标注；通过样本拟合和留出评估检查学习结果"
+  ],
+  "project_path": "letter-review--7e32a9--p13",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:31:27.212366+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

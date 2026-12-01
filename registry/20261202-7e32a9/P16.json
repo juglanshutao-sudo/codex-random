@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P16",
+  "slot": "P16",
+  "name": "频域留白",
+  "category": "A",
+  "owner": "root/p16",
+  "claim_event_id": "d379f0c3-04c1-4619-a43a-e7626ae2ab13",
+  "transaction_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "attempt_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "claim_sequence": 814,
+  "based_on_coordination_commit": "599e1375d78b32f570c0ccd081a85d8ea48f306a",
+  "purpose": "制作可以试听与导出的声音谱画",
+  "main_user_action": "在样本上绘制时频掩膜、试听原声与差分",
+  "core_mechanism": "短时傅里叶掩蔽和重叠相加重构",
+  "inputs_outputs": "公开或用户音频与笔触 → 音频、谱画与编辑记录",
+  "distinct_from_related_projects": [
+    "区别既有音粒拼接或频谱估计；核心是掩膜变化后的可逆试听及导出"
+  ],
+  "project_path": "spectral-void--7e32a9--p16",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:31:27.212836+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

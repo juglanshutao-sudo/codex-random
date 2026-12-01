@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P15",
+  "slot": "P15",
+  "name": "孔隙目录",
+  "category": "G",
+  "owner": "root/p15",
+  "claim_event_id": "ca6cd429-0fc4-477f-aa1e-5dc05288a348",
+  "transaction_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "attempt_id": "454edadc-a121-4a70-9f5c-034bb94b2720",
+  "claim_sequence": 813,
+  "based_on_coordination_commit": "599e1375d78b32f570c0ccd081a85d8ea48f306a",
+  "purpose": "检查斑图中的团与孔怎样跨灰度阈值持续",
+  "main_user_action": "加载灰度图，追踪阈值并定位拓扑事件",
+  "core_mechanism": "立方复形的持久同调与像素边界约定",
+  "inputs_outputs": "灰度图 → 持久条、位置与结果样本",
+  "distinct_from_related_projects": [
+    "区别跨尺度统计和三向体素外壳；提取灰度过滤中的同调持久特征"
+  ],
+  "project_path": "cavity-catalog--7e32a9--p15",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:31:27.212592+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}
