@@ -1,0 +1,29 @@
+{
+  "project_id": "20261201-c79237b0b4-P06",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "category": "C",
+  "purpose": "Scholarly editors",
+  "core_mechanism": "Traverse Pandoc citation AST and reconcile against CSL-JSON identities and nocite",
+  "main_user_action": "Audit citation use before typesetting",
+  "inputs_outputs": "document and bibliography → occurrence-level reconciliation",
+  "project_path": "citation-hop--c792--p06",
+  "title": "引文核对簿",
+  "status": "研发与独立复验通过",
+  "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P06-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P06/1",
+  "evidence": [
+    "evidence/probe.py",
+    "evidence/report.json",
+    "evidence/submission.json",
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/v2.txt",
+    "evidence/v3.txt"
+  ]
+}
