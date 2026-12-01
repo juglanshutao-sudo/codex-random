@@ -5,7 +5,7 @@
   "owner": "/root/p01",
   "category": "F",
   "purpose": "Survey methodologists",
-  "core_mechanism": "Iterative proportional fitting vs single sweep with structural zeros and nonidentifiability",
+  "core_mechanism": "按已知边际校准列联表，给未识别的单元格求锐界",
   "main_user_action": "Rake paired contingency tables against known margins",
   "inputs_outputs": "truth and biased seed → residuals and hidden-cell errors",
   "project_path": "raking-bench--c792--p01",
@@ -43,5 +43,27 @@
     "evidence/v3-tests.txt",
     "evidence/v3.sha256",
     "evidence/verify_v1.py"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P01-method.md",
+  "reviewers": [
+    "/root/p02",
+    "/root/p04",
+    "/root/p06"
+  ],
+  "version": "V3",
+  "summary": "按已知边际校准列联表，给未识别的单元格求锐界",
+  "demo": "evidence/v3-bounds.json",
+  "run": "python3 bench.py bounds examples/identified.json",
+  "exploratory": true,
+  "demand_evidence": null,
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
   ]
 }

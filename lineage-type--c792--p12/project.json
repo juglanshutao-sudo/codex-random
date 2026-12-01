@@ -5,7 +5,7 @@
   "owner": "/root/p12",
   "category": "G",
   "purpose": "Language implementers",
-  "core_mechanism": "Hindley–Milner schemes with generalization, instantiation and source-local errors",
+  "core_mechanism": "推断多态 let 表达式的主类型，定位施加冲突约束的先前表达式",
   "main_user_action": "Infer types for let-bound lambda expressions",
   "inputs_outputs": "expression → principal type or diagnostic",
   "project_path": "lineage-type--c792--p12",
@@ -34,5 +34,28 @@
     "evidence/v2-validation.txt",
     "evidence/v3-red.txt",
     "evidence/v3-validation.txt"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P12-review.md",
+  "reviewers": [
+    "/root",
+    "/root/p13"
+  ],
+  "version": "V3",
+  "summary": "推断多态 let 表达式的主类型，定位施加冲突约束的先前表达式",
+  "demo": "evidence/v3-validation.txt",
+  "run": "python3 lineage.py examples/composition.lin",
+  "exploratory": false,
+  "demand_evidence": "RESEARCH.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ]
   ]
 }

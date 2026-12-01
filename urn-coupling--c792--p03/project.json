@@ -5,7 +5,7 @@
   "owner": "/root/p03",
   "category": "F",
   "purpose": "Simulation researchers",
-  "core_mechanism": "Maximal categorical coupling versus payoff-sorted quantile coupling",
+  "core_mechanism": "为共同抽样的两种离散分布求一致概率与估计方差的权衡",
   "main_user_action": "Compare paired stochastic estimators",
   "inputs_outputs": "two laws plus reward → exact and empirical variance",
   "project_path": "urn-coupling--c792--p03",
@@ -33,5 +33,27 @@
     "evidence/v3-digests.sha256",
     "evidence/v3-verification.txt",
     "evidence/variance.png"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P03-method.md",
+  "reviewers": [
+    "/root/p02",
+    "/root/p01",
+    "/root/p06"
+  ],
+  "version": "V3",
+  "summary": "为共同抽样的两种离散分布求一致概率与估计方差的权衡",
+  "demo": "evidence/frontier-middle.json",
+  "run": "python3 urn.py frontier --agreement 1/10",
+  "exploratory": true,
+  "demand_evidence": null,
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
   ]
 }

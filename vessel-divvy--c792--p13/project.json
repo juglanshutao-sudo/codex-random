@@ -5,7 +5,7 @@
   "owner": "/root/p13",
   "category": "G",
   "purpose": "Operations students",
-  "core_mechanism": "Envy-cycle elimination with bundle rotations and EF1 witness checks",
+  "core_mechanism": "通过消除嫉妒环分配不可分物品，逐对验证 EF1 见证",
   "main_user_action": "Compute auditable fair allocations of indivisible goods",
   "inputs_outputs": "additive valuations → assignment and step certificate",
   "project_path": "vessel-divvy--c792--p13",
@@ -33,5 +33,27 @@
     "evidence/v3-red.txt",
     "evidence/v3.sha256",
     "evidence/v3.txt"
+  ],
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P13-review.md",
+  "reviewers": [
+    "/root/p14"
+  ],
+  "version": "V3",
+  "summary": "通过消除嫉妒环分配不可分物品，逐对验证 EF1 见证",
+  "demo": "examples/expedition.replay.txt",
+  "run": "python3 divvy.py verify examples/expedition.json examples/expedition.cert.json",
+  "exploratory": false,
+  "demand_evidence": "RESEARCH.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ]
   ]
 }

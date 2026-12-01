@@ -38,7 +38,7 @@
   "source_version": "evidence/v3-version.txt",
   "references": "docs/research.md",
   "project_id": "20261201-c79237b0b4-P05",
-  "core_mechanism": "Advance phase through measured variegated yarn runs and reverse alternate flat rows; mixed stitches and width sensitivity",
+  "core_mechanism": "由段染纱的色段长度预测针织配色，反推耗线区间",
   "main_user_action": "Compare planned pooling across widths and tension ranges",
   "inputs_outputs": "measured color lengths, stitch consumption → predicted swatch, ranked widths and uncertainty",
   "project_path": "yarn-grade--c792--p05",
@@ -47,5 +47,22 @@
   "reviews": [
     "_lab/batches/20261201-c79237b0b4/reviews/P05-review.md"
   ],
-  "claim": "20261201-c79237b0b4/P05/2"
+  "claim": "20261201-c79237b0b4/P05/2",
+  "review": "../_lab/batches/20261201-c79237b0b4/reviews/P05-review.md",
+  "reviewers": [
+    "/root/p04"
+  ],
+  "summary": "由段染纱的色段长度预测针织配色，反推耗线区间",
+  "run": "python3 pooling.py plan examples/heather.json",
+  "demand_evidence": "docs/research.md",
+  "verification": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-q"
+    ]
+  ]
 }

@@ -71,3 +71,8 @@ Bounds, ties, both CLI entry points and nonmutating study were checked.
 Positions with more than eight live seeds use depth-limited hints. The
 endgame analyst returns one optimal continuation per first move; tied
 continuations beyond the first move are resolved by lowest pit number.
+
+Final independent retest passed. The [examiner's report](../_lab/batches/20261201-c79237b0b4/reviews/P15-review.md)
+records all 15 tests plus a separate implementation with no product imports.
+Across 26 reachable endgames it checked 71 legal lines against 12,117
+positions. Scores, optimal replies, ties, rankings and sweeps agreed.

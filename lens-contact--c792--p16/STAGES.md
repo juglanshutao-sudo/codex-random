@@ -10,3 +10,7 @@
 Source history can be recovered in a scratch copy with `patch -R -p1 < evidence/v2-to-v3.patch`, then `patch -R -p1 < evidence/v1-to-v2.patch`. Each stage has a manifest of its implementation and rendered artifacts. Rebuild its example(s) before checking its hashes. In a scratch replay, all 11 V2 entries and all 9 V1 entries reproduced byte-for-byte.
 
 Reproduce the example by running the README command. For a PDF check install PyMuPDF and run `python evidence/check_print.py` after generating `evidence/valley.pdf`. The PNG used for inspection was rendered by `pdftoppm -scale-to 1200 -png -singlefile evidence/valley.pdf evidence/valley`. For the same environment and settings, ReportLab's invariant metadata makes PDF generation deterministic.
+
+## Independent final retest
+
+A second owner regenerated 35 cards through the CLI and independently minimized projected ray blur, then bracketed and bisected the focus-window limits. All stop choices agreed. Maximum relative focus-window endpoint difference was 9.97 × 10⁻¹⁴. The reviewer also inspected an independently rendered mountain card, measured the legend clearance, and reran the 11 tests. [Review and executable oracle](../_lab/batches/20261201-c79237b0b4/reviews/P16-review.md)
