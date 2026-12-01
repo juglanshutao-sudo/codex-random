@@ -40,31 +40,46 @@ Coordinates are fractions of the visible video frame measured from its upper lef
 }
 ```
 
-Override keys identify 1-based cue numbers. `rows` replaces the estimated number of display lines. `locked_rect` supplies the occupied extent of a cue measured in the target player and preserves its settings. A lock and its possible conflicts appear in the report. Empty tracks and duplicate or missing cue IDs are supported.
+Override keys identify 1-based cue numbers. `rows` can increase the estimated number of display lines. `locked_rect` supplies the occupied extent of a cue measured in the target player and preserves its settings. A lock and its possible conflicts appear in the report. Empty tracks and duplicate or missing cue IDs are supported.
 
 ## How placement works
 
-1. Estimate the rendered line count from explicit line breaks and word wrapping at 40 cells per 80% width. Wide East Asian characters count as two. A row occupies 6.5% of frame height. The two automatic bands start at 8% and 78% height, use 80% width and center horizontally. The design adds a 0.5% frame margin on each side of the predicted box. A candidate that would extend below the frame is inadmissible.
+1. Preserve the normal full-width wrapping space. Place automatic cues at WebVTT line index 1 near the top or −1 against the bottom. These indices keep Chromium's native wrapping. The approximate profile budgets 32 cells per frame width, counts wide East Asian characters as two and reserves 6.5% of frame height per estimated row. A bottom cue grows upward as lines wrap. The planner flags long unbroken tokens and excludes candidates whose layout may extend beyond the frame.
 2. Compare each predicted box against every region active during any part of its cue. Keep all clip intersections, labels and times. Fixed authored positions using supported percentages participate in the same computation.
 3. The dynamic program retains the bands of still-active cues and the previous reading position. It forbids positive-area intersections between simultaneous captions. Among complete paths it adds one cost unit per automatic upper pose and two for each switch between upper and lower, including a switch at an authored lock. Stable candidate order resolves equal scores. The `cost` field sums these penalties over solved spans.
 4. If any connected group of overlapping cues lacks a complete solution, preserve the group and report it for editorial review. This also covers an unknown footprint, avoiding a clean result beside an unmeasured neighbor. A review group resets the reading-position history. The solver reports an explicit review reason if a step exceeds 6,000 states.
 
-Timing lines retain their original lexical timestamps and separators. The planner only appends geometry settings to automatic cues. It preserves identifiers, payload, voice spans, notes, header metadata, UTF-8 BOM and existing line endings for supported inputs. It understands centered horizontal authored positions with percentage line, centered percentage position and percentage size. Unmeasured vertical cues, REGION membership, snap-to-lines values, ruby and noncenter alignment are routed to review. An embedded STYLE block requires a track-wide review. Malformed timing and invalid region geometry produce errors. This tool is a placement planner and accepts a defined subset of WebVTT, without providing complete syntax conformance checking.
+Timing lines retain their original lexical timestamps and separators. The planner only appends geometry settings to automatic cues. It preserves identifiers, payload, voice spans, notes, header metadata, UTF-8 BOM and existing line endings for supported inputs. Centered authored cues support percentage line settings and the calibrated indices −1 and 1. A percentage-positioned cue that may wrap within a source line goes to review because Chromium can clip it. Measured locks can describe vertical cues, REGION membership, other line indices, ruby, changing timestamp spans and noncenter alignment. The supplied rectangle must cover the full interval. An embedded STYLE block requires a track-wide review. Malformed timing and invalid region geometry produce errors. This tool accepts a defined subset of WebVTT.
+
+## Measure the cue in Chromium
+
+```sh
+python -B clearance.py evidence/v0/input.vtt examples/margin.json --native --out /tmp/clearance-measured
+```
+
+In the calibration fixture the editor protected x=12–16% near the bottom caption. The approximate profile flags the intersection with the cue's authored 80%-width box. Chromium paints “Calibration text” at x=260–380 px, well clear of the mark. With `--native`, the planner accepts the original lock and records the paired measurements. [Measured export](examples/measured-margin/native-profile.json) · [Clearance report](examples/measured-margin/report.json).
+
+The optional pass renders an isolated, same-width wrapping reference and each supported candidate on a neutral local video. A candidate qualifies when both active track IDs load correctly and the cropped RGB image is identical to its reference after translation. Region comparisons use the observed paint bounds expanded two pixels around all sides. Simultaneous cue comparisons still reserve their layout envelopes so native players have room for both boxes. Unguessable authored settings retain their review status. A manually measured lock uses the footprint the editor supplied.
+
+Calibration uses up to three local browser screenshots with captions visible and three hidden screenshots per cue. It is slower than the offline numeric pass. The report records the renderer, each reference and candidate rectangle, and the identity check. A blank reference or a changed raster makes that pose inadmissible. Very tall cues, problematic words, embedded styles and other unsupported inputs retain the conservative review path. The test establishes equality to what the same native player displays at its default wrapping position.
 
 ## Native rendering evidence
 
-On Chromium 156.0.8078.79 at 640×360 CSS pixels, device scale 1, five seek points exercised six displayed cue instances. The saved native screenshots and [measured pixel bounds](evidence/studio/measurements.json) show the first cue at y=29–49 px, the second at y=281–301 px, and the two speakers in separate bands. At 9 s the preserved unresolved cue actually covered the full-frame slide. Coordinates use exclusive right and bottom edges.
+On Chromium 156.0.8078.79 at 640×360 CSS pixels, device scale 1, five seek points exercised six displayed cue instances. The saved native screenshots and [measured pixel bounds](evidence/studio/measurements.json) show the first cue at y=21–41 px, the second at y=339–359 px, and the two speakers in separate bands. At 9 s the preserved unresolved cue actually covered the full-frame slide. Coordinates use exclusive right and bottom edges.
 
 The comparison loads a real WebVTT blob with an HTML track element over a generated WebM. At each seek it compares the same decoded frame with the caption track showing and hidden. The difference bitmap measures the painted text and background, including any overlaps. Native frame pixels come from Chromium. The colored obstacles come from an independently rendered FFmpeg video. The test also checks active cue IDs.
 
 ```sh
 python -B tools/probe_native.py /tmp/clearance-calibration
 python -B tools/render_studio.py /tmp/clearance-native
+python -B tools/wrapping_check.py /tmp/clearance-wrapping
 ```
 
 Exact regeneration environment was Python 3.12.14, Pillow 13.0.0, Playwright 1.62.0, Chromium 156.0.8078.79 and FFmpeg 7.1.5 with libvpx. Install the two Python dependencies from [requirements-render.txt](requirements-render.txt). Put `ffmpeg` and `chromium` on PATH, or set `CHROMIUM` to an installed Chromium executable. The browser uses local process communication and embedded media. No hosted service or account is involved.
 
-**Measured boundary.** The model reserves an 80% width envelope. For the locked V0 cue “Calibration text”, Chromium painted only x=260–380 px. A mark at x=12–16% near the baseline intersects the envelope while leaving the paint clear. The planner sends this case to review. Wider fonts, CSS, viewer preferences, player controls, aspect ratio changes and different wrapping can also cause a measured footprint to exceed the prediction. Verify the release track with the intended player and viewport.
+**Visible-text regression.** A prior percentage-positioned export clipped a 104-character instruction at “green indic”. The corrected cue renders the complete two lines, ending “releasing the pressure valve.” A second fixture contains four groups of nine wide W glyphs. In both upper and lower placements, the cropped RGB pixels for both complete cues now match the original player-rendered reference. [Before/after measurements and screenshots](evidence/wrapping/comparison.json).
+
+Wider fonts, CSS, viewer preferences, player controls, aspect ratio changes and different wrapping can move the painted captions. Verify the release track with the intended player and viewport.
 
 ## Editorial context and references
 

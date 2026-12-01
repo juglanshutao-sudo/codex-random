@@ -1,7 +1,8 @@
 {
-  "schema": 1,
-  "profile": "horizontal-640x360-v1",
+  "schema": 2,
+  "profile": "horizontal-640x360-snap",
   "coordinates": "normalized xyxy",
+  "native_renderer": null,
   "intervals": "start inclusive, end exclusive",
   "cost": 0,
   "regions": [
@@ -41,10 +42,16 @@
         {
           "pose": "lower",
           "rect": [
-            0.095,
-            0.775,
-            0.905,
-            0.85
+            0,
+            0.865,
+            1,
+            1
+          ],
+          "layout_rect": [
+            0,
+            0.865,
+            1,
+            1
           ],
           "conflicts": [
             {
@@ -53,15 +60,22 @@
               "end_ms": 4000
             }
           ],
-          "outside": false
+          "outside": false,
+          "native_complete": null
         },
         {
           "pose": "upper",
           "rect": [
-            0.095,
-            0.075,
-            0.905,
-            0.15
+            0,
+            0.05,
+            1,
+            0.2
+          ],
+          "layout_rect": [
+            0,
+            0.05,
+            1,
+            0.2
           ],
           "conflicts": [
             {
@@ -70,7 +84,8 @@
               "end_ms": 5000
             }
           ],
-          "outside": false
+          "outside": false,
+          "native_complete": null
         }
       ],
       "status": "review",
