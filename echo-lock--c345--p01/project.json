@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P01",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P01",
+  "title": "回声锁定实验",
+  "category": "F",
+  "purpose": "声学算法研究者",
+  "core_mechanism": "GCC-PHAT 和普通互相关在有色激励、反射下的配对试验",
+  "main_user_action": "比较同一短窗的延迟估计",
+  "inputs_outputs": "双通道波形与直达延时→逐试验误差、回声锁定率",
+  "path": "echo-lock--c345--p01",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "声学算法研究者",
+    "回声锁定实验"
+  ],
+  "version": "87e4cbcf01621772adff4b678f8338456e015c70",
+  "verified_snapshot": "004d7cd326fcb1a11fa95704897e8b42fdc82f12",
+  "owner": "/root/p01",
+  "research": true,
+  "demand_evidence": null,
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/review_method",
+    "/root/review_reproduce",
+    "/root/review_sources"
+  ],
+  "reverified_by": [
+    "/root/review_reproduce"
+  ],
+  "demo": "evidence/case.png",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}

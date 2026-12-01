@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P04",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P04",
+  "title": "漂移报警实验",
+  "category": "F",
+  "purpose": "传感器算法研究者",
+  "core_mechanism": "校准 Page-Hinkley 与窗口基线，按漏检惩罚报告延迟",
+  "main_user_action": "在同等误报水平比较变化点报警",
+  "inputs_outputs": "定种子单变量序列→校准表和逐次报警",
+  "path": "drift-watch--c345--p04",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "传感器算法研究者",
+    "漂移报警实验"
+  ],
+  "version": "004d7cd326fcb1a11fa95704897e8b42fdc82f12",
+  "verified_snapshot": "004d7cd326fcb1a11fa95704897e8b42fdc82f12",
+  "owner": "/root/p04",
+  "research": true,
+  "demand_evidence": null,
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/review_method",
+    "/root/review_reproduce",
+    "/root/review_sources"
+  ],
+  "reverified_by": [
+    "/root/review_reproduce"
+  ],
+  "demo": "evidence/recalibration.csv",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}

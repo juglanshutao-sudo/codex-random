@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-c345d13252-P03",
+  "batch_id": "20261201-c345d13252",
+  "slot": "P03",
+  "title": "行预测编码实验",
+  "category": "G",
+  "purpose": "图像编码研究者",
+  "core_mechanism": "对照固定和随行选择对整流 DEFLATE 的影响，建立小图枚举证书",
+  "main_user_action": "选择可逆预测器并核算真实体积",
+  "inputs_outputs": "灰度像素→预测行、压缩数据、复原及统计",
+  "path": "row-witness--c345--p03",
+  "status": "研发与独立复验通过",
+  "keywords": [
+    "图像编码研究者",
+    "行预测编码实验"
+  ],
+  "version": "0d8faf039d285a56424d9da4d2992caf691db986",
+  "verified_snapshot": "004d7cd326fcb1a11fa95704897e8b42fdc82f12",
+  "owner": "/root/p03",
+  "research": true,
+  "demand_evidence": null,
+  "review": "review/README.md",
+  "reviewers": [
+    "/root/review_method",
+    "/root/review_reproduce",
+    "/root/review_sources"
+  ],
+  "reverified_by": [
+    "/root/review_reproduce"
+  ],
+  "demo": "evidence/counterexample-exact.png",
+  "run": "README.md",
+  "verify": "python3 verify.py"
+}
