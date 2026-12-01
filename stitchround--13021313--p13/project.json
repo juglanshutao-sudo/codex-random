@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-13021313-P13",
+  "batch_id": "20261201-13021313",
+  "title": "环针谱 · Stitchround",
+  "category": "D",
+  "purpose": "Proofread continuous-round crochet designs and print a hook-side worksheet and parent stitch chart.",
+  "core_mechanism": "Expand nested repeats with source spans and occurrence paths; consume ordered previous-round stitch tops and emit bidirectional ancestry and cyclic traversal.",
+  "status": "awaiting independent V1 review",
+  "version": "V1",
+  "keywords": ["crochet", "round notation", "stitch graph", "source map", "print"],
+  "directory": "stitchround--13021313--p13",
+  "run": "stitchround.py",
+  "demo": "demo/print.html"
+}
