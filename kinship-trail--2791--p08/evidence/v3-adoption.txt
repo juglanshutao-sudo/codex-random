@@ -1,0 +1,21 @@
+文件 examples/mixed.ged   SHA-256 edfc3a56907e48d76b775fad82a9b853e189a80ae0546f2e6af7f413023a7ca7
+@C@ Lan /Wu/ → @U@ Ning /Li/
+最短步数 1   共 1 条，显示 1 条
+路径 1
+  @C@ 至家长 → @U@ Ning /Li/ (@A@ ADOPTED)
+    L8  1 FAMC @A@
+    L9  1 ADOP
+    L10  2 FAMC @A@
+    L11  3 ADOP WIFE
+    L29  1 FAMS @A@
+    L39  1 WIFE @U@
+    L40  1 CHIL @C@
+    收养事件引文 L12 @S@ Demonstration adoption register p.42
+      L9  1 ADOP
+      L10  2 FAMC @A@
+      L11  3 ADOP WIFE
+      L12  2 SOUR @S@
+      L13  3 PAGE 42
+      L41  0 @S@ SOUR
+      L42  1 TITL Demonstration adoption register
+诊断 0 项

@@ -3,3 +3,21 @@
 @media(max-width:780px){main{padding:12px 17px 24px}.layout{gap:13px;grid-template-columns:minmax(0,1.3fr) minmax(230px,1fr)}.ticket{padding:13px}.controls{gap:4px;padding:8px}.controls kbd{display:none}}
 @media(max-width:620px){main{padding:8px 12px 24px}.mast{padding:14px 0 17px}.layout{display:flex;flex-direction:column;gap:13px}.machine,aside{width:100%}.over{font-size:10px}.identity{font-size:13px}.chapter-label{gap:1px;font-size:10px}.chapter-label select{padding:6px}.machinehead{padding:10px 12px}.legend{padding-bottom:10px;gap:17px}.controls button{font-size:13px}.controls b{font-size:17px;margin-right:3px}.ticket{padding:13px 15px}.ticket h2{font-size:25px;margin:7px 0}.rule{margin:11px 0}.mast h1{font-size:43px}.replayform button{min-width:0}}
 @media(prefers-reduced-motion:no-preference){button{transition:background-color .14s}}
+[hidden]{display:none!important}
+#scheduleStrip{display:flex;gap:15px;align-items:center;padding:10px 15px;border-top:1px solid #547166}
+#scheduleStrip>span{font-size:13px;font-weight:700;white-space:nowrap}
+#scheduleStrip small{display:block;color:#c4d2bf;font-size:10px;font-weight:500}
+#schedule{flex:1;margin:0}
+#schedule span{background:#354f43;border-color:#647b69;color:#eceddd;padding:5px 2px}
+#schedule span:first-child{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.controls button[data-op=T]:disabled{background:transparent;color:var(--light);border-color:#658275}
+.feedback{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 14px 11px;background:#172f2a;color:#d6e1ca;font-size:12px;line-height:1.5}
+.feedback:has(#transferState:empty):has(#notice:empty){display:none}
+#notice{color:var(--signal)}
+#bestRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:10px;border-top:1px dashed #aeb5a8;font-size:13px;font-weight:650}
+#replayScore:not(:empty){padding:8px;border-left:3px solid var(--ink);background:#dce6d7}
+#replayScore:empty{display:none}
+.record,#result{margin-top:16px}
+@media(max-width:620px){#scheduleStrip{gap:9px;padding:8px 10px}#scheduleStrip small{font-size:9px}#scheduleStrip>span,#schedule span{font-size:12px}#schedule{gap:4px}.feedback{padding:2px 10px 9px;flex-wrap:wrap;gap:3px 8px}.controls b{font-size:15px}.controls button{font-size:12px}}
+
+@media(max-width:620px){#board .leaders{display:none}}

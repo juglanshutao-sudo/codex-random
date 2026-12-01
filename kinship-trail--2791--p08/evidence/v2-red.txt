@@ -1,0 +1,91 @@
+test_anonymous_records_counted_and_isolated (test_review.ReviewCases.test_anonymous_records_counted_and_isolated) ... FAIL
+test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) ... 
+  test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) (eol='\r') ... FAIL
+  test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) (eol='\r\n') ... FAIL
+  test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) (eol='\n') ... FAIL
+test_unresolved_and_wrong_target_citation_preserve_relationship (test_review.ReviewCases.test_unresolved_and_wrong_target_citation_preserve_relationship) ... 
+  test_unresolved_and_wrong_target_citation_preserve_relationship (test_review.ReviewCases.test_unresolved_and_wrong_target_citation_preserve_relationship) (target='@T@') ... FAIL
+  test_unresolved_and_wrong_target_citation_preserve_relationship (test_review.ReviewCases.test_unresolved_and_wrong_target_citation_preserve_relationship) (target='@MISSING@') ... FAIL
+
+======================================================================
+FAIL: test_anonymous_records_counted_and_isolated (test_review.ReviewCases.test_anonymous_records_counted_and_isolated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 43, in test_anonymous_records_counted_and_isolated
+    report = self.result(text)
+             ^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 19, in result
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : 输入错误 line 43: INDI requires an identifier
+
+
+======================================================================
+FAIL: test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) (eol='\r')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 26, in test_gedcom_physical_lines_and_unicode_payload
+    report = self.result(text.replace("\n", eol))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 19, in result
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : 输入错误 line 7: malformed GEDCOM
+
+
+======================================================================
+FAIL: test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) (eol='\r\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 26, in test_gedcom_physical_lines_and_unicode_payload
+    report = self.result(text.replace("\n", eol))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 19, in result
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : 输入错误 line 7: malformed GEDCOM
+
+
+======================================================================
+FAIL: test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) (eol='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 26, in test_gedcom_physical_lines_and_unicode_payload
+    report = self.result(text.replace("\n", eol))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 19, in result
+    self.assertEqual(p.returncode, 0, p.stderr)
+AssertionError: 2 != 0 : 输入错误 line 7: malformed GEDCOM
+
+
+======================================================================
+FAIL: test_unresolved_and_wrong_target_citation_preserve_relationship (test_review.ReviewCases.test_unresolved_and_wrong_target_citation_preserve_relationship) (target='@T@')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 37, in test_unresolved_and_wrong_target_citation_preserve_relationship
+    self.assertEqual((edge["pedigree"],edge["citations"]), ("ADOPTED", []))
+AssertionError: Tuples differ: ('ADOPTED', [{'source': '@T@', 'line': 12, 'title': '', 'page': '42'}]) != ('ADOPTED', [])
+
+First differing element 1:
+[{'source': '@T@', 'line': 12, 'title': '', 'page': '42'}]
+[]
+
+- ('ADOPTED', [{'line': 12, 'page': '42', 'source': '@T@', 'title': ''}])
++ ('ADOPTED', [])
+
+======================================================================
+FAIL: test_unresolved_and_wrong_target_citation_preserve_relationship (test_review.ReviewCases.test_unresolved_and_wrong_target_citation_preserve_relationship) (target='@MISSING@')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/kinship-trail--2791--p08/tests/test_review.py", line 37, in test_unresolved_and_wrong_target_citation_preserve_relationship
+    self.assertEqual((edge["pedigree"],edge["citations"]), ("ADOPTED", []))
+AssertionError: Tuples differ: ('ADOPTED', [{'source': '@MISSING@', 'line': 12, 'title': '', 'page': '42'}]) != ('ADOPTED', [])
+
+First differing element 1:
+[{'source': '@MISSING@', 'line': 12, 'title': '', 'page': '42'}]
+[]
+
+- ('ADOPTED', [{'line': 12, 'page': '42', 'source': '@MISSING@', 'title': ''}])
++ ('ADOPTED', [])
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.461s
+
+FAILED (failures=6)
