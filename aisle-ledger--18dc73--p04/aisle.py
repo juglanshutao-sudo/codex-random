@@ -178,15 +178,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="warehouse JSON with grid, depot, picks")
     parser.add_argument("--method", choices=[*SOLVERS, "all"], default="all")
+    parser.add_argument("--tie-order", choices=("input", "coordinate"), default="input",
+                        help="point numbering for equal-cost choices, default: original input order")
     args = parser.parse_args()
     try:
         warehouse = Warehouse.parse(json.loads(args.input.read_text(encoding="utf-8")))
         methods = SOLVERS if args.method == "all" else [args.method]
         if "exact" in methods and len(warehouse.points) - 1 > EXACT_LIMIT:
             raise ValueError(f"exact supports at most {EXACT_LIMIT} picks; select a heuristic")
+        input_indices = list(range(len(warehouse.points)))
+        if args.tie_order == "coordinate":
+            input_indices = [0, *sorted(input_indices[1:], key=warehouse.points.__getitem__)]
+            warehouse = Warehouse(warehouse.grid, [warehouse.points[i] for i in input_indices])
         closure = Closure(warehouse)
         records = [route_record(closure, method, *SOLVERS[method](closure.dist)) for method in methods]
-        print(json.dumps({"points": warehouse.points, "routes": records}, separators=(",", ":")))
+        result = {"points": warehouse.points, "routes": records}
+        if args.tie_order == "coordinate":
+            result.update(tie_order=args.tie_order, input_point_indices=input_indices)
+        print(json.dumps(result, separators=(",", ":")))
     except (ValueError, OSError) as exc:
         parser.exit(2, f"aisle: {exc}\n")
 
