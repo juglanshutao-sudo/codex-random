@@ -93,6 +93,18 @@
     "path": "chladni-sand-lab"
   },
   {
+    "title": "ClockScatter",
+    "summary": "An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo experiment measuring estimator bias and across-trace variance.",
+    "category": "F",
+    "status": "见项目",
+    "source": "clock-scatter--55f5--p01/project.json",
+    "source_sha256": "be3db987c0f143d1ff29cb9ff1245b35655a7762acbf49fef652cf47ad0fc7aa",
+    "project_id": "20261201-55f5acddbf-P01",
+    "run": "python -B clockscatter.py analyze examples/frequency.csv --period 0.25 --m 1 2 8",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "clock-scatter--55f5--p01"
+  },
+  {
     "title": "悬衡 · Counterpoise",
     "summary": "一个可以亲手调平的悬挂雕塑工作台。把悬点往较低的一端挪，看横杆逐渐回到水平。把一枚重吊片换到另一根杆上，看影响一路传到哪些悬点。三件原创习作分别有两根、三根和四根横杆。",
     "category": "历史",
@@ -156,6 +168,19 @@
     "version": "登记",
     "batch_id": "20261201-a93e6c",
     "path": "deadline-glass--a93e6c--p14"
+  },
+  {
+    "title": "DecayBench",
+    "summary": "从房间脉冲响应估计宽带 T20；用配对模拟检验尾噪补偿与原始反向积分。",
+    "category": "F",
+    "status": "under_review",
+    "source": "decay-bench--55f5--p03/project.json",
+    "source_sha256": "2295d300e6e6500aa7c9ac592c7385943636f7240d6d511fa2104e62d314c5a9",
+    "project_id": "20261201-55f5acddbf-P03",
+    "version": "V1",
+    "run": "python decay.py evidence/v1/example.wav",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "decay-bench--55f5--p03"
   },
   {
     "title": "分水岭图志 · Divide Atlas",
@@ -425,6 +450,31 @@
     "path": "lockgarden--8fd9--p15"
   },
   {
+    "title": "LogStride",
+    "summary": "资料馆可将一份 LAS 测井文件变成分曲线缺测区间表、深度异常清单及带源文件指纹的工单。",
+    "category": "C",
+    "status": "V1 ready for independent review",
+    "source": "log-stride--55f5--p05/project.json",
+    "source_sha256": "fdcca1b0391a56511093e39399b288515bf2503bab6e1d5630883c4c269708f9",
+    "project_id": "20261201-55f5acddbf-P05",
+    "version": "V1",
+    "run": "python3 -B logstride.py examples/intake.las",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "log-stride--55f5--p05"
+  },
+  {
+    "title": "MeterWalk",
+    "summary": "乐谱编辑者按小节与声部定位越线、缺时及稀疏进入，查看对应 XML 子元素与分数拍位。",
+    "category": "C",
+    "status": "见项目",
+    "source": "meter-walk--55f5--p06/project.json",
+    "source_sha256": "bcf2d6a96995839b5973f5d26365b7a7a7880dd306c34ef1018edf3512a05b2d",
+    "project_id": "20261201-55f5acddbf-P06",
+    "run": "python3 meterwalk.py fixtures/volkslied.mxl --part P2 --measure 2 --timeline",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "meter-walk--55f5--p06"
+  },
+  {
     "title": "错综 · Mispick",
     "summary": "一款关于织物修复的离线推理游戏。同一张织机上，一根经纱穿错综框，整匹布就会反复出现同一道断口。你手里有一块原样、一块次品和一份织机记录。把它们对上，找到出错的那一步。",
     "category": "历史",
@@ -605,6 +655,18 @@
     "path": "punch-tape"
   },
   {
+    "title": "Quarterfall",
+    "summary": "六乘六重力四连棋，每次落子后重力顺时针转向。可挑战电脑、查看终局与逐步回放。",
+    "category": "game",
+    "status": "见项目",
+    "source": "quarterfall--55f5--p09/project.json",
+    "source_sha256": "428c0b2dc6205cb82fb08004b3fd38788c9b0040e08584a69fd5242204f18dba",
+    "project_id": "20261201-55f5acddbf-P09",
+    "run": "python -m http.server 8000",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "quarterfall--55f5--p09"
+  },
+  {
     "title": "排队的代价 · Queue Orbit",
     "summary": "带老化的优先队列同 FIFO 比较",
     "category": "F",
@@ -693,6 +755,18 @@
     "source": "sapwood-register/README.md",
     "source_sha256": "da2578a1eecc81fec9477b5a1ccb1a189bf3fcad22f813c777109abf425f767a",
     "path": "sapwood-register"
+  },
+  {
+    "title": "SeatForge",
+    "summary": "在固定优先序和学位容量下测量相邻志愿改报机会，复核真实名次、阻挡对及有限市场中的提议方最优性。",
+    "category": "research",
+    "status": "见项目",
+    "source": "seat-forge--55f5--p04/project.json",
+    "source_sha256": "1d61b03bbcd58cc93f7cc3d5ee5c4e0eda9823d17f1da1fd116701a757e54696",
+    "project_id": "20261201-55f5acddbf-P04",
+    "run": "python seatforge.py examples/crossing.json",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "seat-forge--55f5--p04"
   },
   {
     "title": "透物室 · Section Room",
@@ -1015,6 +1089,19 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "trail-likelihood--8fd9--p12"
+  },
+  {
+    "title": "TurnWitness",
+    "summary": "判断三个 binary64 平面点的精确转向，复现浮点抵消与溢出。",
+    "category": "F",
+    "status": "awaiting-independent-review",
+    "source": "turn-witness--55f5--p02/project.json",
+    "source_sha256": "8957543290fa4bc0d966e9eb51c686d2768e70a45b2736f0bebc4c6fcf738760",
+    "project_id": "20261201-55f5acddbf-P02",
+    "version": "V1",
+    "run": "python3 turnwitness.py 0 0 134217728 134217729 134217729 134217730",
+    "batch_id": "20261201-55f5acddbf",
+    "path": "turn-witness--55f5--p02"
   },
   {
     "title": "Type Tide",

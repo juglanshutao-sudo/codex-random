@@ -14,6 +14,6 @@ python3 -B -m unittest discover -s _lab/batches/20261201-55f5acddbf -p test_gall
 
 ## 汇入总目录
 
-各项目的规范来源是对应目录的 `project.json`。共同登记将默认分支的 `_lab/catalog/build.py`、`_lab/catalog/README.md` 和 `_lab/catalog/projects.json` 分配给批次 `20261201-c345d13252` 维护。该生成器落入默认分支后，在包含各批最新项目的完整检出上按维护方的接口重建，并核查总索引中每个本批项目的目录、状态与版本。本页可作为总展示的批次入口。
+各项目的规范来源是对应目录的 `project.json`。共同登记将默认分支的 `_lab/catalog/build.py`、`_lab/catalog/README.md` 和 `_lab/catalog/projects.json` 分配给批次 `20261201-c345d13252` 维护。已实读默认分支 3f24f05 的生成器。将项目置于根目录；在包含最新保存记录的检出上运行 python3 _lab/catalog/build.py，再运行同一命令附 --check，并核查 projects.json 中的本批项目目录、状态与版本。本页可作为总展示的批次入口。
 
 [公共入口归属记录](https://github.com/juglanshutao-sudo/codex-random/blob/lab/coordination/registry/20261201-c345d13252/integration.md)
