@@ -4,7 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 root=Path(__file__).resolve().parents[1]
 out=Path(sys.argv[1]) if len(sys.argv)>1 else root/'evidence'
 out.mkdir(exist_ok=True,parents=True)
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     page.screenshot(path=str(out/'rule-editor-ink.png'))
     page.locator('#composeTab').click();page.locator('#preset').select_option('0')
     page.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
-    assert 'version 1' in page.locator('#notice').inner_text()
+    expect(page.locator('#notice')).to_contain_text('version 1')
     assert page.locator('#sheet title').text_content()=='Signal Bloom'
     mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
     mobile.goto(url);mobile.screenshot(path=str(out/'mobile.png'),full_page=True)
