@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P07",
+  "slot": "P07",
+  "category": "D",
+  "owner": "/root/p07",
+  "purpose": "跨软件使用渐变的插画作者",
+  "main_user_action": "将 GIMP 多段渐变迁移到 SVG 并核对采样误差",
+  "core_mechanism": "解释分段中点、曲线与 HSV 路径，自适应细分为 SVG 色标并评估导出误差",
+  "inputs_outputs": "GGR 文件和误差预算 → SVG 渐变、色标及误差校样",
+  "project_path": "ramp-porter--6e2fc8--p07",
+  "claim_event_id": "20261201-atlas-6e2fc8-P07-1",
+  "claim_sequence": 821,
+  "title": "渐变迁印",
+  "research": false,
+  "version": "在研快照",
+  "status": "独立验收中",
+  "run": "python3 ramp_porter.py examples/quayside.ggr proof",
+  "demo": "evidence/proof-quayside.png",
+  "demand_evidence": "README.md",
+  "review": null
+}

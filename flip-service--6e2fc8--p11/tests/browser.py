@@ -57,6 +57,21 @@ def run():
                 page.locator("#hint").click()
                 depth=int(page.locator("#tip").inner_text().split("顶部 ")[1].split(" 层")[0])
                 page.keyboard.press(str(depth))
+        page.evaluate("localStorage.setItem('flip-service.diner.v1',JSON.stringify({number:4,moves:[5,5]}))")
+        page.reload()
+        page.locator("#review").click()
+        assert "原样翻回" in page.locator("#diagnosis").inner_text()
+        assert "多花了 2 翻" in page.locator("#diagnosis").inner_text()
+        page.locator("#back-step").click()
+        assert [b.get_attribute("data-depth") for b in page.locator(".alt").all()]==["4","5"]
+        page.locator('.alt[data-depth="5"]').click()
+        assert page.locator('.alt[data-depth="5"]').get_attribute("aria-pressed")=="true"
+        assert "这一步在一条最短路上" in page.locator("#diagnosis").inner_text()
+        page.screenshot(path=ROOT/"evidence/strategy-review.png",full_page=True)
+        page.locator("#end-review").click()
+        assert page.locator("#history").inner_text()=="5 → 5"
+        with page.expect_download() as download:page.locator("#export").click()
+        download.value.save_as(ROOT/"evidence/detour-ticket.json")
         phone=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1,has_touch=True,is_mobile=True,reduced_motion="reduce")
         phone.goto(url)
         phone.locator(".dish-row").first.wait_for()
@@ -82,6 +97,6 @@ def run():
             small.close()
         assert not errors,errors
         print("Chromium",browser.version,"desktop 1220×830 / touch 390×844")
-        print("Passed: rules, exhaustion, retry, hint, save+reload, undo, optimal replay isolation, pointer/keyboard solve, JSON download, seven-ticket shift and overtime, touch and horizontal overflow. Six-plate 320/390 CSS-pixel touch targets ≥44×44 and one-line Chinese title.")
+        print("Passed: rules, exhaustion, retry, hint, save+reload, undo, optimal replay isolation, pointer/keyboard solve, JSON download, seven-ticket shift and overtime, touch and horizontal overflow. Six-plate 320/390 CSS-pixel touch targets ≥44×44 and one-line Chinese title. Tied optimal moves, inverse detour diagnosis, branch preview isolation and strategy export.")
         browser.close()
 if __name__=="__main__":run()

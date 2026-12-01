@@ -46,6 +46,29 @@ with sync_playwright() as pw:
     page.screenshot(path=OUT/'buoy.png',full_page=True)
     page.locator('#mode').select_option('reading');wait(page,'2-1-reading')
     page.screenshot(path=OUT/'reconstruction.png',full_page=True)
+    # Compare the *displayed* black-bar composite with the independently
+    # addressed original frame strip for all 12 scene/position combinations.
+    for scene,slug in enumerate(('dive','lane','buoy')):
+        page.locator('#scenes button').nth(scene).click()
+        page.locator('#mode').select_option('mask')
+        page.locator('#stage').focus();page.keyboard.press('Home')
+        for pos in range(4):
+            wait(page,f'{scene}-{pos}-mask')
+            error=page.evaluate("""async ([slug,pos])=>{
+              const proof=new Image();proof.src='media/'+slug+'-proof.png';await proof.decode();
+              const canvas=document.createElement('canvas');canvas.width=960;canvas.height=520;
+              const reference=canvas.getContext('2d');reference.drawImage(proof,0,-520*pos);
+              const original=reference.getImageData(0,0,960,520).data;
+              const visible=document.querySelector('#art').getContext('2d').getImageData(0,0,960,520).data;
+              for(let i=0;i<visible.length;i+=4){
+                const open=Math.floor((i/4%960)/4)%4===pos;
+                for(let k=0;k<3;k++)if(visible[i+k]!== (open?original[i+k]:0))return i/4;
+              }return -1;
+            }""",[slug,pos])
+            assert error==-1,(slug,pos,error)
+            if pos<3: page.keyboard.press('ArrowRight')
+    page.locator('.diagnosis summary').click()
+    assert page.locator('.diagnosis dd').last.is_visible()
     with page.expect_download() as info: page.locator('.pdf').click()
     assert info.value.suggested_filename=='after-the-lido.pdf' and not info.value.failure()
     assert info.value.path().read_bytes()==(ROOT/'print/after-the-lido.pdf').read_bytes()
@@ -59,5 +82,5 @@ with sync_playwright() as pw:
     mp.locator('#scenes button').nth(2).tap();wait(mp,'2-0-proof')
     mp.locator('#next').tap();wait(mp,'2-1-proof')
     assert not faults, faults
-    print('Chromium',chrome.version,'desktop/mobile: 3 scenes, independent positions, keyboard, drag, touch buttons, 4 modes, PDF download and width PASS')
+    print('Chromium',chrome.version,'desktop/mobile: 3 scenes, independent positions, keyboard, drag, touch buttons, 4 modes, PDF download and width PASS; every canvas pixel in all 12 physical-mask views matches original or black')
     chrome.close()

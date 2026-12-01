@@ -2,6 +2,7 @@
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from math import hypot
 import fitz
 from PIL import Image, ImageChops, ImageStat
 from artwork import SCENES
@@ -19,6 +20,29 @@ def raster(page):
 
 assert all(abs(p.rect.width*25.4/72-210)<.001 and abs(p.rect.height*25.4/72-297)<.001 for p in document)
 mask=raster(document[3]).convert('L')
+for page in document:
+    segments=[item for drawing in page.get_drawings() for item in drawing['items'] if item[0]=='l']
+    mm_per_pt=25.4/72
+    assert any(abs(abs(a.x-b.x)*mm_per_pt-50)<.001 and a.y==b.y for _,a,b in segments)
+    assert any(abs(abs(a.y-b.y)*mm_per_pt-20)<.001 and a.x==b.x for _,a,b in segments)
+
+def gauges(paper,shift=0,shear=0,stretch=0):
+    # Invert the transform of the film. Read the composited light, using
+    # actual PDF ink/clear samples for BOTH the film and the printed test band.
+    result=[]
+    for y in (288,867):
+        for start in (0,832):
+            intensities=[]
+            for band in range(4):
+                xs=range(start+band*32,start+(band+1)*32)
+                light=0
+                for x in xs:
+                    source=round((x-shift-(y-288)*shear)/(1+stretch))
+                    light+=paper.getpixel((80+x,y))[0]*mask.getpixel((80+source,y))/255**2
+                intensities.append(light)
+            total=sum(intensities)
+            result.append(tuple(round(v/total,2) for v in intensities))
+    return result
 with TemporaryDirectory() as directory:
     for scene,(slug,_,_) in enumerate(SCENES):
         page=document[scene]
@@ -37,11 +61,26 @@ with TemporaryDirectory() as directory:
             for x in holes:
                 assert plate.crop((x,0,x+1,520)).tobytes()==original.crop((x,0,x+1,520)).tobytes()
             # The paper witness physically combines with the same shifted film.
-            for quarter in range(4):
-                values=[paper.getpixel((80+x,867))[0] for x in holes if x//240==quarter]
-                assert sum(values)/len(values) > 226 if quarter==phase else sum(values)/len(values)<26
+            assert all(group[phase]>.97 for group in gauges(paper,shift=phase*4))
+            strip=Image.open(ROOT/'media'/f'{slug}-proof.png').convert('RGB')
+            assert ImageChops.difference(strip.crop((0,phase*520,960,(phase+1)*520)),original).getbbox() is None
             print(f'{slug:4s} frame {"ABCD"[phase]}: 124800 exposed RGB pixels exact; active witness {"ABCD"[phase]}')
         err=ImageStat.Stat(ImageChops.difference(plate,paper.crop((80,320,1040,840)))).mean
         assert max(err)<2
         print('  rendered-paper RGB mean absolute error:',*[round(e,3) for e in err])
-print('4 A4 pages. 12 frame matches. 1,497,600 sampled pixels verified.')
+paper=raster(document[0])
+cases=[
+    ('registered B',dict(shift=4),[1,1,1,1]),
+    ('half-slot translation',dict(shift=2),None),
+    ('0.396 degree skew',dict(shear=4/579),[0,0,1,1]),
+    ('0.45% film stretch',dict(stretch=.0045),[0,1,0,1]),
+]
+for name,transform,expected in cases:
+    observations=gauges(paper,**transform)
+    if expected is None:
+        assert all(abs(g[0]-.5)<.03 and abs(g[1]-.5)<.03 for g in observations)
+    else:
+        assert all(g[phase]>.94 for g,phase in zip(observations,expected))
+    print(name,'TL/TR/BL/BR normalized A-D:',observations)
+print('4 A4 pages. Physical ruler dimensions 50 x 20 mm verified on all pages.')
+print('12 frame matches. 1,497,600 sampled pixels verified. Four registration cases PASS.')

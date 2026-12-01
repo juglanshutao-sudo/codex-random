@@ -1,6 +1,3 @@
-import csv
-import io
-import json
 from pathlib import Path
 import struct
 import sys

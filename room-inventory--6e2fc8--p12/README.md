@@ -27,7 +27,7 @@ python inventory.py export my-copy.json reprint --by -1
 
 | 标记 | 读法 |
 | --- | --- |
-| `{器物\|蓝边碗}` | 只移动这个「器物」词位。Markdown 表格中的竖线在原稿里是单个普通竖线。 |
+| `{器物\|蓝边碗}` | 只移动这个「器物」词位。 |
 | `{!蓝边碗}` | 将「蓝边碗」标为有意保留。净稿去除标记，两联的词不动。 |
 | `蓝边碗` | 普通文字照录，包括碰巧与词库重名的字。 |
 | `\{`、`\}`、`\\`、`\|` | 输出一个字面符号，可用于词位的词值和保护区。 |
@@ -36,9 +36,15 @@ python inventory.py export my-copy.json reprint --by -1
 
 `verify` 重新打开两个稿件，逐方向构造完整 JSON 并比较内容，另附正规化 UTF-8 的 SHA-256。它会发现词类顺序、空格、保护区、标题或相位被改动。JSON 缩进和字段排列不属于稿件内容。纯文本和印刷版只承载阅读，恢复须保留含词类边界的 JSON 与词库。退出码 0 为成功，1 为两份稿件不匹配，2 为输入或输出错误。输出失败后可修正再试。
 
+## 从校样回到原句
+
+`python inventory.py collate room.json my-copy.json revision.txt` 会打开两份实际稿件，另存独立的 UTF-8 对读校样。把右稿「领物人」这一词位改回「同行人」，再生成新校样，就能看到「另行改词」与按原词环推算的读法。如把右稿最后一行的「刀痕」改成「划痕」，校样会标出「保护区改字」。可直接读随版的 [逐行对读校样](edition/collation.txt)。
+
+`§04.01` 指第四节第一行。「原／副」分别定位两稿的可见 Unicode 码位，首字记作 1，标点也计数。普通底字、保护区和词位分开核对；词表顺序或相位期望值有变化时另列。默认按两稿保存的相位差检查，也可指定 `--by`。两稿须先在节与行上对齐，重复同类槽位按出现次序作序列对齐；大幅重组时请结合上下文核读。完整结构一致性另由 `verify` 核验。
+
 ## 排印与复现
 
-双联按同一位置和同一原诗行对齐。一行印不下时同排续行，长稿自动续页。原作在一张 A4 横纸上完成，可沿中线对折。字号和标题栏按短题名设计，超长题名会在写出前报告。排版面向简体中文横排、常规汉字和标点；混排复杂文字的断行须另行校样。排印使用一对原创钥匙版画，左边上墨，右边显出线刻。
+双联按同一位置和同一原诗行对齐。一行印不下时同排续行，长稿自动续页。普通中文闭标点依附前字、开标点依附后字，中文双破折号和省略号成对折行。整行都是不可分标点串时按栏宽强制分行以保留所有字。原作在一张 A4 横纸上完成，可沿中线对折。字号和标题栏按短题名设计，超长题名会在写出前报告。排版面向简体中文横排、常规汉字和标点；混排复杂文字的断行须另行校样。排印使用一对原创钥匙版画，左边上墨，右边显出线刻。
 
 ```sh
 python evidence/probe.py
@@ -46,9 +52,10 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
 python inventory.py export room.json new-edition --pdf
 pdffonts new-edition/diptych.pdf
 pdftoppm -singlefile -scale-to 1140 -png new-edition/diptych.pdf proof-image
+python evidence/reprint_trial.py author-trial
 ```
 
-SVG、净稿和稿件摘要可直接比较，PDF 封装器可能写入不同生成时间。作品、印版线稿、程序和测试均为本项目原创。未嵌入第三方诗歌；PDF 所含 Noto 字体遵循 SIL OFL 1.1，DejaVu Sans Mono 适用 DejaVu/Bitstream Vera 字体许可。授权文件见 [字体说明](evidence/fonts.md)。
+最后一条另需 Poppler 的 pdfinfo 和 pdftotext，会保留实际改稿、两页 PDF 及其校样供查看。SVG、净稿和稿件摘要可直接比较，PDF 封装器可能写入不同生成时间。作品、印版线稿、程序和测试均为本项目原创。未嵌入第三方诗歌；PDF 所含 Noto 字体遵循 SIL OFL 1.1，DejaVu Sans Mono 适用 DejaVu/Bitstream Vera 字体许可。授权文件见 [字体说明](evidence/fonts.md)。
 
 ## 立项与实作
 

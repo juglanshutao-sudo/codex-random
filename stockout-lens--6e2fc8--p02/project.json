@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P02",
+  "slot": "P02",
+  "category": "F",
+  "owner": "/root/p02",
+  "purpose": "库存分析研究者",
+  "main_user_action": "重演缺货遮蔽售量后的补货决策",
+  "core_mechanism": "离散删失 Kaplan–Meier 风险集、分位数可识别性与配对库存损失",
+  "inputs_outputs": "需求/库存帽种子 → 估计量、配对成本和尾部不可识别诊断",
+  "project_path": "stockout-lens--6e2fc8--p02",
+  "claim_event_id": "20261201-atlas-6e2fc8-P02-1",
+  "claim_sequence": 816,
+  "title": "缺货透镜",
+  "research": true,
+  "version": "在研快照",
+  "status": "独立验收中",
+  "run": "python3 stockout.py fit fixtures/ties.csv",
+  "demo": "evidence/summary.csv",
+  "demand_evidence": null,
+  "review": null
+}

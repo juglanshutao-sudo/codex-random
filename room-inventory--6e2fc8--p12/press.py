@@ -3,7 +3,6 @@ import os
 import shutil
 import subprocess
 import unicodedata
-from pathlib import Path
 from xml.sax.saxutils import escape
 
 from loom import ManuscriptError, phase_title, visible

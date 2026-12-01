@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P04",
+  "slot": "P04",
+  "category": "F",
+  "owner": "/root/p04",
+  "purpose": "选举数学研究者",
+  "main_user_action": "找出增加席位却丢席的最小证据并量化偏斜效应",
+  "core_mechanism": "原始人口格点枚举、精确商数比较与无平票筛选",
+  "inputs_outputs": "人口上界/席位区间 → 悖论证书和按偏斜分层频数",
+  "project_path": "seat-paradox--6e2fc8--p04",
+  "claim_event_id": "20261201-atlas-6e2fc8-P04-1",
+  "claim_sequence": 818,
+  "title": "席位悖论图谱",
+  "research": true,
+  "version": "在研快照",
+  "status": "独立验收中",
+  "run": "python3 seat.py show 3 1 3 3",
+  "demo": "evidence/v3-tie-atlas.json",
+  "demand_evidence": null,
+  "review": null
+}

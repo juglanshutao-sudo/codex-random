@@ -14,6 +14,8 @@
 
 [小屏截图（Chromium 触屏模拟）](evidence/mobile.png) · [首单出餐凭据](evidence/served-ticket.json) · [设计、参照、阶段证据](DEVELOPMENT.md)
 
+做过一翻后，可点小票上的“复盘我的操作”，逐步比较自己的选择和所有同优第一步。第四单的翻 4、翻 5 都能接最短线；立刻重复相同的翻盘会回到原位，复盘会标出这次绕路消耗的次数。[第四单双分支复盘](evidence/strategy-review.png) · [独立可验的绕路凭据](evidence/detour-ticket.json)
+
 ## 规则与运行边界
 
 正数表示正面朝上，负数表示背面朝上；列表第一项是最顶盘。目标固定为 `[1, 2, ..., n]`。数字键 1–6 按深度翻，U 撤销，Esc 退出回放/说明。每一单用订单号确定初态与限额，同一版本的订单可复现。操作自动保存在当前浏览器来源的 localStorage，无法写入时可继续当前页面的游戏。没有帐号或跨设备云存档。
@@ -26,8 +28,10 @@
 
 ```bash
 python3 verify.py evidence/served-ticket.json
+python3 verify.py evidence/detour-ticket.json
 python3 tests/probe.py
 PYTHONDONTWRITEBYTECODE=1 python3 tests/oracle.py
+PYTHONDONTWRITEBYTECODE=1 python3 tests/strategy.py
 # 以下测试额外需要 playwright==1.62.0 和 Chromium 可执行文件
 CHROMIUM=/usr/bin/chromium python3 tests/browser.py
 ```

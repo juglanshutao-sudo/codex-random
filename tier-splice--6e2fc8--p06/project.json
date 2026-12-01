@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P06",
+  "slot": "P06",
+  "category": "C",
+  "owner": "/root/p06",
+  "purpose": "语言标注研究者",
+  "main_user_action": "剪取同名层的多个 ELAN 片段后在新时间轴拼接",
+  "core_mechanism": "时间槽重映射与从属标注引用闭包",
+  "inputs_outputs": "EAF/片段映射 → 合并 EAF、标识映射和冲突",
+  "project_path": "tier-splice--6e2fc8--p06",
+  "claim_event_id": "20261201-atlas-6e2fc8-P06-1",
+  "claim_sequence": 820,
+  "title": "语料移轴",
+  "research": false,
+  "version": "在研快照",
+  "status": "独立验收中",
+  "run": "python3 splice.py examples/harbour.json harbour-result",
+  "demo": "evidence/example/merged.eaf",
+  "demand_evidence": "docs/design.md",
+  "review": null
+}

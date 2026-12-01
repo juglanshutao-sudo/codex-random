@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from collation import collate
 from loom import ManuscriptError, compare, load, reading, shift
 from press import plates, print_pdf
 
@@ -40,6 +41,7 @@ def export(book, stride, destination, pdf):
         proof = compare(load(folder / "left.json"), load(folder / "right.json"), stride)
         if not (proof["forward_equal"] and proof["inverse_equal"]):
             raise ManuscriptError("排版前的往返校验失败")
+        (folder / "collation.txt").write_text(collate(book, right, stride), encoding="utf-8")
         (folder / "proof.json").write_text(pretty(proof), encoding="utf-8")
         files = []
         for n, svg in enumerate(plates(book, right), 1):
@@ -66,6 +68,11 @@ def main(argv=None):
         p.add_argument("--by", type=int, default=0 if action == "read" else 1, help="有符号位移")
         if action == "export":
             p.add_argument("--pdf", action="store_true", help="同时生成独立 PDF")
+    p = subs.add_parser("collate", help="将两份已保存稿件的逐行差异另存为独立校样")
+    p.add_argument("source", type=Path)
+    p.add_argument("companion", type=Path)
+    p.add_argument("destination", type=Path)
+    p.add_argument("--by", type=int, help="预期位移，默认取两稿 phase 之差")
     args = parser.parse_args(argv)
     try:
         book = load(args.source)
@@ -73,6 +80,10 @@ def main(argv=None):
             print(reading(shift(book, args.by)), end="")
         elif args.action == "shift":
             publish_file(args.destination, pretty(shift(book, args.by)))
+        elif args.action == "collate":
+            right = load(args.companion)
+            stride = right["phase"] - book["phase"] if args.by is None else args.by
+            publish_file(args.destination, collate(book, right, stride))
         elif args.action == "verify":
             report = compare(book, load(args.companion), args.by)
             print(pretty(report), end="")

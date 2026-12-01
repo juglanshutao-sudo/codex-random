@@ -1,4 +1,4 @@
-import {ticket, stages, flip, shortest, distance, status, certificate} from "./engine.mjs";
+import {ticket, stages, flip, shortest, analyzeLine, status, certificate} from "./engine.mjs";
 const $ = id => document.getElementById(id);
 const key = "flip-service.diner.v1";
 let order = ticket(1), moves = [], tip = "", replayPos = 0;
@@ -59,6 +59,7 @@ function draw(focusDepth = 0) {
   $("undo").disabled = moves.length === 0;
   $("retry").disabled = moves.length === 0;
   $("hint").disabled = result !== "open";
+  $("review").hidden = moves.length === 0;
   $("advance").hidden = result !== "served" || order.number === 999999;
   $("advance").textContent = order.number >= stages.length ? "接一张加单 →" : "接下一单 →";
   if (focusDepth && result === "open") $("stack").children[focusDepth - 1].focus({preventScroll:true});
@@ -109,6 +110,38 @@ function showReplay() {
   $("next").onclick = () => {replayPos++; showReplay(); ($("next").disabled ? $("leave") : $("next")).focus();};
   $("leave").onclick = () => $("dialog").close(); openDialog();
 }
+function renderDiagram(stack) {
+  return stack.map(v => '<b class="' + (v < 0 ? "down" : "") + '" aria-label="' + label(v) + '">' + Math.abs(v) + (v < 0 ? "↓" : "↑") + '</b>').join("");
+}
+function showReview(pos, alternate = null) {
+  const report = analyzeLine(order.initial, moves), step = report[pos];
+  const beforeStack = moves.slice(0,pos).reduce(flip,order.initial);
+  const playedStack = flip(beforeStack,step.depth);
+  const spent = report.reduce((sum, entry) => sum + entry.extra, 0);
+  const choice = alternate ?? step.optimalDepths[0];
+  const trial = flip(beforeStack,choice);
+  const route = shortest(trial);
+  const buttons = step.optimalDepths.map(k => '<button class="alt" data-depth="' + k + '" aria-pressed="' + (k === choice) + '">翻 ' + k + ' 层</button>').join("");
+  const diagnosis = step.extra === 0 ? "这一步在一条最短路上。" :
+    step.immediateInverse ? "这一步把上一翻原样翻回，多花了 " + step.extra + " 翻。" :
+    "这次选择多花了 " + step.extra + " 翻。";
+  $("dialog-content").innerHTML = '<span class="label">SHIFT REVIEW</span><h2>我的翻盘复盘</h2><p>全程已走 ' + moves.length + ' 翻，累计多花 <b>' + spent + ' 翻</b>。下图从左至右为顶部至底部。</p>' +
+    '<div class="review-step"><strong>第 ' + (pos+1) + ' / ' + moves.length + ' 翻</strong><span>实走：翻 ' + step.depth + ' 层</span></div>' +
+    '<p class="small-label">行动前 · 距出餐 ' + step.before + ' 翻</p><div class="diagram">' + renderDiagram(beforeStack) + '</div>' +
+    '<p class="small-label">实走后 · 距出餐 ' + step.after + ' 翻</p><div class="diagram">' + renderDiagram(playedStack) + '</div><p id="diagnosis">' + diagnosis + '</p>' +
+    '<div class="branch"><strong>从同一位置试走最短分支</strong><div class="options">' + buttons + '</div><div class="diagram">' + renderDiagram(trial) + '</div><p>试走后还需 ' + route.length + ' 翻' + (route.length ? '，一条续走顺序为 ' + route.join(' → ') + '。' : '，已达到目标。') + '</p></div>' +
+    '<div class="dialog-actions"><button id="back-step">上一翻</button><button id="forward-step">下一翻</button><button id="end-review">回到本单</button></div>';
+  $("back-step").disabled = pos === 0;
+  $("forward-step").disabled = pos === moves.length - 1;
+  $("back-step").onclick = () => { showReview(pos-1); ($("back-step").disabled ? $("forward-step") : $("back-step")).focus(); };
+  $("forward-step").onclick = () => { showReview(pos+1); ($("forward-step").disabled ? $("back-step") : $("forward-step")).focus(); };
+  $("end-review").onclick = () => $("dialog").close();
+  for (const button of document.querySelectorAll(".alt")) {
+    button.onclick = () => { showReview(pos,Number(button.dataset.depth)); document.querySelector('.alt[aria-pressed="true"]').focus(); };
+  }
+  openDialog();
+}
+$("review").onclick = () => showReview(Math.max(0,moves.length - 1));
 $("replay").onclick = () => {replayPos = 0; showReplay();};
 $("export").onclick = () => {
   const blob = new Blob([JSON.stringify(certificate(order,moves),null,2) + "\n"], {type:"application/json"});

@@ -89,9 +89,30 @@ export function status(order, moves) {
   const stack = moves.reduce(flip, order.initial);
   return {stack, result:stack.every((v,i) => v === i + 1) ? "served" : moves.length >= order.limit ? "late" : "open"};
 }
+// Exactly the graph neighbors in the next lower distance layer.
+export function bestChoices(stack) {
+  validate(stack);
+  const {distance: dist} = table(stack.length);
+  const key = pack(stack), target = dist.get(key) - 1;
+  return neighbors(key, stack.length).flatMap((child,i) => dist.get(child) === target ? [i+1] : []);
+}
+
+export function analyzeLine(initial, moves) {
+  let stack = initial;
+  return moves.map((depth, i) => {
+    const before = distance(stack);
+    const options = bestChoices(stack);
+    stack = flip(stack, depth);
+    const after = distance(stack);
+    // Potential change plus the move cost. The sum telescopes along the line.
+    return {depth, before, after, extra: 1 + after - before, optimalDepths: options,
+      immediateInverse: i > 0 && moves[i-1] === depth};
+  });
+}
+
 export function certificate(order, moves) {
   const optimal = shortest(order.initial);
   const {stack, result} = status(order, moves);
   return {format:"flip-service/1", ticket:order.number, initial:order.initial, budget:order.limit, moves:[...moves],
-    final:stack, result, shortest:optimal, minimum:optimal.length};
+    final:stack, result, shortest:optimal, minimum:optimal.length, strategy:analyzeLine(order.initial, moves)};
 }

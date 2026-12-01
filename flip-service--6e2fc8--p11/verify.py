@@ -35,21 +35,34 @@ def check(doc):
     result="served" if state==goal else "late" if len(doc["moves"])==budget else "open"
     if list(state)!=doc["final"] or result!=doc.get("result"):
         raise ValueError("played line disagrees with reported state")
-    queue=deque([(goal,0)])
-    seen={goal}
+    queue=deque([goal])
+    distances={goal: 0}
     while queue:
-        state,d=queue.popleft()
-        if state==start: break
+        state=queue.popleft()
         for k in range(1,size+1):
             nxt=apply(state,k)
-            if nxt not in seen:
-                seen.add(nxt)
-                queue.append((nxt,d+1))
+            if nxt not in distances:
+                distances[nxt] = distances[state]+1
+                queue.append(nxt)
+    d=distances[start]
     if type(doc.get("minimum")) is not int or doc["minimum"]!=d or len(doc["shortest"])!=d:
         raise ValueError("minimum length does not match BFS")
     state=start
     for step in doc["shortest"]: state=apply(state,step)
     if state!=goal: raise ValueError("shortest line did not reach the target")
+    if "strategy" in doc:
+        state=start
+        expected=[]
+        for i, step in enumerate(doc["moves"]):
+            options=[k for k in range(1,size+1) if distances[apply(state,k)]<distances[state]]
+            nxt=apply(state,step)
+            expected.append(dict(depth=step,before=distances[state],after=distances[nxt],
+                extra=1+distances[nxt]-distances[state],optimalDepths=options,
+                immediateInverse=(i>0 and doc["moves"][i-1]==step)))
+            state=nxt
+        # JSON has distinct booleans and integers, despite Python's True == 1.
+        if json.dumps(expected,sort_keys=True)!=json.dumps(doc["strategy"],sort_keys=True):
+            raise ValueError("strategy trace disagrees with independent graph")
     return f"Ticket {doc['ticket']}: {result}, {len(doc['moves'])}/{budget} spent, shortest {d}."
 
 if __name__=="__main__":

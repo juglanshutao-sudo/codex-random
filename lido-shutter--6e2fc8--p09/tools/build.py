@@ -91,10 +91,14 @@ def add_sheet(c, plate=None, scene=None):
         # Four independent gauges sit close to the actual artwork corners.
         for y in (TOP-8,TOP+HEIGHT+3):
             for x_start in (0, W-128):
+                c.setFillColor('black')
+                c.rect((LEFT+x_start*SLOT/STRIP)*mm,A4[1]-(y+4)*mm,24*mm,4*mm,fill=1,stroke=0)
                 for x in range(x_start,x_start+128,STRIP):
                     group=(x-x_start)//32
                     exposed_phase=(x//STRIP)%PHASES
-                    c.setFillColor('white' if group==exposed_phase else 'black')
+                    if group!=exposed_phase:
+                        continue
+                    c.setFillColor('white')
                     c.rect((LEFT+x*SLOT/STRIP)*mm,A4[1]-(y+4)*mm,SLOT*mm,4*mm,fill=1,stroke=0)
     else:
         page(c,'04    /    TRANSPARENT OVERLAY','The common shutter',[
