@@ -155,6 +155,21 @@
     "path": "block-atlas--d87c50--p06"
   },
   {
+    "title": "Brickbill",
+    "summary": "解析多文件子模型实例、颜色继承、重复实例的数量与装配路径",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "brickbill--fe49a5ab--p08/project.json",
+    "source_sha256": "039584f729be4c2d94949a0eb68004785fcffb558f7ad14a022e0a27cb0e72c7",
+    "project_id": "20261201-fe49a5ab-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/star-destroyer.csv",
+    "run": "python -B brickbill.py examples/10030-1.mpd --catalog examples/10030-parts.txt --trace 4274.dat --trace-limit 3",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "brickbill--fe49a5ab--p08"
+  },
+  {
     "title": "Button Escrow · 纽扣寄售桌",
     "summary": "共享报价池、过牌累积、不同可兑现颜色和对手有限储备",
     "category": "B",
@@ -242,6 +257,21 @@
     "run": "python run.py --no-plot",
     "batch_id": "20261201-1cb6b284",
     "path": "calibration-terraces--1cb6--p01"
+  },
+  {
+    "title": "Calibridge",
+    "summary": "保序回归、分箱与恒等预测在分布变化下的独立留出实验",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "calibridge--fe49a5ab--p02/project.json",
+    "source_sha256": "73d335bd0b1105d8c52ce61fbdaa25a647df9e0c9ed74910e4f32fc266d70c5c",
+    "project_id": "20261201-fe49a5ab-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/decomposition.png",
+    "run": "python -B calibridge.py run --out results",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "calibridge--fe49a5ab--p02"
   },
   {
     "title": "卷页编目",
@@ -581,6 +611,21 @@
     "path": "cue-measure--8fd9--p05"
   },
   {
+    "title": "CuePair",
+    "summary": "按时间证据以单调动态规划对齐不同拆句，允许多对一、一对多或缺句，保留疑难组",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "cuepair--fe49a5ab--p05/project.json",
+    "source_sha256": "96bc7d85cddc7e9d92ee5d42e7b9fb5bf855030dfac80207afc465a9d0678d8b",
+    "project_id": "20261201-fe49a5ab-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "examples/porch-transcript.txt",
+    "run": "python -B cuepair.py align examples/en.srt examples/zh.srt -o porch.json",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "cuepair--fe49a5ab--p05"
+  },
+  {
     "title": "过门指挥台",
     "summary": "局部退出栅格和弱起时长决定入口，弱起前可替换、之后锁定",
     "category": "D",
@@ -825,6 +870,21 @@
     "path": "faultline-duel--8fd9--p10"
   },
   {
+    "title": "Fillfront",
+    "summary": "模拟符号 Cholesky 补边与峰值前沿，小图最优次序作对照",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "fillfront--fe49a5ab--p03/project.json",
+    "source_sha256": "666ddf0526a3beec62c065e45bd1bd2a6babe6bcc74bf65a6afd51a3f3274a6c",
+    "project_id": "20261201-fe49a5ab-P03",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "evidence/numeric-cancellation.json",
+    "run": "python -B fillfront.py demo",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "fillfront--fe49a5ab--p03"
+  },
+  {
     "title": "Filter Folio",
     "summary": "在标定的线性滤镜透过矩阵和色域内逐像素解受约束的双图编码并输出残差",
     "category": "D",
@@ -837,6 +897,21 @@
     "run": "python folio.py render examples/tide my-tide-proofs",
     "batch_id": "20261202-a83f6b",
     "path": "filter-folio--a83f6b--p11"
+  },
+  {
+    "title": "Finiteglass",
+    "summary": "可达状态划分最小化及乘积自动机 BFS 生成最短区分词，支持部分转移",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "finiteglass--fe49a5ab--p16/project.json",
+    "source_sha256": "44a58fc9aacd7ee5c4adf9937e24095fe42f12b51885e93a0df865695188d554",
+    "project_id": "20261201-fe49a5ab-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/difference.json",
+    "run": "python -B finiteglass.py minimize examples/json-number.json",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "finiteglass--fe49a5ab--p16"
   },
   {
     "title": "浮墨 · Float Ink",
@@ -1000,6 +1075,21 @@
     "run": "python reliquary.py samples/lantern-shoal.apng my-stills",
     "batch_id": "20261201-d87c50",
     "path": "frame-reliquary--d87c50--p05"
+  },
+  {
+    "title": "Fretwalk",
+    "summary": "从调弦与品距生成可选音位，以换把、跨弦和伸展代价解多阶段路径",
+    "category": "D",
+    "status": "独立复验通过",
+    "source": "fretwalk--fe49a5ab--p11/project.json",
+    "source_sha256": "d4f3974857a6275cba9ef1457f7ee193abe92d65518ebe82457290a5f154a36c",
+    "project_id": "20261201-fe49a5ab-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/frere-jacques.musicxml",
+    "run": "python -B fretwalk.py examples/frere-jacques.mel --routes 1",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "fretwalk--fe49a5ab--p11"
   },
   {
     "title": "薄膜余纹 · Fringe Wash",
@@ -1202,6 +1292,21 @@
     "run": "python3 waveform.py evidence/reconvergent.vcd --signals out_t out_i --between 14 16",
     "batch_id": "20261202-a9f31e",
     "path": "hazard-relay--a9f31e--p14"
+  },
+  {
+    "title": "HDU Atlas",
+    "summary": "以 2880 字节边界遍历 HDU，解析 image 数值缩放、缺失值和二维 cutout",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "hduatlas--fe49a5ab--p07/project.json",
+    "source_sha256": "63638b2b19c08f9fa12f4e67b6c8ba72695c79e327dec765d4c1036189a11fcb",
+    "project_id": "20261201-fe49a5ab-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/aperture-stamp.fits",
+    "run": "python -B hduatlas.py cutout samples/kplr008644288-2009131105131_llc.fits APERTURE 4 3 7 5",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "hduatlas--fe49a5ab--p07"
   },
   {
     "title": "Hex Strata · 固件档案地址核对",
@@ -1558,6 +1663,21 @@
     "run": "python -m http.server 3000",
     "batch_id": "20261201-1cb6b284",
     "path": "lantern-nono--1cb6--p09"
+  },
+  {
+    "title": "Lantern Parity",
+    "summary": "GF(2) 状态变换、可达性和解见证，分章目标与自由种子",
+    "category": "B",
+    "status": "独立复验通过",
+    "source": "lantern-parity--fe49a5ab--p15/project.json",
+    "source_sha256": "71867ad24f73d872b69d0c4ea238fc90d01a9f1b7f59e954b58911bd83138489",
+    "project_id": "20261201-fe49a5ab-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3045 --bind 127.0.0.1",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "lantern-parity--fe49a5ab--p15"
   },
   {
     "title": "末班调度 · Last Switch",
@@ -2842,6 +2962,21 @@
     "path": "relay-hex--a83f6b--p10"
   },
   {
+    "title": "Relevance Desk",
+    "summary": "语料拟合 TF-IDF 与 Rocchio 反馈，保留标签、排名变化和原文证据",
+    "category": "E",
+    "status": "独立复验通过",
+    "source": "relevance-desk--fe49a5ab--p13/project.json",
+    "source_sha256": "c7134a2ede4828a94837bb8a0629e806d490c102c9ecd2eaa62ca479dc333576",
+    "project_id": "20261201-fe49a5ab-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/revision-comparison.txt",
+    "run": "python -B desk.py new creek.sqlite examples/records.csv bank",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "relevance-desk--fe49a5ab--p13"
+  },
+  {
     "title": "Rendezvous Rings",
     "summary": "",
     "category": "基础系统研究",
@@ -2849,6 +2984,21 @@
     "source": "rendezvous-rings--993475da--p02/project.json",
     "source_sha256": "666830614f941466d3e7312cdc3d3249394e345681edb46a615cfe7a88c000b9",
     "path": "rendezvous-rings--993475da--p02"
+  },
+  {
+    "title": "Replygrove",
+    "summary": "用 Message-ID、References 和 In-Reply-To 构造显式缺失节点的会话森林并处理环和重复",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "replygrove--fe49a5ab--p12/project.json",
+    "source_sha256": "5580c4ddea0795dd58aa013c4e3027be46c9ddd64aca87cc3c8e62c2332833da",
+    "project_id": "20261201-fe49a5ab-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/ancestry.txt",
+    "run": "python -B replygrove.py examples/field-notes.mbox",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "replygrove--fe49a5ab--p12"
   },
   {
     "title": "热阻账本",
@@ -3114,6 +3264,21 @@
     "run": "python -B almanac.py examples/cairns-20261201.zip 2026-12-04 2026-12-25",
     "batch_id": "20261201-f33702",
     "path": "service-almanac--f33702--p06"
+  },
+  {
+    "title": "Servicefold",
+    "summary": "把有顺序的站点单调配准到 GTFS 线路折线，环线和折返允许经过同一位置多次",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "servicefold--fe49a5ab--p06/project.json",
+    "source_sha256": "518c915fb750b718273e6f85c3284bd09a4d1962bf98cf96e09cceb0c9482bc6",
+    "project_id": "20261201-fe49a5ab-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/full-feed.txt",
+    "run": "python -B servicefold.py audit examples/hairpin fold",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "servicefold--fe49a5ab--p06"
   },
   {
     "title": "Settle Sheet",
@@ -3479,6 +3644,21 @@
     "path": "storage-foresight--2791--p02"
   },
   {
+    "title": "Strata Press",
+    "summary": "沉积、侵蚀和分段断层位移合成可重建的二维剖面",
+    "category": "A",
+    "status": "独立复验通过",
+    "source": "strata-press--fe49a5ab--p10/project.json",
+    "source_sha256": "2a8a9095ab2f55d15152db541d3542df808c89438a00ec2627edec214ba51658",
+    "project_id": "20261201-fe49a5ab-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3040 --bind 127.0.0.1",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "strata-press--fe49a5ab--p10"
+  },
+  {
     "title": "条带复原 · Stripe Salvage",
     "summary": "GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组",
     "category": "G",
@@ -3516,6 +3696,21 @@
     "version": "登记",
     "batch_id": "20261202-52f415bb",
     "path": "suffix-weft--52f415bb--p16"
+  },
+  {
+    "title": "SumLedger",
+    "summary": "顺序、配对与补偿求和对照精确二进有理数真值，区分问题条件数与舍入误差",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "sumledger--fe49a5ab--p01/project.json",
+    "source_sha256": "4aa65770c9b75b9d3ba5e85622eb5a2874036e96549cfde7c20223b810128688",
+    "project_id": "20261201-fe49a5ab-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/nested-trace.txt",
+    "run": "python -B sumledger.py inspect nested",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "sumledger--fe49a5ab--p01"
   },
   {
     "title": "日晷时差 · sun-dial-drift",
@@ -3680,6 +3875,36 @@
     "source": "threadprint/README.md",
     "source_sha256": "8d0be9fc02db0caf5377c0bc3ce24079b8b7e30d53a2ab9c9df1b25045637456",
     "path": "threadprint"
+  },
+  {
+    "title": "Tickcarry",
+    "summary": "对照逐帧取整、按分段重置与保留有理相位三种时钟，分离连续节目和独立素材的参考相位",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "tickcarry--fe49a5ab--p04/project.json",
+    "source_sha256": "c3fabddef05037822691101e9872e5e40f2da4987c76529b86f9b1a832424bde",
+    "project_id": "20261201-fe49a5ab-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/trim.csv",
+    "run": "python -B tickcarry.py study",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "tickcarry--fe49a5ab--p04"
+  },
+  {
+    "title": "Tidal Council",
+    "summary": "调度水位和栖地容量，权衡不同鸟群需求，逐轮揭示潮情",
+    "category": "B",
+    "status": "独立复验通过",
+    "source": "tidal-council--fe49a5ab--p09/project.json",
+    "source_sha256": "64b9745f12932aaadb1e25fbeb25371462da664f5c1607a5f419c797a71beba0",
+    "project_id": "20261201-fe49a5ab-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3039 --bind 127.0.0.1",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "tidal-council--fe49a5ab--p09"
   },
   {
     "title": "潮汐版画室 · Tide Press",
@@ -4011,6 +4236,21 @@
     "project_id": "20261201-33bd978d-P11",
     "batch_id": "20261201-33bd978d",
     "path": "watermark-works--33bd978d--p11"
+  },
+  {
+    "title": "Wavecue",
+    "summary": "搜索边界波形相似度并导出帧精确循环、交叉淡化和账单",
+    "category": "D",
+    "status": "独立复验通过",
+    "source": "wavecue--fe49a5ab--p14/project.json",
+    "source_sha256": "4941f3b5f069eb9d11f797d58a4a08de55ba74b35d0b694789ba98f63d0eefc0",
+    "project_id": "20261201-fe49a5ab-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/audition.wav",
+    "run": "python -B wavecue.py info examples/flute-g6.wav",
+    "batch_id": "20261201-fe49a5ab",
+    "path": "wavecue--fe49a5ab--p14"
   },
   {
     "title": "鲸跃机 · Whale Lift",
