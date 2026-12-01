@@ -1,11 +1,12 @@
 """Uniform tensioned-beam forward models and pinned inverse. SI units throughout."""
 import argparse
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 import json
 import math
 
 import numpy as np
 from scipy.linalg import eigh
-from scipy.optimize import linprog
 
 
 def properties(diameter):
@@ -80,69 +81,112 @@ def fem_frequencies(length, mu, tension, rigidity, elements, support):
     return np.sqrt(eigenvalues) / (2 * np.pi)
 
 
-def bounded_parameters(length, mu, modes, hz, relative_bound):
-    """Extrema of nonnegative T and EI consistent with bounded multiplicative errors.
+def observations(length, mu, modes, hz):
+    """Convert supplied decimal measurements into exact (n², transformed force) pairs."""
+    length, mu = Fraction(str(length)), Fraction(str(mu))
+    if length <= 0 or mu <= 0:
+        raise ValueError('length and mass per unit length must be positive')
+    if len(hz) != len(modes) or len(modes) < 2 or len(set(modes)) != len(modes):
+        raise ValueError('supply at least two distinct mode/frequency pairs')
+    points = []
+    for mode, frequency in zip(modes, hz):
+        if int(mode) != mode or mode < 1:
+            raise ValueError('mode indices must be positive integers')
+        frequency = Fraction(str(frequency))
+        if frequency <= 0:
+            raise ValueError('frequencies must be positive')
+        points.append((int(mode)**2, 4 * mu * (length * frequency / int(mode))**2))
+    return sorted(points)
 
-    Inputs have already passed fit() validation. Calibrated L and mu are assumed.
-    Boundary values are included to distinguish unresolved stiffness from exclusion.
-    """
-    if not 0 <= relative_bound < 1:
+
+def decimal_fit(points):
+    """Least squares on rational inputs; only the final frequency residual is rounded."""
+    count = len(points)
+    sx = sum(x for x, _ in points)
+    sy = sum(y for _, y in points)
+    sxx = sum(x*x for x, _ in points)
+    sxy = sum(x*y for x, y in points)
+    slope = (count*sxy - sx*sy) / (count*sxx - sx*sx)
+    tension = (sy - slope*sx) / count
+    ratios = [(tension + slope*x) / y for x, y in points]
+    # |sqrt(r)-1| = |r-1|/(sqrt(r)+1), retaining tiny nonzero residuals.
+    residual = (max(float(abs(r-1)) / (math.sqrt(r)+1) for r in ratios)
+                if min(ratios) >= 0 else None)
+    return tension, slope, residual
+
+
+def parameter_intervals(length, points, error):
+    if not 0 <= error < 1:
         raise ValueError('relative frequency error bound must be in [0, 1)')
-    indices = np.asarray(modes, dtype=float)
-    y = 4 * mu * length**2 * (np.asarray(hz) / indices)**2
-    # Normalize y and n² to keep both columns near unit scale in the LP.
-    scale_y = np.max(y)
-    scale_x = np.max(indices**2)
-    X = np.column_stack((np.ones(len(indices)), indices**2 / scale_x))
-    upper = y / scale_y / (1 - relative_bound)**2
-    lower = y / scale_y / (1 + relative_bound)**2
-    A = np.vstack((X, -X))
-    b = np.concatenate((upper, -lower))
-    bounds = {}
-    for key, axis, scale in [('tension_N', [1, 0], scale_y),
-                             ('rigidity_N_m2', [0, 1], scale_y * length**2 / (np.pi**2 * scale_x))]:
-        extrema = []
-        for sign in (1, -1):
-            sol = linprog(sign * np.array(axis), A_ub=A, b_ub=b, method='highs',
-                          options={'primal_feasibility_tolerance': 1e-9,
-                                   'dual_feasibility_tolerance': 1e-9})
-            if sol.status == 2:
-                return {'status': 'no_nonnegative_solution', 'relative_hz_bound': relative_bound}
-            if not sol.success:
-                raise ValueError('could not resolve bounded-error parameter intervals')
-            extrema.append(float(max(0., sol.fun * sign * scale)))
-        bounds[key] = extrema
-    return {'status': 'feasible', 'relative_hz_bound': relative_bound, **bounds,
-            'zero_rigidity_possible': bounds['rigidity_N_m2'][0] == 0.0}
+    bands = [(x, y/(1+error)**2, y/(1-error)**2) for x,y in points]
+    # For T >= 0, the line's slope cannot exceed any upper bound divided by x.
+    slope_low = Fraction(0)
+    slope_high = min(high / x for x, _, high in bands)
+    for i, (left_x, left_low, left_high) in enumerate(bands):
+        for right_x, right_low, right_high in bands[i+1:]:
+            width = right_x - left_x
+            slope_low = max(slope_low, (right_low - left_high) / width)
+            slope_high = min(slope_high, (right_high - left_low) / width)
+    output = {'relative_hz_bound': float(error), 'relative_hz_bound_exact': str(error)}
+    if slope_low > slope_high:
+        return {**output, 'status': 'no_nonnegative_solution'}
+    # At increasing slope both admissible intercept envelopes are nonincreasing.
+    t_low = max(Fraction(0), max(low - slope_high*x for x, low, _ in bands))
+    t_high = min(high - slope_low*x for x, _, high in bands)
+    pi2_ei = [slope_low * length**2, slope_high * length**2]
+    return {**output, 'status': 'feasible',
+            'tension_N': [float(t_low), float(t_high)],
+            'rigidity_N_m2': [float(v) / math.pi**2 for v in pi2_ei],
+            'zero_rigidity_possible': slope_low == 0,
+            'exact_bounds': {'tension_N': [str(t_low), str(t_high)],
+                             'pi_squared_times_rigidity_N_m2': [str(v) for v in pi2_ei]}}
+
+
+def bounded_parameters(length, mu, modes, hz, relative_bound):
+    """Exact feasibility and marginal bounds for decimal input measurements.
+
+    Pass strings/Decimals to retain instrument text. A floating input supplies
+    only the digits in its decimal string representation.
+    """
+    points = observations(length, mu, modes, hz)
+    return parameter_intervals(Fraction(str(length)), points, Fraction(str(relative_bound)))
+
+
+def decimal_input(text):
+    try:
+        value = Decimal(text)
+        if not value.is_finite():
+            raise ValueError
+        return Fraction(value)
+    except (ValueError, InvalidOperation) as exc:
+        raise argparse.ArgumentTypeError('expected a finite decimal number') from exc
 
 
 def main():
     parser = argparse.ArgumentParser(description='Estimate tension and flexural rigidity of a pinned uniform beam.')
-    parser.add_argument('--length', type=float, required=True, help='free span, metres')
-    parser.add_argument('--mu', type=float, required=True, help='linear density, kg/m')
+    parser.add_argument('--length', type=decimal_input, required=True, help='free span, metres')
+    parser.add_argument('--mu', type=decimal_input, required=True, help='linear density, kg/m')
     parser.add_argument('--modes', type=int, nargs='+', required=True)
-    parser.add_argument('--hz', type=float, nargs='+', required=True)
-    parser.add_argument('--relative-hz-bound', type=float, metavar='FRACTION',
+    parser.add_argument('--hz', type=decimal_input, nargs='+', required=True)
+    parser.add_argument('--relative-hz-bound', type=decimal_input, metavar='FRACTION',
                         help='optional maximum relative error per frequency, e.g. 0.005')
     args = parser.parse_args()
     try:
-        with np.errstate(over='raise', invalid='raise', divide='raise'):
-            t, d, residual = fit(args.length, args.mu, args.modes, args.hz)
-            intervals = (bounded_parameters(args.length, args.mu, args.modes, args.hz,
-                                            args.relative_hz_bound)
-                         if args.relative_hz_bound is not None else None)
-    except (ValueError, FloatingPointError, OverflowError) as exc:
+        points = observations(args.length, args.mu, args.modes, args.hz)
+        tension, slope, residual = decimal_fit(points)
+        bad = [name for name, condition in [('tension_N', tension <= 0),
+                                            ('rigidity_N_m2', slope < 0)] if condition]
+        answer = dict(tension_N=float(tension), rigidity_N_m2=float(slope * args.length**2)/math.pi**2,
+                      nonphysical=bool(bad), inadmissible_parameters=bad,
+                      max_relative_frequency_residual=residual,
+                      residual_has_redundancy=len(points) > 2)
+        if args.relative_hz_bound is not None:
+            answer['bounded_error_intervals'] = parameter_intervals(args.length, points, args.relative_hz_bound)
+        if points[0][0] == 1:
+            answer['string_tension_N'] = float(points[0][1])
+        print(json.dumps(answer, indent=2, allow_nan=False))
+    except (ValueError, OverflowError) as exc:
         parser.error(str(exc))
-    answer = dict(tension_N=t, rigidity_N_m2=d, nonphysical=bool(t <= 0 or d < 0),
-                  max_relative_frequency_residual=residual,
-                  residual_has_redundancy=len(args.modes) > 2)
-    answer['inadmissible_parameters'] = ([name for name, bad in
-        [('tension_N', t <= 0), ('rigidity_N_m2', d < 0)] if bad])
-    if intervals is not None:
-        answer['bounded_error_intervals'] = intervals
-    if 1 in args.modes:
-        answer['string_tension_N'] = 4 * args.mu * args.length**2 * args.hz[args.modes.index(1)]**2
-    print(json.dumps(answer, indent=2, allow_nan=False))
 
 
 if __name__ == '__main__':
