@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P08",
+  "slot": "P08",
+  "name": "家谱证据链",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-2791e7e3/P08/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 168,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "整理 GEDCOM 的家史研究者",
+  "main_user_action": "从两个人的记录查带出处的亲缘路径并检查家庭指针",
+  "core_mechanism": "解析层级及家族双向指针，以亲子或配偶有类型边枚举最短关系链，保留行号和收养限定",
+  "inputs_outputs": "GEDCOM 与个体 ID→可复核链、关系类型及不一致诊断",
+  "distinct_from_related_projects": [
+    "已登记的时间和档案对照不解释亲缘关系"
+  ],
+  "project_path": "kinship-trail--2791--p08",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.758782+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "多父母与收养、循环和多条等长路径",
+  "validation": "公开示例和自建复杂家系逐边核对"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P05",
+  "slot": "P05",
+  "name": "暗房试条账",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-2791e7e3/P05/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 165,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "手工放大摄影师",
+  "main_user_action": "规划遮纸动作并核算实际各区受光",
+  "core_mechanism": "几何挡位量化到秒表刻度，以真实遮盖序列积分纸区剂量",
+  "inputs_outputs": "挡距和动作→打印操作卡、实际秒数与差异",
+  "distinct_from_related_projects": [
+    "Afterimage Darkroom 模拟成像；此处审计真实遮盖动作"
+  ],
+  "project_path": "stopstrip-ledger--2791--p05",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.758180+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "离散时间舍入、盖错纸区",
+  "validation": "按 ILFORD 已知顺序核算、重开记录和打印"
+}

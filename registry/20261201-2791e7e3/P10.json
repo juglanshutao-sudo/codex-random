@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P10",
+  "slot": "P10",
+  "name": "冰湖测线",
+  "category": "B",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-2791e7e3/P10/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 170,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "纸笔策略玩家",
+  "main_user_action": "沿薄冰测线打取样点，回收队伍",
+  "core_mechanism": "一次性冰边消耗、返程补给和带奖赏的绕路选择，离线回放",
+  "inputs_outputs": "有种子地图与命令→回营分数、可复查记录",
+  "distinct_from_related_projects": [
+    "既有海图或调车游戏没有消耗路线的返程风险"
+  ],
+  "project_path": "floe-survey--2791--p10",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.759349+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "保证有解、分数与不可返回结局",
+  "validation": "可解证书、失败/通关与再玩"
+}

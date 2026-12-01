@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P03",
+  "slot": "P03",
+  "name": "归并账本",
+  "category": "G",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-2791e7e3/P03/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 163,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "存储系统研究者",
+  "main_user_action": "输入段长比较多路归并计划",
+  "core_mechanism": "精确枚举与广义最短优先、顺序策略比较写放大与最大深度",
+  "inputs_outputs": "段长→归并树、实际写字节和帕累托对比",
+  "distinct_from_related_projects": [
+    "quill-sort 实作外排序；本项目研究已知段长上的最优合并树和深度约束，提供穷举证书"
+  ],
+  "project_path": "run-merge-atlas--2791--p03",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.757967+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "不整齐扇入、深度和写量不可混同",
+  "validation": "穷举和磁盘归并字节核算"
+}

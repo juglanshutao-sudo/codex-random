@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P16",
+  "slot": "P16",
+  "name": "柱镜校样台",
+  "category": "D",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-2791e7e3/P16/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 176,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "柱镜印刷创作者",
+  "main_user_action": "校准栅距并将多帧图像交错成可实尺寸印刷的样条",
+  "core_mechanism": "亚像素栅距与相位驱动的列采样，分离视角重读校验",
+  "inputs_outputs": "图像帧、DPI/LPI/相位→栅距测试条、交错 PNG、预检",
+  "distinct_from_related_projects": [
+    "Spindle Atlas 以转盘和狭缝形成运动；此处是柱镜下的视角分离"
+  ],
+  "project_path": "lenticular-proof--2791--p16",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.760217+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "非整数周期与反向、输出长度物理单位",
+  "validation": "解析列图样、输出回读与相位敏感性；不宣称实物验证"
+}

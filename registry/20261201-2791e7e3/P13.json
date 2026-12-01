@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P13",
+  "slot": "P13",
+  "name": "舍入显微镜",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-2791e7e3/P13/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 173,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "数值系统学习者",
+  "main_user_action": "在微型浮点格式中对照不同舍入方式，追踪算术的相邻候选与误差",
+  "core_mechanism": "精确有理中间数、由整数舍入生成 FP8 位型，对次正规/溢出/中点给出证书",
+  "inputs_outputs": "十进制或原始位、操作与舍入模式→编码、解码和邻值",
+  "distinct_from_related_projects": [
+    "已登记的量纲类型与压缩编码不实现浮点舍入语义"
+  ],
+  "project_path": "rounding-microscope--2791--p13",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.759746+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "负零、中点 ties-to-even、次正规进位与溢出",
+  "validation": "全位型与全二元小格式穷举、独立枚举最近可表示值"
+}

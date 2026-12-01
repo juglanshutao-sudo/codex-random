@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P12",
+  "slot": "P12",
+  "name": "关系分解台",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-2791e7e3/P12/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 172,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "数据库设计学习者",
+  "main_user_action": "提交函数依赖和分表方案，核查可保存信息",
+  "core_mechanism": "属性闭包、候选键和多表 tableau chase，区别无损连接与依赖保持并给出证书",
+  "inputs_outputs": "关系模式、依赖和分解→闭包步骤及合并证书",
+  "distinct_from_related_projects": [
+    "Datalog 项目查推导，这里判定关系分解的无损性并评估依赖投影"
+  ],
+  "project_path": "dependency-chase--2791--p12",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.759610+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "投影依赖的间接推导、chase 合并传播",
+  "validation": "经典反例与小关系穷举、证书重放"
+}

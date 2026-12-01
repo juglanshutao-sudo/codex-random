@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P01",
+  "slot": "P01",
+  "name": "Foldback Bench 折返音台",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-2791e7e3/P01/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 161,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "音频研究者",
+  "main_user_action": "试听、测量三种采样率转换",
+  "core_mechanism": "带限窗化核相对线性插值的通带与混叠逐频证伪",
+  "inputs_outputs": "合成波形和速比→频率响应、误差表、WAV",
+  "distinct_from_related_projects": [
+    "Roomtone 计算反射，Echo Lock 估时差；这里评估采样转换"
+  ],
+  "project_path": "foldback-bench--2791--p01",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.757584+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "过渡带定义、边界与相位偏差",
+  "validation": "整比和非整比、稳态音与近奈奎斯特反例"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P06",
+  "slot": "P06",
+  "name": "合唱分谱台",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-2791e7e3/P06/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 166,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "合唱排练者",
+  "main_user_action": "选 MusicXML 谱表、声部生成练习轨",
+  "core_mechanism": "处理声部游标回退和和弦时值，将目标音符写入 SMF",
+  "inputs_outputs": "乐谱→练习 MIDI、排练时间线",
+  "distinct_from_related_projects": [
+    "微分音制谱生成音律，此处抽取已有谱中的演唱线"
+  ],
+  "project_path": "choir-rehearsal--2791--p06",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.758486+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "多声部时间重建、连音与节奏单位",
+  "validation": "独立解码 MIDI 与手算的事件表对照"
+}

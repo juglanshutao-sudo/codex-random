@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P14",
+  "slot": "P14",
+  "name": "分度轮手册",
+  "category": "F",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-2791e7e3/P14/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 174,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "机构学教学者",
+  "main_user_action": "按槽数和主动轮转速生成外啮合槽轮一个周期的动停规律",
+  "core_mechanism": "根据销钉几何计算啮入啮出、从动轴角位移与速度加速度，跨周期保持槽序",
+  "inputs_outputs": "槽数、中心距、转速和时间→解析 CSV、坐标轨迹与动停扇区",
+  "distinct_from_related_projects": [
+    "其他项目的桁架或静矩计算属于静力；这里是间歇分度运动学"
+  ],
+  "project_path": "geneva-motion--2791--p14",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.759938+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "分支连续与端点单侧加速度、量纲",
+  "validation": "每转精确一槽、差分对照与销槽共线检验，无实物宣称"
+}

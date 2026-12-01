@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P11",
+  "slot": "P11",
+  "name": "日迹底片",
+  "category": "A",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-2791e7e3/P11/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 171,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "长曝光影像欣赏者",
+  "main_user_action": "将一季太阳的行迹印成有天气空缺和地平线遮挡的负片",
+  "core_mechanism": "逐时求太阳高度方位投影到固定相机，按每日云隙累积光化密度形成可复现的影像",
+  "inputs_outputs": "经纬度、季节和生成种子→正负片 PNG 与逐日曝光表",
+  "distinct_from_related_projects": [
+    "Sunset Chaser 模拟航线追逐日落；这里生成相机多月曝光艺术品"
+  ],
+  "project_path": "solar-emulsion--2791--p11",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.759507+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "极昼和相机视域、动态范围与光迹连续性",
+  "validation": "春分方位对称、极夜零曝光、版本和种子重现、实际打开作品"
+}

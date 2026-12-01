@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P09",
+  "slot": "P09",
+  "name": "滑架信号",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-2791e7e3/P09/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 169,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "策略解谜玩家",
+  "main_user_action": "转动共轴输送环，在交会位移交有期限的行李",
+  "core_mechanism": "周期错位、有限动作和可证最短解的货物交接",
+  "inputs_outputs": "关卡/动作→胜负、最短解和重放",
+  "distinct_from_related_projects": [
+    "历史铁路调车沿轨道推挽；这里旋转环、转接点周期同步"
+  ],
+  "project_path": "carousel-shift--2791--p09",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.759004+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "搜索状态爆炸、合法解和难度曲线",
+  "validation": "逐关求解与真实完整操作、重放错误"
+}

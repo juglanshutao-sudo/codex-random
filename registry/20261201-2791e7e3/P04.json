@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P04",
+  "slot": "P04",
+  "name": "失温空窗",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-2791e7e3/P04/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 164,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "传感记录研究者",
+  "main_user_action": "遮住轨迹后估计累计超温时长",
+  "core_mechanism": "保持、线性、形状保持分段曲线求交及同观测异真值下界",
+  "inputs_outputs": "可复现热响应与缺测窗→分条件偏差和反例",
+  "distinct_from_related_projects": [
+    "漂移报警研究在线报警；此处估计有缺口的持续时间"
+  ],
+  "project_path": "gap-thermograph--2791--p04",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.758088+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "过阈根、缺测不可辨识",
+  "validation": "解析时长、隐峰反例和完整条件矩阵"
+}

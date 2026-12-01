@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-2791e7e3",
+  "project_id": "20261201-2791e7e3-P15",
+  "slot": "P15",
+  "name": "分轨试音台",
+  "category": "E",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-2791e7e3/P15/1",
+  "transaction_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "attempt_id": "8b2d3b10-da1a-4adf-bc77-090801744561",
+  "claim_sequence": 175,
+  "based_on_coordination_commit": "d44e29b71e6084e37516ba42c080cf70aa53b0b2",
+  "purpose": "多轨声音教学与混音练习者",
+  "main_user_action": "提供孤立示范音训练音色字典，从混合录音估计并导出分轨以供逐轨核听",
+  "core_mechanism": "从示范音谱学习非负字典，分帧非负激活估计和相位掩蔽重建，记录能量与模糊分配",
+  "inputs_outputs": "单声部训练录音和混音 WAV→学习字典、分轨 WAV、误差报告",
+  "distinct_from_related_projects": [
+    "素材拼接合成是在目标下检索声音片段；这里用学习的基谱分解同一时刻的叠音"
+  ],
+  "project_path": "stem-dictionary--2791--p15",
+  "work_branch": "lab/batch-20261201-2791e7e3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:10.760134+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人 V0",
+  "risks": "字典重合不可辨识、相位与边界",
+  "validation": "未见旋律的有真值混音、波形求和、相同音色反例、隔离输入留出评价"
+}
