@@ -111,4 +111,8 @@ def verify(doc):
         raise ValueError("incorrect total bin count")
     if type(doc["volume_and_large_item_bound"]) is not int or doc["volume_and_large_item_bound"] != lower_bound(items, cap):
         raise ValueError("incorrect lower bound")
+    if "exact_optimum" in doc:
+        claimed = doc["exact_optimum"]
+        if type(claimed) is not int or claimed != optimum(items, cap):
+            raise ValueError("incorrect exact optimum")
     return len(loads)

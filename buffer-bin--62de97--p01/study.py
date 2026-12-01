@@ -5,6 +5,7 @@ from pathlib import Path
 from random import Random
 from math import ceil
 from statistics import mean, median
+from analysis import write_analysis
 from packing import certificate, lower_bound, placements, verify
 
 FAMILIES = ("uniform", "complement", "drift")
@@ -68,6 +69,7 @@ def run(directory):
             writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             writer.writerows(records)
+    write_analysis(directory, rows, sample)
     supported = sum(v["mean_saved"] > 0 for v in findings.values()) >= 2
     result = dict(hypothesis_supported_on_test_set=supported, families=findings)
     (directory / "summary.json").write_text(json.dumps(result, indent=2) + "\n")

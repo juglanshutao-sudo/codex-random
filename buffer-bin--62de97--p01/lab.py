@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from analysis import check_complement
 from packing import certificate, optimum, verify
 from study import FAMILIES, run, sample
 
@@ -21,12 +22,23 @@ def main():
     pack.add_argument("--exact", action="store_true", help="include optimum for n ≤ 16")
     check = subs.add_parser("verify", help="check placements and policy against inventory")
     check.add_argument("file", type=Path)
+    proof = subs.add_parser("verify-pairs", help="verify all JSONL optimal partitions against embedded items")
+    proof.add_argument("file", type=Path)
     exp = subs.add_parser("study", help="write 720 trial records plus certificates")
     exp.add_argument("directory", type=Path)
     args = cli.parse_args()
     try:
         if args.action == "study":
             out = run(args.directory)
+        elif args.action == "verify-pairs":
+            count = 0
+            with args.file.open() as f:
+                for line in f:
+                    check_complement(json.loads(line))
+                    count += 1
+            if count == 0:
+                raise ValueError("empty proof file")
+            out = dict(valid=True, verified_partitions=count)
         elif args.action == "verify":
             data = json.loads(args.file.read_text())
             out = dict(valid=True, bins=verify(data))
