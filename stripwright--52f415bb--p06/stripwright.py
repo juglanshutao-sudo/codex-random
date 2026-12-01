@@ -98,6 +98,8 @@ def cli(argv=None):
     edit.add_argument("--window",type=int)
     edit.add_argument("--locked",action=argparse.BooleanOptionalAction,default=None)
     edit.add_argument("--omit",action=argparse.BooleanOptionalAction,default=None)
+    frontier = cmd.add_parser("frontier",help="compare distinct optima across permitted timing windows")
+    frontier.add_argument("project",type=Path)
     for name,description in (("inspect","report every event and proposed change"),("render","create a new print and audio bundle")):
         p = cmd.add_parser(name,help=description)
         p.add_argument("project",type=Path)
@@ -124,6 +126,18 @@ def cli(argv=None):
         validate(d)
         save(a.output,d)
         print(f"Saved revision to {a.output}")
+        return
+    if a.cmd=="frontier":
+        outcomes = []
+        maximum = max((note.get("window",0) for note in d["notes"]),default=0)
+        validate(d)
+        for cap in range(maximum+1):
+            rows = arrange(d,cap)
+            key = (sum(row["final_tick"] is not None for row in rows),
+                   sum((row["delta_tick"] or 0)**2 for row in rows))
+            if not outcomes or (outcomes[-1]["holes"],outcomes[-1]["sse"]) != key:
+                outcomes.append(dict(cap=cap,holes=key[0],sse=key[1]))
+        print(json.dumps(outcomes,indent=2))
         return
     cap = a.cap
     if cap is None:
