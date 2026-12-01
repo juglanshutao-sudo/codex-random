@@ -33,6 +33,7 @@ def audit(folder):
     expected = {(s, o) for s in range(41000, 41016) for o in orders}
     require(set(blocks) == expected, "unexpected seed or order")
     by_cell = defaultdict(list)
+    seed_gains = defaultdict(list)
     changed = 0
     for seed in range(41000, 41016):
         touched = {}
@@ -71,6 +72,7 @@ def audit(folder):
                 require(cu == min(table[cell] for cell in cells), "conservative replay mismatch")
                 require(truth <= cu <= normal, "pointwise bound violated")
                 by_cell[order, tiers[truth]].append((normal - truth, cu - truth))
+                seed_gains[order, tiers[truth], seed].append(normal - cu)
         changed += sum(blocks[seed, orders[0]][k]["conservative"] !=
                        blocks[seed, orders[1]][k]["conservative"] for k in counts)
     with (folder / "summary.csv").open(encoding="utf-8", newline="") as handle:
@@ -84,6 +86,13 @@ def audit(folder):
         expected = {"standard_mae": fmean(standard), "conservative_mae": fmean(cu),
                     "standard_exact": standard.count(0) / len(cu), "conservative_exact": cu.count(0) / len(cu),
                     "gain": fmean(a - b for a, b in pairs)}
+        seed_means = [fmean(seed_gains[row["order"], row["tier"], seed]) for seed in range(41000, 41016)]
+        rng = random.Random(20261201)
+        draws = sorted(fmean(seed_means[int(rng.random() * 16)] for _ in range(16)) for _ in range(2000))
+        for field, quantile in (("ci_low", 0.025), ("ci_high", 0.975)):
+            pos = quantile * (len(draws) - 1)
+            frac = pos % 1
+            expected[field] = (1 - frac) * draws[int(pos)] + frac * draws[math.ceil(pos)]
         for field, value in expected.items():
             require(math.isclose(float(row[field]), value, abs_tol=1e-12), f"{field} mismatch")
     result = json.loads((folder / "results.json").read_text(encoding="utf-8"))
