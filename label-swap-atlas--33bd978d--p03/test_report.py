@@ -1,6 +1,10 @@
 import unittest
 
-from lab import aggregate
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from corpus import witnesses
+from lab import aggregate, benchmark, check
 
 
 class ReportTest(unittest.TestCase):
@@ -13,3 +17,16 @@ class ReportTest(unittest.TestCase):
         summary=aggregate(rows)
         self.assertEqual(summary["remaining_gap_quartiles"], [0.5,1,1.5])
         self.assertEqual(summary["swap_vs_low_degree"], {"wins":1,"ties":1,"losses":1})
+
+
+    def test_audit_rejects_changed_csv(self):
+        with TemporaryDirectory() as directory:
+            out = Path(directory)
+            benchmark(out, witnesses()[:1], repeats=1)
+            score = out / "scores.csv"
+            original = b"one-blocker,witness,forward,first_fit,1,"
+            contents = score.read_bytes()
+            self.assertIn(original, contents)
+            score.write_bytes(contents.replace(original, original[:-2]+b"999,", 1))
+            with self.assertRaisesRegex(AssertionError, "scores.csv differs"):
+                check(out)

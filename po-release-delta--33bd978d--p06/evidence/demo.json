@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "language": "fr",
+    "keys": 6,
+    "translated": 5,
+    "nplurals": 2,
+    "plural_expression": "(n > 1)",
+    "other_format_flags": {}
+  },
+  "candidate": {
+    "language": "fr",
+    "keys": 6,
+    "translated": 5,
+    "nplurals": 2,
+    "plural_expression": "(n > 1)",
+    "other_format_flags": {}
+  },
+  "counts": {
+    "added": 1,
+    "removed": 1,
+    "introduced": 2,
+    "fixed": 1,
+    "inherited": 1,
+    "blocking": 2
+  },
+  "notices": [],
+  "events": [
+    {
+      "state": "inherited",
+      "context": null,
+      "msgid": "%s remaining",
+      "issue": {
+        "code": "format-argument",
+        "slot": 0,
+        "argument": 1,
+        "detail": "string → int:signed"
+      },
+      "blocking": false,
+      "baseline": {
+        "line": 27,
+        "references": []
+      },
+      "candidate": {
+        "line": 27,
+        "references": []
+      },
+      "template": {
+        "line": 23,
+        "references": []
+      }
+    },
+    {
+      "state": "introduced",
+      "context": "menu",
+      "msgid": "Close",
+      "issue": {
+        "code": "fuzzy",
+        "slot": -1,
+        "argument": -1,
+        "detail": ""
+      },
+      "blocking": true,
+      "baseline": {
+        "line": 8,
+        "references": [
+          "menu.c:10"
+        ]
+      },
+      "candidate": {
+        "line": 9,
+        "references": [
+          "menu.c:12"
+        ]
+      },
+      "template": {
+        "line": 5,
+        "references": []
+      }
+    },
+    {
+      "state": "added",
+      "context": null,
+      "msgid": "Open shortcut",
+      "issue": null,
+      "blocking": false,
+      "baseline": null,
+      "candidate": {
+        "line": 30,
+        "references": []
+      },
+      "template": {
+        "line": 26,
+        "references": []
+      }
+    },
+    {
+      "state": "fixed",
+      "context": null,
+      "msgid": "Print ticket",
+      "issue": {
+        "code": "fuzzy",
+        "slot": -1,
+        "argument": -1,
+        "detail": ""
+      },
+      "blocking": false,
+      "baseline": {
+        "line": 17,
+        "references": []
+      },
+      "candidate": {
+        "line": 17,
+        "references": []
+      },
+      "template": {
+        "line": 13,
+        "references": []
+      }
+    },
+    {
+      "state": "introduced",
+      "context": null,
+      "msgid": "Queue %s: %d task",
+      "issue": {
+        "code": "format-argument",
+        "slot": 1,
+        "argument": 2,
+        "detail": "int:signed → string"
+      },
+      "blocking": true,
+      "baseline": {
+        "line": 21,
+        "references": []
+      },
+      "candidate": {
+        "line": 21,
+        "references": []
+      },
+      "template": {
+        "line": 17,
+        "references": []
+      }
+    },
+    {
+      "state": "removed",
+      "context": null,
+      "msgid": "Retired shortcut",
+      "issue": null,
+      "blocking": false,
+      "baseline": {
+        "line": 30,
+        "references": []
+      },
+      "candidate": null,
+      "template": null
+    }
+  ]
+}

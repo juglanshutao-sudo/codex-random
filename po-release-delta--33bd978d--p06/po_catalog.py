@@ -117,6 +117,8 @@ def parse(text, name='<catalog>', template=False):
             current = key
             fields[key] = quoted(literal)
         finish()
+        if header is None and not entries:
+            raise ValueError("no catalog header or active entries")
         metadata = {}
         for line in (header or '').splitlines():
             key, sep, value = line.partition(':')
