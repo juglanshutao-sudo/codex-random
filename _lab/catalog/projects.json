@@ -18,6 +18,46 @@
     "path": "apex-line"
   },
   {
+    "title": "Calendar Fold",
+    "summary": "用时区规则进行双向映射、区间扫描和确定实例导出",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "calendar-fold--a93e6c--p06/project.json",
+    "source_sha256": "e3aa62f55a9560872d674aec51d4bf607c282f4bd30c714b8977188d1f99e4a3",
+    "project_id": "20261201-a93e6c-P06",
+    "version": "V1",
+    "demo": "evidence/stages.md",
+    "batch_id": "20261201-a93e6c",
+    "path": "calendar-fold--a93e6c--p06"
+  },
+  {
+    "title": "Cellar Heat",
+    "summary": "与连续解析解独立对照的有限体积热传导和单热容近似",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "cellar-heat--a93e6c--p02/project.json",
+    "source_sha256": "ba29a03a8bf06ade423e19e32940dc435183f5948c9c171b68c28f041054bdde",
+    "project_id": "20261201-a93e6c-P02",
+    "version": "V1",
+    "review": "docs/reviews/sources-v1.md",
+    "demo": "evidence/wall-response.png",
+    "batch_id": "20261201-a93e6c",
+    "path": "cellar-heat--a93e6c--p02"
+  },
+  {
+    "title": "CF Lens",
+    "summary": "按CF约定在存储域判断缺失/有效范围，再应用缩放偏移",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "cf-lens--a93e6c--p08/project.json",
+    "source_sha256": "c0c82eeee073fa8c71f9b4cf261e2bce1f419774bbc2592f5611b3790b00823a",
+    "project_id": "20261201-a93e6c-P08",
+    "version": "V1",
+    "demo": "evidence/v1-acceptance.txt",
+    "batch_id": "20261201-a93e6c",
+    "path": "cf-lens--a93e6c--p08"
+  },
+  {
     "title": "鸣砂实验台",
     "summary": "在虚拟金属板上撒一把砂，改变驱动频率，看 18,500 颗砂粒聚成克拉尼图形。整个实验都装在一个 HTML 文件里。",
     "category": "历史",
@@ -52,6 +92,18 @@
     "source": "cutback-room/README.md",
     "source_sha256": "b27f4788e26d65b3935c5a2812242faae957b8b0e9901eb1e2e4f1e585306718",
     "path": "cutback-room"
+  },
+  {
+    "title": "Deadline Glass",
+    "summary": "独立事件队列模拟抢占式EDF和固定优先级",
+    "category": "F",
+    "status": "已登记，研发中",
+    "source": "deadline-glass--a93e6c--p14/project.json",
+    "source_sha256": "268a56515cf146cf5ba9dd845a4b08b6268a4e806c47fc9c659c9301100ee739",
+    "project_id": "20261201-a93e6c-P14",
+    "version": "登记",
+    "batch_id": "20261201-a93e6c",
+    "path": "deadline-glass--a93e6c--p14"
   },
   {
     "title": "分水岭图志 · Divide Atlas",
@@ -159,6 +211,31 @@
     "path": "fringe-wash--c1d9afb7--p01"
   },
   {
+    "title": "Glaze Balance",
+    "summary": "按干粉或灼烧基准折算氧化物克数，求摩尔数与所选熔剂归一化式，追溯各原料对差异的贡献",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "glaze-balance--a93e6c--p05/project.json",
+    "source_sha256": "b0170b0ccd1b8da573f4e253af9f99f7de57e33fcdffc3952db9f5d418d234fe",
+    "project_id": "20261201-a93e6c-P05",
+    "version": "V1",
+    "demo": "evidence/compare.txt",
+    "batch_id": "20261201-a93e6c",
+    "path": "glaze-balance--a93e6c--p05"
+  },
+  {
+    "title": "Graft Table",
+    "summary": "骰池选取、旋转枝形和网络连通加分",
+    "category": "B",
+    "status": "已登记，研发中",
+    "source": "graft-table--a93e6c--p16/project.json",
+    "source_sha256": "cfba733c8680191295788a6c46f2a60e461dfbb96602bb0371526774a6ae487f",
+    "project_id": "20261201-a93e6c-P16",
+    "version": "登记",
+    "batch_id": "20261201-a93e6c",
+    "path": "graft-table--a93e6c--p16"
+  },
+  {
     "title": "借星 · Flyby",
     "summary": "一颗向前运动的行星，既能把探测器甩得更快，也能让它慢下来。在《借星》中，把入射线移到行星另一侧，再切换参考系，就能看见同一次转弯为什么带来了不同的出站速度。",
     "category": "历史",
@@ -166,6 +243,32 @@
     "source": "gravity-post/README.md",
     "source_sha256": "252e098d1622cc0b7ae3fd260cc96c5f21b981b7447351faa50b3b8d743d7c06",
     "path": "gravity-post"
+  },
+  {
+    "title": "Ink Neighbor",
+    "summary": "训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验",
+    "category": "E",
+    "status": "已登记，研发中",
+    "source": "ink-neighbor--a93e6c--p12/project.json",
+    "source_sha256": "f33349449a52311b0317f8c471010a50d9735860a447202030be0c737d8a3e05",
+    "project_id": "20261201-a93e6c-P12",
+    "version": "登记",
+    "batch_id": "20261201-a93e6c",
+    "path": "ink-neighbor--a93e6c--p12"
+  },
+  {
+    "title": "Interval Forge",
+    "summary": "活动区间扫描与按起点二分的索引基线，独立暴力对账",
+    "category": "G",
+    "status": "独立评审中",
+    "source": "interval-forge--a93e6c--p01/project.json",
+    "source_sha256": "90e04bccfb7a6381a4a882899be6b4e253fbd26b17f7f7233ea45d2b772f8d0e",
+    "project_id": "20261201-a93e6c-P01",
+    "version": "V1",
+    "review": "docs/reviews/sources-v1.md",
+    "demo": "evidence/study.json",
+    "batch_id": "20261201-a93e6c",
+    "path": "interval-forge--a93e6c--p01"
   },
   {
     "title": "梭间 · 纹样反推工作台",
@@ -357,6 +460,20 @@
     "path": "paper-pianola"
   },
   {
+    "title": "Pitch Ledger",
+    "summary": "逐例对照YIN与自相关的谐波与噪声试验",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "pitch-ledger--a93e6c--p04/project.json",
+    "source_sha256": "3d326fbf58749f5b2b1051be01cbba48bbb63863e5367144ccf28ef19f612b7f",
+    "project_id": "20261201-a93e6c-P04",
+    "version": "V1",
+    "review": "docs/reviews/sources-v1.md",
+    "demo": "evidence/reference/report.md",
+    "batch_id": "20261201-a93e6c",
+    "path": "pitch-ledger--a93e6c--p04"
+  },
+  {
     "title": "偏光室 · Polar Room",
     "summary": "透明胶带夹在两张偏振片之间，转动其中一张，原先看不见的颜色就会浮出来。偏光室把这个桌面实验做成了可以编辑的三幅薄膜拼贴。晶簇、银杏和蝶翼的每一块颜色，都来自光穿过当前位置各层薄膜后的计算结果。",
     "category": "历史",
@@ -396,6 +513,20 @@
     "run": "python3 orbit.py replay --witness --out review-orbit",
     "batch_id": "20261201-c1d9afb7",
     "path": "queue-orbit--c1d9afb7--p02"
+  },
+  {
+    "title": "Quorum Dice",
+    "summary": "无放回顺序检验的吸收态概率递推和独立核查",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "quorum-dice--a93e6c--p03/project.json",
+    "source_sha256": "d8d27eb5657918e456356cad15d892f14edfa8011f1f6d90f6906024fdee4834",
+    "project_id": "20261201-a93e6c-P03",
+    "version": "V1",
+    "review": "docs/reviews/sources-v1.md",
+    "demo": "evidence/first-hits.png",
+    "batch_id": "20261201-a93e6c",
+    "path": "quorum-dice--a93e6c--p03"
   },
   {
     "title": "山脊唱片 · Ridgeline Records",
@@ -441,6 +572,18 @@
     "source": "section-room/README.md",
     "source_sha256": "9c085b8a048e83544ae0e73c208e4d05e6ac9729a24a9eb0cb51f0dc825e8257",
     "path": "section-room"
+  },
+  {
+    "title": "Seed Circuit",
+    "summary": "逐粒播种、末粒触发与可消费的收成合约形成回合策略",
+    "category": "B",
+    "status": "已登记，研发中",
+    "source": "seed-circuit--a93e6c--p09/project.json",
+    "source_sha256": "e835d3f6141e4cc9df03a0d082c233fb7971bfd1e84339ca493a60ccd8c409bd",
+    "project_id": "20261201-a93e6c-P09",
+    "version": "登记",
+    "batch_id": "20261201-a93e6c",
+    "path": "seed-circuit--a93e6c--p09"
   },
   {
     "title": "Selvedge 织样室 · 织谱反推台",
@@ -524,6 +667,18 @@
     "path": "shuttle-score"
   },
   {
+    "title": "Sieve Passport",
+    "summary": "累计通过率及对数粒径内插，量程外分位删失",
+    "category": "C",
+    "status": "V1 已验证，待独立评审",
+    "source": "sieve-passport--a93e6c--p07/project.json",
+    "source_sha256": "f62e15110f49a0c624567d6b7de982afd1d37b828cb54f3ddbb02496013afc9e",
+    "project_id": "20261201-a93e6c-P07",
+    "version": "V1",
+    "batch_id": "20261201-a93e6c",
+    "path": "sieve-passport--a93e6c--p07"
+  },
+  {
     "title": "慢波邮局 · Slowpost",
     "summary": "把一张照片变成一段约 115 秒的声音。收件人打开 WAV，便能从音调里还原那张照片。图像、声音和解码都留在浏览器里。",
     "category": "历史",
@@ -563,6 +718,18 @@
     "run": "python3 splicemark.py plan --mode union demo/inputs/boom.wav demo/inputs/room.wav",
     "batch_id": "20261201-c1d9afb7",
     "path": "splicemark-bwf--c1d9afb7--p06"
+  },
+  {
+    "title": "Sprite Quilt",
+    "summary": "透明边界裁剪、消除重复帧、装箱和带偏移还原",
+    "category": "D",
+    "status": "已登记，研发中",
+    "source": "sprite-quilt--a93e6c--p11/project.json",
+    "source_sha256": "2be42ee38c88983711598b115b24b2df20a20ee8690f784c309c2412b8e00f3f",
+    "project_id": "20261201-a93e6c-P11",
+    "version": "登记",
+    "batch_id": "20261201-a93e6c",
+    "path": "sprite-quilt--a93e6c--p11"
   },
   {
     "title": "饱和之后 · Steady Slew",
@@ -640,6 +807,42 @@
     "source": "tidepost/README.md",
     "source_sha256": "b2fd1ff794a61fd3a566d6283608d84a91bcc4b1578d3dc45fc790b2b6f67aec",
     "path": "tidepost"
+  },
+  {
+    "title": "Type Tide",
+    "summary": "字形遮罩、排版运动与逐镜连续时间合成",
+    "category": "A",
+    "status": "已登记，研发中",
+    "source": "type-tide--a93e6c--p15/project.json",
+    "source_sha256": "0b3331f588e4f860603194308e4591776299537e9689b6558d36fe50f0c2b876",
+    "project_id": "20261201-a93e6c-P15",
+    "version": "登记",
+    "batch_id": "20261201-a93e6c",
+    "path": "type-tide--a93e6c--p15"
+  },
+  {
+    "title": "Unit Forge",
+    "summary": "源码位置解析、量纲运算和绝对温度/温差类型语义",
+    "category": "G",
+    "status": "已登记，研发中",
+    "source": "unit-forge--a93e6c--p13/project.json",
+    "source_sha256": "c1d5cc4060be77713fbbc6a4e31237d278344cb4643bc1212fe584d3014f18aa",
+    "project_id": "20261201-a93e6c-P13",
+    "version": "登记",
+    "batch_id": "20261201-a93e6c",
+    "path": "unit-forge--a93e6c--p13"
+  },
+  {
+    "title": "Vein Garden",
+    "summary": "局部竞争的空间殖民分枝，记录生长结构",
+    "category": "A",
+    "status": "已登记，研发中",
+    "source": "vein-garden--a93e6c--p10/project.json",
+    "source_sha256": "7ab96255ca417f9ed9f59a48a987871a3f7d9f9b90d6e6037d46bc8083bea822",
+    "project_id": "20261201-a93e6c-P10",
+    "version": "登记",
+    "batch_id": "20261201-a93e6c",
+    "path": "vein-garden--a93e6c--p10"
   },
   {
     "title": "鲸跃机 · Whale Lift",

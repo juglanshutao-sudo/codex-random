@@ -2,20 +2,48 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
-## 实用独立软件（2）
+## 视觉与交互作品（2）
 
+- [Type Tide](../../type-tide--a93e6c--p15/) · 已登记，研发中。字形遮罩、排版运动与逐镜连续时间合成
+- [Vein Garden](../../vein-garden--a93e6c--p10/) · 已登记，研发中。局部竞争的空间殖民分枝，记录生长结构
+
+## 完整游戏（2）
+
+- [Graft Table](../../graft-table--a93e6c--p16/) · 已登记，研发中。骰池选取、旋转枝形和网络连通加分
+- [Seed Circuit](../../seed-circuit--a93e6c--p09/) · 已登记，研发中。逐粒播种、末粒触发与可消费的收成合约形成回合策略
+
+## 实用独立软件（6）
+
+- [Calendar Fold](../../calendar-fold--a93e6c--p06/) · 独立评审中。用时区规则进行双向映射、区间扫描和确定实例导出 [体验](../../calendar-fold--a93e6c--p06/evidence/stages.md)
+- [CF Lens](../../cf-lens--a93e6c--p08/) · 独立评审中。按CF约定在存储域判断缺失/有效范围，再应用缩放偏移 [体验](../../cf-lens--a93e6c--p08/evidence/v1-acceptance.txt)
 - [馆藏复核 · Folio Sort](../../folio-sort--c1d9afb7--p05/) · 独立审查中。限定 MARCXML 的控制号和 ISBN 联合检索 [体验](../../folio-sort--c1d9afb7--p05/examples/review.json)
+- [Glaze Balance](../../glaze-balance--a93e6c--p05/) · 独立评审中。按干粉或灼烧基准折算氧化物克数，求摩尔数与所选熔剂归一化式，追溯各原料对差异的贡献 [体验](../../glaze-balance--a93e6c--p05/evidence/compare.txt)
+- [Sieve Passport](../../sieve-passport--a93e6c--p07/) · V1 已验证，待独立评审。累计通过率及对数粒径内插，量程外分位删失
 - [同期录音 · Splicemark](../../splicemark-bwf--c1d9afb7--p06/) · 独立审查中。解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道 [体验](../../splicemark-bwf--c1d9afb7--p06/demo/overlap/audition.wav)
 
-## 工程与科研（3）
+## 创作工具（1）
 
+- [Sprite Quilt](../../sprite-quilt--a93e6c--p11/) · 已登记，研发中。透明边界裁剪、消除重复帧、装箱和带偏移还原
+
+## AI 工作流（1）
+
+- [Ink Neighbor](../../ink-neighbor--a93e6c--p12/) · 已登记，研发中。训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验
+
+## 工程与科研（7）
+
+- [Cellar Heat](../../cellar-heat--a93e6c--p02/) · 独立评审中。与连续解析解独立对照的有限体积热传导和单热容近似 [体验](../../cellar-heat--a93e6c--p02/evidence/wall-response.png) [审查](../../cellar-heat--a93e6c--p02/docs/reviews/sources-v1.md)
+- [Deadline Glass](../../deadline-glass--a93e6c--p14/) · 已登记，研发中。独立事件队列模拟抢占式EDF和固定优先级
 - [薄膜余纹 · Fringe Wash](../../fringe-wash--c1d9afb7--p01/) · 独立审查中。空气、透明薄膜和玻璃的相干振幅反射经带宽平均，与非相干强度级数比较 [体验](../../fringe-wash--c1d9afb7--p01/evidence/fringes.png)
+- [Pitch Ledger](../../pitch-ledger--a93e6c--p04/) · 独立评审中。逐例对照YIN与自相关的谐波与噪声试验 [体验](../../pitch-ledger--a93e6c--p04/evidence/reference/report.md) [审查](../../pitch-ledger--a93e6c--p04/docs/reviews/sources-v1.md)
 - [排队的代价 · Queue Orbit](../../queue-orbit--c1d9afb7--p02/) · 独立审查中。带老化的优先队列同 FIFO 比较 [体验](../../queue-orbit--c1d9afb7--p02/evidence/example/dispatch.csv)
+- [Quorum Dice](../../quorum-dice--a93e6c--p03/) · 独立评审中。无放回顺序检验的吸收态概率递推和独立核查 [体验](../../quorum-dice--a93e6c--p03/evidence/first-hits.png) [审查](../../quorum-dice--a93e6c--p03/docs/reviews/sources-v1.md)
 - [饱和之后 · Steady Slew](../../steady-slew--c1d9afb7--p03/) · 独立审查中。含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略 [体验](../../steady-slew--c1d9afb7--p03/evidence/recovery.png)
 
-## 基础系统（1）
+## 基础系统（3）
 
 - [编辑走廊 · Edit Corridor](../../edit-corridor--c1d9afb7--p04/) · 独立审查中。对角带动态规划同完整滚动数组 DP 与小规模独立真值比较 [体验](../../edit-corridor--c1d9afb7--p04/evidence/demo.json)
+- [Interval Forge](../../interval-forge--a93e6c--p01/) · 独立评审中。活动区间扫描与按起点二分的索引基线，独立暴力对账 [体验](../../interval-forge--a93e6c--p01/evidence/study.json) [审查](../../interval-forge--a93e6c--p01/docs/reviews/sources-v1.md)
+- [Unit Forge](../../unit-forge--a93e6c--p13/) · 已登记，研发中。源码位置解析、量纲运算和绝对温度/温差类型语义
 
 ## 历史（63）
 
