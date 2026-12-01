@@ -17,18 +17,26 @@ class Packet:
     clip: str
     frames: int
     fps: F
+    source_in: F | None = None
 
 
 def read_plan(path):
     with Path(path).open(encoding="utf-8", newline="") as stream:
         reader = csv.reader(stream, strict=True)
-        if next(reader, None) != ["clip", "frames", "fps"]:
-            raise ValueError("expected CSV header clip,frames,fps")
+        header = next(reader, None)
+        base = ["clip", "frames", "fps"]
+        if header not in (base, base + ["source_in"]):
+            raise ValueError("expected clip,frames,fps with optional source_in column")
         packets = []
         for row in reader:
             try:
-                clip, length, rate = row
-                p = Packet(clip, int(length), F(rate))
+                if len(row) != len(header):
+                    raise ValueError("wrong number of fields")
+                clip, length, rate = row[:3]
+                source_in = F(row[3]) if len(row) == 4 and row[3] else None
+                if source_in is not None and source_in < 0:
+                    raise ValueError("source_in must be nonnegative")
+                p = Packet(clip, int(length), F(rate), source_in)
                 if not clip.strip() or p.frames < 1 or p.fps <= 0:
                     raise ValueError()
             except (ValueError, ZeroDivisionError) as exc:
@@ -41,8 +49,9 @@ def read_plan(path):
 
 class Phase:
     """Fractional credit before the next emission; 1/2 chooses nearest, ties up."""
-    def __init__(self):
-        self.numerator, self.denominator = 1, 2
+    def __init__(self, source_samples=F(0)):
+        credit = (source_samples + F(1, 2)) % 1
+        self.numerator, self.denominator = credit.as_integer_ratio()
 
     def set_rate(self, duration):
         common = gcd(self.numerator, self.denominator)
@@ -71,12 +80,16 @@ def trace(packets, sample_rate, policy, clock):
     phase = Phase()
     previous = None
     for packet_id, packet in enumerate(packets, 1):
-        new_clip = packet.clip != previous
+        new_clip = packet.clip != previous or packet.source_in is not None
+        source = (packet.source_in or F(0)) * sample_rate
         if clock == "independent" and new_clip:
-            anchor += nearest(elapsed)
-            elapsed = F(0)
-        if policy == "packet_reset" or (policy == "clip_reset" and new_clip):
+            # Map the new rounded source in-point onto the previous output endpoint.
+            anchor += nearest(elapsed) - nearest(source)
+            elapsed = source
+        if policy == "packet_reset":
             phase = Phase()
+        elif policy == "clip_reset" and new_clip:
+            phase = Phase(source)
         step = F(sample_rate) / packet.fps
         phase.set_rate(step)
         for within in range(1, packet.frames + 1):

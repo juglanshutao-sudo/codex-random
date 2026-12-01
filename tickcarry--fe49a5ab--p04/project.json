@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P04",
+  "slot": "P04",
+  "name": "Tickcarry",
+  "path": "tickcarry--fe49a5ab--p04",
+  "owner": "/root/p04",
+  "category": "G/F",
+  "purpose": "量化逐帧取整及片段、包边界重置对音频样本分配的影响",
+  "form": "Python 标准库 CLI",
+  "operations": ["逐帧生成分配表", "比较四种分配与两套时钟", "保留裁剪素材源入点的分数相位"],
+  "mechanism": "整数余数状态机与绝对有理时钟交叉校验",
+  "keywords": ["sampling", "rational time", "quantization", "media editing"],
+  "version": "V3",
+  "status": "retest_pending",
+  "evidence": ["evidence/v0.txt", "evidence/study.csv", "evidence/demo.csv", "evidence/trim.csv", "evidence/tests-v3.txt"]
+}
