@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "消失的细线",
+  "category": "F",
+  "claim_event_id": "20261201-1cb6b284/P02/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 178,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "图像算法研究者",
+  "main_user_action": "比较两种切缝代价并检查反例",
+  "core_mechanism": "同一合成几何场景计算前向和后向切缝，跟踪原像素邻接与细线存活",
+  "inputs_outputs": "已知形状→逐场景量表、见证图",
+  "distinct_from_related_projects": [
+    "已有 Narrowframe 是交互缩图和保护笔，本题比较新邻接代价与细线消失的冲突"
+  ],
+  "project_path": "seam-witness--1cb6--p02",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.702562+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

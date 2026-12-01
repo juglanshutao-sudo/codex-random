@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "双墨灯谜",
+  "category": "B",
+  "claim_event_id": "20261201-1cb6b284/P09/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 185,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "逻辑填格玩家",
+  "main_user_action": "依据双色游程线索推演图样",
+  "core_mechanism": "双色相邻异色无需留白，同色须分隔，行列可行串传播与证据提示，通关解锁灯画",
+  "inputs_outputs": "双色线索、落笔→逻辑关卡、图样与进度",
+  "distinct_from_related_projects": [
+    "同期多格形精确覆盖放置字块；本题按行列游程传播，玩家给单格上色和留白"
+  ],
+  "project_path": "lantern-nono--1cb6--p09",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.703765+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

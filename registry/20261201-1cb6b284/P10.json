@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "name": "风标对航",
+  "category": "B",
+  "claim_event_id": "20261201-1cb6b284/P10/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 186,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "策略游戏玩家",
+  "main_user_action": "秘密选帆令再同时结算",
+  "core_mechanism": "回合制航向和风向限制，两船同时选令、过浮标、抢终线",
+  "inputs_outputs": "命令与种子→航迹、赛事结果",
+  "distinct_from_related_projects": [
+    "盲听群岛用听觉交会定位，本题以风与同步决策竞赛"
+  ],
+  "project_path": "tack-signals--1cb6--p10",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.703954+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

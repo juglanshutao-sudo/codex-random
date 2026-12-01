@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "脚注回航",
+  "category": "C",
+  "claim_event_id": "20261201-1cb6b284/P06/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 182,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "电子书编辑",
+  "main_user_action": "审查书脊文档里的脚注往返",
+  "core_mechanism": "解析 EPUB 包和相对路径，追踪 noteref 和 backlink 到原引用定位断点",
+  "inputs_outputs": "EPUB→带文档与锚点的审校报告",
+  "distinct_from_related_projects": [
+    "分支纸书检查故事可达，本题验证标准 EPUB 跨文档引用及回链"
+  ],
+  "project_path": "note-return--1cb6--p06",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.703304+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

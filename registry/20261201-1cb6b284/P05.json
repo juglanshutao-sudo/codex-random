@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "踏板音符账",
+  "category": "C",
+  "claim_event_id": "20261201-1cb6b284/P05/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 181,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "钢琴 MIDI 转录整理者",
+  "main_user_action": "将琴键按放与延音踏板事件转成可核对尾音",
+  "core_mechanism": "按通道状态机处理 CC64、键松开和重复击键，以时间图关联物理键与踏板释放",
+  "inputs_outputs": "标准 MIDI 文件→键长和踏板延音清单、原事件依据",
+  "distinct_from_related_projects": [
+    "纸带改编不保留踏板释放的响音证据，另批调律改变音高"
+  ],
+  "project_path": "pedal-ledger--1cb6--p05",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.703178+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

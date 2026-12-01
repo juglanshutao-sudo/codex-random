@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "棋钟记谱",
+  "category": "C",
+  "claim_event_id": "20261201-1cb6b284/P07/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 183,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "比赛棋谱整理者",
+  "main_user_action": "还原有逐手时钟批注的耗时",
+  "core_mechanism": "以双方独立的剩余用时序列和 Fischer 增益还原可确定的耗时，对缺测只给跨步区间",
+  "inputs_outputs": "PGN 主线棋钟、时限→逐手与缺测段报告",
+  "distinct_from_related_projects": [
+    "与音轨及视频时间处理不同，重建双方独立增益棋钟"
+  ],
+  "project_path": "clock-scoresheet--1cb6--p07",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.703448+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

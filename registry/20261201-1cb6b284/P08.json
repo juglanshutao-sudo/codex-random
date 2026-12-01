@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "字幕时钟拼接",
+  "category": "C",
+  "claim_event_id": "20261201-1cb6b284/P08/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 184,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "字幕编辑",
+  "main_user_action": "合并流媒体字幕片段",
+  "core_mechanism": "按 WebVTT LOCAL/MPEGTS 映射展开 33 位环绕、去重跨片字幕",
+  "inputs_outputs": "HLS 播放列表及 VTT→单一时间轴 VTT、来源账",
+  "distinct_from_related_projects": [
+    "邻近 EDL 分析记录视频剪辑，本题处理字幕时钟及跨片重复"
+  ],
+  "project_path": "clock-splice--1cb6--p08",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.703638+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

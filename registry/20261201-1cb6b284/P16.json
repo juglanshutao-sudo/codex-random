@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "步道里程桩",
+  "category": "C",
+  "claim_event_id": "20261201-1cb6b284/P16/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 192,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "步道和轨迹制图者",
+  "main_user_action": "从分段路径按沿线距离放桩",
+  "core_mechanism": "球面弧长内插与分段里程，不在断点间虚构道路，正确穿越反经线",
+  "inputs_outputs": "GPX 轨迹与间距→带距离标记的航点与清单",
+  "distinct_from_related_projects": [
+    "多人空闲区间已有在研登记，本题完全更换为地理折线线性参考"
+  ],
+  "project_path": "trail-stations--1cb6--p16",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.705049+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "阶台标定",
+  "category": "F",
+  "claim_event_id": "20261201-1cb6b284/P01/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 177,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "标定实验者",
+  "main_user_action": "比较单调和无约束拟合",
+  "core_mechanism": "逆方差加权 PAVA 与线性插值在平台及漂移条件下配对测试",
+  "inputs_outputs": "重复观测→逐种子 RMSE 和置信区间",
+  "distinct_from_related_projects": [
+    "同期概率校准研究分箱与预测概率；本题是重复仪器读数、异方差加权和物理平台曲线，量化逐点精密度加权效用"
+  ],
+  "project_path": "calibration-terraces--1cb6--p01",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.702228+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

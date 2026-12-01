@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "name": "开关时刻",
+  "category": "F",
+  "claim_event_id": "20261201-1cb6b284/P04/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 180,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "仿真工程师",
+  "main_user_action": "用解析周期检查离散步长",
+  "core_mechanism": "对照网格端点开关和事件定位与重启，比较漏计、相位和用电偏差",
+  "inputs_outputs": "热参数及步长→切换时刻和能耗误差",
+  "distinct_from_related_projects": [
+    "铁路道岔是调度游戏，本题处理混合动力系统数值误差"
+  ],
+  "project_path": "switch-hour--1cb6--p04",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.703051+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

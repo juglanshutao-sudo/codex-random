@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "色带字车",
+  "category": "G",
+  "claim_event_id": "20261201-1cb6b284/P14/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 190,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "历史打印设备和程序语言学习者",
+  "main_user_action": "回放打印字节并核对击针位置",
+  "core_mechanism": "按声明的 ESC/P 子集解释字车、行进、位图列和重复敲击，在点阵纸上保存轨迹",
+  "inputs_outputs": "打印字节流→点阵图、含字节偏移解释轨迹",
+  "distinct_from_related_projects": [
+    "另一批可逆栈机追踪栈操作，本题模拟打印设备的机械坐标及图形字节解释"
+  ],
+  "project_path": "ribbon-carriage--1cb6--p14",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.704581+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}

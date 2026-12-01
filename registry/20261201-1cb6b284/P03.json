@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "碰撞计数台",
+  "category": "G",
+  "claim_event_id": "20261201-1cb6b284/P03/1",
+  "transaction_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "attempt_id": "3cd29eb4-aec0-4938-a713-67c7d508917a",
+  "claim_sequence": 179,
+  "based_on_coordination_commit": "f3cfb2d18e2830d0877c56a00c70ca29b158b18c",
+  "purpose": "数据流算法研究者",
+  "main_user_action": "比较两种频次草图更新策略",
+  "core_mechanism": "在等宽等深同哈希的 Count-Min Sketch 上对照普通加一与仅提升最小值的 conservative update，按频率阶层量化碰撞误差",
+  "inputs_outputs": "已知频数的有序与打乱键流→逐键误差和分布",
+  "distinct_from_related_projects": [
+    "另一批 HLL 推断不同元素数，本题估计每个键的出现次数"
+  ],
+  "project_path": "collision-counter--1cb6--p03",
+  "work_branch": "batch/20261201-1cb6b284",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:09:40.702822+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证"
+}
