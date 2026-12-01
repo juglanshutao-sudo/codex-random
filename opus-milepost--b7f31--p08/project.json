@@ -1,0 +1,16 @@
+{
+  "project_id": "20261201-b7f31-P08",
+  "batch_id": "20261201-b7f31",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "opus-milepost",
+  "category": "C",
+  "purpose": "为 Ogg Opus 音频归档出具逐链可播放样本数与字节边界账单",
+  "mechanism": "重组跨页包，以 libopus 解析编码帧，结合首末 granule 校验逐链 pre-skip 与尾部裁剪",
+  "version": "1.0",
+  "status": "V1 ready for independent review",
+  "commands": {
+    "demo": "python3 milepost.py examples/dialogue.opus",
+    "verify": "python3 -B -m unittest -v"
+  }
+}
