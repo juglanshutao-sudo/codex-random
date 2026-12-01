@@ -52,3 +52,20 @@ class ForwardTests(unittest.TestCase):
                       ([1], [[1]], [[]]), ([1, 1], [[1], [1]], [[1], [1]])):
             with self.assertRaises(ValueError):
                 Model(*model)
+
+    def test_subnormal_input_log(self):
+        model = Model([1], [[1]], [[3, 10**324-3]])
+        for length in (1, 10):
+            seq = [0]*length
+            self.assertLess(abs(forward(model, seq, 'log').logp - decimal_log(model, seq)), 1e-8)
+
+    def test_nearly_certain_input_log(self):
+        model = Model([1], [[1]], [[10**20, 1]])
+        seq = [0]*300
+        ref = decimal_log(model, seq)
+        self.assertLess(abs(forward(model, seq, 'log').logp - ref), 1e-12 * abs(ref))
+
+    def test_reference_precision_for_near_certain_symbol(self):
+        model = Model([1], [[1]], [[10**160, 1]])
+        self.assertEqual(decimal_log(model, [0]*10), 0.0)
+        self.assertLess(abs(decimal_log(model, [0]*10, 420) + 1e-159), 1e-172)

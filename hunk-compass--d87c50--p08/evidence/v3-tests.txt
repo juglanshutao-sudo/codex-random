@@ -1,0 +1,25 @@
+test_changed_context_fails (test_locator.LocatorTests.test_changed_context_fails) ... ok
+test_empty_anchor_cannot_locate (test_locator.LocatorTests.test_empty_anchor_cannot_locate) ... ok
+test_full_context_relocates (test_locator.LocatorTests.test_full_context_relocates) ... ok
+test_overlapping_matches_are_distinct (test_locator.LocatorTests.test_overlapping_matches_are_distinct) ... ok
+test_every_small_binary_line_sequence (test_locator.SearchRegressionTests.test_every_small_binary_line_sequence) ... ok
+test_linear_work_on_long_shared_prefix (test_locator.SearchRegressionTests.test_linear_work_on_long_shared_prefix) ... ok
+test_ambiguity_witness_bounded_without_losing_candidates (test_workflow.WorkflowTests.test_ambiguity_witness_bounded_without_losing_candidates) ... ok
+test_basic_git_diff_headers (test_workflow.WorkflowTests.test_basic_git_diff_headers) ... ok
+test_competing_candidates_even_at_declared_position (test_workflow.WorkflowTests.test_competing_candidates_even_at_declared_position) ... ok
+test_context_free_insertion_is_unanchored (test_workflow.WorkflowTests.test_context_free_insertion_is_unanchored) ... ok
+test_gnu_bare_blank_context (test_workflow.WorkflowTests.test_gnu_bare_blank_context) ... ok
+test_inspect_then_reconstruct_multi_hunk (test_workflow.WorkflowTests.test_inspect_then_reconstruct_multi_hunk) ... ok
+test_late_context_mismatch_blocks_entire_file (test_workflow.WorkflowTests.test_late_context_mismatch_blocks_entire_file) ... ok
+test_missing_final_newlines_and_crlf (test_workflow.WorkflowTests.test_missing_final_newlines_and_crlf) ... ok
+test_new_side_eof_marker_cannot_join_unrelated_suffix (test_workflow.WorkflowTests.test_new_side_eof_marker_cannot_join_unrelated_suffix) ... ok
+test_out_of_order_uniques_and_overlap_block (test_workflow.WorkflowTests.test_out_of_order_uniques_and_overlap_block) ... ok
+test_reject_existing_destinations_and_input_aliases (test_workflow.WorkflowTests.test_reject_existing_destinations_and_input_aliases) ... ok
+test_reject_malformed_counts_multiple_files_and_binary (test_workflow.WorkflowTests.test_reject_malformed_counts_multiple_files_and_binary) ... ok
+test_shift_by_two_in_four_line_file (test_workflow.WorkflowTests.test_shift_by_two_in_four_line_file) ... ok
+test_witness_spans_full_anchor (test_workflow.WorkflowTests.test_witness_spans_full_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.364s
+
+OK

@@ -1,0 +1,69 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+test_empty_short_and_impossible (test_forward.ForwardTests.test_empty_short_and_impossible) ... ok
+test_logsum (test_forward.ForwardTests.test_logsum) ... ok
+test_nearly_certain_input_log (test_forward.ForwardTests.test_nearly_certain_input_log) ... ok
+test_orientation_and_terminal_sum (test_forward.ForwardTests.test_orientation_and_terminal_sum) ... ok
+test_reference_precision_for_near_certain_symbol (test_forward.ForwardTests.test_reference_precision_for_near_certain_symbol) ... ok
+test_subnormal_input_log (test_forward.ForwardTests.test_subnormal_input_log) ... ok
+test_validation (test_forward.ForwardTests.test_validation) ... ok
+test_work (test_forward.ForwardTests.test_work) ... ok
+test_zero_incoming_column (test_forward.ForwardTests.test_zero_incoming_column) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK
+{
+  "H1_all_pass": true,
+  "H1_method_cases": 744,
+  "H1_max_finite_error": 3.552713678800501e-15,
+  "H2_all_pass": true,
+  "H2_raw_first_sampled_failure": {
+    "ring_ordinary": 2048,
+    "ring_rare": 512,
+    "dense_ordinary": 2048,
+    "dense_rare": 512
+  },
+  "H2_max_finite_error": {
+    "scaled": 1.8189894035458565e-12,
+    "log": 7.312337402254343e-10
+  },
+  "H3_all_pass": true,
+  "H3_pairs": 24,
+  "C1_pass": true,
+  "trap_reference": -921.0340371976183,
+  "trap_methods": {
+    "raw": {
+      "log_likelihood": null,
+      "numeric_zero": true,
+      "steps_evaluated": 1,
+      "transition_terms": 0
+    },
+    "scaled": {
+      "log_likelihood": null,
+      "numeric_zero": true,
+      "steps_evaluated": 1,
+      "transition_terms": 0
+    },
+    "log": {
+      "log_likelihood": -921.0340371976183,
+      "numeric_zero": false,
+      "steps_evaluated": 1,
+      "transition_terms": 0
+    }
+  }
+}
+{
+  "v1_log": 16,
+  "decimal80": 48,
+  "decimal420": 56,
+  "raw": 4,
+  "scaled": 16,
+  "log": 54
+}
+independent output directory matched evidence/results/grid.csv 82282cb4bbff76f005ed2973a09fb80b855d85f16771dbe08f0d20800eab60ed
+independent output directory matched evidence/results/layouts.csv 698e845613bae27e8d2ffa4b2d93f8191ebfe05fe95be0feac51268ace082907
+independent output directory matched evidence/results/short.csv e11439b4e46c15d9ec16ec14b1e330bc1b88a0e7b92ec138bd1d1629366791b5
+independent output directory matched evidence/results/summary.json 7e70c02323881b5cad5f049bb2be61027896f97178f792cae50d4207088e8bf8
+independent output directory matched evidence/precision.csv df5fe366d2f0e552f5d07f1b8794c095e7ca9594a0644aa5b63e4f703303bd4e
+rare complement CLI at 420 digits -3e-318

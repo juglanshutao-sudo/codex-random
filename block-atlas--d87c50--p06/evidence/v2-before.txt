@@ -1,0 +1,41 @@
+test_append_and_foreign_sidecar (test_append.Append.test_append_and_foreign_sidecar) ... ERROR
+test_invalid_empty_members_and_junk (test_append.Append.test_invalid_empty_members_and_junk) ... ERROR
+test_leading_consecutive_and_trailing_empty_members (test_append.Append.test_leading_consecutive_and_trailing_empty_members) ... ERROR
+
+======================================================================
+ERROR: test_append_and_foreign_sidecar (test_append.Append.test_append_and_foreign_sidecar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-orbit/block-atlas--d87c50--p06/test_append.py", line 18, in test_append_and_foreign_sidecar
+    self.assertEqual(scan(io.BytesIO(archive)), (expected, 24))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-orbit/block-atlas--d87c50--p06/block_atlas.py", line 71, in scan
+    raise FormatError(f'compressed offset {address}: bytes after EOF marker')
+block_atlas.FormatError: compressed offset 96: bytes after EOF marker
+
+======================================================================
+ERROR: test_invalid_empty_members_and_junk (test_append.Append.test_invalid_empty_members_and_junk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-orbit/block-atlas--d87c50--p06/test_append.py", line 51, in test_invalid_empty_members_and_junk
+    pairs, _ = scan(io.BytesIO(SMALL + SMALL))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-orbit/block-atlas--d87c50--p06/block_atlas.py", line 71, in scan
+    raise FormatError(f'compressed offset {address}: bytes after EOF marker')
+block_atlas.FormatError: compressed offset 96: bytes after EOF marker
+
+======================================================================
+ERROR: test_leading_consecutive_and_trailing_empty_members (test_append.Append.test_leading_consecutive_and_trailing_empty_members)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-orbit/block-atlas--d87c50--p06/test_append.py", line 35, in test_leading_consecutive_and_trailing_empty_members
+    self.assertEqual(scan(io.BytesIO(raw)), ([], 2))
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-orbit/block-atlas--d87c50--p06/block_atlas.py", line 71, in scan
+    raise FormatError(f'compressed offset {address}: bytes after EOF marker')
+block_atlas.FormatError: compressed offset 0: bytes after EOF marker
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (errors=3)

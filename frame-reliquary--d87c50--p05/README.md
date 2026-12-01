@@ -26,7 +26,17 @@ Indices are zero-based. Numbered filenames start at one. `rect_xywh` uses pixel 
 
 The parser checks chunk CRCs, control and data sequence numbers, canvas bounds, frame counts and compressed scanline size. A static decoder expands each isolated rectangle, including palette transparency and Adam7 interlacing. SOURCE copies straight-alpha samples. OVER combines them in encoded channel space. The displayed canvas is written before applying NONE, clearing the rectangle to transparent black, or restoring its pre-draw contents. First-frame PREVIOUS clears its affected area. Color and physical resolution chunks are copied when present. Grayscale sources are written as grayscale/alpha PNGs; the other outputs use RGBA. Viewer color management may affect the displayed appearance.
 
-V1 accepts valid 1/2/4/8-bit PNG color combinations. It reports 16-bit inputs explicitly to prevent precision loss. Limits per job are 128 MiB of input, 32 million canvas pixels, 10,000 frames and one billion full-canvas output pixels. Targets are checked before and after staging.
+The extractor accepts 1/2/4/8-bit PNG color combinations. It reports 16-bit inputs explicitly to prevent precision loss. Limits per job are 128 MiB of input, 32 million canvas pixels, 10,000 frames and one billion full-canvas output pixels. The decompressed ICC profile limit is 1 MiB. Targets are checked before and after staging.
+
+## Audit an archive
+
+Keep the original input under the name recorded in the manifest and install FFmpeg on the command path. Run the read-only auditor after copying a sequence to an archive or restoring it on another machine.
+
+```sh
+python3 verify_archive.py samples/lantern-shoal.apng my-stills
+```
+
+The audit checks the input digest, the exact directory inventory, every PNG digest, color metadata and canvas size. It reads the original fcTL controls to validate each declared operation and rational timestamp. It then compares every stored RGBA sample with a separate FFmpeg decode of the original APNG. An edited PNG and an updated digest still fail the pixel comparison. A discrepancy reports the first frame, pixel and channel; the comparison is strict, so differing decoder rounding is also reported. The FFmpeg process reads a snapshot of the same bytes that were hashed and emits one playback cycle. The shipped artwork yields 7 frames and 228,480 matching pixels.
 
 ## Reproduce
 

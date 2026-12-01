@@ -44,6 +44,23 @@ At time 5 under strong competition the population first-bearing-failure probabil
 
 All four hypotheses received support within the registered simulation. In the staggered-stop fleets the mean number at risk at time 5 fell to 13.4 from 54.3 under ordinary observation. AJ's root mean squared error rose from 2.75 to 4.07 percentage points while its mean bias met the registered margin. A small average bias can coexist with appreciable uncertainty for one small fleet. The intervals in the table measure Monte Carlo precision of mean performance. The graphic's bars show across-fleet dispersion.
 
+## When a small fleet loses follow-up
+
+A separate exploratory stress test uses 2,048 fresh fleets of 48 machines. Each fleet has the strong-competition hazard rates. For each machine a second random draw allocates a test stop at time 2 or 6. Reusing the same machine observations and allocation draws across four retention levels isolates the effect of shortening follow-up. The four rows therefore share fleets.
+
+| Chance of retention to the later cap | Fleets with zero at risk at t=5 | Exact probability of zero at risk | AJ available, of 2,048 | 1−KM available, of 2,048 | AJ RMSE among available (pp) |
+|---:|---:|---:|---:|---:|---:|
+| 100% | 0.0% | 0.013% | 2,048 | 2,048 | 6.70 |
+| 25% | 12.1% | 12.5% | 2,026 | 1,880 | 11.28 |
+| 10% | 42.6% | 44.0% | 1,796 | 1,413 | 16.73 |
+| 0% | 100% | 100% | 0 | 0 | — |
+
+For retention probability q, one machine reaches the time-5 risk set with probability p = q × exp[−5(0.12 + 0.20 + 0.035)]. The probability that the set is empty is (1−p)⁴⁸. The last factor inside the exponential accounts for independent observation loss. For q = 10%, fewer than one machine per fleet remains on average.
+
+A zero risk count can coexist with an available fitted tail. If the estimated event-free fraction reached zero at the last exit, the AJ fit has already allocated all of its mass to the two failure modes. The bearing-only fit can still have positive remaining mass after the final observed controller failure. Among the 873 ten-percent-retention fleets with no machines at risk, AJ had already exhausted its mass in 621 fleets and the bearing-only fit in 238. This extension rule describes the fitted curve. A fleet whose last observed failure consumes its fitted mass can still carry substantial uncertainty about the population probability. The final column measures error only where AJ is available and the changing subset limits comparisons.
+
+Rebuild this descriptive analysis with `python -B support_stress.py stress-reproduction`. Replicate r uses clock seed 3100000+r and allocation seed 3200000+r for r = 0…2047. Blank estimates denote unavailable tails. The registered experiment uses a separate seed range and retains its original four decisions. [Unit exits and allocation draws](stress/base.csv.gz) · [Paired retention outcomes](stress/endpoints.csv.gz) · [Analytic and observed support](stress/summary.csv)
+
 ## Run and inspect
 
 From this directory, Python 3.10+ runs the experiment and tests with the standard library. Commands were verified with CPython 3.12.14 on Linux. Only the optional plot command needs Matplotlib.
@@ -61,8 +78,8 @@ The study takes a fresh output directory. In a CSV input, each row represents a 
 
 - [Observed records](results/observations.csv.gz) retain every simulated machine's scenario, replicate, unit ID, exit time and cause. Hidden latent clock times are unnecessary for estimation and can be regenerated from the protocol.
 - [Paired fleet endpoints](results/fleets.csv) include each seed, risk set, both AJ causes, event-free probability, the KM alternative and both analytic targets.
-- [Scenario summaries](results/summary.csv) contain probability-scale bias, MAE, RMSE, paired MAE improvement and KM bias relative to its own target. Positive gain favors AJ for first-failure incidence.
-- [Registered decisions](results/decisions.csv) use simultaneous intervals across the four confirmatory tests. [Unsupported endpoints](results/unsupported.csv) lists any unsupported rows. All 6,144 paired endpoints had support.
+- [Scenario summaries](results/summary.csv) contain probability-scale bias, MAE, RMSE, paired MAE improvement and KM bias relative to its own target. Positive gain favors AJ for first-failure incidence. AJ-only and KM-only metrics use their own support counts. Paired metrics use joint support, given in both the original `supported` column and `paired_supported`.
+- [Registered decisions](results/decisions.csv) use simultaneous intervals across the four confirmatory tests. [Unsupported endpoints](results/unsupported.csv) lists each unsupported fleet, horizon and estimator. All 6,144 paired endpoints had support.
 - [Iteration evidence](ROUNDS.md) and [hand-fixture output](evidence/fixture-output.csv) document the implementation checks.
 
 These are results for independent constant-rate failure and censoring clocks, a specific fleet size and two administrative schedules. Staggered stopping was randomly allocated. Informative observation loss, dependent latent failure times, repairs and extrapolation past observation require different assumptions.

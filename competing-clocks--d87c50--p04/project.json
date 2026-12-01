@@ -10,12 +10,17 @@
   "core_mechanism": "使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。",
   "purpose": "Reliability analysts estimate the chance of a specific failure mode with another competing mode and right censoring",
   "inputs_outputs": "Synthetic independent failure and censor clocks → paired bias, error and risk sets",
-  "status": "独立评审中",
-  "version": "V1",
-  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "1d89a820487df2b4e6d7c14a570ab92608d0fe44",
   "exploratory": true,
   "demand_evidence": false,
   "run": "python study.py reproduction",
   "demo": "results/decisions.csv",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/designscan",
+    "/root/sources",
+    "/root"
+  ]
 }

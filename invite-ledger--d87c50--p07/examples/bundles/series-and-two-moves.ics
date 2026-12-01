@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Studio Exchange//EN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:critique@studio.example
+ORGANIZER;CN="Studio: South":mailto:host@studio.example
+ATTENDEE:mailto:maintainer@studio.example
+SEQUENCE:1
+DTSTAMP:20261201T090000Z
+SUMMARY:Weekly critique
+RRULE:FREQ=WEEKLY;COUNT=4
+DTSTART:20261209T100000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:critique@studio.example
+ORGANIZER;CN="Studio: South":mailto:host@studio.example
+ATTENDEE:mailto:maintainer@studio.example
+SEQUENCE:1
+DTSTAMP:20261201T090000Z
+SUMMARY:Late critique
+RECURRENCE-ID:20261216T100000Z
+DTSTART:20261216T113000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:critique@studio.example
+ORGANIZER;CN="Studio: South":mailto:host@studio.example
+ATTENDEE:mailto:maintainer@studio.example
+SEQUENCE:1
+DTSTAMP:20261201T090000Z
+SUMMARY:Lunchtime critique
+RECURRENCE-ID:20261223T100000Z
+DTSTART:20261223T123000Z
+END:VEVENT
+END:VCALENDAR

@@ -3,6 +3,7 @@ import argparse
 import csv
 from dataclasses import asdict, dataclass
 import json
+import math
 import sys
 
 import numpy as np
@@ -19,6 +20,8 @@ class Fit:
     rms: float | None = None
     jac_condition: float | None = None
     nfev: int = 0
+    line_rms: float | None = None
+    diagnostics: tuple[str, ...] = ()
 
 
 def distances(points, center):
@@ -42,7 +45,10 @@ def fit_circles(observations):
         raise ValueError("supply at least three 2-D points")
     if not np.isfinite(points).all():
         raise ValueError("coordinates must be finite")
-    # Subtract an observed reference before finding a centroid at large offsets.
+    # Apply an exact binary unit change before offsets and reductions can overflow.
+    # Subtracting an observed reference then retains small differences at large offsets.
+    exponent = math.frexp(float(np.max(np.abs(points))))[1]
+    points = np.ldexp(points, -exponent)
     anchor = points[0]
     offsets = points - anchor
     mean = offsets.mean(axis=0)
@@ -52,6 +58,8 @@ def fit_circles(observations):
         return [Fit(method, "degenerate") for method in ("kasa", "geometric")]
     local /= scale
 
+    # Orthogonal least-squares distance to the best unconstrained straight line.
+    line_rms = np.linalg.svd(local, compute_uv=False)[-1] / np.sqrt(len(local))
     squared = np.einsum("ij,ij->i", local, local)
     design = np.column_stack((2 * local, np.ones(len(points))))
     abc, _, rank, _ = np.linalg.lstsq(design, squared, rcond=None)
@@ -63,10 +71,21 @@ def fit_circles(observations):
     def result(method, center, radius, radial_residual, unit, nfev):
         jac = np.column_stack((unit, -np.ones(len(points))))
         condition = np.linalg.cond(jac)
+        rms = np.sqrt(np.mean(radial_residual**2))
+        diagnostics = []
+        if condition >= 1 / np.sqrt(np.finfo(float).eps):
+            diagnostics.append("weak_radius")
+        if line_rms <= rms * (1 + 1e-8):
+            diagnostics.append("line_competitive")
         x, y = anchor + (mean + scale * center)
-        return Fit(method, "ok", float(x), float(y), float(scale * radius),
-                   float(scale * np.sqrt(np.mean(radial_residual**2))),
-                   float(condition) if np.isfinite(condition) else None, nfev)
+        with np.errstate(over="ignore", under="ignore"):
+            physical = np.ldexp([x, y, scale * radius, scale * rms, scale * line_rms], exponent)
+        if not np.isfinite(physical).all() or physical[2] == 0:
+            return Fit(method, "outside_float_range", nfev=nfev)
+        x, y, radius_out, rms_out, line_rms_out = map(float, physical)
+        return Fit(method, "ok", x, y, radius_out, rms_out,
+                   float(condition) if np.isfinite(condition) else None, nfev,
+                   line_rms_out, tuple(diagnostics))
 
     base, shifts, unit = distances(local, initial)
     kasa = result("kasa", initial, algebraic_radius, shifts + (base - algebraic_radius),
