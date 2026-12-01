@@ -25,7 +25,7 @@ def main():
             with path.open('rb') as stream:
                 catalogs[lang] = gettext.GNUTranslations(stream)
             sources[f'{package}-{lang}'] = sha256(path.read_bytes()).hexdigest()
-        # GNUTranslations exposes keyed singlar/plural catalog entries via _catalog.
+        # GNUTranslations exposes keyed singular/plural catalog entries via _catalog.
         keys = sorted((k for k in catalogs['fr']._catalog if isinstance(k, str)), key=digest)
         columns = {tag: [] for tag in ('en', 'fr', 'es')}
         for key in keys:
