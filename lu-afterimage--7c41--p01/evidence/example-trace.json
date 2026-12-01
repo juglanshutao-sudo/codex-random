@@ -1,0 +1,65 @@
+{
+  "info": {
+    "sha256": "1255044c6ae04c74939509e4754a7dd61dd064b842bb6dc013b4497da9d67142",
+    "status": "ok",
+    "meets_target": false
+  },
+  "trace": [
+    {
+      "method": "FP64",
+      "step": 0,
+      "backward": 1.0119884626811335e-17,
+      "relative_forward": 4.5687705831743963e-10,
+      "absolute_forward": 4.568770593319105e-10
+    },
+    {
+      "method": "mixed",
+      "step": 0,
+      "backward": 9.999999713240167e-09,
+      "relative_forward": 0.9999999955591079,
+      "absolute_forward": 0.999999997779554
+    },
+    {
+      "method": "mixed",
+      "step": 1,
+      "backward": 1.6026963467305767e-08,
+      "relative_forward": 0.16113924722338874,
+      "absolute_forward": 0.16113924758118975
+    },
+    {
+      "method": "mixed",
+      "step": 2,
+      "backward": 3.844961419238197e-10,
+      "relative_forward": 0.02596586714862549,
+      "absolute_forward": 0.0259658672062813
+    },
+    {
+      "method": "mixed",
+      "step": 3,
+      "backward": 5.273198784121625e-10,
+      "relative_forward": 0.004184117173625673,
+      "absolute_forward": 0.0041841171829162796
+    },
+    {
+      "method": "mixed",
+      "step": 4,
+      "backward": 6.829807133978546e-11,
+      "relative_forward": 0.0006742268933046473,
+      "absolute_forward": 0.0006742268948017317
+    },
+    {
+      "method": "mixed",
+      "step": 5,
+      "backward": 1.6295769250567375e-12,
+      "relative_forward": 0.00010864214557711457,
+      "absolute_forward": 0.0001086421458183486
+    },
+    {
+      "method": "mixed",
+      "step": 6,
+      "backward": 2.0816040842322297e-12,
+      "relative_forward": 1.7506643917903774e-05,
+      "absolute_forward": 1.7506643956776332e-05
+    }
+  ]
+}
