@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P11",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 604,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "维护多继承类库的开发者",
+  "main_user_action": "声明两个类层次版本并检查方法分派是否因基类排序改变",
+  "core_mechanism": "C3 单调线性化逐步合并，失败时产出优先级冲突环，模拟方法搜索及 cooperative super 调用链",
+  "inputs_outputs": "JSON 类图及方法定义 → 线性化、解析轨迹、冲突或版本差异",
+  "distinct_from_related_projects": [
+    "不同于表追逐、类型合一、图表解析与通用依赖解析；核对真实 Python MRO"
+  ],
+  "project_path": "mro-atelier--e9485e--p11",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760841+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

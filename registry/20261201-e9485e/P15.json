@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P15",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 608,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "建筑日照设计学习者",
+  "main_user_action": "改变檐口与季节，检查垂直窗直射时段",
+  "core_mechanism": "太阳方向投影到立面剖面并求遮挡面积",
+  "inputs_outputs": "地点、朝向、檐口和窗口 → 分时遮挡及剖面图",
+  "distinct_from_related_projects": [
+    "Sunset Chaser 计算飞行日落时刻，本作求建筑窗日照遮挡"
+  ],
+  "project_path": "shade-section--e9485e--p15",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.761122+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

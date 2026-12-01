@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P02",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 595,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "读局部高程栅格的科学计算用户",
+  "main_user_action": "压缩并按矩形读取离散栅格",
+  "core_mechanism": "独立分块预测与稀疏残差补丁按实际字节择模",
+  "inputs_outputs": "整数网格 → 带偏移目录的可逆归档及窗口",
+  "distinct_from_related_projects": [
+    "与 Narrowframe 的有损图像裁剪不同，输出逐值无损；c345d13252/P03 是全流逐行 DEFLATE，我们按块访问并编码离群补丁"
+  ],
+  "project_path": "tilepatch--e9485e--p02",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760041+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

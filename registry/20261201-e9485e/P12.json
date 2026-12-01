@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P12",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 605,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "索引色动画画师",
+  "main_user_action": "编辑指定索引带的颜色轮换速度、方向和相位，预览并输出帧序列",
+  "core_mechanism": "固定像素索引，独立旋转多个不重叠调色板区间，以整数时钟合成循环",
+  "inputs_outputs": "索引色图及可重开循环谱 → 无损 PNG 帧、动画 GIF 与周期清单",
+  "distinct_from_related_projects": [
+    "区别于多视图栅片：像素索引恒定，只变动颜色表，与织物和滚圆线稿亦不同"
+  ],
+  "project_path": "palette-tide--e9485e--p12",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760956+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

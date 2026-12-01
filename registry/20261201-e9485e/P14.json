@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P14",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 607,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "测量实习生和负责闭合水准测量的技术员",
+  "main_user_action": "将后视前视和距离沿路线累积并按距离平差",
+  "core_mechanism": "闭合或附合水准路线的高差、闭合容限、平差传播和原始测站溯源",
+  "inputs_outputs": "测站手簿及基准高程 → 可核算成果表与超限诊断",
+  "distinct_from_related_projects": [
+    "不同于数字高程栅格压缩及地形绘图，处理实测手簿误差"
+  ],
+  "project_path": "level-loop--e9485e--p14",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.761074+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

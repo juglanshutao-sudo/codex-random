@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P09",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 602,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "喜欢短局概率策略的玩家",
+  "main_user_action": "逐次把骰子分到列并消去对面的同点骰",
+  "core_mechanism": "同值倍乘计分、对位消除和满盘终局，有限预览的电脑对手",
+  "inputs_outputs": "种子与落点 → 完整骰局、得分及复盘",
+  "distinct_from_related_projects": [
+    "不同于各批拍卖、线路和多数区域博弈"
+  ],
+  "project_path": "pip-parlor--e9485e--p09",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760716+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

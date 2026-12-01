@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P07",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 600,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "整合电台通联日志的业余无线电操作员",
+  "main_user_action": "核对独立 ADIF 文件中同一通联的重复、冲突及歧义",
+  "core_mechanism": "按 ADIF 长度解析保留扩展字段，以呼号频段模式和时间容差构造一对一候选，歧义保留供人工裁决",
+  "inputs_outputs": "两本 ADI 日志 → 可重读合并日志、来源对应与冲突清单",
+  "distinct_from_related_projects": [
+    "不同于公交版本差分、BWF 标记和 GEDCOM 指针核对，匹配离散通联事件"
+  ],
+  "project_path": "qso-stitch--e9485e--p07",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760600+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

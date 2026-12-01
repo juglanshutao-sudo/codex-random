@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P13",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 606,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "举办多轮小型比赛的主办方",
+  "main_user_action": "根据赛绩与对手历史生成并复核下一轮配对",
+  "core_mechanism": "精确求解无重复配对的词典序代价，记录轮空和必要的松弛",
+  "inputs_outputs": "名册和逐轮结果 → 带理由的配对表和回放",
+  "distinct_from_related_projects": [
+    "不同于计票、排班或排练时间交集，输出不重复的赛事配对"
+  ],
+  "project_path": "swiss-pair--e9485e--p13",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.761024+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

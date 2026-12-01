@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P05",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 598,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "数字档案保管员",
+  "main_user_action": "选定历史对象版本并恢复出可独立验收的包",
+  "core_mechanism": "解析 OCFL inventory 与物理副本，校验后构建 BagIt",
+  "inputs_outputs": "OCFL 对象与版本 → BagIt 及每项溯源凭据",
+  "distinct_from_related_projects": [
+    "历史目录以创作为主，没有版本保存对象恢复；c345d13252/P08 审计已有包，我们从 OCFL 历史库存恢复"
+  ],
+  "project_path": "folio-rescue--e9485e--p05",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760423+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

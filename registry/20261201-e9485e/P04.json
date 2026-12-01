@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P04",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 597,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "评估笔迹识别拒判的研究者",
+  "main_user_action": "对真实笔迹遮挡并验证错误放行率",
+  "core_mechanism": "训练带坐标缺失增强的分类器及等预算复核基线",
+  "inputs_outputs": "PenDigits 笔迹 → 逐例预测与审计反例",
+  "distinct_from_related_projects": [
+    "历史版画鉴别是人工特征推理，本项目训练真实统计模型；a93e6c/P12 是像素旋转平移，本项建模在线笔迹成对采样掉点，比较训练分布干预"
+  ],
+  "project_path": "inkgap--e9485e--p04",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760277+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

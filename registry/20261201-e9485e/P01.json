@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P01",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 594,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "带测量误差的周期观测者",
+  "main_user_action": "在候选夜间时隙中选择两次补测",
+  "core_mechanism": "以竞争频率拟合的预测分歧打破日采样混叠",
+  "inputs_outputs": "带时标测量和时窗 → 候选时刻与配对恢复实验",
+  "distinct_from_related_projects": [
+    "Kepler-18 折叠既有观测；此处设计下一次测量；33f78d6c/P01 比较离线频率估计器，我们固定估计器做主动时隙决策"
+  ],
+  "project_path": "alias-observatory--e9485e--p01",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.759851+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

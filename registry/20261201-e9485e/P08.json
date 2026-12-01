@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P08",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 601,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "用多力度采样音源制琴的音乐人",
+  "main_user_action": "把不同根音和力度的样本映射为可弹奏音色",
+  "core_mechanism": "以整数键/力度矩形分区、根音移调与缺口重叠审计生成 SFZ",
+  "inputs_outputs": "WAV 目录与可编辑映射 → SFZ、键位核对表与试听",
+  "distinct_from_related_projects": [
+    "异于微分音调律、乐谱节拍和音频切割；映射多层采样乐器"
+  ],
+  "project_path": "reed-map--e9485e--p08",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760668+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

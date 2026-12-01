@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P16",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 609,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "喜欢领地扩张棋的玩家",
+  "main_user_action": "在有裂谷的棋盘选择复制或迁移以翻转邻域，复盘双方连锁得失",
+  "core_mechanism": "一步复制、两步腾挪、落点邻接同化，结合强制停着与重复局面终局规则，原创地形和搜索对手",
+  "inputs_outputs": "地形、种子与落点 → 完整领地对局及可重演棋谱",
+  "distinct_from_related_projects": [
+    "区别于 Bagh-Chal 的非对称围捕和可达区域投票，两方规则相同，改变的是相邻棋子归属"
+  ],
+  "project_path": "crater-colony--e9485e--p16",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.761411+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}

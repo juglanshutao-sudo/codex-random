@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-e9485e",
+  "project_id": "20261201-e9485e-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "f5b41478-0223-457f-a65e-fd0e60321ba6-P03",
+  "transaction_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "attempt_id": "f5b41478-0223-457f-a65e-fd0e60321ba6",
+  "claim_sequence": 596,
+  "based_on_coordination_commit": "65b26c1eea4dfba07276fd4fc93ad1bd94adecd2",
+  "purpose": "研究降雨时序的水文学习者",
+  "main_user_action": "交换两段雨的先后并对照产流",
+  "core_mechanism": "有供水约束的 Green–Ampt 湿润锋分段积分",
+  "inputs_outputs": "雨强历程和土壤参数 → 水深守恒与产流时序",
+  "distinct_from_related_projects": [
+    "Divide Atlas 使用地形分水线，本项目研究一维入渗；b50fa832/P07 求翻斗雨量计时间界，本项求土壤入渗"
+  ],
+  "project_path": "rain-order--e9485e--p03",
+  "work_branch": "lab/20261201-e9485e",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:08.760138+00:00",
+  "blocker_or_next_action": "Owner V0 in scheduled wave"
+}
