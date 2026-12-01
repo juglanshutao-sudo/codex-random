@@ -1,0 +1,197 @@
+{
+  "x": 1,
+  "y": 0,
+  "code": 26,
+  "op": "blue",
+  "nibble": 10,
+  "rgba": [
+    68,
+    85,
+    170,
+    255
+  ],
+  "plane_bits": [
+    {
+      "plane": 0,
+      "packet_offset": 117,
+      "data_offset": 118,
+      "bit": 6
+    },
+    {
+      "plane": 1,
+      "packet_offset": 121,
+      "data_offset": 122,
+      "bit": 6
+    },
+    {
+      "plane": 2,
+      "packet_offset": 124,
+      "data_offset": 125,
+      "bit": 6
+    },
+    {
+      "plane": 3,
+      "packet_offset": 128,
+      "data_offset": 129,
+      "bit": 6
+    },
+    {
+      "plane": 4,
+      "packet_offset": 131,
+      "data_offset": 132,
+      "bit": 6
+    },
+    {
+      "plane": 5,
+      "packet_offset": 135,
+      "data_offset": 136,
+      "bit": 6
+    }
+  ],
+  "holds_through": {
+    "R": 1,
+    "G": 2,
+    "B": 3
+  },
+  "sources": {
+    "R": {
+      "kind": "palette",
+      "channel": "R",
+      "x": 0,
+      "y": 0,
+      "code": 1,
+      "planes": [
+        {
+          "plane": 0,
+          "packet_offset": 117,
+          "data_offset": 118,
+          "bit": 7
+        },
+        {
+          "plane": 1,
+          "packet_offset": 121,
+          "data_offset": 122,
+          "bit": 7
+        },
+        {
+          "plane": 2,
+          "packet_offset": 124,
+          "data_offset": 125,
+          "bit": 7
+        },
+        {
+          "plane": 3,
+          "packet_offset": 128,
+          "data_offset": 129,
+          "bit": 7
+        },
+        {
+          "plane": 4,
+          "packet_offset": 131,
+          "data_offset": 132,
+          "bit": 7
+        },
+        {
+          "plane": 5,
+          "packet_offset": 135,
+          "data_offset": 136,
+          "bit": 7
+        }
+      ],
+      "register": 1,
+      "cmap_offset": 51
+    },
+    "G": {
+      "kind": "palette",
+      "channel": "G",
+      "x": 0,
+      "y": 0,
+      "code": 1,
+      "planes": [
+        {
+          "plane": 0,
+          "packet_offset": 117,
+          "data_offset": 118,
+          "bit": 7
+        },
+        {
+          "plane": 1,
+          "packet_offset": 121,
+          "data_offset": 122,
+          "bit": 7
+        },
+        {
+          "plane": 2,
+          "packet_offset": 124,
+          "data_offset": 125,
+          "bit": 7
+        },
+        {
+          "plane": 3,
+          "packet_offset": 128,
+          "data_offset": 129,
+          "bit": 7
+        },
+        {
+          "plane": 4,
+          "packet_offset": 131,
+          "data_offset": 132,
+          "bit": 7
+        },
+        {
+          "plane": 5,
+          "packet_offset": 135,
+          "data_offset": 136,
+          "bit": 7
+        }
+      ],
+      "register": 1,
+      "cmap_offset": 52
+    },
+    "B": {
+      "kind": "blue",
+      "channel": "B",
+      "x": 1,
+      "y": 0,
+      "code": 26,
+      "planes": [
+        {
+          "plane": 0,
+          "packet_offset": 117,
+          "data_offset": 118,
+          "bit": 6
+        },
+        {
+          "plane": 1,
+          "packet_offset": 121,
+          "data_offset": 122,
+          "bit": 6
+        },
+        {
+          "plane": 2,
+          "packet_offset": 124,
+          "data_offset": 125,
+          "bit": 6
+        },
+        {
+          "plane": 3,
+          "packet_offset": 128,
+          "data_offset": 129,
+          "bit": 6
+        },
+        {
+          "plane": 4,
+          "packet_offset": 131,
+          "data_offset": 132,
+          "bit": 6
+        },
+        {
+          "plane": 5,
+          "packet_offset": 135,
+          "data_offset": 136,
+          "bit": 6
+        }
+      ]
+    }
+  }
+}

@@ -67,6 +67,10 @@ def advance(initial, method, ratio, steps):
 
 def simulate(n, ratio, steps, modes, method):
     """Compare sampled cosine data with the corresponding continuum solution."""
+    if not 1 <= len(modes) <= 2:
+        raise ValueError("the experiment reports one or two distinct cosine modes")
+    if len({min((p, q), (-p, -q)) for p, q, _ in modes}) != len(modes):
+        raise ValueError("each cosine direction must have a distinct basis function")
     t = steps*ratio/n**2
     initial = np.full((n, n), 2.)
     exact = np.full_like(initial, 2.)
@@ -76,6 +80,8 @@ def simulate(n, ratio, steps, modes, method):
             raise ValueError("use a nonconstant mode strictly below Nyquist on each axis")
         basis = cosine(n, p, q)
         target = amplitude*math.exp(-4*math.pi**2*(p*p+q*q)*t)
+        if not math.isfinite(target) or abs(target) <= 100*np.finfo(float).eps:
+            raise ValueError("decay falls below the experiment's amplitude resolution; reduce elapsed time or change the amplitude")
         components.append((basis, target))
         initial += amplitude*basis
         exact += target*basis
@@ -84,8 +90,6 @@ def simulate(n, ratio, steps, modes, method):
     for basis, target in components:
         # Orthogonality on the periodic grid gives the signed amplitude.
         amplitude = np.mean((got-2.)*basis)/np.mean(basis**2)
-        if abs(target) <= 100*np.finfo(float).eps:
-            raise ValueError("decay falls below the experiment's amplitude resolution; reduce elapsed time")
         errors.append(float(abs(amplitude/target-1)))
     relative_rms = math.sqrt(float(np.mean((got-exact)**2) / np.mean((exact-2.)**2)))
     return dict(method=method, n=n, ratio=ratio, steps=steps, time=t,
