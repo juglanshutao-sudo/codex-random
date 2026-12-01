@@ -1,0 +1,17 @@
+{
+  "grid": {
+    "exact": 40,
+    "manhattan": 8,
+    "landmark_bound": 40
+  },
+  "rank_probe": {
+    "p": 0.89,
+    "sample_quantile": 0,
+    "admissible_rank_interval": [
+      0.0,
+      0.9
+    ],
+    "tie_aware_rank_error": 0,
+    "upper_endpoint_error": 0.010000000000000009
+  }
+}

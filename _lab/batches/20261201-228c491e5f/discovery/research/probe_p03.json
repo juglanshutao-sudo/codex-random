@@ -1,0 +1,28 @@
+{
+  "K_mm_h": 5.0,
+  "suction_times_deficit_mm": 30.0,
+  "rain_mm_h": 20.0,
+  "duration_h": 2.0,
+  "ponding_h": 0.5,
+  "reference_infiltration_mm": 29.32407030705715,
+  "explicit_runs": [
+    {
+      "steps": 3,
+      "infiltration_mm": 31.637931034482754,
+      "excess_mm": 8.362068965517246,
+      "bias_mm": 2.313860727425606
+    },
+    {
+      "steps": 8,
+      "infiltration_mm": 30.310712717102835,
+      "excess_mm": 9.689287282897165,
+      "bias_mm": 0.9866424100456861
+    },
+    {
+      "steps": 32,
+      "infiltration_mm": 29.54645623478897,
+      "excess_mm": 10.45354376521103,
+      "bias_mm": 0.2223859277318212
+    }
+  ]
+}
