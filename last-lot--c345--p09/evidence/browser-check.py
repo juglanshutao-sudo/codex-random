@@ -1,0 +1,77 @@
+"""Exercise the actual offline UI on desktop and touch; outputs only to argument path."""
+from pathlib import Path
+import json,sys,shutil,threading
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from functools import partial
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+OUT=Path(sys.argv[1]);OUT.mkdir(parents=True,exist_ok=True)
+def check(p,url):
+    browser=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
+    desktop=browser.new_context(viewport={'width':1280,'height':900},accept_downloads=True)
+    page=desktop.new_page()
+    failures=[];requests=[]
+    page.on('pageerror',lambda exc:failures.append(str(exc)))
+    page.on('request', lambda req:requests.append(req.url))
+    page.goto(url);page.locator('.plate img').wait_for()
+    page.evaluate('Promise.all(Array.from(document.images,i=>i.decode()))')
+    page.screenshot(path=OUT/'desktop.png')
+    page.get_by_role('button',name='玩法',exact=True).click();assert page.get_by_role('dialog').is_visible()
+    page.keyboard.press('Escape');assert not page.get_by_role('dialog').is_visible()
+    page.locator('[data-act="jump"]').click()
+    assert '你 3' in page.locator('.bid-trail').inner_text()
+    saved=page.evaluate("localStorage.getItem('last-lot-catalogue-v1')")
+    page.reload();assert page.evaluate("localStorage.getItem('last-lot-catalogue-v1')")==saved
+    page.locator('[data-open="session"]').first.click()
+    with page.expect_download() as down:page.locator('[data-session="export"]').click()
+    down.value.save_as(OUT/'mid-sale.json')
+    page.locator('#seed').fill('DIFFERENT');page.locator('[data-session="restart"]').click()
+    assert page.locator('#code').text_content()=='DIFFERENT'
+    page.locator('[data-open="session"]').first.click()
+    page.locator('#import').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"format":"bad"}'})
+    assert '导入失败' in page.locator('#message').inner_text()
+    page.locator('#import').set_input_files(OUT/'mid-sale.json')
+    page.wait_for_function("!document.querySelector('dialog').open")
+    assert page.locator('#code').text_content()=='KILN-007'
+    assert '你 3' in page.locator('.bid-trail').inner_text()
+    while not page.locator('.final').count():
+        next_button=page.locator('[data-act="next"]')
+        if next_button.count():
+            next_button.click();continue
+        act=page.evaluate("""() => {
+          const s=Lot.restore(JSON.parse(localStorage.getItem('last-lot-catalogue-v1')));
+          const id=s.order[s.round],l=Lot.lots[id],counts=Lot.live(s,0).counts;
+          const future=s.order.slice(s.round+1).filter(k=>Lot.lots[k].glaze===l.glaze).length;
+          const option=counts[l.glaze]===Math.min(...counts)?(future?2:4):0;
+          const ceiling=Math.floor(1.85*Math.max(l.base+option,Lot.marginal(s,0,id)));
+          return s.price+1<=Math.min(s.cash[0],ceiling)?'bid':'pass';
+        }""")
+        page.locator('[data-act="'+act+'"]').click()
+    page.screenshot(path=OUT/'final.png')
+    page.locator('[data-open="replay"]').first.click();page.locator('[data-step="1"]').click()
+    assert '第 1 /' in page.locator('#modal-body').inner_text()
+    page.locator('[data-step="last"]').click();assert '最终结算' in page.locator('#modal-body').inner_text()
+    page.keyboard.press('Escape');page.locator('[data-open="session"]').first.click()
+    with page.expect_download() as down:page.locator('[data-session="export"]').click()
+    down.value.save_as(OUT/'final-sale.json')
+    page.keyboard.press('Escape')
+    full=page.evaluate("""() => {const s=Lot.restore(JSON.parse(localStorage.getItem('last-lot-catalogue-v1')));return {seed:s.seed,sales:s.sales,scores:Lot.seats.map((_,i)=>Lot.live(s,i)),cash:s.cash};}""")
+    (OUT/'played-market.json').write_text(json.dumps(full,ensure_ascii=False,indent=2)+'\n')
+    mobile=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion='reduce')
+    m=mobile.new_page();m.goto(url);m.evaluate('Promise.all(Array.from(document.images,i=>i.decode()))')
+    assert m.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert m.locator('[data-act="bid"]').bounding_box()['y']<800
+    m.screenshot(path=OUT/'mobile.png')
+    m.locator('[data-act="bid"]').tap();m.locator('[data-act="pass"]').tap()
+    assert m.locator('[data-act="next"]').is_visible()
+    m.locator('[data-act="next"]').tap();m.locator('[data-open="catalog"]').tap()
+    assert m.locator('.catalog-item').count()==9
+    assert not failures and all(u.startswith(url.rsplit('/',1)[0]+'/') for u in requests)
+    print(f'Chromium {browser.version}; desktop 1280×900, mobile 390×844; 9 sales; export/import/replay/offline OK')
+    browser.close()
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=ROOT)) as server:
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    with sync_playwright() as pw: check(pw,f'http://127.0.0.1:{server.server_port}/index.html')
+    server.shutdown()
