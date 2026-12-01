@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P13",
+  "slot": "P13",
+  "name": "信件复核 · Letter Review",
+  "category": "E",
+  "purpose": "在本地训练和复核短信概率分类基准",
+  "core_mechanism": "规范化去重分层留出、真实多项式朴素贝叶斯、独立校准和可加词项贡献",
+  "project_path": "letter-review--7e32a9--p13",
+  "status": "in_review",
+  "version": "V1",
+  "run": "python -B letter_review.py --tsv examples/synthetic.tsv",
+  "evidence": ["evidence/v1-tests.txt", "evidence/uci.json", "evidence/sklearn.txt"],
+  "keywords": ["classification", "naive-bayes", "calibration", "attribution", "sms"]
+}

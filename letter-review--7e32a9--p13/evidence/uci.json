@@ -1,0 +1,212 @@
+{
+  "seed": "letter-review-v1",
+  "grouping": {
+    "rows": 5574,
+    "normalized_groups": 5096,
+    "retained_groups": 5096,
+    "conflicting_groups": 0
+  },
+  "splits": [
+    3058,
+    1019,
+    1019
+  ],
+  "spam_by_split": [
+    357,
+    119,
+    119
+  ],
+  "calibration": {
+    "slope": 0.30348187780613634,
+    "intercept": -1.0528631600607994
+  },
+  "majority_prior": {
+    "confusion": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 900,
+      "fn": 119
+    },
+    "brier": 0.1031433205930544,
+    "log_loss": 0.360462238849036,
+    "ece_10": 3.818873708276752e-05,
+    "bins": [
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 1019,
+        "sum_probability": 118.96108567691266,
+        "spam_count": 119
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      }
+    ]
+  },
+  "raw": {
+    "confusion": {
+      "tp": 111,
+      "fp": 3,
+      "tn": 897,
+      "fn": 8
+    },
+    "brier": 0.011322602360638792,
+    "log_loss": 0.10722966169706574,
+    "ece_10": 0.012204355571127081,
+    "bins": [
+      {
+        "count": 890,
+        "sum_probability": 1.3517944292544848,
+        "spam_count": 8
+      },
+      {
+        "count": 8,
+        "sum_probability": 1.1816008696866975,
+        "spam_count": 0
+      },
+      {
+        "count": 2,
+        "sum_probability": 0.4848620154032055,
+        "spam_count": 0
+      },
+      {
+        "count": 2,
+        "sum_probability": 0.7146262511458787,
+        "spam_count": 0
+      },
+      {
+        "count": 3,
+        "sum_probability": 1.3933975168616652,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 2,
+        "sum_probability": 1.5454758687564447,
+        "spam_count": 1
+      },
+      {
+        "count": 2,
+        "sum_probability": 1.7439399571108,
+        "spam_count": 1
+      },
+      {
+        "count": 110,
+        "sum_probability": 109.72413027726829,
+        "spam_count": 109
+      }
+    ]
+  },
+  "calibrated": {
+    "confusion": {
+      "tp": 106,
+      "fp": 1,
+      "tn": 899,
+      "fn": 13
+    },
+    "brier": 0.012047407495794088,
+    "log_loss": 0.06458772629366555,
+    "ece_10": 0.014239182110615733,
+    "bins": [
+      {
+        "count": 874,
+        "sum_probability": 11.51380659451885,
+        "spam_count": 8
+      },
+      {
+        "count": 25,
+        "sum_probability": 3.4792307204087662,
+        "spam_count": 0
+      },
+      {
+        "count": 6,
+        "sum_probability": 1.4088782988279822,
+        "spam_count": 0
+      },
+      {
+        "count": 4,
+        "sum_probability": 1.4417295011550466,
+        "spam_count": 2
+      },
+      {
+        "count": 3,
+        "sum_probability": 1.3211102078895471,
+        "spam_count": 3
+      },
+      {
+        "count": 4,
+        "sum_probability": 2.174691283386524,
+        "spam_count": 3
+      },
+      {
+        "count": 0,
+        "sum_probability": 0.0,
+        "spam_count": 0
+      },
+      {
+        "count": 6,
+        "sum_probability": 4.475555772826043,
+        "spam_count": 6
+      },
+      {
+        "count": 6,
+        "sum_probability": 5.074981160510983,
+        "spam_count": 6
+      },
+      {
+        "count": 91,
+        "sum_probability": 90.40412111727002,
+        "spam_count": 91
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+test_attribution_reconstructs_log_odds (test_letter_review.LetterReviewTests.test_attribution_reconstructs_log_odds) ... ok
+test_calibration_transform_is_identical_at_large_raw_score (test_letter_review.LetterReviewTests.test_calibration_transform_is_identical_at_large_raw_score) ... FAIL
+test_evaluation_contains_only_aggregates (test_letter_review.LetterReviewTests.test_evaluation_contains_only_aggregates) ... ok
+test_grouping (test_letter_review.LetterReviewTests.test_grouping) ... ok
+
+======================================================================
+FAIL: test_calibration_transform_is_identical_at_large_raw_score (test_letter_review.LetterReviewTests.test_calibration_transform_is_identical_at_large_raw_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/letter-review--7e32a9--p13/test_letter_review.py", line 40, in test_calibration_transform_is_identical_at_large_raw_score
+    self.assertAlmostEqual(result['calibrated_probability'], 1/(1+math.exp(-0.6)))
+AssertionError: 0.8999999999999999 != 0.6456563062257954 within 7 places (0.2543436937742045 difference)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=1)
