@@ -1,4 +1,4 @@
-"""V1 independent certificate checker. Does not import or invoke the solver."""
+"""Independent certificate checker. Does not import or invoke the solver."""
 from itertools import product
 
 
@@ -22,13 +22,16 @@ def check(formula, certificate):
     require(certificate.get("format") == "clause-court/1", "unknown certificate format")
     require(certificate.get("sha256") == formula.digest, "certificate belongs to different input bytes")
     status = certificate.get("status")
+    require(status in ("SAT", "UNSAT"), "status must be SAT or UNSAT")
+    payload = {"model"} if status == "SAT" else {"core", "witnesses"}
+    extra = set(certificate) - {"format", "sha256", "status"} - payload
+    require(not extra, f"unexpected certificate fields: {sorted(extra)}")
     if status == "SAT":
         check_model(certificate.get("model"), formula.variables)
         for cid, clause in enumerate(formula.clauses, 1):
             require(true_under(clause, certificate["model"]), f"model falsifies clause {cid}")
         return f"Verified SAT: model satisfies all {len(formula.clauses)} clauses."
 
-    require(status == "UNSAT", "status must be SAT or UNSAT")
     core = certificate.get("core")
     require(isinstance(core, list) and bool(core), "core must be a nonempty list")
     require(all(type(i) is int and 1 <= i <= len(formula.clauses) for i in core),
@@ -40,6 +43,8 @@ def check(formula, certificate):
     seen = set()
     for w in witnesses:
         require(isinstance(w, dict), "expected a witness object")
+        extra = set(w) - {"removed", "model"}
+        require(not extra, f"unexpected witness fields: {sorted(extra)}")
         removed = w.get("removed")
         require(type(removed) is int and removed in core and removed not in seen,
                 "unexpected or repeated deletion witness ID")
