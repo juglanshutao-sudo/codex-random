@@ -53,3 +53,9 @@ python experiment.py /tmp/volume-ledger-replay
 - ESMF 8.6.0 用户手册。查阅官方命令行权重说明，核对按目标面积归一化的约定。此项目验证自写的精确区间几何。[手册](https://earthsystemmodeling.org/docs/release/ESMF_8_6_0/ESMF_refdoc/node3.html)
 
 负责人为批次 20261201-7e91ac 的 P02。实现难点是共点界面的质量归属，以及将质量保持、局部形状误差和投影扩散作可独立检查的量。V0 以四格有理数算例确立非守恒反例。V1 实现 JSON 读写、两种稀疏算子、最坏值证书、批量试验与原始记录，新增小格穷举、解析函数和累积质量三种检查。独立审查及后续轮次由批次登记。
+
+## 源单元内部的跃变和测量区间
+
+V2 保留预注册试验，另把方波边界平移 0 到 7/8 个源单元。命令 `python pulse_phase.py /tmp/pulse-phase.csv` 重建 192 行比较。12 个对齐条件下交叠法的局部误差均为零；84 个错位条件均守恒且均出现非零局部误差。不同的亚单元结构可以有相同源平均值，这限定了从平均值恢复形状的能力。[逐条件误差](evidence/pulse-phase.csv)
+
+V3 接受每个源单元独立的测量界。输入 `bounds` 时，用每项质量缺陷系数的符号分别选择上下端点，返回有符号误差的可达最小值、最大值及两组取值见证。这适用于异号值和非等宽不确定区间。相关测量误差还需要联合可行域。运行 `python ledger.py examples/measurement-box.json`；非均匀、跨零坐标的独立角点枚举通过。七项测试通过。[输入](examples/measurement-box.json) · [确切输出](evidence/measurement-box.json) · [独立审查](reviews/)

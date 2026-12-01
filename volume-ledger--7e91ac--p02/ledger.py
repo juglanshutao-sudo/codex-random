@@ -104,14 +104,31 @@ def audit(source, target, values, method):
     }
 
 
-def analyze(source, target, values):
+def box_extrema(defect, bounds):
+    low = tuple(a if d >= 0 else b for d, (a, b) in zip(defect, bounds, strict=True))
+    high = tuple(b if d >= 0 else a for d, (a, b) in zip(defect, bounds, strict=True))
+    return {"minimum": integral(defect, low), "maximum": integral(defect, high),
+            "argmin": low, "argmax": high}
+
+
+def analyze(source, target, values, bounds=None):
     source, target, values = grid(source), grid(target), vector(values)
     if len(values) != len(source) - 1:
         raise ValueError("provide exactly one average per source cell")
+    methods = {m: audit(source, target, values, m) for m in ("overlap", "centers")}
+    if bounds is not None:
+        if not isinstance(bounds, (tuple, list)) or len(bounds) != len(values):
+            raise ValueError("provide one [low, high] pair per source cell")
+        box = [vector(pair) for pair in bounds]
+        if any(len(pair) != 2 or not pair[0] <= value <= pair[1]
+               for pair, value in zip(box, values)):
+            raise ValueError("each interval must contain its source average")
+        for entry in methods.values():
+            entry["box_extrema"] = box_extrema(entry["defect"], box)
     return {
         "source_edges": source, "target_edges": target, "source_averages": values,
         "source_mass": integral(widths(source), values), "source_variance": variance(widths(source), values),
-        "methods": {m: audit(source, target, values, m) for m in ("overlap", "centers")}
+        "methods": methods
     }
 
 
@@ -120,9 +137,10 @@ def load_case(path):
     if not isinstance(data, dict):
         raise ValueError("expected a JSON object")
     keys = ("source_edges", "target_edges", "source_averages")
-    if set(data) != set(keys):
+    if not set(keys) <= set(data) or set(data) - {*keys, "bounds"}:
         raise ValueError("expected fields: " + ", ".join(keys))
-    return tuple(vector(data[key]) for key in keys)
+    required = tuple(vector(data[key]) for key in keys)
+    return (*required, data["bounds"]) if "bounds" in data else required
 
 
 def main():
