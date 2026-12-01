@@ -3,7 +3,7 @@ import argparse
 import csv
 from dataclasses import asdict, dataclass
 import json
-from math import sqrt
+from math import frexp, ldexp, sqrt
 from pathlib import Path
 
 import numpy as np
@@ -41,6 +41,16 @@ def block_means(values, length, method):
 def bootstrap(values, length, method, draws, rng, confidence=0.95):
     if draws < 2 or not 0 < confidence < 1:
         raise ValueError("draws must be >=2 and confidence must lie between 0 and 1")
+    values = np.asarray(values, dtype=float)
+    if values.ndim != 1 or values.size < 2 or not np.isfinite(values).all():
+        raise ValueError("provide at least two finite observations in one dimension")
+    magnitude = float(np.max(np.abs(values)))
+    exponent = frexp(magnitude)[1]
+    # Scaling by a power of two preserves binary significands and protects the
+    # squared-deviation calculation at both very large and very small units.
+    unit_shift = exponent if abs(exponent) > 450 else 0
+    if unit_shift:
+        values = np.ldexp(values, -unit_shift)
     pool = block_means(values, length, method)
     blocks = len(values) // length
     # Chunk index generation so memory scales with a bounded number of resampled blocks.
@@ -54,8 +64,12 @@ def bootstrap(values, length, method, draws, rng, confidence=0.95):
     tail = (1 - confidence) / 2
     qlow, qhigh = np.quantile(resampled - center, [tail, 1 - tail], method="linear")
     mean = float(np.mean(values))
-    return Interval(mean, float(mean - qhigh), float(mean - qlow), center,
-                    float(pool.std(ddof=0) / sqrt(blocks)), len(pool), blocks)
+    summary = [mean, mean-qhigh, mean-qlow, center, pool.std(ddof=0) / sqrt(blocks)]
+    try:
+        restored = [ldexp(float(value), unit_shift) for value in summary]
+    except OverflowError as exc:
+        raise ValueError("interval lies outside the finite float range in the original units") from exc
+    return Interval(*restored, len(pool), blocks)
 
 
 def oracle_se(n, rho):

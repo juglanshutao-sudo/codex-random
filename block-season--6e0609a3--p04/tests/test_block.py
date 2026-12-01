@@ -57,6 +57,15 @@ class BootstrapTest(unittest.TestCase):
                 self.assertEqual(res.lower, res.upper)
                 self.assertEqual(res.bootstrap_se, 0)
 
+    def test_extreme_finite_units(self):
+        for magnitude in (1.e200, 1.e-200):
+            x = [magnitude, -magnitude] * 2
+            result = bootstrap(x, 1, "iid", 99, np.random.default_rng(1))
+            self.assertAlmostEqual(result.bootstrap_se / magnitude, .5)
+        constant = bootstrap([1.e308]*4, 2, "moving", 99, np.random.default_rng(1))
+        self.assertEqual((constant.mean, constant.lower, constant.upper, constant.bootstrap_se),
+                         (1.e308, 1.e308, 1.e308, 0.))
+
     def test_translation(self):
         x = np.array([1,0,3,4,-1,9])
         a, b = [bootstrap(x + shift, 2,"moving",301,np.random.default_rng(8)) for shift in (0,7)]
