@@ -30,10 +30,17 @@ with sync_playwright() as pw:
     page.get_by_role("button",name="Opening board").click()
     page.keyboard.press("a")
     assert "Stranded" in page.locator("#status").inner_text()
+    if len(sys.argv)>1:
+        page.screenshot(path=str(root/"evidence"/(sys.argv[1]+"-stranded-mobile.png")))
     page.reload()
     assert "Stranded" in page.locator("#status").inner_text()
     page.get_by_role("button",name="Move log").click()
     assert page.get_by_role("button",name="Harvest",exact=False).count()==1
+    page.get_by_role("button",name="Replay this sow").click()
+    assert page.get_by_role("heading",name="Sow trace").is_visible()
+    assert page.locator(".trace-list li").count()==2
+    assert page.locator(".trace-list li div").all_inner_texts()==["B → C","D → Home → A"]
+    assert "empty pit" in page.locator("#dialog-body").inner_text()
     page.get_by_role("button",name="Close dialog").click()
     page.get_by_role("button",name="Campaign",exact=False).click()
     page.get_by_role("button",name="Silent plot",exact=False).click()

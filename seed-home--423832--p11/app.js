@@ -66,8 +66,26 @@
       row.append(label,info);row.setAttribute("aria-current",i===b.cursor);list.append(row);
     });
     const actions=document.createElement("div");actions.className="tools";
-    if(b.cursor){actions.append(button("Replay this sow",()=>{close();const n=node(),parent=b.nodes[n.parent];animate(E.play(parent.state,n.action,true),n.action); }));}
+    if(b.cursor)actions.append(button("Replay this sow",sowTrace));
     dialog("Move log",para("Open any recorded turn to branch from it. Previous attempts stay here. The selected turn has a dark border."),actions,list);
+  }
+  function sowTrace() {
+    const n=node(),parent=book().nodes[n.parent],result=E.play(parent.state,n.action,true);
+    const labels=parent.state.board.map((_,i)=>i===parent.state.board.length-1?"Home":alpha(i));
+    const list=document.createElement("ol");list.className="trace-list";
+    for(const leg of result.legs) {
+      const item=document.createElement("li"),title=document.createElement("strong"),drops=document.createElement("div");
+      title.textContent="Lift "+leg.count+" from "+labels[leg.from]+" · land in "+labels[leg.to];
+      const route=[];
+      for(let i=1;i<=leg.count;i++)route.push(labels[(leg.from+n.action.dir*i+labels.length*leg.count)%labels.length]);
+      drops.textContent=route.join(" → ");item.append(title,drops);list.append(item);
+    }
+    const controls=document.createElement("div");controls.className="tools";
+    controls.append(button("Back to move log",journal));
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      controls.append(button("Animate on board",()=>{close();animate(result,n.action);},"action"));
+    dialog("Sow trace",para((n.action.dir===1?"Clockwise":"Counterclockwise")+" from "+alpha(n.action.pit)+". Each arrow follows one seed drop. "+
+      ({stranded:"The final seed landed in an empty pit.",home:"The final seed landed in Home.",won:"Every seed reached Home.",cycle:"The relay repeated a position."}[result.outcome])),list,controls);
   }
   function proofPanel() {
     const start=book().nodes[0].state,proof=E.certificate(start);
