@@ -26,5 +26,5 @@ for ax, parameter, subtitle in zip(axes, ('tension','rigidity'), ('Tension T','F
     ax.spines[['top','right']].set_visible(False)
 handles, names = axes[0].get_legend_handles_labels()
 fig.legend(handles, names, loc='outside lower center', ncols=3, frameon=False, fontsize=9)
-fig.suptitle('Pinned span · 27 geometries, 256 spectra per geometry and noise level', fontsize=12)
+fig.suptitle('Pinned span · 9 geometries × 3 loads, 256 spectra per case and noise level', fontsize=12)
 fig.savefig(root/'noise-errors.png', dpi=165)

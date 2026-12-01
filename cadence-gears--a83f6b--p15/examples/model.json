@@ -1,0 +1,50 @@
+{
+  "format": "cadence-gears/1",
+  "feature": "log_metres_per_crank_revolution",
+  "policy": {
+    "min_cadence": 20.0,
+    "min_speed": 1.0,
+    "min_posterior": 0.8,
+    "max_sd": 3.5,
+    "dwell_s": 2.0,
+    "max_gap_s": 3.0,
+    "stable_log_step": 0.07
+  },
+  "bands": [
+    {
+      "id": "G1",
+      "label": "G1",
+      "mean_log": 1.1138368678103412,
+      "sd_log": 0.015,
+      "weight": 0.11764705882352941
+    },
+    {
+      "id": "G2",
+      "label": "G2",
+      "mean_log": 1.432945204227461,
+      "sd_log": 0.015,
+      "weight": 0.44919786096256686
+    },
+    {
+      "id": "G3",
+      "label": "G3",
+      "mean_log": 1.690262035875513,
+      "sd_log": 0.015,
+      "weight": 0.17267202447863494
+    },
+    {
+      "id": "G4",
+      "label": "G4",
+      "mean_log": 1.7366318490603891,
+      "sd_log": 0.015,
+      "weight": 0.26048305573526864
+    }
+  ],
+  "training": {
+    "rows": 380,
+    "stable_rows": 374,
+    "log_likelihood": 626.3931649381168,
+    "iterations": 40,
+    "input_sha256": "2740f4bbf67adca4279f9eeb2ce339a5373d72222c1b7738970a631b9596ad76"
+  }
+}

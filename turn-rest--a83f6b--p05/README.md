@@ -57,3 +57,19 @@ python3 turnrest.py /tmp/turn-rest-saltarello.musicxml --part P1 --bpm 96
 ```
 
 核验文件 SHA-256 分别为 `e22c3d5181cab2897ebeb8bde8baafe03ff207f939a5a3a520eabc958f50f575`、`34fb162c41efa1c1a32e3957b2ec53c83bbed160bdd3f919b1be731f27b34973`。项目内程序、测试及「Changing Leaves」练习谱均在本次项目中编写；外部乐谱仅发布来源、校验值与本工具的检测结果，原文件依出版方条件使用。本目录没有单独授予额外的软件许可。工程采用 Superpowers 的测试先行做法、Python 标准库与公开 MusicXML 规范。
+
+## 审查修正与调页复核
+
+另一位评审者在带有 release 的大提琴分谱中发现一处误报。第 17 小节末音延后一个四分音符释放，初版错误地把翻页前后的静默相加成三秒。V2 按各音符位置的 divisions 读取 attack 和 release，独立移动实奏起点和终点，保留书面时值与分页时刻。相同输入现在给出页前 0 秒、页后 2 秒，标为 SHORT；普通输入仍为 1 + 2 秒。测试覆盖提早和延迟、正负小数、零值、MXL 和筛选。跨出书面小节或导致零／负发声时长的偏移会给出小节号并停止。起音和延音线的组合遵循 MusicXML 的约束。[属性定义](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/note/) · [V1 重现](evidence/review-original.txt) · [V2 复测](evidence/review-fixed.txt) · [15 项测试](evidence/tests-v2.txt)
+
+V3 增加两个谱务操作。打开 `--explain` 会列出静默窗口两端所有限制该窗口的音符，包括小节、演奏遍次、谱表、声部和音高。没有前音或后音时，对应一侧显示乐曲端点。使用 `--compare` 可直接对照同一分谱两次导出，每条差异对应唯一的演奏遍次，含前翻和回翻。比较前须确认两份导出都含显式分页，且选定分部除 print 排版指令、XML 空白及属性顺序外完全相同；若原谱、音高、休止、小节编号或速度指令变化，程序要求分别分析这两份谱。
+
+```sh
+python3 turnrest.py examples/rehearsal.mxl --explain --compare examples/final.musicxml
+python3 turnrest.py /tmp/turn-rest-echigo.mxl --explain --format json
+python3 -B -m unittest -v
+```
+
+在示例初稿中，声部 2 的 G4 限制第 2 → 3 小节的页前和页后。改版后，第 8 次进入小节时原需回翻的动作消失；全曲另外出现两个四秒可用的正向翻页，两者均列在差异报告中。对真实《越後獅子》原 XML 的音高、时值和声部再核对，第 4 → 5 小节的 0.326087 秒窗口两端均为声部 1 的 F4，分别位于演奏遍次 4 和 5。[调页对照](evidence/editions.txt) · [机器可读差异](evidence/editions.json) · [真实导出的定位结果](evidence/echigo-anchors.json) · [V3 全部 19 项测试](evidence/tests-v3.txt)
+
+当前工具只给出谱上可读的静默证据。实际排印、现场换页时间以及个别乐器的放手方式仍需谱务和演奏者核对。V2 与 V3 的复核运行使用同一套独立反例；作者修复后复跑了它，独立复验由批次评审进行。
