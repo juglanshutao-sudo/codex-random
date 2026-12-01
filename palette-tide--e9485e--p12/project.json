@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-e9485e-P12",
+  "batch_id": "20261201-e9485e",
+  "slot": "P12",
+  "name": "Palette Tide · 归航灯",
+  "category": "D",
+  "purpose": "供索引色画师调整多条色带的时序，保存可重开工程并交付逐刻帧和动画。",
+  "mechanism": "在不变的索引矩阵上以整数时钟独立旋转不重叠色带，合成最小公倍周期，复用单份压缩索引数据输出逐刻局部色表 GIF。",
+  "run": "python tide.py export examples/harbor.json take01",
+  "evidence": ["examples/harbor.png","examples/harbor.json","evidence/harbor/loop.gif","evidence/harbor/cycle.json","evidence/harbor/frames","evidence/v0","evidence/verification.txt","verify.py","docs/choices.md"],
+  "status": "review_pending"
+}
