@@ -1,0 +1,15 @@
+{
+  "id": "20261201-deda2bae-P06",
+  "project_id": "20261201-deda2bae-P06",
+  "slot": "P06",
+  "batch_id": "20261201-deda2bae",
+  "name": "第十格记分簿",
+  "category": "C",
+  "main_user_action": "逐球输入倒瓶或记号，核对分数，按格更正并导出",
+  "core_mechanism": "按球架与补球资格验证，用每格后续实际投球结算红利，按格号回算更正",
+  "entry": "ledger.py",
+  "run": "python3 ledger.py show examples/usbc-150.json",
+  "demo": "sh examples/demo.sh",
+  "verification": ["python3 -m unittest discover -s tests -v", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/demo.txt"],
+  "status": "V1 awaiting independent review"
+}
