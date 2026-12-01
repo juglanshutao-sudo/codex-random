@@ -1,0 +1,50 @@
+{
+  "project_id": "20261201-fen-781d-P16",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "宫阙投书 · palace-parcel",
+  "category": "B",
+  "directory": "palace-parcel--fen--p16",
+  "purpose": "喜欢推理的玩家",
+  "core_mechanism": "逐轮消耗询问额度，依据图距离与门牌奇偶的真假陈述排除地址",
+  "inputs_outputs": "带证书的谜面和询问动作 → 最终送信及推理解答",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "reviewed_candidate": "08eeea4ce9e091635658797ba0210907bba398a9",
+  "run": "python3 -m http.server 3000",
+  "demo": "index.html",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P16-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p15"
+    ],
+    "commands": [
+      [
+        "node",
+        "verify.js"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "cab7ba8ba9de58de6d0a230e0ef128ec089c9a35ac6b7ad0c135bbb2c92fc591",
+      "app.js": "94ebc04e9facb92809ab191ad9b96de0032ccde555da998ef6623544fbb150c3",
+      "engine.js": "2c5a9d79fd0c69b5b290dcaa16df75a99afe14f7ccc817a204d62b7c4fa4e75e",
+      "evidence/desktop.png": "6e11f091c1ebefc73878c01e0682f768baff688f66735e3ec23b1d59bdc7d43a",
+      "evidence/mobile.png": "8fd8d31c8e31623a007c31b130aa76c4ee9b248cb0d930690af3d5d96dcff160",
+      "evidence/notebook.png": "37b66c29a8f02ea2d270e19581709c774bf7f49e5e5130b0a6effc7ee2b98899",
+      "evidence/v0.txt": "22ba8833588cfa4c36e73d06ccd91c38b8f1ec8739a253e9b507d83e73a59c30",
+      "evidence/v1-browser.txt": "9c31a1aec253f76c7cb332e69fe1b3c64e233a4bba59d293a7a4c276361d27ba",
+      "evidence/v1-engine.txt": "dd05315c1c3dcf1fe41d110d6ec1d519a1ff24b5f7bfd366c6d21acdc7fd7ddc",
+      "evidence/v2-boxes.txt": "14c2bf648c88f60e3e4d1415911a7a977e13356fec02888073cba3da0a03bc49",
+      "evidence/v3-browser.txt": "7035b3e32130753606e792283a3a3703285e5d5104778029c06d8294b2727206",
+      "evidence/v3-engine.txt": "dd05315c1c3dcf1fe41d110d6ec1d519a1ff24b5f7bfd366c6d21acdc7fd7ddc",
+      "index.html": "5785165eb1e4cedee1276beee8c02cdb1eb5af5707d9b62bd679e92bfc1b47ed",
+      "map.js": "7a638c5a23a213c8c022e33b34694aaacc0e62c22435c08c4e64d88379e1f5e8",
+      "probe.js": "a56901aad289e9c524386a76dbe10cd90d517bf7884fbeda588c68eff717bd29",
+      "style.css": "2d4ab0046d615dc2e18339ec8b3c0ac8dfe9a613f28571b5d938ba86ed967894",
+      "verify.js": "372a710f0f7ee2a0b701fc812c64a1bccb57fa6536f43d2e0bef7e0db479beab",
+      "verify_browser.py": "0267ef1768f8405b8334cf1e1449c6c455327c62caed9a4247c4c70a8eca9469"
+    }
+  }
+}

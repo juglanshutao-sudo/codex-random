@@ -10,8 +10,44 @@
   "directory": "button-escrow--fen--p10",
   "category": "B",
   "version": "V3",
-  "status": "独立审查中",
+  "status": "研发及独立复验通过",
   "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
-  "exploratory": false
+  "exploratory": false,
+  "reviewed_candidate": "0256b618465d7d5f76901f440c99d536ae683961",
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P10-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p15"
+    ],
+    "commands": [
+      [
+        "node",
+        "--test",
+        "tests/engine.test.js"
+      ]
+    ],
+    "sha256": {
+      "DESIGN.md": "00933c04be2b51aee2bb9ccb6ad575eb141e22f88ccfbd9c630ef25c02fc6d20",
+      "STAGES.md": "c8cd7ffb6bbd68be4e0d62de53d4fa62401b612c37052160a13dac65793e10a1",
+      "app.js": "f208c0e5c47f7fa17224695641b4c26623ff869bf139b863c484203a5fa8a4cd",
+      "engine.js": "fdb71ee3c81edba4b61440c61e8e1a64461289e4d0137139acd966ac3b7c9110",
+      "evidence/desktop.png": "c839a0af52977271c1f56f4dd7f5ddc1c48677f7f482122c393ff7aec6e38a04",
+      "evidence/mobile.png": "d6cfa447f55faaeba9cbe655e403ef8deabab0609a6dce3369b1b5978565695a",
+      "evidence/no-fee-control.json": "fd0b74848820970fec4a98ea147c35823aba316a17114a085567250f94f3c735",
+      "evidence/review.png": "1345e606ac52013508b69a7e68e76ae5eaae5cb1377d5a0a09892dbdb2209a3e",
+      "evidence/settlement.png": "2c1643794e2c041ece51264528c0fef4198c14e0adbd53404ab624401e7137a8",
+      "evidence/v0-initial.json": "9d9d312a24855e4f48ed9f27155c4bd27df653c4ed077fbdfcb90d51e58cff03",
+      "evidence/v0.json": "381959bedec5b7dd2124018b6ac3370e21f635ba6557bf207830036483d93aa0",
+      "evidence/v1-browser.json": "5300eda6a40f2f0c5745bf39da5cf8464ccc7885b78c6ce7aa2791ee32d84a2d",
+      "evidence/v1-engine.txt": "8114866e59e4f69db38ba9d42b8c4cb206756f9557e4c4bac200a95a9cbd3899",
+      "evidence/v3-browser.json": "655663d606585cb474f4d2ca0b4a93fc1264a6110f290073ef80a42728e3f642",
+      "evidence/v3-engine.txt": "28e651a811157ae1f70ac6e96e3b9af583a240920bacc302466d966589e0c719",
+      "index.html": "022b4b2f6af7a1ee716e9974c6990008aef165311de207b954cfcaf83d86efc9",
+      "style.css": "92fbf5685d0c185fed7eff07497c1adf5aa36ba8385dc1c90d758eb1824b58dd",
+      "tests/browser.py": "a696df6183ccf51232a4e1c3c04f275087a634207a64265f28cb5f097981f542",
+      "tests/engine.test.js": "9c4820e2bfe1c1c473f077342c5cf3a8bd99b0a9540eb892396745a4181b54c7",
+      "tests/probe.js": "886bcafe88a1570e0431fd37bc4e7b06dff4cfbd58d82222c75346fb574883cd"
+    }
+  }
 }

@@ -9,10 +9,49 @@
   "purpose": "科学数据整理人员",
   "core_mechanism": "STAR 分词区分引用、分号文本和缺失符号，按 loop_ 列重建单元格来源",
   "inputs_outputs": "CIF1 文件 → 带行号的表与病态诊断",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "f18e839",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "reviewed_candidate": "1cd12edf4b29bb05d22dbb9a1a6232d8bddce961",
   "run": "python3 star_ledger.py samples/NA.cif",
-  "demo": "samples/survey.cif",
-  "exploratory": false
+  "demo": "samples/NA.cif",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P05-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p07"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "c4dff510e8b947b478d363bef09b3353bfaac26940a9e8de652d7fe0a78f50be",
+      "evidence/column.json": "6fd58dd1a833ce160425d067ca4e075fb228277f7c07ddd9fbe00600f3a8f18e",
+      "evidence/damaged.txt": "1b323b2dd97254d6ed3615659755942ba3c4229a352432fbd981005ec4a7b74f",
+      "evidence/gemmi_compare.py": "119680742a829e960fbe1659eef68aff28b49f733210a26a17a4dad57d904755",
+      "evidence/v0.py": "6cd02e0db9e3f5ad82a672982b588895a758471a3433dd1c05d7d6369c3b99ad",
+      "evidence/v0.txt": "eb2602d3f28dc3bc5aef7a4768ad09b7172859993ca4f5c9a194b9c99b90862f",
+      "evidence/v1-gemmi.txt": "8a3a8af7ca18101e1b154f68d2ceb4fa44c94d938e85290b0f42016849bdb85d",
+      "evidence/v1-tests.txt": "ef93062b7cd695bef9df94e4aa02a1ab20b1451c8bbe1f77a01a4c0839a0bbb7",
+      "evidence/v1.sha256": "ff67a24ea9e4d5bfea47a05af27e614e3ab48f0b763997fec121ea038351437e",
+      "evidence/v2-tests.txt": "d34631f5dd614c28127a1b92ef6f0c1bfb8baf06d7f049b1056ee68fd3997e25",
+      "evidence/v3-tests.txt": "e6281e05c94c0bb53cf4570b28cf0098fbbb4043e67bf16f4ee1493201b852c2",
+      "evidence/v3.sha256": "20dd4b6e85c5cc9768734bb427f1c4131c26632d7f3503b26ffce183e4e3154e",
+      "samples/NA.cif": "325116dae44c0d864aec19f5a44e1236ef309cc2b54e564d8189ee4c024a20ea",
+      "samples/damaged.cif": "3447d5100edf2c6475a623fcaa805da405e726852c34b4f7baa1515bf8093946",
+      "samples/survey.cif": "412debee7d8518afb52140682a2a05633c938b2cf2012e530914c1dfe22d0220",
+      "star_ledger.py": "fcc468ce8ee4495e8d60ed97267aa82ea14a586be684a34dd472d251eab4f6a7",
+      "tests/test_column.py": "3593afb7445c2512828dceae9bc702f0824b494dd0c9decd703495feeb08b6da",
+      "tests/test_ledger.py": "e386e6eac6e97dc468c370326f1ff176d07b2b5a40d191fcc436430f6a28ab7b"
+    }
+  },
+  "demand_validated": true,
+  "demand_evidence": "README.md#需求依据与参照"
 }

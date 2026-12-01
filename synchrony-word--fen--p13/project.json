@@ -9,10 +9,49 @@
   "purpose": "自动机学习者",
   "core_mechanism": "子集图 BFS 加不可合并状态对证书",
   "inputs_outputs": "状态转移与字母表 → 复位词、轨迹或障碍",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "67cb656",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "reviewed_candidate": "ee9de27f8b8dba029f08680c5794dcf8909b3b45",
   "run": "python3 synchrony.py solve samples/cerny4.json",
-  "demo": "evidence/cerny4.json",
-  "exploratory": false
+  "demo": "evidence/fallback.json",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P13-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p01"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "e839ee47dadd0f46d6c530aeb3c34229057c70214e620bab0d240e9d1870489d",
+      "evidence/cerny4.json": "58e84e328f62434f4d71399e6cba07be4cb3bc25f5ceeb8b5e65caafb7deb60e",
+      "evidence/fallback-sweep.csv": "eadc08bdf170961afc5ff406404a2546701467f8452a06ba2429e3426aabe0a3",
+      "evidence/fallback-verify.json": "b506c44b5b4ff7011fa02a05a06ac59295a28830f7bd4f7678612e8090ee3bdf",
+      "evidence/fallback.json": "110802033ab7f6918d4de822c73b8c718cc971a1f66ed16c9d413304b685b038",
+      "evidence/fallback_sweep.py": "150c2a9d6d916e8103a8aef7cb549a7a8f419ff7a1bf12b6704d152f6a2241ea",
+      "evidence/frontier_probe.py": "f8f1e1de3b88798c8108af11f8e7bc0b98db7b2fdf9340bb550874071f701854",
+      "evidence/lanterns.json": "e1a829a442b3c9d1d03a6aaa0ea13182cf67bad555573de99ae6f2d62e51f8f6",
+      "evidence/limited.json": "840044c4aa4fa22913d6fbebcc8014c5d8ca4ca1ddbf7113a627c92c4202845c",
+      "evidence/v0.txt": "64672f77470893b4249d42200fa76cae8a522e5e57c152743b86db17e6c5c83b",
+      "evidence/v0_probe.py": "e782bf47a0e3ed563d12f8b34505b73fc1e89335d8babe56140ca9bd0946312c",
+      "evidence/v1-tests.txt": "b1ad8979e2e9e693369db3bbed6ac7d6cdfc1b62d89a0cbea2df39ad77a36096",
+      "evidence/v2-after.txt": "598b9dd4ff2542813b1c74722cf116bcf99511fa8df0b383793fe19b1b28a3f3",
+      "evidence/v2-before.txt": "7270a6a18900cac1fc6e665f2930217f5af8e0c0bf5215df481994461f3007a0",
+      "evidence/v3-tests.txt": "15f730743963126ae8d7af25a6f532328c7f530b95be8540fa15e7e60e5cd6e0",
+      "machine.py": "8bf792383b75a4b9af6fc271801d9fb14f2a74ce0ce488f7a68e2f39d3e5deea",
+      "samples/cerny4.json": "aebcf5cf1c61071b5c765f417cb47aa4dce01650bd4b577507799240bddeff71",
+      "samples/lanterns.json": "5fef78a5e8763fabcb3e9535f5c8170211ff0f700a7c133c6f3065cbd0ebcbe4",
+      "solve.py": "6ee5f9cad6f8db337d023c405975b096a0b57310ac996dbbba1fb4a09faf4258",
+      "synchrony.py": "90264f1677d4983c1b6d38ba8c495eaa4e5c23819361439382912ab0cf1308f9",
+      "test_fallback.py": "b51bd0c79191544daa7d61d74977a5c487723960160c0ab580e953800394d222",
+      "test_synchrony.py": "195de9d30f65fbaa2f3e5f64087b10cbac5dd3130c9a61007099a2ca500cff76",
+      "verify.py": "525f6cbeb15ade67409f0db1b9a513b68e3e8c1bfc9bf3abef91882bba39a473"
+    }
+  }
 }

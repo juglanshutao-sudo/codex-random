@@ -9,10 +9,46 @@
   "purpose": "声音创作者",
   "core_mechanism": "有种子的窗函数叠加、时间扫描与立体声分布",
   "inputs_outputs": "PCM 与乐谱 → 立体声 WAV 和渲染配方",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "333c971",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "reviewed_candidate": "14a8400f3fa004e8ad5b917958774d066fa13fb2",
   "run": "python3 grain.py render samples/ruler.wav samples/rain-ruler.json my-rain --seed 37",
   "demo": "samples/edition-37/mix.wav",
-  "exploratory": false
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P12-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p16",
+      "/root/p04"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "4ecd0866cfcfbf57d89a184a3b4fd6bcb75f82de9467cd03e16a67e275c8f9fd",
+      "evidence/edition-37-v1.json": "a26a501c9db272a0eb1b9d2eaf67d9b3d03d97f883979db8894283adedb8b00d",
+      "evidence/phase_check.py": "242815441ee6a387ee1f3957f8ac881bc396759050d2337b1b66f61f1dfccd6b",
+      "evidence/v0.txt": "a87880021ed611a959b8138e4b68700d16bef0086d502c5aaad5cea9b5d46614",
+      "evidence/v1-audio.txt": "6eff091686052e2ef85309114de63ed7004d12680e1e51d9130ee29a6fa33d2a",
+      "evidence/v1-tests.txt": "d4a5eb0fdc4830a63902e3c14c9ccf242dadfe884522b725cd0b8757d48c1b0c",
+      "evidence/v2-tests.txt": "ebf621ba5ec8066ca5c30e2079a8c1f95ac5c4634b21465d96de845bdd436b13",
+      "evidence/v3-phase.txt": "4af0943a877d9d52087394d2d5f52ea28b673899c4ff7cac81902b866f6251ef",
+      "evidence/v3-tests.txt": "07c9f4ca5880fbb4c358c4ea61e5aca33688da7a8ef23e1baebaa64bb2eae6d3",
+      "grain.py": "383c85a4aea879f15919ad0ed87743d1328af561b0e3f67772d6bcee03e0c921",
+      "probe.py": "7674e2d4a63f580e5310697ed0a03a9faf0ebdbd4b6acd3a1ed37389dcc710cb",
+      "samples/edition-37/mix.wav": "72f60a3b81d8089b523f5212ec1ec0186bffeee7f715eded548dc07ee6a430d5",
+      "samples/edition-37/recipe.json": "07ad9a91d3ba5ffd81128d2c055037107b45684e432178916b719924be138699",
+      "samples/make_source.py": "17c8c2af35946400e04dda3f34c2d75dd07128813a9a0819bebd8e0132369b29",
+      "samples/rain-ruler.json": "d4e72d9fe77be2539d4b90c0619653686debc7fa34652fd3396c9614f92a1caa",
+      "samples/ruler.wav": "8d2920dddc316853c8aa068001c19c725926b5cb225ea085148040ebf1adf30e",
+      "test_grain.py": "d3a8a1f962adc2a873f9a953432d5a537a17e043247ccc0719902c7ea490a110"
+    }
+  },
+  "demand_validated": true,
+  "demand_evidence": "README.md"
 }
