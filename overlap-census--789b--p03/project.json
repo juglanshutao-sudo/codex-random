@@ -1,0 +1,15 @@
+{
+  "title": "两次捕获，多少个体？ · Overlap Census",
+  "project_id": "20261201-789b5e3a-P03",
+  "slot": "P03",
+  "category": "F",
+  "mechanism": "在固定样本量下按具名个体的四种去向累加整数权重，精确反演超几何区间并检验覆盖率",
+  "purpose": "实验设计者评估有限样本、零重叠选择及不可见异质性对两轮重捕估计的影响",
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "bash verify.sh",
+  "demo": "evidence/overlap.png",
+  "review": "awaiting_review",
+  "evidence": "evidence/iterations.md",
+  "owner": "/root/p03"
+}
