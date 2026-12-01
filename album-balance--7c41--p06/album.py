@@ -58,14 +58,21 @@ def read_raw(paths, rate, channels):
             "-i", "concat:" + "|".join(p.name for p in paths)]
 
 
+def meter_summary(paths, rate, channels, filters):
+    result = ffmpeg(*read_raw(paths, rate, channels), "-af", filters,
+                    "-f", "null", "-", cwd=paths[0].parent)
+    return result.stderr.rsplit("Summary:", 1)[-1]
+
+
 def measure(paths, rate, channels):
-    result = ffmpeg(*read_raw(paths, rate, channels), "-af",
-                    "ebur128=peak=true:framelog=quiet", "-f", "null", "-",
-                    cwd=paths[0].parent)
-    summary = result.stderr.rsplit("Summary:", 1)[-1]
+    summary = meter_summary(paths, rate, channels, "ebur128=framelog=quiet")
+    # Flush the final partial block and the peak interpolator into silence.
+    # Only this meter receives the padding; programme loudness and audio do not.
+    peaks = meter_summary(paths, rate, channels,
+                          "apad=pad_dur=0.5,ebur128=peak=true:framelog=quiet")
     integrated = re.search(r"I:\s+([-\d.]+) LUFS", summary)
     threshold = re.search(r"Threshold:\s+([-\d.]+) LUFS", summary)
-    peak = re.search(r"Peak:\s+(-?inf|[-\d.]+) dBFS", summary)
+    peak = re.search(r"Peak:\s+(-?inf|[-\d.]+) dBFS", peaks)
     if not (integrated and threshold and peak):
         raise AlbumError("FFmpeg did not return the ebur128 measurement summary")
     i, gate, tp = map(float, (integrated[1], threshold[1], peak[1]))
