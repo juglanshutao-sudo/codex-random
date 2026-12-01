@@ -2,10 +2,29 @@
 import argparse
 import json
 import sys
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 from checker import matches, verify
 from problem import normalize, read, render
+
+
+
+def save_proof(proof, destination, source):
+    target = Path(destination).resolve()
+    if target.exists() and target.samefile(source):
+        raise ValueError("proof destination must differ from input")
+    pending = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent,
+                                prefix=".cover-clause-", delete=False) as stream:
+            pending = Path(stream.name)
+            json.dump(proof, stream, indent=2)
+            stream.write("\n")
+        pending.replace(target)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
 
 
 def report(proof):
@@ -67,9 +86,7 @@ def main():
             proof = minimize(p)
             verify(p, proof)
             if args.proof:
-                if Path(args.proof).resolve() == Path(args.problem).resolve():
-                    raise ValueError("proof destination must differ from input")
-                Path(args.proof).write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8")
+                save_proof(proof, args.proof, args.problem)
             report(proof)
     except (ValueError, OSError, RecursionError) as error:
         print(f"Error: {error}", file=sys.stderr)

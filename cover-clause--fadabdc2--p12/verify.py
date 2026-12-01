@@ -128,6 +128,22 @@ def main():
         assert "minterm 3 (11)" in cli("compare", "examples/bridge.json", '["--"]', status=1)
         assert "Equivalent on 2" in cli("compare", "examples/bridge.json", '["-0"]')
         assert "Error" in cli("compare", "examples/bridge.json", '["-"]', status=2)
+        source = Path(temp) / "source.json"
+        source_bytes = (ROOT / "examples/bridge.json").read_bytes()
+        source.write_bytes(source_bytes)
+        alias = Path(temp) / "same-input.json"
+        alias.hardlink_to(source)
+        assert "must differ" in cli("solve", source, "--proof", alias, status=2)
+        assert source.read_bytes() == source_bytes == alias.read_bytes()
+        # A successful export should replace the destination entry, preserving
+        # any independent name for the old certificate.
+        old_file = Path(temp) / "previous.json"
+        old_file.write_text("existing certificate")
+        output = Path(temp) / "new-proof.json"
+        output.hardlink_to(old_file)
+        cli("solve", source, "--proof", output)
+        assert old_file.read_text() == "existing certificate"
+        assert "Verified cost 2" in cli("check", source, output)
         cert.write_text('{"on": [], "on": []}')
         assert "repeated JSON key" in cli("solve", cert, status=2)
     print("PASS invalid inputs, independent replay, saved evidence and real solve/check/compare CLI")
