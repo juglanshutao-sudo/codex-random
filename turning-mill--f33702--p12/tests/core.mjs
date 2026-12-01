@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {challenges,legal,play,lines,mills,position,positionKey,bot,count,replay,record} from "../engine.mjs";
+const open=challenges[0].start();
+const wins=legal(open).filter(a=>play(open,a).newMills.includes(12));
+assert.deepEqual(wins,[{type:"spin",ring:1,dir:1}]);
+assert.equal(legal(open).filter(a=>a.type==="move").some(a=>play(open,a).pending),false);
+const turned=play(open,wins[0]);
+assert.deepEqual(turned.newMills,[12]);
+assert.equal(turned.player,0);
+assert.deepEqual(turned.tokens,[0,1]);
+assert.deepEqual(lines[12],[1,9,17]);
+const taken=play(turned,legal(turned)[0]);
+assert.equal(taken.player,1);
+assert.equal(count(taken,1),5);
+assert.deepEqual(replay(record("north",2,[wins[0],legal(turned)[0]])),taken);
+console.log("PASS North Gate: only Middle clockwise closes north; zero ordinary mills; one token, one legal capture, exact replay.");

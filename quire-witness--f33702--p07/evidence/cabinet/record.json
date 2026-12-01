@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "object": "Cabinet exercise · model A",
+  "sources": {
+    "bench": "Original teaching fixture. Inspection sheet A: edge 1–6 is continuous; the cut at 5 remains attached to 2; modern leaf 22b is tipped to its guard. Pairs inside the central fold could not be traced.",
+    "guess": "Exercise hypothesis A: the central leaves could share a fold; fibres are obscured."
+  },
+  "quires": [
+    {
+      "id": "A",
+      "materials": [
+        {
+          "id": "1",
+          "position": 1,
+          "status": "present",
+          "folio": "20",
+          "form": "bifolium",
+          "remnant": "",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "2",
+          "position": 2,
+          "status": "present",
+          "folio": "21",
+          "form": "bifolium",
+          "remnant": "",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "3",
+          "position": 3,
+          "status": "present",
+          "folio": "22",
+          "form": "unknown",
+          "remnant": "",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "4",
+          "position": 4,
+          "status": "present",
+          "folio": null,
+          "form": "unknown",
+          "remnant": "",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "5",
+          "position": 5,
+          "status": "replacement",
+          "folio": "22b",
+          "form": "singleton",
+          "remnant": "",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "5.original",
+          "position": 5,
+          "status": "superseded",
+          "folio": null,
+          "form": "bifolium",
+          "remnant": "stub",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "6",
+          "position": 6,
+          "status": "present",
+          "folio": "23",
+          "form": "bifolium",
+          "remnant": "",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "7",
+          "position": 7,
+          "status": "missing",
+          "folio": null,
+          "form": "unknown",
+          "remnant": "unseen",
+          "sources": [
+            "bench"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "id": "R1",
+          "ends": [
+            "1",
+            "6"
+          ],
+          "certainty": "attested",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "R2",
+          "ends": [
+            "2",
+            "5.original"
+          ],
+          "certainty": "attested",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "id": "R3",
+          "ends": [
+            "3",
+            "4"
+          ],
+          "certainty": "proposed",
+          "sources": [
+            "guess"
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "left": "1",
+          "right": "2",
+          "between": []
+        },
+        {
+          "left": "2",
+          "right": "3",
+          "between": []
+        },
+        {
+          "left": "3",
+          "right": "4",
+          "between": []
+        },
+        {
+          "left": "4",
+          "right": "5",
+          "between": []
+        },
+        {
+          "left": "5",
+          "right": "6",
+          "between": []
+        }
+      ]
+    }
+  ]
+}

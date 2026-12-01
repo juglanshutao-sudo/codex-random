@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "object": "Cabinet exercise · model A",
+  "sources": {
+    "bench": "Original teaching fixture. Inspection sheet A: edge 1–6 is continuous; the cut at 5 remains attached to 2; modern leaf 22b is tipped to its guard. Pairs inside the central fold could not be traced.",
+    "guess": "Exercise hypothesis A: the central leaves could share a fold; fibres are obscured."
+  },
+  "quires": [
+    {
+      "id": "A",
+      "leaves": [
+        {
+          "status": "present",
+          "folio": "20",
+          "material": "unknown",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "status": "present",
+          "folio": "21",
+          "material": "unknown",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "status": "present",
+          "folio": "22",
+          "material": "unknown",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "status": "present",
+          "folio": null,
+          "material": "unknown",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "status": "replacement",
+          "folio": "22b",
+          "material": "singleton",
+          "sources": [
+            "bench"
+          ],
+          "original": {
+            "remnant": "stub",
+            "sources": [
+              "bench"
+            ]
+          }
+        },
+        {
+          "status": "present",
+          "folio": "23",
+          "material": "unknown",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "status": "missing",
+          "folio": null,
+          "material": "unknown",
+          "sources": [
+            "bench"
+          ],
+          "remnant": "unseen"
+        }
+      ],
+      "relations": [
+        {
+          "ends": [
+            "1",
+            "6"
+          ],
+          "certainty": "attested",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "ends": [
+            "2",
+            "5.original"
+          ],
+          "certainty": "attested",
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "ends": [
+            "3",
+            "4"
+          ],
+          "certainty": "proposed",
+          "sources": [
+            "guess"
+          ]
+        }
+      ]
+    }
+  ]
+}

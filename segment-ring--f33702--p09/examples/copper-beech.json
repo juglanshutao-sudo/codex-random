@@ -1,0 +1,14 @@
+{
+  "kerf_mm": 2.4,
+  "rings": [
+    {"id":"foot","species":"beech","segments":8,"outer_radius_mm":44,"inner_radius_mm":0,"height_mm":12,"allowance_mm":1.5},
+    {"id":"belly","species":"maple","segments":12,"outer_radius_mm":71,"inner_radius_mm":42,"height_mm":15,"allowance_mm":2,"phase_deg":15},
+    {"id":"lip","species":"beech","segments":16,"outer_radius_mm":85,"inner_radius_mm":64,"height_mm":12,"allowance_mm":1.5}
+  ],
+  "boards": [
+    {"id":"B1","species":"beech","length_mm":360,"width_mm":48,"thickness_mm":14,"trim_each_end_mm":8},
+    {"id":"B2","species":"beech","length_mm":420,"width_mm":49,"thickness_mm":14,"trim_each_end_mm":10},
+    {"id":"M1","species":"maple","length_mm":235,"width_mm":38,"thickness_mm":17,"trim_each_end_mm":6},
+    {"id":"M2","species":"maple","length_mm":260,"width_mm":40,"thickness_mm":16,"trim_each_end_mm":6}
+  ]
+}

@@ -1,0 +1,95 @@
+"""Fixed-size archival sheets: each bank has room for up to eight relation lanes."""
+import unicodedata
+from xml.etree import ElementTree as ET
+
+
+def element(parent, tag, **attrs):
+    return ET.SubElement(parent, tag, {k.replace("_","-"):str(v) for k,v in attrs.items()})
+
+
+def text_at(parent, x, y, value, size=3.3, **attrs):
+    node = element(parent, "text", x=x, y=y, font_size=size, **attrs)
+    node.text = str(value)
+    return node
+
+
+def short(value, limit):
+    units = 0
+    for i, char in enumerate(value):
+        units += 2 if unicodedata.east_asian_width(char) in ("F","W") else 1
+        if units > limit:
+            return value[:max(0,i-1)] + "…"
+    return value
+
+
+def paper_files(report):
+    source_ids = {k: f"S{i}" for i,k in enumerate(report["sources"],1)}
+    for qi,q in enumerate(report["quires"],1):
+        nodes = q["materials"]
+        row = {n["id"]:i for i,n in enumerate(nodes)}
+        page = 0
+        for base in range(0,len(nodes),10):
+            chunk = nodes[base:base+10]
+            last = base + len(chunk) - 1
+            visible = [e for e in q["relations"] if row[e["ends"][0]] <= last and row[e["ends"][1]] >= base]
+            for bank in range(0,max(1,len(visible)),8):
+                page += 1
+                svg = ET.Element("svg", {"xmlns":"http://www.w3.org/2000/svg","viewBox":"0 0 210 297",
+                    "width":"210mm","height":"297mm","font-family":"DejaVu Sans, sans-serif","fill":"#202c30"})
+                element(svg,"title").text = f"{report['object']} · Quire {q['id']} · Plate {page}"
+                element(svg,"desc").text = "Ordered binding positions with attested and proposed material conjugacies."
+                element(svg,"rect",x=0,y=0,width=210,height=297,fill="white")
+                text_at(svg,14,15,"QUIRE WITNESS   /   COLLATION RECORD",3,font_weight="bold",letter_spacing=".45")
+                text_at(svg,196,15,f"{qi:03d}  /  {page:02d}",3,text_anchor="end")
+                element(svg,"line",x1=14,y1=19,x2=196,y2=19,stroke="#30434a",stroke_width=".45")
+                text_at(svg,14,32,short(report["object"],46),6,font_family="DejaVu Serif, serif")
+                text_at(svg,14,42,f"Quire {short(q['id'],21)}   ·   material rows {base+1}–{last+1} of {len(nodes)}",3.5)
+                text_at(svg,14,53,"PAIRING",2.8,font_weight="bold")
+                text_at(svg,74,53,"POSITION",2.8,font_weight="bold")
+                text_at(svg,106,53,"FOLIO",2.8,font_weight="bold")
+                text_at(svg,141,53,"MATERIAL / SOURCE",2.8,font_weight="bold")
+                def y_at(index):
+                    return 65 + 15 * (index - base)
+                for j,n in enumerate(chunk,base):
+                    y = y_at(j)
+                    g = element(svg,"g",data_material=n["id"])
+                    element(g,"title").text = str(n)
+                    element(g,"line",x1=14,y1=y+7,x2=196,y2=y+7,stroke="#dae0e1",stroke_width=".25")
+                    text_at(g,74,y+1,n["id"],3.2)
+                    folio = n["folio"]
+                    if folio is None:
+                        folio = "—" if n["status"] in ("missing","superseded") else "[unnumbered]"
+                    text_at(g,106,y+1,short(folio,12),3.4)
+                    text_at(g,141,y,short(n["status"]+" / "+(n["remnant"] or n["form"]),27),3.0)
+                    text_at(g,141,y+4.5,short(", ".join(source_ids[s] for s in n["sources"]),28),2.7,fill="#4b5c63")
+                    element(g,"circle",cx=69,cy=y,r="1.05",stroke="#20363e",
+                            fill="white" if n["status"] in ("missing","superseded") else "#20363e")
+                edges = visible[bank:bank+8]
+                for i,e in enumerate(edges):
+                    a,b = e["ends"]
+                    above,below = row[a] < base, row[b] > last
+                    ya,yb = (57 if above else y_at(row[a])), (y_at(last)+5 if below else y_at(row[b]))
+                    x = 17 + i*5.7
+                    d = f"M {x if above else 69} {ya} H {x} V {yb} H {x if below else 69}"
+                    p = element(svg,"path",d=d,fill="none",stroke="#254653",stroke_width=".55",
+                                data_from=a,data_to=b,data_relation=e["id"],data_certainty=e["certainty"])
+                    if e["certainty"] == "proposed":
+                        p.set("stroke-dasharray","1.5 1.2")
+                    if above:
+                        element(svg,"path",d=f"M {x-1} {ya+1} l 1 -1 1 1",fill="none",stroke="#254653",stroke_width=".5")
+                    if below:
+                        element(svg,"path",d=f"M {x-1} {yb-1} l 1 1 1 -1",fill="none",stroke="#254653",stroke_width=".5")
+                element(svg,"line",x1=14,y1=209,x2=196,y2=209,stroke="#30434a",stroke_width=".4")
+                text_at(svg,14,216,"CONJUGATE MATERIALS",2.8,font_weight="bold",letter_spacing=".3")
+                if not edges:
+                    text_at(svg,14,226,"No conjugacy recorded for these positions.",3.5)
+                for i,e in enumerate(edges):
+                    x,y = 14 + 94*(i//4), 225+9*(i%4)
+                    ends = " ↔ ".join(e["ends"])
+                    text_at(svg,x,y,f"{e['id']}   {ends}   {e['certainty']}",3.25)
+                    text_at(svg,x,y+3.7,short(", ".join(source_ids[s] for s in e["sources"]),32),2.6,fill="#4b5c63")
+                text_at(svg,14,265,"Solid line = attested fold     ·     Dashed line = proposed fold",3.3)
+                text_at(svg,14,272,"Hollow dot = absent or superseded material     ·     Arrow = line continues",3.1)
+                text_at(svg,14,280,"See materials.csv and sources.csv for complete labels and evidence.",3.1)
+                yield f"q{qi:03d}-{page:02d}.svg", ET.tostring(svg,encoding="utf-8",xml_declaration=True)
+
