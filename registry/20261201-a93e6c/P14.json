@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-a93e6c-P14-01",
+  "claim_sequence": 78,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "c45d2d7e18f24b38832ace3868dd0573",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "实时系统学生定位抢占时序中的首次超期",
+  "main_user_action": "配置周期任务、策略与时限并回放调度轨迹",
+  "core_mechanism": "独立事件队列模拟抢占式EDF和固定优先级",
+  "inputs_outputs": "任务参数→执行片段、响应时间和超期证据",
+  "distinct_from_related_projects": [
+    "既有列车占线游戏不模拟处理器抢占事件"
+  ],
+  "project_path": "deadline-glass--a93e6c--p14",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "F",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

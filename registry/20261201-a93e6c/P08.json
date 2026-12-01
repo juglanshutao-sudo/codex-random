@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-a93e6c-P08-01",
+  "claim_sequence": 72,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "383325896db74a298ea863e5d2d4d6c0",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "地学数据使用者在分析前核对打包后的观测值",
+  "main_user_action": "读取NetCDF变量，复算缺测与比例转换，抽查和导出可追踪样点",
+  "core_mechanism": "按CF约定在存储域判断缺失/有效范围，再应用缩放偏移",
+  "inputs_outputs": "NetCDF文件与变量→原码/物理值对照及汇总",
+  "distinct_from_related_projects": [
+    "对方GTFS匹配接续，本项处理地学数值编码"
+  ],
+  "project_path": "cf-lens--a93e6c--p08",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

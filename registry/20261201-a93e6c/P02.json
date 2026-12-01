@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-a93e6c-P02-01",
+  "claim_sequence": 66,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "04272b73d3e9400bad5f3db646e4789f",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "建筑物理学习者评估周期边界下墙体的热响应",
+  "main_user_action": "改变墙厚、激励周期与表面边界，读衰减和相位",
+  "core_mechanism": "与连续解析解独立对照的有限体积热传导和单热容近似",
+  "inputs_outputs": "热物性与边界→复数热响应、收敛数据",
+  "distinct_from_related_projects": [
+    "既有序号51比较显隐式时间步成本，本项对照集中热容和连续墙体频率响应，在膜边界测热流振幅和相位，不比时间积分方法"
+  ],
+  "project_path": "cellar-heat--a93e6c--p02",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "F",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

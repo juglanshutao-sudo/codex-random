@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-a93e6c-P09-01",
+  "claim_sequence": 73,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "149455036810468fa226aa8814a06427",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "玩家在有限个回合内播种、分配库存并完成收成契约",
+  "main_user_action": "选坑取籽沿环播种，利用落点和收获时机与对手竞逐",
+  "core_mechanism": "逐粒播种、末粒触发与可消费的收成合约形成回合策略",
+  "inputs_outputs": "种子与行动→棋局、可核算积分与终局",
+  "distinct_from_related_projects": [
+    "对方竞拍用出价获物，本项无竞价，围绕环上移动和落点"
+  ],
+  "project_path": "seed-circuit--a93e6c--p09",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "B",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

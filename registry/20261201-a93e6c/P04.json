@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-a93e6c-P04-01",
+  "claim_sequence": 68,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "375e18e718e646efb44022f816e197c2",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "音频研究者辨别估计器八度错误条件",
+  "main_user_action": "生成可听音高样例、比较两个估计器与拒答",
+  "core_mechanism": "逐例对照YIN与自相关的谐波与噪声试验",
+  "inputs_outputs": "带真值单声音频→WAV、逐例误差和分层汇总",
+  "distinct_from_related_projects": [
+    "既有声学作品合成/定位声音，本项测估计错误"
+  ],
+  "project_path": "pitch-ledger--a93e6c--p04",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "F",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

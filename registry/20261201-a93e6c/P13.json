@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-a93e6c-P13-01",
+  "claim_sequence": 77,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "186c27dd5d9a4a17b4ec6caadd4ce64c",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "科学计算者执行能诊断量纲及仿射温标的表达式",
+  "main_user_action": "声明带单位的量、计算并在错误位置得到解释",
+  "core_mechanism": "源码位置解析、量纲运算和绝对温度/温差类型语义",
+  "inputs_outputs": "表达式程序→值或定位的类型错误",
+  "distinct_from_related_projects": [
+    "旧仿真内部单位固定，本项为独立语言与执行器"
+  ],
+  "project_path": "unit-forge--a93e6c--p13",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "G",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

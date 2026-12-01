@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-a93e6c-P07-01",
+  "claim_sequence": 71,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "973548e0b17f4d94b62673e72dfb0942",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "颗粒分析实验人员复核筛分称重数据",
+  "main_user_action": "录入逐筛留存质量和总样，审计质量闭合并读粒径分位数",
+  "core_mechanism": "累计通过率及对数粒径内插，量程外分位删失",
+  "inputs_outputs": "孔径和逐筛质量→粒径曲线样表、分位数与质量平衡报告",
+  "distinct_from_related_projects": [
+    "区别于对方分层抽样，本项计算实物筛余的粒级分布"
+  ],
+  "project_path": "sieve-passport--a93e6c--p07",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-a93e6c-P01-01",
+  "claim_sequence": 65,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "c1a083eb44ca4adba73da70ff1b62c45",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "时间序列工程师比较两个区间流的等价连接计划",
+  "main_user_action": "给出半开区间与分布，对比索引和端点扫描的候选工作量",
+  "core_mechanism": "活动区间扫描与按起点二分的索引基线，独立暴力对账",
+  "inputs_outputs": "带标识区间对→重叠结果、候选数、活动峰值与实验表",
+  "distinct_from_related_projects": [
+    "对方StationXML按时钟覆盖给出缺失，本项比较连接物理算法的反例与成本"
+  ],
+  "project_path": "interval-forge--a93e6c--p01",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "G",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

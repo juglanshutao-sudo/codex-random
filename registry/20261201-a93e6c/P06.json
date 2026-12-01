@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-a93e6c-P06-01",
+  "claim_sequence": 70,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "3c12c4a26e8a4a27b37b1d42534ac5e1",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "排班者预查跨时区周班的空跳和重叠",
+  "main_user_action": "展开周班、明确歧义策略并检查班次冲突",
+  "core_mechanism": "用时区规则进行双向映射、区间扫描和确定实例导出",
+  "inputs_outputs": "有时区的周班表→冲突表、CSV/ICS",
+  "distinct_from_related_projects": [
+    "铁路谜题调度虚构线路，本项解析民用时区规则"
+  ],
+  "project_path": "calendar-fold--a93e6c--p06",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

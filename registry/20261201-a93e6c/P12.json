@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-a93e6c-P12-01",
+  "claim_sequence": 76,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "d62e70914c4045bc9861c30fb8936d99",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "手写字符研究学习者审查离线模型的置信与形变敏感性",
+  "main_user_action": "输入数字图像并查看近邻证据、校准拒识和具体失败案例",
+  "core_mechanism": "训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验",
+  "inputs_outputs": "真实有许可数字图像与用户图→预测/拒答、近邻图和扰动报告",
+  "distinct_from_related_projects": [
+    "不同于融合多个OCR转录和文本路由，本项从单张像素图做可拒识分类"
+  ],
+  "project_path": "ink-neighbor--a93e6c--p12",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "E",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a93e6c",
+  "project_id": "20261201-a93e6c-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-a93e6c-P05-01",
+  "claim_sequence": 69,
+  "transaction_id": "2fbeaf18-7cf8-494c-9629-51aa01209b82",
+  "attempt_id": "8bce307cdf184bd8bc67cadb26133223",
+  "based_on_coordination_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "purpose": "陶艺工作室从原料化学分析单核对釉方",
+  "main_user_action": "导入原料氧化物质量组成和配方，计算并比较两批配方",
+  "core_mechanism": "用氧化物分子量和熔剂组归一化推导Unity Molecular Formula，追溯各原料贡献",
+  "inputs_outputs": "原料分析表和克数→氧化物摩尔表、归一化配方、差异",
+  "distinct_from_related_projects": [
+    "旧陶器项目编辑轮廓，本项只计算配方化学并保留输入来源"
+  ],
+  "project_path": "glaze-balance--a93e6c--p05",
+  "work_branch": "lab/20261201-a93e6c",
+  "category": "C",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:05:59+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Project-specific charter, source study and independent core validation"
+}
