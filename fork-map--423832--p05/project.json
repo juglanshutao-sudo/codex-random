@@ -7,18 +7,68 @@
   "category": "C",
   "owner": "/root/p05",
   "project_path": "fork-map--423832--p05",
-  "purpose": "为馆员清点旧 Mac 档案中的 AppleDouble 伴生文件和资源分叉",
-  "main_user_action": "扫描目录或 ZIP，核对路径和区间，并将双分叉哈希导出 JSON",
-  "core_mechanism": "精确配对伴生路径，验证大端类型化描述符与相交范围，流式散列资源分叉",
+  "purpose": "馆员配对 AppleDouble 伴生文件并审计资源分叉",
+  "main_user_action": "馆员配对 AppleDouble 伴生文件并审计资源分叉",
+  "core_mechanism": "解码描述符表及条目区间，发现重叠、截断和缺失数据文件并散列",
   "form": "Python command-line tool",
-  "keywords": ["AppleDouble", "digital preservation", "resource fork", "ZIP", "SHA-256", "archival intake"],
+  "keywords": [
+    "AppleDouble",
+    "digital preservation",
+    "resource fork",
+    "ZIP",
+    "SHA-256",
+    "archival intake"
+  ],
   "demand_driven": true,
   "exploratory": false,
   "version": "V3",
-  "status": "independently-reviewed",
+  "status": "研发与独立复验通过",
   "source_sha256": "b428dc50fe931cb5fa6af5107c0a6f4e7daaa5200ee92bace985c198ef1013f2",
   "verify": "python -B -m unittest discover -s tests -v",
-  "demo": "python -B forkmap.py scan examples/folio-intake.zip --hash-data",
-  "evidence": ["evidence/v0.txt", "evidence/intake.json", "evidence/tests.txt", "evidence/memory.txt"],
-  "review": "../_lab/batches/20261201-423832b170/reviews/P05-functional.md"
+  "demo": "evidence/intake.json",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/intake.json",
+    "evidence/tests.txt",
+    "evidence/memory.txt"
+  ],
+  "review": "REVIEW.md",
+  "inputs_outputs": "伴生文件目录 → 分叉清单与配对诊断",
+  "verified_code_commit": "ef2076da419077c8a090226320ca68669e7a7530",
+  "verified_files": {
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "evidence/intake.json": "097f79d98907ae2784c26a851339e93c6d54589453af3b6b2d8caea8a72f5a94",
+    "evidence/intake.txt": "93eebc5c76e0819b41f4b1551ad63107b659e2d7cb6a2ba8edea932a595075a9",
+    "evidence/memory.py": "d9685ac81c41e5a75e9efc7fb22e13b2334d74c16733c5ec165513fa0e7fd79f",
+    "evidence/memory.txt": "880ee3360d5bf658b310d82aa5a04320d3f35533a8c9b0d8c7c173cb5155f6aa",
+    "evidence/probe.py": "46f4e1247daf7cae1ff8aec4bec930fbc141348e4685fe846ea05b4293b697ba",
+    "evidence/tests.txt": "c1d62ea36139ec1ab50860265b7452cfd3324e723cc4ba8a3ded2a5c7c4830d9",
+    "evidence/v0.txt": "66d79bba02ab3f67fd2acbc71e9a36c0067f1eba4eff6574684d77491878e3ee",
+    "examples/NOTICE": "801c90f52f1f9623de82ea9f3b1c6bbe057ba704ae2435a5715867453c46769f",
+    "examples/build_intake.py": "afe5810d701f4ef54acb9ff95ee0398ef0c6a153e12e6a4f2af2a01d3e8bde5a",
+    "examples/file-and-directory.zip": "4247d4fbe5dfba8f3f60701387b25b5e72d4ced3f4e19606d794f7dea8223dd0",
+    "examples/folio-intake.zip": "bfaaf8662c23dea728e6a4a27eb03a5c0fa08d43ebc7dddd58e0adaae9605059",
+    "examples/macosx-file3.zip": "c64dcbffe3b6edf6545d5be088d3aa455e577c6883b20a205ee0976eef6e2a78",
+    "forkmap.py": "b428dc50fe931cb5fa6af5107c0a6f4e7daaa5200ee92bace985c198ef1013f2",
+    "tests/test_forkmap.py": "261bc831ac8bfe30ec73de6b695e3906c6ec6bf3798bac79969beb269abdcac2"
+  },
+  "run": "python forkmap.py scan examples/folio-intake.zip --hash-data",
+  "test_command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p06",
+      "role": "functional",
+      "path": "_lab/batches/20261201-423832b170/reviews/P05-functional.md"
+    }
+  ],
+  "demand_evidence": "README.md"
 }

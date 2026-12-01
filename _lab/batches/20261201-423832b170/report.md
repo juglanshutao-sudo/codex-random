@@ -12,10 +12,10 @@ Linux x86_64 · 1 名主智能体，最多同时运行 6 名子智能体。每�
 |P04|[Coupon Observatory](../../../coupon-observatory--423832--p04/) · 研究者估计下一次抽到新类别的条件概率|V1 已固定，独立审查中|[受审版本 78fc7d6](https://github.com/juglanshutao-sudo/codex-random/tree/78fc7d6e868ed62ab7b24c5c409e88627248bcbc/coupon-observatory--423832--p04)|
 |P05|[Fork Map](../../../fork-map--423832--p05/) · 馆员配对 AppleDouble 伴生文件并审计资源分叉|V1 已固定，独立审查中|[受审版本 adf2f85](https://github.com/juglanshutao-sudo/codex-random/tree/adf2f85b5a9eda6e1a227419eceae0f87e89d329/fork-map--423832--p05)|
 |P06|[Zone Transition Lens](../../../zone-transition-lens--423832--p06/) · 导入地方时间日志者按因果次序核对回拨歧义|V1 已固定，独立审查中|[受审版本 d976665](https://github.com/juglanshutao-sudo/codex-random/tree/d97666526c499dd03be249cea624546474cbaed0/zone-transition-lens--423832--p06)|
-|P07|JATS Thread · 期刊制作人员检查排版前跨引用|已登记，排队或开发中|登记 856|
-|P08|Sparse Image Map · 镜像发布维护者核对 Android sparse 分块的逻辑布局和校验|已登记，排队或开发中|登记 857|
-|P09|Mirror Disk · 访客在双曲圆盘绘制一个纹样并追踪镜像轨道|已登记，排队或开发中|登记 858|
-|P10|Kayles Stage · 玩家面对若干连续灯列，轮流熄灭相邻一盏或两盏争夺末手|已登记，排队或开发中|登记 859|
+|P07|[JATS Thread](../../../jats-thread--423832--p07/) · 期刊制作人员检查排版前跨引用|V1 已固定，独立审查中|[受审版本 9293223](https://github.com/juglanshutao-sudo/codex-random/tree/9293223447b729f63760d2b7ab150c955bcf47ad/jats-thread--423832--p07)|
+|P08|[Sparse Image Map](../../../sparse-image-map--423832--p08/) · 镜像发布维护者核对 Android sparse 分块的逻辑布局和校验|V1 已固定，独立审查中|[受审版本 10ff7b4](https://github.com/juglanshutao-sudo/codex-random/tree/10ff7b47635718839600e6457be233d58b591320/sparse-image-map--423832--p08)|
+|P09|[Mirror Disk](../../../mirror-disk--423832--p09/) · 访客在双曲圆盘绘制一个纹样并追踪镜像轨道|V1 已固定，独立审查中|[受审版本 ffb9d2e](https://github.com/juglanshutao-sudo/codex-random/tree/ffb9d2e5290b8c1cef79712d788fdb2579c7be4e/mirror-disk--423832--p09)|
+|P10|[Kayles Stage](../../../kayles-stage--423832--p10/) · 玩家面对若干连续灯列，轮流熄灭相邻一盏或两盏争夺末手|V1 已固定，独立审查中|[受审版本 f31e199](https://github.com/juglanshutao-sudo/codex-random/tree/f31e199c4626fe125d7a574b5063995df3599b2b/kayles-stage--423832--p10)|
 |P11|Seed Home · 玩家把播种盘最后一粒送入家仓来解开连走残局|已登记，排队或开发中|登记 860|
 |P12|Combinator Lantern · 语言学习者逐步检查组合子表达式的归约|已登记，排队或开发中|登记 861|
 |P13|Burning Graph · 代数学生检验有汇图稳定状态是否常返|已登记，排队或开发中|登记 862|
