@@ -574,6 +574,20 @@
     "path": "growth-press--33bd978d--p10"
   },
   {
+    "title": "Hankel Decay",
+    "summary": "Hankel 矩阵铅笔估计复极点并与插值 FFT 峰值比较",
+    "category": "F",
+    "status": "已完成",
+    "source": "hankel-decay--7e32a9--p01/project.json",
+    "source_sha256": "8651fc0fcbee529a9b1e0cfc49d5c4c58acd16206890baa218597eeb16032040",
+    "project_id": "20261202-7e32a9-P01",
+    "version": "V3",
+    "review": "review.md",
+    "run": "OPENBLAS_NUM_THREADS=1 python decay.py --out reproduced",
+    "batch_id": "20261202-7e32a9",
+    "path": "hankel-decay--7e32a9--p01"
+  },
+  {
     "title": "毛刺时序台 · Hazard Relay",
     "summary": "事件堆、同步事件分批、惯性延迟与传输延迟比较",
     "category": "G",
@@ -712,6 +726,20 @@
     "run": "python invite.py examples/inbox/*.ics",
     "batch_id": "20261201-d87c50",
     "path": "invite-ledger--d87c50--p07"
+  },
+  {
+    "title": "Join Quota",
+    "summary": "按复合键分别聚合并精确计算乘积，再用数据库实际连接复核",
+    "category": "C",
+    "status": "已完成",
+    "source": "join-quota--7e32a9--p05/project.json",
+    "source_sha256": "6b5e38f39853613db1556b6bffb81cc7f5279bc09e296514bddc0f6df7a6ae60",
+    "project_id": "20261202-7e32a9-P05",
+    "version": "0.3.0",
+    "review": "evidence/v2-review.md",
+    "run": "python3 join_quota.py --help",
+    "batch_id": "20261202-7e32a9",
+    "path": "join-quota--7e32a9--p05"
   },
   {
     "title": "Kepler-18 · 恒星的三种节拍",

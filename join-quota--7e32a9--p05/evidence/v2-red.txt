@@ -1,0 +1,14 @@
+test_explicit_key_pair_and_large_field (test_join_quota.JoinQuotaTests.test_explicit_key_pair_and_large_field) ... FAIL
+
+======================================================================
+FAIL: test_explicit_key_pair_and_large_field (test_join_quota.JoinQuotaTests.test_explicit_key_pair_and_large_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/join-quota--7e32a9--p05/test_join_quota.py", line 100, in test_explicit_key_pair_and_large_field
+    self.assertEqual(rejected.returncode, 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+FAILED (failures=1)
