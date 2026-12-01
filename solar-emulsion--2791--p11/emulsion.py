@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-VERSION = '1.0.0'
+VERSION = '2.0.0'
 STEP = 1 / 3  # minutes; exposure samples at interval midpoints
 BOTTOM = -15.0
 FIELDS = ('date', 'daylight_min', 'camera_min', 'unblocked_min', 'effective_min')
@@ -92,26 +92,72 @@ def landscape(w, h, top, scene):
     return np.asarray(img)>0
 
 
-def transmission(day, seed, minutes, weather):
-    if weather == 'clear':
-        return np.ones_like(minutes)
-    if weather == 'overcast':
-        return np.zeros_like(minutes)
-    rng = rng_for(seed,day.toordinal())
-    # Time-correlated weather creates breaks; the daily term can erase whole arcs.
+def daily_cloud(ordinal, seed, minutes):
+    """Cloud field inside a single day; also the unsmoothed V1 reference."""
+    rng = rng_for(seed,ordinal)
     veil = rng.uniform(-.3,.95)
     coarse = np.interp(minutes, np.linspace(0,1440,13), rng.normal(0,.43,13))
     fine = np.interp(minutes, np.linspace(0,1440,85), rng.normal(0,.12,85))
     return np.clip((veil + coarse + fine) * 1.55, 0, 1)
 
 
-def collect(a, start, days, mask):
+def transmission(day, seed, minutes, weather):
+    if weather == 'clear':
+        return np.ones_like(minutes)
+    if weather == 'overcast':
+        return np.zeros_like(minutes)
+    minutes = np.asarray(minutes, dtype=float)
+    ordinal = day.toordinal()
+    cloud = daily_cloud(ordinal,seed,minutes)
+    # Adjacent days use the same pair of anchors spanning midnight, even when
+    # rendered independently. Only the junction's 90 minutes are replaced.
+    radius = 45
+    for boundary, left_day in [(0,ordinal-1),(1440,ordinal)]:
+        inside = np.abs(minutes-boundary) < radius
+        if np.any(inside):
+            left = daily_cloud(left_day,seed,1440-radius)
+            right = daily_cloud(left_day+1,seed,radius)
+            cloud[inside] = np.interp(minutes[inside]-boundary,[-radius,radius],[left,right])
+    return cloud
+
+
+def time_grid(day, a, w, h, step, adaptive):
+    count = round(1440/step)
+    edges = np.linspace(0,1440,count+1)
+    centers = (edges[:-1]+edges[1:])/2
+    if not adaptive:
+        return centers, np.diff(edges)
+    # Bound projected travel on each half interval. Use angular differences
+    # around the shortest arc so the back of the camera never joins to the front.
+    az,alt = sun(day,edges,a.lat,a.lon)
+    midaz,midalt = sun(day,centers,a.lat,a.lon)
+    displacements = []
+    for endaz,endalt in [(az[:-1],alt[:-1]),(az[1:],alt[1:])]:
+        dx = ((midaz-endaz+180)%360-180)*(w-1)/a.fov
+        dy = (midalt-endalt)*(h-1)/(a.top-BOTTOM)
+        displacements.append(np.hypot(dx,dy))
+    gap = 2*np.maximum(*displacements)
+    # Limit cost for a very narrow FOV. A residual singularity at the exact
+    # zenith is inherent in azimuth/altitude coordinates.
+    subdivisions = np.clip(np.ceil(gap/.30),1,256).astype(int)
+    wholly_below = np.maximum.reduce([alt[:-1],midalt,alt[1:]]) < -.1
+    distance = np.abs((midaz-a.facing+180)%360-180)
+    half_span = gap*.5*a.fov/(w-1)
+    outside = distance-half_span > a.fov/2
+    subdivisions[wholly_below | outside] = 1
+    widths = np.repeat(np.diff(edges)/subdivisions,subdivisions)
+    starts = np.repeat(edges[:-1],subdivisions)
+    offsets = np.arange(len(widths)) - np.repeat(np.cumsum(subdivisions)-subdivisions,subdivisions)
+    return starts + (offsets+.5)*widths, widths
+
+
+def collect(a, start, days, mask, step=STEP, adaptive=True):
     h,w = mask.shape
     trace = np.zeros((h,w),dtype=np.float64)
     rows = []
-    minutes = (np.arange(round(1440/STEP))+.5)*STEP
     for offset in range(days):
         day = start + timedelta(days=offset)
+        minutes,weights = time_grid(day,a,w,h,step,adaptive)
         az, alt = sun(day,minutes,a.lat,a.lon)
         x,y,inside = project(az,alt,a.facing,a.fov,w,h,a.top)
         lit = alt > 0
@@ -120,7 +166,7 @@ def collect(a, start, days, mask):
         cy = np.rint(np.clip(y,0,h-1)).astype(int)
         seen = camera & ~mask[cy,cx]
         x,y = x[seen],y[seen]
-        signal = STEP * transmission(day,a.seed,minutes,a.weather)[seen]
+        signal = weights[seen] * transmission(day,a.seed,minutes,a.weather)[seen]
         ix,iy = x.astype(int),y.astype(int)
         fx,fy = x-ix,y-iy
         # Remove blocked destinations and renormalize near silhouette edges.
@@ -132,7 +178,7 @@ def collect(a, start, days, mask):
         norm = sum(k[2] for k in kernels)
         for xx,yy,weight in kernels:
             np.add.at(trace,(yy,xx),signal*weight/norm)
-        rows.append((day.isoformat(),lit.sum()*STEP,camera.sum()*STEP,seen.sum()*STEP,signal.sum()))
+        rows.append((day.isoformat(),weights[lit].sum(),weights[camera].sum(),weights[seen].sum(),signal.sum()))
     return trace, rows
 
 
@@ -221,7 +267,7 @@ def main():
         writer.writerow(FIELDS)
         writer.writerows((r[0],*(f'{v:.8f}' for v in r[1:])) for r in rows)
     recipe = {k:v for k,v in vars(a).items() if k not in ('output','start','days','season','year')}
-    recipe.update(version=VERSION,start=start.isoformat(),days=days,step_seconds=round(STEP*60),bottom=BOTTOM)
+    recipe.update(version=VERSION,start=start.isoformat(),days=days,max_step_seconds=round(STEP*60),target_step_px=.30,bottom=BOTTOM)
     (a.output/'recipe.json').write_text(json.dumps(recipe,indent=2)+'\n')
     print(f'{days} days | {a.width} × {h} | {trace.sum():.3f} effective minutes | {a.output}')
 
