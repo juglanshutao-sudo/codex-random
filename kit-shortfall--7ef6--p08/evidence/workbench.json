@@ -1,0 +1,69 @@
+{
+  "complete_kits": 2,
+  "pick_list": [
+    {
+      "line": "Input link",
+      "sku": "J-B",
+      "bin": "Cart",
+      "quantity": 3
+    },
+    {
+      "line": "Input link",
+      "sku": "J-B",
+      "bin": "Reel",
+      "quantity": 1
+    },
+    {
+      "line": "Test link",
+      "sku": "J-A",
+      "bin": "Blue drawer",
+      "quantity": 2
+    },
+    {
+      "line": "Washer",
+      "sku": "W",
+      "bin": "Tray 1",
+      "quantity": 2
+    },
+    {
+      "line": "Washer",
+      "sku": "W",
+      "bin": "Tray 2",
+      "quantity": 2
+    }
+  ],
+  "next_kit_shortage": {
+    "target_kits": 3,
+    "lines": [
+      "Input link",
+      "Test link"
+    ],
+    "approved_stock": {
+      "J-A": 2,
+      "J-B": 4
+    },
+    "required": 9,
+    "available": 6,
+    "deficit": 3,
+    "total_demand": 15,
+    "min_cut_capacity": 12,
+    "max_filled": 12,
+    "partial_assignment": [
+      {
+        "line": "Input link",
+        "sku": "J-A",
+        "quantity": 2
+      },
+      {
+        "line": "Input link",
+        "sku": "J-B",
+        "quantity": 4
+      },
+      {
+        "line": "Washer",
+        "sku": "W",
+        "quantity": 6
+      }
+    ]
+  }
+}
