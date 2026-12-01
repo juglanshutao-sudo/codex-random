@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P07",
+  "project_id": "20261201-heliograph-4e0021-P07",
+  "owner": "/root/marc",
+  "claim_event_id": "2aca7f0c-9222-4ea5-b8d0-135992bd8a48",
+  "transaction_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "attempt_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "claim_sequence": 712,
+  "based_on_coordination_commit": "0b66871b4592939e9026e52d351809def4c5f6f7",
+  "title": "Script Link",
+  "category": "C",
+  "purpose": "For cataloguers validating parallel-script MARC21 descriptions.",
+  "main_user_action": "Pair an 880 parallel representation with its base field and classify ambiguous, missing and unmatched links.",
+  "core_mechanism": "Index record-local $6 linking tags, occurrence numbers, repeat counts and explicit unlinked occurrences without flattening repeated subfields.",
+  "inputs_outputs": "MARCXML collection → bilingual field concordance and reviewable row diagnostics.",
+  "distinct_from_related_projects": [
+    "Folio Sort #133 indexes identifiers, Marc Folio #218 handles ISO2709 byte framing; this audits alternate-script pair semantics."
+  ],
+  "project_path": "script-link--4e0021--p07",
+  "work_branch": "batch/20261201-heliograph-4e0021",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:23:31.413130+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner feasibility trial, then V1 and independent review."
+}

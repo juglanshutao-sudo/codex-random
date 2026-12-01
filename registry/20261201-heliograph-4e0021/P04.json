@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P04",
+  "project_id": "20261201-heliograph-4e0021-P04",
+  "owner": "/root/winding",
+  "claim_event_id": "c94ee15e-56fe-422e-96e6-1e5340bc8084",
+  "transaction_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "attempt_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "claim_sequence": 709,
+  "based_on_coordination_commit": "0b66871b4592939e9026e52d351809def4c5f6f7",
+  "title": "Winding Fill Census",
+  "category": "F",
+  "purpose": "For vector artists and graphics engineers checking compound directed contours.",
+  "main_user_action": "Compare filled regions under even-odd and nonzero winding, reverse selected contours and examine disjoint examples.",
+  "core_mechanism": "Partition polygonal walks by edge crossing heights, integrate winding bands using rational arithmetic and compare compound/retraced contour classes against an independent sampling oracle.",
+  "inputs_outputs": "Rational directed polygon walks and orientation families → exact areas per winding multiplicity and disagreement witnesses.",
+  "distinct_from_related_projects": [
+    "#242 studies numerical cancellation in simple polygon areas, #248 rasterizes ROIs, and #254 axis-aligned regions. This quantifies exact fill-rule disagreements on directed self-intersections and overlaps."
+  ],
+  "project_path": "winding-census--4e0021--p04",
+  "work_branch": "batch/20261201-heliograph-4e0021",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:23:31.413130+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner feasibility trial, then V1 and independent review."
+}

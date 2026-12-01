@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P11",
+  "project_id": "20261201-heliograph-4e0021-P11",
+  "owner": "/root/catchword",
+  "claim_event_id": "18219467-7b9b-42ca-91f9-b8f0896364b9",
+  "transaction_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "attempt_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "claim_sequence": 716,
+  "based_on_coordination_commit": "0b66871b4592939e9026e52d351809def4c5f6f7",
+  "title": "Catchword",
+  "category": "B",
+  "purpose": "For mystery readers investigating a misbound early printed book.",
+  "main_user_action": "Inspect textual catchwords, signatures and conjugate leaves; reconstruct gatherings to recover the missing narrative.",
+  "core_mechanism": "A physical-conjugacy constraint solver checks shuffled or missing leaf evidence against an authored story; cases have testable editorial solutions.",
+  "inputs_outputs": "Shuffled witness leaves and observed marks → checked collation, narrative evidence and solved casebook.",
+  "distinct_from_related_projects": [
+    "Gather Proof and Foldroom impose known pages for printing; this deduces unknown order and missing material from incomplete evidence in a mystery. #551 starts from encoded leaf positions and materializes conjugate diagrams. Catchword instead uses evidence cards, competing hypotheses, and an original mystery to recover previously unknown assignments."
+  ],
+  "project_path": "catchword--4e0021--p11",
+  "work_branch": "batch/20261201-heliograph-4e0021",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:23:31.413130+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner feasibility trial, then V1 and independent review."
+}

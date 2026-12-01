@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P08",
+  "project_id": "20261201-heliograph-4e0021-P08",
+  "owner": "/root/playlist",
+  "claim_event_id": "f6456c4c-6f7d-454a-9e4a-8267de4f32c0",
+  "transaction_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "attempt_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "claim_sequence": 713,
+  "based_on_coordination_commit": "0b66871b4592939e9026e52d351809def4c5f6f7",
+  "title": "Inline Vow",
+  "category": "C",
+  "purpose": "For localization engineers checking translated XLIFF 2 segments before reintegration.",
+  "main_user_action": "Audit inline code identity, pairing, copy/delete/reorder restrictions and translated spanning pairs with per-segment evidence.",
+  "core_mechanism": "Interpret XLIFF inline code constraints within a unit, relate paired and isolated source/target code occurrences, classify permitted edits and produce location-specific diagnostics.",
+  "inputs_outputs": "XLIFF 2 source/target bilingual documents → auditable reintegration-readiness report and edge-case examples.",
+  "distinct_from_related_projects": [
+    "TMX translation retrieval and gettext plural/printf checks do not model XLIFF 2 inline markup permissions. M3U relink withdrawn against #584."
+  ],
+  "project_path": "inline-vow--4e0021--p08",
+  "work_branch": "batch/20261201-heliograph-4e0021",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:23:31.413130+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner feasibility trial, then V1 and independent review."
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P13",
+  "project_id": "20261201-heliograph-4e0021-P13",
+  "owner": "/root/flash",
+  "claim_event_id": "22985a87-c311-4eb1-b8d8-c2aca5b30f17",
+  "transaction_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "attempt_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "claim_sequence": 718,
+  "based_on_coordination_commit": "0b66871b4592939e9026e52d351809def4c5f6f7",
+  "title": "Flash Ledger",
+  "category": "G",
+  "purpose": "For embedded programmers qualifying event-log recovery under interrupted writes.",
+  "main_user_action": "Append framed records to simulated NOR flash, interrupt program and sector rotation steps, recover and validate the acknowledged prefix.",
+  "core_mechanism": "Model erased bits, one-way programming, erase sectors, wrap and commit markers; enumerate interrupted write prefixes and compare against an independent durability oracle.",
+  "inputs_outputs": "Geometry and append trace → recovered records, cut-point matrix and replayable failing states.",
+  "distinct_from_related_projects": [
+    "#237 uses a copy-on-write tree with double root slots; this studies circular append-only records in erase-block flash and interrupted reclamation."
+  ],
+  "project_path": "flash-ledger--4e0021--p13",
+  "work_branch": "batch/20261201-heliograph-4e0021",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:23:31.413130+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner feasibility trial, then V1 and independent review."
+}

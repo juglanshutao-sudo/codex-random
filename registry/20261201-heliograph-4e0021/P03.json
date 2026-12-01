@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P03",
+  "project_id": "20261201-heliograph-4e0021-P03",
+  "owner": "/root/window",
+  "claim_event_id": "a2730a08-17ae-46d4-aeab-e5f6bd6a73e0",
+  "transaction_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "attempt_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "claim_sequence": 708,
+  "based_on_coordination_commit": "0b66871b4592939e9026e52d351809def4c5f6f7",
+  "title": "Edge Echo",
+  "category": "F",
+  "purpose": "For signal analysts deciding how much of a short forward-backward filtered recording can be trusted.",
+  "main_user_action": "Crop known histories to identical short recordings, choose a boundary treatment and inspect error as a function of distance from each end.",
+  "core_mechanism": "Compare forward-backward Butterworth initial states from Gustafsson's method versus odd, even and constant reflection against the same interior of a much longer reference; hold samples fixed while varying unseen continuation.",
+  "inputs_outputs": "Filter cutoff, finite record lengths and controlled continuation families → boundary-error curves, trusted margins and indistinguishable-history counterexamples.",
+  "distinct_from_related_projects": [
+    "#659 took window scalloping/masking. #355 estimates room decay. Edge Echo instead evaluates how signal continuation assumptions determine errors in zero-phase IIR filtering of finite records."
+  ],
+  "project_path": "edge-echo--4e0021--p03",
+  "work_branch": "batch/20261201-heliograph-4e0021",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:23:31.413130+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner feasibility trial, then V1 and independent review."
+}

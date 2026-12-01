@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P16",
+  "project_id": "20261201-heliograph-4e0021-P16",
+  "owner": "/root/research_systems",
+  "claim_event_id": "b2f44cd8-a175-4e0c-a0ed-91688d61fc5c",
+  "transaction_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "attempt_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "claim_sequence": 721,
+  "based_on_coordination_commit": "0b66871b4592939e9026e52d351809def4c5f6f7",
+  "title": "Steel Triage",
+  "category": "E",
+  "purpose": "For learners and inspection analysts reviewing labeled steel surface measurements.",
+  "main_user_action": "Train offline, predict ranked fault labels with abstention, trace feature contributions and record editable reviewer decisions.",
+  "core_mechanism": "Fit a measured multiclass model with distinct evaluation/calibration data, score confidence and retain traceable per-row model explanations and overrides.",
+  "inputs_outputs": "Open UCI labeled steel measurements and independent rows → trained model, review queue, model card and evaluation.",
+  "distinct_from_related_projects": [
+    "Existing classifiers label digits, text or audio; this task uses real published steel geometry and light measurements, with traceable deferrals/overrides for seven fault types."
+  ],
+  "project_path": "steel-triage--4e0021--p16",
+  "work_branch": "batch/20261201-heliograph-4e0021",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:23:31.413130+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner feasibility trial, then V1 and independent review."
+}

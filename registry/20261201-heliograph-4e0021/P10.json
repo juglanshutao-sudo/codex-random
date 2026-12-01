@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P10",
+  "project_id": "20261201-heliograph-4e0021-P10",
+  "owner": "/root/narration",
+  "claim_event_id": "5a3bdf0c-1e84-4996-9528-1806f1012eec",
+  "transaction_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "attempt_id": "b7bd325a-6319-4df5-bcda-bcb1cd3ace16",
+  "claim_sequence": 715,
+  "based_on_coordination_commit": "0b66871b4592939e9026e52d351809def4c5f6f7",
+  "title": "Margin Choir",
+  "category": "D",
+  "purpose": "For accessible-media authors editing silent-film audio description.",
+  "main_user_action": "Place descriptions, intentionally extend action when a gap is too short, and review the resulting edition.",
+  "core_mechanism": "Compile author cue/recording pairs into a single extended audio-description edit map that holds images during overflow, retimes captions and renders an accessible deliverable.",
+  "inputs_outputs": "Video, timestamped description audio/text and captions → rendered edition plus traceable extension/caption plan.",
+  "distinct_from_related_projects": [
+    "Cue Loom retimes captions; this authors described film editions by mixing actual narration and extending picture with reviewable sync."
+  ],
+  "project_path": "margin-choir--4e0021--p10",
+  "work_branch": "batch/20261201-heliograph-4e0021",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:23:31.413130+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner feasibility trial, then V1 and independent review."
+}
