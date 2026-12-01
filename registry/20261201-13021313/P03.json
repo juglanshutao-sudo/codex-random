@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "title": "变点后的预测带",
+  "slug": "shockband",
+  "category": "F",
+  "claim_event_id": "20261201-13021313-P03-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "814246ee-e4d1-4f9e-9ace-7b8705c157b4",
+  "claim_sequence": 371,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "时间序列研究者在方差跃变前后逐步回放预测带。",
+  "main_user_action": "时间序列研究者在方差跃变前后逐步回放预测带。",
+  "core_mechanism": "因果滚动残差分位数与固定 split conformal 区间在异方差冲击时比较覆盖、宽度及区间分数。",
+  "inputs_outputs": "带已知真值的需求轨迹 → 条件覆盖、分段宽度、区间分数",
+  "distinct_from_related_projects": [
+    "测预测带校准，不是触发改变报警的检测器。"
+  ],
+  "project_path": "shockband--13021313--p03",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

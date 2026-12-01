@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "title": "细梁锁定实验",
+  "slug": "shearlock",
+  "category": "F",
+  "claim_event_id": "20261201-13021313-P01-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "bf816e1e-a762-4c1c-a314-deb25bfe19be",
+  "claim_sequence": 369,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "力学研究者扫梁的长厚比与网格，比对悬臂端位移。",
+  "main_user_action": "力学研究者扫梁的长厚比与网格，比对悬臂端位移。",
+  "core_mechanism": "双节点 Timoshenko 梁的完全 vs 选择性减缩积分，以解析剪切与弯曲挠度和离散刚度作对照。",
+  "inputs_outputs": "尺寸和网格 → 挠度误差、锁定区和边界结果",
+  "distinct_from_related_projects": [
+    "已有杆架轴力不比较剪切锁定、积分方案与长厚比。"
+  ],
+  "project_path": "shearlock--13021313--p01",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

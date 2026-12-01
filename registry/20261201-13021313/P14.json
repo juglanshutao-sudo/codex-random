@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "六面墨旅",
+  "slug": "inkdie",
+  "category": "B",
+  "claim_event_id": "20261201-13021313-P14-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "522c3953-4bb9-481b-903e-e792da2c292a",
+  "claim_sequence": 382,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "玩家在印台间滚动一个立方体，为各个指定格留下目标面上的颜色。",
+  "main_user_action": "玩家在印台间滚动一个立方体，为各个指定格留下目标面上的颜色。",
+  "core_mechanism": "滚动保留立方体 24 个朝向，并根据地面印泥改变物理面状态，以有限步完成有先后要求的盖印。",
+  "inputs_outputs": "关卡、滚动指令 → 盖印图、通关和最短见证",
+  "distinct_from_related_projects": [
+    "不涉及撒种、灯路或轨道；彩色状态随立方体物理面运动且可被改写。"
+  ],
+  "project_path": "inkdie--13021313--p14",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "工期约束证书",
+  "slug": "timewitness",
+  "category": "G",
+  "claim_event_id": "20261201-13021313-P16-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "f5a94233-6167-459d-8a81-2a3015fb62ee",
+  "claim_sequence": 384,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "排班者输入事件之间的上下界，获得可行时刻表或具体矛盾闭环。",
+  "main_user_action": "排班者输入事件之间的上下界，获得可行时刻表或具体矛盾闭环。",
+  "core_mechanism": "将差分约束化成简单时序网络，用带边标签的最短路复原负环证书与窗口界限。",
+  "inputs_outputs": "事件、时差范围 → 日程、可核查冲突证书",
+  "distinct_from_related_projects": [
+    "不同于时区交集与班次换乘，允许双向差分约束与不可行性见证。"
+  ],
+  "project_path": "timewitness--13021313--p16",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

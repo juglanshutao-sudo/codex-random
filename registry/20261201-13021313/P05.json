@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "标本附表对账",
+  "slug": "dwc-link",
+  "category": "C",
+  "claim_event_id": "20261201-13021313-P05-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "16fb72b3-50d7-4226-83c1-48fd90dac742",
+  "claim_sequence": 373,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "馆藏数据发布者在提交 Darwin Core Archive 前定位附表找不到的核心记录。",
+  "main_user_action": "馆藏数据发布者在提交 Darwin Core Archive 前定位附表找不到的核心记录。",
+  "core_mechanism": "依 meta.xml 声明解码 core 和 extension 记录，显式处理核心 ID 重复、扩展外键缺失与字段来源。",
+  "inputs_outputs": "Darwin Core Archive → 诊断、记录来源、关联导出",
+  "distinct_from_related_projects": [
+    "归档哈希和 METS 页序工具不核对物种数据核心行与扩展记录。"
+  ],
+  "project_path": "dwc-link--13021313--p05",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

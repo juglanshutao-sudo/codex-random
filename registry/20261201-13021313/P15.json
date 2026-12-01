@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "title": "拼布落缝序",
+  "slug": "seamorder",
+  "category": "D",
+  "claim_event_id": "20261201-13021313-P15-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "df660093-b4e6-4af5-90a3-ddb2ff1db370",
+  "claim_sequence": 383,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "纸样拼布作者输入多边形拼块，判断能否逐次直缝拼成整片，并导出编号缝线。",
+  "main_user_action": "纸样拼布作者输入多边形拼块，判断能否逐次直缝拼成整片，并导出编号缝线。",
+  "core_mechanism": "在平面拼块的共有直线边上寻找能贯穿当前面域、不截断任何布片的分割，递归出具切分/缝合树或不可行证据。",
+  "inputs_outputs": "拼块多边形 → 缝序树、编号 SVG、不可缝区域",
+  "distinct_from_related_projects": [
+    "纸书拼版或图片拼贴不验证基础纸拼布的可缝几何；已有田字切分博弈不从成品逆求可施工顺序。"
+  ],
+  "project_path": "seamorder--13021313--p15",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

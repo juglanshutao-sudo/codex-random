@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "title": "爬升账本",
+  "slug": "ridgeledger",
+  "category": "C",
+  "claim_event_id": "20261201-13021313-P06-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "4908caec-5442-4956-9e48-4f0fab72b31d",
+  "claim_sequence": 374,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "徒步记录维护者核查 GPX 的累积海拔，并定位影响读数的片段。",
+  "main_user_action": "徒步记录维护者核查 GPX 的累积海拔，并定位影响读数的片段。",
+  "core_mechanism": "分轨段累计，比较逐点与有阈值迟滞的爬升，输出逐段转折证据，隔离高程缺失与不同轨段。",
+  "inputs_outputs": "GPX 1.1、阈值 → 总量、可回溯 CSV/JSON",
+  "distinct_from_related_projects": [
+    "地形分水岭流水仿真与自行车配速都不核对实测轨迹累计爬升。"
+  ],
+  "project_path": "ridgeledger--13021313--p06",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

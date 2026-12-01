@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "同刻排队实验",
+  "slug": "tickwheel",
+  "category": "G",
+  "claim_event_id": "20261201-13021313-P04-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "562ebd50-8426-4344-8ef2-2c7a2d5bec06",
+  "claim_sequence": 372,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "模拟器作者重放相同调度流，查看不同事件队列在峰值与稀疏时的开销。",
+  "main_user_action": "模拟器作者重放相同调度流，查看不同事件队列在峰值与稀疏时的开销。",
+  "core_mechanism": "固定或自适应循环日历桶与堆稳定调度，记录扫描、重分桶、时间和出队等价性。",
+  "inputs_outputs": "事件时钟和分布 → 工作量、耗时、反例",
+  "distinct_from_related_projects": [
+    "相近的缓存/外排序研究不调度新生成的未来事件。"
+  ],
+  "project_path": "tickwheel--13021313--p04",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

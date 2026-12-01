@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "倒排表的交叉点",
+  "slug": "posting-run",
+  "category": "G",
+  "claim_event_id": "20261201-13021313-P02-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "2251263c-44a1-49fc-828f-5b2ae5e8426d",
+  "claim_sequence": 370,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "索引工程师改变同密度文档号的聚簇程度，重放相同区域查询。",
+  "main_user_action": "索引工程师改变同密度文档号的聚簇程度，重放相同区域查询。",
+  "core_mechanism": "比较同页目录的位图游程包与 delta-ULEB128 postings，测量全部序列化字节与查询检查量。",
+  "inputs_outputs": "带种子 ID、查询轨迹 → 真实编码、大小、选择性读取计数",
+  "distinct_from_related_projects": [
+    "与外排序、缓存准入和压缩图像的输入语义与比较基线不同。"
+  ],
+  "project_path": "posting-run--13021313--p02",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}

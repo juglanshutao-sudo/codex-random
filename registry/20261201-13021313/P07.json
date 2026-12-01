@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-13021313",
+  "project_id": "20261201-13021313-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "灯光走谱",
+  "slug": "cuefade",
+  "category": "D",
+  "claim_event_id": "20261201-13021313-P07-01",
+  "transaction_id": "478fb0d0-8bed-45a1-a302-aaec8db0d931",
+  "attempt_id": "929fb79a-a79f-46d7-bf0a-5ac5e7edc494",
+  "claim_sequence": 375,
+  "based_on_coordination_commit": "a309b88bc111b36c28806fa026ca1b62aaacd34c",
+  "purpose": "演出灯光师在离线桌面上把多通道场景和过渡合成可重放的灯光时序。",
+  "main_user_action": "演出灯光师在离线桌面上把多通道场景和过渡合成可重放的灯光时序。",
+  "core_mechanism": "编译稀疏 cue 对通道的继承、淡入淡出与瞬跳，生成定时 DMX 值及逐通道可溯源走谱。",
+  "inputs_outputs": "灯具映射、场景和 cue → 逐时刻 DMX、场记、回读",
+  "distinct_from_related_projects": [
+    "不是音符踏板或声部音乐事件，控制的是舞台灯光通道和中断中的过渡。"
+  ],
+  "project_path": "cuefade--13021313--p07",
+  "work_branch": "batch/20261201-13021313",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:02+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行立项、V0 与 V1，绑定代码版本后独立评审。"
+}
