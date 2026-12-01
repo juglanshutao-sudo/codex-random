@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-18dc73-P03",
+  "title": "组提交等待窗",
+  "english_title": "Commit Window",
+  "category": "F",
+  "owner": "/root/p03",
+  "directory": "commit-window--18dc73--p03",
+  "purpose": "存储系统研究者调整组提交窗口时，衡量持久化尾延迟、刷盘次数与积压。",
+  "main_user_action": "用自定义请求轨迹与设备成本重放四类策略，逐批、逐请求核对确认时刻。",
+  "core_mechanism": "FIFO 串行刷盘重放；容量、最老请求到期和生产者关闭决定提交资格，分解主动凑批与设备忙等待。",
+  "format": "Python 标准库命令行研究实验",
+  "keywords": ["组提交", "队列", "WAL", "尾延迟", "离散事件"],
+  "exploration": true,
+  "demand_driven": false,
+  "entry": "commit_window.py",
+  "run": "python -B check.py",
+  "demo": "comparison.png",
+  "evidence": ["evidence/v0.json", "evidence/v1-check.txt", "results/matrix.csv", "results/hypotheses.json", "results/batches.csv.gz", "results/requests.csv.gz"],
+  "version": "V1",
+  "status": "ready_for_independent_review",
+  "iterations": "ITERATIONS.md"
+}
