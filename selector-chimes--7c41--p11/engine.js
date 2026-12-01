@@ -82,7 +82,7 @@
     let state = seed >>> 0;
     return () => { state = (Math.imul(1664525,state)+1013904223)>>>0; return state/4294967296; };
   }
-  function render(score) {
+  function render(score, solo = -1) {
     const left = new Float32Array(score.frames), right = new Float32Array(score.frames);
     const rand = randomStream(score.config.seed);
     for (const e of score.events) {
@@ -117,6 +117,8 @@
             +.23*Math.sin(tau*g*color*t+phase)+.55*high*Math.exp(-94*t))
             *Math.min(1,t/.0007,end/.012);
         }
+        // Advance the same noise stream in every mix to keep isolated tracks phase-aligned.
+        if (solo !== -1 && solo !== e.lane) continue;
         const j=e.frame+i;
         left[j]+=s*a; right[j]+=s*b;
         // A small cross-room reflection is confined to the selector mechanism.

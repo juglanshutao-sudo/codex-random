@@ -22,7 +22,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(f"http://127.0.0.1:{server.server_port}/index.html", wait_until="load")
-    page.screenshot(path=root/"evidence"/"desktop.png", full_page=True)
+    page.screenshot(path=root/"evidence"/"final-desktop.png", full_page=True)
     def save(control, suffix):
         with page.expect_download() as target:
             page.locator(control).click()
@@ -54,7 +54,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root
     page.wait_for_timeout(150)
     assert abs(page.locator("audio").evaluate("(e) => e.currentTime") - t) < .015
     page.locator("#seek").evaluate("(e)=>{e.value=5.5;e.dispatchEvent(new Event('input'))}")
-    page.screenshot(path=root/"evidence"/"active-rack.png", full_page=True)
+    page.screenshot(path=root/"evidence"/"final-active-rack.png", full_page=True)
     results["defaultSHA256"] = hashlib.sha256(initial.read_bytes()).hexdigest()
     results["decoded"] = page.evaluate("""async () => {
       const b=await (await fetch(document.querySelector('audio').src)).arrayBuffer();
@@ -62,6 +62,28 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root
       return {frames:audio.length, channels:audio.numberOfChannels, sampleRate:audio.sampleRate};
     }""")
     assert results["decoded"] == {"frames":score["frames"],"channels":2,"sampleRate":24000}
+    # Switch stems while paused, switch during playback, then return to the exact master.
+    import wave
+    import array
+    for lane in (0,1,2):
+        page.locator("#monitor").select_option(str(lane))
+        page.wait_for_function("document.querySelector('audio').readyState >= 2")
+        assert abs(page.locator("audio").evaluate("(e)=>e.currentTime")-5.5)<.025
+        stem=save("#wav", f"stem-{lane}.wav")
+        with wave.open(str(stem)) as src:
+            assert src.getnframes()==score["frames"] and src.getnchannels()==2
+            samples=array.array("h",src.readframes(src.getnframes()))
+            # During the continuous dial tone the two mechanical stems are silent.
+            segment=samples[24000:30000]
+            assert (any(segment)) == (lane==2)
+    page.locator("#play").click()
+    page.wait_for_function("document.querySelector('audio').currentTime > 5.65")
+    page.locator("#monitor").select_option("-1")
+    page.wait_for_function("document.querySelector('audio').currentTime > 5.90")
+    assert not page.locator("audio").evaluate("(e)=>e.paused")
+    page.locator("#play").click()
+    assert save("#wav","restored.wav").read_bytes()==initial.read_bytes()
+    results["monitor"]= ["3 equal-duration PCM stems","counterfactual silence from isolated mechanical lanes during dial tone","pause and playing state preserved","master restored byte-for-byte"]
     page.locator("#number").fill("000")
     page.locator("#ports button").nth(2).click()
     page.locator("#ports button").nth(3).click()
@@ -82,8 +104,18 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root
     assert not page.locator("#number").evaluate("(e)=>e.checkValidity()")
     page.set_viewport_size({"width":390,"height":844})
     page.reload(wait_until="load")
-    page.screenshot(path=root/"evidence"/"mobile.png",full_page=True)
+    page.screenshot(path=root/"evidence"/"final-mobile.png",full_page=True)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    readouts=[]
+    for key, predicate in [
+        ("hunt",lambda e:e["kind"]=="hunt" and e["port"]==2),
+        ("return",lambda e:e["kind"]=="make" and e["group"]==1 and e["step"]==9),
+    ]:
+        sample=next(e["frame"] for e in score["events"] if predicate(e))
+        page.locator("#seek").evaluate('(e,t)=>{e.value=t;e.dispatchEvent(new Event("input"))}',sample/24000+.005)
+        readouts.append([key,page.locator(".readouts").inner_text(),page.locator("#rackInfo").inner_text()])
+    assert "02 忙" in readouts[0][1] and "03 已接" in readouts[1][1] and "09" in readouts[1][1]
+    results["mobileReadouts"]=readouts
     page.locator("#play").click()
     page.wait_for_function("document.querySelector('audio').currentTime > .3")
     page.locator("#play").click()
@@ -91,5 +123,5 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(root
     results["pageErrors"] = errors
     assert not errors
     browser.close()
-(root/"evidence"/"browser.json").write_text(json.dumps(results,indent=2)+"\n")
+(root/"evidence"/"browser-v3.json").write_text(json.dumps(results,indent=2)+"\n")
 print(json.dumps(results,indent=2))

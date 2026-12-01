@@ -31,6 +31,7 @@
 <button class="save" id="wav">导出 WAV <span>↓</span></button></section><audio id="audio" preload="auto"></audio>
 <section class="scorebox">
 <div class="scorehead"><div><span class="eyebrow">FRAME-ACCURATE SCORE</span><h2>接点总谱</h2></div><button class="quiet" id="json">保存事件谱 ↓</button></div>
+<div class="monitor"><label for="monitor">声部监听</label><select id="monitor"><option value="-1">完整混音</option><option value="0">独听拨盘接点 · 左</option><option value="1">独听选择臂 · 右</option><option value="2">独听听筒 · 中</option></select><span id="monitorHelp">切换声部可在同一位置比较。</span></div>
 <div class="lanes"><div class="legend"><span><i></i>拨盘接点</span><span><i></i>选择臂</span><span><i></i>听筒</span></div><canvas id="score" width="950" height="110" aria-label="拨盘、选择臂和听筒的三行事件时间谱，点击可跳转。"></canvas></div>
 <div class="detail"><div id="summary"></div><details><summary>逐事件查阅</summary><div class="tablewrap"><table><thead><tr><th>采样帧</th><th>秒</th><th>声部</th><th>动作</th><th>位置</th></tr></thead><tbody id="entries"></tbody></table></div></details></div>
 </section>

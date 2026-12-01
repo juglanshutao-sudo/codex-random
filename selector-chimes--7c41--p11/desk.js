@@ -1,10 +1,10 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const {compile,defaults,wav,names,rate}=Switchboard;
+const {compile,defaults,wav,render,names,rate}=Switchboard;
 const outcomes={answer:"接通",busy:"用户占线",congested:"干线全忙",ring:"无人应答"};
 const laneNames=["拨盘接点","选择臂","听筒"];
 const laneColors=["#a3462e","#3e7372","#87691e"];
-let score,bytes,url,mask=defaults.trunks.split(""),raf=0;
+let score,bytes,url,mask=defaults.trunks.split(""),raf=0,solo=-1;
 const player=$("audio");
 function describe(e){
   if(e.port)return "干线 "+e.port+(e.kind==="hunt"?(e.blocked?" · 忙":" · 空闲"):"");
@@ -31,6 +31,7 @@ function download(blob,filename){
 }
 function load(c){
   const next=compile(c), data=wav(next);
+  solo=-1;$("monitor").value="-1";$("wav").innerHTML="导出 WAV <span>↓</span>";
   player.pause();if(url)URL.revokeObjectURL(url);
   score=next;bytes=data;url=URL.createObjectURL(new Blob([bytes],{type:"audio/wav"}));player.src=url;
   $("track").textContent=c.number+" / "+outcomes[score.outcome];
@@ -120,7 +121,7 @@ function tape(frame){
   for(const e of score.events){
     const width=Math.max(1.4,x(e.length));
     const ht=({make:7,pulse:20,wind:10,hunt:22,voice:19,busy:14,ring:14,dial:10})[e.kind]||13;
-    c.fillStyle=laneColors[e.lane];c.fillRect(x(e.frame),16+31*e.lane-ht/2,width,ht);
+    c.fillStyle=solo<0||solo===e.lane?laneColors[e.lane]:"#bbb9aa";c.fillRect(x(e.frame),16+31*e.lane-ht/2,width,ht);
   }
   c.fillStyle="#242d26";c.fillRect(Math.min(W-2,x(frame)),0,2,H);
 }
@@ -133,6 +134,23 @@ player.onplay=()=>{$("play").innerHTML="Ⅱ <span>暂停</span>";$("play").setAt
 player.onpause=()=>{$("play").innerHTML="▶ <span>试听</span>";$("play").setAttribute("aria-label","播放声景");cancelAnimationFrame(raf);draw();};
 $("seek").oninput=e=>{player.currentTime=Number(e.target.value);draw();};
 $("score").onclick=e=>{const b=e.target.getBoundingClientRect();player.currentTime=(e.clientX-b.left)/b.width*score.frames/rate;draw();};
-$("wav").onclick=()=>download(new Blob([bytes],{type:"audio/wav"}),"selector-"+score.config.number+"-"+score.outcome+".wav");
+$("monitor").onchange=async()=>{
+  const time=player.currentTime, playing=!player.paused;
+  player.pause();
+  solo=Number($("monitor").value);
+  bytes=wav(score,render(score,solo));
+  const old=url;
+  url=URL.createObjectURL(new Blob([bytes],{type:"audio/wav"}));
+  player.src=url;
+  // Setting the pending start position before metadata arrives also survives rapid changes.
+  player.currentTime=time;
+  URL.revokeObjectURL(old);
+  $("wav").innerHTML=(solo===-1?"导出 WAV":"导出分轨 WAV")+" <span>↓</span>";
+  draw(time);
+  if(playing){
+    try{await player.play();}catch(error){if(error.name!=="AbortError")$("pending").textContent="声部已切换。请再次按试听。";}
+  }
+};
+$("wav").onclick=()=>download(new Blob([bytes],{type:"audio/wav"}),"selector-"+score.config.number+"-"+score.outcome+(solo<0?"":"-"+["dial","selector","receiver"][solo])+".wav");
 $("json").onclick=()=>download(new Blob([JSON.stringify(score,null,2)],{type:"application/json"}),"selector-"+score.config.number+"-score.json");
 window.addEventListener("resize",()=>draw());ports();load(defaults);
