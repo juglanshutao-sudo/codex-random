@@ -1,0 +1,15 @@
+{
+  "project_id": "20261201-3b56c536-P05",
+  "batch_id": "20261201-3b56c536",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "Plural Bridge",
+  "category": "C",
+  "mechanism": "Certified periodic class relation and context-keyed per-slot text consensus",
+  "summary": "Migrate plural translations to a changed gettext rule and export least-count witnesses for reviewer decisions.",
+  "status": "review_pending",
+  "version": "V1",
+  "entry": "bridge.py",
+  "verify_argv": ["python", "-B", "verify.py"],
+  "evidence": ["evidence/v0.txt", "evidence/v1-tests.txt", "samples/changed/review.json", "samples/permuted/candidate.po"]
+}
