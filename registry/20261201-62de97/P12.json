@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P12",
+  "slot": "P12",
+  "name": "margin-merge",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "cf421f28ecb54cf7bbd337996ebfecb5",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 284,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "协作者合并两份文本并审阅三方冲突",
+  "main_user_action": "协作者合并两份文本并审阅三方冲突",
+  "core_mechanism": "从同一祖先定位双方修改，以重叠簇判别自动合并与冲突",
+  "inputs_outputs": "三个文本→合并文本与可追踪冲突区间",
+  "distinct_from_related_projects": [
+    "基础系统文本合并，既有 Datalog 等无此行为"
+  ],
+  "project_path": "margin-merge--62de97--p12",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.149945+00:00",
+  "replaces_claim_event": null
+}

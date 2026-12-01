@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P16",
+  "slot": "P16",
+  "name": "echo-courier",
+  "category": "B",
+  "owner": "/root/p16",
+  "claim_event_id": "1caa85a1123541bdac098c66af5fa939",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 288,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "信使重玩并让过去的自己配合压板送件",
+  "main_user_action": "信使重玩并让过去的自己配合压板送件",
+  "core_mechanism": "逐回合同步回放先前动作带与当前行动，解锁门后完成目标",
+  "inputs_outputs": "移动、回卷与地图→同步解谜通关记录",
+  "distinct_from_related_projects": [
+    "不同于可逆解释器，回放作为同时行动的游戏实体"
+  ],
+  "project_path": "echo-courier--62de97--p16",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.150934+00:00",
+  "replaces_claim_event": null
+}

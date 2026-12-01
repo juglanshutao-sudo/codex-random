@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P05",
+  "slot": "P05",
+  "name": "tzif-inspect",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "3d9f8f484e514cd591723a651d8587a3",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 277,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "维护者检查编译后时区文件的真实时间边界",
+  "main_user_action": "维护者检查编译后时区文件的真实时间边界",
+  "core_mechanism": "解码 TZif 分块、转场索引与时差，逐边界交叉核查",
+  "inputs_outputs": "TZif→UTC 转场、局部时间与元数据",
+  "distinct_from_related_projects": [
+    "不同于解析日历 recurrence，检查二进制时间数据"
+  ],
+  "project_path": "tzif-inspect--62de97--p05",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.148577+00:00",
+  "replaces_claim_event": null
+}

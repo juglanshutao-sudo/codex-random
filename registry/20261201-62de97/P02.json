@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P02",
+  "slot": "P02",
+  "name": "headway-lens",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "ee4a2b21a31c4111b7ef675fcbab1f34",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 274,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "交通教学者试验等车乘客如何被长班距过度代表",
+  "main_user_action": "交通教学者试验等车乘客如何被长班距过度代表",
+  "core_mechanism": "固定总周期及车次数，精确积分随机到站等待与整形班距的代价",
+  "inputs_outputs": "班距和到站分布→等待与位移曲线",
+  "distinct_from_related_projects": [
+    "不同于 GTFS 换乘及路线匹配，评估到站偏差"
+  ],
+  "project_path": "headway-lens--62de97--p02",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.147967+00:00",
+  "replaces_claim_event": null
+}

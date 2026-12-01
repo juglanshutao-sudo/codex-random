@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P11",
+  "slot": "P11",
+  "name": "exchange-night",
+  "category": "B",
+  "owner": "/root/p11",
+  "claim_event_id": "1085dba2bdf64e5484002691a98e2ebe",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 283,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "玩家有限时间内接驳来电并完成多阶段中继",
+  "main_user_action": "玩家有限时间内接驳来电并完成多阶段中继",
+  "core_mechanism": "线路排他占用、中继投递期限、消息到达改变后续选择",
+  "inputs_outputs": "接线决策→服务结果和可复盘战局",
+  "distinct_from_related_projects": [
+    "不同于铁道推箱和演员代班，以消息中继建模"
+  ],
+  "project_path": "exchange-night--62de97--p11",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.149795+00:00",
+  "replaces_claim_event": null
+}

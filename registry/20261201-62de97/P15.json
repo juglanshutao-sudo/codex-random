@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P15",
+  "slot": "P15",
+  "name": "choose-atlas",
+  "category": "G",
+  "owner": "/root/p15",
+  "claim_event_id": "47867f029fdf4b5ebcb97418a7d0589e",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 287,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "组合算法开发者按序号直接定位、分片及恢复枚举",
+  "main_user_action": "组合算法开发者按序号直接定位、分片及恢复枚举",
+  "core_mechanism": "精确二项式/组合数系统排名反排名与不重叠区间分发",
+  "inputs_outputs": "n,k、序号/子集→对应值及枚举片段",
+  "distinct_from_related_projects": [
+    "不同于精确覆盖，以无扫描随机访问及连续分片为核心"
+  ],
+  "project_path": "choose-atlas--62de97--p15",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.150815+00:00",
+  "replaces_claim_event": null
+}

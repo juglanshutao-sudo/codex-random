@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P07",
+  "slot": "P07",
+  "name": "busy-veil",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "ebfa56b69eb941e582226a98e7ef568d",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 279,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "排班者发布只有占用区间的日历",
+  "main_user_action": "排班者发布只有占用区间的日历",
+  "core_mechanism": "白名单解析明确支持的事件，合并区间并按 RFC 导出 freebusy",
+  "inputs_outputs": "ICS 与时间范围→脱敏 VFREEBUSY",
+  "distinct_from_related_projects": [
+    "不做多人可用窗口选择；核心是隐私输出与明确拒绝不支持的实例"
+  ],
+  "project_path": "busy-veil--62de97--p07",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.148894+00:00",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P08",
+  "slot": "P08",
+  "name": "ar-shelf",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "118976ac9e214ea9ba611105b6474ed6",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 280,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "构建维护者检查和提取同名静态库成员",
+  "main_user_action": "构建维护者检查和提取同名静态库成员",
+  "core_mechanism": "解析 ar 名称表、奇数填充和成员顺序，以 occurrence 标识提取",
+  "inputs_outputs": "静态库→带偏移与重复次序的清单和内容",
+  "distinct_from_related_projects": [
+    "不同于 wheel 或封包摘要，保留 ar 成员身份"
+  ],
+  "project_path": "ar-shelf--62de97--p08",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.149161+00:00",
+  "replaces_claim_event": null
+}

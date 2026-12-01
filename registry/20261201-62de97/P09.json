@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-62de97",
+  "project_id": "20261201-62de97-P09",
+  "slot": "P09",
+  "name": "tide-testimony",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "3ab74f8bc9fe4de99e59a05280c68a9f",
+  "transaction_id": "29a3709b3358421c994b9609ef27cf97",
+  "attempt_id": "29a3709b3358421c994b9609ef27cf97",
+  "claim_sequence": 281,
+  "based_on_coordination_commit": "bd102649c354e0754b9416afd87bd02b1f8ecb55",
+  "purpose": "玩家询问证人并用时序证据作出判决",
+  "main_user_action": "玩家询问证人并用时序证据作出判决",
+  "core_mechanism": "时间约束筛除冲突口供，要求玩家提交能解释案件的证据组合",
+  "inputs_outputs": "案件和询问→可重播的判决及结局",
+  "distinct_from_related_projects": [
+    "不同于版画奇点与称重谜题，通过证言矛盾举证"
+  ],
+  "project_path": "tide-testimony--62de97--p09",
+  "work_branch": "batch/20261201-62de97",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:42.149418+00:00",
+  "replaces_claim_event": null
+}
