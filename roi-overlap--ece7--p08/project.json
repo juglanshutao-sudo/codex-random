@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-ece7f16465-P08",
+  "title": "选区覆片",
+  "category": "C",
+  "purpose": "帮助显微图像分析人员核对同一平面的 ImageJ 区域重叠",
+  "main_user_action": "把 ROI 集与画布宽高转换为可在 Fiji 中打开的标签图，按像素反查全部来源",
+  "core_mechanism": "有理数像素中心扫描线、成员组合标签、真实 ImageJ ROI 来源映射",
+  "keywords": ["ImageJ", "ROI", "TIFF", "显微图像", "选区重叠", "像素中心"],
+  "status": "awaiting_review",
+  "version": "V1",
+  "run": "python overlap.py render examples/RoiSet.zip 12 9 my-result",
+  "review": "V1 已完成作者验证，等待独立评审",
+  "evidence": ["examples/RoiSet.zip", "examples/result/report.json", "examples/result/labels.tif", "evidence/v0.txt", "evidence/tests-v1.txt", "evidence/imagej.txt", "evidence/references.md", "evidence/history.md"]
+}
