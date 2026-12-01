@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f5ee'/%3E%3Cg fill='none' stroke='%23a44431' stroke-width='1.7'%3E%3Cpath d='M5 18C2 6 14 2 22 5S33 20 25 26S8 29 6 22M7 19C9 14 11 13 13 9S22 8 21 13S13 23 18 26M9 23C9 18 14 17 16 12S20 12 17 16S12 24 14 26M24 8C29 15 20 19 22 23'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="浮墨是一间水拓工作台。在水面滴墨、拖针、梳纹，将纹样揭印为图片。">
+  <title>浮墨 Float Ink · 水拓工作台</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 46 46">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="2.1" d="M13 5.9C19.4 2 30.8 2.2 37.1 8.7c6.1 6.3 7.4 16.3 3.1 24.5-4.5 8.8-16.8 12.1-26.2 7.9C5.2 37.2 1.4 28 3.8 18.8c.9-3.5 2.6-6.5 5.4-8.6"/>
+          <path stroke-width="2" d="M8.8 14.3c3.6-5.5 8.5-6.8 14.1-6.1 5.1.6 9.3 4.6 9.8 8.4.9 5.9-4.7 7.4-5.1 12-.4 4.1 3.3 5.2 5.2 3.5 2.7-2.4 2-6.9 3.1-10.1.9-2.5 2.4-4.2 2.1-7"/>
+          <path stroke-width="2" d="M6.9 22.8c2.4-4.8 4.7-5.5 7-9.1 3.3-4.4 9.8-3.8 13.1.1 3.2 3.8 1 7.1-1.5 10.9-4.2 6.5-1.4 12.3 4 12.7 3.6.3 6.3-2 7.6-5"/>
+          <path stroke-width="1.95" d="M8.2 29.9c.6-6.4 5.1-7.1 8.5-14 1.5-2.8 5.6-2.2 7 .1 2.5 4.2-3.9 8.2-4.8 14.2-.7 5.1 2.6 8.1 6 9.8"/>
+          <path stroke-width="1.85" d="M11.1 34.2c-.9-6.8 5.3-8.9 8.9-16.1M16.1 37.4c-4.1-5.9 1.2-9.5 3.2-13"/>
+        </g>
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 4.8c3.4-.6 6.4.1 9 2.1 2.6-2 5.6-2.7 9-2.1V18c-3.3-.6-6.4.1-9 2-2.6-1.9-5.7-2.6-9-2zM12 7v12"/>
+        </g>
+      </symbol>
+      <symbol id="i-export" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5v11m-4-4 4 4 4-4M4.5 14.3v5.2h15v-5.2"/>
+        </g>
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5 4.5 9.5 9 14M5 9.5h8a5.8 5.8 0 0 1 0 11"/>
+        </g>
+      </symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="tool-drop" viewBox="0 0 58 40">
+        <g stroke="#372e27" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+          <path d="m17.4 27.2 1.9-4.6L32.8 9.2l5.1 4.9-13.7 13.6-4.5 1.9z" fill="#e9e4d5"/>
+          <path d="m19.2 25.8 12.3-12.3" fill="none" stroke="#97654f" stroke-width="1.15"/>
+          <path d="m30.3 10.3 2.5-2.4 4.1-4.1c2.1-2 4.8-1.9 6.7-.1 1.9 1.8 1.9 4.6-.1 6.7l-4.1 4.2-2.1 2.3z" fill="#47433d"/>
+          <path d="m31 10 7 6.7" fill="none" stroke="#b9afa0"/>
+          <path d="M16.6 29.7c-.6 2-3.4 3-3.4 5a2.5 2.5 0 0 0 4.9-.2c.1-1.5-1.2-3.2-1.5-4.8Z" fill="#bc4b34" stroke="#903923" stroke-width=".8"/>
+        </g>
+      </symbol>
+      <symbol id="tool-stylus" viewBox="0 0 58 40">
+        <g stroke="#3f382f" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.8 35.4 27.5 18l2.1 2.2Z" fill="#b5b7ad" stroke-width="1"/>
+          <path d="m26.8 17.9 14.8-14c1.8-1.7 4.4-1.5 5.8.1 1.4 1.7 1.1 3.5-.9 5.3L30 21.4Z" fill="#c09a69" stroke-width="1.4"/>
+          <path d="m29 16 3.3 3.7-2.8 2.2-3-3.4z" fill="#8d8e83" stroke-width="1"/>
+          <path d="m34.1 14.6 9-8.3" fill="none" stroke="#e4caa7" stroke-width="1"/>
+        </g>
+      </symbol>
+      <symbol id="tool-comb" viewBox="0 0 58 40">
+        <g transform="rotate(-30 29 20)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 18v11m5-11v11m5-11v11m5-11v11m5-11v11m5-11v11m5-11v11" stroke="#413b31" stroke-width="1.4"/>
+          <rect x="10.5" y="10.5" width="37" height="7.5" rx="2" fill="#c19c6e" stroke="#413b31" stroke-width="1.4"/>
+          <path d="M14 13.2h28" stroke="#e2c7a0" fill="none"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="page-width masthead-row">
+      <div class="brand" aria-label="浮墨 Float Ink">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+        <div class="wordmark"><strong>浮墨</strong><span lang="en">FLOAT INK</span></div>
+      </div>
+      <nav class="header-actions" aria-label="工作台操作">
+        <button type="button" id="guide" class="guide-button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>手册</span>
+        </button>
+        <button type="button" id="export" class="export-button">
+          <svg class="icon" aria-hidden="true"><use href="#i-export"/></svg><span>揭纸导出</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <header class="introduction">
+      <h1>水拓工作台 <span class="studio-name" lang="en">Marbling Studio</span></h1>
+      <p>将颜料滴入水面，用针与梳牵引纹路，再揭起自己的花纸。</p>
+    </header>
+
+    <div class="workbench">
+      <section class="bath" aria-labelledby="bath-heading">
+        <div class="section-heading bath-heading">
+          <h2 id="bath-heading">水拓盘 <span class="english" lang="en">Marbling bath</span></h2>
+          <p id="tool-tip" class="tool-tip">点按水面滴墨</p>
+        </div>
+        <div class="metal-frame">
+          <span class="stud nw" aria-hidden="true"></span><span class="stud ne" aria-hidden="true"></span>
+          <span class="stud sw" aria-hidden="true"></span><span class="stud se" aria-hidden="true"></span>
+          <div class="calibration top" aria-hidden="true"></div>
+          <div class="calibration side" aria-hidden="true"></div>
+          <div id="tray" class="paper-holder">
+            <canvas id="paper" width="1200" height="800" tabindex="0" aria-label="水拓盘绘图区域" aria-describedby="paper-desc keyboard-position">当前水面。可用鼠标、触摸或键盘选择落笔位置。</canvas>
+            <span id="cursor" aria-hidden="true" hidden></span>
+          </div>
+        </div>
+        <p id="paper-desc" class="visually-hidden">方向键移动，空格滴墨；拖针和梳纹按空格设定起点，移动后再按空格。Esc 取消。</p>
+        <span id="keyboard-position" class="visually-hidden" aria-live="polite" aria-atomic="true">光标在槽宽 50%、槽高 50% 处。</span>
+        <div class="bath-caption">
+          <div class="print-info"><span class="bath-dot" aria-hidden="true"></span><strong id="bath-name">涡石</strong><span class="caption-divider" aria-hidden="true"></span><span id="step-count">0 步操作</span></div>
+          <div class="history" role="group" aria-label="操作历史">
+            <button type="button" id="undo" class="history-button" title="撤销" aria-label="撤销" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span>撤销</span></button>
+            <button type="button" id="redo" class="history-button" title="重做" aria-label="重做" disabled><svg class="icon flipped" aria-hidden="true"><use href="#i-undo"/></svg><span>重做</span></button>
+          </div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite">正在准备水拓盘…</div>
+        <noscript><p class="status">请启用 JavaScript 来使用水拓工作台。</p></noscript>
+      </section>
+
+      <aside class="controls" aria-label="水拓工具与底纹">
+        <section class="control-section tool-section" aria-labelledby="tools-heading">
+          <div class="section-heading"><h2 id="tools-heading">制纹工具 <span class="english" lang="en">Tools</span></h2></div>
+          <div id="tool-options" class="tool-options" role="group" aria-labelledby="tools-heading">
+            <button type="button" class="tool-button" data-tool="drop" aria-pressed="true"><svg aria-hidden="true"><use href="#tool-drop"/></svg><span>滴墨</span></button>
+            <button type="button" class="tool-button" data-tool="stylus" aria-pressed="false"><svg aria-hidden="true"><use href="#tool-stylus"/></svg><span>拖针</span></button>
+            <button type="button" class="tool-button" data-tool="comb" aria-pressed="false"><svg aria-hidden="true"><use href="#tool-comb"/></svg><span>梳纹</span></button>
+          </div>
+        </section>
+
+        <section class="control-section pigment-section" aria-labelledby="pigments-heading">
+          <div class="section-heading"><h2 id="pigments-heading">颜料 <span class="english" lang="en">Pigments</span></h2></div>
+          <div id="pigments" class="pigments" role="group" aria-labelledby="pigments-heading">
+            <button type="button" class="pigment" data-color="#234a50" style="--swatch:#234a50" aria-label="黛青" aria-pressed="true"><span class="swatch"></span><span>黛青</span></button>
+            <button type="button" class="pigment" data-color="#bf492e" style="--swatch:#bf492e" aria-label="朱砂" aria-pressed="false"><span class="swatch"></span><span>朱砂</span></button>
+            <button type="button" class="pigment" data-color="#669a99" style="--swatch:#669a99" aria-label="青瓷" aria-pressed="false"><span class="swatch"></span><span>青瓷</span></button>
+            <button type="button" class="pigment" data-color="#d99c60" style="--swatch:#d99c60" aria-label="赭石" aria-pressed="false"><span class="swatch"></span><span>赭石</span></button>
+            <button type="button" class="pigment" data-color="#ede0be" style="--swatch:#ede0be" aria-label="米白" aria-pressed="false"><span class="swatch"></span><span>米白</span></button>
+          </div>
+        </section>
+
+        <section class="control-section size-section" aria-labelledby="size-label">
+          <div class="section-heading size-heading"><h2><label id="size-label" for="size">墨滴大小</label> <span class="english" lang="en">Size</span></h2><output id="size-value" for="size">3 / 5</output></div>
+          <div class="slider-wrap">
+            <input type="range" id="size" min="1" max="5" step="1" value="3" aria-labelledby="size-label">
+            <div class="slider-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </section>
+
+        <section class="control-section presets-section" aria-labelledby="presets-heading">
+          <div class="section-heading"><h2 id="presets-heading">底纹样本 <span class="english" lang="en">Patterns</span></h2></div>
+          <div id="presets" class="presets" role="group" aria-labelledby="presets-heading">
+            <button type="button" class="preset" data-bath="stone" aria-pressed="true"><span class="sample"><canvas width="240" height="100" aria-hidden="true"></canvas></span><span class="sample-name">涡石</span></button>
+            <button type="button" class="preset" data-bath="feather" aria-pressed="false"><span class="sample"><canvas width="240" height="100" aria-hidden="true"></canvas></span><span class="sample-name">孔雀羽</span></button>
+            <button type="button" class="preset" data-bath="tide" aria-pressed="false"><span class="sample"><canvas width="240" height="100" aria-hidden="true"></canvas></span><span class="sample-name">赤潮</span></button>
+            <button type="button" class="preset" data-bath="clear" aria-pressed="false"><span class="sample"><canvas width="240" height="100" aria-hidden="true"></canvas></span><span class="sample-name">清水</span></button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="manual" aria-labelledby="manual-title">
+    <div class="manual-top">
+      <h2 id="manual-title">水拓手册 <em lang="en">Field Guide</em></h2>
+      <button id="close-guide" type="button" aria-label="关闭手册" title="关闭手册" autofocus><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button>
+    </div>
+    <p class="manual-intro">传统水拓将颜料浮在水上，铺纸揭起，水面的纹路便留在纸上。你可以从一张底纹开始，也可以选择「清水」从头调制。</p>
+    <dl class="manual-tools">
+      <div><dt><svg aria-hidden="true"><use href="#tool-drop"/></svg>滴墨</dt><dd>选一种颜料，点按水面。连续点在同一处，色圈会层层向外推开。</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#tool-stylus"/></svg>拖针</dt><dd>按住水面后拖动，沿针迹牵引颜色。</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#tool-comb"/></svg>梳纹</dt><dd>按住并拖动，让一排梳齿同时划出平行纹路。</dd></div>
+    </dl>
+    <p class="manual-note"><b>键盘绘制</b> 用 Tab 聚焦水拓盘，方向键移动，空格滴墨。拖针和梳纹时，按空格设起点，移动后再按空格落笔，Esc 取消。</p>
+    <p class="manual-note"><b>揭纸</b> 选「揭纸导出」可保存 1800 × 1200 PNG。水槽会在本浏览器自动存稿，换底纹也能撤销。满 128 步后，可先导出，再点底纹新开一槽。</p>
+  </dialog>
+  <script src="engine.js"></script>
+  <script src="baths.js"></script>
+  <script src="state.js"></script>
+  <script src="painter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

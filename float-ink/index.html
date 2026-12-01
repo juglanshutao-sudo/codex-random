@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f5ee'/%3E%3Cg fill='none' stroke='%23a44431' stroke-width='1.7'%3E%3Cpath d='M5 18C2 6 14 2 22 5S33 20 25 26S8 29 6 22M7 19C9 14 11 13 13 9S22 8 21 13S13 23 18 26M9 23C9 18 14 17 16 12S20 12 17 16S12 24 14 26M24 8C29 15 20 19 22 23'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="浮墨是一间水拓工作台。在水面滴墨、拖针、梳纹，将纹样揭印为图片。">
+  <title>浮墨 Float Ink · 水拓工作台</title>
+  <style>
+/*
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("data:font/woff;base64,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") format("woff");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --sheet: #f7f5ee;
+  --ink: #292b26;
+  --muted: #68685d;
+  --rule: #cecec1;
+  --light-rule: #dbdacf;
+  --red: #a44431;
+  --edge: clamp(24px, 4.65vw, 80px);
+  --song: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "Instrument Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --italic: "Instrument Serif", "Times New Roman", serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { min-width: 280px; min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--sheet);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button {
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+button:disabled { cursor: default; }
+:where(button, input, canvas):focus-visible {
+  outline: 2px solid #983c2d;
+  outline-offset: 4px;
+}
+button, .sample, .swatch { transition: background-color .15s, color .15s, box-shadow .15s, border-color .15s; }
+[hidden] { display: none !important; }
+.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.page-width { width: min(calc(100% - 2 * var(--edge)), 1460px); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--rule); }
+.masthead-row { height: 77px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { width: 41px; height: 41px; color: var(--red); }
+.wordmark { display: grid; align-items: center; gap: 2px; }
+.wordmark strong { font: 700 22px/1.14 var(--song); letter-spacing: .14em; }
+.wordmark span { color: #544e43; font: 600 8.5px/1.2 var(--mono); letter-spacing: .16em; }
+.header-actions { display: flex; align-items: center; gap: 24px; }
+.header-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; }
+.icon { width: 18px; height: 18px; flex: none; }
+.guide-button { padding: 0 2px; color: #55574f; font-size: 13px; }
+.guide-button:hover { color: var(--red); }
+.export-button {
+  background: #30332c;
+  border: 1px solid #272b24;
+  color: #fffdf4;
+  padding: 0 17px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: .025em;
+  box-shadow: inset 0 1px 0 #ffffff1c;
+}
+.export-button:hover { background: #464d40; }
+main.page-width { padding-bottom: 38px; }
+.introduction { padding: 32px 0 30px; }
+h1, h2, p { margin: 0; }
+.introduction h1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  font: 600 clamp(40px, 3.8vw, 60px)/1.35 var(--song);
+  letter-spacing: -.06em;
+}
+.studio-name { color: #7a7566; font: italic 400 clamp(36px, 3vw, 54px)/1.15 var(--italic); letter-spacing: -.025em; }
+.introduction p { margin-top: 7px; color: #66685e; font-size: 13px; line-height: 1.7; letter-spacing: .035em; }
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(246px, 21vw, 315px);
+  gap: clamp(26px, 3vw, 48px);
+  align-items: start;
+}
+.bath, .controls { min-width: 0; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.section-heading h2 { display: flex; gap: 10px; align-items: baseline; font: 650 17px/1.4 var(--song); letter-spacing: .025em; }
+.english {
+  color: #6e7064;
+  font: 400 9px/1.4 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.bath-heading { margin-bottom: 13px; }
+.metal-frame {
+  --frame-width: clamp(12px, 1.1vw, 17px);
+  position: relative;
+  isolation: isolate;
+  padding: var(--frame-width);
+  border: 1px solid #3e3e34;
+  border-radius: 5px;
+  background: linear-gradient(138deg, #6b6755 0%, #565448 12%, #41433a 53%, #555347 89%, #615c4d 100%);
+  box-shadow: inset 0 1px 1px #c5bea0a6, inset 0 -2px 1px #292d26c9, 0 3px 4px -2px #302f2559, 0 11px 19px -14px #332c1e99;
+}
+.metal-frame::before {
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border: 1px solid #c1b69730;
+  border-radius: 3px;
+  background: repeating-linear-gradient(107deg, #fff2ce05 0 1px, transparent 1px 3px, #2b2b2008 3px 5px);
+  content: "";
+}
+.stud { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #34352c; box-shadow: inset 0 1px 1px #222822, 0 1px 0 #b7b08c96; }
+.stud.nw, .stud.ne { top: calc(var(--frame-width) * .42 - 1px); }
+.stud.sw, .stud.se { bottom: calc(var(--frame-width) * .42 - 1px); }
+.stud.nw, .stud.sw { left: calc(var(--frame-width) * .42 - 1px); }
+.stud.ne, .stud.se { right: calc(var(--frame-width) * .42 - 1px); }
+.calibration { pointer-events: none; position: absolute; opacity: .7; }
+.calibration.top {
+  height: 4px;
+  left: calc(var(--frame-width) + 3px); right: calc(var(--frame-width) + 3px);
+  top: calc(var(--frame-width) * .52);
+  background: repeating-linear-gradient(90deg, #d3c7a9a6 0 1px, transparent 1px 36px);
+}
+.calibration.top::after {
+  position: absolute; content: ""; inset: 2px 0 0;
+  background: repeating-linear-gradient(90deg, #d3c7a98c 0 1px, transparent 1px 9px);
+}
+.calibration.side {
+  width: 3px;
+  top: calc(var(--frame-width) + 3px); bottom: calc(var(--frame-width) + 3px);
+  left: calc(var(--frame-width) * .5);
+  background: repeating-linear-gradient(0deg, #d3c7a98c 0 1px, transparent 1px 28px);
+}
+.paper-holder {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 1px;
+  background: #ede1c7;
+  box-shadow: 0 0 0 1px #292b25, 0 1px 1px 1px #c5bca075;
+}
+.paper-holder::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  box-shadow: inset 0 1.5px 3px #26291f47;
+  pointer-events: none;
+}
+#paper { display: block; width: 100%; height: 100%; border-radius: 1px; touch-action: none; cursor: crosshair; }
+#paper:focus-visible { outline: 2px solid #fff6df; outline-offset: -4px; }
+#cursor { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #fffc; outline: 1px solid #252823bd; box-shadow: 0 0 0 2px #ffffff46; pointer-events: none; z-index: 1; }
+#cursor::before, #cursor::after { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background-color: #fffae7; box-shadow: 0 0 1px #1f211a; content: ""; }
+#cursor::before { width: 5px; height: 1px; }
+#cursor::after { width: 1px; height: 5px; }
+.paper-holder:has(#cursor:not([hidden])) #paper { cursor: none; }
+.bath-caption { margin-top: 14px; min-height: 35px; display: flex; justify-content: space-between; align-items: center; gap: 9px; }
+.print-info, .history { display: flex; align-items: center; }
+.print-info { min-width: 0; gap: 10px; }
+.bath-dot { height: 6px; width: 6px; flex: none; border-radius: 50%; background: var(--red); }
+#bath-name { font: 650 16px/1.45 var(--song); letter-spacing: .04em; }
+.caption-divider { height: 13px; width: 1px; background: var(--rule); }
+#step-count { color: var(--muted); font-size: 12px; }
+.history { gap: 3px; }
+.history-button { display: flex; align-items: center; gap: 5px; min-height: 36px; padding: 4px 8px; border-radius: 3px; font-size: 12px; }
+.history-button:last-child { padding-right: 0; }
+.history-button .icon { width: 16px; height: 16px; margin-bottom: 3px; }
+.flipped { transform: scaleX(-1); }
+.history-button:enabled:hover { color: var(--red); }
+.history-button:disabled { color: #97978b; }
+.status { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.status:not(:empty) { padding-top: 8px; }
+.controls { border-left: 1px solid var(--rule); padding-left: clamp(20px, 2vw, 35px); }
+.control-section + .control-section { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 17px; }
+.tool-options { margin-top: 13px; display: grid; gap: 7px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tool-button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  height: 73px; min-width: 0; padding: 4px;
+  border: 1px solid #d2d1c5; border-radius: 3px;
+  background: #f2f0e7; font-size: 12px; font-weight: 550; letter-spacing: .045em;
+}
+.tool-button svg { width: 43px; height: 34px; }
+.tool-button:hover { border-color: #a9a79a; background: #f0ece0; }
+.tool-button:is([aria-pressed="true"], .active, .is-active) { border-color: var(--red); background: #f1e5d9; color: #8e3827; box-shadow: inset 0 0 0 .3px var(--red); }
+.bath-heading .tool-tip { margin: 0; color: #5c6257; font-size: 12px; letter-spacing: .025em; }
+.bath-heading .tool-tip::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 7px 2px 0; border-radius: 50%; background: var(--red); }
+.pigments { display: flex; justify-content: space-between; gap: 2px; margin-top: 12px; }
+.pigment { display: grid; justify-items: center; gap: 5px; border-radius: 2px; min-height: 50px; padding: 3px 2px 1px; color: #67685d; font-size: 11px; font-weight: 450; }
+.swatch {
+  width: clamp(26px, 2.4vw, 36px); height: auto; aspect-ratio: 1;
+  display: block; border-radius: 50%; border: 1px solid #28281f24;
+  background: var(--swatch);
+  box-shadow: inset 0 1px 1px #fff4, inset 0 -2px 3px #4b392416;
+}
+.pigment:hover .swatch { outline: 1px solid #b9b7a8; outline-offset: 2px; }
+.pigment:is([aria-pressed="true"], .active, .is-active) { color: var(--ink); }
+.pigment:is([aria-pressed="true"], .active, .is-active) .swatch { outline: 1.5px solid #393c32; outline-offset: 2px; }
+#size-value { background: #eae8dd; border-radius: 2px; padding: 2px 6px; color: #57594e; white-space: nowrap; font: 11px/1.5 var(--mono),var(--sans); font-variant-numeric: tabular-nums; }
+.slider-wrap { padding: 1px 0 3px; margin-top: 8px; }
+#size { appearance: none; -webkit-appearance: none; display: block; background: transparent; width: 100%; margin: 0; height: 23px; cursor: pointer; }
+#size::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, #555749 0 var(--range-fill,50%), #cccdbf var(--range-fill,50%) 100%); }
+#size::-moz-range-track { height: 3px; background: #cccdbf; border-radius: 3px; }
+#size::-moz-range-progress { height: 3px; background: #555749; }
+#size::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 13px; height: 13px; margin-top: -5px; background: #44473c; border: 1px solid #34372d; border-radius: 50%; }
+#size::-moz-range-thumb { width: 12px; height: 12px; background: #44473c; border: 1px solid #34372d; border-radius: 50%; }
+.slider-marks { margin: -2px 6px 0; display: flex; justify-content: space-between; pointer-events: none; }
+.slider-marks i { display: block; background: #b9b9aa; height: 4px; width: 1px; }
+.presets { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 10px; margin-top: 13px; }
+.preset { position: relative; text-align: left; min-width: 0; padding: 0; border-radius: 2px; color: var(--muted); }
+.sample { display: block; position: relative; border: 1px solid #b6b4a4; background: #e9e0c8; overflow: hidden; border-radius: 2px; }
+.sample canvas { display: block; width: 100%; height: auto; aspect-ratio: 2.45; object-fit: cover; }
+.sample-name { display: flex; align-items: center; justify-content: space-between; padding: 4px 1px 0; font-size: 12px; line-height: 1.5; letter-spacing: .025em; }
+.preset:hover .sample { box-shadow: 0 0 0 1px #a49e8e; }
+.preset:is([aria-pressed="true"], .active, .is-active) { color: var(--red); font-weight: 600; }
+.preset:is([aria-pressed="true"], .active, .is-active) .sample { box-shadow: 0 0 0 1px var(--red); border-color: var(--sheet); }
+.preset:is([aria-pressed="true"], .active, .is-active) .sample-name::after { content: ""; width: 8px; height: 4px; margin-right: 1px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg) translateY(-1px); }
+dialog { width: min(440px,calc(100vw - 32px)); max-height: calc(100dvh - 44px); border: 1px solid #979587; padding: clamp(20px, 4vw, 30px); background: var(--sheet); color: var(--ink); border-radius: 4px; box-shadow: 0 16px 80px #29281b45; }
+dialog::backdrop { background: #2a2d25a3; }
+.manual-top { display: flex; gap: 14px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 13px; }
+.manual-top h2 { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; font: 650 24px/1.35 var(--song); }
+.manual-top em { color: #777260; font: italic 400 23px/1 var(--italic); }
+#close-guide { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 1px solid var(--rule); border-radius: 2px; }
+#close-guide:hover { color: var(--red); }
+.manual-intro, .manual-tools dd, .manual-note { font-size: 13px; line-height: 1.75; color: #56584d; }
+.manual-intro { margin-top: 17px; }
+.manual-tools { margin: 15px 0; }
+.manual-tools > div { display: grid; grid-template-columns: 72px 1fr; align-items: start; padding: 10px 0; border-top: 1px solid var(--light-rule); gap: 10px; }
+.manual-tools > div:last-child { border-bottom: 1px solid var(--light-rule); }
+.manual-tools dt { font-weight: 650; font-size: 13px; display: flex; align-items: center; gap: 5px; }
+.manual-tools svg { width: 28px; height: 23px; }
+.manual-tools dd { margin: 0; }
+.manual-note + .manual-note { margin-top: 8px; }
+.manual-note b { font-weight: 650; color: var(--ink); margin-right: 6px; }
+@media (min-width: 1550px) {
+  .introduction { padding: 40px 0; }
+  .control-section + .control-section { margin-top: 25px; padding-top: 20px; }
+}
+@media (max-width: 1030px) and (min-width: 761px) {
+  :root { --edge: 28px; }
+  .workbench { grid-template-columns: minmax(0, 1fr) 215px; gap: 20px; }
+  .controls { padding-left: 17px; }
+  .section-heading h2 { gap: 7px; }
+  .tool-options { gap: 4px; }
+  .tool-button { height: 66px; }
+  .presets { gap: 8px; }
+}
+@media (max-width: 760px) {
+  :root { --edge: clamp(18px, 4.9vw, 32px); }
+  .masthead-row { height: 64px; }
+  .brand-mark { width: 35px; height: 35px; }
+  .wordmark strong { font-size: 19px; }
+  .wordmark span { font-size: 7px; }
+  .header-actions { gap: 17px; }
+  .introduction { padding: 21px 0 22px; }
+  .introduction h1 { font-size: 36px; gap: 0 13px; }
+  .studio-name { font-size: 32px; }
+  .introduction p { margin-top: 6px; }
+  .workbench { display: block; }
+  .controls { margin-top: 18px; padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 19px 24px; }
+  .control-section + .control-section { margin-top: 0; padding-top: 0; border: 0; }
+  .controls .size-section, .controls .presets-section { border-top: 1px solid var(--light-rule); padding-top: 15px; }
+  .tool-options { gap: 5px; }
+  .tool-button { height: 65px; }
+  .tool-button svg { width: 37px; }
+  .pigment { min-width: 24px; }
+  .swatch { width: clamp(23px, 4.4vw, 33px); }
+  .metal-frame { --frame-width: 11px; }
+  .bath-caption { margin-top: 8px; }
+}
+@media (max-width: 520px) {
+  .brand { gap: 7px; }
+  .guide-button { gap: 5px !important; }
+  .header-actions { gap: 12px; }
+  .header-actions button { min-height: 38px; font-size: 12px; }
+  .export-button { padding: 0 12px; }
+  .introduction { padding: 22px 0 21px; }
+  .introduction h1 { font-size: clamp(28px,8.1vw,39px); gap: 0 11px; }
+  .studio-name { font-size: clamp(23px,6.5vw,30px); }
+  .introduction p { font-size: 11.5px; letter-spacing: 0; line-height: 1.7; }
+  .section-heading h2 { font-size: 16px; gap: 8px; }
+  .bath-heading { margin-bottom: 9px; }
+  .metal-frame { --frame-width: 9px; border-radius: 4px; }
+  .stud { width: 3px; height: 3px; }
+  .calibration.top { height: 3px; top: 4px; }
+  .calibration.top::after { top: 1.5px; }
+  .calibration.side { left: 4px; width: 2px; }
+  .controls { display: block; margin-top: 12px; padding-top: 16px; }
+  .control-section + .control-section { border-top: 1px solid var(--light-rule); margin-top: 16px; padding-top: 14px; }
+  .tool-options { margin-top: 9px; gap: 7px; }
+  .tool-button { height: 56px; flex-direction: row; gap: 3px; }
+  .tool-button svg { width: 39px; height: 31px; }
+  .bath-heading .tool-tip { font-size: 11.5px; }
+  .pigments { margin-top: 10px; }
+  .pigment { width: 44px; min-height: 52px; }
+  .swatch { width: 31px; }
+  .slider-wrap { margin-top: 4px; }
+  #size { height: 32px; }
+  .presets { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+  .sample canvas { aspect-ratio: 1.55; }
+  .print-info { gap: 7px; }
+  #bath-name { font-size: 15px; }
+  #step-count, .history-button { font-size: 11.5px; }
+  .history-button { min-height: 36px; padding: 3px 6px; }
+  main.page-width { padding-bottom: 27px; }
+}
+@media (max-width: 330px) {
+  :root { --edge: 12px; }
+  .introduction h1 { flex-direction: column; }
+  .presets { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 46 46">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="2.1" d="M13 5.9C19.4 2 30.8 2.2 37.1 8.7c6.1 6.3 7.4 16.3 3.1 24.5-4.5 8.8-16.8 12.1-26.2 7.9C5.2 37.2 1.4 28 3.8 18.8c.9-3.5 2.6-6.5 5.4-8.6"/>
+          <path stroke-width="2" d="M8.8 14.3c3.6-5.5 8.5-6.8 14.1-6.1 5.1.6 9.3 4.6 9.8 8.4.9 5.9-4.7 7.4-5.1 12-.4 4.1 3.3 5.2 5.2 3.5 2.7-2.4 2-6.9 3.1-10.1.9-2.5 2.4-4.2 2.1-7"/>
+          <path stroke-width="2" d="M6.9 22.8c2.4-4.8 4.7-5.5 7-9.1 3.3-4.4 9.8-3.8 13.1.1 3.2 3.8 1 7.1-1.5 10.9-4.2 6.5-1.4 12.3 4 12.7 3.6.3 6.3-2 7.6-5"/>
+          <path stroke-width="1.95" d="M8.2 29.9c.6-6.4 5.1-7.1 8.5-14 1.5-2.8 5.6-2.2 7 .1 2.5 4.2-3.9 8.2-4.8 14.2-.7 5.1 2.6 8.1 6 9.8"/>
+          <path stroke-width="1.85" d="M11.1 34.2c-.9-6.8 5.3-8.9 8.9-16.1M16.1 37.4c-4.1-5.9 1.2-9.5 3.2-13"/>
+        </g>
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 4.8c3.4-.6 6.4.1 9 2.1 2.6-2 5.6-2.7 9-2.1V18c-3.3-.6-6.4.1-9 2-2.6-1.9-5.7-2.6-9-2zM12 7v12"/>
+        </g>
+      </symbol>
+      <symbol id="i-export" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5v11m-4-4 4 4 4-4M4.5 14.3v5.2h15v-5.2"/>
+        </g>
+      </symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5 4.5 9.5 9 14M5 9.5h8a5.8 5.8 0 0 1 0 11"/>
+        </g>
+      </symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="tool-drop" viewBox="0 0 58 40">
+        <g stroke="#372e27" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+          <path d="m17.4 27.2 1.9-4.6L32.8 9.2l5.1 4.9-13.7 13.6-4.5 1.9z" fill="#e9e4d5"/>
+          <path d="m19.2 25.8 12.3-12.3" fill="none" stroke="#97654f" stroke-width="1.15"/>
+          <path d="m30.3 10.3 2.5-2.4 4.1-4.1c2.1-2 4.8-1.9 6.7-.1 1.9 1.8 1.9 4.6-.1 6.7l-4.1 4.2-2.1 2.3z" fill="#47433d"/>
+          <path d="m31 10 7 6.7" fill="none" stroke="#b9afa0"/>
+          <path d="M16.6 29.7c-.6 2-3.4 3-3.4 5a2.5 2.5 0 0 0 4.9-.2c.1-1.5-1.2-3.2-1.5-4.8Z" fill="#bc4b34" stroke="#903923" stroke-width=".8"/>
+        </g>
+      </symbol>
+      <symbol id="tool-stylus" viewBox="0 0 58 40">
+        <g stroke="#3f382f" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.8 35.4 27.5 18l2.1 2.2Z" fill="#b5b7ad" stroke-width="1"/>
+          <path d="m26.8 17.9 14.8-14c1.8-1.7 4.4-1.5 5.8.1 1.4 1.7 1.1 3.5-.9 5.3L30 21.4Z" fill="#c09a69" stroke-width="1.4"/>
+          <path d="m29 16 3.3 3.7-2.8 2.2-3-3.4z" fill="#8d8e83" stroke-width="1"/>
+          <path d="m34.1 14.6 9-8.3" fill="none" stroke="#e4caa7" stroke-width="1"/>
+        </g>
+      </symbol>
+      <symbol id="tool-comb" viewBox="0 0 58 40">
+        <g transform="rotate(-30 29 20)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 18v11m5-11v11m5-11v11m5-11v11m5-11v11m5-11v11m5-11v11" stroke="#413b31" stroke-width="1.4"/>
+          <rect x="10.5" y="10.5" width="37" height="7.5" rx="2" fill="#c19c6e" stroke="#413b31" stroke-width="1.4"/>
+          <path d="M14 13.2h28" stroke="#e2c7a0" fill="none"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="page-width masthead-row">
+      <div class="brand" aria-label="浮墨 Float Ink">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+        <div class="wordmark"><strong>浮墨</strong><span lang="en">FLOAT INK</span></div>
+      </div>
+      <nav class="header-actions" aria-label="工作台操作">
+        <button type="button" id="guide" class="guide-button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>手册</span>
+        </button>
+        <button type="button" id="export" class="export-button">
+          <svg class="icon" aria-hidden="true"><use href="#i-export"/></svg><span>揭纸导出</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <header class="introduction">
+      <h1>水拓工作台 <span class="studio-name" lang="en">Marbling Studio</span></h1>
+      <p>将颜料滴入水面，用针与梳牵引纹路，再揭起自己的花纸。</p>
+    </header>
+
+    <div class="workbench">
+      <section class="bath" aria-labelledby="bath-heading">
+        <div class="section-heading bath-heading">
+          <h2 id="bath-heading">水拓盘 <span class="english" lang="en">Marbling bath</span></h2>
+          <p id="tool-tip" class="tool-tip">点按水面滴墨</p>
+        </div>
+        <div class="metal-frame">
+          <span class="stud nw" aria-hidden="true"></span><span class="stud ne" aria-hidden="true"></span>
+          <span class="stud sw" aria-hidden="true"></span><span class="stud se" aria-hidden="true"></span>
+          <div class="calibration top" aria-hidden="true"></div>
+          <div class="calibration side" aria-hidden="true"></div>
+          <div id="tray" class="paper-holder">
+            <canvas id="paper" width="1200" height="800" tabindex="0" aria-label="水拓盘绘图区域" aria-describedby="paper-desc keyboard-position">当前水面。可用鼠标、触摸或键盘选择落笔位置。</canvas>
+            <span id="cursor" aria-hidden="true" hidden></span>
+          </div>
+        </div>
+        <p id="paper-desc" class="visually-hidden">方向键移动，空格滴墨；拖针和梳纹按空格设定起点，移动后再按空格。Esc 取消。</p>
+        <span id="keyboard-position" class="visually-hidden" aria-live="polite" aria-atomic="true">光标在槽宽 50%、槽高 50% 处。</span>
+        <div class="bath-caption">
+          <div class="print-info"><span class="bath-dot" aria-hidden="true"></span><strong id="bath-name">涡石</strong><span class="caption-divider" aria-hidden="true"></span><span id="step-count">0 步操作</span></div>
+          <div class="history" role="group" aria-label="操作历史">
+            <button type="button" id="undo" class="history-button" title="撤销" aria-label="撤销" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span>撤销</span></button>
+            <button type="button" id="redo" class="history-button" title="重做" aria-label="重做" disabled><svg class="icon flipped" aria-hidden="true"><use href="#i-undo"/></svg><span>重做</span></button>
+          </div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite">正在准备水拓盘…</div>
+        <noscript><p class="status">请启用 JavaScript 来使用水拓工作台。</p></noscript>
+      </section>
+
+      <aside class="controls" aria-label="水拓工具与底纹">
+        <section class="control-section tool-section" aria-labelledby="tools-heading">
+          <div class="section-heading"><h2 id="tools-heading">制纹工具 <span class="english" lang="en">Tools</span></h2></div>
+          <div id="tool-options" class="tool-options" role="group" aria-labelledby="tools-heading">
+            <button type="button" class="tool-button" data-tool="drop" aria-pressed="true"><svg aria-hidden="true"><use href="#tool-drop"/></svg><span>滴墨</span></button>
+            <button type="button" class="tool-button" data-tool="stylus" aria-pressed="false"><svg aria-hidden="true"><use href="#tool-stylus"/></svg><span>拖针</span></button>
+            <button type="button" class="tool-button" data-tool="comb" aria-pressed="false"><svg aria-hidden="true"><use href="#tool-comb"/></svg><span>梳纹</span></button>
+          </div>
+        </section>
+
+        <section class="control-section pigment-section" aria-labelledby="pigments-heading">
+          <div class="section-heading"><h2 id="pigments-heading">颜料 <span class="english" lang="en">Pigments</span></h2></div>
+          <div id="pigments" class="pigments" role="group" aria-labelledby="pigments-heading">
+            <button type="button" class="pigment" data-color="#234a50" style="--swatch:#234a50" aria-label="黛青" aria-pressed="true"><span class="swatch"></span><span>黛青</span></button>
+            <button type="button" class="pigment" data-color="#bf492e" style="--swatch:#bf492e" aria-label="朱砂" aria-pressed="false"><span class="swatch"></span><span>朱砂</span></button>
+            <button type="button" class="pigment" data-color="#669a99" style="--swatch:#669a99" aria-label="青瓷" aria-pressed="false"><span class="swatch"></span><span>青瓷</span></button>
+            <button type="button" class="pigment" data-color="#d99c60" style="--swatch:#d99c60" aria-label="赭石" aria-pressed="false"><span class="swatch"></span><span>赭石</span></button>
+            <button type="button" class="pigment" data-color="#ede0be" style="--swatch:#ede0be" aria-label="米白" aria-pressed="false"><span class="swatch"></span><span>米白</span></button>
+          </div>
+        </section>
+
+        <section class="control-section size-section" aria-labelledby="size-label">
+          <div class="section-heading size-heading"><h2><label id="size-label" for="size">墨滴大小</label> <span class="english" lang="en">Size</span></h2><output id="size-value" for="size">3 / 5</output></div>
+          <div class="slider-wrap">
+            <input type="range" id="size" min="1" max="5" step="1" value="3" aria-labelledby="size-label">
+            <div class="slider-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </section>
+
+        <section class="control-section presets-section" aria-labelledby="presets-heading">
+          <div class="section-heading"><h2 id="presets-heading">底纹样本 <span class="english" lang="en">Patterns</span></h2></div>
+          <div id="presets" class="presets" role="group" aria-labelledby="presets-heading">
+            <button type="button" class="preset" data-bath="stone" aria-pressed="true"><span class="sample"><canvas width="240" height="100" aria-hidden="true"></canvas></span><span class="sample-name">涡石</span></button>
+            <button type="button" class="preset" data-bath="feather" aria-pressed="false"><span class="sample"><canvas width="240" height="100" aria-hidden="true"></canvas></span><span class="sample-name">孔雀羽</span></button>
+            <button type="button" class="preset" data-bath="tide" aria-pressed="false"><span class="sample"><canvas width="240" height="100" aria-hidden="true"></canvas></span><span class="sample-name">赤潮</span></button>
+            <button type="button" class="preset" data-bath="clear" aria-pressed="false"><span class="sample"><canvas width="240" height="100" aria-hidden="true"></canvas></span><span class="sample-name">清水</span></button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="manual" aria-labelledby="manual-title">
+    <div class="manual-top">
+      <h2 id="manual-title">水拓手册 <em lang="en">Field Guide</em></h2>
+      <button id="close-guide" type="button" aria-label="关闭手册" title="关闭手册" autofocus><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></button>
+    </div>
+    <p class="manual-intro">传统水拓将颜料浮在水上，铺纸揭起，水面的纹路便留在纸上。你可以从一张底纹开始，也可以选择「清水」从头调制。</p>
+    <dl class="manual-tools">
+      <div><dt><svg aria-hidden="true"><use href="#tool-drop"/></svg>滴墨</dt><dd>选一种颜料，点按水面。连续点在同一处，色圈会层层向外推开。</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#tool-stylus"/></svg>拖针</dt><dd>按住水面后拖动，沿针迹牵引颜色。</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#tool-comb"/></svg>梳纹</dt><dd>按住并拖动，让一排梳齿同时划出平行纹路。</dd></div>
+    </dl>
+    <p class="manual-note"><b>键盘绘制</b> 用 Tab 聚焦水拓盘，方向键移动，空格滴墨。拖针和梳纹时，按空格设起点，移动后再按空格落笔，Esc 取消。</p>
+    <p class="manual-note"><b>揭纸</b> 选「揭纸导出」可保存 1800 × 1200 PNG。水槽会在本浏览器自动存稿，换底纹也能撤销。满 128 步后，可先导出，再点底纹新开一槽。</p>
+  </dialog>
+  <script id="source-engine">
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.FloatEngine = api;
+})(globalThis, function () {
+  'use strict';
+
+  const littleEndian = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  // Packed words have RGBA byte order when viewed as ImageData on either endian.
+  function packColor(hex) {
+    if (typeof hex !== 'string' || !/^#[0-9a-f]{6}$/i.test(hex)) {
+      throw new TypeError('Ink color must be a six-digit hex color.');
+    }
+    const rgb = Number.parseInt(hex.slice(1), 16);
+    if (!littleEndian) return ((rgb << 8) | 255) >>> 0;
+    return (0xff000000 | ((rgb & 255) << 16) | (rgb & 0xff00) | (rgb >>> 16)) >>> 0;
+  }
+
+  function drop(src, dst, width, height, cx, cy, radius, color) {
+    const radius2 = radius * radius;
+    for (let y = 0; y < height; y++) {
+      const dy = y - cy;
+      const dy2 = dy * dy;
+      let i = y * width;
+      for (let x = 0; x < width; x++, i++) {
+        const dx = x - cx;
+        const distance2 = dx * dx + dy2;
+        if (distance2 <= radius2) {
+          dst[i] = color;
+        } else {
+          // The annulus between R and d has the area of a disk of radius sqrt(d²−R²).
+          const scale = Math.sqrt(1 - radius2 / distance2);
+          const sx = clamp(Math.round(cx + dx * scale), 0, width - 1);
+          const sy = clamp(Math.round(cy + dy * scale), 0, height - 1);
+          dst[i] = src[sy * width + sx];
+        }
+      }
+    }
+  }
+
+  // Time coordinate in the moving tip's frame. Its derivative is positive,
+  // and equals one outside the tip, where the bath stands still.
+  function travelTime(z, reach, extra) {
+    const within = Math.max(0, 1 - Math.abs(z) / reach);
+    return z + Math.sign(z) * extra * (1 - within * within);
+  }
+
+  function positionAtTime(time, reach, extra) {
+    const t = Math.abs(time);
+    if (t >= reach + extra) return Math.sign(time) * (t - extra);
+    // Rationalized smaller root of the quadratic in travelTime avoids cancellation.
+    const slope = 1 + 2 * extra / reach;
+    const discriminant = slope * slope - 4 * (extra / reach) * (t / reach);
+    return Math.sign(time) * 2 * t / (slope + Math.sqrt(Math.max(0, discriminant)));
+  }
+
+  function pull(src, dst, width, height, cx, cy, dx, dy, radius, comb) {
+    dst.set(src);
+    const length = Math.hypot(dx, dy);
+    if (length === 0) return;
+    const ux = dx / length;
+    const uy = dy / length;
+    const tineRadius = comb ? radius * 0.48 : radius;
+    const reach = tineRadius * 1.2;
+    const halfWidth = comb ? 3 * radius + tineRadius : tineRadius;
+    const marginX = reach * Math.abs(ux) + halfWidth * Math.abs(uy);
+    const marginY = reach * Math.abs(uy) + halfWidth * Math.abs(ux);
+    const left = Math.max(0, Math.ceil(Math.min(cx, cx + dx) - marginX));
+    const right = Math.min(width - 1, Math.floor(Math.max(cx, cx + dx) + marginX));
+    const top = Math.max(0, Math.ceil(Math.min(cy, cy + dy) - marginY));
+    const bottom = Math.min(height - 1, Math.floor(Math.max(cy, cy + dy) + marginY));
+
+    for (let y = top; y <= bottom; y++) {
+      const ry = y - cy;
+      for (let x = left; x <= right; x++) {
+        const rx = x - cx;
+        const along = rx * ux + ry * uy;
+        if (along <= -reach || along >= length + reach) continue;
+        let side = -rx * uy + ry * ux;
+        if (comb) side -= clamp(Math.round(side / radius), -3, 3) * radius;
+        if (Math.abs(side) >= tineRadius) continue;
+
+        const relative = side / tineRadius;
+        const taper = 1 - relative * relative;
+        const extra = (0.8 * length + 0.65 * reach) * taper * taper * taper;
+        // Follow the moving, finite-length tip backwards for the entire drag.
+        const startTime = travelTime(along - length, reach, extra) + length;
+        const shift = along - positionAtTime(startTime, reach, extra);
+        const sx = clamp(Math.round(x - shift * ux), 0, width - 1);
+        const sy = clamp(Math.round(y - shift * uy), 0, height - 1);
+        dst[y * width + x] = src[sy * width + sx];
+      }
+    }
+  }
+
+  // Geometry uses tray width as the unit on both axes. Pixel centers have
+  // coordinates ((x + .5) / width, (y + .5) / width). Sampling uses the
+  // nearest pigment and extends the edge pixel when a stroke meets the rim.
+  function apply(src, width, height, op, dest = new Uint32Array(src.length)) {
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 ||
+        !(src instanceof Uint32Array) || !(dest instanceof Uint32Array) ||
+        src.length !== width * height || dest.length !== src.length) {
+      throw new RangeError('The tray dimensions and pixel buffer lengths must agree.');
+    }
+    if (!op || !Number.isFinite(op.x) || !Number.isFinite(op.y) || !Number.isFinite(op.r) || op.r < 0) {
+      throw new TypeError('Tool position and radius must be finite, with a nonnegative radius.');
+    }
+    const isDrop = op.type === 'drop';
+    const isComb = op.type === 'comb';
+    if (!isDrop && ((!isComb && op.type !== 'stylus') || !Number.isFinite(op.dx) || !Number.isFinite(op.dy))) {
+      throw new TypeError('Expected a drop, stylus or comb operation.');
+    }
+    const color = isDrop ? packColor(op.color) : 0;
+    if (op.r === 0) {
+      dest.set(src);
+      return dest;
+    }
+    const overlaps = src.buffer === dest.buffer && src.byteOffset < dest.byteOffset + dest.byteLength &&
+      dest.byteOffset < src.byteOffset + src.byteLength;
+    const previous = overlaps ? src.slice() : src;
+    const cx = op.x * width - 0.5;
+    const cy = op.y * width - 0.5;
+    const radius = op.r * width;
+    if (isDrop) drop(previous, dest, width, height, cx, cy, radius, color);
+    else pull(previous, dest, width, height, cx, cy, op.dx * width, op.dy * width, radius, isComb);
+    return dest;
+  }
+
+  return { apply, packColor };
+});
+
+</script>
+  <script id="source-baths">
+/* Procedural Ebru plates. Geometry is expressed on a 3 by 2 water surface. */
+(function (root, factory) {
+  const baths = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = baths;
+  root.FloatBaths = baths;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const presets = [
+    {id: 'stone', name: '涡石'},
+    {id: 'feather', name: '孔雀羽'},
+    {id: 'tide', name: '赤潮'},
+    {id: 'clear', name: '清水'}
+  ];
+
+  const colors = {
+    ink: '#142e35', dark: '#183c44', blue: '#275461', slate: '#607e7e',
+    jade: '#739b93', mist: '#a6bbb0', paper: '#ecdfc5', cream: '#f6e9d3',
+    sand: '#c8ad87', rust: '#a84a36', red: '#d75d43', coral: '#ef805e',
+    peach: '#e4a37c', gold: '#be884d'
+  };
+  const tau = Math.PI * 2;
+
+  function randomFrom(seed) {
+    let state = Number(seed);
+    if (!Number.isFinite(state)) {
+      state = 2166136261;
+      for (const c of String(seed)) state = Math.imul(state ^ c.charCodeAt(0), 16777619);
+    }
+    return function () {
+      state = (state + 0x6d2b79f5) | 0;
+      let word = Math.imul(state ^ (state >>> 15), 1 | state);
+      word = (word + Math.imul(word ^ (word >>> 7), 61 | word)) ^ word;
+      return ((word ^ (word >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Insert extra vertices where a previous drop has stretched a contour.
+  function resample(points, spacing) {
+    const result = [];
+    for (let i = 0, j = points.length-2;i<points.length;j = i, i+=2) {
+      const ax = points[j], ay = points[j+1];
+      const dx = points[i]-ax, dy = points[i+1]-ay;
+      const steps = Math.ceil(Math.sqrt(dx*dx + dy*dy)/spacing);
+      for (let k = 1;k<=steps;k++) result.push(ax+dx*k/steps, ay+dy*k/steps);
+    }
+    return new Float64Array(result);
+  }
+
+  // A drop pushes earlier pigment away while conserving area.
+  function displace(shapes, cx, cy, radius) {
+    const area = radius * radius;
+    for (const shape of shapes) {
+      shape.points = resample(shape.points, .029);
+      const p = shape.points;
+      for (let i = 0; i < p.length; i += 2) {
+        const x = p[i] - cx, y = p[i+1] - cy;
+        const factor = Math.sqrt(1 + area / Math.max(1e-8, x*x + y*y));
+        p[i] = cx + x * factor;
+        p[i+1] = cy + y * factor;
+      }
+    }
+  }
+
+  const strata = [
+    [['ink', .05], ['paper', .022], ['blue', .19], ['mist', .022], ['dark', .075], ['paper', .10], ['peach', .025], ['jade', .20], ['ink', .018], ['mist', .085], ['paper', 1]],
+    [['cream', .018], ['rust', .035], ['red', .20], ['paper', .027], ['ink', .065], ['cream', .075], ['peach', .19], ['red', .11], ['cream', .025], ['red', 1]],
+    [['paper', .055], ['jade', .115], ['dark', .022], ['mist', .21], ['cream', .016], ['slate', .06], ['jade', .13], ['dark', .04], ['blue', 1]],
+    [['ink', .11], ['sand', .017], ['paper', .09], ['red', .075], ['cream', .015], ['rust', .038], ['peach', .23], ['cream', .025], ['jade', .11], ['dark', 1]],
+    [['paper', .024], ['ink', .20], ['mist', .023], ['blue', .14], ['paper', .025], ['ink', .12], ['blue', .05], ['dark', 1]],
+    [['cream', .095], ['slate', .018], ['sand', .07], ['paper', .25], ['ink', .014], ['jade', .082], ['paper', 1]]
+  ];
+
+  function addStone(shapes, cx, cy, radius, sequence, rng) {
+    displace(shapes, cx, cy, radius);
+    const phases = Array.from({length: 5}, () => rng() * tau);
+    const length = Math.round(150 + radius*125);
+    const leanX = (rng() - .5)*.68, leanY = (rng() - .5)*.68;
+    let remaining = 1;
+    // Local split veins change weight around the contour. A pale duplicate
+    // along one edge is only a few hundredths of a drop radius across.
+    const layers = [];
+    for (const [color, thickness] of strata[sequence]) {
+      const veinColor = ['paper', 'cream', 'peach', 'sand'].includes(color)?'slate':'paper';
+      if (thickness<1 && thickness>.065 && rng()>.25) {
+        layers.push([color, thickness*.62], [veinColor, .0035+rng()*.006], [color, thickness*.38]);
+      } else {
+        layers.push([color, thickness]);
+      }
+    }
+    for (const [color, thickness] of layers) {
+      const p = new Float64Array((length+1)*2);
+      for (let i = 0; i <= length; i++) {
+        const a = tau*i/length;
+        const wave = Math.min(1, (1-remaining)*3) * (.095*Math.sin(2*a + phases[0]) + .063*Math.sin(3*a + phases[1] + remaining) +
+          .025*Math.sin(5*a + phases[2] - remaining*.7) + .012*Math.cos(8*a + phases[3]));
+        const layer = radius * remaining * (1 + wave);
+        p[i*2] = cx + layer*Math.cos(a) + (1-remaining)*radius*leanX;
+        p[i*2+1] = cy + layer*Math.sin(a) + (1-remaining)*radius*leanY;
+      }
+      shapes.push({color, points:p});
+      remaining -= thickness * (.87 + .26*rng());
+      if (remaining < .045) break;
+    }
+  }
+
+  // One localized rotation of the fluid. The bell-shaped falloff leaves
+  // the surrounding field fixed and stretches nearby bands into a taper.
+  function stir(shapes, cx, cy, reach, twist) {
+    const den = -1/(reach*reach);
+    for (const {points:p} of shapes) {
+      for (let i = 0; i<p.length; i+=2) {
+        const x = p[i]-cx, y = p[i+1]-cy;
+        const a = twist*Math.exp((x*x+y*y)*den);
+        const cs = Math.cos(a), sn = Math.sin(a);
+        p[i] = cx+x*cs-y*sn;
+        p[i+1] = cy+x*sn+y*cs;
+      }
+    }
+  }
+
+  function stone(rng) {
+    const shapes = [];
+    // Earlier ribbons get squeezed into the spaces between later drops.
+    // Sparse bands leave broad expanses of unbroken bath in the finished print.
+    for (const y of [-.24, .37, 1.08, 1.81, 2.45]) {
+      for (const [offset, thickness, color] of [[0, .11, 'blue'], [.018, .012, 'jade'], [.055, .004, 'paper'], [.088, .006, 'ink']]) {
+        const n = 235;
+        const p = new Float64Array((n+1)*4);
+        for (let i = 0;i<=n;i++) {
+          const x = -2+7*i/n, mid = y+.12*Math.sin(1.7*x+1.1*y)+.09*Math.sin(3.9*x+.5*y);
+          const thick = thickness*(1+.34*Math.sin(2.47*x+.43*y));
+          const j = 2*i, k = 2*(2*n+1-i);
+          p[j] = x; p[j+1] = mid+offset;
+          p[k] = x; p[k+1] = mid+offset+thick;
+        }
+        shapes.push({color, points:p});
+      }
+    }
+    const layout = [
+      [-.3, -.02, .86, 5], [.66, -.14, .83, 4], [1.95, -.1, .66, 0],
+      [3.22, .12, .63, 1], [-.08, 1.0, .72, 0], [1.00, 1.00, .81, 3],
+      [2.11, .95, .61, 4], [3.20, 1.2, .68, 2], [.2, 2.14, .68, 1],
+      [1.28, 2.07, .57, 2], [2.85, 2.05, .66, 5], [2.05, 1.65, .49, 3],
+      [.85, .16, .46, 0], [2.32, .08, .53, 1], [.04, .76, .34, 4],
+      [.70, 1.34, .37, 2]
+    ];
+    for (const [x, y, r, s] of layout)
+      addStone(shapes, x+(rng()-.5)*.16, y+(rng()-.5)*.14, r*(.94+rng()*.12), s, rng);
+
+    for (const [x, y, r, t] of [[.45, .15, .70, 1.75], [1.72, 1.08, .85, -2.15],
+        [2.66, .63, .63, 1.87], [.34, 1.73, .66, -2.0], [2.44, 2.0, .54, 1.7]]) {
+      stir(shapes, x+(rng()-.5)*.20, y+(rng()-.5)*.20, r, t*(.87+.23*rng()));
+    }
+    const phase = rng()*tau;
+    for (const shape of shapes) {
+      shape.points = resample(shape.points, .017);
+      const p = shape.points;
+      for (let i = 0;i<p.length;i+=2) {
+        const x = p[i], y = p[i+1];
+        const track = y-.77-.21*Math.sin(1.9*x+phase);
+        const stroke = .27*Math.exp(-Math.abs(track)*12) * Math.exp(-((x-1.2)**2)*.75);
+        p[i] = x+stroke+.028*Math.sin(7.7*y+2.8*x+phase)+.009*Math.sin(19*y-4*x);
+        p[i+1] = y+.035*Math.sin(5.9*x+3.1*y+phase)+.010*Math.sin(14.5*x-8*y);
+      }
+    }
+    return {base:'ink', shapes};
+  }
+
+  // Pigment bands extend beyond the visible bath. Sampling adjacent bands
+  // along the same curve keeps their borders joined during combing.
+  function bands(rows, start, end, rng, deform) {
+    const shapes = [];
+    const slices = 630;
+    let y = start;
+    while (y < end) {
+      for (const [color, thickness] of rows) {
+        const next = y+thickness*(.88+.23*rng());
+        const p = new Float64Array((slices+1)*4);
+        for (let i = 0; i<=slices; i++) {
+          const x = -1.25+i/slices*5.5;
+          const top = deform(x, y), bot = deform(x, next);
+          const j = 2*i, k = 2*(2*slices+1-i);
+          p[j] = top[0]; p[j+1] = top[1];
+          p[k] = bot[0]; p[k+1] = bot[1];
+        }
+        shapes.push({color, points:p});
+        y = next;
+      }
+    }
+    return shapes;
+  }
+
+  function feather(rng) {
+    const phase = rng()*tau;
+    const pitch = .40+rng()*.035;
+    const rows = [['dark', .052], ['paper', .008], ['jade', .043], ['blue', .024],
+      ['mist', .015], ['ink', .069], ['slate', .013], ['cream', .028],
+      ['gold', .010], ['rust', .018], ['sand', .023], ['jade', .047]];
+    const shapes = bands(rows, -1.6, 3.35, rng, (x, y) => {
+      const offset = x + .16*Math.sin(y*1.73+phase) + .085*y + .037*Math.sin(y*4.4+x*2+phase);
+      const wave = tau*offset/(pitch*2);
+      // A pair of alternating passes produces the split, pointed vanes.
+      const comb = .44*Math.sin(wave)/(1+1.42*Math.cos(wave)**2);
+      const vein = .012*Math.sin(15*x+9*y+phase)+.007*Math.sin(28*y+7*x);
+      return [x+.105*Math.sin(y*2.45+x+phase), y+comb+vein+.18*Math.sin(x*2.75+phase+y*.55)];
+    });
+    return {base:'dark', shapes};
+  }
+
+  function tide(rng) {
+    const phase = rng()*tau;
+    const rows = [['rust', .058], ['peach', .004], ['rust', .025], ['red', .06], ['coral', .007], ['red', .091], ['paper', .012], ['dark', .061],
+      ['cream', .029], ['peach', .13], ['red', .055], ['sand', .02], ['cream', .046],
+      ['rust', .028], ['coral', .118], ['dark', .018], ['paper', .075]];
+    const shapes = bands(rows, -2.0, 3.6, rng, (x, y)=>[
+      x+.15*Math.sin(1.8*y+phase), y-.22*(x-1.5)+.38*Math.sin(x*2.45+phase+.6*y)+.11*Math.sin(x*4.8-y+phase)+.020*Math.sin(13*x+2*y+phase)
+    ]);
+    stir(shapes, .69, .73, .72, 1.76);
+    stir(shapes, 2.34, 1.37, .88, -1.62);
+    return {base:'rust', shapes};
+  }
+
+  // Each polygon is filled into indexed pigment at twice the requested
+  // linear resolution. Box coverage smooths very narrow lines at any scale.
+  const names = Object.keys(colors);
+  const palette = names.map(name => {
+    const v = parseInt(colors[name].slice(1), 16);
+    return [v>>16, (v>>8)&255, v&255];
+  });
+
+  function rasterize(shapes, w, h, base) {
+    const pixels = new Uint8Array(w*h).fill(names.indexOf(base));
+    const lines = Array.from({length:h}, ()=>[]);
+    for (const {color, points:p} of shapes) {
+      let minY = h, maxY = -1;
+      const index = names.indexOf(color);
+      for (let i = 0, j = p.length-2;i<p.length;j = i, i+=2) {
+        const ax = p[j]*w/3, ay = p[j+1]*h/2;
+        const bx = p[i]*w/3, by = p[i+1]*h/2;
+        const lo = Math.max(0, Math.ceil(Math.min(ay, by)-.5));
+        const hi = Math.min(h, Math.ceil(Math.max(ay, by)-.5));
+        if (lo>=hi) continue;
+        minY = Math.min(minY, lo); maxY = Math.max(maxY, hi-1);
+        const slope = (bx-ax)/(by-ay);
+        let x = ax+(lo+.5-ay)*slope;
+        for (let y = lo;y<hi;y++, x+=slope) lines[y].push(x);
+      }
+      for (let y = minY;y<=maxY;y++) {
+        const line = lines[y];
+        if (line.length>2) line.sort((a, b)=>a-b);
+        for (let j = 0;j+1<line.length;j+=2) {
+          const left = Math.max(0, Math.ceil(Math.min(line[j], line[j+1])-.5));
+          const right = Math.min(w, Math.ceil(Math.max(line[j], line[j+1])-.5));
+          if (right>left) pixels.fill(index, y*w+left, y*w+right);
+        }
+        line.length = 0;
+      }
+    }
+    return pixels;
+  }
+
+  function pigmentTexture(rng) {
+    const grit = (rng()*2147483647)|0;
+    const phase = rng()*tau;
+    const density = new Int8Array(383*257);
+    const latticeSize = 137;
+    const lattice = Float32Array.from({length:latticeSize*latticeSize}, ()=>rng()-.5);
+    function wash(u, v) {
+      const ix = Math.floor(u), iy = Math.floor(v);
+      const fx = u-ix, fy = v-iy;
+      const wx = fx*fx*(3-2*fx), wy = fy*fy*(3-2*fy);
+      const a = lattice[(iy%latticeSize)*latticeSize+ix%latticeSize];
+      const b = lattice[(iy%latticeSize)*latticeSize+(ix+1)%latticeSize];
+      const c = lattice[((iy+1)%latticeSize)*latticeSize+ix%latticeSize];
+      const d = lattice[((iy+1)%latticeSize)*latticeSize+(ix+1)%latticeSize];
+      return (a+(b-a)*wx)*(1-wy)+(c+(d-c)*wx)*wy;
+    }
+    for (let j = 0;j<257;j++) for (let i = 0;i<383;i++) {
+      density[j*383+i] = Math.round(8*wash(i*.024, j*.024)+7*wash(i*.10, j*.10)+5*wash(i*.32, j*.32));
+    }
+    return {grit, phase, density};
+  }
+
+  const recipes = {
+    stone,
+    feather,
+    tide,
+    clear: () => ({base: 'cream', shapes: []})
+  };
+  const lastPlate = new Map();
+
+  function render(id, seed, width, height) {
+    if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1) {
+      throw new RangeError('Positive integer bath dimensions required');
+    }
+    if (!Object.prototype.hasOwnProperty.call(recipes, id)) throw new RangeError('Unknown bath preset');
+
+    let plate = lastPlate.get(id);
+    if (!plate || plate.seed !== seed) {
+      const rng = randomFrom(seed);
+      plate = recipes[id](rng);
+      plate.seed = seed;
+      plate.texture = pigmentTexture(rng);
+      lastPlate.set(id, plate);
+    }
+    // At thumbnail sizes a hairline or comb tooth can be narrower than one
+    // pixel. Extra area sampling retains the same balance of inks as the print.
+    if (width <= 180 && height <= 180) {
+      const large = paint(plate, width * 2, height * 2);
+      const result = new Uint32Array(width * height);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const i = 4 * y * width + 2 * x;
+          const a = large[i], b = large[i + 1];
+          const c = large[i + width * 2], d = large[i + width * 2 + 1];
+          const redBlue = ((a & 0xff00ff) + (b & 0xff00ff) + (c & 0xff00ff) + (d & 0xff00ff)) >>> 2;
+          const green = ((a & 0xff00) + (b & 0xff00) + (c & 0xff00) + (d & 0xff00)) >>> 2;
+          result[y * width + x] = 0xff000000 | (redBlue & 0xff00ff) | (green & 0xff00);
+        }
+      }
+      return result;
+    }
+    return paint(plate, width, height);
+  }
+
+  function paint(plate, width, height) {
+    const sw = width * 2;
+    const pigments = rasterize(plate.shapes, sw, height * 2, plate.base);
+    const image = new Uint32Array(width * height);
+    const {grit, phase, density} = plate.texture;
+    const densityStrength = plate.shapes.length ? .95 : .2;
+    // Texture is anchored in bath coordinates, including its fine pigment
+    // speckles, so a miniature depicts the same plate as a full-size print.
+    const fibre = new Float32Array(width);
+    const xIndex = new Int32Array(width);
+    const pigmentX = new Int32Array(width);
+    for (let x = 0;x<width;x++) {
+      const u = (x+.5)/width;
+      pigmentX[x] = (u*383)|0;
+      fibre[x] = .68*Math.sin(u*31+phase)+.44*Math.sin(u*73+phase);
+      xIndex[x] = Math.imul((u*2297)|0, 374761393);
+    }
+    for (let y = 0;y<height;y++) {
+      const v = (y+.5)/height;
+      const rowNoise = Math.imul((v*1531)|0, 668265263)^grit;
+      const pigmentY = ((v*257)|0)*383;
+      const fibres = .58*Math.cos(v*33+phase)+.33*Math.sin(v*61+phase);
+      let source = y*2*sw;
+      for (let x = 0;x<width;x++, source+=2) {
+        const a = palette[pigments[source]], b = palette[pigments[source+1]];
+        const c = palette[pigments[source+sw]], d = palette[pigments[source+sw+1]];
+        let hash = rowNoise^xIndex[x];
+        hash = Math.imul(hash^(hash>>>13), 1274126177);
+        const grain = (((hash>>>23)/511)-.5)*6.5 + fibre[x]+fibres+density[pigmentY+pigmentX[x]]*densityStrength;
+        const r = Math.min(255, ((a[0]+b[0]+c[0]+d[0])*.25 + grain + .5) | 0);
+        const g = Math.min(255, ((a[1]+b[1]+c[1]+d[1])*.25 + grain + .5) | 0);
+        const blue = Math.min(255, ((a[2]+b[2]+c[2]+d[2])*.25 + grain + .5) | 0);
+        image[y*width+x] = (0xff000000 | blue<<16 | g<<8 | r)>>>0;
+      }
+    }
+    return image;
+  }
+  return {presets, render};
+});
+
+</script>
+  <script id="source-state">
+(() => {
+  "use strict";
+
+  const FORMAT = "float-ink";
+  const VERSION = 1;
+  const MAX_HISTORY = 128;
+  const HEIGHT = 2 / 3;
+  const EPSILON = 1e-6;
+  const BATHS = ["stone", "feather", "tide", "clear"];
+  const DEFAULT_BASE = Object.freeze({ id: "stone", seed: 1847 });
+
+  function checkedBath(bath) {
+    if (!bath || !BATHS.includes(bath.id)) throw new Error("Unknown bath pattern.");
+    const seed = bath.seed;
+    const numeric = Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff;
+    const named = typeof seed === "string" && seed.trim().length > 0 && seed.length <= 64;
+    if (!numeric && !named) throw new Error("Invalid bath seed.");
+    return Object.freeze({ id: bath.id, seed });
+  }
+
+  function bounded(value, maximum, name) {
+    if (!Number.isFinite(value) || value < 0 || value > maximum) {
+      throw new Error("Invalid " + name + " coordinate.");
+    }
+    return value;
+  }
+
+  function checkedDelta(start, delta, maximum, name) {
+    if (!Number.isFinite(delta)) throw new Error("Invalid stroke " + name + ".");
+    const end = start + delta;
+    if (end < -EPSILON || end > maximum + EPSILON) {
+      throw new Error("Stroke endpoint lies outside the bath.");
+    }
+    // Pointer math can place a boundary endpoint just beyond the edge.
+    if (end < 0) return -start;
+    if (end > maximum) return maximum - start;
+    return delta;
+  }
+
+  function checkedAction(action) {
+    if (!action || typeof action !== "object") throw new Error("Invalid history action.");
+    const type = action.type;
+    if (type === "bath") return Object.freeze({ type, ...checkedBath(action) });
+    if (type !== "drop" && type !== "stylus" && type !== "comb") {
+      throw new Error("Unknown history action.");
+    }
+    const x = bounded(action.x, 1, "x");
+    const y = bounded(action.y, HEIGHT, "y");
+    const r = action.r;
+    if (!Number.isFinite(r) || r < 0.0005 || r > 0.25) throw new Error("Invalid tool radius.");
+    if (type === "drop") {
+      if (typeof action.color !== "string" || !/^#[0-9a-f]{6}$/i.test(action.color)) {
+        throw new Error("Invalid pigment color.");
+      }
+      return Object.freeze({ type, x, y, r, color: action.color.toLowerCase() });
+    }
+    const dx = checkedDelta(x, action.dx, 1, "dx");
+    const dy = checkedDelta(y, action.dy, HEIGHT, "dy");
+    return Object.freeze({ type, x, y, dx, dy, r });
+  }
+
+  function snapshot(base, history, cursor) {
+    return Object.freeze({ base, history: Object.freeze(history), cursor });
+  }
+
+  function create(base = DEFAULT_BASE) {
+    return snapshot(checkedBath(base), [], 0);
+  }
+
+  function append(state, action) {
+    if (state.cursor >= MAX_HISTORY) {
+      throw new Error("This draft has reached 128 actions. Undo a step to make another edit.");
+    }
+    const history = state.history.slice(0, state.cursor);
+    history.push(checkedAction(action));
+    return snapshot(state.base, history, history.length);
+  }
+
+  function undo(state) {
+    if (state.cursor === 0) return state;
+    return snapshot(state.base, state.history, state.cursor - 1);
+  }
+
+  function redo(state) {
+    if (state.cursor === state.history.length) return state;
+    return snapshot(state.base, state.history, state.cursor + 1);
+  }
+
+  function recipe(state) {
+    let base = state.base;
+    let firstMark = 0;
+    for (let index = state.cursor - 1; index >= 0; index--) {
+      if (state.history[index].type === "bath") {
+        base = state.history[index];
+        firstMark = index + 1;
+        break;
+      }
+    }
+    return { id: base.id, seed: base.seed, ops: state.history.slice(firstMark, state.cursor) };
+  }
+
+  // Version 1 records the entire timeline, including redoable actions.
+  function serialize(state) {
+    const { base, history, cursor } = state;
+    return JSON.stringify({ format: FORMAT, version: VERSION, base, history, cursor });
+  }
+
+  function restore(json) {
+    if (typeof json !== "string") throw new Error("The saved draft must contain JSON text.");
+    if (json.length > 65536) throw new Error("The saved draft exceeds its size limit.");
+    let draft;
+    try {
+      draft = JSON.parse(json);
+    } catch {
+      throw new Error("The saved draft contains invalid JSON.");
+    }
+    if (draft?.format !== FORMAT) throw new Error("Unknown saved draft format.");
+    if (draft.version !== VERSION) throw new Error("Unsupported saved draft version.");
+    if (!Array.isArray(draft.history)) throw new Error("The saved draft has invalid history.");
+    if (draft.history.length > MAX_HISTORY) throw new Error("The history exceeds 128 actions.");
+    if (!Number.isInteger(draft.cursor) || draft.cursor < 0 || draft.cursor > draft.history.length) {
+      throw new Error("The saved draft has an invalid history cursor.");
+    }
+    return snapshot(checkedBath(draft.base), draft.history.map(checkedAction), draft.cursor);
+  }
+
+  const api = Object.freeze({ create, append, undo, redo, recipe, serialize, restore, maxHistory: MAX_HISTORY });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else globalThis.FloatState = api;
+})();
+
+</script>
+  <script id="source-painter">
+/* Reconstruct a bath from its recipe. The small preview cache also makes drag
+   previews independent of pointer event frequency: a gesture always starts
+   from the last committed surface. */
+function makeFloatPainter(engine, baths) {
+  let plate = '';
+  let snapshots = new Map();
+  function keep(key, pixels) {
+    snapshots.delete(key);
+    snapshots.set(key, pixels);
+    if (snapshots.size > 5) {
+      // The empty prefix is the original bath, retained for deep undo.
+      for (const oldest of snapshots.keys()) {
+        if (oldest !== '') { snapshots.delete(oldest); break; }
+      }
+    }
+  }
+  return function paint({ width, height, recipe, draft, cache = true }) {
+    const identity = JSON.stringify([width, height, recipe.id, recipe.seed]);
+    if (plate !== identity) {
+      const base = baths.render(recipe.id, recipe.seed, width, height);
+      snapshots = new Map([['', base]]);
+      plate = identity;
+    }
+    let key = '';
+    let pixels = snapshots.get('');
+    let start = 0;
+    const keys = recipe.ops.map((op, i) => {
+      key += '|' + JSON.stringify(op);
+      if (snapshots.has(key)) {
+        pixels = snapshots.get(key);
+        start = i + 1;
+      }
+      return key;
+    });
+    for (let i = start; i < recipe.ops.length; i++) {
+      pixels = engine.apply(pixels, width, height, recipe.ops[i]);
+      if (cache && ((i + 1) % 8 === 0 || i === recipe.ops.length - 1)) keep(keys[i], pixels);
+    }
+    if (draft) return engine.apply(pixels, width, height, draft);
+    // The worker transfers ownership of the result. Its undo cache must keep
+    // its own copy. An export uses a disposable, separate worker.
+    return cache || recipe.ops.length === 0 ? pixels.slice() : pixels;
+  };
+}
+
+function startFloatWorker() {
+  const paint = makeFloatPainter(FloatEngine, FloatBaths);
+  self.onmessage = ({ data }) => {
+    try {
+      const pixels = paint(data);
+      self.postMessage({ pixels }, [pixels.buffer]);
+    } catch (error) {
+      self.postMessage({ error: String(error.message || error) });
+    }
+  };
+}
+
+</script>
+  <script id="source-app">
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const paper = $('#paper');
+  const ctx = paper.getContext('2d', { alpha: false });
+  const PREVIEW = [900, 600], PRINT = [1800, 1200];
+  const draftKey = 'float-ink.draft.v1';
+  const extent = 2 / 3;
+  const sizes = {
+    drop: [0.016, 0.028, 0.045, 0.065, 0.09],
+    stylus: [0.012, 0.022, 0.038, 0.056, 0.080],
+    comb: [0.016, 0.025, 0.037, 0.050, 0.065]
+  };
+  const tools = {
+    drop: ['墨滴直径', '点按水面滴墨'],
+    stylus: ['针迹宽度', '沿色带拖动，松手落针'],
+    comb: ['梳齿间距', '横跨色带拖动七齿梳']
+  };
+  const motions = { drop: '滴墨', stylus: '拖针', comb: '梳纹' };
+  const bathNames = { stone: '涡石', feather: '孔雀羽', tide: '赤潮', clear: '清水' };
+  let state = FloatState.create();
+  let tool = 'drop', color = '#bf492e';
+  let sliderValue = 3;
+  let gesture = null;
+  let keyboardPoint = { x: 0.5, y: 1 / 3 };
+  let revision = 0, queue = null, running = false, booted = false;
+  let sticky = '', initialNotice = '', exporting = false, unsaved = false;
+  let workerURL;
+  const status = $('#status');
+  const cursor = $('#cursor');
+
+  function message(value, important = false) {
+    status.textContent = value;
+    status.dataset.warning = important ? 'true' : 'false';
+  }
+  function errText(reason) { return String(reason?.message || reason); }
+  function selection(parent, attr, value) {
+    document.querySelectorAll(parent + ' [' + attr + ']').forEach(btn =>
+      btn.setAttribute('aria-pressed', String(btn.getAttribute(attr) === value)));
+  }
+  function recipe() { return FloatState.recipe(state); }
+  function radius() { return sizes[tool][sliderValue - 1]; }
+  function updateControls() {
+    const current = recipe();
+    selection('#tool-options', 'data-tool', tool);
+    selection('#pigments', 'data-color', color);
+    selection('#presets', 'data-bath', current.id);
+    $('#pigments').querySelectorAll('button').forEach(button => { button.disabled = tool !== 'drop'; });
+    $('#size-label').textContent = tools[tool][0];
+    // One dimension is easier to judge against the tray than arbitrary pixels.
+    const fraction = radius() * (tool === 'comb' ? 1 : 2);
+    $('#size-value').textContent = (fraction * 100).toFixed(1) + '% 槽宽';
+    $('#size').value = sliderValue;
+    $('#size').setAttribute('aria-valuetext', $('#size-value').textContent);
+    $('#size').style.setProperty('--range-fill', (sliderValue - 1) * 25 + '%');
+    $('#tool-tip').textContent = tools[tool][1];
+    $('#bath-name').textContent = bathNames[current.id];
+    $('#step-count').textContent = current.ops.length + ' 笔';
+    $('#undo').disabled = state.cursor === 0;
+    $('#redo').disabled = state.cursor === state.history.length;
+    $('#export').disabled = exporting || !booted;
+    paper.dataset.tool = tool;
+    cursor.dataset.tool = tool;
+  }
+
+  // Workers run from the same embedded source received by the offline page.
+  // A browser that blocks blob workers can still finish on the UI thread.
+  function executor() {
+    let worker, fallback, awaiting;
+    try {
+      if (!workerURL) {
+        const code = ['engine', 'baths', 'painter'].map(name => $('#source-' + name).textContent).join('\n');
+        workerURL = URL.createObjectURL(new Blob([code, '\nstartFloatWorker();'], { type: 'text/javascript' }));
+      }
+      worker = new Worker(workerURL);
+      worker.onmessage = ({ data }) => {
+        if (!awaiting) return;
+        const { resolve, reject } = awaiting;
+        awaiting = null;
+        if (data.error) reject(new Error(data.error)); else resolve(data.pixels);
+      };
+      worker.onerror = event => {
+        event.preventDefault();
+        worker.terminate();
+        worker = null;
+        if (awaiting) {
+          const { resolve, reject, job } = awaiting;
+          awaiting = null;
+          local(job).then(resolve, reject);
+        }
+      };
+    } catch { worker = null; }
+    function local(job) {
+      return new Promise((resolve, reject) => setTimeout(() => {
+        try {
+          fallback ||= makeFloatPainter(FloatEngine, FloatBaths);
+          resolve(fallback(job));
+        } catch (e) { reject(e); }
+      }, 0));
+    }
+    return {
+      run(job) {
+        if (!worker) return local(job);
+        return new Promise((resolve, reject) => {
+          awaiting = { resolve, reject, job };
+          worker.postMessage(job);
+        });
+      },
+      close() { worker?.terminate(); fallback = null; }
+    };
+  }
+  const previewRenderer = executor();
+
+  function put(canvasContext, pixels, width, height) {
+    canvasContext.putImageData(new ImageData(new Uint8ClampedArray(pixels.buffer, pixels.byteOffset, pixels.byteLength), width, height), 0, 0);
+  }
+  function render(draft = null) {
+    paper.dataset.pending = 'true';
+    queue = { version: ++revision, recipe: recipe(), draft, gesture, state };
+    if (!running) drain();
+  }
+  async function drain() {
+    running = true;
+    while (queue) {
+      const request = queue;
+      queue = null;
+      try {
+        const [width, height] = PREVIEW;
+        const pixels = await previewRenderer.run({ width, height, recipe: request.recipe, draft: request.draft });
+        const current = request.version === revision;
+        // Show completed frames during a long drag even if the pointer has
+        // moved again. A released or cancelled gesture must never reappear.
+        if (!current && !(request.draft && gesture && request.gesture === gesture && request.state === state)) continue;
+        put(ctx, pixels, width, height);
+        if (!current) continue;
+        paper.dataset.ready = 'true';
+        paper.dataset.pending = 'false';
+        if (!request.draft) paper.dataset.signature = JSON.stringify(request.recipe);
+        if (!booted) {
+          booted = true;
+          updateControls();
+          message(sticky || initialNotice, Boolean(sticky));
+        }
+      } catch (error) {
+        if (request.version !== revision) continue;
+        paper.dataset.pending = 'false';
+        message('水面绘制失败，可重选底纹重试。' + errText(error), true);
+      }
+    }
+    running = false;
+  }
+  function persist() {
+    try {
+      localStorage.setItem(draftKey, FloatState.serialize(state));
+      unsaved = false;
+      sticky = '';
+      return true;
+    } catch {
+      unsaved = true;
+      sticky = '此浏览器无法保存草稿，请在离开前揭纸导出。';
+      return false;
+    }
+  }
+  function commit(next, note) {
+    state = next;
+    const saved = persist();
+    updateControls();
+    render();
+    message(saved ? note + ' · 已存草稿' : sticky, !saved);
+  }
+  function act(op, note) {
+    try { commit(FloatState.append(state, op), note); }
+    catch (error) {
+      render();
+      message(state.cursor >= FloatState.maxHistory ? '本槽已有 128 步。可撤销，或先导出再点底纹新开一槽。' : '未记录这一步。' + errText(error), true);
+    }
+  }
+  function history(action) {
+    abortGesture();
+    const next = action === 'undo' ? FloatState.undo(state) : FloatState.redo(state);
+    if (next !== state) commit(next, action === 'undo' ? '已撤销' : '已重做');
+  }
+  function clamp(value, max) { return Math.max(0, Math.min(max, value)); }
+  function fromPointer(e) {
+    const rect = paper.getBoundingClientRect();
+    return { x: clamp((e.clientX - rect.left) / rect.width, 1),
+      y: extent * clamp((e.clientY - rect.top) / rect.height, 1) };
+  }
+  function showCursor(point) {
+    const diameter = radius() * 2 * paper.getBoundingClientRect().width;
+    cursor.style.left = (point.x * 100) + '%';
+    cursor.style.top = (point.y / extent * 100) + '%';
+    cursor.style.width = cursor.style.height = Math.max(12, diameter) + 'px';
+    cursor.hidden = false;
+  }
+  function abortGesture() {
+    const old = gesture;
+    gesture = null;
+    if (old?.id !== undefined && paper.hasPointerCapture(old.id)) paper.releasePointerCapture(old.id);
+    cursor.hidden = true;
+    if (old) render();
+  }
+  function operation(start, end) {
+    const params = { type: tool, x: start.x, y: start.y, r: radius() };
+    if (tool === 'drop') return { ...params, color };
+    const dx = end.x - start.x, dy = end.y - start.y;
+    if (Math.hypot(dx, dy) < 0.004) return null;
+    return { ...params, dx, dy };
+  }
+  function finish(start, end) {
+    const op = operation(start, end);
+    if (op) act(op, '已' + motions[tool]);
+    else { render(); message('请拖出一段距离，再松开。'); }
+  }
+  paper.addEventListener('pointerdown', e => {
+    if (!booted || !e.isPrimary || e.button !== 0 || gesture) return;
+    e.preventDefault();
+    paper.focus({ preventScroll: true });
+    keyboardPoint = fromPointer(e);
+    gesture = { start: keyboardPoint, id: e.pointerId };
+    paper.setPointerCapture(e.pointerId);
+    showCursor(keyboardPoint);
+    if (tool === 'drop') render(operation(keyboardPoint, keyboardPoint));
+  });
+  paper.addEventListener('pointermove', e => {
+    if (!e.isPrimary || (gesture && gesture.id !== e.pointerId)) return;
+    keyboardPoint = fromPointer(e);
+    showCursor(keyboardPoint);
+    if (gesture && tool !== 'drop') render(operation(gesture.start, keyboardPoint));
+  });
+  paper.addEventListener('pointerup', e => {
+    if (!gesture || gesture.id !== e.pointerId) return;
+    const start = gesture.start;
+    gesture = null;
+    paper.releasePointerCapture(e.pointerId);
+    keyboardPoint = fromPointer(e);
+    finish(start, keyboardPoint);
+    if (e.pointerType !== 'mouse') cursor.hidden = true;
+  });
+  paper.addEventListener('pointercancel', e => { if (gesture?.id === e.pointerId) abortGesture(); });
+  paper.addEventListener('lostpointercapture', e => { if (gesture?.id === e.pointerId) abortGesture(); });
+  paper.addEventListener('pointerleave', () => { if (!gesture) cursor.hidden = true; });
+  function announcePosition() {
+    $('#keyboard-position').textContent = '光标在槽宽 ' + Math.round(keyboardPoint.x * 100) +
+      '%、槽高 ' + Math.round(keyboardPoint.y / extent * 100) + '% 处。';
+  }
+  paper.addEventListener('focus', () => {
+    if (paper.matches(':focus-visible')) {
+      showCursor(keyboardPoint);
+      announcePosition();
+    }
+  });
+  paper.addEventListener('blur', abortGesture);
+  paper.addEventListener('keydown', e => {
+    if (!booted || e.altKey || e.ctrlKey || e.metaKey || gesture?.id !== undefined) return;
+    const step = e.shiftKey ? 0.05 : 0.01;
+    const directions = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (e.key in directions) {
+      e.preventDefault();
+      const [dx, dy] = directions[e.key];
+      keyboardPoint = { x: clamp(keyboardPoint.x + dx, 1), y: clamp(keyboardPoint.y + dy, extent) };
+      showCursor(keyboardPoint);
+      announcePosition();
+      if (gesture) render(operation(gesture.start, keyboardPoint));
+    } else if (e.code === 'Space' || e.key === 'Enter') {
+      e.preventDefault();
+      if (e.repeat) return;
+      showCursor(keyboardPoint);
+      if (tool === 'drop') finish(keyboardPoint, keyboardPoint);
+      else if (gesture) {
+        const start = gesture.start;
+        gesture = null;
+        finish(start, keyboardPoint);
+      } else {
+        gesture = { start: keyboardPoint };
+        message('已设起点，方向键移动后按空格落笔。');
+      }
+    }
+  });
+  window.addEventListener('keydown', e => {
+    if ($('#manual').open) return;
+    if (e.key === 'Escape' && gesture) { abortGesture(); message('已取消这一笔'); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      history(e.shiftKey ? 'redo' : 'undo');
+    }
+  });
+
+  function bindGroup(id, handler) {
+    $(id).addEventListener('click', e => {
+      const button = e.target.closest('button');
+      if (button && !button.disabled) handler(button);
+    });
+  }
+  bindGroup('#tool-options', btn => { abortGesture(); tool = btn.dataset.tool; updateControls(); });
+  bindGroup('#pigments', btn => { color = btn.dataset.color; updateControls(); });
+  bindGroup('#presets', btn => {
+    const id = btn.dataset.bath;
+    const current = recipe();
+    if (state.cursor >= FloatState.maxHistory) {
+      const ok = window.confirm('已达 128 步。新开「' + bathNames[id] + '」会替换当前草稿和历史。要保留这张纸，请先取消并揭纸导出。现在新开一槽？');
+      if (ok) {
+        abortGesture();
+        commit(FloatState.create({ id, seed: 1847 }), '已新开' + bathNames[id]);
+      }
+      return;
+    }
+    if (id === current.id && !current.ops.length && booted) return;
+    abortGesture();
+    act({ type: 'bath', id, seed: 1847 }, '已换至' + bathNames[id]);
+  });
+  $('#size').addEventListener('input', e => { sliderValue = Number(e.target.value); updateControls(); });
+  $('#undo').addEventListener('click', () => history('undo'));
+  $('#redo').addEventListener('click', () => history('redo'));
+  $('#guide').addEventListener('click', () => $('#manual').showModal());
+  $('#close-guide').addEventListener('click', () => $('#manual').close());
+  $('#manual').addEventListener('click', e => {
+    if (e.target !== e.currentTarget) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) e.currentTarget.close();
+  });
+
+  $('#export').addEventListener('click', async () => {
+    if (exporting || !booted) return;
+    const snapshot = recipe(), printer = executor();
+    exporting = true;
+    updateControls();
+    message('正在揭纸，按原配方重新绘制…');
+    try {
+      const [width, height] = PRINT;
+      const pixels = await printer.run({ width, height, recipe: snapshot, cache: false });
+      const print = document.createElement('canvas');
+      print.width = width; print.height = height;
+      put(print.getContext('2d'), pixels, width, height);
+      const blob = await new Promise((resolve, reject) => print.toBlob(value =>
+        value ? resolve(value) : reject(new Error('PNG 编码失败')), 'image/png'));
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = '浮墨-' + bathNames[snapshot.id] + '-' + snapshot.ops.length + '笔.png';
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      message('已生成 1800 × 1200 PNG' + (sticky ? ' · ' + sticky : ''));
+    } catch (error) { message('揭纸失败，可再次导出。' + errText(error), true); }
+    finally { printer.close(); exporting = false; updateControls(); }
+  });
+  window.addEventListener('storage', e => {
+    if (e.key !== draftKey || !e.newValue || unsaved) return;
+    try {
+      // A delayed storage event can describe a draft already superseded by a
+      // local edit. Only display the current durable recipe.
+      if (localStorage.getItem(draftKey) !== e.newValue) return;
+      const updated = FloatState.restore(e.newValue);
+      abortGesture(); state = updated; updateControls(); render(); message('已载入另一标签页的草稿');
+    } catch { message('另一标签页的草稿无法读取，当前水面已保留。', true); }
+  });
+
+  try {
+    const raw = localStorage.getItem(draftKey);
+    if (raw) { state = FloatState.restore(raw); initialNotice = '已恢复上次的水面'; }
+  } catch { sticky = '草稿无法读取，已打开初始水面。'; }
+  [paper.width, paper.height] = PREVIEW;
+  updateControls();
+  message('正在调制水面…');
+  render();
+  for (const btn of document.querySelectorAll('#presets [data-bath]')) {
+    const thumb = btn.querySelector('canvas');
+    thumb.width = 126; thumb.height = 84;
+    put(thumb.getContext('2d'), FloatBaths.render(btn.dataset.bath, 1847, 126, 84), 126, 84);
+  }
+})();
+
+</script>
+</body>
+</html>
