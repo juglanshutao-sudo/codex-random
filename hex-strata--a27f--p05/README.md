@@ -11,6 +11,7 @@ python demo.py
 python hexstrata.py inspect examples/calibration.hex examples/revision.hex
 python hexstrata.py export examples/calibration.hex examples/revision.hex \
   --start 0x10000 --end 0x10006 --fill 0x2e --policy last --output bundle.zip
+python hexstrata.py verify bundle.zip examples/calibration.hex examples/revision.hex
 python -m zipfile -e bundle.zip extracted
 python -m unittest -v
 ```
@@ -41,3 +42,18 @@ python -m unittest -v
 ## 验收证据
 
 `examples/` 为原创可重放输入，`demo.py` 展示核对、拒绝、保旧和取新全过程。`test_hexstrata.py` 验证闭开窗口、段/线性绕回、文件顺序、行偏移、同文件覆盖、非法输入和保留已有输出。`evidence/v0.txt` 是稀疏跨度技术试验，`evidence/v1-demo.txt` 为完整流程输出，`evidence/v1-tests.txt` 为 CLI 测试记录；各阶段文件清单以 SHA-256 冻结。
+
+## 存档复验与互操作
+
+交付的 [六字节示例包](evidence/calibration.zip) 可直接用下列第一条命令重放。提供创建时的原文件及顺序；文件名和原始内容哈希属于审计记录。工具逐行重算来源、范围、候选与获选写入，逐块核对 ZIP 内二进制，验证最终摘要。输出包括复验窗口、字节数及来源数量。仅修改行尾、调换输入顺序、改动其中一个来源偏移，都会使复验失败。此流程验证包与手边原件的一致性，原件的真实性由归档者确认。
+
+```sh
+python hexstrata.py verify evidence/calibration.zip examples/calibration.hex examples/revision.hex
+python evidence/compare.py
+# 在已有 IntelHex 2.3.0 的环境中同时检验参考合并策略
+python evidence/compare.py --intelhex
+```
+
+V3 改为固定 ZIP 成员时间戳，在同一运行时重复导出可得到字节完全相同的 ZIP。复验只接受两个预期成员并流式处理，输出保留在压缩包中。[实际比较](evidence/v3-comparison.txt) 使用 GNU objcopy 2.44 将五段原始数据转换成 Intel HEX，共 36,776 字节，包括跨 64 KiB 与跨 1 MiB 的样本。全部窗口还原后逐字节等于原件。Python IntelHex 2.3.0 在示例的 ignore/replace 两种策略上给出相同二进制。`evidence/compare.py` 包含固定种子、地址与完整生成命令。参考包来自 PyPI 的 intelhex-2.3.0-py2.py3-none-any.whl，SHA-256 为 `87cc5225657524ec6361354be928adfd56bcf2a3dcc646c40f8f094c39c07db4`。
+
+[研发阶段与审查回执](docs/stages.md)记录各轮变化。示例采用人为校准数据，无硬件依赖。归档核对围绕标准字节寻址文件；器件专用的字宽和字地址映射需要另行确认。

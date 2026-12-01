@@ -9,10 +9,12 @@ from itertools import groupby
 import json
 import os
 from pathlib import Path
+import shutil
 import stat
 import sys
 import tempfile
 import zipfile
+import zlib
 
 
 ADDRESS_END = 1 << 32
@@ -218,12 +220,88 @@ def write_bundle(path, inputs, lo, hi, policy, fill):
         package = tmp / 'bundle'
         image_path = tmp / 'image.bin'
         with zipfile.ZipFile(package, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
-            with archive.open("audit.jsonl","w") as report, image_path.open('wb') as image:
+            with archive.open("audit.jsonl","w",force_zip64=True) as report, image_path.open('wb') as image:
                 def emit(row):
                     report.write(jsonline(row).encode('ascii'))
                 audit(*inputs, lo, hi, policy, fill, emit, image)
-            archive.write(image_path,'image.bin')
+            with image_path.open('rb') as data, archive.open("image.bin","w",force_zip64=True) as member:
+                shutil.copyfileobj(data, member, length=BLOCK)
         os.link(package, path)
+
+
+class CheckedZipReader:
+    """Cap central-directory reads before ZipFile materializes its entry table."""
+    def __init__(self, stream):
+        self.stream = stream
+        self.opening = True
+        self.name = stream.name
+
+    def read(self, size=-1):
+        if self.opening:
+            requested = size if size >= 0 else os.fstat(self.stream.fileno()).st_size - self.tell()
+            if requested > 70 * 1024:
+                raise HexError("oversized ZIP directory")
+        return self.stream.read(size)
+
+    def seek(self, offset, whence=0):
+        return self.stream.seek(offset, whence)
+
+    def tell(self):
+        return self.stream.tell()
+
+    def seekable(self):
+        return self.stream.seekable()
+
+
+class ImageCheck:
+    def __init__(self, stream):
+        self.stream = stream
+        self.offset = 0
+
+    def write(self, expected):
+        actual = self.stream.read(len(expected))
+        if actual != expected:
+            raise HexError(f"image differs in block at image offset {self.offset}")
+        self.offset += len(expected)
+
+
+def verify_bundle(path, paths):
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise HexError("archive must be a regular file")
+    with path.open('rb') as stream:
+        reader = CheckedZipReader(stream)
+        with zipfile.ZipFile(reader) as archive:
+            reader.opening = False
+            if sorted(archive.namelist()) != ["audit.jsonl","image.bin"]:
+                raise HexError("expected exactly one audit.jsonl and one image.bin")
+            for info in archive.infolist():
+                if info.flag_bits & 1 or info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                    raise HexError("expected unencrypted stored or DEFLATE members")
+            with archive.open("audit.jsonl") as log, archive.open("image.bin") as image:
+                first = log.readline(2049)
+                if len(first) > 2048:
+                    raise HexError("oversized audit header")
+                try:
+                    header = json.loads(first)
+                    lo, hi, policy, fill = (header[k] for k in ("start","end","policy","fill"))
+                except (TypeError, KeyError, ValueError, RecursionError) as exc:
+                    raise HexError("invalid audit header") from exc
+                if (type(lo) is not int or type(hi) is not int or type(fill) is not int
+                        or not 0 <= lo < hi <= ADDRESS_END or hi-lo > MAX_EXPORT
+                        or not 0 <= fill <= 255 or policy not in ("error","first","last")):
+                    raise HexError("invalid window, fill or policy in header")
+                if archive.getinfo("image.bin").file_size != hi-lo:
+                    raise HexError("image length differs from declared window")
+                pending = [first]
+                def compare(row):
+                    expected = jsonline(row).encode('ascii')
+                    actual = pending.pop() if pending else log.readline(len(expected)+1)
+                    if actual != expected:
+                        raise HexError(f"audit differs at {row['type']} record")
+                audit(*read_inputs(paths), lo, hi, policy, fill, compare, ImageCheck(image))
+                if log.read(1) or image.read(1):
+                    raise HexError("trailing bytes in package")
+    return dict(verified=True, start=lo, end=hi, size=hi-lo, sources=len(paths))
 
 
 def number(s):
@@ -245,8 +323,14 @@ def main(argv=None):
         if name == "export":
             p.add_argument("--output", type=Path, required=True, help="new ZIP file")
             p.add_argument("--fill", type=number, default=255, help="hole byte (default 0xff)")
+    verify = commands.add_parser("verify", help="replay an archive from the original inputs")
+    verify.add_argument("archive", type=Path)
+    verify.add_argument("files", type=Path, nargs="+", help="original inputs in the same order")
     args = parser.parse_args(argv)
     try:
+        if args.command == "verify":
+            print(jsonline(verify_bundle(args.archive, args.files)), end="")
+            return 0
         lo, hi = args.start, args.end
         if (lo is None) != (hi is None):
             raise HexError("supply both --start and --end")
@@ -267,7 +351,7 @@ def main(argv=None):
                 hi = max((p.end for p in inputs[0]), default=0)
             audit(*inputs, lo, hi, args.policy, 255, lambda row: sys.stdout.write(jsonline(row)))
         return 0
-    except (HexError, OSError) as exc:
+    except (HexError, OSError, zipfile.BadZipFile, EOFError, zlib.error, UnicodeError, NotImplementedError) as exc:
         print(f"hexstrata: {exc}", file=sys.stderr)
         return 2
 

@@ -1,4 +1,6 @@
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -6,6 +8,9 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
+
+import hexstrata
 
 
 TOOL = Path(__file__).with_name("hexstrata.py")
@@ -121,6 +126,53 @@ class Workflows(unittest.TestCase):
         opts=("--start","10","--end","13")
         self.assertEqual(self.rows(f,*opts)[-1]["counts"]["hole"],3)
         self.assertEqual(self.run_tool("inspect",f,"--start","0").returncode,2)
+
+    def test_streamed_report_can_cross_zip64_limit(self):
+        args = ["export", str(self.a), str(self.b), "--start", "65536", "--end", "65542",
+                "--policy", "first", "--output", str(self.zip)]
+        with patch.object(zipfile, "ZIP64_LIMIT", 600), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            self.assertEqual(hexstrata.main(args), 0)
+            with zipfile.ZipFile(self.zip) as z:
+                self.assertGreater(len(z.read("audit.jsonl")), 600)
+                self.assertEqual(z.read("image.bin"), b"ABC\xff\xffM")
+            previous = self.zip.read_bytes()
+            self.assertEqual(hexstrata.main(args), 2)
+            self.assertEqual(self.zip.read_bytes(), previous)
+
+    def test_verify_replays_image_audit_and_source_hashes(self):
+        self.assertEqual(self.export("--policy","last").returncode,0)
+        args=("verify",self.zip,self.a,self.b)
+        ok=self.run_tool(*args)
+        self.assertEqual(ok.returncode,0,ok.stderr)
+        self.assertEqual(json.loads(ok.stdout)["size"],6)
+        pristine=self.zip.read_bytes()
+        with zipfile.ZipFile(self.zip) as archive:
+            image=archive.read("image.bin")
+            log=archive.read("audit.jsonl")
+        # Rewriting the ZIP recomputes its ordinary CRC. Replay must still fail.
+        for flaw, audit, data in [("payload",log,image[:-1]+b"N"),
+                                  ("origin",log.replace(b'[0,2,2,67]',b'[0,2,1,67]'),image),
+                                  ("trailing audit",log+b'x',image),
+                                  ("bogus header",b'{"start":false}\n'+log,image)]:
+            with self.subTest(flaw=flaw):
+                with zipfile.ZipFile(self.zip,'w') as z:
+                    z.writestr("audit.jsonl",audit)
+                    z.writestr("image.bin",data)
+                result=self.run_tool(*args)
+                self.assertEqual(result.returncode,2)
+                self.assertNotIn("Traceback",result.stderr)
+        self.zip.write_bytes(pristine)
+        self.a.write_bytes(self.a.read_bytes().lower())
+        self.assertEqual(self.run_tool(*args).returncode,2)
+
+    def test_zip_is_reproducible_without_filesystem_timestamps(self):
+        self.assertEqual(self.export("--policy","last").returncode,0)
+        with zipfile.ZipFile(self.zip) as z:
+            self.assertEqual({m.date_time for m in z.infolist()}, {(1980,1,1,0,0,0)})
+        first=self.zip.read_bytes()
+        self.zip.unlink()
+        self.assertEqual(self.export("--policy","last").returncode,0)
+        self.assertEqual(self.zip.read_bytes(),first)
 
     def test_duplicate_records_within_file_and_ordered_inputs(self):
         f=self.make("dups.hex",record(0,4,b'A'),record(0,4,b'B'),EOF)
