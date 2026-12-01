@@ -79,6 +79,25 @@ class Reconciliation(unittest.TestCase):
         (self.new / "data/unlisted").unlink()
         self.assertEqual(self.cli().returncode, 0)
 
+    def test_fetch_checks_local_materialization_and_size(self):
+        bag(self.old, {"space %": b"123"}, ("sha256", "sha512"))
+        bag(self.new, {"space %": b"123"})
+        spec = self.old / "fetch.txt"
+        for line, expected in [
+            ("https://example.org/a 3 data/space %25", 0),
+            ("urn:example:archive - data/space %25", 0),
+            ("https://example.org/a 4 data/space %25", 2),
+            ("https://example.org/a - data/missing", 2),
+            ("relative 3 data/space %25", 2),
+            ("https://example.org/a - bagit.txt", 2),
+        ]:
+            with self.subTest(line=line):
+                spec.write_text(line + "\n")
+                report, status = compare(self.old, self.new)
+                self.assertEqual(status, expected, report)
+                if expected == 2:
+                    self.assertIsNone(report["comparison"])
+
     def test_duplicate_manifest_entries(self):
         bag(self.old, {"x": b"x"})
         m = self.old / "manifest-sha256.txt"
