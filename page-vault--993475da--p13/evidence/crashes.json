@@ -1,0 +1,289 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux",
+  "page_bytes": 4096,
+  "before_keys": 72,
+  "after_keys": 90,
+  "base_sha256": "eaab0f4b8fb362c4f64c54c9768d2ff5510a7c1548cf4aa992a084a4fc157cec",
+  "commit_sha256": "0acc9e87aa02ce95eff83232f8667490297807ecda7991d793663a679dc16d27",
+  "process_crashes": [
+    {
+      "seq": 1,
+      "cut": "before-pages",
+      "reopened": "before"
+    },
+    {
+      "seq": 2,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 3,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 4,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 5,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 6,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 7,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 8,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 9,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 10,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 11,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 12,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 13,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 14,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 15,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 16,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 17,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 18,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 19,
+      "cut": "page-written",
+      "reopened": "before"
+    },
+    {
+      "seq": 20,
+      "cut": "data-synced",
+      "reopened": "before"
+    },
+    {
+      "seq": 21,
+      "cut": "half-root",
+      "reopened": "before"
+    },
+    {
+      "seq": 22,
+      "cut": "root-written",
+      "reopened": "after"
+    },
+    {
+      "seq": 23,
+      "cut": "root-synced",
+      "reopened": "after"
+    }
+  ],
+  "sector_simulation": {
+    "sector_bytes": 512,
+    "seed": 7091,
+    "cuts": [
+      {
+        "cut": "page write",
+        "pending_sectors": 8,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 16,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 24,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 32,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 40,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 48,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 56,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 64,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 72,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 80,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 88,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 96,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 104,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 112,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 120,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 128,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 136,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "page write",
+        "pending_sectors": 144,
+        "observations": {
+          "before": 5
+        }
+      },
+      {
+        "cut": "fsync",
+        "observations": {
+          "before": 1
+        }
+      },
+      {
+        "cut": "slot write",
+        "pending_sectors": 4,
+        "observations": {
+          "before": 16
+        }
+      },
+      {
+        "cut": "slot write",
+        "pending_sectors": 8,
+        "observations": {
+          "before": 192,
+          "after": 64
+        }
+      },
+      {
+        "cut": "fsync",
+        "observations": {
+          "after": 1
+        }
+      }
+    ],
+    "totals": {
+      "before": 299,
+      "after": 65
+    }
+  }
+}

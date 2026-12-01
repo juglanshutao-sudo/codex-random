@@ -10,7 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from weft import Matrix
+from weft import Matrix, SparsePlane
 
 HERE = Path(__file__).resolve().parent
 SEED = 71629
@@ -28,7 +28,11 @@ def rss():
 def objects_size(index):
     items = [index, index.n, index.keys, index.planes]
     for p in index.planes:
-        items.extend([p, p.bits, p.checkpoints, p.zeros])
+        items.extend([p, p.zeros])
+        if isinstance(p, SparsePlane):
+            items.extend([p.positions, p.rare_bit])
+        else:
+            items.extend([p.bits, p.checkpoints])
     return sum(sys.getsizeof(item) for item in {id(x): x for x in items}.values())
 
 
@@ -51,18 +55,18 @@ def timed(function):
     return result, times
 
 
-def worker(n, shape, index_path):
+def worker(n, shape, index_path, storage):
     rng = random.Random(SEED)
     seq = [0 if shape == "constant" or (shape == "skew97" and rng.random() < .97)
            else rng.randrange(-2048, 2048) for _ in range(n)]
     before = rss()
     start = perf_counter_ns()
-    idx = Matrix.build(seq)
+    idx = Matrix.build(seq, storage)
     build_ns = perf_counter_ns() - start
     after_build = rss()
     index_path.write_bytes(idx.encode())
     load_info = invoke("load", index_path)
-    result = dict(shape=shape, n=n, build_ns=build_ns, file_bytes=index_path.stat().st_size,
+    result = dict(storage=storage, shape=shape, n=n, build_ns=build_ns, file_bytes=index_path.stat().st_size,
                   sizes=idx.stats(), before_build=before, after_build=after_build,
                   fresh_loader=load_info, runs=[])
     for width in (16, n // 2):
@@ -110,11 +114,16 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["load"]:
         data = loaded(Path(sys.argv[2]))
     elif sys.argv[1:2] == ["run"]:
-        data = worker(int(sys.argv[2]), sys.argv[3], Path(sys.argv[4]))
+        data = worker(int(sys.argv[2]), sys.argv[3], Path(sys.argv[4]), sys.argv[5])
     else:
+        compare = sys.argv[1:] == ["--compare-storage"]
+        if not compare and sys.argv[1:]:
+            sys.exit("usage: python3 bench.py [--compare-storage]")
+        settings = ("packed", "auto") if compare else ("packed",)
         with TemporaryDirectory(dir=HERE) as temp:
-            cases = [invoke("run", n, shape, Path(temp) / "bench.qwf")
-                     for n in SIZES for shape in ("uniform", "constant", "skew97")]
+            cases = [invoke("run", n, shape, Path(temp) / "bench.qwf", storage)
+                     for n in SIZES for shape in ("uniform", "constant", "skew97")
+                     for storage in settings]
         data = dict(python=sys.version, platform=platform.platform(), seed=SEED, sizes=SIZES,
                     queries_per_batch=QUERIES, repeats=REPEATS, cases=cases)
     print(json.dumps(data, indent=2))

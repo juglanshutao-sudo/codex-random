@@ -4,7 +4,7 @@
 
 ![从交错 PNG 实际解出的《South Shoal》四个视图](demo/contact.png)
 
-[查看往返播放](demo/tilt.gif) · [查看交错原图](demo/proof/interlaced.png) · [下载校准条](demo/proof/pitch-chart.png) · [查看样例工程](demo/shoal.json) · [读预检报告](demo/proof/preflight.json)
+[查看往返播放](demo/tilt.gif) · [对照灯室细节](demo/lantern-detail.png) · [查看交错原图](demo/proof/interlaced.png) · [下载校准条](demo/proof/pitch-chart.png) · [查看样例工程](demo/shoal.json) · [读预检报告](demo/proof/preflight.json)
 
 ## 打开样例
 
@@ -41,6 +41,12 @@ python proof.py check flip.json final-proof/interlaced.png inspection
 | `order` | `forward` 按源帧列表分配，`reverse` 反转分配顺序。变更顺序不会镜像帧像素。 |
 | `calibration` | `side` 每侧候选数（1–12）、`step` 候选 LPI 间隔、`span_mm` 条带有效长度（50–250 mm）。两色条带至少各占一个像素，候选 LPI 均须为正。 |
 
+## 细调时怎样选条长
+
+每份成功导出的校准条均附有 `pitch-chart.json`，其中 `different_from_previous_px` 是本行与上一行在有效条长上发生黑白变化的像素个数，`scan_start_px` 和 `scan_step_px` 可用于直接重读成品。若两种候选在这段栅格上完全相同，程序返回 2，列出重复的 LPI 组。增大步长或条长再生成即可。标签的小数位数只表示输入精度。
+
+以 600 PPI、50.2 LPI 附近的七行候选为例。在 0.01 LPI 步长下，50 mm 条长的相邻条仅相差 18–29 个采样点，250 mm 条长则有 575–588 个不同。数字差异能帮助选纸张与条长，实际切换效果仍需贴片观察。纸上印有判读指引。[条带报告](demo/proof/pitch-chart.json) · [对照测量](evidence/calibration-study.csv)
+
 ## 如何读回执
 
 对像素中心位置 `x + 0.5`，计算 `((x + 0.5) × LPI / DPI + phase) mod 1`，乘以视图数向下取整得到视图索引。绘制端用公分母和整数增量累积，回读端重新从硬盘解码 PNG，用有理数直接求每条扫描线的索引，分别对比对应源帧的原始位置。反向时再以末尾索引减去所得索引。
@@ -48,7 +54,7 @@ python proof.py check flip.json final-proof/interlaced.png inspection
 - `wrong_pixels` 为所选扫描线上 RGB 数值不一致的像素数。完整覆盖本张样片的 936,000 个输出像素。相同内容区域在错误分配下仍会匹配，重复的相同帧无法从图像推断顺序。
 - `view-*.png` 的空缺行列采用最近一条已采样行列补齐。`nearest_fill_mae_0_to_255` 把重建视图与完整源帧逐通道比较，可提示星点或帆索等细节损失。它不衡量镜片串扰、亮度或观察角度。
 - `nominal_size_mm` 使用计划密度换算。PNG 只存整数像素/米，600 PPI 回读为 599.9988 PPI 属正常量化。缺失或过差的密度令预检失败。
-- `check` 的退出码 0 表示尺寸密度和所有抽样像素通过，1 表示已生成含差异的报告，2 表示无效文件、配方或路径等导致无法执行。因透明通道、朝向标签、帧尺寸或采样预算而拒绝的输入先在图像编辑器预处理。所有源帧合计最多 4800 万像素，校准条最多 2400 万像素。
+- `check` 的退出码 0 表示尺寸密度和所有抽样像素通过，1 表示已生成含差异的报告，2 表示无效文件、配方或路径等导致无法执行。源帧与待检成品均按 PNG 文件头确认每通道 8 位，接受已将旋转烧入像素的正向图像。16 位源图请自行选择色阶并导出；原始低位可能含有视图差异。所有源帧合计最多 4800 万像素，校准条最多 2400 万像素。
 
 ## 重现与证据
 
@@ -56,8 +62,15 @@ python proof.py check flip.json final-proof/interlaced.png inspection
 PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v
 PYTHONDONTWRITEBYTECODE=1 python reproduce.py
 python probe.py
+python -B calibration_study.py
 ```
 
-`reproduce.py` 在独立临时目录重画四帧、建工程、导出、重新打开 PNG/GIF，逐一比较本目录 14 个演示文件的 SHA-256，并把相位人为错移四分之一周期作为反例。字节比较使用上文锁定的依赖版本。样片全部由 [绘制程序](example.py) 原创生成。[需求与参照](STUDY.md) · [迭代记录](ITERATIONS.md) · [重建原始输出](evidence/rebuild.txt) · [回归测试输出](evidence/tests.txt) · [ImageMagick 解码](evidence/independent-decode.txt)
+`reproduce.py` 在独立临时目录重画四帧、建工程、导出、重新打开 PNG/GIF，逐一比较本目录 16 个演示文件的 SHA-256，并把相位人为错移四分之一周期作为反例。字节比较使用上文锁定的依赖版本。样片全部由 [绘制程序](example.py) 原创生成。[需求与参照](STUDY.md) · [迭代记录](ITERATIONS.md) · [重建原始输出](evidence/rebuild.txt) · [回归测试输出](evidence/tests.txt) · [ImageMagick 解码](evidence/independent-decode.txt)
 
 本次使用数字栅格校样。打印比例、耗材、贴合、观看距离、真实重影及视图切换仍需在目标机器和镜片上验证。
+
+## 来源与使用条件
+
+《South Shoal》四幅图及其数字重建均由本项目程序绘制，附带全部源文件。需求研究只链接原作者页面。校准统计与验证记录来自本项目运行。项目目录未单独声明源码与样片的再分发许可。Pillow 为外部安装的 MIT-CMU 许可依赖，文字渲染使用该库自带的默认字体。[Pillow 许可](https://github.com/python-pillow/Pillow/blob/main/LICENSE)
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

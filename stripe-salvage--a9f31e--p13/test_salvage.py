@@ -1,5 +1,4 @@
 import hashlib
-import itertools
 import json
 import os
 from pathlib import Path
@@ -50,6 +49,45 @@ class SalvageTests(unittest.TestCase):
         self.assertEqual(previous, [(repaired / p.name).read_bytes() for p in self.parts])
         self.assertFalse(self.parts[0].exists())
         self.assertNotEqual(self.parts[3].read_bytes(), previous[3])
+
+    def test_inaccessible_surplus_shard_does_not_prevent_recovery(self):
+        if os.geteuid() == 0:
+            self.skipTest("root can bypass mode 000")
+        data = bytes(range(59))
+        self.encode(data)
+        self.parts[3].chmod(0)
+        try:
+            report = self.cli("inspect", self.archive)
+            self.assertEqual(report["unreadable"], [3])
+            self.cli("recover", self.archive, self.output)
+            self.assertEqual(self.output.read_bytes(), data)
+        finally:
+            self.parts[3].chmod(0o600)
+
+    def test_v1_archive_vector_and_byte_stable_writer(self):
+        fixture = Path(__file__).parent / "examples/v1-archive-vector.json"
+        vector = json.loads(fixture.read_text())
+        self.encode(bytes.fromhex(vector["source_hex"]))
+        self.assertEqual((self.archive / "manifest.json").read_text(), vector["manifest"])
+        self.assertEqual([p.read_bytes().hex() for p in self.parts], vector["shards"])
+        # An old directory with just one systematic and both parity members.
+        legacy = self.root / "legacy"
+        legacy.mkdir()
+        (legacy / "manifest.json").write_text(vector["manifest"])
+        for i in (2, 3, 4):
+            (legacy / self.parts[i].name).write_bytes(bytes.fromhex(vector["shards"][i]))
+        self.cli("recover", legacy, self.output)
+        self.assertEqual(self.output.read_bytes(), bytes.fromhex(vector["source_hex"]))
+
+    def test_multilane_parity_only_repair_preserves_rows(self):
+        data = os.urandom(3 * 131072 + 7) + b"\0\0"
+        self.payload.write_bytes(data)
+        self.cli("encode", self.payload, self.archive, "-k", 3, "-m", 3)
+        old = {p.name: p.read_bytes() for p in self.archive.iterdir()}
+        for p in self.parts[:3]:
+            p.unlink()
+        self.cli("repair", self.archive, self.output)
+        self.assertEqual({p.name: p.read_bytes() for p in self.output.iterdir()}, old)
 
     def test_empty(self):
         self.encode(b"")

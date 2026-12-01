@@ -1,0 +1,19 @@
+{
+  "project_id": "20261201-993475da-P15",
+  "id": "993475da-P15",
+  "slot": "P15",
+  "batch_id": "20261201-993475da",
+  "name": "Fog Mixer",
+  "path": "fog-mixer--993475da--p15",
+  "owner": "/root/p15",
+  "category": "F",
+  "description": "建筑环境教学用绝热混合计算器，可从多股湿空气预测饱和状态、平衡温度及液水生成率。",
+  "mechanism": "按干空气流量守恒含水量和焓，采用 IAPWS 饱和压并在物理温度区间内求解汽液平衡。",
+  "entrypoint": "fog_mixer.py",
+  "demo": "demo.py",
+  "status": "V1 complete; awaiting independent review",
+  "version": "V1",
+  "keywords": ["psychrometrics", "HVAC", "energy balance", "fog", "engineering education"],
+  "demand_source": "https://www.reddit.com/r/MEPEngineering/comments/sojtpo/where_did_the_mixed_air_temperature_formula_come/",
+  "evidence": ["evidence/v0.json", "evidence/v1-tests.txt", "evidence/fog.json", "evidence/air-handler.json", "evidence/sweep.csv", "evidence/oracle.csv", "evidence/oracle-summary.json", "evidence/fog-window.png"]
+}

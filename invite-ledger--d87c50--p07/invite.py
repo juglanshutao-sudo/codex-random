@@ -9,7 +9,7 @@ import tempfile
 
 # Keep single-file command runs read-only in an installed project directory.
 sys.dont_write_bytecode = True
-from itip import parse
+from itip import parse_message
 from ledger import InputError, reconcile
 
 
@@ -34,7 +34,8 @@ def text_report(events):
                 state += ', conflicting'
             lines.append(f"  {state} {rank['sequence']}/{rank['dtstamp']}")
             for v in variants:
-                sources = ', '.join(display(s) for s in v['sources'])
+                sources = ', '.join(f"{display(s['file'])} VEVENT[{s['vevent']}]"
+                                    for s in v['components'])
                 lines.append(f"    {v['method']}  {sources}")
                 if len(variants) > 1:
                     lines.extend('      ' + display(p) for p in v['properties'])
@@ -58,7 +59,7 @@ def write_report(path, content):
 def main(argv=None):
     cmd = argparse.ArgumentParser(description=__doc__,
         epilog='Exit statuses: 0 resolved, 2 invalid input or I/O, 3 unresolved head conflict.')
-    cmd.add_argument('files', type=Path, nargs='+', help='one VCALENDAR/VEVENT per file')
+    cmd.add_argument('files', type=Path, nargs='+', help='one scheduling VCALENDAR per file, with one or more same-UID VEVENTs')
     cmd.add_argument('--format', choices=('text', 'json'), default='text')
     cmd.add_argument('--output', type=Path, help='write a complete report atomically (default: stdout)')
     args = cmd.parse_args(argv)
@@ -68,7 +69,7 @@ def main(argv=None):
             if args.output and args.output.resolve() == path.resolve():
                 raise InputError(f'output would replace input file {path}')
             try:
-                records.append(parse(path.read_bytes(), str(path)))
+                records.extend(parse_message(path.read_bytes(), str(path)))
             except InputError as exc:
                 raise InputError(f'{path}: {exc}') from exc
         events = reconcile(records)

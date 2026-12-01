@@ -48,6 +48,7 @@ def generate(directory):
               "within_5pct": {m: sum(abs(float(row["error_pct_" + m])) <= 5 for row in grid)
                               for m in ("ambient", "initial")}}
     (out / "summary.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    compare_midpoint(out, grid, start_ratios, residuals)
     print(json.dumps(result))
 
 
@@ -72,3 +73,63 @@ def draw(path, grid, curve, start_ratios, residuals):
     figure.colorbar(image, ax=axes[1:], label="Absolute time error (%)", shrink=0.84, extend="both")
     figure.savefig(path, dpi=150)
     plt.close(figure)
+
+
+def compare_midpoint(out, grid, start_ratios, residuals):
+    """Post-registration comparison. The two original tables keep their schemas."""
+    import math
+    from scipy.optimize import brentq
+    from radiant import conductance, midpoint_time
+    from verify_grid import closed_time
+
+    rows = []
+    for row in grid:
+        d, f = row["initial_excess_over_ambient"], row["remaining_fraction"]
+        mid = midpoint_time(d, -math.log(f))
+        rows.append({"initial_excess_over_ambient": d, "remaining_fraction": f,
+                     "tau_log_midpoint": mid, "error_pct_log_midpoint": 100*(mid/row["tau_nonlinear"]-1)})
+    save_csv(out / "midpoint.csv", rows)
+
+    crossovers = []
+    # Average inverse conductance increases strictly with the log drop.
+    # At the equal-error point it equals the mean of the endpoint estimates.
+    for d in start_ratios:
+        midpoint_of_bounds = (0.25 + 1/conductance(d))/2
+        def difference(L):
+            return closed_time(d, math.exp(-L))/L - midpoint_of_bounds
+        root = brentq(difference, 1e-4, 100)
+        f = math.exp(-root)
+        crossovers.append({"initial_excess_over_ambient": d, "remaining_fraction": f,
+                           "both_abs_error_pct": 100*(0.25/midpoint_of_bounds-1)})
+    save_csv(out / "crossovers.csv", crossovers)
+    vals = np.array([r["error_pct_log_midpoint"] for r in rows])
+    passing = int(np.sum(np.abs(vals) <= 5))
+    report = {"cases": len(rows), "within_5pct": passing, "outside_5pct": len(rows)-passing,
+              "most_negative": rows[int(vals.argmin())], "most_positive": rows[int(vals.argmax())]}
+    (out/"midpoint-summary.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
+
+    fig, (ax, line) = plt.subplots(1, 2, figsize=(10.8, 4.25), layout="constrained")
+    z = vals.reshape(len(residuals), len(start_ratios))
+    im = ax.pcolormesh(start_ratios, residuals, z, cmap="RdBu_r", vmin=-25, vmax=25, shading="nearest")
+    cs = ax.contour(start_ratios, residuals, z, levels=[-5,5], colors="#1d2834", linewidths=1.1)
+    ax.clabel(cs, fmt="%+.0f%%", inline=False, fontsize=9)
+    ax.set(xscale="log", yscale="log", title="One coefficient per target",
+           xlabel="Initial excess / enclosure temperature", ylabel="Fraction of excess remaining")
+    fig.colorbar(im, ax=ax, label="Midpoint time error (%)", shrink=0.85)
+    for name, color in (("ambient", COLORS["ambient"]), ("initial", COLORS["initial"]), ("log_midpoint","#2a4972")):
+        signed = []
+        for f in residuals:
+            L = -math.log(f)
+            model = {"ambient": L/4, "initial": L/15, "log_midpoint": midpoint_time(1., L)}
+            signed.append(100*(model[name]/closed_time(1., f)-1))
+        line.plot(residuals, signed, label=name.replace("_"," "), color=color, linewidth=2)
+    line.axhspan(-5, 5, alpha=.11, color="black")
+    # d=1 slice: 323.37 K for 300 K enclosure and 600 K initial body.
+    Lcross = brentq(lambda L: closed_time(1., math.exp(-L))/L-(1/4+1/15)/2, .1, 10)
+    line.axvline(math.exp(-Lcross), color="#666", ls=":", lw=1.5, label="equal endpoint error magnitude")
+    line.set(xscale="log", xlabel="Fraction of excess remaining", ylabel="Signed time error (%)",
+             title="600 K body in a 300 K enclosure")
+    line.legend(loc="upper left", frameon=False, fontsize=8)
+    line.grid(alpha=.16)
+    fig.savefig(out/"midpoint.png", dpi=150)
+    plt.close(fig)

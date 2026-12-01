@@ -1,3 +1,8 @@
+# Standalone replay: import the implementation adjacent to this archived review.
+from pathlib import Path
+import sys
+PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
 from atlas import Feature, Map, graph, exact, first_fit, swap_search, low_degree
 from itertools import product
 from random import Random
@@ -29,7 +34,7 @@ for s in range(250):
             if k=='exact':assert actual==expected
             counts[k]+=actual
 print('250 edge-heavy integer maps; both traversals; selection totals',counts)
-rows=list(csv.DictReader(open('evidence/scores.csv')))
+rows=list(csv.DictReader((PROJECT / 'evidence/scores.csv').open()))
 rr=[r for r in rows if r['family'] in ['cluster','corridor'] and r['order']=='forward']
 sums={method:sum(int(r['coverage']) for r in rr if r['solver']==method) for method in ['first_fit','low_degree','swap','exact']}
 print('40 crowded forward totals',sums,'recovery',(sums['swap']-sums['first_fit'])/(sums['exact']-sums['first_fit']))

@@ -1,6 +1,7 @@
 """Verify the published ledger, interpolation, public commands, and full retraining."""
 import argparse
 import csv
+from copy import deepcopy
 import gzip
 import json
 from pathlib import Path
@@ -13,6 +14,8 @@ import numpy as np
 
 from model import ROOT, CONDITIONS, SEEDS, encode, load_data, parse_trace, review_ranks
 from experiment import run
+from inkgap import resolve
+from audit_batches import allocate, analyze
 
 
 def read(path):
@@ -84,6 +87,7 @@ def cli(*args, check=True):
 
 def check_workflow(tmp):
     result = json.loads(cli("predict", ROOT / "examples" / "trace.json").stdout)
+    assert "route" not in result and "rank" not in result
     assert result["missing_indices"] == [5] and result["candidates"][0]["digit"] == 1
     queue = tmp / "ledger.json"
     queue.write_text(cli("triage", ROOT / "examples" / "batch.json", "--budget", "67").stdout)
@@ -99,12 +103,67 @@ def check_workflow(tmp):
     assert cli("triage", bad, check=False).returncode == 2
 
 
+def check_ledger():
+    original = read(ROOT / "evidence" / "demo-triage.json")
+    for budget in (0, 67, 100):
+        ledger = deepcopy(original)
+        slots = len(ledger["records"]) * budget // 100
+        ledger.update(budget_pct=budget, review_slots=slots)
+        decisions = {}
+        for record in ledger["records"]:
+            record["route"] = "review" if record["rank"] <= slots else "release"
+            if record["route"] == "review":
+                decisions[record["id"]] = 4
+        result = resolve(ledger, decisions)
+        assert sum(r["decision_source"] == "human" for r in result["records"]) == slots
+    for issue in ("route", "slots", "budget", "duplicate_rank", "margin", "candidates", "tie_order"):
+        ledger = deepcopy(original)
+        rows = ledger["records"]
+        if issue == "route":
+            for r in rows:
+                r["route"] = "release"
+        elif issue == "slots":
+            ledger["review_slots"] = 1
+        elif issue == "budget":
+            ledger["budget_pct"] = True
+        elif issue == "duplicate_rank":
+            rows[0]["rank"] = rows[1]["rank"]
+        elif issue == "margin":
+            rows[0]["margin"] += 0.001
+        elif issue == "candidates":
+            rows[0]["candidates"][1]["digit"] = rows[0]["candidates"][0]["digit"]
+        elif issue == "tie_order":
+            # Row 1 had a larger margin than row 2. Make them equal; legacy ranks now violate stable order.
+            rows[0]["candidates"], rows[0]["margin"] = deepcopy(rows[1]["candidates"]), rows[1]["margin"]
+        decisions = {r["id"]: 1 for r in rows if r["route"] == "review"}
+        try:
+            resolve(ledger, decisions)
+        except ValueError:
+            continue
+        raise AssertionError(f"accepted inconsistent ledger: {issue}")
+
+
+def check_batch_sensitivity():
+    rows = [{"row": i, "writer": 1, "margin": 1} for i in range(1, 24)]
+    # A fractional seat carries from the first block into the second, with a short final block.
+    assert allocate(rows, 6, 10, "source") == {7, 19}
+    assert allocate(rows, 23, 10, "source") == {1, 2}
+    audit = analyze(ROOT / "evidence" / "rows.csv.gz")
+    assert audit == read(ROOT / "evidence" / "batch-sensitivity.json")
+    assert len(audit["policies"]) == 72
+    for r in audit["policies"]:
+        assert r["slots"] == 349 and r["release"] == 3149
+        assert r["block_missed"] - r["global_missed"] == r["newly_missed"] - r["newly_caught"]
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--retrain", action="store_true", help="recompute every predeclared trial and compare raw files")
     args = p.parse_args()
     count = check_evidence()
     check_inputs()
+    check_ledger()
+    check_batch_sensitivity()
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder)
         check_workflow(path)
@@ -113,5 +172,6 @@ if __name__ == "__main__":
             for name in ("summary.json", "rows.csv.gz", "counterexamples.json"):
                 assert (path / name).read_bytes() == (ROOT / "evidence" / name).read_bytes(), name
     print(f"PASS {count:,} paired rows, nine conditions, 54 review policies, trace validation and CLI adjudication")
+    print("PASS budget/rank/route integrity, single predictions, 72 equal-budget block comparisons")
     if args.retrain:
         print("PASS full three-seed training reproduced summaries, counterexamples and raw ledger byte-for-byte")

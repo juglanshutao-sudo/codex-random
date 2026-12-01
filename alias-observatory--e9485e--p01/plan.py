@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from observatory import best_slot, fit_pair, forecast, winner
+from observatory import fit_pair, forecast, rank_slots, winner
 
 
 def read_columns(path, columns):
@@ -38,8 +38,9 @@ def run(history, frequencies, slots=None):
     if np.any(future <= np.max(t)):
         raise ValueError("every candidate slot must be later than the last history time")
     mu1, v1, mu2, v2, score = forecast(fits, future, error)
-    ranked = np.lexsort((future, -score))
-    output["recommended_time"] = float(future[best_slot(future, score)])
+    ranked, status = rank_slots(future, score)
+    output["timing_status"] = status
+    output["recommended_time"] = float(future[ranked[0]])
     output["ranked_slots"] = [
         {"time": float(future[i]), "sigma": float(error[i]), "score": float(score[i]),
          "model_means": [float(mu1[i]), float(mu2[i])],

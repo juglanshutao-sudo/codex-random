@@ -177,6 +177,8 @@ def compare(before, after, name, methods=None):
     old, new = analyze(before, name), analyze(after, name)
     if methods is None:
         methods = sorted(available(before, old) | available(after, new))
+    else:
+        methods = list(dict.fromkeys(methods))
     changed_methods = []
     for method in methods:
         pair = []
@@ -196,6 +198,52 @@ def compare(before, after, name, methods=None):
             "diagnosis_changed": diagnosis_changed, "before": old, "after": new, "dispatch_changes": changed_methods}
 
 
+
+def impact(before, after, methods=None):
+    """Find changed declarations and compare all receivers that can inherit from them."""
+    declarations_changed = []
+    children = defaultdict(set)
+    names = (before.keys() | after.keys()) - {"object"}
+    for name in sorted(names):
+        old, new = before.get(name), after.get(name)
+        for body in (old, new):
+            if body:
+                for base in body["bases"]:
+                    children[base].add(name)
+        if old == new:
+            continue
+        if old is None or new is None:
+            kind = "added" if old is None else "removed"
+            declarations_changed.append({"class": name, "change": kind})
+            continue
+        change = {"class": name, "change": "modified"}
+        if old["bases"] != new["bases"]:
+            change["bases"] = {"before": old["bases"], "after": new["bases"],
+                               "reordered_only": set(old["bases"]) == set(new["bases"])}
+        if old["methods"] != new["methods"]:
+            change["methods"] = {m: {"before": old["methods"].get(m), "after": new["methods"].get(m)}
+                                 for m in sorted(old["methods"].keys() | new["methods"].keys())
+                                 if old["methods"].get(m) != new["methods"].get(m)}
+        declarations_changed.append(change)
+    # Include inheritance edges from both versions, including receivers removed in the new graph.
+    pending = [d["class"] for d in declarations_changed]
+    candidates = set(pending)
+    while pending:
+        for child in children[pending.pop()] - candidates:
+            candidates.add(child)
+            pending.append(child)
+    affected, unchanged = [], []
+    for candidate in sorted(candidates):
+        result = compare(before, after, candidate, methods)
+        if result["changed"]:
+            affected.append(result)
+        else:
+            unchanged.append(candidate)
+    return {"changed": bool(affected), "declarations_changed": declarations_changed,
+            "candidate_count": len(candidates), "outside_closure_count": len(names) - len(candidates),
+            "receivers_changed": affected, "unchanged_candidates": unchanged}
+
+
 def read(path):
     return declarations(json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=distinct_keys))
 
@@ -207,22 +255,28 @@ def main():
     inspect.add_argument("file")
     inspect.add_argument("--steps", action="store_true", help="include all ancestral merge steps")
     diff = verbs.add_parser("diff", help="compare one receiver in two versions")
-    diff.add_argument("before")
-    diff.add_argument("after")
-    diff.add_argument("--fail-on-change", action="store_true", help="exit 1 on differences")
+    batch = verbs.add_parser("impact", help="find affected receivers across both versions")
+    for cmd in (diff, batch):
+        cmd.add_argument("before")
+        cmd.add_argument("after")
+        cmd.add_argument("--fail-on-change", action="store_true", help="exit 1 on differences")
     for cmd in (inspect, diff):
         cmd.add_argument("receiver")
+    for cmd in (inspect, diff, batch):
         cmd.add_argument("--method", action="append", help="focus on a method; repeatable")
     args = parser.parse_args()
     try:
         if args.method:
             for method in args.method:
                 method_name(method)
-        if not identifier(args.receiver):
+        if args.verb != "impact" and not identifier(args.receiver):
             raise ValueError("receiver must be a class name")
         if args.verb == "inspect":
             result = describe(read(args.file), args.receiver, args.method, args.steps)
             code = 0 if result["status"] == "ok" else 1
+        elif args.verb == "impact":
+            result = impact(read(args.before), read(args.after), args.method)
+            code = int(args.fail_on_change and result["changed"])
         else:
             result = compare(read(args.before), read(args.after), args.receiver, args.method)
             if result["before"]["status"] == result["after"]["status"] == "absent":

@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 sys.dont_write_bytecode = True
-from level import reduce_route, controls
+from level import reduce_route, controls, stations
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES = ROOT / "samples"
@@ -118,6 +118,63 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(a["summary"]["misclosure_mm"], b["summary"]["misclosure_mm"])
         self.assertEqual(a["stations"][0]["adjusted_height_mm"]-b["stations"][0]["adjusted_height_mm"],30)
 
+    def test_repeat_reduction_preserves_prior_report_and_raw_book(self):
+        control = controls((SAMPLES/"courtyard.json").read_bytes())
+        rows = stations((SAMPLES/"courtyard.csv").read_bytes(), control)
+        initial_rows = json.dumps(rows)
+        first = reduce_route(control, rows)
+        snapshot = json.dumps(first)
+        control["rule"]["mm_per_sqrt_km"] = "1"
+        for source in (rows, first["stations"]):
+            second = reduce_route(control, source)
+            self.assertEqual(second["status"], "over_limit")
+            self.assertIsNone(second["summary"]["adjusted_end_height_mm"])
+            self.assertTrue(all("correction_mm" not in r and "adjusted_height_mm" not in r
+                                for r in second["stations"]))
+        self.assertEqual(json.dumps(first),snapshot)
+        self.assertEqual(json.dumps(rows),initial_rows)
+
+    def test_intermediate_controls_fix_elevations_and_locate_discrepancies(self):
+        c = "courtyard-control"
+        good = self.example("courtyard",c)
+        self.assertEqual([r["misclosure_mm"] for r in good["segments"]],[1,4])
+        self.assertEqual(good["stations"][1]["adjusted_height_mm"],100164)
+        self.assertEqual(good["stations"][-1]["adjusted_height_mm"],100000)
+        self.assertEqual([r["correction_mm"] for r in good["stations"]],[-1,0,-3,-1])
+        unchecked = self.example("courtyard-compensating","courtyard")
+        bad = self.example("courtyard-compensating",c,1)
+        self.assertEqual(unchecked["summary"]["misclosure_mm"],bad["summary"]["misclosure_mm"])
+        self.assertTrue(bad["summary"]["whole_route_within_limit"])
+        self.assertEqual([(r["first_line"], r["last_line"], r["misclosure_mm"]) for r in bad["segments"]],
+                         [(2,3,-29),(4,5,34)])
+        self.assertTrue(all("adjusted_height_mm" not in r for r in bad["stations"]))
+        for case,book,code in [("pass","courtyard",0),("over","courtyard-compensating",1)]:
+            self.assertEqual(self.example(book,c,code,"text"),
+                             (ROOT/"evidence"/f"checkpoint-{case}.txt").read_text())
+
+    def test_route_over_limit_even_when_each_piece_passes(self):
+        control = (SAMPLES/"courtyard-control.json").read_text().replace("100.164","100.161")
+        raw = (SAMPLES/"courtyard.csv").read_text().replace("1.800","1.797")
+        a = self.cli(self.write("rule.json",control),self.write("measure.csv",raw),1)
+        self.assertFalse(a["summary"]["whole_route_within_limit"])
+        self.assertEqual([r["misclosure_mm"] for r in a["segments"]],[4,4])
+        self.assertTrue(all(r["within_limit"] for r in a["segments"]))
+        self.assertTrue(all("correction_mm" not in r for r in a["stations"]))
+
+    def test_multiple_intermediate_marks_and_bad_order(self):
+        c = json.loads((SAMPLES/"courtyard-control.json").read_text())
+        mark = c["checks"][0]
+        first = dict(mark,point="TP-1",height_m="100.379")
+        for marks,code in [([first,mark],0),([mark,first],2),([mark,mark],2),
+                           ([dict(mark,point="BM-A")],2),([dict(mark,point="missing")],2)]:
+            c["checks"] = marks
+            a = self.cli(self.write("c.json",json.dumps(c)),SAMPLES/"courtyard.csv",code)
+            if code == 0:
+                self.assertEqual(len(a["segments"]),3)
+                self.assertEqual([r["adjusted_height_mm"] for r in a["stations"][:2]],[100379,100164])
+            else:
+                self.assertIn("中间基点",a)
+
     def test_rounding_over_400_uneven_routes(self):
         rng = random.Random(14537)
         for _ in range(400):
@@ -132,6 +189,7 @@ class Acceptance(unittest.TestCase):
                     for i,d in enumerate(ds)]
             a = reduce_route(c,rows)
             self.assertEqual(a["summary"]["adjusted_end_height_mm"],100000)
+            rows = a["stations"]
             self.assertEqual(sum(r["correction_mm"] for r in rows),-m)
             self.assertEqual(sum(r["adjusted_delta_mm"] for r in rows),0)
             for r in rows:

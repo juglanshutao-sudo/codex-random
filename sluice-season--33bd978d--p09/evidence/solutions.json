@@ -1,0 +1,731 @@
+[
+  {
+    "name": "谷雨初晴",
+    "visited": 82,
+    "days": [
+      {
+        "day": 1,
+        "order": "柳埠",
+        "amount": 2,
+        "waterAtDawn": 5,
+        "stockAtDawn": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 3,
+        "conservationResidual": 0
+      },
+      {
+        "day": 2,
+        "order": "望坪",
+        "amount": 3,
+        "waterAtDawn": 5,
+        "stockAtDawn": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "arrivals": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 2,
+        "conservationResidual": 0
+      },
+      {
+        "day": 3,
+        "order": "茶坳",
+        "amount": 3,
+        "waterAtDawn": 4,
+        "stockAtDawn": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      },
+      {
+        "day": 4,
+        "order": "石桥",
+        "amount": 3,
+        "waterAtDawn": 3,
+        "stockAtDawn": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 0,
+        "conservationResidual": 0
+      },
+      {
+        "day": 5,
+        "order": "柳埠",
+        "amount": 2,
+        "waterAtDawn": 2,
+        "stockAtDawn": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "arrivals": [
+          0,
+          0,
+          3,
+          3
+        ],
+        "need": [
+          0,
+          0,
+          2,
+          3
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 0,
+        "conservationResidual": 0
+      },
+      {
+        "day": 6,
+        "order": "蓄水",
+        "amount": 0,
+        "waterAtDawn": 1,
+        "stockAtDawn": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "arrivals": [
+          2,
+          3,
+          0,
+          0
+        ],
+        "need": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      },
+      {
+        "day": 7,
+        "order": "蓄水",
+        "amount": 0,
+        "waterAtDawn": 1,
+        "stockAtDawn": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      }
+    ],
+    "result": "win",
+    "used": 17,
+    "spill": 0
+  },
+  {
+    "name": "双溪争水",
+    "visited": 64,
+    "days": [
+      {
+        "day": 1,
+        "order": "望坪",
+        "amount": 3,
+        "waterAtDawn": 5,
+        "stockAtDawn": [
+          2,
+          0,
+          1,
+          0
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 2,
+        "conservationResidual": 0
+      },
+      {
+        "day": 2,
+        "order": "石桥",
+        "amount": 2,
+        "waterAtDawn": 5,
+        "stockAtDawn": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 3,
+        "conservationResidual": 0
+      },
+      {
+        "day": 3,
+        "order": "茶坳",
+        "amount": 3,
+        "waterAtDawn": 4,
+        "stockAtDawn": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      },
+      {
+        "day": 4,
+        "order": "望坪",
+        "amount": 2,
+        "waterAtDawn": 4,
+        "stockAtDawn": [
+          0,
+          2,
+          0,
+          3
+        ],
+        "arrivals": [
+          0,
+          2,
+          0,
+          3
+        ],
+        "need": [
+          0,
+          2,
+          0,
+          3
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 2,
+        "conservationResidual": 0
+      },
+      {
+        "day": 5,
+        "order": "柳埠",
+        "amount": 3,
+        "waterAtDawn": 3,
+        "stockAtDawn": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "arrivals": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "need": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 0,
+        "conservationResidual": 0
+      },
+      {
+        "day": 6,
+        "order": "石桥",
+        "amount": 3,
+        "waterAtDawn": 3,
+        "stockAtDawn": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "arrivals": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 0,
+        "conservationResidual": 0
+      },
+      {
+        "day": 7,
+        "order": "茶坳",
+        "amount": 1,
+        "waterAtDawn": 3,
+        "stockAtDawn": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "need": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 2,
+        "conservationResidual": 0
+      },
+      {
+        "day": 8,
+        "order": "柳埠",
+        "amount": 1,
+        "waterAtDawn": 2,
+        "stockAtDawn": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "arrivals": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      },
+      {
+        "day": 9,
+        "order": "蓄水",
+        "amount": 0,
+        "waterAtDawn": 1,
+        "stockAtDawn": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "arrivals": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "need": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      }
+    ],
+    "result": "win",
+    "used": 21,
+    "spill": 0
+  },
+  {
+    "name": "末伏断泉",
+    "visited": 157,
+    "days": [
+      {
+        "day": 1,
+        "order": "望坪",
+        "amount": 3,
+        "waterAtDawn": 5,
+        "stockAtDawn": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dawnSpill": 1,
+        "waterAtDusk": 2,
+        "conservationResidual": 0
+      },
+      {
+        "day": 2,
+        "order": "柳埠",
+        "amount": 2,
+        "waterAtDawn": 5,
+        "stockAtDawn": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "dawnSpill": 1,
+        "waterAtDusk": 3,
+        "conservationResidual": 0
+      },
+      {
+        "day": 3,
+        "order": "石桥",
+        "amount": 3,
+        "waterAtDawn": 5,
+        "stockAtDawn": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "arrivals": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "dawnSpill": 1,
+        "waterAtDusk": 2,
+        "conservationResidual": 0
+      },
+      {
+        "day": 4,
+        "order": "茶坳",
+        "amount": 2,
+        "waterAtDawn": 2,
+        "stockAtDawn": [
+          2,
+          0,
+          0,
+          3
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "need": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 0,
+        "conservationResidual": 0
+      },
+      {
+        "day": 5,
+        "order": "望坪",
+        "amount": 3,
+        "waterAtDawn": 4,
+        "stockAtDawn": [
+          2,
+          3,
+          0,
+          0
+        ],
+        "arrivals": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      },
+      {
+        "day": 6,
+        "order": "柳埠",
+        "amount": 1,
+        "waterAtDawn": 2,
+        "stockAtDawn": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "arrivals": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "need": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      },
+      {
+        "day": 7,
+        "order": "石桥",
+        "amount": 2,
+        "waterAtDawn": 3,
+        "stockAtDawn": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "arrivals": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "need": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 1,
+        "conservationResidual": 0
+      },
+      {
+        "day": 8,
+        "order": "茶坳",
+        "amount": 1,
+        "waterAtDawn": 1,
+        "stockAtDawn": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "arrivals": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "need": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 0,
+        "conservationResidual": 0
+      },
+      {
+        "day": 9,
+        "order": "柳埠",
+        "amount": 1,
+        "waterAtDawn": 1,
+        "stockAtDawn": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "arrivals": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "need": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 0,
+        "conservationResidual": 0
+      },
+      {
+        "day": 10,
+        "order": "蓄水",
+        "amount": 0,
+        "waterAtDawn": 0,
+        "stockAtDawn": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "arrivals": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "need": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "dawnSpill": 0,
+        "waterAtDusk": 0,
+        "conservationResidual": 0
+      }
+    ],
+    "result": "win",
+    "used": 22,
+    "spill": 3
+  }
+]

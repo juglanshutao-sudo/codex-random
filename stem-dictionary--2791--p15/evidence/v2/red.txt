@@ -1,0 +1,36 @@
+test_all_metadata_names_are_legal_stem_labels (test_frames.FrameLabels.test_all_metadata_names_are_legal_stem_labels) ... FAIL
+test_current_reader_accepts_archived_v1_table (test_frames.FrameLabels.test_current_reader_accepts_archived_v1_table) ... FAIL
+test_upgrade_old_duplicate_header_by_position (test_frames.FrameLabels.test_upgrade_old_duplicate_header_by_position) ... FAIL
+
+======================================================================
+FAIL: test_all_metadata_names_are_legal_stem_labels (test_frames.FrameLabels.test_all_metadata_names_are_legal_stem_labels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_frames.py", line 36, in test_all_metadata_names_are_legal_stem_labels
+    self.assertEqual(len(r.fieldnames),len(set(r.fieldnames)))
+AssertionError: 8 != 5
+
+======================================================================
+FAIL: test_current_reader_accepts_archived_v1_table (test_frames.FrameLabels.test_current_reader_accepts_archived_v1_table)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_frames.py", line 63, in test_current_reader_accepts_archived_v1_table
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: stems.py [-h] {train,separate,inspect} ...
+stems.py: error: argument cmd: invalid choice: 'frames' (choose from train, separate, inspect)
+
+
+======================================================================
+FAIL: test_upgrade_old_duplicate_header_by_position (test_frames.FrameLabels.test_upgrade_old_duplicate_header_by_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/stem-dictionary--2791--p15/tests/test_frames.py", line 51, in test_upgrade_old_duplicate_header_by_position
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: stems.py [-h] {train,separate,inspect} ...
+stems.py: error: argument cmd: invalid choice: 'frames' (choose from train, separate, inspect)
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.600s
+
+FAILED (failures=3)

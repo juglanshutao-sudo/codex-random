@@ -1,3 +1,8 @@
+# Standalone replay: import the implementation adjacent to this archived review.
+from pathlib import Path
+import sys
+PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
 from pathlib import Path
 from itertools import product
 from random import Random
@@ -27,7 +32,7 @@ for xs in cases:
             assert len(packed)==target and decode(packed)==xs
             checks+=1
 tot_best=tot_ad=0
-for source in sorted(Path('evidence/results/primary').glob('*.txt')):
+for source in sorted((PROJECT / 'evidence/results/primary').glob('*.txt')):
     xs=list(map(int,source.read_text().splitlines()))
     a,c,ad=lengths(xs,32)
     tot_best+=min(a,c)

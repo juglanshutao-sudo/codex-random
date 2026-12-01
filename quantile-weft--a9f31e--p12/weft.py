@@ -12,6 +12,8 @@ import tempfile
 
 HEADER = struct.Struct("<4sQQ")
 MAGIC = b"QWF1"
+SPARSE_MAGIC = b"QWF2"
+COUNT = struct.Struct("<Q")
 BLOCK = 64  # bytes per rank checkpoint
 MIN_VALUE = -(1 << 63)
 MAX_VALUE = (1 << 63) - 1
@@ -41,6 +43,100 @@ class Plane:
         return rank
 
 
+def position_type(n):
+    for code in ("B", "H", "I", "Q"):
+        if n <= 1 << (8 * array(code).itemsize):
+            return code
+    raise ValueError("sequence length exceeds uint64 format")
+
+
+def little_bytes(values):
+    if sys.byteorder == "little" or values.itemsize == 1:
+        return values.tobytes()
+    copy = values[:]
+    copy.byteswap()
+    return copy.tobytes()
+
+
+def read_array(code, data):
+    values = array(code)
+    values.frombytes(data)
+    if sys.byteorder != "little" and values.itemsize > 1:
+        values.byteswap()
+    return values
+
+
+class SparsePlane:
+    __slots__ = ("positions", "rare_bit", "zeros")
+
+    def __init__(self, positions, rare_bit, n):
+        self.positions = positions
+        self.rare_bit = rare_bit
+        self.zeros = n - len(positions) if rare_bit else len(positions)
+
+    @classmethod
+    def from_dense(cls, plane, n, code):
+        rare_bit = int(plane.zeros >= n - plane.zeros)
+        positions = array(code)
+        for i, byte in enumerate(plane.bits):
+            mask = byte if rare_bit else byte ^ 255
+            if i == len(plane.bits) - 1 and n % 8:
+                mask &= (1 << (n % 8)) - 1
+            while mask:
+                lowest = mask & -mask
+                positions.append(8 * i + lowest.bit_length() - 1)
+                mask ^= lowest
+        return cls(positions, rare_bit, n)
+
+    def rank1(self, end):
+        occurrences = bisect_left(self.positions, end)
+        return occurrences if self.rare_bit else end - occurrences
+
+
+def adapt_planes(planes, n):
+    # Compare exact file sizes, including the tag on every QWF2 plane.
+    code = position_type(n)
+    size = array(code).itemsize
+    savings = [len(p.bits) - COUNT.size - min(p.zeros, n - p.zeros) * size for p in planes]
+    if sum(max(0, s) for s in savings) <= len(planes):
+        return planes
+    return [SparsePlane.from_dense(p, n, code) if s > 0 else p
+            for p, s in zip(planes, savings)]
+
+
+def read_plane(raw, start, limit, n, adaptive):
+    tag = 0
+    if adaptive:
+        if start >= limit:
+            raise ValueError("truncated plane tag")
+        tag = raw[start]
+        start += 1
+    if tag == 0:
+        end = start + (n + 7) // 8
+        if end > limit:
+            raise ValueError("index length mismatch")
+        bits = bytes(raw[start:end])
+        if n % 8 and bits[-1] >> (n % 8):
+            raise ValueError("nonzero tail padding in index")
+        return Plane(bits, n), end
+    if tag not in (1, 2):
+        raise ValueError("unknown plane tag")
+    if start + COUNT.size > limit:
+        raise ValueError("truncated sparse length")
+    amount, = COUNT.unpack_from(raw, start)
+    start += COUNT.size
+    code = position_type(n)
+    end = start + array(code).itemsize * amount
+    if end > limit or amount > n // 2:
+        raise ValueError("invalid sparse length")
+    positions = read_array(code, raw[start:end])
+    if positions and positions[-1] >= n:
+        raise ValueError("sparse position outside range")
+    if any(positions[i - 1] >= positions[i] for i in range(1, len(positions))):
+        raise ValueError("sparse positions must be strictly increasing")
+    return SparsePlane(positions, tag - 1, n), end
+
+
 class Matrix:
     __slots__ = ("n", "keys", "planes")
 
@@ -48,7 +144,9 @@ class Matrix:
         self.n, self.keys, self.planes = n, keys, planes
 
     @classmethod
-    def build(cls, values):
+    def build(cls, values, storage="auto"):
+        if storage not in ("auto", "packed"):
+            raise ValueError("storage must be auto or packed")
         seq = array("q")
         for value in values:
             if type(value) is not int or not MIN_VALUE <= value <= MAX_VALUE:
@@ -74,7 +172,7 @@ class Matrix:
             codes = zero
             del one
             planes.append(Plane(bytes(packed), n))
-        return cls(n, keys, planes)
+        return cls(n, keys, adapt_planes(planes, n) if storage == "auto" else planes)
 
     def check_range(self, left, right):
         if not (type(left) is int and type(right) is int and 0 <= left <= right <= self.n):
@@ -150,12 +248,18 @@ class Matrix:
         return self._walk(0, end, code, "eq", steps)
 
     def encode(self):
-        keys = self.keys
-        if sys.byteorder != "little":
-            keys = array("q", keys)
-            keys.byteswap()
-        body = b"".join([HEADER.pack(MAGIC, self.n, len(keys)), keys.tobytes(),
-                         *(p.bits for p in self.planes)])
+        adaptive = any(isinstance(p, SparsePlane) for p in self.planes)
+        magic = SPARSE_MAGIC if adaptive else MAGIC
+        parts = [HEADER.pack(magic, self.n, len(self.keys)), little_bytes(self.keys)]
+        for p in self.planes:
+            if isinstance(p, SparsePlane):
+                parts.extend((bytes([1 + p.rare_bit]), COUNT.pack(len(p.positions)),
+                              little_bytes(p.positions)))
+            else:
+                if adaptive:
+                    parts.append(b"\0")
+                parts.append(p.bits)
+        body = b"".join(parts)
         return body + hashlib.sha256(body).digest()
 
     @classmethod
@@ -164,28 +268,27 @@ class Matrix:
             raise ValueError("truncated index")
         raw = memoryview(data)
         magic, n, sigma = HEADER.unpack_from(raw)
-        if magic != MAGIC or sigma > n or (n > 0 and sigma == 0):
+        if magic not in (MAGIC, SPARSE_MAGIC) or sigma > n or (n > 0 and sigma == 0):
             raise ValueError("invalid index header")
         levels = max(0, sigma - 1).bit_length()
         width = (n + 7) // 8
         start = HEADER.size + 8 * sigma
-        if len(data) != start + levels * width + 32:
+        limit = len(data) - 32
+        if start > limit or (magic == MAGIC and limit != start + levels * width):
             raise ValueError("index length mismatch")
         if hashlib.sha256(raw[:-32]).digest() != raw[-32:]:
             raise ValueError("index checksum mismatch")
-        keys = array("q")
-        keys.frombytes(raw[HEADER.size:start])
-        if sys.byteorder != "little":
-            keys.byteswap()
+        keys = read_array("q", raw[HEADER.size:start])
         if any(keys[i - 1] >= keys[i] for i in range(1, sigma)):
             raise ValueError("index dictionary must be strictly increasing")
         planes = []
         for _ in range(levels):
-            bits = bytes(raw[start:start + width])
-            if n % 8 and bits[-1] >> (n % 8):
-                raise ValueError("nonzero tail padding in index")
-            planes.append(Plane(bits, n))
-            start += width
+            plane, start = read_plane(raw, start, limit, n, magic == SPARSE_MAGIC)
+            planes.append(plane)
+        if start != limit:
+            raise ValueError("index length mismatch")
+        if magic == SPARSE_MAGIC and not any(isinstance(p, SparsePlane) for p in planes):
+            raise ValueError("QWF2 requires a sparse plane")
         result = cls(n, keys, planes)
         result._check_codes()
         return result
@@ -211,11 +314,16 @@ class Matrix:
             raise ValueError("index has unused dictionary keys")
 
     def stats(self):
+        dense = [p for p in self.planes if isinstance(p, Plane)]
+        sparse = [p for p in self.planes if isinstance(p, SparsePlane)]
+        position_bytes = sum(len(p.positions) * p.positions.itemsize for p in sparse)
         return dict(length=self.n, distinct=len(self.keys), levels=len(self.planes),
+                    format="QWF2" if sparse else "QWF1", sparse_levels=len(sparse),
+                    position_bytes=position_bytes,
                     dictionary_bytes=8 * len(self.keys),
-                    bitvector_bytes=sum(len(p.bits) for p in self.planes),
+                    bitvector_bytes=sum(len(p.bits) for p in dense) + position_bytes,
                     rank_directory_bytes=sum(len(p.checkpoints) * p.checkpoints.itemsize
-                                             for p in self.planes))
+                                             for p in dense))
 
 
 def save_atomic(path, data):
@@ -262,6 +370,8 @@ def main():
     build = sub.add_parser("build", help="read whitespace-delimited integers; '-' reads stdin")
     build.add_argument("input")
     build.add_argument("index")
+    build.add_argument("--storage", choices=("auto", "packed"), default="auto",
+                       help="auto chooses the smaller encoding; packed always writes QWF1")
     for op in (*QUERIES, "batch", "info"):
         cmd = sub.add_parser(op)
         cmd.add_argument("index")
@@ -272,14 +382,16 @@ def main():
     opts = parser.parse_args()
     try:
         if opts.op == "build":
+            target = Path(opts.index)
             if opts.input == "-":
-                index = Matrix.build(values_from(sys.stdin))
+                if target.exists() and os.path.samestat(target.stat(), os.fstat(sys.stdin.fileno())):
+                    raise ValueError("input and index must be different files")
+                index = Matrix.build(values_from(sys.stdin), opts.storage)
             else:
-                target = Path(opts.index)
                 if target.exists() and target.samefile(opts.input):
                     raise ValueError("input and index must be different files")
                 with open(opts.input, encoding="utf-8") as source:
-                    index = Matrix.build(values_from(source))
+                    index = Matrix.build(values_from(source), opts.storage)
             data = index.encode()
             save_atomic(opts.index, data)
             emit(dict(**index.stats(), file_bytes=len(data)))

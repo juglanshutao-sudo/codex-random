@@ -1,0 +1,23 @@
+{
+  "actors": [
+    "Pack",
+    "Frame"
+  ],
+  "channels": [
+    {
+      "name": "samples",
+      "src": "Pack",
+      "dst": "Frame",
+      "prod": 2,
+      "cons": 3
+    },
+    {
+      "name": "credits",
+      "src": "Frame",
+      "dst": "Pack",
+      "prod": 3,
+      "cons": 2,
+      "initial": 3
+    }
+  ]
+}

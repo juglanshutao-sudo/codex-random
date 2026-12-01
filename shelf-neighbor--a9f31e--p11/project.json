@@ -12,8 +12,25 @@
   "claim_sequence": 203,
   "title": "书架邻居 · Shelf Neighbor",
   "owner_task": "/root/p11",
-  "status": "审查中",
-  "version": "V1",
+  "status": "完成",
+  "version": "V3",
   "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
-  "v1_commit": "efbf052bfd38a1c051db1a96b5ab72258b94b22c"
+  "v1_commit": "efbf052bfd38a1c051db1a96b5ab72258b94b22c",
+  "research": false,
+  "demand": true,
+  "release_candidate": "c215c616ba0b7f7fa6d2192399ba4a5720762a35",
+  "run": "python3 evidence/demo.py",
+  "demo": "evidence/strata.json",
+  "iteration_record": "README.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p15"
+  ],
+  "verified_files": {
+    "model.py": "b4264fc595bb4cb962ffb773a71e4f95d1b2c17c71312319343b1447916fa4b9",
+    "evaluate.py": "d85b4e1c1ff2eddf8cf8cd829ac14b65a76f4deec6f7f9e74373548b45c55925",
+    "strata.py": "927718f10d93bd804020c34ec17af4c0e453b9d2cefe17ed9b68d86f029b1e23",
+    "evidence/strata.json": "9b3a5e8bf08f4acffca927efc5ff9dfcbe389305cc2c4814d41a4c5bc9acbacf"
+  },
+  "demand_evidence": "DESIGN.md"
 }

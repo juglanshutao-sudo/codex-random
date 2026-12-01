@@ -1,0 +1,120 @@
+{
+  "chromium": "156.0.8078.79",
+  "sink": "headless Web Audio graph, no physical device",
+  "runs": [
+    {
+      "movement": "bobbin",
+      "file": "audio.wav",
+      "opening": {
+        "seconds": 0.61,
+        "rms": 0.06821
+      },
+      "midpoint": {
+        "seconds": 14.663,
+        "rms": 0.15381
+      },
+      "cadence": {
+        "seconds": 29.159,
+        "rms": 0.16997
+      },
+      "duration": 31,
+      "ended": true,
+      "error": null
+    },
+    {
+      "movement": "bobbin",
+      "file": "bobbin.mp3",
+      "opening": {
+        "seconds": 0.601,
+        "rms": 0.07204
+      },
+      "midpoint": {
+        "seconds": 14.669,
+        "rms": 0.19519
+      },
+      "cadence": {
+        "seconds": 29.16,
+        "rms": 0.19125
+      },
+      "duration": 31,
+      "ended": true,
+      "error": null
+    },
+    {
+      "movement": "undertow",
+      "file": "audio.wav",
+      "opening": {
+        "seconds": 0.619,
+        "rms": 0.10452
+      },
+      "midpoint": {
+        "seconds": 17.151,
+        "rms": 0.16188
+      },
+      "cadence": {
+        "seconds": 34.16,
+        "rms": 0.26599
+      },
+      "duration": 36.7,
+      "ended": true,
+      "error": null
+    },
+    {
+      "movement": "undertow",
+      "file": "undertow.mp3",
+      "opening": {
+        "seconds": 0.601,
+        "rms": 0.10853
+      },
+      "midpoint": {
+        "seconds": 17.18,
+        "rms": 0.11721
+      },
+      "cadence": {
+        "seconds": 34.142,
+        "rms": 0.30207
+      },
+      "duration": 36.715124,
+      "ended": true,
+      "error": null
+    },
+    {
+      "movement": "afterlight",
+      "file": "audio.wav",
+      "opening": {
+        "seconds": 0.628,
+        "rms": 0.17511
+      },
+      "midpoint": {
+        "seconds": 19.66,
+        "rms": 0.24928
+      },
+      "cadence": {
+        "seconds": 39.142,
+        "rms": 0.231
+      },
+      "duration": 42.7,
+      "ended": true,
+      "error": null
+    },
+    {
+      "movement": "afterlight",
+      "file": "afterlight.mp3",
+      "opening": {
+        "seconds": 0.601,
+        "rms": 0.17928
+      },
+      "midpoint": {
+        "seconds": 19.668,
+        "rms": 0.25898
+      },
+      "cadence": {
+        "seconds": 39.148,
+        "rms": 0.02152
+      },
+      "duration": 42.826209,
+      "ended": true,
+      "error": null
+    }
+  ]
+}

@@ -112,3 +112,37 @@ class WorkflowTests(unittest.TestCase):
     def test_basic_git_diff_headers(self):
         patch = b"diff --git a/example b/example\nindex 001abc0..a9d4efd 100644\n" + SMALL
         self.assertEqual(self.run_cli(b"x\nbefore\nold\nafter\n", patch)["status"], "ready")
+
+    def test_gnu_bare_blank_context(self):
+        patch = HEAD + b"@@ -1,4 +1,4 @@\n a\n\n-x\n+y\n end\n"
+        self.run_cli(b"a\n\nx\nend\n", patch, "--output", self.output)
+        self.assertEqual(self.output.read_bytes(), b"a\n\ny\nend\n")
+        self.output.unlink()
+        plan = self.run_cli(b"a\nx\nend\n", patch, "--output", self.output, expect=1)
+        self.assertEqual(plan["hunks"][0]["status"], "missing")
+        self.assertFalse(self.output.exists())
+        for malformed in [patch + b"\n", patch.replace(b"-1,4", b"-1,3")]:
+            self.run_cli(b"a\n\nx\nend\n", malformed, "--output", self.output, expect=2)
+            self.assertFalse(self.output.exists())
+
+    def test_ambiguity_witness_bounded_without_losing_candidates(self):
+        patch = HEAD + b"@@ -1 +1 @@\n-a\n+A\n"
+        label = ("猫" * 120).encode() + b"\n"
+        source = b"a\n" + (label + b"a\n") * 10
+        hunk = self.run_cli(source, patch, expect=1)["hunks"][0]
+        self.assertEqual(hunk["candidates"], list(range(1, 22, 2)))
+        witnesses = hunk["candidate_context"]
+        self.assertEqual(len(witnesses), 6)
+        self.assertEqual(hunk["context_omitted"], 5)
+        self.assertEqual(witnesses[0]["first_line"], 1)
+        self.assertEqual(witnesses[0]["last_line"], 1)
+        self.assertIsNone(witnesses[0]["before"])
+        self.assertEqual(witnesses[0]["after"], {"line": 2, "text": "猫" * 80, "truncated": True})
+        self.assertEqual(witnesses[1]["before"]["line"], 2)
+
+    def test_witness_spans_full_anchor(self):
+        source = b"header\nbefore\nold\nafter\nseparator\nbefore\nold\nafter\n"
+        contexts = self.run_cli(source, SMALL, expect=1)["hunks"][0]["candidate_context"]
+        self.assertEqual([(r["first_line"], r["last_line"]) for r in contexts], [(2,4), (6,8)])
+        self.assertEqual(contexts[0]["after"], {"line": 5, "text": "separator", "truncated": False})
+        self.assertIsNone(contexts[1]["after"])

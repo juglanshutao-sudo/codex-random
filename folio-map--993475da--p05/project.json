@@ -1,0 +1,15 @@
+{
+  "name": "页标簿 · Folio Map",
+  "category": "C",
+  "description": "为扫描书籍建立印刷页码与物理页序的可携带映射，修正 PDF 导航。",
+  "mechanism": "递归读取 PDF 页标 number tree，解析重启、罗马及重复字母编号，反查全部物理位置并通过增量修订写回。",
+  "entrypoint": "folio.py",
+  "status": "V1_review_pending",
+  "project_id": "20261201-993475da-P05",
+  "slot": "P05",
+  "path": "folio-map--993475da--p05",
+  "owner": "/root/p05",
+  "demand_evidence": "https://www.indexers.org.uk/wp-content/uploads/2017/03/SIdeligths-2016-2-April.pdf#page=10",
+  "demo": "examples/north-inlet-labelled.pdf",
+  "evidence": "evidence/stages.md"
+}

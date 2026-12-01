@@ -139,3 +139,69 @@ class Workflow(unittest.TestCase):
                 self.assertEqual(result.returncode, 2)
                 self.assertIn(message, result.stderr)
                 self.assertFalse((self.base / "out").exists())
+
+    def test_16_bit_rgb_rejected_in_both_roles_before_downconversion(self):
+        import struct
+        import zlib
+        def chunk(kind, data):
+            return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+        width, height = 24, 15
+        for i in range(2):
+            rgb = struct.pack(">HHH", 0x2300 + i, 0x4500 + i, 0x6700 + i)
+            ihdr = struct.pack(">IIBBBBB", width, height, 16, 2, 0, 0, 0)
+            content = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) +
+                       chunk(b"IDAT", zlib.compress((b"\x00" + rgb * width) * height)) + chunk(b"IEND", b""))
+            (self.base / f"high{i}.png").write_bytes(content)
+        for args in [("init", "16bit.json", "high0.png", "high1.png"),
+                     ("check", "plan.json", "high1.png", "bad")]:
+            with self.subTest(command=args[0]):
+                result = self.cli(*args)
+                self.assertEqual(result.returncode, 2, result.stdout)
+                self.assertIn("8-bit", result.stderr)
+        self.assertFalse((self.base / "16bit.json").exists())
+        self.assertFalse((self.base / "bad").exists())
+
+    def test_rejects_rotated_output_despite_correct_payload_and_density(self):
+        out = self.build()
+        with Image.open(out / "interlaced.png") as im:
+            exif = Image.Exif()
+            exif[274] = 6
+            im.save(self.base / "rotated.png", exif=exif, dpi=(300,300))
+        result = self.cli("check", "plan.json", "rotated.png", "bad")
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("orientation", result.stderr)
+        self.assertFalse((self.base / "bad").exists())
+
+    def test_colliding_chart_candidates_name_actual_duplicate_groups(self):
+        self.plan.update(dpi="600", lpi="50.2")
+        self.plan["calibration"] = {"side": 3, "span_mm": 127, "step": "0.000000001"}
+        self.save()
+        result = self.cli("chart", "plan.json", "fine")
+        self.assertEqual(result.returncode, 2, result.stdout)
+        self.assertIn("50.199999997", result.stderr)
+        self.assertIn("50.200000003", result.stderr)
+        self.assertIn("1 distinct", result.stderr)
+        self.assertFalse((self.base / "fine").exists())
+
+    def test_chart_readback_reports_adjacent_differences_for_both_orientations(self):
+        for ridges in ("vertical", "horizontal"):
+            with self.subTest(ridges=ridges):
+                self.plan["ridges"] = ridges
+                self.save()
+                dest = self.base / ridges
+                outcome = self.cli("chart", "plan.json", ridges)
+                self.assertEqual(outcome.returncode, 0, outcome.stderr)
+                receipt = json.loads((dest / "pitch-chart.json").read_text())
+                with Image.open(dest / "pitch-chart.png") as im:
+                    previous = None
+                    self.assertEqual(receipt["size_px"], list(im.size))
+                    dx, dy = receipt["scan_step_px"]
+                    for band in receipt["bands"]:
+                        x, y = band["scan_start_px"]
+                        samples = bytes(im.getpixel((x+i*dx,y+i*dy))
+                                        for i in range(receipt["scan_length_px"]))
+                        self.assertEqual(set(samples), {0,255})
+                        if previous is not None:
+                            differences = sum(a != b for a, b in zip(previous, samples))
+                            self.assertEqual(band["different_from_previous_px"], differences)
+                        previous = samples

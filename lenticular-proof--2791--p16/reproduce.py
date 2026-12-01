@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, __version__ as pillow_version
 
-from example import gallery, prepare
+from example import details, gallery, prepare
 from proof import digest
 
 ROOT = Path(__file__).resolve().parent
@@ -30,6 +30,7 @@ def main():
         cli(base, "init", "shoal.json", *sorted((base / "frames").glob("*.png")), "--phase", "0.125")
         cli(base, "build", "shoal.json", "proof")
         gallery(base, base / "proof")
+        details(base, base / "proof")
         artifacts = sorted(f.relative_to(DEMO) for f in DEMO.rglob('*') if f.is_file())
         for rel in artifacts:
             path = base / rel

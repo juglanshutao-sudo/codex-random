@@ -68,6 +68,19 @@ def main():
         check_bundle(dest)
         q = dest/"instrument.json"
         require(json.loads(run("audit", q))["valid"], "relocated map")
+        require(json.loads(run("compare", p, q))["changed"] == 0, "portable aliases changed sound")
+        revised = json.loads(q.read_text())
+        revised["regions"][0]["root"] += 1
+        edited = dest/"edited.json"
+        edited.write_text(json.dumps(revised))
+        difference = json.loads(run("compare", q, edited))
+        region = revised["regions"][0]
+        count = ((region["keys"][1]-region["keys"][0]+1)
+                 * (region["velocities"][1]-region["velocities"][0]+1))
+        require(difference["changed"] == count and len(difference["rectangles"]) == 1, "changed bindings")
+        rectangle = difference["rectangles"][0]
+        require(rectangle["keys"] == region["keys"] and rectangle["velocities"] == region["velocities"]
+                and rectangle["after"]["root"]-rectangle["before"]["root"] == 1, "root diff rectangle")
         for f in (ROOT/"example/instrument").rglob("*"):
             if f.is_file():
                 require((dest/f.relative_to(ROOT/"example/instrument")).read_bytes() == f.read_bytes(),
@@ -81,6 +94,28 @@ def main():
                 "transposed PCM mismatch")
         run("preview", q, 74, 71, work/"up.wav", code=2)
         run("probe", q, 74, 0, code=2)
+        # RIFF pads odd chunks, while multibyte stereo PCM must end on a whole frame.
+        def wave_fixture(name, channels, width, frames):
+            target = work/name
+            with wave.open(str(target), "wb") as f:
+                f.setparams((channels, width, 24000, 0, "NONE", "not compressed"))
+                f.writeframes(frames)
+            return target
+        malformed = wave_fixture("fragment.wav", 2, 2, bytes(8))
+        buf = bytearray(malformed.read_bytes())
+        struct.pack_into("<I", buf, 40, 7)
+        malformed.write_bytes(buf)
+        odd = wave_fixture("odd.wav", 1, 1, bytes([0, 128, 255]))
+        odd_bytes = bytearray(odd.read_bytes())
+        odd_bytes.append(0)
+        struct.pack_into("<I", odd_bytes, 4, len(odd_bytes)-8)
+        odd.write_bytes(odd_bytes)
+        frame_map = work/"frame-map.json"
+        run("init", frame_map, "--name", "frame audit", "--keys", 60, 60)
+        region = ("--keys", 60, 60, "--root", 60, "--velocities", 1, 127)
+        run("put", frame_map, "x", malformed, *region, code=2)
+        run("put", frame_map, "x", odd, *region)
+        require(json.loads(run("probe", frame_map, 60, 70))["frames"] == 3, "RIFF padding")
         # Start a fresh project. The awkward source filename is legal on supported hosts.
         sample = work/"reed take=soft.wav"
         params, raw = data(ROOT/"example/samples/Soft-C4.wav")

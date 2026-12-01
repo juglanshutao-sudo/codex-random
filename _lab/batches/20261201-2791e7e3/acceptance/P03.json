@@ -1,0 +1,28 @@
+{
+  "slot": "P03",
+  "source_commit": "e433cbf2ab15f1b7311b994088f1340725cdbce3",
+  "source_tree": "0e856305cf360079d4207fd6adcd8d73b51f73b9",
+  "commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "reproduce.py",
+      "--check"
+    ],
+    [
+      "python",
+      "-B",
+      "replay_study.py",
+      "--check"
+    ]
+  ],
+  "exit_code": 0,
+  "output_sha256": "b7a32d56cd6202c8893c0b6c4df6829cc3b79d5c08e935604bf50cb5a22ae92e"
+}

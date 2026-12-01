@@ -49,4 +49,17 @@ python -B -m unittest -v
 
 - Mills 等的 RFC 5905 §8、§10、附录 A.5.2 给出了四时间戳算法及按时延排列的单对端八样本滤波器。本实验只抽取最短时延规则，比较相同探测预算下的可行集，不包含 NTP 的时钟驯服、多对端或陈旧样本处理。[RFC 5905](https://datatracker.ietf.org/doc/html/rfc5905)
 - Freris、Graham、Kumar 推导了固定未知方向延迟与时钟偏移的耦合，以及非负约束下的可行集。本实验将这一限制缩为双节点可执行见证，无法推广到论文研究的任意拓扑。[Fundamental Limits on Synchronizing Clocks Over Networks](https://cs.nyu.edu/~apanda/classes/sp25/papers/time-sync-limits.pdf)
-- Lenzen、Locher、Wattenhofer 区分随机与最坏情况延迟，并研究漂移和图拓扑带来的同步限制。本实验专门估计单链路 p95 并验证确定性的覆盖，未模拟多节点逻辑时钟调速。[Tight Bounds for Clock Synchronization](https://people.csail.mit.edu/clenzen/pubs/LLW10tight.pdf)
+- Lenzen、Locher、Wattenhofer 在 §2 Related Work（印刷页 8:4）区分随机与最坏情况延迟，并研究漂移和图拓扑带来的同步限制。本实验专门估计单链路 p95 并验证确定性的覆盖，未模拟多节点逻辑时钟调速。[Tight Bounds for Clock Synchronization](https://people.csail.mit.edu/clenzen/pubs/LLW10tight.pdf#page=4)
+
+## 审查后的反例与解析对照
+
+**V2 · 给定真值，比较加探测之前和之后。** 三份独立评审核对了主检验和各工况，额外给出了反例和精度检查。新增的 compare 命令以整条路径的已知真值同时标注三种点估计误差及区间覆盖。用下列两组输入可直接复核审稿反例。现行文献定位也已更正为 Lenzen 等 §2、页 8:4，事前计划保留原貌。
+
+```sh
+python -B experiment.py compare examples/narrower.csv --truth-us 0
+python -B experiment.py compare examples/repeated-route.csv --truth-us 7
+```
+
+第一份样例第二次探测使宽度从 4 缩到 3 µs，中点从真值 0 移到 −0.5 µs。第二份保留 10³⁰ µs 的绝对时间起点，后续 31 个样本具有同一对方向延时。宽度从 60 缩至 30 µs，中点误差从 0 升至 15 µs，最短往返基线仍命中真值。两者均覆盖真值。精确计算另经对服务端时钟整体平移 10⁸⁰ µs、延长服务端驻留 100 µs 的回归检查。[两次探测输出](evidence/narrower.json) · [32 次探测输出](evidence/repeated-route.json)
+
+**V3 · 独立队列数量怎样影响精度。** 新增解析推导、量化后的精确矩、12 个预注册工况的逐格对照，以及按八次为一块的排队重放。共用队列时，32 次探测只有四个独立队列对。Q 工况的实测平均偏差从 +90.74 上升至 +823.48 µs。逐格结果、标准误与剩余假设详见[解析标尺](docs/analytic-benchmark.md)。复现命令为 `python -B benchmark.py evidence/trials.csv /tmp/clock-corridor-theory`。

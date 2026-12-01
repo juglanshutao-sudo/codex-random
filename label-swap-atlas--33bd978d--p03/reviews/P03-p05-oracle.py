@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import scipy
 from scipy.optimize import milp, Bounds, LinearConstraint
-p=Path('/tmp/review-p05/label-swap-atlas--33bd978d--p03/evidence')
+p=(Path(__file__).resolve().parents[1] / 'evidence')
 rows=[r for r in json.loads((p/'runs.json').read_text())['rows'] if r['family'] in ('cluster','corridor')]
 maps={m['name']:m for m in json.loads((p/'maps.json').read_text())}
 def independent(m):

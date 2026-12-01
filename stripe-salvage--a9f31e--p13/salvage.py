@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Encode, inspect, recover and repair one systematic Reed–Solomon stripe set."""
 import argparse
+from contextlib import ExitStack
 import ctypes
 import errno
 import hashlib
@@ -36,16 +37,6 @@ def dimensions(k, m):
         raise ValueError("require k >= 1, m >= 1 and k+m <= 256")
 
 
-def read_file(path, limit=None, reject_link=False):
-    flags = os.O_RDONLY | os.O_NONBLOCK
-    if reject_link:
-        flags |= os.O_NOFOLLOW
-    with os.fdopen(os.open(path, flags), "rb") as handle:
-        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
-            raise ValueError(f"expected regular file: {path}")
-        return handle.read() if limit is None else handle.read(limit)
-
-
 def manifest(archive):
     def unique(pairs):
         obj = dict(pairs)
@@ -53,7 +44,8 @@ def manifest(archive):
             raise ValueError("duplicate manifest key")
         return obj
 
-    raw = read_file(archive / "manifest.json", 65537, True)
+    with regular(archive / "manifest.json") as f:
+        raw = f.read(65537)
     if len(raw) > 65536:
         raise ValueError("oversized manifest")
     meta = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
@@ -97,65 +89,158 @@ def publish_dir(staged, dest):
         raise OSError(code, os.strerror(code), str(dest))
 
 
-def write_set(dest, meta, blocks):
-    with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".stripe-") as staging:
-        staged = Path(staging)
-        for i, data in enumerate(blocks):
-            (staged / part(i)).write_bytes(data)
-        (staged / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="ascii")
-        publish_dir(staged, dest)
+BLOCK = 128 * 1024
 
 
-def publish_file(dest, data):
-    with tempfile.NamedTemporaryFile(dir=dest.parent, prefix=".stripe-") as staged:
-        staged.write(data)
-        staged.flush()
-        os.link(staged.name, dest)
+def regular(path, reject_link=True):
+    flags = os.O_RDONLY | os.O_NONBLOCK
+    if reject_link:
+        flags |= os.O_NOFOLLOW
+    fd = os.open(path, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError(f"expected regular file: {path}")
+        return os.fdopen(fd, "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def digest(handle):
+    h = hashlib.sha256()
+    for block in iter(lambda: handle.read(BLOCK), b""):
+        h.update(block)
+    return h.hexdigest()
+
+
+def write_meta(staged, meta):
+    (staged / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="ascii")
+
+
+def code_lanes(nodes, inputs, targets, width):
+    """Read at most 1 MiB of basis data for each byte-lane interval."""
+    size = min(BLOCK, (1024 * 1024) // len(nodes))
+    locations = {node: j for j, node in enumerate(nodes)}
+    rows = [(i, None if i in locations else interpolate(nodes, i)) for i in targets]
+    for offset in range(0, width, size):
+        amount = min(size, width - offset)
+        basis = [f.read(amount) for f in inputs]
+        if any(len(b) != amount for b in basis):
+            raise ValueError("basis changed or truncated during decoding")
+        for i, row in rows:
+            block = basis[locations[i]] if row is None else combine(row, basis)
+            yield offset, i, block
 
 
 def encode(source, dest, k, m):
     dimensions(k, m)
     check_target(dest)
-    data = read_file(source)
-    width = (len(data) + k - 1) // k
-    blocks = [data[i * width:(i + 1) * width].ljust(width, b"\0") for i in range(k)]
-    basis = tuple(range(k))
-    parity = [combine(interpolate(basis, i), blocks) for i in range(k, k + m)]
-    blocks.extend(parity)
-    meta = dict(format=FORMAT, code=CODE, k=k, m=m, length=len(data), shard_length=width,
-                sha256=checksum(data), shard_sha256=[checksum(b) for b in blocks])
-    meta["manifest_sha256"] = checksum(canonical(meta))
-    write_set(dest, meta, blocks)
-    return dict(status="encoded", k=k, m=m, length=len(data), sha256=meta["sha256"],
+    nodes = tuple(range(k))
+    hashes = [hashlib.sha256() for _ in range(k+m)]
+    payload_hash = hashlib.sha256()
+    with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".stripe-") as tmp:
+        staged = Path(tmp)
+        with regular(source, False) as src:
+            before = os.fstat(src.fileno())
+            length = before.st_size
+            width = (length + k - 1) // k
+            for i in nodes:
+                with (staged / part(i)).open("wb") as out:
+                    for offset in range(0, width, BLOCK):
+                        amount = min(BLOCK, width - offset)
+                        actual = max(0, min(amount, length - i*width - offset))
+                        block = src.read(actual)
+                        if len(block) != actual:
+                            raise ValueError("source truncated during encoding")
+                        payload_hash.update(block)
+                        block = block.ljust(amount, b"\0")
+                        hashes[i].update(block)
+                        out.write(block)
+            after = os.fstat(src.fileno())
+            if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+                raise ValueError("source changed during encoding")
+        with ExitStack() as files:
+            basis = [files.enter_context((staged / part(i)).open("rb")) for i in nodes]
+            parities = range(k, k+m)
+            outs = {i: files.enter_context((staged / part(i)).open("wb")) for i in parities}
+            for _, i, block in code_lanes(nodes, basis, parities, width):
+                hashes[i].update(block)
+                outs[i].write(block)
+        meta = dict(format=FORMAT, code=CODE, k=k, m=m, length=length, shard_length=width,
+                    sha256=payload_hash.hexdigest(), shard_sha256=[h.hexdigest() for h in hashes])
+        meta["manifest_sha256"] = checksum(canonical(meta))
+        write_meta(staged, meta)
+        publish_dir(staged, dest)
+    return dict(status="encoded", k=k, m=m, length=length, sha256=meta["sha256"],
                 manifest_sha256=meta["manifest_sha256"])
 
 
 def scan(archive, meta):
-    good, missing, corrupt = {}, [], []
+    good, missing, corrupt, unreadable = [], [], [], []
     for i, expected in enumerate(meta["shard_sha256"]):
         try:
-            path = archive / part(i)
-            # Compare size first so oversized replacements do not consume extra memory.
-            if path.lstat().st_size != meta["shard_length"]:
-                corrupt.append(i)
-                continue
-            data = read_file(path, meta["shard_length"] + 1, True)
+            with regular(archive / part(i)) as f:
+                valid = os.fstat(f.fileno()).st_size == meta["shard_length"] and digest(f) == expected
+            (good if valid else corrupt).append(i)
         except FileNotFoundError:
             missing.append(i)
-            continue
         except (ValueError, IsADirectoryError):
             corrupt.append(i)
-            continue
         except OSError as error:
-            if error.errno == errno.ELOOP:
+            if error.errno in (errno.EACCES, errno.EPERM, errno.EIO):
+                unreadable.append(i)
+            elif error.errno == errno.ELOOP:
                 corrupt.append(i)
-                continue
-            raise
-        if len(data) == meta["shard_length"] and checksum(data) == expected:
-            good[i] = data
+            else:
+                raise
+    return good, missing, corrupt, unreadable
+
+
+def materialize(archive, dest, meta, nodes, repair):
+    k, width, length = meta["k"], meta["shard_length"], meta["length"]
+    ids = range(k + meta["m"])
+    hashes = [hashlib.sha256() for _ in ids]
+    with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".stripe-") as tmp:
+        staged = Path(tmp)
+        payload = staged / "payload"
+        with ExitStack() as files:
+            inputs = [files.enter_context(regular(archive / part(i))) for i in nodes]
+            outs = ([files.enter_context((staged / part(i)).open("wb")) for i in ids]
+                    if repair else [])
+            out = None if repair else files.enter_context(payload.open("wb"))
+            for offset, i, block in code_lanes(nodes, inputs, ids, width):
+                hashes[i].update(block)
+                if repair:
+                    outs[i].write(block)
+                if i < k:
+                    start = i*width + offset
+                    actual = max(0, min(len(block), length - start))
+                    if any(block[actual:]):
+                        raise ValueError("nonzero payload padding")
+                    if out is not None and actual:
+                        out.seek(start)
+                        out.write(block[:actual])
+        for i, h in enumerate(hashes):
+            if h.hexdigest() != meta["shard_sha256"][i]:
+                raise ValueError(f"codeword inconsistent with manifest at shard {i}")
+        payload_hash = hashlib.sha256()
+        sources = [staged / part(i) for i in range(k)] if repair else [payload]
+        remaining = length
+        for path in sources:
+            with path.open("rb") as f:
+                while remaining:
+                    block = f.read(min(remaining, BLOCK))
+                    if not block:
+                        break
+                    remaining -= len(block)
+                    payload_hash.update(block)
+        if remaining or payload_hash.hexdigest() != meta["sha256"]:
+            raise ValueError("payload SHA-256 inconsistent with manifest")
+        if repair:
+            write_meta(staged, meta)
+            publish_dir(staged, dest)
         else:
-            corrupt.append(i)
-    return good, missing, corrupt
+            os.link(payload, dest)
 
 
 def unpack(archive, action, dest=None):
@@ -163,32 +248,18 @@ def unpack(archive, action, dest=None):
         check_target(dest, archive)
     meta = manifest(archive)
     k, m = meta["k"], meta["m"]
-    good, missing, corrupt = scan(archive, meta)
+    good, missing, corrupt, unreadable = scan(archive, meta)
     available = len(good) >= k
-    status = dict(k=k, m=m, missing=missing, corrupt=corrupt, valid=list(good),
+    status = dict(k=k, m=m, missing=missing, corrupt=corrupt, unreadable=unreadable, valid=list(good),
                   recoverable_by_count=available, manifest_sha256=meta["manifest_sha256"])
     if action == "inspect":
         return dict(status="inspected", **status)
     if not available:
         raise ValueError(f"insufficient verified shards: {len(good)} available, {k} required; "
-                         f"missing={missing}, corrupt={corrupt}")
+                         f"missing={missing}, corrupt={corrupt}, unreadable={unreadable}")
     nodes = tuple(good)[:k]
-    basis = [good[i] for i in nodes]
-    # Validate even surplus, checksum-valid parity against the unique polynomial.
-    blocks = [good[i] if i in nodes else combine(interpolate(nodes, i), basis)
-              for i in range(k + m)]
-    for i, data in enumerate(blocks):
-        if checksum(data) != meta["shard_sha256"][i]:
-            raise ValueError(f"codeword inconsistent with manifest at shard {i}")
-    padded = b"".join(blocks[:k])
+    materialize(archive, dest, meta, nodes, action == "repair")
     length = meta["length"]
-    payload = padded[:length]
-    if checksum(payload) != meta["sha256"] or any(padded[length:]):
-        raise ValueError("payload SHA-256 or zero padding inconsistent with manifest")
-    if action == "repair":
-        write_set(dest, meta, blocks)
-    else:
-        publish_file(dest, payload)
     return dict(status="repaired" if action == "repair" else "recovered", basis=list(nodes),
                 length=length, sha256=meta["sha256"], **status)
 

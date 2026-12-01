@@ -3,23 +3,23 @@
 <script src="field.js" defer></script><script src="studio.js" defer></script></head>
 <body><header class="mast"><div class="mast-inner"><div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand">Morphotype</span></div><span class="mastdesc">Reaction–diffusion studio</span><div class="files"><button id="open">Open field</button><button id="save">Save field</button><input id="file" type="file" accept=".json,application/json" hidden></div></div></header>
 <main><section class="work" aria-label="Active print">
-<div class="overline"><span>Culture plate <b id="number">01</b></span><span class="rule"></span><span>Gray–Scott</span></div>
-<div class="arthead"><h1 id="title">Ember reef</h1><button id="export" class="accent"><span aria-hidden="true">↓</span> Export PNG</button></div>
+<div class="overline"><span>Culture plate <b id="number">01</b></span><a class="choose" href="#library">Choose plate ↓</a><span class="rule"></span><span>Gray–Scott</span></div>
+<div class="arthead"><h1 id="title" tabindex="-1">Ember reef</h1><button id="export" class="accent"><span aria-hidden="true">↓</span> Export PNG</button></div>
 <div class="frame"><canvas id="print" width="672" height="432" tabindex="0" aria-label="Draw on the field. Use arrow keys to move the brush and Space to paint."></canvas><span id="cursor" aria-hidden="true"></span></div>
 <div class="legend"><span><i id="ink"></i><span id="inkname">Vermilion / ochre</span></span><span>224 × 144 cells</span></div>
 <div class="transport"><button id="run" class="dark">▶ &nbsp; Run</button><button id="step">+1 step</button><span class="age"><span id="motion">Paused</span> · Step <b id="age">680</b></span></div>
 <p class="hint" id="hint">Drag on the print to add reagent. Run the field to develop the marks.</p>
 <p role="status" id="message"></p></section>
-<aside><section class="library"><h2>Plate library</h2><div class="samples" id="samples"></div></section>
-<section class="brushbox"><h2>Drawing tools</h2><div id="tools" class="tools">
-<button data-tool="reagent" aria-pressed="true"><span class="toolmark">●</span>Reagent</button>
-<button data-tool="barrier" aria-pressed="false"><span class="toolmark">▨</span>Barrier</button>
-<button data-tool="erase" aria-pressed="false"><span class="toolmark">◇</span>Eraser</button></div>
+<aside><section class="library" id="library"><h2>Plate library</h2><div class="samples" id="samples"></div></section>
+<section class="brushbox"><div class="toolhead"><h2>Drawing tools</h2><button id="rewind" title="Rewind the field to just before your latest stroke" disabled>Undo stroke</button></div><div id="tools" class="tools">
+<button data-tool="reagent" aria-pressed="true"><span class="toolmark" aria-hidden="true">●</span>Reagent</button>
+<button data-tool="barrier" aria-pressed="false"><span class="toolmark" aria-hidden="true">▨</span>Barrier</button>
+<button data-tool="erase" aria-pressed="false"><span class="toolmark" aria-hidden="true">◇</span>Eraser</button></div>
 <label class="parameter" for="size"><span>Brush radius</span><output id="sizeval">4 cells</output></label><input type="range" id="size" min="1" max="14" value="4"></section>
 <section class="recipe"><h2>Reaction settings</h2>
 <label class="parameter" for="feed"><span>Feed <em>F</em></span><output id="feedval"></output></label><input id="feed" type="range" min="0.020" max="0.060" step=".0001">
 <label class="parameter" for="kill"><span>Removal <em>k</em></span><output id="killval"></output></label><input id="kill" type="range" min="0.050" max="0.070" step=".0001">
-<div class="seedrow"><label for="seed">Seed</label><input id="seed" type="number" min="0" max="4294967295" step="1"><button id="restart">Regrow</button></div>
+<div class="seedrow"><label for="seed">Seed</label><input id="seed" aria-describedby="seederror" type="number" min="0" max="4294967295" step="1"><button id="restart">Regrow</button></div><p id="seederror" role="status"></p>
 </section></aside></main>
 <dialog id="confirm"><form method="dialog"><h2>Replace this field?</h2><p>Save the field first to keep your current drawing and reaction settings.</p><div><button value="cancel" autofocus>Keep editing</button><button value="yes" class="dark">Replace field</button></div></form></dialog>
 </body></html>

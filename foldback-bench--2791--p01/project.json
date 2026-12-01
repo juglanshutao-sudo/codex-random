@@ -13,12 +13,53 @@
   "project_path": "foldback-bench--2791--p01",
   "title": "Foldback Bench 折返音台",
   "version": "V3",
-  "status": "独立复验中",
+  "status": "已完成",
   "exploratory": true,
   "demo": "results/bandwidth.png",
   "run": "python bench.py run --out OUTPUT",
-  "validation_evidence": "results/verdict.json",
+  "validation_evidence": "evidence/v3-artifacts.txt",
   "v1_source_commit": "ddcf113df921458ec79301fa17d0c0a4565892e8",
   "verified_source_commit": "331dfdb2ffb93d98e7b905fae37b405854fce7fd",
-  "review": "reviews/review_methods.md"
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-review_repro.md",
+  "verified_source_tree": "82388752b5b1c8115ed8433db8fa7711bcfc017e",
+  "independent_reviews": [
+    {
+      "task": "/root/review_repro",
+      "role": "最终复验",
+      "report": "reviews/final-review_repro.md"
+    },
+    {
+      "task": "/root/review_methods",
+      "role": "方法、实现与基线",
+      "report": "reviews/review_methods.md"
+    },
+    {
+      "task": "/root/review_repro",
+      "role": "独立复现与反例",
+      "report": "reviews/review_repro.md"
+    },
+    {
+      "task": "/root/review_sources",
+      "role": "已有工作、假设与适用范围",
+      "report": "reviews/review_sources.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "verify.py",
+      "results"
+    ]
+  ],
+  "need_driven": false,
+  "research_evidence": "RESEARCH.md"
 }

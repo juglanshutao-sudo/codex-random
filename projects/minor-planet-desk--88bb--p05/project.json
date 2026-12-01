@@ -1,0 +1,24 @@
+{
+  "version": "V3",
+  "run": "README.md",
+  "demo": "evidence/yr4/tracks.csv",
+  "review": "evidence/validation.md",
+  "technical_form": "Python CLI",
+  "keywords": [
+    "MPC",
+    "astrometry",
+    "tracklet"
+  ],
+  "title": "Minor Planet Desk",
+  "owner": "/root/p05",
+  "project_id": "20261201-88bbedb1-P05",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P05",
+  "category": "C",
+  "purpose": "小行星观测者复核观测夜报",
+  "main_user_action": "小行星观测者复核观测夜报；观测行→UTC、十进制度、轨迹表与质量诊断",
+  "core_mechanism": "解析 MPC 光学天测 80 列记录，将日的小数、赤经时分秒和有符号赤纬换算，按目标和台站分组输出轨迹与可追溯拒收行",
+  "inputs_outputs": "观测行→UTC、十进制度、轨迹表与质量诊断",
+  "project_path": "projects/minor-planet-desk--88bb--p05",
+  "status": "研发及独立复验通过"
+}

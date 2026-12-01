@@ -48,13 +48,16 @@ if __name__ == '__main__':
         root = Path(temp)
         small = root/'three.bgz'
         shutil.copyfile(HERE/'fixtures/three.bgz', small)
+        joined = root/'joined.bgz'
+        joined.write_bytes(small.read_bytes() * 2)
         binary = root/'ramp.bin'
         raw = bytes(range(256))*1100
         binary.write_bytes(raw)
         big = root/'ramp.bin.gz'
         big.write_bytes(run(bgzip, '--binary', '-c', binary))
         cases = [compare(small, gzip.decompress(small.read_bytes()), 3, 6, bgzip),
-                 compare(big, raw, 65000, 140000, bgzip)]
+                 compare(big, raw, 65000, 140000, bgzip),
+                 compare(joined, b'abcdEFGhijkl' * 2, 10, 5, bgzip)]
         print(json.dumps({'python': platform.python_version(), 'zlib': zlib.ZLIB_RUNTIME_VERSION,
                           'bgzip': run(bgzip, '--version').decode().splitlines()[0],
                           'cases': cases}, indent=2))

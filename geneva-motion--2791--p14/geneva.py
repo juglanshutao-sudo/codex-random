@@ -27,20 +27,22 @@ class Geneva:
         self.input_omega = math.tau/self.period
 
     def at(self, time):
-        turns = time/self.period
-        bounded(turns, -1e6, 1e6, "time in driver turns")
-        cycle = math.floor(turns)
-        fraction = turns-cycle
-        # Recover event times after multiplication by a non-binary period.
-        tol = 4*math.ulp(max(1.0, abs(turns)))
-        if fraction >= 1-tol:
+        bounded(time, -1e6*self.period, 1e6*self.period, "time in seconds")
+        cycle = math.floor(time/self.period)
+        # An exact product k*T can round below k when divided by T again.
+        # Compare in the same time coordinate used to generate event timestamps.
+        if time < cycle*self.period:
+            cycle -= 1
+        elif time >= (cycle+1)*self.period:
             cycle += 1
-            fraction = 0
-        if fraction <= tol:
+        start = cycle*self.period
+        exit_time = (cycle+self.moving_fraction)*self.period
+        fraction = (time-start)/self.period
+        if time == start:
             fraction, state = 0, 'entry'
-        elif abs(fraction-self.moving_fraction) <= tol:
+        elif time == exit_time:
             fraction, state = self.moving_fraction, 'exit'
-        elif fraction < self.moving_fraction:
+        elif time < exit_time:
             state = 'drive'
         else:
             state = 'dwell'
@@ -74,30 +76,47 @@ class Geneva:
                     slot_radius_mm=math.hypot(pin_x-self.center, pin_y) if state != 'dwell' else None)
 
 
-def series(model, start, end, intervals):
+def event_grid(model, start, end):
     for t in (start, end):
-        bounded(t/model.period, -1e6, 1e6, "time in driver turns")
-    if end <= start or (end-start)/model.period > 1000:
+        bounded(t, -1e6*model.period, 1e6*model.period, "time in seconds")
+    limit = 1000*model.period
+    rounding = math.ulp(start)+math.ulp(end)+math.ulp(limit)
+    if end <= start or end-start > limit+rounding:
         raise ValueError("window must have positive length and span at most 1000 turns")
-    if type(intervals) is not int or not 1 <= intervals <= 100000:
-        raise ValueError("intervals must be an integer in [1, 100000]")
-    # Float-keyed samples plus event anchors. Duplicate event rows can appear if
-    # the uniform time differs from an analytic event only by one ulp.
     times = {start, end}
-    times.update(start+(end-start)*i/intervals for i in range(1, intervals))
     for cycle in range(math.floor(start/model.period)-1, math.ceil(end/model.period)+1):
         for fraction in (0, model.moving_fraction):
             t = (cycle+fraction)*model.period
             if start < t < end:
                 times.add(t)
-    previous = None
+    return sorted(times)
+
+
+def series(model, start, end, intervals):
+    if type(intervals) is not int or not 1 <= intervals <= 100000:
+        raise ValueError("intervals must be an integer in [1, 100000]")
+    times = set(event_grid(model, start, end))
+    times.update(start+(end-start)*i/intervals for i in range(1, intervals))
     for t in sorted(times):
-        row = model.at(t)
-        event_id = (row['cycle'], row['state']) if row['state'] in ('entry', 'exit') else None
-        if event_id is not None and event_id == previous and t != end:
-            continue
-        yield row
-        previous = event_id
+        yield model.at(t)
+
+
+def window_segments(model, start, end):
+    """Clip each physical interval and locate its most negative angular velocity."""
+    events = event_grid(model, start, end)
+    for left, right in zip(events, events[1:]):
+        p, q = model.at(left), model.at(right)
+        drive = p['state'] in ('drive', 'entry')
+        peak_time = left
+        if drive:
+            # Acceleration changes sign only at the middle of engagement.
+            middle = (p['cycle']+model.moving_fraction/2)*model.period
+            peak_time = max(left, min(middle, right))
+        yield dict(from_s=left, to_s=right, duration_s=right-left, cycle=p['cycle'],
+                   state='drive' if drive else 'dwell', slot=p['slot'] if drive else None,
+                   wheel_delta_rad=q['wheel_rad']-p['wheel_rad'],
+                   min_omega_rad_s=model.at(peak_time)['omega_rad_s'],
+                   min_omega_time_s=peak_time)
 
 
 def save_csv(path, rows):
@@ -114,6 +133,7 @@ def export(model, start, end, intervals, dest):
     rows = list(series(model, start, end, intervals))
     dest.mkdir(parents=True, exist_ok=True)
     save_csv(dest/'motion.csv', rows)
+    save_csv(dest/'window.csv', window_segments(model, start, end))
     move_s = model.moving_fraction*model.period
     save_csv(dest/'sectors.csv', [
         dict(state='drive', phase_start_deg=0, phase_end_deg=360*model.moving_fraction,
@@ -126,7 +146,7 @@ def export(model, start, end, intervals, dest):
             f"每转 {model.period:.6g} s | 分度 {360*model.moving_fraction:g}° / {move_s:.6g} s | "
             f"停歇 {360*(1-model.moving_fraction):g}° / {model.period-move_s:.6g} s\n"
             f"从动轮每转推进 {-360/model.slots:g}° | 销半径 {model.radius:.6g} mm\n"
-            f"时间窗 [{start:g}, {end:g}] s | {len(rows)} 行 | motion.csv · sectors.csv · plate.png")
+            f"时间窗 [{start:g}, {end:g}] s | {len(rows)} 行 | motion.csv · window.csv · sectors.csv · plate.png")
 
 
 def main():

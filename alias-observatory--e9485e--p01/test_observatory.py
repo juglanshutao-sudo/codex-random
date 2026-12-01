@@ -9,7 +9,7 @@ import numpy as np
 
 from demo import replay
 from experiment import FREQUENCIES, trial
-from observatory import best_slot, fit_pair, forecast, winner
+from observatory import best_slot, fit_pair, forecast, rank_slots, winner
 from plan import run
 
 HERE = Path(__file__).resolve().parent
@@ -65,6 +65,41 @@ class FitTests(unittest.TestCase):
 
 
 class IntegrationTests(unittest.TestCase):
+    def test_reviewer_alias_and_constant_cases_reverse_order(self):
+        with TemporaryDirectory() as tmp:
+            h, slots = Path(tmp)/"h.csv", Path(tmp)/"s.csv"
+            t = np.arange(12.)
+            for values in (np.sin(t)+np.cos(.7*t), np.full(len(t),7.)):
+                np.savetxt(h, np.column_stack((t,values,np.ones(len(t)))), delimiter=",",
+                           header="time,value,sigma",comments="")
+                for future in (np.arange(12,17), np.arange(16,11,-1)):
+                    np.savetxt(slots, np.column_stack((future,np.ones(len(future)))), delimiter=",",
+                               header="time,sigma",comments="")
+                    result = run(h,FREQUENCIES,slots)
+                    self.assertEqual(result["timing_status"],"no_discrimination")
+                    self.assertEqual(result["recommended_time"],12.)
+                    self.assertEqual([r["time"] for r in result["ranked_slots"]],list(range(12,17)))
+
+    def test_numerical_group_order_and_diagnostics(self):
+        self.assertEqual(rank_slots([6,2,8],[1.,1.+1e-13,.2]),([1,0,2],"ranked"))
+        self.assertEqual(rank_slots([6,2],[1.+1e-13,1.]),([1,0],"equivalent_slots"))
+        self.assertEqual(rank_slots([6],[2.]),([0],"single_slot"))
+        self.assertEqual(rank_slots([6],[1e-31]),([0],"no_discrimination"))
+
+    def test_independent_heteroscedastic_fixture(self):
+        with TemporaryDirectory() as tmp:
+            h, s = Path(tmp)/"h.csv", Path(tmp)/"s.csv"
+            np.savetxt(h, np.column_stack(([2.07,2.9,5.05,8.11,9.08,11,14.18],
+                       [.8,-.35,.19,.23,-.38,.59,.62],[.1,.9,.22,.12,.3,.55,.27])),
+                       delimiter=",",header="time,value,sigma",comments="")
+            np.savetxt(s, np.column_stack(([14.77,15,15.26,15.61],[.25,.11,.88,.16])),
+                       delimiter=",",header="time,sigma",comments="")
+            result = run(h,FREQUENCIES,s)
+            self.assertEqual(result["timing_status"],"ranked")
+            self.assertEqual(result["recommended_time"],15.61)
+            scores = [r["score"] for r in sorted(result["ranked_slots"],key=lambda r:r["time"])]
+            np.testing.assert_allclose(scores,[.1096138069,.2363089967,.1605731414,11.9462694339])
+
     def test_zero_window_identical_potential_outcomes(self):
         rows=trial(41009,"zero")
         for field in ("correct_0","correct_1","correct_2","time_1","time_2","value_1","value_2"):

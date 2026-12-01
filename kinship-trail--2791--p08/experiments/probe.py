@@ -1,8 +1,10 @@
-"""Compare person-pair keys with family-qualified keys on a real remarriage."""
+"""Compare person-pair keys with family-qualified keys when the same pair has two family records."""
 from collections import defaultdict
 from pathlib import Path
+import sys
 
-sample = Path(__file__).resolve().parents[1] / "examples/upstream/remarriage2.ged"
+sample = (Path(sys.argv[1]) if len(sys.argv) > 1 else
+          Path(__file__).resolve().parents[1] / "examples/harbor.ged")
 pairs = defaultdict(list)
 families = {}
 family = None
@@ -21,4 +23,4 @@ print("Unqualified person pairs:", len(pairs))
 print("Family-qualified links:", len(families))
 for pair, claims in pairs.items():
     print(*pair, claims)
-assert len(pairs[("@I1@", "@I2@")]) == 2
+assert max(map(len, pairs.values())) == 2

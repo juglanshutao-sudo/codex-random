@@ -46,3 +46,17 @@ test('checksum, grammar and legal reconstruction reject bad inputs',()=>{
   assert.throws(()=>E.decode('a'.repeat(281)),/长度/);
   assert.throws(()=>E.decode(null));
 });
+test('all review alternatives have exact independent three-ply scores and legal replies',()=>{
+  for(const layout of Object.keys(E.layouts)){
+    const s=E.initial(layout), rows=E.alternatives(s);
+    assert.equal(rows.length,E.legal(s).length);
+    assert.equal(rows[0].score,E.search(s,3).score);
+    for(const row of rows){
+      const child=E.step(s,row.move), exact=E.search(child,2);
+      assert.equal(row.score,-exact.score);assert.equal(row.reply,exact.move);
+      const end=row.reply===null?child:E.step(child,row.reply);
+      assert.equal(row.ownExits,E.legal(end,s.turn).length);
+      assert.equal(row.theirExits,E.legal(end,1-s.turn).length);
+    }
+  }
+});

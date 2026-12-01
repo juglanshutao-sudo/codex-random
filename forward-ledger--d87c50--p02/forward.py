@@ -5,6 +5,7 @@ from fractions import Fraction
 from itertools import product
 import json
 import math
+import sys
 from pathlib import Path
 
 METHODS = ('raw', 'scaled', 'log')
@@ -48,8 +49,19 @@ class Model:
             raise ValueError(f'symbols must be integer indices in [0,{self.symbols})')
 
 
-def safe_log(p):
-    return math.log(p) if p else ZERO
+def input_log(p):
+    """Log of an exact normalized weight, rounded only at a suitable scale."""
+    if not p:
+        return ZERO
+    if 2 * p.numerator >= p.denominator:
+        # The complementary mass can survive even when float(p) is exactly 1.
+        return math.log1p(-float(1 - p))
+    rounded = float(p)
+    if rounded < sys.float_info.min:
+        # A subnormal probability may lose almost all its relative precision.
+        with localcontext(prec=80, Emin=MIN_EMIN, Emax=MAX_EMAX):
+            return float(dec(p).ln())
+    return math.log(rounded)
 
 
 def logsum(values):
@@ -81,7 +93,7 @@ def forward(model, seq, method, layout='nonzero'):
         return Outcome(0.0, 0, 0)
     n = len(model.pi)
     logarithmic = method == 'log'
-    cast = (lambda p: safe_log(float(p))) if logarithmic else float
+    cast = input_log if logarithmic else float
     initial = [cast(p) for p in model.pi]
     emission = [[cast(p) for p in row] for row in model.b]
     columns = [[(i, cast(model.a[i][j])) for i in range(n)

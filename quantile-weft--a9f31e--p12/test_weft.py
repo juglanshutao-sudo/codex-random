@@ -15,6 +15,16 @@ HERE = Path(__file__).resolve().parent
 
 
 class TestIndex(unittest.TestCase):
+    def test_redirected_input_cannot_be_replaced_by_index(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / 'numbers.txt'
+            source.write_text('1 2 3\n')
+            with source.open() as input_file:
+                result = subprocess.run([sys.executable, str(HERE / 'weft.py'), 'build', '-', str(source)],
+                                        stdin=input_file, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(source.read_text(), '1 2 3\n')
+
     def test_oracle(self):
         for n in range(5):
             for values in product((-3, 0, 9), repeat=n):

@@ -1,0 +1,24 @@
+test_conflicting_pedigrees_visible (test_boundaries.InputBoundaries.test_conflicting_pedigrees_visible) ... ok
+test_diagnose_ancestry_cycle_with_witness (test_boundaries.InputBoundaries.test_diagnose_ancestry_cycle_with_witness) ... ok
+test_empty_person_index (test_boundaries.InputBoundaries.test_empty_person_index) ... ok
+test_invalid_input_rejected (test_boundaries.InputBoundaries.test_invalid_input_rejected) ... ok
+test_audit_and_people_entrypoints (test_cli.KinshipTest.test_audit_and_people_entrypoints) ... ok
+test_broken_links_never_certified (test_cli.KinshipTest.test_broken_links_never_certified) ... ok
+test_child_edge_and_void_placeholder (test_cli.KinshipTest.test_child_edge_and_void_placeholder) ... ok
+test_limited_equal_shortest_paths (test_cli.KinshipTest.test_limited_equal_shortest_paths) ... ok
+test_remarriage_two_distinct_families_and_original_lines (test_cli.KinshipTest.test_remarriage_two_distinct_families_and_original_lines) ... ok
+test_scope_of_adoption_and_citation (test_cli.KinshipTest.test_scope_of_adoption_and_citation) ... ok
+test_zero_disconnected_and_unknown (test_cli.KinshipTest.test_zero_disconnected_and_unknown) ... ok
+test_anonymous_records_counted_and_isolated (test_review.ReviewCases.test_anonymous_records_counted_and_isolated) ... ok
+test_gedcom_physical_lines_and_unicode_payload (test_review.ReviewCases.test_gedcom_physical_lines_and_unicode_payload) ... ok
+test_unresolved_and_wrong_target_citation_preserve_relationship (test_review.ReviewCases.test_unresolved_and_wrong_target_citation_preserve_relationship) ... ok
+test_multiple_families_roles_and_archival_rows (test_sources.SourceEvidence.test_multiple_families_roles_and_archival_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 20.552s
+
+OK
+examples/upstream/pedi-1.ged: OK
+examples/upstream/xref-case.ged: OK
+examples/harbor.ged: OK
+Verified original bytes and six regenerated reports.

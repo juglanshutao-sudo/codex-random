@@ -1,0 +1,47 @@
+{
+  "day": 3,
+  "ages": [
+    0,
+    4,
+    0
+  ],
+  "regime": "low",
+  "policies": {
+    "optimal": {
+      "target": null,
+      "cost_from_empty": 148.18611628224488,
+      "orders": 59.76400110064614,
+      "held_units_days": 49.02106989836638,
+      "lost_units": 5.828523677416888,
+      "expired_units": 6.397942356518071,
+      "ending_units": 1.7945824215449462,
+      "query_order": 1
+    },
+    "base": {
+      "target": [
+        3,
+        9
+      ],
+      "cost_from_empty": 155.61398509624283,
+      "orders": 58.17906241958183,
+      "held_units_days": 44.861074216646784,
+      "lost_units": 7.146390969759008,
+      "expired_units": 6.258316015051916,
+      "ending_units": 1.6671373742889182,
+      "query_order": 0
+    },
+    "adjusted": {
+      "target": [
+        3,
+        9
+      ],
+      "cost_from_empty": 150.33845957685463,
+      "orders": 59.99996064225963,
+      "held_units_days": 47.95779635498215,
+      "lost_units": 5.902543735782067,
+      "expired_units": 6.705317955468408,
+      "ending_units": 1.7971864225732872,
+      "query_order": 0
+    }
+  }
+}

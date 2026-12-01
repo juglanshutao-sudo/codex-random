@@ -1,0 +1,86 @@
+{
+  "truth": 3,
+  "assumed_flip": "1/4",
+  "rows": [
+    {
+      "step": 1,
+      "cut": 2,
+      "left": true,
+      "truth_weight": "1/8",
+      "hard_interval": [
+        0,
+        1
+      ],
+      "probabilities": [
+        "3/8",
+        "3/8",
+        "1/8",
+        "1/8"
+      ]
+    },
+    {
+      "step": 2,
+      "cut": 1,
+      "left": false,
+      "truth_weight": "1/6",
+      "hard_interval": [
+        1,
+        1
+      ],
+      "probabilities": [
+        "1/6",
+        "1/2",
+        "1/6",
+        "1/6"
+      ]
+    },
+    {
+      "step": 3,
+      "cut": 2,
+      "left": false,
+      "truth_weight": "3/10",
+      "hard_interval": [
+        1,
+        1
+      ],
+      "probabilities": [
+        "1/10",
+        "3/10",
+        "3/10",
+        "3/10"
+      ]
+    },
+    {
+      "step": 4,
+      "cut": 2,
+      "left": false,
+      "truth_weight": "9/22",
+      "hard_interval": [
+        1,
+        1
+      ],
+      "probabilities": [
+        "1/22",
+        "3/22",
+        "9/22",
+        "9/22"
+      ]
+    },
+    {
+      "step": 5,
+      "cut": 3,
+      "left": false,
+      "truth_weight": "27/40",
+      "hard_interval": [
+        1,
+        1
+      ],
+      "probabilities": [
+        "1/40",
+        "3/40",
+        "9/40",
+        "27/40"
+      ]
+    }
+  ]
+}

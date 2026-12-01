@@ -27,9 +27,10 @@ class Node:
 
 def read_records(data):
     records = {}
+    anonymous = []
     stack = []
     count = 0
-    for line, raw in enumerate(data.decode("utf-8-sig").splitlines(), 1):
+    for line, raw in enumerate(re.split(r"\r\n|\r|\n", data.decode("utf-8-sig")), 1):
         if not raw.strip():
             continue
         match = re.fullmatch(r"(\d{1,2}) (?:(@[^@\s]+@) )?([\w-]+)(?: (.*))?", raw)
@@ -50,11 +51,11 @@ def read_records(data):
                     raise ValueError(f"line {line}: ambiguous or reserved identifier {ident}")
                 records[ident] = node
             elif tag in ("INDI", "FAM"):
-                raise ValueError(f"line {line}: {tag} requires an identifier")
+                anonymous.append(node)
         stack.append(node)
     if not count:
         raise ValueError("empty GEDCOM")
-    return records
+    return records, anonymous
 
 
 def evidence(nodes):
@@ -64,12 +65,13 @@ def evidence(nodes):
 
 class Tree:
     def __init__(self, data):
-        self.records = read_records(data)
+        self.records, self.anonymous = read_records(data)
         self.people = {key: n.first("NAME", key) for key, n in self.records.items()
                        if n.tag == "INDI"}
         self.families = {key: n for key, n in self.records.items() if n.tag == "FAM"}
         self.graph = defaultdict(list)
         self.diagnostics = []
+        self.citations = self.index_adoption_citations()
         self.links = 0
         # Index each side independently. An unmatched side remains available for audit.
         sides = [defaultdict(list), defaultdict(list)]
@@ -119,6 +121,25 @@ class Tree:
     def issue(self, node, code, message):
         self.diagnostics.append({"line":node.line,"code":code,"detail":message,"text":node.raw})
 
+    def index_adoption_citations(self):
+        citations = {}
+        for ident in self.people:
+            for event in self.records[ident].all("ADOP"):
+                resolved = []
+                for ref in event.all("SOUR"):
+                    if ref.value == "@VOID@":
+                        continue
+                    source = self.records.get(ref.value)
+                    if source is None:
+                        self.issue(ref, "citation_unresolved", f"{ident} ADOP → {ref.value}")
+                    elif source.tag != "SOUR":
+                        self.issue(ref, "citation_wrong_type",
+                                   f"{ident} ADOP → {ref.value} ({source.tag})")
+                    else:
+                        resolved.append((ref, source))
+                citations[event.line] = resolved
+        return citations
+
     def qualification(self, fam, child, memberships, parent_roles):
         extra = [n for m in memberships for n in m.children if n.tag in ("PEDI","STAT")]
         values = {n.value.upper() for n in extra if n.tag == "PEDI" and n.value}
@@ -138,11 +159,12 @@ class Tree:
                 extra.extend([event, link, *selectors])
                 if named & (roles | {"BOTH"}):
                     adopted = True
-                    for ref in event.all("SOUR"):
-                        source = self.records.get(ref.value)
-                        citations.append({"source":ref.value,"line":ref.line,
-                                          "title":source.first("TITL") if source and source.tag=="SOUR" else "",
-                                          "page":ref.first("PAGE")})
+                    for ref, source in self.citations[event.line]:
+                        scope = [event, link, *selectors]
+                        cited = [ref, *ref.all("PAGE"), source, *source.all("TITL")]
+                        citations.append({"source":ref.value, "line":ref.line,
+                                          "title":source.first("TITL"), "page":ref.first("PAGE"),
+                                          "evidence":evidence(scope + cited)})
         if specific_event and not adopted:
             values.discard("ADOPTED")
         if adopted:
@@ -248,11 +270,15 @@ def display(result, people):
                     print(f"    L{line['line']}  {line['text']}")
                 for c in e["citations"]:
                     print(f"    收养事件引文 L{c['line']} {c['source']} {c['title']} p.{c['page']}")
+                    for row in c["evidence"]:
+                        print(f"      L{row['line']}  {row['text']}")
     elif isinstance(result["people"],dict):
         for ident, name in result["people"].items():
             print(f"{ident}  {name}")
     else:
         print(f"{result['people']} 人，{result['families']} 个家庭，{result['links']} 条双向核对关系")
+    for row in result.get("anonymous_records", []):
+        print(f"  无 ID 记录 L{row['line']} {row['tag']} {row['name']}（仅计入审计）")
     print(f"诊断 {len(result['diagnostics'])} 项")
     for d in result["diagnostics"]:
         print(f"  L{d['line']} {d['code']}  {d['detail']}  {d['text']}")
@@ -275,6 +301,9 @@ def main():
         tree = Tree(data)
         result = {"file":str(args.file),"sha256":hashlib.sha256(data).hexdigest(),
                   "diagnostics":tree.diagnostics}
+        if tree.anonymous:
+            result["anonymous_records"] = [{"line":n.line, "tag":n.tag, "name":n.first("NAME")}
+                                           for n in tree.anonymous]
         if args.command == "path":
             if args.limit < 1:
                 raise ValueError("--limit must be positive")
@@ -283,7 +312,9 @@ def main():
         elif args.command == "people":
             result["people"] = tree.people
         else:
-            result.update(people=len(tree.people),families=len(tree.families),links=tree.links)
+            result.update(people=len(tree.people) + sum(n.tag == "INDI" for n in tree.anonymous),
+                          families=len(tree.families) + sum(n.tag == "FAM" for n in tree.anonymous),
+                          links=tree.links)
         if args.json:
             print(json.dumps(result,ensure_ascii=False,indent=2))
         else:

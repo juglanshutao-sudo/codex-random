@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "package": "EPUB/publication.opf",
+  "spine": [
+    "EPUB/text/harbour.xhtml",
+    "EPUB/text/survey.xhtml",
+    "EPUB/notes/field notes.xhtml"
+  ],
+  "notices": [],
+  "references": [
+    {
+      "source_file": "EPUB/text/harbour.xhtml",
+      "source_id": "tide-a",
+      "ordinal": 1,
+      "label": "1",
+      "forward": {
+        "href": "../notes/field%20notes.xhtml#mar%C3%A9e",
+        "file": "EPUB/notes/field notes.xhtml",
+        "fragment": "marée",
+        "state": "resolved"
+      },
+      "returns": [
+        {
+          "href": "../text/harbour.xhtml#tide-a",
+          "file": "EPUB/text/harbour.xhtml",
+          "fragment": "tide-a",
+          "state": "resolved",
+          "marked": true,
+          "matches": true
+        }
+      ],
+      "scope": "marked-note",
+      "status": "ok",
+      "level": "ok"
+    },
+    {
+      "source_file": "EPUB/text/harbour.xhtml",
+      "source_id": "buoy",
+      "ordinal": 2,
+      "label": "2",
+      "forward": {
+        "href": "../notes/field%20notes.xhtml#blue",
+        "file": "EPUB/notes/field notes.xhtml",
+        "fragment": "blue",
+        "state": "resolved"
+      },
+      "returns": [
+        {
+          "href": "../text/harbour.xhtml#line",
+          "file": "EPUB/text/harbour.xhtml",
+          "fragment": "line",
+          "state": "resolved",
+          "marked": true,
+          "matches": false
+        }
+      ],
+      "scope": "marked-note",
+      "status": "wrong_return",
+      "level": "error"
+    },
+    {
+      "source_file": "EPUB/text/harbour.xhtml",
+      "source_id": "line",
+      "ordinal": 3,
+      "label": "3",
+      "forward": {
+        "href": "../notes/field%20notes.xhtml#rope",
+        "file": "EPUB/notes/field notes.xhtml",
+        "fragment": "rope",
+        "state": "resolved"
+      },
+      "returns": [],
+      "scope": "marked-note",
+      "status": "missing_return",
+      "level": "warning"
+    },
+    {
+      "source_file": "EPUB/text/survey.xhtml",
+      "source_id": "tide-b",
+      "ordinal": 1,
+      "label": "1",
+      "forward": {
+        "href": "../notes/field%20notes.xhtml#mar%C3%A9e",
+        "file": "EPUB/notes/field notes.xhtml",
+        "fragment": "marée",
+        "state": "resolved"
+      },
+      "returns": [
+        {
+          "href": "../text/harbour.xhtml#tide-a",
+          "file": "EPUB/text/harbour.xhtml",
+          "fragment": "tide-a",
+          "state": "resolved",
+          "marked": true,
+          "matches": false
+        }
+      ],
+      "scope": "marked-note",
+      "status": "shared_missing_return",
+      "level": "warning"
+    },
+    {
+      "source_file": "EPUB/text/survey.xhtml",
+      "source_id": "chart",
+      "ordinal": 2,
+      "label": "4",
+      "forward": {
+        "href": "../notes/field%20notes.xhtml#discarded",
+        "file": "EPUB/notes/field notes.xhtml",
+        "fragment": "discarded",
+        "state": "broken",
+        "reason": "目的 ID 不存在"
+      },
+      "returns": [],
+      "status": "broken_forward",
+      "level": "error"
+    },
+    {
+      "source_file": "EPUB/text/survey.xhtml",
+      "source_id": "local",
+      "ordinal": 3,
+      "label": "5",
+      "forward": {
+        "href": "#station",
+        "file": "EPUB/text/survey.xhtml",
+        "fragment": "station",
+        "state": "resolved"
+      },
+      "returns": [
+        {
+          "href": "#local",
+          "file": "EPUB/text/survey.xhtml",
+          "fragment": "local",
+          "state": "resolved",
+          "marked": false,
+          "matches": true
+        }
+      ],
+      "scope": "marked-note",
+      "status": "ok_unmarked_return",
+      "level": "ok"
+    }
+  ],
+  "summary": {
+    "references": 6,
+    "ok": 2,
+    "warnings": 2,
+    "errors": 2
+  }
+}

@@ -99,7 +99,7 @@ def context(db):
     return meta, decisions
 
 
-def candidates(meta, decisions):
+def assignment_inputs(meta, decisions):
     left, right = meta["left"], meta["right"]
     ls, rs = sorted(left), sorted(right)
     accepted = {k for k,v in decisions.items() if v[0]=="accept"}
@@ -120,6 +120,12 @@ def candidates(meta, decisions):
                 rc[r] += 1
             weights.append(p if viable and free else 0)
         matrix.append(weights)
+    return ls, rs, matrix, details, shown, lc, rc
+
+
+def candidates(meta, decisions):
+    left, right = meta["left"], meta["right"]
+    ls, rs, matrix, details, shown, lc, rc = assignment_inputs(meta, decisions)
     chosen = {(ls[i],rs[j]) for i,j in assign(matrix)}
     prior_bits = math.log2(meta["prior"]/(1-meta["prior"]))
     for l,r in sorted(shown, key=lambda k:(k[0],-details[k][0],k[1])):

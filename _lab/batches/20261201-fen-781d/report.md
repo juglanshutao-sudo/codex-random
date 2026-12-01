@@ -9,16 +9,16 @@
 |P01|[日晷时差 · sun-dial-drift](../../../sun-dial-drift--fen--p01/) · 对比不同季节太阳过中天的日晷时差近似|独立审查中|[V1 证据](../../../sun-dial-drift--fen--p01/evidence/v0.txt)|
 |P02|[候间长度 · waiting-room-length](../../../waiting-room-length--fen--p02/) · 从时刻抽样和逐客抽样估计更新过程的等待时间|独立审查中|[V1 证据](../../../waiting-room-length--fen--p02/evidence/results.json)|
 |P03|[差值溪流 · delta-rill](../../../delta-rill--fen--p03/) · 编码再解码单调测量时钟并比对码长|独立审查中|[V1 证据](../../../delta-rill--fen--p03/evidence/summary.csv)|
-|P04|[初碰分布 · urn-collision](../../../urn-collision--fen--p04/) · 从重复抽号的首次碰撞时刻判断生日近似失效区间|独立审查中|[V1 证据](../../../urn-collision--fen--p04/evidence/summary.csv)|
+|P04|[初碰分布 · urn-collision](../../../urn-collision--fen--p04/) · 从重复抽号的首次碰撞时刻判断生日近似失效区间|研发及独立复验通过|[V3 证据](../../../urn-collision--fen--p04/evidence/survival.png) · [评审](../../../urn-collision--fen--p04/../_lab/batches/20261201-fen-781d/reviews/P04-final.md)|
 |P05|[晶体环表 · star-section-ledger](../../../star-section-ledger--fen--p05/) · 将 CIF 晶体学文件转换为按数据块和环表组织的可复核清单|独立审查中|[V1 证据](../../../star-section-ledger--fen--p05/samples/survey.cif)|
 |P06|[音色循环账 · aiff-loopledger](../../../aiff-loopledger--fen--p06/) · 查验 AIFF 乐器循环指针并提取真实循环 PCM|独立审查中|[V1 证据](../../../aiff-loopledger--fen--p06/samples/release.wav)|
-|P07|vtt-spritesheet · 把播放器缩略图 WebVTT 图集裁切引用与实际图集核对|已登记，待版本验收|—|
-|P08|pam-tuplecheck · 拆解可串接的 Netpbm PAM 流并核查像素元组|已登记，待版本验收|—|
-|P09|intent-lattice · 从对象属性表枚举闭合意图并定位蕴含失败见证|已登记，待版本验收|—|
-|P10|button-escrow · 在交替回合选择抬价等待或取走累积按钮，争夺终局多数|已登记，待版本验收|—|
-|P11|congruence-kiln · 输入基项方程并查询等价性与解释|已登记，待版本验收|—|
-|P12|grain-almanac · 把一段自录素材编成可复现的颗粒声音短片|已登记，待版本验收|—|
-|P13|synchrony-word · 为确定有限自动机求最短复位词或诊断不可同步|已登记，待版本验收|—|
+|P07|[缩略图集巡检 · vtt-spritesheet](../../../vtt-spritesheet--fen--p07/) · 把播放器缩略图 WebVTT 图集裁切引用与实际图集核对|独立审查中|[V1 证据](../../../vtt-spritesheet--fen--p07/examples/atlases/Field Notes.jpg)|
+|P08|[PAM 元组巡检 · pam-tuplecheck](../../../pam-tuplecheck--fen--p08/) · 拆解可串接的 Netpbm PAM 流并核查像素元组|独立审查中|[V1 证据](../../../pam-tuplecheck--fen--p08/evidence/mixed.jsonl)|
+|P09|[意图格 · intent-lattice](../../../intent-lattice--fen--p09/) · 从对象属性表枚举闭合意图并定位蕴含失败见证|独立审查中|[V1 证据](../../../intent-lattice--fen--p09/evidence/lattice.json)|
+|P10|[Button Escrow · 纽扣寄售桌](../../../button-escrow--fen--p10/) · 在交替回合选择抬价等待或取走累积按钮，争夺终局多数|独立审查中|[V3 证据](../../../button-escrow--fen--p10/index.html)|
+|P11|[同余窑 · congruence-kiln](../../../congruence-kiln--fen--p11/) · 输入基项方程并查询等价性与解释|独立审查中|[V1 证据](../../../congruence-kiln--fen--p11/README.md)|
+|P12|[颗粒年鉴 · grain-almanac](../../../grain-almanac--fen--p12/) · 把一段自录素材编成可复现的颗粒声音短片|独立审查中|[V1 证据](../../../grain-almanac--fen--p12/samples/edition-37/mix.wav)|
+|P13|[复位词 · synchrony-word](../../../synchrony-word--fen--p13/) · 为确定有限自动机求最短复位词或诊断不可同步|独立审查中|[V1 证据](../../../synchrony-word--fen--p13/evidence/cerny4.json)|
 |P14|folio-language · 训练字节 n 元语言识别模型并逐段复核混合语言|已登记，待版本验收|—|
 |P15|sheet-moth · 绕分支点绘制闭合笔迹并看到线条回到另一层纸页|已登记，待版本验收|—|
 |P16|palace-parcel · 以公开房间邻接与主人陈述在送信前找出唯一目的地|已登记，待版本验收|—|

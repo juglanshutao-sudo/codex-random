@@ -1,0 +1,1184 @@
+{
+  "runs": [
+    {
+      "seed": "sensitivity-01",
+      "grouping": {
+        "rows": 5574,
+        "normalized_groups": 5096,
+        "retained_groups": 5096,
+        "conflicting_groups": 0
+      },
+      "splits": [
+        3058,
+        1019,
+        1019
+      ],
+      "spam_by_split": [
+        357,
+        119,
+        119
+      ],
+      "raw": {
+        "confusion": {
+          "tp": 108,
+          "fp": 3,
+          "tn": 897,
+          "fn": 11
+        },
+        "brier": 0.011675561909246887,
+        "log_loss": 0.10872244672554861,
+        "ece_10": 0.008946220373222841,
+        "bins": [
+          {
+            "count": 886,
+            "sum_probability": 1.7637084510028447,
+            "spam_count": 7
+          },
+          {
+            "count": 11,
+            "sum_probability": 1.4432500946551443,
+            "spam_count": 1
+          },
+          {
+            "count": 4,
+            "sum_probability": 1.0040241892338997,
+            "spam_count": 1
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 7,
+            "sum_probability": 3.207632293882245,
+            "spam_count": 2
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.5499540341079341,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.4578459775919521,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.8165681096137278,
+            "spam_count": 1
+          },
+          {
+            "count": 107,
+            "sum_probability": 106.96623146854053,
+            "spam_count": 107
+          }
+        ]
+      },
+      "calibrated": {
+        "confusion": {
+          "tp": 107,
+          "fp": 0,
+          "tn": 900,
+          "fn": 12
+        },
+        "brier": 0.01154465793985647,
+        "log_loss": 0.06542980114827486,
+        "ece_10": 0.0044058176833351,
+        "bins": [
+          {
+            "count": 879,
+            "sum_probability": 7.310329163750779,
+            "spam_count": 7
+          },
+          {
+            "count": 23,
+            "sum_probability": 2.9374830914153867,
+            "spam_count": 2
+          },
+          {
+            "count": 9,
+            "sum_probability": 2.0763598123806557,
+            "spam_count": 2
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.3265477662160947,
+            "spam_count": 1
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.5204336583972297,
+            "spam_count": 1
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.6807347838444133,
+            "spam_count": 1
+          },
+          {
+            "count": 4,
+            "sum_probability": 3.0361144261524236,
+            "spam_count": 4
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.7684893316053047,
+            "spam_count": 2
+          },
+          {
+            "count": 99,
+            "sum_probability": 98.50232388201289,
+            "spam_count": 99
+          }
+        ]
+      }
+    },
+    {
+      "seed": "sensitivity-02",
+      "grouping": {
+        "rows": 5574,
+        "normalized_groups": 5096,
+        "retained_groups": 5096,
+        "conflicting_groups": 0
+      },
+      "splits": [
+        3058,
+        1019,
+        1019
+      ],
+      "spam_by_split": [
+        357,
+        119,
+        119
+      ],
+      "raw": {
+        "confusion": {
+          "tp": 109,
+          "fp": 5,
+          "tn": 895,
+          "fn": 10
+        },
+        "brier": 0.014325714122221521,
+        "log_loss": 0.1344836506912984,
+        "ece_10": 0.013707386561633676,
+        "bins": [
+          {
+            "count": 889,
+            "sum_probability": 1.6684707023307865,
+            "spam_count": 9
+          },
+          {
+            "count": 11,
+            "sum_probability": 1.649351870194001,
+            "spam_count": 1
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.2980727236172095,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.3376328746988925,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.4172562287395718,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.5966879663510015,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.542544557661061,
+            "spam_count": 1
+          },
+          {
+            "count": 110,
+            "sum_probability": 109.79475138737376,
+            "spam_count": 108
+          }
+        ]
+      },
+      "calibrated": {
+        "confusion": {
+          "tp": 106,
+          "fp": 1,
+          "tn": 899,
+          "fn": 13
+        },
+        "brier": 0.012774814024430923,
+        "log_loss": 0.07527261715040723,
+        "ece_10": 0.006923504142283416,
+        "bins": [
+          {
+            "count": 886,
+            "sum_probability": 7.430267224878211,
+            "spam_count": 9
+          },
+          {
+            "count": 16,
+            "sum_probability": 2.1165573799773783,
+            "spam_count": 1
+          },
+          {
+            "count": 4,
+            "sum_probability": 0.9152091719868951,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.093928366561962,
+            "spam_count": 1
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.4415417235548087,
+            "spam_count": 2
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.1411832446154464,
+            "spam_count": 2
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.3269556106643075,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.4733735196735833,
+            "spam_count": 2
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.51604549446947,
+            "spam_count": 3
+          },
+          {
+            "count": 98,
+            "sum_probability": 97.39518860101222,
+            "spam_count": 98
+          }
+        ]
+      }
+    },
+    {
+      "seed": "sensitivity-03",
+      "grouping": {
+        "rows": 5574,
+        "normalized_groups": 5096,
+        "retained_groups": 5096,
+        "conflicting_groups": 0
+      },
+      "splits": [
+        3058,
+        1019,
+        1019
+      ],
+      "spam_by_split": [
+        357,
+        119,
+        119
+      ],
+      "raw": {
+        "confusion": {
+          "tp": 109,
+          "fp": 2,
+          "tn": 898,
+          "fn": 10
+        },
+        "brier": 0.0115959368291093,
+        "log_loss": 0.08396459992877774,
+        "ece_10": 0.01170991311476719,
+        "bins": [
+          {
+            "count": 884,
+            "sum_probability": 1.8902739225188239,
+            "spam_count": 8
+          },
+          {
+            "count": 13,
+            "sum_probability": 1.9503551402714812,
+            "spam_count": 1
+          },
+          {
+            "count": 4,
+            "sum_probability": 1.0127461062481478,
+            "spam_count": 0
+          },
+          {
+            "count": 4,
+            "sum_probability": 1.3809174632271843,
+            "spam_count": 1
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.376280936344366,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.6902647291285313,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.4954216740096737,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.862774658777971,
+            "spam_count": 1
+          },
+          {
+            "count": 107,
+            "sum_probability": 106.84000654572776,
+            "spam_count": 107
+          }
+        ]
+      },
+      "calibrated": {
+        "confusion": {
+          "tp": 107,
+          "fp": 0,
+          "tn": 900,
+          "fn": 12
+        },
+        "brier": 0.011132220521893665,
+        "log_loss": 0.06183301971538367,
+        "ece_10": 0.0074220368714880015,
+        "bins": [
+          {
+            "count": 883,
+            "sum_probability": 4.888923335412817,
+            "spam_count": 8
+          },
+          {
+            "count": 18,
+            "sum_probability": 2.4867722148483464,
+            "spam_count": 1
+          },
+          {
+            "count": 7,
+            "sum_probability": 1.6052835244625763,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.733810488596748,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.922794429292553,
+            "spam_count": 1
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.5793200768890127,
+            "spam_count": 1
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.2302788121916586,
+            "spam_count": 3
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.6436098670969588,
+            "spam_count": 2
+          },
+          {
+            "count": 101,
+            "sum_probability": 100.5302631577849,
+            "spam_count": 101
+          }
+        ]
+      }
+    },
+    {
+      "seed": "sensitivity-04",
+      "grouping": {
+        "rows": 5574,
+        "normalized_groups": 5096,
+        "retained_groups": 5096,
+        "conflicting_groups": 0
+      },
+      "splits": [
+        3058,
+        1019,
+        1019
+      ],
+      "spam_by_split": [
+        357,
+        119,
+        119
+      ],
+      "raw": {
+        "confusion": {
+          "tp": 113,
+          "fp": 2,
+          "tn": 898,
+          "fn": 6
+        },
+        "brier": 0.006251113797038922,
+        "log_loss": 0.0613154146895356,
+        "ece_10": 0.005598879699674623,
+        "bins": [
+          {
+            "count": 880,
+            "sum_probability": 2.096404628047889,
+            "spam_count": 3
+          },
+          {
+            "count": 12,
+            "sum_probability": 1.5545706582116654,
+            "spam_count": 0
+          },
+          {
+            "count": 6,
+            "sum_probability": 1.4568368491753088,
+            "spam_count": 2
+          },
+          {
+            "count": 3,
+            "sum_probability": 0.9919556440373871,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.3573881396803353,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.0997072695255634,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.8962681570817411,
+            "spam_count": 1
+          },
+          {
+            "count": 112,
+            "sum_probability": 111.84885366318157,
+            "spam_count": 112
+          }
+        ]
+      },
+      "calibrated": {
+        "confusion": {
+          "tp": 108,
+          "fp": 0,
+          "tn": 900,
+          "fn": 11
+        },
+        "brier": 0.0088088509225652,
+        "log_loss": 0.04875772245340318,
+        "ece_10": 0.01579558401204742,
+        "bins": [
+          {
+            "count": 878,
+            "sum_probability": 10.855374408987586,
+            "spam_count": 3
+          },
+          {
+            "count": 27,
+            "sum_probability": 3.6968647020219554,
+            "spam_count": 3
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.2085839215623429,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.6583716880563925,
+            "spam_count": 2
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.296920586303821,
+            "spam_count": 3
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 6,
+            "sum_probability": 3.8943357466422848,
+            "spam_count": 6
+          },
+          {
+            "count": 4,
+            "sum_probability": 2.9469926056133073,
+            "spam_count": 4
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.5218421349801785,
+            "spam_count": 3
+          },
+          {
+            "count": 95,
+            "sum_probability": 94.34666016269958,
+            "spam_count": 95
+          }
+        ]
+      }
+    },
+    {
+      "seed": "sensitivity-05",
+      "grouping": {
+        "rows": 5574,
+        "normalized_groups": 5096,
+        "retained_groups": 5096,
+        "conflicting_groups": 0
+      },
+      "splits": [
+        3058,
+        1019,
+        1019
+      ],
+      "spam_by_split": [
+        357,
+        119,
+        119
+      ],
+      "raw": {
+        "confusion": {
+          "tp": 113,
+          "fp": 4,
+          "tn": 896,
+          "fn": 6
+        },
+        "brier": 0.008989472769494085,
+        "log_loss": 0.10012788706826985,
+        "ece_10": 0.008907410579009595,
+        "bins": [
+          {
+            "count": 887,
+            "sum_probability": 1.8852980336683147,
+            "spam_count": 5
+          },
+          {
+            "count": 9,
+            "sum_probability": 1.1645750907062815,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.5680040321520647,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.7060041479052779,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.9216941876599931,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.5001015408585294,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.8375837691815107,
+            "spam_count": 0
+          },
+          {
+            "count": 114,
+            "sum_probability": 113.67599494102599,
+            "spam_count": 113
+          }
+        ]
+      },
+      "calibrated": {
+        "confusion": {
+          "tp": 112,
+          "fp": 1,
+          "tn": 899,
+          "fn": 7
+        },
+        "brier": 0.008832319677265936,
+        "log_loss": 0.05962378646635259,
+        "ece_10": 0.012419866657539594,
+        "bins": [
+          {
+            "count": 869,
+            "sum_probability": 9.071859194858474,
+            "spam_count": 5
+          },
+          {
+            "count": 27,
+            "sum_probability": 3.600469039573678,
+            "spam_count": 0
+          },
+          {
+            "count": 6,
+            "sum_probability": 1.4105441157679488,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.7195193810470035,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.904897705084223,
+            "spam_count": 1
+          },
+          {
+            "count": 5,
+            "sum_probability": 2.672126630321107,
+            "spam_count": 4
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.3371480848560324,
+            "spam_count": 2
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.2652799812080957,
+            "spam_count": 3
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.606593273517719,
+            "spam_count": 3
+          },
+          {
+            "count": 100,
+            "sum_probability": 99.36050193222708,
+            "spam_count": 100
+          }
+        ]
+      }
+    },
+    {
+      "seed": "sensitivity-06",
+      "grouping": {
+        "rows": 5574,
+        "normalized_groups": 5096,
+        "retained_groups": 5096,
+        "conflicting_groups": 0
+      },
+      "splits": [
+        3058,
+        1019,
+        1019
+      ],
+      "spam_by_split": [
+        357,
+        119,
+        119
+      ],
+      "raw": {
+        "confusion": {
+          "tp": 111,
+          "fp": 8,
+          "tn": 892,
+          "fn": 8
+        },
+        "brier": 0.013447299200222853,
+        "log_loss": 0.11690094615758989,
+        "ece_10": 0.014558957396644503,
+        "bins": [
+          {
+            "count": 886,
+            "sum_probability": 2.196685100319534,
+            "spam_count": 8
+          },
+          {
+            "count": 7,
+            "sum_probability": 0.9278343809613159,
+            "spam_count": 0
+          },
+          {
+            "count": 4,
+            "sum_probability": 1.0647028731756387,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.33163828407748647,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.9156723613371394,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 4,
+            "sum_probability": 2.5838440657368458,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.7242572370539863,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.7429581272751742,
+            "spam_count": 1
+          },
+          {
+            "count": 112,
+            "sum_probability": 111.7413553578827,
+            "spam_count": 110
+          }
+        ]
+      },
+      "calibrated": {
+        "confusion": {
+          "tp": 109,
+          "fp": 0,
+          "tn": 900,
+          "fn": 10
+        },
+        "brier": 0.010887065425876061,
+        "log_loss": 0.06591683825215063,
+        "ece_10": 0.009155862890867035,
+        "bins": [
+          {
+            "count": 870,
+            "sum_probability": 8.663559994582949,
+            "spam_count": 8
+          },
+          {
+            "count": 27,
+            "sum_probability": 3.555052008034606,
+            "spam_count": 0
+          },
+          {
+            "count": 5,
+            "sum_probability": 1.260505314563478,
+            "spam_count": 0
+          },
+          {
+            "count": 4,
+            "sum_probability": 1.323143682448891,
+            "spam_count": 1
+          },
+          {
+            "count": 4,
+            "sum_probability": 1.8291528861443362,
+            "spam_count": 1
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.539723455995084,
+            "spam_count": 1
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.6616404691797542,
+            "spam_count": 1
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.2928585928180256,
+            "spam_count": 3
+          },
+          {
+            "count": 4,
+            "sum_probability": 3.363844823626761,
+            "spam_count": 4
+          },
+          {
+            "count": 100,
+            "sum_probability": 99.44352225836113,
+            "spam_count": 100
+          }
+        ]
+      }
+    },
+    {
+      "seed": "sensitivity-07",
+      "grouping": {
+        "rows": 5574,
+        "normalized_groups": 5096,
+        "retained_groups": 5096,
+        "conflicting_groups": 0
+      },
+      "splits": [
+        3058,
+        1019,
+        1019
+      ],
+      "spam_by_split": [
+        357,
+        119,
+        119
+      ],
+      "raw": {
+        "confusion": {
+          "tp": 113,
+          "fp": 7,
+          "tn": 893,
+          "fn": 6
+        },
+        "brier": 0.010174182154201648,
+        "log_loss": 0.12570533600870085,
+        "ece_10": 0.010351568625491187,
+        "bins": [
+          {
+            "count": 888,
+            "sum_probability": 1.8888149381047918,
+            "spam_count": 6
+          },
+          {
+            "count": 7,
+            "sum_probability": 0.8824182051727922,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 0.7644517752123131,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.49713955099719087,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.5818699957435711,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.15039949432036,
+            "spam_count": 1
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 114,
+            "sum_probability": 113.56078434603408,
+            "spam_count": 112
+          }
+        ]
+      },
+      "calibrated": {
+        "confusion": {
+          "tp": 110,
+          "fp": 1,
+          "tn": 899,
+          "fn": 9
+        },
+        "brier": 0.00974696188002897,
+        "log_loss": 0.07169879777896893,
+        "ece_10": 0.00923164355828282,
+        "bins": [
+          {
+            "count": 880,
+            "sum_probability": 7.309058041293919,
+            "spam_count": 6
+          },
+          {
+            "count": 18,
+            "sum_probability": 2.3164571498735094,
+            "spam_count": 0
+          },
+          {
+            "count": 4,
+            "sum_probability": 1.0065673459843605,
+            "spam_count": 0
+          },
+          {
+            "count": 3,
+            "sum_probability": 0.961972409889043,
+            "spam_count": 1
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.363316444792533,
+            "spam_count": 2
+          },
+          {
+            "count": 3,
+            "sum_probability": 1.600549353394332,
+            "spam_count": 3
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.0174536682404023,
+            "spam_count": 2
+          },
+          {
+            "count": 4,
+            "sum_probability": 3.099996303813535,
+            "spam_count": 4
+          },
+          {
+            "count": 8,
+            "sum_probability": 6.824349225853717,
+            "spam_count": 8
+          },
+          {
+            "count": 93,
+            "sum_probability": 92.39230768175884,
+            "spam_count": 93
+          }
+        ]
+      }
+    },
+    {
+      "seed": "sensitivity-08",
+      "grouping": {
+        "rows": 5574,
+        "normalized_groups": 5096,
+        "retained_groups": 5096,
+        "conflicting_groups": 0
+      },
+      "splits": [
+        3058,
+        1019,
+        1019
+      ],
+      "spam_by_split": [
+        357,
+        119,
+        119
+      ],
+      "raw": {
+        "confusion": {
+          "tp": 111,
+          "fp": 7,
+          "tn": 893,
+          "fn": 8
+        },
+        "brier": 0.013170462307244746,
+        "log_loss": 0.12295114718280892,
+        "ece_10": 0.014777356324317616,
+        "bins": [
+          {
+            "count": 887,
+            "sum_probability": 1.3617433717096272,
+            "spam_count": 7
+          },
+          {
+            "count": 6,
+            "sum_probability": 0.9150203677460752,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.2987721187583835,
+            "spam_count": 1
+          },
+          {
+            "count": 5,
+            "sum_probability": 1.732021621207072,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.9329060014389513,
+            "spam_count": 0
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.5207379590442319,
+            "spam_count": 0
+          },
+          {
+            "count": 0,
+            "sum_probability": 0.0,
+            "spam_count": 0
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.518733108482813,
+            "spam_count": 0
+          },
+          {
+            "count": 5,
+            "sum_probability": 4.24539387312467,
+            "spam_count": 2
+          },
+          {
+            "count": 110,
+            "sum_probability": 109.85382865390385,
+            "spam_count": 109
+          }
+        ]
+      },
+      "calibrated": {
+        "confusion": {
+          "tp": 109,
+          "fp": 2,
+          "tn": 898,
+          "fn": 10
+        },
+        "brier": 0.011657329292034488,
+        "log_loss": 0.06965277501800751,
+        "ece_10": 0.007901881062798133,
+        "bins": [
+          {
+            "count": 873,
+            "sum_probability": 8.045119206355638,
+            "spam_count": 7
+          },
+          {
+            "count": 19,
+            "sum_probability": 2.558673776318722,
+            "spam_count": 0
+          },
+          {
+            "count": 8,
+            "sum_probability": 2.036397309795131,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 0.6189605739977566,
+            "spam_count": 0
+          },
+          {
+            "count": 6,
+            "sum_probability": 2.7157665644126334,
+            "spam_count": 2
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.0606910637044553,
+            "spam_count": 1
+          },
+          {
+            "count": 2,
+            "sum_probability": 1.3423067504190347,
+            "spam_count": 2
+          },
+          {
+            "count": 1,
+            "sum_probability": 0.7943834089703534,
+            "spam_count": 1
+          },
+          {
+            "count": 3,
+            "sum_probability": 2.5371127758609244,
+            "spam_count": 3
+          },
+          {
+            "count": 103,
+            "sum_probability": 102.69021124365727,
+            "spam_count": 102
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "log_loss": {
+      "delta_min": -0.05921103354089116,
+      "delta_median": -0.04713837674135651,
+      "delta_max": -0.012557692236132421,
+      "splits_improved": 8
+    },
+    "brier": {
+      "delta_min": -0.002560233774346792,
+      "delta_median": -0.0004454682906941563,
+      "delta_max": 0.0025577371255262778,
+      "splits_improved": 7
+    },
+    "ece_10": {
+      "delta_min": -0.006875475261519484,
+      "delta_median": -0.004414139466583465,
+      "delta_max": 0.010196704312372797,
+      "splits_improved": 6
+    }
+  }
+}

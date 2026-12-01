@@ -1,0 +1,26 @@
+{
+  "project_id": "20261201-88bbedb1-P01",
+  "title": "Theta Ledger",
+  "category": "F",
+  "purpose": "在相同秩存储容量下，量化集合相似度估计的误差、漏检和耗时",
+  "main_user_action": "输入两个整数集合查看估计与真值，或用同一实验方案重算整套种子结果",
+  "core_mechanism": "由两个 bottom-k 恢复并集采样，与多盐 MinHash 在相同 64 位槽预算下作配对比较",
+  "inputs_outputs": "uint64 集合、容量及种子 → 估计、精确 Jaccard、逐次测量、误差汇总、条件漏检率和图表",
+  "technical_form": "Python CLI、NumPy 数值实验和可重算原始 CSV",
+  "keywords": [
+    "Jaccard",
+    "bottom-k",
+    "MinHash",
+    "有限总体",
+    "sketch"
+  ],
+  "project_path": "projects/theta-ledger--88bb--p01",
+  "owner": "/root/p01",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "run": "README.md",
+  "demo": "evidence/comparison.png",
+  "review": "reviews/README.md",
+  "batch_id": "20261201-88bbedb1",
+  "slot": "P01"
+}

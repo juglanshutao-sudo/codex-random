@@ -50,3 +50,15 @@ class Boundaries(unittest.TestCase):
         for text in ("1/0", "2e99999999", "1..2", ""):
             with self.assertRaises(ValueError):
                 convert(F, text, "even")
+
+    def test_infinite_divisor_rule(self):
+        for a in (0, 0x80, 0x3c, 0xbc):
+            for b in (0x7c, 0xfc):
+                for mode in ("even", "zero", "up", "down"):
+                    with self.subTest(a=a, b=b, mode=mode):
+                        cert = calculate(F, "div", a, b, mode)
+                        self.assertEqual(cert["result"]["raw"], (a ^ b) & 0x80)
+                        self.assertEqual(cert.get("reason"), "infinite-divisor")
+                        self.assertIsNone(cert["grid"])
+                        self.assertIsNone(cert["bracket"])
+                        self.assertIsNone(cert["error"])

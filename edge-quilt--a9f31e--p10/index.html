@@ -10,6 +10,7 @@
 <div class="heading"><div><div class="kicker"><i></i> MAP WORKSPACE</div><h1 id="title">Fenland study</h1></div><button id="settings" data-icon="settings" title="Edit map title and dimensions">Map settings</button></div>
 <div class="canvas-panel">
 <div class="toolbar"><div class="seg" aria-label="Map tool"><button id="place" aria-pressed="true" data-icon="pin">Pin tile</button><button id="lift" aria-pressed="false" data-icon="lift">Lift pin</button></div><div class="viewtools"><button id="grid" aria-pressed="false" data-icon="grid">Grid</button><button id="zoom" data-icon="zoom" aria-label="Zoom map">1×</button></div></div>
+<div class="address-bar"><span>Brush <strong id="brush-name"></strong></span><button type="button" id="locate" data-icon="target">Pin by address</button></div>
 <div id="scroll"><div id="mount"><div id="rulerX" class="ruler"></div><div id="rulerY" class="ruler"></div><div id="paper"><div id="drawing"></div><div id="cells" role="group" aria-label="Map cells"></div></div></div></div>
 <div class="chartfoot"><div class="legend"><span><i class="water"></i>Water</span><span><i class="meadow"></i>Meadow</span><span><i class="track"></i>Track</span></div><span id="size"></span></div></div>
 <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
@@ -22,6 +23,14 @@
 <p class="hint" id="hint"></p>
 </aside></main>
 <div id="notice" role="status" aria-live="polite"></div>
+<dialog id="addressDialog" aria-labelledby="address-title"><form id="address-form">
+<div class="dialoghead"><h2 id="address-title">Pin by address</h2><button type="button" class="dismiss" aria-label="Close" data-icon="close"></button></div>
+<div class="dimensions"><label>Column<select id="address-col"></select></label><label>Row<select id="address-row"></select></label></div>
+<div class="address-card"><span id="address-preview"></span><div><strong id="address-mark"></strong><p id="address-state"></p></div></div>
+<label>Tile to pin<select id="address-tile"></select></label>
+<div class="guide"><div id="choice-count"></div><p id="pin-requirements"></p></div>
+<div class="dialogfoot"><button type="button" id="address-lift">Lift pin</button><button type="submit" id="address-pin" class="primary" data-icon="pin">Pin tile</button></div>
+</form></dialog>
 <dialog id="tileDialog"><form id="tileform"><div class="dialoghead"><h2 id="tileheading">Edit tile</h2><button type="button" class="dismiss" aria-label="Close" data-icon="close"></button></div>
 <div id="tile-preview"></div><label>Tile name<input id="tile-name" required maxlength="40"></label><label>Illustration<select id="motif"><option value="reed">Reed bed</option><option value="grove">Tree grove</option><option value="croft">Croft buildings</option><option value="field">Ploughed field</option></select></label><fieldset><legend>Edge assignments</legend><div id="edits"></div></fieldset>
 <div class="dialogfoot"><button type="button" id="delete-tile" class="danger">Delete tile</button><button type="submit" class="primary">Apply tile</button></div></form></dialog>

@@ -1,0 +1,189 @@
+{
+  "format": "invite-ledger/1",
+  "head_conflicts": 0,
+  "events": [
+    {
+      "uid": "critique@studio.example",
+      "recurrence_id": null,
+      "organizer": "mailto:host@studio.example",
+      "sequence": 1,
+      "dtstamp": "20261201T090000Z",
+      "decision": "active",
+      "record_decision": "active",
+      "summary": "Weekly critique",
+      "history": [
+        {
+          "sequence": 1,
+          "dtstamp": "20261201T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Weekly critique",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261209T100000Z",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "RRULE:FREQ=WEEKLY;COUNT=4",
+                "SUMMARY:Weekly critique"
+              ],
+              "sources": [
+                "examples/bundles/series-and-two-moves.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/bundles/series-and-two-moves.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "critique@studio.example",
+      "recurrence_id": {
+        "type": "UTC",
+        "value": "20261216T100000Z"
+      },
+      "organizer": "mailto:host@studio.example",
+      "sequence": 2,
+      "dtstamp": "20261202T090000Z",
+      "decision": "cancelled",
+      "record_decision": "cancelled",
+      "summary": "Critique on hold",
+      "history": [
+        {
+          "sequence": 2,
+          "dtstamp": "20261202T090000Z",
+          "variants": [
+            {
+              "method": "CANCEL",
+              "summary": "Critique on hold",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "STATUS:CANCELLED",
+                "SUMMARY:Critique on hold"
+              ],
+              "sources": [
+                "examples/bundles/cancel-two-occurrences.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/bundles/cancel-two-occurrences.ics",
+                  "vevent": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequence": 1,
+          "dtstamp": "20261201T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Late critique",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261216T113000Z",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "SUMMARY:Late critique"
+              ],
+              "sources": [
+                "examples/bundles/series-and-two-moves.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/bundles/series-and-two-moves.ics",
+                  "vevent": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "critique@studio.example",
+      "recurrence_id": {
+        "type": "UTC",
+        "value": "20261223T100000Z"
+      },
+      "organizer": "mailto:host@studio.example",
+      "sequence": 1,
+      "dtstamp": "20261201T090000Z",
+      "decision": "active",
+      "record_decision": "active",
+      "summary": "Lunchtime critique",
+      "history": [
+        {
+          "sequence": 1,
+          "dtstamp": "20261201T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Lunchtime critique",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261223T123000Z",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "SUMMARY:Lunchtime critique"
+              ],
+              "sources": [
+                "examples/bundles/series-and-two-moves.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/bundles/series-and-two-moves.ics",
+                  "vevent": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "critique@studio.example",
+      "recurrence_id": {
+        "type": "UTC",
+        "value": "20261230T100000Z"
+      },
+      "organizer": "mailto:host@studio.example",
+      "sequence": 2,
+      "dtstamp": "20261202T090000Z",
+      "decision": "cancelled",
+      "record_decision": "cancelled",
+      "summary": "Critique on hold",
+      "history": [
+        {
+          "sequence": 2,
+          "dtstamp": "20261202T090000Z",
+          "variants": [
+            {
+              "method": "CANCEL",
+              "summary": "Critique on hold",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "STATUS:CANCELLED",
+                "SUMMARY:Critique on hold"
+              ],
+              "sources": [
+                "examples/bundles/cancel-two-occurrences.ics"
+              ],
+              "components": [
+                {
+                  "file": "examples/bundles/cancel-two-occurrences.ics",
+                  "vevent": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

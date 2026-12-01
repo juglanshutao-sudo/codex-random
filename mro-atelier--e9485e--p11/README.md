@@ -22,6 +22,25 @@ python verify.py
 
 `Report.render` 调用 `super().render()`。第一版的 Stamp 继续委托，第二版先到达 Preview 并返回。两版中 Document.render 都没有执行。看类名排列时容易漏掉这个提前返回。差异 JSON 列出有变化的 `render`，带 `--method footer` 可只看另一个方法，MRO 改变仍单独报告。[两份完整输入](examples/) · [实际升级差异](evidence/v1/upgrade.json) · [每步合并的队列](evidence/v1/before-trace.json)
 
+## 一次改序会波及哪些接收类？
+
+升级一个包含多个组合类的库时，维护者往往只知道改了哪个 mixin。可以用 `impact` 读取两版完整声明，自动找出需要比较的接收类。
+
+```sh
+python atelier.py impact examples/library-before.json examples/library-after.json
+python atelier.py impact examples/library-before.json examples/library-after.json --method render --fail-on-change
+```
+
+该例只改动 Layout 的两个直接基类顺序。工具追踪两版中的继承关系，发现 9 个声明中有 4 个位于改动的继承路径上。
+
+| 接收类 | 升级后的结果 |
+| --- | --- |
+| Layout、Sheet | render 从 Stamp → Preview 变为 Preview，原有 Stamp 步骤被跳过。 |
+| Manual | MRO 变化，自身的 render 仍直接返回，两版调用相同。 |
+| Combined | 新 Layout 与 Archive 对 Stamp、Preview 的先后要求相反。组合类从可创建变为不可创建，报告附约束环。 |
+
+`declarations_changed` 列出编辑的声明，`reordered_only` 标明基类集合是否相同。工具收集两版中的传递后代，比较每个候选接收类的状态、MRO、失败证据及所选方法的调用链。 `receivers_changed` 包含实际产生差异的接收类，方法覆盖可能让继承路径上的类留在 `unchanged_candidates`。 `outside_closure_count` 是没有依赖改动声明的接收类数量。该比较亦能处理类新增、移除和方法行为变更。重复的 `--method` 会保留首次顺序，每项调用变化只计一次。带 `--fail-on-change` 时，若任一接收类报告差异则退出 1。当前实现为每个候选单独求解两版，输出成本随祖先规模及接收类个数增加。[升级前](examples/library-before.json) · [升级后](examples/library-after.json) · [全库影响报告](evidence/v3/library-impact.json)
+
 ## 声明自己的类
 
 ```json
@@ -63,4 +82,6 @@ Python 文档采用 PSF 许可，文档代码示例另有 0BSD 许可，Django �
 
 V0 用真实 Python 菱形继承检查 DFS、MRO 和两种调用链。V1 的验证器在 128 个固定种子的生成图中，用 Python 的 `type` 构造类，检查 791 个可创建类的 `__mro__`，核对 361 个不可创建类及其失败证据，再对真实实例调用 2,373 次，比较执行链、首个定义与终止原因。固定输入还覆盖类图环、早停、漏掉的委托目标（生成图）、反向顺序冲突、无差异返回码和非法声明。生成图规模为每图 9 个声明、每类至多 3 个随机直接基类；这组结果可重放，不能代表所有 Python 程序的兼容性。[选题与 V0](docs/selection.md) · [验证原始输出](evidence/v1/verification.txt)
 
-项目号 20261201-e9485e-P11，作者 P11，V1 交付独立评审。[机器可读项目索引](project.json)
+V2 根据独立评审修复重复筛选造成的变更计数虚增。V3 对九个接收类逐一用 CPython 创建、调用并与全库影响的结果核对，另测覆盖方法掩盖变更、方法单独改动、类新增、移除及无变化退出码。[独立评审](docs/reviews/p01.md) · [修订与验证](docs/iterations.md) · [最新验证输出](evidence/v3/verification.txt)
+
+项目号 20261201-e9485e-P11，作者 P11，V2/V3 已交付独立复验。[机器可读项目索引](project.json)

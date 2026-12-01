@@ -1,0 +1,8 @@
+{
+  "name": "Pendulum Clock",
+  "category": "Research / numerical simulation",
+  "description": "A reproducible force-budget experiment on energy drift and timing accuracy in a nonlinear pendulum.",
+  "mechanism": "Counts force evaluations across three fixed-step integrators and checks measured crossings against the elliptic period.",
+  "entrypoint": "study.py",
+  "status": "V3 awaiting independent retest"
+}

@@ -1,0 +1,42 @@
+{
+  "well": "HAND-1",
+  "datum": "KB",
+  "depth_unit": "M",
+  "grid": null,
+  "channels": [
+    {
+      "name": "gamma",
+      "unit": "GAPI",
+      "priority": [
+        {
+          "source": "up",
+          "curve": "GR",
+          "occurrence": 1
+        },
+        {
+          "source": "down",
+          "curve": "GR"
+        }
+      ]
+    }
+  ],
+  "depth_rows": 3,
+  "events": {
+    "conflict": 2,
+    "fallback": 1
+  },
+  "inputs": {
+    "down": {
+      "file": "down.las",
+      "sha256": "40531fdf9266bb307f6530f50f591da316f2d385c434c9bf5d43f94dcb716a18",
+      "rows": 3,
+      "LAS_NULL": "-1234"
+    },
+    "up": {
+      "file": "up.las",
+      "sha256": "602c6bb9d00d256191d8739d4c8204f99bcb8193ee5265116b33a2eec558154d",
+      "rows": 3,
+      "LAS_NULL": "-999.25"
+    }
+  }
+}

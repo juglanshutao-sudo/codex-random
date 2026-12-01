@@ -1,0 +1,251 @@
+{
+  "hypothesis": "supported",
+  "tests": [
+    {
+      "profile": "A",
+      "comparator": "strict",
+      "delta": "6043/9240",
+      "threshold": "1/10",
+      "passed": true
+    },
+    {
+      "profile": "A",
+      "comparator": "random",
+      "delta": "3833/13860",
+      "threshold": "1/50",
+      "passed": true
+    },
+    {
+      "profile": "C",
+      "comparator": "strict",
+      "delta": "1487/1540",
+      "threshold": "1/10",
+      "passed": true
+    },
+    {
+      "profile": "C",
+      "comparator": "random",
+      "delta": "2293/6930",
+      "threshold": "1/50",
+      "passed": true
+    }
+  ],
+  "simulations": [
+    {
+      "profile": "A",
+      "order": "uniform",
+      "policy": "strict",
+      "successes": 2458,
+      "absolute_error": 0.006406060606060606,
+      "alert": false
+    },
+    {
+      "profile": "A",
+      "order": "uniform",
+      "policy": "weak",
+      "successes": 8888,
+      "absolute_error": 0.004598268398268398,
+      "alert": false
+    },
+    {
+      "profile": "A",
+      "order": "uniform",
+      "policy": "random",
+      "successes": 6132,
+      "absolute_error": 0.003647041847041847,
+      "alert": false
+    },
+    {
+      "profile": "A",
+      "order": "high_early",
+      "policy": "strict",
+      "successes": 860,
+      "absolute_error": 0.001199054651828265,
+      "alert": false
+    },
+    {
+      "profile": "A",
+      "order": "high_early",
+      "policy": "weak",
+      "successes": 9020,
+      "absolute_error": 0.000717561393114594,
+      "alert": false
+    },
+    {
+      "profile": "A",
+      "order": "high_early",
+      "policy": "random",
+      "successes": 4946,
+      "absolute_error": 0.0009081994589924835,
+      "alert": false
+    },
+    {
+      "profile": "A",
+      "order": "low_early",
+      "policy": "strict",
+      "successes": 4909,
+      "absolute_error": 0.003946880807979206,
+      "alert": false
+    },
+    {
+      "profile": "A",
+      "order": "low_early",
+      "policy": "weak",
+      "successes": 6577,
+      "absolute_error": 0.0002560940000006181,
+      "alert": false
+    },
+    {
+      "profile": "A",
+      "order": "low_early",
+      "policy": "random",
+      "successes": 6233,
+      "absolute_error": 0.002445388613308037,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "uniform",
+      "policy": "strict",
+      "successes": 4989,
+      "absolute_error": 0.0069808080808080805,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "uniform",
+      "policy": "weak",
+      "successes": 2986,
+      "absolute_error": 0.0013777777777777777,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "uniform",
+      "policy": "random",
+      "successes": 3969,
+      "absolute_error": 0.0013853294853294854,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "high_early",
+      "policy": "strict",
+      "successes": 3462,
+      "absolute_error": 0.0014495382842132068,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "high_early",
+      "policy": "weak",
+      "successes": 2469,
+      "absolute_error": 0.008158195527014633,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "high_early",
+      "policy": "random",
+      "successes": 2974,
+      "absolute_error": 0.004235303244104659,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "low_early",
+      "policy": "strict",
+      "successes": 4640,
+      "absolute_error": 0.0019208711268619595,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "low_early",
+      "policy": "weak",
+      "successes": 1949,
+      "absolute_error": 0.0030892196000264134,
+      "alert": false
+    },
+    {
+      "profile": "B",
+      "order": "low_early",
+      "policy": "random",
+      "successes": 3324,
+      "absolute_error": 0.00016186385732200312,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "uniform",
+      "policy": "strict",
+      "successes": 310,
+      "absolute_error": 0.000696969696969697,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "uniform",
+      "policy": "weak",
+      "successes": 9953,
+      "absolute_error": 0.0005874458874458874,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "uniform",
+      "policy": "random",
+      "successes": 6651,
+      "absolute_error": 9.278499278499279e-05,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "high_early",
+      "policy": "strict",
+      "successes": 59,
+      "absolute_error": 0.0009032549322389771,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "high_early",
+      "policy": "weak",
+      "successes": 9998,
+      "absolute_error": 0.00033184365453415687,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "high_early",
+      "policy": "random",
+      "successes": 5845,
+      "absolute_error": 0.005668794906988703,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "low_early",
+      "policy": "strict",
+      "successes": 1695,
+      "absolute_error": 0.005580878873448533,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "low_early",
+      "policy": "weak",
+      "successes": 9531,
+      "absolute_error": 0.0015756987078968502,
+      "alert": false
+    },
+    {
+      "profile": "C",
+      "order": "low_early",
+      "policy": "random",
+      "successes": 7688,
+      "absolute_error": 0.005000468537310642,
+      "alert": false
+    }
+  ]
+}

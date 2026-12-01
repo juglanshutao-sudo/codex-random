@@ -1,0 +1,50 @@
+[
+  {
+    "index": 0,
+    "kind": "PRIMARY",
+    "name": "PRIMARY",
+    "axes": [],
+    "bitpix": 8,
+    "header_byte": 0,
+    "data_byte": 5760,
+    "data_bytes": 0,
+    "unit": "",
+    "bscale": "1",
+    "bzero": "0",
+    "blank": null
+  },
+  {
+    "index": 1,
+    "kind": "BINTABLE",
+    "name": "LIGHTCURVE",
+    "axes": [
+      100,
+      476
+    ],
+    "bitpix": 8,
+    "header_byte": 5760,
+    "data_byte": 20160,
+    "data_bytes": 47600,
+    "unit": "",
+    "bscale": "1",
+    "bzero": "0",
+    "blank": null
+  },
+  {
+    "index": 2,
+    "kind": "IMAGE",
+    "name": "APERTURE",
+    "axes": [
+      10,
+      7
+    ],
+    "bitpix": 32,
+    "header_byte": 69120,
+    "data_byte": 74880,
+    "data_bytes": 280,
+    "unit": "",
+    "bscale": "1",
+    "bzero": "0",
+    "blank": null
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "format": "clause-court/1",
+  "sha256": "84964503929e75c72675b37a61ab6de799aff97887496cc77b4b4baedb594dd1",
+  "status": "UNSAT",
+  "core": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "witnesses": [
+    {
+      "removed": 1,
+      "model": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "removed": 2,
+      "model": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "removed": 3,
+      "model": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "removed": 4,
+      "model": [
+        true,
+        true,
+        true,
+        false
+      ]
+    }
+  ]
+}

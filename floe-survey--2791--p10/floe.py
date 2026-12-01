@@ -124,18 +124,31 @@ def replay(lake, route):
     return states
 
 
-def endings(lake):
+def endings(lake, state=None):
     def visit(state):
         if state.status != "field":
             yield state
         else:
             for dest in moves(lake,state):
                 yield from visit(step(lake,state,dest))
-    yield from visit(start(lake))
+    yield from visit(start(lake) if state is None else state)
 
 
 def solve(lake):
     return max((s for s in endings(lake) if s.status == "landed"), key=lambda s:s.score)
+
+
+def alternatives(lake, state):
+    """For each legal next step, certify the best banked return and a witness."""
+    options = []
+    for dest in moves(lake, state):
+        after = step(lake, state, dest)
+        returns = (end for end in endings(lake, after) if end.status == "landed")
+        best = max(returns, key=lambda end: end.score, default=None)
+        options.append(dict(destination=dest, food=after.food,
+                            best_score=best.score if best else None,
+                            witness=best.route if best else None))
+    return options
 
 
 def draw(lake, state):
@@ -166,12 +179,12 @@ def report(state):
 def cli(argv=None):
     parser = argparse.ArgumentParser(description="冰湖测线 FL1 · 可打印单人策略游戏")
     modes = parser.add_subparsers(dest="mode",required=True)
-    for mode, helptext in [('play','互动走棋或续走'),('replay','逐步核算纸上记录'),('solve','显示基础证书与最优路线')]:
+    for mode, helptext in [('play','互动走棋或续走'),('replay','逐步核算纸上记录'),('solve','显示基础证书与最优路线'),('debrief','比较当前岔口各条路的可回营最高分')]:
         sub = modes.add_parser(mode,help=helptext)
         sub.add_argument('seed', type=int,help='0..4294967295')
         if mode == 'play':
             sub.add_argument('route',nargs='?', default=CAMP)
-        if mode == 'replay':
+        if mode in ('replay', 'debrief'):
             sub.add_argument('route')
     args=parser.parse_args(argv)
     try:
@@ -181,6 +194,15 @@ def cli(argv=None):
             print("穷举最高"); report(solve(lake))
             return
         states=replay(lake,args.route.upper())
+        if args.mode=='debrief':
+            choices = alternatives(lake, states[-1])
+            if not choices:
+                report(states[-1])
+            for choice in choices:
+                outcome = ('无法带足样本回营' if choice['witness'] is None else
+                           f"最高 {choice['best_score']} 分，见证 {choice['witness']}")
+                print(f"去 {choice['destination']}，走后余粮 {choice['food']}：{outcome}")
+            return
         if args.mode=='replay':
             for s in states:
                 report(s)

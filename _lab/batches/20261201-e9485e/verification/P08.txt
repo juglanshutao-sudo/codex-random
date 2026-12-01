@@ -1,0 +1,9 @@
+P08 · reed-map--e9485e--p08
+Reviewed code d4f5806a8c80cee8ab1b2888e490421960f9d1f6
+git archive of this project only, fresh temporary directory.
+$ python -B verify.py
+All 16,256 playable MIDI key/velocity combinations checked against SFZ. 1,905 in instrument range.
+Portable bundle, byte-identical root, +2 pitch preview, stereo 24-bit, edit/repair,
+truncated/missing audio, note-on 0 rejection and existing-destination checks passed.
+
+Exit 0

@@ -1,0 +1,42 @@
+[
+  {
+    "probes": 1,
+    "truth_us": 7,
+    "interval": [
+      -23,
+      37
+    ],
+    "width_us": 60,
+    "covered": true,
+    "estimate_us": {
+      "intersection": "7",
+      "minimum_rtt": "7",
+      "median_midpoint": "7"
+    },
+    "absolute_error_us": {
+      "intersection": "0",
+      "minimum_rtt": "0",
+      "median_midpoint": "0"
+    }
+  },
+  {
+    "probes": 32,
+    "truth_us": 7,
+    "interval": [
+      -23,
+      7
+    ],
+    "width_us": 30,
+    "covered": true,
+    "estimate_us": {
+      "intersection": "-8",
+      "minimum_rtt": "7",
+      "median_midpoint": "-43"
+    },
+    "absolute_error_us": {
+      "intersection": "15",
+      "minimum_rtt": "0",
+      "median_midpoint": "50"
+    }
+  }
+]

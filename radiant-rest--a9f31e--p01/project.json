@@ -12,8 +12,26 @@
   "claim_sequence": 193,
   "title": "辐射冷却时间 · Radiant Rest",
   "owner_task": "/root/p01",
-  "status": "审查中",
-  "version": "V1",
+  "status": "完成",
+  "version": "V3",
   "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
-  "v1_commit": "e69cefc55ebabfce78d9baf887e8b32f76bbd38c"
+  "v1_commit": "e69cefc55ebabfce78d9baf887e8b32f76bbd38c",
+  "research": true,
+  "demand": false,
+  "release_candidate": "70f392c14ef265be29d043d7b0ea203a3b7f1289",
+  "run": "python radiant.py study --out reproduced",
+  "demo": "evidence/midpoint.png",
+  "iteration_record": "ITERATIONS.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p05",
+    "/root/p06",
+    "/root/p11"
+  ],
+  "verified_files": {
+    "radiant.py": "4024c9247fb499d7c5d539ab42f45e00e8575eb86c7db3755ab9e455bd9604c6",
+    "evidence/midpoint.csv": "4d4a3c35443682251426ae937d055251081db572ddb3aa5340b7296b03a90148",
+    "evidence/midpoint-summary.json": "db37f44a45a2bacd130dee0773cdc2e349becda12af9917af96799c9af0006f8"
+  },
+  "experiment": "STUDY.md"
 }

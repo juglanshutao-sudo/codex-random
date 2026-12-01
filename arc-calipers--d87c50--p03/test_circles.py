@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from circles import distances, fit_circles
+from sensitivity import curvature_residual, from_line
 
 
 class CircleTests(unittest.TestCase):
@@ -12,6 +13,24 @@ class CircleTests(unittest.TestCase):
             self.assertEqual(fit.status, "ok")
             np.testing.assert_allclose([fit.x, fit.y, fit.radius], [3, -2, 5], atol=1e-12)
             self.assertLess(fit.rms, 1e-12)
+
+    def test_extreme_coordinate_scales(self):
+        angles = np.linspace(0., 2*np.pi, 300, endpoint=False)
+        points = np.column_stack([np.cos(angles), np.sin(angles)])
+        for scale in [1., 1e306, 1e-306]:
+            for f in fit_circles(points * scale):
+                self.assertEqual(f.status, "ok")
+                self.assertAlmostEqual(f.radius / scale, 1., places=10)
+                self.assertAlmostEqual(f.line_rms / scale, 2**-.5, places=10)
+
+    def test_line_competition_and_condition(self):
+        points = np.loadtxt("evidence/worst_finite_points.csv", delimiter=",", skiprows=1)
+        f = fit_circles(points)[1]
+        self.assertEqual(f.status, "ok")
+        self.assertIn("weak_radius", f.diagnostics)
+        self.assertIn("line_competitive", f.diagnostics)
+        self.assertLessEqual(f.line_rms, f.rms)
+        self.assertGreater(f.radius, 1e3)
 
     def test_collinear_and_repeated(self):
         for cloud in [[[1, 1], [2, 3], [3, 5]], [[3, 5]] * 5]:
@@ -34,6 +53,24 @@ class CircleTests(unittest.TestCase):
         d = 1e-6 * np.eye(2)
         numeric = np.stack([(residual(c+v)-residual(c-v))/2e-6 for v in d], axis=1)
         np.testing.assert_allclose(u-u.mean(axis=0), numeric, atol=4e-10)
+
+    def test_output_outside_float_range(self):
+        huge_arc = [[0, 0], [1e308, 1e306], [1.5e308, 3e306]]
+        for f in fit_circles(huge_arc):
+            self.assertEqual(f.status, "outside_float_range")
+
+    def test_signed_curvature_chart(self):
+        points = np.array([[1., 2.], [-2., .5], [.6, 1.5]])
+        normal = np.array([np.cos(.3), np.sin(.3)])
+        for k in [-.4, .6]:
+            residual = curvature_residual([.3, .25, k], points)
+            center = (.25 + 1/k) * normal
+            direct = np.sign(k) * (np.linalg.norm(points - center, axis=1) - abs(1/k))
+            np.testing.assert_allclose(residual, direct, atol=1e-13)
+        np.testing.assert_allclose(curvature_residual([.3, .25, 0.], points), .25 - points @ normal)
+        arc = np.linspace(-.6, .6, 20)
+        fit = from_line(7 * np.column_stack((np.cos(arc),np.sin(arc))))
+        self.assertAlmostEqual(fit["curvature_fit_radius"], 7., places=9)
 
     def test_invalid(self):
         for cloud in [[], [[1, 2]], [[1., 2.], [3., 5.], [1, np.nan]]]:

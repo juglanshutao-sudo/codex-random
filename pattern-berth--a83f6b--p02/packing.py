@@ -104,7 +104,9 @@ def predicted_cost(small, large, rate):
 
 
 def audit(history, stream, frames):
-    """Rebuild both bin ledgers from placements and check the endpoint certificates."""
+    """Independently choose each bin by scanning old loads, then check the trace."""
+    rate = reserve_rate(history)
+    reserve_pools = []
     ledgers = {"best": [], "reserve": []}
     small = large = 0
     for i, (item, frame) in enumerate(zip(stream, frames, strict=True), 1):
@@ -112,7 +114,21 @@ def audit(history, stream, frames):
             raise ValueError(f"misidentified arrival at step {i}")
         small += item == 4
         large += item == 6
+        # Infer the pool from the cumulative integer quota instead of replaying credits.
+        mixed = item == 6 or (small * rate.numerator // rate.denominator >
+                              (small - 1) * rate.numerator // rate.denominator)
         for name, loads in ledgers.items():
+            if name == "best":
+                fits = ((10 - load - item, j) for j, load in enumerate(loads) if load + item <= 10)
+                expected = min(fits, default=(0, len(loads)))[1]
+            else:
+                partner_load = 10 - item if mixed else 4
+                expected = next((j for j, load in enumerate(loads)
+                                 if load == partner_load and reserve_pools[j] == mixed), len(loads))
+                if expected == len(loads):
+                    reserve_pools.append(mixed)
+            if getattr(frame, name + "_bin") != expected + 1:
+                raise ValueError(f"wrong {name} policy placement at step {i}: expected bin {expected + 1}")
             index = getattr(frame, name + "_bin") - 1
             if index == len(loads):
                 loads.append(0)
@@ -127,6 +143,6 @@ def audit(history, stream, frames):
     optimum = offline_optimum(small, large)
     if min(map(len, ledgers.values())) < optimum:
         raise ValueError("packing claims to beat the certified lower bound")
-    if len(ledgers["reserve"]) != predicted_cost(small, large, reserve_rate(history)):
+    if len(ledgers["reserve"]) != predicted_cost(small, large, rate):
         raise ValueError("reservation trace disagrees with independent pattern count")
     return optimum

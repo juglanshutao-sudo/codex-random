@@ -1,0 +1,26 @@
+{
+  "fcfs": {
+    "mean_flow": 9.016450391141525,
+    "p95_flow": 25.12809992002215,
+    "max_slowdown": 744.676240245582,
+    "long_wait_share": 0.2727272727272727,
+    "long_delayed": 12,
+    "long_count": 44
+  },
+  "oracle": {
+    "mean_flow": 4.3978913068078915,
+    "p95_flow": 18.12108629816754,
+    "max_slowdown": 175.850461879596,
+    "long_wait_share": 0.3181818181818182,
+    "long_delayed": 14,
+    "long_count": 44
+  },
+  "predicted": {
+    "mean_flow": 5.9755254106003175,
+    "p95_flow": 23.992268639971996,
+    "max_slowdown": 139.82868384708556,
+    "long_wait_share": 0.25,
+    "long_delayed": 11,
+    "long_count": 44
+  }
+}

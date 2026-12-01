@@ -1,0 +1,17 @@
+test_metadata_bounds_contains_high_latitude_arc (test_integrity.ExportIntegrity.test_metadata_bounds_contains_high_latitude_arc) ... ok
+test_repeat_export_distinguishes_preserved_waypoints (test_integrity.ExportIntegrity.test_repeat_export_distinguishes_preserved_waypoints) ... ok
+test_antimeridian_midpoint_short_arc (test_stations.CLI.test_antimeridian_midpoint_short_arc) ... ok
+test_antipode_gives_source_location (test_stations.CLI.test_antipode_gives_source_location) ... ok
+test_bent_path_with_repeats_and_vertex_hit (test_stations.CLI.test_bent_path_with_repeats_and_vertex_hit) ... ok
+test_cumulative_does_not_bridge_and_resets_new_track (test_stations.CLI.test_cumulative_does_not_bridge_and_resets_new_track) ... ok
+test_existing_directory_kept (test_stations.CLI.test_existing_directory_kept) ... ok
+test_high_latitude_great_circle (test_stations.CLI.test_high_latitude_great_circle) ... ok
+test_real_track_preserved_and_csv_agrees_with_gpx (test_stations.CLI.test_real_track_preserved_and_csv_agrees_with_gpx) ... ok
+test_reject_invalid_coordinate (test_stations.CLI.test_reject_invalid_coordinate) ... ok
+test_segment_mode_resets_grid (test_stations.CLI.test_segment_mode_resets_grid) ... ok
+test_zero_length_and_singleton (test_stations.CLI.test_zero_length_and_singleton) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.767s
+
+OK

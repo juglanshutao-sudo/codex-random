@@ -1,0 +1,123 @@
+{
+  "root": "dock.ldr",
+  "total": 6,
+  "parts": [
+    {
+      "part": "3004.dat",
+      "color": "1",
+      "required": 2,
+      "on_hand": 1,
+      "to_buy": 1
+    },
+    {
+      "part": "3004.dat",
+      "color": "4",
+      "required": 2,
+      "on_hand": 3,
+      "to_buy": 0
+    },
+    {
+      "part": "3020.dat",
+      "color": "15",
+      "required": 2,
+      "on_hand": 2,
+      "to_buy": 0
+    }
+  ],
+  "assemblies": [
+    {
+      "model": "foot.ldr",
+      "color": "1",
+      "instances": 2
+    },
+    {
+      "model": "foot.ldr",
+      "color": "4",
+      "instances": 2
+    },
+    {
+      "model": "stand.ldr",
+      "color": "1",
+      "instances": 1
+    },
+    {
+      "model": "stand.ldr",
+      "color": "4",
+      "instances": 1
+    }
+  ],
+  "occurrences": [
+    {
+      "part": "3004.dat",
+      "color": "4",
+      "path": [
+        [
+          "dock.ldr",
+          3
+        ],
+        [
+          "stand.ldr",
+          6
+        ],
+        [
+          "foot.ldr",
+          10
+        ]
+      ]
+    },
+    {
+      "part": "3004.dat",
+      "color": "4",
+      "path": [
+        [
+          "dock.ldr",
+          3
+        ],
+        [
+          "stand.ldr",
+          7
+        ],
+        [
+          "foot.ldr",
+          10
+        ]
+      ]
+    },
+    {
+      "part": "3004.dat",
+      "color": "1",
+      "path": [
+        [
+          "dock.ldr",
+          4
+        ],
+        [
+          "stand.ldr",
+          6
+        ],
+        [
+          "foot.ldr",
+          10
+        ]
+      ]
+    },
+    {
+      "part": "3004.dat",
+      "color": "1",
+      "path": [
+        [
+          "dock.ldr",
+          4
+        ],
+        [
+          "stand.ldr",
+          7
+        ],
+        [
+          "foot.ldr",
+          10
+        ]
+      ]
+    }
+  ]
+}

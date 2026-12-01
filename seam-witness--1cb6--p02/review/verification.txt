@@ -1,0 +1,17 @@
+Code commit 0772cf36f035b32fc3bd9f28e27b9de0c39f2e29
+Project seam-witness--1cb6--p02
+Fresh git archive, Linux x86_64
+$ python -B -m unittest -v
+test_trace_and_tampering (test_audit.AuditTests.test_trace_and_tampering) ... ok
+test_against_exhaustive_oracle (test_seam.SeamChecks.test_against_exhaustive_oracle) ... ok
+test_rebuild_and_cardinality (test_seam.SeamChecks.test_rebuild_and_cardinality) ... ok
+test_witness (test_seam.SeamChecks.test_witness) ... ok
+test_original_witness_is_first_flat_translation (test_sensitivity.StrokeControlChecks.test_original_witness_is_first_flat_translation) ... ok
+test_strict_optimum_geometry (test_sensitivity.StrokeControlChecks.test_strict_optimum_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.344s
+
+OK
+
+Exit code 0

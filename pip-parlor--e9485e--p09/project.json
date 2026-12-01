@@ -25,5 +25,13 @@
     "evidence/v3/example-19.csv",
     "evidence/v3/browser-run.txt"
   ],
-  "status": "review_pending"
+  "status": "研发与独立评审通过",
+  "version": "V3",
+  "reviewed_code_commit": "927562cd39289d81b17e52bd2ab144f580dca377",
+  "core_mechanism": "按种子产生骰序，选择三列之一，自列平方倍分、对位同值清除、满盘结算；电脑枚举六种回击点数，棋谱按步重放。",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p16.md"
+  ],
+  "demo": "evidence/ui/desktop-opening.png"
 }

@@ -127,10 +127,25 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("run", help="replay all preregistered conditions").add_argument("directory", type=Path)
     sub.add_parser("inspect", help="calculate exact offset bounds in microseconds").add_argument("csv", type=Path)
+    compare = sub.add_parser("compare", help="compare the first probe and full trace against known truth")
+    compare.add_argument("csv", type=Path)
+    compare.add_argument("--truth-us", type=int, required=True)
     args = parser.parse_args()
     try:
         if args.command == "run":
             result = run(args.directory)
+        elif args.command == "compare":
+            rows = read_trace(args.csv)
+            result = []
+            for n in sorted({1, len(rows)}):
+                point = estimate(rows[:n])
+                result.append(dict(probes=n, truth_us=args.truth_us,
+                                   interval=[point.lower, point.upper],
+                                   width_us=point.upper-point.lower,
+                                   covered=point.lower <= args.truth_us <= point.upper,
+                                   estimate_us={m: str(getattr(point, m)) for m in METHODS},
+                                   absolute_error_us={m: str(abs(getattr(point, m)-args.truth_us))
+                                                      for m in METHODS}))
         else:
             # Exact rational strings also preserve fractional offsets at large clock origins.
             result = {k: str(v) for k,v in asdict(estimate(read_trace(args.csv))).items()}

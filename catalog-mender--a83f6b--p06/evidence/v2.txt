@@ -1,0 +1,26 @@
+normal start
+python3 return 0 /tmp/catalog-check-8egycwgq/next.po: 1 matched, 0 new, 0 newly archived
+msgfmt return 0 
+python3 return 0 {
+  "schema_version": 1,
+  "summary": {
+    "active": 1,
+    "ready": 1,
+    "blocked": 0,
+    "obsolete": 0
+  },
+  "items": []
+}
+python3 return 0 /tmp/catalog-check-8egycwgq/again.po: 1 matched, 0 new, 0 newly archived
+plural runtime Bobinas byte-stable reopen
+changed plural source
+python3 return 0 /tmp/catalog-check-8egycwgq/next.po: 0 matched, 1 new, 1 newly archived
+msgfmt return 0 
+fuzzy + previous source + new reference
+python3 return 0 /tmp/catalog-check-8egycwgq/next.po: 1 matched, 0 new, 0 newly archived
+msgfmt return 0 
+shipped example
+python3 return 0 /tmp/catalog-check-8egycwgq/example.po: 4 matched, 2 new, 2 newly archived
+msgfmt return 0 
+malformed input
+python3 return 2 catalog-mender: $TMP/es.po:8: expected one double-quoted PO string

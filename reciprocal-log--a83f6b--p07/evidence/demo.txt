@@ -1,0 +1,33 @@
+CQ-WW-CW   |   3 submitted logs   |   12 source rows   |   ±3 min UTC
+Rows: ambiguous 3, confirmed 4, exchange-mismatch 2, no-reciprocal 1, no-submission 1, unpaired-competing 1
+AA1TST minus BB2TST,CC3TST: +2 min; check relative clocks
+A.log:4  AA1TST → BB2TST  2025-11-30 0001Z  20m CW  599/5 / 599/4  confirmed
+    peer rows B.log:4  (local − peer minutes: +2)
+A.log:5  AA1TST → CC3TST  2025-11-30 0012Z  40m CW  579/5 / 599/14  exchange-mismatch
+    peer rows C.log:4  (local − peer minutes: +2)
+    A.log:5 sent report 579; C.log:4 copied 599 | A.log:5 sent zone 5; C.log:4 copied 6
+A.log:6  AA1TST → DD4TST  2025-11-30 0015Z  10m CW  599/5 / 599/32  no-submission
+    no log submitted for DD4TST
+A.log:7  AA1TST → BB2TST  2025-11-30 0050Z  15m CW  599/5 / 599/4  no-reciprocal
+    no reversed row within window on this band/mode
+B.log:4  BB2TST → AA1TST  2025-11-29 2359Z  20m CW  599/4 / 599/5  confirmed
+    peer rows A.log:4  (local − peer minutes: -2)
+B.log:5  BB2TST → CC3TST  2025-11-30 0100Z  80m CW  599/4 / 599/14  ambiguous [repeat-on-band, may remain unmatched]
+    peer rows C.log:5  (local − peer minutes: +0)
+    multiple equally optimal assignments
+B.log:6  BB2TST → CC3TST  2025-11-30 0100Z  80m CW  599/4 / 599/14  ambiguous [repeat-on-band, may remain unmatched]
+    peer rows C.log:5  (local − peer minutes: +0)
+    multiple equally optimal assignments
+B.log:7  BB2TST → CC3TST  2025-11-30 0200Z  10m CW  599/4 / 599/14  unpaired-competing [repeat-on-band]
+    peer rows C.log:6  (local − peer minutes: -2)
+    no partner in any optimum
+B.log:8  BB2TST → CC3TST  2025-11-30 0202Z  10m CW  599/4 / 599/14  confirmed [repeat-on-band]
+    peer rows C.log:6  (local − peer minutes: +0)
+C.log:4  CC3TST → AA1TST  2025-11-30 0010Z  40m CW  599/14 / 599/6  exchange-mismatch
+    peer rows A.log:5  (local − peer minutes: -2)
+    A.log:5 sent report 579; C.log:4 copied 599 | A.log:5 sent zone 5; C.log:4 copied 6
+C.log:5  CC3TST → BB2TST  2025-11-30 0100Z  80m CW  599/14 / 599/4  ambiguous
+    peer rows B.log:5 B.log:6  (local − peer minutes: +0 +0)
+    multiple equally optimal assignments
+C.log:6  CC3TST → BB2TST  2025-11-30 0202Z  10m CW  599/14 / 599/4  confirmed [X-QSO]
+    peer rows B.log:8  (local − peer minutes: +0)
