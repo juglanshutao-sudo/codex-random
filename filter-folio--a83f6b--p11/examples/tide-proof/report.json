@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "dimensions": [
+    600,
+    360
+  ],
+  "unique_pairs": 9442,
+  "profile": {
+    "version": 1,
+    "profile_source": "Simulated / leaky",
+    "matrix": [
+      [
+        0.92,
+        0.065,
+        0.015
+      ],
+      [
+        0.06,
+        0.68,
+        0.26
+      ]
+    ],
+    "rgb_low": [
+      0,
+      0,
+      0
+    ],
+    "rgb_high": [
+      255,
+      255,
+      255
+    ]
+  },
+  "units": "normalized linear light, predicted minus target",
+  "heatmap": "aqua negative, charcoal zero, coral positive; saturation at abs(error) >= 0.15",
+  "views": {
+    "red": {
+      "mae": 0.0023982763977379667,
+      "rmse": 0.006603720489976842,
+      "max_abs": 0.07197680701461501,
+      "fraction_over_002": 0.024953703703703704
+    },
+    "cyan": {
+      "mae": 0.001499514279746105,
+      "rmse": 0.0032964578300003753,
+      "max_abs": 0.05999999999999994,
+      "fraction_over_002": 0.006356481481481482
+    }
+  }
+}
