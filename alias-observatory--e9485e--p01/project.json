@@ -17,7 +17,7 @@
   "run": "python plan.py examples/history.csv --slots examples/night1.csv --frequencies .22 .78",
   "verify": "python verify.py --full",
   "version": "V3",
-  "status": "review_pending",
+  "status": "研发与独立评审通过",
   "evidence": [
     "PROTOCOL.md",
     "evidence/v0/stdout.txt",
@@ -35,5 +35,14 @@
     "evidence/v3/pairs.csv",
     "evidence/v3/summary.json",
     "evidence/v3/verification.txt"
-  ]
+  ],
+  "reviewed_code_commit": "f33dd929d60880061db89f875e088f06bba80f5d",
+  "core_mechanism": "异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p11.md",
+    "docs/reviews/p12.md",
+    "docs/reviews/p13.md"
+  ],
+  "demo": "evidence/v1/recovery.png"
 }
