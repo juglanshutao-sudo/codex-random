@@ -1,0 +1,41 @@
+# Polski katalog stanowiska obsługi.
+msgid ""
+msgstr ""
+"Project-Id-Version: Counter 1\n"
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; "
+"plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+# Kliknij, aby otworzyć.
+#: old.py:12
+msgctxt "action"
+msgid "Open"
+msgstr "Otwórz"
+
+# Stan zgłoszenia.
+#: old.py:8
+msgctxt "status"
+msgid "Open"
+msgstr "Otwarte"
+
+#: old.py:90
+msgid "Shelf"
+msgid_plural "Shelves"
+msgstr[0] "Półka"
+msgstr[2] "Półek"
+
+#, fuzzy
+#| msgid "Send to archive"
+msgid "Archive"
+msgstr "Archiwizuj"
+
+# Poprzednio liczba była wyrażona cyfrą.
+msgid "One result"
+msgid_plural "Many results"
+msgstr[0] "Jeden wynik"
+msgstr[1] "Wyniki"
+msgstr[2] "Wyników"
+
+msgid "Mute alert"
+msgstr "Wycisz alert"

@@ -82,6 +82,28 @@
     "path": "bwt-shelf--8fd9--p14"
   },
   {
+    "title": "Cadence Gears",
+    "summary": "在有踏频有效段按轮速与踏频比无监督训练一维混合分布，拒绝滑行与不确定区间，导出换挡轨迹",
+    "category": "E",
+    "status": "已登记",
+    "source": "cadence-gears--a83f6b--p15/project.json",
+    "source_sha256": "de85e9d1d93bcefe44cd23b4d290eee83bddb4561e282cbfd9f9bb736a4ae729",
+    "project_id": "20261202-a83f6b-P15",
+    "batch_id": "20261202-a83f6b",
+    "path": "cadence-gears--a83f6b--p15"
+  },
+  {
+    "title": "Cadence Ribbon",
+    "summary": "按节拍相位和有包络音色叠加声部，导出可复现声场",
+    "category": "A",
+    "status": "已登记",
+    "source": "cadence-ribbon--a83f6b--p12/project.json",
+    "source_sha256": "16b98050224c69b244935318003c32b8ce40ff7ee7322e182b039be6822e77e4",
+    "project_id": "20261202-a83f6b-P12",
+    "batch_id": "20261202-a83f6b",
+    "path": "cadence-ribbon--a83f6b--p12"
+  },
+  {
     "title": "Calendar Fold",
     "summary": "用时区规则进行双向映射、区间扫描和确定实例导出",
     "category": "C",
@@ -106,6 +128,20 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "canvas-folio--8fd9--p06"
+  },
+  {
+    "title": "Catalog Mender",
+    "summary": "按上下文及复数规则保守迁移，报告需人工确认的键",
+    "category": "C",
+    "status": "V1 待独立审查",
+    "source": "catalog-mender--a83f6b--p06/project.json",
+    "source_sha256": "477ec56b92416a4df97ed4ff91f0fcefcfbd3144947ac9dff3fa9112d75051b8",
+    "project_id": "20261202-a83f6b-P06",
+    "version": "c2227c573fff77d297ac2768d23f32c16ce0096e",
+    "demo": "examples/review.json",
+    "run": "python3 catalog_mender.py audit examples/refreshed.po",
+    "batch_id": "20261202-a83f6b",
+    "path": "catalog-mender--a83f6b--p06"
   },
   {
     "title": "Cellar Heat",
@@ -158,6 +194,31 @@
     "path": "choir-rehearsal--2791--p06"
   },
   {
+    "title": "Clause Court",
+    "summary": "分支传播解 SAT，并以删除检验构成子集极小矛盾核及逐条移除的可满足见证",
+    "category": "G",
+    "status": "已登记",
+    "source": "clause-court--a83f6b--p13/project.json",
+    "source_sha256": "528507ec5c0f86c06061cf322ac7ce01361b3552fa358ee9d3ddfd5b69043421",
+    "project_id": "20261202-a83f6b-P13",
+    "batch_id": "20261202-a83f6b",
+    "path": "clause-court--a83f6b--p13"
+  },
+  {
+    "title": "Clock Corridor",
+    "summary": "四时间戳导出上下界并在时窗内相交，分析偏差和覆盖",
+    "category": "F",
+    "status": "V1 独立审查中",
+    "source": "clock-corridor--a83f6b--p01/project.json",
+    "source_sha256": "3f8615a25c69a08a47409a7d06ef7100126fa017229b510ad178f6802047bdcb",
+    "project_id": "20261202-a83f6b-P01",
+    "version": "391977fa5d3fedee7d2049ae9621a4c9a2eb8aee",
+    "demo": "evidence/decision.json",
+    "run": "python -B experiment.py inspect examples/two-worlds.csv",
+    "batch_id": "20261202-a83f6b",
+    "path": "clock-corridor--a83f6b--p01"
+  },
+  {
     "title": "竞逐时钟 · Competing Clocks",
     "summary": "使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。",
     "category": "F",
@@ -170,6 +231,17 @@
     "run": "python study.py reproduction",
     "batch_id": "20261201-d87c50",
     "path": "competing-clocks--d87c50--p04"
+  },
+  {
+    "title": "Cord Exchange",
+    "summary": "端口与双塞绳对有独立生命周期，来话需要应答后才显露目标，占线线路在双方挂机前占用资源",
+    "category": "B",
+    "status": "已登记",
+    "source": "cord-exchange--a83f6b--p09/project.json",
+    "source_sha256": "90819fd465dc4bb403a7f2f726d3fd63c2d3e62e8152b719503683e8e8c3bbb6",
+    "project_id": "20261202-a83f6b-P09",
+    "batch_id": "20261202-a83f6b",
+    "path": "cord-exchange--a83f6b--p09"
   },
   {
     "title": "封路棋 · Countermarch",
@@ -355,6 +427,17 @@
     "path": "faultline-duel--8fd9--p10"
   },
   {
+    "title": "Filter Folio",
+    "summary": "在标定的线性滤镜透过矩阵和色域内逐像素解受约束的双图编码并输出残差",
+    "category": "D",
+    "status": "已登记",
+    "source": "filter-folio--a83f6b--p11/project.json",
+    "source_sha256": "0f30b92c620d5b891517d1f3cb95246b54a130f6bfdafbfad30a3ce209fd9dc4",
+    "project_id": "20261202-a83f6b-P11",
+    "batch_id": "20261202-a83f6b",
+    "path": "filter-folio--a83f6b--p11"
+  },
+  {
     "title": "浮墨 · Float Ink",
     "summary": "在同一个落点先滴朱砂，再滴米白，看第一滴退成一圈红边。用针从环心向外拉，红边会跟着伸出尖端；换成七齿梳，一笔就能同时拉出七束纹路。最后揭起一张 1800 × 1200 的 PNG，可当书籍环衬、拼贴素材或桌面背景。",
     "category": "历史",
@@ -531,6 +614,17 @@
     "path": "glyph-ration--8fd9--p08"
   },
   {
+    "title": "Grade Parcel",
+    "summary": "按明确 ID 提取 ASC CDL 校色，批量验证并原子生成侧车与清单",
+    "category": "C",
+    "status": "已登记",
+    "source": "grade-parcel--a83f6b--p08/project.json",
+    "source_sha256": "5f18be9761fd147496d0ece6efb2725f0dbd186bc78d479e0e21604f76682240",
+    "project_id": "20261202-a83f6b-P08",
+    "batch_id": "20261202-a83f6b",
+    "path": "grade-parcel--a83f6b--p08"
+  },
+  {
     "title": "Graft Table",
     "summary": "骰池选取、旋转枝形和网络连通加分",
     "category": "B",
@@ -598,6 +692,20 @@
     "version": "登记",
     "batch_id": "20261202-a9f31e",
     "path": "hazard-relay--a9f31e--p14"
+  },
+  {
+    "title": "House Step",
+    "summary": "最大余数与 Webster 对照，以整数证书区分并列和无并列的增额悖论",
+    "category": "F",
+    "status": "V1 独立审查中",
+    "source": "house-step--a83f6b--p03/project.json",
+    "source_sha256": "2973036028e6782955b80b8957ac7938c59d496d41914561c95673a6b7152dba",
+    "project_id": "20261202-a83f6b-P03",
+    "version": "df2dae11e5334276b462fe9e6701539af8196263",
+    "demo": "evidence/v1/first.json",
+    "run": "python3 census.py case 1 3 5 4",
+    "batch_id": "20261202-a83f6b",
+    "path": "house-step--a83f6b--p03"
   },
   {
     "title": "补丁罗盘 · Hunk Compass",
@@ -1054,6 +1162,20 @@
     "path": "paper-pianola"
   },
   {
+    "title": "Pattern Berth",
+    "summary": "从已观测前缀估计互补规格的空间预留，与在线 best fit 和离线最优比较",
+    "category": "F",
+    "status": "V1 独立审查中",
+    "source": "pattern-berth--a83f6b--p02/project.json",
+    "source_sha256": "1f9421c6ed397cd5fa5e9f26351e067c6a727a1d070fd91a563157ff922ad0d2",
+    "project_id": "20261202-a83f6b-P02",
+    "version": "d6b7633d18b0b68634bf1e9a75519df920499e70",
+    "demo": "evidence/v1/report.md",
+    "run": "python3 -B berth.py replay --input examples/four-items.json",
+    "batch_id": "20261202-a83f6b",
+    "path": "pattern-berth--a83f6b--p02"
+  },
+  {
     "title": "Pitch Ledger",
     "summary": "逐例对照YIN与自相关的谐波与噪声试验",
     "category": "F",
@@ -1189,6 +1311,17 @@
     "path": "raster-footfall--8fd9--p07"
   },
   {
+    "title": "Rate Rehearsal",
+    "summary": "用有理数传播同步数据流平衡方程，在限定执行次数下逐次调度使能 actor，回放周期净变化和阻塞证据",
+    "category": "G",
+    "status": "已登记",
+    "source": "rate-rehearsal--a83f6b--p14/project.json",
+    "source_sha256": "239c649bc123a7c59ec819f9f067db8b4607b7bc772f90cb48e3e525d1e280f8",
+    "project_id": "20261202-a83f6b-P14",
+    "batch_id": "20261202-a83f6b",
+    "path": "rate-rehearsal--a83f6b--p14"
+  },
+  {
     "title": "比值罗盘 · Ratio Compass",
     "summary": "检查相关均值之比的 Fieller 置信集在分母变弱时如何分裂或变得无界。",
     "category": "F",
@@ -1203,6 +1336,17 @@
     "path": "ratio-compass--d87c50--p01"
   },
   {
+    "title": "Reciprocal Log",
+    "summary": "按双方呼号、频段和时间容差构造候选，互证收发交换并隔离重复、缺失和歧义",
+    "category": "C",
+    "status": "已登记",
+    "source": "reciprocal-log--a83f6b--p07/project.json",
+    "source_sha256": "65712e424e924ac50dcc62728a47a6701f62345f2b50a26dfb1948898cc3e8bd",
+    "project_id": "20261202-a83f6b-P07",
+    "batch_id": "20261202-a83f6b",
+    "path": "reciprocal-log--a83f6b--p07"
+  },
+  {
     "title": "礁盘围界",
     "summary": "平面图对偶连通性、区域分割计分、会交出连环区域的回合策略",
     "category": "B",
@@ -1212,6 +1356,17 @@
     "project_id": "20261201-33bd978d-P14",
     "batch_id": "20261201-33bd978d",
     "path": "reef-mosaic--33bd978d--p14"
+  },
+  {
+    "title": "Relay Hex",
+    "summary": "无平局双边连接博弈，交换开局、路径搜索和计算机对手",
+    "category": "B",
+    "status": "已登记",
+    "source": "relay-hex--a83f6b--p10/project.json",
+    "source_sha256": "efdca0f4b5c9d316d17cc881251750abdb90a2e36b6ad5aa4cb6b0dc6078988a",
+    "project_id": "20261202-a83f6b-P10",
+    "batch_id": "20261202-a83f6b",
+    "path": "relay-hex--a83f6b--p10"
   },
   {
     "title": "热阻账本",
@@ -1368,6 +1523,17 @@
     "path": "serial-horizon--8fd9--p01"
   },
   {
+    "title": "Shadow Foundry",
+    "summary": "三向投影约束求最大视觉外壳，回投影定位无支撑像素，导出外表面 OBJ",
+    "category": "D",
+    "status": "已登记",
+    "source": "shadow-foundry--a83f6b--p16/project.json",
+    "source_sha256": "d0b44bb645b8578fb4717ccbf50b08da1eee7d3d2451daa542ebf374d3b01880",
+    "project_id": "20261202-a83f6b-P16",
+    "batch_id": "20261202-a83f6b",
+    "path": "shadow-foundry--a83f6b--p16"
+  },
+  {
     "title": "幕间 · 皮影排演室",
     "summary": "把《西游记》借芭蕉扇的故事摆进一方灯幕。选定一个时刻，挪一挪悟空的脚，转一转公主执扇的手，再按空格看看这一招的分量。",
     "category": "历史",
@@ -1518,6 +1684,20 @@
     "run": "python3 splicemark.py plan --mode union demo/inputs/boom.wav demo/inputs/room.wav",
     "batch_id": "20261201-c1d9afb7",
     "path": "splicemark-bwf--c1d9afb7--p06"
+  },
+  {
+    "title": "Spoke Fork",
+    "summary": "利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例",
+    "category": "F",
+    "status": "V1 独立审查中",
+    "source": "spoke-fork--a83f6b--p04/project.json",
+    "source_sha256": "95356fcc1e394fc468da2b6c409356d2cd75d72aa32d3cd8ca7f0d40bee45688",
+    "project_id": "20261202-a83f6b-P04",
+    "version": "1d7701fe6cff2b611b64efdaabc54f844fd22a2c",
+    "demo": "results/noise-errors.png",
+    "run": "python example.py",
+    "batch_id": "20261202-a83f6b",
+    "path": "spoke-fork--a83f6b--p04"
   },
   {
     "title": "Sprite Quilt",
@@ -1736,6 +1916,19 @@
     "run": "python3 experiment.py replay 2 41 14",
     "batch_id": "20261201-43268cd3",
     "path": "trellis-margin--4326--p04"
+  },
+  {
+    "title": "Turn Rest",
+    "summary": "合并声部发声区间并在候选小节边界量化空闲",
+    "category": "C",
+    "status": "V0 已运行",
+    "source": "turn-rest--a83f6b--p05/project.json",
+    "source_sha256": "8e89a0d4333b81f3536faa5deaf23611cd494f32053810c3b3afc5d9a55e0aad",
+    "project_id": "20261202-a83f6b-P05",
+    "version": "64e079c7e4f366b0805fa09417cf37228d22718a",
+    "demo": "evidence/v0.txt",
+    "batch_id": "20261202-a83f6b",
+    "path": "turn-rest--a83f6b--p05"
   },
   {
     "title": "Type Tide",

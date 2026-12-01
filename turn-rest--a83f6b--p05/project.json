@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P05",
+  "slot": "P05",
+  "name": "Turn Rest",
+  "category": "C",
+  "purpose": "演奏者在分谱内寻找可翻页的休止窗口",
+  "main_user_action": "导入 MusicXML 并按物理翻页时间筛选",
+  "core_mechanism": "合并声部发声区间并在候选小节边界量化空闲",
+  "inputs_outputs": "乐谱和速度 → 带小节锚点的翻页方案",
+  "path": "turn-rest--a83f6b--p05",
+  "owner": "/root/p05",
+  "exploratory": false,
+  "status": "V0 已运行",
+  "acceptance": "pending",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "41da9f99-13cd-4d62-84ed-0c6aaa98e20c",
+  "versions": {},
+  "version": "64e079c7e4f366b0805fa09417cf37228d22718a",
+  "demo": "evidence/v0.txt"
+}
