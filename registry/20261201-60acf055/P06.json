@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P06",
+  "slot": "P06",
+  "name": "wellhead-compass",
+  "slug": "wellhead-compass",
+  "owner": "/root/p06",
+  "claim_event_id": "8e50f4996dbe4b318f16b1d3e3cf90c3",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 983,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "野外水位监测人员合并独立记录的绝对水压和现场大气压，得到可追溯的传感器上方水柱高度。",
+  "main_user_action": "为两份 CSV 指定时间和压力列、原始单位、最大可插值间隔及水密度，导出补偿后的水柱及缺测理由。",
+  "core_mechanism": "将同一压力基准的绝对读数换算至 Pa，匹配同时刻或执行受限的双侧线性内插，按 (水下绝对压−现场气压)/(密度×重力) 计算水柱并保留匹配来源。",
+  "inputs_outputs": "两份带时区的绝对压力 CSV、密度/间隔 → 原始读数、两侧气压采样、质量标志、米水柱与汇总。",
+  "distinct_from_related_projects": [
+    "历史水文类项目模拟潮汐与分水岭，此工具从测井仪器压力时序求补偿实测值；共享登记 c3bb378 未见非通气式传感器气压补偿。"
+  ],
+  "project_path": "wellhead-compass--60acf055--p06",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

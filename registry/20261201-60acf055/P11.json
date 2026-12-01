@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P11",
+  "slot": "P11",
+  "name": "two-mouths-at-closing",
+  "slug": "two-mouths-at-closing",
+  "owner": "/root/p11",
+  "claim_event_id": "61cc266e7be9466ca5473d733ebd51ee",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 985,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "《打烊之前的两张嘴》是一部双人朗读的微型诗剧。关店的人与迟来的顾客各自叙述一晚，两人在写明的会合词上说出同一句。",
+  "main_user_action": "两名读者可读自己的分谱，依靠听得见的提示会合；也可按总谱依次读左栏、右栏或按时间读整场，选择一处预写的节奏变奏。",
+  "core_mechanism": "两条有序原创诗句轨各有文字、节拍、呼吸和公开的会合标记。在相邻会合点之间对短轨补入明确休止，同一条共读句只发声一次/双方齐读。统一事件表生成双栏总谱、各自分谱与交错阅读文本。",
+  "inputs_outputs": "原作三场、两声部、会合词和节拍变奏 → 可打印总谱 PDF、可独立手持的两份分谱、并列/交错纯文本及逐拍排练提示",
+  "distinct_from_related_projects": [
+    "与回文轨道、同页异供及合唱分谱分别区别：本作以两个独立原创叙事和可听会合词组织同场表演，作品的意思取决于每方先开口或等候的时机。"
+  ],
+  "project_path": "two-mouths-at-closing--60acf055--p11",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

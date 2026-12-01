@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P16",
+  "slot": "P16",
+  "name": "hemisphere-topology",
+  "slug": "hemisphere-topology",
+  "owner": "/root/p16",
+  "claim_event_id": "2c26b77f30d8468b96c0a83e44bcd3f5",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 989,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "为网格处理学习者判断输入面片能否组成可定向曲面，并定位坏边、夹点及边界。",
+  "main_user_action": "读入有索引的多边形面或 OBJ 面集，查看每个连通分量的边界圈、可定向性和欧拉示性数，按面编号复查异常。",
+  "core_mechanism": "构造面半边和无向边关联，遍历顶点 link 识别不连通扇；通过邻面的翻转奇偶约束判定可定向性，追踪合法边界圈，并由 χ 与边界数计算可定向曲面亏格。",
+  "inputs_outputs": "有序顶点索引构成的面、顶点或 OBJ 子集 → 面连通分量、边界圈、流形与定向证据、χ、满足前提时的亏格。",
+  "distinct_from_related_projects": [
+    "历史折叠雕塑与同期多面体铰链展开操纵几何姿态，其有效输入预设网格。本项目从任意索引面片审计曲面的组合拓扑；同一顶点集改变连面可改变结果。"
+  ],
+  "project_path": "hemisphere-topology--60acf055--p16",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

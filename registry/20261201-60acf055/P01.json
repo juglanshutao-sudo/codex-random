@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P01",
+  "slot": "P01",
+  "name": "spin-window",
+  "slug": "spin-window",
+  "owner": "/root/p01",
+  "claim_event_id": "06c97248fef44a97bd1122c9e0b7bdb5",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 978,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "量化有限一维伊辛环上，能量读数与有符号磁化读数分别要多久才接近平衡。",
+  "main_user_action": "指定自旋数、温度、初态与观测时长，比较随机单点 Metropolis 和热浴链的逐步收敛。",
+  "core_mechanism": "枚举 2^L 个状态及玻尔兹曼权重，以稀疏单点转移算子传播整个分布。按相同单点提案预算评估有符号磁化、单位能量和分布总变差。",
+  "inputs_outputs": "L、βJ、初态、步数 → 两种核的精确有限步概率传播表、误差曲线及跨温度汇总 CSV。",
+  "distinct_from_related_projects": [
+    "仓库的重启求解器与热传导均不传播自旋构型概率。此处比较局域采样器在不同可观测量上的偏差消退。"
+  ],
+  "project_path": "spin-window--60acf055--p01",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

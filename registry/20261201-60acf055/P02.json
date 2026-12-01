@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P02",
+  "slot": "P02",
+  "name": "restart-horizon",
+  "slug": "restart-horizon",
+  "owner": "/root/p02",
+  "claim_event_id": "a7a6691d656d4e5f9c85ecde20df2bc9",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 979,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "找出具有固定重启代价的随机任务在给定期限内，通用重启序列、恒定截断和持续执行的完成概率交叉点。",
+  "main_user_action": "输入有限离散运行时间概率表、截止时刻和重启代价，对照从不重启、固定截断、Luby 截断。",
+  "core_mechanism": "独立重抽运行时间。按每次可用计算段精确乘生存概率，把截止时被打断的尾段和每次失败后的开销计入墙钟时间。",
+  "inputs_outputs": "时间/概率 PMF、期限、开销、序列尺度 → 逐次尝试账单、成功概率、固定截断最优值、开销交叉表。",
+  "distinct_from_related_projects": [
+    "共轭梯度的数值重启和混杂热控事件定位不涉及重新抽取任务运行时长。这项研究考察有限硬期限，Luby 期望时间保证只作背景。"
+  ],
+  "project_path": "restart-horizon--60acf055--p02",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

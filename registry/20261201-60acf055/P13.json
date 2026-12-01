@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P13",
+  "slot": "P13",
+  "name": "binder-trace",
+  "slug": "binder-trace",
+  "owner": "/root/p13",
+  "claim_event_id": "875a9921d3f14a808402b0375da641ba",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 987,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "让编程语言学习者看到自由变量如何在逐步约简中保住身份。",
+  "main_user_action": "输入含开项的 λ 项，选择最左最外或最左最内 β 约简，在给定步数内逐步回放，检查两项 α 等价。",
+  "core_mechanism": "命名语法转为局部无名表示，自由名显式保留，绑定变量用 de Bruijn 索引。移位与替换实现捕获规避；步迹保留红式位置。",
+  "inputs_outputs": "命名 λ 项、策略、步限 → 带红式路径的规约序列、停在正规形或耗尽预算的状态、可重读的命名形式。",
+  "distinct_from_related_projects": [
+    "既有可逆字节码登记还原栈机状态，既有合一登记求一阶项代换。本项目对带词法绑定的 λ 项作 α 判断和 β 约简，输入可含自由变量。"
+  ],
+  "project_path": "binder-trace--60acf055--p13",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

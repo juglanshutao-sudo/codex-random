@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P05",
+  "slot": "P05",
+  "name": "epoch-ribbon",
+  "slug": "epoch-ribbon",
+  "owner": "/root/p05",
+  "claim_event_id": "66b100856a8b49aea852d690e089d43a",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 982,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "GNSS 测站资料员在送交解算前检查 RINEX 3 观测文件，定位停测、重采和重复历元。",
+  "main_user_action": "输入观测文件、名义采样周期及可选计划窗口，导出逐段观测覆盖和缺测区间。",
+  "core_mechanism": "解析观测历元标志并跳过特殊事件记录，把实际观测时刻映射到带容差的名义格点，区分离格、重复、连续停测和完全未覆盖的首尾。",
+  "inputs_outputs": "RINEX 3.x OBS 文件、采样间隔与时间窗口 → 覆盖率摘要、缺口 CSV、离格与重复记录清单。",
+  "distinct_from_related_projects": [
+    "历史记录里的轨迹制图处理已定位的经纬度，本项目直接检查原始测站采样的历元与记录标志。共享登记 c3bb378 未检出 RINEX 或同机制项目。"
+  ],
+  "project_path": "epoch-ribbon--60acf055--p05",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

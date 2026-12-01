@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P14",
+  "slot": "P14",
+  "name": "shannon-ledger",
+  "slug": "shannon-ledger",
+  "owner": "/root/p14",
+  "claim_event_id": "3603ce03dd26425c9709605e19522349",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 988,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "让符号逻辑学习者比较布尔公式、观察变量次序的成本并复核精确模型数。",
+  "main_user_action": "给两份公式和显式变量全集，选取顺序后比较等价性，重排变量，再核对反例和真值赋值总数。",
+  "core_mechanism": "共用管理器中的有序约化二叉决策图，唯一表和 Apply 缓存进行 Shannon 分解；按层级跨度计数并提取异或差异赋值。",
+  "inputs_outputs": "公式、变量全集及排列 → 规范根、可达结点表、两边模型计数、等价结果或可代回两式的完整反例。",
+  "distinct_from_related_projects": [
+    "已有电路登记比较事件时间、已有自动机最小化以输入词区分机器。本项目比较同一全集上的命题函数，输出规范图、精确模型数与静态赋值。"
+  ],
+  "project_path": "shannon-ledger--60acf055--p14",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

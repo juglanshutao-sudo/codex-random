@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P12",
+  "slot": "P12",
+  "name": "candle-invoice",
+  "slug": "candle-invoice",
+  "owner": "/root/p12",
+  "claim_event_id": "d1e45a2f60584b68a04da4f288be98ba",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 986,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "《灯芯账》单人掷骰纸笔游戏。玩家在六夜里经营一间蜡烛铺，必须在账页进度和现有库存同一时间到达时才能交货。",
+  "main_user_action": "每夜掷两骰，决定哪一颗推进燃线，另一颗加入蜡库。决定立刻交一项订单，或把库存押到下一夜让它继续熔损。",
+  "core_mechanism": "共用的一对骰交换角色，形成不可分开的进度与库存双代价；有时间窗的订单可交付一次，夜间熔损令多存的材料不总有利。六夜之后按交货与错过订单计分。",
+  "inputs_outputs": "骰串或两枚实骰、原创订单、印刷店面账页 → 一张带可复核结算的游戏记录、三店情景和有限步说明谱",
+  "distinct_from_related_projects": [
+    "与仓库炉班的共享炉温排队与原果园嫁接骰不同，核心为一掷两骰互换角色，按燃线到时才可消费会熔损的蜡库。"
+  ],
+  "project_path": "candle-invoice--60acf055--p12",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

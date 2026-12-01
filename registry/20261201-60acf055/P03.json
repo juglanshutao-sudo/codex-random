@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P03",
+  "slot": "P03",
+  "name": "crofton-gauge",
+  "slug": "crofton-gauge",
+  "owner": "/root/p03",
+  "claim_event_id": "670f883a176141ceb95480dd1d339675",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 980,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "测量同一理想轮廓旋转、平移并栅格化后，各种栅格周长估计的偏差。",
+  "main_user_action": "选圆、椭圆或矩形，设像素尺寸、角度和网格相位，对比逐边计数与二向、四向 Crofton。",
+  "core_mechanism": "以像素中心判据产生实体掩模；沿完整水平、垂直、两条对角方向统计前景/背景交叉，依据线距与角权积分。以原始连续几何作真值。",
+  "inputs_outputs": "轮廓、尺度、角度、二维偏移 → 各方向计数、真值、绝对与相对误差、按相位和方向汇总的 CSV。",
+  "distinct_from_related_projects": [
+    "既有切缝和三维地形改变图像或地形本身。此处固定几何对象，量化测量值随采样格相位和方向而改变。"
+  ],
+  "project_path": "crofton-gauge--60acf055--p03",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

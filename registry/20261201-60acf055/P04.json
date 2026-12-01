@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P04",
+  "slot": "P04",
+  "name": "alarm-runlength",
+  "slug": "alarm-runlength",
+  "owner": "/root/p04",
+  "claim_event_id": "9b803d12b499413480db9c25fb84043b",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 981,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "比较同一假警报预算下，具有不同持续时间的二元质量变化会触发哪些控制图。",
+  "main_user_action": "设基线缺陷率、变化幅值、持续长度、阈值，查看积累分数和连续异常规则在期限内报警的概率。",
+  "core_mechanism": "用整数增减分数的一侧反射 CUSUM 与连续 k 次异常的状态机作为两种策略；在有限截止内精确传播未报警概率。",
+  "inputs_outputs": "两种 Bernoulli 概率、监视期、变化窗口与阈值 → 逐时报警分布、无条件与条件检出率、等假警区间。",
+  "distinct_from_related_projects": [
+    "未见二元控制图正反例的有限时状态传播。此处的竞争对象是有相同误报约束的序贯检测规则。"
+  ],
+  "project_path": "alarm-runlength--60acf055--p04",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}

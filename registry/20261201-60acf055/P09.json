@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-60acf055",
+  "project_id": "20261201-60acf055-P09",
+  "slot": "P09",
+  "name": "carbon-escrow",
+  "slug": "carbon-escrow",
+  "owner": "/root/p09",
+  "claim_event_id": "e5f7f708962b4357b0a3768e9f309fa1",
+  "transaction_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "attempt_id": "77218db0b6924ccdacd40cb59159aa1a",
+  "claim_sequence": 984,
+  "based_on_coordination_commit": "d1e22379ebe43a925c73127280a957f9bbe5400c",
+  "purpose": "《押色》原创双人纸牌游戏。两位印刷师在六轮闭标中争取版材，落槌后决定是否用刚到手的一版赌下一轮。",
+  "main_user_action": "每轮看公开版单，各自暗选一张未用的竞价牌，同时翻开。胜者可收下版值，或把这版放上晒架，预测下一轮赢家以赚取倍值，也可能把版送给对手。",
+  "core_mechanism": "两人各有一套 1–6 号一次性出价。两张下轮预告和已耗手牌都是公共信息。平价有独立结算规则；晒架上的版下一轮必结，末轮只能入库。亮牌结算和预测决定可用公开记录复演。",
+  "inputs_outputs": "原创版单、双套竞价牌、晒架、平局与结算牌 → 可直接打印的 PDF 牌组和规则、三份局例、可输双方决策并核算的离线记分器",
+  "distinct_from_related_projects": [
+    "既有末场拍卖是公开递增出价与剩余预算推演。本作采用同时暗投、一次性面额和胜后押下一轮结果，纸牌本身可独立游玩。"
+  ],
+  "project_path": "carbon-escrow--60acf055--p09",
+  "work_branch": "lab/20261201-60acf055",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:48:51+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0核心验证与独立开发"
+}
