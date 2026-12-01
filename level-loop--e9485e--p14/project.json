@@ -29,5 +29,12 @@
     "evidence/verification-v3.txt",
     "docs/reviews/p04.md"
   ],
-  "status": "review_pending"
+  "status": "研发与独立评审通过",
+  "version": "V3",
+  "reviewed_code_commit": "77737be090c9941e0508e2716f43c81a250ac63d",
+  "core_mechanism": "按原始测站行归算高差，分别检查全路线与相邻已知基点之间的闭合差，以整毫米累计距离配分保持各个控制高程。",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p04.md"
+  ]
 }
