@@ -2,134 +2,121 @@
   'use strict';
   const M = window.ApexModel;
   const $ = id => document.getElementById(id);
-  const key = 'apex-line.draft.v1';
-  const original = [7, 2, 5, -5, -3, 4, -4, 2];
-  const baseline = M.solve(M.zero);
-  let offsets = [...original];
-  let selected = 1;
-  let storageMessage = '草案保存在本机';
-  let notice = '';
+  const key = 'apex-line.energy.v1';
+  const baseline = M.solve(M.baseLevels);
+  let levels = [...M.initial], selected = 3, notice = '';
   try {
     const raw = localStorage.getItem(key);
     if (raw !== null) {
       const saved = JSON.parse(raw);
-      if (saved?.v !== 1 || !Array.isArray(saved.offsets) || saved.offsets.length !== M.gates.length ||
-          !saved.offsets.every(v => Number.isInteger(v) && Math.abs(v) <= M.maxOffset) ||
-          !Number.isInteger(saved.selected) || saved.selected < 0 || saved.selected >= M.gates.length) {
-        throw new TypeError('invalid draft');
+      if (saved?.v !== 1 || !Array.isArray(saved.levels) || saved.levels.length !== M.zones.length ||
+          !saved.levels.every(v => v === 0 || v === 1 || v === 2) ||
+          !Number.isInteger(saved.selected) || saved.selected < 0 || saved.selected >= M.zones.length) {
+        throw new TypeError('invalid strategy');
       }
-      offsets = saved.offsets;
+      levels = saved.levels;
       selected = saved.selected;
     }
   } catch (error) {
-    if (error instanceof SyntaxError || error instanceof TypeError) {
-      notice = '旧草案无法读取，已载入起始走线。';
-    } else {
-      storageMessage = '本机存储不可用';
-    }
+    if (error instanceof SyntaxError || error instanceof TypeError) notice = '旧策略无法读取，已载入起始方案。';
   }
 
   const history = [];
-  let gesture = null;
-  let run = M.solve(offsets);
-  let elapsed = 0;
-  let playback = 'edit';
-  let frame = 0;
-  let lastTick = null;
-  let cardUrl;
+  let run = M.solve(levels);
+  let elapsed = 0, playback = 'edit', frame = 0, lastTick = null, cardUrl, optimum;
   const texts = {
-    edit: ['走线编辑', '双车回放'],
+    edit: ['策略编辑', '双车回放'],
     playing: ['双车回放', '暂停回放'],
     paused: ['回放暂停', '继续回放'],
     finished: ['双车已冲线', '重新回放']
   };
   const duration = () => Math.max(run.lap, baseline.lap);
   const same = (a, b) => a.every((v, i) => v === b[i]);
+  const kJ = value => value.toFixed(1) + ' kJ';
   function clock(seconds) {
     const ms = Math.round(seconds * 1000);
     return String(Math.floor(ms / 60000)).padStart(2, '0') + ':' +
       String(Math.floor(ms / 1000) % 60).padStart(2, '0') + '.' + String(ms % 1000).padStart(3, '0');
   }
-  const signed = value => (value > 0 ? '+' : value < 0 ? '−' : '') + Math.abs(value);
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify({v: 1, offsets, selected}));
-      storageMessage = '草案已保存在本机';
+      localStorage.setItem(key, JSON.stringify({v: 1, levels, selected}));
+      $('storage').textContent = '策略已保存在本机';
     } catch {
-      storageMessage = '本机存储不可用 · 可导出圈速卡';
+      $('storage').textContent = '本机存储不可用 · 可导出策略卡';
     }
-    $('storage').textContent = storageMessage;
   }
-  function say(message) {
-    $('status').textContent = message;
-  }
-  function remember(previous) {
-    if (!history.length || !same(history[history.length - 1].offsets, previous.offsets) ||
-        previous.selected !== history[history.length - 1].selected) {
-      history.push(previous);
-      if (history.length > 60) history.shift();
-    }
-    $('undo').disabled = !history.length;
-  }
-  const snapshot = () => ({offsets: [...offsets], selected});
-  function beginEdit() {
-    if (!gesture) gesture = snapshot();
-  }
-  function endEdit() {
-    if (gesture && !same(gesture.offsets, offsets)) remember(gesture);
-    gesture = null;
-  }
+  function say(message) { $('status').textContent = message; }
   function select(i) {
-    if (!Number.isInteger(i) || i < 0 || i >= M.gates.length || selected === i) return;
+    if (!Number.isInteger(i) || i < 0 || i >= M.zones.length || selected === i) return;
     selected = i;
     render();
     save();
   }
-  function setOffset(i, value) {
-    const v = Math.min(M.maxOffset, Math.max(-M.maxOffset, Math.round(value)));
-    if (!Number.isFinite(v) || offsets[i] === v) return;
-    if (!gesture) remember(snapshot());
-    selected = i;
-    offsets[i] = v;
-    run = M.solve(offsets);
-    stopReplay();
+  function change(nextLevels, nextSelection, message) {
+    if (same(nextLevels, levels)) return;
+    history.push({levels, selected});
+    if (history.length > 60) history.shift();
+    setPlan(nextLevels, nextSelection, message);
+  }
+  function setPlan(nextLevels, nextSelection, message) {
+    levels = [...nextLevels];
+    selected = nextSelection;
+    run = M.solve(levels);
+    cancelFrame();
+    elapsed = 0;
+    setMode('edit');
     render();
     save();
-    say('');
+    say(message);
+  }
+  function undo() {
+    const previous = history.pop();
+    if (previous) setPlan(previous.levels, previous.selected, '已撤销上次策略调整。');
   }
 
-  const track = ApexTrack.create($('track'), {
-    onSelect: select, onOffset: setOffset, onEditStart: beginEdit, onEditEnd: endEdit
-  });
+  const track = ApexTrack.create($('track'), {onSelect: select});
   const chart = ApexTelemetry.create($('chart'), {onSeek: i => {
     const station = Math.max(0, Math.min(run.points.length, Math.round(i)));
     seek(run.times[station]);
   }});
-
+  function showOptimum() {
+    if (!optimum) return;
+    const gap = run.lap - optimum.lap;
+    const comparison = run.valid
+      ? (Math.abs(gap) < 0.0005 ? '当前已达最优' : '当前慢 ' + gap.toFixed(3) + ' s')
+      : '当前方案余量不足';
+    $('best-result').textContent = optimum.examined.toLocaleString('en-US') + ' 组中 ' + optimum.feasible + ' 组达标 · 最快 ' + optimum.lap.toFixed(3) + ' s · ' + comparison;
+    $('apply-best').hidden = false;
+    $('apply-best').disabled = same(levels, optimum.levels);
+  }
   function render() {
-    const g = M.gates[selected], shift = offsets[selected], diff = run.lap - baseline.lap;
+    const zone = M.zones[selected], diff = run.lap - baseline.lap;
+    const pace = diff < -0.0005 ? 'faster' : diff > 0.0005 ? 'slower' : 'equal';
     $('lap').textContent = clock(run.lap);
     $('baseline').textContent = clock(baseline.lap);
     $('delta').textContent = (diff >= 0 ? '+' : '−') + Math.abs(diff).toFixed(3) + ' s';
-    const pace = diff < -0.0005 ? 'faster' : diff > 0.0005 ? 'slower' : 'equal';
     $('delta').dataset.pace = pace;
-    $('delta-label').textContent = {faster: '快于中线', slower: '慢于中线', equal: '持平中线'}[pace];
-    $('run-length').textContent = run.length.toLocaleString('zh-CN', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' m';
+    $('delta-label').textContent = {faster:'快于基准', slower:'慢于基准', equal:'与基准持平'}[pace];
     $('length').textContent = (M.trackLength / 1000).toFixed(3);
-    if ($('gate-count')) $('gate-count').textContent = M.gates.length;
-    $('gate-name').textContent = g.name;
-    $('gate-number').textContent = 'T' + String(selected + 1).padStart(2, '0');
-    $('offset-value').textContent = signed(shift) + ' m';
-    $('offset').value = shift;
-    $('offset').setAttribute('aria-valuetext', shift ? (shift > 0 ? '向右 ' : '向左 ') + Math.abs(shift) + ' 米' : '中线');
-    $('decrease').disabled = shift <= -M.maxOffset;
-    $('increase').disabled = shift >= M.maxOffset;
-    $('corner-speed').textContent = Math.round(run.speeds[g.index] * 3.6);
-    if ($('reference-speed')) $('reference-speed').textContent = Math.round(baseline.speeds[g.index] * 3.6);
+    if ($('gate-count')) $('gate-count').textContent = M.zones.length;
+    $('gate-name').textContent = zone.name;
+    $('gate-number').textContent = 'S' + String(selected + 1).padStart(2, '0');
+    $('finish-charge').textContent = ApexTelemetry.finishReading(run.finishCharge) + ' kJ';
+    $('reserve').textContent = M.reserve + ' kJ';
+    if ($('capacity')) $('capacity').textContent = M.capacity.toLocaleString('zh-CN') + ' kJ';
+    $('eligibility').textContent = run.valid ? '余量达标' : '余量不足';
+    $('eligibility').dataset.eligible = String(run.valid);
+    $('sector-use').textContent = kJ(run.zones[selected].used);
+    $('sector-regen').textContent = kJ(run.zones[selected].recovered);
+    for (let mode = 0; mode < 3; mode++) {
+      $('mode-' + mode).setAttribute('aria-pressed', String(mode === levels[selected]));
+    }
     $('undo').disabled = !history.length;
-    $('reset').disabled = same(offsets, original);
-    track.update(run, offsets, selected);
+    $('reset').disabled = same(levels, M.initial);
+    track.update(run, levels, selected);
     chart.update(run, baseline, selected);
+    showOptimum();
     paintTime();
   }
   function paintTime() {
@@ -145,17 +132,11 @@
     playback = mode;
     $('mode').textContent = texts[mode][0];
     $('play').textContent = texts[mode][1];
-    $('play').dataset.playing = String(mode === 'playing');
     $('play').setAttribute('aria-pressed', String(mode === 'playing'));
   }
   function cancelFrame() {
     cancelAnimationFrame(frame);
     lastTick = null;
-  }
-  function stopReplay() {
-    cancelFrame();
-    elapsed = 0;
-    setMode('edit');
   }
   function seek(time) {
     cancelFrame();
@@ -169,7 +150,7 @@
     lastTick = now;
     if (elapsed >= duration()) {
       setMode('finished');
-      say('双车已冲线。试跑线 ' + clock(run.lap) + '，中线 ' + clock(baseline.lap) + '。');
+      say('双车已冲线。本次用时 ' + clock(run.lap) + '，剩余 ' + ApexTelemetry.finishReading(run.finishCharge) + ' kJ。');
     }
     paintTime();
     if (playback === 'playing') frame = requestAnimationFrame(tick);
@@ -182,39 +163,31 @@
     paintTime();
     frame = requestAnimationFrame(tick);
   }
-  function undo() {
-    endEdit();
-    const previous = history.pop();
-    if (!previous) return;
-    offsets = previous.offsets;
-    selected = previous.selected;
-    run = M.solve(offsets);
-    stopReplay();
-    render();
-    save();
-    say('已撤销上次走线调整。');
-  }
 
-  $('prev').onclick = () => select((selected + M.gates.length - 1) % M.gates.length);
-  $('next').onclick = () => select((selected + 1) % M.gates.length);
-  $('decrease').onclick = () => setOffset(selected, offsets[selected] - 1);
-  $('increase').onclick = () => setOffset(selected, offsets[selected] + 1);
-  $('offset').addEventListener('pointerdown', beginEdit);
-  window.addEventListener('pointerup', endEdit);
-  window.addEventListener('pointercancel', endEdit);
-  $('offset').addEventListener('blur', endEdit);
-  $('offset').oninput = e => setOffset(selected, Number(e.target.value));
+  $('prev').onclick = () => select((selected + M.zones.length - 1) % M.zones.length);
+  $('next').onclick = () => select((selected + 1) % M.zones.length);
+  for (let mode = 0; mode < 3; mode++) {
+    $('mode-' + mode).onclick = () => {
+      const next = levels.slice();
+      next[selected] = mode;
+      change(next, selected, '已重算本圈能量与用时。');
+    };
+  }
   $('undo').onclick = undo;
-  $('reset').onclick = () => {
-    endEdit();
-    remember(snapshot());
-    offsets = [...original];
-    selected = 1;
-    run = M.solve(offsets);
-    stopReplay();
-    render();
-    save();
-    say('已恢复起始走线，可以撤销。');
+  $('reset').onclick = () => change(M.initial, 3, '已恢复起始策略，可以撤销。');
+  $('search-best').onclick = async () => {
+    $('search-best').disabled = true;
+    $('best-result').textContent = '正在计算八段助力的全部组合…';
+    try {
+      optimum = await M.bestAsync();
+      showOptimum();
+    } catch {
+      $('best-result').textContent = '计算没有完成，可重新校验。';
+      $('search-best').disabled = false;
+    }
+  };
+  $('apply-best').onclick = () => {
+    if (optimum) change(optimum.levels, selected, '已载入最快达标策略，可以撤销。');
   };
   $('play').onclick = togglePlayback;
   $('scrub').oninput = e => seek(duration() * Number(e.target.value) / 1000);
@@ -229,18 +202,18 @@
   $('help').addEventListener('click', e => { if (e.target === $('help')) $('help').close(); });
   $('export').onclick = () => {
     try {
-      const card = ApexTelemetry.card(run, baseline, offsets);
+      const card = ApexTelemetry.card(run, baseline, levels);
       if (cardUrl) URL.revokeObjectURL(cardUrl);
       cardUrl = URL.createObjectURL(new Blob([card], {type:'image/svg+xml;charset=utf-8'}));
       const download = document.createElement('a');
-      download.download = '弯心-雁岭环道-' + run.lap.toFixed(3) + 's.svg';
+      download.download = '弯心-雁岭能量赛-' + run.lap.toFixed(3) + 's.svg';
       download.href = cardUrl;
       document.body.append(download);
       download.click();
       download.remove();
-      say('圈速卡已生成，包含八个弯位的偏移值。');
+      say('策略卡已生成，含八段助力与冲线余量。');
     } catch {
-      say('未能生成圈速卡，请重试。本页仍保留当前走线。');
+      say('未能生成策略卡，请重试。本页仍保留当前方案。');
     }
   };
   document.addEventListener('keydown', e => {
@@ -248,9 +221,6 @@
     e.preventDefault();
     undo();
   });
-
-  $('offset').min = -M.maxOffset;
-  $('offset').max = M.maxOffset;
   setMode('edit');
   render();
   save();

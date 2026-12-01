@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f2e9">
-  <meta name="description" content="在雁岭环道调整弯位，用同一辆车与赛道中线比较圈速。">
-  <title>弯心 · APEX LINE — 雁岭环道走线模拟器</title>
+  <meta name="description" content="给八个赛段分配电助力，比较合格圈时与冲线余量。">
+  <title>弯心 · APEX LINE — 雁岭能量赛</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,8 +19,7 @@
       <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 4.5v15h18M5.5 15l4.2-6.3 4.1 4.2L20.5 5"/></symbol>
       <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
       <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4.5-5.5 5L8 15m-4.5-5.5H15a5.5 5.5 0 1 1 0 11H9"/></symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20.5 8.5a8 8 0 1 0 .2 7.3M20.5 4v5h-5"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
@@ -36,7 +35,7 @@
       </div>
       <nav class="toolbar" aria-label="工作区工具">
         <button id="guide" class="button-quiet" type="button" aria-label="操作指南"><svg class="icon"><use href="#i-guide"/></svg><span>操作指南</span></button>
-        <button id="export" class="export-button" type="button"><svg class="icon"><use href="#i-export"/></svg><span>导出圈速卡</span></button>
+        <button id="export" class="export-button" type="button"><svg class="icon"><use href="#i-export"/></svg><span>导出策略卡</span></button>
       </nav>
     </div>
   </header>
@@ -44,22 +43,24 @@
   <main class="page-width">
     <div class="circuit-intro">
       <div class="intro-text">
-        <div class="title-line"><h1>雁岭环道</h1><span lang="en" class="circuit-en">YANLING<br>CIRCUIT</span></div>
-        <p>拖动弯位，调整走线。你能比中线车更快吗？</p>
+        <div class="title-line"><h1>雁岭能量赛</h1><span lang="en" class="circuit-en">ENERGY<br>RUN</span></div>
+        <p>为八个赛段分配电助力，留足冲线余量，争取最快圈时。</p>
       </div>
       <dl class="circuit-facts">
         <div><dt>赛道全长</dt><dd><span id="length">1.662</span><small> km</small></dd></div>
-        <div><dt>可调弯位</dt><dd><span id="gate-count">8</span><small> 个</small></dd></div>
+        <div><dt>部署区段</dt><dd><span id="gate-count">8</span><small> 个</small></dd></div>
       </dl>
     </div>
 
     <div class="workbench">
       <section class="map-panel" aria-labelledby="map-heading">
         <div class="map-header">
-          <div class="section-title"><svg class="icon"><use href="#i-track"/></svg><h2 id="map-heading">走线编辑</h2></div>
-          <div class="legend map-legend" aria-label="地图图例"><span><i class="line-swatch current"></i>试跑线</span><span><i class="line-swatch reference"></i>中线</span></div>
+          <div class="section-title"><svg class="icon"><use href="#i-track"/></svg><h2 id="map-heading">赛段部署</h2><span class="map-hint">点选赛段</span></div>
+          <div class="legend map-legend" aria-label="赛段电助力档位图例">
+            <span><i class="line-swatch conserve"></i>保电</span><span><i class="line-swatch balanced"></i>均衡</span><span><i class="line-swatch attack"></i>强推</span>
+          </div>
         </div>
-        <div class="map-field"><svg id="track" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 400" aria-label="雁岭环道平面图，可选择并移动弯位"></svg></div>
+        <div class="map-field"><svg id="track" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 400" aria-label="雁岭环道部署图，可选择赛段修改电助力档位"></svg></div>
         <div class="map-transport">
           <div class="play-control"><button id="play" class="play-button" type="button" aria-describedby="replay-rate">双车回放</button><span class="replay-rate" id="replay-rate" aria-label="4 倍速回放">4×</span></div>
           <div class="timeline">
@@ -69,31 +70,33 @@
         </div>
       </section>
 
-      <aside class="instruments" aria-label="圈时与弯位">
+      <aside class="instruments" aria-label="圈时预测与赛段策略">
         <section class="lap-section" aria-labelledby="lap-heading">
-          <div class="section-title"><svg class="icon"><use href="#i-timer"/></svg><h2 id="lap-heading">圈速对比</h2></div>
-          <div class="primary-result"><span class="metric-label"><i class="result-dot"></i>试跑圈时</span><output id="lap" class="lap-time">00:00.000</output></div>
-          <div class="comparison-row"><span>中线圈时</span><output id="baseline">00:46.279</output></div>
-          <div class="comparison-row difference"><span id="delta-label">相对中线</span><output id="delta">0.000 s</output></div>
-          <div class="comparison-row"><span>试跑线长</span><output id="run-length">— m</output></div>
+          <div class="section-title"><svg class="icon"><use href="#i-timer"/></svg><h2 id="lap-heading">单圈预测</h2></div>
+          <div class="primary-result"><span class="metric-label"><i class="result-dot"></i>预计圈时</span><output id="lap" class="lap-time">00:00.000</output></div>
+          <div class="comparison-row"><span>基准圈时</span><output id="baseline">—</output></div>
+          <div class="comparison-row difference"><span id="delta-label">相对基准</span><output id="delta">0.000 s</output></div>
+          <div class="reserve-block">
+            <div class="reserve-head"><span>冲线余量</span><output id="eligibility" data-eligible="true">余量达标</output></div>
+            <div class="reserve-values"><output id="finish-charge">— kJ</output><span>最低 <output id="reserve">400 kJ</output></span></div>
+          </div>
         </section>
 
         <section class="gate-section" aria-labelledby="gate-heading">
-          <div class="section-title"><svg class="icon"><use href="#i-tune"/></svg><h2 id="gate-heading">弯位调校</h2></div>
+          <div class="section-title"><svg class="icon"><use href="#i-tune"/></svg><h2 id="gate-heading">赛段设置</h2></div>
           <div class="gate-pick">
-            <div class="gate-ident"><span id="gate-number" class="gate-number">T02</span><strong id="gate-name">折桥弯</strong></div>
+            <div class="gate-ident"><span id="gate-number" class="gate-number">S04</span><strong id="gate-name">望海弯</strong></div>
             <div class="step-buttons">
-              <button id="prev" class="icon-button" type="button" aria-label="上一个弯位"><svg class="icon"><use href="#i-left"/></svg></button>
-              <button id="next" class="icon-button" type="button" aria-label="下一个弯位"><svg class="icon"><use href="#i-right"/></svg></button>
+              <button id="prev" class="icon-button" type="button" aria-label="上一个赛段"><svg class="icon"><use href="#i-left"/></svg></button>
+              <button id="next" class="icon-button" type="button" aria-label="下一个赛段"><svg class="icon"><use href="#i-right"/></svg></button>
             </div>
           </div>
-          <div class="offset-info"><label for="offset">横向偏移</label><output id="offset-value" for="offset">+2 m</output></div>
-          <div class="offset-input">
-            <button id="decrease" class="adjust" type="button" aria-label="向左移动一米"><svg class="icon"><use href="#i-minus"/></svg></button>
-            <input id="offset" type="range" min="-11" max="11" step="1" value="2" aria-label="弯位横向偏移，单位米">
-            <button id="increase" class="adjust" type="button" aria-label="向右移动一米"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <div class="strategy-modes" role="group" aria-label="所选赛段的电助力档位">
+            <button id="mode-0" type="button" aria-pressed="false"><i class="line-swatch conserve"></i>保电</button>
+            <button id="mode-1" type="button" aria-pressed="false"><i class="line-swatch balanced"></i>均衡</button>
+            <button id="mode-2" type="button" aria-pressed="false"><i class="line-swatch attack"></i>强推</button>
           </div>
-          <div class="speed-row"><span>过弯速度</span><span><output id="corner-speed">—</output> <small>km/h</small></span><span class="reference-reading">中线 <output id="reference-speed">—</output></span></div>
+          <div class="segment-energy"><span>本段用电 <output id="sector-use">— kJ</output></span><span>制动回收 <output id="sector-regen">— kJ</output></span></div>
           <div class="edit-tools">
             <button id="undo" type="button" class="button-quiet" disabled><svg class="icon"><use href="#i-undo"/></svg>撤销</button>
             <button id="reset" type="button" class="button-quiet"><svg class="icon"><use href="#i-reset"/></svg>恢复初稿</button>
@@ -104,10 +107,20 @@
 
     <section class="telemetry" aria-labelledby="telemetry-heading">
       <div class="telemetry-head">
-        <div class="section-title"><svg class="icon"><use href="#i-chart"/></svg><h2 id="telemetry-heading">速度遥测</h2><span class="telemetry-hint">点击曲线定位回放</span></div>
-        <div class="legend chart-legend" aria-label="遥测图例"><span><i class="line-swatch current"></i>试跑线</span><span><i class="line-swatch reference"></i>中线</span></div>
+        <div class="section-title"><svg class="icon"><use href="#i-chart"/></svg><h2 id="telemetry-heading">电量遥测</h2><span class="telemetry-hint">点击曲线定位回放</span></div>
+        <div class="legend chart-legend" aria-label="遥测图例"><span><i class="line-swatch current"></i>试跑策略</span><span><i class="line-swatch reference"></i>基准策略</span></div>
       </div>
-      <svg id="chart" xmlns="http://www.w3.org/2000/svg" aria-label="试跑线与赛道中线的速度随距离变化"></svg>
+      <svg id="chart" xmlns="http://www.w3.org/2000/svg" aria-label="试跑策略与基准策略的电池余量随距离变化"></svg>
+    </section>
+    <section class="optimizer" aria-labelledby="optimizer-heading">
+      <div class="optimizer-copy">
+        <h2 id="optimizer-heading">策略求解</h2>
+        <p id="best-result" role="status">比较 6,561 种部署组合，找出余量达标的最快圈。</p>
+      </div>
+      <div class="optimizer-actions">
+        <button id="search-best" class="export-button" type="button"><svg class="icon"><use href="#i-search"/></svg>穷举最优</button>
+        <button id="apply-best" class="export-button apply-best" type="button" hidden>载入最优</button>
+      </div>
     </section>
     <footer class="workspace-foot"><span class="save-state"><svg class="icon"><use href="#i-save"/></svg><span id="storage" role="status">本地草稿</span></span><span id="status" role="status"></span></footer>
   </main>
@@ -115,9 +128,9 @@
   <dialog id="help" aria-labelledby="help-heading">
     <div class="help-heading"><div class="section-title"><svg class="icon"><use href="#i-guide"/></svg><h2 id="help-heading">操作指南</h2></div><button id="close-help" class="icon-button" aria-label="关闭操作指南" type="button"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <div class="help-body">
-      <h3>选弯，移动走线</h3><p>拖动图中的弯位，或用左右箭头选弯，再用滑杆或加减按钮每次横移 1 米。方向以车辆行进方向为准。</p>
-      <h3>用圈时检验判断</h3><p>先试着把 T02 折桥弯向右移，观察相对中线的时间差。两车使用相同的车辆参数，圈时越短越快，负差值表示领先。</p>
-      <h3>回看两车表现</h3><p>启动双车回放，以 4 倍速同场比较。拖动时间轴或点击速度曲线，检查一段路上两车的位置。</p>
+      <h3>为每个赛段选档</h3><p>点击赛段或用左右按钮选段，再选择保电、均衡或强推。试试改变 S04 望海弯的档位，查看本段用电、制动回收和整圈用时。</p>
+      <h3>留足 400 kJ 冲线</h3><p>出发时电池有 700 kJ，最多储存 1,200 kJ。冲线时至少保留 400 kJ 才算合格。在合格的部署方案中，用时越短，成绩越好。</p>
+      <h3>回看与求解</h3><p>双车回放以 4 倍速比较橙色试跑车与白色虚线基准车。拖动时间轴或点击电量曲线定位。穷举最优会检验所有档位组合，点击载入最优即可查看各段部署。</p>
     </div>
   </dialog>
 

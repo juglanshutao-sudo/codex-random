@@ -1,4 +1,4 @@
-/* Circuit survey drawing and lateral line controls. Distances in the SVG are metres. */
+/* Circuit survey drawing and sector selection. Distances in the SVG are metres. */
 (function (root) {
   'use strict';
 
@@ -116,7 +116,6 @@
     element(gantry,'rect',{x:-3,y:-width,width:6,height:width*2,fill:'url(#'+id+'checks)'});
     line(gantry, 'M0 16v10h8','#8d9687',0.9);
     text(gantry,11,29,'S/F',{'font-size':9.5,fill:'#c6cabb','letter-spacing':1});
-    return asphalt;
   }
 
   const tagPositions = [
@@ -124,46 +123,67 @@
     [469,245],[275,36],[143,113],[38,247]
   ];
 
-  function gateControl(layer, model, i, handlers) {
-    const code = 'T'+String(i+1).padStart(2,'0');
+  const modes = [
+    {name:'保电', color:'#69c7ac', dash:'0.1 7.5'},
+    {name:'均衡', color:'#f5c568', dash:'10 7'},
+    {name:'强推', color:'#ff7136', dash:'none'}
+  ];
+
+  function zoneControl(roads, labels, model, i, onSelect) {
+    const zone = model.zones[i], center = model.center;
+    const position = center[zone.gateIndex];
+    const points = center.slice(zone.index,zone.end);
+    points.push(center[zone.end%center.length]);
+    const d = pointList(points), code = 'S'+String(i+1).padStart(2,'0');
     const [tx,ty] = tagPositions[i];
-    const group = element(layer,'g', {
-      class:'apex-gate','data-gate':i, tabindex:0, role:'slider',
-      'aria-label': code+' '+model.gates[i].name+'横移',
-      'aria-valuemin':-model.maxOffset,'aria-valuemax':model.maxOffset
-    });
-    const leader = line(group,'','currentColor',1.15,{class:'apex-leader'});
-    const cross = line(group,'',orange,1.9,{class:'apex-cross'});
-    const focus = element(group,'circle',{r:10.6,class:'apex-focus',fill:'none',stroke:orange,'stroke-width':1.2});
-    const handle = element(group,'circle',{r:4.8,class:'apex-handle','stroke-width':2.2,stroke:'currentColor', fill:ink});
-    const dot = element(group,'circle',{r:2.4,class:'apex-core',fill:orange});
-    const hit = element(group,'circle',{r:22,fill:'transparent'});
-    const tag = element(group,'g',{class:'apex-tag',transform:'translate('+tx+' '+ty+')'});
-    element(tag,'rect',{x:-24,y:-16,width:48,height:32,fill:'transparent'});
-    element(tag,'rect',{class:'apex-plate',x:-18,y:-9,width:36,height:18,rx:2,stroke:'currentColor','stroke-width':1});
-    text(tag,0,0,code,{'text-anchor':'middle','dominant-baseline':'central','font-size':11.8,'font-weight':700,'letter-spacing':0.25});
-    group.addEventListener('pointerdown', event => handlers.down(event,i,group));
-    group.addEventListener('keydown', event => handlers.key(event,i));
-    group.addEventListener('click', event => { if (!event.detail) handlers.select(i); });
-    const p = model.center[model.gates[i].index];
-    const near = shifted(p, -model.halfWidth-2), far = shifted(p, model.halfWidth+2);
-    function cap(point) {
-      const dx = 2.7*p.ny, dy = -2.7*p.nx;
-      return pointList([{x:point.x-dx,y:point.y-dy},{x:point.x+dx,y:point.y+dy}]);
+    const band = line(roads,d,ink,8,{'data-zone-band':i,'pointer-events':'none'});
+    const strip = line(roads,d,ink,3.8,{'data-zone-line':i,'stroke-linecap':'round','pointer-events':'none'});
+    if (zone.index !== 0) {
+      const cut = center[zone.index];
+      line(roads,pointList([shifted(cut,-10),shifted(cut,10)]),'#c5cbbd',1,{'pointer-events':'none',opacity:0.75});
     }
-    cross.setAttribute('d', pointList([near,far])+cap(near)+cap(far));
-    return function draw(position, offset, selected, scale) {
+    const roadHit = line(roads,d,'transparent',model.halfWidth*2+2,{
+      'data-zone-hit':i,'pointer-events':'stroke',cursor:'pointer'
+    });
+    const group = element(labels,'g',{
+      class:'apex-gate','data-gate':i,tabindex:0,role:'button'
+    });
+    const leader = line(group,'','currentColor',1.15);
+    const focus = element(group,'circle',{cx:position.x,cy:position.y,class:'apex-focus',fill:'none',stroke:'currentColor','stroke-width':1.2});
+    const handle = element(group,'circle',{cx:position.x,cy:position.y,class:'apex-handle',stroke:'currentColor',fill:ink});
+    const dot = element(group,'circle',{cx:position.x,cy:position.y,class:'apex-core',fill:'currentColor'});
+    // Keep the anchor squarely on the road. The full road and label are selectable.
+    const tag = element(group,'g',{class:'apex-tag'});
+    element(tag,'rect',{x:-24,y:-16,width:48,height:32,fill:'transparent'});
+    element(tag,'rect',{class:'apex-plate',x:-18,y:-9,width:36,height:18,rx:2,'stroke-width':1});
+    text(tag,0,0,code,{'text-anchor':'middle','dominant-baseline':'central','font-size':11.8,'font-weight':700,'letter-spacing':0.25});
+    function choose() {
+      group.focus({preventScroll:true});
+      onSelect(i);
+    }
+    roadHit.addEventListener('click',choose);
+    group.addEventListener('click',choose);
+    group.addEventListener('keydown',event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      choose();
+    });
+    return function draw(level,selected,scale) {
+      const mode = modes[level];
+      group.setAttribute('aria-label',code+' '+zone.name+'，'+mode.name);
+      group.setAttribute('aria-pressed',String(selected));
       group.setAttribute('data-selected',String(selected));
-      group.setAttribute('aria-valuenow', String(offset));
-      group.setAttribute('aria-valuetext',offset+' 米');
-      for (const part of [focus,handle,dot,hit]) {
-        part.setAttribute('cx',position.x);
-        part.setAttribute('cy',position.y);
-      }
+      group.style.setProperty('--zone-color',mode.color);
+      strip.setAttribute('stroke',mode.color);
+      strip.setAttribute('stroke-dasharray',mode.dash);
+      strip.setAttribute('data-level',level);
+      strip.setAttribute('stroke-width',selected ? 4.4 : 3.8);
+      band.setAttribute('stroke',mode.color);
+      band.setAttribute('stroke-width',selected ? 18 : 7);
+      band.setAttribute('opacity',selected ? 0.32 : 0.13);
       handle.setAttribute('r',selected ? Math.max(6.2,5*scale) : Math.max(4.8,2.75*scale));
       focus.setAttribute('r',Math.max(10.4,8.15*scale));
       dot.setAttribute('r',Math.max(2.4,2*scale));
-      hit.setAttribute('r',Math.max(22,14*scale));
       const halfTag = 18*scale;
       const tagX = Math.max(halfTag+5,Math.min(808-halfTag-5,tx));
       tag.setAttribute('transform','translate('+tagX+' '+ty+') scale('+scale+')');
@@ -195,128 +215,64 @@
     svg.replaceChildren();
     svg.setAttribute('viewBox','0 0 808 400');
     svg.setAttribute('role','group');
-    svg.setAttribute('aria-label','赛道平面图，选择弯位后拖动或用方向键调整横向位置');
+    svg.setAttribute('aria-label','能量部署赛道图，点击路段或编号选择赛段，键盘可用回车或空格选择');
     svg.style.display = 'block';
     svg.style.width = '100%';
     svg.style.background = ink;
     const defs = element(svg,'defs');
     patterns(defs,id);
     element(defs,'style',{},`
-      .apex-gate { color:#a3ab9b; cursor:grab; touch-action:none; outline:none; user-select:none }
-      .apex-gate:active { cursor:grabbing }
-      .apex-gate .apex-plate { fill:#252c26; stroke:#747f70 }
+      .apex-gate {color:#a8b0a0;cursor:pointer;outline:none;user-select:none}
+      .apex-gate .apex-plate {fill:#252c26;stroke:#7a8574}
       .apex-gate text {fill:#e3e7db}
-      .apex-gate .apex-core,.apex-gate .apex-cross,.apex-gate .apex-focus {opacity:0}
-      .apex-gate[data-selected="true"] {color:#ff8a55}
-      .apex-gate[data-selected="true"] .apex-core,.apex-gate[data-selected="true"] .apex-cross {opacity:1}
-      .apex-gate[data-selected="true"] .apex-focus {opacity:.72;stroke-dasharray:2 2}
-      .apex-gate[data-selected="true"] .apex-plate {fill:#ff7136;stroke:#ff925f}
-      .apex-gate[data-selected="true"] text {fill:#191d19}
-      .apex-gate:hover .apex-plate,.apex-gate:focus-visible .apex-plate {stroke:#f2f2dc;stroke-width:1.5}
-      .apex-gate:focus-visible .apex-focus {opacity:1;stroke-dasharray:none}
-      .apex-gate .apex-handle,.apex-gate .apex-focus,.apex-gate .apex-cross {vector-effect:non-scaling-stroke}
-      .apex-gate .apex-handle {stroke-width:1.6px}
-      .apex-gate[data-selected="true"] .apex-handle {stroke-width:2px}
+      .apex-gate .apex-core,.apex-gate .apex-focus {opacity:0}
+      .apex-gate[aria-pressed="true"] {color:var(--zone-color)}
+      .apex-gate[aria-pressed="true"] .apex-core {opacity:1}
+      .apex-gate[aria-pressed="true"] .apex-focus {opacity:.8;stroke-dasharray:2 2}
+      .apex-gate[aria-pressed="true"] .apex-plate {fill:currentColor;stroke:currentColor}
+      .apex-gate[aria-pressed="true"] text {fill:#191d19}
+      .apex-gate:hover .apex-plate,.apex-gate:focus-visible .apex-plate {stroke:#ffffeb;stroke-width:1.8}
+      .apex-gate:focus-visible .apex-focus {opacity:1;stroke:#ffffeb;stroke-dasharray:none}
+      .apex-handle,.apex-focus {vector-effect:non-scaling-stroke}
+      .apex-handle {stroke-width:1.6px}
+      .apex-gate[aria-pressed="true"] .apex-handle {stroke-width:2px}
     `);
     const site = element(svg,'g',{'aria-hidden':'true'});
     sitePlan(site,id);
-    const asphalt = surface(site,model,id);
-    const driving = element(svg,'g',{'aria-hidden':'true','pointer-events':'none'});
-    const shadow = line(driving,'','#262b24',4.5,{opacity:0.65});
-    const trajectory = line(driving,'',orange,2.85,{'stroke-linejoin':'round'});
-    line(driving,asphalt,'#e1e5d5',1.4,{'stroke-dasharray':'4.5 6.5',opacity:0.83});
-    const controlLayer = element(svg,'g');
-    const carLayer = element(svg,'g',{'aria-hidden':'true'});
+    surface(site,model,id);
+    const roads = element(svg,'g',{'aria-hidden':'true'});
+    const labels = element(svg,'g');
+    const carLayer = element(svg,'g',{'aria-hidden':'true','pointer-events':'none'});
     const ghost = car(carLayer,true), current = car(carLayer,false);
-    let offsets = model.zero, run = null, drag = null;
-    function select(i) { callbacks.onSelect?.(i); }
-
-    function svgPoint(event) {
-      const point = svg.createSVGPoint();
-      point.x = event.clientX;
-      point.y = event.clientY;
-      return point.matrixTransform(svg.getScreenCTM().inverse());
-    }
-
-    function down(event,i,group) {
-      if (drag || event.button !== 0 || !event.isPrimary) return;
-      event.preventDefault();
-      group.focus({preventScroll:true});
-      select(i);
-      const point = svgPoint(event);
-      drag = {i, group, point, start:offsets[i], pointer:event.pointerId, edited:false};
-      group.setPointerCapture(event.pointerId);
-    }
-
-    function key(event,i) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        select(i);
-        return;
-      }
-      const direction = {ArrowLeft:-1, ArrowDown:-1, ArrowUp:1, ArrowRight:1}[event.key];
-      if (!direction && event.key !== 'Home' && event.key !== 'End') return;
-      event.preventDefault();
-      select(i);
-      const limit = model.maxOffset;
-      const value = event.key === 'Home' ? -limit : event.key === 'End' ? limit : offsets[i]+direction*(event.shiftKey ? 5 : 1);
-      callbacks.onEditStart?.();
-      callbacks.onOffset?.(i,Math.max(-limit,Math.min(limit,value)));
-      callbacks.onEditEnd?.();
-    }
-
-    svg.addEventListener('pointermove', event => {
-      if (!drag || event.pointerId !== drag.pointer) return;
-      const point = svgPoint(event), center = model.center[model.gates[drag.i].index];
-      const change = (point.x-drag.point.x)*center.nx+(point.y-drag.point.y)*center.ny;
-      const value = Math.max(-model.maxOffset, Math.min(model.maxOffset,Math.round(drag.start+change)));
-      if (value === offsets[drag.i]) return;
-      if (!drag.edited) { drag.edited = true; callbacks.onEditStart?.(); }
-      callbacks.onOffset?.(drag.i,value);
-    });
-    function end(event) {
-      if (!drag || event.pointerId !== drag.pointer) return;
-      const previous = drag;
-      drag = null;
-      if (previous.group.hasPointerCapture(event.pointerId)) previous.group.releasePointerCapture(event.pointerId);
-      if (previous.edited) callbacks.onEditEnd?.();
-    }
-    for (const type of ['pointerup','pointercancel','lostpointercapture']) svg.addEventListener(type,end);
-    const controls = model.gates.map((_,i) => gateControl(controlLayer,model,i,{down,key,select}));
-
-    // The map uses metres while a corner code needs a readable screen size.
+    const controls = model.zones.map((_,i) => zoneControl(roads,labels,model,i,selected => callbacks.onSelect?.(selected)));
+    // The map uses metres while a sector code needs a readable screen size.
     const tagScale = () => Math.max(1,10.8/(11.8*(svg.getScreenCTM()?.a || 1)));
-    let labelScale = tagScale(), selectedGate = -1;
+    let labelScale = tagScale(), levels = null, selectedZone = -1;
     function drawControls() {
-      if (run) controls.forEach((draw,i) => draw(run.points[model.gates[i].index],offsets[i],selectedGate===i,labelScale));
+      if (levels) controls.forEach((draw,i) => draw(levels[i],selectedZone===i,labelScale));
     }
     new ResizeObserver(() => {
       labelScale = tagScale();
       drawControls();
     }).observe(svg);
 
-    function update(nextRun,nextOffsets,selected) {
-      if (run !== nextRun) {
-        const d = pointList(nextRun.points,true);
-        shadow.setAttribute('d',d);
-        trajectory.setAttribute('d',d);
-      }
-      run = nextRun;
-      offsets = nextOffsets;
-      selectedGate = selected;
+    function update(run,nextLevels,selected) {
+      levels = nextLevels;
+      selectedZone = selected;
       drawControls();
     }
 
-    function place(node,position,points) {
+    function place(node,position) {
       if (!position) { node.setAttribute('display','none'); return; }
+      const points = model.center;
       const p = points[position.index], q = points[(position.index+1)%points.length];
       const angle = Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
       node.removeAttribute('display');
       node.setAttribute('transform','translate('+position.x+' '+position.y+') rotate('+angle+')');
     }
     function cars(currentPosition,refPosition) {
-      place(ghost,refPosition,model.center);
-      place(current,currentPosition,run ? run.points : model.center);
+      place(ghost,refPosition);
+      place(current,currentPosition);
     }
     return {update,cars};
   }

@@ -1,6 +1,3 @@
-/* Planar, flying-lap point mass. Coordinates and distances are meters, time
-   is seconds, speeds are m/s. Grip, acceleration and braking are independent
-   constants; elevation, tire transients, combined grip and drag are omitted. */
 (function (root, factory) {
   const model = factory();
   if (typeof module === 'object' && module.exports) module.exports = model;
@@ -8,9 +5,16 @@
 })(globalThis, function () {
   'use strict';
 
-  const vehicle = Object.freeze({lateral: 14, acceleration: 4.3, braking: 9.5, topSpeed: 70});
+  // Energy in kJ, power in kW, mass in kg. Independent longitudinal and
+  // lateral grip limits; level road, no aero, battery heat or fuel model.
+  const vehicle = Object.freeze({
+    lateral: 14, acceleration: 2.45, braking: 9.5, topSpeed: 70,
+    mass: 850, startSpeed: 34, motorAcceleration: 3.8,
+    motorPower: Object.freeze([0, 70, 155]), driveEfficiency: 0.9,
+    regenPower: 48, regenEfficiency: 0.65
+  });
+  const capacity = 1200, startCharge = 700, reserve = 400;
   const halfWidth = 14;
-  const maxOffset = 11;
 
   // Control polygon of the original periodic uniform cubic B-spline.
   const anchors = [
@@ -70,78 +74,137 @@
     }
     return {name, index};
   });
-  const zero = Object.freeze(gates.map(() => 0));
-  // Periodic quintic smoothstep is monotone with zero slope and curvature at both gates.
-  const weights = center.map((_, i) => {
-    let k = gates.findIndex(g => g.index > i);
-    if (k === -1) k = 0;
-    const j = (k + gates.length - 1) % gates.length;
-    const gap = (gates[k].index - gates[j].index + n) % n;
-    const u = ((i - gates[j].index + n) % n) / gap;
-    return {j, k, w: u*u*u*(10+u*(-15+6*u))};
-  });
-
-  function solvePath(points, car = vehicle) {
-    const count = points.length;
-    const edges = points.map((p, i) => distance(p, points[(i+1) % count]));
-    // Circumcircle curvature from three successive stations. Squared speed
-    // makes both longitudinal limits linear in the distance of each segment.
-    const squared = points.map((p, i) => {
-      const prev = points[(i+count-1) % count], next = points[(i+1) % count];
-      const cross = (p.x-prev.x)*(next.y-p.y) - (p.y-prev.y)*(next.x-p.x);
-      const denominator = edges[(i+count-1) % count] * edges[i] * distance(prev, next);
-      const curvature = 2*Math.abs(cross) / denominator;
-      return Math.min(car.topSpeed ** 2, car.lateral / curvature);
-    });
-    // Start at the globally slowest corner. Every monotone propagation can
-    // travel around the entire ring, including across the start/finish.
-    const slowest = squared.indexOf(Math.min(...squared));
-    for (let s = 0; s < count; s++) {
-      const i = (slowest+s) % count, j = (i+1) % count;
-      squared[j] = Math.min(squared[j], squared[i] + 2*car.acceleration*edges[i]);
-    }
-    for (let s = count-1; s >= 0; s--) {
-      const i = (slowest+s) % count, j = (i+1) % count;
-      squared[i] = Math.min(squared[i], squared[j] + 2*car.braking*edges[i]);
-    }
-    const speeds = squared.map(Math.sqrt), times = [0], distances = [0];
-    edges.forEach((ds, i) => {
-      times.push(times[i] + 2*ds/(speeds[i] + speeds[(i+1) % count]));
-      distances.push(distances[i] + ds);
-    });
-    return {points, speeds, times, distances, length: distances[count], lap: times[count]};
+  // The first sector starts on the main straight. Interior cuts fall between
+  // neighbouring named corners, so each sector contains its map marker.
+  const starts = gates.map((g, i) => i === 0 ? 0 : Math.round((g.index+gates[i-1].index)/2));
+  const zones = gates.map((g, i) => ({
+    name: g.name, index: starts[i], end: starts[i+1] ?? n, gateIndex: g.index
+  }));
+  const zoneAt = new Uint8Array(n);
+  zones.forEach((z, k) => zoneAt.fill(k, z.index, z.end));
+  const baseLevels = Object.freeze([0,1,0,1,0,0,0,1]);
+  const initial = Object.freeze([0,1,0,2,0,0,0,1]);
+  const distances = center.map(p => p.station).concat(trackLength);
+  const edges = center.map((_, i) => distances[i+1]-distances[i]);
+  const baseWork = edges.map(ds => vehicle.mass*vehicle.acceleration*ds/1000);
+  // The backward envelope reserves enough road to brake into each downstream
+  // corner and to cross the line at the common specified terminal speed.
+  const envelope = new Float64Array(n+1);
+  envelope[n] = vehicle.startSpeed ** 2;
+  for (let i = n-1; i >= 0; i--) {
+    const previous = (i+n-1)%n, next = (i+1)%n;
+    const p = center[i], a = center[previous], b = center[next];
+    const cross = (p.x-a.x)*(b.y-p.y) - (p.y-a.y)*(b.x-p.x);
+    const curvature = 2*Math.abs(cross)/(edges[previous]*edges[i]*distance(a,b));
+    envelope[i] = Math.min(vehicle.topSpeed**2, vehicle.lateral/curvature,
+      envelope[i+1] + 2*vehicle.braking*edges[i]);
   }
 
-  function solve(offsets = zero) {
-    const values = gates.map((_, i) => {
-      const raw = offsets[i];
-      return Number.isFinite(raw) ? Math.max(-maxOffset, Math.min(maxOffset, raw)) : 0;
-    });
-    const points = center.map((p, i) => {
-      const {j, k, w} = weights[i];
-      const offset = values[j] + (values[k]-values[j])*w;
-      return {x: p.x+p.nx*offset, y: p.y+p.ny*offset};
-    });
-    return solvePath(points);
+  const newState = () => ({speed: vehicle.startSpeed, energy: startCharge, time: 0});
+  function sector(entry, k, level, trace) {
+    const zone = zones[k], power = vehicle.motorPower[level];
+    let {speed, energy, time} = entry;
+    let used = 0, recovered = 0;
+    for (let i = zone.index; i < zone.end; i++) {
+      const ds = edges[i], squared = speed*speed;
+      // Conservative power integration: even at maximum torque the edge
+      // cannot be traversed sooner than this. Actual electric draw is then
+      // limited to wheel work that combustion propulsion cannot supply.
+      const maxSpeed = Math.sqrt(squared+2*(vehicle.acceleration+vehicle.motorAcceleration)*ds);
+      const motorWork = Math.min(power*2*ds/(speed+maxSpeed), vehicle.mass*vehicle.motorAcceleration*ds/1000,
+        energy*vehicle.driveEfficiency);
+      const nextSquared = Math.min(envelope[i+1], squared+2000*(baseWork[i]+motorWork)/vehicle.mass);
+      const nextSpeed = Math.sqrt(nextSquared), dt = 2*ds/(speed+nextSpeed);
+      const deltaK = vehicle.mass*(nextSquared-squared)/2000;
+      const spent = Math.min(energy, motorWork/vehicle.driveEfficiency, Math.max(0, deltaK-baseWork[i])/vehicle.driveEfficiency);
+      const harvest = Math.min(Math.max(0,-deltaK)*vehicle.regenEfficiency, vehicle.regenPower*dt, capacity-energy);
+      energy += harvest-spent;
+      used += spent;
+      recovered += harvest;
+      if (trace) {
+        trace.speeds[i] = speed;
+        trace.times[i+1] = time+dt;
+        trace.charge[i+1] = energy;
+      }
+      time += dt;
+      speed = nextSpeed;
+    }
+    if (trace) trace.zones[k] = {used, recovered, time: time-entry.time};
+    return {speed, energy, time};
   }
-
+  function solve(input = initial) {
+    const levels = zones.map((_, i) => [0,1,2].includes(input?.[i]) ? input[i] : 0);
+    const result = {points: center, distances, length: trackLength, levels, zones: [], zoneAt,
+      speeds: new Float64Array(n), times: new Float64Array(n+1), charge: new Float64Array(n+1)};
+    let state = newState();
+    result.charge[0] = state.energy;
+    for (let k = 0; k < zones.length; k++) state = sector(state, k, levels[k], result);
+    return Object.assign(result, {
+      lap: state.time, finishSpeed: state.speed, finishCharge: state.energy,
+      valid: state.energy >= reserve,
+      used: result.zones.reduce((sum, z) => sum+z.used, 0),
+      recovered: result.zones.reduce((sum, z) => sum+z.recovered, 0)
+    });
+  }
   function atTime(run, time) {
     let t = time % run.lap;
     if (t < 0) t += run.lap;
-    let i = 0, hi = run.points.length;
+    let i = 0, hi = n;
     while (i+1 < hi) {
       const mid = Math.floor((i+hi)/2);
       if (run.times[mid] <= t) i = mid;
       else hi = mid;
     }
-    const j = (i+1) % run.points.length;
-    const p = run.points[i], q = run.points[j];
+    const j = (i+1)%n, p = center[i], q = center[j];
     const elapsed = t-run.times[i], duration = run.times[i+1]-run.times[i];
-    const speed = run.speeds[i] + (run.speeds[j]-run.speeds[i]) * elapsed/duration;
-    const traveled = (run.speeds[i]+speed)*elapsed/2;
-    const fraction = traveled / (run.distances[i+1]-run.distances[i]);
-    return {index: i, fraction, speed, x: p.x + fraction*(q.x-p.x), y: p.y + fraction*(q.y-p.y)};
+    const speed = run.speeds[i]+(run.speeds[j]-run.speeds[i])*elapsed/duration;
+    const fraction = (run.speeds[i]+speed)*elapsed/(2*edges[i]);
+    return {index:i, fraction, speed, x:p.x+fraction*(q.x-p.x), y:p.y+fraction*(q.y-p.y)};
   }
 
-  return {center, gates, zero, halfWidth, maxOffset, trackLength, vehicle, solve, solvePath, atTime};
+  // Prefixes of identical sector settings have identical entry states. Share
+  // their integration while still checking every complete strategy.
+  function search() {
+    const levels = [], summary = {lap:Infinity, examined:0, feasible:0, levels:null};
+    function* visit(k, entry) {
+      for (let level = 0; level <= 2; level++) {
+        levels[k] = level;
+        const exit = sector(entry, k, level);
+        if (k+1 < zones.length) yield* visit(k+1, exit);
+        else {
+          summary.examined++;
+          if (exit.energy >= reserve) {
+            summary.feasible++;
+            if (exit.time < summary.lap) {
+              summary.lap = exit.time;
+              summary.levels = levels.slice();
+            }
+          }
+          yield;
+        }
+      }
+    }
+    return {iterator:visit(0,newState()), summary};
+  }
+  function searchResult(summary) {
+    return Object.assign(solve(summary.levels), {examined:summary.examined, feasible:summary.feasible});
+  }
+  function best() {
+    const {iterator, summary} = search();
+    while (!iterator.next().done) { /* exhaust every policy */ }
+    return searchResult(summary);
+  }
+  async function bestAsync() {
+    const {iterator, summary} = search();
+    let started = Date.now();
+    for (const ignored of iterator) {
+      if (Date.now()-started >= 16) {
+        await new Promise(resolve => setTimeout(resolve,0));
+        started = Date.now();
+      }
+    }
+    return searchResult(summary);
+  }
+  return {center, gates, zones, zoneAt, halfWidth, trackLength, vehicle, capacity, startCharge, reserve,
+    initial, baseLevels, solve, atTime, best, bestAsync};
 });
