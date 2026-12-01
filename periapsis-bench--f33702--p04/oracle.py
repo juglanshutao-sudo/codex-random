@@ -9,6 +9,24 @@ def exact(x):
     return mp.mpf(numerator) / denominator
 
 
+def residual_sign_audit(e, M, E):
+    """Compare the update-direction sign for exactly represented inputs."""
+    if not (math.isfinite(e) and 0 <= e < 1 and
+            math.isfinite(M) and abs(M) <= math.pi and
+            math.isfinite(E) and abs(E) <= math.pi):
+        raise ValueError("require 0 <= e < 1 and finite |M|, |E| <= pi")
+    # Allow for cancellation of the entire linear term in the subnormal regime.
+    digits = 110 + (int(max(0, -2 * math.log10(abs(E)))) if E else 0)
+    with mp.workdps(digits):
+        trial = exact(E)
+        reference_value = trial - exact(e) * mp.sin(trial) - exact(M)
+        value = residual(E, e, M)
+        return dict(e_hex=e.hex(), M_hex=M.hex(), E_hex=E.hex(),
+                    binary64_residual=value, reference_digits=digits,
+                    reference_residual=mp.nstr(reference_value, 25),
+                    same_sign=bool(mp.sign(value) == mp.sign(reference_value)))
+
+
 def reference(e, M, digits=90):
     # Multiprecision direct sine, with no Taylor polynomial or binary64 Newton.
     with mp.workdps(digits):

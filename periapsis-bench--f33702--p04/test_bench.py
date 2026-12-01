@@ -64,6 +64,14 @@ class KeplerTests(unittest.TestCase):
             for method in ("mean", "cubic", "bisect", "tight"):
                 self.assertEqual(solve(e, M, method).E, float(reference(e,M)))
 
+    def test_reviewed_wrong_sign_is_auditable(self):
+        cmd = [sys.executable, str(Path(__file__).with_name("bench.py")), "sign",
+               "0x1.fffffffffffffp-1", "0x1.658b42bc95019p-6", "0.51"]
+        row = json.loads(subprocess.check_output(cmd, text=True))
+        self.assertGreater(row["binary64_residual"], 0)
+        self.assertLess(float(row["reference_residual"]), 0)
+        self.assertFalse(row["same_sign"])
+
     def test_failure_is_visible(self):
         r = solve(.99, .4, "bisect", limit=1)
         self.assertEqual(r.status, "limit")

@@ -8,7 +8,7 @@ from statistics import median
 import sys
 import mpmath as mp
 
-from oracle import metrics, reference
+from oracle import metrics, reference, residual_sign_audit
 from solver import solve
 
 
@@ -113,6 +113,10 @@ def main():
     one.add_argument("eccentricity", type=number)
     one.add_argument("mean_anomaly", type=number)
     one.add_argument("--tolerance", type=number, default=1e-14)
+    audit = sub.add_parser("sign", help="audit the binary64 sign at a trial iterate")
+    audit.add_argument("eccentricity", type=number)
+    audit.add_argument("mean_anomaly", type=number)
+    audit.add_argument("trial_E", type=number)
     sweep = sub.add_parser("study", help="run the frozen grid, controls and sensitivity")
     sweep.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -121,6 +125,9 @@ def main():
         return
     e, M = args.eccentricity, args.mean_anomaly
     try:
+        if args.command == "sign":
+            print(json.dumps(residual_sign_audit(e, M, args.trial_E), indent=2))
+            return
         solve(e, M, "mean", tolerance=args.tolerance)  # validate before oracle solve
         ref = reference(e, M)
         print(json.dumps(dict(**inputs(e, M), E_reference=mp.nstr(ref, 55),

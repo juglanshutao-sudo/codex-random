@@ -66,6 +66,8 @@ def solve(e, M, method="cubic", *, tolerance=1e-14, limit=64):
         x = min(hi, max(lo, cubic_seed(e, magnitude)))
     else:
         x = lo
+    # Updates below use rounded residual signs. Only the initial mathematical
+    # bounds are derived analytically; adjacent endpoints can miss the root.
     bisections = 0
     status = "limit"
     for count in range(1, limit + 1):
