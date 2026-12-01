@@ -56,23 +56,31 @@ def read_member(source):
         fail('ISIZE mismatch')
     if zlib.crc32(data) != expected_crc:
         fail('CRC32 mismatch')
-    return data, (size == len(EOF) and header + extra + tail == EOF)
+    return data
+
+
+def next_data(source, end):
+    """Advance over integrity-checked empty members to the next payload or final marker."""
+    while (address := source.tell()) < end:
+        data = read_member(source)
+        if source.tell() > end:
+            raise FormatError(f'compressed offset {address}: member overlaps final EOF marker')
+        if data:
+            return address, data
+    return end, b''
 
 
 def scan(source):
     """Return data starts, excluding the implicit origin, and total inflated length."""
+    end = find_marker(source)
+    source.seek(0)
     pairs = []
     total = 0
     while True:
-        address = source.tell()
-        data, terminal = read_member(source)
-        if terminal:
-            if source.read(1):
-                raise FormatError(f'compressed offset {address}: bytes after EOF marker')
-            return pairs, total
+        address, data = next_data(source, end)
         if not data:
-            raise FormatError(f'compressed offset {address}: unexpected empty member')
-        if address:
+            return pairs, total
+        if total:
             pairs.append((address, total))
         total += len(data)
 
@@ -133,7 +141,9 @@ def extract(source, index, offset, length, output):
     source.seek(address)
     remain = length
     while True:
-        data, is_marker = read_member(source)
+        address, data = next_data(source, end)
+        if data and row and (row >= len(pairs) or pairs[row] != (address, absolute)):
+            raise FormatError('index disagrees at a crossed block boundary')
         skip = offset - absolute
         if skip > len(data):
             raise FormatError('requested offset exceeds the indexed data')
@@ -142,13 +152,11 @@ def extract(source, index, offset, length, output):
         remain -= len(chunk)
         if not remain:
             return
-        if is_marker:
+        if not data:
             raise FormatError('requested interval extends beyond EOF')
         offset += len(chunk)
         absolute += len(data)
         row += 1
-        if source.tell() != end and (row >= len(pairs) or pairs[row] != (source.tell(), absolute)):
-            raise FormatError('index disagrees at a crossed block boundary')
 
 
 def publish(path, producer):
