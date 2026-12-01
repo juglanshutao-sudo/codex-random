@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101318">
+<meta name="description" content="掠过一颗移动的行星，用引力调整探测器的出站速度和方向。三份离线飞越任务。">
+<title>借星 FLYBY · 引力飞越</title>
+<!-- STYLE -->
+</head>
+<body>
+<header class="masthead"><div class="mast-inner">
+  <div class="brand" aria-label="借星 Flyby"><span class="brand-orbit" aria-hidden="true"><i></i></span><b>FLYBY</b><span class="brand-slash" aria-hidden="true"></span><strong>借星</strong></div>
+  <nav aria-label="飞行工具">
+    <button class="nav-action" id="guideOpen"><span class="book-icon" aria-hidden="true"></span>飞行手册</button>
+    <button class="nav-action journal-open" id="logOpen"><span class="log-icon" aria-hidden="true"></span>航行日志 <span id="logCount" class="count">00</span></button>
+  </nav>
+</div></header>
+<main class="workspace">
+  <section class="mission-head" aria-label="航次选择">
+    <div><div class="mission-kicker"><span class="signal" aria-hidden="true"></span>引力飞越任务</div>
+      <h1><span id="missionTitle">借速出港</span><em id="missionEnglish" lang="en">Outbound Drift</em></h1>
+      <p id="missionDesc">调整入航偏距与速度，用行星引力加速离场。</p>
+    </div>
+    <div class="mission-nav" role="group" aria-label="切换航次">
+      <button id="missionPrev" aria-label="上一航次"><span class="chev prev" aria-hidden="true"></span></button>
+      <span>航次 <b id="missionNo">01 / 03</b></span>
+      <button id="missionNext" aria-label="下一航次"><span class="chev next" aria-hidden="true"></span></button>
+    </div>
+  </section>
+  <div class="workbench">
+    <section class="chart-panel" aria-labelledby="chartTitle">
+      <div class="chart-heading"><h2 id="chartTitle"><span class="reticle" aria-hidden="true"></span>飞越航图</h2>
+        <div class="frame-switch" role="group" aria-label="航图参考系"><button id="framePlanet" aria-pressed="true">行星系</button><button id="frameInertial" aria-pressed="false">惯性系</button></div>
+      </div>
+      <div class="plot-wrap"><canvas id="plot" role="img" aria-label="飞越航图，显示探测器轨迹、行星边界与入射延长线。数值见下方读数。">飞越轨迹的数值见下方读数。</canvas></div>
+      <div class="plot-caption"><span class="legend"><i></i>飞越轨迹</span><span class="legend"><i class="dashed"></i>入射延长线</span><span id="frameNote"></span></div>
+      <div class="transport">
+        <button id="chartPlay" class="chart-play" hidden>暂停</button>
+        <span class="transport-state" id="plotPhase">轨迹预演</span>
+        <input type="range" id="timeline" min="0" max="1000" value="0" step="1" aria-label="飞越回放进度" disabled>
+        <output id="timeLabel" for="timeline">—</output>
+      </div>
+      <div id="mobileControls"></div>
+      <div class="telemetry" aria-label="轨道计算结果">
+        <div><span>最近离地高度</span><p><b id="nearMetric">—</b> <small>km</small></p></div>
+        <div><span>引力转向角</span><p><b id="bendMetric">—</b> <small>°</small></p></div>
+        <div><span>惯性系速度变化</span><p class="gain"><b id="gainMetric">—</b> <small>km/s</small></p></div>
+      </div>
+    </section>
+    <section class="flight-panel" id="flightPanel" aria-labelledby="planTitle">
+      <div class="plan-head"><h2 id="planTitle">飞行计划</h2><button type="button" class="reset" id="resetDraft" aria-label="恢复本航次初始参数"><span aria-hidden="true">↺</span> 复位</button></div>
+      <div class="inputs" id="inputs">
+        <div class="control"><div class="control-top"><label for="bSlider">瞄准偏距 <i>b</i></label><p><output id="bValue" for="bSlider">+3.8</output> <small>R</small></p></div>
+          <div class="range-line"><button class="nudge" data-slider="bSlider" data-step="-1" aria-label="偏距减一格">−</button>
+          <input type="range" id="bSlider" min="-5" max="5" step="0.1" value="3.8">
+            <button class="nudge" data-slider="bSlider" data-step="1" aria-label="偏距加一格">+</button></div>
+          <div class="scale"><span>−5.0 R</span><span>0</span><span>+5.0 R</span></div>
+          <p class="control-note">改变正负号，换到行星的另一侧。</p>
+        </div>
+        <div class="control"><div class="control-top"><label for="vSlider">入射余速 <i>v∞</i></label><p><output id="vValue" for="vSlider">6.4</output> <small>km/s</small></p></div>
+          <div class="range-line"><button class="nudge" data-slider="vSlider" data-step="-1" aria-label="余速减一格">−</button>
+          <input type="range" id="vSlider" min="4" max="10" step="0.1" value="6.4">
+            <button class="nudge" data-slider="vSlider" data-step="1" aria-label="余速加一格">+</button></div>
+          <div class="scale"><span>4.0 km/s</span><span>10.0 km/s</span></div>
+          <p class="control-note">相同偏距下，余速越低，转向越大。</p>
+        </div>
+      </div>
+      <div class="window-block" id="windowBlock"><div class="window-head"><h3>出站窗口</h3><span>惯性系 · 远场</span></div>
+        <table><thead><tr><th scope="col">读数</th><th scope="col">任务目标</th><th scope="col">预测</th></tr></thead>
+          <tbody><tr id="speedRow"><th scope="row">速度</th><td id="targetSpeed">—</td><td id="projectedSpeed">—</td></tr>
+            <tr id="headingRow"><th scope="row">航向</th><td id="targetHeading">—</td><td id="projectedHeading">—</td></tr></tbody></table>
+        <p id="feedback">正在计算航线…</p>
+      </div>
+      <div class="flight-action"><button class="execute" id="execute"><span class="launch-arrow" aria-hidden="true">↗</span><span id="executeLabel">执行飞越</span></button>
+        <button class="skip" id="skipFlight" hidden>跳至结果</button></div>
+    </section>
+  </div>
+  <p class="storage-note" id="storageNote" hidden></p>
+  <div class="sr-only" id="announcer" role="status"></div>
+  <noscript>启用 JavaScript 后即可计算和回放飞越轨迹。</noscript>
+</main>
+<dialog id="guideDialog" aria-labelledby="guideTitle"><div class="dialog-head"><h2 id="guideTitle">飞行手册</h2><button data-close aria-label="关闭飞行手册">×</button></div>
+  <div class="guide-content">
+    <p class="guide-intro">让速度和航向同时落进出站窗口，就完成了这一航次。</p>
+    <h3>从行星哪一侧飞过？</h3><p>瞄准偏距 <i>b</i> 是远处入射直线到行星中心的有符号距离。以行星半径 R 为单位，1 R 等于 4,600 km。沿入射方向看，正值从左侧入航，负值从右侧入航。离得越近，转弯越急，太近会碰到表面。</p>
+    <h3>速度是从哪里借来的？</h3><p>入射余速 <i>v∞</i> 是探测器在远处相对行星的速度。行星系里，飞远后的余速大小与入射相同。切到惯性系，行星本身向 +x 运动，这个速度与探测器改向前后的速度矢量相加，就会出现增速或减速。</p>
+    <h3>怎样核对一次飞越？</h3><p>航图从距行星中心 8 R 画起，任务表比较的是远场速度。航图随图幅旋转，右下角的 +x 是航向零度，逆时针为正。虚线沿入境点的速度方向直行。回放以近心时刻为 T=0，碰撞航线会提前结束。拖动滑块试算，执行飞越后可暂停、逐时回看。每次飞完会写入航行日志，日志可恢复参数，也可导出当前航线的逐点数据。</p>
+  </div>
+</dialog>
+<dialog id="logDialog" aria-labelledby="logTitle"><div class="dialog-head"><h2 id="logTitle">航行日志</h2><button data-close aria-label="关闭航行日志">×</button></div>
+  <div id="logList"></div><div class="log-footer"><button id="csvExport" class="outline-button">导出当前轨迹 CSV <span aria-hidden="true">↓</span></button></div>
+</dialog>
+<!-- SCRIPTS -->
+</body></html>

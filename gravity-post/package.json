@@ -1,0 +1,14 @@
+{
+  "name": "gravity-post-flyby",
+  "version": "1.0.0",
+  "private": true,
+  "description": "借星 · offline gravity-assist flight planner",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test checks/*.test.cjs",
+    "spike": "node checks/spike.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

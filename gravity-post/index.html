@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101318">
+<meta name="description" content="掠过一颗移动的行星，用引力调整探测器的出站速度和方向。三份离线飞越任务。">
+<title>借星 FLYBY · 引力飞越</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #101318; --surface: #1a1e24; --line: #343a40; --softline: #2b3037;
+  --text: #f2f3e9; --muted: #adb4ba; --quiet: #959fa7; --acid: #d3f378;
+  --amber: #f3b583; --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+* {box-sizing:border-box}
+html {min-width:280px}
+body {margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input {font:inherit}
+button {cursor:pointer;color:inherit;background:transparent;border:0}
+button:disabled {cursor:default;opacity:.42}
+button:focus-visible,input:focus-visible {outline:2px solid var(--acid);outline-offset:3px}
+[hidden] {display:none!important}
+button {touch-action:manipulation}
+h1,h2,h3,p {margin:0}
+.masthead {border-bottom:1px solid var(--softline);background:#13171b}
+.mast-inner,.workspace {width:min(1536px,100%);margin-inline:auto;padding-inline:clamp(20px,4.2vw,74px)}
+.mast-inner {min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand {display:flex;align-items:center;gap:13px;white-space:nowrap}
+.brand b {font:italic 950 27px/1 Arial,"DejaVu Sans",sans-serif;letter-spacing:-1.9px}
+.brand strong {font-size:20px;letter-spacing:.08em;line-height:1}
+.brand-slash {height:17px;width:1px;background:#596166;transform:skew(-15deg);margin:0 1px}
+.brand-orbit {position:relative;width:40px;height:35px;display:inline-block;transform:rotate(-31deg)}
+.brand-orbit::before {position:absolute;inset:9px -1px 7px;border:2.8px solid var(--acid);border-radius:50%;content:"";transform:rotate(-3deg);clip-path:polygon(0 0,100% 0,100% 100%,79% 100%,74% 52%,0 100%)}
+.brand-orbit i {position:absolute;left:12px;top:8px;width:18px;height:18px;background:var(--acid);border-radius:100%;box-shadow:-1px 2px 0 #13171b}
+.brand-orbit::after {content:"";position:absolute;right:-2px;top:12px;width:5px;height:5px;background:var(--acid);border-radius:50%}
+nav {display:flex;align-items:center;gap:clamp(12px,2.8vw,44px)}
+.nav-action {display:inline-flex;align-items:center;gap:9px;color:#c8cdd0;font-size:13px;min-height:44px;padding:2px}
+button:hover:not(:disabled),.reset:hover:not(:disabled) {color:var(--acid)}
+.count {font:11px/1.3 var(--mono);color:var(--acid);border:1px solid #505940;border-radius:3px;padding:2px 5px;min-width:22px;text-align:center}
+.book-icon,.log-icon {height:15px;width:14px;position:relative;display:inline-block;border:1.5px solid currentColor;border-radius:2px;opacity:.9}
+.book-icon::after {position:absolute;content:"";inset:0 auto 0 3px;border-left:1px solid currentColor}
+.log-icon {border-radius:1px}
+.log-icon::after {position:absolute;content:"";inset:4px 2px;border-block:1px solid currentColor}
+.workspace {padding-bottom:44px}
+.mission-head {display:flex;gap:20px;align-items:center;justify-content:space-between;padding-block:clamp(24px,2.5vw,40px) clamp(20px,2.0vw,32px)}
+.mission-kicker {display:flex;align-items:center;gap:9px;color:var(--acid);font-size:12px;font-weight:640;letter-spacing:.12em}
+.signal {width:18px;height:8px;display:block;background:repeating-linear-gradient(116deg,transparent 0 2px,var(--acid) 2px 4px,transparent 4px 6px);transform:skewX(-6deg)}
+h1 {margin:6px 0 6px;display:flex;align-items:baseline;gap:16px;font-size:clamp(32px,3.5vw,56px);line-height:1.18;letter-spacing:-.05em;font-weight:760}
+h1 em {font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#bcc3bd;letter-spacing:-.055em;font-size:.75em;line-height:1}
+.mission-head p {color:var(--muted);font-size:14px}
+.mission-nav {display:flex;align-items:center;flex-shrink:0;gap:10px;align-self:center;border:1px solid var(--line);border-radius:4px;background:#171b20;overflow:hidden}
+.mission-nav>span {display:flex;gap:9px;align-items:center;color:var(--quiet);font-size:12px;white-space:nowrap}
+.mission-nav b {color:var(--text);font:500 13px var(--mono)}
+.mission-nav button {width:41px;height:42px;display:grid;place-items:center}
+.mission-nav button:hover {background:#23282c}
+.chev {width:8px;height:8px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor}
+.prev {transform:rotate(-135deg)}.next {transform:rotate(45deg)}
+.workbench {display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,27vw,408px);gap:clamp(16px,1.7vw,29px);align-items:stretch}
+.chart-panel,.flight-panel {min-width:0;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.chart-panel {display:flex;flex-direction:column;background:#14191e}
+.chart-heading,.plan-head {display:flex;align-items:center;justify-content:space-between;gap:10px;height:61px;flex:none}
+.chart-heading {padding:0 20px;border-bottom:1px solid var(--softline);background:#191e23}
+h2 {font-size:18px;letter-spacing:.02em;font-weight:650;line-height:1.25}
+.chart-heading h2 {display:flex;align-items:center;gap:10px}
+.reticle {position:relative;display:block;width:17px;height:17px;border:1.4px solid var(--acid);border-radius:50%;background:radial-gradient(circle,var(--acid) 1.5px,transparent 2px)}
+.reticle::before,.reticle::after {position:absolute;content:"";background:var(--acid)}
+.reticle::before {left:7px;top:-3px;width:1px;height:4px;box-shadow:0 17px var(--acid)}
+.reticle::after {top:7px;left:-3px;width:4px;height:1px;box-shadow:17px 0 var(--acid)}
+.frame-switch {display:flex;padding:3px;background:#101519;border:1px solid #343a3f;border-radius:4px}
+.frame-switch button {border-radius:2px;padding:5px 12px;font-size:12px;line-height:1.4;color:var(--muted)}
+.frame-switch button[aria-pressed=true] {background:#303933;color:#e4f5c6;box-shadow:inset 0 0 0 1px #53634c}
+.plot-wrap {position:relative;flex:1;min-height:clamp(290px,min(28.5vw,44vh),480px);background:#10151b}
+#plot {position:absolute;display:block;width:100%;height:100%}
+.plot-caption {display:flex;align-items:center;gap:18px;min-height:37px;padding:6px 20px;background:#13181d;color:var(--muted);font-size:11px}
+.legend {display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend i {width:18px;border-top:2px solid var(--acid)}
+.legend .dashed {border-top:1px dashed #abb2b5}
+#frameNote {margin-left:auto;text-align:right;color:var(--quiet)}
+.transport {display:flex;align-items:center;gap:16px;min-height:46px;background:#191e23;padding:1px 20px;border-block:1px solid var(--softline)}
+.transport-state {font-size:12px;white-space:nowrap;color:#c8cec8}
+#timeline {flex:1;min-width:20px;--fill:0%}
+#timeLabel {color:var(--muted);font:12px var(--mono);white-space:nowrap}
+.telemetry {display:grid;grid-template-columns:repeat(3,1fr);background:#1b2025;padding:15px 1px 17px}
+.telemetry>div {padding-inline:clamp(14px,1.6vw,26px);border-left:1px solid var(--line)}
+.telemetry>div:first-child {border:0}
+.telemetry span {font-size:12px;color:var(--muted)}
+.telemetry p {margin-top:3px;white-space:nowrap;line-height:1.15}
+.telemetry b {font:500 clamp(22px,2.0vw,32px)/1.1 var(--mono);letter-spacing:-.07em}
+.telemetry small,.control-top small {font:12px var(--mono);color:var(--muted)}
+.telemetry .gain {color:var(--acid)}
+.flight-panel {display:flex;flex-direction:column;background:var(--surface);padding:0 clamp(18px,1.7vw,28px) 22px}
+.plan-head {border-bottom:1px solid var(--line)}
+.reset {display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);padding:6px;min-height:40px}
+.reset span {font:20px/1 var(--sans)}
+.inputs {display:grid;gap:22px;padding:22px 0 23px;border-bottom:1px solid var(--line)}
+.control-top {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.control-top label {font-size:14px;font-weight:600;color:#eaede5}
+.control-top i {color:var(--quiet);font:italic 14px Georgia,serif;margin-left:4px}
+.control-top p {white-space:nowrap}
+.control-top output {font:500 24px/1 var(--mono);letter-spacing:-.055em}
+input[type=range] {-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:3px 0 0;background:none;display:block;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track {height:3px;border-radius:1px;background:linear-gradient(to right,var(--acid) 0 var(--fill,50%),#424a4e var(--fill,50%) 100%)}
+input[type=range]::-moz-range-track {height:3px;background:#424a4e}
+input[type=range]::-moz-range-progress {height:3px;background:var(--acid)}
+input[type=range]::-webkit-slider-thumb {-webkit-appearance:none;width:11px;height:17px;border:1px solid #e2ffa3;border-radius:2px;background:var(--acid);margin-top:-7px;box-shadow:0 0 0 2px #222a22}
+input[type=range]::-moz-range-thumb {width:10px;height:16px;border:1px solid #e2ffa3;border-radius:2px;background:var(--acid)}
+#timeline {height:32px;margin:0}
+#timeline::-webkit-slider-runnable-track {height:2px}
+#timeline::-webkit-slider-thumb {border:0;border-radius:50%;width:8px;height:8px;margin-top:-3px;box-shadow:none}
+#timeline:disabled {opacity:.58;cursor:default}
+.scale {display:flex;justify-content:space-between;align-items:center;color:var(--quiet);font:11px/1.3 var(--mono);letter-spacing:.01em}
+.window-block {padding:21px 0 0}
+.window-head {display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+h3 {font-size:15px;font-weight:630}
+.window-head>span {color:var(--quiet);font-size:11px}
+table {border-collapse:collapse;width:100%;font-size:12px;margin-top:12px;text-align:right;white-space:nowrap}
+th,td {padding:6px 0}
+thead th {font-size:11px;color:var(--quiet);font-weight:400;padding:0 0 6px;border-bottom:1px solid var(--softline)}
+th:first-child {text-align:left}
+tbody th {font-weight:500;color:#cbd0cf}
+td {font:13px/1.55 var(--mono);letter-spacing:-.03em}
+tbody td:last-child {color:var(--amber)}
+tr[data-match=yes] td:last-child {color:var(--acid)}
+.flight-action {padding-top:15px;margin-top:auto}
+#feedback {min-height:36px;margin-bottom:12px;color:#ced1cc;font-size:12px;line-height:1.6;border-left:2px solid #758069;padding-left:10px;display:flex;align-items:center}
+.execute {width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border-radius:3px;background:var(--acid);color:#1c2413;font-size:15px;font-weight:700}
+.execute:hover:not(:disabled) {background:#e0ff8a;color:#10150a}
+.execute:active {transform:translateY(1px)}
+.launch-arrow {font:22px/1 var(--mono);font-weight:bold}
+.skip {display:block;text-decoration:underline;text-underline-offset:4px;color:var(--muted);margin:6px auto -7px;font-size:12px;min-height:32px}
+.storage-note {color:var(--amber);margin:16px auto}
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog {color:var(--text);background:#1b2026;border:1px solid #4e5659;border-radius:6px;width:min(530px,calc(100vw - 30px));max-height:85dvh;padding:0;box-shadow:0 15px 70px #0008}
+dialog::backdrop {background:#06090dd6}
+.dialog-head,.log-footer {padding:18px 23px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.dialog-head button {font:25px/1 var(--mono);color:var(--muted);width:39px;height:39px}
+.guide-content,#logList {padding:20px 23px}
+.guide-content p {font-size:14px;line-height:1.8;color:var(--muted)}
+.guide-content .guide-intro {color:var(--text);font-size:16px}
+.guide-content h3 {margin:17px 0 4px;color:var(--acid)}
+.log-footer {border-top:1px solid var(--line);border-bottom:0}
+.outline-button,.log-restore {border:1px solid #535c58;border-radius:3px;padding:8px 12px;font-size:13px;background:#252c2c}
+.outline-button span {margin-left:6px}
+.log-item {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--softline)}
+.log-item:first-child {padding-top:0}
+.log-item:last-child {border:0}
+.log-title {font-size:15px;color:var(--text)}
+.log-meta {font:12px/1.6 var(--mono),var(--sans);color:var(--muted);margin-top:4px}
+.log-restore {flex:none}
+#logList>p {color:var(--muted);font-size:14px}
+@media (min-width:1500px) { .inputs{gap:30px;padding-block:28px}.window-block{padding-top:28px} }
+@media (max-width:1040px) and (min-width:781px) {
+  .mast-inner,.workspace{padding-inline:24px}.workbench{grid-template-columns:minmax(0,1fr) 312px;gap:13px}
+  .flight-panel{padding-inline:16px}.plot-caption{flex-wrap:wrap;column-gap:10px}.plot-caption #frameNote{font-size:10px}
+  .transport{padding-inline:12px;gap:8px}.telemetry>div{padding-inline:12px}
+}
+@media (max-width:780px) {
+  .mast-inner,.workspace{padding-inline:18px}.mast-inner{min-height:62px}.mission-head{padding:23px 0 17px}
+  .workbench{grid-template-columns:minmax(0,1fr);gap:16px}
+  .plot-wrap{min-height:clamp(285px,60vw,400px)}.chart-heading,.plan-head{height:52px}
+  .flight-panel{padding:0 19px 18px}.inputs{gap:20px}.control-top output{font-size:23px}
+  .nav-action{font-size:12px}.mission-head p{font-size:13px}
+  .telemetry{padding-block:12px}.telemetry>div{padding-inline:15px}
+  .telemetry b{font-size:24px}.flight-action{padding-top:12px}.workspace{padding-bottom:24px}
+}
+@media (max-width:550px) {
+  .mast-inner,.workspace{padding-inline:14px}.mast-inner{gap:8px}.brand{gap:7px}.brand b{font-size:22px}
+  .brand-orbit{transform:rotate(-31deg) scale(.82);width:32px}.brand strong{font-size:16px}
+  nav{gap:14px}.nav-action{gap:4px;min-height:42px}.book-icon,.log-icon{display:none}
+  .mission-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px;position:relative}
+  .mission-head>div:first-child{grid-column:1/-1}.mission-head h1{margin-top:12px;gap:10px;font-size:34px}
+  h1 em{font-size:.65em}.mission-head p{max-width:42ch;line-height:1.55}
+  .mission-nav{position:absolute;right:0;top:15px;gap:4px}.mission-nav button{width:30px;height:30px}
+  .mission-nav>span{font-size:10px;gap:5px}.mission-nav b{font-size:11px}
+  .chart-heading{padding-inline:13px}.chart-heading h2,.plan-head h2{font-size:16px}.frame-switch button{padding:5px 9px}
+  .plot-caption{padding:5px 12px;min-height:32px;gap:10px;font-size:10px}.legend{gap:4px}.legend i{width:14px}
+  #frameNote{font-size:10px}.transport{padding:1px 12px;gap:10px;min-height:37px}.transport-state,#timeLabel{font-size:10px}
+  .telemetry>div{padding-inline:10px}.telemetry span{font-size:10px}.telemetry b{font-size:21px}.telemetry small{font-size:10px}
+  .mission-kicker{font-size:11px}.count{font-size:10px;padding:1px 4px}
+}
+@media (max-width:370px) {
+  .mast-inner,.workspace{padding-inline:10px}.brand-slash,.brand strong{display:none}.mission-head h1{font-size:29px}
+  .plot-caption{flex-wrap:wrap}.telemetry>div{padding-inline:7px}.telemetry b{font-size:18px}.flight-panel{padding-inline:13px}
+}
+@media (prefers-reduced-motion: reduce) {*,*::before,*::after {scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}
+
+.nudge,.chart-play {display:none}
+#mobileControls:empty {display:none}
+.control-note {font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+#feedback {margin:12px 0 0;min-height:34px;padding:6px 10px;background:#20262a;border-left-color:#989d86}
+#feedback[data-match=yes] {color:#dcf6ab;border-color:var(--acid);font-weight:620;background:#2b3428}
+#feedback[data-match=collision] {color:#ffd4ad;border-color:#e6a774}
+.execute[data-state=flying] .launch-arrow,.execute[data-state=complete] .launch-arrow {font-size:0}
+.execute[data-state=flying] .launch-arrow::after {content:"Ⅱ";font:18px/1 var(--mono)}
+.execute[data-state=complete] .launch-arrow::after {content:"↻";font:21px/1 var(--sans)}
+@media (max-width:780px) {
+  .chart-play:not([hidden]) {display:block;border:1px solid #637650;border-radius:3px;padding:4px 8px;min-height:32px;flex:none;color:var(--acid);font-size:12px}
+  #mobileControls {padding:10px 14px 12px;border-top:1px solid var(--line);background:var(--surface)}
+  .inputs {gap:8px;padding:0;border:0}
+  .control-note {display:none}
+  .range-line {display:flex;align-items:center;gap:9px}
+  .nudge {display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #454e50;border-radius:3px;color:#dae4d2;font:17px/1 var(--mono)}
+  .range-line input {flex:1;min-width:0;height:34px;margin:0}
+  .control .scale {margin:0 43px;font-size:10px}
+  .control-top {margin-bottom:0}.control-top label {font-size:13px}.control-top output {font-size:20px}
+  .window-block {padding-top:13px}
+}
+@media (min-width:781px) and (max-height:780px) {
+  .mast-inner{min-height:57px}.mission-head{padding-block:19px 18px}.chart-heading,.plan-head{height:51px}
+  .inputs{padding-block:15px;gap:14px}.window-block{padding-top:16px}
+  .flight-panel{padding-bottom:14px}.telemetry{padding-block:12px}.plot-wrap{min-height:275px}
+}
+
+</style>
+</head>
+<body>
+<header class="masthead"><div class="mast-inner">
+  <div class="brand" aria-label="借星 Flyby"><span class="brand-orbit" aria-hidden="true"><i></i></span><b>FLYBY</b><span class="brand-slash" aria-hidden="true"></span><strong>借星</strong></div>
+  <nav aria-label="飞行工具">
+    <button class="nav-action" id="guideOpen"><span class="book-icon" aria-hidden="true"></span>飞行手册</button>
+    <button class="nav-action journal-open" id="logOpen"><span class="log-icon" aria-hidden="true"></span>航行日志 <span id="logCount" class="count">00</span></button>
+  </nav>
+</div></header>
+<main class="workspace">
+  <section class="mission-head" aria-label="航次选择">
+    <div><div class="mission-kicker"><span class="signal" aria-hidden="true"></span>引力飞越任务</div>
+      <h1><span id="missionTitle">借速出港</span><em id="missionEnglish" lang="en">Outbound Drift</em></h1>
+      <p id="missionDesc">调整入航偏距与速度，用行星引力加速离场。</p>
+    </div>
+    <div class="mission-nav" role="group" aria-label="切换航次">
+      <button id="missionPrev" aria-label="上一航次"><span class="chev prev" aria-hidden="true"></span></button>
+      <span>航次 <b id="missionNo">01 / 03</b></span>
+      <button id="missionNext" aria-label="下一航次"><span class="chev next" aria-hidden="true"></span></button>
+    </div>
+  </section>
+  <div class="workbench">
+    <section class="chart-panel" aria-labelledby="chartTitle">
+      <div class="chart-heading"><h2 id="chartTitle"><span class="reticle" aria-hidden="true"></span>飞越航图</h2>
+        <div class="frame-switch" role="group" aria-label="航图参考系"><button id="framePlanet" aria-pressed="true">行星系</button><button id="frameInertial" aria-pressed="false">惯性系</button></div>
+      </div>
+      <div class="plot-wrap"><canvas id="plot" role="img" aria-label="飞越航图，显示探测器轨迹、行星边界与入射延长线。数值见下方读数。">飞越轨迹的数值见下方读数。</canvas></div>
+      <div class="plot-caption"><span class="legend"><i></i>飞越轨迹</span><span class="legend"><i class="dashed"></i>入射延长线</span><span id="frameNote"></span></div>
+      <div class="transport">
+        <button id="chartPlay" class="chart-play" hidden>暂停</button>
+        <span class="transport-state" id="plotPhase">轨迹预演</span>
+        <input type="range" id="timeline" min="0" max="1000" value="0" step="1" aria-label="飞越回放进度" disabled>
+        <output id="timeLabel" for="timeline">—</output>
+      </div>
+      <div id="mobileControls"></div>
+      <div class="telemetry" aria-label="轨道计算结果">
+        <div><span>最近离地高度</span><p><b id="nearMetric">—</b> <small>km</small></p></div>
+        <div><span>引力转向角</span><p><b id="bendMetric">—</b> <small>°</small></p></div>
+        <div><span>惯性系速度变化</span><p class="gain"><b id="gainMetric">—</b> <small>km/s</small></p></div>
+      </div>
+    </section>
+    <section class="flight-panel" id="flightPanel" aria-labelledby="planTitle">
+      <div class="plan-head"><h2 id="planTitle">飞行计划</h2><button type="button" class="reset" id="resetDraft" aria-label="恢复本航次初始参数"><span aria-hidden="true">↺</span> 复位</button></div>
+      <div class="inputs" id="inputs">
+        <div class="control"><div class="control-top"><label for="bSlider">瞄准偏距 <i>b</i></label><p><output id="bValue" for="bSlider">+3.8</output> <small>R</small></p></div>
+          <div class="range-line"><button class="nudge" data-slider="bSlider" data-step="-1" aria-label="偏距减一格">−</button>
+          <input type="range" id="bSlider" min="-5" max="5" step="0.1" value="3.8">
+            <button class="nudge" data-slider="bSlider" data-step="1" aria-label="偏距加一格">+</button></div>
+          <div class="scale"><span>−5.0 R</span><span>0</span><span>+5.0 R</span></div>
+          <p class="control-note">改变正负号，换到行星的另一侧。</p>
+        </div>
+        <div class="control"><div class="control-top"><label for="vSlider">入射余速 <i>v∞</i></label><p><output id="vValue" for="vSlider">6.4</output> <small>km/s</small></p></div>
+          <div class="range-line"><button class="nudge" data-slider="vSlider" data-step="-1" aria-label="余速减一格">−</button>
+          <input type="range" id="vSlider" min="4" max="10" step="0.1" value="6.4">
+            <button class="nudge" data-slider="vSlider" data-step="1" aria-label="余速加一格">+</button></div>
+          <div class="scale"><span>4.0 km/s</span><span>10.0 km/s</span></div>
+          <p class="control-note">相同偏距下，余速越低，转向越大。</p>
+        </div>
+      </div>
+      <div class="window-block" id="windowBlock"><div class="window-head"><h3>出站窗口</h3><span>惯性系 · 远场</span></div>
+        <table><thead><tr><th scope="col">读数</th><th scope="col">任务目标</th><th scope="col">预测</th></tr></thead>
+          <tbody><tr id="speedRow"><th scope="row">速度</th><td id="targetSpeed">—</td><td id="projectedSpeed">—</td></tr>
+            <tr id="headingRow"><th scope="row">航向</th><td id="targetHeading">—</td><td id="projectedHeading">—</td></tr></tbody></table>
+        <p id="feedback">正在计算航线…</p>
+      </div>
+      <div class="flight-action"><button class="execute" id="execute"><span class="launch-arrow" aria-hidden="true">↗</span><span id="executeLabel">执行飞越</span></button>
+        <button class="skip" id="skipFlight" hidden>跳至结果</button></div>
+    </section>
+  </div>
+  <p class="storage-note" id="storageNote" hidden></p>
+  <div class="sr-only" id="announcer" role="status"></div>
+  <noscript>启用 JavaScript 后即可计算和回放飞越轨迹。</noscript>
+</main>
+<dialog id="guideDialog" aria-labelledby="guideTitle"><div class="dialog-head"><h2 id="guideTitle">飞行手册</h2><button data-close aria-label="关闭飞行手册">×</button></div>
+  <div class="guide-content">
+    <p class="guide-intro">让速度和航向同时落进出站窗口，就完成了这一航次。</p>
+    <h3>从行星哪一侧飞过？</h3><p>瞄准偏距 <i>b</i> 是远处入射直线到行星中心的有符号距离。以行星半径 R 为单位，1 R 等于 4,600 km。沿入射方向看，正值从左侧入航，负值从右侧入航。离得越近，转弯越急，太近会碰到表面。</p>
+    <h3>速度是从哪里借来的？</h3><p>入射余速 <i>v∞</i> 是探测器在远处相对行星的速度。行星系里，飞远后的余速大小与入射相同。切到惯性系，行星本身向 +x 运动，这个速度与探测器改向前后的速度矢量相加，就会出现增速或减速。</p>
+    <h3>怎样核对一次飞越？</h3><p>航图从距行星中心 8 R 画起，任务表比较的是远场速度。航图随图幅旋转，右下角的 +x 是航向零度，逆时针为正。虚线沿入境点的速度方向直行。回放以近心时刻为 T=0，碰撞航线会提前结束。拖动滑块试算，执行飞越后可暂停、逐时回看。每次飞完会写入航行日志，日志可恢复参数，也可导出当前航线的逐点数据。</p>
+  </div>
+</dialog>
+<dialog id="logDialog" aria-labelledby="logTitle"><div class="dialog-head"><h2 id="logTitle">航行日志</h2><button data-close aria-label="关闭航行日志">×</button></div>
+  <div id="logList"></div><div class="log-footer"><button id="csvExport" class="outline-button">导出当前轨迹 CSV <span aria-hidden="true">↓</span></button></div>
+</dialog>
+<script>
+// Exact planar, point-mass flyby. Positions are in planet radii, velocities in km/s.
+(function () {
+  'use strict';
+
+  const radiusKm = 4600;
+  const mu = 200000; // km³/s²
+  const exitRadiusR = 8;
+  const degrees = 180 / Math.PI;
+  const limits = { bMin: -5, bMax: 5, vMin: 4, vMax: 10, step: 0.1 };
+
+  // Each receiver specifies only an inertial velocity window at infinity.
+  const missions = [
+    { id: '01', planetSpeed: 8.2, inboundDeg: 74, defaultB: 3.8, defaultV: 6.4,
+      targetSpeed: 15.0, targetHeading: 16, speedTolerance: 0.45, headingTolerance: 3 },
+    { id: '02', planetSpeed: 9.4, inboundDeg: 42, defaultB: 3.2, defaultV: 7.4,
+      targetSpeed: 11.0, targetHeading: 37, speedTolerance: 0.35, headingTolerance: 2.5 },
+    { id: '03', planetSpeed: 6.5, inboundDeg: -49, defaultB: -3.3, defaultV: 6.4,
+      targetSpeed: 13.4, targetHeading: 1, speedTolerance: 0.22, headingTolerance: 1.5 },
+  ];
+
+  function angleDifference(actual, target) {
+    return ((actual - target + 180) % 360 + 360) % 360 - 180;
+  }
+
+  // Invert e sinh(H) - H = M. For positive M the function is increasing and
+  // convex, so Newton iterates from the entry-radius bound stay above the root.
+  function anomalyAt(meanAnomaly, eccentricity, bound) {
+    if (meanAnomaly === 0) return 0;
+    const magnitude = Math.abs(meanAnomaly);
+    let h = bound;
+    for (let i = 0; i < 24; i++) {
+      const correction = (eccentricity * Math.sinh(h) - h - magnitude)
+        / (eccentricity * Math.cosh(h) - 1);
+      h -= correction;
+      if (Math.abs(correction) < 2e-14) break;
+    }
+    return Math.sign(meanAnomaly) * h;
+  }
+
+  function solve(mission, b, vInf, sampleCount = 181) {
+    if (!Number.isFinite(b) || !Number.isFinite(vInf) || vInf <= 0) {
+      throw new RangeError('Expected finite impact parameter and positive excess speed.');
+    }
+    if (!Number.isInteger(sampleCount) || sampleCount < 2) {
+      throw new RangeError('A replay requires at least two samples.');
+    }
+    const a = mu / (vInf * vInf); // positive magnitude of the semimajor axis (km)
+    const q = Math.abs(b) * radiusKm / a;
+    const e = Math.hypot(1, q);
+    const periapsisR = a / radiusKm * q * q / (1 + e);
+    if (periapsisR >= exitRadiusR) throw new RangeError('Route misses the replay sphere.');
+
+    const collision = periapsisR <= 1 + 1e-13;
+    const direction = b < 0 ? 1 : -1;
+    const inbound = mission.inboundDeg / degrees;
+    const periAxis = inbound - direction * Math.atan(q);
+    const cosAxis = Math.cos(periAxis);
+    const sinAxis = Math.sin(periAxis);
+    const hEntry = Math.acosh((1 + exitRadiusR * radiusKm / a) / e);
+    const hEnd = collision ? -Math.acosh(Math.max(1, (1 + radiusKm / a) / e)) : hEntry;
+    const initialMean = -e * Math.sinh(hEntry) + hEntry;
+    const finalMean = e * Math.sinh(hEnd) - hEnd;
+    const samples = [];
+    for (let i = 0; i < sampleCount; i++) {
+      const fraction = i / (sampleCount - 1);
+      const mean = (1 - fraction) * initialMean + fraction * finalMean;
+      const t = mean * a / vInf;
+      const h = anomalyAt(mean, e, hEntry);
+      const ch = Math.cosh(h);
+      const sh = Math.sinh(h);
+      const p = a / radiusKm * (e - ch);
+      const s = direction * a / radiusKm * q * sh;
+      const x = cosAxis * p - sinAxis * s;
+      const y = sinAxis * p + cosAxis * s;
+      const velocityScale = vInf / (e * ch - 1);
+      const vp = -velocityScale * sh;
+      const vs = velocityScale * direction * q * ch;
+      const px = t * mission.planetSpeed / radiusKm;
+      samples.push({
+        t, x, y, px, py: 0, ix: x + px, iy: y,
+        vx: cosAxis * vp - sinAxis * vs,
+        vy: sinAxis * vp + cosAxis * vs,
+      });
+    }
+
+    const inSpeed = Math.hypot(mission.planetSpeed + vInf * Math.cos(inbound), vInf * Math.sin(inbound));
+    const route = { collision, samples, periapsisR, inSpeed, bendDeg: null, outSpeed: null,
+      outHeading: null, deltaSpeed: null, speedError: null, headingError: null, hit: false };
+    if (collision) return route;
+
+    const bend = direction * 2 * Math.atan2(1, q);
+    const vxOut = mission.planetSpeed + vInf * Math.cos(inbound + bend);
+    const vyOut = vInf * Math.sin(inbound + bend);
+    route.bendDeg = bend * degrees;
+    route.outSpeed = Math.hypot(vxOut, vyOut);
+    route.outHeading = angleDifference(Math.atan2(vyOut, vxOut) * degrees, 0);
+    route.deltaSpeed = route.outSpeed - route.inSpeed;
+    route.speedError = route.outSpeed - mission.targetSpeed;
+    route.headingError = angleDifference(route.outHeading, mission.targetHeading);
+    route.hit = Math.abs(route.speedError) <= mission.speedTolerance
+      && Math.abs(route.headingError) <= mission.headingTolerance;
+    return route;
+  }
+
+  const api = { radiusKm, mu, exitRadiusR, missions, limits, angleDifference, solve };
+  if (typeof window !== 'undefined') window.Flyby = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
+
+</script>
+<script>
+(function (root) {
+  "use strict";
+
+  const key = "gravity-post.journal";
+  const maxFlights = 30;
+  const maxChars = 32768;
+
+  function onGrid(value, min, max) {
+    if (!Number.isFinite(value) || value < min || value > max) return false;
+    return Math.abs(Math.round(value * 10) / 10 - value) < 1e-9;
+  }
+
+  function coordinates(b, v) {
+    if (!onGrid(b, -5, 5) || !onGrid(v, 4, 10)) return null;
+    return { b: Math.round(b * 10) / 10 || 0, v: Math.round(v * 10) / 10 };
+  }
+
+  function recent(flights) {
+    const seen = new Set();
+    const unique = [];
+    // Stable sorting keeps the newest insertion first when two runs share a millisecond.
+    for (const flight of flights.sort((a, b) => b.time - a.time)) {
+      const id = [flight.mission, flight.b, flight.v].join("/");
+      if (seen.has(id)) continue;
+      seen.add(id);
+      unique.push(flight);
+      if (unique.length === maxFlights) break;
+    }
+    return unique;
+  }
+
+  function open(missions, storage) {
+    if (storage === undefined) {
+      try { storage = root.localStorage; } catch { storage = null; }
+    }
+    const defaults = () => ({
+      active: 0, frame: "planet",
+      drafts: missions.map(m => ({ b: m.defaultB, v: m.defaultV })), flights: []
+    });
+    const inRange = i => Number.isInteger(i) && i >= 0 && i < missions.length;
+    const isFrame = frame => frame === "planet" || frame === "inertial";
+    const encode = data => JSON.stringify({ version: 1, ...data });
+    let state = defaults();
+    let status;
+
+    function read() {
+      if (!storage) return "unavailable";
+      let raw;
+      try { raw = storage.getItem(key); } catch { return "unavailable"; }
+      state = defaults();
+      if (raw === null) return "ready";
+      if (typeof raw !== "string" || raw.length > maxChars) return "recovered";
+      let data;
+      try { data = JSON.parse(raw); } catch { return "recovered"; }
+      if (data?.version !== 1) return "recovered";
+
+      if (inRange(data.active)) state.active = data.active;
+      if (isFrame(data.frame)) state.frame = data.frame;
+      if (Array.isArray(data.drafts)) {
+        state.drafts = state.drafts.map((fallback, i) => {
+          const draft = data.drafts[i];
+          return coordinates(draft?.b, draft?.v) || fallback;
+        });
+      }
+      if (Array.isArray(data.flights)) {
+        const valid = [];
+        for (const row of data.flights) {
+          if (!inRange(row?.mission) || !Number.isSafeInteger(row.time) ||
+              row.time < 0 || row.time > 8640000000000000) continue;
+          const draft = coordinates(row.b, row.v);
+          if (draft) valid.push({ mission: row.mission, ...draft, time: row.time });
+        }
+        state.flights = recent(valid);
+      }
+      return encode(state) === raw ? "ready" : "recovered";
+    }
+
+    status = read();
+    let fields = {};
+    const drafts = new Map();
+    let flights = [];
+
+    function save() {
+      // Re-read other tabs' edits and overlay only this tab's pending changes.
+      const loaded = read();
+      Object.assign(state, fields);
+      for (const [index, draft] of drafts) state.drafts[index] = draft;
+      state.flights = recent([...flights, ...state.flights]);
+      status = loaded;
+      if (loaded === "unavailable") return status;
+      try {
+        storage.setItem(key, encode(state));
+        fields = {};
+        drafts.clear();
+        flights = [];
+      } catch {
+        status = "save-failed";
+      }
+      return status;
+    }
+
+    function checked(index, b, v) {
+      const draft = coordinates(b, v);
+      if (!inRange(index) || !draft) throw new RangeError("Invalid flight controls");
+      return draft;
+    }
+
+    return {
+      get state() { return state; },
+      get status() { return status; },
+      select(index) {
+        if (!inRange(index)) throw new RangeError("Unknown mission");
+        fields.active = index;
+        return save();
+      },
+      setFrame(frame) {
+        if (!isFrame(frame)) throw new RangeError("Unknown reference frame");
+        fields.frame = frame;
+        return save();
+      },
+      setDraft(index, b, v) {
+        drafts.set(index, checked(index, b, v));
+        return save();
+      },
+      record(index, b, v) {
+        const draft = checked(index, b, v);
+        flights = recent([{ mission: index, ...draft, time: Date.now() }, ...flights]);
+        return save();
+      },
+      restore(flight) {
+        const draft = checked(flight?.mission, flight?.b, flight?.v);
+        fields.active = flight.mission;
+        drafts.set(flight.mission, draft);
+        return save();
+      }
+    };
+  }
+
+  const api = { open, key };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.FlightJournal = api;
+})(typeof window === "undefined" ? globalThis : window);
+
+</script>
+<script>
+// A chart unit is one physical planet radius. Both frames use the same chart orientation.
+(function () {
+  'use strict';
+
+  function hash2(x, y) {
+    let n = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+  }
+
+  function noise2(x, y) {
+    const i = Math.floor(x), j = Math.floor(y);
+    const dx = x - i, dy = y - j;
+    const u = dx * dx * (3 - 2 * dx), v = dy * dy * (3 - 2 * dy);
+    const a = hash2(i, j), b = hash2(i + 1, j);
+    const c = hash2(i, j + 1), d = hash2(i + 1, j + 1);
+    return (a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v;
+  }
+
+  const atmospheres = [
+    [[115, 62, 34], [213, 156, 94], [255, 226, 177]],
+    [[56, 78, 91], [136, 179, 173], [221, 232, 205]],
+    [[100, 58, 46], [185, 121, 95], [251, 207, 155]]
+  ];
+
+  function makePlanet(index) {
+    const size = 224;
+    const bitmap = document.createElement('canvas');
+    bitmap.width = bitmap.height = size;
+    const ctx = bitmap.getContext('2d');
+    const image = ctx.createImageData(size, size);
+    const [dark, mid, light] = atmospheres[index % atmospheres.length];
+    const tilt = -0.24 + index * 0.045;
+    const ct = Math.cos(tilt), st = Math.sin(tilt);
+    for (let j = 0; j < size; j++) {
+      for (let i = 0; i < size; i++) {
+        const x = (i + 0.5 - size / 2) / (size / 2 - 1);
+        const y = (j + 0.5 - size / 2) / (size / 2 - 1);
+        const rr = x * x + y * y;
+        if (rr >= 1) continue;
+        const z = Math.sqrt(1 - rr);
+        const along = x * ct + y * st, cross = -x * st + y * ct;
+        // The small axial inclination bends every cloud belt around the limb.
+        const lat = Math.asin(Math.max(-1, Math.min(1, cross * 0.976 + z * 0.218)));
+        const lon = Math.atan2(along, z * 0.976 - cross * 0.218);
+        const s = index * 9.37;
+        const broad = noise2(lon * 2.8 + s, lat * 5.4 + 7);
+        const flow = noise2(lon * 12.4 + broad * 4.4, lat * 12.0 + broad * 6.8);
+        const curls = noise2(lon * 29.9 + flow * 5.2, lat * 32.5 + broad * 12.4);
+        // An elongated storm displaces the belts and rolls several cloud filaments around it.
+        const sx = (lon + 0.54 - 0.12 * index) / 0.31;
+        const sy = (lat - 0.42) / 0.108;
+        const sr = Math.sqrt(sx * sx + sy * sy);
+        const wrap = Math.exp(-sr * sr * 0.68);
+        const latitude = lat + 0.072 * (broad - 0.5) + 0.030 * (flow - 0.5) + 0.014 * (curls - 0.5) - 0.070 * wrap * sy;
+        let tone = 0.50 + 0.075 * Math.cos(latitude * 10 + s)
+          + 0.17 * Math.sin(latitude * 28 + 0.9 * Math.sin(latitude * 11) + s)
+          + 0.11 * Math.sin(latitude * 68 + 1.7 * broad + s)
+          + 0.064 * Math.sin(latitude * 153 + flow * 4.9)
+          + 0.056 * Math.sin(latitude * 284 + curls * 4.1)
+          + 0.11 * (flow - 0.5) + 0.085 * (curls - 0.5);
+        if (sr < 2.4) {
+          const swirl = Math.cos(sr * 11.0 + flow * 1.9 - Math.atan2(sy, sx));
+          const eye = Math.exp(-sr * sr * 2.4);
+          tone = tone * (1 - 0.68 * eye) + 0.14 * eye + (0.24 * swirl + 0.02) * wrap;
+        }
+        const grain = hash2(i + 3, j + index * 271);
+        tone = Math.min(1, Math.max(0, tone + (grain - 0.5) * 0.09));
+        const mix = tone < 0.5 ? tone * 2 : (tone - 0.5) * 2;
+        const start = tone < 0.5 ? dark : mid, end = tone < 0.5 ? mid : light;
+        const sun = Math.max(0, x * -0.87 + y * -0.34 + z * 0.38);
+        const luminous = Math.pow(sun, 0.54);
+        const night = 0.07 + 0.028 * z;
+        const limb = Math.exp(-z * 12.5) * Math.max(0, -x * 0.87 - y * 0.34);
+        const at = (j * size + i) * 4;
+        for (let c = 0; c < 3; c++) {
+          image.data[at + c] = (start[c] * (1 - mix) + end[c] * mix) * (night + 0.99 * luminous) + 4.8 * (1 - luminous) + limb * (c === 2 ? 64 : 45);
+        }
+        image.data[at + 3] = Math.min(1, (1 - Math.sqrt(rr)) * size / 2 + 0.5) * 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    return bitmap;
+  }
+
+  const TAU = Math.PI * 2;
+  const page = '#0e141a';
+  const lime = '#d7fa82';
+  const gold = '#f5c88d';
+  const silver = '#b4bec2';
+  const compactFont = '"Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
+  const mono = '"IBM Plex Mono", "Courier New", monospace';
+  const surfaces = [];
+  const charts = new WeakMap();
+
+  function line(ctx, x1, y1, x2, y2) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function circle(ctx, x, y, radius) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+  }
+
+  function sheet(w, h, dpr) {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    return { canvas, ctx };
+  }
+
+  function nightSky(w, h, dpr) {
+    const { canvas, ctx } = sheet(w, h, dpr);
+    const dust = ctx.createRadialGradient(w * 0.47, h * 0.52, 0, w * 0.47, h * 0.52, w * 0.66);
+    dust.addColorStop(0, '#1a2125');
+    dust.addColorStop(0.53, '#141b20');
+    dust.addColorStop(1, page);
+    ctx.fillStyle = dust;
+    ctx.fillRect(0, 0, w, h);
+    // Very low contrast dust and discrete stars leave the survey marks legible.
+    const wash = sheet(Math.ceil(w / 5), Math.ceil(h / 5), 1);
+    const fog = wash.ctx.createImageData(wash.canvas.width, wash.canvas.height);
+    for (let j = 0; j < fog.height; j++) {
+      for (let i = 0; i < fog.width; i++) {
+        const off = (j * fog.width + i) * 4;
+        const cloud = 0.67 * noise2(i * 0.061 + 8, j * 0.082) + 0.33 * noise2(i * 0.196, j * 0.22);
+        const band = (j / fog.height - 0.43 + 0.24 * i / fog.width) * 2.8;
+        fog.data[off] = 122;
+        fog.data[off + 1] = 133;
+        fog.data[off + 2] = 139;
+        fog.data[off + 3] = Math.max(0, cloud - 0.35) * 16 * Math.exp(-band * band);
+      }
+    }
+    wash.ctx.putImageData(fog, 0, 0);
+    ctx.drawImage(wash.canvas, 0, 0, w, h);
+    for (let i = 0; i < w * h / 300; i++) {
+      const x = hash2(i, 16) * w, y = hash2(i, 31) * h;
+      const magnitude = hash2(i, 78);
+      const alpha = 0.11 + Math.pow(magnitude, 4) * 0.59;
+      const size = 0.40 + 0.65 * Math.pow(magnitude, 7);
+      ctx.fillStyle = 'rgba(205,218,221,' + alpha + ')';
+      circle(ctx, x, y, size * 0.65);
+      ctx.fill();
+      if (magnitude > 0.992 && i % 3 === 0) {
+        ctx.strokeStyle = 'rgba(220,230,225,.40)';
+        ctx.lineWidth = 0.65;
+        line(ctx, x - 1.7, y, x + 1.7, y);
+        line(ctx, x, y - 1.7, x, y + 1.7);
+      }
+    }
+    return canvas;
+  }
+
+  function viewport(w, h, options) {
+    const { route, mission, frame } = options;
+    const inertial = frame === 'inertial';
+    const F = window.Flyby;
+    const bendHalf = -Math.sign(mission.defaultB) * Math.atan2(F.mu,
+      Math.abs(mission.defaultB) * F.radiusKm * mission.defaultV ** 2);
+    const defaultChord = mission.inboundDeg * Math.PI / 180 + bendHalf;
+    const angle = defaultChord - Math.sign(defaultChord || 1) * Math.atan2(h * 0.78, w);
+    const cs = Math.cos(angle), sn = Math.sin(angle);
+    const lean = (x, y) => ({ x: x * cs + y * sn, y: x * sn - y * cs });
+    let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+    function include(p, padding = 0) {
+      left = Math.min(left, p.x - padding);
+      right = Math.max(right, p.x + padding);
+      top = Math.min(top, p.y - padding);
+      bottom = Math.max(bottom, p.y + padding);
+    }
+    const samplePoint = p => lean(inertial ? p.ix : p.x, inertial ? p.iy : p.y);
+    for (const p of route.samples) include(samplePoint(p));
+    if (inertial) {
+      for (const i of [0, route.samples.length - 1]) {
+        const p = route.samples[i];
+        include(lean(p.px, p.py), 1.2);
+      }
+    } else {
+      include(lean(0, 0), 1.3);
+    }
+    const narrow = w < 510;
+    const padX = narrow ? 26 : Math.max(50, w * 0.062);
+    const marginTop = narrow ? 35 : 46;
+    const marginBottom = narrow ? 49 : 54;
+    const scale = Math.min((w - 2 * padX) / Math.max(5, right - left),
+      (h - marginTop - marginBottom) / Math.max(4.8, bottom - top), w * 0.145);
+    const cx = w / 2 - (right + left) * 0.5 * scale;
+    const cy = (h + marginTop - marginBottom) / 2 - (bottom + top) * 0.5 * scale;
+    const pixel = p => ({ x: cx + scale * p.x, y: cy + scale * p.y });
+    const project = (x, y) => pixel(lean(x, y));
+    return { w, h, scale, project, lean, inertial,
+      points: route.samples.map(p => pixel(samplePoint(p))) };
+  }
+
+  function surveyGrid(ctx, v, center) {
+    const { w, h, scale, lean } = v;
+    const step = (scale < 26 ? 2 : 1) * scale;
+    const across = Math.ceil(Math.hypot(w, h) / step);
+    const ux = lean(1, 0), uy = lean(0, 1);
+    ctx.save();
+    ctx.translate(center.x, center.y);
+    ctx.transform(ux.x, ux.y, uy.x, uy.y, 0, 0);
+    for (let i = -across; i <= across; i++) {
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = i === 0 ? 'rgba(152,173,180,.16)' : 'rgba(153,174,181,.060)';
+      line(ctx, i * step, -across * step, i * step, across * step);
+      line(ctx, -across * step, i * step, across * step, i * step);
+    }
+    ctx.strokeStyle = 'rgba(179,193,195,.24)';
+    ctx.lineWidth = 0.7;
+    for (let i = -across; i <= across; i += 2) {
+      for (let j = -across; j <= across; j += 2) {
+        const x = i * step, y = j * step;
+        line(ctx, x - 2, y, x + 2, y);
+        line(ctx, x, y - 2, x, y + 2);
+      }
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(164,180,182,.25)';
+    ctx.lineWidth = 0.7;
+    for (let i = 14; i < w - 10; i += 14) {
+      const len = i % 70 === 0 ? 6 : 3;
+      line(ctx, i, 0, i, len);
+      line(ctx, i, h, i, h - len);
+    }
+    for (let j = 14; j < h - 10; j += 14) {
+      const len = j % 70 === 0 ? 6 : 3;
+      line(ctx, 0, j, len, j);
+      line(ctx, w, j, w - len, j);
+    }
+  }
+
+  function drawPlanet(ctx, p, radius, index) {
+    if (!surfaces[index]) surfaces[index] = makePlanet(index);
+    const glow = ctx.createRadialGradient(p.x, p.y, radius * 0.87, p.x, p.y, radius * 1.55);
+    const warm = index === 1 ? '158,190,184' : '226,158,85';
+    glow.addColorStop(0, 'rgba(' + warm + ',.16)');
+    glow.addColorStop(0.36, 'rgba(' + warm + ',.068)');
+    glow.addColorStop(1, 'rgba(' + warm + ',0)');
+    ctx.fillStyle = glow;
+    circle(ctx, p.x, p.y, radius * 1.55);
+    ctx.fill();
+    ctx.drawImage(surfaces[index], p.x - radius, p.y - radius, 2 * radius, 2 * radius);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius * 0.992, Math.PI * 0.8, Math.PI * 1.48);
+    ctx.lineWidth = Math.min(1.2, radius * 0.022);
+    ctx.strokeStyle = index === 1 ? '#bed0c7a3' : '#ffe0abbd';
+    ctx.stroke();
+  }
+
+  function entryGuide(ctx, v, route, mission) {
+    const s = route.samples[0], p = v.points[0];
+    const d = v.lean(s.vx + (v.inertial ? mission.planetSpeed : 0), s.vy);
+    const unit = Math.hypot(d.x, d.y);
+    const extension = 2 * Math.hypot(v.w, v.h) / unit;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(11, 11, v.w - 22, v.h - 22);
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(203,213,210,.77)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([6, 6]);
+    line(ctx, p.x, p.y, p.x + d.x * extension, p.y + d.y * extension);
+    ctx.restore();
+  }
+
+  function path(ctx, points, from, to) {
+    ctx.beginPath();
+    ctx.moveTo(points[from].x, points[from].y);
+    for (let i = from + 1; i <= to; i++) ctx.lineTo(points[i].x, points[i].y);
+    ctx.stroke();
+  }
+
+  function arrow(ctx, p, next, size, color) {
+    const angle = Math.atan2(next.y - p.y, next.x - p.x);
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(angle);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.25;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-size, -size * 0.47);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(-size, size * 0.47);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function label(ctx, text, point, placement, v, obstacles, color) {
+    ctx.font = (v.w < 510 ? '11px ' : '13px ') + compactFont;
+    const width = ctx.measureText(text).width + 4;
+    const high = 19;
+    const dist = v.w < 510 ? 8 : 10;
+    const choices = [placement, [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -1], [0, 1]];
+    let best, min = Infinity;
+    for (let i = 0; i < choices.length; i++) {
+      const [dx, dy] = choices[i];
+      const left = dx > 0 ? point.x + dist : dx < 0 ? point.x - dist - width : point.x - width / 2;
+      const top = dy > 0 ? point.y + dist : point.y - dist - high;
+      const rect = { x: left, y: top, w: width, h: high };
+      let score = i;
+      if (left < 8 || left + width > v.w - 8 || top < 8 || top + high > v.h - 8) score += 1000;
+      for (const box of obstacles) {
+        if (left < box.x + box.w && left + width > box.x && top < box.y + box.h && top + high > box.y) score += 350;
+      }
+      for (let k = 0; k < v.points.length; k += 3) {
+        const q = v.points[k];
+        if (q.x > left - 2 && q.x < left + width + 2 && q.y > top - 2 && q.y < top + high + 2) score += 8;
+      }
+      if (score < min) { min = score; best = rect; }
+    }
+    obstacles.push(best);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#141a1f';
+    ctx.strokeText(text, best.x + 2, best.y + high / 2);
+    ctx.fillStyle = color;
+    ctx.fillText(text, best.x + 2, best.y + high / 2);
+  }
+
+  function chartKey(ctx, v) {
+    const { w, h, scale, lean } = v;
+    const margin = w < 510 ? 16 : 22;
+    const maxLength = w < 510 ? 50 : 83;
+    const lengthR = [2, 1, 0.5, 0.25].find(n => n * scale <= maxLength) || 0.25;
+    const x = margin, y = h - margin + 1, bar = scale * lengthR;
+    ctx.strokeStyle = '#8a989c';
+    ctx.lineWidth = 1;
+    line(ctx, x, y, x + bar, y);
+    line(ctx, x, y - 3, x, y + 2);
+    line(ctx, x + bar, y - 3, x + bar, y + 2);
+    ctx.font = (w < 510 ? '10px ' : '12px ') + mono;
+    ctx.fillStyle = '#b5c0bd';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(lengthR + ' R / ' + (Math.round(lengthR * window.Flyby.radiusKm)).toLocaleString('en-US') + ' km', x, y - 5);
+    const ox = w - margin - 28, oy = h - margin - 14;
+    for (const [axis, name] of [[lean(1, 0), '+x'], [lean(0, 1), '+y']]) {
+      const end = { x: ox + axis.x * 15, y: oy + axis.y * 15 };
+      line(ctx, ox, oy, end.x, end.y);
+      arrow(ctx, end, { x: end.x + axis.x, y: end.y + axis.y }, 3.1, '#8e9c9f');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(name, ox + axis.x * 24, oy + axis.y * 24);
+    }
+    return [{ x: margin - 2, y: y - 23, w: 142, h: 30 }, { x: ox - 31, y: oy - 28, w: 67, h: 54 }];
+  }
+
+  function prepare(cache, w, h, dpr, options) {
+    const { route, mission, missionIndex = 0 } = options;
+    const v = viewport(w, h, options);
+    let closest = route.samples.length - 1;
+    if (!route.collision) {
+      closest = route.samples.reduce((index, s, i, samples) =>
+        Math.abs(s.t) < Math.abs(samples[index].t) ? i : index, 0);
+    }
+    const periSample = route.samples[closest];
+    const center = v.project(v.inertial ? periSample.px : 0, v.inertial ? periSample.py : 0);
+    const base = sheet(w, h, dpr), ctx = base.ctx;
+    ctx.drawImage(cache.sky, 0, 0, w, h);
+    surveyGrid(ctx, v, v.project(0, 0));
+    ctx.strokeStyle = 'rgba(176,177,157,.23)';
+    ctx.lineWidth = 0.7;
+    ctx.setLineDash([2, 5]);
+    circle(ctx, center.x, center.y, 2 * v.scale);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    entryGuide(ctx, v, route, mission);
+    if (!v.inertial) drawPlanet(ctx, center, v.scale, missionIndex);
+    else {
+      ctx.strokeStyle = 'rgba(205,181,149,.35)';
+      ctx.setLineDash([3, 5]);
+      circle(ctx, center.x, center.y, v.scale);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    const foreground = sheet(w, h, dpr), fg = foreground.ctx;
+    const list = v.points, last = list.length - 1;
+    const peri = list[closest];
+    if (!route.collision) {
+      const dx = peri.x - center.x, dy = peri.y - center.y;
+      const distance = Math.hypot(dx, dy);
+      fg.strokeStyle = 'rgba(236,192,134,.56)';
+      fg.lineWidth = 0.85;
+      fg.setLineDash([2, 5]);
+      line(fg, center.x + dx * v.scale / distance, center.y + dy * v.scale / distance, peri.x, peri.y);
+      fg.setLineDash([]);
+    }
+    fg.lineCap = 'round';
+    fg.lineJoin = 'round';
+    fg.strokeStyle = 'rgba(181,233,108,.08)';
+    fg.lineWidth = 5;
+    path(fg, list, 0, last);
+    fg.strokeStyle = lime;
+    fg.lineWidth = w < 510 ? 1.45 : 1.75;
+    path(fg, list, 0, last);
+    for (const fraction of [0.21, 0.77]) {
+      const i = Math.min(last - 1, Math.round(last * fraction));
+      arrow(fg, list[i], list[i + 1], w < 510 ? 5 : 6.2, lime);
+    }
+    const start = list[0], end = list[last];
+    fg.strokeStyle = lime;
+    fg.fillStyle = '#171e20';
+    fg.lineWidth = 1.25;
+    circle(fg, start.x, start.y, 3.15);
+    fg.fill();
+    fg.stroke();
+    if (!route.collision) {
+      circle(fg, end.x, end.y, 3.4);
+      fg.fillStyle = lime;
+      fg.fill();
+      circle(fg, peri.x, peri.y, 3.8);
+      fg.fillStyle = gold;
+      fg.fill();
+      fg.strokeStyle = page;
+      fg.stroke();
+    } else {
+      fg.strokeStyle = '#ffa87c';
+      fg.lineWidth = 1.7;
+      line(fg, end.x - 4, end.y - 4, end.x + 4, end.y + 4);
+      line(fg, end.x + 4, end.y - 4, end.x - 4, end.y + 4);
+    }
+    const obstacles = chartKey(fg, v);
+    obstacles.push({ x: center.x - v.scale, y: center.y - v.scale,
+      w: 2 * v.scale, h: 2 * v.scale });
+    if (!route.collision) label(fg, '近心点  ' + route.periapsisR.toFixed(2) + ' R',
+      peri, [1, -1], v, obstacles, gold);
+    label(fg, '入境', start, [1, 1], v, obstacles, silver);
+    label(fg, route.collision ? '接触表面' : '出境', end, [-1, -1], v, obstacles, route.collision ? '#ffb792' : silver);
+    return { v, back: base.canvas, track: foreground.canvas, closest, center };
+  }
+
+  function draw(canvas, options) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!(w > 0 && h > 0) || !options.route?.samples?.length) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let cache = charts.get(canvas);
+    if (!cache || cache.w !== w || cache.h !== h || cache.dpr !== dpr) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      cache = { w, h, dpr, sky: nightSky(w, h, dpr) };
+      charts.set(canvas, cache);
+    }
+    if (cache.route !== options.route || cache.mission !== options.mission || cache.frame !== options.frame ||
+        cache.missionIndex !== options.missionIndex) {
+      cache.chart = prepare(cache, w, h, dpr, options);
+      Object.assign(cache, { route: options.route, mission: options.mission, frame: options.frame,
+        missionIndex: options.missionIndex });
+    }
+    const { v, back, track, closest } = cache.chart;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.drawImage(back, 0, 0, w, h);
+
+    const samples = options.route.samples, last = samples.length - 1;
+    const phase = options.hasFlown ? Math.min(1, Math.max(0, options.progress || 0)) * last : closest;
+    const i = Math.floor(phase), j = Math.min(i + 1, last), mix = phase - i;
+    const lerp = (a, b) => a + (b - a) * mix;
+    if (v.inertial) {
+      const planet = v.project(lerp(samples[i].px, samples[j].px), lerp(samples[i].py, samples[j].py));
+      drawPlanet(ctx, planet, v.scale, options.missionIndex || 0);
+    }
+    ctx.drawImage(track, 0, 0, w, h);
+    if (options.hasFlown) {
+      const p = { x: lerp(v.points[i].x, v.points[j].x), y: lerp(v.points[i].y, v.points[j].y) };
+      const tail = Math.max(0, i - Math.max(2, Math.round(last * 0.08)));
+      ctx.strokeStyle = '#f3ffce';
+      ctx.lineWidth = 2.3;
+      path(ctx, v.points, tail, i);
+      line(ctx, v.points[i].x, v.points[i].y, p.x, p.y);
+      ctx.strokeStyle = 'rgba(225,249,159,.62)';
+      ctx.lineWidth = 1;
+      circle(ctx, p.x, p.y, 6.3);
+      ctx.stroke();
+      circle(ctx, p.x, p.y, 2.7);
+      ctx.fillStyle = '#f4ffce';
+      ctx.fill();
+    }
+  }
+
+  window.FlightChart = { draw };
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const { missions, solve, radiusKm } = window.Flyby;
+  const book = window.FlightJournal.open(missions);
+  const el = id => document.getElementById(id);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const metadata = [
+    { title: '借速出港', english: 'Outbound Drift', desc: '借行星的引力加速，把探测器送上 16° 出站航线。' },
+    { title: '迎星减速', english: 'Slow Passage', desc: '从行星前方掠过，降低出射速度，进入接收窗口。' },
+    { title: '零度航线', english: 'Zero Meridian', desc: '让出射方向对准接近零度的窄窗口，同时保持目标速度。' },
+  ];
+  const duration = 5000;
+  let missionIndex = book.state.active;
+  let frame = book.state.frame;
+  let mission, draft, route;
+  let phase = 'plan';
+  let progress = 0;
+  let logged = false;
+  let tickId = 0;
+  let startTime = 0;
+
+  function number(value, digits = 1, signed = false) {
+    const magnitude = Math.abs(value).toFixed(digits);
+    if (Number(magnitude) === 0) return magnitude;
+    const sign = value < 0 ? '−' : signed ? '+' : '';
+    return sign + magnitude;
+  }
+
+  function timeText(seconds) {
+    const whole = Math.round(Math.abs(seconds));
+    const minutes = Math.floor(whole / 60);
+    const remainder = String(whole % 60).padStart(2, '0');
+    return (whole === 0 ? '' : seconds < 0 ? '−' : '+') + minutes + ':' + remainder;
+  }
+
+  function announce(message) {
+    el('announcer').textContent = message;
+  }
+
+  function storageStatus() {
+    const messages = {
+      recovered: '已恢复可读取的本地记录。',
+      unavailable: '浏览器未开放本地存储，飞行记录仅在本次打开期间保留。',
+      'save-failed': '本地保存失败，当前记录仍可查看和导出。',
+    };
+    el('storageNote').textContent = messages[book.status] || '';
+    el('storageNote').hidden = !messages[book.status];
+    el('logCount').textContent = String(book.state.flights.length).padStart(2, '0');
+  }
+
+  function setRange(input, value) {
+    input.value = value;
+    const percent = 100 * (value - Number(input.min)) / (Number(input.max) - Number(input.min));
+    input.style.setProperty('--fill', percent + '%');
+  }
+
+  function draw() {
+    window.FlightChart.draw(el('plot'), { mission, route, frame, progress, hasFlown: phase !== 'plan', missionIndex });
+  }
+
+  function showFrame() {
+    const planet = frame === 'planet';
+    el('framePlanet').setAttribute('aria-pressed', String(planet));
+    el('frameInertial').setAttribute('aria-pressed', String(!planet));
+    const incoming = planet ? draft.v : route.inSpeed;
+    const outgoing = planet ? draft.v : route.outSpeed;
+    el('frameNote').textContent = `远场速度 ${number(incoming)} → ${route.collision ? '—' : number(outgoing)} km/s`;
+    el('plot').setAttribute('aria-label', `${planet ? '行星系' : '惯性系'}飞越航图，${route.collision ? '航迹抵达行星表面' : '轨迹绕过行星后飞出'}。`);
+  }
+
+  function renderMission() {
+    const meta = metadata[missionIndex];
+    el('missionNo').textContent = mission.id + ' / ' + String(missions.length).padStart(2, '0');
+    el('missionTitle').textContent = meta.title;
+    el('missionEnglish').textContent = meta.english;
+    el('missionDesc').textContent = meta.desc;
+    el('targetSpeed').textContent = `${number(mission.targetSpeed)} ± ${mission.speedTolerance} km/s`;
+    el('targetHeading').textContent = `${number(mission.targetHeading, 0, true)}° ± ${mission.headingTolerance}°`;
+  }
+
+  function renderReadings() {
+    setRange(el('bSlider'), draft.b);
+    setRange(el('vSlider'), draft.v);
+    el('bValue').textContent = number(draft.b, 1, true);
+    el('vValue').textContent = number(draft.v);
+    for (const button of document.querySelectorAll('[data-step]')) {
+      const slider = el(button.dataset.slider);
+      button.disabled = button.dataset.step === '1' ? slider.valueAsNumber >= +slider.max : slider.valueAsNumber <= +slider.min;
+    }
+    el('bSlider').setAttribute('aria-valuetext', `${number(draft.b, 1, true)} 个行星半径`);
+    el('vSlider').setAttribute('aria-valuetext', `${number(draft.v)} 千米每秒`);
+    const heightKm = Math.max(0, (route.periapsisR - 1) * radiusKm);
+    el('nearMetric').textContent = Math.round(heightKm).toLocaleString('zh-CN');
+    el('bendMetric').textContent = route.collision ? '—' : number(route.bendDeg, 1, true);
+    el('gainMetric').textContent = route.collision ? '—' : number(route.deltaSpeed, 2, true);
+    el('projectedSpeed').textContent = route.collision ? '—' : number(route.outSpeed, 2) + ' km/s';
+    el('projectedHeading').textContent = route.collision ? '—' : number(route.outHeading, 1, true) + '°';
+    el('speedRow').dataset.match = matchState(route.speedError, mission.speedTolerance);
+    el('headingRow').dataset.match = matchState(route.headingError, mission.headingTolerance);
+  }
+
+  function matchState(error, tolerance) {
+    if (route.collision) return 'collision';
+    return Math.abs(error) <= tolerance ? 'yes' : 'no';
+  }
+
+  function resultText() {
+    if (route.collision) return '轨迹触及行星表面。增大偏距的绝对值，给飞船留出净空。';
+    if (route.hit) return phase === 'complete' ? '已进入出站窗口 · 速度与航向均达标' : '预测命中 · 速度与航向均在窗口内';
+    const withinSpeed = Math.abs(route.speedError) <= mission.speedTolerance;
+    const withinHeading = Math.abs(route.headingError) <= mission.headingTolerance;
+    const speed = withinSpeed ? '速度达标' : route.speedError < 0 ? '速度偏低' : '速度偏高';
+    const heading = withinHeading ? '航向达标' : route.headingError < 0 ? '航向角偏小' : '航向角偏大';
+    return speed + ' · ' + heading;
+  }
+
+  function renderPhase() {
+    const labels = {
+      plan: ['轨迹预演', '执行飞越'], flying: ['飞越进行中', '暂停飞行'],
+      paused: ['回放暂停', '继续飞行'], complete: [route.collision ? '触及表面' : route.hit ? '抵达窗口' : '偏离窗口', '重播飞越'],
+    };
+    const [stateLabel, buttonLabel] = labels[phase];
+    el('plotPhase').textContent = stateLabel;
+    el('executeLabel').textContent = buttonLabel;
+    el('execute').dataset.state = phase;
+    const transportLabel = { flying: '暂停', paused: '继续', complete: '重播' };
+    el('chartPlay').hidden = phase === 'plan';
+    el('chartPlay').textContent = transportLabel[phase] || '';
+    el('skipFlight').hidden = phase !== 'flying' && phase !== 'paused';
+    el('timeline').disabled = phase === 'plan';
+    el('feedback').textContent = resultText();
+    el('feedback').dataset.match = route.collision ? 'collision' : route.hit ? 'yes' : 'no';
+  }
+
+  function renderTime() {
+    const first = route.samples[0].t;
+    const last = route.samples[route.samples.length - 1].t;
+    const timestamp = timeText(first + (last - first) * progress);
+    setRange(el('timeline'), Math.round(progress * 1000));
+    el('timeLabel').textContent = phase === 'plan' ? '航段 ' + Math.round((last - first) / 60) + ' min' : 'T' + timestamp;
+    el('timeline').setAttribute('aria-valuetext', `${Math.round(progress * 100)}%，相对近心时刻 ${timestamp}`);
+    draw();
+  }
+
+  function stopTick() {
+    cancelAnimationFrame(tickId);
+    tickId = 0;
+  }
+
+  function loadRoute(restored = false) {
+    stopTick();
+    mission = missions[missionIndex];
+    draft = book.state.drafts[missionIndex];
+    route = solve(mission, draft.b, draft.v);
+    phase = restored ? 'complete' : 'plan';
+    progress = restored ? 1 : 0;
+    logged = restored;
+    renderMission();
+    renderReadings();
+    showFrame();
+    renderPhase();
+    renderTime();
+    storageStatus();
+  }
+
+  function finish() {
+    stopTick();
+    progress = 1;
+    phase = 'complete';
+    if (!logged) {
+      book.record(missionIndex, draft.b, draft.v);
+      logged = true;
+    }
+    renderPhase();
+    renderTime();
+    storageStatus();
+    announce(`${metadata[missionIndex].title}，${el('plotPhase').textContent}。${resultText()}`);
+  }
+
+  function tick(now) {
+    if (phase !== 'flying') return;
+    progress = Math.min(1, Math.max(0, (now - startTime) / duration));
+    if (progress >= 1) return finish();
+    renderTime();
+    tickId = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    stopTick();
+    phase = 'paused';
+    renderPhase();
+    announce(`已暂停，回放进度 ${Math.round(100 * progress)}%。`);
+  }
+
+  function execute() {
+    if (phase === 'flying') return pause();
+    if (phase === 'complete') progress = 0;
+    if (reducedMotion.matches) return finish();
+    if (compact.matches) el('chartTitle').closest('section').scrollIntoView({block: 'start'});
+    phase = 'flying';
+    startTime = performance.now() - progress * duration;
+    renderPhase();
+    renderTime();
+    announce('飞越进行中。');
+    tickId = requestAnimationFrame(tick);
+  }
+
+  function changeMission(step) {
+    missionIndex = (missionIndex + step + missions.length) % missions.length;
+    book.select(missionIndex);
+    loadRoute();
+    announce(`任务 ${mission.id}，${metadata[missionIndex].title}。`);
+  }
+
+  function changeFrame(next) {
+    if (frame === next) return;
+    frame = next;
+    book.setFrame(next);
+    showFrame();
+    draw();
+    storageStatus();
+    announce(el('frameNote').textContent);
+  }
+
+  function editDraft(b, v) {
+    book.setDraft(missionIndex, b, v);
+    loadRoute();
+  }
+
+  const dateFormat = new Intl.DateTimeFormat('zh-CN', {
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+  });
+
+  function logElement(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function renderLog() {
+    const list = el('logList');
+    list.replaceChildren();
+    if (!book.state.flights.length) {
+      list.append(logElement('p', 'log-empty', '尚无飞行记录。完成一次飞越后，可在这里调出它的参数和航迹。'));
+      return;
+    }
+    for (const flight of book.state.flights) {
+      const recordedMission = missions[flight.mission];
+      const result = solve(recordedMission, flight.b, flight.v, 2);
+      const verdict = result.collision ? '触及表面' : result.hit ? '抵达窗口' : '偏离窗口';
+      const row = logElement('div', 'log-item');
+      const copy = logElement('div', 'log-copy');
+      const title = `${recordedMission.id} ${metadata[flight.mission].title} · ${verdict}`;
+      copy.append(logElement('div', 'log-title', title));
+      copy.append(logElement('div', 'log-meta', `${dateFormat.format(flight.time)} · b ${number(flight.b, 1, true)} R · v∞ ${number(flight.v)} km/s`));
+      const restore = logElement('button', 'log-restore', '调出航迹');
+      restore.type = 'button';
+      restore.setAttribute('aria-label', `调出${title}，偏距 ${number(flight.b, 1, true)}，余速 ${number(flight.v)}`);
+      restore.addEventListener('click', () => {
+        book.restore(flight);
+        missionIndex = flight.mission;
+        loadRoute(true);
+        el('logDialog').close();
+        announce(`已调出${title}。`);
+      });
+      row.append(copy, restore);
+      list.append(row);
+    }
+  }
+
+  function openDialog(id) {
+    if (phase === 'flying') pause();
+    if (id === 'logDialog') renderLog();
+    el(id).showModal();
+  }
+
+  function exportRoute() {
+    const columns = ['mission_id', 'b_R', 'v_inf_km_s', 't_s', 'planet_x_R', 'planet_y_R',
+      'relative_x_R', 'relative_y_R', 'inertial_x_R', 'inertial_y_R',
+      'relative_vx_km_s', 'relative_vy_km_s', 'inertial_vx_km_s', 'inertial_vy_km_s'];
+    const lines = [columns.join(',')];
+    for (const s of route.samples) {
+      lines.push([mission.id, draft.b, draft.v, s.t, s.px, s.py, s.x, s.y, s.ix, s.iy,
+        s.vx, s.vy, s.vx + mission.planetSpeed, s.vy].join(','));
+    }
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `flyby-${mission.id}-b${draft.b.toFixed(1)}-v${draft.v.toFixed(1)}.csv`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    announce('当前轨迹 CSV 已导出。');
+  }
+
+  el('missionPrev').addEventListener('click', () => changeMission(-1));
+  el('missionNext').addEventListener('click', () => changeMission(1));
+  el('framePlanet').addEventListener('click', () => changeFrame('planet'));
+  el('frameInertial').addEventListener('click', () => changeFrame('inertial'));
+  el('bSlider').addEventListener('input', e => editDraft(e.target.valueAsNumber, draft.v));
+  el('vSlider').addEventListener('input', e => editDraft(draft.b, e.target.valueAsNumber));
+  for (const button of document.querySelectorAll('[data-step]')) {
+    button.addEventListener('click', () => {
+      const slider = el(button.dataset.slider);
+      if (button.dataset.step === '1') slider.stepUp();
+      else slider.stepDown();
+      slider.dispatchEvent(new Event('input'));
+    });
+  }
+  const compact = window.matchMedia('(max-width: 780px)');
+  function placeControls() {
+    const group = el('inputs');
+    if (compact.matches) el('mobileControls').append(group);
+    else el('windowBlock').before(group);
+  }
+  placeControls();
+  compact.addEventListener('change', placeControls);
+  el('resetDraft').addEventListener('click', () => {
+    editDraft(mission.defaultB, mission.defaultV);
+    announce('已恢复本任务的初始参数。');
+  });
+  el('execute').addEventListener('click', execute);
+  el('chartPlay').addEventListener('click', execute);
+  el('skipFlight').addEventListener('click', finish);
+  el('timeline').addEventListener('input', event => {
+    if (phase === 'plan') return;
+    stopTick();
+    progress = event.target.valueAsNumber / 1000;
+    if (progress === 1) return finish();
+    phase = 'paused';
+    renderPhase();
+    renderTime();
+  });
+  el('guideOpen').addEventListener('click', () => openDialog('guideDialog'));
+  el('logOpen').addEventListener('click', () => openDialog('logDialog'));
+  el('csvExport').addEventListener('click', exportRoute);
+  for (const button of document.querySelectorAll('[data-close]')) {
+    button.addEventListener('click', () => button.closest('dialog').close());
+  }
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches && phase === 'flying') finish();
+  });
+
+  // Playback updates every frame. Screen readers get the time on the scrubber.
+  el('timeLabel').setAttribute('aria-live', 'off');
+  loadRoute();
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(el('plot'));
+  else window.addEventListener('resize', draw);
+})();
+
+</script>
+</body></html>
