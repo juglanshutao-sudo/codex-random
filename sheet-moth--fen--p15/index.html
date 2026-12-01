@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f1e7"><title>Sheet Moth · A square-root tracing instrument</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="mast"><a class="brand" href="./" aria-label="Sheet Moth home"><svg viewBox="0 0 36 34" aria-hidden="true"><path d="M18 25C12 23 4 19 2 4c8 3 12 6 16 14C22 10 26 7 34 4c-1 13-9 19-16 21Zm0 0c-3 2-8 5-12 5l4-10m8 5c3 2 8 5 12 5l-4-10M18 12v17m0-15-3-5m3 5 3-5"/></svg>Form Studies</a><nav><button id="notes">Field notes <span aria-hidden="true">↗</span></button><span class="navsep"></span><button id="open">Open trace</button><button id="save" class="save">Save trace <span aria-hidden="true">↓</span></button></nav></div></header>
+<main><section class="intro"><div><p class="kicker"><span class="line"></span> COMPLEX ANALYSIS · INTERACTIVE PLATE</p><h1>Sheet <em>Moth</em></h1></div><p class="deck">Trace a loop around zero. Watch its square root land on the other sheet.</p></section>
+<div class="desk"><section class="surface" aria-label="Lifted surface">
+<div class="surface-head"><div class="smcaps"><i class="live-dot"></i> SURFACE VIEW</div><span class="formula">w² = z</span></div>
+<canvas id="surface" aria-label="Perspective view of both sheets of the square root with the lifted path"></canvas>
+<div class="legend"><span><i class="swatch s1"></i>Sheet I</span><span><i class="swatch s2"></i>Sheet II</span><span><i class="swatch s3"></i>Trace</span></div>
+<div class="playbar"><button id="play"><span aria-hidden="true">▷</span> Replay</button><input id="position" aria-label="Trace position" type="range" min="0" max="1000" value="1000"><output id="percent">100%</output></div>
+</section>
+<section class="bench"><div class="bench-head"><h2>Tracing desk</h2><span class="pen" aria-hidden="true">✎</span></div>
+<label for="studies">Path study</label><select id="studies"><option value="rosette">Rosette loop</option><option value="double">Double orbit</option><option value="island">Offset oval</option></select>
+<div class="pad"><canvas id="pad" aria-label="Draw a path in the complex plane around the marked origin"></canvas><div class="plane-tag">z-plane</div></div>
+<p class="hint">Draw on the plane. End near your first point to close the loop.</p>
+<div class="startrow"><label>Starting sheet</label><div class="switch" role="group" aria-label="Starting sheet"><button id="sheet1" aria-pressed="true">I</button><button id="sheet2" aria-pressed="false">II</button></div></div></section></div>
+<section class="result" aria-label="Trace reading" aria-live="polite"><div><div class="kicker" id="state">CLOSED PATH</div><h2 id="verdict">The sheets exchange.</h2></div><dl><div><dt>Winding</dt><dd id="winding">+1</dd></div><div><dt>Endpoint</dt><dd id="endpoint">I → II</dd></div></dl></section>
+<p id="notice" role="status"></p></main>
+<input type="file" hidden id="file" accept=".json,application/json">
+<dialog id="fieldnotes"><form method="dialog"><button class="close" aria-label="Close field notes">×</button></form><p class="kicker">FIELD NOTES</p><h2>Following one root</h2><p>Every nonzero complex number <i>z</i> has two square roots. Choose a starting sheet, then follow the root continuously along your pen stroke.</p><p>The dashed ray is the cut between the two sheet charts. A closed loop with odd winding around zero exchanges the roots. Even winding brings you home. The surface shows the real part of the lifted root as height.</p><p>The small central disc marks the branch point’s exclusion zone. An intersecting segment stops the lift because continuation through zero has no unique outgoing root.</p><p>Try a preset with the keyboard, then use the replay slider to inspect both views at the same position. Save a trace as JSON and open it here later.</p></dialog>
+<script type="module" src="app.mjs"></script></body></html>
