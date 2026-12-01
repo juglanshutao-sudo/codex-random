@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3e8"><title>缺行谱 Lacuna · 称量协议校订室</title><style>/*__STYLE__*/</style></head>
+<body>
+<header class="mast"><div class="wrap mast-inner"><div class="publisher"><svg aria-hidden="true" viewBox="0 0 36 32" width="35" height="31"><path fill="currentColor" d="M2 4h32v24H2z"/><g fill="#f5f0df"><circle cx="8" cy="10" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="27" cy="10" r="2"/><circle cx="13" cy="16" r="2"/><circle cx="22" cy="16" r="2"/><circle cx="8" cy="22" r="2"/><circle cx="27" cy="22" r="2"/></g></svg>计量档案室</div><button id="helpBtn" class="plain">◎ 使用手册</button></div></header>
+<main class="wrap">
+  <div class="intro"><h1>缺行谱 <em lang="en">Lacuna</em></h1><p>一枚铸片偏重或偏轻。校订称量谱，<br>让它丢失一行读数后仍能辨认是哪一枚。</p></div>
+  <nav id="planList" class="plan-list" aria-label="选择称量谱"></nav>
+  <div class="bench">
+    <div class="editor">
+      <section id="instrument" class="instrument" aria-label="所选行的天平分盘演示">
+        <div class="instrument-head"><span><b class="lamp"></b> 等臂天平</span><label>查看分盘 <select id="rowSelect" aria-label="查看哪一行的分盘"></select></label></div>
+        <svg id="scaleSvg" viewBox="0 0 800 350" role="img" aria-label="所选行的天平与两盘铸片"></svg>
+        <div class="pan-caption"><span id="leftText"></span><b id="sampleState"></b><span id="rightText"></span></div>
+      </section>
+      <section class="matrix" aria-labelledby="matrixTitle">
+        <div class="heading"><h2 id="matrixTitle">称量谱</h2><div class="legend"><b class="color-l">左</b> 左盘 <b class="color-r">右</b> 右盘 <b class="color-o">·</b> 盘外</div></div>
+        <p id="editTip"></p>
+        <div id="gridHint" hidden></div>
+        <div class="grid-wrap" tabindex="0" aria-label="称量谱，可横向滚动查看全部铸片"><table id="grid"></table></div>
+        <div class="small-actions"><button id="undoBtn">↶ 撤回交换</button><button id="resetBtn">↺ 恢复初稿</button></div>
+      </section>
+    </div>
+    <aside id="audit" class="audit" aria-label="缺行校验报告">
+      <div class="audit-kicker"><span class="line"></span> 校订报告</div>
+      <div class="audit-title"><h2 id="planTitle"></h2><em id="planEn" lang="en"></em></div>
+      <div id="statusText" class="status"></div>
+      <div class="report-field"><label for="missing">模拟丢失的读数</label><select id="missing"></select></div>
+      <div class="metrics"><div><span>能唯一辨认</span><strong><b id="uniqueCount"></b><small id="totalCount"></small></strong></div><div><span>最小码距 <small class="target">目标 ≥ 2</small></span><strong id="minDistance"></strong></div></div>
+      <section id="collision" class="collision" aria-label="选定缺行下的译码结果"></section>
+      <div class="audit-actions"><button id="verifiedBtn" class="primary">载入已校准的谱 <span>↗</span></button><button id="downloadBtn" class="secondary">↓ 导出称量谱与译码表</button></div>
+    </aside>
+  </div>
+  <details class="lookup" id="lookup"><summary>查看完整译码表 <span id="lookupCount"></span></summary><p>按保留下来的行从上往下读。每组读数列出与它相符的全部异常。</p><div id="codeList"></div></details>
+</main>
+<footer class="wrap footer"><span>计量档案室</span><span lang="en">LACUNA / PROTOCOL EDITOR</span></footer>
+<p id="live" class="sr" aria-live="polite"></p>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-body"><div class="heading"><h2 id="helpTitle">怎样校订一张谱</h2><button data-close aria-label="关闭手册">✕</button></div>
+  <p>一批铸片里恰有一枚偏重或偏轻。你要编的谱，应当能鉴定任意一枚、任意轻重方向。每一行对应一次预先安排的称量。</p>
+  <ol><li>在「模拟丢失的读数」里选一行。观察哪两种异常会留下相同的可见读数。</li><li>在称量谱的<strong>同一行</strong>依次点两个不同格位，交换它们的分盘安排。每一行的左右枚数始终相等。</li><li>看「最小码距」：它是任意两种异常的完整读数至少相差几行。达到 <strong>2</strong>，即使任意一行丢失，两者仍有一处可分辨。</li></ol>
+  <p>初次体验可选「三枚校样」。试着交换第 3 行的 01、02 号，再依次抹去各行，检查六种异常能否全部辨认。</p><p>「载入已校准的谱」可直接查看一份通过所有缺行检查的范本。导出的 JSON 可供另一位读码者离线查表。</p><button class="primary" data-close>回到校订台 <span>→</span></button></div></dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><div class="dialog-body"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="dialog-actions"><button data-close autofocus>取消</button><button class="primary" id="loadConfirm">载入范本</button><button class="primary" id="resetConfirm">恢复初稿</button></div></div></dialog>
+<noscript>这个交互校订台需要启用 JavaScript。</noscript><script>/*__SCRIPT__*/</script></body></html>

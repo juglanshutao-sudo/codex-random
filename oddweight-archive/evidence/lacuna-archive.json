@@ -1,0 +1,1906 @@
+{
+  "format": "oddweight-protocol-v1",
+  "title": "十二枚档案",
+  "placementLegend": {
+    "0": "盘外",
+    "1": "左盘",
+    "-1": "右盘"
+  },
+  "readingLegend": {
+    "+": "左盘重",
+    "=": "平衡",
+    "-": "右盘重"
+  },
+  "guide": [
+    "一批铸片中恰有一枚偏重或偏轻，其余均等重。placements 每行是一轮称量，每列是一枚铸片，轮次和铸片编号都从 1 开始。",
+    "查 dictionary 时先选缺失的轮次 missing，记录完整时选 null。按 rows 列出的轮次，把实际读数依次拼成 key。",
+    "candidates 列出与该记录相符的全部假设。piece 是铸片编号，heavy 表示偏重，light 表示偏轻。若没有对应的 key，则这份读数与方案中的所有假设都不相符。",
+    "minDistance 是不同假设的完整读数至少有几轮不同。robust 为 true 表示缺失任意一轮后仍可唯一解码。"
+  ],
+  "placements": [
+    [
+      1,
+      1,
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      0
+    ],
+    [
+      -1,
+      0,
+      1,
+      -1,
+      1,
+      0,
+      -1,
+      0,
+      1,
+      -1,
+      0,
+      1
+    ],
+    [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      1,
+      -1
+    ]
+  ],
+  "minDistance": 2,
+  "robust": true,
+  "dictionary": [
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "++--",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "--++",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "++=+",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "--=-",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "+=++",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "-=--",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "+=-=",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "-=+=",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "-++-",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "+--+",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "-+==",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "+-==",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "---=",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "+++=",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "-==+",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "+==-",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "=-+=",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "=+-=",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "=---",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "=+++",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "=-=+",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "=+=-",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "==+-",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": null,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "key": "==-+",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "+--",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "-++",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "+=+",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "-=-",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "=++",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "=--",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "=-=",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "=+=",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "++-",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "--+",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "+==",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "-==",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "--=",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "++=",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "==+",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "==-",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "-+=",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "+-=",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "---",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "+++",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "-=+",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "+=-",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "=+-",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 1,
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "key": "=-+",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "+--",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "-++",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "+=+",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "-=-",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "+++",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "---",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "+-=",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "-+=",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "-+-",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "+-+",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "-==",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "+==",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "--=",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "++=",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "-=+",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "+=-",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "=+=",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "=-=",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "=--",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "=++",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "==+",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "==-",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "=+-",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 2,
+      "rows": [
+        1,
+        3,
+        4
+      ],
+      "key": "=-+",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "++-",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "--+",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "+++",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "---",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "+=+",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "-=-",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "+==",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "-==",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "-+-",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "+-+",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "-+=",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "+-=",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "--=",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "++=",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "-=+",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "+=-",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "=-=",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "=+=",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "=--",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "=++",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "=-+",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "=+-",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "==-",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 3,
+      "rows": [
+        1,
+        2,
+        4
+      ],
+      "key": "==+",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "++-",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "--+",
+      "candidates": [
+        {
+          "piece": 1,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "++=",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "--=",
+      "candidates": [
+        {
+          "piece": 2,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "+=+",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "-=-",
+      "candidates": [
+        {
+          "piece": 3,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "+=-",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "-=+",
+      "candidates": [
+        {
+          "piece": 4,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "-++",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "+--",
+      "candidates": [
+        {
+          "piece": 5,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "-+=",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "+-=",
+      "candidates": [
+        {
+          "piece": 6,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "---",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "+++",
+      "candidates": [
+        {
+          "piece": 7,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "-==",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "+==",
+      "candidates": [
+        {
+          "piece": 8,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "=-+",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "=+-",
+      "candidates": [
+        {
+          "piece": 9,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "=--",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "=++",
+      "candidates": [
+        {
+          "piece": 10,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "=-=",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "=+=",
+      "candidates": [
+        {
+          "piece": 11,
+          "direction": "light"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "==+",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "heavy"
+        }
+      ]
+    },
+    {
+      "missing": 4,
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "key": "==-",
+      "candidates": [
+        {
+          "piece": 12,
+          "direction": "light"
+        }
+      ]
+    }
+  ]
+}

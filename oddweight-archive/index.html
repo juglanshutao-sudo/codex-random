@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3e8"><title>缺行谱 Lacuna · 称量协议校订室</title><style>:root {
+  color-scheme: light;
+  --paper: #f6f3ea;
+  --sheet: #faf7ef;
+  --ink: #222e2b;
+  --muted: #59635b;
+  --rule: #c8c7b8;
+  --faint: #deddd0;
+  --rust: #96462f;
+  --rust-wash: #f0ddd0;
+  --blue: #355768;
+  --blue-wash: #dce5e5;
+  --teal: #234344;
+  --serif: Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --sans: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "Courier New", "Noto Sans Mono CJK SC", monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 15px/1.55 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+button, select { color: inherit; font: inherit; }
+button, select, summary { touch-action: manipulation; }
+button {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+button:disabled { opacity: .48; cursor: default; }
+button:not(:disabled), summary, select { transition: background-color .15s, color .15s, border-color .15s; }
+button:focus-visible, select:focus-visible, summary:focus-visible, .grid-wrap:focus-visible {
+  outline: 3px solid #b76636;
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+.wrap { width: min(1288px, calc(100% - 96px)); margin-inline: auto; }
+.mast { border-bottom: 1px solid var(--rule); }
+.mast-inner { min-height: 54px; display: flex; align-items: center; justify-content: space-between; }
+.publisher { display: inline-flex; align-items: center; gap: 10px; font: 700 16px/1.2 var(--serif); letter-spacing: .13em; }
+.publisher svg { width: 30px; height: 27px; color: var(--teal); }
+.plain { border: 0; padding: 8px 0 8px 10px; color: var(--muted); font-size: 13px; }
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; padding: 24px 0 22px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); }
+h1 { font-size: clamp(46px, 5vw, 72px); line-height: 1.12; letter-spacing: -.07em; font-weight: 700; }
+h1 em, .audit-title em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+h1 em { display: inline-block; margin-left: .15em; color: var(--rust); font-size: .86em; line-height: .98; letter-spacing: -.065em; }
+.intro p { padding-bottom: 2px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.plan-list { display: flex; gap: 5px; border-bottom: 1px solid #90978a; margin-bottom: 17px; }
+.plan-list button { display: inline-flex; align-items: baseline; justify-content: center; gap: 10px; min-height: 43px; margin: 0 0 -1px; padding: 6px 18px 10px; border: 0; border-radius: 0; border-bottom: 3px solid transparent; color: var(--muted); }
+.plan-list b { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.plan-list small { font: 11px/1.2 var(--sans); white-space: nowrap; }
+.plan-list button[aria-current]:not([aria-current="false"]) { color: var(--rust); border-bottom-color: var(--rust); }
+.bench { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(315px, 1fr); align-items: start; gap: clamp(18px, 2.1vw, 31px); }
+.editor, .instrument, .matrix, .audit, .lookup { min-width: 0; }
+.instrument {
+  position: relative;
+  padding: 12px 20px 0;
+  color: #f0ecd7;
+  border: 1px solid #183338;
+  border-radius: 4px;
+  background-color: #203c40;
+  background-image: radial-gradient(ellipse at 50% 55%, #3d5956 0, #29494a 44%, #203c40 76%, #1a353a 100%);
+  box-shadow: inset 0 0 0 3px #c5c8a80a;
+}
+.instrument-head, .pan-caption { position: relative; display: flex; align-items: center; justify-content: space-between; }
+.instrument-head { min-height: 30px; gap: 15px; }
+.instrument-head > span { display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1.25 var(--serif); letter-spacing: .1em; }
+.lamp { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #d4b880; box-shadow: 0 0 0 3px #dfca9c13; }
+.instrument-head label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #d1d9ca; }
+select {
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid #aab0a0;
+  border-radius: 3px;
+  padding: 7px 30px 7px 10px;
+  background-color: #fffcf3;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 10px) 50%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+.instrument-head select { min-height: 30px; padding-block: 3px; border-color: #71857b; color: #f0edda; background-color: #233e40; }
+#scaleSvg { display: block; width: 100%; height: clamp(216px, 17.5vw, 253px); margin: -1px auto 0; overflow: visible; }
+.pan-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 9px;
+  min-height: 40px;
+  padding: 6px 0 8px;
+  border-top: 1px solid #c3cdb336;
+  color: #d7dcca;
+  font: 12px/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.pan-caption > :last-child { text-align: right; }
+.pan-caption b { text-align: center; color: #edcf95; font-size: 12px; font-weight: 600; }
+.matrix { margin-top: 18px; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.heading h2, dialog h2 { font-size: 27px; line-height: 1.35; letter-spacing: -.04em; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
+.legend b { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 5px; border-radius: 2px; font-size: 12px; line-height: 1; }
+.color-l, #grid button[data-value="1"] { color: var(--rust); background-color: var(--rust-wash); }
+.color-r, #grid button[data-value="-1"] { color: var(--blue); background-color: var(--blue-wash); }
+.color-o, #grid button[data-value="0"] { color: #62695d; background-color: #eaeadd; }
+#editTip { margin: 5px 0 11px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.grid-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border-top: 1px solid #838c7e; border-bottom: 1px solid #838c7e; scrollbar-color: #89958a #e7e7dc; }
+#grid { width: 100%; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+#grid:has(tr > :nth-child(9)) { min-width: 680px; }
+#grid th { font-weight: 600; white-space: nowrap; }
+#grid tr > :first-child { width: 70px; }
+#grid thead th {
+  height: 30px;
+  border-bottom: 1px solid var(--rule);
+  background: #ebece1;
+  color: #55605a;
+  font: 600 13px/1.25 var(--mono);
+}
+#grid thead th:first-child { font: 500 12px var(--sans); text-align: left; padding-left: 8px; }
+#grid tbody th { text-align: left; padding-left: 8px; color: var(--muted); font-size: 13px; }
+#grid tr[data-active="true"] > th { color: var(--teal); box-shadow: inset 3px 0 #4e7069; background-color: #e8ece0; }
+#grid tbody tr + tr > * { border-top: 1px solid var(--faint); }
+#grid td { padding: 3px 2px; text-align: center; }
+#grid td:last-child { padding-right: 3px; }
+#grid button { display: block; width: 100%; min-height: 31px; padding: 1px; border: 1px solid transparent; border-radius: 2px; font-size: 13px; line-height: 1.3; font-weight: 600; }
+#grid button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#grid button:focus-visible { position: relative; outline-offset: -2px; }
+.small-actions { display: flex; justify-content: flex-end; gap: 16px; margin-top: 4px; }
+.small-actions button { min-height: 34px; border: 0; padding: 2px; color: var(--muted); font-size: 12px; }
+.audit { padding: 17px clamp(16px, 1.65vw, 24px) 20px; background: var(--sheet); border: 1px solid var(--rule); border-top: 3px double #737e70; border-radius: 2px; }
+.audit-kicker { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .13em; }
+.audit-kicker .line { width: 24px; height: 1px; background: #9a714f; }
+.audit-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 5px 0 10px; }
+.audit-title h2 { font-size: 30px; line-height: 1.45; letter-spacing: -.055em; }
+.audit-title em { color: #676d60; font-size: 22px; line-height: 1.2; }
+.status { display: flex; align-items: baseline; gap: 8px; padding: 6px 10px; background: #f2e5d8; color: #843d29; border-left: 2px solid #a65d40; font-size: 13px; font-weight: 600; }
+.status[data-good="true"] { background: #e3ebe1; color: #2e5e4b; border-color: #547865; }
+.report-field { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin: 15px 0; }
+.report-field label, .metrics span { color: var(--muted); font-size: 13px; }
+.report-field select { max-width: 53%; min-height: 35px; font-size: 13px; font-weight: 600; }
+.metrics { display: grid; grid-template-columns: 1.2fr 1fr; padding: 10px 0; border-block: 1px solid var(--rule); }
+.metrics > div { display: flex; flex-direction: column; gap: 2px; }
+.metrics > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.metrics strong { font: 600 34px/1.15 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums tabular-nums; }
+.metrics b { font: inherit; }
+.metrics small { margin-left: 3px; color: #667062; font-size: 19px; font-weight: 400; }
+.collision { padding: 14px 0; }
+.collision h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.035em; }
+.collision p { margin: 5px 0; color: var(--muted); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.reading-chip { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 6px; border: 1px solid #cccebc; border-radius: 2px; background: #efeee1; color: var(--ink); font: 600 12px/1.55 var(--mono); }
+.reading-strip { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
+.reading-chip.lost { color: var(--rust); background: transparent; border-style: dashed; border-color: #b98166; }
+.pair-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 3px; }
+.collision button { padding: 4px 9px; min-height: 33px; border-color: #b3b5a5; color: #37473d; background: #f8f6e9; font-size: 12px; }
+.collision button[aria-pressed="true"] { color: #f7f5df; background: #3c5751; border-color: #3c5751; }
+.collision .positive { color: #2f614b; }
+.audit-actions { display: grid; gap: 7px; padding-top: 11px; border-top: 1px solid var(--rule); }
+.primary, .secondary, .dialog-actions button { min-height: 39px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
+.primary { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #f6f0db; background: var(--teal); border-color: var(--teal); }
+.primary span { color: #dec896; font-size: 16px; line-height: 1; }
+.secondary { color: #41554a; border-color: #adb5a5; }
+.lookup { margin-top: 21px; border-block: 1px solid #aeb4a3; }
+.lookup summary { display: flex; align-items: center; min-height: 49px; gap: 9px; list-style: none; cursor: pointer; font: 600 17px/1.4 var(--serif); }
+.lookup summary::-webkit-details-marker { display: none; }
+.lookup summary::before { content: ''; width: 7px; height: 7px; margin: 0 3px; border: solid var(--teal); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+.lookup[open] summary::before { transform: rotate(45deg); }
+.lookup summary span { color: var(--muted); font: 12px/1.5 var(--sans); }
+.lookup > p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+#codeList { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 0 20px; padding-bottom: 12px; }
+.decode-row { display: flex; gap: 10px; align-items: baseline; padding: 6px 2px; border-top: 1px solid var(--faint); font-size: 13px; }
+.decode-row code { min-width: 42px; font: 700 14px var(--mono); letter-spacing: .09em; }
+.decode-row[data-ambiguous="true"], .decode-row [data-ambiguous="true"] { color: var(--rust); }
+.footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 24px; color: #657061; font-size: 11px; }
+.footer [lang="en"] { font: 10px/1.4 var(--mono); letter-spacing: .12em; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+dialog { width: min(490px, calc(100% - 28px)); max-height: min(85dvh, 800px); padding: 0; color: var(--ink); background: var(--sheet); border: 1px solid var(--ink); border-radius: 4px; box-shadow: 0 18px 66px #132b2640; }
+dialog::backdrop { background-color: #162b28a3; }
+.dialog-body { padding: clamp(18px, 4vw, 30px); }
+.dialog-body p, .dialog-body li { margin: 12px 0; font-size: 14px; line-height: 1.75; }
+.dialog-body ol { margin: 12px 0; padding-left: 1.6em; }
+.dialog-body .heading button { flex: none; width: 36px; height: 36px; }
+.dialog-body > .primary { width: 100%; margin-top: 18px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+dialog button:focus-visible { outline-offset: 2px; }
+@media (hover: hover) {
+  button:not(:disabled):hover, summary:hover { border-color: #728172; }
+  .plan-list button:hover, .plain:hover, .small-actions button:not(:disabled):hover, .lookup summary:hover { color: var(--rust); }
+  .plan-list button:hover { background-color: #ebeadd; }
+  select:hover, .secondary:hover, .dialog-actions button:not(.primary):hover, .collision button:hover { background-color: #e9eddf; }
+  .instrument-head select:hover { background-color: #315052; border-color: #b2b8a0; }
+  .primary:hover { background-color: #345956; }
+  .collision button[aria-pressed="true"]:hover { background-color: #4c665e; }
+  #grid button:hover { border-color: currentColor; }
+}
+@media (max-width: 1080px) {
+  .wrap { width: calc(100% - 56px); }
+  .bench { grid-template-columns: minmax(0, 1.9fr) minmax(293px, 1fr); gap: 18px; }
+  .audit { padding-inline: 16px; }
+  .instrument { padding-inline: 15px; }
+}
+@media (max-width: 780px) {
+  .wrap { width: calc(100% - 36px); }
+  .mast-inner { min-height: 48px; }
+  .intro { padding: 21px 0 18px; }
+  .intro p { font-size: 13px; }
+  .bench { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #scaleSvg { height: clamp(150px, 36vw, 249px); }
+  .audit { padding: 18px; }
+  .matrix { margin-top: 15px; }
+  .lookup { margin-top: 17px; }
+}
+@media (max-width: 570px) {
+  .intro { display: block; padding-block: 16px; }
+  h1 { font-size: clamp(40px, 10vw, 52px); }
+  .intro p { margin-top: 7px; padding-bottom: 0; font-size: 13px; line-height: 1.6; }
+  .intro br { display: none; }
+  .plan-list { gap: 0; margin-bottom: 12px; }
+  .plan-list button { flex: 1 1 0; flex-direction: column; align-items: center; gap: 2px; min-width: 0; min-height: 50px; padding: 5px 2px 7px; }
+  .plan-list b { font-size: 14px; }
+  .plan-list small { font-size: 10px; }
+  .instrument { padding: 9px 11px 0; }
+  .instrument-head > span { font-size: 14px; }
+  .instrument-head label { gap: 6px; font-size: 11px; }
+  .instrument-head select { min-height: 34px; }
+  .pan-caption { min-height: 36px; font-size: 10px; gap: 5px; }
+  .pan-caption b { font-size: 11px; }
+  .heading { gap: 6px; }
+  .heading h2 { font-size: 24px; }
+  .legend { gap: 2px; font-size: 10px; }
+  .legend b { width: 17px; height: 17px; margin-left: 3px; font-size: 11px; }
+  #editTip { margin: 4px 0 8px; }
+  #grid:has(tr > :nth-child(6)) { min-width: 400px; }
+  #grid:has(tr > :nth-child(9)) { min-width: 680px; }
+  #grid tr > :first-child { width: 60px; }
+  #grid td { padding-block: 2px; }
+  #grid button { min-height: 40px; }
+  .small-actions button { min-height: 42px; }
+  .report-field select, .primary, .secondary, .collision button { min-height: 42px; }
+  .footer { align-items: baseline; padding-bottom: 17px; }
+}
+@media (max-width: 360px) {
+  .wrap { width: calc(100% - 24px); }
+  .audit { padding-inline: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+}
+
+#gridHint{margin:0 0 6px;color:var(--muted);font-size:12px}
+#grid thead th[data-witness=true]{text-decoration:underline;text-decoration-color:#ae765f;text-underline-offset:3px}
+.row-lost{margin-left:5px;color:#8f503e;font:500 10px var(--sans)}
+.metrics .target{font:500 10px var(--sans);margin-left:3px}
+.collision .witness-note{font-size:12px;color:#535c52;margin-top:7px}
+@media(max-width:570px){#grid tr>:first-child{position:sticky;left:0;background:#eeeee2;z-index:1}.row-lost{margin-left:4px}}
+
+.local-preview{display:none}
+@media(max-width:850px){.collision .local-preview{display:block;font-weight:600}.local-preview a{color:var(--teal);text-underline-offset:3px}}
+</style></head>
+<body>
+<header class="mast"><div class="wrap mast-inner"><div class="publisher"><svg aria-hidden="true" viewBox="0 0 36 32" width="35" height="31"><path fill="currentColor" d="M2 4h32v24H2z"/><g fill="#f5f0df"><circle cx="8" cy="10" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="27" cy="10" r="2"/><circle cx="13" cy="16" r="2"/><circle cx="22" cy="16" r="2"/><circle cx="8" cy="22" r="2"/><circle cx="27" cy="22" r="2"/></g></svg>计量档案室</div><button id="helpBtn" class="plain">◎ 使用手册</button></div></header>
+<main class="wrap">
+  <div class="intro"><h1>缺行谱 <em lang="en">Lacuna</em></h1><p>一枚铸片偏重或偏轻。校订称量谱，<br>让它丢失一行读数后仍能辨认是哪一枚。</p></div>
+  <nav id="planList" class="plan-list" aria-label="选择称量谱"></nav>
+  <div class="bench">
+    <div class="editor">
+      <section id="instrument" class="instrument" aria-label="所选行的天平分盘演示">
+        <div class="instrument-head"><span><b class="lamp"></b> 等臂天平</span><label>查看分盘 <select id="rowSelect" aria-label="查看哪一行的分盘"></select></label></div>
+        <svg id="scaleSvg" viewBox="0 0 800 350" role="img" aria-label="所选行的天平与两盘铸片"></svg>
+        <div class="pan-caption"><span id="leftText"></span><b id="sampleState"></b><span id="rightText"></span></div>
+      </section>
+      <section class="matrix" aria-labelledby="matrixTitle">
+        <div class="heading"><h2 id="matrixTitle">称量谱</h2><div class="legend"><b class="color-l">左</b> 左盘 <b class="color-r">右</b> 右盘 <b class="color-o">·</b> 盘外</div></div>
+        <p id="editTip"></p>
+        <div id="gridHint" hidden></div>
+        <div class="grid-wrap" tabindex="0" aria-label="称量谱，可横向滚动查看全部铸片"><table id="grid"></table></div>
+        <div class="small-actions"><button id="undoBtn">↶ 撤回交换</button><button id="resetBtn">↺ 恢复初稿</button></div>
+      </section>
+    </div>
+    <aside id="audit" class="audit" aria-label="缺行校验报告">
+      <div class="audit-kicker"><span class="line"></span> 校订报告</div>
+      <div class="audit-title"><h2 id="planTitle"></h2><em id="planEn" lang="en"></em></div>
+      <div id="statusText" class="status"></div>
+      <div class="report-field"><label for="missing">模拟丢失的读数</label><select id="missing"></select></div>
+      <div class="metrics"><div><span>能唯一辨认</span><strong><b id="uniqueCount"></b><small id="totalCount"></small></strong></div><div><span>最小码距 <small class="target">目标 ≥ 2</small></span><strong id="minDistance"></strong></div></div>
+      <section id="collision" class="collision" aria-label="选定缺行下的译码结果"></section>
+      <div class="audit-actions"><button id="verifiedBtn" class="primary">载入已校准的谱 <span>↗</span></button><button id="downloadBtn" class="secondary">↓ 导出称量谱与译码表</button></div>
+    </aside>
+  </div>
+  <details class="lookup" id="lookup"><summary>查看完整译码表 <span id="lookupCount"></span></summary><p>按保留下来的行从上往下读。每组读数列出与它相符的全部异常。</p><div id="codeList"></div></details>
+</main>
+<footer class="wrap footer"><span>计量档案室</span><span lang="en">LACUNA / PROTOCOL EDITOR</span></footer>
+<p id="live" class="sr" aria-live="polite"></p>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-body"><div class="heading"><h2 id="helpTitle">怎样校订一张谱</h2><button data-close aria-label="关闭手册">✕</button></div>
+  <p>一批铸片里恰有一枚偏重或偏轻。你要编的谱，应当能鉴定任意一枚、任意轻重方向。每一行对应一次预先安排的称量。</p>
+  <ol><li>在「模拟丢失的读数」里选一行。观察哪两种异常会留下相同的可见读数。</li><li>在称量谱的<strong>同一行</strong>依次点两个不同格位，交换它们的分盘安排。每一行的左右枚数始终相等。</li><li>看「最小码距」：它是任意两种异常的完整读数至少相差几行。达到 <strong>2</strong>，即使任意一行丢失，两者仍有一处可分辨。</li></ol>
+  <p>初次体验可选「三枚校样」。试着交换第 3 行的 01、02 号，再依次抹去各行，检查六种异常能否全部辨认。</p><p>「载入已校准的谱」可直接查看一份通过所有缺行检查的范本。导出的 JSON 可供另一位读码者离线查表。</p><button class="primary" data-close>回到校订台 <span>→</span></button></div></dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><div class="dialog-body"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="dialog-actions"><button data-close autofocus>取消</button><button class="primary" id="loadConfirm">载入范本</button><button class="primary" id="resetConfirm">恢复初稿</button></div></div></dialog>
+<noscript>这个交互校订台需要启用 JavaScript。</noscript><script>const Protocol = (() => {
+  function exchange(grid, row, i, j) {
+    const changed = grid[row].slice();
+    [changed[i], changed[j]] = [changed[j], changed[i]];
+    return grid.map((original, index) => index === row ? changed : original.slice());
+  }
+
+  function analyze(grid, missing = -1) {
+    const worlds = [];
+    const symbols = ['-', '=', '+'];
+    const byKey = new Map();
+    for (let coin = 0; coin < grid[0].length; coin++) {
+      for (const sign of [1, -1]) {
+        const word = grid.map(row => row[coin] === 0 ? 0 : row[coin] * sign);
+        const world = { coin, sign, word };
+        worlds.push(world);
+        let key = '';
+        for (let row = 0; row < word.length; row++) {
+          if (row !== missing) key += symbols[word[row] + 1];
+        }
+        if (!byKey.has(key)) byKey.set(key, { key, worlds: [] });
+        byKey.get(key).worlds.push(world);
+      }
+    }
+
+    const groups = Array.from(byKey.values());
+    let unique = 0;
+    let collisionPairs = 0;
+    for (const group of groups) {
+      const size = group.worlds.length;
+      if (size === 1) unique++;
+      collisionPairs += size * (size - 1) / 2;
+    }
+
+    const rowPairs = grid.map(() => 0);
+    let minDistance = grid.length + 1;
+    let witness = null;
+    for (let i = 0; i < worlds.length; i++) {
+      const a = worlds[i];
+      for (let j = i + 1; j < worlds.length; j++) {
+        const b = worlds[j];
+        const diffRows = [];
+        for (let row = 0; row < grid.length; row++) {
+          if (a.word[row] !== b.word[row]) diffRows.push(row);
+        }
+        if (diffRows.length < minDistance) {
+          minDistance = diffRows.length;
+          if (minDistance < 2) witness = { a, b, diffRows };
+        }
+        // A matching pair survives any erasure. A one-row difference survives that erasure alone.
+        if (diffRows.length === 0) {
+          for (let row = 0; row < grid.length; row++) rowPairs[row]++;
+        } else if (diffRows.length === 1) {
+          rowPairs[diffRows[0]]++;
+        }
+      }
+    }
+
+    return { worlds, groups, unique, collisionPairs, robust: minDistance >= 2,
+      minDistance, witness, rowPairs };
+  }
+
+  return { analyze, exchange };
+})();
+
+const PLANS = (() => {
+  // The columns of each reference matrix and their negatives are distinct codewords.
+  // Every reference column has coordinate sum zero modulo three, so one lost
+  // coordinate is determined by the sum of the surviving coordinates.
+  function plan(id, title, en, rows, swaps) {
+    const values = { '+': 1, '-': -1, '.': 0 };
+    const good = rows.map(row => Array.from(row, symbol => values[symbol]));
+    const initial = swaps.reduce((grid, [row, i, j]) => Protocol.exchange(grid, row, i, j), good);
+    return { id, title, en, n: good[0].length, good, initial };
+  }
+
+  return [
+    plan('primer', '三枚校样', 'Primer', [
+      '+-.',
+      '-.+',
+      '.+-'
+    ], [[2, 0, 1]]),
+    plan('folio', '六枚校本', 'Folio', [
+      '++--..',
+      '+--.+.',
+      '-.-.++',
+      '-..++-'
+    ], [[3, 1, 5], [1, 0, 5]]),
+    plan('archive', '十二枚档案', 'Archive', [
+      '++++----....',
+      '++..++-.---.',
+      '-.+-+.-.+-.+',
+      '-++.-..+.-+-'
+    ], [[2, 1, 8], [1, 3, 9], [3, 0, 7]])
+  ];
+})();
+
+const Notebook = (() => {
+  const memory = new Map();
+  const storageKey = plan => 'protocol-notebook:v1:' + plan.id;
+
+  function initial(plan) {
+    return { grid: plan.initial.map(row => row.slice()), undo: [], row: 0, missing: 0 };
+  }
+
+  function validGrid(plan, grid) {
+    if (!Array.isArray(grid) || grid.length !== plan.initial.length) return false;
+    for (let i = 0; i < grid.length; i++) {
+      const row = grid[i];
+      const original = plan.initial[i];
+      if (!Array.isArray(row) || row.length !== original.length) return false;
+      const counts = [0, 0, 0];
+      for (let j = 0; j < row.length; j++) {
+        const value = row[j];
+        if (value !== -1 && value !== 0 && value !== 1) return false;
+        counts[original[j] + 1]++;
+        counts[value + 1]--;
+      }
+      if (counts.some(count => count !== 0)) return false;
+    }
+    return true;
+  }
+
+  function record(plan, state) {
+    if (!state || !validGrid(plan, state.grid) || !Array.isArray(state.undo)) return null;
+    const rows = state.grid.length;
+    if (!Number.isInteger(state.row) || state.row < 0 || state.row >= rows ||
+        !Number.isInteger(state.missing) || state.missing < -1 || state.missing >= rows) return null;
+    const undo = state.undo.filter(grid => validGrid(plan, grid)).slice(-50);
+    return { grid: state.grid, undo, row: state.row, missing: state.missing };
+  }
+
+  function read(plan) {
+    const key = storageKey(plan);
+    const cached = memory.get(key);
+    let text = cached?.text;
+    if (!cached?.memoryOnly) {
+      try {
+        text = localStorage.getItem(key);
+      } catch {
+        // Keep the last snapshot if persistent storage is inaccessible.
+      }
+    }
+    if (text != null) {
+      try {
+        const state = record(plan, JSON.parse(text));
+        if (state) {
+          memory.set(key, { text, memoryOnly: cached?.memoryOnly === true });
+          return state;
+        }
+      } catch {
+        // An interrupted or incompatible record starts a fresh notebook.
+      }
+      try {
+        localStorage.removeItem(key);
+      } catch {}
+    }
+    memory.delete(key);
+    return initial(plan);
+  }
+
+  function save(plan, state) {
+    const checked = record(plan, state);
+    if (!checked) return false;
+    const key = storageKey(plan);
+    const text = JSON.stringify(checked);
+    let memoryOnly = false;
+    try {
+      localStorage.setItem(key, text);
+    } catch {
+      memoryOnly = true;
+    }
+    memory.set(key, { text, memoryOnly });
+    return true;
+  }
+
+  return { read, save, initial };
+})();
+
+const Instrument = (() => {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const instances = new WeakMap();
+  let sequence = 0;
+  const center = {x: 400, y: 99};
+  const arm = 238;
+  const panDrop = 128;
+  const degree = Math.PI / 180;
+
+  function part(parent, type, attrs = {}, content) {
+    const el = document.createElementNS(namespace, type);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    if (content !== undefined) el.textContent = content;
+    parent.append(el);
+    return el;
+  }
+
+  function line(parent, d, stroke, width = 1, opacity = 1) {
+    return part(parent, 'path', {d, fill: 'none', stroke, 'stroke-width': width,
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity});
+  }
+
+  function paints(svg, id) {
+    const defs = part(svg, 'defs');
+    part(defs, 'style', {}, '@media (max-width: 700px) { .assay-coin-id { font-size: 18px } }');
+    function linear(name, stops, horizontal = false) {
+      const attrs = horizontal ? {x2: '100%', y2: '0%'} : {x2: '0%', y2: '100%'};
+      const el = part(defs, 'linearGradient', {id: id + name, x1: 0, y1: 0, ...attrs});
+      for (const [offset, color] of stops) part(el, 'stop', {offset, 'stop-color': color});
+    }
+    linear('beam', [[0, '#fff1b7'], [.17, '#e4c587'], [.37, '#c3a069'],
+      [.64, '#a48350'], [.82, '#ba975e'], [1, '#6f593d']]);
+    linear('column', [[0, '#655941'], [.15, '#947e56'], [.3, '#d0b57f'],
+      [.44, '#f3daa6'], [.55, '#d0b382'], [.72, '#a98e60'], [.90, '#79684b'], [1, '#a68f61']], true);
+    linear('foot', [[0, '#907f5b'], [.12, '#b5a078'], [.19, '#5e5847'], [.48, '#44473c'],
+      [.77, '#414338'], [.86, '#726448'], [1, '#292e29']]);
+    linear('bowl', [[0, '#f1d69b'], [.17, '#cfaf75'], [.35, '#9b8157'],
+      [.66, '#b29b6d'], [.82, '#d0b582'], [1, '#856f49']]);
+    linear('well', [[0, '#675c48'], [.4, '#907c55'], [.8, '#b19b70'], [1, '#d1b988']]);
+    linear('dial', [[0, '#efe6c9'], [.65, '#d5cfac'], [1, '#b8b494']]);
+    linear('silver', [[0, '#f7f0da'], [.28, '#dddcc6'], [.58, '#b4bdab'], [1, '#a5aa96']]);
+    linear('edge', [[0, '#d8d8c0'], [.28, '#a0a395'], [.78, '#798a80'], [1, '#9a9986']]);
+    const shadow = part(defs, 'radialGradient', {id: id + 'shadow'});
+    part(shadow, 'stop', {offset: 0, 'stop-color': '#081b1a', 'stop-opacity': .65});
+    part(shadow, 'stop', {offset: 1, 'stop-color': '#081b1a', 'stop-opacity': 0});
+    const grain = part(defs, 'pattern', {id: id + 'grain', patternUnits: 'userSpaceOnUse',
+      width: 37, height: 29});
+    for (let i = 1; i < 40; i++) {
+      part(grain, 'circle', {cx: (i * 53 % 127) / 127 * 37, cy: ((i * i * 17 + i * 29) % 113) / 113 * 29,
+        r: i % 3 ? .43 : .7, fill: i % 2 ? '#282a23' : '#fff6d7', opacity: i % 2 ? .2 : .27});
+    }
+    return name => 'url(#' + id + name + ')';
+  }
+
+  function pedestal(svg, p) {
+    part(svg, 'ellipse', {cx: 400, cy: 326, rx: 205, ry: 15, fill: p('shadow')});
+    const base = part(svg, 'g', {transform: 'translate(400 0)'});
+    // The ebonised oval foot is built in section, with a brass inlay around its skirt.
+    const foot = 'M-105 307C-104 300-74 294-42 291L42 291C74 294 104 300 105 307L105 315C99 328-91 329-105 315Z';
+    part(base, 'path', {d: foot, fill: p('foot'), stroke: '#252f28', 'stroke-width': 1.5});
+    part(base, 'path', {d: foot, fill: p('grain')});
+    line(base, 'M-102 310C-77 324 77 324 102 310', '#c1a671', 1.4);
+    line(base, 'M-103 316C-82 329 80 329 103 316', '#74634b', 1.8);
+    part(base, 'ellipse', {cx: 0, cy: 305, rx: 99, ry: 12.5, fill: '#786f53', stroke: '#b49f73', 'stroke-width': 1});
+    part(base, 'ellipse', {cx: 0, cy: 305, rx: 94, ry: 10.1, fill: '#77725a'});
+    for (const x of [-79, 79]) {
+      part(base, 'ellipse', {cx: x, cy: 305.5, rx: 3.8, ry: 1.6, fill: '#dec494', stroke: '#655c44', 'stroke-width': .7});
+      line(base, 'M' + (x-1.8) + ' 306l3.4-1', '#675c45', .65);
+    }
+    const turning = 'M-50 304L-49 298Q-47 294-36 291Q-20 287-17 275L-15 264L-19 259L-19 253L-14 249L-12 163L-16 159L-16 153L-12 148L-13 137L-20 131L-20 125L-14 120L-13 107Q-11 93 0 89Q11 93 13 107L14 120L20 125L20 131L13 137L12 148L16 153L16 159L12 163L14 249L19 253L19 259L15 264L17 275Q20 287 36 291Q47 294 49 298L50 304Q3 317-50 304Z';
+    part(base, 'path', {d: turning, fill: p('column'), stroke: '#766448', 'stroke-width': 1.2});
+    part(base, 'path', {d: turning, fill: p('grain')});
+    for (const [y, rx, depth] of [[125,19,3],[131,18,3],[154,15,2],[160,14,2],[253,18,2.5],
+      [259,18,2.5],[274,17,2.5],[295,42,5],[299,47,6],[304,49,6]]) {
+      line(base, `M${-rx} ${y}Q0 ${y+depth*2} ${rx} ${y}`, '#776649', 1.25);
+      line(base, `M${-rx+1} ${y-1.5}Q0 ${y+depth*2-1.5} ${rx-1} ${y-1.5}`, '#eed6a1', .95, .9);
+    }
+    for (const x of [-7, -3, 4, 8]) {
+      line(base, `M${x} 166l${x*.15} 78`, x < 0 ? '#fff0bf' : '#88744e', .8, .55);
+    }
+  }
+
+  function dial(svg, p) {
+    const mount = part(svg, 'g', {transform: `translate(${center.x} ${center.y})`});
+    part(mount, 'path', {d: 'M-13-2L-42-60L-37-63L-5-14H5L37-63L42-60L13-2Z',
+      fill: p('beam'), stroke: '#867553', 'stroke-width': .9});
+    const rim = 'M-49-58A76 76 0 0 1 49-58L39-45A60 60 0 0 0-39-45Z';
+    part(mount, 'path', {d: rim, fill: p('beam'), stroke: '#e5cc99', 'stroke-width': 1.1});
+    part(mount, 'path', {d: 'M-46-58A74 74 0 0 1 46-58L38-48A61 61 0 0 0-38-48Z',
+      fill: p('dial'), stroke: '#827958', 'stroke-width': .8});
+    for (let i = -5; i <= 5; i++) {
+      const a = i * 7 * degree;
+      const r = i === 0 || Math.abs(i) === 5 ? 70.5 : i % 2 ? 66.5 : 68;
+      line(mount, `M${Math.sin(a)*61.5} ${-Math.cos(a)*61.5}L${Math.sin(a)*r} ${-Math.cos(a)*r}`,
+        i === 0 ? '#924b3d' : '#585b4b', i === 0 ? 1.55 : 1.05);
+    }
+    return mount;
+  }
+
+  function castBeam(mount, p) {
+    const beam = part(mount, 'g', {'data-beam': ''});
+    // Both triangular openings are cut out of the cast beam's single profile.
+    const profile = 'M-239-6C-184-5-119-13-52-22C-28-26-20-22-9-19Q0-23 9-19C20-22 28-26 52-22C119-13 184-5 239-6L239 4C193 10 114 12 53 10C29 9 18 18 8 19Q0 24-8 19C-18 18-29 9-53 10C-114 12-193 10-239 4Z M-205-1Q-133-5-55-16Q-78-8-88 2Q-143 6-205 3Z M205-1Q133-5 55-16Q78-8 88 2Q143 6 205 3Z';
+    part(beam, 'path', {d: profile, 'fill-rule': 'evenodd', fill: p('beam'), stroke: '#806d49', 'stroke-width': 1.4});
+    part(beam, 'path', {d: profile, 'fill-rule': 'evenodd', fill: p('grain')});
+    for (const mirror of [-1, 1]) {
+      const armFace = part(beam, 'g', {transform: 'scale(' + mirror + ' 1)'});
+      line(armFace, 'M14-18C42-29 89-15 143-10Q197-5 234-5.4', '#f8dfa7', 1.4);
+      line(armFace, 'M205 3Q144 6 89 2Q79-7 57-15', '#e4c78b', 1.1);
+      line(armFace, 'M25 9Q41 3 63 4', '#90794f', 1);
+      part(armFace, 'path', {d: 'M226-6Q231-10 235-10L241-10L245-6V1L240 7L233 4Z',
+        fill: p('column'), stroke: '#937b52', 'stroke-width': 1});
+      part(armFace, 'circle', {cx: arm, cy: 0, r: 3.7, fill: '#685d43', stroke: '#f1d79f', 'stroke-width': 1.2});
+      part(armFace, 'circle', {cx: arm, cy: 0, r: 1.3, fill: '#263a32'});
+    }
+    // Pointer and beam share the same knife-edge pivot.
+    part(beam, 'path', {d: 'M-3.6-1L-1.7-53L0-71L1.7-53L3.6-1Z', fill: '#62433b', stroke: '#af7957', 'stroke-width': .7});
+    line(beam, 'M0-68L.2-15', '#eed8b0', .85);
+    part(beam, 'circle', {r: 13.7, fill: p('column'), stroke: '#726044', 'stroke-width': 1.2});
+    part(beam, 'circle', {r: 9.7, fill: p('beam'), stroke: '#ebd7a4', 'stroke-width': 1.1});
+    part(beam, 'circle', {r: 4.8, fill: '#806d4c', stroke: '#d5ba86', 'stroke-width': 1});
+    line(beam, 'M-2.2 1.6l4.5-3.2', '#4a4b3d', 1.35);
+    return beam;
+  }
+
+  function coin(parent, p, value, x, y) {
+    const piece = part(parent, 'g', {transform: `translate(${x} ${y})`, 'data-coin': value});
+    const number = String(value + 1).padStart(2, '0');
+    // An angled minted face and a milled lower edge stay visible in a stack.
+    part(piece, 'ellipse', {cx: 0, cy: 2.8, rx: 16.4, ry: 12, fill: p('edge'),
+      stroke: '#596d62', 'stroke-width': 1.1});
+    for (const dx of [-12,-8,-4,0,4,8,12]) {
+      const yy = Math.sqrt(1 - (dx / 16.4) ** 2) * 12;
+      line(piece, `M${dx} ${yy-.3}v2`, '#6d796c', .65);
+    }
+    part(piece, 'ellipse', {rx: 16.5, ry: 12.1, fill: p('silver'), stroke: '#e1e3ca', 'stroke-width': .95});
+    part(piece, 'ellipse', {rx: 14.2, ry: 10.25, fill: 'none', stroke: '#849385', 'stroke-width': .85});
+    part(piece, 'text', {class: 'assay-coin-id', x: 0, y: 0, dy: '.34em', fill: '#384a42', 'font-family': 'ui-monospace, Consolas, monospace',
+      'font-weight': 650, 'font-size': 14, 'text-anchor': 'middle', 'letter-spacing': -.5}, number);
+  }
+
+  function weighingPan(svg, p, name, coins) {
+    const group = part(svg, 'g', {'data-pan': name});
+    part(group, 'ellipse', {cx: 0, cy: 5.5, rx: 3.7, ry: 5.7,
+      fill: 'none', stroke: '#d8c79e', 'stroke-width': 1.5});
+    const slings = part(group, 'g', {});
+    line(slings, 'M0 9Q-40 67-91 127', '#c7bd9e', 1.8);
+    line(slings, 'M0 9Q42 67 91 127', '#dccea6', 1.65);
+    line(slings, 'M0 9Q6 72 12 118', '#b6ad91', 1.05, .85);
+    const pan = part(group, 'g', {transform: 'translate(0 ' + panDrop + ')'});
+    const skin = 'M-95 0Q-90 18-48 32Q-24 40 0 39Q24 40 48 32Q90 18 95 0Q48 10 0 10Q-48 10-95 0Z';
+    part(pan, 'path', {d: skin, fill: p('bowl'), stroke: '#756445', 'stroke-width': 1.05});
+    part(pan, 'path', {d: skin, fill: p('grain')});
+    line(pan, 'M-82 11Q-1 46 83 11', '#e1c58d', 1.35, .62);
+    line(pan, 'M-53 27Q0 46 53 27', '#90784e', 1, .7);
+    part(pan, 'ellipse', {rx: 95, ry: 10.8, fill: p('well'), stroke: '#ead19b', 'stroke-width': 2});
+    part(pan, 'ellipse', {rx: 89, ry: 7.5, fill: 'none', stroke: '#675d46', 'stroke-width': .8, opacity: .8});
+    const rows = Math.ceil(coins.length / 4);
+    // Rear rows rise above the front row, keeping every seal visible.
+    for (let row = rows - 1; row >= 0; row--) {
+      const values = coins.slice(row * 4, row * 4 + 4);
+      values.forEach((value, index) => {
+        const x = (index - (values.length - 1) / 2) * 35;
+        const y = -6 - 22 * row + 2 * (1 - (x / 60) ** 2);
+        coin(pan, p, value, x, y);
+      });
+    }
+    line(pan, 'M-94 1Q0 22 94 1', '#f6dda3', 1.55);
+    for (const x of [-91, 91]) {
+      part(pan, 'ellipse', {cx: x, cy: -.5, rx: 2.3, ry: 2.1, fill: '#897654', stroke: '#d6c295', 'stroke-width': .9});
+    }
+    return group;
+  }
+
+  function render(svg, {left, right, result = null}) {
+    const previous = instances.get(svg);
+    if (previous?.frame) window.cancelAnimationFrame(previous.frame);
+    const state = {id: previous?.id || 'assay-i' + (++sequence) + '-', angle: previous?.angle || 0, frame: null};
+    instances.set(svg, state);
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', '0 0 800 350');
+    svg.setAttribute('role', 'img');
+    const verdict = result === null ? '待称量' : result === 0 ? '两盘平衡' : result > 0 ? '左盘较重' : '右盘较重';
+    const ids = arr => arr.length ? arr.map(i => String(i + 1).padStart(2, '0')).join('、') : '空盘';
+    svg.setAttribute('aria-label', `等臂天平，${verdict}。左盘：${ids(left)}。右盘：${ids(right)}。`);
+    const p = paints(svg, state.id);
+    pedestal(svg, p);
+    const mount = dial(svg, p);
+    const beam = castBeam(mount, p);
+    const leftPan = weighingPan(svg, p, 'left', left);
+    const rightPan = weighingPan(svg, p, 'right', right);
+
+    function position(angle) {
+      state.angle = angle;
+      beam.setAttribute('transform', 'rotate(' + angle + ')');
+      const dx = arm * Math.cos(angle * degree);
+      const dy = arm * Math.sin(angle * degree);
+      leftPan.setAttribute('transform', `translate(${center.x - dx} ${center.y - dy})`);
+      rightPan.setAttribute('transform', `translate(${center.x + dx} ${center.y + dy})`);
+    }
+
+    const target = -(result || 0) * 8.25;
+    if (!previous || state.angle === target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      position(target);
+      return;
+    }
+    const from = state.angle;
+    const start = performance.now();
+    position(from);
+    function settle(now) {
+      const t = Math.min(1, (now - start) / 520);
+      const eased = 1 - (1 - t) ** 3 * Math.cos(t * 4.9);
+      position(from + (target - from) * eased);
+      if (t < 1) state.frame = window.requestAnimationFrame(settle);
+      else state.frame = null;
+    }
+    state.frame = window.requestAnimationFrame(settle);
+  }
+
+  return {render};
+})();
+
+const Decoder = (() => {
+  // The editor indexes rows and pieces from zero. The exported ledger uses one-based numbers.
+  function key(word, missing = null) {
+    let reading = '';
+    for (const [row, value] of word.entries()) {
+      if (row !== missing) reading += value > 0 ? '+' : value < 0 ? '-' : '=';
+    }
+    return reading;
+  }
+
+  function label(world) {
+    const number = String(world.coin + 1).padStart(2, '0');
+    return number + ' 号' + (world.sign === 1 ? '偏重' : '偏轻');
+  }
+
+  function build(plan, grid) {
+    const complete = Protocol.analyze(grid, -1);
+    const rowIndices = grid.map((_, row) => row);
+    const dictionary = [];
+    for (const missing of [-1, ...rowIndices]) {
+      const analysis = missing === -1 ? complete : Protocol.analyze(grid, missing);
+      const rows = rowIndices.filter(row => row !== missing).map(row => row + 1);
+      for (const group of analysis.groups) {
+        dictionary.push({
+          missing: missing === -1 ? null : missing + 1,
+          rows,
+          key: group.key,
+          candidates: group.worlds.map(world => ({
+            piece: world.coin + 1,
+            direction: world.sign === 1 ? 'heavy' : 'light'
+          }))
+        });
+      }
+    }
+
+    return {
+      format: 'oddweight-protocol-v1',
+      title: plan.title,
+      placementLegend: {'1': '左盘', '0': '盘外', '-1': '右盘'},
+      readingLegend: {'+': '左盘重', '=': '平衡', '-': '右盘重'},
+      guide: [
+        '一批铸片中恰有一枚偏重或偏轻，其余均等重。placements 每行是一轮称量，每列是一枚铸片，轮次和铸片编号都从 1 开始。',
+        '查 dictionary 时先选缺失的轮次 missing，记录完整时选 null。按 rows 列出的轮次，把实际读数依次拼成 key。',
+        'candidates 列出与该记录相符的全部假设。piece 是铸片编号，heavy 表示偏重，light 表示偏轻。若没有对应的 key，则这份读数与方案中的所有假设都不相符。',
+        'minDistance 是不同假设的完整读数至少有几轮不同。robust 为 true 表示缺失任意一轮后仍可唯一解码。'
+      ],
+      placements: grid.map(row => [...row]),
+      minDistance: complete.minDistance,
+      robust: complete.robust,
+      dictionary
+    };
+  }
+
+  function download(plan, grid) {
+    const json = JSON.stringify(build(plan, grid), null, 2) + '\n';
+    const url = URL.createObjectURL(new Blob([json], {type: 'application/json;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'lacuna-' + plan.id + '.json';
+    document.body.append(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  }
+
+  return {key, label, build, download};
+})();
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,'0');
+  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  const placement = value => value === 1 ? '左' : value === -1 ? '右' : '·';
+  const reading = value => value === 1 ? '左低' : value === -1 ? '右低' : '平';
+  const toReading = char => ({'+':'左低','-':'右低','=':'平'})[char];
+  const rowName = i => '第 '+(i+1)+' 行';
+  const announce = message => { $('live').textContent=message; };
+  let activeId;
+  try { activeId=localStorage.getItem('lacuna:current'); } catch {}
+  let plan=PLANS.find(p => p.id === activeId) || PLANS[2];
+  let book=Notebook.read(plan);
+  let selected=null;
+  let specimen=null;
+  const tabs=new Map();
+
+  function element(type,attrs={},text) {
+    const el=document.createElement(type);
+    Object.entries(attrs).forEach(([key,value]) => el.setAttribute(key,value));
+    if (text !== undefined) el.textContent=text;
+    return el;
+  }
+
+  function remember() { Notebook.save(plan,book); }
+  function setGrid(grid) {
+    if (!same(grid,book.grid)) {
+      book.undo.push(book.grid);
+      if (book.undo.length>50) book.undo.shift();
+      book.grid=grid.map(r => r.slice());
+    }
+    selected=null;
+    specimen=null;
+    remember();
+    draw();
+  }
+
+  function chooseCell(row,col) {
+    if (!selected || selected.row !== row) {
+      selected={row,col};
+      book.row=row;
+      specimen=null;
+      announce('已选'+rowName(row)+'、'+pad(col+1)+'号。再选同一行的另一个格。');
+    } else if (selected.col === col) {
+      selected=null;
+      announce('已取消选择');
+    } else if (book.grid[row][selected.col] === book.grid[row][col]) {
+      selected={row,col};
+      announce('两个格的安排相同。请选择这一行的另一种分盘安排。');
+    } else {
+      const first=selected.col;
+      setGrid(Protocol.exchange(book.grid,row,first,col));
+      announce('已交换'+rowName(row)+'的'+pad(first+1)+'与'+pad(col+1)+'号。'+$('statusText').textContent);
+      return;
+    }
+    remember();
+    draw();
+  }
+
+  function drawGrid(analysis) {
+    const focused=document.activeElement?.closest('#grid [data-col]');
+    const marker=focused && [focused.dataset.row,focused.dataset.col];
+    const scroll=$('grid').parentElement.scrollLeft;
+    const table=$('grid');
+    table.replaceChildren();
+    table.setAttribute('aria-label',plan.title+'的称量安排');
+    const head=table.createTHead().insertRow();
+    head.append(element('th',{scope:'col'},'行 / 片'));
+    const body=table.createTBody();
+    const witnessGroup=analysis.groups.find(g=>g.worlds.length>1);
+    const marked=new Set(witnessGroup?.worlds.slice(0,2).map(w=>w.coin));
+    for(let c=0;c<plan.n;c++) head.append(element('th',{scope:'col','data-witness':marked.has(c)},pad(c+1)));
+    for (const [row,values] of book.grid.entries()) {
+      const tr=body.insertRow();
+      tr.dataset.active=String(row===book.row);
+      const th=element('th',{scope:'row'},pad(row+1));
+      if (row===book.missing) { th.title='模拟丢失此行读数'; th.append(element('small',{class:'row-lost'},'缺')); }
+      tr.append(th);
+      values.forEach((v,col)=>{
+        const picked=selected?.row===row && selected.col===col;
+        const b=element('button',{'data-row':row,'data-col':col,'data-value':v,'aria-pressed':picked,
+          'aria-label':rowName(row)+'，'+pad(col+1)+'号，'+(v===0?'盘外':placement(v)+'盘')},placement(v));
+        b.onclick=()=>chooseCell(row,col);
+        const td=tr.insertCell();
+        td.append(b);
+      });
+    }
+    table.parentElement.scrollLeft=scroll;
+    if (marker) table.querySelector('[data-row="'+marker[0]+'"][data-col="'+marker[1]+'"]')?.focus({preventScroll:true});
+    $('editTip').textContent=selected
+      ? '已选'+rowName(selected.row)+' · '+pad(selected.col+1)+'号。再点同一行另一种分盘的格位。'
+      : '点选同一行的两个格，交换这两枚铸片的分盘安排。';
+  }
+
+  function drawScale() {
+    const row=book.grid[book.row];
+    const ids=value=>row.flatMap((v,i)=>v===value?[i]:[]);
+    const left=ids(1), right=ids(-1);
+    const result=specimen ? row[specimen.coin]*specimen.sign : null;
+    Instrument.render($('scaleSvg'),{left,right,result});
+    const panText=arr=>arr.map(i=>pad(i+1)).join(' · ');
+    $('leftText').textContent='左盘  '+panText(left);
+    $('rightText').textContent='右盘  '+panText(right);
+    $('sampleState').textContent=specimen ? Decoder.label(specimen)+' → '+reading(result) : rowName(book.row)+'分盘';
+    $('scaleSvg').setAttribute('aria-label',rowName(book.row)+'：左盘 '+panText(left)+'，右盘 '+panText(right)+'。'+$('sampleState').textContent);
+  }
+
+  function drawReport(analysis) {
+    $('planTitle').textContent=plan.title;
+    $('planEn').textContent=plan.en;
+    $('statusText').dataset.good=String(analysis.robust);
+    $('statusText').textContent=analysis.robust?'✓ 可容错 · 任意缺一行均可辨认':'◌ 待校订 · 有异常会留下相同读数';
+    $('uniqueCount').textContent=analysis.unique;
+    $('totalCount').textContent='/ '+(2*plan.n);
+    $('minDistance').textContent=analysis.minDistance;
+    const area=$('collision');
+    const group=analysis.groups.find(g=>g.worlds.length>1);
+    area.replaceChildren(element('h3',{},group?'同码反例':'译码核对'));
+    const pair=group ? group.worlds.slice(0,2) : [analysis.worlds[0],analysis.worlds.at(-1)];
+    area.append(element('p',{},group
+      ? '以下两种异常会留下同一串可见读数。点选一个假设，在天平上查看它的表现。'
+      : '按当前保留的读数，每种异常都能单独辨认。点选假设可在天平上试读。'));
+    const buttons=element('div',{class:'pair-buttons'});
+    pair.forEach((w,index)=>{
+      const btn=element('button',{'data-pair':'','aria-pressed':specimen?.coin===w.coin && specimen?.sign===w.sign},Decoder.label(w));
+      btn.onclick=()=>{
+        specimen=specimen?.coin===w.coin && specimen?.sign===w.sign?null:w;
+        drawScale();
+        drawReport(analysis);
+        area.querySelectorAll('[data-pair]')[index]?.focus({preventScroll:true});
+        announce($('sampleState').textContent);
+      };
+      buttons.append(btn);
+    });
+    area.append(buttons);
+    if (specimen) {
+      const local=element('p',{class:'local-preview'},rowName(book.row)+'试读：'+$('sampleState').textContent+'  ');
+      local.append(element('a',{href:'#instrument'},'查看天平 ↑'));
+      area.append(local);
+    }
+    if (group) {
+      const key=element('div',{class:'reading-strip','aria-label':'相同的可见读数'});
+      group.worlds[0].word.forEach((value,i)=>{
+        const chip=element('span',{class:'reading-chip'+(i===book.missing?' lost':'')},i===book.missing?'缺':reading(value));
+        chip.title=rowName(i);
+        key.append(chip);
+      });
+      area.append(key);
+      const [a,b]=pair;
+      const missing=book.missing;
+      const explanation=missing>=0 && a.word[missing]!==b.word[missing]
+        ? '在丢失的'+rowName(missing)+'，这两个假设原本分别读作「'+reading(a.word[missing])+'」和「'+reading(b.word[missing])+'」。其余各行完全相同。'
+        : '这两个假设的完整读数也相同。改变其中一枚铸片的安排，才有机会区分它们。';
+      area.append(element('p',{class:'witness-note'},explanation));
+    } else if (!analysis.robust) {
+      const row=analysis.rowPairs.findIndex(n=>n>0);
+      const investigate=element('button',{class:'trace'},'检查'+rowName(row)+'丢失时的重码 →');
+      investigate.onclick=()=>changeMissing(row);
+      area.append(investigate);
+    }
+  }
+
+  function drawDictionary(analysis) {
+    $('lookupCount').textContent=analysis.groups.length+' 组可见读数';
+    const output=$('codeList'); output.replaceChildren();
+    analysis.groups.forEach(g=>{
+      const row=element('div',{class:'decode-row','data-ambiguous':g.worlds.length>1});
+      row.append(element('code',{},Array.from(g.key,toReading).join(' / ')),
+        element('span',{},g.worlds.map(Decoder.label).join('、')));
+      output.append(row);
+    });
+  }
+  function draw() {
+    const analysis=Protocol.analyze(book.grid,book.missing);
+    for (const [id,tab] of tabs) tab.setAttribute('aria-current',String(id===plan.id));
+    $('rowSelect').value=book.row;
+    $('missing').value=book.missing;
+    $('undoBtn').disabled=!book.undo.length;
+    $('resetBtn').disabled=same(book.grid,plan.initial);
+    drawGrid(analysis);
+    updateGridHint();
+    drawScale();
+    drawReport(analysis);
+    drawDictionary(analysis);
+  }
+
+  function updateGridHint() {
+    const frame=$('grid').parentElement;
+    $('gridHint').hidden=frame.scrollWidth<=frame.clientWidth+1;
+    $('gridHint').textContent='↔ 左右滑动查看全部 '+plan.n+' 枚铸片';
+  }
+
+  window.addEventListener('resize',updateGridHint);
+  function selectors() {
+    $('rowSelect').replaceChildren();
+    $('missing').replaceChildren(new Option('保留全部读数','-1'));
+    book.grid.forEach((_,i)=>{
+      $('rowSelect').add(new Option(rowName(i),String(i)));
+      $('missing').add(new Option(rowName(i)+'丢失',String(i)));
+    });
+  }
+  function changeMissing(i) {
+    book.missing=i;
+    specimen=null;
+    remember();
+    draw();
+  }
+  function openPlan(p) {
+    plan=p; book=Notebook.read(p); selected=null; specimen=null;
+    try { localStorage.setItem('lacuna:current',p.id); } catch {}
+    selectors(); draw();
+    announce('已打开'+p.title);
+  }
+  PLANS.forEach(p=>{
+    const button=element('button',{'data-plan':p.id});
+    button.append(element('b',{},p.title),element('small',{},p.good.length+' 行 / '+(p.n*2)+' 种异常'));
+    tabs.set(p.id,button); button.onclick=()=>openPlan(p); $('planList').append(button);
+  });
+  $('rowSelect').onchange=()=>{book.row=Number($('rowSelect').value); selected=null; remember(); draw();};
+  $('missing').onchange=()=>changeMissing(Number($('missing').value));
+  $('undoBtn').onclick=()=>{
+    const prev=book.undo.pop();
+    if (!prev) return;
+    book.grid=prev; selected=null; specimen=null; remember(); draw(); announce('已撤回一个版本');
+  };
+  function confirmChange(load) {
+    $('confirmTitle').textContent=load?'载入这张谱的校准范本？':'恢复这张谱的待校初稿？';
+    $('confirmBody').textContent='这会替换当前分盘安排。之后可用「撤回交换」回到当前版本。';
+    $('loadConfirm').hidden=!load; $('resetConfirm').hidden=load;
+    $('confirmDialog').showModal();
+  }
+  $('verifiedBtn').onclick=()=>confirmChange(true);
+  $('resetBtn').onclick=()=>confirmChange(false);
+  $('loadConfirm').onclick=()=>{ $('confirmDialog').close(); setGrid(plan.good); announce('已载入可容错范本'); };
+  $('resetConfirm').onclick=()=>{ $('confirmDialog').close(); setGrid(plan.initial); announce('已恢复初稿'); };
+  $('downloadBtn').onclick=()=>{ Decoder.download(plan,book.grid); announce('已生成称量谱和译码表'); };
+  $('helpBtn').onclick=()=>$('helpDialog').showModal();
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+  window.addEventListener('storage',e=>{
+    if(e.key==='protocol-notebook:v1:'+plan.id){book=Notebook.read(plan);selected=null;specimen=null;draw();}
+  });
+  selectors(); draw();
+})();
+</script></body></html>
