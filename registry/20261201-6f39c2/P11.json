@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P11",
+  "slot": "P11",
+  "name": "沉默电台双人案",
+  "category": "纸本合作推理",
+  "owner": "/root/p11",
+  "claim_event_id": "7b43a363386144b5bef64ce71475ee23",
+  "transaction_id": "e9b8687f6d7744d4ba611ca3932b1910",
+  "attempt_id": "e9b8687f6d7744d4ba611ca3932b1910",
+  "claim_sequence": 704,
+  "based_on_coordination_commit": "3ea6912ee03b7d38ff26d6c482ebe2d5351f0fc5",
+  "purpose": "两位玩家各持一份残缺的档案，共同找回五段留声筒的播放次序。",
+  "main_user_action": "依据各自的约束卡，轮流选择有限种电报提问，对照对方可证明的答复填写播出单。",
+  "core_mechanism": "枚举排列并按角色证词筛选信息集；根据可证真/假/未知生成电报答复，两个信息集的交集锁定次序。",
+  "inputs_outputs": "双角色线索、提问→双份可分发角色纸、行动记录、结算页及可复验唯一次序",
+  "distinct_from_related_projects": [
+    "forkbook 处理分支出口，#28 双向阅读。本作的行动是向另一位知情不全的真人索取判别信息。"
+  ],
+  "project_path": "dead-air-duet--6f39c2--p11",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:38.569091+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P09",
+  "slot": "P09",
+  "name": "四畦果园",
+  "category": "图形逻辑游戏",
+  "owner": "/root/p09",
+  "claim_event_id": "d87fb97ea78a4599ae4de25287c78add",
+  "transaction_id": "e9b8687f6d7744d4ba611ca3932b1910",
+  "attempt_id": "e9b8687f6d7744d4ba611ca3932b1910",
+  "claim_sequence": 702,
+  "based_on_coordination_commit": "3ea6912ee03b7d38ff26d6c482ebe2d5351f0fc5",
+  "purpose": "为爱解纸笔谜题的人设计一张能即时重画的果园地籍图。",
+  "main_user_action": "选择水井，将相邻田块划入井区，让每区等面积并恰好包含一棵授粉树。",
+  "core_mechanism": "以水井为锚的连通多格区域精确覆盖；局部计数反馈，撤销，全盘核验。",
+  "inputs_outputs": "手工关卡、地块归属操作→界线、归属、通关及步数",
+  "distinct_from_related_projects": [
+    "graft-table 掷骰接枝；edge-quilt 旋转既有砖形。本作允许玩家创造任意边邻连通区域。"
+  ],
+  "project_path": "orchard-commons--6f39c2--p09",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:38.569091+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}

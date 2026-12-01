@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6f39c2",
+  "project_id": "20261201-6f39c2-P12",
+  "slot": "P12",
+  "name": "字脊诗摺",
+  "category": "约束文学创作",
+  "owner": "/root/p12",
+  "claim_event_id": "6c36151f8c1c414baab574bd4b6d57ae",
+  "transaction_id": "e9b8687f6d7744d4ba611ca3932b1910",
+  "attempt_id": "e9b8687f6d7744d4ba611ca3932b1910",
+  "claim_sequence": 705,
+  "based_on_coordination_commit": "3ea6912ee03b7d38ff26d6c482ebe2d5351f0fc5",
+  "purpose": "让诗歌作者从自己的文本中选出贯穿诗行中央的一个名字，并查明每个片段的原句。",
+  "main_user_action": "输入一段英文和一个名字；选择 50% 或 100% 规则，对照两张字脊诗及出处。",
+  "core_mechanism": "按原词序选择脊字，用动态规划保留可续接路径，重组翼词；逐对脊字复核禁用字母。",
+  "inputs_outputs": "来源文本、字脊、规则→可阅读的等宽诗版/打印作品、词位溯源及首个不可成行字母",
+  "distinct_from_related_projects": [
+    "回文轨道双向走词环，type-tide 渲染动态文字。本作从给定来源抽取单向骨架，字母间排斥约束决定成诗。"
+  ],
+  "project_path": "spine-poem--6f39c2--p12",
+  "work_branch": "lab/20261201-6f39c2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:22:38.569091+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "各独立负责人验证 V0，并按槽位分波开发。"
+}
