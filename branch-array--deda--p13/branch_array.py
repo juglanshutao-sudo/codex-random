@@ -35,6 +35,10 @@ def execute(args):
             event = decode(raw)
             history.apply(event)
             events.append(event)
+        if args.cmd == "diff":
+            return history.diff(args.before, args.after)
+        if args.cmd == "explain":
+            return history.explain(args.version, int(args.index))
         if args.cmd == "export":
             return events
         if args.cmd == "graph":
@@ -69,7 +73,7 @@ def main():
     parser = argparse.ArgumentParser(description="版本化整数数组：重放、分叉、审查冲突与合并")
     commands = parser.add_subparsers(dest="cmd", required=True)
     formats = {"import": ("file",), "apply": ("event",), "show": ("version",),
-               "graph": (), "bases": ("left","right"), "preview": ("base","left","right"), "export": ()}
+               "graph": (), "diff": ("before","after"), "explain": ("version","index"), "bases": ("left","right"), "preview": ("base","left","right"), "export": ()}
     for name, fields in formats.items():
         sub = commands.add_parser(name)
         sub.add_argument("db", help="SQLite 档案路径")

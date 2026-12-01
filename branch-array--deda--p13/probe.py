@@ -12,7 +12,7 @@ def targets():
         "dense": ([[i,1] for i in range(n)], [[i,2] for i in range(n)])
     }
     for name, (l, r) in workloads.items():
-        a = Archive()
+        a = Archive(canonical=False)
         a.apply(dict(op="init", id="b", values=[0]*n))
         for key, edits in (("l",l),("r",r)):
             a.apply(dict(op="edit",id=key,parent="b",changes=edits))
