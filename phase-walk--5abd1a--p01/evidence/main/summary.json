@@ -1,0 +1,31 @@
+{
+  "population_size": 512,
+  "conditions": 567,
+  "start_rows": 10584,
+  "H1": {
+    "cells": 36,
+    "passed": 36,
+    "supported": true,
+    "worst_sys_over_str": 4.513332184557595,
+    "worst_condition": {
+      "budget": 32,
+      "detuning": -0.25,
+      "phase": 0,
+      "jitter": 0.125,
+      "field_seed": 41
+    }
+  },
+  "H2": {
+    "cells": 6,
+    "passed": 6,
+    "supported": true,
+    "worst_sys_over_str": 1.5021921686522087e-14,
+    "worst_condition": {
+      "budget": 32,
+      "detuning": 1,
+      "phase": 0,
+      "jitter": 0,
+      "field_seed": 11
+    }
+  }
+}
