@@ -1,0 +1,408 @@
+{
+  "samples_per_span": 64,
+  "bootstrap_replicates": 2000,
+  "total_cases": 2304,
+  "primary_intervals": {
+    "uniform": {
+      "gain_pp": -0.13020833333333334,
+      "ci95_pp": [
+        -1.4973958333333335,
+        1.1067708333333335
+      ]
+    },
+    "mass": {
+      "gain_pp": -0.5859375,
+      "ci95_pp": [
+        -2.0833333333333335,
+        0.9114583333333334
+      ]
+    }
+  },
+  "preregistered_decision": "refuted",
+  "correct_rounding_rate": {
+    "primary": {
+      "ratio": 0.3932291666666667,
+      "mass": 0.3990885416666667,
+      "uniform": 0.39453125,
+      "plain": 0.400390625,
+      "all": 0.4192708333333333,
+      "fsum": 1.0
+    },
+    "positive": {
+      "ratio": 0.7356770833333334,
+      "mass": 0.7278645833333334,
+      "uniform": 0.7317708333333334,
+      "plain": 0.7356770833333334,
+      "all": 0.734375,
+      "fsum": 1.0
+    },
+    "original": {
+      "ratio": 0.3489583333333333,
+      "mass": 0.3203125,
+      "uniform": 0.3541666666666667,
+      "plain": 0.3567708333333333,
+      "all": 0.3776041666666667,
+      "fsum": 1.0
+    },
+    "shuffled": {
+      "ratio": 0.2864583333333333,
+      "mass": 0.328125,
+      "uniform": 0.2864583333333333,
+      "plain": 0.3098958333333333,
+      "all": 0.3567708333333333,
+      "fsum": 1.0
+    },
+    "sign": {
+      "ratio": 0.08333333333333333,
+      "mass": 0.09375,
+      "uniform": 0.08333333333333333,
+      "plain": 0.08072916666666667,
+      "all": 0.08854166666666667,
+      "fsum": 1.0
+    },
+    "magnitude": {
+      "ratio": 0.8541666666666666,
+      "mass": 0.8541666666666666,
+      "uniform": 0.8541666666666666,
+      "plain": 0.8541666666666666,
+      "all": 0.8541666666666666,
+      "fsum": 1.0
+    }
+  },
+  "hit_counts_by_family_span_order": {
+    "concentrated/16/original": {
+      "ratio": 33,
+      "mass": 28,
+      "uniform": 29,
+      "plain": 28,
+      "all": 33,
+      "fsum": 64
+    },
+    "concentrated/16/shuffled": {
+      "ratio": 23,
+      "mass": 24,
+      "uniform": 23,
+      "plain": 23,
+      "all": 22,
+      "fsum": 64
+    },
+    "concentrated/16/sign": {
+      "ratio": 5,
+      "mass": 5,
+      "uniform": 5,
+      "plain": 5,
+      "all": 5,
+      "fsum": 64
+    },
+    "concentrated/16/magnitude": {
+      "ratio": 64,
+      "mass": 64,
+      "uniform": 64,
+      "plain": 64,
+      "all": 64,
+      "fsum": 64
+    },
+    "dispersed/16/original": {
+      "ratio": 20,
+      "mass": 19,
+      "uniform": 21,
+      "plain": 20,
+      "all": 17,
+      "fsum": 64
+    },
+    "dispersed/16/shuffled": {
+      "ratio": 27,
+      "mass": 29,
+      "uniform": 30,
+      "plain": 30,
+      "all": 25,
+      "fsum": 64
+    },
+    "dispersed/16/sign": {
+      "ratio": 4,
+      "mass": 4,
+      "uniform": 4,
+      "plain": 4,
+      "all": 4,
+      "fsum": 64
+    },
+    "dispersed/16/magnitude": {
+      "ratio": 64,
+      "mass": 64,
+      "uniform": 64,
+      "plain": 64,
+      "all": 64,
+      "fsum": 64
+    },
+    "positive/16/original": {
+      "ratio": 51,
+      "mass": 50,
+      "uniform": 50,
+      "plain": 51,
+      "all": 50,
+      "fsum": 64
+    },
+    "positive/16/shuffled": {
+      "ratio": 50,
+      "mass": 48,
+      "uniform": 50,
+      "plain": 51,
+      "all": 47,
+      "fsum": 64
+    },
+    "positive/16/sign": {
+      "ratio": 51,
+      "mass": 50,
+      "uniform": 51,
+      "plain": 51,
+      "all": 50,
+      "fsum": 64
+    },
+    "positive/16/magnitude": {
+      "ratio": 64,
+      "mass": 64,
+      "uniform": 64,
+      "plain": 64,
+      "all": 64,
+      "fsum": 64
+    },
+    "concentrated/64/original": {
+      "ratio": 14,
+      "mass": 17,
+      "uniform": 15,
+      "plain": 20,
+      "all": 23,
+      "fsum": 64
+    },
+    "concentrated/64/shuffled": {
+      "ratio": 15,
+      "mass": 20,
+      "uniform": 10,
+      "plain": 18,
+      "all": 21,
+      "fsum": 64
+    },
+    "concentrated/64/sign": {
+      "ratio": 4,
+      "mass": 6,
+      "uniform": 6,
+      "plain": 4,
+      "all": 6,
+      "fsum": 64
+    },
+    "concentrated/64/magnitude": {
+      "ratio": 50,
+      "mass": 50,
+      "uniform": 50,
+      "plain": 50,
+      "all": 50,
+      "fsum": 64
+    },
+    "dispersed/64/original": {
+      "ratio": 21,
+      "mass": 17,
+      "uniform": 18,
+      "plain": 18,
+      "all": 20,
+      "fsum": 64
+    },
+    "dispersed/64/shuffled": {
+      "ratio": 12,
+      "mass": 14,
+      "uniform": 9,
+      "plain": 10,
+      "all": 21,
+      "fsum": 64
+    },
+    "dispersed/64/sign": {
+      "ratio": 4,
+      "mass": 5,
+      "uniform": 5,
+      "plain": 5,
+      "all": 4,
+      "fsum": 64
+    },
+    "dispersed/64/magnitude": {
+      "ratio": 49,
+      "mass": 49,
+      "uniform": 49,
+      "plain": 49,
+      "all": 49,
+      "fsum": 64
+    },
+    "positive/64/original": {
+      "ratio": 46,
+      "mass": 44,
+      "uniform": 42,
+      "plain": 45,
+      "all": 43,
+      "fsum": 64
+    },
+    "positive/64/shuffled": {
+      "ratio": 48,
+      "mass": 50,
+      "uniform": 46,
+      "plain": 48,
+      "all": 47,
+      "fsum": 64
+    },
+    "positive/64/sign": {
+      "ratio": 46,
+      "mass": 44,
+      "uniform": 48,
+      "plain": 45,
+      "all": 43,
+      "fsum": 64
+    },
+    "positive/64/magnitude": {
+      "ratio": 54,
+      "mass": 54,
+      "uniform": 54,
+      "plain": 54,
+      "all": 54,
+      "fsum": 64
+    },
+    "concentrated/256/original": {
+      "ratio": 22,
+      "mass": 22,
+      "uniform": 28,
+      "plain": 26,
+      "all": 28,
+      "fsum": 64
+    },
+    "concentrated/256/shuffled": {
+      "ratio": 13,
+      "mass": 17,
+      "uniform": 17,
+      "plain": 16,
+      "all": 24,
+      "fsum": 64
+    },
+    "concentrated/256/sign": {
+      "ratio": 8,
+      "mass": 9,
+      "uniform": 7,
+      "plain": 8,
+      "all": 8,
+      "fsum": 64
+    },
+    "concentrated/256/magnitude": {
+      "ratio": 51,
+      "mass": 51,
+      "uniform": 51,
+      "plain": 51,
+      "all": 51,
+      "fsum": 64
+    },
+    "dispersed/256/original": {
+      "ratio": 24,
+      "mass": 20,
+      "uniform": 25,
+      "plain": 25,
+      "all": 24,
+      "fsum": 64
+    },
+    "dispersed/256/shuffled": {
+      "ratio": 20,
+      "mass": 22,
+      "uniform": 21,
+      "plain": 22,
+      "all": 24,
+      "fsum": 64
+    },
+    "dispersed/256/sign": {
+      "ratio": 7,
+      "mass": 7,
+      "uniform": 5,
+      "plain": 5,
+      "all": 7,
+      "fsum": 64
+    },
+    "dispersed/256/magnitude": {
+      "ratio": 50,
+      "mass": 50,
+      "uniform": 50,
+      "plain": 50,
+      "all": 50,
+      "fsum": 64
+    },
+    "positive/256/original": {
+      "ratio": 37,
+      "mass": 37,
+      "uniform": 38,
+      "plain": 38,
+      "all": 44,
+      "fsum": 64
+    },
+    "positive/256/shuffled": {
+      "ratio": 41,
+      "mass": 41,
+      "uniform": 40,
+      "plain": 40,
+      "all": 38,
+      "fsum": 64
+    },
+    "positive/256/sign": {
+      "ratio": 37,
+      "mass": 37,
+      "uniform": 39,
+      "plain": 38,
+      "all": 44,
+      "fsum": 64
+    },
+    "positive/256/magnitude": {
+      "ratio": 40,
+      "mass": 40,
+      "uniform": 40,
+      "plain": 40,
+      "all": 40,
+      "fsum": 64
+    }
+  },
+  "observed_result_zero_sign": {
+    "ratio": {
+      "positive": 0,
+      "negative": 0
+    },
+    "mass": {
+      "positive": 0,
+      "negative": 0
+    },
+    "uniform": {
+      "positive": 0,
+      "negative": 0
+    },
+    "plain": {
+      "positive": 0,
+      "negative": 0
+    },
+    "all": {
+      "positive": 0,
+      "negative": 0
+    },
+    "fsum": {
+      "positive": 0,
+      "negative": 0
+    }
+  },
+  "counterexamples": {
+    "mass": {
+      "family": "concentrated",
+      "span": 16,
+      "seed": 0,
+      "order": "shuffled",
+      "reference": "0x1.066512479f30cp+4",
+      "ratio": "0x1.066512479f30bp+4",
+      "baseline": "0x1.066512479f30cp+4"
+    },
+    "uniform": {
+      "family": "dispersed",
+      "span": 16,
+      "seed": 8,
+      "order": "shuffled",
+      "reference": "-0x1.e0c2b0cbb2608p+4",
+      "ratio": "-0x1.e0c2b0cbb2607p+4",
+      "baseline": "-0x1.e0c2b0cbb2608p+4"
+    }
+  }
+}

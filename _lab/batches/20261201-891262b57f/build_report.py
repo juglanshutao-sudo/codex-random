@@ -1,0 +1,34 @@
+"""Render this batch's Markdown report from its sixteen source records."""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+PREFIX = '../../../'
+
+
+def local(p, name, label):
+    return f'[{label}]({PREFIX}{p}/{name})'
+
+
+def render():
+    projects = sorted((json.loads(p.read_text()) for p in ROOT.glob('*--891262b57f--p*/project.json')), key=lambda x: x['slot'])
+    assert [p['slot'] for p in projects] == [f'P{i:02}' for i in range(1, 17)]
+    assert len({p['project_id'] for p in projects}) == 16
+    headings = ['# 批次作品与证据', '', '[批次背景、登记与环境](README.md) · [共享作品索引](../../catalog/README.md)', '',
+                '| 槽位 | 作品与类别 | 可体验的机制 | 研发及保存状态 | 证据与评审 |',
+                '| --- | --- | --- | --- | --- |']
+    for p in projects:
+        folder = p['path']
+        links = []
+        for key, label in [('demo','示例'),('evidence','证据'),('review','评审')]:
+            if p.get(key):
+                assert (ROOT / folder / p[key]).exists(), (folder, key)
+                links.append(local(folder, p[key], label))
+        title = local(folder, '', p['title'])
+        headings.append(f"| {p['slot']} | {title} · {p['category']} | {p['purpose']} | {p['status']} | {' · '.join(links) or '待记录'} |")
+    return '\n'.join(headings) + '\n'
+
+
+if __name__ == '__main__':
+    (HERE/'report.md').write_text(render())

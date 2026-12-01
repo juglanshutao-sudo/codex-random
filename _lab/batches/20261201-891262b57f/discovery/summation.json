@@ -1,0 +1,40 @@
+{
+  "slug": "selective-compensated-summation",
+  "title": "Where should a fixed compensation budget go in a pairwise sum?",
+  "domain": "floating-point arithmetic",
+  "motivation": "Floating-point sums of the same multiset can round differently after reordering. In a fixed-cost reduction, a library might afford to revisit only a fraction of the blocks.",
+  "hypothesis": "Recomputing the four most cancellation-prone blocks out of 32 with compensated summation improves the rate of correctly rounded final binary64 results by at least 5 percentage points relative to each of two equally budgeted selectors, uniform random blocks and largest absolute input mass.",
+  "mechanism": "Partition 4,096 binary64 inputs into 32 consecutive blocks of 128. Compute ordinary balanced pairwise block sums and matching sums of absolute values. Rank blocks by sum(abs(x))/abs(block sum), with zero denominator and nonzero mass ranked first and all-zero blocks last. Recompute the top four with Kahan–Babuška–Neumaier (KBN), then merge 32 block results with the same fixed balanced tree in original block order. Break exact score ties by block index.",
+  "baseline": "Use exactly the same two initial reductions, four KBN reruns, tie rule, and merge tree for largest absolute input mass and uniform sampling without replacement. Disclose costs and hit rates of plain pairwise, KBN for all blocks and math.fsum as contextual anchors. Measure end-to-end cost, including the quality score and block selection.",
+  "variables": "For each base array use identical input multisets in original, seeded-shuffle, sign-grouped and ascending-magnitude orders. Vary source cancellation structure and exponent span. Primary endpoint is equality with the exact sum rounded once to nearest, ties to even, equally averaged over orders, exponent spans and cancelling families. Report per-order fractions and distance in representable binary64 numbers as diagnostics.",
+  "verification": "Use 64 reproducible base arrays per family and exponent span. Spans are 16, 64 and 256 binary exponents. Generate 32 spans of 128 terms each using fixed 20-bit integer significands scaled by an integer power of two. In the concentrated family put 60 opposite-sign identical pairs, four tiny innovations and four ordinary random terms into each of four seeded blocks; fill the other blocks with random signs. In the dispersed family use the same global collection but deal those cancelling terms round-robin across all blocks before filling. Separately run same-sign controls generated with the same magnitude distribution. Compute the exact input sum as aligned arbitrary-precision signed integers and round once to binary64; validate zero, midpoint-even and just-off-midpoint controls independently with Fraction. Resample base multisets jointly with all policy/order outputs within each family/span.",
+  "failure": "Refute the ≥5-point effect if the upper paired 95% bound falls below 5 percentage points against either matched baseline. If an interval crosses that threshold, call the result inconclusive. Store failure cases including exact-zero sums, normalize ±0 for the equality endpoint and report sign separately.",
+  "challenges": [
+    "A ratio can be enormous in a tiny block that contributes almost nothing to absolute final error. The largest-absolute-mass selector tests that competing explanation.",
+    "Reordering changes both local difficulty and final-tree cancellation. Keep the exact multiset and merge tree fixed, cluster by multiset, and report cancellation by block and merge level."
+  ],
+  "uncertainty": "If most error enters when already-rounded block results are merged, targeted local recomputation may fail under every ordering. No experiment or priority claim is asserted.",
+  "benefit": "Produces a concrete decision rule for whether to spend a fixed reprocessing budget locally and identifies the permutations that defeat it.",
+  "differentiation": "Pairwise, compensated and exact summation are established. The experiment isolates the allocation of four second-pass blocks with an exact, independent oracle and explicitly compares the same values under different permutations.",
+  "resources": "Single CPU, binary64 arithmetic with reassociation disabled, arbitrary-precision integers and Python Fraction for oracle checks. Planned ≤4 CPU-hours and 1 GB memory; generated data only.",
+  "sources": [
+    {
+      "project": "numpy/numpy",
+      "url": "https://github.com/numpy/numpy/blob/main/numpy/_core/src/umath/loops_utils.h.src",
+      "blob_sha": "828d16ee635c75d5dcd66fc5fb4da5231a5a549a",
+      "lesson": "NumPy implements pairwise floating reductions with a specified block split and accumulation order."
+    },
+    {
+      "project": "JuliaMath/KahanSummation.jl",
+      "url": "https://github.com/JuliaMath/KahanSummation.jl/blob/master/src/KahanSummation.jl",
+      "blob_sha": "01f51a33852860e5f5faf32cd219ce5fbeba869d",
+      "lesson": "A reference Kahan–Babuška–Neumaier compensated block accumulator."
+    },
+    {
+      "project": "python/cpython",
+      "url": "https://github.com/python/cpython/blob/main/Doc/tutorial/floatingpoint.rst",
+      "blob_sha": "37e23ba1cd0c81269c0bed1bc0fec6bc13166459",
+      "lesson": "Shows exact Fraction summation followed by one float conversion; use alongside an exact integer oracle."
+    }
+  ]
+}

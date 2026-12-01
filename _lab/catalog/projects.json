@@ -30,6 +30,17 @@
     "path": "backfill-lane--a9f31e--p03"
   },
   {
+    "title": "把一拍借给我",
+    "summary": "互补击拍的 hocket 分配，以独立练习声部和合演校核展示节奏",
+    "category": "A",
+    "status": "已登记",
+    "source": "borrow-a-beat--891262b57f--p09/project.json",
+    "source_sha256": "526ab0aa72a3a7fca4a3cb8136d0ab7fa1d0de57504a66b5581b89c08094729d",
+    "project_id": "20261201-891262b57f-P09",
+    "batch_id": "20261201-891262b57f",
+    "path": "borrow-a-beat--891262b57f--p09"
+  },
+  {
     "title": "后缀书架",
     "summary": "BWT、秩检查点与抽样后缀恢复",
     "category": "G",
@@ -117,6 +128,31 @@
     "run": "python choir.py export examples/rehearsal.musicxml OUTPUT",
     "batch_id": "20261201-2791e7e3",
     "path": "choir-rehearsal--2791--p06"
+  },
+  {
+    "title": "相机时钟校准",
+    "summary": "分离偏移与漂移，按时段限制做轨迹插值并标出无法定位的照片",
+    "category": "C",
+    "status": "待独立评审",
+    "source": "clock-trail--891262b57f--p06/project.json",
+    "source_sha256": "948850e6f583daa33105c26c8fbaf5ccad8c5272231b57750924a81b3a836e4e",
+    "project_id": "20261201-891262b57f-P06",
+    "version": "V1",
+    "demo": "evidence/v1-demo/review.csv",
+    "run": "python3 clocktrail.py --photos samples/photos.csv --anchors samples/anchors.csv --gpx samples/transect.gpx --out results",
+    "batch_id": "20261201-891262b57f",
+    "path": "clock-trail--891262b57f--p06"
+  },
+  {
+    "title": "同页异供",
+    "summary": "两组遮罩作用于相同词位，导出对读文本及交集",
+    "category": "D",
+    "status": "已登记",
+    "source": "common-testimony--891262b57f--p10/project.json",
+    "source_sha256": "0ff192a0ef5515df987c560e65e40f32ad6b25cf4c828cb773388c34fc237e7a",
+    "project_id": "20261201-891262b57f-P10",
+    "batch_id": "20261201-891262b57f",
+    "path": "common-testimony--891262b57f--p10"
   },
   {
     "title": "封路棋 · Countermarch",
@@ -334,6 +370,17 @@
     "path": "folio-sort--c1d9afb7--p05"
   },
   {
+    "title": "歧义见证林",
+    "summary": "通过 Earley 图表和压缩共享推导森林表示歧义并抽取不同解析树",
+    "category": "G",
+    "status": "已登记",
+    "source": "forest-witness--891262b57f--p14/project.json",
+    "source_sha256": "884a6632a1137bf3fbe07aff641c98fd37e270ab77712904228737e85fcd18bd",
+    "project_id": "20261201-891262b57f-P14",
+    "batch_id": "20261201-891262b57f",
+    "path": "forest-witness--891262b57f--p14"
+  },
+  {
     "title": "岔页 · Forkbook",
     "summary": "清晨，一张观鸟记录贴上了你的鞋。纸角沾着面粉，背面画着三只鸟。是先去问面包师，还是沿着画上的电线找？《街角寻鸟》有八页、三个结局。你可以在浏览器里走一遍，也可以把选择和目标页码印在纸上，带一本能自己决定走向的小书出门。",
     "category": "历史",
@@ -391,6 +438,20 @@
     "demo": "evidence/compare.txt",
     "batch_id": "20261201-a93e6c",
     "path": "glaze-balance--a93e6c--p05"
+  },
+  {
+    "title": "字体子集校样",
+    "summary": "将复杂文字实际整形，比较归一化轮廓与字位，避开 glyph ID 重编号假差异",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "glyph-proof--891262b57f--p08/project.json",
+    "source_sha256": "3a1af86821abe5350a9c413d8f8f54631ffb0a84b1d60aa6de9f7ed7c1a06412",
+    "project_id": "20261201-891262b57f-P08",
+    "version": "V1",
+    "demo": "evidence/lost-liga/proof.html",
+    "run": "python validate.py",
+    "batch_id": "20261201-891262b57f",
+    "path": "glyph-proof--891262b57f--p08"
   },
   {
     "title": "字模点验",
@@ -568,6 +629,17 @@
     "path": "light-post"
   },
   {
+    "title": "行铸",
+    "summary": "全段动态规划，计算各候选行的坏度与路径代价",
+    "category": "G",
+    "status": "已登记",
+    "source": "line-foundry--891262b57f--p16/project.json",
+    "source_sha256": "801d25beb9197bac55612b182539f7d1fac2718156b4e9949c24d55ed8cce7e1",
+    "project_id": "20261201-891262b57f-P16",
+    "batch_id": "20261201-891262b57f",
+    "path": "line-foundry--891262b57f--p16"
+  },
+  {
     "title": "水阶庭园",
     "summary": "有向闸门一次均衡与限步状态搜索",
     "category": "B",
@@ -579,6 +651,17 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "lockgarden--8fd9--p15"
+  },
+  {
+    "title": "柱镜画室",
+    "summary": "按眼点与圆柱反射几何把反射图像投回纸平面，以正向重建验证有效域",
+    "category": "D",
+    "status": "已登记",
+    "source": "mirror-annulus--891262b57f--p11/project.json",
+    "source_sha256": "30a1c08c61a8ad02de7cbaea3513e699c2eff04cc094f73589092ec631dbe812",
+    "project_id": "20261201-891262b57f-P11",
+    "batch_id": "20261201-891262b57f",
+    "path": "mirror-annulus--891262b57f--p11"
   },
   {
     "title": "错综 · Mispick",
@@ -706,6 +789,20 @@
     "path": "north-siding"
   },
   {
+    "title": "八度误判谱",
+    "summary": "冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "octave-trace--891262b57f--p02/project.json",
+    "source_sha256": "a2c2d066ad4b28f02b2f36f7ba55c1b2798cee4443a6917c5d4cf7751a2d7ad0",
+    "project_id": "20261201-891262b57f-P02",
+    "version": "V1",
+    "demo": "evidence/octave-example.wav",
+    "run": "OPENBLAS_NUM_THREADS=1 python experiment.py --out results",
+    "batch_id": "20261201-891262b57f",
+    "path": "octave-trace--891262b57f--p02"
+  },
+  {
     "title": "异重印局 · Oddmark",
     "summary": "十二枚铜印里，只有一枚偏重或偏轻。你能决定每一次往两只秤盘里放什么。天平只给出三个答案：左盘下沉、两盘等重、右盘下沉。从 24 种可能走到一份有依据的判定，最多可以称三次。",
     "category": "历史",
@@ -722,6 +819,17 @@
     "source": "oddweight-archive/README.md",
     "source_sha256": "155e4b3b495a253ff43eb22c1e950791a2f78fa918c088df02b6c4659f1a0fe1",
     "path": "oddweight-archive"
+  },
+  {
+    "title": "六面剪影预算",
+    "summary": "以多视角投影约束几何简化，在留出视角比较轮廓误差",
+    "category": "F",
+    "status": "已登记",
+    "source": "outline-budget--891262b57f--p03/project.json",
+    "source_sha256": "babdfd1f9b928fcc4f6487f9b09040a9fb58bf2d03539165e4ec1bb1054f1e4d",
+    "project_id": "20261201-891262b57f-P03",
+    "batch_id": "20261201-891262b57f",
+    "path": "outline-budget--891262b57f--p03"
   },
   {
     "title": "叠色印务 · Overprint Studio",
@@ -758,6 +866,17 @@
     "source": "paper-pianola/README.md",
     "source_sha256": "aeee6dfdaa788097bc601804f20246327ca7c73e6275c98e61343e93d8fe05a8",
     "path": "paper-pianola"
+  },
+  {
+    "title": "控制流铸印",
+    "summary": "基于支配关系布置 phi、重命名并与原始解释器对拍",
+    "category": "G",
+    "status": "已登记",
+    "source": "phi-forge--891262b57f--p13/project.json",
+    "source_sha256": "86975a5670acdd46b589b792b077975f7f5cd3240e702629dd1998611b10b78b",
+    "project_id": "20261201-891262b57f-P13",
+    "batch_id": "20261201-891262b57f",
+    "path": "phi-forge--891262b57f--p13"
   },
   {
     "title": "Pitch Ledger",
@@ -804,6 +923,20 @@
     "source": "prism-post/README.md",
     "source_sha256": "427dd364fdd89a25bb546492a7016c11b64e7c2c8c1e72ce56ceeaadc5a91b28",
     "path": "prism-post"
+  },
+  {
+    "title": "节目响度交接",
+    "summary": "读取实际音频，按声明的响度与峰值规范逐项判定",
+    "category": "C",
+    "status": "待独立评审",
+    "source": "programme-level--891262b57f--p07/project.json",
+    "source_sha256": "871323adef258b3d00aed3586f3fa4da6aa12d1dca91490222069c1d0fb6c117",
+    "project_id": "20261201-891262b57f-P07",
+    "version": "V1",
+    "demo": "examples/media/harbor-ident.mka",
+    "run": "python3 ledger.py examples/delivery.csv examples/profiles.json results",
+    "batch_id": "20261201-891262b57f",
+    "path": "programme-level--891262b57f--p07"
   },
   {
     "title": "孔谱 · Punch Tape",
@@ -880,6 +1013,20 @@
     "path": "raster-footfall--8fd9--p07"
   },
   {
+    "title": "残差重启实验",
+    "summary": "为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "residual-ledger--891262b57f--p04/project.json",
+    "source_sha256": "a518998d35f7146637ef3791aad197b79a2a9325741c7ce62c5d893ab5bf4b65",
+    "project_id": "20261201-891262b57f-P04",
+    "version": "V1",
+    "demo": "evidence/overview.png",
+    "run": "OPENBLAS_NUM_THREADS=1 python -B experiment.py --out results",
+    "batch_id": "20261201-891262b57f",
+    "path": "residual-ledger--891262b57f--p04"
+  },
+  {
     "title": "山脊唱片 · Ridgeline Records",
     "summary": "一件可以演奏虚构地形的离线乐器。把 A、B 放在一条山脊的两侧，旋律就会爬高再落下。换一条穿过海峡的路线，同一张地图会唱出另一段乐句。",
     "category": "历史",
@@ -944,6 +1091,17 @@
     "run": "python atlas.py plan --fanin 2 --disk 1 1 2 5",
     "batch_id": "20261201-2791e7e3",
     "path": "run-merge-atlas--2791--p03"
+  },
+  {
+    "title": "有序层实验台",
+    "summary": "带序号的有序运行文件、墓碑、原子版本清单与合并",
+    "category": "G",
+    "status": "已登记",
+    "source": "run-strata--891262b57f--p15/project.json",
+    "source_sha256": "1a2e3b9bc1dc819a72fbce7dec63c285543fed142832189b9ff141e395b0d461",
+    "project_id": "20261201-891262b57f-P15",
+    "batch_id": "20261201-891262b57f",
+    "path": "run-strata--891262b57f--p15"
   },
   {
     "title": "同岁线 · Ring Register",
@@ -1160,6 +1318,20 @@
     "path": "splicemark-bwf--c1d9afb7--p06"
   },
   {
+    "title": "余丝排单",
+    "summary": "在规格兼容和剩余重量的约束下分配整份作业，记录未接单与原因",
+    "category": "C",
+    "status": "待独立评审",
+    "source": "spool-queue--891262b57f--p05/project.json",
+    "source_sha256": "72fe6e401802e45d3e96aa1b617308fda6e1b2177280a5df1e0532b21c57c751",
+    "project_id": "20261201-891262b57f-P05",
+    "version": "V1",
+    "demo": "evidence/shift.json",
+    "run": "python3 spool_plan.py examples/spools.csv examples/jobs.csv",
+    "batch_id": "20261201-891262b57f",
+    "path": "spool-queue--891262b57f--p05"
+  },
+  {
     "title": "Sprite Quilt",
     "summary": "透明边界裁剪、消除重复帧、装箱和带偏移还原",
     "category": "D",
@@ -1239,6 +1411,20 @@
     "path": "stripe-salvage--a9f31e--p13"
   },
   {
+    "title": "消去与求和",
+    "summary": "在相同分块与补偿预算下按消去强度挑选四块重算，以精确有理数参考比较正确舍入率",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "sum-order--891262b57f--p01/project.json",
+    "source_sha256": "13c35184ea07694374ba08dd41ab258a4dbb14be837c7eeebf87142204858597",
+    "project_id": "20261201-891262b57f-P01",
+    "version": "V1",
+    "demo": "README.md",
+    "run": "python3 -B experiment.py study --out study-results",
+    "batch_id": "20261201-891262b57f",
+    "path": "sum-order--891262b57f--p01"
+  },
+  {
     "title": "暮航 · 追着日落飞",
     "summary": "黄昏起飞，沿同一条纬线向西飞，能比留在出发地的人多看到多久的太阳？这款中文模拟器把舷窗景色、世界昼夜地图和两条太阳高度曲线放在同一条回放时间轴上。你可以调整城市、日期、起飞时刻、飞行方向、地速和时长。",
     "category": "历史",
@@ -1273,6 +1459,17 @@
     "source": "threadprint/README.md",
     "source_sha256": "8d0be9fc02db0caf5377c0bc3ce24079b8b7e30d53a2ab9c9df1b25045637456",
     "path": "threadprint"
+  },
+  {
+    "title": "退潮以后",
+    "summary": "生成可复核的潮位访问线索，以可达集合排除候选位置",
+    "category": "B",
+    "status": "已登记",
+    "source": "tidal-cache--891262b57f--p12/project.json",
+    "source_sha256": "145ca36c3c9e8c45bed96489e4f2de84bff75d172fa4a87f209fc2afb8679930",
+    "project_id": "20261201-891262b57f-P12",
+    "batch_id": "20261201-891262b57f",
+    "path": "tidal-cache--891262b57f--p12"
   },
   {
     "title": "潮汐版画室 · Tide Press",
