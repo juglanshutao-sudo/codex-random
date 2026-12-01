@@ -1,0 +1,35 @@
+{
+  "configurations": 105,
+  "rows": 315,
+  "checks": {
+    "H1": {
+      "mean_R": 3.4267524594966882e-06,
+      "baseline_minus_R": 0.020200676134269263,
+      "pass": true
+    },
+    "H2": {
+      "abs_gap": 0.0,
+      "pass": true
+    },
+    "H3": {
+      "abs_gap": 0.02540702260342048,
+      "pass": true
+    },
+    "convergence": {
+      "max_delta_512_to_1024": 1.2457087273931577e-06,
+      "pass": true
+    },
+    "bare": {
+      "max_abs_error": 1.3877787807814457e-17,
+      "pass": true
+    },
+    "quarter_wave": {
+      "R": 7.233280483243789e-33,
+      "pass": true
+    },
+    "conservation": {
+      "max_pointwise_abs_error": 1.1102230246251565e-15,
+      "pass": true
+    }
+  }
+}
