@@ -1,4 +1,6 @@
 import json
+import os
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -72,6 +74,50 @@ class BrailleTests(unittest.TestCase):
             self.assertIn(b'page 2, line 2, cell 2', result.stderr)
             self.assertEqual(result.stdout, b'')
             self.assertEqual(destination.read_bytes(), b'KEEP')
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'POSIX FIFO required')
+    def test_existing_fifo_survives_output_attempt(self):
+        with tempfile.TemporaryDirectory() as location:
+            sink = Path(location) / 'sink'
+            os.mkfifo(sink)
+            result = cli('decode', '-o', sink, data=b'A')
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertTrue(stat.S_ISFIFO(sink.stat().st_mode))
+
+    def test_cyclic_output_link_produces_io_error(self):
+        with tempfile.TemporaryDirectory() as location:
+            link = Path(location) / 'loop'
+            link.symlink_to('loop')
+            result = cli('decode', '-o', link, data=b'A')
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertNotIn(b'Traceback', result.stderr)
+            self.assertEqual(os.readlink(link), 'loop')
+
+    def test_inspect_cell_in_two_encodings(self):
+        raw = b'A\r\n\f #=\r\n'
+        args = ['inspect', '--page', 2, '--line', 1, '--cell', 2, '--json']
+        brf = cli(*args, data=raw)
+        self.assertEqual(brf.returncode, 0, brf.stderr)
+        proof = cli('decode', data=raw).stdout
+        unicode_result = cli(*args, '--from', 'unicode', data=proof)
+        self.assertEqual(json.loads(brf.stdout), json.loads(unicode_result.stdout))
+        result = json.loads(brf.stdout)
+        self.assertEqual((result['brf'], result['codepoint'], result['dots']), ('#', 'U+283C', [3, 4, 5, 6]))
+        self.assertEqual((result['line_width'], result['context_start'], result['context_brf']), (3, 1, ' #='))
+
+    def test_inspect_trailing_blank_and_absent_positions(self):
+        for page, line, cell in [(2, 1, 1), (1, 2, 1), (1, 1, 3)]:
+            result = cli('inspect', '--page', page, '--line', line, '--cell', cell, data=b'A \f')
+            self.assertEqual(result.returncode, 1)
+            self.assertTrue(result.stderr)
+        result = cli('inspect', '--page', 1, '--line', 1, '--cell', 2, data=b'A \f')
+        self.assertEqual(result.returncode, 0)
+        self.assertIn(b'no raised dots', result.stdout)
+
+    def test_inspect_bad_cell_has_location(self):
+        result = cli('inspect', '--page', 1, '--line', 1, '--cell', 1, data=b'\t')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b'unsupported byte 0x09', result.stderr)
 
     def test_invalid_options_and_file_error(self):
         self.assertEqual(cli('check', '--width', 0).returncode, 2)

@@ -5,10 +5,20 @@
   "purpose": "离线解释 OCI 镜像分层中的路径来源及删除原因",
   "main_user_action": "按顺序传入本地层归档，查询最终清单或一个路径的历史",
   "core_mechanism": "两阶段白化与不透明目录的命名空间重放，记录祖先替换及逐路径成员来源",
-  "keywords": ["OCI", "tar", "whiteout", "opaque directory", "provenance"],
-  "status": "review-pending",
-  "version": "V1",
+  "keywords": [
+    "OCI",
+    "tar",
+    "whiteout",
+    "opaque directory",
+    "provenance"
+  ],
+  "status": "reviewed",
+  "version": "V3",
   "artifact": "lineage.py",
   "run": "python3 lineage.py trace /share/cache/fr/list examples/*.tar.gz",
-  "review": "Pending independent review"
+  "review": "../_lab/batches/20261201-f9ea0616/reviews/P06-review.md",
+  "project_id": "20261201-f9ea0616-P06",
+  "directory": "tar-lineage--f9ea--p06",
+  "owner": "/root/p06",
+  "evidence": "VERSIONS.md"
 }

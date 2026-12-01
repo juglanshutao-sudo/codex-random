@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-f9ea0616-P07",
+  "title": "发票舍入账",
+  "category": "C",
+  "purpose": "电子发票接收方导入 UBL 发票，定位税基与应付金额的差异",
+  "core_mechanism": "精确十进制计算行额、折让、税组和应付额，引用条款与原字段",
+  "status": "independent-review-requested",
+  "version": "V1",
+  "run": "python3 invoice.py fixtures/openpeppol-base.xml",
+  "demo": "python3 invoice.py fixtures/payable-error.xml --json",
+  "review": "V1 tests and public invoice report in evidence/"
+}

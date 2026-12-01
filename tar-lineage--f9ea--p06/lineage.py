@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Inspect the path history in an ordered set of local OCI layer tar archives."""
 import argparse
+from contextlib import ExitStack
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -27,11 +29,14 @@ def parents(path):
         yield path
 
 
-def header_entry(tape, header, layer):
+def header_entry(tape, header, layer, hash_body):
     entry = dict(layer=layer, member=header.name, mode=format(header.mode, "04o"),
-                 uid=header.uid, gid=header.gid, implicit=False)
+                 uid=header.uid, gid=header.gid, implicit=False,
+                 mtime=header.pax_headers.get("mtime", str(header.mtime)))
     if header.isreg():
         entry.update(kind="file", size=header.size)
+        if not hash_body:
+            return entry
         digest = hashlib.sha256()
         with tape.extractfile(header) as content:
             for block in iter(lambda: content.read(128 * 1024), b""):
@@ -51,12 +56,19 @@ def header_entry(tape, header, layer):
     return entry
 
 
-def read_layer(filename, layer):
+def read_layer(filename, layer, query):
     entries, whites, opaque, implied = {}, {}, {}, {}
     seen = set()
-    with tarfile.open(filename, mode="r:*") as tape:
+    with ExitStack() as stack:
+        raw = stack.enter_context(filename.open("rb"))
+        signature = raw.read(2)
+        raw.seek(0)
+        stream = stack.enter_context(gzip.GzipFile(fileobj=raw)) if signature == b"\x1f\x8b" else raw
+        tape = stack.enter_context(tarfile.open(fileobj=stream, mode="r:"))
         for header in tape:
             path = canonical(header.name)
+            if header.size < 0:
+                raise LayerError(f"negative size for {header.name!r}")
             if path in seen:
                 raise LayerError(f"duplicate path {path!r}")
             seen.add(path)
@@ -78,7 +90,15 @@ def read_layer(filename, layer):
                         raise LayerError(f"invalid whiteout target in {header.name!r}")
                     whites[(directory + "/" if directory else "") + target] = header.name
             else:
-                entries[path] = header_entry(tape, header, layer)
+                entries[path] = header_entry(tape, header, layer, query is None or path == query)
+        # tarfile stops on a bad later header as though it were end-of-archive.
+        # Confirm POSIX end markers, padding and gzip trailer before publishing.
+        stream.seek(tape.offset)
+        if stream.read(1024) != bytes(1024):
+            raise LayerError("invalid or missing tar end markers")
+        for padding in iter(lambda: stream.read(128 * 1024), b""):
+            if padding.strip(b"\0"):
+                raise LayerError("unexpected data after tar end markers")
     for path in implied.keys() & entries.keys():
         if entries[path]["kind"] != "dir":
             raise LayerError(f"same-layer parent {path!r} must be a directory")
@@ -147,7 +167,7 @@ def replay(paths, at, query):
     sources = []
     for layer, filename in enumerate(paths[:at], 1):
         try:
-            space.apply(layer, *read_layer(filename, layer))
+            space.apply(layer, *read_layer(filename, layer, query))
         except (OSError, EOFError, tarfile.TarError, ValueError) as error:
             raise LayerError(f"layer {layer}, {str(filename)!r}: {error}") from error
         sources.append({"layer": layer, "archive": str(filename)})

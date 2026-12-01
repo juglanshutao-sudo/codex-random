@@ -22,3 +22,9 @@ Before author V1 was available I rebuilt the primary four transition matrices fr
 | Complete | Mixed | 0.499163409630 | 92.270531400966 |
 
 For the primary thresholds this predicts an absolute-bias reduction of 0.379186087324 on the doorway, a crossing ratio of 41.5, and an absolute control bias change of about 0.000014530. Independently executing the author program remains pending.
+
+## Frozen V1 outcome
+
+The implementation at 112d006 matches all four primary predictions above to 1e−11. The verdict records 0.3791860873244458 reduction, a 41.499999999999886 crossing ratio and 0.00001452976755445 control change. I ran `python -B -m unittest -q` in the project; all three tests passed, including the independently supplied first-step identities. The 72-condition table and reported control confine the claimed benefit to the bottleneck experiment. The primary hypothesis passes. I asked the author to quantify single-run accuracy separately from uncertainty of a 96-run mean and to compare the additional measurement with finite-chain dispersion.
+
+**V1 disposition, 2026-12-01 UTC:** pass for the frozen primary result and sourced interpretation. Final signoff on post-review revisions is pending.

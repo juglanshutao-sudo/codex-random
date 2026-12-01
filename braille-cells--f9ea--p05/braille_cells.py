@@ -82,8 +82,19 @@ def write_output(path, data):
         sys.stdout.buffer.write(data)
         sys.stdout.buffer.flush()
         return
-    destination = Path(path).resolve()
-    mode = stat.S_IMODE(destination.stat().st_mode) if destination.exists() else None
+    try:
+        destination = Path(path).resolve()
+    except RuntimeError as error:  # pathlib on Python <=3.12 reports link loops this way.
+        raise OSError(f'cannot resolve output path {path}: {error}') from error
+    mode = None
+    try:
+        existing = destination.stat()
+    except FileNotFoundError:
+        pass
+    else:
+        if not stat.S_ISREG(existing.st_mode):
+            raise OSError(f'output must be a regular file: {destination}')
+        mode = stat.S_IMODE(existing.st_mode)
     temp = None
     try:
         with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as stream:
@@ -112,6 +123,35 @@ def convert(text, form, path):
     return 0
 
 
+def inspect_cell(text, form, page, row, cell):
+    for number, lines in enumerate(pages(text), 1):
+        if number == page:
+            break
+    else:
+        raise ValueError(f'page {page} is outside this document')
+    if row > len(lines):
+        raise ValueError(f'page {page} has {len(lines)} line(s); requested line {row}')
+    line = lines[row - 1]
+    if cell > len(line):
+        raise ValueError(f'page {page}, line {row} has {len(line)} cell(s); requested cell {cell}')
+    source = line[cell - 1]
+    if INVALID[form].fullmatch(source):
+        raise ValueError(f'page {page}, line {row}, cell {cell}: unsupported {describe(source, form)}')
+    ascii_cell = source if form == 'brf' else chr(TO_BRF[ord(source)])
+    unit = TO_UNICODE[ord(ascii_cell)]
+    mask = unit - 0x2800
+    start = max(1, cell - 4)
+    context = line[start - 1:cell + 4]
+    if INVALID[form].search(context):
+        context = None
+    elif form == 'unicode':
+        context = context.translate(TO_BRF)
+    return {'page': page, 'line': row, 'cell': cell, 'line_width': len(line),
+            'brf': ascii_cell, 'codepoint': f'U+{unit:04X}', 'unicode': chr(unit),
+            'dots': [dot for dot in range(1, 7) if mask & (1 << (dot - 1))],
+            'context_start': start, 'context_brf': context}
+
+
 def positive(value):
     result = int(value)
     if result < 1:
@@ -128,6 +168,13 @@ def main():
     check.add_argument('--height', type=positive, default=25, help='maximum rows per page (default 25)')
     check.add_argument('--json', action='store_true', help='write a machine-readable report')
     check.add_argument('input', nargs='?', default='-', help='source file, or - for stdin')
+    inspect = commands.add_parser('inspect', help='look up the dot numbers and neighbors of one physical cell')
+    inspect.add_argument('input', nargs='?', default='-', help='source file, or - for stdin')
+    inspect.add_argument('--from', dest='form', choices=INVALID, default='brf')
+    inspect.add_argument('--page', type=positive, required=True)
+    inspect.add_argument('--line', type=positive, required=True)
+    inspect.add_argument('--cell', type=positive, required=True)
+    inspect.add_argument('--json', action='store_true')
     for command, form, help_text in [('decode', 'brf', 'convert BRF to UTF-8 Unicode cells'),
                                      ('encode', 'unicode', 'convert UTF-8 Unicode cells to BRF')]:
         tool = commands.add_parser(command, help=help_text)
@@ -137,6 +184,22 @@ def main():
     args = parser.parse_args()
     try:
         text = read_input(args.input, args.form)
+        if args.command == 'inspect':
+            try:
+                record = inspect_cell(text, args.form, args.page, args.line, args.cell)
+            except ValueError as error:
+                print(error, file=sys.stderr)
+                return 1
+            if args.json:
+                print(json.dumps(record, indent=2))
+            else:
+                dots = '-'.join(map(str, record['dots'])) or 'no raised dots'
+                print(f'page {args.page}, line {args.line}, cell {args.cell}: '
+                      f"BRF {record['brf']!r}, {record['codepoint']}, dots {dots}")
+                if record['context_brf'] is not None:
+                    print(f"row width {record['line_width']}, context from cell {record['context_start']}: "
+                          f"{record['context_brf']!r}")
+            return 0
         if args.command != 'check':
             if args.input != '-' and args.output != '-' and Path(args.output).exists():
                 if os.path.samefile(args.input, args.output):

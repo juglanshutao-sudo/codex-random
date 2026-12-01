@@ -1,5 +1,6 @@
 import hashlib
 import json
+import tarfile
 import subprocess
 import sys
 import tempfile
@@ -40,6 +41,45 @@ class Replay(unittest.TestCase):
             query = self.run_layers([base, members], "trace", "/a/b/c/bar")
             self.assertEqual(query["history"][-1]["cause"], "a/.wh..wh..opq")
             self.assertIsNone(query["entry"])
+
+    def test_precise_directory_modification_time(self):
+        with tempfile.TemporaryDirectory() as temp:
+            paths = []
+            for idx, stamp in enumerate(["100.125000001", "200.125000009"]):
+                path = Path(temp) / f"{idx}.tar"
+                with tarfile.open(path, "w", format=tarfile.PAX_FORMAT) as tape:
+                    header = tarfile.TarInfo("logs")
+                    header.type = tarfile.DIRTYPE
+                    header.pax_headers["mtime"] = stamp
+                    tape.addfile(header)
+                paths.append(path)
+            proc = subprocess.run([sys.executable, SCRIPT, "trace", "logs", "--json", *paths],
+                                  capture_output=True, text=True, check=True)
+            history = json.loads(proc.stdout)["history"]
+            self.assertEqual([e["entry"].get("mtime") for e in history],
+                             ["100.125000001", "200.125000009"])
+        trace = self.run_layers([[F("logs/a")]], "trace", "logs")
+        self.assertNotIn("mtime", trace["entry"])
+        self.assertEqual(self.run_layers([[F("logs/a")]], "trace", "logs/a")["entry"]["mtime"], "0")
+
+    def test_late_invalid_tar_header_is_not_a_successful_partial_report(self):
+        payload = bytearray(archive([F("valid", "yes"), F("invalid", "no")]))
+        payload[1024 + 148:1024 + 156] = b"0000000 "
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "broken.tar"
+            path.write_bytes(payload)
+            proc = subprocess.run([sys.executable, SCRIPT, "list", "--json", path],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2)
+            self.assertEqual(proc.stdout, "")
+            self.assertIn("end", proc.stderr)
+
+    def test_trace_reads_only_requested_file_bodies_for_hashing(self):
+        from measure_query import measure
+        result = measure()
+        self.assertEqual(result["payload_bytes_read"], 32000)
+        self.assertEqual(result["query_result_sha256"],
+                         "a0e79c44ba97f54b47bf8d751c303ea990388c0f5c655bab82a3a3b22086404b")
 
     def test_spec_explicit_removals(self):
         layers = [[F("file1"), F("a/file2"), D("b"), F("c/file3")],
