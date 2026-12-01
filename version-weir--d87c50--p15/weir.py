@@ -4,6 +4,8 @@ import operator
 from dataclasses import dataclass, field
 from itertools import permutations
 
+from dependencies import explain
+
 
 COMPARE = {"==": operator.eq, "!=": operator.ne, "<": operator.lt, "<=": operator.le,
            ">": operator.gt, ">=": operator.ge}
@@ -102,9 +104,13 @@ def analyze(case):
             acts = ["begin"] + ["next"] * len(case["transactions"][name]) + ["commit"]
             schedule.extend((name, action) for action in acts)
         other = execute(case, schedule)
-        serial.append({"order": list(order), "final": other["final"], "invariant": other["invariant"],
+        commits = [{key: e[key] for key in ("step", "tx", "version", "writes", "invariant")}
+                   for e in other["trace"] if e.get("status") == "committed"]
+        serial.append({"initial_invariant": other["initial_invariant"], "commits": commits,
+                       "final_invariant": other["invariant"], "order": list(order), "final": other["final"], "invariant": other["invariant"],
                        "observations": other["observations"],
                        "matches_final": other["final"] == run["final"],
                        "matches_observations": other["observations"] == run["observations"]})
     matches = [s["order"] for s in serial if s["matches_final"] and s["matches_observations"]]
-    return {**run, "serial": serial, "matching_serial_orders": matches}
+    return {**run, "serial": serial, "matching_serial_orders": matches,
+            "version_order": explain(run, (s["order"] for s in serial))}
