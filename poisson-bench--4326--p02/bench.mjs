@@ -1,8 +1,9 @@
 import {problem, solve} from './solver.mjs';
-import {study} from './study.mjs';
+import {study, sensitivity} from './study.mjs';
 
 const help = `Poisson Bench · 残差之外
   node bench.mjs suite [--format summary|trace|checks]
+  node bench.mjs sensitivity     # 松弛参数、误差平台与有限停止时机的探索性扫描
   node bench.mjs run [--grid NxM] [--field mixed|midband] [--method sor|jacobi]
                      [--tol 1e-10] [--cap 30000] [--omega NUMBER]
   suite 输出 CSV 或判据 JSON。run 默认 24x16 混合模、SOR，输出 JSON。
@@ -28,6 +29,7 @@ function csv(rows) {
 function run(args) {
   const [command, ...pairs] = args;
   if ((!command || command === '--help') && !pairs.length) return console.log(help);
+  if (command === 'sensitivity' && pairs.length === 0) return csv(sensitivity());
   if (command === 'suite') {
     const opts = options(pairs, ['--format']), format = opts['--format'] ?? 'summary';
     if (!['summary','trace','checks'].includes(format)) throw Error('Format must be summary, trace or checks.');
@@ -37,7 +39,7 @@ function run(args) {
       trace.map(sample => ({tag, method: result.method, ...sample}))));
     return csv(runs.map(({tag,result}) => ({tag, ...result})));
   }
-  if (command !== 'run') throw Error('Command must be suite or run. See --help.');
+  if (command !== 'run') throw Error('Use suite, sensitivity (without options), or run. See --help.');
   const opts = options(pairs, ['--grid','--field','--method','--tol','--cap','--omega']);
   const grid = /^(\d+)x(\d+)$/.exec(opts['--grid'] ?? '24x16');
   if (!grid) throw Error('Grid must look like 24x16.');

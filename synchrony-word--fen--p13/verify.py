@@ -4,11 +4,11 @@ from collections import deque
 
 def inverse_distance(machine, limit):
     # A word sends all states to t exactly when its reversed preimages reach Q.
+    if len(machine.states) > limit:
+        return None
     full = frozenset(machine.states)
     queue = deque((frozenset([q]), 0) for q in machine.states)
     seen = {subset for subset, _ in queue}
-    if len(seen) > limit:
-        return None
     while queue:
         current, distance = queue.popleft()
         if current == full:
@@ -26,12 +26,58 @@ def inverse_distance(machine, limit):
     raise ValueError("inverse search exhausted without a synchronizing word")
 
 
+def verify_fallback(machine, witness, limit):
+    if not isinstance(witness, dict):
+        raise ValueError("missing reset witness")
+    word = witness.get("word")
+    pair = witness.get("lower_bound_pair")
+    if not isinstance(word, list) or any(not isinstance(a, str) or a not in machine.alphabet for a in word):
+        raise ValueError("word must be an array of known symbols")
+    if (not isinstance(pair, list) or len(pair) != 2
+            or any(not isinstance(q, str) or q not in machine.transitions for q in pair)
+            or pair[0] == pair[1]):
+        raise ValueError("invalid lower-bound pair")
+    positions = list(machine.states)
+    for letter in word:
+        positions = [machine.transitions[q][letter] for q in positions]
+    if len(set(positions)) != 1 or positions[0] != witness.get("target"):
+        raise ValueError("reset witness disagrees with replay")
+    bound = witness.get("pair_lower_bound")
+    if type(bound) is not int or not 1 <= bound <= len(word):
+        raise ValueError("invalid pair lower bound")
+    # A shortest merging path for this particular pair certifies a global lower bound.
+    seed = tuple(sorted(pair))
+    seen = {seed}
+    queue = deque([(seed, 0)])
+    while queue:
+        (p, q), depth = queue.popleft()
+        for letter in machine.alphabet:
+            left, right = machine.transitions[p][letter], machine.transitions[q][letter]
+            if left == right:
+                if depth + 1 != bound:
+                    raise ValueError("pair lower bound disagrees with forward pair search")
+                return {"verified": True, "claim": "reset", "target": positions[0],
+                        "min_length": bound, "max_length": len(word)}
+            image = tuple(sorted((left, right)))
+            if image not in seen:
+                if len(seen) >= limit:
+                    return {"verified": False, "claim": "reset", "word_resets": True,
+                            "reason": "pair verification budget reached", "max_subsets": limit}
+                seen.add(image)
+                queue.append((image, depth + 1))
+    raise ValueError("lower-bound pair cannot merge")
+
+
 def verify(machine, report, limit=100000):
     if limit < 1:
         raise ValueError("verification budget must be positive")
     if not isinstance(report, dict):
         raise ValueError("expected a JSON result object")
     status = report.get("status")
+    if status == "limited" and "reset_witness" in report:
+        if report.get("synchronizing") is not True or report.get("stage") != "subsets":
+            raise ValueError("reset witness conflicts with reported search status")
+        return verify_fallback(machine, report["reset_witness"], limit)
     if status == "impossible":
         def pair(raw):
             if (not isinstance(raw, list) or len(raw) != 2

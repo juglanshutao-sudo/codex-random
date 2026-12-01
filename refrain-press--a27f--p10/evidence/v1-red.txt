@@ -1,0 +1,73 @@
+test_duplicate_spelling_and_closed_form (test_press.PressTest.test_duplicate_spelling_and_closed_form) ... FAIL
+test_printable_text_and_escaping (test_press.PressTest.test_printable_text_and_escaping) ... FAIL
+test_reject_bad_input_and_export_alias (test_press.PressTest.test_reject_bad_input_and_export_alias) ... FAIL
+test_seed_lock_and_bytes (test_press.PressTest.test_seed_lock_and_bytes) ... FAIL
+test_variant_reopen_rejoin (test_press.PressTest.test_variant_reopen_rejoin) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_spelling_and_closed_form (test_press.PressTest.test_duplicate_spelling_and_closed_form)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 27, in test_duplicate_spelling_and_closed_form
+    self.own()
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 24, in own
+    self.cli('new', self.book, '--lines', src, '--title','Three windows')
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 18, in cli
+    self.assertEqual(r.returncode == 0, good, r.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/refrain-press--a27f--p10/press.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_printable_text_and_escaping (test_press.PressTest.test_printable_text_and_escaping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 65, in test_printable_text_and_escaping
+    self.own(('<a&b>','B','C','D'))
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 24, in own
+    self.cli('new', self.book, '--lines', src, '--title','Three windows')
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 18, in cli
+    self.assertEqual(r.returncode == 0, good, r.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/refrain-press--a27f--p10/press.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_reject_bad_input_and_export_alias (test_press.PressTest.test_reject_bad_input_and_export_alias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 57, in test_reject_bad_input_and_export_alias
+    self.own()
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 24, in own
+    self.cli('new', self.book, '--lines', src, '--title','Three windows')
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 18, in cli
+    self.assertEqual(r.returncode == 0, good, r.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/refrain-press--a27f--p10/press.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_seed_lock_and_bytes (test_press.PressTest.test_seed_lock_and_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 45, in test_seed_lock_and_bytes
+    self.cli('new',self.book,'--theme','ferry','--seed','7')
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 18, in cli
+    self.assertEqual(r.returncode == 0, good, r.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/refrain-press--a27f--p10/press.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_variant_reopen_rejoin (test_press.PressTest.test_variant_reopen_rejoin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 35, in test_variant_reopen_rejoin
+    self.own()
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 24, in own
+    self.cli('new', self.book, '--lines', src, '--title','Three windows')
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_press.py", line 18, in cli
+    self.assertEqual(r.returncode == 0, good, r.stderr)
+AssertionError: False != True : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/refrain-press--a27f--p10/press.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.077s
+
+FAILED (failures=5)

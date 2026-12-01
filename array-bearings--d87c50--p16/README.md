@@ -42,6 +42,22 @@ The verifier checks the supplied classroom sheet. Use each custom run's scan and
 
 ## Model and evidence
 
-The synthesized chord spans 420–3,110 Hz across six deterministic tones. A continuous-time multisine creates different microphone sample streams even for sub-sample delays. The estimator only receives those samples, positions, candidate grid, sound speed and sample rate. Phase rotation in the DFT implements fractional alignment exactly for the periodic model. The rounded comparison snaps steering delays to the nearest sample relative to the specified origin. Numerical power below 10⁻²⁴ of the strongest frequency-bin power is discarded.
+The synthesized chord spans 420–3,110 Hz across six deterministic tones. A continuous-time multisine creates different microphone sample streams even for sub-sample delays. The estimator only receives those samples, positions, candidate grid, sound speed and sample rate. Phase rotation in the DFT implements fractional alignment exactly for the periodic model. The rounded comparison snaps steering delays to the nearest sample relative to microphone 0 before rounding. Numerical power below 10⁻²⁴ of the strongest frequency-bin power is discarded.
 
 The experiment assumes a single, stationary, horizontal far-field source, matched sound speed and synchronized omnidirectional microphones in a reflection-free room. These runs cover deterministic synthetic pressures without hardware calibration error or background noise. See the [prespecified equations and checks](METHOD.md), [inspected references](REFERENCES.md), [iteration ledger](ROUNDS.md) and [raw runs](evidence/classroom/).
+
+## Calibrate an imperfectly measured board
+
+The second lesson deliberately moves four microphones away from their nominal positions. Fit their coordinates using two known pilot directions and try the fitted map on eight separate sound directions.
+
+```sh
+python calibration.py examples/calibration.json --out calibration-run
+python verify_calibration.py calibration-run
+python translation_check.py run
+```
+
+The nominal map gave 5.50° mean absolute bearing error. Clean 420 Hz pilots recovered the positions and all eight grid bearings. At +10, −5 and −15 dB pilot SNR the fitted-map mean error was 0.83°, 5.06° and 24.84°, respectively, across 16 noise seeds at each level. The same seeds define paired noise realizations across SNRs. At the lowest SNR, calibrating from these two short pilot recordings worsened the nominal estimate. The known-geometry control recovered all eight angles. These are errors for this synthetic geometry, selected bearings and noise ensemble.
+
+![Pilot-calibrated positions and held-out bearing errors](evidence/calibration/calibration.png)
+
+The [calibration design](CALIBRATION.md) gives equations, signal assumptions and predeclared comparisons. The [sample specification](examples/calibration.json) sets the coordinate offsets, pilot angles, calibration noise levels and held-out directions. The [calibration exports](evidence/calibration/) include raw pilot arrays for the first seed of every SNR, all eight target recordings, every fitted layout, the 392 held-out estimates, a summary table and the rendered comparison. The other pilot recordings regenerate from their reported seeds. All six original classroom integer-delay comparisons use microphone 0 as the physical time reference. [Translation regression](evidence/v2-translation.txt)

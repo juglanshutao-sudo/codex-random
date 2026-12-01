@@ -1,0 +1,52 @@
+{
+  "project_id": "20261201-fen-781d-P14",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "title": "分段语种校订 · folio-language",
+  "category": "E",
+  "directory": "folio-language--fen--p14",
+  "purpose": "维护多语料的编辑",
+  "core_mechanism": "平滑字符语言模型按段计算交叉熵，校准拒答并跟踪人工覆盖",
+  "inputs_outputs": "按语言标记文本、段落 → 可审阅语言标签及证据",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "reviewed_candidate": "c12cec1824b43c164efa82f6f10b9c6b7934368b",
+  "run": "python3 folio.py train examples/train.jsonl examples/calibration.jsonl model.json",
+  "demo": "evidence/compare-v3.json",
+  "exploratory": false,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P14-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p01"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "STAGES.md": "268f5d4106aa3564360c35dfd9cbbbc8265843c398629b7f3642e5ada261e5ed",
+      "evidence/catalog-v1.json": "7df3125def63427ab28184fa9e99367de2b6dcbea560ddb8812195fb55014109",
+      "evidence/catalog_eval.py": "d5033044aa8d15262957405af8a574a7f278cdd1e6cd39bdd8b79eec0f3d9a2e",
+      "evidence/compare-v3.json": "a90022e773dc5f16ba06a5d2b6508ad21a754e5e54a1f2904b2977b7d8b09b06",
+      "evidence/compare_calibration.py": "47e9eafeec595bb7a11c67ba26b6b0cc8bd6dc2f5fbfdef30e3fc803a2a5c291",
+      "evidence/reopened-v1.jsonl": "3ac9ec004ebccf3ebbf41767fd148ddfbb48ede7f31c4a66af4df08d64bd1615",
+      "evidence/test-v1.json": "0d494995e6aa26b675b3fcc288c76485dec2374f91c45d63e12409ca7f1ab0a3",
+      "evidence/v0.txt": "51b14bbac7090dd832e20afe4aadcb831d6b913562b642e270b909e6a9a62a08",
+      "evidence/v0_probe.py": "6d21d2007991be957045b1aeea8efe14ddc763dc94459d0cf25ceb93b7fefcc3",
+      "examples/calibration.jsonl": "fe0c8221ca5f8842c5a3339319535df104df8317bc66b2f87cead0511fc4c1bc",
+      "examples/test.jsonl": "b545486199ea1e98b73ce309e639e582a86f1bbed01941a2d1f7d088cc486894",
+      "examples/train.jsonl": "4d80c4cdffd5054f8fcce773e670fca332e642b7a81da4559bbd1c45239f4efb",
+      "examples/visitors.txt": "0ceaf58faca5b8c4f6d4044974c47309c3bc47e8774b70a8747b6e91aa1c4019",
+      "folio.py": "7494e0247ba236e4730f6474c3a8133dbabd110f01e8bb3f7e9f371b454a0bbf",
+      "model.py": "0cd8c438c28f39d6bcecb2e2a1c8517807d49ee33bcd4d64d3fb51eb3cf76bb1",
+      "test_folio.py": "166a6c278845abc783da39adf729d241d7036b79f95221fa8f14c0e711defc9f"
+    }
+  },
+  "demand_validated": true,
+  "demand_evidence": "README.md"
+}

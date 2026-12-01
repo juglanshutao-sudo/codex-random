@@ -67,3 +67,7 @@ diff evidence/followup.csv /tmp/rill-results/followup.csv
 | [Apache Parquet，delta encoding](https://parquet.apache.org/docs/file-format/data-pages/encodings/#delta-encoding-delta_binary_packed--5) 的帧与微块说明 | 独立保存首值与总数，对局部分组元数据收费 | Parquet 还可减去块最小差并打包定宽数值，本项目没有实现 Parquet 文件兼容 |
 
 项目号 20261201-fen-781d-P03，负责人 /root/p03，目录 delta-rill--fen--p03。研究对象为计时序列与可逆码流；同期相邻课题登记的 PNG 滤波研究处理像素行和 DEFLATE。验收包括逐值恢复、位预算与文件长度相符、三条可反驳假设得到明确结果，以及对负结果与输入边界的可重复核查。[阶段记录](STAGES.md)
+
+## 交付核对
+
+已复验版本 `7c74a649cfc0`。可在本目录运行 `python3 experiment.py --out results`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P03-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

@@ -1,0 +1,75 @@
+{
+  "analysis": "broadband raw Schroeder integral",
+  "duration_s": 5.0,
+  "noise_tail_fraction": 0.1,
+  "noise_tail_samples": 22050,
+  "observed_frames": 220500,
+  "excluded_trailing_zero_frames": 0,
+  "noise_tail_start_relative_frame": 198450,
+  "tail_mean_square_fs": 1.5866114670023848e-08,
+  "preceding_mean_square_fs": 1.831074160557523e-08,
+  "preceding_window_start_relative_frame": 176400,
+  "guard_mean_square_fs": 1.831074160557523e-08,
+  "fits": {
+    "EDT": {
+      "range_db": [
+        0,
+        -10
+      ],
+      "status": "accepted",
+      "seconds": 2.2928388708408414,
+      "reasons": [],
+      "points": 18142,
+      "start_s": 0.0,
+      "end_s": 0.4113605442176871,
+      "slope_db_s": -26.168432838019925,
+      "intercept_db": 0.972698795727732,
+      "r_squared": 0.9933705701793252,
+      "rms_residual_db": 0.2538727621278052,
+      "endpoint_background_margin_db": 42.783382582710416,
+      "post_window_active_s": 4.588616780045352
+    },
+    "T20": {
+      "range_db": [
+        -5,
+        -25
+      ],
+      "status": "accepted",
+      "seconds": 2.175503658204609,
+      "reasons": [],
+      "points": 31799,
+      "start_s": 0.23848072562358277,
+      "end_s": 0.9595238095238096,
+      "slope_db_s": -27.57982032055812,
+      "intercept_db": 1.313372704568506,
+      "r_squared": 0.999106159582483,
+      "rms_residual_db": 0.1717116884017445,
+      "endpoint_background_margin_db": 28.33657146512278,
+      "post_window_active_s": 4.040453514739229
+    },
+    "T30": {
+      "range_db": [
+        -5,
+        -35
+      ],
+      "status": "accepted",
+      "seconds": 2.2827483443231755,
+      "reasons": [],
+      "points": 50517,
+      "start_s": 0.23848072562358277,
+      "end_s": 1.383968253968254,
+      "slope_db_s": -26.2841062393979,
+      "intercept_db": 0.6045750804537562,
+      "r_squared": 0.9986581818170213,
+      "rms_residual_db": 0.31859573461460733,
+      "endpoint_background_margin_db": 18.816428252375516,
+      "post_window_active_s": 3.6160090702947847
+    }
+  },
+  "sample_rate_hz": 44100,
+  "bits": 24,
+  "channels": 2,
+  "channel": 2,
+  "start_frame": 0,
+  "source_frames": 220500
+}

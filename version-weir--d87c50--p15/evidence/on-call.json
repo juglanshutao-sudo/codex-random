@@ -185,6 +185,58 @@
   },
   "serial": [
     {
+      "initial_invariant": {
+        "terms": {
+          "ada": 1,
+          "ben": 1
+        },
+        "sum": 2,
+        "minimum": 1,
+        "holds": true
+      },
+      "commits": [
+        {
+          "step": 4,
+          "tx": "Ada",
+          "version": 1,
+          "writes": {
+            "ada": 0
+          },
+          "invariant": {
+            "terms": {
+              "ada": 0,
+              "ben": 1
+            },
+            "sum": 1,
+            "minimum": 1,
+            "holds": true
+          }
+        },
+        {
+          "step": 8,
+          "tx": "Ben",
+          "version": 2,
+          "writes": {},
+          "invariant": {
+            "terms": {
+              "ada": 0,
+              "ben": 1
+            },
+            "sum": 1,
+            "minimum": 1,
+            "holds": true
+          }
+        }
+      ],
+      "final_invariant": {
+        "terms": {
+          "ada": 0,
+          "ben": 1
+        },
+        "sum": 1,
+        "minimum": 1,
+        "holds": true
+      },
       "order": [
         "Ada",
         "Ben"
@@ -232,6 +284,58 @@
       "matches_observations": false
     },
     {
+      "initial_invariant": {
+        "terms": {
+          "ada": 1,
+          "ben": 1
+        },
+        "sum": 2,
+        "minimum": 1,
+        "holds": true
+      },
+      "commits": [
+        {
+          "step": 4,
+          "tx": "Ben",
+          "version": 1,
+          "writes": {
+            "ben": 0
+          },
+          "invariant": {
+            "terms": {
+              "ada": 1,
+              "ben": 0
+            },
+            "sum": 1,
+            "minimum": 1,
+            "holds": true
+          }
+        },
+        {
+          "step": 8,
+          "tx": "Ada",
+          "version": 2,
+          "writes": {},
+          "invariant": {
+            "terms": {
+              "ada": 1,
+              "ben": 0
+            },
+            "sum": 1,
+            "minimum": 1,
+            "holds": true
+          }
+        }
+      ],
+      "final_invariant": {
+        "terms": {
+          "ada": 1,
+          "ben": 0
+        },
+        "sum": 1,
+        "minimum": 1,
+        "holds": true
+      },
       "order": [
         "Ben",
         "Ada"
@@ -279,5 +383,52 @@
       "matches_observations": false
     }
   ],
-  "matching_serial_orders": []
+  "matching_serial_orders": [],
+  "version_order": {
+    "edges": [
+      {
+        "key": "ben",
+        "read_step": 3,
+        "read_version": 0,
+        "kind": "rw",
+        "before": "Ada",
+        "after": "Ben",
+        "new_version": 2,
+        "write_step": 8
+      },
+      {
+        "key": "ada",
+        "read_step": 4,
+        "read_version": 0,
+        "kind": "rw",
+        "before": "Ben",
+        "after": "Ada",
+        "new_version": 1,
+        "write_step": 7
+      }
+    ],
+    "cycle": [
+      {
+        "key": "ben",
+        "read_step": 3,
+        "read_version": 0,
+        "kind": "rw",
+        "before": "Ada",
+        "after": "Ben",
+        "new_version": 2,
+        "write_step": 8
+      },
+      {
+        "key": "ada",
+        "read_step": 4,
+        "read_version": 0,
+        "kind": "rw",
+        "before": "Ben",
+        "after": "Ada",
+        "new_version": 1,
+        "write_step": 7
+      }
+    ],
+    "compatible_serial_orders": []
+  }
 }

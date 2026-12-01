@@ -1,0 +1,12 @@
+{
+  "initial": {"x": 1, "y": 0},
+  "transactions": {
+    "down": [{"write": "x", "value": 0}],
+    "up": [{"write": "y", "value": 1}]
+  },
+  "schedule": [
+    ["up", "begin"], ["up", "next"], ["up", "commit"],
+    ["down", "begin"], ["down", "next"], ["down", "commit"]
+  ],
+  "invariant": {"sum": ["x", "y"], "at_least": 1}
+}

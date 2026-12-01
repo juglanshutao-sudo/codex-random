@@ -69,11 +69,23 @@ with sync_playwright() as p:
                     page.reload()
                     assert page.locator("#play").inner_text()==text
                     clean_width();shot(f"{tag}-cast")
+                    click(".tour-odds summary")
+                    assert "Keep 60.1% · Redraw 65.1%" in page.locator(".tour-odds").inner_text()
+                    shot(f"{tag}-tour-analysis")
+                    click(".tour-odds summary")
+                    labels = page.locator(".face .label").all()
+                    if mobile:
+                        assert abs(labels[0].bounding_box()["y"] - labels[1].bounding_box()["y"]) < 1
+                        assert all(n.bounding_box()["width"] > 10 for n in page.locator(".rival-name").all())
             else:
                 click("#"+a["type"])
         clean_width()
         title=page.locator("#play h2").inner_text()
         assert title==("Tour lost" if mobile else "Tour won")
+        coins = page.locator(".slip li").evaluate_all(r"""rows=>rows.filter(row=>{
+            const m=row.textContent.match(/· (\d+) \/ (\d+)/);return m[1]===m[2];
+        }).map(row=>row.textContent)""")
+        assert coins and all("on coin" in t for t in coins)
         shot(f"{tag}-result")
         with page.expect_download() as info:
             click("#download")
@@ -85,16 +97,38 @@ with sync_playwright() as p:
         page.wait_for_function("document.getElementById('error')?.textContent.length > 0")
         page.locator("#upload").set_input_files({"name":"score.json","mimeType":"application/json","buffer":file.read_bytes()})
         page.locator("#replaybar").wait_for(state="visible")
-        for _ in card["actions"]:click("#next-frame")
+        for action in card["actions"]:
+            if action["type"]=="draft":
+                assert page.locator("#play h2").inner_text()=="Recorded lineup"
+                assert "3/3" in page.locator(".draft-foot").inner_text()
+                names = ["Garnet","Ochre","Jade","Lapis"]
+                assert [t.strip() for t in page.locator(".draft-foot strong").inner_text().split("→")] == [names[i] for i in action["order"]]
+                assert page.locator(".pick.selected").count()==3
+                if page.locator("#prev-frame").is_disabled():shot(f"{tag}-replay-draft")
+            click("#next-frame")
         assert page.locator("#next-frame").is_disabled()
         assert page.locator("#play h2").inner_text()==title
         click("#exit-replay")
         page.reload()
         assert page.locator("#play h2").inner_text()==title
         click("#archive");click("#last-game");page.locator("#replaybar").wait_for(state="visible")
+        witnesses=json.loads((root/"evidence/v3/strategy.json").read_text())["examples"]
+        case=witnesses["saveWhileBehind" if mobile else "spendLastToken"]
+        witness=case["replayThroughCast"]
+        click("#new");page.locator("#seed").fill(witness["seed"]);click("#start-form button")
+        for a in witness["actions"]:
+            if a["type"]=="draft":
+                for die in a["order"]:click(f"[data-pick='{die}']")
+                click("#lock")
+            else:click("#"+a["type"])
+        click(".tour-odds summary")
+        odds=case["model"]
+        compared=f"Keep {100*odds['keep']:.1f}% · Redraw {100*odds['redraw']:.1f}%"
+        assert compared in page.locator(".tour-odds").inner_text()
+        clean_width();shot(f"{tag}-last-token")
         assert not errors, errors
         report[tag]={"viewport":viewport,"entry":"./index.html","fixture":fixture,"actions":len(card["actions"]),
-                     "title":title,"download_sha256":hashlib.sha256(file.read_bytes()).hexdigest(),"replay_frames":22,
+                     "title":title,"download_sha256":hashlib.sha256(file.read_bytes()).hexdigest(),"replay_frames":22,"replayed_drafts":3,"tied_scorecard_rows":coins,"last_token_display":compared,
                      "page_errors":errors,"touch":mobile,"horizontal_overflow":False,"resumed_cast_after_reload":True}
         ctx.close()
     report["browser"]=browser.version

@@ -11,12 +11,12 @@ from tempfile import mkdtemp
 import numpy as np
 from PIL import Image, PngImagePlugin
 from solver import decode, encode, solve
+from contracts import validate_png, validate_settings
 
 PRESETS = {
     'ideal': [[1, 0, 0], [0, .5, .5]],
     'leaky': [[.92, .065, .015], [.06, .68, .26]],
 }
-LIMIT = 4_194_304
 VIEWS = ('red', 'cyan')
 
 
@@ -47,11 +47,7 @@ def fresh_directory(destination):
 
 def read_gray(path):
     with Image.open(path) as im:
-        if im.width * im.height > LIMIT:
-            raise ValueError(f'{path}: input exceeds {LIMIT} pixels')
-        if (im.format != 'PNG' or im.mode != 'L' or getattr(im, 'n_frames', 1) != 1
-                or 'transparency' in im.info or 'icc_profile' in im.info):
-            raise ValueError(f'{path}: use a single opaque 8-bit sRGB grayscale PNG without ICC')
+        validate_png(path,im,'L')
         return np.array(im)
 
 
@@ -63,20 +59,8 @@ def pair(a, b):
 
 
 def check_settings(settings):
-    if not isinstance(settings, dict) or settings.get('version') != 1:
-        raise ValueError('folio.json: expected version 1')
-    matrix = np.asarray(settings.get('matrix'), dtype=float)
-    if matrix.shape != (2,3) or not np.isfinite(matrix).all() or np.any(matrix < 0):
-        raise ValueError('matrix: expected two finite nonnegative RGB rows')
-    if not np.allclose(matrix.sum(axis=1), 1, atol=1e-9, rtol=0):
-        raise ValueError('matrix: normalize each filter row to sum to 1')
-    bounds = np.asarray([settings.get('rgb_low'),settings.get('rgb_high')])
-    if (bounds.shape != (2,3) or bounds.dtype.kind not in 'iu' or np.any(bounds < 0)
-            or np.any(bounds > 255) or np.any(bounds[0] > bounds[1])):
-        raise ValueError('rgb_low/rgb_high: use ordered integer RGB bounds within 0..255')
-    if not isinstance(settings.get('profile_source'), str) or not settings['profile_source'].strip():
-        raise ValueError('profile_source: describe the origin of the filter coefficients')
-    return matrix, decode(bounds[0]), decode(bounds[1])
+    validate_settings(settings)
+    return np.array(settings['matrix'],dtype=float), decode(settings['rgb_low']), decode(settings['rgb_high'])
 
 
 def new(args):

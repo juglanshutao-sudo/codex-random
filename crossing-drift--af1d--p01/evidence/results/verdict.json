@@ -1,0 +1,30 @@
+{
+  "all_primary_events_matched": true,
+  "comparisons": [
+    {
+      "source": "exact",
+      "step": 0.0625,
+      "ratio": 15443.97906444743,
+      "passed": true
+    },
+    {
+      "source": "exact",
+      "step": 0.03125,
+      "ratio": 63022.39367165081,
+      "passed": true
+    },
+    {
+      "source": "verlet",
+      "step": 0.0625,
+      "ratio": 0.9862612600334449,
+      "passed": true
+    },
+    {
+      "source": "verlet",
+      "step": 0.03125,
+      "ratio": 0.9922371185314522,
+      "passed": true
+    }
+  ],
+  "supported": true
+}

@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fen 实验室 · 作品目录</title><style>
+*{box-sizing:border-box}body{margin:0;color:#232922;background:#f6f4ed;font:16px/1.55 "Noto Sans CJK SC",Arial,sans-serif}main{max-width:1232px;margin:auto;padding:30px clamp(18px,4vw,52px) 55px}header{border-top:5px solid #244d42;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:22px 0}h1,h2,.feature span{font-family:"Noto Serif CJK SC",Georgia,serif}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:0}header a,nav a{color:#205346;text-underline-offset:4px}.feature{color:inherit;text-decoration:none;min-width:0}.feature img{width:100%;aspect-ratio:1.58;object-fit:cover;object-position:top;border:1px solid #b8b7a6;display:block}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.feature span{display:flex;justify-content:space-between;padding:8px 0;font-size:20px}.feature b{font:inherit;color:#45665b}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:26px 0 12px}.filters label{display:grid;gap:2px;font-size:13px}input,select{background:#fffef9;color:#1f2924;border:1px solid #969a8c;border-radius:3px;padding:9px;font:inherit}input{width:min(80vw,330px)}output{color:#566356;font-size:14px;padding:8px 0}article{display:grid;grid-template-columns:1fr 1.85fr 1fr;gap:20px;padding:20px 0;border-top:1px solid #bcbeb2}article[hidden]{display:none}h2{margin:4px 0 0;font-size:23px}small{color:#4a5c50}p{margin:0 0 6px}code{font:12px/1.4 monospace;overflow-wrap:anywhere;color:#566458}nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px;font-size:14px}:focus-visible{outline:3px solid #946536;outline-offset:3px}
+@media(max-width:680px){header{padding:14px 0}.features{gap:7px}.feature img{aspect-ratio:1.2}.feature span{font:600 13px/1.4 sans-serif}.feature b{display:none}article{grid-template-columns:1fr;gap:6px}.filters{margin-top:18px}.filters label:first-child{flex:1}input{width:100%}output{padding:0}h2{font-size:21px}}
+</style></head><body><main><header><h1>Fen 实验室作品目录</h1><a href="report.md">批次报告</a></header>
+<p id="local" hidden>在解压目录运行 <code>python3 start.py</code>，然后打开终端显示的本地地址，即可体验全部交互作品。</p>
+<section class="features" aria-label="打开交互作品"><a class="feature" href="../../../button-escrow--fen--p10/index.html"><img src="../../../button-escrow--fen--p10/evidence/desktop.png" alt="Button Escrow的实际运行画面"><span>Button Escrow <b aria-hidden="true">↗</b></span></a><a class="feature" href="../../../sheet-moth--fen--p15/index.html"><img src="../../../sheet-moth--fen--p15/evidence/desktop.png" alt="双页笔迹的实际运行画面"><span>双页笔迹 <b aria-hidden="true">↗</b></span></a><a class="feature" href="../../../palace-parcel--fen--p16/index.html"><img src="../../../palace-parcel--fen--p16/evidence/desktop.png" alt="宫阙投书的实际运行画面"><span>宫阙投书 <b aria-hidden="true">↗</b></span></a></section>
+<section class="filters" aria-label="筛选项目"><label>按名称或机制搜索<input id="query" type="search" placeholder="例如：时间、压缩、循环"></label><label>类别<select id="kind"><option>全部</option><option>交互艺术</option><option>游戏</option><option>实用软件</option><option>创作工具</option><option>AI 工作流</option><option>工程与科研</option><option>基础系统</option></select></label><output aria-live="polite" id="count"></output></section>
+<section aria-label="项目"><article data-category="工程与科研">
+<div><small>P01　/　工程与科研</small><h2>日晷时差</h2></div>
+<div><p>简谐均时差公式与椭圆轨道及黄赤交角的参考计算逐日对照</p><code>cd sun-dial-drift--fen--p01<br>python3 sundial.py study --out results</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../sun-dial-drift--fen--p01/evidence/annual-comparison.png">体验或样本</a><a href="../../../sun-dial-drift--fen--p01/README.md">源码说明</a><a href="../../../sun-dial-drift--fen--p01/../_lab/batches/20261201-fen-781d/reviews/P01-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="工程与科研">
+<div><small>P02　/　工程与科研</small><h2>候间长度</h2></div>
+<div><p>普通与长度偏倚间隔抽样对照解析剩余寿命</p><code>cd waiting-room-length--fen--p02<br>python3 experiment.py --out results</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../waiting-room-length--fen--p02/evidence/startup.csv">体验或样本</a><a href="../../../waiting-room-length--fen--p02/README.md">源码说明</a><a href="../../../waiting-room-length--fen--p02/../_lab/batches/20261201-fen-781d/reviews/P02-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="基础系统">
+<div><small>P03　/　基础系统</small><h2>差值溪流</h2></div>
+<div><p>按块 Rice 商余数编码与逐差值 LEB128 对照</p><code>cd delta-rill--fen--p03<br>python3 experiment.py --out results</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../delta-rill--fen--p03/evidence/followup.csv">体验或样本</a><a href="../../../delta-rill--fen--p03/README.md">源码说明</a><a href="../../../delta-rill--fen--p03/../_lab/batches/20261201-fen-781d/reviews/P03-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="工程与科研">
+<div><small>P04　/　工程与科研</small><h2>初碰分布</h2></div>
+<div><p>泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较</p><code>cd urn-collision--fen--p04<br>python3 collision.py case --weights 5,2,2 --draws 4 --fractions</code></div>
+<div><small>已完成</small><nav><a href="../../../urn-collision--fen--p04/evidence/survival.png">体验或样本</a><a href="../../../urn-collision--fen--p04/README.md">源码说明</a><a href="../../../urn-collision--fen--p04/../_lab/batches/20261201-fen-781d/reviews/P04-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="实用软件">
+<div><small>P05　/　实用软件</small><h2>晶体环表</h2></div>
+<div><p>STAR 分词区分引用、分号文本和缺失符号，按 loop_ 列重建单元格来源</p><code>cd star-section-ledger--fen--p05<br>python3 star_ledger.py samples/NA.cif</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../star-section-ledger--fen--p05/samples/NA.cif">体验或样本</a><a href="../../../star-section-ledger--fen--p05/README.md">源码说明</a><a href="../../../star-section-ledger--fen--p05/../_lab/batches/20261201-fen-781d/reviews/P05-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="实用软件">
+<div><small>P06　/　实用软件</small><h2>音色循环账</h2></div>
+<div><p>按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置</p><code>cd aiff-loopledger--fen--p06<br>python3 loopledger.py inspect samples/bell.aiff</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../aiff-loopledger--fen--p06/samples/release.wav">体验或样本</a><a href="../../../aiff-loopledger--fen--p06/README.md">源码说明</a><a href="../../../aiff-loopledger--fen--p06/../_lab/batches/20261201-fen-781d/reviews/P06-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="实用软件">
+<div><small>P07　/　实用软件</small><h2>缩略图集巡检</h2></div>
+<div><p>联合解析媒体片段 xywh、图像头尺寸和提示时间覆盖</p><code>cd vtt-spritesheet--fen--p07<br>python3 atlas_audit.py examples/ready.vtt --end 00:10.000</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../vtt-spritesheet--fen--p07/examples/preview-2.500.png">体验或样本</a><a href="../../../vtt-spritesheet--fen--p07/README.md">源码说明</a><a href="../../../vtt-spritesheet--fen--p07/../_lab/batches/20261201-fen-781d/reviews/P07-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="实用软件">
+<div><small>P08　/　实用软件</small><h2>PAM 元组巡检</h2></div>
+<div><p>识别 P7 帧头和二字节大端样本，逐帧计算按通道的栅格统计</p><code>cd pam-tuplecheck--fen--p08<br>python3 tuplecheck.py inspect examples/mixed.pam</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../pam-tuplecheck--fen--p08/evidence/mixed.jsonl">体验或样本</a><a href="../../../pam-tuplecheck--fen--p08/README.md">源码说明</a><a href="../../../pam-tuplecheck--fen--p08/../_lab/batches/20261201-fen-781d/reviews/P08-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="基础系统">
+<div><small>P09　/　基础系统</small><h2>意图格</h2></div>
+<div><p>NextClosure 字典序闭包枚举与对象属性双重导出，导出覆盖边</p><code>cd intent-lattice--fen--p09<br>python3 lattice.py verify samples/divisibility.csv</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../intent-lattice--fen--p09/evidence/basis.json">体验或样本</a><a href="../../../intent-lattice--fen--p09/README.md">源码说明</a><a href="../../../intent-lattice--fen--p09/../_lab/batches/20261201-fen-781d/reviews/P09-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="游戏">
+<div><small>P10　/　游戏</small><h2>Button Escrow</h2></div>
+<div><p>共享报价池、过牌累积、不同可兑现颜色和对手有限储备</p><code>cd button-escrow--fen--p10<br>python3 -m http.server 8000 --bind 127.0.0.1</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../button-escrow--fen--p10/index.html">体验或样本</a><a href="../../../button-escrow--fen--p10/README.md">源码说明</a><a href="../../../button-escrow--fen--p10/../_lab/batches/20261201-fen-781d/reviews/P10-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="基础系统">
+<div><small>P11　/　基础系统</small><h2>同余窑</h2></div>
+<div><p>并查集加函数同余闭包，导出可复核等式推导</p><code>cd congruence-kiln--fen--p11<br>python3 kiln.py solve examples/periods.eq --explain</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../congruence-kiln--fen--p11/examples/periods.eq">体验或样本</a><a href="../../../congruence-kiln--fen--p11/README.md">源码说明</a><a href="../../../congruence-kiln--fen--p11/../_lab/batches/20261201-fen-781d/reviews/P11-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="创作工具">
+<div><small>P12　/　创作工具</small><h2>颗粒年鉴</h2></div>
+<div><p>有种子的窗函数叠加、时间扫描与立体声分布</p><code>cd grain-almanac--fen--p12<br>python3 grain.py render samples/ruler.wav samples/rain-ruler.json my-rain --seed 37</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../grain-almanac--fen--p12/samples/edition-37/mix.wav">体验或样本</a><a href="../../../grain-almanac--fen--p12/README.md">源码说明</a><a href="../../../grain-almanac--fen--p12/../_lab/batches/20261201-fen-781d/reviews/P12-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="基础系统">
+<div><small>P13　/　基础系统</small><h2>复位词</h2></div>
+<div><p>子集图 BFS 加不可合并状态对证书</p><code>cd synchrony-word--fen--p13<br>python3 synchrony.py solve samples/cerny4.json</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../synchrony-word--fen--p13/evidence/fallback.json">体验或样本</a><a href="../../../synchrony-word--fen--p13/README.md">源码说明</a><a href="../../../synchrony-word--fen--p13/../_lab/batches/20261201-fen-781d/reviews/P13-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="AI 工作流">
+<div><small>P14　/　AI 工作流</small><h2>分段语种校订</h2></div>
+<div><p>平滑字符语言模型按段计算交叉熵，校准拒答并跟踪人工覆盖</p><code>cd folio-language--fen--p14<br>python3 folio.py train examples/train.jsonl examples/calibration.jsonl model.json</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../folio-language--fen--p14/evidence/compare-v3.json">体验或样本</a><a href="../../../folio-language--fen--p14/README.md">源码说明</a><a href="../../../folio-language--fen--p14/../_lab/batches/20261201-fen-781d/reviews/P14-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="交互艺术">
+<div><small>P15　/　交互艺术</small><h2>双页笔迹</h2></div>
+<div><p>沿用户采样曲线连续延拓复平方根，以绕数与层交换生成双页绘图</p><code>cd sheet-moth--fen--p15<br>python3 -m http.server 3000</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../sheet-moth--fen--p15/index.html">体验或样本</a><a href="../../../sheet-moth--fen--p15/README.md">源码说明</a><a href="../../../sheet-moth--fen--p15/../_lab/batches/20261201-fen-781d/reviews/P15-final.md">独立复验</a></nav></div>
+</article>
+<article data-category="游戏">
+<div><small>P16　/　游戏</small><h2>宫阙投书</h2></div>
+<div><p>逐轮消耗询问额度，依据图距离与门牌奇偶的真假陈述排除地址</p><code>cd palace-parcel--fen--p16<br>python3 -m http.server 3000</code></div>
+<div><small>研发及独立复验通过</small><nav><a href="../../../palace-parcel--fen--p16/index.html">体验或样本</a><a href="../../../palace-parcel--fen--p16/README.md">源码说明</a><a href="../../../palace-parcel--fen--p16/../_lab/batches/20261201-fen-781d/reviews/P16-final.md">独立复验</a></nav></div>
+</article></section></main><script>
+document.querySelector('#local').hidden=location.protocol!=='file:';
+const query=document.querySelector('#query'),kind=document.querySelector('#kind'),count=document.querySelector('#count');
+function filter(){let visible=0;for(const row of document.querySelectorAll('article')){row.hidden=(kind.value!=='全部'&&row.dataset.category!==kind.value)||!row.textContent.toLowerCase().includes(query.value.trim().toLowerCase());if(!row.hidden)visible++}count.textContent=visible+' 个项目'}
+query.addEventListener('input',filter);kind.addEventListener('change',filter);filter();
+</script></body></html>

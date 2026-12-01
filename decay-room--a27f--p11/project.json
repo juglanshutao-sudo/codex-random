@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261201-a27f6d49",
+  "slot": "P11",
+  "project_id": "20261201-a27f6d49-P11",
+  "title": "Decay Room · 宽带脉冲响应衰减分析",
+  "category": "F",
+  "purpose": "声学学习者从脉冲响应比较不同衰减时段",
+  "owner": "/root/p11",
+  "path": "decay-room--a27f--p11",
+  "core_mechanism": "向后积分逐频或全带声能并按EDT、T20、T30区间拟合，报告噪底与拟合限制",
+  "version": "11549167759de7651167649ff8020d3b8ec7aab4",
+  "status": "独立复核通过",
+  "run": "python decay.py examples/noisy.wav",
+  "demo": "evidence/noisy.png",
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md"
+  ],
+  "review_status": "独立复核通过"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P12",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P12",
+  "category": "G",
+  "owner": "/root/p12",
+  "project_path": "overlap-court--4326--p12",
+  "purpose": "形式系统学习者",
+  "main_user_action": "给有长度下降保证的有限字符串改写规则，检查所有临界重叠是否汇合",
+  "core_mechanism": "计算重叠与包含双方一步分叉，用有限后继搜索求公共后代或不可汇合证据",
+  "title": "改写歧路",
+  "keywords": [
+    "临界对",
+    "重写",
+    "正规形",
+    "证书"
+  ],
+  "run": "python3 court.py verify fixtures/diamond.json evidence/diamond.proof.json",
+  "demand_evidence": "https://project-coco.uibk.ac.at/2019/categories/srs.php",
+  "demo": "evidence/diamond.txt",
+  "version": "V3",
+  "exploration": false,
+  "verified_code": "9fedff994926a452534d42a3e49074c7ffc986de",
+  "evidence": [
+    "evidence/diamond.proof.json",
+    "evidence/self.proof.json",
+    "ITERATIONS.md"
+  ],
+  "independent_reviews": [
+    {
+      "role": "review",
+      "reviewer": "/root/p14",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P12-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p14",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P12-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P12-final.md",
+  "status": "独立复验通过"
+}

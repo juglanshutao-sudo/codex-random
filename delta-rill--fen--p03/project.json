@@ -9,10 +9,45 @@
   "purpose": "数据压缩研究者",
   "core_mechanism": "按块 Rice 商余数编码与逐差值 LEB128 对照",
   "inputs_outputs": "时间戳 → 可逆码流和配对统计",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "0c6b7d8",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "reviewed_candidate": "7c74a649cfc06cfc94a0e74638ef9aa41445404f",
   "run": "python3 experiment.py --out results",
-  "demo": "evidence/summary.csv",
-  "exploratory": true
+  "demo": "evidence/followup.csv",
+  "exploratory": true,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P03-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p07",
+      "/root/p05",
+      "/root/p08",
+      "/root/p02"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "DERIVATION.md": "afa80e5007730d3d032ab7b5f61386082d0ef1df3680fac92baf282570449262",
+      "FORMAT.md": "d8c78742b79eca36dd30c18f6111742c27ff26ed45076a04f146bdff8d84f842",
+      "PROTOCOL.md": "ba0f1266c5b0d571cf0efd9521c465223d102db68c675093838c04f046b6bbcf",
+      "STAGES.md": "8896d3bc9d495e01e54fbf7a6f8f2acdc836965eda7023bcd897fced98ce2f06",
+      "data/usgs-20240101.csv": "650321aac516ec394e04b795e6ba93c833fa89fa2fdfc363ba356f1503e4b61e",
+      "evidence/followup.csv": "676f126493277af8daaa3248624cfc0ddcd96c3e602290f1a503540fccfeded9",
+      "evidence/runs.csv": "a8855593b108c7b69cfa063cfac5b2e202aa65fc570624189b5e05f4205f4c68",
+      "evidence/summary.csv": "4d43c1c988fc287daa664d25b1a3b79cb92e2e8bf2df9aeac5d243290dbc49aa",
+      "evidence/v0.txt": "46fdfdf3ff1955ecc40539fa6936c302dc2c77ee3c4f72f0660f19ef23454c2e",
+      "evidence/v0_oracle.py": "a8b09132090c6e893cf636c5ccad5095e192fb3c5f68203708442bdeee009d9e",
+      "example.txt": "c2b90e8cfec0953d5c8c76d975ad2e2d27e4876cd97e98905db5236a0287edb6",
+      "experiment.py": "7cd835fea8c9cd3f21fec0b67cd5a7ad04668c9b839b387d6d395d634bc63f7d",
+      "followup.py": "d8786d2866d86babf40746372a8505bcdbc3fd31b3769f91cfc747c37f1c687a",
+      "rill.py": "e5a007815807da049c27437e1d063bbc5f35e1ed9882847f58af5f076138d378",
+      "test_followup.py": "d25ba5584b5660c4211ce79d0d3159fd9c38a18a46fb7c2ed64ea196d8e3443f",
+      "test_rill.py": "e3269a2b7d2f1e7e3dc2c0948554f19c6a2e74f5346ae3be2a7c7de0eb9d0b47"
+    }
+  }
 }

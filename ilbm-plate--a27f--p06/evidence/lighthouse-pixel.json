@@ -1,0 +1,85 @@
+{
+  "x": 52,
+  "y": 13,
+  "index": 4,
+  "rgb": [
+    241,
+    189,
+    119
+  ],
+  "opaque": true,
+  "opacity_source": "mask plane",
+  "transparent_index": null,
+  "palette_byte_offset": 60,
+  "planes": [
+    {
+      "plane": 0,
+      "role": "color",
+      "plane_row_span": [
+        628,
+        641
+      ],
+      "kind": "literal",
+      "packet_span": [
+        628,
+        641
+      ],
+      "source_byte_offset": 635,
+      "source_byte": 128,
+      "bit_number": 3,
+      "bit": 0
+    },
+    {
+      "plane": 1,
+      "role": "color",
+      "plane_row_span": [
+        641,
+        643
+      ],
+      "kind": "repeat",
+      "packet_span": [
+        641,
+        643
+      ],
+      "source_byte_offset": 642,
+      "source_byte": 0,
+      "bit_number": 3,
+      "bit": 0
+    },
+    {
+      "plane": 2,
+      "role": "color",
+      "plane_row_span": [
+        643,
+        656
+      ],
+      "kind": "literal",
+      "packet_span": [
+        643,
+        656
+      ],
+      "source_byte_offset": 650,
+      "source_byte": 127,
+      "bit_number": 3,
+      "bit": 1
+    },
+    {
+      "plane": 3,
+      "role": "opaque",
+      "plane_row_span": [
+        656,
+        669
+      ],
+      "kind": "literal",
+      "packet_span": [
+        656,
+        669
+      ],
+      "source_byte_offset": 663,
+      "source_byte": 255,
+      "bit_number": 3,
+      "bit": 1
+    }
+  ],
+  "source_sha256": "e95051f7eb98a8fb20e0ddcfeba03062f4dda9fd47abf498152f1946877cb879"
+}

@@ -27,3 +27,22 @@ class RasterOracle(unittest.TestCase):
                             mapped = view.crop((u, v, u+w, v+h)).get_flattened_data()
                             self.assertEqual(set(source), set(mapped))
                             self.assertEqual(f.reverse().box(got), [x1,y1,x2-x1,y2-y1])
+
+
+class GeometryIdentity(unittest.TestCase):
+    def test_view_refuses_changed_orientation_with_same_size(self):
+        import copy
+        import json
+        from pathlib import Path
+        from exif_frames import convert, read_manifest
+        root = Path(__file__).parent / "examples"
+        raw = json.loads((root / "raw.json").read_text())
+        table = read_manifest(json.loads((root / "frames.json").read_text()))
+        view = convert(copy.deepcopy(raw), table, "raw")
+        changed = {**table, "card-6.jpg": Frame(32,20,8)}
+        with self.assertRaisesRegex(ValueError, "fingerprint mismatch"):
+            convert(copy.deepcopy(view), changed, "display")
+        reordered = {"unused": Frame(1,1,1), **dict(reversed(list(table.items())))}
+        restored = convert(copy.deepcopy(view), reordered, "display")
+        del restored["exif_frames"]
+        self.assertEqual(restored, raw)

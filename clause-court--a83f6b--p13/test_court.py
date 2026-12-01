@@ -110,6 +110,29 @@ class ClauseCourt(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "repeated"):
             check(f, cert)
 
+    def test_rejects_ambiguous_file_certificates(self):
+        cases = [
+            ("repair", {"core": [1], "witnesses": []}),
+            ("chain", {"model": [True] * 4}),
+            ("repair", {"checked": True}),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "forged.json"
+            for example, addition in cases:
+                cert = json.loads((EXAMPLES / f"{example}.json").read_text())
+                cert.update(addition)
+                path.write_text(json.dumps(cert))
+                checked = cli("verify", EXAMPLES / f"{example}.cnf", path)
+                with self.subTest(example=example, addition=addition):
+                    self.assertEqual(checked.returncode, 2)
+                    self.assertIn("unexpected certificate field", checked.stderr)
+            cert = json.loads((EXAMPLES / "chain.json").read_text())
+            cert["witnesses"][0]["checked"] = True
+            path.write_text(json.dumps(cert))
+            checked = cli("verify", EXAMPLES / "chain.cnf", path)
+            self.assertEqual(checked.returncode, 2)
+            self.assertIn("unexpected witness field", checked.stderr)
+
     def test_forged_mus_with_plausible_witnesses(self):
         result = cli("verify", EXAMPLES / "forgery.cnf", EXAMPLES / "forgery.json")
         self.assertEqual(result.returncode, 2)

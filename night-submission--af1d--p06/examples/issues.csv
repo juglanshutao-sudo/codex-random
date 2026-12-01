@@ -1,0 +1,12 @@
+#TYPE=Extended
+#OBSCODE=TST01
+#SOFTWARE=Night Submission example 1
+#DELIM=comma
+#DATE=JD
+#OBSTYPE=CCD
+# Fictional observations containing intentional errors.
+SS CYG,2460463.601,11,0.02,V,NO,STD,115,na,na,na,na,na,X123TEST,na
+U GEM,2460463.613,<15.5,na,UVV,NO,DIF,na,na,na,na,na,na,X123TEST,na
+SS CYG,2460463.629,11.2,0.02,V,YES,STD,ENSEMBLE,12.2,na,na,na,na,X123TEST,na
+U GEM,2460463.644,13.4,0.03,V,NO,STD,115,na,na,na,na,na,X123TEST,"clouds, then clear"
+#DELIM=|

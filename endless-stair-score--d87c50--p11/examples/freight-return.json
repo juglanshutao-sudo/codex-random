@@ -1,0 +1,11 @@
+{
+  "title": "The Third Landing / Freight Return",
+  "sample_rate": 32000,
+  "initial": {"center_hz": 230, "span_oct": 2.25, "reed": 0.06, "stereo": 0, "level": 0.22},
+  "sections": [
+    {"name": "Brass steps", "seconds": 3.5, "travel_oct": 1.8, "motion": "push", "center_hz": 610, "span_oct": 3.15, "reed": 0.82, "stereo": 0.96, "level": 0.91},
+    {"name": "Exit light", "seconds": 0.6, "travel_oct": 0, "center_hz": 480, "reed": 0.15, "stereo": 0.55, "level": 0.65},
+    {"name": "Counterweight", "seconds": 4.1, "travel_oct": -2.35, "motion": "brake", "center_hz": 176, "span_oct": 2.0, "reed": 0.02, "stereo": 0, "level": 0.16},
+    {"name": "Parked", "seconds": 1.05, "travel_oct": 0}
+  ]
+}

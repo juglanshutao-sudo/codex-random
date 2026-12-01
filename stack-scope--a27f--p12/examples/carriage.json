@@ -1,0 +1,12 @@
+{
+  "name": "滑动展示托架的轴向间隙",
+  "unit": "mm",
+  "offset": 0,
+  "acceptance": [0.10, 0.32],
+  "components": [
+    {"name": "槽宽", "nominal": 24.00, "minus": -0.08, "plus": 0.12, "coefficient": 1, "distribution": "uniform"},
+    {"name": "滑块", "nominal": 20.00, "minus": -0.04, "plus": 0.06, "coefficient": -1, "distribution": "triangular", "mode_deviation": 0.02},
+    {"name": "左衬片", "nominal": 1.90, "minus": -0.03, "plus": 0.05, "coefficient": -1, "distribution": "uniform"},
+    {"name": "右衬片", "nominal": 1.90, "minus": -0.03, "plus": 0.05, "coefficient": -1, "distribution": "uniform"}
+  ]
+}

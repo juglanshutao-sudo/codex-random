@@ -1,0 +1,36 @@
+{
+  "format": "overlap-court-proof/1",
+  "rules_sha256": "5c0d38791a0fd2aca5b55e0eba909f5a4b2cac3674a3c612691ebbce0c0dbcf2",
+  "claim": "confluent",
+  "diagrams": [
+    {
+      "source": "abc",
+      "paths": [
+        [
+          {
+            "rule": "ab",
+            "at": 0,
+            "to": "pc"
+          },
+          {
+            "rule": "pc",
+            "at": 0,
+            "to": "x"
+          }
+        ],
+        [
+          {
+            "rule": "bc",
+            "at": 1,
+            "to": "aq"
+          },
+          {
+            "rule": "aq",
+            "at": 0,
+            "to": "x"
+          }
+        ]
+      ]
+    }
+  ]
+}

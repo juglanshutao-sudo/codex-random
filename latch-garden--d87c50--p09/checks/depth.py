@@ -44,6 +44,8 @@ if __name__ == '__main__':
         necessary = [c for c in families if solve([r.replace(c,'.') for r in rows])[0] is None]
         once = minimum_plate_visits(rows, once=True)
         report = dict(chamber=chamber['name'], minimum_plate_entries=minimum_plate_visits(rows), necessary_families=necessary, possible_without_repeat=once is not None)
+        assert chamber['shortestWalk'] == len(solve(rows)[0]), report
+        assert chamber['fewestFlips'] == report['minimum_plate_entries'], report
         assert necessary == families, report
         assert (once is None) == (i >= 3), report
         reports.append(report)

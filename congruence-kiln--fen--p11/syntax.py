@@ -61,6 +61,13 @@ class Problem:
         return names
 
 
+def tokenize(text):
+    tokens = TOKEN.findall(text)
+    if ''.join(tokens) != text:
+        raise ValueError("invalid character")
+    return [t for t in tokens if not t.isspace()]
+
+
 def parse(text):
     p = Problem()
     for number, raw in enumerate(text.splitlines(), 1):
@@ -71,10 +78,7 @@ def parse(text):
         if dest is p.queries:
             line = line[1:]
         try:
-            tokens = TOKEN.findall(line)
-            if ''.join(tokens) != line:
-                raise ValueError("invalid character")
-            tokens = [t for t in tokens if not t.isspace()]
+            tokens = tokenize(line)
             if tokens.count('=') != 1:
                 raise ValueError("expected one equality")
             pos = tokens.index('=')
