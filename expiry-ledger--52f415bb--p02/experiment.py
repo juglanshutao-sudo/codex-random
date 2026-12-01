@@ -18,20 +18,26 @@ def write_csv(path, rows):
         w.writerows(rows)
 
 
+def currency_tolerance(*amounts):
+    """Compare computed costs in representable units of the chosen currency."""
+    return 64 * abs(np.spacing(max(abs(float(x)) for x in amounts)))
+
+
 def fit(model, grid=None, values=None):
     if grid is None:
         grid, values = model.tune()
     weights = model.s.weights()
     optimal, rules = model.solve()
     ledger = model.evaluate(rules)
-    if abs(ledger @ weights - optimal) > 1e-7:
+    if abs(ledger @ weights - optimal) > currency_tolerance(ledger @ weights, optimal):
         raise ArithmeticError("Bellman and forward ledgers disagree")
     results = {"optimal": (None, rules, ledger)}
     for corrected, name in [(False, "base"), (True, "adjusted")]:
         costs = values[corrected] @ weights
         # Among numerical ties, select smallest low target then smallest high target.
-        k = np.flatnonzero(costs <= costs.min() + 1e-10)[0]
-        if costs[k] < optimal - 1e-7:
+        minimum = costs.min()
+        k = np.flatnonzero(costs <= minimum + currency_tolerance(minimum))[0]
+        if costs[k] < optimal - currency_tolerance(costs[k],optimal):
             raise ArithmeticError("heuristic below Bellman optimum")
         targets = grid[k].tolist()
         action = model.targets(*targets, corrected)
@@ -111,7 +117,7 @@ def stress(model, policies):
             paths = {n: trace(model, rules, regimes, demand) for n, (_,rules,_) in policies.items()}
             costs = {n: sum(row["day_cost"] for row in p) for n,p in paths.items()}
             gap = costs["adjusted"] - costs["optimal"]
-            if gap > best_gap + 1e-9:
+            if not selected or gap > best_gap + currency_tolerance(gap,best_gap):
                 best_gap = gap
                 selected = [dict(start_day=first+1, span=length, excess=gap, policy=n, **r)
                             for n, p in paths.items() for r in p]
@@ -183,8 +189,8 @@ def run_batch(dst, n):
             info = dict(life=life,persistence=p,expiry=waste,liquidation=close)
             cost = {k: v[2] @ s.weights() for k,v in policies.items()}
             gap = cost["base"]-cost["optimal"]
-            fraction = (cost["base"]-cost["adjusted"])/gap if gap > 1e-10 else 0.0
-            meaningful = gap >= 0.001 * cost["optimal"] and gap > 1e-10
+            fraction = (cost["base"]-cost["adjusted"])/gap if gap > currency_tolerance(cost["base"], cost["optimal"]) else 0.0
+            meaningful = gap >= 0.001 * cost["optimal"] and gap > currency_tolerance(cost["base"],cost["optimal"])
             summaries.append(dict(**info, **cost, gap=gap, fraction_closed=fraction,
                                   material=meaningful, supports=bool(meaningful and fraction>=0.5)))
             for name, (target, _, m) in policies.items():
@@ -199,7 +205,7 @@ def run_batch(dst, n):
         write_csv(dst/(name+".csv"),data)
     plot(summaries,dst/"cost-gaps.png")
     primary = [r for r in summaries if not r["liquidation"]]
-    zscores = [abs(r["mean"]-r["exact"])/r["se"] for r in checks if r["se"]>1e-12]
+    zscores = [abs(r["mean"]-r["exact"])/r["se"] for r in checks if r["se"]>0]
     print(json.dumps({"primary_support":sum(r["supports"] for r in primary),"primary_n":len(primary),
           "liquidation_support":sum(r["supports"] for r in summaries if r["liquidation"]),
           "simulation_max_abs_z":float(max(zscores)),"paths_per_condition":n},indent=2))
