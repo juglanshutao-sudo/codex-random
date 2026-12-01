@@ -1,0 +1,30 @@
+{
+  "arrivals_us": [
+    0,
+    30,
+    60,
+    90
+  ],
+  "setup_us": 100,
+  "per_record_us": 10,
+  "count4": {
+    "flushes": 1,
+    "latencies_us": [
+      230,
+      200,
+      170,
+      140
+    ],
+    "worst_us": 230
+  },
+  "deadline60_count4": {
+    "flushes": 2,
+    "latencies_us": [
+      190,
+      160,
+      130,
+      210
+    ],
+    "worst_us": 210
+  }
+}
