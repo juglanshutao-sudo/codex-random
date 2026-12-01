@@ -1,0 +1,12 @@
+{
+  "format": "table-reed/1",
+  "name": "Speaking reed",
+  "size": 512,
+  "keys": [
+    {"at": 0,     "name": "Breath", "partials": [[1,0.43,0],[3,0.05,5]]},
+    {"at": 0.25,  "name": "Pressure", "partials": [[1,0.44,8],[3,0.08,-6]]},
+    {"at": 0.375, "name": "Reed breaks", "partials": [[1,0.26,15],[2,0.17,-70],[3,0.24,70],[5,0.21,75],[7,0.14,110],[9,0.14,-45],[12,0.09,45],[16,0.08,-50]]},
+    {"at": 0.5,   "name": "Reed settles", "partials": [[1,0.43,11],[3,0.06,22]]},
+    {"at": 1,     "name": "Open throat", "partials": [[1,0.37,0],[2,0.14,45],[4,0.08,75]]}
+  ]
+}

@@ -7,20 +7,42 @@
   "name": "Table Reed",
   "category": "D",
   "owner": "/root/p12",
-  "description": "Design a wavetable in harmonic amplitude and phase, export cue-marked and individual WAV cycles, reopen them and audition pitch-limited scans.",
-  "mechanism": "Complex spectral interpolation, common-gain PCM24 export, spectral recovery and a continuous oscillator with playback-pitch harmonic pruning.",
-  "keywords": ["wavetable", "sound design", "audio DSP", "harmonics", "CLI"],
+  "description": "Design periodic oscillator timbres, convert odd-length single cycles to synth slots, preserve authored morph stops within a frame budget and audition the exported PCM.",
+  "mechanism": "Complex spectral interpolation, periodic spectral resizing with discarded RMS, maximum-RMS grid selection, cue-marked PCM24 and pitch-pruned oscillator scanning.",
+  "keywords": [
+    "wavetable",
+    "sound design",
+    "audio DSP",
+    "harmonics",
+    "CLI"
+  ],
   "entrypoint": "table_reed.py",
   "demo": "examples/estuary-scan.wav",
   "preview": "evidence/estuary.png",
-  "version": "V1",
-  "status": "independent_review_pending",
+  "version": "V3",
+  "status": "final_retest_pending",
   "assurance": {
     "exploratory": false,
     "demand_counted": true,
     "demand_source": "https://forum.vital.audio/t/import-single-cycle-waveforms/17631",
-    "decision": "pending",
-    "reviewers": [],
-    "verification": ["evidence/v0.json", "evidence/v1-tests.txt", "evidence/v1-measurements.json", "evidence/playback.txt"]
-  }
+    "decision": "final_retest_pending",
+    "reviewers": [
+      {
+        "agent": "/root/systems_review",
+        "role": "acceptance",
+        "report": "reviews/acceptance.md"
+      }
+    ],
+    "verification": [
+      "evidence/v0.json",
+      "evidence/v1-tests.txt",
+      "evidence/v1-measurements.json",
+      "evidence/playback.txt",
+      "evidence/v2-resize.json",
+      "evidence/v3-comparison.json",
+      "evidence/v3-tests.txt",
+      "evidence/v3-playback.txt"
+    ]
+  },
+  "review": "reviews/acceptance.md"
 }
