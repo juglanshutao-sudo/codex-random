@@ -154,6 +154,6 @@ class Zone:
         hi = local // US + OFFSET_BOUND
         points = [lo, *self.times[bisect_right(self.times, lo):bisect_right(self.times, hi)]]
         unknown = any(self.source(s)[1] == "unspecified" for s in points)
-        if self.tail and "-00" in self.footer and self.source(hi)[1] == "footer":
+        if self.tail and "<-00>" in self.footer and self.source(hi)[1] == "footer":
             unknown = True
         return candidates, unknown

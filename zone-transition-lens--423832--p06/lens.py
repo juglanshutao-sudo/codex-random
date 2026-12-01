@@ -6,7 +6,9 @@ import json
 import sys
 from contextlib import nullcontext
 
-from tzif import Zone, civil_us, load_bytes, stamp
+from tzif import OFFSET_BOUND, US, Zone, civil_us, load_bytes, stamp
+
+COUNT_LIMIT = 1_000_000_000
 
 def read_log(stream):
     reader = csv.reader(stream, strict=True)
@@ -45,13 +47,40 @@ def solve(zone, rows, order):
     # is exactly the candidates in at least one complete chronology.
     reachable = []
     first_failure = None
+    prior_earliest = None
     previous = []
+    counts = []
+    uncertain_rows = set(unknown)
     for i, column in enumerate(columns):
         current = [c for c in column if not i or previous and precedes(previous[0].utc, c.utc)]
         reachable.append(current)
-        if not current and first_failure is None:
-            first_failure = i
-        previous = current
+        # A coverage hole can enlarge this row's candidate set. Relax it to
+        # all admissible offsets; failure even under relaxation proves none.
+        if first_failure is None:
+            if i + 1 in uncertain_rows:
+                local = rows[i][2]
+                low, high = local - OFFSET_BOUND*US, local + OFFSET_BOUND*US
+                earliest = low if prior_earliest is None else max(low, prior_earliest + increasing)
+                if earliest > high:
+                    earliest = None
+            else:
+                earliest = next((c.utc for c in column if prior_earliest is None
+                                 or precedes(prior_earliest, c.utc)), None)
+            if earliest is None:
+                first_failure = i
+            else:
+                prior_earliest = earliest
+
+        # Sum predecessor path counts in UTC order, saturating one beyond
+        # the reporting limit to keep long ambiguous logs inexpensive.
+        new_counts = []
+        pos = total = 0
+        for candidate in current:
+            while pos < len(previous) and precedes(previous[pos].utc, candidate.utc):
+                total = min(COUNT_LIMIT + 1, total + counts[pos])
+                pos += 1
+            new_counts.append(total if i else 1)
+        previous, counts = current, new_counts
 
     viable = [set() for _ in columns]
     if previous:
@@ -61,16 +90,26 @@ def solve(zone, rows, order):
             viable[i] = {c for c in reachable[i] if precedes(c.utc, upper)}
 
     forks = [i+1 for i, v in enumerate(viable) if len(v) > 1]
-    status = "unknown-coverage" if unknown else ("none" if not previous else "multiple" if forks else "unique")
+    if first_failure is not None:
+        status = "none"
+    elif unknown:
+        status = "unknown-coverage"
+    else:
+        status = "multiple" if forks else "unique"
+    path_count = min(sum(counts), COUNT_LIMIT + 1)
+    if status == "none":
+        path_count = 0
     out = []
     for i, ((event, local, _), column) in enumerate(zip(rows, columns)):
         out.append({"row": i+1, "event": event, "local": local,
                     "candidates": [{"utc": stamp(c.utc), "offset_seconds": c.offset,
                                     "abbr": c.name, "source": c.source,
-                                    "viable": (None if unknown else c in viable[i])} for c in column]})
+                                    "viable": (None if status == "unknown-coverage" else c in viable[i])} for c in column]})
     result = {"zone": zone.label, "file_sha256": zone.sha256, "tzif_version": zone.version,
               "explicit_transitions": len(zone.times), "posix_footer": zone.footer,
               "order": order, "status": status, "uncertain_rows": unknown,
+              "paths": (None if status == "unknown-coverage" else
+                        {"count": path_count, "exact": path_count <= COUNT_LIMIT}),
               "fork_rows": [] if unknown else forks, "events": out, "witnesses": []}
     if status in {"unique", "multiple"}:
         # The componentwise minimum and maximum viable paths are admissible:
@@ -79,7 +118,7 @@ def solve(zone, rows, order):
             result["witnesses"].append({"name": name, "utc": [stamp(choose(c.utc for c in v)) for v in viable]})
     if status == "none":
         i = first_failure
-        result["conflict"] = {"row": i+1, "cause": "gap" if not columns[i] else "order",
+        result["conflict"] = {"row": i+1, "cause": "gap" if not columns[i] and i+1 not in uncertain_rows else "order",
                               "prior_reachable": [stamp(c.utc) for c in reachable[i-1]] if i else []}
     return result
 
@@ -87,6 +126,10 @@ def print_report(report):
     print(f"{report['status'].upper()}  |  {len(report['events'])} events  |  {report['order']}")
     print(f"Zone {report['zone']!r}  |  TZif v{report['tzif_version']}  |  {report['explicit_transitions']} explicit transitions")
     print(f"Rule after table: {report['posix_footer']!r}")
+    if report["paths"] is not None:
+        paths = report["paths"]
+        prefix = "" if paths["exact"] else "at least "
+        print(f"Admissible chronologies: {prefix}{paths['count']}")
     for e in report["events"]:
         options = []
         for c in e["candidates"]:
