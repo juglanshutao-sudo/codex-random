@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-bcb7c28963",
+  "project_id": "20261202-bcb7c28963-P03",
+  "slot": "P03",
+  "project_path": "wall-inverse--bcb7c28963--p03",
+  "category": "F",
+  "core_mechanism": "复传递矩阵生成观测并比较单频和双频参数残差面上的等效解集与误差",
+  "inputs_outputs": "周期激励与模拟观测→反演区间、等效参数对与反例",
+  "owner": "/root/p03",
+  "main_user_action": "以一组和两组激励频率推断被动围护结构的材料参数并检查可辨识性",
+  "claim_event_id": "009c109719da4b3da879ff3ea9c1087c",
+  "title": "Thermal Ridge Atlas · 热响应反演",
+  "run": "python3 -B experiment.py --out reproduced",
+  "demo": "README.md",
+  "status": "审查中",
+  "version": "V1",
+  "code_revision": "73eb2002a5f797a46a9af6fc0f800d40b8563b82",
+  "exploratory": true,
+  "demand_evidence": "",
+  "reviewers": []
+}
