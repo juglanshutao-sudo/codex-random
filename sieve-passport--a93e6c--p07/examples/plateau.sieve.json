@@ -1,0 +1,134 @@
+{
+  "format": "sieve-passport/1",
+  "input": {
+    "name": "平段与量程 · 构造对照",
+    "initial_g": 100,
+    "tolerance_pct": 0.5,
+    "pan_g": 20,
+    "target_pct": 50,
+    "sieves": [
+      {
+        "mm": 4,
+        "retained_g": 20
+      },
+      {
+        "mm": 2,
+        "retained_g": 30
+      },
+      {
+        "mm": 1,
+        "retained_g": 0
+      },
+      {
+        "mm": 0.5,
+        "retained_g": 30
+      }
+    ]
+  },
+  "result": {
+    "basis": "recovered_mass",
+    "initial_g": 100,
+    "recovered_g": 100,
+    "pan_g": 20,
+    "delta_g": 0,
+    "delta_pct": 0,
+    "tolerance_pct": 0.5,
+    "status": "within_tolerance",
+    "rows": [
+      {
+        "mm": 4,
+        "retained_g": 20,
+        "cumulative_retained_g": 20,
+        "passing_pct": 80
+      },
+      {
+        "mm": 2,
+        "retained_g": 30,
+        "cumulative_retained_g": 50,
+        "passing_pct": 50
+      },
+      {
+        "mm": 1,
+        "retained_g": 0,
+        "cumulative_retained_g": 50,
+        "passing_pct": 50
+      },
+      {
+        "mm": 0.5,
+        "retained_g": 30,
+        "cumulative_retained_g": 80,
+        "passing_pct": 20
+      }
+    ],
+    "percentiles": [
+      {
+        "percent": 10,
+        "kind": "below",
+        "upper_mm": 0.5,
+        "points": [
+          {
+            "mm": 0.5,
+            "passing_pct": 20
+          }
+        ]
+      },
+      {
+        "percent": 30,
+        "kind": "interpolated",
+        "mm": 0.6299605249474366,
+        "points": [
+          {
+            "mm": 0.5,
+            "passing_pct": 20
+          },
+          {
+            "mm": 1,
+            "passing_pct": 50
+          }
+        ]
+      },
+      {
+        "percent": 50,
+        "kind": "plateau",
+        "lower_mm": 1,
+        "upper_mm": 2,
+        "points": [
+          {
+            "mm": 1,
+            "passing_pct": 50
+          },
+          {
+            "mm": 2,
+            "passing_pct": 50
+          }
+        ]
+      },
+      {
+        "percent": 60,
+        "kind": "interpolated",
+        "mm": 2.519842099789746,
+        "points": [
+          {
+            "mm": 2,
+            "passing_pct": 50
+          },
+          {
+            "mm": 4,
+            "passing_pct": 80
+          }
+        ]
+      },
+      {
+        "percent": 90,
+        "kind": "above",
+        "lower_mm": 4,
+        "points": [
+          {
+            "mm": 4,
+            "passing_pct": 80
+          }
+        ]
+      }
+    ]
+  }
+}

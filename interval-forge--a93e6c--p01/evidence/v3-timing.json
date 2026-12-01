@@ -1,0 +1,1563 @@
+{
+  "schema": 1,
+  "started_utc": "2026-12-01T18:36:10.490951+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "size_per_side": 384,
+  "protocol_sha256": "4d3b589e8bf7406526dafeca3a51277af8222d7817b112f140946168fb46a75f",
+  "runs": [
+    {
+      "width": 1536,
+      "seed": 307,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 33653,
+      "oracle_sha256": "1d9cfd541e7e5a27f4e2985e0a8c1b11938ed1fc1de21734563f33d36dfafa49",
+      "plans": {
+        "index": {
+          "candidate_pairs": 90589,
+          "emitted_pairs": 33653,
+          "binary_comparisons": 3303,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 33653,
+          "emitted_pairs": 33653,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 117
+        },
+        "forward": {
+          "candidate_pairs": 33653,
+          "emitted_pairs": 33653,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 34318,
+          "start_order_comparisons": 767
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "index",
+            "build_ns": 83246,
+            "enumerate_ns": 24696260,
+            "total_ns": 24779506
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 367801,
+            "enumerate_ns": 19388825,
+            "total_ns": 19756626
+          },
+          {
+            "plan": "forward",
+            "build_ns": 156172,
+            "enumerate_ns": 24198765,
+            "total_ns": 24354937
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 346345,
+            "enumerate_ns": 22405057,
+            "total_ns": 22751402
+          },
+          {
+            "plan": "index",
+            "build_ns": 81933,
+            "enumerate_ns": 28536756,
+            "total_ns": 28618689
+          },
+          {
+            "plan": "forward",
+            "build_ns": 188295,
+            "enumerate_ns": 26063998,
+            "total_ns": 26252293
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 156207,
+            "enumerate_ns": 24281950,
+            "total_ns": 24438157
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 397999,
+            "enumerate_ns": 22455502,
+            "total_ns": 22853501
+          },
+          {
+            "plan": "index",
+            "build_ns": 84168,
+            "enumerate_ns": 28815526,
+            "total_ns": 28899694
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 160177,
+            "enumerate_ns": 23544596,
+            "total_ns": 23704773
+          },
+          {
+            "plan": "index",
+            "build_ns": 81679,
+            "enumerate_ns": 27827938,
+            "total_ns": 27909617
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 416277,
+            "enumerate_ns": 22303018,
+            "total_ns": 22719295
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 371500,
+            "enumerate_ns": 21099816,
+            "total_ns": 21471316
+          },
+          {
+            "plan": "forward",
+            "build_ns": 156017,
+            "enumerate_ns": 23110007,
+            "total_ns": 23266024
+          },
+          {
+            "plan": "index",
+            "build_ns": 76078,
+            "enumerate_ns": 25740489,
+            "total_ns": 25816567
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 79606,
+            "enumerate_ns": 27522765,
+            "total_ns": 27602371
+          },
+          {
+            "plan": "forward",
+            "build_ns": 236330,
+            "enumerate_ns": 24413298,
+            "total_ns": 24649628
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 418054,
+            "enumerate_ns": 19140496,
+            "total_ns": 19558550
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 1.04337625793406,
+          "q1": 1.0729013876149769,
+          "median": 1.118731071182654,
+          "q3": 1.2130297999738404,
+          "max": 1.260299357569963
+        },
+        "median_total_ns": {
+          "index": 27755994.0,
+          "sweep": 22095305.5,
+          "forward": 24396547.0
+        }
+      }
+    },
+    {
+      "width": 1536,
+      "seed": 991,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 33844,
+      "oracle_sha256": "abf5de0d9466f85ca30886206f177a1113243a8045bde069912412b143c193ef",
+      "plans": {
+        "index": {
+          "candidate_pairs": 92024,
+          "emitted_pairs": 33844,
+          "binary_comparisons": 3314,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 33844,
+          "emitted_pairs": 33844,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 111
+        },
+        "forward": {
+          "candidate_pairs": 33844,
+          "emitted_pairs": 33844,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 34521,
+          "start_order_comparisons": 764
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "forward",
+            "build_ns": 177653,
+            "enumerate_ns": 23586769,
+            "total_ns": 23764422
+          },
+          {
+            "plan": "index",
+            "build_ns": 78028,
+            "enumerate_ns": 26245851,
+            "total_ns": 26323879
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 381320,
+            "enumerate_ns": 23963507,
+            "total_ns": 24344827
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 244127,
+            "enumerate_ns": 26368107,
+            "total_ns": 26612234
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 361987,
+            "enumerate_ns": 21311986,
+            "total_ns": 21673973
+          },
+          {
+            "plan": "forward",
+            "build_ns": 156491,
+            "enumerate_ns": 23217578,
+            "total_ns": 23374069
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 142906,
+            "enumerate_ns": 24821908,
+            "total_ns": 24964814
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 419381,
+            "enumerate_ns": 24282138,
+            "total_ns": 24701519
+          },
+          {
+            "plan": "index",
+            "build_ns": 82439,
+            "enumerate_ns": 25721671,
+            "total_ns": 25804110
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 79915,
+            "enumerate_ns": 24820251,
+            "total_ns": 24900166
+          },
+          {
+            "plan": "forward",
+            "build_ns": 144894,
+            "enumerate_ns": 23839406,
+            "total_ns": 23984300
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 581349,
+            "enumerate_ns": 22115910,
+            "total_ns": 22697259
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 369569,
+            "enumerate_ns": 19418073,
+            "total_ns": 19787642
+          },
+          {
+            "plan": "index",
+            "build_ns": 76934,
+            "enumerate_ns": 25294810,
+            "total_ns": 25371744
+          },
+          {
+            "plan": "forward",
+            "build_ns": 160627,
+            "enumerate_ns": 26758928,
+            "total_ns": 26919555
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 375492,
+            "enumerate_ns": 20889179,
+            "total_ns": 21264671
+          },
+          {
+            "plan": "forward",
+            "build_ns": 232908,
+            "enumerate_ns": 25036874,
+            "total_ns": 25269782
+          },
+          {
+            "plan": "index",
+            "build_ns": 79520,
+            "enumerate_ns": 26168864,
+            "total_ns": 26248384
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 0.9761590008423555,
+          "q1": 1.0221704679259753,
+          "median": 1.0675721033284171,
+          "q3": 1.16086921293438,
+          "max": 1.3604225809219714
+        },
+        "median_total_ns": {
+          "index": 26026247.0,
+          "sweep": 22185616.0,
+          "forward": 24474557.0
+        }
+      }
+    },
+    {
+      "width": 2,
+      "seed": 307,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 48,
+      "oracle_sha256": "8a75e6c42af359fb136d46ba79bf3cd6a79e61c730993b872d44eda534125fc1",
+      "plans": {
+        "index": {
+          "candidate_pairs": 80600,
+          "emitted_pairs": 48,
+          "binary_comparisons": 3308,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 48,
+          "emitted_pairs": 48,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 4
+        },
+        "forward": {
+          "candidate_pairs": 48,
+          "emitted_pairs": 48,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 814,
+          "start_order_comparisons": 766
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 400938,
+            "enumerate_ns": 362560,
+            "total_ns": 763498
+          },
+          {
+            "plan": "forward",
+            "build_ns": 163355,
+            "enumerate_ns": 227765,
+            "total_ns": 391120
+          },
+          {
+            "plan": "index",
+            "build_ns": 57394,
+            "enumerate_ns": 7202913,
+            "total_ns": 7260307
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 141444,
+            "enumerate_ns": 252121,
+            "total_ns": 393565
+          },
+          {
+            "plan": "index",
+            "build_ns": 59926,
+            "enumerate_ns": 6575163,
+            "total_ns": 6635089
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 300290,
+            "enumerate_ns": 369627,
+            "total_ns": 669917
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 68497,
+            "enumerate_ns": 6141966,
+            "total_ns": 6210463
+          },
+          {
+            "plan": "forward",
+            "build_ns": 151301,
+            "enumerate_ns": 231958,
+            "total_ns": 383259
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 313736,
+            "enumerate_ns": 353023,
+            "total_ns": 666759
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 128564,
+            "enumerate_ns": 230912,
+            "total_ns": 359476
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 300968,
+            "enumerate_ns": 353788,
+            "total_ns": 654756
+          },
+          {
+            "plan": "index",
+            "build_ns": 64796,
+            "enumerate_ns": 6452102,
+            "total_ns": 6516898
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 286545,
+            "enumerate_ns": 472737,
+            "total_ns": 759282
+          },
+          {
+            "plan": "index",
+            "build_ns": 64008,
+            "enumerate_ns": 7104931,
+            "total_ns": 7168939
+          },
+          {
+            "plan": "forward",
+            "build_ns": 138628,
+            "enumerate_ns": 233511,
+            "total_ns": 372139
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 58346,
+            "enumerate_ns": 6433365,
+            "total_ns": 6491711
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 332818,
+            "enumerate_ns": 400117,
+            "total_ns": 732935
+          },
+          {
+            "plan": "forward",
+            "build_ns": 130647,
+            "enumerate_ns": 260534,
+            "total_ns": 391181
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 0.49011961300281054,
+          "q1": 0.517634964275161,
+          "median": 0.5413706923344456,
+          "q3": 0.5683623772508841,
+          "max": 0.5874832255339094
+        },
+        "median_total_ns": {
+          "index": 6575993.5,
+          "sweep": 701426.0,
+          "forward": 387189.5
+        }
+      }
+    },
+    {
+      "width": 2,
+      "seed": 101,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 40,
+      "oracle_sha256": "374ec94e9e4d815dbadb9e052a775db8e2c39b5c8b6da071b09b7df47aa0237a",
+      "plans": {
+        "index": {
+          "candidate_pairs": 66677,
+          "emitted_pairs": 40,
+          "binary_comparisons": 3330,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 40,
+          "emitted_pairs": 40,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 3
+        },
+        "forward": {
+          "candidate_pairs": 40,
+          "emitted_pairs": 40,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 804,
+          "start_order_comparisons": 764
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "index",
+            "build_ns": 82897,
+            "enumerate_ns": 6192737,
+            "total_ns": 6275634
+          },
+          {
+            "plan": "forward",
+            "build_ns": 137657,
+            "enumerate_ns": 235981,
+            "total_ns": 373638
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 348588,
+            "enumerate_ns": 389875,
+            "total_ns": 738463
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 295121,
+            "enumerate_ns": 378388,
+            "total_ns": 673509
+          },
+          {
+            "plan": "index",
+            "build_ns": 63866,
+            "enumerate_ns": 5569675,
+            "total_ns": 5633541
+          },
+          {
+            "plan": "forward",
+            "build_ns": 135504,
+            "enumerate_ns": 250706,
+            "total_ns": 386210
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 312991,
+            "enumerate_ns": 372147,
+            "total_ns": 685138
+          },
+          {
+            "plan": "forward",
+            "build_ns": 129696,
+            "enumerate_ns": 387896,
+            "total_ns": 517592
+          },
+          {
+            "plan": "index",
+            "build_ns": 62514,
+            "enumerate_ns": 6477966,
+            "total_ns": 6540480
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 141334,
+            "enumerate_ns": 247281,
+            "total_ns": 388615
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 509978,
+            "enumerate_ns": 397823,
+            "total_ns": 907801
+          },
+          {
+            "plan": "index",
+            "build_ns": 69533,
+            "enumerate_ns": 6116831,
+            "total_ns": 6186364
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 66528,
+            "enumerate_ns": 12688837,
+            "total_ns": 12755365
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 1414617,
+            "enumerate_ns": 1105501,
+            "total_ns": 2520118
+          },
+          {
+            "plan": "forward",
+            "build_ns": 692225,
+            "enumerate_ns": 5578225,
+            "total_ns": 6270450
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 1422001,
+            "enumerate_ns": 1538917,
+            "total_ns": 2960918
+          },
+          {
+            "plan": "index",
+            "build_ns": 153091,
+            "enumerate_ns": 7962188,
+            "total_ns": 8115279
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 558486,
+            "enumerate_ns": 383985,
+            "total_ns": 942471
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 0.4280839082574265,
+          "q1": 0.5228327440166889,
+          "median": 0.6644430851006747,
+          "q3": 2.0549821166668343,
+          "max": 3.1416542259655733
+        },
+        "median_total_ns": {
+          "index": 6408057.0,
+          "sweep": 823132.0,
+          "forward": 453103.5
+        }
+      }
+    },
+    {
+      "width": 96,
+      "seed": 991,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 2358,
+      "oracle_sha256": "b0d1723ee6356e530af9b1e5ef457f2e099df57bc4fd55ab9f59647def0cfd15",
+      "plans": {
+        "index": {
+          "candidate_pairs": 76507,
+          "emitted_pairs": 2358,
+          "binary_comparisons": 3333,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 2358,
+          "emitted_pairs": 2358,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 13
+        },
+        "forward": {
+          "candidate_pairs": 2358,
+          "emitted_pairs": 2358,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 3119,
+          "start_order_comparisons": 764
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "index",
+            "build_ns": 82099,
+            "enumerate_ns": 7644894,
+            "total_ns": 7726993
+          },
+          {
+            "plan": "forward",
+            "build_ns": 130545,
+            "enumerate_ns": 1915980,
+            "total_ns": 2046525
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 344381,
+            "enumerate_ns": 2265066,
+            "total_ns": 2609447
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 115991,
+            "enumerate_ns": 7765757,
+            "total_ns": 7881748
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 411337,
+            "enumerate_ns": 1954869,
+            "total_ns": 2366206
+          },
+          {
+            "plan": "forward",
+            "build_ns": 198752,
+            "enumerate_ns": 1912316,
+            "total_ns": 2111068
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 352354,
+            "enumerate_ns": 1893320,
+            "total_ns": 2245674
+          },
+          {
+            "plan": "forward",
+            "build_ns": 147571,
+            "enumerate_ns": 1942069,
+            "total_ns": 2089640
+          },
+          {
+            "plan": "index",
+            "build_ns": 66960,
+            "enumerate_ns": 7721552,
+            "total_ns": 7788512
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 137022,
+            "enumerate_ns": 1869415,
+            "total_ns": 2006437
+          },
+          {
+            "plan": "index",
+            "build_ns": 61932,
+            "enumerate_ns": 7481603,
+            "total_ns": 7543535
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 327944,
+            "enumerate_ns": 2094228,
+            "total_ns": 2422172
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 333958,
+            "enumerate_ns": 1709414,
+            "total_ns": 2043372
+          },
+          {
+            "plan": "index",
+            "build_ns": 75191,
+            "enumerate_ns": 9152691,
+            "total_ns": 9227882
+          },
+          {
+            "plan": "forward",
+            "build_ns": 294109,
+            "enumerate_ns": 2000330,
+            "total_ns": 2294439
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 165681,
+            "enumerate_ns": 1779957,
+            "total_ns": 1945638
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 381647,
+            "enumerate_ns": 1835229,
+            "total_ns": 2216876
+          },
+          {
+            "plan": "index",
+            "build_ns": 72982,
+            "enumerate_ns": 7509652,
+            "total_ns": 7582634
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 0.7842753656234444,
+          "q1": 0.8406841809829214,
+          "median": 0.8849113850410119,
+          "q3": 0.9209320293738427,
+          "max": 1.122868963654195
+        },
+        "median_total_ns": {
+          "index": 7757752.5,
+          "sweep": 2305940.0,
+          "forward": 2068082.5
+        }
+      }
+    },
+    {
+      "width": 96,
+      "seed": 101,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 2229,
+      "oracle_sha256": "cd10b90f05d140ef13be80eddb366d89095819413b9ef63021db7063f758e205",
+      "plans": {
+        "index": {
+          "candidate_pairs": 68666,
+          "emitted_pairs": 2229,
+          "binary_comparisons": 3336,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 2229,
+          "emitted_pairs": 2229,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 13
+        },
+        "forward": {
+          "candidate_pairs": 2229,
+          "emitted_pairs": 2229,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 2987,
+          "start_order_comparisons": 763
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "index",
+            "build_ns": 62663,
+            "enumerate_ns": 6625511,
+            "total_ns": 6688174
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 313417,
+            "enumerate_ns": 2141925,
+            "total_ns": 2455342
+          },
+          {
+            "plan": "forward",
+            "build_ns": 143408,
+            "enumerate_ns": 2012691,
+            "total_ns": 2156099
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 367517,
+            "enumerate_ns": 2101039,
+            "total_ns": 2468556
+          },
+          {
+            "plan": "index",
+            "build_ns": 76252,
+            "enumerate_ns": 9552849,
+            "total_ns": 9629101
+          },
+          {
+            "plan": "forward",
+            "build_ns": 146478,
+            "enumerate_ns": 1814481,
+            "total_ns": 1960959
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 129697,
+            "enumerate_ns": 1557233,
+            "total_ns": 1686930
+          },
+          {
+            "plan": "index",
+            "build_ns": 58364,
+            "enumerate_ns": 6241811,
+            "total_ns": 6300175
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 317130,
+            "enumerate_ns": 2174864,
+            "total_ns": 2491994
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 281996,
+            "enumerate_ns": 2423490,
+            "total_ns": 2705486
+          },
+          {
+            "plan": "forward",
+            "build_ns": 226775,
+            "enumerate_ns": 1693961,
+            "total_ns": 1920736
+          },
+          {
+            "plan": "index",
+            "build_ns": 63560,
+            "enumerate_ns": 9482393,
+            "total_ns": 9545953
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 150717,
+            "enumerate_ns": 2433356,
+            "total_ns": 2584073
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 374527,
+            "enumerate_ns": 2027667,
+            "total_ns": 2402194
+          },
+          {
+            "plan": "index",
+            "build_ns": 74152,
+            "enumerate_ns": 8001725,
+            "total_ns": 8075877
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 80473,
+            "enumerate_ns": 7243171,
+            "total_ns": 7323644
+          },
+          {
+            "plan": "forward",
+            "build_ns": 145490,
+            "enumerate_ns": 1958465,
+            "total_ns": 2103955
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 352704,
+            "enumerate_ns": 1729963,
+            "total_ns": 2082667
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 0.6769398321183759,
+          "q1": 0.7310496387888895,
+          "median": 0.8362503328809958,
+          "q3": 0.9771975658458635,
+          "max": 1.0757137017243403
+        },
+        "median_total_ns": {
+          "index": 7699760.5,
+          "sweep": 2461949.0,
+          "forward": 2032457.0
+        }
+      }
+    },
+    {
+      "width": 2,
+      "seed": 991,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 48,
+      "oracle_sha256": "c52f90b436064a71e39f43a05c682da93c996056965e43ae28605070813fb2cb",
+      "plans": {
+        "index": {
+          "candidate_pairs": 74753,
+          "emitted_pairs": 48,
+          "binary_comparisons": 3333,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 48,
+          "emitted_pairs": 48,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 3
+        },
+        "forward": {
+          "candidate_pairs": 48,
+          "emitted_pairs": 48,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 813,
+          "start_order_comparisons": 765
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 281938,
+            "enumerate_ns": 346398,
+            "total_ns": 628336
+          },
+          {
+            "plan": "index",
+            "build_ns": 64192,
+            "enumerate_ns": 5956682,
+            "total_ns": 6020874
+          },
+          {
+            "plan": "forward",
+            "build_ns": 131114,
+            "enumerate_ns": 353015,
+            "total_ns": 484129
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 277926,
+            "enumerate_ns": 351872,
+            "total_ns": 629798
+          },
+          {
+            "plan": "forward",
+            "build_ns": 129134,
+            "enumerate_ns": 253630,
+            "total_ns": 382764
+          },
+          {
+            "plan": "index",
+            "build_ns": 58155,
+            "enumerate_ns": 6890254,
+            "total_ns": 6948409
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 150935,
+            "enumerate_ns": 240093,
+            "total_ns": 391028
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 318103,
+            "enumerate_ns": 406763,
+            "total_ns": 724866
+          },
+          {
+            "plan": "index",
+            "build_ns": 122354,
+            "enumerate_ns": 5889722,
+            "total_ns": 6012076
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 64855,
+            "enumerate_ns": 6380376,
+            "total_ns": 6445231
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 380512,
+            "enumerate_ns": 374249,
+            "total_ns": 754761
+          },
+          {
+            "plan": "forward",
+            "build_ns": 138455,
+            "enumerate_ns": 243123,
+            "total_ns": 381578
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 61533,
+            "enumerate_ns": 6925781,
+            "total_ns": 6987314
+          },
+          {
+            "plan": "forward",
+            "build_ns": 225801,
+            "enumerate_ns": 241635,
+            "total_ns": 467436
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 322623,
+            "enumerate_ns": 530766,
+            "total_ns": 853389
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 210331,
+            "enumerate_ns": 276712,
+            "total_ns": 487043
+          },
+          {
+            "plan": "index",
+            "build_ns": 60432,
+            "enumerate_ns": 6909135,
+            "total_ns": 6969567
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 322582,
+            "enumerate_ns": 815099,
+            "total_ns": 1137681
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 0.4281015504346122,
+          "q1": 0.5140331899783451,
+          "median": 0.5435947507410623,
+          "q3": 0.5927527873471967,
+          "max": 0.7704938122278526
+        },
+        "median_total_ns": {
+          "index": 6696820.0,
+          "sweep": 739813.5,
+          "forward": 429232.0
+        }
+      }
+    },
+    {
+      "width": 96,
+      "seed": 307,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 2254,
+      "oracle_sha256": "448b684430dbcd3ac7d61679d779d8960d559043a84150afdb7bed2f17a40875",
+      "plans": {
+        "index": {
+          "candidate_pairs": 74613,
+          "emitted_pairs": 2254,
+          "binary_comparisons": 3350,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 2254,
+          "emitted_pairs": 2254,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 17
+        },
+        "forward": {
+          "candidate_pairs": 2254,
+          "emitted_pairs": 2254,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 3014,
+          "start_order_comparisons": 767
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "index",
+            "build_ns": 61410,
+            "enumerate_ns": 6994839,
+            "total_ns": 7056249
+          },
+          {
+            "plan": "forward",
+            "build_ns": 143389,
+            "enumerate_ns": 1745215,
+            "total_ns": 1888604
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 365408,
+            "enumerate_ns": 1783317,
+            "total_ns": 2148725
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 73191,
+            "enumerate_ns": 8816365,
+            "total_ns": 8889556
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 417354,
+            "enumerate_ns": 1751960,
+            "total_ns": 2169314
+          },
+          {
+            "plan": "forward",
+            "build_ns": 155952,
+            "enumerate_ns": 1804330,
+            "total_ns": 1960282
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 135549,
+            "enumerate_ns": 2174111,
+            "total_ns": 2309660
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 470692,
+            "enumerate_ns": 2473843,
+            "total_ns": 2944535
+          },
+          {
+            "plan": "index",
+            "build_ns": 78988,
+            "enumerate_ns": 9245494,
+            "total_ns": 9324482
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 153334,
+            "enumerate_ns": 2011125,
+            "total_ns": 2164459
+          },
+          {
+            "plan": "index",
+            "build_ns": 73227,
+            "enumerate_ns": 7868372,
+            "total_ns": 7941599
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 361719,
+            "enumerate_ns": 1652016,
+            "total_ns": 2013735
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 467155,
+            "enumerate_ns": 1832786,
+            "total_ns": 2299941
+          },
+          {
+            "plan": "forward",
+            "build_ns": 149631,
+            "enumerate_ns": 1919841,
+            "total_ns": 2069472
+          },
+          {
+            "plan": "index",
+            "build_ns": 74844,
+            "enumerate_ns": 8151750,
+            "total_ns": 8226594
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 349270,
+            "enumerate_ns": 2830016,
+            "total_ns": 3179286
+          },
+          {
+            "plan": "index",
+            "build_ns": 76822,
+            "enumerate_ns": 9019107,
+            "total_ns": 9095929
+          },
+          {
+            "plan": "forward",
+            "build_ns": 151397,
+            "enumerate_ns": 1833193,
+            "total_ns": 1984590
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 0.6242250618535105,
+          "q1": 0.8080269543979269,
+          "median": 0.8893676072130332,
+          "q3": 0.9026794498546178,
+          "max": 1.074847981487137
+        },
+        "median_total_ns": {
+          "index": 8558075.0,
+          "sweep": 2234627.5,
+          "forward": 2027031.0
+        }
+      }
+    },
+    {
+      "width": 1536,
+      "seed": 101,
+      "left_rows": 384,
+      "right_rows": 384,
+      "matches": 33316,
+      "oracle_sha256": "f381fe8b1dab8fd53374882b583aa1afae6694d545386e501c97ea18261f6bf3",
+      "plans": {
+        "index": {
+          "candidate_pairs": 84537,
+          "emitted_pairs": 33316,
+          "binary_comparisons": 3294,
+          "index_entries": 384,
+          "endpoint_events": 0,
+          "peak_active": 0
+        },
+        "sweep": {
+          "candidate_pairs": 33316,
+          "emitted_pairs": 33316,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 1536,
+          "peak_active": 111
+        },
+        "forward": {
+          "candidate_pairs": 33316,
+          "emitted_pairs": 33316,
+          "binary_comparisons": 0,
+          "index_entries": 0,
+          "endpoint_events": 0,
+          "peak_active": 0,
+          "forward_bounds": 33980,
+          "start_order_comparisons": 763
+        }
+      },
+      "blocks": [
+        [
+          {
+            "plan": "index",
+            "build_ns": 75284,
+            "enumerate_ns": 32987433,
+            "total_ns": 33062717
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 361166,
+            "enumerate_ns": 18849848,
+            "total_ns": 19211014
+          },
+          {
+            "plan": "forward",
+            "build_ns": 152434,
+            "enumerate_ns": 24775168,
+            "total_ns": 24927602
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 161076,
+            "enumerate_ns": 22676105,
+            "total_ns": 22837181
+          },
+          {
+            "plan": "index",
+            "build_ns": 77931,
+            "enumerate_ns": 26100566,
+            "total_ns": 26178497
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 399147,
+            "enumerate_ns": 20891295,
+            "total_ns": 21290442
+          }
+        ],
+        [
+          {
+            "plan": "forward",
+            "build_ns": 148410,
+            "enumerate_ns": 25902994,
+            "total_ns": 26051404
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 486916,
+            "enumerate_ns": 19961328,
+            "total_ns": 20448244
+          },
+          {
+            "plan": "index",
+            "build_ns": 82051,
+            "enumerate_ns": 25502251,
+            "total_ns": 25584302
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 382018,
+            "enumerate_ns": 21072776,
+            "total_ns": 21454794
+          },
+          {
+            "plan": "forward",
+            "build_ns": 155700,
+            "enumerate_ns": 24786169,
+            "total_ns": 24941869
+          },
+          {
+            "plan": "index",
+            "build_ns": 155265,
+            "enumerate_ns": 24908642,
+            "total_ns": 25063907
+          }
+        ],
+        [
+          {
+            "plan": "index",
+            "build_ns": 76946,
+            "enumerate_ns": 25244124,
+            "total_ns": 25321070
+          },
+          {
+            "plan": "forward",
+            "build_ns": 155807,
+            "enumerate_ns": 25921775,
+            "total_ns": 26077582
+          },
+          {
+            "plan": "sweep",
+            "build_ns": 486917,
+            "enumerate_ns": 19807748,
+            "total_ns": 20294665
+          }
+        ],
+        [
+          {
+            "plan": "sweep",
+            "build_ns": 542381,
+            "enumerate_ns": 23189285,
+            "total_ns": 23731666
+          },
+          {
+            "plan": "index",
+            "build_ns": 131578,
+            "enumerate_ns": 28663964,
+            "total_ns": 28795542
+          },
+          {
+            "plan": "forward",
+            "build_ns": 148885,
+            "enumerate_ns": 23711003,
+            "total_ns": 23859888
+          }
+        ]
+      ],
+      "summary": {
+        "paired_forward_over_sweep": {
+          "min": 1.005402991934911,
+          "q1": 1.095119909441906,
+          "median": 1.2182739785934626,
+          "q3": 1.2822149046534754,
+          "max": 1.2975682595411153
+        },
+        "median_total_ns": {
+          "index": 25881399.5,
+          "sweep": 20869343.0,
+          "forward": 24934735.5
+        }
+      }
+    }
+  ],
+  "hypotheses": {
+    "E1_narrow_forward": true,
+    "E2_wide_sweep": false
+  }
+}

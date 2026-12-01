@@ -70,6 +70,34 @@ class Balance(unittest.TestCase):
             self.assertAlmostEqual(sum(row["material_delta_umf"].values()), row["delta_umf"])
         self.assertNotEqual(report["difference"]["SiO2"]["material_delta_umf"]["Silica"], 0)
 
+    def test_inclusive_assay_closure(self):
+        self.book["recipes_g"]["edge"] = {"Edge": 100}
+        for silica, accepted in ((64.07, True), (68.07, True),
+                                 (64.069999999, False), (68.070000001, False)):
+            with self.subTest(silica=silica):
+                self.book["materials"]["Edge"] = {
+                    "source": "decimal boundary", "basis": "dry", "loi_pct": 33.91,
+                    "oxides_pct": {"CaO": 0.02, "SiO2": silica}}
+                self.invoke("edge", error=None if accepted else "98–102%")
+
+    def test_attribution_is_symmetric_and_neutral_to_batch_scale(self):
+        self.book["recipes_g"]["double"] = {
+            k: 2 * v for k, v in self.book["recipes_g"]["archive"].items()}
+        scaled = self.invoke("archive", "double")["difference"]
+        for row in scaled.values():
+            self.assertAlmostEqual(row["oxide_composition_effect_umf"], 0)
+            self.assertAlmostEqual(row["flux_normalization_effect_umf"], 0)
+        ab = self.invoke("archive", "replacement")["difference"]
+        ba = self.invoke("replacement", "archive")["difference"]
+        for oxide, row in ab.items():
+            composition = row["oxide_composition_effect_umf"]
+            normalized = row["flux_normalization_effect_umf"]
+            self.assertAlmostEqual(composition + normalized, row["delta_umf"])
+            self.assertAlmostEqual(composition, -ba[oxide]["oxide_composition_effect_umf"])
+            self.assertAlmostEqual(normalized, -ba[oxide]["flux_normalization_effect_umf"])
+        self.assertGreater(ab["SiO2"]["oxide_composition_effect_umf"], 0)
+        self.assertGreater(ab["SiO2"]["flux_normalization_effect_umf"], 0)
+
     def test_bad_denominator(self):
         self.invoke("archive", "--flux", "CuO", error="zero moles")
         self.invoke("archive", "--flux", "CuO,CuO", error="distinct")

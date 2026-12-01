@@ -56,3 +56,9 @@ python3 glaze.py examples/studio.json textbook --json
 [V0 外部算例差值](evidence/v0.json) · [V1 教材算例完整账目](evidence/textbook.json) · [立项及三项参照](docs/charter.md) · [测试记录](evidence/tests.txt)
 
 案例文件仅摘录并标明来源的数值和原创配方组合，没有附带外部原文或软件代码。出版社、作者及数据提供者保留各自作品的权利。
+
+## 解读换批造成的 UMF 差
+
+运行 `python3 glaze.py examples/studio.json archive replacement --trace`。两批中 SiO₂ 的 UMF 增加 0.26014，其中 +0.09770 来自每克干料中的 SiO₂ 摩尔数变化，+0.16244 来自熔剂归一化分母的变化。两项加总等于总差，把 A、B 两批交换会同时反号。等比例放大整份配方，两项仍均为零。
+
+令 x 为每克干料的该氧化物摩尔数，y 为每克干料所含熔剂总摩尔数的倒数。两批都有 UMF = xy。分别取两批的算术平均，就有 ΔUMF = 平均(y) × Δx + 平均(x) × Δy。这个分解便于比较名义配方，各项是代数贡献，无法从中判断烧后外观。[最新换批账目](evidence/v3-comparison.txt) · [迭代与评审](docs/iterations.md)

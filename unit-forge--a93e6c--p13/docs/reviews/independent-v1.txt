@@ -1,0 +1,74 @@
+Linux 6.18.64 x86_64 GNU/Linux
+Python 3.12.14
+0a4adfbb4153a2ca20b6f33bc91729edb84bf5f5
+test_affine_rejections (test_language.Language.test_affine_rejections) ... ok
+test_cli_failure_is_atomic_and_structured (test_language.Language.test_cli_failure_is_atomic_and_structured) ... ok
+test_cli_file_stdin_match_and_json (test_language.Language.test_cli_file_stdin_match_and_json) ... ok
+test_exact_affine_grid_against_independent_formulas (test_language.Language.test_exact_affine_grid_against_independent_formulas) ... ok
+test_faults_and_spans (test_language.Language.test_faults_and_spans) ... ok
+test_mixed_temperatures (test_language.Language.test_mixed_temperatures) ... ok
+test_precedence (test_language.Language.test_precedence) ... ok
+test_unit_algebra (test_language.Language.test_unit_algebra) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.248s
+
+OK
+dF     reference 40.000000000000  displayed             40  exact relative error 0.0E+1
+dK     reference 22.222222222222  displayed  22.2222222222  exact relative error 0.0E+1
+L/min  reference 7.570823568000  displayed    7.570823568  exact relative error 0.0E+1
+kW     reference 11.737580539129  displayed  11.7375805391  exact relative error 0.0E+1
+kWh    reference 1.956263423188  displayed  1.95626342319  exact relative error 0.0E+1
+corrected = -5 [degC]
+corrected = 23 [degF]
+corrected = 268.15 [K]
+corrected - reading = 5 [dK]
+$ --json < 'let low = degC(.01)\nlet high = K(302.9146)\nlet delta = high - low\nshow delta -> [dK]\nshow low + delta -> [degF]\nshow 1[kWh] / 120[min] -> [W]\nshow -2^2 + 2^-3' -> [('29.7546', 'dK', 'interval'), ('85.57628', 'degF', 'point'), ('500', 'W', 'linear'), ('-3.875', '1', 'linear')]
+file/stdin JSON byte-identical; saved and reopened line numbers [4, 5, 6, 7]
+$ --json < 'show degF(-459.67) -> [K]' -> [('0', 'K', 'point')]
+$ --json < 'show 42\nshow K(0) - 1[dF]' -> exit 1; stdout empty; {"error": {"code": "E_ZERO_K", "message": "temperature falls below absolute zero (0 K)", "line": 2, "column": 11, "end_column": 12}}
+$ --json < 'show 7\nshow 1[dF] - K(1)' -> exit 1; stdout empty; {"error": {"code": "E_AFFINE", "message": "cannot subtract a temperature point from an interval", "line": 2, "column": 12, "end_column": 13}}
+$ --json < 'show K(1) -> [dK]' -> exit 1; stdout empty; {"error": {"code": "E_AFFINE", "message": "cannot display temperature point on a temperature interval scale", "line": 1, "column": 14, "end_column": 18}}
+$ --json < 'show 1[N] + 1[J]' -> exit 1; stdout empty; {"error": {"code": "E_DIM", "message": "cannot + unlike quantities (m*kg*s^-2 and m^2*kg*s^-2)", "line": 1, "column": 11, "end_column": 12}}
+$ --json < 'show 1e300^5' -> exit 1; stdout empty; {"error": {"code": "E_LIMIT", "message": "exact result exceeds the 4096-bit numeric limit", "line": 1, "column": 11, "end_column": 12}}
+$ --json < 'show K(0) + 1[dF] -> [degF]' -> [('-458.67', 'degF', 'point')]
+invalid UTF-8 exit 2 stdout empty; -: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+$ --json < 'show 1e0001' -> exit 1; stdout empty; {"error": {"code": "E_LIMIT", "message": "numeric literal exceeds 250 characters or exponent magnitude 300", "line": 1, "column": 6, "end_column": 12}}
+show 1e300^4 -> [(mm/m)^32] exits 0 value 1E+1296 exact numerator bits 4306
+Independent P13 observations reproduced.
+
+--- Independent review script; place beside the extracted project directory ---
+from fractions import Fraction
+from pathlib import Path
+import subprocess,sys,json,tempfile
+app=Path(__file__).parent/'unit-forge--a93e6c--p13'/'unit_forge.py'
+def run(src=None,filename=None):
+    return subprocess.run([sys.executable,'-B',str(app),'--json',*([str(filename)] if filename else [])],input=src,capture_output=True)
+def good(src,expected):
+    r=run(src.encode()); assert r.returncode==0,r.stderr
+    decoded=json.loads(r.stdout); actual=[(Fraction(row['exact']),row['kind']) for row in decoded]
+    assert actual==expected,(actual,expected); print('$ --json <',repr(src),'->',[(row['value'],row['unit'],row['kind']) for row in decoded]); return r.stdout
+def bad(src,code,lineno):
+    r=run(src.encode()); assert r.returncode==1 and not r.stdout
+    record=json.loads(r.stderr)['error']; assert (record['code'],record['line'])==(code,lineno)
+    print('$ --json <',repr(src),'-> exit 1; stdout empty;',r.stderr.decode().strip())
+    return record
+src='let low = degC(.01)\nlet high = K(302.9146)\nlet delta = high - low\nshow delta -> [dK]\nshow low + delta -> [degF]\nshow 1[kWh] / 120[min] -> [W]\nshow -2^2 + 2^-3'
+exact=[(Fraction('29.7546'),'interval'),(Fraction('29.7646')*Fraction(9,5)+32,'point'),(500,'linear'),(Fraction(-31,8),'linear')]
+blob=good(src,exact)
+with tempfile.TemporaryDirectory() as t:
+    path=Path(t)/'input.uf'; path.write_text(src,encoding='utf-8'); r=run(filename=path)
+    assert r.returncode==0 and r.stdout==blob
+    output=Path(t)/'out.json'; output.write_bytes(r.stdout); reopened=json.loads(output.read_bytes())
+    assert [row['line'] for row in reopened]==[4,5,6,7]
+    print('file/stdin JSON byte-identical; saved and reopened line numbers', [row['line'] for row in reopened])
+good('show degF(-459.67) -> [K]\nshow K(0) + 1[dF] -> [dK]' .split('\n')[0],[(0,'point')])
+for src,code,line in [('show 42\nshow K(0) - 1[dF]','E_ZERO_K',2),('show 7\nshow 1[dF] - K(1)','E_AFFINE',2),('show K(1) -> [dK]','E_AFFINE',1),('show 1[N] + 1[J]','E_DIM',1),('show 1e300^5','E_LIMIT',1)]:
+    bad(src,code,line)
+good('show K(0) + 1[dF] -> [degF]',[(Fraction('-458.67'),'point')])
+r=run(b'\xff'); assert r.returncode==2 and not r.stdout; print('invalid UTF-8 exit',r.returncode,'stdout empty;',r.stderr.decode().strip())
+bad('show 1e0001','E_LIMIT',1)
+r=run(b'show 1e300^4 -> [(mm/m)^32]'); assert r.returncode==0
+row=json.loads(r.stdout)[0]; bits=Fraction(row['exact']).numerator.bit_length(); assert bits==4306
+print("show 1e300^4 -> [(mm/m)^32] exits",r.returncode,'value',row['value'],'exact numerator bits',bits)
+print('Independent P13 observations reproduced.')

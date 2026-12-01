@@ -1,0 +1,196 @@
+{
+  "format": "deadline-glass/1",
+  "policy": "fp",
+  "scenario": {
+    "horizon": 9,
+    "tasks": [
+      {
+        "id": "A",
+        "period": 5,
+        "execution": 2,
+        "deadline": 5,
+        "priority": 1
+      },
+      {
+        "id": "B",
+        "period": 7,
+        "execution": 4,
+        "deadline": 7,
+        "priority": 2
+      }
+    ]
+  },
+  "segments": [
+    {
+      "start": 0,
+      "end": 2,
+      "job": "A#1"
+    },
+    {
+      "start": 2,
+      "end": 5,
+      "job": "B#1"
+    },
+    {
+      "start": 5,
+      "end": 7,
+      "job": "A#2"
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "job": "B#1"
+    },
+    {
+      "start": 8,
+      "end": 9,
+      "job": "B#2"
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "kind": "release",
+      "job": "A#1",
+      "deadline": 5
+    },
+    {
+      "t": 0,
+      "kind": "release",
+      "job": "B#1",
+      "deadline": 7
+    },
+    {
+      "t": 0,
+      "kind": "dispatch",
+      "job": "A#1"
+    },
+    {
+      "t": 2,
+      "kind": "complete",
+      "job": "A#1",
+      "response": 2
+    },
+    {
+      "t": 2,
+      "kind": "dispatch",
+      "job": "B#1"
+    },
+    {
+      "t": 5,
+      "kind": "deadline_met",
+      "job": "A#1"
+    },
+    {
+      "t": 5,
+      "kind": "release",
+      "job": "A#2",
+      "deadline": 10
+    },
+    {
+      "t": 5,
+      "kind": "preempt",
+      "job": "B#1",
+      "by": "A#2",
+      "remaining": 1
+    },
+    {
+      "t": 5,
+      "kind": "dispatch",
+      "job": "A#2"
+    },
+    {
+      "t": 7,
+      "kind": "complete",
+      "job": "A#2",
+      "response": 2
+    },
+    {
+      "t": 7,
+      "kind": "miss",
+      "job": "B#1",
+      "remaining": 1
+    },
+    {
+      "t": 7,
+      "kind": "release",
+      "job": "B#2",
+      "deadline": 14
+    },
+    {
+      "t": 7,
+      "kind": "dispatch",
+      "job": "B#1"
+    },
+    {
+      "t": 8,
+      "kind": "complete",
+      "job": "B#1",
+      "response": 8
+    },
+    {
+      "t": 8,
+      "kind": "dispatch",
+      "job": "B#2"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "A#1",
+      "task": "A",
+      "release": 0,
+      "deadline": 5,
+      "priority": 1,
+      "budget": 2,
+      "remaining": 0,
+      "finish": 2,
+      "response": 2,
+      "miss_remaining": null
+    },
+    {
+      "id": "B#1",
+      "task": "B",
+      "release": 0,
+      "deadline": 7,
+      "priority": 2,
+      "budget": 4,
+      "remaining": 0,
+      "finish": 8,
+      "response": 8,
+      "miss_remaining": 1
+    },
+    {
+      "id": "A#2",
+      "task": "A",
+      "release": 5,
+      "deadline": 10,
+      "priority": 1,
+      "budget": 2,
+      "remaining": 0,
+      "finish": 7,
+      "response": 2,
+      "miss_remaining": null
+    },
+    {
+      "id": "B#2",
+      "task": "B",
+      "release": 7,
+      "deadline": 14,
+      "priority": 2,
+      "budget": 4,
+      "remaining": 3,
+      "finish": null,
+      "response": null,
+      "miss_remaining": null
+    }
+  ],
+  "first_misses": [
+    {
+      "t": 7,
+      "kind": "miss",
+      "job": "B#1",
+      "remaining": 1
+    }
+  ],
+  "boundaries": 6
+}
