@@ -245,7 +245,11 @@ def verify(folder, source):
         for i,(im,row) in enumerate(zip(images,frames,strict=True)):
             preview.seek(i)
             require(im.size == preview.size and im.tobytes() == preview.convert("RGBA").tobytes(), f"APNG frame {i+1}: pixel mismatch")
-            require(preview.info.get("duration") == row["ms"], f"APNG frame {i+1}: duration mismatch")
+            duration = preview.info.get("duration")
+            # Pillow converts the PNG fraction to milliseconds through binary floats.
+            # A distinct 16-bit APNG fraction differs from any integer ms by >= 1/65535 ms.
+            require(duration is not None and math.isclose(duration, row["ms"], rel_tol=0, abs_tol=1e-8),
+                    f"APNG frame {i+1}: duration mismatch")
     print(f"Verified {len(frames)} RGBA frames and delays" + (" against source, atlas and APNG." if source else " against atlas and APNG."))
 
 
