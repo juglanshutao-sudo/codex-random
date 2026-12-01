@@ -1,0 +1,7 @@
+{
+  "id":"20261201-13021313-P01","title":"细梁锁定实验","category":"F",
+  "purpose":"Measure shear locking in a cantilever as element length and beam thickness vary.",
+  "mechanism":"Assemble two-node Timoshenko elements with full and midpoint shear quadrature and compare tip compliance to continuum and discrete predictions.",
+  "status":"V1 review candidate","version":"1.0","keywords":["Timoshenko","shear locking","finite elements","quadrature","cantilever"],
+  "directory":"shearlock--13021313--p01","run":"beam.py","demo":"results/locking.png"
+}

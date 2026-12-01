@@ -1,0 +1,4 @@
+# Experiment record
+
+- **V0 — isolate the mechanism.** Fixed a cantilever to one clamped node and two free unknowns. Hand-formed the 2×2 tip block with two shear rotational factors. Run `python3 v0.py` and compare results/v0.txt. Raising S from 12 to 1200 drove full compliance from 0.2083333 to 0.00330858 while midpoint remained at 0.25083333 in the stiff-shear case. This control needed a general assembled solver and a grid sweep.
+- **V1 — test the registered laws.** Assembled the unrestricted beam stiffness, eliminated clamp DOFs, varied thickness and mesh, checked rigid and constant-strain patches, free residuals, signed force, root reactions, and work. Reproduction commands are in README.md. All three check groups passed and the 72-row sweep stayed within 1e−7. The current range only tests a uniform section under a tip force. Independent review pending.
