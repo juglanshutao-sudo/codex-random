@@ -1,65 +1,44 @@
-"""Build a directory of all saved projects, using the staged index as the source.
-
-Run from the repository root after staging project files. Each row keeps the
-content identifier of its metadata or legacy README so stale rows are visible.
-"""
+"""Render the batch gallery using its claims and committed project metadata."""
+import csv
 import json
-import re
-import subprocess
 from pathlib import Path
+from urllib.parse import quote
 
-
-def git(*args):
-    return subprocess.check_output(["git", *args])
-
-
-def collect():
-    entries = {}
-    for record in git("ls-files", "-s", "-z").decode().split("\0"):
-        if not record:
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+CATEGORIES = dict(A="交互艺术", B="游戏", C="实用软件", D="创作工具", E="AI", F="工程科研", G="基础系统")
+def cell(text):
+    return str(text).replace("|", "／").replace("\n", " ")
+def render():
+    claims = json.loads((HERE/"registration.json").read_text())["records"]
+    with (HERE/"discovery/selected.tsv").open() as file:
+        selected = {row[0]: row for row in csv.reader(file, delimiter="\t")}
+    lines = ["# 实验室批次 20261201-e9485e", "",
+             "16 个选题于共同登记序号 594–609 生效。下表按槽位排列。项目名称指向源码和使用说明，验证材料指向运行输出或可复现的结果。", "",
+             "[登记回执](registration.json) · [角色与版本](roles.json) · [选题比较](discovery/) · [执行环境](environment.json)", "",
+             "| 槽位 | 作品与类别 | 核心机制 | 研发状态 | 证据 |", "| --- | --- | --- | --- | --- |"]
+    for claim in claims:
+        slot, folder = claim["slot"], claim["project_path"]
+        row = selected[slot]
+        root = ROOT/folder
+        meta = root/"project.json"
+        if not meta.is_file():
+            lines.append(f"| {slot} | {row[1]} · {CATEGORIES[row[2]]} | {cell(row[5])} | 已登记 | [归属](registration.json) |")
             continue
-        identity, path = record.split("\t", 1)
-        parts = Path(path).parts
-        if len(parts) < 2 or parts[0].startswith((".", "_")):
-            continue
-        name = parts[-1].lower()
-        project_root = len(parts) == 2 or (len(parts) == 3 and parts[0] == "projects")
-        if project_root and name in ("project.json", "readme.md"):
-            directory = "/".join(parts[:-1])
-            entries.setdefault(directory, {})[name] = (path, identity.split()[1])
-    rows = []
-    for directory, files in sorted(entries.items()):
-        entry, sha = files.get("project.json", files.get("readme.md"))
-        content = git("cat-file", "-p", sha).decode("utf-8-sig")
-        data = json.loads(content) if entry.endswith(".json") else {}
-        title = next((s[2:].strip() for s in content.splitlines() if s.startswith("# ")), directory)
-        data = data if isinstance(data, dict) else {}
-        def label(*keys, default=""):
-            return next((data[k] for k in keys if isinstance(data.get(k), str) and data[k]), default)
-        prose = next((s.strip() for s in content.splitlines() if s.strip() and s.strip()[0] not in '#!<[`|-{'), "")
-        rows.append(dict(path=directory, source=entry, blob=sha, name=label("name","title", default=title),
-                         category=label("category","type",default="历史项目"), status=label("status",default="见原项目"),
-                         purpose=label("purpose","summary",default=prose[:200]), mechanism=label("mechanism","core_mechanism")))
-    return rows
-
-
-def main():
-    rows = collect()
-    output = Path("_lab/catalog")
-    output.mkdir(parents=True, exist_ok=True)
-    (output/"directory.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False)+"\n")
-    def cell(value):
-        return re.sub(r"\s+", " ", value).replace("|","\\|").replace("[",r"\[").replace("]",r"\]")
-    groups = sorted({r["category"] for r in rows})
-    lines = ["# 作品目录", "", "按类别浏览，源目录提供运行方法、示例和作者的验证记录。历史作品沿用原说明中的状态。", ""]
-    for k in groups:
-        lines.extend(["## "+cell(k), "", "| 作品 | 用途或机制 | 状态 |", "| --- | --- | --- |"])
-        for r in rows:
-            if r["category"] == k:
-                lines.append(f'| [{cell(r["name"])}](../../{r["path"]}/) | {cell(r["mechanism"] or r["purpose"])} | {cell(r["status"])} |')
-        lines.append("")
-    (output/"directory.md").write_text("\n".join(lines).rstrip()+"\n")
-
+        data = json.loads(meta.read_text())
+        name = data.get("name") or data.get("title") or row[1]
+        link = "../../../"+quote(folder)+"/"
+        evidence = data.get("evidence", [])
+        if isinstance(evidence, str):
+            evidence = [evidence]
+        evidence = [s for s in evidence if isinstance(s,str) and (root/s).is_file()]
+        reviews = root/"docs/reviews"
+        links = " · ".join(f'[{cell(Path(file).name)}]({link}{quote(file)})' for file in evidence[-2:])
+        if reviews.is_dir() and any(reviews.glob("*.md")):
+            links += f" · [评审]({link}docs/reviews/)"
+        status = {"review_pending":"独立评审中"}.get(data["status"],data["status"])
+        lines.append(f"| {slot} | [{cell(name)}]({link}) · {CATEGORIES[row[2]]} | {cell(row[5])} | {cell(status)} | {links.strip(' ·')} |")
+    return "\n".join(lines)+"\n"
 
 if __name__ == "__main__":
-    main()
+    (HERE/"README.md").write_text(render())

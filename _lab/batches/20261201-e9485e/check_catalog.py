@@ -1,34 +1,24 @@
-"""Verify this batch's integration with the tracked project catalogue.
-
-Run at repository root after building and staging the catalogue. Historical
-projects are included even if they only carry a README.
-"""
+"""Validate claim identity, source paths, evidence links and the current batch gallery."""
 import json
-import subprocess
-from pathlib import Path
+from catalog import HERE, ROOT, render
 
-
-def main():
-    directory = Path("_lab/catalog/directory.json")
-    rows = json.loads(directory.read_text())
-    indexed = {r["path"]: r for r in rows}
-    assert len(rows) == len(indexed), "duplicate catalogue paths"
-    tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
-    expected = set()
-    for file in tracked:
-        parts = Path(file).parts
-        if len(parts) not in (2, 3) or parts[0].startswith((".", "_")):
-            continue
-        if len(parts) == 3 and parts[0] != "projects":
-            continue
-        if parts[-1].lower() in {"project.json", "readme.md"}:
-            expected.add("/".join(parts[:-1]))
-    assert indexed.keys() == expected, (indexed.keys() ^ expected)
-    for row in rows:
-        sha = subprocess.check_output(["git", "rev-parse", ":" + row["source"]], text=True).strip()
-        assert sha == row["blob"], row["path"]
-    print(f"Verified {len(rows)} project paths and source blobs.")
-
-
-if __name__ == "__main__":
-    main()
+claims = json.loads((HERE/"registration.json").read_text())["records"]
+assert [r["slot"] for r in claims] == [f"P{i:02}" for i in range(1,17)]
+assert [r["claim_sequence"] for r in claims] == list(range(594,610))
+assert len({r["project_path"] for r in claims}) == 16
+count = 0
+for claim in claims:
+    folder = ROOT/claim["project_path"]
+    file = folder/"project.json"
+    if not file.exists():
+        continue
+    meta = json.loads(file.read_text())
+    assert meta["project_id"] == claim["project_id"] and meta["slot"] == claim["slot"]
+    assert (folder/"README.md").is_file(), folder
+    paths = meta["evidence"]
+    assert isinstance(paths,list) and paths, folder
+    for path in paths:
+        assert (folder/path).exists(), folder/path
+    count += 1
+assert (HERE/"README.md").read_text() == render()
+print(f"16 claim receipts; {count} project records with evidence; gallery matches current records")
