@@ -43,3 +43,9 @@ Two counterexamples qualify the interpretation. Moving the same bins to a center
 ## Independent mathematical checks within the author verification
 
 The verification command exhaustively enumerates all 27 and 3,125 equally likely resampling sequences at n = 3 and 5, including tied input, and compares endpoints and CDF values. It enumerates binary sign configurations at n = 7 and 15. On raw samples, the continuous sign formula gives exact coverage of 0.964844 at n = 15 and 0.951126 at n = 51. The observed values were 0.968 and 0.948. Verification also checks invalid input, existing outputs, bin-edge conventions and exact regeneration of the full trial and summary files.
+
+## Finite-sample population calculation
+
+For order ranks L and H and target t, a closed interval misses high when fewer than L observations are at or below t. It misses low when at least H observations are strictly below t. These events are disjoint. Each count has a binomial law with probabilities obtained from the Gaussian CDF at the corresponding instrument bin edge. A grid point can have positive mass, so the weak and strict inequalities use different edges. For a half-bin expansion of radius r, evaluate the first count at t+r and the second at t−r. The finite sums are evaluated numerically in binary64. The rank choices and lattice-boundary decisions are exact.
+
+At n=51 and width 2 the latent median coincides with a grid center at phase 0 and the theoretical coverage is nearly 1. Moving the phase to 0.000001 takes the target outside a collapsed interval, giving coverage 0.00017523. Near the half-bin alignment, phase 0.499999 gives 0.95112611. At the half-bin alignment itself the lower rounded median jumps to the lower of two centers. These are predictions under the specified continuous normal distribution.
