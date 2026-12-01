@@ -28,3 +28,41 @@ Five machines start. At time 1 there is one bearing failure, one controller fail
 The second bearing failure adds 0.60 × 1/2 = 0.30 to the fleet incidence. The bearing-only calculation multiplies its own surviving fraction of 0.80 by 1/2, giving an increment of 0.40. The censor at time 2 leaves positive event-free probability with no further observation. The example reports no estimate after time 2.
 
 The complete prospective protocol specifies all seeds, stopping rules, margins and sources. [Frozen protocol](PROTOCOL.md)
+
+## Observed results
+
+At time 5 under strong competition the population first-bearing-failure probability is 29.93%. Across the simulated fleets, the average AJ estimate was 30.19% and the average 1−KM estimate was 45.43%. The latter was close to its own analytic bearing-only target of 45.12%. The discrepancy matters when describing what actually fails first in a fleet.
+
+![Errors against first-bearing-failure incidence by scenario and observation horizon](evidence/fleet-errors.png)
+
+| Frozen question at t=5 | Mean, percentage points | Simultaneous interval, pp | Outcome |
+|---|---:|---:|---|
+| H1 · AJ bias, strong | +0.263 | [−0.039, +0.565] | Inside ±1 |
+| H2 · paired MAE gain from AJ, strong | +13.337 | [+12.868, +13.806] | Above 4 |
+| H3 · 1−KM minus AJ, weak | +0.515 | [+0.487, +0.543] | Inside ±1 |
+| H4 · AJ bias, staggered stops | +0.065 | [−0.385, +0.514] | Inside ±1.5 |
+
+All four hypotheses received support within the registered simulation. In the staggered-stop fleets the mean number at risk at time 5 fell to 13.4 from 54.3 under ordinary observation. AJ's root mean squared error rose from 2.75 to 4.07 percentage points while its mean bias met the registered margin. A small average bias can coexist with appreciable uncertainty for one small fleet. The intervals in the table measure Monte Carlo precision of mean performance. The graphic's bars show across-fleet dispersion.
+
+## Run and inspect
+
+From this directory, Python 3.10+ runs the experiment and tests with the standard library. Commands were verified with CPython 3.12.14 on Linux. Only the optional plot command needs Matplotlib.
+
+```sh
+python -B clocks.py estimate examples/tied.csv 0 1 2 3
+python -B clocks.py replay staggered 17 > fleet-17.csv
+python -B clocks.py estimate fleet-17.csv 1 2 3 5
+python -B -m unittest -v
+python -B study.py reproduction
+python -B plot.py reproduction reproduction/fleet-errors.png
+```
+
+The study takes a fresh output directory. In a CSV input, each row represents a distinct machine starting at time zero. Provide finite nonnegative exit times and cause codes 0 (right-censored), 1 (bearing) or 2 (controller). The command evaluates right-continuous curves, includes failures at the horizon and leaves unsupported tail cells empty. At-risk counts include exits at the reported time. No fitting parameters come from the truth calculation.
+
+- [Observed records](results/observations.csv.gz) retain every simulated machine's scenario, replicate, unit ID, exit time and cause. Hidden latent clock times are unnecessary for estimation and can be regenerated from the protocol.
+- [Paired fleet endpoints](results/fleets.csv) include each seed, risk set, both AJ causes, event-free probability, the KM alternative and both analytic targets.
+- [Scenario summaries](results/summary.csv) contain probability-scale bias, MAE, RMSE, paired MAE improvement and KM bias relative to its own target. Positive gain favors AJ for first-failure incidence.
+- [Registered decisions](results/decisions.csv) use simultaneous intervals across the four confirmatory tests. [Unsupported endpoints](results/unsupported.csv) lists any unsupported rows. All 6,144 paired endpoints had support.
+- [Iteration evidence](ROUNDS.md) and [hand-fixture output](evidence/fixture-output.csv) document the implementation checks.
+
+These are results for independent constant-rate failure and censoring clocks, a specific fleet size and two administrative schedules. Staggered stopping was randomly allocated. Informative observation loss, dependent latent failure times, repairs and extrapolation past observation require different assumptions.
