@@ -4,7 +4,7 @@ from functools import partial
 from playwright.sync_api import sync_playwright
 
 project = pathlib.Path(__file__).resolve().parents[1]
-stage = os.getenv("STAGE","v1")
+stage = os.getenv("STAGE","v3")
 out = project / "evidence"
 server = http.server.ThreadingHTTPServer(("127.0.0.1",0),partial(http.server.SimpleHTTPRequestHandler,directory=project))
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -46,16 +46,30 @@ with sync_playwright() as p:
     with page.expect_download() as dl: page.locator("#export").click()
     payload=json.loads(pathlib.Path(dl.value.path()).read_text())
     assert payload["rounds"]==[list(a) for a in orders]
+    (project/"examples"/"meridian-412.json").write_text(json.dumps(payload,indent=2)+"\n")
     page.locator("#seed").fill("19"); page.locator("#sail").click()
     assert "0019" in page.locator("#courseNumber").inner_text()
     page.locator("#courseOpen").click()
     page.locator("#file").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b'{"version":1,"seed":999,"rounds":[["?",2]]}'})
-    assert "Invalid race sheet" in page.locator("#deskInfo").inner_text()
+    page.get_by_text("Invalid race sheet.",exact=False).wait_for()
     page.locator("#file").set_input_files({"name":"race.json","mimeType":"application/json","buffer":json.dumps(payload).encode()})
     page.wait_for_selector("dialog",state="hidden")
     assert page.locator("#signalHeading").inner_text()=="Sirocco wins!"
+    assert not page.locator("#planning").is_visible()
+    assert page.locator("#finishSheet").is_visible()
+    page.locator("#rematch").click()
+    assert page.locator("#wakeToggle").is_checked()
+    for _ in range(2): page.keyboard.press("4")
+    page.locator("#commit").click()
+    assert "3 columns behind" in page.locator("#wakeCompare").inner_text()
+    assert len(page.locator(".reveal-row").all())==2
+    page.screenshot(path=out/f"{stage}-wake.png",full_page=True)
+    page.locator("#wakeToggle").uncheck()
+    page.reload()
+    assert not page.locator("#wakeToggle").is_checked()
+    assert "3 columns behind" in page.locator("#wakeCompare").inner_text()
     assert not errors, errors
-    report={"browser":browser.version,"desktop":[1365,860],"mobile":[390,844],"seed":412,"orders":orders,"result":"Sirocco wins at beat 11","checks":["phone tap selects and commits","no mobile horizontal overflow","keyboard pick and hoist","reload pending queue","finish","replay previous beat","change seed","JSON export / invalid restore / valid restore"],"errors":errors}
+    report={"browser":browser.version,"desktop":[1365,860],"mobile":[390,844],"seed":412,"orders":orders,"result":"Sirocco wins at beat 11","checks":["phone tap selects and commits","no mobile horizontal overflow","keyboard pick and hoist","reload pending queue","finish","replay previous beat","change seed","JSON export / invalid restore / valid restore","finish sheet replaces planning controls","same-seed ghost rematch yields 3-column deficit to previous wake","both flags revealed with rulings","ghost visibility and delta persist after reload"],"errors":errors}
     print(json.dumps(report,ensure_ascii=False,indent=2))
     (out/f"{stage}-browser.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     browser.close()

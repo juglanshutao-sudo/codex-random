@@ -6,6 +6,8 @@ import xml.etree.ElementTree as ET
 from osgeo import ogr
 import pyproj
 
+ogr.UseExceptions()
+
 out, src = map(Path, sys.argv[1:])
 sphere = pyproj.Geod(a=6371008.8, f=0)
 ellipsoid = pyproj.Geod(ellps="WGS84")

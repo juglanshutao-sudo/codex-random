@@ -35,3 +35,18 @@ for(let seed=0;seed<64;seed++){
 }
 assert.ok(finishes>48);
 console.log(JSON.stringify({seeds:64,beats:checked,finishLineResults:finishes,timeoutResults:64-finishes,checks:"correct gate side and endpoint, finish gate, no-go, tack cost, crossing, swap, priority, swapped-order invariance, replay"},null,2));
+
+// A priority holder cannot sail through a boat forced to remain at its starting point.
+const blocked=r.adjudicate([boat(0,6,"S"),boat(1,6,"N")],[move(boat(2,6)),move(boat(2,6))],["S","E"]);
+assert.deepEqual(blocked.map(x=>[x.boat.x,x.boat.y]),[[0,6],[1,6]]);
+// North–south reflection of the course and commands preserves single-boat moves.
+const flip={N:"S",S:"N",E:"E",H:"H"}, mirrored=gates.map(g=>({...g,y:6-g.y}));
+let reflections=0;
+for(let x=0;x<12;x++)for(let y=0;y<7;y++)for(const air of ["N","E","S"])for(const heading of ["N","E","S"])for(const f of r.flags){
+  const b=boat(x,y,heading,x<5?0:x<9?1:2);
+  const a=r.aim(b,f,air,gates);
+  const other=r.aim({...b,y:6-y,heading:flip[heading]},flip[f],flip[air],mirrored);
+  assert.deepEqual(other.boat,{...a.boat,y:6-a.boat.y,heading:flip[a.boat.heading]});
+  reflections++;
+}
+console.log("Mirrored single-boat transitions:",reflections,". Yielded-boat swept path: clear.");

@@ -41,6 +41,14 @@ class StitchTest(unittest.TestCase):
         self.assertIn("line:80% align:start\n再听。", vtt)
         self.assertEqual(ledger["cues"][0]["start_ticks"], 270000)
 
+    def test_relabel_whole_local_clock_beyond_half_period(self):
+        a = "00:00:03.000 --> 00:00:05.000\nacross\n"
+        b = "14:00:03.000 --> 14:00:05.000\nacross\n"
+        path = self.playlist([header() + a + "\n" + a, header(local="14:00:00.000") + b])
+        _, ledger = cs.reconstruct(path)
+        self.assertEqual([c["start_ticks"] for c in ledger["cues"]], [270000, 270000])
+        self.assertEqual(ledger["copies_removed"], 1)
+
     def test_original_demo(self):
         vtt, ledger = cs.reconstruct(ROOT / "examples/tide-clock/index.m3u8")
         self.assertEqual([s["epoch"] for s in ledger["segments"]], [0, 1, 1])

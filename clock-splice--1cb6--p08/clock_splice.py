@@ -186,6 +186,8 @@ def reconstruct(path, origin_pts=None):
     output, sources, clocks = [], [], []
     origin, previous = origin_pts, None
     prior = {}
+    elapsed = Fraction(0)
+    last_cue_reference = None
     for seg in segments:
         try:
             mapping, cues = parse_fragment(seg.path.read_text(encoding="utf-8-sig"))
@@ -195,8 +197,17 @@ def reconstruct(path, origin_pts=None):
             # LOCAL may be far outside this segment. Compare maps at the same
             # local coordinate before choosing a 33-bit epoch.
             intercept = raw - local * 90
-            if previous is not None:
+            if cues and last_cue_reference is not None:
+                # A muxer can relabel LOCAL and every cue without changing
+                # presentation time. Anchor at content instead of a label.
+                cue_clock = min(cue.start for cue in cues) * 90
+                last_start, last_time = last_cue_reference
+                expected = last_time + round((elapsed - last_start) * 90000)
+                intercept = unwrap((intercept + cue_clock) % PERIOD, expected) - cue_clock
+            elif previous is not None:
                 intercept = unwrap(intercept % PERIOD, previous)
+            if cues:
+                last_cue_reference = (elapsed, intercept + min(cue.start for cue in cues) * 90)
             previous = intercept
             tick = intercept + local * 90
             if origin is None:
@@ -226,6 +237,7 @@ def reconstruct(path, origin_pts=None):
                                            local_start_ms=cue.start, local_end_ms=cue.end, settings=cue.settings))
                 current[key].append(index)
             prior = current
+            elapsed += seg.duration
         except (ValueError, OSError) as exc:
             raise InputError(f"{seg.uri} (sequence {seg.sequence}): {exc}") from exc
     order = sorted(range(len(output)), key=lambda i: output[i].start)

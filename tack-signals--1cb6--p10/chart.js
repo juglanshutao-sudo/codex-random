@@ -27,9 +27,9 @@ const Chart = (() => {
    const label=i===2?"FINISH":"M"+(i+1);
    return '<g><path d="M'+x+' '+a+'V'+b+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-dasharray="5 5"/>'+
    [a,b].map(y=>'<g transform="translate('+x+' '+y+')"><ellipse cy="4" rx="9" ry="3" fill="#688f82"/><path d="M-6 2 -4 -6 0 -10 4 -6 6 2Q0 7 -6 2Z" fill="'+ivory+'" stroke="'+c+'" stroke-width="1.4"/><path d="M-4 -6 4 -6 5 -2 -5 -2Z" fill="'+c+'"/></g>').join("")+
-   '<rect x="'+(x+9)+'" y="'+(a-11)+'" width="'+(i===2?57:32)+'" height="20" fill="'+(active?c:ivory)+'" stroke="'+c+'"/><text x="'+(x+14)+'" y="'+(a+3)+'" class="chart-label" fill="'+(active?ivory:c)+'">'+label+'</text></g>';
+   '<g class="gate-badge '+(i===2?'finish':'')+'"><rect x="'+(x+9)+'" y="'+(a-11)+'" width="'+(i===2?57:32)+'" height="20" fill="'+(active?c:ivory)+'" stroke="'+c+'"/><text x="'+(x+14)+'" y="'+(a+3)+'" class="chart-label" fill="'+(active?ivory:c)+'">'+label+'</text></g></g>';
  }
- function render(state, frames=[], queue=[], desc="Race chart"){
+ function render(state, frames=[], queue=[], desc="Race chart",ghost=null){
    const gates=Regatta.course(state.seed), boats=state.boats;
    let grid="";
    for(let i=0;i<=12;i++)grid+='<path d="M'+X(i)+' 47V398"/>';
@@ -39,6 +39,12 @@ const Chart = (() => {
      const path=[Regatta.start(state.seed).boats[i],...frames.map(f=>f.state.boats[i])].map(b=>X(b.x)+","+Y(b.y)).join(" ");
      return '<polyline fill="none" stroke="'+(i?ink:scarlet)+'" stroke-width="3" opacity=".8" stroke-dasharray="'+(i?"4 3":"9 3")+'" points="'+path+'"/>';
    }).join("");
+   let wake="";
+   if(ghost){
+     const path=[Regatta.start(state.seed).boats[0],...ghost.map(f=>f.state.boats[0])], last=path.at(-1);
+     const coords=path.map(p=>X(p.x)+","+Y(p.y)).join(" ");
+     wake='<polyline points="'+coords+'" fill="none" stroke="#f5efd5" stroke-width="6"/><polyline points="'+coords+'" fill="none" stroke="#86580a" stroke-width="3.3" stroke-dasharray="3 5"/><ellipse cx="'+X(last.x)+'" cy="'+Y(last.y)+'" rx="27" ry="18" fill="none" stroke="#86580a" stroke-width="2.5" stroke-dasharray="4 3"/>';
+   }
    let projection="",peek=boats[0];
    for(let i=0;i<queue.length && peek.leg<3;i++){
      const p=Regatta.aim(peek,queue[i],Regatta.wind(state.seed,state.beat+i),gates).boat;
@@ -51,7 +57,7 @@ const Chart = (() => {
    '<g stroke="#719e94" stroke-width=".7" stroke-dasharray="2 5">'+grid+'</g><rect x="12" y="12" width="828" height="420" fill="none" stroke="#739c8e" stroke-width=".7"/>'+
    '<text x="29" y="39" class="chart-italic" fill="#526652">Capstan Point</text><text x="789" y="414" text-anchor="end" class="chart-italic" fill="#526652">Low Water Head</text>'+compass()+
    '<polyline points="'+points+'" fill="none" stroke="#f4eed7" stroke-width="5" opacity=".85"/><polyline points="'+points+'" fill="none" stroke="#739f93" stroke-width="1.2" stroke-dasharray="6 5"/>'+
-   gates.map((g,i)=>gate(g,i,boats[0].leg)).join("")+tracks+projection+ship(boats[1],1)+ship(boats[0],0)+
+   gates.map((g,i)=>gate(g,i,boats[0].leg)).join("")+wake+tracks+projection+ship(boats[1],1)+ship(boats[0],0)+
    '<g transform="translate(30 409)" fill="'+ink+'"><path d="M0 0h55m-55 -4v7m55 -7v7" stroke="'+ink+'" stroke-width="1.5"/><text x="66" y="4" class="map-note">1 COLUMN</text></g>';
  }
  return {render};

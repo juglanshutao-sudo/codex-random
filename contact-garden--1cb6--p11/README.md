@@ -11,7 +11,7 @@
 从本项目目录运行。生成 SVG 和清单只需 Python 3.10+ 标准库。附印 PNG 时需要命令行可用的 Inkscape。此处在 Linux 的 Python 3.12、Inkscape 1.4 上验证。
 
 ```sh
-python3 contact_garden.py --seed ebb-tide --family mixed --count 3 --exposure 0.70 --paper folio --grain 0.75 --png --out my-edition
+python3 contact_garden.py --seed ebb-tide --family mixed --count 3 --exposure 0.70 --paper folio --grain 0.75 --pressure 0.66 --png --out my-edition
 python3 contact_garden.py --seed 海风 --family lace --count 4 --exposure .35 --paper square --out four-ferns
 ```
 
@@ -23,14 +23,37 @@ python3 contact_garden.py --seed 海风 --family lace --count 4 --exposure .35 -
 | `--seed`、`--count` | 同一版次的文字种子与 1 至 24 张个体印相 |
 | `--paper` | `folio` 600×800，`square` 680×680，`wide` 850×620，单位为 SVG 用户单位 |
 | `--exposure` | 0 至 1，控制蓝底显色与标本透射 |
+| `--pressure` | 0 至 1，低压的悬空组织投下柔软接触影，高压使轮廓贴紧纸面 |
 | `--grain` | 0 至 1，控制纸面纹理强度 |
 | `--png` | 另印 720 像素宽的单张和 1080 像素宽的整版校样 |
 
 大幅印刷可用 Inkscape 将矢量单张导出，例如 `inkscape my-edition/01-lace.svg -w 2400 -o large.png`。SVG 的字体栈优先 DejaVu Sans Mono 和 Liberation Serif，换字体会影响字宽。SVG 的几何路径和参数不依赖系统字体。建议编辑路径前另存副本，再在 XML 编辑器内找到编号对应的 `growth` 定义；图版的 `impression` 组同时引用这套轮廓。
 
+## 读校样
+
+左上为短曝光、低压，右上只增加压紧程度；下一排是相同叶片在长曝光下的表现。观察中间交叉处、叶脉和右侧的叶缘，压紧保留更多中间调的细节。每格来自 1200 像素宽原版的同一处。
+
+![同一对宽叶在两档曝光和两档玻璃压力下的局部校样](examples/press-study.png)
+
+同属的三株潮汐蕾蕨只更换种子，方纸、曝光和压力相同。右侧种子为“漂沙”。
+
+![三枚种子生成的同属羽叶，在相同纸面上的左倾、右倾、枝距与小叶密度](examples/family-study.png)
+
 ## 生成依据
 
-每个主轴从同一近基点发枝，以弯曲中线和局部切向确定叶片角度。羽状枝形成两级互生小叶，宽叶保留侧脉，种囊由果梗末端闭合曲线及纵肋构成。种子、编号、族别、轴号、节点号派生独立伪随机流。曝光和纸纹只在印相阶段使用。重叠处累计遮光，在 SVG 中用淡纸色的透明叠绘表达，纸纹叠在印层上。
+侧枝从各自的母轴节点长出，以弯曲中线和局部切向确定叶片角度。越近枝尖，支轴逐步变细。羽状枝形成两级互生小叶，卷曲的幼叶从近根处分出；宽叶在中脉两侧发出弧脉，种囊顺重力方向垂于分叉果梗。种子、编号、族别、轴号、节点号派生独立伪随机流。曝光、玻璃压力和纸纹只在印相阶段使用。茎、平展叶片和鼓起的组织分成三个离纸高度；压力影响投影距离、影缘宽度与直印强度。重叠处累计遮光，在 SVG 中用淡纸色的透明叠绘表达，纸纹叠在印层上。
+
+## 验证与边界
+
+```sh
+python3 -B test_prints.py
+python3 -B review/check_contact.py
+python3 -B review/proof.py --out my-proofs
+```
+
+第一条只需标准库，核对重印、扩册、编码、拒绝输入和 SVG 引用。后两条需 Inkscape 与 Pillow；此处使用 Pillow 13.0.0。九个 240 像素宽的独立器官蒙版覆盖纸面 2.03% 至 5.57%，全部留在版框内。1200 像素宽宽叶校样中，单改压力和单改曝光的局部平均 RGB 绝对差分别为 2.125 和 35.680。实物纸张、打印机与工作室压玻璃条件尚无对照；上述像素量以本版渲染器为准。
+
+[阶段试验与审查记录](review/ITERATIONS.md) · [原始蒙版与曝光结果](review/v3-proof.json)
 
 ## 参照与许可
 

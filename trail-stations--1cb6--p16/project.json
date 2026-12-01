@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-1cb6b284",
+  "project_id": "20261201-1cb6b284-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "步道里程桩",
+  "category": "C",
+  "claim_sequence": 192,
+  "purpose": "步道和轨迹制图者",
+  "main_user_action": "从分段路径按沿线距离放桩",
+  "core_mechanism": "球面弧长内插与分段里程，不在断点间虚构道路，正确穿越反经线",
+  "inputs_outputs": "GPX 轨迹与间距→带距离标记的航点与清单",
+  "distinct_from_related_projects": [
+    "多人空闲区间已有在研登记，本题完全更换为地理折线线性参考"
+  ],
+  "project_path": "trail-stations--1cb6--p16",
+  "title": "步道里程桩",
+  "version": "V3",
+  "status": "已完成研发与独立复验",
+  "reviewer": "/root/p10",
+  "research": false,
+  "exploration": false,
+  "demand_counted": true,
+  "demand_evidence": "https://gis.stackexchange.com/questions/295068/auto-generating-waypoints-to-a-gpx-file-along-track-hiking-path-not-as-crow-f",
+  "technology": "Python 3.10+ 标准库 GPX CLI",
+  "keywords": [
+    "GPX",
+    "chainage",
+    "great-circle interpolation",
+    "waypoint",
+    "antimeridian"
+  ],
+  "entry": "trail_stations.py",
+  "readme": "README.md",
+  "preview": "evidence/stone-stations.png",
+  "demo": "evidence/stone-final/stations.csv",
+  "run": "python trail_stations.py examples/stone-mountain.gpx --spacing 250 --out field-sheet",
+  "outcome": "实测 2,400 点轨迹产生 12 桩，PROJ 复算最大坐标差 0.062 毫米；在停录段延续里程且保留两端观测。",
+  "evidence": [
+    "evidence/stone-final/stations.gpx",
+    "evidence/stone-final/stations.csv",
+    "evidence/reference.txt",
+    "evidence/schema.txt",
+    "evidence/v3-tests.txt",
+    "evidence/independent-review.md"
+  ]
+}

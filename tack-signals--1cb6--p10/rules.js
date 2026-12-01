@@ -62,7 +62,7 @@ const Regatta = (() => {
       const holdsCourse = before.map((boat,i)=>boat.heading===flags[i]);
       if (holdsCourse[0] !== holdsCourse[1]) winner = holdsCourse[0] ? 0 : 1;
     }
-    if (winner < 0 || same(moves[winner].boat,before[1-winner]))
+    if (winner < 0 || contact(before[winner],before[1-winner],moves[winner].boat,before[1-winner]))
       return [hold(0,"Crossing conflict · both yield"),hold(1,"Crossing conflict · both yield")];
     return moves.map((m,i)=> i===winner ? {...m,note:m.note+" · right of way"} : hold(i,"Yielded to right of way"));
   }
@@ -78,7 +78,7 @@ const Regatta = (() => {
     const done = boats.some(b=>b.leg===3), timed = beat===MAX;
     let result=null;
     if (done || timed) {
-      const scores=boats.map(b=>done ? Number(b.leg===3) : standing(b,gates));
+      const scores=boats.map(b=>done ? Number(b.leg===3) : b.leg*1000+b.x*10-Math.max(0,Math.abs(b.y-gates[b.leg].y)-1));
       result={winner:Math.sign(scores[0]-scores[1]), timed:!done};
     }
     return {state:{seed:state.seed,beat,boats,result},orders:orders.slice(),air,notes:moves.map(m=>m.note)};
