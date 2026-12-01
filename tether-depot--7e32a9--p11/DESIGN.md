@@ -15,4 +15,5 @@ The selected style follows the Codex Designer wish workflow. It uses an editoria
 | --- | --- |
 | V0 | Built rules and solver after recording the failing test run. Independently instrumented test cases verify open-square contraction, pillar loop preservation and unwind. |
 | V1 | Four original bays, budget-certified solver, playable controls, persistent clears, checked replay and browser evidence. |
-| V2, V3 | Pending independent review and subsequent revisions. |
+| V2 | Fixed an independently reproduced replay roundtrip problem. Successful live runs and imports now share a 10,000-move limit. The board header exposes the budget, with the touch pad next to the board. |
+| V3 | Versioned room-aware replay codes, validation before state replacement, and a fifth bay whose 36-move shortest solution uses eight rope edges. Existing raw replay strings remain accepted. |

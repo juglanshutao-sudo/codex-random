@@ -31,3 +31,20 @@ test('campaign solutions verify and their certified budgets cannot be reduced', 
     assert.equal(solve({...stage,budget: stage.budget-1}),null);
   }
 });
+
+test('replay codes identify the intended bay while legacy moves use the selected bay', () => {
+  const {decodeReplay, encodeReplay} = require('./core.js');
+  assert.deepEqual(decodeReplay(encodeReplay(4, 'RL'),0), {index:4,moves:'RL'});
+  assert.deepEqual(decodeReplay(' Dr ',2), {index:2,moves:'DR'});
+  assert.throws(() => decodeReplay('TD1:missing:RL',0), /Unknown loading bay/);
+  assert.throws(() => decodeReplay('TD2:turning-bay:RL',0), /Invalid Tether Depot/);
+});
+
+test('replay trace accepts the exact live run limit and rejects one extra move', () => {
+  const {trace, MOVE_LIMIT} = require('./core.js');
+  const moves = 'RL'.repeat(MOVE_LIMIT / 2);
+  const states = trace(scenarios[1],moves);
+  assert.equal(states.length, MOVE_LIMIT + 1);
+  assert.deepEqual(states.at(-1), initial(scenarios[1]));
+  assert.throws(() => trace(scenarios[1], moves + 'R'), /10,000 moves/);
+});

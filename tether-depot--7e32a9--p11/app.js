@@ -68,7 +68,9 @@ function render(message) {
   $('room').textContent=stage.name;
   $('moves').textContent=moves.length+' moves';
   $('progress').textContent=cleared.size+' / '+rooms.length+' cleared';
-  $('rope-size').textContent=(state.rope.length-1)+' / '+stage.budget+' rope lengths';
+  const ropeSize=(state.rope.length-1)+' / '+stage.budget+' rope lengths';
+  $('rope-size').textContent=ropeSize;
+  $('board-rope-size').textContent=ropeSize;
   $('meter').replaceChildren(...Array.from({length:stage.budget},(_,i)=>{
     const mark=document.createElement('i');mark.classList.toggle('fill',i<state.rope.length-1);return mark;
   }));
@@ -90,6 +92,10 @@ function finish(state) {
 }
 
 function go(dir) {
+  if (moves.length === Tether.MOVE_LIMIT) {
+    render('Run limit reached. Share this replay, undo, or reset.');
+    return;
+  }
   const result=Tether.advance(stage,history.at(-1),dir);
   if(result.reason) {
     render({tether:'The cable is taut. Retrace or tighten its path.',crate:'The crate has no room to move.',wall:'The passage is blocked.',closed:'All crates loaded.'}[result.reason]);
@@ -121,15 +127,19 @@ $('hint').onclick=()=>{
   } catch { render('Hint search reached its limit. Try undoing a few moves.'); }
 };
 $('next').onclick=()=>select(index+1);
-$('copy').onclick=()=>{$('replay').value=moves;};
+$('copy').onclick=()=>{$('replay').value=Tether.encodeReplay(index,moves);};
 $('load').onclick=()=>{
-  const candidate=$('replay').value.trim().toUpperCase();
-  if(candidate.length>2000) return render('Replay can contain at most 2,000 moves.');
   try {
-    const state=Tether.replay(stage,candidate);
-    let prev=Tether.initial(stage);
-    history=[prev,...[...candidate].map(move=>prev=Tether.advance(stage,prev,move).state)];
-    moves=candidate; finish(state); render(state.won?'Replay loaded. All crates delivered.':'Replay loaded.');
+    const decoded=Tether.decodeReplay($('replay').value,index);
+    const nextStage=rooms[decoded.index];
+    const nextHistory=Tether.trace(nextStage,decoded.moves);
+    index=decoded.index;
+    stage=nextStage;
+    history=nextHistory;
+    moves=decoded.moves;
+    const state=history.at(-1);
+    finish(state);
+    render(state.won?'Replay loaded. All crates delivered.':'Replay loaded.');
   } catch(error) { render(error.message); }
 };
 addEventListener('keydown',event=>{

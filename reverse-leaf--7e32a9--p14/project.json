@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P14",
+  "slot": "P14",
+  "title": "逆页机 · Reverse Leaf",
+  "category": "G",
+  "owner": "/root/p14",
+  "project_path": "reverse-leaf--7e32a9--p14",
+  "purpose": "体验确定性程序的反向调试和历史分叉",
+  "core_mechanism": "用指令级逆向增量恢复栈机状态，以输入和状态摘要验证历史分支",
+  "version": "V1",
+  "status": "in_review",
+  "run": "go run . program examples/fork.json",
+  "evidence": ["evidence/v0-green.txt", "evidence/v1-tests.txt", "evidence/cli.txt"]
+}

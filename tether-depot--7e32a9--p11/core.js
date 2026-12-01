@@ -1,4 +1,5 @@
 'use strict';
+const MOVE_LIMIT = 10000;
 const DIRECTIONS = Object.freeze({U:[0,-1], R:[1,0], D:[0,1], L:[-1,0]});
 
 function parse(name, budget, rows) {
@@ -69,15 +70,22 @@ function advance(stage, state, move) {
   return {state:{player, crates, rope, won:crates.every(i=>stage.goals.has(i))}, reason:null};
 }
 
-function replay(stage, moves) {
+function trace(stage, moves) {
   if (typeof moves !== 'string' || !/^[URDL]*$/.test(moves)) throw Error('Invalid replay direction.');
+  if (moves.length > MOVE_LIMIT) throw Error('Replay can contain at most 10,000 moves.');
   let state = initial(stage);
+  const states = [state];
   for (const [i, move] of [...moves].entries()) {
     const result = advance(stage,state,move);
     if (result.reason) throw Error('Move '+(i+1)+': '+result.reason);
     state = result.state;
+    states.push(state);
   }
-  return state;
+  return states;
+}
+
+function replay(stage, moves) {
+  return trace(stage, moves).at(-1);
 }
 
 function solve(stage, start = initial(stage), limit = 250000) {
@@ -104,6 +112,23 @@ const scenarios = [
   parse('Turning Bay', 4, ['#######','#O....#','#..B.T#','#.....#','#######']),
   parse('Pillar Ring', 6, ['#######','#O....#','#.#B.T#','#.....#','#.....#','#######']),
   parse('Double Intake', 6, ['########','#O.....#','#.B..T.#','#.#....#','#..B.T.#','#......#','########']),
+  parse('Return Freight', 8, ['#########','#O......#','#.#B.T..#','#.......#','#.##B.T.#','#.......#','#########']),
 ];
-const Tether = {parse, initial, advance, replay, solve, scenarios};
+const roomCodes = ['entry-shed', 'turning-bay', 'pillar-ring', 'double-intake', 'return-freight'];
+
+function decodeReplay(input, selected) {
+  const candidate = input.trim();
+  if (!candidate.includes(':')) return {index:selected, moves:candidate.toUpperCase()};
+  const match = /^TD1:([a-z-]+):([URDL]*)$/i.exec(candidate);
+  if (!match) throw Error('Invalid Tether Depot replay code.');
+  const index = roomCodes.indexOf(match[1].toLowerCase());
+  if (index < 0) throw Error('Unknown loading bay in replay code.');
+  return {index, moves:match[2].toUpperCase()};
+}
+
+function encodeReplay(index, moves) {
+  return 'TD1:'+roomCodes[index]+':'+moves;
+}
+
+const Tether = {parse, initial, advance, trace, replay, solve, scenarios, MOVE_LIMIT, decodeReplay, encodeReplay};
 if (typeof module !== 'undefined') module.exports = Tether;

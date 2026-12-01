@@ -7,17 +7,17 @@
 <nav id="rooms" aria-label="Loading bays"></nav>
 <section class="warehouse">
 <div class="board">
-<div class="board-head"><h2 id="room"></h2><span id="moves"></span></div>
+<div class="board-head"><h2 id="room"></h2><div class="board-counts"><span id="moves"></span><span id="board-rope-size"></span></div></div>
 <canvas id="plan" width="720" height="600" aria-label="Warehouse floor plan"></canvas>
 <p id="status" role="status">Push each crate onto a loading mark.</p>
+<div class="pad" aria-label="Move">
+<button data-dir="U" aria-label="Up">↑</button><button data-dir="L" aria-label="Left">←</button><button data-dir="D" aria-label="Down">↓</button><button data-dir="R" aria-label="Right">→</button>
+</div>
 </div>
 <aside>
 <h2>Spool</h2>
 <div id="meter" aria-hidden="true"></div><p id="rope-size"></p>
 <div class="actions"><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button><button id="next" hidden>Next bay</button></div>
-<div class="pad" aria-label="Move">
-<button data-dir="U" aria-label="Up">↑</button><button data-dir="L" aria-label="Left">←</button><button data-dir="D" aria-label="Down">↓</button><button data-dir="R" aria-label="Right">→</button>
-</div>
 <details><summary>How to play</summary><p>Move with arrows or WASD. Walk into a crate to push it one space. Put every crate on a striped loading mark.</p><p>The rope runs from the brass anchor to you. Reverse a step to reel it in. Three successive sides of a clear square tighten to one. A pillar can keep slack trapped until you unwind.</p></details>
 <details><summary>Replay</summary><p><label for="replay">Move sequence for this bay</label></p><textarea id="replay" rows="2" spellcheck="false"></textarea><div class="actions"><button id="load">Load replay</button><button id="copy">Show current moves</button></div></details>
 </aside></section></main></body></html>
