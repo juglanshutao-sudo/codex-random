@@ -25,3 +25,9 @@ The report contains all mapped data in memory. Use local, moderate-sized archive
 ## Evidence and sources
 
 See [design and source notes](docs/design.md), [iteration evidence](docs/iterations.md) and the [V0 fixture oracle](evidence/probe.py).
+
+## Finding a spelling mismatch
+
+In the estuary archive, the raw extension identifier `e01 ` contains a trailing space. Its exact join is an orphan. The trace and issue handoff also show the nearby core spelling `E01` with its source row. Inspect the notebook before changing the data. Hints use Unicode case folding, canonical composition and trimmed outer whitespace. They preserve all candidate spellings in case of collisions. [Example trace](evidence/spelling-trace.json) · [Saved issue handoff](evidence/estuary-handoff.json)
+
+Choose an output outside the unpacked archive for repeated runs. Existing files inside that archive are protected, including EML and other ancillary members. To check the seeded 20,000-row example run `python -B evidence/check_hints.py`.

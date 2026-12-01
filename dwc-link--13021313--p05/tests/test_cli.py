@@ -72,3 +72,34 @@ class Audit(unittest.TestCase):
         (self.archive / "specimens.csv").write_text('head\n1;"oops')
         self.cli("audit", self.archive, "-o", out, code=2)
         self.assertEqual(out.read_text(), "keep")
+
+    def test_ancillary_and_new_in_archive_output(self):
+        metadata = self.archive / "eml.xml"
+        metadata.write_bytes(b"<eml/>")
+        self.cli("audit", self.archive, "-o", metadata, code=2)
+        self.assertEqual(metadata.read_bytes(), b"<eml/>")
+        report = self.archive / "new.json"
+        self.cli("audit", self.archive, "-o", report)
+        original = report.read_bytes()
+        self.cli("audit", self.archive, "-o", report, code=2)
+        self.assertEqual(report.read_bytes(), original)
+        alias = self.archive / "metadata-link"
+        alias.symlink_to(metadata)
+        self.cli("audit", self.archive, "-o", alias, code=2)
+        self.assertTrue(alias.is_symlink())
+
+    def test_spelling_hints_leave_orphan_unlinked(self):
+        with (self.archive / "events.csv").open("a", encoding="utf8") as fp:
+            fp.write("North,Café\nSouth,CAFÉ\nPier,0012\n")
+        ext = self.archive / "specimens.csv"
+        ext.write_bytes(ext.read_bytes() + '5;check;cafe\u0301 \n6;check;12\n'.encode("utf8"))
+        meta = self.archive / "meta.xml"
+        meta.write_text(meta.read_text().replace('ISO-8859-1','UTF-8'))
+        ext.write_bytes(ext.read_bytes().replace(b'caf\xe9;', 'café;'.encode()))
+        rep = dw.audit(self.archive)
+        routing = dw.handoff(rep, dw.worklist(rep))
+        hints = {r["key"]: r for r in routing["entries"] if "orphan" in r["issues"]}
+        self.assertEqual({h["key"] for h in hints["cafe\u0301 "]["spelling_hints"]}, {"Café", "CAFÉ"})
+        self.assertEqual(hints["cafe\u0301 "]["candidates"], [])
+        self.assertEqual(hints["12"]["spelling_hints"], [])
+        self.assertEqual(hints["e01 "]["spelling_hints"][0]["core_rows"], ["t0.f0.r1"])

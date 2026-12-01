@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import tempfile
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
@@ -206,6 +207,26 @@ def report(path):
     return obj
 
 
+def comparison_key(key):
+    # NFC recognizes canonically equivalent spellings without erasing punctuation or zeros.
+    return unicodedata.normalize("NFC", unicodedata.normalize("NFC", key.strip()).casefold())
+
+
+def suggestion_index(rep):
+    by_spelling = defaultdict(list)
+    for key, refs in rep["core_index"].items():
+        normalized = comparison_key(key)
+        if normalized:
+            by_spelling[normalized].append({"key": key, "core_rows": refs})
+    return by_spelling
+
+
+def suggestions(key, by_spelling):
+    if not key:
+        return []
+    return [entry for entry in by_spelling.get(comparison_key(key), ()) if entry["key"] != key]
+
+
 def worklist(rep):
     return {"schema": "dwc-link/review-1", "fingerprint": rep["fingerprint"],
             "entries": [{"ref": row["ref"], "file": row["file"], "lines": row["lines"],
@@ -225,6 +246,7 @@ def handoff(rep, review):
         entries[row["ref"]] = row
     if set(entries) != {r["ref"] for r in expected["entries"]}:
         raise InputError("review row set differs from this audit")
+    by_spelling = suggestion_index(rep)
     for row in expected["entries"]:
         edit = entries[row["ref"]]
         if (any(edit.get(k) != row[k] for k in ("file", "lines", "key", "issues"))
@@ -233,11 +255,13 @@ def handoff(rep, review):
                 or (edit["decision"] != "open" and not edit["note"].strip())):
             raise InputError(f"invalid review decision or source evidence at {row['ref']}")
         row.update(decision=edit["decision"], note=edit["note"], candidates=rep["core_index"].get(row["key"], []))
+        if "orphan" in row["issues"]:
+            row["spelling_hints"] = suggestions(row["key"], by_spelling)
     expected["decisions"] = dict(Counter(r["decision"] for r in expected["entries"]))
     return expected
 
 
-def save(path, text):
+def save(path, text, create_only=False):
     if path is None:
         sys.stdout.write(text)
         return
@@ -251,7 +275,11 @@ def save(path, text):
             os.unlink(name)
             raise
     try:
-        os.replace(name, path)
+        if create_only:
+            # Publish the completed output atomically only if this name is still unused.
+            os.link(name, path)
+        else:
+            os.replace(name, path)
     finally:
         Path(name).unlink(missing_ok=True)
 
@@ -276,12 +304,15 @@ def main():
     try:
         if args.output and args.output.resolve() in {p.resolve() for p in (args.input, getattr(args, "decisions", None)) if p}:
             raise InputError("output would overwrite an input")
+        create_only = False
         if args.command == "audit":
+            if args.output and args.input.is_dir():
+                # os.replace operates on the directory entry itself, including symlinks.
+                destination = args.output.parent.resolve() / args.output.name
+                create_only = destination.is_relative_to(args.input.resolve())
+                if create_only and (destination.exists() or destination.is_symlink()):
+                    raise InputError("output would replace an existing archive member")
             rep = audit(args.input)
-            if args.output and args.input.is_dir() and args.output.resolve().is_relative_to(args.input.resolve()):
-                rel = args.output.resolve().relative_to(args.input.resolve()).as_posix()
-                if rel in rep["sources"]:
-                    raise InputError("output would overwrite archive data")
             result = rep
         else:
             rep = report(args.input)
@@ -290,9 +321,9 @@ def main():
             elif args.command == "handoff":
                 result = handoff(rep, json.loads(args.decisions.read_text(encoding="utf-8")))
             else:
-                result = {"key": args.key, "candidates": rep["core_index"].get(args.key, []),
+                result = {"key": args.key, "spelling_hints": suggestions(args.key, suggestion_index(rep)), "candidates": rep["core_index"].get(args.key, []),
                           "rows": [r for r in rep["rows"] if r["key"] == args.key]}
-        save(args.output, render(result))
+        save(args.output, render(result), create_only)
         return int(args.command == "audit" and args.check and rep["rows_with_issues"] > 0)
     except (OSError, ValueError, KeyError, TypeError, LookupError, ET.ParseError, zipfile.BadZipFile, RuntimeError) as exc:
         print(f"dwc-link: {exc}", file=sys.stderr)
