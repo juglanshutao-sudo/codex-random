@@ -102,7 +102,16 @@ function render() {
   if(state.status==='won') message='Exit reached at '+coord(chart,state.pos)+' in '+state.log.length+' turns.';
   if(state.status==='lost') message='Out of turns. Your position was '+coord(chart,state.pos)+'.';
   $('feedback').textContent=message;
-  $('advance').hidden=state.status==='active';
+  const terminal=state.status!=='active';
+  $('costs').hidden=!terminal;
+  if(terminal) {
+    const bumps=state.log.filter(entry=>entry.detail==='Wall contact').length;
+    const scans=chart.pulses-state.pulses;
+    const walked=state.log.length-bumps-scans;
+    $('costs').textContent=[walked+' walked',scans+(scans===1?' pulse':' pulses'),
+      bumps+(bumps===1?' wall contact':' wall contacts')].join(' · ');
+  } else $('costs').textContent='';
+  $('advance').hidden=!terminal;
   $('advance').textContent=state.status==='won' && index<2?'Open next chamber →':'Launch again ↻';
   $('advance').onclick=()=>state.status==='won' && index<2?openChapter(index+1):openChapter(index,true);
   const logs=state.log.map((entry,i)=>[pad(i+1),entry.action==='pulse'?'Pulse sent':'Move '+dirNames[entry.action],

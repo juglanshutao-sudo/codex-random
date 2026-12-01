@@ -36,6 +36,7 @@ def main():
         for action in 'EEESSSESSEEEE':
             page.locator(f'button[data-dir="{action}"]').click()
         assert 'Exit reached at J7 in 14 turns.' in page.locator('#feedback').inner_text()
+        assert page.locator('#costs').inner_text()=='13 walked · 1 pulse · 0 wall contacts'
         assert page.locator('#pulse').is_disabled()
         page.screenshot(path=args.output/'win.png')
         page.locator('#advance').click()
@@ -48,6 +49,7 @@ def main():
         for _ in range(20):
             page.keyboard.press('ArrowUp')
         assert page.locator('#feedback').inner_text()=='Out of turns. Your position was B2.'
+        assert page.locator('#costs').inner_text()=='0 walked · 1 pulse · 20 wall contacts'
         page.screenshot(path=args.output/'loss.png')
         page.locator('#advance').click()
         assert page.locator('#energy').inner_text()=='21'
