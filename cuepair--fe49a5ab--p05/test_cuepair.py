@@ -90,3 +90,50 @@ class Sources(unittest.TestCase):
                 winners = [n for n in pool.map(writer,range(8)) if n is not None]
             self.assertEqual(winners,[json.loads(p.read_bytes())['n']])
             self.assertEqual(list(p.parent.iterdir()),[p])
+
+
+class PublishedTracks(unittest.TestCase):
+    def test_initial_layout_line_and_actual_empty_cue(self):
+        c = parse(b'1\n00:00:00,000 --> 00:00:01,000\n \n speech  \n\n')
+        self.assertEqual(c[0].text, ' \n speech  ')
+        with self.assertRaisesRegex(ValueError,'empty cue'):
+            parse(b'1\n00:00:00,000 --> 00:00:01,000\n \n2\n00:00:02,000 --> 00:00:03,000\nactual')
+
+    def test_span_mismatch_surfaces_strong_matches(self):
+        with TemporaryDirectory() as temp:
+            p,q = Path(temp)/'a.srt',Path(temp)/'b.srt'
+            common = b'1\n00:00:00,000 --> 00:00:01,000\nmatch\n'
+            p.write_bytes(common)
+            q.write_bytes(common+b'\n2\n00:00:15,000 --> 00:00:16,000\nextra\n')
+            report = make_report(p,q)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            transcript(report,True)
+        self.assertTrue(report['warnings'])
+        self.assertIn('TIME-SUPPORTED',buf.getvalue())
+        self.assertIn('UNPAIRED',buf.getvalue())
+
+
+class EditorPins(unittest.TestCase):
+    def test_explicit_correction_and_hash_bound_reuse(self):
+        p,q = EXAMPLES/'en.srt',EXAMPLES/'zh.srt'
+        revised = make_report(p,q,['4:4'])
+        pin, = [b for b in revised['blocks'] if b['status']=='editor-pinned']
+        self.assertEqual(pin['time_iou'], 0)
+        self.assertEqual([x['position'] for x in pin['left']], [4])
+        with TemporaryDirectory() as temp:
+            report = Path(temp)/'revised.json'
+            publish(report,revised)
+            self.assertEqual(make_report(p,q,pins_from=report),revised)
+            with self.assertRaisesRegex(ValueError,'same original tracks'):
+                make_report(q,p,pins_from=report)
+
+    def test_manual_many_to_many_and_bounds(self):
+        from cuepair import anchored
+        track = cues((0,5),(3,7),(10,15))
+        other = cues((1,7),(12,15))
+        rows = list(anchored(track,other,['1-3:1-2']))
+        self.assertEqual(rows,[([0,1,2],[0,1],750,True)])
+        for pins in (['0:1'],['1:3'],['2-1:1'],['3-1:1'],['2:1','1:2'],['1-2:1','2:2']):
+            with self.subTest(pins=pins), self.assertRaises(ValueError):
+                list(anchored(track,other,pins))

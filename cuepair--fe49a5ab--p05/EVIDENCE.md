@@ -33,3 +33,34 @@ curl -fLO "$base/Food_and_Drink_ceviche_English_captions.en_US.srt"
 curl -fLO "$base/Food_and_Drink_ceviche_Spanish_captions.es_US.srt"
 python3 -B cuepair.py align Food_and_Drink_ceviche_English_captions.en_US.srt Food_and_Drink_ceviche_Spanish_captions.es_US.srt -o ceviche.json
 ```
+
+## V2 · 独立审查后修正
+
+审查者 `/root/p14` 在 V1 快照 `4f723ba` 上复核了原始文件哈希，独立枚举了 300 组小时间轴、1,548 个候选边，最佳链与独立二维动态规划一致。实际 GOES 对照稿中，18 和 26 段的时间重合达 94.3%、88.1%，语义分别错配，却都被 V1 的疑难筛选排除。问题登记 P05-1，由 `/root/p05` 修正。审查原文见批次审查记录。
+
+V2（脚本 SHA-256 `9132eafd53698a32e038fe78e731593a3cb4d41e393e3afb402f9e869c2f04fc`）增加首尾边界差检查、明确“时间证据”标签和整稿审核提示。GOES 尾部差异为 35,467 毫秒，队列由 20 段扩展为全部 29 段。同时兼容了 NASA 第 33 条的首行空白排版，原样保留首行空格和换行，并继续拒绝真正的空字幕。两份同片字幕从 V1 解析失败变为 113 对 113 条，全部 113 段均有充分的时间重合。9 个测试通过。剩余不足是校对员发现具体错配时缺少更正通道。
+
+## V3 · 人工校对与可复用决定
+
+加入 `--pin` 固定连续的原文件位置范围，允许多对多，跨越确定块的自动候选会被排除。固定区块保存原时间及实测交并比。通过 `--pins-from` 重开已有决定，用原始文件哈希检查版本与轨道顺序。旧 V1 报告在当前 `show --review-only` 中也会提示整轨偏差。与 Subtitle Edit 的预览校对、Helsinki-NLP 的锚点工作流相比，用户现可把已确认的对照段保留下来，并继续核对其余区间。它仍需操作者自行阅读原文和译文。
+
+作者在最终脚本 `039239674417100d87724306f49505328bd07e3a17a7c879dc7ae677a52f83fe` 上复跑 11 项测试。门廊范例保存并复用 `--pin 5:5` 时报告逐字节相同，未确认的两条声音提示继续进入审核队列。GOES 的第 28 条英、西语都在讲 NOAA 发射首颗地球同步卫星。给整个报告增加 `--pin 28:28`，该段的时间 IoU 为零，标记为编辑确认；两轨完整保留全部 33、31 条，自动处理的其他块仍需复读。NASA 同片样本重开保持每轨 113 条，第 33 条的起始空格与换行实测保留。
+
+| 实际输入 | 自动段数 | 时间充分 / 时间较弱 / 单侧 | 疑难筛选 |
+|---|---:|---|---|
+| 门廊（原创英中） | 5 | 2 / 1 / 2 | 3 段 |
+| NASA Snack Time（同片英西） | 113 | 113 / 0 / 0 | 0 段 |
+| NASA GOES-R（分开配音） | 29 | 9 / 17 / 3 | 全部 29 段 |
+
+Snack Time 的输入字节哈希依次为 `b05e7c5cde465012d8242c2373570870c5d62f2cefe750ce7fa60eb58c662ab7` 和 `471e0a43afec861f1f1ee86b13c819698be354ee566c2e69742a26925b194b10`。对照组下载与复现命令如下。新建输出文件名可多次保存校对版本。
+
+```sh
+base=https://svs.gsfc.nasa.gov/vis/a010000/a010900/a010936
+curl -fLO "$base/GOES-R_101_Final.en_US.srt"
+curl -fLO "$base/Final_GOES-R_101_VO_Spanish.es_US.srt"
+python3 -B cuepair.py align GOES-R_101_Final.en_US.srt Final_GOES-R_101_VO_Spanish.es_US.srt --pin 28:28 -o goes-reviewed.json
+python3 -B cuepair.py show goes-reviewed.json --review-only
+python3 -B -m unittest -v
+```
+
+同一时间范围内两种语言仍可能讲不同内容，两轨首尾一致也可能在中段局部偏离。全片 113 个时间匹配并不构成翻译语义正确率。构造大量同时显示的字幕会增加候选数量，算法内存按候选总量增长。实现、范例和测试为原创，实际使用的能力为 Python 标准库、命令行测试、网页检索与 curl；外部参考实现未复制，影片字幕只在临时目录中核验，授权以各来源说明为准。
