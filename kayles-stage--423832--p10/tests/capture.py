@@ -13,4 +13,9 @@ with site(root) as url, sync_playwright() as pw:
         page.wait_for_selector('.socket')
         page.screenshot(path=root/'evidence'/f'{stage}-{name}.png',full_page=True)
         print(name, page.title(), 'visible lamps',page.locator('.socket:not(.off)').count(), 'horizontal overflow',page.evaluate('document.documentElement.scrollWidth-innerWidth'))
+        if stage != 'v1' and name == 'mobile':
+            for pos in (2,3):
+                page.locator(f'[data-bank="2"][data-pos="{pos}"]').tap()
+            page.screenshot(path=root/'evidence'/f'{stage}-mobile-pair.png',full_page=True)
+            print('Pair selected', page.locator('#prompt').inner_text(), 'dim enabled',page.locator('#commit').is_enabled())
         ctx.close()
