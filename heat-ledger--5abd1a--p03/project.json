@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P03",
+  "slot": "P03",
+  "name": "HeatLedger",
+  "title": "热传导步长实验 · HeatLedger",
+  "owner": "/root/p03",
+  "category": "研究与仿真",
+  "project_path": "heat-ledger--5abd1a--p03",
+  "core_mechanism": "以直接显式模板及隐式三对角分解推进同一根杆，分别计算连续解误差与全谱稳定性。",
+  "summary": "在等空间扫描预算下比较两种热方程时间步进法，通过网格加密与受控短波扰动检验误差排序。",
+  "status": "reviewed",
+  "research": true,
+  "demand_driven": false,
+  "result": "在声明范围内获得支持",
+  "entry": "README.md",
+  "run": "python3 -B experiment.py --out data",
+  "preview": "evidence/refinement.png",
+  "evidence": ["PROTOCOL.md", "AMENDMENTS.md", "data/budget.csv", "data/sweep.csv", "evidence/v3.txt", "evidence/v3.sha256"],
+  "reviews": [
+    "../_lab/batches/20261201-5abd1a/reviews/p03-question.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p03-method.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p03-repro.md"
+  ],
+  "versions": {"V0": "evidence/v0.txt", "V1": "fffd2dc", "V2": "AMENDMENTS.md", "V3": "evidence/v3.sha256"},
+  "registration_commit": "423745d"
+}

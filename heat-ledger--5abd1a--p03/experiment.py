@@ -15,7 +15,7 @@ def metrics(method, n, steps, modes):
     initial, y, pde, sem = simulate(method, n, steps, T, modes)
     scale = norm(initial)
     return dict(method=method, cells=n, steps=steps, time=T, r=r,
-                sweeps=steps if method == "FE" else 1+2*steps,
+                kernel_sweeps=steps if method == "FE" else 1+2*steps,
                 rho=max(abs(factor(method, n, r, k)) for k in (1, n-1)),
                 pde_error=difference(y, pde)/scale,
                 time_error=difference(y, sem)/scale,
@@ -60,10 +60,10 @@ def evaluate(rows, pairs):
     print(f"H1 {sum(checks)}/{len(checks)} highest-mode cases")
     winners = []
     for fe, be in zip(pairs[::2], pairs[1::2]):
-        assert fe["sweeps"] == be["sweeps"]
+        assert fe["kernel_sweeps"] == be["kernel_sweeps"]
         fe_wins = fe["pde_error"] < be["pde_error"]
         winners.append(fe_wins if fe["budget"] == "fine" else be["pde_error"] < fe["pde_error"])
-        print(f'{fe["budget"]:6} N={fe["cells"]:3} sweeps={fe["sweeps"]:4} errors FE={fe["pde_error"]:.6g} BE={be["pde_error"]:.6g}')
+        print(f'{fe["budget"]:6} N={fe["cells"]:3} sweeps={fe["kernel_sweeps"]:4} errors FE={fe["pde_error"]:.6g} BE={be["pde_error"]:.6g}')
     print(f"H2 {sum(winners)}/{len(winners)} budget comparisons")
     a, b = [x for x in rows if x["cells"] == 64 and x["mode"] == 3 and x["method"] == "BE" and x["r"] in (.5, 2)]
     ratio = b["pde_error"]/a["pde_error"]

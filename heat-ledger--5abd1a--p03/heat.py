@@ -10,9 +10,12 @@ def make_step(method, n, r):
         raise ValueError("require FE or BE, N >= 2, and finite positive r")
     if method == "FE":
         def advance(u):
-            return [0.0] + [
-                u[i] + r * (u[i-1] - 2*u[i] + u[i+1]) for i in range(1, n)
-            ] + [0.0]
+            v = [0.0] * (n+1)
+            for i in range(1, n):
+                v[i] = u[i] + r * (u[i-1] - 2*u[i] + u[i+1])
+                if not math.isfinite(v[i]):
+                    raise ArithmeticError("numerical state exceeded floating-point range")
+            return v
         return advance
 
     # Store reciprocal pivots. Sub- and superdiagonal coefficients are both -r.
@@ -24,8 +27,10 @@ def make_step(method, n, r):
         # The caller gives ownership of the state to the stepper.
         for i in range(1, n):
             u[i] = (u[i] + r*u[i-1]) * inv[i]
-        for i in range(n-2, 0, -1):
+        for i in range(n-1, 0, -1):
             u[i] += r*inv[i]*u[i+1]
+            if not math.isfinite(u[i]):
+                raise ArithmeticError("numerical state exceeded floating-point range")
         return u
     return advance
 
@@ -72,8 +77,6 @@ def simulate(method, n, steps, t, modes):
     u = initial.copy()
     for _ in range(steps):
         u = advance(u)
-        if not all(map(math.isfinite, u)):
-            raise ArithmeticError("numerical state exceeded floating-point range")
     return initial, u, state(n, modes, t), state(n, modes, t, True)
 
 

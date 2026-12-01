@@ -1,0 +1,11 @@
+H1 18/18 highest-mode cases
+fine   N= 32 sweeps=  65 errors FE=0.000294637 BE=0.00243256
+coarse N= 32 sweeps=  17 errors FE=295530 BE=0.00760136
+fine   N= 64 sweeps= 257 errors FE=7.61592e-05 BE=0.000614005
+coarse N= 64 sweeps=  65 errors FE=2.46501e+28 BE=0.00197538
+fine   N=128 sweeps=1025 errors FE=1.91971e-05 BE=0.000153873
+coarse N=128 sweeps= 257 errors FE=1.00918e+120 BE=0.000498809
+H2 6/6 budget comparisons
+H3 True error ratio=3.21647 rho=(0.998797,0.995205)
+108 sweep rows, 12 budget rows; max one-step gain discrepancy 8.88e-16
+PASS: stencil, four implicit residuals, endpoints and 120 published experiment rows
