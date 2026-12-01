@@ -1,0 +1,28 @@
+# Workflow and method
+
+## The decision
+
+A curator assembling a wall on proximity and isolation compares catalogue cards and keeps a reason for each opening-work decision. An existing procedure for visual judgments presents two images, logs winner and loser, aggregates a spreadsheet or table and then fits a ranking model. Pairseat implements the capture, fit and graph checks together. Its measurable process improvement is that a corrected entry immediately changes the active data, fitted ranking and proposed follow-up on the next command. In the five-vote sample, every one of these outputs is reproduced from a seven-event journal without manually reformatting a table. No time savings or museum user study were measured. [Documented image-comparison workflow, ECR 2023, C-23367](https://epos.myesr.org/poster/esr/ecr2023/C-23367/Findings%20and%20procedure%20details)
+
+The author made the demonstration choices through the CLI on 2026-12-01. They illustrate the workflow and belong to this session's author. A deliberately reversed entry exercises correction. The four factual title/artist pairs come from the Art Institute of Chicago's summer/fall 2025 visitor guide. Candidate IDs, short descriptions, question and judgment notes were created here. The guide and images are linked only. The museum describes the terms for public catalogue metadata in its API documentation. [Guide, “What to see in an hour,” page 7](https://www.artic.edu/files/0a6abda1-6777-42d9-ad23-7036e069e4ec/VisitorGuide_English_summer-fall-25.pdf#page=7) · [API documentation and metadata terms](https://api.artic.edu/docs/)
+
+## Fit
+
+For each active vote with winner i and loser j, the model assigns probability sigmoid(sᵢ − sⱼ). The fitted score vector minimizes the sum of log(1 + exp(sⱼ − sᵢ)) over active judgments plus ½∑sᵢ². This sets the prior on each score to an independent standard normal and anchors each disconnected component separately. Newton updates use a Cholesky solve, stable logistic evaluation, step damping and a convergence check. A finite score is possible even for a work which always wins. The main numerical challenge is separating prior anchoring from observed evidence, particularly with sparse or disconnected input.
+
+The negative log-posterior Hessian H is the identity plus one weighted graph Laplacian contribution p(1−p)xxᵀ per judgment, where x has +1 and −1 at the two items. We use H⁻¹ as a Laplace covariance. The gap variance for i and j is Cᵢᵢ + Cⱼⱼ − 2Cᵢⱼ. Marginal score intervals use ±1.96 standard deviations. They can be approximate under small samples or pronounced skew. Each vote counts once, so a single observer's correlated repeats can yield excessive certainty.
+
+Among cross-group pairs while groups are separate, and among all pairs once connected, the suggestion maximizes ½ log(1+p(1−p)xᵀH⁻¹x). This is a local Gaussian approximation to the reduction in log posterior volume. Tied gains favor fewer direct comparisons and then catalogue order. A majority graph built from active wins counts only strict majorities. Depth-first search reports one witness when inconsistent order constraints form a closed loop. Direct opposing judgments are retained even when their counts tie.
+
+## Reference comparisons
+
+Sources were consulted on 2026-12-01. They informed an original standard-library implementation. No source code, paper text, third-party images or rating datasets are bundled.
+
+| Reference | What was examined | Product comparison and gap |
+| --- | --- | --- |
+| [ECR 2023 educational exhibit, findings and procedure](https://epos.myesr.org/poster/esr/ecr2023/C-23367/Findings%20and%20procedure%20details) | Observers compare images, log winner–loser tuples, aggregate a table or graph and fit preference strengths. The authors discuss absent pairs and opposing results. | Pairseat preserves individual reasons and the correction history while building these outputs. Images are viewed separately. |
+| [Choix 0.4.1, Notes on Regularization](https://choix.readthedocs.io/en/stable/regularization.html) | The optimization routine uses an L2 penalty, equivalent to a Gaussian prior. Other algorithms give the regularization argument a different interpretation. | The exported precision fixes our convention and the scalar probe checks it independently. The CLI uses one fixed prior. |
+| [Mikhailiuk et al., ASAP, arXiv 2004.05691, 2020](https://arxiv.org/abs/2004.05691) | The authors evaluate expected information gain and balanced comparison batches, with image and video preference data. | Pairseat uses one-step local curvature for one person. It computes all pair scores for small catalogues. The paper's measured gains and batch algorithms belong to ASAP. |
+| [Art Institute of Chicago, summer/fall 2025 visitor guide](https://www.artic.edu/files/0a6abda1-6777-42d9-ad23-7036e069e4ec/VisitorGuide_English_summer-fall-25.pdf#page=7) | A curated one-hour list supplies actual works and artists. | A four-row selection passed the normal catalogue importer. Its fitted order applies only to the original question and entered choices. |
+
+The main uncertainty is how much a handful of judgments establish about order. Acceptance requires recovery of a known synthetic order, agreement to 10⁻⁸ with an independent scalar reference, isolation of disconnected groups, detection of inconsistent paths, and exact recovery of the pre-error analysis after correction and reopening. A complete round robin for four works costs six unique comparisons. The sample uses five active judgments on five distinct pairs. This demonstrates partial coverage and does not establish that five judgments suffice for a stable order.
