@@ -5,7 +5,7 @@ import csv
 import json
 import sys
 from evaluate import evaluate
-from formats import convert_zenodo, exclusions, iso_day, load_events, read_json, save_json
+from formats import convert_zenodo, exclusions, iso_day, load_events, save_json
 from model import Shelf, train
 
 
@@ -38,6 +38,8 @@ def main(argv=None):
         p.add_argument('model')
         p.add_argument(name)
         p.add_argument('-k', type=positive, default=10)
+        if cmd == 'evaluate':
+            p.add_argument('--strata', action='store_true', help='stratify all held events by reach and training support')
     args = parser.parse_args(argv)
     if args.cmd == 'convert':
         return convert_zenodo(args.source, args.out)
@@ -56,7 +58,7 @@ def main(argv=None):
         save_json(args.out, dict(format='shelf-corrections/1', source_sha256=digest,
                                  excluded=sorted(updated)))
         return {'excluded': len(updated), 'changed': len(current ^ updated)}
-    shelf = Shelf(read_json(args.model))
+    shelf = Shelf.open(args.model)
     if args.cmd == 'recommend':
         return shelf.rank(args.reader, args.k)
     if args.cmd == 'related':
@@ -64,7 +66,7 @@ def main(argv=None):
     events, digest = load_events(args.events)
     if digest != shelf.data['source_sha256']:
         raise ValueError('evaluation file differs from training source')
-    return evaluate(shelf, events, args.k)
+    return evaluate(shelf, events, args.k, args.strata)
 
 
 if __name__ == '__main__':
