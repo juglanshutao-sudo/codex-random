@@ -1,0 +1,176 @@
+{
+  "square": {
+    "reference": [
+      0.6839397205857212,
+      0.6839397205857212,
+      0.31606027941427883,
+      0.31606027941427883
+    ],
+    "backward": [
+      0.75,
+      0.75,
+      0.25,
+      0.25
+    ],
+    "forward_wrms_K": 0.18393972058572117
+  },
+  "bridge_1e-12": {
+    "T2_K": 0.5179132265676576,
+    "scalar": 0.5179132265676577
+  },
+  "bridge_1e-16": {
+    "T2_K": 0.5179132265677134,
+    "scalar": 0.5179132265677134
+  },
+  "stiff_path": {
+    "T2_K": 0.49812313741457714,
+    "reference_K": 0.48208677343228656,
+    "drift_J": 2.220446049250313e-16
+  },
+  "budget_checks": [
+    {
+      "case": "two-node",
+      "tolerance": 0.01,
+      "method": "forward",
+      "observed": 0.0017353027435432
+    },
+    {
+      "case": "two-node",
+      "tolerance": 0.01,
+      "method": "backward",
+      "observed": 0.0017535478258710532
+    },
+    {
+      "case": "two-node",
+      "tolerance": 0.1,
+      "method": "forward",
+      "observed": 0.03381810273960276
+    },
+    {
+      "case": "two-node",
+      "tolerance": 0.1,
+      "method": "backward",
+      "observed": 0.033998130845019264
+    },
+    {
+      "case": "two-node",
+      "tolerance": 0.6,
+      "method": "forward",
+      "observed": 0.1986835257997676
+    },
+    {
+      "case": "two-node",
+      "tolerance": 0.6,
+      "method": "backward",
+      "observed": 0.15335124263325242
+    },
+    {
+      "case": "chain",
+      "tolerance": 0.01,
+      "method": "forward",
+      "observed": 8.867871552746568e-05
+    },
+    {
+      "case": "chain",
+      "tolerance": 0.01,
+      "method": "backward",
+      "observed": 9.089982545134744e-05
+    },
+    {
+      "case": "chain",
+      "tolerance": 0.1,
+      "method": "forward",
+      "observed": 0.0033691993621949505
+    },
+    {
+      "case": "chain",
+      "tolerance": 0.1,
+      "method": "backward",
+      "observed": 0.0038746355790205203
+    },
+    {
+      "case": "chain",
+      "tolerance": 0.6,
+      "method": "forward",
+      "observed": 0.016042984496594664
+    },
+    {
+      "case": "chain",
+      "tolerance": 0.6,
+      "method": "backward",
+      "observed": 0.022966635788202194
+    },
+    {
+      "case": "star",
+      "tolerance": 0.01,
+      "method": "forward",
+      "observed": 0.0017118355954591623
+    },
+    {
+      "case": "star",
+      "tolerance": 0.01,
+      "method": "backward",
+      "observed": 0.0017298339427651718
+    },
+    {
+      "case": "star",
+      "tolerance": 0.1,
+      "method": "forward",
+      "observed": 0.03336076794536773
+    },
+    {
+      "case": "star",
+      "tolerance": 0.1,
+      "method": "backward",
+      "observed": 0.03353836148547122
+    },
+    {
+      "case": "star",
+      "tolerance": 0.6,
+      "method": "forward",
+      "observed": 0.19599665416575437
+    },
+    {
+      "case": "star",
+      "tolerance": 0.6,
+      "method": "backward",
+      "observed": 0.1512774174462233
+    },
+    {
+      "case": "islands",
+      "tolerance": 0.01,
+      "method": "forward",
+      "observed": 0.0005248085565455037
+    },
+    {
+      "case": "islands",
+      "tolerance": 0.01,
+      "method": "backward",
+      "observed": 0.0005327044025345162
+    },
+    {
+      "case": "islands",
+      "tolerance": 0.1,
+      "method": "forward",
+      "observed": 0.01245267213668147
+    },
+    {
+      "case": "islands",
+      "tolerance": 0.1,
+      "method": "backward",
+      "observed": 0.013306029218357798
+    },
+    {
+      "case": "islands",
+      "tolerance": 0.6,
+      "method": "forward",
+      "observed": 0.06084427069622374
+    },
+    {
+      "case": "islands",
+      "tolerance": 0.6,
+      "method": "backward",
+      "observed": 0.06500164595245539
+    }
+  ]
+}

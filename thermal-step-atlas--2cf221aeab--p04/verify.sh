@@ -5,6 +5,8 @@ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 python3 checks.py
+python3 multiscale.py > "$tmp/multiscale.json"
+python3 atlas.py budget examples/two-node.json --tolerance .05 > "$tmp/budget.json"
 python3 atlas.py trace examples/two-node.json --step 1.25 --duration 1.25 > "$tmp/trace.csv"
 python3 - "$tmp/trace.csv" <<'PY'
 import csv, sys
