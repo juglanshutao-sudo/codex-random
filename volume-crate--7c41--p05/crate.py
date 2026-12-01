@@ -31,7 +31,7 @@ def portable(name):
     for bit in name.split('/'):
         require(bit not in ('', '.', '..') and bit[-1] not in '. ', f'invalid path {name!r}')
         require(not re.search(r'[\\<>:"|?*\x00-\x1f]', bit), f'nonportable path {name!r}')
-        require(not re.fullmatch(r'CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]', bit.split('.')[0], re.I),
+        require(not re.fullmatch(r'CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³]', bit.split('.')[0], re.I),
                 f'reserved path {name!r}')
     return unicodedata.normalize('NFC', name).casefold()
 
@@ -274,8 +274,17 @@ def run():
                 for name in sorted(plan['dirs']):
                     (stage/name).mkdir()
                 check_set(plan,a.directory,stage)
-    print(json.dumps(dict(operation=a.cmd,files=len(plan['files']),volumes=plan['volume_count'],
-                          charged_bytes=validate(plan)),sort_keys=True))
+    costs = validate(plan)
+    receipt = dict(operation=a.cmd, files=len(plan['files']),
+                   volumes=plan['volume_count'], charged_bytes=costs)
+    if a.cmd == 'verify':
+        if a.volume is None:
+            receipt['checked_volume_ids'] = list(range(1, plan['volume_count'] + 1))
+        else:
+            receipt.update(checked_volume_ids=[a.volume], volumes=1,
+                           files=len(members(plan, a.volume)),
+                           charged_bytes=[costs[a.volume - 1]])
+    print(json.dumps(receipt, sort_keys=True))
 
 if __name__=='__main__':
     try:

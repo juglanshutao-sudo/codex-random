@@ -21,10 +21,19 @@ def exercise(d):
         p = run([sys.executable, CLI, *map(str,args)],capture_output=True,text=True)
         assert p.returncode == (0 if ok else 2), (args,p.stdout,p.stderr)
         print('$',*args, '\n ', (p.stdout or p.stderr).strip())
+        if ok:
+            return json.loads(p.stdout)
     cli('plan',src,'catalog.json','--capacity',10)
     cli('pack','catalog.json',src,'crate')
     cli('verify','catalog.json','crate')
-    cli('verify','catalog.json','crate/VOL-0002','--volume',2)
+    receipt = cli('verify','catalog.json','crate/VOL-0002','--volume',2)
+    entries = json.loads(Path('catalog.json').read_text())['files']
+    assert receipt['checked_volume_ids'] == [2]
+    assert receipt['files'] == sum(item['volume'] == 2 for item in entries)
+    reserved = src/'COM¹.txt'
+    reserved.touch()
+    cli('plan',src,'reserved.json','--capacity',10,ok=False)
+    reserved.unlink()
     cli('restore','catalog.json','crate','output')
     def tree(folder):
         return {p.relative_to(folder).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
