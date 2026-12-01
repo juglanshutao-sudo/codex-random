@@ -63,6 +63,8 @@ def read_line(line):
     explicit_spacing = any(tag(t) == "SP" for t in tokens)
     text = ""
     count = 0
+    edge_words = {}
+    words = [token for token in tokens if tag(token) == "String"]
     for token in tokens:
         kind = tag(token)
         if kind == "SP":
@@ -72,9 +74,57 @@ def read_line(line):
         else:
             if count and not explicit_spacing:
                 text += " "
+            start = len(text)
             text += token.get("CONTENT", "")
             count += 1
-    return {"id": line.get("ID"), "text": text, "tokens": count}
+            replacement = token.get("SUBS_CONTENT")
+            edge = token.get("SUBS_TYPE")
+            if replacement and token.get("CONTENT"):
+                if (edge == "HypPart1" and token is words[-1]) or (edge == "HypPart2" and token is words[0]):
+                    edge_words[edge] = {"id": token.get("ID"), "start": start, "end": len(text),
+                                        "replacement": replacement}
+    result = {"id": line.get("ID"), "text": text, "tokens": count}
+    if edge_words:
+        result["substitutions"] = edge_words
+    return result
+
+
+def reading(segment):
+    # First keep the line coordinates intact. A join can then clip both endpoints
+    # without invalidating a second join at the other end of the same line.
+    rows = []
+    for part in segment["parts"]:
+        lines = part.get("lines", [])
+        if not lines:
+            marker = f"[{part['error']} {part['file_id']}#{part['region']}]" if "error" in part else ""
+            rows.append(({"text": marker}, {}))
+        for index, line in enumerate(lines):
+            source = {"file_id": part["file_id"], "region": part["region"],
+                      "line_id": line["id"], "line_index": index}
+            rows.append((line, source))
+
+    starts = [0] * len(rows)
+    ends = [len(line["text"]) for line, _ in rows]
+    separators = [" "] * len(rows)
+    joins = []
+    for i in range(1, len(rows)):
+        left, left_source = rows[i - 1]
+        right, right_source = rows[i]
+        first = left.get("substitutions", {}).get("HypPart1")
+        second = right.get("substitutions", {}).get("HypPart2")
+        if not first or not second or first["replacement"] != second["replacement"]:
+            continue
+        ends[i - 1] = first["start"]
+        starts[i] = second["end"]
+        separators[i] = first["replacement"]
+        joins.append({"word": first["replacement"], "from": {**left_source, "string_id": first["id"]},
+                      "to": {**right_source, "string_id": second["id"]}})
+    pieces = []
+    for i, (line, _) in enumerate(rows):
+        if i:
+            pieces.append(separators[i])
+        pieces.append(line["text"][starts[i]:ends[i]])
+    return "".join(pieces).strip(), joins
 
 
 class Alto:
@@ -160,49 +210,46 @@ class Issue:
                   "mets_file": self.path.name, "mets_sha256": self.digest,
                   "article": article_id, "label": article.get("LABEL"), "segments": [], "errors": []}
 
-        def visit(div, trail, grouping):
+        def pointers(div, trail, group):
             kind = div.get("TYPE", "").upper()
-            entry = {"id": div.get("ID"), "type": kind}
-            trail = trail + [entry]
+            trail = trail + [{"id": div.get("ID"), "type": kind}]
             if kind in GROUP_TYPES:
-                grouping = None
-                group_role = kind
-            else:
-                group_role = kind or "TEXT"
-            segment = {"role": group_role, "div": entry["id"], "parts": []}
-            if grouping is None and kind in GROUP_TYPES:
-                grouping = segment
-
+                group = div
             for child in ordered_children(div):
-                if child.tag == METS + "div":
-                    if child.get("TYPE", "").upper() != "ARTICLE":
-                        visit(child, trail, grouping)
-                    continue
-                target = grouping if grouping is not None else segment
-                if not target["parts"]:
-                    report["segments"].append(target)
-                refs = list(child.iter(METS + "area")) or [child]
-                for area in refs:
-                    fid = area.get("FILEID") or child.get("FILEID")
-                    region = area.get("BEGIN")
-                    part = {"logical_path": trail, "file_id": fid, "region": region,
-                            "physical_pages": self.physical.get(fid, [])}
-                    target["parts"].append(part)
-                    try:
-                        if not region or not fid or area.get("BETYPE", "IDREF").upper() != "IDREF" or area.get("END") not in (None, region):
-                            raise SourceError("unsupported_area", "Expected FILEID with a single IDREF BEGIN")
-                        href, alto = self.source(fid)
-                        part["href"] = href
-                        part.update(alto.locate(region, any(p["type"] == "IMAGE" for p in trail)))
-                    except (SourceError, ValueError) as exc:
-                        code = exc.code if isinstance(exc, SourceError) else "invalid_location"
-                        part["error"] = code
-                        report["errors"].append({"code": code, "message": str(exc), "file_id": fid,
-                                                 "region": region, "logical_path": trail})
+                if child.tag == METS + "fptr":
+                    yield (div if group is None else group), trail, child
+                elif child.get("TYPE", "").upper() != "ARTICLE":
+                    yield from pointers(child, trail, group)
 
-        visit(article, [], None)
+        last_group = None
+        for group, trail, child in pointers(article, [], None):
+            if group is not last_group:
+                target = {"role": group.get("TYPE", "TEXT").upper(), "div": group.get("ID"), "parts": []}
+                report["segments"].append(target)
+                last_group = group
+            refs = list(child.iter(METS + "area")) or [child]
+            for area in refs:
+                fid = area.get("FILEID") or child.get("FILEID")
+                region = area.get("BEGIN")
+                part = {"logical_path": trail, "file_id": fid, "region": region,
+                        "physical_pages": self.physical.get(fid, [])}
+                target["parts"].append(part)
+                try:
+                    if not region or not fid or area.get("BETYPE", "IDREF").upper() != "IDREF" or area.get("END") not in (None, region):
+                        raise SourceError("unsupported_area", "Expected FILEID with a single IDREF BEGIN")
+                    href, alto = self.source(fid)
+                    part["href"] = href
+                    part.update(alto.locate(region, any(p["type"] == "IMAGE" for p in trail)))
+                except (SourceError, ValueError) as exc:
+                    code = exc.code if isinstance(exc, SourceError) else "invalid_location"
+                    part["error"] = code
+                    report["errors"].append({"code": code, "message": str(exc), "file_id": fid,
+                                             "region": region, "logical_path": trail})
+
         if not report["segments"]:
             report["errors"].append({"code": "empty_article", "message": "ARTICLE contains no region pointers"})
+        for segment in report["segments"]:
+            segment["reading_text"], segment["joins"] = reading(segment)
         report["complete"] = not report["errors"]
         return report
 
@@ -233,6 +280,8 @@ def bundle(out, report):
         stage.mkdir()
         (stage / "article.json").write_text(dump(report), encoding="utf-8")
         (stage / "article.txt").write_text(render(report), encoding="utf-8")
+        prose = "\n\n".join(segment["reading_text"] for segment in report["segments"] if segment["reading_text"])
+        (stage / "reading.txt").write_text(prose + "\n", encoding="utf-8")
         (stage / "errors.json").write_text(dump(report["errors"]), encoding="utf-8")
         stage.rename(out)
 
@@ -242,7 +291,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     ls = commands.add_parser("list", help="list logical articles and their METS identifiers")
     ls.add_argument("mets", type=Path)
-    export = commands.add_parser("extract", help="save article.txt, article.json and errors.json")
+    export = commands.add_parser("extract", help="save cited and reading texts, provenance and error JSON")
     export.add_argument("mets", type=Path)
     export.add_argument("article_id")
     export.add_argument("--out", required=True, type=Path, help="new output directory")

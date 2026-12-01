@@ -34,8 +34,14 @@ def fit(rows, level):
         if order is None and cdf >= level:
             order = t
         remaining = risk - exact[t]
-    return dict(n=len(rows), sold_out=sum(censored.values()),
-                naive=nearest_rank([sales for sales, _ in rows], level),
+    # Every sold-out day can have any latent integer demand >= its sale.
+    # The kth order statistic is monotone in each of these completions.
+    rank = math.ceil(level * len(rows))
+    lower = nearest_rank([sales for sales, _ in rows], level)
+    sorted_exact = sorted(exact.elements())
+    upper = sorted_exact[rank - 1] if rank <= len(sorted_exact) else None
+    return dict(n=len(rows), sold_out=sum(censored.values()), naive=lower,
+                sample_quantile_bounds=dict(rank=rank, lower=lower, upper=upper),
                 km=order, status="crossed" if order is not None else "unreached",
                 final_cdf=str(1-survival), risk_table=path)
 

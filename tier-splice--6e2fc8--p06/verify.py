@@ -23,6 +23,7 @@ class SpliceTest(unittest.TestCase):
         out = self.folder / name
         cmd = [sys.executable, "-B", str(ROOT / "splice.py"), str(manifest_path), str(out)]
         proc = subprocess.run(cmd, capture_output=True, text=True)
+        self.stderr = proc.stderr
         self.assertEqual(proc.returncode, expected, proc.stderr)
         return out
 
@@ -55,6 +56,24 @@ class SpliceTest(unittest.TestCase):
             else:
                 self.assertEqual(node.get("ANNOTATION_REF"), a["output_parent"])
                 self.assertIn(a["output_parent"], flat)
+
+    def test_empty_and_source_notes(self):
+        m = self.fixture()
+        doc = ET.parse(m["segments"][0]["source"])
+        header = doc.find("HEADER")
+        for value in ["Original notation conventions", "  备注 & accents  "]:
+            ET.SubElement(header, "PROPERTY", NAME="session-note").text = value
+        src = self.folder / "noted.eaf"
+        doc.write(src, encoding="utf-8")
+        m["segments"][0]["source"] = str(src)
+        m["segments"][1].update({"in": 80000, "out": 85000})
+        out = self.run_edit(m)
+        segments = json.loads((out / "mapping.json").read_text())["segments"]
+        self.assertEqual([x["annotation_count"] for x in segments], [7, 0])
+        self.assertEqual(segments[1]["warnings"], ["empty-clip"])
+        self.assertIn("empty-clip slipway-answer [80000, 85000) produced 0 annotations", self.stderr)
+        notes = segments[0]["source_header"]["properties"]
+        self.assertEqual([p["value"] for p in notes], ["Original notation conventions", "  备注 & accents  "])
 
     def test_source_reused_and_touch(self):
         m = self.fixture()

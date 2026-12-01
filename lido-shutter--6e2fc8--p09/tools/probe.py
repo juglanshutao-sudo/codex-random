@@ -1,6 +1,6 @@
 """Core feasibility check on an independently recognizable four-colour strip."""
 from hashlib import sha256
-from itertools import cycle, islice
+from itertools import cycle
 
 frames = [bytes([v] * 64) for v in (19, 71, 137, 237)]
 encoded = b''.join(frame[start:start + 4] for start, frame in

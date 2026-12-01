@@ -44,6 +44,21 @@ class Extraction(unittest.TestCase):
         self.assertEqual(json.loads((out/"errors.json").read_text()), [])
         self.assertEqual(json.loads(self.cli(*cmd).stderr)["code"], "output_exists")
 
+    def test_interleaved_nested_caption(self):
+        xml = ET.parse(self.mets)
+        body = xml.find(".//*[@ID='ferry']")
+        for child in list(body):
+            body.remove(child)
+        for owner, rid in [(body, "bell"), (None, "market-block"), (body, "lead")]:
+            if owner is None:
+                owner = ET.SubElement(body, METS + "div", ID="aside", TYPE="CAPTION")
+            ptr = ET.SubElement(owner, METS + "fptr")
+            ET.SubElement(ptr, METS + "area", FILEID="OCR_A", BEGIN=rid)
+        xml.write(self.mets, encoding="utf-8")
+        groups = Issue(self.mets).extract("ferry")["segments"]
+        self.assertEqual([(g["div"], [p["region"] for p in g["parts"]]) for g in groups],
+                         [("ferry", ["bell"]), ("aside", ["market-block"]), ("ferry", ["lead"])])
+
     def test_partial_data(self):
         self.change(self.mets, 'BEGIN="watch"', 'BEGIN="vanished"')
         out = self.folder / "out"
@@ -75,6 +90,68 @@ class Extraction(unittest.TestCase):
     def test_markup_preserves_hyphen(self):
         line = ET.fromstring('<TextLine><String CONTENT="un"/><HYP CONTENT="-"/></TextLine>')
         self.assertEqual(read_line(line)["text"], "un-")
+
+    def mark_split(self, first="bell", second="keeper", left="bellkeeper", right="bellkeeper"):
+        for name, word, half, whole, index in [
+            ("front", first, "HypPart1", left, -1),
+            ("back", second, "HypPart2", right, 0),
+        ]:
+            file = self.folder / f"alto/{name}.xml"
+            page = ET.parse(file)
+            line = page.find(".//*[@ID='lead']/{*}TextLine")
+            token = line.findall("{*}String")[index]
+            token.set("CONTENT", word)
+            token.set("ID", name + "-split")
+            token.set("SUBS_TYPE", half)
+            token.set("SUBS_CONTENT", whole)
+            if half == "HypPart1":
+                ET.SubElement(line, token.tag.replace("String", "HYP"), CONTENT="-")
+            page.write(file, encoding="utf-8")
+
+    def test_reading_joins_marked_cross_page_word(self):
+        self.mark_split()
+        out = self.folder / "reading"
+        self.assertEqual(self.cli("extract", self.mets, "ferry", "--out", out).returncode, 0)
+        report = json.loads((out / "article.json").read_text())
+        crossing = report["segments"][1]
+        self.assertEqual(crossing["reading_text"], "At dawn the ferry bellkeeper twice over the water.")
+        self.assertIn(crossing["reading_text"], (out / "reading.txt").read_text())
+        self.assertIn("bell-", (out / "article.txt").read_text())
+        event, = crossing["joins"]
+        self.assertEqual((event["from"]["file_id"],event["from"]["string_id"]), ("OCR_A","front-split"))
+        self.assertEqual((event["to"]["file_id"],event["to"]["string_id"]), ("OCR_D","back-split"))
+
+    def test_conflicting_or_missing_tag_stays_literal(self):
+        self.mark_split(right="bell-keeper")
+        group = Issue(self.mets).extract("ferry")["segments"][1]
+        self.assertIn("bell- keeper", group["reading_text"])
+        self.assertEqual(group["joins"], [])
+        self.change(self.folder / "alto/back.xml", 'SUBS_TYPE="HypPart2"', 'SUBS_TYPE="Abbreviation"')
+        self.assertEqual(Issue(self.mets).extract("ferry")["segments"][1]["joins"], [])
+
+    def test_gap_blocks_a_join(self):
+        self.mark_split()
+        xml = ET.parse(self.mets)
+        seq = xml.find(".//" + METS + "seq")
+        seq.insert(1, ET.Element(METS + "area", FILEID="OCR_D", BEGIN="absent"))
+        xml.write(self.mets, encoding="utf-8")
+        group = Issue(self.mets).extract("ferry")["segments"][1]
+        self.assertEqual(group["joins"], [])
+        self.assertIn("bell- [missing_region OCR_D#absent] keeper", group["reading_text"])
+
+    def test_paragraph_boundary_blocks_a_join(self):
+        self.mark_split()
+        xml = ET.parse(self.mets)
+        seq = xml.find(".//" + METS + "seq")
+        second = seq[1]
+        seq.remove(second)
+        watch = xml.find(".//*[@ID='watch']/" + METS + "fptr")
+        watch.insert(0, second)
+        xml.write(self.mets, encoding="utf-8")
+        groups = Issue(self.mets).extract("ferry")["segments"]
+        self.assertTrue(all(not group["joins"] for group in groups))
+        self.assertTrue(groups[1]["reading_text"].endswith("bell-"))
+        self.assertTrue(groups[2]["reading_text"].startswith("keeper "))
 
     def test_missing_article(self):
         out = self.folder / "none"

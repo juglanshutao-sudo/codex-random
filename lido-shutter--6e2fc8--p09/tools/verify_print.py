@@ -2,7 +2,6 @@
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from math import hypot
 import fitz
 from PIL import Image, ImageChops, ImageStat
 from artwork import SCENES

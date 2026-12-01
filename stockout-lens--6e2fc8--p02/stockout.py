@@ -9,7 +9,7 @@ from pathlib import Path
 import random
 import statistics
 import sys
-from tempfile import NamedTemporaryFile
+from publication import publish
 
 from model import fit, loss, nearest_rank, read_rows
 
@@ -82,24 +82,6 @@ def positive(value):
     return parsed
 
 
-def write_csv(path, rows):
-    # Replace a complete table atomically, keeping header and body together.
-    with NamedTemporaryFile(mode='w', encoding='utf-8', newline='', dir=path.parent,
-                            delete=False) as f:
-        temp = Path(f.name)
-        try:
-            writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(rows)
-        except BaseException:
-            temp.unlink(missing_ok=True)
-            raise
-    try:
-        temp.replace(path)
-    finally:
-        temp.unlink(missing_ok=True)
-
-
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd', required=True)
@@ -127,10 +109,11 @@ def main(argv=None):
                     for seed in range(args.seed_start,args.seed_start+args.seeds)]
             summaries.append(summarize(rows))
             trials.extend(rows)
-    args.out.mkdir(parents=True, exist_ok=True)
-    write_csv(args.out / 'trials.csv', trials)
-    write_csv(args.out / 'summary.csv', summaries)
-    print(f"{len(trials)} trials, {len(summaries)} comparisons in {args.out}")
+    config = dict(seed_start=args.seed_start, seeds=args.seeds, train=list(dict.fromkeys(args.train)),
+                  test=args.test, regimes=list(dict.fromkeys(args.regimes)), short=args.short,
+                  over=args.over, generator='stockout-lens-v1')
+    snapshot = publish(args.out, (trials, summaries), config)
+    print(f"{len(trials)} trials, {len(summaries)} comparisons in {snapshot}")
 
 
 if __name__ == '__main__':

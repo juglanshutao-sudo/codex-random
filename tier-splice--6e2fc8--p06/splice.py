@@ -182,7 +182,15 @@ def build(manifest, base):
             except (OSError, ET.ParseError) as exc:
                 raise Problem("source-read", str(exc), source=source, segment=name) from exc
         digest, (tiers, types, marks, header) = cache[path]
-        segment_info.append({**seg, "sha256": digest, "source_media": [x.attrib for x in header.findall("MEDIA_DESCRIPTOR")]})
+        info = {
+            **seg, "sha256": digest, "source_media": [x.attrib for x in header.findall("MEDIA_DESCRIPTOR")],
+            "source_header": {
+                "attributes": header.attrib,
+                "properties": [{"name": x.get("NAME"), "value": x.text or ""} for x in header.findall("PROPERTY")],
+                "linked_files": [x.attrib for x in header.findall("LINKED_FILE_DESCRIPTOR")],
+            },
+        }
+        first_row = len(rows)
         local_map = {}
         for tier, items in marks.items():
             attrs = tiers[tier].attrib
@@ -219,6 +227,9 @@ def build(manifest, base):
                     anno = ET.SubElement(node, "REF_ANNOTATION", ANNOTATION_ID=gid, ANNOTATION_REF=parent)
                 ET.SubElement(anno, "ANNOTATION_VALUE").text = item.value
                 rows.append(row)
+        info["annotation_count"] = len(rows) - first_row
+        info["warnings"] = [] if info["annotation_count"] else ["empty-clip"]
+        segment_info.append(info)
 
     collisions = []
     for tier, occurrences in placed.items():
@@ -277,6 +288,10 @@ def main():
         if code:
             print(f'{record["code"]}: {record["message"]} — {args.output / "conflicts.json"}', file=sys.stderr)
         else:
+            for seg in mapping["segments"]:
+                if "empty-clip" in seg["warnings"]:
+                    print(f'warning: empty-clip {seg["id"]} [{seg["in"]}, {seg["out"]}) produced 0 annotations',
+                          file=sys.stderr)
             print(f'{len(mapping["annotations"])} annotations → {args.output / "merged.eaf"}')
         return code
     except OSError as exc:

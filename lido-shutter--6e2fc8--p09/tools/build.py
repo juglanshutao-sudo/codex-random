@@ -1,7 +1,5 @@
 """Build self-contained preview assets and four A4 print sheets."""
-import io
 import os
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
