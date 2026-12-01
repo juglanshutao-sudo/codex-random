@@ -99,6 +99,15 @@ def run():
         expect(p.locator('#status')).to_have_text('Mint wins.')
         p.locator('#upload').set_input_files(target)
         expect(p.locator('#status')).to_have_text('Copper wins.')
+        fork_branches=[]
+        for defence,answer in [(15,30),(30,15)]:
+            p.locator('#upload').set_input_files(ROOT/'evidence/fork-study.json')
+            p.wait_for_function("JSON.parse(localStorage.getItem('relay-hex.match.v1')).moves.at(-1)===36")
+            cell(defence).click()
+            expect(p.locator('#status')).to_have_text('Copper wins.')
+            moves=json.loads(p.evaluate("localStorage.getItem('relay-hex.match.v1')"))['moves']
+            assert moves[-3:]==[36,defence,answer]
+            fork_branches.append(moves[-3:])
         mobile=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
         m=mobile.new_page();m.goto(url)
         m.locator('.cell[data-i="24"]').tap()
@@ -109,7 +118,7 @@ def run():
         m.screenshot(path=ROOT/'evidence/phone.png',full_page=True)
         assert not errors,errors
         print(json.dumps({'localCopper':SAMPLE,'localMint':'completed','soloResult':solo_finished,
-                          'solo':solo_record,'viewportDesktop':[1280,850],'viewportPhone':[390,844],
+                          'solo':solo_record,'humanForkDefences':fork_branches,'viewportDesktop':[1280,850],'viewportPhone':[390,844],
                           'recordFocusRetained':True,'pointerFocusOnDisabledCell':False,'hexKeyboardFocus':True,'replayAcrossSwap':True,'downloadImportRoundtrip':True,'invalidRejected':True,
                           'reloaded':True,'pageErrors':errors},indent=2))
         browser.close()
