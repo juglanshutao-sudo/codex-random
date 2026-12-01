@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "ticks_per_second": 90000,
+  "origin_policy": "first-map",
+  "origin_pts_unwrapped": 8589754592,
+  "segments": [
+    {
+      "sequence": 24,
+      "uri": "dusk.vtt",
+      "extinf_s": "4",
+      "source": "header",
+      "local_ms": 0,
+      "raw_pts": 8589754592,
+      "unwrapped_pts": 8589754592,
+      "epoch": 0,
+      "input_cues": 1
+    },
+    {
+      "sequence": 25,
+      "uri": "moonrise.vtt",
+      "extinf_s": "4",
+      "source": "header",
+      "local_ms": 10000,
+      "raw_pts": 180000,
+      "unwrapped_pts": 8590114592,
+      "epoch": 1,
+      "input_cues": 3
+    },
+    {
+      "sequence": 26,
+      "uri": "ebb.vtt",
+      "extinf_s": "4",
+      "source": "header",
+      "local_ms": 2000,
+      "raw_pts": 540000,
+      "unwrapped_pts": 8590474592,
+      "epoch": 1,
+      "input_cues": 2
+    }
+  ],
+  "cues": [
+    {
+      "output_cue": 1,
+      "start_ticks": 292500,
+      "end_ticks": 427500,
+      "sources": [
+        {
+          "sequence": 24,
+          "cue": 1,
+          "action": "kept",
+          "local_start_ms": 3250,
+          "local_end_ms": 4750,
+          "settings": " line:85% align:start"
+        },
+        {
+          "sequence": 25,
+          "cue": 1,
+          "action": "adjacent-copy",
+          "local_start_ms": 9250,
+          "local_end_ms": 10750,
+          "settings": " line:85% align:start"
+        }
+      ]
+    },
+    {
+      "output_cue": 2,
+      "start_ticks": 450000,
+      "end_ticks": 495000,
+      "sources": [
+        {
+          "sequence": 25,
+          "cue": 2,
+          "action": "kept",
+          "local_start_ms": 11000,
+          "local_end_ms": 11500,
+          "settings": ""
+        }
+      ]
+    },
+    {
+      "output_cue": 3,
+      "start_ticks": 675000,
+      "end_ticks": 765000,
+      "sources": [
+        {
+          "sequence": 25,
+          "cue": 3,
+          "action": "kept",
+          "local_start_ms": 13500,
+          "local_end_ms": 14500,
+          "settings": ""
+        },
+        {
+          "sequence": 26,
+          "cue": 1,
+          "action": "adjacent-copy",
+          "local_start_ms": 1500,
+          "local_end_ms": 2500,
+          "settings": ""
+        }
+      ]
+    },
+    {
+      "output_cue": 4,
+      "start_ticks": 990000,
+      "end_ticks": 1057500,
+      "sources": [
+        {
+          "sequence": 26,
+          "cue": 2,
+          "action": "kept",
+          "local_start_ms": 5000,
+          "local_end_ms": 5750,
+          "settings": ""
+        }
+      ]
+    }
+  ],
+  "copies_removed": 2
+}

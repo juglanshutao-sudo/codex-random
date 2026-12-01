@@ -1,6 +1,7 @@
 """Generate the registered experiment's figure from its raw CSV exports."""
 import argparse
 import csv
+import json
 from pathlib import Path
 
 import matplotlib
@@ -16,6 +17,9 @@ def read(path):
 
 def make_figure(source, destination):
     rows, raw = read(source/"summary.csv"), read(source/"events.csv")
+    settings = json.loads((source/"settings.json").read_text(encoding="utf-8"))
+    hours = settings["horizon_s"] / 3600
+    shown = min(8.0, hours)
     endpoint = [r for r in rows if r["method"] == "endpoint"]
     split = [r for r in rows if r["method"] == "split"]
     steps = [float(r["step_s"]) for r in endpoint]
@@ -33,17 +37,16 @@ def make_figure(source, destination):
     fig.text(0.09, 0.876, "How a thermostat simulation's clock changes its switching history", size=16)
     ax = fig.add_subplot(grid[0, :])
     ax.set_facecolor(paper)
-    ax.set_title(f"Switches during the first 8 hours  /  {coarse:g}-second step", loc="left", fontsize=14, weight="bold", pad=10)
+    ax.set_title(f"Switches during the first {shown:g} hours  /  {coarse:g}-second step", loc="left", fontsize=14, weight="bold", pad=10)
     sample = [r for r in raw if float(r["step_s"]) == coarse]
     for y, key, mode, color in [(1, "observed_s", "endpoint", orange), (0, "observed_s", "split", teal)]:
-        times = [float(r[key])/3600 for r in sample if r["method"] == mode and r[key] and float(r[key]) <= 28800]
-        ax.hlines(y, 0, 8, color="#d3d8cf", lw=2)
+        times = [float(r[key])/3600 for r in sample if r["method"] == mode and r[key] and float(r[key])/3600 <= shown]
+        ax.hlines(y, 0, shown, color="#d3d8cf", lw=2)
         ax.vlines(times, y-0.22, y+0.22, color=color, lw=2.6)
-    ax.set(yticks=[0, 1], yticklabels=["Split", "Endpoint"], xlim=(-0.04, 8.04),
-           xticks=range(9), xlabel="Elapsed time (hours)", ylim=(-0.42, 1.42))
+    ax.set(yticks=[0, 1], yticklabels=["Split", "Endpoint"], xlim=(-0.005*shown, shown*1.005), xlabel="Elapsed time (hours)", ylim=(-0.42, 1.42))
     ax.tick_params(length=0)
     for col, field, title, unit in [
-            (0, "events", "Detected switches", "Count in 24 hours"),
+            (0, "events", "Detected switches", f"Count in {hours:g} hours"),
             (1, "energy_bias_kwh", "Energy bias", "Simulated minus reference (kWh)")]:
         ax = fig.add_subplot(grid[1, col])
         ax.set_facecolor(paper)

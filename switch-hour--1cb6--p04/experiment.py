@@ -28,7 +28,8 @@ def main():
     write_csv(args.out/"summary.csv", rows, rows[0].keys())
     write_csv(args.out/"events.csv", detail,
               ("step_s", "method", "ordinal", "new_mode", "observed_s", "reference_s", "delay_s", "observed_c"))
-    settings = {"model": vars(cfg), "horizon_s": args.horizon, "steps_s": args.steps, "root_tolerance_s": 1e-9}
+    settings = {"model": vars(cfg), "horizon_s": args.horizon, "steps_s": args.steps, "root_bracket": "adjacent binary64 times",
+                "terminal_tie_s": "max(1e-11, 8*ulp(horizon_s))"}
     (args.out/"settings.json").write_text(json.dumps(settings, indent=2)+"\n", encoding="utf-8")
     for row in rows:
         print(f"{row['step_s']:7g} s   {row['method']:8s}   "

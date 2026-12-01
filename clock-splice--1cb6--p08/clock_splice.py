@@ -118,6 +118,17 @@ class Cue:
     payload: str
 
 
+def settings_key(settings):
+    """WebVTT cue settings are unordered, each setting name may occur once."""
+    pairs = {}
+    for token in settings.split():
+        key, colon, value = token.partition(":")
+        if not colon or not value or key in pairs:
+            raise InputError(f"malformed or repeated cue setting: {token!r}")
+        pairs[key] = value
+    return tuple(sorted(pairs.items()))
+
+
 def parse_fragment(data):
     blocks = re.split(r"\n{2,}", data.rstrip("\n"))
     header = blocks[0].split("\n")
@@ -166,8 +177,15 @@ def reconstruct(path, origin_pts=None):
         try:
             mapping, cues = parse_fragment(seg.path.read_text(encoding="utf-8-sig"))
             local, raw = mapping or (0, 0)
-            tick = unwrap(raw, previous)
-            previous = tick
+            if not 0 <= raw < PERIOD:
+                raise InputError("MPEGTS must fit in 33 bits")
+            # LOCAL may be far outside this segment. Compare maps at the same
+            # local coordinate before choosing a 33-bit epoch.
+            intercept = raw - local * 90
+            if previous is not None:
+                intercept = unwrap(intercept % PERIOD, previous)
+            previous = intercept
+            tick = intercept + local * 90
             if origin is None:
                 origin = tick
             elif seg == segments[0]:
@@ -181,8 +199,10 @@ def reconstruct(path, origin_pts=None):
                 mapped = Cue(offset + cue.start * 90, offset + cue.end * 90, cue.identifier, cue.settings, cue.payload)
                 if mapped.start < 0:
                     raise InputError(f"cue {number} precedes output zero; supply an earlier --origin-pts")
-                if prior.get(mapped):
-                    index = prior[mapped].popleft()
+                key = (mapped.start, mapped.end, mapped.identifier,
+                       settings_key(mapped.settings), mapped.payload)
+                if prior.get(key):
+                    index = prior[key].popleft()
                     action = "adjacent-copy"
                 else:
                     index = len(output)
@@ -190,8 +210,8 @@ def reconstruct(path, origin_pts=None):
                     sources.append([])
                     action = "kept"
                 sources[index].append(dict(sequence=seg.sequence, cue=number, action=action,
-                                           local_start_ms=cue.start, local_end_ms=cue.end))
-                current[mapped].append(index)
+                                           local_start_ms=cue.start, local_end_ms=cue.end, settings=cue.settings))
+                current[key].append(index)
             prior = current
         except (ValueError, OSError) as exc:
             raise InputError(f"{seg.uri} (sequence {seg.sequence}): {exc}") from exc

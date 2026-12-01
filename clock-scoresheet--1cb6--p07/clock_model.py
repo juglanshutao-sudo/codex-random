@@ -87,13 +87,23 @@ def reconstruct(game, opening='auto', tolerance=0):
             row['issues'].append('clock_gain')
             issues.append(dict(code='clock_gain', ply=ply, interval=span['id'], delta_s=seconds(elapsed)))
             continue
-        if len(members) == 1:
-            if emt is None:
-                row.update(basis='clock', elapsed_s=seconds(elapsed))
-            elif abs(emt - elapsed) > tolerance:
-                row['issues'].append('emt_disagreement')
-                issues.append(dict(code='emt_disagreement', ply=ply, interval=span['id'],
-                                   emt_minus_clock_s=seconds(emt - elapsed)))
+        reported = [m for m in members if unique(game.moves[m - 1], 'emt') is not None]
+        unknown = [m for m in members if unique(game.moves[m - 1], 'emt') is None]
+        total = sum(unique(game.moves[m - 1], 'emt') for m in reported)
+        residual = elapsed - total
+        if not reported:
+            check = 'absent'
+        elif (not unknown and abs(residual) > tolerance) or residual < -tolerance:
+            check = 'conflict'
+            code = 'emt_disagreement' if len(members) == 1 else 'interval_emt_disagreement'
+            row['issues'].append(code)
+            issues.append(dict(code=code, ply=ply, interval=span['id'], emt_minus_clock_s=seconds(-residual)))
+        else:
+            check = 'partial' if unknown else 'complete'
+        span['emt_check'] = dict(status=check, reported_plies=reported, unreported_plies=unknown,
+                                 reported_s=seconds(total), residual_s=seconds(residual))
+        if len(members) == 1 and emt is None:
+            row.update(basis='clock', elapsed_s=seconds(elapsed))
     return dict(headers=game.headers, control=dict(raw=raw, kind=kind, base_s=seconds(base),
                     increment_s=seconds(inc), opening=opening), rows=rows, intervals=spans,
                 issues=issues, coverage=dict(Counter(row['basis'] for row in rows)))

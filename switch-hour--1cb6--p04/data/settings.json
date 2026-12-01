@@ -16,5 +16,6 @@
     3600,
     7200
   ],
-  "root_tolerance_s": 1e-09
+  "root_bracket": "adjacent binary64 times",
+  "terminal_tie_s": "max(1e-11, 8*ulp(horizon_s))"
 }

@@ -39,6 +39,10 @@ def table(report):
             print(f"  #{span['id']} {span['side']} plies [{plies}]: {span['before_s']} + "
                   f"{len(span['plies'])} × {span['increment_s']} − {span['after_s']} = "
                   f"{span['delta_s']} s ({span['status']})")
+            check = span.get('emt_check', {})
+            if check.get('reported_plies'):
+                print(f"     EMT {check['reported_s']} s; remaining {check['residual_s']} s for "
+                      f"plies {check['unreported_plies']} ({check['status']})")
     counts = report['coverage']
     print(f"Coverage: {counts.get('clock', 0)} clock / {counts.get('emt', 0)} reported / "
           f"{counts.get('unknown', 0)} unresolved · {len(report['issues'])} issues")
@@ -46,7 +50,7 @@ def table(report):
 
 
 COLUMNS = ['game', 'ply', 'move', 'side', 'san', 'clock_s', 'emt_s', 'elapsed_s', 'basis',
-           'reason', 'interval', 'anchor_ply', 'interval_plies', 'interval_delta_s', 'issues']
+           'reason', 'interval', 'anchor_ply', 'interval_plies', 'interval_delta_s', 'interval_emt_check', 'interval_residual_s', 'issues']
 
 
 def csv_rows(writer, report):
@@ -55,6 +59,8 @@ def csv_rows(writer, report):
         fields.update(game=report['game'], issues='|'.join(row['issues']))
         if row['interval']:
             span = report['intervals'][row['interval'] - 1]
+            check = span.get('emt_check', {})
+            fields.update(interval_emt_check=check.get('status'), interval_residual_s=check.get('residual_s'))
             fields.update(anchor_ply=span['anchor_ply'], interval_plies=' '.join(map(str, span['plies'])),
                           interval_delta_s=span['delta_s'])
         writer.writerow(fields)

@@ -64,6 +64,26 @@ class Timings(unittest.TestCase):
         r = check('1.e4 {[%clk 0:99:00] [%emt 0:00:01} *')
         self.assertEqual(r['rows'][0]['issues'], ['invalid_clk', 'invalid_emt'])
 
+    def test_interval_conflict_and_bounds(self):
+        prefix = '1.e4 {[%emt 0:00:12]} e5 {[%clk 0:00:55]} 2.Nf3 {[%clk 0:00:56]'
+        for suffix, reported, residual, status in [
+            ('}', [1], '-8', 'conflict'), (' [%emt 0:00:01]}', [1, 3], '-9', 'conflict')
+        ]:
+            r = check(prefix + suffix + ' *', control='60+0')
+            span = r['intervals'][-1]
+            self.assertEqual(span['delta_s'], '4')
+            self.assertEqual(span['emt_check']['reported_plies'], reported)
+            self.assertEqual(span['emt_check']['residual_s'], residual)
+            self.assertEqual(span['emt_check']['status'], status)
+            self.assertEqual(r['issues'][-1]['code'], 'interval_emt_disagreement')
+        partial = check(prefix.replace('0:00:12', '0:00:02') + '} *', control='60+0')
+        self.assertEqual(partial['intervals'][-1]['emt_check']['residual_s'], '2')
+        self.assertIsNone(partial['rows'][2]['elapsed_s'])
+        short = check(prefix.replace('0:00:12', '0:00:02') + ' [%emt 0:00:01]} *', control='60+0')
+        self.assertEqual(short['intervals'][-1]['emt_check']['status'], 'conflict')
+        within = check(prefix + '} *', control='60+0', tolerance=8_000_000)
+        self.assertFalse(within['issues'])
+
     def test_fen_black(self):
         r = check('18...Kf8 {[%clk 0:00:51]} 19.Kf2 Kg8 {[%clk 0:00:49]} *',
                   headers='[FEN "4k3/8/8/8/8/8/8/4K3 b - - 0 18"]')

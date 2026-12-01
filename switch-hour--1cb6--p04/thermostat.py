@@ -43,6 +43,11 @@ def validate(cfg, horizon):
         raise ValueError("positive horizon and tau, ordered thresholds, and nonnegative power required")
 
 
+def boundary_slack(time_s):
+    """Tie rule for reported terminal events, measured in seconds."""
+    return max(1e-11, 8 * math.ulp(float(time_s)))
+
+
 def oracle(cfg, horizon):
     """Cycle-index formula with a truncated last cycle; no numerical stepping."""
     validate(cfg, horizon)
@@ -52,7 +57,7 @@ def oracle(cfg, horizon):
     cool = (cfg.tau * math.log1p(width / (cfg.low - cfg.cold))
             if cfg.cold < cfg.low else math.inf)
     if not math.isfinite(warm + cool):
-        events = [warm] if warm <= horizon else []
+        events = [min(warm, horizon)] if warm <= horizon + boundary_slack(horizon) else []
         return Reference(events, cfg.power * min(horizon, warm) / 3600, warm, cool)
     period = warm + cool
     cycles = int(horizon // period)
@@ -61,10 +66,10 @@ def oracle(cfg, horizon):
     for k in range(cycles + 1):
         warm_end = k * period + warm
         cool_end = (k + 1) * period
-        if warm_end <= horizon:
-            events.append(warm_end)
-        if cool_end <= horizon:
-            events.append(cool_end)
+        if warm_end <= horizon + boundary_slack(horizon):
+            events.append(min(warm_end, horizon))
+        if cool_end <= horizon + boundary_slack(horizon):
+            events.append(min(cool_end, horizon))
     on_time = cycles * warm + min(remainder, warm)
     return Reference(events, cfg.power * on_time / 3600, warm, cool)
 
@@ -75,47 +80,64 @@ def simulate(cfg, horizon, step, method):
     if not math.isfinite(step) or step <= 0 or method not in ("endpoint", "split"):
         raise ValueError("positive finite step and method endpoint or split required")
     run = Run()
-    temp, on, now = cfg.low, True, 0.0
-    on_time = 0.0
+    # Anchor the smooth phase at the last switch. Chaining thousands of rounded
+    # macrostep endpoints otherwise perturbs a guard at the observation horizon.
+    anchor_temp, anchor_time, on = cfg.low, 0.0, True
+    on_start, on_time = 0.0, 0.0
+    time_roundoff = 0.0
 
-    def flow(duration):
+    def displacement(elapsed):
         run.evaluations += 1
         equilibrium = cfg.hot if on else cfg.cold
-        return temp + (equilibrium - temp) * (-math.expm1(-duration / cfg.tau))
+        return (equilibrium - anchor_temp) * (-math.expm1(-elapsed / cfg.tau))
 
-    def crossed(value):
+    def reached(delta):
+        # Compare displacements, avoiding loss of precision in T - threshold.
         if on:
-            return cfg.hot > cfg.high and value >= cfg.high
-        return cfg.cold < cfg.low and value <= cfg.low
+            return cfg.hot > cfg.high and delta >= cfg.high - anchor_temp
+        return cfg.cold < cfg.low and delta <= cfg.low - anchor_temp
 
+    now = 0.0
     for index in range(1, math.ceil(horizon / step) + 1):
         stop = min(index * step, horizon)
         while now < stop:
-            duration = stop - now
-            end_temp = flow(duration)
-            hit = crossed(end_temp)
-            next_time = stop
+            end_elapsed = (stop - anchor_time) + time_roundoff
+            delta = displacement(end_elapsed)
+            hit = reached(delta)
+            at = stop
             if method == "split" and hit:
-                lo, hi = 0.0, duration
-                while hi - lo > 1e-9:
-                    mid = (lo + hi) / 2
+                lo = max(0.0, (now - anchor_time) + time_roundoff)
+                hi = end_elapsed
+                # Bisect to adjacent floating-point instants. This removes the
+                # systematic nanosecond delay of returning a wide right bracket.
+                while True:
+                    mid = lo + (hi - lo) / 2
                     if mid == lo or mid == hi:
                         break
-                    if crossed(flow(mid)):
+                    if reached(displacement(mid)):
                         hi = mid
                     else:
                         lo = mid
-                duration = hi
-                next_time = min(stop, now + hi)
-                end_temp = flow(duration)
-            if on:
-                on_time += duration
+                increment = hi - time_roundoff
+                at = min(stop, anchor_time + increment)
+                time_roundoff = (at - anchor_time) - increment
+                delta = displacement(hi)
+            elif method == "split" and stop == horizon:
+                hit = reached(displacement(end_elapsed + boundary_slack(stop)))
+            end_temp = anchor_temp + delta
             run.max_excursion_c = max(run.max_excursion_c, end_temp-cfg.high, cfg.low-end_temp)
-            temp = end_temp
-            now = next_time
+            now = at
             if hit:
-                run.events.append(Event(now, temp, "off" if on else "on"))
-                on = not on
+                if on:
+                    on_time += at - on_start
+                else:
+                    on_start = at
+                if method == "split":
+                    end_temp = cfg.high if on else cfg.low
+                run.events.append(Event(at, end_temp, "off" if on else "on"))
+                anchor_temp, anchor_time, on = end_temp, at, not on
+    if on:
+        on_time += horizon - on_start
     run.energy_kwh = cfg.power * on_time / 3600
     return run
 
