@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P04",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "project_path": "switch-hour--1cb6--p04",
+  "category": "F",
+  "claim_sequence": 180,
+  "purpose": "仿真工程师",
+  "main_user_action": "用解析周期检查离散步长",
+  "inputs_outputs": "热参数及步长→切换时刻和能耗误差",
+  "distinct_from_related_projects": [
+    "铁路道岔是调度游戏，本题处理混合动力系统数值误差"
+  ],
+  "core_mechanism": "对照网格端点开关和事件定位与重启，比较漏计、相位和用电偏差",
+  "outcome": "用解析周期核对恒温器；最粗步长只数到 12 次，拆步在全部六档重现 38 次。",
+  "demo": "figures/switch-hour.png",
+  "run": "python experiment.py",
+  "exploration": true,
+  "demand_counted": false,
+  "title": "开关时刻",
+  "name": "开关时刻",
+  "version": "V3+",
+  "review": "review/README.md",
+  "verified_code_commit": "aec06531c22946c7244b915d2b3ea5a05ff5583c",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p01",
+    "/root/p05",
+    "/root/p06"
+  ]
+}
