@@ -45,7 +45,7 @@ def resolve(base, href):
         if parts.scheme.lower() not in {"http","https",""} or not parts.netloc:
             raise Problem("invalid_path", f"Unsupported launch URI {uri!r}")
         return uri
-    if p.path.startswith("/") or re.search(r"%(?![0-9a-fA-F]{2})", p.path):
+    if "//" in p.path or p.path.startswith("/") or re.search(r"%(?![0-9a-fA-F]{2})", p.path):
         raise Problem("invalid_path", f"Invalid package-relative name {href!r}")
     if not p.path:
         return urlunsplit(("", "", parent.path, p.query or parent.query, p.fragment))

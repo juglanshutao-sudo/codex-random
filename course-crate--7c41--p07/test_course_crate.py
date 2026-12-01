@@ -69,7 +69,7 @@ class CourseTest(unittest.TestCase):
         self.assertFalse(r["activities"])
 
     def test_paths(self):
-        for href, code in [("../media/", "directory_target"),("START.HTML","missing_file"),
+        for href, code in [("sub//start.html", "invalid_path"), ("../media/", "directory_target"),("START.HTML","missing_file"),
                            ("../../../../escape","invalid_path"),("/file","invalid_path"),("%2e%2e/%2e%2e/%2e%2e/%2e%2e/escape","invalid_path")]:
             with self.subTest(href=href):
                 r=self.modified(GRAPH.replace('href="start.html"',f'href="{href}"',1))
