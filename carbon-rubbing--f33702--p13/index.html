@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eeeadd"><title>Carbon Rubbing Atlas — Frottage Workshop</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./studio.css"><script defer src="./engine.js"></script><script defer src="./studio.js"></script></head>
+<body><div class="wrap">
+<header><div class="brand"><span class="maker" aria-hidden="true"></span> Frottage Workshop</div><button id="help" class="textbutton" type="button">Field guide <span class="arrow" aria-hidden="true"></span></button></header>
+<main><div class="intro"><div><h1>Carbon Rubbing <i>Atlas</i></h1><p>Rub graphite across the paper to reveal the relief beneath.</p></div><button class="primary" id="export" type="button"><span aria-hidden="true">↓</span> Export print</button></div>
+<div class="studio"><section class="work" aria-label="Rubbing table"><div class="board"><div class="boardline"><span><i class="lamp"></i> Rubbing table</span><output id="count">34 strokes</output></div>
+<div class="sheet"><div class="tape" aria-hidden="true"></div><div class="paperhead"><span id="paperNo">PL. 01</span><span>GRAPHITE ON PAPER</span></div>
+<div class="drawing"><canvas id="paper" width="800" height="520" tabindex="0" aria-label="Interactive rubbing paper. Drag to rub. For keyboard controls open the field guide."></canvas><span id="cursor" hidden aria-hidden="true"></span></div>
+<div class="paperfoot"><i id="paperName">Scallop valve</i><span id="paperRef">No. 1847</span></div></div>
+<div class="boardfoot"><span id="sheetMode">Working impression</span><span class="ruler" aria-hidden="true"></span></div></div>
+<div class="toolstrip"><div><button id="undo" type="button"><span aria-hidden="true">↶</span> Undo</button><button id="replay" type="button"><span aria-hidden="true">▷</span> Replay</button></div><button id="fresh" type="button"><span aria-hidden="true">＋</span> Fresh sheet</button></div>
+<div id="status" role="status">A worked example is open. Rub to add a stroke, or start a fresh sheet.</div></section>
+<aside><section class="cabinet"><h2>Plate cabinet</h2><div id="plates"></div></section>
+<section class="controls"><h2>Graphite stick</h2><div class="pressurehead"><label for="pressure">Pressure</label><output id="pressureLabel" for="pressure">65%</output></div><input id="pressure" type="range" min="10" max="100" value="65" step="1">
+<fieldset><legend>Contact width</legend><div id="widths"><button type="button" data-width="12" aria-pressed="false">Edge</button><button type="button" data-width="27" aria-pressed="true">Face</button><button type="button" data-width="42" aria-pressed="false">Broad</button></div></fieldset>
+</section><section class="recipe"><h2>Stroke recipe</h2><div><button id="save" type="button">Save recipe <span aria-hidden="true">↓</span></button><button id="load" type="button">Load recipe <span aria-hidden="true">↑</span></button><input id="file" type="file" accept=".json,application/json" hidden></div></section></aside></div></main>
+<footer><span>Frottage Workshop</span><span>Carbon Rubbing Atlas · Vol. I</span></footer></div>
+<dialog id="guide"><div class="dialoghead"><h2>Field guide</h2><button type="button" class="close" aria-label="Close guide">×</button></div>
+<p>Choose a plate, then drag across the paper. A light crosswise stroke catches the edges of ridges. Repeat it to lay down more graphite.</p>
+<p><b>Fresh sheet</b> lifts the paper. You can recover the previous sheet with Undo. Switching plates keeps your last impression for each plate in this browser.</p>
+<p><b>Using a pen</b> multiplies the pressure setting by your stylus pressure. A mouse or finger uses the slider.</p>
+<p><b>Using a keyboard</b> starts at the middle of the focused paper. Press Space to lift or lower the stick, use arrows to move, and press Escape to lift. Hold Shift for a longer step.</p>
+<p><b>Save recipe</b> stores the plate, seed and ordered strokes in JSON. Load it to reproduce the impression. Export print saves the captioned sheet as a PNG.</p></dialog>
+</body></html>
