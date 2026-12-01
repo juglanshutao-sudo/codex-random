@@ -21,9 +21,9 @@
   "project_path": "gini-lens--6e0609a3--p02",
   "work_branch": "batch/20261201-6e0609a3",
   "status": "in_review",
-  "last_material_progress_at": "2026-12-01T18:24:50.895409+00:00",
+  "last_material_progress_at": "2026-12-01T18:52:54.206004+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "V1 65f3072 已冻结。独立评审在极端动态范围输入上发现留一法偏差，待修复。",
+  "blocker_or_next_action": "V3 66fb8178，留一比例下溢已修，新增逐户伪值诊断；等待独立复验。",
   "risks": "重尾样本罕见大值、全零退化",
   "validation": "解析总体 Gini 与小样本枚举"
 }

@@ -20,10 +20,10 @@
   ],
   "project_path": "ogg-stitch--6e0609a3--p07",
   "work_branch": "batch/20261201-6e0609a3",
-  "status": "in_progress",
-  "last_material_progress_at": "2026-12-01T18:24:50.895980+00:00",
+  "status": "in_review",
+  "last_material_progress_at": "2026-12-01T18:52:54.206736+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "V0 实测 8 页、包跨页；CRC 失败后拒绝伪同步，已推进 V1。",
+  "blocker_or_next_action": "V1 3a9b92b，真实双 Opus 链经 FFprobe、libogg 对照，独立审查中。",
   "risks": "跨页包、流复用和结尾零段",
   "validation": "标准编码器与合成多流/破损样例"
 }
