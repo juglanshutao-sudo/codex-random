@@ -38,6 +38,20 @@ class DriftNullChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             estimates([1, 2, 3], 2)
 
+    def test_epoch_phase_and_unrepresentable_cadence(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)/"phase.csv"
+            p.write_text("time_s,phase_s\n" + "".join(
+                f"1700000000.{i:03},0.{x:06}\n" for i,x in enumerate([0,1,4,9,16,25,36])))
+            y, dt = read_trace(p)
+            self.assertEqual(dt, 0.001)
+            np.testing.assert_allclose(y, np.asarray([1,3,5,7,9,11])*0.001)
+            self.assertEqual(len(y) - 3*2 + 1, 1)
+            self.assertLess(estimates(y,2)["ohvar"], 1e-34)
+            p.write_text("time_s,fractional_frequency\n-1e308,0\n1e308,1\n")
+            with self.assertRaisesRegex(ValueError, "numeric range"):
+                read_trace(p)
+
     def test_invalid_trace(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/"trace.csv"

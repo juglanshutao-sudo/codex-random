@@ -8,6 +8,8 @@ import math
 from pathlib import Path
 import sys
 import tempfile
+from decimal import Decimal, DecimalException, localcontext
+from statistics import median
 
 import numpy as np
 
@@ -52,21 +54,40 @@ def prediction(n, dt, sigma, a, q, m, name):
 def read_trace(path):
     with path.open(newline="") as stream:
         reader = csv.DictReader(stream)
-        if reader.fieldnames != ["time_s", "fractional_frequency"]:
-            raise ValueError("expected CSV header time_s,fractional_frequency")
-        times, values = [], []
+        if reader.fieldnames not in (["time_s", "fractional_frequency"], ["time_s", "phase_s"]):
+            raise ValueError("expected time_s and fractional_frequency or phase_s")
+        field = reader.fieldnames[1]
+        times, samples = [], []
         for row in reader:
-            if None in row or None in row.values():
-                raise ValueError(f"expected two fields at line {reader.line_num}")
-            times.append(float(row["time_s"]))
-            values.append(float(row["fractional_frequency"]))
-    if len(values) < 2 or not np.all(np.isfinite(times)) or not np.all(np.isfinite(values)):
-        raise ValueError("at least two finite timestamps and fractional frequencies are required")
-    steps = np.diff(times)
-    dt = float(np.median(steps))
-    if dt <= 0 or np.any(steps <= 0) or not np.allclose(steps, dt, rtol=1e-7, atol=0):
-        raise ValueError("timestamps must strictly increase on a uniform grid (rtol=1e-7)")
-    return values, dt
+            try:
+                if None in row or None in row.values():
+                    raise ValueError
+                stamp = Decimal(row["time_s"])
+                value = Decimal(row[field])
+                if not stamp.is_finite() or not value.is_finite():
+                    raise ValueError
+            except (ValueError, DecimalException):
+                raise ValueError(f"expected two finite numeric fields at line {reader.line_num}") from None
+            times.append(stamp)
+            samples.append(value)
+    if len(times) < (3 if field == "phase_s" else 2):
+        raise ValueError("at least two frequency intervals or three phase timestamps are required")
+    with localcontext() as ctx:
+        ctx.prec = max(34, max(len(x.as_tuple().digits) for x in times + samples) + 6)
+        try:
+            steps = [b-a for a, b in zip(times, times[1:])]
+            dt = median(steps)
+            if dt <= 0 or any(abs(x-dt) > dt * Decimal("1e-7") for x in steps):
+                raise ValueError("timestamps must strictly increase on a uniform grid (rtol=1e-7)")
+            if field == "phase_s":
+                samples = [(b-a)/step for a,b,step in zip(samples,samples[1:],steps)]
+            values = [np.longdouble(str(x)) for x in samples]
+            seconds = float(dt)
+        except (DecimalException, OverflowError) as error:
+            raise ValueError("time or sample magnitude exceeds numeric range") from error
+    if not math.isfinite(seconds) or seconds <= 0 or not np.all(np.isfinite(values)):
+        raise ValueError("time step and converted observations must fit the numeric range")
+    return values, seconds
 
 
 def analyze(path, factors):
@@ -78,7 +99,10 @@ def analyze(path, factors):
         results = estimates(values, m)
         for name, blocks, _ in METHODS:
             if name in results:
-                rows.append([m, m*dt, name, len(values)-blocks*m+1, float(results[name])])
+                tau, variance = m*dt, float(results[name])
+                if not math.isfinite(tau) or not math.isfinite(variance):
+                    raise ValueError("time scale or variance cannot be represented by a finite output")
+                rows.append([m, tau, name, len(values)-blocks*m+1, variance])
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["m", "tau_s", "method", "terms", "variance"])
     writer.writerows(rows)
