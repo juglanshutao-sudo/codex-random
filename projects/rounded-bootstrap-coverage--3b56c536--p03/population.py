@@ -3,6 +3,8 @@ import argparse
 import csv
 import json
 import math
+import os
+import tempfile
 from fractions import Fraction
 from pathlib import Path
 
@@ -10,8 +12,13 @@ from study import Grid, METHODS, interval_ranks
 
 
 def normal_cdf(x, location, scale):
-    z = float((x - location) / scale)
-    return math.erfc(-z / math.sqrt(2)) / 2
+    z = (x - location) / scale
+    # Beyond 40 standard deviations the smaller tail rounds to zero in binary64.
+    if z < -40:
+        return 0.0
+    if z > 40:
+        return 1.0
+    return math.erfc(-float(z) / math.sqrt(2)) / 2
 
 
 def recorded_probability(t, include_equal, grid, location, scale):
@@ -59,7 +66,10 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     opts = parser.parse_args()
     settings = json.loads(opts.config.read_text())
-    with opts.output.open("x", newline="") as stream:
+    with tempfile.NamedTemporaryFile(dir=opts.output.parent, mode="w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["n", "width", "phase", "method", "target", "target_value", "population_coverage"])
         writer.writerows(rows(settings))
+        stream.flush()
+        # Publish complete results, preserving the original exclusive-create contract.
+        os.link(stream.name, opts.output)

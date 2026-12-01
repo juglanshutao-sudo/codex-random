@@ -92,6 +92,9 @@ def verify_population():
                 values[method].append(prob)
     for method, probabilities in values.items():
         assert abs(math.fsum(probabilities)-population.coverage(n, grid, 0, 1, method, 0)) < 1e-13
+    extreme = Fraction(10)**600
+    assert population.normal_cdf(extreme, Fraction(0), Fraction(1)) == 1
+    assert population.normal_cdf(-extreme, Fraction(0), Fraction(1)) == 0
     g = study.Grid(Fraction(2), Fraction(1,5))
     assert abs(population.coverage(51,g,0,1,"percentile",0)-0.0811319888016) < 1e-12
     # Verify default theory table independently of Monte Carlo draws.

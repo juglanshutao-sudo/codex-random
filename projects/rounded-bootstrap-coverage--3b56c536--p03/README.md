@@ -46,3 +46,5 @@ The study code, generated normal samples, results, documentation and figure were
 Run `python -B population.py evidence/main/config.json my-population.csv` to calculate the finite-sample model probabilities for all three interval constructions and both median targets. On the primary shifted grid the normal-model coverage is **0.081132** for the latent median, alongside 81 hits in 1,000 simulated samples. Across the 84 published method–target cells the largest absolute difference between theory and simulation is 0.01177. [Population results](evidence/population.csv)
 
 The trial CSV carries exact rational endpoints and targets in `lo_exact`, `hi_exact`, `latent_exact` and `rounded_exact`. Use these columns to audit close comparisons when the location dwarfs the variation.
+
+An independent extreme-scale check exposed overflow in the population oracle before a normal tail was evaluated. Standardized rational values beyond ±40 now use their binary64 limiting probabilities. Theory tables publish after generation completes and preserve an existing destination. The 84 published default results retain their previous bytes.
