@@ -11,9 +11,14 @@
   "core_mechanism": "通过 Earley 图表和压缩共享推导森林表示歧义并抽取不同解析树",
   "inputs_outputs": "文法、输入 → 识别结果、森林与两棵对应同一输入的树",
   "owner": "/root/p14",
-  "status": "已登记",
+  "status": "独立评审中",
   "exploration": false,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P14/1",
-  "claim_sequence": 158
+  "claim_sequence": 158,
+  "version": "V1",
+  "validated_code": "fd01978db729b5bf969861e84380e2e2e5dbf56b",
+  "demo": "evidence/expression-forest.json",
+  "evidence": "evidence/tests-v1.txt",
+  "run": "python3 -B witness.py examples/expression.json --forest id + id '*' id"
 }

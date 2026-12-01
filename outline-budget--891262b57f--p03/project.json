@@ -11,14 +11,14 @@
   "core_mechanism": "以多视角投影约束几何简化，在留出视角比较轮廓误差",
   "inputs_outputs": "程序网格、视点和目标预算 → 简化模型、保留及未见视角的误差",
   "owner": "/root/p03",
-  "status": "独立评审中",
+  "status": "独立复验中",
   "exploration": true,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P03/1",
   "claim_sequence": 147,
-  "version": "V1",
-  "validated_code": "c9db846528c2d8929898a8c1620f673dc10e12c3",
+  "version": "V3",
+  "validated_code": "35fdaf43cbdd9d82bfdf06eb3158cace3888359f",
   "demo": "evidence/example.png",
-  "evidence": "evidence/result.json",
+  "evidence": "transfer-evidence",
   "run": "OPENBLAS_NUM_THREADS=1 python -B silhouette.py bench --out results"
 }
