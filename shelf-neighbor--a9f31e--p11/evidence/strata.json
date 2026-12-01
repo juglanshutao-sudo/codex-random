@@ -1,0 +1,217 @@
+{
+  "cutoff": "2024-01-01",
+  "groups": {
+    "all": {
+      "eligible": 3415,
+      "events": 5531,
+      "readers": 1843,
+      "repeat_training_item": 307,
+      "unseen_catalog": 1809
+    },
+    "cold": {
+      "eligible": 2038,
+      "events": 3080,
+      "readers": 1315,
+      "repeat_training_item": 0,
+      "unseen_catalog": 1042
+    },
+    "warm": {
+      "eligible": 1377,
+      "events": 2451,
+      "readers": 528,
+      "repeat_training_item": 307,
+      "unseen_catalog": 767
+    }
+  },
+  "k": 10,
+  "methods": {
+    "neighbor": {
+      "all": {
+        "hit_at_k": 0.0072319652865666245,
+        "hits": 40,
+        "mrr_at_k": 0.002665854505485675
+      },
+      "catalog_coverage": 0.18650241737863435,
+      "cold": {
+        "hit_at_k": 0.0022727272727272726,
+        "hits": 7,
+        "mrr_at_k": 0.00040481344052772624
+      },
+      "distinct_recommended": 2816,
+      "warm": {
+        "hit_at_k": 0.01346389228886169,
+        "hits": 33,
+        "mrr_at_k": 0.005507146419019123
+      }
+    },
+    "popularity": {
+      "all": {
+        "hit_at_k": 0.0012655939251491593,
+        "hits": 7,
+        "mrr_at_k": 0.00022542494970627315
+      },
+      "catalog_coverage": 0.0007285250678852904,
+      "cold": {
+        "hit_at_k": 0.0022727272727272726,
+        "hits": 7,
+        "mrr_at_k": 0.00040481344052772624
+      },
+      "distinct_recommended": 11,
+      "warm": {
+        "hit_at_k": 0.0,
+        "hits": 0,
+        "mrr_at_k": 0.0
+      }
+    }
+  },
+  "strata": {
+    "reach": {
+      "already_borrowed": {
+        "both_hit": 0,
+        "events": 307,
+        "neighbor": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        },
+        "popularity": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        }
+      },
+      "cold_catalog_candidate": {
+        "both_hit": 7,
+        "events": 2038,
+        "neighbor": {
+          "hit_at_k": 0.0034347399411187437,
+          "hits": 7,
+          "mrr_at_k": 0.0006117887128682026
+        },
+        "popularity": {
+          "hit_at_k": 0.0034347399411187437,
+          "hits": 7,
+          "mrr_at_k": 0.0006117887128682026
+        }
+      },
+      "outside_training_catalog": {
+        "both_hit": 0,
+        "events": 1809,
+        "neighbor": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        },
+        "popularity": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        }
+      },
+      "warm_with_edge": {
+        "both_hit": 0,
+        "events": 207,
+        "neighbor": {
+          "hit_at_k": 0.15942028985507245,
+          "hits": 33,
+          "mrr_at_k": 0.06520780614983511
+        },
+        "popularity": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        }
+      },
+      "warm_without_edge": {
+        "both_hit": 0,
+        "events": 1170,
+        "neighbor": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        },
+        "popularity": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        }
+      }
+    },
+    "target_training_readers": {
+      "1": {
+        "both_hit": 0,
+        "events": 1065,
+        "neighbor": {
+          "hit_at_k": 0.013145539906103286,
+          "hits": 14,
+          "mrr_at_k": 0.005305164319248826
+        },
+        "popularity": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        }
+      },
+      "2-4": {
+        "both_hit": 0,
+        "events": 1493,
+        "neighbor": {
+          "hit_at_k": 0.007367716008037508,
+          "hits": 11,
+          "mrr_at_k": 0.0025646136999117578
+        },
+        "popularity": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        }
+      },
+      "20+": {
+        "both_hit": 7,
+        "events": 29,
+        "neighbor": {
+          "hit_at_k": 0.2413793103448276,
+          "hits": 7,
+          "mrr_at_k": 0.042993979200875755
+        },
+        "popularity": {
+          "hit_at_k": 0.2413793103448276,
+          "hits": 7,
+          "mrr_at_k": 0.042993979200875755
+        }
+      },
+      "5-19": {
+        "both_hit": 0,
+        "events": 1135,
+        "neighbor": {
+          "hit_at_k": 0.007048458149779736,
+          "hits": 8,
+          "mrr_at_k": 0.003541011118103629
+        },
+        "popularity": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        }
+      },
+      "absent": {
+        "both_hit": 0,
+        "events": 1809,
+        "neighbor": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        },
+        "popularity": {
+          "hit_at_k": 0.0,
+          "hits": 0,
+          "mrr_at_k": 0.0
+        }
+      }
+    }
+  },
+  "train_events": 46863,
+  "train_items": 15099,
+  "train_pairs": 115467,
+  "train_readers": 12833
+}
