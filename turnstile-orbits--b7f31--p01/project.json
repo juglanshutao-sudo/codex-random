@@ -1,0 +1,15 @@
+{
+  "project_id":"20261201-b7f31-P01",
+  "batch_id":"20261201-b7f31",
+  "slot":"P01",
+  "owner":"/root/p01",
+  "name":"turnstile-orbits",
+  "category":"F",
+  "purpose":"动力系统学生检验有限环面上的粗粒度均匀与精确回归",
+  "mechanism":"整数模矩阵置换和完整轨道分解，逐步分箱熵、集合交集与配对实验",
+  "version":"V1",
+  "status":"ready_for_independent_review",
+  "commands":{"case":"python turnstile.py case --n 64 --out my-first-run","study":"python turnstile.py study --out my-study","verify":"python -B verify.py"},
+  "entry":"README.md",
+  "evidence":"evidence/study/"
+}
