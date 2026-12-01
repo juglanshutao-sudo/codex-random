@@ -45,7 +45,7 @@
     out+=path(`M${tx} ${ty}h36l-6 5h-23Z`,'#6e8981')+rect(tx+9,ty-5,13,5,'#80968b')+rect(tx+13,ty-9,7,4,'#80968b')+line(tx+26,ty,tx+26,ty-12,'#728b82')+line(tx+4,ty+8,tx+34,ty+8,'#8ea99e',2);
     return out;
   }
-  function render(scene,state,preview,phone){
+  function render(scene,state,preview,phone,joint=null){
     const w=phone?565:880,h=phone?352:410;
     scene.setAttribute('viewBox',`0 0 ${w} ${h}`);
     const def=Yard.sites[state.site], blocks=state.blocks, ghost=preview?.block;
@@ -59,7 +59,7 @@
     const goal=px(def.target);
     draw+=line(goal,40,goal,h-35,'#aa532d',1.8,'stroke-dasharray="5 5"')+rect(goal-1,22,phone?89:102,23,'#914c30')+label(goal+6,38,`MARK ${def.target} cm`,'#fff5dc',phone?12:13);
     draw+=path(`M0 ${base}l8 -5h${zero}l-8 5Z`,'#8b9990')+rect(0,base,zero,h-base,'#415a58')+rect(0,base,zero,h-base,'url(#stone)')+rect(0,base,zero,7,'#203a3e')+line(zero,base,zero,h-20,ink,3);
-    draw+=label(13,base+23,'QUAY  /  0','#d4dbc4',11);
+    
     for(let i=0;i<blocks.length;i++){
       const b=blocks[i];
       const failing=state.status==='tipped'&&i>=rows.findIndex(c=>!c.stable), angle=failing?(rows.find(c=>!c.stable).center>rows.find(c=>!c.stable).right?5:-5):0;
@@ -72,10 +72,18 @@
       draw+=rect(px(ghost.x-ghost.w/2),fy(blocks.length),ghost.w*scale,bh-1,preview.stable?'#72978733':'#c4674933',`stroke="${preview.stable?'#446956':'#ab432d'}" stroke-dasharray="5 4" stroke-width="1.7"`)+beam(px(ghost.x-ghost.w/2),top,ghost.w*scale,bh-1,Yard.types[ghost.type],ghost.bias,scale);
     }
     // The amber triangle sits exactly at the load center on the weakest joint.
-    const cx=px(critical.center),cy=base-critical.i*bh;
-    draw+=path(`M${cx} ${cy}l-5 8h10Z`,critical.stable?'#f9d77b':'#b13926',`stroke="${ink}" stroke-width="1"`);
+    const selected=rows.find(r=>r.i===joint)||critical;
+    const cx=px(selected.center),cy=base-selected.i*bh, left=px(selected.left),right=px(selected.right);
+    const signal=selected.stable?'#31584e':'#a53523';
+    const badge=selected.i?'J'+selected.i:'QUAY', tagWidth=selected.i?43:64;
+    const labelX=Math.max(7,Math.min(left-22-tagWidth, zero-28-tagWidth));
+    const by=cy+(selected.i===0?19:0), font=phone?18:14;
+    if(left<right) draw+=line(left,cy,right,cy,signal,4);
+    draw+=path(`M${labelX+tagWidth} ${by}H${left-10}L${left} ${cy}`,'none',`stroke="${signal}" stroke-width="1.8"`);
+    draw+=rect(labelX,by-12,tagWidth,23,signal)+label(labelX+tagWidth/2,by+5,badge,'#fff5df',font,'middle');
+    draw+=path(`M${cx} ${cy}l-5 8h10Z`,selected.stable?'#f9d77b':'#b13926',`stroke="${ink}" stroke-width="1"`);
     draw+=rect(0,h-29,w,29,'#d9d9c4')+line(0,h-29,w,h-29,ink);
-    for(let n=Math.ceil(lo/2)*2;n<=hi;n+=2){const x=px(n);if(x<2||x>w-2)continue;draw+=line(x,h-29,x,h-(n%10===0?20:25),'#637469',1);if(n%10===0)draw+=label(x,h-6,String(n),'#485c54',11,'middle');}
+    for(let n=Math.ceil(lo/2)*2;n<=hi;n+=2){const x=px(n);if(x<2||x>w-2)continue;draw+=line(x,h-29,x,h-(n%10===0?20:25),'#637469',1);if(n%10===0)draw+=label(x,h-6,String(n),'#354e47',phone?14:12,'middle');}
     draw+=label(w-6,h-7,'cm','#485c54',11,'end');
     scene.innerHTML=draw;
   }

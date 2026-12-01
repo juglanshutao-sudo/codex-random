@@ -18,11 +18,21 @@ python3 -m http.server 18111 --bind 127.0.0.1
 4. **Contracts** 可选 3 个码头与可选的整数种子（0–999999）；种子影响逐手补货。三个默认种子均有实证通关路线。自订种子没有全局可解保证。
 5. 运行、草稿位置与配重会自动保存。**Lift log → Replay lifts** 可逐帧前进和后退，**Save replay file** 下载 JSON。在 **Contracts → Open a saved replay** 导入；退出历史重放会回到原来的对局。
 
+接缝按钮 QUAY / J1 / J2 等会在图上标出对应接触面和合质心。**Stack reach** 是整个假想堆叠的最右端。向内缩时，刚选的梁可能完全位于码头上，而原有梁仍在码头外。
+
 键盘 1–3 选梁、← → 移位、F 翻转、在页面背景按空格落梁。聚焦按钮后可按 Enter 或空格。支承/日志标签可用方向键切换。小屏可直接点按。桌面、移动及倾覆截图分别见 [desktop](evidence/desktop.png)、[mobile](evidence/mobile.png)、[tipped](evidence/tipped.png)。
 
 ### 一局实例
 
 North Quay 默认种子 117。第一手 Girder、+16 cm、配重左，梁端到 30 cm。第二手 Lattice、+4 cm、配重左，稳定到 38 cm，78 分。直接在第二手加大偏移可能让更低的接缝越界。[可导入的两手棋谱](evidence/north-quay.json)
+
+### 一道下层先翻的实战题
+
+进入 **Field guide** 第三页，选择 **Study a failed joint**。第二手的顶梁质心正好落在 J4 右边界，最上层仍满足静力条件。J3 以上合重 11 kg、合矩 140 kg·cm，右界为 12 cm，右边缘力矩余量为 11×12−140 = −8 kg·cm。负号说明下层先翻。
+
+点 **Compare opposite ballast**，保留同一架梁、位置和历史，仅把这一手的配重翻面。现在所有接缝都稳定，最紧处在码头，余量约 4.84 cm。此功能适用任一棋谱的任一已放梁。**Restore recorded ballast** 回到实际记录。对局和高分都保持原来进度。**Lift log → Export force table** 可保存原局全部接缝逐手载荷、质心、左右缘矩、接触范围、成败与得分。对照时导出的仍是原始记录。[关键局面图](evidence/joint-study.png) · [原局棋谱](evidence/joint-study.json) · [九行力表](evidence/joint-forces.csv)
+
+第三关的可导入棋谱先安两梁，再向内回收 10 cm 后外伸 20 cm；第四手稳定到 54 cm。[East Breakwater 棋谱](evidence/east-breakwater.json)
 
 ## 核验
 
@@ -31,7 +41,7 @@ node tests/engine.cjs
 python3 tests/browser.py
 ```
 
-核心测试只需 Node 18+。浏览器测试另需 Python 3.10+、Playwright Python 和 Chromium；例如运行 `python3 -m pip install playwright` 并安装本机 Chromium，或 `python3 -m playwright install chromium`。可用环境变量 `CHROMIUM_PATH` 指定可执行文件。测试自己打开临时的 loopback 服务和两个独立浏览器上下文。运行 `python3 tests/browser.py --screenshots` 重制三张实机截图。测试覆盖矩、边界、三关胜利路线、失败与预算用尽、无效操作、保存、输入与逐帧重放。见[设计与检验协议](docs/design.md)、[阶段记录](docs/stages.md)和[实际输出](evidence/verification.txt)。
+核心测试只需 Node 18+。浏览器测试另需 Python 3.10+、Playwright Python 和 Chromium；例如运行 `python3 -m pip install playwright` 并安装本机 Chromium，或 `python3 -m playwright install chromium`。可用环境变量 `CHROMIUM_PATH` 指定可执行文件。测试自己打开临时的 loopback 服务和两个独立浏览器上下文。运行 `python3 tests/browser.py --screenshots` 重制四张实机截图。测试覆盖矩、边界、三关胜利路线、失败与预算用尽、无效操作、保存、输入与逐帧重放。见[设计与检验协议](docs/design.md)、[阶段记录](docs/stages.md)和[实际输出](evidence/verification.txt)。
 
 ## 模型与边界
 

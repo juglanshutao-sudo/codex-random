@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P15",
+  "slot": "P15",
+  "title": "Journal Kiln",
+  "category": "G",
+  "purpose": "系统学习者提交原子键值批次、在截断日志后恢复并检查提交边界",
+  "mechanism": "长度校验与事务提交帧实现崩溃恢复、有效前缀重放、保留活键的安全压缩",
+  "path": "journal-kiln--f33702--p15",
+  "owner": "/root/p15",
+  "status": "in_review",
+  "run": "python3 -B demo.py",
+  "verify": "python3 -B -m unittest discover -v && python3 -B campaign.py",
+  "demo": "evidence/demo.txt",
+  "research": false,
+  "demand": true,
+  "docs": "docs/stages.md"
+}
