@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 
+from dense import bucket_options
 from matching import options
 
 
@@ -137,13 +138,16 @@ def classify(block, window, findings):
         for q in block:
             findings[q] = Finding('no-reciprocal', detail='no reversed row within window on this band/mode')
         return
-    # Explicit bound before allocating/solving a dense cluster in small-event mode.
+    times_a, times_b = [q.minute for q in a], [q.minute for q in b]
     cells = len(a) * len(b)
     if cells * (cells + len(a) + len(b)) > MAX_WORK:
-        for q in block:
-            findings[q] = Finding('manual-cluster', detail=f'{len(a)} × {len(b)} timing cluster exceeds exact-work budget')
-        return
-    plan = options([q.minute for q in a], [q.minute for q in b], window)
+        plan = bucket_options(times_a, times_b, window)
+        if plan is None:
+            for q in block:
+                findings[q] = Finding('manual-cluster', detail=f'{len(a)} × {len(b)} timing cluster exceeds exact bucket or row-output budget')
+            return
+    else:
+        plan = options(times_a, times_b, window)
     candidates = defaultdict(list)
     for i, j in sorted(plan.partners):
         candidates[a[i]].append(b[j])
@@ -218,8 +222,8 @@ def summary(result, selected, window, out):
     contest, stations, contacts, findings, _ = result
     counts = Counter(findings[q].status for q in contacts)
     print(f'{contest} | {len(stations)} submissions | {len(contacts)} total rows | ±{window} min UTC', file=out)
-    print(f"{counts['no-submission']} rows lack a submitted peer; "
-          f"{len(contacts) - counts['no-submission']} have a submitted peer.", file=out)
+    print(f"Peer coverage: missing submission {counts['no-submission']}, "
+          f"submitted {len(contacts) - counts['no-submission']} (source rows).", file=out)
     print(f'{len(selected)} rows in selected view.', file=out)
     missing = Counter()
     pairs = defaultdict(list)
