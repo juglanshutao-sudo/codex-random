@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-6e0609a3-P05",
+  "batch_id": "20261201-6e0609a3",
+  "name": "Keybed Map",
+  "category": "C",
+  "directory": "keybed-map--6e0609a3--p05",
+  "status": "awaiting-independent-review",
+  "version": "V1",
+  "purpose": "采样乐器作者检查 SFZ 映射的漏音与叠层",
+  "main_user_action": "审计按键/力度域，或查询一个事件命中的采样和来源",
+  "core_mechanism": "SFZ 分层继承、三态条件判定和保留区域身份的闭区间切片",
+  "technology": "Python 3 标准库 CLI",
+  "keywords": ["SFZ", "采样器", "力度层", "MIDI", "静态分析"],
+  "entry": "keybed.py",
+  "run": "python keybed.py audit examples/forge-bells.sfz --keys C4..B5",
+  "demand_evidence": "https://github.com/sfzinstruments/MatsHelgesson.MaestroConcertGrandPiano#usage-tips",
+  "evidence": ["STAGES.md", "evidence/v0-oracle.txt", "evidence/v1-tests.txt", "evidence/v1-audit.txt", "evidence/v1-layer.json"]
+}
