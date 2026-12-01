@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2e9">
+  <meta name="description" content="在雁岭环道调整弯位，用同一辆车与赛道中线比较圈速。">
+  <title>弯心 · APEX LINE — 雁岭环道走线模拟器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 5.5c3.5-1.4 6.4-.9 9 1.4 2.6-2.3 5.5-2.8 9-1.4v13c-3.6-1.4-6.5-.8-9 1.3-2.5-2.1-5.4-2.7-9-1.3zM12 7v12"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="i-track" viewBox="0 0 24 24"><path d="m3.7 15.5 5-9.1c.9-1.8 3.1-2.1 4.3-.6l1.1 1.5c.4.5 1.1.6 1.7.3l1.9-.9c1.9-1 3.8.6 3.4 2.6l-1.2 6.5c-.3 1.8-2 3.2-3.8 3.2H6.3c-2.1 0-3.6-1.6-2.6-3.5Z"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5"/><path d="M12 6.5V3m-3 0h6m1.8 5.5 2-2M12 14l3-3.5"/></symbol>
+      <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3.5 7.5h6m6 0h5M3.5 16.5h3m6 0h8"/><circle cx="12.5" cy="7.5" r="2.5"/><circle cx="9.5" cy="16.5" r="2.5"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 4.5v15h18M5.5 15l4.2-6.3 4.1 4.2L20.5 5"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4.5-5.5 5L8 15m-4.5-5.5H15a5.5 5.5 0 1 1 0 11H9"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20.5 8.5a8 8 0 1 0 .2 7.3M20.5 4v5h-5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <div class="brand" aria-label="APEX LINE 弯心">
+        <svg class="brand-mark" viewBox="0 0 45 30" aria-hidden="true"><path d="M0 26 13 4h6L6 26zm10 0L23 4h7L17 26zm12 0L35 4h10L32 26z" fill="currentColor"/></svg>
+        <span lang="en" class="brand-en">APEX LINE</span>
+        <span class="brand-cn">弯心</span>
+      </div>
+      <nav class="toolbar" aria-label="工作区工具">
+        <button id="guide" class="button-quiet" type="button" aria-label="操作指南"><svg class="icon"><use href="#i-guide"/></svg><span>操作指南</span></button>
+        <button id="export" class="export-button" type="button"><svg class="icon"><use href="#i-export"/></svg><span>导出圈速卡</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <div class="circuit-intro">
+      <div class="intro-text">
+        <div class="title-line"><h1>雁岭环道</h1><span lang="en" class="circuit-en">YANLING<br>CIRCUIT</span></div>
+        <p>拖动弯位，调整走线。你能比中线车更快吗？</p>
+      </div>
+      <dl class="circuit-facts">
+        <div><dt>赛道全长</dt><dd><span id="length">1.662</span><small> km</small></dd></div>
+        <div><dt>可调弯位</dt><dd><span id="gate-count">8</span><small> 个</small></dd></div>
+      </dl>
+    </div>
+
+    <div class="workbench">
+      <section class="map-panel" aria-labelledby="map-heading">
+        <div class="map-header">
+          <div class="section-title"><svg class="icon"><use href="#i-track"/></svg><h2 id="map-heading">走线编辑</h2></div>
+          <div class="legend map-legend" aria-label="地图图例"><span><i class="line-swatch current"></i>试跑线</span><span><i class="line-swatch reference"></i>中线</span></div>
+        </div>
+        <div class="map-field"><svg id="track" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 400" aria-label="雁岭环道平面图，可选择并移动弯位"></svg></div>
+        <div class="map-transport">
+          <div class="play-control"><button id="play" class="play-button" type="button" aria-describedby="replay-rate">双车回放</button><span class="replay-rate" id="replay-rate" aria-label="4 倍速回放">4×</span></div>
+          <div class="timeline">
+            <div class="timeline-top"><span class="mode-wrap"><i></i><span id="mode">编辑中</span></span><output id="elapsed" for="scrub">00:00.000</output></div>
+            <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="回放时间轴">
+          </div>
+        </div>
+      </section>
+
+      <aside class="instruments" aria-label="圈时与弯位">
+        <section class="lap-section" aria-labelledby="lap-heading">
+          <div class="section-title"><svg class="icon"><use href="#i-timer"/></svg><h2 id="lap-heading">圈速对比</h2></div>
+          <div class="primary-result"><span class="metric-label"><i class="result-dot"></i>试跑圈时</span><output id="lap" class="lap-time">00:00.000</output></div>
+          <div class="comparison-row"><span>中线圈时</span><output id="baseline">00:46.279</output></div>
+          <div class="comparison-row difference"><span id="delta-label">相对中线</span><output id="delta">0.000 s</output></div>
+          <div class="comparison-row"><span>试跑线长</span><output id="run-length">— m</output></div>
+        </section>
+
+        <section class="gate-section" aria-labelledby="gate-heading">
+          <div class="section-title"><svg class="icon"><use href="#i-tune"/></svg><h2 id="gate-heading">弯位调校</h2></div>
+          <div class="gate-pick">
+            <div class="gate-ident"><span id="gate-number" class="gate-number">T02</span><strong id="gate-name">折桥弯</strong></div>
+            <div class="step-buttons">
+              <button id="prev" class="icon-button" type="button" aria-label="上一个弯位"><svg class="icon"><use href="#i-left"/></svg></button>
+              <button id="next" class="icon-button" type="button" aria-label="下一个弯位"><svg class="icon"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+          <div class="offset-info"><label for="offset">横向偏移</label><output id="offset-value" for="offset">+2 m</output></div>
+          <div class="offset-input">
+            <button id="decrease" class="adjust" type="button" aria-label="向左移动一米"><svg class="icon"><use href="#i-minus"/></svg></button>
+            <input id="offset" type="range" min="-11" max="11" step="1" value="2" aria-label="弯位横向偏移，单位米">
+            <button id="increase" class="adjust" type="button" aria-label="向右移动一米"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="speed-row"><span>过弯速度</span><span><output id="corner-speed">—</output> <small>km/h</small></span><span class="reference-reading">中线 <output id="reference-speed">—</output></span></div>
+          <div class="edit-tools">
+            <button id="undo" type="button" class="button-quiet" disabled><svg class="icon"><use href="#i-undo"/></svg>撤销</button>
+            <button id="reset" type="button" class="button-quiet"><svg class="icon"><use href="#i-reset"/></svg>恢复初稿</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="telemetry" aria-labelledby="telemetry-heading">
+      <div class="telemetry-head">
+        <div class="section-title"><svg class="icon"><use href="#i-chart"/></svg><h2 id="telemetry-heading">速度遥测</h2><span class="telemetry-hint">点击曲线定位回放</span></div>
+        <div class="legend chart-legend" aria-label="遥测图例"><span><i class="line-swatch current"></i>试跑线</span><span><i class="line-swatch reference"></i>中线</span></div>
+      </div>
+      <svg id="chart" xmlns="http://www.w3.org/2000/svg" aria-label="试跑线与赛道中线的速度随距离变化"></svg>
+    </section>
+    <footer class="workspace-foot"><span class="save-state"><svg class="icon"><use href="#i-save"/></svg><span id="storage" role="status">本地草稿</span></span><span id="status" role="status"></span></footer>
+  </main>
+
+  <dialog id="help" aria-labelledby="help-heading">
+    <div class="help-heading"><div class="section-title"><svg class="icon"><use href="#i-guide"/></svg><h2 id="help-heading">操作指南</h2></div><button id="close-help" class="icon-button" aria-label="关闭操作指南" type="button"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="help-body">
+      <h3>选弯，移动走线</h3><p>拖动图中的弯位，或用左右箭头选弯，再用滑杆或加减按钮每次横移 1 米。方向以车辆行进方向为准。</p>
+      <h3>用圈时检验判断</h3><p>先试着把 T02 折桥弯向右移，观察相对中线的时间差。两车使用相同的车辆参数，圈时越短越快，负差值表示领先。</p>
+      <h3>回看两车表现</h3><p>启动双车回放，以 4 倍速同场比较。拖动时间轴或点击速度曲线，检查一段路上两车的位置。</p>
+    </div>
+  </dialog>
+
+  <script src="model.js"></script>
+  <script src="track.js"></script>
+  <script src="telemetry.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
