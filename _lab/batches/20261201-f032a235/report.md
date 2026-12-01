@@ -1,0 +1,28 @@
+# 批次逐项交付报告
+
+批次 `20261201-f032a235` 在 Linux 云环境执行，主智能体占 1 个槽位，最多同时运行 6 个独立子任务。16 个槽位分别有独立负责人。初始登记事件为 529—544。完整登记回执、环境和候选差异见[批次记录](README.md)。
+
+| 槽位 | 项目 | 类别 | 核心体验或机制 | 研发状态 | 版本与证据 |
+|---|---|---|---|---|---|
+| P01 | [交替步长稳定带 · Step Pair](../../../step-pair--f032a235--p01/) | F | 相邻两个稳定的 Verlet 单步矩阵组合后按迹判定 Floquet 周期稳定性，并同独立时域积分及等成本固定步长对照 | V2 已修正，待复验 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/cba9d34410fadbe9a4111902ee6a3bd943dffea3) · [V2](https://github.com/juglanshutao-sudo/codex-random/commit/41fa220043be66c6d9f7757f60f1d543306e375e) · [审查](../../../step-pair--f032a235--p01/reviews/README.md) |
+| P02 | [资源拥塞排程 · Congestion Calendar](../../../congestion-calendar--f032a235--p02/) | F | 串行排程在资源拥塞与剩余关键链排序之间切换，与固定规则及小规模精确解比较 | V3 冻结，终验中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/46e88f82c7ed6b411abe1f394da0d6a899f8ceee) · [V2](https://github.com/juglanshutao-sudo/codex-random/commit/510b701943d9242e1d16bd43f29a8ff72ec9c813) · [V3](https://github.com/juglanshutao-sudo/codex-random/commit/ca1dcb54376c2ec7041da14b9ad388ece1169529) · [审查](../../../congestion-calendar--f032a235--p02/reviews/README.md) |
+| P03 | [热区压实 · Run Heat](../../../run-heat--f032a235--p03/) | F | 由近期查询热度及有序段键区间重叠选择压实，结合版本和墓碑检查取值 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/f4e14a016ab96840a69aba8ae1e8f4d7c2630d70) · [审查](../../../run-heat--f032a235--p03/reviews/README.md) |
+| P04 | [风险差区间试验台 · Interval Bench](../../../interval-bench--f032a235--p04/) | F | 对分层二项实验比较收缩区间与非收缩方法的覆盖率和宽度 | V3 冻结，终验中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/df0325424d398ad86dbf53ddc365d0de1ba775d1) · [V2](https://github.com/juglanshutao-sudo/codex-random/commit/4cdb387de0b733ed0ad1b9bb5f5f68427073427e) · [V3](https://github.com/juglanshutao-sudo/codex-random/commit/60ec3c715d42b0eb7e88e1f68f54740c1bdb0797) · [审查](../../../interval-bench--f032a235--p04/reviews/README.md) |
+| P05 | [多趟测井拼接 · Pass Splice](../../../pass-splice--f032a235--p05/) | C | 按深度轴、显式单位、曲线出现次序和来源解决重叠及缺失 | 研发终验通过 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/92e8bae6765e86d8dce21c9e81e5ee556aa8fc73) · [V2](https://github.com/juglanshutao-sudo/codex-random/commit/1b25de68f182d8f081133ba4b61dff189b96c3a2) · [V3](https://github.com/juglanshutao-sudo/codex-random/commit/a8a2818e555a64e7f9bbfaf3ef24a2619b8464ec) · [审查](../../../pass-splice--f032a235--p05/reviews/README.md) |
+| P06 | [纸上沟通路径 · Board Route](../../../board-route--f032a235--p06/) | C | 解析 OBZ 板间跳转图、计算词汇可达路径并排出可印纸页 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/91f82734311489a4b789759ee268c8ec5eec02ee) · [审查](../../../board-route--f032a235--p06/reviews/README.md) |
+| P07 | [十年条带 · Decade Strip](../../../decade-strip--f032a235--p07/) | C | 识别系列编号与十年边界、末行精度终止码，保留年距、缺测与原行来源并重新编码 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/91f82734311489a4b789759ee268c8ec5eec02ee) |
+| P08 | [双端口夹具去嵌 · Fixture Peel](../../../fixture-peel--f032a235--p08/) | C | 按频点和端口方向将双端口散射参数转成可级联表示，对两侧已知夹具求逆再恢复 DUT | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/96cd39f959b7a0ef726d1f9fabe456da6b3c9c1b) |
+| P09 | [耳语席 · Whisper Table](../../../whisper-table--f032a235--p09/) | B | 座次约束、按回合的邻座耳语传播和可回放的胜负判定 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/cc0bc2f1e4bd83e0d3d434effa07f428fab559bf) · [审查](../../../whisper-table--f032a235--p09/reviews/README.md) |
+| P10 | [潮块 · Block Tide](../../../block-tide--f032a235--p10/) | A | 交替偏移分块上的可逆置换，支持前进、逆转、种子和印版导出 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/fb95f695f6cbfbdfde75854f50684c244c407f97) · [审查](../../../block-tide--f032a235--p10/reviews/README.md) |
+| P11 | [灯位编址 · Universe Patch](../../../universe-patch--f032a235--p11/) | D | 处理多宇宙与连续通道占用、保留地址和分配冲突，输出现场补丁表 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/bd72fc64d2c950e8edc4bb429fb1451a7e247e9f) · [审查](../../../universe-patch--f032a235--p11/reviews/README.md) |
+| P12 | [字偶校样 · Typecase Proof](../../../typecase-proof--f032a235--p12/) | D | 对同一字体对照启用和禁用 kerning 的成形及定位，编排可复现校样 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/b098600bbb22fbd586e6e13c82f00c169547d53b) · [审查](../../../typecase-proof--f032a235--p12/reviews/README.md) |
+| P13 | [事件轨迹对齐 · Trace Alignment](../../../trace-alignment--f032a235--p13/) | G | 在工作流网标识与日志游标的乘积上搜索同步、模型和日志移动 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/cb6930aa40855c2f3d5d2e4c53b6a8293fee5532) · [审查](../../../trace-alignment--f032a235--p13/reviews/README.md) |
+| P14 | [总点数推断 · Sum Die Studio](../../../sum-die-studio--f032a235--p14/) | E | 在卷积系数上训练潜在独立同分布面的 EM 模型，逐回合总点数产生条件面数后验和样本外对数似然 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/1855e58adf17b4a694528a8a0022e3c4476e1dd2) · [审查](../../../sum-die-studio--f032a235--p14/reviews/README.md) |
+| P15 | [无量纲群工坊 · Pi Forge](../../../pi-forge--f032a235--p15/) | G | 用精确有理数消元构造量纲矩阵的零空间和可乘方验证证书 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/1855e58adf17b4a694528a8a0022e3c4476e1dd2) · [审查](../../../pi-forge--f032a235--p15/reviews/README.md) |
+| P16 | [离线副本册 · Replica Folio](../../../replica-folio--f032a235--p16/) | G | 稳定字符标识、因果依赖与可重放删除合并离线编辑并验证收敛 | V1 冻结，审查中 | [V1](https://github.com/juglanshutao-sudo/codex-random/commit/06e13ccad12dc5d31a95b676741eb806b5b7df51) |
+
+每个项目的运行命令、真实样本或实验、适用范围和局限分别记录在各项目 README。初次提交版本的链接在上表；登记状态、研发验收、独立工作分支保存与默认分支整合分别核实。[机器可读项目记录](progress.json)
+
+## 计数
+
+当前 1/16 项获得研发终验，含 0 项探索。尚处独立评审或复验的项目保持相应状态。完整交付计数另需默认分支保存与目录核对。

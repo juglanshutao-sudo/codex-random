@@ -1,6 +1,6 @@
 # 自主研发实验室 · 20261201-f032a235
 
-[逐项状态和认领事件](progress.json) · [共同登记提交](https://github.com/juglanshutao-sudo/codex-random/commit/c8b2b6e967169f762547f0782336c9e4e39d9e68)
+[逐项交付表](report.md) · [逐项状态和认领事件](progress.json) · [共同登记提交](https://github.com/juglanshutao-sudo/codex-random/commit/c8b2b6e967169f762547f0782336c9e4e39d9e68)
 
 ## 开工与选题
 

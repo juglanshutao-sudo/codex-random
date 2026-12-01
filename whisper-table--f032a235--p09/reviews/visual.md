@@ -9,3 +9,13 @@
 | 完成图的桌形中央是花饰及“Beat 3 of 3”，本拍“Milo → Jude · already heard”只在右栏。桌形上未见这一对客人间的传递标线或对应强调。 | 要把该条消息还原到桌上的位置，需要再寻找两个名字。 | 在回看拍次时给发送人、接收人加对应标记，或在两张名牌间画一次有方向的连线，并保留右侧文本。 |
 
 固定餐桌朝向、简洁名牌、实际交付拍次和“KEPT SECRET”核对结果都易于定位。截图未覆盖选中第一位客人后的状态，不能据此判断换座反馈。
+
+## 独立功能核对
+
+2026-12-01 19:00 UTC，任务 `/root/visual`，SHA `cc0bc2f1e4bd83e0d3d434effa07f428fab559bf`。从仓库运行 `git archive cc0bc2f1 whisper-table--f032a235--p09`，在 `/tmp/visual-f032-P09` 独立解包。Linux，Node 24.22.3、Python 3.12.14、Chromium 156.0.8078.79。三张盲审图与归档制品已逐路径核对。
+
+在归档子目录运行 `node tests/engine.test.mjs` 得 6/6，`node tools/audit.mjs` 得 6、2、2 个解，最少 3、2、3 次换座。`python3 tools/browser_check.py --out /tmp/visual-f032-P09/generated` 在回环服务中实际操作了失败座次、键盘换到胜局、逐拍回看、刷新、导出、错档及胜局档导入，以及手机触控，输出 `page errors: 0`。复核了 `app.mjs` 的交换、状态与结算呈现，`engine.mjs` 的同步传递和固定席校验，以及规则说明。
+
+另写 `trace-check.mjs`，从每一条秘密的单一路径独立推演，未使用作品的排列或解算函数来构造预期结果。命令 `node trace-check.mjs /tmp/visual-f032-P09/whisper-table--f032a235--p09` 比较了所有席次、每个拍末的收件时间、收发人、重复投递和胜负。输出为 `first-toast 480 frames match; wins 6`、`after-dusk 480 frames match; wins 2`、`last-course 480 frames match; wins 2`。
+
+功能结论为核心算例与实操均通过。首要复验条件是 390×844 首屏换座时能读到三项约束，完成局回看 beat 1/2/3 时可把日志对应到座位，且重复投递仍标记 already heard。按键朗读已有每拍方向；桌形中的方向和路线改善针对视觉判断。
