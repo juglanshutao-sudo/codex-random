@@ -65,3 +65,8 @@ DAISY 记录了缺少历史返回按钮的阅读器，以及多个引用都回�
 
 - **V0 核心试验。** 两章引用经过百分号转义的同一脚注。最小试验只改其回链，按文档和 ID 比较后，第一处与第二处的可返回状态从 true/false 变为 false/true。重跑 `python3 evidence/v0_probe.py`。[原始输出](evidence/v0.txt)
 - **V1 端到端。** 引入 ZIP、container、manifest、spine、XHTML、两种报告和两本示例书。六项命令行测试通过；练习版六处引用中两处正常、两处建议、两处错误（退出 1），修订版六处正常（退出 0）。把浮标回链单独改回原位置，逐行比较只有 buoy 记录改变。此阶段的风险包括嵌套注释边界、目标标记与引用位置的等价判定。[练习版原始 JSON](evidence/v1.json)
+- **V2 独立审查修正。** P05 在 V1 副本复现两处误判：正确回链掩盖同时存在的错误回链，内层注释的回链也被外层借用。现在按注释边界收集证据，并逐条验证所有显式回链；共享脚注的两个不同落点若属于同一特定注释，可识别为同组。新增三项回归，共九项通过。P05 独立重跑原始变体，分别得到 wrong_return 与 missing_return，严格模式均为 1；未改的修订版仍为 0。[复验输出](evidence/v2.txt)
+- **V3 出版标记兼容性。** 在带 endnotes 语义的列表内，允许正文跳到某条笔记内部的标记，回链范围仍限于对应 li。若源 ID 放在只包住引用符号的行内元素或紧邻的内层 span，也可验证回到同一位置。普通段落 ID 不会被当作精确回到引用。零引用现在产生覆盖提示，严格模式退出 1。加入四项命令行回归，共十三项通过。
+- **真实书源。** 独立下载 Standard Ebooks《战争与和平》源码（提交 f2f64ce），直接打包该项目 src 目录后运行，393 个 spine 条目内发现 137 处引用，137 处均精确返回。W3C 社区示例《Accessible EPUB 3》发行包的 22 个 spine 条目中没有真实的已标记引用，正文代码示例中的转义标记不会误计。此例在严格模式产生覆盖提示。两份外部书源没有随仓分发。命令 `python3 evidence/corpus_probe.py 源码归档.zip accessible_epub_3.epub` 可复验；源码归档 URL 若改用指定提交，源文件内容固定，归档字节哈希可随 GitHub 打包方式变化。[实测记录](evidence/v3.txt) · [固定源码](https://github.com/standardebooks/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude/tree/f2f64ceefc9593ca956e2662e757be75eca30051) · [W3C 社区样本发行包](https://github.com/IDPF/epub3-samples/releases/download/20230704/accessible_epub_3.epub)
+
+编者仍需人工复核两类情况：没有脚注语义的普通正文链接，以及只返回附近段落、需要读者自行搜索的设计。跨阅读器的朗读焦点、后退手势和弹窗行为尚未实机测试。项目不生成无障碍认证结论。

@@ -81,6 +81,41 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(all(row["level"] == "ok" for row in report["references"]))
 
+    def test_inline_wrapper_and_descendant_ids_are_exact_return_positions(self):
+        parts = contents(True)
+        parts[CH1] = parts[CH1].replace('<a id="buoy" epub:type="noteref"',
+            '<sup id="buoy"><a epub:type="noteref"').replace('>2</a>', '>2</a></sup>')
+        parts[CH2] = parts[CH2].replace('<a id="local" role="doc-noteref" href="#station">5</a>',
+            '<a role="doc-noteref" href="#station"><span id="local">5</span></a>')
+        code, report = self.run_book(parts, "--strict")
+        self.assertEqual(code, 0)
+        self.assertEqual(report["references"][1]["source_id"], "buoy")
+        self.assertEqual(report["references"][5]["source_id"], "local")
+
+    def test_paragraph_id_is_not_the_exact_reference(self):
+        parts = contents(True)
+        parts[CH1] = parts[CH1].replace('id="buoy"', 'id="buoy-actual"').replace(
+            '<p>We passed', '<p id="buoy">We passed')
+        _, report = self.run_book(parts)
+        self.assertEqual(report["references"][1]["status"], "wrong_return")
+
+    def test_grouped_notes_use_individual_list_item(self):
+        parts = contents(True)
+        parts[NOTES] = parts[NOTES].replace('<aside id="blue" role="doc-footnote"><p>The buoy was painted blue.',
+            '<section role="doc-endnotes"><ol><li><p><span id="blue">The buoy was painted blue.</span>') \
+            .replace('Return to buoy reference</a></p></aside>', 'Return to buoy reference</a></p></li></ol></section>')
+        _, report = self.run_book(parts)
+        self.assertEqual(report["references"][1]["status"], "ok")
+        self.assertEqual(report["references"][1]["scope"], "grouped-list-item")
+
+    def test_no_reference_coverage_is_visible(self):
+        parts = contents(True)
+        for filename in (CH1, CH2):
+            parts[filename] = parts[filename].replace("noteref", "example")
+        code, report = self.run_book(parts, "--strict")
+        self.assertEqual((code, len(report["references"])), (1, 0))
+        self.assertTrue(report["notices"])
+
     def test_resource_or_archive_failure(self):
         parts = contents()
         del parts[OPF]

@@ -19,6 +19,8 @@ XML_BASE = "{http://www.w3.org/XML/1998/namespace}base"
 XHTML_TYPE = "application/xhtml+xml"
 NOTE = {"footnote", "endnote", "rearnote"}
 NOTE_ROLES = {"doc-footnote", "doc-endnote"}
+NOTE_GROUP = {"endnotes", "footnotes", "rearnotes"}
+INLINE = {XHTML + name for name in ("span", "sup", "sub", "b", "i", "em", "strong", "small")}
 
 class InputError(Exception):
     pass
@@ -65,11 +67,34 @@ class Document:
 
     def note_scope(self, target):
         node = target
+        item = None
         while node is not None:
             if marked(node, NOTE, NOTE_ROLES):
                 return node, "marked-note"
+            if node.tag == XHTML + "li":
+                item = node
+            if marked(node, NOTE_GROUP, {"doc-endnotes"}):
+                return (item, "grouped-list-item") if item is not None else (None, "note-collection")
             node = self.parents.get(node)
         return target, "target-subtree"
+
+    def source_ids(self, anchor):
+        """An inline wrapper is equivalent only when it encloses precisely the mark."""
+        positions = [anchor]
+        child = anchor
+        parent = self.parents.get(child)
+        while parent is not None and parent.tag in INLINE and only_child(parent, child):
+            positions.append(parent)
+            child, parent = parent, self.parents.get(parent)
+        parent = anchor
+        while len(parent) == 1 and parent[0].tag in INLINE and only_child(parent, parent[0]):
+            parent = parent[0]
+            positions.append(parent)
+        return [ident(el) for el in positions if ident(el) and len(self.ids[ident(el)]) == 1]
+
+def only_child(parent, child):
+    return (len(parent) == 1 and parent[0] is child and
+            not (parent.text or "").strip() and not (child.tail or "").strip())
 
 def owned_links(scope):
     """Nested individual notes start a separate backlink ownership region."""
@@ -187,14 +212,18 @@ class Book:
                     continue
                 ordinal += 1
                 edge, target = self.locate(file, node.get("href"))
-                row = dict(source_file=file, source_id=ident(node), ordinal=ordinal,
+                source_ids = doc.source_ids(node)
+                row = dict(source_file=file, source_id=(source_ids[0] if source_ids else ident(node)),
+                           source_ids=source_ids, ordinal=ordinal,
                            label=" ".join("".join(node.itertext()).split()), forward=edge,
                            returns=[])
                 scope = None
                 if target is not None:
                     scope, row["scope"] = self.doc(edge["file"]).note_scope(target)
-                    if ident(node):
-                        callers[(edge["file"], scope)].add((file, ident(node)))
+                    if scope is None:
+                        edge.update(state="unsupported", reason="地址指向整组注释，无法确认单项注释")
+                    else:
+                        callers[(edge["file"], scope)].update((file, sid) for sid in source_ids)
                 rows.append((row, scope))
         for row, scope in rows:
             edge = row["forward"]
@@ -206,13 +235,15 @@ class Book:
                 status = self.check_returns(row, peers, file, scope)
             row.update(status=status, level=LEVEL[status])
         refs = [row for row, _ in rows]
+        if not refs:
+            self.notices.append("没有发现已标记的脚注引用，请核对正文的 noteref 语义")
         counts = Counter(r["level"] for r in refs)
         return dict(schema=1, package=self.package, spine=self.spine, notices=self.notices,
                     references=refs, summary=dict(references=len(refs), ok=counts["ok"],
                                                   warnings=counts["warning"], errors=counts["error"]))
 
     def check_returns(self, row, peers, file, scope):
-        source = (row["source_file"], row["source_id"])
+        positions = {(row["source_file"], sid) for sid in row["source_ids"]}
         for anchor in owned_links(scope):
             explicit = marked(anchor, {"backlink"}, {"doc-backlink"})
             if not explicit:
@@ -225,12 +256,12 @@ class Book:
             addr = (edge.get("file"), edge.get("fragment"))
             if not explicit and (addr not in peers or edge["state"] != "resolved"):
                 continue
-            edge.update(marked=explicit, matches=addr == source)
+            edge.update(marked=explicit, matches=addr in positions)
             row["returns"].append(edge)
         edges = row["returns"]
         if any(e["state"] == "broken" for e in edges):
             return "broken_return"
-        if not source[1] or len(self.doc(source[0]).ids[source[1]]) != 1:
+        if not positions:
             return "unaddressable_source"
         if any(e["state"] == "resolved" and (e["file"], e["fragment"]) not in peers for e in edges):
             return "wrong_return"
