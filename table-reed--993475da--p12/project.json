@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project_id": "20261201-993475da-P12",
+  "batch_id": "20261201-993475da",
+  "slot": "P12",
+  "path": "table-reed--993475da--p12",
+  "name": "Table Reed",
+  "category": "D",
+  "owner": "/root/p12",
+  "description": "Design a wavetable in harmonic amplitude and phase, export cue-marked and individual WAV cycles, reopen them and audition pitch-limited scans.",
+  "mechanism": "Complex spectral interpolation, common-gain PCM24 export, spectral recovery and a continuous oscillator with playback-pitch harmonic pruning.",
+  "keywords": ["wavetable", "sound design", "audio DSP", "harmonics", "CLI"],
+  "entrypoint": "table_reed.py",
+  "demo": "examples/estuary-scan.wav",
+  "preview": "evidence/estuary.png",
+  "version": "V1",
+  "status": "independent_review_pending",
+  "assurance": {
+    "exploratory": false,
+    "demand_counted": true,
+    "demand_source": "https://forum.vital.audio/t/import-single-cycle-waveforms/17631",
+    "decision": "pending",
+    "reviewers": [],
+    "verification": ["evidence/v0.json", "evidence/v1-tests.txt", "evidence/v1-measurements.json", "evidence/playback.txt"]
+  }
+}
