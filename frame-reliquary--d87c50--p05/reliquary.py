@@ -84,6 +84,64 @@ class Animation:
     metadata: dict
 
 
+def validate_metadata(kind, part, model, depth, previous):
+    label = kind.decode("ascii")
+    require(kind not in previous, f"duplicate {label}")
+    if kind not in (b"pHYs", b"PLTE", b"tRNS"):
+        require(b"PLTE" not in previous, f"{label} after PLTE")
+    if kind == b"PLTE":
+        entries, remainder = divmod(len(part), 3)
+        require(model not in (0, 4), "PLTE prohibited for grayscale")
+        require(b"tRNS" not in previous, "PLTE after tRNS")
+        limit = 1 << depth if model == 3 else 256
+        require(not remainder and 0 < entries <= limit, "invalid PLTE entry count")
+    elif kind == b"tRNS":
+        require(model in (0, 2, 3), "tRNS prohibited with an alpha channel")
+        if model == 3:
+            require(b"PLTE" in previous and 0 < len(part) <= len(previous[b"PLTE"]) // 3,
+                    "indexed tRNS requires matching palette entries")
+        else:
+            channels = 1 if model == 0 else 3
+            require(len(part) == channels * 2, "invalid tRNS length")
+            require(all(key < 1 << depth for key, in struct.iter_unpack(">H", part)),
+                    "tRNS key outside sample range")
+    elif kind == b"iCCP":
+        validate_profile(bytes(part), model)
+    else:
+        lengths = {b"gAMA": 4, b"cHRM": 32, b"sRGB": 1, b"pHYs": 9,
+                   b"cICP": 4, b"mDCV": 24, b"cLLI": 8}
+        require(len(part) == lengths[kind], f"invalid {label} length")
+        if kind == b"gAMA":
+            require(int.from_bytes(part, "big") > 0, "gAMA must be positive")
+        elif kind == b"sRGB":
+            require(part[0] < 4, "invalid sRGB rendering intent")
+        elif kind == b"pHYs":
+            require(part[8] < 2, "invalid pHYs unit")
+        elif kind == b"cICP":
+            require(part[2] == 0 and part[3] < 2, "invalid cICP matrix or range")
+
+
+def validate_profile(part, model):
+    name, separator, stream = part.partition(b"\0")
+    require(separator and 0 < len(name) <= 79 and stream[:1] == b"\0", "invalid iCCP header")
+    require(name == name.strip(b" ") and b"  " not in name and
+            all(32 <= c <= 126 or 161 <= c <= 255 for c in name), "invalid iCCP profile name")
+    # Match Pillow's standard one-MiB ancillary decompression bound.
+    decoder = zlib.decompressobj()
+    profile = decoder.decompress(stream[1:], 1_048_577)
+    require(len(profile) <= 1_048_576 and decoder.eof and not decoder.unused_data,
+            "invalid or excessive iCCP compressed profile")
+    require(len(profile) >= 132 and profile[36:40] == b"acsp" and
+            int.from_bytes(profile[:4], "big") == len(profile), "invalid ICC profile header")
+    space = b"GRAY" if model in (0, 4) else b"RGB "
+    require(profile[16:20] == space, "ICC color space differs from PNG")
+    count = int.from_bytes(profile[128:132], "big")
+    end = 132 + count * 12
+    require(end <= len(profile), "invalid ICC tag table")
+    for _, offset, length in struct.iter_unpack(">4sII", profile[132:end]):
+        require(end <= offset and offset + length <= len(profile), "invalid ICC tag bounds")
+
+
 def parse(blob):
     seq = 0
     frames, poster, metadata = [], [], {}
@@ -133,7 +191,8 @@ def parse(blob):
             require(not len(part), "invalid IEND")
             ended = True
         elif kind in COLOR_FIELDS or kind in (b"PLTE", b"tRNS"):
-            require(not seen_idat and kind not in metadata, f"misplaced or duplicate {kind!r}")
+            require(not seen_idat, f"{kind!r} after IDAT")
+            validate_metadata(kind, part, model, depth, metadata)
             metadata[kind] = bytes(part)
         elif not kind[0] & 32:
             raise Invalid(f"unknown or misplaced critical chunk {kind!r}")
@@ -172,6 +231,8 @@ def decode_tile(anim, width, height, data):
     png = SIGNATURE + chunk(b"IHDR", header) + ancillary + chunk(b"IDAT", compressed) + chunk(b"IEND", b"")
     with Image.open(BytesIO(png)) as im:
         depth, model = anim.settings[:2]
+        if model == 3:
+            require(im.getextrema()[1] < len(anim.metadata[b"PLTE"]) // 3, "pixel index outside palette")
         if model == 0 and depth in (2, 4) and b"tRNS" in anim.metadata:
             key, = struct.unpack(">H", anim.metadata[b"tRNS"])
             im.info["transparency"] = key * 255 // ((1 << depth) - 1)
