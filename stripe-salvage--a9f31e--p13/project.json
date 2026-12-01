@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261202-a9f31e",
+  "project_id": "20261202-a9f31e-P13",
+  "slot": "P13",
+  "project_path": "stripe-salvage--a9f31e--p13",
+  "category": "G",
+  "purpose": "存储课程学习者：将普通文件分条并验证缺块后的恢复",
+  "main_user_action": "将普通文件分条并验证缺块后的恢复",
+  "core_mechanism": "GF256 上的系统型 Reed–Solomon 擦除码、分片摘要和重组",
+  "inputs_outputs": "文件和数据校验参数→分片集、重组字节和校验凭证",
+  "claim_event_id": "20261202-a9f31e-P13-1",
+  "claim_sequence": 205,
+  "title": "条带复原 · Stripe Salvage",
+  "owner_task": "/root/p13",
+  "status": "已登记",
+  "version": "登记",
+  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9"
+}
