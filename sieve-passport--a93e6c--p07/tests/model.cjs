@@ -48,3 +48,37 @@ test('all committed reports reproduce directly from current implementation',()=>
     assert.deepEqual(require('../examples/'+name+'.sieve.json'),S.report([demo,fines,flat][i]));
   }
 });
+test('V2 accepts earlier oversized exports, normalizes digits and preserves foreign metadata',()=>{
+  const source={...flat,pan_g:'0'.repeat(151000)+'20',lab_note:'N'.repeat(148900),
+    sieves:flat.sieves.map((r,i)=>({...r,lab_row:i}))};
+  const original=JSON.stringify(source);
+  const out=S.serialize(S.readReport({format:'sieve-passport/1',input:source}));
+  const opened=S.readReport(JSON.parse(out));
+  assert.equal(JSON.stringify(source),original);
+  assert.equal(opened.pan_g,20); assert.equal(opened.lab_note,source.lab_note);
+  assert.equal(opened.sieves[2].lab_row,2);
+  assert.equal(S.serialize(opened),out);
+  const foreign={...flat,notes:{nested:['original']}};
+  S.readReport({format:'sieve-passport/1',input:foreign}).notes.nested[0]='changed';
+  assert.equal(foreign.notes.nested[0],'original');
+  assert.ok(Buffer.byteLength(out)<150000+3000);
+});
+test('128 weighed sieves with near-budget UTF-8 extensions survive edits and a full round trip',()=>{
+  const input={...flat,initial_g:128000,pan_g:0, name:'岩'.repeat(160), target_pct:33.333333,
+    lab_note:'粒'.repeat(349500),
+    sieves:Array.from({length:128},(_,i)=>({mm:1000000-i*0.000001,retained_g:1000,
+        weighing:{tare_g:987654.123456,gross_g:988654.123456}}))};
+  const out=S.serialize(input);
+  assert.ok(Buffer.byteLength(out)<S.maxFileBytes);
+  assert.equal(S.serialize(S.readReport(JSON.parse(out))),out);
+  assert.throws(()=>S.readReport({format:'sieve-passport/1',input:{...input,lab_note:'粒'.repeat(360000)}}),/1 MiB/);
+});
+test('V3 exact tare arithmetic, rejection of negative or conflicting measurements',()=>{
+  assert.equal(S.netWeighing({tare_g:'0.999999',gross_g:1}),0.000001);
+  assert.equal(S.netWeighing({tare_g:10,gross_g:10}),0);
+  assert.throws(()=>S.netWeighing({tare_g:20,gross_g:19}),/大于等于/);
+  const a={...flat,pan_weighing:{tare_g:12.005,gross_g:32.005}};
+  assert.deepEqual(S.readReport(JSON.parse(S.serialize(a))),a);
+  assert.throws(()=>S.report({...a,pan_g:19}),/不一致/);
+  assert.throws(()=>S.report({...a,sieves:[{mm:1,retained_g:80,weighing:{tare_g:10,gross_g:89}}]}),/不一致/);
+});

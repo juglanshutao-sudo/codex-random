@@ -1,6 +1,23 @@
 // All balance and percentile-branch comparisons use exact millionth-unit integers.
 const Sieve = (() => {
   const scale = 1000000n;
+  const maxFileBytes = 2 * 1024 * 1024;
+  const metadataBudget = 1024 * 1024;
+  function target(value) {
+    const p = units(read(value, "目标分位", 100));
+    if (p <= 0 || p >= 100) throw Error("目标分位需在 0 与 100 之间。");
+    return p;
+  }
+  function netWeighing(pair) {
+    if (!pair || typeof pair !== "object") throw Error("去皮称量格式错误。");
+    const tare = read(pair.tare_g, "空筛或空盘");
+    const gross = read(pair.gross_g, "容器加样");
+    if (gross < tare) throw Error("容器加样质量须大于等于空容器质量。");
+    return units(gross - tare);
+  }
+  function checkWeighing(pair, mass) {
+    if (pair !== undefined && netWeighing(pair) !== units(mass)) throw Error("去皮记录与净留存不一致，请核对原始记录。");
+  }
   function read(value, name, maximum = 1000000) {
     if (!["string", "number"].includes(typeof value)) throw Error(name + "需填写数值。");
     const raw = String(value).trim();
@@ -8,7 +25,7 @@ const Sieve = (() => {
       throw Error(name + "需为 0 至 " + maximum + " 的数值，最多六位小数。");
     }
     const [integer, fraction = ""] = raw.split(".");
-    return BigInt(integer) * scale + BigInt(fraction.padEnd(6, "0"));
+    return BigInt(integer.replace(/^0+(?=\d)/, "")) * scale + BigInt(fraction.padEnd(6, "0"));
   }
   function units(n) { return Number(n) / Number(scale); }
   function invert(points, total, requested) {
@@ -42,12 +59,14 @@ const Sieve = (() => {
     if (!initial) throw Error("筛前干样质量需大于零。");
     const tol = read(s.tolerance_pct, "闭合容差", 100);
     const pan = read(s.pan_g, "底盘净质量");
+    checkWeighing(s.pan_weighing, pan);
     if (!Array.isArray(s.sieves) || !s.sieves.length || s.sieves.length > 128) throw Error("需录入 1–128 层筛。");
     let previous = null, total = pan;
     const stack = s.sieves.map((row, i) => {
       if (!row || typeof row !== "object") throw Error("筛层格式错误。");
       const aperture = read(row.mm, "第 " + (i+1) + " 层孔径");
       const mass = read(row.retained_g, "第 " + (i+1) + " 层留存");
+      checkWeighing(row.weighing, mass);
       if (!aperture || (previous !== null && aperture >= previous)) throw Error("第 " + (i+1) + " 层孔径须大于零且由粗至细严格递减。");
       previous = aperture;
       total += mass;
@@ -65,8 +84,7 @@ const Sieve = (() => {
         passing_pct:100 * Number(finer) / Number(total)};
     });
     const ascending = [...points].reverse();
-    const custom = units(read(s.target_pct, "目标分位", 100));
-    if (!(custom > 0 && custom < 100)) throw Error("目标分位需在 0 与 100 之间。");
+    const custom = target(s.target_pct);
     const targets = [...new Set([10, 30, 50, 60, 90, custom])].sort((a,b) => a-b);
     return {basis:"recovered_mass", initial_g:units(initial), recovered_g:units(total), pan_g:units(pan),
       delta_g:units(delta), delta_pct:100 * Number(delta)/Number(initial), tolerance_pct:units(tol),
@@ -74,14 +92,46 @@ const Sieve = (() => {
       rows:points.map(({finer, ...row}) => row),
       percentiles:targets.map(percent => within ? invert(ascending,total,percent) : {percent,kind:"withheld",points:[]})};
   }
-  function report(input) {
-    return {format:"sieve-passport/1", input:structuredClone(input), result:analyze(input)};
+  // The metadata allowance applies only to unrecognized fields. Adding ordinary
+  // sieve rows after import cannot consume this allowance or invalidate it.
+  const inputKeys = ["name","initial_g","tolerance_pct","pan_g","target_pct","sieves","pan_weighing"];
+  const rowKeys = ["mm","retained_g","weighing"];
+  function extraBytes(obj, known) {
+    const extras = Object.entries(obj).filter(([k]) => !known.includes(k));
+    if (!extras.length) return 0;
+    return new TextEncoder().encode(JSON.stringify(Object.fromEntries(extras))).length;
+  }
+  function canonicalInput(s, r) {
+    let bytes = extraBytes(s, inputKeys);
+    function canonicalPair(pair) {
+      bytes += extraBytes(pair, ["tare_g", "gross_g"]);
+      return {...pair, tare_g:Number(pair.tare_g), gross_g:Number(pair.gross_g)};
+    }
+    const input = {...s, initial_g:r.initial_g, tolerance_pct:r.tolerance_pct, pan_g:r.pan_g,
+      target_pct:target(s.target_pct),
+      sieves:s.sieves.map((row,i) => {
+        bytes += extraBytes(row, rowKeys);
+        const canon = {...row, mm:r.rows[i].mm, retained_g:r.rows[i].retained_g};
+        if (row.weighing !== undefined) canon.weighing = canonicalPair(row.weighing);
+        return canon;
+      })};
+    if (s.pan_weighing !== undefined) input.pan_weighing = canonicalPair(s.pan_weighing);
+    if (bytes > metadataBudget) throw Error("附加元数据超过 1 MiB，请另存精简副本。");
+    return structuredClone(input);
+  }
+  function report(s) {
+    const result = analyze(s);
+    return {format:"sieve-passport/1", input:canonicalInput(s,result), result};
+  }
+  function serialize(s) {
+    const text = JSON.stringify(report(s))+"\n";
+    if (new TextEncoder().encode(text).length > maxFileBytes) throw Error("报告超过 2 MiB。");
+    return text;
   }
   function readReport(doc) {
     if (doc?.format !== "sieve-passport/1") throw Error("记录格式须为 sieve-passport/1。");
-    analyze(doc.input);
-    return structuredClone(doc.input);
+    return report(doc.input).input;
   }
-  return {analyze,report,readReport};
+  return {analyze,report,readReport,serialize,maxFileBytes,target,netWeighing};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Sieve;
