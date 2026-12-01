@@ -11,9 +11,30 @@
   "mechanism": "按干空气流量守恒含水量和焓，采用 IAPWS 饱和压并在物理温度区间内求解汽液平衡。",
   "entrypoint": "fog_mixer.py",
   "demo": "demo.py",
-  "status": "V1 complete; awaiting independent review",
-  "version": "V1",
-  "keywords": ["psychrometrics", "HVAC", "energy balance", "fog", "engineering education"],
+  "status": "V3 complete; awaiting independent retest",
+  "version": "V3",
+  "keywords": [
+    "psychrometrics",
+    "HVAC",
+    "energy balance",
+    "fog",
+    "engineering education"
+  ],
   "demand_source": "https://www.reddit.com/r/MEPEngineering/comments/sojtpo/where_did_the_mixed_air_temperature_formula_come/",
-  "evidence": ["evidence/v0.json", "evidence/v1-tests.txt", "evidence/fog.json", "evidence/air-handler.json", "evidence/sweep.csv", "evidence/oracle.csv", "evidence/oracle-summary.json", "evidence/fog-window.png"]
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1-tests.txt",
+    "evidence/fog.json",
+    "evidence/air-handler.json",
+    "evidence/sweep.csv",
+    "evidence/oracle.csv",
+    "evidence/oracle-summary.json",
+    "evidence/fog-window.png",
+    "evidence/v2-sensitivity.json",
+    "evidence/v3-handbook.json",
+    "evidence/v3-measurements.json",
+    "evidence/v3-measurements.csv",
+    "evidence/v3-tests.txt"
+  ],
+  "review": "reviews/acceptance.md"
 }

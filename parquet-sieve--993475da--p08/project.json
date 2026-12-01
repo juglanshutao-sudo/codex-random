@@ -4,12 +4,33 @@
   "name": "Parquet Sieve",
   "category": "C",
   "description": "对本地 Parquet 文件预测逐行组跳读，并以独立全扫描核对实际匹配。",
-  "mechanism": "有类型的范围与空值证明、逐组保守决策和逐批 Arrow 谓词核验",
+  "mechanism": "同列有类型条件交集、页脚范围与空值证明、逐批 Arrow 全扫描核验",
   "entrypoint": "sieve.py",
   "path": "parquet-sieve--993475da--p08",
-  "status": "V1 complete; awaiting independent review",
-  "version": "V1",
-  "keywords": ["Parquet", "row group", "predicate pushdown", "statistics", "CLI"],
-  "demand_evidence": ["https://github.com/duckdb/duckdb/discussions/5814","https://github.com/apache/arrow-rs/issues/1191"],
-  "evidence": ["evidence/v0.json", "evidence/v1-tests.txt", "evidence/sorted.json", "evidence/shuffled.json", "evidence/no-statistics.json"]
+  "status": "V3 implemented; awaiting final independent retest",
+  "version": "V3",
+  "keywords": [
+    "Parquet",
+    "row group",
+    "predicate pushdown",
+    "statistics",
+    "CLI"
+  ],
+  "demand_evidence": [
+    "https://github.com/duckdb/duckdb/discussions/5814",
+    "https://github.com/apache/arrow-rs/issues/1191"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1-tests.txt",
+    "evidence/sorted.json",
+    "evidence/shuffled.json",
+    "evidence/no-statistics.json",
+    "reviews/acceptance.md",
+    "evidence/v2-tests.txt",
+    "evidence/v2-contradiction.json",
+    "evidence/v3-contradiction.json",
+    "evidence/v3-nan-control.json",
+    "evidence/v3-tests.txt"
+  ]
 }

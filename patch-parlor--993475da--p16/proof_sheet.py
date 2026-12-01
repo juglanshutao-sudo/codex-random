@@ -55,5 +55,43 @@ def draw_sheet(path):
     canvas.save(path)
 
 
+def draw_brick_comparison(path):
+    from masonry_study import hard_paste
+    import patch_parlor as pp
+
+    structured = ROOT/'examples/brick-exhaustive'
+    trace = json.loads((structured/'trace.json').read_text())
+    src = pp.read_source(ROOT/'samples/brick.png')
+    hard, labels = hard_paste(src,trace)
+    hard_jump = pp.junction_stats(hard,labels)['mean_junction_rgb_jump']
+    previous = json.loads((ROOT/'examples/brick/trace.json').read_text())
+    panels = [
+        ('Random paste', ROOT/'examples/brick/naive.png', previous['naive']),
+        ('Selected positions, hard paste', Image.fromarray(hard), {'mean_junction_rgb_jump':hard_jump}),
+        ('Sampled search + cut', ROOT/'examples/brick/quilt.png', previous['quilt']),
+        ('Exhaustive search + cut', structured/'quilt.png', trace['quilt']),
+    ]
+    paper, ink = '#f3f0e6','#253128'
+    canvas = Image.new('RGB',(988,780),paper)
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((0,0,988,82),fill=ink)
+    draw.text((23,12),'Brickwork',font=font('DejaVuSerif.ttf',44),fill=paper)
+    draw.text((964,39),'ONE SAMPLE  /  FOUR COMPOSITES',font=font('DejaVuSansMono.ttf',15),
+              fill='#ecb44b',anchor='ra')
+    for index,(name,image,stats) in enumerate(panels):
+        col,row = index%2,index//2
+        x,y = 23+col*482, 98+row*336
+        draw.text((x,y),name,font=font('DejaVuSans.ttf',20),fill=ink)
+        if isinstance(image,Path):
+            with Image.open(image) as opened:
+                canvas.paste(opened,(x,y+35))
+        else:
+            canvas.paste(image,(x,y+35))
+        jump=stats['mean_junction_rgb_jump']
+        draw.text((x,y+306),f'Mean boundary jump  {jump:.2f}',font=font('DejaVuSansMono.ttf',14),fill=ink)
+    canvas.save(path)
+
+
 if __name__ == '__main__':
     draw_sheet(ROOT/'evidence'/'contact-sheet.png')
+    draw_brick_comparison(ROOT/'evidence'/'brick-comparison.png')

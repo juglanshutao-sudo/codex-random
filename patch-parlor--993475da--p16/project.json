@@ -9,9 +9,15 @@
   "mechanism": "固定种子抽取候选，按重叠区域 RGB 平方差选样，在双侧切缝汇合点通过动态规划求出最低总成本路径。",
   "entrypoint": "patch_parlor.py",
   "demo": "evidence/contact-sheet.png",
-  "review": "evidence/review.md",
-  "version": "V1",
-  "status": "V1 complete; ready for independent acceptance",
+  "review": "evidence/iterations.md",
+  "version": "V3",
+  "status": "V2 and V3 implemented; independent retest requested",
   "demand_source": "https://screamingbrainstudios.com/texture-basics/",
-  "verification": ["evidence/verification.json", "evidence/tests.txt"]
+  "verification": [
+    "evidence/verification.json",
+    "evidence/tests.txt",
+    "evidence/v2-regression.json",
+    "evidence/masonry.json",
+    "evidence/v2-v3-tests.txt"
+  ]
 }

@@ -9,9 +9,24 @@
   "description": "单人、多进制密码算式游戏，七个进制七道宫门。",
   "mechanism": "按列回溯、数码全异及末位进位约束验证唯一解，两级推理提示后依请求揭示单个字母。",
   "entrypoint": "index.html",
-  "demo": "evidence/desktop.png",
+  "demo": "evidence/fresh-final.png",
   "review": "docs/verification.md",
-  "status": "V1 complete; awaiting independent review",
-  "version": "V1",
-  "evidence": ["evidence/v0-proof.json","evidence/rules.txt","evidence/browser.txt","evidence/desktop.png","evidence/mobile.png","evidence/finale.png"]
+  "status": "V3 verified locally; awaiting independent final rerun",
+  "version": "V3",
+  "evidence": [
+    "evidence/v0-proof.json",
+    "evidence/rules.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/finale.png",
+    "evidence/final-proof.json",
+    "evidence/final-rules.txt",
+    "evidence/final-browser.txt",
+    "evidence/study.txt",
+    "evidence/review-regressions.txt",
+    "evidence/fresh-final.png",
+    "evidence/column-study.png",
+    "evidence/campaign-end-final.png"
+  ]
 }

@@ -41,3 +41,15 @@ python proof_sheet.py
 ```
 
 验证程序从命令行重新生成三份完整作品，重开对照、接缝和成品，再由轨迹独立重建成品。按像素和轨迹逐一核对；失败会返回非零退出码。[原始验证数据](evidence/verification.json) · [测试输出](evidence/tests.txt) · [样本来源](samples/SOURCES.md)
+
+## 延续砖墙的长线条
+
+结构明显的样本可用 `--search exhaustive` 检查所有合法原点。下图右上和右下使用相同源位置，可以直接观察切缝对灰缝的影响。五个种子下，全位置搜索把 32 像素砖缝延续率与源图的平均绝对差从 1.77 个百分点降到 0.59 个百分点。
+
+![原尺寸砖墙对比，包含随机直贴、相同选块的硬覆盖及两种切缝](evidence/brick-comparison.png)
+
+```sh
+python patch_parlor.py make samples/brick.png brick-full --width 460 --height 264 --patch 100 --overlap 32 --candidates 700 --search exhaustive --seed 17
+```
+
+`--lattice auto` 检测水平和垂直重复间距；已知周期时可写 `--lattice 35x49`。未检测到两轴周期时回到普通选样。对示例砖墙，直接全位置搜索取得较低的平均接缝跳变。全搜索会缓存整张源图的频谱，大尺寸来源图可使用默认抽样模式控制内存。无符号 16 位灰度图按满量程四舍五入到 8 位，保留局部曝光范围。浮点和带符号整数图需要先按作者选定的范围导出。[完整比较与重现方式](evidence/iterations.md) · [全搜索成品](examples/brick-exhaustive/quilt.png)

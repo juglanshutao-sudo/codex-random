@@ -19,7 +19,7 @@
 <section class="play" aria-label="Puzzle workbench">
   <div class="tablet"><div class="plate-top"><h2>The inscription</h2><button id="show-carries" aria-pressed="true">Carries on</button></div>
     <div id="equation" aria-label="Cryptarithm inscription"></div>
-    <div class="plate-base"><span class="diamond" aria-hidden="true"></span><span id="formula"></span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="plate-base"><span id="formula"></span><button id="study">Study a column</button></div>
   </div>
   <section class="key" aria-labelledby="key-title">
     <div class="keyhead"><h2 id="key-title">The cipher key</h2><span id="assigned"></span></div>
@@ -36,6 +36,6 @@
 </section>
 <p id="storage" role="status" hidden>Browser storage is unavailable. Progress can be kept for this visit.</p>
 </main>
-<dialog id="dialog"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
 <noscript>Enable JavaScript to decode the inscriptions.</noscript>
 </body></html>
