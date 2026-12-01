@@ -117,6 +117,11 @@ def read_meter(lines):
     return readings
 
 
+def clock_state(instant, zone):
+    local = instant.astimezone(zone)
+    return local.utcoffset(), local.fold
+
+
 def segments(start, end, tariff):
     """Walk actual time to each local minute and any offset jump inside that minute."""
     cursor = start
@@ -131,12 +136,13 @@ def segments(start, end, tariff):
         previous = key
         length = min((end - cursor) // SECOND, 60 - local.second)
         boundary = cursor + length * SECOND
-        if boundary.astimezone(tariff.zone).utcoffset() != local.utcoffset():
-            # Historical offsets can change between UTC minute boundaries.
+        original = (local.utcoffset(), local.fold)
+        if clock_state(boundary, tariff.zone) != original:
+            # Offset jumps and the end of a historical fold can be subminute.
             lo, hi = 1, length
             while lo < hi:
                 mid = (lo + hi) // 2
-                if (cursor + mid * SECOND).astimezone(tariff.zone).utcoffset() == local.utcoffset():
+                if clock_state(cursor + mid * SECOND, tariff.zone) == original:
                     lo = mid + 1
                 else:
                     hi = mid

@@ -1,4 +1,3 @@
-import csv
 import io
 import json
 from fractions import Fraction
@@ -42,6 +41,14 @@ class TariffTests(unittest.TestCase):
         r = run("2023-10-27T15:59:59+01:00,2023-10-27T16:00:02+01:00,1\n")
         self.assertEqual([s["kwh"] for s in r["segments"]], ["1/3", "2/3"])
         self.assertEqual(r["totals"]["modeled_charge"], "3/10")
+
+    def test_subminute_end_of_chicago_1883_fold(self):
+        model = json.loads((EX / "tariff.json").read_text())
+        model["zone"] = "America/Chicago"
+        rows = HEADER + "1883-11-18T18:09:00Z,1883-11-18T18:10:00Z,1\n"
+        parts = calculate(load_tariff(model), io.StringIO(rows))["segments"]
+        self.assertEqual([(s["start_fold"], s["elapsed_seconds"], s["kwh"]) for s in parts],
+                         [(1, 24, "2/5"), (0, 36, "3/5")])
 
     def test_rejects_duplicate_or_naive(self):
         row = "2023-01-01T00:00Z,2023-01-01T01:00Z,0.2\n"
