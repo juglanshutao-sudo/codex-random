@@ -23,16 +23,17 @@
       "title": "倒排表的交叉点",
       "category": "G",
       "owner": "/root/p02",
-      "status": "V1 已冻结并保存到批次分支，独立评审中",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": true,
       "reviews": [
+        "reviews/final.md",
         "reviews/literature.md",
         "reviews/method.md",
         "reviews/repro.md"
       ],
-      "tested_commit": null,
-      "source_commit": "2035f4d0a8f0782812bf5bfbdd7eb8aa818626c7",
-      "evidence": "evidence/summary.txt"
+      "tested_commit": "89f48d21674477f5355a5982dbafae7f8d60c551",
+      "source_commit": "89f48d21674477f5355a5982dbafae7f8d60c551",
+      "evidence": "evidence/sensitivity.txt"
     },
     "P03": {
       "directory": "shockband--13021313--p03",
