@@ -1,0 +1,11 @@
+{
+  "inputs": {"sel": 1, "left": 1, "right": 1},
+  "gates": [
+    {"out": "fast", "op": "AND", "in": ["left", "sel"], "delay": 1},
+    {"out": "inv", "op": "NOT", "in": ["sel"], "delay": 2},
+    {"out": "slow", "op": "AND", "in": ["inv", "right"], "delay": 1},
+    {"out": "out_t", "op": "OR", "in": ["fast", "slow"], "delay": 3, "mode": "transport"},
+    {"out": "out_i", "op": "OR", "in": ["fast", "slow"], "delay": 3, "mode": "inertial"}
+  ],
+  "stimulus": [{"at": 10, "set": {"sel": 0}}, {"at": 22, "set": {"sel": 1}}]
+}
