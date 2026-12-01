@@ -9,10 +9,11 @@
   "purpose": "数值分析者测量周期变步长谐振积分的失稳带",
   "core_mechanism": "相邻两个稳定的 Verlet 单步矩阵组合后按迹判定 Floquet 周期稳定性，并同独立时域积分及等成本固定步长对照",
   "inputs_outputs": "振子频率和步长对 → 稳定图、谱半径、能量轨迹与反例",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "V2 修正已保存，待复验",
+  "version": "V2",
   "verified_code_versions": {
-    "V1": "cba9d34410fadbe9a4111902ee6a3bd943dffea3"
+    "V1": "cba9d34410fadbe9a4111902ee6a3bd943dffea3",
+    "V2": "41fa220043be66c6d9f7757f60f1d543306e375e"
   },
   "owner": "/root/p01",
   "review": "reviews/README.md",
