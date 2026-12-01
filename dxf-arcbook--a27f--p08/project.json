@@ -1,0 +1,17 @@
+{
+  "batch_id":"20261201-a27f6d49",
+  "project_id":"P08",
+  "title":"DXF Arcbook · 多段线圆弧账本",
+  "path":"dxf-arcbook--a27f--p08",
+  "category":"C",
+  "owner":"/root/p08",
+  "purpose":"制图人员从原图核对圆弧形轮廓的曲线长与有向面积",
+  "main_user_action":"导入 DXF，经原句柄定位图元，将逐段圆心、扫角、长度和面积输出为 JSON 或 CSV",
+  "core_mechanism":"恢复逐顶点 bulge 的有向圆弧，用二进制整格弦面积与有符号弓形修正计算闭合面积，并按实体法向计算 WCS",
+  "keywords":["ASCII DXF","LWPOLYLINE","bulge","OCS","圆弧有向面积","来源行号"],
+  "entrypoint":"python3 arcbook.py --help",
+  "preview":"evidence/workshop.png",
+  "evidence":["docs/stages.md","examples/workshop.dxf","evidence/workshop.json","evidence/workshop.csv","evidence/v0.txt","evidence/v1-tests.txt","evidence/v2-tests.txt","evidence/v3-tests.txt","evidence/v3-comparison.txt"],
+  "review_status":"V1 independently reviewed by /root; V2 and V3 final retest tracked by batch reviewer",
+  "status":"V3 author verification passed"
+}
