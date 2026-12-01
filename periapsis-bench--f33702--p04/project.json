@@ -14,5 +14,6 @@
   "demo": "evidence/periapsis.png",
   "research": true,
   "demand": false,
-  "docs": "docs/stages.md"
+  "docs": "docs/stages.md",
+  "core_mechanism": "以精确二进制输入和 90 位十进制参考解，对照两种 Newton 初值、二分和残差提前停止。"
 }
