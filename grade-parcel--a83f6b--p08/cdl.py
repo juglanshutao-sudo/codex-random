@@ -26,7 +26,11 @@ def elements(node):
 
 
 def single(parent, name):
-    matches = [child for child in elements(parent)
+    children = elements(parent)
+    for child in children:
+        if child.tagName == name and child.namespaceURI != parent.namespaceURI:
+            raise ParcelError(f"foreign unprefixed {name} is ambiguous for CDL readers; prefix the vendor element")
+    matches = [child for child in children
                if child.namespaceURI == parent.namespaceURI and child.localName == name]
     if len(matches) != 1:
         raise ParcelError(f"{parent.localName} requires one {name}, found {len(matches)}")
@@ -38,7 +42,8 @@ def tokens(parent, name, count):
     if elements(node):
         raise ParcelError(f"{name} requires plain numeric text")
     raw = "".join(child.data for child in node.childNodes if child.nodeType in TEXT)
-    parts = raw.split()
+    stripped = raw.strip(" \t\r\n")
+    parts = re.split(r"[ \t\r\n]+", stripped) if stripped else []
     if len(parts) != count:
         raise ParcelError(f"{name} requires {count} values, found {len(parts)}")
     for part in parts:
@@ -58,7 +63,26 @@ def tokens(parent, name, count):
     return parts
 
 
-def standalone(node):
+ASC_ELEMENTS = {"ColorCorrection", "SOPNode", "Slope", "Offset", "Power", "SatNode",
+                "Saturation", "Description", "InputDescription", "ViewingDescription"}
+
+
+def normalize_core(node, asc_uri, source_default="", output_default=""):
+    """Use unprefixed CDL names for OCIO and restore vendor namespace context."""
+    if node.hasAttribute("xmlns"):
+        source_default = output_default = node.getAttribute("xmlns")
+    is_core = node.namespaceURI == asc_uri and node.localName in ASC_ELEMENTS
+    desired_default = (asc_uri or "") if is_core else source_default
+    if desired_default != output_default:
+        node.setAttributeNS(XMLNS_NAMESPACE, "xmlns", desired_default)
+    if is_core:
+        if node.prefix:
+            node.ownerDocument.renameNode(node, asc_uri, node.localName)
+        for child in elements(node):
+            normalize_core(child, asc_uri, source_default, desired_default)
+
+
+def standalone(node, *, correction=False):
     """Bring inherited namespaces and XML attributes into a detached subtree."""
     copy = node.cloneNode(True)
     parent = node.parentNode
@@ -68,6 +92,8 @@ def standalone(node):
                     and not copy.hasAttribute(attr.name)):
                 copy.setAttributeNS(attr.namespaceURI, attr.name, attr.value)
         parent = parent.parentNode
+    if correction:
+        normalize_core(copy, node.namespaceURI)
     return copy.toxml()
 
 
@@ -89,13 +115,31 @@ class Collection:
             raise ParcelError(f"unknown grade ID {grade_id!r}") from None
 
 
-def read_collection(data):
+def parse_root(data, name):
     try:
         root = CollectionParser().parseString(data).documentElement
     except (ExpatError, LookupError, UnicodeError) as exc:
         raise ParcelError(f"invalid XML: {exc}") from None
-    if root.localName != "ColorCorrectionCollection" or root.namespaceURI not in ASC_NAMESPACES:
-        raise ParcelError("expected ColorCorrectionCollection with supported ASC namespace")
+    if root.localName != name or root.namespaceURI not in ASC_NAMESPACES:
+        raise ParcelError(f"expected {name} with supported ASC namespace")
+    return root
+
+
+def correction_info(node):
+    grade_id = node.getAttribute("id")
+    if not grade_id.strip() or grade_id != grade_id.strip():
+        raise ParcelError("each ColorCorrection needs a nonblank ID without edge spaces")
+    try:
+        sop, sat = single(node, "SOPNode"), single(node, "SatNode")
+        values = {name: tokens(sop, name, 3) for name in ("Slope", "Offset", "Power")}
+        values["Saturation"] = tokens(sat, "Saturation", 1)
+    except ParcelError as exc:
+        raise ParcelError(f"grade {grade_id!r}: {exc}") from None
+    return grade_id, values
+
+
+def read_collection(data):
+    root = parse_root(data, "ColorCorrectionCollection")
     grades, metadata = {}, []
     for child in elements(root):
         if child.localName != "ColorCorrection" or child.namespaceURI != root.namespaceURI:
@@ -104,18 +148,10 @@ def read_collection(data):
                 raise ParcelError(f"unsupported collection element {child.tagName!r}")
             metadata.append(standalone(child))
             continue
-        grade_id = child.getAttribute("id")
-        if not grade_id.strip() or grade_id != grade_id.strip():
-            raise ParcelError("each ColorCorrection needs a nonblank ID without edge spaces")
+        grade_id, values = correction_info(child)
         if grade_id in grades:
             raise ParcelError(f"duplicate grade ID {grade_id!r}")
-        try:
-            sop, sat = single(child, "SOPNode"), single(child, "SatNode")
-            values = {name: tokens(sop, name, 3) for name in ("Slope", "Offset", "Power")}
-            values["Saturation"] = tokens(sat, "Saturation", 1)
-        except ParcelError as exc:
-            raise ParcelError(f"grade {grade_id!r}: {exc}") from None
-        xml = ('<?xml version="1.0" encoding="UTF-8"?>\n' + standalone(child) + "\n").encode()
+        xml = ('<?xml version="1.0" encoding="UTF-8"?>\n' + standalone(child, correction=True) + "\n").encode()
         grades[grade_id] = Grade(xml, values)
     if not grades:
         raise ParcelError("collection contains no corrections")
