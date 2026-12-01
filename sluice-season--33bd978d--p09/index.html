@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#213e36"><title>四闸旱季 · 青洄渠务所</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="bar"><span class="office"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 11h28M7 6v21m10-21v21M27 6v21M3 27q4-4 8 0t8 0t8 0t5 0" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>青洄渠务所</span><button id="rules">玩法手册</button></div></header>
+<main>
+<div class="mast"><div><h1>四闸旱季</h1><p>一日只开一闸。赶在用水日前，把水送到四村。</p></div><label class="seasonLabel">选择水季<select id="season"></select></label></div>
+<div class="layout">
+<section class="chart"><div class="sectionhead"><h2>青洄分渠图</h2><span id="mapStatus"></span></div><div id="map"></div><div class="mapfoot"><span><b class="dot"></b> 水塘余量 / 容量</span><span><b class="drop"></b> 在途水量</span><span>点村选闸</span></div></section>
+<section class="order" aria-label="调水令"><div class="orderhead"><div><span id="seasonName"></span><h2 id="day"></h2></div><span id="phase"></span></div><div id="reservoir"></div><div id="play"></div><small id="last"></small></section>
+</div>
+<section class="outlook"><div class="sectionhead"><h2>来水与用水预报</h2><span>单位 · 格</span></div><div class="tablewrap" tabindex="0" aria-label="水季预报表，可横向滚动"><table id="forecast"></table></div></section>
+<details id="journal"><summary>逐日水账 <span id="records"></span></summary><div id="entries"></div></details>
+<div class="bottom"><button id="restart">重新开季</button><button id="replay">回看调水令</button></div>
+<div id="feedback" class="sr" aria-live="polite"></div></main>
+<dialog id="manual"><h2>玩法手册</h2><ol><li>守住每一村每一日的用水，直到本季结束。任一村当日晚间缺水即告失守。</li><li>清晨泉水入库、在途水到塘，超容即溢。图上是清晨余水。每村水塘可存 5 格。</li><li>选择一闸放 1–3 格，也可蓄水一日。柳埠次日到，石桥、茶坳两日到，望坪三日到。</li><li>傍晚各村取用预报表所列水量，余水留到明日。开闸当天无法补当日缺口。</li><li>随时回看已下的调水令。此浏览器会保存当前水季及已结算的操作。</li></ol><form method="dialog"><button>返回渠图</button></form></dialog>
+<dialog id="confirm"><h2 id="confirmTitle"></h2><p>本季的调水令会清空。</p><div class="dialogActions"><button id="cancel">继续本季</button><button id="accept">确认</button></div></dialog>
+<script type="module" src="app.mjs"></script></body></html>
