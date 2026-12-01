@@ -1,0 +1,667 @@
+{
+  "seeds": [
+    101,
+    211,
+    307
+  ],
+  "test_rows": 3498,
+  "train_rows_before_duplication": 7494,
+  "paired": [
+    {
+      "seed": 101,
+      "condition": "complete",
+      "n": 3498,
+      "both_correct": 3318,
+      "both_wrong": 117,
+      "clean_only": 49,
+      "aug_only": 14,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 131,
+          "coverage": 1.0,
+          "release_error_rate": 0.037449971412235564
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 26,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.00825658939345824
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 2,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.0007621951219512195
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 166,
+          "coverage": 1.0,
+          "release_error_rate": 0.04745568896512293
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 42,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.013337567481740234
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 11,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.004192073170731708
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "n": 3498,
+      "both_correct": 3275,
+      "both_wrong": 146,
+      "clean_only": 50,
+      "aug_only": 27,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 173,
+          "coverage": 1.0,
+          "release_error_rate": 0.0494568324757004
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 57,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.018100984439504603
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 15,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.005716463414634146
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 196,
+          "coverage": 1.0,
+          "release_error_rate": 0.05603201829616924
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 75,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.023817084788821847
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 15,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.005716463414634146
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "n": 3498,
+      "both_correct": 3035,
+      "both_wrong": 250,
+      "clean_only": 66,
+      "aug_only": 147,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 397,
+          "coverage": 1.0,
+          "release_error_rate": 0.11349342481417952
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 229,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.07272149888853605
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 95,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.036204268292682924
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 316,
+          "coverage": 1.0,
+          "release_error_rate": 0.0903373356203545
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 157,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.04985709749126707
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 75,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.028582317073170733
+        }
+      ]
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "n": 3498,
+      "both_correct": 3317,
+      "both_wrong": 124,
+      "clean_only": 47,
+      "aug_only": 10,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 134,
+          "coverage": 1.0,
+          "release_error_rate": 0.038307604345340196
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 24,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.007621467132422992
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 2,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.0007621951219512195
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 171,
+          "coverage": 1.0,
+          "release_error_rate": 0.04888507718696398
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 50,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.015878056525881232
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 10,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.0038109756097560975
+        }
+      ]
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "n": 3498,
+      "both_correct": 3259,
+      "both_wrong": 163,
+      "clean_only": 48,
+      "aug_only": 28,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 191,
+          "coverage": 1.0,
+          "release_error_rate": 0.05460263007432819
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 57,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.018100984439504603
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 14,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.005335365853658537
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 211,
+          "coverage": 1.0,
+          "release_error_rate": 0.06032018296169239
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 76,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.024134645919339472
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 17,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.0064786585365853655
+        }
+      ]
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "n": 3498,
+      "both_correct": 3030,
+      "both_wrong": 274,
+      "clean_only": 75,
+      "aug_only": 119,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 393,
+          "coverage": 1.0,
+          "release_error_rate": 0.11234991423670669
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 225,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.07145125436646554
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 96,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.036585365853658534
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 349,
+          "coverage": 1.0,
+          "release_error_rate": 0.09977129788450544
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 178,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.056525881232137185
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 71,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.027057926829268292
+        }
+      ]
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "n": 3498,
+      "both_correct": 3308,
+      "both_wrong": 124,
+      "clean_only": 53,
+      "aug_only": 13,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 137,
+          "coverage": 1.0,
+          "release_error_rate": 0.03916523727844483
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 23,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.007303906001905367
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 3,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.0011432926829268292
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 177,
+          "coverage": 1.0,
+          "release_error_rate": 0.05060034305317324
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 42,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.013337567481740234
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 8,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.003048780487804878
+        }
+      ]
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "n": 3498,
+      "both_correct": 3255,
+      "both_wrong": 158,
+      "clean_only": 61,
+      "aug_only": 24,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 182,
+          "coverage": 1.0,
+          "release_error_rate": 0.05202973127501429
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 60,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.01905366783105748
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 18,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.006859756097560976
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 219,
+          "coverage": 1.0,
+          "release_error_rate": 0.06260720411663807
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 75,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.023817084788821847
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 16,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.006097560975609756
+        }
+      ]
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "n": 3498,
+      "both_correct": 3006,
+      "both_wrong": 275,
+      "clean_only": 73,
+      "aug_only": 144,
+      "review": [
+        {
+          "model": "clean",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 419,
+          "coverage": 1.0,
+          "release_error_rate": 0.11978273299028017
+        },
+        {
+          "model": "clean",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 251,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.07970784375992379
+        },
+        {
+          "model": "clean",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 103,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.039253048780487805
+        },
+        {
+          "model": "aug",
+          "budget_pct": 0,
+          "reviewed": 0,
+          "released": 3498,
+          "release_errors": 348,
+          "coverage": 1.0,
+          "release_error_rate": 0.09948542024013722
+        },
+        {
+          "model": "aug",
+          "budget_pct": 10,
+          "reviewed": 349,
+          "released": 3149,
+          "release_errors": 189,
+          "coverage": 0.9002287021154946,
+          "release_error_rate": 0.06001905366783106
+        },
+        {
+          "model": "aug",
+          "budget_pct": 25,
+          "reviewed": 874,
+          "released": 2624,
+          "release_errors": 86,
+          "coverage": 0.7501429388221841,
+          "release_error_rate": 0.03277439024390244
+        }
+      ]
+    }
+  ],
+  "writer_bootstrap": {
+    "complete": {
+      "mean_pp": -1.0672765389746521,
+      "interval_pp": [
+        -1.8105713579866627,
+        -0.40011431837667905
+      ],
+      "writer_pp": {
+        "1": -3.3333333333333335,
+        "2": -0.40160642570281124,
+        "3": 0.13333333333333333,
+        "4": -0.26666666666666666,
+        "5": -0.26666666666666666,
+        "6": -2.1333333333333333,
+        "7": 0.4,
+        "8": 0.4,
+        "9": -3.6,
+        "10": -0.5333333333333333,
+        "11": -2.533333333333333,
+        "12": -0.5333333333333333,
+        "13": 0.0,
+        "14": -2.2757697456492636
+      }
+    },
+    "single": {
+      "mean_pp": -0.7623403849818944,
+      "interval_pp": [
+        -1.467945888355289,
+        -0.05693797894318295
+      ],
+      "writer_pp": {
+        "1": -2.933333333333333,
+        "2": -0.40160642570281124,
+        "3": 0.4,
+        "4": 0.0,
+        "5": 0.26666666666666666,
+        "6": -2.4,
+        "7": 0.8,
+        "8": 0.5333333333333333,
+        "9": -2.4,
+        "10": 0.6666666666666666,
+        "11": -1.8666666666666667,
+        "12": -0.4,
+        "13": 0.13333333333333333,
+        "14": -3.0789825970548863
+      }
+    },
+    "double": {
+      "mean_pp": 1.8677339432056412,
+      "interval_pp": [
+        1.1235873560401863,
+        2.5538402896893464
+      ],
+      "writer_pp": {
+        "1": 1.2,
+        "2": 3.21285140562249,
+        "3": 1.7333333333333334,
+        "4": 2.2666666666666666,
+        "5": 2.4,
+        "6": 0.13333333333333333,
+        "7": 3.2,
+        "8": 3.2,
+        "9": 0.8,
+        "10": 3.6,
+        "11": -0.5333333333333333,
+        "12": 3.7333333333333334,
+        "13": 1.3333333333333333,
+        "14": -0.13386880856760375
+      }
+    }
+  }
+}

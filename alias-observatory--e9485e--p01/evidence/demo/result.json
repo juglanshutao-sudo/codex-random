@@ -1,0 +1,43 @@
+{
+  "synthetic_seed": 41009,
+  "truth_cycles_per_day": 0.78,
+  "events": [
+    {
+      "night": 1,
+      "before": 0.22,
+      "observed": {
+        "time": 18.17,
+        "value": -0.8848820075798735,
+        "sigma": 0.55
+      }
+    },
+    {
+      "night": 2,
+      "before": 0.22,
+      "observed": {
+        "time": 18.83,
+        "value": 0.2944712378976772,
+        "sigma": 0.55
+      }
+    }
+  ],
+  "final": {
+    "history_count": 20,
+    "frequency_unit": "cycles per input time unit",
+    "preferred_frequency": 0.22,
+    "models": [
+      {
+        "frequency": 0.22,
+        "chi2": 11.193096826201383,
+        "residual_dof": 17,
+        "condition_number": 1.4804638142081852
+      },
+      {
+        "frequency": 0.78,
+        "chi2": 11.384515474156018,
+        "residual_dof": 17,
+        "condition_number": 1.484558119059612
+      }
+    ]
+  }
+}

@@ -23,6 +23,19 @@
     "path": "aiff-loopledger--fen--p06"
   },
   {
+    "title": "Alias Observatory",
+    "summary": "",
+    "category": "F",
+    "status": "review_pending",
+    "source": "alias-observatory--e9485e--p01/project.json",
+    "source_sha256": "9a060ff854de07262a77e8dc6a319502b181d4aa8da6f6942ee811875f8c97d0",
+    "project_id": "20261201-e9485e-P01",
+    "version": "V1",
+    "run": "python plan.py examples/history.csv --slots examples/night1.csv --frequencies .22 .78",
+    "batch_id": "20261201-e9485e",
+    "path": "alias-observatory--e9485e--p01"
+  },
+  {
     "title": "弯心 · 雁岭能量赛",
     "summary": "两辆车走完全相同的 1.662 公里。你负责决定八个区段怎样用电：弯前开强推，可能很快又要踩刹车；把电留给出口直道，也许更划算。冲线时电池里必须还有 **400 kJ**，圈时才能计入合格成绩。",
     "category": "历史",
@@ -217,6 +230,20 @@
     "project_id": "20261202-a83f6b-P13",
     "batch_id": "20261202-a83f6b",
     "path": "clause-court--a83f6b--p13"
+  },
+  {
+    "title": "ClickMap · 排练拍带",
+    "summary": "以固定 PPQN 及 MIDI 微秒速度编译段落、组重音和预备拍，在绝对位置生成精确 PCM。",
+    "category": "D",
+    "status": "review_pending",
+    "source": "clickmap--e9485e--p06/project.json",
+    "source_sha256": "2b1284e339dae2347ab306ed56b46a9a5dda3caddf0d6eab43188aded38442ab",
+    "project_id": "20261201-e9485e-P06",
+    "version": "V3",
+    "review": "docs/reviews/",
+    "run": "python3 clickmap.py render examples/night-shift.json take01",
+    "batch_id": "20261201-e9485e",
+    "path": "clickmap--e9485e--p06"
   },
   {
     "title": "Clock Corridor",
@@ -499,6 +526,21 @@
     "source": "foldroom/README.md",
     "source_sha256": "72ad14c8921b2adf788452c555a7ce19bc4b8c149734ab2b7a31b5c7dea56083",
     "path": "foldroom"
+  },
+  {
+    "title": "Folio Rescue",
+    "summary": "按 OCFL 的版本状态与内容清单解析候选副本，边读取边核验原摘要，再按逻辑路径生成 BagIt 1.0 清单并原子发布。",
+    "category": "C",
+    "status": "研发与独立评审通过",
+    "source": "folio-rescue--e9485e--p05/project.json",
+    "source_sha256": "2ea1e148d1d625b5a12caaf22e48263ebaa439183883ee8ff1fddb1ebc010c56",
+    "project_id": "20261201-e9485e-P05",
+    "version": "V3",
+    "review": "docs/reviews/",
+    "demo": "evidence/replicas.json",
+    "run": "python3 rescue.py versions example-object",
+    "batch_id": "20261201-e9485e",
+    "path": "folio-rescue--e9485e--p05"
   },
   {
     "title": "馆藏复核 · Folio Sort",
@@ -805,6 +847,18 @@
     "path": "ink-neighbor--a93e6c--p12"
   },
   {
+    "title": "InkGap · 断点笔迹复核实验",
+    "summary": "",
+    "category": "E",
+    "status": "review_pending",
+    "source": "inkgap--e9485e--p04/project.json",
+    "source_sha256": "1aed75ba0725f861a37e37a1dde9e79b2b3f109fdf4161d8a766d7bc7849f4dd",
+    "project_id": "20261201-e9485e-P04",
+    "run": "python inkgap.py predict examples/trace.json",
+    "batch_id": "20261201-e9485e",
+    "path": "inkgap--e9485e--p04"
+  },
+  {
     "title": "断续需求试验场",
     "summary": "无前视滚动回测 Croston、SBA 与基线，区分稳态和变点",
     "category": "F",
@@ -958,6 +1012,18 @@
     "path": "late-apex"
   },
   {
+    "title": "Level Loop · 水准手簿复核",
+    "summary": "",
+    "category": "F",
+    "status": "review_pending",
+    "source": "level-loop--e9485e--p14/project.json",
+    "source_sha256": "a86d52d871b83026f519e898cf7d705853cc9a1b3bc10e5d85438da7303800fe",
+    "project_id": "20261201-e9485e-P14",
+    "run": "python3 -B level.py samples/courtyard.json samples/courtyard.csv",
+    "batch_id": "20261201-e9485e",
+    "path": "level-loop--e9485e--p14"
+  },
+  {
     "title": "折光邮局 · Light Post",
     "summary": "雾港的守塔人寄来一张路单，请你把琥珀色的光送上塔。沿着分拣盘上的亮线找过去，两次转动就能把这封信送到。后面的七份路单会经过零点车站、玻璃温室和潮汐群岛，最后回到中央邮局。",
     "category": "历史",
@@ -1012,6 +1078,19 @@
     "path": "mono-fold--a9f31e--p05"
   },
   {
+    "title": "Morphotype",
+    "summary": "",
+    "category": "A",
+    "status": "review_pending",
+    "source": "morphotype--e9485e--p10/project.json",
+    "source_sha256": "62042e8fb8cd9008a4d79a474c53432d0a248f03f28113c6e2fdba18f22939fa",
+    "project_id": "20261201-e9485e-P10",
+    "version": "V1",
+    "run": "python3 -m http.server 8010 --bind 127.0.0.1",
+    "batch_id": "20261201-e9485e",
+    "path": "morphotype--e9485e--p10"
+  },
+  {
     "title": "虫灯夜班 · Moth Census",
     "summary": "面对一只飞蛾，你能从昨夜的六份档案里认出它吗？完成五次登记，这张观察台就会用你的重访数估算种群大小，并揭开模拟真值。即使每只都认对，两次抽样也可能低估或高估整群。",
     "category": "历史",
@@ -1019,6 +1098,18 @@
     "source": "moth-census/README.md",
     "source_sha256": "8967561a97ab729b09daf8f817e681490789d882b765ec939ab6e08967ab5dbd",
     "path": "moth-census"
+  },
+  {
+    "title": "MRO Atelier",
+    "summary": "",
+    "category": "G",
+    "status": "review_pending",
+    "source": "mro-atelier--e9485e--p11/project.json",
+    "source_sha256": "04df5c970feeb180b2443a91888415f315f79ed3443a438b2d9ce8dc4d7d7771",
+    "project_id": "20261201-e9485e-P11",
+    "run": "python atelier.py diff examples/before.json examples/after.json Report",
+    "batch_id": "20261201-e9485e",
+    "path": "mro-atelier--e9485e--p11"
   },
   {
     "title": "窄幅 · Narrowframe",
@@ -1178,6 +1269,18 @@
     "path": "paimon-star-cruise"
   },
   {
+    "title": "Palette Tide · 归航灯",
+    "summary": "",
+    "category": "D",
+    "status": "review_pending",
+    "source": "palette-tide--e9485e--p12/project.json",
+    "source_sha256": "2137d0ab082bfa9009af811fa3aeeef6d96e0fd05deb212f706be78b99300523",
+    "project_id": "20261201-e9485e-P12",
+    "run": "python tide.py export examples/harbor.json take01",
+    "batch_id": "20261201-e9485e",
+    "path": "palette-tide--e9485e--p12"
+  },
+  {
     "title": "回针 · 残谱修复室",
     "summary": "修伞人寄来一张八音盒纸带。补丁把两个音孔盖住了，但她还记得那串雨滴落下的声音。听一遍原段，再听同一小节的残谱，把两枚音符找回来。",
     "category": "历史",
@@ -1208,6 +1311,18 @@
     "run": "python3 -B berth.py replay --input examples/four-items.json",
     "batch_id": "20261202-a83f6b",
     "path": "pattern-berth--a83f6b--p02"
+  },
+  {
+    "title": "Pip Parlor · 骰社",
+    "summary": "",
+    "category": "B",
+    "status": "review_pending",
+    "source": "pip-parlor--e9485e--p09/project.json",
+    "source_sha256": "17b7f597c4bd46e77b3b2f9daee0b08411afd58c45d004f38dbb04c72959f684",
+    "project_id": "20261201-e9485e-P09",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-e9485e",
+    "path": "pip-parlor--e9485e--p09"
   },
   {
     "title": "Pitch Ledger",
@@ -1280,6 +1395,18 @@
     "path": "punch-tape"
   },
   {
+    "title": "QSO Stitch",
+    "summary": "",
+    "category": "C",
+    "status": "review_pending",
+    "source": "qso-stitch--e9485e--p07/project.json",
+    "source_sha256": "625964a3659f661680dee1e2b2c81a5bfe75d9537a0f663fd7815431a9454153",
+    "project_id": "20261201-e9485e-P07",
+    "run": "python3 -B stitch.py samples/field.adi samples/shack.adi --seconds 15 --out first-pass",
+    "batch_id": "20261201-e9485e",
+    "path": "qso-stitch--e9485e--p07"
+  },
+  {
     "title": "区间分位索引 · Quantile Weft",
     "summary": "坐标压缩、wavelet matrix 逐层稳定重排、位向量 rank 和区间下映",
     "category": "G",
@@ -1332,6 +1459,21 @@
     "path": "radiant-rest--a9f31e--p01"
   },
   {
+    "title": "雨峰的先后 · Rain Order",
+    "summary": "Green–Ampt 单湿润锋模型：分段求积水阈值，再对供水边界和积水入渗积分，与恒定入渗容量比较。",
+    "category": "F",
+    "status": "review_pending",
+    "source": "rain-order--e9485e--p03/project.json",
+    "source_sha256": "c7d28ab1c5916eafd00b1d999fe98108e22d13926cef4e3b27a46042e885bfe7",
+    "project_id": "20261201-e9485e-P03",
+    "version": "V3",
+    "review": "docs/reviews/",
+    "demo": "results/experiment.png",
+    "run": "python3 -B experiment.py --out results",
+    "batch_id": "20261201-e9485e",
+    "path": "rain-order--e9485e--p03"
+  },
+  {
     "title": "图幅落界",
     "summary": "六参 world file 像素中心仿射映射、半格边界和可逆性诊断",
     "category": "C",
@@ -1379,6 +1521,18 @@
     "project_id": "20261202-a83f6b-P07",
     "batch_id": "20261202-a83f6b",
     "path": "reciprocal-log--a83f6b--p07"
+  },
+  {
+    "title": "Reed Map · 双力度口琴",
+    "summary": "",
+    "category": "D",
+    "status": "review_pending",
+    "source": "reed-map--e9485e--p08/project.json",
+    "source_sha256": "c130f1ae6dd9867af38860e765eb0bb9f528ab346ceaea524bd29a8fd0f0d248",
+    "project_id": "20261201-e9485e-P08",
+    "run": "python3 -B reedmap.py probe example/reeds.json 75 71",
+    "batch_id": "20261201-e9485e",
+    "path": "reed-map--e9485e--p08"
   },
   {
     "title": "礁盘围界",
@@ -1850,6 +2004,18 @@
     "path": "sunset-chaser"
   },
   {
+    "title": "Swiss Pair",
+    "summary": "",
+    "category": "C",
+    "status": "review_pending",
+    "source": "swiss-pair--e9485e--p13/project.json",
+    "source_sha256": "350a24a8d948785a51fd10d25c3b83b9007b463461ddeebdc2a0ad2d683f5519",
+    "project_id": "20261201-e9485e-P13",
+    "run": "python swiss.py next examples/club.json",
+    "batch_id": "20261201-e9485e",
+    "path": "swiss-pair--e9485e--p13"
+  },
+  {
     "title": "嵌色账簿 · Tessera Ledger",
     "summary": "《月下青蛾》的背景和翅缘合计需要 961 块松针绿。如果手里只有 480 块，哪些地方最值得保留原色？在嵌色账簿里输入现有砖数，整幅马赛克会重新配色。点一个方格，可以查出它的行列、原色和替代色。",
     "category": "历史",
@@ -1902,6 +2068,21 @@
     "source": "tidepost/README.md",
     "source_sha256": "b2fd1ff794a61fd3a566d6283608d84a91bcc4b1578d3dc45fc790b2b6f67aec",
     "path": "tidepost"
+  },
+  {
+    "title": "TilePatch",
+    "summary": "独立瓦片内枚举方向预测器与异常补丁位宽，按序列化字节成本选模，通过偏移目录定点读取",
+    "category": "G",
+    "status": "研发与独立评审通过",
+    "source": "tilepatch--e9485e--p02/project.json",
+    "source_sha256": "67ccaf89cb884471ef6c89965d481e89f5c795b7c469e24c6be2224c36393c52",
+    "project_id": "20261201-e9485e-P02",
+    "version": "V3",
+    "review": "docs/reviews/",
+    "demo": "evidence/run/comparison.png",
+    "run": "python verify.py",
+    "batch_id": "20261201-e9485e",
+    "path": "tilepatch--e9485e--p02"
   },
   {
     "title": "翻译记忆检索 · TM Concord",

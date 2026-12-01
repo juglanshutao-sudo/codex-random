@@ -1,0 +1,11 @@
+2026-12-01 UTC. V0 evidence, Python 3.12.14 and OpenJDK 21.0.13
+$ python3 build.py && java Decode.java probe.mid > midi.times && python3 check.py
+JDK MIDI PPQ 480, ticks 7200, length(us) 7157896
+22 decoded notes, WAV frames 343579, section B at sample 192000, max offset 0.496000 samples, end differs from ideal quarter BPM by 1.096 us.
+
+V1 fresh-process tests
+PASS: draft/edit/reopen/reorder/remove/count-in; 15 impulses, maximum offset 0.032 samples.
+PASS: original example, 44 clicks, 16.065792 s, offset 0.496 samples.
+PASS: Tchaikovsky cello practice, 61 clicks, 44.791680 s, offset 0.488 samples.
+stream|codec_name=pcm_s16le|sample_rate=48000|channels=1|duration_ts=771158
+JDK MIDI PPQ 480, ticks 15360, length(us) 16065792

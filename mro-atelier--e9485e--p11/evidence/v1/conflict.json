@@ -1,0 +1,41 @@
+{
+  "class": "PrintAndArchive",
+  "status": "invalid",
+  "error": {
+    "kind": "precedence_conflict",
+    "at": "PrintAndArchive",
+    "prefix": [
+      "PrintAndArchive",
+      "Printer",
+      "Archiver"
+    ],
+    "remaining": {
+      "mro:Printer": [
+        "Stamp",
+        "Preview",
+        "object"
+      ],
+      "mro:Archiver": [
+        "Preview",
+        "Stamp",
+        "object"
+      ]
+    },
+    "cycle": [
+      {
+        "before": "Stamp",
+        "after": "Preview",
+        "sources": [
+          "mro:Printer"
+        ]
+      },
+      {
+        "before": "Preview",
+        "after": "Stamp",
+        "sources": [
+          "mro:Archiver"
+        ]
+      }
+    ]
+  }
+}

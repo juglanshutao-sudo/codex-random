@@ -1,0 +1,43 @@
+{
+  "object_id": "urn:field-station:17",
+  "version": "v002",
+  "inventory_algorithm": "sha512",
+  "inventory_digest": "614d8783c87e41a48ea8a08a6f3b4dfdea9fdbcc5bcf933f9aa1caf94f42ae866e804f3189379283e35ee71fb3d60b7655d383683f222e63cc240eff7581702b",
+  "status": "recoverable",
+  "content": [
+    {
+      "expected_digest": "100beca4fa7dc0456a1ccc0f5662eb0e3e427d643c361cf3cba80245e322b247d2ed3695a00af1a084fecc3e302b982c11fbd9e931dc2d1aaddd792730d16177",
+      "logical_paths": [
+        "images/note 17.txt",
+        "readers/note.txt"
+      ],
+      "attempts": [
+        {
+          "path": "v001/bits/scan-01",
+          "status": "verified"
+        }
+      ],
+      "source": "v001/bits/scan-01",
+      "bytes": 39,
+      "sha256": "c28bb8b42c0124d17b1c258660e910084a936151a66c0cb6408df1107f0039b6"
+    },
+    {
+      "expected_digest": "bcf27831fe1059a86a67c11451f6457ca670e812ef9915c5d723eb3e00799576f1c873de6aae47a7c21534f2752f0e1dcb4ebbb18bd959528f0e481dacb2f7a7",
+      "logical_paths": [
+        "catalogue/\u8bb0\u5f55.txt"
+      ],
+      "attempts": [
+        {
+          "path": "v002/bits/transcript",
+          "status": "verified"
+        }
+      ],
+      "source": "v002/bits/transcript",
+      "bytes": 22,
+      "sha256": "6546cded5ac1f5851f9a980eddc95356cd83176d86d914d800cc756758980f50"
+    }
+  ],
+  "unrecoverable": [],
+  "file_count": 3,
+  "byte_count": 100
+}

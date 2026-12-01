@@ -1,0 +1,422 @@
+{
+  "rules": "club-swiss/1",
+  "rounds": [
+    {
+      "round": 1,
+      "absent": [],
+      "bye": "G",
+      "bye_previous_rounds": [],
+      "boards": [
+        {
+          "players": [
+            "A",
+            "B"
+          ],
+          "result": "1-0",
+          "met_in_rounds": [],
+          "gap2": 0
+        },
+        {
+          "players": [
+            "C",
+            "D"
+          ],
+          "result": "draw",
+          "met_in_rounds": [],
+          "gap2": 0
+        },
+        {
+          "players": [
+            "E",
+            "F"
+          ],
+          "result": "0-1",
+          "met_in_rounds": [],
+          "gap2": 0
+        }
+      ],
+      "issued_under": "imported",
+      "cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 0,
+        "board_gap2_sum": 0
+      },
+      "optimal_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 0,
+        "board_gap2_sum": 0
+      },
+      "matches_optimal_cost": true,
+      "standings_after": [
+        {
+          "id": "A",
+          "points": 1.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "F",
+          "points": 1.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "G",
+          "points": 1.0,
+          "bye_rounds": [
+            1
+          ]
+        },
+        {
+          "id": "C",
+          "points": 0.5,
+          "bye_rounds": []
+        },
+        {
+          "id": "D",
+          "points": 0.5,
+          "bye_rounds": []
+        },
+        {
+          "id": "B",
+          "points": 0.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "E",
+          "points": 0.0,
+          "bye_rounds": []
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "absent": [],
+      "bye": "E",
+      "bye_previous_rounds": [],
+      "boards": [
+        {
+          "players": [
+            "A",
+            "C"
+          ],
+          "result": "0-1",
+          "met_in_rounds": [],
+          "gap2": 1
+        },
+        {
+          "players": [
+            "B",
+            "F"
+          ],
+          "result": "1-0",
+          "met_in_rounds": [],
+          "gap2": 2
+        },
+        {
+          "players": [
+            "D",
+            "G"
+          ],
+          "result": "draw",
+          "met_in_rounds": [],
+          "gap2": 1
+        }
+      ],
+      "issued_under": "imported",
+      "cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 0,
+        "board_gap2_sum": 4
+      },
+      "optimal_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 0,
+        "board_gap2_sum": 2
+      },
+      "matches_optimal_cost": false,
+      "standings_after": [
+        {
+          "id": "C",
+          "points": 1.5,
+          "bye_rounds": []
+        },
+        {
+          "id": "G",
+          "points": 1.5,
+          "bye_rounds": [
+            1
+          ]
+        },
+        {
+          "id": "A",
+          "points": 1.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "B",
+          "points": 1.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "D",
+          "points": 1.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "E",
+          "points": 1.0,
+          "bye_rounds": [
+            2
+          ]
+        },
+        {
+          "id": "F",
+          "points": 1.0,
+          "bye_rounds": []
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "absent": [],
+      "bye": "F",
+      "bye_previous_rounds": [],
+      "boards": [
+        {
+          "players": [
+            "A",
+            "G"
+          ],
+          "result": "1-0",
+          "met_in_rounds": [],
+          "gap2": 1
+        },
+        {
+          "players": [
+            "B",
+            "D"
+          ],
+          "result": "draw",
+          "met_in_rounds": [],
+          "gap2": 0
+        },
+        {
+          "players": [
+            "C",
+            "E"
+          ],
+          "result": "1-0",
+          "met_in_rounds": [],
+          "gap2": 1
+        }
+      ],
+      "issued_under": "imported",
+      "cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 2,
+        "board_gap2_sum": 2
+      },
+      "optimal_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 2,
+        "board_gap2_sum": 0
+      },
+      "matches_optimal_cost": false,
+      "standings_after": [
+        {
+          "id": "C",
+          "points": 2.5,
+          "bye_rounds": []
+        },
+        {
+          "id": "A",
+          "points": 2.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "F",
+          "points": 2.0,
+          "bye_rounds": [
+            3
+          ]
+        },
+        {
+          "id": "B",
+          "points": 1.5,
+          "bye_rounds": []
+        },
+        {
+          "id": "D",
+          "points": 1.5,
+          "bye_rounds": []
+        },
+        {
+          "id": "G",
+          "points": 1.5,
+          "bye_rounds": [
+            1
+          ]
+        },
+        {
+          "id": "E",
+          "points": 1.0,
+          "bye_rounds": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "absent": [],
+      "bye": "B",
+      "bye_previous_rounds": [],
+      "boards": [
+        {
+          "players": [
+            "A",
+            "D"
+          ],
+          "result": "1-0",
+          "met_in_rounds": [],
+          "gap2": 1
+        },
+        {
+          "players": [
+            "C",
+            "F"
+          ],
+          "result": "draw",
+          "met_in_rounds": [],
+          "gap2": 1
+        },
+        {
+          "players": [
+            "E",
+            "G"
+          ],
+          "result": "0-1",
+          "met_in_rounds": [],
+          "gap2": 1
+        }
+      ],
+      "issued_under": "strict",
+      "cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 3,
+        "board_gap2_sum": 3
+      },
+      "optimal_cost": {
+        "rematch_boards": 0,
+        "bye_previous_count": 0,
+        "previous_meetings_sum": 0,
+        "bye_score2": 3,
+        "board_gap2_sum": 3
+      },
+      "matches_optimal_cost": true,
+      "standings_after": [
+        {
+          "id": "A",
+          "points": 3.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "C",
+          "points": 3.0,
+          "bye_rounds": []
+        },
+        {
+          "id": "B",
+          "points": 2.5,
+          "bye_rounds": [
+            4
+          ]
+        },
+        {
+          "id": "F",
+          "points": 2.5,
+          "bye_rounds": [
+            3
+          ]
+        },
+        {
+          "id": "G",
+          "points": 2.5,
+          "bye_rounds": [
+            1
+          ]
+        },
+        {
+          "id": "D",
+          "points": 1.5,
+          "bye_rounds": []
+        },
+        {
+          "id": "E",
+          "points": 1.0,
+          "bye_rounds": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "id": "A",
+      "points": 3.0,
+      "bye_rounds": []
+    },
+    {
+      "id": "C",
+      "points": 3.0,
+      "bye_rounds": []
+    },
+    {
+      "id": "B",
+      "points": 2.5,
+      "bye_rounds": [
+        4
+      ]
+    },
+    {
+      "id": "F",
+      "points": 2.5,
+      "bye_rounds": [
+        3
+      ]
+    },
+    {
+      "id": "G",
+      "points": 2.5,
+      "bye_rounds": [
+        1
+      ]
+    },
+    {
+      "id": "D",
+      "points": 1.5,
+      "bye_rounds": []
+    },
+    {
+      "id": "E",
+      "points": 1.0,
+      "bye_rounds": [
+        2
+      ]
+    }
+  ]
+}
