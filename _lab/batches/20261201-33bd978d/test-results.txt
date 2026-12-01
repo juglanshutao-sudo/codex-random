@@ -1,0 +1,133 @@
+20261201-33bd978d | native regression suites
+16 suites, 142 passing tests (132 Python, 10 Node).
+Interpreter paths for the default Python and calendar virtual environment are abbreviated.
+
+[P01] resistance-ledger--33bd978d--p01  python -B -m unittest discover
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+OK
+
+[P02] gap-allan--33bd978d--p02  python -B -m unittest discover
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.094s
+
+OK
+
+[P03] label-swap-atlas--33bd978d--p03  python -B -m unittest discover
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.054s
+
+OK
+
+[P04] gauge-pack--33bd978d--p04  python -B -m unittest discover
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.172s
+
+OK
+
+[P05] page-crosswalk--33bd978d--p05  python -B -m unittest discover
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.024s
+
+OK
+
+[P06] po-release-delta--33bd978d--p06  python -B -m unittest discover -s tests
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.081s
+
+OK
+
+[P07] ical-exception-desk--33bd978d--p07  <calendar-python> -B -m unittest discover
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.015s
+
+OK
+
+[P08] tray-survey--33bd978d--p08  python -B -m unittest discover -s tests
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.672s
+
+OK
+
+[P09] sluice-season--33bd978d--p09  node tests/check.mjs
+核对预测与实际结算 2716 村日
+✔ 入塘先受容量限制，然后才取用；季末尚在途的水仍记账 (1.766764ms)
+✔ 拒绝无库存、超限、坏动作以及终局后操作；输入状态不被改写 (1.588502ms)
+✔ 三季都可通关；仅等待均导致可定位的缺水 (5.089681ms)
+✔ 单村试算与真实引擎逐日对照，包含在途、早到、溢出和不足 (13.484242ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27.457542
+
+[P10] growth-press--33bd978d--p10  python -B -m unittest discover
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 3.951s
+
+OK
+
+[P11] watermark-works--33bd978d--p11  python -B -m unittest discover
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 2.423s
+
+OK
+
+[P12] match-folio--33bd978d--p12  python -B -m unittest discover
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 1.522s
+
+OK
+
+[P13] nib-foundry--33bd978d--p13  /usr/bin/python3 -B -m unittest discover -s tests
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.027s
+
+OK
+
+[P14] reef-mosaic--33bd978d--p14  node tests/engine.test.mjs
+✔ 贝壳浅滩 · 48 legal histories, both starting sides (21.584533ms)
+✔ 环礁之眼 · 48 legal histories, both starting sides (6.813086ms)
+✔ 双湾水道 · 48 legal histories, both starting sides (6.13071ms)
+✔ natural rocks, repeat moves, impossible replay, invalid metadata rejected (0.478642ms)
+✔ CPU shares legal choices and takes a multi-pool closure in a real match (3.290315ms)
+✔ every historical route crosses open edges, including the move that cut a remote pool off (5.901445ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.282147
+
+[P15] bwf-slice--33bd978d--p15  python -B -m unittest discover -s tests
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 1.260s
+
+OK
+
+[P16] grain-museum--33bd978d--p16  python -B -m unittest discover
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.020s
+
+OK
+Verified 16 project suites.
