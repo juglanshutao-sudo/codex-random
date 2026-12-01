@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-d87c50",
+  "project_id": "P03",
+  "name": "Arc Calipers",
+  "directory": "arc-calipers--d87c50--p03",
+  "category": "F",
+  "status": "review_pending",
+  "version": "V1",
+  "exploratory": true,
+  "purpose": "Determine when partial-circle radius estimates become unreliable under isotropic coordinate noise.",
+  "operation": "Fit CSV points with two estimators and reproduce a seeded paired study.",
+  "mechanism": "Centered algebraic least squares versus an analytic-Jacobian profiled geometric radius fit.",
+  "form": "Python CLI and reproducible computational experiment",
+  "keywords": ["partial arc", "coordinate metrology", "circle fitting", "uncertainty"],
+  "entry": "README.md",
+  "source": ["circles.py", "experiment.py"],
+  "evidence": ["evidence/decisions.json", "evidence/fits.csv.gz", "evidence/radius-errors.png", "LEDGER.md"]
+}
