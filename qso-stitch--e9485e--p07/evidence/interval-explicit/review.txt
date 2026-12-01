@@ -1,0 +1,37 @@
+QSO STITCH / OPERATOR REVIEW
+4 left + 4 right | 4 output records
+Delta = right minus left in UTC seconds. Hold keeps both source records.
+IDs count records from 1 in each original log.
+
+L1 / R1  K1AA  20M  CW   -10s  isolated -> merge
+  L1: CALL="K1AA" BAND="20M" MODE="CW" QSO_DATE="20261201" TIME_ON="100010"
+    UTC 2026-12-01T10:00:10Z to ? | unknown duration | end unknown
+  R1: CALL="K1AA" BAND="20M" MODE="CW" QSO_DATE="20261201" TIME_ON="100000" TIME_OFF="100005"
+    UTC 2026-12-01T10:00:00Z to 2026-12-01T10:00:05Z | 5 s | inferred same UTC day
+  Select a whole interval from one log; start and end evidence differ. Set interval_source to left or right for a merge.
+  Full time interval from: right
+  Conflicting fields: TIME_ON
+
+L2 / R2  K2BB  20M  CW   +0s  isolated -> merge
+  L2: CALL="K2BB" BAND="20M" MODE="CW" QSO_DATE="20261201" TIME_ON="235958"
+    UTC 2026-12-01T23:59:58Z to ? | unknown duration | end unknown
+  R2: CALL="K2BB" BAND="20M" MODE="CW" QSO_DATE="20261201" TIME_ON="235958" TIME_OFF="000003"
+    UTC 2026-12-01T23:59:58Z to 2026-12-02T00:00:03Z | 5 s | inferred next UTC day
+  Full time interval from: right
+
+L3 / R3  K3CC  20M  CW   +0s  isolated -> merge
+  L3: CALL="K3CC" BAND="20M" MODE="CW" QSO_DATE="20261215" TIME_ON="235959"
+    UTC 2026-12-15T23:59:59Z to ? | unknown duration | end unknown
+  R3: CALL="K3CC" BAND="20M" MODE="CW" QSO_DATE="20261215" TIME_ON="235959" TIME_OFF="000009" QSO_DATE_OFF="20261216"
+    UTC 2026-12-15T23:59:59Z to 2026-12-16T00:00:09Z | 10 s | explicit end date
+  Full time interval from: right
+
+L4 / R4  K4DD  20M  CW   +0s  isolated -> merge
+  L4: CALL="K4DD" BAND="20M" MODE="CW" QSO_DATE="20261219" TIME_ON="1630"
+    UTC 2026-12-19T16:30:00Z to ? | unknown duration | end unknown
+  R4: CALL="K4DD" BAND="20M" MODE="CW" QSO_DATE="20261219" TIME_ON="1630" TIME_OFF="1630"
+    UTC 2026-12-19T16:30:00Z to 2026-12-19T16:30:00Z | 0 s | inferred same UTC day
+  Full time interval from: right
+
+
+Edit a copy of decisions.template.json to adjudicate, then use --decisions with a fresh --out.

@@ -52,3 +52,11 @@ python3 -B reedmap.py export my.json StudioReed
 ## 创作参照与录音
 
 VCSL 作者把一致录制的轻量样本提供给音色设计者，并配有独立生成 SFZ 的工具。Salamander Grand Piano 是另一例真实成品，其 16 个力度层和小三度取样需要把录音分配给相邻键。两者均提供了实际需求与与本项目规模不同的工作流。查阅范围、HISE 和 SFZ 格式参照、实际录音来源、授权与处理步骤见[来源说明](SOURCES.md)。
+
+## V2 输入审计
+
+主智能体根据 P15 复现实例修正 RIFF 音频边界。7 个有效字节不能组成完整的双声道 16 位帧，录入会被拒绝。8 位单声道 3 帧的合法填充仍可读出 3 帧。
+
+## V3 比较可弹奏音色
+
+交付前用 `python3 -B reedmap.py compare example/reeds.json example/instrument/instrument.json` 核对编辑前后两个完整音色。它按每个录音文件的 SHA-256 与根音比较全部 16,256 个键位和力度组合，并将连续的变动区合成矩形。改名或移动录音可得到零处变化。把第一层根音从 72 误调为 73，会一次定位到键 69–75、力度 1–70 共 490 处。比较指标计入 WAV 容器字节差异，录音元数据的修改也会被报告。[真实报告](evidence/v3-root-change.json)

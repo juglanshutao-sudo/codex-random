@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "schema": 1,
+    "left_sha256": "9bc21aad1e24ace6caaa3288ab0381393f6776d71fdf65013196c959b70bc75f",
+    "right_sha256": "aad31dcabb7480d00de488e31aec0a74bc4b6d24e33c29ef0143ddd731882150",
+    "tolerance_seconds": 10
+  },
+  "decisions": [
+    {
+      "left": "L1",
+      "right": "R1",
+      "action": "merge",
+      "take_right": [],
+      "interval_source": "right"
+    },
+    {
+      "left": "L2",
+      "right": "R2",
+      "action": "merge",
+      "take_right": []
+    },
+    {
+      "left": "L3",
+      "right": "R3",
+      "action": "merge",
+      "take_right": []
+    },
+    {
+      "left": "L4",
+      "right": "R4",
+      "action": "merge",
+      "take_right": []
+    }
+  ]
+}

@@ -46,6 +46,34 @@ def main():
             assert page.locator('#age').inner_text()==age
             with page.expect_download() as d:page.locator('#export').click()
             d.value.save_as(args.out/f'{name}-edited.png')
+            if name=='mobile':
+                page.locator('.choose').tap()
+                page.get_by_role('button',name='Glacial drift').tap()
+                page.get_by_role('button',name='Replace field').tap()
+                page.wait_for_function("document.getElementById('title').textContent==='Glacial drift'")
+                assert canvas.bounding_box()['y']<175
+                page.locator('#seed').fill('-1');page.locator('#restart').tap()
+                assert page.locator('#seed').get_attribute('aria-invalid')=='true'
+                assert page.locator('#seederror').inner_text()
+                page.locator('#seed').fill('100');page.locator('#restart').tap()
+                assert canvas.bounding_box()['y']<175
+                print('mobile select and regrow canvas y:',canvas.bounding_box()['y'],'seed:',page.locator('#seed').input_value())
+            # A multi-event stroke and subsequent model evolution must rewind as a unit.
+            with page.expect_download() as d:page.locator('#save').click()
+            baseline=Path(d.value.path()).read_bytes()
+            for paint_tool in ['Reagent','Barrier','Eraser']:
+                page.get_by_role('button',name=paint_tool,exact=True).click()
+                if name=='desktop':
+                    area=canvas.bounding_box()
+                    page.mouse.move(area['x']+85,area['y']+90);page.mouse.down()
+                    page.mouse.move(area['x']+115,area['y']+103,steps=6);page.mouse.up()
+                else:canvas.tap(position={'x':90,'y':90})
+                page.locator('#step').click();page.locator('#feed').press('ArrowRight')
+                page.locator('#rewind').click()
+                with page.expect_download() as d:page.locator('#save').click()
+                assert Path(d.value.path()).read_bytes()==baseline
+                assert page.locator('#rewind').is_disabled()
+            print(name,'three tools rewind complete field + rate + step; downloaded JSON byte-identical')
             assert not errors,errors
             print(name,'wall cells',sum(saved['wall']),'reopened identical; paused',age,'PNG exported')
             page.close()
