@@ -1,0 +1,22 @@
+混入错误导出的标题字体 
+'book.ttf#0'  'Noto Sans Thai' / 'Regular'  → Regular
+  PS 'NotoSansThai-Regular'  排印家族 'Noto Sans Thai' / 'Regular'  fsSelection=0x0140  macStyle=0x0000
+'headings.ttf#0'  'Noto Sans Thai' / 'Bold'  → Regular
+  PS 'NotoSansThai-Regular'  排印家族 'Noto Sans Thai' / 'Bold'  fsSelection=0x0100  macStyle=0x0001
+[error] style.bold  OS/2 bit 5 与 head bit 0 不一致
+  'headings.ttf#0'
+[error] ps.collision  name ID 6 = 'NotoSansThai-Regular'
+  'book.ttf#0'
+  'headings.ttf#0'
+[error] slot.overlap  兼容家族 'Noto Sans Thai' / Regular
+  'book.ttf#0'
+  'headings.ttf#0'
+2 个字面，3 条发现，0 个输入错误。
+exit=1
+换回原始 Bold 后 
+'book.ttf#0'  'Noto Sans Thai' / 'Regular'  → Regular
+  PS 'NotoSansThai-Regular'  排印家族 'Noto Sans Thai' / 'Regular'  fsSelection=0x0140  macStyle=0x0000
+'headings.ttf#0'  'Noto Sans Thai' / 'Bold'  → Bold
+  PS 'NotoSansThai-Bold'  排印家族 'Noto Sans Thai' / 'Bold'  fsSelection=0x0120  macStyle=0x0001
+2 个字面，0 条发现，0 个输入错误。
+exit=0
