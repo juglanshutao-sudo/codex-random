@@ -14,3 +14,4 @@ gzip -dc "$scratch/trials.csv.gz" > "$scratch/generated-trials.csv"
 cmp "$scratch/reference-trials.csv" "$scratch/generated-trials.csv"
 python3 figure.py "$scratch/summary.csv" "$scratch/boundaries.png"
 test -s "$scratch/boundaries.png"
+python3 point_limit.py | diff -u evidence/point-limit.csv -
