@@ -72,7 +72,8 @@ def read_part(part):
                 for trans in element.findall('transpose'):
                     amount = decimal(trans.findtext('chromatic'), 'chromatic transposition')
                     amount += 12 * decimal(trans.findtext('octave-change', '0'), 'octave-change')
-                    transposes[trans.get('number', '*')][cursor] = amount
+                    scope = trans.get('number', '*')
+                    transposes[scope][cursor] = (bar, cursor, scope != '*', amount)
                 continue
             if element.tag not in ('backup', 'forward', 'note'):
                 continue
@@ -124,8 +125,12 @@ def read_part(part):
                     raise ValueError(f'invalid pitch step {step!r}')
                 alter = decimal(pitch.findtext('alter', '0'), 'alter')
                 octave = decimal(pitch.findtext('octave'), 'octave')
-                baseline = in_force(transposes['*'], onset, transpositions.get('*', 0))
-                shift = in_force(transposes[staff], onset, transpositions.get(staff, baseline))
+                initial = (0, Fraction(), False, 0)
+                global_event = in_force(transposes['*'], onset, transpositions.get('*', initial))
+                staff_event = in_force(transposes[staff], onset, transpositions.get(staff, initial))
+                # A later global change supersedes earlier staff overrides. At
+                # the same location the explicit staff setting is more specific.
+                shift = max(global_event, staff_event)[-1]
                 written = 12 * (octave + 1) + offsets[step] + alter
                 semitone = written + shift
                 accidental = {0: '', 1: '#', -1: 'b'}.get(alter, f'({alter})')
@@ -150,6 +155,7 @@ class Matcher:
         self.notes = {n.ref: n for n in notes}
         self.open = defaultdict(list)
         self.uncertain = defaultdict(list)
+        self.ambiguous_keys = set()
 
     def finding(self, code, ref, message, candidates=(), severity='error'):
         self.report['findings'].append(dict(code=code, severity=severity, channel=self.channel,
@@ -173,6 +179,7 @@ class Matcher:
                                                       for c in pool['starts'])]
             if not compatible:
                 continue
+            self.ambiguous_keys.add(key)
             competing = [c for c in active if any(self.rank(c, n) is not None for n in compatible)]
             for chain in competing:
                 active.remove(chain)
@@ -213,6 +220,7 @@ class Matcher:
                 for note in remaining:
                     indices = [i for i, _ in options[note.ref]]
                     if indices:
+                        self.ambiguous_keys.add(key)
                         self.finding('ambiguous-' + kind, note.ref,
                                      'Multiple plausible endpoint assignments.',
                                      [active[i]['notes'][-1] for i in indices], 'review')
@@ -250,6 +258,7 @@ class Matcher:
                     active.pop(index)
 
     def run(self, notes, playback_pass):
+        endpoint_refs = defaultdict(list)
         for _, group in groupby(notes, key=lambda n: n.position()):
             operations = defaultdict(list)
             for n in group:
@@ -287,6 +296,8 @@ class Matcher:
                             self.report['special'].append(dict(kind='let-ring', at=n.ref, number=number))
                         else:
                             operations[(kind, key)].append(n)
+                            if kind in ('start', 'stop'):
+                                endpoint_refs[(kind, key)].append(n.ref)
             ended = {}
             for kind in ('continue', 'stop'):
                 for (op, key), requests in operations.items():
@@ -307,6 +318,19 @@ class Matcher:
             for chain in chains:
                 chain['status'] = 'dangling'
                 self.finding('dangling-start', chain['notes'][-1], 'No later matching stop.')
+        # Net unmatched endpoints form a lower bound even when assigning the
+        # surplus to a particular member would fabricate editorial evidence.
+        for key in sorted(self.ambiguous_keys):
+            starts = endpoint_refs[('start', key)]
+            stops = endpoint_refs[('stop', key)]
+            difference = len(starts) - len(stops)
+            if difference:
+                kind, refs = ('start', starts) if difference > 0 else ('stop', stops)
+                self.finding('unmatched-' + kind + '-count', refs[0],
+                             f'Group has {len(starts)} starts and {len(stops)} stops; '
+                             f'at least {abs(difference)} {kind} endpoint(s) are unmatched. '
+                             'The location identifies the group, not the surplus note.', refs)
+
 
 
 def audit(root, playback_pass=1):

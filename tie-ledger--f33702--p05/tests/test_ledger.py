@@ -121,3 +121,24 @@ class ScoreOrderEdges(unittest.TestCase):
         r = audit(score(transpose + note('start',step='C'), note('stop',step='D',staff='2')))
         self.assertEqual([x['status'] for x in r['chains']], ['closed'])
         self.assertEqual(r['locations']['P1/m2/n1']['sounding_semitone'], '60')
+
+class IndependentReviewCases(unittest.TestCase):
+    def test_later_all_staff_transposition_resets_specific_staff(self):
+        from ledger import audit
+        old = '<attributes><transpose number="2"><chromatic>-2</chromatic></transpose></attributes>'
+        reset = '<attributes><transpose><chromatic>0</chromatic></transpose></attributes>'
+        r = audit(score(old + note('start', step='D', staff='2'),
+                        reset + note('stop', step='C', staff='2')))
+        self.assertEqual(r['chains'][0]['status'], 'closed')
+        self.assertEqual(r['locations']['P1/m2/n1']['sounding_semitone'], '60')
+
+    def test_ambiguous_identity_preserves_known_endpoint_counts(self):
+        from ledger import audit
+        for starts, stops, expected in [(2, 1, 'start'), (1, 2, 'stop'), (2, 2, None)]:
+            with self.subTest(starts=starts, stops=stops):
+                a = ''.join(note('start', chord=i>0) for i in range(starts))
+                b = ''.join(note('stop', chord=i>0) for i in range(stops))
+                r = audit(score(a, b))
+                errors = [f for f in r['findings'] if f['severity']=='error']
+                self.assertEqual([f['code'] for f in errors],
+                                 ['unmatched-'+expected+'-count'] if expected else [])
