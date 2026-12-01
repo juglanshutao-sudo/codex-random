@@ -51,3 +51,7 @@ python3 -B plot.py
 ```
 
 The V3 analysis used the frozen V1 models, with no fitting to JPL. All routine commands replay against the archived tables offline. Future JPL requests can return updated Earth-orientation metadata. [V3 numerical summary](evidence/seasonal.json) · [Independent review record](STAGES.md)
+
+## 交付核对
+
+已复验版本 `94201c4dac50`。可在本目录运行 `python3 sundial.py study --out results`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P01-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)

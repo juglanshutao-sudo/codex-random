@@ -42,3 +42,7 @@ python3 tests/browser.py
 前两项只需 Node；浏览器检验额外使用 Python Playwright 与 Chromium（可设 CHROMIUM_PATH）。检验脚本自动启用仅监听本机的临时 HTTP 端口，并将桌面、小屏、结算截图写入 evidence。已测 Node 24.22.3、Python 3.12.14、Chromium。暂无真实触屏硬件可用，小屏证据来自 Chromium 的触控仿真。[设计取舍](DESIGN.md) · [迭代与检验](STAGES.md) · [V0 结果](evidence/v0.json)
 
 实现与素材均由项目负责人 /root/p10 为本仓库原创。游戏参考资料保留原作者权利，仅用于机制对照；未复制其图文、商标或代码。运行时无第三方库、远程素材或数据服务。
+
+## 交付核对
+
+已复验版本 `0256b618465d`。可在本目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`。[最终独立复验](../_lab/batches/20261201-fen-781d/reviews/P10-final.md) · [批次记录](../_lab/batches/20261201-fen-781d/report.md)
