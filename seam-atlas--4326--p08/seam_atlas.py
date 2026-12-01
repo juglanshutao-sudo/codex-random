@@ -97,7 +97,8 @@ def line_parts(obj):
     if obj["type"] == "Feature":
         yield from line_parts(obj["geometry"])
     elif obj["type"] in ("FeatureCollection", "GeometryCollection"):
-        for child in obj.get("features", obj.get("geometries", [])):
+        key = "features" if obj["type"] == "FeatureCollection" else "geometries"
+        for child in obj[key]:
             yield from line_parts(child)
     else:
         yield from obj["coordinates"]
@@ -154,6 +155,8 @@ def convert(document, *, bounds=False):
             del result["bbox"]
             removed_boxes.append(path + "/bbox")
         kind = obj["type"]
+        if kind in GEOMETRIES and "features" in obj:
+            raise ValueError(f"{path}/features: 几何对象不能带要素集合的保留键")
         if kind in ("FeatureCollection", "GeometryCollection"):
             is_feature = kind == "FeatureCollection"
             key = "features" if is_feature else "geometries"

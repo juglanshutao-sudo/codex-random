@@ -15,6 +15,15 @@ class ArcBounds(unittest.TestCase):
         self.assertEqual(convert(line, bounds=True)[0]["bbox"],[-180,0,180,3])
         self.assertNotIn("bbox",convert({"type":"FeatureCollection","features":[]},bounds=True)[0])
 
+    def test_collection_rejects_reserved_wrong_shape_and_preserves_foreign_metadata(self):
+        geometry = {"type": "GeometryCollection", "geometries": [
+            {"type": "LineString", "coordinates": [[171, 3], [-171, 5]]}
+        ], "survey": {"features": ["ordinary user data"]}}
+        self.assertEqual(convert(geometry, bounds=True)[0]["bbox"], [171, 3, -171, 5])
+        self.assertEqual(convert(geometry, bounds=True)[0]["survey"], geometry["survey"])
+        with self.assertRaisesRegex(ValueError, "features"):
+            convert({**geometry, "features": ["wrong container"]}, bounds=True)
+
     def test_bom_pipe(self):
         with tempfile.TemporaryDirectory() as tmp:
             target=Path(tmp)/"cut"
