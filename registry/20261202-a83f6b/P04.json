@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P04",
+  "slot": "P04",
+  "name": "Spoke Fork",
+  "category": "F",
+  "owner": "20261202-a83f6b/root/p04",
+  "claim_event_id": "ff32d78f-c998-409d-a62d-f564da1074c9",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 725,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "机械振动实验者从弦的一阶与二阶共振频率估算张力，核验弯曲刚度偏差",
+  "main_user_action": "在明确的简支张紧梁模型中比较理想弦、双谐波修正和多阶拟合，扫描频率测量误差",
+  "core_mechanism": "利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例",
+  "inputs_outputs": "有单位的模拟模态频率 → 张力偏差、噪声放大、失效区域与原始试验表",
+  "distinct_from_related_projects": [
+    "由张紧梁的分阶模态反演拉力和抗弯项，区别于频谱峰定位、音高识别及静力杆系"
+  ],
+  "project_path": "spoke-fork--a83f6b--p04",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.833548+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "估计病态；边界条件误设",
+  "uncertainty": "小刚度或测频扰动何时使校正得不偿失",
+  "validation": "解析真值、独立离散本征值对照、扰动与错误泛音反例"
+}

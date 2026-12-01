@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P08",
+  "slot": "P08",
+  "name": "Grade Parcel",
+  "category": "C",
+  "owner": "20261202-a83f6b/root/p08",
+  "claim_event_id": "5672b647-f009-4205-9dc1-334b4ad6166f",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 729,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "后期调色助理交接镜头颜色决策",
+  "main_user_action": "把镜头表关联到校色集合，生成逐镜头交接包",
+  "core_mechanism": "按明确 ID 提取 ASC CDL 校色，批量验证并原子生成侧车与清单",
+  "inputs_outputs": "CSV+CCC → 每镜头 CC 与决策列表",
+  "distinct_from_related_projects": [
+    "同期 EDL 检查和历史 Cutback 都不解析 CDL 或生成逐镜头调色交接包"
+  ],
+  "project_path": "grade-parcel--a83f6b--p08",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.834001+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "多对一关联；避免无效参数及名称冲突",
+  "uncertainty": "厂商扩展元数据",
+  "validation": "独立解析并核对十个值及失败时目录"
+}

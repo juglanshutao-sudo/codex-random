@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P03",
+  "slot": "P03",
+  "name": "House Step",
+  "category": "F",
+  "owner": "20261202-a83f6b/root/p03",
+  "claim_event_id": "757329a0-62a0-45e4-a3a9-09c33d97ee84",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 724,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "分配制度研究者核验增加总席位后的反常失席",
+  "main_user_action": "枚举三组人口并把议席总数增一，检查分配轨迹",
+  "core_mechanism": "最大余数与 Webster 对照，以整数证书区分并列和无并列的增额悖论",
+  "inputs_outputs": "权重及席数范围 → 最小反例、精确枚举普查和分配轨迹",
+  "distinct_from_related_projects": [
+    "同期24改变人口寻找阈值，本题锁定人口只增总席数，研究不同方法的失席悖论与普查"
+  ],
+  "project_path": "house-step--a83f6b--p03",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.833402+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "稳定并列；原始与约分权重的统计分母",
+  "uncertainty": "最小无并列见证规模",
+  "validation": "精确余数证书、独立穷举与单调性对照"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P16",
+  "slot": "P16",
+  "name": "Shadow Foundry",
+  "category": "D",
+  "owner": "20261202-a83f6b/root/p16",
+  "claim_event_id": "d79cafe7-70de-43b2-b507-efb574d33e98",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 737,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "雕塑创作者从三个正交剪影生成可检验的体素造型",
+  "main_user_action": "加载或绘制三个二值图，雕刻兼容体素并导出造型和冲突像素",
+  "core_mechanism": "三向投影约束求最大视觉外壳，回投影定位无支撑像素，导出外表面 OBJ",
+  "inputs_outputs": "三张遮罩 → 网格雕塑、正交校样和不一致诊断",
+  "distinct_from_related_projects": [
+    "同期 271 由物与灯正向投影，本作逆求满足三正交剪影的最大体素壳；不同于历史 Section Room 的密度断层"
+  ],
+  "project_path": "shadow-foundry--a83f6b--p16",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.835196+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "坐标方向；网格外表面一致性",
+  "uncertainty": "剪影有无共同解释",
+  "validation": "手算小体积、逐轴回读及模型查看"
+}

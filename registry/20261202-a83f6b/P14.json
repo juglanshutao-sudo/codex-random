@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P14",
+  "slot": "P14",
+  "name": "Rate Rehearsal",
+  "category": "G",
+  "owner": "20261202-a83f6b/root/p14",
+  "claim_event_id": "90f83c90-3ed8-442f-974c-240cbb177540",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 735,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "信号处理图设计者验证固定速率数据流能否周期运行",
+  "main_user_action": "输入 actor 与有初始令牌的 FIFO，求最简重复次数、执行表及逐边峰值",
+  "core_mechanism": "用有理数传播同步数据流平衡方程，在限定执行次数下逐次调度使能 actor，回放周期净变化和阻塞证据",
+  "inputs_outputs": "生产消费率图 → 重复向量、周期调度、缓冲峰与停滞见证",
+  "distinct_from_related_projects": [
+    "同步数据流中每次执行有固定多令牌产消率，核验长期平衡与周期表，不做堆栈机、硬件故障注入或进程间 rendezvous"
+  ],
+  "project_path": "rate-rehearsal--a83f6b--p14",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.834823+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "有向环初始令牌；不同速率不一致",
+  "uncertainty": "给定初态能否执行整个周期",
+  "validation": "手算多速率环、失衡边、无初始令牌死锁及独立回放"
+}

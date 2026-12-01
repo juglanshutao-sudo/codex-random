@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P06",
+  "slot": "P06",
+  "name": "Catalog Mender",
+  "category": "C",
+  "owner": "20261202-a83f6b/root/p06",
+  "claim_event_id": "6ce7b2c9-ef60-4f74-a0c5-3972f3caa331",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 727,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "翻译维护者随模板更新审查已有译文",
+  "main_user_action": "对照 POT 与 PO，另存并复查目录",
+  "core_mechanism": "按上下文及复数规则保守迁移，报告需人工确认的键",
+  "inputs_outputs": "PO/POT → 译文目录与发布清单",
+  "distinct_from_related_projects": [
+    "历史无按上下文和复数槽迁移 gettext 译文的工作流；同期条目 40 只检查占位符，本题保守迁移、重建和发布译文目录"
+  ],
+  "project_path": "catalog-mender--a83f6b--p06",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.833784+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "复数槽；上下文变更",
+  "uncertainty": "模糊复用造成误译",
+  "validation": "GNU 工具或可复核样本"
+}

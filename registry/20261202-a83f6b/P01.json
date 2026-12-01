@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P01",
+  "slot": "P01",
+  "name": "Clock Corridor",
+  "category": "F",
+  "owner": "20261202-a83f6b/root/p01",
+  "claim_event_id": "ccdee1b5-9a7e-47f0-a42e-780b776d101c",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 722,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "系统计时研究者估计双向链路时钟偏移",
+  "main_user_action": "在一组延迟条件下比较可行区间与中点估计",
+  "core_mechanism": "四时间戳导出上下界并在时窗内相交，分析偏差和覆盖",
+  "inputs_outputs": "合成链路时间戳 → 偏差、覆盖、误差表",
+  "distinct_from_related_projects": [
+    "NTP 时戳约束，不以声波相关估计传播延时"
+  ],
+  "project_path": "clock-corridor--a83f6b--p01",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.833025+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "往返传输与偏移混淆；方向非对称",
+  "uncertainty": "可辨识性及固定方向偏差",
+  "validation": "用已知真值和非对称反例检验"
+}

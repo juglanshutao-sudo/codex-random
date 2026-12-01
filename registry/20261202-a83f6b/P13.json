@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P13",
+  "slot": "P13",
+  "name": "Clause Court",
+  "category": "G",
+  "owner": "20261202-a83f6b/root/p13",
+  "claim_event_id": "72d5af11-2b3d-40da-a46a-9b542ff3fbd8",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 734,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "逻辑学习者为小型命题约束找出矛盾子集",
+  "main_user_action": "输入 DIMACS、求模型或导出不可满足核再独立检查",
+  "core_mechanism": "分支传播解 SAT，并以删除检验构成子集极小矛盾核及逐条移除的可满足见证",
+  "inputs_outputs": "CNF → 模型或带独立复核的核",
+  "distinct_from_related_projects": [
+    "极小不可满足核和删除见证，不实现同期的合一、Datalog 或栈解释器"
+  ],
+  "project_path": "clause-court--a83f6b--p13",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.834713+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "空子句；证明极小性",
+  "uncertainty": "规模边界",
+  "validation": "穷举交叉验证及逐条删除见证"
+}

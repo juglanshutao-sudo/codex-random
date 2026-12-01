@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P15",
+  "slot": "P15",
+  "name": "Cadence Gears",
+  "category": "E",
+  "owner": "20261202-a83f6b/root/p15",
+  "claim_event_id": "507e36c1-4cc3-4268-bb83-33de0ee5569f",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 736,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "骑行数据分析者无电子档位日志时从踏频和轮速复原传动状态",
+  "main_user_action": "用标定骑行记录学习档位簇，对新骑行标记换挡与低证据段，纠正后复核",
+  "core_mechanism": "在有踏频有效段按轮速与踏频比无监督训练一维混合分布，拒绝滑行与不确定区间，导出换挡轨迹",
+  "inputs_outputs": "带速度和踏频的时间序列 → 保存模型、逐行档位证据与换挡区段",
+  "distinct_from_related_projects": [
+    "学习同一辆车的传动比簇并解读骑行，不做历史竞速路线优化、音高跟踪或策展偏好排序"
+  ],
+  "project_path": "cadence-gears--a83f6b--p15",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.835059+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "滑行与低速误差；相近齿比不可辨识",
+  "uncertainty": "跨骑行传感器偏差",
+  "validation": "独立合成传动样本、有噪换挡、掉踏频、持久模型复核"
+}

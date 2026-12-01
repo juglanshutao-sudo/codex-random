@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P02",
+  "slot": "P02",
+  "name": "Pattern Berth",
+  "category": "F",
+  "owner": "20261202-a83f6b/root/p02",
+  "claim_event_id": "fcbea69e-7629-4445-ac34-9db098d84e18",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 723,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "装箱算法研究者检查前缀预测遇到分布变化的代价",
+  "main_user_action": "选择到达序列并对比占箱数",
+  "core_mechanism": "从已观测前缀估计互补规格的空间预留，与在线 best fit 和离线最优比较",
+  "inputs_outputs": "4/6 规格序列 → 分箱与遗憾统计",
+  "distinct_from_related_projects": [
+    "在线互补预留针对到达顺序，与 Tessera 的静态色砖分配不同；同期273允许缓冲重新排序，本题每件即时入箱且不可重排，只从前缀预测预留"
+  ],
+  "project_path": "pattern-berth--a83f6b--p02",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.833255+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "无未来泄漏；区分顺序与频率",
+  "uncertainty": "预测是否在偏移时恶化",
+  "validation": "离线精确解及对照序列"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P09",
+  "slot": "P09",
+  "name": "Cord Exchange",
+  "category": "B",
+  "owner": "20261202-a83f6b/root/p09",
+  "claim_event_id": "94a48bd7-0f3a-451e-bcdf-5736c6eb432b",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 730,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "玩家扮演有插塞绳对的人工电话交换员",
+  "main_user_action": "监听来话、以有限绳对连接指定用户，处理占线、挂机和回叫直到交班",
+  "core_mechanism": "端口与双塞绳对有独立生命周期，来话需要应答后才显露目标，占线线路在双方挂机前占用资源",
+  "inputs_outputs": "来话脚本与操作 → 完整班次、质量计分与可回放值班记录",
+  "distinct_from_related_projects": [
+    "同期637已登记同类楼高题，本作改用人工电话绳对生命周期、应答、振铃与释放来推进整局"
+  ],
+  "project_path": "cord-exchange--a83f6b--p09",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.834117+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "交换机状态与时序；拥塞时的调度取舍",
+  "uncertainty": "提示是否足够玩家判断",
+  "validation": "有限绳对拥堵关卡、正常通话结束和回放验证"
+}

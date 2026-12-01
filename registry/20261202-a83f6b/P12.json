@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P12",
+  "slot": "P12",
+  "name": "Cadence Ribbon",
+  "category": "A",
+  "owner": "20261202-a83f6b/root/p12",
+  "claim_event_id": "fafad8bb-343e-4ae9-a579-ba052c8958c1",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 733,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "聆听者体验多个节拍流从同相到错相的声音作品",
+  "main_user_action": "选择乐章、渲染并播放相位漂移的原作",
+  "core_mechanism": "按节拍相位和有包络音色叠加声部，导出可复现声场",
+  "inputs_outputs": "种子及乐章 → PCM WAV 和入拍表",
+  "distinct_from_related_projects": [
+    "作曲机制是乐章间节拍相位偏移，不使用钢琴纸带或微分音调律；同期188是欧几里得拍点循环，本作重点为连续速度差引起的拍点漂移与再同步"
+  ],
+  "project_path": "cadence-ribbon--a83f6b--p12",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.834583+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "采样精度；混音峰值",
+  "uncertainty": "不同时长是否能感知段落",
+  "validation": "实际播放、导出检查与种子实验"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P10",
+  "slot": "P10",
+  "name": "Relay Hex",
+  "category": "B",
+  "owner": "20261202-a83f6b/root/p10",
+  "claim_event_id": "446785c9-ef80-4df3-b74d-7a6014f5c621",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 731,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "玩家在六角盘连接对边，权衡第一手交换",
+  "main_user_action": "落子、交换阵营、对弈并回放连接路径",
+  "core_mechanism": "无平局双边连接博弈，交换开局、路径搜索和计算机对手",
+  "inputs_outputs": "局面与走子 → 连边胜局及棋谱",
+  "distinct_from_related_projects": [
+    "连接两边的永久棋子和开局交换；同期六角裂隙、区域分割和播种均不使用此胜利条件"
+  ],
+  "project_path": "relay-hex--a83f6b--p10",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.834231+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "边界连通；换手后阵营",
+  "uncertainty": "小盘开局失衡",
+  "validation": "全局面连通判定和实际终局"
+}

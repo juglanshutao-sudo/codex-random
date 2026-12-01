@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P11",
+  "slot": "P11",
+  "name": "Filter Folio",
+  "category": "D",
+  "owner": "20261202-a83f6b/root/p11",
+  "claim_event_id": "c6445d9c-773a-4ffa-b0e0-8eada68ef7be",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 732,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "图像作者要把两幅灰度图叠在同一张可分色阅读的印版上",
+  "main_user_action": "设置红青观察滤镜和墨色范围，编译并分别预演两幅图",
+  "core_mechanism": "在标定的线性滤镜透过矩阵和色域内逐像素解受约束的双图编码并输出残差",
+  "inputs_outputs": "双灰度图、滤镜系数 → 合成图、双通道观察校样及误差",
+  "distinct_from_related_projects": [
+    "用颜色滤片分离两幅原图，与同期双文字遮罩、圆柱镜投影及旧有薄膜偏光图案不同"
+  ],
+  "project_path": "filter-folio--a83f6b--p11",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.834424+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "受限色域；滤色串扰",
+  "uncertainty": "数码近似与实物印刷差距",
+  "validation": "已知可行色对、边界剪裁和独立正投影"
+}

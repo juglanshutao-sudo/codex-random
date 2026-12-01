@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P07",
+  "slot": "P07",
+  "name": "Reciprocal Log",
+  "category": "C",
+  "owner": "20261202-a83f6b/root/p07",
+  "claim_event_id": "3f23f189-2e7d-4e27-a779-71dfcb2fe7c5",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 728,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "业余无线电练习赛组织者交叉核对双方提交的联络日志",
+  "main_user_action": "读入多个 Cabrillo 日志，逐条定位缺失或交换值不符的对台记录",
+  "core_mechanism": "按双方呼号、频段和时间容差构造候选，互证收发交换并隔离重复、缺失和歧义",
+  "inputs_outputs": "本地练习赛日志 → 双向配对清单与可追溯异议",
+  "distinct_from_related_projects": [
+    "新题按业余电台联络规则把双方日志互证，历史的声学监听解谜与其他接收帧解析均不做双侧联络核对；同期600合并同一操作员的 ADIF 备份，本题需要两个不同参赛站的相反方向日志，检查发送值与对台抄收值及错报"
+  ],
+  "project_path": "reciprocal-log--a83f6b--p07",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.833902+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "多候选和重复；双向交换字段",
+  "uncertainty": "接近时限的误配",
+  "validation": "互换日志对、跨分钟窗口、歧义及缺报样例"
+}

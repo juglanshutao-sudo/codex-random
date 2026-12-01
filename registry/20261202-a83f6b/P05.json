@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P05",
+  "slot": "P05",
+  "name": "Turn Rest",
+  "category": "C",
+  "owner": "20261202-a83f6b/root/p05",
+  "claim_event_id": "41da9f99-13cd-4d62-84ed-0c6aaa98e20c",
+  "transaction_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "attempt_id": "a17b37b1-7179-4d65-9fa0-9daf6b966121",
+  "claim_sequence": 726,
+  "based_on_coordination_commit": "9c807eb7a93aef1d142e577df982e0a78c5fe072",
+  "purpose": "演奏者在分谱内寻找可翻页的休止窗口",
+  "main_user_action": "导入 MusicXML 并按物理翻页时间筛选",
+  "core_mechanism": "合并声部发声区间并在候选小节边界量化空闲",
+  "inputs_outputs": "乐谱和速度 → 带小节锚点的翻页方案",
+  "distinct_from_related_projects": [
+    "与 Paper Pianola 的打孔作曲相异，检查现有分谱的空闲窗；同期358重建乐谱时值，本题以速度、演奏休止和实际纸页/回翻为验收目标"
+  ],
+  "project_path": "turn-rest--a83f6b--p05",
+  "work_branch": "lab/20261202-a83f6b",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:25:11.833661+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人 V0 验证",
+  "risks": "和弦跨声部；速度与休止",
+  "uncertainty": "复杂记谱何时应拒绝",
+  "validation": "手算时值和真实谱例"
+}
