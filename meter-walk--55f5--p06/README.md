@@ -1,0 +1,40 @@
+# MeterWalk · 乐谱时值校对台
+
+把 MusicXML 或 MXL 导出的谱面交给编辑校对。每行对应一个声部所属乐器的小节，列出标称时长、实际最远位置与最后的 XML 游标。时间线定位到原谱的 part id、小节标签、声部、谱表与 XML 子元素序号。所有位置均以小节左边线为零、四分音符为 1q，分数精确保留。工具只读输入，可在无网络环境运行。
+
+## 一次校对
+
+在此目录使用 Python 3.10+。仓库内有完整公开乐曲以及带有已知缺陷的自制校样。
+
+```bash
+python3 meterwalk.py fixtures/volkslied.mxl
+python3 meterwalk.py fixtures/volkslied.mxl --part P2 --measure 2 --timeline
+python3 meterwalk.py fixtures/desk.musicxml --measure 3 --timeline
+python3 meterwalk.py fixtures/desk.musicxml --json --timeline --fail-on never
+python3 -B -m unittest -v
+```
+
+第三条命令按设计返回 1。3+2/8 小节容纳 5/2q，校样中的休止持续 3q。结果将越界定位为 P1、小节 3、声部 1、子元素 1、5/2q 位置。回到记谱编辑器确认长度与原稿一致后，再导出并复查。用 `--part` 和 `--measure` 可以只看待查小节。选中的重复标签均列出，并显示乐器内的物理顺序。JSON 使用字符串传递精确分数。默认退出码 0 表示选区无错误，1 表示触发阈值，2 表示输入或选区无法处理。`--fail-on review` 同时拦截待查项，`--fail-on never` 用于保留完整缺陷报告。
+
+## 编辑依据
+
+2024 年 5–6 月，MuseScore 的用户与维护者为勃拉姆斯第四交响曲片段中的额外休止，检查了中提琴第 86 小节的 divisions、时值、backup 与多种导入器的结果。讨论显示重新打开谱面可能产生新的记谱解释。由此推断，保留原始编码的游标证据能帮助定位需要人工查看的段落。这里测得的改进是可定位性：校样的错误可指到精确 5/2q 与一个 XML 子元素。未开展用户用时研究。[MuseScore issue 22857](https://github.com/musescore/MuseScore/issues/22857)
+
+| 实际查阅的参照 | 从参照观察到的行为 | 本项目的覆盖边界 |
+|---|---|---|
+| [W3C MusicXML 4.0 教程](https://www.w3.org/2021/06/musicxml40/tutorial/midi-compatible-part/) 与[和弦定义](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/chord/) | 单曲可用整小节图层或局部 backup 表示，同一和弦的短音可早于锚音结束。 | 能回放和弦、局部回退和空移。尚未校验所有 XSD 属性或版面。 |
+| [LilyPond 2.26 回归谱集](https://lilypond.org/doc/v2.26/input/regression/musicxml/collated-files.html) | 43h 在多个谱表间分配同一声部的和弦，43j 在 backup 后才指定拍号。 | 按 voice 聚合并保留 staff，显示游标。独立谱表拍号暂以输入诊断结束。 |
+| [OpenScore Lieder](https://github.com/OpenScore/Lieder) 的 [Volkslied](https://musescore.com/openscore-lieder-corpus/scores/5001925) | 实际 MXL 含两个乐器各九小节。6/8 首尾分别 1/2q 和 5/2q，首小节无 implicit 标志。 | 保留两个待复核边界。尚未解析反复路线或歌词。 |
+| [MuseScore 个案](https://github.com/musescore/MuseScore/issues/22857) | 讨论把导入后的额外休止追溯到单个声部、连音组和 divisions 的精确整数。 | 输出文件所写的 duration、声部、位置。记谱连音符的外观与排版由编辑器校对。 |
+
+## 读懂诊断
+
+一个乐器只有一根 XML 游标。普通音和休止推进游标，和弦音从锚音起点开始，装饰音占零时。backup 使游标回退。forward 移动游标，带 voice 的 forward 计为该声部的显式空移。和弦共用 voice、可跨 staff。占用时长取音符、休止和带声部的空移区间的并。声部 2 可以从小节中段进入，因此声部内空档是信息项。未出现的声部不生成虚构休止。小节实际时长取最远位置，最后写入的声部可以提前结束。
+
+普通内小节欠时、越界、越过左边线、孤立和弦及非和弦声部重叠产生错误。implicit 短小节给出提示，未标记的首尾短小节需复核。senza-misura 保留事件与时长，跳过标称比较。未声明拍号给出待查项。支持加法拍号与 beats/beat-type 复合组，支持跨小节变拍与 divisions 改变。小节内变拍的容积交由编辑复核。当前范围是 partwise；有独立谱表拍号或小节中途改变 divisions 的文件会报告具体限制。按书写顺序读取，不展开反复。声部编号缺省归入 1。每个 XML 成员解压上限 32 MiB，MXL 从容器清单读取首个主谱件。
+
+## 来源、校验与负责人
+
+负责设计及实现的是本批次 P06，项目 ID 为 `20261201-55f5acddbf-P06`。原创实现、测试、校样和文档采 MIT 许可。压缩文件为 Louise Reichardt《12 Gesänge》第 7 首 Volkslied，OpenScore Lieder Corpus (CC0 1.0)，保留原始文件与内嵌署名。文件由 MuseScore 4.5.2 于 2025-09-03 编码，SHA-256 为 `f092304c0deee87556cd4d1c56635e931b41606fc6e38edb00a7815b75e1744c`。[固定版本下载](https://raw.githubusercontent.com/OpenScore/Lieder/38c5db510224d9facdc4b08d741fc788cfb58ea8/scores/Reichardt%2C_Louise/12_Ges%C3%A4nge/07_Volkslied/lc5001925.mxl) · [OpenScore 作品授权介绍](https://fourscoreandmore.org/openscore/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+运行 `python3 evidence/v0.py` 重放手算探针。验证用例比较准确的游标序列、实际和弦终点、声部间隙、公开版每个小节的时值、CLI 输出与退出策略。具体阶段记录见 [evidence/stages.md](evidence/stages.md)。

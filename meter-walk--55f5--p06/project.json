@@ -1,0 +1,13 @@
+{
+  "name": "MeterWalk",
+  "category": "C",
+  "mechanism": "Exact rational reconstruction of a MusicXML part cursor and per-voice interval union",
+  "summary": "乐谱编辑者按小节与声部定位越线、缺时及稀疏进入，查看对应 XML 子元素与分数拍位。",
+  "slot": "P06",
+  "batch_id": "20261201-55f5acddbf",
+  "project_id": "20261201-55f5acddbf-P06",
+  "entry": "meterwalk.py",
+  "run": "python3 meterwalk.py fixtures/volkslied.mxl --part P2 --measure 2 --timeline",
+  "evidence": ["evidence/stages.md", "evidence/v0.py", "test_meterwalk.py"],
+  "facts": ["Core and CLI use the Python standard library.", "Pinned CC0 OpenScore edition contains 18 part-measures, 24 chord members and 11 backups.", "Exact audit locates both half-quarter discrepancies in desk.musicxml."]
+}
