@@ -86,14 +86,16 @@
       "title": "爬升账本",
       "category": "C",
       "owner": "/root/p06",
-      "status": "V1 已冻结并独立评审，正在修正",
+      "status": "研发与独立复验通过，等待主分支整合",
       "exploration": false,
       "reviews": [
+        "reviews/final.md",
         "reviews/ordinary.md"
       ],
-      "tested_commit": null,
-      "source_commit": "b4a6f9cf25ab6c3e4407472235b4fdd72e578489",
-      "evidence": "README.md"
+      "tested_commit": "f4a4d241ce8d6a1e885369726862bad4be00d16a",
+      "source_commit": "f4a4d241ce8d6a1e885369726862bad4be00d16a",
+      "evidence": "evidence/puhoi-sensitivity.csv",
+      "demand_evidence": "SOURCES.md"
     },
     "P07": {
       "directory": "cuefade--13021313--p07",
