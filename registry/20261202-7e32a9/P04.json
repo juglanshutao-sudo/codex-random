@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P04",
+  "slot": "P04",
+  "name": "Inspection Clock",
+  "category": "F",
+  "owner": "root/p04",
+  "claim_event_id": "0fdae094-7793-4873-a261-0e5024d65b1a",
+  "transaction_id": "0d034846-5c76-482b-948c-3833d64d2612",
+  "attempt_id": "0d034846-5c76-482b-948c-3833d64d2612",
+  "claim_sequence": 789,
+  "based_on_coordination_commit": "b20f00fad7886a5052c650629fd558a279d3c187",
+  "purpose": "量化随机时点观察到的更新间隔偏差",
+  "main_user_action": "在同一样本上比较随机时点、事件索引和边界处理",
+  "core_mechanism": "长度加权极限、有限窗口删失与独立的种子模拟",
+  "inputs_outputs": "分布和观察窗口 → 区间长度分布、偏差和误差报告",
+  "distinct_from_related_projects": [
+    "区别现有时间序列缺行与采样工具，本项目研究更新过程的时点抽样长度偏差"
+  ],
+  "project_path": "inspection-clock--7e32a9--p04",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:48.641173+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

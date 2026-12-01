@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P03",
+  "slot": "P03",
+  "name": "Refracted Arrival",
+  "category": "F",
+  "owner": "root/p03",
+  "claim_event_id": "fb67676d-a55f-4d16-aae5-2917172f86b2",
+  "transaction_id": "0d034846-5c76-482b-948c-3833d64d2612",
+  "attempt_id": "0d034846-5c76-482b-948c-3833d64d2612",
+  "claim_sequence": 788,
+  "based_on_coordination_commit": "b20f00fad7886a5052c650629fd558a279d3c187",
+  "purpose": "研究速度跃变介质的首次声波到达",
+  "main_user_action": "改变速度比、深度和横向距离，比较走时误差",
+  "core_mechanism": "一维优化求两层路径的费马驻点并校验 Snell 关系",
+  "inputs_outputs": "双层速度和端点 → 最快路径、走时及直线误差面",
+  "distinct_from_related_projects": [
+    "现有折射焦散属于正向光学，本项目比较速度跃变下的最短耗时并定位误差边界"
+  ],
+  "project_path": "refracted-arrival--7e32a9--p03",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:48.641095+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}

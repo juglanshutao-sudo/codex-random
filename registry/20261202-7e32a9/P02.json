@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P02",
+  "slot": "P02",
+  "name": "Projection Offset",
+  "category": "F",
+  "owner": "root/p02",
+  "claim_event_id": "1bab9e4f-3735-4925-a16e-cec323f27b54",
+  "transaction_id": "0d034846-5c76-482b-948c-3833d64d2612",
+  "attempt_id": "0d034846-5c76-482b-948c-3833d64d2612",
+  "claim_sequence": 787,
+  "based_on_coordination_commit": "b20f00fad7886a5052c650629fd558a279d3c187",
+  "purpose": "研究凸约束的最近可行解",
+  "main_user_action": "运行确定性的凸约束基准并检查误差和可行性",
+  "core_mechanism": "用 Dykstra 修正量区分最近点投影与交替投影，以独立凸优化或解析解检验",
+  "inputs_outputs": "目标点、凸约束 → 迭代轨迹、残差与距离差",
+  "distinct_from_related_projects": [
+    "现有约束设计工具关注应用可行性，本项目区分可行点与严格最近点"
+  ],
+  "project_path": "projection-offset--7e32a9--p02",
+  "work_branch": "lab/batch-20261202-7e32a9",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:26:48.641005+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人执行预先定义的 V0 实验"
+}
