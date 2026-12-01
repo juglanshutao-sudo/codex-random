@@ -14,11 +14,12 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 ## 机制与验证
 
-512 点周期 Hann 窗，128 点跳距，实信号共轭对称，截取信号两边虚拟零扩展。用平方窗叠加作归一化。V0 验证全通重构、双音仅衰减低频保留高频及导出头和削波。V1 浏览器工作流、真实 Web Audio 输出、重开和导出字节一致性见证据。独立评审及 V2、V3 待执行。
+512 点周期 Hann 窗，128 点跳距，实信号共轭对称，截取信号两边虚拟零扩展。用平方窗叠加作归一化。V0 验证全通重构、双音仅衰减低频保留高频及导出头和削波。V1 浏览器工作流、真实 Web Audio 输出、重开和导出字节一致性见证据。V2 已按独立评审修正自然结束和小屏操作布局，V3 新增实际音频时钟进度和减少动效模式。修订版独立复验待进行。见 [审查记录](REVIEW.md)。
 
 ```sh
 node --test core.test.cjs
 python3 -B browser_test.py
+python3 -B transport_test.py
 ```
 
 浏览器证据脚本依赖 Playwright 和 Chromium。示例为内部合成，没有第三方音频和外部请求。[桌面截图](evidence/desktop.png) · [窄屏截图](evidence/mobile.png) · [编辑后 WAV](evidence/edited-demo.wav)

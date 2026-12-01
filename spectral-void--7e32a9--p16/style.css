@@ -35,3 +35,13 @@ footer{margin-top:14px}
 footer .exports{order:2}
 #status[data-error]{color:#ffb4a2}
 @media(max-width:520px){main{width:calc(100% - 20px);margin:16px auto}.workbench{padding:10px}header{display:block}header p{margin:0 0 10px}output{margin-left:0}footer .exports{order:0}canvas{height:290px}}
+
+.surface{grid-column:2;position:relative;min-width:0}
+#playhead{position:absolute;top:0;bottom:0;left:0;width:2px;pointer-events:none;background:#fff1c0;box-shadow:0 0 5px #11131a;translate:-50%}
+#position{margin-left:auto}
+#position + #duration{margin-left:0}
+@media(prefers-reduced-motion:reduce){#playhead{display:none}}
+@media(max-width:520px){.transport,.edits{gap:7px;margin:8px 0}.edits fieldset{gap:7px}.edits>label,.edits button{font-size:.88rem}.transport #duration{font-size:.72rem}}
+
+#position{font:.8rem ui-monospace,monospace;color:var(--ice);font-variant-numeric:tabular-nums}
+@media(max-width:520px){.transport fieldset{gap:5px;font-size:.9rem}.transport .primary{padding-inline:10px}}

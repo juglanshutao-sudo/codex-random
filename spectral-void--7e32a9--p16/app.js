@@ -3,10 +3,12 @@ const C=globalThis.SpectralVoid, $=id=>document.getElementById(id);
 const rate=16000, maxSamples=12*rate, fileCap=20*1024**2, projectCap=10*1024**2;
 const canvas=$('spectrum'),ctx=canvas.getContext('2d');
 let audio, source, spectrum, title, backdrop, active, cursor, stroke, history, mask, generation=0;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let playing=false, positionTimer;
 function announce(message,error=false) { $('status').textContent=message; $('status').toggleAttribute('data-error',error); }
 function replace(samples,name,newMask=new Map()) {
   stop();source=samples;title=name;spectrum=C.analysis(source);mask=newMask;history=[];stroke=null;cursor=null;
-  $('source').textContent=title;$('duration').textContent=(source.length/rate).toFixed(2)+' s';
+  $('source').textContent=title;renderPosition(0,false);$('duration').textContent=(source.length/rate).toFixed(2)+' s';
   $('ticks').replaceChildren(...Array.from({length:5},(_,i)=>{
     const label=document.createElement('span');label.textContent=(i*source.length/rate/4).toFixed(2)+' s';return label;
   }));
@@ -69,7 +71,7 @@ function finish() {
 }
 canvas.addEventListener('pointerdown',e=>{
   if(!e.isPrimary || e.button!==0) return;
-  stop();canvas.setPointerCapture(e.pointerId);stroke=new Map();cursor=point(e);stamp(cursor.f,cursor.b);draw();
+  stop(true);canvas.setPointerCapture(e.pointerId);stroke=new Map();cursor=point(e);stamp(cursor.f,cursor.b);draw();
 });
 canvas.addEventListener('pointermove',e=>{
   if(!e.isPrimary) return;
@@ -86,25 +88,39 @@ canvas.addEventListener('keydown',e=>{
   const moves={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,4],ArrowDown:[0,-4]};
   if(!moves[e.key] && e.key!=='Enter') return;
   e.preventDefault();cursor??={f:Math.floor(spectrum.frames.length/2),b:Math.floor(C.bins/2)};
-  if(e.key==='Enter'){stop();stroke=new Map();stamp(cursor.f,cursor.b);finish();return;}
+  if(e.key==='Enter'){stop(true);stroke=new Map();stamp(cursor.f,cursor.b);finish();return;}
   const [df,db]=moves[e.key];
   cursor={f:Math.max(0,Math.min(spectrum.frames.length-1,cursor.f+df)),b:Math.max(0,Math.min(C.bins-1,cursor.b+db))};draw();
 });
 $('brush').onchange=draw;
 $('undo').onclick=()=>{
-  stop();const changes=history.pop();if(!changes) return;
+  stop(true);const changes=history.pop();if(!changes) return;
   for(const [id,gain] of changes) {if(gain===1) mask.delete(id);else mask.set(id,gain);}
   draw();announce('Stroke undone.');
 };
-function stop() {
+function renderPosition(seconds,showLine) {
+  $('position').textContent=seconds.toFixed(2)+' s elapsed';
+  $('playhead').style.left=(100*seconds*rate/source.length)+'%';
+  $('playhead').hidden=!showLine;
+}
+function clearPositionTimer() {
+  cancelAnimationFrame(positionTimer);
+  clearTimeout(positionTimer);
+}
+function stop(report=false) {
+  const interrupted=playing;
   generation++;
+  playing=false;clearPositionTimer();
   if(active) {active.onended=null;active.stop();active.disconnect();active=null;}
   $('play').textContent='Play';
+  if(source) renderPosition(0,false);
+  if(report && interrupted) announce('Playback stopped.');
 }
 function edited() {return C.synthesize(spectrum,mask);}
-async function play() {
-  if(active){stop();announce('Playback stopped.');return;}
-  const expected=++generation;
+async function startPlayback() {
+  stop();
+  const expected=generation;
+  playing=true;$('play').textContent='Stop';
   try {
     audio??=new AudioContext();await audio.resume();
     if(expected!==generation) return;
@@ -113,12 +129,27 @@ async function play() {
     if(mode==='difference') data=Float32Array.from(source,(v,i)=>v-data[i]);
     const buffer=audio.createBuffer(1,data.length,rate);buffer.copyToChannel(data,0);
     const node=audio.createBufferSource();node.buffer=buffer;node.connect(audio.destination);
-    node.onended=()=>{if(active===node){node.disconnect();active=null;$('play').textContent='Play';}};
-    node.start();active=node;$('play').textContent='Stop';announce('Playing '+mode+'.');
-  } catch(e) {announce(e.message,true);}
+    const start=audio.currentTime;
+    node.onended=()=>{
+      if(active!==node || expected!==generation) return;
+      node.disconnect();active=null;playing=false;
+      clearPositionTimer();renderPosition(buffer.duration,false);
+      $('play').textContent='Play';
+      announce('Finished playing '+mode+'.');
+    };
+    node.start(start);active=node;announce('Playing '+mode+'.');
+    function updatePosition() {
+      if(active!==node || expected!==generation) return;
+      renderPosition(Math.min(buffer.duration,audio.currentTime-start),!reducedMotion.matches);
+      positionTimer=reducedMotion.matches?setTimeout(updatePosition,250):requestAnimationFrame(updatePosition);
+    }
+    updatePosition();
+  } catch(e) {
+    if(expected===generation) {stop();announce(e.message,true);}
+  }
 }
-$('play').onclick=play;
-document.querySelectorAll('input[name="mix"]').forEach(el=>el.onchange=()=>{if(active){stop();play();}});
+$('play').onclick=()=>{if(playing){stop();announce('Playback stopped.');}else startPlayback();};
+document.querySelectorAll('input[name="mix"]').forEach(el=>el.onchange=()=>{if(playing) startPlayback();});
 function download(data,type,name) {
   const url=URL.createObjectURL(new Blob([data],{type})), link=document.createElement('a');
   link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
