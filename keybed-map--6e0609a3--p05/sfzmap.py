@@ -153,6 +153,31 @@ def lex(path, n, line):
             yield (marker[2] or marker[3], tail)
 
 
+def source_lines(path, ancestors=()):
+    """Expand quoted includes at their declaration, preserving lexical scope."""
+    resolved = path.resolve()
+    if resolved in ancestors:
+        raise MapError(f"{path}: 循环引用 " + " → ".join(map(str, (*ancestors, resolved))))
+    if len(ancestors) >= 64:
+        raise MapError(f"{path}: include 嵌套最多 64 层")
+    try:
+        with path.open(encoding="utf-8-sig") as stream:
+            for line, raw in enumerate(stream, 1):
+                include = re.fullmatch(r'\s*#include\s+"([^"]+)"\s*(?://.*)?', raw.rstrip())
+                if include:
+                    child = Path(include[1])
+                    if child.is_absolute():
+                        raise MapError(f"{path}:{line}: include 需要相对路径")
+                    try:
+                        yield from source_lines(path.parent / child, (*ancestors, resolved))
+                    except MapError as exc:
+                        raise MapError(f"{path}:{line}: {exc}") from exc
+                else:
+                    yield path, line, raw
+    except OSError as exc:
+        raise MapError(f"{path}: {exc.strerror}") from exc
+
+
 def parse(path):
     path = Path(path)
     frames = [{} for _ in SCOPES]
@@ -165,35 +190,34 @@ def parse(path):
                 fields.update(frame)
             result.append(make_region(len(result) + 1, pending, fields))
 
-    with path.open(encoding="utf-8-sig") as stream:
-        for line, raw in enumerate(stream, 1):
-            for key, val in lex(str(path), line, raw):
-                if key is None:
-                    finish()
-                    pending = None
-                    if val == "control":
-                        active = val
-                        continue
-                    if val not in SCOPES:
-                        raise MapError(f"{path}:{line}: 未支持的标头 <{val}>")
+    for path, line, raw in source_lines(path):
+        for key, val in lex(str(path), line, raw):
+            if key is None:
+                finish()
+                pending = None
+                if val == "control":
                     active = val
-                    for idx in range(SCOPES.index(active), len(SCOPES)):
-                        frames[idx] = {}
-                    if active == "region":
-                        pending = str(path), line
                     continue
-                if active is None:
-                    raise MapError(f"{path}:{line}: {key} 之前需要标头")
-                if active == "control":
-                    if key != "default_path":
-                        raise MapError(f"{path}:{line}: 未支持的 control 操作码 {key}")
-                    continue
-                item = Entry(val, str(path), line, active, key)
-                fields = frames[SCOPES.index(active)]
-                if key == "key":
-                    fields.update(lokey=item, hikey=item, pitch_keycenter=item)
-                else:
-                    fields[key] = item
+                if val not in SCOPES:
+                    raise MapError(f"{path}:{line}: 未支持的标头 <{val}>")
+                active = val
+                for idx in range(SCOPES.index(active), len(SCOPES)):
+                    frames[idx] = {}
+                if active == "region":
+                    pending = str(path), line
+                continue
+            if active is None:
+                raise MapError(f"{path}:{line}: {key} 之前需要标头")
+            if active == "control":
+                if key != "default_path":
+                    raise MapError(f"{path}:{line}: 未支持的 control 操作码 {key}")
+                continue
+            item = Entry(val, str(path), line, active, key)
+            fields = frames[SCOPES.index(active)]
+            if key == "key":
+                fields.update(lokey=item, hikey=item, pitch_keycenter=item)
+            else:
+                fields[key] = item
     finish()
     if not result:
         raise MapError(f"{path}: 没有 region")

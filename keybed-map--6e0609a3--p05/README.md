@@ -41,8 +41,8 @@ CSV 每行是一个闭区间矩形。按照 `key_min,key_max,velocity_min,veloci
 - 支持单行多个标头或操作码、跨行连续操作码、带空格的未引号采样名、UTF-8 BOM 和 `//` 注释。`<control> default_path` 可解析，展示 SFZ 原文的采样名，不做磁盘文件匹配。
 - `lovel/hivel` 和通常的键区包含两个端点。`key=-1` 无可按的键。支持 attack、first、legato 和两个独立的声明类别 release/release_key，用 `--phrase first|legato` 给出乐句状态。release 查询的力度取之前按键的力度值。释放查询按操作码分类，不模拟踏板释放次序。
 - `--cc 1=64 --cc 64=127` 为普通 MIDI CC 设值，`loccN/hiccN` 使用闭区间。`--rand 0.5` 使用左闭右开阈值。`--strike N` 表示**假设**各区从相同起点数到第 N 次候选触发，不重建各区实际演奏历史。
-- 对音量、声像、音高及部分包络参数，只记录原值及来源。支持范围见 [字段清单](sfzmap.py)。其余区域字段一律保留为未判定条件，即使给足已知控制值，也不会提升成确定区。遇到未支持标头、预处理、缺采样、反向范围等会中止并给出位置。
-- 审计范围是单个 UTF-8 SFZ；不渲染音频，不读取宿主 MIDI 状态，不测量是否听得见。默认保留采样源名，即使文件缺失仍能检查映射。原始键和力度范围在 JSON 中可查。
+- 对音量、声像、音高及部分包络参数，只记录原值及来源。支持范围见 [字段清单](sfzmap.py)。其余区域字段一律保留为未判定条件，即使给足已知控制值，也不会提升成确定区。遇到未支持标头、其他预处理、缺采样、反向范围等会中止并给出位置。
+- 审计支持 UTF-8 SFZ 与相对路径引入的多文件映射；不渲染音频，不读取宿主 MIDI 状态，不测量是否听得见。默认保留采样源名，即使文件缺失仍能检查映射。原始键和力度范围在 JSON 中可查。
 
 ## 依据与对标
 
@@ -52,3 +52,7 @@ CSV 每行是一个闭区间矩形。按照 `key_min,key_max,velocity_min,veloci
 4. Salamander Grand Piano 的映射将自然和重调音色、释放与踏板声分离，并通过 include 组装。在线查看了公开映射与作者说明，作为多文件工作流参照。随项目交付的 Forge Bells 由本项目编写，无第三方音频或映射复用。[映射源文件](https://github.com/sfzinstruments/SalamanderGrandPiano/blob/master/Salamander%20Grand%20Piano%20V3.sfz) · [作者说明](https://github.com/sfzinstruments/SalamanderGrandPiano)
 
 [阶段与原始验证记录](STAGES.md)
+
+## 追溯多文件乐器
+
+从总谱运行 `python3 keybed.py probe examples/modular/bells.sfz C4 63`。输出分别定位总谱中的 key、分层文件中的 hivel 与嵌套文件中的 sample。改成力度 64 后，音符选择另一份分层文件。每行可放一个 `#include "相对路径"`，以当前声明文件为起点。引入前后的 SFZ 层级连续。循环、缺失文件和超过 64 层的嵌套会显示引入位置。仅载入可信本地映射，可引用上级目录。[多文件实测](evidence/v3-include.txt)

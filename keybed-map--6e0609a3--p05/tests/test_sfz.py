@@ -59,6 +59,23 @@ class Sfz(unittest.TestCase):
         unknown = self.read("<region> sample=x amp_velcurve_128=1 mystery=1")[0]
         self.assertEqual(set(unknown.unknown), {"amp_velcurve_128", "mystery"})
 
+    def test_nested_includes_inherit_and_return_scope(self):
+        with tempfile.TemporaryDirectory() as base:
+            root = Path(base)
+            (root / "parts").mkdir()
+            (root / "map.sfz").write_text('<global> key=61\n#include "parts/group.sfz"\n<region> sample=second')
+            (root / "parts/group.sfz").write_text('<group> lovel=90\n#include "region.sfz" // tail')
+            (root / "parts/region.sfz").write_text('<region> sample=first')
+            first, second = parse(root / "map.sfz")
+            self.assertEqual(first.velocities, (90, 127))
+            self.assertEqual(second.velocities, first.velocities)
+            self.assertEqual(second.keys, (61, 61))
+            self.assertEqual(Path(first.file), root / "parts/region.sfz")
+            self.assertEqual(Path(second.ops["lovel"].file), root / "parts/group.sfz")
+            (root / "parts/region.sfz").write_text('#include "../map.sfz"')
+            with self.assertRaisesRegex(MapError, "循环引用"):
+                parse(root / "map.sfz")
+
     def test_pitch_bounds(self):
         self.assertEqual([note(x) for x in ["C-1","Db4","C#4","G9"]], [0,61,61,127])
         with self.assertRaises(ValueError):
