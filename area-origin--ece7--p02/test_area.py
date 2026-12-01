@@ -62,6 +62,14 @@ class Suite(unittest.TestCase):
         self.assertGreater(len({r["returned_m2"] for r in rows
                                 if r["method"] == "world_plain"}), 1)
 
+    def test_global_overflow_still_returns_both_local_methods(self):
+        length = 2**460
+        ring = [(0, 0), (length, 0), (length, length), (0, length)]
+        rows = list(measure(ring, 2**512))
+        self.assertEqual([r["status"] for r in rows],
+                         ["determinant_overflow"] * 2 + ["ok"] * 2)
+        self.assertEqual([r["returned_m2"] for r in rows], [None, None, 2**920, 2**920])
+
     def test_custom_decimal_and_fraction_are_preserved(self):
         from study import parse_ring
         ring = parse_ring('[[0,0],[0.1,0],[0,"1/3"]]')

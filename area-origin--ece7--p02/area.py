@@ -37,30 +37,43 @@ def measure(points, offset):
     x0, y0 = floats[0]
     local = [(x - x0, y - y0) for x, y in floats]
     for origin, ring in (("world", floats), ("local", local)):
-        # Subtracting the chosen origin may itself round when signs differ.
-        local_exact = exact_fan([(Fraction(x), Fraction(y)) for x, y in ring])
-        terms = list(edge_terms(ring))
-        if not all(isfinite(term) for term in terms):
-            raise ValueError("浮点边行列式超出有限数范围")
-        rounded_edge_area = sum(map(Fraction, terms), Fraction()) / 2
+        # Keep outcomes independent: overflow of a determinant in global
+        # coordinates must not mask representable local-coordinate results.
+        finite_origin = all(isfinite(v) for point in ring for v in point)
+        local_exact = exact_fan([(Fraction(x), Fraction(y)) for x, y in ring]) if finite_origin else None
+        terms = list(edge_terms(ring)) if finite_origin else []
+        finite_edges = finite_origin and all(isfinite(term) for term in terms)
+        rounded_edge_area = sum(map(Fraction, terms), Fraction()) / 2 if finite_edges else None
         for summation, accumulate in (("plain", left_fold), ("fsum", fsum)):
-            twice_area = accumulate(terms)
-            value = twice_area * 0.5
-            if not isfinite(value):
-                raise ValueError("浮点边项、累加结果或面积超出有限数范围")
-            result = Fraction(value)
+            status = "ok"
+            twice_area = None
+            if not finite_origin:
+                status = "origin_overflow"
+            elif not finite_edges:
+                status = "determinant_overflow"
+            else:
+                try:
+                    raw = accumulate(terms)
+                    if isfinite(raw):
+                        twice_area = Fraction(raw)
+                    else:
+                        status = "summation_overflow"
+                except (ValueError, OverflowError):
+                    status = "summation_overflow"
+            result = Fraction(float(twice_area) * 0.5) if twice_area is not None else None
             yield {
                 "method": f"{origin}_{summation}",
+                "status": status,
                 "vertices": len(points),
                 "distinct_read": len(set(floats)),
                 "ideal_m2": ideal,
                 "represented_m2": represented,
                 "returned_m2": result,
                 "input_delta_m2": represented - ideal,
-                "origin_delta_m2": local_exact - represented,
-                "determinant_delta_m2": rounded_edge_area - local_exact,
-                "summation_delta_m2": Fraction(twice_area) / 2 - rounded_edge_area,
-                "halving_delta_m2": result - Fraction(twice_area) / 2,
-                "arithmetic_delta_m2": result - represented,
-                "total_delta_m2": result - ideal,
+                "origin_delta_m2": local_exact - represented if finite_origin else None,
+                "determinant_delta_m2": rounded_edge_area - local_exact if finite_edges else None,
+                "summation_delta_m2": twice_area / 2 - rounded_edge_area if twice_area is not None else None,
+                "halving_delta_m2": result - twice_area / 2 if result is not None else None,
+                "arithmetic_delta_m2": result - represented if result is not None else None,
+                "total_delta_m2": result - ideal if result is not None else None,
             }
