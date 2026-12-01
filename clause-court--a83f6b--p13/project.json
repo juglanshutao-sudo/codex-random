@@ -11,9 +11,15 @@
   "path": "clause-court--a83f6b--p13",
   "owner": "/root/p13",
   "exploratory": false,
-  "status": "已登记",
+  "status": "V1 独立审查中",
   "acceptance": "pending",
   "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
   "claim_event": "72d5af11-2b3d-40da-a46a-9b542ff3fbd8",
-  "versions": {}
+  "versions": {
+    "v1": "db1332abc6f8321b32ae097d1401a4d5b6a62a9c"
+  },
+  "version": "db1332abc6f8321b32ae097d1401a4d5b6a62a9c",
+  "demo": "examples/chain.json",
+  "source": "README.md",
+  "run": "python3 court.py verify examples/chain.cnf examples/chain.json"
 }
