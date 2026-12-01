@@ -9,6 +9,7 @@ from pathlib import Path
 import mpmath as mp
 
 from stencil import apply_weights, weights
+from controls import polynomial_controls, noise_control, write_csv
 
 
 CASES = {"exp": (math.exp, mp.exp, mp.exp),
@@ -36,8 +37,10 @@ def rows():
             for name, (fn, fn_mp, derivative) in CASES.items():
                 for method in ("quadratic", "chord"):
                     row = dict(function=name, method=method, left=a, right=b, j=j, h=h,
-                               x0=nodes[0], x1=nodes[1], x2=nodes[2])
-                    if len(set(nodes)) != 3:
+                               x0=nodes[0], x1=nodes[1], x2=nodes[2],
+                               distinct_nodes=len(set(nodes)))
+                    if ((method == "quadratic" and row["distinct_nodes"] < 3)
+                        or (method == "chord" and nodes[0] == nodes[2])):
                         yield dict(row, status="collapsed")
                         continue
                     if method == "quadratic":
@@ -72,6 +75,8 @@ def run(out):
         writer = csv.DictWriter(f, fieldnames=list(data[0]))
         writer.writeheader()
         writer.writerows(data)
+    write_csv(out / "curvature-control.csv", polynomial_controls())
+    write_csv(out / "noise-witness.csv", noise_control(data, Fraction(1, 2**30)))
     primary = [r for r in data if (r["left"], r["right"]) == (1,2) and 4 <= r["j"] <= 8]
     fit = {}
     for name in CASES:

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-7c41e938-P02",
+  "batch_id": "20261201-7c41e938",
+  "slot": "P02",
+  "name": "导数刻尺 · Skew Stencil",
+  "category": "F",
+  "project_path": "skew-stencil--7c41--p02",
+  "owner": "/root/p02",
+  "purpose": "检验偏斜测点下局部导数估计的收敛区间与噪声放大",
+  "core_mechanism": "实际二进制坐标上的精确插值权重、误差分解与构造性扰动见证",
+  "inputs_outputs": "函数或离散读数与测点到权重、导数及反例数据",
+  "keywords": ["finite differences", "roundoff", "noise amplification"],
+  "version": "V3",
+  "status": "in_review",
+  "entry": "README.md",
+  "evidence": ["evidence/trials.csv", "evidence/noise-witness.csv", "evidence/curvature-control.csv", "evidence/summary.json", "evidence/tests.txt"],
+  "exploration": true,
+  "demand_driven": false
+}

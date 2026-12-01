@@ -1,7 +1,7 @@
 """Stencil Ledger CLI."""
 import argparse
 import json
-import sys
+import re
 
 from stencil import inspect
 
@@ -10,6 +10,10 @@ def main():
     p = argparse.ArgumentParser(description="First-derivative estimates for nonuniform samples")
     cmds = p.add_subparsers(dest="command", required=True)
     sample = cmds.add_parser("inspect", help="inspect a single measured stencil")
+    # argparse's default option detector recognizes -0.2 but treats -2e-3 as a flag.
+    sample._negative_number_matcher = re.compile(
+        r"^-(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?$"
+    )
     sample.add_argument("--target", type=float, required=True)
     for name in ("nodes","values"):
         sample.add_argument("--"+name, nargs="+", type=float, required=True)

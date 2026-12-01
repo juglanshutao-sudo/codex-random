@@ -27,10 +27,18 @@ def apply_weights(coefficients, values):
     if len(coefficients) != len(values) or not all(map(isfinite, values)):
         raise ValueError("one finite value is required for each node")
     anchor = values[len(values) // 2]
-    result = fsum(float(w) * (v - anchor) for w, v in zip(coefficients, values))
-    if not isfinite(result):
-        raise ValueError("the floating-point result exceeds representable range")
-    return result
+    try:
+        result = fsum(float(w) * (v - anchor) for w, v in zip(coefficients, values))
+        if isfinite(result):
+            return result
+    except (ArithmeticError, ValueError):
+        pass
+    # Overflow in centering or individual terms can cancel in the exact sum.
+    exact = sum(w * Fraction(v) for w, v in zip(coefficients, values))
+    try:
+        return float(exact)
+    except OverflowError as exc:
+        raise ValueError("the derivative exceeds binary64 range") from exc
 
 
 def inspect(nodes, target, values, epsilon):

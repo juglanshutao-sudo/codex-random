@@ -1,4 +1,7 @@
 import math
+import subprocess
+import sys
+import json
 import unittest
 from fractions import Fraction as F
 
@@ -29,6 +32,18 @@ class StencilTests(unittest.TestCase):
     def test_constant_and_quadratic(self):
         self.assertEqual(inspect([-1,0,2],0,[5,5,5],0)["estimate"],0)
         self.assertLess(abs(inspect([-1,0,2],0,[1,0,4],0)["estimate"]),1e-14)
+
+    def test_decimal_exponent_on_command_line(self):
+        process = subprocess.run(
+            [sys.executable, "skew.py", "inspect", "--nodes", "-1", "0", "1",
+             "--target", "0", "--values", "-2e-3", "0", "2e-3"],
+            text=True, capture_output=True, check=True)
+        self.assertEqual(json.loads(process.stdout)["estimate"], 0.002)
+
+    def test_intermediate_overflow(self):
+        self.assertEqual(inspect([-1,0,1],0,[1e308,-1e308,1e308],0)["estimate"],0)
+        with self.assertRaisesRegex(ValueError, "exceeds binary64"):
+            inspect([0, 0.25], 0, [-1e308, 1e308], 0)
 
     def test_failures(self):
         for eps in (-1,float("nan")):
