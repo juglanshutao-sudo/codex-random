@@ -56,3 +56,7 @@ probe.py 和 check_pandoc.py 需要 Pandoc，实测 3.1.11.1；CLI 与回归使�
 [立项、三项参照及工作流依据](docs/design.md) · [迭代记录](docs/iterations.md) · [V0 原始探查](evidence/v0.txt) · [段落列表](evidence/list.txt) · [来源检视](evidence/inspect.txt) · [双稿 JSON](evidence/compare.json) · [回归记录](evidence/v1-tests.txt) · [第三方生成稿实际检查](evidence/pandoc-workflow.txt) · [V2 评审反例复验](evidence/v2-after.txt) · [V3 运行记录](evidence/v3-tests.txt) · [V3 制表位差分](evidence/v3-tab-diff.txt)
 
 本目录程序、构造的 XML 与巡测故事均为原创，按 [MIT 许可](LICENSE) 发布。运行时只用 Python 标准库。参考文档以链接记录，Pandoc 与其自带模板仅用于本地验证，不随包分发。
+
+## 独立验收
+
+复验源码为 `5b62d4e42b4a`，项目树为 `7c8917a1ce02`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P07/)。

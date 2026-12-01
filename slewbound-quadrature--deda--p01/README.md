@@ -48,3 +48,7 @@ python -B verify_plan.py > planning-replay.csv
 ```
 
 第二条命令使用实验依赖 SciPy，重放 212 种条件下的独立优化。各候选点的保证收益、不可满足的预算和“最宽缺口优先”的反例见[补测推导与实验](docs/planning.md)。
+
+## 独立验收
+
+复验源码为 `2790c69df309`，项目树为 `5a9e4fbe0aec`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P01/)。

@@ -9,7 +9,7 @@
   "mechanism": "有限词库裁判、终词剪枝、部分记忆词典树策略与确定性收据回放",
   "entry": "parlor.py",
   "run": "python3 parlor.py --seed 426",
-  "demo": "python3 parlor.py --replay examples/evening.json",
+  "demo": "evidence/lesson.png",
   "verification": [
     "python3 test_parlor.py",
     "python3 probe.py",
@@ -21,5 +21,12 @@
     "evidence/lesson.png",
     "evidence/lesson-narrow.png"
   ],
-  "status": "V3-ready-for-independent-recheck"
+  "status": "已通过独立复验",
+  "purpose": "以有限词典展开可重玩的接字博弈",
+  "core_mechanism": "有限词库裁判、终词剪枝、部分记忆词典树策略与确定性收据回放",
+  "demo_command": "python3 parlor.py --replay examples/evening.json",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P10/",
+  "verified_code_commit": "56b6dd6cc448195286986fd59b13ce77dfb8607c",
+  "verified_tree": "c366b2e7b7da6fbaeec99d65cb58b43e2225e399"
 }

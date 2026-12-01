@@ -55,3 +55,7 @@ python3 parlor.py --replay examples/evening.json
 - [V0 的全部可达分叉](evidence/v0-tree.json) 与 [立项、参照及差距](docs/design.md)。
 - [四轮实际对局记录](evidence/evening-replay.txt)、[可携收据](examples/evening.json)、[37 列实机终端截图](evidence/pocket.png)、[规则校验](evidence/checks.txt) 、[两本词树逐边验证与重载记录](evidence/v3-validation.txt) 与 [迭代记录](docs/iterations.md)。
 - 游戏代码、词库选择编排、文稿和本项目截图采用 [MIT 许可](LICENSE)。玩法参考 WordWrangle、Peter Theobald 和 Byrdseed 的公开说明，链接及实际查阅范围见立项文档。标准库外的工具仅用于截图，没有随成品分发。
+
+## 独立验收
+
+复验源码为 `56b6dd6cc448`，项目树为 `c366b2e7b7da`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P10/)。

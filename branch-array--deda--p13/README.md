@@ -62,3 +62,7 @@ python3 -B demo.py
 ```
 
 [立项假设与三份实际查阅的参照](docs/design.md) · [实验原始数据](evidence/v0.jsonl) · [逐命令演示记录](evidence/demo.jsonl) · [V3 测试输出](evidence/v3-tests.txt) · [版本差异对照](evidence/v3-diff.jsonl) · [只读批查询对照](evidence/v3-reopen.jsonl) · [轮次记录](docs/rounds.md)。样例、源码、日志均为原创。本项目采用 [MIT 许可证](LICENSE)。
+
+## 独立验收
+
+复验源码为 `c6e7f0752eb6`，项目树为 `0b80b081bca3`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P13/)。

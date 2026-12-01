@@ -8,14 +8,30 @@
         "stage": "V1",
         "commit": "bca22cd49d17c11ac9da0f1b8fe5354dbeb9eee3",
         "project_tree": "95bbe99672d86b2d1fc66d5aab94d573cce5d5c3"
+      },
+      {
+        "stage": "V3",
+        "commit": "2790c69df309f65b785bc266121755d516ed47ce",
+        "project_tree": "5a9e4fbe0aecfc5bb502af7565d2fa09c7bba09b"
       }
     ],
     "review_evidence": [
+      "reviews/P01/final-methods.md",
+      "reviews/P01/final-repro.md",
+      "reviews/P01/final-sources.md",
       "reviews/P01/methods.md",
       "reviews/P01/repro.md",
       "reviews/P01/sources.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "2790c69df309f65b785bc266121755d516ed47ce",
+      "verified_project_tree": "5a9e4fbe0aecfc5bb502af7565d2fa09c7bba09b",
+      "decision_reports": [
+        "final-methods.md",
+        "final-sources.md",
+        "final-repro.md"
+      ]
+    }
   },
   "P02": {
     "project_id": "20261201-deda2bae-P02",
@@ -34,11 +50,22 @@
       }
     ],
     "review_evidence": [
+      "reviews/P02/final-methods.md",
+      "reviews/P02/final-repro.md",
+      "reviews/P02/final-sources.md",
       "reviews/P02/methods.md",
       "reviews/P02/repro.md",
       "reviews/P02/sources.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "947511109cf39c7cd95158fb4f8197a02d410587",
+      "verified_project_tree": "4080e95193e0f5ee53051a4d38e9d9a74342d03c",
+      "decision_reports": [
+        "final-methods.md",
+        "final-sources.md",
+        "final-repro.md"
+      ]
+    }
   },
   "P03": {
     "project_id": "20261201-deda2bae-P03",
@@ -62,11 +89,22 @@
       }
     ],
     "review_evidence": [
+      "reviews/P03/final-methods.md",
+      "reviews/P03/final-repro.md",
+      "reviews/P03/final-sources.md",
       "reviews/P03/methods.md",
       "reviews/P03/repro.md",
       "reviews/P03/sources.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "78e55c17e387478303d97ecc6b2e18792e587339",
+      "verified_project_tree": "a1f9a50e1e2ba0a291eef3d0868ea1a301b1a161",
+      "decision_reports": [
+        "final-methods.md",
+        "final-sources.md",
+        "final-repro.md"
+      ]
+    }
   },
   "P04": {
     "project_id": "20261201-deda2bae-P04",
@@ -85,11 +123,22 @@
       }
     ],
     "review_evidence": [
+      "reviews/P04/final-methods.md",
+      "reviews/P04/final-repro.md",
+      "reviews/P04/final-sources.md",
       "reviews/P04/methods.md",
       "reviews/P04/repro.md",
       "reviews/P04/sources.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "54feda50fd6062c8706c337e0859d36c693d90c4",
+      "verified_project_tree": "eab216f155c5cfefe186c0417c10a13839ef10b1",
+      "decision_reports": [
+        "final-methods.md",
+        "final-sources.md",
+        "final-repro.md"
+      ]
+    }
   },
   "P05": {
     "project_id": "20261201-deda2bae-P05",
@@ -108,9 +157,16 @@
       }
     ],
     "review_evidence": [
+      "reviews/P05/final.md",
       "reviews/P05/product.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "66d47896410d322ea7a57b52fdfa0e8aec74ce55",
+      "verified_project_tree": "6767398e1cb807464cd40448b599ab751877cb04",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   },
   "P06": {
     "project_id": "20261201-deda2bae-P06",
@@ -121,12 +177,24 @@
         "stage": "V1",
         "commit": "30a95168b7d5896f34635206f2c70477640a4b77",
         "project_tree": "508f6c56d592304e8699fd47c4d5e7c4c21bb1eb"
+      },
+      {
+        "stage": "V3",
+        "commit": "a96aa8e751845b4e1f8502071f4b5171b4d1b4b0",
+        "project_tree": "d4ed837147730aa3f7f265994dbd54415f88f83b"
       }
     ],
     "review_evidence": [
+      "reviews/P06/final.md",
       "reviews/P06/product.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "a96aa8e751845b4e1f8502071f4b5171b4d1b4b0",
+      "verified_project_tree": "d4ed837147730aa3f7f265994dbd54415f88f83b",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   },
   "P07": {
     "project_id": "20261201-deda2bae-P07",
@@ -137,12 +205,29 @@
         "stage": "V1",
         "commit": "55c8e4adfbfb8352b5f230dff97cefd574aca023",
         "project_tree": "bd7034c78194352168854018df812d8cda40bd36"
+      },
+      {
+        "stage": "V2",
+        "commit": "cc7f8f2273eefcd6a865173a9aaf057ddee32db3",
+        "project_tree": "fa7fb8506e17733f5b0742f907061b3706198608"
+      },
+      {
+        "stage": "V3",
+        "commit": "5b62d4e42b4ac1e68893b92e73cf176d389557c1",
+        "project_tree": "7c8917a1ce02d0a83eb0914fbe7e27b08f4a1582"
       }
     ],
     "review_evidence": [
+      "reviews/P07/final.md",
       "reviews/P07/product.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "5b62d4e42b4ac1e68893b92e73cf176d389557c1",
+      "verified_project_tree": "7c8917a1ce02d0a83eb0914fbe7e27b08f4a1582",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   },
   "P08": {
     "project_id": "20261201-deda2bae-P08",
@@ -153,12 +238,24 @@
         "stage": "V1",
         "commit": "80a30c96339a04b9450b4370d83eb8a0c2c1ee07",
         "project_tree": "b477e381800164cb0c0ab878d8d1403e338ea30b"
+      },
+      {
+        "stage": "V3",
+        "commit": "2da0051153d2259485b5e746f83d43818e7a0cce",
+        "project_tree": "4a5b23b860c8ffe49315d58b38359e006348070a"
       }
     ],
     "review_evidence": [
+      "reviews/P08/final.md",
       "reviews/P08/product.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "2da0051153d2259485b5e746f83d43818e7a0cce",
+      "verified_project_tree": "4a5b23b860c8ffe49315d58b38359e006348070a",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   },
   "P09": {
     "project_id": "20261201-deda2bae-P09",
@@ -169,13 +266,25 @@
         "stage": "V1",
         "commit": "778cb10ee3fd7aead532b04d8657fac7d8f039a2",
         "project_tree": "f5404d5000708041a0b7d4cf1fda250d42c48453"
+      },
+      {
+        "stage": "V3",
+        "commit": "8ae04934a0bc08a191bac07d8055df1d7a9cc96f",
+        "project_tree": "029c58fb4d5b3d97aa45c4a64db9e7980cd02c19"
       }
     ],
     "review_evidence": [
+      "reviews/P09/final.md",
       "reviews/P09/product.md",
       "reviews/P09/visual.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "8ae04934a0bc08a191bac07d8055df1d7a9cc96f",
+      "verified_project_tree": "029c58fb4d5b3d97aa45c4a64db9e7980cd02c19",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   },
   "P10": {
     "project_id": "20261201-deda2bae-P10",
@@ -186,12 +295,30 @@
         "stage": "V1",
         "commit": "dd7fd502a6d5d2ff0e555eae71d499cc428ffad8",
         "project_tree": "437c516ab653b9fd664ccf18f90938d2f70d32f2"
+      },
+      {
+        "stage": "V2",
+        "commit": "8476bba2805371c26d4f9e82cf3f4c4a8fa7f3d3",
+        "project_tree": "0b1ccea5a193000ccc2c75c07add9c25dc81f398"
+      },
+      {
+        "stage": "V3",
+        "commit": "56b6dd6cc448195286986fd59b13ce77dfb8607c",
+        "project_tree": "c366b2e7b7da6fbaeec99d65cb58b43e2225e399"
       }
     ],
     "review_evidence": [
+      "reviews/P10/final.md",
+      "reviews/P10/product.md",
       "reviews/P10/visual.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "56b6dd6cc448195286986fd59b13ce77dfb8607c",
+      "verified_project_tree": "c366b2e7b7da6fbaeec99d65cb58b43e2225e399",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   },
   "P11": {
     "project_id": "20261201-deda2bae-P11",
@@ -202,9 +329,21 @@
         "stage": "V1",
         "commit": "ce31087e812ff8116ff3cd7feef9f1ad199df930",
         "project_tree": "9aad5557430eb6f207e27f88b82a42d063f56330"
+      },
+      {
+        "stage": "V2",
+        "commit": "dfa89d476d49e1fb6cf9edc191ebcd68c10c3a92",
+        "project_tree": "e3017252cc186898f6942860b14a34f7ce8e43fd"
+      },
+      {
+        "stage": "V3",
+        "commit": "8d4f25592a19b2b9db3546e697d42156ff6dd2b1",
+        "project_tree": "c05768cfc5771a4d2730580183fe5df82af2b817"
       }
     ],
-    "review_evidence": [],
+    "review_evidence": [
+      "reviews/P11/product.md"
+    ],
     "acceptance": null
   },
   "P12": {
@@ -216,9 +355,15 @@
         "stage": "V1",
         "commit": "fd6820d91ae73c5e45a9fc500359567ad5bc0896",
         "project_tree": "1fe3e178f24be24c63b544e5bd4bb09e19f54ed5"
+      },
+      {
+        "stage": "V3",
+        "commit": "c05508111d79e9e732622cfdc8aa965e6349dd93",
+        "project_tree": "d07800a0c9c388bf1b869229f5cc6017e03bcc3d"
       }
     ],
     "review_evidence": [
+      "reviews/P12/product.md",
       "reviews/P12/visual.md"
     ],
     "acceptance": null
@@ -232,12 +377,29 @@
         "stage": "V1",
         "commit": "bac4d2b7b655c1780925a8fc6e13d889d5220cb8",
         "project_tree": "9623a495954a532180e184b3de6716139e4942c2"
+      },
+      {
+        "stage": "V2",
+        "commit": "cdd724192ec2d86ce5a7d816b6b5e35751179fa8",
+        "project_tree": "739611c0b87b8dbe2f6592d3b9dc47621041f94e"
+      },
+      {
+        "stage": "V3",
+        "commit": "c6e7f0752eb6f696195dc4a3685cd67c30d25716",
+        "project_tree": "0b80b081bca3986bc12bd99b862a1c185bb745c0"
       }
     ],
     "review_evidence": [
+      "reviews/P13/final.md",
       "reviews/P13/product.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "c6e7f0752eb6f696195dc4a3685cd67c30d25716",
+      "verified_project_tree": "0b80b081bca3986bc12bd99b862a1c185bb745c0",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   },
   "P14": {
     "project_id": "20261201-deda2bae-P14",
@@ -248,12 +410,24 @@
         "stage": "V1",
         "commit": "f3dffd6cc51bc5d611ed09577fcb0ef300025fb1",
         "project_tree": "a9dbee43c18880b4e82cc917c3c9a028624044df"
+      },
+      {
+        "stage": "V3",
+        "commit": "e8d36f2f9b4fbc3c60b1bff8b1b6a3de65f9abb7",
+        "project_tree": "d7fd893870bae402a2f3e49d82c8450afecc2728"
       }
     ],
     "review_evidence": [
+      "reviews/P14/final.md",
       "reviews/P14/product.md"
     ],
-    "acceptance": null
+    "acceptance": {
+      "verified_code_commit": "e8d36f2f9b4fbc3c60b1bff8b1b6a3de65f9abb7",
+      "verified_project_tree": "d7fd893870bae402a2f3e49d82c8450afecc2728",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   },
   "P15": {
     "project_id": "20261201-deda2bae-P15",
@@ -264,9 +438,20 @@
         "stage": "V1",
         "commit": "8113e6167c809dba848605f67b36c4e07bab119a",
         "project_tree": "993b0f7f1c6f134b5fce8434914cc40da4d27d09"
+      },
+      {
+        "stage": "V2",
+        "commit": "e81ece10934ec983b40430b41887e22ae7d2ab05",
+        "project_tree": "fb9eda55f7f37b3fb08e267b58e4034a381181ac"
+      },
+      {
+        "stage": "V3",
+        "commit": "1c1fabad6039cbff783c24d2c5d656dd261a5fb4",
+        "project_tree": "14e6615161f9e20d0157f69411f507dbc639c4b0"
       }
     ],
     "review_evidence": [
+      "reviews/P15/product.md",
       "reviews/P15/visual.md"
     ],
     "acceptance": null
@@ -280,9 +465,23 @@
         "stage": "V1",
         "commit": "c35a2ef4c14cc5fcc3e02192b52296652d30336e",
         "project_tree": "0bd920732b87e02de244bf92d1655f344a2d68e5"
+      },
+      {
+        "stage": "V3",
+        "commit": "a8e66a99d5364151070d20038b0e9c86c8776183",
+        "project_tree": "7b1995488f52c7e84570546335bd4492f6984347"
       }
     ],
-    "review_evidence": [],
-    "acceptance": null
+    "review_evidence": [
+      "reviews/P16/final.md",
+      "reviews/P16/product.md"
+    ],
+    "acceptance": {
+      "verified_code_commit": "a8e66a99d5364151070d20038b0e9c86c8776183",
+      "verified_project_tree": "7b1995488f52c7e84570546335bd4492f6984347",
+      "decision_reports": [
+        "final.md"
+      ]
+    }
   }
 }

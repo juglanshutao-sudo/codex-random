@@ -20,6 +20,12 @@
     "evidence/jacobian.json",
     "evidence/v3.txt"
   ],
-  "status": "v3_frozen_candidate_pending_independent_recheck",
-  "jacobian_demo": "python -B run.py examples/contrasting-rows.json --jacobian"
+  "status": "已通过独立复验",
+  "jacobian_demo": "python -B run.py examples/contrasting-rows.json --jacobian",
+  "project_id": "20261201-deda2bae-P14",
+  "purpose": "程序语言学习者核对共享表达式的导数",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P14/",
+  "verified_code_commit": "e8d36f2f9b4fbc3c60b1bff8b1b6a3de65f9abb7",
+  "verified_tree": "d7fd893870bae402a2f3e49d82c8450afecc2728"
 }

@@ -55,3 +55,7 @@ with np.load("my-demo/orders/32x32-grid-shuffled-11.npz") as f:
 [登记假设、参照阅读及验收阈值](docs/preregistered.md) · [轮次记录](docs/iterations.md) · [原始结构与准备耗时](evidence/full/metrics.csv) · [运行版本及参数](evidence/full/run.json) · [边界校验](evidence/check.txt) · [错误输入](evidence/invalid.txt)
 
 合成网格、星图、测量代码和本次输出均为本项目自行生成。SciPy 和 NumPy 是 BSD-3-Clause 运行依赖，安装版本见 requirements.txt。本项目引用的 NetworkX 和 Boost 为算法和置换方向核对资料，未复制其实现或数据。
+
+## 独立验收
+
+复验源码为 `78e55c17e387`，项目树为 `a1f9a50e1e2b`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P03/)。

@@ -68,3 +68,7 @@ python recovery.py replay-recovery
 | [版本记录](docs/iterations.md) | V0 至 V3 的目标、外审意见与实测结果 |
 
 源码、需求生成程序、实验数据与图均为本项目原创，采用 [MIT 许可](LICENSE)。参照链接指向原站，仅引用机制与方法。重绘图表可选装 Matplotlib 3.10.8 后运行 `python figure.py`。打印图表和查看原始数据无需安装绘图包。
+
+## 独立验收
+
+复验源码为 `54feda50fd60`，项目树为 `eab216f155c5`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P04/)。

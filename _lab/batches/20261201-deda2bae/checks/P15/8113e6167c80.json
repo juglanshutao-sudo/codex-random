@@ -1,0 +1,16 @@
+{
+  "slot": "P15",
+  "stage": "V1",
+  "commit": "8113e6167c809dba848605f67b36c4e07bab119a",
+  "tree": "993b0f7f1c6f134b5fce8434914cc40da4d27d09",
+  "executor": "/root",
+  "working_directory": "exposure-ledger--deda--p15",
+  "command": [
+    "python",
+    "-B",
+    "checks/replay.py"
+  ],
+  "exit_code": 0,
+  "output": "32 格 · 12 fps · 8/3 秒 · 4 层 · 17 张画稿\n32 decoded frames match RGBA sequence and ledger; fcTL delays all 1/12; loop = infinite\ntwo independent CLI runs produced identical preview bytes\nreopened shortened light cue; changed pixels on frames [5, 6]\nmissing cel reported frame and layer; failed render left no partial output; existing output protected\nsource-over, clear and hold after clear RGBA: [(73, 33, 134, 192), (0, 20, 200, 128), (0, 0, 0, 0), (0, 0, 0, 0)]\nPASS\n",
+  "timestamp_utc": "2026-12-01T18:51:25.203264+00:00"
+}

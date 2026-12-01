@@ -9,7 +9,7 @@
   "core_mechanism": "按球架与补球资格验证，用每格后续实际投球结算红利，按格号回算更正",
   "entry": "ledger.py",
   "run": "python3 ledger.py show examples/usbc-150.json",
-  "demo": "sh examples/demo.sh",
+  "demo": "evidence/demo.txt",
   "verification": [
     "python3 -m unittest discover -s tests -v",
     "evidence/v0.txt",
@@ -19,6 +19,12 @@
     "evidence/v3-tests.txt",
     "evidence/v2-v3-demo.txt"
   ],
-  "status": "V3 awaiting independent re-verification",
-  "review_demo": "sh examples/review.sh"
+  "status": "已通过独立复验",
+  "review_demo": "sh examples/review.sh",
+  "purpose": "保龄球记分员核算未完赛与终局积分",
+  "demo_command": "sh examples/demo.sh",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-deda2bae/reviews/P06/",
+  "verified_code_commit": "a96aa8e751845b4e1f8502071f4b5171b4d1b4b0",
+  "verified_tree": "d4ed837147730aa3f7f265994dbd54415f88f83b"
 }

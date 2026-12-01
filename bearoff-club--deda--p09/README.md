@@ -19,3 +19,7 @@
 - `node tests/strategy.mjs`：83 个三子以内的局面 × 36 种骰子。原启发式在 394 个选择上比期望最小值差，精确策略为 0 个。[原始结果](evidence/strategy.json) · [实机精确提示](evidence/exact-hint.png)。
 - [桌面](evidence/desktop.png) · [触屏](evidence/mobile.png) · [回放](evidence/replay.png) · [一整场真实样例，含逐步局面](evidence/sample-game.json)。
 - [设计与三份参照](docs/design.md) · [迭代记录](docs/iterations.md)。代码、界面与证据由本项目原创；外部文献仅用于核对规则和策略，未使用其图片、代码或数据。无打包第三方库或字体。
+
+## 独立验收
+
+复验源码为 `8ae04934a0bc`，项目树为 `029c58fb4d5b`。独立评审的运行条件、原始发现及关闭依据见[评审档案](../_lab/batches/20261201-deda2bae/reviews/P09/)。
