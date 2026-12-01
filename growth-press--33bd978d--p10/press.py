@@ -5,8 +5,6 @@ import json
 import math
 import os
 from pathlib import Path
-import re
-import sys
 import tempfile
 from xml.sax.saxutils import escape
 
@@ -62,21 +60,50 @@ def smooth_path(xy):
     return " ".join(result)+" Z"
 
 
-def geometry(frames, t, ink, accent):
+def geometry(frames, t):
     steps = history(t)
-    paths = []
+    layers = {"key": [], "edge": []}
     for i, s in enumerate(steps):
         last = s == t
-        color = accent if last else ink
         width = .59 if last else .13 + .14*(i/len(steps))
-        paths.append(f'<path data-step="{s}" d="{smooth_path(frames[s])}" stroke="{color}" stroke-width="{width:.3f}"/>')
-    return '<g fill="none" stroke-linejoin="round">'+''.join(paths)+'</g>'
+        layer = "edge" if last else "key"
+        layers[layer].append(f'<path data-step="{s}" d="{smooth_path(frames[s])}" stroke-width="{width:.3f}"/>')
+    return {key: "".join(paths) for key, paths in layers.items()}
+
+
+def paint(curves, ink):
+    return f'<g fill="none" stroke="{ink}" stroke-linejoin="round">{curves}</g>'
+
+
+ART_TRANSFORM = "translate(296,379) scale(2.45)"
+
+
+def film(curves, title, ink):
+    # All films share physical page size, art transformation and three register targets.
+    marks = []
+    for x, y in ((24,24), (568,24), (24,816)):
+        marks.append(f'<g transform="translate({x},{y})"><circle r="4"/>'
+                     '<path d="M-8 0H8 M0 -8V8"/></g>')
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="210mm" '
+            'viewBox="0 0 592 840" role="img"><title>'+escape(title)+'</title>'
+            f'<desc>Spot ink {ink}; positive film on transparent stock.</desc>'
+            '<g id="register" stroke="#000" fill="none" stroke-width=".8">'
+            +''.join(marks)+f'</g><g id="image" transform="{ART_TRANSFORM}">'
+            +paint(curves,"#000")+'</g></svg>\n')
 
 
 def label(x, y, s, size=11, anchor="start", serif=False, spacing=0):
     family = "DejaVu Serif,serif" if serif else "DejaVu Sans Mono,monospace"
     return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" '
             f'text-anchor="{anchor}" letter-spacing="{spacing}">{escape(str(s))}</text>')
+
+
+def title_size(title, maximum, available):
+    # Use conservative advances so a long run of wide glyphs fits even in
+    # renderers without SVG textLength support. The printed title keeps its aspect.
+    em_width = sum(1.45 if c in "WMwm@%&" or not c.isascii() else .95
+                   for c in title)
+    return min(maximum, available / em_width)
 
 
 def document(w, h, content, title, stock, ink):
@@ -86,10 +113,10 @@ def document(w, h, content, title, stock, ink):
             + ''.join(content) + '</g></svg>\n')
 
 
-def header(w, cfg):
+def header(w, cfg, ink):
     return [label(36,45, "G R O W T H   P R E S S", 11),
             label(w-36,45,f'SEED  {cfg["seed"]:08d}',11,anchor="end"),
-            f'<path d="M36 60 H{w-36}" stroke="currentColor" stroke-width="1" />']
+            f'<path d="M36 60 H{w-36}" stroke="{ink}" stroke-width="1" />']
 
 
 def render(cfg):
@@ -99,22 +126,26 @@ def render(cfg):
     frames = evolution(Settings(**{k:cfg[k] for k in ("seed","reach","rate","mold")}), samples)
     result, series = {}, []
     for i, t in enumerate(times, 1):
-        geo = geometry(frames,t,ink,accent)
+        layers = geometry(frames,t)
+        geo = paint(layers["key"],ink) + paint(layers["edge"],accent)
+        for layer, color in (("key",ink), ("edge",accent)):
+            result[f"film-{i:02d}-{layer}.svg"] = film(
+                layers[layer], f'{cfg["title"]} / {i:02d} / {layer}', color)
         series.append(geo)
         caption = f'{i:02d} / {len(times):02d}     STEP {t:03d}'
         # Keep every plate on the same scale and origin for direct time comparison.
-        body = header(592, cfg)
+        body = header(592, cfg, ink)
         body.extend([label(36,95,"IMPRESSION "+caption,11,spacing=.5),
-                     f'<g transform="translate(296,379) scale(2.45)">{geo}</g>',
+                     f'<g transform="{ART_TRANSFORM}">{geo}</g>',
                      f'<path d="M36 686 H556" stroke="{ink}"/>',
-                     label(36,752,cfg["title"],min(52,820/len(cfg["title"])),serif=True),
+                     label(36,752,cfg["title"],title_size(cfg["title"],52,520),serif=True),
                      label(36,800,f'{cfg["mold"].upper()}  /  {cfg["ink"].upper()}'),
                      label(556,800,f'{len(frames[t])} NODES',anchor="end")])
         result[f"plate-{i:02d}.svg"] = document(592,840,body,cfg["title"],stock,ink)
     # Landscape proof in a continuous single strip, up to six moments.
     w, h = 360*len(times)+60, 510
-    proof = header(w,cfg)
-    proof.append(label(36,128,cfg["title"],min(55,(w-72)/len(cfg["title"])*1.45),serif=True))
+    proof = header(w,cfg,ink)
+    proof.append(label(36,128,cfg["title"],title_size(cfg["title"],55,w-72),serif=True))
     for i, (t,geo) in enumerate(zip(times,series)):
         cx = 210+360*i
         proof += [f'<g transform="translate({cx},290) scale(1.6)">{geo}</g>',
@@ -169,7 +200,7 @@ def main():
         publish(cfg,a.out)
     except (OSError,ValueError) as e:
         p.exit(2,f"growth press: {e}\n")
-    print(f"{len(cfg['moments'])} plates and proof: {a.out}")
+    print(f"{len(cfg['moments'])} plates, registered films and proof: {a.out}")
 
 if __name__ == "__main__":
     main()
