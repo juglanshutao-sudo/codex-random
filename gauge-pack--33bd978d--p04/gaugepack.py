@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 MAGIC = b"GPK\x01"
-MODES = {"delta": 1, "second": 2, "adaptive": 3}
+MODES = {"delta": 1, "second": 2, "adaptive": 3, "packed": 4}
 INT_MIN = -(1 << 31)
 INT_MAX = (1 << 31) - 1
 
@@ -77,16 +77,21 @@ def encode(values, mode="adaptive", block=32):
     output = bytearray(MAGIC)
     output.append(MODES[mode])
     output.extend(unsigned(count))
-    adaptive = mode == "adaptive"
-    if adaptive:
+    switching = mode in ("adaptive", "packed")
+    if switching:
         output.extend(unsigned(block))
     header = len(output)
+    selectors = 0
+    if mode == "packed":
+        block_count = (max(0, count - 2) + block - 1) // block
+        selectors = (block_count + 7) // 8
+        output.extend(bytes(selectors))
     if count >= 1:
         output.extend(signed(values[0]))
     if count >= 2:
         output.extend(signed(values[1] - values[0]))
-    warmup = len(output) - header
-    selectors = residuals = first_blocks = second_blocks = 0
+    warmup = len(output) - header - selectors
+    residuals = first_blocks = second_blocks = 0
     for start in range(2, count, block):
         first = bytearray()
         second = bytearray()
@@ -97,10 +102,14 @@ def encode(values, mode="adaptive", block=32):
             if mode != "delta":
                 last_delta = values[index - 1] - values[index - 2]
                 second.extend(signed(delta - last_delta))
-        if adaptive:
+        if switching:
             order = 1 if len(first) <= len(second) else 2
-            output.append(order)
-            selectors += 1
+            if mode == "packed":
+                block_index = (start - 2) // block
+                output[header + block_index // 8] |= (order - 1) << (block_index % 8)
+            else:
+                output.append(order)
+                selectors += 1
             first_blocks += order == 1
             second_blocks += order == 2
         else:
@@ -119,22 +128,37 @@ def decode(data):
     if mode not in MODES.values():
         raise ValueError("unknown codec")
     count, pos = read_unsigned(data, 5, INT_MAX)
-    if mode == MODES["adaptive"]:
+    switching = mode in (MODES["adaptive"], MODES["packed"])
+    if switching:
         block, pos = read_unsigned(data, pos, INT_MAX)
         if not block:
             raise ValueError("zero block size")
     else:
         block = max(1, count)
+    tag_start = pos
+    if mode == MODES["packed"]:
+        block_count = (max(0, count - 2) + block - 1) // block
+        pos += (block_count + 7) // 8
+        if pos > len(data):
+            raise ValueError("truncated selector table")
+        used_bits = block_count % 8
+        if used_bits and data[pos - 1] >> used_bits:
+            raise ValueError("nonzero unused selector bits")
     if count > len(data) - pos:
         raise ValueError("sample count exceeds remaining bytes")
     values = []
     order = mode
     for i in range(count):
-        if i >= 2 and mode == MODES["adaptive"] and (i - 2) % block == 0:
-            if pos >= len(data) or data[pos] not in (1, 2):
-                raise ValueError("missing or invalid selector")
-            order = data[pos]
-            pos += 1
+        if i >= 2 and switching and (i - 2) % block == 0:
+            if mode == MODES["packed"]:
+                block_index = (i - 2) // block
+                tag = data[tag_start + block_index // 8]
+                order = 1 + ((tag >> (block_index % 8)) & 1)
+            else:
+                if pos >= len(data) or data[pos] not in (1, 2):
+                    raise ValueError("missing or invalid selector")
+                order = data[pos]
+                pos += 1
         residual, pos = read_signed(data, pos)
         prediction = values[-1] if i else 0
         if i >= 2 and order == 2:

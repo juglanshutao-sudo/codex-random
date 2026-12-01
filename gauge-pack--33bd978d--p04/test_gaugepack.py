@@ -16,6 +16,7 @@ class GaugePackTests(unittest.TestCase):
             "delta": "47504b010105007e8001fe0100",
             "second": "47504b010205007e027efd01",
             "adaptive": "47504b01030502007e02027e0100",
+            "packed": "47504b0104050201007e027e00",
         }
         for mode, hex_string in frames.items():
             data, sizes = encode(values, mode, 2)
@@ -38,6 +39,18 @@ class GaugePackTests(unittest.TestCase):
             data, sizes = encode(values, mode, block)
             self.assertEqual(decode(data), list(values))
             self.assertEqual(len(data), sizes.size)
+
+    def test_selector_alignment(self):
+        for blocks in (0, 1, 7, 8, 9, 15, 16, 17):
+            values = [128 * i for i in range(2 + 3 * blocks)]
+            wire, sizes = encode(values, "packed", 3)
+            self.assertEqual(sizes.selectors, (blocks + 7) // 8)
+            self.assertEqual(decode(wire), values)
+            if blocks % 8:
+                invalid = bytearray(wire)
+                invalid[sizes.header + sizes.selectors - 1] |= 0x80
+                with self.assertRaisesRegex(ValueError, "unused selector bits"):
+                    decode(invalid)
 
     def test_invalid_values(self):
         for values in ([True], [1.5], [INT_MIN - 1], [INT_MAX + 1]):
@@ -68,6 +81,18 @@ class GaugePackTests(unittest.TestCase):
             for i in range(len(data)):
                 with self.assertRaises(ValueError):
                     decode(data[:i])
+
+    def test_observed_time_order(self):
+        from experiment import read_observed
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "observed.csv"
+            for times in ((20, 10, 10), (0, 0, 1), (-1, 0, 1)):
+                path.write_text("elapsed_us,MemAvailable_kib,Dirty_kib\n" +
+                                "".join(f"{t},300,15\n" for t in times))
+                with self.assertRaisesRegex(ValueError, "strictly increasing"):
+                    read_observed(path)
+            path.write_text("elapsed_us,MemAvailable_kib,Dirty_kib\n0,300,15\n3,20,10\n9,30,11\n")
+            self.assertEqual(read_observed(path)["Dirty_kib"], [15, 10, 11])
 
     def test_cli_respects_existing_output(self):
         script = Path(__file__).with_name("gaugepack.py")
