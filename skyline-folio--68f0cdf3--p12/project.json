@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P12",
+  "project_id": "20261201-68f0cdf3-P12",
+  "project_path": "skyline-folio--68f0cdf3--p12",
+  "title": "天际线题册",
+  "category": "B",
+  "owner": "/root/p12",
+  "purpose": "逻辑解谜者生成有唯一解的楼高题册",
+  "core_mechanism": "行候选置换与列约束、唯一解计数及线索最小化",
+  "inputs_outputs": "种子与阶数 → 题册、解答、唯一性证据",
+  "exploratory": false,
+  "version": "V1",
+  "status": "独立评审中",
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "f93477f294a4664f9269e8bc8d65bf76d173dec6"
+  },
+  "demo": "print/puzzle.pdf",
+  "run": "打开 print/puzzle.pdf；print/answer.pdf 可独立核对。"
+}

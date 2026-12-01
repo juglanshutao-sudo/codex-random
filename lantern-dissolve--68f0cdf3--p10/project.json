@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P10",
+  "project_id": "20261201-68f0cdf3-P10",
+  "project_path": "lantern-dissolve--68f0cdf3--p10",
+  "title": "双机幻灯谱",
+  "category": "D",
+  "owner": "/root/p10",
+  "purpose": "艺术家编排两台胶片幻灯机的叠化演出",
+  "core_mechanism": "按各投影机暗场换片约束编译并检查亮度与换片时间，渲染双路光强叠加",
+  "inputs_outputs": "图片与叠化谱 → 双托盘装片单、操作时序、连续预演",
+  "exploratory": false,
+  "version": "V1",
+  "status": "独立评审中",
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "f5c64461002afcc51f2e64c05f1a9f73eda8ec4e"
+  },
+  "demo": "demo/print/projection.mp4",
+  "run": "参见 README.md 的编排与预演命令",
+  "demand_evidence": "docs/design.md"
+}

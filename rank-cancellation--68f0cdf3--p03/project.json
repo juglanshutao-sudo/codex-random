@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P03",
+  "project_id": "20261201-68f0cdf3-P03",
+  "project_path": "rank-cancellation--68f0cdf3--p03",
+  "title": "消去秩册",
+  "category": "G",
+  "owner": "/root/p03",
+  "purpose": "研究稀疏零型确定的结构秩何时高估具体填值的矩阵秩",
+  "core_mechanism": "二分图最大匹配给结构上界，以有限域消元和可枚举填值统计抵消，与匹配见证对照",
+  "inputs_outputs": "矩阵零型及非零填值族 → 匹配、精确秩、失败比例与反例",
+  "exploratory": true,
+  "version": "V1",
+  "status": "独立评审中",
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "d0fe6318c091d35e716593effedc12669cf1e030"
+  },
+  "demo": "evidence/cancel-certificate.json",
+  "run": "python3 ledger.py verify evidence/cancel-certificate.json",
+  "verified_result": "同一全非零二阶支撑在 F₅ 的 256 种赋值中有 64 种降秩。",
+  "demand_evidence": null,
+  "review": "REVIEW.md"
+}

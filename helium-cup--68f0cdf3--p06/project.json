@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P06",
+  "project_id": "20261201-68f0cdf3-P06",
+  "project_path": "helium-cup--68f0cdf3--p06",
+  "title": "气容测密账",
+  "category": "F",
+  "owner": "/root/p06",
+  "purpose": "实验人员从气体置换压力记录复核样品骨架体积与密度",
+  "core_mechanism": "理想气体等温双腔体积平衡标定，求样品排气体积、重复测量离散和非物理解诊断",
+  "inputs_outputs": "压力和校准体积、质量 → 标定腔容、体积密度及逐次质量报告",
+  "exploratory": false,
+  "version": "V1",
+  "status": "独立评审中",
+  "release_ready": false,
+  "verified_commit": null,
+  "code_commits": {
+    "V1": "319aac40526d9dd6b798dfb9a7ba902552020c76"
+  },
+  "demo": "evidence/repeats-report.json",
+  "run": "python3 helium_cup.py examples/published.json",
+  "demand_evidence": "docs/design.md",
+  "review": "REVIEW.md"
+}
