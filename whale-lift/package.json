@@ -1,0 +1,12 @@
+{
+  "name": "whale-lift",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A paper whale automaton driven by an editable flat-follower cam.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/mechanism.test.cjs && node tests/print.test.cjs",
+    "spike": "node tests/spike.cjs"
+  },
+  "engines": { "node": ">=18" }
+}
