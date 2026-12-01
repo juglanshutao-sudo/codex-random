@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "old": {
     "channel": "潮汐笔记",
     "items": 7,
@@ -30,7 +30,14 @@
         "https://media.example/trailer.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "old:2": {
       "title": "海面以下",
@@ -41,7 +48,14 @@
         "https://media.example/one.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "old:3": {
       "title": "暗流",
@@ -52,7 +66,14 @@
         "https://media.example/two.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "old:4": {
       "title": "旧港",
@@ -63,7 +84,14 @@
         "https://media.example/three.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "old:5": {
       "title": "交汇线 北",
@@ -74,7 +102,14 @@
         "https://media.example/north.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "old:6": {
       "title": "交汇线 南",
@@ -85,7 +120,14 @@
         "https://media.example/south.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "old:7": {
       "title": "夜航",
@@ -96,7 +138,14 @@
         "https://media.example/six.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "new:1": {
       "title": "夜航・修订版",
@@ -107,7 +156,14 @@
         "https://media.example/six.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "new:2": {
       "title": "潮声先导",
@@ -118,7 +174,14 @@
         "https://media.example/trailer.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "new:3": {
       "title": "海面以下",
@@ -129,7 +192,14 @@
         "https://media.example/one-remastered.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "new:4": {
       "title": "暗流",
@@ -140,7 +210,14 @@
         "https://media.example/two.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "new:5": {
       "title": "交汇线 北",
@@ -151,7 +228,14 @@
         "https://media.example/south.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "new:6": {
       "title": "交汇线 南",
@@ -162,7 +246,14 @@
         "https://media.example/north.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     },
     "new:7": {
       "title": "岸线",
@@ -173,7 +264,14 @@
         "https://media.example/seven.mp3"
       ],
       "published": "Sun, 01 Nov 2026 12:00:00 GMT",
-      "issues": []
+      "issues": [],
+      "rejected_enclosures": [],
+      "media_attributes": [
+        [
+          "1000",
+          "audio/mpeg"
+        ]
+      ]
     }
   },
   "groups": [
@@ -183,6 +281,8 @@
         "old:1",
         "new:2"
       ],
+      "match_basis": "guid+enclosure",
+      "missing_identity": {},
       "reasons": [],
       "evidence": [
         {
@@ -202,7 +302,8 @@
           ]
         }
       ],
-      "changes": {}
+      "changes": {},
+      "needs_attention": false
     },
     {
       "status": "media-url-changed",
@@ -210,6 +311,8 @@
         "old:2",
         "new:3"
       ],
+      "match_basis": "guid",
+      "missing_identity": {},
       "reasons": [],
       "evidence": [
         {
@@ -230,7 +333,8 @@
             "https://media.example/one-remastered.mp3"
           ]
         ]
-      }
+      },
+      "needs_attention": false
     },
     {
       "status": "guid-changed",
@@ -238,6 +342,8 @@
         "old:3",
         "new:4"
       ],
+      "match_basis": "enclosure",
+      "missing_identity": {},
       "reasons": [],
       "evidence": [
         {
@@ -258,16 +364,20 @@
             "host-b/2"
           ]
         ]
-      }
+      },
+      "needs_attention": true
     },
     {
       "status": "old-only",
       "items": [
         "old:4"
       ],
+      "match_basis": "unpaired",
+      "missing_identity": {},
       "reasons": [],
       "evidence": [],
-      "changes": {}
+      "changes": {},
+      "needs_attention": true
     },
     {
       "status": "review",
@@ -277,6 +387,8 @@
         "new:5",
         "new:6"
       ],
+      "match_basis": "unresolved",
+      "missing_identity": {},
       "reasons": [
         "competing-identities"
       ],
@@ -314,7 +426,8 @@
           ]
         }
       ],
-      "changes": {}
+      "changes": {},
+      "needs_attention": true
     },
     {
       "status": "metadata-changed",
@@ -322,6 +435,8 @@
         "old:7",
         "new:1"
       ],
+      "match_basis": "guid+enclosure",
+      "missing_identity": {},
       "reasons": [],
       "evidence": [
         {
@@ -346,16 +461,20 @@
           "夜航",
           "夜航・修订版"
         ]
-      }
+      },
+      "needs_attention": false
     },
     {
       "status": "new-only",
       "items": [
         "new:7"
       ],
+      "match_basis": "unpaired",
+      "missing_identity": {},
       "reasons": [],
       "evidence": [],
-      "changes": {}
+      "changes": {},
+      "needs_attention": false
     }
   ]
 }

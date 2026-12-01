@@ -12,9 +12,29 @@
   "project_path": "calendar-patch--b7f31--p07",
   "inputs_outputs": "两个本地 RSS 2.0 文件输出终端清单或带来源摘要、身份链路和组内原值的 JSON",
   "technology": "Python 3.10+ 标准库 CLI",
-  "keywords": ["podcast", "RSS", "GUID", "enclosure", "feed migration"],
-  "version": "V1",
-  "status": "awaiting_independent_review",
-  "commands": {"demo": "python3 -B calendar_patch.py examples/before.rss examples/after.rss", "test": "python3 -B -m unittest -v"},
-  "evidence": ["evidence/demo.txt", "evidence/demo.json", "evidence/stages.md", "evidence/references.md", "evidence/v1-tests.log"]
+  "keywords": [
+    "podcast",
+    "RSS",
+    "GUID",
+    "enclosure",
+    "feed migration"
+  ],
+  "version": "V3",
+  "status": "awaiting_independent_retest",
+  "commands": {
+    "demo": "python3 -B calendar_patch.py examples/before.rss examples/after.rss",
+    "test": "python3 -B -m unittest -v",
+    "readiness": "python3 -B calendar_patch.py examples/readiness-before.rss examples/readiness-after.rss --check"
+  },
+  "evidence": [
+    "evidence/demo.txt",
+    "evidence/demo.json",
+    "evidence/stages.md",
+    "evidence/references.md",
+    "evidence/v1-tests.log",
+    "evidence/v2-tests.log",
+    "evidence/v3-tests.log",
+    "evidence/readiness.json",
+    "evidence/readiness.txt"
+  ]
 }

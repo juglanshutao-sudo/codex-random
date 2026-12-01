@@ -1,0 +1,43 @@
+test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) ... 
+  test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) (address='https://radio.example:wrong/1.mp3') ... FAIL
+  test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) (address='https://radio.example:65536/1.mp3') ... FAIL
+  test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) (address='https://radio.example:/1.mp3') ... FAIL
+  test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) (address='https://[2001:db8::1]:-1/1.mp3') ... FAIL
+test_valid_ports_and_ipv6_preserve_identity (test_ports.PortTests.test_valid_ports_and_ipv6_preserve_identity) ... ok
+
+======================================================================
+FAIL: test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) (address='https://radio.example:wrong/1.mp3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_ports.py", line 24, in test_invalid_ports_are_reviewed_and_original_is_preserved
+    self.assertEqual(result.returncode, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) (address='https://radio.example:65536/1.mp3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_ports.py", line 24, in test_invalid_ports_are_reviewed_and_original_is_preserved
+    self.assertEqual(result.returncode, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) (address='https://radio.example:/1.mp3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_ports.py", line 24, in test_invalid_ports_are_reviewed_and_original_is_preserved
+    self.assertEqual(result.returncode, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_invalid_ports_are_reviewed_and_original_is_preserved (test_ports.PortTests.test_invalid_ports_are_reviewed_and_original_is_preserved) (address='https://[2001:db8::1]:-1/1.mp3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/calendar-patch--b7f31--p07/test_ports.py", line 24, in test_invalid_ports_are_reviewed_and_original_is_preserved
+    self.assertEqual(result.returncode, 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.352s
+
+FAILED (failures=4)

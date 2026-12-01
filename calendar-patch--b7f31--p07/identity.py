@@ -10,6 +10,9 @@ class Episode:
     enclosures: tuple[str, ...] = ()
     published: str = ""
     issues: tuple[str, ...] = ()
+    rejected_enclosures: tuple[str, ...] = ()
+    # Aligned with enclosures; values are the publisher's declarations.
+    media_attributes: tuple[tuple[str, str], ...] = ()
 
 
 def keys(episode):
@@ -60,27 +63,46 @@ def compare(old, new):
             reasons.append("competing-identities")
         if any(not any(keys(items[i])) for i in members):
             reasons.append("no-usable-identity")
+        missing = {}
+        for i in members:
+            absent = [name for name, values in (("guid", items[i].guids),
+                                                 ("enclosure", items[i].enclosures)) if not values]
+            if absent:
+                missing[ref(i)] = absent
+        basis = "unpaired"
         changed = {}
         if reasons:
             status = "review"
+            basis = "unresolved"
         elif not right:
             status = "old-only"
         elif not left:
             status = "new-only"
         else:
             before, after = items[left[0]], items[right[0]]
+            basis = "+".join(kind for kind in ("guid", "enclosure")
+                             if any(proof["kind"] == kind for proof in evidence))
             changed = {field: [getattr(before, field), getattr(after, field)]
                        for field in ("guids", "enclosures", "title", "published")
                        if getattr(before, field) != getattr(after, field)}
+            if (before.enclosures == after.enclosures and len(before.media_attributes) == 1
+                    and len(after.media_attributes) == 1):
+                for name, first, last in zip(("length", "type"), before.media_attributes[0],
+                                              after.media_attributes[0]):
+                    if first != last:
+                        changed[name] = [first, last]
             if "guids" in changed:
                 status = "guid-changed"
             elif "enclosures" in changed:
                 status = "media-url-changed"
+            elif "length" in changed or "type" in changed:
+                status = "media-attributes-changed"
             elif changed:
                 status = "metadata-changed"
             else:
                 status = "unchanged"
         groups.append({"status": status, "items": [ref(i) for i in members],
+                       "match_basis": basis, "missing_identity": missing,
                        "reasons": reasons, "evidence": evidence, "changes": changed})
     inventory = {ref(i): asdict(item) for i, item in enumerate(items)}
     return {"episodes": inventory, "groups": groups}
