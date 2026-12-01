@@ -5,7 +5,6 @@ import gzip
 import io
 import json
 import shutil
-import sys
 import tempfile
 from collections import defaultdict
 from pathlib import Path
@@ -17,7 +16,7 @@ SEEDS = (13, 29, 53, 97)
 STEMS = (0, 4, 8, 12, 16)
 KINDS = ('hit', 'early', 'late', 'truncated')
 MEASURES = ('dispatches', 'label_comparisons', 'inspections')
-METRICS = tuple(f'{tree}_{m}' for tree in ('trie', 'radix') for m in MEASURES)
+METRICS = tuple(f'{tree}_{m}' for tree in ('trie', 'radix', 'delta') for m in MEASURES)
 KEYS = ('seed', 'stem')
 PAIR_FIELDS = (*KEYS, 'key_id', 'kind', 'query', 'found', *METRICS)
 
@@ -43,6 +42,8 @@ def compare(plain, radix, query, expected):
             raise RuntimeError(f'{name} disagrees with set oracle on {query!r}')
         for metric in MEASURES:
             row[f'{name}_{metric}'] = getattr(measurement, metric)
+    for metric in MEASURES:
+        row[f'delta_{metric}'] = row[f'trie_{metric}'] - row[f'radix_{metric}']
     return row
 
 

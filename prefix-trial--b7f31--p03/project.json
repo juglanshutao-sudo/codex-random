@@ -10,12 +10,13 @@
   "project_path": "prefix-trial--b7f31--p03",
   "purpose": "字典实现者寻找前缀压缩收益边界",
   "mechanism": "构造等长受控字典，用两种静态索引配对测量节点、分派、标签比较，并以集合核对成员关系",
-  "version": "V1",
-  "status": "ready_for_independent_review",
+  "version": "V3",
+  "status": "ready_for_independent_reverification",
   "commands": {
     "demo": "python3 -B trial.py inspect examples/lexicon.json",
     "experiment": "python3 -B trial.py run my-results",
-    "verify": "python3 -B -m unittest -v"
+    "verify": "python3 -B -m unittest -v",
+    "positions": "python3 -B sweep.py my-position-results"
   },
   "entry": "README.md",
   "results": "evidence/main/results.json",
