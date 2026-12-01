@@ -1,0 +1,332 @@
+{
+  "schema": 3,
+  "tools": {
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "previous_ledger_sha256": "6f10d2f43275e38579c3d1f36e06347e46f3e11c505e87b5a87c09f4e2445ddc",
+  "manifest_sha256": "aecfacf4472c5e6f26e82ffd011b34dfc30f355d3f0f3d10d05108dac83dd16c",
+  "profiles_sha256": "7f1267971977bdcde8c10805d826368bfc63e48e4c9adbbdb5d1bad228e351e0",
+  "profiles": {
+    "broadcast": {
+      "target_lufs": -23,
+      "tolerance_lu": 0.5,
+      "max_dbtp": -1,
+      "dual_mono": false
+    },
+    "dual-playback": {
+      "target_lufs": -20,
+      "tolerance_lu": 0.5,
+      "max_dbtp": -1,
+      "dual_mono": true
+    }
+  },
+  "counts": {
+    "tracks": 7,
+    "pass": 2,
+    "hold": 5
+  },
+  "issue_counts": {
+    "LUFS_LOW": 1,
+    "MISSING_STREAM": 1,
+    "DIGITAL_SILENCE": 1,
+    "BELOW_GATE_OR_SHORT": 1,
+    "TRUE_PEAK_HIGH": 1
+  },
+  "rows": [
+    {
+      "programme": "HARBOR",
+      "date": "2026-12-01",
+      "track": "English master",
+      "file": "media/harbor-ident.mka",
+      "audio_index": "0",
+      "language": "eng",
+      "profile": "broadcast",
+      "status": "PASS",
+      "issues": [],
+      "detail": "",
+      "source_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+      "source_bytes": 467346,
+      "previous_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+      "source_comparison": "unchanged",
+      "stream_index": 0,
+      "tag_language": "eng",
+      "channels": 1,
+      "sample_rate": 24000,
+      "layout": "mono",
+      "raw": {
+        "loudnorm": {
+          "input_i": "-23.01",
+          "input_tp": "-10.66",
+          "input_lra": "10.30",
+          "input_thresh": "-36.05",
+          "output_i": "-24.18",
+          "output_tp": "-11.82",
+          "output_lra": "4.50",
+          "output_thresh": "-36.29",
+          "normalization_type": "dynamic",
+          "target_offset": "0.18"
+        },
+        "sample_peak_dbfs": "-10.658009",
+        "samples_per_channel": 192000
+      },
+      "integrated_lufs": -23.01,
+      "true_peak_dbtp": -10.66,
+      "lra_lu": 10.3,
+      "decoded_seconds": 8.0,
+      "delta_lu": -0.01
+    },
+    {
+      "programme": "HARBOR",
+      "date": "2026-12-01",
+      "track": "Music & effects",
+      "file": "media/harbor-ident.mka",
+      "audio_index": "1",
+      "language": "zxx",
+      "profile": "broadcast",
+      "status": "HOLD",
+      "issues": [
+        "LUFS_LOW"
+      ],
+      "detail": "",
+      "source_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+      "source_bytes": 467346,
+      "previous_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+      "source_comparison": "unchanged",
+      "stream_index": 1,
+      "tag_language": "zxx",
+      "channels": 1,
+      "sample_rate": 24000,
+      "layout": "mono",
+      "raw": {
+        "loudnorm": {
+          "input_i": "-43.48",
+          "input_tp": "-32.69",
+          "input_lra": "0.00",
+          "input_thresh": "-53.48",
+          "output_i": "-24.02",
+          "output_tp": "-13.32",
+          "output_lra": "0.00",
+          "output_thresh": "-34.02",
+          "normalization_type": "dynamic",
+          "target_offset": "0.02"
+        },
+        "sample_peak_dbfs": "-32.687817",
+        "samples_per_channel": 192000
+      },
+      "integrated_lufs": -43.48,
+      "true_peak_dbtp": -32.69,
+      "lra_lu": 0.0,
+      "decoded_seconds": 8.0,
+      "delta_lu": -20.48
+    },
+    {
+      "programme": "HARBOR",
+      "date": "2026-12-01",
+      "track": "Promised commentary",
+      "file": "media/harbor-ident.mka",
+      "audio_index": "2",
+      "language": "",
+      "profile": "broadcast",
+      "status": "HOLD",
+      "issues": [
+        "MISSING_STREAM"
+      ],
+      "detail": "requested audio ordinal 2; file has 2 audio streams",
+      "source_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+      "source_bytes": 467346,
+      "previous_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+      "source_comparison": "unchanged"
+    },
+    {
+      "programme": "CAL",
+      "date": "2026-12-01",
+      "track": "Digital zero",
+      "file": "media/silence.flac",
+      "audio_index": "0",
+      "language": "",
+      "profile": "broadcast",
+      "status": "HOLD",
+      "issues": [
+        "DIGITAL_SILENCE"
+      ],
+      "detail": "",
+      "source_sha256": "3f5fae8db0e9d25a9be49d30d263ea773e73d953271bb66e37167af05e0fcdd0",
+      "source_bytes": 8750,
+      "previous_sha256": "3f5fae8db0e9d25a9be49d30d263ea773e73d953271bb66e37167af05e0fcdd0",
+      "source_comparison": "unchanged",
+      "stream_index": 0,
+      "tag_language": "",
+      "channels": 1,
+      "sample_rate": 48000,
+      "layout": "mono",
+      "raw": {
+        "loudnorm": {
+          "input_i": "-inf",
+          "input_tp": "-inf",
+          "input_lra": "0.00",
+          "input_thresh": "-70.00",
+          "output_i": "-inf",
+          "output_tp": "-inf",
+          "output_lra": "0.00",
+          "output_thresh": "-70.00",
+          "normalization_type": "dynamic",
+          "target_offset": "inf"
+        },
+        "sample_peak_dbfs": "-inf",
+        "samples_per_channel": 192000
+      },
+      "integrated_lufs": null,
+      "true_peak_dbtp": null,
+      "lra_lu": 0.0,
+      "decoded_seconds": 4.0
+    },
+    {
+      "programme": "CAL",
+      "date": "2026-12-01",
+      "track": "Below gate",
+      "file": "media/below-gate.flac",
+      "audio_index": "0",
+      "language": "",
+      "profile": "broadcast",
+      "status": "HOLD",
+      "issues": [
+        "BELOW_GATE_OR_SHORT"
+      ],
+      "detail": "",
+      "source_sha256": "3833d704887e04cbfad5ee781b112c1c13a137c99ce67c67e1d521b1da7c9d67",
+      "source_bytes": 59269,
+      "previous_sha256": "3833d704887e04cbfad5ee781b112c1c13a137c99ce67c67e1d521b1da7c9d67",
+      "source_comparison": "unchanged",
+      "stream_index": 0,
+      "tag_language": "",
+      "channels": 1,
+      "sample_rate": 48000,
+      "layout": "mono",
+      "raw": {
+        "loudnorm": {
+          "input_i": "-inf",
+          "input_tp": "-79.99",
+          "input_lra": "0.00",
+          "input_thresh": "-70.00",
+          "output_i": "-inf",
+          "output_tp": "-79.99",
+          "output_lra": "0.00",
+          "output_thresh": "-70.00",
+          "normalization_type": "dynamic",
+          "target_offset": "inf"
+        },
+        "sample_peak_dbfs": "-79.998559",
+        "samples_per_channel": 192000
+      },
+      "integrated_lufs": null,
+      "true_peak_dbtp": -79.99,
+      "lra_lu": 0.0,
+      "decoded_seconds": 4.0
+    },
+    {
+      "programme": "CAL",
+      "date": "2026-12-01",
+      "track": "Transient overshoot",
+      "file": "media/peak.flac",
+      "audio_index": "0",
+      "language": "",
+      "profile": "broadcast",
+      "status": "HOLD",
+      "issues": [
+        "TRUE_PEAK_HIGH"
+      ],
+      "detail": "",
+      "source_sha256": "e22e40c7c0f9edb06ee72d9201919b09b5ce26c574bb7c73482902f95bdd37d2",
+      "source_bytes": 202285,
+      "previous_sha256": "e22e40c7c0f9edb06ee72d9201919b09b5ce26c574bb7c73482902f95bdd37d2",
+      "source_comparison": "unchanged",
+      "stream_index": 0,
+      "tag_language": "",
+      "channels": 1,
+      "sample_rate": 48000,
+      "layout": "mono",
+      "raw": {
+        "loudnorm": {
+          "input_i": "-22.79",
+          "input_tp": "-0.01",
+          "input_lra": "0.30",
+          "input_thresh": "-32.79",
+          "output_i": "-24.07",
+          "output_tp": "-2.00",
+          "output_lra": "0.00",
+          "output_thresh": "-34.07",
+          "normalization_type": "dynamic",
+          "target_offset": "0.07"
+        },
+        "sample_peak_dbfs": "-0.008787",
+        "samples_per_channel": 192000
+      },
+      "integrated_lufs": -22.79,
+      "true_peak_dbtp": -0.01,
+      "lra_lu": 0.3,
+      "decoded_seconds": 4.0,
+      "delta_lu": 0.21,
+      "peak_trace": {
+        "state": "located",
+        "method": "192 kHz resampling; 100 ms channel peak windows; decoded stream time",
+        "windows_scanned": 40,
+        "local_max_dbtp": -0.008477,
+        "events": [
+          {
+            "start_s": 2.0,
+            "end_s": 2.1,
+            "channels": [
+              1
+            ],
+            "local_peak_dbtp": -0.008477,
+            "worst_window_start_s": 2.0
+          }
+        ],
+        "local_minus_global_db": 0.001523
+      }
+    },
+    {
+      "programme": "HARBOR",
+      "date": "2026-12-01",
+      "track": "Stereo playback",
+      "file": "media/harbor-ident.mka",
+      "audio_index": "0",
+      "language": "eng",
+      "profile": "dual-playback",
+      "status": "PASS",
+      "issues": [],
+      "detail": "",
+      "source_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+      "source_bytes": 467346,
+      "previous_sha256": "b124953932f52f2748cf8866d6f065e4735825e310a9c4e8dc5c2e58a129518b",
+      "source_comparison": "unchanged",
+      "stream_index": 0,
+      "tag_language": "eng",
+      "channels": 1,
+      "sample_rate": 24000,
+      "layout": "mono",
+      "raw": {
+        "loudnorm": {
+          "input_i": "-19.99",
+          "input_tp": "-10.66",
+          "input_lra": "10.30",
+          "input_thresh": "-33.03",
+          "output_i": "-24.18",
+          "output_tp": "-14.83",
+          "output_lra": "4.50",
+          "output_thresh": "-36.29",
+          "normalization_type": "dynamic",
+          "target_offset": "0.18"
+        },
+        "sample_peak_dbfs": "-10.658009",
+        "samples_per_channel": 192000
+      },
+      "integrated_lufs": -19.99,
+      "true_peak_dbtp": -10.66,
+      "lra_lu": 10.3,
+      "decoded_seconds": 8.0,
+      "delta_lu": 0.01
+    }
+  ]
+}

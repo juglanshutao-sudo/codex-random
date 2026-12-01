@@ -6,7 +6,7 @@ from datetime import date
 import hashlib
 import json
 import math
-import os
+import stat
 from pathlib import Path
 import re
 import shutil
@@ -14,9 +14,11 @@ import subprocess
 import sys
 import tempfile
 
+import peak_trace
+
 FIELDS = ("programme", "date", "track", "file", "audio_index", "language", "profile")
 COLUMNS = (*FIELDS, "stream_index", "tag_language", "channels", "sample_rate", "decoded_seconds",
-           "integrated_lufs", "delta_lu", "true_peak_dbtp", "lra_lu", "status", "issues", "detail")
+           "source_sha256", "source_comparison", "previous_sha256", "integrated_lufs", "delta_lu", "true_peak_dbtp", "lra_lu", "status", "issues", "detail")
 PROFILE_FIELDS = {"target_lufs", "tolerance_lu", "max_dbtp", "dual_mono"}
 
 
@@ -58,6 +60,83 @@ def process(args, phase):
     if result.returncode:
         raise MediaError(phase, "\n".join(result.stderr.strip().splitlines()[-5:]))
     return result
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def source_stamp(path):
+    try:
+        st = path.stat()
+    except FileNotFoundError:
+        raise MediaError("MISSING_FILE", "File not found.")
+    if not stat.S_ISREG(st.st_mode):
+        raise MediaError("MISSING_FILE", "Not a regular file.")
+    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+
+
+def prior_sources(path):
+    if path is None:
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or data.get("schema") not in (1, 2, 3) or not isinstance(data.get("rows"), list):
+        raise ValueError("unsupported previous ledger")
+    prior = {}
+    for row in data["rows"]:
+        if not isinstance(row, dict) or not isinstance(row.get("file"), str):
+            raise ValueError("invalid row in previous ledger")
+        value = row.get("source_sha256")
+        if value is None:
+            continue
+        if not isinstance(value, str) or not re.fullmatch("[a-f0-9]{64}", value):
+            raise ValueError("invalid prior source digest")
+        key = row["file"]
+        if prior.setdefault(key, value) != value:
+            raise ValueError(f"ambiguous previous identity for {key!r}")
+    return prior
+
+
+def bind_source(row, path, cache, prior):
+    stamp = source_stamp(path)
+    if path not in cache:
+        fingerprint = digest(path)
+        if source_stamp(path) != stamp:
+            raise MediaError("SOURCE_UNSTABLE", "Media changed during hashing; rerun on stable input.")
+        cache[path] = stamp, fingerprint
+    cached_stamp, fingerprint = cache[path]
+    if cached_stamp != stamp:
+        raise MediaError("SOURCE_UNSTABLE", "Media changed during the batch; rerun on stable input.")
+    row.update(source_sha256=fingerprint, source_bytes=stamp[2])
+    previous = prior.get(row["file"])
+    if previous is None:
+        row["source_comparison"] = "no_prior_identity"
+    else:
+        row["previous_sha256"] = previous
+        row["source_comparison"] = "unchanged" if previous == fingerprint else "replaced"
+        if previous != fingerprint:
+            row["issues"].append("SOURCE_REPLACED")
+
+
+def recheck_sources(rows, manifest, cache):
+    """Discard any measurement whose stable source cannot be confirmed at handoff."""
+    for row in rows:
+        if not row.get("source_sha256"):
+            continue
+        path = (manifest.parent / row["file"]).resolve()
+        try:
+            if path in cache and source_stamp(path) == cache[path][0] and row["source_sha256"] == cache[path][1]:
+                continue
+        except (OSError, MediaError):
+            pass
+        fields = {key: row[key] for key in FIELDS}
+        row.clear()
+        row.update(fields, status="HOLD", issues=["SOURCE_UNSTABLE"],
+                   detail="Media changed during QC; discarded measurement, rerun on a stable source.")
 
 
 def streams(path):
@@ -108,7 +187,7 @@ def evaluate(row, raw, profile):
         issues.append("PEAK_UNAVAILABLE")
 
 
-def audit(source, manifest, profiles, probe_cache):
+def audit(source, manifest, profiles, probe_cache, source_cache, prior):
     row = {k: (source.get(k) or "").strip() for k in FIELDS}
     row.update(status="PASS", issues=[], detail="")
     try:
@@ -122,6 +201,7 @@ def audit(source, manifest, profiles, probe_cache):
             raise ValueError("unknown profile or invalid zero-based audio_index")
         p = profiles[row["profile"]]
         path = (manifest.parent / row["file"]).resolve()
+        bind_source(row, path, source_cache, prior)
         if path not in probe_cache:
             probe_cache[path] = streams(path)
         audio = probe_cache[path]
@@ -136,6 +216,9 @@ def audit(source, manifest, profiles, probe_cache):
             row["issues"].append("LANGUAGE_MISMATCH")
         raw = measure(path, stream["index"], p["dual_mono"])
         evaluate(row, raw, p)
+        if "TRUE_PEAK_HIGH" in row["issues"]:
+            row["peak_trace"] = peak_trace.scan(path, stream["index"], row["channels"],
+                                                p["max_dbtp"], row["true_peak_dbtp"])
     except (ValueError, OverflowError) as e:
         row["issues"].append("INVALID_ROW")
         row["detail"] = str(e)
@@ -147,6 +230,26 @@ def audit(source, manifest, profiles, probe_cache):
     return row
 
 
+def write_events(path, rows, profiles):
+    leading = ("programme", "date", "track", "file", "audio_index", "stream_index", "source_sha256")
+    columns = (*leading, "limit_dbtp", "programme_peak_dbtp", "start_s", "end_s", "channels",
+               "local_peak_dbtp", "worst_window_start_s")
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
+        writer.writeheader()
+        for row in rows:
+            for event in row.get("peak_trace", {}).get("events", []):
+                record = {k: row[k] for k in leading}
+                record.update(event, limit_dbtp=profiles[row["profile"]]["max_dbtp"],
+                              programme_peak_dbtp=row["true_peak_dbtp"], channels="|".join(map(str,event["channels"])))
+                writer.writerow(csv_safe(record))
+
+
+def csv_safe(record):
+    return {k: "'" + v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@")) else v
+            for k, v in record.items()}
+
+
 def write_csv(path, rows):
     with path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
@@ -154,10 +257,7 @@ def write_csv(path, rows):
         for row in rows:
             values = {key: row.get(key) for key in COLUMNS}
             values["issues"] = "|".join(row["issues"])
-            for key, value in values.items():
-                if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
-                    values[key] = "'" + value
-            writer.writerow(values)
+            writer.writerow(csv_safe(values))
 
 
 def main():
@@ -165,6 +265,7 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("profiles", type=Path)
     parser.add_argument("output", type=Path, help="new output directory")
+    parser.add_argument("--previous", type=Path, help="compare media bytes to a previous ledger.json by manifest file label")
     args = parser.parse_args()
     try:
         if args.output.exists():
@@ -177,10 +278,12 @@ def main():
         profiles = load_profiles(args.profiles)
         manifest_rows = load_rows(args.manifest)
         probe_cache = {}
-        rows = [audit(row, args.manifest, profiles, probe_cache) for row in manifest_rows]
+        source_cache = {}
+        prior = prior_sources(args.previous)
+        rows = [audit(row, args.manifest, profiles, probe_cache, source_cache, prior) for row in manifest_rows]
+        recheck_sources(rows, args.manifest, source_cache)
         issues = [r for r in rows if r["issues"]]
-        digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-        report = {"schema": 1, "tools": versions, "manifest_sha256": digest(args.manifest),
+        report = {"schema": 3, "tools": versions, "previous_ledger_sha256": digest(args.previous) if args.previous else None, "manifest_sha256": digest(args.manifest),
                   "profiles_sha256": digest(args.profiles), "profiles": profiles,
                   "counts": {"tracks": len(rows), "pass": len(rows) - len(issues), "hold": len(issues)},
                   "issue_counts": dict(Counter(i for r in rows for i in r["issues"])), "rows": rows}
@@ -192,6 +295,7 @@ def main():
                                               + "\n", encoding="utf-8")
             write_csv(stage / "tracks.csv", rows)
             write_csv(stage / "exceptions.csv", issues)
+            write_events(stage / "peak-events.csv", rows, profiles)
             stage.rename(args.output)
         print(f"{len(rows)} tracks | {len(rows) - len(issues)} PASS | {len(issues)} HOLD | {args.output}")
         return int(bool(issues))
