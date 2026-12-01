@@ -6,6 +6,7 @@ import json
 from math import isfinite
 from pathlib import Path
 import sys
+import tempfile
 
 from model import Geometry, exposure, solar_position
 from drawing import diagram
@@ -59,9 +60,39 @@ def observe(g, instant, v):
     return alt, az, result
 
 
-def run(config, output):
-    v, g, dates, section, zone = read_input(config)
-    output.mkdir(parents=True, exist_ok=True)
+def locate_direct_intervals(midnight, direct_at):
+    """Bracket state changes on a one-minute grid; bisect to a quarter second."""
+    def transition(first, last, previous):
+        while (last - first).total_seconds() > .25:
+            mid = first + (last - first) / 2
+            if direct_at(mid) == previous:
+                first = mid
+            else:
+                last = mid
+        return first + (last - first) / 2
+
+    previous = direct_at(midnight)
+    start = midnight if previous else None
+    intervals = []
+    last = midnight
+    for minute in range(1, 1441):
+        instant = midnight + timedelta(minutes=minute)
+        current = direct_at(instant)
+        if current != previous:
+            boundary = transition(last, instant, previous)
+            if current:
+                start = boundary
+            else:
+                intervals.append((start, boundary))
+                start = None
+        previous, last = current, instant
+    if start is not None:
+        intervals.append((start, last))
+    return intervals
+
+
+def render_bundle(settings, output):
+    v, g, dates, section, zone = settings
     summaries = []
     step = v["step_minutes"]
     area = g.width_m * g.height_m
@@ -100,9 +131,32 @@ def run(config, output):
                              "azimuth_deg": round(az, 6), "state": result.state,
                              "sunlit_m2": round(result.sunlit, 8),
                              "shadow_polygon_xz_m": [[round(x, 8), round(z, 8)] for x, z in result.polygon]}}
+        refined = locate_direct_intervals(midnight, lambda instant: observe(g, instant, v)[2].sunlit > 0)
+        item["refined_direct_intervals"] = [
+            [s.isoformat(timespec="milliseconds"), e.isoformat(timespec="milliseconds")] for s, e in refined
+        ]
+        item["refined_any_direct_h"] = round(sum((e-s).total_seconds() for s, e in refined) / 3600, 6)
         summaries.append(item)
-        print(f"{day}   any direct {item['any_direct_h']:.2f} h   equivalent full sun {item['equivalent_full_sun_h']:.2f} h")
     (output / "summary.json").write_text(json.dumps({"inputs": v, "days": summaries}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+    return summaries
+
+
+def run(config, output):
+    settings = read_input(config)
+    if output.is_symlink() or (output.exists() and (not output.is_dir() or any(output.iterdir()))):
+        raise ValueError(f"choose a new or empty output directory: {output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        staged = Path(temp) / "report"
+        staged.mkdir()
+        summaries = render_bundle(settings, staged)
+        # Same filesystem. A concurrent publisher or new user file makes the
+        # destination nonempty, so the directory rename fails without merging.
+        staged.rename(output)
+    for item in summaries:
+        print(f"{item['date']}   any direct {item['any_direct_h']:.2f} h   refined {item['refined_any_direct_h']:.2f} h   equivalent full sun {item['equivalent_full_sun_h']:.2f} h")
 
 
 if __name__ == "__main__":

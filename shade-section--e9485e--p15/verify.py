@@ -1,7 +1,7 @@
 """Offline geometry, ephemeris, output-contract and end-to-end reproducibility checks."""
 import csv
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import math
 from pathlib import Path
@@ -12,6 +12,7 @@ import tempfile
 from xml.etree import ElementTree as ET
 
 from model import Geometry, exposure, solar_position
+from shade import locate_direct_intervals
 
 ROOT = Path(__file__).resolve().parent
 unit = Geometry(1, 1, 0, 1, 1, 0, 180)
@@ -82,6 +83,72 @@ def execute(*args):
     return subprocess.run([sys.executable, "-B", *args], cwd=ROOT, capture_output=True, text=True)
 
 
+def refined_times():
+    day = datetime(2026, 6, 21, tzinfo=timezone.utc)
+    at = lambda seconds: day + timedelta(seconds=seconds)
+    assert locate_direct_intervals(day, lambda t: False) == []
+    assert locate_direct_intervals(day, lambda t: True) == [(day, at(86400))]
+    # Known square pulses: crossing midnight at both ends; the inner gap is
+    # only 75 seconds. Coarse 15-minute midpoints would miss the gap entirely.
+    result = locate_direct_intervals(day, lambda t: t < at(121.5) or t >= at(196.5))
+    assert len(result) == 2 and result[0][0] == day and result[1][1] == at(86400)
+    for found, target in ((result[0][1], at(121.5)), (result[1][0], at(196.5))):
+        close((found - target).total_seconds(), 0, .125)
+    # Independently classify the summer window using top-plane ray tests.
+    # A window corner with positive clearance from any edge is enough to
+    # show some sun; the projected rectangle is convex.
+    v = json.loads((ROOT / "examples/flagstaff.json").read_text())
+    g = Geometry(**{k: v[k] for k in Geometry.__annotations__})
+    def lit(instant):
+        alt, az = solar_position(instant, v["latitude"], v["longitude"])
+        if alt <= 0:
+            return False
+        rel = math.radians(az - g.facade_azimuth_deg)
+        if math.cos(rel) <= 0:
+            return False
+        for x in (0, g.width_m):
+            for z in (0, g.height_m):
+                run = (g.top - z) / math.tan(math.radians(alt))
+                hit_x = x + run * math.sin(rel)
+                if run * math.cos(rel) > g.depth_m or not g.left <= hit_x <= g.left + g.overhang_width_m:
+                    return True
+        return False
+    data = json.loads((ROOT / "evidence/v3/base/summary.json").read_text())
+    for info in data["days"]:
+        for start, end in info["refined_direct_intervals"]:
+            start, end = map(datetime.fromisoformat, (start, end))
+            delta = timedelta(seconds=1)
+            assert not lit(start - delta) and lit(start + delta)
+            assert lit(end - delta) and not lit(end + delta)
+    print("Refined intervals: empty/full days, a 75-second gap crossing minute bins, and all six seasonal transition endpoints verified by independent corner rays at ±1 second.")
+
+
+def safe_output_tests():
+    with tempfile.TemporaryDirectory() as temp:
+        out = Path(temp) / "bundle"
+        out.mkdir()
+        inputs = (ROOT / "examples/flagstaff.json").read_bytes()
+        config = out / "summary.json"
+        config.write_bytes(inputs)
+        res = execute("shade.py", config, "--out", out)
+        assert res.returncode == 2 and config.read_bytes() == inputs
+        assert list(out.iterdir()) == [config]
+        config.unlink()
+        assert execute("shade.py", "examples/flagstaff.json", "--out", out).returncode == 0
+        keep = out / "own-notes.txt"
+        keep.write_text("Field notes")
+        original = {p.name: p.read_bytes() for p in out.iterdir()}
+        revised = Path(temp) / "revised.json"
+        revised.write_text(json.dumps(dict(json.loads(inputs), dates=["2026-07-01"])))
+        assert execute("shade.py", revised, "--out", out).returncode == 2
+        assert original == {p.name: p.read_bytes() for p in out.iterdir()}
+        # A fresh or deliberately pre-created empty directory still works.
+        second = Path(temp) / "new"
+        assert execute("shade.py", revised, "--out", second).returncode == 0
+        assert sorted(p.suffix for p in second.iterdir()) == [".csv", ".json", ".svg"]
+    print("Self-overlap rejected with original input bytes preserved; mixed runs rejected with prior artifacts and user notes intact; fresh and empty destinations passed.")
+
+
 def artifacts():
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "demo"
@@ -89,7 +156,7 @@ def artifacts():
         assert cmd.returncode == 0, cmd.stderr
         data = json.loads((out / "summary.json").read_text())
         for path in out.iterdir():
-            assert path.read_bytes() == (ROOT / "evidence/v1/base" / path.name).read_bytes(), str(path)
+            assert path.read_bytes() == (ROOT / "evidence/v3/base" / path.name).read_bytes(), str(path)
         for day in data["days"]:
             slug = day["date"]
             with (out / f"{slug}.csv").open() as f:
@@ -119,4 +186,6 @@ def artifacts():
 if __name__ == "__main__":
     geometry_tests()
     coordinates()
+    safe_output_tests()
+    refined_times()
     artifacts()
