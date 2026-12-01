@@ -1,0 +1,10 @@
+# Iterations
+
+| Stage | Kind | Question, intervention and observed outcome | Remaining issue |
+| --- | --- | --- | --- |
+| V0 | Substantive mechanism | Before building the editor, implemented spatial quadrature coefficients, selected three original arrays and exercised the field through an independent direct trigonometric sum. At 51 points with opposing sources the bisector cancelled. Same-phase mirror coefficients agreed across five positions. Finite source centres avoid a singularity. The probe became the release core suite. See evidence/v0-run.txt. | Establish the continuous field to exported file link and usable source controls on a small screen. |
+| V1 | Substantive workflow | Editable source locations and phases, shared wavelength, frozen or live prints, three paired inks, editable gallery, local shelf, validated portable recipes, and full-resolution PNG export. Keyboard and pointer controls operate the same model. Real desktop and mobile browser flows, downloaded files and readback in evidence/. | Narrow engraved strokes look more irregular in the screen preview than solid areas. Further review should assess visual sampling and whether edit feedback is easy to find when the inspector extends below the viewport. |
+
+## Author inspection
+
+Opened both full-page Chromium screenshots after operating the editor. At 1280 × 900, the desktop image puts the double-ink field at the left and the control column alongside. Pins A and B remain legible on solid shapes, numeric values correspond to the selected B, and the gallery appears immediately below the transport. The engraved contour shoulders have visible pixel texture at some angles. At 390 × 844 the mobile image shows a changed, three-source green-and-ochre composition. The selected C is visible among both the pins and buttons. The stacked rail extends down the document; all sampled controls were reachable by touch or focus, without sideways scrolling. These are author observations. Independent review is tracked separately.

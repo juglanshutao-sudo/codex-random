@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2e8"><title>Ripple Plate — Wave print studio</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header>
+  <div class="brand"><svg viewBox="0 0 58 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 44c0-18 12-33 27-33s27 15 27 33M8 44c0-15 9-26 21-26s21 11 21 26M14 44c0-11 7-19 15-19s15 8 15 19M20 44c0-7 4-12 9-12s9 5 9 12M26 44c0-3 1-5 3-5s3 2 3 5"/></g></svg><div><h1>Ripple <i>Plate</i></h1><p>Interference print studio</p></div></div>
+  <div class="files"><button id="open">Open recipe</button><button id="export" class="primary">Export print <span aria-hidden="true">↓</span></button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</header>
+<div class="workbench">
+<section aria-label="Print and studies" class="editor">
+  <div class="figure-heading"><h2 id="title"></h2><span id="plate-state">Frozen frame</span></div>
+  <div class="mount"><div class="field-wrap" id="art"><canvas id="field" width="750" height="500" role="img" aria-label="Interference print"></canvas><div id="markers"></div></div></div>
+  <div class="transport"><button id="play" aria-pressed="false">▶ Animate</button><span id="frame">042°</span><button id="handles" aria-pressed="true">Hide pins</button></div>
+  <p class="hint">Drag a pin to move a source, or use the position controls.</p>
+  <div class="studies"><h3>Starting plates</h3><div id="gallery"></div></div>
+</section>
+<aside aria-label="Plate settings">
+  <div class="aside-heading"><span class="kicker">Press settings</span><h2>Wave controls</h2></div>
+  <section class="group"><div class="group-head"><h3>Sources</h3><span class="numeric" id="count"></span></div><div id="source-row" class="source-row"></div>
+    <div class="coordinates"><label>Position X<input type="number" min="0" max="150" step="any" id="x"></label><label>Position Y<input type="number" min="0" max="100" step="any" id="y"></label></div>
+    <label class="range" for="phase"><span>Source phase</span><output id="phase-value" for="phase"></output></label><input id="phase" type="range" min="0" max="360" step="1" aria-label="Source phase in degrees">
+    <button class="subtle" id="remove">Remove source</button>
+  </section>
+  <section class="group">
+    <label class="range" for="wavelength"><span>Wavelength</span><output id="wave-value" for="wavelength"></output></label><input id="wavelength" type="range" min="8" max="40" step="1" aria-label="Wavelength in plate units">
+    <div class="range-ends"><span>Dense</span><span>Open</span></div>
+  </section>
+  <section class="group"><h3>Ink pair</h3><div id="inks" class="ink-row"></div><p id="ink-name"></p></section>
+  <section class="group recipe"><h3>Recipe</h3><div><button id="save">Save to shelf</button><button id="download">Download JSON</button></div><button class="subtle" id="recall">Reopen shelf recipe</button></section>
+</aside></div>
+<footer><p id="status" role="status">Ready to print.</p><span>150 × 100 plate units</span></footer>
+</main><script src="engine.js"></script><script src="studio.js"></script></body></html>

@@ -1,0 +1,4 @@
+2026-12-01 — author verification, Chromium 156.0.8078.79
+python tests/browser.py evidence
+PASS Chromium 156.0.8078.79. Desktop drag, keyboard, live/freeze, PNG (246 independent pixels), JSON round trip, shelf reload, invalid recipe preservation. Mobile touch, X/Y, wavelength, no overflow. Artifacts: evidence
+URLs loaded from a loopback HTTP server. Browser context offline during editing/export. A managed Chromium policy blocked navigation to local file URLs, so the verified entry point is HTTP.
