@@ -76,7 +76,7 @@ An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo exper
 
 运行 ` python -B clockscatter.py analyze examples/frequency.csv --period 0.25 --m 1 2 8 `
 
-[源码](../../../clock-scatter--55f5--p01) · [项目记录](../../../clock-scatter--55f5--p01/project.json) · [运行说明](../../../clock-scatter--55f5--p01/README.md) · [证据](../../../clock-scatter--55f5--p01/docs/protocol.md) · [证据](../../../clock-scatter--55f5--p01/docs/iterations.md) · [证据](../../../clock-scatter--55f5--p01/evidence/frozen/replicates.csv.gz) · [证据](../../../clock-scatter--55f5--p01/evidence/frozen/summary.csv) · [证据](../../../clock-scatter--55f5--p01/evidence/frozen/decisions.json) · [证据](../../../clock-scatter--55f5--p01/evidence/study.png) · [示例](../../../clock-scatter--55f5--p01/examples) · [证据](../../../clock-scatter--55f5--p01/evidence) · [评审](reviews/P01-methods.md)
+[源码](../../../clock-scatter--55f5--p01) · [项目记录](../../../clock-scatter--55f5--p01/project.json) · [运行说明](../../../clock-scatter--55f5--p01/README.md) · [证据](../../../clock-scatter--55f5--p01/docs/protocol.md) · [证据](../../../clock-scatter--55f5--p01/docs/iterations.md) · [证据](../../../clock-scatter--55f5--p01/evidence/frozen/replicates.csv.gz) · [证据](../../../clock-scatter--55f5--p01/evidence/frozen/summary.csv) · [证据](../../../clock-scatter--55f5--p01/evidence/frozen/decisions.json) · [证据](../../../clock-scatter--55f5--p01/evidence/study.png) · [示例](../../../clock-scatter--55f5--p01/examples) · [证据](../../../clock-scatter--55f5--p01/evidence) · [评审](reviews/P01-methods.md) · [评审](reviews/P01-replica.md) · [评审](reviews/P01-scholar.md)
 
 项目记录 SHA-256 `352df980b4582a411c9f3d657fc476e9acd791e611082a01e5ddc952033792e1`
 
@@ -90,7 +90,7 @@ An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo exper
 
 运行 ` python3 turnwitness.py 0 0 134217728 134217729 134217729 134217730 `
 
-[源码](../../../turn-witness--55f5--p02) · [项目记录](../../../turn-witness--55f5--p02/project.json) · [运行说明](../../../turn-witness--55f5--p02/README.md) · [入口](../../../turn-witness--55f5--p02/turnwitness.py) · [证据](../../../turn-witness--55f5--p02/evidence/protocol.md) · [证据](../../../turn-witness--55f5--p02/evidence/v0.json) · [证据](../../../turn-witness--55f5--p02/evidence/v1-primary.json) · [证据](../../../turn-witness--55f5--p02/evidence/example.json) · [证据](../../../turn-witness--55f5--p02/STAGES.md) · [证据](../../../turn-witness--55f5--p02/evidence) · [评审](reviews/P02-methods.md)
+[源码](../../../turn-witness--55f5--p02) · [项目记录](../../../turn-witness--55f5--p02/project.json) · [运行说明](../../../turn-witness--55f5--p02/README.md) · [入口](../../../turn-witness--55f5--p02/turnwitness.py) · [证据](../../../turn-witness--55f5--p02/evidence/protocol.md) · [证据](../../../turn-witness--55f5--p02/evidence/v0.json) · [证据](../../../turn-witness--55f5--p02/evidence/v1-primary.json) · [证据](../../../turn-witness--55f5--p02/evidence/example.json) · [证据](../../../turn-witness--55f5--p02/STAGES.md) · [证据](../../../turn-witness--55f5--p02/evidence) · [评审](reviews/P02-methods.md) · [评审](reviews/P02-replica.md) · [评审](reviews/P02-scholar.md)
 
 项目记录 SHA-256 `8957543290fa4bc0d966e9eb51c686d2768e70a45b2736f0bebc4c6fcf738760`
 
@@ -104,7 +104,7 @@ An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo exper
 
 运行 ` python decay.py evidence/v1/example.wav `
 
-[源码](../../../decay-bench--55f5--p03) · [项目记录](../../../decay-bench--55f5--p03/project.json) · [运行说明](../../../decay-bench--55f5--p03/README.md) · [证据](../../../decay-bench--55f5--p03/DESIGN.md) · [证据](../../../decay-bench--55f5--p03/STAGES.md) · [证据](../../../decay-bench--55f5--p03/evidence/v0.json) · [证据](../../../decay-bench--55f5--p03/evidence/v1/grid.csv) · [证据](../../../decay-bench--55f5--p03/evidence/v1/adverse.csv) · [证据](../../../decay-bench--55f5--p03/evidence/v1/summary.json) · [证据](../../../decay-bench--55f5--p03/evidence/v1/wav-result.json) · [证据](../../../decay-bench--55f5--p03/evidence/v1/tests.txt) · [证据](../../../decay-bench--55f5--p03/evidence) · [评审](reviews/P03-methods.md)
+[源码](../../../decay-bench--55f5--p03) · [项目记录](../../../decay-bench--55f5--p03/project.json) · [运行说明](../../../decay-bench--55f5--p03/README.md) · [证据](../../../decay-bench--55f5--p03/DESIGN.md) · [证据](../../../decay-bench--55f5--p03/STAGES.md) · [证据](../../../decay-bench--55f5--p03/evidence/v0.json) · [证据](../../../decay-bench--55f5--p03/evidence/v1/grid.csv) · [证据](../../../decay-bench--55f5--p03/evidence/v1/adverse.csv) · [证据](../../../decay-bench--55f5--p03/evidence/v1/summary.json) · [证据](../../../decay-bench--55f5--p03/evidence/v1/wav-result.json) · [证据](../../../decay-bench--55f5--p03/evidence/v1/tests.txt) · [证据](../../../decay-bench--55f5--p03/evidence) · [评审](reviews/P03-methods.md) · [评审](reviews/P03-replica.md) · [评审](reviews/P03-scholar.md)
 
 项目记录 SHA-256 `2295d300e6e6500aa7c9ac592c7385943636f7240d6d511fa2104e62d314c5a9`
 
@@ -118,7 +118,7 @@ An indexed fractional-frequency CSV analyzer and preregistered Monte Carlo exper
 
 运行 ` python seatforge.py examples/crossing.json `
 
-[源码](../../../seat-forge--55f5--p04) · [项目记录](../../../seat-forge--55f5--p04/project.json) · [运行说明](../../../seat-forge--55f5--p04/README.md) · [入口](../../../seat-forge--55f5--p04/seatforge.py) · [证据](../../../seat-forge--55f5--p04/evidence/witness.json) · [证据](../../../seat-forge--55f5--p04/evidence/summary.json) · [证据](../../../seat-forge--55f5--p04/evidence/panel.jsonl) · [证据](../../../seat-forge--55f5--p04/evidence/exhaustive.jsonl.gz) · [证据](../../../seat-forge--55f5--p04/docs/preregistration.md) · [证据](../../../seat-forge--55f5--p04/docs/stages.md) · [示例](../../../seat-forge--55f5--p04/examples) · [证据](../../../seat-forge--55f5--p04/evidence) · [评审](reviews/P04-methods.md)
+[源码](../../../seat-forge--55f5--p04) · [项目记录](../../../seat-forge--55f5--p04/project.json) · [运行说明](../../../seat-forge--55f5--p04/README.md) · [入口](../../../seat-forge--55f5--p04/seatforge.py) · [证据](../../../seat-forge--55f5--p04/evidence/witness.json) · [证据](../../../seat-forge--55f5--p04/evidence/summary.json) · [证据](../../../seat-forge--55f5--p04/evidence/panel.jsonl) · [证据](../../../seat-forge--55f5--p04/evidence/exhaustive.jsonl.gz) · [证据](../../../seat-forge--55f5--p04/docs/preregistration.md) · [证据](../../../seat-forge--55f5--p04/docs/stages.md) · [示例](../../../seat-forge--55f5--p04/examples) · [证据](../../../seat-forge--55f5--p04/evidence) · [评审](reviews/P04-methods.md) · [评审](reviews/P04-replica.md) · [评审](reviews/P04-scholar.md)
 
 项目记录 SHA-256 `e45363940ef0aa18e6efa55ff26adfea4c1e253f383ce36811975f44f839096a`
 
