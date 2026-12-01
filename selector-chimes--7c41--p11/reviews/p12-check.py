@@ -7,6 +7,7 @@ from threading import Thread
 from urllib.parse import urlparse
 import hashlib
 import json
+import sys
 import wave
 import numpy as np
 from playwright.sync_api import sync_playwright
@@ -46,6 +47,45 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(root))) as 
     assert master.read_bytes() == (root/"editions/407-night-call.wav").read_bytes()
     initial = json.loads(download("#json","init.json").read_text())
     assert initial["trunk"]==3 and [e["port"] for e in initial["events"] if e["kind"]=="hunt"]==[1,2,3]
+    if "--final" in sys.argv:
+        lookup = initial["events"]
+        rate = initial["rate"]
+        cases = [next(e for e in lookup if e["kind"]=="hunt" and e["port"]==2),
+                 next(e for e in lookup if e["kind"]=="make" and e["group"]==1 and e["step"]==9)]
+        observed = []
+        for event in cases:
+            at = (event["frame"]+5)/rate
+            page.locator("#seek").evaluate("(e,t)=>{e.value=t;e.dispatchEvent(new Event('input'))}",at)
+            values = [page.locator("#"+i).inner_text() for i in ["groupLevel","outlet","finalLevel","contact"]]
+            sizes = page.locator(".readouts b").evaluate_all("es=>es.map(e=>parseFloat(getComputedStyle(e).fontSize))")
+            assert min(sizes)>=12
+            observed.append(values)
+        assert observed==[["04","02 忙","—","—"],["04","03 已接","09","—"]]
+        def samples(path):
+            with wave.open(str(path)) as handle:
+                assert handle.getframerate()==rate and handle.getnchannels()==2
+                return np.frombuffer(handle.readframes(handle.getnframes()),"<i2").reshape(-1,2).astype(int)
+        stems = []
+        pos = aud.evaluate("e=>e.currentTime")
+        for lane in ("0","1","2"):
+            page.select_option("#monitor",lane)
+            page.wait_for_function("document.querySelector('audio').readyState>=2")
+            assert abs(aud.evaluate("e=>e.currentTime") - pos) < 1/rate
+            stems.append(samples(download("#wav",f"track-{lane}.wav")))
+        difference=int(np.max(abs(sum(stems) - samples(master))))
+        assert difference<=2 and all(np.max(abs(s))>1000 for s in stems)
+        page.locator("#play").click()
+        page.wait_for_function("!document.querySelector('audio').paused")
+        before=aud.evaluate("e=>e.currentTime")
+        page.select_option("#monitor","0")
+        page.wait_for_function("(t)=>document.querySelector('audio').currentTime > t+.13",arg=before)
+        assert not aud.evaluate("e=>e.paused")
+        page.locator("#play").click()
+        page.select_option("#monitor","-1")
+        assert download("#wav","restored.wav").read_bytes()==master.read_bytes()
+        report["final"] = {"readouts":observed,"min_value_font_px":min(sizes),
+                           "stem_sum_max_difference_lsb":difference,"preserved_position":pos,
+                           "unchanged_master_after_listen":True, "continued_playing_on_switch":True}
     page.locator("#number").fill("090")
     for i in [2,3]: page.locator("#ports button").nth(i).click()
     page.locator("#apply").click()
