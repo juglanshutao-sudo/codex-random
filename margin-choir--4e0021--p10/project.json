@@ -10,11 +10,26 @@
   "core_mechanism": "Compile author cue/recording pairs into a single extended audio-description edit map that holds images during overflow, retimes captions and renders an accessible deliverable.",
   "inputs_outputs": "Video, timestamped description audio/text and captions → rendered edition plus traceable extension/caption plan.",
   "project_path": "margin-choir--4e0021--p10",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
+  "status": "review_pending",
+  "version": "V1",
+  "keywords": [
+    "audio description",
+    "extended video",
+    "source time mapping",
+    "WebVTT",
+    "short film"
+  ],
+  "run": "python choir.py render sample/edition.json --out my-edition",
+  "demo": "edition/described.mp4",
+  "evidence": [
+    "DESIGN.md",
+    "edition/captions.vtt",
+    "edition/timing.json",
+    "evidence/contact-sheet.jpg",
+    "evidence/decoded-film.json",
+    "evidence/tests.txt",
+    "evidence/v0.txt",
+    "LICENSE.md"
+  ],
   "review": []
 }

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "video": "second-light.mp4",
+  "captions": "source.vtt",
+  "protected": [
+    [
+      312,
+      352
+    ]
+  ],
+  "cues": [
+    {
+      "id": "title",
+      "text": "Second Light. A paper boat approaches a dark lighthouse.",
+      "start_frame": 0,
+      "end_frame": 102,
+      "mode": "inline",
+      "clip": "title.wav"
+    },
+    {
+      "id": "beam",
+      "text": "The lantern opens. A gold beam finds a torn red sail.",
+      "start_frame": 212,
+      "end_frame": 258,
+      "mode": "extend",
+      "clip": "beam.wav"
+    },
+    {
+      "id": "reply",
+      "text": "A tiny lamp glows in the fold of the boat.",
+      "start_frame": 258,
+      "end_frame": 258,
+      "mode": "extend",
+      "clip": "reply.wav"
+    },
+    {
+      "id": "depart",
+      "text": "Two lights shine across the water as the boat sails on.",
+      "start_frame": 394,
+      "end_frame": 517,
+      "mode": "inline",
+      "clip": "depart.wav"
+    }
+  ]
+}

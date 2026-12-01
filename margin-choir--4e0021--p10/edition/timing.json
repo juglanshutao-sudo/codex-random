@@ -1,0 +1,80 @@
+{
+  "fps": "24",
+  "source_frames": 528,
+  "output_frames": 619,
+  "width": 640,
+  "height": 360,
+  "rate": 48000,
+  "cues": [
+    {
+      "id": "title",
+      "mode": "inline",
+      "start_frame": 0,
+      "end_frame": 102,
+      "output_start_frame": 0,
+      "output_start_sample": 0,
+      "voice_samples": 162786,
+      "hold_frames": 0,
+      "text": "Second Light. A paper boat approaches a dark lighthouse.",
+      "mix_gain": 1
+    },
+    {
+      "id": "beam",
+      "mode": "extend",
+      "start_frame": 212,
+      "end_frame": 258,
+      "output_start_frame": 212,
+      "output_start_sample": 424000,
+      "voice_samples": 171484,
+      "hold_frames": 40,
+      "text": "The lantern opens. A gold beam finds a torn red sail.",
+      "mix_gain": 1
+    },
+    {
+      "id": "reply",
+      "mode": "extend",
+      "start_frame": 258,
+      "end_frame": 258,
+      "output_start_frame": 298,
+      "output_start_sample": 596000,
+      "voice_samples": 100796,
+      "hold_frames": 51,
+      "text": "A tiny lamp glows in the fold of the boat.",
+      "mix_gain": 1
+    },
+    {
+      "id": "depart",
+      "mode": "inline",
+      "start_frame": 394,
+      "end_frame": 517,
+      "output_start_frame": 485,
+      "output_start_sample": 970000,
+      "voice_samples": 144546,
+      "hold_frames": 0,
+      "text": "Two lights shine across the water as the boat sails on.",
+      "mix_gain": 1
+    }
+  ],
+  "segments": [
+    {
+      "kind": "source",
+      "source": 0,
+      "output": 0,
+      "frames": 258
+    },
+    {
+      "kind": "hold",
+      "source": 257,
+      "output": 258,
+      "frames": 91
+    },
+    {
+      "kind": "source",
+      "source": 258,
+      "output": 349,
+      "frames": 270
+    }
+  ],
+  "source_has_audio": true,
+  "peak_before_encoding": 0.5734379
+}
