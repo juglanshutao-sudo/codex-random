@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P16",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P16",
+  "title": "Steel Triage",
+  "category": "E",
+  "owner": "/root/research_systems",
+  "purpose": "For learners and inspection analysts reviewing labeled steel surface measurements.",
+  "main_user_action": "Train offline, predict ranked fault labels with abstention, trace feature contributions and record editable reviewer decisions.",
+  "core_mechanism": "Fit a measured multiclass model with distinct evaluation/calibration data, score confidence and retain traceable per-row model explanations and overrides.",
+  "inputs_outputs": "Open UCI labeled steel measurements and independent rows → trained model, review queue, model card and evaluation.",
+  "project_path": "steel-triage--4e0021--p16",
+  "status": "registered",
+  "version": "claim",
+  "keywords": [],
+  "run": null,
+  "demo": null,
+  "evidence": [],
+  "review": []
+}

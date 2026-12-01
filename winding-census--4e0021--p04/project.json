@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P04",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P04",
+  "title": "Winding Fill Census",
+  "category": "F",
+  "owner": "/root/winding",
+  "purpose": "For vector artists and graphics engineers checking compound directed contours.",
+  "main_user_action": "Compare filled regions under even-odd and nonzero winding, reverse selected contours and examine disjoint examples.",
+  "core_mechanism": "Partition polygonal walks by edge crossing heights, integrate winding bands using rational arithmetic and compare compound/retraced contour classes against an independent sampling oracle.",
+  "inputs_outputs": "Rational directed polygon walks and orientation families → exact areas per winding multiplicity and disagreement witnesses.",
+  "project_path": "winding-census--4e0021--p04",
+  "status": "registered",
+  "version": "claim",
+  "keywords": [],
+  "run": null,
+  "demo": null,
+  "evidence": [],
+  "review": []
+}

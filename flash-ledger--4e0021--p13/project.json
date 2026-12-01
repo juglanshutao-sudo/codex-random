@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P13",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P13",
+  "title": "Flash Ledger",
+  "category": "G",
+  "owner": "/root/flash",
+  "purpose": "For embedded programmers qualifying event-log recovery under interrupted writes.",
+  "main_user_action": "Append framed records to simulated NOR flash, interrupt program and sector rotation steps, recover and validate the acknowledged prefix.",
+  "core_mechanism": "Model erased bits, one-way programming, erase sectors, wrap and commit markers; enumerate interrupted write prefixes and compare against an independent durability oracle.",
+  "inputs_outputs": "Geometry and append trace → recovered records, cut-point matrix and replayable failing states.",
+  "project_path": "flash-ledger--4e0021--p13",
+  "status": "registered",
+  "version": "claim",
+  "keywords": [],
+  "run": null,
+  "demo": null,
+  "evidence": [],
+  "review": []
+}

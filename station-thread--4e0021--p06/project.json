@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P06",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P06",
+  "title": "Station Thread",
+  "category": "C",
+  "owner": "/root/transit",
+  "purpose": "For transit feed editors auditing step-free routes through a station.",
+  "main_user_action": "Compare accessible and unrestricted entrance-to-platform paths, disable particular lifts and inspect why platforms become unreachable.",
+  "core_mechanism": "Build a directed multigraph of GTFS Pathways with mode, directionality, traversal-time and conditional accessibility evidence; compute route witnesses and lift-outage sensitivity.",
+  "inputs_outputs": "GTFS stops, pathways and levels → per-entrance reachability, annotated paths and disruption report.",
+  "project_path": "station-thread--4e0021--p06",
+  "status": "registered",
+  "version": "claim",
+  "keywords": [],
+  "run": null,
+  "demo": null,
+  "evidence": [],
+  "review": []
+}

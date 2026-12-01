@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P14",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P14",
+  "title": "Deb Delta",
+  "category": "C",
+  "owner": "/root/deb",
+  "purpose": "For maintainers investigating differences between independently built Debian package files.",
+  "main_user_action": "Compare two archives, follow differences through ar members, compressed tar archives, headers, control and payload and save a diagnosis. Distinguish material installed-path/maintainer-script/conffile changes, and consistency of package checksums.",
+  "core_mechanism": "Layer-aware canonical comparisons distinguish packaging metadata from changed installed content, retaining exact member paths and source evidence.",
+  "inputs_outputs": "Two .deb files → readable and machine-readable findings with reproducible examples.",
+  "project_path": "deb-delta--4e0021--p14",
+  "status": "registered",
+  "version": "claim",
+  "keywords": [],
+  "run": null,
+  "demo": null,
+  "evidence": [],
+  "review": []
+}

@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-heliograph-4e0021-P07",
+  "batch_id": "20261201-heliograph-4e0021",
+  "slot": "P07",
+  "title": "Script Link",
+  "category": "C",
+  "owner": "/root/marc",
+  "purpose": "For cataloguers validating parallel-script MARC21 descriptions.",
+  "main_user_action": "Pair an 880 parallel representation with its base field and classify ambiguous, missing and unmatched links.",
+  "core_mechanism": "Index record-local $6 linking tags, occurrence numbers, repeat counts and explicit unlinked occurrences without flattening repeated subfields.",
+  "inputs_outputs": "MARCXML collection → bilingual field concordance and reviewable row diagnostics.",
+  "project_path": "script-link--4e0021--p07",
+  "status": "registered",
+  "version": "claim",
+  "keywords": [],
+  "run": null,
+  "demo": null,
+  "evidence": [],
+  "review": []
+}
