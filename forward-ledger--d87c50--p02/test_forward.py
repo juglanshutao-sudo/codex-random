@@ -1,0 +1,54 @@
+import math
+import unittest
+from fractions import Fraction
+from itertools import product
+
+from forward import Model, forward, exact_paths, decimal_log, fraction_log, logsum
+
+
+class ForwardTests(unittest.TestCase):
+    def setUp(self):
+        self.model = Model([1, 2], [[1, 3], [0, 2]], [[2, 1, 0], [1, 4, 0]])
+
+    def test_empty_short_and_impossible(self):
+        for length in range(4):
+            for seq in product(range(3), repeat=length):
+                target = fraction_log(exact_paths(self.model, seq))
+                self.assertEqual(target, decimal_log(self.model, seq))
+                for mode in ('raw', 'scaled', 'log'):
+                    result = forward(self.model, seq, mode)
+                    if target == -math.inf:
+                        self.assertEqual(result.logp, target)
+                    else:
+                        self.assertAlmostEqual(result.logp, target, places=12)
+
+    def test_orientation_and_terminal_sum(self):
+        self.assertEqual(exact_paths(self.model, [0, 1]), Fraction(349, 1350))
+        self.assertAlmostEqual(forward(self.model, [0, 1], 'log').logp,
+                               math.log(349 / 1350))
+
+    def test_zero_incoming_column(self):
+        model = Model([1, 0], [[1, 0], [1, 0]], [[1], [1]])
+        for mode in ('raw', 'scaled', 'log'):
+            self.assertEqual(forward(model, [0]*3, mode, 'nonzero').logp, 0)
+
+    def test_work(self):
+        seq = [0]*5
+        full = forward(self.model, seq, 'log', 'full')
+        sparse = forward(self.model, seq, 'log', 'nonzero')
+        self.assertEqual((full.edges, sparse.edges), (16, 12))
+        self.assertEqual(full.logp, sparse.logp)
+
+    def test_logsum(self):
+        self.assertEqual(logsum([-math.inf, -math.inf]), -math.inf)
+        self.assertEqual(logsum([]), -math.inf)
+        self.assertAlmostEqual(logsum([0, -42]), math.log1p(math.exp(-42)), places=26)
+
+    def test_validation(self):
+        for seq in ([-1], [3], [True], [0, 2, 3]):
+            with self.assertRaises(ValueError):
+                forward(self.model, seq, 'raw')
+        for model in (([0], [[1]], [[1]]), ([1], [[-1]], [[1]]),
+                      ([1], [[1]], [[]]), ([1, 1], [[1], [1]], [[1], [1]])):
+            with self.assertRaises(ValueError):
+                Model(*model)
