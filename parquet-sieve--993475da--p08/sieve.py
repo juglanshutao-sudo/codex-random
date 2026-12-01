@@ -185,6 +185,8 @@ def pack_where_args(arguments, parser):
     packed = []
     tokens = iter(arguments)
     for token in tokens:
+        if token.startswith("--where="):
+            parser.error("use --where COLUMN OP [VALUE]")
         if token != "--where":
             packed.append(token)
             continue
@@ -200,7 +202,7 @@ def pack_where_args(arguments, parser):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("file", type=Path)
     parser.add_argument("--where", metavar="COLUMN OP [VALUE]", action="append", type=json.loads, required=True,
                         help="COLUMN OP [VALUE]; repeat for AND. Operators: eq, ne, lt, le, "
