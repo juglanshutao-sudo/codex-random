@@ -20,11 +20,12 @@
   ],
   "project_path": "projects/cue-proof--a77c75db--p05",
   "work_branch": "lab/20261201-a77c75db",
-  "status": "core_validated",
-  "last_material_progress_at": "2026-12-01T18:22:08.502245+00:00",
+  "status": "in_review",
+  "last_material_progress_at": "2026-12-01T18:51:00.810156+00:00",
   "replaces_claim_event": null,
   "risks": "保留块与 CRLF、区分合法叠置与无效间隔",
   "validation": "样本字节比对与二次无变化",
-  "blocker_or_next_action": "Implement and verify complete workflow; independent review pending.",
-  "last_verified_evidence": "byte-preserving subtitle workflow vs default remux"
+  "blocker_or_next_action": "Independent verification, issue closure and complete release integration.",
+  "last_verified_evidence": "byte-preserving subtitle workflow vs default remux",
+  "source_commit": "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179"
 }

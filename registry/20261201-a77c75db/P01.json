@@ -20,11 +20,12 @@
   ],
   "project_path": "projects/damage-atlas--a77c75db--p01",
   "work_branch": "lab/20261201-a77c75db",
-  "status": "core_validated",
-  "last_material_progress_at": "2026-12-01T18:22:08.493049+00:00",
+  "status": "in_review",
+  "last_material_progress_at": "2026-12-01T18:51:00.801550+00:00",
   "replaces_claim_event": null,
   "risks": "最优分割代价、重叠像素和设备模型",
   "validation": "小集合穷举作真值，共线、嵌套和棋盘分布",
-  "blocker_or_next_action": "Implement and verify complete workflow; independent review pending.",
-  "last_verified_evidence": "four-pixel rectangle partition oracle"
+  "blocker_or_next_action": "Independent verification, issue closure and complete release integration.",
+  "last_verified_evidence": "four-pixel rectangle partition oracle",
+  "source_commit": "8cfaed5f7d8c87399ab8e6e7f54f134a16c8c179"
 }
