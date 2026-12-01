@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-423832b170",
+  "project_id": "20261201-423832b170-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "project_path": "retrograde-room--423832--p14",
+  "title": "Retrograde Room",
+  "category": "D",
+  "purpose": "作曲者为短旋律编排可重演的逆行与增值卡农",
+  "main_user_action": "编辑短谱、试听指定声部或段落，然后导出多轨 MIDI 对照逐拍台账",
+  "core_mechanism": "用分数时值组合延迟、逆行、增减值、镜像与移调，编译精确 MIDI、立体声试听和声部走向表",
+  "keywords": ["卡农", "counterpoint", "逆行", "MIDI", "分数节拍"],
+  "version": "V3",
+  "status": "V3 已构建，V2 已独立复验",
+  "demo": "demo/mix.wav",
+  "run": "python room.py build examples/threading-water.canon -o take-one",
+  "evidence": ["evidence/V0.txt", "evidence/V1-midi.txt", "evidence/V2-tests.txt", "evidence/V3-tests.txt", "evidence/V3-crosscheck.txt", "docs/iterations.md"],
+  "review": "../_lab/batches/20261201-423832b170/reviews/P14-functional.md",
+  "exploration": false,
+  "demand_evidence": {"source":"https://musescore.org/en/comment/25582","scope":"A musician describes reversing a copied phrase for use when writing canons. A second contributor discusses a MIDI round trip.","assessment":"docs/design.md"}
+}

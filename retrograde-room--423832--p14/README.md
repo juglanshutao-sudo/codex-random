@@ -32,6 +32,7 @@ Write pitch and duration together, using a colon. C4 is MIDI 60. Accidentals are
 | delay | 0 | nonnegative quarter beats |
 | scale | 1 | positive multiplier |
 | transpose | 0 | –127 to +127 semitones, output pitch must fit 0–127 |
+| invert | omitted | reflect written pitch in semitones about an absolute pivot, e.g. D4, before transposing |
 | instrument | felt | felt, pluck, glass, reed |
 | velocity | 86 | 1–127 |
 | pan | 64 | 0 left, 127 right |
@@ -42,10 +43,22 @@ A sounding event needs at least three PCM frames for the preview’s attack and 
 
 ### Read a passage
 
-The ledger splits at every event boundary and at every meter-denominator unit. Each row describes a half-open interval. Bar and beat count from 1. In a voice column, `A4@2` attacks note 2, `~A4@2` holds it, `R@8` starts rest 8 and a dot marks time outside the part. The last column gives the signed semitone distance from each sounding voice to each later voice in declaration order.
+The ledger splits at every event boundary and at every meter-denominator unit. Each row describes a half-open interval. Bar and beat count from 1. In a voice column, `A4@2` attacks note 2, `~A4@2` holds it, `R@8` starts rest 8 and a dot marks time outside the part. The `intervals_st` column gives the signed semitone distance from each sounding voice to each later voice in declaration order. The `motion` column compares adjacent dyads. Contrary voices move in opposite directions, oblique motion holds one voice, parallel voices move by the same signed number of semitones, and similar voices move in the same direction by different amounts. Parallel unisons, fifths and octaves carry P1, P5 and P8 labels, including compound fifths and octaves. A rest interrupts the comparison. Voice leading is descriptive and makes no stylistic judgment.
 
 In *Threading Water*, listen for the plucked D–A leap in the left channel. The low reed enters two beats later and stretches each gesture to one-and-a-half times its original duration. At beat 3 (zero-based quarter time), the right-side glass voice opens on the high D at the opposite end of the phrase. The score ends with the reed alone. All notes, notation and synthetic timbres were created for this project. No recordings or soundfont samples are bundled. The original example, its generated MIDI, timeline and WAV are released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
+### Rehearse an answer
+
+Solo one voice, or repeat `--voice` for a duet. Crop a passage by its start and end quarter beats. Panning, level and envelope phase stay on the ensemble clock, so an excerpt can start inside a held note. A clipped excerpt may begin or end mid-waveform.
+
+```sh
+python room.py audition examples/threading-water.canon --voice Reflection --from-q 3 --to-q 7 -o reflection.wav
+python room.py audition examples/threading-water.canon --voice Towline --voice Shuttle --from-q 5/2 --to-q 9 -o duet.wav
+python room.py build examples/glass-corner.canon -o glass-corner
+```
+
+In [Glass Corner](examples/glass-corner.canon), the subject climbs from D4 to E4 while its inversion moves from D5 to C5. Their shared rest in the second bar resets the motion analysis. Changing `invert=D4` moves the mirror's pitch axis, and `order=reverse` can be combined with it for a retrograde inversion.
+
 ### Evidence and references
 
-The [clock pilot](evidence/V0.txt) compares fixed and exact tick grids. Run `python evidence/pilot.py` to repeat it. The [design notes](docs/design.md) describe the creative workflow and comparisons. Run `java tests/MidiProbe.java demo/voices.mid` with JDK 17+ to inspect the independent MIDI decode.
+The [clock pilot](evidence/V0.txt) compares fixed and exact tick grids. Run `python evidence/pilot.py` to repeat it. The [design notes](docs/design.md) describe the creative workflow and comparisons. Run `java tests/MidiProbe.java demo/voices.mid` with JDK 17+ to inspect the independent MIDI decode. For the release verification run `python evidence/check_demo.py`. The [iteration record](docs/iterations.md) links to independent findings and their retest.

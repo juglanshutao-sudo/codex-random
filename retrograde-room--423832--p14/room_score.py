@@ -62,6 +62,7 @@ class Voice:
     delay: Q
     scale: Q
     transpose: int
+    pivot: int | None
     line: int
 
 
@@ -90,7 +91,7 @@ def read_voice(words, line):
     if not words or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", words[0]):
         raise ValueError("voice needs an identifier such as Copper")
     defaults = dict(instrument="felt", velocity="86", pan="64", order="forward",
-                    delay="0", scale="1", transpose="0")
+                    delay="0", scale="1", transpose="0", invert=None)
     options = {}
     for option in words[1:]:
         key, equals, value = option.partition("=")
@@ -105,7 +106,8 @@ def read_voice(words, line):
     return Voice(words[0], opts["instrument"], integer(opts["velocity"], 1, 127, "velocity"),
                  integer(opts["pan"], 0, 127, "pan"), opts["order"],
                  rational(opts["delay"], allow_zero=True), rational(opts["scale"]),
-                 integer(opts["transpose"], -127, 127, "transpose"), line)
+                 integer(opts["transpose"], -127, 127, "transpose"),
+                 pitch_number(opts["invert"]) if opts["invert"] is not None else None, line)
 
 
 def compile_score(text):
@@ -139,7 +141,7 @@ def compile_score(text):
                                   rational(duration)))
             elif key == "voice":
                 voice = read_voice(values, line)
-                if voice.name in {"start_q", "end_q", "bar", "beat", "intervals_st"}:
+                if voice.name in {"start_q", "end_q", "bar", "beat", "intervals_st", "motion"}:
                     raise ValueError(f"voice name {voice.name!r} is reserved by the timeline")
                 if any(v.name == voice.name for v in voices):
                     raise ValueError(f"duplicate voice {voice.name!r}")
@@ -159,6 +161,8 @@ def compile_score(text):
         cursor = voice.delay
         for source, pitch, duration in (reversed(motif) if voice.order == "reverse" else motif):
             if pitch is not None:
+                if voice.pivot is not None:
+                    pitch = 2 * voice.pivot - pitch
                 pitch += voice.transpose
                 if not 0 <= pitch <= 127:
                     raise ScoreError(f"line {voice.line}: {voice.name} puts source {source} pitch outside 0..127")

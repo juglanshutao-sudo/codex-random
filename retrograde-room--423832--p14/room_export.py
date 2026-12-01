@@ -73,11 +73,32 @@ def slices(score):
         yield start, end, current
 
 
+def motion_between(before, after):
+    dx, dy = (new-old for old, new in zip(before, after))
+    if dx == dy == 0:
+        return None
+    if dx*dy < 0:
+        return "contrary"
+    if dx*dy == 0:
+        return "oblique"
+    if dx != dy:
+        return "similar"
+    interval = abs(after[1] - after[0])
+    if interval == 0:
+        return "parallel(P1)"
+    if interval % 12 == 0:
+        return "parallel(P8)"
+    if interval % 12 == 7:
+        return "parallel(P5)"
+    return "parallel"
+
+
 def write_timeline(score, path):
     unit = Q(4, score.meter[1])
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        writer.writerow(["start_q", "end_q", "bar", "beat", *(p.voice.name for p in score.parts), "intervals_st"])
+        writer.writerow(["start_q", "end_q", "bar", "beat", *(p.voice.name for p in score.parts), "intervals_st", "motion"])
+        previous = {}
         for start, end, events in slices(score):
             beat_position = start / unit
             bar, intra_bar = divmod(beat_position, score.meter[0])
@@ -92,5 +113,15 @@ def write_timeline(score, path):
                 cells.append(f"{prefix}{symbol}@{event.source}")
                 if event.pitch is not None:
                     sounding.append((part.voice.name, event.pitch))
-            intervals = " ".join(f"{a}/{b}={y-x:+d}" for (a, x), (b, y) in combinations(sounding, 2))
-            writer.writerow([start, end, bar + 1, intra_bar + 1, *cells, intervals])
+            current = {(a, b): (x, y) for (a, x), (b, y) in combinations(sounding, 2)}
+            intervals, movements = [], []
+            for pair, pitches in current.items():
+                label = "/".join(pair)
+                intervals.append(f"{label}={pitches[1]-pitches[0]:+d}")
+                if pair in previous:
+                    motion = motion_between(previous[pair], pitches)
+                    if motion:
+                        movements.append(f"{label}={motion}")
+            writer.writerow([start, end, bar + 1, intra_bar + 1, *cells,
+                             " ".join(intervals), " ".join(movements)])
+            previous = current
