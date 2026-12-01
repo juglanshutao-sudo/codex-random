@@ -32,6 +32,19 @@
     const [id,title,stage,lesson,count,tides,deadline,seed]=spec;
     return {...candidate(seed,count,tides,deadline),id,title,stage,lesson,chapter:i+2,seed};
   }
-  const api = {intro,candidate,specs,levelFrom,levels:()=>[intro,...specs.map(levelFrom)]};
+  const tierNames=['静水','逆潮','残灯'];
+  function challengeLevels(deck) {
+    return deck.flatMap((row,tier)=>row.map(([seed,shortest,first,viable],i)=>{
+      const card=i+1,stage=tierNames[tier];
+      return {...candidate(seed,4+tier,null,9+tier*2), id:'tide-'+(tier+1)+'-'+card,
+        title:stage+'第'+String(card).padStart(2,'0')+'签',stage,card,seed,tier,shortest,first,viable,
+        lesson:[
+          '先估计每次返航之后的岸灯，争取用更少的响次完成。',
+          '这一签必须至少候潮一次。有些首步虽安全，却会让后续缺光或误潮。',
+          '最多只有两种首步可以按时完成。留意哪些旅客必须互相补光，先给返程留船位。'
+        ][tier]};
+    }));
+  }
+  const api = {intro,candidate,specs,levelFrom,tierNames,challengeLevels,levels:()=>[intro,...specs.map(levelFrom)]};
   if(typeof module !== 'undefined') module.exports=api; else root.Routes=api;
 })(globalThis);

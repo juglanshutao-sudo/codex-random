@@ -37,3 +37,15 @@ python -m http.server 8000 --bind 127.0.0.1
 - `python tests/browser.py` 需要 Python Playwright 与 Chromium，可通过 `CHROMIUM` 指定可执行程序。在随机本机端口将关卡通关、重载、导出、导入、拒绝坏航谱并触屏操作，然后重建[桌面](evidence/desktop.png)与[窄屏](evidence/mobile.png)截图。
 - 关卡、原画、文字、算法和界面均为此项目原创，采用 [MIT 许可](LICENSE)。代码不打包外部字形、图像或音乐，使用系统中文字体。受管 Chromium 在本机 HTTP 上实际验收。限制本地文件存储的浏览器可使用航谱文件或本机 HTTP。
 - 负责人为 P14。设计、参照、V0 风险试验与阶段证据见[制作记录](docs/design.md)。
+
+## 三十六张潮签
+
+在“航线册”下半部选择潮签。静水、逆潮、残灯各 12 签，签号固定，便于与别人交换同一局的航谱。静水签最短 3–6 响，逆潮签 6–10 响，残灯签 8–12 响。逆潮与残灯的每张签均须至少候潮一次，也都有当前合法却必败的首步。残灯签最多仅两种首步能按时送达。绿色签号为已通关，悬停或屏幕阅读器可读个人纪录。
+
+```sh
+node tests/atlas.js
+node tools/make-atlas.cjs /tmp/ferry-atlas.js
+cmp atlas.js /tmp/ferry-atlas.js
+```
+
+生成器在可复现的整数种子序列中枚举并拒绝不满足难度的候选，只打包 36 个通过筛选的种子与核验数值。游戏打开时按固定种子重建旅客与潮位。独立检查使用另一种前向状态合并实现，从全部合法首步追踪到终点，并对后两档禁用候潮再搜一次。结果可逐签[查看](evidence/atlas/validation.json)。[残灯第一签的第六响实机复盘](evidence/atlas/replay.png)。

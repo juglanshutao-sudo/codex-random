@@ -51,6 +51,29 @@ with sync_playwright() as pw:
     page.locator('#wait').click()
     assert page.locator('#clock').inner_text()=='已过 1 / 10 响'
     page.locator('#rulesBtn').click();page.keyboard.press('Escape')
+    page.locator('#routesBtn').click()
+    assert page.locator('.atlasRow button').count()==36
+    page.get_by_role('button', name='残灯第01签', exact=True).click()
+    for load in [10,2,5,0,8,26,4,0,36]:
+        if load:
+            for i in range(6):
+                if load & (1 << i):pick(i)
+            page.locator('#sail').click()
+        else:page.locator('#wait').click()
+    assert '用时 9 响' in page.locator('#forecast').inner_text()
+    page.reload()
+    assert '全员抵岸' in page.locator('#forecast').inner_text()
+    page.locator('#log button').nth(5).click()
+    page.screenshot(path=shots/'atlas'/'replay.png', full_page=True)
+    page.locator('#resume').click()
+    with page.expect_download() as event:page.locator('#exportBtn').click()
+    hard_replay=json.loads(Path(event.value.path()).read_text())
+    assert hard_replay=={'format':'dengdu-replay','version':1,'route':'tide-3-1','moves':[10,2,5,0,8,26,4,0,36]}
+    page.locator('#goNext').click()
+    assert page.locator('#title').inner_text()=='残灯第02签'
+    page.locator('#routesBtn').click()
+    assert '纪录 9 响' in page.locator('.atlasRow button.cleared').get_attribute('aria-label')
+    page.keyboard.press('Escape')
     phone=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
     phone.goto(url);phone.evaluate('document.fonts.ready')
     phone.locator('[data-person="0"]').tap()
@@ -61,4 +84,4 @@ with sync_playwright() as pw:
     phone.screenshot(path=shots/'mobile.png', full_page=True)
     browser.close()
     assert not errors,errors
-print('PASS loopback HTTP entry, 3-crossing win, reload, undo, wait, hints, replay, download/import/rejection, keyboard close and touch (390 px).')
+print('PASS loopback HTTP entry, 3-crossing win, reload, undo, wait, hints, replay, download/import/rejection, keyboard close and touch (390 px). Cleared generated tide-3-1 in nine bells, replayed, exported and opened its next card.')

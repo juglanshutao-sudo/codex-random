@@ -2,7 +2,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const routes=Routes.levels();
-const byId=id=>routes.find(level=>level.id===id);
+const challenges=Routes.challengeLevels(TideDeck);
+const allRoutes=[...routes,...challenges];
+const byId=id=>allRoutes.find(level=>level.id===id);
 const key='dengdu.v1';
 const base=()=>({version:1,current:'reed',trips:{},best:{}});
 let book=base(), picked=0, viewing=null, hintDepth=0, storageOK=true, sceneKey='';
@@ -13,7 +15,7 @@ function restore() {
     const obj=JSON.parse(raw);
     if(obj.version!==1 || !byId(obj.current)) throw new Error();
     book.current=obj.current;
-    for(const l of routes) {
+    for(const l of allRoutes) {
       if(validTrip(l,obj.trips?.[l.id]))book.trips[l.id]=obj.trips[l.id];
       const best=obj.best?.[l.id];
       if(validTrip(l,best)&&Ferry.replay(l,best).at(-1).across===(1<<l.people.length)-1)book.best[l.id]=best;
@@ -52,9 +54,10 @@ function preview() {
   $('forecast').className='';
   if(viewing!==null){$('forecast').textContent='复盘中 · 正在查看第 '+viewing+' 响的局面。';return;}
   if(s.across===full(l)){
-    const shortest=Ferry.solve(l).length,idx=routes.indexOf(l);
-    $('forecast').innerHTML='<div class="win"><strong>全员抵岸</strong>　用时 '+s.bell+' 响 · 最短 '+shortest+' 响'+(idx<routes.length-1?' <button class="textBtn" id="goNext">下一航线 →</button>':'　全卷终')+'</div>';
-    if($('goNext'))$('goNext').onclick=()=>changeRoute(routes[idx+1].id);return;
+    const shortest=l.shortest??Ferry.solve(l).length;
+    const nextRoute=l.card?challenges.find(r=>r.tier===l.tier&&r.card===l.card+1):routes[routes.indexOf(l)+1];
+    $('forecast').innerHTML='<div class="win"><strong>全员抵岸</strong>　用时 '+s.bell+' 响 · 最短 '+shortest+' 响'+(nextRoute?' <button class="textBtn" id="goNext">下一航线 →</button>':'　全卷终')+'</div>';
+    if($('goNext'))$('goNext').onclick=()=>changeRoute(nextRoute.id);return;
   }
   if(s.bell>=l.deadline){$('forecast').textContent='天亮封渡，仍有旅客留在西岸。可撤回或从头试渡。';$('forecast').className='problem';return;}
   if(!picked){$('forecast').textContent='点选旅客预看安全余量，或候潮一响。';return;}
@@ -88,7 +91,7 @@ function renderBanks(l,s) {
 }
 function render() {
   const l=level(),s=state(), finished=s.across===full(l);
-  $('chapter').textContent='航线 '+String(l.chapter).padStart(2,'0')+'　/　'+l.stage;
+  $('chapter').textContent=(l.card?'潮签 '+String(l.card).padStart(2,'0'):'航线 '+String(l.chapter).padStart(2,'0'))+'　/　'+l.stage;
   $('title').textContent=l.title;
   $('mission').textContent='天亮前，把 '+l.people.length+' 位旅客全部送到东岸。';
   $('ship').textContent='渡船停靠'+bankName(s.boat);
@@ -131,6 +134,20 @@ $('routesBtn').onclick=()=>{
     b.innerHTML='<span class="routeName">'+String(l.chapter).padStart(2,'0')+'　'+l.title+'</span><small>'+l.people.length+' 人 · '+(book.best[l.id]?'纪录 '+book.best[l.id].length+' 响':l.stage)+'</small>';
     b.onclick=()=>{$('panel').close();changeRoute(l.id);};body.append(b);
   });
+  const grid=document.createElement('section');grid.className='atlas';
+  grid.innerHTML='<h3>潮签</h3><p class="statusHint">三档各十二签，同签的潮表与旅客固定。选一签即可开航。</p>';
+  Routes.tierNames.forEach((tier,i)=>{
+    const line=document.createElement('div');line.className='atlasRow';
+    const label=document.createElement('strong');label.textContent=tier;line.append(label);
+    const series=challenges.filter(l=>l.tier===i);
+    series.forEach(l=>{
+      const b=document.createElement('button');b.textContent=String(l.card).padStart(2,'0');
+      b.setAttribute('aria-label',l.title+(book.best[l.id]?'，纪录 '+book.best[l.id].length+' 响':''));
+      b.title=b.getAttribute('aria-label');if(book.best[l.id])b.className='cleared';
+      if(l.id===book.current)b.setAttribute('aria-current','true');
+      b.onclick=()=>{$('panel').close();changeRoute(l.id);};line.append(b);
+    });grid.append(line);
+  });body.append(grid);
 };
 $('rulesBtn').onclick=()=>{
   const d=dialog('渡船手册');
