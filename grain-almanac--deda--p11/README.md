@@ -6,9 +6,11 @@
 |---|---|
 | [霜齿 · 15 秒](album/01-rime.wav) | 从左侧稀落的亮点进入，约 8 秒处齿距变窄，随后单点又拉开。 |
 | [解冻线 · 17 秒](album/02-thaw.wav) | 倒放和降八度的长粒子从两侧叠入。中部 9 秒前后最密，尾部露出单个呼吸。 |
-| [退水刻度 · 16 秒](album/03-silt.wav) | 从右侧起，音束渐渐解开为接近等时的脉冲，末尾听见较长的铜片余音。 |
+| [退水刻度 · 16 秒](album/03-silt.wav) | 从右侧起，音束渐渐解开为接近等时的脉冲，窗峰从靠后移到靠前，末尾可以听到快起慢落的铜片余音。 |
 
 先听 [4 秒单声道原声](album/source.wav)，再听 [9.6 秒固定条件对照](album/comparison.wav)。每格 2.4 秒，顺序为 Hann 疏、Hann 密、尖窗疏、尖窗密。疏组取密组每四粒的一粒。全格共享增益，同一源帧、音高、声像和 160 毫秒粒长。横向比较留白，纵向比较单粒腹部的宽窄。
+
+[单粒起音对照 · 3 秒](album/attack-study.wav) 每秒两声，三格只改变同一 300 毫秒粒子的窗峰。第一格 45 毫秒就冲到窗峰，第二格约 150 毫秒，第三格约 255 毫秒。三个片段共用增益。第三章的谱面把这一动作倒过来演奏。
 
 ## 改谱与重演
 
@@ -28,8 +30,11 @@ python render.py --score score.json --out my-performance
 ```sh
 python evidence/probe.py
 python evidence/verify.py
+python evidence/verify_attack.py
 ```
 
-第二条需要 FFmpeg 与 FFplay，实测 7.1.5。它用独立进程重演全部文件，检查样本、左右声道、头尾、读源范围、种子隔离与错误谱。另以 FFmpeg 完整解码五条 WAV，再用 FFplay 的 SDL 虚拟声卡试播每条 0.5 秒。此次环境没有实体声卡。[V0 原始记录](evidence/v0.txt) · [V1 复核记录](evidence/v1.txt) · [渲染统计](album/render.json)
+后两条需要 FFmpeg 与 FFplay，实测 7.1.5。它用独立进程重演全部文件，检查样本、左右声道、头尾、读源范围、种子隔离与错误谱。另以 FFmpeg 完整解码发行版各条 WAV，再用 FFplay 的 SDL 虚拟声卡试播每条 0.5 秒。此次环境没有实体声卡。[V0 原始记录](evidence/v0.txt) · [V1 复核记录](evidence/v1.txt) · [渲染统计](album/render.json)
 
 V2 改谱检查会报出章 ID、从 0 算起的控制点索引和错误值。试运行 `python evidence/edit_checks.py` 可见拼错字段、密度越界、时间点倒序时如何定位；三例均保留原演奏。[改前](evidence/v2-before.txt) · [改后](evidence/v2-after.txt) · [回归](evidence/v2-regression.txt)
+
+V3 在 partikkel 的起落音形状参照上增加一个可连续写谱的窗峰位置。旧谱省略该字段即可恢复原演奏。独立公式重建三格对照样点，并从 FFplay 数字输出端完整捕获新版第三章及对照。[改前](evidence/v3-before.txt) · [窗峰与播放记录](evidence/v3-after.txt) · [六轨回归](evidence/v3-regression.txt)

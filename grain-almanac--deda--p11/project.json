@@ -5,10 +5,10 @@
   "name": "颗粒年鉴",
   "category": "A",
   "user_action": "聆听三章，修改参数谱，重演并比较窗型和事件密度",
-  "mechanism": "种子化颗粒调度、双向线性读源、三种加窗包络、等功率立体声重叠相加",
+  "mechanism": "种子化颗粒调度、双向线性读源、三种可移动窗峰的加窗包络、等功率立体声重叠相加",
   "entry": "README.md",
   "run": "python render.py --score score.json --out my-performance",
   "demo": "album.m3u8",
-  "verification": ["evidence/v0.txt", "evidence/v1.txt", "evidence/v2-before.txt", "evidence/v2-after.txt", "evidence/v2-regression.txt", "evidence/verify.py", "album/render.json"],
-  "status": "v2_ready_for_independent_recheck"
+  "verification": ["evidence/v0.txt", "evidence/v1.txt", "evidence/v2-before.txt", "evidence/v2-after.txt", "evidence/v2-regression.txt", "evidence/v3-before.txt", "evidence/v3-after.txt", "evidence/v3-regression.txt", "evidence/verify_attack.py", "evidence/verify.py", "album/render.json"],
+  "status": "v3_ready_for_independent_recheck"
 }
