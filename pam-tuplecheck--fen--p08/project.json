@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P08",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "title": "PAM 元组巡检 · pam-tuplecheck",
+  "category": "C",
+  "directory": "pam-tuplecheck--fen--p08",
+  "purpose": "图像管道开发者",
+  "core_mechanism": "识别 P7 帧头和二字节大端样本，逐帧计算按通道的栅格统计",
+  "inputs_outputs": "拼接 PAM → 分帧输出、像素范围和错误偏移",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "b993cbf",
+  "run": "python3 tuplecheck.py inspect examples/mixed.pam",
+  "demo": "evidence/mixed.jsonl",
+  "exploratory": false
+}

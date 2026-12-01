@@ -9,10 +9,48 @@
   "purpose": "概率实验者",
   "core_mechanism": "泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较",
   "inputs_outputs": "类别权重、抽样次数 → 真值、误差与模拟",
-  "status": "独立审查中",
-  "version": "V1",
-  "reviewed_candidate": "4941a23",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "reviewed_candidate": "b0726ac2f0a6b723d8452f852320c918e5dc6f44",
   "run": "python3 collision.py case --weights 5,2,2 --draws 4 --fractions",
-  "demo": "evidence/summary.csv",
-  "exploratory": true
+  "demo": "evidence/survival.png",
+  "exploratory": true,
+  "review": "../_lab/batches/20261201-fen-781d/reviews/P04-final.md",
+  "verification": {
+    "independent_reviewers": [
+      "/root/p09",
+      "/root/p11",
+      "/root/p12",
+      "/root/p03"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ]
+    ],
+    "sha256": {
+      "collision.py": "ac5fe0b94fb8107aa5d7b244d8a89f837993ebf4ad26738df442a6945edc9af7",
+      "conditioned.py": "bb99bb60182160addad25825b12a2bd5e9e9a61f34d1da5228dd0836fc20f06a",
+      "docs/ITERATIONS.md": "d8a8281f980c343c02d1ccba21c100d11f363b4bacc552e9a07a071c357333bb",
+      "docs/PROTOCOL.md": "6bf476c804dc2d976d5647d057357971b0778c5e364442c6fe1888c67a3a5708",
+      "docs/figure.py": "1c9b828fff1e4d7937ee65ccd41afce4cd8a95bf76abc4258e42c9d2acb5a2e5",
+      "evidence/conditioned.csv": "cc344d8c8724e550b8ef7539c51a4f804324ff1b45e8f3e03c23c249891927ca",
+      "evidence/curves.csv": "c4b64ae26c8b38e4cd081d625e9e938721111fd38a5bb6c8b51e22cb345ef22c",
+      "evidence/custom.csv": "236bd47732e02eb5dc31b6deb07223f49d58592c05f68f4a51f6d9d42c088bb8",
+      "evidence/summary.csv": "0225754744cf343ab76b23792a8b7fe0c91dabe6e9b9af9355e14b2bb2116dd1",
+      "evidence/survival.png": "624916db6e00c7cebff13e9f5bc4cb9e1de07e66f9fbbfdc58b666cab972bf23",
+      "evidence/third-moment-441.txt": "5d0323d1f64bb337debaca17503fc4bc0799c6e64681d39f500c38718f9833a5",
+      "evidence/third-moment-522.txt": "4f0eb346ff18653380178a454420f94154196d836a98a217e422f554fd643197",
+      "evidence/v0.txt": "9e180f79ded3a625b1b2e32eb64da31c5cbd4e69d0c05ba4c131d912f51dada0",
+      "test_conditioned.py": "3d018e2246fa7b734e8e068e6d7df7fb2e545b26b346de6b0bcccf1ec24ae3d1",
+      "test_moment.py": "6bdff0a34c6d73e43ff51cc6a3c873b6c9bd524f58eb247e29c6fc1e6ea85046",
+      "test_urn.py": "137f5821f1247f8191d5f6126950f4272f73f32533d1325b6155b3ec8fb26612",
+      "urn.py": "29aa643d554f8ad375940764406f841e3406a3453b865e1468b361250635184e",
+      "v0.py": "417951d2e42a8aee56a1faa3296948a2a78d36386fb17cb61ecb9cec1b76cab1"
+    }
+  }
 }

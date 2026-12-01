@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P13",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "title": "复位词 · synchrony-word",
+  "category": "G",
+  "directory": "synchrony-word--fen--p13",
+  "purpose": "自动机学习者",
+  "core_mechanism": "子集图 BFS 加不可合并状态对证书",
+  "inputs_outputs": "状态转移与字母表 → 复位词、轨迹或障碍",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "67cb656",
+  "run": "python3 synchrony.py solve samples/cerny4.json",
+  "demo": "evidence/cerny4.json",
+  "exploratory": false
+}
