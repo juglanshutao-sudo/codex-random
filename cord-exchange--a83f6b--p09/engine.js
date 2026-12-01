@@ -8,7 +8,8 @@
   // Arrival, caller, requested subscriber, patience, conversation length.
   const shifts = [
     {name: "Morning desk", subtitle: "Training shift", calls: [[0,0,3,7,2],[3,1,5,8,2],[8,4,3,9,3]]},
-    {name: "Market rush", subtitle: "Busy shift", calls: [[0,2,5,7,3],[1,4,1,7,3],[4,0,5,10,2],[8,3,1,9,3],[13,2,4,9,2],[15,5,0,10,3]]}
+    {name: "Market rush", subtitle: "Busy shift", calls: [[0,2,5,7,3],[1,4,1,7,3],[4,0,5,10,2],[8,3,1,9,3],[13,2,4,9,2],[15,5,0,10,3]]},
+    {name:"Closing bell", subtitle:"Dispatch challenge", calls:[[0,0,2,11,2],[0,2,3,3,1],[4,4,3,11,2],[8,1,0,12,2]]}
   ];
   const name = i => stations[i][1];
   function start(shift = 0) {

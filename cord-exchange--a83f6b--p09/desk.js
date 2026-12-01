@@ -1,14 +1,14 @@
 "use strict";
 const E=Exchange, $=id=>document.getElementById(id);
 const key="briarwick.cord-exchange.v1";
-let shift=0, sessions=[[],[]], state, selected=null, feedback="", review=null, restoring=false, saved=true;
+let shift=0, sessions=E.shifts.map(()=>[]), state, selected=null, feedback="", review=null, restoring=false, saved=true;
 try {
   const raw=localStorage.getItem(key);
   if(raw) {
     const data=JSON.parse(raw);
-    if(data.v!==1 || ![0,1].includes(data.shift) || !Array.isArray(data.sessions)||data.sessions.length!==2) throw Error();
+    if(data.v!==1 || !Number.isInteger(data.shift) || !E.shifts[data.shift] || !Array.isArray(data.sessions)||![2,3].includes(data.sessions.length)) throw Error();
     data.sessions.forEach((actions,i)=>E.replay(i,actions));
-    sessions=data.sessions; shift=data.shift;
+    sessions=E.shifts.map((_,i)=>data.sessions[i]||[]); shift=data.shift;
   }
 } catch {restoring=true;}
 state=E.replay(shift,sessions[shift]);
@@ -20,13 +20,14 @@ const station=p=>E.stations[p][1], num=n=>String(n).padStart(2,"0");
 const pair=c=>c.circuit===0?"A":"B";
 const live = c=>c && c.circuit!==null;
 const status={calling:"Calling",heard:"On hold",patched:"Patched",ringing:"Ringing",talking:"Talking",oneDown:"One end down",clear:"Clear cord"};
+const callbackCount = n=>n+" callback"+(n===1?"":"s");
 function focusCall(s) {
   const c=s.calls.find(c=>live(c)&&c.id===selected);
   return c || s.calls.find(c=>c.stage==="heard"||c.stage==="patched") || s.calls.find(c=>c.stage==="clear") || s.calls.find(live);
 }
 function suggestions(s) {
   const c=focusCall(s), opening=s.calls.find(c=>c.stage==="calling");
-  if (E.finished(s)) return ["Shift report", "Shift complete", s.calls.filter(c=>c.stage==="done").length+" of "+s.calls.length+" calls served. Review the exchange beat by beat or try the other shift.","Review shift","history"];
+  if (E.finished(s)) return ["Shift report", "Shift complete", s.calls.filter(c=>c.stage==="done").length+" of "+s.calls.length+" served · "+callbackCount(s.calls.reduce((n,c)=>n+c.retries,0))+". "+(s.shift===2?"Compare your decisions with a 22-beat dispatch.":"Review the exchange beat by beat."),"Review shift","history"];
   if (c) {
     const tag="Pair "+pair(c)+" · "+station(c.from);
     switch(c.stage) {
@@ -109,9 +110,10 @@ function render() {
   $("primary").textContent=s[3];$("primary").onclick=()=>s[4]==="history"?showReview():act({type:s[4],...(s[5]!==undefined?{call:s[5]}:{})});
   jacks.forEach((b,p)=>{
     const c=E.lock(state,p), label=c?status[c.stage]:"Idle";
+    const deadline=c && c.due!==null ? " · "+(c.due-state.beat)+"b" : "";
     b.className="jack "+(c?["calling","clear"].includes(c.stage)?c.stage:"engaged":"");
-    b.querySelector(".jack-state").textContent=label;
-    b.setAttribute("aria-label","Jack "+E.stations[p][0]+", "+station(p)+", "+label);
+    b.querySelector(".jack-state").textContent=label+deadline;
+    b.setAttribute("aria-label","Jack "+E.stations[p][0]+", "+station(p)+", "+label+(deadline?", "+(c.due-state.beat)+" beats left":""));
   });
   cords.forEach((b,i)=>{
     const c=state.calls.find(c=>c.circuit===i);
@@ -120,6 +122,8 @@ function render() {
   });
   $("log").replaceChildren(...state.events.slice(-3).reverse().map(([t,m])=>{const li=document.createElement("li"),time=document.createElement("time");time.textContent=num(t);li.append(time,m);return li;}));
   $("saved").textContent=restoring?"Unreadable save · fresh desk opened":saved?"Progress saved on this device":"Storage unavailable · playing in memory";
+  $("challengeBrief").hidden=shift!==2;
+  $("defer").hidden=!["ring","clear"].includes(s[4]);$("defer").onclick=()=>act({type:"wait"});
   $("boardline").textContent=feedback || s[1];
   $("compactAction").textContent=s[3];
   $("compactAction").onclick=$("primary").onclick;
@@ -131,17 +135,40 @@ function modal(title,content) {
   $("modalBody").innerHTML=content;
   if(!$("dialog").open)$("dialog").showModal();
 }
+function describeAction(past) {
+  const action=past.actions.at(-1);
+  if(!action)return "Shift begins.";
+  if(action.type==="wait")return "Wait one beat.";
+  const c=past.calls[action.call];
+  const verbs={answer:"Answer",patch:"Patch",ring:"Ring",clear:"Clear"};
+  return verbs[action.type]+" "+station(action.type==="ring"?c.to:c.from)+(action.type==="patch"?" → "+station(c.to):"")+".";
+}
 function showReview() {
   review=state.actions.length;
   modal("Shift playback",'<p id="playStatus"></p><label class="micro" for="scrub">Recorded beat</label><div class="replay-controls"><button id="prev" aria-label="Previous beat">←</button><input id="scrub" type="range" min="0"><button id="next" aria-label="Next beat">→</button></div><p id="playAction"></p><div id="playPairs"></div>');
-  $("scrub").max=state.actions.length;
+  const compare=shift===2 && E.finished(state);
+  const lastBeat=compare?Math.max(state.actions.length,closingBellBenchmark.length):state.actions.length;
+  $("scrub").max=lastBeat;
+  if(compare){
+    const box=document.createElement("section");box.className="benchmark";
+    box.innerHTML='<h3>Dispatch comparison</h3><p id="benchTotals"></p><p id="benchAction"></p><p id="benchResult"></p>';
+    $("modalBody").append(box);
+    const callbacks=state.calls.reduce((n,c)=>n+c.retries,0);
+    $("benchTotals").textContent="Your shift: "+state.beat+" beats, "+callbackCount(callbacks)+". Reference: 4 served in 22 beats, 0 callbacks.";
+    const first=state.events.find(([,m])=>m.includes("One callback"));
+    $("benchResult").textContent=first?"First timeout at beat "+first[0]+". "+first[1]:"Your callers all reached a ring before their first deadline.";
+  }
   function frame(at) {
-    review=Math.max(0,Math.min(state.actions.length,at));$("scrub").value=review;
-    const past=E.replay(shift,state.actions.slice(0,review)), action=past.actions.at(-1);
-    $("playStatus").textContent="Beat "+num(review)+" of "+num(state.actions.length)+" · "+past.calls.filter(c=>c.stage==="done").length+" served · "+past.calls.filter(c=>c.stage==="missed").length+" missed";
-    $("playAction").textContent=action?"Operator action — "+action.type+(action.call!==undefined?" · "+station(past.calls[action.call].from):""):"Shift begins.";
+    review=Math.max(0,Math.min(lastBeat,at));$("scrub").value=review;
+    const past=E.replay(shift,state.actions.slice(0,review));
+    $("playStatus").textContent="Beat "+num(review)+" of "+num(lastBeat)+" · "+past.calls.filter(c=>c.stage==="done").length+" served · "+past.calls.filter(c=>c.stage==="missed").length+" missed";
+    $("playAction").textContent="Your desk · "+describeAction(past);
+    if(compare){
+      const reference=E.replay(shift,closingBellBenchmark.slice(0,review));
+      $("benchAction").textContent="Reference at beat "+num(review)+" · "+(review>closingBellBenchmark.length?"Shift complete.":describeAction(reference));
+    }
     $("playPairs").replaceChildren(...[0,1].map(i=>{const p=document.createElement("p"),c=past.calls.find(c=>c.circuit===i);p.textContent="Pair "+(i?"B":"A")+" · "+(c?station(c.from)+" → "+station(c.to)+" · "+status[c.stage]:"Available");return p;}));
-    $("prev").disabled=review===0;$("next").disabled=review===state.actions.length;
+    $("prev").disabled=review===0;$("next").disabled=review===lastBeat;
   }
   $("prev").onclick=()=>frame(review-1);$("next").onclick=()=>frame(review+1);$("scrub").oninput=()=>frame(Number($("scrub").value));
   frame(review);
