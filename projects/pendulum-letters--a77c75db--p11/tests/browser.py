@@ -40,11 +40,48 @@ def same_plate(page):
     raw=page.locator('#paper').evaluate('(canvas)=>canvas.toDataURL()')
     return hashlib.sha256(raw.encode()).hexdigest()
 
+def test_title_roundtrip(page, temp, score):
+    field=page.locator('#title')
+    field.focus()
+    field.select_text()
+    page.evaluate('text=>navigator.clipboard.writeText(text)', '潮\t汐')
+    page.keyboard.press('Control+v')
+    # Refresh while the field still has focus, before change/blur.
+    page.reload()
+    assert field.input_value()=='潮 汐'
+    canonical=Path(temp)/'canonical.json'
+    pull(page,'#save',canonical)
+    expected={**score, 'title':'潮 汐'}
+    assert json.loads(canonical.read_text())==expected
+    page.select_option('#presets','0')
+    page.locator('#file').set_input_files(canonical)
+    page.wait_for_function("document.querySelector('#status').textContent.includes('已打开')")
+    assert field.input_value()==expected['title']
+
+    # A previous release could save a raw tab. Repair all old spectrum settings in place.
+    legacy={**score,'title':'  旧\t\t港\r\n来信  '}
+    repaired={**score,'title':'旧 港 来信'}
+    page.evaluate("""score=>localStorage.setItem('pendulum-letters:score-v1', JSON.stringify(score))""",legacy)
+    page.reload()
+    assert field.input_value()==repaired['title']
+    assert page.evaluate("""JSON.parse(localStorage.getItem('pendulum-letters:score-v1'))""")==repaired
+    page.select_option('#presets','1')
+    page.locator('#file').set_input_files({'name':'legacy.json','mimeType':'application/json','buffer':json.dumps(legacy).encode()})
+    page.wait_for_function("document.querySelector('#status').textContent.includes('已打开')")
+    pull(page,'#save',canonical)
+    assert json.loads(canonical.read_text())==repaired
+    restored=same_plate(page)
+    field.fill('错\x00题')
+    field.press('Tab')
+    assert field.input_value()==repaired['title'] and same_plate(page)==restored
+    return {'clipboard_paste_then_refresh_before_blur':True, 'canonical_download_reopen':True,
+            'legacy_local_and_file_migrated_without_parameter_loss':True,'invalid_control_preserved_title':True}
+
 def run():
     evidence={}
     with server() as url, sync_playwright() as pw, TemporaryDirectory() as temp:
         browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
-        desktop=browser.new_context(viewport={'width':1440,'height':1000}, device_scale_factor=1)
+        desktop=browser.new_context(permissions=['clipboard-read','clipboard-write'],viewport={'width':1440,'height':1000}, device_scale_factor=1)
         page=desktop.new_page()
         errors=[]
         page.on('pageerror', lambda e:errors.append(str(e)))
@@ -109,6 +146,7 @@ def run():
             'default_canvas_sha256':initial,'edited_canvas_sha256':final,'sample_changed':True,
             'pause_and_resume':True,'pen_up_at_13s':True,'replay_endpoint_identical':True,'scrub_home_end':True,'refresh_and_file_reopen_identical':True,
             'invalid_file_preserved_score':True,'errors':errors}
+        evidence['title_regression']=test_title_roundtrip(page,temp,content)
         mobile=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,
                                     device_scale_factor=1,reduced_motion='reduce')
         phone=mobile.new_page()
@@ -130,9 +168,19 @@ def run():
         mobile_png=Path(temp)/'mobile.png'
         pull(phone,'#png',mobile_png)
         assert struct.unpack('>II',mobile_png.read_bytes()[16:24])==(3000,2100)
+        back=phone.get_by_role('link',name='回到信面 ↑').last
+        back.tap()
+        assert phone.evaluate("document.activeElement.id==='preview' && document.querySelector('#paper').getBoundingClientRect().top>=0")
+        edit=phone.get_by_role('link',name='编辑动作谱 ↓')
+        edit.focus()
+        phone.keyboard.press('Enter')
+        assert phone.evaluate("document.activeElement.id==='editor'")
+        phone.get_by_role('link',name='回到信面 ↑').first.focus()
+        phone.keyboard.press('Enter')
+        assert phone.evaluate("document.activeElement.id==='preview'")
         assert not errors
         evidence['mobile']={'viewport':[390,844],'touch':True,'reduced_motion':True,
-            'horizontal_overflow':False,'touch_gate_and_single_plate':True,'file_reopen_and_export':True}
+            'touch_and_keyboard_preview_navigation':True,'horizontal_overflow':False,'touch_gate_and_single_plate':True,'file_reopen_and_export':True}
         evidence['chromium']=browser.version
         browser.close()
     (EVIDENCE/'browser.json').write_text(json.dumps(evidence,indent=2)+'\n')

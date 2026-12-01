@@ -20,19 +20,32 @@ export async function loadImage(url) {
   return image;
 }
 
-export function target(image, n, pitch) {
+export function target(image, n, pitch, fit = "cover") {
   const c = canvas(WIDTH, n * pitch * SCALE);
   const scale = Math.max(c.width / image.width, c.height / image.height);
-  const w = c.width / scale, h = c.height / scale;
+
   const ctx = c.getContext("2d");
   ctx.fillStyle = "white";
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.drawImage(image, (image.width - w) / 2, (image.height - h) / 2, w, h, 0, 0, c.width, c.height);
+  if (fit === "contain") {
+    const factor = Math.min(c.width / image.width, c.height / image.height);
+    const w = Math.max(1, Math.round(image.width * factor)), h = Math.max(1, Math.round(image.height * factor));
+    ctx.drawImage(image, Math.floor((c.width-w)/2), Math.floor((c.height-h)/2), w, h);
+  } else {
+    const w = c.width / scale, h = c.height / scale;
+    ctx.drawImage(image, (image.width-w)/2, (image.height-h)/2, w, h, 0, 0, c.width, c.height);
+  }
   return c;
 }
 
 export function rowFor(side, leaf, n) {
   return side === "front" ? leaf : n - 1 - leaf;
+}
+
+export function installedLeaf(position, state) {
+  if (state.fault && position === state.slot) return position + 1;
+  if (state.fault && position === state.slot + 1) return position - 1;
+  return position;
 }
 
 export function physicalStrip(master, n, side, leaf) {
@@ -75,7 +88,7 @@ function cropMarks(x, y) {
   return `<path d="${d}" stroke="#263a37" stroke-width=".22" fill="none"/>`;
 }
 
-export function printDocument(masters, n, pitch) {
+export function printLayout(n, pitch, stripURL = () => "") {
   let pages = "";
   for (let leaf = 0; leaf < n; leaf += 2) {
     let rows = "";
@@ -85,8 +98,7 @@ export function printDocument(masters, n, pitch) {
       for (const side of SIDES) {
         const geom = placement(pitch, j, side);
         const attrs = Object.entries(geom).map(([k,v]) => `${k}="${v}"`).join(" ");
-        const img = physicalStrip(masters[side], n, side, j);
-        strips += `<image data-leaf="${j+1}" data-side="${side}" ${attrs} preserveAspectRatio="none" href="${img.toDataURL("image/png")}"/>`;
+        strips += `<image data-leaf="${j+1}" data-side="${side}" ${attrs} preserveAspectRatio="none" href="${stripURL(side,j)}"/>`;
       }
       rows += `${strips}${cropMarks(29,y)}<path d="M105,${y-3}v${LENGTH+6}" stroke="#999" stroke-width=".13" stroke-dasharray="1 1.5"/>
       <g font-size="3"><text x="37" y="${y+9}">B · VERSO</text><text x="113" y="${y+9}">A · RECTO</text>
@@ -97,6 +109,11 @@ export function printDocument(masters, n, pitch) {
     <path d="M29,288h50m-50,-2v4m50,-4v4" fill="none" stroke="#233" stroke-width=".22"/><text x="83" y="289" font-size="3">50 mm</text></svg></section>`;
   }
   return `<!doctype html><html lang="zh-CN" data-format="edge-folio-print-1" data-count="${n}" data-pitch="${pitch}"><head><meta charset="utf-8"><title>Edge Folio · 双面书叶印件</title><style>${printStyle}</style></head><body><div class="guide"><h1>双面折叶印件</h1><p>${n} 叶，${n/2} 张 A4。浏览器打印时选择 A4 纵向、单面、实际大小（100%），关闭页眉页脚。先印第一张，量下方标尺应为 50 mm。</p><p>沿四角裁标裁出 152 × 124 mm 的纸片。沿中虚线将空白背面贴合，A、B 留在外侧。保持 HEAD 朝上，A 面朝向自己，将 1 叶叠在最前，第 ${n} 叶在最后；沿折边夹合装订。以每叶 ${pitch} mm 递增露出纸边。翻到另一面反扇，即可看另一图。错装模拟只影响工作台预览。</p><button onclick="print()">打印或另存为 PDF</button></div>${pages}</body></html>`;
+}
+
+export function printDocument(masters, n, pitch) {
+  return printLayout(n, pitch, (side, leaf) =>
+    physicalStrip(masters[side], n, side, leaf).toDataURL("image/png"));
 }
 
 // Parse the flat print file as inert XML-compatible markup inside a template.
@@ -137,5 +154,10 @@ export async function verifyPrint(source, masters, n, pitch) {
       if (got[i]!==expected[i] || got[i+1]!==expected[i+1] || got[i+2]!==expected[i+2] || got[i+3]!==expected[i+3]) mismatches++;
     }
   }
+  // Numeric SVG attributes cannot reveal transforms on ancestors, CSS translations,
+  // altered crop paths or print-specific styles. Verify the complete supported
+  // print template separately, allowing only the strip payloads and line endings to vary.
+  const layout = source.replace(/ href="data:image\/png;base64,[A-Za-z0-9+/=]+"/g, ' href=""').replace(/\r\n?/g, "\n");
+  if (layout !== printLayout(n, pitch)) throw Error("印件版式已更改：条带位移、裁标或打印样式与标准纸样不符");
   return {mismatches, total:WIDTH*n*band*2};
 }

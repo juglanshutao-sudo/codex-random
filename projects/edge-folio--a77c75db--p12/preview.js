@@ -1,4 +1,4 @@
-import { WIDTH, rowFor } from "./folio.js";
+import { WIDTH, rowFor, installedLeaf } from "./folio.js";
 
 function face(ctx, points, color) {
   ctx.fillStyle=color;
@@ -11,7 +11,7 @@ function face(ctx, points, color) {
 export function drawBook(canvas, master, state) {
   const ctx=canvas.getContext("2d");
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  const {count, pitch, side, fan, fault, slot}=state;
+  const {count, pitch, side, fan}=state;
   const f = fan/100;
   const span = 920;
   const tall = 28 + 188 * f * Math.min(1.35, count*pitch/45);
@@ -40,9 +40,7 @@ export function drawBook(canvas, master, state) {
   const band=master.height/count;
   const stripe=tall/count;
   for(let i=0;i<count;i++){
-    let leaf=side==="front"?i:count-i-1;
-    if(fault && leaf===slot) leaf++;
-    else if(fault && leaf===slot+1) leaf--;
+    const leaf=installedLeaf(side==="front" ? i : count-i-1, state);
     const sourceY=(rowFor(side,leaf,count)+1)*band;
     const lit=f>0 ? Math.max(1,Math.round(band*f)) : 0;
     const paper=(28/count)*(1-f) + .28;

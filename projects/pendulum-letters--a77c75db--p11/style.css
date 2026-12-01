@@ -7,3 +7,12 @@
 .transport-state{display:flex;justify-content:space-between;gap:12px;font:11px/1.4 var(--mono);color:var(--muted);padding:9px 0}
 #beats button.is-current{box-shadow:0 3px var(--red)}
 @media(max-width:420px){#beats{grid-template-columns:repeat(6,1fr)}#beats button{min-height:42px}}
+
+.jump{display:none}
+#preview,#editor{scroll-margin-block-start:10px}
+.jump:focus-visible,#preview:focus-visible,#editor:focus-visible{outline:3px solid #d86934;outline-offset:2px}
+@media(max-width:800px){
+ .jump{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--ink);text-underline-offset:4px}
+ .editor-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .editor-title h2{margin:0}
+}

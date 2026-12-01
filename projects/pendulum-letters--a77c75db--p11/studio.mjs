@@ -1,4 +1,4 @@
-import {PRESETS,LIMITS,readScore,compile,DURATION,BEATS} from './model.mjs';
+import {PRESETS,LIMITS,normalizeTitle,readScore,compile,DURATION,BEATS} from './model.mjs';
 import {render} from './plate.mjs';
 const $=id=>document.getElementById(id);
 const KEY='pendulum-letters:score-v1';
@@ -8,7 +8,11 @@ const params=new Map();
 function report(line,error=false) { $('status').textContent=line; $('status').dataset.error=String(error); }
 try {
   const saved=localStorage.getItem(KEY);
-  if(saved) score=readScore(JSON.parse(saved));
+  if(saved) {
+    const previous=JSON.parse(saved);
+    score=readScore(previous);
+    if(previous.title!==score.title) persist();
+  }
 } catch {report('本机谱本无法读取，已载入初始样本。',true);}
 function persist() {
   try { localStorage.setItem(KEY,JSON.stringify(score)); report('已留存在此浏览器 · PNG 3000 × 2100'); }
@@ -67,6 +71,9 @@ for(const [i,name] of ['单色','双色','三色'].entries()) {
   const b=document.createElement('button');b.textContent=name;
   b.onclick=()=>{score.plates=i+1;commit();};document.querySelector('.editions').append(b);
 }
+function describePaper() {
+  $('paper').setAttribute('aria-label',score.title+'，'+$('ink-caption').textContent+'，'+score.gate.filter(Boolean).length+' 段触纸');
+}
 function refresh() {
   $('title').value=score.title;
   for(const [key,{slider,output}] of params) {
@@ -79,15 +86,31 @@ function refresh() {
   });
   [...document.querySelector('.editions').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===score.plates));
   $('ink-caption').textContent=['普鲁士蓝','普鲁士蓝 × 朱砂','普鲁士蓝 × 朱砂 × 赭石'][score.plates-1];
-  $('paper').setAttribute('aria-label',score.title+'，'+$('ink-caption').textContent+'，'+score.gate.filter(Boolean).length+' 段触纸');
+  describePaper();
   paths=compile(score);renderTime();
 }
 function commit() {stop();elapsed=DURATION;$('presets').value='';refresh();persist();}
-$('title').onchange=()=>{
-  const value=$('title').value.trim();
-  if(!value){$('title').value=score.title;report('已保留原标题。信题至少需要一个字符。',true);return;}
-  score.title=value;commit();
-};
+function updateTitle(finish) {
+  const field=$('title');
+  let title;
+  try {
+    title=normalizeTitle(field.value);
+  } catch(e) {
+    if(finish) {field.value=score.title;report('已保留上次有效信题。'+e.message,true);}
+    return;
+  }
+  if(title!==score.title) {
+    score.title=title;
+    $('presets').value='';
+    describePaper();
+    renderTime();
+    persist();
+  }
+  if(finish) field.value=title;
+}
+$('title').oninput=e=>{if(!e.isComposing) updateTitle(false);};
+$('title').oncompositionend=()=>updateTitle(false);
+$('title').onchange=()=>updateTitle(true);
 PRESETS.forEach((s,i)=>{const opt=new Option(s.title,String(i));$('presets').add(opt);});
 $('presets').onchange=()=>{
   if($('presets').value==='') return;

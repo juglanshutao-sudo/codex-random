@@ -1,4 +1,6 @@
 """Run the workbench in local Chromium, verify downloaded products and rasterized PDF."""
+import base64
+import io
 import shutil
 import json
 import os
@@ -42,6 +44,17 @@ def choose_file(page, button, path):
     with page.expect_file_chooser() as dialog:
         page.locator("#"+button).click()
     dialog.value.set_files(path)
+
+
+def check_register(page, proof, leaf, count):
+    """Compare both displayed strip pixels with an independent print-file reconstruction."""
+    for side, selector in [("front","#bandA"),("back","#bandB")]:
+        url=page.locator(selector).evaluate("c=>c.toDataURL()")
+        img=Image.open(io.BytesIO(base64.b64decode(url.split(",")[1]))).convert("RGB")
+        row=leaf if side=="front" else count-1-leaf
+        band=proof[side].height//count
+        expected=proof[side].crop((0,row*band,992,(row+1)*band))
+        assert img.size==expected.size and ImageChops.difference(img,expected).getbbox() is None
 
 
 def pdf_check(path, proof):
@@ -108,9 +121,19 @@ def main():
             page.locator("#fault").check();before=page.locator("#book").evaluate("c=>c.toDataURL()")
             page.locator("#slot").select_option(value="3")
             assert before!=page.locator("#book").evaluate("c=>c.toDataURL()")
+            assert page.locator("#leaf").input_value()=="3"
+            assert "装入第 5 叶 · 正扇第 5 带 / 反扇第 32 带" in page.locator("#register").inner_text()
             page.screenshot(path=evidence/"reverse.png",full_page=True)
             save_file(page,"save",temp/"demo.edge.json")
             save_file(page,"export",temp/"demo.print.html")
+            demo_proof=reconstruct((temp/"demo.print.html").read_text())
+            check_register(page,demo_proof,4,36)  # slot 4 holds leaf 5
+            page.locator("#locate-second").click()
+            check_register(page,demo_proof,3,36)  # slot 5 holds leaf 4
+            page.locator("#leaf").select_option(index=12)
+            check_register(page,demo_proof,12,36)  # still free to inspect unaffected leaves
+            page.locator("#locate-first").click()
+            assert page.locator("#leaf").input_value()=="3"
             choose_file(page,"verify",temp/"demo.print.html")
             page.wait_for_function("document.getElementById('status').textContent.includes('0 / 714240')")
             result["demo_roundtrip"]=page.locator("#status").inner_text()
@@ -119,12 +142,19 @@ def main():
             phone=mob.new_page();phone.goto(url);phone.wait_for_function("document.getElementById('summary').textContent")
             choose_file(phone,"open",temp/"demo.edge.json")
             phone.wait_for_function("document.getElementById('status').textContent.includes('重开')")
-            assert phone.locator("#slot").input_value()=="3" and phone.locator("#leaf").input_value()=="12", (phone.locator("#slot").input_value(),phone.locator("#leaf").input_value(),json.loads((temp/"demo.edge.json").read_text())["state"])
+            assert phone.locator("#slot").input_value()=="3" and phone.locator("#leaf").input_value()=="3"
             assert phone.locator("[data-side=back]").get_attribute("aria-pressed")=="true" and phone.locator("#fault").is_checked()
             phone.locator("[data-side=front]").tap();phone.locator("#fan").tap(position={"x":95,"y":8})
             assert 0 < int(phone.locator("#fan").input_value()) < 100
             assert not phone.evaluate("document.documentElement.scrollWidth>innerWidth")
+            phone.locator("#leaf").select_option(index=11)
+            phone.locator("#locate-second").tap()
+            assert phone.locator("#leaf").input_value()=="4"
+            check_register(phone,demo_proof,3,36)
+            assert "装入第 4 叶 · 正扇第 4 带 / 反扇第 33 带" in phone.locator("#register").inner_text()
+            assert not phone.evaluate("document.documentElement.scrollWidth>innerWidth")
             phone.screenshot(path=evidence/"mobile.png",full_page=True)
+            result["fault_register"]="both faces exact for slots 4, 5, and independent slot 13; mobile tap returns to swapped leaf"
             result["mobile"]={"viewport":"390x844","fan":phone.locator("#fan").input_value(),"overflow":False,"reopen":"pass"}
             # Paint asymmetric, native-size indexed fixtures on both sides.
             page.locator("#count").select_option(value="8");page.locator("#pitch").select_option(value="1.25")
@@ -146,6 +176,32 @@ def main():
             result["pdf_samples"],result["pdf_max_channel_error"]=pdf_check(temp/"printed.pdf",proof)
             if "--examples" in sys.argv:
                 shutil.copyfile(temp/"printed.pdf",evidence/"indexed-8-leaves.pdf")
+            # Move the ink without changing its image/x/y metadata. Confirm the
+            # real physical layout changed, then reject the same file in both readers.
+            normal=printed.locator('image[data-leaf="1"][data-side="front"]').bounding_box()
+            shifted=raw.replace('<image data-leaf="1" data-side="front"', '<image transform="translate(8 0)" data-leaf="1" data-side="front"',1)
+            shifted_page=context.new_page()
+            shifted_page.set_content(shifted,wait_until="load")
+            moved=shifted_page.locator('image[data-leaf="1"][data-side="front"]').bounding_box()
+            delta=moved["x"]-normal["x"]
+            assert abs(delta - 8*96/25.4)<.15,delta
+            for kind, modified in {
+                "translated strip":shifted,
+                "print-only CSS":raw.replace("</style>",'@media print{.sheet svg{transform:translateX(8mm)}}</style>'),
+                "trim mark":raw.replace('M28,18h-3','M20,18h-3',1),
+            }.items():
+                assert modified!=raw
+                (temp/"moved.html").write_text(modified)
+                choose_file(page,"verify",temp/"moved.html")
+                page.wait_for_function("document.getElementById('status').textContent.includes('版式已更改')")
+                assert page.locator("#status").get_attribute("data-error")=="true"
+                try:
+                    reconstruct(modified)
+                except ValueError as exc:
+                    assert "layout" in str(exc)
+                else:
+                    raise AssertionError(f"Python accepted {kind}")
+            result["layout_tamper"]={"translated_mm":8,"observed_css_px":round(delta,3),"rejected":["strip transform","print-only CSS","crop mark"]}
             # A malformed second input must leave the current usable project untouched.
             bad=temp/"bad.json";bad.write_text('{"format":"edge-folio-project/99"}')
             choose_file(page,"open",bad)
@@ -167,6 +223,22 @@ def main():
             choose_file(page,"verify",temp/"indexed.print.html")
             page.wait_for_function("document.getElementById('status').textContent.includes('规格')")
             result["invalid_inputs"]="wrong version, duplicate leaf, different pitch rejected"
+            # Double the physical target height. Contain must retain the whole input
+            # and produce equal white mats at top and bottom.
+            page.locator("#fit").select_option(value="contain")
+            save_file(page,"export",temp/"matted.html")
+            matte=reconstruct((temp/"matted.html").read_text())
+            for side in ["front","back"]:
+                assert matte[side].size==(992,160)
+                assert matte[side].getpixel((0,0))==(255,255,255)
+                assert matte[side].getpixel((0,159))==(255,255,255)
+                assert ImageChops.difference(matte[side].crop((0,40,992,120)),fixture(side)).getbbox() is None
+            save_file(page,"save",temp/"matted.json")
+            choose_file(phone,"open",temp/"matted.json")
+            phone.wait_for_function("document.getElementById('fit').value==='contain'")
+            result["contain_reopen"]="all source pixels preserved, 40 px white mat on both sides, fit restored"
+            page.locator("#count").select_option(value="96")
+            assert "累计位移" in page.locator("#register").inner_text()
             result["browser"]=browser.version
             assert not errors,errors
             browser.close()

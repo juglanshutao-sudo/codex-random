@@ -54,3 +54,12 @@ test('sampled extreme frequency/damping settings stay below 0.31 units chord err
       }
     }
 });
+test('legacy whitespace titles normalize without changing the score or existing ordinary spaces',()=>{
+  const source={...PRESETS[2],title:'  西\t\t港\r\n回信  '};
+  const clean=readScore(source);
+  assert.deepEqual(clean,{...PRESETS[2],title:'西 港 回信'});
+  assert.deepEqual(readScore(clean),clean);
+  assert.equal(readScore({...source,title:'夜  航'}).title,'夜  航');
+  assert.throws(()=>readScore({...source,title:'西\u0000港'}));
+  assert.throws(()=>readScore({...source,title:'\t\n'}));
+});

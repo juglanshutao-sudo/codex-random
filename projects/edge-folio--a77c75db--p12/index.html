@@ -7,10 +7,11 @@
 <aside><p class="kicker">BINDERY SETTINGS</p><h2>装帧设置</h2><div class="source-bar"><h3>画稿</h3><span>点击替换</span></div>
 <button class="source" id="upload-front"><img id="thumb-front" alt=""><span><small>正面 · A</small><strong id="name-front">海岬灯塔</strong></span><b>↗</b></button>
 <button class="source" id="upload-back"><img id="thumb-back" alt=""><span><small>反面 · B</small><strong id="name-back">月下归帆</strong></span><b>↗</b></button>
-<div class="params"><label>书叶数<select id="count"></select></label><label>满扇叶距<select id="pitch"></select></label></div>
+<label class="fit-label">画幅适配<select id="fit"><option value="cover">满幅裁切</option><option value="contain">完整留白</option></select></label><div class="params"><label>书叶数<select id="count"></select></label><label>满扇叶距<select id="pitch"></select></label></div>
 <div class="fault"><label><input id="fault" type="checkbox">模拟相邻叶错装</label><label id="fault-slot" hidden>对调起始叶<select id="slot"></select></label></div>
 <button id="export" class="primary">导出 A4 印件 <span>↓</span></button><button id="verify" class="verify">回读印件校验</button><div aria-live="polite" id="status">印件含裁线、折线及 50 mm 标尺。</div></aside></div>
-<section class="ledger"><div class="ledger-title"><div><p class="kicker">LEAF REGISTER</p><h2>逐叶对照</h2></div><label>查看第 <select id="leaf"></select> 叶</label></div>
+<section class="ledger"><div class="ledger-title"><div><p class="kicker">LEAF REGISTER</p><h2>逐叶对照</h2></div><label>查看书芯第 <select id="leaf"></select> 位</label></div>
+<div id="locators" hidden><span>错装位置</span><button id="locate-first"></button><button id="locate-second"></button></div>
 <div class="striprow"><span>正面 A</span><canvas id="bandA" height="24" width="992" aria-label="选中书叶正面条带放大"></canvas></div><div class="striprow"><span>反面 B</span><canvas id="bandB" height="24" width="992" aria-label="选中书叶背面条带放大"></canvas></div>
 <p id="register"></p></section><div class="end"><span>EDGE FOLIO</span><span>双面折叶 · A4 纸样</span></div></main>
 <input hidden type="file" id="imgfile" accept="image/png,image/jpeg,image/webp"><input hidden type="file" id="projfile" accept=".json,application/json"><input hidden type="file" id="printfile" accept=".html,text/html">

@@ -1,8 +1,8 @@
-import { canvas, loadImage, target, printDocument, verifyPrint, WIDTH, SCALE, COUNTS, PITCHES, SIDES, rowFor } from "./folio.js";
+import { canvas, loadImage, target, printDocument, verifyPrint, WIDTH, SCALE, COUNTS, PITCHES, SIDES, rowFor, installedLeaf } from "./folio.js";
 import { drawBook } from "./preview.js";
 
 const $=id=>document.getElementById(id);
-let state={count:36,pitch:1.25,fan:100,side:"front",fault:false,slot:17,leaf:17};
+let state={count:36,pitch:1.25,fit:"cover",fan:100,side:"front",fault:false,slot:17,leaf:17};
 let plates={}, masters={}, replacing="front", modelVersion=0, importVersion=0;
 const format="edge-folio-project/1";
 const status=(label,error=false)=>{ $("status").textContent=label; $("status").dataset.error=String(error); };
@@ -11,7 +11,7 @@ options($("count"),COUNTS,i=>i+" 叶");
 options($("pitch"),PITCHES,i=>i+" mm");
 
 function sync() {
-  $("count").value=state.count; $("pitch").value=state.pitch; $("fan").value=state.fan;
+  $("fit").value=state.fit; $("count").value=state.count; $("pitch").value=state.pitch; $("fan").value=state.fan;
   $("fault").checked=state.fault; $("fault-slot").hidden=!state.fault;
   options($("slot"),Array.from({length:state.count-1},(_,i)=>i),i=>(i+1)+" ↔ "+(i+2)); $("slot").value=state.slot;
   options($("leaf"),Array.from({length:state.count},(_,i)=>i),i=>String(i+1).padStart(2,"0")); $("leaf").value=state.leaf;
@@ -24,7 +24,7 @@ function sync() {
 
 function rebuild() {
   modelVersion++;
-  masters=Object.fromEntries(SIDES.map(side=>[side,target(plates[side].img,state.count,state.pitch)]));
+  masters=Object.fromEntries(SIDES.map(side=>[side,target(plates[side].img,state.count,state.pitch,state.fit)]));
   sync();
 }
 
@@ -37,11 +37,22 @@ function update() {
   $("visible").textContent="当前露边 "+(pitch*fan/100).toFixed(2)+" mm"+(fault?" · 错装 "+(slot+1)+" ↔ "+(slot+2):"");
   drawBook($("book"),masters[side],state);
   const band=pitch*SCALE;
+  const actual=installedLeaf(leaf,state);
+  $("leaf").value=leaf;
+  $("locators").hidden=!fault;
+  if(fault){
+    for(const [id,pos] of [["locate-first",slot],["locate-second",slot+1]]){
+      $(id).textContent="第 "+(pos+1)+" 位 → 第 "+(installedLeaf(pos,state)+1)+" 叶";
+      $(id).setAttribute("aria-pressed",String(leaf===pos));
+    }
+  }
   for(const s of SIDES){
     const dest=$(s==="front"?"bandA":"bandB");
-    dest.getContext("2d").drawImage(masters[s],0,rowFor(s,leaf,count)*band,WIDTH,band,0,0,dest.width,dest.height);
+    if(dest.height!==band) dest.height=band;
+    dest.getContext("2d").drawImage(masters[s],0,rowFor(s,actual,count)*band,WIDTH,band,0,0,dest.width,dest.height);
   }
-  $("register").textContent="第 "+(leaf+1)+" 叶 · 正扇第 "+(leaf+1)+" 带 / 反扇第 "+(count-leaf)+" 带 · 成品长边 124 mm";
+  $("register").textContent="书芯第 "+(leaf+1)+" 位 · 装入第 "+(actual+1)+" 叶 · 正扇第 "+(actual+1)+" 带 / 反扇第 "+(count-actual)+" 带 · 成品长边 124 mm";
+  if((count-1)*pitch>76) $("register").textContent+=" · 满扇累计位移超过 76 mm 叶宽，制作时请试扇或减小叶距。";
 }
 
 function download(name,body,type){
@@ -61,7 +72,9 @@ function embedded(image){
 function checkState(s){
   const inRange=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
   if(!s || !COUNTS.includes(s.count)||!PITCHES.includes(s.pitch)||!inRange(s.fan,100)||!SIDES.includes(s.side)||typeof s.fault!=="boolean"||!inRange(s.slot,s.count-2)||!inRange(s.leaf,s.count-1)) throw Error("工程参数无效");
-  return Object.fromEntries(Object.keys(state).map(k=>[k,s[k]]));
+  const fit=s.fit===undefined?"cover":s.fit;
+  if(!["cover","contain"].includes(fit)) throw Error("未知画幅适配模式");
+  return {...Object.fromEntries(Object.keys(state).map(k=>[k,s[k]])),fit};
 }
 
 async function openProject(file){
@@ -91,7 +104,7 @@ async function openArt(file){
     const img=await loadImage(url);
     if(ticket!==importVersion) return;
     plates[side]={name:file.name.replace(/\.[^.]+$/,"").slice(0,120),url,img};
-    rebuild();status("已替换画稿，按书口尺寸居中裁取。");
+    rebuild();status("已替换画稿，当前使用"+$("fit").selectedOptions[0].text+"。");
   } finally {URL.revokeObjectURL(ref);}
 }
 
@@ -109,10 +122,19 @@ function attach() {
     state.count=Number(e.target.value);state.slot=Math.min(state.slot,state.count-2);state.leaf=Math.min(state.leaf,state.count-1);rebuild();
     status("已更新叶数与画稿裁取范围。");
   };
+  $("fit").onchange=e=>{state.fit=e.target.value;rebuild();status("已更新画幅适配。");};
   $("pitch").onchange=e=>{state.pitch=Number(e.target.value);rebuild();status("已更新满扇叶距与印件带宽。");};
   $("fan").oninput=e=>{state.fan=Number(e.target.value);update();};
-  $("fault").onchange=e=>{state.fault=e.target.checked;$("fault-slot").hidden=!state.fault;update();};
-  for(const id of ["leaf","slot"]) $(id).onchange=e=>{state[id]=Number(e.target.value);update();};
+  $("fault").onchange=e=>{
+    state.fault=e.target.checked;
+    $("fault-slot").hidden=!state.fault;
+    if(state.fault) state.leaf=state.slot;
+    update();
+  };
+  $("leaf").onchange=e=>{state.leaf=Number(e.target.value);update();};
+  $("slot").onchange=e=>{state.slot=Number(e.target.value);state.leaf=state.slot;update();};
+  $("locate-first").onclick=()=>{state.leaf=state.slot;update();};
+  $("locate-second").onclick=()=>{state.leaf=state.slot+1;update();};
   document.querySelectorAll("[data-side]").forEach(btn=>btn.onclick=()=>{state.side=btn.dataset.side;update();});
   for(const side of SIDES) $("upload-"+side).onclick=()=>{replacing=side;$("imgfile").click();};
   $("open").onclick=()=>$("projfile").click();$("verify").onclick=()=>$("printfile").click();
@@ -131,7 +153,7 @@ function attach() {
     status("正在按实印位置裁取，重组两面画稿…");
     const report=await verifyPrint(await file.text(),masters,state.count,state.pitch);
     if(ver!==modelVersion) throw Error("校验时工程已更改，请重新校验");
-    status("双面重组 · "+report.mismatches+" / "+report.total+" 像素有差异。",report.mismatches>0);
+    status("标准版式通过 · 双面重组 · "+report.mismatches+" / "+report.total+" 像素有差异。",report.mismatches>0);
   });
 }
 try {

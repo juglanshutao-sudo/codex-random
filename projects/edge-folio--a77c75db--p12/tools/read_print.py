@@ -1,7 +1,9 @@
 """Independently decode the physical PNG strips in an Edge Folio print file."""
 import argparse
 import base64
+import hashlib
 import io
+import re
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -64,6 +66,13 @@ def reconstruct(data):
                 proof[side].paste(strip, (0,row*band))
         if found != expected:
             raise ValueError("incomplete sheet")
+    # Pin all geometry-bearing markup, including parent transforms, crop marks
+    # and @media print CSS. Compare PNG contents independently in the caller.
+    layout = re.sub(r' href="data:image/png;base64,[A-Za-z0-9+/=]+"', ' href=""', data)
+    layout = layout.replace("\r\n","\n").replace("\r","\n")
+    fingerprints=json.loads(Path(__file__).with_name("layout-sha256.json").read_text())
+    if hashlib.sha256(layout.encode()).hexdigest()!=fingerprints[f"{n}/{pitch:g}"]:
+        raise ValueError("changed print layout, transform, crop mark or print style")
     return proof
 
 

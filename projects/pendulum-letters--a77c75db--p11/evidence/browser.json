@@ -20,6 +20,12 @@
     "invalid_file_preserved_score": true,
     "errors": []
   },
+  "title_regression": {
+    "clipboard_paste_then_refresh_before_blur": true,
+    "canonical_download_reopen": true,
+    "legacy_local_and_file_migrated_without_parameter_loss": true,
+    "invalid_control_preserved_title": true
+  },
   "mobile": {
     "viewport": [
       390,
@@ -27,6 +33,7 @@
     ],
     "touch": true,
     "reduced_motion": true,
+    "touch_and_keyboard_preview_navigation": true,
     "horizontal_overflow": false,
     "touch_gate_and_single_plate": true,
     "file_reopen_and_export": true

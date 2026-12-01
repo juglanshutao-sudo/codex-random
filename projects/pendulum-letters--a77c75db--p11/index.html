@@ -6,10 +6,10 @@
 <main class="wrap">
 <div class="intro"><div><div class="eyebrow"><span></span> CORRESPONDENCE STUDIO</div><h1>未寄出的信<span>。</span></h1><p>让两只摆替你落笔，把一段振动写成信。</p></div><div class="archive"><span>信笺样本</span><select id="presets" aria-label="载入信笺样本"><option value="">选择样本</option></select></div></div>
 <div class="workbench">
-<section class="letter" aria-label="信笺预览与播放"><div class="mat"><div class="surface-label"><span>信面 / RECTO</span><span>10 ∶ 7</span></div><canvas width="1500" height="1050" id="paper" role="img" aria-label="当前双摆信笺图版"></canvas><div class="surface-foot"><span>●</span> <span id="ink-caption"></span></div></div>
-<div class="transport"><button id="play" class="primary">▷ 复演</button><div class="scrub"><label for="time"><span>书写进度 · 6 倍速</span><output id="clock"></output></label><input type="range" id="time" min="0" max="72" step=".1" value="72"></div></div><div class="transport-state"><span id="transport-state"></span><span id="ink-state"></span></div></section>
-<aside aria-label="动作谱编辑器">
-<h2><span class="line-mark"></span>动作谱</h2>
+<section id="preview" tabindex="-1" class="letter" aria-label="信笺预览与播放"><div class="mat"><div class="surface-label"><span>信面 / RECTO</span><span>10 ∶ 7</span></div><canvas width="1500" height="1050" id="paper" role="img" aria-label="当前双摆信笺图版"></canvas><div class="surface-foot"><span>●</span> <span id="ink-caption"></span></div></div>
+<div class="transport"><button id="play" class="primary">▷ 复演</button><div class="scrub"><label for="time"><span>书写进度 · 6 倍速</span><output id="clock"></output></label><input type="range" id="time" min="0" max="72" step=".1" value="72"></div></div><div class="transport-state"><span id="transport-state"></span><span id="ink-state"></span></div><a class="jump" href="#editor">编辑动作谱 ↓</a></section>
+<aside id="editor" tabindex="-1" aria-label="动作谱编辑器">
+<div class="editor-title"><h2><span class="line-mark"></span>动作谱</h2><a class="jump" href="#preview">回到信面 ↑</a></div>
 <label for="title" class="field-label">信题</label><input type="text" id="title" maxlength="36">
 <div class="section-heading"><h3>双摆调音</h3><small>OSCILLATORS</small></div>
 <div id="waves"></div>
@@ -20,4 +20,4 @@
 <div class="editions" role="group" aria-label="墨版数量"></div><div id="offset-control"></div>
 <div class="actions"><button id="save">↓ 保存谱本</button><button id="png" class="primary">↓ 导出图版</button></div>
 <p class="status" id="status" role="status">本机自动留存 · PNG 3000 × 2100</p>
-</aside></div></main><script type="module" src="./studio.mjs"></script></html>
+<a class="jump" href="#preview">回到信面 ↑</a></aside></div></main><script type="module" src="./studio.mjs"></script></html>

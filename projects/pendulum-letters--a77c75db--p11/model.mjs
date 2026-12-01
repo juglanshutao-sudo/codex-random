@@ -13,10 +13,17 @@ export const PRESETS = [
   {version:VERSION, title:'折翼来信', fx:.510, fy:1.019, dx:.019, dy:.007, phase:83, offset:28, plates:3, gate:[1,1,1,0,1,1,0,1,1,0,1,1]}
 ];
 export const INKS = ['#1a5874','#c54e30','#8a662e'];
+export function normalizeTitle(value) {
+  if (typeof value !== 'string') throw Error('信题需要文字');
+  const title = value.replace(/[\t-\r\u0085\u2028\u2029]+/gu, ' ').trim();
+  if (!title || title.length > 36 || /[\u0000-\u001f\u007f]/u.test(title)) {
+    throw Error('信题需为 1 至 36 个字符，且不能含控制符');
+  }
+  return title;
+}
 export function readScore(data) {
   if (!data || data.version !== VERSION) throw Error('谱本版本无法识别');
-  if (typeof data.title !== 'string' || !data.title.trim() || data.title.length > 36 || /[\u0000-\u001f\u007f]/.test(data.title)) throw Error('信题需要 1 至 36 个字符');
-  const clean = {version:VERSION, title:data.title.trim()};
+  const clean = {version:VERSION, title:normalizeTitle(data.title)};
   for (const [key, [min,max,step]] of Object.entries(LIMITS)) {
     const v = data[key];
     if (!Number.isFinite(v) || v < min || v > max || Math.abs(v/step - Math.round(v/step)) > 1e-7) throw Error('摆参数无效：'+key);

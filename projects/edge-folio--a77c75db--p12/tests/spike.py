@@ -25,7 +25,8 @@ def run():
                 for x in range(width):
                     u = t if side == "recto" else pitch + bleed - t - 1
                     decoded.putpixel((x, slot*pitch+t), face.getpixel((u, x)))
-        bad = sum(a != b for a,b in zip(decoded.getdata(),source.getdata()))
+        bad = sum(decoded.getpixel((x,y)) != source.getpixel((x,y))
+                  for x in range(width) for y in range(count*pitch))
         print(f"{side}: 7 asymmetric leaves, 2 px trim bleed, {bad}/273 pixels different")
         assert bad == 0
 
