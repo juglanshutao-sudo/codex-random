@@ -1,0 +1,40 @@
+$ node test-optics.js
+✔ axial ray has a closed-form paper hit at a known height (0.872956ms)
+✔ finite cylinder, silhouette, parallel ray and page clipping are handled (0.149204ms)
+✔ independent paper-to-eye path returns asymmetric targets in correct order (1.267867ms)
+✔ grazing incidence is explicitly outside printable domain (0.155243ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8.344381
+$ node test-print.js
+✔ art has colored marks, title, and a physically dimensioned vector print (17.234968ms)
+✔ JSON cannot poison state with invalid geometry, ink or signature type (1.884681ms)
+✔ mirror proof is recovered from projected paper quadrilaterals (5.293333ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29.942169
+$ node test-view.js
+✔ laterally displaced return rays meet actual signed SVG cells independently of the paper-to-eye solver (18.992239ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23.944722
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B browser_check.py --out /tmp/lab-verify-9fq80hrh/P11
+{"chromium": "156.0.8078.79", "desktop": [1280, 960], "mobile": [390, 844], "before": "可印墨格 555 / 555　·　越过镜筒上下沿 32 格", "after": "可印墨格 566 / 566　·　越过镜筒上下沿 32 格", "pdfPageMM": [209.88865255555555, 297.0106596111111], "fileSHA256": {"coast-mail.svg": "f3d7ab05c910d6b56eb94766d8d34c40d738b52b6422f4c1e2403c52648e3f9b", "coast-mail.json": "47972361f9b06137785dd067f1be9f4a03d4f03b341af03218a1a24c817bc77f", "coast-mail.pdf": "7d9ac83600fbefa849fa16f9f47ac28889b0a267716d57a5da2f1d43f4c9b6b3"}, "svgPixelCheck": {"checked": 2368, "ink": 183, "mismatches": 0, "registeredCenters": [[7, 6, 223, 183, 84], [30, 6, 223, 183, 84], [53, 6, 223, 183, 84], [7, 20, 223, 183, 84], [30, 20, 223, 183, 84], [53, 20, 223, 183, 84], [7, 34, 223, 183, 84], [30, 34, 223, 183, 84], [53, 34, 223, 183, 84]]}, "pageErrors": [], "physicalPrint": "not tested"}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B check_release.py --out /tmp/lab-verify-9fq80hrh/P11-recheck
+{'eye': '170.05', 'stepMismatch': False, 'saveDisabled': False, 'exportDisabled': False}
+{"chromium": "156.0.8078.79", "signedPlateSHA256": "f3d7ab05c910d6b56eb94766d8d34c40d738b52b6422f4c1e2403c52648e3f9b", "criticalFractionalImport": {"eye": "170.05", "stepMismatch": false, "saveDisabled": false, "exportDisabled": false}, "fixedPlateUnchanged": true, "mobileOffsetMM": -30, "views": [{"offsetMM": 0, "nominalDifferences": 0, "comparedGridCenters": 2400, "independentProjectedQuadDifferences": 0, "readout": "指定眼位　·　与原稿异色 0 / 2400 格　·　可见墨格 566　·　采到印区 2380 格"}, {"offsetMM": -30, "nominalDifferences": 304, "comparedGridCenters": 2400, "independentProjectedQuadDifferences": 0, "readout": "偏位预测　·　与原稿异色 304 / 2400 格　·　可见墨格 567　·　采到印区 2368 格"}, {"offsetMM": 10, "nominalDifferences": 167, "comparedGridCenters": 2400, "independentProjectedQuadDifferences": 0, "readout": "偏位预测　·　与原稿异色 167 / 2400 格　·　可见墨格 566　·　采到印区 2376 格"}, {"offsetMM": 30, "nominalDifferences": 300, "comparedGridCenters": 2400, "independentProjectedQuadDifferences": 0, "readout": "偏位预测　·　与原稿异色 300 / 2400 格　·　可见墨格 565　·　采到印区 2368 格"}]}

@@ -24,6 +24,30 @@ python -c 'import json,sys; p=json.load(open(sys.argv[1])); sys.stdout.buffer.wr
 cmp examples/press-note.txt /tmp/press-recovered.txt
 ```
 
+## 看校样与按行数收版
+
+若版面恰好剩 13 行，在同一份校样上运行以下命令。第一条会保留未限制行数的结果、贪心结果、全部可行行数的最低代价，以及指定行数的最优逐行证明。第二条将该解排成独立 SVG，可在浏览器中放大、检查或打印。所有文本在本地处理。
+
+```bash
+python -B foundry.py examples/press-note.txt --width 18 --lines 13 --json > /tmp/press-13.json
+python -B proof.py /tmp/press-13.json --layout exact > /tmp/press-13.svg
+python -B foundry.py examples/press-note.txt --width 18 --frontier
+python -B frontier_experiment.py
+```
+
+| 总行数 | 最低代价 | 相对自由排版增加 |
+| ---: | ---: | ---: |
+| 11 | 不可行 | — |
+| 12 | 1699 | 0 |
+| 13 | 2108 | 409 |
+| 14 | 2714 | 1015 |
+
+本例的可行行数是 12 至 42。为加出一行，13 行方案保留第一段的 7 行，第二段从 5 行变成 6 行，在 “discre-” 后换行。蓝线宽度显示每个弹性空格占据的位置，细竖线标记栏的右边界。每行的 SVG 提示文字含完整原文片段；字形与弹性空格的 `data-source` 提供码点偏移，`data-x-quarters`、`data-width-quarters` 保存精确分数。固定宽度空白通过相邻字形的位置呈现。SVG 字形采用等宽字体。[12 行校样](evidence/v2/source-map.svg) · [13 行校样](evidence/v3/thirteen-lines.svg) · [完整行数代价表](evidence/v3/frontier.json)
+
+`--lines N` 约束整份文稿，硬换行产生的空行也计入；只有空文档可以排成 0 行。负数是输入错误（退出 2）。给定行数不可达时退出 1，`exact.reason` 区分 `line_count_unreachable`（栏宽有解，可改选表内行数）与 `width_infeasible`（请查 `optimal` 中的原文区间）。`--frontier` 单独使用时只请求增加可行行数表。每行表项是**该行数下**的最低代价，因此可以比较增加、减少行数的影响。
+
+行数模式把状态扩为「断点、松紧等级、已用行数」。硬断处重置行间代价后，用“之前 n 行的最低代价 + 本段 k 行的最低代价”更新 n+k 行最优解，回溯时恢复每段行数分配。若有 E 条可行边、B 个断点、L 个可能行数，单段行数模式的边扩展量至多 O(EL)，状态数 O(BL)，另含枚举候选的宽度检查。多段按两段可达行数集合做成对合并。超长文稿只需自由排版时可以省略行数选项。
+
 ## 文本与断点
 
 - 每个可打印 ASCII 字符和固定的不换行空格 U+00A0 自然宽度为 4 个四分之一格。文本换行 LF、CRLF 是强制断点，两侧独立排版。末尾换行结束当前行，连续换行保留空行，空文件产生零行。
@@ -61,6 +85,8 @@ cmp examples/press-note.txt /tmp/press-recovered.txt
 - 核心试验覆盖 4 个词、词长 1/3/5、栏宽 5/6/7/8 的 324 个组合。遍历所有断点子集确定最小代价，与逐行贪心相比，317 次相同，7 次严格改善。宽 6 的 “a b c d” 为 30 对 34。[V0 原始结果](evidence/v0.json)
 - 独立实现 `oracle.py` 直接从字符串枚举最多 14 个可选断点的所有子集，以有理数重算费用。正式比较包含 15 个固定样本及 640 个带种子生成的样本，动态规划与穷举逐例一致。生成组中 152 例无解、7 例最优路径不唯一、13 例贪心更贵。生成器覆盖固定空格、多空格、软连字符、强制 CRLF、罚分关闭和不同栏宽。[逐样本结果和生成组汇总](evidence/oracle.json)
 - 使用 `python -B -m unittest -v` 验证输入文件无修改、管道与文件的一致性、原文字节恢复、费用加总、分数空格、禁断、重复同价路径、非法输入和不可行区间。JSON 中 `furthest_reachable_offset` 是无解段落内从段首能到达的最远起点（贪心报告其实际走到的起点）。`next_span` 给出从这里至下一个候选断点的原文，`minimum_next_line_quarters` 包含若选择软连字符时的显示宽度。
+- 独立复查另行穷举 480 份随机文稿，并逐行核算输出。复查覆盖的 360 个可行案例、120 个无解案例、5 个并列最优案例均通过。V2 用标准库 `textwrap` 的固定胶宽工作流对照同一段校样：它把 “an” 留在第五行，弹性排版将其移至下一行。运行 `python -B compare_proofs.py` 可重现。两种工作流各自采用所列的宽度和断点假设。[独立复查](reviews/review_systems.md) · [固定与弹性对照](evidence/v2/fixed-space.txt)
+- V3 用独立的整篇断点子集枚举器，将所有候选解按行数分组。220 份种子文档共得到 374 个可达行数，逐个核对成本、行数和原文恢复，另逐份检查一个不可达行数；53 份因栏宽无解，129 份含硬换行。SVG 回归测试从解析出的元素复核软连字符、XML 特殊字符、固定与弹性空格、字形位置和显示文本。[行数实验](evidence/v3/frontier.json)
 - 宽度和费用都是可检查的模型假设。正文预览中的字母占一个显示格；比例字体、CJK、字形塑形和自动词典分词需要其他组件。极宽、极长的单个段落会增加二次候选数。输出代价对应当前配置，不能直接比较不同政策下的阅读舒适度。
 
 代码、实验材料和示例文本采用 [MIT 许可证](LICENSE)。对照资料版权归各自作者所有。阶段与独立复查记录见 [STAGES.md](STAGES.md)。

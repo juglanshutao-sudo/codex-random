@@ -16,8 +16,8 @@ def render():
     assert [p['slot'] for p in projects] == [f'P{i:02}' for i in range(1, 17)]
     assert len({p['project_id'] for p in projects}) == 16
     headings = ['# 批次作品与证据', '', '[批次背景、登记与环境](README.md) · [共享作品索引](../../catalog/README.md)', '',
-                '| 槽位 | 作品与类别 | 可体验的机制 | 研发及保存状态 | 证据与评审 |',
-                '| --- | --- | --- | --- | --- |']
+                '| 槽位 | 作品与类别 | 用途和操作 | 实际验证结果 | 研发状态 | 证据与评审 |',
+                '| --- | --- | --- | --- | --- | --- |']
     for p in projects:
         folder = p['path']
         links = []
@@ -26,7 +26,7 @@ def render():
                 assert (ROOT / folder / p[key]).exists(), (folder, key)
                 links.append(local(folder, p[key], label))
         title = local(folder, '', p['title'])
-        headings.append(f"| {p['slot']} | {title} · {p['category']} | {p['purpose']} | {p['status']} | {' · '.join(links) or '待记录'} |")
+        headings.append(f"| {p['slot']} | {title} · {p['category']} | {p['purpose']} | {p.get('outcome','待验证')} | {p['status']} | {' · '.join(links) or '待记录'} |")
     previews = [(p, p.get('screenshot')) for p in projects if p.get('screenshot')]
     if previews:
         headings.extend(['', '## 实际运行画面', ''])

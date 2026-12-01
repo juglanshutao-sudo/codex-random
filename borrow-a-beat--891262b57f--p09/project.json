@@ -11,15 +11,27 @@
   "core_mechanism": "互补击拍的 hocket 分配，以独立练习声部和合演校核展示节奏",
   "inputs_outputs": "谱面和声部分配 → 可练习的两个声部及合奏",
   "owner": "/root/p09",
-  "status": "待独立评审",
+  "status": "研发与独立评审通过",
   "exploration": false,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P09/1",
   "claim_sequence": 153,
-  "version": "V1",
-  "validated_code": "111e32e440fcb906467988a82bb3411f788eb0e2",
+  "version": "V3",
+  "validated_code": "33fad22de0d88738a9680ad940a7f1a8d974c1bd",
   "demo": "index.html",
-  "evidence": "evidence/browser.json",
-  "run": "Open index.html in a current browser",
-  "screenshot": "evidence/desktop.png"
+  "evidence": "evidence/v3/browser.json",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "screenshot": "evidence/v3/desktop.png",
+  "outcome": "可下载双人分谱和四轮接替练习包。32 组音频条件通过，实际播放与导出逐样本一致。",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_creative",
+      "verified_revision": "a34fa312abd21229daaba0559dbf862e4724a48f",
+      "report": "reviews/review_creative.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/33fad22de0d88738a9680ad940a7f1a8d974c1bd/borrow-a-beat--891262b57f--p09"
 }

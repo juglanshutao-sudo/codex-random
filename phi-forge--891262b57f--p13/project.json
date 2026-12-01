@@ -11,14 +11,26 @@
   "core_mechanism": "基于支配关系布置 phi、重命名并与原始解释器对拍",
   "inputs_outputs": "基本块程序 → SSA、验证结果和运行轨迹",
   "owner": "/root/p13",
-  "status": "独立评审中",
+  "status": "研发与独立评审通过",
   "exploration": false,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P13/1",
   "claim_sequence": 157,
-  "version": "V1",
-  "validated_code": "b09a07b088ae87479906122bb2b84960322ff8d3",
-  "demo": "evidence/triangle-trace.json",
-  "evidence": "evidence/v1-tests.txt",
-  "run": "python3 -B forge.py compare examples/triangle.json 5 --trace"
+  "version": "V3",
+  "validated_code": "6c697da6ea13b02929fc6d1b67984e6f2613a1fd",
+  "demo": "evidence/critical-swap-trace.json",
+  "evidence": "evidence/v3-tests.txt",
+  "run": "python3 -B forge.py compare examples/triangle.json 5 --trace",
+  "outcome": "可把 SSA 还原为可变控制流。1,296 组并行拷贝和 250 组关键回边交换通过。",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_systems",
+      "verified_revision": "ddfa3f62fd8f43d5f94e31ca8b08f67ad280ca2a",
+      "report": "reviews/review_systems.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/6c697da6ea13b02929fc6d1b67984e6f2613a1fd/phi-forge--891262b57f--p13"
 }

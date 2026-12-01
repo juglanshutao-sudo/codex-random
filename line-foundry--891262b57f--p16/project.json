@@ -11,14 +11,26 @@
   "core_mechanism": "全段动态规划，计算各候选行的坏度与路径代价",
   "inputs_outputs": "段落及排版约束 → 分行、代价与贪心对照",
   "owner": "/root/p16",
-  "status": "独立评审中",
+  "status": "研发与独立评审通过",
   "exploration": false,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P16/1",
   "claim_sequence": 160,
-  "version": "V1",
-  "validated_code": "68d264ede9bda51d3662e2cd2e5d48f5f4e8a665",
-  "demo": "examples/press-note.txt",
-  "evidence": "evidence/v0.json",
-  "run": "python3 -B foundry.py examples/press-note.txt --width 18 --json"
+  "version": "V3",
+  "validated_code": "167026aac5c0af78dbf493dfa6fee3974b4fbe24",
+  "demo": "evidence/v3/thirteen-lines.svg",
+  "evidence": "evidence/v3/frontier.json",
+  "run": "python3 -B foundry.py examples/press-note.txt --width 18 --lines 13 --json",
+  "outcome": "18 格宽样稿的可行行数为 12–42；指定 13 行的代价为 2,108，自由最优为 1,699。",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_systems",
+      "verified_revision": "167026aac5c0af78dbf493dfa6fee3974b4fbe24",
+      "report": "reviews/review_systems.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/167026aac5c0af78dbf493dfa6fee3974b4fbe24/line-foundry--891262b57f--p16"
 }

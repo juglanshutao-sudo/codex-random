@@ -1,0 +1,18 @@
+test_crash_boundaries_in_real_child (test_strata.StoreTests.test_crash_boundaries_in_real_child) ... ok
+test_invalid_trace_fails_before_apply (test_strata.StoreTests.test_invalid_trace_fails_before_apply) ... ok
+test_manifest_table_checksum_and_lock (test_strata.StoreTests.test_manifest_table_checksum_and_lock) ... ok
+test_reference_across_reopens (test_strata.StoreTests.test_reference_across_reopens) ... ok
+test_torn_wal_and_complete_corruption (test_strata.StoreTests.test_torn_wal_and_complete_corruption) ... ok
+test_versions_partial_and_bottom_compaction (test_strata.StoreTests.test_versions_partial_and_bottom_compaction) ... ok
+test_read_only_tail_orphan_and_pending_key (test_integrity.IntegrityTests.test_read_only_tail_orphan_and_pending_key) ... ok
+test_signed_but_wrong_metadata (test_integrity.IntegrityTests.test_signed_but_wrong_metadata) ... ok
+test_signed_but_wrong_table_rows_and_age (test_integrity.IntegrityTests.test_signed_but_wrong_table_rows_and_age) ... ok
+test_crash_after_writing_or_publishing_indexed_compaction (test_index.IndexTests.test_crash_after_writing_or_publishing_indexed_compaction) ... ok
+test_measured_work_with_full_scan_control (test_index.IndexTests.test_measured_work_with_full_scan_control) ... ok
+test_mixed_legacy_index_then_upgrade (test_index.IndexTests.test_mixed_legacy_index_then_upgrade) ... ok
+test_offsets_match_disk_and_corruption_is_detected (test_index.IndexTests.test_offsets_match_disk_and_corruption_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.514s
+
+OK

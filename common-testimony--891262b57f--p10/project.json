@@ -11,15 +11,27 @@
   "core_mechanism": "两组遮罩作用于相同词位，导出对读文本及交集",
   "inputs_outputs": "原创证词和两人的取词 → 双份证词和共同底稿",
   "owner": "/root/p10",
-  "status": "独立评审中",
+  "status": "研发与独立评审通过",
   "exploration": false,
   "demand_evidence_required": true,
   "claim_event_id": "20261201-891262b57f/P10/1",
   "claim_sequence": 154,
-  "version": "V1",
-  "validated_code": "e8ba693d64aec01ac1e1208ba85880f2d39aae69",
+  "version": "V3",
+  "validated_code": "6b5eb37ae59f568746062359564de7e7db59d6c7",
   "demo": "index.html",
-  "evidence": "evidence/browser.json",
-  "run": "Open index.html in a current browser",
-  "screenshot": "evidence/overlap.png"
+  "evidence": "evidence/v3/browser.json",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "screenshot": "evidence/v3/overlap.png",
+  "outcome": "两台独立浏览器交换角色稿后得到相同成品；从 PDF 像素复原了两版共同保留的 5 个词位。",
+  "review": "reviews/README.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/review_creative",
+      "verified_revision": "a34fa312abd21229daaba0559dbf862e4724a48f",
+      "report": "reviews/review_creative.md"
+    }
+  ],
+  "research_qualified": false,
+  "demand_qualified": false,
+  "remote_code": "https://github.com/juglanshutao-sudo/codex-random/tree/6b5eb37ae59f568746062359564de7e7db59d6c7/common-testimony--891262b57f--p10"
 }

@@ -21,7 +21,7 @@ CORE = {
     9: [['node', 'tests/audio.js'], ['node','tests/relay.js']],
     10: [['node', 'tests/core.cjs']],
     11: [['node', 'test-optics.js'], ['node', 'test-print.js'], ['node','test-view.js']],
-    12: [[PY, '-B', 'experiment.py', '--check'], ['node', 'tests/logic.js']],
+    12: [[PY, '-B', 'experiment.py', '--check'], ['node', 'tests/logic.js'], ['node','tests/strategy.js']],
 }
 
 
@@ -31,8 +31,13 @@ def run(project, out, temp, browser):
     commands = list(CORE.get(project, [[PY, '-B', '-m', 'unittest', '-v']]))
     if browser and project in BROWSER:
         commands.append([PY, '-B', *BROWSER[project], str(temp / slot)])
-    if browser and project == 11:
-        commands.append([PY, '-B', 'check_release.py', '--out', str(temp / (slot+'-recheck'))])
+    additional_browser = {
+        9: ['tests/layout.py', '--evidence'],
+        11: ['check_release.py', '--out'],
+        12: ['tests/mobile_station.py', '--evidence'],
+    }
+    if browser and project in additional_browser:
+        commands.append([PY, '-B', *additional_browser[project], str(temp / (slot+'-recheck'))])
     environment = dict(os.environ, OPENBLAS_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
     environment.setdefault('XDG_CONFIG_HOME', str(temp/'config'))
     environment.setdefault('XDG_CACHE_HOME', str(temp/'cache'))
