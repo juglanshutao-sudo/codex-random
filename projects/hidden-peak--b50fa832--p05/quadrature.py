@@ -1,5 +1,7 @@
 """One-dimensional function-value quadrature. No benchmark-family information here."""
 from dataclasses import dataclass
+from fractions import Fraction
+from sys import float_info
 from heapq import heappop, heappush
 from math import fsum, isfinite
 from random import Random
@@ -36,6 +38,15 @@ def panel(f, left, right):
     a, b, c = f(left), f(mid), f(right)
     q, r = f((left + mid) / 2), f((mid + right) / 2)
     h = right - left
+    # Preserve the original rounding for normal benchmark values. At the edge of
+    # binary64 the unscaled stencil can overflow even for a constant integrand.
+    if max(abs(v) for v in (a, b, c, q, r)) > float_info.max / 16:
+        a, b, c, q, r = map(Fraction, (a, b, c, q, r))
+        width = Fraction(h)
+        coarse_exact = width * (a + 4 * b + c) / 6
+        fine_exact = width * (a + 4 * q + 2 * b + 4 * r + c) / 12
+        correction_exact = (fine_exact - coarse_exact) / 15
+        return -float(abs(correction_exact)), -h, left, right, float(fine_exact + correction_exact)
     coarse = h * (a + 4 * b + c) / 6
     fine = h * (a + 4 * q + 2 * b + 4 * r + c) / 12
     correction = (fine - coarse) / 15
@@ -84,4 +95,9 @@ def uniform(function, cap, seed=None):
     for i in range(cap):
         offset = rng.random() if rng is not None else 0.5
         f((i + offset) / cap)
-    return Result(fsum(f.samples.values()) / cap, None, "budget", f.samples)
+    try:
+        mean = fsum(f.samples.values()) / cap
+    except OverflowError:
+        # The mean of finite values is representable even when their sum is not.
+        mean = float(sum(map(Fraction, f.samples.values()), Fraction()) / cap)
+    return Result(mean, None, "budget", f.samples)

@@ -45,6 +45,17 @@ class TruthTests(unittest.TestCase):
 
 
 class SolverTests(unittest.TestCase):
+    def test_finite_extremes(self):
+        for value in (1e308, -1e308, math.nextafter(math.inf, 0), 2.0**1022):
+            for panels in (1, 8):
+                result = adaptive(lambda _: value, 129, panels=panels)
+                self.assertEqual((result.estimate, result.indicator, result.status),
+                                 (value, 0.0, "tolerance"))
+            self.assertEqual(uniform(lambda _: value, 129).estimate, value)
+        # Two positive runs can overflow before later samples cancel their sum.
+        maximum = math.nextafter(math.inf, 0)
+        self.assertEqual(uniform(lambda x: maximum if x < .5 else -maximum, 100).estimate, 0)
+
     def test_cubic_and_no_double_counting(self):
         for p in (1,8):
             for force in (False,True):

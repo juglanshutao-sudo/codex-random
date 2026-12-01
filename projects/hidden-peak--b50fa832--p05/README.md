@@ -65,6 +65,8 @@ Each held-out pulse sits on a positive slope. The 48-cell breadth experiment add
 
 ## Algorithms and ground truth
 
+Gander and Gautschi present a recursive adaptive Simpson method. Here a global priority queue chooses the leaf with the greatest embedded indicator, and the stopping test sums the indicators over all leaves. [Adaptive Quadrature—Revisited](https://www.cs.purdue.edu/homes/wxg/selected_works/section_07/160.pdf)
+
 For each leaf panel [a,b], S is Simpson's estimate on the entire panel and H is the sum of the two half-panel estimates. The leaf estimate is H+(H−S)/15 and its error indicator is |H−S|/15. The global indicator sums the leaf indicators. The adaptive solver splits the leaf with the largest indicator. Ties favor larger leaves, then the leftmost leaf. The initial five-point panel or eight adjacent panels use 5 or 33 unique nodes. Every bisection evaluates four fresh points through the function-value cache. Initial scout values enter nonoverlapping integration panels. The forced variants continue until another four calls would exceed the cap. A leaf at floating-point resolution stays in the integral while other leaves can refine.
 
 Composite midpoint uses (i+1/2)/n. Stratified sampling uses (i+Uᵢ)/n for independent uniform Uᵢ. Each fixed comparison receives the same interval, evaluation ceiling and hidden realization. These methods make no tolerance declaration. A reproducible SHA-256 stream key separates case-location and stratum-jitter randomness.
