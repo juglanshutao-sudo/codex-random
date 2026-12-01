@@ -1,0 +1,6 @@
+# Iteration record
+
+| Version | Goal and change | Executed check and outcome | Remaining question |
+|---|---|---|---|
+| V0 (0.1.0) | Test whether an annotation track between ordinary channels can recover the third record's clock from bytes. Built a fixed-layout probe before the general reader. | `python3 evidence/v0_probe.py` recovered 1/8, 9/8 and 41/8 seconds. The third onset was 3 seconds later than a concatenated clock. [Raw output](evidence/v0.json). Probe SHA-256 `1f19061ba8341bfe62a4a72d39753e13fd34cc86d52d24553b909d343ad07c13`. | Header-derived strides, malformed inputs and inverse queries remained untested. |
+| V1 (1.0.0) | Implement header-derived track offsets, byte-packed UTF-8 TAL parsing, exact per-rate mappings, half-open spans and five CLI commands. | 10 test methods pass, including guarded waveform seeks and round trips on every stored sample. Inspected CSV and JSON output including a 3-second gap and a marker at 5.625 s. [Tests](evidence/v1-tests.txt), [sample query](evidence/sample.json), [gap query](evidence/gap-query.json). Reader SHA-256 `9aa184c1e07a009d1992b361c44fd2f33dffcff5cc29c65acabac5ede209c127`. | Generalization to independently produced EDF+D input and date variants needs further evidence. |
