@@ -38,17 +38,20 @@ def legacy_description(body):
 
 def collect(files):
     records = []
-    dirs = {p.parent for p in files if p.name == "project.json" and not p.parts[0].startswith((".", "_"))}
+    dirs = set()
+    readmes = {}
     for path in files:
-        if path.name.lower() != "readme.md" or path.parts[0].startswith((".", "_")):
+        if path.name.lower() not in {"readme.md", "project.json"} or path.parts[0].startswith((".", "_")):
             continue
-        if len(path.parts) == 2 and path.parent.name != "projects":
+        at_root = len(path.parts) == 2 and path.parent.name != "projects"
+        in_projects = len(path.parts) == 3 and path.parts[0] == "projects"
+        if at_root or in_projects:
             dirs.add(path.parent)
-        elif len(path.parts) == 3 and path.parts[0] == "projects":
-            dirs.add(path.parent)
+            if path.name.lower() == "readme.md":
+                readmes[path.parent] = path
     for folder in sorted(dirs):
         meta = folder / "project.json"
-        readme = next((p for p in sorted(files) if p.parent == folder and p.name.lower() == "readme.md"), None)
+        readme = readmes.get(folder)
         source = meta if meta in files else readme
         if not source:
             continue
@@ -76,6 +79,8 @@ def collect(files):
             "readme": str(readme or source),
             "links": links,
         }
+        if structured and readme:
+            record["readme_sha256"] = hashlib.sha256((ROOT / readme).read_bytes()).hexdigest()
         if structured:
             record["project_id"] = info.get("project_id")
         records.append(record)
