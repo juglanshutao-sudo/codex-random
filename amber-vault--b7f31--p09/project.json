@@ -1,0 +1,16 @@
+{
+  "project_id":"20261201-b7f31-P09",
+  "batch_id":"20261201-b7f31",
+  "slot":"P09",
+  "name":"amber-vault",
+  "title":"Amber Vault",
+  "category":"B",
+  "owner":"/root/p09",
+  "purpose":"在结晶扩散前将易碎琥珀移入独立封存槽。",
+  "mechanism":"每次有效推移消耗行动，墙与封存槽截断多源四邻晶潮，倒计时与仓库死角共同限制路线。",
+  "version":"V1",
+  "status":"ready_for_independent_review",
+  "entry":"index.html",
+  "commands":{"run":"python3 -m http.server 8000 --bind 127.0.0.1","verify":"node tests/verify.js","browser":"python3 tests/browser.py"},
+  "screenshots":["evidence/desktop.png","evidence/mobile.png"]
+}
