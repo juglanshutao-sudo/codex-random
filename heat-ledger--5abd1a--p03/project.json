@@ -6,23 +6,44 @@
   "name": "HeatLedger",
   "title": "热传导步长实验 · HeatLedger",
   "owner": "/root/p03",
-  "category": "研究与仿真",
+  "category": "F",
   "project_path": "heat-ledger--5abd1a--p03",
   "core_mechanism": "以直接显式模板及隐式三对角分解推进同一根杆，分别计算连续解误差与全谱稳定性。",
   "summary": "在等空间扫描预算下比较两种热方程时间步进法，通过网格加密与受控短波扰动检验误差排序。",
-  "status": "reviewed",
+  "status": "已通过独立评审",
   "research": true,
   "demand_driven": false,
   "result": "在声明范围内获得支持",
   "entry": "README.md",
   "run": "python3 -B experiment.py --out data",
   "preview": "evidence/refinement.png",
-  "evidence": ["PROTOCOL.md", "AMENDMENTS.md", "data/budget.csv", "data/sweep.csv", "evidence/v3.txt", "evidence/v3.sha256"],
+  "evidence": [
+    "PROTOCOL.md",
+    "AMENDMENTS.md",
+    "data/budget.csv",
+    "data/sweep.csv",
+    "evidence/v3.txt",
+    "evidence/v3.sha256"
+  ],
   "reviews": [
     "../_lab/batches/20261201-5abd1a/reviews/p03-question.md",
     "../_lab/batches/20261201-5abd1a/reviews/p03-method.md",
     "../_lab/batches/20261201-5abd1a/reviews/p03-repro.md"
   ],
-  "versions": {"V0": "evidence/v0.txt", "V1": "fffd2dc", "V2": "AMENDMENTS.md", "V3": "evidence/v3.sha256"},
-  "registration_commit": "423745d"
+  "versions": {
+    "V0": "evidence/v0.txt",
+    "V1": "fffd2dc",
+    "V2": "AMENDMENTS.md",
+    "V3": "evidence/v3.sha256"
+  },
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p03-method.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p03-method.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p03-question.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p03-repro.md"
+  ],
+  "demo": "evidence/refinement.png",
+  "verified_source_commit": "c352acbc6e3af93e64f328f1c7e3a734c5a019e6"
 }

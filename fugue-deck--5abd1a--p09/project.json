@@ -4,14 +4,21 @@
   "project_id": "20261201-5abd1a-P09",
   "title": "模仿复调谱台 · FugueDeck",
   "directory": "fugue-deck--5abd1a--p09",
-  "category": "creative-tool",
+  "category": "D",
   "owner": "/root/p09",
-  "status": "reviewed",
+  "status": "已通过独立评审",
   "version": "V3",
   "purpose": "作曲者用可编辑动机谱编排并试听模仿复调",
   "operation": "写动机，安排进场和变形，单独修改回答音高，导出多轨 MIDI 与事件表",
   "mechanism": "有理数拍值的时序编译、带来源标记的倒影/逆行与后置单次音高替换",
-  "keywords": ["MIDI", "counterpoint", "text score", "retrograde", "inversion", "FluidSynth"],
+  "keywords": [
+    "MIDI",
+    "counterpoint",
+    "text score",
+    "retrograde",
+    "inversion",
+    "FluidSynth"
+  ],
   "entry": "README.md",
   "run": "python3 fugue.py examples/tide-clock.fug my-study.zip",
   "demo": "examples/tide-clock.mp3",
@@ -21,5 +28,16 @@
   "evidence": "evidence/final.txt",
   "iterations": "ITERATIONS.md",
   "review": "../_lab/batches/20261201-5abd1a/reviews/p09-product.md",
-  "demand_source": "https://open.lib.umn.edu/musiccomposition/chapter/composing-canons/"
+  "demand_source": "https://open.lib.umn.edu/musiccomposition/chapter/composing-canons/",
+  "batch_id": "20261201-5abd1a",
+  "slot": "P09",
+  "project_path": "fugue-deck--5abd1a--p09",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p09-product.md"
+  ],
+  "core_mechanism": "带倒影、逆行和移调的声部时间编译",
+  "summary": "作曲者用文本写可导出的模仿复调",
+  "name": "FugueDeck",
+  "verified_source_commit": "99144256266badc7c8095b6c4bfbe2f8a3b90be5",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
 }

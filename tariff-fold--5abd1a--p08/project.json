@@ -3,7 +3,7 @@
   "slot": "P08",
   "project_id": "20261201-5abd1a-P08",
   "name": "TariffFold · 分时电费区间台账",
-  "category": "practical",
+  "category": "C",
   "owner": "/root/p08",
   "path": "tariff-fold--5abd1a--p08",
   "entry": "README.md",
@@ -11,13 +11,32 @@
   "purpose": "核验一个电表按本地时钟收费的区间能源费",
   "main_user_action": "输入有时区的区间购电量表和本地费率计划，导出分段审计账本",
   "core_mechanism": "按 UTC 的实际经过时长切分，分开 offset 和 fold 状态，以有理数分摊电量并给出负荷形状未知时的费用上下界",
-  "keywords": ["electricity", "DST", "time of use", "ledger", "CLI", "zoneinfo"],
+  "keywords": [
+    "electricity",
+    "DST",
+    "time of use",
+    "ledger",
+    "CLI",
+    "zoneinfo"
+  ],
   "usage": "python3 tariff_fold.py examples/tariff.json examples/fold.csv",
   "version": "V3",
-  "status": "reviewed",
+  "status": "已通过独立评审",
   "source_sha256": "b9aec9102145df4a6790b42e1093e16a2f32ba691281af8483e4f759fc4c8e75",
   "evidence": "evidence/iterations.md",
   "public_sample": "examples/march.csv",
   "demo_output": "evidence/fold.json",
-  "independent_review": ["../_lab/batches/20261201-5abd1a/reviews/p08-product.md"]
+  "independent_review": [
+    "../_lab/batches/20261201-5abd1a/reviews/p08-product.md"
+  ],
+  "batch_id": "20261201-5abd1a",
+  "project_path": "tariff-fold--5abd1a--p08",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p08-product.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p08-product.md"
+  ],
+  "summary": "电能数据分析者按分时费率复算区间电表账单",
+  "demo": "README.md",
+  "verified_source_commit": "3b7914b382a1d5f084ae62c6eb8decfeed2b9138",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
 }

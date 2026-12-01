@@ -4,11 +4,18 @@
   "project_id": "20261201-5abd1a-P11",
   "title": "Glyph Kiln · 字形印版工作室",
   "directory": "glyph-kiln--5abd1a--p11",
-  "owner": "p11",
-  "category": "interactive art",
-  "status": "reviewed",
+  "owner": "/root/p11",
+  "category": "A",
+  "status": "已通过独立评审",
   "version": "V3",
-  "keywords": ["generative art", "integer grid", "substitution grammar", "printmaking", "registration", "editable SVG"],
+  "keywords": [
+    "generative art",
+    "integer grid",
+    "substitution grammar",
+    "printmaking",
+    "registration",
+    "editable SVG"
+  ],
   "purpose": "版画作者生成、分色输出并按参数复刻三色字形海报",
   "operation": "修改起始网格与替换规则，控制深度、种子和墨色，输出胶片并重开作品",
   "mechanism": "整数网格的多尺度替换文法、路径定种配色旋转、镂空矢量分色",
@@ -23,8 +30,29 @@
   "review": "../_lab/batches/20261201-5abd1a/reviews/p11-product.md",
   "source_evidence": {
     "V0": "evidence/v0.txt",
-    "V1": {"commit": "2df708a", "files": "evidence/v1/sha256.txt"},
-    "V2": {"commit": "e091dd6", "files": "evidence/v2/sha256.txt"},
-    "V3": {"files": "evidence/final/sha256.txt", "films": "evidence/final/film-comparison.json"}
-  }
+    "V1": {
+      "commit": "2df708a",
+      "files": "evidence/v1/sha256.txt"
+    },
+    "V2": {
+      "commit": "e091dd6",
+      "files": "evidence/v2/sha256.txt"
+    },
+    "V3": {
+      "files": "evidence/final/sha256.txt",
+      "films": "evidence/final/film-comparison.json"
+    }
+  },
+  "batch_id": "20261201-5abd1a",
+  "slot": "P11",
+  "project_path": "glyph-kiln--5abd1a--p11",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p11-product.md"
+  ],
+  "core_mechanism": "整数网格的多尺度替换文法驱动矢量印版",
+  "summary": "版画作者生成可按参数复刻的字形海报",
+  "name": "GlyphKiln",
+  "demo": "index.html",
+  "verified_source_commit": "de8a568e6567ce7bcd5f6a2076595c626d559d5f",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
 }

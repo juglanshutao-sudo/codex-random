@@ -2,7 +2,7 @@
   "batch": "20261201-5abd1a",
   "slot": "P02",
   "name": "秩带 · RankRibbon",
-  "category": "research",
+  "category": "G",
   "owner": "/root/p02",
   "entry": "README.md",
   "runtime": "Python 3.10+ standard library",
@@ -15,5 +15,20 @@
     "p04/method",
     "p05/reproduction"
   ],
-  "extended_experiment": "evidence/envelopes/cells.csv"
+  "extended_experiment": "evidence/envelopes/cells.csv",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P02",
+  "project_path": "rank-ribbon--5abd1a--p02",
+  "status": "已通过独立评审",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p02-method.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p02-method.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p02-question.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p02-repro.md"
+  ],
+  "core_mechanism": "确定性摘要和种子蓄水池的秩误差对照",
+  "summary": "流处理开发者核对分位数估计",
+  "demo": "evidence/primary/cells.csv",
+  "verified_source_commit": "d93a026148ee4c3ec5f485d52c8eb0298900a4fb",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
 }

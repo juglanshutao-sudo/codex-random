@@ -6,11 +6,11 @@
   "name": "Phase Walk",
   "title": "Phase Walk · 周期样带上的抽样反转",
   "owner": "/root/p01",
-  "category": "研究与仿真",
+  "category": "F",
   "project_path": "phase-walk--5abd1a--p01",
   "core_mechanism": "完整枚举随机起点、按层分解方差，并以有限总体校准，比较相同站点预算的三种设计。",
   "summary": "在 567 个合成样带条件上检验系统抽样与分层抽样的表现，利用加密失谐扫描找出误差排序反转的位置。",
-  "status": "reviewed",
+  "status": "已通过独立评审",
   "research": true,
   "demand_driven": false,
   "result": "在声明范围内获得支持",
@@ -35,5 +35,14 @@
     "V2": "evidence/stages.md",
     "V3": "evidence/v3.sha256"
   },
-  "registration_commit": "423745d"
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p01-method.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p01-method.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p01-question.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p01-repro.md"
+  ],
+  "demo": "evidence/boundary.png",
+  "verified_source_commit": "ce6a285e58068db6ce94c4b4425e056809bc5a09"
 }

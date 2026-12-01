@@ -3,10 +3,10 @@
   "batch": "20261201-5abd1a",
   "title": "剪辑字幕映射 · CaptionSplice",
   "directory": "caption-splice--5abd1a--p05",
-  "category": "creative-tool",
+  "category": "C",
   "owner": "/root/p05",
   "version": "V3",
-  "status": "reviewed",
+  "status": "已通过独立评审",
   "keywords": [
     "SubRip",
     "LosslessCut",
@@ -21,5 +21,17 @@
   "demo": "examples/highlights.mkv",
   "evidence": "evidence/design.md",
   "review": "../_lab/batches/20261201-5abd1a/reviews/p05-product.md",
-  "demand_source": "https://github.com/mifi/lossless-cut/discussions/1200"
+  "demand_source": "https://github.com/mifi/lossless-cut/discussions/1200",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P05",
+  "slot": "P05",
+  "project_path": "caption-splice--5abd1a--p05",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p05-product.md"
+  ],
+  "core_mechanism": "按保留区间分割字幕并重建时间轴与来源映射",
+  "summary": "剪辑者将已有字幕映射到重排后的片段",
+  "name": "CaptionSplice",
+  "verified_source_commit": "ce6a285e58068db6ce94c4b4425e056809bc5a09",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
 }
