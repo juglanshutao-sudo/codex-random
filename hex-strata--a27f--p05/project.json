@@ -1,17 +1,38 @@
 {
-  "batch_id":"20261201-a27f6d49",
-  "project_id":"P05",
-  "title":"Hex Strata · 固件档案地址核对",
-  "path":"hex-strata--a27f--p05",
-  "category":"C",
-  "owner":"/root/p05",
-  "purpose":"按来源核对多份字节寻址 Intel HEX 归档并提取限定窗口",
-  "main_user_action":"检查空洞和冲突，按指定优先级导出并重放归档包",
-  "core_mechanism":"校验六类记录，按段或线性边界拆分写入，扫描稀疏区间和保留每次写入的行偏移",
-  "keywords":["Intel HEX","稀疏地址","冲突归因","固件归档"],
-  "entrypoint":"python3 hexstrata.py --help",
-  "preview":"evidence/v1-demo.txt",
-  "evidence":["docs/stages.md","evidence/v0.txt","evidence/v1-demo.txt","evidence/v2-tests.txt","evidence/v3-tests.txt","evidence/v3-comparison.txt","evidence/calibration.zip"],
-  "review_status":"V1 reviewed by /root; final independent retest pending",
-  "status":"V3 verified by author"
+  "batch_id": "20261201-a27f6d49",
+  "project_id": "20261201-a27f6d49-P05",
+  "title": "Hex Strata · 固件档案地址核对",
+  "path": "hex-strata--a27f--p05",
+  "category": "C",
+  "owner": "/root/p05",
+  "purpose": "固件归档者重建Intel HEX文件中的地址与空洞",
+  "main_user_action": "检查空洞和冲突，按指定优先级导出并重放归档包",
+  "core_mechanism": "处理段基址或线性基址及记录和校验，合并重叠地址并归因",
+  "keywords": [
+    "Intel HEX",
+    "稀疏地址",
+    "冲突归因",
+    "固件归档"
+  ],
+  "entrypoint": "python3 hexstrata.py --help",
+  "preview": "evidence/v1-demo.txt",
+  "evidence": [
+    "docs/stages.md",
+    "evidence/v0.txt",
+    "evidence/v1-demo.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-comparison.txt",
+    "evidence/calibration.zip"
+  ],
+  "review_status": "独立复核通过",
+  "status": "独立复核通过",
+  "slot": "P05",
+  "version": "b0e2dd3bcdcfff0eba239988f43406ce549036c5",
+  "run": "python demo.py",
+  "demo": "evidence/v1-demo.txt",
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md"
+  ]
 }
