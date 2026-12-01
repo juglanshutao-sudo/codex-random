@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ecebdf"><title>Icehouse Draft · North Sound Games</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+</head><body>
+<div class="shell">
+<header><div class="brand"><span class="brandmark" aria-hidden="true">✶</span> NORTH SOUND <b>GAMES</b></div><nav aria-label="Game tools"><button id="rules">Rulebook</button><button id="desk">Match desk</button></nav></header>
+<main>
+<section class="mast" aria-labelledby="title"><canvas id="coast" aria-hidden="true"></canvas><div class="mast-text"><h1 id="title">Icehouse Draft<span>.</span></h1><p>A two-captain game on a melting sea.</p></div></section>
+<div class="layout">
+<section class="market" aria-labelledby="market-title">
+<div class="sectionhead"><h2 id="market-title">The ice market</h2><span id="turnchip" class="turnchip">Your turn</span></div>
+<div class="sea"><canvas id="water" aria-hidden="true"></canvas><div class="chart" id="chart"><div class="col-axis" aria-hidden="true"> <i>A</i><i>B</i><i>C</i><i>D</i><i>E</i></div><div class="row-axis" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><div id="grid" class="grid" aria-label="Ice blocks"></div></div><div class="maplegend"><span>⌖</span> NORTH SOUND <span>·</span> ICE CHART</div></div>
+<div class="action"><div><p class="eyebrow" id="action-label">ON THE FLOE</p><strong id="hint">Choose two neighboring blocks.</strong></div><button id="draft" class="primary" disabled>Draft pair <span aria-hidden="true">→</span></button></div>
+<div id="mobile-order"></div></section>
+<aside>
+<section class="ledger"><div class="sectionhead"><h2>Scoreboard</h2><span id="round" class="micro"></span></div><div id="scores"></div></section>
+<section class="manifest" aria-labelledby="orders-title"><div class="sectionhead"><h2 id="orders-title">Harbor orders</h2><button id="switch-orders" class="txt">View rival</button></div><div id="order"></div></section>
+<section class="logbox"><div class="sectionhead"><h2>Ship’s log</h2><button id="review" class="txt">Replay</button></div><div id="logs"></div></section>
+</aside>
+</div>
+<footer><span>ICEHOUSE DRAFT</span><span id="foot-seed"></span></footer>
+</main></div>
+<dialog id="dialog"><div class="dlg-head"><h2 id="dlg-title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dlg-content"></div></dialog>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script type="module" src="ui.js"></script>
+</body></html>

@@ -1,0 +1,8 @@
+# Development record
+
+| Stage | Goal and change | Executed check and result | Remaining question |
+|---|---|---|---|
+| V0 | Test how one cut changes the opponent's opportunity. A 3×3 hand-calculated model compares two edge cuts. | The first cut leaves C1 worth one; the second leaves it worth two. The strongest response falls from six to five face points. Both expected arrays passed explicit assertions. See v0.py and v0.txt. | Add personal orders and test whether a deterministic rival can finish a full game. |
+| V1 | Build a playable 5×5 chart with three cargo types, repeatable asymmetric orders, scored rival responses, import, autosave and replay. | Geometry and state tests passed. A browser completed NORTH-17 at 36–30, downloaded its pick file, switched deal, rejected an invalid import, recovered all eight cuts and replayed the result. Mouse, keyboard and touch controls were exercised at 1365×950 and 390×844. | The rival searches one reply deep. Forking a recorded position and comparing the opponent’s replies is a V3 opportunity. Independent review and retest are pending at V1 handoff. |
+
+The implementation owner opened the desktop, phone, phone forecast and finished images. An early phone render distorted the landscape sun; the revised panoramic layer preserves its proportions. A green emoji-like mark and an unsupported navigation glyph were replaced. Final captures show type glyphs on all blocks, the complete board and commit control on the phone, a three-cell warming preview, and the terminal score. Screen captures use Chromium 156.0.8078.79. The full phone page scrolls to the order ticket and log.
