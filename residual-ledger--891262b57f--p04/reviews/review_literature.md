@@ -9,3 +9,21 @@
 **R1-P04-1，轨迹证据范围，待复核。** 注册协议描述了运行、轨迹和每次乘积后的离线观测，没有写入 seed 0 子抽样。V1 按层每组只保留一个种子，共 32/1,024 条求解轨迹。终点完整。建议明确登记这是采样范围方面的补充或偏离，以及全轨迹适用的论断；也可补全日志。
 
 **R1-P04-2，计时口径，待复核。** solve 在计 elapsed 后才执行必需的最终 stencil 评分，故该评分既不计入 solver_seconds，也不计入 diagnostic_seconds。后者只包含逐步观察；零右端归一约定也适用于终点评分。请把费用边界写清或增加终点时间列。两项问题不改变主终点、乘积预算和配对差。所测网格族量化误差和预算耗尽共同限制结果，数据无法直接推断实际硬件时间或其他矩阵族。
+
+## 独立终审 · 2026-12-01 · 通过
+
+R1 复核提交 `efcdd596e4351cc03fce1030203e28e9b51252a7`。从 Git 树重新提取 `51662bd`，核实旧轨迹仅 32 个唯一求解、8,957 行，runs.csv 无 final_score_seconds。新版本对全部 1,024 次求解独立重跑逐步观测。得到 284,093 行，压缩轨迹逐字节一致，SHA-256 为 `da59e86dc238dfe5a2c5a04c12405ee67797f72192f1198297f0629fe9998791`。逐项非计时终点未变，新增的 1,024 次最终评分本次共 0.01361 秒，区别于循环时间。README 明确说明旧版的采样偏离及计时覆盖区间。R1-P04-1、R1-P04-2 均已关闭。
+
+又在新种子 32–63 重跑五档预算，5,120 个非计时记录逐项一致。按 true_rel 独立重建每个配对，每档有 0 个仅早触发达标，分别有 0、1、12、20、58 个仅晚触发达标。每档 256 个系统，极端预算间相对差 −22.65625 点，区间 [−26.5625, −18.75]。对 1000 上限、(grid,spread,seed) 为 (16,1,63) 的同一右端，独立标量 math.fsum 五点公式得早触发 1.008541238745195e−5、晚触发 9.065434612981456e−6，两端跨过测试容差。预算 64 时区间零宽仅反映这组配对上的零变异。新证据覆盖合成 SPD 族、固定容差和给定乘积计费。终审签署：独立审阅 R1。
+
+```sh
+work=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1
+python -B experiment.py --out "$work/full" --trace all
+python -B audit.py "$work/full"
+python -B sensitivity.py --out "$work/budgets"
+cmp verification/full-traces.csv.gz "$work/full/traces.csv.gz"
+cmp sensitivity/budgets.csv "$work/budgets/budgets.csv"
+cmp sensitivity/extremes.json "$work/budgets/extremes.json"
+python -B reviews/P04-probe.py
+```
