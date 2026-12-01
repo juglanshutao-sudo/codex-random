@@ -1,0 +1,46 @@
+{
+  "truth": 11,
+  "estimate": 6.822320683456593,
+  "exact_mode": false,
+  "relative_error": -0.37978902877667337,
+  "eager_bytes": 96,
+  "paged_bytes": 64,
+  "eager_requests": 4,
+  "paged_requests": 5,
+  "saved_fraction": 0.3333333333333333,
+  "breakeven_bytes_per_extra_request": 32.0,
+  "oracle_match": true,
+  "signature_hex": [
+    "19b563f766365646",
+    "32be14e02b896774",
+    "5f8657471e840534",
+    "709258a6df2e28a4"
+  ],
+  "page_trace": [
+    {
+      "shard": 0,
+      "offset": 0,
+      "count": 2
+    },
+    {
+      "shard": 1,
+      "offset": 0,
+      "count": 2
+    },
+    {
+      "shard": 2,
+      "offset": 0,
+      "count": 0
+    },
+    {
+      "shard": 3,
+      "offset": 0,
+      "count": 2
+    },
+    {
+      "shard": 0,
+      "offset": 2,
+      "count": 2
+    }
+  ]
+}
