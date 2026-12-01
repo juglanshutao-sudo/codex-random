@@ -49,6 +49,19 @@ CSV 表头为 `line,x0,n0,x1,n1`。名称唯一，样本量为 1–1,000,000 的
 
 ![28 个情景、六条线的覆盖下界与相对宽度；每行一个情景，右下角是极端反向线](results/coverage.png)
 
+## 枚举基线与反例拆解
+
+逐线方法只取决于两个成功数，可以遍历其全部可能值。独立实现按两组二项概率加权，对三种基线的 **504 格** 算出精确枚举覆盖。三种基线的模拟值与枚举值最大相差 0.473 个百分点；全部枚举值都落在对应模拟的上下界之间。在 n=10、背景 0.50 的反向第六线上，Newcombe 精确覆盖为 **92.343%**，明确低于 93%；该格原先的模拟上下界为 91.866%、93.149%。整个网格中，独立 Jeffreys 和 Agresti–Caffo 的最低枚举覆盖分别为 93.066% 和 93.563%。后两项结论限于此次有限网格。[逐格枚举及模拟误差](results/exact_baselines.csv)
+
+同一批 20,000 次实验中分别开关两臂的跨线先验，关闭一臂时改用该臂的独立 Jeffreys 先验。下表只列第六条线的覆盖率。
+
+| 离群强度 | 两臂均独立 | 仅旧臂借力 | 仅新臂借力 | 两臂均借力 |
+|---|---:|---:|---:|---:|
+| n=10，背景 0.50，反向 | 94.065% | 88.105% | 82.350% | 42.955% |
+| 极端反向 | 96.795% | 22.165% | 0.360% | 0.045% |
+
+与原始比例相比，极端第六线旧组的后验均值平均下移 0.4168，新组平均上移 0.3419。两者使“新减旧”的估计平均上移 **0.7587**。相对两臂独立，两臂均借力的覆盖损失为 96.750 个百分点，配对 Monte Carlo 标准误为 0.125 个百分点。将积分格从 512 加密到 2,048 后，10 个反向场景的第六线仍均低于 93%；极端格仍命中 9 次。60 个受查格中覆盖估计最大变动 1.890 个百分点，说明靠近门槛时分箱精度也值得核对。[逐臂消融](results/arm_ablation.csv) · [格距敏感性](results/grid_sensitivity.csv) · [深化设计](docs/followup.md)
+
 ## 复现实验与检查
 
 ```bash
@@ -58,10 +71,15 @@ OPENBLAS_NUM_THREADS=1 python study.py --out /tmp/interval-bench-run
 diff results/cells.csv /tmp/interval-bench-run/cells.csv
 diff results/summary.json /tmp/interval-bench-run/summary.json
 python checks.py
+python exact_baselines.py /tmp/interval-bench-run/cells.csv /tmp/interval-bench-run/exact_baselines.csv
+python counterexample.py --data /tmp/interval-bench-run --out /tmp/interval-bench-run
+diff results/exact_baselines.csv /tmp/interval-bench-run/exact_baselines.csv
+diff results/arm_ablation.csv /tmp/interval-bench-run/arm_ablation.csv
+diff results/grid_sensitivity.csv /tmp/interval-bench-run/grid_sensitivity.csv
 python plot.py /tmp/interval-bench-run/cells.csv /tmp/interval-bench-run/coverage.png
 ```
 
-主实验结束时打印 `verdict refuted cap 16 alpha 0.05`。本次 AMD EPYC 9V74、Linux、Python 3.12.14（依赖固定于 requirements.txt）一次训练及 28 个完整情景合计 19.30 秒，进程峰值约 125.8 MiB。独立积分自检给出 5 行结果，单元/数据检查共 10 项。
+主实验结束时打印 `verdict refuted cap 16 alpha 0.05`。本次 AMD EPYC 9V74、Linux、Python 3.12.14（依赖固定于 requirements.txt）一次训练及 28 个完整情景合计 19.30 秒，进程峰值约 125.8 MiB。独立积分自检给出 5 行结果，单元/数据检查共 12 项。
 
 | 文件 | 可检查的证据 |
 |---|---|
