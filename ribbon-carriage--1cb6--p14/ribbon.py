@@ -103,7 +103,9 @@ class Job:
             page, start_x, y, _ = event['before']
             x = start_x + col * event['pitch']
             pins = [pin+1 for pin in range(8) if self.data[offset] & (128 >> pin)]
-            result.update(role='column', column=col, page=page, x=x, pins=pins,
+            clipped = x >= UNIT * self.paper.width
+            result.update(role='clipped-column' if clipped else 'column', column=col, page=page,
+                          x=min(x, UNIT*self.paper.width), intended_x=x, pins=pins,
                           hits=[[x, y+(pin-1)*PIN_STEP] for pin in pins
                                 if x < UNIT*self.paper.width and y+(pin-1)*PIN_STEP < UNIT*self.paper.height])
         else:
@@ -111,6 +113,28 @@ class Job:
             names = fields.get(event['op'], ['escape','opcode'] if event['op'].startswith('ESC') else ['control'])
             i = offset - event['start']
             result['role'] = names[i] if i < len(names) else 'uncommitted-payload'
+        return result
+
+    def strikes(self, page, x, y):
+        """Find original payload offsets for a physical pin centre, in impact order."""
+        if not 1 <= page <= self.page_count:
+            raise ValueError('Page outside rendered job')
+        if not (0 <= x < self.paper.width*UNIT and 0 <= y < self.paper.height*UNIT):
+            raise ValueError('Point outside printable area')
+        result = []
+        for event in self.events:
+            if 'payload' not in event or event['before'][0] != page:
+                continue
+            _, origin_x, origin_y, _ = event['before']
+            col, x_remainder = divmod(x - origin_x, event['pitch'])
+            pin, y_remainder = divmod(y - origin_y, PIN_STEP)
+            if x_remainder or y_remainder or not (0 <= col < event['columns'] and 0 <= pin < 8):
+                continue
+            offset = event['payload'] + col
+            mask = self.data[offset]
+            if mask & (128 >> pin):
+                result.append(dict(offset=offset, command_start=event['start'], mode=event['mode'],
+                                   column=col, pin=pin+1, byte=mask))
         return result
 
     @property

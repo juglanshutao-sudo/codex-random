@@ -76,15 +76,19 @@ def export(job, out):
 def main():
     parser = argparse.ArgumentParser(description='Inspect a raw 9-pin ESC/P graphics spool')
     sub = parser.add_subparsers(dest='action',required=True)
-    for action in ('render','inspect'):
+    for action in ('render','inspect','strike'):
         command = sub.add_parser(action)
         command.add_argument('input', type=Path)
         command.add_argument('--paper', type=int, nargs=2, default=[8,11], metavar=('WIDTH','HEIGHT'),
                              help='printable paper area in whole inches (default 8 11)')
         if action == 'render':
             command.add_argument('output',type=Path, help='new directory')
-        else:
+        elif action == 'inspect':
             command.add_argument('offset',type=lambda v:int(v,0), help='zero-based offset (decimal or 0x...)')
+        else:
+            command.add_argument('page',type=int,help='sheet number, starting at 1')
+            command.add_argument('x',type=int,help='x in 1/2160-inch ticks')
+            command.add_argument('y',type=int,help='y in 1/2160-inch ticks')
     args = parser.parse_args()
     try:
         with args.input.open('rb') as stream:
@@ -92,6 +96,9 @@ def main():
         if args.action == 'render':
             export(job,args.output)
             print(f'{job.page_count} sheet(s), {len(job.warnings)} warning(s) · {args.output}/trace.json')
+        elif args.action == 'strike':
+            hits = job.strikes(args.page, args.x, args.y)
+            print(json.dumps(dict(page=args.page, x=args.x,y=args.y, count=len(hits), strikes=hits), indent=2))
         else:
             print(json.dumps(job.inspect(args.offset), ensure_ascii=False, indent=2))
         if job.error:

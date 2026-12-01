@@ -37,6 +37,8 @@ def write_midi(path, s, notes):
     conductor = [(0, 0, meta(3, s["title"].encode())),
                  (0, 1, meta(81, tempo.to_bytes(3, "big"))),
                  (0, 2, meta(88, bytes([4, 2, 24, 8])))]
+    for cue in s.get("cues", []):
+        conductor.append((cue["step"]*unit, 3, meta(6, cue["name"].encode())))
     tracks = [track(conductor, end)]
     for i, v in enumerate(s["voices"]):
         ch = CHANNELS[i]
@@ -67,16 +69,20 @@ def frame(tick, rate, tempo):
     return (tick*rate*tempo + denominator//2)//denominator
 
 
-def write_wav(path, s, notes, rate):
+def write_wav(path, s, notes, rate, bounds=None):
     tempo, unit = timing(s)
-    total = frame(unit*s["length"], rate, tempo)
+    start_step, end_step = bounds or (0, s["length"])
+    first = frame(unit*start_step, rate, tempo)
+    final = frame(unit*end_step, rate, tempo)
+    total = final-first
     timed = [(frame(n.start, rate, tempo), frame(n.end, rate, tempo), n) for n in notes]
+    timed = [row for row in timed if row[1] > first and row[0] < final]
     next_note = 0
     active = []
     with wave.open(str(path), "wb") as wav:
         wav.setparams((2, 2, rate, total, "NONE", "PCM"))
-        for left in range(0, total, 8192):
-            right = min(total, left+8192)
+        for left in range(first, final, 8192):
+            right = min(final, left+8192)
             mix = np.zeros((right-left, 2))
             active = [row for row in active if row[1] > left]
             while next_note < len(timed) and timed[next_note][0] < right:

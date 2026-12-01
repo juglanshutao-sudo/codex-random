@@ -51,14 +51,16 @@ def build():
     for y,t in [(76,'3'),(93,'2'),(110,'1'),(127,'0')]:
         line_text(7,y,t)
     previous=None
+    crest=128
     for x in range(20,221):
         y=round(103-17*math.sin((x-28)/16)-5*math.sin((x-54)/31))
         dots.update((x,v) for v in range(min(previous or y,y),max(previous or y,y)+2))
         previous=y
+        crest=min(crest,y)
     for x,t in [(18,'00'),(68,'06'),(118,'12'),(168,'18'),(214,'24')]:
         line_text(x,134,t)
     hline(6,221,149)
-    line_text(6,157,'PEAK  /  03.1 M',2)
+    line_text(6,157,f'PEAK  /  {(128-crest)/17:04.1f} M',2)
     line_text(6,175,'SYNTHETIC TIDE  /  PRINTER PROOF')
     hline(6,221,185,2)
     result=bytearray(b'\x1b@\x1b3\x18')
