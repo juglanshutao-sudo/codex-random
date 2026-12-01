@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 # g/mol; oxide formula units. Provenance and rounding in README.
@@ -67,11 +68,14 @@ def analysis(material, label):
         if oxide not in MASS:
             raise InputError(f"{label}: unsupported oxide {oxide}")
         number(percent, f"{label}.{oxide}", 100)
-    total = math.fsum(oxides.values()) + (loi if basis == "dry" else 0)
-    if abs(100 - total) > 2:
+    # Preserve declared decimal assay precision at the inclusive limits.
+    total = sum(Decimal(str(pct)) for pct in oxides.values())
+    if basis == "dry":
+        total += Decimal(str(loi))
+    if not 98 <= total <= 102:
         raise InputError(f"{label}: analysis closes at {total:.5g}% on {basis} basis "
                          "(accepted range 98–102%); check units or missing oxides")
-    return loi, (1 - loi / 100 if basis == "ignited" else 1), total
+    return loi, (1 - loi / 100 if basis == "ignited" else 1), float(total)
 
 
 def calculate(book, name, flux):
