@@ -1,13 +1,13 @@
 import json
-import os
 import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch as mock_patch
 from pathlib import Path
 
-from linker import LinkError, link, parse_object, read_object
+from linker import LinkError, link, parse_object, publish, read_object
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = [ROOT / "examples" / f"{s}.json" for s in ("driver", "fallback", "override")]
@@ -94,6 +94,18 @@ class Tests(unittest.TestCase):
         for obj in [*inputs,dup,{**unit(),"relocation":[]},[]]:
             with self.subTest(obj=obj),self.assertRaises(LinkError):
                 run(obj)
+
+    def test_publish_error_preserves_pair(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "result.zip"
+            image, table = run(unit())
+            publish(target, image, table)
+            old = target.read_bytes()
+            with mock_patch("linker.os.replace", side_effect=OSError("publication failed")):
+                with self.assertRaisesRegex(OSError, "publication failed"):
+                    publish(target, b"replacement", {})
+            self.assertEqual(target.read_bytes(), old)
+            self.assertEqual(list(Path(folder).iterdir()), [target])
 
     def test_cli_transaction(self):
         with tempfile.TemporaryDirectory() as folder:

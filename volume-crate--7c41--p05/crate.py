@@ -2,13 +2,11 @@
 import argparse
 from contextlib import contextmanager
 import ctypes
-import errno
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
-import shutil
 import stat
 import sys
 import tempfile
@@ -93,7 +91,7 @@ def charged(size, unit):
     return (size + unit - 1) // unit * unit
 
 
-def assign(entries, room, unit):
+def first_fit(entries, room, unit):
     remaining = []
     for entry in sorted(entries, key=lambda row: (-row['size'], row['path'])):
         cost = charged(entry['size'], unit)
@@ -107,6 +105,62 @@ def assign(entries, room, unit):
         remaining[index] -= cost
         entry['volume'] = index + 1
     return max(1, len(remaining))
+
+
+def optimize(entries, room, unit, budget):
+    require(integer(budget), "search budget must be a nonnegative integer")
+    upper = first_fit(entries, room, unit)
+    items = sorted((row for row in entries if row['size']),
+                   key=lambda row: (-row['size'], row['path']))
+    weights = [charged(row['size'], unit) for row in items]
+    lower = max(1, (sum(weights) + room - 1) // room,
+                sum(2 * weight > room for weight in weights))
+    nodes = 0
+    selected = upper
+    status = 'lower-bound-met'
+    # Zero-size objects always stay in volume 1. Restrict recursion depth separately
+    # from the total work budget so large archival inventories remain predictable.
+    while lower < upper:
+        if len(weights) > 64:
+            status = 'item-limit'
+            break
+        free = [room] * lower
+        placement = [0] * len(weights)
+
+        def fit(at):
+            nonlocal nodes
+            if at == len(weights):
+                return True
+            if nodes >= budget:
+                return None
+            nodes += 1
+            tried = set()
+            for v, space in enumerate(free):
+                if weights[at] > space or space in tried:
+                    continue
+                tried.add(space)
+                free[v] -= weights[at]
+                placement[at] = v + 1
+                result = fit(at + 1)
+                free[v] += weights[at]
+                if result is not False:
+                    return result
+            return False
+
+        feasible = fit(0)
+        if feasible is None:
+            status = 'node-limit'
+            break
+        if feasible:
+            selected = lower
+            for row, vol in zip(items, placement):
+                row['volume'] = vol
+            break
+        # Every assignment to this many indistinguishable volumes was eliminated.
+        lower += 1
+    return selected, dict(first_fit_volumes=upper, lower_bound=lower,
+                          result_volumes=selected, optimal=(lower==selected),
+                          search_nodes=nodes, search_node_budget=budget, stop=status)
 
 
 def validate(plan):
@@ -136,12 +190,12 @@ def validate(plan):
     return used
 
 
-def make_plan(root, capacity, reserve, unit):
+def make_plan(root, capacity, reserve, unit, budget):
     require(0 <= reserve < capacity and unit > 0, 'capacity must exceed reserve and unit must be positive')
     dirs, files = inventory(root)
-    n = assign(files, capacity-reserve, unit)
+    n, search = optimize(files, capacity-reserve, unit, budget)
     plan = dict(format='volume-crate/1', capacity=capacity, reserve=reserve, allocation_unit=unit,
-                volume_count=n, dirs=dirs, files=files)
+                volume_count=n, dirs=dirs, files=files, packing=search)
     validate(plan)
     return plan
 
@@ -244,6 +298,7 @@ def run():
     s.add_argument('--capacity',type=int,required=True,metavar='BYTES')
     s.add_argument('--reserve',type=int,default=0,metavar='BYTES')
     s.add_argument('--unit',type=int,default=1,metavar='BYTES')
+    s.add_argument('--search-nodes',type=int,default=50000,help='upper limit on exact-search nodes (default 50000)')
     s=sub.add_parser('pack',help='materialize a planned set into a new directory')
     for k in ['catalog','source','destination']:s.add_argument(k,type=Path)
     s=sub.add_parser('verify',help='check a full set or one physically detached volume')
@@ -255,7 +310,7 @@ def run():
     a=p.parse_args()
     if a.cmd=='plan':
         outside(a.source,a.catalog)
-        plan=make_plan(a.source,a.capacity,a.reserve,a.unit)
+        plan=make_plan(a.source,a.capacity,a.reserve,a.unit,a.search_nodes)
         # An interrupted plan write must never leave a valid-looking partial catalog.
         with tempfile.TemporaryDirectory(dir=a.catalog.parent) as tmp:
             f=Path(tmp)/'catalog';write_new(f,encode(plan));publish(f,a.catalog)
@@ -277,6 +332,8 @@ def run():
     costs = validate(plan)
     receipt = dict(operation=a.cmd, files=len(plan['files']),
                    volumes=plan['volume_count'], charged_bytes=costs)
+    if a.cmd == 'plan':
+        receipt['packing'] = plan['packing']
     if a.cmd == 'verify':
         if a.volume is None:
             receipt['checked_volume_ids'] = list(range(1, plan['volume_count'] + 1))
