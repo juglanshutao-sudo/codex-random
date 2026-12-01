@@ -1,0 +1,281 @@
+{
+  "format": "press-trace-report/1",
+  "title": "The exchange",
+  "clearance_m": 0.75,
+  "transitions": [
+    {
+      "from": "Parallel lines",
+      "to": "Traded sides",
+      "counts": [
+        1.0,
+        6.0
+      ],
+      "below_pairs": 1,
+      "pairs": [
+        {
+          "pair": [
+            "Ada",
+            "Bo"
+          ],
+          "count": 3.5,
+          "exact_count": "7/2",
+          "distance_m": 0.0,
+          "exact_squared_m": "0",
+          "positions_m": [
+            [
+              3.5,
+              2.0
+            ],
+            [
+              3.5,
+              2.0
+            ]
+          ],
+          "below": true
+        },
+        {
+          "pair": [
+            "Bo",
+            "Dee"
+          ],
+          "count": 1.0,
+          "exact_count": "1",
+          "distance_m": 3.0,
+          "exact_squared_m": "9",
+          "positions_m": [
+            [
+              6.0,
+              2.0
+            ],
+            [
+              6.0,
+              5.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Ada",
+            "Cy"
+          ],
+          "count": 2.0,
+          "exact_count": "2",
+          "distance_m": 3.0,
+          "exact_squared_m": "9",
+          "positions_m": [
+            [
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              5.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Bo",
+            "Cy"
+          ],
+          "count": 5.0,
+          "exact_count": "5",
+          "distance_m": 3.0,
+          "exact_squared_m": "9",
+          "positions_m": [
+            [
+              2.0,
+              2.0
+            ],
+            [
+              2.0,
+              5.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Ada",
+            "Dee"
+          ],
+          "count": 6.0,
+          "exact_count": "6",
+          "distance_m": 3.0,
+          "exact_squared_m": "9",
+          "positions_m": [
+            [
+              6.0,
+              2.0
+            ],
+            [
+              6.0,
+              5.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Cy",
+            "Dee"
+          ],
+          "count": 1.0,
+          "exact_count": "1",
+          "distance_m": 4.0,
+          "exact_squared_m": "16",
+          "positions_m": [
+            [
+              2.0,
+              5.0
+            ],
+            [
+              6.0,
+              5.0
+            ]
+          ],
+          "below": false
+        }
+      ]
+    },
+    {
+      "from": "Traded sides",
+      "to": "Open fan",
+      "counts": [
+        6.0,
+        9.0
+      ],
+      "below_pairs": 0,
+      "pairs": [
+        {
+          "pair": [
+            "Ada",
+            "Dee"
+          ],
+          "count": 6.0,
+          "exact_count": "6",
+          "distance_m": 3.0,
+          "exact_squared_m": "9",
+          "positions_m": [
+            [
+              6.0,
+              2.0
+            ],
+            [
+              6.0,
+              5.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Bo",
+            "Cy"
+          ],
+          "count": 6.0,
+          "exact_count": "6",
+          "distance_m": 3.1622776601683795,
+          "exact_squared_m": "10",
+          "positions_m": [
+            [
+              1.0,
+              2.0
+            ],
+            [
+              2.0,
+              5.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Cy",
+            "Dee"
+          ],
+          "count": 6.0,
+          "exact_count": "6",
+          "distance_m": 4.0,
+          "exact_squared_m": "16",
+          "positions_m": [
+            [
+              2.0,
+              5.0
+            ],
+            [
+              6.0,
+              5.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Ada",
+            "Bo"
+          ],
+          "count": 6.0,
+          "exact_count": "6",
+          "distance_m": 5.0,
+          "exact_squared_m": "25",
+          "positions_m": [
+            [
+              6.0,
+              2.0
+            ],
+            [
+              1.0,
+              2.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Ada",
+            "Cy"
+          ],
+          "count": 6.0,
+          "exact_count": "6",
+          "distance_m": 5.0,
+          "exact_squared_m": "25",
+          "positions_m": [
+            [
+              6.0,
+              2.0
+            ],
+            [
+              2.0,
+              5.0
+            ]
+          ],
+          "below": false
+        },
+        {
+          "pair": [
+            "Bo",
+            "Dee"
+          ],
+          "count": 6.0,
+          "exact_count": "6",
+          "distance_m": 5.830951894845301,
+          "exact_squared_m": "34",
+          "positions_m": [
+            [
+              1.0,
+              2.0
+            ],
+            [
+              6.0,
+              5.0
+            ]
+          ],
+          "below": false
+        }
+      ]
+    }
+  ]
+}
