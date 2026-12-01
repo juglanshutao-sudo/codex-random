@@ -4,6 +4,7 @@ from bisect import bisect_right
 import csv
 from dataclasses import asdict, dataclass
 import json
+import tempfile
 from pathlib import Path
 
 
@@ -157,6 +158,31 @@ def summary(batches, confirmations):
     }
 
 
+def publish_report(destination, batches, confirmations, encoded):
+    """Publish the three report files together; identical retries are harmless."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+        staged = Path(temp) / "report"
+        staged.mkdir()
+        write_csv(staged / "batches.csv", [asdict(b) for b in batches])
+        write_csv(staged / "requests.csv", [asdict(c) for c in confirmations])
+        (staged / "summary.json").write_text(encoded + "\n", encoding="utf-8")
+        try:
+            staged.rename(destination)
+        except OSError as err:
+            if destination.is_symlink() or not destination.is_dir():
+                raise
+            expected = {p.name for p in staged.iterdir()}
+            supplied = {p.name for p in destination.iterdir()}
+            if supplied == expected and all(
+                (destination / name).is_file() and not (destination / name).is_symlink()
+                and (destination / name).read_bytes() == (staged / name).read_bytes()
+                for name in expected
+            ):
+                return
+            raise ValueError(f"output contains different data: {destination}; choose a new directory") from err
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path, help="CSV: request_id,arrival_us,records (sorted)")
@@ -173,13 +199,10 @@ def main():
         policy = Policy(args.policy, args.capacity, args.window_us)
         batches, confirmations = replay(trace, policy, args.setup_us, args.per_record_us, args.close_us)
         stats = summary(batches, confirmations)
-        args.out.mkdir(parents=True, exist_ok=True)
-        write_csv(args.out / "batches.csv", [asdict(b) for b in batches])
-        write_csv(args.out / "requests.csv", [asdict(c) for c in confirmations])
         report = {"policy": asdict(policy), "setup_us": args.setup_us,
                   "per_record_us": args.per_record_us, "close_us": args.close_us, **stats}
         encoded = json.dumps(report, indent=2)
-        (args.out / "summary.json").write_text(encoded + "\n")
+        publish_report(args.out, batches, confirmations, encoded)
         print(encoded)
     except (OSError, ValueError) as err:
         parser.exit(2, f"{parser.prog}: {err}\n")
