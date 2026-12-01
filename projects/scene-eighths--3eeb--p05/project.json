@@ -13,9 +13,20 @@
   "validation": "真实格式样本与手算分场、分页对照",
   "name": "分场八分尺",
   "description": "剧组筹备人员从Fountain剧本生成逐场页长工单",
-  "status": "已登记",
-  "version": "立项",
+  "status": "研发验收通过",
+  "version": "bbc1ba3",
   "exploratory": false,
-  "demand_evidence": [],
-  "reviewers": []
+  "demand_evidence": [
+    "https://support.studiobinder.com/en/articles/2983176-how-are-pages-calculated-on-stripboards",
+    "https://kb.finaldraft.com/hc/en-us/articles/15573818336148-Can-Final-Draft-report-on-eighths-of-pages"
+  ],
+  "reviewers": [
+    "p06"
+  ],
+  "run": "python3 scene_eighths.py examples/tide.fountain",
+  "demo": "examples/tide-breakdown/strips.csv",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p06.md"
+  ]
 }

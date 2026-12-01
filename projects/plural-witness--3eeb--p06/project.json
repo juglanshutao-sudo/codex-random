@@ -13,9 +13,19 @@
   "validation": "生产翻译样本和恶劣边界",
   "name": "复数见证",
   "description": "本地化维护者定位复数词形规则与条目缺口",
-  "status": "已登记",
-  "version": "立项",
+  "status": "研发验收通过",
+  "version": "ccad9ae",
   "exploratory": false,
-  "demand_evidence": [],
-  "reviewers": []
+  "demand_evidence": [
+    "https://github.com/vslavik/poedit/issues/930"
+  ],
+  "reviewers": [
+    "p04"
+  ],
+  "run": "python3 plural_witness.py examples/django-pl.po",
+  "demo": "evidence/v1-django.json",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p04.md"
+  ]
 }
