@@ -23,6 +23,8 @@ class Note:
     onset: Fraction
     absolute: Fraction
     duration: Fraction
+    grace_order: int | None
+    written: Fraction | None
     pitch: Fraction | None
     spelling: str
     voice: str
@@ -30,9 +32,12 @@ class Note:
     instrument: str
     marks: dict
 
+    def position(self):
+        return self.bar, self.onset, self.grace_order is None, self.grace_order or 0
+
     def location(self):
         return dict(measure=self.label, ordinal=self.bar, note=self.index, quarter=str(self.onset),
-                    duration=str(self.duration), pitch=self.spelling, sounding_semitone=(
+                    duration=str(self.duration), grace_order=self.grace_order, pitch=self.spelling, sounding_semitone=(
                         str(self.pitch) if self.pitch is not None else None),
                     voice=self.voice or None, staff=self.staff, instrument=self.instrument or None)
 
@@ -55,6 +60,8 @@ def read_part(part):
         transposes = defaultdict(dict)
         pending = []
         index = 0
+        grace_counts = Counter()
+        previous_grace = None
         for element in measure:
             if element.tag == 'attributes':
                 if element.find('divisions') is not None:
@@ -95,12 +102,21 @@ def read_part(part):
                 cursor += duration
             maximum = max(maximum, onset + duration)
             marks = {'sound': element.findall('tie'), 'print': element.findall('notations/tied')}
+            grace_order = None
+            if element.find('grace') is not None:
+                lane = (onset, element.findtext('voice', ''), element.findtext('staff', '1'))
+                if element.find('chord') is not None and previous_grace is not None:
+                    grace_order = previous_grace
+                else:
+                    grace_counts[lane] += 1
+                    grace_order = grace_counts[lane]
+            previous_grace = grace_order
             if any(marks.values()):
-                pending.append((element, index, onset, duration, marks))
-        for el, i, onset, duration, marks in pending:
+                pending.append((element, index, onset, duration, grace_order, marks))
+        for el, i, onset, duration, grace_order, marks in pending:
             staff = el.findtext('staff', '1').strip()
             pitch = el.find('pitch')
-            semitone, spelling = None, '(unpitched)'
+            written, semitone, spelling = None, None, '(unpitched)'
             if pitch is not None:
                 step = pitch.findtext('step')
                 offsets = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
@@ -110,20 +126,21 @@ def read_part(part):
                 octave = decimal(pitch.findtext('octave'), 'octave')
                 baseline = in_force(transposes['*'], onset, transpositions.get('*', 0))
                 shift = in_force(transposes[staff], onset, transpositions.get(staff, baseline))
-                semitone = 12 * (octave + 1) + offsets[step] + alter + shift
+                written = 12 * (octave + 1) + offsets[step] + alter
+                semitone = written + shift
                 accidental = {0: '', 1: '#', -1: 'b'}.get(alter, f'({alter})')
                 spelling = f'{step}{accidental}{octave}'
             ref = f"{part.get('id')}/m{bar}/n{i}"
             instrument = el.find('instrument')
             notes.append(Note(ref, bar, measure.get('number','?'), i, onset, bar_origin + onset,
-                              duration, semitone, spelling, el.findtext('voice','').strip(), staff,
+                              duration, grace_order, written, semitone, spelling, el.findtext('voice','').strip(), staff,
                               instrument.get('id','') if instrument is not None else '', marks))
         divisions = in_force(changes, maximum, divisions)
         for staff, series in transposes.items():
             if series:
                 transpositions[staff] = series[max(series)]
         bar_origin += maximum
-    return sorted(notes, key=lambda n: (n.bar, n.onset, n.index)), count
+    return sorted(notes, key=lambda n: (*n.position(), n.index)), count
 
 
 class Matcher:
@@ -132,6 +149,7 @@ class Matcher:
         self.report = report
         self.notes = {n.ref: n for n in notes}
         self.open = defaultdict(list)
+        self.uncertain = defaultdict(list)
 
     def finding(self, code, ref, message, candidates=(), severity='error'):
         self.report['findings'].append(dict(code=code, severity=severity, channel=self.channel,
@@ -148,6 +166,27 @@ class Matcher:
         """Require a mutually unique best pairing. Keep unresolved unisons visible."""
         active = self.open[key]
         remaining = list(requests)
+        # Endpoints left over after an ambiguous earlier stop have a known
+        # cardinality, but none has a provable identity. Preserve that evidence.
+        for pool in list(self.uncertain[key]):
+            compatible = [n for n in remaining if any(self.rank(c, n) is not None
+                                                      for c in pool['starts'])]
+            if not compatible:
+                continue
+            competing = [c for c in active if any(self.rank(c, n) is not None for n in compatible)]
+            for chain in competing:
+                active.remove(chain)
+                chain['status'] = 'ambiguous'
+                pool['starts'].append(chain)
+                pool['count'] += 1
+            for n in compatible:
+                self.finding('ambiguous-' + kind, n.ref, 'Earlier ambiguous pairing affects this endpoint.',
+                             [c['notes'][-1] for c in pool['starts'] if self.rank(c, n) is not None], 'review')
+                remaining.remove(n)
+            if kind == 'stop':
+                pool['count'] -= len(compatible)
+                if pool['count'] <= 0:
+                    self.uncertain[key].remove(pool)
         while remaining:
             options = {}
             for note in remaining:
@@ -180,8 +219,13 @@ class Matcher:
                         affected.update(indices)
                     else:
                         self.finding('orphan-' + kind, note.ref, 'No compatible earlier start.')
-                for i in sorted(affected, reverse=True):
-                    active.pop(i)['status'] = 'ambiguous'
+                if kind == 'stop' and affected:
+                    starts = [active[i] for i in sorted(affected)]
+                    for i in sorted(affected, reverse=True):
+                        active.pop(i)['status'] = 'ambiguous'
+                    consumed = sum(bool(options[n.ref]) for n in remaining)
+                    if len(starts) > consumed:
+                        self.uncertain[key].append(dict(starts=starts, count=len(starts)-consumed))
                 break
             for note, index in selected:
                 chain = active[index]
@@ -189,6 +233,15 @@ class Matcher:
                 if kind == 'continue':
                     chain['waypoints'].append(note.ref)
                 else:
+                    origin = self.notes[chain['notes'][-1]]
+                    relation = 'same spelling' if origin.spelling == note.spelling else (
+                        'enharmonic' if origin.written == note.written else 'transposition')
+                    compatible_count = sum(self.rank(c, note) is not None for c in active)
+                    chain['links'].append(dict(start=origin.ref, stop=note.ref,
+                        pitch_relation=relation, cross_staff=origin.staff != note.staff,
+                        cross_voice=bool(origin.voice and note.voice and origin.voice != note.voice),
+                        gap_quarters=str(note.absolute - origin.absolute - origin.duration),
+                        matched_by='sole compatible start' if compatible_count == 1 else 'voice/staff/timing ranking'))
                     chain['notes'].append(note.ref)
                     chain['status'] = 'closed'
                     ended[(note.ref, key)] = chain
@@ -197,7 +250,7 @@ class Matcher:
                     active.pop(index)
 
     def run(self, notes, playback_pass):
-        for _, group in groupby(notes, key=lambda n: (n.bar, n.onset)):
+        for _, group in groupby(notes, key=lambda n: n.position()):
             operations = defaultdict(list)
             for n in group:
                 marks = n.marks[self.channel]
@@ -246,7 +299,7 @@ class Matcher:
                     chain = ended.get((note.ref, key))
                     if chain is None:
                         chain = dict(channel=self.channel, number=key[1] or None,
-                                     notes=[note.ref], waypoints=[])
+                                     notes=[note.ref], waypoints=[], links=[])
                         self.report['chains'].append(chain)
                     chain['status'] = 'open'
                     self.open[key].append(chain)

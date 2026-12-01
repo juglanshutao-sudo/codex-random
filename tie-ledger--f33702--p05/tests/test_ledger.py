@@ -82,3 +82,42 @@ class InterchangeTests(unittest.TestCase):
                            note(printed='stop:2') + note(printed='stop:1',chord=True))
         self.assertEqual([c['notes'] for c in r['chains']], [
             ['P1/m1/n1','P1/m2/n2'], ['P1/m1/n2','P1/m2/n1']])
+
+class ScoreOrderEdges(unittest.TestCase):
+    def test_a_grace_note_can_start_a_printed_tie_into_its_principal_note(self):
+        from ledger import audit
+        grace = note(printed='start').replace('<pitch>', '<grace/><pitch>').replace('<duration>2</duration>', '')
+        r = audit(score(grace + note(printed='stop')))
+        self.assertEqual(r['chains'][0]['status'], 'closed')
+        self.assertEqual(r['comparison'][0]['start'], 'P1/m1/n1')
+
+    def test_second_stop_of_unresolved_unison_does_not_become_an_orphan(self):
+        from ledger import audit
+        r = audit(score(note('start') + note('start',chord=True),note('stop'),note('stop')))
+        self.assertEqual([f['code'] for f in r['findings']], ['ambiguous-stop','ambiguous-stop'])
+        self.assertEqual(r['findings'][1]['candidates'], ['P1/m1/n1','P1/m1/n2'])
+        self.assertFalse(r['comparison'])
+
+    def test_cross_staff_enharmonic_edge_has_explanation_and_time(self):
+        from ledger import audit
+        r = audit(score(note('start',step='C',alter='1'),
+                        note('stop',step='D',alter='-1',staff='2')))
+        link = r['chains'][0]['links'][0]
+        self.assertEqual(link['pitch_relation'], 'enharmonic')
+        self.assertTrue(link['cross_staff'])
+        self.assertEqual(link['gap_quarters'], '0')
+        self.assertEqual(link['matched_by'], 'sole compatible start')
+
+    def test_repeat_pass_selects_only_requested_sound_markers(self):
+        from ledger import audit
+        a, b = (note(s, s).replace('<tie type=', '<tie time-only="2, 3" type=') for s in ('start','stop'))
+        r1, r2 = audit(score(a,b)), audit(score(a,b),playback_pass=2)
+        self.assertEqual([x['status'] for x in r1['comparison']], ['print-only'])
+        self.assertEqual([x['status'] for x in r2['comparison']], ['both'])
+
+    def test_staff_transposition_changes_sounding_match(self):
+        from ledger import audit
+        transpose = '<attributes><transpose number="2"><chromatic>-2</chromatic></transpose></attributes>'
+        r = audit(score(transpose + note('start',step='C'), note('stop',step='D',staff='2')))
+        self.assertEqual([x['status'] for x in r['chains']], ['closed'])
+        self.assertEqual(r['locations']['P1/m2/n1']['sounding_semitone'], '60')
