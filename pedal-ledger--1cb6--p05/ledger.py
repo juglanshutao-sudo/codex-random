@@ -1,13 +1,56 @@
 """Event-based CC64 release ledger. All timestamps use exact integer tick*tempo."""
 from collections import defaultdict, deque
 from hashlib import sha256
+from itertools import groupby
+from operator import attrgetter
 
 from smf import parse
 
 
+def cross_track_ties(events):
+    """Flag competing events on the same controller, released pitch or tempo."""
+    found = []
+    for tick, group in groupby(events, key=attrgetter("tick")):
+        by_address = defaultdict(list)
+        tempos = []
+        for e in group:
+            if e.kind == "tempo":
+                tempos.append(e)
+            elif e.kind in ("on", "off") or (e.kind == "cc" and e.data[0] == 64):
+                by_address[(e.port, e.channel)].append(e)
+
+        def add(reason, items):
+            tracks = {e.track for e in items}
+            if len(tracks) > 1:
+                found.append(dict(code="cross_track_tie", event=items[0].ref, tick=tick,
+                                  reason=reason, events=[e.ref for e in items]))
+
+        if len({e.data[0] for e in tempos}) > 1:
+            add("tempo_order", tempos)
+        for items in by_address.values():
+            if len(items) < 2:
+                continue
+            pedals = [e for e in items if e.kind == "cc"]
+            releases = [e for e in items if e.kind == "off"]
+            # Only compare controller and release from different tracks. A
+            # simultaneous attack in isolation cannot change a pedal capture.
+            if pedals and releases and len({e.track for e in pedals + releases}) > 1:
+                add("pedal_and_release", [e for e in items if e.kind in ("cc", "off")])
+            if len({e.data[1] >= 64 for e in pedals}) > 1:
+                add("pedal_state_order", pedals)
+            by_pitch = defaultdict(list)
+            for e in items:
+                if e.kind in ("on", "off"):
+                    by_pitch[e.data[0]].append(e)
+            for peers in by_pitch.values():
+                add("same_pitch_order", peers)
+    return found
+
+
 def analyze(blob):
     form, ppqn, count, events = parse(blob)
-    rows, warnings, sources, tempos = [], [], {}, []
+    ties = cross_track_ties(events)
+    rows, warnings, sources, tempos = [], ties.copy(), {}, []
     keys = defaultdict(deque)
     tails = defaultdict(dict)
     pedals = {}
@@ -93,7 +136,7 @@ def analyze(blob):
         if end is None:
             warn("open_at_eof", row["onset"], note_id=row["id"],
                  waiting_for="key_up" if release is None else "pedal_up_or_restrike")
-    return dict(schema=1, sha256=sha256(blob).hexdigest(), format=form, ppqn=ppqn,
+    return dict(schema=2, order="tick, ascending track, in-track event", sha256=sha256(blob).hexdigest(), format=form, ppqn=ppqn,
                 tracks=count, eof_tick=last_tick, eof_events=endings,
                 default_us_per_quarter=500000, tempos=tempos, notes=rows, warnings=warnings,
                 events=sources)

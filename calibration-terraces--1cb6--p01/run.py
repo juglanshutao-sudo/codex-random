@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from calibration import experiment, summarize
+import weight_study
 
 
 def run(output, plot):
@@ -24,6 +25,7 @@ def run(output, plot):
                 writer.writerow(("training_curve", "seed", "knot_index", "replicate", "sigma", "reading"))
                 writer.writerows(observations)
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf8")
+    weight_study.run(output, rows)
     if plot:
         from figure import render
         render(summary, output / "overview.svg")

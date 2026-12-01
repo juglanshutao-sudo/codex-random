@@ -3,6 +3,7 @@ import math
 from random import Random
 from statistics import fmean
 import unittest
+from weight_study import pooled_variances
 
 from calibration import GRID, KNOTS, fit, interpolate, observe, pava, score, SHAPES, transfer
 
@@ -62,3 +63,9 @@ class CoreCheck(unittest.TestCase):
             self.assertEqual(transfer(0, b), 0)
             self.assertAlmostEqual(transfer(1, b), 1)
             self.assertEqual(transfer(fmean(b), b), transfer(b[0], b))
+
+    def test_band_variances_center_within_knot(self):
+        values = [[3, 5], [98, 102], [50, 52, 54]]
+        self.assertEqual(pooled_variances(values, [0, 0, 1]), [5, 5, 4])
+        with self.assertRaises(ValueError):
+            pooled_variances([[42, 42]], [0])

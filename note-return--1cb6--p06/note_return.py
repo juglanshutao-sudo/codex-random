@@ -71,6 +71,17 @@ class Document:
             node = self.parents.get(node)
         return target, "target-subtree"
 
+def owned_links(scope):
+    """Nested individual notes start a separate backlink ownership region."""
+    pending = [scope]
+    while pending:
+        node = pending.pop()
+        if node is not scope and marked(node, NOTE, NOTE_ROLES):
+            continue
+        if node.tag == XHTML + "a":
+            yield node
+        pending.extend(reversed(node))
+
 class Book:
     def __init__(self, archive):
         self.zip = archive
@@ -179,17 +190,19 @@ class Book:
                 row = dict(source_file=file, source_id=ident(node), ordinal=ordinal,
                            label=" ".join("".join(node.itertext()).split()), forward=edge,
                            returns=[])
-                rows.append((row, target))
-                if target is not None and ident(node):
-                    callers[(edge["file"], target)].add((file, ident(node)))
-        for row, target in rows:
+                scope = None
+                if target is not None:
+                    scope, row["scope"] = self.doc(edge["file"]).note_scope(target)
+                    if ident(node):
+                        callers[(edge["file"], scope)].add((file, ident(node)))
+                rows.append((row, scope))
+        for row, scope in rows:
             edge = row["forward"]
-            if target is None:
+            if scope is None:
                 status = "unsupported_forward" if edge["state"] == "unsupported" else "broken_forward"
             else:
                 file = edge["file"]
-                scope, row["scope"] = self.doc(file).note_scope(target)
-                peers = callers[(file, target)]
+                peers = callers[(file, scope)]
                 status = self.check_returns(row, peers, file, scope)
             row.update(status=status, level=LEVEL[status])
         refs = [row for row, _ in rows]
@@ -200,8 +213,14 @@ class Book:
 
     def check_returns(self, row, peers, file, scope):
         source = (row["source_file"], row["source_id"])
-        for anchor in scope.iter(XHTML + "a"):
+        for anchor in owned_links(scope):
             explicit = marked(anchor, {"backlink"}, {"doc-backlink"})
+            if not explicit:
+                try:
+                    if resolve(file, anchor.get("href", "")) not in peers:
+                        continue
+                except Unsupported:
+                    continue
             edge, _ = self.locate(file, anchor.get("href"))
             addr = (edge.get("file"), edge.get("fragment"))
             if not explicit and (addr not in peers or edge["state"] != "resolved"):
@@ -211,14 +230,14 @@ class Book:
         edges = row["returns"]
         if any(e["state"] == "broken" for e in edges):
             return "broken_return"
-        if any(e["matches"] for e in edges):
-            return "ok" if any(e["matches"] and e["marked"] for e in edges) else "ok_unmarked_return"
         if not source[1] or len(self.doc(source[0]).ids[source[1]]) != 1:
             return "unaddressable_source"
+        if any(e["state"] == "resolved" and (e["file"], e["fragment"]) not in peers for e in edges):
+            return "wrong_return"
         if any(e["state"] == "unsupported" for e in edges):
             return "unsupported_return"
-        if any((e.get("file"), e.get("fragment")) not in peers for e in edges):
-            return "wrong_return"
+        if any(e["matches"] for e in edges):
+            return "ok" if any(e["matches"] and e["marked"] for e in edges) else "ok_unmarked_return"
         return "shared_missing_return" if edges else "missing_return"
 
 MESSAGES = {
