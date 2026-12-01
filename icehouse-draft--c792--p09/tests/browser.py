@@ -42,7 +42,21 @@ def choose(p):
     return max(out)[1:] if out else None
 def play(p):
     moves=[]
+    inspected=False
     while (pair:=choose(p)):
+        if p.locator('#analysis-bar').is_visible() and not inspected:
+            p.locator('#analyze').click()
+            assert p.locator('#line-pick option').count()>1
+            assert 'POSITIONS CHECKED' in p.locator('#analysis-meta').inner_text()
+            snapshot(p,f'endgame-{STAGE}.png')
+            p.locator('#line-pick').select_option(index=1)
+            assert p.locator('#variation li').count()>=1
+            p.get_by_role('button',name='Mark this pair').click()
+            assert p.locator('.tile.choice').count()==2
+            # Deselect both forecast blocks before continuing the test strategy.
+            for chosen in p.locator('.tile.choice').evaluate_all("(bs)=>bs.map(b=>b.id)"):
+                p.locator('#'+chosen).click()
+            inspected=True
         for i in pair:p.locator('#block-'+str(i)).click()
         assert 'warmed' in p.locator('#hint').inner_text()
         p.get_by_role('button',name='Draft pair').click()
@@ -51,6 +65,7 @@ def play(p):
             before=p.locator('#scores').inner_text()
             p.reload()
             assert before==p.locator('#scores').inner_text()
+    assert inspected
     return moves
 
 with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT)) as server, sync_playwright() as pw:
@@ -106,6 +121,6 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT)) as serve
     p.locator('#draft').click()
     assert p.locator('#hint').inner_text()==ending
     assert not errors, errors
-    print(json.dumps({'seed':sample['seed'],'picks':picks,'cuts':cuts,'result':ending,'scoreboard':scores,'browser':browser.version,'desktop':[1365,950],'mobile':[390,844],'mobile_overflow':False,'checks':['desktop and mobile draft','melt forecast','arrow navigation','reload','terminal match','JSON download, invalid and valid import','step replay','new seed'],'page_errors':errors},indent=2))
+    print(json.dumps({'seed':sample['seed'],'picks':picks,'cuts':cuts,'result':ending,'scoreboard':scores,'browser':browser.version,'desktop':[1365,950],'mobile':[390,844],'mobile_overflow':False,'checks':['desktop and mobile draft','melt forecast','arrow navigation','reload','terminal match','JSON download, invalid and valid import','step replay','new seed','exact endgame, alternative continuation and mark preview'],'page_errors':errors},indent=2))
     browser.close()
     server.shutdown()

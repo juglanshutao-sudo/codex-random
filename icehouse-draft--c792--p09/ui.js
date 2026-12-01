@@ -1,5 +1,6 @@
 import {create, record, restore, pairs, neighbors, coordinate, CARGO, BUYERS, score, preview, step, round} from './engine.js';
 import {block, sea, coast} from './art.js';
+import {ENDGAME_LIMIT,solveEndgame} from './endgame.js';
 const $ = id=>document.getElementById(id);
 const KEY='north-sound.icehouse.1';
 let match=create(), selection=[], replay=null, orderSide=0, saveWarning='';
@@ -83,6 +84,9 @@ function render(focusId){
     $('grid').append(btn);
   });
   $('review').disabled=!match.log.length;
+  const remaining=s.board.filter(Boolean).length;
+  $('analysis-bar').hidden=finished||remaining>ENDGAME_LIMIT;
+  $('analysis-count').textContent=remaining+' blocks on the floe';
   const draft=$('draft');
   if(replay!==null){
     $('action-label').textContent='REPLAY · '+replay+' / '+match.log.length;
@@ -129,7 +133,31 @@ $('review').onclick=()=>{
   }
   $('back-live').onclick=()=>{replay=null;$('dialog').close();render();};
 };
-$('rules').onclick=()=>showDialog('Captain’s rulebook','<p class="rule"><b>1. Cut a pair.</b>Choose any two ice blocks that share an edge. The large numbers are points. Confirm with Draft pair.</p><p class="rule"><b>2. Read the thaw.</b>Every block beside your cut loses one point. Ice at zero disappears. Melting stops there. The −1 marks preview the change.</p><p class="rule"><b>3. Ship your order.</b>'+marks.map((m,i)=>m+' '+CARGO[i]).join(' · ')+'. Collect two of your first cargo and one of the second to ship for six extra points. The same order repeats and surplus cargo carries over.</p><p class="rule"><b>4. Beat Skipper Vale.</b>You pick first. Vale scores by the same rules, with a different buyer. When no edge-sharing pair remains, the higher total wins. Equal totals share the win.</p>');
+function endgameTable(){
+  const s=reviewState(), table=solveEndgame(s);
+  if(!table.choices.length)return;
+  showDialog('Endgame table','<p class="analysis-meta" id="analysis-meta"></p><p>Compare every legal cut. The table assumes both captains maximize their final lead. Live Vale uses a one-reply lookahead.</p><label class="field" for="line-pick">Opening cut and your final margin</label><select id="line-pick"></select><p class="field">Best continuation</p><ol id="variation"></ol><div class="btns" id="analysis-actions"></div>');
+  $('analysis-meta').textContent=table.remaining+' BLOCKS · '+table.positions+' POSITIONS CHECKED';
+  const signed=value=>value===0?'tie':value>0?'you win by '+value:'Vale wins by '+(-value);
+  table.choices.forEach((choice,i)=>{
+    const o=document.createElement('option');o.value=i;o.textContent=pairLabel(choice.pair)+' — '+signed(choice.margin);$('line-pick').append(o);
+  });
+  const variation=()=>{
+    const choice=table.choices[Number($('line-pick').value)];$('variation').replaceChildren();
+    choice.line.forEach((pair,i)=>{
+      const li=document.createElement('li');
+      li.textContent=names[(s.turn+i)%2]+' · '+pairLabel(pair);$('variation').append(li);
+    });
+  };
+  $('line-pick').onchange=variation;variation();
+  if(replay===null && s.turn===0){
+    const mark=document.createElement('button');mark.className='primary';mark.textContent='Mark this pair';
+    mark.onclick=()=>{selection=[...table.choices[Number($('line-pick').value)].pair];$('dialog').close();render();$('draft').focus();tell($('hint').textContent);};
+    $('analysis-actions').append(mark);
+  }
+}
+$('analyze').onclick=endgameTable;
+$('rules').onclick=()=>showDialog('Captain’s rulebook','<p class="rule"><b>1. Cut a pair.</b>Choose any two ice blocks that share an edge. The large numbers are points. Confirm with Draft pair.</p><p class="rule"><b>2. Read the thaw.</b>Every block beside your cut loses one point. Ice at zero disappears. Melting stops there. The −1 marks preview the change.</p><p class="rule"><b>3. Ship your order.</b>'+marks.map((m,i)=>m+' '+CARGO[i]).join(' · ')+'. Collect two of your first cargo and one of the second to ship for six extra points. The same order repeats and surplus cargo carries over.</p><p class="rule"><b>4. Beat Skipper Vale.</b>You pick first. Vale scores by the same rules, with a different buyer. When no edge-sharing pair remains, the higher total wins. Equal totals share the win.</p><p class="rule"><b>Endgame table.</b>At 12 surviving blocks or fewer, Analyze endgame compares all legal cuts under optimal play. You can also inspect an earlier cut in Replay.</p>');
 function desk(){
   showDialog('Match desk','<p class="smallinfo" id="saved-info"></p><form id="new-form"><label class="field" for="seed">New chart seed</label><input id="seed" type="text" maxlength="32" required pattern="[A-Za-z0-9][A-Za-z0-9 _\\-]{0,31}" autocomplete="off"><p class="smallinfo">The same seed deals the same ice and standing orders. Starting a match replaces the local save.</p><div class="btns"><button class="primary">Start match</button><button class="secondary" type="button" id="reroll">Roll seed</button></div></form><hr><div class="btns"><button class="secondary" id="export">Export match</button><button class="secondary" id="import">Import match</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="smallinfo">A match file stores the seed and every committed pair. Importing replays those picks and replaces the local save.</p><p class="err" role="alert" id="error"></p>');
   $('saved-info').textContent=saveWarning||'Current chart: '+match.seed+' · '+match.log.length+' cuts. Committed turns save automatically.';

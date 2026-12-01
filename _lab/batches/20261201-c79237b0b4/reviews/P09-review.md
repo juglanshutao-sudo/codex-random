@@ -1,3 +1,7 @@
 # P09 independent board and visual review
 
 Reviewer /root, author /root/p09. First opened the actual desktop and mobile V1 screenshots with the market draft goal, before reading the design or UI source. The 5×5 board remains legible in both views; the two adjacent block instruction and disabled submission communicate the first move. The small-screen order names Glacier and Brine while tiles show symbols and colors. The symbol key is below the board and scoreboard, so a new player choosing a pair must scroll to connect their order to its tiles. Requested matching symbols in the mobile summary. V2/V3 require new rendered interaction and gameplay checks.
+
+## Independent V2/V3 disposition
+
+engine.js SHA-256 50a538ebca0d81a0870a8cfe1d015c6a9e47c7498461d81cc7f795f77b8afa32 and ui.js fbb08fd6d09fe467c9b1795a6deaa29086ac70a581275ec43ad6d5bc212ad489. Opened the V3 mobile image and confirmed that both symbols now appear beside the names above the board. In a clean project copy ran node --test tests/*.test.mjs and python -B tests/browser.py through a loopback server in Chromium. Both Node suites passed. I verified the resulting browser transcript showed 36–30 in eight cuts, no mobile overflow or uncaught page errors, and exercised the forecast, replay, invalid/valid import, reload, alternate endgame continuation and move highlighting. Reviewed scope of the bounded exact solver; the play opponent uses the documented shorter search. Visual issue and V3 accepted.

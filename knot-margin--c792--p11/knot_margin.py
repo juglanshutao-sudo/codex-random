@@ -1,7 +1,8 @@
 """Generate physical-size SVG maze borders and registered transparent answer layers."""
 import argparse
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+import json
 import math
 from pathlib import Path
 import tempfile
@@ -222,27 +223,87 @@ def publish_edition(output, files):
         staged.rename(output)
 
 
+RECIPE_FORMAT = "knot-margin/1"
+
+
+def recipe_data(sheet, seed):
+    return {"format": RECIPE_FORMAT, **asdict(sheet), "seed": seed}
+
+
+def load_recipe(path):
+    settings = recipe_data(Sheet(*PAPERS["a5"]), "linden")
+    if path is None:
+        return settings
+    with path.open(encoding="utf-8") as source:
+        data = json.load(source)
+    if not isinstance(data, dict) or data.get("format") != RECIPE_FORMAT:
+        raise ValueError(f"recipe must use format {RECIPE_FORMAT}")
+    if set(data) != set(settings):
+        raise ValueError(f"recipe fields must be {', '.join(settings)}")
+    for name in ("width","height","inset","band","weight"):
+        if type(data[name]) not in (int,float):
+            raise ValueError(f"recipe {name} must be a number")
+    if type(data["lanes"]) is not int:
+        raise ValueError("recipe lanes must be an integer")
+    if any(not isinstance(data[name], str) for name in ("direction","edge","seed")):
+        raise ValueError("recipe direction, edge and seed must be text")
+    return data
+
+
+def calibration(sheet):
+    w,h = sheet.width, sheet.height
+    root = ET.Element("svg", xmlns=SVG, width=fmt(w)+"mm", height=fmt(h)+"mm",
+                      viewBox=f"0 0 {fmt(w)} {fmt(h)}")
+    ET.SubElement(root,"title").text="Knot Margin · print scale check"
+    left,top = (w-20)/2, (h-20)/2
+    def label(y, size, words):
+        node=ET.SubElement(root,"text",x=fmt(w/2),y=fmt(y),fill=INK,
+                           attrib={"text-anchor":"middle","font-size":str(size),"font-family":"serif"})
+        node.text=words
+    label(top-4,3,"20 mm × 20 mm")
+    marks = [f"M{coords((left+20,top))}H{fmt(left)}V{fmt(top+20)}"]
+    for tick in range(21):
+        length = 2 if tick%5==0 else .85
+        marks.extend((f"M{coords((left+tick,top))}v{fmt(length)}",
+                      f"M{coords((left,top+tick))}h{fmt(length)}"))
+    ET.SubElement(root,"path",id="rulers",d=" ".join(marks),fill="none",stroke=INK,
+                  attrib={"stroke-width":".22"})
+    label(top+25,1.8,"Print at 100% · measure between end ticks")
+    ET.indent(root)
+    return ET.tostring(root,encoding="utf-8",xml_declaration=True)+b"\n"
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="folder to receive border.svg, overlay.svg and proof.svg")
-    parser.add_argument("--page", type=paper, default=PAPERS["a5"], help="a5, a4, letter, or WIDTHxHEIGHT in mm")
-    parser.add_argument("--inset", type=float, default=8, help="trim edge to outside wall, mm")
-    parser.add_argument("--band", type=float, default=18, help="width of maze border, mm")
-    parser.add_argument("--lanes", type=int, default=4, help="number of nested lanes")
-    parser.add_argument("--weight", type=float, default=.45, help="wall stroke width, mm")
-    parser.add_argument("--edge", choices=EDGES, default="top", help="page edge to enter")
-    parser.add_argument("--direction", choices=("cw","ccw"), default="cw")
-    parser.add_argument("--seed", default="linden", help="text seed")
-    a = parser.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__, argument_default=argparse.SUPPRESS)
+    parser.add_argument("output", type=Path, help="new directory for the complete edition")
+    parser.add_argument("--recipe", type=Path, help="reopen edition.json; explicit switches override its fields")
+    parser.add_argument("--page", type=paper, help="a5 (default), a4, letter, or WIDTHxHEIGHT in mm")
+    parser.add_argument("--inset", type=float, help="trim edge to outside wall, mm (default 8)")
+    parser.add_argument("--band", type=float, help="width of maze border, mm (default 18)")
+    parser.add_argument("--lanes", type=int, help="number of nested lanes (default 4)")
+    parser.add_argument("--weight", type=float, help="wall stroke width, mm (default 0.45)")
+    parser.add_argument("--edge", choices=EDGES, help="page edge to enter (default top)")
+    parser.add_argument("--direction", choices=("cw","ccw"),help="winding (default cw)")
+    parser.add_argument("--seed", help="text seed (default linden)")
+    options = vars(parser.parse_args())
+    output = options.pop("output")
     try:
-        sheet = Sheet(*a.page, a.inset, a.band, a.lanes, a.weight, a.direction, a.edge)
-        maze = Maze(sheet, a.seed)
+        settings = load_recipe(options.pop("recipe", None))
+        settings.pop("format")
+        if "page" in options:
+            settings["width"],settings["height"] = options.pop("page")
+        settings.update(options)
+        seed = settings.pop("seed")
+        sheet = Sheet(**settings)
+        maze = Maze(sheet, seed)
         files = {layer+".svg": document(maze, layer) for layer in ("border","overlay","proof")}
-        publish_edition(a.output, files)
-    except (ValueError, OSError) as error:
+        files["edition.json"] = (json.dumps(recipe_data(sheet,seed), ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+        files["calibration.svg"] = calibration(sheet)
+        publish_edition(output, files)
+    except (ValueError, OSError, OverflowError) as error:
         parser.exit(2, f"knot-margin: {error}\n")
     print(f"{fmt(sheet.width)} × {fmt(sheet.height)} mm | {len(maze.passages)} cells | "
-          f"{len(maze.solve())} cells on route | {a.output}")
+          f"{len(maze.solve())} cells on route | {output}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """Geometry and topology checks, including tests against exported coordinates."""
+import json
 import math
 from pathlib import Path
 import re
@@ -6,9 +7,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
-from knot_margin import EDGES, Maze, Sheet, document
+from knot_margin import EDGES, Maze, Sheet, document, publish_edition
 
 NS = {"s":"http://www.w3.org/2000/svg"}
 HERE = Path(__file__).parent
@@ -148,6 +150,58 @@ class BorderTests(unittest.TestCase):
             self.assertEqual(set(p.name for p in Path(temp).iterdir()),{"edited"})
             self.assertFalse((out/"proof.svg").exists())
 
+    def test_editable_recipe_round_trip_and_override(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base=Path(temp)
+            def make(name,*args):
+                return subprocess.run([sys.executable,str(HERE/"knot_margin.py"),str(base/name),*args],capture_output=True)
+            run=make("initial","--page","170x110","--edge","left","--lanes","3","--band","13.5",
+                     "--direction","ccw","--seed","dock")
+            self.assertEqual(run.returncode,0,run.stderr)
+            recipe=base/"initial/edition.json"
+            run=make("copy","--recipe",str(recipe))
+            self.assertEqual(run.returncode,0,run.stderr)
+            for original in recipe.parent.iterdir():
+                self.assertEqual(original.read_bytes(),(base/"copy"/original.name).read_bytes())
+            edited=json.loads(recipe.read_text())
+            edited["edge"]="bottom"
+            custom=base/"custom.json"
+            custom.write_text(json.dumps(edited))
+            run=make("variation","--recipe",str(custom),"--seed","new")
+            self.assertEqual(run.returncode,0,run.stderr)
+            new=json.loads((base/"variation/edition.json").read_text())
+            self.assertEqual(new,{**edited,"seed":"new"})
+            self.assertNotEqual((base/"initial/border.svg").read_bytes(),(base/"variation/border.svg").read_bytes())
+            for data in ([],{**edited,"format":"bad"},{**edited,"lanes":True},{**edited,"band":"4"},
+                         {**edited,"foo":1}, {**edited,"inset":-1}):
+                custom.write_text(json.dumps(data))
+                self.assertEqual(make("invalid","--recipe",str(custom)).returncode,2)
+                self.assertFalse((base/"invalid").exists())
+
+    def test_staging_failure_and_concurrent_exports(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            target=root/"edition"
+            original=Path.write_bytes
+            def fail_after_one(path,data):
+                if path.name=="overlay.svg":
+                    raise OSError("simulated write failure")
+                return original(path,data)
+            with patch.object(Path,"write_bytes",fail_after_one):
+                with self.assertRaisesRegex(OSError,"simulated write failure"):
+                    publish_edition(target,{"border.svg":b"border","overlay.svg":b"trace"})
+            self.assertEqual(list(root.iterdir()),[])
+            writers=[subprocess.Popen([sys.executable,str(HERE/"knot_margin.py"),str(target),"--seed",seed],
+                                      stdout=subprocess.PIPE,stderr=subprocess.PIPE) for seed in ("one","two")]
+            for proc in writers:
+                proc.communicate(timeout=15)
+            self.assertEqual(sorted(p.returncode for p in writers),[0,2])
+            recipe=json.loads((target/"edition.json").read_text())
+            winner=Maze(Sheet(148,210),recipe["seed"])
+            for layer in ("border","overlay","proof"):
+                self.assertEqual((target/(layer+".svg")).read_bytes(),document(winner,layer))
+            self.assertEqual(list(root.iterdir()),[target])
+
     def test_cli_rejects_unprintable_or_malformed_input(self):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)/"new"
@@ -159,7 +213,7 @@ class BorderTests(unittest.TestCase):
             run=subprocess.run([sys.executable,str(HERE/"knot_margin.py"),str(out),"--page","letter"],
                                capture_output=True)
             self.assertEqual(run.returncode,0,run.stderr)
-            self.assertEqual({p.name for p in out.iterdir()},{"border.svg","overlay.svg","proof.svg"})
+            self.assertEqual({p.name for p in out.iterdir()},{"border.svg","overlay.svg","proof.svg","edition.json","calibration.svg"})
             self.assertEqual(ET.parse(out/"proof.svg").getroot().get("width"),"215.9mm")
 
 
