@@ -1,0 +1,21 @@
+{
+  "project_id": "20261201-68f0cdf3-P04",
+  "batch_id": "20261201-68f0cdf3",
+  "slot": "P04",
+  "name": "时距带 · Tempo Ribbon",
+  "path": "tempo-ribbon--68f0cdf3--p04",
+  "category": "F",
+  "type": "exploratory_research",
+  "owner": "/root/p04",
+  "status": "in_review",
+  "version": "V1",
+  "purpose": "测量窗口带宽对合成传感器时钟恢复精度及代价单元求值数的影响",
+  "action": "对可复现输入运行五种时钟对齐，导出完整对齐区间并解释反例",
+  "mechanism": "已知连续时间变形、带状动态规划、成对多种子对照与解析误差下界",
+  "technology": "Python 标准库科研 CLI，Matplotlib 可选绘图",
+  "keywords": ["DTW", "时间规整", "时钟漂移", "传感器仿真"],
+  "run": "python run.py grid --out my-results",
+  "evidence": ["PROTOCOL.md", "STAGES.md", "evidence/v1-files.sha256", "evidence/grid/decisions.json"],
+  "demo": "evidence/paths.png",
+  "data_version": "clock-grid-v1"
+}
