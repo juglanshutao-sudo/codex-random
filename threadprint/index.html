@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<meta name="description" content="把一幅底稿译成一根连续的绕线，带走可打印的圆板钉位和逐步钉谱。">
+<title>引线 Threadprint · 圆钉绕线工坊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a94625'/%3E%3Cpath d='m6 22 10-18 10 18-21-7 22-5-11 18z' fill='none' stroke='ivory'/%3E%3C/svg%3E">
+<style>:root{--paper:#f6f3eb;--ink:#242a25;--dim:#5d6158;--rule:#cecbbf;--clay:#a74024;--light:#fffcf5;--serif:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 var(--sans)}
+button,input{font:inherit}
+button,.upload-label{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{color:inherit;border:0;background:none}
+button:disabled,input:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible,.upload-label:focus-within{outline:3px solid #b3552d;outline-offset:4px}
+button:disabled:focus{outline:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1440px,100%);margin-inline:auto;padding-inline:clamp(20px,4.2vw,68px)}
+.masthead{border-bottom:1px solid var(--rule)}
+.head-row,.brand,.head-row nav,.subhead,.parameter-label,.range-ends,.plate-head,.plate-foot,.timeline-label,.upload-row,.measure-rule,.dialog-top{display:flex;align-items:center;justify-content:space-between}
+.head-row{height:77px}
+.brand{gap:11px;justify-content:start}
+.brand-mark{width:40px;height:40px;color:var(--clay)}
+.brand strong{font:800 27px/1.1 var(--serif);letter-spacing:.03em}
+.brand span{margin-left:2px;border-left:1px solid #c6c2b7;padding-left:13px;color:#494b42;font:italic 22px/1.1 Georgia,"Times New Roman",serif}
+.head-row nav{gap:23px}
+.quiet,.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;font-size:14px}
+.quiet{padding-inline:5px}
+.primary{background:var(--clay);color:#fff9eb;padding:10px 18px;border-radius:4px;font-weight:600}
+.short-guide{display:none}
+.primary:hover:enabled{background:#87351d}
+.quiet:hover,.upload-label:hover{color:var(--clay)}
+.intro{padding:30px 0 22px;display:flex;align-items:baseline;gap:23px;flex-wrap:wrap}
+.intro h1{font:700 clamp(30px,2.8vw,45px)/1.35 var(--serif);letter-spacing:.04em;margin:0}
+.intro p{margin:0;color:var(--dim);font-size:14px;letter-spacing:.02em}
+.workbench{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(286px,1fr);gap:clamp(24px,3vw,50px);align-items:start;padding-bottom:30px}
+.plate-section{min-width:0}
+.plate{position:relative;height:clamp(444px,38vw,585px);color:#f8efdc;overflow:hidden;background:#1c3638;border-radius:4px 4px 0 0;isolation:isolate}
+#board{display:block;width:100%;height:100%}
+.plate-head,.plate-foot{position:absolute;left:21px;right:21px;pointer-events:none;gap:6px}
+.plate-head{top:17px}
+.plate-no,.diameter{font:12px/1 var(--mono);letter-spacing:.12em;color:#eee9d6}
+.plate-no{display:inline-flex;align-items:center;gap:9px}
+.plate-no::before{content:"";width:13px;height:1px;background:#ead7bb}
+.modes{display:flex;pointer-events:auto;border:1px solid #79918a;border-radius:3px;padding:2px;background:#243c3a}
+.modes button{font-size:12px;min-height:30px;padding:3px 12px;color:#ecebdd;border-radius:1px}
+.modes button[aria-pressed="true"]{color:#24332e;background:#ede8d8;font-weight:650}
+.modes button:focus-visible{outline-color:#fbb58c;outline-offset:-2px}
+.plate-foot{bottom:20px;align-items:flex-end}
+.plate-foot h2{font:650 24px/1.4 var(--serif);letter-spacing:.06em;margin:0;max-width:14rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#latin{font:italic 15px/1.5 Georgia,"Times New Roman",serif;color:#e4e3cf}
+.diameter{letter-spacing:.02em}
+.transport{border:1px solid var(--rule);border-top:0;display:flex;align-items:center;gap:18px;padding:15px 20px 13px;border-radius:0 0 4px 4px}
+.play{border-radius:50%;color:var(--light);background:#31423b;width:42px;height:42px;display:grid;place-items:center;flex:none}
+.play:hover:enabled{background:var(--clay)}
+.play .icon{width:17px;height:17px}
+.timeline{flex:1;min-width:0}
+#current-chord{font:11px var(--mono);color:var(--clay);margin-left:5px;white-space:nowrap}
+.timeline-label{gap:10px;font-size:13px;line-height:1.4}
+#segment-count,.pin-options,.range-ends,.diameter,.plate-no,#limit-value{font-variant-numeric:tabular-nums}
+#segment-count{font:12px var(--mono);color:var(--dim)}
+input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;margin:0;height:22px;background:transparent;cursor:pointer;accent-color:var(--clay);--fill:0%}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--clay) var(--fill),#d8d3c5 var(--fill))}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:var(--clay);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--clay)}
+input[type=range]::-moz-range-track{height:3px;background:#d8d3c5}
+input[type=range]::-moz-range-progress{height:3px;background:var(--clay)}
+input[type=range]::-moz-range-thumb{height:11px;width:11px;border-radius:50%;background:var(--clay);border:2px solid var(--paper)}
+.settings{min-width:0}
+.subhead{margin-bottom:14px}
+.subhead h2,.measure h2,.dialog-top h2{font:700 21px/1.35 var(--serif);letter-spacing:.035em;margin:0}
+
+.specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.specimen{position:relative;min-width:0;padding:7px 4px 6px;border:1px solid var(--rule);border-radius:3px;background:#edeade;display:flex;flex-direction:column;align-items:center}
+.specimen img{width:100%;height:clamp(51px,4.9vw,75px);object-fit:contain;mix-blend-mode:multiply}
+.specimen span{font-size:13px;margin-top:4px}
+.specimen:hover{border-color:#82796b}
+.specimen[aria-pressed=true]{border-color:var(--clay);box-shadow:inset 0 0 0 1px var(--clay);background:#f3e8d6;color:#903b23}
+.specimen .icon{display:none;position:absolute;top:3px;right:3px;width:14px;height:14px;background:var(--clay);color:var(--light);border-radius:50%;padding:2px}
+.specimen[aria-pressed=true] .icon{display:block}
+.upload-row{gap:8px;margin:6px 0 15px;flex-wrap:wrap}
+.upload-row small,.range-ends,.muted{font:11px var(--mono);color:var(--dim)}
+.upload-label{display:flex;align-items:center;gap:7px;position:relative;font-size:13px;padding-block:7px;color:#4b5149}
+.upload-label .icon{width:15px;height:15px}
+#upload{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.parameters{border-block:1px solid var(--rule);padding:17px 0 18px}
+.parameter-label{font-size:14px;margin-bottom:7px}
+.pin-options{display:flex;gap:4px;background:#eae7dd;padding:3px;border-radius:4px}
+.pin-options button{flex:1;font:15px var(--mono);border-radius:2px;min-height:32px}
+.pin-options button:hover{background:#ddd9cd}
+.pin-options button[aria-pressed=true]{color:#fff9e9;background:#35433c}
+.limit-label{margin-top:15px;margin-bottom:0}
+#limit-value{font:15px var(--mono);font-weight:700;color:var(--clay)}
+.range-ends{margin-top:0}
+.measure{padding-top:18px}
+.measure-rule{justify-content:start;gap:8px}
+.measure h2{font:500 14px/1.5 var(--sans)}
+
+#length{font:normal 44px/1.35 Georgia,"Times New Roman",serif;letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums}
+.unit{font:14px var(--serif);margin-left:7px}
+.measure p,#status{font-size:12px;color:var(--dim);margin:0}
+#status{margin-top:12px;line-height:1.6}
+#status[data-error=true]{color:#963a24}
+#status:empty{display:none}
+dialog{border:1px solid #a4a396;border-radius:5px;background:var(--paper);color:var(--ink);width:min(460px,calc(100% - 32px));max-height:85dvh;padding:24px}
+dialog::backdrop{background:#172a24a8}
+.dialog-top{border-bottom:1px solid var(--rule);padding-bottom:12px}
+.dialog-top button{width:36px;height:36px;display:grid;place-items:center}
+.guide-steps{margin:18px 0;padding-left:25px}
+.guide-steps li{padding-left:4px;margin-bottom:15px}
+.guide-steps li::marker{font:italic 18px Georgia,serif;color:var(--clay)}
+.guide-steps h3{font-size:15px;margin:0 0 4px}
+.guide-steps p,.privacy{margin:0;color:var(--dim);font-size:14px;line-height:1.75}
+.privacy{font-size:12px;border-top:1px solid var(--rule);padding-top:12px}
+@media(min-width:1600px){.intro{padding-top:40px;padding-bottom:30px}.plate{height:570px}}
+@media(max-width:950px) and (min-width:731px){.workbench{grid-template-columns:minmax(0,1.55fr) minmax(251px,1fr);gap:22px}.plate{height:clamp(370px,48vw,445px)}.plate-head,.plate-foot{left:12px;right:12px}.plate-foot h2{font-size:20px}.upload-row small{font-size:10px}.wrap{padding-inline:22px}}
+@media(max-width:730px){
+ .wrap{padding-inline:18px}.head-row{height:63px}.brand{gap:7px}.brand-mark{width:31px;height:31px}.brand strong{font-size:22px}.brand span{font-size:16px;padding-left:8px;margin-left:0}.head-row nav{gap:9px}.quiet{min-height:40px;min-width:36px}.quiet .full-guide{display:none}.quiet .short-guide{display:inline}.quiet{gap:4px;font-size:12px}.primary{font-size:12px;min-height:38px;padding:8px 10px;gap:5px}.primary .icon{width:15px;height:15px}
+ .intro{display:block;padding:23px 0 17px}.intro h1{font-size:30px}.intro p{font-size:13px;margin-top:4px}.workbench{display:block}.plate{height:auto;aspect-ratio:1.03;min-height:300px}.plate-head,.plate-foot{left:11px;right:11px}.plate-head{top:10px}.plate-foot{bottom:11px}.plate-no,.diameter{font-size:10px}.plate-no{gap:5px}.plate-no::before{width:8px}.plate-foot h2{font-size:17px;max-width:9rem}.plate-foot #latin{font-size:12px}.modes button{padding:3px 8px;min-height:28px;font-size:11px}
+ .transport{gap:12px;padding:12px}.play{width:39px;height:39px}.settings{margin-top:26px}.specimen img{height:66px}.subhead h2{font-size:20px}.parameters{padding-block:16px}.pin-options button{min-height:38px}.upload-label{padding-block:12px}.upload-row{margin-bottom:8px}.measure{padding-top:14px}
+}
+@media(max-width:384px){.brand span{display:none}}
+@media(max-width:365px){.brand span{display:none}.wrap{padding-inline:12px}.plate{min-height:285px}.plate-foot .diameter{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.8c3.1-1 6.4-.6 9 1.2 2.6-1.8 5.9-2.2 9-1.2v14c-3.1-1-6.4-.6-9 1.2-2.6-1.8-5.9-2.2-9-1.2zM12 6v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header class="masthead"><div class="wrap head-row">
+  <div class="brand"><svg class="brand-mark" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="3" fill="currentColor"/><g stroke="#fff1d7" stroke-width="1.15" fill="none" stroke-linejoin="round"><path d="m26 5 12 37L6 24 44 14 19 46 14 9 46 31 9 36z"/><path d="m26 5 18 9 2 17-8 11-19 4-10-10-3-12 8-15z" opacity=".7"/></g></svg><strong>引线</strong><span lang="en">Threadprint</span></div>
+  <nav aria-label="工坊操作"><button id="guide" class="quiet" aria-label="绕线指南"><svg class="icon"><use href="#i-book"/></svg><span class="full-guide">绕线指南</span><span class="short-guide">指南</span></button><button id="export" class="primary" disabled><svg class="icon"><use href="#i-download"/></svg>导出绕线谱</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro"><h1>圆钉绕线工坊</h1><p>从一枚钉到下一枚，让一根线绕出一幅画。</p></div>
+  <div class="workbench">
+    <section class="plate-section" aria-label="绕线画板与回放">
+      <div class="plate">
+        <canvas id="board" aria-label="圆板上按钉位连成的线画" role="img"></canvas>
+        <div class="plate-head"><span class="plate-no" id="plate-no">PLATE 01</span>
+        <div class="modes" role="group" aria-label="画板视图"><button id="mode-thread" type="button" aria-pressed="true">绕线图</button><button id="mode-source" type="button" aria-pressed="false">原稿</button></div></div>
+        <div class="plate-foot"><div><h2 id="plate-name">月神蛾</h2><span id="latin" lang="la">Actias luna</span></div><span class="diameter">Ø 180 mm</span></div>
+      </div>
+      <div class="transport"><button id="play" class="play" aria-label="重播绕线" title="重播绕线" disabled><svg class="icon"><use href="#i-play"/></svg></button>
+        <div class="timeline"><div class="timeline-label"><label for="scrub">绕线回放 <span id="current-chord"></span></label><span id="segment-count">0 / 0 段</span></div><input type="range" id="scrub" min="0" max="0" value="0" step="1" disabled></div>
+      </div>
+    </section>
+    <aside class="settings" aria-label="底稿与绕线参数">
+      <section class="source-section"><div class="subhead"><h2>选择底稿</h2></div>
+        <div id="specimens" class="specimens" role="group" aria-label="可选底稿"></div>
+        <div class="upload-row"><label class="upload-label" for="upload"><svg class="icon"><use href="#i-upload"/></svg><span>导入自己的图片</span><input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label><small>JPG / PNG / WebP</small></div>
+      </section>
+      <section class="parameters"><div class="subhead"><h2>绕线参数</h2></div>
+        <div class="parameter-label"><span id="pins-label">圆周钉数</span><span class="muted">枚</span></div>
+        <div id="pins" class="pin-options" role="group" aria-labelledby="pins-label"><button data-pins="96" aria-pressed="false">96</button><button data-pins="144" aria-pressed="true">144</button><button data-pins="192" aria-pressed="false">192</button></div>
+        <div class="parameter-label limit-label"><label for="limit">线段上限</label><output for="limit" id="limit-value">1,400</output></div>
+        <input id="limit" type="range" min="400" max="2400" step="100" value="1400">
+        <div class="range-ends"><span>400 段</span><span>2,400 段</span></div>
+      </section>
+      <section class="measure"><div class="measure-rule"><h2>整幅用线估算</h2></div><div><strong id="length">—</strong><span class="unit">米</span></div><p>按直径 180 mm 计算，打结另留余量。</p></section>
+      <p id="status" role="status" aria-live="polite">正在准备底稿…</p>
+    </aside>
+  </div>
+</main>
+<dialog id="manual" aria-labelledby="guide-title"><div class="dialog-top"><h2 id="guide-title">绕线指南</h2><button id="close-guide" aria-label="关闭指南"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <ol class="guide-steps"><li><h3>选一幅轮廓分明的图</h3><p>试用三幅标本底稿，或导入不超过 12 MB 的 JPG、PNG、WebP。图片取中央正方形，再取内切圆；浅背景上的深色主体最清楚。</p></li>
+  <li><h3>看一根线如何成像</h3><p>从正上方的 001 号钉出发，每次连接最能改善明暗的一枚钉。点击「原稿」对照，或拖动回放进度。若当前钉所有可选的下一段都无法改善明暗，计算会提前结束。</p></li>
+  <li><h3>把路线带到纸上</h3><p>导出绕线谱，在浏览器打开并以 100% 打印。用标尺核对 50 mm 校准线，按圆模板标钉，照钉号顺序绕线。估算用线只含钉心之间的直线距离。</p></li></ol>
+  <p class="privacy">图片在你的浏览器内处理。浏览器允许时，工作台会在本机记住底稿、参数和回放位置。</p>
+</dialog>
+<script id="code-solver">
+(function (root) {
+  'use strict';
+
+  // Optical coverage of one thread, one sampling pixel wide, on white paper.
+  const INK = 0.031;
+
+  function pinPoint(index, pins) {
+    const angle = 2 * Math.PI * index / pins;
+    return {x: (1 + Math.sin(angle)) / 2, y: (1 - Math.cos(angle)) / 2};
+  }
+
+  function chordLength(a, b, pins) {
+    return Math.abs(Math.sin(Math.PI * (a - b) / pins));
+  }
+
+  // Two-tap coverage along the minor axis of a chord. The slope factor
+  // preserves optical weight per unit of geometric length at every angle.
+  function rasterChord(start, end, size) {
+    let x0 = start.x * (size - 1);
+    let y0 = start.y * (size - 1);
+    let x1 = end.x * (size - 1);
+    let y1 = end.y * (size - 1);
+    const steep = Math.abs(y1 - y0) > Math.abs(x1 - x0);
+    if (steep) {
+      [x0, y0] = [y0, x0];
+      [x1, y1] = [y1, x1];
+    }
+    if (x0 > x1) {
+      [x0, x1] = [x1, x0];
+      [y0, y1] = [y1, y0];
+    }
+    const slope = (y1 - y0) / (x1 - x0);
+    const weight = Math.hypot(1, slope);
+    const first = Math.ceil(x0);
+    const length = Math.floor(x1) - first + 1;
+    const indices = new Uint16Array(length);
+    const fractions = new Float32Array(length);
+    for (let i = 0; i < length; i++) {
+      const major = first + i;
+      const minor = Math.min(size - 1, Math.max(0, y0 + (major - x0) * slope));
+      const lower = Math.min(size - 2, Math.floor(minor));
+      indices[i] = steep ? major * size + lower : lower * size + major;
+      fractions[i] = minor - lower;
+    }
+    return {indices, fractions, weight, stride: steep ? 1 : size};
+  }
+
+  // At brightness b, a thread covering c of a pixel changes b to b(1-INK*c).
+  // Its squared-error decrease is linear*c - quadratic*c*c. Keep these
+  // signed pixel terms up to date only along the chord that actually won.
+  function score(line, linear, quadratic) {
+    const {indices, fractions, weight, stride} = line;
+    let gain = 0;
+    for (let i = 0; i < indices.length; i++) {
+      const p = indices[i];
+      const q = p + stride;
+      const upper = weight * fractions[i];
+      const lower = weight - upper;
+      gain += lower * (linear[p] - lower * quadratic[p]);
+      gain += upper * (linear[q] - upper * quadratic[q]);
+    }
+    return gain;
+  }
+
+  function solve(gray, {size = 128, pins = 144, limit = 1400} = {}) {
+    if (!Number.isInteger(size) || size < 16 || size > 256 || gray?.length !== size * size)
+      throw new RangeError('Expected a square 16–256 pixel grayscale image');
+    if (!Number.isInteger(pins) || pins < 12 || pins > 256)
+      throw new RangeError('Expected 12–256 pins');
+    if (!Number.isInteger(limit) || limit < 0 || limit > 2400)
+      throw new RangeError('Expected a limit of 0–2400 chords');
+
+    const brightness = new Float64Array(gray.length).fill(255);
+    const linear = new Float64Array(gray.length);
+    const quadratic = new Float64Array(gray.length);
+    let initialError = 0;
+    for (let i = 0; i < gray.length; i++) {
+      if (!Number.isInteger(gray[i]) || gray[i] < 0 || gray[i] > 255)
+        throw new RangeError('Invalid grayscale pixel');
+      const dx = (i % size) / (size - 1) - 0.5;
+      const dy = Math.floor(i / size) / (size - 1) - 0.5;
+      if (dx * dx + dy * dy > 0.25) continue;
+      const error = 255 - gray[i];
+      linear[i] = 2 * error * 255 * INK;
+      quadratic[i] = (255 * INK) ** 2;
+      initialError += error * error;
+    }
+
+    const path = [0];
+    const result = {path, size, pins, reduction: 0, reason: 'blank', diameterLengths: 0};
+    if (!initialError) return result;
+
+    // A cache belongs to one solve and can be reclaimed with its worker.
+    const points = Array.from({length: pins}, (_, i) => pinPoint(i, pins));
+    const lines = new Array(pins * pins);
+    const minGap = Math.max(2, Math.ceil(pins / 20));
+    function applyInk(pixel, coverage) {
+      // Pixels outside the disk have zero objective weight.
+      if (!quadratic[pixel]) return;
+      const light = brightness[pixel] *= 1 - INK * coverage;
+      const step = light * INK;
+      linear[pixel] = 2 * (light - gray[pixel]) * step;
+      quadratic[pixel] = step * step;
+    }
+
+    result.reason = 'limit';
+    let improvement = 0;
+    for (let step = 0; step < limit; step++) {
+      const current = path[step];
+      const previous = path[step - 1];
+      let bestPin = -1;
+      let bestLine;
+      let bestGain = 0;
+      for (let next = 0; next < pins; next++) {
+        const gap = Math.abs(next - current);
+        if (gap < minGap || pins - gap < minGap || next === previous) continue;
+        const key = Math.min(current, next) * pins + Math.max(current, next);
+        const line = lines[key] ||= rasterChord(points[current], points[next], size);
+        const gain = score(line, linear, quadratic);
+        if (gain > bestGain) {
+          bestGain = gain;
+          bestPin = next;
+          bestLine = line;
+        }
+      }
+      if (bestPin < 0) {
+        result.reason = 'converged';
+        break;
+      }
+      const {indices, fractions, weight, stride} = bestLine;
+      for (let i = 0; i < indices.length; i++) {
+        const high = weight * fractions[i];
+        applyInk(indices[i], weight - high);
+        applyInk(indices[i] + stride, high);
+      }
+      improvement += bestGain;
+      result.diameterLengths += chordLength(current, bestPin, pins);
+      path.push(bestPin);
+    }
+    result.reduction = improvement / initialError;
+    return result;
+  }
+
+  const api = {solve, pinPoint, chordLength, INK};
+  root.ThreadSolver = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})(globalThis);
+
+</script>
+<script id="code-specimens">
+/* Original study plates. The same vector source feeds the thumbnails and the solver. */
+(() => {
+  'use strict';
+
+  const white = '#fcfcfc';
+  const plate = drawing => `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" fill="${white}"/>${drawing}</svg>`;
+  const round = x => Number(x.toFixed(2));
+  const xy = p => p.map(round).join(' ');
+  const gray = level => `rgb(${level},${level},${level})`;
+  const line = (d, color, width, extra = '') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  const ink = (d, color) => `<path d="${d}" fill="${color}"/>`;
+
+  function luna() {
+    const hind = 'M126 109 C117 108 75 110 47 119 C42 137 49 154 60 162 C68 170 80 175 82 186 C84 195 76 205 75 215 C74 223 78 229 84 232 C79 219 91 210 99 199 C107 189 106 176 113 169 C122 160 129 146 128 131 Z';
+    const fore = 'M125 100 C108 90 71 74 40 68 C31 66 26 65 17 58 C19 73 19 86 24 101 C28 116 38 126 50 129 C67 137 78 132 95 135 C110 138 118 133 125 124 Z';
+    const eye = (x, y, s, tilt) => `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${s})"><path d="M-15 4 Q-13 -8 -2 -10 Q9 -13 14 -4 Q19 6 8 13 Q-4 20 -15 4Z" fill="#323232"/><ellipse cx="1" cy="2" rx="8.4" ry="8" fill="#fcfcfc"/><path d="M-7 0 Q-2 -8 9 -4 Q10 -1 9 2 Q2 -2 -7 5Z" fill="#ececec"/></g>`;
+    const hindRibs = [
+      'M121 117 Q86 123 52 143', 'M119 121 Q84 133 57 153',
+      'M119 124 Q94 138 70 161', 'M119 125 Q102 146 84 178',
+      'M120 127 Q106 157 99 177', 'M119 126 Q113 148 110 161',
+    ];
+    const foreRibs = [
+      'M120 103 Q81 84 26 72', 'M120 105 Q93 93 57 91 Q42 89 23 78',
+      'M110 105 Q88 99 66 102 Q47 106 26 93',
+      'M123 111 Q98 107 66 108 Q47 110 30 109',
+      'M120 114 Q95 109 61 118 Q48 124 42 124',
+      'M117 116 Q89 117 66 129', 'M117 117 Q98 121 80 133',
+      'M120 118 Q110 126 103 134',
+    ];
+    let half = ink(hind, '#323232');
+    half += ink('M124 113 Q85 108 50 122 Q47 139 58 151 Q78 165 87 178 Q91 185 87 197 Q99 189 102 174 Q105 164 115 157 Q124 145 124 113Z', '#c2c2c2');
+    half += ink('M54 146 Q63 153 79 157 Q93 162 99 158 Q91 166 88 174 Q76 161 66 158 Q58 154 54 146Z', '#f3f3f3');
+    half += hindRibs.map(d => line(d, '#656565', 1.1)).join('');
+    half += eye(89, 146, 0.88, -22);
+    half += line('M83 222 Q83 214 95 201 Q103 192 104 184', '#a7a7a7', 1.5);
+    half += ink(fore, '#343434');
+    half += ink('M121 100 Q79 76 39 71 Q28 68 20 63 Q25 90 31 103 Q41 119 51 121 Q68 128 78 125 Q94 124 107 130 Q117 126 122 118Z', '#bbbbbb');
+    half += ink('M21 67 Q59 78 86 91 Q100 97 116 102 Q89 89 62 78 Q37 71 21 64Z', '#e8e8e8');
+    half += ink('M23 87 Q28 104 39 115 Q66 132 84 122 Q102 117 111 126 Q99 122 88 128 Q61 137 41 122 Q28 111 23 87Z', '#ededed');
+    half += ink('M30 83 Q53 91 64 96 Q78 100 88 96 Q83 103 63 104 Q50 98 30 83Z', '#d9d9d9');
+    half += foreRibs.map(d => line(d, '#595959', 0.9)).join('');
+    half += line('M21 64 Q48 74 75 83 T117 103', '#212121', 2);
+    // A broad root stripe keeps the thorax distinct in the low-resolution winding.
+    half += ink('M117 100 Q113 108 107 118 Q104 126 111 130 Q114 117 122 109Z', '#f4f4f4');
+    half += eye(72, 103, 1.13, 12);
+    // Short barbs give the bipectinate antenna its feather edge.
+    let antenna = ink('M125 94 Q112 79 102 72 Q93 64 92 55 Q111 59 120 77Z', '#505050');
+    antenna += line('M124 92 Q117 75 95 58', '#292929', 2);
+    for (let i = 0; i < 12; i++) {
+      const t = i / 12;
+      const x = 122 - 27 * t;
+      const y = 87 - 28 * t;
+      const len = 1.6 + 5 * Math.sin(t * Math.PI);
+      antenna += line(`M${xy([x, y])} q${xy([-len * 0.8, 0])} ${xy([-len, -len * 0.32])} M${xy([x, y])} q${xy([0, -len])} ${xy([-len * 0.3, -len * 1.35])}`, '#424242', 1.1);
+    }
+    half += antenna;
+    let body = ink('M124 108 Q116 119 120 142 Q122 163 128 173 Q136 156 136 136 Q138 117 132 108Z', '#363636');
+    for (let i = 0; i < 7; i++) {
+      const y = 132 + 4.6 * i, w = 6.2 - i * 0.68;
+      body += line(`M${xy([128 - w, y])} q${xy([w, 3.7])} ${xy([2 * w, 0])}`, '#b4b4b4', 1.3);
+    }
+    body += ink('M120 103 Q117 97 122 92 Q128 86 134 92 Q140 98 136 104 L139 108 L136 109 L137 118 L134 116 L133 124 L130 121 L127 126 L124 119 L120 123 L121 115 L117 116 L119 110 L116 109Z', '#202020');
+    body += ink('M124 98 Q128 92 132 98 L132 109 L129 116 L128 110 L126 115 L124 108 L123 112Z', '#a6a6a6');
+    body += '<ellipse cx="122" cy="96" rx="2.2" ry="3" fill="#171717"/><ellipse cx="134" cy="96" rx="2.2" ry="3" fill="#171717"/>';
+    const insect = half + `<g transform="translate(256 0) scale(-1 1)">${half}</g>` + body;
+    return plate(`<g transform="translate(7.68 7.68) scale(0.94)">${insect}</g>`);
+  }
+
+  function nautilus() {
+    // A logarithmic spiral forms both walls of every successive chamber.
+    const tau = 2 * Math.PI, end = -0.56, start = end - 2.9 * tau, c = [117, 147];
+    const radii = a => 128 * Math.exp((a - end) * 0.162);
+    function point(a, fraction = 1, drift = 0) {
+      const r = radii(a) * fraction;
+      return [c[0] + Math.cos(a + drift) * r, c[1] + Math.sin(a + drift) * r];
+    }
+    function arc(a, b, scale = 1) {
+      const steps = Math.max(2, Math.ceil(Math.abs(b - a) / 0.052));
+      return Array.from({length: steps}, (_, i) => xy(point(a + (b - a) * (i + 1) / steps, scale))).join(' L');
+    }
+    const inner = Math.exp(-tau * 0.162);
+    // A septum ends on the previous turn. Its S sweep gives a characteristic
+    // concave side to each chamber at every magnification.
+    function septum(a, reverse = false) {
+      const high = point(a, 1), low = point(a, inner);
+      const b = point(a, 0.80, -0.42), d = point(a, 0.48, 0.27);
+      return reverse ? `C${xy(d)} ${xy(b)} ${xy(high)}` : `C${xy(b)} ${xy(d)} ${xy(low)}`;
+    }
+    let shell = '';
+    const front = end - 1.08;
+    // Chamber size increases with the animal while angular pitch changes little.
+    const count = 41;
+    for (let i = 0; i <= count; i++) {
+      const a = i === count ? front : start + (front - start) * i / count;
+      const b = i === count ? end : start + (front - start) * (i + 1) / count;
+      const sector = `M${xy(point(a))} L${arc(a,b)} ${septum(b)} L${arc(b,a,inner)} ${septum(a,true)} Z`;
+      shell += ink(sector, i === count ? '#8e8e8e' : gray(Math.round(165 + 26 * Math.sin(i * 1.74))));
+      // Each shadow follows the concave septum with a widening penumbra.
+      const t = a + (b-a) * 0.34;
+      const shadow = `M${xy(point(a))} L${arc(a,t)} C${xy(point(t,0.78,-0.39))} ${xy(point(a,0.50,0.32))} ${xy(point(a,inner))} ${septum(a,true)} Z`;
+      shell += ink(shadow, i === count ? '#585858' : '#757575');
+      shell += line(`M${xy(point(a))} ${septum(a)}`, '#f6f6f6', Math.max(0.9, radii(a)*0.042));
+      for (const f of [0.18,0.28,0.42]) {
+        const k = a + (b-a) * f;
+        shell += line(`M${xy(point(k,0.89))} Q${xy(point(k,0.67,-0.22))} ${xy(point(k,0.49,0.03))}`, '#777777', Math.max(0.4,radii(a) * 0.006));
+      }
+    }
+    shell += line(`M${xy(point(start))} L${arc(start,end)}`, '#303030', 3.3);
+    shell += line(`M${xy(point(start,0.965))} L${arc(start,end,0.965)}`, '#f3f3f3', 1.7);
+    shell += line(`M${xy(point(end))} ${septum(end)}`, '#343434', 3.7);
+    shell += line(`M${xy(point(end-0.025,0.97))} ${septum(end-0.025)}`, '#e0e0e0', 1.4);
+    return plate(shell);
+  }
+
+  function ginkgo() {
+    const dtor = Math.PI / 180;
+    const base = [127,172], left = -166, right = -13;
+    const polar = (a,r) => [base[0] + Math.cos(a*dtor)*r, base[1] + Math.sin(a*dtor)*r];
+    function length(a) {
+      const notch = (at, depth, width) => depth * Math.exp(-Math.abs((a-at)/width)*1.75);
+      return 113 + 2.8*Math.sin(a*0.48) + 1.4*Math.sin(a*1.1)
+        + 8*Math.sin((a-left)/(right-left)*Math.PI)
+        - notch(-92,38,8) - notch(-124,11,3.6) - notch(-49,15,4) - notch(-145,5,2);
+    }
+    const rim = a => polar(a,length(a));
+    function rimPath(a,b) {
+      const n = Math.max(2,Math.ceil((b-a)*1.8));
+      return Array.from({length:n}, (_,i) => xy(rim(a+(b-a)*(i+1)/n))).join(' L');
+    }
+    let leaf = ink('M129 166 Q132 190 120 206 Q110 220 98 238 Q96 240 95 237 Q105 216 116 202 Q127 184 124 167Z', '#444444');
+    leaf += line('M128 170 Q129 189 119 204 Q106 220 99 233', '#a7a7a7', 1.2);
+    // The lower sides bow outward from the stalk. The outer edge is scalloped
+    // with a deep central division and a few smaller tears.
+    const elbow = a => polar(a+0.19*(a+90),length(a)*0.48);
+    let surface = `M${xy(base)} Q${xy(elbow(left))} ${xy(rim(left))} L${rimPath(left,right)} Q${xy(elbow(right))} ${xy(base)}Z`;
+    leaf += ink(surface,'#818181');
+    const sectors = 32;
+    for (let i=0; i<sectors; i++) {
+      const a=left+(right-left)*i/sectors, b=left+(right-left)*(i+1)/sectors;
+      const shade = Math.round(121 + 25*Math.sin(i*1.22) + 22*Math.cos(i*.46));
+      leaf += ink(`M${xy(base)} Q${xy(elbow(a))} ${xy(rim(a))} L${rimPath(a,b)} Q${xy(elbow(b))} ${xy(base)}Z`,gray(shade));
+      const mid=(a+b)/2;
+      const fork=polar(mid+0.07*(mid+90),length(mid)*0.60);
+      leaf += line(`M${xy(base)} Q${xy(polar(mid+0.19*(mid+90),length(mid)*0.27))} ${xy(fork)} Q${xy(polar(mid,length(mid)*0.81))} ${xy(rim(a+0.22*(b-a)))} M${xy(fork)} Q${xy(polar(mid+1,length(mid)*0.81))} ${xy(rim(a+0.78*(b-a)))}`, i%4===0 ? '#d1d1d1' : '#a9a9a9', i%4===0 ? 1.10 : 0.74);
+    }
+    leaf += line(surface,'#474747',2.2);
+    leaf += line(`M${xy(rim(left))} L${rimPath(left,right)}`,'#292929',1.35);
+    return plate(leaf);
+  }
+
+  const specimens = [
+    {id:'luna', name:'月神蛾', latin:'Actias luna', svg:luna()},
+    {id:'nautilus', name:'鹦鹉螺', latin:'Nautilus pompilius', svg:nautilus()},
+    {id:'ginkgo', name:'银杏叶', latin:'Ginkgo biloba', svg:ginkgo()},
+  ];
+  globalThis.ThreadSpecimens = specimens;
+  if (typeof module === 'object' && module.exports) module.exports = specimens;
+})();
+
+</script>
+<script id="code-board">
+/* The mat, paper and pins are stationary layers; only real consecutive pin pairs
+   contribute ink to the thread layer. Pin 001 is due north. */
+(() => {
+  'use strict';
+
+  const TAU = 2 * Math.PI;
+  const states = new WeakMap();
+  let grainTile;
+
+  function surface(w, h, ratio) {
+    const el = document.createElement('canvas');
+    el.width = Math.max(1, Math.round(w * ratio));
+    el.height = Math.max(1, Math.round(h * ratio));
+    const ctx = el.getContext('2d');
+    ctx.scale(el.width / w, el.height / h);
+    return {el, ctx};
+  }
+
+  function disc(ctx, x, y, radius, fill) {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, TAU);
+    ctx.fill();
+  }
+
+  function grain(ctx, w, h, opacity) {
+    if (!grainTile) {
+      grainTile = document.createElement('canvas');
+      grainTile.width = grainTile.height = 121;
+      const tile = grainTile.getContext('2d');
+      const pixels = tile.createImageData(121, 121);
+      let seed = 8623;
+      for (let i = 0; i < pixels.data.length; i += 4) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const light = (seed >>> 31) * 255;
+        pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = light;
+        pixels.data[i + 3] = (seed >>> 20) % 110;
+      }
+      tile.putImageData(pixels, 0, 0);
+    }
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = ctx.createPattern(grainTile, 'repeat');
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+
+  function drawMat(ctx, w, h, cx, cy) {
+    const field = ctx.createRadialGradient(cx * 0.7, cy * 0.65, h * 0.12, cx, cy, w * 0.8);
+    field.addColorStop(0, '#304b4a');
+    field.addColorStop(0.52, '#23403f');
+    field.addColorStop(1, '#142d30');
+    ctx.fillStyle = field;
+    ctx.fillRect(0, 0, w, h);
+    grain(ctx, w, h, 0.12);
+    const spacing = 23;
+    for (const major of [false, true]) {
+      ctx.beginPath();
+      for (let i = -Math.ceil(cx / spacing); i <= Math.ceil((w - cx) / spacing); i++) {
+        if ((i % 5 === 0) !== major) continue;
+        const x = cx + spacing * i;
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+      }
+      for (let i = -Math.ceil(cy / spacing); i <= Math.ceil((h - cy) / spacing); i++) {
+        if ((i % 5 === 0) !== major) continue;
+        const y = cy + spacing * i;
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+      }
+      ctx.strokeStyle = major ? 'rgba(209,224,202,.18)' : 'rgba(209,224,202,.085)';
+      ctx.lineWidth = major ? 0.75 : 0.65;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    for (let x = cx % 115; x < w; x += 115) {
+      for (let y = cy % 115; y < h; y += 115) {
+        ctx.moveTo(x - 2.4, y); ctx.lineTo(x + 2.4, y);
+        ctx.moveTo(x, y - 2.4); ctx.lineTo(x, y + 2.4);
+      }
+    }
+    ctx.strokeStyle = 'rgba(211,224,205,.29)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+
+  function drawDisc(ctx, s) {
+    const {w, h, cx, cy, r, edge} = s;
+    ctx.save();
+    ctx.shadowBlur = edge * 2.4;
+    ctx.shadowOffsetX = edge * 0.3;
+    ctx.shadowOffsetY = edge * 1.4;
+    ctx.shadowColor = 'rgba(4,16,15,.6)';
+    disc(ctx, cx, cy + edge * 0.36, r + edge + 0.4, '#846a50');
+    ctx.restore();
+    disc(ctx, cx, cy + edge * 0.2, r + edge, '#aa9271');
+    const paper = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    paper.addColorStop(0, '#f8f3e6');
+    paper.addColorStop(0.64, '#f0ebdc');
+    paper.addColorStop(1, '#e7e1d1');
+    disc(ctx, cx, cy, r + edge, paper);
+    ctx.save();
+    ctx.clip();
+    grain(ctx, w, h, 0.108);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,248,.62)';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + edge - 0.65, 0, TAU);
+    ctx.stroke();
+  }
+
+  function drawPins(ctx, s) {
+    const {cx, cy, r, edge, points} = s;
+    const head = Math.max(1.08, Math.min(2.2, r * 0.0096));
+    points.forEach(({x, y}, i) => {
+      disc(ctx, x + head * 0.35, y + head * 0.62, head * 1.12, 'rgba(66,47,26,.32)');
+      disc(ctx, x, y, head, i === 0 ? '#ac492b' : '#6e6857');
+      disc(ctx, x - head * 0.12, y - head * 0.18, head * 0.7, i === 0 ? '#df8c61' : '#bbb7a4');
+      disc(ctx, x - head * 0.29, y - head * 0.32, head * 0.29, '#f7f1df');
+    });
+
+    const labels = s.w < 440 ? 4 : 8;
+    const fontSize = Math.max(9, Math.min(11, r * 0.052));
+    ctx.font = '500 ' + fontSize + 'px ui-monospace, "Liberation Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let k = 0; k < labels; k++) {
+      const i = Math.round(k * points.length / labels);
+      const angle = TAU * i / points.length;
+      const dx = Math.sin(angle), dy = -Math.cos(angle);
+      const start = r + edge + 3;
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * start, cy + dy * start);
+      ctx.lineTo(cx + dx * (start + 4), cy + dy * (start + 4));
+      ctx.lineWidth = 0.85;
+      ctx.strokeStyle = i === 0 ? '#eab087' : '#91a7a0';
+      ctx.stroke();
+      const offset = start + 12 + 3.5 * Math.abs(dx);
+      ctx.fillStyle = i === 0 ? '#ffd3ab' : '#ced9cd';
+      ctx.fillText(String(i + 1).padStart(3, '0'), cx + dx * offset, cy + dy * offset);
+    }
+  }
+
+  function setup(w, h, ratio, pins) {
+    const cx = w * 0.5, cy = h * 0.49;
+    const r = Math.min(w * 0.41, h * 0.389);
+    const edge = Math.max(3, Math.min(7, r * 0.029));
+    const points = Array.from({length: pins}, (_, i) => {
+      const angle = TAU * i / pins;
+      return {x: cx + r * Math.sin(angle), y: cy - r * Math.cos(angle)};
+    });
+    const s = {w, h, ratio, pins, points, cx, cy, r, edge,
+      base: surface(w, h, ratio), lines: surface(w, h, ratio), hardware: surface(w, h, ratio),
+      path: null, drawn: 0};
+    drawMat(s.base.ctx, w, h, cx, cy);
+    drawDisc(s.base.ctx, s);
+    drawPins(s.hardware.ctx, s);
+    return s;
+  }
+
+  function layThreads(s, path, step) {
+    const ctx = s.lines.ctx;
+    if (path !== s.path || step < s.drawn) {
+      ctx.clearRect(0, 0, s.w, s.h);
+      s.drawn = 0;
+      s.path = path;
+    }
+    const diameter = 2 * s.r;
+    ctx.lineWidth = Math.max(0.35, diameter / 650);
+    ctx.strokeStyle = 'rgba(25,28,25,.35)';
+    for (let i = s.drawn; i < step; i++) {
+      const a = s.points[path[i]], b = s.points[path[i + 1]];
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    s.drawn = step;
+  }
+
+  function paint(canvas, {pins, path = [], step = 0, mode = 'thread', image, highlight = false}) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w < 1 || h < 1 || !pins) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+    let s = states.get(canvas);
+    if (!s || s.w !== w || s.h !== h || s.ratio !== ratio || s.pins !== pins) {
+      s = setup(w, h, ratio, pins);
+      canvas.width = s.base.el.width;
+      canvas.height = s.base.el.height;
+      states.set(canvas, s);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+    ctx.drawImage(s.base.el, 0, 0, w, h);
+    step = Math.max(0, Math.min(path.length - 1, Math.floor(step)));
+    if (mode === 'source' && image) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(s.cx, s.cy, s.r, 0, TAU);
+      ctx.clip();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(image, s.cx - s.r, s.cy - s.r, s.r * 2, s.r * 2);
+      ctx.restore();
+    } else {
+      layThreads(s, path, step);
+      ctx.drawImage(s.lines.el, 0, 0, w, h);
+      if (highlight && step > 0) {
+        const a = s.points[path[step - 1]], b = s.points[path[step]];
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = '#a94525';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        disc(ctx, b.x, b.y, s.edge, '#ad5432');
+      }
+    }
+    ctx.drawImage(s.hardware.el, 0, 0, w, h);
+  }
+
+  globalThis.ThreadBoard = {paint};
+})();
+
+</script>
+<script id="code-export">
+/* Offline print plates. Coordinates in the drilling diagram are millimetres. */
+(function (root) {
+  'use strict';
+
+  const columns = 12;
+  const rowsPerSheet = 24;
+  const sheetCapacity = columns * rowsPerSheet;
+  const diagramSize = 194;
+  const pinLabel = (pin) => String(pin + 1).padStart(3, '0');
+  const fixed = (value) => value.toFixed(3);
+
+  function escapeText(text) {
+    return String(text).replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+  }
+
+  function point(pin, pins, radius, center) {
+    const theta = 2 * Math.PI * pin / pins;
+    return [center + radius * Math.sin(theta), center - radius * Math.cos(theta)];
+  }
+
+  function drillDiagram(pins, diameter) {
+    const center = diagramSize / 2;
+    const radius = diameter / 2;
+    const marks = [];
+    for (let pin = 0; pin < pins; pin++) {
+      // Alternating label tracks keep consecutive three-digit labels apart.
+      const outside = pin % 2 === 0;
+      const angle = 360 * pin / pins;
+      const labelY = -(radius + (outside ? 3.65 : -3.8));
+      const flip = angle > 90 && angle < 270 ? 180 : 0;
+      const position = point(pin, pins, radius, center);
+      marks.push(`<circle class="pin" data-pin="${pinLabel(pin)}" cx="${fixed(position[0])}" cy="${fixed(position[1])}" r=".29"/><g transform="translate(${center} ${center}) rotate(${fixed(angle)})"><path class="tick" d="M0 ${-radius + (outside ? -.55 : .55)}v${outside ? -1.28 : 1.28}"/><text x="0" y="${fixed(labelY)}" transform="rotate(${flip} 0 ${fixed(labelY)})">${pinLabel(pin)}</text></g>`);
+    }
+    return `<svg class="template" xmlns="http://www.w3.org/2000/svg" width="194mm" height="194mm" viewBox="0 0 194 194" role="img" aria-label="直径 ${diameter} 毫米、${pins} 枚钉的等大定位图"><circle class="guide" cx="97" cy="97" r="${radius}"/>${marks.join('')}<path class="axis" d="M92 97h10m-5 -5v10"/><text class="orientation" x="97" y="79">↑ 001</text><text class="center-note" x="97" y="115">钉位顺时针递增</text></svg>`;
+  }
+
+  function thumbnail(path, pins) {
+    const points = Array.from({length: pins}, (_, pin) => point(pin, pins, 49, 50).map(fixed).join(' '));
+    const strokes = [];
+    for (let i = 1; i < path.length; i++) {
+      strokes.push(`<path d="M${points[path[i - 1]]}L${points[path[i]]}"/>`);
+    }
+    return `<svg class="portrait" viewBox="0 0 100 100" role="img" aria-label="本册完整绕线效果"><circle cx="50" cy="50" r="49" fill="#fff" stroke="#c4b7a5" stroke-width=".35"/><g fill="none" stroke="#171a1c" stroke-width=".19" stroke-opacity=".45">${strokes.join('')}</g></svg>`;
+  }
+
+  function routeSheet(name, path, first, last, page, pages) {
+    const rows = [];
+    for (let start = first; start <= last; start += columns) {
+      // Each numbered destination is one step. The carry pin is a reference.
+      const end = Math.min(start + columns - 1, last);
+      const destinations = [];
+      for (let step = start; step <= end; step++) {
+        destinations.push(`<td data-step="${step}">${pinLabel(path[step])}</td>`);
+      }
+      rows.push(`<tr><th scope="row">${start}–${end}</th><td class="carry">${pinLabel(path[start - 1])}</td>${destinations.join('')}${'<td></td>'.repeat(columns - destinations.length)}</tr>`);
+    }
+    const headings = Array.from({length: columns}, (_, i) => `<th scope="col">+${i + 1}</th>`);
+    const instructions = first === 1 ? '将线头系在' : '续接上页，线留在';
+    return `<article class="sheet route"><header><div><p class="imprint">引线 / THREADPRINT</p><h1>绕线顺序</h1><p class="subtitle">${name}</p></div><span class="folio">${page} / ${pages}</span></header><h2>第 ${first}–${last} 段</h2><p>${instructions} <b>${pinLabel(path[first - 1])}</b> 号钉。按行从左向右，每读一格，就将线绕至该钉。</p><div class="table-wrap"><table><thead><tr><th scope="col">线段</th><th scope="col">起钉</th>${headings.join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div><footer>${last === path.length - 1 ? '收线' : '本页末钉'} <b>${pinLabel(path[last])}</b>　·　第 ${last} 段完成${last === path.length - 1 ? '，在此固定线尾。' : '，保留线头位置接下页。'}</footer></article>`;
+  }
+
+  const styles = `
+    *{box-sizing:border-box}
+    html{color:#242a28;background:#e9e5df;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}
+    body{margin:0}.tools{max-width:210mm;margin:14px auto;display:flex;justify-content:end;padding:0 12px}
+    button{border:1px solid #423e38;border-radius:3px;background:#fff;color:#232723;padding:.65em 1em;font:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid #aa4828;outline-offset:3px}
+    .sheet{width:210mm;max-width:100%;margin:16px auto;background:#fffefa;padding:8mm;color:#252825}
+    header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #413e37;padding-bottom:3mm}
+    h1,h2,p{margin:0}h1{font:600 28px/1.25 "Noto Serif CJK SC",serif;margin:1mm 0}
+    h2{font:600 18px/1.4 "Noto Serif CJK SC",serif;margin-top:4mm}.imprint,.folio,table,.scale,.measure{font-family:ui-monospace,"Noto Sans Mono CJK SC",monospace}
+    .imprint{font-size:10px;letter-spacing:.13em;color:#813d28}.folio{font-size:12px;white-space:nowrap}
+    .subtitle{font-size:13px;overflow-wrap:anywhere}.portrait{width:26mm;height:26mm;flex:none;margin-left:auto}
+    .spec{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;font-size:13px;margin:2mm 0 0}
+    .template{display:block;width:100%;height:auto;overflow:visible}
+    .template .guide,.tick,.axis{fill:none;stroke:#77776e;stroke-width:.13}.pin{fill:#111}.tick{stroke:#383b36}
+    .template text{font:1.9px ui-monospace,monospace;text-anchor:middle;dominant-baseline:central;fill:#262724}
+    .template .orientation{font-size:3px;fill:#793c28}.template .center-note{font:2.4px system-ui,sans-serif;fill:#65665e}
+    .calibration{display:block;width:55mm;height:7mm;max-width:100%;margin:1.5mm 0 .5mm}
+    .note,.route p,footer{font-size:12px}.note{color:#403f37}
+    .table-wrap{overflow-x:auto;margin:4mm 0}table{border-collapse:collapse;width:100%;min-width:490px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+    th,td{padding:1.35mm .45mm;border-bottom:.2mm solid #d9d4c9}th{font-weight:500}
+    thead th{border-top:.35mm solid #514e46;border-bottom:.35mm solid #514e46;color:#604536}
+    tbody th{text-align:left;white-space:nowrap}.carry{color:#6c6860;border-right:.2mm solid #d9d4c9}
+    tbody tr:nth-child(4n) :is(th,td){border-bottom:.35mm solid #807d71}
+    footer{border-top:1px solid #626158;padding-top:2mm}b{font-variant-numeric:tabular-nums}
+    @media(max-width:620px){.sheet{padding:15px 12px}.table-wrap{padding-bottom:5px}.portrait{width:18mm;height:18mm}h1{font-size:22px}}
+    @page{size:A4 portrait;margin:0}
+    @media print{html,body{background:white}.tools{display:none}.sheet{background:white;width:210mm;max-width:none;margin:0;padding:8mm;break-after:page}.sheet:last-child{break-after:auto}.template{width:194mm;height:194mm}.table-wrap{overflow:visible}.portrait{width:26mm;height:26mm}h1{font-size:25px}table{min-width:0}}
+  `;
+
+  function booklet({name, path, pins, diameterMM = 180}) {
+    if (!Number.isInteger(pins) || pins < 3 || pins > 256) throw new RangeError('Invalid pin count');
+    if (!Number.isFinite(diameterMM) || diameterMM < 80 || diameterMM > 180) throw new RangeError('Diameter must fit the A4 template');
+    if (!path || !Number.isSafeInteger(path.length) || !path.length || path[0] !== 0) throw new RangeError('Start at pin 001');
+    let lengthMM = 0;
+    for (let i = 1; i < path.length; i++) {
+      const pin = path[i];
+      if (!Number.isInteger(pin) || pin < 0 || pin >= pins || pin === path[i - 1]) throw new RangeError('Invalid pin in route');
+      lengthMM += diameterMM * Math.sin(Math.PI * Math.abs(pin - path[i - 1]) / pins);
+    }
+    const title = escapeText(String(name || '未命名作品').slice(0, 96));
+    const steps = path.length - 1;
+    const pages = 1 + Math.ceil(steps / sheetCapacity);
+    const route = [];
+    for (let first = 1; first <= steps; first += sheetCapacity) {
+      route.push(routeSheet(title, path, first, Math.min(first + sheetCapacity - 1, steps), route.length + 2, pages));
+    }
+    const calibration = '<svg class="calibration" width="55mm" height="7mm" viewBox="0 0 55 7" role="img" aria-label="五十毫米校准线"><path d="M1 4h50M1 1v6m50 -6v6" fill="none" stroke="#242823" stroke-width=".25"/></svg>';
+    return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · 绕线谱</title><style>${styles}</style><body><div class="tools"><button type="button" onclick="window.print()">打印 / 存为 PDF</button></div><main><article class="sheet"><header><div><p class="imprint">引线 / THREADPRINT</p><h1>绕线定位图</h1><p class="subtitle">${title}</p></div>${thumbnail(path, pins)}<span class="folio">1 / ${pages}</span></header><div class="spec"><span>圆径 <b>${diameterMM} mm</b>　·　<b>${pins}</b> 枚钉　·　<b>${steps}</b> 段</span><span>净线长 <b>${(lengthMM / 1000).toFixed(2)} m</b>，另留绕钉与打结用量</span></div>${drillDiagram(pins, diameterMM)}${calibration}<p class="note">校准线应长 <b>50 mm</b>。用 A4 纸按实际大小（100%）打印并关闭页眉页脚。量准后，在圆周黑点处标记各钉中心。钉号从正上方 001 顺时针递增。</p>${steps === 0 ? '<p class="note">当前进度为零，仅含定位图。</p>' : ''}</article>${route.join('')}</main></body></html>`;
+  }
+
+  root.ThreadExport = {booklet};
+  if (typeof module === 'object' && module.exports) module.exports = root.ThreadExport;
+})(globalThis);
+
+</script>
+<script id="code-app">
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const builtins = new Map(ThreadSpecimens.map(item => [item.id, {
+    ...item, src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(item.svg)
+  }]));
+  const storageKey = 'threadprint.workbench.v1';
+  const defaults = {id:'luna', pins:144, limit:1400, step:null, mode:'thread', custom:null};
+  const state = {...defaults};
+  let storageOK = true;
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (saved && saved.version === 1) {
+      if (saved.custom && typeof saved.custom.name === 'string' && typeof saved.custom.src === 'string' &&
+          saved.custom.src.length <= 1200000 && saved.custom.src.startsWith('data:image/png;base64,')) {
+        state.custom = {name:saved.custom.name.slice(0,64), src:saved.custom.src};
+      }
+      if (builtins.has(saved.id) || (saved.id === 'custom' && state.custom)) state.id = saved.id;
+      if ([96,144,192].includes(saved.pins)) state.pins = saved.pins;
+      if (Number.isInteger(saved.limit) && saved.limit >= 400 && saved.limit <= 2400 && saved.limit % 100 === 0) state.limit = saved.limit;
+      if (Number.isSafeInteger(saved.step) && saved.step >= 0) state.step = saved.step;
+      if (saved.mode === 'source') state.mode = 'source';
+    }
+  } catch { /* A damaged or unavailable browser store opens a fresh bench. */ }
+  let result = null, artwork = null, busy = false, revision = 0;
+  let worker = null, workerURL = null, timer = 0, fileRevision = 0;
+  let playback = null, frame = 0, saveTimer = 0;
+  const fmt = number => number.toLocaleString('en-US');
+  const pictureCache = new Map();
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function status(message, error = false) {
+    $('status').textContent = message;
+    $('status').dataset.error = String(error);
+  }
+  function save() {
+    clearTimeout(saveTimer);
+    if (busy) return;
+    try { localStorage.setItem(storageKey, JSON.stringify({version:1, ...state})); }
+    catch {
+      storageOK = false;
+      status('本机存储不可用。可以导出绕线谱留存。');
+    }
+  }
+  function queueSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save,100);
+  }
+  function activeSpecimen() {
+    return state.id === 'custom' ? state.custom : builtins.get(state.id);
+  }
+  function makeCanvas(size) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    return canvas;
+  }
+  function loadImage(src) {
+    return new Promise((resolve,reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('图片未能解码'));
+      image.src = src;
+    });
+  }
+  function square(image,size) {
+    const output = makeCanvas(size), ctx = output.getContext('2d',{willReadFrequently:true});
+    const w = image.naturalWidth || image.width, h = image.naturalHeight || image.height;
+    const side = Math.min(w,h);
+    if (!side) throw new Error('图片没有有效尺寸');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,size,size);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image,(w-side)/2,(h-side)/2,side,side,0,0,size,size);
+    return output;
+  }
+  function toGray(canvas, write) {
+    const ctx = canvas.getContext('2d',{willReadFrequently:true});
+    const pixels = ctx.getImageData(0,0,canvas.width,canvas.height), data = pixels.data;
+    const gray = new Uint8Array(data.length/4);
+    for (let i=0;i<gray.length;i++) {
+      const j=i*4;
+      gray[i]=Math.round(.2126*data[j]+.7152*data[j+1]+.0722*data[j+2]);
+      if (write) data[j]=data[j+1]=data[j+2]=gray[i];
+    }
+    if (write) ctx.putImageData(pixels,0,0);
+    return gray;
+  }
+  async function prepare(item) {
+    if (pictureCache.has(item.src)) return pictureCache.get(item.src);
+    const image = await loadImage(item.src);
+    const display = square(image,512);
+    toGray(display,true);
+    const gray = toGray(square(display,128),false);
+    const prepared = {display,gray};
+    if (state.id !== 'custom') pictureCache.set(item.src,prepared);
+    return prepared;
+  }
+  function fillSlider(slider) {
+    const range = Number(slider.max)-Number(slider.min);
+    const percent = range > 0 ? (Number(slider.value)-Number(slider.min))/range*100 : 0;
+    slider.style.setProperty('--fill',percent+'%');
+  }
+  function paint() {
+    ThreadBoard.paint($('board'),{pins:state.pins,path:result?.path || [0],step:state.step || 0,
+      mode:state.mode,image:artwork,highlight:!!result && state.step>0 && state.step<result.path.length-1});
+  }
+  function timeline() {
+    const total = result ? result.path.length-1 : 0;
+    $('scrub').max = total; $('scrub').value = state.step || 0;
+    const complete = total > 0 && state.step === total;
+    const early = complete && result.reason === 'converged' && total < state.limit;
+    $('segment-count').textContent = fmt(state.step || 0)+' / '+fmt(total)+' 段'+(early ? ' · 提前收线' : '');
+    const pinName = i => String(result.path[i]+1).padStart(3,'0');
+    $('current-chord').textContent = state.step > 0 && !complete ? '钉 '+pinName(state.step-1)+' → '+pinName(state.step) : '';
+    $('scrub').setAttribute('aria-valuetext','第 '+(state.step || 0)+' 段，共 '+total+' 段');
+    fillSlider($('scrub'));
+    const label = playback ? '暂停绕线' : (state.step === total ? '重播绕线' : '继续绕线');
+    $('play').setAttribute('aria-label',label); $('play').title = label;
+    $('play').querySelector('use').setAttribute('href',playback ? '#i-pause' : '#i-play');
+  }
+  function controls() {
+    const item = activeSpecimen();
+    $('plate-name').textContent = item.name;
+    $('latin').textContent = item.latin || 'Personal study';
+    $('plate-no').textContent = state.id === 'custom' ? '个人底稿' : 'PLATE 0'+(ThreadSpecimens.findIndex(x=>x.id===state.id)+1);
+    $('board').setAttribute('aria-label',item.name+'，'+(state.mode==='source'?'原稿':'绕线图')+'，'+state.pins+' 枚钉');
+    for (const button of $('specimens').children) button.setAttribute('aria-pressed',String(button.dataset.id===state.id));
+    for (const button of $('pins').children) button.setAttribute('aria-pressed',String(+button.dataset.pins === state.pins));
+    $('mode-source').setAttribute('aria-pressed',String(state.mode==='source'));
+    $('mode-thread').setAttribute('aria-pressed',String(state.mode==='thread'));
+    $('limit').value = state.limit; $('limit-value').textContent = fmt(state.limit); fillSlider($('limit'));
+    const hasLines = !busy && result?.path.length > 1;
+    $('play').disabled = $('scrub').disabled = $('export').disabled = !hasLines;
+    $('length').textContent = result ? (result.diameterLengths*.18).toFixed(1) : '—';
+    timeline(); paint();
+  }
+  function stop() {
+    cancelAnimationFrame(frame); playback = null;
+  }
+  function succeeded(value,wanted,version) {
+    if (version!==revision) return;
+    result=value; busy=false;
+    const total = value.path.length-1;
+    state.step = wanted===null ? total : Math.min(wanted,total);
+    controls(); save();
+    if (!storageOK) return;
+    if (!total) status('底稿在圆内太浅，未生成线段。换一幅深色主体的图试试。');
+    else if (value.reason==='converged') status('已在 '+fmt(total)+' 段收线。从当前钉再连一段已无法改善明暗。');
+    else status('已绕满 '+fmt(total)+' 段。'+(state.limit<2400 ? '可以提高线段上限继续试算。' : '已达到工坊的线段上限。'));
+  }
+  function failed(version) {
+    if (version!==revision) return;
+    busy=false; result=null; state.step=0; controls();
+    status('这幅底稿未能计算。请重新导入图片或选择内置底稿。',true);
+  }
+  function compute(gray,options,onResult,onFailure) {
+    const fallback = () => {
+      try { onResult(ThreadSolver.solve(gray,options)); } catch { onFailure(); }
+    };
+    try {
+      if (!workerURL) {
+        const source=$('code-solver').textContent+'\nself.onmessage = event => {const {gray,options}=event.data; self.postMessage(ThreadSolver.solve(gray,options));};';
+        workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+      }
+      const task=new Worker(workerURL);
+      worker=task;
+      task.onmessage=event=>{task.terminate(); if (worker===task) {worker=null;onResult(event.data);}};
+      task.onerror=event=>{event.preventDefault();task.terminate();if (worker===task) {worker=null;fallback();}};
+      task.postMessage({gray,options});
+    } catch { fallback(); }
+  }
+  function solve(wanted=null,delay=0) {
+    const version=++revision, item=activeSpecimen();
+    stop(); clearTimeout(timer); if (worker) worker.terminate(); worker=null;
+    busy=true; result=null; artwork=null; state.step=0; controls();
+    status('正在从 001 号钉计算路线…');
+    timer=setTimeout(async()=>{
+      try {
+        const prepared=await prepare(item);
+        if(version!==revision) return;
+        artwork=prepared.display; paint();
+        compute(prepared.gray,{size:128,pins:state.pins,limit:state.limit},
+          value=>succeeded(value,wanted,version),()=>failed(version));
+      } catch {failed(version);}
+    },delay);
+  }
+  function view(mode) {
+    stop(); state.mode=mode; controls(); queueSave();
+  }
+  function playFrame(now) {
+    if (!playback || !result) return;
+    const total=result.path.length-1;
+    const next=Math.min(total,playback.start+Math.floor((now-playback.time)*playback.rate));
+    if (next!==state.step) { state.step=next; timeline(); paint(); }
+    if (next>=total) {stop();timeline();save();}
+    else frame=requestAnimationFrame(playFrame);
+  }
+  for (const item of builtins.values()) {
+    const button=document.createElement('button');button.className='specimen';button.dataset.id=item.id;
+    const img=document.createElement('img');img.alt='';img.src=item.src;
+    const name=document.createElement('span');name.textContent=item.name;
+    button.innerHTML='<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>';
+    button.append(img,name);$('specimens').append(button);
+    button.onclick=()=>{
+      ++fileRevision;
+      if (state.id===item.id && result) return;
+      state.id=item.id;state.mode='thread';solve();
+    };
+  }
+  $('pins').onclick=event=>{
+    const button=event.target.closest('[data-pins]');
+    if (button && +button.dataset.pins!==state.pins) {state.pins=+button.dataset.pins;solve();}
+  };
+  $('limit').oninput=()=>{
+    const next=Number($('limit').value);
+    if(next!==state.limit){state.limit=next;solve(null,90);}
+  };
+  $('mode-source').onclick=()=>view('source'); $('mode-thread').onclick=()=>view('thread');
+  $('play').onclick=()=>{
+    if (!result || busy) return;
+    if(playback){stop();timeline();save();return;}
+    const total=result.path.length-1;
+    if(state.step===total) state.step=0;
+    state.mode='thread';
+    playback={start:state.step,time:performance.now(),rate:Math.max(.015,total/(motion.matches ? 18000 : 12000))};
+    controls();frame=requestAnimationFrame(playFrame);
+  };
+  $('scrub').oninput=()=>{
+    if (!result) return;
+    stop();state.mode='thread';state.step=Number($('scrub').value);controls();queueSave();
+  };
+  $('upload').onchange=async()=>{
+    const file=$('upload').files[0], ticket=++fileRevision;
+    $('upload').value=''; if(!file) return;
+    if(!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>12*1024*1024) {
+      status('请选择 12 MB 以内的 JPG、PNG 或 WebP。',true);return;
+    }
+    const url=URL.createObjectURL(file);
+    try {
+      const loaded=await loadImage(url);
+      if(ticket!==fileRevision) return;
+      const local=square(loaded,384);
+      toGray(local,true);
+      state.custom={name:file.name.replace(/\.[^.]+$/,'').slice(0,64) || '个人底稿',src:local.toDataURL('image/png')};
+      state.id='custom';state.mode='thread';solve();
+    } catch {if(ticket===fileRevision) status('图片无法读取。请换一张有效的 JPG、PNG 或 WebP。',true);}
+    finally {URL.revokeObjectURL(url);}
+  };
+  $('export').onclick=()=>{
+    if(!result || result.path.length<2 || busy) return;
+    try {
+      const name=activeSpecimen().name;
+      const html=ThreadExport.booklet({name,path:result.path,pins:state.pins,diameterMM:180});
+      const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+      const link=document.createElement('a');link.href=url;link.download='引线-'+name.replace(/[\\/:*?"<>|]/g,'-')+'-绕线谱.html';
+      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+      status('绕线谱已生成。打开下载的 HTML 即可查看或打印整幅钉序。');
+    } catch {status('绕线谱生成失败，请再试一次。',true);}
+  };
+  $('guide').onclick=()=>{stop();timeline();queueSave();$('manual').showModal();};
+  $('close-guide').onclick=()=>$('manual').close();
+  $('manual').onclick=event=>{if(event.target===$('manual')){
+    const box=$('manual').getBoundingClientRect();
+    if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) $('manual').close();
+  }};
+  new ResizeObserver(paint).observe($('board'));
+  window.addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden && playback){stop();timeline();save();}});
+  solve(state.step);
+})();
+
+</script>
+</body></html>
