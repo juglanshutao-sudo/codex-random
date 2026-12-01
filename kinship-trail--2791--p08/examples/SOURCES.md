@@ -1,12 +1,27 @@
-# 样本出处
+# 样本来源与分发范围
 
-2026-12-01 通过 GitHub 取得公开测试文件。保留原始 BOM 与换行，文件指纹在 [SHA256SUMS](SHA256SUMS)。从项目根目录执行 `sha256sum -c examples/SHA256SUMS` 可逐个校验。以下链接固定于获取时的提交。
+核查日期为 2026-12-01。默认验收使用随包样本，可在仓库根目录下进入本项目，执行 `sha256sum -c examples/SHA256SUMS` 核对两份上游文件及原创入门样本。
 
-| 本地文件 | 来源及用途 |
+## 随包材料
+
+| 文件 | 来源与用途 |
 | --- | --- |
-| upstream/remarriage2.ged | [FamilySearch 样例](https://github.com/FamilySearch/GEDCOM.io/blob/d56ab29d7fc5d7ebdf6c236b80581224283808a9/testfiles/gedcom70/remarriage2.ged)，离婚、再婚和复婚形成多个家庭记录。Git blob ba2611316bc7fb92c9a24f21cd0e8037c9102414。 |
-| upstream/maximal70-tree1.ged | [FamilySearch 样例](https://github.com/FamilySearch/GEDCOM.io/blob/d56ab29d7fc5d7ebdf6c236b80581224283808a9/testfiles/gedcom70/maximal70-tree1.ged)，家庭指针、多个姓名和空引用。Git blob 188b4aca5c24bb397996c5e1cb1e345216757669。官方工具页将以上两个文件发布为开发测试样例，版权按上游说明，仓库未在样本目录提供单独许可文本。 |
-| upstream/pedi-1.ged | [gedcom7code 样例](https://github.com/gedcom7code/test-files/blob/4418c40978bdf9e56bbf612558548d670c590816/7/pedi-1.ged)，仅子女有记录时的 FAMC.PEDI。 |
-| upstream/xref-case.ged | [gedcom7code 样例](https://github.com/gedcom7code/test-files/blob/4418c40978bdf9e56bbf612558548d670c590816/7/xref-case.ged)，文件包含提交者与说明，没有个体。以上两个文件随附上游 [Unlicense](upstream/LICENSE)。 |
+| upstream/pedi-1.ged | gedcom7code/test-files 固定提交中的单人 PEDI 测试。[上游文件](https://github.com/gedcom7code/test-files/blob/4418c40978bdf9e56bbf612558548d670c590816/7/pedi-1.ged) |
+| upstream/xref-case.ged | 同一上游的零个体样本。[上游文件](https://github.com/gedcom7code/test-files/blob/4418c40978bdf9e56bbf612558548d670c590816/7/xref-case.ged) |
 
-mixed.ged、broken.ged、ancestry-cycle.ged 为本项目手写的虚构回归数据，分别用来验证两个家庭中的收养边、多种断链及三人祖先环。档案名称与页码均为测试数据。
+该上游明确允许复制与分发，仓库附有原许可文本。[固定提交的 Unlicense](https://github.com/gedcom7code/test-files/blob/4418c40978bdf9e56bbf612558548d670c590816/LICENSE) · [随包许可](upstream/LICENSE)
+
+harbor.ged 是本项目独立编写的港城虚构家谱，四个个体与三个家庭涵盖复婚、伴侣异同、子女及显式空指针。mixed.ged、broken.ged、ancestry-cycle.ged、adoption-sources.ged 均为项目自建，覆盖收养、多种断链、祖先环和事件引文。人名、事件与页码均属模拟。
+
+## FamilySearch 官方测试样本
+
+复查所用 GEDCOM.io 提交为 d56ab29d7fc5d7ebdf6c236b80581224283808a9。项目 README 介绍网站本地构建，固定文件树未列 LICENSE、COPYRIGHT 或 NOTICE。两个 GEDCOM 文件内无分发授权声明。该版本官方样例索引将两份文件列为提供测试之用。[固定 README](https://github.com/FamilySearch/GEDCOM.io/blob/d56ab29d7fc5d7ebdf6c236b80581224283808a9/README.md) · [固定样例索引](https://github.com/FamilySearch/GEDCOM.io/blob/d56ab29d7fc5d7ebdf6c236b80581224283808a9/_pages/tools.md) · [官方工具页](https://gedcom.io/tools/)
+
+FamilySearch 说明 Apache 2.0 适用于 GEDCOM 规范及其提供的相关代码；对这两份数据样本的随包分发授权尚未确认。因此发布树提供固定来源、指纹与可选临时获取工具。[FamilySearch 官方授权说明](https://www.familysearch.org/en/help/helpcenter/article/what-is-the-familysearch-gedcom-7-0-standard)
+
+| 可选文件 | SHA-256 | 实测对象 |
+| --- | --- | --- |
+| [remarriage2.ged](https://github.com/FamilySearch/GEDCOM.io/blob/d56ab29d7fc5d7ebdf6c236b80581224283808a9/testfiles/gedcom70/remarriage2.ged) | 68500c3d3debeaf8c56adc4250bbdf5d135658751febd34ba5666cac62f7f32e | I1 至 I2 两个不同家庭见证。 |
+| [maximal70-tree1.ged](https://github.com/FamilySearch/GEDCOM.io/blob/d56ab29d7fc5d7ebdf6c236b80581224283808a9/testfiles/gedcom70/maximal70-tree1.ged) | 94be2a7640c19f57b1d5fc4d06aa8e18c534a83f7f9eb6ed0d187965dc0a7b66 | I4 至 I1 的四条互指原文、@VOID@ 空指针。 |
+
+默认 `sh verify.sh` 只读随包材料。可选工具在文件哈希匹配后调用产品 CLI，比较路径、行号和对应原文。[复核工具](../tools/check_familysearch.py) · [官方原件实测](../evidence/optional-official.txt) · [V1 独立审查](../reviews/review-p01.md)

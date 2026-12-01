@@ -9,10 +9,12 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+from tabs import verify_tabs
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--shots',type=Path,help='write evidence PNGs here')
+parser.add_argument('--tabs-only',action='store_true')
 args=parser.parse_args()
 if args.shots: args.shots.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
@@ -27,6 +29,10 @@ with sync_playwright() as p:
     executable=shutil.which('chromium') or None
     browser=p.chromium.launch(executable_path=executable,args=['--no-sandbox'])
     print("Browser",browser.version)
+    verify_tabs(browser,url)
+    if args.tabs_only:
+        browser.close()
+        sys.exit(0)
     page=browser.new_page(viewport={'width':1280,'height':900},reduced_motion="reduce")
     errors=[]
     page.on("pageerror",lambda err: errors.append(str(err)))
@@ -36,6 +42,8 @@ with sync_playwright() as p:
     page.locator('#guide').click()
     expect(page.get_by_role('dialog')).to_be_visible()
     page.keyboard.press("Escape")
+    expect(page.locator('[data-op=T]')).to_be_disabled()
+    expect(page.locator('#transferState')).to_contain_text('没有行李')
     page.keyboard.press("3")
     expect(page.locator('#notice')).to_contain_text('没有行李')
     expect(page.locator('#clock')).to_have_text('第 01 拍')
@@ -48,6 +56,8 @@ with sync_playwright() as p:
     page.locator('#reset').click()
     page.keyboard.press("1")
     page.reload()
+    expect(page.locator('[data-op=T]')).to_be_enabled()
+    expect(page.locator('#transferState')).to_contain_text('可移交')
     expect(page.locator('#clock')).to_have_text('第 02 拍')
     page.locator('#reset').click()
     print("Illegal transfer, deadline loss, undo, unreachable hint and reload recovery passed")
@@ -55,7 +65,9 @@ with sync_playwright() as p:
         for op in data['route']: page.locator(f'[data-op="{op}"]').click()
         expect(page.locator('#endtitle')).to_contain_text('完成' if level=='06' else '已签收')
         expect(page.locator('#enddetail')).to_contain_text(f"最短 {data['minimum']} 拍")
-        if level=='06': shot(page,'final.png')
+        if level=='06':
+            expect(page.locator('#clock')).to_contain_text('末班完成')
+            shot(page,'final.png')
         page.locator('#replays').click()
         expect(page.locator('#code')).to_have_value(f"CS1/{level}/"+data['route'])
         for _ in data['route']: page.locator('#nextframe').click()
@@ -76,6 +88,7 @@ with sync_playwright() as p:
     mobile.locator('#chapter').select_option('5')
     expect(mobile.locator('#levelname')).to_have_text('末班交运')
     shot(mobile,'mobile.png')
+    assert mobile.locator('#schedule').bounding_box()['y']<mobile.locator('.controls').bounding_box()['y']<812
     for op in oracle['06']['route']:mobile.locator(f'[data-op="{op}"]').tap()
     expect(mobile.locator('#endtitle')).to_have_text('末班交运完成')
     assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth')

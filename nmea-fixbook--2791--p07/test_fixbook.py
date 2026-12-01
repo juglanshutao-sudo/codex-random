@@ -105,6 +105,63 @@ class FixbookTests(unittest.TestCase):
         self.assertEqual({i["line"] for i in issues},{1,2})
         self.assertEqual(self.run_log(b"")[2]["lines"],0)
 
+    def test_zero_distance_at_antimeridian_and_poles(self):
+        for lat, hemi, lon1, ew1, lon2, ew2 in [
+            ("0000.000", "N", "18000.000", "E", "18000.000", "W"),
+            ("9000.000", "N", "07200.000", "E", "12500.000", "W"),
+            ("9000.000", "S", "00000.000", "E", "17900.000", "E"),
+        ]:
+            with self.subTest(latitude=lat, hemisphere=hemi):
+                g = frame(f"GPGGA,120000,{lat},{hemi},{lon1},{ew1},1,08,1,0,M,0,M,,")
+                r = frame(f"GPRMC,120000,A,{lat},{hemi},{lon2},{ew2},0,0,010126,,,A")
+                fs, issues, _ = self.run_log([g, r], "--conflict-m", "0")
+                self.assertEqual(fs[0]["properties"]["state"], "paired")
+                self.assertEqual(fs[0]["properties"]["separation_m"], 0)
+                self.assertEqual(issues, [])
+
+    def test_zero_distance_threshold_still_discriminates_nearby_points(self):
+        fs, issues, _ = self.run_log([gga("120000", lon="00230.000000001"),
+                                     rmc("120000", "010126")], "--conflict-m", "0")
+        self.assertEqual(fs[0]["properties"]["state"], "conflict")
+        self.assertGreater(issues[0]["separation_m"], 0)
+
+    def test_tolerance_never_rounds_up(self):
+        records = [gga("120000.000001"), rmc("120000.000000","010126")]
+        for ms, paired in [("0.0006", False), ("0.001", True), ("0.0011", True),
+                           ("0.00099999999999999999999", False)]:
+            with self.subTest(ms=ms):
+                fs, _, summary = self.run_log(records, "--tolerance-ms", ms)
+                self.assertEqual("paired" in summary["states"], paired)
+                self.assertEqual(summary["settings"]["tolerance_ms"], float(ms))
+                self.assertEqual(len(fs), 1 if paired else 2)
+
+    def test_ambiguity_explains_dates_ties_and_competing_owners(self):
+        fs, issues, _ = self.run_log(b"", path=HERE/"fixtures/ambiguity.nmea")
+        ambiguous = {i["line"]: i for i in issues if i["code"] == "ambiguous"}
+        self.assertEqual(len(fs), 8)
+        dates = ambiguous[2]
+        self.assertEqual(dates["reason"], "multiple_dates")
+        self.assertEqual([(x["line"], x["gga_minus_rmc_ms"], x["gga_date"]) for x in dates["candidates"]],
+                         [(1, 150, "2025-01-01"), (3, -50, "2025-01-02")])
+        tie = ambiguous[4]
+        self.assertEqual(tie["reason"], "equal_nearest")
+        self.assertEqual([x["gga_minus_rmc_ms"] for x in tie["candidates"]], [-100,100])
+        self.assertEqual([x["peer_best_line"] for x in tie["candidates"]], [4,4])
+        contested = ambiguous[7]
+        self.assertEqual(contested["reason"], "not_reciprocal")
+        self.assertEqual(contested["candidates"][0]["peer_best_line"], 9)
+        self.assertEqual(ambiguous[1]["candidates"][0]["peer_decision"], "multiple_dates")
+
+    def test_ambiguity_evidence_survives_reversed_arrival_order(self):
+        original = (HERE/"fixtures/ambiguity.nmea").read_text().splitlines()
+        def evidence(lines):
+            _, issues, _ = self.run_log(lines)
+            return {i["raw"]: (i["reason"], sorted(
+                (lines[c["line"]-1], c["gga_minus_rmc_ms"], c["gga_date"],
+                 lines[c["peer_best_line"]-1] if c["peer_best_line"] else None)
+                for c in i["candidates"])) for i in issues if i["code"] == "ambiguous"}
+        self.assertEqual(evidence(original), evidence(original[::-1]))
+
     def test_cannot_replace_existing_output(self):
         with tempfile.TemporaryDirectory() as d:
             p = subprocess.run([sys.executable, str(HERE/"fixbook.py"),"-","--out",d],

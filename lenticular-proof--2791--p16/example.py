@@ -102,5 +102,23 @@ def gallery(base, proof):
                    duration=650, loop=0, optimize=False, disposal=2)
 
 
+def details(base, proof):
+    """Same lantern crop in every frame. Pairs show lost detail at a fixed 3x zoom."""
+    canvas = Image.new("RGB", (1040, 592), "#eee9db")
+    d = ImageDraw.Draw(canvas)
+    d.text((22, 14), "Lantern room", font=font(34), fill=BASE)
+    d.text((22, 61), "Identical crop at 3x   /   top: source   /   bottom: reconstructed view",
+           font=font(18), fill=BASE)
+    for k in range(4):
+        x = 18 + 256*k
+        d.text((x, 105), f"VIEW {k+1:02}", font=font(16), fill=BASE)
+        for y, path in [(134, base / "frames" / f"shoal-{k+1}.png"),
+                        (363, proof / f"view-{k+1:02}.png")]:
+            with Image.open(path) as im:
+                crop = im.crop((846, 288, 926, 360))
+                canvas.paste(crop.resize((240, 216), Image.Resampling.NEAREST), (x, y))
+    canvas.save(base / "lantern-detail.png")
+
+
 if __name__ == "__main__":
     prepare(Path(__file__).resolve().parent / "demo")
