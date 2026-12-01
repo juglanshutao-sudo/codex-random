@@ -3,7 +3,7 @@ import argparse, json, os, shutil, threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright, expect
 from save_cases import check_saved_games
@@ -12,7 +12,7 @@ root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--url',help='Use an existing local server; otherwise start a loopback server.')
 parser.add_argument('--bundle',action='store_true',help='Exercise the HTML extracted from the offline ZIP')
-parser.add_argument('--output',default=str(root/'evidence'))
+parser.add_argument('--output',default=str(Path(gettempdir())/'halfturn-courier-check'))
 args=parser.parse_args()
 out=Path(args.output)
 out.mkdir(parents=True,exist_ok=True)
@@ -83,6 +83,38 @@ with sync_playwright() as pw:
     expect(page.locator('#moves')).to_have_text('03 步')
     page.reload()
     expect(page.locator('#moves')).to_have_text('03 步')
+    # The retained 4-action receipt is different from the current 3-action route.
+    page.locator('#journal summary').click()
+    page.locator('#bestreview').click()
+    expect(page.locator('#frame')).to_contain_text('最佳回执 · 0 / 4')
+    page.locator('#nextseam').click()
+    expect(page.locator('#frame')).to_contain_text('A06 → C01')
+    expect(page.locator('#turns')).to_contain_text('左转会朝南，右转会朝北')
+    expect(page.locator('#pairinfo')).to_contain_text('已盖章')
+    page.keyboard.press('ArrowLeft')
+    expect(page.locator('#face')).to_contain_text('正面')
+    expect(page.locator('#turns')).to_contain_text('左转会朝北，右转会朝南')
+    page.keyboard.press('ArrowRight')
+    page.locator('#nextframe').click()
+    page.locator('#nextframe').click()
+    expect(page.locator('#frame')).to_contain_text('4 / 4')
+    expect(page.locator('#nextframe')).to_be_disabled()
+    page.keyboard.press('Escape')
+    expect(page.locator('#moves')).to_have_text('03 步')
+    page.locator('#routes').click()
+    page.locator('[data-route="3"]').click()
+    page.locator('#bestreview').click()
+    page.locator('#nextseam').click()
+    first=page.locator('#frame').inner_text()
+    page.locator('#nextseam').click()
+    assert page.locator('#frame').inner_text()!=first
+    expect(page.locator('#face')).to_contain_text('正面')
+    expect(page.locator('#nextseam')).to_be_disabled()
+    page.screenshot(path=out/'desktop-review.png',animations='disabled')
+    page.locator('#return').click()
+    expect(page.locator('#moves')).to_have_text('31 步')
+    page.locator('#routes').click()
+    page.locator('[data-route="0"]').click()
     page.locator('#help').click()
     expect(page.locator('dialog')).to_be_visible()
     page.keyboard.press('Escape')
@@ -112,7 +144,21 @@ with sync_playwright() as pw:
     expect(phone.locator('#maptext')).to_contain_text('闸门')
     phone.reload()
     expect(phone.locator('#moves')).to_have_text('01 步')
+    phone.locator('#journal summary').tap()
+    phone.locator('#manual').tap()
+    expect(phone.locator('#frame')).to_contain_text('本趟复盘 · 0 / 1')
+    phone.locator('#nextseam').tap()
+    expect(phone.locator('#frame')).to_contain_text('A01 → C06')
+    expect(phone.locator('#turns')).to_contain_text('左转会朝北，右转会朝南')
+    phone.screenshot(path=out/'mobile-review.png',animations='disabled')
+    phone.locator('#previousframe').tap()
+    expect(phone.locator('#frame')).to_contain_text('0 / 1')
+    phone.locator('#return').tap()
+    expect(phone.locator('#moves')).to_have_text('01 步')
+    assert phone.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not errors,errors
+    print('Partial save regression: 8 valid/inconsistent/legacy fixture shapes rendered; reconstructed best receipts persisted across reloads.')
+    print('Frame inspector: 4-step retained best vs live 3-step state; arrow-key step backward/forward; distinct first/second seam jumps in Ferry; exact turn predictions before/after; movable through zero/end; Escape restored live state. Phone touched step/jump/return on west crossing.')
     print('Chromium '+browser.version+' | 1340×850 keyboard | 390×844 touch')
     print('Desktop: real keyboard block/undo, seam, stamp, persistent reload, replay, reset/cancel, live hint, all 5 deliveries, campaign ending, retained record, corrupt save fallback, help/escape passed.')
     print('Phone: real taps for forward, reverse-face turn, seam/stamp, delivery/advance, undo, accessible map, preserved reload passed. No horizontal overflow. No page errors.')

@@ -23,9 +23,13 @@
       <div class="boardhead"><div><div class="boardid" id="boardid"></div><h2 id="levelname"></h2></div><span id="face" class="face"></span></div>
       <div class="mapsurface"><div id="board"></div></div>
       <div id="pairinfo" class="pairinfo"></div>
-      <div class="navcontrols" role="group" aria-label="移动信使">
+      <div id="navcontrols" class="navcontrols" role="group" aria-label="移动信使">
         <button data-move="L"><b>↶</b> 左转 <kbd>←</kbd></button><button class="go" data-move="F"><b>↑</b> 前进 <kbd>↑</kbd></button><button data-move="R"><b>↷</b> 右转 <kbd>→</kbd></button>
       </div>
+      <section id="reviewtools" class="reviewtools" aria-label="逐步复盘" hidden>
+        <div class="frameheading" id="frame" aria-live="polite"></div><div id="turns"></div>
+        <div class="reviewbuttons"><button id="previousframe">← 上一步</button><button id="nextframe">下一步 →</button><button id="nextseam">跳至翻面</button><button id="return" hidden>回到本趟</button></div>
+      </section>
       <div class="boardfoot"><span id="position"></span><strong id="moves"></strong></div>
     </section>
     <aside class="dispatch">
@@ -39,7 +43,7 @@
     </aside>
   </div>
   <section class="legend" aria-label="地图图例"><span class="legendtitle">识图</span><span><b class="leg-token">➤</b> 信使</span><span><b class="leg-stamp">①</b> 邮戳</span><span><b class="leg-goal">⚑</b> 邮筒</span><span><b class="leg-wall">▨</b> 封路</span><span><b class="leg-seam">◆</b> 同形接缝</span></section>
-  <details id="journal"><summary>本趟行程 <span id="journalcount"></span></summary><p id="transcript"></p><button id="replay">▶ 回放本趟</button><button id="return" hidden>结束回放</button></details>
+  <details id="journal"><summary>本趟行程 <span id="journalcount"></span></summary><p id="transcript"></p><button id="replay">▶ 回放本趟</button><button id="manual">逐步复盘本趟</button><button id="bestreview">复盘最佳回执</button></details>
   <details id="textmap"><summary>文字地图</summary><div id="maptext"></div></details>
 </main>
 <dialog id="dialog"><div class="dialogtop"><span class="eyebrow"><i></i> HALFTURN POST</span><button id="close" aria-label="关闭弹窗">×</button></div><h2 id="dialogname"></h2><div id="dialogbody"></div></dialog>

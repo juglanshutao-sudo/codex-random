@@ -36,7 +36,7 @@ try{
     if(repaired){try{localStorage.setItem(key,JSON.stringify(disk));}catch{notice='已在本次会话修复记录，浏览器未能保存。';}}
   }
 }catch{notice='未能读取本地存档，已启用本次会话。';}
-let index=disk.active, level, path, history, replay=null, timer=null, message='', heading='';
+let index=disk.active, level, path, history, replay=null, inspection=null, timer=null, message='', heading='';
 let restoreFocus=null;
 function persist(){
   disk.active=index; disk.paths[index]=path;
@@ -47,7 +47,8 @@ function loadLevel(i){
   stopReplay(false);index=i; level=levels[i]; path=disk.paths[i]??''; history=trace(level,path);
   tell(path?'续投':'线路提示',path?'已恢复上次行程。':level.tip); render();
 }
-function state(){return history[replay??history.length-1];}
+function visibleHistory(){return inspection ? inspection.states : history;}
+function state(){return visibleHistory()[replay??history.length-1];}
 function record(s){
   if(E.won(level,s) && (disk.best[index]===undefined || path.length<disk.best[index].length)) disk.best[index]=path;
 }
@@ -105,7 +106,7 @@ function draw(){
     }
   }
   // Trails stop at an identified edge. Never draw a false segment through the rectangle.
-  const shown=history.slice(0,(replay??history.length-1)+1);
+  const shown=visibleHistory().slice(0,(replay??history.length-1)+1);
   let route='';
   for(let i=1;i<shown.length;i++){
     const a=shown[i-1],b=shown[i];if(a.x===b.x && a.y===b.y)continue;
@@ -152,7 +153,7 @@ function render(){
   $('face').textContent=(s.face?'◒ 反面':'◐ 正面')+'朝上';$('face').classList.toggle('flipped',!!s.face);
   $('position').textContent=coord(s)+'  ·  朝'+directions[s.dir]+' '+arrows[s.dir];
   $('moves').textContent=pad(length)+' 步';
-  const last=length>0?history[length-1]:null,mirrored=level.map.length-1-s.y;
+  const last=length>0?visibleHistory()[length-1]:null,mirrored=level.map.length-1-s.y;
   const crossed=last && last.face!==s.face;
   const stampMark=last && s.stamp>last.stamp?' · ✓ 已盖章':'';
   $('pairinfo').textContent=crossed?'穿缝 '+coord(last)+' → '+coord(s)+' · '+faces[last.face]+' → '+faces[s.face]+stampMark:
@@ -161,16 +162,25 @@ function render(){
 
   $('tasks').replaceChildren(...level.stamps.map((t,i)=>task(t,i,false)),task(level.goal,level.stamps.length,true));
   $('status').replaceChildren();const b=document.createElement('b');
-  b.textContent=replay!==null?'行程回放':won?'此封已妥投':heading;
+  b.textContent=replay!==null?inspection.title:won?'此封已妥投':heading;
   const completed=Object.keys(disk.best).length;
   const result=completed===levels.length?'五条邮路全部妥投。':'已将回执存入线路册。';
-  const body=replay!==null?'第 '+length+' / '+path.length+' 步。':won?result+' 本趟 '+path.length+' 步，个人最少 '+disk.best[index].length+' 步。':message;
+  const body=replay!==null?'第 '+length+' / '+inspection.moves.length+' 步。'+frameDescription():won?result+' 本趟 '+path.length+' 步，个人最少 '+disk.best[index].length+' 步。':message;
   $('status').append(b,document.createTextNode(body+(notice?' '+notice:'')));
   document.querySelectorAll('[data-move]').forEach(el=>{el.disabled=won || replay!==null;});
   $('undo').disabled=!path.length || replay!==null;$('restart').disabled=!path.length || replay!==null;$('hint').disabled=won || replay!==null;
   $('next').hidden=!won || replay!==null;$('next').textContent=index<levels.length-1?'领取下一封 →':'查看线路册 →';
   $('journalcount').textContent=path.length+' 步';$('transcript').textContent=path?Array.from(path,a=>names[a]).join(' · '):'出发后这里会逐步记录动作。';
-  $('replay').disabled=!path.length || replay!==null;$('return').hidden=replay===null;
+  $('replay').disabled=!path.length || replay!==null;$('manual').disabled=$('replay').disabled;
+  $('bestreview').disabled=!disk.best[index] || replay!==null;
+  $('navcontrols').hidden=replay!==null;$('reviewtools').hidden=replay===null;$('return').hidden=replay===null;
+  if(inspection){
+    const facing=state(), left=E.step(level,facing,'L'), right=E.step(level,facing,'R');
+    $('frame').textContent=inspection.title+' · '+replay+' / '+inspection.moves.length+' 步 · '+frameDescription();
+    $('turns').textContent=won?'这一步已妥投。':faces[facing.face]+'朝上，左转会朝'+directions[left.state.dir]+'，右转会朝'+directions[right.state.dir]+'。';
+    $('previousframe').disabled=replay===0;$('nextframe').disabled=replay===inspection.moves.length;
+    $('nextseam').disabled=nextCrossing()<0;
+  }
   const rows=level.map.map((line,y)=>row(y)+' 排从左到右：'+[...line].map((ch,x)=>{
     const a=[];if(E.at(s,x,y))a.push('信使');if(ch==='#')a.push('封路');if(E.at(level.goal,x,y))a.push('邮筒');
     level.stamps.forEach((t,i)=>{if(E.at(t,x,y))a.push('邮戳'+(i+1)+' '+rule(t));});level.gates.forEach(t=>{if(E.at(t,x,y))a.push('闸门 '+rule(t));});
@@ -179,11 +189,37 @@ function render(){
   rows.push('接缝配对：'+level.map.map((_,y)=>'左'+row(y)+'↔右'+row(level.map.length-1-y)).join('，')+'。');
   $('maptext').replaceChildren(...rows.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));draw();
 }
-function stopReplay(redraw=true){clearInterval(timer);timer=null;replay=null;if(redraw)render();}
-function play(){
-  if(!path.length || replay!==null) return;
+function frameDescription(){
+  if(replay===0)return '从 '+coord(state())+' 出发，朝'+directions[state().dir]+'。';
+  const s=state(),prev=inspection.states[replay-1],action=inspection.moves[replay-1];
+  if(prev.face!==s.face)return coord(prev)+' → '+coord(s)+'，'+faces[prev.face]+'翻到'+faces[s.face]+'。';
+  return names[action]+'，到 '+coord(s)+' 朝'+directions[s.dir]+'。';
+}
+function nextCrossing(){
+  return inspection.states.findIndex((s,i,all)=>i>replay && s.face!==all[i-1].face);
+}
+function stopReplay(redraw=true){
+  clearInterval(timer);timer=null;const origin=inspection?.origin;
+  replay=null;inspection=null;
+  if(redraw){render();origin?.focus({preventScroll:true});}
+}
+function seek(n){
+  if(!inspection || n<0 || n>inspection.moves.length)return;
+  clearInterval(timer);timer=null;replay=n;render();
+}
+function inspectRun(best,automatic,origin){
+  const moves=best?disk.best[index]:path;
+  if(!moves || inspection)return;
+  inspection={moves,states:best?trace(level,moves):history,title:best?'最佳回执':automatic?'行程回放':'本趟复盘',origin};
   replay=0;render();
-  timer=setInterval(()=>{if(replay===path.length){stopReplay();return;}replay++;render();},window.matchMedia('(prefers-reduced-motion: reduce)').matches?700:450);
+  $('return').focus({preventScroll:true});
+  document.querySelector('.boardcard').scrollIntoView({block:'start'});
+  if(automatic){
+    timer=setInterval(()=>{
+      if(replay===inspection.moves.length){stopReplay();return;}
+      replay++;render();
+    },window.matchMedia('(prefers-reduced-motion: reduce)').matches?700:450);
+  }
 }
 function closeDialog(){if($('dialog').open)$('dialog').close();}
 function modal(title,content){
@@ -204,9 +240,18 @@ $('restart').onclick=()=>{modal('重走本封？','<p>本趟动作会清空，�
   $('cancelreset').onclick=closeDialog;$('confirmreset').onclick=()=>{closeDialog();path='';history=[E.start(level)];tell('重新出发',level.tip);persist();render();};
 };
 $('next').onclick=()=>{if(index===levels.length-1)routes();else{loadLevel(index+1);persist();render();}};
-$('replay').onclick=play;$('return').onclick=()=>stopReplay();
+$('replay').onclick=e=>inspectRun(false,true,e.currentTarget);
+$('manual').onclick=e=>inspectRun(false,false,e.currentTarget);
+$('bestreview').onclick=e=>inspectRun(true,false,e.currentTarget);
+$('previousframe').onclick=()=>seek(replay-1);$('nextframe').onclick=()=>seek(replay+1);
+$('nextseam').onclick=()=>seek(nextCrossing());$('return').onclick=()=>stopReplay();
 document.addEventListener('keydown',e=>{
-  if($('dialog').open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||replay!==null)return;
+  if($('dialog').open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(replay!==null){
+    if(e.key==='Escape'){e.preventDefault();stopReplay();}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)seek(replay+(e.key==='ArrowLeft'?-1:1));}
+    return;
+  }
   const keymap={ArrowUp:'F',w:'F',W:'F',ArrowLeft:'L',a:'L',A:'L',ArrowRight:'R',d:'R',D:'R'};
   if(keymap[e.key]){e.preventDefault();if(!e.repeat && !E.won(level,state()))move(keymap[e.key]);}
   if(e.key.toLowerCase()==='z'){e.preventDefault();if(!e.repeat)undo();}
