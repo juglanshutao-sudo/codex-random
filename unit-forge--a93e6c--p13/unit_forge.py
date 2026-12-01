@@ -73,9 +73,11 @@ def unknown(tok, group, names):
 def quantity_number(token):
     spelling = token.text.lower()
     mantissa, _, exponent = spelling.partition("e")
-    if len(mantissa) > 250 or (exponent and (len(exponent.lstrip("+-")) > 3 or abs(int(exponent)) > 300)):
+    magnitude = exponent.lstrip("+-").lstrip("0") or "0"
+    if len(mantissa) > 250 or len(magnitude) > 3 or int(magnitude) > 300:
         raise Diagnostic(token, "E_LIMIT", "numeric literal exceeds 250 characters or exponent magnitude 300")
-    return Fraction(spelling)
+    sign = "-" if exponent.startswith("-") else "+"
+    return Fraction(mantissa + "e" + sign + magnitude)
 
 
 def digits(n):
