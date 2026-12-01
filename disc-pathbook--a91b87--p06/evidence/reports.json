@@ -1,0 +1,107 @@
+{
+  "verified archive": {
+    "schema_version": 1,
+    "status": "consistent",
+    "reason": null,
+    "volume_id": "CDROM",
+    "volume_blocks": 179,
+    "path_tables": {
+      "L": 4,
+      "M": 4
+    },
+    "directories": [
+      {
+        "path": "/",
+        "extent_lba": 23,
+        "xar_blocks": 0,
+        "size": 2048,
+        "record_offset": 32924
+      },
+      {
+        "path": "/MAPS",
+        "extent_lba": 24,
+        "xar_blocks": 0,
+        "size": 2048,
+        "record_offset": 47172
+      },
+      {
+        "path": "/MAPS/NORTH",
+        "extent_lba": 25,
+        "xar_blocks": 0,
+        "size": 2048,
+        "record_offset": 49220
+      },
+      {
+        "path": "/NOTES",
+        "extent_lba": 26,
+        "xar_blocks": 0,
+        "size": 2048,
+        "record_offset": 47210
+      }
+    ],
+    "file_records": 2,
+    "diagnostic_count": 0,
+    "diagnostics": []
+  },
+  "divergent MAPS extent": {
+    "schema_version": 1,
+    "status": "inconsistent",
+    "reason": null,
+    "volume_id": "CDROM",
+    "volume_blocks": 179,
+    "path_tables": {
+      "L": 4,
+      "M": 4
+    },
+    "directories": [
+      {
+        "path": "/",
+        "extent_lba": 23,
+        "xar_blocks": 0,
+        "size": 2048,
+        "record_offset": 32924
+      },
+      {
+        "path": "/MAPS",
+        "extent_lba": 24,
+        "xar_blocks": 0,
+        "size": 2048,
+        "record_offset": 47172
+      },
+      {
+        "path": "/MAPS/NORTH",
+        "extent_lba": 25,
+        "xar_blocks": 0,
+        "size": 2048,
+        "record_offset": 49220
+      },
+      {
+        "path": "/NOTES",
+        "extent_lba": 26,
+        "xar_blocks": 0,
+        "size": 2048,
+        "record_offset": 47210
+      }
+    ],
+    "file_records": 2,
+    "diagnostic_count": 2,
+    "diagnostics": [
+      {
+        "code": "table.mirror",
+        "source": "M",
+        "offset": 43020,
+        "sector": 21,
+        "path": "/MAPS",
+        "detail": "row 2 extent differs from L (offset 38924)"
+      },
+      {
+        "code": "table.extent",
+        "source": "M",
+        "offset": 43020,
+        "sector": 21,
+        "path": "/MAPS",
+        "detail": "table LBA 25; directory LBA 24 at byte 47174"
+      }
+    ]
+  }
+}
