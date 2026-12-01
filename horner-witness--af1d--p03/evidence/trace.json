@@ -1,0 +1,113 @@
+{
+  "row": {
+    "case": "main-n10-plus-m23-k12",
+    "family": "main",
+    "multiplicity": 10,
+    "degree": 10,
+    "x_hex": "0x1.0170000000000p+0",
+    "coefficients_desc": "1 -10 45 -120 210 -252 210 -120 45 -10 1",
+    "truth": "41426511213649/1329227995784915872903807060280344576",
+    "kappa_exact": "1399831228028233004731148222385244140625/41426511213649",
+    "kappa": 3.379071003128604e+25,
+    "band": "severe",
+    "in_primary": false,
+    "ordinary": -4.440892098500626e-16,
+    "compensated": 3.1165843129713375e-23,
+    "decimal160": "3.1165843139789148833830627587425191973025901768460854874588650265110345571883954107761383056640625E-23",
+    "correct_hex": "0x1.2d6ae3e1a2880p-75",
+    "decimal_hex": "0x1.2d6ae3e1a2880p-75",
+    "decimal_matches": true,
+    "mismatch_at_midpoint": false,
+    "equal_errors": false,
+    "plain_abs_error": 4.440892410159057e-16,
+    "comp_abs_error": 1.0075773337960254e-32,
+    "plain_rel_error": 14249229.164891133,
+    "comp_rel_error": 3.2329538760645963e-10,
+    "plain_sign_failure": true,
+    "comp_sign_failure": false,
+    "ordinary_exact": false,
+    "qualifies": true
+  },
+  "steps": [
+    {
+      "coefficient": -10,
+      "product": 1.005615234375,
+      "product_error": 0.0,
+      "rounded_sum": -8.994384765625,
+      "sum_error": 0.0,
+      "correction": 0.0
+    },
+    {
+      "coefficient": 45,
+      "product": -9.044890344142914,
+      "product_error": 0.0,
+      "rounded_sum": 35.955109655857086,
+      "sum_error": 0.0,
+      "correction": 0.0
+    },
+    {
+      "coefficient": -120,
+      "product": 36.15700602355355,
+      "product_error": 0.0,
+      "rounded_sum": -83.84299397644645,
+      "sum_error": 0.0,
+      "correction": 0.0
+    },
+    {
+      "coefficient": 210,
+      "product": -84.31379203832591,
+      "product_error": 3.552713678800501e-15,
+      "rounded_sum": 125.68620796167409,
+      "sum_error": 0.0,
+      "correction": 3.552713678800501e-15
+    },
+    {
+      "coefficient": -252,
+      "product": 126.39196547708387,
+      "product_error": 4.85722573273506e-15,
+      "rounded_sum": -125.60803452291613,
+      "sum_error": 0.0,
+      "correction": 8.429888731509294e-15
+    },
+    {
+      "coefficient": 210,
+      "product": -126.31335307614539,
+      "product_error": -3.74353326115795e-15,
+      "rounded_sum": 83.68664692385461,
+      "sum_error": 0.0,
+      "correction": 4.7336912713339405e-15
+    },
+    {
+      "coefficient": -120,
+      "product": 84.15656706038993,
+      "product_error": -5.415806691999592e-15,
+      "rounded_sum": -35.84343293961007,
+      "sum_error": 0.0,
+      "correction": -6.555346347182195e-16
+    },
+    {
+      "coefficient": 45,
+      "product": -36.044702216370574,
+      "product_error": 2.3592239273284576e-16,
+      "rounded_sum": 8.955297783629426,
+      "sum_error": 0.0,
+      "correction": -4.232932226002465e-16
+    },
+    {
+      "coefficient": -10,
+      "product": 9.005583879582423,
+      "product_error": 7.754213937616328e-16,
+      "rounded_sum": -0.9944161204175774,
+      "sum_error": 0.0,
+      "correction": 3.497512805071368e-16
+    },
+    {
+      "coefficient": 1,
+      "product": -1.0000000000000004,
+      "product_error": 9.237402509576498e-17,
+      "rounded_sum": -4.440892098500626e-16,
+      "sum_error": 0.0,
+      "correction": 4.440892410159057e-16
+    }
+  ]
+}
