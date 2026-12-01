@@ -43,7 +43,7 @@ def main():
         raise AssertionError("invalid mode accepted")
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp)
-        for header in (b"P5\n# first comment\n3 1\n255\n", b"P5\r\n3 1\r\n255\r\n", b"P5 3 1 255\r"):
+        for header in (b"P5\n# first comment\n3 1\n255\n", b"P5\r\n3 1\r\n255\r\n", b"P5 3 1 255\r", b"P5\v3\f1 0255# maxval comment\n", b"P5 3 1 255\v"):
             path = directory/"binary.pgm"
             path.write_bytes(header + b"\n# ")
             assert read_pgm(path) == [b"\n# "]
@@ -52,6 +52,21 @@ def main():
                                  check=True, env=ENV, capture_output=True, text=True)
         assert json.loads(encoded.stdout)["png_bytes"] == png.stat().st_size
         assert png.read_bytes() == (committed/"example.png").read_bytes()
+        # Contrast local mode replacement with a complete search on the review fixture.
+        for strategy in ("search", "exact"):
+            target = directory / (strategy + ".png")
+            example = committed / "counterexample.pgm"
+            result = subprocess.run([PYTHON, "cli.py", str(example), str(target), "--strategy", strategy],
+                                    check=True, env=ENV, capture_output=True, text=True)
+            info = json.loads(result.stdout)
+            label = "greedy" if strategy == "search" else "exact"
+            assert info == json.loads((committed / f"counterexample-{label}.json").read_text())
+            assert target.read_bytes() == (committed / f"counterexample-{label}.png").read_bytes()
+            check_decode(Trial(read_pgm(example)), info["modes"], read_pgm(example))
+        invalid = subprocess.run([PYTHON, "cli.py", str(committed / "example.pgm"),
+                                  str(directory / "too-large.png"), "--strategy", "exact"],
+                                 env=ENV, capture_output=True)
+        assert invalid.returncode == 2 and not (directory / "too-large.png").exists()
         report = run(directory)
         for name in ("trials.csv","probes.csv","certificates.csv","strata.csv",
                      "example.png","example.pgm","results.json"):

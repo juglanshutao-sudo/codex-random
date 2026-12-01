@@ -63,3 +63,14 @@ H1 在声明范围内获得支持，8 个结构层中有 7 个出现反例。H2 
 负责人为本批次 P03。CLI 在 [cli.py](cli.py)，核心滤波及搜索在 [rowwitness.py](rowwitness.py)，语料在 [corpus.py](corpus.py)，实验在 [study.py](study.py)。[逐图记录](evidence/trials.csv) 含模式序列、像素哈希、完整体积和标记消融；[搜索轨迹](evidence/probes.csv) 含各新试探的行范围、模式、体积和接受标志；[分层表](evidence/strata.csv)、[实测计时](evidence/timing.csv) 和 [实验摘要](evidence/results.json) 可单独使用。
 
 V0 用手算向量验证五种预测与回绕。[V0 输出](evidence/v0.txt) V1 加入 PGM 输入、真实 PNG 输出、有限预算搜索、8 层语料、两路解码及小图穷举。重要遗留差距是样本规模、同一压缩器上的选择偏差和固定行段可能错过跨段改动。发现阶段的候选记录保存在 [发现笔记](evidence/discovery.md)。
+
+## 可以实算的贪心反例
+
+方法评审另外找出一张 5×4 灰度图。V3 将原先只在内部实验使用的穷举开放给 PGM 用户。运行以下两条命令，得到像素完全相同的 86 B 与 85 B PNG。穷举复算了 625 个分配，其中两个并列最佳，IDAT 为 28 B。这个反例给出限预算局部搜索会错过最短文件的直接证据。精确模式限五行，且枚举组合数乘以像素数不得超过两千万。[原图](evidence/counterexample.pgm) · [搜索结果](evidence/counterexample-greedy.json) · [最优证书](evidence/counterexample-exact.json)
+
+```sh
+python3 cli.py evidence/counterexample.pgm /tmp/greedy.png --strategy search
+python3 cli.py evidence/counterexample.pgm /tmp/exact.png --strategy exact
+```
+
+V2 修正 P5 输入边界。头部现在接受 ASCII 垂直制表、换页、带前导零的 255 及紧邻该数值的注释，二进制栅格以空白或井号开头时仍完整保留。验证还包括精确模式对大图的拒绝和两种结果的独立像素解码。[验证程序](verify.py)
