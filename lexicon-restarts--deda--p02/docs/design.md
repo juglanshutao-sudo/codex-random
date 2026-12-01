@@ -12,4 +12,8 @@
 1. LevelDB BlockBuilder 的格式注释、Add 和 Finish：独立重启条目、尾部偏移表、变长字段。本实验需无值词典和小到可以逐字节核查的固定宽字段。[构建器源码](https://raw.githubusercontent.com/google/leveldb/main/table/block_builder.cc)
 2. LevelDB Block 迭代器 Seek 与 DecodeEntry 展示如何结合二分和顺序还原，以及在读取前检查长度。本实验用无状态点查隔离历史迭代位置影响；与 LevelDB SSTable 不互通。[读取器源码](https://raw.githubusercontent.com/google/leveldb/main/table/block.cc)
 3. Manning 等《信息检索导论》5.2 的词典分块示例解释块首二分、块内线性寻找与指针摊销。对照同时固定块大小，防止把减少指针的收益算成共享前缀收益。[教材第 5 章](https://nlp.stanford.edu/IR-book/pdf/05comp.pdf)
-4. Brisaboa 等对比多种压缩词典与查找方式。这里只检验最简单的相邻差分，结果不外推到语法压缩或完整搜索引擎。[Practical compressed string dictionaries](https://www.sciencedirect.com/science/article/pii/S0306437915001672)
+4. Miguel A. Martínez-Prieto 等在第 6.1 节讨论分桶前缀差分与检索，为本实验的前序工作。这里只检验最简单的相邻差分，结果不外推到语法压缩或完整搜索引擎。[Practical compressed string dictionaries](https://www.sciencedirect.com/science/article/pii/S0306437915001672)
+
+## 外审后实验
+
+V2 用评审提出的热点轨迹重放分层词库：每 64 个词取一个，固定种子 3119，交替执行 2048 次命中与 2048 次近邻落空。V3 用同样的双模式、四间距和两条轨迹，在公开时区标识词库重测。热点模拟调用方集中查询排序后的共同组首。均匀和热点轨迹均为合成，词库的真实来源不会使轨迹成为真实访问日志。预期判断为同一词库上的方向是否反转，以及公共词库相对于分层词的空间节省幅度。两项均属于外审后扩展。

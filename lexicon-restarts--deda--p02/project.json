@@ -9,6 +9,14 @@
   "entry": "lexicon.py",
   "run": "python3 study.py",
   "demo": "python3 lexicon.py build examples/terms.txt demo.lxr --interval 3 && python3 lexicon.py get demo.lxr 望远镜/目镜",
-  "evidence": ["evidence/study.csv", "evidence/v0.txt", "evidence/demo.jsonl", "evidence/tests.txt"],
-  "status": "V1 ready for independent review"
+  "evidence": [
+    "evidence/study.csv",
+    "evidence/v0.txt",
+    "evidence/demo.jsonl",
+    "evidence/tests.txt",
+    "evidence/extended.csv",
+    "evidence/tests-v3.txt",
+    "data/SOURCE.md"
+  ],
+  "status": "V3 ready for independent recheck"
 }

@@ -1,4 +1,8 @@
+from pathlib import Path
 import random
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 import zlib
 from lexicon import build, Lexicon, U32
@@ -20,6 +24,29 @@ class FormatTests(unittest.TestCase):
                 for word in (b'\x00\xff'*9, b'zz', b'\xff'*15):
                     self.assertIsNone(ix.lookup(word)[0])
                 self.assertIsNone(Lexicon(build([], k, mode)).lookup(b'a')[0])
+
+    def test_break_even(self):
+        for shared, expected_delta in [(3, 1), (4, 0), (5, -1)]:
+            keys = [b'a' * shared + end for end in (b'b', b'c')]
+            self.assertEqual(len(build(keys, 2, True)) - len(build(keys, 2, False)),
+                             expected_delta)
+
+    def test_cli_reject_preserves_output(self):
+        cli = Path(__file__).with_name('lexicon.py').resolve()
+        with TemporaryDirectory() as folder:
+            src, out = Path(folder) / 'terms', Path(folder) / 'dict'
+            out.write_bytes(b'previous')
+            for content, k in [(b'abc', '0'), (bytes([255]), '2'), (b'a'*65536, '3')]:
+                src.write_bytes(content)
+                result = subprocess.run([sys.executable, '-B', cli, 'build', src, out,
+                                         '--interval', k], capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn(b'Traceback', result.stderr)
+                self.assertEqual(out.read_bytes(), b'previous')
+            result = subprocess.run([sys.executable, '-B', cli, 'get', out, 'x'],
+                                    capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b'truncated header', result.stderr)
 
     def test_reject_invalid(self):
         for words, k in (([b'a']*2, 1), ([b'b', b'a'], 2), ([b'a'*65536], 1), ([], 0)):
