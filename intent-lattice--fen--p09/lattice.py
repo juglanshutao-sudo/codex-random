@@ -33,14 +33,21 @@ class Context:
     @classmethod
     def read(cls, stream):
         reader = csv.reader(stream, strict=True)
-        header = next(reader, [])
+        def records():
+            try:
+                yield from reader
+            except csv.Error as exc:
+                raise ValueError(f"line {reader.line_num}: {exc}") from exc
+
+        records_with_locations = records()
+        header = next(records_with_locations, [])
         if not header or header[0] != "object":
             raise ValueError("first column must be named object")
         attrs = header[1:]
         if any(not a.strip() for a in attrs) or len(set(attrs)) != len(attrs):
             raise ValueError("attribute names must be nonblank and unique")
         objects, rows, seen = [], [], set()
-        for record in reader:
+        for record in records_with_locations:
             if len(record) != len(header):
                 raise ValueError(f"line {reader.line_num}: expected {len(header)} columns")
             name, *cells = record
