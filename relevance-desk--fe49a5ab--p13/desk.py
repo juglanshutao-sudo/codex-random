@@ -1,5 +1,7 @@
 """Open an offline research desk, judge records, and replay the resulting rankings."""
 import argparse
+import re
+import unicodedata
 import csv
 from datetime import datetime, timezone
 import json
@@ -116,11 +118,25 @@ def record(db, doc, label, note):
 
 def excerpt(text, impacts):
     """Place a bounded window of source around the strongest contributing word."""
-    import re
-    hits = [(impacts.get(title_key(match.group()), 0), -match.start())
-            for match in re.finditer(r"[^\W_]+", text)]
-    start = min(max(0, len(text) - 180), max(0, -max(hits, default=(0, 0))[1] - 65))
-    return text[start:start + 180]
+    normalized = unicodedata.normalize("NFKC", text)
+    folded = normalized.casefold()
+    best_weight = 0
+    best_offset = 0
+    for match in re.finditer(r"[^\W_]+", folded):
+        weight = impacts.get(match.group(), 0)
+        if weight > best_weight:
+            best_weight, best_offset = weight, match.start()
+    # Case folding may expand one source character into multiple code points.
+    # Locate the corresponding character in the readable NFKC display string.
+    folded_offset = 0
+    anchor = 0
+    for index, char in enumerate(normalized):
+        folded_offset += len(char.casefold())
+        if folded_offset > best_offset:
+            anchor = index
+            break
+    start = min(max(0, len(normalized)-180), max(0, anchor-65))
+    return normalized[start:start+180]
 
 
 def search(db, revision, include_reviewed, limit):
@@ -141,7 +157,7 @@ def search(db, revision, include_reviewed, limit):
         full = row["title"] + "\n" + row["text"]
         results.append({"rank": pos, "initial_rank": before[doc], "gain": before[doc] - pos,
                         "id": doc, "title": row["title"], "source": row["source"],
-                        "label": labels.get(doc), "score": score, "excerpt": excerpt(full, impacts),
+                        "label": labels.get(doc), "score": score, "excerpt": excerpt(full, impacts), "excerpt_form": "NFKC",
                         "contributions": dict(sorted(impacts.items(), key=lambda item: (-item[1], item[0])))})
     return {"query": meta["query"], "revision": revision, "eligible": len(eligible),
             "empty_query_vector": not bool(trained), "results": results}
