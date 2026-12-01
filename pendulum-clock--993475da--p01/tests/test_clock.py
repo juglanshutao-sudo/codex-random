@@ -37,6 +37,16 @@ class PendulumTests(unittest.TestCase):
         self.assertLess(np.max(np.abs(tr.q - ref.y[0])), 1e-6)
         self.assertLess(np.max(np.abs(tr.p - ref.y[1])), 1e-6)
 
+    def test_relative_energy_matches_small_angle_limit_at_subnormal_energy(self):
+        for name in clock.METHODS:
+            measured = []
+            for angle in (1e-8, 4e-162):
+                tr = clock.integrate(name, angle, 8, 256)
+                metrics, _ = clock.diagnose(tr, angle, 8)
+                measured.append(metrics["max_rel_energy_error"])
+            with self.subTest(method=name):
+                self.assertAlmostEqual(*measured, places=12)
+
     def test_mean_clips_linear_data_at_both_edges(self):
         t = np.array([0, 2, 4, 7.0])
         self.assertAlmostEqual(clock.window_mean(t, 2*t - 3, 1.5, 5), 3.5)

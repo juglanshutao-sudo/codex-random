@@ -108,7 +108,14 @@ def window_mean(t, values, left, right):
 
 def diagnose(tr, amplitude, periods):
     ref = period(amplitude)
-    error = energy(tr.q, tr.p) / energy(tr.q[0], tr.p[0]) - 1
+    initial_energy = energy(tr.q[0], tr.p[0])
+    if initial_energy < np.finfo(float).tiny:
+        # Normalize the two terms before squaring at subnormal energy.
+        # hypot also supports releasing the same orbit from a moving phase.
+        scale = math.hypot(tr.p[0], 2 * math.sin(tr.q[0] / 2))
+        error = (tr.p / scale)**2 + (2 * np.sin(tr.q / 2) / scale)**2 - 1
+    else:
+        error = energy(tr.q, tr.p) / initial_energy - 1
     window = min(5, periods / 2) * ref
     early = window_mean(tr.t, error, 0.0, window)
     late = window_mean(tr.t, error, tr.t[-1] - window, tr.t[-1])
