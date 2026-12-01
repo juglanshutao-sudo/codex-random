@@ -126,6 +126,24 @@ class FieldbookCLI(unittest.TestCase):
                 self.assertIn(expected, self.run_custom("P1,P2,90,100\n",
                               {**base, **override}, code=2).stderr)
 
+    def test_summary_type_changes_are_detected(self):
+        self.run_example("willis")
+        original = self.summary()
+        for field, val in [("zero_misclosure", 0), ("leg_count", 3.0)]:
+            (self.report / "summary.json").write_text(json.dumps({**original, field: val}))
+            self.assertIn("summary.json", self.cli("verify", self.report, code=2).stderr)
+
+    def test_revision_comparison(self):
+        revised = self.work / "corrected.csv"
+        revised.write_text((EXAMPLES / "loop.csv").read_text().replace(",99", ",100"))
+        result = self.cli("compare", EXAMPLES / "loop-control.json", EXAMPLES / "loop.csv", revised)
+        diff = json.loads(result.stdout)
+        self.assertEqual(diff["before"]["raw_quality"], "FAIL")
+        self.assertEqual(diff["after"]["raw_quality"], "PASS")
+        self.assertEqual(diff["after"]["linear_misclosure"], "0")
+        self.assertEqual([r["to"] for r in diff["stations"] if r["changed_observation"]], ["P4"])
+        self.assertEqual(diff["stations"][-1]["adjusted_shift"], {"east": "0", "north": "0"})
+
     def test_existing_output_preserved(self):
         self.report.mkdir()
         (self.report / "marker").write_text("keep")

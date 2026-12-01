@@ -62,3 +62,9 @@ python3 tests/v0_probe.py
 python3 -m unittest discover -s tests -v
 python3 traverse.py verify demo/willis-report
 ```
+
+## 比较复测前后的站点
+
+`python3 traverse.py compare examples/loop-control.json examples/loop.csv examples/loop-revised.csv` 从同一控制文件重算两版各边，输出原始闭合向量、质量判定和每站调整前后的坐标位移。示例把第三边由 99 m 改为 100 m，闭合差从 1 m 降为零。报告保留原始距离和方位，并区分观测改变与其他站因重新分摊误差产生的位移。不同路线或站序会被拒绝。复测示例由手算四边形构造；不能仅由一个闭合向量断定哪一条现场观测出错。[两版完整逐站对照](demo/revision.json)
+
+V2 修正了读回检验对 JSON 类型的判别。被改为数字 0 的布尔字段和被改为浮点数的整数现在会返回退出码 2。V3 将单次野外观测工作底稿扩展为上述复测比较，示例保留了原始失败与修改后结果。[十项命令行测试](docs/v2-v3-tests.txt)

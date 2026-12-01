@@ -284,9 +284,33 @@ def verify(folder):
         for field in FIELDS:
             if expected[field] != actual[field]:
                 raise BookError(f"legs.csv 第 {line} 行 {field} 不一致，应为 {expected[field]}")
-    if load_json(folder / "summary.json") != summary:
+    # Python equates False with 0 and int with equal-valued float. The export
+    # has a typed JSON contract, so compare sorted serializations.
+    saved_summary = json.dumps(load_json(folder / "summary.json"), sort_keys=True, allow_nan=False)
+    if saved_summary != json.dumps(summary, sort_keys=True, allow_nan=False):
         raise BookError("summary.json 与观测重算结果不一致")
     return summary
+
+
+def compare(control, original, revised):
+    _, old_rows, old = build(control, original)
+    _, new_rows, new = build(control, revised)
+    if [(r["from"], r["to"]) for r in old_rows] != [(r["from"], r["to"]) for r in new_rows]:
+        raise BookError("比较版本必须沿用相同测站及顺序")
+    changes = []
+    for a, b in zip(old_rows, new_rows):
+        def delta(field):
+            return Decimal(b[field]) - Decimal(a[field])
+        changes.append({
+            "from": a["from"], "to": a["to"],
+            "changed_observation": bool(delta("azimuth_deg") or delta("distance")),
+            "before_observation": [a["azimuth"], a["distance"]],
+            "after_observation": [b["azimuth"], b["distance"]],
+            "raw_shift": point(delta("raw_E"), delta("raw_N")),
+            "adjusted_shift": point(delta("adjusted_E"), delta("adjusted_N")),
+        })
+    return {"format": "traverse-revision/1", "unit": old["unit"],
+            "before": old, "after": new, "stations": changes}
 
 
 def describe(book):
@@ -319,10 +343,17 @@ def main(argv=None):
     run.add_argument("--out", type=Path, required=True, help="新建的报告目录")
     check = commands.add_parser("verify", help="读回已导出的底稿，重算表格和摘要")
     check.add_argument("folder", type=Path)
+    diff = commands.add_parser("compare", help="在同一控制点系下比较两版观测与逐站位移")
+    for name in ("control", "original", "revised"):
+        diff.add_argument(name, type=Path)
     args = parser.parse_args(argv)
     try:
         with localcontext() as ctx:
             ctx.prec = 50
+            if args.command == "compare":
+                result = compare(args.control, args.original, args.revised)
+                print(json.dumps(result, indent=2, ensure_ascii=False))
+                return 0
             if args.command == "adjust":
                 control, rows, summary = build(args.control, args.observations)
                 export(args.out, control, rows, summary)
