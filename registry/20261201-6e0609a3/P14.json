@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P14",
+  "slot": "P14",
+  "name": "Footfall Press",
+  "category": "D",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-6e0609a3/P14/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 334,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "诗作者约束韵脚与重音生成可复演诗页",
+  "main_user_action": "选择词库、格律和种子并导出诗集",
+  "core_mechanism": "有限语法按剩余韵律状态计数或加权，按可完成分支抽样",
+  "inputs_outputs": "词典、规则、种子 → 诗行及推导",
+  "distinct_from_related_projects": [
+    "环形双向诗依字符重合，本作在加权语法上满足重音/尾韵"
+  ],
+  "project_path": "footfall-press--6e0609a3--p14",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "无解诊断、抽样权重偏差",
+  "validation": "小文法枚举与韵律验证"
+}

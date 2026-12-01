@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P13",
+  "slot": "P13",
+  "name": "Partner Witness",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-6e0609a3/P13/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 333,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "研究者鉴别哪些组合能在任一稳定分配中真正出现",
+  "main_user_action": "输入偏好并逐对强制指定伴侣，索取稳定性或不可行证据",
+  "core_mechanism": "移除指定对后由两端诱发双边截断、解剩余实例、回填并核验阻挡对，输出完整可行伴侣图",
+  "inputs_outputs": "平衡严格完整偏好表 → 每条边的见证匹配或拒绝理由",
+  "distinct_from_related_projects": [
+    "seq318 给两个极值及现成匹配的阻挡对，本作决定内部伴侣边可实现性并构造证书"
+  ],
+  "project_path": "partner-witness--6e0609a3--p13",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "极值之间存在不可行伴侣、截断后非完备匹配",
+  "validation": "全排列对照每条边且验证每个见证"
+}

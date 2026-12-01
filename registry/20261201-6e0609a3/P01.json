@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P01",
+  "slot": "P01",
+  "name": "Gap Atlas",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-6e0609a3/P01/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 321,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "时序分析者比较间断观测的重建误差",
+  "main_user_action": "按种子生成非均匀采样，移除等数独立或成簇观测并回看误差",
+  "core_mechanism": "PCHIP 与分段线性插值在成对可见数据上重建留出真值",
+  "inputs_outputs": "时间、信号、缺失掩码 → 分层误差和区间",
+  "distinct_from_related_projects": [
+    "脉冲频谱项目估计周期，本作重建缺失值"
+  ],
+  "project_path": "gap-atlas--6e0609a3--p01",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "留出泄漏、匹配缺失规模",
+  "validation": "解析直线与跨信号族留出"
+}

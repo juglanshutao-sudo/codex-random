@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P05",
+  "slot": "P05",
+  "name": "Keybed Map",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-6e0609a3/P05/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 325,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "采样乐器作者检查 SFZ 映射的漏音与叠层",
+  "main_user_action": "载入乐器并找出按键/力度下触发的采样区",
+  "core_mechanism": "显式支持的 SFZ 组与区继承及闭区间覆盖，输出未覆盖、重叠和条件诊断",
+  "inputs_outputs": "SFZ → 音域力度覆盖表、触发区域与来源行",
+  "distinct_from_related_projects": [
+    "MIDI 打孔改编和演奏时值不读取采样器映射"
+  ],
+  "project_path": "keybed-map--6e0609a3--p05",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "继承作用域、区分合法叠层与歧义",
+  "validation": "公开样例、边界音符和逐点对照"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P02",
+  "slot": "P02",
+  "name": "Gini Lens",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-6e0609a3/P02/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 322,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "分布统计研究者核查不平等指数的小样本偏差",
+  "main_user_action": "用已知总体比较三种估计量的偏差和均方根误差",
+  "core_mechanism": "配对模拟经验 Gini、有限样本缩放与留一法偏差校正，扫尾厚度与零膨胀",
+  "inputs_outputs": "样本规模、分布、种子 → 误差矩阵和反例",
+  "distinct_from_related_projects": [
+    "集中度度量按两两绝对差构造，与极值序统计和分层抽均值不同"
+  ],
+  "project_path": "gini-lens--6e0609a3--p02",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "重尾样本罕见大值、全零退化",
+  "validation": "解析总体 Gini 与小样本枚举"
+}

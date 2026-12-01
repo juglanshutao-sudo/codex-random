@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P09",
+  "slot": "P09",
+  "name": "Halfturn Courier",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-6e0609a3/P09/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 329,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "解谜玩家探索翻面后的非定向路径",
+  "main_user_action": "穿越扭接边翻转朝向，访问有向标记再抵达出口",
+  "core_mechanism": "莫比乌斯格带将位置与手性联动，门约束需要带方向状态搜索",
+  "inputs_outputs": "关卡、方向输入 → 解路、步数、重玩",
+  "distinct_from_related_projects": [
+    "不同于普通道岔，接缝改变手性与后续通行"
+  ],
+  "project_path": "halfturn-courier--6e0609a3--p09",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "拓扑可读性、反面路线可解",
+  "validation": "BFS 见证与浏览器试玩"
+}

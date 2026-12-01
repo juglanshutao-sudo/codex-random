@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P04",
+  "slot": "P04",
+  "name": "Block Season",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-6e0609a3/P04/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 324,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "统计研究者检查均值置信区间覆盖率",
+  "main_user_action": "调整自相关与块长并核对区间覆盖",
+  "core_mechanism": "平稳 AR(1) 的 IID、自助非重叠块与移动块估计，解析方差校准",
+  "inputs_outputs": "相关参数、种子 → 覆盖率、跨度、不确定性",
+  "distinct_from_related_projects": [
+    "与按阶层抽样不同，测时间依赖导致的区间错误"
+  ],
+  "project_path": "block-season--6e0609a3--p04",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "条件均值偏移、有限样本方差",
+  "validation": "解析方差、多条件反例"
+}

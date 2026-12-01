@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P11",
+  "slot": "P11",
+  "name": "Kerf Tree",
+  "category": "D",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-6e0609a3/P11/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 331,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "版材加工者从零件清单设计可执行直切计划",
+  "main_user_action": "调整允许旋转与锯缝并检查切割次序",
+  "core_mechanism": "有锯缝的递归断头切割、输出可独立复核的二叉裁切树与余料",
+  "inputs_outputs": "板材及零件 → 切割序列、尺寸和图样",
+  "distinct_from_related_projects": [
+    "普通装箱只给位置，本项目要求每刀贯穿当前矩形并扣除锯缝"
+  ],
+  "project_path": "kerf-tree--6e0609a3--p11",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "锯缝与余量、搜索规模",
+  "validation": "小实例穷举和每刀面积守恒"
+}

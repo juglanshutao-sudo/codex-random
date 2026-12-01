@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P12",
+  "slot": "P12",
+  "name": "Lantern Gores",
+  "category": "D",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-6e0609a3/P12/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 332,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "纸艺作者制作可拼接球形灯罩样板",
+  "main_user_action": "设置球径、瓣数和粘接余量得到等大分片",
+  "core_mechanism": "按球面纬线保宽的展开分瓣，外扩胶边与配准刻痕，分页印版",
+  "inputs_outputs": "几何参数 → 可打印等大样板、核尺与变形报告",
+  "distinct_from_related_projects": [
+    "现有旋转动画盘/柱面反射图均不生成球面拼接瓣片"
+  ],
+  "project_path": "lantern-gores--6e0609a3--p12",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "极点尖端接缝、跨页缩放和接合",
+  "validation": "解析周长、量尺与实际导出分页"
+}

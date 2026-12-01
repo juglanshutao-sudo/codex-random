@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P07",
+  "slot": "P07",
+  "name": "Ogg Stitch",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-6e0609a3/P07/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 327,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "音频归档者定位 Ogg 逻辑流中损坏的分页与包",
+  "main_user_action": "逐流重组数据包并追溯起止页",
+  "core_mechanism": "按序列号、分段表和 continuation 状态重建包，核验页 CRC 与序号",
+  "inputs_outputs": "Ogg 容器 → 分页诊断、包索引与原始包提取",
+  "distinct_from_related_projects": [
+    "RIFF cue 与 MIDI 持音项目不处理 Ogg 分页和逻辑多流"
+  ],
+  "project_path": "ogg-stitch--6e0609a3--p07",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "跨页包、流复用和结尾零段",
+  "validation": "标准编码器与合成多流/破损样例"
+}

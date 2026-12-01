@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P08",
+  "slot": "P08",
+  "name": "Traverse Book",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-6e0609a3/P08/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 328,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "测量学习者与现场资料整理者复算闭合导线",
+  "main_user_action": "录入水平距离及方位并追溯每条边的改正",
+  "core_mechanism": "Bowditch 按边长分摊坐标闭合差，重建站点和闭合报告",
+  "inputs_outputs": "边表 → 改正量、坐标、精度和导出",
+  "distinct_from_related_projects": [
+    "回声测绘反演墙面，本作使用平面测量闭合差"
+  ],
+  "project_path": "traverse-book--6e0609a3--p08",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "方向象限及单位、劣质闭合显性提示",
+  "validation": "已知矩形与不闭合示例、交叉复算"
+}

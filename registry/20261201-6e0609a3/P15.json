@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P15",
+  "slot": "P15",
+  "name": "Bucket Join",
+  "category": "G",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-6e0609a3/P15/1",
+  "transaction_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "attempt_id": "7786b3e8-b352-484a-be00-c587ef5c6450",
+  "claim_sequence": 335,
+  "based_on_coordination_commit": "c3bb378fa6b6e7a8c90cda60891ea7b24930fe57",
+  "purpose": "数据库工程学习者检查偏斜键对磁盘连接的影响",
+  "main_user_action": "用小内存连接两份关系并复查重复键的全部匹配",
+  "core_mechanism": "Grace 分桶散列连接，极端热点组通过有界磁盘重放",
+  "inputs_outputs": "两份关系、缓冲额度 → 配对行、溢写指标",
+  "distinct_from_related_projects": [
+    "现有外排序输出有序流，本作散列分区与等键笛卡儿乘积"
+  ],
+  "project_path": "bucket-join--6e0609a3--p15",
+  "work_branch": "batch/20261201-6e0609a3",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:13:41.572522+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "项目负责人核心验证",
+  "risks": "热点无法再分区、笛卡儿积及临时资源",
+  "validation": "SQLite 等值连接基准、压力及临时文件清理"
+}
