@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-13021313-P12",
+  "batch_id": "20261201-13021313",
+  "title": "会合轨迹机 · RendezTrace",
+  "category": "G",
+  "purpose": "Let learners test small communicating protocols and replay how a waiting partner choice changes their outcome.",
+  "core_mechanism": "Breadth-first exploration of atomic named-channel rendezvous with independent witness replay.",
+  "status": "V1",
+  "version": "1.0",
+  "keywords": ["concurrency", "rendezvous", "state graph", "deadlock", "witness replay"],
+  "directory": "rendeztrace--13021313--p12",
+  "run": "rendeztrace.py",
+  "demo": "examples/dispatch.rv"
+}

@@ -1,10 +1,13 @@
 """Independent strain controls, analytic predictions, and equilibrium checks."""
 import json
 import unittest
-from pathlib import Path
+from fractions import Fraction as Q
+import subprocess
+import sys
 
 import numpy as np
-from beam import ROOT, local_matrices, solve_case, sweep
+from beam import ROOT, RULES, local_matrices, solve_case, sweep
+from grade import SLENDERNESS, cases, rational_compliance
 
 CONFIG = json.loads((ROOT / "inputs/sweep.json").read_text())
 
@@ -34,6 +37,40 @@ class Verification(unittest.TestCase):
             if row["rule"] == "full":
                 key = (row["slenderness"] / row["elements"])
                 self.assertAlmostEqual(row["ratio"], equal_aspects.setdefault(key, row["ratio"]), delta=1e-7)
+
+    def test_delft_condensed_tip(self):
+        for aspect in (1, 10, 100, 1000):
+            bending = 1 / (12 * aspect**3)
+            shear = (5/6) / (2.6 * aspect)
+            for rule in RULES:
+                rigidity = bending + shear/12 if rule == "full" else bending
+                expected = 1/shear + 1/(4*rigidity)
+                measured = solve_case(CONFIG, aspect, 1, rule)["compliance"]
+                self.assertLess(abs(measured/expected-1), 1e-7)
+
+    def test_rational_uniform_oracle(self):
+        for row in sweep(CONFIG):
+            n, s = row["elements"], row["slenderness"]
+            exact = rational_compliance([Q(1,n)]*n, Q(1,12*s**3),
+                                        Q(5,6)/(2*(1+Q(3,10))*s), row["rule"])
+            self.assertLess(abs(row["compliance"]/float(exact)-1), 1e-7)
+
+    def test_custom_conditioning_guard(self):
+        for aspect in ("1e6", "1e8"):
+            run = subprocess.run([sys.executable, "-B", str(ROOT/"beam.py"),
+                                  "--case", aspect, "32"], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn("numerically unreliable", run.stderr)
+            self.assertEqual(run.stdout, "")
+
+    def test_graded_reversal(self):
+        rows = list(cases())
+        self.assertLess(max(r["oracle_error"] for r in rows), 1e-7)
+        ratios = {(r["aspect"], r["mesh"], r["rule"]):r["continuum_ratio"] for r in rows}
+        for aspect in SLENDERNESS:
+            self.assertLess(abs(ratios[aspect,"fine_tip","midpoint"] -
+                                ratios[aspect,"fine_clamp","midpoint"]), 1e-7)
+            self.assertGreater(ratios[aspect,"fine_clamp","full"], ratios[aspect,"fine_tip","full"])
 
     def test_boundaries(self):
         for s, n, rule in [(0, 1, "full"), (float("nan"), 1, "full"), (10, 0, "full"), (10, 1, "bad")]:
