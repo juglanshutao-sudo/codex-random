@@ -1,0 +1,332 @@
+[
+  {
+    "level": 1,
+    "enumerated": 216,
+    "results": {
+      "NNN": {
+        "minimum": 0,
+        "witness": [
+          -1,
+          -1,
+          -1
+        ],
+        "paths": 111
+      },
+      "NNY": {
+        "minimum": 1,
+        "witness": [
+          -1,
+          -1,
+          4
+        ],
+        "paths": 57
+      },
+      "NYN": {
+        "minimum": 2,
+        "witness": [
+          -1,
+          4,
+          3
+        ],
+        "paths": 2
+      },
+      "NYY": {
+        "minimum": 1,
+        "witness": [
+          -1,
+          4,
+          -1
+        ],
+        "paths": 10
+      },
+      "YNN": {
+        "minimum": 2,
+        "witness": [
+          4,
+          4,
+          -1
+        ],
+        "paths": 5
+      },
+      "YNY": {
+        "minimum": 3,
+        "witness": [
+          4,
+          4,
+          4
+        ],
+        "paths": 1
+      },
+      "YYN": {
+        "minimum": 2,
+        "witness": [
+          4,
+          -1,
+          3
+        ],
+        "paths": 6
+      },
+      "YYY": {
+        "minimum": 1,
+        "witness": [
+          4,
+          -1,
+          -1
+        ],
+        "paths": 24
+      }
+    },
+    "memory_witness": {
+      "stage": 3,
+      "seats": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "a": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "b": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "level": 2,
+    "enumerated": 216,
+    "results": {
+      "NNN": {
+        "minimum": 0,
+        "witness": [
+          -1,
+          -1,
+          -1
+        ],
+        "paths": 94
+      },
+      "NNY": {
+        "minimum": 2,
+        "witness": [
+          -1,
+          1,
+          4
+        ],
+        "paths": 14
+      },
+      "NYN": {
+        "minimum": 2,
+        "witness": [
+          -1,
+          0,
+          0
+        ],
+        "paths": 14
+      },
+      "NYY": {
+        "minimum": 1,
+        "witness": [
+          -1,
+          0,
+          -1
+        ],
+        "paths": 22
+      },
+      "YYN": {
+        "minimum": 2,
+        "witness": [
+          0,
+          -1,
+          0
+        ],
+        "paths": 24
+      },
+      "YYY": {
+        "minimum": 1,
+        "witness": [
+          0,
+          -1,
+          -1
+        ],
+        "paths": 48
+      }
+    },
+    "memory_witness": {
+      "stage": 3,
+      "seats": [
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      "a": [
+        [
+          -1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          0
+        ]
+      ],
+      "b": [
+        [
+          1,
+          1,
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          0,
+          -1
+        ]
+      ]
+    }
+  },
+  {
+    "level": 3,
+    "enumerated": 216,
+    "results": {
+      "NNN": {
+        "minimum": 1,
+        "witness": [
+          1,
+          -1,
+          -1
+        ],
+        "paths": 41
+      },
+      "NNY": {
+        "minimum": 2,
+        "witness": [
+          2,
+          -1,
+          1
+        ],
+        "paths": 7
+      },
+      "NYN": {
+        "minimum": 3,
+        "witness": [
+          1,
+          1,
+          1
+        ],
+        "paths": 8
+      },
+      "NYY": {
+        "minimum": 2,
+        "witness": [
+          1,
+          1,
+          -1
+        ],
+        "paths": 16
+      },
+      "YNN": {
+        "minimum": 1,
+        "witness": [
+          -1,
+          1,
+          -1
+        ],
+        "paths": 17
+      },
+      "YNY": {
+        "minimum": 1,
+        "witness": [
+          -1,
+          0,
+          -1
+        ],
+        "paths": 13
+      },
+      "YYN": {
+        "minimum": 1,
+        "witness": [
+          -1,
+          -1,
+          1
+        ],
+        "paths": 32
+      },
+      "YYY": {
+        "minimum": 0,
+        "witness": [
+          -1,
+          -1,
+          -1
+        ],
+        "paths": 82
+      }
+    },
+    "memory_witness": {
+      "stage": 3,
+      "seats": [
+        0,
+        3,
+        4,
+        2,
+        1
+      ],
+      "a": [
+        [
+          1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          0
+        ]
+      ],
+      "b": [
+        [
+          -1,
+          1,
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          0,
+          -1
+        ]
+      ]
+    }
+  }
+]
