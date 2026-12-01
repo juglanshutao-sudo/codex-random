@@ -23,9 +23,24 @@ The input is UTF-8, one complete group per line, with A/B/C/D in transmission or
 
 Each PI has its own active epoch. An A/B flag change or 2A/2B width change closes it. A repeated address never discards earlier evidence. A missing address shows `·`, competing bytes show `×`, and unsupported controls show `�`. An unambiguous CR plus a fully covered prefix, or all 16 addresses at full width, permits export. Capacity-complete copy trims trailing space padding; the proof retains its exact bytes. Short messages without CR remain partial. A group stream with a lost flag transition and disjoint segment addresses can look coherent: compare observations with the transmitter log before editorial selection.
 
+## When the station leaves its flag unchanged
+
+A conflicting address alone cannot tell you which spelling the station intended. When your editorial evidence places a new message at a particular group, supply its PI, the physical line, and your reason. In the constructed shift exercise, model a fresh start at line 10:
+
+```sh
+python -B desk.py list examples/shift.hex --split 'A501@10=Exercise: begin the second spelling at its first observation'
+python -B desk.py replay examples/shift.hex --pi A501 --split 'A501@10=Exercise: begin the second spelling at its first observation'
+python -B desk.py export examples/shift.hex A501.3 -o revised-edition.json --split 'A501@10=Exercise: begin the second spelling at its first observation'
+python -B desk.py verify examples/shift.hex revised-edition.json
+```
+
+With this interpretation the earlier `OPEN` loses its claim to the following CR and remains partial. `OVEN` has its own bytes on line 10 and CR on line 11. The capture stays byte-for-byte identical. A split restarts just the specified PI, so later epoch IDs for that PI change. Use the same split options when inspecting and exporting. The verifier reads these decisions from the edition itself. Anchors must be existing 2A/2B groups of the specified PI strictly inside an epoch. Multiple anchors are allowed; two decisions at the same line are rejected. A replay cursor only considers anchors through its current line.
+
+[Revised example edition](examples/revised-edition.json) · [Before and after, with source ledger](evidence/v3.txt)
+
 ## Editions
 
-`export` requires explicit message IDs in publication order. Every selected epoch must be ready at the end of the capture. The new JSON file contains the UTF-8 copy, every character witness including CR or padding, and SHA-256 of the exact capture bytes. Existing files are preserved. `verify` reopens the edition and reconstructs its selected IDs against the original input. It checks consistency, not authorship. Keep both files.
+`export` requires explicit message IDs in publication order. Every selected epoch must be ready at the end of the capture. The new JSON file contains the UTF-8 copy, every character witness including CR or padding, and SHA-256 of the exact capture bytes. Existing files are preserved. `verify` reopens the edition and reconstructs its selected IDs against the original input. It checks consistency against the recorded editorial interpretation. The format has no author signature, and an editorial reason remains a human assertion. Keep both files. Editions without a manual boundary retain the original edition-1 format.
 
 ## Reproduce
 

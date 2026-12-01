@@ -92,3 +92,44 @@ class Workflow(unittest.TestCase):
             result=self.invoke("export",ROOT/"examples/shift.hex","A501.1","A501.2","-o",export)
             self.assertNotEqual(result.returncode,0)
             self.assertFalse(export.exists())
+
+class EditorialBoundaries(unittest.TestCase):
+    def invoke(self,*args):
+        return Workflow().invoke(*args)
+
+    def test_split_releases_only_supported_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            capture = ROOT/"examples/shift.hex"
+            proof = Path(tmp)/"proof.json"
+            flags = ["--split","A501@10=Transmitter log lists OVEN at this group"]
+            listed = self.invoke("list",capture,*flags)
+            self.assertEqual(listed.returncode,0,listed.stderr)
+            self.assertRegex(listed.stdout,r"A501\.2[^\n]+partial")
+            self.assertRegex(listed.stdout,r"A501\.3[^\n]+ready[^\n]+OVEN")
+            wrote = self.invoke("export",capture,"A501.3","-o",proof,*flags)
+            self.assertEqual(wrote.returncode,0,wrote.stderr)
+            doc=json.loads(proof.read_text())
+            self.assertEqual(doc["format"],"rds-typesetter/edition-2")
+            self.assertEqual(doc["splits"],[{"pi":"A501","line":10,"reason":"Transmitter log lists OVEN at this group"}])
+            self.assertEqual(doc["messages"][0]["text"],"OVEN")
+            self.assertEqual(doc["messages"][0]["cells"][1]["choices"],[{"hex":"56","lines":[10]}])
+            self.assertEqual(self.invoke("verify",capture,proof).returncode,0)
+            doc["splits"][0]["line"] = 11
+            proof.write_text(json.dumps(doc))
+            self.assertNotEqual(self.invoke("verify",capture,proof).returncode,0)
+
+    def test_anchors_are_checked(self):
+        for flag in ["BBBB@10=test","A501@4=test","A501@5=test","A501@9=test","A501@99=test",
+                     "A501@10=","B702@4=test","B702@7=bad\nreason"]:
+            with self.subTest(flag=flag):
+                result=self.invoke("list",ROOT/"examples/shift.hex","--split",flag)
+                self.assertNotEqual(result.returncode,0)
+        duplicate=self.invoke("list",ROOT/"examples/shift.hex","--split","A501@10=one","--split","A501@10=two")
+        self.assertNotEqual(duplicate.returncode,0)
+
+    def test_replay_marks_manual_boundary(self):
+        replay=self.invoke("replay",ROOT/"examples/shift.hex","--split","A501@10=operator note")
+        self.assertIn("operator note",replay.stdout)
+        old=self.invoke("list",ROOT/"examples/shift.hex","--at","6","--split","A501@10=later")
+        self.assertEqual(old.returncode,0,old.stderr)
+        self.assertNotIn("A501.3",old.stdout)

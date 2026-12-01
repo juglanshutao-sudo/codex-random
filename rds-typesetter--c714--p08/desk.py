@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 
-from rds import capture
+from rds import EditorialSplit, capture
 
 def quoted(value):
     return json.dumps(value, ensure_ascii=False)
@@ -26,7 +26,10 @@ def build_edition(cap, ids):
             raise ValueError(f"{row['id']} is {row['status']}; inspect its evidence with show")
         seen.add(row["id"])
         messages.append(row)
-    return {"format":"rds-typesetter/edition-1", "capture_sha256":cap.digest, "messages":messages}
+    doc = {"format":"rds-typesetter/edition-1", "capture_sha256":cap.digest, "messages":messages}
+    if cap.splits:
+        doc.update(format="rds-typesetter/edition-2", splits=cap.splits)
+    return doc
 
 def save_new(path, contents):
     # Publish only a completely written file; never overwrite an earlier edition.
@@ -48,6 +51,9 @@ def parser():
                        ("verify","reopen an edition against the original capture")):
         q = commands.add_parser(name, help=desc)
         q.add_argument("capture", type=Path, help="UTF-8 hex capture")
+        if name != "verify":
+            q.add_argument("--split", action="append", default=[], metavar="PI@LINE=REASON",
+                           help="start an editorial epoch at this observed group (repeatable)")
         if name in ("list","replay","show"):
             q.add_argument("--at", type=int, metavar="LINE", help="stop after this physical input line")
         if name in ("list","replay"):
@@ -79,6 +85,8 @@ def ledger(cap, pi):
             continue
         if "id" in ev:
             detail = f"{ev['id']:<11} {ev['address']:X}  {ev['payload']}"
+            if "split_reason" in ev:
+                detail += "  editorial split: " + quoted(ev["split_reason"])
             if "note" in ev:
                 detail += "  " + ev["note"]
         else:
@@ -101,10 +109,20 @@ def show(row):
         print(f"{cell['offset']:>4}   {cell['address']:X}  {cell['wire']:<5} "
               f"{quoted(cell['display']):<7} {witnesses or 'missing'}")
 
-def verify(cap, path):
+def verify(raw, path):
     doc = json.loads(path.read_text(encoding="utf8"))
-    if not isinstance(doc,dict) or doc.get("format") != "rds-typesetter/edition-1":
+    if not isinstance(doc,dict) or doc.get("format") not in ("rds-typesetter/edition-1","rds-typesetter/edition-2"):
         raise ValueError("unknown edition format")
+    splits = []
+    if doc["format"] == "rds-typesetter/edition-2":
+        records = doc.get("splits")
+        if not isinstance(records, list) or not records:
+            raise ValueError("edition requires a list of editorial splits")
+        for record in records:
+            if not isinstance(record, dict) or set(record) != {"pi","line","reason"}:
+                raise ValueError("invalid editorial split")
+            splits.append(EditorialSplit(**record))
+    cap = capture(raw, splits=splits)
     if doc.get("capture_sha256") != cap.digest:
         raise ValueError("source capture SHA-256 differs")
     rows = doc.get("messages")
@@ -119,7 +137,12 @@ def verify(cap, path):
 def main():
     a = parser().parse_args()
     try:
-        cap = capture(a.capture.read_bytes(),getattr(a,"at",None))
+        raw = a.capture.read_bytes()
+        if a.cmd == "verify":
+            verify(raw, a.edition)
+            return 0
+        splits = [EditorialSplit.from_argument(spec) for spec in a.split]
+        cap = capture(raw, getattr(a,"at",None), splits)
         pi = getattr(a,"pi",None)
         if pi is not None:
             if len(pi) != 4 or any(c not in "0123456789abcdefABCDEF" for c in pi):
@@ -139,8 +162,6 @@ def main():
             edition = build_edition(cap,a.messages)
             save_new(a.output,encode(edition))
             print(f"Saved {len(edition['messages'])} selected message(s) to {a.output}")
-        else:
-            verify(cap,a.edition)
     except (OSError,ValueError) as error:
         print(f"desk: {error}",file=sys.stderr)
         return 2
