@@ -1,0 +1,64 @@
+test_absolute_black_and_white (test_plate.PlateTests.test_absolute_black_and_white) ... ok
+test_darkness_curve_changes_ink (test_plate.PlateTests.test_darkness_curve_changes_ink) ... ok
+test_every_direction_and_physical_nib_inside_fitted_bounds (test_plate.PlateTests.test_every_direction_and_physical_nib_inside_fitted_bounds) ... ok
+test_gray_layer_order (test_plate.PlateTests.test_gray_layer_order) ... ok
+test_high_depth_netpbm_preserves_gray_in_export (test_plate.PlateTests.test_high_depth_netpbm_preserves_gray_in_export) ... 
+  test_high_depth_netpbm_preserves_gray_in_export (test_plate.PlateTests.test_high_depth_netpbm_preserves_gray_in_export) (maximum=1023) ... FAIL
+  test_high_depth_netpbm_preserves_gray_in_export (test_plate.PlateTests.test_high_depth_netpbm_preserves_gray_in_export) (maximum=65535) ... FAIL
+test_init_edit_render_reopen_and_repeat_from_external_directory (test_plate.PlateTests.test_init_edit_render_reopen_and_repeat_from_external_directory) ... ok
+test_invalid_settings_and_missing_image (test_plate.PlateTests.test_invalid_settings_and_missing_image) ... ok
+test_rgb_alpha_and_16bit_input (test_plate.PlateTests.test_rgb_alpha_and_16bit_input) ... ok
+test_white_slit_preserved_and_uniform_black_spans_whole_row (test_plate.PlateTests.test_white_slit_preserved_and_uniform_black_spans_whole_row) ... ok
+test_xml_invalid_title_preserves_prior_vector (test_plate.PlateTests.test_xml_invalid_title_preserves_prior_vector) ... FAIL
+
+======================================================================
+FAIL: test_high_depth_netpbm_preserves_gray_in_export (test_plate.PlateTests.test_high_depth_netpbm_preserves_gray_in_export) (maximum=1023)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/screen-rake--b7f31--p11/tests/test_plate.py", line 91, in test_high_depth_netpbm_preserves_gray_in_export
+    np.testing.assert_allclose(decoded[0,::12], [0,63.75,127.5,191.25,255], atol=.26)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1711, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 919, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0.26
+
+Mismatched elements: 3 / 5 (60%)
+Max absolute difference among violations: 191.25
+Max relative difference among violations: 3.
+ ACTUAL: array([  0., 255., 255., 255., 255.])
+ DESIRED: array([  0.  ,  63.75, 127.5 , 191.25, 255.  ])
+
+======================================================================
+FAIL: test_high_depth_netpbm_preserves_gray_in_export (test_plate.PlateTests.test_high_depth_netpbm_preserves_gray_in_export) (maximum=65535)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/screen-rake--b7f31--p11/tests/test_plate.py", line 91, in test_high_depth_netpbm_preserves_gray_in_export
+    np.testing.assert_allclose(decoded[0,::12], [0,63.75,127.5,191.25,255], atol=.26)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1711, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 919, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0.26
+
+Mismatched elements: 3 / 5 (60%)
+Max absolute difference among violations: 191.25
+Max relative difference among violations: 3.
+ ACTUAL: array([  0., 255., 255., 255., 255.])
+ DESIRED: array([  0.  ,  63.75, 127.5 , 191.25, 255.  ])
+
+======================================================================
+FAIL: test_xml_invalid_title_preserves_prior_vector (test_plate.PlateTests.test_xml_invalid_title_preserves_prior_vector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-lab/screen-rake--b7f31--p11/tests/test_plate.py", line 108, in test_xml_invalid_title_preserves_prior_vector
+    with self.assertRaisesRegex(ValueError,"title"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.022s
+
+FAILED (failures=3)

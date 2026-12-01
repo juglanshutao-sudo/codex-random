@@ -30,6 +30,7 @@ inkscape my-photo.svg --export-filename=my-proof.png --export-width=1600 --expor
 | `gamma` | 对归一化黑度做指数变换；高于 1 时中间调更浅。 |
 | `min_stroke_mm` | 放弃短于此值的笔划，可清理噪点，也会消除微小细节。 |
 | `sample_mm` | 沿线寻找灰阶过渡的最大采样步长。较小值更容易保留窄缝。 |
+| `route` | `short`（默认）沿同层局部反转路径序列，选择空行更短的方向；`scan` 保留交替扫线，便于对比线路。 |
 | `title`、`image`、`format_version` | 作品名、图源、配方版本 1。 |
 
 同一张纸上，先用笔画一条线测量墨宽，再决定线距。加大线距会拉大纹理，也降低满版可达到的暗度。对细线稿，先缩小采样步长并降低最短笔划，再改变纸幅。数字近似假定理想不透明黑墨与白纸，实际纸张、渗墨、笔尖角度须由使用者校正。
@@ -47,9 +48,12 @@ inkscape my-photo.svg --export-filename=my-proof.png --export-width=1600 --expor
 ```sh
 python -m unittest discover -s tests -v
 python evidence/check_tones.py
+python evidence/check_route.py
 python evidence/v0_probe.py
 ```
 
 九阶灰楔的验收代码从头生成输入，经 CLI 导出 SVG，再交由外部 Inkscape 栅格化，裁去边缘后逐块测量墨量。测试还检查笔帽不越界、方向、白色分隔带、工作目录变化、透明图、16 位 PNG、失效配方保全现有输出。原始数值和阶段记录在 [evidence](evidence/)，外部工作流和技术依据见 [参照记录](evidence/references.md)。
+
+《北岬灯》保留三层共 959 笔，优化后笔间空走从 12.037 米降至 3.320 米，降幅 72.42%。同层可局部倒转连续笔序，笔划两端随之互换；每次反转均比较两端接入行程。独立栅格化两种排序后，1100 × 860 校样的每个像素都相同。该算法限定搜索窗口和迭代次数，未证明全局最短。
 
 当前验证覆盖数字路径和渲染。没有连接实体绘图机。项目负责人为批次 20261201-b7f31 的 P11。

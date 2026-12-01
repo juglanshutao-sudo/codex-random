@@ -34,18 +34,24 @@ class Recipe:
     black_point: float = 0
     white_point: float = 255
     gamma: float = 1
+    route: str = "short"
 
     def validate(self):
         def number(name, value, low, high):
             if type(value) not in (float, int) or not math.isfinite(value) or not low <= value <= high:
                 raise ValueError(f"{name} must be a finite number in [{low}, {high}]")
 
+        if self.route not in ("scan", "short"):
+            raise ValueError("route must be scan or short")
         if type(self.format_version) is not int or self.format_version != 1:
             raise ValueError("unsupported format_version")
         if not isinstance(self.image, str) or not self.image.strip():
             raise ValueError("image must be a nonempty filename")
-        if not isinstance(self.title, str) or any(ord(ch) < 32 for ch in self.title):
-            raise ValueError("title must be text without control characters")
+        if not isinstance(self.title, str) or any(
+            not (0x20 <= ord(ch) <= 0xD7FF or 0xE000 <= ord(ch) <= 0xFFFD
+                 or 0x10000 <= ord(ch) <= 0x10FFFF) for ch in self.title
+        ):
+            raise ValueError("title must be XML-compatible text without control characters")
         if not isinstance(self.paper_mm, list) or len(self.paper_mm) != 2:
             raise ValueError("paper_mm requires [width, height]")
         for side in self.paper_mm:
@@ -78,7 +84,9 @@ def read_plate(path):
         if original.width * original.height > 32_000_000:
             raise ValueError("image exceeds 32 megapixels")
         im = ImageOps.exif_transpose(original)
-        if im.mode.startswith("I;16"):
+        # Pillow expands P5/P2 samples above 8 bits to the full 16-bit
+        # range in mode I, including PGM files with maxval < 65535.
+        if im.mode.startswith("I;16") or (original.format == "PPM" and im.mode == "I"):
             return np.asarray(im, dtype=float) * (255 / 65535)
         if im.has_transparency_data:
             rgba = im.convert("RGBA")
@@ -179,6 +187,51 @@ def hatch(plate, recipe):
     return layers, box
 
 
+def shorten_route(layers, window=48, passes=3):
+    """Bounded 2-opt. A reversed chain is traversed backward pen by pen.
+    
+    The two links outside that chain are the only lengths that can change.
+    Protect pass boundaries, but include their incoming/outgoing travel in cost.
+    """
+    nonempty = [i for i, layer in enumerate(layers) if layer]
+    routed = list(layers)
+    for k, layer_id in enumerate(nonempty):
+        paths = np.array(routed[layer_id], dtype=float).reshape(-1,2,2)
+        before = np.array(routed[nonempty[k-1]][-1][2:]) if k else None
+        after = np.array(routed[nonempty[k+1]][0][:2]) if k+1 < len(nonempty) else None
+        for _ in range(passes):
+            improved = False
+            for i in range(len(paths)):
+                stop = min(len(paths), i+window)
+                block = paths[i:stop]
+                prev = paths[i-1,1] if i else before
+                old = np.zeros(stop-i)
+                new = np.zeros(stop-i)
+                if prev is not None:
+                    old += math.dist(prev, block[0,0])
+                    new += np.hypot(block[:,1,0]-prev[0], block[:,1,1]-prev[1])
+                # Compare every possible end j of a reversal starting at i.
+                count = min(stop, len(paths)-1) - i
+                if count:
+                    nxt = paths[i+1:i+1+count,0]
+                    diff = block[:count,1] - nxt
+                    old[:count] += np.hypot(diff[:,0],diff[:,1])
+                    diff = block[0,0] - nxt
+                    new[:count] += np.hypot(diff[:,0],diff[:,1])
+                if stop == len(paths) and after is not None:
+                    old[-1] += math.dist(block[-1,1], after)
+                    new[-1] += math.dist(block[0,0], after)
+                gain = old-new
+                j = int(np.argmax(gain))
+                if gain[j] > 1e-7:
+                    block[:j+1] = block[:j+1][::-1,::-1].copy()
+                    improved = True
+            if not improved:
+                break
+        routed[layer_id] = [tuple(row) for row in paths.reshape(-1,4).tolist()]
+    return routed
+
+
 def make_svg(layers, recipe):
     pw, ph = recipe.paper_mm
     root = ET.Element(f"{{{SVG}}}svg", width=f"{pw:g}mm", height=f"{ph:g}mm",
@@ -233,8 +286,13 @@ def render(recipe_path, output):
         raise ValueError("output must be a separate .svg file")
     plate = read_plate(source)
     layers, box = hatch(plate, recipe)
+    scan = stats(layers, recipe, box)
+    if recipe.route == "short":
+        layers = shorten_route(layers)
     write_output(output, make_svg(layers, recipe))
-    return stats(layers, recipe, box)
+    actual = stats(layers, recipe, box)
+    actual.update(route=recipe.route, scan_between_paths_mm=scan["between_paths_mm"])
+    return actual
 
 
 def main():

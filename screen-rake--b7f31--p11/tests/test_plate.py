@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from PIL import Image
 
-from screen_rake import Recipe, hatch, read_plate, render, fit_box, INK, SVG
+from screen_rake import Recipe, hatch, read_plate, render, fit_box, INK, SVG, shorten_route, stats
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -80,6 +80,36 @@ class PlateTests(unittest.TestCase):
         Image.fromarray(np.array([[0,32768,65535]],dtype=np.uint16)).save(img16)
         np.testing.assert_allclose(read_plate(img16),[[0,127.5,255]],atol=.01)
 
+    def test_high_depth_netpbm_preserves_gray_in_export(self):
+        for maximum in (1023, 65535):
+            with self.subTest(maximum=maximum):
+                samples = [0, maximum//4, maximum//2, 3*maximum//4, maximum]
+                values = np.tile(np.repeat(samples, 12), (60,1)).astype(">u2")
+                plate = self.out/f"ramp-{maximum}.pgm"
+                plate.write_bytes(f"P5\n60 60\n{maximum}\n".encode()+values.tobytes())
+                decoded = read_plate(plate)
+                np.testing.assert_allclose(decoded[0,::12], [0,63.75,127.5,191.25,255], atol=.26)
+                cfg = Recipe(plate.name, paper_mm=[64,64], margin_mm=2,
+                             angles_deg=[90], nib_mm=.4, spacing_mm=.8)
+                lines = hatch(decoded,cfg)[0][0]
+                counts = [sum(j <= (x-2)/12 < j+1 for x,_,_,_ in lines) for j in range(5)]
+                self.assertTrue(all(a>b for a,b in zip(counts,counts[1:])), counts)
+
+    def test_xml_invalid_title_preserves_prior_vector(self):
+        image = self.out/"source.png"
+        Image.new("L",(8,8),92).save(image)
+        recipe = self.out/"plate.json"
+        vector = self.out/"valid.svg"
+        recipe.write_text(json.dumps({"image":image.name,"title":"北岬 🖋"}))
+        render(recipe,vector)
+        original = vector.read_bytes()
+        for bad in ("Proof\ufffe", "Study\uffff", "bad\ud800"):
+            recipe.write_text(json.dumps({"image":image.name,"title":bad}))
+            with self.assertRaisesRegex(ValueError,"title"):
+                render(recipe,vector)
+            self.assertEqual(vector.read_bytes(),original)
+        ET.fromstring(vector.read_bytes())
+
     def test_init_edit_render_reopen_and_repeat_from_external_directory(self):
         image = self.out/"original & plate.png"
         Image.new("L",(50,30),23).save(image)
@@ -110,6 +140,18 @@ class PlateTests(unittest.TestCase):
         recipe.write_text(json.dumps(data))
         self.assertNotEqual(cli("render",recipe,vector).returncode,0)
         self.assertEqual(vector.read_bytes(),svg)
+
+    def test_route_keeps_layer_geometry_and_never_lengthens_travel(self):
+        rng = np.random.default_rng(24)
+        config = Recipe("none", paper_mm=[24,36], margin_mm=2)
+        for counts in ([0], [1], [1,0,1], [10,5], [57,0,111]):
+            layers = [[tuple(map(float,p)) for p in rng.uniform(0,100,(n,4))] for n in counts]
+            routed = shorten_route(layers)
+            def canonical(layer):
+                return sorted(tuple(sorted((p[:2],p[2:]))) for p in layer)
+            self.assertEqual([canonical(s) for s in layers], [canonical(s) for s in routed])
+            self.assertLessEqual(stats(routed,config,[0,0,1,1])["between_paths_mm"],
+                                 stats(layers,config,[0,0,1,1])["between_paths_mm"])
 
     def test_invalid_settings_and_missing_image(self):
         for kwargs in [dict(paper_mm=[10,10],margin_mm=5), dict(spacing_mm=.2,nib_mm=.3),
