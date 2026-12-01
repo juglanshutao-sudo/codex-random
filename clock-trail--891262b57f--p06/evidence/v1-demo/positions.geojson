@@ -1,0 +1,86 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -180.0,
+          -16.4
+        ]
+      },
+      "properties": {
+        "camera": "deck",
+        "session": "day-1",
+        "file": "DC_0042_float.jpg",
+        "local": "2025-07-10T12:00:21",
+        "corrected_utc": "2025-07-10T00:00:20.004000Z",
+        "clock_mode": "bracket",
+        "offset_s": -0.996,
+        "drift_ppm": 200.0,
+        "clock_bound_s": 0.206667,
+        "candidates": "gpx1/t1/s1/r1",
+        "segment": "gpx1/t1/s1/r1",
+        "left_utc": "2025-07-10T00:00:00Z",
+        "right_utc": "2025-07-10T00:00:40.008000Z",
+        "gap_s": 40.008,
+        "status": "located"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -179.998,
+          -16.4002
+        ]
+      },
+      "properties": {
+        "camera": "deck",
+        "session": "day-1",
+        "file": "DC_0044_marker.jpg",
+        "local": "2025-07-10T12:03:21",
+        "corrected_utc": "2025-07-10T00:03:20.040000Z",
+        "clock_mode": "bracket",
+        "offset_s": -0.96,
+        "drift_ppm": 200.0,
+        "clock_bound_s": 0.266667,
+        "candidates": "gpx1/t1/s1/r2",
+        "segment": "gpx1/t1/s1/r2",
+        "left_utc": "2025-07-10T00:03:00.036000Z",
+        "right_utc": "2025-07-10T00:03:40.044000Z",
+        "gap_s": 40.008,
+        "status": "located"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -179.99800004,
+          -16.40019998
+        ]
+      },
+      "properties": {
+        "camera": "shore",
+        "session": "am",
+        "file": "SH_0101_buoy.jpg",
+        "local": "2025-07-10T09:03:21",
+        "corrected_utc": "2025-07-10T00:03:20.036000Z",
+        "clock_mode": "single_offset",
+        "offset_s": -0.964,
+        "drift_ppm": "",
+        "clock_bound_s": 0.302,
+        "candidates": "gpx1/t1/s1/r2",
+        "segment": "gpx1/t1/s1/r2",
+        "left_utc": "2025-07-10T00:03:00.036000Z",
+        "right_utc": "2025-07-10T00:03:40.044000Z",
+        "gap_s": 40.008,
+        "status": "located"
+      }
+    }
+  ]
+}
