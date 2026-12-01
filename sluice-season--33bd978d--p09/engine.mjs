@@ -5,12 +5,12 @@ export const routes = [
   {name:'望坪', code:'丁', delay:3, role:'梯田', cap:5}
 ];
 export const seasons = [
-  {name:'谷雨初晴',type:'入门', water:3, cap:7, cistern:[1,1,1,1], spring:[2,2,2,1,2,1,0],
-    needs:[[0,0,1,0],[3,0,0,0],[0,1,0,1],[0,0,2,0],[0,0,0,3],[2,2,0,0],[0,1,1,0]]},
-  {name:'双溪争水',type:'进阶', water:4, cap:6, cistern:[2,0,1,0], spring:[1,3,1,3,0,2,3,0,0],
+  {name:'谷雨初晴',type:'入门', water:3, cap:7, cistern:[1,1,1,1], spring:[2,2,2,2,2,1,0],
+    needs:[[0,0,1,0],[3,0,0,0],[0,1,0,1],[0,0,0,0],[0,0,2,3],[2,2,0,0],[0,1,1,0]]},
+  {name:'双溪争水',type:'进阶', water:4, cap:6, cistern:[2,0,1,0], spring:[1,3,1,3,1,3,3,0,0],
     needs:[[1,0,0,0],[0,0,1,0],[1,0,0,0],[0,2,0,3],[0,0,3,0],[3,0,0,0],[0,0,0,2],[0,3,0,0],[1,0,1,0]]},
-  {name:'末伏断泉',type:'挑战', water:3, cap:5, cistern:[1,1,1,1], spring:[3,4,3,0,4,0,2,0,1,0],
-    needs:[[1,0,0,0],[0,1,0,0],[0,0,1,1],[0,0,0,3],[0,3,0,0],[0,0,3,0],[3,0,0,0],[0,0,0,3],[0,2,0,0],[1,0,1,0]]}
+  {name:'末伏断泉',type:'挑战', water:3, cap:5, cistern:[1,1,1,1], spring:[3,4,3,0,4,1,2,0,1,0],
+    needs:[[1,0,0,0],[0,1,0,0],[0,0,1,1],[0,0,0,3],[0,3,0,0],[0,0,2,0],[3,0,0,0],[0,0,0,3],[0,2,0,0],[1,0,1,0]]}
 ];
 const sum = a => a.reduce((x,y)=>x+y,0);
 function dawn(s, level) {
@@ -48,4 +48,21 @@ export function step(s,level,gate=-1,amount=0) {
 }
 export function audit(s) {
   return s.input-s.water-sum(s.stock)-sum(s.queue.map(p=>p.amount))-s.used-s.spill;
+}
+
+// Isolate one village so later shortages can be inspected even if another village would end the run.
+export function outlook(s,level,g,amount=0) {
+  let stock=s.stock[g];
+  const proposalDay=s.day+routes[g].delay;
+  const rows=[];
+  for(let day=s.day;day<=level.needs.length;day++){
+    const scheduled=s.queue.filter(p=>p.to===g&&p.due===day).reduce((total,p)=>total+p.amount,0);
+    const arrivals=scheduled+(day===proposalDay?amount:0);
+    const available=Math.min(routes[g].cap,stock+arrivals);
+    const demand=level.needs[day-1][g];
+    const lack=Math.max(0,demand-available);
+    stock=Math.max(0,available-demand);
+    rows.push({day,demand,available,lack,stock});
+  }
+  return rows;
 }

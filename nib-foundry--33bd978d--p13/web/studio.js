@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const svgNS = "http://www.w3.org/2000/svg";
 const defaults = {width:11,angle:-34,ending:"both"};
-let doc, active = 0, mode = "view", gesture = null, history = [], timer, revision = 0;
+let doc, active = 0, selected = 0, mode = "view", gesture = null, history = [], timer, revision = 0;
 const stroke = () => doc.strokes[active] || defaults;
 const clone = obj => JSON.parse(JSON.stringify(obj));
 const message = text => { $("status").textContent = text; };
@@ -13,7 +13,7 @@ async function request(endpoint, source) {
   return endpoint === "outline" ? res.json() : res.blob();
 }
 function remember() {
-  history.push({doc:clone(doc),active});
+  history.push({doc:clone(doc),active,selected});
   if (history.length > 35) history.shift();
   $("undo").disabled = false;
 }
@@ -28,12 +28,21 @@ function svgNode(tag, attributes) {
 }
 function nodes() {
   $("nodes").replaceChildren();
-  if (mode !== "edit" || !doc.strokes.length) return;
+  const enabled = mode === "edit" && doc.strokes.length;
+  $("pointPanel").hidden = !enabled;
+  if (!enabled) return;
+  const n = stroke().points.length;
+  selected = Math.max(0,Math.min(selected,n-1));
+  $("node").max = n; $("node").value = selected+1;
+  ["pointX","pointY"].forEach((id,d) => {
+    $(id).max = doc.size[d]; $(id).value = stroke().points[selected][d];
+  });
+  $("drop").disabled = n<2;
   const pts = stroke().points;
   $("nodes").append(svgNode("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#b2472b","stroke-width":".6"}));
   const radius = Math.min(...doc.size)*.009;
   pts.forEach(([cx,cy],i) => {
-    const circle = svgNode("circle",{cx,cy,r:radius,fill:i===0?"#b2472b":"#f8f4e5",stroke:"#ac4128","stroke-width":1,"data-index":i});
+    const circle = svgNode("circle",{cx,cy,r:radius*(i===selected?1.45:1),fill:i===selected?"#b2472b":"#f8f4e5",stroke:"#ac4128","stroke-width":1,"data-index":i});
     $("nodes").append(circle);
   });
 }
@@ -78,22 +87,22 @@ function setMode(next) {
   mode = next;
   for (const m of ["view","edit","draw"]) $(m).setAttribute("aria-pressed",String(m===mode));
   $("stage").classList.toggle("interactive",mode !== "view");
-  $("help").textContent = {view:"Choose Edit nodes to move a point, or draw a new stroke.",edit:"Select a stroke in the inspector, then drag its nodes.",draw:"Drag on the sheet to draw. Tap once for a nib impression."}[mode];
+  $("help").textContent = {view:"Choose Edit nodes to move a point, or draw a new stroke.",edit:"Drag a node or set its coordinates in the inspector.",draw:"Drag on the sheet to draw. Tap once for a nib impression."}[mode];
   nodes();
 }
 function changeDoc(next) {
   if (doc) remember();
-  doc = next; active = 0;
+  doc = next; active = 0; selected = 0;
   setMode(doc.strokes.length ? "view":"draw"); refresh();
 }
 function undo() {
   if (!history.length) return;
-  ({doc,active} = history.pop());
+  ({doc,active,selected} = history.pop());
   refresh();
 }
 $("undo").onclick = undo;
 $("new").onclick = () => changeDoc({version:1,title:"Untitled",ink:"#22281f",size:[338,180],strokes:[]});
-$("stroke").onchange = e => { active=Number(e.target.value);controls(); };
+$("stroke").onchange = e => { active=Number(e.target.value);selected=0;controls(); };
 for (const id of ["view","edit","draw"]) $(id).onclick = () => setMode(id);
 for (const id of ["width","angle"]) {
   $(id).onpointerdown = () => remember();
@@ -108,6 +117,27 @@ for (const [id,get,key] of [["name",stroke,"name"],["title",()=>doc,"title"]]) {
   };
 }
 $("remove").onclick = () => {remember();doc.strokes.splice(active,1); active=Math.max(0,active-1);refresh();};
+$("node").onchange = e => { selected = Math.round(Number(e.target.value)||1)-1;nodes(); };
+for (const [axis,id] of ["pointX","pointY"].entries()) {
+  $(id).onchange = () => {
+    const value = $(id).valueAsNumber;
+    if (!Number.isFinite(value) || value < 0 || value > doc.size[axis]) {
+      nodes();message("Coordinate must be on the sheet");return;
+    }
+    remember();stroke().points[selected][axis] = Math.round(value*1e6)/1e6;refresh();
+  };
+}
+$("insert").onclick = () => {
+  if (doc.strokes.reduce((n,s)=>n+s.points.length,0)>=4000) {message("Point limit reached");return;}
+  const pts=stroke().points, a=pts[selected], b=pts[selected+1];
+  const midpoint = b ? a.map((v,i)=>Math.round((v+b[i])*500000)/1e6)
+                     : [a[0]+(a[0]+1<=doc.size[0]?1:-1),a[1]];
+  remember();pts.splice(++selected,0,midpoint);refresh();
+};
+$("drop").onclick = () => {
+  if (stroke().points.length < 2) return;
+  remember();stroke().points.splice(selected,1);selected=Math.max(0,selected-1);refresh();
+};
 function position(e) {
   let p = new DOMPoint(e.clientX,e.clientY).matrixTransform($("stage").getScreenCTM().inverse());
   return [p.x,p.y].map((v,i)=>Math.round(100*Math.min(Math.max(0,v),doc.size[i]))/100);
@@ -119,7 +149,9 @@ $("stage").onpointerdown = e => {
     if (doc.strokes.length>=128 || doc.strokes.reduce((n,s)=>n+s.points.length,0)>=4000) {message("Stroke or point limit reached");return;}
     gesture={points:[p],id:e.pointerId};
   } else if (mode==="edit" && e.target.dataset.index !== undefined) {
-    remember();gesture={index:Number(e.target.dataset.index),id:e.pointerId,start:clone(stroke().points[Number(e.target.dataset.index)])};
+    selected=Number(e.target.dataset.index);
+    gesture={index:selected,id:e.pointerId,start:clone(stroke().points[selected]),moved:false};
+    nodes();
   } else return;
   $("stage").setPointerCapture(e.pointerId);
 };
@@ -133,6 +165,7 @@ $("stage").onpointermove = e => {
     gesture.points.push(p);
     $("gesture").setAttribute("points",gesture.points.map(v=>v.join(",")).join(" "));
   } else {
+    if (!gesture.moved) { remember();gesture.moved=true; }
     stroke().points[gesture.index]=p;refresh();
   }
 };
@@ -143,7 +176,7 @@ $("stage").onpointerup = e => {
     remember();
     doc.strokes.push({name:"Stroke "+(doc.strokes.length+1),width,angle,ending,points:gesture.points});
     active=doc.strokes.length-1;
-  } else {
+  } else if (gesture.moved) {
     stroke().points[gesture.index] = position(e);
   }
   gesture=null;$("gesture").removeAttribute("points");refresh();

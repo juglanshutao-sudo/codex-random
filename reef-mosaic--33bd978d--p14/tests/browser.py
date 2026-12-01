@@ -1,6 +1,6 @@
 """Exercise a real local HTTP game in Chromium. Pass --capture to replace the screenshots."""
 import argparse, contextlib, functools, http.server, json, pathlib, shutil, tempfile, threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 root = pathlib.Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
@@ -57,18 +57,20 @@ with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
     route_seen=False
     for i,n in enumerate(sequence):
         e=page.locator(f'.map-edge[data-edge="{n}"] .hit')
-        midpoint=e.evaluate("""el => {const m=el.getScreenCTM();const p=new DOMPoint((el.x1.baseVal.value+el.x2.baseVal.value)/2,(el.y1.baseVal.value+el.y2.baseVal.value)/2).matrixTransform(m);return [p.x,p.y];}""")
-        page.mouse.click(*midpoint)
-        assert len(storage()['moves'])==i+1
+        # Locator actionability scrolls the actual stroked segment into view and waits
+        # until its hit area is stable, even after a previous edge changed layout.
+        e.click()
+        page.wait_for_function("count => JSON.parse(localStorage.getItem('reef-mosaic.save.v1')).moves.length === count", arg=i+1)
         if '共得' in page.locator('#report').inner_text() and not capture_seen:
             capture_seen=True
-            shot('capture-final.png')
+
         if not route_seen and '、' in page.locator('#report').inner_text():
             capture=page.evaluate("""async () => {
               const e=await import('./engine.mjs'),{board:b,state:s}=e.unpack(JSON.parse(localStorage.getItem('reef-mosaic.save.v1')));
               const m=s.moves.at(-1);return m.captured.find(i=>!b.edges[m.edge].faces.includes(i));
             }""")
             if capture is not None:
+                shot('capture-final.png')
                 page.locator('#route-box summary').click()
                 page.locator('#pool-choice').select_option(str(capture))
                 assert page.locator('.route-overlay [data-cut]').count()==1
@@ -93,7 +95,8 @@ with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
     assert final==storage()
     if args.capture: (root/'evidence'/'match.json').write_text(file.read_text())
     page.locator('#upload').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"format":2}'})
-    assert '导入失败' in page.locator('#file-status').inner_text() and storage()==final
+    expect(page.locator('#file-status')).to_contain_text('导入失败')
+    assert storage()==final
     page.keyboard.press('Escape')
     start('caldera',first='1')
     assert page.locator('#map-title').inner_text()=='环礁之眼'

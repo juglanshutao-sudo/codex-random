@@ -1,6 +1,8 @@
 """Compare original recurrence identities and their actual local-calendar appointments."""
 import argparse
 import json
+import re
+from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -8,9 +10,9 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from dateutil.rrule import rrulestr
 from dateutil.tz import datetime_exists
 from icalendar import Calendar
+from icalendar.parser import Contentlines
 
 UTC = timezone.utc
-DAY = timedelta(days=1)
 LIMIT = 250000
 
 
@@ -45,24 +47,52 @@ def field_value(event, name):
     return raw
 
 
+@dataclass(frozen=True)
+class Span:
+    days: int = 0
+    elapsed: timedelta = timedelta()
+
+    def end(self, start, zone):
+        local = start + timedelta(days=self.days)
+        if self.elapsed:
+            return instant(local, zone).astimezone(UTC) + self.elapsed
+        return local
+
+
+DURATION_FORM = re.compile(
+    r"\+?P(?:(?P<weeks>[0-9]+)W|(?:(?P<days>[0-9]+)D)?"
+    r"(?:T(?:(?P<hours>[0-9]+)H)?(?:(?P<minutes>[0-9]+)M)?(?:(?P<seconds>[0-9]+)S)?)?)",
+    re.IGNORECASE,
+)
+
+
 def duration(event, start, fallback, zone):
     end = field_value(event, "DTEND")
-    declared = event.get("DURATION")
-    if end is not None and declared is not None:
-        raise ValueError("DTEND and DURATION supplied together")
     if end is not None:
+        if event.duration_text is not None:
+            raise ValueError("DTEND and DURATION supplied together")
         if isinstance(start, datetime) != isinstance(end, datetime):
             raise ValueError("DTSTART and DTEND have different value types")
         if isinstance(start, datetime) and bool(start.tzinfo) != bool(end.tzinfo):
             raise ValueError("mixed floating and zoned endpoints")
-        absolute = isinstance(start,datetime)
-        span = (instant(end,zone).astimezone(UTC) - instant(start,zone).astimezone(UTC)
-                if absolute else end - start)
-    else:
-        span, absolute = (declared.dt, False) if declared is not None else fallback
-    if span < timedelta() or (not isinstance(start,datetime) and (span.seconds or span.microseconds)):
-        raise ValueError("invalid event duration")
-    return span, absolute
+        if isinstance(start, datetime):
+            elapsed = instant(end,zone).astimezone(UTC) - instant(start,zone).astimezone(UTC)
+            span = Span(elapsed=elapsed)
+        else:
+            span = Span(days=(end-start).days)
+        if span.days < 0 or span.elapsed < timedelta():
+            raise ValueError("negative event duration")
+        return span
+    if event.duration_text is None:
+        return fallback
+    match = DURATION_FORM.fullmatch(event.duration_text)
+    if not match or not any(match.groups()) or event.duration_text.upper().endswith("T"):
+        raise ValueError("invalid event DURATION")
+    if not isinstance(start, datetime) and 'T' in event.duration_text.upper():
+        raise ValueError("all-day DURATION must use days or weeks")
+    units = {name: int(value or 0) for name, value in match.groupdict().items()}
+    return Span(units['days'] + 7 * units['weeks'],
+                timedelta(hours=units['hours'], minutes=units['minutes'], seconds=units['seconds']))
 
 
 def date_list(event, name):
@@ -108,13 +138,30 @@ def occurrences(event, until, zone):
 
 
 def load_calendar(path):
-    cal = Calendar.from_ical(path.read_bytes())
+    # Capture the literal alongside its own property, including folded lines and
+    # parameters. icalendar otherwise decodes PT24H and P1D to the same timedelta.
+    lines = Contentlines.from_ical(path.read_bytes())
+    marker = "X-P07-RAW-DURATION"
+    names = {re.split(r"[;:]", line, maxsplit=1)[0].upper() for line in lines}
+    while marker in names:
+        marker += "-X"
+    annotated = []
+    for line in lines:
+        annotated.append(line)
+        if re.match(r"^DURATION[;:]", line, re.IGNORECASE):
+            _, _, literal = line.parts()
+            annotated.append(f"{marker}:{literal}")
+    cal = Calendar.from_ical("\r\n".join(annotated))
     if cal.name != "VCALENDAR":
         raise ValueError("expected VCALENDAR")
     groups = {}
     for ev in cal.walk("VEVENT"):
         if getattr(ev,"errors",[]):
             raise ValueError(f"invalid VEVENT property: {ev.errors}")
+        literal = ev.pop(marker, None)
+        if isinstance(literal, list):
+            raise ValueError("duplicate event DURATION")
+        ev.duration_text = str(literal) if literal is not None else None
         uid = str(ev.get("UID",""))
         if not uid:
             raise ValueError("VEVENT lacks UID")
@@ -139,8 +186,7 @@ def expand(path, first, stop, zone, wanted=frozenset()):
     def store(uid, original, start, span, title, state, origin):
         original_dt = instant(original,zone).astimezone(UTC)
         actual = instant(start,zone).astimezone(UTC)
-        delta, absolute = span
-        local_end = actual + delta if absolute else start + delta
+        local_end = span.end(start, zone)
         end = instant(local_end,zone).astimezone(UTC)
         visible = low <= original_dt < high or low <= actual < high or actual < low < end
         ident = (uid,key(original,zone))
@@ -156,7 +202,7 @@ def expand(path, first, stop, zone, wanted=frozenset()):
         master = masters[0]
         initial = field_value(master,"DTSTART")
         if initial is None: raise ValueError(f"{uid}: missing DTSTART")
-        base_span = duration(master,initial,(timedelta() if isinstance(initial,datetime) else DAY,False),zone)
+        base_span = duration(master, initial, Span(days=int(not isinstance(initial, datetime))), zone)
         title = str(master.get("SUMMARY",""))
         excluded = {key(x,zone) for x in date_list(master,"EXDATE")}
         for original in occurrences(master,horizons.get(uid,high),zone):
