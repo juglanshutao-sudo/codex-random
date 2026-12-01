@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from circles import fit_circles
+from sensitivity import extreme_cases, from_line, tail_resampling
 
 
 SPANS = (10, 30, 60, 120, 300)
@@ -44,7 +45,8 @@ def collect():
                         row = dict(span=span, sigma=sigma, rep=rep, frame=frame,
                                    method=fit.method, status=fit.status, x=fit.x, y=fit.y,
                                    radius=fit.radius, signed_error=err, center_error=None,
-                                   radial_rms=fit.rms, jac_condition=fit.jac_condition, nfev=fit.nfev)
+                                   radial_rms=fit.rms, jac_condition=fit.jac_condition, nfev=fit.nfev,
+                                   line_rms=fit.line_rms, diagnostics="|".join(fit.diagnostics))
                         if err is not None:
                             row["center_error"] = math.hypot(fit.x-center[0], fit.y-center[1])
                         rows.append(row)
@@ -109,7 +111,7 @@ def plot(groups, dest):
     for ax, metric, title in zip(axes, ("median_abs", "p95_abs"), ("Median absolute error", "95th-percentile absolute error")):
         for method, color, marker in zip(METHODS, ("#225d77", "#bb4b26"), ("o", "s")):
             series = [g for g in groups if g["sigma"] == .01 and g["frame"] == "origin" and g["method"] == method]
-            ax.plot(SPANS, [g[metric] for g in series], color=color, marker=marker, label=method.capitalize())
+            ax.plot(SPANS, [g[metric] for g in series], color=color, marker=marker, label={'kasa': 'Kåsa', 'geometric': 'Geometric'}[method])
         ax.set(xscale="log", yscale="log", xlabel="Measured arc (degrees)", ylabel="Absolute radius error / true radius",
                title=title, xticks=SPANS, xticklabels=SPANS)
         ax.grid(which="major", alpha=.2)
@@ -141,6 +143,22 @@ def run(out):
     report = dict(rows=len(rows), independent_clouds=len(rows)//4, decisions=decisions(groups),
                   failures=sum(r["status"] != "ok" for r in rows), translation=stats)
     (out / "decisions.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    sensitivity = tail_resampling(rows)
+    # Probe whether H3 survives a different local parameterization on the same data.
+    alternatives = []
+    for rep in range(REPLICATES):
+        alternate = from_line(sample(10, SIGMAS.index(.01), rep))
+        primary = next(r for r in rows if r["span"] == 10 and r["sigma"] == .01 and
+                       r["frame"] == "origin" and r["rep"] == rep and r["method"] == "geometric")
+        alternatives.append(dict(rep=rep, primary_radius=primary["radius"], primary_rms=primary["radial_rms"],
+                                 **alternate))
+    alternative_errors = [abs(r["curvature_fit_radius"] - 1) if r["curvature_fit_radius"] is not None
+                          else math.inf for r in alternatives]
+    sensitivity["alternate_geometric_q95_abs"] = nearest(alternative_errors, .95)
+    sensitivity["alternate_geometric_failures"] = sum(not math.isfinite(v) for v in alternative_errors)
+    write_csv(out / "h3_curvature_fits.csv", alternatives)
+    (out / "tail_resampling.json").write_text(json.dumps(sensitivity, indent=2, allow_nan=False) + "\n")
+    write_csv(out / "line_comparisons.csv", extreme_cases(rows, translations, sample, SIGMAS, TRANSLATIONS))
     plot(groups, out / "radius-errors.png")
     print(json.dumps(report, indent=2))
 
