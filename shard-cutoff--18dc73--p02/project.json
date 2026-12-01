@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "slug": "shard-cutoff",
+  "title": "分片截止证明",
+  "name": "分片截止证明",
+  "category": "F",
+  "purpose": "检验何时能用分片摘要提前证明精确全局前 K 名",
+  "main_user_action": "将排序CSV打包并比较三种查询的排名、逐页轨迹及I/O",
+  "core_mechanism": "未读分片得分上界优先的分页读取与严格截止证明",
+  "technical_form": "Python 标准库命令行、二进制定长记录页、可复现实验",
+  "keywords": ["top-k", "ranking", "index", "early termination", "research"],
+  "project_path": "shard-cutoff--18dc73--p02",
+  "version": "1.0",
+  "status": "V1 implemented, independent review pending",
+  "exploratory": true,
+  "demo": "evidence/demo.json",
+  "run": "python study.py /tmp/shardcut-study",
+  "evidence": ["registration.md", "probe.txt", "evidence/demo.json", "evidence/raw.csv", "evidence/summary.csv", "evidence/hypotheses.json"]
+}
