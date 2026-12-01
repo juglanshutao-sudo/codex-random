@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#213d35"><title>宫阙投书 · Palace Parcel</title><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#213d35"><title>宫阙投书 · Palace Parcel</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
 <header><div class="head-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">郵</span><span>宫廷邮务局<small>PALACE POST</small></span></div><nav><button id="help">玩法</button><button id="custom">自选案号</button></nav></div></header>
 <main><div class="heading"><div class="edition" id="edition"></div><h1>宫阙投书<span>Palace Parcel</span></h1><p>凭三份证词与有限的核验机会，将密信送到唯一符合的房间。</p></div>
 <div id="status" role="status" aria-live="polite"></div>
@@ -6,7 +6,7 @@
 <div class="map-field"><svg id="map" viewBox="0 0 600 405" role="group" aria-label="九间宫室与连接它们的回廊，选择房间查看门牌"></svg></div>
 <div class="map-action"><div><span class="small muted">拟投地址</span><strong id="chosen">请在图上选房</strong></div><button id="deliver" class="primary" disabled>封缄投递 <b>→</b></button></div></section>
 <aside><section class="testimony"><div class="eyebrow">WITNESS RECORD</div><h2>证人笔录</h2><p class="rule">三人之中，至多一人说谎。</p><ol id="claims"></ol></section>
-<section class="inquiry"><div class="question-head"><div><div class="eyebrow">POSTAL SURVEY</div><h2>调取实测</h2></div><span id="quota"></span></div><p class="rule">选一项查实，答复一定为真。</p><div id="questions"></div><div id="answers" aria-live="polite"></div></section></aside></div>
+<section class="inquiry"><div class="question-head"><div><div class="eyebrow">POSTAL SURVEY</div><h2>调取实测</h2></div><span id="quota"></span></div><p class="rule">选一项查实，答复一定为真。</p><div id="questions"></div><div id="answers" aria-live="polite"></div><button id="notebook" class="notebook-button">打开推演簿 ↗</button></section></aside></div>
 <div class="case-footer"><span id="case-name"></span><button id="restart">重开本案</button></div></main>
 <dialog id="dialog"><div class="dialog-inner" id="dialog-content"></div><button id="close" class="close" aria-label="关闭">×</button></dialog>
 <script src="engine.js"></script><script src="map.js"></script><script src="app.js"></script></body></html>

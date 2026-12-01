@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P16",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "宫阙投书 · palace-parcel",
+  "category": "B",
+  "directory": "palace-parcel--fen--p16",
+  "purpose": "喜欢推理的玩家",
+  "core_mechanism": "逐轮消耗询问额度，依据图距离与门牌奇偶的真假陈述排除地址",
+  "inputs_outputs": "带证书的谜面和询问动作 → 最终送信及推理解答",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "7ee3f09",
+  "run": "python3 -m http.server 3000",
+  "demo": "index.html",
+  "exploratory": false
+}

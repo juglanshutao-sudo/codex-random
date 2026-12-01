@@ -16,11 +16,12 @@ function read(){
     if(s.result!==null&&!(s.result==="delivered"&&s.selected===g.target&&pool.length===1)&&
       !(s.result==="wrong"&&s.selected!==null&&s.selected!==g.target&&pool.length===1)&&
       !(s.result==="late"&&s.asked.length===g.budget&&pool.length>1))return fresh();
+    if(s.notes && (!Array.isArray(s.notes.held)||!s.notes.held.every(i=>P.all.includes(i))||
+      new Set(s.notes.held).size!==s.notes.held.length||!g.options.includes(s.notes.probe)))delete s.notes;
     return s;
   }catch{return fresh();}
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{/* Game remains playable with storage disabled. */}}
-const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const address=i=>P.rooms[i]+" · "+game.doors[i]+" 号";
 const label=q=>q===9?"门牌奇偶":"距"+P.rooms[q];
 const value=(q,v)=>q===9?(v?"单号":"双号"):v+" 程";
@@ -74,6 +75,33 @@ function custom(){
   $("seed-form").onsubmit=e=>{e.preventDefault();const seed=$("seed").value.trim();if(seed)start(fresh(-1,seed));else $("seed").focus();};
   $("campaign").onclick=()=>start(fresh());
 }
+// This notebook is a counterfactual scratchpad. Its forecasts only read the public floor plan.
+function notebook(){
+  if(!state.notes)state.notes={held:[...P.all],probe:game.options[0]};
+  const notes=state.notes;
+  modal('<div class="eyebrow">COURIER NOTEBOOK</div><h2>投前推演簿</h2><p>留下你认为可能的房间，预演一次核验。每一栏列出会给出同一答复的地址；推演不消耗额度。</p><fieldset class="hypotheses"><legend>我的候选房间</legend>'+P.all.map(i=>'<label><input type="checkbox" data-hyp="'+i+'" '+(notes.held.includes(i)?'checked':'')+'>'+P.rooms[i]+'</label>').join("")+'</fieldset><label for="trial" class="trial-label">预演核验</label><select id="trial">'+game.options.map(q=>'<option value="'+q+'" '+(notes.probe===q?'selected':'')+'>'+label(q)+'</option>').join("")+'</select><div id="forecast" aria-live="polite"></div><div class="buttons"><button class="primary" id="execute"></button><button class="secondary" id="back-map">回到舆图</button></div>');
+  function forecast(){
+    const groups=new Map();
+    for(const room of notes.held){
+      const answer=P.observed(game,notes.probe,room);
+      if(!groups.has(answer))groups.set(answer,[]);
+      groups.get(answer).push(P.rooms[room]);
+    }
+    $("forecast").innerHTML=groups.size?[...groups].sort(([a],[b])=>a-b).map(([v,list])=>'<p><b>'+value(notes.probe,v)+'</b> '+list.join("、")+'</p>').join(""):'<p>至少勾选一间房，才能预演可能的答复。</p>';
+    $("execute").disabled=Boolean(state.result)||state.asked.includes(notes.probe)||state.asked.length>=game.budget;
+    $("execute").textContent=state.result?"本案已结":state.asked.includes(notes.probe)?"已调取本项":"调取此项（用 1 次）";
+    save();
+  }
+  $("dialog-content").querySelectorAll("[data-hyp]").forEach(el=>el.onchange=()=>{
+    const i=Number(el.dataset.hyp);
+    notes.held=el.checked?[...notes.held,i].sort((a,b)=>a-b):notes.held.filter(r=>r!==i);
+    forecast();
+  });
+  $("trial").onchange=e=>{notes.probe=Number(e.target.value);forecast();};
+  $("execute").onclick=()=>{closeModal();ask(notes.probe);};
+  $("back-map").onclick=closeModal;forecast();
+}
+$("notebook").onclick=notebook;
 function explain(room,used){
   const bad=P.errors(game,room);
   if(bad.length>1)return bad.map(i=>witnesses[i]).join("、")+"的口供都不符";
@@ -90,10 +118,10 @@ function ending(){
   const bad=P.errors(game,game.target);
   const title=late?"误了邮期":!success?"退件回执":finale?"三案结卷":"投递签收";
   const intro=late?"额度用尽，仍有 "+P.candidates(game,state.asked).length+" 个可能的地址。":success?(P.campaign[state.index]?.end||"门内传来拆封的纸响。这封密信已由主人签收。"):"信投到了"+address(state.selected)+"，门上的回执印章不符。";
-  modal('<div class="eyebrow">DISPATCH RECEIPT</div><h2>'+title+'</h2><p>'+intro+'</p><p><b>正址　'+address(game.target)+'</b><br>'+ (bad.length?witnesses[bad[0]]+"的口供失实，实际"+measurement(game.claims[bad[0]].q,game.target)+"。":"三份口供都属实。")+'</p><details><summary>查看逐房排除证书</summary><p>'+(late?"可复现的核验路径":"本次核验")+'　'+used.map(q=>measurement(q,game.target)).join("；")+'。</p><ol class="certificate">'+P.all.map(i=>'<li><b>'+P.rooms[i]+'</b>　'+explain(i,used)+'</li>').join("")+'</ol></details><div class="buttons">'+(success&&state.index>=0&&state.index<2?'<button class="primary" id="next">领取下一封信 →</button>':'<button class="primary" id="another">'+(success?'领取自选案':'再投一次')+'</button>')+'<button class="secondary" id="replay">重玩本案</button></div>');
+  modal('<div class="eyebrow">DISPATCH RECEIPT</div><h2>'+title+'</h2><p>'+intro+'</p><p><b>正址　'+address(game.target)+'</b><br>'+ (bad.length?witnesses[bad[0]]+"的口供失实，实际"+measurement(game.claims[bad[0]].q,game.target)+"。":"三份口供都属实。")+'</p><details><summary>查看逐房排除证书</summary><p>'+(late?"可复现的核验路径":"本次核验")+'　'+used.map(q=>measurement(q,game.target)).join("；")+'。</p><ol class="certificate">'+P.all.map(i=>'<li><b>'+P.rooms[i]+'</b>　'+explain(i,used)+'</li>').join("")+'</ol></details><div class="buttons">'+(success&&state.index>=0&&state.index<2?'<button class="primary" id="next">领取下一封信 →</button>':'<button class="primary" id="another">'+(success?'领取自选案':'再投一次')+'</button>')+(success?'<button class="secondary" id="replay">重玩本案</button>':'')+'</div>');
   if($("next"))$("next").onclick=()=>start(fresh(state.index+1));
   if($("another"))$("another").onclick=success?custom:()=>start(fresh(state.index,state.seed));
-  $("replay").onclick=()=>start(fresh(state.index,state.seed));
+  if($("replay"))$("replay").onclick=()=>start(fresh(state.index,state.seed));
 }
 $("help").onclick=how;$("custom").onclick=custom;
 $("restart").onclick=()=>{
