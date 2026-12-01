@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from statistics import median
 
+from algebra import census
 from orbits import CAT, EPSILON, MATRICES, Setup, observe
 
 GRIDS = range(16, 129, 8)
@@ -55,6 +56,27 @@ def run_study(folder):
     return outcome
 
 
+TILTED = (2,1,-1,0)
+
+
+def sensitivity(folder):
+    rows = []
+    cases = [(name, Setup(n,matrix,4,(0,0,n//4,n//4))) for n in GRIDS
+             for name,matrix in (("cat",CAT),("tilted_shear",TILTED))]
+    summaries = export_cases(folder,cases)
+    for i in range(0,len(summaries),2):
+        cat, shear = summaries[i:i+2]
+        rows.append({"N":cat["N"], "cat_peak":cat["early_peak_bit"],
+                     "tilted_shear_peak":shear["early_peak_bit"],
+                     "difference_bit":cat["early_peak_bit"]-shear["early_peak_bit"]})
+    delta = median(row["difference_bit"] for row in rows)
+    result = {"design":"post_review_orientation_sensitivity", "conditions":len(rows),
+              "median_difference_bit":delta, "meets_original_0.75_bit_cutoff":delta >= 0.75}
+    write_json(folder/"paired.json",rows)
+    write_json(folder/"outcome.json",result)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -64,10 +86,17 @@ def main():
     case.add_argument("--bins", type=int, default=4, help="equal bins per axis")
     case.add_argument("--block", type=int, nargs=4, metavar=("X", "Y", "WIDTH", "HEIGHT"))
     study = commands.add_parser("study", help="run all 45 preregistered cases")
-    for cmd in (case, study):
+    tilt = commands.add_parser("sensitivity", help="compare the cat and a conjugate shear on the same 15 grids")
+    large = commands.add_parser("census", help="algebraic orbit census without enumerating points")
+    large.add_argument("--n", type=int, required=True)
+    large.add_argument("--matrix", nargs=4, type=int, default=CAT, metavar=("A", "B", "C", "D"))
+    for cmd in (case, study, tilt):
         cmd.add_argument("--out", type=Path, required=True, help="new output directory")
     args = parser.parse_args()
     try:
+        if args.command == "census":
+            print(json.dumps(census(args.n, tuple(args.matrix)), indent=2))
+            return
         target = args.out
         if target.exists():
             raise ValueError(f"output path already exists: {target}")
@@ -79,8 +108,10 @@ def main():
                 side = max(1, args.n // max(1, args.bins))
                 setup = Setup(args.n, tuple(args.matrix), args.bins, tuple(args.block or (0, 0, side, side)))
                 result = export_cases(stage, [("custom", setup)])[0]
-            else:
+            elif args.command == "study":
                 result = run_study(stage)
+            else:
+                result = sensitivity(stage)
             os.rename(stage, target)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, OSError) as error:
