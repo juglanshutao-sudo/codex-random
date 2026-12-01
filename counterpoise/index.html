@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>悬衡 · Counterpoise — 悬挂雕塑工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23273430'/%3E%3Cpath d='M32 5v12M10 24l44-13M13 23v15m38-26v13' fill='none' stroke='%23f6f2e7' stroke-width='2'/%3E%3Ccircle cx='13' cy='45' r='9' fill='%23dd6549'/%3E%3Cpath d='M40 25h22a11 11 0 0 1-22 0' fill='%23d3a54d'/%3E%3C/svg%3E">
+<style>:root {
+  color-scheme: light;
+  --paper: #f8f7f2;
+  --ink: #222e2a;
+  --muted: #626a61;
+  --hair: #c8c8bb;
+  --rust: #a43b26;
+  --teal: #376c5c;
+  --serif: "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif;
+  --sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
+button, input { font: inherit; color: inherit; }
+button { background: transparent; cursor: pointer; border: 0; padding: 0; }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+button:disabled { cursor: default; opacity: .45; }
+h1, h2, h3, p { margin: 0; }
+[hidden], .defs { display: none !important; }
+.icon { height: 18px; width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.mast { border-bottom: 1px solid var(--hair); }
+.mast-inner, .page { width: min(1240px, calc(100% - 9vw)); margin: 0 auto; }
+.mast-inner { min-height: 69px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.brand, nav, .text-button, .export, .flat-button, .toggle-button, .reset, .brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand { gap: 10px; white-space: nowrap; }
+.brandmark { width: 36px; height: 36px; }
+.brand b { font: 700 23px var(--serif); letter-spacing: .08em; }
+.wordmark { font: italic 20px Georgia, serif; border-left: 1px solid var(--hair); padding-left: 12px; margin-left: 2px; }
+nav { gap: 24px; font-size: 13px; }
+.text-button { min-height: 40px; }
+.text-button:hover, .reset:hover { color: var(--rust); }
+.export { padding: 9px 16px; background: var(--ink); color: #fffdf4; border: 1px solid var(--ink); }
+.export:hover { background: #3d4b43; }
+.intro { padding: 31px 0 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.overline, .fig, .view-label, .shelf-head span, .card-num { font: 10px/1.35 var(--mono); letter-spacing: .13em; }
+.overline { color: var(--muted); display: flex; align-items: center; gap: 9px; }
+.red-line { width: 22px; height: 2px; background: var(--rust); }
+h1 { font: 700 clamp(32px, 3.4vw, 48px)/1.32 var(--serif); letter-spacing: .015em; margin: 6px 0 7px; }
+.intro p { color: var(--muted); font-size: 14px; }
+.collection-tag { display: grid; gap: 0; text-align: right; color: var(--muted); font-size: 12px; padding-bottom: 3px; }
+.folio { color: var(--ink); font: 30px/1.1 Georgia, serif; }
+.folio i { font: 15px var(--mono); color: var(--muted); }
+.workspace { display: grid; grid-template-columns: minmax(0, 2.16fr) minmax(284px, 1fr); border: 1px solid #b6b8a9; }
+.plate { min-width: 0; display: flex; flex-direction: column; background: #f1efe4; border-right: 1px solid #b6b8a9; }
+.art-frame { position: relative; min-height: 360px; flex: 1; overflow: hidden; isolation: isolate; background-color: #f0eee2;
+  background-image: radial-gradient(ellipse at 48% 44%, #faf8ee96, transparent 73%), radial-gradient(#56594528 .7px, transparent .96px);
+  background-size: auto, 14px 14px;
+}
+.sheet-heading { position: absolute; z-index: 2; top: 20px; left: 23px; pointer-events: none; }
+.fig { color: var(--rust); display: block; margin-bottom: 5px; }
+.sheet-heading h2 { font: 600 28px/1.45 var(--serif); letter-spacing: .06em; }
+.sheet-heading i { font: italic 17px Georgia, serif; color: #586159; }
+#art { position: absolute; left: 2%; top: 2%; width: 96%; height: 94%; display: block; overflow: hidden; }
+#art [data-pivot], #art [data-pivot] * { touch-action: none; cursor: ew-resize; }
+#art [data-slot] { cursor: pointer; }
+.register { position: absolute; width: 9px; height: 9px; pointer-events: none; opacity: .55; }
+.r1 { left: 12px; top: 12px; border-left: 1px solid #666c60; border-top: 1px solid #666c60; }
+.r2 { right: 12px; top: 12px; border-right: 1px solid #666c60; border-top: 1px solid #666c60; }
+.r3 { left: 12px; bottom: 12px; border-left: 1px solid #666c60; border-bottom: 1px solid #666c60; }
+.r4 { right: 12px; bottom: 12px; border-right: 1px solid #666c60; border-bottom: 1px solid #666c60; }
+.view-label { position: absolute; bottom: 16px; left: 24px; color: #5e655d; font-size: 9px; pointer-events: none; }
+.sheet-scale { position: absolute; right: 26px; bottom: 20px; height: 7px; width: 38px; border-bottom: 1px solid #73796c; background: repeating-linear-gradient(90deg, #73796c 0 1px, transparent 1px 9px); }
+.board-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--hair); padding: 7px 20px; background: #f6f5ee; }
+.flat-button, .toggle-button { font-size: 13px; min-height: 32px; }
+.flat-button { border: 1px solid #b6b8ab; padding: 4px 10px; }
+.flat-button:hover, .flat-button[aria-pressed=true] { color: var(--rust); border-color: var(--rust); }
+.switch { display: inline-flex; width: 29px; height: 16px; padding: 2px; align-items: center; border: 1px solid var(--muted); border-radius: 12px; }
+.switch i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+[aria-pressed=true] .switch { background: var(--teal); border-color: var(--teal); }
+[aria-pressed=true] .switch i { margin-left: auto; background: #fffdf7; }
+#swap-panel { padding: 11px 20px 15px; border-top: 1px solid var(--hair); background: #f6f5ee; }
+#swap-message { font-size: 13px; padding-bottom: 5px; }
+#slots { display: flex; flex-wrap: wrap; gap: 6px; }
+#slots button { border: 1px solid var(--hair); padding: 5px 9px; font-size: 13px; }
+#slots button[aria-pressed=true] { border-color: var(--rust); color: var(--rust); }
+.console { display: flex; flex-direction: column; gap: 0; padding: 22px clamp(18px,2.3vw,32px) 17px; }
+.console-head h2 { font: 700 25px/1.45 var(--serif); margin: 2px 0 9px; }
+.progress { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.status-dot { width: 7px; height: 7px; background: var(--rust); border-radius: 50%; }
+.console.complete .status-dot { background: var(--teal); }
+#progress-bars { margin-left: auto; display: flex; gap: 3px; }
+#progress-bars i { width: 12px; height: 4px; background: #d5d6cb; }
+#progress-bars i.ok { background: var(--teal); }
+.arm-caption { margin: 17px 0 7px; font-size: 12px; color: var(--muted); }
+.arm-list { display: grid; gap: 5px; }
+.arm-row { display: flex; align-items: center; gap: 9px; text-align: left; width: 100%; padding: 8px 10px; min-height: 40px; border: 1px solid #d0d1c6; }
+.arm-row[aria-pressed=true] { border-color: #788579; background: #e8ebdf; }
+.arm-row:hover { border-color: #879184; }
+.arm-letter { display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; border: 1px solid #a6ad9f; font: 12px var(--mono); }
+.arm-row[aria-pressed=true] .arm-letter { color: #fff; background: var(--ink); border-color: var(--ink); }
+.arm-name { font-size: 14px; }
+.arm-angle { font: 13px var(--mono); margin-left: auto; }
+.arm-angle.ok { color: var(--teal); }
+.adjust { margin: 17px 0 14px; padding: 15px 0 0; border-top: 1px solid var(--hair); }
+.adjust-title, .slider-line, .ticks { display: flex; align-items: center; justify-content: space-between; }
+.adjust-title label { font-size: 14px; }
+#value { font: 25px/1 Georgia, serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+.slider-line { gap: 10px; margin-top: 11px; }
+.nudge { border: 1px solid #b8bdaf; width: 31px; min-width: 31px; height: 31px; font: 20px/1 var(--mono); }
+.nudge:hover { background: #eaecdf; }
+#pivot { appearance: none; background: transparent; accent-color: var(--rust); width: 100%; min-width: 0; margin: 0; height: 28px; cursor: pointer; }
+#pivot::-webkit-slider-runnable-track { height: 2px; background: #9b9f90; }
+#pivot::-webkit-slider-thumb { -webkit-appearance: none; background: var(--rust); border: 2px solid var(--paper); outline: 1px solid var(--rust); height: 14px; width: 14px; border-radius: 50%; margin-top: -6px; }
+#pivot::-moz-range-track { background: #9b9f90; height: 2px; }
+#pivot::-moz-range-thumb { background: var(--rust); width: 13px; height: 13px; border-radius: 50%; }
+.ticks { margin: 0 40px; font: 10px var(--mono); color: var(--muted); }
+#advice { font-size: 13px; color: var(--muted); margin-top: 11px; }
+.reset { align-self: start; margin-top: auto; padding-top: 5px; font-size: 12px; color: var(--muted); min-height: 30px; }
+.reset .icon { width: 15px; height: 15px; }
+.shelf { margin: 23px 0 30px; }
+.shelf-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 11px; }
+.shelf-head h2 { font: 600 18px var(--serif); }
+.shelf-head span { color: var(--muted); font-size: 9px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.study-card { position: relative; min-width: 0; display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 13px; text-align: left; padding: 8px 15px 8px 9px; border: 1px solid var(--hair); }
+.study-card:hover { border-color: #7d877b; }
+.study-card[aria-pressed=true] { border-color: var(--rust); }
+.study-thumb { width: 74px; height: 62px; background: #eae8dc; overflow: hidden; }
+.study-thumb svg { width: 100%; height: 100%; }
+.card-num { font-size: 9px; color: var(--muted); letter-spacing: .06em; }
+.study-card[aria-pressed=true] .card-num { color: var(--rust); }
+.card-title { display: block; font: 600 17px/1.5 var(--serif); }
+.card-en { font: italic 14px/1.2 Georgia, serif; color: var(--muted); display: block; }
+.card-end { color: var(--muted); font-size: 17px; }
+.study-card[aria-pressed=true] .card-end { color: var(--rust); }
+dialog { width: min(475px, calc(100% - 32px)); max-height: 85dvh; border: 1px solid #8f9588; padding: 23px 28px 27px; background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: #1828205e; }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; }
+.icon-only { display: grid; place-items:center; width: 36px; height: 36px; }
+dialog h2 { font: 700 29px var(--serif); margin-bottom: 12px; }
+dialog p { font-size: 15px; line-height: 1.8; }
+dialog h3 { font-size: 16px; margin-top: 15px; }
+.formula { margin: 12px 0; padding: 12px; background: #e8ebdf; font: italic 24px Georgia, serif; text-align: center; }
+dialog .small-note { border-top: 1px solid var(--hair); margin-top: 15px; padding-top: 12px; font-size: 13px; color: var(--muted); }
+.notice { position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); bottom: 18px; width: max-content; max-width: calc(100% - 24px); background: var(--ink); color: #fffdf4; padding: 9px 16px; font-size: 14px; box-shadow: 0 5px 18px #232d2522; pointer-events: none; }
+.notice:empty { display: none; }
+@media (min-width: 1150px) { .art-frame { min-height: 405px; } .console { padding-top: 25px; padding-bottom: 20px; } .arm-row { min-height: 44px; } }
+@media (max-width: 860px) {
+  .mast-inner, .page { width: calc(100% - 40px); }
+  .workspace { grid-template-columns: minmax(0,1.55fr) minmax(260px,1fr); }
+  .study-card { gap: 9px; grid-template-columns: 55px 1fr; padding-right: 10px; }
+  .study-thumb { width: 55px; height: 54px; }
+  .card-end { display: none; }
+}
+@media (max-width: 670px) {
+  .mast-inner, .page { width: calc(100% - 28px); }
+  .mast-inner { min-height: 57px; } nav { gap: 13px; }
+  .brand { gap: 5px; } .brandmark { width: 29px; } .brand b { font-size: 20px; } .wordmark { display: none; }
+  .text-button { gap: 5px; } .export { padding: 8px 10px; gap: 5px; }
+  .intro { padding: 22px 0 16px; } h1 { font-size: clamp(26px,7.6vw,36px); }
+  .intro p { font-size: 13px; } .collection-tag { display: none; } .overline { font-size: 9px; }
+  .workspace { display: block; } .plate { border: 0; border-bottom: 1px solid var(--hair); }
+  .art-frame { flex: none; min-height: 0; height: clamp(284px, 71vw, 375px); }
+  .sheet-heading { top: 14px; left: 16px; } .sheet-heading h2 { font-size: 21px; }
+  .sheet-heading i { font-size: 13px; } .fig { font-size: 9px; margin-bottom: 1px; }
+  .board-tools { padding: 6px 12px; } .console { padding: 17px; }
+  .console-head { display: flex; align-items: baseline; gap: 10px; flex-direction: row-reverse; justify-content: start; }
+  .console-head h2 { font-size: 22px; } .arm-caption { margin-top: 10px; } .adjust { margin-top: 12px; }
+  .arm-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .arm-row { padding: 7px; gap: 5px; } .arm-name { font-size: 12px; } .arm-angle { font-size: 11px; }
+  .view-label { font-size: 8px; left: 15px; } .sheet-scale { right: 15px; }
+  .shelf { margin: 18px 0 23px; } .cards { gap: 6px; }
+  .study-card { grid-template-columns: 1fr; gap: 4px; padding: 6px; }
+  .study-thumb { width: 100%; height: 55px; } .card-num { font-size: 8px; }
+  .card-title { font-size: 15px; } .card-en { font-size: 12px; }
+}
+
+@media (max-width: 670px) {
+  #art [data-pivot] text { font-size: 2.55px; paint-order: stroke; stroke: #f3f1e5; stroke-width: .4px; }
+  #art .pin-ring { r: 1.18px; }
+  #art .pin-hit { r: 3.5px; }
+  .nudge { min-width: 36px; height: 36px; }
+  .flat-button, .toggle-button, .study-card, .arm-row { min-height: 36px; }
+}
+
+.sheet-scale {
+  height: 5px; border-left: 1px solid #73796c; border-right: 1px solid #73796c;
+  background: none; text-align: center; pointer-events: none;
+}
+.sheet-scale span { position: relative; display: block; top: -13px; white-space: nowrap; font: 9px var(--mono); color: #555f55; }
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3.2-.9 6.3-.4 9 1.3 2.7-1.7 5.8-2.2 9-1.3v13c-3.5-.8-6.3-.4-9 1.3-2.7-1.7-5.5-2.1-9-1.3zm9 1.3v13"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h16m-4-4 4 4-4 4M21 17H5m4-4-4 4 4 4"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .7 7M4 4v6h6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<header class="mast"><div class="mast-inner">
+<div class="brand"><svg class="brandmark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1v9M4 17l39-11M9 16v12M39 8v13" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1 31c0-5 4-8 9-8 4 0 7 4 7 8 0 5-4 9-9 9-4 0-7-4-7-9Z" fill="#c24c32"/><path d="M29 20h18a9 9 0 0 1-18 0Z" fill="currentColor"/></svg><b>悬衡</b><span class="wordmark">Counterpoise</span></div>
+<nav aria-label="工作台工具"><button class="text-button" id="manual-open"><svg class="icon"><use href="#i-book"/></svg><span>平衡原理</span></button><button class="export" id="export"><svg class="icon"><use href="#i-download"/></svg>导出图版</button></nav>
+</div></header>
+<main class="page">
+<div class="intro"><div><div class="overline"><span class="red-line"></span>KINETIC SCULPTURE LAB</div><h1>悬挂雕塑工作台</h1><p>拖动圆形悬点，交换吊片，让每一根横杆回到水平。</p></div>
+<div class="collection-tag"><span>馆藏习作</span><span id="folio" class="folio">01 <i>/ 03</i></span></div></div>
+<div class="workspace">
+<section class="plate" aria-label="当前雕塑">
+<div class="art-frame">
+<div class="sheet-heading"><span class="fig" id="fig"></span><h2 id="study-title"></h2><i id="study-en" lang="en"></i></div>
+<div class="register r1"></div><div class="register r2"></div><div class="register r3"></div><div class="register r4"></div>
+<svg id="art" aria-label="雕塑正视图，选择悬点可移动，交换模式下可选择吊片" role="group"></svg>
+<span class="view-label" aria-hidden="true">正视图 / FRONT ELEVATION</span>
+<div class="sheet-scale" aria-hidden="true"><span>5 cm</span></div>
+</div>
+<div class="board-tools"><button id="guides" class="toggle-button" type="button" aria-pressed="true"><span class="switch"><i></i></span>水平基准线</button><button id="swap" class="flat-button" type="button" aria-pressed="false"><svg class="icon"><use href="#i-swap"/></svg><span>交换吊片</span></button></div>
+<div id="swap-panel" hidden><p id="swap-message"></p><div id="slots" role="group" aria-label="选择要交换的两枚吊片"></div></div>
+</section>
+<section class="console" aria-labelledby="control-title"><div class="console-head"><div class="overline">SUSPENSION</div><h2 id="control-title">悬点调校</h2></div>
+<div class="progress"><span class="status-dot"></span><span id="progress"></span><span id="progress-bars" aria-hidden="true"></span></div>
+<div class="arm-caption">选择横杆</div>
+<div class="arm-list" id="arm-list" role="group" aria-label="选择横杆"></div>
+<div class="adjust"><div class="adjust-title"><label for="pivot">悬点位置</label><output id="value" for="pivot"></output></div>
+<div class="slider-line"><button id="minus" class="nudge" aria-label="悬点左移 0.1">−</button><input id="pivot" type="range" step="0.1" min="10" max="90" aria-describedby="advice"><button id="plus" class="nudge" aria-label="悬点右移 0.1">+</button></div>
+<div class="ticks"><span>10</span><span>50</span><span>90</span></div>
+<p id="advice"></p></div>
+<button id="reset" class="reset"><svg class="icon"><use href="#i-reset"/></svg>复位本件习作</button>
+</section></div>
+<section class="shelf" aria-labelledby="shelf-title"><div class="shelf-head"><h2 id="shelf-title">选择习作</h2><span>STUDY COLLECTION</span></div><div id="studies" class="cards" role="group" aria-label="馆藏习作"></div></section>
+</main>
+<dialog id="manual"><div class="dialog-head"><div class="overline">FIELD NOTES</div><button id="manual-close" class="icon-only" aria-label="关闭平衡原理"><svg class="icon"><use href="#i-close"/></svg></button></div><h2>平衡原理</h2>
+<p>先看哪边低，再把悬点往低的一边移。当悬点正好位于整根横杆的重心上方，横杆就会水平。</p>
+<div class="formula">x̄ = Σ(mx) / Σm</div><p>每件吊片的质量乘以它的位置，相加后除以总质量，就得到重心刻度。横杆自身的质量算在刻度 50。挂着另一根横杆的地方，承受下方整组的总重量。</p>
+<h3>试一次交换</h3><p>交换两根杆上的吊片，看看哪些杆一起倾斜。再只移动下层杆的悬点，上层杆承受的总重量保持相同。</p>
+<p class="small-note">每根横杆与高出杆身的吊耳视为刚体。面板显示静止倾角，左右偏差在 1.5° 内即判平衡。模型忽略风、碰撞与摆动。</p></dialog>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<noscript>此工作台需要开启 JavaScript。</noscript>
+<script>
+(function () {
+  "use strict";
+
+  const levelTolerance = 1.5;
+  const owns = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+
+  function initial(study) {
+    const pivots = Object.fromEntries(study.arms.map(arm => [arm.id, arm.start]));
+    const slots = [];
+    for (const arm of study.arms) {
+      for (const load of arm.loads) {
+        if (load.leaf !== undefined) slots.push([load.leaf, load.leaf]);
+      }
+    }
+    return { pivots, leaves: Object.fromEntries(slots) };
+  }
+
+  function setPivot(study, state, id, value) {
+    if (!study.arms.some(arm => arm.id === id)) return state;
+    if (typeof value !== "number" && !(typeof value === "string" && value.trim())) {
+      return state;
+    }
+    const number = Number(value);
+    if (!Number.isFinite(number)) return state;
+    const pivot = Math.round(10 * Math.max(10, Math.min(90, number))) / 10;
+    return { ...state, pivots: { ...state.pivots, [id]: pivot } };
+  }
+
+  function swap(study, state, slotA, slotB) {
+    if (slotA === slotB || !owns(state.leaves, slotA) || !owns(state.leaves, slotB)) return state;
+    const leafA = state.leaves[slotA];
+    const leafB = state.leaves[slotB];
+    if (!owns(study.leaves, leafA) || !owns(study.leaves, leafB)) return state;
+    return { ...state, leaves: { ...state.leaves, [slotA]: leafB, [slotB]: leafA } };
+  }
+
+  function measure(study, state) {
+    const byId = new Map(study.arms.map(arm => [arm.id, arm]));
+    const results = new Map();
+
+    function weigh(arm) {
+      if (results.has(arm.id)) return results.get(arm.id);
+      let mass = arm.mass;
+      let moment = arm.mass * 50; // A uniform rod carries its own weight at its midpoint.
+      for (const load of arm.loads) {
+        // A vertical suspension transmits the entire child's weight at this attachment.
+        const loadMass = load.arm !== undefined
+          ? weigh(byId.get(load.arm)).mass
+          : study.leaves[state.leaves[load.leaf]].mass;
+        mass += loadMass;
+        moment += loadMass * load.at;
+      }
+      const pivot = state.pivots[arm.id];
+      const center = mass ? moment / mass : pivot;
+      const torque = (moment - mass * pivot) * arm.span / 100;
+      const offset = mass ? torque / mass : 0;
+      const angle = Math.atan2(offset, arm.rise) * 180 / Math.PI;
+      const result = { mass, center, angle, torque, balanced: Math.abs(angle) <= levelTolerance };
+      results.set(arm.id, result);
+      return result;
+    }
+
+    const entries = study.arms.map(arm => [arm.id, weigh(arm)]);
+    const total = entries.length;
+    const balanced = entries.filter(([, arm]) => arm.balanced).length;
+    return { arms: Object.fromEntries(entries), balanced, total, complete: total > 0 && balanced === total };
+  }
+
+  const api = { initial, measure, setPivot, swap };
+  globalThis.MobileModel = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})();
+
+</script>
+<script>
+globalThis.MobileStudies = [
+  {
+    id: 'red-meridian',
+    title: '赤昼',
+    en: 'Red Meridian',
+    arms: [
+      {
+        id: 'root', name: '日轴', span: 52, mass: 10, rise: 5, start: 45,
+        loads: [
+          { at: 3, drop: 12, leaf: 'sun' },
+          { at: 43, drop: 29, leaf: 'stone' },
+          { at: 97, drop: 5, arm: 'branch' }
+        ]
+      },
+      {
+        id: 'branch', name: '风枝', span: 27, mass: 8, rise: 4.5, start: 42,
+        loads: [
+          { at: 4, drop: 6, leaf: 'sail' },
+          { at: 96, drop: 14, leaf: 'fin' }
+        ]
+      }
+    ],
+    leaves: {
+      sun:   { name: '朱日', mass: 64, shape: 'disc', color: '#ce4a32', size: 16 },
+      stone: { name: '墨石', mass: 11, shape: 'pebble', color: '#263836', size: 7 },
+      sail:  { name: '玄帆', mass: 23, shape: 'sail', color: '#263836', size: 12 },
+      fin:   { name: '青鳍', mass: 17, shape: 'fin', color: '#477a70', size: 12 }
+    }
+  },
+  {
+    id: 'blue-tides',
+    title: '蓝汐',
+    en: 'Blue Tides',
+    arms: [
+      {
+        id: 'root', name: '潮轴', span: 56, mass: 12, rise: 6, start: 44,
+        loads: [
+          { at: 5, drop: 15, arm: 'ebb' },
+          { at: 95, drop: 5, arm: 'flood' }
+        ]
+      },
+      {
+        id: 'ebb', name: '退潮枝', span: 29, mass: 8, rise: 4, start: 52,
+        loads: [
+          { at: 4, drop: 6, leaf: 'shell' },
+          { at: 96, drop: 14, leaf: 'wave' }
+        ]
+      },
+      {
+        id: 'flood', name: '涨潮枝', span: 25, mass: 7, rise: 4, start: 42,
+        loads: [
+          { at: 5, drop: 6, leaf: 'shoal' },
+          { at: 95, drop: 18, leaf: 'buoy' }
+        ]
+      }
+    ],
+    leaves: {
+      shell: { name: '金贝', mass: 31, shape: 'fan', color: '#d5a349', size: 13 },
+      wave:  { name: '青浪', mass: 38, shape: 'crescent', color: '#477a70', size: 15 },
+      shoal: { name: '潮眼', mass: 29, shape: 'lens', color: '#477a70', size: 13 },
+      buoy:  { name: '墨浮', mass: 17, shape: 'pebble', color: '#263836', size: 9 }
+    }
+  },
+  {
+    id: 'flock-study',
+    title: '鸟群',
+    en: 'Flock Study',
+    arms: [
+      {
+        id: 'root', name: '天际轴', span: 52, mass: 12, rise: 6, start: 34,
+        loads: [
+          { at: 5, drop: 5, arm: 'flight' },
+          { at: 95, drop: 13, leaf: 'kite' }
+        ]
+      },
+      {
+        id: 'flight', name: '回旋枝', span: 38, mass: 8, rise: 5, start: 70,
+        loads: [
+          { at: 5, drop: 14, leaf: 'raven' },
+          { at: 95, drop: 5, arm: 'glide' }
+        ]
+      },
+      {
+        id: 'glide', name: '滑翔枝', span: 30, mass: 7, rise: 4, start: 41,
+        loads: [
+          { at: 4, drop: 7, arm: 'wing' },
+          { at: 96, drop: 7, leaf: 'swift' }
+        ]
+      },
+      {
+        id: 'wing', name: '翼尖枝', span: 21, mass: 5, rise: 3, start: 56,
+        loads: [
+          { at: 4, drop: 6, leaf: 'tern' },
+          { at: 96, drop: 10, leaf: 'wren' }
+        ]
+      }
+    ],
+    leaves: {
+      kite:  { name: '赤鸢', mass: 46, shape: 'sail', color: '#ce4a32', size: 16 },
+      raven: { name: '渡鸦', mass: 24, shape: 'fan', color: '#263836', size: 13 },
+      swift: { name: '雨燕', mass: 22, shape: 'fin', color: '#263836', size: 12 },
+      tern:  { name: '白额燕鸥', mass: 12, shape: 'arch', color: '#477a70', size: 8 },
+      wren:  { name: '金鹪鹩', mass: 15, shape: 'lens', color: '#d5a349', size: 9 }
+    }
+  }
+];
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = globalThis.MobileStudies;
+}
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const namespace = "http://www.w3.org/2000/svg";
+  const metal = "#303938";
+  const wire = "#575c55";
+  const brass = "#a67d45";
+  const accent = "#b54530";
+  const paper = "#f7f3e9";
+
+  // The origin of each sheet is its suspension hole. Outlines span 100 units.
+  const sheets = {
+    disc: {
+      height: 91,
+      outline: "M -3 -3 C 22 -5 45 10 49 34 C 55 60 39 82 14 89 C -11 96 -37 83 -46 60 C -57 34 -46 10 -23 1 C -17 -1 -10 -2 -3 -3 Z"
+    },
+    pebble: {
+      height: 66,
+      outline: "M -8 -2 C 10 -7 31 2 43 16 C 53 29 53 44 40 55 C 23 70 -2 68 -25 61 C -42 55 -53 42 -49 27 C -45 14 -29 3 -8 -2 Z"
+    },
+    sail: {
+      height: 88,
+      outline: "M -4 -3 Q -1 -6 2 -2 C 14 22 33 47 49 58 Q 52 60 48 63 C 29 75 -11 87 -47 88 Q -52 88 -49 83 C -28 56 -13 23 -4 -3 Z"
+    },
+    fin: {
+      height: 62,
+      outline: "M -11 -1 C 7 -7 34 -2 50 4 C 44 23 22 45 -4 54 C -19 60 -36 63 -50 61 C -45 40 -32 10 -11 -1 Z"
+    },
+    crescent: {
+      height: 68,
+      outline: "M -35 0 C -23 -5 -5 -6 5 -4 C -9 10 -13 24 0 33 C 13 43 35 39 50 27 C 43 54 22 69 -3 68 C -30 67 -50 46 -50 23 C -50 13 -44 5 -35 0 Z"
+    },
+    arch: {
+      height: 65,
+      outline: "M -50 59 C -47 30 -28 -4 0 -4 C 27 -4 46 22 50 51 L 29 65 C 28 43 15 23 2 23 C -12 23 -23 41 -25 63 Z"
+    },
+    lens: {
+      height: 52,
+      outline: "M -12 -1 C 12 -5 33 7 50 20 C 34 39 11 52 -9 51 C -27 50 -39 42 -50 33 C -41 17 -29 4 -12 -1 Z"
+    },
+    fan: {
+      height: 81,
+      outline: "M -4 -3 Q -1 -5 2 -2 L 50 58 Q 36 72 16 78 Q -3 84 -22 78 Q -38 73 -50 64 Z"
+    }
+  };
+
+  function geometry(study, state, measured) {
+    const arms = new Map(study.arms.map(arm => [arm.id, arm]));
+    const nodes = [];
+    const threads = [];
+    const leaves = [];
+    const bounds = { left: 0, right: 0, top: 0, bottom: 0 };
+
+    function include(x, y) {
+      bounds.left = Math.min(bounds.left, x);
+      bounds.right = Math.max(bounds.right, x);
+      bounds.top = Math.min(bounds.top, y);
+      bounds.bottom = Math.max(bounds.bottom, y);
+    }
+
+    function place(arm, x, y) {
+      const pivot = state ? state.pivots[arm.id] : arm.start;
+      const angle = measured ? measured.arms[arm.id].angle : 0;
+      const radians = angle * Math.PI / 180;
+      const cos = Math.cos(radians);
+      const sin = Math.sin(radians);
+      const left = -arm.span * pivot / 100;
+      const right = left + arm.span;
+      const point = at => ({
+        x: x + at * cos - arm.rise * sin,
+        y: y + at * sin + arm.rise * cos
+      });
+      const node = { arm, x, y, angle, left, right, cos, sin };
+      nodes.push(node);
+      include(x, y);
+      for (const end of [left, right]) {
+        const tip = point(end);
+        include(tip.x, tip.y);
+      }
+      for (const load of arm.loads) {
+        const start = point(left + arm.span * load.at / 100);
+        const endY = start.y + load.drop;
+        threads.push({ x: start.x, y: start.y, endY });
+        if (load.arm !== undefined) {
+          place(arms.get(load.arm), start.x, endY);
+        } else {
+          const leaf = study.leaves[state ? state.leaves[load.leaf] : load.leaf];
+          const profile = sheets[leaf.shape] || sheets.disc;
+          leaves.push({ slot: load.leaf, owner: arm, leaf, profile, x: start.x, y: endY });
+          include(start.x - leaf.size * 0.51, endY - leaf.size * 0.06);
+          include(start.x + leaf.size * 0.51, endY + leaf.size * profile.height / 100);
+        }
+      }
+    }
+
+    place(study.arms[0], 0, 0);
+    return { nodes, threads, leaves, bounds };
+  }
+
+  function render(svg, study, state, measured, options = {}) {
+    const { clean, guides, selectedArm, swapMode, selectedSlot } = options;
+    const scene = geometry(study, state, measured);
+    // A level reference frame keeps normal edits from zooming or panning the artwork.
+    const rest = geometry(study, null, null).bounds;
+    const width = rest.right - rest.left;
+    const left = Math.min(rest.left - width * 0.065, scene.bounds.left - 1.9);
+    const right = Math.max(rest.right + width * 0.065, scene.bounds.right + 1.9);
+    const top = Math.min(rest.top - 6.2, scene.bounds.top - 2.8);
+    const bottom = Math.max(rest.bottom + 3.8, scene.bounds.bottom + 1.9);
+    const viewWidth = right - left;
+    const viewHeight = bottom - top;
+    svg.setAttribute("viewBox", [left, top, viewWidth, viewHeight].join(" "));
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+    const fragment = svg.ownerDocument.createDocumentFragment();
+    function element(parent, name, attributes) {
+      const item = svg.ownerDocument.createElementNS(namespace, name);
+      for (const [key, value] of Object.entries(attributes)) item.setAttribute(key, value);
+      parent.appendChild(item);
+      return item;
+    }
+    function line(parent, x1, y1, x2, y2, color, weight, extra = {}) {
+      return element(parent, "line", {
+        x1, y1, x2, y2, stroke: color, "stroke-width": weight, "stroke-linecap": "round", ...extra
+      });
+    }
+    function circle(parent, cx, cy, r, fill, extra = {}) {
+      return element(parent, "circle", { cx, cy, r, fill, ...extra });
+    }
+
+    const rig = element(fragment, "g", { "aria-hidden": "true", "pointer-events": "none" });
+    line(rig, 0, top + 0.5, 0, 0, wire, 0.105);
+    circle(rig, 0, top + 0.5, 0.24, metal);
+    for (const thread of scene.threads) {
+      line(rig, thread.x, thread.y, thread.x, thread.endY, wire, 0.105);
+    }
+    for (const node of scene.nodes) {
+      const { x, y, angle, left: start, right: end, sin, cos, arm } = node;
+      const selected = !clean && selectedArm === arm.id;
+      if (!clean && guides) {
+        const midX = x - arm.rise * sin;
+        const midY = y + arm.rise * cos;
+        const halfLength = arm.span * 0.24;
+        line(rig, midX - halfLength, midY, midX + halfLength, midY, selected ? accent : wire, 0.11, {
+          "stroke-dasharray": "0.72 0.48", opacity: selected ? 0.85 : 0.58
+        });
+      }
+      const rod = element(rig, "g", { transform: "translate(" + x + " " + y + ") rotate(" + angle + ")" });
+      const feet = Math.min(1.05, arm.rise * 0.2);
+      element(rod, "path", {
+        d: "M " + (-feet) + " " + arm.rise + " L -0.17 0.12 Q 0 -0.22 0.17 0.12 L " + feet + " " + arm.rise,
+        fill: "none", stroke: wire, "stroke-width": 0.11, "stroke-linejoin": "round"
+      });
+      line(rod, start, arm.rise, end, arm.rise, metal, 0.22);
+      line(rod, -feet - 0.12, arm.rise, feet + 0.12, arm.rise, metal, 0.39);
+      for (const load of arm.loads) {
+        const at = start + arm.span * load.at / 100;
+        circle(rod, at, arm.rise, 0.22, metal);
+      }
+    }
+
+    for (const item of scene.leaves) {
+      const { slot, owner, leaf, profile, x, y } = item;
+      const chosen = !clean && swapMode && selectedSlot === slot;
+      const group = element(fragment, "g", {
+        transform: "translate(" + x + " " + y + ")",
+        ...(clean ? {} : {
+          "data-slot": slot, "data-owner": owner.id, tabindex: 0, role: "button", cursor: "pointer",
+          "aria-label": swapMode ? "选择交换挂片，" + leaf.name : "选择" + owner.name + "，挂片" + leaf.name,
+          "aria-pressed": swapMode ? Boolean(chosen) : selectedArm === owner.id
+        })
+      });
+      if (!clean) element(group, "title", {}).textContent = leaf.name + " · " + leaf.mass + " g";
+      const face = element(group, "g", { transform: "scale(" + leaf.size / 100 + ")" });
+      if (chosen) {
+        element(face, "path", {
+          d: profile.outline, fill: "none", stroke: accent, "stroke-width": 7,
+          "stroke-linejoin": "round", "stroke-dasharray": "3 5"
+        });
+      }
+      element(face, "path", {
+        d: profile.outline, fill: leaf.color, stroke: metal, "stroke-width": 0.38,
+        "stroke-opacity": 0.18, "stroke-linejoin": "round"
+      });
+      circle(group, 0, 0, 0.21, brass, { stroke: metal, "stroke-width": 0.09 });
+      line(group, 0, -0.55, 0, -0.04, metal, 0.105);
+      if (!clean && swapMode) {
+        circle(group, 0, 0, 0.7, "none", {
+          stroke: chosen ? accent : brass, "stroke-width": chosen ? 0.19 : 0.12
+        });
+      }
+    }
+
+    for (const [index, node] of scene.nodes.entries()) {
+      const { arm, x, y, cos, sin } = node;
+      const selected = !clean && selectedArm === arm.id;
+      const pin = element(fragment, "g", {
+        transform: "translate(" + x + " " + y + ")",
+        ...(clean ? {} : {
+          "data-arm": arm.id, "data-pivot": arm.id, "data-span-x": arm.span * cos,
+          "data-span-y": arm.span * sin, tabindex: 0, role: "button", cursor: "grab",
+          "aria-label": "调节" + arm.name + "支点", "aria-pressed": selected
+        })
+      });
+      if (!clean) circle(pin, 0, 0, 2.2, "transparent", {class: "pin-hit"});
+      if (selected) {
+        circle(pin, 0, 0, 0.89, paper, { class: "pin-ring", stroke: accent, "stroke-width": 0.15 });
+      }
+      circle(pin, 0, 0, selected ? 0.36 : 0.35, selected ? accent : brass, {
+        stroke: selected ? accent : metal, "stroke-width": 0.095
+      });
+      if (!clean && guides) {
+        const letter = element(pin, "text", {
+          x: 1.25, y: -0.7, fill: selected ? accent : wire, "font-family": "monospace",
+          "font-size": 1.65, "font-weight": 600, "pointer-events": "none", "aria-hidden": "true"
+        });
+        letter.textContent = String.fromCharCode(65 + index);
+      }
+    }
+    svg.replaceChildren(fragment);
+  }
+
+  globalThis.MobileDrawing = { render };
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const ns = "http://www.w3.org/2000/svg";
+  const ink = "#253330";
+  const quiet = "#505e56";
+  const red = "#b73c2a";
+  const serif = 'Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif';
+  const mono = '"Courier New", "Noto Sans Mono CJK SC", monospace';
+  const sans = '"Helvetica Neue", Arial, "Noto Sans CJK SC", "PingFang SC", sans-serif';
+
+  function element(parent, tag, attributes = {}, value) {
+    const node = parent.ownerDocument.createElementNS(ns, tag);
+    for (const [key, attribute] of Object.entries(attributes)) {
+      node.setAttribute(key, attribute);
+    }
+    if (value !== undefined) node.textContent = value;
+    parent.appendChild(node);
+    return node;
+  }
+
+  function svg(study, state, measured) {
+    const doc = document.implementation.createDocument(ns, "svg", null);
+    const sheet = doc.documentElement;
+    sheet.setAttribute("width", "760");
+    sheet.setAttribute("height", "950");
+    sheet.setAttribute("viewBox", "0 0 760 950");
+    sheet.setAttribute("role", "img");
+    sheet.setAttribute("aria-labelledby", "print-title print-description");
+    sheet.setAttribute("lang", "zh-CN");
+    const number = String(globalThis.MobileStudies.findIndex(item => item.id === study.id) + 1)
+      .padStart(2, "0");
+    const status = `已平衡 ${measured.balanced} / ${measured.total}`;
+    element(sheet, "title", { id: "print-title" }, `${study.title} · ${study.en}`);
+    element(sheet, "desc", { id: "print-description" },
+      `悬挂雕塑第 ${number} 号图版。当前姿态与各杆的悬点、倾角和质量记录。${status}。`);
+    element(sheet, "rect", { width: 760, height: 950, fill: "#f7f2e6" });
+
+    function text(x, y, value, size, font, options = {}) {
+      return element(sheet, "text", {
+        x, y, "font-size": size, "font-family": font, fill: ink, ...options
+      }, value);
+    }
+
+    function rule(y, color) {
+      element(sheet, "line", { x1: 44, y1: y, x2: 716, y2: y, stroke: color });
+    }
+
+    text(44, 44, "COUNTERPOISE", 13, mono, { "letter-spacing": 2.5 });
+    text(716, 44, "MOBILE STUDIES", 13, mono, {
+      "text-anchor": "end", "letter-spacing": 2, fill: quiet
+    });
+    rule(59, ink);
+    text(44, 146, study.title, 73, serif);
+    text(48, 187, study.en, 31, serif, { "font-style": "italic" });
+    text(716, 143, number, 76, serif, { "text-anchor": "end", fill: red });
+    text(714, 168, "PLATE", 12, mono, {
+      "text-anchor": "end", "letter-spacing": 2, fill: red
+    });
+
+    // Anchor the register to the foot of the sheet so simpler mobiles have more space.
+    const registerY = 819 - study.arms.length * 30;
+    const drawing = element(sheet, "svg", {
+      x: 34, y: 211, width: 692, height: registerY - 231, "aria-hidden": "true"
+    });
+    globalThis.MobileDrawing.render(drawing, study, state, measured, {
+      selectedArm: null, selectedSlot: null, swapMode: false, guides: false, clean: true
+    });
+
+    rule(registerY, ink);
+    text(44, registerY + 35, "悬挂记录", 22, serif);
+    text(716, registerY + 33, status, 14, sans, { "text-anchor": "end", fill: quiet });
+    const column = [44, 394, 534, 716];
+    ["悬杆", "悬点", "倾角", "支承总质量"].forEach((label, index) => {
+      text(column[index], registerY + 68, label, 13, sans, {
+        fill: quiet, "text-anchor": index === 0 ? "start" : "end"
+      });
+    });
+    rule(registerY + 79, "#c4c2ae");
+    study.arms.forEach((arm, index) => {
+      const reading = measured.arms[arm.id];
+      const y = registerY + 103 + 30 * index;
+      const angle = Number(reading.angle.toFixed(2));
+      const sign = angle < 0 ? "−" : angle > 0 ? "+" : "";
+      text(column[0], y, arm.name, 17, serif);
+      const values = [
+        `${state.pivots[arm.id].toFixed(1)}%`,
+        `${sign}${Math.abs(angle).toFixed(2)}°`,
+        String(reading.mass)
+      ];
+      values.forEach((value, i) => {
+        text(column[i + 1], y, value, 16, mono, { "text-anchor": "end" });
+      });
+    });
+    rule(901, ink);
+    text(44, 925, "悬点从杆的左端起算，右端下倾时角度为正。", 12, sans, { fill: quiet });
+    text(716, 925, "质量单位 g", 12, sans, { fill: quiet, "text-anchor": "end" });
+
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(doc);
+  }
+
+  globalThis.MobilePrint = { svg };
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const studies = MobileStudies;
+  const model = MobileModel;
+  const $ = id => document.getElementById(id);
+  const ns = "http://www.w3.org/2000/svg";
+  const key = "counterpoise.workbench.v1";
+  const sessions = new Map();
+  let current = 0;
+  let active = studies[0].arms[0].id;
+  let guides = true;
+  let swapping = false;
+  let firstSlot = null;
+  let drag = null;
+  let toastTimer;
+
+  function load() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* Storage is optional. */ }
+    for (const s of studies) {
+      let state = model.initial(s);
+      const candidate = saved?.studies?.[s.id];
+      if (candidate) {
+        for (const arm of s.arms) state = model.setPivot(s, state, arm.id, candidate.pivots?.[arm.id]);
+        const slots = Object.keys(state.leaves);
+        const leaves = slots.map(id => candidate.leaves?.[id]);
+        if (new Set(leaves).size === slots.length && leaves.every(id => slots.includes(id))) {
+          state.leaves = Object.fromEntries(slots.map((id, i) => [id, leaves[i]]));
+        }
+      }
+      sessions.set(s.id, state);
+    }
+    const index = studies.findIndex(s => s.id === saved?.current);
+    current = Math.max(0, index);
+    active = studies[current].arms[0].id;
+    guides = saved?.guides !== false;
+  }
+
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify({ current: study().id, guides, studies: Object.fromEntries(sessions) })); }
+    catch { /* The workbench remains usable when storage is disabled. */ }
+  }
+
+  function study() { return studies[current]; }
+  function state() { return sessions.get(study().id); }
+  function part(n) { return String(n + 1).padStart(2, "0"); }
+  function letter(n) { return String.fromCharCode(65 + n); }
+  function angleText(degrees) {
+    const value = Math.abs(degrees) < 0.05 ? 0 : degrees;
+    return (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(1) + "°";
+  }
+  function announce(message) {
+    clearTimeout(toastTimer);
+    $("notice").textContent = message;
+    toastTimer = setTimeout(() => { $("notice").textContent = ""; }, 3500);
+  }
+
+  function makeShelf() {
+    for (const [i, s] of studies.entries()) {
+      const btn = document.createElement("button");
+      btn.className = "study-card";
+      btn.dataset.study = s.id;
+      btn.setAttribute("aria-label", s.title + "，" + s.arms.length + " 根横杆");
+      btn.innerHTML = '<span class="study-thumb" aria-hidden="true"></span><span><span class="card-num"></span><span class="card-title"></span><span class="card-en" lang="en"></span></span><span class="card-end" aria-hidden="true">↗</span>';
+      btn.querySelector(".card-num").textContent = "NO. " + part(i) + " / " + s.arms.length + " 杆";
+      btn.querySelector(".card-title").textContent = s.title;
+      btn.querySelector(".card-en").textContent = s.en;
+      const thumb = document.createElementNS(ns, "svg");
+      const first = model.initial(s);
+      MobileDrawing.render(thumb, s, first, model.measure(s, first), {clean: true, guides: false});
+      btn.firstChild.append(thumb);
+      btn.addEventListener("click", () => {
+        if (current === i) return;
+        current = i;
+        active = s.arms[0].id;
+        swapping = false;
+        firstSlot = null;
+        save();
+        openStudy();
+      });
+      $("studies").append(btn);
+    }
+  }
+
+  function openStudy() {
+    const s = study();
+    $("folio").innerHTML = part(current) + ' <i>/ ' + part(studies.length - 1) + "</i>";
+    $("fig").textContent = "FIG. " + part(current);
+    $("study-title").textContent = s.title;
+    $("study-en").textContent = s.en;
+    Array.from($("studies").children).forEach((b,i) => b.setAttribute("aria-pressed", String(i === current)));
+    $("arm-list").replaceChildren();
+    for (const [i, rod] of s.arms.entries()) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "arm-row";
+      b.dataset.arm = rod.id;
+      b.innerHTML = '<span class="arm-letter"></span><span class="arm-name"></span><span class="arm-angle"></span>';
+      b.children[0].textContent = letter(i);
+      b.children[1].textContent = rod.name;
+      b.addEventListener("click", () => selectArm(rod.id));
+      $("arm-list").append(b);
+    }
+    makeSlots();
+    render();
+  }
+
+  function makeSlots() {
+    $("slots").replaceChildren();
+    for (const id of Object.keys(state().leaves)) {
+      const b = document.createElement("button");
+      b.dataset.slot = id;
+      b.addEventListener("click", () => pickSlot(id));
+      $("slots").append(b);
+    }
+  }
+
+  function render() {
+    const s = study(), st = state(), m = model.measure(s,st);
+    const focused = document.activeElement;
+    const focusedSlot = $("art").contains(focused) ? focused.dataset.slot : null;
+    const focusedArm = $("art").contains(focused) ? focused.dataset.pivot : null;
+    MobileDrawing.render($("art"), s, st, m, {selectedArm:active, swapMode:swapping, selectedSlot:firstSlot, guides, clean:false});
+    updateScale();
+    if (focusedSlot || focusedArm) {
+      const sel = focusedSlot ? '[data-slot="' + focusedSlot + '"][tabindex]' : '[data-pivot="' + focusedArm + '"][tabindex]';
+      $("art").querySelector(sel)?.focus({preventScroll:true});
+    }
+    for (const b of $("arm-list").children) {
+      const result = m.arms[b.dataset.arm];
+      b.setAttribute("aria-pressed", String(active === b.dataset.arm));
+      b.lastChild.textContent = (result.balanced ? "✓ " : "") + angleText(result.angle);
+      b.lastChild.classList.toggle("ok", result.balanced);
+      b.setAttribute("aria-label", b.children[0].textContent + " " + b.children[1].textContent + "，" + angleText(result.angle) + (result.balanced ? "，已平衡" : ""));
+    }
+    document.querySelector(".console").classList.toggle("complete", m.complete);
+    $("progress").textContent = m.complete ? "全部平衡 · " + m.total + " / " + m.total : "已平衡 " + m.balanced + " / " + m.total + " 根";
+    $("progress-bars").replaceChildren(...s.arms.map(a => {
+      const bar = document.createElement("i");
+      if (m.arms[a.id].balanced) bar.className = "ok";
+      return bar;
+    }));
+    const v = st.pivots[active];
+    $("pivot").value = v;
+    $("value").textContent = v.toFixed(1);
+    $("pivot").setAttribute("aria-valuetext", v.toFixed(1) + " 刻度");
+    $("minus").disabled = v <= 10;
+    $("plus").disabled = v >= 90;
+    const arm = m.arms[active];
+    $("advice").textContent = m.complete ? "所有横杆均已调平，可导出这件作品。" : arm.balanced ? "这根横杆已平衡，可以调下一根。" : (arm.angle > 0 ? "右侧偏低，将悬点向右移。" : "左侧偏低，将悬点向左移。");
+    $("guides").setAttribute("aria-pressed", String(guides));
+    $("swap").setAttribute("aria-pressed", String(swapping));
+    $("swap").querySelector("span").textContent = swapping ? "结束交换" : "交换吊片";
+    $("swap-panel").hidden = !swapping;
+    if (swapping) {
+      $("swap-message").textContent = firstSlot ? "已选「" + s.leaves[st.leaves[firstSlot]].name + "」，再选另一枚完成交换。" : "点选图中或下方的两枚吊片，交换它们的位置。";
+      for (const b of $("slots").children) {
+        const leaf = s.leaves[st.leaves[b.dataset.slot]];
+        b.textContent = leaf.name + " · " + leaf.mass + " g";
+        b.setAttribute("aria-pressed", String(b.dataset.slot === firstSlot));
+      }
+    }
+  }
+
+  function change(next, persist = true) {
+    const doneBefore = model.measure(study(), state()).complete;
+    sessions.set(study().id, next);
+    render();
+    if (persist) save();
+    if (!doneBefore && model.measure(study(), next).complete) announce("《" + study().title + "》已平衡");
+  }
+  function movePivot(value, persist = true) {
+    const next = model.setPivot(study(), state(), active, value);
+    if (next.pivots[active] !== state().pivots[active]) change(next, persist);
+  }
+  function selectArm(id) {
+    active = id;
+    render();
+  }
+  function pickSlot(id) {
+    if (!swapping) return;
+    if (!firstSlot || firstSlot === id) {
+      firstSlot = firstSlot === id ? null : id;
+      render();
+      return;
+    }
+    const a = firstSlot;
+    const labels = [a,id].map(k => study().leaves[state().leaves[k]].name);
+    firstSlot = null;
+    change(model.swap(study(), state(), a,id));
+    announce("已交换「" + labels.join("」与「") + "」");
+  }
+
+  $("pivot").addEventListener("input", e => movePivot(e.target.value));
+  $("minus").addEventListener("click", () => movePivot(state().pivots[active] - .1));
+  $("plus").addEventListener("click", () => movePivot(state().pivots[active] + .1));
+  $("guides").addEventListener("click", () => { guides = !guides; render(); save(); });
+  $("swap").addEventListener("click", () => { swapping = !swapping; firstSlot = null; render(); });
+  $("reset").addEventListener("click", () => {
+    swapping = false;
+    firstSlot = null;
+    active = study().arms[0].id;
+    change(model.initial(study()));
+    announce("已复位《" + study().title + "》");
+  });
+
+  const art = $("art");
+  function updateScale() {
+    const matrix = art.getScreenCTM();
+    if (matrix) document.querySelector(".sheet-scale").style.width = (5 * Math.hypot(matrix.a, matrix.b)) + "px";
+  }
+  new ResizeObserver(updateScale).observe(art);
+  art.addEventListener("click", e => {
+    const slot = e.target.closest("[data-slot]");
+    if (slot) {
+      if (swapping) pickSlot(slot.dataset.slot);
+      else if (slot.dataset.owner) selectArm(slot.dataset.owner);
+      return;
+    }
+    const rod = e.target.closest("[data-arm]");
+    if (rod && rod.dataset.arm !== active) selectArm(rod.dataset.arm);
+  });
+  art.addEventListener("keydown", e => {
+    const pin = e.target.closest("[data-pivot]"), slot = e.target.closest("[data-slot]");
+    if ((e.key === "Enter" || e.key === " ") && (pin || slot)) {
+      e.preventDefault();
+      if (slot && swapping) pickSlot(slot.dataset.slot);
+      else selectArm(pin ? pin.dataset.pivot : slot.dataset.owner);
+    }
+    if (pin && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      if (active !== pin.dataset.pivot) selectArm(pin.dataset.pivot);
+      movePivot(state().pivots[active] + (e.key === "ArrowRight" ? 1 : -1) * (e.shiftKey ? 1 : .1));
+    }
+  });
+  art.addEventListener("pointerdown", e => {
+    const pin = e.target.closest("[data-pivot]");
+    if (!pin || e.button !== 0 || drag) return;
+    const id = pin.dataset.pivot, matrix = art.getScreenCTM();
+    if (!matrix) return;
+    const vx = Number(pin.dataset.spanX), vy = Number(pin.dataset.spanY);
+    if (!(vx*vx+vy*vy > 0)) return;
+    const inverse = matrix.inverse();
+    const from = new DOMPoint(e.clientX,e.clientY).matrixTransform(inverse);
+    drag = {pointer:e.pointerId,id,study:study().id,from,inverse,vx,vy,start:state().pivots[id]};
+    art.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    selectArm(id);
+  });
+  art.addEventListener("pointermove", e => {
+    if (!drag || drag.pointer !== e.pointerId) return;
+    if (drag.id !== active || drag.study !== study().id) { endDrag(e); return; }
+    const {from,inverse,vx,vy,start} = drag;
+    const to = new DOMPoint(e.clientX,e.clientY).matrixTransform(inverse);
+    movePivot(start + 100 * ((to.x - from.x)*vx + (to.y - from.y)*vy) / (vx*vx+vy*vy), false);
+  });
+  function endDrag(e) {
+    if (!drag || drag.pointer !== e.pointerId) return;
+    drag = null;
+    if (art.hasPointerCapture(e.pointerId)) art.releasePointerCapture(e.pointerId);
+    save();
+  }
+  art.addEventListener("pointerup",endDrag);
+  art.addEventListener("pointercancel",endDrag);
+  art.addEventListener("lostpointercapture",endDrag);
+
+  $("manual-open").addEventListener("click", () => $("manual").showModal());
+  $("manual-close").addEventListener("click", () => $("manual").close());
+  $("manual").addEventListener("click", e => {
+    if (e.target !== $("manual")) return;
+    const r = $("manual").getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("manual").close();
+  });
+  $("export").addEventListener("click", () => {
+    const s = study(), st = state();
+    const content = MobilePrint.svg(s,st,model.measure(s,st));
+    const url = URL.createObjectURL(new Blob([content], {type:"image/svg+xml;charset=utf-8"}));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "counterpoise-" + s.id + ".svg";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    announce("已生成《" + s.title + "》的 SVG 图版");
+  });
+
+  load();
+  makeShelf();
+  openStudy();
+})();
+
+</script>
+</body></html>

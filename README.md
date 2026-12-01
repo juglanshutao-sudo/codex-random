@@ -20,3 +20,5 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 [嵌色账簿 · Tessera Ledger](tessera-ledger/) — 把图像编成十色马赛克，按手边的色砖库存重新配色，导出逐格施工图与实际用料表。下载项目内的 ZIP，解压后打开 `index.html` 即可体验。
 
 [窄幅 · Narrowframe](narrowframe/) — 给照片里的主体涂上保护标记，比较低能量切缝重构与中心裁切，导出指定宽度的 PNG。下载项目内的 `index.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 体验。
+
+[悬衡 · Counterpoise](counterpoise/) — 移动悬点、交换吊片，调平三件原创悬挂雕塑，把当前造型与受力读数导出为 SVG 图版。下载项目内的 `index.html`，或在其目录运行 `python3 -m http.server 3000 --bind 127.0.0.1` 体验。
