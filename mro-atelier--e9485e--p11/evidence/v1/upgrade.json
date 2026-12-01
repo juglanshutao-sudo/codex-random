@@ -1,0 +1,51 @@
+{
+  "class": "Report",
+  "changed": true,
+  "status_changed": false,
+  "mro_changed": true,
+  "diagnosis_changed": false,
+  "before": {
+    "class": "Report",
+    "status": "ok",
+    "mro": [
+      "Report",
+      "Stamp",
+      "Preview",
+      "Document",
+      "object"
+    ]
+  },
+  "after": {
+    "class": "Report",
+    "status": "ok",
+    "mro": [
+      "Report",
+      "Preview",
+      "Stamp",
+      "Document",
+      "object"
+    ]
+  },
+  "dispatch_changes": [
+    {
+      "method": "render",
+      "before": {
+        "owner": "Report",
+        "calls": [
+          "Report",
+          "Stamp",
+          "Preview"
+        ],
+        "end": "return"
+      },
+      "after": {
+        "owner": "Report",
+        "calls": [
+          "Report",
+          "Preview"
+        ],
+        "end": "return"
+      }
+    }
+  ]
+}

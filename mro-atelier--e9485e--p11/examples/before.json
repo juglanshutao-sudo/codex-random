@@ -1,0 +1,8 @@
+{
+  "classes": {
+    "Report": {"bases": ["Stamp", "Preview"], "methods": {"render": "super"}},
+    "Stamp": {"bases": ["Document"], "methods": {"render": "super", "footer": "super"}},
+    "Preview": {"bases": ["Document"], "methods": {"render": "return"}},
+    "Document": {"methods": {"render": "return", "footer": "return"}}
+  }
+}
