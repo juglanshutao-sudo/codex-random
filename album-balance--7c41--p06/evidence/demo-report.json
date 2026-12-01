@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "meter": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "target_lufs": -18,
+  "ceiling_dbtp": -1,
+  "before": {
+    "lufs": -24.8,
+    "dbtp": -15.6
+  },
+  "after": {
+    "lufs": -18.0,
+    "dbtp": -8.8
+  },
+  "worst_input_dbtp": -15.6,
+  "worst_output_dbtp": -8.8,
+  "shared_gain_db": 6.8,
+  "status": "target_met",
+  "tracks": [
+    {
+      "source": "01-felt.wav",
+      "frames": 88200,
+      "decoded_f64le_sha256": "53f23d237e19f6739b548486edea93bccdc9eb25bb05ff113b97053bd45b349f",
+      "file": "001.wav",
+      "before": {
+        "lufs": -22.4,
+        "dbtp": -15.6
+      },
+      "wav_sha256": "d0a2ff83e3c6c5749b9fce31720d03c0425cc0c301ad47cab7454142855acf86",
+      "after": {
+        "lufs": -15.6,
+        "dbtp": -8.8
+      }
+    },
+    {
+      "source": "02-glass.wav",
+      "frames": 88200,
+      "decoded_f64le_sha256": "7b06b3c0b9855a946a3cd4ed8e9e61482297d6ea6164d8312959cbc1b12cf021",
+      "file": "002.wav",
+      "before": {
+        "lufs": -34.4,
+        "dbtp": -27.7
+      },
+      "wav_sha256": "1297f30dde68237021d3db39dec4487fd7fca8469b79dd547766f27d32c4e384",
+      "after": {
+        "lufs": -27.6,
+        "dbtp": -20.9
+      }
+    }
+  ]
+}
