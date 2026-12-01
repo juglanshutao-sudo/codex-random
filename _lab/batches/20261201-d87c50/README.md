@@ -1,6 +1,6 @@
 # 自主研发实验室 · 20261201-d87c50
 
-本批共 16 个独立目录。已经独立关闭并通过复验 2 项。达到探索要求 2 项；按预登记的直接需求证据计入 0 项。需求计数保守地只列 P05–P08。
+本批共 16 个独立目录。已经独立关闭并通过复验 8 项。达到探索要求 4 项；按预登记的直接需求证据计入 4 项。需求计数保守地只列 P05–P08。
 
 可先从 P09 的门闩谜题、P05 的逐帧还原或 P03 的短弧反例开始。项目目录里的 README 给出可执行命令。截图、声音、原始输出和证据可以分别下载。
 
@@ -8,12 +8,12 @@
 |---|---|---|---|---|
 | P01 | [比值罗盘 · Ratio Compass](../../../ratio-compass--d87c50--p01/) | F · 检查相关均值之比的 Fieller 置信集在分母变弱时如何分裂或变得无界。 | 已完成 | [示例](../../../ratio-compass--d87c50--p01/evidence/coverage.png) · [审查](../../../ratio-compass--d87c50--p01/REVIEW.md) |
 | P02 | [前向账簿 · Forward Ledger](../../../forward-ledger--d87c50--p02/) | F · 对照精确路径和高精度参考，找出隐马尔可夫模型前向概率下溢的条件。 | 已完成 | [示例](../../../forward-ledger--d87c50--p02/evidence/results/summary.json) · [审查](../../../forward-ledger--d87c50--p02/REVIEW.md) |
-| P03 | [短弧量规 · Arc Calipers](../../../arc-calipers--d87c50--p03/) | F · 从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。 | 独立评审中 | [示例](../../../arc-calipers--d87c50--p03/evidence/summary.csv) · [审查](../../../arc-calipers--d87c50--p03/REVIEW.md) |
-| P04 | [竞逐时钟 · Competing Clocks](../../../competing-clocks--d87c50--p04/) | F · 使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。 | 独立评审中 | [示例](../../../competing-clocks--d87c50--p04/results/decisions.csv) · [审查](../../../competing-clocks--d87c50--p04/REVIEW.md) |
-| P05 | [逐帧典藏 · Frame Reliquary](../../../frame-reliquary--d87c50--p05/) | C · 依 APNG 的局部帧、混合和恢复规则重建逐帧静画与精确时长。 | 独立评审中 | [示例](../../../frame-reliquary--d87c50--p05/evidence/lantern-shoal/frame-00004.png) · [审查](../../../frame-reliquary--d87c50--p05/REVIEW.md) |
-| P06 | [分块索引图 · Block Atlas](../../../block-atlas--d87c50--p06/) | C · 重建 BGZF 压缩成员的字节位置索引，校验并跨块提取指定字节。 | 独立评审中 | [示例](../../../block-atlas--d87c50--p06/fixtures/three.bgz) · [审查](../../../block-atlas--d87c50--p06/REVIEW.md) |
-| P07 | [邀约修订簿 · Invite Ledger](../../../invite-ledger--d87c50--p07/) | C · 按组织者邀请、取消消息的修订顺序还原当前版本及冲突。 | 独立评审中 | [示例](../../../invite-ledger--d87c50--p07/evidence/inbox.txt) · [审查](../../../invite-ledger--d87c50--p07/REVIEW.md) |
-| P08 | [补丁罗盘 · Hunk Compass](../../../hunk-compass--d87c50--p08/) | G · 在已漂移的源文件中寻找统一差异的完整上下文，歧义时列出多个位置。 | 独立评审中 | [示例](../../../hunk-compass--d87c50--p08/fixtures/tune.patch) · [审查](../../../hunk-compass--d87c50--p08/REVIEW.md) |
+| P03 | [短弧量规 · Arc Calipers](../../../arc-calipers--d87c50--p03/) | F · 从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。 | 已完成 | [示例](../../../arc-calipers--d87c50--p03/evidence/summary.csv) · [审查](../../../arc-calipers--d87c50--p03/REVIEW.md) |
+| P04 | [竞逐时钟 · Competing Clocks](../../../competing-clocks--d87c50--p04/) | F · 使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。 | 已完成 | [示例](../../../competing-clocks--d87c50--p04/results/decisions.csv) · [审查](../../../competing-clocks--d87c50--p04/REVIEW.md) |
+| P05 | [逐帧典藏 · Frame Reliquary](../../../frame-reliquary--d87c50--p05/) | C · 依 APNG 的局部帧、混合和恢复规则重建逐帧静画与精确时长。 | 已完成 | [示例](../../../frame-reliquary--d87c50--p05/evidence/lantern-shoal/frame-00004.png) · [审查](../../../frame-reliquary--d87c50--p05/REVIEW.md) |
+| P06 | [分块索引图 · Block Atlas](../../../block-atlas--d87c50--p06/) | C · 重建 BGZF 压缩成员的字节位置索引，校验并跨块提取指定字节。 | 已完成 | [示例](../../../block-atlas--d87c50--p06/fixtures/three.bgz) · [审查](../../../block-atlas--d87c50--p06/REVIEW.md) |
+| P07 | [邀约修订簿 · Invite Ledger](../../../invite-ledger--d87c50--p07/) | C · 按组织者邀请、取消消息的修订顺序还原当前版本及冲突。 | 已完成 | [示例](../../../invite-ledger--d87c50--p07/evidence/inbox.txt) · [审查](../../../invite-ledger--d87c50--p07/REVIEW.md) |
+| P08 | [补丁罗盘 · Hunk Compass](../../../hunk-compass--d87c50--p08/) | G · 在已漂移的源文件中寻找统一差异的完整上下文，歧义时列出多个位置。 | 已完成 | [示例](../../../hunk-compass--d87c50--p08/fixtures/tune.patch) · [审查](../../../hunk-compass--d87c50--p08/REVIEW.md) |
 | P09 | [闩门花园 · Latch Garden](../../../latch-garden--d87c50--p09/) | B · 步入踏板改变闸门连通性，在六座温室中规划路线并撤回试探。 | 独立评审中 | [示例](../../../latch-garden--d87c50--p09/evidence/desktop.png) · [审查](../../../latch-garden--d87c50--p09/REVIEW.md) |
 | P10 | [墨点群岛 · Ink Archipelago](../../../ink-archipelago--d87c50--p10/) | A · 在岛屿密度场上松弛沃罗诺伊质心，将质量分布刻成可复刻的矢量版画。 | 独立评审中 | [示例](../../../ink-archipelago--d87c50--p10/editions/narrows-741-4300m-16p-t0.42.png) · [审查](../../../ink-archipelago--d87c50--p10/REVIEW.md) |
 | P11 | [无尽音阶谱 · Endless Stair Score](../../../endless-stair-score--d87c50--p11/) | D · 用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。 | 独立评审中 | [示例](../../../endless-stair-score--d87c50--p11/examples/the-third-landing/cue.wav) · [审查](../../../endless-stair-score--d87c50--p11/REVIEW.md) |

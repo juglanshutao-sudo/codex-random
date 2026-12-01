@@ -4,7 +4,7 @@
   "name": "Arc Calipers",
   "directory": "arc-calipers--d87c50--p03",
   "category": "F",
-  "status": "independent_retest_pending",
+  "status": "已完成",
   "version": "V3",
   "exploratory": true,
   "purpose": "Metrology students infer a circle radius from noisy partial arc measurements",
@@ -39,9 +39,14 @@
   "path": "arc-calipers--d87c50--p03",
   "core_mechanism": "从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。",
   "inputs_outputs": "Seeded point clouds and subtended angles → fit failure rate, radius bias/error and conditioning",
-  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "code_commit": "c8a9442d759a61828b716cbf507ae5f360eb12aa",
   "demand_evidence": false,
   "run": "python experiment.py --out reproduced",
   "demo": "evidence/summary.csv",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/designscan",
+    "/root/sources",
+    "/root"
+  ]
 }

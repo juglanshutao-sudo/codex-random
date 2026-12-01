@@ -2,6 +2,7 @@
 
 P08 · 20261201-d87c50
 
+- [P08 · closure](../_lab/batches/20261201-d87c50/reviews/P08_closure.md)
 - [P08 · peer](../_lab/batches/20261201-d87c50/reviews/P08_peer.md)
 - [P08 · root](../_lab/batches/20261201-d87c50/reviews/P08_root.md)
 
