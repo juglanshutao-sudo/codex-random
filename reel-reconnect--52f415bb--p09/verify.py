@@ -37,6 +37,11 @@ class ReconnectTests(unittest.TestCase):
         self.cli('plan',self.source,self.root,self.plan)
         return json.loads(self.plan.read_text())
 
+    def test_literal_absolute_path_and_encoded_file_url(self):
+        self.assertEqual(reel.local_path("/archive/ROLL#3?.mov").name,"ROLL#3?.mov")
+        self.assertEqual(reel.local_path("/archive/Slate %20.mov").name,"Slate %20.mov")
+        self.assertEqual(reel.local_path("file:///archive/ROLL%233%3F.mov").name,"ROLL#3?.mov")
+
     def test_full_handoff(self):
         p = self.scan()
         self.assertEqual(['ambiguous','one-compatible','missing'],[g['status'] for g in p['groups']])

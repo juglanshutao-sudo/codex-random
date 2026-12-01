@@ -53,6 +53,8 @@ def active(clip):
 def local_path(url):
     if PureWindowsPath(url).drive:
         return PureWindowsPath(url)
+    if url.startswith("/") and not url.startswith("//"):
+        return PurePosixPath(url)
     parsed = urlsplit(url)
     if parsed.scheme not in ('', 'file') or parsed.netloc not in ('', 'localhost') or parsed.query or parsed.fragment:
         return None
