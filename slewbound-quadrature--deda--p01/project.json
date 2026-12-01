@@ -1,0 +1,14 @@
+{
+  "id": "20261201-deda2bae-P01",
+  "slot": "P01",
+  "batch_id": "20261201-deda2bae",
+  "name": "遥测积分边界",
+  "category": "F",
+  "user_action": "输入不规则瞬时速率样本与设备界限，检查总量范围及每段不确定性",
+  "mechanism": "精确积分裁剪的分段 Lipschitz 包络，导出可达端点见证",
+  "entry": "slewbound.py",
+  "run": "python slewbound.py examples/dropout.csv --floor 0 --ceiling 1 --slew 1",
+  "demo": "evidence/demo.json",
+  "verification": ["test_slewbound.py", "experiment.py", "evidence/runs.csv", "evidence/summary.json", "docs/results.md"],
+  "status": "V1 ready for independent review"
+}
