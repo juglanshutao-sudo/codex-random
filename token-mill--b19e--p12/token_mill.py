@@ -68,7 +68,8 @@ def ranges(codes):
 
 def machine_table(m):
     return {
-        "start": 0, "dead": -1,
+        "format": "token-mill/1", "start": 0, "dead": -1,
+        "rules": [{"name": rule.name, "skip": rule.skip} for rule in m.rules],
         "classes": [ranges(group) for group in m.classes],
         "states": [{"id": i, "accepts": [m.rules[k].name for k in m.accepts[i]],
                     "next": row} for i, row in enumerate(m.transitions)]}
