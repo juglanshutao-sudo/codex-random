@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P04",
+  "slot": "P04",
+  "name": "席位悖论图谱",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-atlas-6e2fc8-P04-1",
+  "attempt_id": "claim-atlas-37065bdd29-P04",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 818,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "选举数学研究者",
+  "main_user_action": "找出增加席位却丢席的最小证据并量化偏斜效应",
+  "core_mechanism": "原始人口格点枚举、精确商数比较与无平票筛选",
+  "inputs_outputs": "人口上界/席位区间 → 悖论证书和按偏斜分层频数",
+  "distinct_from_related_projects": [
+    "last-seat 固定席数扰动人口；本研究固定人口增加一个议席并按偏斜分层。"
+  ],
+  "project_path": "seat-paradox--6e2fc8--p04",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

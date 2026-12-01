@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P01",
+  "slot": "P01",
+  "name": "抽检停表",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-atlas-6e2fc8-P01-1",
+  "attempt_id": "claim-atlas-37065bdd29-P01",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 815,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "抽检方案研究者",
+  "main_user_action": "比较固定、单边和双边提前停止的有限批抽样计划",
+  "core_mechanism": "无放回超几何路径概率递推与穷举决策等价证书",
+  "inputs_outputs": "批量/次品/样本量/接收数 → 停止位置分布、平均节省及决策概率",
+  "distinct_from_related_projects": [
+    "与 ballot-belt 的覆盖率研究分开，本研究计算不改变最终决策的停检工作量分布。"
+  ],
+  "project_path": "lot-curtail--6e2fc8--p01",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

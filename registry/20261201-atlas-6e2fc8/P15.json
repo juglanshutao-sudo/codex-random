@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P15",
+  "slot": "P15",
+  "name": "余数铸局",
+  "category": "G",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-atlas-6e2fc8-P15-1",
+  "attempt_id": "claim-atlas-37065bdd29-P15",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 829,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "离散数学学习者",
+  "main_user_action": "分析给定生成元能表示哪些整数，检验最大缺口并还原表示",
+  "core_mechanism": "余数图最短路求 Apéry 集、前驱证书与缺口计数",
+  "inputs_outputs": "面额集合/查询 → Frobenius 数、缺口数量和构造性表示",
+  "distinct_from_related_projects": [
+    "找零最少枚数与此不同，本工具求整个数值半群的余数最短路基底和不可达整数证书。"
+  ],
+  "project_path": "residue-mint--6e2fc8--p15",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.763Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

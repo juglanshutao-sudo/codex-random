@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P07",
+  "slot": "P07",
+  "name": "渐变迁印",
+  "category": "D",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-atlas-6e2fc8-P07-1",
+  "attempt_id": "claim-atlas-37065bdd29-P07",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 821,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "跨软件使用渐变的插画作者",
+  "main_user_action": "将 GIMP 多段渐变迁移到 SVG 并核对采样误差",
+  "core_mechanism": "解释分段中点、曲线与 HSV 路径，自适应细分为 SVG 色标并评估导出误差",
+  "inputs_outputs": "GGR 文件和误差预算 → SVG 渐变、色标及误差校样",
+  "distinct_from_related_projects": [
+    "保留 GGR 曲线和方向性插值的跨格式转译，不是栅格配色或限制色板。"
+  ],
+  "project_path": "ramp-porter--6e2fc8--p07",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

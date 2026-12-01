@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P13",
+  "slot": "P13",
+  "name": "区间码印机",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-atlas-6e2fc8-P13-1",
+  "attempt_id": "claim-atlas-37065bdd29-P13",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 827,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "压缩系统学习者",
+  "main_user_action": "把符号流编成可逆整数算术编码并追踪每次重整",
+  "core_mechanism": "固定精度 E1/E2/E3、累积频数、有限终止和码本封装",
+  "inputs_outputs": "字节输入 → 有界归档、可复核区间轨迹、原字节",
+  "distinct_from_related_projects": [
+    "其他压缩实验研究 PNG 预测或 LZ 字典，此系统实现定点区间重整与反解。"
+  ],
+  "project_path": "interval-press--6e2fc8--p13",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.763Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

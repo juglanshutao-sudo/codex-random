@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P16",
+  "slot": "P16",
+  "name": "重建账簿",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-atlas-6e2fc8-P16-1",
+  "attempt_id": "claim-atlas-37065bdd29-P16",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 830,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "本地构建工具使用者",
+  "main_user_action": "按依赖重建派生资产并解释触发原因",
+  "core_mechanism": "声明式 DAG、规则和内容散列、失败后的状态提交",
+  "inputs_outputs": "本地清单/输入 → 产物、可追踪重建理由",
+  "distinct_from_related_projects": [
+    "leaf-delta 对比树内容；这里声明动作执行、故障恢复、依赖变更与净构建等价。"
+  ],
+  "project_path": "rebuild-trace--6e2fc8--p16",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.763Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

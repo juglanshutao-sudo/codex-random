@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P06",
+  "slot": "P06",
+  "name": "语料移轴",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-atlas-6e2fc8-P06-1",
+  "attempt_id": "claim-atlas-37065bdd29-P06",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 820,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "语言标注研究者",
+  "main_user_action": "剪取同名层的多个 ELAN 片段后在新时间轴拼接",
+  "core_mechanism": "时间槽重映射与从属标注引用闭包",
+  "inputs_outputs": "EAF/片段映射 → 合并 EAF、标识映射和冲突",
+  "distinct_from_related_projects": [
+    "tier-relay 将祖先时间投影为记录；这里剪取合并并写回可重开的 EAF，保持引用闭包。"
+  ],
+  "project_path": "tier-splice--6e2fc8--p06",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

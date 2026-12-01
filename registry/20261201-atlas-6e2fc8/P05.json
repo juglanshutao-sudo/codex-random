@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P05",
+  "slot": "P05",
+  "name": "跨版读报",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-atlas-6e2fc8-P05-1",
+  "attempt_id": "claim-atlas-37065bdd29-P05",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 819,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "数字报刊档案员",
+  "main_user_action": "从一份多版报纸重建指定文章并回溯 OCR 区域",
+  "core_mechanism": "METS 逻辑树到分页面 ALTO 引用解析及逐段来源",
+  "inputs_outputs": "METS/ALTO → 带来源文章文本、JSON 和错误报告",
+  "distinct_from_related_projects": [
+    "spread-ledger 输出页与文件对照；这里跨版拼合报刊文章文本并回指具体 OCR 区域。"
+  ],
+  "project_path": "column-relay--6e2fc8--p05",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P08",
+  "slot": "P08",
+  "name": "声档台账",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-atlas-6e2fc8-P08-1",
+  "attempt_id": "claim-atlas-37065bdd29-P08",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 822,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "音频档案管理员",
+  "main_user_action": "跨重命名核验音频档案与目录字段",
+  "core_mechanism": "RIFF 块流式解析、BEXT 身份匹配与 PCM 独立摘要",
+  "inputs_outputs": "BWF WAV/目录 CSV → 字段差异、音频改动、缺件报告",
+  "distinct_from_related_projects": [
+    "bwf-slice 与 splicemark 处理样本剪切和同步；这里以资产台账与音频数据摘要做交接核验。"
+  ],
+  "project_path": "bext-ledger--6e2fc8--p08",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

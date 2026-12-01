@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P03",
+  "slot": "P03",
+  "name": "端点勘测",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-atlas-6e2fc8-P03-1",
+  "attempt_id": "claim-atlas-37065bdd29-P03",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 817,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "数值分析学习者",
+  "main_user_action": "比较节点密度与扰动如何改变边界重建",
+  "core_mechanism": "Floater–Hormann 有理重心插值与全局多项式、线性基线",
+  "inputs_outputs": "采样节点/函数/噪声 → 边缘误差、放大率、反例",
+  "distinct_from_related_projects": [
+    "node-verdict 对比全局多项式节点；本研究以局部次数可调的 Floater–Hormann 混合有理方法为处理组。"
+  ],
+  "project_path": "runge-scope--6e2fc8--p03",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

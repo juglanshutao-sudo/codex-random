@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P11",
+  "slot": "P11",
+  "name": "翻盘夜班",
+  "category": "B",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-atlas-6e2fc8-P11-1",
+  "attempt_id": "claim-atlas-37065bdd29-P11",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 825,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "单人顺序谜题玩家",
+  "main_user_action": "通过翻转一摞双面餐盘的前缀，按限定步数完成订单",
+  "core_mechanism": "带符号排列的前缀翻转与精确最短路、逐单挑战和回放",
+  "inputs_outputs": "初始盘组、翻盘动作 → 可核验的出餐顺序及解证书",
+  "distinct_from_related_projects": [
+    "pinbreak 删除并分裂棋列；本游戏对带朝向的整段前缀翻转，生成最短出餐解。"
+  ],
+  "project_path": "flip-service--6e2fc8--p11",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}

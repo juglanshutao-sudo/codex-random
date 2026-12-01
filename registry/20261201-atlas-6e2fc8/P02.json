@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-atlas-6e2fc8",
+  "project_id": "20261201-atlas-6e2fc8-P02",
+  "slot": "P02",
+  "name": "缺货透镜",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-atlas-6e2fc8-P02-1",
+  "attempt_id": "claim-atlas-37065bdd29-P02",
+  "transaction_id": "claim-atlas-37065bdd29",
+  "claim_sequence": 816,
+  "based_on_coordination_commit": "37065bdd29bda4da9fcee30b69b5c19b40efad6a",
+  "purpose": "库存分析研究者",
+  "main_user_action": "重演缺货遮蔽售量后的补货决策",
+  "core_mechanism": "离散删失 Kaplan–Meier 风险集、分位数可识别性与配对库存损失",
+  "inputs_outputs": "需求/库存帽种子 → 估计量、配对成本和尾部不可识别诊断",
+  "distinct_from_related_projects": [
+    "与 shelf-shadow 的删失泊松均值拟合不同，目标为非参数售罄风险集、可识别尾部与持出库存决策成本。"
+  ],
+  "project_path": "stockout-lens--6e2fc8--p02",
+  "work_branch": "lab/20261201-atlas-6e2fc8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:34:22.762Z",
+  "blocker_or_next_action": "负责人 V0 核心验证"
+}
