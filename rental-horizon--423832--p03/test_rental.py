@@ -52,6 +52,12 @@ class ResearchTests(unittest.TestCase):
                 self.assertEqual(study.coupling(threshold)["ratio_of_means"], 2-F(1, price))
                 self.assertGreater(endpoints[1]["mean_of_ratios"], endpoints[1]["ratio_of_means"])
 
+    def test_deterministic_reactive_counterfactual(self):
+        study = Study(16)
+        self.assertEqual(study.reactive_deterministic(F(0)), study.coupling(F(0))["same_marginal_det_ratio"])
+        self.assertEqual(study.reactive_deterministic(F(1)), F(31, 16))
+        self.assertNotEqual(study.reactive_deterministic(F(1)), study.coupling(F(1))["same_marginal_det_ratio"])
+
     def test_minimax_against_all_pure_strategies(self):
         for price in range(1, 13):
             law = hard_horizons(price)

@@ -79,6 +79,14 @@ class Study:
                     ratio_of_means=mean/oracle, mean_of_ratios=(1-response)*eor0+response*eor1,
                     same_marginal_det_ratio=deterministic/oracle, det_worst=self.det_bound)
 
+    def reactive_deterministic(self, response):
+        """Run the stopping rule on the day-B buyer rather than recycling horizons."""
+        _, _, _, _, baseline_oracle, baseline_cost = self.endpoints
+        stop_cost = cost(self.price, self.price, self.price)
+        expected_cost = (1 - response) * baseline_cost + response * stop_cost
+        expected_oracle = (1 - response) * baseline_oracle + response * self.price
+        return expected_cost / expected_oracle
+
     def certificate(self):
         law = hard_horizons(self.price)
         oracle = sum(prob * min(h, self.price) for h, prob in law.items())
@@ -146,6 +154,8 @@ def inspect(price, horizon, response):
           f"E[cost/OPT] = {number(mix['mean_of_ratios'])}")
     print(f"Break-even policy on matched marginal = {number(mix['same_marginal_det_ratio'])}  "
           f"deterministic worst-case benchmark = {number(study.det_bound)}")
+    print("Break-even policy with seasons regenerated on its own purchase = "
+          + number(study.reactive_deterministic(response)))
     threshold = study.crossover()
     crossing = "coincident for every response probability" if threshold is None else number(threshold)
     print(f"Benchmark crossover = {crossing}")
