@@ -1,0 +1,52 @@
+======================================================================
+FAIL: test_nonfinite_instrument_readout_has_line_location (test_relax.CommandLine.test_nonfinite_instrument_readout_has_line_location)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/ramp-relaxation--228c491e5f--p04/test_relax.py", line 76, in test_nonfinite_instrument_readout_has_line_location
+    self.assertIn("CSV row 3", p.stderr)
+AssertionError: 'CSV row 3' not found in 'usage: relax.py [-h] {fit} ...\nrelax.py: error: need at least three finite stress observations\n'
+
+======================================================================
+FAIL: test_rejects_ambiguous_or_incomplete_csv (test_relax.CommandLine.test_rejects_ambiguous_or_incomplete_csv) (header=('hold_s', 'stress_pa', 'stress_pa'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/ramp-relaxation--228c491e5f--p04/test_relax.py", line 62, in test_rejects_ambiguous_or_incomplete_csv
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_rejects_ambiguous_or_incomplete_csv (test_relax.CommandLine.test_rejects_ambiguous_or_incomplete_csv) (header=('hold_s', 'stress_pa', 'stress_mpa'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/ramp-relaxation--228c491e5f--p04/test_relax.py", line 62, in test_rejects_ambiguous_or_incomplete_csv
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_rejects_ambiguous_or_incomplete_csv (test_relax.CommandLine.test_rejects_ambiguous_or_incomplete_csv) (header=('hold_s', 'stress_pa', ''))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/ramp-relaxation--228c491e5f--p04/test_relax.py", line 62, in test_rejects_ambiguous_or_incomplete_csv
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_rejects_ambiguous_or_incomplete_csv (test_relax.CommandLine.test_rejects_ambiguous_or_incomplete_csv) (header=('hold_s', 'stress_pa'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/ramp-relaxation--228c491e5f--p04/test_relax.py", line 62, in test_rejects_ambiguous_or_incomplete_csv
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_rejects_ambiguous_or_incomplete_csv (test_relax.CommandLine.test_rejects_ambiguous_or_incomplete_csv) (header=('hold_s', 'stress_pa', 'operator'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codex-random/ramp-relaxation--228c491e5f--p04/test_relax.py", line 62, in test_rejects_ambiguous_or_incomplete_csv
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.058s
+
+FAILED (failures=6)

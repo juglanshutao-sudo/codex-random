@@ -12,12 +12,12 @@ HERE = Path(__file__).resolve().parent
 
 
 class CommandLine(unittest.TestCase):
-    def fit(self, rows, duration=1.2, taus=("0.3", "2")):
+    def fit(self, rows, duration=1.2, taus=("0.3", "2"), header=("hold_s", "stress_pa")):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "hold.csv"
             with path.open("w", newline="") as fh:
                 writer = csv.writer(fh)
-                writer.writerow(["hold_s", "stress_pa"])
+                writer.writerow(header)
                 writer.writerows(rows)
             return subprocess.run([
                 sys.executable, str(HERE / "relax.py"), "fit", str(path),
@@ -47,6 +47,33 @@ class CommandLine(unittest.TestCase):
         data = json.loads(p.stdout)
         self.assertEqual(data["step"], data["ramp"])
         self.assertAlmostEqual(data["ramp"]["moduli_mpa"][1], -.1)
+
+    def test_rejects_ambiguous_or_incomplete_csv(self):
+        rows = [(0, 9000, 0), (1, 7000, 0), (2, 4000, 0), (3, 3000, 0)]
+        for header, data, diagnostic in [
+            (("hold_s", "stress_pa", "stress_pa"), rows, "duplicate"),
+            (("hold_s", "stress_pa", "stress_mpa"), rows, "stress column"),
+            (("hold_s", "stress_pa", ""), rows, "empty column"),
+            (("hold_s", "stress_pa"), rows, "CSV row 2"),
+            (("hold_s", "stress_pa", "operator"), rows[:3] + [(3, 3000)], "CSV row 5"),
+        ]:
+            with self.subTest(header=header):
+                result = self.fit(data, header=header)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_named_metadata_and_column_order(self):
+        rows = [(9000, "test-A", 0), (7000, "test-A", 1), (4000, "test-A", 2)]
+        p = self.fit(rows, header=("stress_pa", "operator", "hold_s"))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(json.loads(p.stdout)["n"], 3)
+
+    def test_nonfinite_instrument_readout_has_line_location(self):
+        for fault in [(1, "NaN"), ("inf", 8000), (1, "-inf")]:
+            p = self.fit([(0, 9000), fault, (2, 3000)])
+            self.assertNotEqual(p.returncode, 0)
+            self.assertIn("CSV row 3", p.stderr)
 
     def test_unidentifiable_times_rejected(self):
         p = self.fit([(25, 1)] * 4)

@@ -41,16 +41,31 @@ def load_hold(path, strain):
     if not math.isfinite(strain) or strain <= 0:
         raise ValueError("strain must be a positive finite fraction")
     with Path(path).open(newline="", encoding="utf-8-sig") as handle:
-        table = csv.DictReader(handle)
-        if not table.fieldnames or not {"hold_s", "stress_pa"} <= set(table.fieldnames):
+        table = csv.reader(handle, strict=True)
+        header = [name.strip().casefold() for name in next(table, [])]
+        if "" in header:
+            raise ValueError("empty column name in CSV header")
+        if len(set(header)) != len(header):
+            raise ValueError("duplicate column name in CSV header")
+        if not {"hold_s", "stress_pa"} <= set(header):
             raise ValueError("CSV needs the columns hold_s,stress_pa")
+        if set(header) & {"stress", "stress_kpa", "stress_mpa", "stress_gpa"}:
+            raise ValueError("ambiguous stress column: provide one stress channel in Pa")
+        time_index, stress_index = header.index("hold_s"), header.index("stress_pa")
         times, stress = [], []
-        for i, row in enumerate(table, 2):
+        for row in table:
+            if not row:  # Ignore blank lines; preserve numbering for diagnostics.
+                continue
+            if len(row) != len(header):
+                raise ValueError(f"field count differs from header on CSV row {table.line_num}")
             try:
-                times.append(float(row["hold_s"]))
-                stress.append(float(row["stress_pa"]))
-            except (TypeError, ValueError) as err:
-                raise ValueError(f"invalid numeric value on CSV row {i}") from err
+                time_s, stress_pa = float(row[time_index]), float(row[stress_index])
+            except ValueError as err:
+                raise ValueError(f"invalid numeric value on CSV row {table.line_num}") from err
+            if not math.isfinite(time_s) or not math.isfinite(stress_pa):
+                raise ValueError(f"non-finite observation on CSV row {table.line_num}")
+            times.append(time_s)
+            stress.append(stress_pa)
     return np.array(times), np.array(stress) / 1e6 / strain
 
 
