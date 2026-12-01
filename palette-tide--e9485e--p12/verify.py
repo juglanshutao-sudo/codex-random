@@ -1,6 +1,7 @@
 """Independently open the product of the published CLI and check every delivered tick."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -79,6 +80,45 @@ def main():
         cli("band",wd/"a.json",wd/"long.json","hold","--every",5000)
         cli("export",wd/"long.json",wd/"too-many",success=False)
         assert not (wd/"too-many").exists()
+        # A recipient can move the bundle, remove the external source, inspect it and re-export.
+        origin = wd/"studio originals"
+        origin.mkdir()
+        shutil.copy(base,origin/"harbor.json")
+        shutil.copy(base.with_suffix(".png"),origin/"harbor.png")
+        original_package = wd/"handoff"
+        cli("pack",origin/"harbor.json",original_package)
+        delivery = wd/"接收 副本"
+        original_package.rename(delivery)
+        shutil.rmtree(origin)
+        checked = json.loads(cli("check",delivery).stdout)
+        assert checked["verified"] and checked["period_ticks"] == 24
+        cli("export",delivery/"score.json",wd/"received")
+        assert (wd/"received"/"loop.gif").read_bytes() == (wd/"harbor"/"loop.gif").read_bytes()
+        # Source indexed pixels and palette can drift independently.
+        with Image.open(delivery/"source.png") as img:
+            src = img.copy()
+        original_source = (delivery/"source.png").read_bytes()
+        pal = src.getpalette()
+        pal[0] ^= 1
+        src.putpalette(pal)
+        src.save(delivery/"source.png")
+        err = cli("check",delivery,success=False).stderr
+        assert "palette_sha256" in err and "index_sha256" not in err
+        (delivery/"source.png").write_bytes(original_source)
+        with Image.open(delivery/"source.png") as img:
+            src = img.copy()
+        src.putpixel((0,0),(src.getpixel((0,0))+1)%50)
+        src.save(delivery/"source.png")
+        err = cli("check",delivery,success=False).stderr
+        assert "index_sha256" in err and "palette_sha256" not in err
+        (delivery/"source.png").write_bytes(original_source)
+        schedule = json.loads((delivery/"score.json").read_text())
+        schedule["bands"][0]["phase"] += 1
+        (delivery/"score.json").write_text(json.dumps(schedule))
+        assert "score_sha256" in cli("check",delivery,success=False).stderr
+        cli("pack",delivery/"score.json",wd/"revised")
+        assert json.loads(cli("check",wd/"revised").stdout)["verified"]
+        cli("pack",base,delivery,success=False)
         note = PngImagePlugin.PngInfo()
         note.add_text("comment", "artist note")
         note.add_text("Author", "studio")
@@ -100,6 +140,7 @@ def main():
             else:
                 assert "65535" in cli("export",project,destination,success=False).stderr
                 assert not destination.exists()
+    print("OK relocated handoff after source deletion; exported GIF identical; isolated palette, index and score drift; repacked revision")
     print("OK annotated source normalized; GIF axis limits checked at 65535/65536 in each orientation; PNG previews retained")
     print("OK original: 24 × 80 ms; 360 × 202; every PNG index and palette, every GIF RGB tick and delay")
     print("OK reopened revision: reverse stride -2, three-tick hold and phase -1; 12 ticks, wrap ±12")

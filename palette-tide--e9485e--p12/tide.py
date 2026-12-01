@@ -175,6 +175,64 @@ def export(doc,raster,palette,target):
     return manifest
 
 
+def write_json(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def file_digest(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def package_identity(folder, doc, raster, palette):
+    return {
+        "schema": "palette-tide-handoff-v1",
+        "score_sha256": file_digest(folder / "score.json"),
+        "source_file_sha256": file_digest(folder / "source.png"),
+        "palette_sha256": hashlib.sha256(palette).hexdigest(),
+        "index_sha256": hashlib.sha256(raster.tobytes()).hexdigest(),
+        "size": list(raster.size),
+        "period_ticks": math.lcm(*(band_period(b) for b in doc["bands"])),
+    }
+
+
+def pack(doc, raster, palette, destination):
+    if os.path.lexists(destination):
+        raise ValueError(f"destination already exists: {destination}")
+    stage = Path(tempfile.mkdtemp(prefix=".palette-handoff-", dir=destination.parent))
+    try:
+        # A normalized local PNG makes the score portable even when the original is elsewhere.
+        styled(raster, palette).save(stage / "source.png")
+        bundled = dict(doc, image="source.png")
+        write_json(stage / "score.json", bundled)
+        identity = package_identity(stage, bundled, raster, palette)
+        write_json(stage / "identity.json", identity)
+        stage.rename(destination)
+        return identity
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage)
+
+
+def check_package(folder):
+    saved = json.loads((folder / "identity.json").read_text(encoding="utf-8"))
+    if not isinstance(saved, dict) or saved.get("schema") != "palette-tide-handoff-v1":
+        raise ValueError("unknown handoff manifest")
+    doc = json.loads((folder / "score.json").read_text(encoding="utf-8"))
+    if not isinstance(doc, dict) or doc.get("image") != "source.png":
+        raise ValueError("bundled score must reference its local source.png")
+    raster, palette = source(folder / "source.png")
+    validate(doc, palette)
+    current = package_identity(folder, doc, raster, palette)
+    changed = [field for field, value in current.items() if saved.get(field) != value]
+    if changed:
+        raise ValueError("handoff mismatch: " + ", ".join(changed))
+    return dict(current, verified=True, title=doc["title"])
+
+
 def parser():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="action",required=True)
@@ -183,7 +241,9 @@ def parser():
     new.add_argument("output",type=Path)
     new.add_argument("--title",required=True)
     new.add_argument("--tick-cs",type=int,default=8)
-    for action in ("show","band","frame","export"):
+    check = sub.add_parser("check",help="verify a received handoff directory against its identity manifest")
+    check.add_argument("folder",type=Path)
+    for action in ("show","band","frame","export","pack"):
         s=sub.add_parser(action)
         s.add_argument("project",type=Path)
         if action!="show":
@@ -199,12 +259,17 @@ def parser():
 
 def main():
     args=parser().parse_args()
+    if args.action=="check":
+        print(json.dumps(check_package(args.folder),ensure_ascii=False,indent=2))
+        return
     if args.action=="new":
         _,palette=source(args.image)
         save({"title":args.title,"version":1,"bands":[],"tick_cs":args.tick_cs},args.image,palette,args.output)
         return
     doc,img_path,raster,palette=load(args.project)
-    if args.action=="show":
+    if args.action=="pack":
+        result=pack(doc,raster,palette,args.output)
+    elif args.action=="show":
         result=summary(doc,raster,palette)
     elif args.action=="band":
         band=next((b for b in doc["bands"] if b["name"]==args.name),None)
