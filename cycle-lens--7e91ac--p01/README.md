@@ -90,3 +90,9 @@ python3 plot.py evidence/cells.csv coverage-reproduced.png
 - Tom V. Mathew 的 IIT Bombay 讲义第 4.1 节给出等待时间解析公式。本实验用该公式作为外部核对，实测图表均由本项目生成。[Queuing Analysis](https://www.civil.iitb.ac.in/tvm/nptel/585_Queuing.html)
 
 文献用于核对方法与事实，程序、测试和图表均为本项目编写或生成，未复制外部数据或实现。Python 标准库由 PSF 许可证覆盖，可选的 Matplotlib 由其官方许可证覆盖。
+
+## 审查后的种子重演与小样本界
+
+V2 增加 `python study.py audit --replay --out evidence`。该模式从设计文件中的种子重新生成每条轨迹，将每个统计量与原始行逐项比对。全部 7,200 行通过；只改种子的回归样例会在首个不一致坐标失败。原 audit 的结构检查适合快速核查。
+
+V3 新增 `python coverage_bounds.py evidence/cells.csv /tmp/finite-bounds.csv`。对每条独立轨迹，两种命中指示之差在 [−1,1] 内，因此可用双侧 Hoeffding 界为配对覆盖率差给出保守的有限样本区间。即使所有观测差异相等，该区间仍有宽度。预注册的正态近似与结果表保留。对每个忙周期恰有一位顾客的概率是 1/(1+ρ)，若 K 个周期全为单顾客，两个等待区间都是 [0,0] 并漏掉正真值。两法的总体覆盖率均不超过 1−(1+ρ)⁻ᴷ；例如 ρ=.01、K=2 时上界约 1.97%。[九个条件的保守界](evidence/finite-bounds.csv) · [独立评审](reviews/)

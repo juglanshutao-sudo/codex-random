@@ -143,7 +143,7 @@ def run(dest, loads, budgets, repeats, seed):
         staged.rename(dest)
 
 
-def audit(dest):
+def audit(dest, replay=False):
     config = json.loads((dest/"design.json").read_text(encoding="utf8"))
     loads, budgets, n = config["loads"], config["cycles"], config["replicates"]
     validate(loads, budgets, n)
@@ -167,6 +167,11 @@ def audit(dest):
                         not math.isclose((hi+lo)*.5,center,abs_tol=1e-12) or
                         row[m+"_hit"] != int(lo <= truth <= hi)):
                     raise ValueError("interval or hit disagrees with target")
+            if replay:
+                regenerated = trial(config["seed"], row["load"], row["cycles"], row["repeat"])
+                if regenerated != row:
+                    raise ValueError(f"seed replay disagrees at load={row['load']}, "
+                                     f"cycles={row['cycles']}, repeat={row['repeat']}")
             rows.append(row)
     keys = [(r["load"], r["cycles"], r["repeat"]) for r in rows]
     expected = {(load,k,i) for load in loads for k in budgets for i in range(n)}
@@ -188,16 +193,19 @@ def main():
     run_parser.add_argument("--cycles", type=int, nargs="+", default=DEFAULT_CYCLES)
     run_parser.add_argument("--replicates", type=int, default=800)
     run_parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
-    for p in (run_parser, sub.add_parser("audit", help="validate raw trials and regenerate summaries")):
+    audit_parser = sub.add_parser("audit", help="validate trial arithmetic, keys and summaries")
+    audit_parser.add_argument("--replay", action="store_true", help="regenerate each row from the recorded seed")
+    for p in (run_parser, audit_parser):
         p.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "run":
             run(args.out,args.loads,args.cycles,args.replicates,args.seed)
-        count = audit(args.out)
+        count = audit(args.out, replay=getattr(args, "replay", False))
     except (OSError, ValueError, KeyError, ZeroDivisionError) as exc:
         parser.exit(2, f"cycle-lens: {exc}\n")
-    print(f"verified {count} paired trials in {args.out}")
+    mode = "seed replay" if getattr(args, "replay", False) else "structural audit"
+    print(f"{mode}: verified {count} paired trials in {args.out}")
 
 
 if __name__ == "__main__":
