@@ -35,16 +35,57 @@ def records(stream):
             yield chunk.removesuffix(b"\n").removesuffix(b"\r")
 
 
-def unwrap(record):
-    if record.startswith(b"$"):
-        return None, record
-    stamp, tab, sentence = record.partition(b"\t")
-    match = CLOCK.fullmatch(stamp) if tab else None
+def nanos(raw):
+    match = CLOCK.fullmatch(raw)
     if not match:
-        raise WireError("framing", "expected $sentence or seconds<TAB>$sentence")
+        raise WireError("clock", "expected unsigned decimal seconds with up to nine fractional digits")
     seconds, fraction = match.groups()
-    nanos = int(seconds) * 10**9 + int((fraction or b"").ljust(9, b"0"))
-    return nanos, sentence
+    return int(seconds) * 10**9 + int((fraction or b"").ljust(9, b"0"))
+
+
+def checked_payload(raw, prefix=""):
+    body, star, checksum = raw.partition(b"*")
+    if not star or not re.fullmatch(rb"[0-9A-Fa-f]{2}", checksum):
+        raise WireError(prefix + "checksum_format", "expected * followed by two hex digits")
+    calculated = 0
+    for byte in body:
+        calculated ^= byte
+    if int(checksum, 16) != calculated:
+        raise WireError(prefix + "checksum_mismatch", f"wire={checksum.decode()} computed={calculated:02X}")
+    return body
+
+
+def unwrap(record):
+    """Resolve source and time before routing. Validate tag and sentence checksums separately."""
+    slash = bytes([92])
+    stamp = None
+    if not record.startswith((b"$", slash)):
+        prefix, tab, record = record.partition(b"\t")
+        if not tab:
+            raise WireError("framing", "expected $sentence, tag block or seconds<TAB>sentence")
+        stamp = nanos(prefix)
+    if not record.startswith(slash):
+        return None, stamp, record, None
+
+    tag, closed, sentence = record[1:].partition(slash)
+    if not closed:
+        raise WireError("tag_framing", "missing closing backslash")
+    payload = checked_payload(tag, "tag_")
+    fields = {}
+    for raw in payload.split(b","):
+        key, colon, value = raw.partition(b":")
+        if not colon or key not in (b"s", b"c") or key in fields:
+            raise WireError("tag_fields", "supported tag keys are one source s and optional time c")
+        fields[key] = value
+    if not re.fullmatch(rb"[A-Za-z0-9_.-]{1,15}", fields.get(b"s", b"")):
+        raise WireError("tag_source", "expected 1..15 ASCII source ID characters")
+    if b"c" in fields:
+        clock = nanos(fields[b"c"])
+        if stamp is not None and stamp != clock:
+            raise WireError("tag_clock_conflict", "prefix and tag timestamps differ")
+        stamp = clock
+    wire = (slash + tag + slash).decode("ascii")
+    return fields[b"s"].decode("ascii"), stamp, sentence, wire
 
 
 def number(value, lower, upper, label):
@@ -62,14 +103,7 @@ def parse(sentence):
         raise WireError("framing", "missing NMEA address")
     if tag[2] != b"GSV":
         return None
-    body, star, checksum = sentence[1:].partition(b"*")
-    if not star or not re.fullmatch(rb"[0-9A-Fa-f]{2}", checksum):
-        raise WireError("checksum_format", "expected * followed by two hex digits")
-    calculated = 0
-    for byte in body:
-        calculated ^= byte
-    if int(checksum, 16) != calculated:
-        raise WireError("checksum_mismatch", f"wire={checksum.decode()} computed={calculated:02X}")
+    body = checked_payload(sentence[1:])
     try:
         fields = body.decode("ascii").split(",")
     except UnicodeDecodeError:

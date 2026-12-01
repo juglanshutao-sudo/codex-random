@@ -83,6 +83,13 @@ class StreamAudit(unittest.TestCase):
         self.assertIn("uncertain_boundary", next_one["flags"])
         self.assertEqual(stats["ambiguous"], 2)
 
+    def test_incompatible_header_marks_independent_new_scan(self):
+        ep, next_one, summary = events(b"$GPGSV,2,1,02,01,12,100,45*4A",
+                                       b"$GPGSV,1,1,01,22,44,144,41*4C")
+        self.assertEqual((ep["status"], ep["missing"]), ("partial", [2]))
+        self.assertEqual([row["sv"] for row in next_one["snapshot"]], [22])
+        self.assertEqual((summary["partial"], summary["complete"]), (1, 1))
+
     def test_orphan_not_grafted_to_late_first(self):
         orphan, anchor, stats = events(one(2,2,2,21), one(1,2,2))
         self.assertEqual((orphan["missing"], anchor["missing"]), ([1],[2]))

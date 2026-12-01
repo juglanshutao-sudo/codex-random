@@ -1,4 +1,4 @@
-"""Reconstruct auditable GSV episodes from one receiver stream."""
+"""Reconstruct auditable GSV episodes from receiver streams with optional NMEA source tags."""
 import argparse
 from collections import Counter
 from contextlib import nullcontext
@@ -21,7 +21,9 @@ class Episode:
     flags: set = field(default_factory=set)
     last: int = 0
 
-    def add(self, page, line):
+    clock_cursor: int | None = None
+
+    def add(self, page, line, stamp, tag):
         versions = self.pages.setdefault(page.number, {})
         if versions:
             self.flags.add("repeated_page")
@@ -33,7 +35,10 @@ class Episode:
             versions[payload] = {"talker": page.talker, "observations": list(page.rows),
                                  "wire": page.wire, "lines": []}
         versions[payload]["lines"].append(line)
+        if tag is not None:
+            versions[payload].setdefault("tags", []).append({"line": line, "wire": tag, "receive_ns": stamp})
         self.last = line
+        self.clock_cursor = stamp
 
     def report(self, reason):
         missing = sorted(set(range(1, self.anchor.total + 1)) - self.pages.keys())
@@ -60,6 +65,7 @@ class Episode:
         status = "ambiguous" if blockers else "partial" if missing else "complete"
         return {"type": "episode", "id": self.start, "through": self.last,
                 "talker_scope": self.key[0], "signal": self.key[1], "status": status,
+                **({"source": self.key[2]} if self.key[2] is not None else {}),
                 "start_receive_ns": self.timestamp, "closed_by": reason, "expected_pages": self.anchor.total,
                 "advertised_visible": self.anchor.visible, "missing": missing, "conflicts": conflicts,
                 "flags": sorted(self.flags), "pages": pages,
@@ -69,7 +75,6 @@ class Episode:
 def audit(stream, *, grouping="talker", max_lines=64, span_ns=2_000_000_000):
     active = {}
     counts = Counter(lines=0, accepted=0, rejected=0, ignored=0, complete=0, partial=0, ambiguous=0)
-    previous_clock = None
 
     def close(key, reason):
         report = active.pop(key).report(reason)
@@ -87,16 +92,18 @@ def audit(stream, *, grouping="talker", max_lines=64, span_ns=2_000_000_000):
             if not raw:
                 counts["ignored"] += 1
                 continue
-            stamp, sentence = unwrap(raw)
-            backwards = stamp is not None and previous_clock is not None and stamp < previous_clock
+            source, stamp, sentence, tag = unwrap(raw)
             for key, episode in list(active.items()):
+                if key[2] != source:
+                    continue
                 if (stamp is None) != (episode.timestamp is None):
                     yield close(key, "clock_mode_change")
-                elif backwards:
+                elif stamp is not None and stamp < episode.clock_cursor:
                     yield close(key, "clock_regression")
                 elif stamp is not None and stamp - episode.timestamp > span_ns:
                     yield close(key, "receive_window")
-            previous_clock = stamp
+                else:
+                    episode.clock_cursor = stamp
             page = parse(sentence)
             if page is None:
                 counts["ignored"] += 1
@@ -107,7 +114,7 @@ def audit(stream, *, grouping="talker", max_lines=64, span_ns=2_000_000_000):
                    "record": raw.decode("ascii", "backslashreplace") if raw is not None else None}
             continue
         counts["accepted"] += 1
-        key = (page.talker if grouping == "talker" else "*", page.signal)
+        key = (page.talker if grouping == "talker" else "*", page.signal, source)
         current = active.get(key)
         ambiguous = False
         if current:
@@ -115,7 +122,8 @@ def audit(stream, *, grouping="talker", max_lines=64, span_ns=2_000_000_000):
                 # An identical first page may be another reporting cycle or a retry.
                 # A new first after an incomplete cycle may also be a late anchor.
                 repeated_start = current.pages.get(1, {}).get(page.wire.split("*")[0])
-                ambiguous = len(current.pages) != current.anchor.total
+                same_header = (page.total, page.visible) == (current.anchor.total, current.anchor.visible)
+                ambiguous = same_header and len(current.pages) != current.anchor.total
                 if ambiguous:
                     current.flags.add("uncertain_boundary")
                 if repeated_start:
@@ -132,7 +140,7 @@ def audit(stream, *, grouping="talker", max_lines=64, span_ns=2_000_000_000):
             if page.number != 1:
                 current.flags.add("started_mid_cycle")
             active[key] = current
-        current.add(page, line)
+        current.add(page, line, stamp, tag)
     for key in list(active):
         yield close(key, "end_of_input")
     yield {"type": "summary", "grouping": grouping, "max_lines": max_lines,
