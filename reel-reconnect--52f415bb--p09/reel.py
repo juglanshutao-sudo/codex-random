@@ -283,6 +283,39 @@ def apply(data, choices, dest, base):
     print(f'{len(selected_slots)} clip references linked • {dest}')
 
 
+def verify_package(directory):
+    """Reopen a handoff and verify every confirmed clip and media byte stream."""
+    receipt = read_json(directory / "receipt.json")
+    timeline = directory / "reconnected.otio"
+    if digest(timeline) != receipt["output_sha256"]:
+        raise ValueError("timeline no longer matches the handoff receipt")
+    obj = otio.adapters.read_from_file(str(timeline), adapter_name="otio_json",
+                                       media_linker_name=otio.media_linker.MediaLinkingPolicy.DoNotLinkMedia)
+    count = len(obj.find_clips())
+    if count != receipt["reopened_clips"]:
+        raise ValueError("clip count disagrees with receipt")
+    nodes = {loc:clip for loc,clip,_ in clips(read_json(timeline)["tracks"])}
+    linked = {}
+    for decision in receipt["decisions"]:
+        if decision["status"] == "kept offline":
+            continue
+        if decision["status"] != "linked":
+            raise ValueError("unknown handoff status")
+        target = decision["target"]
+        local = local_path(target)
+        if not isinstance(local,PurePosixPath) or local.is_absolute():
+            raise ValueError("expected relative handoff target")
+        if target not in linked:
+            linked[target] = digest(directory / local)
+        if linked[target] != decision["sha256"]:
+            raise ValueError(f"media digest mismatch: {target}")
+        for use in decision["uses"]:
+            if active(nodes[use["location"]])[1]["target_url"] != target:
+                raise ValueError(f"clip reference disagrees with receipt: {use['location']}")
+    return dict(clips=count,verified_media=len(linked),offline_groups=sum(
+        row["status"]=="kept offline" for row in receipt["decisions"]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest='command', required=True)
@@ -296,11 +329,15 @@ def main():
     a.add_argument('plan', type=Path)
     a.add_argument('destination', type=Path)
     a.add_argument('--choose', action='append', metavar='GROUP=PATH', default=[])
+    v = cmds.add_parser("verify",help="check current timeline and linked files against a saved handoff")
+    v.add_argument("directory",type=Path)
     args = parser.parse_args()
     if args.command == 'plan':
         data = plan(args.source.resolve(), args.root.resolve(), args.plan.resolve().parent)
         write_json(args.plan, data)
         summary(data)
+    elif args.command == "verify":
+        print(json.dumps(verify_package(args.directory),indent=2))
     elif args.command == 'show':
         summary(read_json(args.plan))
     else:
