@@ -72,7 +72,8 @@ function animate(g,result,token){
     let lastIndex=-1;
     function frame(now){
       if(token!==epoch){resolve();return;}
-      const pos=Math.min(1,(now-start)/duration);
+      // The browser's frame timestamp can precede a click in that same frame.
+      const pos=Math.max(0,Math.min(1,(now-start)/duration));
       const index=Math.min(result.frames.length-1,Math.floor(pos*(result.frames.length-1)));
       if(index!==lastIndex){
         for(let i=lastIndex+1;i<=index;i++){const point=result.frames[i].find(s=>s.id===id);if(point)trail.push(point);}
