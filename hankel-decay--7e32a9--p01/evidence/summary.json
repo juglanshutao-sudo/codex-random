@@ -1,7 +1,8 @@
 {
   "runtime": {
     "python": "3.12.14",
-    "numpy": "2.3.5"
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
   },
   "overall": {
     "trials": 768,
@@ -11,8 +12,31 @@
     "pencil_only": 437,
     "hann_only": 0,
     "incomplete_pencil": 9,
-    "decay_mae_per_s": 9.921589128223701,
-    "decay_largest_signed_error_per_s": 1240.4729519889138
+    "damping": {
+      "all_two_pencil_modes": {
+        "trials": 759,
+        "mode_estimates": 1518,
+        "fit_fallbacks": 0,
+        "pencil_mae_per_s": 9.921589128223701,
+        "pencil_largest_signed_error_per_s": 1240.4729519889138,
+        "fitted_mae_per_s": 3.84274096316687,
+        "fitted_largest_signed_error_per_s": 72.99999999999736
+      },
+      "both_frequencies_within_tolerance": {
+        "trials": 639,
+        "mode_estimates": 1278,
+        "fit_fallbacks": 0,
+        "pencil_mae_per_s": 1.742714494968195,
+        "pencil_largest_signed_error_per_s": 25.967559805274654,
+        "fitted_mae_per_s": 1.407307563010979,
+        "fitted_largest_signed_error_per_s": 20.262029114226635
+      }
+    }
+  },
+  "v3_damping": {
+    "all_complete_relative_mae_reduction": 0.612688964085852,
+    "frequency_matched_relative_mae_increase": -0.1924623527982633,
+    "passes_protocol": true
   },
   "primary": {
     "trials": 64,
@@ -22,8 +46,26 @@
     "pencil_only": 64,
     "hann_only": 0,
     "incomplete_pencil": 0,
-    "decay_mae_per_s": 0.5041244300265798,
-    "decay_largest_signed_error_per_s": 3.0100464842472405,
+    "damping": {
+      "all_two_pencil_modes": {
+        "trials": 64,
+        "mode_estimates": 128,
+        "fit_fallbacks": 0,
+        "pencil_mae_per_s": 0.5041244300265798,
+        "pencil_largest_signed_error_per_s": 3.0100464842472405,
+        "fitted_mae_per_s": 0.5043387028889095,
+        "fitted_largest_signed_error_per_s": -3.0287536336976433
+      },
+      "both_frequencies_within_tolerance": {
+        "trials": 64,
+        "mode_estimates": 128,
+        "fit_fallbacks": 0,
+        "pencil_mae_per_s": 0.5041244300265798,
+        "pencil_largest_signed_error_per_s": 3.0100464842472405,
+        "fitted_mae_per_s": 0.5043387028889095,
+        "fitted_largest_signed_error_per_s": -3.0287536336976433
+      }
+    },
     "gain": 1.0,
     "threshold": 0.25,
     "supported": true

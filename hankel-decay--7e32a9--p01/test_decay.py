@@ -21,6 +21,32 @@ class DecayTest(unittest.TestCase):
         self.assertEqual(first, trial(9, (7, 11), 20, 58))
         self.assertAlmostEqual(first["snr_db"], 20)
 
+    def test_refinement_recovers_damping_with_fixed_true_frequencies(self):
+        from decay import refine_decay
+
+        t = np.arange(96) / 1000
+        hz = [177, 184]
+        samples = signal(t, hz, [7, 11], [0.3, 1.2])
+        refined = refine_decay(samples, 1000, hz, [-45, 900])
+        self.assertTrue(refined["converged"])
+        np.testing.assert_allclose(refined["rates"], [7, 11], atol=0.001)
+        self.assertLess(refined["residual_rms"], 1e-8)
+
+    def test_report_conditions_damping_on_frequency_tolerance(self):
+        from decay import summarize
+
+        example = {"rates": [7, 11], "pencil_rates": [7, 12],
+                   "fitted_decay": {"rates": [7, 11], "converged": True},
+                   "within_frequency_tolerance": {"pencil": True, "hann": False, "rectangular": False}}
+        outlier = dict(example, pencil_rates=[7, 111],
+                       within_frequency_tolerance=dict(example["within_frequency_tolerance"], pencil=False))
+        report = summarize([example, outlier])
+        groups = report["damping"]
+        self.assertEqual(groups["all_two_pencil_modes"]["mode_estimates"], 4)
+        self.assertEqual(groups["all_two_pencil_modes"]["pencil_mae_per_s"], 25.25)
+        self.assertEqual(groups["both_frequencies_within_tolerance"]["mode_estimates"], 2)
+        self.assertEqual(groups["both_frequencies_within_tolerance"]["pencil_mae_per_s"], 0.5)
+
     def test_constant_and_incomplete_input(self):
         self.assertEqual(pencil(np.zeros(96), 1000), [])
         self.assertEqual(fft_peaks(np.zeros(96), 1000), [])

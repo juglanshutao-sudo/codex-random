@@ -8,12 +8,40 @@
   "purpose": "测量噪声下相邻衰减振荡模式的辨识能力",
   "main_user_action": "运行配对仿真并比较各条件下的辨识率与阻尼误差",
   "core_mechanism": "Hankel 矩阵铅笔估计复极点并与插值 FFT 峰值比较",
-  "keywords": ["signal processing", "matrix pencil", "spectral resolution", "damping"],
+  "keywords": [
+    "signal processing",
+    "matrix pencil",
+    "spectral resolution",
+    "damping"
+  ],
   "project_path": "hankel-decay--7e32a9--p01",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V3",
   "exploration": true,
   "run": "OPENBLAS_NUM_THREADS=1 python decay.py --out reproduced",
-  "evidence": ["evidence/summary.json", "evidence/cells.csv", "evidence/trials.jsonl"],
-  "independent_reviews": []
+  "evidence": [
+    "evidence/summary.json",
+    "evidence/cells.csv",
+    "evidence/trials.jsonl"
+  ],
+  "independent_reviews": [
+    {
+      "agent": "/root/review_p01_prior",
+      "role": "problem_and_prior_work",
+      "reviewed_revision": "fbf8bf0",
+      "record": "review.md"
+    },
+    {
+      "agent": "/root/review_p01_method",
+      "role": "method_and_implementation",
+      "reviewed_revision": "fbf8bf0",
+      "record": "review.md"
+    },
+    {
+      "agent": "/root/review_p01_repro",
+      "role": "reproduction_and_counterexamples",
+      "reviewed_revision": "fbf8bf0",
+      "record": "review.md"
+    }
+  ]
 }
