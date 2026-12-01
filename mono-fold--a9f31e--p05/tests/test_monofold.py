@@ -1,5 +1,7 @@
 """Run from project root with python -m unittest discover -s tests -v."""
 from pathlib import Path
+from unittest.mock import patch
+import hashlib
 import contextlib
 import io
 import json
@@ -103,6 +105,27 @@ class FoldTest(unittest.TestCase):
         self.error("scan",self.source,"-o",out)
         self.assertEqual(out.read_bytes(), b"existing")
         self.error("scan",self.source,"-o",self.source,"--force")
+
+    def test_report_tracks_open_recording_after_atomic_save(self):
+        path = self.path / "program.wav"
+        path.write_bytes(self.source.read_bytes())
+        original_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        silence = self.path / "new.wav"
+        write_pcm(silence, np.zeros((64000, 2)), rate=16000)
+        read = mf.samples
+
+        def replace_during_read(stream, count):
+            if silence.exists():
+                silence.replace(path)
+            return read(stream, count)
+
+        with patch.object(mf, "samples", replace_during_read):
+            report = mf.scan(path, 100, 200, 6, -60)
+        self.assertEqual(report["sha256"], original_hash)
+        report_file = self.path / "scan.json"
+        report_file.write_text(json.dumps(report))
+        self.error("listen", path, "--report", report_file, "--event", 1,
+                   "-o", self.path / "wrong.wav")
 
     def test_manual_noninteger_preview(self):
         out = self.path/"clip.wav"

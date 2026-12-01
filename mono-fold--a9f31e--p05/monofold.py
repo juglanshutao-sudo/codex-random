@@ -19,12 +19,13 @@ class AudioError(ValueError):
 
 @contextmanager
 def stereo_reader(path):
-    with wave.open(str(path), "rb") as stream:
+    with path.open("rb") as raw, wave.open(raw, "rb") as stream:
+        initial = stamp(raw)
         if stream.getnchannels() != 2 or stream.getsampwidth() not in (1, 2, 3, 4):
             raise AudioError("expected a two-channel 8/16/24/32-bit integer PCM WAV")
         if stream.getnframes() < 1 or stream.getframerate() < 1:
             raise AudioError("empty WAV or invalid sample rate")
-        yield stream
+        yield stream, raw, initial
 
 
 def samples(stream, count):
@@ -43,12 +44,27 @@ def samples(stream, count):
     return data.reshape(-1, 2).astype(np.float64) / (1 << (8 * width - 1))
 
 
-def sha256(path):
-    with path.open("rb") as reader:
+def stamp(reader):
+    stat = os.fstat(reader.fileno())
+    return stat.st_size, stat.st_mtime_ns
+
+
+def verify_source(reader, initial):
+    if stamp(reader) != initial:
+        raise AudioError("the opened source changed during processing; retry on a stable recording")
+
+
+def sha256(reader):
+    # Use the same open file as wave; restore its cursor before decoding resumes.
+    position = reader.tell()
+    try:
+        reader.seek(0)
         digest = hashlib.sha256()
         for block in iter(lambda: reader.read(1 << 20), b""):
             digest.update(block)
         return digest.hexdigest()
+    finally:
+        reader.seek(position)
 
 
 @contextmanager
@@ -85,7 +101,7 @@ def metrics(block):
 
 
 def scan(path, window_ms, hold_ms, loss_db, gate_dbfs):
-    with stereo_reader(path) as stream:
+    with stereo_reader(path) as (stream, raw, initial):
         rate, count = stream.getframerate(), stream.getnframes()
         span = max(1, round(window_ms * rate / 1000))
         hold = max(1, math.ceil(hold_ms * rate / 1000))
@@ -121,8 +137,10 @@ def scan(path, window_ms, hold_ms, loss_db, gate_dbfs):
                     "side_dbfs": level(side), "correlation": corr,
                 }
         finish()
+        fingerprint = sha256(raw)
+        verify_source(raw, initial)
         return {
-            "format": "monofold/1", "file": path.name, "sha256": sha256(path),
+            "format": "monofold/1", "file": path.name, "sha256": fingerprint,
             "sample_rate": rate, "frames": count, "active_frames": active_frames,
             "settings": {"window_frames": span, "minimum_event_frames": hold,
                          "loss_db": loss_db, "gate_dbfs": gate_dbfs},
@@ -150,13 +168,13 @@ def report_range(path, source, number, rate, count):
 
 
 def listen(args):
-    with stereo_reader(args.input) as stream:
+    with stereo_reader(args.input) as (stream, raw, initial):
         rate, count = stream.getframerate(), stream.getnframes()
         inputs = [args.input]
         if args.report is not None:
             if args.event is None or args.start is not None or args.end is not None:
                 raise AudioError("use --report with --event, or use --start with --end")
-            start, end = report_range(args.report, args.input, args.event, rate, count)
+            start, end = report_range(args.report, raw, args.event, rate, count)
             inputs.append(args.report)
         else:
             if args.event is not None or args.start is None or args.end is None:
@@ -176,6 +194,7 @@ def listen(args):
                 folded = np.mean(block, axis=1)
                 pcm = np.rint(folded * 32768).clip(-32768, 32767).astype("<i2")
                 mono.writeframesraw(pcm.tobytes())
+            verify_source(raw, initial)
         print(f"{args.output}: mono PCM16, frames [{start}, {end}), {rate} Hz")
 
 
