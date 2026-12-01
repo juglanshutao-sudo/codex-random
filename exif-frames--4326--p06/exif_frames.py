@@ -1,5 +1,6 @@
 """Map COCO geometry between a JPEG's stored raster and EXIF display frame."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -158,14 +159,27 @@ def map_shapes(annotation, frame):
                 contour[i:i+2] = frame.point(*contour[i:i+2])
 
 
+def geometry_digest(frames):
+    rows = [[name, f.width, f.height, f.orientation] for name, f in sorted(frames.items())]
+    encoded = json.dumps(rows, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    return hashlib.sha256(encoded).hexdigest()
+
+
 def convert(document, frames, source):
+    used = {}
+    for _, name in images(document):
+        check(name in frames, f"missing metadata for {name}")
+        used[name] = frames[name]
+    digest = geometry_digest(used)
     if "exif_frames" in document:
         prior = obj(document["exif_frames"], "exif_frames")
-        check(prior.get("version") == 1 and prior.get("frame") == source,
+        check(prior.get("version") in (1, 2) and prior.get("frame") == source,
               "input frame marker disagrees with --from")
+        if prior["version"] == 2:
+            check(prior.get("geometry_sha256") == digest,
+                  "geometry fingerprint mismatch: file names, raw sizes or orientations changed")
     mapping = {}
     for image, name in images(document):
-        check(name in frames, f"missing metadata for {name}")
         frame = frames[name] if source == "raw" else frames[name].reverse()
         size = (image.get("width"), image.get("height"))
         check(all(map(integer, size)) and size == (frame.width, frame.height),
@@ -184,7 +198,8 @@ def convert(document, frames, source):
             map_shapes(annotation, mapping[image_id])
         except ValueError as error:
             raise ValueError(f"annotation {ann_id}, image {image_id}: {error}") from error
-    document["exif_frames"] = {"version": 1, "frame": "display" if source == "raw" else "raw"}
+    document["exif_frames"] = {"version": 2, "geometry_sha256": digest,
+                               "frame": "display" if source == "raw" else "raw"}
     return document
 
 

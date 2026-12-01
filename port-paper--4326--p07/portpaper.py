@@ -13,6 +13,8 @@ import re
 import sys
 import tempfile
 
+from coherent import write_check
+
 
 @dataclass(frozen=True)
 class Options:
@@ -130,7 +132,7 @@ def display(value):
     return format(value, ".17g")
 
 
-def export(folder, name, digest, config, points, min_rl, max_delta):
+def export(folder, name, digest, config, points, min_rl, max_delta, passivity_tol=None):
     worst = [None, None, None]
     counts = [0, 0, 0]
     keys = ("rl1_db", "rl2_db", "reciprocity_abs")
@@ -171,6 +173,8 @@ def export(folder, name, digest, config, points, min_rl, max_delta):
     report.extend(["", "回损为 −20 log₁₀|Sᵢᵢ|，零反射记作 inf。互易偏差为 |S₂₁ − S₁₂|，无量纲。",
                    "阈值相等时通过。最差值并列时显示频率最低的一点。判据用于筛选复核，解释需结合器件及测量不确定度。", "",
                    "逐点矩阵及指标见 points.csv，逐项越限见 witnesses.csv，Hz / RI 规范化档见 normalized.s2p。"])
+    if passivity_tol is not None:
+        report.extend(["", write_check(folder, points, passivity_tol)])
     (folder / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     return sum(counts)
 
@@ -181,7 +185,10 @@ def main():
     parser.add_argument("out", type=Path, help="新的输出目录，父目录应已存在")
     parser.add_argument("--min-rl-db", type=float, default=10, help="两端回损下限，默认 10 dB")
     parser.add_argument("--max-delta", type=float, default=.01, help="复数互易偏差上限，默认 0.01")
+    parser.add_argument("--passivity-tol", type=float, help="另以 1+给定容差筛查最大奇异值")
     args = parser.parse_args()
+    if args.passivity_tol is not None and (not math.isfinite(args.passivity_tol) or args.passivity_tol < 0):
+        parser.error("无源筛查的容差必须非负且有限")
     if not math.isfinite(args.min_rl_db) or not math.isfinite(args.max_delta) or args.max_delta < 0:
         parser.error("阈值必须有限，互易偏差上限必须非负")
     try:
@@ -195,7 +202,7 @@ def main():
             bundle = Path(staging) / "sheet"
             bundle.mkdir()
             total = export(bundle, args.input.name, hashlib.sha256(data).hexdigest(),
-                           config, points, args.min_rl_db, args.max_delta)
+                           config, points, args.min_rl_db, args.max_delta, args.passivity_tol)
             bundle.rename(args.out)
         print(f"{len(points)} 个频点，{total} 条越限记录。测量单写入 {args.out}")
     except (ValueError, OSError) as exc:
