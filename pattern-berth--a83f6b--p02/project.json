@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-a83f6b",
+  "project_id": "20261202-a83f6b-P02",
+  "slot": "P02",
+  "name": "Pattern Berth",
+  "category": "F",
+  "purpose": "装箱算法研究者检查前缀预测遇到分布变化的代价",
+  "main_user_action": "选择到达序列并对比占箱数",
+  "core_mechanism": "从已观测前缀估计互补规格的空间预留，与在线 best fit 和离线最优比较",
+  "inputs_outputs": "4/6 规格序列 → 分箱与遗憾统计",
+  "path": "pattern-berth--a83f6b--p02",
+  "owner": "/root/p02",
+  "exploratory": true,
+  "status": "V0 已运行",
+  "acceptance": "pending",
+  "registration_commit": "d501a12662d0a437a26b944c41221118ea9f19bb",
+  "claim_event": "fcbea69e-7629-4445-ac34-9db098d84e18",
+  "versions": {},
+  "demo": "evidence/v0.txt"
+}
