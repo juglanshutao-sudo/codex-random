@@ -11,14 +11,14 @@
   "core_mechanism": "为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算",
   "inputs_outputs": "受控条件数正定矩阵 → 同预算轨迹与错误成功判定",
   "owner": "/root/p04",
-  "status": "独立评审中",
+  "status": "独立复验中",
   "exploration": true,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P04/1",
   "claim_sequence": 148,
-  "version": "V1",
-  "validated_code": "51662bdf24381ff45941391a22750e950eb15d7b",
+  "version": "V3",
+  "validated_code": "efcdd596e4351cc03fce1030203e28e9b51252a7",
   "demo": "evidence/overview.png",
-  "evidence": "evidence/report.json",
+  "evidence": "sensitivity/budgets.csv",
   "run": "OPENBLAS_NUM_THREADS=1 python -B experiment.py --out results"
 }

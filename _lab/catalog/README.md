@@ -12,10 +12,10 @@
 
 ## 实用独立软件（4）
 
-- [相机时钟校准](../../clock-trail--891262b57f--p06/) · 待独立评审。分离偏移与漂移，按时段限制做轨迹插值并标出无法定位的照片 [体验](../../clock-trail--891262b57f--p06/evidence/v1-demo/review.csv)
-- [字体子集校样](../../glyph-proof--891262b57f--p08/) · 独立评审中。将复杂文字实际整形，比较归一化轮廓与字位，避开 glyph ID 重编号假差异 [体验](../../glyph-proof--891262b57f--p08/evidence/lost-liga/proof.html)
-- [节目响度交接](../../programme-level--891262b57f--p07/) · 待独立评审。读取实际音频，按声明的响度与峰值规范逐项判定 [体验](../../programme-level--891262b57f--p07/examples/media/harbor-ident.mka)
-- [余丝排单](../../spool-queue--891262b57f--p05/) · 待独立评审。在规格兼容和剩余重量的约束下分配整份作业，记录未接单与原因 [体验](../../spool-queue--891262b57f--p05/evidence/shift.json)
+- [相机时钟校准](../../clock-trail--891262b57f--p06/) · 独立复验中。分离偏移与漂移，按时段限制做轨迹插值并标出无法定位的照片 [体验](../../clock-trail--891262b57f--p06/evidence/v3-ashland/review.csv)
+- [字体子集校样](../../glyph-proof--891262b57f--p08/) · 独立复验中。将复杂文字实际整形，比较归一化轮廓与字位，避开 glyph ID 重编号假差异 [体验](../../glyph-proof--891262b57f--p08/evidence/v3/proof.html)
+- [节目响度交接](../../programme-level--891262b57f--p07/) · 独立复验中。读取实际音频，按声明的响度与峰值规范逐项判定 [体验](../../programme-level--891262b57f--p07/evidence/v3-handoff/peak-events.csv)
+- [余丝排单](../../spool-queue--891262b57f--p05/) · 独立复验中。在规格兼容和剩余重量的约束下分配整份作业，记录未接单与原因 [体验](../../spool-queue--891262b57f--p05/evidence/forced-plan.json)
 
 ## 创作工具（2）
 
@@ -24,10 +24,10 @@
 
 ## 工程与科研（4）
 
-- [八度误判谱](../../octave-trace--891262b57f--p02/) · 独立评审中。冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数 [体验](../../octave-trace--891262b57f--p02/evidence/octave-example.wav)
+- [八度误判谱](../../octave-trace--891262b57f--p02/) · 独立复验中。冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数 [体验](../../octave-trace--891262b57f--p02/evidence/octave-example.wav)
 - [六面剪影预算](../../outline-budget--891262b57f--p03/) · 独立复验中。以多视角投影约束几何简化，在留出视角比较轮廓误差 [体验](../../outline-budget--891262b57f--p03/evidence/example.png)
-- [残差重启实验](../../residual-ledger--891262b57f--p04/) · 独立评审中。为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算 [体验](../../residual-ledger--891262b57f--p04/evidence/overview.png)
-- [消去与求和](../../sum-order--891262b57f--p01/) · 独立评审中。在相同分块与补偿预算下按消去强度挑选四块重算，以精确有理数参考比较正确舍入率 [体验](../../sum-order--891262b57f--p01/README.md)
+- [残差重启实验](../../residual-ledger--891262b57f--p04/) · 独立复验中。为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算 [体验](../../residual-ledger--891262b57f--p04/evidence/overview.png)
+- [消去与求和](../../sum-order--891262b57f--p01/) · 独立复验中。在相同分块与补偿预算下按消去强度挑选四块重算，以精确有理数参考比较正确舍入率 [体验](../../sum-order--891262b57f--p01/README.md)
 
 ## 基础系统（4）
 

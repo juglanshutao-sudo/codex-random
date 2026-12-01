@@ -11,17 +11,18 @@
   "core_mechanism": "读取实际音频，按声明的响度与峰值规范逐项判定",
   "inputs_outputs": "音频文件以及交付目标 → 逐文件测量结果和异常清单",
   "owner": "/root/p07",
-  "status": "V3 候选，待独立复验",
+  "status": "独立复验中",
   "exploration": false,
   "demand_evidence_required": true,
   "claim_event_id": "20261201-891262b57f/P07/1",
   "claim_sequence": 151,
   "version": "V3",
   "entry": "ledger.py",
-  "evidence": "evidence/v3-handoff/ledger.json",
+  "evidence": "evidence/trace-experiments.json",
   "review_status": "V1 independently passed; V2/V3 retest pending",
-  "demo": "examples/media/harbor-ident.mka",
+  "demo": "evidence/v3-handoff/peak-events.csv",
   "run": "python3 ledger.py examples/delivery.csv examples/profiles.json results",
   "validation_command": "python3 -B -m unittest discover -v",
-  "stage_history": "STAGES.md"
+  "stage_history": "STAGES.md",
+  "validated_code": "dd3cacc592d0b721b0a0d3851d7e17db38cdb86e"
 }

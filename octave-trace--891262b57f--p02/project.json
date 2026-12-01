@@ -11,14 +11,14 @@
   "core_mechanism": "冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数",
   "inputs_outputs": "含噪合成音和真值 → 逐帧估计、八度错误和分层结果",
   "owner": "/root/p02",
-  "status": "独立评审中",
+  "status": "独立复验中",
   "exploration": true,
   "demand_evidence_required": false,
   "claim_event_id": "20261201-891262b57f/P02/1",
   "claim_sequence": 146,
-  "version": "V1",
-  "validated_code": "b8f2ff73cf75de2ff0a4cd67abef2a55b168f374",
+  "version": "V3",
+  "validated_code": "ef87181d7715b4c6b208eeb09dd7f73a74107aa8",
   "demo": "evidence/octave-example.wav",
-  "evidence": "evidence/main",
+  "evidence": "evidence/followup-rebuild.sha256",
   "run": "OPENBLAS_NUM_THREADS=1 python experiment.py --out results"
 }
