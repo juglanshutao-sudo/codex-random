@@ -20,13 +20,14 @@
   ],
   "project_path": "splicemark-bwf--c1d9afb7--p06",
   "work_branch": "batch/20261201-c1d9afb7",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-01T18:08:17.351891+00:00",
+  "status": "in_review",
+  "last_material_progress_at": "2026-12-01T18:14:15.527308+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "blocker_or_next_action": "独立评审并集和交集样本对齐",
   "risks": [
     "跨日样本坐标；部分重叠与填零",
     "录音机元数据不完整时能否明确报错"
   ],
-  "validation": "已知起点脉冲验证各声道与对齐区间"
+  "validation": "已知起点脉冲验证各声道与对齐区间",
+  "evidence": "0b14b7b: 三声道联合试听 48,000 帧，独立 FFprobe 读回时码 4665600000"
 }

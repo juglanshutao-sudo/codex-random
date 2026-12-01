@@ -20,13 +20,14 @@
   ],
   "project_path": "steady-slew--c1d9afb7--p03",
   "work_branch": "batch/20261201-c1d9afb7",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-01T18:08:17.351648+00:00",
+  "status": "in_review",
+  "last_material_progress_at": "2026-12-01T18:14:15.526863+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "负责人进行核心验证与完整实现",
+  "blocker_or_next_action": "三名独立评审检查方法和反例",
   "risks": [
     "非线性限幅；公平整定",
     "短时/长时饱和的结论是否相同"
   ],
-  "validation": "核查解析阶跃与多条件配对试验"
+  "validation": "核查解析阶跃与多条件配对试验",
+  "evidence": "b9d7cab: 128 个条件与 384 次仿真，保留短脉冲反例"
 }
