@@ -19,12 +19,13 @@
 - [Type Tide](../../type-tide--a93e6c--p15/) · 独立评审中。字形遮罩、排版运动与逐镜连续时间合成 [体验](../../type-tide--a93e6c--p15/film/salt-in-the-teeth.mp4)
 - [Vein Garden](../../vein-garden--a93e6c--p10/) · 独立评审中。局部竞争的空间殖民分枝，记录生长结构 [体验](../../vein-garden--a93e6c--p10/index.html) [审查](../../vein-garden--a93e6c--p10/docs/reviews/independent-v1.md)
 
-## 完整游戏（21）
+## 完整游戏（22）
 
 - [Button Escrow · 纽扣寄售桌](../../button-escrow--fen--p10/) · 独立审查中。共享报价池、过牌累积、不同可兑现颜色和对手有限储备 [体验](../../button-escrow--fen--p10/index.html)
 - [滑架信号](../../carousel-shift--2791--p09/) · 独立审查中。周期错位、有限动作和可证最短解的货物交接 [体验](../../carousel-shift--2791--p09/evidence/desktop.png) [审查](../../carousel-shift--2791--p09/reviews/blind-p12.md)
 - [Cord Exchange](../../cord-exchange--a83f6b--p09/) · V1 独立审查中。端口与双塞绳对有独立生命周期，来话需要应答后才显露目标，占线线路在双方挂机前占用资源 [体验](../../cord-exchange--a83f6b--p09/evidence/desktop.png)
 - [封路棋 · Countermarch](../../countermarch--a9f31e--p09/) · 完成。棋子移动后将格子变为障碍的隔离博弈、对弈搜索 [体验](../../countermarch--a9f31e--p09/index.html) [审查](../../countermarch--a9f31e--p09/docs/review.md)
+- [双落工事 · Double Bastion](../../double-bastion--7e32a9--p10/) · 已完成。每回合同时部署一块薄板和一个锚点，通过六邻接的本方锚点撑起薄板，再判定两侧贯通 [体验](../../double-bastion--7e32a9--p10/README.md) [审查](../../double-bastion--7e32a9--p10/REVIEW.md)
 - [邻声终曲](../../encore-line--52f415bb--p10/) · 已登记。三个声部循环克制，首胜后换成永久返场声部，选择淘汰次序实现指定冠军和碰面对
 - [断层对弈](../../faultline-duel--8fd9--p10/) · registered。分裂棋堆、禁切约束和组合博弈证明性走法
 - [冰湖测线](../../floe-survey--2791--p10/) · 独立审查中。一次性冰边消耗、返程补给和带奖赏的绕路选择，离线回放 [体验](../../floe-survey--2791--p10/fieldbook.pdf) [审查](../../floe-survey--2791--p10/reviews/blind-p02.md)

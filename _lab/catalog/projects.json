@@ -589,6 +589,21 @@
     "path": "divide-atlas"
   },
   {
+    "title": "双落工事 · Double Bastion",
+    "summary": "每回合同时部署一块薄板和一个锚点，通过六邻接的本方锚点撑起薄板，再判定两侧贯通",
+    "category": "B",
+    "status": "已完成",
+    "source": "double-bastion--7e32a9--p10/project.json",
+    "source_sha256": "3f259026b89ab2749edb039634219f0b80090f625024d6043765aba279567594",
+    "project_id": "20261202-7e32a9-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "README.md",
+    "run": "python3 -m http.server 3000",
+    "batch_id": "20261202-7e32a9",
+    "path": "double-bastion--7e32a9--p10"
+  },
+  {
     "title": "Drill Register",
     "summary": "绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查",
     "category": "C",
