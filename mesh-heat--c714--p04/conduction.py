@@ -1,7 +1,7 @@
 """Conservative cell-centred finite volume discretization of a plane wall."""
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
-from math import fsum, isfinite
+from math import fsum, inf, isfinite, nextafter
 import re
 
 
@@ -74,7 +74,16 @@ class Wall:
             if level < self.refinements:
                 split = []
                 for a, b in zip(edges, edges[1:]):
-                    split.extend((a, a + (b - a) * 0.5))
+                    midpoint = a + (b - a) * 0.5
+                    if self.mesh_policy == "fit-interfaces":
+                        # Keep a declared physical interface when arithmetic puts the
+                        # generated midpoint one representable step to either side.
+                        index = bisect_left(self.ends, nextafter(midpoint, -inf))
+                        if index < len(self.ends):
+                            face = self.ends[index]
+                            if a < face < b and face <= nextafter(midpoint, inf):
+                                midpoint = face
+                    split.extend((a, midpoint))
                 edges = (*split, edges[-1])
 
 

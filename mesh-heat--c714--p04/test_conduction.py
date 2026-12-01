@@ -69,6 +69,16 @@ class Numerics(unittest.TestCase):
         self.assertAlmostEqual(r['material_flux_error'],r['flux_error'])
         self.assertAlmostEqual(r['face_rule_flux_error'],0.)
 
+    def test_decimal_refinement_does_not_duplicate_interface(self):
+        wall = Wall.from_record(dict(BASE, layers=[[.12, 2], [.45, 3], [.52, 4], [1.1, 5]],
+                                     faces=[0, .01, .2, .7, 1.1], refinements=2,
+                                     mesh_policy="fit-interfaces"))
+        for level, edges in wall.meshes():
+            row, _, _ = run(wall, edges, "harmonic")
+            self.assertEqual(row["missed_layers"], 0)
+            self.assertLess(row["rel_flux_error"], 1e-10)
+            self.assertIn(.45, edges)
+
     def test_invalid(self):
         for change in [dict(faces=[0,0,.75]),dict(layers=[[.75,-3]]),
                        dict(temperatures=[float('inf'),1]),dict(refinements=True)]:
