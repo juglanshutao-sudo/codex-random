@@ -1,0 +1,13 @@
+{
+  "project_id": "20261201-e9485e-P03",
+  "batch_id": "20261201-e9485e",
+  "slot": "P03",
+  "name": "雨峰的先后 · Rain Order",
+  "category": "F",
+  "purpose": "检验等雨量条件下雨峰时序是否改变超渗产流，并确定零效应的参数条件。",
+  "mechanism": "Green–Ampt 单湿润锋模型：分段求积水阈值，再对供水边界和积水入渗积分，与恒定入渗容量比较。",
+  "run": "python3 -B experiment.py --out results",
+  "verify": "python3 -B verify.py",
+  "evidence": ["v0/check.py", "v0/results.txt", "inputs/design.json", "results/events.csv", "results/minutes.csv", "results/sensitivity.csv", "results/field_comparison.csv", "results/decision.json", "results/verification.txt", "results/experiment.png"],
+  "status": "review_pending"
+}

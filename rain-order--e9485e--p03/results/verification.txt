@@ -1,0 +1,9 @@
+Canonical CLI: six events, 1080 minute rows; committed raw tables and balances verified.
+Independent Euler integration: maximum absolute cumulative infiltration error (mm)
+storm       2 s          1 s          0.1 s
+early     0.00255567   0.00127736   0.00012774
+late      0.00146290   0.00073130   0.00007312
+uniform   0.00088056   0.00044026   0.00004403
+Uniform 10 mm/h ponding: 52.5914243 min (analytic onset).
+All 88 grid rows reproduced. Zero deficit, high conductivity, equal rain,
+dry boundaries, invalid input and whole-segment partition checks passed.
