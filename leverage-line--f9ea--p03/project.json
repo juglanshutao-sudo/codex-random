@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-f9ea0616",
+  "project_id": "20261201-f9ea0616-P03",
+  "owner": "/root/p03",
+  "title": "杠杆点校准台 · Leverage Line",
+  "category": "F · 探索研发",
+  "status": "coordination_pending",
+  "version": "V0 feasibility probe",
+  "project_path": "leverage-line--f9ea--p03",
+  "purpose": "考察匹配纵向偏移下工作范围和远端标定点对直线拟合的不同影响",
+  "main_user_action": "重放四种无噪声条件，检查逐点残差和排序中间两条斜率",
+  "core_mechanism": "用有理数比较最小二乘、点对中位数与逐点双重中位数",
+  "keywords": ["稳健回归", "杠杆点", "正向标定", "配对反例"],
+  "run": "python3 v0_probe.py",
+  "artifact": "v0_probe.py",
+  "evidence": ["STUDY.md", "evidence/v0.json"],
+  "reviews": ["../_lab/batches/20261201-f9ea0616/reviews/P03-literature.md", "../_lab/batches/20261201-f9ea0616/reviews/P03-methods.md"]
+}
