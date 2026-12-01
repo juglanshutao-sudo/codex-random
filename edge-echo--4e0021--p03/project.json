@@ -10,11 +10,26 @@
   "core_mechanism": "Compare forward-backward Butterworth initial states from Gustafsson's method versus odd, even and constant reflection against the same interior of a much longer reference; hold samples fixed while varying unseen continuation.",
   "inputs_outputs": "Filter cutoff, finite record lengths and controlled continuation families → boundary-error curves, trusted margins and indistinguishable-history counterexamples.",
   "project_path": "edge-echo--4e0021--p03",
-  "status": "registered",
-  "version": "claim",
-  "keywords": [],
-  "run": null,
-  "demo": null,
-  "evidence": [],
-  "review": []
+  "name": "Edge Echo",
+  "version": "1.0.0",
+  "status": "review_pending",
+  "keywords": [
+    "Butterworth",
+    "forward-backward filtering",
+    "boundary error",
+    "Gustafsson",
+    "cropped signals"
+  ],
+  "run": "python edge_echo.py study --out my-results",
+  "demo": "python edge_echo.py twins",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/v0.json",
+    "evidence/twins.png",
+    "evidence/study/cases.csv",
+    "evidence/study/samples.csv.gz",
+    "evidence/study/twins.csv.gz",
+    "evidence/study/decisions.json",
+    "test_edge_echo.py"
+  ]
 }
