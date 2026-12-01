@@ -1,0 +1,108 @@
+{
+  "seed": 741,
+  "samples": 35455,
+  "marks": 1400,
+  "grid_step": 2,
+  "known_centroid": [
+    [
+      1.0,
+      1.5
+    ]
+  ],
+  "empty_fixture": [
+    {
+      "step": 0,
+      "mean_squared_distance": 7.5,
+      "empty_cells": 2
+    },
+    {
+      "step": 1,
+      "mean_squared_distance": 0.5416666666666666,
+      "empty_cells": 0
+    },
+    {
+      "step": 2,
+      "mean_squared_distance": 0.0,
+      "empty_cells": 0
+    },
+    {
+      "step": 3,
+      "mean_squared_distance": 0.0,
+      "empty_cells": 0
+    },
+    {
+      "step": 4,
+      "mean_squared_distance": 0.0,
+      "empty_cells": 0
+    }
+  ],
+  "oracle_points": 177,
+  "seed_repeat_exact": true,
+  "lloyd": [
+    {
+      "step": 0,
+      "mean_squared_distance": 27.609898577241253,
+      "empty_cells": 0
+    },
+    {
+      "step": 1,
+      "mean_squared_distance": 18.63175235496441,
+      "empty_cells": 0
+    },
+    {
+      "step": 2,
+      "mean_squared_distance": 16.886207973989176,
+      "empty_cells": 0
+    },
+    {
+      "step": 3,
+      "mean_squared_distance": 16.12649399390702,
+      "empty_cells": 0
+    },
+    {
+      "step": 4,
+      "mean_squared_distance": 15.725137960805652,
+      "empty_cells": 0
+    },
+    {
+      "step": 5,
+      "mean_squared_distance": 15.467650347318049,
+      "empty_cells": 0
+    },
+    {
+      "step": 6,
+      "mean_squared_distance": 15.297365537611359,
+      "empty_cells": 0
+    },
+    {
+      "step": 7,
+      "mean_squared_distance": 15.175854599953718,
+      "empty_cells": 0
+    },
+    {
+      "step": 8,
+      "mean_squared_distance": 15.092060252032374,
+      "empty_cells": 0
+    },
+    {
+      "step": 9,
+      "mean_squared_distance": 15.026572573884552,
+      "empty_cells": 0
+    },
+    {
+      "step": 10,
+      "mean_squared_distance": 14.976302589270837,
+      "empty_cells": 0
+    },
+    {
+      "step": 11,
+      "mean_squared_distance": 14.932404974514583,
+      "empty_cells": 0
+    },
+    {
+      "step": 12,
+      "mean_squared_distance": 14.904240309754135,
+      "empty_cells": 0
+    }
+  ]
+}

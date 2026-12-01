@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P07",
+  "slot": "P07",
+  "title": "邀约修订簿 · Invite Ledger",
+  "category": "C",
+  "owner": "/root/p07",
+  "path": "invite-ledger--d87c50--p07",
+  "core_mechanism": "按组织者邀请、取消消息的修订顺序还原当前版本及冲突。",
+  "purpose": "Calendar maintainers reconcile out-of-order meeting updates for one recipient",
+  "inputs_outputs": "Calendar message files → current event decisions, tombstones, conflict/provenance report",
+  "status": "独立评审中",
+  "version": "V1",
+  "code_commit": "515fdc0af6f3ed919cc02c9011fef272585cbf94",
+  "exploratory": false,
+  "demand_evidence": true,
+  "run": "python invite.py examples/inbox/*.ics",
+  "demo": "evidence/inbox.txt"
+}

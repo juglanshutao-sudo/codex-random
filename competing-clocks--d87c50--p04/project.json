@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P04",
+  "slot": "P04",
+  "title": "竞逐时钟 · Competing Clocks",
+  "category": "F",
+  "owner": "/root/p04",
+  "path": "competing-clocks--d87c50--p04",
+  "core_mechanism": "使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。",
+  "purpose": "Reliability analysts estimate the chance of a specific failure mode with another competing mode and right censoring",
+  "inputs_outputs": "Synthetic independent failure and censor clocks → paired bias, error and risk sets",
+  "status": "独立评审中",
+  "version": "V1",
+  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "exploratory": true,
+  "demand_evidence": false,
+  "run": "python study.py reproduction",
+  "demo": "results/decisions.csv"
+}

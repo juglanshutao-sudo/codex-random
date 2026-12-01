@@ -18,6 +18,20 @@
     "path": "apex-line"
   },
   {
+    "title": "短弧量规 · Arc Calipers",
+    "summary": "从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "arc-calipers--d87c50--p03/project.json",
+    "source_sha256": "f869174c44a63ed46343f3b8d4c95d08ad08437c0872d21cbc2c027ed74e9776",
+    "project_id": "20261201-d87c50-P03",
+    "version": "V1",
+    "demo": "evidence/summary.csv",
+    "run": "python experiment.py --out reproduced",
+    "batch_id": "20261201-d87c50",
+    "path": "arc-calipers--d87c50--p03"
+  },
+  {
     "title": "预约回填实验 · Backfill Lane",
     "summary": "多处理槽的 EASY backfill 对照严格 FIFO，按请求宽度和时长进行离散事件预约仿真",
     "category": "F",
@@ -28,6 +42,20 @@
     "version": "V1",
     "batch_id": "20261202-a9f31e",
     "path": "backfill-lane--a9f31e--p03"
+  },
+  {
+    "title": "分块索引图 · Block Atlas",
+    "summary": "重建 BGZF 压缩成员的字节位置索引，校验并跨块提取指定字节。",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "block-atlas--d87c50--p06/project.json",
+    "source_sha256": "0155b2684bb2070d7f224e4dc35a23aaaace915a3b252e58acdcab7f58dfd973",
+    "project_id": "20261201-d87c50-P06",
+    "version": "V1",
+    "demo": "fixtures/three.bgz",
+    "run": "python block_atlas.py index fixtures/three.bgz",
+    "batch_id": "20261201-d87c50",
+    "path": "block-atlas--d87c50--p06"
   },
   {
     "title": "录音场次切片",
@@ -128,6 +156,20 @@
     "run": "python choir.py export examples/rehearsal.musicxml OUTPUT",
     "batch_id": "20261201-2791e7e3",
     "path": "choir-rehearsal--2791--p06"
+  },
+  {
+    "title": "竞逐时钟 · Competing Clocks",
+    "summary": "使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "competing-clocks--d87c50--p04/project.json",
+    "source_sha256": "3316ecb442ca47d31c501f293a8185af958939a47639a2bc0a250a8e5de08e3b",
+    "project_id": "20261201-d87c50-P04",
+    "version": "V1",
+    "demo": "results/decisions.csv",
+    "run": "python study.py reproduction",
+    "batch_id": "20261201-d87c50",
+    "path": "competing-clocks--d87c50--p04"
   },
   {
     "title": "封路棋 · Countermarch",
@@ -272,6 +314,20 @@
     "path": "edit-corridor--c1d9afb7--p04"
   },
   {
+    "title": "无尽音阶谱 · Endless Stair Score",
+    "summary": "用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。",
+    "category": "D",
+    "status": "独立评审中",
+    "source": "endless-stair-score--d87c50--p11/project.json",
+    "source_sha256": "7da6059ab2a0f676514e35a4739bf3e40411567c4e8b2dc4f0eb272851622d27",
+    "project_id": "20261201-d87c50-P11",
+    "version": "V1",
+    "demo": "examples/the-third-landing/cue.wav",
+    "run": "python stair.py examples/the-third-landing.json take",
+    "batch_id": "20261201-d87c50",
+    "path": "endless-stair-score--d87c50--p11"
+  },
+  {
     "title": "影像坐标翻面簿",
     "summary": "应用 EXIF 八种取向在矩形边界或像素中心上的二面体变换",
     "category": "C",
@@ -361,6 +417,34 @@
     "source": "forkleaf-key/README.md",
     "source_sha256": "d32ac0cce2ed577379e4a94e5e0be4cb99c34610848de97eea1a5baa2c6f23a8",
     "path": "forkleaf-key"
+  },
+  {
+    "title": "前向账簿 · Forward Ledger",
+    "summary": "对照精确路径和高精度参考，找出隐马尔可夫模型前向概率下溢的条件。",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "forward-ledger--d87c50--p02/project.json",
+    "source_sha256": "5a98034f83c808d3c333fed17019a29192aa9be3f4d126cdf0c2cf6db957326b",
+    "project_id": "20261201-d87c50-P02",
+    "version": "V1",
+    "demo": "evidence/results/summary.json",
+    "run": "python ledger.py experiment --out reproduced",
+    "batch_id": "20261201-d87c50",
+    "path": "forward-ledger--d87c50--p02"
+  },
+  {
+    "title": "逐帧典藏 · Frame Reliquary",
+    "summary": "依 APNG 的局部帧、混合和恢复规则重建逐帧静画与精确时长。",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "frame-reliquary--d87c50--p05/project.json",
+    "source_sha256": "063c9f51ebc009d38d64bda8cf6d7b775f0bac25ed1901cd7ef295b5e20ee7f2",
+    "project_id": "20261201-d87c50-P05",
+    "version": "V1",
+    "demo": "evidence/lantern-shoal/frame-00004.png",
+    "run": "python reliquary.py samples/lantern-shoal.apng my-stills",
+    "batch_id": "20261201-d87c50",
+    "path": "frame-reliquary--d87c50--p05"
   },
   {
     "title": "薄膜余纹 · Fringe Wash",
@@ -502,6 +586,20 @@
     "path": "hazard-relay--a9f31e--p14"
   },
   {
+    "title": "补丁罗盘 · Hunk Compass",
+    "summary": "在已漂移的源文件中寻找统一差异的完整上下文，歧义时列出多个位置。",
+    "category": "G",
+    "status": "独立评审中",
+    "source": "hunk-compass--d87c50--p08/project.json",
+    "source_sha256": "31020006afdcaf4bc93e98dd67a3c97c42ba47e4031a8763862a555aab4eaecd",
+    "project_id": "20261201-d87c50-P08",
+    "version": "V1",
+    "demo": "fixtures/tune.patch",
+    "run": "python compass.py fixtures/current.ini fixtures/tune.patch",
+    "batch_id": "20261201-d87c50",
+    "path": "hunk-compass--d87c50--p08"
+  },
+  {
     "title": "日历例外对账",
     "summary": "保留原始 RECURRENCE-ID，合并取消、改期、排除日期和夏令时",
     "category": "C",
@@ -511,6 +609,20 @@
     "project_id": "20261201-33bd978d-P07",
     "batch_id": "20261201-33bd978d",
     "path": "ical-exception-desk--33bd978d--p07"
+  },
+  {
+    "title": "墨点群岛 · Ink Archipelago",
+    "summary": "在岛屿密度场上松弛沃罗诺伊质心，将质量分布刻成可复刻的矢量版画。",
+    "category": "A",
+    "status": "独立评审中",
+    "source": "ink-archipelago--d87c50--p10/project.json",
+    "source_sha256": "14f3fd33667ee47d4d39438483fb05a8a3dc26f553a2b27a57a7f31359c6c470",
+    "project_id": "20261201-d87c50-P10",
+    "version": "V1",
+    "demo": "editions/narrows-741-4300m-16p-t0.42.png",
+    "run": "python edition.py --help",
+    "batch_id": "20261201-d87c50",
+    "path": "ink-archipelago--d87c50--p10"
   },
   {
     "title": "墨点预算 · Ink Budget",
@@ -588,6 +700,20 @@
     "path": "inverse-weave-lab"
   },
   {
+    "title": "邀约修订簿 · Invite Ledger",
+    "summary": "按组织者邀请、取消消息的修订顺序还原当前版本及冲突。",
+    "category": "C",
+    "status": "独立评审中",
+    "source": "invite-ledger--d87c50--p07/project.json",
+    "source_sha256": "20c89d57eb89fb36c34a15c572ed1acdbc0b4a7d563eb8c3836ab6f04d7cf8ef",
+    "project_id": "20261201-d87c50-P07",
+    "version": "V1",
+    "demo": "evidence/inbox.txt",
+    "run": "python invite.py examples/inbox/*.ics",
+    "batch_id": "20261201-d87c50",
+    "path": "invite-ledger--d87c50--p07"
+  },
+  {
     "title": "Kepler-18 · 恒星的三种节拍",
     "summary": "用开普勒太空望远镜 Q0–Q17 的长采样测光记录复现三颗已知行星，并测量外侧两颗行星的凌星计时变化。双击 `kepler-18.html` 可以离线打开完整中文交互报告。",
     "category": "历史",
@@ -637,6 +763,20 @@
     "source": "last-train/README.md",
     "source_sha256": "a0c5837d79af0713969489c9e2b611e43b1d4a8efcd7b53a625cb80272b31194",
     "path": "last-train"
+  },
+  {
+    "title": "闩门花园 · Latch Garden",
+    "summary": "步入踏板改变闸门连通性，在六座温室中规划路线并撤回试探。",
+    "category": "B",
+    "status": "独立评审中",
+    "source": "latch-garden--d87c50--p09/project.json",
+    "source_sha256": "2e5c5def0888cf532363c84c7b9ad1675b218a475e802a068016b47d2f8c9ff5",
+    "project_id": "20261201-d87c50-P09",
+    "version": "V1",
+    "demo": "evidence/desktop.png",
+    "run": "python -m http.server 3000 --bind 127.0.0.1",
+    "batch_id": "20261201-d87c50",
+    "path": "latch-garden--d87c50--p09"
   },
   {
     "title": "晚刹 · Late Apex",
@@ -1019,6 +1159,20 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "raster-footfall--8fd9--p07"
+  },
+  {
+    "title": "比值罗盘 · Ratio Compass",
+    "summary": "检查相关均值之比的 Fieller 置信集在分母变弱时如何分裂或变得无界。",
+    "category": "F",
+    "status": "独立评审中",
+    "source": "ratio-compass--d87c50--p01/project.json",
+    "source_sha256": "53a2f460b7ccc1e82be900bf47517d3ec05782ba47b91725399b28f1d8d9924f",
+    "project_id": "20261201-d87c50-P01",
+    "version": "V1",
+    "demo": "evidence/coverage.png",
+    "run": "python compass.py case --x 0 --y 3",
+    "batch_id": "20261201-d87c50",
+    "path": "ratio-compass--d87c50--p01"
   },
   {
     "title": "礁盘围界",

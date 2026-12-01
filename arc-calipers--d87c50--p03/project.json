@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P03",
+  "name": "Arc Calipers",
+  "directory": "arc-calipers--d87c50--p03",
+  "category": "F",
+  "status": "独立评审中",
+  "version": "V1",
+  "exploratory": true,
+  "purpose": "Metrology students infer a circle radius from noisy partial arc measurements",
+  "operation": "Fit CSV points with two estimators and reproduce a seeded paired study.",
+  "mechanism": "Centered algebraic least squares versus an analytic-Jacobian profiled geometric radius fit.",
+  "form": "Python CLI and reproducible computational experiment",
+  "keywords": [
+    "partial arc",
+    "coordinate metrology",
+    "circle fitting",
+    "uncertainty"
+  ],
+  "entry": "README.md",
+  "source": [
+    "circles.py",
+    "experiment.py"
+  ],
+  "evidence": [
+    "evidence/decisions.json",
+    "evidence/fits.csv.gz",
+    "evidence/radius-errors.png",
+    "LEDGER.md"
+  ],
+  "schema_version": "1.0",
+  "slot": "P03",
+  "title": "短弧量规 · Arc Calipers",
+  "owner": "/root/p03",
+  "path": "arc-calipers--d87c50--p03",
+  "core_mechanism": "从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。",
+  "inputs_outputs": "Seeded point clouds and subtended angles → fit failure rate, radius bias/error and conditioning",
+  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "demand_evidence": false,
+  "run": "python experiment.py --out reproduced",
+  "demo": "evidence/summary.csv"
+}
