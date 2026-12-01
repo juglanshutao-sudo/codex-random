@@ -1,0 +1,84 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ENTRY = ROOT / "blade_ledger.py"
+
+
+def run_sheet(metric, steps, *args):
+    sheet = json.dumps({"signature": metric, "steps": steps})
+    return subprocess.run([sys.executable, "-B", ENTRY, "-", *args], input=sheet,
+                          text=True, capture_output=True)
+
+
+def value(name, expr):
+    return {"id": name, "value": expr}
+
+
+def op(name, method, *operands):
+    return {"id": name, "op": method, "args": list(operands)}
+
+
+class WorksheetTests(unittest.TestCase):
+    def output(self, metric, steps, *args):
+        proc = run_sheet(metric, steps, "--json", "--verify", *args)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)["steps"]
+
+    def test_null_direction_remains_in_wedge(self):
+        rows = self.output([-1,0], [value("x", "e2"), value("y","e1"),
+            op("nil","gp","x","x"), op("oriented","wedge","x","y")],"--trace")
+        self.assertEqual([row["result"] for row in rows[-2:]], ["0","-e1^e2"])
+        self.assertEqual(rows[-2]["ledger"][0]["metric"], [[2,0]])
+        self.assertEqual(rows[-1]["ledger"][0]["swaps"], 1)
+
+    def test_vector_square_exposes_scalar_and_cancelled_blade(self):
+        row = self.output([1,1], [value("a","3/2*e1 + 2*e2"), op("sq","gp","a","a")],"--trace")[-1]
+        self.assertEqual(row["result"], "25/4")
+        self.assertEqual(row["balances"]["e1^e2"], {"positive":"3","negative":"-3","net":"0"})
+        self.assertEqual(len(row["ledger"]), 4)
+
+    def test_reverse_and_trivector(self):
+        row = self.output([0,-1,1], [value("a","2 - 3/4*e1^e2^e3"), op("r","reverse","a")])[-1]
+        self.assertEqual(row["result"], "2 + 3/4*e1^e2^e3")
+        self.assertEqual(row["verified"], True)
+
+    def test_rational_rotor_sandwich(self):
+        rows = self.output([1,1], [value("R","3/5 - 4/5*e1^e2"), value("x","e1"),
+            op("Rrev","reverse","R"), op("left","gp","R","x"), op("rotated","gp","left","Rrev")])
+        self.assertEqual(rows[-1]["result"], "-7/25*e1 + 24/25*e2")
+
+    def test_invalid_documents(self):
+        for sig, steps in [
+            ([True], [value("x","e1")]), ([1], [value("x","1/0")]),
+            ([1], [value("x","e2")]), ([1,1], [value("x","e2^e1")]),
+            ([1], [value("x","e1^e1")]), ([1], [value("x","1"),value("x","2")]),
+            ([1], [op("x","reverse","unknown")]), ([1], [value("x","1 2")]),
+            ([1], [value("x","e1 +")]), ([1], [op("x","wedge","a")])]:
+            with self.subTest(sig=sig,steps=steps):
+                proc = run_sheet(sig,steps)
+                self.assertEqual(proc.returncode, 2, proc)
+                self.assertNotIn("Traceback", proc.stderr)
+
+    def test_scalar_algebra_and_exact_large_denominator(self):
+        rows = self.output([], [value("a","1/10000000000000003"),value("b","3"),
+                                op("c","wedge","a","b")])
+        self.assertEqual(rows[-1]["result"], "3/10000000000000003")
+
+    def test_text_groups_results_and_trace(self):
+        proc = run_sheet([1,1],[value("a","e1 + e2"),op("q","gp","a","a")],"--trace")
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        self.assertIn("q = 2",proc.stdout)
+        self.assertIn("e1^e2: 1 + (-1) = 0",proc.stdout)
+
+    def test_repeated_literal_terms_coalesce(self):
+        rows = self.output([1], [value("a","2*e1 - e1 + 1/2 - 1/2")])
+        self.assertEqual(rows[0]["result"],"e1")
+
+
+if __name__ == "__main__":
+    unittest.main()

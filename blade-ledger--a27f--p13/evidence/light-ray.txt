@@ -1,0 +1,23 @@
+signature [-1, 1, 0]
+ray = e1 + e2
+normal = e1 - e2
+radical = e3
+null_square = 0  [matrix checked]
+  1(e1) × 1(e1): swaps=0 g1=-1 -> -1 (1)
+  1(e1) × 1(e2): swaps=0  -> 1 (e1^e2)
+  1(e2) × 1(e1): swaps=1  -> -1 (e1^e2)
+  1(e2) × 1(e2): swaps=0 g2=1 -> 1 (1)
+  1: 1 + (-1) = 0
+  e1^e2: 1 + (-1) = 0
+directed_area = -2*e1^e2  [matrix checked]
+  1(e1) × 1(e1): swaps=0 repeated wedge index 1 -> 0 (annihilated)
+  1(e1) × -1(e2): swaps=0  -> -1 (e1^e2)
+  1(e2) × 1(e1): swaps=1  -> -1 (e1^e2)
+  1(e2) × -1(e2): swaps=0 repeated wedge index 2 -> 0 (annihilated)
+area_reversed = 2*e1^e2  [matrix checked]
+  -2(e1^e2): swaps=1  -> 2 (e1^e2)
+radical_square = 0  [matrix checked]
+  1(e3) × 1(e3): swaps=0 g3=0 -> 0 (annihilated)
+flag = e1^e3 + e2^e3  [matrix checked]
+  1(e1) × 1(e3): swaps=0  -> 1 (e1^e3)
+  1(e2) × 1(e3): swaps=0  -> 1 (e2^e3)
