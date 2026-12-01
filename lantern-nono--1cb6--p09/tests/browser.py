@@ -1,6 +1,6 @@
-import tempfile
 """Offline UI checks. Run from anywhere with Python Playwright and Chromium."""
 import argparse
+import tempfile
 import os
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
