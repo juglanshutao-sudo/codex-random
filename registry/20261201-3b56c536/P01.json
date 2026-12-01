@@ -20,8 +20,18 @@
   ],
   "project_path": "projects/panel-rank-weighting--3b56c536--p01",
   "work_branch": "batch/20261201-3b56c536",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-01T18:17:23.096058+00:00",
+  "status": "in_progress",
+  "last_material_progress_at": "2026-12-01T18:22:11+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "V0 core validation by assigned owner"
+  "blocker_or_next_action": "Complete V1 and assign three independent reviewers.",
+  "milestones": [
+    {
+      "status": "in_progress",
+      "code_commit": "8a1e05266aeda48b976a60c113615e86cc8986f3",
+      "evidence": "projects/panel-rank-weighting--3b56c536--p01/evidence/probe.json",
+      "next": "Complete V1 and assign three independent reviewers.",
+      "at": "2026-12-01T18:22:11+00:00",
+      "based_on": "c2f8395f19797d8fd219a887497b5d8cd421901a"
+    }
+  ]
 }
