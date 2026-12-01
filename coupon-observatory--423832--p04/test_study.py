@@ -1,8 +1,6 @@
-import itertools
 import json
 import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -28,6 +26,17 @@ class StudyTests(unittest.TestCase):
         self.assertEqual(record['singleton'], record['f1']/32)
         self.assertLessEqual(record['distinct'], 32)
         self.assertNotEqual(record['stream_seed'], trial(*args[:-1], 8)['stream_seed'])
+
+    def test_detail_reconstructs_zipf_truth(self):
+        args = (423832, 'zipf11', 22, 31, 8)
+        detail = trial(*args, include_symbols=True)
+        symbols = detail.pop('symbols')
+        self.assertEqual(detail, trial(*args))
+        self.assertEqual([s['id'] for s in symbols], list(range(22)))
+        self.assertEqual(sum(s['count'] for s in symbols), 31)
+        self.assertAlmostEqual(sum(s['probability'] for s in symbols if s['count'] == 0),
+                               detail['truth'])
+        self.assertEqual(sum(s['count'] == 1 for s in symbols), detail['f1'])
 
     def test_population(self):
         for name in ('uniform', 'head80', 'zipf11'):

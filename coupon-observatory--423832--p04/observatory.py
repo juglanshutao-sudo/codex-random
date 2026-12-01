@@ -50,7 +50,7 @@ def cumulative_weights(family, support):
     return tuple(accumulate(population(family, support)))
 
 
-def trial(master_seed, family, support, n, replicate):
+def trial(master_seed, family, support, n, replicate, include_symbols=False):
     if n < 1 or replicate < 0:
         raise ValueError('sample size must be positive and replicate nonnegative')
     key = f'{master_seed}/{family}/{support}/{n}/{replicate}'.encode('ascii')
@@ -60,9 +60,13 @@ def trial(master_seed, family, support, n, replicate):
     sampled = Counter(rng.choices(range(support), cum_weights=cumulative_weights(family, support), k=n))
     counts = [sampled[i] for i in range(support)]
     truth = math.fsum(p for i, p in enumerate(weights) if counts[i] == 0)
-    return dict(family=family, support=support, n=n, rep=replicate, stream_seed=stream_seed,
-                distinct=len(sampled), f1=counts.count(1), truth=truth,
-                **dict(zip(METHODS, estimates(counts))))
+    row = dict(family=family, support=support, n=n, rep=replicate, stream_seed=stream_seed,
+               distinct=len(sampled), f1=counts.count(1), truth=truth,
+               **dict(zip(METHODS, estimates(counts))))
+    if include_symbols:
+        row['symbols'] = [dict(id=i, count=count, probability=weights[i])
+                          for i, count in enumerate(counts)]
+    return row
 
 
 def average_ci(values):
@@ -146,6 +150,7 @@ def main():
     replay.add_argument('--family', choices=FAMILIES, default='head80')
     replay.add_argument('--size', type=int, default=32)
     replay.add_argument('--rep', type=int, default=0)
+    replay.add_argument('--symbols', action='store_true', help='include every symbol, count and generating probability')
     run = sub.add_parser('study', help='generate raw and aggregate outputs in a new directory')
     run.add_argument('out', type=Path)
     run.add_argument('--reps', type=int, default=512)
@@ -158,7 +163,7 @@ def main():
         if args.command == 'estimate':
             result = dict(zip(METHODS, estimates(args.counts)))
         elif args.command == 'replay':
-            result = trial(args.seed, args.family, args.support, args.size, args.rep)
+            result = trial(args.seed, args.family, args.support, args.size, args.rep, args.symbols)
         else:
             total = study(args.out, args.seed, args.reps, args.support, args.sizes)
             result = {'output': str(args.out), 'paired_trials': total}
