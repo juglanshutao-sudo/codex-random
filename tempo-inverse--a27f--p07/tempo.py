@@ -29,11 +29,19 @@ class Segment:
 
 
 class TempoMap:
-    def __init__(self, division, events, end_tick, conflict="error"):
+    def __init__(self, division, events, end_tick, conflict="error", *, fmt=1, tempo_tracks="all"):
         if not 1 <= division <= 0x7fff or end_tick < 0:
             raise MidiError("invalid PPQN or track end")
         if conflict not in ("error", "first", "last"):
             raise MidiError("unknown conflict policy")
+        if tempo_tracks not in ("all", "conductor"):
+            raise MidiError("unknown tempo track policy")
+        events = list(events)
+        self.fmt = fmt
+        self.tempo_tracks = tempo_tracks
+        self.off_conductor = [e for e in events if fmt == 1 and e.track > 0]
+        if tempo_tracks == "conductor":
+            events = [e for e in events if e.track == 0]
         self.division = division
         self.end_tick = end_tick
         self.segments = [Segment(0, 0, 500000, None, ())]
@@ -89,6 +97,10 @@ class TempoMap:
                 "requested_segment_tick": self.segment_at(exact).tick,
                 "rounded_segment_tick": self.segment_at(tick).tick}
 
+    def ambiguity(self):
+        """Index globally attainable earliest and latest time at every tick."""
+        return Ambiguity(self)
+
     def rows(self):
         for seg in self.segments:
             yield {"tick": seg.tick, "start_us": str(Fraction(seg.units, self.division)),
@@ -96,6 +108,30 @@ class TempoMap:
                    "source": asdict(seg.winner) if seg.winner else None,
                    "events": [asdict(e) for e in seg.events],
                    "conflict": len({e.tempo for e in seg.events}) > 1}
+
+
+class Ambiguity:
+    def __init__(self, model):
+        # Each nonnegative segment length multiplies one independent tempo choice.
+        groups = [seg.events for seg in model.segments if seg.events]
+        def extreme(select):
+            events = [select(group, key=lambda e: e.tempo) for group in groups]
+            return TempoMap(model.division, events, model.end_tick, fmt=model.fmt)
+        self.fast = extreme(min)
+        self.slow = extreme(max)
+
+    def times(self, tick):
+        return {"earliest_us": str(self.fast.time_at(tick)),
+                "latest_us": str(self.slow.time_at(tick))}
+
+    def ticks(self, us):
+        if us < 0 or us > self.slow.end_us:
+            return {"coverage": "none", "earliest_tick": None, "latest_tick": None}
+        earliest = str(self.slow.tick_at(us))
+        if us > self.fast.end_us:
+            return {"coverage": "some", "earliest_tick": earliest, "latest_tick": None}
+        return {"coverage": "all", "earliest_tick": earliest,
+                "latest_tick": str(self.fast.tick_at(us))}
 
 
 class Cursor:
@@ -176,7 +212,7 @@ def read_track(c, number, events):
     c.fail("missing end of track")
 
 
-def parse(data, conflict="error"):
+def parse(data, conflict="error", tempo_tracks="all"):
     cursor = Cursor(memoryview(data))
     name, header = cursor.chunk("header")
     if name != b"MThd":
@@ -205,4 +241,4 @@ def parse(data, conflict="error"):
             track_count += 1
     if track_count != count:
         cursor.fail(f"expected {count} tracks, found {track_count}")
-    return TempoMap(division, events, end_tick, conflict)
+    return TempoMap(division, events, end_tick, conflict, fmt=fmt, tempo_tracks=tempo_tracks)

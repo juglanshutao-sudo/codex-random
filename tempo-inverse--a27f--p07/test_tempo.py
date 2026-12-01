@@ -114,3 +114,78 @@ class FileTests(unittest.TestCase):
         self.assertNotEqual(failure.returncode, 0)
         self.assertIn('conflict at tick 480', failure.stderr)
         self.assertEqual(failure.stdout, '')
+
+
+class TrackPolicyTests(unittest.TestCase):
+    def test_unique_off_conductor_tempo_is_visible_even_when_ignored(self):
+        from tempo import parse
+        from examples.make_samples import chunk
+        import struct
+        end = bytes.fromhex('00 ff 2f 00')
+        note_track = bytes.fromhex('00 ff 51 03 03 d0 90 83 60 ff 2f 00')
+        data = (chunk(b'MThd', struct.pack('>HHH', 1, 2, 480))
+                + chunk(b'MTrk', end) + chunk(b'MTrk', note_track))
+        all_tracks = parse(data)
+        self.assertTrue(hasattr(all_tracks, 'off_conductor'), 'missing off-conductor diagnostics')
+        self.assertEqual([(e.track, e.tick) for e in all_tracks.off_conductor], [(1, 0)])
+        self.assertEqual(all_tracks.time_at(480), 250000)
+        conductor = parse(data, tempo_tracks='conductor')
+        self.assertEqual(conductor.time_at(480), 500000)
+        self.assertEqual(all_tracks.off_conductor, conductor.off_conductor)
+        self.assertEqual(conductor.end_tick, 480)
+
+    def test_filter_precedes_conflict_and_format_zero_is_canonical(self):
+        from examples.make_samples import build
+        from tempo import parse
+        self.assertEqual(parse(build(True), tempo_tracks='conductor').end_us, 1583333)
+        raw = FileTests.make('00 ff 51 03 03 d0 90 83 60 ff 2f 00')
+        m = parse(raw, tempo_tracks='conductor')
+        self.assertEqual(m.off_conductor, [])
+        self.assertEqual(m.end_us, 250000)
+
+
+class BoundTests(unittest.TestCase):
+    def test_extrema_include_mixed_choices(self):
+        from itertools import product
+        events = [Event(t, v, i, t, 0)
+                  for t, pair in [(0, (11, 3)), (4, (2, 7)), (7, (9, 4))]
+                  for i, v in enumerate(pair)]
+        m = TempoMap(3, events, 10, 'first')
+        self.assertTrue(hasattr(m, 'ambiguity'), 'missing ambiguity envelope')
+        bounds = m.ambiguity()
+        # Independent discrete reference integrates each tick for every combination.
+        paths = []
+        for a, b, c in product((11, 3), (2, 7), (9, 4)):
+            times = [Q(0)]
+            for period in [a] * 4 + [b] * 3 + [c] * 3:
+                times.append(times[-1] + Q(period, 3))
+            paths.append(times)
+        for tick in range(11):
+            values = [p[tick] for p in paths]
+            self.assertEqual(bounds.times(tick), {'earliest_us': str(min(values)),
+                                                  'latest_us': str(max(values))})
+        for us in range(11):
+            ticks = []
+            for path in paths:
+                right = next(i for i, time in enumerate(path) if time >= us)
+                if us == path[right]:
+                    ticks.append(Q(right))
+                else:
+                    ticks.append(right-1 + (us-path[right-1]) / (path[right]-path[right-1]))
+            self.assertEqual(bounds.ticks(us), {'coverage':'all', 'earliest_tick':str(min(ticks)),
+                                                'latest_tick':str(max(ticks))})
+        self.assertEqual(bounds.ticks(20)['coverage'], 'some')
+        self.assertIsNone(bounds.ticks(20)['latest_tick'])
+        self.assertEqual(bounds.ticks(100)['coverage'], 'none')
+
+    def test_cli_exposes_exact_bounds(self):
+        import json, subprocess, sys
+        from pathlib import Path
+        root = Path(__file__).resolve().parent
+        answer = subprocess.run([sys.executable, 'tempo_cli.py', 'examples/disputed.mid',
+                                 '--conflict', 'first', '--bounds', '--tick', '960',
+                                 '--us', '1100000', '--json'], cwd=root, capture_output=True, text=True)
+        self.assertEqual(answer.returncode, 0, answer.stderr)
+        data = json.loads(answer.stdout)
+        self.assertEqual(data['forward'][0]['bounds'], {'earliest_us':'1100000', 'latest_us':'1250000'})
+        self.assertEqual(data['inverse'][0]['bounds'], {'coverage':'all','earliest_tick':'864','latest_tick':'960'})
