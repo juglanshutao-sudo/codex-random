@@ -1,0 +1,23 @@
+{
+  "project_id": "20261201-f9ea0616-P05",
+  "title": "Braille Cells · BRF 点位与版面校验",
+  "category": "C",
+  "purpose": "Help a braille publication proofreader validate physical page dimensions and recover the original canonical BRF from a Unicode cell proof.",
+  "main_user_action": "Check a volume against given page dimensions, decode its cells for inspection, then encode the saved proof back to BRF.",
+  "core_mechanism": "Canonical North American 64-cell bijection with page-aware measurement of preserved line and form-feed controls.",
+  "keywords": [
+    "BRF",
+    "Unicode braille",
+    "six-dot cells",
+    "embosser layout",
+    "accessibility"
+  ],
+  "directory": "braille-cells--f9ea--p05",
+  "status": "in_review",
+  "version": "V1",
+  "artifact": "braille_cells.py",
+  "run": "python3 braille_cells.py check examples/label-proofs.brf --width 9 --height 3",
+  "review": "pending",
+  "evidence": "EVIDENCE.md",
+  "owner": "/root/p05"
+}
