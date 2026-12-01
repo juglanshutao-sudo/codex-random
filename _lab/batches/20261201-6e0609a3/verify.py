@@ -39,7 +39,7 @@ def verify(records):
             qualified_demand += int(bool(row.get("demand_evidence")))
     expected = {f"P{i:02d}" for i in range(1, 17)}
     if slots != expected:
-        issues.append(f"slot mismatch: missing {sorted(expected-slots)}, extra {sorted(slots-expected)}")
+        issues.append(f"slot mismatch: missing {sorted(expected-slots)}, extra {sorted(map(str, slots-expected))}")
     if qualified_research < 4 or qualified_demand < 4:
         issues.append(f"qualified research {qualified_research}, qualified demand {qualified_demand}")
     return issues

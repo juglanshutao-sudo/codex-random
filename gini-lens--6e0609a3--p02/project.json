@@ -2,15 +2,42 @@
   "id": "gini-lens--6e0609a3--p02",
   "title": "小样本基尼系数实验室",
   "kind": "统计模拟 / 探索研究",
-  "owner": "6e0609a3/P02",
+  "owner": "/root/p02",
   "version": "V1",
-  "status": "awaiting-independent-review",
+  "status": "V1 已冻结，独立审查中",
   "directory": "gini-lens--6e0609a3--p02",
-  "purpose": "估计轻尾、重尾和零膨胀小样本中的基尼系数校正风险",
+  "purpose": "分布统计研究者核查不平等指数的小样本偏差",
   "interaction": "输入收入，复算个案；调整重复数与种子，生成配对误差及偏差图",
   "mechanism": "排序差分的删一刀切，解析真值、配对模拟和零分母敏感性对照",
   "form": "Python CLI、可复现研究数据和静态统计图",
-  "keywords": ["Gini", "bias", "Pareto", "jackknife", "Monte Carlo"],
-  "sources": ["gini.py", "study.py", "render.py"],
-  "evidence": ["evidence/v0-tests.txt", "evidence/canonical/run.json", "evidence/canonical/replicates.npz", "evidence/canonical/bias-atlas.png", "evidence/seed-check.json"]
+  "keywords": [
+    "Gini",
+    "bias",
+    "Pareto",
+    "jackknife",
+    "Monte Carlo"
+  ],
+  "sources": [
+    "gini.py",
+    "study.py",
+    "render.py"
+  ],
+  "evidence": [
+    "evidence/canonical/run.json",
+    "evidence/v1-replay.txt"
+  ],
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P02",
+  "slot": "P02",
+  "category": "F",
+  "core_mechanism": "配对模拟经验 Gini、有限样本缩放与留一法偏差校正，扫尾厚度与零膨胀",
+  "main_user_action": "用已知总体比较三种估计量的偏差和均方根误差",
+  "inputs_outputs": "样本规模、分布、种子 → 误差矩阵和反例",
+  "project_path": "gini-lens--6e0609a3--p02",
+  "accepted": false,
+  "exploratory": true,
+  "v1_commit": "65f307212a62cd7001360fa37ab069b55b0af9b4",
+  "independent_reviewers": [],
+  "run": "python3 study.py sample 0 1 2 4",
+  "demo": "evidence/canonical/bias-atlas.png"
 }
