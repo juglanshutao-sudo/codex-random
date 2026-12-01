@@ -1,0 +1,207 @@
+{
+  "format": "lantern-gores/1",
+  "units": "mm",
+  "job": {
+    "diameter": 300,
+    "gores": 8,
+    "tab": 6,
+    "paper": "A4",
+    "margin": 12,
+    "overlap": 12
+  },
+  "page_mm": [
+    210.0,
+    297.0
+  ],
+  "master_mm": [
+    127.72058647661026,
+    475.23889803846896
+  ],
+  "north_tip_mm": [
+    60.90486225480862,
+    2.0
+  ],
+  "measurements": {
+    "centre_mm": 471.23889803846896,
+    "equator_mm": 117.80972450961724,
+    "plane_seam_mm": 488.9124684210862,
+    "seam_excess_percent": 3.750448117968075,
+    "finished_panel_area_mm2": 35342.89644099277,
+    "sphere_area_mm2": 282743.3388230814,
+    "nominal_total_area_mm2": 282743.1715279422,
+    "max_meridional_edge_scale": 1.0743428543844935
+  },
+  "notch_pairs": [
+    {
+      "group": 1,
+      "y_from_north_mm": 117.80972450961724,
+      "left_x_mm": 19.25283470957394,
+      "right_x_mm": 102.55688980004331
+    },
+    {
+      "group": 2,
+      "y_from_north_mm": 234.4194490192345,
+      "left_x_mm": 2.001884945539075,
+      "right_x_mm": 119.80783956407817
+    },
+    {
+      "group": 2,
+      "y_from_north_mm": 236.81944901923447,
+      "left_x_mm": 2.001884945539075,
+      "right_x_mm": 119.80783956407817
+    },
+    {
+      "group": 3,
+      "y_from_north_mm": 351.02917352885174,
+      "left_x_mm": 18.591762048725982,
+      "right_x_mm": 103.21796246089126
+    },
+    {
+      "group": 3,
+      "y_from_north_mm": 353.4291735288517,
+      "left_x_mm": 19.25283470957394,
+      "right_x_mm": 102.55688980004331
+    },
+    {
+      "group": 3,
+      "y_from_north_mm": 355.8291735288517,
+      "left_x_mm": 19.924570061999802,
+      "right_x_mm": 101.88515444761744
+    }
+  ],
+  "flaps": [
+    {
+      "start_from_north_mm": 2.8797932657906435,
+      "end_from_north_mm": 23.3001455141243,
+      "depth_mm": 0.9498910681666076
+    },
+    {
+      "start_from_north_mm": 29.059732045705587,
+      "end_from_north_mm": 49.480084294039244,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 55.23967082562052,
+      "end_from_north_mm": 75.66002307395418,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 81.41960960553547,
+      "end_from_north_mm": 101.83996185386913,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 107.59954838545042,
+      "end_from_north_mm": 128.01990063378406,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 133.77948716536537,
+      "end_from_north_mm": 154.199839413699,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 159.9594259452803,
+      "end_from_north_mm": 180.37977819361393,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 186.13936472519524,
+      "end_from_north_mm": 206.55971697352888,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 212.31930350511016,
+      "end_from_north_mm": 232.73965575344386,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 238.4992422850251,
+      "end_from_north_mm": 258.9195945333588,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 264.67918106494005,
+      "end_from_north_mm": 285.09953331327375,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 290.859119844855,
+      "end_from_north_mm": 311.27947209318864,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 317.03905862476995,
+      "end_from_north_mm": 337.4594108731036,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 343.21899740468484,
+      "end_from_north_mm": 363.63934965301854,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 369.3989361845998,
+      "end_from_north_mm": 389.8192884329335,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 395.57887496451474,
+      "end_from_north_mm": 415.99922721284844,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 421.7588137444297,
+      "end_from_north_mm": 442.1791659927634,
+      "depth_mm": 6
+    },
+    {
+      "start_from_north_mm": 447.93875252434464,
+      "end_from_north_mm": 468.35910477267834,
+      "depth_mm": 0.9498910681666205
+    }
+  ],
+  "tile_translation": "page = master - origin_master_mm + page_frame_mm[:2]",
+  "tiles": [
+    {
+      "id": "R1C1",
+      "row": 1,
+      "column": 1,
+      "origin_master_mm": [
+        -29.139706761694868,
+        -0.38055098076551985
+      ],
+      "page_frame_mm": [
+        12,
+        26,
+        186.0,
+        244.0
+      ]
+    },
+    {
+      "id": "R2C1",
+      "row": 2,
+      "column": 1,
+      "origin_master_mm": [
+        -29.139706761694868,
+        231.61944901923448
+      ],
+      "page_frame_mm": [
+        12,
+        26,
+        186.0,
+        244.0
+      ]
+    }
+  ],
+  "assembly_crosses_master_mm": [
+    [
+      13.640293238305134,
+      237.61944901923448
+    ],
+    [
+      114.08029323830513,
+      237.61944901923448
+    ]
+  ]
+}
