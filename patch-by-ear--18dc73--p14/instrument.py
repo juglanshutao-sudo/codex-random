@@ -35,6 +35,8 @@ def render(params, note, gain=0.6, phase=0.):
     attack_ms, release_ms, cutoff = params
     h, sin_bank, cos_bank = oscillators(note)
     weights = 1 / (h * np.sqrt(1 + (h * freq(note) / cutoff) ** 8))
+    # Reduce before multiplying so very large finite phases stay renderable.
+    phase = phase % (2 * np.pi)
     angle = h * phase
     signal = (weights * np.cos(angle)) @ sin_bank + (weights * np.sin(angle)) @ cos_bank
     envelope = np.minimum(np.minimum(T / (attack_ms * 0.001), 1.),

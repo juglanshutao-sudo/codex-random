@@ -48,6 +48,12 @@ def main():
         (work/'edit.json').write_text(json.dumps(edited))
         run('render',work/'edit.json',work/'edit.wav')
         assert (work/'edit.wav').read_bytes() != (work/'render.wav').read_bytes()
+        edited["phase_rad"] = 1e308
+        (work/"huge-phase.json").write_text(json.dumps(edited))
+        response = run("render", work/"huge-phase.json", work/"huge-phase.wav")
+        assert "Warning" not in response.stderr
+        with wave.open(str(work/"huge-phase.wav")) as stream:
+            assert any(stream.readframes(stream.getnframes()))
         print(f'PCM target → saved controls → byte-identical reconstruction; edit changes samples. Cold match {cold*1000:.1f} ms.')
         for challenge in ('ambiguous_sine','chord','noise','long_attack','silence'):
             out = work/challenge
