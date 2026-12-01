@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P05",
+  "slot": "P05",
+  "name": "剪辑表帧审计",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-c345d13252/P05/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 5,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "剪辑师和后期交接人员",
+  "main_user_action": "审查 CMX3600 剪辑单",
+  "core_mechanism": "在受支持事件中按帧计算缺口与重叠，保留源行证据",
+  "inputs_outputs": "EDL 与帧率→事件和诊断清单",
+  "distinct_from_related_projects": [
+    "倒片室是重排剧情游戏，本项目处理剪辑交换格式"
+  ],
+  "project_path": "cut-audit--c345--p05",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "丢帧编号和转场边界、错误事件可能污染邻段",
+  "validation": "已知帧数与含不支持事件的样例"
+}

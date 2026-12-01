@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P06",
+  "slot": "P06",
+  "name": "书帖校样",
+  "category": "D",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-c345d13252/P06/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 6,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "装帧师和小刊创作者",
+  "main_user_action": "把已有 PDF 分成可双面印刷装订的书帖",
+  "core_mechanism": "依帖分配正反面页位，独立套叠回读",
+  "inputs_outputs": "PDF 或页数、帖厚→拼版 PDF 与校样清单",
+  "distinct_from_related_projects": [
+    "Foldroom 是单张八页折剪小志，本项目支持多帖嵌套和现有 PDF"
+  ],
+  "project_path": "gather-proof--c345--p06",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "纸面翻转和末帖补白、源页旋转可能错位",
+  "validation": "独立折序模拟与实际 PDF 页位核查"
+}

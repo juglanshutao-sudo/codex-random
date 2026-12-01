@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P04",
+  "slot": "P04",
+  "name": "漂移报警实验",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-c345d13252/P04/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 4,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "传感器算法研究者",
+  "main_user_action": "在同等误报水平比较变化点报警",
+  "core_mechanism": "校准 Page-Hinkley 与窗口基线，按漏检惩罚报告延迟",
+  "inputs_outputs": "定种子单变量序列→校准表和逐次报警",
+  "distinct_from_related_projects": [
+    "木纹定年匹配与在线均值漂移检验不同"
+  ],
+  "project_path": "drift-watch--c345--p04",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "校准隔离和删失延迟、误报能否匹配",
+  "validation": "保留校准及留出试验并给反例"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P13",
+  "slot": "P13",
+  "name": "音律排谱器",
+  "category": "D",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-c345d13252/P13/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 13,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "微分音作曲者",
+  "main_user_action": "用 Scala 音阶把音级谱变为可试听的曲稿",
+  "core_mechanism": "从音分与频率比映射到实际音高，用声部调度或合成保留调律",
+  "inputs_outputs": "SCL、谱稿→可保存作品与可试听音频",
+  "distinct_from_related_projects": [
+    "Punch Tape 强制十五音实体，目标是非十二平均律音高"
+  ],
+  "project_path": "scale-press--c345--p13",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "负级数和非八度周期、频率是否准确",
+  "validation": "测合成音频频谱与例谱回读"
+}

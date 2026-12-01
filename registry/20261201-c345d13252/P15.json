@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P15",
+  "slot": "P15",
+  "name": "抛接谱工房",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-c345d13252/P15/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 15,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "杂耍演练者",
+  "main_user_action": "编写并检查 siteswap 抛接循环",
+  "core_mechanism": "按周期置换分解道具轨迹并检测同时着手冲突",
+  "inputs_outputs": "异步抛接序列→逐拍手谱和道具轨迹图",
+  "distinct_from_related_projects": [
+    "抛接时间约束区别于弹跳乐谱的物理合成"
+  ],
+  "project_path": "flight-word--c345--p15",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "奇数周期换手与零拍、各球身份跨周期延续",
+  "validation": "手算三球与碰撞反例"
+}

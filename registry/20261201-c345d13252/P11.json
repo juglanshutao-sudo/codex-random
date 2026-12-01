@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P11",
+  "slot": "P11",
+  "name": "回文轨道",
+  "category": "A",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-c345d13252/P11/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 11,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "文字艺术读者与创作者",
+  "main_user_action": "改变词环和约束生成可往返阅读的诗版",
+  "core_mechanism": "用带重合音节或字符的约束环构造双向诗路并排印",
+  "inputs_outputs": "原创词表、种子、约束→可重建诗版 SVG 和路径",
+  "distinct_from_related_projects": [
+    "Forkbook 的分支故事与循环文字排印不同"
+  ],
+  "project_path": "verse-orbit--c345--p11",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "回环解和反向可读、挑选的词是否产生有意义的构图",
+  "validation": "复现、无解例与独立检查导出图"
+}

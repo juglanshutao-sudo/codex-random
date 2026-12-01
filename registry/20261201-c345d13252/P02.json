@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P02",
+  "slot": "P02",
+  "name": "缓存准入实验",
+  "category": "G",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-c345d13252/P02/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 2,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "缓存工程研究者",
+  "main_user_action": "回放热点和扫描轨迹比较策略",
+  "core_mechanism": "在缓存预算中计入准入历史并测扫描结束后的恢复",
+  "inputs_outputs": "访问轨迹与容量→分段命中率及字节预算",
+  "distinct_from_related_projects": [
+    "历史调度作品没有对象准入和逐步淘汰"
+  ],
+  "project_path": "scan-gate--c345--p02",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "公平预算和双访问扫描、历史开销能否抵消收益",
+  "validation": "手算轨迹与反例扫描"
+}

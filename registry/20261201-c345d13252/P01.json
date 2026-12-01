@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P01",
+  "slot": "P01",
+  "name": "回声锁定实验",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-c345d13252/P01/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 1,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "声学算法研究者",
+  "main_user_action": "比较同一短窗的延迟估计",
+  "core_mechanism": "GCC-PHAT 和普通互相关在有色激励、反射下的配对试验",
+  "inputs_outputs": "双通道波形与直达延时→逐试验误差、回声锁定率",
+  "distinct_from_related_projects": [
+    "Echo Survey 按峰反演房间，本项目估计两通道到达时差"
+  ],
+  "project_path": "echo-lock--c345--p01",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "符号校验和谱泄漏、反射强时锁错",
+  "validation": "固定种子盲测和手算延时"
+}

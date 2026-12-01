@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P10",
+  "slot": "P10",
+  "name": "铅字归盘",
+  "category": "B",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-c345d13252/P10/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 10,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "喜欢字谜和资源策略的玩家",
+  "main_user_action": "在活字库存的约束下编排并拆回订单",
+  "core_mechanism": "字模资源排他占用、订单期限与拆版回收",
+  "inputs_outputs": "订单、字模、玩家选择→得分与可重放终局",
+  "distinct_from_related_projects": [
+    "Tessera Ledger 为单次色砖分配，此作按时间回收多种稀缺字模"
+  ],
+  "project_path": "ink-census--c345--p10",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "库存守恒和关卡解空间、是否存在有意义取舍",
+  "validation": "解算证书和玩家胜负路径"
+}

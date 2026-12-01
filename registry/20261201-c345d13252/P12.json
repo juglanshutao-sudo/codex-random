@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P12",
+  "slot": "P12",
+  "name": "推导窑",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-c345d13252/P12/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 12,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "语言与数据库学习者",
+  "main_user_action": "运行递归关系规则并追查某个事实的由来",
+  "core_mechanism": "正 Datalog 的有限集合不动点和有限推导见证",
+  "inputs_outputs": "事实、规则、查询→解集与推导树",
+  "distinct_from_related_projects": [
+    "现有推理游戏没有通用递归查询语义"
+  ],
+  "project_path": "clause-kiln--c345--p12",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "递归循环和变量绑定、推导是否有限且充分",
+  "validation": "朴素基线和自递归反例"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P09",
+  "slot": "P09",
+  "name": "末场拍卖",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-c345d13252/P09/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 9,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "策略游戏玩家",
+  "main_user_action": "在有限资金下逐轮竞拍一组互补藏品",
+  "core_mechanism": "公开拍卖、非对称组合计分与对手预算推演",
+  "inputs_outputs": "竞价和种子→走势、胜负、存档回放",
+  "distinct_from_related_projects": [
+    "现有游戏以空间推理和调度为主，本作核心是经济博弈"
+  ],
+  "project_path": "last-lot--c345--p09",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "对手策略和重放一致性、玩法是否退化为固定出价",
+  "validation": "多局策略对照和完整结算"
+}

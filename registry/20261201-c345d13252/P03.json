@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P03",
+  "slot": "P03",
+  "name": "行预测编码实验",
+  "category": "G",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-c345d13252/P03/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 3,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "图像编码研究者",
+  "main_user_action": "选择可逆预测器并核算真实体积",
+  "core_mechanism": "对照固定和随行选择对整流 DEFLATE 的影响，建立小图枚举证书",
+  "inputs_outputs": "灰度像素→预测行、压缩数据、复原及统计",
+  "distinct_from_related_projects": [
+    "Narrowframe 修改图像尺寸，本项目逐字节可逆"
+  ],
+  "project_path": "row-witness--c345--p03",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "信令成本和跨行压缩状态、局部最优可能放大文件",
+  "validation": "枚举行组合和像素回读"
+}

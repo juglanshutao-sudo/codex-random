@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c345d13252",
+  "project_id": "20261201-c345d13252-P07",
+  "slot": "P07",
+  "name": "换乘余量账",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-c345d13252/P07/1",
+  "transaction_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "attempt_id": "65962fb5-13fb-4e79-b088-ad5718d9cabe",
+  "claim_sequence": 7,
+  "based_on_coordination_commit": "f5cb816e8870627a5ab1d28a53dbbf7b78515d86",
+  "purpose": "公交数据维护者",
+  "main_user_action": "用 GTFS 查一对站点间的换乘余量",
+  "core_mechanism": "按服务日历和服务日时钟连接计划到发、换乘下限",
+  "inputs_outputs": "GTFS 时刻表与日期站点→逐次衔接证据",
+  "distinct_from_related_projects": [
+    "铁路调度游戏控制道岔，本项目审查静态时刻表"
+  ],
+  "project_path": "transfer-clock--c345--p07",
+  "work_branch": "batch/20261201-c345d13252",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:02:46.077890+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人核心验证",
+  "risks": "跨午夜和服务例外、换乘规则适用范围",
+  "validation": "真实格式示例与跨日反例"
+}
