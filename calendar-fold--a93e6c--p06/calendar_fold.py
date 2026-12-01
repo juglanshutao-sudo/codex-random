@@ -2,7 +2,6 @@
 """Offline audit for weekly shifts through clock changes. Python 3.11+."""
 import argparse
 from dataclasses import replace
-from datetime import timedelta
 from pathlib import Path
 import sys
 import tempfile
@@ -11,7 +10,13 @@ from exchange import decode, differences, encode, records, stamp
 from roster import InputError, conflicts, expand, read_plan, tz
 
 
-MINUTE = timedelta(minutes=1)
+def duration(delta):
+    minutes, seconds = divmod(int(delta.total_seconds()), 60)
+    return (f"{minutes}m" if minutes or not seconds else "") + (f"{seconds}s" if seconds else "")
+
+
+def local_stamp(moment):
+    return moment.isoformat(timespec="seconds" if moment.second else "minutes")
 
 
 def atomic_write(path, content):
@@ -51,15 +56,15 @@ def audit(plan, rows, view_zone, issues_only):
             continue
         if r.state == "gap-shift":
             shift = r.adjusted.replace(tzinfo=None) - row.wall
-            print(f"    gap +{shift // MINUTE}m → {r.adjusted.isoformat(timespec='minutes')}")
-        print(f"    {r.start.astimezone(zone).isoformat(timespec='minutes')} → "
-              f"{row.end.astimezone(zone).isoformat(timespec='minutes')}  ({row.rule.minutes}m)")
+            print(f"    gap +{duration(shift)} → {local_stamp(r.adjusted)}")
+        print(f"    {local_stamp(r.start.astimezone(zone))} → "
+              f"{local_stamp(row.end.astimezone(zone))}  ({row.rule.minutes}m)")
     if not emitted:
         print("  None.")
     print("\nRESOURCE CONFLICTS · UTC intersections")
     for c in collisions:
         print(f"  {c.a.rule.resource}: {stamp(c.start)} → {stamp(c.end)} "
-              f"({(c.end - c.start) // MINUTE}m)\n"
+              f"({duration(c.end - c.start)})\n"
               f"    {c.a.uid} × {c.b.uid}")
     if not collisions:
         print("  None.")
