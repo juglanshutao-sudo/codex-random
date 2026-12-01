@@ -57,6 +57,34 @@ class SpliceTest(unittest.TestCase):
                 self.assertEqual(node.get("ANNOTATION_REF"), a["output_parent"])
                 self.assertIn(a["output_parent"], flat)
 
+    def test_select_grandchild_and_change_selectors(self):
+        m = self.fixture()
+        m["segments"][0]["tiers"] = ["gloss"]
+        m["segments"][1]["tiers"] = ["translation"]
+        out = self.run_edit(m)
+        mapping = json.loads((out / "mapping.json").read_text())
+        a, b = mapping["segments"]
+        self.assertEqual(a["included_tiers"], ["speech", "word", "gloss"])
+        self.assertEqual(b["included_tiers"], ["speech", "translation"])
+        self.assertEqual(set(a["excluded_tiers"]), {"translation", "ambience"})
+        by_id = {a["output_id"]: a for a in mapping["annotations"]}
+        for child in by_id.values():
+            if child["tier"] == "gloss":
+                word = by_id[child["output_parent"]]
+                self.assertEqual(word["tier"], "word")
+                self.assertEqual(by_id[word["output_parent"]]["tier"], "speech")
+        doc = ET.parse(out / "merged.eaf")
+        self.assertEqual({v.get("TIER_ID") for v in doc.findall("TIER")}, {"speech", "word", "gloss", "translation"})
+        self.assertTrue(doc.findall("./TIER[@TIER_ID='gloss']/ANNOTATION/REF_ANNOTATION"))
+
+    def test_invalid_tier_selectors(self):
+        for i, (selection, code) in enumerate([([], "tier-selector"), ("word","tier-selector"),
+                                              (["word","word"],"tier-selector"), (["absent"],"unknown-tier")]):
+            m = self.fixture()
+            m["segments"][0]["tiers"] = selection
+            out = self.run_edit(m, 2, str(i))
+            self.assertEqual(json.loads((out / "conflicts.json").read_text())["code"], code)
+
     def test_empty_and_source_notes(self):
         m = self.fixture()
         doc = ET.parse(m["segments"][0]["source"])

@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 import sys
 import xml.etree.ElementTree as ET
 
+from metadata import Definitions
 from timeline import project
 
 
@@ -49,9 +50,10 @@ class Mark:
     span: tuple
     parent: str | None
     slots: tuple
+    attrs: dict
 
 
-def parse_source(data):
+def parse_source(data, selector):
     doc = ET.fromstring(data)
     check(doc.tag == "ANNOTATION_DOCUMENT" and doc.get("VERSION") in ("2.8", "3.0"),
           "eaf-version", "Expected an EAF 2.8 or 3.0 ANNOTATION_DOCUMENT")
@@ -60,12 +62,31 @@ def parse_source(data):
           "units", "Expected a millisecond HEADER")
     check(doc.find("TIME_ORDER") is not None, "time-order", "Missing TIME_ORDER")
     supported_tags = {"HEADER", "TIME_ORDER", "TIER", "LINGUISTIC_TYPE", "CONSTRAINT"}
+    supported_tags.update({"LICENSE", "LOCALE", "LANGUAGE", "EXTERNAL_REF"})
+    if selector is not None:
+        supported_tags.update({"CONTROLLED_VOCABULARY", "LEXICON_REF", "REF_LINK_SET"})
     other = sorted({el.tag for el in doc} - supported_tags)
     check(not other, "unsupported-metadata", "Source has unsupported metadata", elements=other)
     slots = keyed(doc.findall("./TIME_ORDER/TIME_SLOT"), "TIME_SLOT_ID")
     tiers = keyed(doc.findall("TIER"), "TIER_ID")
     types = keyed(doc.findall("LINGUISTIC_TYPE"), "LINGUISTIC_TYPE_ID")
-    parents = {t: el.get("PARENT_REF") for t, el in tiers.items()}
+    metadata = {
+        tag: keyed(doc.findall(tag), attr)
+        for tag, attr in [("LOCALE", "LANGUAGE_CODE"), ("LANGUAGE", "LANG_ID"), ("EXTERNAL_REF", "EXT_REF_ID")]
+    }
+    keyed(doc.findall("./TIER/ANNOTATION/*"), "ANNOTATION_ID")
+    selected = set(tiers) if selector is None else set(selector)
+    check(selected <= tiers.keys(), "unknown-tier", "Requested tiers absent from this source",
+          missing=sorted(selected - tiers.keys()), available=list(tiers))
+    pending = list(selected)
+    while pending:
+        name = pending.pop()
+        parent = tiers[name].get("PARENT_REF")
+        if parent and parent not in selected:
+            check(parent in tiers, "parent-tier", "Unknown parent tier", tier=name, parent=parent)
+            selected.add(parent)
+            pending.append(parent)
+    parents = {t: el.get("PARENT_REF") for t, el in tiers.items() if t in selected}
     for t, p in parents.items():
         check(p is None or p in tiers, "parent-tier", "Unknown parent tier", tier=t, parent=p)
     try:
@@ -78,11 +99,12 @@ def parse_source(data):
     by_tier = {}
     for tier in order:
         el = tiers[tier]
-        only_keys(el.attrib, ["TIER_ID", "LINGUISTIC_TYPE_REF", "PARENT_REF", "ANNOTATOR", "PARTICIPANT"], tier)
+        only_keys(el.attrib, ["TIER_ID", "LINGUISTIC_TYPE_REF", "PARENT_REF", "ANNOTATOR", "PARTICIPANT",
+                             "LANG_REF", "DEFAULT_LOCALE", "EXT_REF"], tier)
         type_name = el.get("LINGUISTIC_TYPE_REF")
         check(type_name in types, "type-ref", "Unknown linguistic type", tier=tier, type=type_name)
         typ = types[type_name]
-        only_keys(typ.attrib, ["LINGUISTIC_TYPE_ID", "TIME_ALIGNABLE", "CONSTRAINTS", "GRAPHIC_REFERENCES"], type_name)
+        only_keys(typ.attrib, ["LINGUISTIC_TYPE_ID", "TIME_ALIGNABLE", "CONSTRAINTS", "GRAPHIC_REFERENCES", "EXT_REF"], type_name)
         kind = typ.get("CONSTRAINTS")
         check(kind in (None, "Symbolic_Association", "Included_In"), "stereotype",
               "Unsupported linguistic stereotype", tier=tier, stereotype=kind)
@@ -111,9 +133,10 @@ def parse_source(data):
             value = node[0].text or ""
             parent_id = None
             refs = ()
+            optional = {k: v for k, v in node.attrib.items() if k in {"EXT_REF", "LANG_REF"}}
             if symbolic:
                 check(node.tag == "REF_ANNOTATION", "annotation-type", "Expected REF_ANNOTATION", id=local)
-                only_keys(node.attrib, ["ANNOTATION_ID", "ANNOTATION_REF"], local)
+                only_keys(node.attrib, ["ANNOTATION_ID", "ANNOTATION_REF", *optional], local)
                 parent_id = node.get("ANNOTATION_REF")
                 parent = known.get(parent_id)
                 check(parent and parent.tier == p and parent_id not in used_parents, "association",
@@ -122,7 +145,7 @@ def parse_source(data):
                 span = parent.span
             else:
                 check(node.tag == "ALIGNABLE_ANNOTATION", "annotation-type", "Expected ALIGNABLE_ANNOTATION", id=local)
-                only_keys(node.attrib, ["ANNOTATION_ID", "TIME_SLOT_REF1", "TIME_SLOT_REF2"], local)
+                only_keys(node.attrib, ["ANNOTATION_ID", "TIME_SLOT_REF1", "TIME_SLOT_REF2", *optional], local)
                 refs = (node.get("TIME_SLOT_REF1"), node.get("TIME_SLOT_REF2"))
                 times = []
                 for ref in refs:
@@ -138,7 +161,7 @@ def parse_source(data):
                     check(i >= 0 and parent_marks[i].span[1] >= span[1], "containment",
                           "Interval outside its parent annotation", tier=tier, id=local, span=span)
                     parent_id = parent_marks[i].local
-            mark = Mark(tier, local, value, span, parent_id, refs)
+            mark = Mark(tier, local, value, span, parent_id, refs, optional)
             known[local] = mark
             marks.append(mark)
         marks.sort(key=lambda m: (m.span, m.local))
@@ -147,7 +170,7 @@ def parse_source(data):
                 check(a.span[1] <= b.span[0], "source-overlap",
                       "Source annotations overlap", tier=tier, first=a.local, second=b.local)
         by_tier[tier] = marks
-    return tiers, types, by_tier, header
+    return tiers, types, by_tier, header, metadata, doc
 
 
 def build(manifest, base):
@@ -160,9 +183,11 @@ def build(manifest, base):
     placed = defaultdict(list)
     tier_nodes = {}
     cache = {}
+    raw_sources = {}
+    definitions = Definitions()
     for seg in segments:
         check(isinstance(seg, dict), "segment", "Segment must be an object")
-        only_keys(seg, ["id", "source", "in", "out", "at"], "segment")
+        only_keys(seg, ["id", "source", "in", "out", "at", "tiers"], "segment")
         name = seg.get("id")
         check(isinstance(name, str) and name and name not in taken, "segment-id", "Expected a unique segment id", id=name)
         taken.add(name)
@@ -172,18 +197,31 @@ def build(manifest, base):
         check(all(type(n) is int and n >= 0 for n in (start, stop, at)) and start < stop,
               "segment-span", "Use nonnegative integer milliseconds and in < out", segment=name)
         path = (base / source).resolve()
-        if path not in cache:
+        selectors = seg.get("tiers")
+        if "tiers" in seg:
+            check(isinstance(selectors, list) and selectors and all(isinstance(n, str) and n for n in selectors),
+                  "tier-selector", "tiers must be a nonempty array of tier names", segment=name)
+            check(len(set(selectors)) == len(selectors), "tier-selector", "Repeated tier selector", segment=name)
+        cache_key = path, frozenset(selectors) if selectors else None
+        if cache_key not in cache:
             try:
-                data = path.read_bytes()
-                cache[path] = (hashlib.sha256(data).hexdigest(), parse_source(data))
+                if path not in raw_sources:
+                    data = path.read_bytes()
+                    raw_sources[path] = data, hashlib.sha256(data).hexdigest()
+                data, digest = raw_sources[path]
+                cache[cache_key] = digest, parse_source(data, selectors)
             except Problem as exc:
                 exc.record.update(source=source, segment=name)
                 raise
             except (OSError, ET.ParseError) as exc:
                 raise Problem("source-read", str(exc), source=source, segment=name) from exc
-        digest, (tiers, types, marks, header) = cache[path]
+        digest, (tiers, types, marks, header, metadata, source_doc) = cache[cache_key]
+        definitions.add_licenses(source_doc)
         info = {
-            **seg, "sha256": digest, "source_media": [x.attrib for x in header.findall("MEDIA_DESCRIPTOR")],
+            **seg, "included_tiers": list(marks), "excluded_tiers": [t for t in tiers if t not in marks],
+            "excluded_document_elements": sorted({x.tag for x in source_doc
+                                                  if x.tag in {"CONTROLLED_VOCABULARY", "LEXICON_REF", "REF_LINK_SET"}}),
+            "sha256": digest, "source_media": [x.attrib for x in header.findall("MEDIA_DESCRIPTOR")],
             "source_header": {
                 "attributes": header.attrib,
                 "properties": [{"name": x.get("NAME"), "value": x.text or ""} for x in header.findall("PROPERTY")],
@@ -193,9 +231,10 @@ def build(manifest, base):
         first_row = len(rows)
         local_map = {}
         for tier, items in marks.items():
-            attrs = tiers[tier].attrib
+            attrs = definitions.remap(tiers[tier].attrib, metadata, check)
             type_id = attrs["LINGUISTIC_TYPE_REF"]
-            for target, key, declaration in [(merged_tiers, tier, attrs), (merged_types, type_id, types[type_id].attrib)]:
+            type_attrs = definitions.remap(types[type_id].attrib, metadata, check)
+            for target, key, declaration in [(merged_tiers, tier, attrs), (merged_types, type_id, type_attrs)]:
                 check(key not in target or declaration == target[key], "definition-conflict",
                       "Incompatible declarations", segment=name, key=key, prior=target.get(key), incoming=declaration)
                 target[key] = declaration
@@ -225,6 +264,7 @@ def build(manifest, base):
                 else:
                     check(parent, "closure", "Selected reference lacks its parent", id=item.local, segment=name)
                     anno = ET.SubElement(node, "REF_ANNOTATION", ANNOTATION_ID=gid, ANNOTATION_REF=parent)
+                anno.attrib.update(definitions.remap(item.attrs, metadata, check))
                 ET.SubElement(anno, "ANNOTATION_VALUE").text = item.value
                 rows.append(row)
         info["annotation_count"] = len(rows) - first_row
@@ -245,6 +285,7 @@ def build(manifest, base):
     doc = ET.Element("ANNOTATION_DOCUMENT", AUTHOR="Tier Splice", DATE=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      VERSION="3.0", FORMAT="3.0", attrib={"xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
                      "xsi:noNamespaceSchemaLocation": "http://www.mpi.nl/tools/elan/EAFv3.0.xsd"})
+    doc.extend(definitions.licenses.values())
     head = ET.SubElement(doc, "HEADER", TIME_UNITS="milliseconds", MEDIA_FILE="")
     ET.SubElement(head, "PROPERTY", NAME="lastUsedAnnotationId").text = str(len(rows))
     time_order = ET.SubElement(doc, "TIME_ORDER")
@@ -253,8 +294,10 @@ def build(manifest, base):
     doc.extend(tier_nodes.values())
     for attrs in merged_types.values():
         ET.SubElement(doc, "LINGUISTIC_TYPE", attrs)
+    definitions.append_languages(doc)
     for kind in sorted({a["CONSTRAINTS"] for a in merged_types.values() if "CONSTRAINTS" in a}):
         ET.SubElement(doc, "CONSTRAINT", STEREOTYPE=kind, DESCRIPTION=kind.replace("_", " "))
+    definitions.append_external(doc)
     ET.indent(doc, "  ")
     return doc, {"segments": segment_info, "annotations": rows, "time_slots": slot_rows}
 

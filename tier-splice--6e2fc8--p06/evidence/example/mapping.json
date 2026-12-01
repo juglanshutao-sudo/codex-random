@@ -6,6 +6,15 @@
       "in": 1050,
       "out": 2250,
       "at": 0,
+      "included_tiers": [
+        "speech",
+        "ambience",
+        "translation",
+        "word",
+        "gloss"
+      ],
+      "excluded_tiers": [],
+      "excluded_document_elements": [],
       "sha256": "2f96445966e655933ceeca3576b3b5eb6c1d539f821a6d0d0311b22df15f3c3d",
       "source_media": [
         {
@@ -13,7 +22,17 @@
           "RELATIVE_MEDIA_URL": "./jetty.wav",
           "MIME_TYPE": "audio/x-wav"
         }
-      ]
+      ],
+      "source_header": {
+        "attributes": {
+          "MEDIA_FILE": "",
+          "TIME_UNITS": "milliseconds"
+        },
+        "properties": [],
+        "linked_files": []
+      },
+      "annotation_count": 7,
+      "warnings": []
     },
     {
       "id": "slipway-answer",
@@ -21,6 +40,15 @@
       "in": 1200,
       "out": 2700,
       "at": 1400,
+      "included_tiers": [
+        "speech",
+        "ambience",
+        "translation",
+        "word",
+        "gloss"
+      ],
+      "excluded_tiers": [],
+      "excluded_document_elements": [],
       "sha256": "a33ad8211e84c5985fdae60f6786c633e984abaec55318fbe4eb583b8aae40e0",
       "source_media": [
         {
@@ -28,7 +56,17 @@
           "RELATIVE_MEDIA_URL": "./slipway.wav",
           "MIME_TYPE": "audio/x-wav"
         }
-      ]
+      ],
+      "source_header": {
+        "attributes": {
+          "MEDIA_FILE": "",
+          "TIME_UNITS": "milliseconds"
+        },
+        "properties": [],
+        "linked_files": []
+      },
+      "annotation_count": 9,
+      "warnings": []
     }
   ],
   "annotations": [
