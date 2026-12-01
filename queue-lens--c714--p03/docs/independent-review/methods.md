@@ -16,7 +16,7 @@ python -B study.py /tmp/c714-g2/P03/study
 python -B phase.py study /tmp/c714-g2/P03/study/traces.zip /tmp/c714-g2/P03/phase
 diff -qr evidence/study /tmp/c714-g2/P03/study
 diff -qr evidence/phases /tmp/c714-g2/P03/phase
-python -B /tmp/c714-g2/P03/check.py
+python -B /workspace/c714-reviews/P03/methods-probe.py
 ```
 
 Nine tests passed, and the generated ZIP, tables, and summaries matched both original directories byte-for-byte. Average paired differences and 95% Student intervals were −.00096 [−.00784, .00592], −.69912 [−.70034, −.69791], and +.17378 [.16685, .18071]. The secondary composition estimate was +.17953723 and the within-phase contribution −.00575924.
@@ -26,3 +26,5 @@ I independently reconstructed completions from each archived arrival and service
 ## Disposition
 
 All three frozen criteria pass, and the time/arrival difference is traceable to raw denominators. No leakage from true generating conditions into the estimator or material implementation issue was found. The short window in the alternating experiment spans one high-rate block, as documented. The fixed-seed Student intervals and observational decomposition support the stated simulation setting.
+
+The independent probe is distributed alongside this report, takes no arguments, and runs from the frozen project root. Its custom fixtures, where used, are generated inside a temporary directory. SHA-256 `2a232191bb02ff8a7817f56af4e859403af5df380658f0fc6c95db6b0e66b281`. [Portable probe](methods-probe.py)

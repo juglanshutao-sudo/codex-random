@@ -17,3 +17,7 @@ Eight integer-day visits with observations 1e16 plus [0, 0, 2, 2, 0, 0, 2, 2] tr
 The two paths now share subtraction of the first observation before centering. The direct solver computes residuals on that small scale, and exports both the residuals and fitted deviations from the origin. At 0.25, the grid and direct fit both yield 1 within 4e-16. At 0.20, both yield 0.719374450965876 within rounding, with RSS 2.245004392272996. The squared residuals read from the CSV recover that RSS to 1e-15. The test independently solves the translated small values and checks all rows, including the two new fitted-deviation columns. [Raw regression results](../evidence/large-intercept.json)
 
 Re-ran the registered study, exported case, measured diagnostic, figure, and external SciPy comparison with the README commands. Across 768 trials no outcome changed; the maximum absolute peak-power difference was 1.0e-15. SciPy and the corrected scan agree within 1.56e-15, and all ten tests passed, including the constant-input regression.
+
+## V2 · 独立审查结案
+
+完整记录见 [独立审查](independent-review/README.md)。本项目受审源码提交为 `dfade51b4e39f39bedca5b20d7120dd0455e4e65`。各份评审列有自己实际检查的版本、附加输入、观察与问题处理。

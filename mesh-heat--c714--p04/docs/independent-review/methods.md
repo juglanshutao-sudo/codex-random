@@ -17,7 +17,7 @@ python -B analyze.py /tmp/c714-g2/P04/retest/study
 python -B mesh_heat.py examples/barrier.json --out /tmp/c714-g2/P04/retest/barrier
 python -B analyze.py /tmp/c714-g2/P04/retest/barrier --barrier
 python -B mesh_heat.py /tmp/c714-g2/P04/custom.json --out /tmp/c714-g2/P04/retest/novel
-python -B /tmp/c714-g2/P04/retest-check.py
+python -B /workspace/c714-reviews/P04/methods-probe.py
 ```
 
 Ten unit tests, eight main checks, and five follow-up checks passed. Both study output directories matched the committed input copies and raw CSVs byte-for-byte. The 70 main runs had maximum scaled local balance 8.45012e-13. The four-cell aligned arithmetic relative error was 31.6131%. The fitted barrier's worst harmonic relative flux error was 7.12978e-13 across its five levels.
@@ -31,3 +31,5 @@ Initially a valid four-material fitted case exited 2 with “a cell is too narro
 On the corrected commit this exact custom input ran in both fitted and as-given modes, producing 16 runs and 274 exported faces. Fitted cell counts were 7, 10, 18 and 34, physical flux was −82.46153846153847 W/m², and the maximum fitted harmonic relative error was 7.60e-14. All physical layers were represented at every fitted level. The same independent physical/discrete oracle found maximum scaled flux discrepancy 8.66e-14. The retained single-step tolerance applies to newly calculated refinement midpoints. Genuinely unresolved input geometries can still fail as documented.
 
 **Disposition.** G2-M1 closed. The same revised snapshot rejects invalid saved residuals in the new regression tests. The accepted benchmark is limited to steady 1-D source-free conduction with fixed temperatures, known layers, and representable mesh spacing.
+
+The independent probe is distributed alongside this report, takes no arguments, and runs from the frozen project root. Its custom fixtures, where used, are generated inside a temporary directory. SHA-256 `4094389173e5b2a5930276c7f1cd480b27a84ca6fb459b2cce78c4d9dbf6e335`. [Portable probe](methods-probe.py)
