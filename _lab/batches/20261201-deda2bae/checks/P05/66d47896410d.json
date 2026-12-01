@@ -1,0 +1,21 @@
+{
+  "slot": "P05",
+  "stage": "V3",
+  "commit": "66d47896410d322ea7a57b52fdfa0e8aec74ce55",
+  "tree": "6767398e1cb807464cd40448b599ab751877cb04",
+  "executor": "/root",
+  "working_directory": "quiet-stripes--deda--p05",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "output": "test_clean_noninteger_phase_and_edge_jitter (test_interior.Interior.test_clean_noninteger_phase_and_edge_jitter) ... ok\ntest_low_density_reports_scope (test_interior.Interior.test_low_density_reports_scope) ... ok\ntest_submodule_islands_in_independent_pdf (test_interior.Interior.test_submodule_islands_in_independent_pdf) ... ok\ntest_pixel_center_quantization (test_pitch.Pitch.test_pixel_center_quantization) ... ok\ntest_real_bad_checksum_survives_fitting (test_pitch.Pitch.test_real_bad_checksum_survives_fitting) ... ok\ntest_unfit_geometry_is_not_bad_checksum (test_pitch.Pitch.test_unfit_geometry_is_not_bad_checksum) ... ok\ntest_blank_and_multiple (test_proofs.Proofs.test_blank_and_multiple) ... ok\ntest_boundaries_and_transparency (test_proofs.Proofs.test_boundaries_and_transparency) ... ok\ntest_checksum (test_proofs.Proofs.test_checksum) ... ok\ntest_cli_export_and_errors (test_proofs.Proofs.test_cli_export_and_errors) ... ok\ntest_conflicts (test_proofs.Proofs.test_conflicts) ... ok\ntest_damaged (test_proofs.Proofs.test_damaged) ... ok\ntest_external_quiet_gap (test_proofs.Proofs.test_external_quiet_gap) ... ok\ntest_nonintegral_pitch (test_proofs.Proofs.test_nonintegral_pitch) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.892s\n\nOK\n",
+  "timestamp_utc": "2026-12-01T18:40:12.627081+00:00"
+}

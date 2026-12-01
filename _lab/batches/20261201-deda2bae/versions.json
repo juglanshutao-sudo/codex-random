@@ -85,6 +85,11 @@
         "stage": "V1",
         "commit": "348c6f0b25a2d0d6c687c3db8f4adbf444f4db67",
         "project_tree": "9a4faee4a08b6e5c7766013552dd6f5ebfef71ab"
+      },
+      {
+        "stage": "V3",
+        "commit": "66d47896410d322ea7a57b52fdfa0e8aec74ce55",
+        "project_tree": "6767398e1cb807464cd40448b599ab751877cb04"
       }
     ],
     "review_evidence": [
@@ -140,8 +145,16 @@
     "project_id": "20261201-deda2bae-P09",
     "project_path": "bearoff-club--deda--p09",
     "owner": "20261201-deda2bae:/root/p09",
-    "versions": [],
-    "review_evidence": [],
+    "versions": [
+      {
+        "stage": "V1",
+        "commit": "778cb10ee3fd7aead532b04d8657fac7d8f039a2",
+        "project_tree": "f5404d5000708041a0b7d4cf1fda250d42c48453"
+      }
+    ],
+    "review_evidence": [
+      "reviews/P09/visual.md"
+    ],
     "acceptance": null
   },
   "P10": {
@@ -156,7 +169,13 @@
     "project_id": "20261201-deda2bae-P11",
     "project_path": "grain-almanac--deda--p11",
     "owner": "20261201-deda2bae:/root/p11",
-    "versions": [],
+    "versions": [
+      {
+        "stage": "V1",
+        "commit": "ce31087e812ff8116ff3cd7feef9f1ad199df930",
+        "project_tree": "9aad5557430eb6f207e27f88b82a42d063f56330"
+      }
+    ],
     "review_evidence": [],
     "acceptance": null
   },
@@ -164,7 +183,13 @@
     "project_id": "20261201-deda2bae-P12",
     "project_path": "catacaustic-folios--deda--p12",
     "owner": "20261201-deda2bae:/root/p12",
-    "versions": [],
+    "versions": [
+      {
+        "stage": "V1",
+        "commit": "fd6820d91ae73c5e45a9fc500359567ad5bc0896",
+        "project_tree": "1fe3e178f24be24c63b544e5bd4bb09e19f54ed5"
+      }
+    ],
     "review_evidence": [],
     "acceptance": null
   },
@@ -172,14 +197,20 @@
     "project_id": "20261201-deda2bae-P13",
     "project_path": "branch-array--deda--p13",
     "owner": "20261201-deda2bae:/root/p13",
-    "versions": [],
+    "versions": [
+      {
+        "stage": "V1",
+        "commit": "bac4d2b7b655c1780925a8fc6e13d889d5220cb8",
+        "project_tree": "9623a495954a532180e184b3de6716139e4942c2"
+      }
+    ],
     "review_evidence": [],
     "acceptance": null
   },
   "P14": {
     "project_id": "20261201-deda2bae-P14",
     "project_path": "adjoint-tape--deda--p14",
-    "owner": null,
+    "owner": "20261201-deda2bae:/root/p14",
     "versions": [],
     "review_evidence": [],
     "acceptance": null
@@ -187,7 +218,7 @@
   "P15": {
     "project_id": "20261201-deda2bae-P15",
     "project_path": "exposure-ledger--deda--p15",
-    "owner": null,
+    "owner": "20261201-deda2bae:/root/p15",
     "versions": [],
     "review_evidence": [],
     "acceptance": null
@@ -195,7 +226,7 @@
   "P16": {
     "project_id": "20261201-deda2bae-P16",
     "project_path": "scoreline-workshop--deda--p16",
-    "owner": null,
+    "owner": "20261201-deda2bae:/root/p16",
     "versions": [],
     "review_evidence": [],
     "acceptance": null
