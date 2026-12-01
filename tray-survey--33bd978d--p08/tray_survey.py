@@ -124,6 +124,17 @@ def measure(points, matrix, scale, low, high, tolerance):
             'vertices_used':len(points), 'violations':violations}
 
 
+def rigid_placement(instances, low, high):
+    """Solve all six nominal inequalities for one shared XYZ translation."""
+    minima = [min(item['bounds_mm'][0][i] for item in instances) for i in range(3)]
+    maxima = [max(item['bounds_mm'][1][i] for item in instances) for i in range(3)]
+    intervals = [[finite(lo-a), finite(hi-b)] for lo,hi,a,b in zip(low,high,minima,maxima)]
+    blocked = [axis for axis,(a,b) in zip(AXES,intervals) if a>b]
+    closest = None if blocked else [max(a,min(0.,b)) for a,b in intervals]
+    return {'bounds_mm':[minima,maxima], 'shift_interval_mm':intervals,
+            'blocked_axes':blocked, 'nearest_shift_mm':closest}
+
+
 def audit(file, bed, tolerance):
     low, high = numbers(bed[:3]), numbers(bed[3:])
     if any(a>=b for a,b in zip(low,high)) or finite(tolerance)<0:
@@ -189,21 +200,38 @@ def audit(file, bed, tolerance):
     build = root.findall(CORE+'build/'+CORE+'item')
     if not build:
         raise AuditError('root model has no build items')
+    placements = []
     for ordinal, edge in enumerate(build, 1):
+        before = len(instances)
         visit(edge, IDENTITY, '', ordinal, ())
+        placements.append({'build_index':ordinal, **rigid_placement(instances[before:], low, high)})
     outside = sum(bool(item['violations']) for item in instances)
     return {'schema':1, 'model_part':part, 'source_unit':unit, 'bed_mm':[low, high],
             'tolerance_mm':tolerance, 'status':'outside' if outside else 'fits',
-            'build_items':len(build), 'outside_instances':outside, 'instances':instances}
+            'build_items':len(build), 'outside_instances':outside, 'instances':instances,
+            'placement':{'whole_build':rigid_placement(instances,low,high), 'build_items':placements}}
+
+
+def vector(coords):
+    return '(' + ', '.join(f'{n:.12g}' for n in coords) + ')'
 
 
 def readable(report):
     lines = [f"{report['status'].upper()} | {report['outside_instances']} of {len(report['instances'])} mesh instances outside | units mm"]
     for item in report['instances']:
         lo, hi = item['bounds_mm']
-        lines.append(f"{item['path']} {item['name']}  {lo} .. {hi}  size {item['size_mm']}")
+        lines.append(f"{item['path']} {item['name']}  {vector(lo)} .. {vector(hi)}  size {vector(item['size_mm'])}")
         for fault in item['violations']:
-            lines.append(f"  {fault['face']} exceeds by {fault['excess_mm']:.9g} mm at vertex {fault['vertex']} {fault['world_mm']}")
+            lines.append(f"  {fault['face']} exceeds by {fault['excess_mm']:.9g} mm at vertex {fault['vertex']} {vector(fault['world_mm'])}")
+    placement = report['placement']
+    groups = [('Whole build', placement['whole_build'])]
+    if placement['whole_build']['blocked_axes']:
+        groups += [(f"Build item {p['build_index']}",p) for p in placement['build_items']]
+    for label, plan in groups:
+        if plan['blocked_axes']:
+            lines.append(f"{label}: no rigid translation fits nominal bounds along {', '.join(plan['blocked_axes'])}")
+        else:
+            lines.append(f"{label}: nearest translation to nominal bounds {vector(plan['nearest_shift_mm'])} mm")
     return '\n'.join(lines)
 
 

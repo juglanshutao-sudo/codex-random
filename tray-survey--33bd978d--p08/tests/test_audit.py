@@ -74,3 +74,25 @@ class AuditTests(unittest.TestCase):
         proc = run(self.sample(NESTED.replace('name="wedge"','type="other"')))
         self.assertEqual(proc.returncode, 2)
         self.assertIn('other',proc.stderr)
+
+    def test_rigid_move_does_not_separate_sibling_components(self):
+        # The left/right wedge can individually fit a 30 mm bed. They are bonded by
+        # a common build item and their 70 mm combined span cannot fit along X.
+        model = NESTED.replace('<component objectid="2"/>','<component objectid="2"/><component objectid="2" transform="1 0 0 0 1 0 0 0 1 0 -5 0"/>')
+        proc = run(self.sample(model), (0,0,0,30,80,40))
+        self.assertEqual(proc.returncode,1)
+        plan = json.loads(proc.stdout)['placement']
+        self.assertEqual(plan['whole_build']['blocked_axes'], ['x'])
+        self.assertIsNone(plan['build_items'][0]['nearest_shift_mm'])
+        self.assertEqual(plan['build_items'][0]['bounds_mm'][0][0],-10)
+        self.assertEqual(plan['build_items'][0]['bounds_mm'][1][0],60)
+
+    def test_apply_suggested_shift_and_reopen(self):
+        proc = run(self.sample())
+        plan = json.loads(proc.stdout)['placement']['whole_build']
+        self.assertEqual(plan['nearest_shift_mm'], [10,0,0])
+        self.assertEqual(plan['shift_interval_mm'], [[10,70],[-40,10],[0,60]])
+        model = NESTED.replace('0 0 1 1 2 0','0 0 1 2 2 0') # +1 source cm along world X
+        second = run(self.sample(model))
+        self.assertEqual(second.returncode, 0)
+        self.assertEqual(json.loads(second.stdout)['placement']['whole_build']['nearest_shift_mm'], [0,0,0])

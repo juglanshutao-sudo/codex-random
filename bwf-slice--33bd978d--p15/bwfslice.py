@@ -16,6 +16,7 @@ MAX_FIELD = 8 * BLOCK
 MAX_CUES = 65535
 MAX_REFERENCE = (1 << 64) - 1
 SCHEMA = "bwf-slice/1"
+PCM_SUBFORMAT = bytes.fromhex("01000000 0000 1000 8000 00aa00389b71")
 
 
 class FormatError(ValueError):
@@ -109,7 +110,17 @@ def read_recording(source):
     fmt = at(source, *fields[b"fmt "])
     require(len(fmt) >= 16, "short PCM format")
     codec, channels, rate, byte_rate, align, bits = struct.unpack_from("<HHIIHH", fmt)
-    require(codec == 1, "expected integer PCM format tag 1")
+    if codec == 0xfffe:
+        require(len(fmt) >= 40, "short WAVEFORMATEXTENSIBLE record")
+        extra, valid, mask = struct.unpack_from("<HHI", fmt, 16)
+        require(extra >= 22 and len(fmt) == 18 + extra, "invalid format extension size")
+        require(fmt[24:40] == PCM_SUBFORMAT, "extended WAVE subformat is not integer PCM")
+        require(0 < valid <= bits, "invalid PCM precision for sample container")
+        require(mask == 0 or mask.bit_count() == channels, "channel mask disagrees with channel count")
+    else:
+        require(codec == 1, "expected integer PCM or extensible PCM")
+        require(len(fmt) == 16 or (len(fmt) >= 18 and
+                struct.unpack_from("<H", fmt, 16)[0] == len(fmt) - 18), "invalid PCM format length")
     require(channels > 0 and rate > 0 and bits in (8, 16, 24, 32), "unsupported PCM dimensions")
     require(align == channels * (bits // 8) and byte_rate == rate * align, "inconsistent PCM frame size/rate")
     bext = at(source, *fields[b"bext"])
@@ -159,9 +170,13 @@ def part_name(index):
 
 
 def summary(record):
-    return {"frames": record.frames, "rate": record.rate, "channels": record.channels,
+    details = {"frames": record.frames, "rate": record.rate, "channels": record.channels,
             "container_bits": record.bits, "time_reference": str(record.reference),
             "markers": [{"frame": f, "cues": rows} for f, rows in record.markers.items()]}
+    if struct.unpack_from("<H", record.fmt)[0] == 0xfffe:
+        valid, mask = struct.unpack_from("<HI", record.fmt, 18)
+        details.update(valid_bits=valid, channel_mask_hex=f"0x{mask:08x}")
+    return details
 
 
 def split(source_path, out):
