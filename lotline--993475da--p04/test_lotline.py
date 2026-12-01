@@ -1,3 +1,4 @@
+import json
 import math
 import subprocess
 import sys
@@ -12,6 +13,16 @@ ROOT = Path(__file__).resolve().parent
 
 
 class SimulationChecks(unittest.TestCase):
+    def test_six_customer_tail_can_reverse(self):
+        result = subprocess.run([sys.executable, str(ROOT / "lotline.py"), "trace",
+                                 "--servers", "2", "--input", str(ROOT / "examples/six_baskets.csv"),
+                                 "--summary"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        summary = json.loads(result.stdout)
+        self.assertEqual(summary["customers"], 6)
+        self.assertEqual(summary["p95_minutes"], {"pool": 5, "shortest": 4})
+        self.assertEqual(summary["shortest_minus_pool_p95_minutes"], -1)
+
     def test_counterexample(self):
         jobs = read_baskets(ROOT / "examples/four_baskets.csv")
         self.assertEqual(waits(jobs, simulate(jobs, 2, "pool")), [0, 0, 1, 4])

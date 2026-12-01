@@ -2,11 +2,12 @@
 """Lotline — reproducible comparison of checkout wait tails."""
 import argparse
 import csv
+import json
 import sys
 import tempfile
 from pathlib import Path
 
-from model import LAWS, POLICIES, read_baskets, simulate, workload
+from model import LAWS, POLICIES, quantile, read_baskets, simulate, waits, workload
 from study import DEFAULT_SEED, MEASURED, REPS, WARM, run
 
 
@@ -21,6 +22,7 @@ def main():
     study.add_argument("--measured", type=int, default=MEASURED)
     trace = commands.add_parser("trace", help="emit paired assignments and waits as CSV to stdout")
     trace.add_argument("--input", type=Path, help="arrival,work,tie CSV; equal arrivals use file order")
+    trace.add_argument("--summary", action="store_true", help="report trace-level nearest-rank p95 by policy (JSON)")
     trace.add_argument("--servers", type=int, default=3)
     trace.add_argument("--load", type=float, default=.8)
     trace.add_argument("--law", choices=LAWS, default="mixed")
@@ -46,6 +48,13 @@ def main():
         jobs = (read_baskets(args.input) if args.input else
                 workload(args.seed, args.rep, args.servers, args.load, args.law, args.count))
         visits = [simulate(jobs, args.servers, policy) for policy in POLICIES]
+        if args.summary:
+            tails = {policy: quantile(waits(jobs, assignment))
+                     for policy, assignment in zip(POLICIES, visits)}
+            print(json.dumps({"customers": len(jobs), "p95_minutes": tails,
+                              "shortest_minus_pool_p95_minutes": tails["shortest"] - tails["pool"]},
+                             indent=2))
+            return
         writer = csv.writer(sys.stdout, lineterminator="\n")
         fields = ["server", "start", "finish", "wait"]
         writer.writerow(["customer", "arrival", "work", "tie", *(f"{p}_{f}" for p in POLICIES for f in fields)])
