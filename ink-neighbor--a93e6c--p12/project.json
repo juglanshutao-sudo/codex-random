@@ -11,13 +11,17 @@
   "project_path": "ink-neighbor--a93e6c--p12",
   "title": "Ink Neighbor",
   "summary": "手写字符研究学习者审查离线模型的置信与形变敏感性。训练像素数字分类模型，独立校准拒答、对旋转平移做有标签压力试验。",
-  "version": "登记",
-  "status": "已登记，研发中",
+  "version": "V1",
+  "status": "独立评审中",
   "claim_event_id": "20261201-a93e6c-P12-01",
   "claim_commit": "7465ba0bbc726bf0fa4a92091b818a9692fb80c0",
   "research": false,
   "keywords": [
     "ink",
     "neighbor"
-  ]
+  ],
+  "v1_commit": "808ab295aa9fe7de3199819996c549fce6f5d6dd",
+  "evidence": "evidence/metrics.json",
+  "demo": "index.html",
+  "verification": "python3 verify.py"
 }
