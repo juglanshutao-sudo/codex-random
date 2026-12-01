@@ -121,6 +121,31 @@ class Context:
         return mask
 
 
+def infer(premise, implications):
+    """Forward-chain attribute implications to a fixed point."""
+    while True:
+        before = premise
+        for antecedent, added in implications:
+            if antecedent & premise == antecedent:
+                premise |= added
+        if premise == before:
+            return premise
+
+
+def closure_basis(ctx):
+    """Enumerate pseudo-intents in a linear extension of the subset order."""
+    if len(ctx.attrs) > 12:
+        raise ValueError("basis supports at most 12 attributes (exhaustive subset check)")
+    basis = []
+    for premise in range(1 << len(ctx.attrs)):
+        if infer(premise, basis) != premise:
+            continue
+        conclusion = ctx.closure(premise) & ~premise
+        if conclusion:
+            basis.append((premise, conclusion))
+    return basis
+
+
 def enumerate_lattice(ctx, limit):
     intents = []
     for intent in ctx.intents():
@@ -173,6 +198,8 @@ def main():
     query.add_argument("csv", type=Path)
     query.add_argument("--if", dest="premise", action="append", default=[], metavar="ATTR")
     query.add_argument("--then", dest="conclusion", action="append", default=[], metavar="ATTR")
+    basis = sub.add_parser("basis", help="derive a nonredundant implication basis for up to 12 attributes")
+    basis.add_argument("csv", type=Path)
     verify = sub.add_parser("verify", help="compare against the small-context object-subset oracle")
     verify.add_argument("csv", type=Path)
     args = parser.parse_args()
@@ -181,6 +208,11 @@ def main():
             ctx = Context.read(stream)
         if args.command == "query":
             result = ctx.query(ctx.mask(args.premise), ctx.mask(args.conclusion))
+        elif args.command == "basis":
+            result = {"attributes": list(ctx.attrs),
+                      "implications": [{"if": labels(a, ctx.attrs), "add": labels(b, ctx.attrs),
+                                        "support_count": ctx.extent(a).bit_count()}
+                                       for a, b in closure_basis(ctx)]}
         elif args.command == "verify":
             result = check(ctx)
         else:

@@ -42,3 +42,9 @@ NextClosure 始于空集的闭包，从右往左尝试增加一个缺失属性�
 - fcaR 的 `FormalContext` 文档展示了教学和分析中区分闭集检查、概念枚举与蕴含发现的具体操作。此工具让学习者自己提出规则，看到支持行和缺失列。fcaR 还支持模糊背景与整套蕴含发现，本版处理二元背景和给定规则。[fcaR 方法文档](https://malaga-fca-group.github.io/fcaR/reference/FormalContext.html)
 
 项目负责人为 Fen P09。代码和算术样例均在本项目中编写。上列软件的公开手册提供工作流及对照数据；本地数值结果来自本项目 CLI。
+
+### Recover every implication from a smaller rule set
+
+Run `python3 lattice.py basis samples/divisibility.csv` to export an implication basis. Start with a set of attributes, add the conclusions of all rules whose premises are already present, and repeat until the set stops changing. The result is its full context closure. Rules with zero support describe impossible combinations in the input context. The JSON retains the support count so they can be identified. [Sample rule set](evidence/basis.json)
+
+The generator visits at most 4,096 subsets in an order that puts every strict subset first. A premise yields a new rule precisely when it is closed under all earlier rules but differs from its context closure. This enumerates the pseudo-intents (the Duquenne–Guigues basis). The size bound applies to the basis command. The ordinary implication query uses direct derivation and can handle wider contexts.

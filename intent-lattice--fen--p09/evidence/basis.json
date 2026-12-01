@@ -1,0 +1,50 @@
+{
+  "attributes": [
+    "even",
+    "multiple3",
+    "multiple4",
+    "multiple6",
+    "square"
+  ],
+  "implications": [
+    {
+      "if": [
+        "even",
+        "multiple3"
+      ],
+      "add": [
+        "multiple6"
+      ],
+      "support_count": 2
+    },
+    {
+      "if": [
+        "multiple4"
+      ],
+      "add": [
+        "even"
+      ],
+      "support_count": 3
+    },
+    {
+      "if": [
+        "multiple6"
+      ],
+      "add": [
+        "even",
+        "multiple3"
+      ],
+      "support_count": 2
+    },
+    {
+      "if": [
+        "even",
+        "square"
+      ],
+      "add": [
+        "multiple4"
+      ],
+      "support_count": 1
+    }
+  ]
+}
