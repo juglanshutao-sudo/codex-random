@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P16",
+  "slot": "P16",
+  "title": "谱牒年界",
+  "category": "C",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-ece7f16465-P16-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 256,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "家史研究者区分有证据的年代矛盾和模糊日期",
+  "main_user_action": "家史研究者区分有证据的年代矛盾和模糊日期",
+  "core_mechanism": "解析 GEDCOM 日期限定与亲属引用，传播区间界并输出可追溯时间矛盾",
+  "inputs_outputs": "GEDCOM 子集→年代界、矛盾路径、待证记录",
+  "distinct_from_related_projects": [
+    "vintage-ledger 按发布日看数据修订，本项使用家系与模糊事件日期"
+  ],
+  "project_path": "kin-chronicle--ece7--p16",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.818194+00:00",
+  "risks": "不确定日期与身份引用",
+  "uncertainty": "误报如何控制",
+  "validation": "原创谱系、宽界和冲突对照"
+}

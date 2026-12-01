@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P11",
+  "slot": "P11",
+  "title": "断句抄手",
+  "category": "E",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-ece7f16465-P11-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 251,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "语料编辑训练并纠正带缩写文本的句界模型",
+  "main_user_action": "语料编辑训练并纠正带缩写文本的句界模型",
+  "core_mechanism": "带上下文的监督学习给候选标点估计句界，输出来源偏移和可回灌更正",
+  "inputs_outputs": "标注行和文档→模型、句段及人工复核队列",
+  "distinct_from_related_projects": [
+    "tag-loom 学文章分类，ocr-jury 融合识别，本项识别文本内边界"
+  ],
+  "project_path": "period-clerk--ece7--p11",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817677+00:00",
+  "risks": "泄漏与缩写、规范化偏移",
+  "uncertainty": "留出域能否胜简单规则",
+  "validation": "分文档留出、混淆矩阵和偏移复查"
+}

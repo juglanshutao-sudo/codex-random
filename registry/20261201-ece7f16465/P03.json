@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P03",
+  "slot": "P03",
+  "title": "字节班次",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-ece7f16465-P03-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 243,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "调度研究者比较不同记录大小下的服务份额",
+  "main_user_action": "调度研究者比较不同记录大小下的服务份额",
+  "core_mechanism": "逐条轮转与欠额轮转在离散事件轨迹上按字节和时延计量",
+  "inputs_outputs": "带到达时间的队列→逐条服务、偏差与等待",
+  "distinct_from_related_projects": [
+    "scan-gate 研究缓存准入，本课题分配服务"
+  ],
+  "project_path": "byte-turn--ece7--p03",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.816395+00:00",
+  "risks": "积压与闲置、量子尺度",
+  "uncertainty": "公平与延迟能否同时改善",
+  "validation": "微型手算及成对重放"
+}

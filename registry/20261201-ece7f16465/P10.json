@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P10",
+  "slot": "P10",
+  "title": "狭缝舞谱",
+  "category": "A",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-ece7f16465-P10-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 250,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "影像作者将运动横跨时间的轨迹压成一幅条带摄影",
+  "main_user_action": "影像作者将运动横跨时间的轨迹压成一幅条带摄影",
+  "core_mechanism": "按可编辑扫描路径从时序帧取样，原创建模舞谱与自带输入序列可重放",
+  "inputs_outputs": "图像序列与扫描路径→时间条带、取样映射",
+  "distinct_from_related_projects": [
+    "历史暗房做影像显影，此项目采样时空截面"
+  ],
+  "project_path": "slit-ballet--ece7--p10",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817486+00:00",
+  "risks": "端点与变速、时间方向可读性",
+  "uncertainty": "取样图能否反证错列",
+  "validation": "已知帧编码与真实导出回读"
+}

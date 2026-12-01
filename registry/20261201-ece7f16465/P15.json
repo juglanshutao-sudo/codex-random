@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P15",
+  "slot": "P15",
+  "title": "阶上字",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-ece7f16465-P15-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 255,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "装置作者把图案投射到楼梯立面并打印模板",
+  "main_user_action": "装置作者把图案投射到楼梯立面并打印模板",
+  "core_mechanism": "从单一视点把矢量图案裁剪至各立面并逆投影，重建检查",
+  "inputs_outputs": "图案、楼梯和眼点→分层可打印模板与观察图",
+  "distinct_from_related_projects": [
+    "shadowplay-studio 做光影戏，此处是跨真实平面的定点变形"
+  ],
+  "project_path": "riser-type--ece7--p15",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.818085+00:00",
+  "risks": "视线遮挡与可打印比例",
+  "uncertainty": "边缘连续性",
+  "validation": "正投影重建和打印尺寸核查"
+}

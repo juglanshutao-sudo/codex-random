@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P02",
+  "slot": "P02",
+  "title": "平移面积台",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-ece7f16465-P02-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 242,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "几何研究者诊断坐标平移产生的面积漂移",
+  "main_user_action": "几何研究者诊断坐标平移产生的面积漂移",
+  "core_mechanism": "同一多边形对照重定原点与补偿累加，用双精度可表示输入的精确真值隔离量化",
+  "inputs_outputs": "有理坐标、平移量→分项误差表",
+  "distinct_from_related_projects": [
+    "现有断层、等高线着重拓扑，此处测算有限精度误差"
+  ],
+  "project_path": "area-origin--ece7--p02",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.816278+00:00",
+  "risks": "乘积消去、输入量化",
+  "uncertainty": "补偿在何处无效",
+  "validation": "整数与有理数 oracle"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P07",
+  "slot": "P07",
+  "title": "语层对照",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-ece7f16465-P07-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 247,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "语料整理者追索 ELAN 注释的时间依据",
+  "main_user_action": "语料整理者追索 ELAN 注释的时间依据",
+  "core_mechanism": "沿 EAF 可引用注释链定位有时标祖先并标注无法解析、分组与顺序",
+  "inputs_outputs": "EAF→带根时段、层和来源的 TSV/JSON",
+  "distinct_from_related_projects": [
+    "caption-splice 裁剪字幕，本项保留分层标注关系"
+  ],
+  "project_path": "tier-relay--ece7--p07",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817167+00:00",
+  "risks": "引用继承与同父排序",
+  "uncertainty": "歧义信息如何保全",
+  "validation": "ELAN 样式实档和对抗引用"
+}

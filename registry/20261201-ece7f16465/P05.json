@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P05",
+  "slot": "P05",
+  "title": "叠画验版",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-ece7f16465-P05-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 245,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "画师核对 OpenRaster 文档的嵌套与合成预览",
+  "main_user_action": "画师核对 OpenRaster 文档的嵌套与合成预览",
+  "core_mechanism": "解析 stack.xml 图层顺序、不透明度和偏移，重建声明支持的合成并与 mergedimage 差分",
+  "inputs_outputs": "ORA→复合 PNG、逐层诊断、差异图",
+  "distinct_from_related_projects": [
+    "不同于印刷叠色编辑，此项独立核查存档内的实际图层与预览"
+  ],
+  "project_path": "ora-proof--ece7--p05",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.816817+00:00",
+  "risks": "半透明取整与组隔离、图层偏移",
+  "uncertainty": "合成差异来源可否定位",
+  "validation": "用独立图像库和真实格式回读"
+}

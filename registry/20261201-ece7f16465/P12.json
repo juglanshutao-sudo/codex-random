@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P12",
+  "slot": "P12",
+  "title": "时段语法",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-ece7f16465-P12-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 252,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "系统开发者推演符号时间关系",
+  "main_user_action": "系统开发者推演符号时间关系",
+  "core_mechanism": "Allen 十三关系的逆与组合传播，给出不一致证据并区分传播和可满足性",
+  "inputs_outputs": "区间约束→收紧关系、证据或有限见证",
+  "distinct_from_related_projects": [
+    "interval-choir 处理确定时区区间，本项处理定性关系集合"
+  ],
+  "project_path": "interval-verdict--ece7--p12",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817778+00:00",
+  "risks": "组合表正确性与全局可满足性",
+  "uncertainty": "传播的能力边界",
+  "validation": "端点序枚举独立 oracle"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P08",
+  "slot": "P08",
+  "title": "选区覆片",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-ece7f16465-P08-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 248,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "显微图像分析人员核对 ImageJ ROI 区域重叠",
+  "main_user_action": "显微图像分析人员核对 ImageJ ROI 区域重叠",
+  "core_mechanism": "解析矩形和多边形 ROI 集，在像素中心执行可说明的边界/重叠标签规则并保留多重覆盖",
+  "inputs_outputs": "ROI 集和画布→标签图、重叠报告和来源映射",
+  "distinct_from_related_projects": [
+    "hduatlas 读 FITS 像素，本项把独立矢量选区变成标签"
+  ],
+  "project_path": "roi-overlap--ece7--p08",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817256+00:00",
+  "risks": "边缘采样及重叠优先级、格式变体",
+  "uncertainty": "嵌套标签能否正确追溯",
+  "validation": "已知 ROI 夹具与逐像素判定"
+}

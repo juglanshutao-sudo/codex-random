@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P13",
+  "slot": "P13",
+  "title": "纸牌钉板",
+  "category": "B",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-ece7f16465-P13-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 253,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "单人玩家从几列公开牌顶选择下一张以累积钉板分",
+  "main_user_action": "单人玩家从几列公开牌顶选择下一张以累积钉板分",
+  "core_mechanism": "限和 31 的连续出牌，依序计对、顺与连牌，四列揭牌次序形成残局计划",
+  "inputs_outputs": "种子牌列、选择→计分账、终局和重播",
+  "distinct_from_related_projects": [
+    "graft-table 草图骰选择，此项无骰池，行动改变牌序和钉板连续分"
+  ],
+  "project_path": "peg-table--ece7--p13",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817874+00:00",
+  "risks": "尾序计分与重置、残局策略",
+  "uncertainty": "显然贪心是否失分",
+  "validation": "可手算残局及整局回放"
+}

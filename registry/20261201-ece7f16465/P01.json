@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P01",
+  "slot": "P01",
+  "title": "收敛折镜",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-ece7f16465-P01-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 241,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "数值研究者测量外推何时放大序列尾误差",
+  "main_user_action": "数值研究者测量外推何时放大序列尾误差",
+  "core_mechanism": "Aitken Δ² 对单模、双模和振荡收敛序列作非线性外推，分离误差传播与分母退化",
+  "inputs_outputs": "有理序列和扰动→原始误差、外推误差、反例",
+  "distinct_from_related_projects": [
+    "不同于 sumledger 求和和 calibride 校准，本项目处理序列极限外推"
+  ],
+  "project_path": "delta-fold--ece7--p01",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.816113+00:00",
+  "risks": "近零二阶差分、舍入和假收敛",
+  "uncertainty": "单模改善能否跨到双模",
+  "validation": "有理数 oracle 与扰动扫描"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P09",
+  "slot": "P09",
+  "title": "炉班",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-ece7f16465-P09-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 249,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "玩家在有发酵窗口和共享烤炉的班次中安排面包",
+  "main_user_action": "玩家在有发酵窗口和共享烤炉的班次中安排面包",
+  "core_mechanism": "面团状态随轮推进，共用炉温转换与有限装载形成抢时决策",
+  "inputs_outputs": "订单、动作→班次成绩、可重玩局面",
+  "distinct_from_related_projects": [
+    "ink-census 管理活字库存，本项压力来自发酵窗口及热惯性"
+  ],
+  "project_path": "oven-tide--ece7--p09",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817343+00:00",
+  "risks": "时序反馈及可解关卡",
+  "uncertainty": "是否存在多条有效策略",
+  "validation": "独立通关、失败、重置"
+}

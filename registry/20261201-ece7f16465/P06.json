@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P06",
+  "slot": "P06",
+  "title": "瓦片验界",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-ece7f16465-P06-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 246,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "离线地图制作者从 MBTiles 提取有出处的瓦片并核对覆盖",
+  "main_user_action": "离线地图制作者从 MBTiles 提取有出处的瓦片并核对覆盖",
+  "core_mechanism": "把 TMS 行号映回 XYZ 及地理边界，识别指定层内缺瓦和跨经线请求",
+  "inputs_outputs": "MBTiles、层及范围→瓦片目录、覆盖与缺失清单",
+  "distinct_from_related_projects": [
+    "raster-footfall 做栅格仿射定位；此项处理金字塔的离散瓦片索引"
+  ],
+  "project_path": "tile-pier--ece7--p06",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817067+00:00",
+  "risks": "反经线和高纬、缺瓦与稀疏层",
+  "uncertainty": "可否处理空洞而不列爆全世界",
+  "validation": "人工可数瓦片库与重读实片"
+}

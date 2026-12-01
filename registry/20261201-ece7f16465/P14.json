@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P14",
+  "slot": "P14",
+  "title": "直带几何",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-ece7f16465-P14-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 254,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "开发者计算矩形区域的布尔结果与整数量测",
+  "main_user_action": "开发者计算矩形区域的布尔结果与整数量测",
+  "core_mechanism": "半开坐标的扫描事件与规范化水平条带，支持布尔组合并产生可重用分割",
+  "inputs_outputs": "矩形区域表达式→无重叠条带、面积、周长",
+  "distinct_from_related_projects": [
+    "saddle-lines 追踪等值曲线，本项是离散区域代数"
+  ],
+  "project_path": "span-foundry--ece7--p14",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.817965+00:00",
+  "risks": "接触边界与周长、负大坐标",
+  "uncertainty": "复杂嵌套是否保持规范",
+  "validation": "稠密小图 oracle 和稀疏大坐标"
+}

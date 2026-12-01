@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-ece7f16465",
+  "project_id": "20261201-ece7f16465-P04",
+  "slot": "P04",
+  "title": "斜向距离",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-ece7f16465-P04-01",
+  "transaction_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "attempt_id": "36cb1926-1eec-4a7a-8e67-b780eba827c3",
+  "claim_sequence": 244,
+  "based_on_coordination_commit": "793bcaea543e7932ae97f1ccda7385f024bc028f",
+  "purpose": "栅格算法研究者测量方向误差",
+  "main_user_action": "栅格算法研究者测量方向误差",
+  "core_mechanism": "对照 3-4 与 5-7-11 倒角模板、精确欧氏距离和多源最近点",
+  "inputs_outputs": "栅格源点→误差、方向、反例坐标",
+  "distinct_from_related_projects": [
+    "分水岭和截面作品反演形状，此处研究距离逼近"
+  ],
+  "project_path": "chamfer-compass--ece7--p04",
+  "work_branch": "lab/20261201-ece7f16465",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:12:10.816622+00:00",
+  "risks": "各向异性和最近源转换",
+  "uncertainty": "扩大邻域是否普遍支配",
+  "validation": "独立穷举欧氏与最短路"
+}
