@@ -1,0 +1,28 @@
+{
+  "control_extract": [
+    0,
+    "INFO:root:Extracted v2 into /tmp/tmpduirfw7k/bag"
+  ],
+  "control_expected_match": true,
+  "control_receive": [
+    0,
+    "2026-12-01 18:23:21,646 - INFO - /tmp/tmpduirfw7k/bag is valid"
+  ],
+  "after_transfer_corruption": [
+    1,
+    "2026-12-01 18:23:21,716 - ERROR - /tmp/tmpduirfw7k/bag is invalid: Bag validation failed: data/foo/bar.xml sha512 validation failed: expected=\"4d27c86b026ff709b02b05d126cfef7ec3aed5f83f5e98df7d7592f7a44bd1dc7f29509cff06b884158baa36a2bbeda11ab8a64b56585a70f5ce1fa96e26eb53\" found=\"e77e2af95f63590a304cdb4edaa67a8cfbf5a2bc98b53b806d38580f4c178c5d933bfc77feb093cb2861402922d33d50c6d2ec2028621eecd398ee4d31c99f6e\""
+  ],
+  "pre_transfer_corruption_extract": [
+    0,
+    "INFO:root:Extracted v2 into /tmp/tmpduirfw7k/from-corrupt-source"
+  ],
+  "pre_transfer_corruption_receive": [
+    0,
+    "2026-12-01 18:23:22,107 - INFO - /tmp/tmpduirfw7k/from-corrupt-source is valid"
+  ],
+  "pre_transfer_corruption_expected_match": false,
+  "rfc_percent_escape_receive": [
+    1,
+    "2026-12-01 18:23:22,171 - ERROR - /tmp/tmpduirfw7k/percent-bag is invalid: Bag is incomplete: data/leaf%25name exists in manifest but was not found on filesystem; data/leaf%name exists on filesystem but is not in the manifest"
+  ]
+}

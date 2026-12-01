@@ -1,0 +1,12 @@
+{
+  "project_id": "20261201-e9485e-P05",
+  "batch_id": "20261201-e9485e",
+  "slot": "P05",
+  "name": "Folio Rescue",
+  "category": "C",
+  "purpose": "让档案员从单对象保存快照取回历史版本，附可由接收方复核的 BagIt 交付包与来源回执。",
+  "mechanism": "按 OCFL 的版本状态与内容清单解析候选副本，边读取边核验原摘要，再按逻辑路径生成 BagIt 1.0 清单并原子发布。",
+  "run": "python3 rescue.py versions example-object",
+  "evidence": ["verify.py", "example-object", "evidence/baseline.json", "evidence/interop.json", "evidence/example-receipt.json"],
+  "status": "review_pending"
+}
