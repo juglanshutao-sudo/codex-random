@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "name": "Vernier Paperworks",
+  "category": "D",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P16",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 560,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "计量教学者用纸片搭建差分游标，演示不同刻度巧合怎样决定读数",
+  "main_user_action": "计量教学者用纸片搭建差分游标，演示不同刻度巧合怎样决定读数",
+  "core_mechanism": "构造顺向及逆向游标比例，模拟滑动、以刻线匹配反推区间并导出可裁双尺纸模",
+  "inputs_outputs": "主尺节距、副尺格数、位移与公差 → 毫米矢量双尺和逐线读数凭据",
+  "distinct_from_related_projects": [
+    "同期日晷投影太阳影线，本作两套近同节距之间的拍差与读回"
+  ],
+  "project_path": "vernier-paperworks--f33702--p16",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

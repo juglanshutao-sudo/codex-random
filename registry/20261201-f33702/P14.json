@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "Ratio Foundry",
+  "category": "F",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P14",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 558,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "制作者按库存、级数和误差选择复合齿轮减速链",
+  "main_user_action": "制作者按库存、级数和误差选择复合齿轮减速链",
+  "core_mechanism": "按实物数量组合多级齿比，用有理数精确排序、保留误差与复杂性取舍",
+  "inputs_outputs": "齿数库存与目标比 → 可核验配置、误差和候选",
+  "distinct_from_related_projects": [
+    "roulette-press 画齿轮轨迹，本作解决有限库存的传动比逆向求解"
+  ],
+  "project_path": "ratio-foundry--f33702--p14",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

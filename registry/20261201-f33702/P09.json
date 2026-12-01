@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "Segment Ring Press",
+  "category": "D",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P09",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 553,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "木工设计者为逐层分段木碗排出切段清单与库存用量",
+  "main_user_action": "木工设计者为逐层分段木碗排出切段清单与库存用量",
+  "core_mechanism": "由内外半径、等边环片数反解斜接长短边，跨板材按锯缝分配切段，导出 1:1 环形拼样",
+  "inputs_outputs": "环尺寸与板长 → 切段表、排料证据与毫米矢量样板",
+  "distinct_from_related_projects": [
+    "历史 kiln-profile 求容量；本作针对多边环木段和锯缝排料"
+  ],
+  "project_path": "segment-ring--f33702--p09",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

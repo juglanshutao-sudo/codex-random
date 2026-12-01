@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "name": "Mileage Intervals",
+  "category": "E",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P10",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 554,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "数据教学者用历史汽车属性训练油耗模型，为新记录复查预测和经验区间",
+  "main_user_action": "数据教学者用历史汽车属性训练油耗模型，为新记录复查预测和经验区间",
+  "core_mechanism": "实训回归、独立留出共形残差校准、分年代覆盖审计及更改输入后重算",
+  "inputs_outputs": "公开汽车 MPG 行表、样本特征 → 模型、点估计、区间与留出误差",
+  "distinct_from_related_projects": [
+    "已登记项推荐借阅或校准类别概率，本作学习连续量与分位残差的预测集合"
+  ],
+  "project_path": "mileage-intervals--f33702--p10",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

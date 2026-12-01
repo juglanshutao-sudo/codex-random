@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "name": "Journal Kiln",
+  "category": "G",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P15",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 559,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "系统学习者提交原子键值批次、在截断日志后恢复并检查提交边界",
+  "main_user_action": "系统学习者提交原子键值批次、在截断日志后恢复并检查提交边界",
+  "core_mechanism": "长度校验与事务提交帧实现崩溃恢复、有效前缀重放、保留活键的安全压缩",
+  "inputs_outputs": "操作脚本与二进制日志 → 快照、恢复报告、紧凑日志",
+  "distinct_from_related_projects": [
+    "同期可逆 VM 和 as-of 观测库目的不同；本作主验收是逐字节崩溃与原子批可见性"
+  ],
+  "project_path": "journal-kiln--f33702--p15",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

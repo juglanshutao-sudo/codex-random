@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "name": "Turning Mill",
+  "category": "B",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P12",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 556,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "玩家布子、移子或选择转动连通的环轨，制造三连并限制对手机动",
+  "main_user_action": "玩家布子、移子或选择转动连通的环轨，制造三连并限制对手机动",
+  "core_mechanism": "有限旋转令牌改变环上棋子与径向三连关系；分阶段布子走子，成磨取子，重复与无路可走结算",
+  "inputs_outputs": "种子或局面、棋步与旋转 → 棋谱、合法复演与对局结果",
+  "distinct_from_related_projects": [
+    "同期多米诺只接端点；本作以图上线路、有限旋转和连续成磨为策略"
+  ],
+  "project_path": "turning-mill--f33702--p12",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "name": "Cantilever Club",
+  "category": "B",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P11",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 555,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "玩家从公共备选块挑选位置和配重，与对手或关卡目标争夺悬挑距离",
+  "main_user_action": "玩家从公共备选块挑选位置和配重，与对手或关卡目标争夺悬挑距离",
+  "core_mechanism": "逐接触面对上方整叠算力矩与支承区间，每手改变所有下层的安全余量，达标或倾覆结束",
+  "inputs_outputs": "种子、块型与偏移 → 每手受力记录、得分与重玩",
+  "distinct_from_related_projects": [
+    "历史悬吊雕塑调静态支点，本作是接触层叠、取块博弈与多轮倾覆风险"
+  ],
+  "project_path": "cantilever-club--f33702--p11",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "name": "Tie Ledger",
+  "category": "C",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P05",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 549,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "排练资料编辑核对 MusicXML 谱面的连音线是否真正连接同一发声音高并跨小节闭合",
+  "main_user_action": "排练资料编辑核对 MusicXML 谱面的连音线是否真正连接同一发声音高并跨小节闭合",
+  "core_mechanism": "分别追踪声音 tie 与印刷 tied 的起终事件，匹配同音、延续与同时同音的歧义，生成每条链的证据",
+  "inputs_outputs": "MusicXML partwise → 发声/印刷链的对照、悬空端和歧义的定位报告",
+  "distinct_from_related_projects": [
+    "已登记项目重建小节时值或导出声部 MIDI，本作检查连线的成对完整性、视觉与听觉不一致"
+  ],
+  "project_path": "tie-ledger--f33702--p05",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

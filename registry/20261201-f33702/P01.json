@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "KnotBudget",
+  "category": "G",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P01",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 545,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "传感记录分析者选择容差或节点预算，核验保留的原始观测点",
+  "main_user_action": "传感记录分析者选择容差或节点预算，核验保留的原始观测点",
+  "core_mechanism": "不规则采样端点约束的折线短路图，离线最少段数与在线贪心对照、定预算极小极大误差",
+  "inputs_outputs": "时间值 CSV → 节点、见证残差、预算曲线",
+  "distinct_from_related_projects": [
+    "不同于 narrowframe 的图像能量切缝；无历史时序压缩实验"
+  ],
+  "project_path": "knot-budget--f33702--p01",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "name": "Service Almanac",
+  "category": "C",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P06",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 550,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "公交数据编辑比对两日服务与过午夜班次",
+  "main_user_action": "公交数据编辑比对两日服务与过午夜班次",
+  "core_mechanism": "GTFS 周历叠加例外日期，同时区分服务日与民用日首站发车，追溯跨午夜迁移、频率班的确定数与估计区间",
+  "inputs_outputs": "GTFS ZIP、两个日期 → 线路差异、班次证据",
+  "distinct_from_related_projects": [
+    "crossing-lines 设计列车运行图；这里分析同一版 GTFS 节假日和民用日归属；同期 438 是两个版本间抵消相同班次"
+  ],
+  "project_path": "service-almanac--f33702--p06",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

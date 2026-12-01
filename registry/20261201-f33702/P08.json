@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "Dice Foundry",
+  "category": "D",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P08",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 552,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "桌游作者为自制非传递骰组编配面值并打印试玩纸样",
+  "main_user_action": "桌游作者为自制非传递骰组编配面值并打印试玩纸样",
+  "core_mechanism": "以精确枚举计算任意两颗多面骰的胜和负，按用户指定优势环搜索可行面值配置，给出逐对见证",
+  "inputs_outputs": "面值库存与目标优势图 → 可重开的骰面设计、胜率矩阵及可打印展开样",
+  "distinct_from_related_projects": [
+    "其他项目模拟掷骰或声光编排，本作用多重集分配反求非传递优势循环"
+  ],
+  "project_path": "dice-foundry--f33702--p08",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

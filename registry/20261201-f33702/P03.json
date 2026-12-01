@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "name": "Alphabetic Press",
+  "category": "G",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P03",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 547,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "编码研究者在必须保持符号字典顺序时测量二叉前缀码的额外期望长度",
+  "main_user_action": "编码研究者在必须保持符号字典顺序时测量二叉前缀码的额外期望长度",
+  "core_mechanism": "区间 DP 求最优有序前缀树，和无序 Huffman 下界、权重平衡式有序切分对照，扫描排列与尖峰",
+  "inputs_outputs": "权重序列与种子 → 树码本、逐符号代价、分布及可复现反例",
+  "distinct_from_related_projects": [
+    "同期缓存、分片迁移、流摘要与前缀索引均非带叶序约束的期望码长优化"
+  ],
+  "project_path": "alphabetic-press--f33702--p03",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}

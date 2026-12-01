@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "name": "Quire Witness",
+  "category": "C",
+  "claim_event_id": "bb8199df02554628929565ad85e5fb60-P07",
+  "transaction_id": "bb8199df02554628929565ad85e5fb60",
+  "attempt_id": "bb8199df02554628929565ad85e5fb60",
+  "claim_sequence": 551,
+  "based_on_coordination_commit": "c8b2b6e967169f762547f0782336c9e4e39d9e68",
+  "purpose": "特藏编目员将册帖中整张对折纸、单叶、缺叶与替换叶对应到装订位置",
+  "main_user_action": "特藏编目员将册帖中整张对折纸、单叶、缺叶与替换叶对应到装订位置",
+  "core_mechanism": "把逐帖叶位与物理共轭关系建成配对图，区分存叶页码与缺叶占位并生成对开检视表",
+  "inputs_outputs": "附来源的册帖记录 → 双叶关系、缺叶证据、编号表与可打印结构图",
+  "distinct_from_related_projects": [
+    "同期印帖编排分配未来页位；本作描述既存装订物中的缺叶、替换与残迹"
+  ],
+  "project_path": "quire-witness--f33702--p07",
+  "work_branch": "lab/20261201-f33702",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:03.982988+00:00",
+  "blocker_or_next_action": "负责人执行 V0 核心验证",
+  "replaces_claim_event": null
+}
