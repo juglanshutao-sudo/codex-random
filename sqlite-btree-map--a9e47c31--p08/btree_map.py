@@ -77,6 +77,7 @@ class Reader:
         if u32(header, 28) and u32(header, 24) == u32(header, 92):
             check(u32(header, 28) == self.count, "header and file page counts disagree")
         self.owners = {}
+        self.backlinks = {}
 
     def claim(self, number, owner):
         check(1 <= number <= self.count, f"page {number} outside file for {owner}")
@@ -96,6 +97,7 @@ class Reader:
         hop = 0
         while remaining:
             data = self.read(number, tree)
+            self.backlinks[number] = (3 if hop == 0 else 4, previous)
             next_page = u32(data, 0)
             payload = min(remaining, self.usable - 4)
             remaining -= payload
@@ -179,8 +181,10 @@ class Reader:
         actual_fragments = 0
         for start, end in sorted(spans):
             check(start >= boundary, "overlapping cell or freeblock")
+            check(start - boundary <= 3, "unlinked gap larger than a three-byte fragment")
             actual_fragments += start - boundary
             boundary = end
+        check(self.usable - boundary <= 3, "unlinked trailing gap larger than a three-byte fragment")
         actual_fragments += self.usable - boundary
         check(actual_fragments == fragments, "fragment accounting disagrees with header")
         gap = content - ptr_end
@@ -201,9 +205,10 @@ class Reader:
         return row, children, spill
 
     def tree(self, tree, root, inspected):
-        pending = [(root, "/", None)]
+        pending = [(root, "/", None, 0)]
         while pending:
-            number, path, expected = pending.pop()
+            number, path, expected, parent = pending.pop()
+            self.backlinks[number] = (5 if parent else 1, parent)
             try:
                 row, children, spills = self.visit(number, tree, path, inspected, expected)
                 yield row
@@ -212,7 +217,65 @@ class Reader:
             except AuditError as error:
                 raise AuditError(f"{tree} page {number} ({path}): {error}") from error
             for i in reversed(range(len(children))):
-                pending.append((children[i], f"{path}{i:03x}/", row["family"]))
+                pending.append((children[i], f"{path}{i:03x}/", row["family"], number))
+
+
+    def allocation(self, inspected):
+        """Attribute all non-tree pages and verify auto-vacuum reverse links."""
+        counts = Counter()
+        selected = None
+        next_trunk = u32(self.header, 32)
+        while next_trunk:
+            number = next_trunk
+            data = self.read(number, "freelist trunk")
+            next_trunk, leaves = struct.unpack_from(">II", data)
+            check(leaves <= self.usable // 4 - 2, f"page {number} has too many freelist leaf pointers")
+            counts["freelist_trunk"] += 1
+            self.backlinks[number] = (2, 0)
+            if number == inspected:
+                selected = dict(page=number, kind="freelist_trunk", next_trunk=next_trunk,
+                                leaf_count=leaves, leaf_pages=[])
+            for i in range(leaves):
+                leaf = u32(data, 8 + i * 4)
+                self.claim(leaf, "freelist leaf")
+                counts["freelist_leaf"] += 1
+                self.backlinks[leaf] = (2, 0)
+                if number == inspected:
+                    selected["leaf_pages"].append(leaf)
+                elif leaf == inspected:
+                    selected = dict(page=leaf, kind="freelist_leaf", trunk=number)
+        nfree = counts["freelist_leaf"] + counts["freelist_trunk"]
+        check(nfree == u32(self.header, 36), "freelist ownership disagrees with header")
+
+        lock = 1 + (0x40000000 // self.size)
+        if lock <= self.count:
+            self.claim(lock, "lock-byte page")
+            counts["lock_byte"] = 1
+            if lock == inspected:
+                selected = dict(page=lock, kind="lock_byte")
+        if u32(self.header, 52):
+            stride = self.usable // 5 + 1
+            for nominal in range(2, self.count + 1, stride):
+                map_page = nominal + int(nominal == lock)
+                if map_page > self.count:
+                    break
+                data = self.read(map_page, "pointer map")
+                counts["pointer_map"] += 1
+                checked = 0
+                for page in range(map_page + 1, min(nominal + stride, self.count + 1)):
+                    if page == lock:
+                        continue
+                    at = 5 * (page - map_page - 1)
+                    found = data[at], u32(data, at + 1)
+                    check(found == self.backlinks.get(page),
+                          f"pointer map {map_page} entry for page {page} is {found}, expected {self.backlinks.get(page)}")
+                    checked += 1
+                if map_page == inspected:
+                    selected = dict(page=map_page, kind="pointer_map", verified_entries=checked)
+        if len(self.owners) != self.count:
+            first = next(n for n in range(1, self.count + 1) if n not in self.owners)
+            raise AuditError(f"page {first} has no owner; {self.count - len(self.owners)} unassigned pages")
+        return {k: counts[k] for k in ("freelist_trunk", "freelist_leaf", "pointer_map", "lock_byte")}, selected
 
 
 def compare(db, rows, size):
@@ -220,16 +283,25 @@ def compare(db, rows, size):
     by_page = {p["page"]: p for p in rows}
     sql = """SELECT pageno,name,path,pagetype,ncell,payload,unused,mx_payload,pgsize
              FROM temp.space_reference"""
+    oracle_exceptions = []
     for number, *wanted in db.execute(sql):
         p = by_page.pop(number, None)
         check(p is not None, f"dbstat has an extra page {number}")
         got = [p[k] for k in ("tree", "path", "kind", "cells", "payload", "unused", "max_payload")]
         # Older SQLite releases label the schema b-tree sqlite_master.
-        if number and wanted[0] == "sqlite_master" and got[0] == "sqlite_schema":
+        if wanted[0] == "sqlite_master" and got[0] == "sqlite_schema":
             wanted[0] = got[0]
+        # Some dbstat versions read the 16-bit 64 KiB empty-page sentinel as zero.
+        if (size == 65536 and p["kind"] == "leaf" and p["cells"] == 0 and
+                p["gap"] == 65536 - p["btree_header"] - p["file_header"] and
+                wanted[5] == p["unused"] - 65536):
+            oracle_exceptions.append(dict(page=number, field="unused", raw=wanted[5],
+                                          normalized=p["unused"], reason="65536-byte empty page sentinel"))
+            wanted[5] += 65536
         check(got + [size] == wanted, f"page {number} disagrees with dbstat: {got + [size]} vs {wanted}")
     check(not by_page, f"dbstat omitted {len(by_page)} parsed pages")
-    return dict(sqlite=sqlite3.sqlite_version, matched_pages=len(rows))
+    return dict(sqlite=sqlite3.sqlite_version, matched_pages=len(rows) - len(oracle_exceptions),
+                oracle_exceptions=oracle_exceptions)
 
 
 def signature(stat):
@@ -248,11 +320,14 @@ def audit(path, *, verify=False, pages=False, inspect=None, tree=None):
             summaries = []
             rows = []
             selected = None
+            tree_pages = 0
             for name, kind, root in roots:
                 totals = Counter()
                 largest = 0
                 for row in reader.tree(name, root, inspect):
-                    rows.append(row)
+                    tree_pages += 1
+                    if verify or (pages and (tree is None or name == tree)):
+                        rows.append(row)
                     totals[row["kind"]] += 1
                     for metric in ("payload", "unused", "structure", "reserved"):
                         totals[metric] += row[metric]
@@ -264,8 +339,10 @@ def audit(path, *, verify=False, pages=False, inspect=None, tree=None):
                                       bytes=count*reader.size, max_payload=largest,
                                       **{k: totals[k] for k in ("internal", "leaf", "overflow",
                                                                 "payload", "unused", "structure", "reserved")}))
-            result = dict(page_size=reader.size, file_pages=reader.count,
-                          file_bytes=reader.count*reader.size, tree_pages=len(rows),
+            allocation, other_page = reader.allocation(inspect)
+            selected = selected or other_page
+            result = dict(allocation=allocation, page_size=reader.size, file_pages=reader.count,
+                          file_bytes=reader.count*reader.size, tree_pages=tree_pages,
                           freelist_header=u32(reader.header, 36), reserved_per_page=reader.reserved)
             if verify:
                 result["dbstat"] = compare(db, rows, reader.size)
@@ -278,8 +355,8 @@ def audit(path, *, verify=False, pages=False, inspect=None, tree=None):
     if pages:
         result["pages"] = sorted((r for r in rows if tree is None or r["tree"] == tree), key=lambda r: r["page"])
     if inspect is not None:
-        check(selected is not None, f"page {inspect} is outside the b-trees")
-        check(tree in (None, selected["tree"]), f"page {inspect} belongs to another tree")
+        check(selected is not None, f"page {inspect} is outside the database")
+        check(tree in (None, selected.get("tree")), f"page {inspect} belongs to another tree")
         result["inspection"] = selected
     return result
 
@@ -287,9 +364,15 @@ def audit(path, *, verify=False, pages=False, inspect=None, tree=None):
 def display(report):
     print(f'{report["file_pages"]:,} file pages × {report["page_size"]:,} B = {report["file_bytes"]:,} B')
     print(f'{report["tree_pages"]:,} b-tree/overflow pages   {report["freelist_header"]:,} freelist pages (header)')
+    alloc = report["allocation"]
+    print(f'{alloc["freelist_trunk"]:,} freelist trunks   {alloc["freelist_leaf"]:,} freelist leaves   '
+          f'{alloc["pointer_map"]:,} pointer maps   {alloc["lock_byte"]:,} lock-byte pages')
     if "dbstat" in report:
         ref = report["dbstat"]
         print(f'SQLite {ref["sqlite"]} dbstat matched {ref["matched_pages"]:,} pages')
+        for item in ref["oracle_exceptions"]:
+            print(f'  page {item["page"]} dbstat unused={item["raw"]}; file unused={item["normalized"]}'
+                  f' ({item["reason"]})')
     print(f'\n{"PAGES":>7} {"SPILL":>6} {"PAYLOAD B":>12} {"UNUSED B":>12} {"FILL":>7}  TREE')
     for s in report["trees"]:
         print(f'{s["pages"]:7} {s["overflow"]:6} {s["payload"]:12} {s["unused"]:12} '

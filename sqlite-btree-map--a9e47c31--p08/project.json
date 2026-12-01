@@ -9,11 +9,26 @@
   "core_mechanism": "从 SQLite 页头和 cell 指针追踪记录溢出链，核算可用空间和跨页载荷",
   "inputs_outputs": "静态 sqlite 数据库→逐树页面账单",
   "project_path": "sqlite-btree-map--a9e47c31--p08",
-  "title": "sqlite-btree-map",
+  "title": "数据库空间账单 · SQLite B-tree Map",
   "claim_event_id": "1aec2f88-8b77-4727-99c3-416c35a51210",
   "research": false,
   "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
-  "status": "独立评审中",
-  "version": "V1",
-  "review_baseline": "e737de7"
+  "status": "已通过独立评审与复验",
+  "version": "V3",
+  "review_baseline": "e737de7",
+  "technology": "Python 标准库 CLI / SQLite",
+  "demand_evidence": "https://www.reddit.com/r/sqlite/comments/1mda6ie/",
+  "review": "docs/review-p07.md",
+  "evidence": "evidence/proj-verification.json",
+  "entrypoint": "python3 btree_map.py PATH --verify",
+  "verified_parser_sha256": "5ec9df78e080e3f4af261e305d0e7366da89d0deb332f49be021288664e47361",
+  "run": "python3 btree_map.py path/to/database.db --verify",
+  "demo": "evidence/proj-verification.json",
+  "reviews": [
+    "docs/review-p07.md"
+  ],
+  "value_evidence": "README.md",
+  "format": "Python CLI／SQLite 物理布局",
+  "summary": "从真实数据库的逐树占用追溯到页头、记录载荷、溢出链接与碎片。",
+  "source_and_evidence": "同目录版本；复验报告绑定提交或代码 SHA-256"
 }
