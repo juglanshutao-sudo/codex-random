@@ -171,17 +171,22 @@ def table_text(rows):
 
 
 def study():
-    rows, pairs = [], []
+    rows, pairs, pairing = [], [], []
     for seed in SEEDS:
         for layout in LAYOUTS:
             trace = generated(seed, layout)
             digest = hashlib.sha256(encode(trace).encode()).hexdigest()
+            identity = hashlib.sha256(json.dumps([key for key, _ in trace],
+                                                 separators=(",", ":")).encode()).hexdigest()
             for capacity in CAPACITIES:
                 metrics = simulate(trace, capacity, WARMUP)
                 cell = dict(seed=seed, layout=layout, capacity=capacity)
                 for policy, values in metrics.items():
                     rows.append(dict(**cell, policy=policy, trace_sha256=digest, **values))
                 unit, lru = metrics["gd-unit"], metrics["lru"]
+                pairing.append(dict(**cell, request_id_sha256=identity,
+                                    requested_bytes=lru["requested_bytes"],
+                                    saved_hit_bytes=unit["hit_bytes"]-lru["hit_bytes"]))
                 pairs.append(dict(**cell, delta_byte_pp=100*(unit["byte_hit_ratio"]-lru["byte_hit_ratio"]),
                                   delta_object_pp=100*(unit["object_hit_ratio"]-lru["object_hit_ratio"])))
     summary = []
@@ -193,7 +198,7 @@ def study():
                                 mean_byte_pp=mean(changes), min_byte_pp=min(changes),
                                 max_byte_pp=max(changes), positive_byte_seeds=sum(d > 0 for d in changes),
                                 mean_object_pp=mean(p["delta_object_pp"] for p in group)))
-    return {"runs.csv": table_text(rows), "paired.csv": table_text(pairs), "summary.csv": table_text(summary)}
+    return {"pairing.csv": table_text(pairing), "runs.csv": table_text(rows), "paired.csv": table_text(pairs), "summary.csv": table_text(summary)}
 
 
 def json_text(data):
