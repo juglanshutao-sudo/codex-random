@@ -2,6 +2,21 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
+## 实用独立软件（2）
+
+- [馆藏复核 · Folio Sort](../../folio-sort--c1d9afb7--p05/) · 独立审查中。限定 MARCXML 的控制号和 ISBN 联合检索 [体验](../../folio-sort--c1d9afb7--p05/examples/review.json)
+- [同期录音 · Splicemark](../../splicemark-bwf--c1d9afb7--p06/) · 独立审查中。解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道 [体验](../../splicemark-bwf--c1d9afb7--p06/demo/overlap/audition.wav)
+
+## 工程与科研（3）
+
+- [薄膜余纹 · Fringe Wash](../../fringe-wash--c1d9afb7--p01/) · 独立审查中。空气、透明薄膜和玻璃的相干振幅反射经带宽平均，与非相干强度级数比较 [体验](../../fringe-wash--c1d9afb7--p01/evidence/fringes.png)
+- [排队的代价 · Queue Orbit](../../queue-orbit--c1d9afb7--p02/) · 独立审查中。带老化的优先队列同 FIFO 比较 [体验](../../queue-orbit--c1d9afb7--p02/evidence/example/dispatch.csv)
+- [饱和之后 · Steady Slew](../../steady-slew--c1d9afb7--p03/) · 独立审查中。含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略 [体验](../../steady-slew--c1d9afb7--p03/evidence/recovery.png)
+
+## 基础系统（1）
+
+- [编辑走廊 · Edit Corridor](../../edit-corridor--c1d9afb7--p04/) · 独立审查中。对角带动态规划同完整滚动数组 DP 与小规模独立真值比较 [体验](../../edit-corridor--c1d9afb7--p04/evidence/demo.json)
+
 ## 历史（63）
 
 - [余像暗房 · Afterimage](../../afterimage-darkroom/) · 历史收录。纽约中央车站的高窗投下几束光。给整张相纸多半档曝光，大厅里的行人就暗下去。要把一个人的轮廓从阴影里找回来，可以用「遮光」笔刷，只让那一小块相纸少见一点光。

@@ -81,6 +81,20 @@
     "path": "echo-survey"
   },
   {
+    "title": "编辑走廊 · Edit Corridor",
+    "summary": "对角带动态规划同完整滚动数组 DP 与小规模独立真值比较",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "edit-corridor--c1d9afb7--p04/project.json",
+    "source_sha256": "7a0ea19ec6c26533c2e13b23ffa5ceefda48acd80c522e613dc2572d3131c604",
+    "project_id": "20261201-c1d9afb7-P04",
+    "version": "V1",
+    "demo": "evidence/demo.json",
+    "run": "python3 corridor.py kitten sitting -k 3 --compare",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "edit-corridor--c1d9afb7--p04"
+  },
+  {
     "title": "浮墨 · Float Ink",
     "summary": "在同一个落点先滴朱砂，再滴米白，看第一滴退成一圈红边。用针从环心向外拉，红边会跟着伸出尖端；换成七齿梳，一笔就能同时拉出七束纹路。最后揭起一张 1800 × 1200 的 PNG，可当书籍环衬、拼贴素材或桌面背景。",
     "category": "历史",
@@ -99,6 +113,20 @@
     "path": "foldroom"
   },
   {
+    "title": "馆藏复核 · Folio Sort",
+    "summary": "限定 MARCXML 的控制号和 ISBN 联合检索",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "folio-sort--c1d9afb7--p05/project.json",
+    "source_sha256": "8cbfded2a26a4afeb858ec579e8797e9e57b0ec9f81b5685cc0c49f0dbee2c26",
+    "project_id": "20261201-c1d9afb7-P05",
+    "version": "V1",
+    "demo": "examples/review.json",
+    "run": "python3 folio.py --help",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "folio-sort--c1d9afb7--p05"
+  },
+  {
     "title": "岔页 · Forkbook",
     "summary": "清晨，一张观鸟记录贴上了你的鞋。纸角沾着面粉，背面画着三只鸟。是先去问面包师，还是沿着画上的电线找？《街角寻鸟》有八页、三个结局。你可以在浏览器里走一遍，也可以把选择和目标页码印在纸上，带一本能自己决定走向的小书出门。",
     "category": "历史",
@@ -115,6 +143,20 @@
     "source": "forkleaf-key/README.md",
     "source_sha256": "d32ac0cce2ed577379e4a94e5e0be4cb99c34610848de97eea1a5baa2c6f23a8",
     "path": "forkleaf-key"
+  },
+  {
+    "title": "薄膜余纹 · Fringe Wash",
+    "summary": "空气、透明薄膜和玻璃的相干振幅反射经带宽平均，与非相干强度级数比较",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "fringe-wash--c1d9afb7--p01/project.json",
+    "source_sha256": "87fccff3e083b96ab5407aa1cf7d9c2752b6e90bc7ef9e9dbba8c3285fad234e",
+    "project_id": "20261201-c1d9afb7-P01",
+    "version": "V1",
+    "demo": "evidence/fringes.png",
+    "run": "python3 fringe.py case examples/one-cycle.json",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "fringe-wash--c1d9afb7--p01"
   },
   {
     "title": "借星 · Flyby",
@@ -342,6 +384,20 @@
     "path": "punch-tape"
   },
   {
+    "title": "排队的代价 · Queue Orbit",
+    "summary": "带老化的优先队列同 FIFO 比较",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "queue-orbit--c1d9afb7--p02/project.json",
+    "source_sha256": "13ff51d7a94cef73756b3491ab3fb4a46a1825e52729096ff6d130f63dbde7ec",
+    "project_id": "20261201-c1d9afb7-P02",
+    "version": "V1",
+    "demo": "evidence/example/dispatch.csv",
+    "run": "python3 orbit.py replay --witness --out review-orbit",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "queue-orbit--c1d9afb7--p02"
+  },
+  {
     "title": "山脊唱片 · Ridgeline Records",
     "summary": "一件可以演奏虚构地形的离线乐器。把 A、B 放在一条山脊的两侧，旋律就会爬高再落下。换一条穿过海峡的路线，同一张地图会唱出另一段乐句。",
     "category": "历史",
@@ -493,6 +549,34 @@
     "source": "spindle-atlas/README.md",
     "source_sha256": "62af1f59cfe425b09cae3a17db618f353d01b7a5e08fa71b90d9a798e643aad7",
     "path": "spindle-atlas"
+  },
+  {
+    "title": "同期录音 · Splicemark",
+    "summary": "解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "splicemark-bwf--c1d9afb7--p06/project.json",
+    "source_sha256": "41a1a60a3637d84caecc72b2cf2864f5413ddb11ca3f4cb0fa0f6235bdaa31db",
+    "project_id": "20261201-c1d9afb7-P06",
+    "version": "V1",
+    "demo": "demo/overlap/audition.wav",
+    "run": "python3 splicemark.py plan --mode union demo/inputs/boom.wav demo/inputs/room.wav",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "splicemark-bwf--c1d9afb7--p06"
+  },
+  {
+    "title": "饱和之后 · Steady Slew",
+    "summary": "含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "steady-slew--c1d9afb7--p03/project.json",
+    "source_sha256": "c7b33ea0584966f77e4d324855e9208a7fa3e09154d588d1f189ffc3e0285474",
+    "project_id": "20261201-c1d9afb7-P03",
+    "version": "V1",
+    "demo": "evidence/recovery.png",
+    "run": "python3 bench.py demo",
+    "batch_id": "20261201-c1d9afb7",
+    "path": "steady-slew--c1d9afb7--p03"
   },
   {
     "title": "暮航 · 追着日落飞",
