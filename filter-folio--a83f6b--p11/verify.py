@@ -6,6 +6,7 @@ import math
 from collections import Counter
 from pathlib import Path
 from PIL import Image
+from contracts import validate_png, validate_settings
 
 
 def luminance(v):
@@ -25,7 +26,8 @@ def require(ok,message):
 
 def pixels(path,mode,size):
     with Image.open(path) as im:
-        require(im.mode==mode and im.size==size,f'{path}: wrong mode or size')
+        validate_png(path,im,mode)
+        require(im.size==size,f'{path}: wrong dimensions')
         raw=im.tobytes()
         return list(raw) if mode=='L' else list(zip(raw[0::3],raw[1::3],raw[2::3]))
 
@@ -35,6 +37,8 @@ def verify(project,output):
         size=im.size
     settings=json.loads((project/'folio.json').read_text())
     report=json.loads((output/'report.json').read_text())
+    validate_settings(settings)
+    validate_settings(report['profile'])
     require(settings==report['profile'] and list(size)==report['dimensions'],'report metadata')
     src=[pixels(project/f'{v}.png','L',size) for v in ('red','cyan')]
     counts=Counter(zip(*src))
@@ -83,4 +87,7 @@ if __name__=='__main__':
     parser.add_argument('project',type=Path)
     parser.add_argument('output',type=Path)
     args=parser.parse_args()
-    print(json.dumps(verify(args.project,args.output),indent=2))
+    try:
+        print(json.dumps(verify(args.project,args.output),indent=2))
+    except (OSError,ValueError,KeyError,TypeError,Image.DecompressionBombError) as error:
+        parser.exit(2,f'Invalid proof: {error}\n')
