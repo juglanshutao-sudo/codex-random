@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CellarScript assembler and reversible byte-stack machine."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 from pathlib import Path
 import re
@@ -26,7 +26,30 @@ RESERVED = set(WORDS) | {"def", "run", "end", "call", "undo", "repeat"}
 
 
 class LanguageError(ValueError):
-    pass
+    def __init__(self, message, **context):
+        super().__init__(message)
+        self.context = context
+
+
+@dataclass(frozen=True, slots=True)
+class Site:
+    block: str
+    line: int
+    operation: str
+    iteration: int | None = None
+
+    def record(self):
+        row = {"block": self.block, "line": self.line, "op": self.operation}
+        if self.iteration is not None:
+            row["iteration"] = self.iteration
+        return row
+
+
+@dataclass(frozen=True, slots=True)
+class Trail:
+    site: Site
+    inner: "Trail | None"
+    length: int
 
 
 @dataclass(frozen=True)
@@ -36,12 +59,27 @@ class Op:
     line: int
     block: str
 
+    trail: Trail | None = None
+
+    def at(self, site):
+        return replace(self, trail=Trail(site, self.trail, 1 + (self.trail.length if self.trail else 0)))
+
+    def context(self):
+        rows = []
+        trail = self.trail
+        while trail and len(rows) < 32:
+            rows.append(trail.site.record())
+            trail = trail.inner
+        if trail:
+            rows.append({"omitted_frames": trail.length})
+        return rows
+
     def spelling(self):
         return self.name if self.arg is None else f"{self.name} {self.arg}"
 
 
 def inverse(code):
-    return [Op(WORDS[op.name][0], op.arg, op.line, op.block) for op in reversed(code)]
+    return [replace(op, name=WORDS[op.name][0]) for op in reversed(code)]
 
 
 def number(token, largest, where):
@@ -88,7 +126,10 @@ def compile_source(source):
                 outer = frames[-1][2]
                 if len(outer) + len(done) * times > MAX_CODE:
                     raise LanguageError(f"line {opening}: repeat exceeds {MAX_CODE} instructions")
-                outer.extend(done * times)
+                if done:
+                    for iteration in range(1, times + 1):
+                        site = Site(block, opening, f"repeat {times}", iteration)
+                        outer.extend(op.at(site) for op in done)
             elif block == "run":
                 main = done
             else:
@@ -108,7 +149,9 @@ def compile_source(source):
             called = definitions[target]
             if len(body) + len(called) > MAX_CODE:
                 raise LanguageError(f"{where}: expanded block exceeds {MAX_CODE} instructions")
-            body.extend(called if name == "call" else inverse(called))
+            site = Site(block, line_no, f"{name} {target}")
+            ordered = called if name == "call" else inverse(called)
+            body.extend(op.at(site) for op in ordered)
         elif name in WORDS and len(args) == int(name in IMMEDIATE):
             arg = number(args[0], 255, where) if args else None
             body.append(Op(name, arg, line_no, block))
@@ -144,21 +187,38 @@ def read_stack(text):
     return values
 
 
+def step_error(direction, step, op, reason):
+    context = op.context()
+    msg = f"{direction} step {step}, {op.block} line {op.line} ({op.spelling()}): {reason}"
+    if context:
+        chain = []
+        for row in context:
+            if "omitted_frames" in row:
+                chain.append(f"{row['omitted_frames']} inner frames omitted")
+            else:
+                label = f"{row['block']} line {row['line']} {row['op']}"
+                if "iteration" in row:
+                    label += f" iteration {row['iteration']}"
+                chain.append(label)
+        msg += " via " + " > ".join(chain)
+    return LanguageError(msg, direction=direction, step=step, line=op.line,
+                         block=op.block, op=op.spelling(), context=context)
+
+
 def execute(code, initial, direction, trace=None):
     stack = initial.copy()
     for step, op in enumerate(code, 1):
         name = op.name
         _, required, _ = WORDS[name]
-        where = f"{direction} step {step}, {op.block} line {op.line} ({op.spelling()})"
         if len(stack) < required:
-            raise LanguageError(f"{where}: needs {required} stack cells, has {len(stack)}")
+            raise step_error(direction, step, op, f"needs {required} stack cells, has {len(stack)}")
         if name == "push":
             if len(stack) == MAX_STACK:
-                raise LanguageError(f"{where}: stack capacity {MAX_STACK} exceeded")
+                raise step_error(direction, step, op, f"stack capacity {MAX_STACK} exceeded")
             stack.append(op.arg)
         elif name == "pop":
             if stack[-1] != op.arg:
-                raise LanguageError(f"{where}: expected top {op.arg}, found {stack[-1]}")
+                raise step_error(direction, step, op, f"expected top {op.arg}, found {stack[-1]}")
             stack.pop()
         elif name == "swap":
             stack[-2], stack[-1] = stack[-1], stack[-2]
@@ -182,7 +242,7 @@ def execute(code, initial, direction, trace=None):
             stack[-1] = (stack[-1] >> 1) | ((stack[-1] & 1) << 7)
         if trace:
             trace({"direction": direction, "step": step, "block": op.block,
-                   "line": op.line, "op": op.spelling(), "stack": stack.copy()})
+                   "line": op.line, "op": op.spelling(), "context": op.context(), "stack": stack.copy()})
     return stack
 
 
@@ -227,7 +287,11 @@ def cli():
             print(json.dumps(result))
         return 0
     except (LanguageError, UnicodeError, OSError) as err:
-        print(f"cellar: {err}", file=sys.stderr)
+        if getattr(args, "trace", False):
+            message = {"error": str(err), **getattr(err, "context", {})}
+            print(json.dumps(message), file=sys.stderr)
+        else:
+            print(f"cellar: {err}", file=sys.stderr)
         return 2
 
 
