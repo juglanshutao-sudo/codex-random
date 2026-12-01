@@ -1,0 +1,138 @@
+{
+  "training_trace": [
+    {
+      "iteration": 1,
+      "weighted_training_log_best": -24.77757,
+      "used_types": 11
+    },
+    {
+      "iteration": 2,
+      "weighted_training_log_best": -14.38451,
+      "used_types": 11
+    },
+    {
+      "iteration": 3,
+      "weighted_training_log_best": -14.38451,
+      "used_types": 11
+    },
+    {
+      "iteration": 4,
+      "weighted_training_log_best": -14.38451,
+      "used_types": 11
+    }
+  ],
+  "input": "shib",
+  "prediction": {
+    "word": "shib",
+    "unknown_letters": [],
+    "candidates": [
+      {
+        "phones": [
+          "SH",
+          "IH",
+          "B"
+        ],
+        "probability": 0.46206456088128395,
+        "alignment": [
+          [
+            "s",
+            [
+              "SH"
+            ]
+          ],
+          [
+            "hi",
+            [
+              "IH"
+            ]
+          ],
+          [
+            "b",
+            [
+              "B"
+            ]
+          ]
+        ]
+      },
+      {
+        "phones": [
+          "SH",
+          "SH",
+          "IH",
+          "B"
+        ],
+        "probability": 0.15875573059465647,
+        "alignment": [
+          [
+            "s",
+            [
+              "SH"
+            ]
+          ],
+          [
+            "h",
+            [
+              "SH"
+            ]
+          ],
+          [
+            "i",
+            [
+              "IH"
+            ]
+          ],
+          [
+            "b",
+            [
+              "B"
+            ]
+          ]
+        ]
+      },
+      {
+        "phones": [
+          "SH",
+          "IH",
+          "IH",
+          "B"
+        ],
+        "probability": 0.1454285154165347,
+        "alignment": [
+          [
+            "s",
+            [
+              "SH"
+            ]
+          ],
+          [
+            "h",
+            [
+              "IH"
+            ]
+          ],
+          [
+            "i",
+            [
+              "IH"
+            ]
+          ],
+          [
+            "b",
+            [
+              "B"
+            ]
+          ]
+        ]
+      }
+    ],
+    "other_mass": 0.2337511931075249
+  },
+  "sh_rules": [
+    [
+      [
+        "SH"
+      ],
+      1.0
+    ]
+  ]
+}

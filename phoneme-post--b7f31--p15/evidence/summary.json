@@ -1,0 +1,55 @@
+{
+  "segment": {
+    "words": 300,
+    "edits": 817,
+    "reference_phones": 1890,
+    "per": 0.43227513227513226,
+    "word_accuracy": 0.06666666666666667,
+    "top_k_accuracy": 0.15666666666666668,
+    "unknown_words": 0,
+    "mean_returned_mass": 0.11657201835063362,
+    "confidence_halves": [
+      {
+        "n": 150,
+        "word_accuracy": 0.013333333333333334,
+        "mean_p1": 0.011883528001442984
+      },
+      {
+        "n": 150,
+        "word_accuracy": 0.12,
+        "mean_p1": 0.0840979210707286
+      }
+    ]
+  },
+  "single": {
+    "words": 300,
+    "edits": 809,
+    "reference_phones": 1892,
+    "per": 0.4275898520084567,
+    "word_accuracy": 0.03666666666666667,
+    "top_k_accuracy": 0.09333333333333334,
+    "unknown_words": 0,
+    "mean_returned_mass": 0.08233198930365422,
+    "confidence_halves": [
+      {
+        "n": 150,
+        "word_accuracy": 0,
+        "mean_p1": 0.007868805702389991
+      },
+      {
+        "n": 150,
+        "word_accuracy": 0.07333333333333333,
+        "mean_p1": 0.06987188202207086
+      }
+    ]
+  },
+  "decode": {
+    "beam": 24,
+    "top": 3
+  },
+  "segment_minus_single_per": 0.004685280266675584,
+  "paired_percentile_95": [
+    -0.014707200412726273,
+    0.024736738886423915
+  ]
+}
