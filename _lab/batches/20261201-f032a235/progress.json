@@ -58,9 +58,11 @@
       "distinct_from_related_projects": "区别于已登记的缓存准入与外部归并排序，本题维护有删除的版本化键值表；登记159实现持久键值存储，此题限定读热度驱动的压实策略和对照实验",
       "claim_sequence": 531,
       "research": true,
-      "status": "registered",
+      "status": "awaiting_independent_review",
       "reviews": [],
-      "versions": {}
+      "versions": {
+        "V1": "f4e14a016ab96840a69aba8ae1e8f4d7c2630d70"
+      }
     },
     {
       "slot": "P04",
@@ -75,10 +77,11 @@
       "distinct_from_related_projects": "现有抽样研究估计有限总体或物种，本题检验两组概率差的区间校准",
       "claim_sequence": 532,
       "research": true,
-      "status": "awaiting_independent_review",
+      "status": "awaiting_retest",
       "reviews": [],
       "versions": {
-        "V1": "df0325424d398ad86dbf53ddc365d0de1ba775d1"
+        "V1": "df0325424d398ad86dbf53ddc365d0de1ba775d1",
+        "V2": "4cdb387de0b733ed0ad1b9bb5f5f68427073427e"
       }
     },
     {
@@ -94,10 +97,11 @@
       "distinct_from_related_projects": "不同于通用 CSV 行映射，需要处理测井头、倒序采样与通道单位",
       "claim_sequence": 533,
       "research": false,
-      "status": "awaiting_independent_review",
+      "status": "awaiting_retest",
       "reviews": [],
       "versions": {
-        "V1": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73"
+        "V1": "92e8bae6765e86d8dce21c9e81e5ee556aa8fc73",
+        "V2": "1b25de68f182d8f081133ba4b61dff189b96c3a2"
       }
     },
     {
