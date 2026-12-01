@@ -14,7 +14,7 @@ I read all 2,304 CSV keys and all 6,912 selective-policy sets; each index set co
 
 Reviewer /root/review_methods, no implementation participation. Release candidate efcdd596e4351cc03fce1030203e28e9b51252a7, project tree 550594fd7b09bcf5edd2bb165da59ad10756ec2c. I reconstructed this tree from Git blobs in a fresh scratch directory. The old b65f92f run and my separately modified literal sensitivity established the original discrepancy above. In the new checkout both interpretations now have public command-line entry points. README and EXTENSION.md explicitly disclose the ambiguity, sign reversal and post-review timing; the original PREREG.md is preserved.
 
-Run from the project directory, with the portable P01-probe.py alongside this review. Choose a new temporary output parent.
+Run from the project directory, with the portable methods_probe.py alongside this review. Choose a new temporary output parent.
 
 ```sh
 d=$(mktemp -d)
