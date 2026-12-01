@@ -1,0 +1,20 @@
+Null budget 0.05 across 40 inspections; change starts at inspection 11.
+cusum threshold 6: risk 0.04761719020773097, next more sensitive risk 0.09474974364222996
+run   threshold 3: risk 0.03381862772276573, next more sensitive risk 0.3022846129922935
+Both choices stay fixed for budget in [0.04761719020773097, 0.09474974364222996).
+Focus p=0.4, length=12; conditional detection:
+  cusum 0.5539928783288272, run 0.3813922723559361, higher cusum
+Wrote 36 scenarios, 1080 candidate rows and 160 focus timeline rows to evidence/study.
+t,defect,cusum,run
+1,0,0,0
+2,1,2,1
+3,0,1,0
+4,1,3,1
+5,1,5,2
+6,0,4,0
+7,1,6*,1
+8,1,stopped,2
+9,0,stopped,0
+10,1,stopped,1
+11,1,stopped,2
+12,1,stopped,3*
