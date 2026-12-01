@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29342e">
+  <title>异重印局 Oddmark · 铜印称量推理</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f5f1e8;
+  --card: #fbf8ee;
+  --ink: #292a22;
+  --green: #28352d;
+  --muted: #686454;
+  --line: #cbc3ae;
+  --gold: #987741;
+  --garnet: #863c32;
+  --red: #9c4737;
+  --serif: "Noto Serif CJK SC", "Songti SC", "STSong", SimSun, serif;
+  --sans: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --latin: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 290px; color: var(--ink); background: var(--paper); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button, select { color: inherit; font: inherit; }
+button, summary, select { cursor: pointer; }
+button, select, summary { -webkit-tap-highlight-color: transparent; }
+button:disabled, select:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.masthead :focus-visible { outline-color: #e7bc7a; }
+::selection { color: #fffdf5; background: #875047; }
+.icon-bank { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.icon { display: inline-block; flex: 0 0 auto; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+h1,h2,h3,p,ol { margin: 0; }
+h2 { font: 650 23px/1.4 var(--serif); letter-spacing: .025em; }
+.container { width: min(1360px, calc(100% - clamp(38px, 8.5vw, 154px))); margin-inline: auto; }
+.masthead { color: #f3eee0; background: var(--green); border-bottom: 3px double #8e805e; }
+.mast-inner { min-height: 61px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.brand, nav, .mast-button, .button, .scale-actions, .arrange-actions, .drawer-heading, #tool-list, #tool-list button, .docket-heading, .verdict-heading, .guide-heading { display: flex; align-items: center; }
+.brand { gap: 10px; }
+.chop { width: 35px; height: 35px; color: #d7b880; }
+.brand strong { display: block; font: 600 16px/1.5 var(--serif); letter-spacing: .17em; }
+.brand [lang] { display: block; font: 8px/1.2 var(--mono); letter-spacing: .16em; color: #d7cdb2; }
+nav { gap: 13px; }
+.mast-button { padding: 7px 9px; min-height: 33px; gap: 7px; border: 1px solid transparent; border-radius: 2px; background: none; color: #f5f0e0; font-size: 12px; }
+.mast-button .icon { width: 15px; height: 15px; }
+.mast-button.archive { border-color: #9f9c80; padding-inline: 13px; }
+.mast-button:hover:not(:disabled) { background: #39473d; }
+.intro { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-block: 26px 22px; }
+.intro h1 { display: flex; align-items: baseline; gap: 23px; font-weight: 500; }
+.intro h1 span { font: 650 clamp(43px,4.35vw,64px)/1.17 var(--serif); letter-spacing: -.065em; }
+.intro h1 i { font: italic 400 clamp(33px,3.45vw,53px)/1 var(--latin); letter-spacing: -.06em; color: var(--garnet); }
+.intro p { color: #575447; font-size: 13px; letter-spacing: .035em; margin-top: 10px; }
+.case-label { display: inline-block; flex: 0 0 auto; padding: 5px 12px; border: 3px double #af7863; color: #864135; border-radius: 2px; font: 600 12px/1.5 var(--serif); letter-spacing: .10em; transform: rotate(-3deg); }
+.workstation { display: grid; grid-template-columns: minmax(0,1fr) clamp(270px,25.2%,350px); gap: 22px; align-items: start; margin-bottom: 35px; }
+.work-column, .docket { min-width: 0; }
+.scale-panel, .evidence, .verdict { background: var(--card); border: 1px solid var(--line); border-radius: 3px; }
+.scale-panel { overflow: hidden; }
+.wall { --stage-height: clamp(216px,19vw,296px); --stage-top: 14px; --stage-side: 36px; position: relative; isolation: isolate; background: radial-gradient(ellipse at 42% 26%, #f7f1dc 0%, #ece3cb 64%, #dfd4b6 100%); }
+.wall::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .36; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='145' height='145'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.36' d='M0 0h145v145H0z'/%3E%3C/svg%3E"); }
+.bench-heading { position: absolute; z-index: 1; inset: 13px 18px auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none; }
+#mobile-progress { display: none; }
+.bench-heading h2 { font-size: 19px; }
+#scale-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid #b4a482; border-radius: 2px; background: #f5eedc; color: #64553b; font-size: 11px; }
+#scale-status::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+#scale-status[data-outcome="left"], #scale-status[data-outcome="right"] { color: var(--garnet); border-color: #b88a6f; }
+#scale-status[data-outcome="level"] { color: #40533e; border-color: #879475; }
+#scale-stage { height: var(--stage-height); padding: var(--stage-top) calc(var(--stage-side) / 2) 0; }
+#scale-stage svg { display: block; width: 100%; height: 100%; }
+.pan-counts { display: grid; grid-template-columns: 40% 1fr 40%; justify-items: center; width: min(calc(100% - var(--stage-side)), calc((var(--stage-height) - var(--stage-top)) * 2.4)); margin: 0 auto; padding: 0 0 9px; color: #60563d; font-size: 11px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.pan-counts span:last-child { grid-column: 3; }
+.pan-counts span { min-width: 64px; padding-top: 3px; border-top: 1px solid #b6a982; text-align: center; }
+.scale-actions, .drawer-heading, .docket-heading, .guide-heading { justify-content: space-between; }
+.scale-actions { flex-wrap: wrap; gap: 10px; padding: 10px 16px; border-top: 1px solid #b6a982; }
+.arrange-actions { gap: 14px; }
+.button { justify-content: center; gap: 7px; padding: 7px 12px; min-height: 35px; border: 1px solid #b4ab94; background: #f9f6ec; border-radius: 2px; font-size: 12px; font-weight: 550; }
+.button:hover:not(:disabled) { background: #ede7d6; border-color: #93896f; }
+.button.primary { background: var(--garnet); border-color: var(--garnet); color: #fff9e8; }
+.button.primary:hover:not(:disabled) { background: #71342c; border-color: #71342c; }
+#weigh { min-width: 112px; }
+.clear { padding: 7px 2px; display: flex; align-items: center; gap: 5px; border: 0; background: transparent; font-size: 12px; color: var(--muted); }
+.clear .icon { width: 14px; height: 14px; }
+.clear:hover:not(:disabled) { color: var(--red); }
+#layout-note { color: #655a45; padding: 0 16px 8px; font-size: 12px; }
+#layout-note:empty { display: none; }
+#layout-note[data-warning="true"] { color: var(--garnet); }
+.seal-drawer { margin-top: 21px; }
+.drawer-heading { gap: 15px; }
+#tool-list { gap: 0; }
+#tool-list button { min-height: 31px; justify-content: center; gap: 4px; padding: 4px 10px; border: 1px solid #c0b8a1; border-right-width: 0; background: #f9f5e9; font-size: 11px; }
+#tool-list button:first-child { border-radius: 2px 0 0 2px; }
+#tool-list button:last-child { border-right-width: 1px; border-radius: 0 2px 2px 0; }
+#tool-list .icon { width: 13px; height: 13px; }
+#tool-list button:hover:not(:disabled) { background: #eae5d7; }
+#tool-list button[aria-pressed="true"] { background: var(--green); color: #faf4df; border-color: var(--green); }
+.drawer-help { margin: 3px 0 10px; font-size: 12px; color: var(--muted); }
+#bank { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 7px; }
+#bank button { position: relative; min-width: 0; display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; align-content: center; gap: 1px 5px; padding: 6px 4px 5px; border: 1px solid var(--line); border-radius: 3px; background: #faf6eb; }
+#bank button:hover:not(:disabled) { border-color: #948157; background: #f0e8d5; }
+#bank button[data-place="left"] { background: #ecede3; border-color: #66735d; }
+#bank button[data-place="right"] { background: #f5e8da; border-color: #a66955; }
+.seal-art { grid-column: 1/-1; width: clamp(42px,4.4vw,62px); aspect-ratio: 1; display: block; }
+.seal-art svg { width: 100%; height: 100%; display: block; }
+.seal-id { align-self: baseline; color: #756442; font: 11px/1.5 var(--mono); letter-spacing: -.035em; }
+.seal-name { align-self: baseline; color: var(--ink); font: 600 13px/1.4 var(--serif); }
+.seal-place { position: absolute; right: 0; top: 0; padding: 2px 4px; font-size: 10px; line-height: 1.3; border-bottom-left-radius: 2px; }
+[data-place="shelf"] .seal-place { display: none; }
+[data-place="left"] .seal-place { color: #f9f8ef; background: #55674f; font-weight: 550; }
+[data-place="right"] .seal-place { color: #fff5e9; background: #8b5041; font-weight: 550; }
+#bank button[data-culprit="true"] { opacity: 1; border: 2px solid var(--garnet); padding-block: 5px 4px; background: #f8e9d6; }
+#bank button[data-culprit="true"] .seal-place { display: block; position: static; grid-column: 1/-1; margin-top: 2px; padding: 1px 5px; border-radius: 2px; color: #fff9e8; background: var(--garnet); font-weight: 550; }
+.evidence { padding: 16px 18px; border-top: 3px solid var(--green); }
+.docket-heading { gap: 9px; align-items: baseline; }
+.docket-heading h2, .verdict-heading h2 { font-size: 21px; }
+.docket-heading > span { color: var(--muted); font: italic 15px/1 var(--latin); }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; margin: 15px 0 12px; }
+.metrics > div { padding-left: 17px; border-left: 1px solid var(--line); }
+.metrics > div:first-child { padding-left: 0; border: 0; }
+.metrics span { display: block; color: #5d594b; font-size: 12px; }
+.metrics strong { display: block; margin-top: 4px; font: 400 30px/1.15 var(--latin); letter-spacing: -.05em; font-variant-numeric: lining-nums tabular-nums; }
+#remaining-count { color: var(--garnet); }
+.hypotheses { border-block: 1px solid var(--line); }
+.hypotheses summary { padding: 9px 0; color: #5b584a; font-size: 12px; }
+.hypotheses summary:hover { color: var(--garnet); }
+#hyp-list { font-size: 12px; line-height: 1.8; color: #5d594c; margin-bottom: 10px; overflow-wrap: anywhere; }
+.log { margin-top: 14px; }
+.log h3 { font: 600 15px/1.5 var(--serif); }
+#history { list-style: none; padding: 0; margin-top: 5px; }
+#history li { font-size: 12px; line-height: 1.65; padding-block: 8px; border-bottom: 1px dashed #cec5b0; overflow-wrap: anywhere; }
+#history li:last-child { border-bottom: 0; padding-bottom: 0; }
+.history-head { display: block; font-weight: 600; }
+.history-detail { display: block; color: #635f50; font-size: 11px; }
+.verdict { margin-top: 14px; padding: 15px 18px 17px; }
+.verdict-heading { gap: 8px; }
+.verdict-heading .icon { color: var(--garnet); width: 18px; height: 18px; }
+.guess-inputs { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin: 12px 0; }
+.guess-inputs label { font-size: 11px; color: #5d594a; }
+.guess-inputs select { display: block; width: 100%; min-height: 34px; margin-top: 4px; padding: 5px 22px 5px 8px; color: var(--ink); background-color: #fffcf3; border: 1px solid #c6bea8; border-radius: 2px; font-size: 12px; }
+.judge { width: 100%; justify-content: space-between; background: var(--green); color: #fffae9; border-color: var(--green); }
+.judge:hover:not(:disabled) { color: white; background: #3c4a3e; border-color: #3c4a3e; }
+#case-result { margin-top: 12px; color: var(--garnet); font-size: 13px; line-height: 1.7; }
+#case-result:empty { display: none; }
+#case-result[data-result="won"], #case-result[data-result="lost"] { padding: 9px 11px; border-left: 3px solid currentColor; font-weight: 600; }
+#case-result[data-result="won"] { color: #3f573e; background: #e7ebdc; }
+#case-result[data-result="lost"] { color: #843e31; background: #f2e2d2; }
+.case-actions { display: flex; gap: 7px; margin-top: 10px; }
+.case-actions:not(:has(> :not([hidden]))) { display: none; }
+.case-actions button { flex: 1; }
+#guide-dialog { width: min(460px, calc(100% - 36px)); max-height: calc(100dvh - 38px); padding: 0; background: var(--card); color: var(--ink); border: 1px solid #9b8c68; border-radius: 3px; box-shadow: 0 12px 70px #25281938; }
+#guide-dialog::backdrop { background: #222a235e; }
+.guide-content { padding: 21px 24px; }
+.guide-heading { padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+#guide-close { display: grid; place-items: center; width: 32px; height: 32px; padding: 5px; border: 1px solid var(--line); background: var(--card); border-radius: 2px; }
+.guide-content ol { padding-left: 19px; margin-top: 16px; }
+.guide-content li { padding-left: 4px; }
+.guide-content li + li { margin-top: 11px; }
+.guide-content li::marker { color: var(--red); font-family: var(--mono); }
+.guide-content li strong { font: 600 15px/1.6 var(--serif); }
+.guide-content li p { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+@media (max-width: 960px) {
+  .container { width: calc(100% - 38px); }
+  .workstation { grid-template-columns: minmax(0,1fr) 250px; gap: 14px; }
+  .evidence, .verdict { padding-inline: 14px; }
+  .intro { margin-block: 22px 18px; }
+  #bank { gap: 5px; }
+  .wall { --stage-side: 0px; }
+}
+@media (max-width: 760px) {
+  .container { width: calc(100% - 32px); }
+  .mast-inner { min-height: 55px; }
+  .chop { width: 29px; height: 29px; }
+  .brand { gap: 7px; }
+  .brand strong { font-size: 14px; }
+  .brand [lang] { font-size: 7px; }
+  .workstation { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  #mobile-progress { display: inline-block; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); color: #574f3a; font: 10px/1.4 var(--sans); white-space: nowrap; }
+  #mobile-progress:empty { display: none; }
+  .docket { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 12px; }
+  .verdict { margin: 0; }
+  .wall { --stage-height: clamp(200px,36vw,252px); }
+  .seal-art { width: 45px; }
+  .intro { margin-block: 20px 17px; }
+  .intro h1 { gap: 14px; }
+  .intro p { margin-top: 7px; font-size: 12px; }
+}
+@media (max-width: 520px) {
+  nav { gap: 4px; }
+  .mast-button { padding-inline: 6px; }
+  .mast-button.archive { padding-inline: 8px; }
+  .mast-button .icon { width: 14px; height: 14px; }
+  .intro { position: relative; display: block; }
+  .intro h1 { gap: 11px; }
+  .intro h1 span { font-size: 37px; }
+  .intro h1 i { font-size: 31px; }
+  .case-label { position: absolute; top: 11px; right: 0; padding: 2px 4px; font-size: 9px; letter-spacing: .02em; }
+  .intro p { max-width: 33em; }
+  .bench-heading { inset: 10px 12px auto; }
+  .bench-heading h2 { font-size: 16px; }
+  #scale-status { font-size: 10px; padding: 3px 6px; }
+  .wall { --stage-height: clamp(160px,42vw,206px); --stage-top: 17px; }
+  .pan-counts { padding-bottom: 7px; font-size: 10px; }
+  .pan-counts span { min-width: 53px; }
+  .scale-actions { padding: 8px 10px; gap: 6px; }
+  .arrange-actions { gap: 8px; }
+  .button { padding-inline: 9px; gap: 5px; }
+  #weigh { min-width: 83px; }
+  .clear { font-size: 11px; gap: 3px; }
+  .clear .icon { width: 12px; height: 12px; }
+  .seal-drawer { margin-top: 16px; }
+  .drawer-heading { gap: 7px; }
+  .drawer-heading h2 { font-size: 20px; }
+  #tool-list button { padding-inline: 6px; gap: 2px; }
+  .drawer-help { font-size: 11px; margin-block: 5px 8px; }
+  #bank { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+  .seal-art { width: clamp(34px,10.8vw,45px); }
+  #bank button { padding-block: 4px; }
+  .docket { display: block; }
+  .verdict { margin-top: 12px; }
+}
+@media (max-width: 355px) {
+  .container { width: calc(100% - 20px); }
+  .mast-button#guide-open span { position: absolute; inset: auto; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .mast-button#guide-open { min-width: 32px; }
+  .intro h1 span { font-size: 32px; }
+  .intro h1 i { font-size: 27px; }
+  .intro h1 { gap: 8px; }
+  .case-label { top: 7px; }
+  #weigh { min-width: 75px; }
+}
+
+</style>
+</head>
+<body>
+  <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="imprint" viewBox="0 0 40 40"><path d="M4 3h32l1 1v31l-2 2H4l-1-2V5Z" fill="none" stroke="currentColor" stroke-width="1.8"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M9 9h8v9H9zM9 22v8m0-4h7m0-4v9M23 9v9m0-5h7m0-4v10M22 23h9v8h-9z"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.8C9.4 5 6 4.5 3.2 5.8v12.7c3.4-1.1 6.3-.6 8.8 1.2 2.6-1.8 5.4-2.3 8.8-1.2V5.8C17.8 4.5 14.6 5 12 6.8Zm0 0v12.9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-balance" viewBox="0 0 24 24"><path d="M12 3v17m-5 1h10M3 6h18M5 7l-3 7h6Zm14 0-3 7h6Z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m3.5 20.5 11-11m-2.7.8 2.1 2.1M5 3v5M2.5 5.5h5M18 2v6M15 5h6M18 14v5m-2.5-2.5h5"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-.2 8.2M5 3.5V8H.8"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M18 4v7a3 3 0 0 1-3 3H5m5-5-5 5 5 5"/></symbol>
+    <symbol id="i-entry" viewBox="0 0 24 24"><path d="M12 20h8M4 19l4-1 11-11a2 2 0 0 0-3-3L5 15Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="container mast-inner">
+      <div class="brand"><svg aria-hidden="true" class="chop"><use href="#imprint"/></svg><div><strong>金石检定所</strong><span lang="en">BUREAU OF ASSAY</span></div></div>
+      <nav aria-label="案卷工具"><button class="mast-button" id="guide-open" type="button" aria-label="查阅指南" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>查阅指南</span></button><button id="download-log" class="mast-button archive" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>导出案卷</button></nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="intro">
+      <div><h1><span>异重印局</span><i lang="en">Oddmark</i></h1><p>十二枚铜印中，一枚偏重或偏轻。用三次称量，找出异印。</p></div>
+      <span id="case-label" class="case-label">案卷 01</span>
+    </div>
+    <div class="workstation">
+      <div class="work-column">
+        <section class="scale-panel" aria-labelledby="bench-title">
+          <div class="wall">
+            <div class="bench-heading"><h2 id="bench-title">验重台</h2><span id="scale-status" role="status">待称量</span></div>
+            <div id="scale-stage" role="img" aria-label="双盘天平，称量读数见上方"></div>
+            <div class="pan-counts"><span id="pan-left">左盘 0 枚</span><span id="pan-right">右盘 0 枚</span></div>
+            <span id="mobile-progress"></span>
+          </div>
+          <div class="scale-actions">
+            <div class="arrange-actions"><button type="button" class="button suggest" id="suggest"><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>推荐排布</button><button type="button" class="clear" id="clear-layout"><svg class="icon" aria-hidden="true"><use href="#i-clear"/></svg>清空双盘</button></div>
+            <button type="button" class="button primary" id="weigh"><svg class="icon" aria-hidden="true"><use href="#i-balance"/></svg>称量一次</button>
+          </div>
+          <p id="layout-note" role="status"></p>
+        </section>
+        <section class="seal-drawer" aria-labelledby="drawer-title">
+          <div class="drawer-heading"><h2 id="drawer-title">铜印匣</h2><div id="tool-list" role="group" aria-label="选择放置方式"><button type="button" data-tool="-1" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>放左盘</button><button type="button" data-tool="0" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-return"/></svg>放回</button><button type="button" data-tool="1" aria-pressed="false">放右盘<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+          <p class="drawer-help">先选择放置方式，再点选铜印。</p>
+          <div id="bank" role="group" aria-labelledby="drawer-title"></div>
+        </section>
+      </div>
+      <aside class="docket" aria-labelledby="docket-title">
+        <section class="evidence">
+          <div class="docket-heading"><h2 id="docket-title">检验记录</h2><span lang="en">Case notes</span></div>
+          <div class="metrics"><div><span>待查可能</span><strong id="remaining-count">24</strong></div><div><span>已用称量</span><strong id="attempts">0 / 3</strong></div></div>
+          <details class="hypotheses"><summary>查看候选假设</summary><div id="hyp-list"></div></details>
+          <div class="log"><h3>称量记录</h3><ol id="history" aria-live="polite"></ol></div>
+        </section>
+        <section class="verdict" aria-labelledby="verdict-title">
+          <div class="verdict-heading"><svg class="icon" aria-hidden="true"><use href="#i-entry"/></svg><h2 id="verdict-title">提交判定</h2></div>
+          <form id="verdict-form">
+            <div class="guess-inputs"><label>异印编号<select id="guess-seal" required></select></label><label>轻重<select id="guess-sign" required><option value="1">偏重</option><option value="-1">偏轻</option></select></label></div>
+            <button type="submit" class="button judge" id="submit-guess">封卷判定<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </form>
+          <div id="case-result" role="status"></div>
+          <div class="case-actions"><button id="retry-case" type="button" class="button" hidden>重审本案</button><button id="new-case" type="button" class="button primary" hidden>开启新案</button></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="guide-content"><div class="guide-heading"><h2 id="guide-title">查阅指南</h2><button type="button" id="guide-close" aria-label="关闭指南" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <ol>
+        <li><strong>辨认一枚异印</strong><p>十二枚铜印中只有一枚质量异常。每枚都可能偏重或偏轻，起初共有 24 种假设。</p></li>
+        <li><strong>布置双盘</strong><p>选择「放左盘」「放回」或「放右盘」，再点选铜印。左右两盘须放入相同数量的铜印，每盘至少一枚。</p></li>
+        <li><strong>观察称量结果</strong><p>点击「称量一次」。天平会显示左重、等重或右重，检验记录随即排除与观察矛盾的假设。每案最多可称三次。</p></li>
+        <li><strong>使用推荐排布</strong><p>连续采用推荐排布，三次内即可区分全部 24 种情况。自行更改或混用排布，可能需要在多个候选中判定。</p></li>
+        <li><strong>封卷</strong><p>选定异印编号和轻重并提交。你可提前判定，每案只接受一次答案。封卷后可查看真相、重审或开启新案。</p></li>
+      </ol>
+    </div>
+  </dialog>
+  <script>
+const OddModel = (() => {
+  // A column gives the three observations for a heavy die. Its negative
+  // gives those for a light die. All 24 signed columns are distinct.
+  const trialRows = [
+    [-1, -1, -1, -1,  1,  1,  1,  1,  0,  0,  0,  0],
+    [-1, -1,  0,  1, -1, -1,  0,  0,  0,  1,  1,  1],
+    [ 0,  1, -1,  0, -1,  1, -1,  0,  1, -1,  0,  1]
+  ];
+
+  function hypotheses() {
+    const all = [];
+    for (let seal = 1; seal <= 12; seal++) {
+      all.push({ seal, sign: 1 }, { seal, sign: -1 });
+    }
+    return all;
+  }
+
+  function validate(layout) {
+    if (!Array.isArray(layout) || layout.length !== 12) return '请为十二枚印章分别指定盘位。';
+    let left = 0;
+    let right = 0;
+    for (const side of layout) {
+      if (side === -1) left++;
+      else if (side === 1) right++;
+      else if (side !== 0) return '盘位须为左盘、右盘或印架。';
+    }
+    if (!left || !right) return '请在两侧秤盘各放至少一枚印章。';
+    if (left !== right) return '请让两侧印章数量相同，再称量。';
+    return '';
+  }
+
+  function outcome(layout, hypothesis) {
+    const side = layout[hypothesis.seal - 1];
+    return side === 0 ? 0 : side * hypothesis.sign;
+  }
+
+  function remaining(history) {
+    return hypotheses().filter(candidate =>
+      history.every(trial => outcome(trial.layout, candidate) === trial.outcome)
+    );
+  }
+
+  function used(row, history) {
+    return history.some(({ layout }) =>
+      row.every((side, i) => side === layout[i]) ||
+      row.every((side, i) => side === -layout[i])
+    );
+  }
+
+  function recommend(history) {
+    const candidates = remaining(history);
+    const choices = [];
+    for (const row of trialRows) {
+      if (used(row, history)) continue;
+      const counts = [0, 0, 0];
+      for (const candidate of candidates) counts[outcome(row, candidate) + 1]++;
+      // With equiprobable candidates, expected survivors equal the sum
+      // of squared bucket counts divided by the current candidate count.
+      choices.push({
+        row,
+        worst: Math.max(...counts),
+        squaredSum: counts.reduce((sum, count) => sum + count * count, 0),
+        level: counts[1]
+      });
+    }
+    choices.sort((a, b) => a.worst - b.worst || a.squaredSum - b.squaredSum || a.level - b.level);
+    return choices.length ? choices[0].row.slice() : null;
+  }
+
+  return { hypotheses, validate, outcome, remaining, recommend };
+})();
+
+const OddArt = (() => {
+  let instance = 0;
+  const names = ['松枝', '新月', '双峰', '银杏', '北斗', '水纹', '麦穗', '日轮', '云卷', '梅花', '飞燕', '方胜'];
+  const round = n => Math.round(n * 100) / 100;
+  const url = (prefix, key) => 'url(#' + prefix + '-' + key + ')';
+  const path = (d, fill, extra = '') => '<path d="' + d + '" fill="' + fill + '" ' + extra + '/>';
+  const circle = (x, y, r, fill, extra = '') => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" ' + extra + '/>';
+  const ellipse = (x, y, rx, ry, fill, extra = '') => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill + '" ' + extra + '/>';
+  const stroke = (d, ink, width, extra = '') => path(d, 'none', 'stroke="' + ink + '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round" ' + extra);
+  const group = (transform, content) => '<g transform="' + transform + '">' + content + '</g>';
+  const translate = (x, y) => 'translate(' + round(x) + ' ' + round(y) + ')';
+  const pad = value => String(value).padStart(2, '0');
+
+  function polar(radius, degrees) {
+    const a = degrees * Math.PI / 180;
+    return [round(radius * Math.sin(a)), round(-radius * Math.cos(a))];
+  }
+
+  function gradient(tag, id, attrs, colors) {
+    return '<' + tag + ' id="' + id + '" ' + attrs + '>' + colors.map(([offset, color]) => '<stop offset="' + offset + '" stop-color="' + color + '"/>').join('') + '</' + tag + '>';
+  }
+
+  function surface(seed, count) {
+    const paths = [[], []];
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < count; i++) {
+      paths[i % 2].push('M' + round(random() * 40) + ' ' + round(random() * 40) + 'l' + round(.15 + random() * 1.15) + ' ' + round((random() - .5) * .55));
+    }
+    return stroke(paths[0].join(''), '#4a381e', .43, 'opacity=".5"') + stroke(paths[1].join(''), '#fff2c7', .44, 'opacity=".7"');
+  }
+  const specks = surface(40237, 175);
+  function material(prefix) {
+    const linear = (key, coords, stops) => gradient('linearGradient', prefix + '-' + key, coords, stops);
+    const horizontal = 'x1="0" y1="0" x2="1" y2="0"';
+    const vertical = 'x1="0" y1="0" x2="0" y2="1"';
+    return linear('turned', horizontal, [[0,'#594931'],[.1,'#9f8050'],[.25,'#e5cea0'],[.4,'#c8a56b'],[.64,'#aa8750'],[.83,'#846538'],[1,'#524732']]) +
+      linear('satin', 'x1=".12" y1="0" x2=".79" y2="1"', [[0,'#e6d0a0'],[.29,'#c6a26a'],[.66,'#a6834f'],[1,'#776240']]) +
+      linear('edge', vertical, [[0,'#f2dfad'],[.16,'#dec28c'],[.39,'#a38652'],[.72,'#866d42'],[1,'#554a34']]) +
+      linear('iron', vertical, [[0,'#6b6b5e'],[.26,'#494b41'],[.61,'#363a33'],[1,'#242922']]) +
+      linear('black', horizontal, [[0,'#292d28'],[.23,'#67685c'],[.42,'#44483e'],[.8,'#30342c'],[1,'#262a24']]) +
+      gradient('radialGradient', prefix + '-face', 'cx=".3" cy=".2" r=".9"', [[0,'#efdcaa'],[.37,'#dfc48d'],[.73,'#c3a06a'],[1,'#a78754']]) +
+      '<pattern id="' + prefix + '-grain" patternUnits="userSpaceOnUse" width="40" height="40">' + specks + '</pattern>';
+  }
+
+  const engrave = (d, width = 1.9) => stroke(d, 'currentColor', width);
+  const solid = d => path(d, 'currentColor');
+  const point = (x, y, r) => circle(x, y, r, 'currentColor');
+
+  function motif(id) {
+    switch (id) {
+      case 1:
+        return engrave('M-11 17Q-4 7 2 1t10-17M-4 6q-10 0-15-3M1 1q6 1 14-4M5-6q-7-3-12-11',2.5) +
+          engrave('M-12 6l-6 6m5-6-8 2m11-3-8-4m8 4-4-9m8 9-3-10M5 0l12 2m-9-3 10-2m-10 1 7-8m-4 6 2-8M4-6l-10-3m8 1-10-8m9 6-3-10M8-10l-1-9m3 7 5-8m-6 9 9-4',1.35);
+      case 2:
+        return solid('M7-17C-2-15-9-7-8 2c1 10 9 16 19 15C5 22-6 19-12 13c-8-8-8-19 0-26 5-5 12-6 19-4Z') + solid('M10-12l1.8 5.3L17-5l-5.2 1.6L10 2 8.3-3.4 3-5l5.3-1.7Z') + point(16,6,1.1);
+      case 3:
+        return engrave('M-20 12l12-23L2 5l6-18 13 25M-16 12l8-14 5 8M-10-7l2 4 2-2M4-1l4-6 4 7M-17 15q10-3 18-2t16 0',2.05) + point(-15,-12,2.45);
+      case 4:
+        return solid('M-1 9C-8 8-16 5-20-1q2-8 8-13 3-3 7-3l3 5 2-6c8-2 16 4 20 14-4 5-12 10-19 13 0 4 1 7 4 11l-2 1Q-1 16-1 9Z') +
+          '<g fill="none" stroke="#d7b679" opacity=".91" stroke-width="1.05" stroke-linecap="round"><path d="M0 8Q-7 0-14-6M0 7Q-5-2-9-11M0 7q-2-11-3-18M0 7q4-11 8-17M0 7q7-7 13-11"/></g>';
+      case 5: {
+        const stars = [[-17,9],[-9,4],[-4,-5],[4,-4],[8,4],[17,1],[14,-8]];
+        return engrave('M-17 9l8-5 5-9 8 1 4 8 9-3-3-9-10 4',1.3) + stars.map(([x,y],i) => i === 0 || i === 5 ? group(translate(x,y), solid('M0-3.9l1.2 2.6L4 0 1.2 1.1 0 4l-1.2-2.9L-4 0l2.8-1.3Z')) : point(x,y,2)).join('');
+      }
+      case 6:
+        return engrave('M-19 0Q-12-1-7-9q4-6 10-5 2 1 2 3-6-2-8 4-1 4 3 6 5 3 9-2 3-4 7-4M-19 7q7 0 12-4 5-4 10 0t11 0l5-3M-17 13q5 1 10-2t10 0q5 3 12-1',2.15);
+      case 7: {
+        const grain = solid('M0 0Q-8 0-10-8q8-1 10 8Z');
+        let ears = '';
+        for (let i=0;i<4;i++) {
+          ears += group(translate(-1+i,10-i*5), grain) + group(translate(-1+i,7-i*5)+' scale(-1 1)', grain);
+        }
+        return engrave('M-4 19Q0 5 4-12M4-12l3-7',1.7) + ears + solid('M3-9q-3-6 0-12 4 6 0 12Z');
+      }
+      case 8: {
+        let rays = '';
+        for (let i=0;i<12;i++) rays += group('rotate('+i*30+')', i%2 ? engrave('M0-12.5v-4',1.7) : solid('M-1.25-12.3 0-20l1.25 7.7Z'));
+        return rays + circle(0,0,9,'none','stroke="currentColor" stroke-width="2.1"') + circle(0,0,5.8,'none','stroke="currentColor" stroke-width=".85"') + point(0,0,1.45);
+      }
+      case 9:
+        return engrave('M-19 8q9 3 17 1l13-3q5-2 7-7 1-4-3-6-4-2-7 1Q8-16 0-16q-7 0-9 7-6-2-9 2t0 8q3 3 7 1 4-2 3-5-1-3-4-2M-2-9q0-3 3-3 4 0 4 4M-9 14q5 2 11 0t11-2',2.1);
+      case 10: {
+        const petal = solid('M0-2.1q-7-3.3-6.6-9.1.2-7.7 5.3-7.1l1.5 1.8 1.8-1.7q5.3-.5 4.9 6.9Q6.4-5.7 0-2.1Z');
+        return [0,72,144,216,288].map(a=>group('rotate('+a+')',petal)).join('') + point(0,0,2.25);
+      }
+      case 11:
+        return solid('M-20-11C-10-10-2-7 4-1q4-3 7-2l3-4 1 4 5 1-5 2q-4 7-11 8-2 5-2 12l-4-9-9 7 5-10C-11 2-16-3-20-11Z') +
+          solid('M-2-1Q-6-10-3-20 3-13 7-5L4 1Z');
+      default:
+        return engrave('M-20 0l12-12L4 0-8 12Zm16 0L8-12 20 0 8 12Z',2.4) +
+          engrave('M-14 0l6-6 6 6-6 6Zm16 0 6-6 6 6-6 6Z',.95) + point(0,16,1.4) + point(0,-16,1.4);
+    }
+  }
+
+  function seal(id) {
+    id = Math.trunc(Number(id));
+    if (id < 1 || id > 12 || !Number.isFinite(id)) return '';
+    const p = 'om-seal-' + ++instance;
+    const face = url(p,'face');
+    let knurl = '';
+    for (let i=-85; i<=85; i+=5) {
+      const x = round(40 + Math.sin(i*Math.PI/180)*31.6);
+      const y = round(37 + Math.cos(i*Math.PI/180)*31.6);
+      knurl += 'M'+x+' '+y+'l-.4 2.2';
+    }
+    const ring = (r,color,width,extra='') => circle(40,37,r,'none','stroke="'+color+'" stroke-width="'+width+'" '+extra);
+    const drawing = ellipse(41,71,26,3.4,'#776648','opacity=".17"') +
+      circle(40,39.7,32.3,url(p,'turned'),'stroke="#7d6848" stroke-width=".78"') +
+      stroke(knurl,'#5b4a33',.65,'opacity=".78"') +
+      circle(40,37,31.9,face,'stroke="#957a4b" stroke-width=".8"') +
+      circle(40,37,31.4,url(p,'grain'),'opacity=".77"') +
+      ring(30.4,'#f3dfad',.84) + ring(29.25,'#977c4f',.95) + ring(27.7,'#cfaf78',.75) +
+      ring(26.8,'#786745',.9,'stroke-dasharray=".6 2.05" stroke-linecap="round"') +
+      ring(25.25,'#edcd92',.66) + ring(24.6,'#aa8a58',.63) +
+      '<use href="#'+p+'-emblem" transform="translate(40.1 37.9)" color="#f0d59c"/><use href="#'+p+'-emblem" transform="translate(40 37)" color="#3b3b31"/>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="'+pad(id)+' '+names[id-1]+'印面"><defs>'+material(p)+'<g id="'+p+'-emblem">'+motif(id)+'</g></defs>'+drawing+'</svg>';
+  }
+
+  function dial(p) {
+    const ivory = gradient('linearGradient',p+'-ivory','x2=".5" y2="1"',[[0,'#f2eadd'],[.55,'#ded8bd'],[1,'#baa881']]);
+    const trim = url(p,'edge');
+    let ticks = '';
+    for (let a=-24;a<=24;a+=3) {
+      const outer = polar(66,a);
+      const inner = polar(a%12===0 ? 57 : 61.5,a);
+      ticks += stroke('M'+outer+'L'+inner,a===0?'#964534':'#565449',a%12===0?1.25:.75);
+    }
+    return '<defs>'+ivory+'</defs>' +
+      path('M-5 7L-10-43-3-50h6l7 7L5 7Z',url(p,'turned'),'stroke="#7b6847" stroke-width=".9"') +
+      path('M-34-59Q0-78 34-59L27-45Q0-59-27-45Z',trim,'stroke="#816a48" stroke-width="1"') +
+      path('M-31.4-58.9Q0-75.5 31.4-58.9l-5.5 11.2Q0-61-25.8-47.7Z',url(p,'ivory')) +
+      stroke('M-29-58.6Q0-73.9 29-58.6','#79725d',.7) + ticks;
+  }
+
+  function stand(p) {
+    const brass = url(p,'turned'), metal = url(p,'black');
+    const rim = (d, fill) => path(d,fill,'stroke="#575241" stroke-width=".85" stroke-linejoin="round"');
+    const foot = group('translate(0 0)',
+      ellipse(0,274.1,15.4,3.4,'#373a32') +
+      rim('M-10 256h20l1.8 13.5q-1 3.3-11.8 3.5t-11.8-3.5Z',brass) +
+      path('M-10.8 267.4q11.1 2.9 21.7 0v2.2q-10.8 3.8-21.7 0Z','#796944') +
+      stroke('M-10.6 265.6q10.6 2.7 21.2 0','#e3c58b',.9));
+    let flutes='';
+    for (const x of [-7.1,-3.2,.8,5.3,8]) flutes += stroke('M'+x+' 157l'+round(x*.21)+' 49','#6b624b',.72,'opacity=".62"')+stroke('M'+round(x+1)+' 157l'+round(x*.2)+' 48','#e6c98e',.55,'opacity=".68"');
+    return group('translate(360 0)',
+      group('translate(-111 0)',foot)+group('translate(111 0)',foot) +
+      rim('M-132 244.5q5-8 15-9h234q10 1 15 9l-5 10q-129 6-254 0Z',url(p,'iron')) +
+      rim('M-131 246.1q131 5.3 262 0l-1.6 9q-1 3.7-7.5 4.5-121 5.1-246 0-5.7-.5-6.1-4.4Z',url(p,'black')) +
+      stroke('M-126 251q125 5 252 0','#8f8d77',.88) +
+      stroke('M-123 259q126 4.3 246 0','#756848',1.36) +
+      path('M-116 237q116 3 232 0l7 4q-120 5-247 0Z','#55594a') +
+      ellipse(0,239.1,54.5,6.3,'#292d27','opacity=".76"') +
+      rim('M-46 230q0-3 5-4h82q7 0 7 4v6q-1 5-48 5t-46-5Z',brass) +
+      ellipse(1,229.2,45.6,5.4,'#cab383','stroke="#85734f" stroke-width=".8"') +
+      rim('M-36 224q14-3 18-9l3-6h30l3 6q3 5 18 9l2.3 3.2q-37 8.3-76.5 0Z',brass) +
+      rim('M-15 213.3l3.9-9.8L-8.7 148H8.7l2.9 55.5 4.1 9.8q-16.1 4.2-30.7 0Z',brass) + flutes +
+      rim('M-15.5 146q.1-2 4-3.4c-1.5-7.7-13.7-10.1-13.7-18 0-6.8 10.1-11.5 11-18.6h28.4c.8 7.5 10.5 11.4 10.5 18.6 0 7.6-12.3 10.3-13.6 18.1q4.7 1 4 3.3v3q-16.2 4.6-30.6 0Z',brass) +
+      rim('M-14 105.8l4.6-12V80l-6.2-13.2 5.3-2.8L0 80l10.2-15.8 5.4 3L9.4 80v13.7l4.7 12.1q-14.7 4-28.1 0Z',metal) +
+      stroke('M-22 123q8.5 4.5 18.5 4.6','#efd79d',.9) +
+      stroke('M-13 143.3q12.8 3.2 26.1-.1M-15 210q14.7 3.5 29.4 0M-35.8 225.2q26.5 5.5 62.7 1.2','#f2d497',.9) +
+      path('M-20 248.4q20-1.7 40 0v7.1q-20 1.9-40 0Z','#a28c62','stroke="#292e27" stroke-width=".6"') +
+      path('M-12.4 250.2q10.8-1 24.8 0v3.4q-11.7 1.1-24.8 0Z','#acb194','stroke="#716e56" stroke-width=".45"')+
+      ellipse(0,251.9,2.9,1.45,'#e6dfb3','stroke="#7c8067" stroke-width=".5"') + stroke('M-4.9 250v3.6m9.8-3.6v3.6','#707660',.68) +
+      circle(-16.4,252,1,'#575443')+circle(16.4,252,1,'#575443'));
+  }
+
+  function arm(p,angle) {
+    const open = 'M-219-2q.3-3 6.7-4.3l46.7-.6C-116.3-7.4-67.1-18.5-22.8-21q4.4-5.3 12.7-5.8h20q8.2.5 13.3 5.8C72-18.4 117-7.1 166-6.9l46.7.6q6.1 1 6.6 4.3l-2.1 5.2-51.8 1.5C113 5 58 9.5 20 14q-7.8 4.8-20 4.8T-20 14C-57.6 9.5-113 5-165.4 4.7l-51.6-1.5Z' +
+      'M-157-1.8Q-91-4.9-35.5-15q5.7-.7 4.6 3.5l-3.6 9.3q-1.2 3.1-5.4 3.4-53.4-3.1-117.1-3Z' +
+      'M157-1.8Q91-4.9 35.5-15q-5.7-.7-4.6 3.5l3.6 9.3q1.2 3.1 5.4 3.4 53.4-3.1 117.1-3Z';
+    const finial = group('translate(0 0)',path('M-6.5-4.1h13v8.2h-13Z',url(p,'edge')) + ellipse(-6.3,0,2.1,4.5,'#8f764e') + ellipse(6.3,0,1.8,4.3,'#b49a6a') + stroke('M-4-3v6m2-6v6m2-6v6m2-6v6m2-6v6','#675b41',.65));
+    return group('translate(360 80) rotate('+angle+')',
+      path('M-3.2 0Q-1.2-32-.8-63L0-68l1 5q-.1 31 2.3 63Z','#42463b','stroke="#5b5541" stroke-width=".65"') +
+      path(open,url(p,'satin'),'fill-rule="evenodd" stroke="#736342" stroke-width="1.15" stroke-linejoin="round"') +
+      path(open,url(p,'grain'),'fill-rule="evenodd" opacity=".48"') +
+      stroke('M-201-4.5Q-99-4.7-24-19.4M24-19.4Q101-4.7 202-4.5','#ecdaac',1.08) +
+      stroke('M-179 2q66-.8 132 4M179 2Q113 1.4 47 6','#8b7855',1) +
+      group('translate(-219 0)',finial) + group('translate(219 0)',finial) +
+      circle(-24,-4,2.1,'#705e40','stroke="#d6b882" stroke-width=".72"')+circle(24,-4,2.1,'#705e40','stroke="#d6b882" stroke-width=".72"') +
+      path('M-18 2q18 12 36 0l-3 10q-15 8-30 0Z',url(p,'iron'),'stroke="#6e644b" stroke-width=".72"') +
+      circle(0,0,12.3,url(p,'edge'),'stroke="#6e634a" stroke-width="1.2"')+
+      circle(0,0,8.6,url(p,'iron'),'stroke="#dec494" stroke-width=".72"')+
+      circle(0,0,4.8,url(p,'face'),'stroke="#786848" stroke-width=".72"')+
+      stroke('M-2.1 1.1L2.1-1.1','#746344',.85));
+  }
+
+  function die(p,id,x,y) {
+    return group(translate(x,y),
+      path('M-11-12.8q.7-3 11-3.3t11 3.3v10.7Q10.5.7 0 1.1t-11-3.2Z',url(p,'turned'),'stroke="#65553c" stroke-width=".65"') +
+      ellipse(0,-13.1,10.9,3.2,url(p,'face'),'stroke="#a1895e" stroke-width=".64"') +
+      ellipse(0,-13.1,8.1,1.8,'none','stroke="#a58c60" stroke-width=".5"')+
+      stroke('M-9.6-2.3q9.2 2.5 19.2 0','#e2c694',.6) +
+      '<text x="0" y="-3.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="700" fill="#39392b">'+pad(id)+'</text>');
+  }
+
+  function tray(p,x,top,items) {
+    const bottom = 120;
+    const g = [];
+    g.push(ellipse(0,7,3.7,7.4,'none','stroke="#665f4a" stroke-width="2.1"'),
+      stroke('M-.7 1q-2.7 2.4-2.7 5.9','#e6c998',.74),
+      stroke('M0 14l3 99','#888472',1.05),stroke('M.8 14l3.1 98','#d1c19b',.72),
+      path('M-86 120c18.5 0 36.6-6.4 84.5-7 49-.5 70.8 5.3 87.5 7q-7.1 14.8-29.1 20.5-55.8 13.9-112.6.8-21.6-6.7-30.3-21.3Z',url(p,'edge'),'stroke="#776447" stroke-width=".9"'),
+      ellipse(0,bottom,85.8,8.2,url(p,'satin'),'stroke="#8b7856" stroke-width=".85"'),
+      ellipse(0,119.3,78,5.7,'none','stroke="#d9be85" stroke-width=".72"'),
+      stroke('M-64.6 120.5q52.1-7 119.8-2.5','#ad9462',.55));
+    const rows = Math.ceil(items.length/4);
+    const columns = rows ? Math.ceil(items.length/rows) : 0;
+    let placed = 0;
+    for (let row=0;row<rows;row++) {
+      const count = Math.min(columns,items.length-placed);
+      for (let i=0;i<count;i++) {
+        g.push(die(p,items[placed++],(i-(count-1)/2)*27 + ((rows>1 && row%2===0)?-3:0), 122 - (rows-1-row)*11.5));
+      }
+    }
+    // The forward lip hides the bottom edge of the front row of metal dies.
+    g.push(path('M-85 120.6q86 16.3 169.8-.2-9.8 12.7-28 17.5-56 14.5-113.3 1.5-20.5-5.9-28.5-18.8Z',url(p,'satin'),'stroke="#85704b" stroke-width=".68"'),
+      stroke('M-83.1 121q83.2 15.1 166.1-.2','#e8d39e',1.12),
+      stroke('M-62.3 137.2q54.4 14.3 112.5 3','#92794e',.75));
+    for (const side of [-1,1]) {
+      const ex = side*84;
+      const wire = 'M'+side*1.4+' 13.7L'+ex+' 118.8';
+      g.push(stroke(wire,'#514f41',1.85),stroke('M'+side*1.1+' 14.1L'+(ex+.46)+' 118.8','#c4b18a',.69),
+        ellipse(ex,119.7,2.1,2.8,'none','stroke="#776648" stroke-width="1.05"'));
+    }
+    return group(translate(x,top),g.join(''));
+  }
+
+  function scale(layout,outcome) {
+    const p = 'om-scale-' + ++instance;
+    const left = [], right = [];
+    for (let i=0;i<12;i++) {
+      if (layout[i] === -1) left.push(i+1);
+      if (layout[i] === 1) right.push(i+1);
+    }
+    const tilt = outcome === -1 ? -6.7 : outcome === 1 ? 6.7 : 0;
+    const angle = tilt * Math.PI / 180;
+    const reach = 213;
+    const dx = Math.cos(angle)*reach, dy = Math.sin(angle)*reach;
+    const ground = gradient('radialGradient',p+'-ground','cx=".36" cy=".13" r=".95"',[[0,'#f5f1e7'],[.57,'#ede8dc'],[1,'#e5dece']]);
+    const shadow = '<filter id="'+p+'-soft" x="-.4" y="-1" width="1.8" height="3"><feGaussianBlur stdDeviation="3.4"/></filter>';
+    const label = outcome === -1 ? '左盘较重' : outcome === 1 ? '右盘较重' : outcome === 0 ? '两盘相平' : '等待称量';
+    // The workstation supplies a continuous paper wall across its heading,
+    // artwork and pan counts. An independently embedded SVG carries its own.
+    const paper = '<style>#scale-stage .oddmark-ground{display:none}</style><g class="oddmark-ground"><rect width="720" height="300" fill="'+url(p,'ground')+'"/><rect width="720" height="300" fill="'+url(p,'grain')+'" opacity=".15"/></g>';
+    const body = paper +
+      ellipse(366,278,151,5.2,'#625843','opacity=".19" filter="'+url(p,'soft')+'"') +
+      ellipse(364,277,120,2.2,'#70644e','opacity=".19" filter="'+url(p,'soft')+'"') +
+      stand(p) + group('translate(360 80)',dial(p)) +
+      tray(p,360-dx,80-dy,left) + tray(p,360+dx,80+dy,right) + arm(p,tilt);
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="等臂天平，'+label+'"><defs>'+material(p)+ground+shadow+'</defs>'+body+'</svg>';
+  }
+
+  return {seal, scale};
+})();
+
+(() => {
+  "use strict";
+
+  const el = id => document.getElementById(id);
+  const names = ["松枝", "新月", "双峰", "银杏", "北斗", "水纹", "麦穗", "日轮", "云卷", "梅花", "飞燕", "方胜"];
+  const digits = value => String(value).padStart(2, "0");
+  const signName = value => value === 1 ? "偏重" : "偏轻";
+  const outcomeName = value => ["左盘下沉", "两盘等重", "右盘下沉"][value + 1];
+  const sideKeys = ["left", "shelf", "right"];
+  const sideNames = ["左盘", "在架", "右盘"];
+  let serial = 1;
+  let truth = {seal: 7, sign: -1};
+  let history = [];
+  let layout = Array(12).fill(0);
+  let tool = -1;
+  let guess = null;
+  let recordedLength = -1;
+  let drawnPose = "";
+
+  function sideList(row, side) {
+    return row.flatMap((value, index) => value === side ? [digits(index + 1)] : []);
+  }
+  function sameComparison(a, b) {
+    return a.every((value, i) => value === b[i]) || a.every((value, i) => value === -b[i]);
+  }
+  function comparisonProblem() {
+    if (history.length >= 3) return "三次称量已用完，请根据记录提交鉴定。";
+    const problem = OddModel.validate(layout);
+    if (problem) return problem;
+    if (history.some(row => sameComparison(row.layout, layout))) return "这两组已经比过。可重新分盘，或提交鉴定。";
+    return "";
+  }
+
+  const bank = el("bank");
+  names.forEach((name, index) => {
+    const id = index + 1;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.seal = id;
+    button.className = "seal-button";
+    button.innerHTML = '<span class="seal-art" aria-hidden="true">' + OddArt.seal(id) +
+      '</span><span class="seal-id">' + digits(id) + '</span><span class="seal-name">' + name +
+      '</span><span class="seal-place"></span>';
+    bank.append(button);
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = digits(id) + " · " + name;
+    el("guess-seal").append(option);
+  });
+  el("guess-seal").value = "1";
+
+  function drawHistory() {
+    const list = el("history");
+    list.replaceChildren();
+    if (!history.length) {
+      const item = document.createElement("li");
+      item.className = "history-empty";
+      item.textContent = "第一次称量后，分盘和读数会记在这里。";
+      list.append(item);
+      return;
+    }
+    history.forEach((row, i) => {
+      const item = document.createElement("li");
+      const head = document.createElement("div");
+      head.className = "history-head";
+      head.textContent = "第 " + (i + 1) + " 称 · " + outcomeName(row.outcome) + " · 剩 " +
+        OddModel.remaining(history.slice(0, i + 1)).length + " 种";
+      const details = document.createElement("div");
+      details.className = "history-detail";
+      details.textContent = "左 " + sideList(row.layout, -1).join(" ") + "　/　右 " + sideList(row.layout, 1).join(" ");
+      item.append(head, details);
+      list.append(item);
+    });
+  }
+
+  function render() {
+    const candidates = OddModel.remaining(history);
+    const closed = guess !== null;
+    const locked = closed || history.length === 3;
+    const sameRow = history.find(row => row.layout.every((value, i) => value === layout[i]));
+    const reverseRow = sameRow ? null : history.find(row => row.layout.every((value, i) => value === -layout[i]));
+    const measured = sameRow ? sameRow.outcome : reverseRow ? -reverseRow.outcome : null;
+    const pose = layout.join(",") + "|" + measured;
+    if (pose !== drawnPose) {
+      el("scale-stage").innerHTML = OddArt.scale(layout, measured);
+      drawnPose = pose;
+    }
+    el("scale-stage").setAttribute("aria-label", measured === null ? "天平待称量" : "天平显示" + outcomeName(measured));
+    el("scale-status").textContent = measured === null ? "待称量" : outcomeName(measured);
+    el("scale-status").dataset.outcome = measured === null ? "ready" : ["left", "level", "right"][measured+1];
+    el("pan-left").textContent = "左盘 " + sideList(layout, -1).length + " 枚";
+    el("pan-right").textContent = "右盘 " + sideList(layout, 1).length + " 枚";
+    for (const button of bank.children) {
+      const id = Number(button.dataset.seal);
+      const slot = layout[id - 1] + 1;
+      button.disabled = locked;
+      button.dataset.place = sideKeys[slot];
+      const possible = candidates.some(h => h.seal === id);
+      button.dataset.suspect = String(possible);
+      const culprit = closed && id === truth.seal;
+      button.dataset.culprit = String(culprit);
+      button.querySelector(".seal-place").textContent = culprit ? "异印 · " + signName(truth.sign) : sideNames[slot];
+      button.setAttribute("aria-label", digits(id) + " " + names[id-1] + "，" + sideNames[slot] +
+        (culprit ? "，异印，" + signName(truth.sign) : closed ? "，正常" : possible ? "，待鉴定" : "，已排除"));
+    }
+    for (const b of el("tool-list").querySelectorAll("button")) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.tool) === tool));
+      b.disabled = locked;
+    }
+    const problem = comparisonProblem();
+    const note = el("layout-note");
+    const empty = layout.every(value => value === 0);
+    note.dataset.warning = String(!closed && !locked && !empty && measured === null && Boolean(problem));
+    if (closed) note.textContent = "本案已归档。";
+    else if (candidates.length === 1) note.textContent = "线索只剩一种解释，可以封卷判定。";
+    else if (locked) note.textContent = problem;
+    else if (measured !== null) note.textContent = "这组读数已记录。调整铜印后可再称。";
+    else if (empty) note.textContent = "从推荐排布开始，或在下方铜印匣自行分盘。";
+    else note.textContent = problem || "两盘枚数相同，可以称量。";
+    el("weigh").disabled = locked || Boolean(problem);
+    el("suggest").disabled = locked || candidates.length < 2;
+    el("clear-layout").disabled = locked || layout.every(value => value === 0);
+    el("case-label").textContent = "案卷 " + digits(serial);
+    el("remaining-count").textContent = candidates.length;
+    el("attempts").textContent = history.length + " / 3";
+    el("mobile-progress").textContent = "余 " + candidates.length + " 种 · 已称 " + history.length + "/3";
+    el("hyp-list").replaceChildren();
+    for (const sign of [1, -1]) {
+      const line = document.createElement("p");
+      line.textContent = "可能" + signName(sign) + "　" +
+        (candidates.filter(h => h.sign === sign).map(h => digits(h.seal)).join("、") || "无");
+      el("hyp-list").append(line);
+    }
+    if (recordedLength !== history.length) {
+      drawHistory();
+      recordedLength = history.length;
+    }
+    el("guess-seal").disabled = closed;
+    el("guess-sign").disabled = closed;
+    el("submit-guess").disabled = closed;
+    el("download-log").disabled = !closed && !history.length;
+    el("retry-case").hidden = !closed;
+    el("new-case").hidden = !closed;
+    const verdict = el("case-result");
+    const won = closed && guess.seal === truth.seal && guess.sign === truth.sign;
+    verdict.dataset.result = closed ? (won ? "won" : "lost") : "open";
+    verdict.textContent = closed ? (won ? "鉴定正确" : "鉴定有误") + "。异重印为 " + digits(truth.seal) + " 号" +
+      names[truth.seal-1] + "，" + signName(truth.sign) + "。" : "";
+  }
+
+  el("tool-list").addEventListener("click", event => {
+    const button = event.target.closest("[data-tool]");
+    if (!button || button.disabled) return;
+    tool = Number(button.dataset.tool);
+    render();
+  });
+  bank.addEventListener("click", event => {
+    const button = event.target.closest("[data-seal]");
+    if (!button || button.disabled) return;
+    layout[Number(button.dataset.seal)-1] = tool;
+    render();
+  });
+  el("suggest").addEventListener("click", () => {
+    layout = OddModel.recommend(history);
+    render();
+  });
+  el("clear-layout").addEventListener("click", () => {
+    layout = Array(12).fill(0);
+    render();
+  });
+  el("weigh").addEventListener("click", () => {
+    if (guess || comparisonProblem()) return;
+    history.push({layout: [...layout], outcome: OddModel.outcome(layout, truth)});
+    render();
+  });
+  el("verdict-form").addEventListener("submit", event => {
+    event.preventDefault();
+    if (guess) return;
+    guess = {seal: Number(el("guess-seal").value), sign: Number(el("guess-sign").value)};
+    render();
+    el("case-result").setAttribute("tabindex", "-1");
+    el("case-result").focus({preventScroll: true});
+  });
+  function resetCase() {
+    layout = Array(12).fill(0);
+    history = [];
+    guess = null;
+    tool = -1;
+    el("guess-seal").value = "1";
+    el("guess-sign").value = "1";
+    render();
+    el("suggest").focus();
+  }
+  el("retry-case").addEventListener("click", resetCase);
+  el("new-case").addEventListener("click", () => {
+    const all = OddModel.hypotheses();
+    truth = all[Math.floor(Math.random() * all.length)];
+    serial += 1;
+    resetCase();
+  });
+  el("guide-open").addEventListener("click", () => el("guide-dialog").showModal());
+  el("guide-close").addEventListener("click", () => el("guide-dialog").close());
+  el("download-log").addEventListener("click", () => {
+    const lines = ["异重印局 · Oddmark", "案卷 " + digits(serial), ""];
+    history.forEach((row, i) => {
+      lines.push("第 " + (i+1) + " 称", "左盘　" + sideList(row.layout, -1).join(" "),
+        "右盘　" + sideList(row.layout, 1).join(" "), "结果　" + outcomeName(row.outcome),
+        "剩余解释　" + OddModel.remaining(history.slice(0,i+1)).length + " 种", "");
+    });
+    if (guess) lines.push("提交鉴定　" + digits(guess.seal) + " " + names[guess.seal-1] + " " + signName(guess.sign),
+      el("case-result").textContent);
+    else lines.push("鉴定进行中。当前可能解释：", ...OddModel.remaining(history).map(h => digits(h.seal) + " " + signName(h.sign)));
+    const file = new Blob(["\uFEFF" + lines.join("\r\n") + "\r\n"], {type:"text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "oddmark-case-" + digits(serial) + ".txt";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>

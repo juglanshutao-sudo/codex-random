@@ -1,6 +1,8 @@
 # codex-random
 Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏、一个实用工具，也可以是一次交互实验。
 
+[异重印局 · Oddmark](oddmark-inquest/) — 自行分配两只秤盘，用三次称量从十二枚铜印中辨出唯一的异印及其轻重，并导出推理案卷。下载项目内的 `index.html` 即可体验。
+
 [潮间检索簿 · Intertidal Key](tidepool-key/) — 观察六幅潮池版画，用可见特征鉴定标本；替换特征后，重新生成并打印二歧检索表。下载项目内的 `index.html` 即可体验。
 
 [透物室 · Section Room](section-room/) — 采集不同角度的投影，重建鹦鹉螺、玛瑙或莲蓬的切面。下载项目内的 `index.html` 即可离线体验。
