@@ -10,9 +10,11 @@ from zipfile import BadZipFile
 
 from score import F, ScoreError, load, number, parse, seconds, unfold
 from windows import SilenceIndex
+from review import compare, fingerprint, note_limits
 
 
-def timeline(measures, order, mapped):
+def timeline(measures, order, mapped, explain):
+    sources = []
     notes = []
     edges = []
     now = F(0)
@@ -21,9 +23,13 @@ def timeline(measures, order, mapped):
             edges.append((visit,order[visit-1],index,now))
         length, busy = mapped[index]
         notes.extend((a+now,b+now) for a,b in busy)
+        if explain:
+            for (a,b),anchor in zip(busy,measures[index].anchors,strict=True):
+                sources.append((a+now,b+now,dict(anchor,visit=visit+1)))
         now += length
     silence = SilenceIndex(notes,now)
-    return [(visit,src,dst,now,*silence.around(now)) for visit,src,dst,now in edges]
+    edges = [(visit,src,dst,now,*silence.around(now)) for visit,src,dst,now in edges]
+    return edges, note_limits(sources,edges) if explain else {}
 
 
 def display(value):
@@ -86,10 +92,10 @@ def suggestions(measures, edges, breaks, side, minimum, original):
     return sorted(repairs,key=lambda r:(r['flags_after'],r['page']))
 
 
-def report(path, part=None, bpm=None, minimum=F(4), side='right'):
-    measures,warnings,part_id = parse(load(path),part,bpm)
+def report(root, part=None, bpm=None, minimum=F(4), side='right', explain=False):
+    measures,warnings,part_id = parse(root,part,bpm)
     order = unfold(measures)
-    edges = timeline(measures,order,seconds(measures,bpm))
+    edges, limits = timeline(measures,order,seconds(measures,bpm),explain)
     breaks = [i for i,m in enumerate(measures) if i and m.page]
     base = dict(part=part_id,written_measures=len(measures),performed_measures=len(order),
                 first_side=side,minimum_seconds=display(minimum),tempo='override' if bpm else 'score',
@@ -102,7 +108,18 @@ def report(path, part=None, bpm=None, minimum=F(4), side='right'):
     else:
         base['boundaries'] = boundaries(measures,edges,minimum)
         warnings.append('No explicit inter-measure page breaks. Confirm pagination in the printed part.')
+    if explain:
+        for row in base.get('boundaries',base['turns']):
+            row['limits'] = limits[row['visit']]
     return base
+
+
+def print_limits(row):
+    if 'limits' in row:
+        for side, anchors in row['limits'].items():
+            names = [f"m.{a['measure']} visit {a['visit']} staff {a['staff']} voice {a['voice']} {a['pitch']}"
+                     for a in anchors]
+            print(f"    {side}: " + (', '.join(names) or 'performance edge'))
 
 
 def text_report(rep):
@@ -114,6 +131,7 @@ def text_report(rep):
         print('\nPAGINATION UNKNOWN — available musical boundaries')
         for r in rep['boundaries']:
             print(f"  visit {r['visit']:>3}  m.{r['from']} → {r['to']}   {r['seconds']:g} s")
+            print_limits(r)
     else:
         print('\nPHYSICAL TURNS')
         if not rep['turns']:
@@ -123,12 +141,22 @@ def text_report(rep):
                   f"p.{r['from_page']} → {r['to_page']}  {r['direction']}  "
                   f"{r['seconds']:g} s ({r['before_seconds']:g} before + {r['after_seconds']:g} after)  "
                   f"{r['shared_turns']} turn(s) share the gap")
+            print_limits(r)
         print('\nSINGLE BREAK MOVES')
         for r in rep['suggestions']:
             print(f"  Start p.{r['page']} at m.{r['new_start']} instead of m.{r['old_start']}. "
                   f"Flags across all visits: {r['flags_before']} → {r['flags_after']}.")
         if not rep['suggestions']:
             print('  No adjacent system move reduces the number of flagged visits.')
+    if 'comparison' in rep:
+        diff = rep['comparison']
+        print(f"\nREVISION  flags {diff['flags_before']} → {diff['flags_after']}")
+        for change in diff['changes']:
+            def desc(info):
+                if info is None:
+                    return 'same spread'
+                return f"p.{info['from_page']}→{info['to_page']} {info['direction']} {info['result']}"
+            print(f"  visit {change['visit']}: {desc(change['before'])} → {desc(change['after'])}")
     for msg in rep['warnings']:
         print(f'  REVIEW  {msg}')
     print('\nWINDOW measures scored silence. Check cues, instrument changes and the printed layout.')
@@ -141,13 +169,22 @@ def main(argv=None):
     p.add_argument('--bpm',help='override the entire tempo map, in quarter notes per minute')
     p.add_argument('--minimum',default='4',help='required seconds for one leaf (default 4)')
     p.add_argument('--first-side',choices=('left','right'),default='right')
+    p.add_argument('--explain',action='store_true',help='identify the notes limiting each side of a window')
+    p.add_argument('--compare',type=Path,metavar='REVISED',help='compare a pagination-only revision by played visit')
     p.add_argument('--windows-only',action='store_true',help='show only turns or musical boundaries meeting the minimum')
     p.add_argument('--format',choices=('text','json'),default='text')
     args = p.parse_args(argv)
     try:
         minimum = number(args.minimum,'--minimum')
         bpm = number(args.bpm,'--bpm') if args.bpm is not None else None
-        found = report(args.score,args.part,bpm,minimum,args.first_side)
+        root = load(args.score)
+        found = report(root,args.part,bpm,minimum,args.first_side,args.explain)
+        if args.compare:
+            revision = load(args.compare)
+            if fingerprint(root,found['part']) != fingerprint(revision,found['part']):
+                raise ScoreError('different musical content: comparison accepts pagination-only revisions')
+            revised = report(revision,found['part'],bpm,minimum,args.first_side)
+            found['comparison'] = compare(found,revised)
     except (ValueError, OSError, KeyError, ParseError, BadZipFile, RuntimeError, NotImplementedError) as exc:
         p.exit(2,f'turnrest: {exc}\n')
     if args.windows_only:

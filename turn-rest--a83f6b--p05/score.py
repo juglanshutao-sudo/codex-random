@@ -53,6 +53,7 @@ class Measure:
     label: str
     length: F = F(0)
     notes: list = field(default_factory=list)
+    anchors: list = field(default_factory=list)
     tempos: dict = field(default_factory=dict)
     page: bool = False
     system: bool = False
@@ -142,6 +143,13 @@ def parse_measure(elem, label, divisions, override, warnings):
                     if stop <= onset:
                         raise ScoreError('attack/release gives a nonpositive sounding duration')
                     m.notes.append((onset,stop))
+                    step = item.findtext('pitch/step','')
+                    alter = item.findtext('pitch/alter','0')
+                    accidental = {'0':'','1':'#','-1':'b','2':'##','-2':'bb'}.get(alter,f'({alter})')
+                    pitch = step+accidental+item.findtext('pitch/octave','') if step else 'unpitched'
+                    m.anchors.append(dict(measure=label,voice=item.findtext('voice') or '?',
+                                          staff=item.findtext('staff') or '1',pitch=pitch,
+                                          sounding_note=len(m.notes)))
                 elif any(number(item.get(k,'0'),k,False) for k in ('attack','release')):
                     raise ScoreError('attack/release on a rest requires manual review')
                 if not chord:
