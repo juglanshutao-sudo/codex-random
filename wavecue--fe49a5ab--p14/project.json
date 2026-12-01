@@ -1,0 +1,14 @@
+{
+  "id": "20261201-fe49a5ab-P14",
+  "name": "WaveCue",
+  "category": "D",
+  "owner": "/root/p14",
+  "path": "wavecue--fe49a5ab--p14",
+  "summary": "Search multichannel PCM boundary shape and slope, then export a sample-exact looping WAV and frame ledger.",
+  "entry": "python3 -B wavecue.py cut examples/flute-g6.wav --start 3800:4050 --end 7850:8100 --fade 64 -o my-flute",
+  "tests": "python3 -B -m unittest -v",
+  "demo": "evidence/audition.wav",
+  "stage": "V1",
+  "evidence": "evidence/iterations.md",
+  "keywords": ["sampler", "PCM", "loop editing", "crossfade", "k-d tree"]
+}
