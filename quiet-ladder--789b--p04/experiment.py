@@ -157,7 +157,7 @@ def run(dest):
     from figure import plot
     plot(summary, dest/"sweep.png")
     import matplotlib
-    source_files = ["experiment.py", "figure.py", "check.py", "spike.py", "verify.sh"]
+    source_files = ["experiment.py", "figure.py", "check.py", "spike.py", "verify.sh", "phase_limits.py"]
     sources = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in source_files}
     info = dict(version="1.0", python=platform.python_version(), numpy=np.__version__,
                 matplotlib=matplotlib.__version__, sample_rate_hz=RATE, tone_hz=FREQUENCY,
