@@ -26,3 +26,38 @@ print('independent arithmetic+path on irreducible two-header SCC: 36/36')
 bad=json.loads(ssa.read_text());dest=next(iter(bad['blocks']['done']['phi'])); bad['blocks']['done']['phi'][dest]['B']=bad['blocks']['A']['code'][0][0];bp=out/'bad.ssa.json';bp.write_text(json.dumps(bad))
 for cmd,args in [('verify',[bp]),('run-ssa',[ssa,1,10,'--fuel',2])]:
  r=run(cmd,*args);print(cmd,r.returncode,r.stderr.strip());assert r.returncode==2
+if (d/'lowering.py').exists():
+    def cmd(name,*args):
+        r=run(name,*args)
+        assert r.returncode==0,(name,r.stderr)
+        return json.loads(r.stdout)
+    def bb(phi,code,term):
+        return {'phi':phi,'code':code,'term':term}
+    exit_label='edge_head_to_head'
+    rotation={'a.1':{'entry':'a.0','head':'b.1'},
+              'b.1':{'entry':'b.0','head':'c.1'},
+              'c.1':{'entry':'c.0','head':'a.1'},
+              'f.1':{'entry':0,'head':'a.1'},
+              'i.1':{'entry':'n.0','head':'i.2'}}
+    irr={'kind':'ssa','entry':'entry','params':['a.0','b.0','c.0','n.0'],'blocks':{
+        'entry':bb({},[],['jmp','head']),
+        'head':bb(rotation,[['i.2','sub','i.1',1]],['br','i.1','head',exit_label]),
+        exit_label:bb({},[['z.0','mul','a.1',1000],['z.1','mul','b.1',100],['z.2','mul','c.1',10],['z.3','add','z.0','z.1'],['z.4','add','z.3','z.2'],['z.5','add','z.4','f.1']],['ret','z.5'])}}
+    sp=out/'rotation.ssa.json';sp.write_text(json.dumps(irr))
+    m=cmd('lower',sp); mp=out/'rotation.mutable.json';mp.write_text(json.dumps(m))
+    plan=cmd('lower-plan',sp)
+    split=[step for step in plan if step['placement']=='split_edge'];assert len(split)==1
+    edge=split[0]['block'];assert edge not in irr['blocks']
+    assert m['blocks']['head']['term'][2:]==[edge,exit_label] and m['blocks'][edge]['term']==['jmp','head']
+    assert all(set(b)=={'code','term'} for b in m['blocks'].values())
+    for i in range(7):
+        a,b,c,f=2,5,7,0
+        for _ in range(i):a,b,c,f=b,c,a,a
+        want=1000*a+100*b+10*c+f
+        actual=cmd('lower-check',sp,2,5,7,i,'--trace')
+        assert actual['ssa_return']==actual['mutable_return']==want
+        expected_path=['entry','head']+[e for _ in range(i) for e in (edge,'head')]+[exit_label]
+        assert actual['lowered_path']==expected_path
+        assert cmd('compare',mp,2,5,7,i)['source_return']==want
+    print('V3 3-cycle + fan-out on critical backedge; split',edge,'moves',len(split[0]['scheduled']),'7/7 numeric and full path checks')
+    print('V2 SCC:',cmd('cycles',src))

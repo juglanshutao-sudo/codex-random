@@ -31,10 +31,10 @@
 
 ## 基础系统（4）
 
-- [歧义见证林](../../forest-witness--891262b57f--p14/) · 独立评审中。通过 Earley 图表和压缩共享推导森林表示歧义并抽取不同解析树 [体验](../../forest-witness--891262b57f--p14/evidence/expression-forest.json)
-- [行铸](../../line-foundry--891262b57f--p16/) · 独立评审中。全段动态规划，计算各候选行的坏度与路径代价 [体验](../../line-foundry--891262b57f--p16/examples/press-note.txt)
-- [控制流铸印](../../phi-forge--891262b57f--p13/) · 独立评审中。基于支配关系布置 phi、重命名并与原始解释器对拍 [体验](../../phi-forge--891262b57f--p13/evidence/triangle-trace.json)
-- [有序层实验台](../../run-strata--891262b57f--p15/) · 独立评审中。带序号的有序运行文件、墓碑、原子版本清单与合并 [体验](../../run-strata--891262b57f--p15/evidence/sample-output.json)
+- [歧义见证林](../../forest-witness--891262b57f--p14/) · 研发与独立评审通过。通过 Earley 图表和压缩共享推导森林表示歧义并抽取不同解析树 [体验](../../forest-witness--891262b57f--p14/evidence/shortest-v3.json) [审查](../../forest-witness--891262b57f--p14/reviews/README.md)
+- [行铸](../../line-foundry--891262b57f--p16/) · 研发与独立评审通过。全段动态规划，计算各候选行的坏度与路径代价 [体验](../../line-foundry--891262b57f--p16/evidence/v3/thirteen-lines.svg) [审查](../../line-foundry--891262b57f--p16/reviews/README.md)
+- [控制流铸印](../../phi-forge--891262b57f--p13/) · 研发与独立评审通过。基于支配关系布置 phi、重命名并与原始解释器对拍 [体验](../../phi-forge--891262b57f--p13/evidence/critical-swap-trace.json) [审查](../../phi-forge--891262b57f--p13/reviews/README.md)
+- [有序层实验台](../../run-strata--891262b57f--p15/) · 研发与独立评审通过。带序号的有序运行文件、墓碑、原子版本清单与合并 [体验](../../run-strata--891262b57f--p15/evidence/v3-index-costs.json) [审查](../../run-strata--891262b57f--p15/reviews/README.md)
 
 ## 历史（63）
 

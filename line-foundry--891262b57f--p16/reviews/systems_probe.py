@@ -73,3 +73,61 @@ print('480 exhaustive cases',valid,'feasible',480-valid,'infeasible',ties,'tied;
 print('CLI CRLF+blank+soft/NBSP roundtrip',len(inp),'bytes, costs',rep['optimal']['total_cost'],rep['greedy']['total_cost'])
 p=cli(b'notab\t',6);assert p.returncode==2;print(p.returncode,p.stderr.decode().strip())
 p=cli(('a'+nbsp+'b').encode(),2);assert p.returncode==1;print(p.returncode,json.loads(p.stdout)['optimal'])
+if Path('frontier_experiment.py').exists():
+    def all_layouts(text,width,fees):
+        starts=[];origin=0
+        for m in re.finditer(r'\r\n|\n',text):
+            starts.append((text[origin:m.start()],m[0],origin));origin=m.end()
+        if origin<len(text):starts.append((text[origin:],'',origin))
+        opts=[]
+        for segment,ending,begin in starts:
+            point=cuts(segment);local=[]
+            for subset in product((0,1),repeat=len(point)):
+                r=attempt(segment,[p for p,u in zip(point,subset) if u],width,fees)
+                if r is None:continue
+                cost,rows=r
+                ends=[begin+row[1] for row in rows];ends[-1]+=len(ending)
+                local.append((cost,tuple(ends)))
+            opts.append(local)
+        records={}
+        for parts in product(*opts):
+            endpoints=sum((w[1] for w in parts),())
+            total=sum(w[0] for w in parts)
+            records.setdefault(len(endpoints),[]).append((total,endpoints))
+        return {n:(min(v for v,_ in seq),{e for v,e in seq if v==min(c for c,_ in seq)}) for n,seq in records.items()}
+    rng=random.Random(328014);bench=['','\n','\r\n\n','a'+nbsp+'b','a b c\r\n\nx  uv'+soft+'wx\n']
+    for _ in range(65):
+        source=''
+        for n in range(rng.randrange(1,4)):
+            if n:source+=rng.choice(['\n','\r\n'])
+            source+=' '.join(rng.choice(['a','zz','b'+soft+'c','m'+nbsp+'m']) for _ in range(rng.randint(0,4)))
+        bench.append(source)
+    answer_count=bad_width=0
+    for s in bench:
+        w=rng.randrange(2,8);fee=(23,31,27)
+        ground=all_layouts(s,w,fee)
+        data=compose(s,Policy(w,*fee),frontier=True)['frontier']
+        assert {r['lines']:r['minimum_cost'] for r in data}=={n:p[0] for n,p in ground.items()}
+        for n,(c,ends) in ground.items():
+            exact=compose(s,Policy(w,*fee),exact_lines=n)['exact']
+            assert exact['total_cost']==c and len(exact['lines'])==n and tuple(l['span'][1] for l in exact['lines']) in ends
+            assert ''.join(l['source'] for l in exact['lines'])==s
+        no=compose(s,Policy(w,*fee),exact_lines=max(ground,default=0)+1)['exact']
+        assert no['reason']==('line_count_unreachable' if ground else 'width_infeasible')
+        answer_count+=len(ground);bad_width+=not ground
+    print('V3 exact per-count floors and witnesses:',len(bench),'documents',answer_count,'reachable counts',bad_width,'width-infeasible')
+    import xml.etree.ElementTree as ET
+    args=[sys.executable,'-B','foundry.py','examples/press-note.txt','--width','18','--json','--lines']
+    p=subprocess.run(args+['13'],capture_output=True,check=True);layout=json.loads(p.stdout)
+    xml=ET.fromstring(subprocess.check_output([sys.executable,'-B','proof.py','-','--layout','exact'],input=p.stdout))
+    groups=xml.findall('{*}g')
+    assert len(groups)==13
+    for line,g in zip(layout['exact']['lines'],groups,strict=True):
+        assert g.get('data-span')==':'.join(map(str,line['span']))
+        for node in g:
+            if node.get('data-source') is None:continue
+            i=int(node.get('data-source'));lo,hi=line['span'];assert lo<=i<hi
+            assert abs(float(node.attrib['x'])-(26+3*float(F(node.get('data-x-quarters')))))<1e-5
+    p=subprocess.run(args+['11'],capture_output=True)
+    assert p.returncode==1 and json.loads(p.stdout)['exact']['reason']=='line_count_unreachable'
+    print('13-line emitted SVG groups',len(groups),'cost',layout['exact']['total_cost'],'unreachable=11 with exit',p.returncode)

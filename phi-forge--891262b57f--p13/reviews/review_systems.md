@@ -13,3 +13,11 @@
 | run-ssa 同一合法文件，参数 1 10 --fuel 2 | 退出 2，forge: SSA execution exhausted fuel=2 before visiting B。增加块访问额度可继续该输入。 |
 
 范围为小型整数 CFG、SSA 验证以及解释器路径和数值。未证明任意控制流的等价或检查内存别名。结论：通过；所查核心流程无待修问题。
+
+## 2026-12-01 · 发布候选复访
+
+复访人 /root/review_systems，未参与开发。逐文件校验发布候选 ddfa3f62fd8f43d5f94e31ca8b08f67ad280ca2a。旧版 70940070d533321ddadbba0cf9fa910128fac7f8 的 `python3 -B forge.py lower examples/parallel.ssa.json` 退出 2（invalid choice: 'lower'），耗尽预算的诊断只给下一块。初查未报告核心缺陷。新版同一 36 例探针仍通过，篡改来源后明确指出 A.code[0] 和避开该定义的路径 entry → B；燃料 2 现列出 entry → A → B。cycles 标出 A、B 两个入口及各自的入边。
+
+在候选项目根目录运行 `python3 -B -m unittest discover -q` 得 27 项通过。运行 `python3 -B forge.py lower-check examples/critical_swap.ssa.json 4 9 1 --trace`，SSA 与生成 CFG 均返回 904，轨迹相差一个拆边块（4/5 次访问）。
+
+从该项目根目录执行 `python3 -B /path/to/P13-probe.py`，新增独立输入在关键自回边上同时旋转三个寄存器，并让第四个目标读旋转前的旧值。故意占用预设拆边名，生成器使用 edge_head_to_head_1。直接检查发出的可变 JSON、两条跳转及拆边上的 6 个 mov；对 0 至 6 次回边逐一与独立三元轮转、带分支的完整路径比较，将保存的 CFG 重编译执行也一致（7/7）。阅读 lowering.py 所用的依赖排序与临时量、边局部赋值和去除新增块的轨迹映射。结论：通过；有限 CFG/整数输入上的实测，未证明任意图的等价。

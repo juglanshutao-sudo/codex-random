@@ -25,3 +25,28 @@ for n in range(19):
 print('19/19 counts & status matched ternary Fuss-Catalan with two leaf derivations; all witnesses valid')
 r=run('--json','x','q');print(r.returncode,json.loads(r.stdout)['failure'])
 r=run('--json',*(['x']*129));print(r.returncode,r.stderr.strip());assert r.returncode==2
+if (d/'discover.py').exists():
+    from collections import Counter
+    from itertools import product
+    rule2=[['S',[ref('H'),ref('A'),'!']],['H',['y']],['H',['x']],
+           ['A',[ref('T'),ref('A')]],['A',[ref('A'),ref('T')]],['A',[ref('T')]],['T',['r']],['T',['q']]]
+    g2=home/'search.json';g2.write_text(json.dumps({'start':'S','rules':rule2}))
+    def search(limit,length=4):
+        r=subprocess.run([sys.executable,'-B',str(d/'discover.py'),str(g2),'--max-length',str(length),'--limit',str(limit)],capture_output=True,text=True)
+        return r.returncode,json.loads(r.stdout)
+    forms=[[ref('S')]]; counts=Counter()
+    while forms:
+        form=forms.pop()
+        if len(form)>4:continue
+        ix=next((i for i,v in enumerate(form) if isinstance(v,dict)),None)
+        if ix is None:counts[tuple(form)]+=1;continue
+        forms.extend(form[:ix]+rhs+form[ix+1:] for lhs,rhs in rule2 if lhs==form[ix]['ref'])
+    words=sorted((w for w,n in counts.items() if n>1),key=lambda w:(len(w),w))
+    status,answer=search(1000);manual=words[0]
+    assert status==0 and tuple(answer['tokens'])==manual and answer['shortest_length']==len(manual)
+    assert answer['ambiguity_free_through']==len(manual)-1 and answer['analysis']['parse_count']==counts[manual]
+    assert answer['analysis']['divergence']['symbol']=='A'
+    n=answer['examined'];status,bound=search(n-1)
+    assert status==3 and bound['status']=='budget_exhausted' and tuple(bound['next_unchecked'])==manual
+    assert search(n)[1]['status']=='found' and search(1000,3)[1]['status']=='length_bound'
+    print('V3 exhaustive derivations',len(counts),'accepted words,',len(words),'ambiguous; shortest',manual,'count',counts[manual],'examined',n,'local disagreement A; exact budget boundary verified')

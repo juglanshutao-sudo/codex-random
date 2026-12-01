@@ -48,3 +48,51 @@ with tempfile.TemporaryDirectory() as root:
     call(db,'--flush-keys','8','--fan-in','6','replay','sample.jsonl')
     got=call(db,'scan')
     print('sample scan',got,'rows',probe_layout(db))
+# A checksum-valid stale count simulates an inconsistent MANIFEST writer.
+import shutil
+def overwrite_count(path):
+    manifest=path/'MANIFEST'
+    frame=json.loads(manifest.read_bytes());frame['data']['runs'][0]['count']+=1
+    canonical=lambda o:json.dumps(o,ensure_ascii=True,separators=(',',':'),sort_keys=True).encode('ascii')
+    frame['sha256']=hashlib.sha256(canonical(frame['data'])).hexdigest()
+    manifest.write_bytes(canonical(frame)+b'\n')
+with tempfile.TemporaryDirectory() as work:
+    work=pathlib.Path(work);db=work/'bad'
+    shutil.copytree('evidence/example.db',db);overwrite_count(db)
+    r=subprocess.run([sys.executable,'-B',str(tool),str(db),'inspect'],capture_output=True,text=True)
+    release=(pathlib.Path.cwd()/'compare_index.py').exists()
+    print('same re-signed wrong row count, inspect exit',r.returncode,r.stderr.strip())
+    assert r.returncode==(2 if release else 0)
+    if release:
+        db=work/'legacy';shutil.copytree('evidence/example.db',db)
+        (db/'WAL').write_bytes(b'half')
+        (db/'.table-next').write_bytes(b'orphan')
+        snapshot=lambda:{p.name:p.read_bytes() for p in db.iterdir()}
+        before=snapshot()
+        aud=json.loads(subprocess.check_output([sys.executable,'-B',str(tool),str(db),'verify']))
+        assert (aud['verified_tables'],aud['verified_rows'],aud['incomplete_tail_bytes'],aud['orphan_files'])==(2,5,4,['.table-next'])
+        assert snapshot()==before
+        assert call(db,'scan')==[['beta','new'],['omega','v2'],['theta','stable']]
+        assert not (db/'.table-next').exists() and not (db/'WAL').read_bytes()
+        call(db,'put','alpha','reborn');call(db,'flush')
+        runs=call(db,'inspect')['runs'];assert ['anchors' in t for t in runs]==[True,False,False]
+        assert call(db,'get','alpha')=='reborn'
+        print('legacy audit',aud,'mixed old/new table descriptors',len(runs))
+        db=work/'indexed'
+        ops=[{'op':'put','key':f'k{i:03}','value':'星'*(1+i%11)} for i in range(77)]+[{'op':'flush'}]
+        tr=work/'trace';tr.write_text(''.join(json.dumps(x)+'\n' for x in ops))
+        call(db,'--flush-keys','100','replay',str(tr))
+        table=call(db,'inspect')['runs'][0]
+        disk=(db/table['file']).read_bytes().splitlines(keepends=True)
+        expected=[[json.loads(disk[i])[0],sum(map(len,disk[:i]))] for i in range(0,77,16)]
+        assert table['anchors']==expected
+        for suffix,begin,end in [(['get','k070'],64,71),(['get','k070z'],64,72),(['scan','--start','k070','--end','k072'],64,74)]:
+            totals=[]
+            for mode,first in [([],begin),(['--linear'],0)]:
+                data=json.loads(subprocess.check_output([sys.executable,'-B',str(tool),str(db),*mode,*suffix]))
+                met=data['metrics']
+                assert met['query_bytes']==sum(map(len,disk[first:end]))
+                assert met['records_read']==end-first and met['offset_seeks']==int(first>0)
+                totals.append((data['results'][0]['result'],met['query_bytes']))
+            assert totals[0][0]==totals[1][0]
+            print('real-byte control',suffix,'indexed/linear',totals[0][1],totals[1][1])
