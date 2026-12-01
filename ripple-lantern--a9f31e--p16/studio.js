@@ -8,7 +8,7 @@
   const announce=text=>{$("message").textContent=text};
   function draw() {
     const {seed,time,angle,strength,sources,palette}=state;
-    const key=JSON.stringify([seed,time,angle,strength,sources]);
+    const key=JSON.stringify([state.format,seed,time,angle,strength,sources]);
     if(key!==fieldKey) {
       flux=Optics.field(state,frameWidth,frameHeight,2);
       fieldKey=key;

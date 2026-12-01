@@ -19,7 +19,7 @@
   "research": true,
   "demand": false,
   "release_candidate": "d04af2c506c9d1646d9136c038a227808b5e60f6",
-  "run": "python backfill.py --help",
+  "run": "python backfill.py replay examples/follower.csv --capacity 4 --out my-replay",
   "demo": "evidence/follower-grid.png",
   "iteration_record": "docs/iterations.md",
   "review": "docs/review.md",

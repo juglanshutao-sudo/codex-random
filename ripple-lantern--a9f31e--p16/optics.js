@@ -3,7 +3,7 @@
 const Optics = (() => {
   const W = 3, H = 2, ETA = 1 / 1.333, TAU = 2 * Math.PI;
   const initial = () => ({
-    format: "ripple-lantern/1", seed: 4817, time: 2.4, angle: 18, strength: 0.76,
+    format: "ripple-lantern/2", seed: 4817, time: 2.4, angle: 18, strength: 0.76,
     palette: "Estuary", sources: [{x:0.28,y:0.42},{x:0.74,y:0.28},{x:0.62,y:0.78}]
   });
   const palettes = {
@@ -14,10 +14,10 @@ const Optics = (() => {
   const levels = [0,0.34,0.69,1.0,1.5,2.65,5.8];
   function check(input) {
     const num = (n,lo,hi) => Number.isFinite(n) && n >= lo && n <= hi;
-    if (!input || input.format !== "ripple-lantern/1" ||
+    if (!input || !["ripple-lantern/1","ripple-lantern/2"].includes(input.format) ||
       !Number.isInteger(input.seed) || !num(input.seed,0,999999) ||
       !num(input.time,0,120) || !num(input.angle,-50,50) || !num(input.strength,0,1) ||
-      !Object.hasOwn(palettes,input.palette) || !Array.isArray(input.sources) || input.sources.length > 8 ||
+      typeof input.palette !== "string" || !Object.hasOwn(palettes,input.palette) || !Array.isArray(input.sources) || input.sources.length > 8 ||
       !input.sources.every(p => p && num(p.x,0,1) && num(p.y,0,1))) {
       throw Error("Choose a valid Ripple Lantern recipe (up to eight wave sources).");
     }
@@ -68,11 +68,23 @@ const Optics = (() => {
       const hit=project(x,y,sample(x,y,terms),light), k=j*pitch+i;
       px[k]=hit[0]*width/W; py[k]=hit[1]*height/H;
     }
-    const sx=Math.ceil(quality*width/cols),sy=Math.ceil(quality*height/rows);
-    const weight=width*height/(cols*rows*sx*sy);
+    const fixedX=Math.ceil(quality*width/cols),fixedY=Math.ceil(quality*height/rows);
+    const cellFlux=width*height/(cols*rows);
+    const adaptive=state.format==="ripple-lantern/2";
+    const edgeLength=(a,b)=>Math.hypot(px[a]-px[b],py[a]-py[b]);
+    // Bound work for extreme stacked waves. The legacy format uses fixed strata.
+    function strata(base,longest) {
+      return Math.min(3*base,Math.max(base,Math.ceil(quality*longest-1e-8)));
+    }
     const irradiance=new Float32Array(width*height);
     for(let j=0;j<rows;j++) for(let i=0;i<cols;i++) {
-      const k=j*pitch+i, below=k+pitch;
+      const k=j*pitch+i, below=k+pitch, right=k+1, diagonal=below+1;
+      let sx=fixedX,sy=fixedY;
+      if(adaptive) {
+        sx=strata(fixedX,Math.max(edgeLength(k,right),edgeLength(below,diagonal)));
+        sy=strata(fixedY,Math.max(edgeLength(k,below),edgeLength(right,diagonal)));
+      }
+      const weight=cellFlux/(sx*sy);
       for(let v=0;v<sy;v++) {
         const t=(v+0.5)/sy;
         const leftX=px[k]+t*(px[below]-px[k]), leftY=py[k]+t*(py[below]-py[k]);

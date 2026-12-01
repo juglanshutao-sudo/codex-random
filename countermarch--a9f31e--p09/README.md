@@ -80,3 +80,5 @@ python tests/study.py
 - 搜索参考了 alpha-beta 的上下界剪枝原理，采用本游戏的合法步与评估函数。[Chess Programming Wiki](https://www.chessprogramming.org/Alpha-Beta)
 
 采用 Codex Designer 的主流程、设计方法与 Wish 工具参考，实际使用 Node、Chromium、Python Playwright、Pillow。负责人为 20261202-a9f31e / P09。阶段记录见 [ITERATIONS.md](ITERATIONS.md)。
+
+[独立评审、修正情况与最终复验](docs/review.md)
