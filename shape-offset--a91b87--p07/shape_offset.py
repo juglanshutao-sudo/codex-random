@@ -42,7 +42,7 @@ class Comparison:
         offset = 100 + 8 * (number - 1)
         raw = self.stream.read(8)
         if len(raw) != 8:
-            if raw or self.stream.tell() == offset:
+            if raw:
                 self.issue('entry_incomplete', offset, number, bytes_read=len(raw))
             return
         actual = struct.unpack('>ii', raw)
@@ -63,10 +63,22 @@ class Comparison:
                     self.issue(field, offset)
         expected_size = 100 + count * 8
         size = os.fstat(self.stream.fileno()).st_size
+        available, remainder = divmod(max(0, size - 100), 8)
+        partial = None
+        if remainder and available < count:
+            partial = dict(record=available + 1, shx_byte=100 + 8 * available, bytes_read=remainder)
+        first_missing = available + 1 + int(bool(remainder))
+        missing = None
+        if first_missing <= count:
+            missing = dict(first=first_missing, last=count, count=count - first_missing + 1,
+                           shx_byte=100 + 8 * (first_missing - 1))
+            self.issue('missing_record_range', missing['shx_byte'], first_missing,
+                       last=count, count=missing['count'])
         if size != expected_size:
             self.issue('index_physical_size', min(size, expected_size), actual=size, expected=expected_size)
         return dict(status='different' if self.count else 'matching',
-                    difference_count=self.count, first_differences=self.first)
+                    difference_count=self.count, first_differences=self.first,
+                    partial_record=partial, missing_records=missing)
 
 
 def companion(shp, explicit):

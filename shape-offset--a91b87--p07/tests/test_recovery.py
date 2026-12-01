@@ -86,6 +86,28 @@ class Recovery(unittest.TestCase):
         self.assertEqual(result['error'], 'output_exists')
         self.assertEqual(self.shx.read_bytes(), b'sentinel')
 
+    def test_missing_tail_is_complete_even_after_first_details_are_capped(self):
+        self.shp.write_bytes(source([POINT] * 40))
+        self.cli('rebuild', '--out', self.shx, code=0)
+        correct = self.shx.read_bytes()
+        for length, partial_number, first_missing in [(99, None, 1), (100, None, 1),
+                (104, 1, 2), (108, None, 2), (108 + 8 * 22 + 3, 24, 25)]:
+            bad = bytearray(correct[:length])
+            for pos in range(100, length - 7, 8):
+                struct.pack_into('>ii', bad, pos, -1, 0)
+            self.shx.write_bytes(bad)
+            result = self.cli('audit', code=1)['inspected_index']
+            self.assertEqual(result['missing_records'], dict(first=first_missing, last=40,
+                             count=41-first_missing, shx_byte=100+8*(first_missing-1)))
+            if partial_number:
+                self.assertEqual(result['partial_record'], dict(record=partial_number,
+                                 shx_byte=100+8*(partial_number-1), bytes_read=(length-100)%8))
+            else:
+                self.assertIsNone(result['partial_record'])
+            if length > 275:
+                self.assertEqual(len(result['first_differences']), 20)
+                self.assertGreater(result['difference_count'], 20)
+
     def test_compare_short_and_trailing(self):
         self.cli('rebuild', '--out', self.shx, code=0)
         correct = self.shx.read_bytes()

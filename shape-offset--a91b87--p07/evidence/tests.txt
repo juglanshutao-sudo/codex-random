@@ -1,11 +1,12 @@
 test_absent_rebuild_matches_words (test_recovery.Recovery.test_absent_rebuild_matches_words) ... ok
 test_compare_short_and_trailing (test_recovery.Recovery.test_compare_short_and_trailing) ... ok
 test_empty_and_point_z_with_optional_measure (test_recovery.Recovery.test_empty_and_point_z_with_optional_measure) ... ok
+test_missing_tail_is_complete_even_after_first_details_are_capped (test_recovery.Recovery.test_missing_tail_is_complete_even_after_first_details_are_capped) ... ok
 test_refuses_duplicate_publication (test_recovery.Recovery.test_refuses_duplicate_publication) ... ok
 test_truncated_sources_leave_no_candidates (test_recovery.Recovery.test_truncated_sources_leave_no_candidates) ... ok
 test_uppercase_companion_and_ambiguous_pair (test_recovery.Recovery.test_uppercase_companion_and_ambiguous_pair) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.930s
+Ran 7 tests in 1.095s
 
 OK
