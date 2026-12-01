@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P05",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_sequence": 85,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "C",
+  "title": "纸电页码对照簿",
+  "purpose": "有无障碍需求的教材读者和编辑对照纸版页码",
+  "main_user_action": "按纸版页标定位电子段落并反查段落所属纸页，审查页表分歧",
+  "core_mechanism": "把 EPUB page-list 与内容中的 pagebreak 按标识和文档位置匹配，构造双向索引，保留罗马数字等标签",
+  "inputs_outputs": "含页标 EPUB → 双向纸电页码表及 unmatched/ambiguous 报告",
+  "project_path": "page-crosswalk--33bd978d--p05",
+  "status": "独立评审与复验中",
+  "review_candidate": "439a968"
+}

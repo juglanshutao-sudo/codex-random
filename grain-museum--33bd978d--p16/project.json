@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-33bd978d-P16",
+  "batch_id": "20261201-33bd978d",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_sequence": 96,
+  "claim_commit": "4b1caf5e96305af286ffeac34a9c4a19a820f9dc",
+  "category": "A",
+  "title": "颗粒标本音乐馆",
+  "purpose": "作曲者用音粒库拼出另一条声音轮廓",
+  "main_user_action": "从自己的短录音取粒，匹配目标节奏与音色轮廓、渲染试听",
+  "core_mechanism": "逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱",
+  "inputs_outputs": "原料 WAV 与目标 WAV → 重组作品、音粒来源时间谱",
+  "project_path": "grain-museum--33bd978d--p16",
+  "status": "已登记，待开发波次"
+}
