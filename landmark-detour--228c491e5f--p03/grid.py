@@ -15,9 +15,9 @@ class Grid:
         self.width = len(self.rows[0])
         self.out = {}
         self.directed = False
+        if any(len(row) != self.width or set(row) - set(".#<>^v") for row in self.rows):
+            raise ValueError("use a rectangular map of . # > < ^ v")
         for y, row in enumerate(self.rows):
-            if len(row) != self.width or set(row) - set(".#<>^v"):
-                raise ValueError("use a rectangular map of . # > < ^ v")
             for x, cell in enumerate(row):
                 if cell == "#":
                     continue
@@ -110,32 +110,39 @@ class Result:
     path: list
     expanded: int
     edge_scans: int
+    heap_pushes: int
+    heap_pops: int
+    stale_pops: int
 
 
 def search(grid, start, target, heuristic):
     score = {start: 0}
     parent = {}
     queue = [(heuristic(start, target), 0, start)]
-    expanded = scans = 0
+    expanded = scans = pops = stale = 0
+    pushes = 1
     while queue:
         _, neg_g, u = heappop(queue)
+        pops += 1
         cost = -neg_g
         if cost != score[u]:
+            stale += 1
             continue
         if u == target:
             path = [u]
             while u != start:
                 u = parent[u]
                 path.append(u)
-            return Result(cost, path[::-1], expanded, scans)
+            return Result(cost, path[::-1], expanded, scans, pushes, pops, stale)
         expanded += 1
         for v in grid.out[u]:
             scans += 1
             candidate = cost+1
             if candidate < score.get(v, float("inf")):
                 score[v], parent[v] = candidate, u
+                pushes += 1
                 heappush(queue, (candidate+heuristic(v, target), -candidate, v))
-    return Result(None, [], expanded, scans)
+    return Result(None, [], expanded, scans, pushes, pops, stale)
 
 
 def validate(grid, result, start, target, truth):
