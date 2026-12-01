@@ -64,13 +64,18 @@ class Response:
         }
 
 
-def response(resistance_ohm, capacitance_pf):
+def component_arrays(resistance_ohm, capacitance_pf):
     r = np.asarray(resistance_ohm, dtype=float) / 1000  # kΩ × pF = ns
     c = np.asarray(capacitance_pf, dtype=float)
     if r.ndim != 1 or c.shape != r.shape or r.size == 0:
         raise ValueError("provide equal-length, non-empty R and C lists")
     if not (np.isfinite(r).all() and np.isfinite(c).all() and (r > 0).all() and (c > 0).all()):
         raise ValueError("all resistances and capacitances must be finite and positive")
+    return r, c
+
+
+def response(resistance_ohm, capacitance_pf):
+    r, c = component_arrays(resistance_ohm, capacitance_pf)
     with np.errstate(over="raise", divide="raise", invalid="raise"):
         elmore = float(r @ np.cumsum(c[::-1])[::-1])
         if not np.isfinite(elmore) or elmore <= 0:

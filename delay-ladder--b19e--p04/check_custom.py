@@ -14,8 +14,8 @@ from scipy.linalg import expm
 from model import components
 
 
-def check(n, taper):
-    r, c = components(n, taper, 0)
+def check(n, taper, custom=None):
+    r, c = components(n, taper, 0) if custom is None else map(np.array, custom)
     with tempfile.TemporaryDirectory() as tmp:
         trace = Path(tmp) / "trace.csv"
         result = subprocess.run(
@@ -42,7 +42,7 @@ def check(n, taper):
     v = np.array([float(s["output_V"]) for s in samples])
     trace_error = max(abs(float(s["output_V"]) - exact(float(s["time_ns"]))) for s in samples)
     crossing_error = max(abs(exact(data[f"t{p}_ns"]) - p/100) for p in (10,50,90))
-    row = dict(stages=n, taper=taper, evaluation=data["evaluation"], minimum_V=float(v.min()),
+    row = dict(stages=n, taper=taper, evaluation=data["evaluation"], t50_ns=data["t50_ns"], minimum_V=float(v.min()),
                maximum_V=float(v.max()), minimum_step_V=float(np.diff(v).min()),
                max_trace_discrepancy_V=float(trace_error), max_crossing_residual_V=float(crossing_error))
     assert v.min() >= -1e-9 and v.max() <= 1+1e-9 and np.diff(v).min() >= -1e-9, row
@@ -51,4 +51,5 @@ def check(n, taper):
 
 
 if __name__ == "__main__":
-    print(json.dumps([check(17, 169.49821894442), check(32,12), check(8,4)], indent=2))
+    print(json.dumps([check(17, 169.49821894442), check(32,12), check(8,4),
+                      check(2, "near-repeated", ([1, 1e32], [1000, 1e-29]))], indent=2))
