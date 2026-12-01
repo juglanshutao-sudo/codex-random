@@ -1,0 +1,157 @@
+{
+  "schema": "folio-sort/1",
+  "sources": [
+    {
+      "id": 1,
+      "path": "examples/sandburg.xml"
+    },
+    {
+      "id": 2,
+      "path": "examples/vendor-staging.xml"
+    }
+  ],
+  "records": [
+    {
+      "ref": "1:1",
+      "source": 1,
+      "record": 1,
+      "title": "Arithmetic /",
+      "identity": [
+        "DLC",
+        "92005291"
+      ],
+      "control": {
+        "001": [
+          {
+            "field": "001[1]",
+            "raw": "   92005291 "
+          }
+        ],
+        "003": [
+          {
+            "field": "003[1]",
+            "raw": "DLC"
+          }
+        ]
+      },
+      "isbns": [
+        {
+          "field": "020[1]$a[1]",
+          "raw": "0152038655 :",
+          "status": "usable",
+          "isbn13": "9780152038656",
+          "qualifiers": []
+        }
+      ]
+    },
+    {
+      "ref": "2:1",
+      "source": 2,
+      "record": 1,
+      "title": "Arithmetic.",
+      "identity": [
+        "EXAMPLE",
+        "A-104"
+      ],
+      "control": {
+        "001": [
+          {
+            "field": "001[1]",
+            "raw": "A-104"
+          }
+        ],
+        "003": [
+          {
+            "field": "003[1]",
+            "raw": "EXAMPLE"
+          }
+        ]
+      },
+      "isbns": [
+        {
+          "field": "020[1]$a[1]",
+          "raw": "978-0-15-203865-6 (cloth)",
+          "status": "usable",
+          "isbn13": "9780152038656",
+          "qualifiers": [
+            "cloth"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "2:2",
+      "source": 2,
+      "record": 2,
+      "title": "A field guide to slate roofs",
+      "identity": [
+        "EXAMPLE",
+        "A-104"
+      ],
+      "control": {
+        "001": [
+          {
+            "field": "001[1]",
+            "raw": "A-104"
+          }
+        ],
+        "003": [
+          {
+            "field": "003[1]",
+            "raw": "EXAMPLE"
+          }
+        ]
+      },
+      "isbns": [
+        {
+          "field": "020[1]$a[1]",
+          "raw": "978-0-15-203865-7",
+          "status": "bad_checksum",
+          "isbn13": null,
+          "qualifiers": []
+        },
+        {
+          "field": "020[2]$z[1]",
+          "raw": "978-0-15-203865-6",
+          "status": "canceled",
+          "isbn13": null,
+          "qualifiers": []
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "kind": "control_conflict",
+      "key": [
+        "EXAMPLE",
+        "A-104"
+      ],
+      "records": [
+        "2:1",
+        "2:2"
+      ]
+    },
+    {
+      "kind": "edition_hint",
+      "key": "9780152038656",
+      "records": [
+        "1:1",
+        "2:1"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "record": "2:2",
+      "field": "020[1]$a[1]",
+      "kind": "bad_checksum",
+      "raw": "978-0-15-203865-7"
+    }
+  ],
+  "summary": {
+    "records": 3,
+    "groups": 2,
+    "issues": 1
+  }
+}

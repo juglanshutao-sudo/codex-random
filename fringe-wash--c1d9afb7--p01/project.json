@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-c1d9afb7-P01",
+  "batch_id": "20261201-c1d9afb7",
+  "slot": "P01",
+  "title": "薄膜余纹 · Fringe Wash",
+  "category": "F",
+  "owner": "/root/p01",
+  "directory": "fringe-wash--c1d9afb7--p01",
+  "purpose": "光学学习者测量薄膜反射干涉在有限光谱带宽下消失的条件",
+  "core_mechanism": "空气、透明薄膜和玻璃的相干振幅反射经带宽平均，与非相干强度级数比较",
+  "inputs_outputs": "厚度、折射率及谱宽 → 反射率、误差曲线与失效边界",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "b344129ef4eebad4aa6ebcb8a7d300fc02d4020b",
+  "run": "python3 fringe.py case examples/one-cycle.json",
+  "demo": "evidence/fringes.png",
+  "exploratory": true
+}

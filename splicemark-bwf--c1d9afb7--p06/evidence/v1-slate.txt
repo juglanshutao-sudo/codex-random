@@ -1,0 +1,4 @@
+inputs boom.wav 48000 slate frames per channel [12000]
+inputs room.wav 33000 slate frames per channel [5497, 5497]
+overlap audition.wav 33000 slate frames per channel [5497, 5497, 5497]
+union audition.wav 48000 slate frames per channel [12000, 12000, 12000]
