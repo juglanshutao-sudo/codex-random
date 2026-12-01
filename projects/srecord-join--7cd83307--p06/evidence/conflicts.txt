@@ -1,0 +1,11 @@
+CONFLICT  16 mapped bytes in 2 range(s), 2 identical overlap, 2 conflicting
+  [0x00001000, 0x00001008)  8 bytes
+  [0x00001010, 0x00001018)  8 bytes
+  conflict at 0x00001005 (1 bytes)
+    examples/loader.s19:2  31
+    examples/patch-conflict.s19:1  32
+  conflict at 0x00001007 (1 bytes)
+    examples/loader.s19:2  FF
+    examples/app.s19:3  FF
+    examples/patch-conflict.s19:1  FE
+  execution start 0x00001000

@@ -1,0 +1,111 @@
+{
+  "schema": "address-mosaic/1",
+  "status": "conflict",
+  "sources": [
+    {
+      "id": 1,
+      "path": "examples/loader.s19",
+      "sha256": "a1f44e6deab2c262c1654956533f380b1bceadd0908dcc4fc511e833b1e4a818",
+      "record_counts": {
+        "S0": 1,
+        "S1": 1,
+        "S5": 1,
+        "S9": 1
+      },
+      "header_hex": "4C4F41444552",
+      "entry": {
+        "address": "0x00001000",
+        "line": 4
+      }
+    },
+    {
+      "id": 2,
+      "path": "examples/app.s19",
+      "sha256": "7520f02ef8ad4ac75ce5205d3ba773866f9a85a3730fd0a71d3754304fb62e43",
+      "record_counts": {
+        "S0": 1,
+        "S1": 2,
+        "S5": 1,
+        "S9": 1
+      },
+      "header_hex": "415050",
+      "entry": {
+        "address": "0x00001000",
+        "line": 5
+      }
+    },
+    {
+      "id": 3,
+      "path": "examples/patch-conflict.s19",
+      "sha256": "57cf1141447a4d4d14b464231a2184c8c7029c8a6337029571fdfacf33cd9c5c",
+      "record_counts": {
+        "S1": 1,
+        "S9": 1
+      },
+      "header_hex": null,
+      "entry": {
+        "address": "0x00001000",
+        "line": 2
+      }
+    }
+  ],
+  "entry": "0x00001000",
+  "entry_policy": "consensus",
+  "entry_conflict": false,
+  "mapped_bytes": 16,
+  "identical_overlap_bytes": 2,
+  "conflicting_bytes": 2,
+  "ranges": [
+    {
+      "start": "0x00001000",
+      "end_exclusive": "0x00001008",
+      "bytes": 8
+    },
+    {
+      "start": "0x00001010",
+      "end_exclusive": "0x00001018",
+      "bytes": 8
+    }
+  ],
+  "conflicts": [
+    {
+      "start": "0x00001005",
+      "end_exclusive": "0x00001006",
+      "bytes": 1,
+      "witnesses": [
+        {
+          "source": 1,
+          "line": 2,
+          "hex": "31"
+        },
+        {
+          "source": 3,
+          "line": 1,
+          "hex": "32"
+        }
+      ]
+    },
+    {
+      "start": "0x00001007",
+      "end_exclusive": "0x00001008",
+      "bytes": 1,
+      "witnesses": [
+        {
+          "source": 1,
+          "line": 2,
+          "hex": "FF"
+        },
+        {
+          "source": 2,
+          "line": 3,
+          "hex": "FF"
+        },
+        {
+          "source": 3,
+          "line": 1,
+          "hex": "FE"
+        }
+      ]
+    }
+  ]
+}
