@@ -1,0 +1,73 @@
+{
+  "schema": "findingaid-pulls/1",
+  "collection": {
+    "recordid": "",
+    "unitid": "QC",
+    "title": "Container exceptions",
+    "repository": ""
+  },
+  "selections": [
+    "@0"
+  ],
+  "ready": false,
+  "pulls": [
+    {
+      "type": "box",
+      "indicator": "99",
+      "physical_id": "Q-99",
+      "identity_basis": "physical",
+      "locations": [
+        {
+          "component": "@4",
+          "id": "sound",
+          "title": "Documented box",
+          "unitid": "",
+          "description_path": "Container exceptions / Documented box",
+          "selected_by": [
+            "@0"
+          ],
+          "access_notes": [],
+          "containers": [
+            {
+              "type": "box",
+              "indicator": "99",
+              "physical_id": "Q-99",
+              "declaration": "",
+              "owner": "@4"
+            }
+          ],
+          "links": []
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "component": "@1",
+      "id": "broken",
+      "selected_by": [
+        "@0"
+      ],
+      "code": "BROKEN_PARENT",
+      "detail": "Parent 'gone' does not resolve to a container."
+    },
+    {
+      "component": "@2",
+      "id": "either",
+      "selected_by": [
+        "@0"
+      ],
+      "code": "MULTIPLE_PARENTS",
+      "detail": "folder 3 names parents a b."
+    },
+    {
+      "component": "@3",
+      "id": "loop",
+      "selected_by": [
+        "@0"
+      ],
+      "code": "CYCLE",
+      "detail": "Container cycle through 'x'."
+    }
+  ]
+}

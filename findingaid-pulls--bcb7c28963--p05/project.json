@@ -1,0 +1,16 @@
+{
+  "name": "Finding Aid Pulls",
+  "slug": "findingaid-pulls",
+  "slot": "P05",
+  "directory": "findingaid-pulls--bcb7c28963--p05",
+  "purpose": "Create traceable box retrieval worksheets from selected EAD3 archival components.",
+  "user_action": "Browse or search components, choose XML ids or numbered paths, review merged physical locations and unresolved associations.",
+  "mechanism": "Separate EAD component ancestry and physical IDREF graph, resolve container identity and carry descriptive provenance into each retrieval.",
+  "kind": "offline Python CLI",
+  "keywords": ["archives", "EAD3", "retrieval", "containers", "IDREF"],
+  "status": "awaiting independent review",
+  "version": "V1",
+  "entry": "pulls.py",
+  "verification": "./verify.sh",
+  "evidence": ["evidence/v0.txt", "evidence/v1-verification.txt", "evidence/saa-verification.txt", "evidence/harbor-slip.txt", "evidence/exceptions.json"]
+}
