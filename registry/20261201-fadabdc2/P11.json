@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P11",
+  "slot": "P11",
+  "name": "Office Interval",
+  "category": "E",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-fadabdc2/P11/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 620,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "楼宇数据维护者",
+  "main_user_action": "从有独立占用标签的室内读数训练概率模型并复核未来时间段的预测误判",
+  "core_mechanism": "用真实温湿光照CO2传感器序列训练标准化分类器，时间分离校准和评估，逐项解释与反馈可重训",
+  "inputs_outputs": "公开标注传感器文件及用户复核→模型、带置信度的占用判读与时间段误差",
+  "distinct_from_related_projects": [
+    "状态估计P04是仿真温度的滤波；本题从真实数据学习人员占用分类"
+  ],
+  "project_path": "office-interval--fadabdc2--p11",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "隔离相邻时间泄漏；基线特别是单一光照特征",
+  "uncertainty": "多种传感器能否胜过单一阈值",
+  "validation": "官方真实按日划分数据、持出与失灵案例、模型及人工更正回读"
+}

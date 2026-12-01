@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P02",
+  "slot": "P02",
+  "name": "Window Gauge",
+  "category": "G",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-fadabdc2/P02/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 611,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "流式统计工程师",
+  "main_user_action": "改变滑窗宽度，查询分位数并回放突变后的恢复",
+  "core_mechanism": "跨时间层的有期限蓄水池与合并蓄水池、周期采样等槽位对照，以精确窗口秩核验",
+  "inputs_outputs": "值流、窗口宽度、内存预算→估计、经验秩误差及过期轨迹",
+  "distinct_from_related_projects": [
+    "登记50研究整段流确定性摘要；本题多宽度过期后缀、时间分层和窗口边界"
+  ],
+  "project_path": "window-gauge--fadabdc2--p02",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "处理窗口边界的过期质量；公平记账",
+  "uncertainty": "预算对突变恢复的影响",
+  "validation": "逐窗口排序与成对种子实验"
+}

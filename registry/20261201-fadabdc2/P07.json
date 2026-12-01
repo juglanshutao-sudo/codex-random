@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P07",
+  "slot": "P07",
+  "name": "Standby Book",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-fadabdc2/P07/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 616,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "舞台监督及排练技术员",
+  "main_user_action": "把排练提示单变成可追溯GO时间谱，比较一次手动触发或更改时长影响哪些提示",
+  "core_mechanism": "解释预等、动作、后等和自动继续/自动跟随触发语义，分别传播已知时间与待手动GO的相对时间",
+  "inputs_outputs": "多段原创或导入的排演cue表加人工GO时点→并行区间、触发来源、未定时间及导出提示单",
+  "distinct_from_related_projects": [
+    "登记375编译逐通道灯值，539分配DMX地址；本题分析提示时间与GO依赖"
+  ],
+  "project_path": "standby-book--fadabdc2--p07",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "继续与跟随触发区别；未知人工等待传播",
+  "uncertainty": "动态手动GO造成的时间信息能否准确区分",
+  "validation": "对官方QLab工作流程举例、独立事件回放和重排反例"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P04",
+  "slot": "P04",
+  "name": "Particle Order",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-fadabdc2/P04/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 613,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "状态估计研究者",
+  "main_user_action": "对同一粒子云重排，比较不同重采样方法",
+  "core_mechanism": "分层、系统和多项重采样与解析方差及卡尔曼温度模型对照",
+  "inputs_outputs": "加权粒子云、观测和种子→方差、RMSE、逐轨迹区间",
+  "distinct_from_related_projects": [
+    "物种调查抽取空间样方，本题检验序贯蒙特卡洛的排序敏感性"
+  ],
+  "project_path": "particle-order--fadabdc2--p04",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "重排保持经验分布；正确处理相关时刻",
+  "uncertainty": "排序效应是否传导到滤波误差",
+  "validation": "固定云解析目标和多条件成对仿真"
+}

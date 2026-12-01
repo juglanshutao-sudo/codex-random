@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P05",
+  "slot": "P05",
+  "name": "Aperture Card",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-fadabdc2/P05/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 614,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "小望远镜测光及天文教学人员",
+  "main_user_action": "指定星像中心、目标孔径与天空圆环并复核每一笔背景扣除",
+  "core_mechanism": "对FITS图像进行亚像元面积加权孔径积分、圆环稳健背景估计，单列截边和缺测面积并输出每源测量账单",
+  "inputs_outputs": "FITS与像素中心表及半径→背景扣除通量、面积、质量标志和逐源证据",
+  "distinct_from_related_projects": [
+    "登记119做HDU截取，470做暗平场配对；本项目直接测量恒星的局部天空扣除光度"
+  ],
+  "project_path": "aperture-card--fadabdc2--p05",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "部分像元与不可用面积；背景被邻星污染",
+  "uncertainty": "在边缘和高背景区域测量何时可采信",
+  "validation": "公开实测FITS、已知通量注入及独立测光基准"
+}

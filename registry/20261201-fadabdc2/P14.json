@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P14",
+  "slot": "P14",
+  "name": "Rational Lantern",
+  "category": "G",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-fadabdc2/P14/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 623,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "有理近似及算法学习者",
+  "main_user_action": "给出测量区间，找该区间中分母最小的精确分数并核查证明",
+  "core_mechanism": "以Stern–Brocot与连分数批跃搜索开闭端点和有符号区间，输出相邻Farey界作为最优性证据",
+  "inputs_outputs": "精确十进制/分数端点→最简分母见证、跳跃记录、证书复核",
+  "distinct_from_related_projects": [
+    "Sturm隔离实根，本题在给定区间求最小分母且提供反证界"
+  ],
+  "project_path": "rational-lantern--fadabdc2--p14",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "开放端点与负数；相邻极窄区间避免线性枚举",
+  "uncertainty": "可独立复验的证书能否覆盖等最优及极窄情形",
+  "validation": "小分母穷举、开闭与极端长连分数"
+}

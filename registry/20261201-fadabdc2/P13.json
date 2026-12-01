@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P13",
+  "slot": "P13",
+  "name": "Press Trace",
+  "category": "D",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-fadabdc2/P13/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 622,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "编舞及舞台走位设计者",
+  "main_user_action": "编写舞者队形关键位及换位，自动排练和导出走位谱",
+  "core_mechanism": "在直线或分段轨迹上求同时刻最小间距与最近相遇时间并生成走位图",
+  "inputs_outputs": "舞者位置和拍点→轨迹分镜、碰面报告与可打印图谱",
+  "distinct_from_related_projects": [
+    "声学与舞台灯地址工具无人体走位机制"
+  ],
+  "project_path": "press-trace--fadabdc2--p13",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "同拍连续最近距离；多队形串联",
+  "uncertainty": "终点安全但中途相撞的诊断是否可靠",
+  "validation": "独立几何解、实际排练谱文件重开"
+}

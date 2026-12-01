@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P15",
+  "slot": "P15",
+  "name": "Proof of Weights",
+  "category": "B",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-fadabdc2/P15/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 624,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "喜欢推理与协作排程的玩家",
+  "main_user_action": "在多轮议会中通过有限提案权和投票计数推断隐藏偏好并达成章程",
+  "core_mechanism": "席位偏好按可观察的排序投票结算，利用已知表决逐步排除假设和结盟",
+  "inputs_outputs": "原创剧本和提案→投票、证据簿、结局与重玩",
+  "distinct_from_related_projects": [
+    "登记61审计既有排序选票，本游戏根据残缺表决证据主动试探未知偏好并完成章程"
+  ],
+  "project_path": "proof-of-weights--fadabdc2--p15",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "可辨识的议会配置；可达成的多结局",
+  "uncertainty": "观察是否足以支持可推理而非猜测的策略",
+  "validation": "穷举兼容画像、真实完整游戏复盘"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P06",
+  "slot": "P06",
+  "name": "Margin Anchor",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-fadabdc2/P06/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 615,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "数字校勘与批注文档维护者",
+  "main_user_action": "在文稿修订后核对旧批注还能否定位原引文，并输出可复核的重定位建议",
+  "core_mechanism": "解析W3C文本引用与位置选择器，在新文本中结合引文、前后文和原位置发现唯一、歧义及失落项",
+  "inputs_outputs": "Web Annotation JSON与新旧文本→重新定位后的批注、候选上下文和来源账单",
+  "distinct_from_related_projects": [
+    "书目依赖及字幕重定时已被登记，本题追踪文稿批注的文本锚点"
+  ],
+  "project_path": "margin-anchor--fadabdc2--p06",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "Unicode偏移与重复引文；不可靠的默认近邻",
+  "uncertainty": "重复段落能否安全标为歧义",
+  "validation": "用公开规范样例和真实公开文本构造并回读改变、删除、重复段落"
+}

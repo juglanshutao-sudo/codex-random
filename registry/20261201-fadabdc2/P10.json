@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P10",
+  "slot": "P10",
+  "name": "Carbon Chorus",
+  "category": "A",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-fadabdc2/P10/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 619,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "生成影像观众",
+  "main_user_action": "渲染一部用碳笔轨迹集体合写的短动画并可按种子再版",
+  "core_mechanism": "带领笔、迟滞跟随和擦除记忆的多声部运动，在原创分镜时间线上生成连续影像",
+  "inputs_outputs": "种子、时间与尺寸→可播放影片、代表帧和时间谱",
+  "distinct_from_related_projects": [
+    "线绕钉是静态路径，本题用记忆衰减和分镜构成时间作品"
+  ],
+  "project_path": "carbon-chorus--fadabdc2--p10",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "运动在时间上的可读性；真实编码与稳定复现",
+  "uncertainty": "阶段变化在影片尺度是否可辨",
+  "validation": "解码影片核对时长、关键帧和复现差异"
+}

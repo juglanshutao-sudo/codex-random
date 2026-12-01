@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P09",
+  "slot": "P09",
+  "name": "Reedline",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-fadabdc2/P09/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 618,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "喜爱连吃棋的玩家",
+  "main_user_action": "在原创残局及整盘对弈中选择趋近或退离吃子，并决定继续连走或停手",
+  "core_mechanism": "按Fanorona交叉点邻接与成排吃子规则，逐段约束禁止重复方向/回点，构建策略对弈与可重放残局",
+  "inputs_outputs": "局面及走子选择→合法连吃路径、证据、胜负与复盘",
+  "distinct_from_related_projects": [
+    "登记569已做冰壶；其他棋手逐子跳吃，本题沿趋近/退离方向成排取子并连走"
+  ],
+  "project_path": "reedline--fadabdc2--p09",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "同一步有两种取子方向；连走历史和强制吃子",
+  "uncertainty": "有限残局能否明确教学并给出有效对手",
+  "validation": "规则实例、独立残局求解、浏览器运行至少一次完整对局"
+}

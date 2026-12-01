@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P16",
+  "slot": "P16",
+  "name": "Knotfolio",
+  "category": "D",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-fadabdc2/P16/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 625,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "结绳图谱创作者",
+  "main_user_action": "编写多股辫子的交叉谱，校验末端顺序，导出可重印的编织指令",
+  "core_mechanism": "读取Artin辫群生成元序列，以逐交叉编译跟踪股线身份、上下关系和逆向解编",
+  "inputs_outputs": "股数与交叉词→穿行图SVG、逐股轨迹及逆谱",
+  "distinct_from_related_projects": [
+    "织机项目用经纬组织矩阵；本题是自由辫交叉的词与股线置换"
+  ],
+  "project_path": "knotfolio--fadabdc2--p16",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "交叉层次连续绘制；反编恢复与恒等变换",
+  "uncertainty": "长谱分页后能否对准股线",
+  "validation": "已知辫关系、逆向核对及真实导出观察"
+}

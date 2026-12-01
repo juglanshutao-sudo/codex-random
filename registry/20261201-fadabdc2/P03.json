@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P03",
+  "slot": "P03",
+  "name": "Issue Clock",
+  "category": "G",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-fadabdc2/P03/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 612,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "编译器调度研究者",
+  "main_user_action": "在同一依赖图改变延迟与资源配置，比较关键路径优先和压力感知列表调度及最优值",
+  "core_mechanism": "在多周期单发射模型上计算依赖就绪与操作延时，精确小图调度及逐周期重放校验",
+  "inputs_outputs": "DAG指令及寄存器预算→合法调度、峰值活跃数、工期和反例",
+  "distinct_from_related_projects": [
+    "登记336做物理寄存器分配，本题选择发射次序且测工期与虚拟活跃值"
+  ],
+  "project_path": "issue-clock--fadabdc2--p03",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "公平的调度目标；精确小图最优核验",
+  "uncertainty": "压低寄存器压力会在何种图牺牲工期",
+  "validation": "精确小图和多条件生成器，独立重放执行"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-fadabdc2",
+  "project_id": "20261201-fadabdc2-P01",
+  "slot": "P01",
+  "name": "Passage Clock",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-fadabdc2/P01/1",
+  "transaction_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "attempt_id": "e8cc81a8-fe98-424b-b8c0-eef91551d3c9",
+  "claim_sequence": 610,
+  "based_on_coordination_commit": "b6e64eee257d25fa859c5cfe0cdddee5ebba92c1",
+  "purpose": "随机过程研究者",
+  "main_user_action": "调整出生死亡链偏置与边界，观察首达条件和稀有事件误差",
+  "core_mechanism": "精确有理递推与(I−Q)数值解交叉验证，比较有偏、滞留和跨势垒链的蒙特卡洛漏检",
+  "inputs_outputs": "转移概率、持留率及起点→吸收概率、平均首达时间、零命中风险与所需轨迹数",
+  "distinct_from_related_projects": [
+    "顺序统计抽样按总体做停时检验，本题研究双吸收边界链的条件首达"
+  ],
+  "project_path": "passage-clock--fadabdc2--p01",
+  "work_branch": "lab/20261201-fadabdc2",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:20:55.817258+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人验证高风险机制",
+  "risks": "罕见边界样本数不足；有偏条件时间",
+  "uncertainty": "稀有边界在重复模拟中多常完全不被观测",
+  "validation": "小链精确解、独立种子及极限对称例"
+}
