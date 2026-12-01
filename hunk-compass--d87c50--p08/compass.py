@@ -13,12 +13,30 @@ import tempfile
 
 def candidates(source, anchor):
     """Return all 1-based starts of the anchor, including overlapping occurrences."""
-    if not anchor:
+    if not anchor or len(anchor) > len(source):
         return []
-    return [
-        i + 1 for i in range(len(source) - len(anchor) + 1)
-        if source[i] == anchor[0] and source[i:i + len(anchor)] == anchor
-    ]
+    # prefix[i] is the longest proper prefix ending at anchor[i]. Reuse that
+    # suffix instead of scanning the same source lines again after a mismatch.
+    prefix = [0] * len(anchor)
+    matched = 0
+    for i in range(1, len(anchor)):
+        while matched and anchor[i] != anchor[matched]:
+            matched = prefix[matched - 1]
+        if anchor[i] == anchor[matched]:
+            matched += 1
+        prefix[i] = matched
+
+    starts = []
+    matched = 0
+    for end, line in enumerate(source, 1):
+        while matched and line != anchor[matched]:
+            matched = prefix[matched - 1]
+        if line == anchor[matched]:
+            matched += 1
+        if matched == len(anchor):
+            starts.append(end - len(anchor) + 1)
+            matched = prefix[matched - 1]  # An overlapping occurrence may follow.
+    return starts
 
 
 class PatchError(ValueError):
@@ -87,9 +105,15 @@ def parse_patch(data):
         old, new = [], []
         changed = False
         while len(old) < old_count or len(new) < new_count:
-            if cursor == len(rows) or rows[cursor][:1] not in (b" ", b"+", b"-"):
+            if cursor == len(rows):
                 raise PatchError(f"patch line {cursor + 1}: incomplete hunk body")
-            prefix, content = rows[cursor][:1], rows[cursor][1:]
+            record = rows[cursor]
+            if record == b"\n":  # GNU diff --suppress-blank-empty, inside a counted body.
+                prefix, content = b" ", record
+            elif record[:1] in (b" ", b"+", b"-"):
+                prefix, content = record[:1], record[1:]
+            else:
+                raise PatchError(f"patch line {cursor + 1}: invalid hunk body record")
             cursor += 1
             if cursor < len(rows) and syntax(rows[cursor]) == EOF_MARK:
                 content = content[:-1]  # Remove LF supplied by diff's physical record.
@@ -112,6 +136,13 @@ def parse_patch(data):
     return labels, hunks
 
 
+def context_line(source, line_number):
+    if line_number < 1 or line_number > len(source):
+        return None
+    text = source[line_number - 1].removesuffix(b"\n").removesuffix(b"\r").decode()
+    return {"line": line_number, "text": text[:80], "truncated": len(text) > 80}
+
+
 def make_plan(source, hunks):
     diagnostics, problems, edits = [], [], []
     previous_end = 0
@@ -123,6 +154,15 @@ def make_plan(source, hunks):
         row = {"number": number, "header": hunk.header, "declared_old_start": hunk.old_start,
                "old_lines": len(hunk.old), "new_lines": len(hunk.new),
                "status": status, "candidates": matches, "offset": None}
+        if status == "ambiguous":
+            witnesses = []
+            for first in matches[:6]:
+                last = first + len(hunk.old) - 1
+                witnesses.append({"first_line": first, "last_line": last,
+                                  "before": context_line(source, first - 1),
+                                  "after": context_line(source, last + 1)})
+            row["candidate_context"] = witnesses
+            row["context_omitted"] = len(matches) - len(witnesses)
         diagnostics.append(row)
         if status != "unique":
             problems.append(f"hunk {number}: {status}")

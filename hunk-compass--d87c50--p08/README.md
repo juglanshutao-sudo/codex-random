@@ -27,12 +27,14 @@ Each hunk has its header, old and new line counts, declared old start, every mat
 | `missing` | No complete occurrence. Compare the old side of the named hunk with current source. |
 | `unanchored` | An insertion with an empty old side. Regenerate with surrounding context. |
 
+An ambiguous hunk includes up to six candidate spans and the line before and after each. Excerpts carry source line numbers and display at most 80 Unicode characters each. `context_omitted` counts unshown previews. `candidates` always lists every matching start. [Example with two candidates](evidence/ambiguity.json)
+
 The whole plan also checks hunk order, non-overlap, and any declared final newline boundary. A `unique` hunk can still belong to a blocked plan. A unique textual match establishes a position, and maintainers should inspect the resulting change for intent. Exit 0 reports `ready` or `written`. Exit 1 reports `blocked` with hunk diagnostics. Exit 2 reports input, patch-format or output errors. Normal reports are JSON on stdout. Argument usage errors go to stderr.
 
 ## Supported patches and publication
 
 - One UTF-8, NUL-free source and one ordinary unified file delta. Standard Git `diff --git` and ordinary regular-file `index` headers are accepted. File creation/deletion, mail envelopes, binary deltas, multi-file patches and extended mode/rename metadata are outside the format.
-- Matching preserves bytes, including indentation, CRLF payloads and final newlines. GNU-style `\ No newline at end of file` records identify unterminated data. Keep the patch's original transport line endings. The source and patch are read into memory.
+- Matching preserves bytes, including indentation, CRLF payloads and final newlines. GNU-style `\ No newline at end of file` records identify unterminated data. GNU `--suppress-blank-empty` context records count as exact empty lines. Keep the patch's original transport line endings. The source and patch are read into memory.
 - All searches use the same source snapshot. Reconstruction copies unchanged spans and interleaves the replacements in patch order. It publishes only after all hunks pass. Publication uses a private temporary file in the output directory and an atomic hard-link creation. Existing files, links and input aliases cause an error. The filesystem must support hard links. The result is private (mode 0600 on this Linux host) and carries reconstructed content only.
 - The default run is read-only. Original source bytes and patch bytes are preserved in either mode.
 
@@ -55,4 +57,4 @@ diff -U1 --label a/maintenance.ini --label b/maintenance.ini fixtures/base.ini f
 patch --dry-run --batch --fuzz=0 fixtures/current.ini fixtures/tune.patch
 ```
 
-GNU diff exits 1 when it finds differences. These optional comparison tools are unnecessary for normal operation. The recorded runtime is Python 3.12.14 on Linux with standard library only. Test-driven development and verification skills informed the tests and recorded checks. [Iteration history](ROUNDS.md) · [Test output](evidence/v1-tests.txt)
+GNU diff exits 1 when it finds differences. These optional comparison tools are unnecessary for normal operation. The recorded runtime is Python 3.12.14 on Linux with standard library only. Test-driven development and verification skills informed the tests and recorded checks. [Iteration history](ROUNDS.md) · [Current test output](evidence/v3-tests.txt) · [Repeated-context search benchmark](evidence/v3-search.json) · [Independent review](REVIEW.md)

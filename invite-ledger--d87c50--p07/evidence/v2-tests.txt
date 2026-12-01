@@ -1,0 +1,20 @@
+test_atomic_error_and_provenance (test_files.FilesTests.test_atomic_error_and_provenance) ... ok
+test_conflict_exit_and_candidates (test_files.FilesTests.test_conflict_exit_and_candidates) ... ok
+test_datatypes_and_folded_unicode (test_files.FilesTests.test_datatypes_and_folded_unicode) ... ok
+test_end_to_end (test_files.FilesTests.test_end_to_end) ... ok
+test_literal_backslash_N_survives_payload_encoding (test_files.FilesTests.test_literal_backslash_N_survives_payload_encoding) ... ok
+test_organizer_collision_aborts (test_files.FilesTests.test_organizer_collision_aborts) ... ok
+test_reject_invalid_or_unsupported (test_files.FilesTests.test_reject_invalid_or_unsupported) ... ok
+test_cancel_arriving_first_and_all_orders (test_reconcile.RevisionTests.test_cancel_arriving_first_and_all_orders) ... ok
+test_instance_cancel_does_not_cancel_master (test_reconcile.RevisionTests.test_instance_cancel_does_not_cancel_master) ... ok
+test_stamp_breaks_sequence_tie_and_equal_rank_preserves_conflict (test_reconcile.RevisionTests.test_stamp_breaks_sequence_tie_and_equal_rank_preserves_conflict) ... ok
+test_whole_cancel_suppresses_exception_until_fresh_instance (test_reconcile.RevisionTests.test_whole_cancel_suppresses_exception_until_fresh_instance) ... ok
+test_cancel_before_any_request_then_add_older_request_to_inbox (test_temporal.TemporalTests.test_cancel_before_any_request_then_add_older_request_to_inbox) ... ok
+test_detached_exception_can_precede_any_master (test_temporal.TemporalTests.test_detached_exception_can_precede_any_master) ... ok
+test_known_master_requires_compatible_recurrence_type (test_temporal.TemporalTests.test_known_master_requires_compatible_recurrence_type) ... ok
+test_master_changes_temporal_type_after_old_exception (test_temporal.TemporalTests.test_master_changes_temporal_type_after_old_exception) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.893s
+
+OK
