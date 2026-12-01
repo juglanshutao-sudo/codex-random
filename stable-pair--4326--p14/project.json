@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-43268cd3-P14",
+  "batch_id": "20261201-43268cd3",
+  "slot": "P14",
+  "category": "G",
+  "owner": "/root/p14",
+  "project_path": "stable-pair--4326--p14",
+  "purpose": "离散算法与市场设计学习者",
+  "main_user_action": "比较双边提案下的匹配，提交分配核查不稳定的证人对",
+  "core_mechanism": "带不完整偏好表的 deferred acceptance、阻塞对验证及两端极值",
+  "title": "稳配证词",
+  "keywords": [
+    "偏好表",
+    "稳定匹配",
+    "可达搭档"
+  ],
+  "run": "python3 stable_pair.py partners fixtures/partner-gap.json A --side left",
+  "demand_evidence": "https://doc.sagemath.org/html/en/reference/game_theory/sage/game_theory/matching_game.html",
+  "demo": "evidence/partners.json",
+  "version": "V3",
+  "exploration": false,
+  "verified_code": "9fedff994926a452534d42a3e49074c7ffc986de",
+  "evidence": [
+    "evidence/v3-tests.txt",
+    "evidence/partners.json",
+    "fixtures/partner-gap.json"
+  ],
+  "independent_reviews": [
+    {
+      "role": "review",
+      "reviewer": "/root/p12",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P14-review.md"
+    },
+    {
+      "role": "final",
+      "reviewer": "/root/p12",
+      "report": "../_lab/batches/20261201-43268cd3/reviews/P14-final.md"
+    }
+  ],
+  "review": "../_lab/batches/20261201-43268cd3/reviews/P14-final.md",
+  "status": "独立复验通过"
+}

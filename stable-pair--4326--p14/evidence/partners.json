@@ -1,0 +1,122 @@
+{
+  "side": "left",
+  "person": "A",
+  "options": [
+    {
+      "partner": "Y",
+      "rank": 1,
+      "status": "attainable",
+      "witness": [
+        [
+          "A",
+          "Y"
+        ],
+        [
+          "B",
+          "Z"
+        ],
+        [
+          "C",
+          "X"
+        ],
+        [
+          "D",
+          "W"
+        ]
+      ],
+      "changed_left": []
+    },
+    {
+      "partner": "Z",
+      "rank": 2,
+      "status": "unattainable",
+      "unmatched_required": {
+        "left": [
+          "B",
+          "C",
+          "D"
+        ],
+        "right": [
+          "Y"
+        ]
+      }
+    },
+    {
+      "partner": "X",
+      "rank": 3,
+      "status": "attainable",
+      "witness": [
+        [
+          "A",
+          "X"
+        ],
+        [
+          "B",
+          "Z"
+        ],
+        [
+          "C",
+          "Y"
+        ],
+        [
+          "D",
+          "W"
+        ]
+      ],
+      "changed_left": [
+        {
+          "left": "A",
+          "before": "Y",
+          "after": "X"
+        },
+        {
+          "left": "C",
+          "before": "X",
+          "after": "Y"
+        }
+      ]
+    },
+    {
+      "partner": "W",
+      "rank": 4,
+      "status": "attainable",
+      "witness": [
+        [
+          "A",
+          "W"
+        ],
+        [
+          "B",
+          "Z"
+        ],
+        [
+          "C",
+          "Y"
+        ],
+        [
+          "D",
+          "X"
+        ]
+      ],
+      "changed_left": [
+        {
+          "left": "A",
+          "before": "Y",
+          "after": "W"
+        },
+        {
+          "left": "C",
+          "before": "X",
+          "after": "Y"
+        },
+        {
+          "left": "D",
+          "before": "W",
+          "after": "X"
+        }
+      ]
+    }
+  ],
+  "can_be_unmatched": false,
+  "unmatched_witness": null
+}

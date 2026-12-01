@@ -10,6 +10,8 @@ class Layout:
     weights: tuple
 
     def basis(self, x):
+        if not math.isfinite(x) or not -1 <= x <= 1:
+            raise ValueError("query must be finite and in [-1, 1]")
         distances = [x - node for node in self.nodes]
         nearest = min(range(len(distances)), key=lambda i: abs(distances[i]))
         scale = distances[nearest]
@@ -22,7 +24,7 @@ class Layout:
 
 
 def layout(name, degree):
-    if not isinstance(degree, int) or not 1 <= degree <= 24:
+    if type(degree) is not int or not 1 <= degree <= 24:
         raise ValueError("degree must be an integer between 1 and 24")
     if name == "uniform":
         nodes = [(2 * j - degree) / degree for j in range(degree + 1)]

@@ -1,0 +1,17 @@
+{
+  "type": "FeatureCollection",
+  "name": "Kilo 2015, three published storm centers",
+  "features": [{
+      "type": "Feature",
+      "id": "KILO-2015",
+      "properties": {
+        "storm": "Kilo",
+        "reported_centers_utc": ["2015-08-31T15:00Z", "2015-09-01T09:00Z", "2015-09-02T15:00Z"],
+        "source": "https://www.nasa.gov/missions/aqua/kilo-central-pacific/"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [[[-179.3, 21.5], [-179.6, 22.9], [-180, 23.33076923076923076923076923076923]], [[180, 23.33076923076923076923076923076923], [179.1, 24.3]]]
+      }
+    }]
+}

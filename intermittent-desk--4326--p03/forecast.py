@@ -42,7 +42,7 @@ def daily_rates(series):
 
 def score(series, warmup, *, daily=None, weekly=None):
     """Score complete weeks; retain single-day errors on a partial final week."""
-    if warmup < 0 or len(series) - warmup < 7:
+    if type(warmup) is not int or warmup < 0 or len(series) - warmup < 7:
         raise ValueError('至少保留 7 个完整测试日，热身天数须为非负整数')
     if any(type(x) is not int or x < 0 or x > 2**53 - 1 for x in series):
         raise ValueError('需求必须为 0 至 2^53−1 的整数')

@@ -1,0 +1,215 @@
+$timescale 1 ns $end
+$scope module bench $end
+$var wire 1 v0 clk $end
+$var wire 1 v1 carry2 $end
+$var wire 1 v2 carry3 $end
+$var wire 1 v3 clear $end
+$var wire 1 v4 d0 $end
+$var wire 1 v5 d1 $end
+$var wire 1 v6 d2 $end
+$var wire 1 v7 d3 $end
+$var wire 1 v8 nine $end
+$var reg 1 v9 q0 $end
+$var reg 1 v10 q1 $end
+$var reg 1 v11 q2 $end
+$var reg 1 v12 q3 $end
+$var wire 1 v13 reset $end
+$var wire 1 v14 sum0 $end
+$var wire 1 v15 sum1 $end
+$var wire 1 v16 sum2 $end
+$var wire 1 v17 sum3 $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0v0
+0v1
+0v2
+1v3
+0v4
+0v5
+0v6
+0v7
+0v8
+0v9
+0v10
+0v11
+0v12
+1v13
+1v14
+0v15
+0v16
+0v17
+$end
+#5
+1v0
+#10
+0v0
+0v3
+1v4
+0v13
+#15
+1v0
+0v4
+1v5
+1v9
+0v14
+1v15
+#20
+0v0
+#25
+1v0
+1v4
+0v9
+1v10
+1v14
+#30
+0v0
+#35
+1v0
+1v1
+0v4
+0v5
+1v6
+1v9
+0v14
+0v15
+1v16
+#40
+0v0
+#45
+1v0
+0v1
+1v4
+0v9
+0v10
+1v11
+1v14
+#50
+0v0
+#55
+1v0
+0v4
+1v5
+1v9
+0v14
+1v15
+#60
+0v0
+#65
+1v0
+1v4
+0v9
+1v10
+1v14
+#70
+0v0
+#75
+1v0
+1v1
+1v2
+0v4
+0v5
+0v6
+1v7
+1v9
+0v14
+0v15
+0v16
+1v17
+#80
+0v0
+#85
+1v0
+0v1
+0v2
+1v4
+0v9
+0v10
+0v11
+1v12
+1v14
+#90
+0v0
+#95
+1v0
+1v3
+0v4
+0v7
+1v8
+1v9
+0v14
+1v15
+#100
+0v0
+#105
+1v0
+0v3
+1v4
+0v8
+0v9
+0v12
+1v14
+0v15
+0v17
+#110
+0v0
+#115
+1v0
+0v4
+1v5
+1v9
+0v14
+1v15
+#120
+0v0
+#125
+1v0
+1v4
+0v9
+1v10
+1v14
+#130
+0v0
+1v3
+0v4
+0v5
+1v13
+#135
+1v0
+0v10
+0v15
+#140
+0v0
+0v3
+1v4
+0v13
+#145
+1v0
+0v4
+1v5
+1v9
+0v14
+1v15
+#150
+0v0
+#155
+1v0
+1v4
+0v9
+1v10
+1v14
+#160
+0v0
+#165
+1v0
+1v1
+0v4
+0v5
+1v6
+1v9
+0v14
+0v15
+1v16
+#170
+0v0

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Inv Delta",
+          "rules": [
+            {
+              "id": "inventory/removed",
+              "shortDescription": {
+                "text": "Published reference target disappeared"
+              }
+            },
+            {
+              "id": "inventory/absent",
+              "shortDescription": {
+                "text": "Watched reference target absent in both inventories"
+              }
+            },
+            {
+              "id": "inventory/moved",
+              "shortDescription": {
+                "text": "Published reference target changed URI"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "inventory/removed",
+          "level": "error",
+          "message": {
+            "text": "Published reference target disappeared. py:function harbor.open. Same-URI candidate(s): harbor.read"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/watch.tsv"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/watch.tsv"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "inventoryKey/v1": "691a1b83334f251611f5069f6a682ff4b8cd938b745492f7cda7907d4d7c4f18"
+          },
+          "properties": {
+            "blocking": true,
+            "before": "api.html#reader",
+            "after": null
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/quickstart.rst"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              },
+              "id": 1,
+              "message": {
+                "text": "docs/quickstart.rst:24"
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/import.md"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              },
+              "id": 2,
+              "message": {
+                "text": "docs/import.md:18"
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "inventory/moved",
+          "level": "warning",
+          "message": {
+            "text": "Published reference target changed URI. std:label Getting started ('getting-started.html' → 'guide/intro.html')"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/watch.tsv"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "inventoryKey/v1": "b6e528aa511ad9b61308315a3a31fb2981686b1d835f6b00c34a4ac482cc87d0"
+          },
+          "properties": {
+            "blocking": false,
+            "before": "getting-started.html",
+            "after": "guide/intro.html"
+          },
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/index.md"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "id": 1,
+              "message": {
+                "text": "docs/index.md:9"
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "schema": 1,
+        "old": {
+          "project": "Harbor",
+          "version": "1.4",
+          "entries": 6,
+          "sha256": "16ba241080f603535562c6df0b23026a2dcb4692ca6012bf25ad960b91b30984"
+        },
+        "new": {
+          "project": "Harbor",
+          "version": "2.0",
+          "entries": 6,
+          "sha256": "3ff5b1463951b6b90868977d93c7bba1f4b741072537a63e05268ddbd5aa24dd"
+        },
+        "scope": "watch",
+        "fail_on": "loss",
+        "counts": {
+          "removed": 1,
+          "absent": 0,
+          "moved": 1,
+          "added": 0,
+          "unchanged": 2
+        },
+        "blockers": 1
+      }
+    }
+  ]
+}
