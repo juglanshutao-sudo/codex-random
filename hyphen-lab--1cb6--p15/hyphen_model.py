@@ -131,7 +131,7 @@ def restore(path):
     if m.get("data_sha256") != sha256(DATA.read_bytes()).hexdigest():
         raise ValueError("模型对应的源词表与本地版本不同")
     if not isinstance(m.get("weights"), dict) or not m["weights"] or not all(
-            type(v) in (int, float) and math.isfinite(v) for v in m["weights"].values()):
+            type(v) in (int, float) and abs(v) <= 1e100 and math.isfinite(v) for v in m["weights"].values()):
         raise ValueError("模型权重无效")
     if not isinstance(m.get("corrections"), dict):
         raise ValueError("模型缺少勘误表")
@@ -194,8 +194,12 @@ def evaluate(model):
         raise ValueError("此模型的人工勘误已覆盖测试组。请用原始发布模型运行独立评估")
     for w, label in model["corrections"].items():
         training[w] = decode(label)[1]
+    from tex_patterns import PlainPatterns
+    reference = PlainPatterns()
     pairs = adjacent_baseline(training)
     return {"protocol": "SHA256 of lower-case first five characters; buckets 0,1 held out",
             "counts": {f: sum(fold(w) == f for w in all_words) for f in ("train","dev","test")},
             "model": measure(test, lambda w: guess(model, w)),
+            "plain_tex": measure(test, reference.positions),
+            "agreement": measure(test, lambda w: guess(model, w) & reference.positions(w)),
             "adjacent_majority": measure(test, lambda w: {i for i in range(1,len(w)) if w[i-1:i+1] in pairs})}
