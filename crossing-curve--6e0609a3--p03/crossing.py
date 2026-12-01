@@ -64,9 +64,14 @@ def simulate(config):
 
 def sample_statistics(rows):
     batches = len(rows)
-    means = [math.fsum(column) / batches for column in zip(*rows)]
-    centered = [[x-m for x, m in zip(row, means)] for row in rows]
-    columns = list(zip(*centered))
+    means, columns = [], []
+    for values in zip(*rows):
+        # Center small differences first; constant data then has exactly zero spread.
+        anchor = values[0]
+        offsets = [value - anchor for value in values]
+        mean_offset = math.fsum(offsets) / batches
+        means.append(anchor + mean_offset)
+        columns.append([offset - mean_offset for offset in offsets])
     covariance = [[math.fsum(x*y for x, y in zip(left, right)) / (batches-1)
                    for right in columns] for left in columns]
     se = [math.sqrt(covariance[i][i] / batches) for i in range(len(means))]
@@ -86,10 +91,13 @@ def validate(raw):
     n, budget = config["side"]**2, config["budget"]
     if len(raw["batches"]) != config["batches"]:
         raise ValueError("batch count mismatch")
+    # With fewer than side vacant sites at least one full vertical column is open.
+    latest_crossing = n - config["side"] + 1
     for idx, row in enumerate(raw["batches"]):
         counts, wins = row["threshold_histogram"], row["bfs_crossings"]
         if (row["id"] != idx or len(counts) != n+1 or sum(counts) != budget or
-                any(type(x) is not int or x < 0 for x in counts) or any(counts[:config["side"]])):
+                any(type(x) is not int or x < 0 for x in counts) or any(counts[:config["side"]])
+                or any(counts[latest_crossing + 1:])):
             raise ValueError(f"invalid threshold histogram for batch {idx}")
         if (len(wins) != len(PROBABILITIES) or
                 any(type(x) is not int or not 0 <= x <= budget//7 for x in wins)):

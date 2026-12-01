@@ -41,6 +41,19 @@ class ExperimentTests(unittest.TestCase):
             self.assertAlmostEqual(exact, mean)
         self.assertIsNone(result["protocol"]["central_ratio"])
 
+    def test_constant_permutation_has_zero_variance_across_thirteen_batches(self):
+        result = analyze(simulate(configuration(1, 13, 7, 42)))
+        arm = result["statistics"]["permutation"]
+        self.assertEqual(arm["pooled_standard_error"], [0.0] * 7)
+        self.assertEqual(result["protocol"]["central_decision"], "undefined")
+        self.assertIsNone(result["protocol"]["central_ratio"])
+
+    def test_reject_impossibly_late_first_crossing(self):
+        raw = simulate(configuration(2, 2, 7, 42))
+        raw["batches"][0]["threshold_histogram"] = [0, 0, 0, 0, 7]
+        with self.assertRaisesRegex(ValueError, "threshold histogram"):
+            analyze(raw)
+
     def test_reject_malformed_data(self):
         raw = simulate(configuration(3, 2, 7, 23))
         raw["batches"][0]["threshold_histogram"][0] += 1
