@@ -1,0 +1,13 @@
+{
+  "id":"20261201-7ef6eccb27-P06",
+  "name":"Mix Ticket · 分段面团称量单",
+  "category":"C",
+  "use":"Scale a bread formula to a piece order and print preferment and final-mix weigh sheets.",
+  "mechanism":"Rational baker percentages, staged mass subtraction and largest-remainder scale-unit apportionment.",
+  "status":"in_review",
+  "version":"V1",
+  "keywords":["bread","weigh-out","preferment","baker percentages","mass conservation"],
+  "run":"python mix_ticket.py examples/rye.json --pieces 13 --piece-g 93.7 --scale-g 0.5",
+  "evidence":["evidence/v0-plan.md","evidence/v0.txt","evidence/v1.txt","verify.py"],
+  "demo":"evidence/rye-ticket.txt"
+}
