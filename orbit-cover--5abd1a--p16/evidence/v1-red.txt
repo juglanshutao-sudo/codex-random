@@ -1,0 +1,41 @@
+.FFF
+======================================================================
+FAIL: test_chiral_reflection (test_compiler.Compiler.test_chiral_reflection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_compiler.py", line 54, in test_chiral_reflection
+    self.assertEqual(self.report(puzzle([".#", ".#", "##"], shapes, False))[0]["solution_count"], 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_compiler.py", line 28, in report
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/orbit-cover--5abd1a--p16/orbitcover.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_identical_rotated_aliases_counted_once (test_compiler.Compiler.test_identical_rotated_aliases_counted_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_compiler.py", line 33, in test_identical_rotated_aliases_counted_once
+    report, out = self.report(data)
+                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_compiler.py", line 28, in report
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/orbit-cover--5abd1a--p16/orbitcover.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_zero_one_cutoff (test_compiler.Compiler.test_zero_one_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_compiler.py", line 42, in test_zero_one_cutoff
+    report, _ = self.report(data)
+                ^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_compiler.py", line 28, in report
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab/orbit-cover--5abd1a--p16/orbitcover.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.082s
+
+FAILED (failures=3)

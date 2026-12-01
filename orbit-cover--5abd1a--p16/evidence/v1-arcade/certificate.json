@@ -1,0 +1,29 @@
+{
+  "solution_count": 13,
+  "exhaustive": true,
+  "verdict": "multiple",
+  "stop_reason": "search_exhausted",
+  "nodes": 45,
+  "placements": 16,
+  "board_cells": 12,
+  "inventory_area": 12,
+  "equivalence": "fixed board coordinates; identical tile copies interchangeable",
+  "inventory": [
+    {
+      "tile": "A",
+      "aliases": [
+        "Rail",
+        "Post"
+      ],
+      "count": 6,
+      "orientations": 2
+    }
+  ],
+  "schema": "orbitcover-certificate/1",
+  "limits": {
+    "max_nodes": null,
+    "max_solutions": null,
+    "timeout": null
+  },
+  "source_sha256": "2055f1602f19a4e75d43e071b7a2165a8265bf425c2181e291f09d34cb61cd7e"
+}
