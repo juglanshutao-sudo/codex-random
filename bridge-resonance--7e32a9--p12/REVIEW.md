@@ -8,3 +8,7 @@ Reviewer `/root/review_p12` independently tested the V1 snapshot `1777b8d`. Brow
 | V3 | A disconnected replay matches the last plucked string, holding its excitation, frequency and gains fixed. A labeled time axis gives the two audition traces the same scale. | Both Chromium viewports measured channel B peak 0.2862 during coupled A playback and exact zero during disconnected replay. The phrase WAV was byte-identical before and during the replay. [Coupled screenshot](evidence/coupled.png) · [Disconnected screenshot](evidence/disconnected.png). |
 
 Independent verification of V2 and V3 is pending.
+
+## 冻结版独立复验
+
+评审任务 `/root/review_p12` 独立复验 `216f624e`。4 项测试通过。桌面与小屏 Chromium 实际将信号送往音频输出，耦合 B 峰 0.2862，断桥 B 峰 0。试听图与时间范围更新，重开保留参数精度，导出的乐句 WAV 逐字节一致。实际打开四张更新截图。未进行实体扬声器听验。初审两项问题关闭。
