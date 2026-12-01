@@ -52,13 +52,18 @@ def depth_scale(unit):
 
 
 def factor(source, target):
-    a, b = source.upper(), target.upper()
-    if not a or not b:
+    if not source or not target:
         raise InputError("blank channel unit; supply an audited unit in the LAS")
-    if a == b:
+    if source == target:
         return Fraction(1)
-    for family in (LENGTH, {"V": 1, "MV": Fraction(1,1000)}, {"GAPI": 1, "API": 1},
-                   {"V/V": 1, "CFCF": 1, "%": Fraction(1,100)}):
+    # Only enumerated spellings are aliases. Case encodes SI prefix magnitude.
+    aliases = {"ft": "FT", "f": "F", "m": "M", "in": "IN", "cm": "CM", "mm": "MM",
+               "api": "API", "gapi": "GAPI", "gAPI": "GAPI", "v/v": "V/V", "cfcf": "CFCF"}
+    a, b = aliases.get(source, source), aliases.get(target, target)
+    families = (LENGTH, {"V": 1, "mV": Fraction(1,1000)},
+                {"mPa": Fraction(1,1000), "Pa": 1, "kPa": 1000, "MPa": 1000000},
+                {"GAPI": 1, "API": 1}, {"V/V": 1, "CFCF": 1, "%": Fraction(1,100)})
+    for family in families:
         if a in family and b in family:
             return Fraction(family[a]) / family[b]
     raise InputError(f"incompatible or unsupported units {source!r} -> {target!r}")
@@ -120,7 +125,7 @@ def read_las(path):
             if not match:
                 raise InputError(f"{path}:{ln}: malformed header {s!r}")
             name, unit, value = match.groups()
-            name, unit = name.upper(), unit.upper()
+            name = name.upper()
             if section == "C":
                 counts[name] += 1
                 curves.append(Curve(name, unit, counts[name], desc.strip()))

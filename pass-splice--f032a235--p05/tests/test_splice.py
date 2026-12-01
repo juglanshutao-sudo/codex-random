@@ -120,6 +120,23 @@ class SpliceCase(unittest.TestCase):
         self.assertEqual(cmd().returncode,2)
         self.assertEqual((self.out/"sources.csv").read_bytes(),preserved)
 
+    def test_pressure_prefix_and_original_units(self):
+        self.edit("up.las","GR.GAPI","GR.mPa")
+        self.edit("down.las","GR.GAPI","GR.MPa")
+        self.cfg["channels"][0]["unit"] = "MPa"
+        self.run_plan()
+        self.assertEqual([r["gamma"] for r in self.rows("depth.csv")],["0.00000003","200","0.00000001"])
+        self.assertEqual([r["source_unit"] for r in self.rows("sources.csv")][:2],["mPa","MPa"])
+
+    def test_unknown_symbol_requires_exact_spelling(self):
+        self.assertEqual(factor("xUnit","xUnit"),1)
+        for a,b in [("xUnit","XUNIT"),("MV","mV"),("Mm","mm"),("mpa","MPa")]:
+            with self.subTest(a=a,b=b), self.assertRaises(InputError):
+                factor(a,b)
+        self.assertEqual(factor("mV","V"),Fraction(1,1000))
+        self.assertEqual(factor("API","gAPI"),1)
+        self.assertEqual(factor("ft","F"),1)
+
     def test_grid_boundaries_exact_math(self):
         for depth, expected in [("-0.9","-1"),("0.1","0")]:
             self.assertEqual(snap(Fraction(depth),(0,1,Fraction("0.1"))),Fraction(expected))
