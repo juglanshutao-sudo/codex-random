@@ -30,10 +30,11 @@ def split_rows(runner):
 
 def card_text(r):
     lines = [f'#{r["bib"]}  {r["name"]}  /  {r["course"]}', f'{r["status"]}  ·  用时 {duration(r["elapsed_s"])}  ·  名次 {shown(r["rank"])}',
-             f'最优对应数 {r["alignment_count"]}', "路线位  点号      原始位     时刻        单段        累计        状态"]
+             f'最优对应数 {r["alignment_count"]}', "路线位  点号      原始位     时刻        单段        累计        来源             状态"]
     for cell in split_rows(r):
+        source = f'punches.csv:{cell["source_row"]}' if cell["source_row"] is not None else "—"
         lines.append(f'{cell["sequence"]:>4}   {cell["code"]:<8} {shown(cell["raw_position"]):>4}    '
-                     f'{duration(cell["time"]):>8}   {duration(cell["leg_s"]):>8}   {duration(cell["elapsed_s"]):>8}    {cell["state"]}')
+                     f'{duration(cell["time"]):>8}   {duration(cell["leg_s"]):>8}   {duration(cell["elapsed_s"]):>8}    {source:<15}  {cell["state"]}')
     for p in r["extras"]:
         lines.append(f'Additional   raw #{p["position"]}   {p["code"]}   {duration(p["time"])}   punches.csv:{p["source_row"]}')
     if r["issues"]:
