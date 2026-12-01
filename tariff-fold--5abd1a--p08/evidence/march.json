@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "tariff": "London teaching model",
   "zone": "Europe/London",
   "currency": "GBP",
@@ -9,8 +9,43 @@
     "elapsed_seconds": 5400,
     "input_kwh": "41/200",
     "allocated_kwh": "41/200",
-    "modeled_charge": "41/1000"
+    "modeled_charge": "41/1000",
+    "lower_charge": "41/1000",
+    "upper_charge": "41/1000"
   },
+  "reading_audit": [
+    {
+      "csv_line": 2,
+      "utc_start": "2023-03-26T00:00:00+00:00",
+      "utc_end": "2023-03-26T00:30:00+00:00",
+      "input_kwh": "9/200",
+      "allocated_kwh": "9/200",
+      "modeled_charge": "9/1000",
+      "lower_charge": "9/1000",
+      "upper_charge": "9/1000"
+    },
+    {
+      "csv_line": 3,
+      "utc_start": "2023-03-26T00:30:00+00:00",
+      "utc_end": "2023-03-26T01:00:00+00:00",
+      "input_kwh": "39/500",
+      "allocated_kwh": "39/500",
+      "modeled_charge": "39/2500",
+      "lower_charge": "39/2500",
+      "upper_charge": "39/2500"
+    },
+    {
+      "csv_line": 4,
+      "utc_start": "2023-03-26T01:00:00+00:00",
+      "utc_end": "2023-03-26T01:30:00+00:00",
+      "input_kwh": "41/500",
+      "allocated_kwh": "41/500",
+      "modeled_charge": "41/2500",
+      "lower_charge": "41/2500",
+      "upper_charge": "41/2500"
+    }
+  ],
+  "unmetered_gaps": [],
   "segments": [
     {
       "csv_line": 2,

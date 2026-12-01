@@ -153,10 +153,18 @@ def segments(start, end, tariff):
 
 def calculate(tariff, lines):
     readings = read_meter(lines)
-    ledger, input_kwh, allocated, charge, elapsed = [], Fraction(), Fraction(), Fraction(), 0
+    ledger, audit, gaps = [], [], []
+    input_kwh = allocated = charge = lower = upper = Fraction()
+    elapsed = 0
+    previous_end = None
     for start, end, line, energy in readings:
         duration = (end - start) // SECOND
-        row_sum = Fraction()
+        if previous_end is not None and start > previous_end:
+            gaps.append(dict(utc_start=previous_end.isoformat(), utc_end=start.isoformat(),
+                             elapsed_seconds=(start - previous_end) // SECOND))
+        previous_end = end
+        row_sum = row_charge = Fraction()
+        active_rates = set()
         for a, b, band in segments(start, end, tariff):
             seconds = (b - a) // SECOND
             share = energy * seconds / duration
@@ -167,16 +175,27 @@ def calculate(tariff, lines):
                                start_fold=local.fold, band=band, elapsed_seconds=seconds,
                                rate_per_kwh=str(tariff.rates[band]), kwh=str(share), charge=str(price)))
             row_sum += share
-            charge += price
+            row_charge += price
+            active_rates.add(tariff.rates[band])
             elapsed += seconds
         if row_sum != energy:
             raise ArithmeticError(f"failed energy reconciliation on CSV line {line}")
         input_kwh += energy
         allocated += row_sum
-    return {"schema": 1, "tariff": tariff.name, "zone": str(tariff.zone), "currency": tariff.currency,
+        floor = energy * min(active_rates)
+        ceiling = energy * max(active_rates)
+        audit.append(dict(csv_line=line, utc_start=start.isoformat(), utc_end=end.isoformat(),
+                          input_kwh=str(energy), allocated_kwh=str(row_sum), modeled_charge=str(row_charge),
+                          lower_charge=str(floor), upper_charge=str(ceiling)))
+        charge += row_charge
+        lower += floor
+        upper += ceiling
+    return {"schema": 2, "tariff": tariff.name, "zone": str(tariff.zone), "currency": tariff.currency,
             "model": "uniform power within each input interval, energy charges only",
             "totals": dict(readings=len(readings), elapsed_seconds=elapsed, input_kwh=str(input_kwh),
-                           allocated_kwh=str(allocated), modeled_charge=str(charge)), "segments": ledger}
+                           allocated_kwh=str(allocated), modeled_charge=str(charge),
+                           lower_charge=str(lower), upper_charge=str(upper)),
+            "reading_audit": audit, "unmetered_gaps": gaps, "segments": ledger}
 
 
 def unique_pairs(pairs):
