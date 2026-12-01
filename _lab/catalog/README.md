@@ -2,7 +2,7 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
-## 视觉与交互作品（26）
+## 视觉与交互作品（27）
 
 - [退格以后](../../after-backspace--52f415bb--p14/) · 已登记。击键和回车合成声演化为取自首段的再录声部
 - [潮块 · Block Tide](../../block-tide--f032a235--p10/) · 独立审查中。交替偏移分块上的可逆置换，支持前进、逆转、种子和印版导出 [体验](../../block-tide--f032a235--p10/README.md) [审查](../../block-tide--f032a235--p10/reviews/README.md)
@@ -27,6 +27,7 @@
 - [波光灯室 · Ripple Lantern](../../ripple-lantern--a9f31e--p16/) · 完成。根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理 [体验](../../ripple-lantern--a9f31e--p16/index.html) [审查](../../ripple-lantern--a9f31e--p16/docs/review.md)
 - [双页笔迹 · Sheet Moth · sheet-moth](../../sheet-moth--fen--p15/) · 研发及独立复验通过。沿用户采样曲线连续延拓复平方根，以绕数与层交换生成双页绘图 [体验](../../sheet-moth--fen--p15/index.html) [审查](../../sheet-moth--fen--p15/../_lab/batches/20261201-fen-781d/reviews/P15-final.md)
 - [日迹底片](../../solar-emulsion--2791--p11/) · 已完成。逐时求太阳高度方位投影到固定相机，按每日云隙累积光化密度形成可复现的影像 [体验](../../solar-emulsion--2791--p11/evidence/v3/reading-print.jpg) [审查](../../solar-emulsion--2791--p11/reviews/README.md)
+- [频域留白 · Spectral Void](../../spectral-void--7e32a9--p16/) · 已完成。时频掩膜笔刷、窗平方归一化重叠相加，以及原声/差分试听 [体验](../../spectral-void--7e32a9--p16/evidence/edited-demo.wav) [审查](../../spectral-void--7e32a9--p16/REVIEW.md)
 - [Strata Press](../../strata-press--fe49a5ab--p10/) · 独立复验通过。沉积、侵蚀和分段断层位移合成可重建的二维剖面 [体验](../../strata-press--fe49a5ab--p10/index.html) [审查](../../strata-press--fe49a5ab--p10/REVIEW.md)
 - [Type Tide](../../type-tide--a93e6c--p15/) · 独立评审中。字形遮罩、排版运动与逐镜连续时间合成 [体验](../../type-tide--a93e6c--p15/film/salt-in-the-teeth.mp4)
 - [Vein Garden](../../vein-garden--a93e6c--p10/) · 独立评审中。局部竞争的空间殖民分枝，记录生长结构 [体验](../../vein-garden--a93e6c--p10/index.html) [审查](../../vein-garden--a93e6c--p10/docs/reviews/independent-v1.md)

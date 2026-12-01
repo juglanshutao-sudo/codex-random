@@ -4768,6 +4768,21 @@
     "path": "sounding-isles"
   },
   {
+    "title": "频域留白 · Spectral Void",
+    "summary": "时频掩膜笔刷、窗平方归一化重叠相加，以及原声/差分试听",
+    "category": "A",
+    "status": "已完成",
+    "source": "spectral-void--7e32a9--p16/project.json",
+    "source_sha256": "adc623b263330041f7fa25bdcb9f2b3814a5d4ac4abd0c371a95656b6131f603",
+    "project_id": "20261202-7e32a9-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/edited-demo.wav",
+    "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+    "batch_id": "20261202-7e32a9",
+    "path": "spectral-void--7e32a9--p16"
+  },
+  {
     "title": "Spill Order · 表达式寄存器实验台",
     "summary": "Ershov数指导子树顺序，固定策略的最小溢出规划与语义VM复核",
     "category": "G",
