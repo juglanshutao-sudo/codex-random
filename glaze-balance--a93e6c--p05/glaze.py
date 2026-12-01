@@ -124,6 +124,9 @@ def calculate(book, name, flux):
 
 def difference(a, b):
     oxides = sorted(a["oxides"].keys() | b["oxides"].keys())
+    # Compare equal dry masses. Doubling a batch changes neither cause.
+    inverse_flux_a = a["batch_g"] / a["flux_mol"]
+    inverse_flux_b = b["batch_g"] / b["flux_mol"]
     delta = {}
     for o in oxides:
         left, right = (r["oxides"].get(o, {}) for r in (a, b))
@@ -134,7 +137,14 @@ def difference(a, b):
             d = after.get("umf", 0) - before.get("umf", 0)
             if d:
                 contributors[k] = d
-        delta[o] = {"delta_g": right.get("g", 0) - left.get("g", 0),
+        per_gram_a = left.get("mol", 0) / a["batch_g"]
+        per_gram_b = right.get("mol", 0) / b["batch_g"]
+        # Symmetric product difference: Δ(xy) = mean(y)Δx + mean(x)Δy.
+        composition = (per_gram_b - per_gram_a) * (inverse_flux_a + inverse_flux_b) / 2
+        normalization = (inverse_flux_b - inverse_flux_a) * (per_gram_a + per_gram_b) / 2
+        delta[o] = {"oxide_composition_effect_umf": composition,
+                    "flux_normalization_effect_umf": normalization,
+                    "delta_g": right.get("g", 0) - left.get("g", 0),
                     "delta_umf": right.get("umf", 0) - left.get("umf", 0),
                     "material_delta_umf": contributors}
     return delta
@@ -160,6 +170,8 @@ def report(data, trace=False):
         for o, d in data["difference"].items():
             print(f"{o:<17} {d['delta_g']:+10.4f} {d['delta_umf']:+11.5f}")
             if trace:
+                print(f"  Per equal dry mass: oxide {d['oxide_composition_effect_umf']:+.5f} UMF,"
+                      f" flux denominator {d['flux_normalization_effect_umf']:+.5f} UMF")
                 print("  " + "  ".join(f"{k} {v:+.5f}" for k, v in d["material_delta_umf"].items()))
 
 
