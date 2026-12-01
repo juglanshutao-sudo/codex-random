@@ -8,3 +8,7 @@ Before measuring, the failure case is a small reef losing its mark or the stippl
 2. Three equally sized specimen islands in cabinets. Makes marks easy to compare but inhibits the long sea passages.
 3. A borderless dark seascape with reversed land. Strong silhouette; the reversing paper/ink relationship makes small marks hard to interpret in separations.
 4. A signed broadside with a large single archipelago, one quiet margin of sea and a small title beneath the plate. Adopted for its changing distance scale: coarse shape, directional ridges, then individual cuts. Three original geological arrangements give distinct editions.
+
+## V3 print-scale proof plan
+
+The blind observer found nearly joined charcoal cuts on the northeast Skerries ridge and saw abrupt edges of wave patches in the quiet sea. At the fixed 240 mm paper width rasterize revisions 1 and 3 at 300 dpi. In the isolated dark etching ink, count distinct principal cut centers that fall in the same 8-connected component at 50% coverage. Require at least a 75% reduction in such centers on the Skerries with the same density, sites, iterations and seed, retaining all principal centers. Accept a lighter slope when the silhouettes and directional cuts remain visible in the full sheet and matched 300 dpi crop. Inspect the Caldera’s upper left water patch separately. Raster proofing cannot predict ink spread or stock absorption.

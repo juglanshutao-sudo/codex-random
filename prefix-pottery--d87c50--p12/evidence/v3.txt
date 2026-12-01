@@ -1,0 +1,24 @@
+test_cli (test_codec.CodecTests.test_cli) ... ok
+test_exact_roundtrip (test_codec.CodecTests.test_exact_roundtrip) ... ok
+test_invalid_frames (test_codec.CodecTests.test_invalid_frames) ... ok
+test_published_canonical_vector (test_codec.CodecTests.test_published_canonical_vector) ... ok
+test_model_bound_and_aggregates (test_numbers.NumberBoundaries.test_model_bound_and_aggregates) ... ok
+test_edge_weights (test_optimizer.OptimizerTests.test_edge_weights) ... ok
+test_exhaustive (test_optimizer.OptimizerTests.test_exhaustive) ... ok
+test_boundaries (test_tree_cost.FrontierTests.test_boundaries) ... ok
+test_cli (test_tree_cost.FrontierTests.test_cli) ... ok
+test_frontier_against_cartesian (test_tree_cost.FrontierTests.test_frontier_against_cartesian) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.997s
+
+OK
+oracle matched 209 histograms/caps; 1..6 symbols, 1..4 bits
+published histogram, cap 3: 634 bits
+published histogram, cap 4: 382 bits
+published histogram, cap 5: 374 bits
+cap 4: 4508 payload bits, 51 header bytes, 4 pad bits, 615 frame bytes
+1504 decoded bytes, SHA-256 8d42dfa798bdcaeb18d51157ddfe91a7a68777f4cdfab0b5b5fb3eae919068ee
+fixed width 6016 bits; unrestricted 3884 bits (longest 11)
+5 published artifacts rebuilt byte-for-byte
+independent tree DP matched 20 larger cases; 12 cost more than unrestricted coding
