@@ -1,0 +1,22 @@
+# 批次项目与验收状态
+
+批次 `20261201-7cd83307`。登记、分支保存、独立复验和合入默认分支分别核实。每一项的操作方式与来源收录在对应项目的 README。
+
+| 槽位 | 项目 | 类别 | 核心机制 | 当前状态 | 实际证据 |
+|---|---|---|---|---|---|
+| P01 | [Deficit Clock](../../../projects/packet-fair--7cd83307--p01/) | F | Persist round credits and charge actual packet bytes against packet round robin; measure active shares and delay under bursts. | V1 已提交，审查中 | [results.json](../../../projects/packet-fair--7cd83307--p01/evidence/study/results.json)、[burst.csv](../../../projects/packet-fair--7cd83307--p01/examples/burst.csv) |
+| P02 | [Surveyor's Sum](../../../projects/origin-area--7cd83307--p02/) | F | Separate coordinate quantization from cancellation with translated shoelace, compensated sums and exact rational input and binary-float oracles. | V1 已提交，审查中 | [frontier.png](../../../projects/origin-area--7cd83307--p02/evidence/frontier.png)、[pilot.csv](../../../projects/origin-area--7cd83307--p02/evidence/pilot.csv) |
+| P03 | [Ancestry Lens](../../../projects/ancestry-lens--7cd83307--p03/) | F | Bootstrap particle filter with persistent ancestor IDs, ESS triggers, exact small-state Bayes filter and fixed random streams. | V1 已提交，审查中 | [v0.json](../../../projects/ancestry-lens--7cd83307--p03/evidence/v0.json)、[pairs.csv](../../../projects/ancestry-lens--7cd83307--p03/evidence/v1/pairs.csv) |
+| P04 | [Bucket Witness](../../../projects/bucket-witness--7cd83307--p04/) | G | Bipartite matching feasibility oracle versus bounded two-choice kick walks and augmenting path relocation. | V1 已提交，审查中 | [load-curves.svg](../../../projects/bucket-witness--7cd83307--p04/evidence/load-curves.svg)、[v0.json](../../../projects/bucket-witness--7cd83307--p04/evidence/v0.json) |
+| P05 | [Subtitle Spool](../../../projects/stl-caption-ledger--7cd83307--p05/) | C | Join extension blocks, decode declared character table and extract timecodes using the display standard, retaining TTI byte provenance. | V1 已提交，审查中 | [night-quay.txt](../../../projects/stl-caption-ledger--7cd83307--p05/evidence/night-quay.txt)、[v0.json](../../../projects/stl-caption-ledger--7cd83307--p05/evidence/v0.json) |
+| P06 | [Address Mosaic](../../../projects/srecord-join--7cd83307--p06/) | C | Validate typed address widths and checksums, merge sparse ranges with overlap witnesses and canonical re-emission. | V1 已提交，审查中 | [clean.json](../../../projects/srecord-join--7cd83307--p06/evidence/clean.json)、[v0.json](../../../projects/srecord-join--7cd83307--p06/evidence/v0.json) |
+| P07 | Record Islands | C | Parse EDF+D per-record timekeeping TAL bytes and build a bidirectional sample-to-wall-time gap index. | 研发中，待提交 | 登记见立项表 |
+| P08 | Readalong Atlas | C | Resolve each narrated EPUB text anchor to a DOM span and audit reading-order, duplicates and unnarrated text coverage against the book spine, retaining clip evidence. | 研发中，待提交 | 登记见立项表 |
+| P09 | Hinge Harbor | B | Rotate overlapping four-cell rings with direction constraints; invert permutations and recover shortest solutions for authored boards. | 研发中，待提交 | 登记见立项表 |
+| P10 | Breath Register | D | Compile pump strokes, stops and notes into a bounded air reservoir whose draw controls amplitude; export audible renders and an annotated pressure ledger. | 已登记，待启动 | 登记见立项表 |
+| P11 | Marginalia | B | Finite order hypotheses and constrained comparison clues with a bounded interview budget; compute exact residual consistent solutions. | 已登记，待启动 | 登记见立项表 |
+| P12 | Tint Apprentice | E | Train a constrained tone curve from print-run groups, cross-validate smoothness or model size by held-out sheets, report inverse ambiguity, accept measured corrections and refit. | 已登记，待启动 | 登记见立项表 |
+| P13 | Exit Witness | G | Compute postdominator sets and immediate postdominators on an exit-normalized control-flow graph, derive control dependence, distinguish nonterminating regions and explain edges. | 已登记，待启动 | 登记见立项表 |
+| P14 | Permutation Press | D | Compile a cycle-notation score with composition, exponentiation and block mirroring; print provenance across a complete cyclic typographic pattern. | 已登记，待启动 | 登记见立项表 |
+| P15 | Thermal Daybook | C | Separate valid and invalid B fixes, reconstruct midnight rollover, compare pressure and GPS altitude and produce a time-indexed flight audit. | 已登记，待启动 | 登记见立项表 |
+| P16 | Stock Ledger | C | Bounded pattern enumeration and branch-and-bound minimization with cut certificates and verified material accounting. | 已登记，待启动 | 登记见立项表 |
