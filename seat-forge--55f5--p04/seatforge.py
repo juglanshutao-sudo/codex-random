@@ -1,0 +1,194 @@
+"""Compare truthful school assignments and unilateral adjacent reports."""
+from __future__ import annotations
+
+import argparse
+from collections import deque
+from dataclasses import dataclass
+import heapq
+import json
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Market:
+    students: tuple
+    schools: tuple
+    prefs: tuple
+    seats: tuple
+    priority_rank: tuple
+
+
+def unique_fields(pairs):
+    fields = {}
+    for name, value in pairs:
+        if name in fields:
+            raise ValueError(f"duplicate JSON field {name!r}")
+        fields[name] = value
+    return fields
+
+
+def strict_list(items, allowed, where):
+    if not isinstance(items, list) or any(not isinstance(x, str) or x not in allowed for x in items):
+        raise ValueError(f"{where} must list known IDs")
+    if len(set(items)) != len(items):
+        raise ValueError(f"{where} contains repeated IDs")
+
+
+def parse_market(data):
+    if not isinstance(data, dict) or set(data) != {"students", "capacities", "priorities"}:
+        raise ValueError("market must contain students, capacities and priorities")
+    choices, caps, priorities = (data[k] for k in ("students", "capacities", "priorities"))
+    for field in (choices, caps, priorities):
+        if not isinstance(field, dict) or any(not isinstance(k, str) or not k.strip() for k in field):
+            raise ValueError("market fields must map nonempty string IDs to values")
+    if set(priorities) != set(caps):
+        raise ValueError("priorities and capacities must name the same schools")
+    if any(type(q) is not int or q < 0 for q in caps.values()):
+        raise ValueError("capacities must be nonnegative integers")
+    students, schools = tuple(sorted(choices)), tuple(sorted(caps))
+    school_ids = {s: j for j, s in enumerate(schools)}
+    prefs, ranks = [], []
+    for i in students:
+        strict_list(choices[i], school_ids, f"choices for {i}")
+        prefs.append(tuple(school_ids[s] for s in choices[i]))
+    for s in schools:
+        strict_list(priorities[s], choices, f"priorities at {s}")
+        if len(priorities[s]) != len(students):
+            raise ValueError(f"priority at {s} must rank every student")
+        inverse = {name: index for index, name in enumerate(priorities[s])}
+        ranks.append(tuple(inverse[i] for i in students))
+    return Market(students, schools, tuple(prefs), tuple(caps[s] for s in schools), tuple(ranks))
+
+
+def boston(market, reports):
+    result = [None] * len(reports)
+    left = list(market.seats)
+    active = list(range(len(reports)))
+    position = 0
+    while active:
+        pools = [[] for _ in left]
+        for i in active:
+            if position < len(reports[i]):
+                pools[reports[i][position]].append(i)
+        active = []
+        for school, pool in enumerate(pools):
+            pool.sort(key=market.priority_rank[school].__getitem__)
+            accepted = min(left[school], len(pool))
+            for i in pool[:accepted]:
+                result[i] = school
+            active.extend(pool[accepted:])
+            left[school] -= accepted
+        position += 1
+    return tuple(result)
+
+
+def deferred(market, reports):
+    active = deque(range(len(reports)))
+    cursors = [0] * len(reports)
+    # Each heap's root is the worst-priority provisional holder.
+    holders = [[] for _ in market.schools]
+    while active:
+        i = active.popleft()
+        while cursors[i] < len(reports[i]):
+            school = reports[i][cursors[i]]
+            cursors[i] += 1
+            heap = holders[school]
+            candidate = (-market.priority_rank[school][i], i)
+            if len(heap) < market.seats[school]:
+                heapq.heappush(heap, candidate)
+                break
+            if heap and candidate > heap[0]:
+                _, displaced = heapq.heapreplace(heap, candidate)
+                active.append(displaced)
+                break
+    result = [None] * len(reports)
+    for school, heap in enumerate(holders):
+        for _, i in heap:
+            result[i] = school
+    return tuple(result)
+
+
+MECHANISMS = {"boston": boston, "deferred": deferred}
+
+
+def true_rank(choices, school):
+    return len(choices) + 1 if school is None else choices.index(school) + 1
+
+
+def blocks(market, assignment):
+    holders = [[] for _ in market.schools]
+    for i, school in enumerate(assignment):
+        if school is not None:
+            holders[school].append(i)
+    result = []
+    for i, choices in enumerate(market.prefs):
+        for s in choices:
+            if s == assignment[i]:
+                break
+            ranks = market.priority_rank[s]
+            if len(holders[s]) < market.seats[s] or any(ranks[i] < ranks[j] for j in holders[s]):
+                result.append((i, s))
+    return result
+
+
+def adjacent(market, rule, truthful):
+    gains = []
+    reports = list(market.prefs)
+    tested, eligible, winners = 0, 0, 0
+    for i, choices in enumerate(market.prefs):
+        eligible += len(choices) >= 2
+        before = true_rank(choices, truthful[i])
+        has_gain = False
+        for pos in range(len(choices) - 1):
+            changed = list(choices)
+            changed[pos], changed[pos + 1] = changed[pos + 1], changed[pos]
+            reports[i] = changed
+            result = rule(market, reports)[i]
+            after = true_rank(choices, result)
+            tested += 1
+            if after < before:
+                has_gain = True
+                gains.append({"student": market.students[i], "swap_positions": [pos+1, pos+2],
+                              "received": market.schools[result], "true_rank_before": before,
+                              "true_rank_after": after})
+        reports[i] = choices
+        winners += has_gain
+    return {"tested_reports": tested, "profitable_reports": len(gains), "eligible_students": eligible,
+            "profitable_students": winners, "gains": gains}
+
+
+def describe(market, rule):
+    assignment = rule(market, market.prefs)
+    hist = [0] * len(market.schools)
+    outside_sum = 0
+    for i, school in enumerate(assignment):
+        rank = true_rank(market.prefs[i], school)
+        outside_sum += rank
+        if school is not None:
+            hist[rank-1] += 1
+    matched = sum(hist)
+    size = len(market.students)
+    return {"assignment": {student: None if s is None else market.schools[s]
+                           for student, s in zip(market.students, assignment)},
+            "blocking_pairs": [[market.students[i], market.schools[s]] for i, s in blocks(market, assignment)],
+            "students": size, "listed_edges": sum(map(len, market.prefs)), "assigned_rank_counts": hist,
+            "first_choices": hist[0] if hist else 0, "unmatched": size-matched,
+            "mean_matched_rank": sum(j*n for j,n in enumerate(hist,1))/matched if matched else None,
+            "mean_outside_inclusive_rank": outside_sum/size if size else None,
+            "adjacent": adjacent(market, rule, assignment)}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("market", type=Path, help="UTF-8 JSON with students, capacities and priorities")
+    args = parser.parse_args(argv)
+    try:
+        market = parse_market(json.loads(args.market.read_text(encoding="utf-8"), object_pairs_hook=unique_fields))
+        print(json.dumps({key: describe(market, rule) for key, rule in MECHANISMS.items()},
+                         indent=2, ensure_ascii=False))
+    except (OSError, ValueError) as error:
+        parser.exit(2, f"seatforge: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
