@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P14",
+  "slot": "P14",
+  "name": "sum-die-studio",
+  "category": "E",
+  "owner": "/root/p14",
+  "claim_event_id": "3ae07292267043d09676e2fc4f3c76ca",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 542,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "概率教学者从只保留总点数的重复投掷学习同一枚骰子的面概率并解释隐藏组合",
+  "main_user_action": "概率教学者从只保留总点数的重复投掷学习同一枚骰子的面概率并解释隐藏组合",
+  "core_mechanism": "在卷积系数上训练潜在独立同分布面的 EM 模型，逐回合总点数产生条件面数后验和样本外对数似然",
+  "inputs_outputs": "每回合投掷次数、总和及人工订正 → 可保存模型、下一组总和预测和隐含面数解释",
+  "distinct_from_related_projects": [
+    "有骰子登记仅用于游戏决策，此题学习不可见面概率及核验总和卷积，不做竞技策略；区别于按两两胜负学习偏好"
+  ],
+  "project_path": "sum-die-studio--f032a235--p14",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.612534+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}

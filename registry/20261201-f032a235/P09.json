@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P09",
+  "slot": "P09",
+  "name": "whisper-table",
+  "category": "B",
+  "owner": "/root/p09",
+  "claim_event_id": "d9f9bc7ce92b46408849419b3613c25c",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 537,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "玩家通过安排席位改变消息传播，达成秘密投递条件",
+  "main_user_action": "玩家通过安排席位改变消息传播，达成秘密投递条件",
+  "core_mechanism": "座次约束、按回合的邻座耳语传播和可回放的胜负判定",
+  "inputs_outputs": "关卡与座次操作 → 路径、终局与复盘",
+  "distinct_from_related_projects": [
+    "区别于已有竞价与车场，控制信息的邻接路径和到达时机；269的宾客更新意见，本题两条消息各仅转发一次并要求某人永不知情"
+  ],
+  "project_path": "whisper-table--f032a235--p09",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.513499+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}

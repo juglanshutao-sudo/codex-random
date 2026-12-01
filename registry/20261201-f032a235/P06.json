@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P06",
+  "slot": "P06",
+  "name": "board-route",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "fbe65d1708a042559a5c72b41c1c8f46",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 534,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "沟通板使用者制作离线备用沟通册",
+  "main_user_action": "沟通板使用者制作离线备用沟通册",
+  "core_mechanism": "解析 OBZ 板间跳转图、计算词汇可达路径并排出可印纸页",
+  "inputs_outputs": "Open Board 包 → 纸页、词汇索引和按键路径",
+  "distinct_from_related_projects": [
+    "区别于历史折页拼版，关注沟通词汇的图可达性及原图位置信息"
+  ],
+  "project_path": "board-route--f032a235--p06",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.456119+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P02",
+  "slot": "P02",
+  "name": "congestion-calendar",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "a1262fb644d54944a2bbb98d8d35b806",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 530,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "项目计划员比较有限可再生资源下的调度",
+  "main_user_action": "项目计划员比较有限可再生资源下的调度",
+  "core_mechanism": "串行排程在资源拥塞与剩余关键链排序之间切换，与固定规则及小规模精确解比较",
+  "inputs_outputs": "优先关系 DAG、工期、资源容量 → 可行日程、逐时占用和完工期",
+  "distinct_from_related_projects": [
+    "现有演员替补是带互斥决策的游戏，本题测量排程启发式与精确下界"
+  ],
+  "project_path": "congestion-calendar--f032a235--p02",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.371664+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}

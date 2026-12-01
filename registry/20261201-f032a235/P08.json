@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P08",
+  "slot": "P08",
+  "name": "fixture-peel",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "29b6b1991bee41f1b09fee44c75babe7",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 536,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "射频实验人员从测量数据中去除两侧已知测试夹具",
+  "main_user_action": "射频实验人员从测量数据中去除两侧已知测试夹具",
+  "core_mechanism": "按频点和端口方向将双端口散射参数转成可级联表示，对两侧已知夹具求逆再恢复 DUT",
+  "inputs_outputs": "测量及左右夹具 Touchstone 文件 → DUT 文件、往返残差及失败频点",
+  "distinct_from_related_projects": [
+    "历史电磁/光谱可视化与此不同，本题交付可重新导入的双端口测量数据；311单测量文件的指标不能恢复去除两侧夹具后的待测设备"
+  ],
+  "project_path": "fixture-peel--f032a235--p08",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.494392+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}

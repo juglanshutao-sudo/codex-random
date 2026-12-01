@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P12",
+  "slot": "P12",
+  "name": "typecase-proof",
+  "category": "D",
+  "owner": "/root/p12",
+  "claim_event_id": "fa176d6e5d364a4cb4b1d362b0d9a44f",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 540,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "字体设计师校对指定字偶与字距特性",
+  "main_user_action": "字体设计师校对指定字偶与字距特性",
+  "core_mechanism": "对同一字体对照启用和禁用 kerning 的成形及定位，编排可复现校样",
+  "inputs_outputs": "字体、字偶列表 → 度量差、可打印校样和可重开的设置",
+  "distinct_from_related_projects": [
+    "相近活字游戏处理库存，此题实际读取字体并检查字对定位；登记152比较子集前后字形，本题同一字体内切换字距功能测字对位置"
+  ],
+  "project_path": "typecase-proof--f032a235--p12",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.571173+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}

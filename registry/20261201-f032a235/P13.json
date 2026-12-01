@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P13",
+  "slot": "P13",
+  "name": "trace-alignment",
+  "category": "G",
+  "owner": "/root/p13",
+  "claim_event_id": "384d18f7a4df4918bf674c19beade34e",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 541,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "流程分析人员定位事件日志偏离流程模型的最小见证",
+  "main_user_action": "流程分析人员定位事件日志偏离流程模型的最小见证",
+  "core_mechanism": "在工作流网标识与日志游标的乘积上搜索同步、模型和日志移动",
+  "inputs_outputs": "Petri 网与事件轨迹 → 带代价的对齐及可重放偏差证书",
+  "distinct_from_related_projects": [
+    "不同于解析器与 Datalog，验证可达标识和事件消费上的全局代价；登记109枚举死锁，本题把外部观测轨迹与网同步并给出最小偏差"
+  ],
+  "project_path": "trace-alignment--f032a235--p13",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.591509+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}

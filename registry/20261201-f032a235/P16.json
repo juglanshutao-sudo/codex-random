@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P16",
+  "slot": "P16",
+  "name": "replica-folio",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "e6ab710a129d4b959876e02932e842d5",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 544,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "离线协作者在不同副本编辑文本后交换日志",
+  "main_user_action": "离线协作者在不同副本编辑文本后交换日志",
+  "core_mechanism": "稳定字符标识、因果依赖与可重放删除合并离线编辑并验证收敛",
+  "inputs_outputs": "原文与各副本编辑日志 → 合并文本、因果状态与可回放记录",
+  "distinct_from_related_projects": [
+    "区别于版本化数值账本和可逆解释机，此题处理并发序列的合并语义"
+  ],
+  "project_path": "replica-folio--f032a235--p16",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.653610+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-f032a235",
+  "project_id": "20261201-f032a235-P01",
+  "slot": "P01",
+  "name": "step-pair",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "c0c2005f092842d7bfc1b1a1b69e4472",
+  "transaction_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "attempt_id": "d6e1f3512f244179ba6f01bbd00c9dca",
+  "claim_sequence": 529,
+  "based_on_coordination_commit": "88c4edb9226b922020022b83a6a71e4abb095e2c",
+  "purpose": "数值分析者测量周期变步长谐振积分的失稳带",
+  "main_user_action": "数值分析者测量周期变步长谐振积分的失稳带",
+  "core_mechanism": "相邻两个稳定的 Verlet 单步矩阵组合后按迹判定 Floquet 周期稳定性，并同独立时域积分及等成本固定步长对照",
+  "inputs_outputs": "振子频率和步长对 → 稳定图、谱半径、能量轨迹与反例",
+  "distinct_from_related_projects": [
+    "与单步事件定位及共轭梯度残差无关，考察线性辛积分中周期组合的稳定边界；225对照不同积分器，本题固定同一积分器，只改交替步长并给出 Floquet 带边证据"
+  ],
+  "project_path": "step-pair--f032a235--p01",
+  "work_branch": "lab/20261201-f032a235",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:35.346460+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "负责人分波完成可执行核心验证并接受独立评审"
+}
