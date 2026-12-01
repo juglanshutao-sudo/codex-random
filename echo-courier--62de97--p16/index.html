@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Echo Courier · Dead Letter Office</title>
+<link rel="stylesheet" href="style.css"><body>
+<header><span class="postmark" aria-hidden="true">↗</span><b>DEAD LETTER OFFICE</b><span class="division">INTERNAL POST</span></header>
+<main><section class="mast"><div><h1>Echo Courier<span>.</span></h1><p>Record a route. Walk beside your past self. Deliver the letter.</p></div><label>Dispatch route<select id="chapters" aria-label="Dispatch route"></select></label></section>
+<div class="work"><section class="floor"><div class="floorhead"><span id="file"></span><strong id="name"></strong></div>
+<canvas id="map" role="img" aria-label="Station floor plan"></canvas>
+<div class="legend"><span><i class="courier"></i>Courier</span><span><i class="echo"></i>Echo</span><span><b>▣</b> Switch</span><span><b>▤</b> Gate</span><span><b>✉</b> Drop</span></div>
+</section><section class="console"><h2>Dispatch log</h2><p id="instruction"></p><div id="tapes"></div><div class="meter"><label for="scrub">Inspect turn</label><output id="turn"></output></div><input id="scrub" type="range" min="0" max="0" value="0">
+<div class="actions"><button id="record">Record echo <kbd>R</kbd></button><button id="undo">Undo <kbd>Z</kbd></button></div>
+<div id="note" role="status" aria-live="polite"></div>
+<div class="pad" aria-label="Movement"><button data-act="U" aria-label="Move up">↑</button><button data-act="L" aria-label="Move left">←</button><button data-act="W" aria-label="Wait one turn">Wait</button><button data-act="R" aria-label="Move right">→</button><button data-act="D" aria-label="Move down">↓</button></div>
+<div class="foot"><button id="reset">Restart route</button><button id="recall" hidden>Load best run</button><button id="next" hidden>Next dispatch →</button></div></section></div>
+<details><summary>Field manual</summary><p>Arrow keys move one tile per turn. Space waits. All couriers move together. The switches held at the start of a turn open matching gates for that move. AB needs A and B together. A blocked move still consumes one turn. Echoes stay on their final tile and can share yours.</p><p>R seals your current tape and returns everyone to the start. Z removes a move or reopens the last sealed tape. Inspect turn lets you study the log without changing it. The route is scored on the total length of all tapes. Progress is saved in this browser when storage is available.</p></details></main>
+<script src="engine.js"></script><script src="game.js"></script></body></html>
