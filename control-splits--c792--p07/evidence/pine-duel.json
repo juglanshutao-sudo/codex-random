@@ -1,0 +1,161 @@
+{
+  "class": "Open Green",
+  "race": "1",
+  "course": "Green butterfly",
+  "course_id": "G",
+  "reference": "matching OK split lists",
+  "controls": [
+    "31",
+    "45",
+    "31",
+    "80"
+  ],
+  "event": "Pine Hollow practice",
+  "input_sha256": "97b6801fd2bbe0e1fadd55dd620ade322c81363ce8040132d9c1627bcc2bfb89",
+  "result_list_status": "Complete",
+  "standings_scope": "Complete list — training ranks among eligible runners",
+  "runners": [
+    {
+      "id": "C1/P3/R1",
+      "name": "Inez Reed",
+      "status": "MissingPunch",
+      "additional_punches": [
+        {
+          "source": "SplitTime[3]",
+          "code": "31",
+          "seconds_as_written": "160"
+        }
+      ],
+      "endpoints": [
+        {
+          "source": "start origin",
+          "seconds": "0",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[1]",
+          "seconds": null,
+          "issue": "missing punch"
+        },
+        {
+          "source": "SplitTime[2]",
+          "seconds": "145",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[4]",
+          "seconds": "185",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[5]",
+          "seconds": "275",
+          "issue": null
+        },
+        {
+          "source": "Result/Time",
+          "seconds": "310",
+          "issue": null
+        }
+      ],
+      "timed_legs": 3,
+      "known_behind_best_seconds": "1",
+      "complete_behind_best_seconds": null
+    },
+    {
+      "id": "C1/P1/R1",
+      "name": "Asha West",
+      "status": "OK",
+      "additional_punches": [],
+      "endpoints": [
+        {
+          "source": "start origin",
+          "seconds": "0",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[1]",
+          "seconds": "50",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[2]",
+          "seconds": "125",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[3]",
+          "seconds": "170",
+          "issue": null
+        },
+        {
+          "source": "SplitTime[4]",
+          "seconds": "260",
+          "issue": null
+        },
+        {
+          "source": "Result/Time",
+          "seconds": "300",
+          "issue": null
+        }
+      ],
+      "timed_legs": 5,
+      "known_behind_best_seconds": "21",
+      "complete_behind_best_seconds": "21"
+    }
+  ],
+  "intervals": [
+    {
+      "from_index": 0,
+      "from": "Start",
+      "to_index": 2,
+      "to": "45",
+      "course_legs": 2,
+      "first_seconds": "145",
+      "second_seconds": "125",
+      "first_minus_second_seconds": "20",
+      "attribution": "interval only"
+    },
+    {
+      "from_index": 2,
+      "from": "45",
+      "to_index": 3,
+      "to": "31#2",
+      "course_legs": 1,
+      "first_seconds": "40",
+      "second_seconds": "45",
+      "first_minus_second_seconds": "-5",
+      "attribution": "single leg"
+    },
+    {
+      "from_index": 3,
+      "from": "31#2",
+      "to_index": 4,
+      "to": "80",
+      "course_legs": 1,
+      "first_seconds": "90",
+      "second_seconds": "90",
+      "first_minus_second_seconds": "0",
+      "attribution": "single leg"
+    },
+    {
+      "from_index": 4,
+      "from": "80",
+      "to_index": 5,
+      "to": "Finish",
+      "course_legs": 1,
+      "first_seconds": "35",
+      "second_seconds": "40",
+      "first_minus_second_seconds": "-5",
+      "attribution": "single leg"
+    }
+  ],
+  "course_legs": 5,
+  "direct_legs": 3,
+  "last_shared": "Finish",
+  "last_shared_index": 5,
+  "last_shared_gap_seconds": "10",
+  "finish_gap_seconds": "10",
+  "remaining_legs_after_last_shared": 0,
+  "interpretation": "Signed differences use first runner minus second. Multi-leg intervals can include skipped controls."
+}

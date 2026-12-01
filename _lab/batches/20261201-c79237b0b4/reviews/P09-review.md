@@ -1,0 +1,3 @@
+# P09 independent board and visual review
+
+Reviewer /root, author /root/p09. First opened the actual desktop and mobile V1 screenshots with the market draft goal, before reading the design or UI source. The 5×5 board remains legible in both views; the two adjacent block instruction and disabled submission communicate the first move. The small-screen order names Glacier and Brine while tiles show symbols and colors. The symbol key is below the board and scoreboard, so a new player choosing a pair must scroll to connect their order to its tiles. Requested matching symbols in the mobile summary. V2/V3 require new rendered interaction and gameplay checks.

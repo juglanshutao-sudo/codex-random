@@ -10,7 +10,7 @@ def verify(example, schema_file):
     from lxml import etree
     etree.XMLSchema(etree.parse(str(schema_file))).assertValid(etree.parse(str(PROJECT/"examples/pine-hollow.xml")))
     print("Pine Hollow validated against IOF.xsd.")
-    _, groups = load(example.read_bytes())
+    _, groups, _ = load(example.read_bytes())
     assert [k[3] for k, _ in groups] == ["1", "2", "3"]
     for group, course, expected in [(groups[0], None, ["501", "219", "98", "318", "457", "408"]),
                                     (groups[1], ["31","33","31","32","31"], ["693","888","339",None,None,None])]:

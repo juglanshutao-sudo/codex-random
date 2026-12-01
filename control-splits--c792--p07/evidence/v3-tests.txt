@@ -1,0 +1,28 @@
+test_dnf_tail_and_no_finish_difference (test_duel.DuelTests.test_dnf_tail_and_no_finish_difference) ... ok
+test_equal_endpoint_resolution_is_qualified (test_duel.DuelTests.test_equal_endpoint_resolution_is_qualified) ... ok
+test_known_shared_intervals_and_no_per_leg_imputation (test_duel.DuelTests.test_known_shared_intervals_and_no_per_leg_imputation) ... ok
+test_no_matched_observations (test_duel.DuelTests.test_no_matched_observations) ... ok
+test_normal_cli_entry (test_duel.DuelTests.test_normal_cli_entry) ... ok
+test_reject_incompatible_ineligible_and_same_runner (test_duel.DuelTests.test_reject_incompatible_ineligible_and_same_runner) ... ok
+test_swap_reverses_signed_gaps (test_duel.DuelTests.test_swap_reverses_signed_gaps) ... ok
+test_absent_status_uses_iof_default (test_list_status.ListStatusTests.test_absent_status_uses_iof_default) ... ok
+test_delta_never_emits_standings (test_list_status.ListStatusTests.test_delta_never_emits_standings) ... ok
+test_snapshot_qualified_in_both_outputs_and_inventory (test_list_status.ListStatusTests.test_snapshot_qualified_in_both_outputs_and_inventory) ... ok
+test_unknown_status_denied (test_list_status.ListStatusTests.test_unknown_status_denied) ... ok
+test_alignment_against_exhaustive_oracle (test_splits.SplitTests.test_alignment_against_exhaustive_oracle) ... ok
+test_ambiguous_gap_retains_only_finish_leg (test_splits.SplitTests.test_ambiguous_gap_retains_only_finish_leg) ... ok
+test_declared_length_and_namespace (test_splits.SplitTests.test_declared_length_and_namespace) ... ok
+test_dns_with_data_never_changes_benchmark (test_splits.SplitTests.test_dns_with_data_never_changes_benchmark) ... ok
+test_fractional_and_equal_seconds (test_splits.SplitTests.test_fractional_and_equal_seconds) ... ok
+test_hand_scored_field (test_splits.SplitTests.test_hand_scored_field) ... ok
+test_invalid_time_does_not_bridge (test_splits.SplitTests.test_invalid_time_does_not_bridge) ... ok
+test_inversion_quarantines_both_conflicting_times (test_splits.SplitTests.test_inversion_quarantines_both_conflicting_times) ... ok
+test_missing_marker_overrides_supplied_time (test_splits.SplitTests.test_missing_marker_overrides_supplied_time) ... ok
+test_race_and_individual_course_grouping (test_splits.SplitTests.test_race_and_individual_course_grouping) ... ok
+test_repeated_code_with_additional_at_same_station (test_splits.SplitTests.test_repeated_code_with_additional_at_same_station) ... ok
+test_sequence_mismatch_requires_decision (test_splits.SplitTests.test_sequence_mismatch_requires_decision) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.582s
+
+OK

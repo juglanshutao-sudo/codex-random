@@ -50,6 +50,11 @@ def load(data):
     root = ET.fromstring(data)
     if root.tag != "{" + NS[""] + "}ResultList" or root.get("iofVersion") != "3.0":
         raise ValueError("Expected an IOF 3.0 ResultList with its namespace and iofVersion.")
+    list_status = root.get("status", "Complete")
+    if list_status == "Delta":
+        raise ValueError("A Delta contains changes only. Supply an accumulated Snapshot or Complete ResultList.")
+    if list_status not in {"Complete", "Snapshot"}:
+        raise ValueError(f"Unknown ResultList status {list_status!r}.")
     groups = {}
     for ci, cls in enumerate(root.findall("ClassResult", NS), 1):
         class_name = field(cls, "Class/Name") or f"Class {ci}"
@@ -88,7 +93,7 @@ def load(data):
                                     int(count) if count else None))
     if not groups:
         raise ValueError("No individual race results. Team results are outside the supported event type.")
-    return field(root, "Event/Name"), list(groups.items())
+    return field(root, "Event/Name"), list(groups.items()), list_status
 
 
 def choose_course(runners, requested):
@@ -231,6 +236,7 @@ def review(group, requested=None):
 
 def display(report):
     print(f"{report['event']} | {report['class']} | {report['course'] or 'unnamed course'} | race {report['race']}")
+    print(report["standings_scope"])
     print("Rank   Leg s   Behind best s   Runner")
     people = {r["id"]: r for r in report["runners"]}
     for leg in report["legs"]:
@@ -239,10 +245,70 @@ def display(report):
             r = people[e["id"]]
             issue = " / ".join(e["issues"])
             print(f"{e['rank'] or '—':>4} {e['seconds'] or '—':>7} {e['behind_best_seconds'] or '—':>15}   {r['name']} [{r['status']}] {issue}".rstrip())
-    print("\nRunner                Legs timed   Behind best on timed legs (s)")
+    print("\nRunner ID     Runner                Legs timed   Behind best on timed legs (s)")
     for person in report["runners"]:
         coverage = f"{person['timed_legs']}/{len(report['legs'])}"
-        print(f"{person['name']:<22}{coverage:>7}   {person['known_behind_best_seconds'] or '—'}")
+        print(f"{person['id']:<14}{person['name']:<22}{coverage:>7}   {person['known_behind_best_seconds'] or '—'}")
+
+
+def duel(report, first_id, second_id):
+    people = {r["id"]: r for r in report["runners"]}
+    if first_id == second_id or first_id not in people or second_id not in people:
+        raise ValueError("Choose two different runner IDs from the selected group's summary.")
+    pair = [people[first_id], people[second_id]]
+    for person in pair:
+        if person["status"] not in TIMED:
+            raise ValueError(f"{person['id']} has an excluded result status.")
+        if any(p["issue"] in {"different OK course sequence", "incompatible control order"}
+               for p in person["endpoints"]):
+            raise ValueError(f"{person['id']} has an incompatible course layout.")
+    labels = ["Start"] + [leg["to"] for leg in report["legs"]]
+    first, second = [r["endpoints"] for r in pair]
+    shared = [i for i, (a, b) in enumerate(zip(first, second))
+              if a["seconds"] is not None and b["seconds"] is not None]
+    intervals = []
+    for lo, hi in zip(shared, shared[1:]):
+        durations = [Decimal(points[hi]["seconds"]) - Decimal(points[lo]["seconds"])
+                     for points in (first, second)]
+        elapsed_ok = min(durations) > 0
+        intervals.append({
+            "from_index": lo, "from": labels[lo], "to_index": hi, "to": labels[hi],
+            "course_legs": hi-lo, "first_seconds": number(durations[0]), "second_seconds": number(durations[1]),
+            "first_minus_second_seconds": number(durations[0]-durations[1]) if elapsed_ok else None,
+            "attribution": ("below timing resolution" if not elapsed_ok else
+                            "single leg" if hi-lo == 1 else "interval only")
+        })
+    last = shared[-1]  # Both eligible runners share the elapsed-time origin.
+    last_gap = number(Decimal(first[last]["seconds"]) - Decimal(second[last]["seconds"])) if last else None
+    result = {k: v for k, v in report.items() if k not in {"runners", "legs"}}
+    result.update(
+        runners=pair, intervals=intervals, course_legs=len(labels)-1,
+        direct_legs=sum(i["attribution"] == "single leg" for i in intervals),
+        last_shared=labels[last], last_shared_index=last, last_shared_gap_seconds=last_gap,
+        finish_gap_seconds=last_gap if last == len(labels)-1 else None,
+        remaining_legs_after_last_shared=len(labels)-1-last,
+        interpretation="Signed differences use first runner minus second. Multi-leg intervals can include skipped controls."
+    )
+    return result
+
+
+def display_duel(report):
+    first, second = report["runners"]
+    print(f"{report['event']} | {report['class']} | {report['course'] or 'unnamed course'} | race {report['race']}")
+    print(report["standings_scope"])
+    print(f"First: {first['name']} [{first['status']}]    Second: {second['name']} [{second['status']}]")
+    print(report["interpretation"])
+    print("From → To                First s   Second s   Difference s   Attribution")
+    for item in report["intervals"]:
+        label = f"{item['from']} → {item['to']}"
+        span = "leg" if item["course_legs"] == 1 else "legs"
+        print(f"{label:<24}{item['first_seconds']:>7}{item['second_seconds']:>11}"
+              f"{item['first_minus_second_seconds'] or '—':>15}   {item['attribution']} ({item['course_legs']} {span})")
+    print(f"Directly comparable legs: {report['direct_legs']}/{report['course_legs']}. "
+          f"Legs after last shared checkpoint: {report['remaining_legs_after_last_shared']}.")
+    print(f"Last shared checkpoint: {report['last_shared']}. "
+          f"Gap there (s): {report['last_shared_gap_seconds'] or '—'}. "
+          f"Finish gap (s): {report['finish_gap_seconds'] or '—'}.")
 
 
 def main(argv=None):
@@ -252,11 +318,16 @@ def main(argv=None):
     parser.add_argument("--group", type=int, help="group number from --list")
     parser.add_argument("--controls", nargs="+", help="verified ordered control codes, including repeated visits")
     parser.add_argument("--json", action="store_true", help="emit an auditable machine-readable report")
+    parser.add_argument("--duel", nargs=2, metavar=("FIRST_ID", "SECOND_ID"),
+                        help="compare elapsed intervals between the two runners' shared checkpoints")
     args = parser.parse_args(argv)
     try:
         data = args.xml.read_bytes()
-        event, groups = load(data)
+        event, groups, list_status = load(data)
+        scope = ("Snapshot — provisional standings among reported eligible runners"
+                 if list_status == "Snapshot" else "Complete list — training ranks among eligible runners")
         if args.list:
+            print(scope)
             for i, ((_, cls, race, cid, name), rows) in enumerate(groups, 1):
                 print(f"{i}\t{cls}\trace {race}\t{name or 'unnamed course'} (ID {cid or 'unknown'})\t{len(rows)} results")
             return 0
@@ -264,9 +335,14 @@ def main(argv=None):
         if not 1 <= index <= len(groups):
             raise ValueError("Select a group with --group NUMBER. Use --list to see the choices.")
         report = review(groups[index-1], args.controls)
-        report.update(event=event, input_sha256=hashlib.sha256(data).hexdigest())
+        report.update(event=event, input_sha256=hashlib.sha256(data).hexdigest(),
+                      result_list_status=list_status, standings_scope=scope)
+        if args.duel:
+            report = duel(report, *args.duel)
         if args.json:
             print(json.dumps(report, ensure_ascii=False, indent=2))
+        elif args.duel:
+            display_duel(report)
         else:
             display(report)
         return 0
