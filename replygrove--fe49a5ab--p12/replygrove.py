@@ -223,17 +223,58 @@ def render_tree(doc):
     return "\n".join(lines)+"\n"
 
 
+def explain(doc, key):
+    by_key = {n["key"]: n for n in doc["nodes"]}
+    if key not in by_key:
+        raise ValueError(f"unknown node {key!r}; use the forest to find its key")
+    sources = doc["sources"]
+    ancestry = []
+    current = key
+    while current is not None:
+        node = by_key[current]
+        accepted = []
+        for evidence in node["evidence"]:
+            source = sources[evidence["source"]-1]
+            accepted.append(dict(ordinal=source["ordinal"], offset=source["offset"], field=evidence["field"]))
+        ancestry.append(dict(key=current, source=node["source"], parent=node["parent"], accepted=accepted))
+        current = node["parent"]
+    keys = {n["key"] for n in ancestry}
+    ordinals = {n["source"] for n in ancestry if n["source"] is not None}
+    issues = [i for i in doc["issues"] if i["source"] in ordinals or
+              any(i.get(field) in keys for field in ("child", "id", "proposed", "kept"))]
+    return dict(schema="replygrove/explain/1", archive=doc["archive"], requested=key,
+                ancestry=ancestry, issues=issues)
+
+
+def render_explanation(explanation):
+    lines = [f'Ancestry of {explanation["requested"]}', f'Archive SHA-256 {explanation["archive"]["sha256"]}']
+    for node in explanation["ancestry"]:
+        source = f'#{node["source"]}' if node["source"] else "[missing]"
+        lines.append(f'{node["key"]}  {source}')
+        for item in node["accepted"]:
+            lines.append(f'  parent from #{item["ordinal"]}, byte {item["offset"]}, {item["field"]}')
+    for issue in explanation["issues"]:
+        lines.append("! " + json.dumps(issue, ensure_ascii=False))
+    return "\n".join(lines)+"\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mbox", type=Path)
     parser.add_argument("--format", choices=["tree","json"], default="tree")
     parser.add_argument("-o", "--output", type=Path, help="atomically replace the named output")
+    parser.add_argument("--explain", metavar="NODE", help="follow an accepted ancestry path and its disputed claims")
     args = parser.parse_args()
     try:
         if args.output and args.output.exists() and args.output.samefile(args.mbox):
             raise ValueError("output resolves to the input archive")
         doc = inspect_box(args.mbox)
-        content = json.dumps(doc, indent=2, ensure_ascii=True)+"\n" if args.format=="json" else render_tree(doc)
+        if args.explain is not None:
+            doc = explain(doc, args.explain)
+        if args.format == "json":
+            content = json.dumps(doc, indent=2, ensure_ascii=True)+"\n"
+        else:
+            content = render_explanation(doc) if args.explain is not None else render_tree(doc)
         if args.output is None:
             sys.stdout.write(content)
             return

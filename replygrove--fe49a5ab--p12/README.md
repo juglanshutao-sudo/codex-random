@@ -28,3 +28,7 @@ python3 -c 'import json; f=open("examples/field-notes.mbox","rb"); r=json.load(o
 4. 根与同级项按登记顺序展示；缺信一直可见。支持折行、嵌套注释、带引号的本地部分和方括号域。历史注释插入到 ID 内部、国际化 ID 和主题推断不在语法范围内。解析器读取 LF 或 CRLF 的 Unix mboxo/mboxrd；正文里作为内容的行首 From 空格必须按该变体转义。具有未转义 From 正文的 Content-Length 变体需要先转换。
 
 跨文件丢失的父项可能出现在其他月份；标注缺失仅说明该 ID 的实体未在本次输入找到。导出包含邮件标识符及主题，公开示例全部使用虚构资料。[参照与需求](docs/design.md) · [阶段记录](docs/iterations.md) · [真实输入实验](evidence/public-archive.md)
+
+## 核对一条有争议的会话路径
+
+运行 `python3 replygrove.py examples/field-notes.mbox --explain '<leaf@field.invalid>'`。此例中第 1 封邮件支持 leaf → branch，同时把 branch 挂到 gap 的推断被另一封邮件的直接声明取代。逐层输出会列出支持父关系的头字段、邮件序号和原件字节偏移，以及该路径涉及的冲突。添加 `--format json` 可保存机器可读的证据。缺失实体和重复标识的记录同样可查询。[示例路径](evidence/ancestry.txt)
