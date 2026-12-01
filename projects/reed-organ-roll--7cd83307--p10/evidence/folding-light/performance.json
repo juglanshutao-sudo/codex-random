@@ -1,0 +1,81 @@
+{
+  "title": "Folding Light",
+  "score_sha256": "8781e8f06c55b55d7aca089b0e3fb95811cca5be5172c71df25d0891d2937e2d",
+  "rate_hz": 24000,
+  "frames": 523636,
+  "pcm_sha256": "38c9c482e3c4964d0e7b39ae90cdc5132d5c3aa1ce603dc2b0fca986d8f39982",
+  "peak_dbfs": -1.073,
+  "cue_frames": {
+    "intake": [
+      0,
+      130909
+    ],
+    "gallery": [
+      130909,
+      261818
+    ],
+    "unpowered": [
+      261818,
+      392727
+    ],
+    "return": [
+      392727,
+      523636
+    ]
+  },
+  "empty_under_load_frames": [
+    [
+      164760,
+      168480
+    ],
+    [
+      285480,
+      384545
+    ]
+  ],
+  "final_reserve": 0.51326859,
+  "total_pumped": 7.07,
+  "total_spent": 7.071823427,
+  "total_spilled": 0.064907983,
+  "stops": [
+    {
+      "frame": 0,
+      "beat": 0.0,
+      "ranks": [
+        "foundation"
+      ]
+    },
+    {
+      "frame": 130909,
+      "beat": 8.0,
+      "ranks": [
+        "foundation",
+        "clarion"
+      ]
+    },
+    {
+      "frame": 261818,
+      "beat": 16.0,
+      "ranks": [
+        "foundation",
+        "clarion",
+        "octave"
+      ]
+    },
+    {
+      "frame": 392727,
+      "beat": 24.0,
+      "ranks": [
+        "foundation"
+      ]
+    },
+    {
+      "frame": 458182,
+      "beat": 28.0,
+      "ranks": [
+        "foundation",
+        "octave"
+      ]
+    }
+  ]
+}

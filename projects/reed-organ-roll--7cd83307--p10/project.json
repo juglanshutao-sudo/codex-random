@@ -1,0 +1,20 @@
+{
+  "id":"20261201-7cd83307-P10",
+  "project_id":"20261201-7cd83307-P10",
+  "slot":"P10",
+  "owner":"/root/p10",
+  "title":"Breath Register",
+  "category":"D",
+  "version":"V1",
+  "status":"in_review",
+  "project_path":"projects/reed-organ-roll--7cd83307--p10",
+  "summary":"Compose a hand-pumped reed-organ piece as coordinated keys, ranks, and strokes. Audition an original performance and locate air loss during held chords.",
+  "mechanism":"Finite shared reservoir integrates shaped strokes with active-rank draw. Its pressure shapes band-limited reed voices and drives a synchronized printable score.",
+  "entrypoint":"organ.py",
+  "run":"python organ.py render examples/folding-light.breath take-01",
+  "user_action":"Edit pump, registration, or key events, render and extract the same cue for comparison.",
+  "format":"Offline Python composition compiler, PCM WAV, registration SVG, CSV ledger and JSON manifest",
+  "keywords":["composition","reed organ","bellows","additive synthesis","pressure ledger"],
+  "evidence":["evidence/folding-light/performance.wav","evidence/folding-light/registration.svg","evidence/folding-light/air.csv","evidence/folding-light/performance.json","evidence/v0-air.json","evidence/v1-readback.json","evidence/v1-tests.txt","evidence/v1.sha256","docs/references.md","docs/history.md"],
+  "review":[]
+}
