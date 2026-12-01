@@ -1,0 +1,141 @@
+"""Run the Passage Clock study and emit regenerable case and batch evidence."""
+import argparse
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+from random import Random
+from statistics import NormalDist
+
+from model import matrix_bvp, profiles, rational_bvp, transitions
+
+
+def seed_for(seed, case, batch):
+    key = json.dumps([seed, case, batch], separators=(",", ":"))
+    return int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big")
+
+
+def simulate(left, right, start, n, seed):
+    width = len(left) + 1
+    rates = [(float(a), float(a + b)) for a, b in zip(left, right)]
+    rng = Random(seed)
+    hits = total = squares = upper = upper_squares = 0
+    for _ in range(n):
+        position, steps = start, 0
+        while 0 < position < width:
+            down, move = rates[position - 1]
+            draw = rng.random()
+            if draw < down:
+                position -= 1
+            elif draw < move:
+                position += 1
+            steps += 1
+        total += steps
+        squares += steps * steps
+        if position == width:
+            hits += 1
+            upper += steps
+            upper_squares += steps * steps
+    return dict(hits=hits, steps=total, steps_sq=squares,
+                upper_steps=upper, upper_steps_sq=upper_squares)
+
+
+def wilson(count, n):
+    z = NormalDist().inv_cdf(0.975)
+    center = (count + z*z/2) / (n + z*z)
+    margin = z * math.sqrt(count*(1-count/n) + z*z/4) / (n+z*z)
+    return max(0.0, center-margin), min(1.0, center+margin)
+
+
+def standard_error(total, squares, n):
+    if n < 2:
+        return None
+    return math.sqrt((n*squares-total*total)/(n*n*(n-1)))
+
+
+def write_table(path, rows):
+    with path.open("w", newline="", encoding="utf-8") as out:
+        table = csv.DictWriter(out, fieldnames=rows[0])
+        table.writeheader()
+        table.writerows(rows)
+
+
+def study(config, output):
+    n, repeats, seed = (config[key] for key in ("paths_per_batch", "batches", "seed"))
+    if any(type(value) is not int or value < 1 for value in (n, repeats)):
+        raise ValueError("paths_per_batch and batches must be positive integers")
+    cases = config["cases"]
+    if not cases or len({case["name"] for case in cases}) != len(cases):
+        raise ValueError("supply nonempty cases with distinct names")
+    summary, batches, states = [], [], []
+    for case in cases:
+        name, start = case["name"], case["start"]
+        left, right = transitions(case)
+        exact = profiles(left, right, rational_bvp)
+        numeric = profiles(left, right, matrix_bvp)
+        max_error = 0.0
+        for i in range(1, case["width"]):
+            row = dict(case=name, state=i)
+            for label, reference, approx in zip(("u","t","upper_t"), exact, numeric):
+                value = reference[i]
+                row[f"{label}_fraction"] = str(value)
+                row[f"{label}_float"] = approx[i]
+                max_error = max(max_error, abs(approx[i]/float(value)-1))
+            states.append(row)
+        probability, mean_t, upper_t = [float(profile[start]) for profile in exact]
+        for b in range(repeats):
+            batch_seed = seed_for(seed, name, b)
+            batches.append(dict(case=name, batch=b, seed=batch_seed, n=n,
+                                **simulate(left, right, start, n, batch_seed)))
+        rows = batches[-repeats:]
+        totals = {key:sum(row[key] for row in rows) for key in
+                  ("hits","steps","steps_sq","upper_steps","upper_steps_sq")}
+        samples, hits = n*repeats, totals["hits"]
+        zeros = sum(row["hits"] == 0 for row in rows)
+        lo, hi = wilson(zeros, repeats)
+        # Use the exact complement when a near-certain event rounds to 1.0.
+        log_miss = (math.log1p(-probability) if probability <= 0.5
+                    else math.log(float(1-exact[0][start])))
+        predicted = math.exp(n*log_miss)
+        n95 = math.ceil(math.log(0.05) / log_miss)
+        miss_consistent = abs(zeros-repeats*predicted) <= (
+            1 + 4*math.sqrt(repeats*predicted*(1-predicted)))
+        summary.append(dict(case=name, width=case["width"], start=start,
+                            u=probability, mean_t=mean_t, upper_t=upper_t,
+                            max_relative_error=max_error, paths=samples, hits=hits,
+                            empirical_u=hits/samples,
+                            zero_hit_upper95=(-math.expm1(math.log(0.05)/samples)
+                                              if hits == 0 else None),
+                            empirical_t=totals["steps"]/samples,
+                            se_t=standard_error(totals["steps"], totals["steps_sq"], samples),
+                            empirical_upper_t=totals["upper_steps"]/hits if hits else None,
+                            se_upper_t=standard_error(totals["upper_steps"],
+                                                      totals["upper_steps_sq"], hits),
+                            batches=repeats, zero_batches=zeros, predicted_zero=predicted,
+                            zero_ci_lo=lo, zero_ci_hi=hi, n95=n95,
+                            stochastic_check=miss_consistent))
+    output.mkdir(parents=True, exist_ok=True)
+    for name, rows in (("states",states),("batches",batches),("summary",summary)):
+        write_table(output / f"{name}.csv", rows)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=Path(__file__).with_name("study.json"))
+    parser.add_argument("--out", type=Path, default=Path("evidence"))
+    args = parser.parse_args()
+    try:
+        rows = study(json.loads(args.config.read_text()), args.out)
+    except (OSError, ValueError, KeyError, ArithmeticError) as exc:
+        parser.exit(2, f"Experiment failed: {exc}\n")
+    print("case              P(upper)    E[steps]  E[steps|upper]   hits   zero batches   n95")
+    for row in rows:
+        print(f"{row['case']:16s} {row['u']:9.3g} {row['mean_t']:11.3f} "
+              f"{row['upper_t']:15.3f} {row['hits']:6d} "
+              f"{row['zero_batches']:6d}/{row['batches']:<4d} {row['n95']:8d}")
+
+
+if __name__ == "__main__":
+    main()
