@@ -1,0 +1,11 @@
+{
+  "id": "20261201-fe49a5ab-P11",
+  "name": "Fretwalk",
+  "category": "D",
+  "owner": "/root/p11",
+  "path": "fretwalk--fe49a5ab--p11",
+  "summary": "为单声部旋律优化换把、跨弦与伸展，生成可比较的指板谱。",
+  "entry": "python3 -B fretwalk.py examples/frere-jacques.mel --routes 1",
+  "tests": "python3 -B -m unittest -v",
+  "demo": "evidence/frere-jacques.tab"
+}
