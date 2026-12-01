@@ -1,0 +1,144 @@
+{
+  "status": "feasible",
+  "changes": 8,
+  "rows": [
+    {
+      "attack": 0,
+      "at_ms": 0,
+      "release_ms": 550,
+      "bell": "C5",
+      "hand": "Ada.L",
+      "action": "preload",
+      "from_hand": null,
+      "earliest_ms": 0
+    },
+    {
+      "attack": 1,
+      "at_ms": 0,
+      "release_ms": 520,
+      "bell": "E5",
+      "hand": "Ada.R",
+      "action": "preload",
+      "from_hand": null,
+      "earliest_ms": 0
+    },
+    {
+      "attack": 2,
+      "at_ms": 0,
+      "release_ms": 900,
+      "bell": "G5",
+      "hand": "Bo.L",
+      "action": "preload",
+      "from_hand": null,
+      "earliest_ms": 0
+    },
+    {
+      "attack": 3,
+      "at_ms": 0,
+      "release_ms": 550,
+      "bell": "B5",
+      "hand": "Bo.R",
+      "action": "preload",
+      "from_hand": null,
+      "earliest_ms": 0
+    },
+    {
+      "attack": 4,
+      "at_ms": 800,
+      "release_ms": 1030,
+      "bell": "D5",
+      "hand": "Ada.R",
+      "action": "pickup",
+      "from_hand": null,
+      "earliest_ms": 760
+    },
+    {
+      "attack": 5,
+      "at_ms": 800,
+      "release_ms": 1030,
+      "bell": "F5",
+      "hand": "Bo.R",
+      "action": "pickup",
+      "from_hand": null,
+      "earliest_ms": 770
+    },
+    {
+      "attack": 6,
+      "at_ms": 1250,
+      "release_ms": 1550,
+      "bell": "G5",
+      "hand": "Bo.R",
+      "action": "pickup",
+      "from_hand": "Bo.L",
+      "earliest_ms": 1250
+    },
+    {
+      "attack": 7,
+      "at_ms": 1250,
+      "release_ms": 1630,
+      "bell": "A5",
+      "hand": "Bo.L",
+      "action": "pickup",
+      "from_hand": null,
+      "earliest_ms": 1200
+    },
+    {
+      "attack": 8,
+      "at_ms": 1650,
+      "release_ms": 1950,
+      "bell": "D5",
+      "hand": "Ada.L",
+      "action": "pickup",
+      "from_hand": "Ada.R",
+      "earliest_ms": 1290
+    },
+    {
+      "attack": 9,
+      "at_ms": 1650,
+      "release_ms": 1950,
+      "bell": "F5",
+      "hand": "Ada.R",
+      "action": "pickup",
+      "from_hand": "Bo.R",
+      "earliest_ms": 1270
+    },
+    {
+      "attack": 10,
+      "at_ms": 2250,
+      "release_ms": 2750,
+      "bell": "C5",
+      "hand": "Ada.L",
+      "action": "pickup",
+      "from_hand": "Ada.L",
+      "earliest_ms": 2210
+    },
+    {
+      "attack": 11,
+      "at_ms": 2250,
+      "release_ms": 2750,
+      "bell": "E5",
+      "hand": "Ada.R",
+      "action": "pickup",
+      "from_hand": "Ada.R",
+      "earliest_ms": 2190
+    },
+    {
+      "attack": 12,
+      "at_ms": 2250,
+      "release_ms": 2750,
+      "bell": "A5",
+      "hand": "Bo.L",
+      "action": "keep",
+      "from_hand": "Bo.L",
+      "earliest_ms": 1630
+    }
+  ],
+  "prefix_sizes": [
+    1,
+    1,
+    1,
+    1,
+    3
+  ],
+  "score_sha256": "9d7bd0acfcc3098c3bdb9b664ddd290340828788fea5dde81b59738655f3f763"
+}

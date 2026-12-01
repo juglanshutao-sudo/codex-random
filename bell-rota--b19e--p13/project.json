@@ -1,0 +1,9 @@
+{
+  "title":"Bell Rota","project_id":"P13","batch_id":"20261201-b19e74a3","category":"D",
+  "path":"bell-rota--b19e--p13","version":"V1","status":"V1 已验证，待独立审查",
+  "audience":"小型手铃合奏指挥与编配人员",
+  "core_mechanism":"按同时击铃建立手铃匹配，动态规划携带每只手的最后一击、最少换铃成本，回溯谱表或输出 Hall 不可行证书。",
+  "keywords":["handbell","rehearsal","dynamic programming","Hall witness","resource scheduling"],
+  "demo":"evidence/gallery.txt","run":"python bell_rota.py plan examples/gallery.json --format chart",
+  "evidence":["evidence/v0.txt","evidence/gallery-plan.json","evidence/crowded-certificate.json","evidence/v1-tests.txt"]
+}
