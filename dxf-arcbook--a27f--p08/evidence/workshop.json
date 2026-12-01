@@ -46,10 +46,23 @@
           "center_ocs": null,
           "radius": null,
           "sweep_radians": 0.0,
+          "arc_class": null,
+          "major_gap_radians": null,
           "length": 30.0,
           "chord_area": 0.0,
           "arc_area": 0.0,
-          "area_contribution": 0.0
+          "area_contribution": 0.0,
+          "start_wcs": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_wcs": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "center_wcs": null
         },
         {
           "number": 2,
@@ -73,10 +86,27 @@
           ],
           "radius": 5.0,
           "sweep_radians": 3.141592653589793,
+          "arc_class": "semicircle",
+          "major_gap_radians": null,
           "length": 15.707963267948966,
           "chord_area": 150.0,
           "arc_area": 39.269908169872416,
-          "area_contribution": 189.26990816987242
+          "area_contribution": 189.26990816987242,
+          "start_wcs": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "end_wcs": [
+            30.0,
+            10.0,
+            0.0
+          ],
+          "center_wcs": [
+            30.0,
+            5.0,
+            0.0
+          ]
         },
         {
           "number": 3,
@@ -97,10 +127,23 @@
           "center_ocs": null,
           "radius": null,
           "sweep_radians": 0.0,
+          "arc_class": null,
+          "major_gap_radians": null,
           "length": 30.0,
           "chord_area": 150.0,
           "arc_area": 0.0,
-          "area_contribution": 150.0
+          "area_contribution": 150.0,
+          "start_wcs": [
+            30.0,
+            10.0,
+            0.0
+          ],
+          "end_wcs": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "center_wcs": null
         },
         {
           "number": 4,
@@ -124,10 +167,27 @@
           ],
           "radius": 5.0,
           "sweep_radians": 3.141592653589793,
+          "arc_class": "semicircle",
+          "major_gap_radians": null,
           "length": 15.707963267948966,
           "chord_area": 0.0,
           "arc_area": 39.269908169872416,
-          "area_contribution": 39.269908169872416
+          "area_contribution": 39.269908169872416,
+          "start_wcs": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "end_wcs": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "center_wcs": [
+            0.0,
+            5.0,
+            0.0
+          ]
         }
       ]
     },
@@ -174,10 +234,27 @@
           ],
           "radius": 10.0,
           "sweep_radians": -4.71238898038469,
+          "arc_class": "major",
+          "major_gap_radians": 1.5707963267948968,
           "length": 47.12388980384689,
           "chord_area": 0.0,
           "arc_area": -285.6194490192345,
-          "area_contribution": -285.6194490192345
+          "area_contribution": -285.6194490192345,
+          "start_wcs": [
+            45.0,
+            10.0,
+            0.0
+          ],
+          "end_wcs": [
+            55.0,
+            20.0,
+            0.0
+          ],
+          "center_wcs": [
+            45.0,
+            20.0,
+            0.0
+          ]
         },
         {
           "number": 2,
@@ -198,10 +275,23 @@
           "center_ocs": null,
           "radius": null,
           "sweep_radians": 0.0,
+          "arc_class": null,
+          "major_gap_radians": null,
           "length": 10.0,
           "chord_area": -50.0,
           "arc_area": 0.0,
-          "area_contribution": -50.0
+          "area_contribution": -50.0,
+          "start_wcs": [
+            55.0,
+            20.0,
+            0.0
+          ],
+          "end_wcs": [
+            65.0,
+            20.0,
+            0.0
+          ],
+          "center_wcs": null
         }
       ]
     },
@@ -248,10 +338,27 @@
           ],
           "radius": 5.0,
           "sweep_radians": -3.141592653589793,
+          "arc_class": "semicircle",
+          "major_gap_radians": null,
           "length": 15.707963267948966,
           "chord_area": 0.0,
           "arc_area": -39.269908169872416,
-          "area_contribution": -39.269908169872416
+          "area_contribution": -39.269908169872416,
+          "start_wcs": [
+            80.0,
+            0.0,
+            0.0
+          ],
+          "end_wcs": [
+            90.0,
+            0.0,
+            0.0
+          ],
+          "center_wcs": [
+            85.0,
+            0.0,
+            0.0
+          ]
         },
         {
           "number": 2,
@@ -275,10 +382,27 @@
           ],
           "radius": 5.0,
           "sweep_radians": -3.141592653589793,
+          "arc_class": "semicircle",
+          "major_gap_radians": null,
           "length": 15.707963267948966,
           "chord_area": 0.0,
           "arc_area": -39.269908169872416,
-          "area_contribution": -39.269908169872416
+          "area_contribution": -39.269908169872416,
+          "start_wcs": [
+            90.0,
+            0.0,
+            0.0
+          ],
+          "end_wcs": [
+            80.0,
+            0.0,
+            0.0
+          ],
+          "center_wcs": [
+            85.0,
+            0.0,
+            0.0
+          ]
         }
       ]
     },
@@ -325,10 +449,27 @@
           ],
           "radius": 5.0,
           "sweep_radians": 1.5707963267948966,
+          "arc_class": "minor",
+          "major_gap_radians": null,
           "length": 7.853981633974483,
           "chord_area": 0.0,
           "arc_area": 7.134954084936207,
-          "area_contribution": 7.134954084936207
+          "area_contribution": 7.134954084936207,
+          "start_wcs": [
+            -100.0,
+            1.7999999999999998,
+            2.4000000000000004
+          ],
+          "end_wcs": [
+            -105.0,
+            -2.2,
+            5.4
+          ],
+          "center_wcs": [
+            -100.0,
+            -2.2,
+            5.4
+          ]
         },
         {
           "number": 2,
@@ -349,10 +490,23 @@
           "center_ocs": null,
           "radius": null,
           "sweep_radians": 0.0,
+          "arc_class": null,
+          "major_gap_radians": null,
           "length": 5.0,
           "chord_area": 12.5,
           "arc_area": 0.0,
-          "area_contribution": 12.5
+          "area_contribution": 12.5,
+          "start_wcs": [
+            -105.0,
+            -2.2,
+            5.4
+          ],
+          "end_wcs": [
+            -100.0,
+            -2.2,
+            5.4
+          ],
+          "center_wcs": null
         },
         {
           "number": 3,
@@ -373,10 +527,23 @@
           "center_ocs": null,
           "radius": null,
           "sweep_radians": 0.0,
+          "arc_class": null,
+          "major_gap_radians": null,
           "length": 5.0,
           "chord_area": 0.0,
           "arc_area": 0.0,
-          "area_contribution": 0.0
+          "area_contribution": 0.0,
+          "start_wcs": [
+            -100.0,
+            -2.2,
+            5.4
+          ],
+          "end_wcs": [
+            -100.0,
+            1.7999999999999998,
+            2.4000000000000004
+          ],
+          "center_wcs": null
         }
       ]
     }

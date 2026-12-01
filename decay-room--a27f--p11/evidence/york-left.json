@@ -1,0 +1,69 @@
+{
+  "analysis": "broadband raw Schroeder integral",
+  "duration_s": 5.0,
+  "noise_tail_fraction": 0.1,
+  "noise_tail_samples": 22050,
+  "tail_mean_square_fs": 1.4670558212843748e-08,
+  "fits": {
+    "EDT": {
+      "range_db": [
+        0,
+        -10
+      ],
+      "status": "accepted",
+      "seconds": 2.275769572052327,
+      "reasons": [],
+      "points": 17999,
+      "start_s": 0.0,
+      "end_s": 0.40811791383219953,
+      "slope_db_s": -26.364707893466996,
+      "intercept_db": 0.9795352959845687,
+      "r_squared": 0.9940641703768798,
+      "rms_residual_db": 0.24003558541344958,
+      "endpoint_background_margin_db": 43.502919261388456,
+      "post_window_active_s": 4.591859410430839
+    },
+    "T20": {
+      "range_db": [
+        -5,
+        -25
+      ],
+      "status": "accepted",
+      "seconds": 2.2082950816028277,
+      "reasons": [],
+      "points": 31956,
+      "start_s": 0.23006802721088435,
+      "end_s": 0.954671201814059,
+      "slope_db_s": -27.170281951835314,
+      "intercept_db": 1.1729932358493436,
+      "r_squared": 0.9994286092070387,
+      "rms_residual_db": 0.13589643860421358,
+      "endpoint_background_margin_db": 29.053725367401263,
+      "post_window_active_s": 4.04530612244898
+    },
+    "T30": {
+      "range_db": [
+        -5,
+        -35
+      ],
+      "status": "accepted",
+      "seconds": 2.230507163159395,
+      "reasons": [],
+      "points": 49587,
+      "start_s": 0.23006802721088435,
+      "end_s": 1.3544671201814058,
+      "slope_db_s": -26.8997118641902,
+      "intercept_db": 1.0138137824840996,
+      "r_squared": 0.9995786246852281,
+      "rms_residual_db": 0.17927193851262035,
+      "endpoint_background_margin_db": 19.507191833100087,
+      "post_window_active_s": 3.6455102040816327
+    }
+  },
+  "sample_rate_hz": 44100,
+  "bits": 24,
+  "channels": 2,
+  "channel": 1,
+  "start_frame": 0,
+  "source_frames": 220500
+}

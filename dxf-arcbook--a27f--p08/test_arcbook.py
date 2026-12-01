@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 import math
 from pathlib import Path
@@ -72,6 +74,19 @@ class ArcbookTest(unittest.TestCase):
         bow = first([(0,0,0),(1,1,0),(0,1,0),(1,0,0)])
         self.assertEqual(bow['signed_area'],0)
 
+    def test_repeated_start_and_coincident_straights_keep_provenance(self):
+        p = first([(0,0,0),(4,0,0),(4,3,0),('0.0','-0e20',0)])
+        self.assertEqual((p['length'],p['signed_area']), (12,6))
+        last = p['segments'][-1]
+        self.assertEqual((last['kind'],last['length'],last['area_contribution']), ('point',0,0))
+        self.assertGreater(last['vertex_lines'][0],last['vertex_lines'][1])
+        repeated = first([(4,0,0),('4.00',0,0),(5,0,0)], closed=False)
+        self.assertEqual([s['kind'] for s in repeated['segments']],['point','line'])
+        with self.assertRaisesRegex(arcbook.DrawingError,'nonzero bulge'):
+            first([(0,0,0),(4,0,0),(0,0,0.5)])
+        with self.assertRaisesRegex(arcbook.DrawingError,'distinct source vertices'):
+            first([('10000000000000000',0,0),('10000000000000001',0,0)])
+
     def test_tiny_bulge_signed_lens(self):
         for b in (1e-30,-1e-20,1e-8,-1e-6):
             p = first([(0,0,b),(1,0,0)])
@@ -95,6 +110,43 @@ class ArcbookTest(unittest.TestCase):
         p, = arcbook.report(other+entity)['entities']
         self.assertEqual(p['handle'],'AB')
         self.assertEqual(p['vertex_count'],2)
+
+    def test_exact_skinny_triangle_and_full_turn_gap(self):
+        p = first([(0,0,0),(10**8,10**8+1,0),(10**8+1,10**8+2,0)])
+        self.assertEqual(p['signed_area'],-0.5)
+        for sign in (-1,1):
+            s, = first([(0,0,sign*1e60),(1,0,0)], closed=False)['segments']
+            self.assertEqual(s['arc_class'],'major')
+            self.assertAlmostEqual(s['sweep_radians'],sign*math.tau)
+            self.assertTrue(math.isclose(s['major_gap_radians'],4e-60))
+
+    def test_world_axes_and_csv(self):
+        doc = arcbook.report(SAMPLE.read_bytes(), '36')
+        arc = doc['entities'][0]['segments'][0]
+        for actual,expected in zip(arc['start_wcs'],(-100,1.8,2.4)):
+            self.assertAlmostEqual(actual,expected)
+        for actual,expected in zip(arc['center_wcs'],(-100,-2.2,5.4)):
+            self.assertAlmostEqual(actual,expected)
+        out = io.StringIO()
+        arcbook.write_csv(doc,out)
+        rows = list(csv.DictReader(io.StringIO(out.getvalue())))
+        self.assertEqual(len(rows),3)
+        self.assertEqual(rows[0]['arc_class'],'minor')
+        self.assertEqual(rows[0]['center_z_wcs'],'5.4')
+        self.assertEqual(rows[-1]['center_x_wcs'],'')
+        self.assertEqual(rows[0]['source_sha256'],doc['source_sha256'])
+
+    def test_headers_and_limits(self):
+        from unittest.mock import patch
+        data = drawing([(0,0,0),(1,0,0)])
+        for header in [[(9,'$INSUNITS')],[(9,'$DWGCODEPAGE'),(3,'base64_codec')]]:
+            wrapped = pairs([(0,'SECTION'),(2,'HEADER'),*header,(0,'ENDSEC')])+data
+            with self.assertRaises(arcbook.DrawingError):
+                arcbook.report(wrapped)
+        with patch.object(arcbook,'MAX_VERTICES',1), self.assertRaisesRegex(arcbook.DrawingError,'vertex limit'):
+            arcbook.report(data)
+        with patch.object(arcbook,'MAX_PAIRS',4), self.assertRaisesRegex(arcbook.DrawingError,'pair limit'):
+            arcbook.report(data)
 
     def test_input_rejections(self):
         data=drawing([(0,0,0),(1,1,1)])

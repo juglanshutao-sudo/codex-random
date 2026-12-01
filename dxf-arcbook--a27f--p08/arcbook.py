@@ -1,8 +1,10 @@
 """Read an ASCII DXF and measure the centre-lines of its direct LWPOLYLINE entities."""
 import argparse
 import codecs
+import csv
 from collections import Counter
 from dataclasses import dataclass
+from decimal import Decimal
 import hashlib
 import io
 import json
@@ -94,7 +96,9 @@ def real(tag):
 class Vertex:
     x: float
     line: int
+    source_x: bytes
     y: float | None = None
+    source_y: bytes = b""
     bulge: float | None = None
 
 
@@ -124,27 +128,67 @@ def arc_area(chord, bulge, radius, sweep):
     return radius * radius * (sweep - math.sin(sweep)) / 2
 
 
-def measure_segment(a, b, origin):
+def chord_areas(vertices, count):
+    """Exact oriented determinants of binary64 coordinates on a common dyadic grid."""
+    points = [(v.x.as_integer_ratio(), v.y.as_integer_ratio()) for v in vertices]
+    scale = max(den for pair in points for _, den in pair)
+    grid = [(x*(scale//xd), y*(scale//yd)) for (x,xd),(y,yd) in points]
+    ox, oy = grid[0]
+    local = [(x-ox,y-oy) for x,y in grid]
+    determinants = []
+    for i in range(count):
+        x, y = local[i]
+        u, v = local[(i+1)%len(local)]
+        determinants.append(x*v - y*u)
+    area_scale = 2*scale*scale
+    return [n/area_scale for n in determinants], sum(determinants)/area_scale
+
+
+def world_axes(extrusion):
+    length = math.hypot(*extrusion)
+    nx, ny, nz = (v/length for v in extrusion)
+    # Autodesk's arbitrary-axis convention fixes the rotation about the normal.
+    x_axis = (nz, 0., -nx) if max(abs(nx), abs(ny)) < 1/64 else (-ny, nx, 0.)
+    axis_length = math.hypot(*x_axis)
+    x, y, z = (v/axis_length for v in x_axis)
+    return ((x,y,z), (ny*z-nz*y, nz*x-nx*z, nx*y-ny*x), (nx,ny,nz))
+
+
+def world_point(point, axes, elevation):
+    if point is None:
+        return None
+    x, y = point
+    return [math.fsum([x*a,y*b,elevation*n]) for a,b,n in zip(*axes)]
+
+
+def measure_segment(a, b, chord_area):
     dx, dy = b.x - a.x, b.y - a.y
     chord = math.hypot(dx, dy)
-    if not chord:
-        raise DrawingError(f"line {a.line}: adjacent vertices coincide at binary64 precision")
-    ox, oy = origin
-    chord_area = ((a.x-ox)*(b.y-oy) - (a.y-oy)*(b.x-ox)) / 2
     bulge = a.bulge or 0.0
+    if not chord:
+        def exact(value, raw):
+            return Decimal(raw.decode('ascii')) if value else Decimal(0)
+        if (exact(a.x, a.source_x) != exact(b.x, b.source_x)
+                or exact(a.y, a.source_y) != exact(b.y, b.source_y)):
+            raise DrawingError(f"line {a.line}: distinct source vertices coincide at binary64 precision")
+        if bulge:
+            raise DrawingError(f"line {a.line}: coincident endpoints with nonzero bulge")
     sweep, radius, center, correction = 0.0, None, None, 0.0
     length = chord
+    arc_class, gap = None, None
     if bulge:
         sweep = 4 * math.atan(bulge)
+        arc_class = 'minor' if abs(bulge) < 1 else 'major' if abs(bulge) > 1 else 'semicircle'
+        gap = 4 * math.atan(1/abs(bulge)) if abs(bulge) > 1 else None
         radius = chord / 4 * (abs(bulge) + 1/abs(bulge))
         # Positive offset is left of the directed chord.
-        offset_factor = (1/bulge - bulge) / 4
+        offset_factor = ((1-bulge)*(1+bulge)/bulge) / 4
         center = [a.x + dx/2 - dy*offset_factor, a.y + dy/2 + dx*offset_factor]
         length = radius * abs(sweep)
         correction = arc_area(chord, bulge, radius, sweep)
     return dict(start_ocs=[a.x, a.y], end_ocs=[b.x, b.y], vertex_lines=[a.line, b.line],
-                bulge=bulge, kind="arc" if bulge else "line", center_ocs=center,
-                radius=radius, sweep_radians=sweep, length=length,
+                bulge=bulge, kind="arc" if bulge else ("line" if chord else "point"), center_ocs=center,
+                radius=radius, sweep_radians=sweep, arc_class=arc_class, major_gap_radians=gap, length=length,
                 chord_area=chord_area, arc_area=correction, area_contribution=chord_area+correction)
 
 
@@ -154,7 +198,7 @@ def measure(fields, line, codec, remaining):
         if t.code == 10:
             if len(vertices) >= remaining:
                 raise t.error("total vertex limit exceeded")
-            vertices.append(Vertex(real(t), t.line))
+            vertices.append(Vertex(real(t), t.line, t.raw))
         elif t.code in (20, 42):
             if not vertices:
                 raise t.error("vertex field before X")
@@ -162,6 +206,8 @@ def measure(fields, line, codec, remaining):
             if getattr(vertices[-1], name) is not None:
                 raise t.error(f"duplicate vertex {name}")
             setattr(vertices[-1], name, real(t))
+            if t.code == 20:
+                vertices[-1].source_y = t.raw
         elif t.code in (5, 8, 38, 67, 70, 90, 210, 220, 230, 410):
             if t.code in attrs:
                 raise t.error(f"duplicate group {t.code}")
@@ -181,24 +227,31 @@ def measure(fields, line, codec, remaining):
     closed = bool(integer(attrs[70]) & 1) if 70 in attrs else False
     origin = (vertices[0].x, vertices[0].y)
     segments = []
-    for i in range(len(vertices) if closed else len(vertices)-1):
-        row = measure_segment(vertices[i], vertices[(i+1) % len(vertices)], origin)
+    elevation = real(attrs[38]) if 38 in attrs else 0.0
+    axes = world_axes(extrusion)
+    triangle_areas, polygon_area = chord_areas(vertices, len(vertices) if closed else len(vertices)-1)
+    for i, triangle_area in enumerate(triangle_areas):
+        row = measure_segment(vertices[i], vertices[(i+1) % len(vertices)], triangle_area)
+        for point in ('start', 'end', 'center'):
+            row[point+'_wcs'] = world_point(row[point+'_ocs'], axes, elevation)
         segments.append(dict(number=i+1, **row))
-    area = math.fsum(term for seg in segments for term in (seg['chord_area'], seg['arc_area']))
+    area = math.fsum([polygon_area, *(seg['arc_area'] for seg in segments)])
     return dict(handle=handle, source_line=line,
                 layer=attrs[8].raw.decode(codec) if 8 in attrs else '0',
                 layout=attrs[410].raw.decode(codec) if 410 in attrs else None,
                 paperspace=bool(integer(attrs[67])) if 67 in attrs else False,
                 closed=closed, vertex_count=len(vertices), extrusion=extrusion,
-                elevation=real(attrs[38]) if 38 in attrs else 0.0, area_origin_ocs=origin,
+                elevation=elevation, area_origin_ocs=origin,
                 length=math.fsum(seg['length'] for seg in segments),
                 signed_area=area if closed else None, segments=segments)
 
 
 def header(fields):
     values = {}
-    for i, tag in enumerate(fields[:-1]):
+    for i, tag in enumerate(fields):
         if tag.code == 9 and tag.raw in (b'$INSUNITS', b'$ACADVER', b'$DWGCODEPAGE'):
+            if tag.raw in values or i+1 == len(fields):
+                raise tag.error('duplicate or incomplete header value')
             val = fields[i+1]
             if val.code != (70 if tag.raw == b'$INSUNITS' else (1 if tag.raw == b'$ACADVER' else 3)):
                 raise tag.error("malformed header value")
@@ -210,7 +263,9 @@ def header(fields):
     elif b'$DWGCODEPAGE' in values:
         cp = values[b'$DWGCODEPAGE'].raw.decode('ascii')
         match = re.fullmatch(r'(?:ANSI_|DOS)(\d+)', cp)
-        codec = 'cp' + match[1] if match else cp
+        if not match:
+            raise DrawingError(f"unsupported legacy DXF code page {cp!r}")
+        codec = 'cp'+match[1]
         try:
             codecs.lookup(codec)
         except LookupError as exc:
@@ -267,15 +322,37 @@ def report(data, handle=None):
                 other_entity_counts=dict(others), entities=entities)
 
 
+def write_csv(book, stream):
+    """Flat segment ledger; repeated entity totals make a filtered row self-contained."""
+    coord_names = [f'{name}_{axis}_wcs' for name in ('start','end','center') for axis in 'xyz']
+    writer = csv.writer(stream, lineterminator='\n')
+    writer.writerow(['source_sha256','handle','entity_line','layer','closed','unit','number','kind',
+                     'start_line','end_line','bulge','arc_class','sweep_radians','major_gap_radians','radius','length','chord_area',
+                     'arc_area','area_contribution','entity_length','entity_signed_area', *coord_names])
+    for e in book['entities']:
+        for s in e['segments']:
+            coords = [v for name in ('start_wcs','end_wcs','center_wcs') for v in (s[name] or (None,)*3)]
+            writer.writerow([book['source_sha256'],e['handle'],e['source_line'],e['layer'],e['closed'],
+                             book['drawing_unit'],s['number'],s['kind'],*s['vertex_lines'],s['bulge'],
+                             s['arc_class'],s['sweep_radians'],s['major_gap_radians'],s['radius'],s['length'],s['chord_area'],s['arc_area'],
+                             s['area_contribution'],e['length'],e['signed_area'],*coords])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("drawing", type=Path)
+    parser.add_argument("--format", choices=("json", "csv"), default="json",
+                        help="detailed JSON or one CSV row per segment")
     parser.add_argument("--handle", help="select one hexadecimal DXF handle")
     args = parser.parse_args(argv)
     try:
         with args.drawing.open('rb') as stream:
             result = report(stream.read(MAX_BYTES+1), args.handle)
-        print(json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2))
+        if args.format == 'csv':
+            write_csv(result, sys.stdout)
+        else:
+            json.dump(result, sys.stdout, ensure_ascii=True, allow_nan=False, indent=2)
+            print()
     except (ValueError, OSError, OverflowError) as exc:
         print(f"arcbook: {exc}", file=sys.stderr)
         return 2
