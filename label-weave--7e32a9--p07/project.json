@@ -14,7 +14,7 @@
     "TextGrid",
     "annotations"
   ],
-  "status": "V3 作者验证，独立复验待完成",
+  "status": "独立评审通过，工作分支",
   "version": "0.3.0",
   "entrypoint": "index.html",
   "run": "python3 -m http.server 8765 --bind 127.0.0.1",
@@ -38,5 +38,6 @@
     "evidence/focused.png",
     "evidence/review.md"
   ],
-  "review": "evidence/review.md"
+  "review": "evidence/review.md",
+  "verified_revision": "f543dbd"
 }

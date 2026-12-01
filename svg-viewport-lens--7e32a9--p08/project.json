@@ -8,7 +8,7 @@
   "path": "svg-viewport-lens--7e32a9--p08",
   "purpose": "核对 SVG 在不同容器中的留白、裁切和坐标变换",
   "core_mechanism": "独立推导根与嵌套 SVG 视口变换，叠加真实 Chromium CTM 校验",
-  "status": "in_review",
+  "status": "独立评审通过，工作分支",
   "version": "V3",
   "run": "python3 -m http.server 4178 --bind 127.0.0.1",
   "demo": "evidence/desktop.png",
@@ -20,5 +20,7 @@
     "evidence/v2-browser.txt",
     "evidence/v3-core.txt",
     "evidence/v3-browser.txt"
-  ]
+  ],
+  "review": "DESIGN.md",
+  "verified_revision": "546ebf1"
 }
