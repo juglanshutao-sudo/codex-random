@@ -33,6 +33,11 @@ class EstimatorTests(unittest.TestCase):
             explicit = len(x)*brute(x) - (len(x)-1)*np.mean([brute(np.delete(x,i)) for i in range(len(x))])
             self.assertAlmostEqual(base[-1], explicit)
 
+    def test_deleting_dominant_income_preserves_survivor_ratios(self):
+        for exponent in (200, 300):
+            values = [10.0**-exponent, 2*10.0**-exponent, 10.0**exponent]
+            self.assertAlmostEqual(estimate([values])[0, 2], 11/9)
+
     def test_single_observed_positive_is_special(self):
         assert_allclose(estimate(np.array([[0.,0.,0.,3.]]))[0], [.75,1.,1.5])
         assert_allclose(estimate(np.zeros((1,8))), 0.)

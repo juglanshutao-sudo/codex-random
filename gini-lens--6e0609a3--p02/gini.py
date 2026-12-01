@@ -40,9 +40,9 @@ def estimate(samples):
     rows = np.asarray(samples, dtype=float)
     if rows.ndim != 2 or rows.shape[1] < 2 or not np.isfinite(rows).all() or (rows < 0).any():
         raise ValueError("provide rows of at least two finite, nonnegative observations")
-    x = np.sort(rows, axis=1)
+    ordered = np.sort(rows, axis=1)
     # Scale each row to avoid overflow in pair totals.
-    x = fraction(x, x[:, -1:])
+    x = fraction(ordered, ordered[:, -1:])
     n = x.shape[1]
     i = np.arange(1, n)
     gap = np.diff(x, axis=1)
@@ -55,5 +55,13 @@ def estimate(samples):
     gap_after = _prefix(left_gaps) + _suffix(right_gaps)
     mass_after = _prefix(x[:,:-1]) + _suffix(x[:,1:])
     deleted = fraction(gap_after, (n-1)*mass_after)
+    # With an extreme dominant income the remaining values can become
+    # subnormal at the full-row scale. Only its deletion loses that anchor.
+    rescale = (ordered[:, -2] > 0) & (x[:, -2] < np.finfo(float).tiny)
+    if rescale.any():
+        survivors = ordered[rescale, :-1] / ordered[rescale, -2:-1]
+        j = np.arange(1, n - 1)
+        pair_sum = (np.diff(survivors, axis=1) * j * (n-1-j)).sum(axis=1)
+        deleted[rescale, -1] = pair_sum / ((n-1)*survivors.sum(axis=1))
     jackknife = n*raw - (n-1)*deleted.mean(axis=1)
     return np.column_stack((raw, raw*n/(n-1), jackknife))
