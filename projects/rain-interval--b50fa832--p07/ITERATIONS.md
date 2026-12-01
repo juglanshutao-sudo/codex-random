@@ -11,3 +11,7 @@ Added a fraction-based CLI with clipped support, both point baselines and comple
 ## V2 · distinguish a discrete tip count from physically feasible depth
 
 The sources reviewer found a terminal-count example outside the physical interval. The lead reproduced it and added terminal_within_bounds to bounds-command output while preserving the grid API and experimental series. At 6 mm/h with one 0.2 mm tip in 120 seconds, results/terminal-boundary.csv flags the final 10-second count as outside its identified depth of 1/60 mm. The seven existing regression tests still pass. Endpoint attainability remains separate from closure membership.
+
+## V3 · distinguish a sharp bound from an attainable rainfall history
+
+The project now tests first-passage attainability for each marginal endpoint, and can return a truly extremal piecewise-constant history where it exists. Otherwise it returns the earlier controllable epsilon approximation. Samples cover a first half, last half, interval straddling two tips and the whole record. The independent forward simulator re-emits all tip times for every generated test trace; the exact-or-near witness is saved alongside the updated grid columns. No real-gauge validation was performed.

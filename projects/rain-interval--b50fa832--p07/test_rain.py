@@ -47,6 +47,20 @@ class TestAudit(unittest.TestCase):
         self.assertEqual([(r[2],r[3],r[-1]) for r in rows],[(5,60,1),(60,120,1),(120,123,1)])
         self.assertEqual(sum(r[-2] for r in rows),3)
 
+    def test_endpoint_attainability_and_exact_witnesses(self):
+        gauge=Gauge(tuple(map(F,[0,120,240])),F("0.2"),F(12,3600))
+        for a,b,expected in ((0,60,(True,False)),(60,120,(False,True)),
+                             (60,180,(False,False)),(0,240,(True,True))):
+            self.assertEqual(gauge.attainability(a,b),expected)
+            low,high,_,uniform,_=gauge.bounds(a,b)
+            rows=list(gauge.witness(a,b,F(1,100),exact_if_attainable=True))
+            for name,limit,attained in zip(("low","high"),(low,high),expected):
+                trace=[r for r in rows if r[0]==name]
+                depth=sum(r[4] for r in trace if a <= r[1] and r[2] <= b)
+                self.assertEqual(depth,limit if attained else (99*limit+uniform)/100)
+                storm=Storm.from_steps([r[2]-r[1] for r in trace],[r[3] for r in trace])
+                self.assertEqual(list(storm.tips(gauge.bucket)),list(gauge.tips[1:]))
+
     def test_nonjoint_midpoint(self):
         g=Gauge((F(0),F(3)),F(1),F(1))
         self.assertEqual(sum(r[6] for r in g.grid(1,0)),F(3,2))

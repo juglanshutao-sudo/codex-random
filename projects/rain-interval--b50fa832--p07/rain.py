@@ -57,12 +57,31 @@ class Gauge:
             yield (edge, edge+width, a, b, *self.bounds(a,b))
             edge += width
 
-    def witness(self, a, b, mix):
+    def attainability(self, a, b):
+        """Whether each marginal endpoint is realized with no earlier tip."""
+        self.check_target(a,b)
+        low_ok = high_ok = True
+        for i, duration, overlap in self.contributions(a,b):
+            low = max(0, self.bucket - self.cap * (duration-overlap))
+            high = min(self.bucket, self.cap * overlap)
+            # The final positive-length piece ends inside the target exactly
+            # when the interval's right endpoint lies in (a,b].
+            if self.tips[i+1] <= b:
+                low_ok &= low > 0
+                high_ok &= high > 0
+            else:
+                low_ok &= self.bucket-low > 0
+                high_ok &= self.bucket-high > 0
+        return bool(low_ok), bool(high_ok)
+
+    def witness(self, a, b, mix, exact_if_attainable=False):
         """Emit complete traces for each marginal limit, using a positive mixture."""
         self.check_target(a,b)
         if not 0 < mix <= 1:
             raise ValueError("mix must be in (0, 1]")
-        for name in ("low", "high"):
+        attainable = self.attainability(a,b) if exact_if_attainable else (False,False)
+        for name, exact in zip(("low", "high"), attainable):
+            weight = F(0) if exact else mix
             for s, t in zip(self.tips, self.tips[1:]):
                 d = t-s
                 cuts = sorted({s, t, max(s,min(t,a)), max(s,min(t,b))})
@@ -72,7 +91,7 @@ class Gauge:
                 for x, y in zip(cuts,cuts[1:]):
                     in_bin = a <= x and y <= b
                     mass, span = (inside,u) if in_bin else (self.bucket-inside,d-u)
-                    rate = (1-mix)*mass/span + mix*self.bucket/d
+                    rate = (1-weight)*mass/span + weight*self.bucket/d
                     yield name,x,y,rate*3600,rate*(y-x)
 
 
@@ -85,7 +104,9 @@ def reported_bounds(gauge, bin_s, origin_s):
     """Keep the numerical grid API stable while flagging infeasible tip counts."""
     for row in gauge.grid(bin_s, origin_s):
         low, high, _, _, terminal = row[4:]
-        yield (*row, "yes" if low <= terminal <= high else "no")
+        attainable = gauge.attainability(row[2], row[3])
+        yield (*row, *("yes" if ok else "no" for ok in attainable),
+               "yes" if low <= terminal <= high else "no")
 
 
 def read_tips(path):
@@ -122,15 +143,17 @@ def main():
         else:
             sub.add_argument("--start-s",type=numeric,required=True)
             sub.add_argument("--end-s",type=numeric,required=True)
+            sub.add_argument("--exact-if-attainable", action="store_true",
+                             help="return exact extremal histories wherever the limit can be attained")
             sub.add_argument("--mix",type=numeric,default=F(1,100))
     args = p.parse_args()
     try:
         gauge=Gauge(read_tips(args.tips), args.bucket_mm, args.cap_mm_h/3600)
         if args.action == "bounds":
             rows=reported_bounds(gauge,args.bin_s,args.origin_s)
-            header=(*GRID_HEADER, "terminal_within_bounds")
+            header=(*GRID_HEADER, "inf_attained", "sup_attained", "terminal_within_bounds")
         else:
-            rows=gauge.witness(args.start_s,args.end_s,args.mix)
+            rows=gauge.witness(args.start_s,args.end_s,args.mix,args.exact_if_attainable)
             header=TRACE_HEADER
         # Validate before writing the CSV header, preserving a clean failure path.
         first=next(rows)
