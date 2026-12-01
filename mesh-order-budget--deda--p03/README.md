@@ -6,6 +6,17 @@
 
 512×512 打乱网格的本次实测中，RCM 准备耗时 87.5 ms，七轮配对时差均为正，估计在第 112 次乘法收回成本。V1 在预热和每次计时调用中都复用同一个数值完全不变的向量，分配乘积后即丢弃；该计时并非迭代求解。改变 CPU、并发负载或每次都要还原向量，将改变回本次数。[原始逐轮计时](evidence/full/timings.csv)
 
+## 向量每次都变化时
+
+V3 按相同图、起始向量、准备费用，在同一运行中打乱六种“输入方式 × 排列”组合的顺序。每块执行八次乘法：fixed 每次使用原向量；chain 把前一次乘积送进下一次乘法，块末验证整条链等价于原坐标下的八次乘法。SciPy 每次分配乘积数组。该对照对应 [Asudeh 等的输入输出交换实验，§3.1](https://arxiv.org/html/2506.10356v2)。
+
+| 512²，单进程，seed 11 | 原序中位数 | RCM 中位数 | 配对节省中位数 | 估计回本 |
+|---|---:|---:|---:|---:|
+| 固定数值 | 2.197 ms | 1.322 ms | 0.864 ms | 187 次 |
+| 前次输出作为输入 | 2.283 ms | 1.292 ms | 0.947 ms | 171 次 |
+
+两种工作负载的 RCM 都有 7/7 个块节省时间，度排序均为 4/7。V3 的一次 RCM 准备耗时 161.4 ms。历史 V1 的 112 次、同轮 V3 固定输入的 187 次、链式输入的 171 次都是单次准备和有限短块测量推算出的阈值。比较输入策略应使用 V3 内部对照；缺少机器间重复，也没有运行完整求解器。[原始块、汇总与运行配置](evidence/workload/)
+
 ## 本地复现
 
 在此目录中使用 Python 3.12。已有 NumPy 和 SciPy 的环境可直接运行。每条输出命令需要新的目的目录。
@@ -20,6 +31,8 @@ python mesh.py case --shape 8x128 --label shuffled --seed 23 --rounds 9 --save-o
 python mesh.py case --shape 257 --star --label natural --out my-star
 python mesh.py full --out my-full
 python report.py my-full
+python -B test_report.py
+python -B workload.py --side 512 --steps 8 --rounds 7 --seed 11 --out my-workloads
 ```
 
 `--shape` 接受一至三维正整数，默认 32x32。星图用一维点数。固定 demo 同时演示随机编号网格与坏例。[示例输出与可重新打开的排列](evidence/demo/)

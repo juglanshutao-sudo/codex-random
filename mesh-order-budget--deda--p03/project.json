@@ -9,6 +9,15 @@
   "entry": "mesh.py",
   "run": "python mesh.py full --out my-full",
   "demo": "python mesh.py demo --save-orders --out my-demo",
-  "evidence": ["evidence/check.txt", "evidence/full/run.json", "evidence/full/metrics.csv", "evidence/full/timings.csv", "evidence/results.md"],
-  "status": "V2_ready_for_independent_review"
+  "evidence": [
+    "evidence/check.txt",
+    "evidence/full/run.json",
+    "evidence/full/metrics.csv",
+    "evidence/full/timings.csv",
+    "evidence/results.md",
+    "evidence/v2-after.txt",
+    "evidence/workload/blocks.csv",
+    "evidence/workload/summary.csv"
+  ],
+  "status": "V3_ready_for_independent_review"
 }
