@@ -24,6 +24,12 @@ def render(result):
     if result["stage"] == "pairs":
         return (f"Pair budget reached. Synchronizability is unknown. "
                 f"Required --max-pair-work {result['needed_pair_work']}.")
+    if "reset_witness" in result:
+        witness = result["reset_witness"]
+        return (f"Shortest search stopped at {result['subsets_stored']} subsets. "
+                f"Reset length is between {witness['pair_lower_bound']} and {len(witness['word'])}.\n"
+                f"Witness to {json.dumps(witness['target'], ensure_ascii=False)}: "
+                + json.dumps(witness["word"], ensure_ascii=False))
     return (f"All pairs merge. A reset word exists. Shortest search stopped after "
             f"{result['subsets_stored']} subsets. Increase --max-subsets.")
 
@@ -37,6 +43,8 @@ def main():
                         help="budget for pairs × (1 + alphabet size)")
     search.add_argument("--max-subsets", type=int, default=100000,
                         help="maximum distinct subsets stored by forward BFS")
+    search.add_argument("--fallback", action="store_true",
+                        help="construct a reset word if the exact subset search reaches its budget")
     search.add_argument("--json", action="store_true", help="emit a machine-readable result")
     check = sub.add_parser("verify", help="replay and independently check a saved JSON result")
     check.add_argument("dfa")
@@ -47,7 +55,7 @@ def main():
     try:
         machine = Machine.parse(read_json(args.dfa))
         if args.command == "solve":
-            result = solve(machine, args.max_subsets, args.max_pair_work)
+            result = solve(machine, args.max_subsets, args.max_pair_work, args.fallback)
             print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else render(result))
             return 3 if result["status"] == "limited" else 0
         result = verify(machine, read_json(args.report), args.max_subsets)

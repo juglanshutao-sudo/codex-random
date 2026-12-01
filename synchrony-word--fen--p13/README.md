@@ -50,6 +50,19 @@ python3 synchrony.py solve samples/cerny4.json --max-pair-work 17 --json
 
 `verify` 单独沿每个初态重放已存结果，再从所有单元素集合沿原像逆向搜索，以独立确定最短长度。若逆向搜索超限，输出 `verified=false, word_resets=true` 并退出 3。不可同步证书则直接检查每一对的两个成员不同、起始对落在证书内、每个字母的像仍在证书内。由归纳法这对状态可永远保持不同。
 
+## 当最短搜索超限，仍取得可用操作
+
+```sh
+python3 synchrony.py solve samples/cerny4.json --max-subsets 3 --fallback --json > bounded.json
+python3 synchrony.py verify samples/cerny4.json bounded.json
+```
+
+第一条退出 3，表示最短搜索耗尽预算。它同时给出可重放的十步操作 `a b b a b a b b b a`，把全部初态送到 0。证书还指出一个至少要六步才能合并的初态对，所以最短长度在 6 至 10 之间。第二条独立重放此词，从该对正向逐层搜索验证下界，成功后退出 0，报告 `claim=reset`。如需精确长度，使用默认预算重新求解即可得到九步解。[限额下的操作与状态对](evidence/fallback.json) · [独立复核](evidence/fallback-verify.json)
+
+构造时，预检记下各对到合并的最短距离，把最大距离作为全局下界。从当前可能状态里挑最容易合并的一对；距离每下降一步，就把相同按键作用于所有可能状态。合并后再选下一对，至多进行 n−1 轮，每一轮至多使用 n(n−1)/2 个按键。整个词可能很长，启用 `--fallback` 才会构造和输出。状态对预算不足时，可同步性仍待定。验证下界时，`verify --max-subsets` 也可限制同时记住的不同状态对；若超限，已确认的复位会单独报告。
+
+在同一 Černý 家族上将精确搜索预算压到一个子集，状态数 4、8、16、40、80 均产出可验证词。80 状态时区间为 3,160 至 13,522，家族已知最短长度为 6,241。区间宽度显示这一构造在慢同步输入上的实际代价。[可复跑的测量](evidence/fallback_sweep.py) · [五种规模的结果](evidence/fallback-sweep.csv)
+
 ## 研究依据与比较
 
 - Volkov 的综述第 2 节给出状态对可合并判据，第 3 节用四状态例子说明局部最快压缩有时得到较长的复位词。样例沿用文中的按钮含义，并对照其最短词。文中 Černý 家族的确切阈值 (n−1)² 用于多规模测试，并未把该式当成一般自动机的搜索上限。[Synchronization of finite automata](https://www.mathnet.ru/eng/rm10005)
