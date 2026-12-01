@@ -2,8 +2,8 @@
 const G=globalThis.KnotGeometry,P=globalThis.KnotPrint;
 const state={...P.defaults};
 const $=id=>document.getElementById(id);
-const presets={Axial:[0,0],Oblique:[28,36],Low:[64,68]};
-let live, frozen, drag, pending=0;
+const presets=P.presets;
+let live, frozen, drag, pending=0, inspecting=false, crossing=0;
 const stage=$("stage");
 for(const [i,s] of G.specs.entries()) {
   const b=document.createElement('button');
@@ -22,7 +22,11 @@ function draw() {
   pending=0;
   live=P.render(state); stage.innerHTML=live.artwork;
   $("angles").value='AZ '+state.azimuth+'°  /  TILT '+state.tilt+'°';
-  $("gapval").value=state.gap+' units'; $("inkname").value=P.inks[state.ink].name;
+  $("gapval").value=(state.gap*.3).toFixed(1)+' mm';
+  const fitted=live.fit.scale<.999;
+  $("fit-note").hidden=!fitted;
+  $("fit-note").textContent=fitted?'Fitted to this view: '+(live.fit.gap*.3).toFixed(2)+' mm gap · '+(live.fit.width*.3).toFixed(2)+' mm line.':'';
+  updateInspection(); $("inkname").value=P.inks[state.ink].name;
   for(const b of document.querySelectorAll('[data-specimen]')) b.setAttribute('aria-pressed',b.dataset.specimen===state.specimen);
   for(const b of document.querySelectorAll('[data-ink]')) b.setAttribute('aria-pressed',b.dataset.ink===state.ink);
   for(const b of document.querySelectorAll('[data-view]')) {
@@ -35,6 +39,31 @@ function draw() {
   $("warning").textContent=bad?'Rotate the plate before freezing. This view has '+live.analysis.issues.join(', ')+'.':'';
   $("freeze").disabled=bad;
 }
+function updateInspection() {
+  const hits=live.analysis.hits;
+  const use=inspecting && hits.length>0;
+  $("inspect").setAttribute('aria-expanded',String(use));
+  $("inspect").disabled=!hits.length;
+  $("crossing-tools").hidden=!use;
+  stage.querySelector('[data-inspection]')?.remove();
+  if(!use) return;
+  crossing=(crossing%hits.length+hits.length)%hits.length;
+  const h=hits[crossing], angle=Math.round(Math.asin(Math.min(1,h.sin))*180/Math.PI);
+  $("which-crossing").value=(crossing+1)+' / '+hits.length+' · '+angle+'°';
+  const ns='http://www.w3.org/2000/svg', group=document.createElementNS(ns,'g');
+  group.dataset.inspection=''; group.setAttribute('aria-hidden','true');
+  const ink=P.inks[state.ink];
+  for(const [radius,color,weight] of [[23,ink.bg,5],[23,ink.fg,2]]) {
+    const circle=document.createElementNS(ns,'circle');
+    for(const [key,value] of Object.entries({cx:h.x,cy:h.y,r:radius,fill:'none',stroke:color,'stroke-width':weight,'stroke-dasharray':'4 3'})) circle.setAttribute(key,value);
+    group.append(circle);
+  }
+  stage.querySelector('svg').append(group);
+}
+$("inspect").onclick=()=>{inspecting=!inspecting;crossing=0;updateInspection();};
+$("prev-crossing").onclick=()=>{crossing--;updateInspection();};
+$("next-crossing").onclick=()=>{crossing++;updateInspection();};
+$("return-proof").onclick=()=>{stage.focus({preventScroll:true});stage.scrollIntoView({block:'center'});};
 function queue(){ if(!pending) pending=requestAnimationFrame(draw); }
 function turn(az,tilt) {
   state.azimuth=((Math.round(az)+180)%360+360)%360-180;

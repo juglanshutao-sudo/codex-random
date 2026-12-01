@@ -47,7 +47,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp, serve(ROOT)
     assert stage.locator('svg').count() == 1
     original = stage.inner_html()
     if args.capture:
-        page.screenshot(path=evidence/'desktop.png', full_page=True)
+        page.screenshot(path=evidence/'desktop-final.png', full_page=True)
     def settings():
         return json.loads(stage.locator('metadata').text_content())
     assert settings()['crossings'] == 3
@@ -110,6 +110,55 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp, serve(ROOT)
     page.goto(downloads_url + dst.name)
     assert page.locator('svg').evaluate('(s) => s.getBBox().width') == 800
     report['flows'].append('Downloaded SVG independently reopens as a vector plate')
+    page.goto(url)
+    exported_presets=[]
+    for name in ['Trefoil','Figure eight','Cinquefoil','Eight-nineteen']:
+        page.get_by_role('button',name=name,exact=True).click()
+        for view in ['Axial','Oblique','Low']:
+            page.get_by_role('button',name=view,exact=True).click()
+            # Measure the serialized line segments in the actual downloaded artwork
+            # (not the renderer’s uncut polygon).
+            hit_points = page.evaluate("() => live.analysis.hits.map(h=>[h.x,h.y])")
+            page.locator('#freeze').click()
+            with page.expect_download() as waiter:
+                page.locator('#download').click()
+            path=Path(temp)/'projection.svg'
+            waiter.value.save_as(path)
+            svg=ET.fromstring(path.read_bytes())
+            meta=json.loads(svg.find('s:metadata',NS).text)
+            assert meta['crossings']==len(hit_points) and not meta['issues']
+            cable=svg.find(".//s:g[@stroke-linecap='butt']/s:path",NS)
+            distances=page.evaluate("""([hits,path]) => {
+                const strips=path.split('M').slice(1).map(run=>run.split('L').map(pt=>pt.split(' ').map(Number)));
+                return hits.map(([x,y])=>{
+                  let best=Infinity;
+                  for(const strip of strips) for(let i=1;i<strip.length;i++){
+                    const [a,b]=strip[i-1],[c,d]=strip[i], dx=c-a,dy=d-b;
+                    const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1)));
+                    best=Math.min(best,Math.hypot(a+t*dx-x,b+t*dy-y));
+                  }
+                  return best;
+                });
+              }""",[hit_points,cable.get('d')])
+            assert max(distances)<.012,(name,view,distances)
+            exported_presets.append({'specimen':name,'view':view,'crossings':len(hit_points),
+                                     'max_centerline_error':round(max(distances),5)})
+            if args.capture and name=='Figure eight' and view=='Low':
+                (evidence/'figure-eight-low.svg').write_bytes(path.read_bytes())
+                page.screenshot(path=evidence/'frozen-final.png')
+            page.locator('#edit').click()
+    report['exported_presets']=exported_presets
+    report['flows'].append('Every specimen and preset frozen, downloaded and parsed: upper strand ink at each crossing')
+    page.get_by_role('button',name='Inspect crossings').click()
+    assert page.locator('#which-crossing').text_content().startswith('1 / 11')
+    page.get_by_role('button',name='Next crossing').click()
+    assert page.locator('#which-crossing').text_content().startswith('2 / 11')
+    assert page.locator('#stage [data-inspection]').count()==1
+    page.locator('#freeze').click()
+    assert page.locator('#frozen-image [data-inspection]').count()==0
+    page.locator('#edit').click()
+    assert page.locator('#fit-note').is_visible()
+    report['flows'].append('Crossing inspection follows selection, reports angle, stays out of export; fitted gap displayed')
     mobile=browser.new_page(**pw.devices['Pixel 7'], reduced_motion='reduce')
     mobile.on('pageerror', lambda e: report['browser_errors'].append(str(e)))
     mobile.goto(url)
@@ -117,7 +166,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp, serve(ROOT)
     width=mobile.evaluate('window.innerWidth')
     assert mobile.evaluate('document.documentElement.scrollWidth')==width
     if args.capture:
-        mobile.screenshot(path=evidence/'mobile.png',full_page=True)
+        mobile.screenshot(path=evidence/'mobile-final.png',full_page=True)
     client=mobile.context.new_cdp_session(mobile)
     box=mobile.locator('#stage').bounding_box()
     x=box['x']+box['width']/2
@@ -129,10 +178,13 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp, serve(ROOT)
     mobile.locator('#freeze').tap()
     assert mobile.locator('#freeze-dialog').is_visible()
     mobile.locator('#edit').tap()
+    mobile.get_by_role('button',name='Oxblood').tap()
+    mobile.get_by_role('button',name='Back to proof').tap()
+    assert mobile.locator('#stage').evaluate('(el)=>el===document.activeElement && el.getBoundingClientRect().top>=0')
     report['mobile_width']=width
     report['flows'].append('Mobile touch rotation, scrolling, modal and reduced motion')
     assert not report['browser_errors']
     browser.close()
 print(json.dumps(report, indent=2))
 if args.capture:
-    (evidence/'browser.json').write_text(json.dumps(report,indent=2)+'\n')
+    (evidence/'browser-final.json').write_text(json.dumps(report,indent=2)+'\n')

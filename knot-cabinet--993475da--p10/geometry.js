@@ -96,10 +96,31 @@
     if(start<total) runs.push([start,total]);
     return runs;
   }
+  function cutRadius(hit,gap,width) {
+    const cos=Math.sqrt(Math.max(0,1-hit.sin**2));
+    return (gap+width*(1+cos)/2)/hit.sin;
+  }
+  // Reserve an interval on both visits to each crossing. A single scale for
+  // the whole engraving preserves its pen proportions and leaves the upper
+  // interval intact even when two crossings nearly coincide at the curve seam.
+  function fitEngraving(analysis,requestedGap,requestedWidth) {
+    const {total,hits}=analysis;
+    const visits=hits.flatMap(hit=>{
+      const radius=cutRadius(hit,requestedGap,requestedWidth);
+      return [{s:hit.under,radius},{s:hit.over,radius}];
+    }).sort((a,b)=>a.s-b.s);
+    let scale=1;
+    for(let i=0;i<visits.length;i++) {
+      const left=visits[i], right=visits[(i+1)%visits.length];
+      const distance=right.s-left.s+(i===visits.length-1?total:0);
+      scale=Math.min(scale,0.90*distance/(left.radius+right.radius));
+    }
+    return {scale,width:requestedWidth*scale,gap:requestedGap*scale};
+  }
   function visibleRuns(analysis,gap,width) {
     const {segments,total,hits}=analysis;
     const ranges = visibleIntervals(total,hits.map(hit=>[hit.under,
-      (gap + 0.5*width*(1+Math.sqrt(Math.max(0,1-hit.sin**2))))/hit.sin]));
+      cutRadius(hit,gap,width)]));
     const runs=ranges.map(([lo,hi])=>{
       const points=[];
       for(const s of segments) {
@@ -116,7 +137,7 @@
     }
     return runs;
   }
-  const api={specs,project,pathMetric,analyze,visibleIntervals,visibleRuns};
+  const api={specs,project,pathMetric,analyze,visibleIntervals,visibleRuns,fitEngraving};
   if(typeof module!=="undefined" && module.exports) module.exports=api;
   root.KnotGeometry=api;
 })(globalThis);
