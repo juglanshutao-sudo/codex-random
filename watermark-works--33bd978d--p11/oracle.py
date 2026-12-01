@@ -4,10 +4,11 @@ import json
 from collections import defaultdict
 from itertools import groupby
 
+from records import config, read_json, validate
+
 
 def oracle(records, width, grace):
-    if width <= 0 or grace < 0:
-        raise ValueError("width must be positive and grace nonnegative")
+    config(width, grace)
     # Annotate arrivals with the watermark that preceded them. Watermark
     # positions are retained independently to locate each initial firing.
     marks = []
@@ -15,6 +16,7 @@ def oracle(records, width, grace):
     wm = None
     timeline = []
     for position, row in enumerate(records, 1):
+        validate(row)
         time = row["time"]
         if row["op"] == "watermark":
             if wm is not None and time < wm:
@@ -50,9 +52,12 @@ def oracle(records, width, grace):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("log", type=argparse.FileType("r", encoding="utf-8"))
+    parser.add_argument("log", type=argparse.FileType("rb"))
     parser.add_argument("--width", default=10, type=int)
     parser.add_argument("--grace", default=5, type=int)
     args = parser.parse_args()
-    for output in oracle(map(json.loads, args.log), args.width, args.grace):
-        print(json.dumps(output, sort_keys=True))
+    try:
+        for output in oracle(map(read_json, args.log), args.width, args.grace):
+            print(json.dumps(output, sort_keys=True))
+    except (OSError, ValueError, RecursionError) as exc:
+        parser.exit(2, f"oracle: {exc}\n")

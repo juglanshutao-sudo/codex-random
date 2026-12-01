@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nib Foundry · Lettering studio</title><link rel="stylesheet" href="/studio.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><path fill="currentColor" d="M5 25 21 6l10-2-2 11-19 16-6 1z"/><path stroke="#ebe8dc" stroke-width="1.4" d="m10 26 12-13"/></svg>Nib Foundry</div><nav aria-label="File"><button id="new">New sheet</button><button id="open">Open source</button><input hidden type="file" id="file" accept=".json,application/json"><button id="save">Save source</button></nav></header>
+<main><div class="heading"><div><p class="over">Lettering studio</p><h1 id="heading">Folio</h1></div><div class="exports"><button id="proof">Proof sheet</button><button class="primary" id="export">Export SVG <span aria-hidden="true">↗</span></button></div></div>
+<div class="bench">
+<section class="work"><div class="workbar"><div class="modes" aria-label="Editing mode"><button id="view" aria-pressed="true">Proof</button><button id="edit" aria-pressed="false">Edit nodes</button><button id="draw" aria-pressed="false">Draw stroke</button></div><button id="undo" disabled>Undo</button></div>
+<div class="sheet"><div class="sheet-caption"><span>ORIGINAL IMPRESSION</span><span id="dims">338 × 180</span></div><svg id="stage" viewBox="0 0 338 180" role="img" aria-label="Live lettering proof and stroke editor"><path id="ink" fill-rule="evenodd"/><g id="nodes"></g><polyline id="gesture" fill="none" stroke="#ae422a" stroke-width="1.2"/></svg><div class="sheet-foot"><span>NF / STROKE STUDIES</span><span id="plate">8 STROKES</span></div></div>
+<div class="below"><span id="help">Choose Edit nodes to move a point, or draw a new stroke.</span><span id="status" role="status">Loading</span></div>
+</section>
+<aside><div class="side-head"><span class="over">Stroke inspector</span><svg width="41" height="30" viewBox="-24 -16 48 32" aria-hidden="true"><g id="tip"><rect x="-18" y="-2" width="36" height="4" fill="#b1462e"/></g></svg></div>
+<label for="stroke">Active stroke</label><select id="stroke"></select>
+<div class="row"><label for="width">Nib width</label><output id="widthOut" for="width"></output></div><input type="range" id="width" min="2" max="64" step="0.5">
+<div class="row"><label for="angle">Nib angle</label><output id="angleOut" for="angle"></output></div><input type="range" id="angle" min="-90" max="90" step="1">
+<label for="ending">Stroke terminals</label><select id="ending"><option value="cut">Square cut</option><option value="entry">Taper entry</option><option value="exit">Taper exit</option><option value="both">Taper both</option></select>
+<details><summary>Document &amp; stroke</summary><label for="title">Document title</label><input id="title" maxlength="80"><label for="color">Ink color</label><input type="color" id="color"><label for="name">Stroke name</label><input id="name" maxlength="80"><button id="remove">Remove active stroke</button></details>
+</aside></div></main><script type="module" src="/studio.js"></script></body></html>
