@@ -28,13 +28,8 @@
   "format": "Python 3.9+ standard-library CLI",
   "needs_evidence": "docs/charter.md",
   "entrypoint": "glaze.py",
-  "demo": "python3 glaze.py examples/studio.json archive replacement --trace",
-  "evidence": [
-    "evidence/v0.json",
-    "evidence/compare.txt",
-    "evidence/textbook.json",
-    "evidence/tests.txt"
-  ],
+  "demo": "evidence/compare.txt",
+  "evidence": "evidence/compare.txt",
   "source_and_evidence_binding": "V1 snapshot includes code, fixtures, verification and captured reports in the same project tree",
   "validation_environment": "Linux, CPython 3.12.14",
   "v1_commit": "58facc2a6a3e1c2c2a90ad8ad4135b80d3751000"
