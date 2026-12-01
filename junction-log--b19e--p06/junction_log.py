@@ -7,6 +7,7 @@ import csv
 import json
 import math
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -130,8 +131,16 @@ def convert(source, target, tolerance_c):
     return counts
 
 
+class NumericArgumentParser(argparse.ArgumentParser):
+    # Older argparse versions misclassify negative exponential literals as options.
+    def _parse_optional(self, arg_string):
+        if re.fullmatch(r"-(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)[Ee][+-]?[0-9]+", arg_string):
+            return None
+        return super()._parse_optional(arg_string)
+
+
 def make_parser():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = NumericArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
     reading = subs.add_parser("reading", help="inspect one differential voltage and cold-junction reading")
     reading.add_argument("measured_mv", metavar="MV")
@@ -162,6 +171,8 @@ def main(argv=None):
                 writer.writerow([temperature, emf_mv(temperature)])
             return 0
         if args.command == "reading":
+            if args.anchor_c is not None and not args.anchor_c.strip():
+                raise ValueError("--anchor-c requires a numeric reading")
             if args.tolerance_c is not None and args.anchor_c is None:
                 raise ValueError("--tolerance-c requires --anchor-c")
             audit = evaluate(args.measured_mv, args.cold_c, args.anchor_c, args.tolerance_c)

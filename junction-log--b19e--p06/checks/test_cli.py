@@ -27,6 +27,14 @@ class JunctionCLI(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertAlmostEqual(json.loads(result.stdout)["hot_c"], temp, delta=0.1)
 
+    def test_signed_exponents_and_empty_scalar_anchor(self):
+        result = run("reading", "-1e-3", 25, "--anchor-c", "-2e-2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        row = json.loads(result.stdout)
+        self.assertAlmostEqual(row["anchor_delta_c"], row["hot_c"] + 0.02)
+        self.assertEqual(run("reading", 0, 0, "--anchor-c", " ", "--tolerance-c", 0.1).returncode, 2)
+        self.assertEqual(run("reading", 0, 0, "--unknown-flag").returncode, 2)
+
     def test_table_and_endpoints(self):
         table = run("table")
         self.assertEqual(table.returncode, 0, table.stderr)
