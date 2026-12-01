@@ -1,0 +1,3 @@
+mesh world mm: [(10, 50, 0), (-10, 70, 0), (0, 40, 0), (10, 50, 20)]
+lower X: mesh -10 mm, transformed box corners -20 mm
+on a bed beginning at -10 mm: referenced mesh fits, box-corner shortcut fails
