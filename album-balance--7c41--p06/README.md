@@ -50,3 +50,13 @@ The checks also require libebur128 (Debian package libebur128-1). The tests exer
 | V1 | Decode one timeline, meter joint and separate peaks, render one gain, stage a complete release, then remeasure delivered samples. | Original two-part score, independent PCM comparison, real sounds and negative cases. | Independent review and follow-up. |
 
 Owner /root/p06, slot P06, batch 20261201-7c41e938. Category C, audio production utility.
+
+### Review fixes and playback diagnostics
+
+V2 addressed the clipped terminal impulse reproduced by reviewer P07. The peak meter now receives an extra half second of zeros to drain its interpolation filter. This padding only reaches the peak measurement. Loudness gating, track duration and the rendered files still use the original samples. P04 independently re-tested b34a71b with two additional impulse lengths and signs. [Original review](reviews/p07.md) · [Independent retest](reviews/p04.md)
+
+V3 adds a decision ledger to the existing receipt. Under `gain_decision`, compare the gain required for the target with the peak budget. Their difference after applying the constraint is the unrealized gain. The input and output witnesses identify the continuous programme and every standalone track tied for the highest displayed peak. For a uniquely continuous maximum the renderer also meters adjacent pairs and lists any that attain that same rounded dBTP reading. Track IDs start at 1. Multiple matches are possible, and an empty pair list leaves localization unresolved.
+
+Run `python3 test_join.py` to generate three 48 kHz tracks with a discontinuity between tracks 2 and 3. The loudest isolated input measured −2.6 dBTP. Continuous playback reached −1.7 dBTP, so the requested −2 dBTP ceiling required a common −0.41 dB gain even though all isolated tracks appeared below the ceiling. Both witnesses named pair [2, 3]. The rendered peak measured −2.1 dBTP. This identifies a specific transition the engineer can edit if more album gain is needed. [Decision ledger](evidence/join-test.json)
+
+Run `python3 -m unittest -v test_terminal` for the terminal-impulse regression. The retained operational limits are the tested mono/stereo rates, local scratch storage and FFmpeg's meter resolution. The receipt records meter readings to 0.1 dB.

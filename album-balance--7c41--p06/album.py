@@ -13,6 +13,9 @@ import sys
 import tempfile
 
 
+PEAK_RESERVE_DB = 0.11
+
+
 class AlbumError(Exception):
     pass
 
@@ -68,17 +71,39 @@ def measure(paths, rate, channels):
     summary = meter_summary(paths, rate, channels, "ebur128=framelog=quiet")
     # Flush the final partial block and the peak interpolator into silence.
     # Only this meter receives the padding; programme loudness and audio do not.
-    peaks = meter_summary(paths, rate, channels,
-                          "apad=pad_dur=0.5,ebur128=peak=true:framelog=quiet")
     integrated = re.search(r"I:\s+([-\d.]+) LUFS", summary)
     threshold = re.search(r"Threshold:\s+([-\d.]+) LUFS", summary)
-    peak = re.search(r"Peak:\s+(-?inf|[-\d.]+) dBFS", peaks)
-    if not (integrated and threshold and peak):
-        raise AlbumError("FFmpeg did not return the ebur128 measurement summary")
-    i, gate, tp = map(float, (integrated[1], threshold[1], peak[1]))
-    # For an empty gated set, FFmpeg prints I=-70.0, threshold=0.0.
+    if not (integrated and threshold):
+        raise AlbumError("FFmpeg did not return the ebur128 loudness summary")
+    i, gate = float(integrated[1]), float(threshold[1])
     return {"lufs": None if i == -70 and gate == 0 else i,
-            "dbtp": tp if math.isfinite(tp) else None}
+            "dbtp": true_peak(paths, rate, channels)}
+
+
+def true_peak(paths, rate, channels):
+    summary = meter_summary(paths, rate, channels,
+                            "apad=pad_dur=0.5,ebur128=peak=true:framelog=quiet")
+    peak = re.search(r"Peak:\s+(-?inf|[-\d.]+) dBFS", summary)
+    if peak is None:
+        raise AlbumError("FFmpeg did not return the ebur128 peak summary")
+    value = float(peak[1])
+    return value if math.isfinite(value) else None
+
+
+def peak_evidence(files, tracks, joint, maximum, rate, channels):
+    """Attribute a rounded meter maximum to continuous and/or standalone playback."""
+    evidence = {
+        "continuous_album": joint["dbtp"] == maximum,
+        "standalone_track_ids": [i for i, m in enumerate(tracks, 1) if m["dbtp"] == maximum],
+        "adjacent_pairs_matching_dbtp": [],
+    }
+    if evidence["continuous_album"] and not evidence["standalone_track_ids"]:
+        for index in range(1, len(files)):
+            pair_peak = (maximum if len(files) == 2 else
+                         true_peak(files[index-1:index+1], rate, channels))
+            if pair_peak == maximum:
+                evidence["adjacent_pairs_matching_dbtp"].append([index, index + 1])
+    return evidence
 
 
 def read_group(files, rate, channels):
@@ -126,7 +151,8 @@ def render(sources, target, ceiling, destination):
             raise AlbumError("album has no gated integrated measurement (too short or quiet)")
         desired = target - joint["lufs"]
         # Meter reports tenths of a dB. Reserve 0.11 dB for rounding.
-        gain = min(desired, ceiling - peak - 0.11)
+        peak_budget = ceiling - peak - PEAK_RESERVE_DB
+        gain = min(desired, peak_budget)
         outputs = []
         for i, raw in enumerate(inputs):
             name = f"{i + 1:03}.wav"
@@ -152,7 +178,15 @@ def render(sources, target, ceiling, destination):
                   "ceiling_dbtp": ceiling, "before": joint, "after": final,
                   "worst_input_dbtp": peak, "worst_output_dbtp": final_peak,
                   "shared_gain_db": round(gain, 6), "status": "peak_limited" if constrained else "target_met",
-                  "tracks": receipts}
+                  "tracks": receipts,
+                  "gain_decision": {
+                      "target_gain_db": round(desired, 6),
+                      "peak_budget_db": round(peak_budget, 6),
+                      "rounding_reserve_db": PEAK_RESERVE_DB,
+                      "gain_shortfall_db": round(desired - gain, 6),
+                      "input_peak_witness": peak_evidence(inputs, before, joint, peak, rate, channels),
+                      "output_peak_witness": peak_evidence(outputs, after, final, final_peak, rate, channels),
+                  }}
         (output / "report.json").write_text(json.dumps(report, indent=2,
                    ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
         if os.path.lexists(dest):
