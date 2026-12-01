@@ -1,0 +1,61 @@
+
+MARGINALIA  /  The Ferrywoman's Account
+APPRENTICE   Case plum
+The ferry is sold. A widow has paid us to bind the old tally before the new
+owner scrapes its slate. One crossing on these leaves was made on credit.
+
+ON THE BENCH
+  A  Latch    a ferryman's thumb worked through the corner
+  B  Reed     three cut reeds pressed flat under a sum
+  C  Coin     a pale ring where a copper once lay
+  D  Bell     the bell fare crossed out in plum ink
+
+Restore the leaves from front cover to colophon. Enter help for the rules.
+Every witness tells the truth. Each new question spends one interview.
+  ink AB     Was A before B, even with leaves between?
+             Ada Vell, press tender
+  seam AB    Did A and B touch, in either order?
+             Kit Pike, stitcher
+  fold ABC   Was B somewhere between A and C, in either direction?
+             Sister Noon, reader
+  ledger     Read the testimony gathered so far.
+  hint       Ask the clerk for a budget-safe question, if one is left.
+  bind ORDER Seal your one final answer, e.g. bind BADC (four folios).
+  save PATH  Save here now and after future moves. Paths may contain spaces.
+  quit       Close the desk. Use save first or launch play with --save PATH.
+A certified binding matches the original and is forced by the evidence.
+
+5 interviews left  /  24 possible orders
+bench> Kit shakes out a length of flax. “There was paper between Latch and Reed.
+That was a longer stitch.”
+Filed #1   seam AB   NO
+
+4 interviews left  /  12 possible orders
+bench> Ada rubs her thumb. “Latch went through my press before Reed. I kept count
+on the sill.”
+Filed #2   ink AB   YES
+
+3 interviews left  /  6 possible orders
+bench> Sister Noon closes one eye. “Reed lay inside the stretch from Latch to
+Coin, whichever way you read.”
+Filed #3   fold ABC   YES
+One reading remains. Reconstruct it from the ledger and bind it.
+
+2 interviews left  /  1 possible order
+bench>  1. seam AB  NO
+    Kit shakes out a length of flax. “There was paper between Latch and
+    Reed. That was a longer stitch.”
+ 2. ink AB  YES
+    Ada rubs her thumb. “Latch went through my press before Reed. I kept
+    count on the sill.”
+ 3. fold ABC  YES
+    Sister Noon closes one eye. “Reed lay inside the stretch from Latch to
+    Coin, whichever way you read.”
+2 interviews left  /  1 possible order
+
+2 interviews left  /  1 possible order
+bench> 
+CERTIFIED   ADBC
+The widow pays the last fare with a button. Ada takes it.
+Orders agreeing with every entry: 1.
+Smallest set of entries with the same force: 1, 2, 3.

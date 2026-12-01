@@ -1,0 +1,15 @@
+{
+  "id": "20261201-7cd83307-P11",
+  "project_id": "20261201-7cd83307-P11",
+  "title": "Marginalia",
+  "category": "B",
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "summary": "A solo terminal deduction game about reconstructing the folios of a damaged volume from witness testimony.",
+  "mechanism": "Seeded hidden permutations, three constrained binary witness predicates, bounded exact decision trees and minimum-cardinality proof certificates.",
+  "entrypoint": "python3 marginalia.py",
+  "evidence": ["history/v0-result.json", "history/v1.sha256", "evidence/plum-play.txt", "evidence/plum-proof.json", "evidence/v1-tests.txt"],
+  "reviews": [],
+  "references": "references.md",
+  "iterations": "history/versions.md"
+}
