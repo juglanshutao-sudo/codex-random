@@ -1,0 +1,47 @@
+{
+  "effect_pp": -22.65625,
+  "ci95_pp": [
+    -26.5625,
+    -18.75
+  ],
+  "verdict": "exploratory_budget",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 81723,
+  "direct_control": {
+    "symmetry_error": 0.0,
+    "lambda_min": 0.0878511634644307,
+    "lambda_max": 80.21791865121739,
+    "condition_2": 913.1116252512254,
+    "direct_rel": 8.203639191033914e-16,
+    "relative_solution_error": 2.0001771280484943e-13,
+    "true_rel": 6.1679294179314024e-12
+  },
+  "configuration": {
+    "grids": [
+      16,
+      32
+    ],
+    "spreads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "seeds_per_stratum": 32,
+    "budget": 1000,
+    "tolerance": 1e-05,
+    "seed_start": 32,
+    "trace_seeds": [
+      32
+    ],
+    "seed_generator": "SeedSequence([grid,spread,seed]).spawn(2); PCG64"
+  },
+  "measured_wall_seconds": 5.206983161999688,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}
