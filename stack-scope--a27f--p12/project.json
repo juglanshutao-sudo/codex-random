@@ -8,7 +8,7 @@
   "owner": "/root/p12",
   "purpose": "机械设计者在公差链中查找极限组合与贡献",
   "main_user_action": "输入尺寸链，核对极限间隙、良率与首要方差来源",
-  "core_mechanism": "带符号有理数端点见证、独立分布抽样及解析方差归因",
+  "core_mechanism": "带符号尺寸链、确定性极值见证与独立分布采样",
   "keywords": [
     "尺寸链",
     "非对称公差",
@@ -16,12 +16,12 @@
     "方差贡献"
   ],
   "entrypoint": "python3 -B stackscope.py --help",
-  "run": "python3 -B stackscope.py examples/carriage.json",
+  "run": "python stackscope.py examples/carriage.json",
   "preview": "evidence/carriage.json",
-  "demo": "evidence/carriage.json",
-  "version": "V3",
-  "status": "V3 实测完成",
-  "review_status": "V2 偏移公差带独立复验通过",
+  "demo": "evidence/v3-study.txt",
+  "version": "75163167b5c33a4024443fc23ebd6021e6f56a99",
+  "status": "独立复核通过",
+  "review_status": "独立复核通过",
   "evidence": [
     "evidence/v0.txt",
     "evidence/carriage.json",
