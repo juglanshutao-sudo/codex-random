@@ -1,0 +1,4 @@
+V0 literal/class/quantifier compilation, maximal munch, equal-length witness and nullable rejection passed
+{'nfa_states': 13, 'dfa_states': 5, 'alphabet_classes': 5, 'rules': [{'name': 'IF', 'priority': 0, 'skip': False, 'status': 'selectable', 'win': 'if', 'loss': None}, {'name': 'ID', 'priority': 1, 'skip': False, 'status': 'selectable', 'win': 'a', 'loss': 'if'}, {'name': 'WS', 'priority': 2, 'skip': True, 'status': 'selectable', 'win': ' ', 'loss': None}], 'conflicts': [{'pair': ['IF', 'ID'], 'input': 'if', 'state': 4, 'winner': 'IF', 'accepts': ['IF', 'ID']}]}
+7eb53953e55ee2d8485227bc328eb9918a642e355261241348590dacfdf2eb37  mill.py
+7e45a0c93ed2d357b79e569199516d2552560862de9b0ce85d5dc3b6c99fe966  tests/v0.py
