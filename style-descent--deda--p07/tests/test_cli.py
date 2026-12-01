@@ -95,6 +95,18 @@ class Reader(unittest.TestCase):
         self.content = self.content.replace('text:style-name="P1"', 'text:style-name="Absent"')
         self.assertIn("missing paragraph", run("inspect", self.save(), "2", code=1)["issues"][0])
 
+    def test_member_local_auto_and_global_common_fallback(self):
+        foreign = '<office:automatic-styles><style:style style:family="paragraph" style:name="HeaderOnly"><style:paragraph-properties fo:margin-left="9cm"/></style:style></office:automatic-styles>'
+        self.styles = self.styles.replace("</office:document-styles>", foreign + "</office:document-styles>")
+        self.content = self.content.replace('text:style-name="P1"', 'text:style-name="HeaderOnly"')
+        r = run("inspect", self.save(), "2", code=1)
+        self.assertIn("missing paragraph style 'HeaderOnly'", r["issues"])
+        self.assertEqual([row["value"] for row in r["properties"][INDENT]], ["0cm"])
+        self.styles = self.styles.replace('style:name="Field"', 'style:name="HeaderOnly"')
+        r = run("inspect", self.save(), "2")
+        self.assertEqual((r["chain"][-1]["kind"], r["properties"][INDENT][-1]["value"]),
+                         ("named", "0.8cm"))
+
     def test_package_and_selection_errors(self):
         self.assertIn("outside", run("inspect", BEFORE, "0", code=2))
         self.assertIn("outside", run("diff", BEFORE, AFTER, "3", "--after-number", "0", code=2))

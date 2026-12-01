@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_member_local_auto_and_global_common_fallback (test_cli.Reader.test_member_local_auto_and_global_common_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-deda/style-descent--deda--p07/tests/test_cli.py", line 102, in test_member_local_auto_and_global_common_fallback
+    r = run("inspect", self.save(), "2", code=1)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-deda/style-descent--deda--p07/tests/test_cli.py", line 24, in run
+    raise AssertionError((args, proc.returncode, proc.stdout, proc.stderr))
+AssertionError: (['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-B', PosixPath('/workspace/lab-deda/style-descent--deda--p07/style_descent.py'), 'inspect', PosixPath('/tmp/tmpogdf57sj/modified.odt'), '2', '--json'], 0, '{\n  "paragraph": {\n    "index": 2,\n    "element": "text:p",\n    "id": "field-note",\n    "text": "东堤刻度线 在退潮后露出。",\n    "style": "HeaderOnly"\n  },\n  "chain": [\n    {\n      "kind": "default",\n      "name": "",\n      "member": "styles.xml"\n    },\n    {\n      "kind": "automatic",\n      "name": "HeaderOnly",\n      "member": "styles.xml"\n    }\n  ],\n  "properties": {\n    "style:paragraph-properties/fo:line-height": [\n      {\n        "value": "120%",\n        "kind": "default",\n        "name": "",\n        "member": "styles.xml"\n      }\n    ],\n    "style:paragraph-properties/fo:margin-left": [\n      {\n        "value": "0cm",\n        "kind": "default",\n        "name": "",\n        "member": "styles.xml"\n      },\n      {\n        "value": "9cm",\n        "kind": "automatic",\n        "name": "HeaderOnly",\n        "member": "styles.xml"\n      }\n    ],\n    "style:text-properties/fo:color": [\n      {\n        "value": "#222222",\n        "kind": "default",\n        "name": "",\n        "member": "styles.xml"\n      }\n    ],\n    "style:text-properties/fo:font-size": [\n      {\n        "value": "10pt",\n        "kind": "default",\n        "name": "",\n        "member": "styles.xml"\n      }\n    ]\n  },\n  "issues": []\n}\n', '')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.060s
+
+FAILED (failures=1)

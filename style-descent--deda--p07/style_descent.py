@@ -141,19 +141,20 @@ class Document:
         self.named = {}
         self.defaults = {}
         self.auto_content = {}
-        self.auto_styles = {}
         if styles is not None:
-            self.index(styles, "styles.xml", self.auto_styles)
-        self.index(self.content, "content.xml", self.auto_content)
+            self.index(styles, "styles.xml")
+        self.index(self.content, "content.xml")
         body = self.content.find("office:body/office:text", NS)
         if body is None:
             raise InputError("content.xml: missing office:body/office:text")
         self.paragraphs = list(blocks(body))
 
-    def index(self, tree, member, automatic):
+    def index(self, tree, member):
         for group in tree:
             if group.tag not in (q("office:styles"), q("office:automatic-styles")):
                 continue
+            if group.tag == q("office:automatic-styles") and member != "content.xml":
+                continue  # A body reference can only select an automatic style from its own member.
             for node in group:
                 if node.get(q("style:family")) != "paragraph":
                     continue
@@ -161,7 +162,7 @@ class Document:
                     table, kind = self.defaults, "default"
                 elif node.tag == q("style:style"):
                     table, kind = ((self.named, "named") if group.tag == q("office:styles")
-                                   else (automatic, "automatic"))
+                                   else (self.auto_content, "automatic"))
                 else:
                     continue
                 style = get_style(node, kind, member)
@@ -184,7 +185,7 @@ class Document:
         chain, seen, issues = [], set(), []
         while name:
             if not chain:
-                selected = self.auto_content.get(name) or self.named.get(name) or self.auto_styles.get(name)
+                selected = self.auto_content.get(name) or self.named.get(name)
             else:
                 selected = self.named.get(name)
             if selected is None:
