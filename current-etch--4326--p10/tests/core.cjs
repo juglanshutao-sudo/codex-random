@@ -11,7 +11,7 @@ const err=Math.abs(Math.hypot(p[0]-50,p[1]-50)-10);
 assert(err<.001);
 const g=new E.Grid(3);g.add([-3.1,4],7);
 assert(g.near([-2.9,4],.3));assert(!g.near([-2.9,4],.1));assert(!g.near([-2.9,4],.3,t=>t===7));
-for(const bad of [{seed:-1},{spacing:2},{field:'constructor'},{ink:null},{version:2}])
+for(const bad of [{seed:-1},{spacing:2},{field:'constructor'},{field:['shear']},{ink:['pine']},{ink:null},{version:2}])
   assert.throws(()=>E.edition({...E.initial,...bad}));
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const a=E.generate(E.initial), digest=hash(a);

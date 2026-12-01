@@ -7,7 +7,7 @@
   const initial = {version:1, seed:42, field:"confluence", spacing:5, ink:"pine"};
   function edition(raw) {
     if (!raw || raw.version !== 1 || !Number.isInteger(raw.seed) || raw.seed < 0 || raw.seed > 999999 ||
-        !Object.hasOwn(fields,raw.field) || !Object.hasOwn(inks,raw.ink) ||
+        typeof raw.field!=="string" || typeof raw.ink!=="string" || !Object.hasOwn(fields,raw.field) || !Object.hasOwn(inks,raw.ink) ||
         !Number.isInteger(raw.spacing) || raw.spacing < 3 || raw.spacing > 10) throw new Error("印版参数无效。版号须为 0 至 999999，线距须为 3 至 10。");
     return {version:1, seed:raw.seed,field:raw.field,spacing:raw.spacing,ink:raw.ink};
   }

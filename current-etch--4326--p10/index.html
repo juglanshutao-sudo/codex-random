@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123a32"><link rel="icon" href="data:,"><title>流线版画 · Current Etch</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="plate.js"></script><script defer src="studio.js"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123a32"><link rel="icon" href="data:,"><title>流线版画 · Current Etch</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="plate.js"></script><script defer src="plot.js"></script><script defer src="studio.js"></script></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor"/><path d="M4 14q8 -5 16 0t16 0M2 19q8 -5 18 0t18 0M3 24q8 -5 17 0t17 0M6 29q7 -4 14 0t14 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>流线版画</b><span>Current Etch</span></div><button id="open" class="open"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11v6h14v-6M10 13V3m-4 4 4-4 4 4"/></svg> 打开印版</button><input type="file" hidden id="file" accept=".svg,image/svg+xml"></header>
 <main><section class="bench" aria-label="版画预览">
 <div class="benchbar"><span><i></i> 印版预览</span><span>240 × 170 MM</span></div>
 <figure id="print"></figure>
-<div class="platebar"><span id="caption"></span><nav aria-label="切换版次"><button id="prev" aria-label="上一版">←</button><button id="next" aria-label="下一版">→</button></nav></div>
+<div class="platebar"><span id="caption"></span><nav aria-label="切换版次"><button id="prev" aria-label="上一版">← 上一版</button><button id="next" aria-label="下一版">下一版 →</button></nav></div>
 </section>
 <aside aria-label="制版调整"><div class="intro"><p>PRINT WORKSHOP</p><h1>制版台<span>。</span></h1></div>
 <fieldset><legend>流场</legend><div id="fields" class="fields">
@@ -15,6 +15,6 @@
 <div class="control"><label for="spacing">线距 <output id="gap"></output></label><input type="range" min="3" max="10" value="5" id="spacing"><div class="ends"><span>密</span><span>疏</span></div></div>
 <fieldset><legend>套色</legend><div id="inks" class="inks"><button data-ink="pine"><i></i>松烟</button><button data-ink="indigo"><i></i>靛青</button><button data-ink="soot"><i></i>炭黑</button></div></fieldset>
 <form id="seedForm"><label for="seed">版号</label><div class="seedrow"><input id="seed" type="text" inputmode="numeric" maxlength="6" aria-describedby="feedback" required pattern="[0-9]{1,6}"><button type="submit">重印</button><button type="button" id="surprise" aria-label="抽取随印版号">随印 ↻</button></div></form>
-<button id="save" class="primary">导出 SVG <span>↓</span></button><p id="feedback" role="status" aria-live="polite"></p>
+<button id="save" class="primary">导出 SVG <span>↓</span></button><button id="plot" class="plot">导出双笔线稿 <span>↗</span></button><p id="feedback" role="status" aria-live="polite"></p>
 </aside></main>
 <script>document.documentElement.classList.add("js")</script></body></html>

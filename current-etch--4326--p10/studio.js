@@ -14,7 +14,7 @@ function show(next,message) {
   state=s;svg=Plate.render(s,lines);$("print").innerHTML=svg;
   $("seed").value=String(s.seed).padStart(4,"0");
   $("spacing").value=s.spacing;$("gap").textContent=s.spacing+" 单位";
-  $("caption").textContent=Etch.fields[s.field]+"　/　"+Etch.inks[s.ink][0]+"　/　"+lines.length+" 条流线";
+  $("caption").textContent=Etch.fields[s.field]+" · "+String(s.seed).padStart(4,"0")+" 版 · "+lines.length+" 条流线";
   document.querySelectorAll("[data-field],[data-ink]").forEach(btn=>{
     const key=btn.dataset.field?"field":"ink";btn.setAttribute("aria-pressed",String(btn.dataset[key]===s[key]));
   });
@@ -32,10 +32,18 @@ $("seedForm").onsubmit=e=>{
 $("prev").onclick=()=>show({...state,seed:(state.seed+999999)%1000000},"已切换上一版。");
 $("next").onclick=()=>show({...state,seed:(state.seed+1)%1000000},"已切换下一版。");
 $("surprise").onclick=()=>show({...state,seed:crypto.getRandomValues(new Uint32Array(1))[0]%1000000},"已抽取新版号。");
+function download(contents,suffix) {
+  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([contents],{type:"image/svg+xml"}));
+  a.href=url;a.download="current-etch-"+state.field+"-"+state.seed+suffix+".svg";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
 $("save").onclick=()=>{
-  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
-  a.href=url;a.download="current-etch-"+state.field+"-"+state.seed+".svg";a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);$("feedback").textContent="已导出含版号与参数的 SVG。";
+  download(svg,"");$("feedback").textContent="已导出含版号与参数的 SVG。";
+};
+$("plot").onclick=()=>{
+  const job=Plot.plan(lines);
+  download(Plot.render(state,job),"-pens");
+  $("feedback").textContent="已分为两笔。预计抬笔空程从 "+(job.before/1000).toFixed(2)+" m 减至 "+(job.after/1000).toFixed(2)+" m。";
 };
 $("open").onclick=()=>$("file").click();
 $("file").onchange=async e=>{
