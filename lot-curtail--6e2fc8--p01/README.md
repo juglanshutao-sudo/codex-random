@@ -59,3 +59,9 @@ python3 curtail.py --lot 40 --defects 6 --sample 15 --accept 2 > results/example
 2. NIST/SEMATECH 指出大批量、抽样比例小时可用二项近似计算 OC 曲线。V0 保留该近似同有限批精确值的对照。[Choosing a Sampling Plan with a Given OC Curve](https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc232.htm)
 3. NIST/SEMATECH 描述逐件抽样时的继续、接收和拒收三类行为。本文边界由固定样本结论何时确定推出，区别于资料中按风险参数设定的序贯边界。[What is Sequential Sampling?](https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc254.htm)
 4. R 官方统计文档给出无放回超几何分布的组合数表达和支持范围，用于计算固定计划的独立接收概率。[The Hypergeometric Distribution](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html)
+
+## 观察到的节省与抽样次序
+
+立项曾提出节省比例作为研究问题。现存设计记录没有锁定一个次品比例与 20% 门槛的组合，因此上表按全质量扫描报告描述性结果。对于 N=40、D=6 的例子实际节省约 12.79%。提前停检与最终判定一致可以由两条吸收边界证明；具体节省比例还取决于进入检验工位的顺序。Jassim 的工作已经研究了完全截尾检验与平均样本数，本项目可复核的产物是有限批联合概率和逐路径证书。[相关研究](https://doi.org/10.33095/jeas.v15i54.1173)
+
+V2 实现了复现评审建议的有序批次反例。运行 `python3 ordered_lot.py`。12 件中 4 个次品相邻，只随机抽取圆环的起点，然后连续抽 5 件，c=1 时接收概率由随机排列的 14/33 变为 1/2。两种停法在所有 12 条路径上仍给出相同最终判定。[反例原始结果](results/v2-order.json)
