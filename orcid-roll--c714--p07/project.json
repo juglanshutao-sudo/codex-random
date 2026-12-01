@@ -1,0 +1,12 @@
+{
+  "name":"署名核对簿 · ORCID Roll",
+  "project_id":"20261201-c7149f02-P07",
+  "category":"C",
+  "owner":"/root/p07",
+  "mechanisms":["ORCID MOD 11-2","position-level author evidence","identifier-only grouping","same-name conflict review"],
+  "entrypoint":"audit.py",
+  "status":"V1 reviewable",
+  "purpose":"Audit Crossref authorship identity evidence for institutional publication data maintenance.",
+  "demo":"examples/report/summary.json",
+  "evidence":["docs/iterations.md","docs/sources.md","tests/test_audit.py","examples/report/signatures.csv"]
+}
