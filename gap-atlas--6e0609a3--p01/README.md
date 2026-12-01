@@ -8,7 +8,7 @@
 
 ## 运行与复现
 
-以下命令在本项目目录中执行。已验证 Python 3.12.14，精确依赖版本见 requirements.txt。图表依赖 Matplotlib，命令行的两项操作只依赖 NumPy 和 SciPy。
+以下命令在本项目目录中执行。已验证 Python 3.12.14，精确依赖版本见 requirements.txt。图表依赖 Matplotlib，命令行的各项操作只依赖 NumPy 和 SciPy。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -25,7 +25,29 @@ python gap_atlas.py bench --seed 871 --trials 64 --points 241 --loss .35 --burst
 python gap_atlas.py bench --help
 ```
 
+### 噪声增加到多少时，两种方法会交换顺序？
+
+V3 用新种子生成 192 条振荡曲线，并在 15 个噪声水平复用每条曲线、缺失位置和同一组标准正态扰动。默认共有 5,760 条配对读数。表中的百分数均为噪声标准差除以潜在信号极差。每一行的定位是相邻测试水平构成的区间。
+
+| 缺失机制 | 中位增益首次从正转为非正 | 整条曲线 bootstrap 的区间端点包络 | 检出翻转 |
+|---|---|---|---|
+| 随机缺测 | 0.30%～0.40% | 0.30%～0.40% | 2,000/2,000 |
+| 连续缺测 | 1.00%～1.25% | 1.00%～2.00% | 2,000/2,000 |
+
+连续缺测组在 1.25% 噪声时的中位增益约为 −0.1%，接近零，所以重采样得到的首次翻转区间更宽。这个探索性追试只覆盖振荡族与列出的采样条件。更换噪声模型、点数或脉冲宽度可能改变次序。图中的逐点区间与表中整条曲线的网格区间回答不同问题。
+
+![新种子振荡样本中，PCHIP 相对增益随观测噪声的变化](evidence/noise-effects.png)
+
+```sh
+python gap_atlas.py noise-sweep --out /tmp/gap-noise
+python gap_atlas.py noise-sweep --seed 47 --trials 64 --levels 0 .003 .006 .012 .025 --out /tmp/gap-coarse
+```
+
+[追试设计](docs/noise-study.md) · [逐次误差](evidence/noise-sweep/trials.csv) · [各水平与区间](evidence/noise-sweep/summary.json)
+
 ### 填补自己的记录
+
+支持连续的 Unix 纳秒时间和科学计数法时间。程序先按十进制计算相对时间，再在浮点数中拟合实际间隔。例如 `1700000000000000000` 和 `1700000000000000002` 的值分别为 0、2 时，中间纳秒的两项预测均为 1。若整条记录的跨度使相邻相对时间无法用双精度区分，命令退出并保留原有输出。可将记录按各自时间范围拆分，确保每个待填位置仍有两端锚点。
 
 CSV 必须包含 `time,value` 两列。时间采用同一单位的有限数值，行按时间严格递增；空白值表示缺测。程序保留其余列和原始测量文本，追加 `linear,pchip,status`。至少需要两个实测点。选用新的输出路径。成功时指定的现有输出将被替换，输入和输出不能指向同一文件。[示例输入](examples/input.csv) · [示例输出](examples/filled.csv)
 

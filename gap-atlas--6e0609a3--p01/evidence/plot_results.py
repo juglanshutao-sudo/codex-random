@@ -42,3 +42,28 @@ fig.text(.12,.025,'Bars show 95% percentile bootstrap intervals. Counts mark gro
          fontsize=8, color='#48525c')
 fig.subplots_adjust(left=.14,right=.97,top=.79,bottom=.26,wspace=.1)
 fig.savefig(dest/'effects.png', dpi=155)
+
+# Fresh follow-up replicates, with the whole paired noise trajectory resampled per draw.
+sweep = json.loads((dest/'noise-sweep/summary.json').read_text())
+fig, ax = plt.subplots(figsize=(8.3, 4.4))
+for pattern, color, marker in [('iid','#1e6669','o'), ('burst','#ad4629','s')]:
+    points = sweep['patterns'][pattern]['points']
+    x = [100*p['noise'] for p in points]
+    y = [100*p['median_gain'] for p in points]
+    low = [100*p['gain_interval'][0] for p in points]
+    high = [100*p['gain_interval'][1] for p in points]
+    ax.fill_between(x, low, high, color=color, alpha=.14)
+    ax.plot(x, y, color=color, marker=marker, markersize=3.5, linewidth=1.5, label=pattern)
+ax.axhline(0, color='#50555a', linewidth=.9)
+ax.set_xticks([0,.3,.6,1,1.5,2,3,4,5])
+ax.set_xlim(-.04, 5.04)
+ax.set_xlabel('Noise standard deviation (% of latent signal range)')
+ax.set_ylabel('Median paired RMSE reduction (%)')
+ax.set_title('Oscillatory signals under increasing observation noise',loc='left',fontweight='bold',pad=10)
+ax.legend(frameon=False)
+ax.spines[['top','right']].set_visible(False)
+ax.grid(axis='y', alpha=.18)
+fig.subplots_adjust(left=.13,right=.97,top=.86,bottom=.24)
+fig.text(.13,.035,'192 fresh trials. Shading shows pointwise 95% bootstrap intervals. Markers give tested levels.',
+         fontsize=8, color='#48525c')
+fig.savefig(dest/'noise-effects.png', dpi=155)
