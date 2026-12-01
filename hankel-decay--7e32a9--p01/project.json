@@ -15,7 +15,7 @@
     "damping"
   ],
   "project_path": "hankel-decay--7e32a9--p01",
-  "status": "review_pending",
+  "status": "独立评审通过，工作分支",
   "version": "V3",
   "exploration": true,
   "run": "OPENBLAS_NUM_THREADS=1 python decay.py --out reproduced",
@@ -43,5 +43,7 @@
       "reviewed_revision": "fbf8bf0",
       "record": "review.md"
     }
-  ]
+  ],
+  "review": "review.md",
+  "verified_revision": "f005aa4"
 }
