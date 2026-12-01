@@ -25,15 +25,29 @@ python3 resettle.py verify ./新曲库/旅途.m3u8 ./新曲库
 
 第 6 行和候选名为演示值，实际请照 show 的行号与完整候选填写。多个冲突可接续 choose，每次写新的 JSON；无冲突可直接 export scan.json。请使用尚不存在的输出文件名及已存在的父目录。JSON 存有原歌单路径，分享前可检查内容。
 
-优先采用旧根映射或相对路径全匹配，再比较从文件名往上的连续路径分量，忽略大小写与 Unicode 组合形式差异。唯一最高分自动选中；同分阻止导出；没有同名文件会标记 missing，此时先补全文件再 scan。扫描跳过符号链接。复开期间更换目录位置无碍，只需向 export 传入新的库根；候选发生变化需重扫。
+优先采用旧根映射或相对路径全匹配，再比较从文件名往上的连续路径分量，忽略大小写与 Unicode 组合形式差异。唯一最高分自动选中；同分阻止导出；没有同名文件会标记 missing，可在确认新文件后使用 map。扫描跳过符号链接。复开期间更换目录位置无碍，只需向 export 传入新的库根；候选发生变化需重扫。
 
 默认读 UTF-8（可带 BOM），旧 M3U 可指定 `--encoding cp1252` 或 `--encoding gbk`。保留注释、空行和 HTTP(S) 流；输出 UTF-8/LF，路径相对于输出歌单，须与库一起搬动。流地址不联网验证。针对本地曲目列表，拒绝 HLS。仅验证路径存在，不判断音频版本、标签或内容哈希。
+
+## 曲目完全改名时
+
+如果第 2 行原名为 tape-a.wav，试听或查阅改名清单确认新名称后，登记相对于新库的路径与依据。每个位置独立选择，已有的迁移簿继续保留。
+
+```sh
+python3 resettle.py map scan.json 2 ./新曲库 '排练/夜场.wav' confirmed.json --note '已试听并核对 A1 换名记录'
+python3 resettle.py show confirmed.json
+python3 resettle.py export confirmed.json ./新曲库 ./新曲库/排练单.m3u8
+python3 -B examples/renamed.py
+```
+
+show 并列显示旧引用、新路径、备注和新文件的 SHA-256。人工负责确认录音身份，哈希用于检查确认后是否换过内容。map 只接受 missing 行与库内普通文件，拒绝越界路径及符号链接。仅验证最终相对引用时使用 verify；需要验证人工确认的内容时再从迁移簿 export。V1 的迁移簿仍可重开。
 
 ## 源码和证据
 
 - [实现与命令入口](resettle.py)
 - [实际需求、三个参照与验收设计](docs/research.md)
 - [V0 可执行探查](evidence/probe.py) · [原始输出](evidence/v0.txt)
+- [V2 外审用例修复回放](evidence/v2.txt) · [V3 完整改名演示输出](evidence/v3.txt)
 - [V1 命令行演示](examples/demo.py) · [实测输出](evidence/v1.txt)
 
 本目录代码、示例歌单、脚本生成的合成音频及自编说明均采用 [MIT 许可](LICENSE)。参照来源保留原许可。

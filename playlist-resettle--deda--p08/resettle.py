@@ -1,5 +1,6 @@
 """Rebuild a local music playlist after moving its library. Python 3.10+."""
 import argparse
+import hashlib
 import json
 import os
 import posixpath
@@ -48,7 +49,8 @@ def index(root):
             if path.is_symlink() or not path.is_file():
                 continue
             relative = path.relative_to(root).as_posix()
-            by_name[parts(name)[-1]].append(relative)
+            if safe_relative(relative):
+                by_name[parts(name)[-1]].append(relative)
     return by_name
 
 
@@ -78,7 +80,7 @@ def match(text, old_root, files):
     return ("root-relative" if mapped else f"suffix/{depth}"), candidates
 
 
-def analyze(lines, old_root, files):
+def entries(lines):
     rows = []
     for number, raw in enumerate(lines, 1):
         if raw.startswith("#EXT-X-"):
@@ -86,10 +88,17 @@ def analyze(lines, old_root, files):
         if not raw.strip() or raw.startswith("#"):
             continue
         path = local_path(raw)
-        reason, matches = ("stream", []) if path is None else match(path, old_root, files)
-        rows.append(dict(line=number, reason=reason, candidates=matches))
+        rows.append((number, raw, path))
     if not rows:
         raise ValueError("歌单中没有曲目")
+    return rows
+
+
+def analyze(lines, old_root, files):
+    rows = []
+    for number, _, path in entries(lines):
+        reason, matches = ("stream", []) if path is None else match(path, old_root, files)
+        rows.append(dict(line=number, reason=reason, candidates=matches))
     return rows
 
 
@@ -115,13 +124,75 @@ def read_plan(path):
     data = json.loads(path.read_text(encoding="utf8"))
     if not isinstance(data, dict) or data.get("format") != FORMAT:
         raise ValueError("无法识别的迁移簿")
+    lines, rows, choices = data.get("lines"), data.get("rows"), data.get("choices")
+    if not (isinstance(data.get("old_root"), str) and isinstance(lines, list)
+            and all(isinstance(x, str) and len(x.splitlines()) <= 1 and "\n" not in x
+                    and "\r" not in x for x in lines)
+            and isinstance(rows, list) and isinstance(choices, dict)):
+        raise ValueError("迁移簿缺少有效的原始行、库根、候选或选择记录")
+    tracks = entries(lines)
+    if len(rows) != len(tracks):
+        raise ValueError("迁移簿曲目数量不一致")
+    allowed = {}
+    for row, (number, _, path) in zip(rows, tracks):
+        if (not isinstance(row, dict) or type(row.get("line")) is not int
+                or row["line"] != number or not isinstance(row.get("candidates"), list)):
+            raise ValueError("迁移簿行号或候选列表无效")
+        names = row["candidates"]
+        if not all(safe_relative(name) for name in names) or names != sorted(set(names)):
+            raise ValueError(f"L{number} 候选路径无效")
+        files = defaultdict(list)
+        for name in names:
+            files[parts(name)[-1]].append(name)
+        reason, matches = ("stream", []) if path is None else match(path, data["old_root"], files)
+        if row.get("reason") != reason or names != matches:
+            raise ValueError(f"L{number} 候选与归因不一致")
+        allowed[str(number)] = names
+    if any(k not in allowed or v not in allowed[k] for k, v in choices.items()):
+        raise ValueError("迁移簿选择记录无效")
+    mappings = data.get("mappings", {})
+    missing = {str(row["line"]) for row in rows if row["reason"] == "missing"}
+    if not isinstance(mappings, dict):
+        raise ValueError("人工映射列表无效")
+    for key, record in mappings.items():
+        if (key not in missing or not isinstance(record, dict)
+                or not safe_relative(record.get("target"))
+                or not isinstance(record.get("sha256"), str)
+                or not re.fullmatch("[0-9a-f]{64}", record["sha256"])
+                or not isinstance(record.get("note"), str) or not record["note"].strip()):
+            raise ValueError("人工映射记录无效")
     return data
+
+
+def safe_relative(name):
+    return (isinstance(name, str) and bool(name) and not re.match(r"^[A-Za-z]:", name)
+            and not any(c in name for c in ("\\", "\x00"))
+            and name.splitlines() == [name]
+            and all(x not in ("", ".", "..") for x in name.split("/")))
+
+
+def digest_target(library, relative):
+    if not safe_relative(relative):
+        raise ValueError("映射目标须为库内相对路径，使用正斜线")
+    root = library.resolve(strict=True)
+    target = root / relative
+    if target.resolve(strict=True) != target or not target.is_file():
+        raise ValueError("映射目标须为库内普通文件，不能经过符号链接")
+    digest = hashlib.sha256()
+    with target.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def show(plan):
     for row in plan["rows"]:
         n = row["line"]
         print(f"L{n} [{row['reason']}] {plan['lines'][n - 1]}")
+        record = plan.get("mappings", {}).get(str(n))
+        if record:
+            print(f"   * 人工映射 {record['target']}  SHA-256 {record['sha256']}")
+            print(f"     核对依据 {record['note']}")
         for f in row["candidates"]:
             selected = f == plan["choices"].get(str(n)) or len(row["candidates"]) == 1
             print("   " + ("* " if selected else "? ") + f)
@@ -129,10 +200,8 @@ def show(plan):
 
 def check(lines, parent, library):
     tracks = []
-    for raw in lines:
-        if raw.startswith("#") or not raw.strip():
-            continue
-        if local_path(raw) is None:
+    for _, raw, path in entries(lines):
+        if path is None:
             continue
         if Path(raw).is_absolute() or "\\" in raw or re.match(r"^\w+:", raw):
             raise ValueError(f"非可移植路径 {raw!r}")
@@ -161,7 +230,12 @@ def export(plan, library, output):
         target = plan["choices"].get(str(n))
         if len(candidates) == 1 and target is None:
             target = candidates[0]
-        if target not in candidates:
+        manual = plan.get("mappings", {}).get(str(n))
+        if manual:
+            target = manual["target"]
+            if digest_target(library, target) != manual["sha256"]:
+                raise ValueError(f"L{n} 人工确认后的目标内容已变化，请重新 map")
+        elif target not in candidates:
             raise ValueError(f"L{n} 没有已确定的文件；请检查 show 或补全新库")
         expected.append(library / target)
         lines[n - 1] = "./" + os.path.relpath(library / target, parent).replace(os.sep, "/")
@@ -188,6 +262,13 @@ def main():
     choose.add_argument("line", type=int)
     choose.add_argument("candidate")
     choose.add_argument("save_as", type=Path)
+    mapping = subs.add_parser("map", help="为完全改名的 missing 行登记人工映射并另存")
+    mapping.add_argument("plan", type=Path)
+    mapping.add_argument("line", type=int)
+    mapping.add_argument("library", type=Path)
+    mapping.add_argument("target", help="相对于库根的现有文件名")
+    mapping.add_argument("save_as", type=Path)
+    mapping.add_argument("--note", required=True, help="人工核对录音的依据")
     emit = subs.add_parser("export", help="重新检查候选并创建便携歌单")
     emit.add_argument("plan", type=Path)
     emit.add_argument("library", type=Path)
@@ -209,6 +290,15 @@ def main():
     else:
         plan = read_plan(args.plan)
         if args.action == "show":
+            show(plan)
+        elif args.action == "map":
+            missing = {row["line"] for row in plan["rows"] if row["reason"] == "missing"}
+            if args.line not in missing or not args.note.strip():
+                raise ValueError("仅可为 missing 行登记映射，须填写核对依据")
+            fingerprint = digest_target(args.library, args.target)
+            plan.setdefault("mappings", {})[str(args.line)] = dict(
+                target=args.target, sha256=fingerprint, note=args.note.strip())
+            save(plan, args.save_as)
             show(plan)
         elif args.action == "choose":
             rows = {row["line"]: row for row in plan["rows"]}

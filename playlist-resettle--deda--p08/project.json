@@ -9,6 +9,12 @@
   "entry": "resettle.py",
   "run": "python3 resettle.py --help",
   "demo": "python3 examples/demo.py",
-  "evidence": ["evidence/v0.txt", "evidence/v1.txt"],
-  "status": "V1 ready for independent review"
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/v2.txt",
+    "evidence/v3.txt"
+  ],
+  "status": "V3 ready for independent re-review",
+  "rename_demo": "python3 -B examples/renamed.py"
 }
