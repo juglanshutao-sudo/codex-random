@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "category": "G",
+  "core_mechanism": "移除指定对后由两端诱发双边截断、解剩余实例、回填并核验阻挡对，输出完整可行伴侣图",
+  "purpose": "研究者鉴别哪些组合能在任一稳定分配中真正出现",
+  "main_user_action": "输入偏好并逐对强制指定伴侣，索取稳定性或不可行证据",
+  "inputs_outputs": "平衡严格完整偏好表 → 每条边的见证匹配或拒绝理由",
+  "project_path": "partner-witness--6e0609a3--p13",
+  "title": "Partner Witness · 查一对人能否出现在稳定匹配里",
+  "version": "V1",
+  "status": "V1 已冻结，独立审查中",
+  "accepted": false,
+  "exploratory": false,
+  "v1_commit": "970834d94f9747a6120c6dbd88b5e37313f6eb2a",
+  "independent_reviewers": [],
+  "run": "python3 partner_witness.py map examples/holes.json",
+  "demo": "examples/holes-atlas.json",
+  "evidence": [
+    "evidence/oracle-v1.txt",
+    "evidence/tests-v1.txt"
+  ]
+}
