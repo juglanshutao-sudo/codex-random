@@ -1,0 +1,56 @@
+"""CTC prefix beam search in log space with index zero reserved for blank."""
+import math
+
+import numpy as np
+
+
+def collapse(path):
+    labels = []
+    previous = None
+    for label in path:
+        if label and label != previous:
+            labels.append(int(label))
+        previous = label
+    return tuple(labels)
+
+
+def logsum(a, b):
+    if a == -math.inf:
+        return b
+    if b == -math.inf:
+        return a
+    hi, lo = max(a, b), min(a, b)
+    return hi + math.log1p(math.exp(lo-hi))
+
+
+def prefix_beam(matrix, width=24):
+    """Return (prefix, retained log mass); pruning may discard other alignments."""
+    if type(width) is not int or width < 1:
+        raise ValueError("width must be a positive integer")
+    p = np.asarray(matrix, dtype=float)
+    if p.ndim != 2 or p.shape[1] < 2 or not np.isfinite(p).all() or (p < 0).any():
+        raise ValueError("expected a nonnegative finite frame probability matrix")
+    if not np.allclose(p.sum(axis=1), 1, atol=1e-8, rtol=0):
+        raise ValueError("each probability row must sum to one")
+    beams = {(): (0., -math.inf)}
+    for row in p:
+        scores = [(i, math.log(v)) for i, v in enumerate(row) if v]
+        next_beams = {}
+        def add(prefix, end, score):
+            if score == -math.inf:
+                return
+            mass = next_beams.setdefault(prefix, [-math.inf, -math.inf])
+            mass[end] = logsum(mass[end], score)
+        for prefix, (blank, emitting) in beams.items():
+            both = logsum(blank, emitting)
+            for c, prob in scores:
+                if c == 0:
+                    add(prefix, 0, both + prob)
+                elif prefix and c == prefix[-1]:
+                    add(prefix, 1, emitting + prob)
+                    add(prefix + (c,), 1, blank + prob)
+                else:
+                    add(prefix + (c,), 1, both + prob)
+        best = sorted(next_beams, key=lambda k: (-logsum(*next_beams[k]), k))
+        beams = {prefix: next_beams[prefix] for prefix in best[:width]}
+    return sorted(((k, logsum(*v)) for k,v in beams.items()), key=lambda kv: (-kv[1], kv[0]))

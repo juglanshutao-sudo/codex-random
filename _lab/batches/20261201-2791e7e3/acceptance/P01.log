@@ -1,0 +1,9 @@
+$ python -B -m unittest -q
+----------------------------------------------------------------------
+Ran 11 tests in 0.192s
+
+OK
+$ python -B verify.py results
+PASS: 144 base cases, 3140 expanded raw readings, 24 edge/stop summaries,
+recomputed extrema, external bandwidth match, identified grid, PNG header and dimensions,
+8 PCM files, 2-second lengths, shared headroom, 440 Hz reference and 3 kHz alias.

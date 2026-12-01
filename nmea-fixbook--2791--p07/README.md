@@ -62,3 +62,5 @@ OGR 是独立可选读回工具，实测 GDAL 3.10.3，读取 10 个 Point 类�
 | 7 | not_reciprocal | 第 8 行 RMC 优先与时刻完全相同的第 9 行 GGA 配对，peer_best_line 为 9。 |
 
 gga_minus_rmc_ms 始终按 GGA 减 RMC 给出符号。peer_decision 指对方的独立判定，peer_best_line 为对方的唯一首选；如果对方也处于等距或异日歧义，此字段为空。精确十进制时差 0.0006 ms 会排除相差 1 微秒的句对。零米容差将 +180° 与 −180° 经线的同一点和同一极点识别为重合。
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

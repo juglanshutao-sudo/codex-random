@@ -1,0 +1,67 @@
+[
+  {
+    "counts": [
+      1,
+      1
+    ],
+    "skip": 1,
+    "equiprobable_orders": 2,
+    "optimal_wins": 1,
+    "success_fraction": "1/2",
+    "success_rate": 0.5,
+    "fixed_weak": "1/2"
+  },
+  {
+    "counts": [
+      2
+    ],
+    "skip": 1,
+    "equiprobable_orders": 1,
+    "optimal_wins": 1,
+    "success_fraction": "1",
+    "success_rate": 1.0,
+    "fixed_weak": "1"
+  },
+  {
+    "counts": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "skip": 4,
+    "equiprobable_orders": 369600,
+    "optimal_wins": 348452,
+    "success_fraction": "87113/92400",
+    "success_rate": 0.9427813852813853,
+    "fixed_weak": "1651/1848"
+  },
+  {
+    "counts": [
+      6,
+      3,
+      2,
+      1
+    ],
+    "skip": 4,
+    "equiprobable_orders": 55440,
+    "optimal_wins": 29128,
+    "success_fraction": "331/630",
+    "success_rate": 0.5253968253968254,
+    "fixed_weak": "107/360"
+  },
+  {
+    "counts": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "skip": 4,
+    "equiprobable_orders": 55440,
+    "optimal_wins": 55440,
+    "success_fraction": "1",
+    "success_rate": 1.0,
+    "fixed_weak": "4601/4620"
+  }
+]

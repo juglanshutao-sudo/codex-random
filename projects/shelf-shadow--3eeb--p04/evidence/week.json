@@ -1,0 +1,24 @@
+{
+  "days": 7,
+  "exact_days": 3,
+  "zero_stock_days": 1,
+  "positive_stock_ties": 3,
+  "mean_sales": 4.428571428571429,
+  "naive_lost_per_day": 0.0,
+  "poisson_rate": 5.9366229291341845,
+  "poisson_lost_per_day": 1.5080515005627544,
+  "realized_lost_bounds_per_day": {
+    "lower": 0.0,
+    "upper": 4.0,
+    "demand_ceiling": 12
+  },
+  "poisson_rate_interval": {
+    "level": 0.95,
+    "threshold": 6,
+    "successes": 3,
+    "trials": 6,
+    "lower": 3.308246625302101,
+    "upper": 8.960388736809836
+  },
+  "status": "finite"
+}

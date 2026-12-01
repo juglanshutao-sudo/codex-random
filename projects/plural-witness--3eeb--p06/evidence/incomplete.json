@@ -1,0 +1,62 @@
+{
+  "file": "examples/incomplete.po",
+  "plural_entries": 1,
+  "fuzzy_skipped": 0,
+  "forms": [
+    {
+      "index": 0,
+      "witness": 1
+    },
+    {
+      "index": 1,
+      "witness": 1000000
+    },
+    {
+      "index": 2,
+      "witness": 0
+    }
+  ],
+  "coverage": {
+    "mode": "sampled",
+    "prefix_end": 200,
+    "domain": "uint64",
+    "reason": "certificate needs 1000002 representatives; budget is 4096",
+    "tested": 212
+  },
+  "at": {},
+  "diagnostics": [
+    {
+      "code": "extra",
+      "severity": "error",
+      "line": 11,
+      "message": "index exceeds declared forms",
+      "index": 3,
+      "msgid": "%d file",
+      "msgctxt": "files"
+    },
+    {
+      "code": "empty",
+      "severity": "error",
+      "line": 10,
+      "message": "translation is empty or whitespace",
+      "index": 1,
+      "witness": 1000000,
+      "msgid": "%d file",
+      "msgctxt": "files"
+    },
+    {
+      "code": "missing",
+      "severity": "error",
+      "line": 8,
+      "message": "msgstr index absent",
+      "index": 2,
+      "witness": 0,
+      "msgid": "%d file",
+      "msgctxt": "files"
+    }
+  ],
+  "rule": {
+    "nplurals": 3,
+    "plural": "n==1 ? 0 : n!=0 && n%1000000==0 ? 1 : 2"
+  }
+}

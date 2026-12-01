@@ -42,3 +42,5 @@ python research.py v3 --output my-v3
 - [合成输入](data/seasons.csv) 由 `python data/make_seasons.py` 原样写到标准输出。每种形态均用相同的 8 个固定种子，产生 −1、0、+1 格的逐日扰动。全场取水需求和先验均随已知 12 日周期重复两次。
 - `python plot_results.py evidence/results/summary.csv my-figure.png` 重绘默认 24 场研究图。制图依赖可从 `requirements-plot.txt` 安装。图中细线是固定样本极值范围。
 - [阶段与验证记录](docs/iterations.md) 包括 V0 穷举与 V1 产物。负责人为 `/root/p02`，项目号为 `20261201-2791e7e3-P02`。
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

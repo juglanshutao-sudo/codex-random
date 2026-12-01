@@ -58,3 +58,5 @@ sh verify.sh
 ```sh
 python3 tools/check_familysearch.py
 ```
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

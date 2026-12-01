@@ -66,3 +66,5 @@ V0 的采样探查、参照和验收假设见 [研究记录](research/brief.md)�
 运行 `python reading.py --output my-reading-print` 重新生成解说图和六行坐标表。测试将六个时刻独立送回太阳位置与相机公式，重放脚本再逐字节核对图版和坐标表。[导读图](evidence/v3/reading-print.jpg) · [标记数据](evidence/v3/sightings.csv) · [最终验收](evidence/v3/replay.txt) · [10 项回归](evidence/v3/tests.txt)
 
 所有示例、底纹、地形与印样均由项目代码和所列参数生成；外部作品仅用于研究与引用，没有复制图像或摄影数据。
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

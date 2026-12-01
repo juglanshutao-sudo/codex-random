@@ -72,3 +72,5 @@ python -B calibration_study.py
 ## 来源与使用条件
 
 《South Shoal》四幅图及其数字重建均由本项目程序绘制，附带全部源文件。需求研究只链接原作者页面。校准统计与验证记录来自本项目运行。项目目录未单独声明源码与样片的再分发许可。Pillow 为外部安装的 MIT-CMU 许可依赖，文字渲染使用该库自带的默认字体。[Pillow 许可](https://github.com/python-pillow/Pillow/blob/main/LICENSE)
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

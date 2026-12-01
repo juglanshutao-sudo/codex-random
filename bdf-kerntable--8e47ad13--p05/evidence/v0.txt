@@ -1,0 +1,10 @@
+Original cmr10.tfm from TeX Live; SHA256 87f2d8981927644cbecaf3d639e96e348ea4e7be49d8804468bd8ba9ff3f5244
+Command: tftopl --charcode-format=octal samples/cmr10.tfm
+CHARACTER O 153 (decimal 107, k), COMMENT kern rules for O 141 (decimal 97, a) include -0.055555 followed by -0.027779.
+Raw binary probe: lig_kern starts at byte 876; kern starts at 1228; nl=88; nk=10.
+A V: visited PCs 76,77,78,79,80,81,82,83,84. Word 84: 00 56 80 07. kern[7] = -116509.
+f i: PC 2. Word: 00 69 00 0c. LIG -> decimal 12.
+k a: PC 25. Word: 00 61 80 04. kern[4] = -58254.
+fontTools 4.61.1 uses the later match: TFM('samples/cmr10.tfm').kerning[107][97] = -0.02777862548828125.
+Command: TEXFONTS="$PWD/samples:" tex -interaction=batchmode -output-directory=evidence evidence/probe.tex
+Actual log fragment: KERN AV = -116509sp. KERN ka = -58254sp.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eeeade"><title>镜句小谱 · 一纸两读</title><link rel="stylesheet" href="style.css"><script defer src="book.js"></script><script defer src="reader.js"></script></head>
+<body>
+<header class="mast"><div class="mast-name"><i class="book-mark" aria-hidden="true"></i>镜句小谱</div><button id="help" class="text-action">读法说明 <span aria-hidden="true">↗</span></button></header>
+<main>
+<nav class="contents" aria-label="篇目"><span>篇目</span><div id="toc"></div></nav>
+<div class="spread">
+<section class="cover" aria-labelledby="title">
+  <div class="cover-heading"><p id="folio"></p><h1 id="title"></h1></div>
+  <img id="plate" src="assets/letter.webp" alt="">
+  <div class="cover-foot"><span id="formLabel"></span><span>镜句小谱</span></div>
+</section>
+<section class="page" aria-label="诗页">
+  <div class="head-row"><div class="route" role="group" aria-label="读序"><button id="front" aria-pressed="true">顺读 <span aria-hidden="true">↓</span></button><button id="back" aria-pressed="false">反读 <span aria-hidden="true">↑</span></button></div><button id="spread-open" class="fold-button">摊开两面 <span aria-hidden="true">↔</span></button><span id="folioNumber"></span></div>
+  <h2 id="voice"></h2>
+  <p class="line-help"><span aria-hidden="true">↔</span> 点一句诗，与另一面相对照。</p>
+  <div class="verses" id="verses" aria-label="逐行读诗"></div>
+  <aside class="margin" id="comparison" aria-live="polite"></aside>
+</section>
+</div>
+<footer><span>镜句小谱</span><span>二首 · 四个读本</span></footer>
+</main>
+<dialog id="foldout" aria-labelledby="fold-title">
+  <div class="fold-head"><div><p>镜句小谱 · 对页</p><h2 id="fold-title"></h2></div><button id="fold-close" class="fold-button">合上 <span aria-hidden="true">×</span></button></div>
+  <p id="fold-instruction">点一个词格，在两面追踪同一处原稿。</p>
+  <div class="fold-columns" id="fold-columns"></div>
+  <div id="fold-location" role="status"></div>
+  <details id="fold-notes"><summary>读后笺</summary><p id="fold-annotation"></p></details>
+</dialog>
+<dialog id="guide" aria-label="读法说明"><button id="close" aria-label="关闭读法说明">×</button><h2>读法说明</h2><p>从任一折开始。先顺读全诗，再按「反读」，从另一端读同一批字。</p><dl><dt>行镜 · 退信</dt><dd>整行换位，行内的字留在原处。留意「我已经不相信」后面接的是哪一句。</dd><dt>词镜 · 针脚</dt><dd>行序和行内词组同时反转。例如「母亲／教／我」读作「我／教／母亲」。中间那一针保持原位。</dd></dl><p>点一句诗，页下注会显示它在另一面的位置和句子。「摊开两面」可并排读全诗，点词格追踪原稿地址。「读后笺」内收有这一折的创作批注。方向键在句间移动，Home、End 跳到首尾。</p></dialog>
+<noscript>交互阅读需要 JavaScript。无脚本时可打开 <a href="evidence/readings.txt">四个完整读本</a>。</noscript>
+</body></html>

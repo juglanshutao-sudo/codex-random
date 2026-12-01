@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-8e47ad13",
+  "project_id": "20261201-8e47ad13-P03",
+  "slot": "P03",
+  "name": "mass-ruler",
+  "category": "F",
+  "purpose": "辨认直方图平移与远距离污染",
+  "core_mechanism": "按积分CDF距离与总变差对候选排名，检验质量移动分歧边界",
+  "project_path": "mass-ruler--8e47ad13--p03",
+  "inputs_outputs": "窄峰与污染直方图→解析分界和采样不确定性",
+  "owner": "/root/p03",
+  "status": "独立评审中",
+  "claim_sequence": 964,
+  "exploratory": true,
+  "version": "f9f7b3a9c5812c99fb899b0ee3f07f81de5dbe6f",
+  "run": "./verify.sh",
+  "demo": "README.md"
+}

@@ -12,12 +12,50 @@
   "inputs_outputs": "有种子地图与命令→回营分数、可复查记录",
   "project_path": "floe-survey--2791--p10",
   "title": "冰湖测线",
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "已完成",
   "exploratory": false,
   "demo": "fieldbook.pdf",
   "run": "python floe.py play 17",
-  "validation_evidence": "evidence/v1-all.txt",
+  "validation_evidence": "evidence/v3/tests.txt",
   "v1_source_commit": "3bf05482481a427ebe27a14d80d88a9f9aa8a041",
-  "review": "reviews/blind-p02.md"
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p16.md",
+  "verified_source_commit": "288361b26dd20ceafcc5e1b8954249bb2490db8b",
+  "verified_source_tree": "7b4a70539bf2ef49604d95615c0655c4ebeda11f",
+  "independent_reviews": [
+    {
+      "task": "/root/p02",
+      "role": "视觉盲审",
+      "report": "reviews/blind-p02.md"
+    },
+    {
+      "task": "/root/p16",
+      "role": "最终复验",
+      "report": "reviews/final-p16.md"
+    },
+    {
+      "task": "/root/p02",
+      "role": "独立功能与边界审查",
+      "report": "reviews/review-p02.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "floe.py",
+      "debrief",
+      "9",
+      "EABC"
+    ]
+  ],
+  "need_driven": false
 }
