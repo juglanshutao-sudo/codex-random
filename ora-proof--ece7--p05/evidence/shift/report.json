@@ -1,0 +1,341 @@
+{
+  "ora_version": "0.0.6",
+  "canvas": [
+    480,
+    300
+  ],
+  "layers": [
+    {
+      "path": "root/4",
+      "name": "sky",
+      "kind": "layer",
+      "visible": true,
+      "opacity": 1.0,
+      "mode": "svg:src-over",
+      "source": "data/sky.png",
+      "offset": [
+        0,
+        0
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "clipped_bounds": [
+        0,
+        0,
+        480,
+        300
+      ]
+    },
+    {
+      "path": "root/3",
+      "name": "sea",
+      "kind": "layer",
+      "visible": true,
+      "opacity": 1.0,
+      "mode": "svg:src-over",
+      "source": "data/sea.png",
+      "offset": [
+        0,
+        0
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "clipped_bounds": [
+        0,
+        0,
+        480,
+        300
+      ]
+    },
+    {
+      "path": "root/2",
+      "name": "Headland",
+      "kind": "stack",
+      "visible": true,
+      "opacity": 1.0,
+      "mode": "svg:src-over",
+      "isolation": "isolate"
+    },
+    {
+      "path": "root/2/2",
+      "name": "headland",
+      "kind": "layer",
+      "visible": true,
+      "opacity": 1.0,
+      "mode": "svg:src-over",
+      "source": "data/headland.png",
+      "offset": [
+        0,
+        0
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "clipped_bounds": [
+        0,
+        0,
+        480,
+        300
+      ]
+    },
+    {
+      "path": "root/2/1",
+      "name": "Lighthouse",
+      "kind": "stack",
+      "visible": true,
+      "opacity": 1.0,
+      "mode": "svg:src-over",
+      "isolation": "isolate"
+    },
+    {
+      "path": "root/2/1/2",
+      "name": "tower",
+      "kind": "layer",
+      "visible": true,
+      "opacity": 1.0,
+      "mode": "svg:src-over",
+      "source": "data/tower.png",
+      "offset": [
+        334,
+        74
+      ],
+      "size": [
+        60,
+        100
+      ],
+      "clipped_bounds": [
+        334,
+        74,
+        394,
+        174
+      ]
+    },
+    {
+      "path": "root/2/1/1",
+      "name": "beacon",
+      "kind": "layer",
+      "visible": true,
+      "opacity": 1.0,
+      "mode": "svg:src-over",
+      "source": "data/beacon.png",
+      "offset": [
+        372,
+        82
+      ],
+      "size": [
+        15,
+        15
+      ],
+      "clipped_bounds": [
+        372,
+        82,
+        387,
+        97
+      ]
+    },
+    {
+      "path": "root/1",
+      "name": "guide",
+      "kind": "layer",
+      "visible": false,
+      "opacity": 1.0,
+      "mode": "svg:src-over",
+      "source": "data/guide.png",
+      "offset": [
+        0,
+        0
+      ],
+      "size": [
+        480,
+        300
+      ],
+      "clipped_bounds": [
+        0,
+        0,
+        480,
+        300
+      ]
+    }
+  ],
+  "comparison": {
+    "status": "difference",
+    "tolerance": 0,
+    "raw_different_pixels": 146,
+    "visible_different_pixels": 146,
+    "over_tolerance": 146,
+    "max_delta": 207,
+    "bbox": [
+      356,
+      82,
+      387,
+      97
+    ],
+    "metric": "maximum 8-bit premultiplied RGB or alpha channel difference"
+  },
+  "warnings": [],
+  "probe": {
+    "xy": [
+      363,
+      89
+    ],
+    "trace": [
+      {
+        "path": "root/4",
+        "scope": "layer",
+        "local": [
+          363,
+          89
+        ],
+        "source": [
+          103,
+          96,
+          104,
+          255
+        ],
+        "effective_opacity": 1.0,
+        "before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          103,
+          96,
+          104,
+          255
+        ]
+      },
+      {
+        "path": "root/3",
+        "scope": "layer",
+        "local": [
+          363,
+          89
+        ],
+        "source": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "effective_opacity": 1.0,
+        "before": [
+          103,
+          96,
+          104,
+          255
+        ],
+        "after": [
+          103,
+          96,
+          104,
+          255
+        ]
+      },
+      {
+        "path": "root/2/2",
+        "scope": "layer",
+        "local": [
+          363,
+          89
+        ],
+        "source": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "effective_opacity": 1.0,
+        "before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "path": "root/2/1/2",
+        "scope": "layer",
+        "local": [
+          29,
+          15
+        ],
+        "source": [
+          95,
+          89,
+          93,
+          255
+        ],
+        "effective_opacity": 1.0,
+        "before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          95,
+          89,
+          93,
+          255
+        ]
+      },
+      {
+        "path": "root/2/1",
+        "scope": "group",
+        "before": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          95,
+          89,
+          93,
+          255
+        ]
+      },
+      {
+        "path": "root/2",
+        "scope": "group",
+        "before": [
+          103,
+          96,
+          104,
+          255
+        ],
+        "after": [
+          95,
+          89,
+          93,
+          255
+        ]
+      }
+    ],
+    "composite": [
+      95,
+      89,
+      93,
+      255
+    ],
+    "reference": [
+      255,
+      244,
+      195,
+      255
+    ]
+  }
+}
