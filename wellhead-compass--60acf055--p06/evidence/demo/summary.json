@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "configuration": {
+    "water": {
+      "file": "well.csv",
+      "time_column": "logged",
+      "pressure_column": "absolute_kpa",
+      "unit": "kPa",
+      "reference": "submerged_absolute",
+      "site": "Training well A"
+    },
+    "air": {
+      "file": "station.csv",
+      "time_column": "clock",
+      "pressure_column": "station_hpa",
+      "unit": "hPa",
+      "reference": "station_absolute",
+      "site": "Training well A"
+    },
+    "density_kg_m3": 1000,
+    "max_gap_s": 600
+  },
+  "gravity_m_s2": 9.80665,
+  "input_sha256": {
+    "config": "85fbeb33f3af7afed77cfb352af0c8f5560c1d14687f0f4856573d47e268b98b",
+    "water": "1b20e7ebc2fdc1b1e9863812e9248e25a8aa16aa8d9a906c6cb91aeafea752ac",
+    "air": "de8c9f5ce22677505c3ec8d152c0ca929795cfc13a08c61df2e53d6659323ba3"
+  },
+  "water_rows": 13,
+  "computed_rows": 5,
+  "uncomputed_rows": 8,
+  "water_status": {
+    "air_conflict": 1,
+    "air_invalid_pressure": 1,
+    "exact": 4,
+    "gap_too_wide": 1,
+    "interpolated": 1,
+    "outside_coverage": 1,
+    "water_conflict": 2,
+    "water_invalid_pressure": 1,
+    "water_invalid_time": 1
+  },
+  "water_flags": {
+    "air_duplicate": 4,
+    "negative_head": 1,
+    "water_duplicate": 2
+  },
+  "air_rows": 10,
+  "air_status": {
+    "conflict": 2,
+    "duplicate": 2,
+    "invalid_pressure": 1,
+    "invalid_time": 1,
+    "ok": 4
+  }
+}

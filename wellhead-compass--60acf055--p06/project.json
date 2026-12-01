@@ -1,0 +1,14 @@
+{
+  "title": "井旁气压补偿 · Wellhead Compass",
+  "slug": "wellhead-compass",
+  "category": "C",
+  "batch_id": "20261201-60acf055",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "version": "V1",
+  "status": "in_review",
+  "mechanism": "将两份绝对压力换算至 Pa，按 UTC 同刻或限距双侧插值配对，导出传感器上方水柱、气压端点与逐行质量原因。",
+  "demo": "python3 -B wellhead.py examples/site.json --out run-a",
+  "evidence": "evidence/demo/heads.csv",
+  "review": "独立审查待回执。"
+}
