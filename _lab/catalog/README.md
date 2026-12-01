@@ -41,7 +41,7 @@
 
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 独立审查中。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav)
 - [分块索引图 · Block Atlas](../../block-atlas--d87c50--p06/) · 独立评审中。重建 BGZF 压缩成员的字节位置索引，校验并跨块提取指定字节。 [体验](../../block-atlas--d87c50--p06/fixtures/three.bgz) [审查](../../block-atlas--d87c50--p06/REVIEW.md)
-- [录音场次切片](../../bwf-slice--33bd978d--p15/) · 研发与独立审查通过。RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移 [体验](../../bwf-slice--33bd978d--p15/examples/foley-reel.wav) [审查](../../bwf-slice--33bd978d--p15/reviews/README.md)
+- [录音场次切片](../../bwf-slice--33bd978d--p15/) · 研发与独立审查通过。RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移 [体验](../../bwf-slice--33bd978d--p15/examples/manifest.json) [审查](../../bwf-slice--33bd978d--p15/reviews/README.md)
 - [Calendar Fold](../../calendar-fold--a93e6c--p06/) · 独立评审中。用时区规则进行双向映射、区间扫描和确定实例导出 [体验](../../calendar-fold--a93e6c--p06/evidence/stages.md)
 - [卷页编目](../../canvas-folio--8fd9--p06/) · in_review。映射页序及语言标签至 IIIF Presentation 3 画布与补充标注
 - [Catalog Mender](../../catalog-mender--a83f6b--p06/) · V1 待独立审查。按上下文及复数规则保守迁移，报告需人工确认的键 [体验](../../catalog-mender--a83f6b--p06/examples/review.json)
@@ -56,7 +56,7 @@
 - [Glaze Balance](../../glaze-balance--a93e6c--p05/) · 独立评审中。按干粉或灼烧基准折算氧化物克数，求摩尔数与所选熔剂归一化式，追溯各原料对差异的贡献 [体验](../../glaze-balance--a93e6c--p05/evidence/compare.txt)
 - [字模点验](../../glyph-ration--8fd9--p08/) · registered。解析字符编码和位图度量，按真实语料计算缺字、行进宽度与可视裁切
 - [Grade Parcel](../../grade-parcel--a83f6b--p08/) · 已登记。按明确 ID 提取 ASC CDL 校色，批量验证并原子生成侧车与清单
-- [日历例外对账](../../ical-exception-desk--33bd978d--p07/) · 开发中。保留原始 RECURRENCE-ID，合并取消、改期、排除日期和夏令时
+- [日历例外对账](../../ical-exception-desk--33bd978d--p07/) · 研发与独立审查通过。保留原始 RECURRENCE-ID，合并取消、改期、排除日期和夏令时 [体验](../../ical-exception-desk--33bd978d--p07/evidence/migration.json) [审查](../../ical-exception-desk--33bd978d--p07/reviews/README.md)
 - [文档失链预检](../../inv-delta--4326--p05/) · 独立审查中。按域、角色和限定名解析 Sphinx inventory v2 的压缩记录，计算缺失和目标 URI 迁移 [体验](../../inv-delta--4326--p05/evidence/harbor-watch.json)
 - [邀约修订簿 · Invite Ledger](../../invite-ledger--d87c50--p07/) · 独立评审中。按组织者邀请、取消消息的修订顺序还原当前版本及冲突。 [体验](../../invite-ledger--d87c50--p07/evidence/inbox.txt) [审查](../../invite-ledger--d87c50--p07/REVIEW.md)
 - [Join Quota](../../join-quota--7e32a9--p05/) · 已完成。按复合键分别聚合并精确计算乘积，再用数据库实际连接复核 [审查](../../join-quota--7e32a9--p05/evidence/v2-review.md)
@@ -90,7 +90,7 @@
 - [无尽音阶谱 · Endless Stair Score](../../endless-stair-score--d87c50--p11/) · 独立评审中。用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。 [体验](../../endless-stair-score--d87c50--p11/examples/the-third-landing/cue.wav) [审查](../../endless-stair-score--d87c50--p11/REVIEW.md)
 - [Filter Folio](../../filter-folio--a83f6b--p11/) · 已登记。在标定的线性滤镜透过矩阵和色域内逐像素解受约束的双图编码并输出残差
 - [柱镜校样台](../../lenticular-proof--2791--p16/) · 独立审查中。亚像素栅距与相位驱动的列采样，分离视角重读校验 [体验](../../lenticular-proof--2791--p16/demo/contact.png)
-- [宽尖字样铸坊](../../nib-foundry--33bd978d--p13/) · 已登记，待开发波次。沿折线扫掠扁笔尖并合成封闭墨迹轮廓
+- [宽尖字样铸坊](../../nib-foundry--33bd978d--p13/) · 研发与独立审查通过。沿折线扫掠扁笔尖并合成封闭墨迹轮廓 [体验](../../nib-foundry--33bd978d--p13/evidence/press-proof.png) [审查](../../nib-foundry--33bd978d--p13/reviews/README.md)
 - [Palette Tide · 归航灯](../../palette-tide--e9485e--p12/) · review_pending。
 - [书口暗画工房](../../projects/edge-folio--a77c75db--p12/) · 已登记。把原图按页序分配到每叶带位移的边缘条纹，模拟正/反扇开与错页，导出可裁装的页边印样和重组见证
 - [Reed Map · 双力度口琴](../../reed-map--e9485e--p08/) · review_pending。
@@ -187,7 +187,7 @@
 - [变迁可达簿](../../token-reach--8fd9--p13/) · registered。逐步使能判定、可达标识 BFS 与可回放反例
 - [Unit Forge](../../unit-forge--a93e6c--p13/) · 已登记，研发中。源码位置解析、量纲运算和绝对温度/温差类型语义
 - [版本堰 · Version Weir](../../version-weir--d87c50--p15/) · 独立评审中。重放快照隔离事务安排，以条件写入和串行执行解释写偏差。 [体验](../../version-weir--d87c50--p15/evidence/on-call.txt)
-- [迟到事件工坊](../../watermark-works--33bd978d--p11/) · 研发与独立审查通过。显式水位与允许延迟、窗口重发、迟到旁路和可重放快照 [体验](../../watermark-works--33bd978d--p11/examples/turnstiles.jsonl) [审查](../../watermark-works--33bd978d--p11/reviews/README.md)
+- [迟到事件工坊](../../watermark-works--33bd978d--p11/) · 研发与独立审查通过。显式水位与允许延迟、窗口重发、迟到旁路和可重放快照 [体验](../../watermark-works--33bd978d--p11/evidence/v0-oracle.jsonl) [审查](../../watermark-works--33bd978d--p11/reviews/README.md)
 
 ## 历史（63）
 
