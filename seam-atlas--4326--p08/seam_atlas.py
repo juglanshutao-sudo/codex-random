@@ -91,7 +91,55 @@ def split_line(positions, path):
     return parts, cuts
 
 
-def convert(document):
+def line_parts(obj):
+    if obj is None:
+        return
+    if obj["type"] == "Feature":
+        yield from line_parts(obj["geometry"])
+    elif obj["type"] in ("FeatureCollection", "GeometryCollection"):
+        for child in obj.get("features", obj.get("geometries", [])):
+            yield from line_parts(child)
+    else:
+        yield from obj["coordinates"]
+
+
+def circular_bounds(obj):
+    # Each already-split continuous part covers its whole longitude interval.
+    intervals = []
+    south = north = low = high = None
+    all_3d = True
+    for part in line_parts(obj):
+        intervals.append((min(p[0] for p in part), max(p[0] for p in part)))
+        for point in part:
+            y = point[1]
+            south = y if south is None else min(south, y)
+            north = y if north is None else max(north, y)
+            if len(point) == 3:
+                z = point[2]
+                low = z if low is None else min(low, z)
+                high = z if high is None else max(high, z)
+            else:
+                all_3d = False
+    if not intervals:
+        return None
+    merged = []
+    for left, right in sorted(intervals):
+        if merged and left <= merged[-1][1]:
+            merged[-1][1] = max(right, merged[-1][1])
+        else:
+            merged.append([left, right])
+    west, east = merged[0][0], merged[-1][1]
+    gap = 360 + rational(west) - rational(east)
+    for (_, stop), (start, _) in zip(merged, merged[1:]):
+        candidate = rational(start) - rational(stop)
+        if candidate > gap:
+            west, east, gap = start, stop, candidate
+    if gap == 360 and west != east:
+        west = east = 180
+    return [west, south, low, east, north, high] if all_3d else [west, south, east, north]
+
+
+def convert(document, *, bounds=False):
     cuts = []
     removed_boxes = []
     stats = dict(input_lines=0, output_parts=0)
@@ -136,6 +184,10 @@ def convert(document):
                 stats["input_lines"] += 1
                 stats["output_parts"] += len(pieces)
                 cuts.extend(events)
+        if bounds:
+            box = circular_bounds(result)
+            if box is not None:
+                result["bbox"] = box
         return result
 
     output = visit(document, "", ("FeatureCollection", "Feature", *GEOMETRIES))
@@ -201,14 +253,15 @@ def main():
     cli = argparse.ArgumentParser(description="按短经差切开跨日界线折线，产生 GeoJSON 与切点报告")
     cli.add_argument("input", help="输入 GeoJSON 路径，- 表示标准输入")
     cli.add_argument("output", type=Path, help="创建新的结果目录，上级目录须存在")
+    cli.add_argument("--bbox", action="store_true", help="按切分后的完整线段重算圆周包围框")
     args = cli.parse_args()
     try:
         if args.input == "-":
-            document = read_json(sys.stdin)
+            document = read_json(sys.stdin.buffer)
         else:
             with open(args.input, encoding="utf-8-sig") as fp:
                 document = read_json(fp)
-        geom, report = convert(document)
+        geom, report = convert(document, bounds=args.bbox)
         save_bundle(args.output, geom, report)
     except (ValueError, OSError, RecursionError) as exc:
         cli.exit(2, f"seam-atlas: {exc}\n")
