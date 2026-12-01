@@ -38,6 +38,8 @@ class Oracle:
     def __init__(self, A, b):
         self.A = mp.matrix(A.tolist())
         self.b = mp.matrix(b.tolist())
+        self.abs_A = self.A.apply(abs)
+        self.abs_b = self.b.apply(abs)
         self.scale_A = mp.mnorm(self.A, 'inf')
         self.scale_b = mp.norm(self.b, 'inf')
         self.solution = mp.lu_solve(self.A, self.b)
@@ -45,28 +47,34 @@ class Oracle:
     def errors(self, x):
         vector = mp.matrix(x.tolist())
         denominator = self.scale_A * mp.norm(vector, 'inf') + self.scale_b
-        residual = mp.norm(self.b - self.A * vector, 'inf')
+        row_residuals = self.b - self.A * vector
+        residual = mp.norm(row_residuals, 'inf')
+        row_scales = self.abs_A * vector.apply(abs) + self.abs_b
+        omega = max((abs(r) / d if d else mp.mpf(0))
+                    for r, d in zip(row_residuals, row_scales))
         eta = residual / denominator if denominator else mp.mpf(0)
         truth = mp.norm(self.solution, 'inf')
         error = mp.norm(vector - self.solution, 'inf')
         # Absolute error is reported separately for a zero solution.
-        return float(eta), float(error / truth) if truth else None, float(error)
+        return float(eta), float(error / truth) if truth else None, float(error), float(omega)
 
 
 def solve(A, b, steps=6):
     validate(A, b)
     rows = []
     digest = hashlib.sha256(A.astype('<f8').tobytes() + b.astype('<f8').tobytes()).hexdigest()
-    info = dict(sha256=digest, status="ok", meets_target=False)
+    info = dict(sha256=digest, status="budget_exhausted", meets_target=False,
+                first_target_step=None, cycle_start=None, cycle_length=None)
     try:
         oracle = Oracle(A, b)
     except ZeroDivisionError:
         return {**info, 'status': 'oracle_singular_or_unresolved'}, rows
 
     def record(method, step, x):
-        eta, forward, absolute = oracle.errors(x)
+        eta, forward, absolute, omega = oracle.errors(x)
         rows.append(dict(method=method, step=step, backward=eta,
-                         relative_forward=forward, absolute_forward=absolute))
+                         relative_forward=forward, absolute_forward=absolute,
+                         componentwise_backward=omega))
 
     try:
         with np.errstate(over='raise', invalid='raise', divide='raise'):
@@ -86,6 +94,7 @@ def solve(A, b, steps=6):
                 raise FloatingPointError
             record('mixed', 0, x)
             baseline = rows[-1]['backward']
+            seen = {x.tobytes(): 0}
             for step in range(1, steps + 1):
                 residual = b - A @ x
                 dx = lu_solve(factors, residual.astype('f4'))
@@ -93,6 +102,16 @@ def solve(A, b, steps=6):
                 if not np.isfinite(updated).all():
                     raise FloatingPointError
                 record('mixed', step, updated)
+                eta = rows[-1]['backward']
+                if info['first_target_step'] is None and eta <= TARGET and baseline > 0 and eta <= baseline / GAIN:
+                    info['first_target_step'] = step
+                key = updated.tobytes()
+                earlier = seen.get(key)
+                if earlier is not None and info['cycle_start'] is None:
+                    info['cycle_start'] = earlier
+                    info['cycle_length'] = step - earlier
+                    info['status'] = 'periodic_at_budget'
+                seen[key] = step
                 if np.array_equal(updated, x):
                     info['status'] = 'fixed_point'
                     break

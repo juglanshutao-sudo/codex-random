@@ -40,6 +40,20 @@ class RefinementTests(unittest.TestCase):
         self.assertLess(rows[-1]['relative_forward'], 1e-10)
         self.assertGreater(rows[1]['backward'], 100 * rows[-1]['backward'])
 
+    def test_two_cycle_and_first_crossing(self):
+        A = np.array([[.0001, 3.125], [2.375, -.007]])
+        b = np.array([.148125, -1.03])
+        info, rows = solve(A, b)
+        self.assertEqual(info['status'], 'periodic_at_budget')
+        self.assertEqual(info['cycle_length'], 2)
+        self.assertEqual(info['first_target_step'], 1)
+        self.assertEqual(rows[-1]['step'], 6)
+
+    def test_zero_budget(self):
+        info, rows = solve(np.eye(2), np.ones(2), 0)
+        self.assertEqual(info['status'], 'budget_exhausted')
+        self.assertIsNone(info['first_target_step'])
+
     def test_malformed_system(self):
         with self.assertRaisesRegex(ValueError, "finite"):
             solve(np.array([[np.nan]]), np.ones(1))
