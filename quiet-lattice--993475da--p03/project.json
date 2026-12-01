@@ -5,5 +5,5 @@
   "description": "A paired synthetic experiment measuring coherent harmonic error, noise power, and conditional error distributions in three 8-bit PCM quantizers.",
   "mechanism": "Signed saturating quantization with matched random streams, coherent FFT and DC conditional error distributions",
   "entrypoint": "quiet_lattice.py",
-  "status": "V1 implemented; independent review pending"
+  "status": "V3 implemented and reproduced locally; final independent retest pending"
 }

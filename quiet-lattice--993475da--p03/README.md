@@ -16,6 +16,8 @@ python quiet_lattice.py experiment --out reproduced
 python quiet_lattice.py demo --out reproduced
 python quiet_lattice.py trial --sine 2.25 --trial 0 --out reproduced/tone.csv
 python quiet_lattice.py trial --dc 0.5 --trial 6 --out reproduced/dc.csv
+python diagnostics.py --out reproduced
+python -m unittest -v
 ```
 
 Change `--seed` for a fresh draw. A trial export records every sample for every algorithm. The committed [tone trials](evidence/tone-trials.csv), [DC trials](evidence/dc-trials.csv), [pooled DC measurements](evidence/dc-pooled.csv) and [decision summary](evidence/summary.json) came from the default seed.
@@ -54,6 +56,37 @@ At x = 0 the TPDF error fell within 0.25 LSB of zero with probability 0.74956. A
 
 At the 130 LSB overload control, about 11% of samples saturated for each dither. TPDF and subtractive error variances rose to 0.66308 and 0.52683 LSB² respectively. Neither interior-cell prediction applies at a clipped rail. All four amplitudes, including the 32.25 LSB control, remain in the trial file.
 
+## Why the 20 dB result changes with record length
+
+![Harmonic-bin power shrinks with record length for both dithers. A decoder slip raises error power at fractional DC levels.](evidence/diagnostics.png)
+
+The follow-up fixes the 2.25 LSB tone, phase, sampling rate and harmonics, then increases the record length. It uses 48 fresh PCG64 streams keyed with a separate domain value (3003). Each longer measurement starts with exactly the shorter measurement's samples, including dither. Lengths within a trial are paired. In the figure the dotted curves and black ticks show analytic predictions.
+
+| Samples | Bin width (Hz) | TPDF reduction vs plain (dB) | Subtractive reduction (dB) |
+|---:|---:|---:|---:|
+| 16,384 | 0.97656 | 17.89 | 22.53 |
+| 32,768 | 0.48828 | 21.00 | 25.58 |
+| 65,536 | 0.24414 | 23.81 | 28.58 |
+
+Independent, zero-mean sample errors with variance σ² contribute expected power 2σ²/N to each positive, non-Nyquist bin. Eight bins together contribute **16σ²/N**. The original window therefore predicts floors of 0.00024414 LSB² (TPDF) and 0.00008138 LSB² (subtractive), or reductions of 17.95 and 22.72 dB against the plain baseline. Doubling N halves the broadband contribution in these eight bins. It leaves the deterministic lines from plain rounding at 0.0152124 LSB². Both dithers cross 20 dB in the longer follow-up windows. The frozen H1 verdict applies to its original window and trials.
+
+The experiment also preserves the complex coefficients, including phase. Across independent repeats the average real cross-product for **distinct trial pairs** estimates the repeatable component of the bin power. The sum of the unbiased complex sample variances estimates the random contribution. For TPDF and subtractive dither the random-component estimates were within 5% of the analytic floor at every length. The estimated repeatable component ranged from −0.000000638 to +0.000001903 LSB² across the six dither cases. Finite-sample cross-products can be negative, so the CSV retains their sign. [All complex coefficients](evidence/line-coefficients.csv) · [Length and power decomposition](evidence/length-summary.csv)
+
+## A one-sample decoder slip
+
+We kept every encoded integer and changed which draw the decoder subtracted. With a synchronized decoder, the predicted mean squared error is 1/12 LSB² for each input. For an independent or one-sample-delayed draw, the encoder's upper code occurs with probability p, where p is the fractional part of x. Removing an independent, zero-mean uniform draw then gives **p(1−p) + 1/12** LSB² at each unclipped sample. For the sine we average this expression over its samples. A separately generated predecessor supplies the delayed decoder's first draw.
+
+| Input (LSB) | Synchronized | One sample late | Independent replacement | Prediction for either mismatch |
+|---|---:|---:|---:|---:|
+| DC 0 | 0.08337 | 0.08336 | 0.08326 | 0.08333 |
+| DC 0.25 | 0.08338 | 0.27080 | 0.27095 | 0.27083 |
+| DC 0.5 | 0.08329 | 0.33313 | 0.33322 | 0.33333 |
+| Sine, 2.25 peak | 0.08341 | 0.23792 | 0.23823 | 0.23777 |
+
+Units are LSB². A zero-input power check misses this synchronization fault because the stored integer is always zero. A half-LSB DC input exposes a fourfold increase. This comparison addresses per-sample error power. Temporal correlations can differ between the two mismatch mechanisms. [Per-trial measurements](evidence/sync-trials.csv) · [Sync summary](evidence/sync-summary.csv)
+
+To regenerate the figure from either evidence directory, install optional Matplotlib 3.10.8 and run `python plot_diagnostics.py reproduced reproduced/diagnostics.png`. NumPy alone reproduces every numerical result and the audio demo.
+
 ## Sources and scope
 
 - Lipshitz, Wannamaker and Vanderkooy (1992) describe all three encoder/decoder arrangements. We inspected the article and applied its signed error model and no-overload condition to a finite-range PCM implementation. [Quantization and Dither: A Theoretical Survey](https://aes.org/publications/elibrary/elibrary-page/?id=7047)
@@ -65,3 +98,8 @@ These are simulations and analytic checks. We use pseudorandom sequences in fini
 ## Development evidence
 
 V0 tested the most fragile distinction, equal moments versus input-dependent TPDF error distributions. A two-offset independent [probe](evidence/probe.py) returned 0.74182 and 0 for the central-error probabilities, with the [raw output](evidence/probe.txt) preserved. V1 added finite signed rails, shared-stream quantizers, the full sine/DC protocol, CSV regeneration and a four-way playback demo. The raw results above capture the failed joint H1 target and the overload counterexample. V1 source SHA-256 is `e8367eb912ccffea1fbb71e4befb4bcac1d3d4a317ecf96b03232c6b7df265e7`.
+
+
+V2 addressed the independent method review's binary64 half-step counterexample. The lower neighbor of 0.5 LSB, 0.49999999999999994, now encodes as 0. Exact ties encode upward. The new test covers both immediate neighbors of six boundaries, all three modes and the clipped rails. Replaying the main experiment and WAV after the fix reproduced all six archived output files byte for byte. [Method review](reviews/methods.md) · [Literature review](reviews/literature.md) · [Reproduction and counterexamples](reviews/replication.md)
+
+V3 investigated the reviewers' record-length and stream-alignment questions with the additional measurements above. The algebra test compares the complex-variance calculation against explicit distinct-trial products. The synchronization test checks a new seed against the integer and half-LSB predictions. All three unit tests passed, and a fresh run reproduced all four follow-up CSV files byte for byte in the tested environment.
