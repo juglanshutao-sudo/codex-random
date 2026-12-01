@@ -2,7 +2,7 @@
 
 一个可复算的单库小水电调度实验。输入逐日来水、用水需求和季节先验，重放三种放水选择，查看哪一天开始缺水、哪一格水溢流、总发电量改变多少。结果为离散合成模拟，面向水资源建模者。
 
-[读实验结果与反例](docs/results.md) · [查看三项一手参照与研究设计](docs/design.md) · [查看逐日水账](evidence/results/ledger.csv)
+[预报消融、训练留出与视距实验](docs/controlled-study.md) · [原始配对实验与反例](docs/results.md) · [查看三项一手参照与研究设计](docs/design.md) · [查看逐日水账](evidence/results/ledger.csv)
 
 ## 先重放一次
 
@@ -13,6 +13,8 @@ python study.py --output my-run --sweep
 python study.py --input data/fork.csv --capacity 3 --initial 3 --target 1 --turbine 2 --reserve 2 --output my-fork
 python -m unittest discover -s tests -v
 python audit.py
+python research.py v2 --output my-v2
+python research.py v3 --output my-v3
 ```
 
 先打开 `my-fork/ledger.csv`，比较两条轨迹第一天的 `turbine_units`。预知策略在干分支留下全部水，湿分支则提前过机 2 格。两种因果策略在同一天拥有相同信息，两分支的首步各自相同。再看 `my-run/summary.csv` 中 `false-alarm/0` 的 `shortage_m3` 和 `energy_mwh`，能读到多发电和次日取水的代价。

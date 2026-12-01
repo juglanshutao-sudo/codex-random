@@ -44,6 +44,15 @@ class FoldbackTests(unittest.TestCase):
         external = resample_poly(x, 160, 441)
         self.assertLess(np.max(np.abs(y[100:-100] - external[100:-100])), .003)
 
+    def test_large_equivalent_initial_phases(self):
+        for phase in (1e18, -1e18, 1e300):
+            wrapped = math.atan2(math.sin(phase), math.cos(phase))
+            for method in ("linear", "short", "long"):
+                raw = tone_probe(48000, 16000, 440, phase, method)
+                reference = tone_probe(48000, 16000, 440, wrapped, method)
+                for metric in ("tone_db", "total_db"):
+                    self.assertAlmostEqual(raw[metric], reference[metric], places=10)
+
     def test_reject_unmeasurable_or_unbounded_inputs(self):
         for args in ((48000,0,1000), (16000,48000,1000), (48000,16000,24000),
                      (48000,16000,8000), (48000,16000,16000), (48000,16000,math.nan)):

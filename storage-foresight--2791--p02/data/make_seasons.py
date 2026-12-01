@@ -7,10 +7,11 @@ PRIOR = (1, 1, 1, 2, 5, 11, 8, 4, 1, 1, 0, 1)
 DEMAND = (2, 1, 2, 2, 2, 2, 3, 2, 2, 2, 1, 2)
 
 
-def main():
-    out = csv.writer(sys.stdout, lineterminator="\n")
-    out.writerow(("scenario", "day", "inflow_units", "demand_units", "prior_units"))
-    for seed in range(8):
+FIELDS = ("scenario", "day", "inflow_units", "demand_units", "prior_units")
+
+
+def observations(seeds):
+    for seed in seeds:
         rng = random.Random(279100 + seed)
         noise = rng.choices((-1, 0, 1), weights=(1, 2, 1), k=24)
         for regime in ("announced", "false-alarm", "late-pulse"):
@@ -22,8 +23,10 @@ def main():
                     mean = min(2, PRIOR[phase])
                 else:
                     mean = PRIOR[(phase-3) % len(PRIOR)]
-                out.writerow((f"{regime}/{seed}", t+1, max(0, mean+jitter), DEMAND[phase], PRIOR[phase]))
+                yield (f"{regime}/{seed}", t+1, max(0, mean+jitter), DEMAND[phase], PRIOR[phase])
 
 
 if __name__ == "__main__":
-    main()
+    out = csv.writer(sys.stdout, lineterminator="\n")
+    out.writerow(FIELDS)
+    out.writerows(observations(range(8)))
