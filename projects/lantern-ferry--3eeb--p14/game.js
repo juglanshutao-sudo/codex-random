@@ -58,7 +58,7 @@ function preview() {
   }
   if(s.bell>=l.deadline){$('forecast').textContent='天亮封渡，仍有旅客留在西岸。可撤回或从头试渡。';$('forecast').className='problem';return;}
   if(!picked){$('forecast').textContent='点选旅客预看安全余量，或候潮一响。';return;}
-  if(result.error){$('forecast').textContent=result.error;$('forecast').className='problem';return;}
+  if(result.error){$('forecast').textContent='载重 '+sumWeight(l,picked)+' / '+l.tides[s.bell%l.tides.length]+'　'+result.error;$('forecast').className='problem';return;}
   const margins=[0,1].map(b=>{const v=Ferry.light(l,result.next,b);return bankName(b)+'余 '+(v.available-v.needed)+' 光';});
   $('forecast').textContent='载重 '+sumWeight(l,picked)+' / '+l.tides[s.bell%l.tides.length]+'　到岸后 '+margins.join(' · ');
 }

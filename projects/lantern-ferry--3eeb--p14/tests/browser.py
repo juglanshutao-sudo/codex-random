@@ -54,6 +54,9 @@ with sync_playwright() as pw:
     phone=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
     phone.goto(url);phone.evaluate('document.fonts.ready')
     phone.locator('[data-person="0"]').tap()
+    assert '载重 1 / 3' in phone.locator('#forecast').inner_text()
+    assert '需要 2 光' in phone.locator('#forecast').inner_text()
+    assert phone.locator('canvas').evaluate("el => getComputedStyle(el).objectFit") == 'cover'
     assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')
     phone.screenshot(path=shots/'mobile.png', full_page=True)
     browser.close()
