@@ -7,11 +7,33 @@
   "category": "E/F",
   "owner": "/root/p02",
   "purpose": "二元预测概率在有限校准样本与分布漂移下的受控实验",
-  "operations": ["运行五场景配对实验", "重放标签流", "核对总体与测试得分"],
+  "operations": [
+    "运行五场景配对实验",
+    "重放标签流",
+    "核对总体与测试得分"
+  ],
   "mechanism": "带频数的保序回归与直方图校准，独立测试及可枚举目标风险",
   "form": "Python 标准库研究 CLI",
-  "keywords": ["probability calibration", "PAV", "distribution shift", "Brier score"],
-  "status": "review_pending",
-  "version": "V1",
-  "evidence": ["evidence/demo.txt", "evidence/main/contrasts.csv", "evidence/main/trials.csv", "evidence/main/groups.csv"]
+  "keywords": [
+    "probability calibration",
+    "PAV",
+    "distribution shift",
+    "Brier score"
+  ],
+  "status": "independent_recheck_pending",
+  "version": "V3",
+  "evidence": [
+    "evidence/demo.txt",
+    "evidence/main/contrasts.csv",
+    "evidence/main/trials.csv",
+    "evidence/main/groups.csv",
+    "evidence/confirmation-pairs.csv",
+    "evidence/decomposition.csv",
+    "evidence/decomposition-seeds.csv",
+    "evidence/decomposition.png"
+  ],
+  "iterations": "docs/iterations.md",
+  "run": "python calibridge.py run --out results",
+  "references": "docs/sources.md",
+  "entry": "README.md"
 }
