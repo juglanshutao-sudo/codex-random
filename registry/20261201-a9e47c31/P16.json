@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "debruijn-lock",
+  "category": "G",
+  "claim_event_id": "9321f527-4bd4-474f-8461-ae101f3a2222",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 881,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "检测带标记无名变量的替换错误",
+  "main_user_action": "检测带标记无名变量的替换错误",
+  "core_mechanism": "把有名 lambda 项转换为 de Bruijn 索引，移位替换与逐步规约，回译避免捕获",
+  "inputs_outputs": "项和步数预算→规范形式与规约轨迹",
+  "distinct_from_related_projects": [
+    "SSA 与合一均不验证 lambda 的绑定深度"
+  ],
+  "project_path": "debruijn-lock--a9e47c31--p16",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.181709+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

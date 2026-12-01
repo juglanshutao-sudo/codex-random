@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "tar-link-map",
+  "category": "C",
+  "claim_event_id": "eca94659-5ba6-4199-88b5-559af3635175",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 870,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "预演档案硬链接恢复",
+  "main_user_action": "预演档案硬链接恢复",
+  "core_mechanism": "按归档时间模拟同名重用与硬链接附着的逻辑 inode 群组",
+  "inputs_outputs": "ustar→重建计划与内容世代",
+  "distinct_from_related_projects": [
+    "tariff-freeze 比较两个档案，此处模拟一个档案的链接语义"
+  ],
+  "project_path": "tar-link-map--a9e47c31--p05",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.180496+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "brownian-barrier",
+  "category": "F",
+  "claim_event_id": "3ab2ad69-d46c-4c1b-8407-22acd81674eb",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 867,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "估计连续路径越界风险",
+  "main_user_action": "估计连续路径越界风险",
+  "core_mechanism": "同一路径端点配对，布朗桥条件越界概率与离散监测，解析首达作锚",
+  "inputs_outputs": "漂移扩散参数及网格→风险偏差与不确定度",
+  "distinct_from_related_projects": [
+    "轨迹插值和生存时间删失不估计步间越界"
+  ],
+  "project_path": "brownian-barrier--a9e47c31--p02",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.180160+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

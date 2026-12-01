@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "title": "split-pot",
+  "category": "B",
+  "claim_event_id": "95944465-26bf-468c-8608-73da809d47da",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 880,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "在公开筹码和私有目标下轮流分堆竞标",
+  "main_user_action": "在公开筹码和私有目标下轮流分堆竞标",
+  "core_mechanism": "一人将异质物品划成三包、对手以有限行动先取或延后，连续轮资源延续",
+  "inputs_outputs": "种子货单与选择→回放计分和策略解",
+  "distinct_from_related_projects": [
+    "parcel-divide 是几何截分，改用离散组合、三包和延后优先权"
+  ],
+  "project_path": "split-pot--a9e47c31--p15",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.181622+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "title": "lift-calendar",
+  "category": "F",
+  "claim_event_id": "d640153d-f0e4-4fb8-bdbe-275c56aa907a",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 869,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "分析磁头排程延迟",
+  "main_user_action": "分析磁头排程延迟",
+  "core_mechanism": "到时请求驱动的 LOOK 和冻结批次扫描，实测运动距离与尾部等待",
+  "inputs_outputs": "磁道请求→逐步服务轨迹与反例",
+  "distinct_from_related_projects": [
+    "CPU回填不处理物理移动方向或冻结扫描"
+  ],
+  "project_path": "lift-calendar--a9e47c31--p04",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.180379+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

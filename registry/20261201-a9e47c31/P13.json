@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "title": "ink-subsets",
+  "category": "D",
+  "claim_event_id": "5b99fa3c-6c40-4114-a441-e0c5a273fd06",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 878,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "为凸版印刷创作者生成可叠套的多色橡皮章分色版",
+  "main_user_action": "为凸版印刷创作者生成可叠套的多色橡皮章分色版",
+  "core_mechanism": "以油墨减色叠印预测对输入颜色作离散子集分解，导出逐色雕刻掩模与错位校样",
+  "inputs_outputs": "原图和油墨透射率→配准雕版与合成样",
+  "distinct_from_related_projects": [
+    "直接调色板聚类没有多层油墨同时出现与套印失准预演"
+  ],
+  "project_path": "ink-subsets--a9e47c31--p13",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.181430+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "title": "veil-survey",
+  "category": "F",
+  "claim_event_id": "4080fff5-481f-4706-9a4f-67faf9d986bc",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 868,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "研究随机应答调查的精度和隐私代价",
+  "main_user_action": "研究随机应答调查的精度和隐私代价",
+  "core_mechanism": "等隐私比约束下对称 Warner 与不对称强迫应答通道的精确二项风险、裁剪偏差与不合规敏感性",
+  "inputs_outputs": "人群比例、随机协议和样本量→分层均方误差与反例",
+  "distinct_from_related_projects": [
+    "同席位分配与一般区间覆盖相比，本研究对比随机化调查观测通道"
+  ],
+  "project_path": "veil-survey--a9e47c31--p03",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.180269+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

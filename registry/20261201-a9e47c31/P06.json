@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "title": "geotiff-nodata",
+  "category": "C",
+  "claim_event_id": "e75127ff-453f-4728-8da1-9c3bdd19a073",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 871,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "拼接测绘 ASCII 高程格网",
+  "main_user_action": "拼接测绘 ASCII 高程格网",
+  "core_mechanism": "调和中心与角点原点，逐格记录覆盖与空值冲突",
+  "inputs_outputs": "多个 ASCII Grid→可重开 DEM 和拼接来源",
+  "distinct_from_related_projects": [
+    "像素仿射与地图瓦片缺失不合并 ASCII 浮点格网"
+  ],
+  "project_path": "geotiff-nodata--a9e47c31--p06",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.180629+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

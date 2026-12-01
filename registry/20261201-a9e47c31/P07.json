@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "flac-cuesmith",
+  "category": "C",
+  "claim_event_id": "48b40d66-73e6-4c23-b9f6-3a22de272110",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 872,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "提取音轨内可核查的索引位置",
+  "main_user_action": "提取音轨内可核查的索引位置",
+  "core_mechanism": "逐块解读原生 FLAC CUESHEET，累加轨偏移与索引样本偏移，核查 lead-out 与总长",
+  "inputs_outputs": "原生 FLAC→样本定位表及核查报告",
+  "distinct_from_related_projects": [
+    "INDEX00 基于外部 CD cue 文件，此处验证原生流元数据与实际样本时钟"
+  ],
+  "project_path": "flac-cuesmith--a9e47c31--p07",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.180738+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}

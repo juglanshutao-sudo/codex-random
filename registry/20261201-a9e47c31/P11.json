@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a9e47c31",
+  "project_id": "20261201-a9e47c31-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "title": "needle-align",
+  "category": "E",
+  "claim_event_id": "bdb2692e-3c27-4771-bcd3-b19341800e9f",
+  "transaction_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "attempt_id": "a0b06e66-5bc4-4ba0-9607-eb674a82d6c6",
+  "claim_sequence": 876,
+  "based_on_coordination_commit": "b473b0c10e19e045c257b7a20cebde20c48d472e",
+  "purpose": "从配套文本学习句段对齐",
+  "main_user_action": "从配套文本学习句段对齐",
+  "core_mechanism": "用平行例句学习长度比例与离散合并先验，动态规划对齐双语文本并输出歧义",
+  "inputs_outputs": "双语训练对与两份文本→对齐及追溯",
+  "distinct_from_related_projects": [
+    "词级 EM 和有时标字幕对齐不学习无时间戳句段长度分布"
+  ],
+  "project_path": "needle-align--a9e47c31--p11",
+  "work_branch": "lab/20261201-a9e47c31",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:38:55.181231+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 and implementation"
+}
