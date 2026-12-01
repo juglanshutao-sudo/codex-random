@@ -8,7 +8,11 @@
       "owner": "/root/p01",
       "status": "V1 已冻结并保存到批次分支，独立评审中",
       "exploration": true,
-      "reviews": [],
+      "reviews": [
+        "reviews/literature.md",
+        "reviews/methods-p07.md",
+        "reviews/repro-root.md"
+      ],
       "tested_commit": null,
       "source_commit": "f9e01e4f5c4550d5db1808f66a3643a218672deb",
       "evidence": "results/sweep.csv"
@@ -20,7 +24,11 @@
       "owner": "/root/p02",
       "status": "V1 已冻结并保存到批次分支，独立评审中",
       "exploration": true,
-      "reviews": [],
+      "reviews": [
+        "reviews/literature.md",
+        "reviews/method.md",
+        "reviews/repro.md"
+      ],
       "tested_commit": null,
       "source_commit": "2035f4d0a8f0782812bf5bfbdd7eb8aa818626c7",
       "evidence": "evidence/summary.txt"
@@ -32,7 +40,11 @@
       "owner": "/root/p03",
       "status": "V1 已冻结并保存到批次分支，独立评审中",
       "exploration": true,
-      "reviews": [],
+      "reviews": [
+        "reviews/literature.md",
+        "reviews/method.md",
+        "reviews/repro-root.md"
+      ],
       "tested_commit": null,
       "source_commit": "2035f4d0a8f0782812bf5bfbdd7eb8aa818626c7",
       "evidence": "findings.md"
@@ -44,7 +56,11 @@
       "owner": "/root/p04",
       "status": "V1 已冻结并保存到批次分支，独立评审中",
       "exploration": true,
-      "reviews": [],
+      "reviews": [
+        "reviews/literature.md",
+        "reviews/method.md",
+        "reviews/repro-root.md"
+      ],
       "tested_commit": null,
       "source_commit": "671658b2a3f8ccecb87b3aa99ca677d77507b6a3",
       "evidence": "evidence/full/results.md"
@@ -54,37 +70,49 @@
       "title": "标本附表对账",
       "category": "C",
       "owner": "/root/p05",
-      "status": "负责人开发中",
+      "status": "V1 已冻结并独立评审，正在修正",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null
+      "reviews": [
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": null,
+      "source_commit": "d740f7878738e59eb77f33282f2492375d8df313",
+      "evidence": "README.md"
     },
     "P06": {
       "directory": "ridgeledger--13021313--p06",
       "title": "爬升账本",
       "category": "C",
       "owner": "/root/p06",
-      "status": "负责人开发中",
+      "status": "V1 已冻结并独立评审，正在修正",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null
+      "reviews": [
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": null,
+      "source_commit": "b4a6f9cf25ab6c3e4407472235b4fdd72e578489",
+      "evidence": "README.md"
     },
     "P07": {
       "directory": "cuefade--13021313--p07",
       "title": "灯光走谱",
       "category": "D",
       "owner": "/root/p07",
-      "status": "负责人开发中",
+      "status": "V1 已冻结并独立评审，正在修正",
       "exploration": false,
-      "reviews": [],
-      "tested_commit": null
+      "reviews": [
+        "reviews/ordinary.md"
+      ],
+      "tested_commit": null,
+      "source_commit": "d3196a392e4eb12d23c3f3d2fc5fd40f1206e95a",
+      "evidence": "README.md"
     },
     "P08": {
       "directory": "shapeledger--13021313--p08",
       "title": "形档验收台",
       "category": "C",
-      "owner": null,
-      "status": "已登记，等待派发",
+      "owner": "/root/p08",
+      "status": "负责人开发中",
       "exploration": false,
       "reviews": [],
       "tested_commit": null
@@ -103,8 +131,8 @@
       "directory": "umbra-film--13021313--p10",
       "title": "伞骨下的四时",
       "category": "A",
-      "owner": null,
-      "status": "已登记，等待派发",
+      "owner": "/root/p10",
+      "status": "负责人开发中",
       "exploration": false,
       "reviews": [],
       "tested_commit": null
@@ -113,8 +141,8 @@
       "directory": "pairseat--13021313--p11",
       "title": "展件偏好标尺",
       "category": "E",
-      "owner": null,
-      "status": "已登记，等待派发",
+      "owner": "/root/p11",
+      "status": "负责人开发中",
       "exploration": false,
       "reviews": [],
       "tested_commit": null
