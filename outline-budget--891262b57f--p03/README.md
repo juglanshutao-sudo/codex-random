@@ -16,7 +16,8 @@
 python -B silhouette.py compare --family flute --variant 3 --out /tmp/outline-flute-3
 python -B silhouette.py compare --obj /tmp/outline-flute-3/flute-3/source.obj --fraction .2 --size 128 --out /tmp/outline-custom
 OPENBLAS_NUM_THREADS=1 python -B silhouette.py bench --out /tmp/outline-bench
-python -B -m unittest -v test_silhouette
+OPENBLAS_NUM_THREADS=1 python -B transfer.py --out /tmp/outline-transfer
+python -B -m unittest -v
 ```
 
 输出目录须为新路径。程序在同一文件系统的临时目录里计算、检查，然后重命名交付。失败可修正输入并重跑，移走结果目录即可还原。编译在临时目录内完成。上面的 compare 会在 `flute-3/` 内写入原模型、四个简化 OBJ、锁点的原始零基顶点编号以及两排比较图；相机方向见 `protocol.json`，逐视角损失见 `views.csv`。OBJs 保留原坐标和尺度。自建输入支持三角面、正负 OBJ 索引和 v/vt/vn 面语法；要求封闭、边和顶点均为流形、绕序一致。源模型须无孤立点和重面。材质、法向和 UV 不进入本次几何误差比较。
@@ -43,6 +44,18 @@ python -B -m unittest -v test_silhouette
 * [模型级原始数据](evidence/meshes.csv) · [逐视角数据](evidence/views.csv) · [相机与参数](evidence/protocol.json) · [统计与反例](evidence/result.json)
 * [四族原始及简化模型、图像与锁点 ZIP](evidence/geometry.zip) · [V0 小规模试验](pilot/meshes.csv) · [开发阶段记录](STAGES.md)
 
+## 转动选锁相机后会怎样
+
+保持网格、三个锁点的预算和 24 个评估方向，重新渲染旋转后的六幅训练图来分配锁点。相对无锁组，正值表示轮廓误差减少。重合度采用每个模型两组锁点的交并比，再对 12 个模型取平均。
+
+| 训练相机坐标系 | 未见轮廓（px） | 相对无锁改善 | 表面误差变化 | 锁点与原组重合度 | 退化实例 |
+|---|---:|---:|---:|---:|---:|
+| 原坐标系 | 4.6768 | +0.20% | −0.22% | 1.00 | 7 / 12 |
+| 绕 (1, 2, 3) 转 31° | 4.8592 | −3.69% | +2.02% | 0.05 | 9 / 12 |
+| 绕 (2, −1, 3) 转 67° | 4.6620 | +0.51% | +0.34% | 0.00 | 6 / 12 |
+
+31° 组在多数实例上退化，67° 组在全体实例都选择了与原组完全不同的三个顶点，仍有接近原组的平均轮廓误差。每一组内部反转训练图提交次序都选出了相同锁点。三组构成一次补充敏感性实验，固定 24 个评估方向，未搜索最优转轴。[设计记录](TRANSFER.md) · [每模型锁点与误差](transfer-evidence/meshes.csv) · [864 条视角记录](transfer-evidence/views.csv) · [36 个输出 OBJ](transfer-evidence/rotated-models.zip) · [相机坐标](transfer-evidence/cameras.json)
+
 ## 三个技术参照与差异
 
 1. meshoptimizer 的头文件提供 `meshopt_simplifyWithAttributes`、逐顶点锁数组与目标索引数。借鉴同一减面器更换锁点的方法。本实现只在原端点中选择保留位置，不能代表该库的质量或速度。核对 blob `92763589fb934252708d7b17b7e734303525e924`。[meshoptimizer 接口](https://github.com/zeux/meshoptimizer/blob/master/src/meshoptimizer.h)
@@ -56,3 +69,5 @@ python -B -m unittest -v test_silhouette
 合成网格数量小，分层区间只反映各已选族内的实例变化。程序检测局部翻面与流形条件，未对任意两个非相邻三角形做全局自交检测。固定分辨率的 p95 弱化了极少数尖刺轮廓，亚像素差异也会受采样影响。默认软件光栅和精确三角形距离面向小型离线实验；输入规模显著增大会增加耗时和内存。
 
 本项目代码、合成几何与实验数据采用 [MIT 许可](LICENSE)。NumPy 和 SciPy 为 BSD-3-Clause，Pillow 为 MIT-CMU。三个参照项目作为方法来源，本项目使用自写代码生成几何和图像。其各自许可证保留在原仓库。
+
+单个程序模型与完整基准按族和参数编号选择相同的表面样本种子。自建 OBJ 使用 20261201；若将程序模型的 OBJ 当外部模型重导入，轮廓仍可直接比较，表面抽样见 CSV 的 `sample_seed`。归档内每个模型均含五个 OBJ、一份锁点清单和比较图。

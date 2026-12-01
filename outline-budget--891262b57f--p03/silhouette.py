@@ -172,6 +172,12 @@ def frame(p):
     return np.ascontiguousarray((p-middle)/radius)
 
 
+def generated_case(family,variant):
+    # Preserve V1 batch seeds when replaying an isolated generated model.
+    seed=SEED+4*FAMILIES.index(family)+variant
+    return (f"{family}-{variant}",*generated(family,variant),seed)
+
+
 def cameras():
     visible = [s*v for v in np.eye(3) for s in (1,-1)]
     hidden = []
@@ -401,14 +407,14 @@ def main():
     with tempfile.TemporaryDirectory(prefix="outline-") as b, tempfile.TemporaryDirectory(dir=dest.parent,prefix=".outline-") as tmp:
         kernel=Kernel(b); out=Path(tmp)/"result"; out.mkdir()
         if a.action=="bench":
-            cases=[(f"{f}-{v}",*generated(f,v)) for f in FAMILIES for v in range(4)]
+            cases=[generated_case(f,v) for f in FAMILIES for v in range(4)]
         elif a.obj:
-            cases=[("custom",*read_obj(a.obj))]
+            cases=[("custom",*read_obj(a.obj),SEED)]
         else:
-            cases=[(f"{a.family}-{a.variant}",*generated(a.family,a.variant))]
+            cases=[generated_case(a.family,a.variant)]
         summary=[]; views=[]
-        for i,(name,p,f) in enumerate(cases):
-            s,v=run_mesh(kernel,p,f,name,out/name,fraction,rate,side,SEED+i)
+        for name,p,f,sample_seed in cases:
+            s,v=run_mesh(kernel,p,f,name,out/name,fraction,rate,side,sample_seed)
             summary.extend(s);views.extend(v)
             print(f"{name}: {s[0]['source_faces']} -> {s[0]['actual_faces']}",flush=True)
         write_csv(out/"meshes.csv",summary); write_csv(out/"views.csv",views)
@@ -419,10 +425,13 @@ def main():
             (out/"result.json").write_text(json.dumps(result,indent=2)+"\n")
             print(json.dumps(result,indent=2))
             # Store the complete indexed geometry once; no generated binaries.
+            shutil.copyfile(out/"flute-3"/"comparison.png",out/"example.png")
             with zipfile.ZipFile(out/"geometry.zip","w",zipfile.ZIP_DEFLATED) as archive:
-                for name,_,_ in cases:
+                for name,_,_,_ in cases:
                     for path in sorted((out/name).iterdir()):
-                        archive.write(path,f"{name}/{path.name}")
+                        member = zipfile.ZipInfo(f"{name}/{path.name}", (1980,1,1,0,0,0))
+                        member.external_attr = 0o100644 << 16
+                        archive.writestr(member,path.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
                     shutil.rmtree(out/name)
         out.rename(dest)
 
