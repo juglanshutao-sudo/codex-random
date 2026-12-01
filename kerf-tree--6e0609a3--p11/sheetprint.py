@@ -19,6 +19,7 @@ def diagram(w, h, leaves, cuts):
     sw, sh = w*scale, h*scale
     elements = [f'<svg role="img" aria-label="板材裁切图" viewBox="-4 -4 {sw+8} {sh+8}" '
                 f'width="{sw:.2f}" height="{sh:.2f}" xmlns="http://www.w3.org/2000/svg">']
+    locators = []
     for index, leaf in enumerate(leaves, 1):
         x, y, lw, lh = [v*scale for v in leaf["rect"]]
         if not lw or not lh:
@@ -26,15 +27,37 @@ def diagram(w, h, leaves, cuts):
         color = "#e2ece8" if leaf["kind"] == "part" else "#f4f0e5"
         elements.append(f'<rect x="{x}" y="{y}" width="{lw}" height="{lh}" fill="{color}" '
                         'stroke="#35433c" stroke-width="0.8"/>')
-        if lw >= 19 and lh >= 16:
-            elements.append(f'<text x="{x+lw/2}" y="{y+lh/2}" dominant-baseline="middle" '
-                            f'text-anchor="middle" font-size="12">{index}</text>')
+        cx, cy = x + lw/2, y + lh/2
+        text_extent = 4 + 8*len(str(index))
+        if lh >= 14 and lw >= text_extent:
+            turn = ""
+        elif lw >= 14 and lh >= text_extent:
+            turn = f' transform="rotate(-90 {cx} {cy})"'
+        else:
+            # A fixed-size locator remains legible for sub-pixel features.
+            # Crosshairs give context; absolute dimensions distinguish near neighbours.
+            ax, ay, aw, ah = leaf["rect"]
+            vx, vy = 8 + 82*(ax + aw/2)/w, 8 + 48*(ay + ah/2)/h
+            locators.append(f'<figure class="locator"><svg width="99" height="65" viewBox="0 0 99 65" '
+                            f'role="img" aria-label="图号 {index} 板面位置"><rect x="8" y="8" width="82" '
+                            f'height="48" fill="#f1f3ef" stroke="#456"/>'
+                            f'<path d="M{vx} 8 V56 M8 {vy} H90" stroke="#48675b" fill="none"/>'
+                            f'<circle cx="{vx}" cy="{vy}" r="2.7" fill="#263"/>'
+                            f'</svg><figcaption>图号 {index} · {escape(leaf.get("id", "余料"))}<br>'
+                            f'左上 ({ax}, {ay}) mm · {aw} × {ah} mm</figcaption></figure>')
+            continue
+        elements.append(f'<text x="{cx}" y="{cy}" dominant-baseline="central" '
+                        f'text-anchor="middle" font-size="12"{turn}>{index}</text>')
     for c in cuts:
         x, y, bw, bh = [v*scale for v in c["band"]]
         elements.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" fill="#49413c"/>')
         if bw == 0 or bh == 0:
             elements.append(f'<path d="M{x},{y} l{bw},{bh}" stroke="#333" stroke-dasharray="3 2"/>')
-    return "".join(elements) + "</svg>"
+    drawing = "".join(elements) + "</svg>"
+    if locators:
+        drawing += "<aside><h3>微小板块定位</h3><p>十字为板块中心在整板中的相对位置，每张定位图独立标注。</p>"
+        drawing += "".join(locators) + "</aside>"
+    return drawing
 
 
 def render(job, report):
@@ -75,7 +98,8 @@ def render(job, report):
 section{max-width:860px;margin:20px auto;background:white;padding:32px;overflow-wrap:anywhere}header,footer{color:#455750}
 header{letter-spacing:.10em;font-weight:bold}h1{margin:.35em 0}h2{font-size:1.15em;margin:1.4em 0 .3em}
 svg{max-width:100%;height:auto;display:block;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{border-bottom:1px solid #9ba79e;text-align:left;padding:5px}footer{margin-top:22px}
+.locator{display:inline-flex;align-items:center;gap:7px;break-inside:avoid;margin:5px 15px 5px 0}
+.locator svg{margin:0}.locator figcaption{font-size:12px}th,td{border-bottom:1px solid #9ba79e;text-align:left;padding:5px}footer{margin-top:22px}
 @page{size:A4;margin:13mm}@media print{body{background:white;font-size:10pt}section{padding:0;margin:0;break-before:page}
 section:first-of-type{break-before:auto}tr,svg{break-inside:avoid}thead{display:table-header-group}th,td{font-size:9pt}}
 </style>""" + "".join(pages) + "</html>\n"

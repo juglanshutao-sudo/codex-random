@@ -4,6 +4,7 @@ import json
 import random
 import tempfile
 import unittest
+from xml.etree import ElementTree as ET
 from contextlib import redirect_stderr, redirect_stdout
 from functools import lru_cache
 from itertools import combinations_with_replacement
@@ -133,6 +134,34 @@ class PlannerTests(unittest.TestCase):
                 if edit=="bool": root["at"]=True
                 if edit=="fields": root["A"]=root["a"]
                 with self.assertRaises(ValueError): verify(parse(raw),bad)
+
+    def test_narrow_labels_in_exported_svg(self):
+        raw = load(HERE / "demo/strip-rack.json")
+        with tempfile.TemporaryDirectory() as temp:
+            for vertical in (True, False):
+                if not vertical:
+                    for row in raw["stock"] + raw["parts"]:
+                        row["width"], row["height"] = row["height"], row["width"]
+                folder = Path(temp)
+                case, cert, html = [folder / f for f in ("order", "cert", "sheet.html")]
+                case.write_text(json.dumps(raw))
+                self.assertEqual(main(["plan", str(case), "-o", str(cert)]), 0)
+                self.assertEqual(main(["print", str(case), str(cert), "-o", str(html)]), 0)
+                svg = html.read_text().partition("<svg")[2].partition("</svg>")[0]
+                root = ET.fromstring("<svg" + svg + "</svg>")
+                labels = [t.text for t in root.findall("{*}text")]
+                self.assertEqual(labels, [str(i) for i in range(1, 21)])
+                self.assertEqual(len(root.findall("{*}rect")), 39)
+
+    def test_subpixel_piece_has_printable_locator(self):
+        from sheetprint import render
+        raw = order([(1_000_000, 1_000_000, 1)], [(1, 1, 1, False)], 2)
+        job = parse(raw)
+        result = solve(raw, "auto")
+        html = render(job, result["inspection"])
+        self.assertIn('class="locator"', html)
+        self.assertIn('图号 1 · P0', html)
+        self.assertIn("左上 (0, 0) mm · 1 × 1 mm", html)
 
     def test_input_contract(self):
         raw=order([(5,5,1)],[(1,1,1,False)],0)

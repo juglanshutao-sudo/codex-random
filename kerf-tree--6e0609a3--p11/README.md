@@ -65,3 +65,5 @@ python3 kerf.py plan demo/impossible.json --strategy exact --budget 0
 上述比较基于实际阅读的官方文档与作者机构摘要，项目执行了本地规划器及独立小网格对照。程序、订单、示意图和导出工单在本项目内生成；参照仅作资料链接。打印示例使用 Chromium 和系统 Noto 字体。[Noto 字体许可](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE)
 
 [研发阶段与复现证据](STAGES.md) · [测试源码](test_kerf.py) · [V1 测试实录](evidence/v1-tests.txt)
+
+[独立功能与算法评审](reviews/V1.md) · [20 条窄料的修正工单](demo/strip-rack.pdf) · [V2 修正及回归结果](STAGES.md#v2--细条可辨)
