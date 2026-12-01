@@ -1,0 +1,152 @@
+{
+  "study": "trace-spectrum-crossover",
+  "protocol": "registered",
+  "decision": "conjunction supported in registered setting",
+  "configuration": {
+    "dim": 256,
+    "rank": 4,
+    "budget": 48,
+    "spikes": [
+      0.25,
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "orientation": "random",
+    "trials": 512,
+    "bootstrap": 5000,
+    "seed": 20261202
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "blas_build": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.30",
+    "detection method": "pkgconfig",
+    "include directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include",
+    "lib directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+    "pc file directory": "/project/.openblas"
+  },
+  "single_thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "interval": "97.5% paired replicate bootstrap percentile; intermediate levels descriptive",
+  "results": [
+    {
+      "spike": 0.25,
+      "trace": 257.0,
+      "hutch_rrmse": 0.00039455906222503974,
+      "hutchpp_rrmse": 0.005206381582287299,
+      "ratio": 13.195442915255612,
+      "ratio_ci": [
+        11.96937923345188,
+        14.545396348692602
+      ],
+      "endpoint": "primary",
+      "decision": "supported",
+      "hutch_mae": 0.08192068418785814,
+      "hutch_median_us": 32.2815,
+      "hutchpp_mae": 1.0672602894564651,
+      "hutchpp_median_us": 126.4555,
+      "qr_median_us": 71.262
+    },
+    {
+      "spike": 1,
+      "trace": 260,
+      "hutch_rrmse": 0.0015600258306435629,
+      "hutchpp_rrmse": 0.005635193836858608,
+      "ratio": 3.6122439296623066,
+      "ratio_ci": [
+        3.2934399432135,
+        3.9741242477060252
+      ],
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_mae": 0.32768273675143045,
+      "hutch_median_us": 28.187,
+      "hutchpp_mae": 1.179938679401169,
+      "hutchpp_median_us": 115.7785,
+      "qr_median_us": 64.105
+    },
+    {
+      "spike": 4,
+      "trace": 272,
+      "hutch_rrmse": 0.005964804646578238,
+      "hutchpp_rrmse": 0.006874328883976261,
+      "ratio": 1.1524818147933444,
+      "ratio_ci": [
+        1.0452259800927528,
+        1.272800914843597
+      ],
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_mae": 1.3107309470056712,
+      "hutch_median_us": 28.191,
+      "hutchpp_mae": 1.4692931024532951,
+      "hutchpp_median_us": 117.793,
+      "qr_median_us": 64.3365
+    },
+    {
+      "spike": 16,
+      "trace": 320,
+      "hutch_rrmse": 0.020280335798365964,
+      "hutchpp_rrmse": 0.005215439893984946,
+      "ratio": 0.2571673342018906,
+      "ratio_ci": [
+        0.23358494974758387,
+        0.28330994196287096
+      ],
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_mae": 5.242923788022685,
+      "hutch_median_us": 27.872,
+      "hutchpp_mae": 1.335013721097599,
+      "hutchpp_median_us": 113.082,
+      "qr_median_us": 62.269
+    },
+    {
+      "spike": 64,
+      "trace": 512,
+      "hutch_rrmse": 0.05070083949591494,
+      "hutchpp_rrmse": 0.0026781969336420893,
+      "ratio": 0.05282352245583383,
+      "ratio_ci": [
+        0.04801712651780838,
+        0.05817731340620253
+      ],
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_mae": 20.97169515209074,
+      "hutch_median_us": 27.8245,
+      "hutchpp_mae": 1.0951194725891158,
+      "hutchpp_median_us": 112.857,
+      "qr_median_us": 63.1045
+    },
+    {
+      "spike": 256,
+      "trace": 1280,
+      "hutch_rrmse": 0.08112134319346398,
+      "hutchpp_rrmse": 0.00103605917264525,
+      "ratio": 0.012771721126145337,
+      "ratio_ci": [
+        0.011605618007343315,
+        0.014076520696462251
+      ],
+      "endpoint": "primary",
+      "decision": "supported",
+      "hutch_mae": 83.88678060836308,
+      "hutch_median_us": 27.684,
+      "hutchpp_mae": 1.0528938236925627,
+      "hutchpp_median_us": 108.87,
+      "qr_median_us": 59.943
+    }
+  ]
+}

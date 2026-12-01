@@ -1,0 +1,114 @@
+{
+  "study": "trace-spectrum-crossover",
+  "protocol": "exploratory",
+  "decision": "descriptive only",
+  "configuration": {
+    "dim": 256,
+    "rank": 4,
+    "budget": 96,
+    "spikes": [
+      0.25,
+      4.0,
+      16.0,
+      256.0
+    ],
+    "orientation": "random",
+    "trials": 128,
+    "bootstrap": 1000,
+    "seed": 20261202
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "blas_build": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.30",
+    "detection method": "pkgconfig",
+    "include directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include",
+    "lib directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+    "pc file directory": "/project/.openblas"
+  },
+  "single_thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "interval": "97.5% paired replicate bootstrap percentile; intermediate levels descriptive",
+  "results": [
+    {
+      "spike": 0.25,
+      "trace": 257.0,
+      "hutch_rrmse": 0.0003085559519069064,
+      "hutchpp_rrmse": 0.005443288014726336,
+      "ratio": 17.64117004091568,
+      "ratio_ci": [
+        14.400211497122303,
+        22.049814882585363
+      ],
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_mae": 0.0625253053609085,
+      "hutch_median_us": 58.9485,
+      "hutchpp_mae": 1.125236005640901,
+      "hutchpp_median_us": 300.428,
+      "qr_median_us": 201.4595
+    },
+    {
+      "spike": 4.0,
+      "trace": 272.0,
+      "hutch_rrmse": 0.004664639978827168,
+      "hutchpp_rrmse": 0.005634032741987145,
+      "ratio": 1.2078172736931592,
+      "ratio_ci": [
+        0.9865672480079448,
+        1.4888714390119342
+      ],
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_mae": 1.0004048857741235,
+      "hutch_median_us": 50.442,
+      "hutchpp_mae": 1.2095728389069227,
+      "hutchpp_median_us": 297.3895,
+      "qr_median_us": 200.497
+    },
+    {
+      "spike": 16.0,
+      "trace": 320.0,
+      "hutch_rrmse": 0.015859775928012285,
+      "hutchpp_rrmse": 0.004468938840636807,
+      "ratio": 0.28177818280165967,
+      "ratio_ci": [
+        0.2320754724959263,
+        0.34643774725457255
+      ],
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_mae": 4.001619543096437,
+      "hutch_median_us": 49.903,
+      "hutchpp_mae": 1.1422488862044515,
+      "hutchpp_median_us": 284.618,
+      "qr_median_us": 195.1495
+    },
+    {
+      "spike": 256.0,
+      "trace": 1280.0,
+      "hutch_rrmse": 0.06343910371204925,
+      "hutchpp_rrmse": 0.0010797097201720649,
+      "ratio": 0.01701962444288114,
+      "ratio_ci": [
+        0.01408629291530348,
+        0.020762465180411707
+      ],
+      "endpoint": "descriptive",
+      "decision": null,
+      "hutch_mae": 64.02591268954329,
+      "hutch_median_us": 49.395,
+      "hutchpp_mae": 1.1001218684006826,
+      "hutchpp_median_us": 275.2295,
+      "qr_median_us": 186.327
+    }
+  ]
+}
