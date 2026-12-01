@@ -12,13 +12,13 @@ THICKNESS = 0.12
 
 
 def number(value, lo, hi, name):
-    if type(value) not in (int, float) or not math.isfinite(value) or not lo <= value <= hi:
+    if type(value) not in (int, float) or not lo <= value <= hi:
         raise ValueError(f"{name} must be a finite number from {lo} to {hi}")
     return value
 
 
 def label(value, name):
-    if not isinstance(value, str) or not 1 <= len(value.strip()) <= 80 or any(ord(c) < 32 for c in value):
+    if not isinstance(value, str) or not 1 <= len(value.strip()) <= 80 or any(not c.isprintable() or 0xD800 <= ord(c) <= 0xDFFF for c in value):
         raise ValueError(f"{name} must be 1–80 printable characters")
     return value
 
@@ -90,7 +90,9 @@ def convex_hull(points):
 
 
 def stations(stroke):
-    points = [p for p, _ in itertools.groupby(stroke["points"])]
+    # Match the six-decimal SVG coordinate precision before accumulating lengths.
+    snapped = ((round(x, 6), round(y, 6)) for x, y in stroke["points"])
+    points = [p for p, _ in itertools.groupby(snapped)]
     if len(points) == 1:
         yield (*points[0], 1)
         return
@@ -124,7 +126,24 @@ def silhouette(doc):
     union = pieces.UnionCascaded()
     if union is None or union.IsEmpty() or not union.IsValid():
         raise ValueError("Failed to form a valid outline")
-    return union
+    w, h = doc["size"]
+    xmin, xmax, ymin, ymax = union.GetEnvelope()
+    if xmin >= 0 and ymin >= 0 and xmax <= w and ymax <= h:
+        return union
+    paper = convex_hull([(0,0), (w,0), (w,h), (0,h)])
+    clipped = union.Intersection(paper)
+    if clipped.GetGeometryName() in ("POLYGON", "MULTIPOLYGON"):
+        return clipped
+    # A boundary can also touch the construction in a line or isolated point.
+    polygons = ogr.Geometry(ogr.wkbMultiPolygon)
+    def collect(item):
+        if item.GetGeometryName() == "POLYGON":
+            polygons.AddGeometry(item)
+        elif item.GetGeometryName() in ("MULTIPOLYGON", "GEOMETRYCOLLECTION"):
+            for child in item:
+                collect(child)
+    collect(clipped)
+    return polygons
 
 
 def fmt(x):
@@ -168,6 +187,6 @@ def proof(doc, shape):
 <svg x="44" y="476" width="532" height="105" viewBox="{thumb}"><path fill="#dcd4c3" fill-rule="evenodd" d="{path}"/>{outlines}</svg>
 <text x="620" y="470" font-size="13" letter-spacing="2">IMPRESSION</text>
 <text x="620" y="504" font-size="18">{total} strokes · {points} points</text>
-<text x="620" y="537" font-size="16">{fmt(shape.GetArea())} square units</text>
+<text x="620" y="537" font-size="16">{shape.GetArea():,.1f} square units</text>
 <text x="44" y="621" font-size="12" letter-spacing="1">FLAT NIB  /  CONTACT THICKNESS 12%</text>
 <text x="916" y="621" text-anchor="end" font-size="12">1 / 1</text></g></svg>\n'''
