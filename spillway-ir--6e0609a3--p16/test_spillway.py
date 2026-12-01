@@ -82,6 +82,24 @@ class SpillwayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pc 8.*expected operands"):
             verify(p)
 
+    def test_reviewed_live_home_forgery(self):
+        bundle = json.loads((ROOT/"evidence/review/corrupt16.json").read_text())
+        numeric, trace = execute(bundle["target"], [5, 9], True)
+        self.assertEqual(numeric, 14)
+        self.assertEqual(trace[4]["reg"][:2], [9, 9])
+        with self.assertRaisesRegex(ValueError, "pc 4.*%a.*reg0.*%b"):
+            verify(bundle)
+        # Temporary displacement restored before the same boundary is legal.
+        bundle["groups"] = [1, 5, 1, 1]
+        verify(bundle)
+
+    def test_stack_home_forgery(self):
+        bundle = build("%a:i8 = arg 0\n%b:i8 = arg 1\n%c:i8 = add %a, %b\nret i8 %c", 2)
+        bundle["target"]["code"].insert(4, ["ST", 0, 0])
+        bundle["groups"][1] += 1
+        with self.assertRaisesRegex(ValueError, "pc 4.*%a.*slot0.*%b"):
+            verify(bundle)
+
     def test_home_interval_and_group_mutations(self):
         original = build(PRESSURE, 3)
         for name, fn in [

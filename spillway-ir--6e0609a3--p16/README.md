@@ -31,3 +31,5 @@ python3 -B spillway.py demo examples/pressure.ssa -k 3 --args 101 -41 23 --timel
 - [V1 复现记录](evidence/V1.md) 包含固定样例、损坏目标、文件读回和随机样本的运行结果。
 - [技术资料与逐项差距](docs/references.md) 涵盖原始线性扫描动机、HotSpot 区间拆分和 regalloc2 检查器。
 - [分配器](alloc.py)、[源解释器](ir.py)、[独立寄存器机器](machine.py)、[符号检查器](verify.py) 可分别阅读。本版覆盖单块、无分支的整数 SSA，全区间位置固定，未模拟真实 CPU 延迟或跨块调用约定。
+
+[V1 独立评审](evidence/review/V1.md) · [V2 修复与反例复现](evidence/V2.md)

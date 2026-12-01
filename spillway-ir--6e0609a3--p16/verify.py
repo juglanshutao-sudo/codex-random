@@ -42,8 +42,10 @@ def verify(package):
     reg = [None] * target["registers"]
     slot = [None] * target["slots"]
     offset = 0
-    for s, n in zip(block, groups):
+    owners = {}
+    for i, (s, n) in enumerate(zip(block, groups)):
         core = 0
+        changed = set()
         for pc in range(offset, offset+n):
             op, *a = code[pc]
             err = f"pc {pc}, source line {s.line}: "
@@ -53,6 +55,7 @@ def verify(package):
                 if old[src] is None:
                     raise Invalid(err + f"{op} reads undefined storage")
                 storage[dst] = old[src]
+                changed.add(("reg" if op == "LD" else "slot", dst))
                 continue
             core += 1
             expected = "IMM" if s.op == "const" else s.op.upper()
@@ -68,11 +71,23 @@ def verify(package):
                     raise Invalid(err + f"expected operands {s.args}, found {actual}")
             if s.name:
                 reg[a[1]] = s.name
+                changed.add(("reg", a[1]))
         if core != 1:
             raise Invalid(f"source line {s.line} lacks its instruction")
         if s.name:
-            _, _, kind, loc = homes[s.name]
-            if (reg if kind == "reg" else slot)[loc] != s.name:
-                raise Invalid(f"source line {s.line}: definition missing from assigned home")
+            _, end, kind, loc = homes[s.name]
+            owners[kind, loc] = (s.name, end)
+            changed.add((kind, loc))
+        # At a boundary, only writes and a newly assigned home can invalidate
+        # the preceding boundary's proof. Expiration is checked lazily.
+        point = 2*i + 1
+        for kind, loc in changed:
+            owner = owners.get((kind, loc))
+            if owner is None or owner[1] <= point:
+                continue
+            actual = (reg if kind == "reg" else slot)[loc]
+            if actual != owner[0]:
+                raise Invalid(f"pc {offset+n-1}, source line {s.line}: "
+                              f"live {owner[0]} assigned to {kind}{loc}, found {actual}")
         offset += n
     return block
