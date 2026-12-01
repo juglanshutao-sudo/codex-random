@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P10",
+  "slot": "P10",
+  "title": "Mileage Intervals",
+  "category": "E",
+  "purpose": "教师用真实汽车资料训练连续油效回归并检验预测区间的时间迁移",
+  "mechanism": "训练集拟合岭回归和插补，独立分割共形绝对残差校准及固定模型的跨年覆盖审计",
+  "path": "mileage-intervals--f33702--p10",
+  "owner": "/root/p10",
+  "status": "in_review",
+  "run": "python -B mileage.py predict evidence/model.json examples/citroen.json",
+  "verify": "python -B -m unittest discover -s tests -v",
+  "demo": "evidence/audit.txt",
+  "research": false,
+  "demand": true,
+  "docs": "docs/stages.md"
+}
