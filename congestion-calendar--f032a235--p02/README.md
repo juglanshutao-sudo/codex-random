@@ -72,3 +72,16 @@ python3 -B cli.py plan /tmp/case-201308.json --rule switch --out /tmp/case-switc
 ### V2 · 整数边界上的决策
 
 方法评审在容量 2⁵⁴ 的场景发现误判：需求总量比阈值少一单位，二进制浮点除法会将两者舍入相等。排程器现在以整数交叉相乘比较资源饱和度和阈值，并在每步记录需求总数及容量，读者可重建决定。两个独立边界场景已加入回归，9 项测试通过，重新生成的全部 8 个实验文件与 V1 逐字节一致。合成库以外的表现仍待检验。[测试记录](results/v2-tests.txt)
+
+### V3 · 在有已知最优解的外部基准上复核
+
+冻结现有策略后，将其用于 PSPLIB J30 全部 480 例，逐一核对公开的最优工期。单次比较只有 1 例改善，479 例持平；两种策略各有 246 例达到最优，平均差距分别为 4.9213%（固定）和 4.9115%（切换）。四次取优时两组各有 254 例达到最优。该基准上的收益比内部生成器更小。在最初 288 个留出项目中，以同样四次预算比较，切换平均收益也从 +0.4455% 变成 −0.0387%。稳定改进 3% 的预定目标仍未达到。[逐例结果](results/j30.csv) · [完整摘要](results/j30-summary.txt) · [外部验证协议](docs/external-protocol.md)
+
+以下命令获取基准源文件，在新路径重建结果。工具校验两份输入的 SHA-256，并独立检查每份所排日程的容量、前驱及工期。原始实例与最优表从 PSPLIB 官方获取。[J30 官方入口](https://www.om-db.wi.tum.de/psplib/getdata.php?mode=sm)
+
+```sh
+curl -fL 'https://www.om-db.wi.tum.de/psplib/download_dataset.php?format=zip&mode=sm&set=j30' -o /tmp/j30.zip
+curl -fL 'https://www.om-db.wi.tum.de/psplib/download_solution.php?mode=sm&set=j30&type=opt' -o /tmp/j30opt.txt
+python3 -B psplib_j30.py /tmp/j30.zip /tmp/j30opt.txt /tmp/j30-reproduced.csv
+cmp /tmp/j30-reproduced.csv results/j30.csv
+```
