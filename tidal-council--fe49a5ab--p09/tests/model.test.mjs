@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {beforeWatch,decisions,debrief} from '../decisions.mjs';
 import assert from 'node:assert/strict';
 import {begin,commit,preview,encode,restore,season,sum,tally,WATCHES} from '../model.mjs';
 test('known starting position and tide-dependence',()=>{
@@ -38,4 +39,21 @@ test('reject illegal seeds, expired turns, malformed and impossible saves',()=>{
   while(game.log.length < WATCHES) game=commit(game,2);
   assert.throws(()=>commit(game,2));
   for(const choices of [[0,2,0],Array(9).fill(1),[-1],[null]]) assert.throws(()=>restore({version:1,seed:0,choices}));
+});
+
+test('debrief reconciles all birds and uses only settings legal at that watch',()=>{
+  let state=begin(1847);
+  for(const gate of [2,0,1,1,1,1,1,1]) state=commit(state,gate);
+  const {missed,highlight}=debrief(state);
+  assert.equal(sum(missed),tally(state).total-tally(state).saved);
+  assert.equal(decisions(state,3).before.crew,0);
+  assert.deepEqual(decisions(state,3).options.map(Boolean),[false,true,false]);
+  const {options,actual}=decisions(state,highlight.index);
+  assert.equal(sum(options[highlight.gate].sheltered)-sum(actual.sheltered),highlight.gain);
+  for(let i=0;i<8;i++){
+    const {actual,options}=decisions(state,i);
+    for(const r of options.filter(Boolean)) assert.ok(sum(r.sheltered)-sum(actual.sheltered)<=highlight.gain);
+    assert.deepEqual(commit(beforeWatch(state,i),actual.gate).log,state.log.slice(0,i+1));
+  }
+  assert.throws(()=>beforeWatch(state,8));
 });

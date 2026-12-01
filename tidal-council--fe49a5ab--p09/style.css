@@ -18,3 +18,12 @@ button{-webkit-tap-highlight-color:transparent}
  .gate-label span,.map-foot,.flock small,.atlas-foot,.section-head .eyebrow{font-size:10px}
  .meter{font-size:12px}.meter b{font-size:13px}.pin{font-size:9px}
 }
+
+.pin{min-height:24px;box-shadow:0 1px 2px #33463545}
+.pin:hover,.pin:focus-visible{background:#fff9dc;border-color:var(--ink)}
+.p0{top:34%}.outlook button{margin-top:9px;min-height:36px;font-size:13px}
+.review-gates{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);padding:3px}
+.review-gates button{min-height:38px}.review-gates [aria-pressed=true]{background:var(--dark);color:var(--paper)}
+.review-effect{color:var(--rust);font-weight:bold}.watch-link{min-height:32px;padding:2px 6px;text-decoration:underline}
+dialog .branch-note{color:var(--muted);font-size:12px;line-height:1.4;margin:16px 0 8px}
+@media(max-width:650px){.pin{min-height:27px}.p0{top:34%}.p1{top:47%;left:43%}.p2{top:58%;left:69%}}
