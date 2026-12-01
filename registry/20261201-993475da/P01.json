@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P01",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 225,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "数值分析学习者比较非线性单摆积分的长时误差",
+  "main_user_action": "在相同力调用预算下改变振幅，比较多周期结果",
+  "core_mechanism": "保辛 Euler、速度 Verlet 与 RK4 比较能量漂移及相位，分析分界轨道附近的误差",
+  "inputs_outputs": "振幅、步长与预算 → 漂移、周期、误差与反例表",
+  "distinct_from_related_projects": [
+    "同期有限体积平流研究输运，此项为非线性哈密顿系统长时积分"
+  ],
+  "project_path": "pendulum-clock--993475da--p01",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

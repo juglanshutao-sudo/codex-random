@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P05",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 229,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "扫描书编辑核对 PDF 内部印页标签与物理页",
+  "main_user_action": "提取、反查及重写罗马数字、数字和前缀页标，编制交付页码清单",
+  "core_mechanism": "解码 PDF PageLabels 数字树与分段编号，保留重复标签的全部候选",
+  "inputs_outputs": "PDF 和标签段描述 → 可重开的 PDF 与物理页对照",
+  "distinct_from_related_projects": [
+    "同期字幕剪辑与本项 PDF 页标元数据完全不同；METS/EPUB 页索引不解码和重建 PDF 的 PageLabels 数字树"
+  ],
+  "project_path": "folio-map--993475da--p05",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P11",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 235,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "扫描编辑用本机模型估计纸页斜率并人工复核",
+  "main_user_action": "训练角度回归器，对新图生成纠偏预览，可覆盖角度、记录与导出",
+  "core_mechanism": "从已知角度的原创合成文档拟合投影特征回归，隔离留出字体或布局，重新渲染已确认纠偏图",
+  "inputs_outputs": "带已知角度训练页、实图及人工覆盖 → 模型、角度、校正图和来源日志",
+  "distinct_from_related_projects": [
+    "同期 OCR 共识处理字符假设；此项从像素估计整页空间旋转，不做字符识别"
+  ],
+  "project_path": "margin-compass--993475da--p11",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

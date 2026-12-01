@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P04",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 228,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "运筹学生量化队列设计取舍",
+  "main_user_action": "在相同客流和工作量下切换排队策略",
+  "core_mechanism": "共享随机输入的离散事件排队，合线对比最短可见队列",
+  "inputs_outputs": "到达、服务分布、种子 → 等待尾部估计及反例",
+  "distinct_from_related_projects": [
+    "铁路历史作品只排已知运行图，不研究排队抽样；同期项目比较优先级老化，本项比较线形与顾客路由"
+  ],
+  "project_path": "lotline--993475da--p04",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P14",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 238,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "数字谜题玩家破译不同进制的字母加法",
+  "main_user_action": "分配数码、查看逐列进位、提示和判定，重玩",
+  "core_mechanism": "列进位约束搜索生成或验证唯一解，不泄露非请求答案",
+  "inputs_outputs": "字母算式和玩家动作 → 合法进度、提示或结局",
+  "distinct_from_related_projects": [
+    "异重天平仅设计实验；此项核心是按列进位与全异约束"
+  ],
+  "project_path": "palace-of-sums--993475da--p14",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

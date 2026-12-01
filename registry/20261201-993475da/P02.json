@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P02",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 226,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "分布式系统学习者检查成员变化带来的开销",
+  "main_user_action": "增删节点，按同一组键回放分配",
+  "core_mechanism": "比较虚拟节点哈希环与最高随机权重选择的重映射、负载与偏斜",
+  "inputs_outputs": "配置种子、节点及权重 → 逐种子移动和负载结果",
+  "distinct_from_related_projects": [
+    "首批基础系统机制，历史无键路由实验"
+  ],
+  "project_path": "rendezvous-rings--993475da--p02",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

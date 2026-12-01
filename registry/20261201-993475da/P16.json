@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P16",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 240,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "图像作者将小块纹理样本合成为大图",
+  "main_user_action": "选择样本、拼块和重叠宽度，生成可复现图像",
+  "core_mechanism": "以重叠误差选择源图斑块，动态规划最小误差切缝合成",
+  "inputs_outputs": "纹理 PNG 与随机种子 → 更大图像、拼块决策和对照",
+  "distinct_from_related_projects": [
+    "narrowframe 删除单图的贯穿缝；此项拼接多个样本块合成新纹理"
+  ],
+  "project_path": "patch-parlor--993475da--p16",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

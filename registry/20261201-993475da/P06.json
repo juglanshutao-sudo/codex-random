@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P06",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 230,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "共同旅行者核对不等额分摊的账本",
+  "main_user_action": "输入谁付款、谁参与和分摊权重，核对分币与结算转账",
+  "core_mechanism": "有理数配额和确定性最大余数分币；净额守恒及债权债务清算",
+  "inputs_outputs": "单币种开支账本 → 逐笔分摊、净额及可复核的付款方案",
+  "distinct_from_related_projects": [
+    "金额核算与其他批选举或议席分配不同；本项结算实际付款关系"
+  ],
+  "project_path": "settle-sheet--993475da--p06",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

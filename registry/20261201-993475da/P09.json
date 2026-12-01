@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P09",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 233,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "单人策展玩家平衡借展合同和展厅档期",
+  "main_user_action": "从有限展品市场挑选组合，排布空间并在归还日期前完成展览",
+  "core_mechanism": "限期借展、相邻陈列组合及滚动归还的选牌放置策略",
+  "inputs_outputs": "种子和摆放决策 → 展季得分、归还记录及可重放终局",
+  "distinct_from_related_projects": [
+    "同期果园选骰接枝按连通算分，本项以占期和归还清场驱动轮换"
+  ],
+  "project_path": "museum-of-loans--993475da--p09",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}

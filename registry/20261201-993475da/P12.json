@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-993475da",
+  "project_id": "20261201-993475da-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "9993cc1f3a45496288457cf58725e8cf-P12",
+  "transaction_id": "9993cc1f3a45496288457cf58725e8cf",
+  "attempt_id": "9993cc1f3a45496288457cf58725e8cf",
+  "claim_sequence": 236,
+  "based_on_coordination_commit": "2796712840a472f2a394fbe6d1654be890d92baf",
+  "purpose": "合成器音色设计者构造可导入的波表并试听频谱插值",
+  "main_user_action": "定义多帧谐波幅度和相位，生成单周期 WAV 帧组，再扫描各帧试听",
+  "core_mechanism": "周期谐波合成、相位连续的跨帧插值与按播放基频带限的离线渲染",
+  "inputs_outputs": "可编辑音色 JSON → 可重开的波表库、频谱清单与扫描 WAV",
+  "distinct_from_related_projects": [
+    "其他批欧几里得节奏生成节拍；本项制作周期性振荡器音色素材"
+  ],
+  "project_path": "table-reed--993475da--p12",
+  "work_branch": "lab/20261201-993475da",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:11:20+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Core feasibility and V1 implementation in waves"
+}
