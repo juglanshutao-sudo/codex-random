@@ -10,6 +10,15 @@ from estuary import projector, powers
 
 
 class DiagnoseTests(unittest.TestCase):
+    def test_six_identical_decimal_measurements_have_no_variance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "constant.csv"
+            data.write_text("day,value\n" + "".join(f"{i},0.1\n" for i in range(6)))
+            with self.assertRaisesRegex(ValueError, "variance"):
+                diagnose(data, [.27, .73], root / "out")
+            self.assertFalse((root / "out").exists())
+
     def test_measured_values_choose_known_model(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -53,6 +53,9 @@ def projector(t):
 
 
 def powers(basis, y):
+    # The computed mean of repeated binary floats can differ from the input.
+    if np.all(y == y[0]):
+        raise ValueError("the observation variance must be finite and nonzero")
     centered = y-y.mean()
     energy = centered @ centered
     if energy == 0 or not np.isfinite(energy):
