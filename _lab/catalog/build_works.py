@@ -38,6 +38,7 @@ def legacy_description(body):
 
 def collect(files):
     records = []
+    historical = json.loads((HERE / "legacy_categories.json").read_text())
     dirs = set()
     readmes = {}
     for path in files:
@@ -63,6 +64,9 @@ def collect(files):
         category = info.get("category")
         if not isinstance(category, str) or category not in CATEGORIES:
             category = "other" if structured else "legacy"
+        prior = historical.get(str(folder), {})
+        if not structured and prior.get("readme_sha256") == hashlib.sha256(raw).hexdigest():
+            category = prior["category"]
         links = {}
         for key in ("demo", "review", "evidence"):
             val = info.get(key)
