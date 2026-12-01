@@ -1,6 +1,6 @@
 # Gibbs Margin
 
-How much edge detail does averaging away Fourier ringing cost? For a 50% duty pulse at highest harmonic 31, the ordinary partial sum exceeded the unit plateau by **8.97%**. Fejér averaging kept the samples within the pulse range, while the measured 10–90% rise width grew from **0.01393 to 0.03346 turns**. With a pulse just 1/32 of a period wide, the averaged signal peaked at **0.774**, below the 90% threshold.
+How much edge detail does suppressing out-of-range overshoot cost? For a 50% duty pulse at highest harmonic 31, the ordinary partial sum exceeded the unit plateau by **8.97%**. Fejér averaging kept the samples within the pulse range, while the measured 10–90% rise width grew from **0.01393 to 0.03346 turns**. With a pulse just 1/32 of a period wide, the averaged signal peaked at **0.774**, below the 90% threshold.
 
 ![Square-wave reconstruction and rise width across four harmonic budgets](evidence/step-response.png)
 
@@ -17,6 +17,8 @@ python figure.py reproduced reproduced/step-response.png
 
 The comparison prints two JSON records. The experiment writes four CSV tables and a pass/fail JSON record. An empty CSV crossing or width, represented by JSON null in the comparison, indicates that the threshold was unresolved. An experiment with a failed hypothesis or witness exits with status 1. Generated results use the requested output directory and replace the named tables on rerun.
 
+For custom comparisons with fewer than 64(K+1) points, each record also reports a `width_check` at 64(K+1) points, its change from the requested grid and whether both grids agree on threshold availability. At duty 1/3 and K=14, increasing from 30 to 960 samples changed the hard-cutoff width from 0.04516 to 0.02970 turns. The 2K+2 minimum represents the retained frequencies but can give coarse linear interpolation. At or beyond 64(K+1) the status is `single_grid`. This threshold controls when to offer a second estimate. Neither grid supplies a guaranteed crossing error. Run `python review_checks.py` to reproduce both review examples.
+
 ## Measurement
 
 The unit pulse occupies phases from zero to its duty fraction. Both methods use the same analytic complex coefficients, obtained by integrating the pulse against exp(−2πikx). Its DC term is d. For k>0 the coefficient is d·sinc(kd)·exp(−iπkd), where sinc(t)=sin(πt)/(πt). The ordinary sum retains harmonics 1 through K. The Fejér mean of the K+1 partial sums S₀ through S_K gives each of those modes weight 1−k/(K+1). Because its convolution kernel is nonnegative and integrates to one under normalized measure, this average stays between the original waveform’s bounds in exact arithmetic.
@@ -32,7 +34,7 @@ Excursion measures departure from **either** plateau, max(0, maximum−1, −min
 
 These examples use 16,384 grid points. Across all conditions, doubling the grid changed sampled excursion by at most 1.21×10⁻⁷ and available width by at most 1.02×10⁻⁶ turns. Both grids agreed on threshold availability. The square wave has an independent peak witness at x=1/[2(K+1)] for odd K. Quadrature of the closed-form spatial derivative and direct Fourier synthesis agreed within 5.4×10⁻¹². The smooth sine of frequency 3 retained its amplitude under the ordinary sum and lost 3/(K+1) under averaging. Both preserved the constant control.
 
-**Finite study conclusion.** All prespecified hypothesis checks pass on the three pulse widths, four cutoffs, two grids and controls. The shape of a single narrow pulse can be lost before ringing appears, so the excursion metric alone cannot measure fidelity. Width interpolation and finite-grid extrema have discretization error. These deterministic synthetic shapes leave noise, measured coefficients and arbitrary waveforms outside the study’s scope.
+**Finite study conclusion.** All prespecified hypothesis checks pass on the three pulse widths, four cutoffs, two grids and controls. The averaged narrow pulse loses its upper threshold even with zero excursion. In-range ripples also escape the excursion metric. At duty 1/3 and harmonic 31, three successive exterior phases gave Fejér values 0.046234, 0.046269 and 0.046086. The middle value exceeds both neighbors. [Ripple measurements](evidence/v2-checks.json) Width interpolation and finite-grid extrema have discretization error. These deterministic synthetic shapes leave noise, measured coefficients and arbitrary waveforms outside the study’s scope.
 
 ## Evidence and provenance
 

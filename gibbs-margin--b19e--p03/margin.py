@@ -6,7 +6,7 @@ from fractions import Fraction
 import json
 from pathlib import Path
 
-from gibbs import METHODS, analyze, independent_peak, smooth_controls
+from gibbs import METHODS, analyze, compare_with_resolution, independent_peak, smooth_controls
 
 
 DUTIES = (0.5, 1 / 3, 1 / 32)
@@ -91,7 +91,7 @@ def main():
     duty = float(args.duty)
     if not 0 < duty < 1:
         parser.error("duty is too close to 0 or 1 to represent")
-    print(json.dumps([analyze(duty, args.budget, args.points, m) for m in METHODS], indent=2))
+    print(json.dumps([compare_with_resolution(duty, args.budget, args.points, m) for m in METHODS], indent=2))
     return 0
 
 

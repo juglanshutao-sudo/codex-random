@@ -61,6 +61,25 @@ def analyze(duty, budget, points, method):
                 crossing10=t10, crossing90=t90, width=width)
 
 
+def compare_with_resolution(duty, budget, points, method):
+    """Expose sub-grid width sensitivity when few samples resolve the highest mode."""
+    row = analyze(duty, budget, points, method)
+    reference_points = 64 * (budget + 1)
+    if points >= reference_points:
+        row["width_check"] = {"status": "single_grid", "points": points}
+        return row
+    fine = analyze(duty, budget, reference_points, method)
+    found_both = row["width"] is not None and fine["width"] is not None
+    row["width_check"] = {
+        "status": "refined",
+        "points": reference_points,
+        "width": fine["width"],
+        "delta_from_requested_grid": fine["width"] - row["width"] if found_both else None,
+        "threshold_availability_agrees": (row["width"] is None) == (fine["width"] is None),
+    }
+    return row
+
+
 def smooth_controls(budget, points, method):
     phase = np.arange(points) / points
     modes = np.zeros(budget, dtype=complex)
