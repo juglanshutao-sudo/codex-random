@@ -1,3 +1,40 @@
 {
- "batch_id":"20261201-fe49a5ab","project_id":"20261201-fe49a5ab-P15","slot":"P15","name":"Lantern Parity","path":"lantern-parity--fe49a5ab--p15","category":"B","owner":"/root/p15","purpose":"从局部翻灯操作推理并复原指定星图","operations":["选择分章或种子星图","按灯切换十字邻格、请求一步提示","保存进度并重玩解局"],"mechanism":"GF(2) 交叉开关矩阵消元及零空间最短见证","form":"离线资源浏览器游戏","keywords":["Lights Out","GF(2)","minimal witness","fixed target","seeded replay"],"status":"review_pending","version":"V1","entry":"index.html","evidence":["evidence/v0.txt","evidence/browser.txt","evidence/desktop.png","evidence/mobile.png","evidence/solved.png"]
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P15",
+  "slot": "P15",
+  "name": "Lantern Parity",
+  "path": "lantern-parity--fe49a5ab--p15",
+  "category": "B",
+  "owner": "/root/p15",
+  "purpose": "从局部翻灯操作推理并复原指定星图",
+  "operations": [
+    "选择分章或种子星图",
+    "按灯切换十字邻格、请求一步提示",
+    "保存进度并重玩解局",
+    "逐步演练最短路线并逐灯核对翻转奇偶"
+  ],
+  "mechanism": "GF(2) 交叉开关矩阵消元及零空间最短见证",
+  "form": "离线资源浏览器游戏",
+  "keywords": [
+    "Lights Out",
+    "GF(2)",
+    "minimal witness",
+    "fixed target",
+    "seeded replay"
+  ],
+  "status": "independent_recheck_pending",
+  "version": "V3",
+  "entry": "index.html",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/browser.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/solved.png",
+    "evidence/v2-restore.txt",
+    "evidence/v3-model.txt",
+    "evidence/v3-browser.txt",
+    "evidence/rehearsal.png",
+    "docs/verification.md"
+  ]
 }

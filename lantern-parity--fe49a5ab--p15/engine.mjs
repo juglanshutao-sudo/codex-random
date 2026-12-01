@@ -20,7 +20,7 @@ export function apply(columns,presses) {
 }
 // Reduce the augmented matrix over GF(2). Enumerate its small null space
 // to choose a shortest witness, breaking ties by the numeric press mask.
-export function solution(columns,delta) {
+export function analyze(columns,delta) {
   const m=columns.length;
   const rows=columns.map((_,r)=>columns.reduce((row,c,i)=>row|(bit(c,r)<<i),bit(delta,r)<<m));
   const pivots=[], free=[];
@@ -42,7 +42,10 @@ export function solution(columns,delta) {
     });
     if(best===null || weight(mask)<weight(best) || (weight(mask)===weight(best)&&mask<best)) best=mask;
   }
-  return best;
+  return {mask:best, variations:2**free.length};
+}
+export function solution(columns,delta) {
+  return analyze(columns,delta)?.mask??null;
 }
 const packed=indices=>indices.reduce((v,i)=>v|(1<<i),0);
 const chapters=[

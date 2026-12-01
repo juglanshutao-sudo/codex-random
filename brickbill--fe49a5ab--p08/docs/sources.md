@@ -12,3 +12,5 @@
 6801-1.mpd 于 2026-12-01 从 OMR 下载，2338 字节，SHA-256 为 `17c53720d804a10b7ca3e6c34acf1b1a975a154367aeb8c4db5c3f48d130b986`。作者 Willy Tschager [Holly-Wood]，保留原始字节及 CC BY 2.0 声明。[许可证说明](../examples/CAreadme.txt) · [LDraw 旧版贡献协议中 OMR 的适用条款](https://library.ldraw.org/documentation/licenses-and-legal/ldraworg-contributor-agreement)
 
 双支架 MPD、目录、库存表、源码及测试在本项目中独立编写。开发使用 Python 标准库、命令行、LDraw 官方资料及网页检索。未收集用户访谈，也未核实这些号码在具体商店的挂牌情况。
+
+V3 另于 2026-12-01 从 OMR 下载 [10030-1.mpd](https://library.ldraw.org/library/omr/10030-1.mpd)。Roland Dahl 的原件含 194937 字节，SHA-256 为 `64b86baafbc4b5b1c1026017f354eaf4107fd255e07010c46f3921a05ddbdd19`。保留原始文件、作者与 CC BY 2.0 声明。示例用 163 个外部 DAT 名称构成的目录复查用量；此目录不校验实际库版本。另一种逐实例枚举的实现单独读取该 MPD，验证完整 CSV 的每一行。

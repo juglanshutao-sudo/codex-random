@@ -1,6 +1,6 @@
 """Audit a self-contained LDraw model against a physical-part catalogue."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass, field
 import io
@@ -123,43 +123,110 @@ def location(path):
     return " > ".join(f"{model}:{line}" for model,line in path)
 
 
-def inspect(blocks, catalog, root, root_color, watch=None):
+def ordered_graph(blocks, catalog, root):
+    """Resolve each reachable FILE once and order parents before their children."""
     if root not in blocks:
         raise BillError(f"unknown root model: {root}")
-    if root.endswith(".dat") and blocks[root].kind != "model":
+    if resolve(root, blocks, catalog) != "assembly":
         raise BillError("root must be an assembly model")
-    counts, assemblies, paths = Counter(), Counter(), []
-    stack = [(root, root_color, (), frozenset({root}))]
-    visited = 0
-    while stack:
-        name, color, path, ancestors = stack.pop()
+
+    graph = {}
+    finished = []
+    active = set()
+    path = []
+    stack = []
+
+    def enter(name):
         block = blocks[name]
         if block.issues:
             raise BillError(f"{location(path) or name}: {block.issues[0]}")
-        children = []
-        for number, local, child in block.references:
-            visited += 1
-            if visited > 250000:
-                raise BillError("expanded reference limit (250000) reached")
-            actual = color if local == "16" else local
-            here = path + ((name, number),)
-            try:
-                kind = resolve(child, blocks, catalog)
-                if kind == "part":
+        active.add(name)
+        graph[name] = []
+        stack.append((name, iter(block.references)))
+
+    enter(root)
+    while stack:
+        name, refs = stack[-1]
+        ref = next(refs, None)
+        if ref is None:
+            active.remove(name)
+            finished.append(name)
+            stack.pop()
+            if stack:
+                path.pop()
+            continue
+        line, local, child = ref
+        try:
+            assembly = resolve(child, blocks, catalog) == "assembly"
+            if assembly and child in active:
+                raise BillError(f"recursive submodel: {child}")
+        except BillError as exc:
+            raise BillError(f"{location([*path, (name, line)])}: {exc}") from exc
+        graph[name].append((line, local, child, assembly))
+        if assembly and child not in graph:
+            path.append((name, line))
+            enter(child)
+    return graph, list(reversed(finished))
+
+
+def weighted_counts(graph, order, root, root_color):
+    """Accumulate instance multiplicities by FILE and incoming physical color."""
+    weights = defaultdict(Counter)
+    weights[root][root_color] = 1
+    counts, assemblies = Counter(), Counter()
+    uncolored_parent = {}
+    for name in order:
+        for color, instances in weights[name].items():
+            if name != root:
+                assemblies[name, color] = instances
+            for line, local, child, assembly in graph[name]:
+                actual = color if local == "16" else local
+                if assembly:
+                    weights[child][actual] += instances
                     if actual is None:
-                        raise BillError("inherited color unresolved; set --root-color")
-                    counts[child, actual] += 1
-                    if watch == child:
-                        paths.append({"part": child, "color": actual, "path": here})
+                        uncolored_parent.setdefault(child, (name, line))
+                elif actual is not None:
+                    counts[child, actual] += instances
                 else:
-                    if child in ancestors:
-                        raise BillError(f"recursive submodel: {child}")
-                    assemblies[child, actual] += 1
-                    children.append((child, actual, here, ancestors | {child}))
-            except BillError as exc:
-                raise BillError(f"{location(here)}: {exc}") from exc
-        stack.extend(reversed(children))
-    return counts, assemblies, paths
+                    path = [(name, line)]
+                    cursor = name
+                    while cursor != root:
+                        incoming = uncolored_parent[cursor]
+                        path.append(incoming)
+                        cursor = incoming[0]
+                    raise BillError(f"{location(reversed(path))}: inherited color unresolved; set --root-color")
+    return counts, assemblies
+
+
+def trace_paths(graph, order, root, root_color, watch, limit):
+    """Expand only branches containing the target; keep at most limit witnesses."""
+    matches = {}
+    for name in reversed(order):
+        direct, branches = [], []
+        for line, local, child, assembly in graph[name]:
+            if assembly and matches[child]:
+                branches.append((line, local, child))
+            elif not assembly and child == watch:
+                direct.append((line, local, None))
+        matches[name] = direct + branches
+    result, path = [], []
+    stack = [(root, root_color, iter(matches[root]))]
+    while stack and len(result) < limit:
+        name, color, refs = stack[-1]
+        ref = next(refs, None)
+        if ref is None:
+            stack.pop()
+            if stack:
+                path.pop()
+            continue
+        line, local, branch = ref
+        actual = color if local == "16" else local
+        if branch is None:
+            result.append({"part": watch, "color": actual, "path": [*path, (name, line)]})
+        else:
+            path.append((name, line))
+            stack.append((branch, actual, iter(matches[branch])))
+    return result
 
 
 def report(counts, assemblies, stock, root, paths, watch):
@@ -173,6 +240,9 @@ def report(counts, assemblies, stock, root, paths, watch):
     result = {"root":root, "total": sum(counts.values()), "parts":parts, "assemblies":models}
     if watch is not None:
         result["occurrences"] = paths
+        all_matches = sum(qty for (part, _), qty in counts.items() if part == watch)
+        if all_matches > len(paths):
+            result["trace"] = {"total_occurrences": all_matches, "shown": len(paths), "truncated": True}
     return result
 
 
@@ -208,11 +278,14 @@ def main(argv=None):
     parser.add_argument("--stock", type=Path, help="optional on-hand CSV: part,color,quantity")
     parser.add_argument("--root", help="start at a named FILE instead of the first")
     parser.add_argument("--root-color", help="physical color for inherited references at root")
-    parser.add_argument("--trace", metavar="PART", help="include all paths to this part in JSON")
+    parser.add_argument("--trace", metavar="PART", help="include paths to this part in JSON")
+    parser.add_argument("--trace-limit", type=int, metavar="N", help="maximum paths to show (default 1000)")
     parser.add_argument("--format", choices=("csv","json"), default="json")
     parser.add_argument("-o","--output", type=Path, help="atomically replace output after a successful audit")
     args = parser.parse_args(argv)
     try:
+        if args.trace_limit is not None and (not args.trace or args.trace_limit < 0):
+            raise BillError("--trace-limit requires --trace and a nonnegative limit")
         if args.trace and args.format != "json":
             raise BillError("--trace requires --format json")
         if args.output and any(p and p.resolve()==args.output.resolve() for p in (args.model,args.stock,args.catalog)):
@@ -233,7 +306,13 @@ def main(argv=None):
         stock = load_stock(args.stock)
         root = key(args.root) if args.root else next(iter(blocks))
         watch = key(args.trace) if args.trace else None
-        counts, models, paths = inspect(blocks, catalog, root, color_id(args.root_color) if args.root_color else None, watch)
+        root_color = color_id(args.root_color) if args.root_color else None
+        graph, order = ordered_graph(blocks, catalog, root)
+        counts, models = weighted_counts(graph, order, root, root_color)
+        paths = []
+        if watch:
+            limit = 1000 if args.trace_limit is None else args.trace_limit
+            paths = trace_paths(graph, order, root, root_color, watch, limit)
         save(encode(report(counts,models,stock,root,paths,watch), args.format), args.output)
     except (ValueError, OSError, csv.Error) as exc:
         parser.exit(2, f"brickbill: {exc}\n")

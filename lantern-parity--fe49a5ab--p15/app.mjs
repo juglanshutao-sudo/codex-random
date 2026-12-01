@@ -1,4 +1,4 @@
-import {apply,bit,board,coord,solution,weight} from './engine.mjs';
+import {analyze,apply,bit,board,coord,solution,weight} from './engine.mjs';
 import {freshGame,freshRun,restore} from './state.mjs';
 
 const $=id=>document.getElementById(id);
@@ -35,6 +35,7 @@ function render(){
   $('skycaption').textContent=b.title;$('size').textContent=b.n+' × '+b.n;
   $('moves').textContent=run.moves;$('match').textContent=same+' / '+b.n*b.n;
   $('reset').disabled=run.moves===0&&hinted<0;
+  $('rehearse').hidden=hinted<0||done;
   $('hint').hidden=done;$('next').hidden=!done;
   $('next').innerHTML=b.id<2?'Next chart <span>→</span>':'Open chart atlas <span>→</span>';
   $('advice').textContent=done?'Chart complete in '+run.moves+' moves. Best on this chart: '+run.best+'.':note||'Compare each lantern with its place on the chart.';
@@ -95,6 +96,54 @@ function atlas(){
   $('seed').value=game.seed;
   $('seeds').onsubmit=e=>{e.preventDefault();if(readExternal())return;const seed=$('seed').valueAsNumber;if(seed!==game.seed){game.seed=seed;game.runs[3]=freshRun();}selectChart(3);};
 }
+// Rehearsal runs on a snapshot. Visiting a frame or inspecting a lamp only
+// changes this dialog; the player's pending moves and best score stay intact.
+$('rehearse').onclick=()=>{
+  if(readExternal()||hinted<0||lights===b.target)return;
+  const report=analyze(b.columns,lights^b.target);
+  const route=b.columns.map((_,i)=>i).filter(i=>bit(report.mask,i));
+  const frames=[lights];
+  for(const press of route)frames.push(frames.at(-1)^b.columns[press]);
+  const ways=report.variations;
+  openDialog('<h2 id="dialog-title">Route rehearsal</h2><p class="rehearsal-intro" id="route-count"></p><div class="rehearsal-stage"><div class="sectionlabel" id="frame-title"></div><div id="trial-grid" role="group" aria-label="Inspect a lantern"></div></div><div class="step-nav"><button id="back-step">Previous</button><span id="frame-count" aria-live="polite"></span><button id="forward-step">Next step</button></div><p class="inspect-label">Select a lantern to trace its changes.</p><p id="parity" role="status"></p><button class="primary" id="exit-trial">Return to puzzle</button>');
+  const length=route.length+(route.length===1?' move':' moves');
+  $('route-count').textContent=ways===1?'One press set solves this position. Walk through its '+length+'.':ways+' different press sets solve this position. This shortest set uses '+length+'.';
+  let frame=0,selected=route[0];
+  const mini=$('trial-grid');mini.style.setProperty('--n',b.n);
+  const tiles=b.columns.map((_,i)=>{
+    const button=document.createElement('button');
+    button.onclick=()=>{selected=i;drawFrame();};
+    mini.append(button);return button;
+  });
+  function drawFrame(){
+    const state=frames[frame],pressed=route[frame-1];
+    $('frame-title').textContent=frame===0?'Starting position':'After pressing '+coord(b.n,pressed);
+    $('frame-count').textContent=frame+' / '+route.length+' moves';
+    $('back-step').disabled=frame===0;$('forward-step').disabled=frame===route.length;
+    tiles.forEach((button,i)=>{
+      const lit=bit(state,i),name=coord(b.n,i);
+      button.className=(lit?'lit ':'')+(selected===i?'inspected':'');
+      button.innerHTML='<b aria-hidden="true">'+(lit?'✦':'○')+'</b><span>'+name+'</span>';
+      button.setAttribute('aria-label',name+', '+(lit?'light':'dark')+', trace changes');
+      button.setAttribute('aria-pressed',String(i===selected));
+    });
+    const hits=route.filter(i=>bit(b.columns[i],selected));
+    const where=coord(b.n,selected),goal=bit(b.target,selected)?'light':'dark';
+    const switches=hits.map(i=>coord(b.n,i)).join(', ');
+    const count=hits.length;
+    let text;
+    if(count===0)text=where+' stays '+goal+' throughout. No switch in this route touches it.';
+    else{
+      const parity=count%2?'odd':'even';
+      text=switches+(count===1?' flips ':' flip ')+where+' '+(count===1?'once':count+' times')+'. An '+parity+' count '+(count%2?'reverses':'preserves')+' its starting state, so it ends '+goal+'.';
+    }
+    $('parity').textContent=text;
+  }
+  $('back-step').onclick=()=>{if(frame>0)frame--;drawFrame();};
+  $('forward-step').onclick=()=>{if(frame<route.length)frame++;drawFrame();};
+  $('exit-trial').onclick=()=>{dialog.close();$('grid').children[hinted].focus();};
+  drawFrame();
+};
 $('atlas').onclick=atlas;
 $('next').onclick=()=>{if(readExternal())return;if(game.id<2)selectChart(game.id+1);else atlas();};
 render();
