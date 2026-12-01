@@ -27,8 +27,9 @@
 - [四闸旱季](../../sluice-season--33bd978d--p09/) · 开发中。有延迟的离散渠道网络、预告需求、溢流与短缺、重玩
 - [暗流墩牌 · Undertow Tricks](../../undertow-tricks--a9f31e--p15/) · 已登记。两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演
 
-## 实用独立软件（32）
+## 实用独立软件（34）
 
+- [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 独立审查中。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav)
 - [分块索引图 · Block Atlas](../../block-atlas--d87c50--p06/) · 独立评审中。重建 BGZF 压缩成员的字节位置索引，校验并跨块提取指定字节。 [体验](../../block-atlas--d87c50--p06/fixtures/three.bgz)
 - [录音场次切片](../../bwf-slice--33bd978d--p15/) · 已登记，待开发波次。RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移
 - [Calendar Fold](../../calendar-fold--a93e6c--p06/) · 独立评审中。用时区规则进行双向映射、区间扫描和确定实例导出 [体验](../../calendar-fold--a93e6c--p06/evidence/stages.md)
@@ -56,6 +57,7 @@
 - [Score Tie · 瑞士制同分复核](../../score-tie--a9f31e--p08/) · 审查中。根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献
 - [Sieve Passport](../../sieve-passport--a93e6c--p07/) · V1 已验证，待独立评审。累计通过率及对数粒径内插，量程外分位删失
 - [同期录音 · Splicemark](../../splicemark-bwf--c1d9afb7--p06/) · 独立审查中。解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道 [体验](../../splicemark-bwf--c1d9afb7--p06/demo/overlap/audition.wav)
+- [晶体环表 · star-section-ledger](../../star-section-ledger--fen--p05/) · 独立审查中。STAR 分词区分引用、分号文本和缺失符号，按 loop_ 列重建单元格来源 [体验](../../star-section-ledger--fen--p05/samples/survey.cif)
 - [暗房试条账](../../stopstrip-ledger--2791--p05/) · 独立审查中。几何挡位量化到秒表刻度，以真实遮盖序列积分纸区剂量 [体验](../../stopstrip-ledger--2791--p05/examples/thirds.svg)
 - [翻译记忆检索 · TM Concord](../../tm-concord--a9f31e--p06/) · 审查中。TMX 混合内容的源目标配对与语言方向、精确词短语/模糊检索、来源定位
 - [打印盘坐标核对](../../tray-survey--33bd978d--p08/) · 已登记，待开发波次。复合对象与仿射坐标逐层合成，按文件单位换算，计算精确实例空间极值与见证顶点
@@ -81,7 +83,7 @@
 - [书架邻居 · Shelf Neighbor](../../shelf-neighbor--a9f31e--p11/) · 已登记。物品共现的收缩余弦邻居模型与贡献账目、冷启动回退、时间切分
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · registered。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练
 
-## 工程与科研（33）
+## 工程与科研（36）
 
 - [短弧量规 · Arc Calipers](../../arc-calipers--d87c50--p03/) · 独立评审中。从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。 [体验](../../arc-calipers--d87c50--p03/evidence/summary.csv)
 - [预约回填实验 · Backfill Lane](../../backfill-lane--a9f31e--p03/) · 审查中。多处理槽的 EASY backfill 对照严格 FIFO，按请求宽度和时长进行离散事件预约仿真
@@ -115,12 +117,16 @@
 - [Spoke Fork](../../spoke-fork--a83f6b--p04/) · V1 独立审查中。利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例 [体验](../../spoke-fork--a83f6b--p04/results/noise-errors.png)
 - [饱和之后 · Steady Slew](../../steady-slew--c1d9afb7--p03/) · 独立审查中。含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略 [体验](../../steady-slew--c1d9afb7--p03/evidence/recovery.png)
 - [库容的代价](../../storage-foresight--2791--p02/) · 独立审查中。有限水量格点的预知上界与预测、因果储备策略同目标比较 [体验](../../storage-foresight--2791--p02/evidence/tradeoffs.png)
+- [日晷时差 · sun-dial-drift](../../sun-dial-drift--fen--p01/) · 独立审查中。简谐均时差公式与椭圆轨道及黄赤交角的参考计算逐日对照 [体验](../../sun-dial-drift--fen--p01/evidence/v0.txt)
 - [软判格路](../../trellis-margin--4326--p04/) · 独立审查中。同一卷积编码噪声帧软硬 Viterbi 与小块最大似然核对 [体验](../../trellis-margin--4326--p04/README.md)
+- [初碰分布 · urn-collision](../../urn-collision--fen--p04/) · 独立审查中。泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较 [体验](../../urn-collision--fen--p04/evidence/summary.csv)
+- [候间长度 · waiting-room-length](../../waiting-room-length--fen--p02/) · 独立审查中。普通与长度偏倚间隔抽样对照解析剩余寿命 [体验](../../waiting-room-length--fen--p02/evidence/results.json)
 
-## 基础系统（15）
+## 基础系统（16）
 
 - [后缀书架](../../bwt-shelf--8fd9--p14/) · registered。BWT、秩检查点与抽样后缀恢复
 - [Clause Court](../../clause-court--a83f6b--p13/) · 已登记。分支传播解 SAT，并以删除检验构成子集极小矛盾核及逐条移除的可满足见证
+- [差值溪流 · delta-rill](../../delta-rill--fen--p03/) · 独立审查中。按块 Rice 商余数编码与逐差值 LEB128 对照 [体验](../../delta-rill--fen--p03/evidence/summary.csv)
 - [编辑走廊 · Edit Corridor](../../edit-corridor--c1d9afb7--p04/) · 独立审查中。对角带动态规划同完整滚动数组 DP 与小规模独立真值比较 [体验](../../edit-corridor--c1d9afb7--p04/evidence/demo.json)
 - [表计字节账](../../gauge-pack--33bd978d--p04/) · 研发与独立审查通过。有符号残差 ZigZag/ULEB128、选择符和尾块逐字节核算 [体验](../../gauge-pack--33bd978d--p04/evidence/selector-costs.png) [审查](../../gauge-pack--33bd978d--p04/reviews/README.md)
 - [毛刺时序台 · Hazard Relay](../../hazard-relay--a9f31e--p14/) · 已登记。事件堆、同步事件分批、惯性延迟与传输延迟比较

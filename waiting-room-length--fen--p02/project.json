@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P02",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "title": "候间长度 · waiting-room-length",
+  "category": "F",
+  "directory": "waiting-room-length--fen--p02",
+  "purpose": "排队论研究者",
+  "core_mechanism": "普通与长度偏倚间隔抽样对照解析剩余寿命",
+  "inputs_outputs": "离散到达间隔与观测时刻 → 等待分布与偏差",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "1a61dcb",
+  "run": "python3 experiment.py --out results",
+  "demo": "evidence/results.json",
+  "exploratory": true
+}

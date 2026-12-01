@@ -9,6 +9,20 @@
     "path": "afterimage-darkroom"
   },
   {
+    "title": "音色循环账 · aiff-loopledger",
+    "summary": "按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "aiff-loopledger--fen--p06/project.json",
+    "source_sha256": "dfb4e2494f2ce7bcce1e20f2311a8b2f15056aa92b4b8fbeaa6c2cf9a755c244",
+    "project_id": "20261201-fen-781d-P06",
+    "version": "V1",
+    "demo": "samples/release.wav",
+    "run": "python3 loopledger.py inspect samples/bell.aiff",
+    "batch_id": "20261201-fen-781d",
+    "path": "aiff-loopledger--fen--p06"
+  },
+  {
     "title": "弯心 · 雁岭能量赛",
     "summary": "两辆车走完全相同的 1.662 公里。你负责决定八个区段怎样用电：弯前开强推，可能很快又要踩刹车；把电留给出口直道，也许更划算。冲线时电池里必须还有 **400 kJ**，圈时才能计入合格成绩。",
     "category": "历史",
@@ -334,6 +348,20 @@
     "version": "登记",
     "batch_id": "20261201-a93e6c",
     "path": "deadline-glass--a93e6c--p14"
+  },
+  {
+    "title": "差值溪流 · delta-rill",
+    "summary": "按块 Rice 商余数编码与逐差值 LEB128 对照",
+    "category": "G",
+    "status": "独立审查中",
+    "source": "delta-rill--fen--p03/project.json",
+    "source_sha256": "1846d186b9603e3ce1de307d37df073757b3cedd1faa0c16a6cacd23b3ed67b3",
+    "project_id": "20261201-fen-781d-P03",
+    "version": "V1",
+    "demo": "evidence/summary.csv",
+    "run": "python3 experiment.py --out results",
+    "batch_id": "20261201-fen-781d",
+    "path": "delta-rill--fen--p03"
   },
   {
     "title": "分水岭图志 · Divide Atlas",
@@ -1718,6 +1746,20 @@
     "path": "sprite-quilt--a93e6c--p11"
   },
   {
+    "title": "晶体环表 · star-section-ledger",
+    "summary": "STAR 分词区分引用、分号文本和缺失符号，按 loop_ 列重建单元格来源",
+    "category": "C",
+    "status": "独立审查中",
+    "source": "star-section-ledger--fen--p05/project.json",
+    "source_sha256": "ddc1fcaabbb6482d054038904832614e41c622932d5c55d0b17f756f4b45a8a0",
+    "project_id": "20261201-fen-781d-P05",
+    "version": "V1",
+    "demo": "samples/survey.cif",
+    "run": "python3 star_ledger.py samples/NA.cif",
+    "batch_id": "20261201-fen-781d",
+    "path": "star-section-ledger--fen--p05"
+  },
+  {
     "title": "饱和之后 · Steady Slew",
     "summary": "含传输延迟和执行器饱和的一阶模型中三种 PI 积分策略",
     "category": "F",
@@ -1783,6 +1825,20 @@
     "version": "登记",
     "batch_id": "20261202-a9f31e",
     "path": "stripe-salvage--a9f31e--p13"
+  },
+  {
+    "title": "日晷时差 · sun-dial-drift",
+    "summary": "简谐均时差公式与椭圆轨道及黄赤交角的参考计算逐日对照",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "sun-dial-drift--fen--p01/project.json",
+    "source_sha256": "fb547067b54ca1e3b15dfbd6e68fd2cba745f5841f6392d5a5ff2c0796aa53d5",
+    "project_id": "20261201-fen-781d-P01",
+    "version": "V1",
+    "demo": "evidence/v0.txt",
+    "run": "python3 sundial.py study --out results",
+    "batch_id": "20261201-fen-781d",
+    "path": "sun-dial-drift--fen--p01"
   },
   {
     "title": "暮航 · 追着日落飞",
@@ -1973,6 +2029,20 @@
     "path": "unit-forge--a93e6c--p13"
   },
   {
+    "title": "初碰分布 · urn-collision",
+    "summary": "泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "urn-collision--fen--p04/project.json",
+    "source_sha256": "1f58c5c4276aa009a506af83fc147180d48c1e1458b75aec1c7ad2775a2f85b0",
+    "project_id": "20261201-fen-781d-P04",
+    "version": "V1",
+    "demo": "evidence/summary.csv",
+    "run": "python3 collision.py case --weights 5,2,2 --draws 4 --fractions",
+    "batch_id": "20261201-fen-781d",
+    "path": "urn-collision--fen--p04"
+  },
+  {
     "title": "Variant Folio · 见证读本与校勘表",
     "summary": "解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本",
     "category": "C",
@@ -1997,6 +2067,20 @@
     "version": "登记",
     "batch_id": "20261201-a93e6c",
     "path": "vein-garden--a93e6c--p10"
+  },
+  {
+    "title": "候间长度 · waiting-room-length",
+    "summary": "普通与长度偏倚间隔抽样对照解析剩余寿命",
+    "category": "F",
+    "status": "独立审查中",
+    "source": "waiting-room-length--fen--p02/project.json",
+    "source_sha256": "9ff7cdbe13f70e3a785021d1e5dbe0649b7096a455ec1a6da8a66ac9ac58b991",
+    "project_id": "20261201-fen-781d-P02",
+    "version": "V1",
+    "demo": "evidence/results.json",
+    "run": "python3 experiment.py --out results",
+    "batch_id": "20261201-fen-781d",
+    "path": "waiting-room-length--fen--p02"
   },
   {
     "title": "迟到事件工坊",

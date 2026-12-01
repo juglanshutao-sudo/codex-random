@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-fen-781d-P05",
+  "batch_id": "20261201-fen-781d",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "title": "晶体环表 · star-section-ledger",
+  "category": "C",
+  "directory": "star-section-ledger--fen--p05",
+  "purpose": "科学数据整理人员",
+  "core_mechanism": "STAR 分词区分引用、分号文本和缺失符号，按 loop_ 列重建单元格来源",
+  "inputs_outputs": "CIF1 文件 → 带行号的表与病态诊断",
+  "status": "独立审查中",
+  "version": "V1",
+  "reviewed_candidate": "f18e839",
+  "run": "python3 star_ledger.py samples/NA.cif",
+  "demo": "samples/survey.cif",
+  "exploratory": false
+}
