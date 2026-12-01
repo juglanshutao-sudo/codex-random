@@ -23,11 +23,11 @@ def number(text, label, signed=True):
     return n.quantize(D("0.000000000001")) + 0
 
 
-def fmt(n):
-    """Human-readable decimal with twelve fractional places at most."""
+def fmt(n, places=12):
+    """Use extra decimal places when different exposure solutions would coincide."""
     with localcontext() as ctx:
         ctx.prec = 60
-        return format(n.quantize(D("0.000000000001")).normalize() + 0, "f")
+        return format(n.quantize(D(1).scaleb(-places)).normalize() + 0, "f")
 
 
 @dataclass(frozen=True)
@@ -36,30 +36,51 @@ class Point:
     x: Decimal
     raw: Decimal
     y: Decimal
+    wedge_density: Decimal | None = None
 
 
-def read_strip(csv_text, base):
-    rows = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff"), newline=""), strict=True)
-    fields = ["step", "logH", "density"]
-    if sorted(rows.fieldnames or []) != sorted(fields):
-        raise InputError("CSV 表头应为 step,logH,density")
-    series = []
-    labels = set()
-    exposures = set()
-    for row in rows:
-        line = rows.line_num
+def keyed_rows(text, fields, name):
+    reader = csv.DictReader(io.StringIO(text.removeprefix("\ufeff"), newline=""), strict=True)
+    if sorted(reader.fieldnames or []) != sorted(fields):
+        raise InputError(f"{name} 表头应为 {','.join(fields)}")
+    seen = set()
+    for row in reader:
+        label = f"{name} 第 {reader.line_num} 行"
         if None in row or None in row.values():
-            raise InputError(f"第 {line} 行的列数不匹配")
+            raise InputError(f"{label}的列数不匹配")
         step = row["step"].strip()
-        if not step or step in labels or any(ord(c) < 32 for c in step):
-            raise InputError(f"第 {line} 行的阶梯名为空、重复或含控制字符")
-        x = number(row["logH"], f"第 {line} 行 logH")
-        raw = number(row["density"], f"第 {line} 行 density", signed=False)
+        if not step or step in seen or any(ord(c) < 32 for c in step):
+            raise InputError(f"{label}的阶梯名为空、重复或含控制字符")
+        seen.add(step)
+        yield label, step, row
+
+
+def read_strip(csv_text, base, calibration=None):
+    fields = ["step", "logH", "density"]
+    wedge = {}
+    if calibration is not None:
+        fields = ["step", "density"]
+        incident = number(calibration["incident_logH"], "无遮挡曝光 logH")
+        for label, step, row in keyed_rows(calibration["csv"], ["step", "wedge_density"], "楔校准表"):
+            wedge[step] = number(row["wedge_density"], f"{label} wedge_density", signed=False)
+    series = []
+    exposures = set()
+    for line, step, row in keyed_rows(csv_text, fields, "试片表"):
+        dw = None
+        if calibration is None:
+            x = number(row["logH"], f"{line} logH")
+        else:
+            if step not in wedge:
+                raise InputError(f"{line}的阶梯 {step} 缺少对应校准读数")
+            dw = wedge.pop(step)
+            x = incident - dw
+        raw = number(row["density"], f"{line} density", signed=False)
         if x in exposures:
-            raise InputError(f"第 {line} 行 logH 重复，请先核对重复测量")
-        series.append(Point(step, x, raw, raw - base))
-        labels.add(step)
+            raise InputError(f"{line} logH 重复，请先核对重复测量")
+        series.append(Point(step, x, raw, raw - base, dw))
         exposures.add(x)
+    if wedge:
+        raise InputError("楔校准表有未配对阶梯：" + "、".join(sorted(wedge)))
     if len(series) < 2:
         raise InputError("至少需要两个曝光阶梯")
     return sorted(series, key=lambda p: p.x)
@@ -86,8 +107,19 @@ def intersections(points, target):
     return spans
 
 
-def inverse(points, target):
-    spans = intersections(points, target)
+def exposure_places(points, crossings):
+    # Keep distinct measured positions and distinct inverse endpoints distinguishable.
+    positions = {p.x for p in points}
+    for spans in crossings.values():
+        for left, right in spans:
+            positions.update((left, right))
+    places = 12
+    while len({fmt(x, places) for x in positions}) != len(positions):
+        places += 1
+    return places
+
+
+def inverse(target, spans, places):
     if not spans:
         status = "out_of_range"
     elif len(spans) > 1:
@@ -97,14 +129,12 @@ def inverse(points, target):
     else:
         status = "unique"
     return {"density": fmt(target), "status": status,
-            "logH_ranges": [[fmt(l), fmt(r)] for l, r in spans]}
+            "logH_ranges": [[fmt(l, places), fmt(r, places)] for l, r in spans]}
 
 
-def gradient(points, lo, hi):
-    if lo >= hi:
-        raise InputError("梯度的两个净密度端点须严格递增")
-    left, right = intersections(points, lo), intersections(points, hi)
-    record = {"low": inverse(points, lo), "high": inverse(points, hi)}
+def gradient(points, lo, hi, crossings, places):
+    left, right = crossings[lo], crossings[hi]
+    record = {"low": inverse(lo, left, places), "high": inverse(hi, right, places)}
     if record["low"]["status"] != "unique" or record["high"]["status"] != "unique":
         return dict(record, status="unresolved_endpoints", value=None)
     x0, x1 = left[0][0], right[0][0]
@@ -114,11 +144,17 @@ def gradient(points, lo, hi):
     return dict(record, status="ok", value=fmt((hi - lo) / (x1 - x0)))
 
 
-def analyze(csv_text, base_text, targets, limits):
+def analyze(csv_text, base_text, targets, limits, calibration=None, *, legacy=False):
     with localcontext() as ctx:
         ctx.prec = 60
         base = number(base_text, "底灰", signed=False)
-        points = read_strip(csv_text, base)
+        points = read_strip(csv_text, base, calibration)
+        targets = [number(t, "目标净密度") for t in targets]
+        low, high = (number(t, "梯度净密度") for t in limits)
+        if low >= high:
+            raise InputError("梯度的两个净密度端点须严格递增")
+        crossings = {d: intersections(points, d) for d in dict.fromkeys([*targets, low, high])}
+        places = 12 if legacy else exposure_places(points, crossings)
         diagnostics = []
         for p in points:
             if p.y < 0:
@@ -127,11 +163,16 @@ def analyze(csv_text, base_text, targets, limits):
             if b.y <= a.y:
                 diagnostics.append({"code": "reversal" if b.y < a.y else "plateau",
                                     "steps": [a.step, b.step]})
+        curve = []
+        for p in points:
+            record = {"step": p.step, "logH": fmt(p.x), "raw": fmt(p.raw), "net": fmt(p.y)}
+            if p.wedge_density is not None:
+                record["wedge_density"] = fmt(p.wedge_density)
+            curve.append(record)
         return {
             "base": fmt(base),
-            "curve": [{"step": p.step, "logH": fmt(p.x), "raw": fmt(p.raw),
-                       "net": fmt(p.y)} for p in points],
-            "targets": [inverse(points, number(t, "目标净密度")) for t in targets],
-            "gradient": gradient(points, *(number(t, "梯度净密度") for t in limits)),
+            "curve": curve,
+            "targets": [inverse(t, crossings[t], places) for t in targets],
+            "gradient": gradient(points, low, high, crossings, places),
             "diagnostics": diagnostics,
         }

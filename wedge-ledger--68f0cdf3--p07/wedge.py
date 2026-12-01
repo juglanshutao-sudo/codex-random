@@ -11,7 +11,8 @@ from tempfile import NamedTemporaryFile
 from core import InputError, analyze
 from render import report, summary, svg
 
-SCHEMA = "wedge-ledger/1"
+SCHEMA = "wedge-ledger/2"
+PREVIOUS_SCHEMA = "wedge-ledger/1"
 SCALES = {"relative": "相对 logH", "lux-seconds": "以 1 lx·s 为基准的 logH"}
 
 
@@ -19,7 +20,7 @@ def checksum(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def evaluate(source, settings):
+def evaluate(source, settings, *, legacy=False):
     for key in ("name", "base_source", "base", "scale"):
         val = settings.get(key)
         if not isinstance(val, str) or not val.strip() or any(ord(c) < 32 for c in val):
@@ -32,12 +33,20 @@ def evaluate(source, settings):
             raise InputError(f"设置 {key} 需要非空数值列表")
     if len(settings["gradient"]) != 2:
         raise InputError("需要两个梯度端点")
-    return analyze(source, settings["base"], settings["targets"], settings["gradient"])
+    calibration = settings.get("calibration")
+    if "calibration" in settings:
+        if (not isinstance(calibration, dict)
+                or not isinstance(calibration.get("csv"), str)
+                or not isinstance(calibration.get("incident_logH"), str)):
+            raise InputError("账本缺少楔校准表或无遮挡曝光")
+        if checksum(calibration["csv"]) != calibration.get("sha256"):
+            raise InputError("楔校准表校验失败")
+    return analyze(source, settings["base"], settings["targets"], settings["gradient"], calibration, legacy=legacy)
 
 
-def bundle(source, settings):
-    return {"schema": SCHEMA, "settings": settings, "csv": source, "sha256": checksum(source),
-            "result": evaluate(source, settings)}
+def bundle(source, settings, schema=SCHEMA):
+    return {"schema": schema, "settings": settings, "csv": source, "sha256": checksum(source),
+            "result": evaluate(source, settings, legacy=(schema == PREVIOUS_SCHEMA))}
 
 
 def export(folder, session):
@@ -66,15 +75,17 @@ def export(folder, session):
 
 def reopen(path):
     session = json.loads(path.read_bytes().decode("utf-8"))
-    if not isinstance(session, dict) or session.get("schema") != SCHEMA:
+    if not isinstance(session, dict) or session.get("schema") not in (SCHEMA, PREVIOUS_SCHEMA):
         raise InputError("无法识别账本版本")
     if not isinstance(session.get("csv"), str) or not isinstance(session.get("settings"), dict):
         raise InputError("账本缺少原始读数或设置")
     if checksum(session["csv"]) != session.get("sha256"):
         raise InputError("CSV 校验失败")
-    expected = bundle(session["csv"], session["settings"])
+    expected = bundle(session["csv"], session["settings"], session["schema"])
     if expected["result"] != session.get("result"):
         raise InputError("保存结果和重算结果不一致")
+    if session["schema"] == PREVIOUS_SCHEMA:
+        return bundle(session["csv"], session["settings"])
     return expected
 
 
@@ -85,6 +96,8 @@ def main(argv=None):
     run.add_argument("csv", type=Path)
     run.add_argument("--name", default="感光楔试片")
     run.add_argument("--scale", choices=SCALES, required=True)
+    run.add_argument("--wedge", type=Path, help="按阶梯名配对的楔校准 CSV，列为 step,wedge_density")
+    run.add_argument("--incident-logh", help="未覆盖楔片时的入射 logH，须与 --wedge 一起使用")
     run.add_argument("--base", required=True, help="片基加灰雾密度")
     run.add_argument("--base-source", required=True, help="填写测量部位或估计方法")
     run.add_argument("--target", nargs="+", required=True, help="一个或多个目标净密度")
@@ -99,6 +112,12 @@ def main(argv=None):
             source = args.csv.read_bytes().decode("utf-8")
             cfg = {"name": args.name, "scale": SCALES[args.scale], "base": args.base,
                    "base_source": args.base_source, "targets": args.target, "gradient": args.gradient}
+            if (args.wedge is None) != (args.incident_logh is None):
+                raise InputError("--wedge 与 --incident-logh 必须一起提供")
+            if args.wedge is not None:
+                wedge_csv = args.wedge.read_bytes().decode("utf-8")
+                cfg["calibration"] = {"csv": wedge_csv, "sha256": checksum(wedge_csv),
+                                      "incident_logH": args.incident_logh}
             session = bundle(source, cfg)
         else:
             session = reopen(args.session)

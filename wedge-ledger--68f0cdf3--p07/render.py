@@ -46,10 +46,18 @@ def report(config, result, digest):
         lines.append("- " + ISSUE[issue["code"]] + " · " + " → ".join(map(md, issue["steps"])))
     if not result["diagnostics"]:
         lines.append("各相邻阶梯的净密度严格递增，且均在底灰以上或与其相等。")
-    lines.extend(["", "## 实测明细", "", "| 阶梯 | logH | 读数 D | 净密度 D |",
-                  "|---|---:|---:|---:|"])
+    calibration = config.get("calibration")
+    lines.extend(["", "## 实测明细", ""])
+    if calibration is not None:
+        lines.extend([f"无遮挡入射 logH 为 {md(calibration['incident_logH'])}。各阶 logH 等于此值减去楔密度 Dw。",
+                      "", "| 阶梯 | Dw | logH | 读数 D | 净密度 D |", "|---|---:|---:|---:|---:|"])
+    else:
+        lines.extend(["| 阶梯 | logH | 读数 D | 净密度 D |", "|---|---:|---:|---:|"])
     for p in result["curve"]:
-        lines.append(f"| {md(p['step'])} | {p['logH']} | {p['raw']} | {p['net']} |")
+        wedge_cell = f" {p['wedge_density']} |" if calibration is not None else ""
+        lines.append(f"| {md(p['step'])} |{wedge_cell} {p['logH']} | {p['raw']} | {p['net']} |")
+    if calibration is not None:
+        lines.extend(["", f"楔校准表 SHA-256 为 `{calibration['sha256']}`。"])
     lines.extend(["", f"输入 CSV 的 SHA-256 为 `{digest}`。", ""])
     return "\n".join(lines)
 
