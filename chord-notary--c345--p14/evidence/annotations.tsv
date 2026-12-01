@@ -1,0 +1,8 @@
+格	起拍	止拍	局部	序列	当前	路径边缘概率	复核原因	候选(最多3个)	音符编号:MIDI/重叠拍	修改数
+1	0	1	F:maj	F:maj	F:maj	0.787	—	F:maj=0.79 A:min=0.11 D:min=0.06	a:53/1 b:57/1 c:60/1	0
+2	1	2	C:maj	A:min	A:min	0.725	音级稀少、上下文改判	A:min=0.73 C:maj=0.25 F:maj=0.01	c:60/0.75 d:64/1	0
+3	2	3	D:min	D:min	D:min	0.948	—	D:min=0.95 F:maj=0.05 A:min=0.00	e:50/1 f:65/1 g:69/0.5	0
+4	3	4	G:maj	G:maj	G:maj	0.993	—	G:maj=0.99 E:min=0.01 D:min=0.00	h:43/1 i:59/1 j:62/1	0
+5	4	5	N	N	N	1.000	—	N=1.00	静音	0
+6	5	6	D:min	G:maj	B:dim	0.635	候选接近、音级偏离、上下文改判	G:maj=0.63 D:min=0.29 E:min=0.05	k:47/1 l:53/1 m:62/1	1
+7	6	7	C:maj	C:maj	C:maj	0.927	—	C:maj=0.93 E:min=0.03 A:min=0.03	n:48/1 o:55/1 p:64/1	0
