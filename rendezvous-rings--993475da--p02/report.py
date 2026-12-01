@@ -1,4 +1,5 @@
 """Render the deterministic, paired results from trial-level measurements."""
+from fractions import Fraction
 from statistics import mean, median
 
 
@@ -39,6 +40,29 @@ def report(config, rows):
                          f"{expected:.5f} | {' | '.join(movement)} | {survivor:,} |")
         lines.extend(["", "¹ Sum over all seeds and both transitions. Each moved key is counted once "
                       "per transition if both endpoints belong to the surviving membership.", ""])
+        cap = Fraction(config.get("headroom", "3/2"))
+        lines.extend([f"### Capacity envelope · {cap} × mean", "",
+                      "For each base membership, raise key 0's request share from 1/K to 100%. "
+                      "The interval is closed at both ends. The last column summarizes upper endpoints "
+                      "only among feasible seeds. The observations CSV gives exact fractions for all events.", "",
+                      "| Method | Any feasible share | Uniform feasible | Configured share feasible | "
+                      "Maximum share, median [min, max] |", "|---|---:|---:|---:|---:|"])
+        for method, v in methods:
+            base = [r for r in group if (r["method"], r["vnodes"], r["event"]) == (method, v, "base")]
+            intervals = [(Fraction(r["hot_share_min"]), Fraction(r["hot_share_max"]))
+                         for r in base if r["capacity_feasible"]]
+            uniform = sum(lo <= Fraction(1, k) <= hi for lo, hi in intervals)
+            configured = sum(lo <= Fraction(case["hot_share"]) <= hi for lo, hi in intervals)
+            label = f"ring × {v}" if v else method.upper()
+            if intervals:
+                maxima = [100*hi for _, hi in intervals]
+                limit = (f"{float(median(maxima)):.2f}% "
+                         f"[{float(min(maxima)):.2f}%, {float(max(maxima)):.2f}%]")
+            else:
+                limit = "—"
+            lines.append(f"| {label} | {len(intervals)}/{len(base)} | {uniform}/{len(base)} | "
+                         f"{configured}/{len(base)} | {limit} |")
+        lines.append("")
         if 128 in config["virtual_nodes"]:
             bases = {(r["seed"], r["method"]): r for r in group if r["event"] == "base"
                      and (r["method"] == "hrw" or (r["method"] == "ring" and r["vnodes"] == 128))}
