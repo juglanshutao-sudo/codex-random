@@ -8,14 +8,20 @@
   "category": "G",
   "owner": "/root/p15",
   "path": "version-weir--d87c50--p15",
-  "purpose": "Database students replay concurrent conditional writes and explain a snapshot-isolation anomaly.",
-  "core_mechanism": "Versioned point reads, buffered writes, first-committer-wins and serial re-execution of committed programs.",
-  "inputs_outputs": "Initial integer cells, transaction programs, schedule, invariant → version and decision trace, conflict witnesses, serial alternatives",
-  "keywords": ["snapshot isolation", "write skew", "MVCC", "transaction simulator"],
+  "purpose": "Database students replay two concurrent transactions and explain a write-skew anomaly",
+  "core_mechanism": "重放快照隔离事务安排，以条件写入和串行执行解释写偏差。",
+  "inputs_outputs": "Programmed reads/conditional writes and interleaved schedule → versions, decisions and invariant witness",
+  "keywords": [
+    "snapshot isolation",
+    "write skew",
+    "MVCC",
+    "transaction simulator"
+  ],
   "status": "独立评审中",
   "version": "V1",
   "exploratory": false,
   "demand_evidence": false,
-  "run": "python3 replay.py examples/on-call.json",
-  "demo": "evidence/on-call.txt"
+  "run": "python replay.py examples/on-call.json",
+  "demo": "evidence/on-call.txt",
+  "code_commit": "8d896c3368b0dfe181b944df7883482d297a59f1"
 }
