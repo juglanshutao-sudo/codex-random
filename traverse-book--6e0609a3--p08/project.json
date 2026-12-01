@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-6e0609a3",
+  "project_id": "20261201-6e0609a3-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "category": "C",
+  "core_mechanism": "Bowditch 按边长分摊坐标闭合差，重建站点和闭合报告",
+  "purpose": "测量学习者与现场资料整理者复算闭合导线",
+  "main_user_action": "录入水平距离及方位并追溯每条边的改正",
+  "inputs_outputs": "边表 → 改正量、坐标、精度和导出",
+  "project_path": "traverse-book--6e0609a3--p08",
+  "title": "Traverse Book · 导线平差工作底稿",
+  "version": "V1",
+  "status": "V1 已冻结，独立审查中",
+  "accepted": false,
+  "exploratory": false,
+  "v1_commit": "0756f248850763f04b56b7e5257739d0738264eb",
+  "independent_reviewers": [],
+  "run": "python3 traverse.py verify demo/willis-report",
+  "demo": "demo/willis-report/legs.csv",
+  "evidence": [
+    "docs/v1.md",
+    "examples/willis.csv"
+  ]
+}
