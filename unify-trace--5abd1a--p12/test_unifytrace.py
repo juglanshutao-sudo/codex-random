@@ -47,6 +47,22 @@ class UnifyTest(unittest.TestCase):
         with self.assertRaisesRegex(Invalid, "earlier"):
             check("?x=f(?y)", doc)
 
+    def test_derivation_mutations(self):
+        source = "f(?x,?x) = f(a,b)"
+        cert = self.checked(source, "conflict")
+        for key, value in [("derivation", []), ("path", [9999]), ("terms", list(reversed(cert["terms"]))),
+                           ("positions", {"left": {"column": 500}, "right": {"column": 501}})]:
+            with self.subTest(key=key), self.assertRaises(Invalid):
+                check(source, dict(cert, **{key: value}))
+        altered = copy.deepcopy(cert)
+        altered["nodes"][cert["terms"][0]]["name"] = "unrelated"
+        with self.assertRaisesRegex(Invalid, "derivation"):
+            check(source, altered)
+
+    def test_oriented_occurs(self):
+        cert = self.checked("g(f(?x))=?x", "conflict")
+        self.assertEqual([cert["nodes"][i]["name"] for i in cert["terms"]], ["g", "?x"])
+
     def test_independent_agreement(self):
         rng = random.Random(512)
         def term(d):

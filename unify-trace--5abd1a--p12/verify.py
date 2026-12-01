@@ -115,6 +115,47 @@ def check_solved(arena, equations, cert, variables):
     require(images == [canonical[v] for v in mapping], "substitution overspecializes the solution")
 
 
+def required_pair(arena, equation, path, mapping):
+    require(type(path) is list and all(type(i) is int and i >= 1 for i in path), "bad path")
+    left, right = evaluate(arena, mapping, [equation.left, equation.right])
+    for i in path:
+        a, ac = arena.nodes[left]
+        b, bc = arena.nodes[right]
+        require(a == b and len(ac) == len(bc) and i <= len(ac), "path is not a constructor decomposition")
+        left, right = ac[i-1], bc[i-1]
+    return left, right
+
+
+def replay(arena, subset, cert):
+    equations = {e.line: e for e in subset}
+    proof = cert.get("derivation")
+    require(type(proof) is list, "missing conflict derivation")
+    mapping = {}
+    for step in proof:
+        require(type(step) is dict and type(step.get("line")) is int
+                and step["line"] in equations, "unknown derivation line")
+        a, b = required_pair(arena, equations[step["line"]], step.get("path"), mapping)
+        var, image = (a, b) if arena.nodes[a][0] == step.get("bind") else (b, a)
+        require(arena.variable(var) and arena.nodes[var][0] == step.get("bind")
+                and var not in arena.reachable([image]), "unjustified binding")
+        # Compose once into each older image so that this replay is simultaneous.
+        mapping.update(zip(list(mapping), evaluate(arena, {var: image}, list(mapping.values()))))
+        mapping[var] = image
+    eq = subset[-1]
+    path = cert.get("path")
+    pair = required_pair(arena, eq, path, mapping)
+    positions = {}
+    for side in ("left", "right"):
+        source_path = tuple(path)
+        while (side, source_path) not in eq.positions:
+            source_path = source_path[:-1]
+        positions[side] = {"column": eq.positions[side, source_path], "source_path": list(source_path)}
+    # JSON's true and 1 carry different types despite Python equality.
+    require(json.dumps(positions, sort_keys=True) == json.dumps(cert.get("positions"), sort_keys=True),
+            "incorrect source positions")
+    return pair
+
+
 def check_conflict(arena, equations, cert, variables):
     by_line = {e.line: e for e in equations}
     lines = cert.get("core_lines")
@@ -122,14 +163,16 @@ def check_conflict(arena, equations, cert, variables):
             and lines == sorted(set(lines)), "bad conflict source lines")
     subset = [by_line[i] for i in lines]
     require(classes(arena, subset, variables) is None, "conflict lines are satisfiable")
-    require(cert.get("line") == lines[-1], "conflict location is outside the last constraint")
+    require(type(cert.get("line")) is int and cert.get("line") == lines[-1], "conflict location is outside the last constraint")
     nodes = decode(arena, cert.get("nodes"))
     terms = cert.get("terms")
     require(type(terms) is list and len(terms) == 2
             and all(type(i) is int and 0 <= i < len(nodes) for i in terms), "bad witness roots")
     a, b = (nodes[i] for i in terms)
+    require((a, b) == replay(arena, subset, cert), "witness terms disagree with source derivation")
     if cert.get("kind") == "occurs":
-        require(arena.variable(a) and a != b and a in arena.reachable([b]), "invalid occurs witness")
+        var, image = (a, b) if arena.variable(a) else (b, a)
+        require(arena.variable(var) and var != image and var in arena.reachable([image]), "invalid occurs witness")
     else:
         require(cert.get("kind") == "constructor", "unknown conflict kind")
         x, xc = arena.nodes[a]

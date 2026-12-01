@@ -46,6 +46,7 @@ def locate(eq, path):
 
 def solve(arena, equations):
     bindings = {}
+    proof = []
     cache = {}
     for eq in equations:
         pending = deque([(eq.left, eq.right, ())])
@@ -59,10 +60,10 @@ def solve(arena, equations):
             a, ac = arena.nodes[left]
             b, bc = arena.nodes[right]
             if arena.variable(left) or arena.variable(right):
-                if not arena.variable(left):
-                    left, right = right, left
-                if left not in arena.reachable([right]):
-                    bindings[left] = right
+                var, image = (left, right) if arena.variable(left) else (right, left)
+                if var not in arena.reachable([image]):
+                    proof.append({"line": eq.line, "path": list(path), "bind": arena.nodes[var][0]})
+                    bindings[var] = image
                     cache.clear()
                     continue
                 kind = "occurs"
@@ -74,7 +75,7 @@ def solve(arena, equations):
                 kind = "constructor"
             nodes, terms = encode(arena, [left, right])
             return {"status": "conflict", "kind": kind, "line": eq.line, "path": list(path),
-                    "positions": locate(eq, path), "nodes": nodes, "terms": terms,
+                    "positions": locate(eq, path), "derivation": proof, "nodes": nodes, "terms": terms,
                     "core_lines": [e.line for e in equations if e.line <= eq.line]}
     domain = sorted(bindings, key=lambda n: arena.nodes[n][0])
     images = [normalize(arena, bindings[n], bindings, cache) for n in domain]
