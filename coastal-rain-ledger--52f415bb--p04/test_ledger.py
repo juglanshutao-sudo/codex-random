@@ -50,6 +50,19 @@ class LedgerTests(unittest.TestCase):
             r=rows[0]
             self.assertTrue(math.isclose(r["lower_m3"],r["upper_m3"],rel_tol=1e-14))
 
+    def test_joint_bound_does_not_sum_mutually_incompatible_extrema(self):
+        from ledger import region_bounds
+        case={"source":{"lon":[0,2],"lat":[0,1],"depth_mm":[[10]],"wet_fraction":[[0.5]]},
+              "target":{"lon":[0,1,2],"lat":[0,1]}}
+        a=region_bounds(case,[[0,0]])
+        both=region_bounds(case,[[0,0],[0,1]])
+        self.assertAlmostEqual(a["lower_m3"],0)
+        self.assertAlmostEqual(both["upper_m3"],both["lower_m3"])
+        self.assertAlmostEqual(both["upper_m3"],a["upper_m3"])
+        for selection in ([], [[0,1],[0,1]], [[2,4]], [[True,1]]):
+            with self.assertRaises(ValueError):
+                region_bounds(case,selection)
+
     def test_global_area(self):
         from ledger import remap, RADIUS
         rows, _ = remap({"source": {"lon":[0,360], "lat":[-90,90],"wet_fraction":[[1]],"depth_mm":[[1]]},

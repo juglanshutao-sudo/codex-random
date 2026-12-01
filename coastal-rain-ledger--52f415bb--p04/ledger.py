@@ -160,6 +160,34 @@ def remap(case):
                       truth_total_m3=None)
 
 
+def region_bounds(case, indices):
+    """Volume envelope for a union of whole target cells, with shared source constraints."""
+    targets, _ = geometry(case["target"])
+    by_index = {(row,col):rect for row,col,rect in targets}
+    if not isinstance(indices,list) or not indices:
+        raise ValueError("region needs a nonempty list of [row,col] pairs")
+    selected = []
+    seen = set()
+    for index in indices:
+        if not isinstance(index,list) or len(index)!=2 or any(type(i)!=int for i in index):
+            raise ValueError("region indices must be integer [row,col] pairs")
+        key = tuple(index)
+        if key not in by_index or key in seen:
+            raise ValueError(f"unknown or duplicate region index {index}")
+        seen.add(key)
+        selected.append(by_index[key])
+    lower, uniform, upper = [], [], []
+    for source, fraction, depth in source_cells(case["source"]):
+        overlap = min(source.area, math.fsum(piece.area for rect in selected
+                                             for piece in source.overlaps(rect)))
+        lo, hi = support_bounds(source.area, fraction, overlap)
+        lower.append(lo*depth/1000)
+        uniform.append(fraction*overlap*depth/1000)
+        upper.append(hi*depth/1000)
+    return dict(indices=indices,lower_m3=math.fsum(lower),uniform_m3=math.fsum(uniform),
+                upper_m3=math.fsum(upper))
+
+
 def save_rows(path, rows):
     with path.open("w",newline="",encoding="utf-8") as out:
         writer = csv.DictWriter(out, fieldnames=list(rows[0]))
@@ -175,9 +203,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", type=Path, help="JSON with source and target grids")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--region", type=Path, help="JSON list of [row,col] pairs for a joint volume bound")
     args = parser.parse_args()
     try:
-        rows, summary = remap(json.loads(args.case.read_text(encoding="utf-8")))
+        case = json.loads(args.case.read_text(encoding="utf-8"))
+        rows, summary = remap(case)
+        if args.region:
+            summary["region"] = region_bounds(case, json.loads(args.region.read_text(encoding="utf-8")))
         args.out.mkdir(parents=True,exist_ok=True)
         save_rows(args.out/"cells.csv",rows)
         save_json(args.out/"budget.json",summary)
