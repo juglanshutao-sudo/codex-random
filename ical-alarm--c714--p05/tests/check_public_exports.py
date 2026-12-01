@@ -15,8 +15,11 @@ SAMPLES = {
                                 ("2024-10-04T18:00:00Z", "EMAIL"),
                                 ("2024-10-04T18:01:00Z", "DISPLAY"),
                                 ("2024-10-04T18:05:00Z", "DISPLAY")],
-    "alarm_etar_future.ics": None,
-    "alarm_thunderbird_future.ics": None,
+    "alarm_etar_future.ics": [("2024-10-05T11:30:00Z", "DISPLAY"),
+                              ("2024-10-05T11:35:00Z", "DISPLAY"),
+                              ("2024-10-05T11:55:00Z", "DISPLAY")],
+    "alarm_thunderbird_future.ics": [("2024-10-23T13:15:00Z", "DISPLAY"),
+                                     ("2024-10-23T13:45:00Z", "DISPLAY")],
 }
 
 
@@ -32,15 +35,11 @@ def main():
                                 str(path), "--format", "json", "-o", str(output), "--check"],
                                capture_output=True, text=True)
             report = json.loads(output.read_bytes())
-            if expected is None:
-                assert p.returncode == 3 and len(report["exclusions"]) == 1
-                outcome = "embedded VTIMEZONE excluded"
-            else:
-                assert p.returncode == 0, p.stderr
-                rows = report["events"][0]["kept"]
-                assert [(row["utc"], row["action"]) for row in rows] == expected
-                assert all(row["count"] == 1 for row in rows)
-                outcome = str(expected)
+            assert p.returncode == 0, p.stderr
+            rows = report["events"][0]["kept"]
+            assert [(row["utc"], row["action"]) for row in rows] == expected
+            assert all(row["count"] == 1 for row in rows)
+            outcome = str(expected)
             print(name, hashlib.sha256(raw).hexdigest(), outcome)
 
 

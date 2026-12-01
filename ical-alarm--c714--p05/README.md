@@ -28,10 +28,11 @@ python3 alarm_audit.py old.ics new.ics --before-zone Europe/Berlin --after-zone 
 - UID 是两侧唯一配对依据。UID 改写会出现一条移除和一条新增记录。同一 UID、UTC 时刻、ACTION 的次数按多重集合比较，因此同刻重复可以部分保留。改变触发时刻或动作表现为一条失去与一条新增，程序不会猜测两个无标识提醒的配对。
 - 每侧显示 DTSTART 及来自 DTEND 或 DURATION 的明确结束时刻。开始与结束均相同但有提醒差异，优先核查提醒定义。没有提醒的事件增删、时刻或状态变化也会列出。已取消事件不计入计划触发。
 - 支持起始/结束相对触发、绝对 UTC 触发、REPEAT/DURATION、一天和 24 小时跨 DST 的不同语义。每个事件最多展开 100,000 次提醒。文本和 JSON 的时刻均为 UTC。
-- 仅比较单一 VCALENDAR 2.0 内的非循环 VEVENT。整组排除 RRULE/RDATE/EXDATE/EXRULE、例外实例及使用内嵌 VTIMEZONE 的事件。独立 IANA TZID 使用安装的时区库。VTODO 和其他组件不进入比较。损坏的结构、重复非循环 UID、缺失的关键属性、中断的重复定义或未知外部 TZID 产生诊断。解析器关注影响时刻与动作的字段，无法用于验证完整 RFC 合规性。
+- 仅比较单一 VCALENDAR 2.0 内的非循环 VEVENT。整组排除 RRULE/RDATE/EXDATE/EXRULE和例外实例。优先使用文件自己的 VTIMEZONE；无嵌入定义的 IANA TZID 使用安装的时区库。VTODO 和其他组件不进入比较。损坏的结构、重复非循环 UID、缺失的关键属性、中断的重复定义或未知外部 TZID 产生诊断。解析器关注影响时刻与动作的字段，无法用于验证完整 RFC 合规性。
+- 内嵌时区支持固定观测、DTSTART、逐日 RDATE 列表和常见 YEARLY 转换规则。支持指定月份的序数星期或月日，可带 INTERVAL 和 UNTIL。更复杂的规则会以具体原因排除整个 UID。时区内的 RRULE 与事件本身的循环规则独立。秋季重复本地时间和春季缺失本地时间依 RFC 5545 选择相应偏移。
 - 结果反映导出中的提醒定义。系统通知权限、已经暂停或确认的提醒、实际收取、账户日历的默认提醒、邮件收件人以及描述内容均在审计范围之外。
 - 默认成功写出报告后返回 0。添加 `--check` 时，0 为全部覆盖且相同，1 为全部覆盖且有差异，3 为有 UID 被排除，优先于差异。输入或写入错误返回 2。
 
 ## 证据
 
-[需求与参照](docs/sources.md) · [迭代记录](docs/iterations.md) · [真实导出比对](docs/public-exports-v1.txt)。可选命令 `python3 tests/check_public_exports.py` 联网取回固定提交的公开测试导出，核查命令行与重开的 JSON。自制示例采用虚构事件。源码、文档与自制样例按 [MIT](LICENSE) 授权。
+[需求与参照](docs/sources.md) · [迭代记录](docs/iterations.md) · [真实导出比对](docs/public-exports-v3.txt)。可选命令 `python3 tests/check_public_exports.py` 联网取回固定提交的公开测试导出，核查命令行与重开的 JSON。自制示例采用虚构事件。源码、文档与自制样例按 [MIT](LICENSE) 授权。

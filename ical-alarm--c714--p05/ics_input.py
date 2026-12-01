@@ -6,6 +6,7 @@ import re
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from alarm_time import AuditError, duration, repeat_times, stamp
+from embedded_zone import EmbeddedZones, UnsupportedZone
 
 
 @dataclass
@@ -128,8 +129,12 @@ def timestamp(prop, floating_zone, embedded):
         return moment.replace(tzinfo=UTC)
     if tzid:
         if tzid in embedded:
-            raise OutOfScope(f"line {prop.line}: embedded VTIMEZONE {tzid!r}")
-        tz = zone(tzid)
+            try:
+                tz = embedded.resolve(tzid)
+            except UnsupportedZone as exc:
+                raise OutOfScope(f"line {prop.line}: {exc}") from exc
+        else:
+            tz = zone(tzid)
     elif floating_zone:
         tz = floating_zone
     else:
@@ -212,7 +217,7 @@ def alarm_schedule(alarm, start, end, budget):
 def read_export(path, floating_zone):
     try:
         root = parse_file(path)
-        embedded = {c.text("TZID") for c in root.children if c.name == "VTIMEZONE"}
+        embedded = EmbeddedZones(c for c in root.children if c.name == "VTIMEZONE")
         events = [c for c in root.children if c.name == "VEVENT"]
         groups = {}
         for ev in events:
