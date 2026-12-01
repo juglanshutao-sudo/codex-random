@@ -10,7 +10,7 @@
   "directory": "button-escrow--fen--p10",
   "category": "B",
   "version": "V3",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
   "exploratory": false,
@@ -49,5 +49,6 @@
       "tests/engine.test.js": "9c4820e2bfe1c1c473f077342c5cf3a8bd99b0a9540eb892396745a4181b54c7",
       "tests/probe.js": "886bcafe88a1570e0431fd37bc4e7b06dff4cfbd58d82222c75346fb574883cd"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

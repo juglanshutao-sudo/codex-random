@@ -9,7 +9,7 @@
   "purpose": "等式推理学习者",
   "core_mechanism": "并查集加函数同余闭包，导出可复核等式推导",
   "inputs_outputs": "等式与询问 → 等价类或推导",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "c760b0393ddcf3e437c50f019776dc2c7d8678b0",
   "run": "python3 kiln.py solve examples/periods.eq --explain",
@@ -48,5 +48,6 @@
       "syntax.py": "670432ea9e26235851d8d0832b6a5a13dddb8a10d1ccfdb1653ffca6e7f3154a",
       "test_kiln.py": "6df9e6e6e6dca3769bdd1c1c8e5bdb57d900d07bda83176782ad30256e2fe6c8"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

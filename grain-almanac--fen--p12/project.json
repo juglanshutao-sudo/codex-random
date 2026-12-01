@@ -9,7 +9,7 @@
   "purpose": "声音创作者",
   "core_mechanism": "有种子的窗函数叠加、时间扫描与立体声分布",
   "inputs_outputs": "PCM 与乐谱 → 立体声 WAV 和渲染配方",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "14a8400f3fa004e8ad5b917958774d066fa13fb2",
   "run": "python3 grain.py render samples/ruler.wav samples/rain-ruler.json my-rain --seed 37",
@@ -50,5 +50,6 @@
     }
   },
   "demand_validated": true,
-  "demand_evidence": "README.md"
+  "demand_evidence": "README.md",
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

@@ -9,7 +9,7 @@
   "purpose": "维护多语料的编辑",
   "core_mechanism": "平滑字符语言模型按段计算交叉熵，校准拒答并跟踪人工覆盖",
   "inputs_outputs": "按语言标记文本、段落 → 可审阅语言标签及证据",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "c12cec1824b43c164efa82f6f10b9c6b7934368b",
   "run": "python3 folio.py train examples/train.jsonl examples/calibration.jsonl model.json",
@@ -48,5 +48,6 @@
     }
   },
   "demand_validated": true,
-  "demand_evidence": "README.md"
+  "demand_evidence": "README.md",
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

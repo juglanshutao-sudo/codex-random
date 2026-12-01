@@ -9,7 +9,7 @@
   "purpose": "数据压缩研究者",
   "core_mechanism": "按块 Rice 商余数编码与逐差值 LEB128 对照",
   "inputs_outputs": "时间戳 → 可逆码流和配对统计",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "7c74a649cfc06cfc94a0e74638ef9aa41445404f",
   "run": "python3 experiment.py --out results",
@@ -49,5 +49,6 @@
       "test_followup.py": "d25ba5584b5660c4211ce79d0d3159fd9c38a18a46fb7c2ed64ea196d8e3443f",
       "test_rill.py": "e3269a2b7d2f1e7e3dc2c0948554f19c6a2e74f5346ae3be2a7c7de0eb9d0b47"
     }
-  }
+  },
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }

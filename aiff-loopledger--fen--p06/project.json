@@ -9,7 +9,7 @@
   "purpose": "采样音色档案维护者",
   "core_mechanism": "按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置",
   "inputs_outputs": "AIFF 乐器 → 端点证据与循环试音 WAV",
-  "status": "研发及独立复验通过",
+  "status": "已完成",
   "version": "V3",
   "reviewed_candidate": "3bebe0947c4aa4332638cb53b20a0e533bedc755",
   "run": "python3 loopledger.py inspect samples/bell.aiff",
@@ -49,5 +49,6 @@
     }
   },
   "demand_validated": true,
-  "demand_evidence": "README.md#需求与参照"
+  "demand_evidence": "README.md#需求与参照",
+  "integrated_code": "e7df920af3f9c57a88b87d2d8b68592818f49e4a"
 }
