@@ -20,7 +20,7 @@ python partner_witness.py check examples/holes.json examples/unstable.json
 
 - 输入 UTF-8 JSON 对象，`left` 与 `right` 各含相同正数个对象。键为非空姓名或代号字符串，值为对侧全体按严格偏好从高至低排列的数组。两侧可使用相同的代号，由位置区分。并列、漏项、重复选项、重复 JSON 对象键和非等规模输入都会报错。[最小双人示例](examples/unique.json)
 - `map` 的 `partners` 按该左侧参与者自己的偏好顺序列出所有可行伴侣，`decisions` 逐一给证，`extremes.left/right` 分别记录左、右提交提议时的完整匹配和轨迹。每对的“可行”是各自存在一个匹配，多个可行要求同时成立需要另外判定。
-- `pair PROFILE LEFT RIGHT` 接受一对指定对象。`supported` 携带 `matching`，从左映射到右。`rejected` 携带两端截断条件、剩余匹配、两侧落单者及全部提议。`must_beat_right` 列出必须比固定右端找到更好对象的左侧成员，`must_beat_left` 对称。
+- `pair PROFILE LEFT RIGHT` 接受一对指定对象。标识符以连字符开头时可运行 `pair -- PROFILE -研修 --接收`，输出选项放在双连字符之前。`supported` 携带 `matching`，从左映射到右。`rejected` 携带两端截断条件、剩余匹配、两侧落单者及全部提议。`must_beat_right` 列出必须比固定右端找到更好对象的左侧成员，`must_beat_left` 对称。
 - 每条提议为数组 `[发起人, 接收人, 被拒人]`。被拒人为 `null` 表示首次暂留，等于发起人表示立即拒绝，其他值表示替换旧暂留人。拒绝证书的发起人均在左侧，极值轨迹以相应一侧为发起方。
 - `verify PROFILE REPORT` 校验偏好指纹、逐步重放拒绝记录，检查可行证明的完整匹配及原偏好下全部阻挡对。整图还核对边的唯一性与覆盖、图与各决定的一致性、两个极值的提议历史。JSON 键的重排不影响指纹，偏好顺序改变会影响指纹。
 - `check PROFILE ASSIGNMENT` 读取左到右的完整双射并列出全部阻挡对。[示例分配](examples/unstable.json) 每条命令默认将 JSON 写入标准输出，`-o FILE` 可写入文件。正常完成及有效拒绝证书返回 0，`check` 发现阻挡对返回 1，输入、读写或证书错误返回 2。

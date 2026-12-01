@@ -30,14 +30,21 @@ def replay(choices, ranks, trace):
     return {p: q for q, p in held.items()}
 
 
+def fields(record, expected):
+    require(isinstance(record, dict) and set(record) == set(expected.split()),
+            f"certificate fields must match {expected}")
+
+
 def verify_decision(profile, item):
     a, b = item["pair"]
     require(isinstance(item["pair"], list) and a in profile.left and b in profile.right, "unknown forced pair")
     if item["status"] == "supported":
+        fields(item, "pair status matching")
         require(not profile.blockers(item["matching"]), "witness has a blocking pair")
         require(item["matching"][a] == b, "witness omits the requested pair")
         return a, b
     require(item["status"] == "rejected", "invalid decision status")
+    fields(item, "pair status must_beat_right must_beat_left partial_matching unmatched_left unmatched_right proposals")
     # Calculate eligibility independently using the original ranks at each endpoint.
     better_left = [p for p in profile.right[b] if profile.rrank[b][p] < profile.rrank[b][a]]
     better_right = [q for q in profile.left[a] if profile.lrank[a][q] < profile.lrank[a][b]]
@@ -65,11 +72,15 @@ def verify(profile, report):
     require(report["format"] == "partner-witness/1", "unknown report format")
     require(report["profile_sha256"] == profile.digest, "profile fingerprint mismatch")
     if report["kind"] == "pair":
+        fields(report, "format profile_sha256 kind decision")
         verify_decision(profile, report["decision"])
         return 1
     require(report["kind"] == "atlas", "unknown certificate kind")
+    fields(report, "format profile_sha256 kind extremes decisions partners")
+    fields(report["extremes"], "left right")
     for side, rows, ranks in (("left", profile.left, profile.rrank), ("right", profile.right, profile.lrank)):
         extreme = report["extremes"][side]
+        fields(extreme, "matching proposals")
         held = replay(rows, ranks, extreme["proposals"])
         if side == "right":
             held = {left: right for right, left in held.items()}
