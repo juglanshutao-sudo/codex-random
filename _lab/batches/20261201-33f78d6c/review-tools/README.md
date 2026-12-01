@@ -7,7 +7,7 @@
 ```sh
 audit_tools="$PWD/_lab/batches/20261201-33f78d6c/review-tools"
 audit_tree="$(mktemp -d)"
-git archive 3565899872cb7901187c07f7810504dc7453df13 -- '*--33f78d6c--p0[1-4]' | tar -x -C "$audit_tree"
+git archive 3565899872cb7901187c07f7810504dc7453df13 -- pulse-sieve--33f78d6c--p01 stencil-wind--33f78d6c--p02 clock-orchard--33f78d6c--p03 strata-draw--33f78d6c--p04 | tar -x -C "$audit_tree"
 cd "$audit_tree"
 for slot in 01 02 03 04; do
   OPENBLAS_NUM_THREADS=1 python -B "$audit_tools/independent.py" "p$slot"
