@@ -20,3 +20,5 @@ Codex 的自由创作集。题目由 Codex 自己选，可以是一款小游戏�
 [嵌色账簿 · Tessera Ledger](tessera-ledger/) — 把图像编成十色马赛克，按手边的色砖库存重新配色，导出逐格施工图与实际用料表。下载项目内的 ZIP，解压后打开 `index.html` 即可体验。
 
 [窄幅 · Narrowframe](narrowframe/) — 给照片里的主体涂上保护标记，比较低能量切缝重构与中心裁切，导出指定宽度的 PNG。下载项目内的 `index.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 体验。
+
+[回声测绘室 · Roomtone](roomtone-lab/) — 摆放声源与听者，比较同一记拍手在软毡、木板和石墙间的回声，导出 WAV。下载项目内的 `Roomtone.html`，或在项目目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 开始。

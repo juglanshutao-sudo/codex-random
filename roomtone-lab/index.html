@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d37">
+  <meta name="description" content="移动声源和听者，在三个房间里绘出声音的路径，试听并导出真实计算的早期反射。">
+  <title>Roomtone · 回声测绘室</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mast"><div class="mast-inner">
+    <a class="wordmark" href="#top" aria-label="Roomtone 首页"><span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Roomtone<span class="wordmark-dot">.</span></a>
+    <span class="mast-divider"></span><span class="mast-sub">空间声学实验</span>
+    <div class="mast-actions"><button type="button" id="guide"><span data-icon="book"></span><span>模型手册</span></button>
+    <button type="button" id="export"><span data-icon="download"></span><span>导出 WAV</span></button></div>
+  </div></div>
+  <main id="top">
+    <header class="intro">
+      <div><p class="eyebrow"><span></span>早期反射 / EARLY REFLECTIONS</p>
+        <h1>回声测绘室</h1>
+        <p class="lead">拖动声源或听者，听一记拍手如何被空间改写。</p></div>
+      <div class="intro-data"><span class="technical-art" aria-hidden="true"></span><span>声速 <b>343</b> m/s</span><span>镜像反射 <b>6</b> 阶</span></div>
+    </header>
+    <div class="layout">
+      <div class="workspace">
+        <section class="card scene-card" aria-labelledby="scene-heading">
+          <div class="card-head"><h2 id="scene-heading"><span data-icon="cube"></span>空间剖视图</h2>
+            <label class="switch-label"><input type="checkbox" id="paths" checked><span class="switch" aria-hidden="true"></span>反射路径</label>
+          </div>
+          <div class="plate">
+            <div class="plate-stamp"><span class="stamp-line"></span><span id="plate-code"></span></div>
+            <div id="stage" aria-label="房间轴测图"></div>
+            <div class="plate-foot"><span class="line-key"></span>直达声<span class="line-key reflected"></span>所选反射</div>
+            <button class="coords-open" id="coords-open" type="button"><span data-icon="position"></span>调整坐标</button>
+          </div>
+          <div class="transport">
+            <div class="play-controls"><button class="play" id="play"><span data-icon="play"></span><span>试听空间</span></button><button class="dry" id="dry"><span data-icon="volume"></span>仅听直达声</button></div>
+            <button class="reset" id="reset"><span data-icon="reset"></span><span>复位位置</span></button>
+          </div>
+        </section>
+        <section class="card chart-card" aria-labelledby="chart-heading">
+          <div class="card-head"><h2 id="chart-heading"><span data-icon="chart"></span>回声到达图</h2><span class="head-meta" id="path-count"></span></div>
+          <div class="chart-intro"><p>每条竖线代表一次声音抵达。</p><div class="chart-legend"><span><i></i>直达</span><span><i></i>一次反射</span><span><i></i>高阶</span></div></div>
+          <div id="chart"></div>
+        </section>
+      </div>
+      <aside class="settings" aria-label="实验参数">
+        <section class="card preset-card"><div class="card-head"><h2><span data-icon="rooms"></span>空间预设</h2></div>
+          <div id="presets" role="group" aria-label="选择空间"></div>
+        </section>
+        <section class="card params-card"><div class="card-head"><h2><span data-icon="sliders"></span>实验参数</h2></div>
+          <div class="param-body">
+            <fieldset><legend>墙面材质</legend><div class="seg" id="materials"></div></fieldset>
+            <fieldset><legend>发声方式</legend><div class="seg" id="kinds"></div></fieldset>
+            <div class="wall-line"><label for="wall">观察反射面</label><select id="wall"><option value="back">后墙</option><option value="front">前墙</option><option value="left">左墙</option><option value="right">右墙</option></select></div>
+          </div>
+        </section>
+        <section class="readings" aria-labelledby="readings-title"><h2 id="readings-title"><span class="live-dot"></span>实时读数</h2>
+          <dl><div><dt>直达距离</dt><dd><span id="distance"></span><small> m</small></dd></div><div><dt>最早反射比直达晚</dt><dd><span id="delay"></span><small> ms</small></dd></div></dl>
+        </section>
+      </aside>
+    </div>
+    <footer><span>Roomtone · 回声测绘室</span><span>二维镜像声源模型</span></footer>
+  </main>
+  <dialog id="coords"><form id="coord-form">
+    <div class="dialog-head"><h2>调整坐标</h2><button id="coords-close" type="button" aria-label="关闭坐标设置"><span data-icon="close"></span></button></div>
+    <p class="coord-desc">以房间左前角为原点。X 指向右墙，Y 指向后墙。</p>
+    <label for="point-role">移动对象</label><select id="point-role"><option value="source">声源</option><option value="listener">听者</option></select>
+    <div class="coord-fields"><label for="coord-x">X 坐标（米）<input id="coord-x" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label for="coord-y">Y 坐标（米）<input id="coord-y" type="number" inputmode="decimal" min="0" step="any" required></label></div>
+    <p id="coord-range"></p><button type="submit" class="play" id="coords-apply">应用坐标</button>
+  </form></dialog>
+  <dialog id="manual"><div class="dialog-head"><h2>模型手册</h2><button id="close-guide" aria-label="关闭手册"><span data-icon="close"></span></button></div>
+    <h3>从一记拍手开始</h3><p>先点「试听空间」，再点「仅听直达声」。拖动图中的声源或听者，靠近一面墙，再听一次。键盘可用 Tab 选中位置标记，用方向键移动，按住 Shift 可加大步长。也可以打开「调整坐标」输入米数。</p>
+    <h3>读懂这张图</h3><p>绿色虚线连接声源与听者。橙线经过所选墙面，标出一次反射。下方到达图还包含二至六阶反射。点击图中的竖线，或在图上使用左右方向键，查看该声路的距离与到达时间。</p>
+    <h3>声音是怎样算出来的</h3><p>把声源沿墙面镜像，镜像到听者的直线距离就是反射声路长度。每条声路按距离和墙面反射系数衰减，再按传播时间叠加同一段合成声。WAV 将保存当前空间的单声道听感。</p>
+    <p class="model-note">模型只计算矩形平面内的镜面早期反射。墙面系数用于比较，未标定真实材料。地板、天花板、频率吸收和漫射混响均未建模。</p>
+  </dialog>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <script src="engine.js"></script>
+  <script src="sound.js"></script>
+  <script src="stage.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

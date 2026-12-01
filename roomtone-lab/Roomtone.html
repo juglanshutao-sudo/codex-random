@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d37">
+  <meta name="description" content="移动声源和听者，在三个房间里绘出声音的路径，试听并导出真实计算的早期反射。">
+  <title>Roomtone · 回声测绘室</title>
+  <link rel="icon" href="data:,">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #183d36;
+  --muted: #55675f;
+  --line: #c9cec1;
+  --paper: #f6f6ef;
+  --white: #fffef9;
+  --accent: #b64b2d;
+  --serif: "Noto Serif CJK SC","Songti SC","SimSun",serif;
+  --sans: "Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --mono: "IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 14px; }
+button, select, input { font: inherit; }
+button, select { cursor: pointer; color: inherit; }
+button { background: none; border: 0; }
+button:focus-visible, select:focus-visible, a:focus-visible, input:focus-visible + span { outline: 3px solid #cb6c39; outline-offset: 3px; }
+button:disabled, select:disabled { opacity: .55; cursor: default; }
+[hidden] { display: none !important; }
+[data-icon] { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+[data-icon] svg { width: 18px; height: 18px; display: block; }
+.mast { background: var(--ink); color: #f5f4e8; }
+.mast-inner, main { max-width: 1408px; margin: 0 auto; padding: 0 clamp(20px,4.8vw,74px); }
+.mast-inner { height: 66px; display: flex; align-items: center; gap: 19px; }
+.wordmark { text-decoration: none; color: #f5f4e8; display: flex; align-items: center; font: 700 29px/.95 "Inter","Arial",sans-serif; letter-spacing: -1.9px; }
+.wordmark-dot { color: #e39363; }
+.brand-glyph { display: inline-flex; gap: 2.8px; align-items: center; margin-right: 11px; height: 33px; transform: skewY(-9deg); }
+.brand-glyph i { width: 3.5px; height: 13px; background: #e89c6d; border-radius: 3px; }
+.brand-glyph i:nth-child(2) { height: 24px; }
+.brand-glyph i:nth-child(3) { height: 32px; }
+.brand-glyph i:nth-child(4) { height: 21px; }
+.brand-glyph i:nth-child(5) { height: 9px; }
+.mast-divider { width: 1px; height: 21px; background: #577067; }
+.mast-sub { font-size: 13px; letter-spacing: .08em; color: #dae2d6; }
+.mast-actions { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+.mast-actions button { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 550; min-height: 38px; padding: 5px 3px; color: #f2f2e8; font-size: 13px; }
+.mast-actions button:hover { color: #ffc98e; }
+#export { border: 1px solid #8c9d8c; border-radius: 4px; padding: 8px 14px; }
+#export:hover { background: #345048; }
+.intro { display: flex; justify-content: space-between; align-items: flex-end; padding: 31px 0 24px; gap: 20px; }
+.eyebrow { display: flex; gap: 9px; align-items: center; margin: 0 0 5px; color: #8f432c; font: 700 10px/1.2 var(--mono); letter-spacing: .16em; }
+.eyebrow span { display: inline-block; width: 22px; height: 2px; background: #bc5e40; }
+h1 { margin: 0; font: 800 clamp(35px,3.75vw,54px)/1.38 var(--serif); letter-spacing: -.065em; }
+.lead { margin: 6px 0 0; font-size: 14px; color: var(--muted); line-height: 1.65; }
+.intro-data { display: flex; gap: 11px; align-items: center; padding: 0 0 3px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.intro-data span + span + span { padding-left: 11px; border-left: 1px solid var(--line); }
+.intro-data b { font: 650 13px/1 var(--mono); color: var(--ink); }
+.technical-art { height: 12px; width: 16px; background: repeating-linear-gradient(90deg,#6d7c6a 0 1px,transparent 1px 4px); clip-path: polygon(0 64%,25% 50%,50% 5%,60% 32%,85% 40%,100% 73%,100% 82%,0 82%); }
+.layout { display: grid; grid-template-columns: minmax(0,2.4fr) minmax(270px,1fr); gap: 20px; align-items: start; }
+.workspace, .settings { display: grid; gap: 16px; min-width: 0; }
+.card { border: 1px solid var(--line); border-radius: 5px; background: var(--white); min-width: 0; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 49px; padding: 10px 19px; border-bottom: 1px solid var(--line); }
+h2 { font-size: 16px; line-height: 1.4; letter-spacing: .025em; font-weight: 680; }
+.card-head h2, .readings h2 { margin: 0; display: flex; align-items: center; gap: 9px; }
+.card-head h2 [data-icon] svg { width: 18px; height: 18px; color: #4e6558; }
+.switch-label { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; cursor: pointer; position: relative; min-height: 25px; }
+.switch-label input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.switch { display: inline-flex; align-items: center; width: 29px; height: 17px; border-radius: 20px; background: #8c9388; padding: 2px; }
+.switch:after { content: ''; width: 13px; height: 13px; border-radius: 50%; background: #fffef6; transition: transform .12s ease; }
+.switch-label input:checked + .switch { background: #275c4e; }
+.switch-label input:checked + .switch:after { transform: translateX(12px); }
+.plate { position: relative; isolation: isolate; overflow: hidden; background-color: #f0f1e7;
+ background-image: radial-gradient(circle,#a4ad994f .75px,transparent .9px); background-size: 10px 10px; }
+#stage { position: relative; width: 100%; height: clamp(304px,25.75vw,374px); }
+.plate-stamp,.plate-foot { pointer-events: none; position: absolute; z-index: 2; left: 19px; display: flex; align-items: center; letter-spacing: .07em; color: #506557; }
+.plate-stamp { top: 14px; gap: 7px; font: 650 10px/1.5 var(--mono); }
+.stamp-line { width: 13px; height: 1px; background: currentColor; }
+.plate-foot { bottom: 12px; gap: 5px; font-size: 10px; background: #f0f1e7e8; border-radius: 2px; padding: 2px 4px; }
+.line-key { width: 18px; border-top: 2px dotted #17645d; }
+.line-key.reflected { border-top: 2px dashed #b64b2d; margin-left: 9px; }
+.coords-open { position: absolute; z-index: 3; bottom: 9px; right: 14px; background: #f3f4eaf0; border: 1px solid #bec7b6; border-radius: 3px; min-height: 28px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; color: #415c4c; font-size: 11px; }
+.coords-open:hover { background: #fffef5; }
+.coords-open [data-icon] svg { width: 13px; height: 13px; }
+.transport { display: flex; min-height: 65px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 11px 17px; }
+.play-controls { display: flex; align-items: center; gap: 9px; }
+.transport button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; min-height: 38px; border-radius: 3px; font-size: 13px; font-weight: 600; }
+.play { background: #b84c2e; color: #fff9ee; padding: 8px 17px; }
+.play:hover { background: #9e3f25; }
+.dry { border: 1px solid #c2caba; padding: 8px 13px; }
+.dry:hover, .reset:hover { background: #efefe4; }
+.reset { padding: 7px 3px; color: #51665a; }
+.reset [data-icon] svg, .dry [data-icon] svg { width: 15px; height: 15px; }
+#presets { display: grid; gap: 7px; padding: 12px; }
+.room-option { position: relative; width: 100%; display: grid; grid-template-columns: 76px 1fr 17px; gap: 12px; align-items: center; text-align: left; padding: 2px 10px 2px 3px; background: #f8f8f1; border: 1px solid #dce0d4; border-radius: 3px; min-height: 57px; }
+.room-option:hover { background: #edefe2; border-color: #9ba697; }
+.room-option[aria-pressed=true] { border-color: #a55d40; background: #f4ecde; box-shadow: inset 2px 0 #ac5234; }
+.room-option canvas { width: 76px; height: 53px; display: block; }
+.room-option strong { display: block; font-size: 14px; line-height: 1.5; }
+.room-option small { display: block; color: #59695c; font: 11px/1.5 var(--mono); margin-top: 2px; }
+.room-radio { justify-self: end; width: 13px; height: 13px; border: 1px solid #bdc6b8; border-radius: 50%; }
+[aria-pressed=true] .room-radio { background: #b05a3a; border-color: #b05a3a; box-shadow: inset 0 0 0 3px #faf0e0; }
+.param-body { padding: 13px 16px 14px; }
+fieldset { margin: 0 0 13px; border: 0; padding: 0; min-width: 0; }
+legend,.wall-line label { font-size: 12px; font-weight: 620; }
+legend { margin-bottom: 6px; padding: 0; }
+.seg { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid #cad0c0; border-radius: 3px; padding: 2px; background: #f6f6ee; }
+.seg button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 2px; min-height: 31px; border-radius: 2px; font-size: 12px; }
+.seg button:hover { background: #e6eadd; }
+.seg button[aria-pressed=true] { color: #fffdf2; background: #2e5648; }
+.swatch { width: 12px; height: 12px; border: 1px solid currentColor; opacity: .8; }
+.swatch.felt { background: radial-gradient(currentColor .6px,transparent 1px) 0 0/3px 3px; }
+.swatch.wood { background: repeating-linear-gradient(105deg,transparent 0 2px,currentColor 2px 3px,transparent 3px 5px); }
+.swatch.stone { background: repeating-linear-gradient(28deg,transparent 0 4px,currentColor 4px 5px,transparent 5px 7px); }
+.wall-line { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e1e4d8; padding-top: 10px; }
+.wall-line select { min-width: 82px; border: 1px solid #c9cebe; padding: 4px 6px; background: #fbfbf4; font-size: 12px; border-radius: 3px; min-height: 31px; }
+.readings { color: #f2f3e8; background: #284a40; padding: 15px 18px; border-radius: 4px; }
+.readings h2 { font-size: 13px; font-weight: 550; }
+.live-dot { height: 7px; width: 7px; border-radius: 50%; background: #e5a575; }
+.readings dl { display: grid; grid-template-columns: .95fr 1.1fr; margin: 12px 0 0; }
+.readings dl>div+div { border-left: 1px solid #698174; padding-left: 15px; }
+.readings dt { font-size: 11px; color: #dde2d4; }
+.readings dt span { font: 11px var(--mono); }
+.readings dd { font: 400 clamp(21px,2.15vw,30px)/1.25 var(--mono); letter-spacing: -.06em; margin: 4px 0 0; }
+.readings dd small { font: 11px var(--mono); color: #c6d3c2; letter-spacing: 0; }
+.head-meta { font: 12px/1.4 var(--mono),var(--sans); color: var(--muted); }
+.chart-intro { padding: 12px 18px 1px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; color: var(--muted); font-size: 11px; }
+.chart-intro p { margin: 0; }
+.chart-legend, .chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.chart-legend { gap: 12px; }
+.chart-legend i { height: 9px; width: 3px; background: #17645d; }
+.chart-legend span:nth-child(2) i { background: #b24c31; }
+.chart-legend span:nth-child(3) i { background: #97a899; }
+#chart { padding: 0 12px 8px; }
+footer { display: flex; justify-content: space-between; font-size: 11px; margin: 24px 0; padding-top: 13px; border-top: 1px solid #d2d8c9; color: #5b6b5c; }
+dialog { max-width: min(480px,90vw); padding: 23px 27px; background: var(--white); color: var(--ink); border: 1px solid #748571; border-radius: 6px; }
+dialog::backdrop { background: #122d25a8; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; }
+.dialog-head h2 { margin: 0; font: 700 24px var(--serif); }
+.dialog-head button { width: 38px; height: 38px; }
+dialog h3 { font-size: 14px; margin: 16px 0 4px; }
+dialog p { margin: 0; font-size: 13px; line-height: 1.8; }
+.model-note { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 14px; color: var(--muted); }
+#feedback { position: fixed; z-index: 20; bottom: 20px; left: 50%; transform: translateX(-50%); pointer-events: none; border-radius: 4px; background: #203e34; color: white; padding: 9px 16px; max-width: 90vw; font-size: 13px; box-shadow: 0 3px 12px #19382b27; }
+#feedback:empty { display: none; }
+@media(max-width:980px) { .layout { gap: 13px; grid-template-columns: minmax(0,2.1fr) minmax(250px,1fr); } .mast-inner,main { padding-inline: 22px; } .room-option { grid-template-columns: 65px 1fr 16px; gap: 8px; } .room-option canvas { width: 65px; } }
+@media(max-width:740px) {
+  .mast-inner, main { padding-inline: 15px; } .mast-inner { height: 55px; gap: 12px; } .wordmark { font-size: 25px; }
+  .mast-sub,.mast-divider { display: none; } .mast-actions { gap: 12px; } .mast-actions button { font-size: 12px; gap: 5px; } #export { padding: 5px 9px; }
+  .intro { padding: 23px 0 16px; } .intro-data { display: none; } .eyebrow { font-size: 9px; } .lead { font-size: 13px; }
+  .layout { display: flex; flex-direction: column; gap: 12px; } .workspace,.settings { display: contents; } .card,.readings { width: 100%; }
+  .scene-card { order: 0; } .preset-card { order: 1; } .params-card { order: 2; } .readings { order: 3; } .chart-card { order: 4; }
+  .card-head { padding: 9px 13px; min-height: 44px; } .card-head h2 { font-size: 15px; }
+  #stage { height: clamp(233px,61vw,332px); } .plate-stamp { left: 11px; top: 9px; } .plate-foot { left: 8px; bottom: 5px; }
+  .transport { padding: 8px 10px; min-height: 54px; gap: 5px; } .transport button { min-height: 36px; font-size: 12px; gap: 5px; }
+  .play { padding: 6px 10px; } .dry { padding: 6px 7px; } .play-controls { gap: 5px; }
+  #presets { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; padding: 8px; }
+  .room-option { display: flex; flex-direction: column; gap: 0; padding: 3px 2px 6px; text-align: center; }
+  .room-option canvas { width: 69px; height: 41px; } .room-option strong { font-size: 12px; } .room-option small { font-size: 10px; margin-top: 1px; }
+  .room-radio { position: absolute; width: 8px; height: 8px; right: 5px; top: 5px; } [aria-pressed=true] .room-radio { box-shadow: none; }
+  .chart-intro { padding-inline: 12px; } #chart { padding-inline: 5px; } .readings dd { font-size: 26px; }
+}
+@media(prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+#coords { width: min(365px,91vw); }
+#coords label { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
+#coords select,#coords input { display: block; font: 15px var(--sans); border: 1px solid #a3b39d; color: var(--ink); width: 100%; border-radius: 3px; min-height: 39px; padding: 6px 8px; background: #fffef8; margin: 5px 0; }
+#coords .coord-desc { margin: 12px 0; }
+.coord-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 0; }
+#coord-range { margin: 4px 0 14px; color: var(--muted); font-size: 12px; }
+#coords-apply { border-radius: 3px; min-height: 37px; }
+@media(max-width:740px) { .coords-open { right: 7px; bottom: 5px; } }
+
+</style>
+</head>
+<body>
+  <div class="mast"><div class="mast-inner">
+    <a class="wordmark" href="#top" aria-label="Roomtone 首页"><span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Roomtone<span class="wordmark-dot">.</span></a>
+    <span class="mast-divider"></span><span class="mast-sub">空间声学实验</span>
+    <div class="mast-actions"><button type="button" id="guide"><span data-icon="book"></span><span>模型手册</span></button>
+    <button type="button" id="export"><span data-icon="download"></span><span>导出 WAV</span></button></div>
+  </div></div>
+  <main id="top">
+    <header class="intro">
+      <div><p class="eyebrow"><span></span>早期反射 / EARLY REFLECTIONS</p>
+        <h1>回声测绘室</h1>
+        <p class="lead">拖动声源或听者，听一记拍手如何被空间改写。</p></div>
+      <div class="intro-data"><span class="technical-art" aria-hidden="true"></span><span>声速 <b>343</b> m/s</span><span>镜像反射 <b>6</b> 阶</span></div>
+    </header>
+    <div class="layout">
+      <div class="workspace">
+        <section class="card scene-card" aria-labelledby="scene-heading">
+          <div class="card-head"><h2 id="scene-heading"><span data-icon="cube"></span>空间剖视图</h2>
+            <label class="switch-label"><input type="checkbox" id="paths" checked><span class="switch" aria-hidden="true"></span>反射路径</label>
+          </div>
+          <div class="plate">
+            <div class="plate-stamp"><span class="stamp-line"></span><span id="plate-code"></span></div>
+            <div id="stage" aria-label="房间轴测图"></div>
+            <div class="plate-foot"><span class="line-key"></span>直达声<span class="line-key reflected"></span>所选反射</div>
+            <button class="coords-open" id="coords-open" type="button"><span data-icon="position"></span>调整坐标</button>
+          </div>
+          <div class="transport">
+            <div class="play-controls"><button class="play" id="play"><span data-icon="play"></span><span>试听空间</span></button><button class="dry" id="dry"><span data-icon="volume"></span>仅听直达声</button></div>
+            <button class="reset" id="reset"><span data-icon="reset"></span><span>复位位置</span></button>
+          </div>
+        </section>
+        <section class="card chart-card" aria-labelledby="chart-heading">
+          <div class="card-head"><h2 id="chart-heading"><span data-icon="chart"></span>回声到达图</h2><span class="head-meta" id="path-count"></span></div>
+          <div class="chart-intro"><p>每条竖线代表一次声音抵达。</p><div class="chart-legend"><span><i></i>直达</span><span><i></i>一次反射</span><span><i></i>高阶</span></div></div>
+          <div id="chart"></div>
+        </section>
+      </div>
+      <aside class="settings" aria-label="实验参数">
+        <section class="card preset-card"><div class="card-head"><h2><span data-icon="rooms"></span>空间预设</h2></div>
+          <div id="presets" role="group" aria-label="选择空间"></div>
+        </section>
+        <section class="card params-card"><div class="card-head"><h2><span data-icon="sliders"></span>实验参数</h2></div>
+          <div class="param-body">
+            <fieldset><legend>墙面材质</legend><div class="seg" id="materials"></div></fieldset>
+            <fieldset><legend>发声方式</legend><div class="seg" id="kinds"></div></fieldset>
+            <div class="wall-line"><label for="wall">观察反射面</label><select id="wall"><option value="back">后墙</option><option value="front">前墙</option><option value="left">左墙</option><option value="right">右墙</option></select></div>
+          </div>
+        </section>
+        <section class="readings" aria-labelledby="readings-title"><h2 id="readings-title"><span class="live-dot"></span>实时读数</h2>
+          <dl><div><dt>直达距离</dt><dd><span id="distance"></span><small> m</small></dd></div><div><dt>最早反射比直达晚</dt><dd><span id="delay"></span><small> ms</small></dd></div></dl>
+        </section>
+      </aside>
+    </div>
+    <footer><span>Roomtone · 回声测绘室</span><span>二维镜像声源模型</span></footer>
+  </main>
+  <dialog id="coords"><form id="coord-form">
+    <div class="dialog-head"><h2>调整坐标</h2><button id="coords-close" type="button" aria-label="关闭坐标设置"><span data-icon="close"></span></button></div>
+    <p class="coord-desc">以房间左前角为原点。X 指向右墙，Y 指向后墙。</p>
+    <label for="point-role">移动对象</label><select id="point-role"><option value="source">声源</option><option value="listener">听者</option></select>
+    <div class="coord-fields"><label for="coord-x">X 坐标（米）<input id="coord-x" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label for="coord-y">Y 坐标（米）<input id="coord-y" type="number" inputmode="decimal" min="0" step="any" required></label></div>
+    <p id="coord-range"></p><button type="submit" class="play" id="coords-apply">应用坐标</button>
+  </form></dialog>
+  <dialog id="manual"><div class="dialog-head"><h2>模型手册</h2><button id="close-guide" aria-label="关闭手册"><span data-icon="close"></span></button></div>
+    <h3>从一记拍手开始</h3><p>先点「试听空间」，再点「仅听直达声」。拖动图中的声源或听者，靠近一面墙，再听一次。键盘可用 Tab 选中位置标记，用方向键移动，按住 Shift 可加大步长。也可以打开「调整坐标」输入米数。</p>
+    <h3>读懂这张图</h3><p>绿色虚线连接声源与听者。橙线经过所选墙面，标出一次反射。下方到达图还包含二至六阶反射。点击图中的竖线，或在图上使用左右方向键，查看该声路的距离与到达时间。</p>
+    <h3>声音是怎样算出来的</h3><p>把声源沿墙面镜像，镜像到听者的直线距离就是反射声路长度。每条声路按距离和墙面反射系数衰减，再按传播时间叠加同一段合成声。WAV 将保存当前空间的单声道听感。</p>
+    <p class="model-note">模型只计算矩形平面内的镜面早期反射。墙面系数用于比较，未标定真实材料。地板、天花板、频率吸收和漫射混响均未建模。</p>
+  </dialog>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  'use strict';
+
+  function unfoldedDistance(index, length, source, listener) {
+    if (index === 0) return Math.abs(source - listener);
+
+    // The path crosses two edge segments and any whole room tiles between them.
+    // Summing their lengths preserves short paths and exact ties at the walls.
+    const wholeTiles = (Math.abs(index) - 1) * length;
+    const flipped = index % 2 !== 0;
+    if (index < 0) {
+      const sourceSegment = flipped ? source : length - source;
+      return wholeTiles + (listener + sourceSegment);
+    }
+    const sourceSegment = flipped ? length - source : source;
+    return wholeTiles + ((length - listener) + sourceSegment);
+  }
+
+  function wallContact(scene, ix, iy) {
+    const { width, depth, source, listener } = scene;
+    const vertical = ix !== 0;
+    const axis = vertical ? 'x' : 'y';
+    const along = vertical ? 'y' : 'x';
+    const wallPosition = vertical ? (ix < 0 ? 0 : width) : (iy < 0 ? 0 : depth);
+    const wall = vertical ? (ix < 0 ? 'left' : 'right') : (iy < 0 ? 'front' : 'back');
+
+    const fromSource = Math.abs(source[axis] - wallPosition);
+    const fromListener = Math.abs(listener[axis] - wallPosition);
+    const span = fromSource + fromListener;
+    // When both endpoints lie on this wall, their midpoint is a valid contact.
+    const fraction = span === 0 ? 0.5 : fromSource / span;
+    const bounce = {
+      [axis]: wallPosition,
+      [along]: source[along] + fraction * (listener[along] - source[along])
+    };
+    return { wall, bounce };
+  }
+
+  function compute(scene, order = 6) {
+    const { width, depth, source, listener, reflection } = scene;
+    const limit = Math.max(0, Math.min(6, Math.floor(order)));
+    const paths = [];
+    for (let ix = 0 - limit; ix <= limit; ix++) {
+      const distanceX = unfoldedDistance(ix, width, source.x, listener.x);
+      const yLimit = limit - Math.abs(ix);
+      for (let iy = 0 - yLimit; iy <= yLimit; iy++) {
+        const distanceY = unfoldedDistance(iy, depth, source.y, listener.y);
+        const distance = Math.hypot(distanceX, distanceY);
+        const pathOrder = Math.abs(ix) + Math.abs(iy);
+        const contact = pathOrder === 1 ? wallContact(scene, ix, iy) : { wall: null, bounce: null };
+        paths.push({
+          ix, iy, order: pathOrder, distance, time: distance / 343,
+          gain: reflection ** pathOrder / Math.max(1, distance),
+          ...contact
+        });
+      }
+    }
+    return paths.sort((a, b) => a.time - b.time || a.order - b.order);
+  }
+
+  globalThis.RoomModel = { compute };
+})();
+
+</script>
+  <script>
+// Roomtone Lab uses one mono recording surface for the receiver and for WAV export.
+(() => {
+  'use strict';
+
+  const sampleRate = 44100;
+  const masterGain = 2.1;
+  const tau = 2 * Math.PI;
+  const sources = new Map();
+
+  function makeNoise(seed) {
+    let state = seed;
+    return () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 2147483648 - 1;
+    };
+  }
+
+  function handClap() {
+    const noise = makeNoise(61709);
+    let treble = 0;
+    let bass = 0;
+    const contacts = [[0, 0.9], [0.0036, 1], [0.0081, 0.83], [0.0132, 0.46]];
+    return t => {
+      const n = noise();
+      treble += 0.68 * (n - treble);
+      bass += 0.14 * (n - bass);
+      let envelope = 0;
+      let palm = 0;
+      for (const [start, strength] of contacts) {
+        const age = t - start;
+        if (age < 0) continue;
+        envelope += strength * (1 - Math.exp(-age / 0.00025)) * Math.exp(-age / 0.0045);
+        palm += strength * Math.exp(-age / 0.002) * Math.sin(tau * 710 * age);
+      }
+      const air = (1 - Math.exp(-t / 0.007)) * Math.exp(-t / 0.016);
+      return (treble - bass) * (envelope + 0.42 * air) + 0.22 * palm;
+    };
+  }
+
+  function woodKnock() {
+    const noise = makeNoise(14957);
+    return t => {
+      const body = 0.92 * Math.exp(-t / 0.023) * Math.sin(tau * 356 * t)
+        + 0.52 * Math.exp(-t / 0.011) * Math.sin(tau * 837 * t)
+        + 0.26 * Math.exp(-t / 0.005) * Math.sin(tau * 1468 * t);
+      const strike = 0.37 * noise() * Math.exp(-t / 0.0012);
+      return (1 - Math.exp(-t / 0.00024)) * (body + strike);
+    };
+  }
+
+  function switchClick() {
+    const noise = makeNoise(83047);
+    return t => {
+      const snap = Math.exp(-t / 0.00064) * noise();
+      const tick = Math.exp(-t / 0.00165) * Math.sin(tau * 2810 * t);
+      const release = Math.max(0, t - 0.0022);
+      const catchTick = Math.exp(-release / 0.0009) * Math.sin(tau * 4190 * release);
+      return (1 - Math.exp(-t / 0.00008)) * (0.66 * snap + 0.64 * tick + 0.34 * catchTick);
+    };
+  }
+
+  const instruments = {
+    clap: { seconds: 0.11, create: handClap },
+    knock: { seconds: 0.145, create: woodKnock },
+    click: { seconds: 0.019, create: switchClick },
+  };
+
+  function sourceFor(kind) {
+    if (!sources.has(kind)) {
+      const { seconds, create } = instruments[kind];
+      const synthesize = create();
+      const samples = new Float32Array(Math.ceil(seconds * sampleRate));
+      let peak = 0;
+      for (let i = 0; i < samples.length; i++) {
+        const fade = Math.min(1, (samples.length - 1 - i) / 64);
+        samples[i] = synthesize(i / sampleRate) * fade;
+        peak = Math.max(peak, Math.abs(samples[i]));
+      }
+      // Calibrate each isolated source once. Room geometry never changes this level.
+      for (let i = 0; i < samples.length; i++) samples[i] *= 0.8 / peak;
+      sources.set(kind, samples);
+    }
+    return sources.get(kind);
+  }
+
+  function render(paths, kind = 'clap', dry = false) {
+    const source = sourceFor(kind);
+    const arrivals = dry ? paths.filter(path => path.order === 0) : paths;
+    const lastTime = arrivals.reduce((latest, path) => Math.max(latest, path.time), 0);
+    const samples = new Float32Array(Math.ceil(lastTime * sampleRate) + source.length + 1);
+    for (const path of arrivals) {
+      const position = path.time * sampleRate;
+      const offset = Math.floor(position);
+      const fraction = position - offset;
+      const gain = path.gain * masterGain;
+      const startGain = gain * (1 - fraction);
+      const nextGain = gain * fraction;
+      for (let i = 0; i < source.length; i++) {
+        samples[offset + i] += source[i] * startGain;
+        samples[offset + i + 1] += source[i] * nextGain;
+      }
+    }
+    // Linear below -1.5 dBFS. The smooth knee protects against coincident loud paths.
+    const knee = 0.84;
+    const headroom = 0.15;
+    for (let i = 0; i < samples.length; i++) {
+      const excess = Math.abs(samples[i]) - knee;
+      if (excess > 0) {
+        samples[i] = Math.sign(samples[i]) * (knee + headroom * excess / (headroom + excess));
+      }
+    }
+    return { samples, sampleRate };
+  }
+
+  function wav({ samples, sampleRate }) {
+    const pcmBytes = samples.length * 2;
+    const bytes = new Uint8Array(44 + pcmBytes);
+    const data = new DataView(bytes.buffer);
+    function tag(offset, name) {
+      for (let i = 0; i < name.length; i++) bytes[offset + i] = name.charCodeAt(i);
+    }
+    tag(0, 'RIFF');
+    data.setUint32(4, 36 + pcmBytes, true);
+    tag(8, 'WAVE');
+    tag(12, 'fmt ');
+    data.setUint32(16, 16, true);
+    data.setUint16(20, 1, true);
+    data.setUint16(22, 1, true);
+    data.setUint32(24, sampleRate, true);
+    data.setUint32(28, sampleRate * 2, true);
+    data.setUint16(32, 2, true);
+    data.setUint16(34, 16, true);
+    tag(36, 'data');
+    data.setUint32(40, pcmBytes, true);
+    for (let i = 0; i < samples.length; i++) {
+      const pcm = Math.min(32767, Math.max(-32768, Math.round(samples[i] * 32768)));
+      data.setInt16(44 + 2 * i, pcm, true);
+    }
+    return bytes;
+  }
+
+  globalThis.RoomSound = { render, wav };
+})();
+
+</script>
+  <script>
+/* An orthographic cutaway. All floor geometry, including the drag inverse, is in metres. */
+(() => {
+  "use strict";
+
+  const presets = {
+    studio: { width: 6, depth: 4, height: 1.65, floor: "#ead9a5", front: "#c4ad78", end: "#d6bf8a",
+      rear: "#f2dfaa", side: "#dfc58b", cap: "#f6e7bb", panel: "#d7b971", shadow: "#a18a55", line: "#756846" },
+    hall: { width: 14, depth: 10, height: 3.25, floor: "#e8caa2", front: "#b9916c", end: "#d1ac80",
+      rear: "#e3b786", side: "#cf9d6c", cap: "#efd2a7", panel: "#efc99a", shadow: "#a37752", line: "#77604b" },
+    gallery: { width: 24, depth: 9, height: 3.65, floor: "#d6dbd7", front: "#a8b2af", end: "#bbc4be",
+      rear: "#d2d8d4", side: "#b7c2be", cap: "#e4e8e2", panel: "#e1e4de", shadow: "#96a39e", line: "#687773" }
+  };
+  const finishes = { felt: "studio", wood: "hall", stone: "gallery" };
+  const edges = "#625d4e";
+  const sourceInk = "#b84e2d";
+  const listenerInk = "#235952";
+  const tau = Math.PI * 2;
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+
+  function line(c, points, color, weight = 1, dash = []) {
+    c.beginPath();
+    points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    c.strokeStyle = color;
+    c.lineWidth = weight;
+    c.setLineDash(dash);
+    c.stroke();
+    c.setLineDash([]);
+  }
+
+  function face(c, points, fill, outline, weight = 1) {
+    c.beginPath();
+    points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+    if (outline) {
+      c.strokeStyle = outline;
+      c.lineWidth = weight;
+      c.stroke();
+    }
+  }
+
+  function oval(c, x, y, rx, ry, fill, outline, weight = 1) {
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, 0, 0, tau);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (outline) { c.lineWidth = weight; c.strokeStyle = outline; c.stroke(); }
+  }
+
+  function projection(width, height, scene, preset, mini) {
+    const w = scene.width, d = scene.depth, h = preset.height;
+    const thickness = Math.min(w, d) * 0.028;
+    const left = -thickness * 1.08;
+    const right = 1.08 * w + 0.82 * (d + thickness);
+    const top = -0.41 * (d + thickness) - 0.90 * h - thickness * 0.23;
+    const bottom = 0.25 * w + thickness * 0.96;
+    const compact = width < 470;
+    const padX = mini ? Math.min(width * 0.07, 12) : compact ? 20 : 43;
+    const topPad = mini ? height * 0.09 : compact ? 16 : 19;
+    const bottomPad = mini ? height * 0.09 : compact ? 32 : 34;
+    const sy = Math.min((height - topPad - bottomPad) / (bottom - top), (width - padX * 2) / (right - left) * (compact && !mini ? 1.38 : 1.13));
+    const sx = Math.min((width - padX * 2) / (right - left), sy * (mini ? 1.15 : 1.16));
+    const cx = (width - (right - left) * sx) / 2 - left * sx;
+    const cy = topPad + (height - bottomPad - topPad - (bottom - top) * sy) / 2 - top * sy;
+    const project = (x, y, z = 0) => [cx + sx * (1.08 * x + 0.82 * y), cy + sy * (0.25 * x - 0.41 * y - 0.90 * z)];
+    const inverse = (px, py) => {
+      const a = (px - cx) / sx, b = (py - cy) / sy;
+      const det = 1.08 * -0.41 - 0.82 * 0.25;
+      return { x: (-0.41 * a - 0.82 * b) / det, y: (-0.25 * a + 1.08 * b) / det };
+    };
+    return { p: project, inverse, w, d, h, t: thickness, sx, sy };
+  }
+
+  function floor(c, geo, mat, type, mini) {
+    const { p, w, d, t } = geo;
+    const outline = mini ? 0.65 : 1.10;
+    const slab = t * 1.03;
+    const corners = [p(-t, 0), p(w, 0), p(w, d + t), p(-t, d + t)];
+    c.save();
+    c.translate(0, mini ? 1.8 : 4);
+    c.shadowColor = "rgba(54,55,37,.19)";
+    c.shadowBlur = mini ? 3 : 9;
+    c.shadowOffsetY = mini ? 1 : 3;
+    face(c, corners.map(([x, y]) => [x, y + geo.sy * slab * 0.90]), "rgba(72,63,46,.14)");
+    c.restore();
+
+    face(c, [p(-t, 0), p(w, 0), p(w, 0, -slab), p(-t, 0, -slab)], mat.front, edges, outline);
+    face(c, [p(w, 0), p(w, d + t), p(w, d + t, -slab), p(w, 0, -slab)], mat.end, edges, outline);
+    if (!mini) {
+      for (let x = 0; x < w - t * 0.5; x += t * 0.56) {
+        line(c, [p(x, 0, -slab * 0.9), p(x + t * 0.44, 0, -slab * 0.16)], "rgba(68,58,41,.34)", 0.55);
+      }
+      for (let y = 0; y < d; y += t * 0.70) {
+        line(c, [p(w, y, -slab * 0.88), p(w, y + t * 0.37, -slab * 0.15)], "rgba(68,58,41,.25)", 0.5);
+      }
+    }
+    face(c, corners, mat.floor, edges, outline);
+    const quad = (x1, y1, x2, y2) => [p(x1, y1), p(x2, y1), p(x2, y2), p(x1, y2)];
+
+    if (type === "hall") {
+      const rows = mini ? 8 : 21;
+      const plank = d / rows, length = w / 4.1;
+      const wood = ["#e8caa2", "#ecd1ae", "#e5c49a", "#e9cba5", "#ebcfaa", "#e6c69d"];
+      for (let j = 0; j < rows; j++) {
+        const y = j * plank;
+        for (let i = -1; i * length < w; i++) {
+          const start = (i + (j * 3 % 7) / 7) * length;
+          const x1 = Math.max(0, start), x2 = Math.min(w, start + length);
+          if (x2 <= x1) continue;
+          face(c, quad(x1, y, x2, y + plank), wood[(i + 1 + j * 5) % wood.length]);
+          if (!mini && x1 > 0) line(c, [p(x1, y), p(x1, y + plank)], "rgba(92,73,49,.36)", 0.6);
+          if (!mini && (j + i + 1) % 3 === 0) {
+            line(c, [p(x1 + (x2 - x1) * 0.12, y + plank * 0.48), p(x1 + (x2 - x1) * 0.55, y + plank * 0.51), p(x1 + (x2 - x1) * 0.81, y + plank * 0.47)], "rgba(126,96,60,.21)", 0.52);
+          }
+        }
+        line(c, [p(0, y), p(w, y)], "rgba(105,82,54,.43)", mini ? 0.4 : 0.64);
+      }
+      if (!mini) for (let x = 1; x < w; x++) line(c, [p(x, 0), p(x, d)], "rgba(80,78,61,.16)", 0.55, [1.1, 3.0]);
+    } else {
+      const cell = type === "gallery" ? 2 : 1;
+      for (let y = 0; y < d; y += cell) {
+        for (let x = 0; x < w; x += cell) {
+          if ((x / cell + y / cell * 3) % 4 === 0) face(c, quad(x, y, Math.min(w, x + cell), Math.min(d, y + cell)), type === "gallery" ? "#dfe2dc" : "#efdfb2");
+        }
+      }
+      for (let x = cell; x < w; x += cell) line(c, [p(x, 0), p(x, d)], mat.shadow, mini ? 0.38 : 0.62);
+      for (let y = cell; y < d; y += cell) line(c, [p(0, y), p(w, y)], mat.shadow, mini ? 0.38 : 0.62);
+      if (!mini && type === "studio") {
+        for (let x = 0.5; x < w; x += 1) line(c, [p(x, 0), p(x, d)], "rgba(135,118,74,.3)", 0.5, [1.1, 3]);
+        for (let y = 0.5; y < d; y += 1) line(c, [p(0, y), p(w, y)], "rgba(135,118,74,.3)", 0.5, [1.1, 3]);
+      }
+    }
+
+    // A narrow contact shadow where the two walls actually meet the floor.
+    face(c, [p(0, 0), p(t * 1.52, 0), p(t * 1.52, d - t * 1.0), p(w, d - t * 1.0), p(w, d), p(0, d)], "rgba(70,56,39,.13)");
+    line(c, [p(-t, 0), p(w, 0), p(w, d + t)], edges, outline);
+  }
+
+  function wall(c, geo, type, finish, back, mini) {
+    const { p, w, d, h, t } = geo;
+    const mat = presets[finish], len = back ? w : d;
+    const point = (s, z, relief = 0) => back ? p(s, d - relief, z) : p(relief, s, z);
+    const panel = (a, b, low, high, relief = 0) => [point(a, low, relief), point(b, low, relief), point(b, high, relief), point(a, high, relief)];
+    const outline = mini ? 0.6 : 1.05;
+    function surface(a, b, low, high, relief, bay) {
+      if (finish === "gallery") {
+        if (!mini) {
+          const split = a + (b - a) * 0.64;
+          line(c, [point(split, low, relief), point(split, high, relief)], "#aab7ac", 0.75);
+        }
+        return;
+      }
+      const innerLow = low + h * 0.045, innerHigh = high - h * 0.045;
+      const ribs = mini ? 4 : (finish === "hall" ? 12 : 9);
+      for (let j = 1; j < ribs; j++) {
+        const s = a + (b - a) * j / ribs;
+        if (finish === "hall") {
+          line(c, [point(s, innerLow, relief), point(s, innerHigh, relief)], j % 3 === 0 ? "#97714f" : "#af875f", mini ? 0.46 : 0.75);
+          if (!mini) line(c, [point(s + bay * 0.013, innerLow, relief), point(s + bay * 0.013, innerHigh, relief)], "#f6d8b0", 0.75);
+        } else {
+          const z = low + (high - low) * j / ribs;
+          line(c, [point(a + bay * 0.045, z, relief), point(b - bay * 0.045, z, relief)], mat.shadow, mini ? 0.45 : 0.85);
+        }
+      }
+      if (!mini) {
+        line(c, [point(a + bay * 0.03, innerLow, relief), point(b - bay * 0.03, innerLow, relief)], mat.shadow, 0.55);
+        line(c, [point(a + bay * 0.03, innerHigh, relief), point(b - bay * 0.03, innerHigh, relief)], mat.cap, 0.75);
+      }
+    }
+
+    face(c, panel(0, len, 0, h), back ? mat.rear : mat.side, edges, outline);
+    if (type === "gallery") {
+      const courses = 4, blocks = back ? 9 : 5;
+      for (let row = 0; row < courses; row++) {
+        const low = row * h / courses, high = (row + 1) * h / courses;
+        for (let col = -1; col < blocks; col++) {
+          const a = Math.max(0, (col + (row % 2) * 0.50) * len / blocks);
+          const b = Math.min(len, (col + 1 + (row % 2) * 0.50) * len / blocks);
+          if (b <= a) continue;
+          if ((row + col + 2) % 4 === 0) face(c, panel(a, b, low, high), finish === "gallery" ? (back ? "#dce0d9" : "#bdc8c1") : mat.panel);
+          if (a > 0) line(c, [point(a, low), point(a, high)], mat.shadow, mini ? 0.4 : 0.70);
+        }
+        if (row) line(c, [point(0, low), point(len, low)], mat.shadow, mini ? 0.4 : 0.72);
+      }
+      const bays = back ? 4 : 2;
+      for (let i = 0; i < bays; i++) {
+        const a = (i + 0.20) * len / bays, b = (i + 0.78) * len / bays;
+        face(c, panel(a, b, h * 0.23, h * 0.75, t * 0.20), mat.shadow, mat.line, mini ? 0.42 : 0.80);
+        const fill = finish === "gallery" ? (back ? "#e8ebe5" : "#d9dfd8") : (back ? mat.panel : mat.rear);
+        face(c, panel(a, b, h * 0.26, h * 0.78, t * 0.42), fill, mat.line, mini ? 0.44 : 0.72);
+        surface(a, b, h * 0.26, h * 0.78, t * 0.42, len / bays);
+      }
+    } else {
+      const bays = type === "hall" ? (back ? 5 : 3) : (back ? 3 : 2);
+      const bay = len / bays, low = h * 0.205, high = h * 0.84;
+      // The ground rail and wainscot sit behind the raised acoustic cassettes.
+      face(c, panel(0, len, 0, h * 0.125), mat.shadow);
+      line(c, [point(0, h * 0.125), point(len, h * 0.125)], mat.cap, mini ? 0.55 : 1.20);
+      for (let i = 0; i < bays; i++) {
+        const a = (i + 0.07) * bay, b = (i + 0.93) * bay;
+        if (i > 0) line(c, [point(i * bay, h * 0.13), point(i * bay, h)], mat.line, mini ? 0.48 : 0.8);
+        const relief = t * (type === "hall" ? 0.80 : 0.55);
+        face(c, panel(a, b, low - h * 0.035, high - h * 0.035), mat.shadow);
+        face(c, [point(b, low), point(b, high), point(b, high, relief), point(b, low, relief)], mat.shadow, mat.line, mini ? 0.4 : 0.6);
+        face(c, panel(a, b, low, high, relief), back ? mat.panel : mat.rear, mat.line, mini ? 0.48 : 0.82);
+        face(c, [point(a, high), point(b, high), point(b, high, relief), point(a, high, relief)], mat.cap, mat.line, mini ? 0.35 : 0.57);
+        surface(a, b, low, high, relief, bay);
+      }
+      line(c, [point(0, h * 0.93), point(len, h * 0.93)], mat.line, mini ? 0.44 : 0.68);
+    }
+    line(c, [point(0, 0), point(len, 0)], mat.line, outline);
+  }
+
+  function wallCaps(c, geo, mat, mini) {
+    const { p, w, d, h, t } = geo, weight = mini ? 0.62 : 1.08;
+    face(c, [p(-t, 0), p(0, 0), p(0, 0, h), p(-t, 0, h)], mat.end, edges, weight);
+    face(c, [p(w, d), p(w, d + t), p(w, d + t, h), p(w, d, h)], mat.front, edges, weight);
+    face(c, [p(-t, 0, h), p(0, 0, h), p(0, d, h), p(w, d, h), p(w, d + t, h), p(-t, d + t, h)], mat.cap, edges, weight);
+    if (!mini) {
+      for (let z = t * 0.48; z < h - t * 0.48; z += t * 0.7) {
+        line(c, [p(-t, 0, z + t * 0.5), p(0, 0, z)], mat.shadow, 0.55);
+        line(c, [p(w, d, z), p(w, d + t, z + t * 0.46)], mat.shadow, 0.55);
+      }
+      line(c, [p(-t * 0.55, 0, h), p(-t * 0.55, d + t * 0.52, h), p(w, d + t * 0.52, h)], mat.shadow, 0.60);
+    }
+  }
+
+  function architecture(c, geo, mat, type, mini, finish = type) {
+    floor(c, geo, mat, type, mini);
+    wall(c, geo, type, finish, true, mini);
+    wall(c, geo, type, finish, false, mini);
+    wallCaps(c, geo, mat, mini);
+  }
+
+  function dimension(c, a, b, label, offset, compact) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], length = Math.hypot(dx, dy);
+    const nx = -dy / length, ny = dx / length;
+    const shift = (p, n) => [p[0] + n * nx, p[1] + n * ny];
+    const start = shift(a, offset), end = shift(b, offset);
+    line(c, [shift(a, 2), shift(a, offset + 5)], "#96978a", 0.75);
+    line(c, [shift(b, 2), shift(b, offset + 5)], "#96978a", 0.75);
+    const font = compact ? 9 : 10;
+    c.font = font + "px ui-monospace, 'Courier New', monospace";
+    const gap = c.measureText(label).width * 0.54 + 3;
+    const mx = (start[0] + end[0]) * 0.5, my = (start[1] + end[1]) * 0.5;
+    const ux = dx / length, uy = dy / length;
+    line(c, [start, [mx - ux * gap, my - uy * gap]], "#8b8f81", 0.75);
+    line(c, [[mx + ux * gap, my + uy * gap], end], "#8b8f81", 0.75);
+    for (const pt of [start, end]) line(c, [[pt[0] - 2.5, pt[1] + 2.8], [pt[0] + 2.5, pt[1] - 2.8]], "#71786c", 0.83);
+    c.save();
+    c.translate(mx, my); c.rotate(Math.atan2(dy, dx));
+    c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#626c61";
+    c.fillText(label, 0, 0);
+    c.restore();
+  }
+
+  function pathArrow(c, a, b, color) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    if (len < 35) return;
+    const ux = dx / len, uy = dy / len, x = a[0] + dx * 0.55, y = a[1] + dy * 0.55;
+    face(c, [[x + ux * 4.4, y + uy * 4.4], [x - ux * 3.3 - uy * 2.8, y - uy * 3.3 + ux * 2.8], [x - ux * 3.3 + uy * 2.8, y - uy * 3.3 - ux * 2.8]], color);
+  }
+
+  function paths(c, geo, scene, opts, compact) {
+    const p = ({ x, y }) => geo.p(x, y);
+    const s = p(scene.source), l = p(scene.listener);
+    const reflected = opts.showPaths && (opts.paths || []).find(path => path.wall === opts.activeWall && path.bounce);
+    if (reflected) {
+      const b = p(reflected.bounce);
+      line(c, [s, b, l], "rgba(255,247,221,.78)", compact ? 3.2 : 4.4);
+      line(c, [s, b, l], sourceInk, compact ? 1.45 : 1.85, [6, 3]);
+      pathArrow(c, b, l, sourceInk);
+      const r = compact ? 4.0 : 4.3;
+      face(c, [[b[0], b[1] - r], [b[0] + r, b[1]], [b[0], b[1] + r], [b[0] - r, b[1]]], "#fff6df", "#8c3a22", 1.7);
+    }
+    line(c, [s, l], "rgba(255,249,226,.85)", compact ? 3.1 : 4);
+    line(c, [s, l], listenerInk, compact ? 1.7 : 2.05, [1.1, 4]);
+    pathArrow(c, s, l, listenerInk);
+  }
+
+  function glyph(c, role) {
+    c.strokeStyle = "#fff7e6"; c.fillStyle = "#fff7e6"; c.lineWidth = 1.4;
+    if (role === "source") {
+      face(c, [[-5, -1.7], [-2.5, -1.7], [0.2, -4], [0.2, 4], [-2.5, 1.7], [-5, 1.7]], "#fff7e6");
+      c.beginPath(); c.arc(0.1, 0, 3.0, -0.85, 0.85); c.stroke();
+      c.beginPath(); c.arc(0.1, 0, 5.4, -0.85, 0.85); c.stroke();
+    } else {
+      c.beginPath(); c.arc(0, 0.2, 4.8, Math.PI, tau); c.stroke();
+      line(c, [[-4.8, -0.1], [-4.8, 2.7], [-3.0, 3.6], [-3.0, 0.6]], "#fff7e6", 1.65);
+      line(c, [[4.8, -0.1], [4.8, 2.7], [3.0, 3.6], [3.0, 0.6]], "#fff7e6", 1.65);
+    }
+  }
+
+  function marker(c, role, point, k, active, labelLeft) {
+    const [x, y] = point, src = role === "source", color = src ? sourceInk : listenerInk;
+    const dark = src ? "#86412d" : "#24483f", cap = src ? "#de7850" : "#4d8073";
+    c.save(); c.translate(x, y); c.scale(k, k);
+    oval(c, 4.5, 1.7, 15, 5.2, "rgba(68,57,36,.13)");
+    if (active) oval(c, 0, 0, 16.2, 6.3, null, color, 1.0);
+    oval(c, 0, -0.5, 8.6, 3.3, dark);
+    oval(c, 0, -1.8, 8.6, 3.2, cap, dark, 0.75);
+    face(c, [[-2.3, -2], [2.3, -2], [2.3, -13.8], [-2.3, -13.8]], color, dark, 0.78);
+    line(c, [[-1.1, -2.7], [-1.1, -12]], cap, 0.8);
+    oval(c, 1.4, -21.0, 10.4, 10.8, dark);
+    oval(c, 0, -22.2, 10.3, 10.7, color, dark, 0.85);
+    c.save(); c.translate(0, -22.3); glyph(c, role); c.restore();
+
+    const label = src ? "声源" : "听者";
+    c.font = "600 11px system-ui, sans-serif";
+    c.textBaseline = "middle";
+    const width = Math.ceil(c.measureText(label).width) + 11;
+    const start = labelLeft ? -14 - width : 14;
+    face(c, [[start, -30.0], [start + width, -30.0], [start + width, -14.2], [start, -14.2]], "#f7f3e7", src ? "#c88567" : "#7d9d8e", 0.70);
+    c.textAlign = "center"; c.fillStyle = dark;
+    c.fillText(label, start + width / 2, -21.6);
+    c.restore();
+  }
+
+  function style() {
+    if (document.getElementById("room-stage-styles")) return;
+    const tag = document.createElement("style");
+    tag.id = "room-stage-styles";
+    tag.textContent = `
+      .room-stage-view { position:relative; isolation:isolate; }
+      .room-stage-view > .room-stage-drawing { position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+      .room-stage-view > button.room-stage-handle {
+        position:absolute; z-index:1; height:46px; width:44px; min-width:0; min-height:0;
+        transform:translate(-50%,-84%); touch-action:none; cursor:grab; user-select:none;
+        background:transparent; color:transparent; border:0; padding:0; margin:0;
+        border-radius:45%; box-shadow:none; transition:none; -webkit-tap-highlight-color:transparent;
+      }
+      .room-stage-view > button.room-stage-handle:focus-visible { outline:2px solid #245e53; outline-offset:2px; }
+      .room-stage-view > button.room-stage-handle:active { cursor:grabbing; }
+      .room-stage-view > button.room-stage-handle[data-selected="true"] { z-index:2; }
+    `;
+    document.head.appendChild(tag);
+  }
+
+  function mount(host, { onMove, onSelect }) {
+    style();
+    host.classList.add("room-stage-view");
+    const drawing = document.createElement("canvas");
+    drawing.className = "room-stage-drawing";
+    drawing.setAttribute("aria-hidden", "true");
+    host.appendChild(drawing);
+    const ctx = drawing.getContext("2d");
+    const handles = {};
+    let scene, opts, geo, drag = null, animation = 0, pulseStart = null;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const clock = () => performance.now();
+
+    function redraw() {
+      if (!scene) return;
+      const width = host.clientWidth, height = host.clientHeight;
+      if (width < 1 || height < 1) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 3);
+      const pixelW = Math.round(width * ratio), pixelH = Math.round(height * ratio);
+      if (drawing.width !== pixelW || drawing.height !== pixelH) { drawing.width = pixelW; drawing.height = pixelH; }
+      ctx.setTransform(pixelW / width, 0, 0, pixelH / height, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      const type = Object.hasOwn(presets, opts.preset) ? opts.preset : "hall", mat = presets[type];
+      geo = projection(width, height, scene, mat, false);
+      architecture(ctx, geo, mat, type, false, finishes[opts.material] || type);
+      const { p, w, d, t } = geo, compact = width < 470;
+      const offset = compact ? 12 : 16;
+      dimension(ctx, p(0, 0, -t), p(w, 0, -t), w + " m", offset, compact);
+      dimension(ctx, p(w, 0, -t), p(w, d, -t), d + " m", offset, compact);
+      paths(ctx, geo, scene, opts, compact);
+      if (pulseStart !== null) {
+        const age = (clock() - pulseStart) / 1050;
+        if (age < 1 && !reduceMotion.matches) {
+          const { x, y } = scene.source;
+          // Clip the wavefront to the plan, including when a pin sits on a wall.
+          ctx.save(); ctx.beginPath();
+          [p(0, 0), p(w, 0), p(w, d), p(0, d)].forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+          ctx.closePath(); ctx.clip();
+          for (const lag of [0, 0.16, 0.32]) {
+            const phase = age - lag;
+            if (phase < 0) continue;
+            const radius = phase * Math.max(w, d) * 0.78;
+            const ring = Array.from({ length: 81 }, (_, i) => p(x + Math.cos(i * tau / 80) * radius, y + Math.sin(i * tau / 80) * radius));
+            line(ctx, ring, "rgba(180,79,42," + (0.60 * (1 - phase)) + ")", 1.3);
+          }
+          ctx.restore();
+        } else pulseStart = null;
+      }
+      const k = compact ? 1.03 : 1.10;
+      const positions = {};
+      for (const role of ["source", "listener"]) {
+        const pt = p(scene[role].x, scene[role].y), handle = handles[role];
+        positions[role] = pt;
+        handle.style.left = pt[0] + "px"; handle.style.top = pt[1] + "px";
+        handle.dataset.selected = String(role === opts.selected);
+        handle.setAttribute("aria-pressed", String(role === opts.selected));
+        handle.title = (role === "source" ? "声源" : "听者") + " · " + scene[role].x.toFixed(1) + ", " + scene[role].y.toFixed(1) + " m";
+      }
+      const roles = ["source", "listener"].sort((a, b) => positions[a][1] - positions[b][1]);
+      for (const role of roles) {
+        const pos = positions[role], other = positions[role === "source" ? "listener" : "source"];
+        // Labels face away from each other to stay readable for adjacent handles.
+        let leftLabel = pos[0] === other[0] ? role === "source" : pos[0] < other[0];
+        if (pos[0] < 56 * k) leftLabel = false;
+        if (pos[0] > width - 56 * k) leftLabel = true;
+        marker(ctx, role, pos, k, role === opts.selected, leftLabel);
+      }
+    }
+
+    function pointFromEvent(e) {
+      const rect = drawing.getBoundingClientRect();
+      return geo.inverse((e.clientX - rect.left) * host.clientWidth / rect.width, (e.clientY - rect.top) * host.clientHeight / rect.height);
+    }
+
+    function move(role, x, y) {
+      onMove(role, { x: +clamp(x, 0, scene.width).toFixed(3), y: +clamp(y, 0, scene.depth).toFixed(3) });
+    }
+
+    for (const [role, name] of [["source", "声源位置"], ["listener", "听者位置"]]) {
+      const handle = document.createElement("button");
+      handle.type = "button";
+      handle.className = "room-stage-handle";
+      handle.dataset.role = role;
+      handle.setAttribute("aria-label", name);
+      handle.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight");
+      host.appendChild(handle);
+      handles[role] = handle;
+      handle.addEventListener("pointerdown", e => {
+        if (drag || e.button !== 0 || !geo) return;
+        const pt = pointFromEvent(e);
+        drag = { id: e.pointerId, role, dx: scene[role].x - pt.x, dy: scene[role].y - pt.y };
+        handle.setPointerCapture(e.pointerId);
+        if (opts.selected !== role) onSelect(role);
+      });
+      handle.addEventListener("pointermove", e => {
+        if (!drag || drag.id !== e.pointerId || drag.role !== role) return;
+        const pt = pointFromEvent(e);
+        move(role, pt.x + drag.dx, pt.y + drag.dy);
+      });
+      const end = e => { if (drag && drag.id === e.pointerId) drag = null; };
+      handle.addEventListener("pointerup", end);
+      handle.addEventListener("pointercancel", end);
+      handle.addEventListener("lostpointercapture", end);
+      handle.addEventListener("click", e => {
+        if (e.detail === 0 && opts.selected !== role) onSelect(role);
+      });
+      handle.addEventListener("keydown", e => {
+        if (!scene) return;
+        const deltas = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, -1], ArrowUp: [0, 1] };
+        const delta = deltas[e.key];
+        if (!delta) return;
+        e.preventDefault();
+        if (opts.selected !== role) onSelect(role);
+        const step = e.shiftKey ? 1 : 0.1;
+        move(role, scene[role].x + step * delta[0], scene[role].y + step * delta[1]);
+      });
+    }
+
+    if ("ResizeObserver" in window) new ResizeObserver(redraw).observe(host);
+    window.addEventListener("resize", redraw);
+    if (document.fonts) document.fonts.ready.then(redraw);
+    function frame() {
+      redraw();
+      animation = pulseStart === null ? 0 : requestAnimationFrame(frame);
+    }
+    return {
+      update(nextScene, nextOpts) { scene = nextScene; opts = nextOpts; redraw(); },
+      pulse() {
+        if (reduceMotion.matches || !scene) return;
+        pulseStart = clock();
+        if (!animation) animation = requestAnimationFrame(frame);
+      }
+    };
+  }
+
+  function thumbnail(canvas, preset) {
+    const mat = presets[preset];
+    if (!mat) return;
+    const c = canvas.getContext("2d"), width = canvas.width, height = canvas.height;
+    if (!width || !height) return;
+    // Use logical pixels for line weights at any supplied backing resolution.
+    const scale = Math.min(width / 124, height / 68);
+    const w = width / scale, h = height / scale;
+    c.save(); c.scale(scale, scale);
+    c.fillStyle = "#f2f1e7"; c.fillRect(0, 0, w, h);
+    c.lineCap = "round"; c.lineJoin = "round";
+    const geo = projection(w, h, mat, mat, true);
+    architecture(c, geo, mat, preset, true);
+    c.restore();
+  }
+
+  globalThis.RoomStage = { mount, thumbnail };
+})();
+
+</script>
+  <script>
+(() => {
+  "use strict";
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  const height = 166;
+  const top = 24;
+  const baseline = 136;
+  const colors = ["#17645d", "#b24c31", "#a2b7b0"];
+  const wallNames = { left: "左墙", right: "右墙", front: "前墙", back: "后墙" };
+
+  const styles = `
+    .rt-chart { min-width: 0; color: #283d38; font-family: inherit; }
+    .rt-chart .rt-plot { width: 100%; height: 166px; display: block; overflow: visible; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+    .rt-chart .rt-plot:focus-visible, .rt-chart button:focus-visible { outline: 2px solid #17645d; outline-offset: 2px; }
+    .rt-chart .rt-plot text { fill: #52655e; font-size: 10px; font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums; }
+    .rt-chart .rt-plot .rt-axis-label { font-family: inherit; font-size: 10px; fill: #4f625a; }
+    .rt-chart .rt-inspector { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 34px; padding: 4px 0 0; border-top: 1px solid #d7dfd8; box-sizing: border-box; }
+    .rt-chart .rt-record { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 9px; color: #394f46; font-size: 11px; line-height: 1.5; }
+    .rt-chart .rt-name { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+    .rt-chart .rt-name::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--rt-tap); border-radius: 50%; }
+    .rt-chart .rt-value { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .rt-chart .rt-controls { display: flex; flex: none; gap: 3px; }
+    .rt-chart .rt-controls button { display: grid; place-items: center; min-width: 28px; width: 28px; min-height: 28px; height: 28px; padding: 0; color: #354e45; border: 1px solid #c6d0c7; border-radius: 3px; background: transparent; box-shadow: none; cursor: pointer; }
+    .rt-chart .rt-controls button:hover:enabled { background: #e6eee7; border-color: #829f92; }
+    .rt-chart .rt-controls button:disabled { opacity: .38; cursor: default; }
+  `;
+
+  function addSVG(parent, tag, attributes, caption) {
+    const element = document.createElementNS(svgNS, tag);
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    if (caption !== undefined) element.textContent = caption;
+    parent.append(element);
+    return element;
+  }
+
+  function colorOf(path) {
+    return colors[Math.min(path.order, 2)];
+  }
+
+  function labelOf(path) {
+    if (path.order === 0) return "直达声";
+    const wall = wallNames[path.wall];
+    return wall ? `${wall} · ${path.order} 阶` : `${path.order} 阶反射`;
+  }
+
+  // Choose readable millisecond intervals while retaining a linear axis.
+  function tickStep(duration, columns) {
+    const rough = duration / columns;
+    const scale = 10 ** Math.floor(Math.log10(rough));
+    const multiple = [1, 2, 2.5, 5, 10].find(value => value * scale >= rough);
+    return multiple * scale;
+  }
+
+  function mount(host, { onInspect } = {}) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "rt-chart";
+    wrapper.innerHTML = `<style>${styles}</style>
+      <svg class="rt-plot" tabindex="0" role="slider" aria-label="按到达时间检查声程" aria-description="用左右方向键切换声程，Home 和 End 跳至首尾。" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"></svg>
+      <div class="rt-inspector">
+        <div class="rt-record"><span class="rt-name"></span><span class="rt-value rt-time"></span><span class="rt-value rt-distance"></span><span class="rt-value rt-gain"></span></div>
+        <div class="rt-controls"><button type="button" aria-label="上一条声程" title="上一条声程"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><button type="button" aria-label="下一条声程" title="下一条声程"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+      </div>`;
+    host.replaceChildren(wrapper);
+    const plot = wrapper.querySelector(".rt-plot");
+    const [name, time, distance, gain] = wrapper.querySelector(".rt-record").children;
+    const [previous, next] = wrapper.querySelectorAll("button");
+    let paths = [];
+    let peaks = [];
+    let chosen = -1;
+    let hovered = -1;
+    let activeWall;
+    let width;
+    let marker;
+
+    function summary(index) {
+      const path = paths[index];
+      if (!path) return "暂无声程";
+      return `第 ${index + 1} 条，共 ${paths.length} 条，${labelOf(path)}，到达 ${(path.time * 1000).toFixed(1)} 毫秒，声程 ${path.distance.toFixed(2)} 米，相对增益 ${peaks[index].gain.toFixed(3)}`;
+    }
+
+    function showInspection() {
+      const index = hovered >= 0 ? hovered : chosen;
+      const path = paths[index];
+      previous.disabled = chosen <= 0;
+      next.disabled = chosen < 0 || chosen >= paths.length - 1;
+      plot.setAttribute("aria-valuemax", Math.max(1, paths.length));
+      plot.setAttribute("aria-valuenow", Math.max(1, chosen + 1));
+      plot.setAttribute("aria-valuetext", summary(chosen));
+      name.textContent = path ? labelOf(path) : "暂无声程";
+      name.style.setProperty("--rt-tap", path ? colorOf(path) : colors[2]);
+      time.textContent = path ? `到达 ${(path.time * 1000).toFixed(1)} ms` : "";
+      distance.textContent = path ? `${path.distance.toFixed(2)} m` : "";
+      gain.textContent = path ? `×${peaks[index].gain.toFixed(3)}` : "";
+      marker.replaceChildren();
+      if (!path) return;
+      const { x, y } = peaks[index];
+      const ink = path.order > 1 ? "#57746a" : colorOf(path);
+      addSVG(marker, "line", { x1: x, y1: top, x2: x, y2: baseline, stroke: ink, opacity: 0.45, "stroke-dasharray": "2 3" });
+      addSVG(marker, "circle", { cx: x, cy: y, r: 4, fill: "#fff", stroke: ink, "stroke-width": 1.7 });
+    }
+
+    function draw() {
+      width = Math.max(1, wrapper.getBoundingClientRect().width);
+      const left = 34;
+      const right = Math.max(left + 1, width - 9);
+      const duration = Math.max(1, ...paths.map(path => path.time * 1000));
+      const step = tickStep(duration, Math.max(2, Math.floor((right - left) / 57)));
+      const extent = Math.ceil(duration / step) * step;
+      const xAt = ms => left + ms / extent * (right - left);
+      const yAt = relative => baseline - relative * (baseline - top);
+      const directGain = paths.find(path => path.order === 0)?.gain || 1;
+      peaks = paths.map(path => {
+        const relative = path.gain / directGain;
+        return { x: xAt(path.time * 1000), y: yAt(relative), gain: relative };
+      });
+
+      plot.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      plot.replaceChildren();
+      const grid = addSVG(plot, "g", { "aria-hidden": "true" });
+      addSVG(grid, "rect", { x: left, y: top, width: right - left, height: baseline - top, fill: "#fcfdfa" });
+      addSVG(grid, "text", { x: 0, y: 12, class: "rt-axis-label" }, "增益（相对直达声）");
+      addSVG(grid, "text", { x: right, y: 12, "text-anchor": "end", class: "rt-axis-label" }, "到达时间 (ms)");
+      for (let tick = 0; tick <= 4; tick++) {
+        const y = yAt(tick / 4);
+        addSVG(grid, "line", { x1: left, x2: right, y1: y, y2: y, stroke: tick === 0 ? "#91a399" : "#dbe2db", "stroke-dasharray": tick % 2 ? "2 3" : "none" });
+        if (tick % 2 === 0) addSVG(grid, "text", { x: left - 7, y: y + 3, "text-anchor": "end" }, (tick / 4).toFixed(1));
+      }
+      const intervals = Math.round(extent / step);
+      for (let tick = 0; tick <= intervals; tick++) {
+        const x = xAt(tick * step);
+        addSVG(grid, "line", { x1: x, x2: x, y1: top, y2: baseline, stroke: "#e1e7e0" });
+        addSVG(grid, "line", { x1: x, x2: x, y1: baseline, y2: baseline + 4, stroke: "#8d9f94" });
+        addSVG(grid, "text", { x, y: baseline + 16, "text-anchor": tick === intervals ? "end" : "middle" }, Number((tick * step).toPrecision(8)));
+      }
+      const stems = addSVG(plot, "g", { "aria-hidden": "true" });
+      // Draw rarer low-order events last so they remain visible at coincident times.
+      for (const category of [2, 1, 0]) {
+        const group = addSVG(stems, "g", { stroke: colors[category], fill: colors[category], "stroke-width": [2.5, 2.2, 1.35][category] });
+        paths.forEach((path, index) => {
+          if (Math.min(path.order, 2) !== category) return;
+          const { x, y } = peaks[index];
+          addSVG(group, "line", { x1: x, x2: x, y1: baseline, y2: y, "data-tap": index });
+          if (category < 2) addSVG(group, "circle", { cx: x, cy: y, r: category === 0 ? 2.8 : 2.1, stroke: "none" });
+        });
+      }
+      marker = addSVG(plot, "g", { "aria-hidden": "true", "pointer-events": "none" });
+      showInspection();
+    }
+
+    function hitTest(event) {
+      const bounds = plot.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) * width / bounds.width;
+      const y = (event.clientY - bounds.top) * height / bounds.height;
+      const tolerance = event.pointerType === "touch" ? 23 : 12;
+      let best = -1;
+      let bestScore = Infinity;
+      peaks.forEach((peak, index) => {
+        const dx = x - peak.x;
+        const dy = Math.max(0, peak.y - y, y - baseline);
+        if (Math.hypot(dx, dy) > tolerance) return;
+        // Include a small tip-distance penalty to distinguish overlapping stems.
+        const score = dx * dx + dy * dy + Math.min(140, Math.abs(y - peak.y)) * 0.08;
+        if (score < bestScore) {
+          best = index;
+          bestScore = score;
+        }
+      });
+      return best;
+    }
+
+    function select(index) {
+      if (!paths[index]) return;
+      chosen = index;
+      hovered = -1;
+      showInspection();
+      onInspect?.(paths[index]);
+    }
+
+    plot.addEventListener("pointermove", event => {
+      if (event.pointerType === "touch") return;
+      const index = hitTest(event);
+      if (index === hovered) return;
+      hovered = index;
+      plot.style.cursor = index >= 0 ? "pointer" : "";
+      showInspection();
+    });
+    plot.addEventListener("pointerleave", () => {
+      if (hovered < 0) return;
+      hovered = -1;
+      plot.style.cursor = "";
+      showInspection();
+    });
+    plot.addEventListener("click", event => select(hitTest(event)));
+    plot.addEventListener("keydown", event => {
+      if (!paths.length) return;
+      const destinations = { ArrowRight: chosen + 1, ArrowUp: chosen + 1, ArrowLeft: chosen - 1, ArrowDown: chosen - 1, Home: 0, End: paths.length - 1, Enter: chosen, " ": chosen };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      select(Math.max(0, Math.min(paths.length - 1, destinations[event.key])));
+    });
+    previous.addEventListener("click", () => select(chosen - 1));
+    next.addEventListener("click", () => select(chosen + 1));
+
+    function update(newPaths, newWall) {
+      const changedPaths = newPaths !== paths;
+      const old = paths[chosen];
+      paths = newPaths;
+      if (changedPaths) {
+        hovered = -1;
+        chosen = old ? paths.findIndex(path => path.ix === old.ix && path.iy === old.iy) : -1;
+      }
+      if (newWall && (activeWall !== newWall || chosen < 0)) {
+        hovered = -1;
+        const match = paths.findIndex(path => path.wall === newWall);
+        if (match >= 0) chosen = match;
+      }
+      if (chosen < 0 && paths.length) chosen = 0;
+      activeWall = newWall;
+      if (changedPaths || !marker) draw();
+      else showInspection();
+    }
+
+    draw();
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => {
+        if (wrapper.getBoundingClientRect().width !== width) draw();
+      }).observe(wrapper);
+    } else {
+      window.addEventListener("resize", draw);
+    }
+    return { update };
+  }
+
+  globalThis.RoomChart = { mount };
+})();
+
+</script>
+  <script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const iconPaths = {
+    position: '<circle cx="12" cy="12" r="6.5"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1.2"/>',
+    book: '<path d="M3 4.5c3.4-.8 6-.2 9 1.6 3-1.8 5.6-2.4 9-1.6v14c-3.6-.7-6-.1-9 1.5-3-1.6-5.4-2.2-9-1.5zM12 6.1V20"/>',
+    download: '<path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/>',
+    cube: '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>',
+    chart: '<path d="M3 3v18h18M7 16v-4m4 4V6m4 10v-6m4 6v-3"/>',
+    rooms: '<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+    sliders: '<path d="M3 7h5m4 0h9M3 17h11m4 0h3"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/>',
+    play: '<path fill="currentColor" stroke="none" d="M7 3.9a.8.8 0 0 1 1.2-.7l12 8.1a.8.8 0 0 1 0 1.4l-12 8a.8.8 0 0 1-1.2-.6z"/>',
+    volume: '<path d="M3 9h4l5-4v14l-5-4H3zM16 8c2.6 2.5 2.6 5.5 0 8m3-11c4.2 4.1 4.2 9.9 0 14"/>',
+    reset: '<path d="M3.5 10A8.5 8.5 0 1 1 5.4 17M3.5 4v6h6"/>',
+    close: '<path d="m5 5 14 14M19 5 5 19"/>'
+  };
+  for (const element of document.querySelectorAll('[data-icon]')) {
+    element.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + iconPaths[element.dataset.icon] + '</svg>';
+  }
+
+  const presets = {
+    studio: { name: '吸音小室', width: 6, depth: 4, material: 'felt' },
+    hall: { name: '木质排练厅', width: 14, depth: 10, material: 'wood' },
+    gallery: { name: '石砌长廊', width: 24, depth: 9, material: 'stone' }
+  };
+  const materials = {
+    felt: { name: '软毡', reflection: .34 },
+    wood: { name: '木板', reflection: .78 },
+    stone: { name: '石材', reflection: .93 }
+  };
+  const kinds = { clap: '拍手', knock: '木击', click: '短脉冲' };
+  const state = { preset: 'hall', kind: 'clap', material: 'wood', selected: 'source', showPaths: true, activeWall: 'back' };
+  let scene, paths, stage, chart, context, playing, playbackVersion = 0, noticeTimer;
+
+  function notify(message) {
+    const notice = byId('feedback');
+    clearTimeout(noticeTimer);
+    notice.textContent = message;
+    noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2600);
+  }
+
+  function positionScene() {
+    const {width, depth} = presets[state.preset];
+    scene = { width, depth, reflection: materials[state.material].reflection,
+      source: {x: width*.25, y: depth*.32}, listener: {x: width*.75, y: depth*.56} };
+  }
+  function optionGroup(parent, entries, field, textFor, onChoose) {
+    for (const [id, entry] of Object.entries(entries)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset[field] = id;
+      if (field === 'preset') button.className = 'room-option';
+      button.innerHTML = textFor(id, entry);
+      button.addEventListener('click', () => onChoose(id));
+      parent.append(button);
+    }
+  }
+  function markGroup(field) {
+    for (const button of document.querySelectorAll('button[data-' + field + ']')) {
+      button.setAttribute('aria-pressed', String(button.dataset[field] === state[field]));
+    }
+  }
+  function stageUpdate() {
+    stage.update(scene, { ...state, paths });
+  }
+  function update() {
+    scene.reflection = materials[state.material].reflection;
+    paths = RoomModel.compute(scene);
+    const direct = paths.find(p => p.order === 0);
+    const first = paths.find(p => p.order === 1);
+    byId('distance').textContent = direct.distance.toFixed(2);
+    byId('delay').textContent = ((first.time - direct.time) * 1000).toFixed(2);
+    byId('path-count').textContent = paths.length + ' 条声路';
+    const room = presets[state.preset];
+    byId('plate-code').textContent = room.name + '  /  ' + room.width + ' × ' + room.depth + ' m';
+    byId('wall').value = state.activeWall;
+    byId('wall').disabled = !state.showPaths;
+    stageUpdate();
+    chart.update(paths,state.activeWall);
+  }
+
+  optionGroup(byId('presets'),presets,'preset',(id,room) =>
+    '<canvas width="156" height="106" aria-hidden="true"></canvas><span><strong>' + room.name + '</strong><small>' + room.width + ' × ' + room.depth + ' m</small></span><i class="room-radio" aria-hidden="true"></i>',
+    id => {
+      if (id === state.preset) return;
+      state.preset = id;
+      state.material = presets[id].material;
+      positionScene();
+      markGroup('preset'); markGroup('material'); update();
+    });
+  optionGroup(byId('materials'),materials,'material',(id,m) => '<i class="swatch ' + id + '" aria-hidden="true"></i>' + m.name,
+    id => { state.material = id; markGroup('material'); update(); });
+  optionGroup(byId('kinds'),kinds,'kind',(id,name) => name,
+    id => { state.kind = id; markGroup('kind'); });
+  for (const button of byId('presets').children) RoomStage.thumbnail(button.querySelector('canvas'),button.dataset.preset);
+  stage = RoomStage.mount(byId('stage'),{
+    onMove(role, position) { scene[role] = { x: Math.max(0,Math.min(scene.width,position.x)), y: Math.max(0,Math.min(scene.depth,position.y)) }; update(); },
+    onSelect(role) { state.selected = role; stageUpdate(); }
+  });
+  chart = RoomChart.mount(byId('chart'),{ onInspect(path) {
+    if (!path.wall) return;
+    state.activeWall = path.wall;
+    byId('wall').value = path.wall;
+    stageUpdate();
+    chart.update(paths,state.activeWall);
+  }});
+  byId('paths').addEventListener('change', event => { state.showPaths = event.target.checked; byId('wall').disabled = !state.showPaths; stageUpdate(); });
+  byId('wall').addEventListener('change',event => { state.activeWall = event.target.value; stageUpdate(); chart.update(paths,state.activeWall); });
+  byId('reset').addEventListener('click',() => { positionScene(); update(); notify('声源和听者已回到初始位置'); });
+  for (const field of ['preset','material','kind']) markGroup(field);
+  positionScene(); update();
+
+  async function play(dry) {
+    const version = ++playbackVersion;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) throw new Error('no Web Audio');
+      context ||= new AudioCtx();
+      if (context.state !== 'running') await context.resume();
+      if (version !== playbackVersion) return;
+      if (playing) { playing.stop(); playing = null; }
+      const {samples,sampleRate} = RoomSound.render(paths,state.kind,dry);
+      const buffer = context.createBuffer(1,samples.length,sampleRate);
+      buffer.copyToChannel(samples,0);
+      const source = context.createBufferSource();
+      source.buffer = buffer; source.connect(context.destination);
+      source.onended = () => { source.disconnect(); if (playing === source) playing = null; };
+      playing = source;
+      source.start();
+      stage.pulse();
+      notify((dry ? '仅听直达声' : presets[state.preset].name) + ' · ' + kinds[state.kind]);
+    } catch { notify('浏览器未能播放音频，可导出 WAV 后试听。'); }
+  }
+  byId('play').addEventListener('click',() => play(false));
+  byId('dry').addEventListener('click',() => play(true));
+  byId('export').addEventListener('click',() => {
+    try {
+      const bytes = RoomSound.wav(RoomSound.render(paths,state.kind,false));
+      const url = URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
+      const a = document.createElement('a');
+      a.href = url; a.download = 'roomtone-' + state.preset + '-' + state.material + '-' + state.kind + '.wav';
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url),10000);
+      notify('已生成当前空间的 WAV');
+    } catch { notify('WAV 生成失败，请重试。'); }
+  });
+  const coords = byId('coords');
+  function fillCoords() {
+    const point = scene[byId('point-role').value];
+    byId('coord-x').max = scene.width;
+    byId('coord-y').max = scene.depth;
+    byId('coord-x').value = Number(point.x.toFixed(3));
+    byId('coord-y').value = Number(point.y.toFixed(3));
+    byId('coord-range').textContent = 'X 范围 0–' + scene.width + ' m，Y 范围 0–' + scene.depth + ' m。';
+  }
+  byId('coords-open').addEventListener('click',() => {
+    byId('point-role').value = state.selected;
+    fillCoords(); coords.showModal();
+  });
+  byId('point-role').addEventListener('change',fillCoords);
+  byId('coords-close').addEventListener('click',() => coords.close());
+  byId('coord-form').addEventListener('submit',event => {
+    event.preventDefault();
+    state.selected = byId('point-role').value;
+    scene[state.selected] = { x: byId('coord-x').valueAsNumber, y: byId('coord-y').valueAsNumber };
+    update(); coords.close();
+    notify('坐标已更新');
+  });
+  const manual = byId('manual');
+  byId('guide').addEventListener('click',() => manual.showModal());
+  byId('close-guide').addEventListener('click',() => manual.close());
+  manual.addEventListener('click',event => {
+    const rect = manual.getBoundingClientRect();
+    if (event.target === manual && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) manual.close();
+  });
+})();
+
+</script>
+</body>
+</html>
