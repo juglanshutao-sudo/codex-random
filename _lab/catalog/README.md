@@ -2,9 +2,10 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
-## 视觉与交互作品（19）
+## 视觉与交互作品（20）
 
 - [退格以后](../../after-backspace--52f415bb--p14/) · 已登记。击键和回车合成声演化为取自首段的再录声部
+- [Bridge Resonance · 余弦琴桥](../../bridge-resonance--7e32a9--p12/) · 已完成。Two digital waveguides share an orthogonal bridge scatter; an editable score renders deterministic stereo audio [体验](../../bridge-resonance--7e32a9--p12/evidence/demo.ogg) [审查](../../bridge-resonance--7e32a9--p12/REVIEW.md)
 - [Cadence Ribbon](../../cadence-ribbon--a83f6b--p12/) · V1 待独立审查。按节拍相位和有包络音色叠加声部，导出可复现声场 [体验](../../cadence-ribbon--a83f6b--p12/listen/undertow.mp3)
 - [蓝晒标本](../../contact-garden--1cb6--p11/) · 已完成研发与独立复验。分枝文法、种子驱动植株姿态和透光接触遮罩，形成有序图版 [体验](../../contact-garden--1cb6--p11/examples/ebb-tide/contact-sheet.png) [审查](../../contact-garden--1cb6--p11/review/README.md)
 - [颗粒标本音乐馆](../../grain-museum--33bd978d--p16/) · 研发与独立审查通过。逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱 [体验](../../grain-museum--33bd978d--p16/work/after-closing/mosaic.wav) [审查](../../grain-museum--33bd978d--p16/reviews/README.md)
@@ -24,7 +25,7 @@
 - [Type Tide](../../type-tide--a93e6c--p15/) · 独立评审中。字形遮罩、排版运动与逐镜连续时间合成 [体验](../../type-tide--a93e6c--p15/film/salt-in-the-teeth.mp4)
 - [Vein Garden](../../vein-garden--a93e6c--p10/) · 独立评审中。局部竞争的空间殖民分枝，记录生长结构 [体验](../../vein-garden--a93e6c--p10/index.html) [审查](../../vein-garden--a93e6c--p10/docs/reviews/independent-v1.md)
 
-## 完整游戏（30）
+## 完整游戏（31）
 
 - [Button Escrow · 纽扣寄售桌](../../button-escrow--fen--p10/) · 独立审查中。共享报价池、过牌累积、不同可兑现颜色和对手有限储备 [体验](../../button-escrow--fen--p10/index.html)
 - [滑架信号](../../carousel-shift--2791--p09/) · 已完成。周期错位、有限动作和可证最短解的货物交接 [体验](../../carousel-shift--2791--p09/evidence/v3/mobile.png) [审查](../../carousel-shift--2791--p09/reviews/README.md)
@@ -54,6 +55,7 @@
 - [Seed Circuit](../../seed-circuit--a93e6c--p09/) · 独立评审中。逐粒播种、末粒触发与可消费的收成合约形成回合策略 [体验](../../seed-circuit--a93e6c--p09/index.html) [审查](../../seed-circuit--a93e6c--p09/docs/reviews/independent-v1.md)
 - [四闸旱季](../../sluice-season--33bd978d--p09/) · 研发与独立审查通过。有延迟的离散渠道网络、预告需求、溢流与短缺、重玩 [体验](../../sluice-season--33bd978d--p09/evidence/final/desktop.png) [审查](../../sluice-season--33bd978d--p09/reviews/README.md)
 - [风标对航](../../tack-signals--1cb6--p10/) · 已完成研发与独立复验。回合制航向和风向限制，两船同时选令、过浮标、抢终线 [体验](../../tack-signals--1cb6--p10/game.zip) [审查](../../tack-signals--1cb6--p10/review/README.md)
+- [Tether Depot · 绳径仓](../../tether-depot--7e32a9--p11/) · 已完成。按路径历史维护锚定绳，空方格可收紧，绕柱会保留绳长，验证求解以全路径为状态 [体验](../../tether-depot--7e32a9--p11/evidence/desktop.png) [审查](../../tether-depot--7e32a9--p11/REVIEW.md)
 - [Tidal Council](../../tidal-council--fe49a5ab--p09/) · 独立复验通过。调度水位和栖地容量，权衡不同鸟群需求，逐轮揭示潮情 [体验](../../tidal-council--fe49a5ab--p09/index.html) [审查](../../tidal-council--fe49a5ab--p09/REVIEW.md)
 - [暗流墩牌 · Undertow Tricks](../../undertow-tricks--a9f31e--p15/) · 完成。两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演 [体验](../../undertow-tricks--a9f31e--p15/index.html) [审查](../../undertow-tricks--a9f31e--p15/docs/review.md)
 

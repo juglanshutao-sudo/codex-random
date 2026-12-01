@@ -1,0 +1,16 @@
+127.0.0.1 - - [02/Dec/2026 03:47:44] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:47:44] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:47:44] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:47:44] "GET /model.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:47:44] code 404, message File not found
+127.0.0.1 - - [02/Dec/2026 03:47:44] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 03:47:44] code 404, message File not found
+127.0.0.1 - - [02/Dec/2026 03:47:44] "GET /favicon.ico HTTP/1.1" 404 -
+Chromium 156.0.8078.79
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/bridge-resonance--7e32a9--p12/browser_test.py", line 70, in <module>
+    run(browser, 1440, 1000, "desktop.png")
+  File "/workspace/work/lab-1202-7e32a9/bridge-resonance--7e32a9--p12/browser_test.py", line 45, in run
+    assert (track.getframerate(), track.getnchannels(), track.getsampwidth(), track.getnframes()) == (48000, 2, 2, 211200)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

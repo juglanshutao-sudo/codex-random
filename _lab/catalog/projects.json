@@ -208,6 +208,21 @@
     "path": "brickbill--fe49a5ab--p08"
   },
   {
+    "title": "Bridge Resonance · 余弦琴桥",
+    "summary": "Two digital waveguides share an orthogonal bridge scatter; an editable score renders deterministic stereo audio",
+    "category": "A",
+    "status": "已完成",
+    "source": "bridge-resonance--7e32a9--p12/project.json",
+    "source_sha256": "b81d019a2d300ea8d70d92f95a1f89e6518ff0dad6dec2a05f42f1a1cced419c",
+    "project_id": "20261202-7e32a9-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.ogg",
+    "run": "Open index.html in a Web Audio browser",
+    "batch_id": "20261202-7e32a9",
+    "path": "bridge-resonance--7e32a9--p12"
+  },
+  {
     "title": "Button Escrow · 纽扣寄售桌",
     "summary": "共享报价池、过牌累积、不同可兑现颜色和对手有限储备",
     "category": "B",
@@ -4287,6 +4302,21 @@
     "source": "tessera-ledger/README.md",
     "source_sha256": "4842485d28ee6a587a68f0526153fdd0d123a751ddc03d6bfd95689a8a4779bc",
     "path": "tessera-ledger"
+  },
+  {
+    "title": "Tether Depot · 绳径仓",
+    "summary": "按路径历史维护锚定绳，空方格可收紧，绕柱会保留绳长，验证求解以全路径为状态",
+    "category": "B",
+    "status": "已完成",
+    "source": "tether-depot--7e32a9--p11/project.json",
+    "source_sha256": "d39405db184c8972f2f2f50c273ed151340563e52a46d436b2dab79fc443b302",
+    "project_id": "20261202-7e32a9-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/desktop.png",
+    "run": "python -m http.server 8091 --bind 127.0.0.1",
+    "batch_id": "20261202-7e32a9",
+    "path": "tether-depot--7e32a9--p11"
   },
   {
     "title": "热双模采样台",
