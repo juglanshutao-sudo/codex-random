@@ -27,6 +27,7 @@ def run():
             p.locator('#new').click()
             p.locator(f'input[value="{mode}"]').check()
             p.get_by_role('button', name='Start match').click()
+            p.wait_for_function("arg=>JSON.parse(localStorage.getItem('relay-hex.match.v1'))?.mode===arg", arg=mode)
         def turns():
             return p.locator('#moves li').count()
         new('local')
@@ -38,6 +39,8 @@ def run():
             elif k == 0:
                 cell(23).focus()
                 p.keyboard.press('ArrowRight')
+                expect(cell(24)).to_be_focused()
+                assert cell(24).locator('.tile').evaluate('e=>getComputedStyle(e).strokeWidth')=='3.4px'
                 p.keyboard.press('Enter')
                 expect(cell(24)).to_have_attribute('aria-label','D4, Copper')
             else:
@@ -47,10 +50,16 @@ def run():
                 assert turns()==1
         expect(p.locator('#status')).to_have_text('Copper wins.')
         assert p.locator('.win-trace').count()==1 and turns()==len(SAMPLE)
+        p.screenshot(path=ROOT/'evidence/desktop.png',full_page=True)
         cell(48).click(force=True)
         assert turns()==len(SAMPLE)
-        p.screenshot(path=ROOT/'evidence/desktop.png',full_page=True)
-        p.locator('#moves button').get_by_text('Exchange',exact=True).click()
+        assert not cell(48).evaluate('e => document.activeElement===e')
+        exchange=p.get_by_role('button', name='Review turn 2, Exchange')
+        exchange.focus()
+        p.keyboard.press('Enter')
+        expect(exchange).to_be_focused()
+        p.keyboard.press('Tab')
+        expect(p.get_by_role('button', name='Review turn 1, D4')).to_be_focused()
         expect(p.locator('#phase')).to_have_text('Replay')
         expect(p.locator('#seat1')).to_have_text('Player 2')
         p.locator('#prev').click()
@@ -101,7 +110,7 @@ def run():
         assert not errors,errors
         print(json.dumps({'localCopper':SAMPLE,'localMint':'completed','soloResult':solo_finished,
                           'solo':solo_record,'viewportDesktop':[1280,850],'viewportPhone':[390,844],
-                          'replayAcrossSwap':True,'downloadImportRoundtrip':True,'invalidRejected':True,
+                          'recordFocusRetained':True,'pointerFocusOnDisabledCell':False,'hexKeyboardFocus':True,'replayAcrossSwap':True,'downloadImportRoundtrip':True,'invalidRejected':True,
                           'reloaded':True,'pageErrors':errors},indent=2))
         browser.close()
 if __name__=='__main__':run()

@@ -23,6 +23,7 @@ function persist() {
 }
 function setTable(next) {
   record=load(next);states=frames(record);cursor=record.moves.length;focusCell=24;
+  $('moves').replaceChildren();
   tell('');persist();render();
 }
 function act(action) {
@@ -44,7 +45,7 @@ function svg(name,attrs,parent) {
 function draw(s) {
   const board=$('board'),hadFocus=board.contains(document.activeElement);
   board.replaceChildren();
-  const rails=[[[-10,-29],[261,-29],1],[[135,257],[406,257],1],[[-28,-13],[116,237],2],[[279,-13],[423,237],2]];
+  const rails=[[[-10,-29],[261,-29],1],[[135,257],[406,257],1],[[-36.5,-13],[107.8,237],2],[[285.5,-13],[429.8,237],2]];
   for(const [[x1,y1],[x2,y2],color] of rails) {
     svg('line',{x1,y1,x2,y2,stroke:colors[color],'stroke-width':3.8,'stroke-linecap':'round'},board);
     for(const [cx,cy] of [[x1,y1],[x2,y2]]) svg('circle',{cx,cy,r:2.8,fill:colors[color]},board);
@@ -52,7 +53,7 @@ function draw(s) {
   const coords=svg('g',{class:'coord','aria-hidden':'true'},board);
   for(let i=0;i<7;i++) {
     svg('text',{x:i*44,y:-37},coords).textContent=String.fromCharCode(65+i);
-    svg('text',{x:-36+i*22,y:i*38.105},coords).textContent=i+1;
+    svg('text',{x:-40+i*22,y:i*38.105},coords).textContent=i+1;
   }
   const cells=svg('g',{},board),traces=svg('g',{class:'trace','aria-hidden':'true'},board);
   const chips=svg('g',{class:'chip','aria-hidden':'true'},board);
@@ -78,8 +79,8 @@ function draw(s) {
     const chain=svg('g',{class:'win-trace','aria-hidden':'true'},board);
     const points=s.chain.map(xy);
     const [ax,ay]=points[0], [bx,by]=points.at(-1);
-    points.unshift(s.winner===1?[ax,-29]:[ax-22,ay]);
-    points.push(s.winner===1?[bx,257]:[bx+22,by]);
+    points.unshift(s.winner===1?[ax,-29]:[ax-29,ay]);
+    points.push(s.winner===1?[bx,257]:[bx+29,by]);
     svg('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#fff8d9','stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'},chain);
     for(const [cx,cy] of points.slice(1,-1)) svg('circle',{cx,cy,r:3,fill:'#fff8d9'},chain);
   }
@@ -100,17 +101,21 @@ function render() {
   $('instruction').textContent=statement;
   $('swap').hidden=!(s.ply===1 && mayPlace(s));$('swap').onclick=()=>act('swap');
   draw(s);
-  const moves=$('moves');moves.replaceChildren();
-  [...record.moves.keys()].reverse().forEach(index=>{
+  const moves=$('moves');
+  // Retain existing nodes so a keyboard user can keep reviewing the move list.
+  for(let index=moves.children.length;index<record.moves.length;index++){
     const action=record.moves[index], before=states[index], side=action==='swap'?1:before.turn;
     const li=document.createElement('li'),button=document.createElement('button');
     const number=document.createElement('span'),dot=document.createElement('i'),label=document.createElement('span'),by=document.createElement('em');
     number.textContent=String(index+1).padStart(2,'0');dot.style.background=colors[side];
     label.textContent=action==='swap'?'Exchange':format(action);by.textContent=ownerName(before.owners[before.turn-1]);
-    button.setAttribute('aria-current',String(index+1===cursor));
+    button.dataset.turn=index+1;
     button.setAttribute('aria-label','Review turn '+(index+1)+', '+label.textContent);
-    button.append(number,dot,label,by);button.onclick=()=>inspect(index+1);li.append(button);moves.append(li);
-  });
+    button.append(number,dot,label,by);button.onclick=()=>inspect(index+1);li.append(button);moves.prepend(li);
+  }
+  for(const button of moves.querySelectorAll('button')) {
+    button.setAttribute('aria-current',String(Number(button.dataset.turn)===cursor));
+  }
   $('log-count').textContent=record.moves.length+' turns';$('no-moves').hidden=record.moves.length>0;
   $('at').textContent=cursor+' / '+record.moves.length;
   $('scrub').max=record.moves.length;$('scrub').value=cursor;$('scrub').disabled=!record.moves.length;
@@ -118,10 +123,13 @@ function render() {
   $('live').disabled=cursor===record.moves.length;
   if(isLive(s) && owner==='Computer') cpuTimer=setTimeout(()=>act(choose(s)),320);
 }
+$('board').onpointerdown=e=>{
+  if(e.target.closest('.cell[data-active="false"]')) e.preventDefault();
+};
 $('board').onclick=e=>{
   const cell=e.target.closest('.cell');if(!cell)return;
-  const i=Number(cell.dataset.i);focusCell=i;
-  if(cell.dataset.active==='true') act(i);
+  if(cell.dataset.active!=='true')return;
+  focusCell=Number(cell.dataset.i);act(focusCell);
 };
 $('board').onkeydown=e=>{
   const cell=e.target.closest('.cell');if(!cell)return;
