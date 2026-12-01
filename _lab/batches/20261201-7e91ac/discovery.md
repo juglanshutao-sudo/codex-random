@@ -1,6 +1,6 @@
 # 批次 20261201-7e91ac 的选题与启动依据
 
-初始源码基线为 36bfbe02b95d71303c9b3cf0722eaac99f820d70，独立克隆的工作树和暂存区干净。以根目录 v3 正文 0—15 为约定，附录 C 为记录参考。仓库根 README 提供历史项目的简要介绍，初始源码树中有 65 个作品目录，单项 AGENTS.md 位于本次无需修改的 paimon-star-cruise。设计分支为 codex-designer 的 feat/codex-wish-native，读取版本 8485e3bc873d5c6395afc0cfbcbae52560ca8ce3。
+初始源码基线为 36bfbe02b95d71303c9b3cf0722eaac99f820d70，独立克隆的工作树和暂存区干净。以根目录 v3 正文 0—15 为约定，附录 C 为记录参考。仓库根 README 提供历史项目的简要介绍，初始源码树中有 63 个顶层目录，单项 AGENTS.md 位于本次无需修改的 paimon-star-cruise。设计分支为 codex-designer 的 feat/codex-wish-native，读取版本 8485e3bc873d5c6395afc0cfbcbae52560ca8ce3。
 
 执行环境为 Linux，工具实测包括 Python 3、NumPy、SciPy、Chromium、FFmpeg、Poppler、Git、Node、Go 和 g++。未使用收费模型、硬件制作或公开部署。7 个同时运行槽含主智能体，子任务按实际空位派发。项目负责人只写自己的项目，公共索引及 Git 操作归主智能体。
 
