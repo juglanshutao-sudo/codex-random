@@ -11,6 +11,8 @@ from scipy.stats import poisson
 
 from shelf import estimate, read_rows, tail_bonus
 from study import cases, run
+from intervals import rate_interval
+from scipy.stats import binom, binomtest
 
 
 class ModelTests(unittest.TestCase):
@@ -46,6 +48,41 @@ class ModelTests(unittest.TestCase):
             terms.append(terms[-1] / (1000 + i))
         excess = sum(i*t for i, t in enumerate(terms)) / sum(terms)
         self.assertAlmostEqual(1 - 1000 + tail_bonus(1000, 1), excess, places=11)
+
+    def test_observational_equivalence(self):
+        cap = 5
+        worlds = [[0] * 4 + [tail] * 6 for tail in (5, 500)]
+        views = [[(min(d, cap), cap) for d in ds] for ds in worlds]
+        self.assertEqual(views[0], views[1])
+        losses = [sum(max(0, d-cap) for d in ds)/len(ds) for ds in worlds]
+        self.assertEqual(losses, [0.0, 297.0])
+        self.assertEqual(estimate(views[0], 500)["realized_lost_bounds_per_day"],
+                         {"lower": 0, "upper": 297, "demand_ceiling": 500})
+        self.assertIsNone(estimate(views[1])["realized_lost_bounds_per_day"]["upper"])
+        self.assertEqual(estimate([(0, 0)], 7)["realized_lost_bounds_per_day"]["upper"], 7)
+        self.assertEqual(estimate([(1, 4)])["realized_lost_bounds_per_day"]["upper"], 0)
+        with self.assertRaises(ValueError):
+            estimate(views[0], 4)
+
+    def test_rate_interval(self):
+        data = [(0, 0), (3, 3), (4, 9), (3, 5), (0, 4), (1, 4)]
+        ci = estimate(data)["poisson_rate_interval"]
+        self.assertEqual((ci["threshold"], ci["successes"], ci["trials"]), (3, 3, 5))
+        independent = binomtest(3, 5).proportion_ci(.95)
+        self.assertAlmostEqual(poisson.sf(2, ci["lower"]), independent.low, places=10)
+        self.assertAlmostEqual(poisson.sf(2, ci["upper"]), independent.high, places=10)
+        self.assertIsNone(estimate([(0, 0)])["poisson_rate_interval"]["upper"])
+        self.assertIsNone(estimate([(3, 3)])["poisson_rate_interval"]["upper"])
+        self.assertEqual(estimate([(0, 4)])["poisson_rate_interval"]["lower"], 0)
+
+    def test_interval_exact_enumeration(self):
+        for cap in (1, 5, 20):
+            bounds = [rate_interval(cap, k, 12) for k in range(13)]
+            for rate in (.1, 1, 5, 20, 40):
+                probs = binom.pmf(np.arange(13), 12, poisson.sf(cap-1, rate))
+                coverage = sum(p for ci, p in zip(bounds, probs)
+                               if ci["lower"] <= rate and (ci["upper"] is None or rate <= ci["upper"]))
+                self.assertGreaterEqual(coverage, .95 - 1e-12)
 
     def test_invalid_rows(self):
         for rows in ([], [(2, 1)], [(0, -1)], [(0.5, 2)], [(False, 1)], [(0, 1000001)]):

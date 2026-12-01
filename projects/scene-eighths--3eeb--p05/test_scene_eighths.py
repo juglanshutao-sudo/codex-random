@@ -55,6 +55,24 @@ class AnatomyTests(unittest.TestCase):
         report, _ = build("INT. TABLE\n\n" + "\n".join("r" for _ in range(6)))
         self.assertEqual((8, 2, "3/28"), tuple(report["scenes"][0][k] for k in ("rows", "eighths", "rounding_over_pages")))
 
+    def test_page_break_inside_contiguous_action(self):
+        report, pages = build("INT. HALL #A#\n\nEveryone waits.\n===\nDawn.\n\n.外景 #B#\n\nA bird.")
+        self.assertEqual(2, len(pages))
+        self.assertEqual("Dawn.", pages[1][0].text)
+        self.assertEqual([[1, 1, 3], [2, 1, 1]], report["scenes"][0]["spans"])
+
+    def test_heading_keeps_real_opening_speech(self):
+        source = "EXT. PIER #A#\n\n" + "action.\n"*49 + "\nINT. BOAT #B#\n\nMAYA\n(quietly)\n(very quietly)\nA bell rings."
+        report, pages = build(source)
+        self.assertEqual([[2, 1, 6]], report["scenes"][1]["spans"])
+        self.assertEqual("A bell rings.", pages[1][5].text.strip())
+
+    def test_sixty_fourths_and_two_source_lines(self):
+        report, pages = build("INT. BOAT\n\nADA\nHi.\n\nBEA ^\nYes.")
+        strip = report["scenes"][0]
+        self.assertEqual((4, 5, "3/448"), (strip["rows"], strip["nearest_64ths"], strip["quantization_error_pages"]))
+        self.assertEqual((4, 7), (pages[0][-1].source, pages[0][-1].right_source))
+
     def test_cli_roundtrip_and_conflict(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "交接"

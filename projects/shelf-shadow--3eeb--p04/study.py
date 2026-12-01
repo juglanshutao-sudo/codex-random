@@ -32,6 +32,9 @@ def cases(seed, days, repetition):
 
 def measure(case, rep, demand, stock, sales):
     fit = estimate(zip(sales, stock))
+    # The registered study columns measure the two point estimators only.
+    fit.pop("realized_lost_bounds_per_day")
+    fit.pop("poisson_rate_interval")
     true_loss = float(np.mean(demand - sales))
     row = dict(case=case, repeat=rep, true_rate=8, true_loss=true_loss, **fit)
     for name, target, baseline, model in (

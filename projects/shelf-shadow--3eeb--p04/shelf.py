@@ -7,6 +7,8 @@ import math
 from numbers import Integral
 from pathlib import Path
 
+from bounds import loss_bounds
+from intervals import rate_interval
 from scipy.optimize import brentq
 from scipy.special import gammainc, gammaln, xlogy
 
@@ -30,16 +32,22 @@ def tail_bonus(cap, rate):
     return cap / total
 
 
-def estimate(rows):
+def estimate(rows, demand_ceiling=None):
     """Rows are (sales, stock). No latent demand or simulated labels are accepted."""
-    exact_count = exact_sum = total_sales = periods = 0
+    exact_count = exact_sum = total_sales = periods = max_sale = 0
     ties = Counter()
+    positive_sales = Counter()
+    min_positive_cap = None
     for periods, (sale, cap) in enumerate(rows, start=1):
         if any(isinstance(v, bool) or not isinstance(v, Integral) for v in (sale, cap)):
             raise ValueError(f"row {periods}: sales and stock must be integer counts")
         sale, cap = int(sale), int(cap)
         if not 0 <= sale <= cap <= 1_000_000:
             raise ValueError(f"row {periods}: require 0 <= sales <= stock <= 1000000")
+        if cap > 0:
+            positive_sales[sale] += 1
+            min_positive_cap = cap if min_positive_cap is None else min(cap, min_positive_cap)
+        max_sale = max(max_sale, sale)
         total_sales += sale
         if sale == cap:
             ties[cap] += 1
@@ -52,6 +60,9 @@ def estimate(rows):
     result = dict(days=periods, exact_days=exact_count, zero_stock_days=ties[0],
                   positive_stock_ties=sum(positive_ties.values()), mean_sales=total_sales / periods,
                   naive_lost_per_day=0.0, poisson_rate=None, poisson_lost_per_day=None)
+    result["realized_lost_bounds_per_day"] = loss_bounds(ties, periods, max_sale, demand_ceiling)
+    successes = sum(n for sale, n in positive_sales.items() if sale >= min_positive_cap)
+    result["poisson_rate_interval"] = rate_interval(min_positive_cap, successes, periods - ties[0])
     if exact_count == 0:
         result["status"] = "unbounded_mle" if positive_ties else "flat_likelihood"
         return result
@@ -92,6 +103,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     fit = commands.add_parser("fit", help="estimate mean demand and realized-window loss from a CSV")
     fit.add_argument("csv", type=Path)
+    fit.add_argument("--demand-ceiling", type=int, help="hard upper bound on each daily latent demand; for bounds only")
     study = commands.add_parser("study", help="reproduce primary and stress experiments")
     study.add_argument("output", type=Path, help="new or empty results directory")
     study.add_argument("--seed", default=473916, type=int)
@@ -100,7 +112,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "fit":
-            result = estimate(read_rows(args.csv))
+            result = estimate(read_rows(args.csv), args.demand_ceiling)
         else:
             from study import run
             result = run(args.output, args.seed, args.days, args.repeats)

@@ -9,7 +9,6 @@ import re
 import sys
 import tempfile
 import unicodedata
-from collections import Counter
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from pathlib import Path
@@ -32,6 +31,7 @@ class Row:
     text: str
     source: int
     scene: str = ""
+    right_source: int = 0
 
 
 @dataclass
@@ -97,7 +97,14 @@ def parse(text):
     if "\x00" in text:
         raise LayoutError("Fountain 文件含空字符；请转存 UTF-8 纯文本")
     lines = list(visible_lines(text))
-    groups = [list(g) for is_text, g in itertools.groupby(lines, lambda entry: bool(entry[1])) if is_text]
+    # A page break is a standalone element even with text on adjacent lines.
+    groups = []
+    for category, group in itertools.groupby(lines, lambda row: "break" if PAGE_BREAK.fullmatch(row[1])
+                                            else "text" if row[1] else "blank"):
+        if category == "text":
+            groups.append(list(group))
+        elif category == "break":
+            groups.extend([entry] for entry in group)
     if groups and re.match(r"^(?:Title|Author|Authors|Credit|Source|Contact|Draft date|Copyright|Notes):",
                            groups[0][0][1], re.I):
         groups.pop(0)
@@ -214,10 +221,20 @@ def render_block(block):
         for l, r in itertools.zip_longest(left, right):
             ltext = l.text if l else ""
             text = ltext + (" " * (32-cell_width(ltext)) + r.text if r else "")
-            kind = "cue" if not result else "speech"
-            result.append(Row(kind, text, l.source if l else r.source))
+            parts = [part for part in (l, r) if part]
+            kind = ("speech" if any(part.kind == "speech" for part in parts)
+                    else "parenthetical" if any(part.kind == "parenthetical" for part in parts) else "cue")
+            result.append(Row(kind, text, l.source if l else 0, right_source=r.source if r else 0))
         return result
     return [Row(block.kind, part, ln) for ln, value in block.lines for part in wrap(value, BODY)]
+
+
+def opening_height(block, rows):
+    """Rows that must fit together at the start of this block."""
+    if block.kind not in ("dialogue", "dual"):
+        return 1
+    spoken = next((j + 1 for j, row in enumerate(rows) if row.kind == "speech"), len(rows))
+    return spoken + int(spoken < len(rows))  # a split needs room for (MORE)
 
 
 def paginate(scenes):
@@ -238,11 +255,15 @@ def paginate(scenes):
                 continue
             rows = render_block(block)
             speech = block.kind in ("dialogue", "dual")
-            first_spoken = next((j for j, row in enumerate(rows) if row.kind == "speech"), len(rows)-1)
-            keep = min(CAPACITY, first_spoken + 1) if speech else 1
+            keep = opening_height(block, rows)
             if block.kind == "heading":
-                keep = min(CAPACITY, len(rows) + (2 if i+1 < len(scene.blocks) and scene.blocks[i+1].kind != "break" else 0))
-            if pages[-1] and CAPACITY - len(pages[-1]) < 1 + keep + int(speech and len(rows) > keep):
+                keep = len(rows)
+                if i + 1 < len(scene.blocks) and scene.blocks[i+1].kind != "break":
+                    following = scene.blocks[i+1]
+                    keep += 1 + opening_height(following, render_block(following))
+            if keep > CAPACITY:
+                raise LayoutError(f"行 {block.lines[0][0]} 的场头或对白开头超过单页面容量；请缩短角色提示或拆分段落")
+            if pages[-1] and CAPACITY - len(pages[-1]) < 1 + keep:
                 new_page()
             if pages[-1]:
                 emit(Row("gap", "", 0), "" if block.kind == "heading" else scene.key)
@@ -288,9 +309,12 @@ def build(text):
         spans = by_scene[s.key]
         count = sum(b-a+1 for _, a, b in spans)
         eighths = (count + 6) // 7
+        exact = Fraction(count, CAPACITY)
+        nearest_64ths = round(exact * 64)
         strips.append(dict(scene=s.key, heading=s.heading, source_line=s.line, spans=spans, rows=count,
-                           eighths=eighths, pages_exact=str(Fraction(count, CAPACITY)),
-                           rounding_over_pages=str(Fraction(eighths, 8) - Fraction(count, CAPACITY)),
+                           eighths=eighths, pages_exact=str(exact), nearest_64ths=nearest_64ths,
+                           quantization_error_pages=str(Fraction(nearest_64ths, 64) - exact),
+                           rounding_over_pages=str(Fraction(eighths, 8) - exact),
                            cast=list(dict.fromkeys(n for block in s.blocks for n in block.names))))
     total_rows = sum(s["rows"] for s in strips)
     total_eighths = sum(s["eighths"] for s in strips)
@@ -302,9 +326,14 @@ def build(text):
     return report, pages
 
 
+def source_label(row):
+    left = str(row.source or "-")
+    return f"{left}/{row.right_source}" if row.right_source else left
+
+
 def page_text(pages):
     return "".join(f"\nPAGE {p} / {PROFILE}\n" + "".join(
-        f"{p:02}:{n:02}  {r.scene or '-':>5}  {r.source or '-':>4} | {r.text}\n"
+        f"{p:02}:{n:02}  {r.scene or '-':>5}  {source_label(r):>7} | {r.text}\n"
         for n, r in enumerate(page, 1)) for p, page in enumerate(pages, 1))
 
 
@@ -317,7 +346,7 @@ def export(folder, report, pages):
         (bundle / "pages.txt").write_text(page_text(pages), encoding="utf-8")
         (bundle / "breakdown.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         with (bundle / "strips.csv").open("w", newline="", encoding="utf-8") as f:
-            fields = ("scene", "heading", "source_line", "spans", "rows", "eighths", "pages_exact", "rounding_over_pages", "cast")
+            fields = ("scene", "heading", "source_line", "spans", "rows", "eighths", "pages_exact", "rounding_over_pages", "nearest_64ths", "quantization_error_pages", "cast")
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
             for scene in report["scenes"]:
