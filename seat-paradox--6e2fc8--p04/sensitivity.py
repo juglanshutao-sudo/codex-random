@@ -25,7 +25,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--total", type=int, default=13)
     p.add_argument("--house", type=int, default=6)
-    p.add_argument("--groups", type=int, nargs="+", default=[3, 4])
+    p.add_argument("--groups", type=int, nargs="+", default=[3])
     a = p.parse_args()
     if min(a.groups) < 2 or a.total < max(a.groups) or a.house < 1:
         p.error("Require positive house and group counts in [2, total].")
