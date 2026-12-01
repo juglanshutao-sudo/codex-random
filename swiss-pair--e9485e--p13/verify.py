@@ -157,6 +157,38 @@ class Checks(unittest.TestCase):
             p.write_text('{"rules":"club-swiss/1","players":["A","B"],"rounds":[],"rounds":[]}')
             self.assertIn("duplicate key", cli("replay", p, code=2))
 
+    def test_issued_rounds(self):
+        e = {"rules": "club-swiss/1", "players": ["青", "金"], "rounds": []}
+        base = {"absent": [], "bye": None, "games": [["青", "金", "draw"]]}
+        e["rounds"] = [{**base, "issued_under": "strict"}, dict(base)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "history.json"
+
+            def save(value):
+                e["rounds"][1]["issued_under"] = value
+                path.write_text(json.dumps(e))
+
+            path.write_text(json.dumps(e))
+            self.assertEqual(cli("replay", path)["rounds"][1]["issued_under"], "imported")
+            save("relaxed")
+            self.assertEqual(cli("replay", path)["rounds"][1]["issued_under"], "relaxed")
+            for claimed in ("strict", {}, None, "bogus"):
+                save(claimed)
+                for command in ("next", "replay"):
+                    self.assertIn("round 2:", cli(command, path, code=2))
+            # Three equally good opening matchings. The engine issues just one.
+            tied = {"rules": "club-swiss/1", "players": list("ABCD"), "rounds": [
+                {"absent": [], "bye": None, "games": [["A","C","draw"],["B","D","draw"]],
+                 "issued_under": "strict"}]}
+            path.write_text(json.dumps(tied))
+            self.assertIn("issued pairing", cli("replay", path, code=2))
+            del tied["rounds"][0]["issued_under"]
+            path.write_text(json.dumps(tied))
+            self.assertTrue(cli("replay", path)["rounds"][0]["matches_optimal_cost"])
+            tied["rounds"][0].update(games=[["D","C","draw"],["B","A","draw"]], issued_under="strict")
+            path.write_text(json.dumps(tied))
+            self.assertEqual(cli("replay", path)["rounds"][0]["issued_under"], "strict")
+
     def test_public_tournament(self):
         report = cli("replay", ROOT / "examples/public-practice.json")
         self.assertEqual(report, load("evidence/public-replay.json"))

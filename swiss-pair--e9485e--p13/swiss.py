@@ -65,7 +65,7 @@ def pair_key(a, b):
     return tuple(sorted((a, b)))
 
 
-def apply(state, round_, number):
+def apply(state, round_, number, audit_cost=False):
     """Validate a complete round before updating cumulative scores or history."""
     require(isinstance(round_, dict) and all(k in round_ for k in ("absent", "bye", "games")),
             "round must provide absent, bye, games")
@@ -86,6 +86,17 @@ def apply(state, round_, number):
         require(isinstance(result, str) and result in POINTS, "result must be 1-0, 0-1 or draw")
         seen.update((a, b))
     require(seen == set(active), "round has unaccounted present players")
+    claimed = round_.get("issued_under", "imported")
+    require(claimed in ("strict", "relaxed", "imported"), "invalid issued_under")
+    solution = optimum(state, active) if claimed != "imported" or audit_cost else None
+    if claimed != "imported":
+        value, _, chosen = solution
+        mode = "strict" if value[:2] == (0, 0) else "relaxed"
+        require(claimed == mode, f"issued_under={claimed} conflicts with possible issuance ({mode})")
+        expected_bye = next((a for a, b in chosen if b is None), None)
+        expected_boards = {pair_key(a, b) for a, b in chosen if b is not None}
+        require(bye == expected_bye and expected_boards == {pair_key(a, b) for a, b, _ in games},
+                "games or bye differ from the deterministic issued pairing")
     for a, b, result in games:
         lhs, rhs = POINTS[result]
         state.score[a] += lhs
@@ -94,11 +105,12 @@ def apply(state, round_, number):
     if bye is not None:
         state.score[bye] += 2
         state.byes[bye].append(number)
+    return solution
 
 
-def apply_at(state, round_, number):
+def apply_at(state, round_, number, audit_cost=False):
     try:
-        apply(state, round_, number)
+        return apply(state, round_, number, audit_cost)
     except ValueError as exc:
         raise ValueError(f"round {number}: {exc}") from exc
 
@@ -216,14 +228,8 @@ def replay(event):
     state = roster(event)
     timeline = []
     for number, r in enumerate(event["rounds"], 1):
-        # Validate before using the imported games for scoring or cost appraisal.
-        require(isinstance(r, dict) and all(k in r for k in ("absent", "bye", "games")),
-                f"round {number}: missing fields")
         previous_scores = state.score.copy()
-        # Score and explain before mutating any of the history lists.
-        active = present(state, r["absent"])
-        best, _, _ = optimum(state, active)
-        apply_at(state, r, number)
+        best, _, _ = apply_at(state, r, number, audit_cost=True)
         used = []
         for a, b, result in r["games"]:
             history = [n for n in state.met[pair_key(a, b)] if n != number]
