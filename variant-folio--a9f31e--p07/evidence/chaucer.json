@@ -1,0 +1,358 @@
+{
+  "schema": "variant-folio/1",
+  "version": "1.0",
+  "source": {
+    "file": "chaucer.xml",
+    "sha256": "331c68f5c597a4ee4cc6db07da261c831c0a47b35a249b70a74a82d5da79bc17",
+    "title": "The Wife of Bath's Prologue — opening line"
+  },
+  "policy": "positive",
+  "witnesses": {
+    "El": {
+      "label": "Ellesmere, Huntington Library, MS EL 26 C 9",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}teiHeader/{http://www.tei-c.org/ns/1.0}fileDesc/{http://www.tei-c.org/ns/1.0}sourceDesc/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}witness[1]",
+        "line": 8,
+        "xml_id": "El"
+      }
+    },
+    "Hg": {
+      "label": "Hengwrt, National Library of Wales, Peniarth MS 392D",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}teiHeader/{http://www.tei-c.org/ns/1.0}fileDesc/{http://www.tei-c.org/ns/1.0}sourceDesc/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}witness[2]",
+        "line": 9,
+        "xml_id": "Hg"
+      }
+    },
+    "La": {
+      "label": "London, British Library, Lansdowne MS 851",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}teiHeader/{http://www.tei-c.org/ns/1.0}fileDesc/{http://www.tei-c.org/ns/1.0}sourceDesc/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}witness[3]",
+        "line": 10,
+        "xml_id": "La"
+      }
+    },
+    "Ra2": {
+      "label": "Oxford, Bodleian Library, MS Rawlinson poet. 149",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}teiHeader/{http://www.tei-c.org/ns/1.0}fileDesc/{http://www.tei-c.org/ns/1.0}sourceDesc/{http://www.tei-c.org/ns/1.0}listWit/{http://www.tei-c.org/ns/1.0}witness[4]",
+        "line": 11,
+        "xml_id": "Ra2"
+      }
+    }
+  },
+  "texts": {
+    "El": "Experience though noon Auctorite",
+    "Hg": "Experience thogh noon Auctorite",
+    "La": "Experiment thouh none auctorite",
+    "Ra2": "Eryment though none auctorite"
+  },
+  "matrix": [
+    {
+      "locus": "word1",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]",
+        "line": 16,
+        "xml_id": "word1"
+      },
+      "context": [
+        {
+          "element": "l",
+          "n": "1",
+          "xml_id": "WBP1"
+        }
+      ],
+      "candidates": [
+        {
+          "kind": "lem",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}lem",
+            "line": 16,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#El #Hg"
+          },
+          "groups": [],
+          "members": [
+            "El",
+            "Hg"
+          ],
+          "nested_members": [],
+          "content": "Experience"
+        },
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 16,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#La"
+          },
+          "groups": [],
+          "members": [
+            "La"
+          ],
+          "nested_members": [],
+          "content": "Experiment"
+        },
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+            "line": 16,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#Ra2"
+          },
+          "groups": [],
+          "members": [
+            "Ra2"
+          ],
+          "nested_members": [],
+          "content": "Eryment"
+        }
+      ],
+      "cells": {
+        "El": {
+          "status": "explicit",
+          "text": "Experience",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}lem",
+            "line": 16,
+            "xml_id": null
+          }
+        },
+        "Hg": {
+          "status": "explicit",
+          "text": "Experience",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}lem",
+            "line": 16,
+            "xml_id": null
+          }
+        },
+        "La": {
+          "status": "explicit",
+          "text": "Experiment",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 16,
+            "xml_id": null
+          }
+        },
+        "Ra2": {
+          "status": "explicit",
+          "text": "Eryment",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[1]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+            "line": 16,
+            "xml_id": null
+          }
+        }
+      }
+    },
+    {
+      "locus": "word2",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]",
+        "line": 17,
+        "xml_id": "word2"
+      },
+      "context": [
+        {
+          "element": "l",
+          "n": "1",
+          "xml_id": "WBP1"
+        }
+      ],
+      "candidates": [
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 17,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#El #Ra2"
+          },
+          "groups": [],
+          "members": [
+            "El",
+            "Ra2"
+          ],
+          "nested_members": [],
+          "content": "though"
+        },
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+            "line": 17,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#Hg"
+          },
+          "groups": [],
+          "members": [
+            "Hg"
+          ],
+          "nested_members": [],
+          "content": "thogh"
+        },
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[3]",
+            "line": 17,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#La"
+          },
+          "groups": [],
+          "members": [
+            "La"
+          ],
+          "nested_members": [],
+          "content": "thouh"
+        }
+      ],
+      "cells": {
+        "El": {
+          "status": "explicit",
+          "text": "though",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 17,
+            "xml_id": null
+          }
+        },
+        "Hg": {
+          "status": "explicit",
+          "text": "thogh",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+            "line": 17,
+            "xml_id": null
+          }
+        },
+        "La": {
+          "status": "explicit",
+          "text": "thouh",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[3]",
+            "line": 17,
+            "xml_id": null
+          }
+        },
+        "Ra2": {
+          "status": "explicit",
+          "text": "though",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[2]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 17,
+            "xml_id": null
+          }
+        }
+      }
+    },
+    {
+      "locus": "word3",
+      "source": {
+        "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]",
+        "line": 18,
+        "xml_id": "word3"
+      },
+      "context": [
+        {
+          "element": "l",
+          "n": "1",
+          "xml_id": "WBP1"
+        }
+      ],
+      "candidates": [
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 18,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#El #Hg"
+          },
+          "groups": [],
+          "members": [
+            "El",
+            "Hg"
+          ],
+          "nested_members": [],
+          "content": "noon Auctorite"
+        },
+        {
+          "kind": "rdg",
+          "source": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+            "line": 18,
+            "xml_id": null
+          },
+          "attributes": {
+            "wit": "#La #Ra2"
+          },
+          "groups": [],
+          "members": [
+            "La",
+            "Ra2"
+          ],
+          "nested_members": [],
+          "content": "none auctorite"
+        }
+      ],
+      "cells": {
+        "El": {
+          "status": "explicit",
+          "text": "noon Auctorite",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 18,
+            "xml_id": null
+          }
+        },
+        "Hg": {
+          "status": "explicit",
+          "text": "noon Auctorite",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]/{http://www.tei-c.org/ns/1.0}rdg[1]",
+            "line": 18,
+            "xml_id": null
+          }
+        },
+        "La": {
+          "status": "explicit",
+          "text": "none auctorite",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+            "line": 18,
+            "xml_id": null
+          }
+        },
+        "Ra2": {
+          "status": "explicit",
+          "text": "none auctorite",
+          "selected": {
+            "path": "{http://www.tei-c.org/ns/1.0}text/{http://www.tei-c.org/ns/1.0}body/{http://www.tei-c.org/ns/1.0}lg/{http://www.tei-c.org/ns/1.0}l/{http://www.tei-c.org/ns/1.0}app[3]/{http://www.tei-c.org/ns/1.0}rdg[2]",
+            "line": 18,
+            "xml_id": null
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

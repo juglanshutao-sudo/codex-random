@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="enm">
+  <teiHeader>
+    <fileDesc><titleStmt><title>The Wife of Bath's Prologue — opening line</title><author>Geoffrey Chaucer</author></titleStmt>
+      <publicationStmt><p>Worked reconstruction for Variant Folio.</p></publicationStmt>
+      <sourceDesc><p>Word witnesses follow the worked nested example in TEI P5 4.12.0 §13.2.3; the hypothetical fifth manuscript in that example is excluded.</p>
+        <listWit>
+          <witness xml:id="El">Ellesmere, Huntington Library, MS EL 26 C 9</witness>
+          <witness xml:id="Hg">Hengwrt, National Library of Wales, Peniarth MS 392D</witness>
+          <witness xml:id="La">London, British Library, Lansdowne MS 851</witness>
+          <witness xml:id="Ra2">Oxford, Bodleian Library, MS Rawlinson poet. 149</witness>
+        </listWit>
+      </sourceDesc></fileDesc>
+    <encodingDesc><variantEncoding method="parallel-segmentation" location="internal"/></encodingDesc>
+  </teiHeader>
+  <text><body><lg><l n="1" xml:id="WBP1"><app xml:id="word1"><lem wit="#El #Hg">Experience</lem><rdg wit="#La">Experiment</rdg><rdg wit="#Ra2">Eryment</rdg></app>
+    <app xml:id="word2"><rdg wit="#El #Ra2">though</rdg><rdg wit="#Hg">thogh</rdg><rdg wit="#La">thouh</rdg></app>
+    <app xml:id="word3"><rdg wit="#El #Hg">noon Auctorite</rdg><rdg wit="#La #Ra2">none auctorite</rdg></app></l></lg></body></text>
+</TEI>

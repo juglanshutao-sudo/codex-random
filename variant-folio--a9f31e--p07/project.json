@@ -10,9 +10,21 @@
   "inputs_outputs": "TEI XML→重建读本、异文表和出处",
   "claim_event_id": "20261202-a9f31e-P07-1",
   "claim_sequence": 199,
-  "title": "异文读本 · Variant Folio",
+  "title": "Variant Folio · 见证读本与校勘表",
   "owner_task": "/root/p07",
-  "status": "在研",
-  "version": "登记",
-  "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9"
+  "status": "V1 冻结待审",
+  "version": "1.0",
+  "research": false,
+  "demand": true,
+  "demand_evidence": "evidence/sources.md",
+  "run": "python3 variant_folio.py read examples/chaucer.xml La",
+  "demo": "evidence/chaucer.tsv",
+  "iteration_record": "evidence/iterations.md",
+  "review_tasks": [],
+  "keywords": [
+    "TEI",
+    "critical apparatus",
+    "witness",
+    "textual criticism"
+  ]
 }
