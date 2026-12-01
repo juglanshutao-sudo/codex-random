@@ -1,0 +1,217 @@
+{
+  "status": "incomplete",
+  "missing_witness": [
+    "()",
+    "Off",
+    "None"
+  ],
+  "rows": [
+    {
+      "arm": 1,
+      "label": "hot path",
+      "status": "fresh",
+      "new_witness": [
+        "()",
+        "On",
+        "None"
+      ],
+      "overlap_witness": null,
+      "overlap_first_arm": null
+    },
+    {
+      "arm": 2,
+      "label": "payload",
+      "status": "partial",
+      "new_witness": [
+        "()",
+        "Off",
+        [
+          "Some",
+          "Off"
+        ]
+      ],
+      "overlap_witness": [
+        "()",
+        "On",
+        [
+          "Some",
+          "Off"
+        ]
+      ],
+      "overlap_first_arm": 1
+    },
+    {
+      "arm": 3,
+      "label": "old special case",
+      "status": "redundant",
+      "new_witness": null,
+      "overlap_witness": [
+        "()",
+        "On",
+        [
+          "Some",
+          "Off"
+        ]
+      ],
+      "overlap_first_arm": 1
+    }
+  ],
+  "work": 37,
+  "trace": [
+    {
+      "phase": "arm 1",
+      "depth": 0,
+      "action": "specialize",
+      "rows": 0,
+      "columns": 1,
+      "tag": "()",
+      "retained": 0
+    },
+    {
+      "phase": "arm 1",
+      "depth": 1,
+      "action": "specialize",
+      "rows": 0,
+      "columns": 2,
+      "tag": "On",
+      "retained": 0
+    },
+    {
+      "phase": "arm 1",
+      "depth": 2,
+      "action": "default",
+      "rows": 0,
+      "columns": 1,
+      "tag": "None",
+      "retained": 0
+    },
+    {
+      "phase": "arm 1",
+      "depth": 3,
+      "action": "open",
+      "rows": 0,
+      "columns": 0
+    },
+    {
+      "phase": "arm 2",
+      "depth": 0,
+      "action": "specialize",
+      "rows": 1,
+      "columns": 1,
+      "tag": "()",
+      "retained": 1
+    },
+    {
+      "phase": "arm 2",
+      "depth": 1,
+      "action": "default",
+      "rows": 1,
+      "columns": 2,
+      "tag": "Off",
+      "retained": 0
+    },
+    {
+      "phase": "arm 2",
+      "depth": 2,
+      "action": "specialize",
+      "rows": 0,
+      "columns": 1,
+      "tag": "Some",
+      "retained": 0
+    },
+    {
+      "phase": "arm 2",
+      "depth": 3,
+      "action": "default",
+      "rows": 0,
+      "columns": 1,
+      "tag": "Off",
+      "retained": 0
+    },
+    {
+      "phase": "arm 2",
+      "depth": 4,
+      "action": "open",
+      "rows": 0,
+      "columns": 0
+    },
+    {
+      "phase": "arm 3",
+      "depth": 0,
+      "action": "specialize",
+      "rows": 2,
+      "columns": 1,
+      "tag": "()",
+      "retained": 2
+    },
+    {
+      "phase": "arm 3",
+      "depth": 1,
+      "action": "specialize",
+      "rows": 2,
+      "columns": 2,
+      "tag": "On",
+      "retained": 2
+    },
+    {
+      "phase": "arm 3",
+      "depth": 2,
+      "action": "specialize",
+      "rows": 2,
+      "columns": 1,
+      "tag": "Some",
+      "retained": 2
+    },
+    {
+      "phase": "arm 3",
+      "depth": 3,
+      "action": "specialize",
+      "rows": 2,
+      "columns": 1,
+      "tag": "Off",
+      "retained": 2
+    },
+    {
+      "phase": "arm 3",
+      "depth": 4,
+      "action": "covered",
+      "rows": 2,
+      "columns": 0
+    },
+    {
+      "phase": "exhaustiveness",
+      "depth": 0,
+      "action": "specialize",
+      "rows": 3,
+      "columns": 1,
+      "tag": "()",
+      "retained": 3
+    },
+    {
+      "phase": "exhaustiveness",
+      "depth": 1,
+      "action": "default",
+      "rows": 3,
+      "columns": 2,
+      "tag": "Off",
+      "retained": 1
+    },
+    {
+      "phase": "exhaustiveness",
+      "depth": 2,
+      "action": "default",
+      "rows": 1,
+      "columns": 1,
+      "tag": "None",
+      "retained": 0
+    },
+    {
+      "phase": "exhaustiveness",
+      "depth": 3,
+      "action": "open",
+      "rows": 0,
+      "columns": 0
+    }
+  ],
+  "omitted_events": 0
+}
