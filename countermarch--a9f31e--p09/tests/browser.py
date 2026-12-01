@@ -83,5 +83,5 @@ with sync_playwright() as pw:
     result['page_errors']=errors;assert not errors
     browser.close()
 server.shutdown()
-(root/'evidence/v1-browser.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+(root/'evidence/v3-browser.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(result,ensure_ascii=False,indent=2))
