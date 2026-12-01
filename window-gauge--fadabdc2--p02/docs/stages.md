@@ -17,3 +17,7 @@ c25745997de87f6a89534fc1e2dce2cfa3200ec0bd275c17131d7f6ae2c7ce06  summary.json
 ```
 
 Independent review and post-review iterations are coordinated by the batch owner.
+
+## V2 · exact percentile boundaries in custom pane sizes
+
+Three independent reviewers found that a partially filled pane could have a non-binary rational sampling weight. Accumulating that weight as a float skipped the first observation whose cumulative mass equaled the requested percentile. The integration agent preserved integer weights for complete and divisible panes and used exact fractions for the fractional remainder. In the two review fixture replays the p75 estimates now select 760 and 739426. The regression first failed at 800 versus 760. A fresh run of all 24 registered seeds and three budgets reproduced all archived tables byte for byte, including the primary ratio and paired interval. [Independent example](reviews/P02-beta.md)

@@ -2,6 +2,7 @@
 from bisect import bisect_left, bisect_right
 from collections import deque
 from dataclasses import dataclass, field
+from fractions import Fraction
 from math import isfinite
 from random import Random
 
@@ -71,8 +72,13 @@ class PaneSampler:
                 break
             if block.slots:
                 # Systematic selection has fixed marginal probability 1/block_size.
-                weight = (self.block_size if self.method == 'periodic'
-                          else block.seen / len(block.slots))
+                weight = self.block_size
+                if self.method != 'periodic':
+                    samples = len(block.slots)
+                    quotient, remainder = divmod(block.seen, samples)
+                    # Exact mass preserves the first crossing when the requested
+                    # percentile lands precisely on a rational CDF boundary.
+                    weight = Fraction(block.seen, samples) if remainder else quotient
                 items.extend((v, weight) for t, v in block.slots if t >= cutoff)
         return items
 

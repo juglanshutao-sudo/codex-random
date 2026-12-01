@@ -28,6 +28,18 @@ class StudyChecks(unittest.TestCase):
             if row['estimate']:
                 self.assertIn(float(row['estimate']), truth)
 
+    def test_pooled_fractional_mass_at_exact_percentile(self):
+        reviews = Path(__file__).resolve().parent / 'docs' / 'reviews'
+        cases = [('P02-beta/edge.csv', 16, 20, 760),
+                 ('P02-alpha/rounding.csv', 15, 32, 739426)]
+        for file, width, end, expected in cases:
+            output = io.StringIO()
+            with (reviews / file).open() as source:
+                replay(source, output, 0, 3, [width], 1, 12, [75])
+            row = next(r for r in csv.DictReader(io.StringIO(output.getvalue()))
+                       if int(r['end']) == end and r['method'] == 'pooled')
+            self.assertEqual(float(row['estimate']), expected, file)
+
     def test_bad_input(self):
         for txt in ('value\n1\nNaN\n', 'other\n1\n', 'value\n', 'value\n1,2\n'):
             with self.assertRaises(ValueError):
