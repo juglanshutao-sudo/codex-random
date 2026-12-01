@@ -94,10 +94,16 @@ def generate(args):
 def run_replay(args):
     if not math.isfinite(args.price) or args.price < 0:
         raise ValueError("price must be finite and nonnegative")
-    if args.ledger and args.ledger.resolve() == args.trace.resolve():
+    if args.ledger and args.ledger.exists() and args.ledger.samefile(args.trace):
         raise ValueError("ledger output must differ from input trace")
     rows = compare(read_trace(args.trace), args.capacity, args.margin)
     summaries = {p: summarize(items) for p, items in rows.items()}
+    output = {"price": args.price, "policies": {}, "hysteresis_vs": {}}
+    for p, row in summaries.items():
+        output["policies"][p] = dict(row, cost=total(row, args.price))
+        if p != "hysteresis":
+            output["hysteresis_vs"][p] = crossover(summaries["hysteresis"], row)
+    serialized = json.dumps(output, indent=2, allow_nan=False)
     if args.ledger:
         ledger = []
         for policy, epochs in rows.items():
@@ -108,12 +114,7 @@ def run_replay(args):
                                    demoted=" ".join(map(str, e.demoted)), copies=e.copies,
                                    reversals=e.reversals))
         write_rows(args.ledger, ledger)
-    output = {"price": args.price, "policies": {}, "hysteresis_vs": {}}
-    for p, row in summaries.items():
-        output["policies"][p] = dict(row, cost=total(row, args.price))
-        if p != "hysteresis":
-            output["hysteresis_vs"][p] = crossover(summaries["hysteresis"], row)
-    print(json.dumps(output, indent=2))
+    print(serialized)
 
 
 def study(args):
