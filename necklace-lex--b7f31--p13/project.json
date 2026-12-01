@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b7f31",
+  "slot": "P13",
+  "project_id": "20261201-b7f31-P13",
+  "name": "necklace-lex",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "符号动力系统学习者归并环词的旋转等价类",
+  "mechanism": "双候选最小循环移位、原根整除周期、Lyndon 因子与独立后缀验算",
+  "version": "V1",
+  "status": "ready_for_independent_review",
+  "commands": {
+    "demo": "python3 -B necklace.py group examples/observations.jsonl",
+    "test": "python3 -B -m unittest -v",
+    "oracle": "python3 -B check_core.py",
+    "verify": "python3 -B necklace.py verify examples/certificates.jsonl --source examples/observations.jsonl"
+  }
+}
