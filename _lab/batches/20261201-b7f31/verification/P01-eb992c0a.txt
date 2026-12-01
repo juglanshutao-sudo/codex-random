@@ -1,0 +1,25 @@
+P01 source commit 39a93310c9931ed47b3739dedb0e078614a28193 tree eb992c0a6e67c5a3726964f1a7c9ad37b736059b
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python -B verify.py
+test_exhaustive_small_matrices (test_crosscheck.CrossChecks.test_exhaustive_small_matrices) ... ok
+test_large_demo_by_products_of_enumerated_cycles (test_crosscheck.CrossChecks.test_large_demo_by_products_of_enumerated_cycles) ... ok
+test_large_shear_closed_form (test_crosscheck.CrossChecks.test_large_shear_closed_form) ... ok
+test_nonorigin_rectangles_by_matrix_power (test_crosscheck.CrossChecks.test_nonorigin_rectangles_by_matrix_power) ... ok
+test_unsupported_algebraic_inputs (test_crosscheck.CrossChecks.test_unsupported_algebraic_inputs) ... ok
+test_cli_roundtrip (test_orbits.Dynamics.test_cli_roundtrip) ... ok
+test_full_support (test_orbits.Dynamics.test_full_support) ... ok
+test_hand_trace (test_orbits.Dynamics.test_hand_trace) ... ok
+test_invalid_setups (test_orbits.Dynamics.test_invalid_setups) ... ok
+test_modular_not_integer_automorphism (test_orbits.Dynamics.test_modular_not_integer_automorphism) ... ok
+test_published_landmarks (test_orbits.Dynamics.test_published_landmarks) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.225s
+
+OK
+study: all output files match
+demo: all output files match
+sensitivity: all output files match
+large census: released JSON matches
+
+exit 0

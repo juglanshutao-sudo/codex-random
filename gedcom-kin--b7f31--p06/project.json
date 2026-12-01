@@ -6,7 +6,7 @@
   "purpose": "迁移前核查 GEDCOM 人物与家族的交叉引用，定位单边记录、断链和祖先环。",
   "mechanism": "合并双方直接声明、隔离歧义引用、在人物家庭二分图中查找强连通分量并回溯证据行。",
   "version": "V3",
-  "status": "awaiting-independent-reverification",
+  "status": "研发及独立复验通过",
   "commands": {
     "demo": "python3 kin.py examples/mill.ged",
     "inspect": "python3 kin.py examples/mill.ged --show @IREN@",
@@ -16,5 +16,14 @@
   "project_id": "20261201-b7f31-P06",
   "batch_id": "20261201-b7f31",
   "owner": "/root/p06",
-  "entrypoint": "kin.py"
+  "entrypoint": "kin.py",
+  "project_path": "gedcom-kin--b7f31--p06",
+  "core_mechanism": "把 GEDCOM INDI/FAM 双向声明汇成带来源行的家族关联图，查悬空、单边和祖先环",
+  "verified_commit": "8c1f09802416cf743e844a66bb48fe444efce5ee",
+  "verified_project_tree": "64726dd2eb3c575b8e11feb5807bcef4ee1f7fc2",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P06-root.md"
+  ],
+  "demo": "README.md"
 }
