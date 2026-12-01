@@ -17,12 +17,16 @@
     "MVCC",
     "transaction simulator"
   ],
-  "status": "独立评审中",
-  "version": "V1",
+  "status": "已完成",
+  "version": "V3",
   "exploratory": false,
   "demand_evidence": false,
   "run": "python replay.py examples/on-call.json",
-  "demo": "evidence/on-call.txt",
-  "code_commit": "8d896c3368b0dfe181b944df7883482d297a59f1",
-  "review": "REVIEW.md"
+  "demo": "evidence/ring.txt",
+  "code_commit": "2e292c587945a44b86ddf909e4ec2ab5c99ce4d5",
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p12",
+    "/root"
+  ]
 }

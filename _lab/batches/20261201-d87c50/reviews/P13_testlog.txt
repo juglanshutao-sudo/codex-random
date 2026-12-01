@@ -1,0 +1,212 @@
+Independent clean Git archive. Reviewer /root. ninefold-dice--d87c50--p13 acb547bdf68d1dd0c49ac5aa8af7722789ef4909
+$ node tests/check.cjs
+{"checkedOrders":24,"policies":2,"bestPerOpener":[42,42,48,42],"sameSeedControls":[{"name":"loss","order":[0,2,1],"policy":"hold","tables":1,"wins":[0,1,0,1,0,0,1,1,0],"redraws":0},{"name":"redraw-win","order":[0,2,1],"policy":"rescue","tables":2,"wins":[0,1,1,1,0,0,1,1,0],"redraws":2},{"name":"draft-win","order":[0,1,2],"policy":"hold","tables":3,"wins":[0,1,1,1,1,1,1,1,0],"redraws":0}],"checkedLineups":2304}
+exit 0
+
+$ python -B tests/odds.py
+{
+  "pairings": 16,
+  "conditional_targets": 48,
+  "strict_outcomes": [
+    [
+      {
+        "wins": 11,
+        "ties": 14,
+        "losses": 11
+      },
+      {
+        "wins": 21,
+        "ties": 0,
+        "losses": 15
+      },
+      {
+        "wins": 18,
+        "ties": 0,
+        "losses": 18
+      },
+      {
+        "wins": 15,
+        "ties": 0,
+        "losses": 21
+      }
+    ],
+    [
+      {
+        "wins": 15,
+        "ties": 0,
+        "losses": 21
+      },
+      {
+        "wins": 11,
+        "ties": 14,
+        "losses": 11
+      },
+      {
+        "wins": 24,
+        "ties": 0,
+        "losses": 12
+      },
+      {
+        "wins": 21,
+        "ties": 0,
+        "losses": 15
+      }
+    ],
+    [
+      {
+        "wins": 18,
+        "ties": 0,
+        "losses": 18
+      },
+      {
+        "wins": 12,
+        "ties": 0,
+        "losses": 24
+      },
+      {
+        "wins": 11,
+        "ties": 14,
+        "losses": 11
+      },
+      {
+        "wins": 21,
+        "ties": 0,
+        "losses": 15
+      }
+    ],
+    [
+      {
+        "wins": 21,
+        "ties": 0,
+        "losses": 15
+      },
+      {
+        "wins": 15,
+        "ties": 0,
+        "losses": 21
+      },
+      {
+        "wins": 15,
+        "ties": 0,
+        "losses": 21
+      },
+      {
+        "wins": 11,
+        "ties": 14,
+        "losses": 11
+      }
+    ]
+  ]
+}
+exit 0
+
+$ node tests/strategy.cjs
+{
+  "publishedOpening": {
+    "keep": 0.6007585914794238,
+    "redraw": 0.6514263395268745
+  },
+  "saveWhileBehind": {
+    "keep": 0.4654368543167009,
+    "redraw": 0.40169873649691357
+  },
+  "spendLastToken": {
+    "keep": 0.42303240740740733,
+    "redraw": 0.5416666666666666
+  },
+  "emptyReserve": {
+    "keep": 0.5,
+    "redraw": null
+  },
+  "tourAlreadyWon": {
+    "keep": 1,
+    "redraw": 1
+  },
+  "decidingCoin": {
+    "keep": 0.5,
+    "redraw": 0.4166666666666667
+  }
+}
+exit 0
+
+$ python -B tests/tour_oracle.py
+{
+  "method": "Fraction recursion over outcome histograms and surviving opponent route suffixes",
+  "cases": {
+    "publishedOpening": {
+      "keep": "8034635920175/13374150672384",
+      "redraw": "1089034252099/1671768834048"
+    },
+    "saveWhileBehind": {
+      "keep": "1389787/2985984",
+      "redraw": "66637/165888"
+    },
+    "spendLastToken": {
+      "keep": "731/1728",
+      "redraw": "13/24"
+    },
+    "emptyReserve": {
+      "keep": "1/2"
+    },
+    "tourAlreadyWon": {
+      "keep": "1",
+      "redraw": "1"
+    },
+    "decidingCoin": {
+      "keep": "1/2",
+      "redraw": "5/12"
+    }
+  }
+}
+exit 0
+
+$ python -B tests/browser.py recheck-browser
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "entry": "./index.html",
+    "fixture": "redraw-win",
+    "actions": 21,
+    "title": "Tour won",
+    "download_sha256": "13681dfb580c6964c7f15d420d0e2991fe76c07c8441737f75081e2b4d85c8b1",
+    "replay_frames": 22,
+    "replayed_drafts": 3,
+    "tied_scorecard_rows": [
+      "Garnet \u00b7 2 / 2Won on coin",
+      "Ochre \u00b7 1 / 1Lost on coin"
+    ],
+    "last_token_display": "Keep 42.3% \u00b7 Redraw 54.2%",
+    "page_errors": [],
+    "touch": false,
+    "horizontal_overflow": false,
+    "resumed_cast_after_reload": true
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "entry": "./index.html",
+    "fixture": "loss",
+    "actions": 21,
+    "title": "Tour lost",
+    "download_sha256": "285a123261885785ca3f52194ddc34496f46def55f42e114fc37f8202969dd69",
+    "replay_frames": 22,
+    "replayed_drafts": 3,
+    "tied_scorecard_rows": [
+      "Ochre \u00b7 1 / 1Lost on coin",
+      "Garnet \u00b7 2 / 2Won on coin",
+      "Ochre \u00b7 1 / 1Lost on coin"
+    ],
+    "last_token_display": "Keep 46.5% \u00b7 Redraw 40.2%",
+    "page_errors": [],
+    "touch": true,
+    "horizontal_overflow": false,
+    "resumed_cast_after_reload": true
+  },
+  "browser": "156.0.8078.79"
+}
+exit 0

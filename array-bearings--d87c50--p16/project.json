@@ -10,12 +10,16 @@
   "core_mechanism": "在合成多通道声场中扫描延迟求和的方向响应并测量测向歧义。",
   "purpose": "Signal processing students locate a far-field synthetic acoustic source using an array",
   "inputs_outputs": "Array geometry, simulated signal/direction → angle scan, estimate and error",
-  "status": "独立评审中",
-  "version": "V1",
-  "code_commit": "3db73f019a32390d43441ec71a7b9dacc8b513a4",
+  "status": "已完成",
+  "version": "V3",
+  "code_commit": "992bbc23bf112c1140f36a43e308e0d19d834674",
   "exploratory": false,
   "demand_evidence": false,
   "run": "python bearings.py examples/classroom.json --out run",
   "demo": "evidence/classroom/line-whistle/response.png",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "independent_reviewers": [
+    "/root/p12",
+    "/root"
+  ]
 }
