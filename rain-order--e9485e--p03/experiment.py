@@ -99,6 +99,24 @@ def run(design, output):
                 "grid_size": len(grid),
                 "grid_at_or_above_threshold": sum(row["difference_mm"] >= threshold for row in grid),
                 "grid_zero_within_1e-8_mm": sum(abs(row["difference_mm"]) <= 1e-8 for row in grid)}
+    # Translate the same burst through the weak-rain period without changing
+    # rain volume, intensity, duration or the initial soil condition.
+    sweep = []
+    weak_minutes = design["weak_minutes"]
+    burst = (design["burst_rate_mm_h"], design["burst_minutes"])
+    weak = design["weak_rate_mm_h"]
+    early_excess = paired["early"]["runoff_mm"]
+    for before in range(weak_minutes + 1):
+        profile = [(weak, before), burst, (weak, weak_minutes - before)]
+        event = [segment for segment in profile if segment[1] > 0]
+        summary, _ = simulate(event, conductivity, capillary)
+        sweep.append({"burst_start_min": before, "rain_mm": summary["rain_mm"],
+                      "runoff_mm": summary["runoff_mm"],
+                      "extra_vs_early_mm": summary["runoff_mm"] - early_excess,
+                      "first_ponding_min": summary["first_ponding_min"]})
+    write_rows(output / "burst_position.csv", sweep)
+    decision["first_sampled_burst_start_meeting_threshold_min"] = next(
+        (r["burst_start_min"] for r in sweep if r["extra_vs_early_mm"] >= threshold), None)
     (output / "decision.json").write_text(json.dumps(decision, indent=2, allow_nan=False) + "\n")
     return decision
 

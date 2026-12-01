@@ -48,7 +48,7 @@ def exercise(out, config=DEFAULT_INPUT):
 
 
 def compare_committed(generated):
-    for name in ("events.csv", "minutes.csv", "sensitivity.csv", "field_comparison.csv"):
+    for name in ("events.csv", "minutes.csv", "sensitivity.csv", "burst_position.csv", "field_comparison.csv"):
         expected = rows(ROOT / "results" / name)
         actual = rows(generated / name)
         require(len(expected) == len(actual), f"{name}: number of rows changed")
@@ -113,6 +113,15 @@ def main():
             k_grid, deficit = float(point["conductivity_mm_h"]), float(point["moisture_deficit"])
             if k_grid >= 25 or deficit == 0:
                 close(float(point["difference_mm"]), 0, 1e-8, "physical null")
+        offsets = rows(tmp / "burst_position.csv")
+        require(len(offsets) == 121, "all 121 burst positions")
+        close(float(offsets[0]["runoff_mm"]), float(events["green_ampt", "early"]["runoff_mm"]), 1e-9, "early endpoint")
+        close(float(offsets[-1]["runoff_mm"]), float(events["green_ampt", "late"]["runoff_mm"]), 1e-9, "late endpoint")
+        for minute in (1, 23, 59, 98, 119):
+            profile = [(2.5, minute), (25, 60), (2.5, 120-minute)]
+            ref = euler(profile, k, a, 60)[-1]
+            close(float(offsets[minute]["runoff_mm"]), 30 - ref, 0.0015, "interior timing sweep")
+        print("All 121 fixed-volume burst positions; independent 1 s integration at five interior points passed.")
         for sequence in ([(0.0, 1)], [(2.5, 8)], [(25, 1), (0, 10), (25, 1)]):
             whole, _ = simulate(sequence, k, a)
             timed, _ = simulate(sequence, k, a, trace=True)
