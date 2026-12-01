@@ -1,5 +1,5 @@
 """Independent five-seat enumeration used to discover/verify authored contracts."""
-import itertools, json
+import itertools, json, sys
 from collections import defaultdict
 
 # All entries use seat order clockwise. Per-juror tuple is taste by genre.
@@ -39,5 +39,20 @@ def survey():
         viable={k:dict(minimum=min(v)[0],witness=min(v)[1],paths=len(v)) for k,v in sorted(costs.items())}
         report.append(dict(level=level,enumerated=216,results=viable,memory_witness=proof))
     return report
+def ballot_oracle():
+    observations={}
+    for level,(themes,initial) in enumerate(PROGRAMS):
+        for length in (1,2,3):
+            for moves in itertools.product(range(-1,5),repeat=length):
+                seats=list(initial)
+                prior=(0,)*5
+                for theme,m in zip(themes,moves):
+                    if m>=0:
+                        other=(m+1)%5
+                        seats[m],seats[other]=seats[other],seats[m]
+                    prior=resolve(seats,prior,theme)
+                key=str(level)+':'+''.join(str(m+1) for m in moves)
+                observations[key]=list(prior)
+    return observations
 if __name__=='__main__':
-    print(json.dumps(survey(),indent=2))
+    print(json.dumps(ballot_oracle() if '--ballots' in sys.argv else survey(),indent=None if '--ballots' in sys.argv else 2))
