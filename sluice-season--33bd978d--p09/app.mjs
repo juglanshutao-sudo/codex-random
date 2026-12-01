@@ -85,7 +85,9 @@ function forecast(level,s){
 }
 function paint(){
   const level=seasons[season],idx=cursor??actions.length,s=states[idx];
-  const marked=s.outcome==='loss'?s.missing.findIndex(n=>n>0):cursor!==null||s.outcome?(actions[idx-1]?.[0]??-1):selected;
+  let marked=selected;
+  if(cursor!==null||s.outcome) marked=actions[idx-1]?.[0]??-1;
+  if(cursor===null&&s.outcome==='loss') marked=s.missing.findIndex(n=>n>0);
   if(s.water)amount=Math.min(Math.max(1,amount),s.water,3);
   $('season').value=season;
   $('seasonName').textContent=level.name+' ／ '+level.type;

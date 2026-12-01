@@ -91,6 +91,11 @@ with contextlib.ExitStack() as stack:
     assert "柳埠缺 2 格" in page.locator("#play").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
     shot("loss")
+    page.locator("#endReplay").tap()
+    for _ in range(2): page.locator("#next").tap()
+    assert page.locator(".pin.sel").count()==0
+    page.locator("#live").tap()
+    assert page.locator(".pin.sel").get_attribute("data-g")=="0"
     page.locator("#retryOrder").tap()
     assert page.locator("#day").inner_text()=="第 01 日"
     page.locator("#release").tap()
