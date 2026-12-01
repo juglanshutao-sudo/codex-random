@@ -25,6 +25,8 @@ python3 -B -m unittest -v
 
 ## 实验结果
 
+![不同读数半宽下模型误差和测量误差的四个交点](evidence/crossings.png)
+
 固定 w=12 N/m，L 取 10、100、275 m。r 从 0.005 到 0.300，步长 0.001，四种相对读数半宽，共 3552 组。δ/L=0.001 时预设的四个不等式均在这三个跨度上成立。表内百分数相对于真 H。
 
 | r | 模型偏差绝对值 | 最坏读数误差 | 占优因素 |
@@ -57,3 +59,15 @@ python3 -B -m unittest -v
 1. IIT Bombay 的结构力学讲义图 1.10 对照自重索与投影均布荷载两种受力图。本实验据此设独立负对照，记录两种载荷的不同正演垂度。[讲义第 11 页](https://www.civil.iitb.ac.in/~minamdar/ce317/Lectures/Introductory.pdf#page=11)
 2. TasNetworks 标准 5.14.1 定义水平张力、单位索重与公制单位，并以跨中垂度估计张力。本实验对近似式传播了双边读数误差，适用条件限于上述教学模型。[标准第 5-96 页](https://www.tasnetworks.com.au/config/getattachment/92ccce0d-efff-4f7e-8223-aeafdc959a19/distribution-overhead-design-standard-v3-11.pdf#page=180)
 3. OpenOHL 单跨文档用双曲函数乘积计算垂度，并列出 C=H/w 和跨度已知的教科书算例。该项目另含热学和不等高模型。本次核对范围为公开理论页的静力单跨条件。[单跨公式及验证说明](https://openohl.ch/docs/theory/sagtension.html)
+
+## 从受力平衡独立复算
+
+解析正演与反演共享同一个垂度函数。为检验共享公式可能掩盖的错误，benchmark.py 直接沿半跨积分。横向坐标和高度按 L 归一化，坡度为 p，平衡条件为 y′=p，p′=(wL/H)√(1+p²)，中心初值均为零。取显式四阶 Runge–Kutta，分别用 16、64、128 步。给定 H 和积分得到的 r，由抛物线求相对偏差 b；对 H(1±b) 分别正演，首先到达的读数改变量便是临界半宽。此路径没有调用悬链线或其反函数。
+
+四个分辨率下，128 步积分所得交叉比与原扫描相差最多 5.42×10⁻¹³，16 步时可达 1.98×10⁻⁹。另用两组公开单跨参数复算抛物线对垂度的低估量，分别为 8.3361 mm 和 2.62597 m，均落在公开表格打印精度的半个末位内。这些算例检验理想索的静力方程。[公开算例 tbcat-001、002](https://openohl.ch/docs/validation/textbook.html) · [积分与交叉原始结果](evidence/v3_benchmark.json)
+
+```sh
+python3 benchmark.py --study my-study
+# 可选绘图，测试使用 matplotlib 3.10.8
+python3 plot_study.py --study my-study --out crossings.png
+```
