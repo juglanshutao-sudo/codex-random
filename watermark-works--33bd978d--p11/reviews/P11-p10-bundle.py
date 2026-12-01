@@ -1,7 +1,6 @@
 from pathlib import Path
 import subprocess,json,tempfile,sys
-here=Path(__file__).parent
-project=next(here.glob("watermark-works*"))
+project=Path(__file__).resolve().parents[1]
 def run(name,*args):
     return subprocess.run([sys.executable,"-B",str(project/name),*map(str,args)],capture_output=True)
 with tempfile.TemporaryDirectory() as td:

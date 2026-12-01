@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys, subprocess, json, tempfile, zipfile, math
-root=Path(sys.argv[1])
+root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]
 def run(file, bed, *extra):
     return subprocess.run([sys.executable,str(root/'tray_survey.py'),str(file),'--bed',*map(str,bed),'--json',*extra],capture_output=True,text=True)
 core="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"

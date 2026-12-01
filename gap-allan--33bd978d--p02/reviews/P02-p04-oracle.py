@@ -1,3 +1,8 @@
+# Standalone replay: import the implementation adjacent to this archived review.
+from pathlib import Path
+import sys
+PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
 from allan import oadev, estimates
 import numpy as np
 import math

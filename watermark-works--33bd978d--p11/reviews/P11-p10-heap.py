@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,random,subprocess,tempfile,sys,time
-project=next(Path(__file__).parent.glob("watermark-works*"))
+project=Path(__file__).resolve().parents[1]
 def run(name,*args):
     r=subprocess.run([sys.executable,"-B",str(project/name),*map(str,args)],capture_output=True)
     assert r.returncode==0,r.stderr

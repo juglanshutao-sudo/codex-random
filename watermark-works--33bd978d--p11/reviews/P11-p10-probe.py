@@ -2,8 +2,10 @@ from pathlib import Path
 import json
 import subprocess
 import sys
-p = Path(__file__).resolve().parent
-project=next(p.glob("watermark-works*"))
+from tempfile import TemporaryDirectory
+workspace = TemporaryDirectory()
+p = Path(workspace.name)
+project = Path(__file__).resolve().parents[1]
 def run(script, *args):
     return subprocess.run([sys.executable, "-B", str(project/script), *map(str,args)], capture_output=True)
 def event(t,k,v):
