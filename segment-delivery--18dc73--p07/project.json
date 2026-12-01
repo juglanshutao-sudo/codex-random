@@ -22,11 +22,11 @@
   ],
   "project_path": "segment-delivery--18dc73--p07",
   "work_branch": "lab/20261202-18dc73",
-  "status": "implemented_awaiting_review",
+  "status": "pending independent retest",
   "last_material_progress_at": "2026-12-01T18:44:38.833164+00:00",
   "verified_commit": "da0ce4efa",
   "progress_evidence": "evidence/v0.txt",
-  "version": "V1",
+  "version": "V3",
   "technology": [
     "Python 3.10+",
     "Pillow"
@@ -52,5 +52,7 @@
     "8-bit RGB PNG",
     "带逐段面积和框的 COCO 全景标注",
     "仅核对文件一致性"
-  ]
+  ],
+  "demo": "evidence/broken-images.csv",
+  "review": "docs/review.md"
 }

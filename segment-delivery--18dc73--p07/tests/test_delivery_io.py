@@ -33,6 +33,16 @@ class DeliveryIO(unittest.TestCase):
             self.assertTrue(any(row['file_name']=='extra.png' and row['issues']=='unreferenced_png'
                                 for row in csv.DictReader(io.StringIO(r.stdout))))
 
+    def test_image_summary_keeps_scope_and_points_back_to_pixel(self):
+        result = subprocess.run(CLI+[SAMPLE/'broken.json', SAMPLE/'masks', '--image-summary'],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 1)
+        rows = list(csv.DictReader(io.StringIO(result.stdout)))
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(sum(int(r["issue_rows"]) for r in rows), 4)
+        self.assertEqual(sum(int(r["pixels"]) for r in rows), 14)
+        self.assertTrue(any(json.loads(r["first_pixel_issue"]) == {"segment_id":0,"x":0,"y":0} for r in rows if r["first_pixel_issue"]))
+
     @unittest.skipUnless(Path('/dev/full').exists(), 'requires a failing output device')
     def test_output_failure(self):
         with open('/dev/full', 'wb', buffering=0) as full:

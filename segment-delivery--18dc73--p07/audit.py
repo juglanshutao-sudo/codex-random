@@ -217,11 +217,43 @@ def audit(dataset, root, inventory=False):
                 yield row("file", name=str(path.relative_to(root)), issues="unreferenced_png")
 
 
+SUMMARY_FIELDS = ("image_id", "file_name", "audit_rows", "pixels", "void_pixels", "issue_rows",
+                  "issue_counts", "first_pixel_issue")
+
+
+def image_summaries(records):
+    """Produce a compact handoff for triage; retain dataset and loose-file diagnostics."""
+    groups = {}
+    for record in records:
+        key = (record.get("image_id"), record.get("file_name"))
+        if key not in groups:
+            groups[key] = dict(image_id=key[0], file_name=key[1], audit_rows=0, pixels=0,
+                               void_pixels=0, issue_rows=0, issue_counts={}, first_pixel_issue="")
+        group = groups[key]
+        group["audit_rows"] += 1
+        area = record.get("pixel_area", 0)
+        group["pixels"] += area
+        if record["kind"] == "void":
+            group["void_pixels"] += area
+        if record.get("issues"):
+            group["issue_rows"] += 1
+            counts = group["issue_counts"]
+            for issue in record["issues"].split("|"):
+                counts[issue] = counts.get(issue, 0) + 1
+            if not group["first_pixel_issue"] and "witness_x" in record:
+                group["first_pixel_issue"] = json_cell(dict(segment_id=record["segment_id"],
+                    x=record["witness_x"], y=record["witness_y"]))
+    for group in groups.values():
+        group["issue_counts"] = json_cell(group["issue_counts"])
+        yield group
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("annotation_json", type=Path, help="COCO panoptic training/validation JSON")
     parser.add_argument("mask_directory", type=Path, help="root containing annotation.file_name PNGs")
     parser.add_argument("--inventory", action="store_true", help="also list PNGs outside the supplied manifest")
+    parser.add_argument("--image-summary", action="store_true", help="one triage row per image/file with issue counts and a first pixel witness")
     args = parser.parse_args()
     try:
         root = args.mask_directory.resolve(strict=True)
@@ -229,12 +261,13 @@ def main():
             raise ValueError("mask_directory must be a directory")
         with args.annotation_json.open(encoding="utf-8") as fp:
             dataset = json.load(fp, object_pairs_hook=unique_object)
-        writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS, lineterminator="\n")
+        writer = csv.DictWriter(sys.stdout, fieldnames=SUMMARY_FIELDS if args.image_summary else FIELDS, lineterminator="\n")
         writer.writeheader()
         rows = bad = 0
-        for record in audit(dataset, root, args.inventory):
+        records = audit(dataset, root, args.inventory)
+        for record in (image_summaries(records) if args.image_summary else records):
             rows += 1
-            bad += bool(record.get("issues"))
+            bad += bool(record.get("issues") or record.get("issue_rows"))
             writer.writerow(record)
         sys.stdout.flush()
     except (OSError, ValueError, RuntimeError) as exc:
