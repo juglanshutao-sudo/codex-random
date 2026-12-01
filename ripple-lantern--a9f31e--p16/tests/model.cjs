@@ -18,5 +18,6 @@ assert.notDeepEqual(wave,o.field({...s,time:s.time+1},120,80));
 assert.notDeepEqual(wave,o.field({...s,seed:s.seed+1},120,80));
 assert.throws(()=>o.check({...s,sources:[{x:"0.3",y:0.5}]}));
 assert.throws(()=>o.check({...s,palette:"constructor"}));
+assert.throws(()=>o.check({...s,palette:["Ember"]}));
 assert.deepEqual(o.check(s),s);
 console.log(JSON.stringify({grid:[120,80],flat:base,incidence_degrees:35,hit:hit[0],snell:expected,wave:observed,repeats:true},null,2));
