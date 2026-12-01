@@ -24,10 +24,10 @@
 
 ## 工程与科研（4）
 
-- [八度误判谱](../../octave-trace--891262b57f--p02/) · 独立复验中。冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数 [体验](../../octave-trace--891262b57f--p02/evidence/octave-example.wav)
-- [六面剪影预算](../../outline-budget--891262b57f--p03/) · 独立复验中。以多视角投影约束几何简化，在留出视角比较轮廓误差 [体验](../../outline-budget--891262b57f--p03/evidence/example.png)
-- [残差重启实验](../../residual-ledger--891262b57f--p04/) · 独立复验中。为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算 [体验](../../residual-ledger--891262b57f--p04/evidence/overview.png)
-- [消去与求和](../../sum-order--891262b57f--p01/) · 独立复验中。在相同分块与补偿预算下按消去强度挑选四块重算，以精确有理数参考比较正确舍入率 [体验](../../sum-order--891262b57f--p01/README.md)
+- [八度误判谱](../../octave-trace--891262b57f--p02/) · 研发与独立评审通过。冻结一个确定性音高跟踪器，按谐波族留出比较补充奇谐波证据的风险校准 Brier 分数 [体验](../../octave-trace--891262b57f--p02/evidence/octave-example.wav) [审查](../../octave-trace--891262b57f--p02/reviews/README.md)
+- [六面剪影预算](../../outline-budget--891262b57f--p03/) · 研发与独立评审通过。以多视角投影约束几何简化，在留出视角比较轮廓误差 [体验](../../outline-budget--891262b57f--p03/evidence/example.png) [审查](../../outline-budget--891262b57f--p03/reviews/README.md)
+- [残差重启实验](../../residual-ledger--891262b57f--p04/) · 研发与独立评审通过。为混合精度共轭梯度配置残差复算与重启，将额外矩阵乘算入预算 [体验](../../residual-ledger--891262b57f--p04/evidence/overview.png) [审查](../../residual-ledger--891262b57f--p04/reviews/README.md)
+- [消去与求和](../../sum-order--891262b57f--p01/) · 研发与独立评审通过。在相同分块与补偿预算下按消去强度挑选四块重算，以精确有理数参考比较正确舍入率 [体验](../../sum-order--891262b57f--p01/README.md) [审查](../../sum-order--891262b57f--p01/reviews/README.md)
 
 ## 基础系统（4）
 

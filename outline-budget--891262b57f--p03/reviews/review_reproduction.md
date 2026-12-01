@@ -79,3 +79,24 @@ with ZipFile(actual/'geometry.zip') as z:
 ```
 
 </details>
+
+## 最终独立复核 · 2026-12-01
+
+复核提交 `efcdd596e4351cc03fce1030203e28e9b51252a7`，审查人 `/root/review_reproduction`，未参与实现。分别按 Git 树哈希核验、提取此提交四个项目共 144 个 blob，在干净的项目工作副本运行下述命令。运行目录应为对应项目根目录，输出目录须尚未存在。复核环境沿用本报告前列版本。
+
+用同一独立单跑命令在 V1 与 V3 构造 braid-1，再与各自批量网格行核对。旧单例种子 20261201、free 组表面误差 0.00940773518；旧批量种子 20261202、误差 0.00939419435。修订后单例与批量均为后者，8 个网格行逐字段相同。新 README 说明了相反轴向的投影关系和深度投票差异。
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -B silhouette.py bench --out rerun
+python -B silhouette.py compare --family braid --variant 1 --out rerun-single
+python -B transfer.py --out rerun-transfer
+python -B -m unittest -v
+python -B reviews/reproduction_probe.py
+```
+
+14 项测试通过。重建的基准 ZIP 文件及相机迁移的全部五份输出（含 36 个 OBJ 的 ZIP）逐字节相同。由 864 个原始留出视点重新求平均，canonical、tilt31、tilt67 收益分别为 +0.198925%、−3.693690%、+0.514779%。直接取保存的顶点号集合求交并比，三组均值为 1、0.05、0。36 例翻转六次投票次序的负控均成立。
+
+取固定世界坐标的原始 OBJ、旋转投票输出与自由折叠对照，以独立的扫描线三角形区间并集和轮廓 KD 树求 p95。在 flute-3、tilt31、第 21 个零基留出方向，旋转组和自由组为 7.61577311 与 3.60555128 像素；flute-2、tilt67、方向 0 则为 5.09901951 与 8.54400375。两组的变化方向相反，四个值与发布行相同。
+
+**最终判定：通过。** 单例可复现性问题已修复，归档成员时间已固定。旋转分析限指定的三个训练坐标系、12 个网格和 24 个评估方向；多处抽查的独立扫描线验证针对轮廓，未单独验证一般网格的自交。

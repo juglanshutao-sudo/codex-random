@@ -56,3 +56,25 @@ print('identical-observation control estimated range',float(f.min()),float(f.max
 ```
 
 </details>
+
+## 最终独立复核 · 2026-12-01
+
+复核提交 `efcdd596e4351cc03fce1030203e28e9b51252a7`，审查人 `/root/review_reproduction`，未参与实现。分别按 Git 树哈希核验、提取此提交四个项目共 144 个 blob，在干净的项目工作副本运行下述命令。运行目录应为对应项目根目录，输出目录须尚未存在。复核环境沿用本报告前列版本。
+
+从旧实现重新读取普通和奇次模型的列集，实际为 (0,1,2,3,4,5) 和 (0,1,2,3,6,7)，是替换两列的比较。新版保留原来的分组和主结果；FOLLOWUP_PROTOCOL.md 将普通加奇次的联合模型、匹配带宽支持的阶数比较、冻结模型的环境变化分别登记为后续探索。
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -B experiment.py --out rerun
+python -B diagnostics.py --out rerun-diagnostics
+python -B shifts.py freeze --out rerun-frozen
+python -B shifts.py evaluate --models rerun-frozen --out rerun-shifts
+python -B -m unittest -v
+python -B reviews/reproduction_probe.py
+```
+
+四个新输出目录的全部证据文件与归档逐字节一致，15 项测试通过。独立从预测概率按片段计算 Brier，普通减联合差为 +0.00683339146（1,920 段 / 17,280 帧）。匹配混合阶减匹配奇次阶为 −0.02029820985（1,706 段 / 14,939 帧，214 段无合格帧）。两项回答不同的问题。
+
+对新的 576 个配对单元、各四种条件和九帧，以 Hz 比值直接重建事件，全部 20,736 行吻合。已见频率白/粉红噪声事件数为 1,867/2,111，插值频率分别为 1,869/2,113；四层普通减奇次 Brier 分别为 0.01296454、0.02680823、0.01298812、0.02800183。已见音高下，粉红减白的平均 Brier 变化为普通 +0.08314358、奇次 +0.06929989，单元 108 却为 −0.32821009、−0.34194647。该反例由配对单位的原始九帧重新计算。
+
+**最终判定：通过。** 跨四个合成包络的平均差、固定模型在已见包络的新条件中的平均差，以及单音波形本身的标签歧义，均需各按其设计解释；数据未覆盖真实乐器。

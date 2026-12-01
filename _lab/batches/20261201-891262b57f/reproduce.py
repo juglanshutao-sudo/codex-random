@@ -11,16 +11,16 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[3]
 PY = sys.executable
 BROWSER = {
-    8: ['browser_check.py', 'evidence/lost-liga/proof.html'],
+    8: ['browser_check.py', 'evidence/v3/proof.html'],
     9: ['tests/browser.py', '--evidence'],
     10: ['tests/browser.py', '--output'],
     11: ['browser_check.py', '--out'],
     12: ['tests/browser.py', '--evidence'],
 }
 CORE = {
-    9: [['node', 'tests/audio.js']],
+    9: [['node', 'tests/audio.js'], ['node','tests/relay.js']],
     10: [['node', 'tests/core.cjs']],
-    11: [['node', 'test-optics.js'], ['node', 'test-print.js']],
+    11: [['node', 'test-optics.js'], ['node', 'test-print.js'], ['node','test-view.js']],
     12: [[PY, '-B', 'experiment.py', '--check'], ['node', 'tests/logic.js']],
 }
 
@@ -31,6 +31,8 @@ def run(project, out, temp, browser):
     commands = list(CORE.get(project, [[PY, '-B', '-m', 'unittest', '-v']]))
     if browser and project in BROWSER:
         commands.append([PY, '-B', *BROWSER[project], str(temp / slot)])
+    if browser and project == 11:
+        commands.append([PY, '-B', 'check_release.py', '--out', str(temp / (slot+'-recheck'))])
     environment = dict(os.environ, OPENBLAS_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
     environment.setdefault('XDG_CONFIG_HOME', str(temp/'config'))
     environment.setdefault('XDG_CACHE_HOME', str(temp/'cache'))
