@@ -61,7 +61,7 @@
 - [Turning Mill](../../turning-mill--f33702--p12/) · in_review。有限令牌驱动环上双方棋子换位；以新磨取子、保护子、封锁及重复结算。 [体验](../../turning-mill--f33702--p12/index.html)
 - [暗流墩牌 · Undertow Tricks](../../undertow-tricks--a9f31e--p15/) · 完成。两人墩牌、领出跟牌限制、回合间秘密负分目标与受限信息对手推演 [体验](../../undertow-tricks--a9f31e--p15/index.html) [审查](../../undertow-tricks--a9f31e--p15/docs/review.md)
 
-## 实用独立软件（80）
+## 实用独立软件（83）
 
 - [音色循环账 · aiff-loopledger](../../aiff-loopledger--fen--p06/) · 独立审查中。按 MARK 的 Pascal 名称和 INST 前后向循环交叉检查 COMM/SSND 的采样位置 [体验](../../aiff-loopledger--fen--p06/samples/release.wav)
 - [两次交付](../../bag-delta--52f415bb--p05/) · 独立评审中。校验各自声明后按内容和路径对齐，保留重复摘要的多解
@@ -115,8 +115,11 @@
 - [字幕时码校样](../../projects/cue-proof--a77c75db--p05/) · 待独立审查。识别 cue 与非 cue 块，只改可恢复的时间标记，审阅差异并验证幂等 [体验](../../projects/cue-proof--a77c75db--p05/verify_demo.py)
 - [旧图逐点校样](../../projects/ham-lantern--a77c75db--p07/) · 在研。解析 IFF ILBM 位平面和 ByteRun1，逐行解出 HAM6 基色或单分量修改链，追踪每个 RGB 分量的来源横坐标 [体验](../../projects/ham-lantern--a77c75db--p07/evidence/historical.json)
 - [Minor Planet Desk](../../projects/minor-planet-desk--88bb--p05/) · 研发及独立复验通过。解析 MPC 光学天测 80 列记录，将日的小数、赤经时分秒和有符号赤纬换算，按目标和台站分组输出轨迹与可追溯拒收行 [体验](../../projects/minor-planet-desk--88bb--p05/evidence/yr4/tracks.csv) [审查](../../projects/minor-planet-desk--88bb--p05/evidence/validation.md)
+- [Perforation Log](../../projects/perforation-log--88bb--p08/) · 研发及独立复验通过。按校准轨道和走纸方向从图像测量穿孔首尾，合并分段扫描重叠，转为持续音事件及带轨道证据的 MIDI [体验](../../projects/perforation-log--88bb--p08/evidence/inspection.png) [审查](../../projects/perforation-log--88bb--p08/docs/validation.md)
 - [复数见证](../../projects/plural-witness--3eeb--p06/) · 研发验收通过。解释受限gettext表达式并为索引给出数量见证 [体验](../../projects/plural-witness--3eeb--p06/evidence/v1-django.json) [审查](../../projects/plural-witness--3eeb--p06/reviews/)
+- [Relation Rings · 面边界排查](../../projects/relation-rings--88bb--p06/) · 研发及独立复验通过。按角色追踪无向节点图的独立环，以完整几何分配孔洞、校核节点身份并处理共边内环 [体验](../../projects/relation-rings--88bb--p06/evidence/relation-rings.png) [审查](../../projects/relation-rings--88bb--p06/docs/review.md)
 - [分场八分尺](../../projects/scene-eighths--3eeb--p05/) · 研发验收通过。按声明的版宽、行距和分页规则安排行块，逐场分配八分之一页并揭示取整误差 [体验](../../projects/scene-eighths--3eeb--p05/examples/tide-breakdown/strips.csv) [审查](../../projects/scene-eighths--3eeb--p05/reviews/)
+- [Split Journal · 拆分对账簿](../../projects/split-journal--88bb--p07/) · 研发及独立复验通过。逐行保留来源，按整数分守恒与双向唯一候选配对，用绑定原文件和策略的凭据决定消歧 [体验](../../projects/split-journal--88bb--p07/evidence/payday.txt) [审查](../../projects/split-journal--88bb--p07/reviews/independent.md)
 - [棋谱变例拆页](../../projects/variation-press--a77c75db--p08/) · 待独立审查。解析 SAN 与递归注释变例，恢复各分支局面并导出带 FEN 的独立练习及原路径 [体验](../../projects/variation-press--a77c75db--p08/examples/book/index.json)
 - [轮包择验](../../projects/wheel-tags--3eeb--p07/) · 独立评审中。展开wheel压缩兼容标签并按每个目标有序标签计算最佳可用包与空缺
 - [QSO Stitch](../../qso-stitch--e9485e--p07/) · 研发与独立评审通过。按声明长度解析 ASCII ADI，以呼号、频段、模式和 UTC 时间容差建立跨来源候选图，仅自动合并孤立一对一，签名绑定的人工裁决可选字段并保留来源。 [体验](../../qso-stitch--e9485e--p07/evidence/interval-explicit/audit.json) [审查](../../qso-stitch--e9485e--p07/docs/reviews/)
@@ -144,7 +147,7 @@
 - [Variant Folio · 见证读本与校勘表](../../variant-folio--a9f31e--p07/) · 完成。解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本 [体验](../../variant-folio--a9f31e--p07/evidence/chaucer-comparison.json) [审查](../../variant-folio--a9f31e--p07/docs/review.md)
 - [缩略图集巡检 · vtt-spritesheet](../../vtt-spritesheet--fen--p07/) · 独立审查中。联合解析媒体片段 xywh、图像头尺寸和提示时间覆盖 [体验](../../vtt-spritesheet--fen--p07/examples/atlases/Field%20Notes.jpg)
 
-## 创作工具（31）
+## 创作工具（32）
 
 - [blazon-block](../../blazon-block--8e47ad13--p16/) · 已登记，待开发。编译盾面分割、普通纹、图案的层次语法，约束裁剪和朝向，生成带源位置的矢量盾牌
 - [ClickMap · 排练拍带](../../clickmap--e9485e--p06/) · 研发与独立评审通过。以固定 PPQN 及 MIDI 微秒速度编译段落、组重音和预备拍，在绝对位置生成精确 PCM。 [体验](../../clickmap--e9485e--p06/evidence/night-shift/click.wav) [审查](../../clickmap--e9485e--p06/docs/reviews/)
@@ -165,6 +168,7 @@
 - [异拍谱](../../phase-score--1cb6--p12/) · 已完成研发与独立复验。独立欧几里得节奏周期和旋转在一个时钟上相遇，从同一事件表渲染 [体验](../../phase-score--1cb6--p12/evidence/tideline/audition.wav) [审查](../../phase-score--1cb6--p12/review/README.md)
 - [书口暗画工房](../../projects/edge-folio--a77c75db--p12/) · 已登记。把原图按页序分配到每叶带位移的边缘条纹，模拟正/反扇开与错页，导出可裁装的页边印样和重组见证
 - [环点账簿](../../projects/loop-ledger--3eeb--p08/) · 独立评审中。解析RIFF smpl循环并保留音频与未知块，导出可核对的区间
+- [Pleat Score](../../projects/pleat-score--88bb--p11/) · 研发及独立复验通过。优化双向异音琴的推拉和钮位序列，受可用气量、换向和指距约束，输出分段练习谱 [体验](../../projects/pleat-score--88bb--p11/evidence/quay-waltz.txt) [审查](../../projects/pleat-score--88bb--p11/docs/review.md)
 - [针路编译器](../../projects/stitch-graph--3eeb--p12/) · 独立评审中。按连通分量和奇顶点处理连针、重复与跳针成本
 - [Reed Map · 双力度口琴](../../reed-map--e9485e--p08/) · 研发与独立评审通过。整数闭区间矩形分区、唯一选样与十二平均律速率移调、便携 SFZ 打包和独立主机回放。 [体验](../../reed-map--e9485e--p08/evidence/D5-normal.wav) [审查](../../reed-map--e9485e--p08/docs/reviews/)
 - [回卷](../../reel-reconnect--52f415bb--p09/) · 已登记。聚合同一源的剪辑区间和媒体帧证据，对歧义候选请求显式选择

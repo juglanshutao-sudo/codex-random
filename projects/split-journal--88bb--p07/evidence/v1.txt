@@ -1,0 +1,41 @@
+Split Journal | reconciliation
+7 transactions | 1 splits out of balance | 1 matched transfer pairs
+
+T7  2025-10-01  Checking  1908.60  North Quay payroll
+  line 12  Income:Gross/Studio  2500.00  Gross pay
+  line 15  Tax:Withholding  -411.40  Federal and state
+  line 18  [Reserve]/Studio  -180.00  Regular savings
+
+T22  2025-10-04  Checking  -43.15  River Market
+  line 25  Groceries  -40.00  
+  line 27  Household  -3.14  
+  IMBALANCE  parent less allocations = -0.01
+
+T30  2025-10-07  Checking  -60.00  Card payment A
+  line 33  [Travel Card]  -60.00  
+
+T35  2025-10-07  Checking  -60.00  Card payment B
+  line 38  [Travel Card]  -60.00  
+
+T40  2025-10-08  Checking  -22.00  Reimburse lunch
+  line 43  [Petty Cash]  -22.00  
+
+T50  2025-10-02  Reserve  180.00  Payroll transfer
+  line 53  [Checking]  180.00  
+
+T60  2025-10-07  Travel Card  60.00  Online payment
+  line 63  [Checking]  60.00  
+
+TRANSFER REVIEW
+T7.3  matched  Checking -> Reserve  -180.00
+  candidates (1): T50.1
+T30.1  ambiguous  Checking -> Travel Card  -60.00
+  candidates (1): T60.1
+T35.1  ambiguous  Checking -> Travel Card  -60.00
+  candidates (1): T60.1
+T40.1  unmatched  Checking -> Petty Cash  -22.00
+T50.1  matched  Reserve -> Checking  180.00
+  candidates (1): T7.3
+T60.1  ambiguous  Travel Card -> Checking  60.00
+  candidates (2): T30.1, T35.1
+pair T7.3 / T50.1  (1 days apart)

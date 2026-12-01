@@ -3077,6 +3077,36 @@
     "path": "projects/pendulum-letters--a77c75db--p11"
   },
   {
+    "title": "Perforation Log",
+    "summary": "按校准轨道和走纸方向从图像测量穿孔首尾，合并分段扫描重叠，转为持续音事件及带轨道证据的 MIDI",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "projects/perforation-log--88bb--p08/project.json",
+    "source_sha256": "6b1dda752df942cab399b184feebf6d4b1dcedabce73834eb3b1b88d17f3fd59",
+    "project_id": "20261201-88bbedb1-P08",
+    "version": "V3",
+    "review": "docs/validation.md",
+    "demo": "evidence/inspection.png",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/perforation-log--88bb--p08"
+  },
+  {
+    "title": "Pleat Score",
+    "summary": "优化双向异音琴的推拉和钮位序列，受可用气量、换向和指距约束，输出分段练习谱",
+    "category": "D",
+    "status": "研发及独立复验通过",
+    "source": "projects/pleat-score--88bb--p11/project.json",
+    "source_sha256": "c24320c4015d019af9c8a0e8392e9357e940db04ebbbd6f54ee588e093325552",
+    "project_id": "20261201-88bbedb1-P11",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/quay-waltz.txt",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/pleat-score--88bb--p11"
+  },
+  {
     "title": "复数见证",
     "summary": "解释受限gettext表达式并为索引给出数量见证",
     "category": "C",
@@ -3134,6 +3164,21 @@
     "path": "projects/reed-organ--3eeb--p11"
   },
   {
+    "title": "Relation Rings · 面边界排查",
+    "summary": "按角色追踪无向节点图的独立环，以完整几何分配孔洞、校核节点身份并处理共边内环",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "projects/relation-rings--88bb--p06/project.json",
+    "source_sha256": "2e4f9287cfc207e9914d7804bd242c3a6f2f8dceb26194d9689e9026a34053e7",
+    "project_id": "20261201-88bbedb1-P06",
+    "version": "V3",
+    "review": "docs/review.md",
+    "demo": "evidence/relation-rings.png",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/relation-rings--88bb--p06"
+  },
+  {
     "title": "Rounded Bootstrap Coverage",
     "summary": "In the specified n=51, width=2, offset=0.4 normal cell, raw percentile coverage of the latent median exceeded rounded coverage by 86.7 percentage points across 1,000 paired samples.",
     "category": "F",
@@ -3189,6 +3234,21 @@
     "run": "python shelf.py fit examples/week.csv --demand-ceiling 12",
     "batch_id": "20261202-3eeb2655",
     "path": "projects/shelf-shadow--3eeb--p04"
+  },
+  {
+    "title": "Split Journal · 拆分对账簿",
+    "summary": "逐行保留来源，按整数分守恒与双向唯一候选配对，用绑定原文件和策略的凭据决定消歧",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "projects/split-journal--88bb--p07/project.json",
+    "source_sha256": "1d2c624d3e815d386b7e5741c29d8795c334cdff1c682853cc847a0a16b986be",
+    "project_id": "20261201-88bbedb1-P07",
+    "version": "1.0.0",
+    "review": "reviews/independent.md",
+    "demo": "evidence/payday.txt",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/split-journal--88bb--p07"
   },
   {
     "title": "针路编译器",
