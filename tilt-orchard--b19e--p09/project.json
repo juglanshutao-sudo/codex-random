@@ -8,9 +8,9 @@
   "owner": "/root/p09",
   "purpose": "玩家倾斜整张棋盘完成果园收获挑战",
   "main_user_action": "选择倾斜方向，让多枚果核滑行入各自目标",
-  "core_mechanism": "同向同步移动、障碍停靠与占位，有限步预算，BFS 最短解路径验证",
-  "inputs_outputs": "关卡和操作→盘面、胜负、存档及解题回放",
-  "distinct_from_related_projects": "铁路换轨改变局部连接，本作全部活动物同向滑行、借位、收获。",
+  "core_mechanism": "同向同步移动、障碍停靠与占位，有限步预算，解路径验证",
+  "inputs_outputs": "关卡和操作→盘面、胜负及解题回放",
+  "distinct_from_related_projects": "不同于仓库铁路换轨，以全局同向动作改变全部活动物",
   "keywords": [
     "tilt puzzle",
     "simultaneous movement",
@@ -18,7 +18,7 @@
     "campaign",
     "replay"
   ],
-  "status": "待独立评审",
+  "status": "审查中",
   "version": "V1",
   "demo": "index.html",
   "run": "python -m http.server 8000",
@@ -30,5 +30,6 @@
     "evidence/desktop-v1.png",
     "evidence/mobile-v1.png"
   ],
-  "iterations": "ITERATIONS.md"
+  "iterations": "ITERATIONS.md",
+  "v1_source_commit": "96e1fec29886b8e960c2c9623cdaed85fda1edc0"
 }

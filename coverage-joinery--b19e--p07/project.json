@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P07",
+  "slot": "P07",
+  "title": "Coverage Joinery",
+  "category": "C",
+  "project_path": "coverage-joinery--b19e--p07",
+  "owner": "/root/p07",
+  "purpose": "构建人员合并分片测试的行和分支覆盖证据",
+  "main_user_action": "导入 LCOV tracefiles，按定义位置与校验值检查可合并性",
+  "core_mechanism": "按源、行和分支身份聚合计数，区别未执行与未知，报告不能对齐的记录",
+  "inputs_outputs": "LCOV 文件→可重新导入的合并文件、冲突及来源审计",
+  "distinct_from_related_projects": "其他项目以图像和文本溯源为主，本项维护覆盖计数与缺失语义",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "09b4e0439fe46cbcd417a6e2ad0c7a2250e05ccc",
+  "research": false,
+  "demo": "README.md"
+}

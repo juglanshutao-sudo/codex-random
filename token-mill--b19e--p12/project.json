@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P12",
+  "slot": "P12",
+  "title": "Token Mill",
+  "category": "G",
+  "project_path": "token-mill--b19e--p12",
+  "owner": "/root/p12",
+  "purpose": "语言作者定义可执行的词法规则并找出不易察觉的冲突",
+  "main_user_action": "编译有限正则规则，分词并输出有歧义的最短输入",
+  "core_mechanism": "Thompson NFA、子集确定化与最长匹配/规则优先级",
+  "inputs_outputs": "规则+输入→词元流、状态和冲突见证",
+  "distinct_from_related_projects": "peg-witness 比较有序语法树，本项构建词法 DFA",
+  "status": "审查中",
+  "version": "V1",
+  "v1_source_commit": "69cfdfaf4793d1a913dd86853a254f8e2dd63957",
+  "research": false,
+  "demo": "README.md"
+}
