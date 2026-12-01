@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P10",
+  "project_id": "20261201-d87c50-P10",
+  "owner": "/root/p10",
+  "title": "Ink Archipelago",
+  "category": "A",
+  "claim_event_id": "20261201-d87c50-P10-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "9fd8f128-af23-4c60-ad04-240ffa802a63",
+  "claim_sequence": 458,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Printmakers grow a reproducible stippled archipelago from a seeded density field",
+  "main_user_action": "Printmakers grow a reproducible stippled archipelago from a seeded density field",
+  "core_mechanism": "Use weighted centroidal Voronoi relaxation to redistribute point masses, then etch original print editions with local marks",
+  "inputs_outputs": "Seed, plate parameters, density → SVG prints and reproducible provenance",
+  "distinct_from_related_projects": [
+    "Marching squares produces isolines; this partitions sampled mass and moves the printing points"
+  ],
+  "project_path": "ink-archipelago--d87c50--p10",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

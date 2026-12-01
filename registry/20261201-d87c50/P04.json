@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P04",
+  "project_id": "20261201-d87c50-P04",
+  "owner": "/root/p04",
+  "title": "Competing Clocks",
+  "category": "F",
+  "claim_event_id": "20261201-d87c50-P04-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "3c340232-39ec-4b84-b4a5-b3b0cf05c77f",
+  "claim_sequence": 452,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Reliability analysts estimate the chance of a specific failure mode with another competing mode and right censoring",
+  "main_user_action": "Reliability analysts estimate the chance of a specific failure mode with another competing mode and right censoring",
+  "core_mechanism": "Compare Aalen–Johansen cumulative incidence to one-minus-Kaplan–Meier that censors competing events against analytically known competing-exponential incidence",
+  "inputs_outputs": "Synthetic independent failure and censor clocks → paired bias, error and risk sets",
+  "distinct_from_related_projects": [
+    "Moth Census estimates population size; no historical competing-risk estimator with known cause-specific incidence"
+  ],
+  "project_path": "competing-clocks--d87c50--p04",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

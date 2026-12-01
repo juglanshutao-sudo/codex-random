@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P02",
+  "project_id": "20261201-d87c50-P02",
+  "owner": "/root/p02",
+  "title": "Forward Ledger",
+  "category": "F",
+  "claim_event_id": "20261201-d87c50-P02-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "e1544b2b-b50a-4961-ba6a-cf7fd10cc8b1",
+  "claim_sequence": 450,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Sequence modelers evaluate long discrete observation sequences",
+  "main_user_action": "Sequence modelers evaluate long discrete observation sequences",
+  "core_mechanism": "Compare probability, scaled and log-sum-exp forward recurrences against high precision with sparse and dense models",
+  "inputs_outputs": "Transition/emission matrices and sequence → likelihood, failure thresholds and edge counts",
+  "distinct_from_related_projects": [
+    "Historical moth recapture estimates population from marked observations; no latent-state forward recurrences"
+  ],
+  "project_path": "forward-ledger--d87c50--p02",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

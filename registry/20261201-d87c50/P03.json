@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P03",
+  "project_id": "20261201-d87c50-P03",
+  "owner": "/root/p03",
+  "title": "Arc Calipers",
+  "category": "F",
+  "claim_event_id": "20261201-d87c50-P03-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "92c53dcd-79fd-4946-834f-7b3aa584632d",
+  "claim_sequence": 451,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Metrology students infer a circle radius from noisy partial arc measurements",
+  "main_user_action": "Metrology students infer a circle radius from noisy partial arc measurements",
+  "core_mechanism": "Compare algebraic Kåsa least squares and geometric radial-residual fits across arc coverage, coordinate translation and noise with known true radius",
+  "inputs_outputs": "Seeded point clouds and subtended angles → fit failure rate, radius bias/error and conditioning",
+  "distinct_from_related_projects": [
+    "Pendulum integration and thermal transport address dynamical trajectories; this is identifiability of a static circle on short observed arcs"
+  ],
+  "project_path": "arc-calipers--d87c50--p03",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

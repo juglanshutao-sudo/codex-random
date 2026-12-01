@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P12",
+  "project_id": "20261201-d87c50-P12",
+  "owner": "/root/p12",
+  "title": "Prefix Pottery",
+  "category": "G",
+  "claim_event_id": "20261201-d87c50-P12-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "aee07b4d-ecc1-41ae-a1a2-027ade5ac21a",
+  "claim_sequence": 460,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Codec designers build optimal binary prefix codes under an explicit decode length cap",
+  "main_user_action": "Codec designers build optimal binary prefix codes under an explicit decode length cap",
+  "core_mechanism": "Solve bounded-depth code length optimization, assign canonical codewords and encode/decode exact bit streams with auditable weighted cost",
+  "inputs_outputs": "Symbol counts, length cap and data → codebook, packed bytes, bit lengths and decoded bytes",
+  "distinct_from_related_projects": [
+    "Prior erasure coding reconstructs missing shards; bounded prefix optimization minimizes bit cost subject to Kraft constraints"
+  ],
+  "project_path": "prefix-pottery--d87c50--p12",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

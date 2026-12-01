@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P15",
+  "project_id": "20261201-d87c50-P15",
+  "owner": "/root/p15",
+  "title": "Version Weir",
+  "category": "G",
+  "claim_event_id": "20261201-d87c50-P15-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "e6d0c17d-1352-4225-bfce-e11591da0099",
+  "claim_sequence": 463,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Database students replay two concurrent transactions and explain a write-skew anomaly",
+  "main_user_action": "Database students replay two concurrent transactions and explain a write-skew anomaly",
+  "core_mechanism": "Implement explicit snapshot isolation with first-committer-wins for common writes and compare serial replay of the same transaction programs",
+  "inputs_outputs": "Programmed reads/conditional writes and interleaved schedule → versions, decisions and invariant witness",
+  "distinct_from_related_projects": [
+    "Vintage Ledger reconstructs publication as-of values; here concurrent conditional writes and conflicts drive observable violations"
+  ],
+  "project_path": "version-weir--d87c50--p15",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P13",
+  "project_id": "20261201-d87c50-P13",
+  "owner": "/root/p13",
+  "title": "Ninefold Dice",
+  "category": "B",
+  "claim_event_id": "20261201-d87c50-P13-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "00a9c704-d58d-4168-9542-f557e9e56743",
+  "claim_sequence": 461,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Players draft nontransitive dice into three consecutive duels with limited information and reroll options",
+  "main_user_action": "Players draft nontransitive dice into three consecutive duels with limited information and reroll options",
+  "core_mechanism": "Choose a die order and spend a finite reroll reserve across visible matchups; opponent changes tactics over seeded campaign rounds",
+  "inputs_outputs": "Drafts, reroll decisions and campaign seed → duel results, progression, replay",
+  "distinct_from_related_projects": [
+    "No heap splitting, deck inference or auction; players manage nontransitive face distributions and option value"
+  ],
+  "project_path": "ninefold-dice--d87c50--p13",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

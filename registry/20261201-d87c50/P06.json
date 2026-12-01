@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P06",
+  "project_id": "20261201-d87c50-P06",
+  "owner": "/root/p06",
+  "title": "Block Atlas",
+  "category": "C",
+  "claim_event_id": "20261201-d87c50-P06-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "afe5e83d-5c38-445c-9b43-c9aef2202d30",
+  "claim_sequence": 454,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Data engineers rebuild a binary random-access index for BGZF streams",
+  "main_user_action": "Data engineers rebuild a binary random-access index for BGZF streams",
+  "core_mechanism": "Parse BGZF extra fields, verify member CRC and ISIZE, build .gzi offsets and use them for bounded decompressed slices",
+  "inputs_outputs": "BGZF stream and byte queries → compatible .gzi and exact slices",
+  "distinct_from_related_projects": [
+    "Archive manifest hashing or wheel installation do not map concatenated compressed member addresses"
+  ],
+  "project_path": "block-atlas--d87c50--p06",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

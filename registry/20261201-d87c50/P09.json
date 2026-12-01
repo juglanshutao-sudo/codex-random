@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P09",
+  "project_id": "20261201-d87c50-P09",
+  "owner": "/root/p09",
+  "title": "Latch Garden",
+  "category": "B",
+  "claim_event_id": "20261201-d87c50-P09-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "6bd13a84-2729-42d5-a123-f1208af9d5f1",
+  "claim_sequence": 457,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Puzzle players steer a keeper through chambers whose gates remember prior steps",
+  "main_user_action": "Puzzle players steer a keeper through chambers whose gates remember prior steps",
+  "core_mechanism": "Enter pressure switches to flip gate groups, plan reversible routes, undo, solve a progression and replay",
+  "inputs_outputs": "Player moves and level → state history, solution and clear results",
+  "distinct_from_related_projects": [
+    "Rail shunting moves wagons; here group-latched floor traversal changes connectivity"
+  ],
+  "project_path": "latch-garden--d87c50--p09",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

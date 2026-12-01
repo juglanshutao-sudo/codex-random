@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P05",
+  "project_id": "20261201-d87c50-P05",
+  "owner": "/root/p05",
+  "title": "Frame Reliquary",
+  "category": "C",
+  "claim_event_id": "20261201-d87c50-P05-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "ae833e81-3d2e-40d4-a534-f86e524da8f7",
+  "claim_sequence": 453,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Animation archivists recover full still frames from APNG artwork",
+  "main_user_action": "Animation archivists recover full still frames from APNG artwork",
+  "core_mechanism": "Decode APNG frame rectangles, blend SOURCE/OVER then restore NONE/BACKGROUND/PREVIOUS, exporting exactly displayed PNGs and frame durations",
+  "inputs_outputs": "An animated PNG → composited PNG sequence plus timing manifest",
+  "distinct_from_related_projects": [
+    "Sprite atlas packing and EDL timeline validation do not replay disposal/blend operations"
+  ],
+  "project_path": "frame-reliquary--d87c50--p05",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "slot": "P08",
+  "project_id": "20261201-d87c50-P08",
+  "owner": "/root/p08",
+  "title": "Hunk Compass",
+  "category": "G",
+  "claim_event_id": "20261201-d87c50-P08-1",
+  "transaction_id": "f611217a-b6c1-45a3-b98b-6091325a4553",
+  "attempt_id": "df7f23df-16ba-4333-8330-a60c6170e9ea",
+  "claim_sequence": 456,
+  "based_on_coordination_commit": "96d7a68a028bd63f5d777fc5b52663aa64179ffb",
+  "purpose": "Maintainers investigate a patch against a drifted single text file",
+  "main_user_action": "Maintainers investigate a patch against a drifted single text file",
+  "core_mechanism": "Relocate unified diff hunks by exact context under drift, detect competing placements, produce attributable plan before safe apply",
+  "inputs_outputs": "Source and unified patch → location diagnostics and reconstructed file",
+  "distinct_from_related_projects": [
+    "Historical repair tools act on fixed motifs; this maps contiguous code context after line drift"
+  ],
+  "project_path": "hunk-compass--d87c50--p08",
+  "work_branch": "lab/20261201-d87c50",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:16:45+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Implement and verify the project charter"
+}
