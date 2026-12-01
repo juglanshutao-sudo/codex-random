@@ -1,0 +1,9 @@
+tar (GNU tar) 1.35
+members in order: file(day), kept->day, file(day), copy->kept
+day: next
+kept: first
+copy shares kept inode: True
+kept shares day inode: False
+Python tarfile data filter, same fixture:
+kept: next
+kept shares day inode: True
