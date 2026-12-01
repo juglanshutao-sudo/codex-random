@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-a9e47c31-P07",
+  "batch_id": "20261201-a9e47c31",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "category": "C",
+  "purpose": "提取音轨内可核查的索引位置",
+  "main_user_action": "提取音轨内可核查的索引位置",
+  "core_mechanism": "逐块解读原生 FLAC CUESHEET，累加轨偏移与索引样本偏移，核查 lead-out 与总长",
+  "inputs_outputs": "原生 FLAC→样本定位表及核查报告",
+  "project_path": "flac-cuesmith--a9e47c31--p07",
+  "title": "flac-cuesmith",
+  "claim_event_id": "48b40d66-73e6-4c23-b9f6-3a22de272110",
+  "research": false,
+  "claim_commit": "19ba21bc75c7cc39157014ca3ca8cbeaff4e5af3",
+  "status": "已登记",
+  "version": "立项"
+}
