@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P11",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "project_path": "contact-garden--1cb6--p11",
+  "category": "A",
+  "claim_sequence": 187,
+  "purpose": "生成艺术观众",
+  "main_user_action": "生成同一组虚构标本的蓝晒印相",
+  "inputs_outputs": "种子与曝光→可重印系列 SVG",
+  "distinct_from_related_projects": [
+    "余像暗房处理照片局部曝光，此处原创生长几何决定全系列接触影像"
+  ],
+  "core_mechanism": "分枝文法、种子驱动植株姿态和透光接触遮罩，形成有序图版",
+  "outcome": "从同一种子重印三张虚构植物蓝晒，分别改变纸张、压力和曝光；九个示例文件逐字节重现。",
+  "demo": "examples/ebb-tide/contact-sheet.png",
+  "run": "python contact_garden.py --seed ebb-tide --count 3 --out my-edition",
+  "exploration": false,
+  "demand_counted": false,
+  "title": "蓝晒标本",
+  "name": "蓝晒标本",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "b03f185eee3cdc32b42f2f5b461c7f8f574276f8",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p12"
+  ],
+  "references": [
+    "https://www.metmuseum.org/art/collection/search/291498",
+    "https://www.vam.ac.uk/articles/cameraless-photography",
+    "https://algorithmicbotany.org/papers/#abop"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "A",
+    "生成同一组虚构标本的蓝晒印相"
+  ],
+  "evidence": [
+    "examples/ebb-tide/contact-sheet.png",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

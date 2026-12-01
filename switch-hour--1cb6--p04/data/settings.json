@@ -1,0 +1,21 @@
+{
+  "model": {
+    "cold": 8.0,
+    "hot": 34.0,
+    "low": 19.0,
+    "high": 21.0,
+    "tau": 14400.0,
+    "power": 2.6
+  },
+  "horizon_s": 86400,
+  "steps_s": [
+    15,
+    60,
+    300,
+    900,
+    3600,
+    7200
+  ],
+  "root_bracket": "adjacent binary64 times",
+  "terminal_tie_s": "max(1e-11, 8*ulp(horizon_s))"
+}

@@ -1,0 +1,24 @@
+Code commit 115fd4304b1be0f306b878f43b922d843d808662
+Project note-return--1cb6--p06
+Fresh git archive, Linux x86_64
+$ python -B -m unittest -v
+test_backward_missing_fragment (test_note_return.CliTest.test_backward_missing_fragment) ... ok
+test_editors_workshop (test_note_return.CliTest.test_editors_workshop) ... ok
+test_grouped_notes_use_individual_list_item (test_note_return.CliTest.test_grouped_notes_use_individual_list_item) ... ok
+test_inline_wrapper_and_descendant_ids_are_exact_return_positions (test_note_return.CliTest.test_inline_wrapper_and_descendant_ids_are_exact_return_positions) ... ok
+test_missing_return_only_fails_in_strict_mode (test_note_return.CliTest.test_missing_return_only_fails_in_strict_mode) ... ok
+test_mutation_changes_only_buoy (test_note_return.CliTest.test_mutation_changes_only_buoy) ... ok
+test_nested_individual_note_owns_its_links (test_note_return.CliTest.test_nested_individual_note_owns_its_links) ... ok
+test_no_reference_coverage_is_visible (test_note_return.CliTest.test_no_reference_coverage_is_visible) ... ok
+test_paragraph_id_is_not_the_exact_reference (test_note_return.CliTest.test_paragraph_id_is_not_the_exact_reference) ... ok
+test_repaired_book (test_note_return.CliTest.test_repaired_book) ... ok
+test_resource_or_archive_failure (test_note_return.CliTest.test_resource_or_archive_failure) ... ok
+test_shared_note_with_two_distinct_target_ids (test_note_return.CliTest.test_shared_note_with_two_distinct_target_ids) ... ok
+test_wrong_explicit_beside_good_is_still_error (test_note_return.CliTest.test_wrong_explicit_beside_good_is_still_error) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.607s
+
+OK
+
+Exit code 0

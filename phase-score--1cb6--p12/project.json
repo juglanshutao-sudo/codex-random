@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P12",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "project_path": "phase-score--1cb6--p12",
+  "category": "D",
+  "claim_sequence": 188,
+  "purpose": "节奏编曲者",
+  "main_user_action": "按声部编辑脉冲和周期并渲染",
+  "inputs_outputs": "可编辑乐谱→MIDI 与 WAV",
+  "distinct_from_related_projects": [
+    "纸带音乐以音孔为中心，另批微分音项目研究音高，本题控制周期错相"
+  ],
+  "core_mechanism": "独立欧几里得节奏周期和旋转在一个时钟上相遇，从同一事件表渲染",
+  "outcome": "四个独立周期声部组成《潮线》；MIDI、WAV 和事件表共用时间轴，可对听只改动一个声部后的差异。",
+  "demo": "evidence/tideline/audition.wav",
+  "run": "python phase.py render examples/tideline.json my-tideline",
+  "exploration": false,
+  "demand_counted": true,
+  "title": "异拍谱",
+  "name": "异拍谱",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "b03f185eee3cdc32b42f2f5b461c7f8f574276f8",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p16"
+  ],
+  "references": [
+    "https://www.ableton.com/en/manual/midi-tools/",
+    "https://strudel.cc/learn/stepwise/",
+    "https://sidebrain.net/product/polymeters-polyrhythms/"
+  ],
+  "demand_evidence": [
+    "https://www.ableton.com/en/manual/midi-tools/",
+    "https://strudel.cc/learn/stepwise/",
+    "https://sidebrain.net/product/polymeters-polyrhythms/"
+  ],
+  "technology": "Python、MIDI、PCM WAVE",
+  "keywords": [
+    "D",
+    "按声部编辑脉冲和周期并渲染"
+  ],
+  "evidence": [
+    "evidence/tideline/audition.wav",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

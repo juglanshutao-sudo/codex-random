@@ -1,0 +1,7 @@
+corrected exit=0 [('tide-a', 'ok'), ('buoy', 'ok'), ('line', 'ok'), ('tide-b', 'ok'), ('chart', 'ok'), ('local', 'ok_unmarked_return')]
+mixed-explicit exit=1 [('tide-a', 'ok'), ('buoy', 'wrong_return'), ('line', 'ok'), ('tide-b', 'ok'), ('chart', 'ok'), ('local', 'ok_unmarked_return')]
+buoy evidence [[{'href': '../text/harbour.xhtml#buoy', 'file': 'EPUB/text/harbour.xhtml', 'fragment': 'buoy', 'state': 'resolved', 'marked': True, 'matches': True}, {'href': '../text/harbour.xhtml#line', 'file': 'EPUB/text/harbour.xhtml', 'fragment': 'line', 'state': 'resolved', 'marked': True, 'matches': False}]]
+nested-foreign-return exit=1 [('tide-a', 'ok'), ('buoy', 'missing_return'), ('line', 'ok'), ('tide-b', 'ok'), ('chart', 'ok'), ('local', 'ok_unmarked_return')]
+buoy evidence [[]]
+alternate-prefix exit=0 [('tide-a', 'ok'), ('buoy', 'ok'), ('line', 'ok'), ('tide-b', 'ok'), ('chart', 'ok'), ('local', 'ok_unmarked_return')]
+unrelated-namespace exit=0 [('tide-a', 'ok'), ('tide-b', 'ok'), ('chart', 'ok'), ('local', 'ok_unmarked_return')]

@@ -231,6 +231,21 @@
     "path": "calendar-fold--a93e6c--p06"
   },
   {
+    "title": "阶台标定",
+    "summary": "逆方差加权 PAVA 与线性插值在平台及漂移条件下配对测试",
+    "category": "F",
+    "status": "已完成研发与独立复验",
+    "source": "calibration-terraces--1cb6--p01/project.json",
+    "source_sha256": "7b86c0915799667586198f2c2c5993edeec4f11cdfa1bc5ad1d2079ca163761b",
+    "project_id": "20261201-1cb6b284-P01",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "results/overview.svg",
+    "run": "python run.py --no-plot",
+    "batch_id": "20261201-1cb6b284",
+    "path": "calibration-terraces--1cb6--p01"
+  },
+  {
     "title": "卷页编目",
     "summary": "映射页序及语言标签至 IIIF Presentation 3 画布与补充标注",
     "category": "C",
@@ -376,6 +391,36 @@
     "path": "clock-corridor--a83f6b--p01"
   },
   {
+    "title": "棋钟记谱",
+    "summary": "以双方独立的剩余用时序列和 Fischer 增益还原可确定的耗时，对缺测只给跨步区间",
+    "category": "C",
+    "status": "已完成研发与独立复验",
+    "source": "clock-scoresheet--1cb6--p07/project.json",
+    "source_sha256": "23d000fa2b583cc889431951b5638679d03ada5b142a28b5390ae86ba93634a0",
+    "project_id": "20261201-1cb6b284-P07",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/v3-residual.txt",
+    "run": "python scoresheet.py examples/yyznGmXs.pgn",
+    "batch_id": "20261201-1cb6b284",
+    "path": "clock-scoresheet--1cb6--p07"
+  },
+  {
+    "title": "字幕时钟拼接",
+    "summary": "按 WebVTT LOCAL/MPEGTS 映射展开 33 位环绕、去重跨片字幕",
+    "category": "C",
+    "status": "已完成研发与独立复验",
+    "source": "clock-splice--1cb6--p08/project.json",
+    "source_sha256": "398de0edfa4305f1a485969a22d9d1ddad60ece237a66a46df18724884e6a1a5",
+    "project_id": "20261201-1cb6b284-P08",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/karaoke/track.vtt",
+    "run": "python clock_splice.py examples/tide-clock/index.m3u8 result",
+    "batch_id": "20261201-1cb6b284",
+    "path": "clock-splice--1cb6--p08"
+  },
+  {
     "title": "岸格雨量账",
     "summary": "球面格交面积与部分覆盖分母归一比较，用解析岸线测局部误差",
     "category": "F",
@@ -386,6 +431,21 @@
     "version": "V1",
     "batch_id": "20261202-52f415bb",
     "path": "coastal-rain-ledger--52f415bb--p04"
+  },
+  {
+    "title": "碰撞计数台",
+    "summary": "在等宽等深同哈希的 Count-Min Sketch 上对照普通加一与仅提升最小值的 conservative update，按频率阶层量化碰撞误差",
+    "category": "G",
+    "status": "已完成研发与独立复验",
+    "source": "collision-counter--1cb6--p03/project.json",
+    "source_sha256": "974703f73204ab281395d6b45bd6df5c3fd478ec7804b41507faa26b53816a76",
+    "project_id": "20261201-1cb6b284-P03",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/collision-errors.png",
+    "run": "python study.py --width 32 --out replay",
+    "batch_id": "20261201-1cb6b284",
+    "path": "collision-counter--1cb6--p03"
   },
   {
     "title": "竞逐时钟 · Competing Clocks",
@@ -430,6 +490,21 @@
     "run": "python3 kiln.py solve examples/periods.eq --explain",
     "batch_id": "20261201-fen-781d",
     "path": "congruence-kiln--fen--p11"
+  },
+  {
+    "title": "蓝晒标本",
+    "summary": "分枝文法、种子驱动植株姿态和透光接触遮罩，形成有序图版",
+    "category": "A",
+    "status": "已完成研发与独立复验",
+    "source": "contact-garden--1cb6--p11/project.json",
+    "source_sha256": "9e4523bfec71ee359840c7d307d902d0ba9927fc7792da18e97928f0fee74983",
+    "project_id": "20261201-1cb6b284-P11",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "examples/ebb-tide/contact-sheet.png",
+    "run": "python contact_garden.py --seed ebb-tide --count 3 --out my-edition",
+    "batch_id": "20261201-1cb6b284",
+    "path": "contact-garden--1cb6--p11"
   },
   {
     "title": "Cord Exchange",
@@ -1164,6 +1239,21 @@
     "path": "hunk-compass--d87c50--p08"
   },
   {
+    "title": "断词工坊",
+    "summary": "从有监督断点学习字符上下文的平均感知机，按词切分留出数据和错误归因，对未见词预测断点",
+    "category": "E",
+    "status": "已完成研发与独立复验",
+    "source": "hyphen-lab--1cb6--p15/project.json",
+    "source_sha256": "73da176f6847acf11d40dd8e917dc75ec92a6d533834c9c63b026ac4565aec9b",
+    "project_id": "20261201-1cb6b284-P15",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/workflow.txt",
+    "run": "python hyphen_lab.py predict proofreader --explain",
+    "batch_id": "20261201-1cb6b284",
+    "path": "hyphen-lab--1cb6--p15"
+  },
+  {
     "title": "日历例外对账",
     "summary": "保留原始 RECURRENCE-ID，合并取消、改期、排除日期和夏令时",
     "category": "C",
@@ -1445,6 +1535,21 @@
     "run": "python3 -m http.server 8765 --bind 127.0.0.1",
     "batch_id": "20261202-7e32a9",
     "path": "label-weave--7e32a9--p07"
+  },
+  {
+    "title": "双墨灯谜",
+    "summary": "双色相邻异色无需留白，同色须分隔，行列可行串传播与证据提示，通关解锁灯画",
+    "category": "B",
+    "status": "已完成研发与独立复验",
+    "source": "lantern-nono--1cb6--p09/project.json",
+    "source_sha256": "c6ffcd4f792ebf2d93fe13efa8d6b5fcbec60cda4ec58419eb119bccfc154247",
+    "project_id": "20261201-1cb6b284-P09",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "game.zip",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261201-1cb6b284",
+    "path": "lantern-nono--1cb6--p09"
   },
   {
     "title": "末班调度 · Last Switch",
@@ -1804,6 +1909,21 @@
     "path": "north-siding"
   },
   {
+    "title": "脚注回航",
+    "summary": "解析 EPUB 包和相对路径，追踪 noteref 和 backlink 到原引用定位断点",
+    "category": "C",
+    "status": "已完成研发与独立复验",
+    "source": "note-return--1cb6--p06/project.json",
+    "source_sha256": "8997188269c809fdf3374886ba5cfa9aaa04b5db937d407e79f5cba7816fb959",
+    "project_id": "20261201-1cb6b284-P06",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/v3.txt",
+    "run": "python note_return.py examples/workshop.epub",
+    "batch_id": "20261201-1cb6b284",
+    "path": "note-return--1cb6--p06"
+  },
+  {
     "title": "异重印局 · Oddmark",
     "summary": "十二枚铜印里，只有一枚偏重或偏轻。你能决定每一次往两只秤盘里放什么。天平只给出三个答案：左盘下沉、两盘等重、右盘下沉。从 24 种可能走到一份有依据的判定，最多可以称三次。",
     "category": "历史",
@@ -1979,6 +2099,21 @@
     "path": "pattern-berth--a83f6b--p02"
   },
   {
+    "title": "踏板音符账",
+    "summary": "独立端口/通道状态机，分段整数速度时钟，跨轨同刻双序复算",
+    "category": "C",
+    "status": "已完成研发与独立复验",
+    "source": "pedal-ledger--1cb6--p05/project.json",
+    "source_sha256": "eb26fd3b83f77cf10da886743d8baddb69fedda7fceee2de44f4741aa302ef9c",
+    "project_id": "20261201-1cb6b284-P05",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/boundary.txt",
+    "run": "python pedal_ledger.py examples/study.mid",
+    "batch_id": "20261201-1cb6b284",
+    "path": "pedal-ledger--1cb6--p05"
+  },
+  {
     "title": "Pendulum Clock",
     "summary": "",
     "category": "Research / numerical simulation",
@@ -1999,6 +2134,21 @@
     "run": "python bench.py case 0x1.fffffffe00000p-1 0x1.0p-48",
     "batch_id": "20261201-f33702",
     "path": "periapsis-bench--f33702--p04"
+  },
+  {
+    "title": "异拍谱",
+    "summary": "独立欧几里得节奏周期和旋转在一个时钟上相遇，从同一事件表渲染",
+    "category": "D",
+    "status": "已完成研发与独立复验",
+    "source": "phase-score--1cb6--p12/project.json",
+    "source_sha256": "fa69f0115be305f6df7d4be05ea07e1fa85c29f32b710ce0883b006a7d1cc540",
+    "project_id": "20261201-1cb6b284-P12",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/tideline/audition.wav",
+    "run": "python phase.py render examples/tideline.json my-tideline",
+    "batch_id": "20261201-1cb6b284",
+    "path": "phase-score--1cb6--p12"
   },
   {
     "title": "Pip Parlor · 骰社",
@@ -2697,6 +2847,21 @@
     "path": "resistance-ledger--33bd978d--p01"
   },
   {
+    "title": "色带字车",
+    "summary": "按声明的 ESC/P 子集解释字车、行进、位图列和重复敲击，在点阵纸上保存轨迹",
+    "category": "G",
+    "status": "已完成研发与独立复验",
+    "source": "ribbon-carriage--1cb6--p14/project.json",
+    "source_sha256": "c14c8e3ab2638836c6cb1fb7701616331f89ae5deb3a7f449ff0db1b38806b8f",
+    "project_id": "20261201-1cb6b284-P14",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "examples/proof/page-001.png",
+    "run": "python print_job.py render examples/tide.prn my-proof --paper 4 3",
+    "batch_id": "20261201-1cb6b284",
+    "path": "ribbon-carriage--1cb6--p14"
+  },
+  {
     "title": "山脊唱片 · Ridgeline Records",
     "summary": "一件可以演奏虚构地形的离线乐器。把 A、B 放在一条山脊的两侧，旋律就会爬高再落下。换一条穿过海峡的路线，同一张地图会唱出另一段乐句。",
     "category": "历史",
@@ -2845,6 +3010,21 @@
     "run": "python3 score_tie.py examples/sepadu.csv --rounds 3 --order BH --compare examples/sepadu-published.csv",
     "batch_id": "20261202-a9f31e",
     "path": "score-tie--a9f31e--p08"
+  },
+  {
+    "title": "消失的细线",
+    "summary": "同一合成几何场景计算前向和后向切缝，跟踪原像素邻接与细线存活",
+    "category": "F",
+    "status": "已完成研发与独立复验",
+    "source": "seam-witness--1cb6--p02/project.json",
+    "source_sha256": "349e7349dd36bc7052b6789621b6966a95ece1a60c7585bf1f5b44b5603d3c33",
+    "project_id": "20261201-1cb6b284-P02",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/comparison.png",
+    "run": "python experiment.py --out replay",
+    "batch_id": "20261201-1cb6b284",
+    "path": "seam-witness--1cb6--p02"
   },
   {
     "title": "透物室 · Section Room",
@@ -3367,6 +3547,21 @@
     "path": "swiss-pair--e9485e--p13"
   },
   {
+    "title": "开关时刻",
+    "summary": "对照网格端点开关和事件定位与重启，比较漏计、相位和用电偏差",
+    "category": "F",
+    "status": "已完成研发与独立复验",
+    "source": "switch-hour--1cb6--p04/project.json",
+    "source_sha256": "5c62573dba9b5ac5ccec1e90ee624a5c4782a09151e2ac45e6158d9d2c5e1dcd",
+    "project_id": "20261201-1cb6b284-P04",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "figures/switch-hour.png",
+    "run": "python experiment.py",
+    "batch_id": "20261201-1cb6b284",
+    "path": "switch-hour--1cb6--p04"
+  },
+  {
     "title": "复位词 · synchrony-word",
     "summary": "子集图 BFS 加不可合并状态对证书",
     "category": "G",
@@ -3392,6 +3587,21 @@
     "demo": "examples/estuary-scan.wav",
     "batch_id": "20261201-993475da",
     "path": "table-reed--993475da--p12"
+  },
+  {
+    "title": "风标对航",
+    "summary": "回合制航向和风向限制，两船同时选令、过浮标、抢终线",
+    "category": "B",
+    "status": "已完成研发与独立复验",
+    "source": "tack-signals--1cb6--p10/project.json",
+    "source_sha256": "24c31c55c828c55e5b3e81864d04a6d098b4bb34c3b4e18f0cb7c3337fd3c3eb",
+    "project_id": "20261201-1cb6b284-P10",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "game.zip",
+    "run": "python -m http.server 3000",
+    "batch_id": "20261201-1cb6b284",
+    "path": "tack-signals--1cb6--p10"
   },
   {
     "title": "嵌色账簿 · Tessera Ledger",
@@ -3540,6 +3750,36 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "trail-likelihood--8fd9--p12"
+  },
+  {
+    "title": "步道里程桩",
+    "summary": "球面弧长内插与分段里程，不在断点间虚构道路，正确穿越反经线",
+    "category": "C",
+    "status": "已完成研发与独立复验",
+    "source": "trail-stations--1cb6--p16/project.json",
+    "source_sha256": "6a4e5c9cb7746ba892910f6141ef69ec55e6f731348b2b26c8ac579b5ab61e54",
+    "project_id": "20261201-1cb6b284-P16",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/stone-stations.png",
+    "run": "python trail_stations.py examples/stone-mountain.gpx --spacing 250 --out my-stations",
+    "batch_id": "20261201-1cb6b284",
+    "path": "trail-stations--1cb6--p16"
+  },
+  {
+    "title": "转写机台",
+    "summary": "有穷状态转导器的输入消费与输出串、组合和诊断",
+    "category": "G",
+    "status": "已完成研发与独立复验",
+    "source": "transducer-desk--1cb6--p13/project.json",
+    "source_sha256": "6a1a51109a623608459bd5fd5d7624d04ae3712d7ddaa71b500674af662404ab",
+    "project_id": "20261201-1cb6b284-P13",
+    "version": "V3",
+    "review": "review/README.md",
+    "demo": "evidence/product.svg",
+    "run": "python -m desk run evidence/product.fst かん --trace",
+    "batch_id": "20261201-1cb6b284",
+    "path": "transducer-desk--1cb6--p13"
   },
   {
     "title": "打印盘坐标核对",

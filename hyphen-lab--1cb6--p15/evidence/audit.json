@@ -1,0 +1,65 @@
+{
+  "split_audit": {
+    "naive_boundary_split": {
+      "test_words": 1492,
+      "test_words_also_in_train": 1492
+    },
+    "used_group_split": {
+      "test_words": 359,
+      "training_words": 1234,
+      "test_words_also_in_train": 0,
+      "matching_5_char_groups": 0
+    }
+  },
+  "development": {
+    "model": {
+      "words": 160,
+      "boundaries": 1467,
+      "tp": 167,
+      "fp": 74,
+      "fn": 162,
+      "precision": 0.69295,
+      "recall": 0.5076,
+      "f1": 0.58596,
+      "exact_words": 37,
+      "exact_rate": 0.23125
+    },
+    "agree": {
+      "words": 160,
+      "boundaries": 1467,
+      "tp": 64,
+      "fp": 11,
+      "fn": 265,
+      "precision": 0.85333,
+      "recall": 0.19453,
+      "f1": 0.31683,
+      "exact_words": 8,
+      "exact_rate": 0.05
+    }
+  },
+  "native_tex": {
+    "cmr10": {
+      "engine": "This is TeX, Version 3.141592653 (TeX Live 2025/dev/Debian) (preloaded format=tex)",
+      "words": 1753,
+      "matched": 1751,
+      "differences": [
+        {
+          "word": "raffish",
+          "plain_tex_engine": "raf-fish",
+          "pattern_reader": "raf-f-ish"
+        },
+        {
+          "word": "raffishly",
+          "plain_tex_engine": "raf-fish-ly",
+          "pattern_reader": "raf-f-ish-ly"
+        }
+      ]
+    },
+    "cmtt10": {
+      "engine": "This is TeX, Version 3.141592653 (TeX Live 2025/dev/Debian) (preloaded format=tex)",
+      "words": 1753,
+      "matched": 1753,
+      "differences": []
+    }
+  }
+}
