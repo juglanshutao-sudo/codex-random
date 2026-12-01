@@ -1,0 +1,10 @@
+history=[4,6], stream= [4, 4, 6, 6]
+Frame(step=1, size=4, best_bin=1, best_remaining=6, best_count=1, reserve_bin=1, reserve_remaining=6, reserve_count=1)
+Frame(step=2, size=4, best_bin=1, best_remaining=2, best_count=1, reserve_bin=2, reserve_remaining=6, reserve_count=2)
+Frame(step=3, size=6, best_bin=2, best_remaining=4, best_count=2, reserve_bin=1, reserve_remaining=0, reserve_count=2)
+Frame(step=4, size=6, best_bin=3, best_remaining=4, best_count=3, reserve_bin=2, reserve_remaining=0, reserve_count=2)
+history=[4,6], stream= [4, 4, 4, 4]
+Frame(step=1, size=4, best_bin=1, best_remaining=6, best_count=1, reserve_bin=1, reserve_remaining=6, reserve_count=1)
+Frame(step=2, size=4, best_bin=1, best_remaining=2, best_count=1, reserve_bin=2, reserve_remaining=6, reserve_count=2)
+Frame(step=3, size=4, best_bin=2, best_remaining=6, best_count=2, reserve_bin=3, reserve_remaining=6, reserve_count=3)
+Frame(step=4, size=4, best_bin=2, best_remaining=2, best_count=2, reserve_bin=4, reserve_remaining=6, reserve_count=4)
