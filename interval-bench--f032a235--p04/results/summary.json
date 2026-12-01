@@ -1,0 +1,80 @@
+{
+  "verdict": "refuted",
+  "methods": {
+    "borrow": {
+      "mean_coverage": 0.9484494047619046,
+      "worst_scenario": "extreme",
+      "worst_line": 6,
+      "worst_coverage": 0.00045,
+      "worst_lower": 0.00010319744399598862,
+      "worst_upper": 0.0012270107592567974,
+      "mean_width": 0.32213381405784997,
+      "width_ratio": 0.7432929913198012,
+      "ratio_lower": 0.7431488939007612,
+      "ratio_upper": 0.7434287868962143,
+      "below_threshold": 10,
+      "above_threshold": 157,
+      "unresolved": 1
+    },
+    "newcombe": {
+      "mean_coverage": 0.963132142857143,
+      "worst_scenario": "n10-b0.50-reversal",
+      "worst_line": 6,
+      "worst_coverage": 0.92525,
+      "worst_lower": 0.9186641404452713,
+      "worst_upper": 0.9314855502214671,
+      "mean_width": 0.4333873961139668,
+      "width_ratio": 1.0,
+      "ratio_lower": 1.0,
+      "ratio_upper": 1.0,
+      "below_threshold": 0,
+      "above_threshold": 152,
+      "unresolved": 16
+    },
+    "jeffreys": {
+      "mean_coverage": 0.9584190476190474,
+      "worst_scenario": "n10-b0.50-same",
+      "worst_line": 1,
+      "worst_coverage": 0.92775,
+      "worst_lower": 0.9212622572032909,
+      "worst_upper": 0.9338853440751521,
+      "mean_width": 0.41374777192615253,
+      "width_ratio": 0.9546834440412528,
+      "ratio_lower": 0.9546349908668837,
+      "ratio_upper": 0.9547295861910376,
+      "below_threshold": 0,
+      "above_threshold": 154,
+      "unresolved": 14
+    },
+    "agresti_caffo": {
+      "mean_coverage": 0.9682619047619048,
+      "worst_scenario": "n25-b0.50-reversal",
+      "worst_line": 6,
+      "worst_coverage": 0.93495,
+      "worst_lower": 0.9287574247509607,
+      "worst_upper": 0.9407841473116174,
+      "mean_width": 0.4264918989320684,
+      "width_ratio": 0.984089299218833,
+      "ratio_lower": 0.9840557274949068,
+      "ratio_upper": 0.9841206770063836,
+      "below_threshold": 0,
+      "above_threshold": 167,
+      "unresolved": 1
+    },
+    "pooled": {
+      "mean_coverage": 0.7649937499999999,
+      "worst_scenario": "n25-b0.20-reversal",
+      "worst_line": 6,
+      "worst_coverage": 0.0,
+      "worst_lower": 0.0,
+      "worst_upper": 0.00040590241196533124,
+      "mean_width": 0.17757574793862918,
+      "width_ratio": 0.409739068396748,
+      "ratio_lower": 0.40970771958423813,
+      "ratio_upper": 0.40977072877284504,
+      "below_threshold": 79,
+      "above_threshold": 83,
+      "unresolved": 6
+    }
+  }
+}
