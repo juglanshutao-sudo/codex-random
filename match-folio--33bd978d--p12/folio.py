@@ -111,7 +111,7 @@ def candidates(meta, decisions):
         for r in rs:
             p, lv, bits, logodds = score(left[l],right[r],meta["model"],meta["prior"])
             details[l,r] = (p, lv, bits, logodds)
-            viable = p >= meta["threshold"]
+            viable = p >= meta["threshold"] and any(level != "missing" for level in lv.values())
             free = decisions.get((l,r),("pending",""))[0] != "reject" and l not in locked_l and r not in locked_r
             if p >= meta["floor"]:
                 shown.add((l,r))
