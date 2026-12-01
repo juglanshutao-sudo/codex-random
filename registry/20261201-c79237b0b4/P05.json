@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-c79237b0b4/P05/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 517,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Hand knitters",
+  "main_user_action": "Regrade a flat sleeve after measuring a swatch",
+  "core_mechanism": "Meet integer repeat and selvedge constraints while spacing paired shaping rows",
+  "inputs_outputs": "swatch and schematic → row card and dimensional residual",
+  "distinct_from_related_projects": [
+    "Fabric shaping changes stitch counts rather than weaving topology"
+  ],
+  "project_path": "yarn-grade--c792--p05",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "C",
+  "last_material_progress_at": "2026-12-01T18:18:11.772787+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "parity; unattainable targets",
+  "validation": "replay row card through endpoints"
+}

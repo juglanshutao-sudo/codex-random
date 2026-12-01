@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-c79237b0b4/P13/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 525,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Operations students",
+  "main_user_action": "Compute auditable fair allocations of indivisible goods",
+  "core_mechanism": "Envy-cycle elimination with bundle rotations and EF1 witness checks",
+  "inputs_outputs": "additive valuations → assignment and step certificate",
+  "distinct_from_related_projects": [
+    "Item allocation with envy cycles differs from voting or seat apportionment"
+  ],
+  "project_path": "vessel-divvy--c792--p13",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "G",
+  "last_material_progress_at": "2026-12-01T18:18:11.773972+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "cycle rotations; independent certificate",
+  "validation": "replay steps and brute check EF1"
+}

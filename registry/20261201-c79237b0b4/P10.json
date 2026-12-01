@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-c79237b0b4/P10/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 522,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Listeners and composers",
+  "main_user_action": "Render a bell canon from prime-length change cycles",
+  "core_mechanism": "A sequence of permutation cycles maps strikes to distinct inharmonic bell partials with damping",
+  "inputs_outputs": "seed and movement → WAV and annotated score",
+  "distinct_from_related_projects": [
+    "Changing bell timbre and transformation cycles differ from change-ringing truth or Euclidean beat sequencing"
+  ],
+  "project_path": "sundial-choir--c792--p10",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "A",
+  "last_material_progress_at": "2026-12-01T18:18:11.773491+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "clipping; audible form",
+  "validation": "render and inspect PCM, score consistency and actual playback"
+}

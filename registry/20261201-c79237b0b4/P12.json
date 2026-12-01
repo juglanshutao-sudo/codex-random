@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-c79237b0b4/P12/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 524,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Language implementers",
+  "main_user_action": "Infer types for let-bound lambda expressions",
+  "core_mechanism": "Hindley–Milner schemes with generalization, instantiation and source-local errors",
+  "inputs_outputs": "expression → principal type or diagnostic",
+  "distinct_from_related_projects": [
+    "Polymorphic let type inference differs from a term unifier"
+  ],
+  "project_path": "lineage-type--c792--p12",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "G",
+  "last_material_progress_at": "2026-12-01T18:18:11.773872+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "scope capture; occurs check",
+  "validation": "polymorphic uses and rejection fixtures"
+}

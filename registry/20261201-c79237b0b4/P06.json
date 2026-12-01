@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-c79237b0b4/P06/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 518,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Scholarly editors",
+  "main_user_action": "Audit citation use before typesetting",
+  "core_mechanism": "Traverse Pandoc citation AST and reconcile against CSL-JSON identities and nocite",
+  "inputs_outputs": "document and bibliography → occurrence-level reconciliation",
+  "distinct_from_related_projects": [
+    "Reference use in text differs from EPUB navigation"
+  ],
+  "project_path": "citation-hop--c792--p06",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "C",
+  "last_material_progress_at": "2026-12-01T18:18:11.772896+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "nested nodes; wildcard metadata",
+  "validation": "Pandoc or format fixtures, missing/unused/duplicate IDs"
+}

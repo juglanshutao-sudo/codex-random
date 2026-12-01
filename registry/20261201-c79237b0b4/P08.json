@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-c79237b0b4/P08/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 520,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Archivists",
+  "main_user_action": "Inventory active and deleted dBASE III records",
+  "core_mechanism": "Respect fixed-width byte fields, deletion flag, code page and physical truncation",
+  "inputs_outputs": "DBF → auditable JSONL records and rejected offsets",
+  "distinct_from_related_projects": [
+    "Record recovery differs from MARC and FITS mapping"
+  ],
+  "project_path": "dbf-salvage-map--c792--p08",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "C",
+  "last_material_progress_at": "2026-12-01T18:18:11.773267+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "field widths; truncated tail",
+  "validation": "hand-built damaged fixtures and independent reader"
+}

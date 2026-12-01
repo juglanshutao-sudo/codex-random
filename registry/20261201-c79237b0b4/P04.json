@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "claim_event_id": "20261201-c79237b0b4/P04/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 516,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Discrete dynamics researchers",
+  "main_user_action": "Route particles to absorbing boundaries",
+  "core_mechanism": "Rotor-router discrepancy vs IID harmonic hitting law on ordered graph rotors",
+  "inputs_outputs": "graph and chip budgets → exact probabilities and occupancy errors",
+  "distinct_from_related_projects": [
+    "Deterministic local rotor memory differs from routing puzzles"
+  ],
+  "project_path": "turnstile-bench--c792--p04",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "F",
+  "last_material_progress_at": "2026-12-01T18:18:11.772660+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "cycle phases; bottleneck residence",
+  "validation": "solve harmonic equations and test adverse rotor orders"
+}

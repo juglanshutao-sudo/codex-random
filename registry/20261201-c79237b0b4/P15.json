@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-c79237b0b4/P15/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 527,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Abstract strategy players",
+  "main_user_action": "Play a finite sowing game on two banks with stores",
+  "core_mechanism": "Kalah capture, extra turns and terminal sweep with search opponent and reversible transcript",
+  "inputs_outputs": "moves → game state, result and saved replay",
+  "distinct_from_related_projects": [
+    "Sowing and capture differ from trick-taking or tile drafting"
+  ],
+  "project_path": "cairn-pass--c792--p15",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "B",
+  "last_material_progress_at": "2026-12-01T18:18:11.774436+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "turn alternation; end sweep",
+  "validation": "play to terminal, independently replay captures"
+}

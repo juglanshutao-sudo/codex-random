@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-c79237b0b4/P02/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 514,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Audio measurement researchers",
+  "main_user_action": "Estimate one tone's fractional frequency",
+  "core_mechanism": "Windowed log-quadratic FFT peak vs integer bin, interfering tone counterexample",
+  "inputs_outputs": "windowed tones → signed error and matched MAE",
+  "distinct_from_related_projects": [
+    "Local spectral peak interpolation differs from pitch tracking or irregular sampling"
+  ],
+  "project_path": "phase-ballot--c792--p02",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "F",
+  "last_material_progress_at": "2026-12-01T18:18:11.772445+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "window bias; peak switching",
+  "validation": "controlled fractional-bin trials and coherent-tone oracle"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-c79237b0b4/P07/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 519,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Embroidery digitizers",
+  "main_user_action": "Preflight machine motion and per-color thread travel",
+  "core_mechanism": "Decode Tajima ternary displacement and distinguish stitch/jump/color stop records",
+  "inputs_outputs": "DST → color ledgers, bounds and long-jump witnesses",
+  "distinct_from_related_projects": [
+    "Needle carriage trajectory differs from threads woven by design"
+  ],
+  "project_path": "dst-journey--c792--p07",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "C",
+  "last_material_progress_at": "2026-12-01T18:18:11.773135+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "sign-bit order; ambiguous trim conventions",
+  "validation": "known packed records and independent decoder"
+}

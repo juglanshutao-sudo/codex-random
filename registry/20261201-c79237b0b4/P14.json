@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c79237b0b4",
+  "project_id": "20261201-c79237b0b4-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-c79237b0b4/P14/1",
+  "transaction_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "attempt_id": "baacff29-3a21-40cd-9974-68809d5f610a",
+  "claim_sequence": 526,
+  "based_on_coordination_commit": "d749588edcdcaee866e98c41e00a9d39bc766932",
+  "purpose": "Sequence-model learners",
+  "main_user_action": "Train segmenter on word-spaced text and inspect ambiguous unspaced strings",
+  "core_mechanism": "Learn unigram word probabilities with unknown character fallback; n-best segmentation and feedback",
+  "inputs_outputs": "training corpus and unspaced text → ranked splits and score breakdown",
+  "distinct_from_related_projects": [
+    "Lexical segmentation differs from hyphen positions and POS labels"
+  ],
+  "project_path": "reed-lattice--c792--p14",
+  "work_branch": "lab/20261201-c79237b0b4",
+  "status": "registered",
+  "category": "E",
+  "last_material_progress_at": "2026-12-01T18:18:11.774163+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Develop and validate V0/V1",
+  "risks": "unknown words; score calibration",
+  "validation": "held-out boundary metrics and corrected training replay"
+}
