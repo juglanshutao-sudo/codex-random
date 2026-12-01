@@ -135,7 +135,7 @@ def compare(old, new):
         order_b = [k for k in b['rows'] if k in common]
         if rows or a['title'] != b['title'] or order_a != order_b:
             page_changes[pid] = dict(title=b['title'] or a['title'], changes=rows,
-                                     reordered=order_a!=order_b, holds=sorted({r['copy'] for r in b['rows'].values()
+                                     reordered=order_a!=order_b, prior_order=order_a, current_order=order_b, holds=sorted({r['copy'] for r in b['rows'].values()
                                          if r['status'] not in ('ok','preset','reset')}))
     return dict(production=old['production'], old_revision=old['revision'], new_revision=new['revision'],
                 events=events,pages=page_changes, holds=sorted(k for k,state in after['final'].items() if state['conflict']))
@@ -150,6 +150,10 @@ def select_notice(diff, keys):
         pages[key] = diff['pages'][key]
     moves = {change['key'][5:] for page in pages.values() for change in page['changes']
              if change['key'].startswith('move/')}
+    for page in pages.values():
+        for old, new in zip(page['prior_order'], page['current_order']):
+            if old != new:
+                moves.update(key[5:] for key in (old, new) if key.startswith('move/'))
     return dict(diff, pages=pages, holds=sorted({copy for p in pages.values() for copy in p['holds']}),
                 events=[event for event in diff['events'] if event['move'] in moves])
 
@@ -233,7 +237,12 @@ def render_diff(old, new, diff):
         parts.append(f'<section class="sheet"><header>{esc(title)} · {esc(key)}</header><h2>{esc(p["title"])}</h2>')
         parts.append(hold_notice(p['holds']))
         if p['reordered']:
-            parts.append('<p>Running order changed. Use the current crew packet for sequence.</p>')
+            parts.append('<p>Running order changed.</p><table><thead><tr><th>Position</th>'
+                         '<th>Previous sequence</th><th>Current sequence</th></tr></thead><tbody>')
+            for position, (a,b) in enumerate(zip(p['prior_order'], p['current_order']),1):
+                if a != b:
+                    parts.append(f'<tr><td>{position}</td><td>{esc(a)}</td><td>{esc(b)}</td></tr>')
+            parts.append('</tbody></table>')
         parts.append('<table><thead><tr><th>Edit</th><th>Previous instruction</th><th>Current instruction</th></tr></thead><tbody>')
         for item in p['changes']:
             parts.append(f"<tr><td>{esc(item['change'])}</td><td>{esc(row_text(item['old']))}</td>"
