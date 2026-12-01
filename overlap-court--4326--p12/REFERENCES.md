@@ -9,3 +9,5 @@
 |[libsemigroups 的 Knuth–Bendix 辅助接口](https://libsemigroups.github.io/libsemigroups/group__knuth__bendix__helpers__group.html)，阅读 by_overlap_length、is_reduced、redundant_rule|按重叠长度处理候选，显式关注子词包含与规则冗余|保留内部包含、两端和重复位置，能够指出最小反例的具体字符区间。没有冗余规则删除或工业规模的索引。|
 
 以上外部工具仅阅读一手文档，没有安装或执行其二进制。CoCo 规则的数学实例按字符串记号重新表述，其他规则、代码、测试和证据均为本项目原创或本机生成。项目以 MIT 许可证提供，外部网站文字及软件按其各自条款使用。
+
+V3 另读 [IsaFoR/CeTA 的认证器说明](https://isafor-ceta.uibk.ac.at/)，其中介绍由独立工具复核自动生成的合流或不合流证明，并列出以临界对得到局部合流的方法。本项目采纳证明搜索与证明检查分开的工作方式，自行实现短证书格式与逐步回放。仅阅读文档；这里的 Python 检查器没有 Isabelle/HOL 证明，亦未实现外部 CPF 交换格式。

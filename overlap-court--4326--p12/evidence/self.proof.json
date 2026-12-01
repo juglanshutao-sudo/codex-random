@@ -1,0 +1,26 @@
+{
+  "format": "overlap-court-proof/1",
+  "rules_sha256": "bd2825407e124a3d73251b6d72e1311f626ee40039e0d6620f1cc279b6f12a56",
+  "claim": "nonconfluent",
+  "diagrams": [
+    {
+      "source": "fff",
+      "paths": [
+        [
+          {
+            "rule": "fold",
+            "at": 0,
+            "to": "gf"
+          }
+        ],
+        [
+          {
+            "rule": "fold",
+            "at": 1,
+            "to": "fg"
+          }
+        ]
+      ]
+    }
+  ]
+}

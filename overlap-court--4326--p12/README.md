@@ -54,3 +54,15 @@ python3 -B -m unittest discover -s tests -v
 [参照与需求出处](REFERENCES.md) · [阶段与验证记录](ITERATIONS.md)。小系统用于可读、可重放的证明。密集重写会产生指数级多个不同词；本实现只处理有限的字面字符串规则。
 
 文件和标准输入使用严格 UTF-8；规则字段及输入词须是 Unicode 标量值的序列，孤立代理码点会报告输入错误。
+
+## 将结论交给另一人复验
+
+```sh
+python3 court.py check fixtures/diamond.json --proof > diamond.proof.json
+python3 court.py verify fixtures/diamond.json diamond.proof.json
+python3 court.py verify fixtures/coco-self.json evidence/self.proof.json
+```
+
+`check --proof` 将确定结论导出为短证书。不合流证书仍使用该判定的退出码 1；未知返回 3，诊断发送到标准错误，标准输出为空。`verify` 接收同一规则文件和证书，复验成功返回 0 和 JSON 收据，损坏的证书返回 2。规则和证书最多可有一个参数用 `-` 从标准输入读取。[合流证书](evidence/diamond.proof.json) · [不合流证书](evidence/self.proof.json)
+
+合流证书附上**每个临界分叉**的两条汇合推导。独立回放器把一个出现位置固定在首字符，向右寻找第二个位置，生成自己的覆盖清单。然后核查每条推导的规则、实际字符位置、改写后字符串与共同终点，并逐个消去已证分叉。不合流证书只需**同一个词**到两个不同不可约词的推导，回放器逐一核对这两个词均无可改写片段。这两条检查都无需重跑后继空间搜索。证书指纹绑定规则 ID 与左右部内容，允许重排规则的书写顺序。核验器为独立实现的 Python 演算，尚无定理证明器形式化认证。

@@ -172,6 +172,64 @@ def compare(profile):
             "by_participant": people}
 
 
+def reduced_side(table, keep_out, other_target, would_tempt):
+    """Remove the fixed endpoints and impose a cutoff on potential blocking partners."""
+    required = []
+    reduced = {}
+    for person, prefs in table.items():
+        if person == keep_out:
+            continue
+        if person in would_tempt and other_target in prefs:
+            required.append(person)
+            reduced[person] = prefs[:prefs.index(other_target)]
+        else:
+            reduced[person] = [p for p in prefs if p != other_target]
+    return reduced, required
+
+
+def partner_options(profile, side, name):
+    focal, opposite = orientation(profile, side)
+    if name not in focal:
+        raise ValueError(f"{side} 没有参与者 {name!r}")
+    baseline = solve(profile, side)["pairs"]
+    initial_partners = dict(baseline)
+    side_index = 0 if side == "left" else 1
+    unmatched = all(pair[side_index] != name for pair in baseline)
+    rows = []
+    for rank, other in enumerate(focal[name], 1):
+        row = {"partner": other, "rank": rank}
+        rows.append(row)
+        if name not in opposite[other]:
+            row.update(status="unlisted_by_partner")
+            continue
+        # In any stable extension of the fixed pair, each mutually acceptable
+        # person preferred by either endpoint must obtain someone even better.
+        preferred_by_other = set(opposite[other][:opposite[other].index(name)])
+        preferred_by_name = set(focal[name][:rank - 1])
+        partial_focal, need_focal = reduced_side(focal, name, other, preferred_by_other)
+        partial_other, need_other = reduced_side(opposite, other, name, preferred_by_name)
+        reduced = {"left": partial_focal, "right": partial_other}
+        residual = solve(reduced, "left")["pairs"]
+        matched_focal, matched_other = assignment(reduced, residual)
+        missing_focal = sorted(set(need_focal) - matched_focal.keys())
+        missing_other = sorted(set(need_other) - matched_other.keys())
+        if missing_focal or missing_other:
+            missing = {side: missing_focal, "right" if side == "left" else "left": missing_other}
+            row.update(status="unattainable", unmatched_required=missing)
+            continue
+        extended = residual + [[name, other]]
+        witness = sorted(extended if side == "left" else [[b, a] for a, b in extended])
+        if not audit(profile, witness)["stable"]:
+            raise RuntimeError("固定配对的证词与原表稳定性不符")
+        final_partners = dict(witness)
+        changes = [{"left": person, "before": initial_partners.get(person), "after": final_partners.get(person)}
+                   for person in sorted(profile["left"])
+                   if initial_partners.get(person) != final_partners.get(person)]
+        row.update(status="attainable", witness=witness, changed_left=changes)
+    return {"side": side, "person": name, "options": rows, "can_be_unmatched": unmatched,
+            "unmatched_witness": baseline if unmatched else None}
+
+
 def replay(profile, run, step=None):
     """Check all decisions with a separately maintained set of engagements and next choices."""
     fields = {"format", "profile_sha256", "side", "events", "pairs"}
@@ -228,11 +286,14 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     descriptions = {"compare": "比较两端及每人的名次", "solve": "导出单侧提案轨迹证书",
                     "audit": "核查分配，列出所有阻塞对", "replay": "验证证书并查看指定步",
+                    "partners": "查某人哪些志愿可在稳定解中实现",
                     "enumerate": "穷举小实例全部稳定解"}
     for name, help_text in descriptions.items():
         command = commands.add_parser(name, help=help_text, description=help_text)
         command.add_argument("profile", help="双边偏好 JSON 文件")
-        if name == "solve":
+        if name in ("solve", "partners"):
+            if name == "partners":
+                command.add_argument("person", help="所选侧的参与者名字")
             command.add_argument("--side", choices=("left", "right"), required=True)
         elif name == "audit":
             command.add_argument("candidate", help="分配 JSON 文件")
@@ -248,6 +309,8 @@ def main(argv=None):
             report = audit(profile, read_json(args.candidate))
         elif args.command == "replay":
             report = replay(profile, read_json(args.certificate), args.step)
+        elif args.command == "partners":
+            report = partner_options(profile, args.side, args.person)
         elif args.command == "compare":
             report = compare(profile)
         else:

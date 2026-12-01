@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from certificate import make_proof, verify
 from rewrite import check, read_rules, word_report
 
 
@@ -66,12 +67,29 @@ def main():
         if name == "word":
             cmd.add_argument("word", help="待约化的词，可为引号内空串")
         cmd.add_argument("--limit", type=positive, default=10000, help="每路最多记录的不同词数，含起点")
-        cmd.add_argument("--json", action="store_true", help="导出含规则位置与中间词的 JSON")
+        output = cmd.add_mutually_exclusive_group()
+        output.add_argument("--json", action="store_true", help="导出含规则位置与中间词的 JSON")
+        if name == "check":
+            output.add_argument("--proof", action="store_true", help="导出可由独立回放器核验的确定性证书")
+    verifier = sub.add_parser("verify", help="用规则与证书独立复核确定性结论")
+    verifier.add_argument("rules", help="UTF-8 JSON 规则文件，- 为标准输入")
+    verifier.add_argument("proof", help="check --proof 写出的证书，- 为标准输入")
     args = parser.parse_args()
     try:
+        if args.cmd == "verify" and args.rules == args.proof == "-":
+            raise ValueError("规则与证书最多一个可读取标准输入")
         rules = read_rules(load(args.rules))
+        if args.cmd == "verify":
+            print(json.dumps(verify(rules, load(args.proof)), ensure_ascii=False))
+            return 0
         result = check(rules, args.limit) if args.cmd == "check" else word_report(args.word, rules, args.limit)
-        if args.json:
+        if args.cmd == "check" and args.proof:
+            proof = make_proof(rules, result)
+            if proof is None:
+                print("未知结果无法导出确定性证书", file=sys.stderr)
+                return 3
+            print(json.dumps(proof, ensure_ascii=False, indent=2))
+        elif args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             readable(result)
