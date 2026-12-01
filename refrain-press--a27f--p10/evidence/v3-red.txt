@@ -1,0 +1,61 @@
+FFFF
+======================================================================
+FAIL: test_preview_then_apply_shared_and_local (test_workshop.ProofTest.test_preview_then_apply_shared_and_local)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 17, in setUp
+    self.press('proof',self.book,self.sheet)
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 21, in press
+    self.assertEqual(r.returncode==0,ok,r.stderr)
+AssertionError: False != True : usage: press.py [-h]
+                {new,read,trace,edit,vary,rejoin,lock,unlock,reseed,export}
+                ...
+press.py: error: argument cmd: invalid choice: 'proof' (choose from new, read, trace, edit, vary, rejoin, lock, unlock, reseed, export)
+
+
+======================================================================
+FAIL: test_quiet_mistake_and_incomplete_sheet_rejected (test_workshop.ProofTest.test_quiet_mistake_and_incomplete_sheet_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 17, in setUp
+    self.press('proof',self.book,self.sheet)
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 21, in press
+    self.assertEqual(r.returncode==0,ok,r.stderr)
+AssertionError: False != True : usage: press.py [-h]
+                {new,read,trace,edit,vary,rejoin,lock,unlock,reseed,export}
+                ...
+press.py: error: argument cmd: invalid choice: 'proof' (choose from new, read, trace, edit, vary, rejoin, lock, unlock, reseed, export)
+
+
+======================================================================
+FAIL: test_rejoin_reads_new_mother (test_workshop.ProofTest.test_rejoin_reads_new_mother)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 17, in setUp
+    self.press('proof',self.book,self.sheet)
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 21, in press
+    self.assertEqual(r.returncode==0,ok,r.stderr)
+AssertionError: False != True : usage: press.py [-h]
+                {new,read,trace,edit,vary,rejoin,lock,unlock,reseed,export}
+                ...
+press.py: error: argument cmd: invalid choice: 'proof' (choose from new, read, trace, edit, vary, rejoin, lock, unlock, reseed, export)
+
+
+======================================================================
+FAIL: test_source_conflict_atomic (test_workshop.ProofTest.test_source_conflict_atomic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 17, in setUp
+    self.press('proof',self.book,self.sheet)
+  File "/workspace/lab/refrain-press--a27f--p10/tests/test_workshop.py", line 21, in press
+    self.assertEqual(r.returncode==0,ok,r.stderr)
+AssertionError: False != True : usage: press.py [-h]
+                {new,read,trace,edit,vary,rejoin,lock,unlock,reseed,export}
+                ...
+press.py: error: argument cmd: invalid choice: 'proof' (choose from new, read, trace, edit, vary, rejoin, lock, unlock, reseed, export)
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.434s
+
+FAILED (failures=4)

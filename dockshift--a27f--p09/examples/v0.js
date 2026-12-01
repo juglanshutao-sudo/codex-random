@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const D=require('../engine');
+const b=D.parse(['#######','#@A!.a#','#######']);
+const certificate=D.solve(b);
+assert.equal(certificate.pushes,3);
+const entered=D.replay(b,'RR').state;
+assert.equal(entered.closed,0);
+const clear=D.replay(b,certificate.route);
+assert(clear.won && clear.state.closed===1);
+assert.equal(D.move(b,clear.state,'L'),null);
+console.log(JSON.stringify({board:['#######','#@A!.a#','#######'],certificate,entered,clear},null,2));

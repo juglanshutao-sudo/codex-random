@@ -1,0 +1,15 @@
+test_dynamic_ham_marker_refuses_even_with_static_header (test_ilbm.ExportTests.test_dynamic_ham_marker_refuses_even_with_static_header) ... FAIL
+
+======================================================================
+FAIL: test_dynamic_ham_marker_refuses_even_with_static_header (test_ilbm.ExportTests.test_dynamic_ham_marker_refuses_even_with_static_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/ilbm-plate--a27f--p06/test_ilbm.py", line 66, in test_dynamic_ham_marker_refuses_even_with_static_header
+    self.assertEqual(result.returncode, 2, result.stdout)
+AssertionError: 0 != 2 : 17x2, 2 color planes, 0 opaque; wrote /tmp/tmppy61phxg/bundle
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.043s
+
+FAILED (failures=1)

@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "tempo_tracks": "all",
+  "off_conductor_events": [
+    {
+      "tick": 480,
+      "tempo": 600000,
+      "track": 1,
+      "event": 4,
+      "offset": 69
+    }
+  ],
+  "ppqn": 480,
+  "end_tick": 1440,
+  "duration_us": "1433333",
+  "conflict_policy": "last",
+  "rounding": "nearest",
+  "segments": [
+    {
+      "tick": 0,
+      "start_us": "0",
+      "us_per_quarter": 500000,
+      "source": null,
+      "events": [],
+      "conflict": false
+    },
+    {
+      "tick": 480,
+      "start_us": "500000",
+      "us_per_quarter": 600000,
+      "source": {
+        "tick": 480,
+        "tempo": 600000,
+        "track": 1,
+        "event": 4,
+        "offset": 69
+      },
+      "events": [
+        {
+          "tick": 480,
+          "tempo": 750000,
+          "track": 0,
+          "event": 0,
+          "offset": 24
+        },
+        {
+          "tick": 480,
+          "tempo": 600000,
+          "track": 1,
+          "event": 4,
+          "offset": 69
+        }
+      ],
+      "conflict": true
+    },
+    {
+      "tick": 960,
+      "start_us": "1100000",
+      "us_per_quarter": 333333,
+      "source": {
+        "tick": 960,
+        "tempo": 333333,
+        "track": 0,
+        "event": 1,
+        "offset": 32
+      },
+      "events": [
+        {
+          "tick": 960,
+          "tempo": 333333,
+          "track": 0,
+          "event": 1,
+          "offset": 32
+        }
+      ],
+      "conflict": false
+    }
+  ],
+  "forward": [],
+  "inverse": [
+    {
+      "requested_us": "1000000",
+      "exact_tick": "880",
+      "tick": 880,
+      "actual_us": "1000000",
+      "residual_us": "0",
+      "quarter_notes": "11/6",
+      "requested_segment_tick": 480,
+      "rounded_segment_tick": 480
+    }
+  ]
+}

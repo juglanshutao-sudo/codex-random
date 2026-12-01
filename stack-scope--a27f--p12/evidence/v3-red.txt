@@ -1,0 +1,14 @@
+test_model_end_to_end (test_yield.ExactYieldTests.test_model_end_to_end) ... FAIL
+
+======================================================================
+FAIL: test_model_end_to_end (test_yield.ExactYieldTests.test_model_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/stack-scope--a27f--p12/test_yield.py", line 50, in test_model_end_to_end
+    self.assertIn('exact_yield',result)
+AssertionError: 'exact_yield' not found in {'model': '滑动展示托架的轴向间隙', 'unit': 'mm', 'acceptance': ['0.1', '0.32'], 'assumption': 'independent bounded components', 'seed': 2026, 'sample_count': 20000, 'bounds': {'low': {'value': '-0.04', 'witness': {'槽宽': '23.92', '滑块': '20.06', '左衬片': '1.95', '右衬片': '1.95'}}, 'high': {'value': '0.42', 'witness': {'槽宽': '24.12', '滑块': '19.96', '左衬片': '1.87', '右衬片': '1.87'}}}, 'nominal': '0.2', 'analytic_mean': '14/75', 'analytic_variance': '217/45000', 'sensitivity': [{'name': '槽宽', 'signed_sensitivity': '1', 'worst_case_span': '0.2', 'variance_contribution': '1/300', 'variance_share': 0.6912442396313364}, {'name': '右衬片', 'signed_sensitivity': '-1', 'worst_case_span': '0.08', 'variance_contribution': '1/1875', 'variance_share': 0.11059907834101383}, {'name': '左衬片', 'signed_sensitivity': '-1', 'worst_case_span': '0.08', 'variance_contribution': '1/1875', 'variance_share': 0.11059907834101383}, {'name': '滑块', 'signed_sensitivity': '-1', 'worst_case_span': '0.1', 'variance_contribution': '19/45000', 'variance_share': 0.08755760368663594}], 'simulation': {'n': 20000, 'mean': 0.18603227851184545, 'variance': 0.004816740170525124, 'mean_standard_error': 0.0004907514732797613, 'accepted': 17235, 'yield': 0.86175, 'yield_wilson95': [0.8568968698522926, 0.8664641920611157], 'checkpoints': [{'n': 5000, 'mean': 0.18447481729581666, 'variance': 0.004873657125824771, 'mean_standard_error': 0.000987284875385496, 'accepted': 4267, 'yield': 0.8534, 'yield_wilson95': [0.843324633769444, 0.8629327544957899]}, {'n': 10000, 'mean': 0.18548646503289673, 'variance': 0.004782372985883391, 'mean_standard_error': 0.0006915470328100173, 'accepted': 8607, 'yield': 0.8607, 'yield_wilson95': [0.8537748236054211, 0.8673481599699727]}, {'n': 20000, 'mean': 0.18603227851184545, 'variance': 0.004816740170525124, 'mean_standard_error': 0.0004907514732797613, 'accepted': 17235, 'yield': 0.86175, 'yield_wilson95': [0.8568968698522926, 0.8664641920611157]}], 'quantiles': {'0.01': 0.038409459645942924, '0.05': 0.0729508653887172, '0.5': 0.18626474992545888, '0.95': 0.29867364954845366, '0.99': 0.3350265117701574}}}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (failures=1)

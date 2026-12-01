@@ -1,0 +1,18 @@
+Expression (10 - (7 - (6 - 2)))
+Registers 2   Ershov 2
+LEFT FIRST                      PRESSURE FIRST
+CONST r0, 10                    CONST r0, 6
+PUSH  r0                        CONST r1, 2
+CONST r0, 7                     SUB   r0, r0, r1
+PUSH  r0                        CONST r1, 7
+CONST r0, 6                     SUB   r1, r1, r0
+CONST r1, 2                     CONST r0, 10
+SUB   r0, r0, r1                SUB   r0, r0, r1
+POP   r1
+SUB   r1, r1, r0                Result 7
+POP   r0                        Stack accesses 0
+SUB   r0, r0, r1                Peak stack slots 0
+
+Result 7
+Stack accesses 4
+Peak stack slots 2

@@ -903,6 +903,21 @@
     "path": "deadline-glass--a93e6c--p14"
   },
   {
+    "title": "Decay Room · 宽带脉冲响应衰减分析",
+    "summary": "向后积分逐频或全带声能并按EDT、T20、T30区间拟合，报告噪底与拟合限制",
+    "category": "F",
+    "status": "独立复核通过",
+    "source": "decay-room--a27f--p11/project.json",
+    "source_sha256": "af6a7c47310e817ac6453836a93ae0cfff86f3092671517b9475284f28899b94",
+    "project_id": "20261201-a27f6d49-P11",
+    "version": "11549167759de7651167649ff8020d3b8ec7aab4",
+    "review": "docs/review.md",
+    "demo": "evidence/noisy.png",
+    "run": "python decay.py examples/noisy.wav",
+    "batch_id": "20261201-a27f6d49",
+    "path": "decay-room--a27f--p11"
+  },
+  {
     "title": "差值溪流 · delta-rill",
     "summary": "按块 Rice 商余数编码与逐差值 LEB128 对照",
     "category": "G",
@@ -957,6 +972,21 @@
     "path": "divide-atlas"
   },
   {
+    "title": "码头换班 · Dockshift",
+    "summary": "箱子推动后触发一次性落闸，匹配带型泊位目标，回放完整路线",
+    "category": "B",
+    "status": "独立复核通过",
+    "source": "dockshift--a27f--p09/project.json",
+    "source_sha256": "5b0b239eccd617e43c22ea6c199b94019a805f32d4b4d56157c54234197fa2a2",
+    "project_id": "20261201-a27f6d49-P09",
+    "version": "75163167b5c33a4024443fc23ebd6021e6f56a99",
+    "review": "docs/review-play.md",
+    "demo": "examples/two-bills.webm",
+    "run": "打开 index.html",
+    "batch_id": "20261201-a27f6d49",
+    "path": "dockshift--a27f--p09"
+  },
+  {
     "title": "双落工事 · Double Bastion",
     "summary": "每回合同时部署一块薄板和一个锚点，通过六邻接的本方锚点撑起薄板，再判定两侧贯通",
     "category": "B",
@@ -1009,6 +1039,21 @@
     "run": "dwc_link.py",
     "batch_id": "20261201-13021313",
     "path": "dwc-link--13021313--p05"
+  },
+  {
+    "title": "DXF Arcbook · 多段线圆弧账本",
+    "summary": "读取LWPOLYLINE弓高系数，逐段推导圆心、扫角和带弓形的有向面积",
+    "category": "C",
+    "status": "独立复核通过",
+    "source": "dxf-arcbook--a27f--p08/project.json",
+    "source_sha256": "a3610b5cef54bf11acd79b65a64ba42b7930479c03bd9914a2cdcc1b50e8ede4",
+    "project_id": "20261201-a27f6d49-P08",
+    "version": "68034219eeeba73b51a94f262c371e2fb5f45c35",
+    "review": "docs/review.md",
+    "demo": "evidence/workshop.png",
+    "run": "python arcbook.py examples/workshop.dxf",
+    "batch_id": "20261201-a27f6d49",
+    "path": "dxf-arcbook--a27f--p08"
   },
   {
     "title": "听尺 · Echo Survey",
@@ -1707,6 +1752,21 @@
     "version": "立项",
     "batch_id": "20261201-8e47ad13",
     "path": "ideal-witness--8e47ad13--p12"
+  },
+  {
+    "title": "ILBM Plate · 位平面复原台",
+    "summary": "读IFF块、平面行交错、ByteRun1与透明模式，输出调色图和位平面账",
+    "category": "C",
+    "status": "独立复核通过",
+    "source": "ilbm-plate--a27f--p06/project.json",
+    "source_sha256": "e44bf52048fb3365f5f47233557b53cf3b1e56abc6132f55227cef64409b9ff2",
+    "project_id": "20261201-a27f6d49-P06",
+    "version": "aca56b845f9497d8da14cea39b9825ec130d4356",
+    "review": "docs/review.md",
+    "demo": "evidence/headland-proof.png",
+    "run": "python plate.py examples/headland-brush.ilbm my-export",
+    "batch_id": "20261201-a27f6d49",
+    "path": "ilbm-plate--a27f--p06"
   },
   {
     "title": "墨点群岛 · Ink Archipelago",
@@ -4009,6 +4069,21 @@
     "path": "refracted-arrival--7e32a9--p03"
   },
   {
+    "title": "Refrain Press · 回声排印所",
+    "summary": "诗节间行身份传递、闭环与有意变奏的出处",
+    "category": "D",
+    "status": "独立复核通过",
+    "source": "refrain-press--a27f--p10/project.json",
+    "source_sha256": "5cb845c1f1b9f88a9f72c737247823f78d71fdeb0b294421ef8b66eb89183f5d",
+    "project_id": "20261201-a27f6d49-P10",
+    "version": "cebfe216469171e4ea0b763d49ad42e722d74a4a",
+    "review": "docs/review.md",
+    "demo": "examples/supper.pdf",
+    "run": "python press.py read examples/supper.json",
+    "batch_id": "20261201-a27f6d49",
+    "path": "refrain-press--a27f--p10"
+  },
+  {
     "title": "Relay Hex",
     "summary": "无平局双边连接博弈，交换开局、路径搜索和计算机对手",
     "category": "B",
@@ -4693,6 +4768,21 @@
     "path": "sounding-isles"
   },
   {
+    "title": "Spill Order · 表达式寄存器实验台",
+    "summary": "Ershov数指导子树顺序，固定策略的最小溢出规划与语义VM复核",
+    "category": "G",
+    "status": "独立复核通过",
+    "source": "spill-order--a27f--p04/project.json",
+    "source_sha256": "0bb7219c385e8a5815ba8653af3a1cb4c99c686288e1f8fbb841cd0aad122c5f",
+    "project_id": "20261201-a27f6d49-P04",
+    "version": "98850344efa3e2058fd8d725807781fcbe4be3d1",
+    "review": "docs/review-method.md",
+    "demo": "evidence/demo.txt",
+    "run": "python spill.py trace",
+    "batch_id": "20261201-a27f6d49",
+    "path": "spill-order--a27f--p04"
+  },
+  {
     "title": "转瞬印社 · Spindle Atlas",
     "summary": "一间可以把动画带到纸上的诡盘工坊。把月神蛾、海月水母或野兔的十二个姿态排在圆盘上。纸盘始终沿同一方向旋转，镜中的动物却可以顺行、倒放、连续动两轮，甚至完全静止。",
     "category": "历史",
@@ -4770,6 +4860,21 @@
     "run": "python3 stable_pair.py partners fixtures/partner-gap.json A --side left",
     "batch_id": "20261201-43268cd3",
     "path": "stable-pair--4326--p14"
+  },
+  {
+    "title": "Stack Scope · 尺寸链公差研究台",
+    "summary": "带符号尺寸链、确定性极值见证与独立分布采样",
+    "category": "F",
+    "status": "独立复核通过",
+    "source": "stack-scope--a27f--p12/project.json",
+    "source_sha256": "aba7b451765e37c22e0d78d14b883a60a4ac4307413348459fd99ab8d86c3353",
+    "project_id": "20261201-a27f6d49-P12",
+    "version": "75163167b5c33a4024443fc23ebd6021e6f56a99",
+    "review": "docs/review.md",
+    "demo": "evidence/v3-study.txt",
+    "run": "python stackscope.py examples/carriage.json",
+    "batch_id": "20261201-a27f6d49",
+    "path": "stack-scope--a27f--p12"
   },
   {
     "title": "晶体环表 · star-section-ledger",
@@ -5132,6 +5237,21 @@
     "version": "claim",
     "batch_id": "20261201-af1d1e5384",
     "path": "taper-atelier--af1d--p11"
+  },
+  {
+    "title": "Tempo Inverse · 给 MIDI 时间线定位",
+    "summary": "合并速度事件并使用有理数双向映射，报告量化残差和同刻冲突",
+    "category": "C",
+    "status": "独立复核通过",
+    "source": "tempo-inverse--a27f--p07/project.json",
+    "source_sha256": "595a664677f9e394211f735ecd05ff6c77d5ffb1ef71808675b49d38df7fd544",
+    "project_id": "20261201-a27f6d49-P07",
+    "version": "7f29e873a808f40d3b08a3003e8e92ec4f553ccd",
+    "review": "docs/review.md",
+    "demo": "evidence/bounds.txt",
+    "run": "python tempo_cli.py examples/cue.mid --tick 480",
+    "batch_id": "20261201-a27f6d49",
+    "path": "tempo-inverse--a27f--p07"
   },
   {
     "title": "Term Ferry",

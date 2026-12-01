@@ -1,0 +1,24 @@
+test_offset_zones_and_fixed_deviation (test_stackscope.StackTests.test_offset_zones_and_fixed_deviation) ... ERROR
+
+======================================================================
+ERROR: test_offset_zones_and_fixed_deviation (test_stackscope.StackTests.test_offset_zones_and_fixed_deviation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/stack-scope--a27f--p12/test_stackscope.py", line 74, in test_offset_zones_and_fixed_deviation
+    model = s.parse_model(spec)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/stack-scope--a27f--p12/stackscope.py", line 101, in parse_model
+    nominal, lower, upper, c = (number(item.get(k),f'{name}.{k}')
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/stack-scope--a27f--p12/stackscope.py", line 101, in <genexpr>
+    nominal, lower, upper, c = (number(item.get(k),f'{name}.{k}')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab/stack-scope--a27f--p12/stackscope.py", line 16, in number
+    raise ValueError(f'{field} requires a decimal number')
+ValueError: ledge.minus requires a decimal number
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+V1 legacy-field reproduction: ledge needs minus <= 0 <= plus
