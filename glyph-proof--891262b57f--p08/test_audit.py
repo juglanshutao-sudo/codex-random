@@ -68,6 +68,34 @@ class AuditTests(unittest.TestCase):
         self.assertNotIn(b'Traceback',result.stderr)
         self.assertFalse((self.dir/'bad').exists())
 
+    def test_truncated_delivery_exit_code(self):
+        for fmt in ('source.ttf', 'equivalent.woff'):
+            raw=(self.fonts/fmt).read_bytes()
+            for length in (7,50,300,700):
+                with self.subTest(fmt=fmt,length=length):
+                    broken=self.dir/f'truncated-{length}-{fmt}'
+                    broken.write_bytes(raw[:length])
+                    out=self.dir/'partial-report'
+                    cmd=[sys.executable,str(ROOT/'audit.py'),str(self.fonts/'source.ttf'),
+                         str(broken),str(TSV),str(out)]
+                    proc=subprocess.run(cmd,capture_output=True,text=True)
+                    self.assertEqual(proc.returncode,2,proc.stderr)
+                    self.assertNotIn('Traceback',proc.stderr)
+                    self.assertFalse(out.exists())
+
+    def test_visible_span_measurement(self):
+        self.check('lost-liga.ttf')
+        html=(self.dir/'receipt/proof.html').read_text()
+        self.assertIn('区间前移 X',html)
+        self.assertIn('title="21/200 em">0.105',html)
+        self.assertNotIn('字形 1 偏移',html)
+
+    def test_visible_anchor_measurement(self):
+        self.check('lost-anchor.ttf')
+        html=(self.dir/'receipt/proof.html').read_text()
+        self.assertIn('字形 2 偏移 X',html)
+        self.assertIn('字形 2 偏移 Y',html)
+
     def test_rotation(self):
         import random
         rng=random.Random(618)

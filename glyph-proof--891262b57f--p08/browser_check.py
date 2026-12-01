@@ -10,6 +10,10 @@ from playwright.sync_api import sync_playwright
 
 def check(report,out):
     out.mkdir(parents=True,exist_ok=True)
+    data=json.loads(report.with_name('report.json').read_text(encoding='utf-8'))
+    total,blocked=(data['summary'][k] for k in ('total','blocked'))
+    first=next(r['first_difference'] for r in data['rows'] if r['first_difference'])
+    lo,hi=first['span']
     handler=partial(SimpleHTTPRequestHandler,directory=str(report.parent.resolve()))
     with ThreadingHTTPServer(('127.0.0.1',0),handler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever,daemon=True).start()
@@ -20,18 +24,20 @@ def check(report,out):
             page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
             page.goto(f'http://127.0.0.1:{server.server_port}/{report.name}')
             page.evaluate('document.fonts.ready')
-            assert page.locator('article:visible').count()==5
+            assert page.locator('article:visible').count()==total
             page.get_by_role('button',name='仅看差异').focus()
             page.keyboard.press('Enter')
-            assert page.locator('article:visible').count()==1
+            assert page.locator('article:visible').count()==blocked
             page.locator('summary').first.focus()
             page.keyboard.press('Enter')
-            assert page.get_by_text('[0, 2)',exact=True).is_visible()
+            assert page.get_by_text(f'[{lo}, {hi})',exact=True).first.is_visible()
+            if page.locator('.measure').count():
+                assert page.locator('details[open] .measure').first.is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
             page.screenshot(path=str(out/(label+'.png')))
             page.get_by_role('button',name='全部样文').click()
-            assert page.locator('article:visible').count()==5
-            evidence.append(dict(view=label,width=width,height=height,filter_counts=[5,1,5],
+            assert page.locator('article:visible').count()==total
+            evidence.append(dict(view=label,width=width,height=height,filter_counts=[total,blocked,total],
                                  keyboard_disclosure=True,horizontal_overflow=False))
             page.close()
         browser.close()

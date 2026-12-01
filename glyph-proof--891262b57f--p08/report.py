@@ -1,4 +1,5 @@
 """Self-contained paired proofs drawn from the measured outlines and positions."""
+from collections import defaultdict
 from fractions import Fraction
 from html import escape
 
@@ -45,16 +46,55 @@ def pair(fonts,row):
     return '<div class="pair">'+''.join(figures)+'</div>'
 
 
+def measurement(label, source, candidate):
+    """Retain exact rational em in the title and show compact decimals on paper."""
+    def number(value):
+        rounded = f'{float(value):.5f}'.rstrip('0').rstrip('.')
+        return f'<span title="{value} em">{rounded}</span>'
+
+    delta = candidate - source
+    sign = '+' if delta > 0 else ''
+    return (f'<div class="measure"><span>{label}</span> <code>{number(source)} → '
+            f'{number(candidate)} em</code> <small>Δ {sign}{number(delta)} em</small></div>')
+
+
+def metrics(difference, groups):
+    lo,hi = difference['span']
+    runs = []
+    for group in groups:
+        indices = sorted((i, g) for c in range(lo,hi) for i,g in group.get(c,()))
+        runs.append([[Fraction(v) for v in glyph['pos_em']] for _,glyph in indices])
+    left,right = runs
+    measures = []
+    if 'advance' in difference['reasons']:
+        for axis,label in enumerate(('区间前移 X','区间前移 Y')):
+            a,b = (sum((pos[axis] for pos in run), Fraction()) for run in runs)
+            if a != b:
+                measures.append(measurement(label,a,b))
+    if len(left) == len(right):
+        for i,(a,b) in enumerate(zip(left,right),1):
+            for axis,label in enumerate(('前移 X','前移 Y','偏移 X','偏移 Y')):
+                if a[axis] != b[axis] and (axis>=2 or len(left)>1):
+                    measures.append(measurement(f'字形 {i} {label}',a[axis],b[axis]))
+    return ''.join(measures)
+
+
 def section(fonts,row):
     diffs=row['differences']
     cls='blocked' if diffs else 'passed'
     status='有差异' if diffs else '通过'
     feature=', '.join(f'{k}={v}' for k,v in row['features'].items()) or '默认功能'
     details=[]
+    groups=[]
+    for role in ('source','candidate'):
+        group=defaultdict(list)
+        for i,glyph in enumerate(row[role]):
+            group[glyph['cluster']].append((i,glyph))
+        groups.append(group)
     for d in diffs:
         labels='、'.join(LABELS[r] for r in d['reasons'])
         lo,hi=d['span']
-        details.append(f'<li><code>[{lo}, {hi})</code> <bdi>{escape(d["text"])}</bdi> · {labels}</li>')
+        details.append(f'<li><code>[{lo}, {hi})</code> <bdi>{escape(d["text"])}</bdi> · {labels}{metrics(d,groups)}</li>')
     note=''
     if diffs:
         note='<details><summary>查看差异位置 · '+str(len(diffs))+'</summary><ul>'+''.join(details)+'</ul></details>'
@@ -82,6 +122,8 @@ article{padding:27px 0;border-bottom:1px solid #a2a698}h2{font:600 30px/1.24 "No
 figure{min-width:0;padding:12px 16px}figure+figure{border-left:1px solid #d1d0c4}figcaption{font-size:12px;color:#555d52;margin-bottom:3px}
 svg{width:100%;height:82px;display:block;fill:#27322c}line{stroke:#b6b7a8;stroke-width:1;vector-effect:non-scaling-stroke}
 details{margin-top:10px}summary{cursor:pointer;width:fit-content;padding:5px 0;color:#81351f;font-size:14px}li{margin-top:6px;font-size:14px}
+.measure{display:flex;align-items:baseline;gap:.6em;flex-wrap:wrap;margin:.3em 0;color:#394d40}
+.measure code,.measure small{font:12px/1.7 monospace}.measure small{color:#594c42}
 footer,#empty{margin-top:24px;color:#51574c;font-size:13px}#empty[hidden],article[hidden]{display:none}
 @media(max-width:540px){body{padding-top:20px}.heading{display:block}.stats{margin-top:11px}.files{font-size:13px;margin:13px 0}
 article{padding:18px 0}figure{padding:8px}svg{height:66px}h2{font-size:26px}.bar{gap:4px}.bar div{gap:0}button{padding:8px}.meta{font-size:12px}}
