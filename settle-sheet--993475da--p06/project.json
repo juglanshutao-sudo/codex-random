@@ -6,12 +6,18 @@
   "name": "Settle Sheet",
   "category": "C",
   "description": "Offline shared-trip expense statements, linked refunds and verifiable settlement suggestions.",
-  "mechanism": "Integer weighted apportionment with rotating rounding ties, monotone cumulative partial credits, and independently replayed postings.",
+  "mechanism": "Integer weighted shares and monotone refunds, with independently verified minimum-transfer plans for up to 16 nonzero balances.",
   "owner": "/root/p06",
   "path": "settle-sheet--993475da--p06",
   "entrypoint": "settle.py",
-  "keywords": ["group expenses", "rounding", "refunds", "ledger", "audit"],
-  "status": "review_pending",
-  "version": "V1",
+  "keywords": [
+    "group expenses",
+    "rounding",
+    "refunds",
+    "ledger",
+    "audit"
+  ],
+  "status": "final_recheck_pending",
+  "version": "V3",
   "evidence": "evidence/"
 }
