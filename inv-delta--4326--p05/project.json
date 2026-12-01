@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-43268cd3",
+  "project_id": "20261201-43268cd3-P05",
+  "slot": "P05",
+  "category": "C",
+  "owner": "/root/p05",
+  "project_path": "inv-delta--4326--p05",
+  "title": "文档失链预检",
+  "purpose": "跨项目文档维护者",
+  "main_user_action": "比较发布前后 intersphinx 符号库存与所依赖的对象",
+  "core_mechanism": "按域、角色和限定名解析 Sphinx inventory v2 的压缩记录，计算缺失和目标 URI 迁移",
+  "keywords": [
+    "Sphinx",
+    "inventory",
+    "兼容性",
+    "文档引用"
+  ],
+  "version": "V1",
+  "status": "独立审查中",
+  "run": "python3 inv_delta.py examples/old.inv examples/new.inv --watch examples/watch.tsv",
+  "demo": "evidence/harbor-watch.json",
+  "verified_code": "bcc9bc846dfbd8d5676c0ec60518d8e2e01fffc5",
+  "evidence": [
+    "evidence/python-full-summary.json",
+    "evidence/python-watch.json"
+  ],
+  "exploration": false,
+  "demand_evidence": "https://www.sphinx-doc.org/en/master/usage/extensions/intersphinx.html",
+  "independent_reviews": []
+}

@@ -1,0 +1,48 @@
+{
+  "H1": {
+    "passed": true,
+    "ratios": [
+      0.10606060606060606,
+      0.053025577043044295,
+      0.026278961281293735
+    ]
+  },
+  "H2": {
+    "passed": true,
+    "orders": [
+      {
+        "method": "jacobi",
+        "from": "coarse",
+        "to": "medium",
+        "order": 1.9795921288991127
+      },
+      {
+        "method": "jacobi",
+        "from": "medium",
+        "to": "fine",
+        "order": 2.005117436503331
+      },
+      {
+        "method": "sor",
+        "from": "coarse",
+        "to": "medium",
+        "order": 1.9795920929382333
+      },
+      {
+        "method": "sor",
+        "from": "medium",
+        "to": "fine",
+        "order": 2.005117300796632
+      }
+    ]
+  },
+  "H3": {
+    "passed": true,
+    "residualGain": 11876132.746555325,
+    "errorGain": 0.9860339484788357
+  },
+  "midband": {
+    "jacobiSweeps": 1,
+    "sorSweeps": 82
+  }
+}
