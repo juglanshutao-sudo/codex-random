@@ -45,7 +45,7 @@ def table(report):
                       f"plies {check['unreported_plies']} ({check['status']})")
     counts = report['coverage']
     print(f"Coverage: {counts.get('clock', 0)} clock / {counts.get('emt', 0)} reported / "
-          f"{counts.get('unknown', 0)} unresolved · {len(report['issues'])} issues")
+          f"{counts.get('interval_residual', 0)} interval residual / {counts.get('unknown', 0)} unresolved · {len(report['issues'])} issues")
     print()
 
 
@@ -75,6 +75,8 @@ def main(argv=None):
                         help='assume declared base clock, or start with first observed clock per side')
     parser.add_argument('--tolerance', default=0, type=parse_seconds, metavar='SECONDS',
                         help='allowed discrepancy between clock and explicit EMT (default 0)')
+    parser.add_argument('--resolve-residual', action='store_true',
+                        help='infer a sole unreported elapsed time from a consistent multi-move interval')
     parser.add_argument('--strict', action='store_true', help='exit 1 after reporting integrity issues or unknown clock rules')
     args = parser.parse_args(argv)
     if args.game is not None and args.game < 1:
@@ -89,7 +91,7 @@ def main(argv=None):
             for index, game in enumerate(read_games(source), 1):
                 if args.game is not None and args.game != index:
                     continue
-                report = reconstruct(game, args.opening, args.tolerance)
+                report = reconstruct(game, args.opening, args.tolerance, args.resolve_residual)
                 report.update(game=index)
                 issue |= bool(report['issues']) or report['control']['increment_s'] is None
                 seen += 1

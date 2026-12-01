@@ -35,7 +35,7 @@ def unique(move, name):
     return next(iter(values)) if len(values) == 1 else None
 
 
-def reconstruct(game, opening='auto', tolerance=0):
+def reconstruct(game, opening='auto', tolerance=0, resolve_residual=False):
     raw = game.headers.get('TimeControl')
     kind, base, inc = control(raw)
     if opening == 'auto':
@@ -102,6 +102,11 @@ def reconstruct(game, opening='auto', tolerance=0):
             check = 'partial' if unknown else 'complete'
         span['emt_check'] = dict(status=check, reported_plies=reported, unreported_plies=unknown,
                                  reported_s=seconds(total), residual_s=seconds(residual))
+        if resolve_residual and check == 'partial' and len(unknown) == 1 and residual >= 0:
+            remaining = rows[unknown[0] - 1]
+            if not any(rows[m - 1]['issues'] for m in members):
+                remaining.update(basis='interval_residual', elapsed_s=seconds(residual),
+                                 reason='sole_unreported_move')
         if len(members) == 1 and emt is None:
             row.update(basis='clock', elapsed_s=seconds(elapsed))
     return dict(headers=game.headers, control=dict(raw=raw, kind=kind, base_s=seconds(base),
