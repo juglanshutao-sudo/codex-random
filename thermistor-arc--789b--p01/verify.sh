@@ -20,3 +20,5 @@ if python3 arc.py --anchors=0,0,20 --out "$work/bad" 2>/dev/null; then exit 1; f
 if python3 arc.py --ppm nan --out "$work/bad" 2>/dev/null; then exit 1; fi
 test ! -e "$work/bad"
 echo "Zero-noise, duplicate-anchor, nonfinite-amplitude and overwrite checks passed."
+PYTHONDONTWRITEBYTECODE=1 python3 resolution.py > "$work/printing.csv"
+cmp "$work/printing.csv" evidence/v3/printing.csv
