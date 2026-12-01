@@ -1,0 +1,682 @@
+{
+  "rays": [
+    {
+      "id": "forward",
+      "integral": 4.0,
+      "length": 16.0,
+      "midpoint": 0.0,
+      "samples_used": 8,
+      "chords": [
+        {
+          "cell": [
+            0,
+            0,
+            0
+          ],
+          "t": [
+            "0",
+            "1/16"
+          ],
+          "length": 1.0,
+          "contribution": 1.0
+        },
+        {
+          "cell": [
+            1,
+            0,
+            0
+          ],
+          "t": [
+            "1/16",
+            "1/8"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            2,
+            0,
+            0
+          ],
+          "t": [
+            "1/8",
+            "3/16"
+          ],
+          "length": 1.0,
+          "contribution": 1.0
+        },
+        {
+          "cell": [
+            3,
+            0,
+            0
+          ],
+          "t": [
+            "3/16",
+            "1/4"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            4,
+            0,
+            0
+          ],
+          "t": [
+            "1/4",
+            "5/16"
+          ],
+          "length": 1.0,
+          "contribution": 1.0
+        },
+        {
+          "cell": [
+            5,
+            0,
+            0
+          ],
+          "t": [
+            "5/16",
+            "3/8"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            6,
+            0,
+            0
+          ],
+          "t": [
+            "3/8",
+            "7/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            7,
+            0,
+            0
+          ],
+          "t": [
+            "7/16",
+            "1/2"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            8,
+            0,
+            0
+          ],
+          "t": [
+            "1/2",
+            "9/16"
+          ],
+          "length": 1.0,
+          "contribution": 1.0
+        },
+        {
+          "cell": [
+            9,
+            0,
+            0
+          ],
+          "t": [
+            "9/16",
+            "5/8"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            10,
+            0,
+            0
+          ],
+          "t": [
+            "5/8",
+            "11/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            11,
+            0,
+            0
+          ],
+          "t": [
+            "11/16",
+            "3/4"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            12,
+            0,
+            0
+          ],
+          "t": [
+            "3/4",
+            "13/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            13,
+            0,
+            0
+          ],
+          "t": [
+            "13/16",
+            "7/8"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            14,
+            0,
+            0
+          ],
+          "t": [
+            "7/8",
+            "15/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            15,
+            0,
+            0
+          ],
+          "t": [
+            "15/16",
+            "1"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        }
+      ],
+      "bins": [
+        {
+          "bin": 0,
+          "cell": [
+            1,
+            0,
+            0
+          ],
+          "interval": [
+            "0",
+            "1/8"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "1/16",
+          "signed_error_weight": "-1/16"
+        },
+        {
+          "bin": 1,
+          "cell": [
+            3,
+            0,
+            0
+          ],
+          "interval": [
+            "1/8",
+            "1/4"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "1/16",
+          "signed_error_weight": "-1/16"
+        },
+        {
+          "bin": 2,
+          "cell": [
+            5,
+            0,
+            0
+          ],
+          "interval": [
+            "1/4",
+            "3/8"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "1/16",
+          "signed_error_weight": "-1/16"
+        },
+        {
+          "bin": 3,
+          "cell": [
+            7,
+            0,
+            0
+          ],
+          "interval": [
+            "3/8",
+            "1/2"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "0",
+          "signed_error_weight": "0"
+        },
+        {
+          "bin": 4,
+          "cell": [
+            9,
+            0,
+            0
+          ],
+          "interval": [
+            "1/2",
+            "5/8"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "1/16",
+          "signed_error_weight": "-1/16"
+        },
+        {
+          "bin": 5,
+          "cell": [
+            11,
+            0,
+            0
+          ],
+          "interval": [
+            "5/8",
+            "3/4"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "0",
+          "signed_error_weight": "0"
+        },
+        {
+          "bin": 6,
+          "cell": [
+            13,
+            0,
+            0
+          ],
+          "interval": [
+            "3/4",
+            "7/8"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "0",
+          "signed_error_weight": "0"
+        },
+        {
+          "bin": 7,
+          "cell": [
+            15,
+            0,
+            0
+          ],
+          "interval": [
+            "7/8",
+            "1"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "0",
+          "signed_error_weight": "0"
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "integral": 4.0,
+      "length": 16.0,
+      "midpoint": 0.0,
+      "samples_used": 8,
+      "chords": [
+        {
+          "cell": [
+            15,
+            0,
+            0
+          ],
+          "t": [
+            "0",
+            "1/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            14,
+            0,
+            0
+          ],
+          "t": [
+            "1/16",
+            "1/8"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            13,
+            0,
+            0
+          ],
+          "t": [
+            "1/8",
+            "3/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            12,
+            0,
+            0
+          ],
+          "t": [
+            "3/16",
+            "1/4"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            11,
+            0,
+            0
+          ],
+          "t": [
+            "1/4",
+            "5/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            10,
+            0,
+            0
+          ],
+          "t": [
+            "5/16",
+            "3/8"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            9,
+            0,
+            0
+          ],
+          "t": [
+            "3/8",
+            "7/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            8,
+            0,
+            0
+          ],
+          "t": [
+            "7/16",
+            "1/2"
+          ],
+          "length": 1.0,
+          "contribution": 1.0
+        },
+        {
+          "cell": [
+            7,
+            0,
+            0
+          ],
+          "t": [
+            "1/2",
+            "9/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            6,
+            0,
+            0
+          ],
+          "t": [
+            "9/16",
+            "5/8"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            5,
+            0,
+            0
+          ],
+          "t": [
+            "5/8",
+            "11/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            4,
+            0,
+            0
+          ],
+          "t": [
+            "11/16",
+            "3/4"
+          ],
+          "length": 1.0,
+          "contribution": 1.0
+        },
+        {
+          "cell": [
+            3,
+            0,
+            0
+          ],
+          "t": [
+            "3/4",
+            "13/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            2,
+            0,
+            0
+          ],
+          "t": [
+            "13/16",
+            "7/8"
+          ],
+          "length": 1.0,
+          "contribution": 1.0
+        },
+        {
+          "cell": [
+            1,
+            0,
+            0
+          ],
+          "t": [
+            "7/8",
+            "15/16"
+          ],
+          "length": 1.0,
+          "contribution": 0.0
+        },
+        {
+          "cell": [
+            0,
+            0,
+            0
+          ],
+          "t": [
+            "15/16",
+            "1"
+          ],
+          "length": 1.0,
+          "contribution": 1.0
+        }
+      ],
+      "bins": [
+        {
+          "bin": 0,
+          "cell": [
+            15,
+            0,
+            0
+          ],
+          "interval": [
+            "0",
+            "1/8"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "0",
+          "signed_error_weight": "0"
+        },
+        {
+          "bin": 1,
+          "cell": [
+            13,
+            0,
+            0
+          ],
+          "interval": [
+            "1/8",
+            "1/4"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "0",
+          "signed_error_weight": "0"
+        },
+        {
+          "bin": 2,
+          "cell": [
+            11,
+            0,
+            0
+          ],
+          "interval": [
+            "1/4",
+            "3/8"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "0",
+          "signed_error_weight": "0"
+        },
+        {
+          "bin": 3,
+          "cell": [
+            9,
+            0,
+            0
+          ],
+          "interval": [
+            "3/8",
+            "1/2"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "1/16",
+          "signed_error_weight": "-1/16"
+        },
+        {
+          "bin": 4,
+          "cell": [
+            7,
+            0,
+            0
+          ],
+          "interval": [
+            "1/2",
+            "5/8"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "0",
+          "signed_error_weight": "0"
+        },
+        {
+          "bin": 5,
+          "cell": [
+            5,
+            0,
+            0
+          ],
+          "interval": [
+            "5/8",
+            "3/4"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "1/16",
+          "signed_error_weight": "-1/16"
+        },
+        {
+          "bin": 6,
+          "cell": [
+            3,
+            0,
+            0
+          ],
+          "interval": [
+            "3/4",
+            "7/8"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "1/16",
+          "signed_error_weight": "-1/16"
+        },
+        {
+          "bin": 7,
+          "cell": [
+            1,
+            0,
+            0
+          ],
+          "interval": [
+            "7/8",
+            "1"
+          ],
+          "estimated_weight": "0",
+          "exact_weight": "1/16",
+          "signed_error_weight": "-1/16"
+        }
+      ]
+    }
+  ]
+}
