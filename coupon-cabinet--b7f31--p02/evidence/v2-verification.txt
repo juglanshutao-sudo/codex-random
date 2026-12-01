@@ -1,0 +1,118 @@
+test_cli_json (test_cabinet.CollectionTests.test_cli_json) ... ok
+test_endpoint_rendering (test_cabinet.CollectionTests.test_endpoint_rendering) ... ok
+test_invalid_inputs (test_cabinet.CollectionTests.test_invalid_inputs) ... ok
+test_limited_horizon (test_cabinet.CollectionTests.test_limited_horizon) ... ok
+test_one_type_and_exact_target (test_cabinet.CollectionTests.test_one_type_and_exact_target) ... ok
+test_published_die_example (test_cabinet.CollectionTests.test_published_die_example) ... ok
+test_scaling_and_permutation (test_cabinet.CollectionTests.test_scaling_and_permutation) ... ok
+test_uniform_chain (test_cabinet.CollectionTests.test_uniform_chain) ... ok
+test_weighted_face_enumeration (test_cabinet.CollectionTests.test_weighted_face_enumeration) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.101s
+
+OK
+{
+  "study": "CC6-01",
+  "uniform_q90": 23,
+  "scenarios": {
+    "uniform": {
+      "weights": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "q50": 13,
+      "q90": 23,
+      "q95": 27,
+      "gap_at_q90": 0,
+      "actual_at_uniform_q90": 0.9107645582651482
+    },
+    "mild": {
+      "weights": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "q50": 14,
+      "q90": 24,
+      "q95": 28,
+      "gap_at_q90": 1,
+      "actual_at_uniform_q90": 0.8907524389278231
+    },
+    "one": {
+      "weights": [
+        1,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "q50": 18,
+      "q90": 46,
+      "q95": 59,
+      "gap_at_q90": 23,
+      "actual_at_uniform_q90": 0.6566909073534358
+    },
+    "twins": {
+      "weights": [
+        1,
+        1,
+        4,
+        4,
+        5,
+        5
+      ],
+      "q50": 25,
+      "q90": 58,
+      "q95": 72,
+      "gap_at_q90": 35,
+      "actual_at_uniform_q90": 0.46524260418136776
+    },
+    "spike": {
+      "weights": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        27
+      ],
+      "q50": 39,
+      "q90": 93,
+      "q95": 119,
+      "gap_at_q90": 70,
+      "actual_at_uniform_q90": 0.19521962289722541
+    }
+  },
+  "simultaneous_bound": 0.031262434181824846,
+  "max_observed": 0.01853310652657536,
+  "cdf_window_inclusive": [
+    0,
+    200
+  ],
+  "exact_oracle_points": 1005,
+  "seeds": [
+    701,
+    1709,
+    3011
+  ],
+  "trials_per_group": 4096,
+  "trials_file": "trials.csv.gz",
+  "trials_beyond_window": 88,
+  "largest_completion_draw": 392,
+  "trials": 61440,
+  "hypotheses_supported_in_scope": {
+    "H1": true,
+    "H2": true,
+    "H3": true
+  }
+}
+Reproduced 61,440 trials and 3,015 paired CDF rows.
