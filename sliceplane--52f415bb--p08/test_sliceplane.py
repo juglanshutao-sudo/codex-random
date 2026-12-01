@@ -70,6 +70,19 @@ class Workflow(unittest.TestCase):
             self.assertAlmostEqual(step["gap_mm"], 2)
             self.assertAlmostEqual(step["max_shift_mm"], 0.25)
 
+    def test_zero_spacing_is_allowed_only_for_corresponding_singleton(self):
+        from sliceplane import read_geometry
+        for i,(rows,cols,spacing,valid) in enumerate([
+            (1,2,[0,.7],True), (2,1,[.7,0],True), (1,1,[0,0],True),
+            (1,2,[.7,0],False), (2,2,[0,.7],False), (1,2,[-.1,.7],False)]):
+            file = self.work / str(i)
+            write_slice(file,55+i,(0,0,i),Rows=rows,Columns=cols,PixelSpacing=spacing)
+            if valid:
+                self.assertEqual(read_geometry(file,str(file))[1]["pixel_spacing_mm"],spacing)
+            else:
+                with self.assertRaises(ValueError):
+                    read_geometry(file,str(file))
+
     def test_tolerance_chain_is_ambiguous(self):
         for i, x in enumerate([0, 0.009, 0.018, 2]):
             write_slice(self.work / str(i), i + 20, (x, 0, 0))

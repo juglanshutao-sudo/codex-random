@@ -82,8 +82,9 @@ def read_geometry(path, label):
             raise ValueError("invalid ImageOrientationPatient; axes must be orthonormal")
         spacing = vector(ds, "PixelSpacing", 2)
         shape = [int(field(ds, "Rows")), int(field(ds, "Columns"))]
-        if min(shape) < 1 or min(spacing) <= 0:
-            raise ValueError("unsupported empty image or nonpositive pixel spacing")
+        if min(shape) < 1 or any(step < 0 or (step == 0 and count != 1)
+                                 for step, count in zip(spacing, shape)):
+            raise ValueError("invalid pixel spacing; zero is permitted only for a singleton dimension")
         group = tuple(str(field(ds, k)) for k in ("StudyInstanceUID", "SeriesInstanceUID", "FrameOfReferenceUID"))
         record = {"file": label, "sop_uid": uid, "patient_position_mm": position,
                   "row_axis": row, "column_axis": col, "shape": shape,
