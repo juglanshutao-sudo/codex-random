@@ -54,3 +54,9 @@ python tests/acceptance.py
 - [可直接编辑的灯蛾工程](example/moth/quilt.json)及[原始绘制脚本](example/make_moth.py)
 
 灯蛾示例图像及其绘制脚本为本项目原创，按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。独立评审由批次维护方记录。
+
+## 供线性纹理过滤使用的图集
+
+`python3 quilt.py build example/moth/quilt.json filtered --extrude` 会把每个图块边缘的 RGBA 颜色延伸到已有的一像素间隔中，包括四角。渲染器在图块边界做双线性采样时，透明间隔可能使边缘变暗。对照中的不透明角点与空白各取一半，默认图集得到 127.5 的平均 alpha，延边后为 255。图集尺寸、帧坐标、恢复后的像素和 APNG 时间线一致。此模式针对基础纹理层；使用 mipmap 的应用还需按缩小级数设计更宽的间隔。
+
+`python3 tests/render_edges.py` 会导入创作者图像、用两种模式编译并独立逐像素核对，也检查旧版误拒的 1001 ms 帧。[新验收](evidence/v3-edges.txt) · [修订与评审](docs/iterations.md)

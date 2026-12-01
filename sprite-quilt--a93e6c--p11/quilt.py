@@ -166,7 +166,22 @@ def write_preview(path, frames, images):
         chunk(out,b"IEND",b"")
 
 
-def compile_project(path, output, side):
+def paste_tile(sheet, tile, x, y, extrude):
+    sheet.paste(tile, (x, y))
+    if not extrude:
+        return
+    w, h = tile.size
+    for src, target in [
+        ((0, 0, w, 1), (x, y-1)), ((0, h-1, w, h), (x, y+h)),
+        ((0, 0, 1, h), (x-1, y)), ((w-1, 0, w, h), (x+w, y)),
+    ]:
+        sheet.paste(tile.crop(src), target)
+    for dx, sx in [(-1, 0), (w, w-1)]:
+        for dy, sy in [(-1, 0), (h, h-1)]:
+            sheet.putpixel((x+dx, y+dy), tile.getpixel((sx, sy)))
+
+
+def compile_project(path, output, side, extrude=False):
     frames, images = load_sources(path)
     tiles, lookup, timeline = [], {}, []
     for row, im in zip(frames, images, strict=True):
@@ -184,7 +199,7 @@ def compile_project(path, output, side):
     size, rects = shelves([im.size for im in tiles], side)
     atlas = Image.new("RGBA",size)
     for rect,tile in zip(rects,tiles,strict=True):
-        atlas.paste(tile,tuple(rect[:2]))
+        paste_tile(atlas, tile, rect[0], rect[1], extrude)
     with fresh_dir(output) as stage:
         atlas.save(stage / "atlas.png")
         write_json(stage / "atlas.json", dict(format=BUNDLE, canvas=images[0].size, sheet=size,
@@ -264,6 +279,7 @@ def main():
     p.add_argument("project",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--max-side",type=int,default=2048)
+    p.add_argument("--extrude", action="store_true", help="extend edge RGBA into the one-pixel texture gutter")
     p = sub.add_parser("restore",help="expand atlas + timeline to editable PNG files")
     p.add_argument("bundle",type=Path)
     p.add_argument("output",type=Path)
@@ -281,7 +297,7 @@ def main():
         with fresh_dir(a.output) as stage:
             write_project(stage,rows,imgs)
     elif a.cmd == "build":
-        compile_project(a.project,a.output,integer(a.max_side,1,4096,"max-side"))
+        compile_project(a.project,a.output,integer(a.max_side,1,4096,"max-side"), a.extrude)
     elif a.cmd == "restore":
         rows,imgs = reconstruct(a.bundle)
         with fresh_dir(a.output) as stage:
