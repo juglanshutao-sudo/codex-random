@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "samples"
 
 
-def render(stem, payload, target):
+def render(stem, payload, target, dpi=144):
     # PDF page coordinates in points. At 144 dpi each X becomes 3.5 pixels.
     width, height, xdim = 252, 88, 1.75
     drawing = Drawing(width, height)
@@ -23,7 +23,7 @@ def render(stem, payload, target):
     with tempfile.TemporaryDirectory() as tmp:
         pdf = Path(tmp) / "proof.pdf"
         renderPDF.drawToFile(drawing, str(pdf))
-        subprocess.run(["pdftoppm", "-r", "144", "-png", "-singlefile", str(pdf), str(Path(tmp)/stem)], check=True)
+        subprocess.run(["pdftoppm", "-r", str(dpi), "-png", "-singlefile", str(pdf), str(Path(tmp)/stem)], check=True)
         with Image.open(Path(tmp)/f"{stem}.png") as im:
             result = im.convert("L")
     result.save(target)
@@ -46,3 +46,10 @@ if __name__ == "__main__":
     damaged = original.copy()
     ImageDraw.Draw(damaged).rectangle((98+12*3.5, 80, 98+13*3.5-1, 95), fill=0)
     damaged.save(OUT/"scuff.png")
+    # A 288 dpi proof (7 pixels per X) with islands away from both module centers.
+    with tempfile.TemporaryDirectory() as tmp:
+        detail = render("detail", "400638133393", Path(tmp)/"detail.png", dpi=288)
+    marks = ImageDraw.Draw(detail)
+    marks.rectangle((344, 164, 345, 185), fill=255)
+    marks.rectangle((425, 164, 425, 185), fill=0)
+    detail.save(OUT/"offcenter.png")

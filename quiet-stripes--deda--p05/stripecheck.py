@@ -88,12 +88,82 @@ def candidate_windows(dark):
                 continue
             stop = ends[j]
             pitch = (stop-start)/95
-            if pitch < 1.5:
+            if (stop-start+1)/95 < 1.5:
                 continue
             guards = [lengths[k][1] for k in (i,i+1,i+2,j-2,j-1,j)]
             if any(abs(n-pitch) > max(1, pitch*0.49) for n in guards):
                 continue
-            yield start, stop, lengths[i-1][1] if i else 0, lengths[j+1][1] if j+1<len(lengths) else 0
+            yield start, stop, ends[i:j], lengths[i-1][1] if i else 0, lengths[j+1][1] if j+1<len(lengths) else 0
+
+
+def fit_low_resolution(start, stop, inner_edges, dark):
+    """Invert pixel-center quantization of all edges on a straight 95X grid."""
+    edges = [start, *inner_edges, stop]
+    assignments = set()
+    results = {}
+    # Each end of the symbol is independently quantized within half a pixel.
+    # Nearby seeds recover the integer index of each transition. The following
+    # interval intersection then solves continuously, independent of seed spacing.
+    for left_shift in (-0.5, -0.25, 0, 0.25, 0.5):
+        for right_shift in (-0.5, -0.25, 0, 0.25, 0.5):
+            origin = start+left_shift
+            pitch = (stop+right_shift-origin)/95
+            assignments.add(tuple(round((e-origin)/pitch) for e in edges))
+    for indices in sorted(assignments):
+        if any(b <= a for a,b in zip(indices,indices[1:])):
+            continue
+        low, high = 1.5, (stop-start+1)/95
+        for j,(edge,index) in enumerate(zip(edges,indices)):
+            for i in range(j):
+                span, count = edge-edges[i], index-indices[i]
+                low = max(low, (span-1)/count)
+                high = min(high, (span+1)/count)
+            if low > high+1e-9:
+                break
+        if low > high+1e-9:
+            continue
+        pitch = (low+high)/2
+        origin_lo = max(e-0.5-k*pitch for e,k in zip(edges,indices))
+        origin_hi = min(e+0.5-k*pitch for e,k in zip(edges,indices))
+        origin = (origin_lo+origin_hi)/2
+        centers = [int(origin+(k+0.5)*pitch) for k in range(95)]
+        bits = "".join(str(dark[x]) for x in centers)
+        results[bits] = (centers, dict(origin_x=round(origin,6), pitch_px=round(pitch,6),
+                                      pitch_range=[round(low,6),round(high,6)]))
+    return results
+
+
+def inspect_interior(dark, start, stop, bits):
+    """Compare reliable pixel centers against the decoded lattice."""
+    unit = (stop-start)/95
+    if unit < 4:
+        return dict(status="undersampled", min_pitch_px=4)
+    # Exclude a one-pixel-radius band at actual expected ink/space transitions.
+    # Consecutive same-colour modules have no physical edge between them.
+    transitions = [start+i*unit for i in range(1,95) if bits[i] != bits[i-1]]
+    transitions = [start,*transitions,stop]
+    tested = [0]*95
+    anomalies = []
+    edge = 1
+    for x in range(start,stop):
+        center = x+0.5
+        while center > transitions[edge]:
+            edge += 1
+        if min(center-transitions[edge-1],transitions[edge]-center) <= 1:
+            continue
+        module = min(94, int((center-start)/unit))
+        tested[module] += 1
+        if dark[x] == int(bits[module]):
+            continue
+        kind = "extra_ink" if dark[x] else "missing_ink"
+        if anomalies and anomalies[-1]["span"][1]==x and anomalies[-1]["kind"]==kind:
+            anomalies[-1]["span"][1] = x+1
+            anomalies[-1]["module_range"][1] = module+1
+        else:
+            anomalies.append(dict(kind=kind, span=[x,x+1], module_range=[module,module+1]))
+    return dict(status="inspected", edge_exclusion_px=1, tested_by_module=tested,
+                tested_px=sum(tested), mismatch_px=sum(a["span"][1]-a["span"][0] for a in anomalies),
+                anomalies=anomalies)
 
 
 def scan(row, y):
@@ -104,29 +174,44 @@ def scan(row, y):
         return dict(result, issues=["low_contrast"])
     best = None
     valid = []
-    for start,stop,left,right in candidate_windows(dark):
+    uncertain = False
+    for start,stop,edges,left,right in candidate_windows(dark):
         unit = (stop-start)/95
-        centers = [int(start+(i+0.5)*unit) for i in range(95)]
-        bits = "".join(str(dark[k]) for k in centers)
+        fit = None
+        if unit < 2:
+            models = fit_low_resolution(start,stop,edges,dark)
+            if len(models) != 1:
+                uncertain = True
+                continue
+            bits, (centers, fit) = next(iter(models.items()))
+        else:
+            centers = [int(start+(i+0.5)*unit) for i in range(95)]
+            bits = "".join(str(dark[k]) for k in centers)
         parsed = interpret(bits)
         quality = sum(g["ok"] for g in parsed["groups"])
         if quality < 11:
             continue
         score = (not parsed["issues"],quality,parsed["parity"] in PARITIES,-len(parsed["guard_errors"]))
-        item = (score,start,stop,left,right,centers,parsed)
+        item = (score,start,stop,left,right,centers,parsed,fit)
         if not parsed["issues"]:
             valid.append((start,stop,parsed["candidate"]))
         if best is None or score > best[0]:
             best = item
     if best is None:
-        return dict(result, issues=["no_grid"])
+        return dict(result, issues=["resolution_uncertain" if uncertain else "no_grid"])
     if len(valid)>1:
         return dict(result, issues=["multiple_symbols"], symbols=valid)
-    _,start,stop,left,right,centers,parsed = best
+    _,start,stop,left,right,centers,parsed,fit = best
     unit = (stop-start)/95
     zones = {}
     result.update(parsed)
+    if fit:
+        result["grid_fit"] = fit
     result["decoded"] = None if parsed["issues"] else parsed["candidate"]
+    if result["decoded"]:
+        result["interior"] = inspect_interior(dark,start,stop,result["bits"])
+        if result["interior"].get("anomalies"):
+            result["issues"].append("interior_defect")
     for side,px,required,edge in (("left",left,11,start-left==0), ("right",right,7,stop+right==len(row))):
         zones[side] = dict(pixels=px, modules=round(px/unit,3), required=required,
                            deficit_px=max(0, math.ceil(required*(stop-start)/95)-px),
@@ -187,6 +272,9 @@ def summary(report):
                 message += f"  {side} needs {q[side]['deficit_px']}px"
         if row.get("different_modules"):
             message += f"  differing modules={row['different_modules']}"
+        for defect in row.get("interior",{}).get("anomalies",[]):
+            a,b = defect["span"]
+            message += f"  {defect['kind']} x=[{a},{b})"
         print(prefix+message)
 
 

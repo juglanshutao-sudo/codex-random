@@ -9,6 +9,20 @@
   "entry": "stripecheck.py",
   "run": "python stripecheck.py samples/proof.png",
   "demo": "python stripecheck.py samples/scuff.png --rows 42,87,99 --json report.json",
-  "verification": ["evidence/v0.json","evidence/v1-tests.txt","evidence/demo.txt","evidence/scuff.json","evidence/zbar.json"],
-  "status": "v1_ready_for_independent_review"
+  "verification": [
+    "evidence/v0.json",
+    "evidence/v1-tests.txt",
+    "evidence/demo.txt",
+    "evidence/scuff.json",
+    "evidence/zbar.json",
+    "evidence/v2-before.txt",
+    "evidence/v2-after.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v2-decoder.patch",
+    "evidence/v3-before.txt",
+    "evidence/v3-after.txt",
+    "evidence/v3-decoder.patch",
+    "evidence/v3-tests.txt"
+  ],
+  "status": "v3_ready_for_independent_recheck"
 }

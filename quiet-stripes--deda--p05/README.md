@@ -34,9 +34,27 @@ quiet 给出两侧从码身到最近墨迹或图像边缘的连续亮像素，re
 
 ## 范围与复现
 
-输入为单帧、暗条亮底、正向水平读的单个 EAN-13 主符号 PNG。透明像素按白纸合成。X 至少 1.5 px；强透视、弯曲、反向、旋转、渐变底和严重污损的容错能力有限。逐行对比度小于 24 个灰阶时返回 low_contrast。以固定阈值和模组中心抽样，不量化反射率、整条高度、实际毫米尺寸，不能给出 ISO/IEC 15416 评级。样稿来自数字导出，未采集打印机或零售扫描枪的实物测量。选一行也可核查，结果只对该行有效。
+输入为单帧、暗条亮底、正向水平读的单个 EAN-13 主符号 PNG。透明像素按白纸合成。X 至少 1.5 px；强透视、弯曲、反向、旋转、渐变底和严重污损的容错能力有限。逐行对比度小于 24 个灰阶时返回 low_contrast。逐行阈值以像素灰阶为单位，不量化反射率、整条高度、实际毫米尺寸，不能给出 ISO/IEC 15416 评级。样稿来自数字导出，未采集打印机或零售扫描枪的实物测量。选一行也可核查，结果只对该行有效。
 
 - [立项、需求和参照](docs/design.md)
 - [样图与依赖出处](docs/sources.md)
-- [V0 原始游程](evidence/v0.json)、[V1 运行记录](evidence/v1-tests.txt)、[实际 CLI 输出](evidence/demo.txt)及[同次 JSON](evidence/scuff.json)
+- [V0 原始游程](evidence/v0.json)、[V1 运行记录](evidence/v1-tests.txt)、[实际 CLI 输出](evidence/demo.txt)及[V1 同次 JSON](evidence/scuff.json)
 - [独立 ZBar 全图解码记录](evidence/zbar.json)。安装系统 libzbar 后执行 `python tools/oracle.py samples/*.png`。可选的自制样稿重建依赖 ReportLab 与 pdftoppm，执行 `python tools/make_proofs.py`。
+
+## 低分辨率网格（V2）
+
+当实测 X 小于 2 px 时，程序利用每一次暗亮跳变的位置，要求所有跳变均能落在同一连续网格的半像素量化区间内。只有产生唯一模组序列的可行解才进入号码核查。grid_fit 给出可行节距范围及选用的连续起点与节距。能找到护栏候选但无法可靠拟合窄格时，以 resolution_uncertain 提醒重新高分辨率导出；已有可靠网格时仍能单独报告真实校验错误。实测码身除以 95 仍作为留白的报告单位。
+
+独立评审的 80 张平移挑战覆盖 X=1.50、1.51、1.60、1.75，各 20 个相位。对同一生成器，V1 读对 60 张，V2 读对 80 张。[修复前](evidence/v2-before.txt)、[修复后](evidence/v2-after.txt)、[解码器差异](evidence/v2-decoder.patch)、[11 项回归](evidence/v2-tests.txt)。
+
+## 格内污损（V3）
+
+对于已经解出号码、X≥4 px 的扫描行，再逐像素检查模组内部。真实暗亮交界的两边各留 1 px 容差；同色相邻模组间没有墨色跳变，因此也检查其交界。interior.tested_by_module 记录每格核查的像素数；anomalies 给出每处额外墨点或缺墨的像素半开区间及模组半开区间。低分辨率行在这里记为 undersampled，格内检查不作结论。严重污损可能先破坏定位或使多个中心出错，因而只能得到 no_grid、段错误等诊断。未选高度、容差带内和未越过灰阶阈值的细节不计入此检查。
+
+```sh
+python stripecheck.py samples/offcenter.png --rows 150,174,200 --json offcenter-report.json
+```
+
+本例的三个中心序列和 ZBar 号码一致。中间行的模组 21 缺墨两像素，模组 32 多墨一像素，另两行正常；程序退出 1。样图由 288 dpi PDF 栅格化后添加已知尺寸的缺陷。此项检测补充了电子样稿在可读码时对可见缺陷的定位，未使用光学仪器所需的孔径或反射率校准。[V2 同图输出](evidence/v3-before.txt)、[V3 同图输出](evidence/v3-after.txt)、[解码器差异](evidence/v3-decoder.patch)、[14 项回归](evidence/v3-tests.txt)。
+
+阶段差异保留为统一补丁，可在临时目录复制 stripecheck.py，以 `patch -R stripecheck.py < v3-decoder.patch` 从 V3 重建 V2，再用同样方式逆用 v2-decoder.patch 重建 V1。[复现与余留问题](docs/iterations.md)。
