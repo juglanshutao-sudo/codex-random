@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "category": "C",
+  "core_mechanism": "用vCard 4 CLIENTPIDMAP把本地PID源号归一到URI，核对跨文件多值联系方式的属性身份、冲突和未映射源",
+  "purpose": "联系人同步维护者",
+  "main_user_action": "比较两个vCard快照中多值属性的稳定来源与修改",
+  "inputs_outputs": "两份vCard 4→带属性ID来源的属性差异与无法匹配诊断",
+  "project_path": "contact-lineage--ef739a--p09",
+  "claim_event_id": "20261202-ef739a/P09/1",
+  "claim_sequence": 489,
+  "title": "联系人属性溯源 · Contact Lineage",
+  "status": "已登记，研发中",
+  "version": "登记阶段",
+  "registration_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31"
+}

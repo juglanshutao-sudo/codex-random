@@ -1,0 +1,18 @@
+{
+  "id": "20261202-ef739a-P01",
+  "batch_id": "20261202-ef739a",
+  "slot": "P01",
+  "name": "Scar Front",
+  "project_path": "scar-front--ef739a--p01",
+  "category": "F",
+  "title": "Scar Front · 最长公共子序列的性能交叉点",
+  "purpose": "实测稀疏匹配和位并行最长公共子序列算法的成本交叉区间。",
+  "main_user_action": "比较字符串或两个行文件，复现固定匹配密度实验并读取逐次原始结果。",
+  "core_mechanism": "Hunt–Szymanski 匹配位置链和 Allison–Dix 位并行更新，对照逐单元动态规划与短串子序列枚举。",
+  "form": "Python CLI",
+  "keywords": ["LCS", "Hunt–Szymanski", "bit-parallel", "benchmark"],
+  "status": "independent-review-pending",
+  "version": "V1",
+  "entrypoint": "scar.py",
+  "evidence": ["PROTOCOL.md", "evidence/v0.txt", "evidence/v1/summary.json", "evidence/v1/trials.csv", "evidence/v1/pairs.csv", "evidence/v1/cases.jsonl.gz", "evidence/v1/environment.json"]
+}

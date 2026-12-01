@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-ef739a",
+  "project_id": "20261202-ef739a-P06",
+  "slot": "P06",
+  "name": "Inode Ledger",
+  "title": "Inode Ledger · 启动包硬链接清单",
+  "category": "C",
+  "owner": "/root/p06",
+  "project_path": "tar-members--ef739a--p06",
+  "purpose": "为启动包维护者还原未压缩 newc/CRC 中硬链接名的逻辑载荷和来源",
+  "main_user_action": "读取单个归档，查看或导出有分段及成员位置的清单",
+  "core_mechanism": "按 trailer 分段，以设备号/inode 重建文件组，按数据携带记录回填逻辑散列",
+  "form": "Python CLI",
+  "keywords": ["CPIO", "initramfs", "hard links", "Linux", "manifest"],
+  "status": "review_pending",
+  "version": "V1",
+  "entrypoint": "inode_ledger.py",
+  "run": "python3 inode_ledger.py evidence/libarchive-rescue.cpio",
+  "verification": "python3 -B -m unittest -v",
+  "evidence": ["RESEARCH.md", "evidence/v0.txt", "evidence/v1-tests.txt", "evidence/demo.json", "evidence/demo.txt"]
+}
