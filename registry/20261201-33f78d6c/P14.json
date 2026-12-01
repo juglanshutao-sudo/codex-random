@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33f78d6c",
+  "project_id": "20261201-33f78d6c-P14",
+  "slot": "P14",
+  "name": "shadow-quorum",
+  "category": "B",
+  "owner": "/root/p14",
+  "claim_event_id": "9e3e14559a054c6f89c780a091055820",
+  "transaction_id": "463aa440b3794bc09b5e85ef20e6830f",
+  "attempt_id": "463aa440b3794bc09b5e85ef20e6830f",
+  "claim_sequence": 46,
+  "based_on_coordination_commit": "8331c9eb6ad897e5fda7b5e6e2193fca00eeb319",
+  "purpose": "双人或单人与电脑在小棋盘争夺多数区域",
+  "main_user_action": "双人或单人与电脑在小棋盘争夺多数区域",
+  "core_mechanism": "轮流安放会沿视线投票的棋子、阻隔已占格，结算连通区",
+  "inputs_outputs": "落子→可审计区域计分、复盘与胜负",
+  "distinct_from_related_projects": [
+    "已与批次 c345d13252 和 b50fa832 的 32 条登记逐一比较。2026-12-01 main 历史索引中未见同一操作和机制。轮流安放会沿视线投票的棋子、阻隔已占格，结算连通区；批内其他槽位采用不同的输入、状态转移和输出。"
+  ],
+  "project_path": "shadow-quorum--33f78d6c--p14",
+  "work_branch": "lab/20261201-33f78d6c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:04:24.483956+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按真实并发分波派单与核心验证"
+}

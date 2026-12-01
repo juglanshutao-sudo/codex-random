@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33f78d6c",
+  "project_id": "20261201-33f78d6c-P16",
+  "slot": "P16",
+  "name": "quill-sort",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "8a5998cfb97748efa8fc0e188f64a4aa",
+  "transaction_id": "463aa440b3794bc09b5e85ef20e6830f",
+  "attempt_id": "463aa440b3794bc09b5e85ef20e6830f",
+  "claim_sequence": 48,
+  "based_on_coordination_commit": "8331c9eb6ad897e5fda7b5e6e2193fca00eeb319",
+  "purpose": "数据库作者观察稳定外部排序的磁盘成本",
+  "main_user_action": "数据库作者观察稳定外部排序的磁盘成本",
+  "core_mechanism": "限内存生成游程并按多路归并计量 I/O",
+  "inputs_outputs": "带重复键的记录流→稳定序列与成本",
+  "distinct_from_related_projects": [
+    "最初候选与先到批次重复，已重新选定 quill-sort。已与批次 c345d13252 和 b50fa832 的 32 条登记逐一比较。2026-12-01 main 历史索引中未见同一操作和机制。限内存生成游程并按多路归并计量 I/O；批内其他槽位采用不同的输入、状态转移和输出。"
+  ],
+  "project_path": "quill-sort--33f78d6c--p16",
+  "work_branch": "lab/20261201-33f78d6c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:04:24.484396+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按真实并发分波派单与核心验证"
+}

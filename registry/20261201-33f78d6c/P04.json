@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33f78d6c",
+  "project_id": "20261201-33f78d6c-P04",
+  "slot": "P04",
+  "name": "strata-draw",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "b2bc81898c674391b1893a071163c43a",
+  "transaction_id": "463aa440b3794bc09b5e85ef20e6830f",
+  "attempt_id": "463aa440b3794bc09b5e85ef20e6830f",
+  "claim_sequence": 36,
+  "based_on_coordination_commit": "8331c9eb6ad897e5fda7b5e6e2193fca00eeb319",
+  "purpose": "抽样设计者比较同预算的均值估计",
+  "main_user_action": "抽样设计者比较同预算的均值估计",
+  "core_mechanism": "从已知有限总体分层抽取并计入先导样本成本",
+  "inputs_outputs": "总体与预算→分配、偏差与误差分布",
+  "distinct_from_related_projects": [
+    "已与批次 c345d13252 和 b50fa832 的 32 条登记逐一比较。2026-12-01 main 历史索引中未见同一操作和机制。从已知有限总体分层抽取并计入先导样本成本；批内其他槽位采用不同的输入、状态转移和输出。"
+  ],
+  "project_path": "strata-draw--33f78d6c--p04",
+  "work_branch": "lab/20261201-33f78d6c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:04:24.481511+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按真实并发分波派单与核心验证"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-33f78d6c",
+  "project_id": "20261201-33f78d6c-P15",
+  "slot": "P15",
+  "name": "vowel-glass",
+  "category": "A",
+  "owner": "/root/p15",
+  "claim_event_id": "e3d567fec47343a4b50bc183b442418e",
+  "transaction_id": "463aa440b3794bc09b5e85ef20e6830f",
+  "attempt_id": "463aa440b3794bc09b5e85ef20e6830f",
+  "claim_sequence": 47,
+  "based_on_coordination_commit": "8331c9eb6ad897e5fda7b5e6e2193fca00eeb319",
+  "purpose": "声音创作者用渐变元音路径编写可复现的声音小品",
+  "main_user_action": "声音创作者用渐变元音路径编写可复现的声音小品",
+  "core_mechanism": "按时间插值声门激励与多级共振峰参数编译离线声谱",
+  "inputs_outputs": "时序配方与种子→WAV 和参数轨迹",
+  "distinct_from_related_projects": [
+    "已与批次 c345d13252 和 b50fa832 的 32 条登记逐一比较。2026-12-01 main 历史索引中未见同一操作和机制。按时间插值声门激励与多级共振峰参数编译离线声谱；批内其他槽位采用不同的输入、状态转移和输出。"
+  ],
+  "project_path": "vowel-glass--33f78d6c--p15",
+  "work_branch": "lab/20261201-33f78d6c",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:04:24.484209+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "按真实并发分波派单与核心验证"
+}
