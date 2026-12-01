@@ -448,6 +448,21 @@
     "path": "divide-atlas"
   },
   {
+    "title": "Drill Register",
+    "summary": "绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查",
+    "category": "C",
+    "status": "已完成",
+    "source": "drill-register--7e32a9--p06/project.json",
+    "source_sha256": "c85b91b3ee14e449a0720e1e5a7c88f2e61c9905b844f72c7429e499c454f1e6",
+    "project_id": "20261202-7e32a9-P06",
+    "version": "V3",
+    "review": "review.md",
+    "demo": "evidence/sample.svg",
+    "run": "python drill_register.py --pth examples/alignment-PTH.drl --npth examples/alignment-NPTH.drl --out my-check",
+    "batch_id": "20261202-7e32a9",
+    "path": "drill-register--7e32a9--p06"
+  },
+  {
     "title": "落音 · Drop Score",
     "summary": "移动一根音条，小球下一次撞到哪里，整段乐句就跟着变。《落音》是一件可在浏览器里演奏的重力乐器。默认的《折返阶梯》有五根音条，第三根会被敲响两次。",
     "category": "历史",

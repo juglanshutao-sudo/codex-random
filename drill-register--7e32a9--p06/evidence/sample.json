@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "units": "mm",
+  "minimum_clearance_mm": 0.0,
+  "sources": {
+    "PTH": {
+      "input_units": "mm",
+      "role_verified": true
+    },
+    "NPTH": {
+      "input_units": "mm",
+      "role_verified": true
+    }
+  },
+  "counts": {
+    "PTH": {
+      "hole": 1,
+      "slot": 1
+    },
+    "NPTH": {
+      "hole": 1,
+      "slot": 1
+    }
+  },
+  "tools": {
+    "PTH": [
+      {
+        "number": 1,
+        "diameter_mm": 0.8,
+        "hole": 0,
+        "slot": 1
+      },
+      {
+        "number": 2,
+        "diameter_mm": 1.0,
+        "hole": 1,
+        "slot": 0
+      }
+    ],
+    "NPTH": [
+      {
+        "number": 1,
+        "diameter_mm": 1.2,
+        "hole": 0,
+        "slot": 1
+      },
+      {
+        "number": 2,
+        "diameter_mm": 2.5,
+        "hole": 1,
+        "slot": 0
+      }
+    ]
+  },
+  "bounds_mm": [
+    19.5,
+    -39.6,
+    30.25,
+    -29.5
+  ],
+  "features": [
+    {
+      "id": "PTH:17",
+      "role": "PTH",
+      "tool": 2,
+      "source_line": 17,
+      "kind": "hole",
+      "diameter_mm": 1.0,
+      "start_mm": [
+        20.0,
+        -30.0
+      ],
+      "end_mm": [
+        20.0,
+        -30.0
+      ]
+    },
+    {
+      "id": "PTH:19",
+      "role": "PTH",
+      "tool": 1,
+      "source_line": 19,
+      "kind": "slot",
+      "diameter_mm": 0.8,
+      "start_mm": [
+        24.0,
+        -32.6
+      ],
+      "end_mm": [
+        24.0,
+        -31.4
+      ]
+    },
+    {
+      "id": "NPTH:17",
+      "role": "NPTH",
+      "tool": 2,
+      "source_line": 17,
+      "kind": "hole",
+      "diameter_mm": 2.5,
+      "start_mm": [
+        29.0,
+        -34.0
+      ],
+      "end_mm": [
+        29.0,
+        -34.0
+      ]
+    },
+    {
+      "id": "NPTH:19",
+      "role": "NPTH",
+      "tool": 1,
+      "source_line": 19,
+      "kind": "slot",
+      "diameter_mm": 1.2,
+      "start_mm": [
+        22.1,
+        -39.0
+      ],
+      "end_mm": [
+        23.9,
+        -39.0
+      ]
+    }
+  ],
+  "findings": []
+}
