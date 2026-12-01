@@ -16,6 +16,10 @@ SEEDS = (71, 149, 367, 809)
 TRIALS = 2500
 
 
+def effective_seed(profile_index, order_index, base_seed):
+    return 100000 * profile_index + 10000 * order_index + base_seed
+
+
 def sample(counts, weights, rng):
     pool = list(counts)
     ranks = []
@@ -56,7 +60,7 @@ def run():
                         primary[profile, order][policy] = p
             totals = Counter()
             for seed in SEEDS:
-                rng = random.Random(100000 * pi + 10000 * oi + seed)
+                rng = random.Random(effective_seed(pi, oi, seed))
                 masks = []
                 for _ in range(TRIALS):
                     stream = sample(counts, weights, rng)
