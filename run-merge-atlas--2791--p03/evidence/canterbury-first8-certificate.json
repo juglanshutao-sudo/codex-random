@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "weights": [
+    152089,
+    125179,
+    24603,
+    11150,
+    3721,
+    1029744,
+    426754,
+    481861
+  ],
+  "fanin": 4,
+  "exact_limit": 8,
+  "input_bytes": 2255101,
+  "sequential": {
+    "written": 4510202,
+    "depth": 2,
+    "operations": 3,
+    "steps": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "write_amplification": 2.0
+  },
+  "shortest": {
+    "written": 2586714,
+    "depth": 3,
+    "operations": 3,
+    "steps": [
+      [
+        4,
+        3
+      ],
+      [
+        8,
+        2,
+        1,
+        0
+      ],
+      [
+        9,
+        6,
+        7,
+        5
+      ]
+    ],
+    "write_amplification": 1.1470501764665972
+  },
+  "frontier": [
+    {
+      "budget": 0,
+      "minimum_written": null,
+      "steps": []
+    },
+    {
+      "budget": 1,
+      "minimum_written": null,
+      "steps": []
+    },
+    {
+      "budget": 2,
+      "minimum_written": 2998597,
+      "steps": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          8,
+          9,
+          5,
+          7
+        ]
+      ]
+    },
+    {
+      "budget": 3,
+      "minimum_written": 2586714,
+      "steps": [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          8
+        ],
+        [
+          9,
+          5,
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "budget": 4,
+      "minimum_written": 2586714,
+      "steps": [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          8
+        ],
+        [
+          9,
+          5,
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "budget": 5,
+      "minimum_written": 2586714,
+      "steps": [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          8
+        ],
+        [
+          9,
+          5,
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "budget": 6,
+      "minimum_written": 2586714,
+      "steps": [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          8
+        ],
+        [
+          9,
+          5,
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "budget": 7,
+      "minimum_written": 2586714,
+      "steps": [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          8
+        ],
+        [
+          9,
+          5,
+          6,
+          7
+        ]
+      ]
+    }
+  ],
+  "pareto": [
+    [
+      2,
+      2998597
+    ],
+    [
+      3,
+      2586714
+    ]
+  ]
+}
