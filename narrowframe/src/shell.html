@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>窄幅 Narrowframe · 内容感知图像缩窄工具</title>
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 2.2-2.8 2.3-2.8 4m0 2.5v.1"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><rect x="7" y="7" width="10" height="10" rx=".5"/></symbol>
+    <symbol id="i-path" viewBox="0 0 24 24"><path d="M5 3 4 8l2 4-2 5v4m8-18-2 5 2 4-1 5v4m8-18-2 5 2 4-2 5v4"/></symbol>
+    <symbol id="i-result" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="m5 17 5-5 3 3 2-2 4 4"/><circle cx="15" cy="9" r="1"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v16h16M2 6h16v16"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="m12 14-2-2 8-9a1.7 1.7 0 0 1 2.4 2.4zM10 13c-3-1-5 1-5.2 3.9C4.7 18 4 19 3 20c3 .6 6.5.1 8-2.2 1.1-1.7.6-3.5-1-4.8Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="page">
+    <header class="masthead">
+      <div class="identity">
+        <div class="wordmark">
+          <h1>窄幅</h1>
+          <span class="latin" lang="en">Narrowframe</span>
+        </div>
+        <p>内容感知图像缩窄工具</p>
+      </div>
+      <div class="header-actions">
+        <button class="help-action" id="help" type="button" aria-label="使用说明"><svg class="icon"><use href="#i-help"/></svg><span>使用说明</span></button>
+        <button class="export-action" id="export" type="button"><svg class="icon"><use href="#i-export"/></svg><span>导出 PNG</span></button>
+      </div>
+    </header>
+
+    <main class="bench" aria-label="照片编辑工作台">
+      <section class="viewer" aria-label="图像预览">
+        <div class="viewer-header">
+          <div class="photo-name"><svg class="icon"><use href="#i-frame"/></svg><h2 id="source-caption">图像预览</h2></div>
+          <div class="photo-tools">
+            <div class="dimension"><span>输出</span><output id="pixel-size" aria-label="输出尺寸">—</output></div>
+            <button id="import-mobile" type="button" aria-label="导入照片"><svg class="icon"><use href="#i-plus"/></svg>导入</button>
+          </div>
+        </div>
+        <div id="stage">
+          <div class="ruler" aria-hidden="true"></div>
+          <div class="canvas-space">
+            <canvas id="surface" width="720" height="480" aria-label="图像预览及保护区绘制画布">请使用支持 Canvas 的浏览器查看照片。</canvas>
+          </div>
+          <i class="corner top-left" aria-hidden="true"></i><i class="corner top-right" aria-hidden="true"></i>
+          <i class="corner bottom-left" aria-hidden="true"></i><i class="corner bottom-right" aria-hidden="true"></i>
+        </div>
+        <div class="viewer-footer">
+          <div class="view-detail">
+            <svg class="seam-key" viewBox="0 0 32 14" width="32" height="14" aria-hidden="true">
+              <rect width="15" height="14" rx="1" fill="#383a34"/>
+              <path d="m8 0-1 3 2 2-2 3 1 2-2 4" fill="none" stroke="#ffde93" stroke-width="1.5"/>
+              <rect x="17" width="15" height="14" rx="1" fill="#383a34"/>
+              <path d="M20 0h8l-2 3 2 3-1 3 2 5h-8l1-4-2-3 2-3Z" fill="#917556"/>
+            </svg>
+            <p id="view-note">亮金线为抽样切缝，浅褐色为其余待移除像素。</p>
+          </div>
+          <div class="live-status"><span id="status" role="status">就绪</span></div>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="图像重构设置">
+        <section class="module views">
+          <h2 id="views-label">查看方式</h2>
+          <div class="view-switch" role="group" aria-labelledby="views-label">
+            <button type="button" data-view="paths" aria-pressed="true"><svg class="icon"><use href="#i-path"/></svg><span>切缝图</span></button>
+            <button type="button" data-view="result" aria-pressed="false"><svg class="icon"><use href="#i-result"/></svg><span>重构结果</span></button>
+            <button type="button" data-view="crop" aria-pressed="false"><svg class="icon"><use href="#i-crop"/></svg><span>中心裁切</span></button>
+          </div>
+        </section>
+
+        <section class="module width-module">
+          <h2><label for="width">目标宽度</label></h2>
+          <output id="width-value" for="width">78%</output>
+          <input type="range" id="width" min="55" max="100" value="78" step="1">
+          <div class="range-ends" aria-hidden="true"><span>55%</span><span>100%</span></div>
+          <div class="cut-readout"><span>移除切缝</span><output id="cuts" aria-label="移除切缝数量">—</output></div>
+        </section>
+
+        <section class="module brush-module">
+          <h2>主体保护</h2>
+          <p class="hint">用画笔标记要保留的区域，让切缝尽量绕开主体。</p>
+          <button class="brush-action" id="brush" type="button" aria-pressed="false" aria-controls="brush-options"><svg class="icon"><use href="#i-brush"/></svg><span>涂抹保护区</span></button>
+          <div id="brush-options" hidden>
+            <label for="brush-size">笔刷大小</label>
+            <input type="range" id="brush-size" min="8" max="42" value="20">
+            <div class="edit-actions"><button id="undo" type="button">撤销上一笔</button><button id="clear" type="button">清空保护区</button></div>
+          </div>
+          <p id="brush-info" aria-live="polite"></p>
+        </section>
+      </aside>
+
+      <section class="library-panel" aria-labelledby="library-title">
+        <div class="library-heading"><h2 id="library-title">照片库</h2><span aria-hidden="true"></span></div>
+        <div class="library-row">
+          <div id="library" aria-label="选择照片"></div>
+          <div class="import-wrap">
+            <input class="visually-hidden" type="file" id="file" accept="image/png,image/jpeg,image/webp">
+            <label class="import-action" for="file"><span class="import-icon"><svg class="icon"><use href="#i-plus"/></svg></span><span>导入照片</span></label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-header"><h2 id="guide-title">使用说明</h2><button id="close-help" aria-label="关闭说明" type="button"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <ol>
+      <li><strong>选择照片</strong><p>从照片库选一张，或从本机导入 32 MiB 以内的 PNG、JPEG、WebP 图片。编辑器按原比例将图片缩小至 640 × 480 像素以内作为工作图，透明部分以白色填充。</p></li>
+      <li><strong>调整目标宽度</strong><p>宽度百分比以工作图为基准。向左拖动滑块，算法会逐条移除从上到下的低能量像素路径，保留图像高度。</p></li>
+      <li><strong>比较画面</strong><p>切缝图展示部分移除路径。切换到重构结果或中心裁切，可以比较两种方式对构图的影响。</p></li>
+      <li><strong>保护主体</strong><p>点击「涂抹保护区」，在照片上标记要保留的区域。再次点击该按钮即可结束涂抹。使用键盘时，先将焦点移到画布，按方向键移动笔刷，按住 Shift 每次移动 10 像素，按空格落笔。</p></li>
+      <li><strong>导出 PNG</strong><p>在任一视图点击「导出 PNG」，即可保存当前目标宽度的重构结果。</p></li>
+    </ol>
+  </dialog>
+
+  <script>{{CORE}}</script>
+  <script>{{ASSETS}}</script>
+  <script id="worker-source" type="text/plain">{{WORKER}}</script>
+  <script>{{APP}}</script>
+</body>
+</html>
