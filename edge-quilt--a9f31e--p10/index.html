@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#203b31"><title>Edge Quilt · Map workshop</title>
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="art.js"></script><script defer src="studio.js"></script></head>
+<body>
+<header class="mast"><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M1 1h34v34H1z" fill="#eadbbb"/><path d="M0 24c12 0 6-15 18-15s8 13 18 13" fill="none" stroke="#365c4a" stroke-width="8"/><path d="M0 24c12 0 6-15 18-15s8 13 18 13" fill="none" stroke="#9ab7a5" stroke-width="3"/><path d="M4 5h7m-7 3h4m18 22h6" fill="none" stroke="#8c7853"/></svg><span>Edge Quilt</span></div><span class="brand-tag">Wang tile workshop</span>
+<nav aria-label="Project files"><button id="open" data-icon="open">Open</button><button id="save" data-icon="save">Save project</button><button id="export" class="light" data-icon="download">Export SVG</button></nav><input type="file" accept=".json,application/json" id="file" hidden></header>
+<main>
+<section class="atlas" aria-labelledby="title">
+<div class="heading"><div><div class="kicker"><i></i> MAP WORKSPACE</div><h1 id="title">Fenland study</h1></div><button id="settings" data-icon="settings" title="Edit map title and dimensions">Map settings</button></div>
+<div class="canvas-panel">
+<div class="toolbar"><div class="seg" aria-label="Map tool"><button id="place" aria-pressed="true" data-icon="pin">Pin tile</button><button id="lift" aria-pressed="false" data-icon="lift">Lift pin</button></div><div class="viewtools"><button id="grid" aria-pressed="false" data-icon="grid">Grid</button><button id="zoom" data-icon="zoom" aria-label="Zoom map">1×</button></div></div>
+<div id="scroll"><div id="mount"><div id="rulerX" class="ruler"></div><div id="rulerY" class="ruler"></div><div id="paper"><div id="drawing"></div><div id="cells" role="group" aria-label="Map cells"></div></div></div></div>
+<div class="chartfoot"><div class="legend"><span><i class="water"></i>Water</span><span><i class="meadow"></i>Meadow</span><span><i class="track"></i>Track</span></div><span id="size"></span></div></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<div class="generation"><label for="seed">Generation seed</label><div class="seedrow"><input id="seed" maxlength="64" required spellcheck="false"><button id="shuffle" data-icon="shuffle" title="Generate with a new seed" aria-label="Generate with a new seed"></button><button id="generate" class="primary" data-icon="regenerate">Solve map</button></div></div>
+</section>
+<aside class="library" aria-labelledby="library-title"><div class="libhead"><div class="kicker"><i></i> SPECIMEN CABINET</div><div><h2 id="library-title">Tile library</h2><span id="tilecount"></span></div></div>
+<div id="tiles" aria-label="Choose a tile"></div>
+<div class="library-actions"><button id="add" data-icon="plus">New tile</button><button id="edit" data-icon="edit">Edit selected</button></div>
+<div class="inspector"><div class="kicker">SELECTED TILE</div><h3 id="selname"></h3><div id="edges"></div></div>
+<p class="hint" id="hint"></p>
+</aside></main>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="tileDialog"><form id="tileform"><div class="dialoghead"><h2 id="tileheading">Edit tile</h2><button type="button" class="dismiss" aria-label="Close" data-icon="close"></button></div>
+<div id="tile-preview"></div><label>Tile name<input id="tile-name" required maxlength="40"></label><label>Illustration<select id="motif"><option value="reed">Reed bed</option><option value="grove">Tree grove</option><option value="croft">Croft buildings</option><option value="field">Ploughed field</option></select></label><fieldset><legend>Edge assignments</legend><div id="edits"></div></fieldset>
+<div class="dialogfoot"><button type="button" id="delete-tile" class="danger">Delete tile</button><button type="submit" class="primary">Apply tile</button></div></form></dialog>
+<dialog id="settingsDialog"><form id="settingsform"><div class="dialoghead"><h2>Map settings</h2><button type="button" class="dismiss" aria-label="Close" data-icon="close"></button></div><label>Map title<input required maxlength="64" id="map-name"></label><div class="dimensions"><label>Columns<input type="number" min="2" max="18" required id="width"></label><label>Rows<input type="number" min="2" max="18" required id="height"></label></div><p>Resizing keeps pins inside the new map boundary.</p><button class="primary" type="submit">Apply settings</button></form></dialog>
+<noscript>This workshop requires JavaScript.</noscript></body></html>

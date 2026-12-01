@@ -1,0 +1,156 @@
+{
+  "format": "edge-quilt",
+  "version": 1,
+  "title": "Upper Bracken",
+  "width": 7,
+  "height": 5,
+  "seed": "proof-427",
+  "tiles": [
+    {
+      "id": "t1",
+      "name": "Reed bed",
+      "edges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "motif": "reed"
+    },
+    {
+      "id": "t2",
+      "name": "Alder grove",
+      "edges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "motif": "grove"
+    },
+    {
+      "id": "t3",
+      "name": "Field station",
+      "edges": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "motif": "croft"
+    },
+    {
+      "id": "t4",
+      "name": "East bend",
+      "edges": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "motif": "grove"
+    },
+    {
+      "id": "t5",
+      "name": "South bend",
+      "edges": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "motif": "field"
+    },
+    {
+      "id": "t6",
+      "name": "West bend",
+      "edges": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "motif": "reed"
+    },
+    {
+      "id": "t7",
+      "name": "North bend",
+      "edges": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "motif": "croft"
+    },
+    {
+      "id": "t8",
+      "name": "Crosscurrent",
+      "edges": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "motif": "field"
+    },
+    {
+      "id": "t9",
+      "name": "Long reach",
+      "edges": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "motif": "reed"
+    },
+    {
+      "id": "t10",
+      "name": "Forked rill",
+      "edges": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "motif": "grove"
+    },
+    {
+      "id": "t11",
+      "name": "Cart track",
+      "edges": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "motif": "field"
+    },
+    {
+      "id": "t12",
+      "name": "Footbridge",
+      "edges": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "motif": "croft"
+    },
+    {
+      "id": "t13",
+      "name": "Ferry crossing",
+      "edges": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "motif": "field"
+    }
+  ],
+  "pins": {
+    "0": "t4"
+  }
+}
