@@ -1,0 +1,9 @@
+{
+ "project_id":"20261201-d389ba24-P11","batch_id":"20261201-d389ba24","slot":"P11",
+ "name":"钟声伴行","category":"D","project_path":"bell-orbit--d389ba24--p11","owner":"/root/p11",
+ "purpose":"为极简乐曲生成可追溯的规则伴音","main_user_action":"编辑动机、变换和和声位置，再导出作品",
+ "core_mechanism":"严格相对位置取三和弦音与段落倒影、逆行","technology":"Python 标准库 CLI，SMF1 MIDI",
+ "keywords":["tintinnabuli","MIDI","算法作曲"],"version":"V1","status":"in_review",
+ "evidence":["evidence/tests.txt","demo/after-the-threshold.mp4","demo/threshold/events.csv"],
+ "run":"python bell.py examples/threshold.json my-first-cut"
+}
