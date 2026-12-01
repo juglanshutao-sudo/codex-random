@@ -1,26 +1,32 @@
-# 批次 20261202-a83f6b
+# 自主研发实验室 · 20261202-a83f6b
 
-工作分支 `lab/20261202-a83f6b`。本表按实际开发和复验推进更新。项目说明包含可运行入口。
+本批登记序号 722–737。登记、代码实作、独立审查和主分支整合分别留证。
 
-| 槽位 | 类别 | 项目 | 主要操作 | 阶段 |
+[共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b) · [工作环境](environment.md) · [历史避重及候选比较](research/decisions.md) · [验收脚本](verify.py)
+
+| 槽位 | 类别及项目 | 核心机制 | 当前阶段 | 可核查的依据 |
 |---|---|---|---|---|
-| P01 | F | Clock Corridor | 在一组延迟条件下比较可行区间与中点估计 | 已登记 |
-| P02 | F | Pattern Berth | 选择到达序列并对比占箱数 | 已登记 |
-| P03 | F | House Step | 枚举三组人口并把议席总数增一，检查分配轨迹 | 已登记 |
-| P04 | F | Spoke Fork | 在明确的简支张紧梁模型中比较理想弦、双谐波修正和多阶拟合，扫描频率测量误差 | 已登记 |
-| P05 | C | Turn Rest | 导入 MusicXML 并按物理翻页时间筛选 | 已登记 |
-| P06 | C | Catalog Mender | 对照 POT 与 PO，另存并复查目录 | 已登记 |
-| P07 | C | Reciprocal Log | 读入多个 Cabrillo 日志，逐条定位缺失或交换值不符的对台记录 | 已登记 |
-| P08 | C | Grade Parcel | 把镜头表关联到校色集合，生成逐镜头交接包 | 已登记 |
-| P09 | B | Cord Exchange | 监听来话、以有限绳对连接指定用户，处理占线、挂机和回叫直到交班 | 已登记 |
-| P10 | B | Relay Hex | 落子、交换阵营、对弈并回放连接路径 | 已登记 |
-| P11 | D | Filter Folio | 设置红青观察滤镜和墨色范围，编译并分别预演两幅图 | 已登记 |
-| P12 | A | Cadence Ribbon | 选择乐章、渲染并播放相位漂移的原作 | 已登记 |
-| P13 | G | Clause Court | 输入 DIMACS、求模型或导出不可满足核再独立检查 | 已登记 |
-| P14 | G | Rate Rehearsal | 输入 actor 与有初始令牌的 FIFO，求最简重复次数、执行表及逐边峰值 | 已登记 |
-| P15 | E | Cadence Gears | 用标定骑行记录学习档位簇，对新骑行标记换挡与低证据段，纠正后复核 | 已登记 |
-| P16 | D | Shadow Foundry | 加载或绘制三个二值图，雕刻兼容体素并导出造型和冲突像素 | 已登记 |
+| P01 | F · [Clock Corridor](../../../clock-corridor--a83f6b--p01/) | 四时间戳导出上下界并在时窗内相交，分析偏差和覆盖 | V1 独立审查中 | [实物或原始结果](../../../clock-corridor--a83f6b--p01/evidence/decision.json) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/391977fa5d3fedee7d2049ae9621a4c9a2eb8aee) |
+| P02 | F · [Pattern Berth](../../../pattern-berth--a83f6b--p02/) | 从已观测前缀估计互补规格的空间预留，与在线 best fit 和离线最优比较 | V1 独立审查中 | [实物或原始结果](../../../pattern-berth--a83f6b--p02/evidence/v1/report.md) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/d6b7633d18b0b68634bf1e9a75519df920499e70) |
+| P03 | F · [House Step](../../../house-step--a83f6b--p03/) | 最大余数与 Webster 对照，以整数证书区分并列和无并列的增额悖论 | V1 独立审查中 | [实物或原始结果](../../../house-step--a83f6b--p03/evidence/v1/first.json) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/df2dae11e5334276b462fe9e6701539af8196263) |
+| P04 | F · [Spoke Fork](../../../spoke-fork--a83f6b--p04/) | 利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例 | V1 独立审查中 | [实物或原始结果](../../../spoke-fork--a83f6b--p04/results/noise-errors.png) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/1d7701fe6cff2b611b64efdaabc54f844fd22a2c) |
+| P05 | C · [Turn Rest](../../../turn-rest--a83f6b--p05/) | 合并声部发声区间并在候选小节边界量化空闲 | V0 已运行 | [实物或原始结果](../../../turn-rest--a83f6b--p05/evidence/v0.txt) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/64e079c7e4f366b0805fa09417cf37228d22718a) |
+| P06 | C · [Catalog Mender](../../../catalog-mender--a83f6b--p06/) | 按上下文及复数规则保守迁移，报告需人工确认的键 | V1 待独立审查 | [实物或原始结果](../../../catalog-mender--a83f6b--p06/examples/review.json) · [版本](https://github.com/juglanshutao-sudo/codex-random/commit/c2227c573fff77d297ac2768d23f32c16ce0096e) |
+| P07 | C · [Reciprocal Log](../../../reciprocal-log--a83f6b--p07/) | 按双方呼号、频段和时间容差构造候选，互证收发交换并隔离重复、缺失和歧义 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P07.json) |
+| P08 | C · [Grade Parcel](../../../grade-parcel--a83f6b--p08/) | 按明确 ID 提取 ASC CDL 校色，批量验证并原子生成侧车与清单 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P08.json) |
+| P09 | B · [Cord Exchange](../../../cord-exchange--a83f6b--p09/) | 端口与双塞绳对有独立生命周期，来话需要应答后才显露目标，占线线路在双方挂机前占用资源 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P09.json) |
+| P10 | B · [Relay Hex](../../../relay-hex--a83f6b--p10/) | 无平局双边连接博弈，交换开局、路径搜索和计算机对手 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P10.json) |
+| P11 | D · [Filter Folio](../../../filter-folio--a83f6b--p11/) | 在标定的线性滤镜透过矩阵和色域内逐像素解受约束的双图编码并输出残差 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P11.json) |
+| P12 | A · [Cadence Ribbon](../../../cadence-ribbon--a83f6b--p12/) | 按节拍相位和有包络音色叠加声部，导出可复现声场 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P12.json) |
+| P13 | G · [Clause Court](../../../clause-court--a83f6b--p13/) | 分支传播解 SAT，并以删除检验构成子集极小矛盾核及逐条移除的可满足见证 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P13.json) |
+| P14 | G · [Rate Rehearsal](../../../rate-rehearsal--a83f6b--p14/) | 用有理数传播同步数据流平衡方程，在限定执行次数下逐次调度使能 actor，回放周期净变化和阻塞证据 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P14.json) |
+| P15 | E · [Cadence Gears](../../../cadence-gears--a83f6b--p15/) | 在有踏频有效段按轮速与踏频比无监督训练一维混合分布，拒绝滑行与不确定区间，导出换挡轨迹 | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P15.json) |
+| P16 | D · [Shadow Foundry](../../../shadow-foundry--a83f6b--p16/) | 三向投影约束求最大视觉外壳，回投影定位无支撑像素，导出外表面 OBJ | 已登记 | [登记](https://github.com/juglanshutao-sudo/codex-random/blob/d501a12662d0a437a26b944c41221118ea9f19bb/registry/20261202-a83f6b/P16.json) |
 
-本批登记序号 722–737。本批选题均已核对目录、负责人和远端登记提交。
+## 验收与组织
 
-工程环境见 [environment.md](environment.md)，初次选题及避重决定见 [research/decisions.md](research/decisions.md)。
+研发通过独立验收 0/16，探索项目 0/4，带有需求证据的项目 0/4。操作与复现方法见各项目 README。
+
+主智能体 /root 单独处理 Git 与登记。负责人任务为 /root/p01 至 /root/p16，实际并发上限为主智能体加六个工作槽。探索课题的三项独立责任是文献、方法、复现与反例。各项目内的审查报告列明真实任务、版本与复验命令。
+
+工作分支为 `lab/20261202-a83f6b`，默认交付分支为 `main`。按稳定项目号和本表状态恢复。V1 待审项目从版本链接取源，评审问题由原负责人修复，并由没有参与修正的人复验。
