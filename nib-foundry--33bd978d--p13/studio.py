@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from foundry import artwork, fmt, path_data, proof, silhouette
+from foundry import artwork, path_data, proof, silhouette
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {"/": ("web/index.html", "text/html"),
