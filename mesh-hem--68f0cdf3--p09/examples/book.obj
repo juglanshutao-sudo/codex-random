@@ -1,0 +1,12 @@
+# Three folded panels accidentally share the same crease.
+o folded_proof
+v 0 0 0
+v 0 0 1
+v 1 0 0
+v 0 1 0
+v -1 0 0
+g north east
+f 1 2 3
+f 2 1 4
+g third_leaf
+f -5 -4 -1
