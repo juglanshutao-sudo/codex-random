@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-18dc73",
+  "project_id": "20261202-18dc73-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "slug": "trace-residency",
+  "title": "四态占时簿",
+  "category": "C",
+  "purpose": "帮助数字仿真工程师定位争用、悬空及暂停转储时段",
+  "main_user_action": "指定 VCD 层级与半开整数窗，核对逐位驻留与源行",
+  "core_mechanism": "按标识码合并别名和同刻改写，继承窗前状态，逐位累计四态与未观测时长，用原文件行号解释区段。",
+  "run": "python3 residency.py samples/turnaround.vcd --signal top.link",
+  "demo": "evidence/turnaround-spans.csv",
+  "project_path": "trace-residency--18dc73--p16",
+  "version": "1.0",
+  "status": "V1 implemented, independent review pending",
+  "evidence": ["samples/turnaround.v", "samples/turnaround.vcd", "samples/boundaries.vcd", "evidence/risk-probe.txt", "evidence/test-run.txt", "docs/research.md", "docs/stages.md"]
+}

@@ -1,0 +1,10 @@
+signal,aliases,id,tick,sequence,records_at_tick,source_line,kind,record_value,before_tick,after_tick
+chip.flag,"[""chip.tap.mirrored""]",!,3,1,1,18,value,1,0,1
+chip.flag,"[""chip.tap.mirrored""]",!,4,1,3,20,value,X,1,1
+chip.flag,"[""chip.tap.mirrored""]",!,4,2,3,22,value,0,1,1
+chip.flag,"[""chip.tap.mirrored""]",!,4,3,3,22,value,1,1,1
+chip.flag,"[""chip.tap.mirrored""]",!,6,1,1,26,value,Z,1,Z
+chip.flag,"[""chip.tap.mirrored""]",!,7,1,2,29,dumpoff,U,Z,U
+chip.flag,"[""chip.tap.mirrored""]",!,7,2,2,30,ignored_off,X,Z,U
+chip.flag,"[""chip.tap.mirrored""]",!,8,1,1,36,dumpon,0,U,0
+chip.flag,"[""chip.tap.mirrored""]",!,9,1,1,40,value,1,0,1
