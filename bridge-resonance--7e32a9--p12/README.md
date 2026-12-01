@@ -6,9 +6,9 @@ Pluck either of two digital strings and hear their shared bridge transfer energy
 
 Open `index.html` in a browser. If the browser blocks local HTML, serve this directory with `python3 -m http.server 3000 --bind 127.0.0.1` and visit http://127.0.0.1:3000/. The runtime uses plain JavaScript and Web Audio with no package install, external assets or network requests.
 
-Use **Pluck string A** to hear an isolated pluck. Set coupling to zero for the uncoupled comparison. **Play phrase** auditions the editable score. Onsets are in seconds, strengths run from 0.05 to 1, and A and B appear as the left and right audio channels. **Save phrase** creates a JSON document that **Open phrase** reads back. **Export WAV** produces a 16-bit interleaved stereo recording of the current score.
+Use **Pluck string A** to hear an isolated pluck. **Replay A disconnected** repeats the same pluck without transfer. The button follows the last plucked string. The waveform title and time axis follow the sounding signal, and the phrase display returns when playback stops or completes. **Play phrase** auditions the editable score. Onsets are in seconds, strengths run from 0.05 to 1, and A and B appear as the left and right audio channels. **Save phrase** creates a JSON document that **Open phrase** reads back. **Export WAV** produces a 16-bit interleaved stereo recording of the current score.
 
-[Desktop screenshot](evidence/desktop.png) · [Mobile screenshot](evidence/mobile.png) · [Recorded default phrase](evidence/demo.ogg)
+[Desktop screenshot](evidence/desktop.png) · [Mobile screenshot](evidence/mobile.png) · [Recorded default phrase](evidence/demo.ogg) · [A coupled](evidence/coupled.ogg) · [A disconnected](evidence/disconnected.ogg)
 
 ## Mechanism
 
@@ -26,4 +26,4 @@ Delay is integer-quantized at 48 kHz. This can shift high requested frequencies 
 
 `node --test model.test.cjs` tests transfer, invariants, pitch, WAV framing, round-trip determinism and input rejection. `python browser_test.py` uses Playwright and system Chromium. It checks both viewports, measures actual audio signal at a Web Audio analyser connected to the destination, stops playback, edits the phrase, verifies the PCM header and frame count and rejects an invalid project without replacing the open phrase. Audio graph capture verifies the browser playback path. It does not measure physical speakers.
 
-See [design and stage evidence](DESIGN.md) and [browser run log](evidence/browser.txt). No audio samples are bundled in the engine. The demo was rendered from the default score and transcoded with FFmpeg.
+See [design and stage evidence](DESIGN.md), [review](REVIEW.md) and [browser run log](evidence/browser.txt). No audio samples are bundled in the engine. The demo was rendered from the default score and transcoded with FFmpeg.

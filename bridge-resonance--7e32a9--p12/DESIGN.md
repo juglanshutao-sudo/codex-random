@@ -17,5 +17,5 @@ Codex Designer's wish branch informed the four alternatives and separate functio
 
 - V0 set the contract that a passive scatter preserves squared wave energy, an unexcited uncoupled string stays silent, coupling transfers audible energy, and a fixed score renders identical bytes. The test ran initially without the engine and then passed with it. See `evidence/v0-red.txt` and `evidence/v0-green.txt`.
 - V1 adds native control editing, pluck audition, phrase playback, save/reopen, waveform views and stereo WAV export. The Chromium replay caught a floating-point ceiling adding an extra sample at a two-second onset. The final frame count now sums integer onset and tail frames. The browser test measures a nonzero signal on the actual audio graph, checks transport, reopens the real download and compares WAV bytes. See `evidence/browser.txt`.
-- V2 independent review pending.
-- V3 candidate is a matched pluck comparison or improved pitch tuning, contingent on independent review and results.
+- V2 addresses the timing and precision findings from independent review. See [review and regression evidence](REVIEW.md).
+- V3 adds an immediate matched disconnected replay of the last plucked string, with a labeled seconds axis and full-scale waveform comparison. Only bridge coupling is changed. Chromium measured a 0.2862 B peak during the coupled A audition and an all-zero B channel during the disconnected replay. The phrase WAV remains byte-identical before and during the audition.

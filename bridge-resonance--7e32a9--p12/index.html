@@ -14,16 +14,17 @@
 <div class="transport"><button id="play">Play phrase</button><button id="stop" disabled>Stop</button></div></header>
 <section class="instrument" aria-labelledby="instrument-title">
 <div class="scope">
-<div class="scope-head"><h2 id="instrument-title">The bridge</h2><p id="duration"></p></div>
+<div class="scope-head"><h2 id="instrument-title">Phrase waveforms</h2><p id="duration"></p></div>
 <canvas id="scope" width="1000" height="280" role="img" aria-label="Stereo waveforms, string A above string B"></canvas>
-<div class="lanes"><button id="pluck-a" class="a">Pluck string A</button><button id="pluck-b" class="b">Pluck string B</button></div>
+<div class="axis" aria-hidden="true"><span>0 s</span><span id="mid-time"></span><span id="end-time"></span></div>
+<div class="lanes"><button id="pluck-a" class="a">Pluck string A</button><button id="pluck-b" class="b">Pluck string B</button><button id="dry">Replay A disconnected</button></div>
 </div>
 <div class="settings">
 <h2>Tuning</h2>
-<label><span class="track-a">String A</span><input id="pitch-a" type="number" min="70" max="620" step=".01" required> Hz</label>
-<label><span class="track-b">String B</span><input id="pitch-b" type="number" min="70" max="620" step=".01" required> Hz</label>
-<label>Bridge coupling <output id="coupling-output"></output><input id="coupling" type="range" min="0" max=".75" step=".005"></label>
-<label>Reflection gain <output id="loss-output"></output><input id="loss" type="range" min=".98" max=".9999" step=".0001"></label>
+<label><span class="track-a">String A</span><input id="pitch-a" type="number" min="70" max="620" step="any" required> Hz</label>
+<label><span class="track-b">String B</span><input id="pitch-b" type="number" min="70" max="620" step="any" required> Hz</label>
+<label>Bridge coupling <output id="coupling-output"></output><input id="coupling" type="range" min="0" max=".75" step="any"></label>
+<label>Reflection gain <output id="loss-output"></output><input id="loss" type="range" min=".98" max=".9999" step="any"></label>
 </div>
 </section>
 <section class="score" aria-labelledby="phrase-title">
