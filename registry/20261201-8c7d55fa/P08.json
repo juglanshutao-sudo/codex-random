@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8c7d55fa",
+  "slot": "P08",
+  "project_id": "20261201-8c7d55fa-P08",
+  "owner": "/root/p08",
+  "title": "落笔路书",
+  "name": "plot-route",
+  "category": "D",
+  "claim_event_id": "0e45858c-7405-464e-a056-56e63096d008",
+  "transaction_id": "a432e265-b788-4c75-bf8b-b1dab24c1efd",
+  "attempt_id": "a432e265-b788-4c75-bf8b-b1dab24c1efd",
+  "claim_sequence": 504,
+  "based_on_coordination_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "purpose": "绘图仪作者为同层原创笔画安排较少空走的走笔次序",
+  "main_user_action": "绘图仪作者为同层原创笔画安排较少空走的走笔次序",
+  "core_mechanism": "在方向锁定与笔层约束下变更笔画次序及允许的端点方向，为同一批笔画产生可回放路径",
+  "inputs_outputs": "折线和笔层、方向锁→优化后的矢量路线及空走距离账单",
+  "distinct_from_related_projects": [
+    "既有书法笔尖生成墨迹；本作只优化笔抬起后的空移并保持笔画几何"
+  ],
+  "project_path": "projects/plot-route--8c7d55fa--p08",
+  "work_branch": "lab/20261201-8c7d55fa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:07.828313+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "确认远端后由负责人完成 V0 和端到端 V1。",
+  "risks": [
+    "已锁笔向",
+    "多层边界"
+  ],
+  "validation": "保留原始笔迹、短例精确最优、基线对比"
+}

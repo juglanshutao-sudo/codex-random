@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8c7d55fa",
+  "slot": "P14",
+  "project_id": "20261201-8c7d55fa-P14",
+  "owner": "/root/p14",
+  "title": "沙落成章",
+  "name": "avalanche-score",
+  "category": "A",
+  "claim_event_id": "135aa979-4a16-497d-85b1-7514bdfac3bc",
+  "transaction_id": "a432e265-b788-4c75-bf8b-b1dab24c1efd",
+  "attempt_id": "a432e265-b788-4c75-bf8b-b1dab24c1efd",
+  "claim_sequence": 510,
+  "based_on_coordination_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "purpose": "听一部三幕有声作品，其中每一串音符可追溯到一场颗粒重排",
+  "main_user_action": "听一部三幕有声作品，其中每一串音符可追溯到一场颗粒重排",
+  "core_mechanism": "在有耗散边界的离散沙堆按谱投粒，按同步失稳波次的位置、通量和深度生成音乐事件及立体声",
+  "inputs_outputs": "投粒乐谱与种子→三幕 WAV、逐波事件账单及视觉谱",
+  "distinct_from_related_projects": [
+    "既有刻意合成的节奏钟和八度错觉均不从粒子守恒和松弛波次获得音乐结构"
+  ],
+  "project_path": "projects/avalanche-score--8c7d55fa--p14",
+  "work_branch": "lab/20261201-8c7d55fa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:07.829440+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "确认远端后由负责人完成 V0 和端到端 V1。",
+  "risks": [
+    "连锁失稳成本",
+    "密集波次的音乐可读性"
+  ],
+  "validation": "逐次核验质量守恒和消散、实际播放并重渲染谱面"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8c7d55fa",
+  "slot": "P06",
+  "project_id": "20261201-8c7d55fa-P06",
+  "owner": "/root/p06",
+  "title": "有址表窗",
+  "name": "ods-slice",
+  "category": "C",
+  "claim_event_id": "1931ab91-33bb-48bc-a797-da53f8d95e30",
+  "transaction_id": "a432e265-b788-4c75-bf8b-b1dab24c1efd",
+  "attempt_id": "a432e265-b788-4c75-bf8b-b1dab24c1efd",
+  "claim_sequence": 502,
+  "based_on_coordination_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "purpose": "从大跨度 ODS 表提取带坐标与类型的局部窗口",
+  "main_user_action": "从大跨度 ODS 表提取带坐标与类型的局部窗口",
+  "core_mechanism": "按重复行列跨距跳过并核对合并覆盖，区分公式缓存及空单元格",
+  "inputs_outputs": "ODS 与 A1 窗口→含坐标和类型的记录",
+  "distinct_from_related_projects": [
+    "跨源表拼接不解读 ODF 重复及覆盖语义"
+  ],
+  "project_path": "projects/ods-slice--8c7d55fa--p06",
+  "work_branch": "lab/20261201-8c7d55fa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:07.827604+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "确认远端后由负责人完成 V0 和端到端 V1。",
+  "risks": [
+    "重复展开爆炸",
+    "公式缓存歧义"
+  ],
+  "validation": "大重复及 LibreOffice 兼容样本"
+}

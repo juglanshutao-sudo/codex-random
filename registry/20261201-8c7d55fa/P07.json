@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-8c7d55fa",
+  "slot": "P07",
+  "project_id": "20261201-8c7d55fa-P07",
+  "owner": "/root/p07",
+  "title": "磁带翻面单",
+  "name": "side-break",
+  "category": "C",
+  "claim_event_id": "d19c0a04-fc36-434b-a3e2-cd81e5f58fb0",
+  "transaction_id": "a432e265-b788-4c75-bf8b-b1dab24c1efd",
+  "attempt_id": "a432e265-b788-4c75-bf8b-b1dab24c1efd",
+  "claim_sequence": 503,
+  "based_on_coordination_commit": "cd03be9b45c9fe569fe1f77de4b540390da76b31",
+  "purpose": "磁带合辑制作者根据每面时长编排分面并保留曲序",
+  "main_user_action": "磁带合辑制作者根据每面时长编排分面并保留曲序",
+  "core_mechanism": "保持曲序和不可拆曲组，在不同面长与间隙下寻找可行分界并报告最均衡余量或超时见证",
+  "inputs_outputs": "曲目时长、曲组、间隙及面长→录制顺序、翻面点与逐面余量",
+  "distinct_from_related_projects": [
+    "音乐时间码审计与调律项目均不求物理载体分面及组约束"
+  ],
+  "project_path": "projects/side-break--8c7d55fa--p07",
+  "work_branch": "lab/20261201-8c7d55fa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:18:07.828172+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "确认远端后由负责人完成 V0 和端到端 V1。",
+  "risks": [
+    "按轨间隔核算",
+    "不可拆曲组"
+  ],
+  "validation": "枚举小合辑及精确边界、无解证词"
+}
