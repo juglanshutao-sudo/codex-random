@@ -70,3 +70,7 @@ python spike.py
 ```
 
 The optional plot script was run with matplotlib 3.10.8. Render the figure from a reproduced study using `python figure.py --study /tmp/last-seat-study/study.json --out /tmp/study.png`. The study models one directed transfer or one addition at a time. Splitting changes among multiple states, alternate tie policies and individual-level geographic uncertainty are outside the tested model.
+
+## Verify a radius after the fact
+
+Run `python verify_radius.py data/census2020.csv evidence/official_audit.json`. A receiver can check the transfer result against the original population CSV without running the producer’s heap allocator or its binary-search crossing solver. The verifier checks the reported seat vector using the weakest held and strongest excluded priorities with exact arithmetic. On each directed route it tests the furthest population transfer strictly below the claimed radius (capped by donor capacity), then validates the witness allocation at the radius. For a null radius it checks every route's capacity endpoint. The monotonicity argument above covers intermediate transfers. This checker certifies the transfer radius and changes in seats; ancillary priority printouts and the addition-only claim have their own reproduction commands. [Verifier results](evidence/v3-verify.txt)
