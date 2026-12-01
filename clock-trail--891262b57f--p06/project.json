@@ -11,9 +11,14 @@
   "core_mechanism": "分离偏移与漂移，按时段限制做轨迹插值并标出无法定位的照片",
   "inputs_outputs": "照片时间表和 GPX 与锚点 → 定位表和质量报告",
   "owner": "/root/p06",
-  "status": "已登记",
+  "status": "待独立评审",
   "exploration": false,
   "demand_evidence_required": true,
   "claim_event_id": "20261201-891262b57f/P06/1",
-  "claim_sequence": 150
+  "claim_sequence": 150,
+  "version": "V1",
+  "validated_code": "b65f92fcea17b4ea8853b87d41cd0bfbfca740f3",
+  "demo": "evidence/v1-demo/review.csv",
+  "evidence": "evidence/v1-tests.txt",
+  "run": "python3 clocktrail.py --photos samples/photos.csv --anchors samples/anchors.csv --gpx samples/transect.gpx --out results"
 }
