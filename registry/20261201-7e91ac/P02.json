@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P02",
+  "slot": "P02",
+  "name": "volume-ledger",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "757ec6667ce440db93a856315253fdf8",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1027,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "测定网格变化引起的积分误差",
+  "main_user_action": "测定网格变化引起的积分误差",
+  "core_mechanism": "精确交叠投影与中心插值的质量缺陷对偶证书",
+  "inputs_outputs": "源网格、目标网格、单元均值→权重和最坏反例",
+  "distinct_from_related_projects": [
+    "与随时间平移的通量格式不同，此处比较静态数据重映射"
+  ],
+  "project_path": "volume-ledger--7e91ac--p02",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.218310+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

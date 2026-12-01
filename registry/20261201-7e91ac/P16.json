@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P16",
+  "slot": "P16",
+  "name": "piano-fingers",
+  "category": "E",
+  "owner": "/root/p16",
+  "claim_event_id": "f1899b3b752e4ba881f29502f9f159a3",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1041,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "钢琴学习者给单声部练习谱建议指法",
+  "main_user_action": "钢琴学习者给单声部练习谱建议指法",
+  "core_mechanism": "从标注音阶和短句学得条件转移分数，以动态规划选指并允许钉住已知手指重新解码",
+  "inputs_outputs": "音高与已标注练习→五指序列、可固定校正及模型评价",
+  "distinct_from_related_projects": [
+    "不同于分类器与和弦识别，输出受人工指位约束的动作序列"
+  ],
+  "project_path": "piano-fingers--7e91ac--p16",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.220066+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

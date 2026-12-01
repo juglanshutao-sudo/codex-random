@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P03",
+  "slot": "P03",
+  "name": "session-seams",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "1ce0dd6d7a9b4b38b08dabd4a3ee0bf7",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1028,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "用已知用户意图边界测量会话划分误差",
+  "main_user_action": "用已知用户意图边界测量会话划分误差",
+  "core_mechanism": "控制任务内等待与任务间隔分布，在同一事件流比较空闲超时和定长窗口的过分切割与合并",
+  "inputs_outputs": "带真值的合成时间戳→成对边界与分组误差",
+  "distinct_from_related_projects": [
+    "与缓存扫描恢复及变点报警均不同，输出会话成员归属"
+  ],
+  "project_path": "session-seams--7e91ac--p03",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.218422+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

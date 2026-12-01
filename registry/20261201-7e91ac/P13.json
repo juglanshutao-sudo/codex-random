@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P13",
+  "slot": "P13",
+  "name": "pursuit-line",
+  "category": "B",
+  "owner": "/root/p13",
+  "claim_event_id": "416c5b29cadc4c67a7ac1f98e72844d4",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1038,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "场地自行车追逐赛逐圈决策追赶对手",
+  "main_user_action": "场地自行车追逐赛逐圈决策追赶对手",
+  "core_mechanism": "在轮换领骑、尾流节能、有限队员体能与第三位完赛计时的约束下安排配速",
+  "inputs_outputs": "赛道与行动→逐段间距、掉队记录及终局回放",
+  "distinct_from_related_projects": [
+    "与潮汐摆渡及赛车寻线不同，核心是队列的第三人计时"
+  ],
+  "project_path": "pursuit-line--7e91ac--p13",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.219663+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

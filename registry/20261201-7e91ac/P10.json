@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P10",
+  "slot": "P10",
+  "name": "mirror-chamber",
+  "category": "A",
+  "owner": "/root/p10",
+  "claim_event_id": "70a52f8311ee40428074fe0788e40a49",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1035,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "生成多幅同一小剧场在三镜中的万花筒图版",
+  "main_user_action": "生成多幅同一小剧场在三镜中的万花筒图版",
+  "core_mechanism": "追踪射线在三角镜室的逐次反射直至命中有色物体，生成反射阶数分层印样",
+  "inputs_outputs": "种子、镜室与道具参数→图版及反射次数图",
+  "distinct_from_related_projects": [
+    "不同于圆柱变形印刷与太阳轨迹叠加"
+  ],
+  "project_path": "mirror-chamber--7e91ac--p10",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.219325+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

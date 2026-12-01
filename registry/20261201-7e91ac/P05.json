@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P05",
+  "slot": "P05",
+  "name": "plate-key",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "ea8ec1817eb34b7f99441bfe73e1db31",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1030,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "摄影资料员归并同一批底片的帧编号与扫描文件",
+  "main_user_action": "摄影资料员归并同一批底片的帧编号与扫描文件",
+  "core_mechanism": "针对逐卷接触表的显式帧号和档名抽取规则，区分半格 A 后缀、重扫版本、重复占位和漏扫，输出逐帧对照清单",
+  "inputs_outputs": "接触表 CSV 和扫描目录→逐帧映射及可核查异常",
+  "distinct_from_related_projects": [
+    "不做图像相似匹配或改文件，按底片卷帧标识对账"
+  ],
+  "project_path": "plate-key--7e91ac--p05",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.218651+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

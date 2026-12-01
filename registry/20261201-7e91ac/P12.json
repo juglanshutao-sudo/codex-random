@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P12",
+  "slot": "P12",
+  "name": "harp-passage",
+  "category": "D",
+  "owner": "/root/p12",
+  "claim_event_id": "b11536f3dba84030b3ee459585f6678e",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1037,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "竖琴编配者为快速和声转换安排换踏板",
+  "main_user_action": "竖琴编配者为快速和声转换安排换踏板",
+  "core_mechanism": "按七组踏板位置与等音拼写搜索和弦可演奏状态，优化相邻变换并输出踏板图",
+  "inputs_outputs": "和弦序列与约束→踏板谱、异常或不可行证据",
+  "distinct_from_related_projects": [
+    "不同于轮唱时间编译，核心是和弦内踏板兼容及跨和弦换位"
+  ],
+  "project_path": "harp-passage--7e91ac--p12",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.219563+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

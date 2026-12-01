@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P15",
+  "slot": "P15",
+  "name": "folio-rhythm",
+  "category": "D",
+  "owner": "/root/p15",
+  "claim_event_id": "9fe43e8afb6a4ae5b8d219eb599dab90",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1040,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "书籍设计师生成可印刷的装饰分隔线字典",
+  "main_user_action": "书籍设计师生成可印刷的装饰分隔线字典",
+  "core_mechanism": "用平面 frieze 群变换展开手写母题，裁取矢量重复单元并输出排列样张",
+  "inputs_outputs": "矢量母题与节距→SVG 接缝单元和群样张",
+  "distinct_from_related_projects": [
+    "区分环面砖格分类：在开放条带上合成向量母题和制版"
+  ],
+  "project_path": "folio-rhythm--7e91ac--p15",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.219968+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

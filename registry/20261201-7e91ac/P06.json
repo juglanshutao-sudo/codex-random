@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P06",
+  "slot": "P06",
+  "name": "format-triage",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "c5060769cb6644df8bdce09ea7b86c2e",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1031,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "接收员汇总 JHOVE 格式检测问题",
+  "main_user_action": "接收员汇总 JHOVE 格式检测问题",
+  "core_mechanism": "解析 XML 验证状态及消息层级，按一致签名归并并可追溯原文件",
+  "inputs_outputs": "检测报告→每对象 CSV 与问题汇总",
+  "distinct_from_related_projects": [
+    "对格式验证状态归因，与包完整性摘要不同"
+  ],
+  "project_path": "format-triage--7e91ac--p06",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.218817+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P07",
+  "slot": "P07",
+  "name": "gradient-card",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "8e9228c17b1443a98b45dac2a08c3d56",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1032,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "扩散成像数据维护者检查配对的梯度表和采集卷数",
+  "main_user_action": "扩散成像数据维护者检查配对的梯度表和采集卷数",
+  "core_mechanism": "联合核对 b 值、三行 b 向量长度、逐卷范数和阈值分壳并保留卷号",
+  "inputs_outputs": "FSL bval/bvec 与卷数→不一致及壳层分布",
+  "distinct_from_related_projects": [
+    "非图像诊断，不是 SAM 比对计数或字体缺字审查"
+  ],
+  "project_path": "gradient-card--7e91ac--p07",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.218935+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}

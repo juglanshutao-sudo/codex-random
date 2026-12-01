@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-7e91ac",
+  "project_id": "20261201-7e91ac-P08",
+  "slot": "P08",
+  "name": "hydrometer-book",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "b68230b6e02e4da093709504944699ad",
+  "transaction_id": "859b1b8686e7412887c615d018e9cf53",
+  "attempt_id": "859b1b8686e7412887c615d018e9cf53",
+  "claim_sequence": 1033,
+  "based_on_coordination_commit": "616c3c30645b71dd09698b701e7a9921b4b86cfd",
+  "purpose": "家庭酿造者用折光仪跟踪已开始发酵的批次",
+  "main_user_action": "家庭酿造者用折光仪跟踪已开始发酵的批次",
+  "core_mechanism": "以校准系数及初始、当前折射糖度计算发酵后校正比重，传播仪器测量区间并比对可选实测密度",
+  "inputs_outputs": "测量 CSV→逐批校正曲线、区间和残差",
+  "distinct_from_related_projects": [
+    "不同于栅格或颜色检测，处理乙醇对折射测量的系统影响"
+  ],
+  "project_path": "hydrometer-book--7e91ac--p08",
+  "work_branch": "lab/20261201-7e91ac",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:50:16.219040+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "验证核心并提交独立评审"
+}
