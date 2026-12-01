@@ -1,0 +1,107 @@
+2026-12-01T18:19:34+00:00
+Linux 6.18.64 x86_64 GNU/Linux
+Python 3.12.14
+Repository /workspace/lab-a93e6c, archive 6bea2cf2572bace04bc3250d494e32b59d97679e:interval-forge--a93e6c--p01 in private empty /tmp/a93e6c-rrepro/interval-forge--a93e6c--p01
+aa0910b7e96061b0ecd4159b053b9790ebddc419
+SQLite 3.53.1 NumPy 2.3.5 Matplotlib 3.10.8 SciPy 1.17.0
+import csv, hashlib, io, json, pathlib, sqlite3, subprocess, sys
+from collections import Counter
+
+def call(*args, checked=True):
+    return subprocess.run([sys.executable, "-B", "forge.py", *map(str,args)], capture_output=True, check=checked)
+
+archive=json.loads(pathlib.Path("evidence/study.json").read_bytes())
+for run in archive["runs"]:
+    tables=[]
+    config=(run["distribution"],run["seed"])
+    for side in ("left","right"):
+        raw=call("generate",config[0],side,"--seed",config[1],"--size",256).stdout
+        tables.append([(r["id"],int(r["start"]),int(r["end"])) for r in csv.DictReader(io.StringIO(raw.decode()))])
+    db=sqlite3.connect(":memory:")
+    for name,table in zip(("l","r"),tables):
+        db.execute(f"create table {name}(id text,s integer,e integer)")
+        db.executemany(f"insert into {name} values (?,?,?)",table)
+    res=list(db.execute("select l.id,r.id,max(l.s,r.s),min(l.e,r.e) from l cross join r where max(l.s,r.s)<min(l.e,r.e)"))
+    cand=db.execute("select count(*) from l cross join r where l.s<l.e and r.s<r.e and r.s<l.e").fetchone()[0]
+    changes=Counter()
+    for tab in tables:
+        for _,s,e in tab:
+            if s<e: changes[s]+=1; changes[e]-=1
+    act=peak=0
+    for t,delta in sorted(changes.items()):
+        act+=delta
+        peak=max(peak,act)
+    digest=hashlib.sha256()
+    for item,multiplicity in sorted(Counter(res).items()):
+        digest.update((json.dumps([list(item),multiplicity],ensure_ascii=True)+"\n").encode())
+    observed=(len(res),cand,peak,digest.hexdigest())
+    expected=(run["matches"],run["plans"]["index"]["candidate_pairs"],run["plans"]["sweep"]["peak_active"],run["oracle_sha256"])
+    assert observed==expected and run["plans"]["sweep"]["candidate_pairs"]==len(res)
+    print("SQL K / start-index visits / same-time merged peak / complete multiset SHA:",*config,*observed)
+    db.close()
+
+path=pathlib.Path("/tmp/a93e6c-rrepro/p01-extra")
+path.mkdir(exist_ok=True)
+m=257; far=2**100
+left=[("L"+str(i),-far,0) for i in range(m)]+[("zero",0,0)]
+right=[("R"+str(i),0,far) for i in range(m)]+[("zero",0,0)]
+for name,rows in (("a",left),("b",right)):
+    with (path/name).open("w",newline="") as f:
+        w=csv.writer(f); w.writerow(("id","start","end")); w.writerows(rows)
+for order,expected in [(("a","b"),0),(("b","a"),m*m)]:
+    r=json.loads(call("compare",*(path/f for f in order)).stdout)
+    assert [r["matches"],r["plans"]["index"]["candidate_pairs"],r["plans"]["sweep"]["peak_active"]]==[0,expected,m]
+    print("257 concurrent then 257 adjacent; ±2^100, two zero-length rows, order",order,r)
+for name,rows in (("a",[('A,中\rB"C',-far,far)]),("b",[("Ω\nB",0,1)])):
+    with (path/name).open("w",newline="") as f:
+        w=csv.writer(f); w.writerow(("id","start","end")); w.writerows(rows)
+for plan in ("index","sweep"):
+    result=list(csv.reader(io.StringIO(call("join","--plan",plan,path/"a",path/"b").stdout.decode(),newline="")))
+    assert result[1:]==[['A,中\rB"C','Ω\nB','0','1']]
+    print("quoted multiline Unicode ID roundtrip",plan,repr(result[1]))
+(path/"bad").write_text("id,start,end\nx,2,1\n")
+bad=call("join",path/"bad",path/"b",checked=False)
+assert bad.returncode and not bad.stdout and ":2:" in bad.stderr.decode()
+print("inverted interval",bad.returncode,bad.stderr.decode().strip())
++ python -B verify.py
+test_csv_quoted_ids_and_invalid_rows (test_forge.IntervalTests.test_csv_quoted_ids_and_invalid_rows) ... ok
+test_generate_csv_and_compare (test_forge.IntervalTests.test_generate_csv_and_compare) ... ok
+test_generated_bags_against_oracle (test_forge.IntervalTests.test_generated_bags_against_oracle) ... ok
+test_same_output_size_different_histories (test_forge.IntervalTests.test_same_output_size_different_histories) ... ok
+test_v0_fixture_replayed_through_both_cli_plans (test_forge.IntervalTests.test_v0_fixture_replayed_through_both_cli_plans) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.851s
+
+OK
+Verified 12 exhaustive trials and V0/V1 output readback.
++ python -B forge.py study
++ cmp evidence/study.json ../p01-full.json
++ python -B evidence/v0.py
++ cmp evidence/v0-pairs.csv ../p01-v0.csv
++ python -B forge.py join examples/alerts.csv examples/releases.csv
++ cmp evidence/v1-pairs.csv ../p01-v1.csv
++ cmp evidence/v1-metrics.json ../p01-v1.json
++ sha256sum ../p01-full.json ../p01-v0.csv ../p01-v1.csv ../p01-v1.json
+74804597aba4d08c9404a0582675f58c02eded484fdef378e116d076344830fb  ../p01-full.json
+7407632d257729f6103eb6e4a6ca5d682d70715b686f6a09a9a1d1633df3ac28  ../p01-v0.csv
+7407632d257729f6103eb6e4a6ca5d682d70715b686f6a09a9a1d1633df3ac28  ../p01-v1.csv
+6b0dceb853f07c22d898d72ab53a74caa95a62dbfa46f0c2ab5f82eb3e148dd9  ../p01-v1.json
++ python -B ../check-p01.py
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: sparse 7 256 32896 2 c832a39ca6f85f2704652552f2eeef054bb199083e40d1de9737d9f39560e0b2
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: dense 7 65536 65536 512 60cc69be000c0acc31ee4a6d4c2e576dfb33952fa5559c79a6ae59e4ad58eea5
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: tails 7 8456 36677 67 1af3dee844814abee22eb9d60e73cc57fece128f1985c17eeb3cd864189e5bf5
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: clusters 7 5393 36775 42 317f5f6889daa30d8dc9e092ca5377f713e145c3cf55a9a90373d3df89913744
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: sparse 19 256 32896 2 c4978f2d22ccc635df246b474fdedf0eaa6783bcd6df8688806816c74db67f88
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: dense 19 65536 65536 512 95162eec1ccda0c1d5bb6e4d7348af0116a0f407683bf18189fe4bbcdcd20fd2
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: tails 19 7999 35841 65 35aea4aa209436406a044d53ffccc936d1932616d7da3e16fada451d615043aa
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: clusters 19 5846 39310 51 262e64d4e10d5e5ec47ebfcd2b6cf016785c881d106af3b4da6da0fe5ea71655
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: sparse 43 256 32896 2 83b0773c30e6a1073126f2675abe656e754d8d0e54498e719a989a27a94cbfff
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: dense 43 65536 65536 512 d0bfaeb05e30fa202bca90ef8bddf0ca0365d0460bf430065f26b4fa5897e93c
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: tails 43 8998 38915 68 a2bf44057b91b9cfcf633dc4daf2c56de0e44909734a389cf9cc7cbfe9e44585
+SQL K / start-index visits / same-time merged peak / complete multiset SHA: clusters 43 5151 33352 43 e0fede736e07a1021308f223a2c9cabb7e981631a7ba0415f7c11215bf179a85
+257 concurrent then 257 adjacent; ±2^100, two zero-length rows, order ('a', 'b') {'left_rows': 258, 'right_rows': 258, 'matches': 0, 'oracle_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'plans': {'index': {'candidate_pairs': 0, 'emitted_pairs': 0, 'binary_comparisons': 2313, 'index_entries': 257, 'endpoint_events': 0, 'peak_active': 0}, 'sweep': {'candidate_pairs': 0, 'emitted_pairs': 0, 'binary_comparisons': 0, 'index_entries': 0, 'endpoint_events': 1028, 'peak_active': 257}}}
+257 concurrent then 257 adjacent; ±2^100, two zero-length rows, order ('b', 'a') {'left_rows': 258, 'right_rows': 258, 'matches': 0, 'oracle_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'plans': {'index': {'candidate_pairs': 66049, 'emitted_pairs': 0, 'binary_comparisons': 2056, 'index_entries': 257, 'endpoint_events': 0, 'peak_active': 0}, 'sweep': {'candidate_pairs': 0, 'emitted_pairs': 0, 'binary_comparisons': 0, 'index_entries': 0, 'endpoint_events': 1028, 'peak_active': 257}}}
+quoted multiline Unicode ID roundtrip index ['A,中\rB"C', 'Ω\nB', '0', '1']
+quoted multiline Unicode ID roundtrip sweep ['A,中\rB"C', 'Ω\nB', '0', '1']
+inverted interval 1 forge: /tmp/a93e6c-rrepro/p01-extra/bad:2: end precedes start
