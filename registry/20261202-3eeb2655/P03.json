@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P03",
+  "project_id": "20261202-3eeb2655-P03",
+  "title": "时钟筛",
+  "category": "F",
+  "owner": "/root/p03",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P03",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 387,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "测量工程师比较单向时间戳下可识别的时钟偏斜",
+  "main_user_action": "测量工程师比较单向时间戳下可识别的时钟偏斜",
+  "core_mechanism": "对照低分位包络与最小二乘并构造路径漂移反例",
+  "inputs_outputs": "成对时间戳→斜率误差与等价轨迹",
+  "distinct_from_related_projects": [
+    "登记35校正匹配标记的迟到离群点；此处研究单向传输排队非对称及斜率不可识别，构造完全相同的接收观测"
+  ],
+  "project_path": "projects/clock-sieve--3eeb--p03",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "低时延样本不足与漂移混淆",
+  "validation": "真值模拟与等价反例"
+}

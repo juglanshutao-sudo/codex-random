@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P08",
+  "project_id": "20261202-3eeb2655-P08",
+  "title": "环点账簿",
+  "category": "D",
+  "owner": "/root/p08",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P08",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 392,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "采样制作者检查或改写WAVE乐器循环标记",
+  "main_user_action": "采样制作者检查或改写WAVE乐器循环标记",
+  "core_mechanism": "解析RIFF smpl循环并保留音频与未知块，导出可核对的区间",
+  "inputs_outputs": "PCM WAV及循环定义→带元数据的WAV和校验",
+  "distinct_from_related_projects": [
+    "登记37、95写cue及时间参考，126搜索波形接缝；此处维护用于乐器回放的smpl块调音和循环控制信息"
+  ],
+  "project_path": "projects/loop-ledger--3eeb--p08",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "奇数块对齐与结束点惯例",
+  "validation": "合成音频回读逐字节核对"
+}

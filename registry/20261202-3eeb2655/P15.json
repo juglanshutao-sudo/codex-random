@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P15",
+  "project_id": "20261202-3eeb2655-P15",
+  "title": "小字解码室",
+  "category": "E",
+  "owner": "/root/p15",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P15",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 399,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "语音序列学习者理解空白对齐和候选转录",
+  "main_user_action": "语音序列学习者理解空白对齐和候选转录",
+  "core_mechanism": "实际训练轻量模型区分合成音符，再按CTC折叠和前缀波束解码",
+  "inputs_outputs": "音符波形→候选序列、后验与可核对对齐",
+  "distinct_from_related_projects": [
+    "字符OCR纠错不从波形学习帧输出"
+  ],
+  "project_path": "projects/ledger-ctc--3eeb--p15",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "重复标签与数值稳定",
+  "validation": "独立种子测试集及穷举对照"
+}

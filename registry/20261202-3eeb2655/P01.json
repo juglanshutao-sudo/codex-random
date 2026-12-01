@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P01",
+  "project_id": "20261202-3eeb2655-P01",
+  "title": "纪录停时",
+  "category": "F",
+  "owner": "/root/p01",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P01",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 385,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "实验者研究在线选任中并列评价如何改变停止策略",
+  "main_user_action": "实验者研究在线选任中并列评价如何改变停止策略",
+  "core_mechanism": "固定观察段后比较严格新纪录、平纪录接纳、随机打散并列，在多重集排列上精确核算最优值命中率",
+  "inputs_outputs": "评分多重集和观察窗→成功率、反例和顺序敏感性",
+  "distinct_from_related_projects": [
+    "序号273是有限缓冲装箱，此处一次不可撤销停止且不重排观测"
+  ],
+  "project_path": "projects/record-stop--3eeb--p01",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "相对秩信息公平与后备选择",
+  "validation": "小总体穷举及配对模拟"
+}

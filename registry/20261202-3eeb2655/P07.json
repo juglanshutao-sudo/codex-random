@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P07",
+  "project_id": "20261202-3eeb2655-P07",
+  "title": "轮包择验",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P07",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 391,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "发布维护者检查离线Python轮包能否覆盖目标解释器",
+  "main_user_action": "发布维护者检查离线Python轮包能否覆盖目标解释器",
+  "core_mechanism": "展开wheel压缩兼容标签并按每个目标有序标签计算最佳可用包与空缺",
+  "inputs_outputs": "wheel文件名及目标标签→覆盖矩阵与诊断",
+  "distinct_from_related_projects": [
+    "分析发行物兼容性而非归档摘要"
+  ],
+  "project_path": "projects/wheel-tags--3eeb--p07",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "标签交积与版本过滤",
+  "validation": "packaging标准和真实文件名"
+}

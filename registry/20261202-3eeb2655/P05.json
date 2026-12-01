@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P05",
+  "project_id": "20261202-3eeb2655-P05",
+  "title": "分场八分尺",
+  "category": "C",
+  "owner": "/root/p05",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P05",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 389,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "剧组筹备人员从Fountain剧本生成逐场页长工单",
+  "main_user_action": "剧组筹备人员从Fountain剧本生成逐场页长工单",
+  "core_mechanism": "按声明的版宽、行距和分页规则安排行块，逐场分配八分之一页并揭示取整误差",
+  "inputs_outputs": "Fountain剧本→逐页逐行来源及分场工单",
+  "distinct_from_related_projects": [
+    "已登记字幕剪辑项目不涉及拍摄制片估页"
+  ],
+  "project_path": "projects/scene-eighths--3eeb--p05",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "跨页对白续行与八分估量归因",
+  "validation": "真实格式样本与手算分场、分页对照"
+}

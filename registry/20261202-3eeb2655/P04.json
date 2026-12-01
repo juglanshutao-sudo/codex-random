@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P04",
+  "project_id": "20261202-3eeb2655-P04",
+  "title": "货架影子",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P04",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 388,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "研究者量化库存截断对需求估计的偏差",
+  "main_user_action": "研究者量化库存截断对需求估计的偏差",
+  "core_mechanism": "删失泊松似然与销售均值在库存相关条件下的配对实验",
+  "inputs_outputs": "日销量及库存→估计率、损失、误差",
+  "distinct_from_related_projects": [
+    "蚁群丰富度估计不涉及截断销量"
+  ],
+  "project_path": "projects/shelf-shadow--3eeb--p04",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "全售罄边界与错模型",
+  "validation": "已知真值和手算似然"
+}

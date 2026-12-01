@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P14",
+  "project_id": "20261202-3eeb2655-P14",
+  "title": "灯渡",
+  "category": "B",
+  "owner": "/root/p14",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P14",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 398,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "单人益智玩家在有限潮表下运送互相需要照明的旅客",
+  "main_user_action": "单人益智玩家在有限潮表下运送互相需要照明的旅客",
+  "core_mechanism": "两岸光源持续时间、渡船载重与等待动作耦合，可求最短安全路径",
+  "inputs_outputs": "关卡及动作→回放、提示和通关记录",
+  "distinct_from_related_projects": [
+    "不同于编组调车及固定机械拼图"
+  ],
+  "project_path": "projects/lantern-ferry--3eeb--p14",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "构造可解局与提示不剧透",
+  "validation": "求解器独立回放"
+}

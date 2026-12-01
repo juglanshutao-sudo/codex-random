@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-3eeb2655",
+  "slot": "P02",
+  "project_id": "20261202-3eeb2655-P02",
+  "title": "带噪罗盘",
+  "category": "F",
+  "owner": "/root/p02",
+  "claim_event_id": "67721ace-0e20-45b8-8ec8-3d73ee894695/P02",
+  "transaction_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "attempt_id": "67721ace-0e20-45b8-8ec8-3d73ee894695",
+  "claim_sequence": 386,
+  "based_on_coordination_commit": "eb351555564ce65d657574473154f298dae0d04b",
+  "purpose": "实验者在固定询问次数下定位未知阈值",
+  "main_user_action": "实验者在固定询问次数下定位未知阈值",
+  "core_mechanism": "误答概率错设下比较后验中位数询问与多数二分",
+  "inputs_outputs": "有噪比较→误差及区间覆盖率",
+  "distinct_from_related_projects": [
+    "对应搜索预算而非检索树设计"
+  ],
+  "project_path": "projects/noisy-compass--3eeb--p02",
+  "work_branch": "lab/batch-20261202-3eeb2655",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:15:18.242493+00:00",
+  "replaces_claim_event": null,
+  "risks": "证据重用与预算配平",
+  "validation": "配对种子与小树枚举"
+}
