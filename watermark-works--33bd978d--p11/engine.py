@@ -2,21 +2,7 @@
 from dataclasses import asdict, dataclass
 
 
-def integer(value, name):
-    if type(value) is not int:
-        raise ValueError(f"{name} must be an integer")
-    return value
-
-
-def fields(row, names):
-    if not isinstance(row, dict) or set(row) != set(names.split()):
-        raise ValueError(f"expected fields: {names}")
-
-
-def key_text(value):
-    if not isinstance(value, str) or not value:
-        raise ValueError("key must be a nonempty string")
-    return value
+from records import config, fields, integer, key_text, validate
 
 
 @dataclass
@@ -28,10 +14,9 @@ class Bucket:
 
 class Engine:
     def __init__(self, width=10, grace=5):
-        self.width = integer(width, "width")
-        self.grace = integer(grace, "grace")
-        if width <= 0 or grace < 0:
-            raise ValueError("width must be positive and grace nonnegative")
+        config(width, grace)
+        self.width = width
+        self.grace = grace
         self.watermark = None
         self.offset = 0
         self.buckets = {}
@@ -43,10 +28,9 @@ class Engine:
                     start=start, end=start + self.width, **asdict(bucket))
 
     def apply(self, row):
-        op = row.get("op") if isinstance(row, dict) else None
-        if op == "watermark":
-            fields(row, "op time")
-            time = integer(row["time"], "time")
+        validate(row)
+        time = row["time"]
+        if row["op"] == "watermark":
             if self.watermark is not None and time < self.watermark:
                 raise ValueError("watermark moved backward")
             self.offset += 1
@@ -59,12 +43,8 @@ class Engine:
                 if time >= end + self.grace:
                     del self.buckets[slot]
             return out
-        if op != "event":
-            raise ValueError("op must be event or watermark")
-        fields(row, "op time key value")
-        time = integer(row["time"], "time")
-        value = integer(row["value"], "value")
-        key = key_text(row["key"])
+        value = row["value"]
+        key = row["key"]
         self.offset += 1
         start = (time // self.width) * self.width
         end = start + self.width

@@ -215,6 +215,30 @@ def package_file(root, name):
         yield handle
 
 
+class MetadataView:
+    """Seekable original RIFF metadata over the saved prefix/suffix, skipping its PCM hole."""
+    def __init__(self, layout, prefix, layout_size):
+        self.layout = layout
+        self.prefix = prefix
+        layout.seek(4)
+        self.length = struct.unpack("<I", read_exact(layout, 4))[0] + 8
+        self.hole = self.length - layout_size
+        require(self.hole > 0, "inconsistent original RIFF length in layout")
+        self.position = 0
+
+    def seek(self, offset, whence=os.SEEK_SET):
+        self.position = self.length + offset if whence == os.SEEK_END else offset
+        return self.position
+
+    def read(self, count):
+        pos = self.position
+        require(pos >= 0 and (pos + count <= self.prefix or pos >= self.prefix + self.hole),
+                "metadata overlaps omitted PCM in layout")
+        self.layout.seek(pos if pos < self.prefix else pos - self.hole)
+        self.position += count
+        return self.layout.read(count)
+
+
 def restore(root, target):
     with package_file(root, "manifest.json") as f:
         m = json.load(f)
@@ -222,37 +246,37 @@ def restore(root, target):
     entries = m.get("segments")
     require(isinstance(entries, list) and 0 < len(entries) <= MAX_CUES + 1, "invalid segment list")
     pcm_sha, total_sha = hashlib.sha256(), hashlib.sha256()
-    position = 0
     with package_file(root, "layout.bin") as layout:
         size = layout.seek(0, os.SEEK_END)
         prefix = m.get("prefix_bytes")
         require(type(prefix) is int and 20 <= prefix <= size, "invalid layout prefix")
+        view = MetadataView(layout, prefix, size)
+        original = read_recording(view)
+        require(original.data_at == prefix and original.data_size == view.hole, "original data layout mismatch")
+        require(all(m.get(key) == value for key, value in summary(original).items()),
+                "source format, time reference or cue sheet disagrees with original metadata")
+        bounds = list(intervals(original))
+        require(len(bounds) == len(entries), "segment count disagrees with source cues")
         layout.seek(0)
         transfer(layout, prefix, target, (total_sha,))
-        for index, row in enumerate(entries, 1):
+        for index, ((start, end), row) in enumerate(zip(bounds, entries), 1):
             name = part_name(index)
             require(isinstance(row, dict) and row.get("file") == name, "invalid segment order or filename")
+            require((row.get("start"), row.get("end"), row.get("time_reference"), row.get("cues")) ==
+                    (start, end, str(original.reference + start), original.markers.get(start, [])),
+                    f"{name}: manifest timing or cues disagree with original")
             with package_file(root, name) as part:
-                record = read_recording(part)
-                if index == 1:
-                    fmt = record.fmt
-                    reference = record.reference
-                    require(str(reference) == m.get("time_reference"), "source time reference disagrees")
-                    require((record.channels, record.rate, record.bits) ==
-                            (m.get("channels"), m.get("rate"), m.get("container_bits")), "format disagrees with manifest")
-                require(record.fmt == fmt, "inconsistent PCM format between segments")
-                require(row.get("start") == position and row.get("end") == position + record.frames, "gap or overlap in segment list")
-                require(record.reference == reference + position and str(record.reference) == row.get("time_reference"),
-                        f"{name}: inconsistent time reference")
-                part.seek(record.data_at)
+                expected = header(original, start, end)
+                require(read_exact(part, len(expected)) == expected, f"{name}: derivative BWF metadata mismatch")
+                count = (end - start) * original.align
                 digest = hashlib.sha256()
-                transfer(part, record.data_size, target, (digest, pcm_sha, total_sha))
+                transfer(part, count, target, (digest, pcm_sha, total_sha))
+                require(part.read(2) == bytes(count % 2), f"{name}: invalid padding or trailing data")
                 require(digest.hexdigest() == row.get("pcm_sha256"), f"{name}: PCM checksum mismatch")
-                position += record.frames
         transfer(layout, size - prefix, target, (total_sha,))
-    require(position == m.get("frames") and pcm_sha.hexdigest() == m.get("pcm_sha256"), "combined PCM mismatch")
+    require(pcm_sha.hexdigest() == m.get("pcm_sha256"), "combined PCM mismatch")
     require(total_sha.hexdigest() == m.get("source_sha256"), "restored source checksum mismatch")
-    return {"verified_frames": position, "segments": len(entries), "source_sha256": total_sha.hexdigest()}
+    return {"verified_frames": original.frames, "segments": len(entries), "source_sha256": total_sha.hexdigest()}
 
 
 def join(root, output):
