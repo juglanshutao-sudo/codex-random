@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-423832b170-P07",
+  "batch_id": "20261201-423832b170",
+  "slot": "P07",
+  "title": "JATS Thread",
+  "category": "C",
+  "owner": "/root/p07",
+  "path": "jats-thread--423832--p07",
+  "version": "1.2.0",
+  "status": "研发通过",
+  "purpose": "期刊制作编辑校对排版前的跨引用，取得可定位、可复查的编辑单。",
+  "main_user_action": "读取 JATS XML，逐项查找悬空链接、指错类型和重号，修改后按投递规则复验。",
+  "core_mechanism": "按 XML IDREFS 构建有序引用图，保留重复 ID 的全部候选，以行列和 XPath 定位每个错误及目标。",
+  "keywords": [
+    "JATS",
+    "XML",
+    "journal production",
+    "xref",
+    "IDREFS",
+    "PMC",
+    "XPath"
+  ],
+  "technology": "Python 3 standard-library CLI with Expat",
+  "exploration": false,
+  "demand_driven": true,
+  "demand_evidence": "https://jats.taylorandfrancis.com/jats-guide/topics/callouts-xref/",
+  "demo": "evidence/v1-demo.txt",
+  "run": "python3 jats_thread.py examples/galley.xml --links",
+  "review": "../_lab/batches/20261201-423832b170/reviews/P07-functional.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p08",
+      "role": "functional and independent reproduction",
+      "path": "_lab/batches/20261201-423832b170/reviews/P07-functional.md"
+    }
+  ],
+  "test_command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "verified_files": {
+    "jats_thread.py": "5365701d631e919ac4b1ed897544735f564777cbb0ff09cdd4a8c95e0e205754",
+    "tests/test_audit.py": "2bf1bd4679374c9a98dba06d6e84c597de93328344b0785e559f7d306798c17b",
+    "tests/test_profile.py": "6962f6a7405582ce2f65303eb6e0ee40db00d2734c3f39a6fdcd549631f7d97b",
+    "evidence/xpath_oracle.py": "db53ca4abc34f67e743709ac7aa7efbb203a8ae4bca23efa6a3f45db2b32e968",
+    "examples/elife-00799-v2.xml": "75a653fe6dbeb7def2adaf48f610b936e8db72e46a5b275c4d7cb95090856877",
+    "examples/galley-repaired.xml": "5017fbb3b35bc094837b69828b0c75c19dc52e9ea69f81adbb5bba6659603b71",
+    "examples/galley.xml": "f53b30e25966224c2747b3b3b1ea4e84cec05b025a8f4be6199895d1e2dc87bd"
+  },
+  "stages": {
+    "V0": "evidence/v0.txt",
+    "V1": "evidence/v1-tests.txt",
+    "V2": "evidence/v2-tests.txt",
+    "V3": "evidence/v3-xpath.txt"
+  },
+  "source_licensing": "Bundled real editorial © 2013 Schekman et al., Creative Commons Attribution 3.0. See README and the XML license element.",
+  "limitations": "审计一篇文章内的 xref，包含四项 PMC callout 规则。DTD 校验、全文 PMC 样式和外部资源检验另需专用验证器。"
+}

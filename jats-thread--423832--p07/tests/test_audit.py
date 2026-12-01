@@ -39,6 +39,20 @@ class Integrity(unittest.TestCase):
         self.assertEqual([e['rid'] for e in r['links']], ['a', 'b', 'a', 'a\xa0b'])
         self.assertEqual([i['code'] for i in r['findings']], ['repeated-rid', 'missing-target'])
 
+    def test_normalized_id_targets_and_collisions(self):
+        r = run('<article><fig xml:id="  a  "/><xref ref-type="fig" rid="a"/></article>')
+        self.assertEqual(r['summary']['edge_status'], {'matched': 1})
+        r = run('<article><fig xml:id=" a "/><fig id="  a "/><xref rid="a"/></article>')
+        self.assertEqual([i['code'] for i in r['findings']], ['duplicate-id', 'ambiguous-target'])
+        r = run('<article><fig id=" a " xml:id="a"/><xref rid="a"/></article>')
+        self.assertEqual(r['summary']['errors'], 0)
+
+    def test_malformed_identifiers_do_not_hide_unresolved_edges(self):
+        r = run('<article><fig id=""/><fig id="a b"/><fig xml:id="a:b"/><fig id="2"/><fig id="名"/><xref rid="名 2"/></article>')
+        self.assertEqual(r['summary']['errors'], 5)
+        self.assertEqual(r['summary']['distinct_ids'], 1)
+        self.assertEqual(r['summary']['edge_status'], {'resolved-untyped': 1, 'missing-target': 1})
+
     def test_external_doctype_and_published_jats(self):
         with (ROOT/'examples/elife-00799-v2.xml').open('rb') as stream:
             r = audit(stream, 'published')
@@ -50,6 +64,11 @@ class Integrity(unittest.TestCase):
             <xref ref-type="custom" custom-type="inventory" rid="r"/></article>''')
         self.assertEqual(r['summary']['edge_status'], {'matched':2,'resolved-untyped':2})
         self.assertEqual(r['findings'], [])
+
+    def test_unknown_type_is_visible_without_masking_link_resolution(self):
+        r = run('<article><fig id="x"/><xref ref-type="figure" rid="x"/><xref ref-type="plate" rid="x"/></article>')
+        self.assertEqual([i['code'] for i in r['findings']], ['unknown-ref-type'])
+        self.assertEqual(r['summary']['edge_status'], {'resolved-untyped': 2})
 
     def test_table_footnote_context(self):
         r = run('<article><fn id="g"/><table-wrap><table-wrap-foot><fn id="f"/></table-wrap-foot></table-wrap><xref ref-type="table-fn" rid="g f"/></article>')

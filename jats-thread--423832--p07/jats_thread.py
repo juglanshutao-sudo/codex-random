@@ -9,10 +9,16 @@ import re
 import sys
 from xml.parsers import expat
 
-VERSION = '1.0'
+VERSION = '1.2'
 XML_NS = 'http://www.w3.org/XML/1998/namespace'
 NS_SEP = '\x1f'
 XML_SPACE = re.compile(r'[ \t\r\n]+')
+# XML 1.0 fifth edition, productions [4], [4a], and [5].
+NAME_START = (':A-Z_a-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02ff\u0370-\u037d'
+              '\u037f-\u1fff\u200c-\u200d\u2070-\u218f\u2c00-\u2fef'
+              '\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\U00010000-\U000effff')
+XML_NAME = re.compile('[' + NAME_START + '][' + NAME_START + '.0-9\u00b7\u0300-\u036f\u203f-\u2040-]*')
+OPEN_TYPES = {'custom', 'other', 'plate', 'scheme'}
 TYPES = {
     'aff': ('aff', 'aff-alternatives'), 'app': ('app', 'app-group'),
     'award': ('award-id', 'award-group'), 'bibr': ('ref', 'element-citation', 'mixed-citation'),
@@ -40,6 +46,7 @@ class Place:
 class Frame:
     place: Place
     table_foot: bool
+    callout: 'Callout' = None
     children: Counter = field(default_factory=Counter)
 
 
@@ -49,6 +56,8 @@ class Callout:
     kind: str
     rid: str
     custom: str
+    has_id: bool
+    has_text: bool = False
 
 
 class InputError(ValueError):
@@ -66,11 +75,17 @@ class Inventory:
         self.prefixes = {}
         self.ids = defaultdict(list)
         self.callouts = []
+        self.invalid_ids = []
         self.parser = expat.ParserCreate(namespace_separator=NS_SEP)
+        self.parser.CharacterDataHandler = self.characters
         self.parser.StartElementHandler = self.start
         self.parser.EndElementHandler = lambda name: self.stack.pop()
         self.parser.EntityDeclHandler = self.reject_entity
         self.parser.SkippedEntityHandler = self.reject_entity
+
+    def characters(self, text):
+        if self.stack and self.stack[-1].callout and text.strip():
+            self.stack[-1].callout.has_text = True
 
     def reject_entity(self, name, *args):
         raise InputError(f'Entity "{name}" requires expansion. Supply XML using literal Unicode or numeric references.')
@@ -92,15 +107,29 @@ class Inventory:
         path = (parent.place.path if parent else '') + f'/{prefix}{name}[{index}]'
         place = Place(path, self.parser.CurrentLineNumber, self.parser.CurrentColumnNumber + 1, name, uri)
         in_foot = (parent.table_foot if parent else False) or (uri == self.namespace and name == 'table-wrap-foot')
-        self.stack.append(Frame(place, in_foot))
-        for attr in dict.fromkeys((attrs.get('id'), attrs.get(XML_NS + NS_SEP + 'id'))):
-            if attr:
-                self.ids[attr].append((place, in_foot))
+        self.stack.append(Frame(place, in_foot, parent.callout if parent else None))
+        owner_ids = set()
+        for key, label in (('id', 'id'), (XML_NS + NS_SEP + 'id', 'xml:id')):
+            if key not in attrs:
+                continue
+            # Expat has already normalized literal attribute whitespace.
+            # XML's non-CDATA normalization then collapses ASCII spaces only.
+            value = ' '.join(part for part in attrs[key].split(' ') if part)
+            if not XML_NAME.fullmatch(value) or (label == 'xml:id' and ':' in value):
+                self.invalid_ids.append((place, label, attrs[key]))
+            elif value not in owner_ids:
+                self.ids[value].append((place, in_foot))
+                owner_ids.add(value)
         if uri == self.namespace and name == 'xref':
-            self.callouts.append(Callout(place, attrs.get('ref-type', ''), attrs.get('rid', ''), attrs.get('custom-type', '')))
+            callout = Callout(place, attrs.get('ref-type', ''), attrs.get('rid', ''),
+                              attrs.get('custom-type', ''), 'id' in attrs)
+            self.callouts.append(callout)
+            self.stack[-1].callout = callout
 
 
-def audit(stream, source, include_links=False):
+def audit(stream, source, include_links=False, profile='general'):
+    if profile not in ('general', 'pmc-xref'):
+        raise ValueError(f'Unknown profile {profile!r}')
     inv = Inventory()
     try:
         inv.parser.ParseFile(stream)
@@ -114,6 +143,9 @@ def audit(stream, source, include_links=False):
         findings.append(dict(code=code, severity=severity, location=asdict(where), message=detail,
                              rid=token, related=[asdict(p) for p in related]))
 
+    for place, label, value in inv.invalid_ids:
+        grammar = 'NCName' if label == 'xml:id' else 'Name'
+        issue('invalid-id', place, f'@{label} requires one XML {grammar}. Repair this identifier.', value)
     for token, hits in inv.ids.items():
         if len(hits) > 1:
             locations = [p for p, _ in hits]
@@ -122,8 +154,21 @@ def audit(stream, source, include_links=False):
         ids = tokens(xref.rid)
         if not ids:
             issue('missing-rid', xref.place, 'Supply an internal target ID or change the callout markup.')
+        if xref.kind and xref.kind not in TYPES and xref.kind not in OPEN_TYPES:
+            issue('unknown-ref-type', xref.place, f'Check @ref-type="{xref.kind}" against the JATS 1.4 vocabulary.',
+                  severity='warning')
         if xref.kind == 'custom' and not xref.custom.strip():
             issue('missing-custom-type', xref.place, 'Name the custom reference type in @custom-type.', severity='warning')
+        if profile == 'pmc-xref':
+            if len(ids) > 1:
+                issue('pmc-multiple-rid', xref.place,
+                      'Use one xref per list item. For a range, link its endpoints around an en dash.')
+            if not xref.kind:
+                issue('pmc-missing-type', xref.place, 'Set @ref-type to match the target object.')
+            if not xref.has_text:
+                issue('pmc-empty-text', xref.place, 'Supply the callout text the reader should see.')
+            if xref.has_id:
+                issue('pmc-xref-id', xref.place, 'Remove @id from this xref and review any links to its ID.')
         seen = set()
         for token in ids:
             if token in seen:
@@ -155,7 +200,7 @@ def audit(stream, source, include_links=False):
                 links.append(dict(source=asdict(xref.place), rid=token, ref_type=xref.kind, status=status,
                                   targets=[asdict(p) for p in owners]))
     findings.sort(key=lambda x: (x['location']['line'], x['location']['column']))
-    report = dict(schema_version=1, source=source, namespaces={v:k for k,v in inv.prefixes.items()},
+    report = dict(schema_version=1, source=source, profile=profile, namespaces={v:k for k,v in inv.prefixes.items()},
                   summary=dict(xrefs=len(inv.callouts), tokens=sum(counts.values()), distinct_ids=len(inv.ids),
                                edge_status=dict(sorted(counts.items())), errors=sum(i['severity']=='error' for i in findings),
                                warnings=sum(i['severity']=='warning' for i in findings)), findings=findings)
@@ -166,7 +211,7 @@ def audit(stream, source, include_links=False):
 
 def human(report):
     s = report['summary']
-    print(f"{report['source']} | {s['xrefs']} callouts | {s['tokens']} target tokens | {s['errors']} errors | {s['warnings']} warnings")
+    print(f"{report['source']} [{report['profile']}] | {s['xrefs']} callouts | {s['tokens']} target tokens | {s['errors']} errors | {s['warnings']} warnings")
     if report['namespaces']:
         print('XPath namespaces', json.dumps(report['namespaces'], ensure_ascii=False))
     for item in report['findings']:
@@ -184,12 +229,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('article', help='article XML file or - for standard input')
     ap.add_argument('--format', choices=('text','json'), default='text')
+    ap.add_argument('--profile', choices=('general', 'pmc-xref'), default='general',
+                    help='also check PMC guidance on linked text, type, @id and single-target @rid')
     ap.add_argument('--links', action='store_true', help='also list every target token and its resolution')
     ap.add_argument('--version', action='version', version=VERSION)
     args = ap.parse_args(argv)
     try:
         with (nullcontext(sys.stdin.buffer) if args.article == '-' else open(args.article, 'rb')) as stream:
-            report = audit(stream, args.article, args.links)
+            report = audit(stream, args.article, args.links, args.profile)
     except (OSError, InputError, LookupError, ValueError) as exc:
         print(f'{ap.prog}: {exc}', file=sys.stderr)
         return 2
