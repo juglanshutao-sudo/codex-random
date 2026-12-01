@@ -850,6 +850,20 @@
     "path": "forkleaf-key"
   },
   {
+    "title": "Form Collision Ledger",
+    "summary": "按 AcroForm 字段树归并多页控件，命名空间合并后重读检查字段与页面定位",
+    "category": "C",
+    "status": "已完成",
+    "source": "form-collision-ledger--7e32a9--p09/project.json",
+    "source_sha256": "d9c5571bb23453a46dfe9a140b739a217b8828a41b344c155ae2884eee02c7f8",
+    "project_id": "20261202-7e32a9-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "run": "python -B ledger.py --help",
+    "batch_id": "20261202-7e32a9",
+    "path": "form-collision-ledger--7e32a9--p09"
+  },
+  {
     "title": "前向账簿 · Forward Ledger",
     "summary": "对照精确路径和高精度参考，找出隐马尔可夫模型前向概率下溢的条件。",
     "category": "F",
@@ -1385,6 +1399,21 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "label-swap-atlas--33bd978d--p03"
+  },
+  {
+    "title": "Label Weave · 标签织层",
+    "summary": "把重叠区间和同时间点标签分配到可编辑的独立层并保留源行标识",
+    "category": "D",
+    "status": "已完成",
+    "source": "label-weave--7e32a9--p07/project.json",
+    "source_sha256": "149266cfe85fb357bf08793cf15e9552aec671706e9a4e95b07072b38123b31c",
+    "project_id": "20261202-7e32a9-P07",
+    "version": "0.3.0",
+    "review": "evidence/review.md",
+    "demo": "evidence/desktop.png",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "batch_id": "20261202-7e32a9",
+    "path": "label-weave--7e32a9--p07"
   },
   {
     "title": "末班调度 · Last Switch",
@@ -3241,6 +3270,21 @@
     "source": "sunset-chaser/README.md",
     "source_sha256": "6875f679716d72218ad4e44b94abcd0d1fddb054852bc3e628d755dce75287fb",
     "path": "sunset-chaser"
+  },
+  {
+    "title": "视口校样 · SVG Viewport Lens",
+    "summary": "独立推导根与嵌套 SVG 视口变换，叠加真实 Chromium CTM 校验",
+    "category": "D",
+    "status": "已完成",
+    "source": "svg-viewport-lens--7e32a9--p08/project.json",
+    "source_sha256": "cdf5e8f305278546c8eebc3dee6d243056387bcb18fb55dd8d59df7199832c68",
+    "project_id": "20261202-7e32a9-P08",
+    "version": "V3",
+    "review": "DESIGN.md",
+    "demo": "evidence/desktop.png",
+    "run": "python3 -m http.server 4178 --bind 127.0.0.1",
+    "batch_id": "20261202-7e32a9",
+    "path": "svg-viewport-lens--7e32a9--p08"
   },
   {
     "title": "关键一票 · Swing Chamber",
