@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a77c75db",
+  "slot": "P12",
+  "project_id": "20261201-a77c75db-P12",
+  "owner": "/root/p12",
+  "claim_event_id": "ae7c329b-a01c-4926-a0f7-dc9984062fcf",
+  "transaction_id": "0d6f7666-5834-4132-b8cf-e1ea0eb00b4a",
+  "attempt_id": "0d6f7666-5834-4132-b8cf-e1ea0eb00b4a",
+  "claim_sequence": 572,
+  "based_on_coordination_commit": "d44108d9c4dd3ea8eacba92d0fc1cdecc6ceab90",
+  "title": "书口暗画工房",
+  "category": "D",
+  "purpose": "制书爱好者制作翻扇书口才可读的逐页图案",
+  "main_user_action": "制书爱好者制作翻扇书口才可读的逐页图案",
+  "core_mechanism": "把原图按页序分配到每叶带位移的边缘条纹，模拟正/反扇开与错页，导出可裁装的页边印样和重组见证",
+  "inputs_outputs": "图案与页数/扇距→工程、逐叶印件和数字扇开复原",
+  "distinct_from_related_projects": [
+    "登记507是圆盘开窗查表，此处是书芯扇开下的叶边采样与遮蔽；册页拼版只排正背页次"
+  ],
+  "project_path": "projects/edge-folio--a77c75db--p12",
+  "work_branch": "lab/20261201-a77c75db",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:22.084273+00:00",
+  "replaces_claim_event": null,
+  "risks": "切边出血、逆序与单页偏差对图像的影响",
+  "validation": "独立重组条带、标定页和保存重开",
+  "blocker_or_next_action": "负责人验证核心机制并交付可运行完整流程"
+}

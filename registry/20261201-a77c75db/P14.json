@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a77c75db",
+  "slot": "P14",
+  "project_id": "20261201-a77c75db-P14",
+  "owner": "/root/p14",
+  "claim_event_id": "96969e13-cfee-496a-b3d9-b9e4821feb52",
+  "transaction_id": "0d6f7666-5834-4132-b8cf-e1ea0eb00b4a",
+  "attempt_id": "0d6f7666-5834-4132-b8cf-e1ea0eb00b4a",
+  "claim_sequence": 574,
+  "based_on_coordination_commit": "d44108d9c4dd3ea8eacba92d0fc1cdecc6ceab90",
+  "title": "改算纸",
+  "category": "G",
+  "purpose": "表格引擎学习者切换条件分支后观察实际重算范围",
+  "main_user_action": "表格引擎学习者切换条件分支后观察实际重算范围",
+  "core_mechanism": "解析含 IF 的单元格表达式，记录实际读取边，增量失效后重连依赖并检测选中分支的环",
+  "inputs_outputs": "表格/编辑→值、重算足迹、动态依赖图与环见证",
+  "distinct_from_related_projects": [
+    "登记267已做持久片段编辑，改为表达式动态依赖；有序页存储无表达式求值"
+  ],
+  "project_path": "projects/branch-sheet--a77c75db--p14",
+  "work_branch": "lab/20261201-a77c75db",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:22.084273+00:00",
+  "replaces_claim_event": null,
+  "risks": "惰性分支、旧边撤销与闭环恢复",
+  "validation": "独立全量重算对拍、非活动分支环",
+  "blocker_or_next_action": "负责人验证核心机制并交付可运行完整流程"
+}

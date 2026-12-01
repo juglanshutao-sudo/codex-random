@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-a77c75db",
+  "slot": "P02",
+  "project_id": "20261201-a77c75db-P02",
+  "owner": "/root/p02",
+  "claim_event_id": "af5302ba-6e99-4c6f-a985-eeb082f90ff3",
+  "transaction_id": "0d6f7666-5834-4132-b8cf-e1ea0eb00b4a",
+  "attempt_id": "0d6f7666-5834-4132-b8cf-e1ea0eb00b4a",
+  "claim_sequence": 562,
+  "based_on_coordination_commit": "d44108d9c4dd3ea8eacba92d0fc1cdecc6ceab90",
+  "title": "热场罗盘",
+  "category": "F",
+  "purpose": "数值分析者选择二维方向和比例步长",
+  "main_user_action": "数值分析者选择二维方向和比例步长",
+  "core_mechanism": "研究二维五点显式格式截断误差的角向抵消点及其随模态旋转的变化，用傅里叶算子分离时空误差",
+  "inputs_outputs": "周期格点和波向→方向性收敛阶、谱衰减与质量",
+  "distinct_from_related_projects": [
+    "登记51比较同预算的扩散方法；本实验预测两个不同的四阶超收敛点并以交换方向证伪"
+  ],
+  "project_path": "projects/heat-compass--a77c75db--p02",
+  "work_branch": "lab/20261201-a77c75db",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:19:22.084273+00:00",
+  "replaces_claim_event": null,
+  "risks": "终时严格对齐、时空离散误差分离",
+  "validation": "轴向与对角模交换抵消点及棋盘模",
+  "blocker_or_next_action": "负责人验证核心机制并交付可运行完整流程"
+}
