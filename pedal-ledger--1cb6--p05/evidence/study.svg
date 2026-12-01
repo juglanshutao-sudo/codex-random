@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 323" width="1000" height="323">
+<title>Pedal Ledger — MIDI release timeline</title>
+<desc>Blue lines show keys held, orange lines show pedal tails. A question mark marks an unresolved endpoint.</desc>
+<style>text{font:13px monospace;fill:#112938}.title{font:bold 25px sans-serif}.sub{font:15px sans-serif}</style>
+<rect width="100%" height="100%" fill="#fcfbf6"/>
+<text x="26" y="40" class="title">Pedal Ledger</text>
+<text x="26" y="68" class="sub">Key held (blue) · CC64 tail (orange) · ? open at file end</text>
+<path d="M175.00 104V307" stroke="#cdd7d6"/><text x="175.00" y="99" text-anchor="middle">0.00s</text>
+<path d="M328.75 104V307" stroke="#cdd7d6"/><text x="328.75" y="99" text-anchor="middle">0.75s</text>
+<path d="M482.50 104V307" stroke="#cdd7d6"/><text x="482.50" y="99" text-anchor="middle">1.50s</text>
+<path d="M636.25 104V307" stroke="#cdd7d6"/><text x="636.25" y="99" text-anchor="middle">2.25s</text>
+<path d="M790.00 104V307" stroke="#cdd7d6"/><text x="790.00" y="99" text-anchor="middle">3.00s</text>
+<g><title>{'onset': 'T2E1', 'release': 'T2E3', 'pedal': 'T3E1', 'end': 'T2E5'}</title><text x="26" y="135">#1 P0/C1 N60</text><path d="M175.00 131H226.25" stroke="#1a6582" stroke-width="7"/><path d="M226.25 131H251.88" stroke="#b45a19" stroke-width="7"/><text x="806" y="135">T2E5 same_pitch_restrike</text></g>
+<g><title>{'onset': 'T4E1', 'release': 'T4E2', 'pedal': None, 'end': 'T4E2'}</title><text x="26" y="160">#2 P0/C2 N48</text><path d="M175.00 156H328.75" stroke="#1a6582" stroke-width="7"/><path d="M328.75 156H328.75" stroke="#b45a19" stroke-width="7"/><text x="806" y="160">T4E2 key_up</text></g>
+<g><title>{'onset': 'T2E2', 'release': 'T2E4', 'pedal': 'T3E1', 'end': 'T3E2'}</title><text x="26" y="185">#3 P0/C1 N64</text><path d="M200.62 181H239.06" stroke="#1a6582" stroke-width="7"/><path d="M239.06 181H431.25" stroke="#b45a19" stroke-width="7"/><text x="806" y="185">T3E2 pedal_up</text></g>
+<g><title>{'onset': 'T2E5', 'release': 'T2E6', 'pedal': 'T3E1', 'end': 'T3E2'}</title><text x="26" y="210">#4 P0/C1 N60</text><path d="M251.88 206H328.75" stroke="#1a6582" stroke-width="7"/><path d="M328.75 206H431.25" stroke="#b45a19" stroke-width="7"/><text x="806" y="210">T3E2 pedal_up</text></g>
+<g><title>{'onset': 'T2E7', 'release': 'T2E8', 'pedal': None, 'end': 'T2E8'}</title><text x="26" y="235">#5 P0/C1 N71</text><path d="M380.00 231H482.50" stroke="#1a6582" stroke-width="7"/><path d="M482.50 231H482.50" stroke="#b45a19" stroke-width="7"/><text x="806" y="235">T2E8 key_up</text></g>
+<g><title>{'onset': 'T4E3', 'release': 'T4E4', 'pedal': None, 'end': 'T4E4'}</title><text x="26" y="260">#6 P0/C2 N55</text><path d="M482.50 256H636.25" stroke="#1a6582" stroke-width="7"/><path d="M636.25 256H636.25" stroke="#b45a19" stroke-width="7"/><text x="806" y="260">T4E4 key_up</text></g>
+<g><title>{'onset': 'T2E9', 'release': 'T2E10', 'pedal': 'T3E3', 'end': None}</title><text x="26" y="285">#7 P0/C1 N69</text><path d="M585.00 281H713.12" stroke="#1a6582" stroke-width="7"/><path d="M713.12 281H790.00" stroke="#b45a19" stroke-width="7"/><text x="806" y="285">? open_at_eof</text></g>
+</svg>
