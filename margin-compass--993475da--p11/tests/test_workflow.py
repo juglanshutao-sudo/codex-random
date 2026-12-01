@@ -90,6 +90,15 @@ class DeskewTest(unittest.TestCase):
         self.assertAlmostEqual(float(np.mean(errors)), h["v1_learned_all_estimable"]["mae_deg"], places=3)
         self.assertLess(h["v1_learned_all_estimable"]["mae_deg"], h["v0_coarse"]["mae_deg"])
 
+    def test_continuous_baselines_match_per_page_errors(self):
+        h = json.loads((ROOT / "evidence/holdout.json").read_text())
+        for metric, field in (("unfitted_centroid", "centroid_deg"),
+                              ("unfitted_parabola", "parabola_deg")):
+            errors = [abs(row[field] - row["truth_deg"]) for row in h["rows"]
+                      if row[field] is not None]
+            self.assertEqual(h[metric]["count"], len(errors))
+            self.assertAlmostEqual(h[metric]["mae_deg"], sum(errors) / len(errors), places=3)
+
     def test_multipage_input(self):
         path = self.out / "pages.tiff"
         page = Image.new("RGB", (30, 40))
