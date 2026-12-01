@@ -1,6 +1,7 @@
 """Zero-thickness Wicksell section experiment for two known sphere radii."""
 import argparse
 import csv
+from confidence import exact_binomial, wilson
 import json
 import math
 from pathlib import Path
@@ -40,20 +41,26 @@ def estimates(k, n, a, b):
                 dual_outside=int(q > t))
 
 
-def interval(k, n, a, b):
+def mapped_interval(observed_interval, a, b):
     u, gap, t = geometry(a, b)
-    # Ordinary 95% Wilson score interval for Bin(n,q), intersected with [0,t].
-    z = 1.959963984540054
-    q = k / n
-    d = 1 + z*z/n
-    center = (q + z*z/(2*n))/d
-    half = z * math.sqrt(q*(1-q)/n + z*z/(4*n*n))/d
-    lo = max(0, center - half) if k else 0.0
-    hi = min(t, center + half) if k < n else t
-    if lo > hi:
-        return None
-    return [0.0 if lo == 0 else invert(lo, u, gap, t)[0],
-            1.0 if hi == t else invert(hi, u, gap, t)[0]]
+    lower, upper = observed_interval
+    upper = min(t, upper)
+    p_interval = None
+    if lower <= upper:
+        p_interval = [0.0 if lower == 0 else invert(lower, u, gap, t)[0],
+                      1.0 if upper == t else invert(upper, u, gap, t)[0]]
+    return dict(status="compatible" if p_interval is not None else "empty_model_intersection",
+                fraction=p_interval, observed_q_interval=observed_interval, maximum_model_q=t)
+
+
+def interval(k, n, a, b):
+    """V1 Wilson interval API retained for repeatable external checks."""
+    return mapped_interval(wilson(k, n), a, b)["fraction"]
+
+
+def inference_intervals(k, n, a, b):
+    return dict(wilson95=mapped_interval(wilson(k, n), a, b),
+                clopper_pearson95=mapped_interval(exact_binomial(k, n), a, b))
 
 
 def draw(a, b, p, n, seed, path, floor=0.0):
@@ -110,7 +117,9 @@ def read_profiles(path, a, b):
                 raise ValueError(f"invalid profile_radius or extra field at row {reader.line_num}") from None
             n += 1
             k += x > a
-    return dict(**estimates(k, n, a, b), dual_wilson95=interval(k, n, a, b))
+    point = estimates(k, n, a, b)
+    intervals = inference_intervals(k, n, a, b)
+    return dict(**point, dual_wilson95=intervals["wilson95"]["fraction"], intervals=intervals)
 
 
 def write_rows(path, rows, columns):
