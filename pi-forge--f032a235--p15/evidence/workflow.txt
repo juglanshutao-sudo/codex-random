@@ -1,0 +1,7 @@
+drag {'verified': True, 'rank': 3, 'nullity': 2, 'field': 'Q'} ['F/(rho*v^2*ell^2)', 'mu/(rho*v*ell)']
+pendulum {'verified': True, 'rank': 2, 'nullity': 1, 'field': 'Q'} ['period^2*g/ell']
+pipe {'verified': True, 'rank': 3, 'nullity': 4, 'field': 'Q'} ['dp/(rho*v^2)', 'length/diameter', 'mu/(diameter*rho*v)', 'epsilon/diameter']
+dimensionless {'verified': True, 'rank': 0, 'nullity': 2, 'field': 'Q'} ['porosity', 'area_ratio']
+reynolds exit 0 {'formula': 'rho*v*ell/mu', 'dimensionless': True, 'residual': {'M': '0', 'L': '0', 'T': '0'}, 'basis_powers': ['0', '-1']}
+pipe-friction exit 0 {'formula': 'dp*diameter/(length*rho*v^2)', 'dimensionless': True, 'residual': {'M': '0', 'L': '0', 'T': '0'}, 'basis_powers': ['1', '-1', '0', '0']}
+pressure-mistake exit 1 {'formula': 'F/(rho*v^2*ell)', 'dimensionless': False, 'residual': {'M': '0', 'L': '1', 'T': '0'}}

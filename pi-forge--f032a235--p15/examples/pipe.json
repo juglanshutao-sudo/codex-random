@@ -1,0 +1,13 @@
+{
+  "dimensions": ["M", "L", "T"],
+  "repeating": ["rho", "v", "diameter"],
+  "variables": [
+    {"name": "dp",       "powers": {"M": 1, "L": -1, "T": -2}},
+    {"name": "length",   "powers": {"L": 1}},
+    {"name": "diameter", "powers": {"L": 1}},
+    {"name": "rho",      "powers": {"M": 1, "L": -3}},
+    {"name": "v",        "powers": {"L": 1, "T": -1}},
+    {"name": "mu",       "powers": {"M": 1, "L": -1, "T": -1}},
+    {"name": "epsilon",  "powers": {"L": 1}}
+  ]
+}
