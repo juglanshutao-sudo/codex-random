@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P03",
+  "project_id": "20261201-b50fa832-P03",
+  "owner": "/root/p03",
+  "claim_event_id": "aaf33f3d-965a-4db3-b767-0c3de760173c",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 19,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "Index00",
+  "category": "C",
+  "purpose": "Audio archivists map CD track pregaps when preparing track exports.",
+  "main_user_action": "Audio archivists map CD track pregaps when preparing track exports.",
+  "core_mechanism": "Allocate INDEX 00/01 sectors across file and track boundaries with explicit pregap attribution.",
+  "inputs_outputs": "CUE and PCM WAVE → source span ledger and verifiable track exports.",
+  "distinct_from_related_projects": [
+    "Unlike Roomtone Lab acoustic simulation, this addresses sample ownership and reconstruction."
+  ],
+  "project_path": "projects/index00--b50fa832--p03",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

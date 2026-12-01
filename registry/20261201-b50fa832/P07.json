@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P07",
+  "project_id": "20261201-b50fa832-P07",
+  "owner": "/root/p07",
+  "claim_event_id": "1bd87002-6165-4bad-8757-5b9fea3745c1",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 23,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "Where Did the Rain Fall?",
+  "category": "F",
+  "purpose": "Hydrologists bound how much rain can be localized inside tipping-bucket intervals.",
+  "main_user_action": "Hydrologists bound how much rain can be localized inside tipping-bucket intervals.",
+  "core_mechanism": "Compute sharp per-bin feasible accumulation bounds under finite maximum intensity; compare point estimates with alternative compatible rain histories.",
+  "inputs_outputs": "Tip times, bucket depth and cap → bin bounds, baselines and identifying counterexamples.",
+  "distinct_from_related_projects": [
+    "Unlike Divide Atlas terrain flow, this studies time-sensor identifiability."
+  ],
+  "project_path": "projects/rain-interval--b50fa832--p07",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

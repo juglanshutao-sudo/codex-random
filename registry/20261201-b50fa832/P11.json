@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P11",
+  "project_id": "20261201-b50fa832-P11",
+  "owner": "/root/p11",
+  "claim_event_id": "4c7ab93e-36e1-435f-bd4d-2aa560683257",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 27,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "RevisitCarry",
+  "category": "C",
+  "purpose": "Web archivists export a selection that still resolves deduplicated HTTP captures offline.",
+  "main_user_action": "Web archivists export a selection that still resolves deduplicated HTTP captures offline.",
+  "core_mechanism": "Resolve WARC revisit records against their payload origins, trace dependencies, surface missing or ambiguous records and export a self-contained subset.",
+  "inputs_outputs": "WARC inputs and record selection → closure, portable archive and origin manifest.",
+  "distinct_from_related_projects": [
+    "Unlike the concurrent BagIt manifest auditor, this resolves cross-record web capture semantics and referenced bodies."
+  ],
+  "project_path": "projects/revisit-carry--b50fa832--p11",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

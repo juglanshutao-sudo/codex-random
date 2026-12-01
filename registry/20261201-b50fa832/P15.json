@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P15",
+  "project_id": "20261201-b50fa832-P15",
+  "owner": "/root/p15",
+  "claim_event_id": "00d78b89-d0ed-4c49-871e-66a014743efb",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 31,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "SeamSheet",
+  "category": "D",
+  "purpose": "Sewists reconstruct a large drawing from overlapping tiled pattern PDFs.",
+  "main_user_action": "Sewists reconstruct a large drawing from overlapping tiled pattern PDFs.",
+  "core_mechanism": "Recover shuffled and missing tiles from overlap features, check ambiguity, assemble a physical-scale page with diagnostics.",
+  "inputs_outputs": "Tiled vector or raster PDF and geometry → large-scale composite and alignment report.",
+  "distinct_from_related_projects": [
+    "Unlike lattice weaving inversion, this registers drawing fragments in physical units."
+  ],
+  "project_path": "projects/seam-sheet--b50fa832--p15",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

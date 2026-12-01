@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P04",
+  "project_id": "20261201-b50fa832-P04",
+  "owner": "/root/p04",
+  "claim_event_id": "b92ed46c-369c-4c4d-8d01-a6d2311cfa53",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 20,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "EmbossFold",
+  "category": "C",
+  "purpose": "Braille production staff plan volume boundaries that preserve duplex embossing.",
+  "main_user_action": "Braille production staff plan volume boundaries that preserve duplex embossing.",
+  "core_mechanism": "Repack PEF sections subject to sheet budgets, recto starts and geometry, retaining embossed rows.",
+  "inputs_outputs": "PEF document and budget → reordered volume structure and sheet audit.",
+  "distinct_from_related_projects": [
+    "Unlike Foldroom eight-page print imposition, this preserves tactile duplex section semantics."
+  ],
+  "project_path": "projects/emboss-fold--b50fa832--p04",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

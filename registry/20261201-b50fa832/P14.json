@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P14",
+  "project_id": "20261201-b50fa832-P14",
+  "owner": "/root/p14",
+  "claim_event_id": "e981eba5-3276-4818-870f-8c87ea9e93b0",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 30,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "Vintage Ledger",
+  "category": "G",
+  "purpose": "Analysts replay historical releases and quantify corrections in published statistics.",
+  "main_user_action": "Analysts replay historical releases and quantify corrections in published statistics.",
+  "core_mechanism": "Store observations with reference and release dates and reconstruct as-of views with revision attribution.",
+  "inputs_outputs": "Release rows and cutoffs → historically correct snapshot and changed-report audit.",
+  "distinct_from_related_projects": [
+    "Unlike physical-material ledgers, this is a data revision engine."
+  ],
+  "project_path": "projects/vintage-ledger--b50fa832--p14",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

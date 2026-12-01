@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P02",
+  "project_id": "20261201-b50fa832-P02",
+  "owner": "/root/p02",
+  "claim_event_id": "a220944b-7c28-4218-9e42-617ef50812a6",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 18,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "SpreadLedger",
+  "category": "C",
+  "purpose": "Newspaper archivists reconcile issue reading order and digitized page files.",
+  "main_user_action": "Newspaper archivists reconcile issue reading order and digitized page files.",
+  "core_mechanism": "Resolve METS file groups and physical/logical structMap references into a provenance-preserving page crosswalk.",
+  "inputs_outputs": "METS issue XML → ordered page inventory and contradictions.",
+  "distinct_from_related_projects": [
+    "Unlike Forkbook jump-page writing, this reconciles archival objects."
+  ],
+  "project_path": "projects/spread-ledger--b50fa832--p02",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

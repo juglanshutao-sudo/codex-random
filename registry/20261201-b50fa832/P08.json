@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P08",
+  "project_id": "20261201-b50fa832-P08",
+  "owner": "/root/p08",
+  "claim_event_id": "e69f73a1-4014-475f-bd8c-a848c2bf1966",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 24,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "The Last Seat",
+  "category": "F",
+  "purpose": "Researchers audit sensitivity of equal-proportions apportionment to changed population counts.",
+  "main_user_action": "Researchers audit sensitivity of equal-proportions apportionment to changed population counts.",
+  "core_mechanism": "Find minimum integral population perturbations under a declared change model that alter allocation, with exact priority comparisons and witnesses.",
+  "inputs_outputs": "Populations and seat count → seat ledger, minimal witness and oracle comparisons.",
+  "distinct_from_related_projects": [
+    "Unlike weighing puzzles, this checks arithmetic decision margins."
+  ],
+  "project_path": "projects/last-seat--b50fa832--p08",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

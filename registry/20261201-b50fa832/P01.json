@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P01",
+  "project_id": "20261201-b50fa832-P01",
+  "owner": "/root/p01",
+  "claim_event_id": "fda116f7-f795-4076-8cf5-ec6f335d1239",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 17,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "EpochWeave",
+  "category": "C",
+  "purpose": "Seismic data curators align waveform coverage with instrument calibration epochs.",
+  "main_user_action": "Seismic data curators align waveform coverage with instrument calibration epochs.",
+  "core_mechanism": "Intersect sample-clock intervals with StationXML channel epochs and classify uncovered, multiply covered and boundary samples.",
+  "inputs_outputs": "StationXML and segment coverage → sample-indexed audit and exception report.",
+  "distinct_from_related_projects": [
+    "Unlike Echo Survey room-echo inversion, this audits temporal instrument metadata."
+  ],
+  "project_path": "projects/epoch-weave--b50fa832--p01",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}

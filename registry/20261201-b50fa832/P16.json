@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-b50fa832",
+  "slot": "P16",
+  "project_id": "20261201-b50fa832-P16",
+  "owner": "/root/p16",
+  "claim_event_id": "fda1b0ce-1d56-46d8-8117-f90c4d2d4534",
+  "transaction_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "attempt_id": "643ffe50-5ace-4819-99e3-9d4659124043",
+  "claim_sequence": 32,
+  "based_on_coordination_commit": "1e91c0b985fbc9096e011c7474df3e6cf3e44d90",
+  "title": "OCR Jury",
+  "category": "E",
+  "purpose": "Digitization editors reconcile conflicting OCR transcripts with accountable learned confidence.",
+  "main_user_action": "Digitization editors reconcile conflicting OCR transcripts with accountable learned confidence.",
+  "core_mechanism": "Train an offline statistical character-error model from aligned labeled data, fuse multiple OCR hypotheses and expose uncertainty and provenance.",
+  "inputs_outputs": "Training examples and competing OCR lines → editable consensus and evaluation.",
+  "distinct_from_related_projects": [
+    "Unlike glyph art and image filters, this is a trained text recognition postprocessor."
+  ],
+  "project_path": "projects/ocr-jury--b50fa832--p16",
+  "work_branch": "lab/20261201-b50fa832",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:03:48.229374+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Owner V0 core feasibility and V1 end-to-end development."
+}
