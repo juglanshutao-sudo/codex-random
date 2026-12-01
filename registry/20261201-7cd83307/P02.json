@@ -21,8 +21,8 @@
   ],
   "project_path": "projects/origin-area--7cd83307--p02",
   "work_branch": "lab/20261201-7cd83307",
-  "status": "in_development",
-  "last_material_progress_at": "2026-12-01T18:50:26.432660+00:00",
-  "blocker_or_next_action": "V0 design and binary-input area separated at offsets 2^30 and 2^54",
+  "status": "under_review",
+  "last_material_progress_at": "2026-12-01T19:00:21.551459+00:00",
+  "blocker_or_next_action": "V1 af0f5a3 reproduced; reviewer changes to matched baseline and custom sweep verdict required.",
   "design_risks": "Two exact oracles and cancellation; loss at input may dominate; sweep scales, orientations and adversarial polygons."
 }
