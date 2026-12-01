@@ -29,6 +29,15 @@ class HalftoneTests(unittest.TestCase):
         direct = [[a[i:i+3, j:j+3].mean() for j in range(3)] for i in range(4)]
         np.testing.assert_allclose(box_mean(a, 3), direct)
 
+    def test_diagonal_target_includes_all_exact_boundary_pixels(self):
+        from experiment import run
+        with TemporaryDirectory() as tmp:
+            run(Path(tmp), 32)
+            with Image.open(Path(tmp) / 'images' / 'edge-45-source.png') as src:
+                pixels = np.asarray(src)
+            boundary = np.fliplr(pixels).diagonal()
+            np.testing.assert_array_equal(boundary, np.full(32, 77))
+
     def test_image_contract(self):
         with TemporaryDirectory() as tmp:
             p = Path(tmp)/'sample.png'

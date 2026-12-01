@@ -53,14 +53,14 @@
 - [译稿发布差分](../../po-release-delta--33bd978d--p06/) · 研发与独立审查通过。上下文键、复数槽、模糊状态和 printf 参数绑定差分 [体验](../../po-release-delta--33bd978d--p06/evidence/demo.txt) [审查](../../po-release-delta--33bd978d--p06/reviews/README.md)
 - [图幅落界](../../raster-footfall--8fd9--p07/) · in_review。六参 world file 像素中心仿射映射、半格边界和可逆性诊断
 - [Reciprocal Log](../../reciprocal-log--a83f6b--p07/) · 已登记。按双方呼号、频段和时间容差构造候选，互证收发交换并隔离重复、缺失和歧义
-- [同分审计 · Score Tie](../../score-tie--a9f31e--p08/) · 在研。根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献
+- [Score Tie · 瑞士制同分复核](../../score-tie--a9f31e--p08/) · 审查中。根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献
 - [Sieve Passport](../../sieve-passport--a93e6c--p07/) · V1 已验证，待独立评审。累计通过率及对数粒径内插，量程外分位删失
 - [同期录音 · Splicemark](../../splicemark-bwf--c1d9afb7--p06/) · 独立审查中。解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道 [体验](../../splicemark-bwf--c1d9afb7--p06/demo/overlap/audition.wav)
 - [暗房试条账](../../stopstrip-ledger--2791--p05/) · 独立审查中。几何挡位量化到秒表刻度，以真实遮盖序列积分纸区剂量 [体验](../../stopstrip-ledger--2791--p05/examples/thirds.svg)
-- [翻译记忆检索 · TM Concord](../../tm-concord--a9f31e--p06/) · 在研。TMX 混合内容的源目标配对与语言方向、精确词短语/模糊检索、来源定位
+- [翻译记忆检索 · TM Concord](../../tm-concord--a9f31e--p06/) · 审查中。TMX 混合内容的源目标配对与语言方向、精确词短语/模糊检索、来源定位
 - [打印盘坐标核对](../../tray-survey--33bd978d--p08/) · 已登记，待开发波次。复合对象与仿射坐标逐层合成，按文件单位换算，计算精确实例空间极值与见证顶点
 - [Turn Rest](../../turn-rest--a83f6b--p05/) · V0 已运行。合并声部发声区间并在候选小节边界量化空闲 [体验](../../turn-rest--a83f6b--p05/evidence/v0.txt)
-- [Variant Folio · 见证读本与校勘表](../../variant-folio--a9f31e--p07/) · V1 冻结待审。解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本 [体验](../../variant-folio--a9f31e--p07/evidence/chaucer.tsv)
+- [Variant Folio · 见证读本与校勘表](../../variant-folio--a9f31e--p07/) · 审查中。解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本 [体验](../../variant-folio--a9f31e--p07/evidence/chaucer.tsv)
 
 ## 创作工具（8）
 
@@ -89,7 +89,7 @@
 - [Clock Corridor](../../clock-corridor--a83f6b--p01/) · V1 独立审查中。四时间戳导出上下界并在时窗内相交，分析偏差和覆盖 [体验](../../clock-corridor--a83f6b--p01/evidence/decision.json)
 - [竞逐时钟 · Competing Clocks](../../competing-clocks--d87c50--p04/) · 独立评审中。使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。 [体验](../../competing-clocks--d87c50--p04/results/decisions.csv)
 - [并路电阻簿](../../current-weave--8fd9--p03/) · in_review。Kirchhoff 节点解、短路程串联近似与删边灵敏度，考察并联分流
-- [循环谱与测量刻度 · Cycle Amplitude](../../cycle-amplitude--a9f31e--p02/) · 审查中。四点/栈式雨流循环与量化前后幅值幂和对照，保留半循环并扫描分辨率
+- [循环谱与测量刻度 · Cycle Amplitude](../../cycle-amplitude--a9f31e--p02/) · 完成。四点/栈式雨流循环与量化前后幅值幂和对照，保留半循环并扫描分辨率 [体验](../../cycle-amplitude--a9f31e--p02/evidence/resolution.png) [审查](../../cycle-amplitude--a9f31e--p02/docs/review.md)
 - [Deadline Glass](../../deadline-glass--a93e6c--p14/) · 已登记，研发中。独立事件队列模拟抢占式EDF和固定优先级
 - [Foldback Bench 折返音台](../../foldback-bench--2791--p01/) · 独立审查中。带限窗化核相对线性插值的通带与混叠逐频证伪 [体验](../../foldback-bench--2791--p01/results/two-tone-linear.wav)
 - [前向账簿 · Forward Ledger](../../forward-ledger--d87c50--p02/) · 独立评审中。对照精确路径和高精度参考，找出隐马尔可夫模型前向概率下溢的条件。 [体验](../../forward-ledger--d87c50--p02/evidence/results/summary.json)
@@ -98,7 +98,7 @@
 - [失温空窗](../../gap-thermograph--2791--p04/) · 独立审查中。保持、线性、形状保持分段曲线求交及同观测异真值下界 [体验](../../gap-thermograph--2791--p04/evidence/v1/figure.png)
 - [Hankel Decay](../../hankel-decay--7e32a9--p01/) · 已完成。Hankel 矩阵铅笔估计复极点并与插值 FFT 峰值比较 [审查](../../hankel-decay--7e32a9--p01/review.md)
 - [House Step](../../house-step--a83f6b--p03/) · V1 独立审查中。最大余数与 Webster 对照，以整数证书区分并列和无并列的增额悖论 [体验](../../house-step--a83f6b--p03/evidence/v1/first.json)
-- [墨点预算 · Ink Budget](../../ink-budget--a9f31e--p04/) · 审查中。Bayer 与误差扩散策略的密度、边缘与方向指标
+- [墨点预算 · Ink Budget](../../ink-budget--a9f31e--p04/) · 完成。Bayer 与误差扩散策略的密度、边缘与方向指标 [体验](../../ink-budget--a9f31e--p04/evidence/default/plate.png) [审查](../../ink-budget--a9f31e--p04/docs/review.md)
 - [断续需求试验场](../../intermittent-desk--4326--p03/) · 独立审查中。无前视滚动回测 Croston、SBA 与基线，区分稳态和变点 [体验](../../intermittent-desk--4326--p03/README.md)
 - [标注交换图谱](../../label-swap-atlas--33bd978d--p03/) · 研发与独立审查通过。矩形冲突图、1换2局部搜索、分支限界预言机 [体验](../../label-swap-atlas--33bd978d--p03/evidence/atlas.html) [审查](../../label-swap-atlas--33bd978d--p03/reviews/README.md)
 - [插值节点席](../../node-verdict--4326--p01/) · 独立审查中。重心多项式插值的等距与 Chebyshev–Lobatto 节点，区分函数逼近和数据扰动放大 [体验](../../node-verdict--4326--p01/comparison.png)

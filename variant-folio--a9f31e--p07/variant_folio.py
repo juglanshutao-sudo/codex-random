@@ -103,15 +103,15 @@ class Edition:
             for cand in self.candidates[app]:
                 if not cand.get("wit"):
                     descendants = set()
-                    for nested in cand.iterdescendants(TEI+"app"):
-                        if nested not in self.candidates:
-                            continue
-                        # Skip nested apps reached only through another app here:
-                        # its direct candidate set already accounts for reachability.
-                        if next(nested.iterancestors(TEI+"app"), None) is not app:
-                            continue
+
+                    def collect(nested):
                         for child in self.candidates[nested]:
-                            descendants.update(self.support[child] | self.derived.get(child,set()))
+                            descendants.update(self.support[child] | self.derived.get(child, set()))
+                        return ""
+
+                    # Walk the same editorial choices as the text renderer. Its
+                    # app callback visits the first active apparatus on each path.
+                    self.render(cand, collect)
                     self.derived[cand] = descendants
 
     def where(self, node):

@@ -1,0 +1,613 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 71629,
+  "sizes": [
+    8192,
+    131072
+  ],
+  "queries_per_batch": 64,
+  "repeats": 3,
+  "cases": [
+    {
+      "shape": "uniform",
+      "n": 8192,
+      "build_ns": 11915808,
+      "file_bytes": 40852,
+      "sizes": {
+        "length": 8192,
+        "distinct": 3564,
+        "levels": 12,
+        "dictionary_bytes": 28512,
+        "bitvector_bytes": 12288,
+        "rank_directory_bytes": 1632
+      },
+      "before_build": {
+        "VmHWM": 14082048,
+        "VmRSS": 14082048
+      },
+      "after_build": {
+        "VmHWM": 14319616,
+        "VmRSS": 14319616
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13840384,
+          "VmRSS": 13840384
+        },
+        "after": {
+          "VmHWM": 13885440,
+          "VmRSS": 13885440
+        },
+        "index_object_bytes": 46944,
+        "load_ns": 5113140
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            898966,
+            704782,
+            719344
+          ],
+          "direct_ns": [
+            41202,
+            27501,
+            22374
+          ],
+          "median_speedup": 0.038,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1491098,
+            1445920,
+            1537278
+          ],
+          "direct_ns": [
+            66090,
+            64427,
+            63817
+          ],
+          "median_speedup": 0.043,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            1033809,
+            969231,
+            1123384
+          ],
+          "direct_ns": [
+            27055506,
+            30770767,
+            25884100
+          ],
+          "median_speedup": 26.171,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            1709829,
+            1604399,
+            1651300
+          ],
+          "direct_ns": [
+            13439304,
+            12511686,
+            12138233
+          ],
+          "median_speedup": 7.577,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "shape": "constant",
+      "n": 8192,
+      "build_ns": 849070,
+      "file_bytes": 60,
+      "sizes": {
+        "length": 8192,
+        "distinct": 1,
+        "levels": 0,
+        "dictionary_bytes": 8,
+        "bitvector_bytes": 0,
+        "rank_directory_bytes": 0
+      },
+      "before_build": {
+        "VmHWM": 13840384,
+        "VmRSS": 13840384
+      },
+      "after_build": {
+        "VmHWM": 13852672,
+        "VmRSS": 13852672
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13836288,
+          "VmRSS": 13836288
+        },
+        "after": {
+          "VmHWM": 13860864,
+          "VmRSS": 13860864
+        },
+        "index_object_bytes": 252,
+        "load_ns": 91168
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            26419,
+            25889,
+            43115
+          ],
+          "direct_ns": [
+            13490,
+            12930,
+            12789
+          ],
+          "median_speedup": 0.489,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            152670,
+            43115,
+            41542
+          ],
+          "direct_ns": [
+            52930,
+            67512,
+            51899
+          ],
+          "median_speedup": 1.228,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            45599,
+            25859,
+            25999
+          ],
+          "direct_ns": [
+            1332049,
+            1222774,
+            1405259
+          ],
+          "median_speedup": 51.235,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            58789,
+            85359,
+            43145
+          ],
+          "direct_ns": [
+            9869552,
+            9564812,
+            9879938
+          ],
+          "median_speedup": 167.881,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "shape": "skew97",
+      "n": 8192,
+      "build_ns": 6518759,
+      "file_bytes": 9972,
+      "sizes": {
+        "length": 8192,
+        "distinct": 216,
+        "levels": 8,
+        "dictionary_bytes": 1728,
+        "bitvector_bytes": 8192,
+        "rank_directory_bytes": 1088
+      },
+      "before_build": {
+        "VmHWM": 13848576,
+        "VmRSS": 13848576
+      },
+      "after_build": {
+        "VmHWM": 13869056,
+        "VmRSS": 13869056
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13836288,
+          "VmRSS": 13836288
+        },
+        "after": {
+          "VmHWM": 13877248,
+          "VmRSS": 13877248
+        },
+        "index_object_bytes": 12996,
+        "load_ns": 401225
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            513574,
+            481836,
+            469538
+          ],
+          "direct_ns": [
+            16555,
+            14161,
+            13601
+          ],
+          "median_speedup": 0.029,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            967559,
+            967218,
+            943233
+          ],
+          "direct_ns": [
+            76986,
+            51958,
+            51157
+          ],
+          "median_speedup": 0.054,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 4096,
+          "indexed_ns": [
+            516999,
+            497741,
+            477750
+          ],
+          "direct_ns": [
+            3442821,
+            5968049,
+            3655572
+          ],
+          "median_speedup": 7.344,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 4096,
+          "indexed_ns": [
+            1039327,
+            1096874,
+            982922
+          ],
+          "direct_ns": [
+            10469426,
+            10673014,
+            9906798
+          ],
+          "median_speedup": 10.073,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "shape": "uniform",
+      "n": 131072,
+      "build_ns": 172839607,
+      "file_bytes": 229428,
+      "sizes": {
+        "length": 131072,
+        "distinct": 4096,
+        "levels": 12,
+        "dictionary_bytes": 32768,
+        "bitvector_bytes": 196608,
+        "rank_directory_bytes": 24672
+      },
+      "before_build": {
+        "VmHWM": 18812928,
+        "VmRSS": 18812928
+      },
+      "after_build": {
+        "VmHWM": 23158784,
+        "VmRSS": 20127744
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13844480,
+          "VmRSS": 13844480
+        },
+        "after": {
+          "VmHWM": 14024704,
+          "VmRSS": 13889536
+        },
+        "index_object_bytes": 259696,
+        "load_ns": 6766293
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            857563,
+            861950,
+            729349
+          ],
+          "direct_ns": [
+            40341,
+            27822,
+            21793
+          ],
+          "median_speedup": 0.032,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            1888848,
+            1477608,
+            1837691
+          ],
+          "direct_ns": [
+            67542,
+            119029,
+            65859
+          ],
+          "median_speedup": 0.037,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            1145418,
+            780787,
+            722951
+          ],
+          "direct_ns": [
+            529660542,
+            543885191,
+            601340345
+          ],
+          "median_speedup": 696.586,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            2394200,
+            2584959,
+            2316604
+          ],
+          "direct_ns": [
+            269357447,
+            266457497,
+            313110936
+          ],
+          "median_speedup": 112.504,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "shape": "constant",
+      "n": 131072,
+      "build_ns": 26576687,
+      "file_bytes": 60,
+      "sizes": {
+        "length": 131072,
+        "distinct": 1,
+        "levels": 0,
+        "dictionary_bytes": 8,
+        "bitvector_bytes": 0,
+        "rank_directory_bytes": 0
+      },
+      "before_build": {
+        "VmHWM": 14888960,
+        "VmRSS": 14888960
+      },
+      "after_build": {
+        "VmHWM": 16908288,
+        "VmRSS": 14901248
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13832192,
+          "VmRSS": 13832192
+        },
+        "after": {
+          "VmHWM": 13856768,
+          "VmRSS": 13856768
+        },
+        "index_object_bytes": 252,
+        "load_ns": 111267
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            26811,
+            25929,
+            25709
+          ],
+          "direct_ns": [
+            13420,
+            13079,
+            12739
+          ],
+          "median_speedup": 0.504,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            46631,
+            54272,
+            42204
+          ],
+          "direct_ns": [
+            67733,
+            51548,
+            177858
+          ],
+          "median_speedup": 1.453,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            81432,
+            26911,
+            28183
+          ],
+          "direct_ns": [
+            27721182,
+            22799360,
+            21826654
+          ],
+          "median_speedup": 808.976,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            71087,
+            44897,
+            43465
+          ],
+          "direct_ns": [
+            184792892,
+            223709923,
+            191583044
+          ],
+          "median_speedup": 4267.168,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "shape": "skew97",
+      "n": 131072,
+      "build_ns": 199124183,
+      "file_bytes": 216820,
+      "sizes": {
+        "length": 131072,
+        "distinct": 2520,
+        "levels": 12,
+        "dictionary_bytes": 20160,
+        "bitvector_bytes": 196608,
+        "rank_directory_bytes": 24672
+      },
+      "before_build": {
+        "VmHWM": 14995456,
+        "VmRSS": 14995456
+      },
+      "after_build": {
+        "VmHWM": 18186240,
+        "VmRSS": 16216064
+      },
+      "fresh_loader": {
+        "before": {
+          "VmHWM": 13840384,
+          "VmRSS": 13840384
+        },
+        "after": {
+          "VmHWM": 13893632,
+          "VmRSS": 13885440
+        },
+        "index_object_bytes": 246296,
+        "load_ns": 4691044
+      },
+      "runs": [
+        {
+          "op": "kth",
+          "width": 16,
+          "indexed_ns": [
+            777082,
+            811133,
+            735279
+          ],
+          "direct_ns": [
+            20190,
+            16395,
+            15363
+          ],
+          "median_speedup": 0.021,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 16,
+          "indexed_ns": [
+            2331696,
+            1685372,
+            1693464
+          ],
+          "direct_ns": [
+            83005,
+            83646,
+            88203
+          ],
+          "median_speedup": 0.049,
+          "mismatches": 0
+        },
+        {
+          "op": "kth",
+          "width": 65536,
+          "indexed_ns": [
+            1632341,
+            1639643,
+            1152387
+          ],
+          "direct_ns": [
+            74409212,
+            84626894,
+            76744534
+          ],
+          "median_speedup": 47.015,
+          "mismatches": 0
+        },
+        {
+          "op": "count",
+          "width": 65536,
+          "indexed_ns": [
+            1966576,
+            1603398,
+            1548625
+          ],
+          "direct_ns": [
+            204100281,
+            194572624,
+            192854303
+          ],
+          "median_speedup": 121.35,
+          "mismatches": 0
+        }
+      ]
+    }
+  ]
+}
