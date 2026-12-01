@@ -1,0 +1,10 @@
+['check', 'demo/shoal.json', 'rotate.png', 'rotation-audit'] 0 PASS | 4 views | 0 wrong sampled pixels | density OK | rotation-audit/preflight.json 
+['check', 'demo/shoal.json', 'anisotropic.png', 'anisotropic-check'] 1 FAIL | 4 views | 0 wrong sampled pixels | density failed | anisotropic-check/preflight.json 
+['init', 'high.json', 'high0.png', 'high1.png'] 0 saved high.json | 2 ordered views 
+['build', 'high.json', 'high-proof'] 0 PASS | 2 views | 0 wrong sampled pixels | density OK | high-proof/preflight.json 
+16-bit decoded as: [('RGB', (35, 69, 103)), ('RGB', (35, 69, 103))]
+demo/proof/interlaced.png (1200, 780) (599.9988, 599.9988) 1
+demo/proof/pitch-chart.png (3661, 1818) (599.9988, 599.9988) 1
+demo/tilt.gif (600, 390) None 6
+['chart', 'demo/too-fine.json', 'fine'] 0 fine/pitch-chart.png | 7 candidate bands 
+7 fine candidates / distinct bands: 1
