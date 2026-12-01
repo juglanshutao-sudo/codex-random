@@ -1,1 +1,45 @@
-{"name":"Pedal Passage","value":"Playable arrangements for pedal harp","mechanism":"Dynamic programming across chord spellings and seven foot-controlled pitch classes, reconstructing minimum-cost pedal transitions with an infeasible-chord witness.","user_action":"Import a timed chromatic chord sequence and inspect a lever-by-lever performance chart.","difference":"Historical music-box tools used fixed note grids and paper strips; this addresses time-constrained left/right foot changes on two pedal banks.","hard":["Enharmonic spelling changes chord feasibility.","Simultaneous left and right foot movements interact with the time budget."],"uncertainty":"A fixed foot-time cost may exceed the accuracy of the available observations.","v0":"Compare dynamic programming with exhaustive fingering search on short phrases plus an unplayable chord.","conditions":"Python and hand-checked instrument layouts; user-supplied physical timing assumptions.","selection":"Reserve. Planned only."}
+[
+  {
+    "name": "Pedal Passage",
+    "value": "Playable arrangements for pedal harp",
+    "mechanism": "Dynamic programming across chord spellings and seven foot-controlled pitch classes, reconstructing minimum-cost pedal transitions with an infeasible-chord witness.",
+    "user_action": "Import a timed chromatic chord sequence and inspect a lever-by-lever performance chart.",
+    "difference": "Historical music-box tools used fixed note grids and paper strips; this addresses time-constrained left/right foot changes on two pedal banks.",
+    "hard": [
+      "Enharmonic spelling changes chord feasibility.",
+      "Simultaneous left and right foot movements interact with the time budget."
+    ],
+    "uncertainty": "A fixed foot-time cost may exceed the accuracy of the available observations.",
+    "v0": "Compare dynamic programming with exhaustive fingering search on short phrases plus an unplayable chord.",
+    "conditions": "Python and hand-checked instrument layouts; user-supplied physical timing assumptions.",
+    "selection": "Reserve. Planned only."
+  },
+  {
+    "name": "Clock-Fold Almanac",
+    "value": "Temporal-data reasoning",
+    "mechanism": "Map local time intervals onto zero, one or two UTC intervals across actual IANA timezone transitions; derive minimal counterexamples to a wall-time schedule.",
+    "user_action": "Compare the same recurring event in multiple zones before importing it.",
+    "difference": "Current transit ledger plans connections. This candidate enumerates DST scheduling ambiguity and transition aliases.",
+    "hard": [
+      "Non-hour historical offset changes",
+      "Distinguishing an omitted occurrence from repeated instants"
+    ],
+    "uncertainty": "Installed tzdata version determines historical offsets.",
+    "v0": "Enumerate Australia/Lord_Howe half-hour transitions and the Samoa skipped day against published tzdata.",
+    "conditions": "Pinned IANA timezone database and Python ZoneInfo."
+  },
+  {
+    "name": "Blind Clause",
+    "value": "Original playable cooperative deduction game for two local readers",
+    "mechanism": "Each player sees a different damaged contract and a finite set of shared yes/no questions. Draft a clause that remains true in every surviving world or furnish a minimal contradictory pair.",
+    "user_action": "Pass an offline device between two readers, ask limited questions, certify the final wording.",
+    "difference": "Historical weighing games ask which specimen differs; this tests whether two partially informed readers can guarantee a negotiated clause.",
+    "hard": [
+      "Generating soluble asymmetric deals without information leakage",
+      "Computing minimal contradictory-world certificates"
+    ],
+    "uncertainty": "Satisfiability alone may fail to predict human strategy difficulty.",
+    "v0": "Enumerate all small deals and the full information game tree, exhibit two deals where greedy questions lose.",
+    "conditions": "Local device, offline JS or Python, independent gameplay review."
+  }
+]
