@@ -1,0 +1,34 @@
+{
+  "batch_id": "20261201-b19e74a3",
+  "project_id": "20261201-b19e74a3-P09",
+  "slot": "P09",
+  "title": "Tilt Orchard",
+  "category": "B",
+  "project_path": "tilt-orchard--b19e--p09",
+  "owner": "/root/p09",
+  "purpose": "玩家倾斜整张棋盘完成果园收获挑战",
+  "main_user_action": "选择倾斜方向，让多枚果核滑行入各自目标",
+  "core_mechanism": "同向同步移动、障碍停靠与占位，有限步预算，BFS 最短解路径验证",
+  "inputs_outputs": "关卡和操作→盘面、胜负、存档及解题回放",
+  "distinct_from_related_projects": "铁路换轨改变局部连接，本作全部活动物同向滑行、借位、收获。",
+  "keywords": [
+    "tilt puzzle",
+    "simultaneous movement",
+    "breadth-first search",
+    "campaign",
+    "replay"
+  ],
+  "status": "待独立评审",
+  "version": "V1",
+  "demo": "index.html",
+  "run": "python -m http.server 8000",
+  "research": false,
+  "evidence": [
+    "evidence/v0-engine.txt",
+    "evidence/v1-browser.txt",
+    "evidence/v1-sources.sha256",
+    "evidence/desktop-v1.png",
+    "evidence/mobile-v1.png"
+  ],
+  "iterations": "ITERATIONS.md"
+}
