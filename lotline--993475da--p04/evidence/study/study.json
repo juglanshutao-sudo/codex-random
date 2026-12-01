@@ -1,0 +1,21 @@
+{
+  "seed": 20261201,
+  "replications": 48,
+  "warmup": 1500,
+  "measured": 3000,
+  "servers": 3,
+  "bootstrap_draws": 1999,
+  "primary_margin": 0.25,
+  "primary_decision": "supported",
+  "primary": {
+    "law": "mixed",
+    "load": 0.8,
+    "reps": 48,
+    "pooled": 6.573455989398748,
+    "shortest": 8.222931645493377,
+    "delta": 1.64947565609463,
+    "ci_low": 1.5550340504175655,
+    "ci_high": 1.7477453401652976,
+    "pool_slower_fraction": 0.3243888888888889
+  }
+}
