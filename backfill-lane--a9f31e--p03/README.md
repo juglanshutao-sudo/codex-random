@@ -70,3 +70,5 @@ python backfill.py replay examples/follower.csv --capacity 4 --out output/follow
 python stress.py --out output
 python figures.py output
 ```
+
+[独立评审、修正情况与最终复验](docs/review.md)

@@ -12,8 +12,27 @@
   "claim_sequence": 195,
   "title": "预约回填实验 · Backfill Lane",
   "owner_task": "/root/p03",
-  "status": "审查中",
-  "version": "V1",
+  "status": "完成",
+  "version": "V3",
   "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
-  "v1_commit": "f892e5c338d63772af9487f06155d5b8afeeb6a2"
+  "v1_commit": "f892e5c338d63772af9487f06155d5b8afeeb6a2",
+  "research": true,
+  "demand": false,
+  "release_candidate": "d04af2c506c9d1646d9136c038a227808b5e60f6",
+  "run": "python backfill.py --help",
+  "demo": "evidence/follower-grid.png",
+  "iteration_record": "docs/iterations.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p01",
+    "/root/p05",
+    "/root/p11"
+  ],
+  "verified_files": {
+    "backfill.py": "7ade5002dec98454dd705ba6355a27976c662def90ce86dc6934b83604ffb8c2",
+    "stress.py": "b41a7ac50122dc79084695fbc9aab8ef39c49f96d3d48b4771cfd532d3e6e449",
+    "evidence/common-horizon.csv": "20387b2aeeaa6cff22a8870e06fb8df2cc133188fef119cc87032ea27ed10630",
+    "evidence/follower-grid.csv": "13522820454468e7ff69f1b7c0fc4167eabbb2c887a159991e64306c93611790"
+  },
+  "experiment": "docs/protocol.md"
 }

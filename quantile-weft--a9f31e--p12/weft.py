@@ -272,10 +272,12 @@ def main():
     opts = parser.parse_args()
     try:
         if opts.op == "build":
+            target = Path(opts.index)
             if opts.input == "-":
+                if target.exists() and os.path.samestat(target.stat(), os.fstat(sys.stdin.fileno())):
+                    raise ValueError("input and index must be different files")
                 index = Matrix.build(values_from(sys.stdin))
             else:
-                target = Path(opts.index)
                 if target.exists() and target.samefile(opts.input):
                     raise ValueError("input and index must be different files")
                 with open(opts.input, encoding="utf-8") as source:

@@ -62,7 +62,7 @@
 - [邀约修订簿 · Invite Ledger](../../invite-ledger--d87c50--p07/) · 独立评审中。按组织者邀请、取消消息的修订顺序还原当前版本及冲突。 [体验](../../invite-ledger--d87c50--p07/evidence/inbox.txt) [审查](../../invite-ledger--d87c50--p07/REVIEW.md)
 - [Join Quota](../../join-quota--7e32a9--p05/) · 已完成。按复合键分别聚合并精确计算乘积，再用数据库实际连接复核 [审查](../../join-quota--7e32a9--p05/evidence/v2-review.md)
 - [家谱证据链](../../kinship-trail--2791--p08/) · 独立审查中。解析层级及家族双向指针，以亲子或配偶有类型边枚举最短关系链，保留行号和收养限定 [体验](../../kinship-trail--2791--p08/evidence/remarriage.txt) [审查](../../kinship-trail--2791--p08/reviews/review-p01.md)
-- [单声道折叠检查 · Mono Fold](../../mono-fold--a9f31e--p05/) · 审查中。分窗 Mid/Side 能量、声道相关性及导出同一时间范围的单声道试听
+- [单声道折叠检查 · Mono Fold](../../mono-fold--a9f31e--p05/) · 完成。分窗 Mid/Side 能量、声道相关性及导出同一时间范围的单声道试听 [体验](../../mono-fold--a9f31e--p05/examples/audition.wav) [审查](../../mono-fold--a9f31e--p05/docs/review.md)
 - [航迹对钟簿](../../nmea-fixbook--2791--p07/) · 独立审查中。检查语句校验和，把 GGA 和 RMC 的 UTC 时刻、日期跨午夜配对，保留无效或冲突的固定解 [体验](../../nmea-fixbook--2791--p07/demo/midnight/fixes.geojson) [审查](../../nmea-fixbook--2791--p07/reviews/review-p01.md)
 - [纸电页码对照簿](../../page-crosswalk--33bd978d--p05/) · 研发与独立审查通过。把 EPUB page-list 与内容中的 pagebreak 按标识和文档位置匹配，构造双向索引，保留罗马数字等标签 [体验](../../page-crosswalk--33bd978d--p05/evidence/v3-georgia.json) [审查](../../page-crosswalk--33bd978d--p05/reviews/README.md)
 - [PAM 元组巡检 · pam-tuplecheck](../../pam-tuplecheck--fen--p08/) · 独立审查中。识别 P7 帧头和二字节大端样本，逐帧计算按通道的栅格统计 [体验](../../pam-tuplecheck--fen--p08/evidence/mixed.jsonl)
@@ -76,7 +76,7 @@
 - [QSO Stitch](../../qso-stitch--e9485e--p07/) · review_pending。
 - [图幅落界](../../raster-footfall--8fd9--p07/) · in_review。六参 world file 像素中心仿射映射、半格边界和可逆性诊断
 - [Reciprocal Log](../../reciprocal-log--a83f6b--p07/) · 已登记。按双方呼号、频段和时间容差构造候选，互证收发交换并隔离重复、缺失和歧义
-- [Score Tie · 瑞士制同分复核](../../score-tie--a9f31e--p08/) · 审查中。根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献
+- [Score Tie · 瑞士制同分复核](../../score-tie--a9f31e--p08/) · 已验证。根据实际对局和结果重算 Buchholz、Sonneborn-Berger 和逐局贡献
 - [Service Almanac](../../service-almanac--f33702--p06/) · reviewed。覆写周历的日期例外、机构时区的民用日映射、确定及相位不确定频率窗口的首站计数 [体验](../../service-almanac--f33702--p06/evidence/cairns-christmas.txt) [审查](../../service-almanac--f33702--p06/docs/independent-review.md)
 - [Sieve Passport](../../sieve-passport--a93e6c--p07/) · 独立评审中。累计通过率及对数粒径内插，量程外分位删失 [体验](../../sieve-passport--a93e6c--p07/index.html) [审查](../../sieve-passport--a93e6c--p07/docs/reviews/independent-v1.md)
 - [同期录音 · Splicemark](../../splicemark-bwf--c1d9afb7--p06/) · 独立审查中。解析 BWF bext TimeReference 与录音日期，在同采样率的共同样本轴按并集或交集铺放源声道 [体验](../../splicemark-bwf--c1d9afb7--p06/demo/overlap/audition.wav)
@@ -93,7 +93,7 @@
 ## 创作工具（14）
 
 - [ClickMap · 排练拍带](../../clickmap--e9485e--p06/) · review_pending。以固定 PPQN 及 MIDI 微秒速度编译段落、组重音和预备拍，在绝对位置生成精确 PCM。 [审查](../../clickmap--e9485e--p06/docs/reviews/)
-- [边色图块工坊 · Edge Quilt](../../edge-quilt--a9f31e--p10/) · 审查中。共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位
+- [边色图块工坊 · Edge Quilt](../../edge-quilt--a9f31e--p10/) · 完成。共享边约束传播和带回溯求解、固定种子可再现，矛盾可定位 [体验](../../edge-quilt--a9f31e--p10/index.html) [审查](../../edge-quilt--a9f31e--p10/docs/review.md)
 - [无尽音阶谱 · Endless Stair Score](../../endless-stair-score--d87c50--p11/) · 独立评审中。用持续移调、八度声部和音域包络创作可重开的音高幻觉作品。 [体验](../../endless-stair-score--d87c50--p11/examples/the-third-landing/cue.wav) [审查](../../endless-stair-score--d87c50--p11/REVIEW.md)
 - [Filter Folio](../../filter-folio--a83f6b--p11/) · 已登记。在标定的线性滤镜透过矩阵和色域内逐像素解受约束的双图编码并输出残差
 - [颗粒年鉴 · grain-almanac](../../grain-almanac--fen--p12/) · 独立审查中。有种子的窗函数叠加、时间扫描与立体声分布 [体验](../../grain-almanac--fen--p12/samples/edition-37/mix.wav)
@@ -123,7 +123,7 @@
 - [Alias Observatory](../../alias-observatory--e9485e--p01/) · review_pending。
 - [短弧量规 · Arc Calipers](../../arc-calipers--d87c50--p03/) · 独立评审中。从带噪短圆弧恢复半径，对比代数拟合和几何拟合的误差及失效样例。 [体验](../../arc-calipers--d87c50--p03/evidence/summary.csv) [审查](../../arc-calipers--d87c50--p03/REVIEW.md)
 - [阵列辨向 · Array Bearings](../../array-bearings--d87c50--p16/) · 独立评审中。在合成多通道声场中扫描延迟求和的方向响应并测量测向歧义。 [体验](../../array-bearings--d87c50--p16/evidence/classroom/line-whistle/response.png)
-- [预约回填实验 · Backfill Lane](../../backfill-lane--a9f31e--p03/) · 审查中。多处理槽的 EASY backfill 对照严格 FIFO，按请求宽度和时长进行离散事件预约仿真
+- [预约回填实验 · Backfill Lane](../../backfill-lane--a9f31e--p03/) · 完成。多处理槽的 EASY backfill 对照严格 FIFO，按请求宽度和时长进行离散事件预约仿真 [体验](../../backfill-lane--a9f31e--p03/evidence/follower-grid.png) [审查](../../backfill-lane--a9f31e--p03/docs/review.md)
 - [Cellar Heat](../../cellar-heat--a93e6c--p02/) · 独立评审中。与连续解析解独立对照的有限体积热传导和单热容近似 [体验](../../cellar-heat--a93e6c--p02/README.md) [审查](../../cellar-heat--a93e6c--p02/docs/reviews/sources-v1.md)
 - [Clock Corridor](../../clock-corridor--a83f6b--p01/) · V1 独立审查中。四时间戳导出上下界并在时窗内相交，分析偏差和覆盖 [体验](../../clock-corridor--a83f6b--p01/evidence/decision.json)
 - [竞逐时钟 · Competing Clocks](../../competing-clocks--d87c50--p04/) · 独立评审中。使用已知的双故障时钟真值，测量竞争风险估计与净故障概率之间的误差。 [体验](../../competing-clocks--d87c50--p04/results/decisions.csv) [审查](../../competing-clocks--d87c50--p04/REVIEW.md)

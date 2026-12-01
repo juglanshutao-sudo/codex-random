@@ -52,4 +52,19 @@ for(const dims of [[18,18],[2,18],[18,2]]){
 }
 const j=JSON.parse(JSON.stringify(p));assert.deepEqual(validate(j),p);
 for(const patch of [{width:0},{height:19},{tiles:[]},{pins:{"-1":"t1"}},{seed:""},{pins:{0:"missing"}}])assert.throws(()=>validate({...p,...patch}));
+
+// A coordinate-placement recommendation uses fixed neighbours, not the disposable fill.
+const {placementAt}=require("../engine.js");
+const local=sample();local.width=3;local.height=3;
+local.tiles=["0000","0100","1000","0001","0010","1212","2121"].map((e,i)=>({
+  id:"a"+i,name:"specimen "+i,motif:"reed",edges:[...e].map(Number)
+}));
+local.pins={1:"a4",5:"a6",7:"a2",3:"a6"};
+// N from top.S=1, E from right.W=1, S from bottom.N=1, W from left.E=1.
+assert.deepEqual(placementAt(local,4).seams.map(s=>s.edge),[1,1,1,1]);
+assert.deepEqual(placementAt(local,4).choices,[]);
+local.pins={2:"a5"};
+assert.equal(placementAt(local,3).seams.length,0); // no row wrap
+assert.deepEqual(placementAt(local,1).seams,[{direction:1,neighbor:2,edge:2}]);
+assert.deepEqual(placementAt(local,1).choices,["a5"]);
 console.log(JSON.stringify({...results,pinnedConflict:w.witness,maximumSheet:"18 by 18 valid",zeroDecisions:"limit"},null,2));

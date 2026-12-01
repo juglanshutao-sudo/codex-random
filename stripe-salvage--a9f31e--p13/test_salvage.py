@@ -51,6 +51,20 @@ class SalvageTests(unittest.TestCase):
         self.assertFalse(self.parts[0].exists())
         self.assertNotEqual(self.parts[3].read_bytes(), previous[3])
 
+    def test_inaccessible_surplus_shard_does_not_prevent_recovery(self):
+        if os.geteuid() == 0:
+            self.skipTest("root can bypass mode 000")
+        data = bytes(range(59))
+        self.encode(data)
+        self.parts[3].chmod(0)
+        try:
+            report = self.cli("inspect", self.archive)
+            self.assertEqual(report["unreadable"], [3])
+            self.cli("recover", self.archive, self.output)
+            self.assertEqual(self.output.read_bytes(), data)
+        finally:
+            self.parts[3].chmod(0o600)
+
     def test_empty(self):
         self.encode(b"")
         self.parts[1].unlink()

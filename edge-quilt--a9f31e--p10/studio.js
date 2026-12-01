@@ -1,9 +1,10 @@
 "use strict";
 (() => {
   const $=id=>document.getElementById(id);
-  const {edgeNames,motifs,sample,validate,solve}=QuiltEngine;
+  const {edgeNames,sample,validate,solve,placementAt}=QuiltEngine;
   const {esc,thumb,map}=QuiltArt;
   const icons={
+    target:'<circle cx="10" cy="10" r="6"/><circle cx="10" cy="10" r="2"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3"/>',
     open:'<path d="M2 15V5h6l2 2h6v3m-14 6 3-7h13l-3 7z"/>',
     save:'<path d="M3 3h11l3 3v11H3zM6 3v5h7V3M6 17v-6h8v6"/>',
     download:'<path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/>',
@@ -29,7 +30,7 @@
   function paintSelection(){
     const t=chosen();
     for(const btn of $("tiles").children)btn.setAttribute("aria-pressed",String(btn.dataset.id===selected));
-    $("selname").textContent=t.name;
+    $("selname").textContent=t.name;$("brush-name").textContent=t.name;
     $("edges").innerHTML=t.edges.map((code,i)=>'<div class="edge-tag"><b>'+dirs[i][0]+'</b><i class="dot code'+code+'"></i>'+edgeNames[code]+'</div>').join("");
     $("hint").textContent=mode==="place"?"Choose a specimen, then click a map cell to pin it. The other cells refit around your pin.":"Click a pinned cell to release it. Arrow keys move between cells. Enter applies the current tool.";
   }
@@ -94,14 +95,63 @@
   $("place").onclick=()=>changeMode("place");$("lift").onclick=()=>changeMode("lift");
   $("grid").onclick=()=>{grid=!grid;$("grid").setAttribute("aria-pressed",String(grid));$("cells").classList.toggle("show-grid",grid);};
   $("zoom").onclick=()=>{zoom=zoom===1?1.5:zoom===1.5?2:1;$("mount").style.width=(zoom*100)+"%";$("zoom").lastChild.nodeValue=zoom+"×";};
+  function setPin(cell,tileId){
+    focusCell=cell;
+    if(tileId)project.pins[cell]=tileId;
+    else delete project.pins[cell];
+    solveNow();
+  }
   $("cells").onclick=e=>{
     const btn=e.target.closest("button");if(!btn)return;
-    const i=Number(btn.dataset.cell);focusCell=i;
-    if(mode==="lift"){
-      if(!project.pins[i]){say(address(i)+" has no pin.");return;}
-      delete project.pins[i];
-    }else project.pins[i]=selected;
-    solveNow();
+    const cell=Number(btn.dataset.cell);
+    if(mode==="lift" && !project.pins[cell]){say(address(cell)+" has no pin.");return;}
+    setPin(cell,mode==="lift"?null:selected);
+  };
+  const targetCell=()=>Number($("address-row").value)*project.width+Number($("address-col").value);
+  function paintAddressTile(){
+    const tile=project.tiles.find(t=>t.id===$("address-tile").value);
+    $("address-preview").innerHTML=tile?thumb(tile,"address-art"):"";
+  }
+  function paintAddress(preferred){
+    const cell=targetCell(),{seams,choices}=placementAt(project,cell);
+    const current=project.tiles.find(t=>t.id===project.pins[cell]);
+    $("address-mark").textContent=address(cell);
+    $("address-state").textContent=current?"Pinned · "+current.name:"Unpinned cell";
+    $("address-lift").disabled=!current;
+    const picker=$("address-tile");
+    picker.replaceChildren();
+    for(const t of project.tiles)if(choices.includes(t.id))picker.add(new Option(t.name,t.id));
+    if(!choices.length)picker.add(new Option("No matching tile",""));
+    picker.disabled=!choices.length;
+    if(choices.includes(preferred))picker.value=preferred;
+    $("address-pin").disabled=!choices.length;
+    $("choice-count").textContent=choices.length+" of "+project.tiles.length+" tiles match adjacent pins";
+    $("pin-requirements").textContent=seams.length?seams.map(s=>
+      dirs[s.direction]+" needs "+edgeNames[s.edge]+" ("+address(s.neighbor)+")").join(" · "):"No adjacent pins restrict this cell.";
+    paintAddressTile();
+  }
+  $("locate").onclick=()=>{
+    clearTimeout(noticeTimer);$("notice").textContent="";
+    const col=$("address-col"),row=$("address-row");
+    col.replaceChildren();row.replaceChildren();
+    for(let x=0;x<project.width;x++)col.add(new Option(String.fromCharCode(65+x),x));
+    for(let y=0;y<project.height;y++)row.add(new Option(String(y+1).padStart(2,"0"),y));
+    col.value=focusCell%project.width;row.value=Math.floor(focusCell/project.width);
+    paintAddress(selected);$("addressDialog").showModal();col.focus();
+  };
+  [$("address-col"),$("address-row")].forEach(input=>{
+    input.onchange=()=>paintAddress($("address-tile").value||selected);
+  });
+  $("address-tile").onchange=paintAddressTile;
+  $("address-form").onsubmit=e=>{
+    e.preventDefault();
+    const cell=targetCell(),id=$("address-tile").value;
+    if(!placementAt(project,cell).choices.includes(id))return;
+    selected=id;changeMode("place");$("addressDialog").close();setPin(cell,id);
+    say("Pinned "+chosen().name+" at "+address(cell)+".");
+  };
+  $("address-lift").onclick=()=>{
+    const cell=targetCell();$("addressDialog").close();setPin(cell,null);say("Lifted pin at "+address(cell)+".");
   };
   $("cells").onkeydown=e=>{
     const i=Number(e.target.dataset.cell),w=project.width,h=project.height;
