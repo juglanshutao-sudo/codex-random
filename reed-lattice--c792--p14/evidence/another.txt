@@ -1,0 +1,21 @@
+Input  another     Count denominator  22578
+
+ 1. another    log score -6.98021    share 99.564%
+    [0,7)  'another'          lexical       count    21   -6.98021
+
+ 2. an other    log score -12.77706    share 0.302%
+    [0,2)  'an'               lexical       count    45   -6.21807
+    [2,7)  'other'            lexical       count    32   -6.55900
+
+ 3. a not her    log score -13.59603    share 0.133%
+    [0,1)  'a'                lexical       count   556   -3.70396
+    [1,4)  'not'              lexical       count   127   -5.18054
+    [4,7)  'her'              lexical       count   203   -4.71153
+
+ 4. a n other    log score -20.28769    share 0.000%
+    [0,1)  'a'                lexical       count   556   -3.70396
+    [1,2)  'n'                unknown-char  count     0   -10.02473
+    [2,7)  'other'            lexical       count    32   -6.55900
+
+Remaining model share  0.000%
+Shares normalize over every legal split under this unigram model. Human correctness is uncalibrated.
