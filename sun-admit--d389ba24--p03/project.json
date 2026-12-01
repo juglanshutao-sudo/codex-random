@@ -1,0 +1,20 @@
+{
+  "project_id": "20261201-d389ba24-P03",
+  "batch_id": "20261201-d389ba24",
+  "slot": "P03",
+  "title": "云下采能",
+  "category": "F",
+  "owner": "/root/p03",
+  "path": "sun-admit--d389ba24--p03",
+  "status": "in_review",
+  "version": "V1",
+  "research": true,
+  "demand": false,
+  "purpose": "评估太阳能节点在不确定辐照下的可用性与服务率",
+  "main_user_action": "重放并逐分钟检查能量、掉电、重启和准入",
+  "core_mechanism": "近期采能低分位与夜间预算联合决定储备",
+  "technology": "Python 标准库确定性仿真与逐种子配对实验",
+  "keywords": ["能量采集","因果调度","SURFRAD"],
+  "evidence": ["evidence/runs.csv","evidence/paired.csv","evidence/tests-v1.txt"],
+  "run": "python3 sunadmit.py --weather boulder --ledger ledger.csv"
+}
