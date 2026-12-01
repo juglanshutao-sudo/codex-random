@@ -24,5 +24,13 @@
     "evidence/v3-handoff.txt",
     "evidence/v3-verification.txt"
   ],
-  "status": "review_pending"
+  "status": "研发与独立评审通过",
+  "version": "V3",
+  "reviewed_code_commit": "b01d9a919874570532ab528ac0abf3ed0674d6a3",
+  "core_mechanism": "在不变的索引矩阵上以整数时钟独立旋转不重叠色带，合成最小公倍周期，复用单份压缩索引数据输出逐刻局部色表 GIF。",
+  "review": "docs/reviews/",
+  "independent_reviews": [
+    "docs/reviews/p02.md"
+  ],
+  "demo": "examples/harbor.png"
 }
