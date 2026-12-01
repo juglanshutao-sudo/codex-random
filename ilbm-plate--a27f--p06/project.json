@@ -1,12 +1,12 @@
 {
   "batch_id": "20261201-a27f6d49",
-  "project_id": "P06",
+  "project_id": "20261201-a27f6d49-P06",
   "title": "ILBM Plate · 位平面复原台",
   "path": "ilbm-plate--a27f--p06",
   "category": "C",
-  "purpose": "从经典 Amiga 索引色图像复原原调色板 RGB、透明模板及其逐行存储来源",
+  "purpose": "数字档案员恢复Amiga调色图像及其透明蒙版",
   "main_user_action": "选择单张 ILBM，通过命令行导出 PPM、PBM 与清单，按源偏移复查",
-  "core_mechanism": "解析 IFF FORM、逐平面行解包 ByteRun1，重组索引与显式或索引透明度",
+  "core_mechanism": "读IFF块、平面行交错、ByteRun1与透明模式，输出调色图和位平面账",
   "technical_form": "Python 标准库命令行",
   "keywords": [
     "ILBM",
@@ -32,8 +32,15 @@
     "evidence/trace-pair.json",
     "evidence/lighthouse-pixel.json"
   ],
-  "status": "V3 逐像素追溯和复验完成",
-  "review_status": "V2/V3 等待独立复验",
-  "version": "V3",
-  "inspection_command": "python3 trace.py SOURCE BUNDLE X Y"
+  "status": "独立复核通过",
+  "review_status": "独立复核通过",
+  "version": "aca56b845f9497d8da14cea39b9825ec130d4356",
+  "inspection_command": "python3 trace.py SOURCE BUNDLE X Y",
+  "slot": "P06",
+  "run": "python plate.py examples/headland-brush.ilbm my-export",
+  "demo": "evidence/headland-proof.png",
+  "review": "docs/review.md",
+  "reviews": [
+    "docs/review.md"
+  ]
 }
