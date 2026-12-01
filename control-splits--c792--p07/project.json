@@ -1,0 +1,37 @@
+{
+  "project_id": "20261201-c79237b0b4-P07",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "category": "C",
+  "purpose": "Orienteering coaches",
+  "core_mechanism": "Align IOF ResultList 3.0 split times to control sequence; derive leg ranks and lost time with missing punches explicitly unknown",
+  "main_user_action": "Review competitors on a common course",
+  "inputs_outputs": "IOF XML → ranked leg splits and traceable loss report",
+  "project_path": "control-splits--c792--p07",
+  "title": "定向分段成绩台",
+  "status": "研发与独立复验通过",
+  "source_revision": "8d93c085bde31977d5b487c5bd81fb4a3e85e8d0",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P07-review.md"
+  ],
+  "claim": "20261201-c79237b0b4/P07/2",
+  "evidence": [
+    "evidence/external-check.txt",
+    "evidence/pine-duel.json",
+    "evidence/pine-duel.txt",
+    "evidence/pine-hollow.json",
+    "evidence/pine-hollow.txt",
+    "evidence/v0-sha256.txt",
+    "evidence/v0.py",
+    "evidence/v0.txt",
+    "evidence/v1-sha256.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v2-sha256.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-sha256.txt",
+    "evidence/v3-tests.txt",
+    "evidence/verify_external.py"
+  ]
+}
