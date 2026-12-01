@@ -84,9 +84,14 @@ def run(directory, size):
         scenarios[f'flat-{round(tone*100):02d}'] = np.full((size,size), tone)
     distances = {}
     for angle in ANGLES:
-        # Use exact cardinal normals. Every other component is calculated numerically.
-        nx, ny = (0.,1.) if angle == 90 else (np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle)))
-        d = nx*(x-(size-1)/2) + ny*(y-(size-1)/2)
+        # Sum integer coordinates before scaling so diagonal ties remain exact.
+        if angle == 45:
+            d = (x + y - (size - 1)) / np.sqrt(2)
+        elif angle == 90:
+            d = y - (size - 1) / 2
+        else:
+            theta = np.deg2rad(angle)
+            d = np.cos(theta) * (x - (size - 1) / 2) + np.sin(theta) * (y - (size - 1) / 2)
         key = f'edge-{angle:02d}'
         distances[key] = d
         scenarios[key] = np.where(d>=0, .7, .2)

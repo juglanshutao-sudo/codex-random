@@ -1,6 +1,6 @@
 """Offline, mono sample-rate converters and coherent sine measurements."""
 from functools import lru_cache
-from math import ceil, gcd, isfinite
+from math import atan2, ceil, cos, gcd, isfinite, pi, sin
 
 import numpy as np
 
@@ -90,7 +90,9 @@ def tone_probe(source, target, hz, phase, method):
     final_input = ((frames-1)*source)//target
     times = np.arange(-guard, final_input+1+guard)
     peak = .5
-    x = peak*np.sin(2*np.pi*hz*times/source + phase)
+    # libm range-reduces huge arguments before adding the much smaller sample phase.
+    initial = phase if abs(phase) <= pi else atan2(sin(phase), cos(phase))
+    x = peak*np.sin(2*np.pi*hz*times/source + initial)
     y = kernel(x, start=guard, frames=frames)
     tone_db, total_db = measure(y, target, output_hz, peak)
     return dict(source_hz=source, target_hz=target, input_hz=hz, output_hz=output_hz,

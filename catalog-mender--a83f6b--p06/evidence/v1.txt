@@ -1,0 +1,46 @@
+$ python3 -B catalog_mender.py refresh examples/messages.pot examples/pl.po -o /tmp/p06-v1-52skjfur/next.po
+/tmp/p06-v1-52skjfur/next.po: 4 matched, 2 new, 2 newly archived
+exit 0
+$ python3 -B catalog_mender.py audit /tmp/p06-v1-52skjfur/next.po
+2/6 active messages ready; 2 archived
+  line 23  "Shelf"  incomplete-plural
+    plural: Shelves
+    missing: msgstr[1]
+    ui/shelf.py:12
+  line 32  "Archive"  fuzzy
+    ui/actions.py:45
+  line 36  "One result"  untranslated
+    plural: All results
+    missing: msgstr[0], msgstr[1], msgstr[2]
+    ui/results.py:90
+  line 43  "Preferences"  untranslated
+    ui/menu.py:8
+exit 1
+$ python3 -B -m unittest discover -s tests -v
+test_invalid_input_preserves_existing_result (test_cli.CatalogCLI.test_invalid_input_preserves_existing_result) ... ok
+test_ready_and_alias (test_cli.CatalogCLI.test_ready_and_alias) ... ok
+test_refresh_and_worklist (test_cli.CatalogCLI.test_refresh_and_worklist) ... ok
+test_duplicates_are_rejected (test_edge_cases.CatalogEdges.test_duplicates_are_rejected) ... ok
+test_empty_context_is_distinct_from_absent (test_edge_cases.CatalogEdges.test_empty_context_is_distinct_from_absent) ... ok
+test_obsolete_previous_and_multiline_survive_two_renders (test_edge_cases.CatalogEdges.test_obsolete_previous_and_multiline_survive_two_renders) ... ok
+test_sparse_overfull_and_escaped_strings (test_edge_cases.CatalogEdges.test_sparse_overfull_and_escaped_strings) ... ok
+test_exact_context_and_plural_shape (test_reconcile.TranslationCarryover.test_exact_context_and_plural_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.288s
+
+OK
+exit 0
+$ python3 -B catalog_mender.py refresh /usr/share/texlive/tlpkg/translations/messages.pot /usr/share/texlive/tlpkg/translations/pl.po -o /tmp/p06-v1-52skjfur/next.po
+/tmp/p06-v1-52skjfur/next.po: 401 matched, 0 new, 0 newly archived
+exit 0
+$ python3 -B catalog_mender.py audit /tmp/p06-v1-52skjfur/next.po --json
+exit 1
+{'active': 401, 'ready': 393, 'blocked': 8, 'obsolete': 77}
+$ python3 -B catalog_mender.py refresh /usr/share/texlive/tlpkg/translations/messages.pot /tmp/p06-v1-52skjfur/next.po -o /tmp/p06-v1-52skjfur/twice.po
+/tmp/p06-v1-52skjfur/twice.po: 401 matched, 0 new, 0 newly archived
+exit 0
+sha256 fb336d72c99ee3b1b29796588b5a09ee5026f61a201ce58260ffa557813afe6a messages.pot
+sha256 02e0f7a30465587d97a4ff45f7d85de4a41ec8ae906b042fab5d43358a468814 pl.po
+sha256 67b1d69ffa2b8e668cffbb0fa6e7b6a291701429e190211ac538289b4cc07216 next.po
+sha256 67b1d69ffa2b8e668cffbb0fa6e7b6a291701429e190211ac538289b4cc07216 twice.po

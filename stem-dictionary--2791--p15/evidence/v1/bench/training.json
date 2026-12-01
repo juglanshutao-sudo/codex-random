@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "rate": 12000,
+  "fft": 512,
+  "hop": 128,
+  "names": [
+    "glass",
+    "reed",
+    "wood"
+  ],
+  "rank_per_wav": 2,
+  "training_iterations": 40,
+  "training": [
+    {
+      "file": "glass/60.wav",
+      "sha256": "dfbef0ed94be7b6177eba842e3ab82a67ff3f7bcf56753db43d2b3d94dca070e",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.05009554459948178
+    },
+    {
+      "file": "glass/64.wav",
+      "sha256": "a3fe11e236df4aea089061eda51ce53749653eb83303c3c9c39389fa20133e8e",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.05595830424947478
+    },
+    {
+      "file": "glass/67.wav",
+      "sha256": "9de817b8148e6b2d68a1e2b819a27ed05543777a497d7428346bbcea9ee13a33",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.04612630153547417
+    },
+    {
+      "file": "glass/69.wav",
+      "sha256": "9919ea884a081346bc55655f9bd45d29ce311a0dd52ec11c6d2c11f418dd85e6",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.0635080624226876
+    },
+    {
+      "file": "glass/72.wav",
+      "sha256": "592505bafe88fa5627b5ec47f83364e6285183cf4c4c2fe07e256530a0c48e7f",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.05197626685907556
+    },
+    {
+      "file": "reed/55.wav",
+      "sha256": "39432f537cfa78b73af52f660db546d600cc8c914fb9427491ae6f676fde13f2",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.01570653009702797
+    },
+    {
+      "file": "reed/57.wav",
+      "sha256": "e8fd7f1adf5d576f81c3c58647f1a9756541536f976b48ff07d711523535756d",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.015572143293698777
+    },
+    {
+      "file": "reed/60.wav",
+      "sha256": "147a2a1ff7e2930442232cd25b5e0d1c5f4010e0b4ff8182c2ea629813343808",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.016203257193659046
+    },
+    {
+      "file": "reed/62.wav",
+      "sha256": "75d80733f3ff767bd88f537cd800dca3c54be561c5b967f8c3eeb97294a9f213",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.015224324705456534
+    },
+    {
+      "file": "reed/64.wav",
+      "sha256": "26113e33f8701aa8f6245824cd668241f0f6a126ded3245628fb0aa7089e560e",
+      "samples": 5760,
+      "active_frames": 46,
+      "relative_fit_error": 0.01715479917778683
+    },
+    {
+      "file": "wood/48.wav",
+      "sha256": "c5d51b11f76eac54b40fe1ecf1a96c41bf182099fefcb5d53a05e72e2172779a",
+      "samples": 5760,
+      "active_frames": 44,
+      "relative_fit_error": 0.04022908443611258
+    },
+    {
+      "file": "wood/52.wav",
+      "sha256": "8c6781dd460d533a44de49bca067c2740a733c55c286427a3d3d3ddc1c533e38",
+      "samples": 5760,
+      "active_frames": 44,
+      "relative_fit_error": 0.06923594797967154
+    },
+    {
+      "file": "wood/55.wav",
+      "sha256": "a7f029c0d858d44adbbba5735ef91000f5fe4370738792b9fd6d138dd699c952",
+      "samples": 5760,
+      "active_frames": 44,
+      "relative_fit_error": 0.042399822938852576
+    },
+    {
+      "file": "wood/57.wav",
+      "sha256": "87dcb6aa3a1653f5a6babaa217c59320392abfa8649d2a142804e83c0aec35fd",
+      "samples": 5760,
+      "active_frames": 44,
+      "relative_fit_error": 0.04344940589732603
+    },
+    {
+      "file": "wood/60.wav",
+      "sha256": "04b775ae27b276ecaafe127bce1470fdc5ec6ff0d3c7bfaef05d74be0fdf7d6e",
+      "samples": 5760,
+      "active_frames": 44,
+      "relative_fit_error": 0.054079411830361204
+    }
+  ]
+}

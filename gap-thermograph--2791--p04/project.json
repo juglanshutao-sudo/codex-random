@@ -12,11 +12,13 @@
   "inputs_outputs": "可复现热响应与缺测窗→分条件偏差和反例",
   "project_path": "gap-thermograph--2791--p04",
   "title": "失温空窗",
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "独立复验中",
   "exploratory": true,
   "demo": "evidence/v1/figure.png",
   "run": "python thermograph.py run --out OUTPUT",
-  "validation_evidence": "evidence/v1/run.txt",
-  "v1_source_commit": "e4e326d76a66d44fc018e87740d0f4fb6656240e"
+  "validation_evidence": "evidence/v3/phase-study.json",
+  "v1_source_commit": "e4e326d76a66d44fc018e87740d0f4fb6656240e",
+  "verified_source_commit": "d805ffb622f38c6873528f90cadd5ef77c9432b1",
+  "review": "reviews/final-p06.md"
 }

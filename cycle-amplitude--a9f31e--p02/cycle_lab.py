@@ -10,7 +10,8 @@ import random
 import tempfile
 from collections import defaultdict
 from contextlib import ExitStack
-from decimal import Decimal as D, DecimalException, ROUND_FLOOR
+from decimal import Decimal as D, DecimalException, localcontext
+from fractions import Fraction
 from pathlib import Path
 from statistics import median
 
@@ -56,6 +57,19 @@ def cycle_stats(cycles):
 
 
 def inspect(values, out, step, origin, width, powers):
+    # Leave enough digits for differences, means, and amplitudes of exact input
+    # decimals. This covers even a fine quantizer superimposed on a large offset.
+    if not step.is_finite() or step < 0 or not origin.is_finite():
+        raise ValueError("step must be nonnegative and origin finite")
+    numbers = [*values, step, origin, width]
+    upper = max(v.adjusted() for v in numbers)
+    lower = min(v.as_tuple().exponent for v in numbers)
+    with localcontext() as ctx:
+        ctx.prec = max(ctx.prec, upper - lower + 5)
+        _write_analysis(values, out, step, origin, width, powers)
+
+
+def _write_analysis(values, out, step, origin, width, powers):
     metrics, rows, bins = [], [], defaultdict(float)
     ref = list(extract(values))
     quantized = list(measured(values, step, origin))
@@ -65,7 +79,7 @@ def inspect(values, out, step, origin, width, powers):
         for c in events:
             rows.append((name, c.start, c.end, c.span, c.amplitude, c.mean, c.count))
             def lower(value):
-                return (value/width).to_integral_value(rounding=ROUND_FLOOR)*width
+                return (Fraction(value) // Fraction(width)) * width
             bins[(name,lower(c.span),lower(c.mean))] += c.count
         for m in powers:
             value = proxy(events,m)

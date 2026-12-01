@@ -73,9 +73,9 @@ def outcome(water, release, capacity):
     return end, spill, shortage, value
 
 
-def optimal_actions(inflows, demands, cfg):
+def optimal_actions(inflows, demands, cfg, terminal_cost=TERMINAL_COST):
     """Backward induction, with the smallest maximizing release for every state."""
-    future = [-TERMINAL_COST * max(0, cfg.target - s) for s in range(cfg.capacity + 1)]
+    future = [-terminal_cost * max(0, cfg.target - s) for s in range(cfg.capacity + 1)]
     decisions = []
     for inflow, demand in reversed(list(zip(inflows, demands, strict=True))):
         values = []
@@ -108,7 +108,7 @@ def forecast(observed, prior_window, bias):
     return predicted
 
 
-def replay(days, cfg, strategy, *, reserve=None, horizon=4, bias=0):
+def replay(days, cfg, strategy, *, reserve=None, horizon=4, bias=0, window_cost=TERMINAL_COST):
     if not days or strategy not in ("oracle", "rolling", "reserve"):
         raise ValueError("a nonempty trajectory and a known strategy are required")
     if reserve is None:
@@ -117,6 +117,8 @@ def replay(days, cfg, strategy, *, reserve=None, horizon=4, bias=0):
         raise ValueError("horizon must be positive and reserve must fit capacity")
     if type(bias) is not int:
         raise ValueError("bias must be an integer")
+    if type(window_cost) is not int or window_cost < 0:
+        raise ValueError("window cost must be nonnegative integer micro-MWh per cell")
     demands = [d.demand for d in days]  # pre-contracted calendar
     priors = [d.prior for d in days]  # published seasonal signal
     if strategy == "oracle":
@@ -132,7 +134,8 @@ def replay(days, cfg, strategy, *, reserve=None, horizon=4, bias=0):
             move = min(cfg.turbine, max(0, water - reserve))
         else:
             window = forecast(day.inflow, priors[t:t+horizon], bias)
-            move = optimal_actions(window, demands[t:t+horizon], cfg)[0][s]
+            endpoint_cost = window_cost if t+horizon < len(days) else TERMINAL_COST
+            move = optimal_actions(window, demands[t:t+horizon], cfg, endpoint_cost)[0][s]
             issued_next = window[1] if len(window) > 1 else None
         end, spill, shortage, reward = outcome(water, move, cfg.capacity)
         rows.append(dict(day=t+1, start_units=s, inflow_units=day.inflow,

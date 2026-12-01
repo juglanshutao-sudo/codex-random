@@ -53,3 +53,20 @@ python3 -B reproduce.py --check
 - [探查脚本](probe.py) 从正向枚举小实例的合法合并次序开始。[深度求解器](exact.py) 和 [调度、复核、落盘实现](atlas.py) 是完整 V1 的入口。
 - [复现实验](reproduce.py) 固定种子 279103。运行 `python3 -B reproduce.py --out results` 可在新目录生成六个比较、数据与证书文件；`--check` 在临时目录重建后逐字节与仓内文件对照。
 - [测试输出](evidence/v1-tests.txt)、[复现实验对照](evidence/v1-reproduction.txt)、[解释器版本](evidence/environment.txt) 及[迭代记录](ITERATIONS.md)可供复核。
+
+## 重跑磁盘回执与深度见证
+
+```sh
+python3 -B atlas.py plan --fanin 2 --disk 1 1 2 5 > receipt.json
+python3 -B atlas.py verify receipt.json --replay-disk
+python3 -B atlas.py replay-witness evidence/canterbury-first8-certificate.json --budget 2
+python3 -B replay_study.py --check
+```
+
+默认 `verify` 重放计划的数学结构，有附带回执时还检查每个文件的长度、总计与共同摘要的格式和一致性。结果中的 `physical_replay` 明示是否在当前机器上重新生成文件。三个摘要若被同时替换成同一合法字符串，回执仍可内部一致。使用 `--replay-disk` 会重新生成确定性输入、执行两种归并并逐字段比对回执，可以识别这种替换。此重跑验证本机可再现性；历史测量的执行者、设备及具体时刻需要独立的溯源凭据。
+
+`replay-witness` 先独立核验证书，再把所选预算的最优树逐节点落盘。Canterbury 官方原表前八段共 2,255,101 B，四路归并在深度预算 2 下实际写了 2,998,597 B，预算 3 下实际写了 2,586,714 B。增加这一层依赖可节省 411,883 B，两个结果的终长和 SHA-256 一致。完整 11 段仅执行两种策略重放；数学前沿保留八段上限。[9 棵非支配见证的逐次实测及篡改对照](evidence/v3-replay-study.json)
+
+物化默认上限为 64 MiB 累计写入和 1,024 个初始段。累计写入包括一次输入创建和此次所执行的所有计划输出。可用 `--max-replay-bytes`、`--max-replay-runs` 明确提高限额。上面的四段双策略实例恰好需要 42 B，设为 41 B 时会在建立文件前拒绝。零长文件仍占用段数额度。纯计划与普通回执检查无需创建对应大小的文件。另需足够的可用空间和单次归并输入文件描述符。
+
+数据使用范围：仓内仅转录官方发布的 11 组名称与字节数，未附语料正文、原始程序或第三方实现。Huffman 与 PostgreSQL 以来源链接说明方法；官方语料说明页未在该表旁给出通用再分发许可。物化实验使用本项目生成的数值键流。[官方数据表](https://corpus.canterbury.ac.nz/descriptions/)

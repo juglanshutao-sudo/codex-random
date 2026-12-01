@@ -1,0 +1,223 @@
+{
+  "validator": "bagit 1.9.0",
+  "all_bags_valid": true,
+  "reference_version_bytes_match": true,
+  "cases": [
+    {
+      "edition": "1.0",
+      "fixture": "minimal_content_dir_called_stuff",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.0",
+      "fixture": "minimal_logs_directory_one_log_file",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.0",
+      "fixture": "minimal_mixed_digests",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.0",
+      "fixture": "minimal_no_content",
+      "version": "v1",
+      "paths": 0
+    },
+    {
+      "edition": "1.0",
+      "fixture": "minimal_one_version_one_file",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.0",
+      "fixture": "minimal_uppercase_digests",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.0",
+      "fixture": "ocfl_object_all_fixity_digests",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.0",
+      "fixture": "spec-ex-full",
+      "version": "v1",
+      "paths": 3
+    },
+    {
+      "edition": "1.0",
+      "fixture": "spec-ex-full",
+      "version": "v2",
+      "paths": 3
+    },
+    {
+      "edition": "1.0",
+      "fixture": "spec-ex-full",
+      "version": "v3",
+      "paths": 3
+    },
+    {
+      "edition": "1.0",
+      "fixture": "updates_all_actions",
+      "version": "v1",
+      "paths": 2
+    },
+    {
+      "edition": "1.0",
+      "fixture": "updates_all_actions",
+      "version": "v2",
+      "paths": 4
+    },
+    {
+      "edition": "1.0",
+      "fixture": "updates_all_actions",
+      "version": "v3",
+      "paths": 3
+    },
+    {
+      "edition": "1.0",
+      "fixture": "updates_all_actions",
+      "version": "v4",
+      "paths": 4
+    },
+    {
+      "edition": "1.0",
+      "fixture": "updates_three_versions_one_file",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.0",
+      "fixture": "updates_three_versions_one_file",
+      "version": "v2",
+      "paths": 1
+    },
+    {
+      "edition": "1.0",
+      "fixture": "updates_three_versions_one_file",
+      "version": "v3",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "diff_files_same_md5",
+      "version": "v1",
+      "paths": 2
+    },
+    {
+      "edition": "1.1",
+      "fixture": "minimal_content_dir_called_stuff",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "minimal_logs_directory_one_log_file",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "minimal_mixed_digests",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "minimal_no_content",
+      "version": "v1",
+      "paths": 0
+    },
+    {
+      "edition": "1.1",
+      "fixture": "minimal_one_version_one_file",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "minimal_uppercase_digests",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "ocfl_object_all_fixity_digests",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "spec-ex-full",
+      "version": "v1",
+      "paths": 3
+    },
+    {
+      "edition": "1.1",
+      "fixture": "spec-ex-full",
+      "version": "v2",
+      "paths": 3
+    },
+    {
+      "edition": "1.1",
+      "fixture": "spec-ex-full",
+      "version": "v3",
+      "paths": 3
+    },
+    {
+      "edition": "1.1",
+      "fixture": "spec-ex-minimal",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "updates_all_actions",
+      "version": "v1",
+      "paths": 2
+    },
+    {
+      "edition": "1.1",
+      "fixture": "updates_all_actions",
+      "version": "v2",
+      "paths": 4
+    },
+    {
+      "edition": "1.1",
+      "fixture": "updates_all_actions",
+      "version": "v3",
+      "paths": 3
+    },
+    {
+      "edition": "1.1",
+      "fixture": "updates_all_actions",
+      "version": "v4",
+      "paths": 4
+    },
+    {
+      "edition": "1.1",
+      "fixture": "updates_three_versions_one_file",
+      "version": "v1",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "updates_three_versions_one_file",
+      "version": "v2",
+      "paths": 1
+    },
+    {
+      "edition": "1.1",
+      "fixture": "updates_three_versions_one_file",
+      "version": "v3",
+      "paths": 1
+    }
+  ]
+}

@@ -48,6 +48,16 @@ class Folio(unittest.TestCase):
         self.assertEqual(j['matrix'][1]['cells']['C']['status'], 'inactive')
         self.assertEqual(j['matrix'][1]['cells']['B']['status'], 'omission')
 
+    def test_hidden_normalization_cannot_assign_a_parent_reading(self):
+        body = ('<p><app xml:id="outer"><rdg><choice><orig>old</orig><reg>'
+                '<app xml:id="hidden"><rdg wit="#B">hidden B</rdg></app>'
+                '</reg></choice></rdg><rdg wit="#B">B text</rdg></app></p>')
+        result = self.run_cli('audit', fixture(body), '-w', 'B', '--strict')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data['texts']['B'], 'B text')
+        self.assertEqual(data['matrix'][1]['cells']['B']['status'], 'inactive')
+
     def test_ambiguity_and_negative_lemma(self):
         xml = fixture('<p><app xml:id="x"><lem>base</lem><rdgGrp><rdg wit="#A #Z">a</rdg><rdg wit="#A">b</rdg></rdgGrp></app></p>')
         r = self.run_cli('audit', xml, '--policy','negative','--strict')

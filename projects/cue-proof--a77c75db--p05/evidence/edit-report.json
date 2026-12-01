@@ -1,0 +1,21 @@
+{
+  "schema": "cueproof-report/1",
+  "cues": 2,
+  "repairable_lines": 2,
+  "issues": [
+    {
+      "line": 9,
+      "code": "punctuation",
+      "message": "Review the decimal separator or missing space around the arrow.",
+      "cue": "id-A",
+      "severity": "error"
+    },
+    {
+      "line": 13,
+      "code": "punctuation",
+      "message": "Review the decimal separator or missing space around the arrow.",
+      "cue": "id-B",
+      "severity": "error"
+    }
+  ]
+}

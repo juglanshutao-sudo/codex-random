@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P02",
+  "slot": "P02",
+  "title": "前向账簿 · Forward Ledger",
+  "category": "F",
+  "owner": "/root/p02",
+  "path": "forward-ledger--d87c50--p02",
+  "core_mechanism": "对照精确路径和高精度参考，找出隐马尔可夫模型前向概率下溢的条件。",
+  "purpose": "Sequence modelers evaluate long discrete observation sequences",
+  "inputs_outputs": "Transition/emission matrices and sequence → likelihood, failure thresholds and edge counts",
+  "status": "独立评审中",
+  "version": "V1",
+  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "exploratory": true,
+  "demand_evidence": false,
+  "run": "python ledger.py experiment --out reproduced",
+  "demo": "evidence/results/summary.json",
+  "review": "REVIEW.md"
+}

@@ -1,0 +1,84 @@
+{
+  "quota": 6,
+  "total_weight": 9,
+  "orderings": 6,
+  "other_coalitions_per_member": 4,
+  "total_swings": 4,
+  "members": [
+    {
+      "name": "Harbor",
+      "weight": 4,
+      "seat_share": "4/9",
+      "swings": 2,
+      "swings_by_predecessor_count": [
+        0,
+        1,
+        1
+      ],
+      "pivotal_orders": 3,
+      "shapley_shubik": "1/2",
+      "absolute_banzhaf": "1/2",
+      "dummy": false,
+      "veto": true,
+      "witness": {
+        "losing": [
+          "Hill"
+        ],
+        "winning": [
+          "Hill",
+          "Harbor"
+        ],
+        "before_weight": 4,
+        "after_weight": 8
+      },
+      "banzhaf": "1/2"
+    },
+    {
+      "name": "Hill",
+      "weight": 4,
+      "seat_share": "4/9",
+      "swings": 2,
+      "swings_by_predecessor_count": [
+        0,
+        1,
+        1
+      ],
+      "pivotal_orders": 3,
+      "shapley_shubik": "1/2",
+      "absolute_banzhaf": "1/2",
+      "dummy": false,
+      "veto": true,
+      "witness": {
+        "losing": [
+          "Harbor"
+        ],
+        "winning": [
+          "Harbor",
+          "Hill"
+        ],
+        "before_weight": 4,
+        "after_weight": 8
+      },
+      "banzhaf": "1/2"
+    },
+    {
+      "name": "Vale",
+      "weight": 1,
+      "seat_share": "1/9",
+      "swings": 0,
+      "swings_by_predecessor_count": [
+        0,
+        0,
+        0
+      ],
+      "pivotal_orders": 0,
+      "shapley_shubik": "0",
+      "absolute_banzhaf": "0",
+      "dummy": true,
+      "veto": false,
+      "witness": null,
+      "banzhaf": "0"
+    }
+  ],
+  "assembly": "River council"
+}

@@ -5,12 +5,13 @@ from fractions import Fraction
 
 
 def resolution(times):
-    ppq = 480
+    minimum = 1
     for value in times:
-        ppq = math.lcm(ppq, value.denominator)
-        if ppq > 32767:
+        minimum = math.lcm(minimum, value.denominator)
+        if minimum > 32767:
             raise ValueError("Rhythm needs more precision than the supported SMF division")
-    return ppq
+    preferred = math.lcm(480, minimum)
+    return preferred if preferred <= 32767 else minimum
 
 
 def variable(value):

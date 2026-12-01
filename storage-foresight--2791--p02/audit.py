@@ -1,4 +1,4 @@
-"""Rebuild V1 output in isolation and verify published data, scores, and row counts."""
+"""Rebuild all experiment outputs in isolation and audit water, scores and fold separation."""
 import csv
 import subprocess
 import sys
@@ -52,5 +52,57 @@ def verify():
         print(f"false alarm: rolling shortage exceeds reserve in {families['false_alarm_shortage']}/8")
 
 
+
+def verify_research():
+    with tempfile.TemporaryDirectory() as tmp:
+        for stage in ("v2", "v3"):
+            dest = Path(tmp)/stage
+            run("research.py", stage, "--output", dest)
+            expected = BASE/"evidence"/stage
+            assert {p.name for p in expected.glob("*.csv")} == {p.name for p in dest.glob("*.csv")}
+            for produced in dest.iterdir():
+                assert produced.read_bytes() == (expected/produced.name).read_bytes(), produced.name
+        v3 = Path(tmp)/"v3"
+        training = load(v3/"training-grid.csv")
+        raw = load(v3/"heldout-scores.csv")
+        folded = {(r["scenario"],r["policy"]): r for r in raw}
+        for r in raw:
+            name = r["scenario"]
+            family, seed = name.split("/")
+            assert family == r["held_regime"] and 8 <= int(seed) <= 15
+            assert float(r["score_mwh_eq"]) <= float(folded[name, "oracle"]["score_mwh_eq"])
+        for fold in {r["held_regime"] for r in raw}:
+            for policy, parameter in (("rolling", "fitted_bias_units"), ("reserve", "fitted_reserve_units")):
+                totals = {}
+                count = Counter()
+                for r in training:
+                    if (r["held_regime"],r["policy"]) != (fold,policy):
+                        continue
+                    family, seed = r["training_scenario"].split("/")
+                    assert family != fold and 0 <= int(seed) < 8
+                    k = int(r["setting_units"])
+                    count[k] += 1
+                    totals[k] = totals.get(k, 0) + round(float(r["score_mwh_eq"])*1_000_000)
+                assert set(count.values()) == {16}
+                winner = min(k for k in totals if totals[k] == max(totals.values()))
+                for r in raw:
+                    if (r["held_regime"],r["policy"]) == (fold,policy+"-fit"):
+                        assert int(r[parameter]) == winner
+        for r in load(v3/"heldout-deltas.csv"):
+            a,b = (folded[r["scenario"],r[k]] for k in ("left","right"))
+            for key in ("score_mwh_eq", "energy_mwh", "spill_m3", "shortage_m3"):
+                assert round(float(a[key])-float(b[key]), 6) == float(r["delta_"+key])
+        windows = load(v3/"window-control.csv")
+        assert len(windows) == 24*4*3
+        for r in windows:
+            score = float(r["score_mwh_eq"])
+            assert score <= float(folded[r["scenario"], "oracle"]["score_mwh_eq"])
+            if r["horizon_days"] == "4" and r["truncated_penalty_mwh_eq_per_cell"] == "0.5":
+                assert score == float(folded[r["scenario"],"rolling-v1"]["score_mwh_eq"])
+        print("V2 and V3: 8 CSV files byte-identical; disjoint fit/test families and seeds in 3 folds")
+        print("24 holdouts: 120 scores, 72 paired effects, 288 window controls; upper bounds and fits verified")
+
+
 if __name__ == "__main__":
     verify()
+    verify_research()

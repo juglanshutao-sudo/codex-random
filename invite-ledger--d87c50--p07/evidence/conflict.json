@@ -1,0 +1,52 @@
+{
+  "format": "invite-ledger/1",
+  "head_conflicts": 1,
+  "events": [
+    {
+      "uid": "delivery@studio.example",
+      "recurrence_id": null,
+      "organizer": "mailto:host@studio.example",
+      "sequence": 6,
+      "dtstamp": "20261203T090000Z",
+      "decision": "conflict",
+      "record_decision": "conflict",
+      "summary": null,
+      "history": [
+        {
+          "sequence": 6,
+          "dtstamp": "20261203T090000Z",
+          "variants": [
+            {
+              "method": "REQUEST",
+              "summary": "Print delivery",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261209T100000Z",
+                "LOCATION:North entrance",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "SUMMARY:Print delivery"
+              ],
+              "sources": [
+                "examples/contradictions/10-north.ics"
+              ]
+            },
+            {
+              "method": "REQUEST",
+              "summary": "Print delivery",
+              "properties": [
+                "ATTENDEE:mailto:maintainer@studio.example",
+                "DTSTART:20261209T100000Z",
+                "LOCATION:South entrance",
+                "ORGANIZER;CN=\"Studio: South\":mailto:host@studio.example",
+                "SUMMARY:Print delivery"
+              ],
+              "sources": [
+                "examples/contradictions/11-south.ics"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P06",
+  "slot": "P06",
+  "title": "分块索引图 · Block Atlas",
+  "category": "C",
+  "owner": "/root/p06",
+  "path": "block-atlas--d87c50--p06",
+  "core_mechanism": "重建 BGZF 压缩成员的字节位置索引，校验并跨块提取指定字节。",
+  "purpose": "Data engineers rebuild a binary random-access index for BGZF streams",
+  "inputs_outputs": "BGZF stream and byte queries → compatible .gzi and exact slices",
+  "status": "独立评审中",
+  "version": "V1",
+  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "exploratory": false,
+  "demand_evidence": true,
+  "run": "python block_atlas.py index fixtures/three.bgz",
+  "demo": "fixtures/three.bgz",
+  "review": "REVIEW.md"
+}

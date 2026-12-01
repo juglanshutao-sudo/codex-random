@@ -1,0 +1,298 @@
+{
+  "any": {
+    "weights": [
+      1,
+      3,
+      5
+    ],
+    "stages": [
+      {
+        "h": 4,
+        "floors": [
+          0,
+          1,
+          2
+        ],
+        "residues": [
+          4,
+          3,
+          2
+        ],
+        "denominator": 9,
+        "surplus": 1,
+        "tie": "strict",
+        "Hamilton": [
+          1,
+          1,
+          2
+        ],
+        "Webster": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "h": 5,
+        "floors": [
+          0,
+          1,
+          2
+        ],
+        "residues": [
+          5,
+          6,
+          7
+        ],
+        "denominator": 9,
+        "surplus": 2,
+        "tie": "strict",
+        "Hamilton": [
+          0,
+          2,
+          3
+        ],
+        "Webster": [
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "Hamilton_losers": "A",
+    "Webster_priorities_at_h": [
+      "1/3",
+      "3/3",
+      "5/5"
+    ],
+    "Webster_round_winners": [
+      "C",
+      "B",
+      "C",
+      "A",
+      "B"
+    ]
+  },
+  "strict": {
+    "weights": [
+      1,
+      3,
+      5
+    ],
+    "stages": [
+      {
+        "h": 4,
+        "floors": [
+          0,
+          1,
+          2
+        ],
+        "residues": [
+          4,
+          3,
+          2
+        ],
+        "denominator": 9,
+        "surplus": 1,
+        "tie": "strict",
+        "Hamilton": [
+          1,
+          1,
+          2
+        ],
+        "Webster": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "h": 5,
+        "floors": [
+          0,
+          1,
+          2
+        ],
+        "residues": [
+          5,
+          6,
+          7
+        ],
+        "denominator": 9,
+        "surplus": 2,
+        "tie": "strict",
+        "Hamilton": [
+          0,
+          2,
+          3
+        ],
+        "Webster": [
+          1,
+          2,
+          2
+        ]
+      }
+    ],
+    "Hamilton_losers": "A",
+    "Webster_priorities_at_h": [
+      "1/3",
+      "3/3",
+      "5/5"
+    ],
+    "Webster_round_winners": [
+      "C",
+      "B",
+      "C",
+      "A",
+      "B"
+    ]
+  },
+  "cutoff": {
+    "weights": [
+      1,
+      4,
+      4
+    ],
+    "stages": [
+      {
+        "h": 3,
+        "floors": [
+          0,
+          1,
+          1
+        ],
+        "residues": [
+          3,
+          3,
+          3
+        ],
+        "denominator": 9,
+        "surplus": 1,
+        "tie": "cutoff",
+        "Hamilton": [
+          1,
+          1,
+          1
+        ],
+        "Webster": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "h": 4,
+        "floors": [
+          0,
+          1,
+          1
+        ],
+        "residues": [
+          4,
+          7,
+          7
+        ],
+        "denominator": 9,
+        "surplus": 2,
+        "tie": "other",
+        "Hamilton": [
+          0,
+          2,
+          2
+        ],
+        "Webster": [
+          0,
+          2,
+          2
+        ]
+      }
+    ],
+    "Hamilton_losers": "A",
+    "Webster_priorities_at_h": [
+      "1/1",
+      "4/5",
+      "4/3"
+    ],
+    "Webster_round_winners": [
+      "B",
+      "C",
+      "B",
+      "C"
+    ]
+  },
+  "other": {
+    "weights": [
+      1,
+      5,
+      5
+    ],
+    "stages": [
+      {
+        "h": 5,
+        "floors": [
+          0,
+          2,
+          2
+        ],
+        "residues": [
+          5,
+          3,
+          3
+        ],
+        "denominator": 11,
+        "surplus": 1,
+        "tie": "other",
+        "Hamilton": [
+          1,
+          2,
+          2
+        ],
+        "Webster": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "h": 6,
+        "floors": [
+          0,
+          2,
+          2
+        ],
+        "residues": [
+          6,
+          8,
+          8
+        ],
+        "denominator": 11,
+        "surplus": 2,
+        "tie": "other",
+        "Hamilton": [
+          0,
+          3,
+          3
+        ],
+        "Webster": [
+          1,
+          3,
+          2
+        ]
+      }
+    ],
+    "Hamilton_losers": "A",
+    "Webster_priorities_at_h": [
+      "1/3",
+      "5/5",
+      "5/5"
+    ],
+    "Webster_round_winners": [
+      "B",
+      "C",
+      "B",
+      "C",
+      "A",
+      "B"
+    ]
+  }
+}

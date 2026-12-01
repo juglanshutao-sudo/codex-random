@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-d87c50",
+  "project_id": "20261201-d87c50-P05",
+  "slot": "P05",
+  "title": "逐帧典藏 · Frame Reliquary",
+  "category": "C",
+  "owner": "/root/p05",
+  "path": "frame-reliquary--d87c50--p05",
+  "core_mechanism": "依 APNG 的局部帧、混合和恢复规则重建逐帧静画与精确时长。",
+  "purpose": "Animation archivists recover full still frames from APNG artwork",
+  "inputs_outputs": "An animated PNG → composited PNG sequence plus timing manifest",
+  "status": "独立评审中",
+  "version": "V1",
+  "code_commit": "a41e7f3f312614de594fba005d7d682b4056be97",
+  "exploratory": false,
+  "demand_evidence": true,
+  "run": "python reliquary.py samples/lantern-shoal.apng my-stills",
+  "demo": "evidence/lantern-shoal/frame-00004.png",
+  "review": "REVIEW.md"
+}

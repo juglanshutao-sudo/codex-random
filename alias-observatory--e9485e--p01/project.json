@@ -1,0 +1,18 @@
+{
+  "project_id": "20261201-e9485e-P01",
+  "batch_id": "20261201-e9485e",
+  "slot": "P01",
+  "name": "Alias Observatory",
+  "category": "F",
+  "purpose": "在两个日混叠候选频率间规划下一次补测，并量化同预算策略的条件性恢复率",
+  "user": "有候选周期与离散观测时隙的观测者、信号实验人员",
+  "mechanism": "异方差固定频率回归，按标准化预测分歧选时，配对共用潜在观测的蒙特卡洛试验",
+  "form": "Python CLI / 离线复现实验",
+  "keywords": ["aliasing", "active sampling", "experimental design"],
+  "directory": "alias-observatory--e9485e--p01",
+  "run": "python plan.py examples/history.csv --slots examples/night1.csv --frequencies .22 .78",
+  "verify": "python verify.py --full",
+  "version": "V1",
+  "status": "review_pending",
+  "evidence": ["PROTOCOL.md", "evidence/v0/stdout.txt", "evidence/v1/trials.csv.gz", "evidence/v1/summary.json", "evidence/v1/recovery.png", "evidence/demo/result.json", "evidence/v1/verification.txt"]
+}

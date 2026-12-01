@@ -150,14 +150,14 @@ def parse_part(part):
                     start = cursor
                     if item.find("chord") is None:
                         cursor += span
-                    elif previous is None or previous[0] != lane:
-                        raise ValueError("chord lacks a preceding pitched note in its lane")
+                    elif previous is None or previous[0] != lane[2]:
+                        raise ValueError("chord lacks a preceding pitched note in its voice")
                     else:
                         start = previous[1]
                     if item.find("rest") is None:
                         ties = frozenset(t.get("type") for t in item.findall("tie"))
                         bar.notes.append(WrittenNote(lane, start, span, read_pitch(item), ties))
-                        previous = (lane, start)
+                        previous = (lane[2], start)
                     else:
                         previous = None
                     bar.length = max(bar.length, start + span)
@@ -272,6 +272,30 @@ def read_score(path):
     return Score(title, names, voices, starts, markers, tempos, beat, ppq)
 
 
+def excerpt(score, spec):
+    try:
+        first, last = (int(x) for x in spec.split("-"))
+    except ValueError as exc:
+        raise ValueError("Expected --bars FIRST-LAST (one-based positions)") from exc
+    if not 1 <= first <= last <= len(score.bars):
+        raise ValueError(f"Bar positions must run in order from 1 through {len(score.bars)}")
+    left = score.bars[first-1][1]
+    right = score.bars[last][1] if last < len(score.bars) else score.end
+    initial = max(q for q in score.tempos if q <= left)
+    tempos = {Fraction(0): score.tempos[initial]}
+    tempos.update((q-left, bpm) for q, bpm in score.tempos.items() if left < q < right)
+    markers = {q-left: names for q, names in score.markers.items()
+               if left <= q < right or q == right == score.end}
+    voices = {}
+    for lane, notes in score.voices.items():
+        voices[lane] = [Sound(n.pitch, max(n.start, left)-left, min(n.end, right)-left)
+                        for n in notes if n.start < right and n.end > left]
+    bars = [(name, q-left) for name, q in score.bars[first-1:last]]
+    events = [q for notes in voices.values() for n in notes for q in (n.start, n.end)]
+    ppq = smf.resolution([right-left, *markers, *tempos, *events])
+    return Score(score.title, score.names, voices, bars, markers, tempos, right-left, ppq)
+
+
 def csv_file(header, rows):
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, lineterminator="\n")
@@ -329,11 +353,14 @@ def export(score, directory, selected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("inspect", help="list score lanes and playable note counts").add_argument("score", type=Path)
+    info = sub.add_parser("inspect", help="list score lanes and playable note counts")
+    info.add_argument("score", type=Path)
+    info.add_argument("--measures", action="store_true", help="list bar positions for --bars")
     cmd = sub.add_parser("export", help="create a new rehearsal directory")
     cmd.add_argument("score", type=Path)
     cmd.add_argument("directory", type=Path)
     cmd.add_argument("--lane", action="append", type=int, help="lane ID from inspect; may be repeated (default: all)")
+    cmd.add_argument("--bars", metavar="FIRST-LAST", help="inclusive one-based positions from inspect --measures")
     args = parser.parse_args()
     try:
         score = read_score(args.score)
@@ -343,7 +370,13 @@ def main():
             for i, (lane, notes) in enumerate(score.voices.items(), 1):
                 part, staff, voice = lane
                 print(i, part, score.names.get(part, part), staff, voice, len(notes), sep="\t")
+            if args.measures:
+                print("POSITION\tMEASURE\tSTART_QUARTERS")
+                for i, (label, start) in enumerate(score.bars, 1):
+                    print(i, label, start, sep="\t")
         else:
+            if args.bars is not None:
+                score = excerpt(score, args.bars)
             for row in export(score, args.directory, args.lane):
                 print(f"{row[1]}  {row[2]}  staff={row[4]} voice={row[5]} attacks={row[6]}")
             print(f"{args.directory}/timeline.csv")

@@ -1,0 +1,14 @@
+test_large_equivalent_initial_phases (test_bench.FoldbackTests.test_large_equivalent_initial_phases) ... FAIL
+
+======================================================================
+FAIL: test_large_equivalent_initial_phases (test_bench.FoldbackTests.test_large_equivalent_initial_phases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/foldback-bench--2791--p01/test_bench.py", line 54, in test_large_equivalent_initial_phases
+    self.assertAlmostEqual(raw[metric], reference[metric], places=10)
+AssertionError: -36.11694822455276 != -3.857309866213149e-15 within 10 places (36.11694822455275 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)

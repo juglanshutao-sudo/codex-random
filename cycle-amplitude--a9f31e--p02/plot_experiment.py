@@ -32,7 +32,7 @@ def main():
         ax.plot(x,[float(d["median_ratio"]) for d in points],marker=marker,
                 color=color,label=label,linewidth=2)
     ax.axhline(1,color="0.3",ls="--",lw=1)
-    ax.set(xscale="log",yscale="log",xlabel="Quantizer spacing (MPa)",
+    ax.set(xscale="log",xlabel="Quantizer spacing (MPa)",
            ylabel="Measured / raw proxy",xticks=x,xticklabels=[str(i) for i in x])
     ax.set_title("Fifth-power proxy across 24 histories per condition",loc="left",weight="bold")
     ax.legend(ncols=3,frameon=False,fontsize=9)

@@ -1,0 +1,12 @@
+{
+  "initial": {"ada": 1, "ben": 1},
+  "transactions": {
+    "Ada": [{"read": "ben", "as": "other"}, {"write": "ada", "value": 0, "when": ["other", "==", 1]}],
+    "Ben": [{"read": "ada", "as": "other"}, {"write": "ben", "value": 0, "when": ["other", "==", 1]}]
+  },
+  "schedule": [
+    ["Ada", "begin"], ["Ben", "begin"], ["Ada", "next"], ["Ben", "next"],
+    ["Ada", "next"], ["Ben", "next"], ["Ada", "commit"], ["Ben", "commit"]
+  ],
+  "invariant": {"sum": ["ada", "ben"], "at_least": 1}
+}

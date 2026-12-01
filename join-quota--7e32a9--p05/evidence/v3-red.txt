@@ -1,0 +1,21 @@
+test_witness_csv_lines (test_join_quota.JoinQuotaTests.test_witness_csv_lines) ... FAIL
+
+======================================================================
+FAIL: test_witness_csv_lines (test_join_quota.JoinQuotaTests.test_witness_csv_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/lab-1202-7e32a9/join-quota--7e32a9--p05/test_join_quota.py", line 87, in test_witness_csv_lines
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : usage: join_quota.py [-h] --key LEFT[=RIGHT] [--join {inner,left,right,full}]
+                     [--nulls {never,equal}]
+                     [--normalize {exact,strip-casefold}]
+                     [--separator {comma,tab,semicolon}] [--top TOP]
+                     [--max-rows MAX_ROWS] [--json]
+                     left right
+join_quota.py: error: unrecognized arguments: --witness-lines 2
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+FAILED (failures=1)
