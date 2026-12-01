@@ -18,6 +18,17 @@
     "path": "apex-line"
   },
   {
+    "title": "录音场次切片",
+    "summary": "RIFF 分块、cue 区间与 bext 64 位 TimeReference 平移",
+    "category": "C",
+    "status": "已登记，待开发波次",
+    "source": "bwf-slice--33bd978d--p15/project.json",
+    "source_sha256": "37e6df6b37f46975e2011f9b62afa2795b2ff1d672b48dd11094047d86630cec",
+    "project_id": "20261201-33bd978d-P15",
+    "batch_id": "20261201-33bd978d",
+    "path": "bwf-slice--33bd978d--p15"
+  },
+  {
     "title": "后缀书架",
     "summary": "BWT、秩检查点与抽样后缀恢复",
     "category": "G",
@@ -276,6 +287,28 @@
     "path": "fringe-wash--c1d9afb7--p01"
   },
   {
+    "title": "缺测频稳谱",
+    "summary": "按连续窗口计算重叠 Allan 偏差并与前值填充、压缩时间及完整真值对照",
+    "category": "F",
+    "status": "独立评审与复验中",
+    "source": "gap-allan--33bd978d--p02/project.json",
+    "source_sha256": "f0a298624b0a4cb2ea7576db9bdece2fbe34ed623495a8d68325e5963362b527",
+    "project_id": "20261201-33bd978d-P02",
+    "batch_id": "20261201-33bd978d",
+    "path": "gap-allan--33bd978d--p02"
+  },
+  {
+    "title": "表计字节账",
+    "summary": "有符号残差 ZigZag/ULEB128、选择符和尾块逐字节核算",
+    "category": "G",
+    "status": "独立评审与复验中",
+    "source": "gauge-pack--33bd978d--p04/project.json",
+    "source_sha256": "d191d08e7e30f8aa2529e937690d057bb5d550acf3234ec31f479971df5d8090",
+    "project_id": "20261201-33bd978d-P04",
+    "batch_id": "20261201-33bd978d",
+    "path": "gauge-pack--33bd978d--p04"
+  },
+  {
     "title": "Glaze Balance",
     "summary": "按干粉或灼烧基准折算氧化物克数，求摩尔数与所选熔剂归一化式，追溯各原料对差异的贡献",
     "category": "C",
@@ -314,6 +347,17 @@
     "path": "graft-table--a93e6c--p16"
   },
   {
+    "title": "颗粒标本音乐馆",
+    "summary": "逐帧能量与频带特征、代价含相邻跳转/重复的动态规划，重叠相加渲染与原料来源谱",
+    "category": "A",
+    "status": "已登记，待开发波次",
+    "source": "grain-museum--33bd978d--p16/project.json",
+    "source_sha256": "71b24f9cec352014eb7d64fa5b5f63036f440651cb3825601d026a13f0f2e0d1",
+    "project_id": "20261201-33bd978d-P16",
+    "batch_id": "20261201-33bd978d",
+    "path": "grain-museum--33bd978d--p16"
+  },
+  {
     "title": "借星 · Flyby",
     "summary": "一颗向前运动的行星，既能把探测器甩得更快，也能让它慢下来。在《借星》中，把入射线移到行星另一侧，再切换参考系，就能看见同一次转弯为什么带来了不同的出站速度。",
     "category": "历史",
@@ -321,6 +365,28 @@
     "source": "gravity-post/README.md",
     "source_sha256": "252e098d1622cc0b7ae3fd260cc96c5f21b981b7447351faa50b3b8d743d7c06",
     "path": "gravity-post"
+  },
+  {
+    "title": "生长版画",
+    "summary": "受自间斥力、边长重采样与边界约束驱动的封闭曲线",
+    "category": "A",
+    "status": "已登记，待开发波次",
+    "source": "growth-press--33bd978d--p10/project.json",
+    "source_sha256": "41fdb5160e901fbce71defc51888c7679a9865c13e2b0bdc90f62c2872861f45",
+    "project_id": "20261201-33bd978d-P10",
+    "batch_id": "20261201-33bd978d",
+    "path": "growth-press--33bd978d--p10"
+  },
+  {
+    "title": "日历例外对账",
+    "summary": "保留原始 RECURRENCE-ID，合并取消、改期、排除日期和夏令时",
+    "category": "C",
+    "status": "开发中",
+    "source": "ical-exception-desk--33bd978d--p07/project.json",
+    "source_sha256": "40a95a4a18a4eeb3fd7897671b389aca433c4488142708b903ab428d84cb7fa5",
+    "project_id": "20261201-33bd978d-P07",
+    "batch_id": "20261201-33bd978d",
+    "path": "ical-exception-desk--33bd978d--p07"
   },
   {
     "title": "Ink Neighbor",
@@ -376,6 +442,17 @@
     "path": "kiln-profile"
   },
   {
+    "title": "标注交换图谱",
+    "summary": "矩形冲突图、1换2局部搜索、分支限界预言机",
+    "category": "F",
+    "status": "独立评审与复验中",
+    "source": "label-swap-atlas--33bd978d--p03/project.json",
+    "source_sha256": "fd150ff61c727a401d3b829b5cf4161dffd8ddf9427ebfc883ec4333b2a95b99",
+    "project_id": "20261201-33bd978d-P03",
+    "batch_id": "20261201-33bd978d",
+    "path": "label-swap-atlas--33bd978d--p03"
+  },
+  {
     "title": "末班调度 · Last Switch",
     "summary": "22:40，西口发出 K101，终点是北港。线路图上的亮线通向灯塔。列车还有十五秒到达二号道岔，你来接班。",
     "category": "历史",
@@ -425,6 +502,17 @@
     "path": "lockgarden--8fd9--p15"
   },
   {
+    "title": "名录对簿",
+    "summary": "从标注对估计匹配与非匹配的字段似然、求单配对候选并输出字段证据与人工决定",
+    "category": "E",
+    "status": "开发中",
+    "source": "match-folio--33bd978d--p12/project.json",
+    "source_sha256": "9183c34ccbcc7aa80e4cb9ef5a39deba1afe2f8105342c77741d5e7b848804c4",
+    "project_id": "20261201-33bd978d-P12",
+    "batch_id": "20261201-33bd978d",
+    "path": "match-folio--33bd978d--p12"
+  },
+  {
     "title": "错综 · Mispick",
     "summary": "一款关于织物修复的离线推理游戏。同一张织机上，一根经纱穿错综框，整匹布就会反复出现同一道断口。你手里有一块原样、一块次品和一份织机记录。把它们对上，找到出错的那一步。",
     "category": "历史",
@@ -450,6 +538,17 @@
     "source": "narrowframe/README.md",
     "source_sha256": "dbcb699d90568d3e1b0d91a772beb14885dc7cc87a48fb6757c285f5cb4745df",
     "path": "narrowframe"
+  },
+  {
+    "title": "宽尖字样铸坊",
+    "summary": "沿折线扫掠扁笔尖并合成封闭墨迹轮廓",
+    "category": "D",
+    "status": "已登记，待开发波次",
+    "source": "nib-foundry--33bd978d--p13/project.json",
+    "source_sha256": "50401c12c59850128b0289cb8b8da58b237bd25d675d6cff5e59ced1ec63e4f1",
+    "project_id": "20261201-33bd978d-P13",
+    "batch_id": "20261201-33bd978d",
+    "path": "nib-foundry--33bd978d--p13"
   },
   {
     "title": "窗后城",
@@ -537,6 +636,17 @@
     "path": "overprint-studio"
   },
   {
+    "title": "纸电页码对照簿",
+    "summary": "把 EPUB page-list 与内容中的 pagebreak 按标识和文档位置匹配，构造双向索引，保留罗马数字等标签",
+    "category": "C",
+    "status": "独立评审与复验中",
+    "source": "page-crosswalk--33bd978d--p05/project.json",
+    "source_sha256": "616ef9375424919d1a5768fb9f2bf49b2e5986d0dca2636889a155cf204f7ef8",
+    "project_id": "20261201-33bd978d-P05",
+    "batch_id": "20261201-33bd978d",
+    "path": "page-crosswalk--33bd978d--p05"
+  },
+  {
     "title": "派蒙的星海巡航 · 七元素重建版",
     "summary": "21 项规则测试与 25 项模拟器检查通过。Windows 官方编辑器加载与实机试玩待验。[验收记录](docs/VALIDATION.md) · [Windows 交接步骤](docs/WINDOWS.md) · [找回的历史版本](https://github.com/juglanshutao-sudo/codex-random/tree/main/paimon-star-cruise/archive)",
     "category": "历史",
@@ -576,6 +686,17 @@
     "demo": "evidence/reference/report.md",
     "batch_id": "20261201-a93e6c",
     "path": "pitch-ledger--a93e6c--p04"
+  },
+  {
+    "title": "译稿发布差分",
+    "summary": "上下文键、复数槽、模糊状态和 printf 参数绑定差分",
+    "category": "C",
+    "status": "独立评审与复验中",
+    "source": "po-release-delta--33bd978d--p06/project.json",
+    "source_sha256": "0cb9dd7e0c21ad21d13fbe504212675e3c0204c775749c4e639a21d25ea22450",
+    "project_id": "20261201-33bd978d-P06",
+    "batch_id": "20261201-33bd978d",
+    "path": "po-release-delta--33bd978d--p06"
   },
   {
     "title": "偏光室 · Polar Room",
@@ -644,6 +765,28 @@
     "review": [],
     "batch_id": "20261202-8fd9f3ac07",
     "path": "raster-footfall--8fd9--p07"
+  },
+  {
+    "title": "礁盘围界",
+    "summary": "平面图对偶连通性、区域分割计分、会交出连环区域的回合策略",
+    "category": "B",
+    "status": "开发中",
+    "source": "reef-mosaic--33bd978d--p14/project.json",
+    "source_sha256": "fee1df416510ee5ddc9867dd15fa6f4fd3a1a321c2f48dd17fa5b22d74075f86",
+    "project_id": "20261201-33bd978d-P14",
+    "batch_id": "20261201-33bd978d",
+    "path": "reef-mosaic--33bd978d--p14"
+  },
+  {
+    "title": "热阻账本",
+    "summary": "非均匀半单元串联热阻、算术面值和闭式误差归因",
+    "category": "F",
+    "status": "独立评审与复验中",
+    "source": "resistance-ledger--33bd978d--p01/project.json",
+    "source_sha256": "180b60631cd43f506d641dfae5a949fcbc926c20b8e15090b3785ab5b3b976b2",
+    "project_id": "20261201-33bd978d-P01",
+    "batch_id": "20261201-33bd978d",
+    "path": "resistance-ledger--33bd978d--p01"
   },
   {
     "title": "山脊唱片 · Ridgeline Records",
@@ -844,6 +987,17 @@
     "path": "slowpost"
   },
   {
+    "title": "四闸旱季",
+    "summary": "有延迟的离散渠道网络、预告需求、溢流与短缺、重玩",
+    "category": "B",
+    "status": "开发中",
+    "source": "sluice-season--33bd978d--p09/project.json",
+    "source_sha256": "c0c2d2984ba8a3aa63ff96abc230d2bd991d554cd14ed0f1853a14024e4aa44c",
+    "project_id": "20261201-33bd978d-P09",
+    "batch_id": "20261201-33bd978d",
+    "path": "sluice-season--33bd978d--p09"
+  },
+  {
     "title": "盲听群岛 · The Sounding Isles",
     "summary": "一款靠声音寻找灯塔的离线航海游戏。海雾遮住了三座灯塔，你要听辨各自的雾号，从两个船位记录方位，在海图的交点标出灯塔。每找到一座塔，就能读到一封守塔人的信。",
     "category": "历史",
@@ -1017,6 +1171,17 @@
     "path": "trail-likelihood--8fd9--p12"
   },
   {
+    "title": "打印盘坐标核对",
+    "summary": "复合对象与仿射坐标逐层合成，按文件单位换算，计算精确实例空间极值与见证顶点",
+    "category": "C",
+    "status": "已登记，待开发波次",
+    "source": "tray-survey--33bd978d--p08/project.json",
+    "source_sha256": "5618b57267efd9783dc7ecb56446529860ff1f79960f1261b75c96cbf471ae9c",
+    "project_id": "20261201-33bd978d-P08",
+    "batch_id": "20261201-33bd978d",
+    "path": "tray-survey--33bd978d--p08"
+  },
+  {
     "title": "Type Tide",
     "summary": "字形遮罩、排版运动与逐镜连续时间合成",
     "category": "A",
@@ -1051,6 +1216,17 @@
     "version": "登记",
     "batch_id": "20261201-a93e6c",
     "path": "vein-garden--a93e6c--p10"
+  },
+  {
+    "title": "迟到事件工坊",
+    "summary": "显式水位与允许延迟、窗口重发、迟到旁路和可重放快照",
+    "category": "G",
+    "status": "已登记，待开发波次",
+    "source": "watermark-works--33bd978d--p11/project.json",
+    "source_sha256": "38bc3e9e309d414a1d3da07797fca343176366a7f49c3054d0905d2acca37743",
+    "project_id": "20261201-33bd978d-P11",
+    "batch_id": "20261201-33bd978d",
+    "path": "watermark-works--33bd978d--p11"
   },
   {
     "title": "鲸跃机 · Whale Lift",
