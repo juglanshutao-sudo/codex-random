@@ -36,3 +36,23 @@ python3 evidence/probe.py
 ```
 
 需求来自剪辑者关于外置字幕与剪后时间脱节的记录。区间与文件格式分别参考 LosslessCut、OpenTimelineIO 和美国国会图书馆。项目与示例为本批次原创，参考文档仅供设计对照。工具使用 Python 标准库、网页检索和 FFmpeg。更多来源、技术取舍和验收条件见[项目记录](evidence/design.md)。
+
+## 听看实际导出
+
+下载[9.75 秒成片 MKV](examples/highlights.mkv)，在 VLC 或 mpv 中选择字幕轨。波形来自本项目合成的仪表校准旁白和 440 Hz 测试音。若需完整原片与剪后文件，在装有 FFmpeg、ffprobe、flite 音源和 libx264 编码器的环境运行以下命令。
+
+```sh
+python3 examples/render_demo.py meter-demo
+```
+
+脚本从实际采样音频剪出各段，再封装可开关的 SRT 轨，最后用 ffprobe 独立检查视频时长与每一个字幕包的起止时间。[解码记录](evidence/render.txt)
+
+## 定位成片中的一个剪口
+
+```sh
+python3 caption_splice.py locate examples/meter.srt examples/highlights.csv --at 6.75
+```
+
+成片 6.75 秒正好切入第 4 个保留区间，对应原片 6.25 秒。播放器应显示新的第 5 条字幕，来源是原第 3 条测试音提示。返回的 `segment` 表示实际画面来源，每个 `visible_srt_cues` 的剪段号表示该条字幕来源。当切点存在亚毫秒小数时，舍入后的字幕可以比画面早或晚不到半毫秒。静音处返回空字幕列表，终点本身不属于片内时刻。[此命令的输出](evidence/locate.json)
+
+独立产品评审及后续复验见[批次评审](../_lab/batches/20261201-5abd1a/reviews/p05-product.md)。[迭代记录](evidence/design.md)列出长字幕轨的基准输入、前后结果和复现命令。

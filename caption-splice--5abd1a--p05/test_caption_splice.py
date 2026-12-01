@@ -91,6 +91,23 @@ class CliTest(unittest.TestCase):
             self.assertEqual(self.invoke("export", *args, out).returncode, 2)
             self.assertEqual(srt, (out/"edited.srt").read_bytes())
 
+    def test_locate_seam_end_and_rounded_submillisecond_text(self):
+        args = [ROOT/"examples/meter.srt", ROOT/"examples/highlights.csv"]
+        seam = self.invoke("locate", *args, "--at", "6.75")
+        self.assertEqual(seam.returncode, 0, seam.stderr)
+        point = json.loads(seam.stdout)
+        self.assertEqual((point["segment"], point["source_s"]), (4, "6.25"))
+        self.assertEqual([r["output_id"] for r in point["visible_srt_cues"]], [5])
+        silent = self.invoke("locate", *args, "--at", "0")
+        self.assertEqual(json.loads(silent.stdout)["visible_srt_cues"], [])
+        self.assertEqual(self.invoke("locate", *args, "--at", "9.75").returncode, 2)
+        cuts, markers = cs.parse_cuts("0,1.0004,a\n10,11,b", None)
+        cues = [cs.Cue(1, "22", 10*cs.SCALE, 11*cs.SCALE, "Next shot")]
+        _, report = cs.conform(cues, cuts, markers)
+        point = cs.locate(cues, cuts, report, cs.seconds("1.0002","at"))
+        self.assertEqual(point["segment"], 1)
+        self.assertEqual(point["visible_srt_cues"][0]["segment"], 2)
+
     def test_input_error_does_not_publish(self):
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp)/"broken.srt"

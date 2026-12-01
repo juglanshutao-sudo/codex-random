@@ -32,13 +32,38 @@ python3 phase_walk.py replay --design stratified --phase 0.125 --draw-seed 43
 - H2 的 6/6 个无抖动且失谐 ±1 周期的条件达标。比值最大约 1.5×10⁻¹⁴。无抖动理想正弦的等比分布使这些格网抽点完成相互抵消，浮点残差可见。
 - 两个假设只比较格网和分层设计。简单随机抽样提供另一个诚实参照，例如在精确共振、初相为零时，其 RMSE 为 0.1211，略低于分层的 0.1250。[完整数表](evidence/main/risks.csv) · [逐起点记录](evidence/main/systematic_starts.csv) · [判据结果](evidence/main/summary.json)
 
+## 为什么多一个完整周期会反转结果
+
+在无抖动样带上，格网每走一步，其复指数相位多转 d/n 圈；整数 n 带来的整圈不改变方向。对于任一起点，n 个方向的平均相当于乘上
+
+```text
+A(d) = [1 − exp(2π i d)] / [n(1 − exp(2π i d/n))]
+```
+
+分母为零时取连续极限 1。在本实验的 d=±1、n=32 上，分子为零而分母非零，任意起点的抽样均值因此均为零；512 站上的整周期总体均值也为零。H2 是这条解析恒等式的数值校准。H1 中有抖动的样带打破相位的等比结构，36 个条件中的 27 个属于这一类，其阈值结果来自各自完整总体。换 n 还会把总体的周期数改成 n+d，因此三个预算用于考察相对各自共振点的表现；它们没有在固定样带上估计增加采点的收益。
+
+## 离开共振点多远，排序会反转？
+
+![左图显示不同相位抖幅下格网与分层的 RMSE 比值随失谐变化；右图比较一条固定样带在三种测量预算下的误差。](evidence/boundary.png)
+
+左图实线是同抖幅条件的中位数，阴影为初相和场种子给出的最小至最大范围。比值高于虚线 1 表示分层误差更小。按每 1/128 周期取一格，从 d=0 向两边分别搜索，42 个场与方向组合均出现排序反转。首次观测到格网误差较小或相等处的绝对失谐在 0.742188～1.445312 周期之间。某些组合在更远处再次反转，这些数字只描述从中心向外的首次网格交叉。[逐方向交叉区间](evidence/boundary/crossings.csv) · [完整 10,773 行](evidence/boundary/detuning.csv)
+
+右图固定同一条 32.25 周期、初相 0、抖幅 1/8、种子 11 的样带。格网从 16 增到 32 点时 RMSE 仅由 0.5662 降为 0.5610，增到 64 点则降为 0.0213。分层对应为 0.1738、0.1225、0.0672。这一组在相同总体上比较预算。根据总体与采样步长的关系，简单增加一倍测量可能带来很小或很大的改变。[七条固定样带与三个预算](evidence/boundary/fixed_fields.csv)
+
+```sh
+python3 boundary.py --out /tmp/phase-walk-boundary
+python3 verify_boundary.py /tmp/phase-walk-boundary
+# 可选：仅重绘出版图需要 Matplotlib，制作版本 3.10.8。
+python3 plot_boundary.py --data /tmp/phase-walk-boundary --out /tmp/phase-walk.png
+```
+
 ## 如何计算
 
 令 N 个站分为 n 个连续等宽区组，每组 k=N/n 站。真值 μ 是全站普通平均。格网的 k 种起点等概率，为每种起点计算样本均值 mᵣ，平方误差取均值得到其 MSE。每个站入样概率均为 1/k，故三种设计的均值估计都无偏。
 
 分层设计中区组 h 内单次均匀取点的方差 vₕ 使用分母 k。各区组独立，整个均值估计的方差为 Σvₕ/n²。简单随机无放回的方差为 (1−n/N)S²/n，其中 S² 的分母为 N−1。上面两项取平方根即 RMSE。以上风险需要已知完整总体，只用于衡量模拟表现；一次野外调查通常无法直接计算它们。区组内相关性、缺测、站点不等距、二维地形及移动开销需要另行建模。
 
-[预注册与参照](PROTOCOL.md) · [实现](phase_walk.py) · [测试](test_phase_walk.py) · [阶段记录](evidence/stages.md)
+[预注册与参照](PROTOCOL.md) · [实现](phase_walk.py) · [测试](test_phase_walk.py) · [阶段记录](evidence/stages.md) · [问题审查](../_lab/batches/20261201-5abd1a/reviews/p01-question.md) · [方法审查](../_lab/batches/20261201-5abd1a/reviews/p01-method.md) · [复现审查](../_lab/batches/20261201-5abd1a/reviews/p01-repro.md)
 
 ## 来源与使用范围
 

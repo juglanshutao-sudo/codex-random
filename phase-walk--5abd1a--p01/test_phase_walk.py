@@ -1,6 +1,10 @@
 import itertools
 import random
 import unittest
+import subprocess
+import sys
+import json
+import math
 from math import sqrt
 
 from phase_walk import Condition, conditions, design_risk, mean, sample_sites
@@ -45,6 +49,28 @@ class DesignTests(unittest.TestCase):
         for n in (0, -1, 3, 513):
             with self.assertRaises(ValueError):
                 design_risk([0.0] * 512, n)
+
+    def test_large_finite_and_nonfinite_cli(self):
+        for flag in ("--detuning", "--jitter", "--phase"):
+            result = subprocess.run(
+                [sys.executable, "phase_walk.py", "replay", flag, "1e308"],
+                text=True, capture_output=True, check=True,
+            )
+            row = json.loads(result.stdout)
+            self.assertTrue(math.isfinite(row["estimate"]))
+            if flag != "--jitter":
+                baseline = Condition(32, 0, 0, 0, 11).population()
+                self.assertEqual([s["value"] for s in row["sites"]],
+                                 [baseline[s["index"]] for s in row["sites"]])
+        for phase in (2**53, -2**52 + 0.5):
+            wrapped = phase % 1
+            first = Condition(32, 0, phase, 0, 11).population()
+            second = Condition(32, 0, wrapped, 0, 11).population()
+            self.assertEqual(first, second)
+        bad = subprocess.run([sys.executable, "phase_walk.py", "replay", "--phase", "inf"],
+                             text=True, capture_output=True)
+        self.assertEqual(bad.returncode, 2)
+        self.assertNotIn("Traceback", bad.stderr)
 
     def test_matrix_and_jitter(self):
         self.assertEqual(len(set(conditions())), 567)

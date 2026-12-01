@@ -28,11 +28,24 @@ class Condition:
 
     def population(self) -> list[float]:
         rng = random.Random(self.field_seed)
-        return [
-            math.sin(math.tau * ((self.budget + self.detuning) * i / N
-                                 + self.phase + self.jitter * rng.uniform(-1, 1)))
-            for i in range(N)
-        ]
+        # A whole turn in phase or N cycles of detuning is invisible on integer sites.
+        phase = math.remainder(self.phase, 1.0)
+        detuning = math.remainder(self.detuning, N)
+        values = []
+        for i in range(N):
+            noise = rng.uniform(-1, 1)
+            if self.jitter <= 1:
+                shift = self.jitter * noise
+            else:
+                # Multiply the represented binary floats exactly before reducing to a
+                # single turn. A large amplitude would otherwise erase the fraction.
+                j_num, j_den = self.jitter.as_integer_ratio()
+                u_num, u_den = noise.as_integer_ratio()
+                denominator = j_den * u_den
+                shift = ((j_num * u_num) % denominator) / denominator
+            angle = (self.budget + detuning) * i / N + phase + shift
+            values.append(math.sin(math.tau * angle))
+        return values
 
 
 def mean(values):

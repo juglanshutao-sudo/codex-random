@@ -1,0 +1,25 @@
+{
+  "id": "P05",
+  "batch": "20261201-5abd1a",
+  "title": "剪辑字幕映射 · CaptionSplice",
+  "directory": "caption-splice--5abd1a--p05",
+  "category": "creative-tool",
+  "owner": "/root/p05",
+  "version": "V3",
+  "status": "reviewed",
+  "keywords": [
+    "SubRip",
+    "LosslessCut",
+    "subtitle conform",
+    "edit decision list"
+  ],
+  "purpose": "让外置字幕与剪辑师最终采用的保留片段同步",
+  "operation": "读取原片 SRT 和顺序剪辑 CSV，导出完整剪后字幕和来源表，按成片时刻检索原片",
+  "mechanism": "半开区间索引查交集，精确累加剪段时间，输出前统一舍入到毫秒",
+  "entry": "README.md",
+  "run": "python3 caption_splice.py check examples/meter.srt examples/highlights.csv --duration 10",
+  "demo": "examples/highlights.mkv",
+  "evidence": "evidence/design.md",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p05-product.md",
+  "demand_source": "https://github.com/mifi/lossless-cut/discussions/1200"
+}

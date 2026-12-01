@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Retiming of an external SRT against an ordered set of source intervals."""
 import argparse
+from bisect import bisect_left
 import csv
 from dataclasses import dataclass
 import hashlib
@@ -131,8 +132,35 @@ def interval(start, end):
     return [decimal_seconds(start), decimal_seconds(end)]
 
 
+class CueIndex:
+    """Start-ordered leaves; each internal node records its latest cue end."""
+    def __init__(self, cues):
+        self.cues = sorted(cues, key=lambda c: (c.start, c.ordinal))
+        self.starts = [cue.start for cue in self.cues]
+        self.width = 1 << (max(1, len(cues)) - 1).bit_length()
+        self.max_end = [0] * (2*self.width)
+        for i, cue in enumerate(self.cues):
+            self.max_end[self.width+i] = cue.end
+        for node in range(self.width-1, 0, -1):
+            self.max_end[node] = max(self.max_end[2*node], self.max_end[2*node+1])
+
+    def intersecting(self, start, end):
+        stop = bisect_left(self.starts, end)
+
+        def walk(node, lo, hi):
+            if lo >= stop or self.max_end[node] <= start:
+                return
+            if hi-lo == 1:
+                yield self.cues[lo]
+                return
+            middle = (lo+hi)//2
+            yield from walk(node*2, lo, middle)
+            yield from walk(node*2+1, middle, hi)
+        return walk(1, 0, self.width)
+
+
 def conform(cues, cuts, markers):
-    ordered = sorted(cues, key=lambda c: (c.start, c.ordinal))
+    index = CueIndex(cues)
     records, collapsed, segments, blocks = [], [], [], []
     used = set()
     offset = 0
@@ -141,10 +169,8 @@ def conform(cues, cuts, markers):
         segments.append({"segment": segment, "csv_line": cut.line, "label": cut.label,
                          "source_s": interval(cut.start, cut.end),
                          "timeline_s": interval(offset, segment_end)})
-        for cue in ordered:
+        for cue in index.intersecting(cut.start, cut.end):
             lo, hi = max(cue.start, cut.start), min(cue.end, cut.end)
-            if lo >= hi:
-                continue
             left, right = offset + lo - cut.start, offset + hi - cut.start
             start_ms, end_ms = rounded_ms(left), rounded_ms(right)
             record = {"source_ordinal": cue.ordinal, "source_id": cue.number, "segment": segment,
@@ -182,16 +208,42 @@ def publish(destination, srt, report):
         bundle.rename(destination)
 
 
+def locate(cues, cuts, report, timestamp):
+    """Distinguish the exact edit at an instant from cues visible after SRT rounding."""
+    if timestamp >= sum(cut.end-cut.start for cut in cuts):
+        raise InputError("--at is outside the edited timeline (the end is exclusive)")
+    offset = 0
+    for number, cut in enumerate(cuts, 1):
+        stop = offset+cut.end-cut.start
+        if timestamp < stop:
+            break
+        offset = stop
+    visible = []
+    for record in report["cues"]:
+        start_ms, end_ms = record["srt_ms"]
+        if start_ms*MS <= timestamp < end_ms*MS:
+            cue = cues[record["source_ordinal"]-1]
+            visible.append({"output_id": record["output_id"], "source_ordinal": cue.ordinal,
+                            "source_id": cue.number, "segment": record["segment"],
+                            "clipped": record["clipped"], "text": cue.text})
+    return {"timeline_s": decimal_seconds(timestamp), "segment": number, "csv_line": cut.line,
+            "label": cut.label, "source_s": decimal_seconds(cut.start+timestamp-offset),
+            "visible_srt_cues": visible}
+
+
 def run(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name, help_text in [("check", "validate inputs and preview the result"),
+                            ("locate", "find the source instant and visible captions at an edited time"),
                             ("export", "write edited.srt and provenance.json together")]:
         cmd = commands.add_parser(name, help=help_text)
         cmd.add_argument("srt", type=Path, help="source subtitle file")
         cmd.add_argument("edits", type=Path, help="ordered, headerless start,end,label CSV (seconds)")
         cmd.add_argument("--duration", help="source media duration in decimal seconds")
         cmd.add_argument("--encoding", default="utf-8-sig", help="source SRT encoding, default UTF-8 (BOM accepted)")
+        if name == "locate":
+            cmd.add_argument("--at", required=True, help="instant on the edited timeline in decimal seconds")
         if name == "export":
             cmd.add_argument("directory", type=Path, help="new destination inside an existing directory")
     args = parser.parse_args(argv)
@@ -205,6 +257,10 @@ def run(argv=None):
                 if cue.end > duration:
                     raise InputError(f"SRT cue {cue.ordinal}: end exceeds source duration")
         srt, report = conform(cues, cuts, markers)
+        if args.command == "locate":
+            position = locate(cues, cuts, report, seconds(args.at, "--at"))
+            print(json.dumps(position, ensure_ascii=False, indent=2))
+            return 0
         encoded = srt.encode("utf-8")
         report["inputs"] = {"srt": {"name": args.srt.name, "sha256": digest(srt_bytes), "encoding": args.encoding},
                             "csv": {"name": args.edits.name, "sha256": digest(csv_bytes)}}

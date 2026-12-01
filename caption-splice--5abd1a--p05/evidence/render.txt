@@ -1,0 +1,52 @@
+{
+  "samples_per_second": 16000,
+  "source_samples": 160000,
+  "edited_samples": 156000,
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video"
+      },
+      {
+        "codec_name": "flac",
+        "codec_type": "audio"
+      },
+      {
+        "codec_name": "subrip",
+        "codec_type": "subtitle"
+      }
+    ],
+    "format": {
+      "duration": "9.750000"
+    }
+  },
+  "decoded_caption_ms": [
+    [
+      500,
+      2500
+    ],
+    [
+      3500,
+      5300
+    ],
+    [
+      5500,
+      6000
+    ],
+    [
+      6000,
+      6750
+    ],
+    [
+      6750,
+      7500
+    ],
+    [
+      7750,
+      9750
+    ]
+  ]
+}
