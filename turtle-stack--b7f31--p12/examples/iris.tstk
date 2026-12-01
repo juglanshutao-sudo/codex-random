@@ -1,0 +1,59 @@
+// An original six-petal printer's ornament. All contours are device-space on export.
+canvas 320 320
+path field #eee7d5 none 0
+M 0 0
+L 320 0
+L 320 320
+L 0 320
+Z
+end
+translate 160 160
+
+def leaf
+  M 0 -17
+  C -25 -32 -51 -70 -34 -97
+  Q -23 -113 0 -128
+  Q 23 -113 34 -97
+  C 51 -70 25 -32 0 -17
+  Z
+  M 0 -44
+  Q -8 -58 0 -96
+  Q 8 -58 0 -44
+  Z
+done
+
+def sprig
+  path petal #20585b none 0
+  use leaf
+  end
+  push
+    rotate 30
+    path seed #b35836 none 0
+    M 0 -74
+    Q -8 -85 0 -104
+    Q 8 -85 0 -74
+    Z
+    end
+  pop
+done
+
+def pair
+  use sprig
+  rotate 60
+  use sprig
+done
+
+use pair
+rotate 120
+use pair
+rotate 120
+use pair
+
+path hub #b35836 none 0
+M 0 -17
+Q 11 -6 17 0
+Q 10 6 0 17
+Q -10 6 -17 0
+Q -10 -8 0 -17
+Z
+end

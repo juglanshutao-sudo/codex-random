@@ -1,0 +1,14 @@
+{
+  "project_id": "20261201-b7f31-P12", "batch_id": "20261201-b7f31", "slot": "P12",
+  "name": "turtle-stack", "category": "G", "owner": "/root/p12",
+  "project_path": "turtle-stack--b7f31--p12",
+  "purpose": "字体和绘图语言学习者检查仿射变换栈",
+  "main_user_action": "编写局部轮廓程序，检查指定执行步控制点的变换来源，导出并重播设备路径",
+  "core_mechanism": "二维仿射矩阵级联、局部 push/pop、片段调用栈、逐指令来源链与重执行校验",
+  "inputs_outputs": "UTF-8 .tstk 绘图程序 → 设备路径 JSON、SVG、含源码矩阵轨迹",
+  "keywords": ["drawing-language","affine-transforms","device-path","trace-replay","SVG"],
+  "version": "V1", "status": "awaiting_independent_review", "research": false,
+  "commands": {"run": "python turtle_stack.py run examples/iris.tstk", "verify": "python verify.py"},
+  "demo": "examples/iris.svg", "preview": "evidence/iris.png",
+  "evidence": ["evidence/stages.md","evidence/v1.txt","evidence/v0.txt","evidence/performance-v1.txt"]
+}
