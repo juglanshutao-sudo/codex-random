@@ -58,6 +58,17 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(study.reactive_deterministic(F(1)), F(31, 16))
         self.assertNotEqual(study.reactive_deterministic(F(1)), study.coupling(F(1))["same_marginal_det_ratio"])
 
+    def test_reverse_rank_preserves_margins_and_matches_ticket_enumeration(self):
+        for price in range(1, 6):
+            study = Study(price)
+            tickets = [day for day, count in enumerate(study.weights, 1) for _ in range(count)]
+            from collections import Counter
+            expected = Counter(zip(tickets, reversed(tickets)))
+            self.assertEqual({(t,h):p*study.total for t,h,p in study.reverse_rank_pairs()}, expected)
+        s = Study(2)
+        pairs = list(s.reverse_rank_pairs())
+        self.assertEqual(sum(cost(2,h,t)*p for t,h,p in pairs)/sum(h*p for t,h,p in pairs), F(6, 5))
+
     def test_minimax_against_all_pure_strategies(self):
         for price in range(1, 13):
             law = hard_horizons(price)

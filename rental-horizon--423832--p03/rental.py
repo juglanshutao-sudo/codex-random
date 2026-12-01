@@ -5,6 +5,7 @@ from fractions import Fraction as F
 from functools import cached_property
 from pathlib import Path
 import tempfile
+import sys
 
 DEFAULT_PRICES = (1, 2, 4, 8, 16, 32)
 
@@ -86,6 +87,24 @@ class Study:
         expected_cost = (1 - response) * baseline_cost + response * stop_cost
         expected_oracle = (1 - response) * baseline_oracle + response * self.price
         return expected_cost / expected_oracle
+
+    def reverse_rank_pairs(self):
+        """Pair the low quantiles of T with the high quantiles of H, exactly."""
+        left, right = 0, self.price - 1
+        supply, demand = self.weights[left], self.weights[right]
+        while left < self.price and right >= 0:
+            matched = min(supply, demand)
+            yield left + 1, right + 1, F(matched, self.total)
+            supply -= matched
+            demand -= matched
+            if not supply:
+                left += 1
+                if left < self.price:
+                    supply = self.weights[left]
+            if not demand:
+                right -= 1
+                if right >= 0:
+                    demand = self.weights[right]
 
     def certificate(self):
         law = hard_horizons(self.price)
@@ -171,10 +190,23 @@ def main():
     batch = sub.add_parser("experiment", help="write six exact CSV tables into a new directory")
     batch.add_argument("--prices", default=",".join(map(str, DEFAULT_PRICES)), help="comma-separated integers 1..128")
     batch.add_argument("--out", type=Path, required=True)
+    pair = sub.add_parser("pair", help="export an exact reverse-rank coupling and compare costs")
+    pair.add_argument("--buy", type=int, default=8)
     args = parser.parse_args()
     try:
         if args.command == "inspect":
             inspect(args.buy, args.horizon, F(args.response))
+        elif args.command == "pair":
+            study = Study(args.buy)
+            paid = optimum = F(0)
+            print("buy_day,horizon,probability,paid,oracle")
+            for day, horizon, probability in study.reverse_rank_pairs():
+                charge = cost(study.price, horizon, day)
+                paid += charge * probability
+                optimum += horizon * probability
+                print(f"{day},{horizon},{probability},{charge},{horizon}")
+            print(f"reverse-rank={paid/optimum} independent={study.bound} "
+                  f"stop-on-buy={study.coupling(F(1))['ratio_of_means']}", file=sys.stderr)
         else:
             prices = tuple(map(int, args.prices.split(",")))
             if len(set(prices)) != len(prices):
