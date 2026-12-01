@@ -29,7 +29,7 @@ python -B -m unittest discover -s tests -v
 比较方向为 B 减 A。确定时刻的计数满足 `civil = service − carry_out + carry_in`。看日期范围提示，超出发布范围的零条记录不能断言真实停运。每个 `weekly` 为按星期和起止日期启用，`added` 或 `removed` 为这个日期的显式例外。结果保留原始 ID，即使多个 ID 的显示名一样。输出与输入同路径会报错，校验失败时原有输出仍可重开。
 
 - 默认文本给出全网、日期例外和逐线路变化。若一条线路的频率窗口可能零发车，运行线路数显示下限和上限。可用 `--route` 按原始线路 ID 筛选。
-- `--format json` 输出含源 ZIP 的 SHA-256、时区、两天数值、日历规则与线路差异的结构化报告。
+- `--format json` 输出含源 ZIP 的 SHA-256、时区、两天数值、日历规则与线路差异的结构化报告。`service_routes_range` 给出运行线路数区间，`service_routes` 保留可能运行的线路数量上限。
 - `--format csv` 输出线路 × 日期的确定班次、估计上下界和差值，两天均无始发或迁入的线路省略。
 - `--format ledger` 输出确定行程或频率窗口的证据行，保留行程 ID、服务 ID、规则、服务日期、比较日期和各指标贡献。`local_first` 与 `local_last` 记录含 UTC 偏移的本地时间。固定班次两值相同，确定频率窗口给出实际首末班，非确定窗口给出可能的最早和最晚边界。单个频率模板可有多行；重复比较同日时只输出一份证据。
 
@@ -53,4 +53,4 @@ python -B -m unittest discover -s tests -v
 | [tidytransit 服务模式实例](https://r-transit.github.io/tidytransit/articles/servicepatterns.html) | 查看作者使用纽约 MTA 子集推导服务日期的流程。这里保留单日 service_id 证据，可查两天的线路原因；未提供它的长周期服务模式分类。 |
 | [Transitland Departures](https://www.transit.land/documentation/rest-api/departures) | 阅读按实际日期查询车站离站的接口文档。这里同时报告民用日与服务日首站口径；Transitland 也覆盖沿线车站和实时数据。 |
 
-责任人 `/root/p06`，登记目录 `service-almanac--f33702--p06`。复验标准包括上面的凯恩斯实测、两日线路 CSV 汇总、24/48 小时边界、夏令时、频率窗口和非法输入保留已存结果。[数据署名](examples/SOURCE.md) · [迭代记录](docs/stages.md)
+责任人 `/root/p06`，登记目录 `service-almanac--f33702--p06`。复验标准包括上面的凯恩斯实测、两日线路 CSV 汇总、24/48 小时边界、夏令时、频率窗口和非法输入保留已存结果。[数据署名](examples/SOURCE.md) · [迭代记录](docs/stages.md) · [独立评审与复验](docs/independent-review.md)
