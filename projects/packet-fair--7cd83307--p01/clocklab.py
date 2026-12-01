@@ -119,7 +119,18 @@ def read_packets(path):
         return packets
 
 
+def check_destinations(source, out):
+    paths = [source, out / "service.csv", out / "summary.json"]
+    for index, first in enumerate(paths):
+        for second in paths[index + 1:]:
+            if first.resolve() == second.resolve() or (
+                first.exists() and second.exists() and first.samefile(second)
+            ):
+                raise ValueError(f"paths alias each other: {first} and {second}")
+
+
 def replay(path, quantum, horizon, out):
+    check_destinations(path, out)
     packets = read_packets(path)
     runs = {policy: list(schedule(packets, policy, quantum)) for policy in ("rr", "drr")}
     report = {policy: summarize(trace, horizon) for policy, trace in runs.items()}

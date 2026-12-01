@@ -1,17 +1,38 @@
 {
-  "id":"20261201-7cd83307-P01",
-  "title":"Deficit Clock",
-  "category":"F",
-  "status":"ready-for-external-review",
-  "version":"V1",
-  "project_path":"projects/packet-fair--7cd83307--p01",
-  "summary":"A paired experiment on byte-service fairness and sparse-flow wait.",
-  "mechanism":"Event-driven, nonpreemptive FIFO flows use either packet round robin or byte credits that carry between active visits.",
-  "main_user_action":"Replay labeled arrivals, inspect service traces, and reproduce a fixed-seed comparison.",
-  "technical_form":"Python CLI and reproducible experiment",
-  "keywords":["packet scheduling","DRR","queueing","fairness"],
-  "entrypoint":"clocklab.py",
-  "evidence":["evidence/v1.sha256","evidence/pilot.json","evidence/replay","evidence/study","evidence/tests-v1.txt"],
-  "review_paths":[],
-  "iterations":"docs/iterations.md"
+  "id": "20261201-7cd83307-P01",
+  "title": "Deficit Clock",
+  "category": "F",
+  "status": "ready-for-independent-retest",
+  "version": "V3",
+  "project_path": "projects/packet-fair--7cd83307--p01",
+  "summary": "A paired experiment on byte-service fairness and sparse-flow wait.",
+  "mechanism": "Event-driven, nonpreemptive FIFO flows use either packet round robin or byte credits that carry between active visits.",
+  "main_user_action": "Replay labeled arrivals, inspect service traces, and reproduce a fixed-seed comparison.",
+  "technical_form": "Python CLI and reproducible experiment",
+  "keywords": [
+    "packet scheduling",
+    "DRR",
+    "queueing",
+    "fairness"
+  ],
+  "entrypoint": "clocklab.py",
+  "evidence": [
+    "evidence/v1.sha256",
+    "evidence/pilot.json",
+    "evidence/replay",
+    "evidence/study",
+    "evidence/tests-v1.txt",
+    "evidence/v2.sha256",
+    "evidence/v3.sha256",
+    "evidence/tests-v2.txt",
+    "evidence/tests-v3.txt",
+    "evidence/sensitivity",
+    "evidence/witness"
+  ],
+  "review_paths": [
+    "docs/p02-v1.md",
+    "docs/p03-v1.md",
+    "docs/p04-v1.md"
+  ],
+  "iterations": "docs/iterations.md"
 }

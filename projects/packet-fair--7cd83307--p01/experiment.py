@@ -15,6 +15,22 @@ QUANTUM = 1500
 
 def workload(seed, scenario):
     rng = random.Random(seed)
+    if scenario == "equal_dynamic":
+        # Simultaneous batches separated by enough idle time to drain every queue.
+        packets = []
+        arrival = 0
+        for _ in range(8):
+            flows = ["small", "large", "third", "fourth"][:rng.randint(2, 4)]
+            rng.shuffle(flows)
+            count = 0
+            for f in flows:
+                for _ in range(rng.randint(1, 5)):
+                    packets.append(Packet(len(packets), f, arrival, 1500))
+                    count += 1
+            arrival += count * 1500 + rng.randint(1, 800)
+        return packets
+    if scenario not in ("mixed", "bursts", "equal"):
+        raise ValueError(f"unknown workload: {scenario}")
     names = ["small", "large"]
     rng.shuffle(names)
     packets = []
@@ -48,7 +64,7 @@ def paired(seed, scenario, quantum=QUANTUM):
     return dict(seed=seed, scenario=scenario, quantum=quantum, first=first,
                 offered_sha256=hashlib.sha256(repr(packets).encode()).hexdigest(),
                 rr_share=rr_share, drr_share=drr_share,
-                gain=(abs(rr_share - .5) - abs(drr_share - .5)) if scenario != "bursts" else "",
+                gain=(abs(rr_share - .5) - abs(drr_share - .5)) if scenario in ("mixed", "equal") else "",
                 same_order=sequence["rr"] == sequence["drr"],
                 rr_burst_p95=rr_wait, drr_burst_p95=drr_wait,
                 burst_delta=(drr_wait - rr_wait) if rr_wait is not None else "")
@@ -71,6 +87,17 @@ def run(out):
     deltas = [r["burst_delta"] for r in rows if r["scenario"] == "bursts"]
     result = dict(pairs=len(rows), primary_gain=describe(gains), successes=sum(x >= .20 for x in gains),
                   control_matches=sum(equal), burst_p95_drr_minus_rr=describe(deltas))
+    dynamic = [paired(i, "equal_dynamic") for i in range(24)]
+    with (out / "equal_controls.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=["seed", "offered_sha256", "same_order"],
+                                extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(dynamic)
+    result["unique_original_equal_inputs"] = len({
+        r["offered_sha256"] for r in rows if r["scenario"] == "equal"})
+    result["supplementary_equal"] = dict(replays=len(dynamic),
+        unique_inputs=len({r["offered_sha256"] for r in dynamic}),
+        matching_orders=sum(r["same_order"] for r in dynamic))
     payload = json.dumps(result, indent=2) + "\n"
     (out / "results.json").write_text(payload)
     print(payload, end="")
