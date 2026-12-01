@@ -1,0 +1,10 @@
+{
+  "batch_id":"20261201-fe49a5ab","project_id":"20261201-fe49a5ab-P13","slot":"P13",
+  "name":"Relevance Desk","path":"relevance-desk--fe49a5ab--p13","category":"E","owner":"/root/p13",
+  "purpose":"资料研究者使用自己的相关性判断重新排序未读文献，复查每项依据。",
+  "operations":["检索原文", "提交或修正决定", "重放历史排名", "在未见人工纳入判断上评测"],
+  "mechanism":"语料拟合 TF-IDF、受监督 Rocchio 反馈与逐词分解",
+  "form":"Python 标准库及 SQLite 离线 CLI","keywords":["retrieval","Rocchio","screening"],
+  "status":"review_pending","version":"V1",
+  "evidence":["evidence/session.txt","evidence/metrics.csv","evidence/heldout.csv","benchmark/SOURCES.md"]
+}
