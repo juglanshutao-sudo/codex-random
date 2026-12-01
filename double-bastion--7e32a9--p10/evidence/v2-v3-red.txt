@@ -1,0 +1,52 @@
+✔ a diagonal axial neighbor never wraps a row (1.312467ms)
+✔ a connected row with an unsupported plate cannot win (1.057493ms)
+✔ turns are atomic, replayable, and reject invalid records (0.761978ms)
+✔ search takes an immediate winning turn and games terminate (83.220627ms)
+✖ invalid replay size cannot silently initialize a new match (1.111074ms)
+✖ search avoids a one-turn defeat when a defense is available (10.989383ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.794983
+
+✖ failing tests:
+
+test at model.test.mjs:46:1
+✖ invalid replay size cannot silently initialize a new match (1.111074ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/work/lab-1202-7e32a9/double-bastion--7e32a9--p10/model.test.mjs:47:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /size/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at model.test.mjs:50:1
+✖ search avoids a one-turn defeat when a defense is available (10.989383ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 0
+      at TestContext.<anonymous> (file:///workspace/work/lab-1202-7e32a9/double-bastion--7e32a9--p10/model.test.mjs:58:34)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,26 @@
+# 终版整批复跑
+
+主智能体用 `git archive <受审提交> -- <项目目录>` 为每项导出单独的临时目录。在干净副本内执行下表命令，输出写到临时目录。逐次读取退出码，Python unittest 另读取实际运行数量。
+
+共 43 次命令执行全部返回 0。12 个 Python 项目运行 111 个单元或集成测试，另有命令行样例、独立探针和四项 Node 程序。四个交互项目另完成六个 Chromium 测试套件，命令与运行轨迹另表列出。[独立浏览器复验](browser-verification.md)
+
+|项目及源码|复跑命令（依次执行）|结果|
+|---|---|---|
+|[P01](../../../radiant-rest--a9f31e--p01/) · [70f392c14e](https://github.com/juglanshutao-sudo/codex-random/commit/70f392c14ef265be29d043d7b0ea203a3b7f1289)|`python -B -m unittest discover -v`<br>`python radiant.py case --ambient 300 --initial 600 --target 450 --capacity 900 --area 0.12 --emissivity 0.8`<br>`python radiant.py verify --results evidence`|3 次退出 0，6 个测试通过|
+|[P02](../../../cycle-amplitude--a9f31e--p02/) · [6f53d5bd37](https://github.com/juglanshutao-sudo/codex-random/commit/6f53d5bd378ac092d4a30dcbda9f0243bdddd2f0)|`python -B -m unittest discover -v`<br>`python cycle_lab.py count examples/extrema.csv --step 1 --origin 0 --width 2 --out my-analysis`<br>`python sensitivity.py results/histories.csv.gz my-origins.csv`|3 次退出 0，7 个测试通过|
+|[P03](../../../backfill-lane--a9f31e--p03/) · [d04af2c506](https://github.com/juglanshutao-sudo/codex-random/commit/d04af2c506c9d1646d9136c038a227808b5e60f6)|`python -B -m unittest discover -v`<br>`python backfill.py replay examples/follower.csv --capacity 4 --out my-replay`|2 次退出 0，7 个测试通过|
+|[P04](../../../ink-budget--a9f31e--p04/) · [7c01d24d78](https://github.com/juglanshutao-sudo/codex-random/commit/7c01d24d7886123bebe197ee45a124aa6a9cdfc2)|`python -B -m unittest discover -v`<br>`python ink_budget.py render assets/grace_hopper.jpg my-proof.png --width 192 --method serpentine`<br>`python resolution.py my-scale-study.csv`|3 次退出 0，5 个测试通过|
+|[P05](../../../mono-fold--a9f31e--p05/) · [cd6ebfc064](https://github.com/juglanshutao-sudo/codex-random/commit/cd6ebfc06441634647fd82ef71e8cb600fdc4420)|`python -B -m unittest discover -s tests -v`<br>`python monofold.py scan examples/masked.wav --band-hz 1200 1600 -o check.json`<br>`python monofold.py listen examples/masked.wav --report check.json --event 1 -o check.wav`|3 次退出 0，9 个测试通过|
+|[P06](../../../tm-concord--a9f31e--p06/) · [218ccd5a3f](https://github.com/juglanshutao-sudo/codex-random/commit/218ccd5a3fe5b07b5f234f55db2c3a949b1d0c88)|`python -B -m unittest discover -s tests -v`<br>`python concord.py examples/CG6400-cs.tmx --from en --to cs -q 'Help menu' --mode phrase`|2 次退出 0，13 个测试通过|
+|[P07](../../../variant-folio--a9f31e--p07/) · [e4e50f1811](https://github.com/juglanshutao-sudo/codex-random/commit/e4e50f18118f09867fb8bcdf259347ff7bc95f5c)|`python -B -m unittest discover -s tests -v`<br>`python variant_folio.py compare examples/chaucer.xml La Hg`<br>`sha256sum -c evidence/release.sha256`|3 次退出 0，7 个测试通过|
+|[P08](../../../score-tie--a9f31e--p08/) · [9c5bb00c26](https://github.com/juglanshutao-sudo/codex-random/commit/9c5bb00c2676966d70d2e1f9e314c6e827145cba)|`python -B -m unittest discover -s tests -v`<br>`python score_tie.py examples/sepadu.csv --rounds 3 --order BH --compare examples/sepadu-published.csv`|2 次退出 0，11 个测试通过|
+|[P09](../../../countermarch--a9f31e--p09/) · [85c5e4f963](https://github.com/juglanshutao-sudo/codex-random/commit/85c5e4f96390daed68d50df5704af4ac8e247f0e)|`node tests/engine.test.js`<br>`node tests/probe.js`|2 次退出 0|
+|[P10](../../../edge-quilt--a9f31e--p10/) · [a1d8c7e54e](https://github.com/juglanshutao-sudo/codex-random/commit/a1d8c7e54e7e047407902dafcdd571b830127c69)|`node tests/engine.cjs`|1 次退出 0|
+|[P11](../../../shelf-neighbor--a9f31e--p11/) · [c215c616ba](https://github.com/juglanshutao-sudo/codex-random/commit/c215c616ba0b7f7fa6d2192399ba4a5720762a35)|`python -B -m unittest discover -s tests -v`<br>`python evidence/demo.py`|2 次退出 0，11 个测试通过|
+|[P12](../../../quantile-weft--a9f31e--p12/) · [5e2c0da3ca](https://github.com/juglanshutao-sudo/codex-random/commit/5e2c0da3cad995809755f666820e2b5559e4f2b4)|`python -B -m unittest discover -v`<br>`python weft.py build sample-skew.txt small.qwf`<br>`python weft.py kth small.qwf 1 9 3 --explain`<br>`python probe.py`|4 次退出 0，11 个测试通过|
+|[P13](../../../stripe-salvage--a9f31e--p13/) · [5b2a774565](https://github.com/juglanshutao-sudo/codex-random/commit/5b2a774565e4d27e66ef4502b809c41a540ef6c4)|`python -B -m unittest discover -v`<br>`python examples/demo.py`<br>`python probe.py`|3 次退出 0，9 个测试通过|
+|[P14](../../../hazard-relay--a9f31e--p14/) · [e97f4cdf96](https://github.com/juglanshutao-sudo/codex-random/commit/e97f4cdf96dfeffad06975648699c3a14de123bc)|`python -B -m unittest discover -v`<br>`python hazard.py examples/reconvergent.json --vcd demo.vcd`<br>`python waveform.py demo.vcd --signals out_t out_i --between 14 16`<br>`python stress.py`|4 次退出 0，15 个测试通过|
+|[P15](../../../undertow-tricks--a9f31e--p15/) · [0e35a79565](https://github.com/juglanshutao-sudo/codex-random/commit/0e35a795658bfc37a9a2085f24cce1d4d07f3f9a)|`node tests/rules.test.js`<br>`node tests/memory.test.js`<br>`node tests/matchups.js`|3 次退出 0|
+|[P16](../../../ripple-lantern--a9f31e--p16/) · [126710d538](https://github.com/juglanshutao-sudo/codex-random/commit/126710d5385292e98306289a4a3202fb0349520a)|`node tests/model.cjs`<br>`node tests/incidence.cjs`<br>`node tests/sampling.cjs`|3 次退出 0|
+
+P02 的 288 行量化原点对照、P04 的 56 行分辨率结果和 P07 的真实见证比较均与交付表逐字节相同。P05 从扫描报告导出了同段音频，P06 的真实 TMX 命中定位到 TU 7，P08 重算真实比赛公布表。项目文件中的图表、原始输出和独立评审保留更完整的复现实验。

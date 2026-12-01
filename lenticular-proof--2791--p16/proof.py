@@ -88,14 +88,25 @@ class Job:
         return image.transpose(TRANSPOSE) if self.ridges == "vertical" else image
 
 
+@contextmanager
+def open_rgb8(path):
+    """Pillow maps 16-bit truecolor to RGB; inspect the source header first."""
+    with path.open("rb") as stream:
+        header = stream.read(26)
+        require(header[:16] == b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" and header[24:26] == b"\x08\x02",
+                f"{path.name}: expected opaque 8-bit truecolor RGB PNG")
+        stream.seek(0)
+        with Image.open(stream) as image:
+            require(not image.is_animated and "transparency" not in image.info,
+                    f"{path.name}: expected an opaque single-frame RGB PNG")
+            require(image.getexif().get(274, 1) == 1, f"{path.name}: bake EXIF orientation into pixels")
+            yield image
+
+
 def open_frames(job):
     frames, size = [], None
     for path in job.paths:
-        with Image.open(path) as image:
-            require(image.format == "PNG" and image.mode == "RGB" and not image.is_animated
-                    and "transparency" not in image.info,
-                    f"{path.name}: expected an opaque single-frame RGB PNG")
-            require(image.getexif().get(274, 1) == 1, f"{path.name}: bake EXIF orientation into pixels")
+        with open_rgb8(path) as image:
             size = size or image.size
             require(image.size == size, f"{path.name}: frame dimensions differ")
             require(math.prod(size) * len(job.paths) <= MAX_PIXELS, "combined frame pixel limit exceeded")
@@ -133,32 +144,58 @@ def chart_image(job):
     def mm(value):
         return round(float(value * job.dpi) / 25.4)
 
-    left, pattern_width, top, row = mm(23), mm(job.span_mm), mm(17), mm(5)
+    small = ImageFont.load_default(size=max(7, mm(2.5)))
+    candidates = [job.lpi + i * job.step for i in range(-job.side, job.side + 1)]
+    longest_label = max(small.getbbox(label(value))[2] for value in candidates)
+    left = max(mm(23), mm(5) + longest_label)
+    pattern_width, top, row = mm(job.span_mm), mm(17), mm(5)
     width = left + pattern_width + mm(5)
-    height = top + (2 * job.side + 1) * row + mm(15)
+    height = top + (2 * job.side + 1) * row + mm(26)
     require(width * height <= 24_000_000, "pitch chart exceeds 24 million pixels; reduce span, bands or DPI")
     sheet = Image.new("L", (width, height), 255)
     draw = ImageDraw.Draw(sheet)
     large = ImageFont.load_default(size=max(10, mm(3.6)))
-    small = ImageFont.load_default(size=max(7, mm(2.5)))
     draw.text((mm(3), mm(2)), "PITCH TEST", font=large, fill=0)
     draw.text((mm(3), mm(8)), f"{label(job.dpi)} PPI   /   PRINT 100%   /   {job.ridges.upper()} RIDGES",
               font=small, fill=0)
     draw.text((mm(3), top - mm(3.7)), "LPI", font=small, fill=0)
     draw.line((left, top - mm(1.2), left + pattern_width - 1, top - mm(1.2)), fill=0, width=1)
-    for i in range(2 * job.side + 1):
-        candidate = job.lpi + (i - job.side) * job.step
+    patterns = []
+    values_by_pattern = {}
+    for candidate in candidates:
+        raw = bytes(v * 255 for v in selectors(pattern_width, job.dpi, candidate, 0, 2))
+        patterns.append((candidate, raw))
+        values_by_pattern.setdefault(raw, []).append(label(candidate))
+    duplicates = [values for values in values_by_pattern.values() if len(values) > 1]
+    if duplicates:
+        groups = " | ".join(", ".join(values) for values in duplicates)
+        raise ValueError(f"chart has {len(values_by_pattern)} distinct raster pattern(s) for {len(patterns)} candidates; "
+                         f"identical LPI groups: {groups}. Increase step or span_mm.")
+    bands = []
+    for i, (candidate, raw) in enumerate(patterns):
         y = top + i * row
         draw.text((mm(3), y), label(candidate), font=small, fill=0)
-        raw = bytes(v * 255 for v in selectors(pattern_width, job.dpi, candidate, 0, 2))
         band = Image.frombytes("L", (pattern_width, 1), raw)
         sheet.paste(band.resize((pattern_width, row - max(1, mm(.5))), Image.Resampling.NEAREST), (left, y))
+        sample_y = y + (row - max(1, mm(.5))) // 2
+        start = [left, sample_y] if job.ridges == "vertical" else [sample_y, width - 1 - left]
+        difference = None if i == 0 else sum(a != b for a, b in zip(patterns[i-1][1], raw))
+        bands.append({"lpi": label(candidate), "scan_start_px": start,
+                      "different_from_previous_px": difference})
+    y = top + len(bands) * row + mm(.8)
+    draw.text((mm(3), y), "Align lens ridges. Tilt the sheet at viewing distance.", font=small, fill=0)
+    draw.text((mm(3), y + mm(4)), "Choose the band that switches evenly from end to end.", font=small, fill=0)
     y = height - mm(9)
     draw.line((left, y, left + mm(25), y), fill=0, width=max(1, mm(.15)))
     for end in (left, left + mm(25)):
         draw.line((end, y - mm(1), end, y + mm(1)), fill=0, width=max(1, mm(.15)))
     draw.text((left, y + mm(1)), "25 mm  |  measure between ticks", font=small, fill=0)
-    return sheet if job.ridges == "vertical" else sheet.transpose(Image.Transpose.ROTATE_90)
+    image = sheet if job.ridges == "vertical" else sheet.transpose(Image.Transpose.ROTATE_90)
+    receipt = {"size_px": list(image.size), "requested_ppi": label(job.dpi), "ridges": job.ridges,
+               "scan_length_px": pattern_width, "span_mm_actual": round(25.4 * pattern_width / float(job.dpi), 5),
+               "scan_step_px": [1, 0] if job.ridges == "vertical" else [0, -1], "bands": bands,
+               "scope": "binary print raster difference, physical visibility not measured"}
+    return image, receipt
 
 
 def inverse_groups(job, length):
@@ -183,9 +220,7 @@ def nearest(lines, x):
 
 
 def audit(job, frames, path, directory):
-    with Image.open(path) as image:
-        require(image.format == "PNG" and image.mode == "RGB" and not image.is_animated
-                and "transparency" not in image.info, "expected single opaque RGB PNG proof")
+    with open_rgb8(path) as image:
         size = image.size
         expected_size = frames[0].size[::-1] if job.ridges == "vertical" else frames[0].size
         require(size == expected_size, "proof and source dimensions differ")
@@ -279,7 +314,9 @@ def main():
         job = Job.parse(json.loads(args.plan.read_text(encoding="utf-8")), args.plan.parent)
         with output_tree(args.out) as dest:
             if args.action in ("chart", "build"):
-                save_print(chart_image(job), dest / "pitch-chart.png", job)
+                chart, chart_report = chart_image(job)
+                save_print(chart, dest / "pitch-chart.png", job)
+                save_json(dest / "pitch-chart.json", chart_report)
             if args.action == "chart":
                 print(f"{args.out}/pitch-chart.png | {2 * job.side + 1} candidate bands")
                 return 0

@@ -13,8 +13,9 @@ def main():
     observed=json.loads(pilot)
     for key in ('first','second'):
         for wall in ('wall','unblocked'):
-            assert observed[key][wall]['active_cells']==expected[key][wall]['active_cells']
-            assert abs(observed[key][wall]['right_max']-expected[key][wall]['right_max'])<1e-10
+            if (observed[key][wall]['active_cells']!=expected[key][wall]['active_cells'] or
+                abs(observed[key][wall]['right_max']-expected[key][wall]['right_max'])>=1e-10):
+                raise ValueError(f'pilot mismatch: {key} {wall}')
     for path,size in [('desktop.png',(1360,954)),('mobile.png',(390,1163)),('desktop-edited.png',(1120,720))]:
         raw=(root/'evidence/ui'/path).read_bytes()
         if raw[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError(path)

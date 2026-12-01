@@ -19,19 +19,19 @@ class KinshipTest(unittest.TestCase):
         return json.loads(proc.stdout)
 
     def test_remarriage_two_distinct_families_and_original_lines(self):
-        got = self.result("path", "examples/upstream/remarriage2.ged", "I1", "I2")
+        got = self.result("path", "examples/harbor.ged", "LIN", "JO")
         self.assertEqual(got["total_paths"], 2)
-        for path, family, lines in zip(got["paths"], ["@F1@", "@F3@"],
-                                       [[7, 13, 21, 22], [9, 14, 33, 34]]):
+        for path, family, lines in zip(got["paths"], ["@HARBOR@", "@QUAY@"],
+                                       [[6, 12, 28, 29], [8, 11, 21, 22]]):
             self.assertEqual(len(path), 1)
             self.assertEqual((path[0]["family"], path[0]["type"]), (family, "partner"))
             self.assertEqual([v["line"] for v in path[0]["evidence"]], lines)
 
-    def test_public_child_edge_and_void_placeholder(self):
-        got = self.result("path", "examples/upstream/maximal70-tree1.ged", "I4", "I1")
+    def test_child_edge_and_void_placeholder(self):
+        got = self.result("path", "examples/harbor.ged", "TAN", "LIN")
         edge = got["paths"][0][0]
         self.assertEqual((edge["type"],edge["pedigree"]), ("to_parent","UNSPECIFIED"))
-        self.assertEqual([e["line"] for e in edge["evidence"]], [9,11,34,48])
+        self.assertEqual([e["line"] for e in edge["evidence"]], [8,18,21,23])
         self.assertEqual(got["diagnostics"], [])
 
     def test_scope_of_adoption_and_citation(self):

@@ -1,0 +1,24 @@
+{
+  "slot": "P11",
+  "source_commit": "0ec584385ad9e681715dd2c2a99de7c277e01eef",
+  "source_tree": "4be552a2b277e2380217c71ffdc648cde1671dbc",
+  "commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "verify.py"
+    ]
+  ],
+  "exit_code": 0,
+  "output_sha256": "5a56c086854f741dc6c4bc9d6779616b0dd3d23f9e951636c64589a2d93672b5"
+}

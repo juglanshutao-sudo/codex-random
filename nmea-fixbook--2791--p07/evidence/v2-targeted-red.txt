@@ -1,0 +1,79 @@
+test_zero_distance_at_antimeridian_and_poles (test_fixbook.FixbookTests.test_zero_distance_at_antimeridian_and_poles) ... 
+  test_zero_distance_at_antimeridian_and_poles (test_fixbook.FixbookTests.test_zero_distance_at_antimeridian_and_poles) (latitude='0000.000', hemisphere='N') ... FAIL
+  test_zero_distance_at_antimeridian_and_poles (test_fixbook.FixbookTests.test_zero_distance_at_antimeridian_and_poles) (latitude='9000.000', hemisphere='N') ... FAIL
+  test_zero_distance_at_antimeridian_and_poles (test_fixbook.FixbookTests.test_zero_distance_at_antimeridian_and_poles) (latitude='9000.000', hemisphere='S') ... FAIL
+test_zero_distance_threshold_still_discriminates_nearby_points (test_fixbook.FixbookTests.test_zero_distance_threshold_still_discriminates_nearby_points) ... FAIL
+test_tolerance_never_rounds_up (test_fixbook.FixbookTests.test_tolerance_never_rounds_up) ... 
+  test_tolerance_never_rounds_up (test_fixbook.FixbookTests.test_tolerance_never_rounds_up) (ms='0.0006') ... FAIL
+  test_tolerance_never_rounds_up (test_fixbook.FixbookTests.test_tolerance_never_rounds_up) (ms='0.0011') ... FAIL
+  test_tolerance_never_rounds_up (test_fixbook.FixbookTests.test_tolerance_never_rounds_up) (ms='0.00099999999999999999999') ... FAIL
+
+======================================================================
+FAIL: test_zero_distance_at_antimeridian_and_poles (test_fixbook.FixbookTests.test_zero_distance_at_antimeridian_and_poles) (latitude='0000.000', hemisphere='N')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 118, in test_zero_distance_at_antimeridian_and_poles
+    self.assertEqual(fs[0]["properties"]["state"], "paired")
+AssertionError: 'conflict' != 'paired'
+- conflict
++ paired
+
+
+======================================================================
+FAIL: test_zero_distance_at_antimeridian_and_poles (test_fixbook.FixbookTests.test_zero_distance_at_antimeridian_and_poles) (latitude='9000.000', hemisphere='N')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 118, in test_zero_distance_at_antimeridian_and_poles
+    self.assertEqual(fs[0]["properties"]["state"], "paired")
+AssertionError: 'conflict' != 'paired'
+- conflict
++ paired
+
+
+======================================================================
+FAIL: test_zero_distance_at_antimeridian_and_poles (test_fixbook.FixbookTests.test_zero_distance_at_antimeridian_and_poles) (latitude='9000.000', hemisphere='S')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 118, in test_zero_distance_at_antimeridian_and_poles
+    self.assertEqual(fs[0]["properties"]["state"], "paired")
+AssertionError: 'conflict' != 'paired'
+- conflict
++ paired
+
+
+======================================================================
+FAIL: test_zero_distance_threshold_still_discriminates_nearby_points (test_fixbook.FixbookTests.test_zero_distance_threshold_still_discriminates_nearby_points)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 126, in test_zero_distance_threshold_still_discriminates_nearby_points
+    self.assertGreater(issues[0]["separation_m"], 0)
+AssertionError: 0.0 not greater than 0
+
+======================================================================
+FAIL: test_tolerance_never_rounds_up (test_fixbook.FixbookTests.test_tolerance_never_rounds_up) (ms='0.0006')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 134, in test_tolerance_never_rounds_up
+    self.assertEqual("paired" in summary["states"], paired)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_tolerance_never_rounds_up (test_fixbook.FixbookTests.test_tolerance_never_rounds_up) (ms='0.0011')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 135, in test_tolerance_never_rounds_up
+    self.assertEqual(summary["settings"]["tolerance_ms"], float(ms))
+AssertionError: 0.001 != 0.0011
+
+======================================================================
+FAIL: test_tolerance_never_rounds_up (test_fixbook.FixbookTests.test_tolerance_never_rounds_up) (ms='0.00099999999999999999999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 134, in test_tolerance_never_rounds_up
+    self.assertEqual("paired" in summary["states"], paired)
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.537s
+
+FAILED (failures=7)

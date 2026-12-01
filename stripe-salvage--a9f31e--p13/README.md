@@ -1,6 +1,6 @@
 # 条带复原 · Stripe Salvage
 
-把一个文件拆成 `k` 个数据分片和 `m` 个校验分片，任意保留 `k` 个完好的分片即可还原原文件，也可以重建整套分片。适合存储课程的实验或小文件演示。输入是普通文件，输出是可打开的普通文件、分片目录和可保存的 JSON 校验凭证。
+把一个文件拆成 `k` 个数据分片和 `m` 个校验分片，任意保留 `k` 个完好的分片即可还原原文件，也可以重建整套分片。适合存储课程实验，也可在有限内存下处理大于内存预算的普通文件。输入是普通文件，输出是可打开的普通文件、分片目录和可保存的 JSON 校验凭证。
 
 ## 运行一次恢复实验
 
@@ -25,7 +25,7 @@ python3 salvage.py repair my-set complete-set
 python3 salvage.py inspect complete-set
 ```
 
-`inspect` 列出零起始的 `missing`、`corrupt`、`valid` 和按数量判断的 `recoverable_by_count`。即使损坏超过容量，完成检查仍返回 0。恢复或修复必须通过完整码字、原始 SHA-256 和尾部填充验证。成功返回 0 并输出 JSON，`basis` 是解码所用的实际分片序号。错误返回 2，诊断写入 stderr。完整运行记录见[示例输出](evidence/v1-demo.txt)。
+`inspect` 列出零起始的 `missing`、`corrupt`、`valid`、`unreadable` 和按数量判断的 `recoverable_by_count`。即使损坏超过容量，完成检查仍返回 0。恢复或修复必须通过完整码字、原始 SHA-256 和尾部填充验证。成功返回 0 并输出 JSON，`basis` 是解码所用的实际分片序号。错误返回 2，诊断写入 stderr。完整运行记录见[示例输出](evidence/v3-demo.txt)。
 
 ## 格式与正确性
 
@@ -46,6 +46,28 @@ python3 salvage.py inspect complete-set
 
 ## 实验与边界
 
-关键难点在于对任意幸存集合选择正确解码行、分清有效零字节与填充、在完整性失败时保全证据。V0 与 V1 的改变、验收和后续方向见[迭代记录](ITERATIONS.md)。本格式每套包含一个对象。当前实现将整份数据与若干分片装入内存，适用规模受可用内存约束。分片中一个字节损坏即将整份标为擦除。摘要只能发现内容差异，无法证明清单来自可信作者。分散故障域和认证清单由使用者安排。
+关键难点在于对任意幸存集合选择正确解码行、分清有效零字节与填充、在完整性失败时保全证据。V0 至 V3 的改变、验收和后续方向见[迭代记录](ITERATIONS.md)。本格式每套包含一个对象。编码、检查、恢复与修复都按块处理。以至多 1 MiB 的输入基底块计算，Python 解释器、哈希表、文件缓冲和运算临时对象另占内存。恢复临时空间约为原文件大小；整套修复约为分片总大小。修复最多同时使用 k 个输入和 k+m 个输出文件描述符，大配置需要相应的文件描述符限额。分片中一个字节损坏即将整份标为擦除。摘要只能发现内容差异，无法证明清单来自可信作者。分散故障域和认证清单由使用者安排。
 
 `field.py` 提供有限域运算，`salvage.py` 提供命令与格式验证，`probe.py` 为独立判据，`test_salvage.py` 和 `examples/` 覆盖命令行工作流。`examples/field-notes.txt` 是本项目原创虚构地层记录，示例数据以 CC0-1.0 公开。项目维护槽位为 P13。
+
+
+## 流式性能与历史兼容
+
+```sh
+python3 -B stream_bench.py --mib 32 --cap-mib 48
+python3 -B stream_bench.py --mib 64 --cap-mib 48
+```
+
+测量条件为 Linux x86-64、Python 3.12.14、4 个数据片及 2 个校验片。在确定性二进制文件末尾增加五个字节，删除数据片 0 并翻转校验片 5 的最后一字节。每条命令以独立子进程运行。采集 Linux wait4 的 ru_maxrss（KiB）与墙钟时间，最后逐字节比较载荷并重新散列所有修复分片。48 MiB 是各子进程的地址空间限额。
+
+| 载荷及实现 | 编码 RSS | 检查 RSS | 恢复 RSS | 修复 RSS |
+| --- | ---: | ---: | ---: | ---: |
+| 32 MiB + 5 B，V2 | 128736 KiB | 52864 KiB | 134848 KiB | 135016 KiB |
+| 32 MiB + 5 B，V3 | 13344 KiB | 12288 KiB | 13348 KiB | 13348 KiB |
+| 64 MiB + 5 B，V3 | 13344 KiB | 12288 KiB | 13320 KiB | 13348 KiB |
+
+三行是同一环境各运行一次的记录。V2 测量未加限额；另用 48 MiB 限额时，它在读取 32 MiB 输入的编码阶段触发 MemoryError。流式版的两次运行均在限额内完成。[V2 原始测量](evidence/v2-baseline.json) · [V3 32 MiB](evidence/v3-32mib.json) · [V3 64 MiB](evidence/v3-64mib.json)
+
+新读写器沿用 V1 的字节布局与 JSON。单元测试含由 V1 生成的固定历史向量。若另有历史代码，运行 `python3 verify_compat.py /path/to/old/salvage.py`，旧文件同目录应带有其 `field.py`。已用 V1 冻结版本 f7cb96a500 分别编码给对方读取，覆盖空文件、跨块、五份数据片全失与总共 256 片的配置。[兼容复验](evidence/v3-interop.txt)
+
+[独立评审、修正情况与最终复验](docs/review.md)

@@ -1,0 +1,475 @@
+{
+  "batch": "20261201-fe49a5ab",
+  "started_utc": "2026-12-01T18:54:37.900816+00:00",
+  "repo": "/workspace/int-fe49a5ab",
+  "source_commit": "db33251299277db077d5327ca31cea7484b6529a",
+  "commit_source": "repository",
+  "elapsed_seconds": 10.841,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "node": "v24.22.3",
+    "node_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "source_check": {
+    "before_sha256": "8ed9ed2df08ea53e49d3799091975242526b99ac2293442dd79aa500a46b20e9",
+    "after_sha256": "8ed9ed2df08ea53e49d3799091975242526b99ac2293442dd79aa500a46b20e9",
+    "source_files_before": 369,
+    "changed_paths": [],
+    "cache_paths_before": [],
+    "cache_paths_new": []
+  },
+  "projects": [
+    {
+      "slot": "P01",
+      "path": "sumledger--fe49a5ab--p01",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 10,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.1517,
+          "output": "----------------------------------------------------------------------\nRan 10 tests in 0.077s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P02",
+      "path": "calibridge--fe49a5ab--p02",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 11,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.3018,
+          "output": "----------------------------------------------------------------------\nRan 11 tests in 0.186s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P03",
+      "path": "fillfront--fe49a5ab--p03",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 10,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.4354,
+          "output": "----------------------------------------------------------------------\nRan 10 tests in 0.318s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P04",
+      "path": "tickcarry--fe49a5ab--p04",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 10,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.0766,
+          "output": "----------------------------------------------------------------------\nRan 10 tests in 0.007s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P05",
+      "path": "cuepair--fe49a5ab--p05",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 11,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.1359,
+          "output": "----------------------------------------------------------------------\nRan 11 tests in 0.014s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P06",
+      "path": "servicefold--fe49a5ab--p06",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 14,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.7747,
+          "output": "----------------------------------------------------------------------\nRan 14 tests in 0.691s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P07",
+      "path": "hduatlas--fe49a5ab--p07",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 13,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.523,
+          "output": "----------------------------------------------------------------------\nRan 13 tests in 0.410s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P08",
+      "path": "brickbill--fe49a5ab--p08",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 10,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 1.1901,
+          "output": "----------------------------------------------------------------------\nRan 10 tests in 1.119s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P09",
+      "path": "tidal-council--fe49a5ab--p09",
+      "runs": [
+        {
+          "runner": "node_test",
+          "command": [
+            "node",
+            "tests/model.test.mjs"
+          ],
+          "returncode": 0,
+          "count": 4,
+          "unit": "test",
+          "summary": {
+            "tests": 4,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "elapsed_seconds": 0.066,
+          "output": "✔ known starting position and tide-dependence (2.58143ms)\n✔ all reachable states conserve counts, enforce budget and replay from actions (5.935094ms)\n✔ reject illegal seeds, expired turns, malformed and impossible saves (0.520354ms)\n✔ debrief reconciles all birds and uses only settings legal at that watch (1.151936ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 15.79429\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P10",
+      "path": "strata-press--fe49a5ab--p10",
+      "runs": [
+        {
+          "runner": "node_test",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "tests/model.cjs"
+          ],
+          "returncode": 0,
+          "count": 7,
+          "unit": "test",
+          "summary": {
+            "tests": 7,
+            "pass": 7,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "elapsed_seconds": 0.1269,
+          "output": "✔ serialized recipes reconstruct every prefix exactly (41.277862ms)\n✔ fault age affects a later draping contact; beds below a new fault move together (1.717899ms)\n✔ erosion truncates bedding, removes a thin unit and exposes older material (0.392953ms)\n✔ seed, empty history, bounds and foreign data (8.091614ms)\n✔ import rejects array-valued material even when its string conversion names a rock (0.415416ms)\n✔ archived format reproduces all eight V1 preview hashes in sequence (23.229976ms)\n✔ a younger bed drapes smoothly away from the actual fault plane (1.004354ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 91.650109\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P11",
+      "path": "fretwalk--fe49a5ab--p11",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 8,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.5968,
+          "output": "----------------------------------------------------------------------\nRan 8 tests in 0.521s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P12",
+      "path": "replygrove--fe49a5ab--p12",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 8,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.249,
+          "output": "----------------------------------------------------------------------\nRan 8 tests in 0.164s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P13",
+      "path": "relevance-desk--fe49a5ab--p13",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 7,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.1801,
+          "output": "----------------------------------------------------------------------\nRan 7 tests in 0.075s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P14",
+      "path": "wavecue--fe49a5ab--p14",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 11,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 5.3805,
+          "output": "----------------------------------------------------------------------\nRan 11 tests in 5.029s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P15",
+      "path": "lantern-parity--fe49a5ab--p15",
+      "runs": [
+        {
+          "runner": "assertion_script",
+          "command": [
+            "node",
+            "tests/engine.mjs"
+          ],
+          "returncode": 0,
+          "count": 1,
+          "unit": "script",
+          "summary": {
+            "completion_marker": "300 generated fields: deterministic, nonterminal, monotonic hints to target",
+            "observed": true
+          },
+          "elapsed_seconds": 0.1117,
+          "output": "2×2 enumerated masks 16 reachable 16 reachability and minimum witnesses checked 16\n3×3 enumerated masks 512 reachable 512 reachability and minimum witnesses checked 512\n4×4 enumerated masks 65536 reachable 4096 reachability and minimum witnesses checked 1237\nLow Beacon starting optimum 2\nTwin Spires starting optimum 4\nNorthern Crown starting optimum 8\nOpen Sky starting optimum 10\n300 generated fields: deterministic, nonterminal, monotonic hints to target\n",
+          "errors": [],
+          "passed": true
+        },
+        {
+          "runner": "assertion_script",
+          "command": [
+            "node",
+            "tests/restore.mjs"
+          ],
+          "returncode": 0,
+          "count": 1,
+          "unit": "script",
+          "summary": {
+            "completion_marker": "Four inconsistent or valid solved records normalized; negative best rejected.",
+            "observed": true
+          },
+          "elapsed_seconds": 0.0317,
+          "output": "Four inconsistent or valid solved records normalized; negative best rejected.\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "slot": "P16",
+      "path": "finiteglass--fe49a5ab--p16",
+      "runs": [
+        {
+          "runner": "unittest",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "returncode": 0,
+          "count": 6,
+          "unit": "test",
+          "summary": {},
+          "elapsed_seconds": 0.4567,
+          "output": "----------------------------------------------------------------------\nRan 6 tests in 0.386s\n\nOK\n",
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "projects_passed": 16,
+  "projects_total": 16,
+  "measured_counts": {
+    "test": 140,
+    "script": 2
+  },
+  "passed": true
+}

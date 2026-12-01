@@ -7,20 +7,8 @@ from pathlib import Path
 import sys
 import tempfile
 
-from engine import Engine, fields
-
-
-def unique_fields(pairs):
-    result = {}
-    for name, value in pairs:
-        if name in result:
-            raise ValueError(f"duplicate JSON field {name!r}")
-        result[name] = value
-    return result
-
-
-def read_json(raw):
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+from engine import Engine
+from records import fields, read_json
 
 
 def digest(obj):
@@ -56,7 +44,7 @@ def save_snapshot(path, engine, prefix):
             os.unlink(temp)
 
 
-def replay(args):
+def replay(args, sink, snapshot_path):
     if args.save and (args.save.resolve() == args.log.resolve()
                       or (args.save.exists() and args.save.samefile(args.log))):
         raise ValueError("snapshot destination is the journal")
@@ -90,10 +78,24 @@ def replay(args):
                 raise ValueError(f"journal record {engine.offset + 1}: {err}") from err
             hasher.update(raw)
             for row in outputs:
-                print(json.dumps(row, sort_keys=True))
-    sys.stdout.flush()
-    if args.save:
-        save_snapshot(args.save, engine, hasher.hexdigest())
+                print(json.dumps(row, sort_keys=True), file=sink)
+    sink.flush()
+    if snapshot_path:
+        save_snapshot(snapshot_path, engine, hasher.hexdigest())
+
+
+def commit_bundle(args):
+    target = args.bundle
+    if target.exists() or target.is_symlink():
+        raise ValueError("bundle destination exists; choose a new directory")
+    with tempfile.TemporaryDirectory(dir=target.parent, prefix=".watermark-") as temp:
+        stage = Path(temp) / "chunk"
+        stage.mkdir()
+        with (stage / "output.jsonl").open("w", encoding="utf-8", newline="\n") as sink:
+            replay(args, sink, stage / "state.json")
+            os.fsync(sink.fileno())
+        # The public name becomes visible only once both files exist.
+        os.rename(stage, target)
 
 
 def main():
@@ -102,11 +104,16 @@ def main():
     parser.add_argument("--width", type=int, help="window width in integer ticks (default 10)")
     parser.add_argument("--grace", type=int, help="late admission duration in ticks (default 5)")
     parser.add_argument("--through", type=int, help="stop after this absolute record number")
-    parser.add_argument("--save", type=Path, help="write a JSON snapshot on successful completion")
+    destinations = parser.add_mutually_exclusive_group()
+    destinations.add_argument("--bundle", type=Path, help="publish output.jsonl and state.json together in a new directory")
+    destinations.add_argument("--save", type=Path, help="write a JSON snapshot on successful completion")
     parser.add_argument("--resume", type=Path, help="resume against the same journal prefix")
     args = parser.parse_args()
     try:
-        replay(args)
+        if args.bundle:
+            commit_bundle(args)
+        else:
+            replay(args, sys.stdout, args.save)
     except (OSError, ValueError, RecursionError) as err:
         parser.exit(2, f"works: {err}\n")
 

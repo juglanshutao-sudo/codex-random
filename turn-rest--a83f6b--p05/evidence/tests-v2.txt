@@ -1,0 +1,20 @@
+test_mxl_same_as_uncompressed (test_cli.SystemTests.test_mxl_same_as_uncompressed) ... ok
+test_parity (test_cli.SystemTests.test_parity) ... ok
+test_revised_fewer_short_turns (test_cli.SystemTests.test_revised_fewer_short_turns) ... ok
+test_tied_second_voice_and_return (test_cli.SystemTests.test_tied_second_voice_and_return) ... ok
+test_unknown_layout_has_boundaries (test_cli.SystemTests.test_unknown_layout_has_boundaries) ... ok
+test_volta_fails_with_measure (test_cli.SystemTests.test_volta_fails_with_measure) ... ok
+test_chord_does_not_advance_cursor (test_cli.TimingTests.test_chord_does_not_advance_cursor) ... ok
+test_moving_both_breaks_removes_all_flags (test_cli.TimingTests.test_moving_both_breaks_removes_all_flags) ... ok
+test_shared_gap_is_not_available_twice (test_cli.TimingTests.test_shared_gap_is_not_available_twice) ... ok
+test_tempo_change_inside_rest_across_divisions (test_cli.TimingTests.test_tempo_change_inside_rest_across_divisions) ... ok
+test_windows_filter_keeps_only_feasible_visits (test_cli.TimingTests.test_windows_filter_keeps_only_feasible_visits) ... ok
+test_compressed_and_filtered (test_offsets.Offsets.test_compressed_and_filtered) ... ok
+test_invalid_or_ambiguous_offsets_are_diagnosed (test_offsets.Offsets.test_invalid_or_ambiguous_offsets_are_diagnosed) ... ok
+test_signed_offsets_keep_written_boundary_at_four_seconds (test_offsets.Offsets.test_signed_offsets_keep_written_boundary_at_four_seconds) ... ok
+test_every_two_voice_four_beat_pattern (test_windows.WindowTests.test_every_two_voice_four_beat_pattern) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.196s
+
+OK

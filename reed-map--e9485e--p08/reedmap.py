@@ -2,6 +2,7 @@
 import argparse
 import array
 import csv
+import hashlib
 import json
 import math
 import os
@@ -84,6 +85,10 @@ def wave_data(path, keep=False):
                 if keep:
                     parts.append(data)
                 left -= count
+            # getnframes() floors the data chunk length, excluding a partial frame.
+            # readframes reads the remaining chunk bytes, excluding the RIFF pad.
+            if f.readframes(1):
+                raise MapError("PCM data ends with a partial frame")
     except (OSError, EOFError, wave.Error, MapError) as e:
         raise MapError(f"{path}: {e or 'invalid WAV header'}") from e
     return c, w, rate, frames, b"".join(parts)
@@ -228,6 +233,59 @@ def export(path, m, dest):
         package.rename(dest)
 
 
+def compare(left_path, left, right_path, right):
+    """Report where the same key and velocity will play different audio or pitch."""
+    digest_cache = {}
+    def keyboard(path, mapping):
+        report = audit(path, mapping)
+        if not report["valid"]:
+            raise MapError(f"comparison requires a complete instrument: {path}: {report}")
+        keys = [[None] * 128 for _ in range(128)]
+        for region in mapping["regions"]:
+            sample = path_for(path, region)
+            if sample not in digest_cache:
+                with sample.open("rb") as stream:
+                    digest = hashlib.sha256()
+                    for part in iter(lambda: stream.read(1 << 20), b""):
+                        digest.update(part)
+                    digest_cache[sample] = digest.hexdigest()
+            voice = (digest_cache[sample], region["root"])
+            lo, hi = region["velocities"]
+            for key in range(region["keys"][0], region["keys"][1] + 1):
+                keys[key][lo:hi+1] = [voice] * (hi-lo+1)
+        return keys
+
+    before = keyboard(left_path, left)
+    after = keyboard(right_path, right)
+    rectangles = []
+    total = 0
+    previous = None
+    def describe(voice):
+        return None if voice is None else {"wav_sha256": voice[0], "root": voice[1]}
+
+    for key in range(128):
+        runs = []
+        velocity = 1
+        while velocity <= 127:
+            a, b = before[key][velocity], after[key][velocity]
+            end = velocity
+            while end < 127 and before[key][end+1] == a and after[key][end+1] == b:
+                end += 1
+            if a != b:
+                runs.append((velocity, end, a, b))
+                total += end - velocity + 1
+            velocity = end + 1
+        if runs and runs == previous:
+            for rectangle in rectangles[-len(runs):]:
+                rectangle["keys"][1] = key
+        else:
+            for lo, hi, a, b in runs:
+                rectangles.append({"keys": [key, key], "velocities": [lo, hi],
+                                   "before": describe(a), "after": describe(b)})
+        previous = runs
+    return {"note_on_combinations": 128 * 127, "changed": total, "rectangles": rectangles}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmd = parser.add_subparsers(dest="cmd", required=True)
@@ -254,6 +312,7 @@ def main():
             sub.add_argument("output", type=Path)
             sub.add_argument("--seconds", type=float, default=5.0)
     command("export", "write a portable SFZ package in a new directory").add_argument("destination", type=Path)
+    command("compare", "compare playable samples and roots of two complete maps").add_argument("other", type=Path)
     a = parser.parse_args()
     try:
         if a.cmd == "init":
@@ -276,6 +335,8 @@ def main():
             report = audit(a.map, m)
             print(json.dumps(report, indent=2, ensure_ascii=False))
             return 0 if report["valid"] else 2
+        elif a.cmd == "compare":
+            print(json.dumps(compare(a.map, m, a.other, read_map(a.other)), indent=2))
         elif a.cmd == "export":
             export(a.map, m, a.destination)
         else:

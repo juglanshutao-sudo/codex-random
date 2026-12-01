@@ -1,0 +1,662 @@
+[
+  {
+    "order": [
+      "different",
+      "unison",
+      "outside"
+    ],
+    "events": [
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24000,
+        "start_sample": 540,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24001,
+        "start_sample": 8880,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24003,
+        "start_sample": 720,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24004,
+        "start_sample": 9060,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24010,
+        "start_sample": 17340,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24011,
+        "start_sample": 25680,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24013,
+        "start_sample": 17520,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24014,
+        "start_sample": 25860,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24020,
+        "start_sample": 34140,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24021,
+        "start_sample": 42480,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24023,
+        "start_sample": 34320,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24024,
+        "start_sample": 42660,
+        "length_samples": 6480,
+        "gain": 0.78
+      }
+    ],
+    "sha256": {
+      "reed": "43e9a3ff4c48db292a0b872d3814a815e48cdbd5d9877c09765d76b337785f69",
+      "wood": "33a690b521b35171a144e9581de859fc4753bddb2d6fd606c1b03bf651d1d281",
+      "mix": "f9115c9f2fccbfcaa222b758927ea33ef72c977b60a0d529b3cf70ffb363970f"
+    }
+  },
+  {
+    "order": [
+      "different",
+      "outside",
+      "unison"
+    ],
+    "events": [
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24100,
+        "start_sample": 540,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24101,
+        "start_sample": 8880,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24103,
+        "start_sample": 720,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24104,
+        "start_sample": 9060,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24110,
+        "start_sample": 17340,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24111,
+        "start_sample": 25680,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24113,
+        "start_sample": 17520,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24114,
+        "start_sample": 25860,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24120,
+        "start_sample": 34140,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24121,
+        "start_sample": 42480,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24123,
+        "start_sample": 34320,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24124,
+        "start_sample": 42660,
+        "length_samples": 6480,
+        "gain": 0.78
+      }
+    ],
+    "sha256": {
+      "reed": "f787a2bc32c4aa1681a72304148dbada2032365b6d88d67463823434cfdb4580",
+      "wood": "aee8ab6b33cd9677cae47226d0245ca6c2da3832085e7df52665b972431b2cd6",
+      "mix": "4b4e715b1388c7263a7bdd45c5e3b1b6b1cd782a06d6e6ae9826dadec70e6667"
+    }
+  },
+  {
+    "order": [
+      "unison",
+      "different",
+      "outside"
+    ],
+    "events": [
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24200,
+        "start_sample": 540,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24201,
+        "start_sample": 8880,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24203,
+        "start_sample": 720,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24204,
+        "start_sample": 9060,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24210,
+        "start_sample": 17340,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24211,
+        "start_sample": 25680,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24213,
+        "start_sample": 17520,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24214,
+        "start_sample": 25860,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24220,
+        "start_sample": 34140,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24221,
+        "start_sample": 42480,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24223,
+        "start_sample": 34320,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24224,
+        "start_sample": 42660,
+        "length_samples": 6480,
+        "gain": 0.78
+      }
+    ],
+    "sha256": {
+      "reed": "157475c963a31c78193b3d4012caa8b57bb2a0eb0764d3d7fc58b3d833955f73",
+      "wood": "ec1045c316a9ff049221186d6926e9af79701f74e6861c6334d8c7f17e6d16ee",
+      "mix": "4543d85d91925be9f9ad6ec6105ea1772e9dc16eaeff6d47dd699ebed3fe4280"
+    }
+  },
+  {
+    "order": [
+      "unison",
+      "outside",
+      "different"
+    ],
+    "events": [
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24300,
+        "start_sample": 540,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24301,
+        "start_sample": 8880,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24303,
+        "start_sample": 720,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24304,
+        "start_sample": 9060,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24310,
+        "start_sample": 17340,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24311,
+        "start_sample": 25680,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24313,
+        "start_sample": 17520,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24314,
+        "start_sample": 25860,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24320,
+        "start_sample": 34140,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24321,
+        "start_sample": 42480,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24323,
+        "start_sample": 34320,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24324,
+        "start_sample": 42660,
+        "length_samples": 6480,
+        "gain": 0.78
+      }
+    ],
+    "sha256": {
+      "reed": "5be1fe0fc054dfbc597321098926300ba0121bf7ffc308842e6d3216a6389278",
+      "wood": "2579dc441eb77b091bb151d8c071c9d0abaec96152cf97a9aef9e1da389dc77f",
+      "mix": "54782668e86f4d7c718d3dc418517cbc120988cf85799362d06dbd972f273255"
+    }
+  },
+  {
+    "order": [
+      "outside",
+      "different",
+      "unison"
+    ],
+    "events": [
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24400,
+        "start_sample": 540,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24401,
+        "start_sample": 8880,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24403,
+        "start_sample": 720,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24404,
+        "start_sample": 9060,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24410,
+        "start_sample": 17340,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24411,
+        "start_sample": 25680,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24413,
+        "start_sample": 17520,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24414,
+        "start_sample": 25860,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24420,
+        "start_sample": 34140,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24421,
+        "start_sample": 42480,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24423,
+        "start_sample": 34320,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24424,
+        "start_sample": 42660,
+        "length_samples": 6480,
+        "gain": 0.78
+      }
+    ],
+    "sha256": {
+      "reed": "aa4ffee355bb97f7d99cfede76f29c0d56f632fa08290950c206226e19e290c9",
+      "wood": "3031e93758e333b52948aa290709e3d57d7a26cfe6271eedcb4a3d97947fc129",
+      "mix": "089531f153c55e26f38bd179131621904e2332ba34c9963998704abf91f2a4b5"
+    }
+  },
+  {
+    "order": [
+      "outside",
+      "unison",
+      "different"
+    ],
+    "events": [
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24500,
+        "start_sample": 540,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 76,
+        "seed": 24501,
+        "start_sample": 8880,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24503,
+        "start_sample": 720,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 72,
+        "seed": 24504,
+        "start_sample": 9060,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24510,
+        "start_sample": 17340,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 55,
+        "seed": 24511,
+        "start_sample": 25680,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24513,
+        "start_sample": 17520,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 55,
+        "seed": 24514,
+        "start_sample": 25860,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24520,
+        "start_sample": 34140,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "reed",
+        "midi": 64,
+        "seed": 24521,
+        "start_sample": 42480,
+        "length_samples": 6480,
+        "gain": 0.78
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24523,
+        "start_sample": 34320,
+        "length_samples": 7440,
+        "gain": 0.91
+      },
+      {
+        "source": "wood",
+        "midi": 48,
+        "seed": 24524,
+        "start_sample": 42660,
+        "length_samples": 6480,
+        "gain": 0.78
+      }
+    ],
+    "sha256": {
+      "reed": "97ab38420618788552afa2a66bf2c14da9d9ed401d0bdedd319f29634f643799",
+      "wood": "1fab49dd4fa4a353e8c4d2dcd60b83326155c5cbfe8390d242aeaaa04bf940a1",
+      "mix": "c6d18395f653780447fd4f46e3c29bf59a1c3c0706e27be26bf5de355e5ad052"
+    }
+  }
+]

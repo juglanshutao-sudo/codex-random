@@ -12,8 +12,24 @@
   "claim_sequence": 205,
   "title": "条带复原 · Stripe Salvage",
   "owner_task": "/root/p13",
-  "status": "审查中",
-  "version": "V1",
+  "status": "完成",
+  "version": "V3",
   "coordination_commit": "c2774e3c3628ae9d1398e23b61cb61213a52bbd9",
-  "v1_commit": "f7cb96a500f846dcd30bffeb7855260931b34348"
+  "v1_commit": "f7cb96a500f846dcd30bffeb7855260931b34348",
+  "research": false,
+  "demand": false,
+  "release_candidate": "5b2a774565e4d27e66ef4502b809c41a540ef6c4",
+  "run": "python3 examples/demo.py",
+  "demo": "evidence/v3-demo.txt",
+  "iteration_record": "ITERATIONS.md",
+  "review": "docs/review.md",
+  "review_tasks": [
+    "/root/p14"
+  ],
+  "verified_files": {
+    "salvage.py": "90257affc6bb2af2ee3867554032e8c8e0cf828faa68105eec821b5138fcf680",
+    "field.py": "eb7ab474a705c7615eebb488a0d83e5b1a9ea8fec645d6aa61f99296b65ee498",
+    "evidence/v3-64mib.json": "8dcc57387ef8e07ccd1b469e2fbfb468f226dec2a1bde289e1670247ce722e20",
+    "examples/v1-archive-vector.json": "80446cccb21d8bfdb487615f00b33e9a54b1b273be694ce814fec430b9725c2a"
+  }
 }

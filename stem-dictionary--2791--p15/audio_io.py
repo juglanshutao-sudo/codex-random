@@ -10,7 +10,7 @@ HOP = 128
 WINDOW = np.hanning(FFT + 1)[:-1]
 
 
-def read_wav(path, rate=None):
+def read_wav(path, rate=None, *, require_full_scale=True):
     sr, raw = wavfile.read(path)
     if raw.ndim != 1:
         raise ValueError('mono WAV required: ' + str(path))
@@ -26,7 +26,7 @@ def read_wav(path, rate=None):
         y = raw.astype(float)
     else:
         raise ValueError('unsupported WAV encoding')
-    if not np.isfinite(y).all() or np.max(np.abs(y)) > 1:
+    if not np.isfinite(y).all() or (require_full_scale and np.max(np.abs(y)) > 1):
         raise ValueError('WAV samples must be finite and within +/-1 full scale')
     return sr, y
 

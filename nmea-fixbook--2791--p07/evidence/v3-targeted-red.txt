@@ -1,0 +1,28 @@
+test_ambiguity_explains_dates_ties_and_competing_owners (test_fixbook.FixbookTests.test_ambiguity_explains_dates_ties_and_competing_owners) ... ERROR
+test_ambiguity_evidence_survives_reversed_arrival_order (test_fixbook.FixbookTests.test_ambiguity_evidence_survives_reversed_arrival_order) ... ERROR
+
+======================================================================
+ERROR: test_ambiguity_explains_dates_ties_and_competing_owners (test_fixbook.FixbookTests.test_ambiguity_explains_dates_ties_and_competing_owners)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 143, in test_ambiguity_explains_dates_ties_and_competing_owners
+    self.assertEqual(dates["reason"], "multiple_dates")
+                     ~~~~~^^^^^^^^^^
+KeyError: 'reason'
+
+======================================================================
+ERROR: test_ambiguity_evidence_survives_reversed_arrival_order (test_fixbook.FixbookTests.test_ambiguity_evidence_survives_reversed_arrival_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 163, in test_ambiguity_evidence_survives_reversed_arrival_order
+    self.assertEqual(evidence(original), evidence(original[::-1]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-2791/nmea-fixbook--2791--p07/test_fixbook.py", line 159, in evidence
+    return {i["raw"]: (i["reason"], sorted(
+                       ~^^^^^^^^^^
+KeyError: 'reason'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.108s
+
+FAILED (errors=2)

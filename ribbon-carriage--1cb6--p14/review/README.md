@@ -1,0 +1,7 @@
+# 色带字车 · 评审和复验
+
+负责人为 `/root/p14`。实现者和评审使用不同任务上下文。各份记录保留被冻结的初版、实际反例、修正或复验结果。
+
+- [独立记录 p13](p13.md) · 任务 `/root/p13`
+
+最终源码验证基于 [`b03f185ee`](https://github.com/juglanshutao-sudo/codex-random/commit/b03f185eee3cdc32b42f2f5b461c7f8f574276f8)。见[干净检出的运行记录](verification.txt)和[使用说明](../README.md)。

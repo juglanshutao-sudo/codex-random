@@ -1,0 +1,11 @@
+P12 · palette-tide--e9485e--p12
+Reviewed code b01d9a919874570532ab528ac0abf3ed0674d6a3
+git archive of this project only, fresh temporary directory.
+$ python -B verify.py
+OK relocated handoff after source deletion; exported GIF identical; isolated palette, index and score drift; repacked revision
+OK annotated source normalized; GIF axis limits checked at 65535/65536 in each orientation; PNG previews retained
+OK original: 24 × 80 ms; 360 × 202; every PNG index and palette, every GIF RGB tick and delay
+OK reopened revision: reverse stride -2, three-tick hold and phase -1; 12 ticks, wrap ±12
+OK six-color fixture: 10 visually identical ticks preserved; paused phase; overlap, output and cycle limits
+
+Exit 0

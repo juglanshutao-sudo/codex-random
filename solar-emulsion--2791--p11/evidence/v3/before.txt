@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_reading (unittest.loader._FailedTest.test_reading)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_reading
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/lab-2791/solar-emulsion--2791--p11/tests/test_reading.py", line 2, in <module>
+    import reading
+ModuleNotFoundError: No module named 'reading'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

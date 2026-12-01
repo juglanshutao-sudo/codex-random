@@ -1,6 +1,6 @@
 # 数据署名与重建
 
-Ethem Alpaydin、Fevzi Alimoglu，1998，**Pen-Based Recognition of Handwritten Digits**，UCI Machine Learning Repository，DOI 10.24432/C5MG6K。数据及项目中派生的样本、笔迹图按 CC BY 4.0 使用和分发。 [来源、作者、许可](https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Ethem Alpaydin、Fevzi Alimoglu，1996，**Pen-Based Recognition of Handwritten Digits**，UCI Machine Learning Repository，DOI 10.24432/C5MG6K。数据及项目中派生的样本、笔迹图按 CC BY 4.0 使用和分发。 [来源、作者、许可](https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 `pendigits.npz` 随项目提供，是从官方归档提取的整数数据子集。保留处理后八点表中的所有行、原始顺序、整数坐标和数字标签；从 UNIPEN 对齐一个分割内的书写者编号。轨迹压力、原始可变长度点序列、采集者资料未收入。两个 uint8 数组 `tra` 和 `tes` 分别有 7,494 和 3,498 行，每行前十六列为 x0,y0,…,x7,y7，第十七列是数字真值，末列为分割内书写者编号。原始文件两个分割都从书写者 1 开始编号；跨分割独立性的依据是作者的采集说明。全部标签已逐行与原始 UNIPEN 数字段校对。
 

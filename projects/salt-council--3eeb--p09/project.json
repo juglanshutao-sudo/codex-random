@@ -1,0 +1,29 @@
+{
+  "batch_id": "20261202-3eeb2655",
+  "project_id": "20261202-3eeb2655-P09",
+  "slot": "P09",
+  "title": "盐议会",
+  "category": "B",
+  "owner": "/root/p09",
+  "purpose": "玩家在盐田同时秘密配给人手，与多个对手争取分区影响",
+  "main_user_action": "玩家在盐田同时秘密配给人手，与多个对手争取分区影响",
+  "core_mechanism": "同时落子、区际多数和盐潮变价构成有限赛季",
+  "project_path": "projects/salt-council--3eeb--p09",
+  "inputs_outputs": "配给行动与种子→局势、对局存档及结算",
+  "validation": "可回放完整胜负局",
+  "name": "盐议会",
+  "description": "玩家在盐田同时秘密配给人手，与多个对手争取分区影响",
+  "status": "研发验收通过",
+  "version": "988800f",
+  "exploratory": false,
+  "demand_evidence": [],
+  "reviewers": [
+    "p10"
+  ],
+  "run": "python3 -m http.server 3000",
+  "demo": "index.html",
+  "review": "reviews/",
+  "review_files": [
+    "reviews/p10.md"
+  ]
+}

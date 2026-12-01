@@ -1,0 +1,1446 @@
+{
+  "stage": "post-review sensitivity study",
+  "budget_pct": 10,
+  "policies": [
+    {
+      "seed": 101,
+      "condition": "complete",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 42,
+      "block_missed": 60,
+      "newly_missed": 23,
+      "newly_caught": 5,
+      "review_replacements": 74,
+      "highest_margin_missed": {
+        "uci_test_row": 290,
+        "writer_local": 14,
+        "margin": 0.842217625089
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "complete",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 42,
+      "block_missed": 43,
+      "newly_missed": 7,
+      "newly_caught": 6,
+      "review_replacements": 31,
+      "highest_margin_missed": {
+        "uci_test_row": 290,
+        "writer_local": 14,
+        "margin": 0.842217625089
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "complete",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 42,
+      "block_missed": 78,
+      "newly_missed": 37,
+      "newly_caught": 1,
+      "review_replacements": 95,
+      "highest_margin_missed": {
+        "uci_test_row": 290,
+        "writer_local": 14,
+        "margin": 0.842217625089
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "complete",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 42,
+      "block_missed": 77,
+      "newly_missed": 35,
+      "newly_caught": 0,
+      "review_replacements": 64,
+      "highest_margin_missed": {
+        "uci_test_row": 290,
+        "writer_local": 14,
+        "margin": 0.842217625089
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "complete",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 26,
+      "block_missed": 35,
+      "newly_missed": 18,
+      "newly_caught": 9,
+      "review_replacements": 77,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.855207334585
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "complete",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 26,
+      "block_missed": 27,
+      "newly_missed": 3,
+      "newly_caught": 2,
+      "review_replacements": 32,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.855207334585
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "complete",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 26,
+      "block_missed": 50,
+      "newly_missed": 27,
+      "newly_caught": 3,
+      "review_replacements": 100,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.855207334585
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "complete",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 26,
+      "block_missed": 44,
+      "newly_missed": 19,
+      "newly_caught": 1,
+      "review_replacements": 70,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.855207334585
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 157,
+      "block_missed": 170,
+      "newly_missed": 27,
+      "newly_caught": 14,
+      "review_replacements": 77,
+      "highest_margin_missed": {
+        "uci_test_row": 1926,
+        "writer_local": 11,
+        "margin": 0.857303590524
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 157,
+      "block_missed": 161,
+      "newly_missed": 15,
+      "newly_caught": 11,
+      "review_replacements": 41,
+      "highest_margin_missed": {
+        "uci_test_row": 1926,
+        "writer_local": 11,
+        "margin": 0.857303590524
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 157,
+      "block_missed": 178,
+      "newly_missed": 34,
+      "newly_caught": 13,
+      "review_replacements": 75,
+      "highest_margin_missed": {
+        "uci_test_row": 1926,
+        "writer_local": 11,
+        "margin": 0.857303590524
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 157,
+      "block_missed": 164,
+      "newly_missed": 18,
+      "newly_caught": 11,
+      "review_replacements": 44,
+      "highest_margin_missed": {
+        "uci_test_row": 1926,
+        "writer_local": 11,
+        "margin": 0.857303590524
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 229,
+      "block_missed": 231,
+      "newly_missed": 34,
+      "newly_caught": 32,
+      "review_replacements": 80,
+      "highest_margin_missed": {
+        "uci_test_row": 763,
+        "writer_local": 9,
+        "margin": 0.916043834577
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 229,
+      "block_missed": 230,
+      "newly_missed": 18,
+      "newly_caught": 17,
+      "review_replacements": 45,
+      "highest_margin_missed": {
+        "uci_test_row": 763,
+        "writer_local": 9,
+        "margin": 0.916043834577
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 229,
+      "block_missed": 245,
+      "newly_missed": 38,
+      "newly_caught": 22,
+      "review_replacements": 81,
+      "highest_margin_missed": {
+        "uci_test_row": 763,
+        "writer_local": 9,
+        "margin": 0.916043834577
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "double",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 229,
+      "block_missed": 231,
+      "newly_missed": 17,
+      "newly_caught": 15,
+      "review_replacements": 44,
+      "highest_margin_missed": {
+        "uci_test_row": 763,
+        "writer_local": 9,
+        "margin": 0.916043834577
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 75,
+      "block_missed": 83,
+      "newly_missed": 19,
+      "newly_caught": 11,
+      "review_replacements": 70,
+      "highest_margin_missed": {
+        "uci_test_row": 1818,
+        "writer_local": 14,
+        "margin": 0.830085587882
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 75,
+      "block_missed": 84,
+      "newly_missed": 13,
+      "newly_caught": 4,
+      "review_replacements": 36,
+      "highest_margin_missed": {
+        "uci_test_row": 1818,
+        "writer_local": 14,
+        "margin": 0.830085587882
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 75,
+      "block_missed": 109,
+      "newly_missed": 38,
+      "newly_caught": 4,
+      "review_replacements": 88,
+      "highest_margin_missed": {
+        "uci_test_row": 1818,
+        "writer_local": 14,
+        "margin": 0.830085587882
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 75,
+      "block_missed": 97,
+      "newly_missed": 24,
+      "newly_caught": 2,
+      "review_replacements": 51,
+      "highest_margin_missed": {
+        "uci_test_row": 1818,
+        "writer_local": 14,
+        "margin": 0.830085587882
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 57,
+      "block_missed": 72,
+      "newly_missed": 20,
+      "newly_caught": 5,
+      "review_replacements": 81,
+      "highest_margin_missed": {
+        "uci_test_row": 2680,
+        "writer_local": 11,
+        "margin": 0.912064112653
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 57,
+      "block_missed": 61,
+      "newly_missed": 11,
+      "newly_caught": 7,
+      "review_replacements": 48,
+      "highest_margin_missed": {
+        "uci_test_row": 2680,
+        "writer_local": 11,
+        "margin": 0.912064112653
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 57,
+      "block_missed": 76,
+      "newly_missed": 26,
+      "newly_caught": 7,
+      "review_replacements": 88,
+      "highest_margin_missed": {
+        "uci_test_row": 2680,
+        "writer_local": 11,
+        "margin": 0.912064112653
+      }
+    },
+    {
+      "seed": 101,
+      "condition": "single",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 57,
+      "block_missed": 73,
+      "newly_missed": 18,
+      "newly_caught": 2,
+      "review_replacements": 58,
+      "highest_margin_missed": {
+        "uci_test_row": 2680,
+        "writer_local": 11,
+        "margin": 0.912064112653
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 50,
+      "block_missed": 60,
+      "newly_missed": 15,
+      "newly_caught": 5,
+      "review_replacements": 73,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.881882724808
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 50,
+      "block_missed": 52,
+      "newly_missed": 4,
+      "newly_caught": 2,
+      "review_replacements": 33,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.881882724808
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 50,
+      "block_missed": 81,
+      "newly_missed": 34,
+      "newly_caught": 3,
+      "review_replacements": 94,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.881882724808
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 50,
+      "block_missed": 81,
+      "newly_missed": 33,
+      "newly_caught": 2,
+      "review_replacements": 74,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.881882724808
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 24,
+      "block_missed": 34,
+      "newly_missed": 15,
+      "newly_caught": 5,
+      "review_replacements": 79,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.807342472753
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 24,
+      "block_missed": 25,
+      "newly_missed": 2,
+      "newly_caught": 1,
+      "review_replacements": 33,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.807342472753
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 24,
+      "block_missed": 54,
+      "newly_missed": 30,
+      "newly_caught": 0,
+      "review_replacements": 95,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.807342472753
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "complete",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 24,
+      "block_missed": 46,
+      "newly_missed": 23,
+      "newly_caught": 1,
+      "review_replacements": 67,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.807342472753
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 178,
+      "block_missed": 190,
+      "newly_missed": 25,
+      "newly_caught": 13,
+      "review_replacements": 75,
+      "highest_margin_missed": {
+        "uci_test_row": 2644,
+        "writer_local": 9,
+        "margin": 0.847575109284
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 178,
+      "block_missed": 183,
+      "newly_missed": 15,
+      "newly_caught": 10,
+      "review_replacements": 44,
+      "highest_margin_missed": {
+        "uci_test_row": 2644,
+        "writer_local": 9,
+        "margin": 0.847575109284
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 178,
+      "block_missed": 200,
+      "newly_missed": 37,
+      "newly_caught": 15,
+      "review_replacements": 79,
+      "highest_margin_missed": {
+        "uci_test_row": 2644,
+        "writer_local": 9,
+        "margin": 0.847575109284
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 178,
+      "block_missed": 190,
+      "newly_missed": 26,
+      "newly_caught": 14,
+      "review_replacements": 51,
+      "highest_margin_missed": {
+        "uci_test_row": 2644,
+        "writer_local": 9,
+        "margin": 0.847575109284
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 225,
+      "block_missed": 240,
+      "newly_missed": 37,
+      "newly_caught": 22,
+      "review_replacements": 75,
+      "highest_margin_missed": {
+        "uci_test_row": 290,
+        "writer_local": 14,
+        "margin": 0.884352783424
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 225,
+      "block_missed": 232,
+      "newly_missed": 20,
+      "newly_caught": 13,
+      "review_replacements": 44,
+      "highest_margin_missed": {
+        "uci_test_row": 290,
+        "writer_local": 14,
+        "margin": 0.884352783424
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 225,
+      "block_missed": 243,
+      "newly_missed": 39,
+      "newly_caught": 21,
+      "review_replacements": 90,
+      "highest_margin_missed": {
+        "uci_test_row": 290,
+        "writer_local": 14,
+        "margin": 0.884352783424
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "double",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 225,
+      "block_missed": 230,
+      "newly_missed": 21,
+      "newly_caught": 16,
+      "review_replacements": 53,
+      "highest_margin_missed": {
+        "uci_test_row": 290,
+        "writer_local": 14,
+        "margin": 0.884352783424
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 76,
+      "block_missed": 89,
+      "newly_missed": 24,
+      "newly_caught": 11,
+      "review_replacements": 77,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.867905885698
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 76,
+      "block_missed": 76,
+      "newly_missed": 10,
+      "newly_caught": 10,
+      "review_replacements": 39,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.867905885698
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 76,
+      "block_missed": 114,
+      "newly_missed": 44,
+      "newly_caught": 6,
+      "review_replacements": 92,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.867905885698
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 76,
+      "block_missed": 101,
+      "newly_missed": 30,
+      "newly_caught": 5,
+      "review_replacements": 67,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.867905885698
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 57,
+      "block_missed": 74,
+      "newly_missed": 22,
+      "newly_caught": 5,
+      "review_replacements": 74,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.800352471727
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 57,
+      "block_missed": 60,
+      "newly_missed": 7,
+      "newly_caught": 4,
+      "review_replacements": 31,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.800352471727
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 57,
+      "block_missed": 87,
+      "newly_missed": 31,
+      "newly_caught": 1,
+      "review_replacements": 87,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.800352471727
+      }
+    },
+    {
+      "seed": 211,
+      "condition": "single",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 57,
+      "block_missed": 80,
+      "newly_missed": 25,
+      "newly_caught": 2,
+      "review_replacements": 62,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.800352471727
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 42,
+      "block_missed": 59,
+      "newly_missed": 24,
+      "newly_caught": 7,
+      "review_replacements": 75,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.85589546826
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 42,
+      "block_missed": 46,
+      "newly_missed": 8,
+      "newly_caught": 4,
+      "review_replacements": 38,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.85589546826
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 42,
+      "block_missed": 82,
+      "newly_missed": 41,
+      "newly_caught": 1,
+      "review_replacements": 93,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.85589546826
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 42,
+      "block_missed": 71,
+      "newly_missed": 29,
+      "newly_caught": 0,
+      "review_replacements": 66,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.85589546826
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 23,
+      "block_missed": 37,
+      "newly_missed": 18,
+      "newly_caught": 4,
+      "review_replacements": 85,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.871694683623
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 23,
+      "block_missed": 30,
+      "newly_missed": 9,
+      "newly_caught": 2,
+      "review_replacements": 43,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.871694683623
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 23,
+      "block_missed": 52,
+      "newly_missed": 31,
+      "newly_caught": 2,
+      "review_replacements": 105,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.871694683623
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "complete",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 23,
+      "block_missed": 45,
+      "newly_missed": 24,
+      "newly_caught": 2,
+      "review_replacements": 76,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.871694683623
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 189,
+      "block_missed": 198,
+      "newly_missed": 28,
+      "newly_caught": 19,
+      "review_replacements": 73,
+      "highest_margin_missed": {
+        "uci_test_row": 3302,
+        "writer_local": 11,
+        "margin": 0.842641460026
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 189,
+      "block_missed": 197,
+      "newly_missed": 15,
+      "newly_caught": 7,
+      "review_replacements": 38,
+      "highest_margin_missed": {
+        "uci_test_row": 3302,
+        "writer_local": 11,
+        "margin": 0.842641460026
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 189,
+      "block_missed": 204,
+      "newly_missed": 39,
+      "newly_caught": 24,
+      "review_replacements": 91,
+      "highest_margin_missed": {
+        "uci_test_row": 3302,
+        "writer_local": 11,
+        "margin": 0.842641460026
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 189,
+      "block_missed": 200,
+      "newly_missed": 24,
+      "newly_caught": 13,
+      "review_replacements": 53,
+      "highest_margin_missed": {
+        "uci_test_row": 3302,
+        "writer_local": 11,
+        "margin": 0.842641460026
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 251,
+      "block_missed": 260,
+      "newly_missed": 32,
+      "newly_caught": 23,
+      "review_replacements": 75,
+      "highest_margin_missed": {
+        "uci_test_row": 1736,
+        "writer_local": 9,
+        "margin": 0.903955412136
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 251,
+      "block_missed": 256,
+      "newly_missed": 16,
+      "newly_caught": 11,
+      "review_replacements": 43,
+      "highest_margin_missed": {
+        "uci_test_row": 1736,
+        "writer_local": 9,
+        "margin": 0.903955412136
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 251,
+      "block_missed": 265,
+      "newly_missed": 39,
+      "newly_caught": 25,
+      "review_replacements": 80,
+      "highest_margin_missed": {
+        "uci_test_row": 1736,
+        "writer_local": 9,
+        "margin": 0.903955412136
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "double",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 251,
+      "block_missed": 258,
+      "newly_missed": 21,
+      "newly_caught": 14,
+      "review_replacements": 45,
+      "highest_margin_missed": {
+        "uci_test_row": 1736,
+        "writer_local": 9,
+        "margin": 0.903955412136
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "model": "aug",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 75,
+      "block_missed": 87,
+      "newly_missed": 20,
+      "newly_caught": 8,
+      "review_replacements": 73,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.917239508171
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "model": "aug",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 75,
+      "block_missed": 79,
+      "newly_missed": 12,
+      "newly_caught": 8,
+      "review_replacements": 36,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.917239508171
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 75,
+      "block_missed": 114,
+      "newly_missed": 43,
+      "newly_caught": 4,
+      "review_replacements": 89,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.917239508171
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "model": "aug",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 75,
+      "block_missed": 102,
+      "newly_missed": 30,
+      "newly_caught": 3,
+      "review_replacements": 58,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.917239508171
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "model": "clean",
+      "order": "source",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 60,
+      "block_missed": 72,
+      "newly_missed": 21,
+      "newly_caught": 9,
+      "review_replacements": 76,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.888047017483
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "model": "clean",
+      "order": "source",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 60,
+      "block_missed": 59,
+      "newly_missed": 6,
+      "newly_caught": 7,
+      "review_replacements": 37,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.888047017483
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 32,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 60,
+      "block_missed": 84,
+      "newly_missed": 30,
+      "newly_caught": 6,
+      "review_replacements": 100,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.888047017483
+      }
+    },
+    {
+      "seed": 307,
+      "condition": "single",
+      "model": "clean",
+      "order": "writer_grouped",
+      "block_size": 128,
+      "rows": 3498,
+      "slots": 349,
+      "release": 3149,
+      "global_missed": 60,
+      "block_missed": 81,
+      "newly_missed": 25,
+      "newly_caught": 4,
+      "review_replacements": 74,
+      "highest_margin_missed": {
+        "uci_test_row": 403,
+        "writer_local": 10,
+        "margin": 0.888047017483
+      }
+    }
+  ]
+}

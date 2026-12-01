@@ -86,8 +86,10 @@ def interval(differences, truth, n_boot=8192):
     for f in FREQUENCIES:
         group = differences[truth == f]
         if len(group):
-            draws = rng.integers(len(group), size=(n_boot, len(group)))
-            boot_sums += np.sum(group[draws], axis=1)
+            for start in range(0, n_boot, 256):
+                stop = min(start + 256, n_boot)
+                draws = rng.integers(len(group), size=(stop-start, len(group)))
+                boot_sums[start:stop] += np.sum(group[draws], axis=1)
     return np.quantile(boot_sums/len(truth), [.025,.975]).tolist()
 
 

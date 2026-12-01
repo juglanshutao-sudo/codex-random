@@ -1,0 +1,5 @@
+SMF 1 · 2 tracks · 480 PPQN
+  # port/ch note     key ms   sound ms   tail ms   evidence (on / key up / pedal down / end)
+  1   0/1    60 250.00     250.00     0.00        T1E1 / T1E2 / — / T1E2 [key_up]
+    ↳ reverse track order: key=250.0 ms, sounding=500.0 ms, end=T2E2 [pedal_up]
+! code=cross_track_tie event=T1E2 tick=240 reason=pedal_and_release events=['T1E2', 'T2E1']

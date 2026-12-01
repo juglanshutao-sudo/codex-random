@@ -1,0 +1,242 @@
+{
+  "schema": "replygrove/1",
+  "archive": {
+    "name": "field-notes.mbox",
+    "sha256": "c15654514c3b761705d7e35030ff3999cebb320cfdc21efdf422b20019c1a9c6"
+  },
+  "summary": {
+    "messages": 6,
+    "missing": 1,
+    "roots": 2,
+    "issues": 4
+  },
+  "roots": [
+    "<start@field.invalid>",
+    "<alternate@field.invalid>"
+  ],
+  "nodes": [
+    {
+      "key": "<leaf@field.invalid>",
+      "source": 1,
+      "parent": "<branch@field.invalid>",
+      "evidence": [
+        {
+          "source": 1,
+          "field": "References"
+        }
+      ]
+    },
+    {
+      "key": "<start@field.invalid>",
+      "source": 2,
+      "parent": null,
+      "evidence": []
+    },
+    {
+      "key": "<branch@field.invalid>",
+      "source": 3,
+      "parent": "<alternate@field.invalid>",
+      "evidence": [
+        {
+          "source": 3,
+          "field": "In-Reply-To"
+        }
+      ]
+    },
+    {
+      "key": "record:4",
+      "source": 4,
+      "parent": "<start@field.invalid>",
+      "evidence": [
+        {
+          "source": 4,
+          "field": "References"
+        }
+      ]
+    },
+    {
+      "key": "<alternate@field.invalid>",
+      "source": 5,
+      "parent": null,
+      "evidence": []
+    },
+    {
+      "key": "record:6",
+      "source": 6,
+      "parent": "<start@field.invalid>",
+      "evidence": [
+        {
+          "source": 6,
+          "field": "In-Reply-To"
+        }
+      ]
+    },
+    {
+      "key": "<gap@field.invalid>",
+      "source": null,
+      "parent": "<start@field.invalid>",
+      "evidence": [
+        {
+          "source": 1,
+          "field": "References adjacency"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "ordinal": 1,
+      "offset": 0,
+      "subject": "Re: Survey notes, plate 8",
+      "message_ids": [
+        "<leaf@field.invalid>"
+      ],
+      "references": [
+        "<start@field.invalid>",
+        "<gap@field.invalid>",
+        "<branch@field.invalid>"
+      ],
+      "in_reply_to": [
+        "<branch@field.invalid>"
+      ],
+      "raw_headers": {
+        "message-id": [
+          "<leaf@field.invalid>"
+        ],
+        "references": [
+          "<start@field.invalid> <gap@field.invalid> <branch@field.invalid>"
+        ],
+        "in-reply-to": [
+          "<branch@field.invalid>"
+        ]
+      },
+      "key": "<leaf@field.invalid>"
+    },
+    {
+      "ordinal": 2,
+      "offset": 268,
+      "subject": "Survey notes",
+      "message_ids": [
+        "<start@field.invalid>"
+      ],
+      "references": [],
+      "in_reply_to": [],
+      "raw_headers": {
+        "message-id": [
+          "<start@field.invalid>"
+        ]
+      },
+      "key": "<start@field.invalid>"
+    },
+    {
+      "ordinal": 3,
+      "offset": 422,
+      "subject": "Which survey?",
+      "message_ids": [
+        "<branch@field.invalid>"
+      ],
+      "references": [],
+      "in_reply_to": [
+        "<alternate@field.invalid>"
+      ],
+      "raw_headers": {
+        "message-id": [
+          "<branch@field.invalid>"
+        ],
+        "in-reply-to": [
+          "<alternate@field.invalid>"
+        ]
+      },
+      "key": "<branch@field.invalid>"
+    },
+    {
+      "ordinal": 4,
+      "offset": 600,
+      "subject": "Archive copy with reused identifier",
+      "message_ids": [
+        "<branch@field.invalid>"
+      ],
+      "references": [
+        "<start@field.invalid>"
+      ],
+      "in_reply_to": [],
+      "raw_headers": {
+        "message-id": [
+          "<branch@field.invalid>"
+        ],
+        "references": [
+          "<start@field.invalid>"
+        ]
+      },
+      "key": "record:4"
+    },
+    {
+      "ordinal": 5,
+      "offset": 788,
+      "subject": "Circular cross-reference",
+      "message_ids": [
+        "<alternate@field.invalid>"
+      ],
+      "references": [],
+      "in_reply_to": [
+        "<leaf@field.invalid>"
+      ],
+      "raw_headers": {
+        "message-id": [
+          "<alternate@field.invalid>"
+        ],
+        "in-reply-to": [
+          "<leaf@field.invalid>"
+        ]
+      },
+      "key": "<alternate@field.invalid>"
+    },
+    {
+      "ordinal": 6,
+      "offset": 977,
+      "subject": "Undated field note",
+      "message_ids": [],
+      "references": [],
+      "in_reply_to": [
+        "<start@field.invalid>",
+        "<unused@field.invalid>"
+      ],
+      "raw_headers": {
+        "references": [
+          "no usable identifier"
+        ],
+        "in-reply-to": [
+          "<\"start\"@field.invalid> <unused@field.invalid>"
+        ]
+      },
+      "key": "record:6"
+    }
+  ],
+  "issues": [
+    {
+      "kind": "duplicate-id",
+      "source": 4,
+      "id": "<branch@field.invalid>",
+      "first_source": 3
+    },
+    {
+      "kind": "missing-id",
+      "source": 6
+    },
+    {
+      "kind": "cycle",
+      "source": 5,
+      "child": "<alternate@field.invalid>",
+      "proposed": "<leaf@field.invalid>",
+      "field": "In-Reply-To"
+    },
+    {
+      "kind": "conflicting-parent",
+      "source": 1,
+      "child": "<branch@field.invalid>",
+      "proposed": "<gap@field.invalid>",
+      "kept": "<alternate@field.invalid>",
+      "field": "References adjacency"
+    }
+  ]
+}

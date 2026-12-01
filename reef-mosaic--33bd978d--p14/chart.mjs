@@ -52,7 +52,7 @@ function cell(svg, b, state, i) {
   }
   group.append(el('use',{href:'#specimen'+((i+face.value)%4),transform:'translate('+(x-15)+' '+(y+2)+') scale(.78)',opacity:.88}),
     el('text',{x:x+9,y:y+7,'font-family':'Georgia,serif','font-size':25,'font-weight':700,'text-anchor':'middle',fill:owner<0?'#27483c':tones[owner]},String(face.value)),
-    el('text',{x:x+21,y:y-7,'font-family':'monospace','font-size':8,fill:'#4c6958'},face.id));
+    el('text',{x:x+19,y:y-3,'font-family':'monospace','font-size':14,'font-weight':700,fill:'#405548'},face.id));
   if(owner>=0) group.append(el('text',{x:x+9,y:y+18,'text-anchor':'middle','font-size':9,fill:tones[owner]},owner===0?'●':'◆'));
   svg.append(group);
 }
@@ -77,7 +77,7 @@ export function draw(svg,b,state,{active,selected,onEdge,onKey}) {
     if(!active || state.walls[e.index] !== -1 || !e.faces.some(f=>state.owners[f]<0)) continue;
     const p=b.points[e.a],q=b.points[e.b], g=el('g',{class:'map-edge'+(e.index===selected?' chosen':''),'data-edge':e.index,
       tabindex:e.index===selected?0:-1,role:'button','aria-label':edgeName(b,e)});
-    g.append(el('title',{},edgeName(b,e)),line(p,q,{class:'halo',stroke:'#cb9444','stroke-width':6,'stroke-linecap':'round'}),line(p,q,{class:'hit'}));
+    g.append(el('title',{},edgeName(b,e)),line(p,q,{class:'halo',stroke:'#aa6b1b','stroke-width':5,'stroke-dasharray':'7 4','stroke-linecap':'butt'}),line(p,q,{class:'hit'}));
     g.addEventListener('click',()=>onEdge(e.index));g.addEventListener('keydown',evt=>onKey(evt,e.index));svg.append(g);
   }
 }

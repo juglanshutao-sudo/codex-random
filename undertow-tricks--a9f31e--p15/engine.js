@@ -6,9 +6,14 @@
   const suit = c => Math.floor(c / 8);
   const rank = c => c % 8 + 1;
   const name = c => suits[suit(c)] + " " + rank(c);
-  function hash(s) {
+  function legacyHash(s) {
     let h = 2166136261;
     for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return h >>> 0;
+  }
+  function hash(s) {
+    let h = 2166136261;
+    for (let i=0; i<s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
     return h >>> 0;
   }
   function random(seed) {
@@ -39,9 +44,11 @@
     s.lead = [];
     s.phase = "play";
   }
-  function create(seed) {
-    const rng = random(hash(validateSeed(seed)));
-    const s = {seed, deck: shuffled(deck, rng), contracts: [], tide: 0, history: [], actions: []};
+  function create(seed, format="undertow-2") {
+    if (format !== "undertow-1" && format !== "undertow-2") throw Error("不支持的牌局版本");
+    const seedHash = format === "undertow-1" ? legacyHash : hash;
+    const rng = random(seedHash(validateSeed(seed)));
+    const s = {seed,format, deck: shuffled(deck, rng), contracts: [], tide: 0, history: [], actions: []};
     for (let i=0; i<2; i++) s.contracts.push(shuffled([0,1,2], rng).slice(0,2));
     deal(s);
     return s;
@@ -83,11 +90,11 @@
       contract:s.contracts[s.tide][p], tide:s.tide, lead:s.lead.slice(),
       history:s.history.map(t=>({...t,cards:t.cards.slice()}))};
   }
-  function record(s) { return {format:"undertow-1",seed:s.seed,actions:s.actions.slice()}; }
+  function record(s) { return {format:s.format,seed:s.seed,actions:s.actions.slice()}; }
   function replay(log, limit) {
-    if (!log || log.format !== "undertow-1" || !Array.isArray(log.actions) || log.actions.length > 35)
+    if (!log || !["undertow-1","undertow-2"].includes(log.format) || !Array.isArray(log.actions) || log.actions.length > 35)
       throw Error("不支持的战报格式");
-    const s = create(log.seed);
+    const s = create(log.seed,log.format);
     const length = limit === undefined ? log.actions.length : limit;
     if (!Number.isInteger(length) || length<0 || length>log.actions.length) throw Error("重放位置越界");
     for (const a of log.actions.slice(0,length)) act(s,a);

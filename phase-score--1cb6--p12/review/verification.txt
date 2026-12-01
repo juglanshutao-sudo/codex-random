@@ -1,0 +1,19 @@
+Code commit b03f185eee3cdc32b42f2f5b461c7f8f574276f8
+Project phase-score--1cb6--p12
+Fresh git archive, Linux x86_64
+$ python -B -m unittest discover -s checks -v
+test_circular_gaps_and_full_empty (test_performance.PerformanceTest.test_circular_gaps_and_full_empty) ... ok
+test_cues_do_not_retrigger_or_reset_motif (test_performance.PerformanceTest.test_cues_do_not_retrigger_or_reset_motif) ... ok
+test_double_file_audition_absolute_slice (test_performance.PerformanceTest.test_double_file_audition_absolute_slice) ... ok
+test_muted_audio_onsets_and_pan (test_performance.PerformanceTest.test_muted_audio_onsets_and_pan) ... ok
+test_shared_cycle_mid_note_clipping (test_performance.PerformanceTest.test_shared_cycle_mid_note_clipping) ... ok
+test_offset_page_preserves_absolute_beats (test_score.ScoreTest.test_offset_page_preserves_absolute_beats) ... ok
+test_second_page_preserves_absolute_beats (test_score.ScoreTest.test_second_page_preserves_absolute_beats) ... ok
+test_untrimmed_and_overlong_names (test_score.ScoreTest.test_untrimmed_and_overlong_names) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.220s
+
+OK
+
+Exit code 0

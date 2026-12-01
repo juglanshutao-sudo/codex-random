@@ -1,0 +1,64 @@
+# Cadence Ribbon · 相位带
+
+三首为耳机或双声道音箱写的室内电子小品，共 **1 分 50.4 秒**。先听《线轴》的前四次敲击。两根木条同时落下，渐渐成了彼此的回声，到末尾又像同一只手落下。后两首把这种错位分别放进低音和钟声里。
+
+| 全长试听 · 种子 17 | 聆听线索 | 回到同一拍 | 逐拍乐谱 |
+|---|---|---:|---|
+| [I · Bobbin / 线轴，31 秒](listen/bobbin.mp3) | 左边的短木音保持匀速。右边从同音分开，第二段开始偶尔跳高八度，音板每四拍托住一次。 | 29.0 秒 | [CSV](listen/bobbin.csv) |
+| [II · Undertow / 底流，36.7 秒](listen/undertow.mp3) | 追踪两端的低音与拨弦，中间的簧管形成慢线条。在第三段听降 B 到 A 的收缩。 | 34.0 秒 | [CSV](listen/undertow.csv) |
+| [III · Afterlight / 余光，42.7 秒](listen/afterlight.mp3) | 左边的钟隔拍响起，高处的回应先留出大片空白，然后补齐 D、A、E、F。最后的 D 和 A 有最长的衰减。 | 39.0 秒 | [CSV](listen/afterlight.csv) |
+
+## 自己渲染
+
+需要 Python 3.10+、NumPy。用支持 MP3 的播放器直接打开上面的文件即可试听，无需安装。生成无损原版可以运行：
+
+```sh
+python -m pip install -r requirements.txt
+python cadence.py list
+python cadence.py render bobbin --out takes/bobbin
+python cadence.py render undertow --seed 28 --seconds 24 --out takes/short-undertow
+ffplay -nodisp -autoexit takes/short-undertow/audio.wav
+```
+
+`--seconds` 决定从开头到最后同拍的秒数，范围为 12–60。乐章会再留出 2.0、2.7 或 3.7 秒余响。较短的版本会让拨弦、蓄音互相覆盖。可用种子 0–4294967295 调整每一下的力度、声像和明亮度。音高和拍序由乐谱确定。输出目录要用新名字，便于保留不同演奏。
+
+每个演奏目录有三件东西：
+
+- **audio.wav** 为 44,100 Hz 双声道 16-bit PCM 母带。
+- **beats.csv** 按起音顺序记录声部、音高（MIDI 60 为中央 C）、声部自己的拍号、最大相位偏移、力度、泛音明亮度与左右位置。首列 `frame` 从零计，为该音包络起点。一次摇铃开启包络后，能量峰值会稍晚出现。行内的 `gain` 是总线归一化前的增益。
+- **score.json** 存放种子、声部设置、整体增益、实际帧数和 PCM 数据的 SHA-256。哈希针对 WAV 音频数据。MP3 给即时试听使用，播放器在定位或显示片长时可能受编码延迟影响，样本级核对用 WAV。
+
+## 拍子怎样错开
+
+设乐章有 N 个拍间隔，u 是从 0 到 1 的归一化时间。每个声部累计的拍数为 **Nu + d sin²(πu)**。d 的正负决定谁向前赶、谁向后落。函数在两个端点都有相同的相位和瞬时速度。中点速度同样相等，相位却可以相差几个拍子。第一首的右手至多提前约 716 毫秒。第二首最快的声部提前约 1.53 秒，最低的声部同时可落后约 0.93 秒。第三首用休止符遮去部分脉冲，让听者先找到音色，再找到拍。
+
+`clockwork.py` 找到连续相位的整数交点，最后一步才四舍五入到 PCM 帧。三个手写乐章在 `score.py`，振荡器、音色包络、立体声及房间早期反射在 `cadence.py`。音高与时钟分开，因此起音一致也可以合成一个和弦。
+
+## 参照与取舍
+
+2026-12-01 查阅以下作品说明与乐谱分析。没有使用其录音、旋律或采样。
+
+- Steve Reich 说明两位演奏者怎样从齐奏开始逐渐错开一个音。第一首据此安排足够清楚的重复短句。软件渲染可把每次复位定位到一帧，但无法表现现场演奏者追拍的手感。[《Piano Phase》作曲家说明，Boosey & Hawkes](https://www.boosey.com/pages/cr/catalogue/cat_detail?langid=1&musicid=102359)
+- Julie Nemire 在第 30–32 段分析 Nancarrow 第 21 号练习曲，区分速度曲线相交和同材料真正会合。我们把终点共同起音写进乐谱和逐拍表，声部与结构规模比原作小。[《Convergence Points in Conlon Nancarrow’s Tempo Canons》](https://mtosmt.org/issues/mto.14.20.1/mto.14.20.1.nemire.html)
+- Larry Polansky 的唱片说明讲解了 James Tenney 如何让一个个声部淡入、淡出，组成连续听觉过程。《余光》借用交接听觉重心的思路，由离散音高承担，末尾自然收束。[《For Ann (rising)》唱片说明，Artifact Recordings](https://artifactrecordings.bandcamp.com/track/for-ann-rising)
+
+## 版本与复核
+
+**V0 · 时钟。** 先用 16 秒、32 拍检验可逆性和取整。第 16 拍相差 734.512 毫秒，第 32 拍同落第 705600 帧。独立的不等式检查涵盖 8、23.5、180 秒和三种正负偏移；这些是数学边界实验，成品限定为 12–60 秒。[原始数据](evidence/v0-clock.json)
+
+**V1 · 成套演奏。** 写完三份乐谱、六种音色和立体声混音，导出完整试听版与逐拍表。母带分别包含 147、93、68 次起音。FFmpeg 7.1.5 的 EBU R128 测得三个母带为 −17.1、−14.9、−14.0 LUFS，真峰值均为 −1.5 dBTP。三个最终起音分别在第 1278900、1499400 和 1719900 帧。相同运行环境重渲同一种子得到逐字节一致的 WAV 和 CSV，改变种子会改变波形。[PCM 读回实测](evidence/v1-audio.json) · [FFmpeg 原始摘要](evidence/v1-loudness.txt)
+
+运行以下命令可复查逐个起音、PCM 哈希、静音尾部和异常输入。复核脚本不导入合成器：
+
+```sh
+python -m unittest discover -s tests
+PYTHONPATH=. python tests/spike.py
+for movement in bobbin undertow afterlight; do
+  python cadence.py render "$movement" --out "reference/$movement"
+done
+python tests/audit.py reference/bobbin reference/undertow reference/afterlight
+```
+
+播放实验使用 Chromium 156 的原生媒体元素与 Web Audio。对三份 WAV 与三份 MP3 分别真实播放、暂停、从中点继续、跳到终止拍前并播放至结束，在三个位置读取非零信号。当前机器没有物理音频设备，实验不评估房间听音或人的听觉偏好。如果本机有 Playwright 与 Chromium，可以运行 `python tests/playback.py reference --chromium /path/to/chromium`。渲染已经在 Python 3.12.14、NumPy 2.3.5 下核对；其他数学库版本可能改变末位取整。[六次播放记录](evidence/v1-player.json)
+
+代码、原创曲谱和生成音频均按 [CC0 1.0](LICENSE) 提供。没有外部音源；NumPy、FFmpeg、Chromium 与 Playwright 保留各自许可。

@@ -1,0 +1,228 @@
+{
+  "inputs": {
+    "L": {
+      "filename": "interval-left.adi",
+      "sha256": "9bc21aad1e24ace6caaa3288ab0381393f6776d71fdf65013196c959b70bc75f",
+      "records": 4,
+      "header": ""
+    },
+    "R": {
+      "filename": "interval-right.adi",
+      "sha256": "aad31dcabb7480d00de488e31aec0a74bc4b6d24e33c29ef0143ddd731882150",
+      "records": 4,
+      "header": ""
+    }
+  },
+  "tolerance_seconds": 10,
+  "summary": {
+    "left": 4,
+    "right": 4,
+    "candidates": 4,
+    "ambiguous_candidates": 0,
+    "merged_pairs": 3,
+    "invalid_keys": 0,
+    "output": 5,
+    "held_interval_candidates": 1
+  },
+  "invalid_keys": {},
+  "candidates": [
+    {
+      "left": "L1",
+      "right": "R1",
+      "interval_review": "Select a whole interval from one log; start and end evidence differ.",
+      "interval_source": null,
+      "time_windows": {
+        "L1": {
+          "start_utc": "2026-12-01T10:00:10Z",
+          "end_utc": null,
+          "duration_seconds": null,
+          "end_basis": "end unknown"
+        },
+        "R1": {
+          "start_utc": "2026-12-01T10:00:00Z",
+          "end_utc": "2026-12-01T10:00:05Z",
+          "duration_seconds": 5,
+          "end_basis": "inferred same UTC day"
+        }
+      },
+      "delta_seconds_right_minus_left": -10,
+      "isolated": true,
+      "left_start": [
+        "20261201",
+        "100010"
+      ],
+      "right_start": [
+        "20261201",
+        "100000"
+      ],
+      "call": "K1AA",
+      "band": "20M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {
+        "TIME_ON": {
+          "left": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "100010"
+          },
+          "right": {
+            "name": "TIME_ON",
+            "type": "",
+            "value": "100000"
+          }
+        }
+      },
+      "action": "hold",
+      "take_right": []
+    },
+    {
+      "left": "L2",
+      "right": "R2",
+      "interval_source": "right",
+      "time_windows": {
+        "L2": {
+          "start_utc": "2026-12-01T23:59:58Z",
+          "end_utc": null,
+          "duration_seconds": null,
+          "end_basis": "end unknown"
+        },
+        "R2": {
+          "start_utc": "2026-12-01T23:59:58Z",
+          "end_utc": "2026-12-02T00:00:03Z",
+          "duration_seconds": 5,
+          "end_basis": "inferred next UTC day"
+        }
+      },
+      "delta_seconds_right_minus_left": 0,
+      "isolated": true,
+      "left_start": [
+        "20261201",
+        "235958"
+      ],
+      "right_start": [
+        "20261201",
+        "235958"
+      ],
+      "call": "K2BB",
+      "band": "20M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {},
+      "action": "merge",
+      "take_right": []
+    },
+    {
+      "left": "L3",
+      "right": "R3",
+      "interval_source": "right",
+      "time_windows": {
+        "L3": {
+          "start_utc": "2026-12-15T23:59:59Z",
+          "end_utc": null,
+          "duration_seconds": null,
+          "end_basis": "end unknown"
+        },
+        "R3": {
+          "start_utc": "2026-12-15T23:59:59Z",
+          "end_utc": "2026-12-16T00:00:09Z",
+          "duration_seconds": 10,
+          "end_basis": "explicit end date"
+        }
+      },
+      "delta_seconds_right_minus_left": 0,
+      "isolated": true,
+      "left_start": [
+        "20261215",
+        "235959"
+      ],
+      "right_start": [
+        "20261215",
+        "235959"
+      ],
+      "call": "K3CC",
+      "band": "20M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {},
+      "action": "merge",
+      "take_right": []
+    },
+    {
+      "left": "L4",
+      "right": "R4",
+      "interval_source": "right",
+      "time_windows": {
+        "L4": {
+          "start_utc": "2026-12-19T16:30:00Z",
+          "end_utc": null,
+          "duration_seconds": null,
+          "end_basis": "end unknown"
+        },
+        "R4": {
+          "start_utc": "2026-12-19T16:30:00Z",
+          "end_utc": "2026-12-19T16:30:00Z",
+          "duration_seconds": 0,
+          "end_basis": "inferred same UTC day"
+        }
+      },
+      "delta_seconds_right_minus_left": 0,
+      "isolated": true,
+      "left_start": [
+        "20261219",
+        "1630"
+      ],
+      "right_start": [
+        "20261219",
+        "1630"
+      ],
+      "call": "K4DD",
+      "band": "20M",
+      "mode": "CW",
+      "submode": "",
+      "conflicts": {},
+      "action": "merge",
+      "take_right": []
+    }
+  ],
+  "outputs": [
+    {
+      "output": 1,
+      "sources": [
+        "L1"
+      ],
+      "reason": "held"
+    },
+    {
+      "output": 2,
+      "sources": [
+        "L2",
+        "R2"
+      ],
+      "reason": "isolated-pair"
+    },
+    {
+      "output": 3,
+      "sources": [
+        "L3",
+        "R3"
+      ],
+      "reason": "isolated-pair"
+    },
+    {
+      "output": 4,
+      "sources": [
+        "L4",
+        "R4"
+      ],
+      "reason": "isolated-pair"
+    },
+    {
+      "output": 5,
+      "sources": [
+        "R1"
+      ],
+      "reason": "held"
+    }
+  ]
+}

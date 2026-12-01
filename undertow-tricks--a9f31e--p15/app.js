@@ -94,14 +94,35 @@ function replayFrame(){
   const r=f.history;
   $("traces").innerHTML=r.length?'<table><thead><tr><th>墩</th><th>领出</th><th>跟牌</th><th>收墩</th></tr></thead><tbody>'+r.map((t,i)=>'<tr><td>'+String(i+1).padStart(2,"0")+'</td><td>'+players[t.leader]+' '+R.name(t.cards[0])+'</td><td>'+R.name(t.cards[1])+'</td><td>'+players[t.winner]+'</td></tr>').join("")+'</tbody></table>':'<p>第一墩尚未收齐。</p>';
 }
-function openReport(){
-  replayLog=R.record(s);cursor=replayLog.actions.length;
-  dialog("战报与重放",'<h3 id="replayseed"></h3><div id="replaybar"><button class="action" id="start">回到开局</button><button class="action" id="prev">上一步</button><span id="framecount"></span><button class="action" id="forward">下一步</button></div><div id="replayframe" aria-live="polite"></div><div class="replay-moves" id="traces"></div><label for="log">牌谱 · 可复制或粘贴</label><textarea id="log" spellcheck="false"></textarea><button class="action" id="load">校验并重放</button><p id="error" class="notice" role="alert"></p>');
+function openReport(log=R.record(s),at=log.actions.length){
+  replayLog=log;cursor=at;
+  dialog("战报与重放",'<h3 id="replayseed"></h3><div id="replaybar"><button class="action" id="start">回到开局</button><button class="action" id="prev">上一步</button><span id="framecount"></span><button class="action" id="forward">下一步</button></div><div id="replayframe" aria-live="polite"></div><button class="action" id="replaymemo">查看此步记牌簿</button><div class="replay-moves" id="traces"></div><label for="log">牌谱 · 可复制或粘贴</label><textarea id="log" spellcheck="false"></textarea><button class="action" id="load">校验并重放</button><p id="error" class="notice" role="alert"></p>');
+  $("replaymemo").onclick=()=>showNotebook(R.replay(replayLog,cursor),true);
   $("log").value=JSON.stringify(replayLog);$("replayseed").textContent=replayLog.seed;
   $("prev").onclick=()=>{cursor--;replayFrame();};$("forward").onclick=()=>{cursor++;replayFrame();};
   $("start").onclick=()=>{cursor=0;replayFrame();};
   $("load").onclick=()=>{try{const imported=JSON.parse($("log").value);R.replay(imported);replayLog=imported;cursor=0;$("replayseed").textContent=imported.seed;$("error").textContent="牌谱有效，已回到开局。";replayFrame();}catch(err){$("error").textContent="无法重放："+err.message;}};
   replayFrame();
 }
-$("report").onclick=openReport;
+const memoryNames={mine:["我","我的手牌"],played:["出","已出牌"],table:["桌","当前领牌"],stock:["储","下潮储备"],opponent:["对","确定对手持有"],possible:["?","可能在对手手中"]};
+function showNotebook(frame,fromReplay){
+  const memo=pilot.notebook(R.observe(frame,0));
+  const line=memo.count===0?"领航员本潮手牌已出尽。":memo.possible
+    ?"领航员手里有 "+memo.count+" 张，可能是标记「?」的 "+memo.possible+" 张中的任意组合。"
+    :"公开牌史和你的手牌已能确定领航员的 "+memo.count+" 张手牌。";
+  const rows=R.suits.map((label,i)=>{
+    const cells=memo.cards.slice(i*8,i*8+8).map((kind,idx)=>{
+      const [symbol,description]=memoryNames[kind];
+      return '<span class="memo-cell mem-'+kind+'" data-kind="'+kind+'" aria-label="'+label+(idx+1)+'，'+description+'"><b>'+(idx+1)+'</b><small>'+symbol+'</small></span>';
+    }).join("");
+    return '<div class="memo-row"><b>'+label+'</b>'+cells+'</div>';
+  }).join("");
+  const used=new Set(memo.cards);
+  const legend=Object.entries(memoryNames).filter(([kind])=>used.has(kind)).map(([kind,[symbol,label]])=>'<span><b class="mem-'+kind+'">'+symbol+'</b> '+label+'</span>').join("");
+  const voids=memo.voids.map(([st,n])=>"第 "+n+" 墩未跟「"+R.suits[st]+"」").join("、");
+  dialog("记牌簿",'<h3>'+title(frame.tide)+' · 对方持牌推断</h3><p id="memo-summary">'+line+'</p><div class="memo-grid">'+rows+'</div><div class="memo-legend">'+legend+'</div><p id="memo-evidence">'+(voids?"本潮缺门证据："+voids+'。':"本潮尚未观察到领航员缺门。")+'</p><button id="memo-back" class="primary">'+(fromReplay?"返回这一步":"返回牌桌")+'</button>');
+  $("memo-back").onclick=()=>{if(fromReplay)openReport(replayLog,cursor);else $("dialog").close();};
+}
+$("memory").onclick=()=>showNotebook(s,false);
+$("report").onclick=()=>openReport();
 auto();render();

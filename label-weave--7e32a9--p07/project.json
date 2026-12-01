@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-7e32a9",
+  "project_id": "20261202-7e32a9-P07",
+  "slot": "P07",
+  "name": "Label Weave · 标签织层",
+  "category": "D",
+  "path": "label-weave--7e32a9--p07",
+  "purpose": "复核 Audacity 标签并移交给 Praat",
+  "core_mechanism": "把重叠区间和同时间点标签分配到可编辑的独立层并保留源行标识",
+  "keywords": [
+    "Audacity",
+    "Praat",
+    "TextGrid",
+    "annotations"
+  ],
+  "status": "已完成",
+  "version": "0.3.0",
+  "entrypoint": "index.html",
+  "run": "python3 -m http.server 8765 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "references": [
+    "https://manual.audacityteam.org/man/importing_and_exporting_labels.html",
+    "https://www.fon.hum.uva.nl/praat/manual/TextGrid_file_formats.html",
+    "https://www.sonicvisualiser.org/doc/reference/4.5.2/en/"
+  ],
+  "evidence": [
+    "evidence/v0-green.txt",
+    "evidence/browser.txt",
+    "evidence/praat.txt",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/edited.png",
+    "evidence/example.TextGrid",
+    "evidence/example-audit.csv",
+    "evidence/v2-red.txt",
+    "evidence/v3-red.txt",
+    "evidence/focused.png",
+    "evidence/review.md"
+  ],
+  "review": "evidence/review.md",
+  "verified_revision": "f543dbd"
+}

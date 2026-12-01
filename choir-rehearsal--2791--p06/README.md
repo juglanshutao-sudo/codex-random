@@ -60,3 +60,5 @@ python3 choir.py export examples/rehearsal.musicxml practice-b --bars 3-3 --lane
 三份指定版本覆盖弱起、跨谱表和弦及钢琴多声部。离线核查器读取源 XML，按预先核对的拍号和小节长度，逐条计算各谱表、声部的起音、关音；再与导出文件的独立 SMF 回读比较，同时核对全部小节的起点、秒数、速度和各轨曲终。2026-12-01 的运行覆盖 55 小节、18 轨。[逐谱结果](evidence/v3-finale.txt) · [JDK 时长复核](evidence/v2-java.txt)
 
 三个外部文件的 rights 字段均为 Copyright © 2002 MakeMusic, Inc.。仓内样谱与演示 MIDI 为本项目原创；外部实谱与其 MIDI 均仅在临时目录用于验证。要重跑实谱核查，从原站下载下列未压缩的 MusicXML 到同一目录，保留原文件名，再执行 `python3 -B research/check_finale.py 该目录`。核查器首先校对 SHA-256。[Brahms](https://wpmedia.musicxml.com/wp-content/uploads/2021/06/BrahWiMeSample.musicxml) · [Schumann](https://wpmedia.musicxml.com/wp-content/uploads/2021/06/Dichterliebe01.musicxml) · [Fauré](https://wpmedia.musicxml.com/wp-content/uploads/2021/06/FaurReveSample.musicxml) · [出版方示例说明](https://www.musicxml.com/music-in-musicxml/example-set/)
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

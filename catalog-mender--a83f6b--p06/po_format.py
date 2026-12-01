@@ -1,4 +1,6 @@
 """Reader/writer for single-domain UTF-8 gettext PO text catalogs."""
+from dataclasses import replace
+import json
 import re
 from pathlib import Path
 
@@ -38,6 +40,44 @@ def quote(text):
     return '"' + ''.join(ENCODE.get(char, char) for char in text) + '"'
 
 
+ARCHIVE_MARKER = "# Catalog Mender archived msgctxt v1: "
+ARCHIVE_CONTEXT = "catalog-mender.archive/v1/"
+
+
+def restore_archive_context(entry):
+    if (entry.obsolete and entry.context and entry.context.startswith(ARCHIVE_CONTEXT)
+            and entry.comments and entry.comments[0].startswith(ARCHIVE_MARKER)):
+        try:
+            original = json.loads(entry.comments[0][len(ARCHIVE_MARKER):])
+        except ValueError as exc:
+            raise CatalogError("invalid Catalog Mender archived context") from exc
+        if original is not None and not isinstance(original, str):
+            raise CatalogError("archived context must be a string or null")
+        return replace(entry, context=original, comments=entry.comments[1:])
+    return entry
+
+
+def disk_entries(entries):
+    # GNU msgfmt checks obsolete entries for duplicate context/singular IDs too.
+    # Reserve even future, unmodified archive identities before issuing aliases.
+    reserved = {(e.context, e.msgid) for e in entries}
+    used = {(e.context, e.msgid) for e in entries if not e.obsolete}
+    sequence = 0
+    for entry in entries:
+        key = entry.context, entry.msgid
+        if entry.obsolete and key in used:
+            while True:
+                sequence += 1
+                alias = ARCHIVE_CONTEXT + str(sequence)
+                if (alias, entry.msgid) not in reserved:
+                    break
+            context_note = ARCHIVE_MARKER + json.dumps(entry.context, ensure_ascii=False)
+            yield replace(entry, context=alias, comments=[context_note, *entry.comments])
+        else:
+            yield entry
+        used.add(key)
+
+
 def read_entries(path):
     entries = []
     seen = set()
@@ -69,7 +109,7 @@ def read_entries(path):
             if identity in seen:
                 raise CatalogError(f"duplicate active key {identity!r} at line {start}")
             seen.add(identity)
-        entries.append(entry)
+        entries.append(restore_archive_context(entry))
         fields, comments, flags, previous_field, obsolete, start = {}, [], [], None, None, 0
 
     try:
@@ -130,12 +170,17 @@ def read_entries(path):
 
 def serialize(entries):
     blocks = []
-    for entry in entries:
+    for entry in disk_entries(entries):
         prefix = "#~ " if entry.obsolete else ""
-        lines = [("#~|" + c[2:] if entry.obsolete and c.startswith("#|") else c)
-                 for c in entry.comments]
+        lines = [c for c in entry.comments if not c.startswith(("#.", "#:", "#|"))]
+        lines.extend(c for c in entry.comments if c.startswith("#."))
+        lines.extend(c for c in entry.comments if c.startswith("#:"))
         if entry.flags:
             lines.append("#, " + ", ".join(entry.flags))
+        for comment in entry.comments:
+            if comment.startswith("#|"):
+                lines.append("#~|" + comment[2:] if entry.obsolete else comment)
+
         def write(name, value):
             if '\n' not in value:
                 lines.append(prefix + name + " " + quote(value))

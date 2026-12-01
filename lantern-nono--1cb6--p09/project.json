@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P09",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "project_path": "lantern-nono--1cb6--p09",
+  "category": "B",
+  "claim_sequence": 185,
+  "purpose": "逻辑填格玩家",
+  "main_user_action": "依据双色游程线索推演图样",
+  "inputs_outputs": "双色线索、落笔→逻辑关卡、图样与进度",
+  "distinct_from_related_projects": [
+    "同期多格形精确覆盖放置字块；本题按行列游程传播，玩家给单格上色和留白"
+  ],
+  "core_mechanism": "双色相邻异色无需留白，同色须分隔，行列可行串传播与证据提示，通关解锁灯画",
+  "outcome": "四关原创双色数织；可从行列的完整可行排列核对提示，通关后重开灯册。",
+  "demo": "game.zip",
+  "run": "python -m http.server 3000",
+  "exploration": false,
+  "demand_counted": false,
+  "title": "双墨灯谜",
+  "name": "双墨灯谜",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "d4d0fe9803b316a6d9241baf98c602b7f7e9f6af",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p11"
+  ],
+  "references": [
+    "https://www.conceptispuzzles.com/index.aspx?uri=puzzle/pic-a-pix/rules",
+    "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/pattern.html",
+    "https://www.metmuseum.org/art/collection/search/56689"
+  ],
+  "demand_evidence": [],
+  "technology": "JavaScript、浏览器 DOM 与 CSS",
+  "keywords": [
+    "B",
+    "依据双色游程线索推演图样"
+  ],
+  "evidence": [
+    "game.zip",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

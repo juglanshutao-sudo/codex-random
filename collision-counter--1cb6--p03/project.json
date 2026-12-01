@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261201-1cb6b284-P03",
+  "batch_id": "20261201-1cb6b284",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "project_path": "collision-counter--1cb6--p03",
+  "category": "G",
+  "claim_sequence": 179,
+  "purpose": "数据流算法研究者",
+  "main_user_action": "比较两种频次草图更新策略",
+  "inputs_outputs": "已知频数的有序与打乱键流→逐键误差和分布",
+  "distinct_from_related_projects": [
+    "另一批 HLL 推断不同元素数，本题估计每个键的出现次数"
+  ],
+  "core_mechanism": "在等宽等深同哈希的 Count-Min Sketch 上对照普通加一与仅提升最小值的 conservative update，按频率阶层量化碰撞误差",
+  "outcome": "96 个计数器下低频键平均多报从 16.12 降至 11.74；分别控制组间和组内顺序可复现不同误差。",
+  "exploration": true,
+  "demand_counted": false,
+  "demo": "evidence/collision-errors.png",
+  "run": "python study.py --width 32 --out replay",
+  "research_result": "固定数据族和宽度下两项假设获得支持",
+  "title": "碰撞计数台",
+  "name": "碰撞计数台",
+  "version": "V3",
+  "review": "review/README.md",
+  "verified_code_commit": "e0d80bba6327d454ea147bb792d8a2dd10e9f70b",
+  "status": "已完成研发与独立复验",
+  "verification": "review/verification.txt",
+  "coordination_commit": "959aaae7cf5129a8417af9714c2dc9b082435454",
+  "independent_reviewers": [
+    "/root/p01",
+    "/root/p02",
+    "/root/p04"
+  ],
+  "references": [
+    "https://doi.org/10.1007/978-3-540-24698-5_7",
+    "https://people.eecs.berkeley.edu/~sylvia/papers/varghese-newdirs.pdf",
+    "https://arxiv.org/abs/2203.15496"
+  ],
+  "demand_evidence": [],
+  "technology": "Python 命令行与可复现制品",
+  "keywords": [
+    "G",
+    "比较两种频次草图更新策略"
+  ],
+  "evidence": [
+    "evidence/collision-errors.png",
+    "review/verification.txt",
+    "review/README.md"
+  ]
+}

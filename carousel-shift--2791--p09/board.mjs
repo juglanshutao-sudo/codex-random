@@ -27,7 +27,7 @@ export function draw(level,state,prefix="board"){
       parts.push(`<circle cx="${x}" cy="${y}" r="8" stroke="${slot===g?"#efd461":"#a2b09b"}" stroke-width="2" fill="#283f33"/>`);
     }
     const [x,y]=pos(slot,160);
-    parts.push(text(x,y,station(slot),14,slot===g?"#f8df73":"#d4dcc9"));
+    parts.push(text(x,y,station(slot),18,slot===g?"#f8df73":"#d4dcc9"));
   }
   for(const e of new Set(level.bags.map(b=>b.exit))){
     const [x,y]=pos(e,62);
@@ -41,9 +41,9 @@ export function draw(level,state,prefix="board"){
   for(const [i,p] of state.positions.entries()) {
     if(p<0)continue;
     const [x,y]=pos(p%6,p<6?125:84);
-    parts.push(`<g transform="translate(${x},${y})"><path d="M-6 -10v-4h12v4" fill="none" stroke="#f4a283" stroke-width="3"/><rect x="-15" y="-11" width="30" height="24" rx="3" fill="#f4a283" stroke="#222e24" stroke-width="2"/><path d="M-10 -8V10m20 -18v18" stroke="#a65d42" stroke-width="1.5"/>${text(0,1,letter(i),15,"#243c2e",800)}</g>`);
+    parts.push(`<g transform="translate(${x},${y})"><path d="M-6 -10v-4h12v4" fill="none" stroke="#f4a283" stroke-width="3"/><rect x="-15" y="-11" width="30" height="24" rx="3" fill="#f4a283" stroke="#222e24" stroke-width="2"/><path d="M-10 -8V10m20 -18v18" stroke="#a65d42" stroke-width="1.5"/>${text(0,1,letter(i),19,"#243c2e",800)}</g>`);
   }
-  parts.push(text(57,38,"OUTER",11,"#aabfae"),text(57,51,"CW ↻",10,"#c1cfba"),text(501,322,"INNER",11,"#aabfae"),text(501,335,"CCW ↺",10,"#c1cfba"));
-  parts.push('<path d="M72 58l28 17h34 M487 312l-28-17h-47" fill="none" stroke="#678675" stroke-width="1"/>');
+  parts.push('<g class="leaders">',text(57,38,"OUTER",11,"#aabfae"),text(57,51,"CW ↻",10,"#c1cfba"),text(501,322,"INNER",11,"#aabfae"),text(501,335,"CCW ↺",10,"#c1cfba"));
+  parts.push('<path d="M72 58l28 17h34 M487 312l-28-17h-47" fill="none" stroke="#678675" stroke-width="1"/></g>');
   return parts.join("");
 }

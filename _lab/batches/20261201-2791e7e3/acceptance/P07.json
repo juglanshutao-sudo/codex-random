@@ -1,0 +1,24 @@
+{
+  "slot": "P07",
+  "source_commit": "7edf8d945d87b15210557b19fab706c82d91eef1",
+  "source_tree": "2bf676e50c010dc0a9ee05bfa6f97d005724dc85",
+  "commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "fixbook.py",
+      "fixtures/ambiguity.nmea",
+      "--out",
+      "verified"
+    ]
+  ],
+  "exit_code": 0,
+  "output_sha256": "3b4c55e333224c9bfd9d3fa47615cbc7fa525915eb34bd19abe7df96ea628281"
+}

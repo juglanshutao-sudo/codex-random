@@ -178,7 +178,7 @@ def calculate(f, op, left, right, mode):
             return special(f, f.inf | (f.sign if neg else 0),
                            "infinite-dividend" if ia else "division-by-zero", mode)
         if ib:
-            return finite(f, Fraction(0), neg, mode)
+            return special(f, f.sign if neg else 0, "infinite-divisor", mode)
     value = OPS[op](Fraction(a["value"]), Fraction(b["value"]))
     return finite(f, abs(value), value < 0 if value else neg, mode)
 
@@ -187,6 +187,52 @@ def operand(f, text, mode):
     if text.lower().startswith(("0b", "0x")):
         return {"result": describe(f, parse_bits(f, text)), "source": "bits"}
     return convert(f, text, mode)
+
+
+def trace_operation(f, op, a, b, mode):
+    """Quantize both operands, then distinguish propagated input error from local rounding."""
+    operands = [operand(f, text, mode) for text in (a, b)]
+    for item, text in zip(operands, (a, b)):
+        item["input"] = text
+    left, right = (item["result"] for item in operands)
+    cert = calculate(f, op, left["raw"], right["raw"], mode)
+
+    # An explicit raw word is exact at its decoded value. A decimal retains its
+    # original rational even if quantizing it overflows.
+    original = [item.get("exact", item["result"]["value"]) for item in operands]
+    ideal = None
+    reason = None
+    if any(value in (None, "inf", "-inf", "nan") for value in original):
+        reason = "nonfinite-source"
+    else:
+        x, y = map(Fraction, original)
+        if op == "div" and y == 0:
+            reason = "zero-source-divisor"
+        else:
+            ideal = OPS[op](x, y)
+    if reason is None:
+        if left["kind"] in ("nan", "infinity") or right["kind"] in ("nan", "infinity"):
+            reason = "nonfinite-stored-operand"
+        elif op == "div" and right["kind"] == "zero":
+            reason = "zero-stored-divisor"
+        elif cert["result"]["kind"] in ("nan", "infinity"):
+            reason = "nonfinite-result"
+
+    intermediate = Fraction(cert["exact"]) if cert["exact"] is not None else None
+    final = cert["result"]["value"] if cert["result"]["kind"] not in ("infinity", "nan") else None
+
+    def difference(later, earlier):
+        return None if later is None or earlier is None else str(Fraction(later) - earlier)
+
+    cert.update(operation=op, operands=operands, budget={
+        "status": "partial" if reason else "complete", "reason": reason,
+        "ideal": str(ideal) if ideal is not None else None,
+        "on_stored": cert["exact"], "final": final,
+        "input_delta": difference(intermediate, ideal),
+        "rounding_delta": difference(final, intermediate),
+        "total": difference(final, ideal),
+    })
+    return cert
 
 
 def main():
@@ -213,9 +259,7 @@ def main():
                 if args.action == "encode":
                     cert = convert(f, args.value, mode)
                 else:
-                    operands = [operand(f, t, mode) for t in (args.a, args.b)]
-                    cert = calculate(f, args.op, *(o["result"]["raw"] for o in operands), mode)
-                    cert["operands"] = operands
+                    cert = trace_operation(f, args.op, args.a, args.b, mode)
                 traces.append(cert)
             output = dict(format=f.name, traces=traces)
     except ValueError as exc:
@@ -235,6 +279,12 @@ def main():
             pair = " … ".join(x["value"] for x in c["bracket"]) if c["bracket"] else "—"
             print(f"  {c['mode']:5}  {c['exact'] if c['exact'] is not None else c['reason']} → "
                   f"{c['result']['value']}   [{c['result']['bits']}]   {pair}   Δ={c['error'] or '—'}")
+            if "budget" in c:
+                budget = c["budget"]
+                print(f"         ideal={budget['ideal'] or '—'}   input Δ={budget['input_delta'] or '—'}"
+                      f"   final rounding Δ={budget['rounding_delta'] or '—'}   total Δ={budget['total'] or '—'}")
+                if budget["reason"]:
+                    print("         partial error budget:", budget["reason"])
             if c["grid"]:
                 g = c["grid"]
                 print(f"         |x|/unit = {g['quotient']} + {g['remainder']}/{g['denominator']}; "
