@@ -1,0 +1,60 @@
+{
+  "source_name": "2020_FADGI_CUE_SAMPLE_0003.wav",
+  "source_sha256": "6c22a568e9de54b662fbc31c48745d13745fa3401bcda7c10ce0372516e92a20",
+  "unaltered_sample_result": "bext-ledger: [{\"path\": \"2020_FADGI_CUE_SAMPLE_0003.wav\", \"reason\": \"empty originator reference\"}]",
+  "ffmpeg_pcm_sha256": "52119d6ccbe2a0e2c81a511ee0fafeed738e7f5e1002d97851b7d359f61b29c1",
+  "field_sample_catalog": {
+    "path": "2020_FADGI_CUE_SAMPLE_0003.wav",
+    "originator_reference": "DEMO-ACCESSION-FADGI-0003",
+    "pcm_sha256": "52119d6ccbe2a0e2c81a511ee0fafeed738e7f5e1002d97851b7d359f61b29c1",
+    "pcm_bytes": "14929920",
+    "channels": "2",
+    "sample_rate": "96000",
+    "bits_per_sample": "24",
+    "valid_bits": "24",
+    "channel_mask": "0",
+    "description": "FADGI Cue Sample 0003: Tascam DR-100MKIII",
+    "originator": "TASCAM PCM Recoder DR-100mk3",
+    "origination_date": "2020-06-22",
+    "origination_time": "01:00:37",
+    "time_reference": "346654848",
+    "bext_version": "2",
+    "umid": "",
+    "loudness_raw": "32767,32767,32767,32767,32767",
+    "coding_history": "T=XRI 00d5\nXRI VER=0001\nMAKER=TASCAM\nMODEL=DR-100mk3\nFW VER=1.00\nSOURCE=1:MIC,2:MIC\nLEVEL=1:37.5,2:37.5\nA/D FILTER=1:FIR1,2:FIR1\nLOW CUT=1:OFF,2:OFF\nLEVEL CTRL=1:OFF,2:OFF\nLIMITER=1:OFF,2:OFF\nPAD SW=1:OFF,2:OFF\n"
+  },
+  "observed_media_info": {
+    "SamplingRate": "96000",
+    "Channels": "2",
+    "BitDepth": "24"
+  },
+  "receipt_on_accessioned_copy": {
+    "schema": "bext-ledger/audit-1",
+    "catalog_assets": 1,
+    "readable_files": 1,
+    "read_errors": [],
+    "finding_counts": {
+      "renamed": 1
+    },
+    "assets": [
+      {
+        "reference": "DEMO-ACCESSION-FADGI-0003",
+        "catalog_paths": [
+          "2020_FADGI_CUE_SAMPLE_0003.wav"
+        ],
+        "observed_paths": [
+          "renamed-master.wav"
+        ],
+        "differences": {
+          "path": {
+            "expected": "2020_FADGI_CUE_SAMPLE_0003.wav",
+            "observed": "renamed-master.wav"
+          }
+        },
+        "findings": [
+          "renamed"
+        ]
+      }
+    ]
+  }
+}
