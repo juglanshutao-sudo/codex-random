@@ -101,18 +101,27 @@ def solve_linear(matrix, rhs):
     return [row[-1] for row in rows]
 
 
-def allocation(routes, edges, demand, factor):
-    """Enumerate active route sets. Test global optimality on every route."""
-    n = len(routes)
+def route_cost_terms(routes, edges, factor):
     intercept = [sum(edges[i].base for i in p) for p in routes]
     route_sets = [set(route) for route in routes]
     hessian = [[factor * sum(edges[i].slope for i in p & q) for q in route_sets]
                for p in route_sets]
+    return intercept, hessian
+
+
+def support_matrix(hessian, active):
+    rows = [[hessian[i][j] for j in active] + [-1] for i in active]
+    return rows + [[1] * len(active) + [0]]
+
+
+def allocation(routes, edges, demand, factor):
+    """Enumerate active route sets. Test global optimality on every route."""
+    n = len(routes)
+    intercept, hessian = route_cost_terms(routes, edges, factor)
     for size in range(1, n + 1):
         for active in combinations(range(n), size):
             # Hf + b = lambda*1 on used paths; total route flow equals demand.
-            matrix = [[hessian[i][j] for j in active] + [-1] for i in active]
-            matrix.append([1] * size + [0])
+            matrix = support_matrix(hessian, active)
             result = solve_linear(matrix, [-intercept[i] for i in active] + [demand])
             if result is None or min(result[:-1]) <= 0:
                 continue

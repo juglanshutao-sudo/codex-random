@@ -28,6 +28,10 @@ def draw(study_path, target):
     def values(kind, field):
         return np.array([float(r[field]) for r in rows if r["history"] == kind])
 
+    for field in ("observed", "gust"):
+        if not np.array_equal(values("upper", field), values("lower", field)):
+            raise ValueError("twins must have the same observed crop and crop-only estimate")
+
     t = values("upper", "index")
     hi, lo = values("upper","reference"), values("lower","reference")
     fig, (ax, bx) = plt.subplots(2, 1, figsize=(8.2, 5.8), sharex=True, layout="constrained",

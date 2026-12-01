@@ -22,6 +22,20 @@ class EdgeTests(unittest.TestCase):
                     draw(root, root/"figure.png")
                 self.assertFalse((root/"figure.png").exists())
 
+    def test_figure_refuses_inconsistent_twin_observations(self):
+        from draw_demo import draw
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with gzip.open(root/"samples.csv.gz", "wt") as f:
+                f.write("length,order,phase,cutoff,history,index,reference,observed,gust\n")
+                for kind in ("upper", "lower"):
+                    for i in range(32):
+                        observed = 123.456 if kind == "lower" and i == 31 else i
+                        f.write(f"32,4,0,.06,{kind},{i},{i},{observed},{i}\n")
+            with self.assertRaisesRegex(ValueError, "same observed"):
+                draw(root, root/"figure.png")
+            self.assertFalse((root/"figure.png").exists())
+
     def test_indistinguishable_histories(self):
         exp = Experiment(Case(35, 0.6, 4, 0.06))
         for kind in HISTORIES:

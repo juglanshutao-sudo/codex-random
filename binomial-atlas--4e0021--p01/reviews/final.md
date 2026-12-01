@@ -1,0 +1,9 @@
+# V3 independent disposition
+
+/root/marc · 2026-12-01 · revision 06dfefa3f35bb5dfc8be6d2878b5f40f81403b02, binomial-atlas--4e0021--p01 subtree f5bcb2a9267ffc102037754dc8262b68a4106a4e. Fresh git subtree archive extracted into /tmp/marc-p01-06df. Same pinned Linux/Python scientific environment as the replication review.
+
+I ran `OPENBLAS_NUM_THREADS=1 python phase_study.py > fresh-phase.csv`, `cmp fresh-phase.csv evidence/grid-phase.csv` and `python -m unittest -v`. The CSV matched and all nine tests passed. My separate `python independent_phase.py` script imported no project code. It enumerated rational grid sites plus both domain endpoints, determined grid and open-cell accepted counts using Wilson's score inequality, computed open-cell boundary masses from binomial CDF differences and compared all 112 sample counts, grid minima, continuous infima and gaps. Maximum absolute numerical disagreement was 6.67e-16.
+
+Of 56 fine-grid configurations, four exceeded .0025. Their (n, fraction-of-a-step shift, optimism) were (16, 0, .002734685509), (20, 3/8, .002774392200), (20, 1/2, .003236509414) and (20, 5/8, .002774392200). The half-shift n=20 case had the largest excess. The original registered panel and its decisions remain distinguishable from this post-registration sensitivity extension.
+
+Reran `python atlas.py point --method clopper-pearson --n 1 --confidence .95 --p .025` and the corresponding `audit --domain .025 .026`. Both reported coverage/infimum 1, with both counts accepted at .025. The earlier independent retest also checked both endpoints and their neighboring floats. The original point/custom-domain defect remains closed. No substantive issue is outstanding within my replication and counterexample review scope. General floating-point endpoint limitations and transfer to other panels remain as documented.
