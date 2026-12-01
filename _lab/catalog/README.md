@@ -2,7 +2,7 @@
 
 按类别浏览，或在本页搜索机制、用途和名称。历史条目从各自 README 提取，保留原作的运行与展示入口。源码和证据以对应项目目录为准。
 
-## 视觉与交互作品（25）
+## 视觉与交互作品（26）
 
 - [退格以后](../../after-backspace--52f415bb--p14/) · 已登记。击键和回车合成声演化为取自首段的再录声部
 - [潮块 · Block Tide](../../block-tide--f032a235--p10/) · 独立审查中。交替偏移分块上的可逆置换，支持前进、逆转、种子和印版导出 [体验](../../block-tide--f032a235--p10/README.md) [审查](../../block-tide--f032a235--p10/reviews/README.md)
@@ -19,6 +19,7 @@
 - [newton-portraits](../../newton-portraits--8e47ad13--p14/) · 已登记，待开发。为原创多项式画根盆，按轨道绕行方向着色，以连续根置换编排三幅画
 - [窗后城](../../night-facades--8fd9--p11/) · registered。种子形态语法划分建筑立面，逐户规则控制跨时段灯窗
 - [铅笔四重奏](../../projects/graphite-quartet--a77c75db--p16/) · 已登记。用原创矢量笔画的速度、转向、压力与纸面纹理驱动摩擦声合成，按四声部章节从独奏发展到齐奏
+- [Meniscus Alphabet](../../projects/meniscus-alphabet--88bb--p10/) · 研发及独立复验通过。给每个词柱按 Jurin 高度求独立液位，再用弯月面路径裁出直体和斜体两层诗行 [体验](../../projects/meniscus-alphabet--88bb--p10/evidence/reading-strip.png) [审查](../../projects/meniscus-alphabet--88bb--p10/notes/review.md)
 - [镜句小谱](../../projects/mirror-verse--3eeb--p10/) · 研发验收通过。编译回文词素/行序的镜面对读，以对应索引揭示双叙事 [体验](../../projects/mirror-verse--3eeb--p10/index.html) [审查](../../projects/mirror-verse--3eeb--p10/reviews/)
 - [摆写信笺](../../projects/pendulum-letters--a77c75db--p11/) · 已登记。两组独立的阻尼摆驱动正交笔位，可将分段抬笔与触纸编成图形乐句，选择相位叠印成组信笺
 - [苇管图谱](../../projects/reed-organ--3eeb--p11/) · 独立评审中。声部管列与有限风箱压力互相调制，确定性离线渲染
@@ -30,7 +31,7 @@
 - [Type Tide](../../type-tide--a93e6c--p15/) · 独立评审中。字形遮罩、排版运动与逐镜连续时间合成 [体验](../../type-tide--a93e6c--p15/film/salt-in-the-teeth.mp4)
 - [Vein Garden](../../vein-garden--a93e6c--p10/) · 独立评审中。局部竞争的空间殖民分枝，记录生长结构 [体验](../../vein-garden--a93e6c--p10/index.html) [审查](../../vein-garden--a93e6c--p10/docs/reviews/independent-v1.md)
 
-## 完整游戏（39）
+## 完整游戏（40）
 
 - [Button Escrow · 纽扣寄售桌](../../button-escrow--fen--p10/) · 研发及独立复验通过。共享报价池、过牌累积、不同可兑现颜色和对手有限储备 [体验](../../button-escrow--fen--p10/index.html) [审查](../../button-escrow--fen--p10/../_lab/batches/20261201-fen-781d/reviews/P10-final.md)
 - [Cantilever Club](../../cantilever-club--f33702--p11/) · in_review。逐接触面对上方整叠算力矩与支承区间，三关种子货架、双向配重及逐手重演 [体验](../../cantilever-club--f33702--p11/index.html)
@@ -56,6 +57,7 @@
 - [pebble-vault](../../pebble-vault--8e47ad13--p09/) · 已登记，待开发。仅当前驱齐备可放石，释放重算以在石数约束内到达目标，搜索最优操作
 - [Pip Parlor · 骰社](../../pip-parlor--e9485e--p09/) · 研发与独立评审通过。按种子产生骰序，选择三列之一，自列平方倍分、对位同值清除、满盘结算；电脑枚举六种回击点数，棋谱按步重放。 [体验](../../pip-parlor--e9485e--p09/evidence/ui/desktop-opening.png) [审查](../../pip-parlor--e9485e--p09/docs/reviews/)
 - [冰壶末局](../../projects/button-ice--a77c75db--p09/) · 在研。瞄准并配置投掷力，推进等步长圆体碰撞与摩擦，按离中心最近的同色壶逐局计分 [体验](../../projects/button-ice--a77c75db--p09/index.html)
+- [Counterseal · 轮印作坊](../../projects/counterseal--88bb--p09/) · 研发及独立复验通过。可变环排列与未完工订单构成状态图，玩家选择落印顺序，通配订单产生重叠机会，BFS给出全局最优回放 [体验](../../projects/counterseal--88bb--p09/evidence/v3-desktop.png) [审查](../../projects/counterseal--88bb--p09/docs/review.md)
 - [Domino Scorebook](../../projects/domino-scorebook--3b56c536--p09/) · review_pending。Three finite solitaire chapters with complete enumeration, point and sacrifice previews, and validated move-by-move replay.
 - [灯渡](../../projects/lantern-ferry--3eeb--p14/) · 界面盲评中。两岸光源持续时间、渡船载重与等待动作耦合，可求最短安全路径
 - [最后三墩](../../projects/last-trick--a77c75db--p10/) · 已登记。合法跟牌、将吃与双明手 minimax，以成约墩数检验选择

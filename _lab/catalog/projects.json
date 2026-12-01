@@ -3110,6 +3110,21 @@
     "path": "projects/clock-sieve--3eeb--p03"
   },
   {
+    "title": "Counterseal · 轮印作坊",
+    "summary": "可变环排列与未完工订单构成状态图，玩家选择落印顺序，通配订单产生重叠机会，BFS给出全局最优回放",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "projects/counterseal--88bb--p09/project.json",
+    "source_sha256": "f49f8662f6d739ca278fe9c93a134e7a7a815c5fefe7c7921c3a024b16ffbe85",
+    "project_id": "20261201-88bbedb1-P09",
+    "version": "V3；五个运行文件的 SHA-256 在 evidence/v3.sha256",
+    "review": "docs/review.md",
+    "demo": "evidence/v3-desktop.png",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/counterseal--88bb--p09"
+  },
+  {
     "title": "字幕时码校样",
     "summary": "识别 cue 与非 cue 块，只改可恢复的时间标记，审阅差异并验证幂等",
     "category": "C",
@@ -3323,6 +3338,21 @@
     "run": "README.md",
     "batch_id": "20261201-88bbedb1",
     "path": "projects/median-furnace--88bb--p03"
+  },
+  {
+    "title": "Meniscus Alphabet",
+    "summary": "给每个词柱按 Jurin 高度求独立液位，再用弯月面路径裁出直体和斜体两层诗行",
+    "category": "A",
+    "status": "研发及独立复验通过",
+    "source": "projects/meniscus-alphabet--88bb--p10/project.json",
+    "source_sha256": "a2a07bee91c407256f1116262edbb548ee0043083221522fe030fae8b0f19315",
+    "project_id": "20261201-88bbedb1-P10",
+    "version": "V3",
+    "review": "notes/review.md",
+    "demo": "evidence/reading-strip.png",
+    "run": "README.md",
+    "batch_id": "20261201-88bbedb1",
+    "path": "projects/meniscus-alphabet--88bb--p10"
   },
   {
     "title": "Minor Planet Desk",
