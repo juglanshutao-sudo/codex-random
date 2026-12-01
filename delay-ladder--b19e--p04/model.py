@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from math import log
 
 import numpy as np
-from scipy.linalg import eigh_tridiagonal
+from scipy.linalg import eigh_tridiagonal, expm
 from scipy.optimize import brentq
 
 
@@ -24,9 +24,21 @@ class Response:
     rates: np.ndarray      # dimensionless decay rates, for time / E
     weights: np.ndarray    # coefficients of the terminal voltage deficit
 
+    phase_generator: np.ndarray | None = None
+
     def volts(self, time_over_elmore):
         if time_over_elmore == 0:
             return 0.0
+        if self.phase_generator is not None:
+            # The terminal transfer has constant numerator. Its inverse Laplace
+            # transform is a cascade of first-order lags, one per pole. The
+            # absorbing state of this chain gives the CDF directly.
+            if self.rates[-1] * time_over_elmore * np.finfo(float).eps > 1e-8:
+                raise ValueError("phase evolution exceeds floating-point precision at this component contrast")
+            value = expm(self.phase_generator * time_over_elmore)[-1, 0]
+            if not np.isfinite(value) or not -1e-9 <= value <= 1 + 1e-9:
+                raise ValueError("phase calculation lost voltage precision")
+            return float(value)
         return float(1.0 - self.weights @ np.exp(-self.rates * time_over_elmore))
 
     def crossing_ns(self, fraction):
@@ -75,6 +87,12 @@ def response(resistance_ohm, capacitance_pf):
         if not (rates > 0).all() or abs(np.sum(1 / rates) - 1) > 1e-7:
             raise ValueError("pole resolution lost at this component contrast")
         weights = eigenvectors[-1] * (eigenvectors.T @ root_c) / root_c[-1]
-        if not np.isfinite(weights).all() or abs(weights.sum() - 1) > 1e-7:
-            raise ValueError("terminal modal weights lost precision at this component contrast")
-    return Response(elmore, rates, weights)
+        # A signed sum close to one can conceal huge opposing modal terms.
+        # The dot-product roundoff scale is n*eps*||weights||_1. The basis
+        # projection can also amplify errors with sqrt(sum(C)/C_terminal).
+        eps = np.finfo(float).eps
+        conditioning = max(np.abs(weights).sum(), np.linalg.norm(root_c / root_c[-1]))
+        phase_generator = None
+        if not np.isfinite(weights).all() or len(c)*eps*conditioning > 1e-10 or abs(weights.sum()-1) > 1e-10:
+            phase_generator = np.diag(np.r_[-rates, 0.0]) + np.diag(rates, k=-1)
+    return Response(elmore, rates, weights, phase_generator)

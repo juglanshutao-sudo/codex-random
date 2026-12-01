@@ -31,9 +31,15 @@ def main():
             print(json.dumps(report, indent=2))
             return 0 if all(report["checks"].values()) else 1
         model = response(args.r_ohm, args.c_pf)
+        signals = model.measures()
+        signals["evaluation"] = "phase_chain" if model.phase_generator is not None else "modal"
         if args.trace:
-            write_csv(args.trace, traces(model, "custom"))
-        print(json.dumps(model.measures(), indent=2, allow_nan=False))
+            samples = traces(model, "custom")
+            volts = [row["output_V"] for row in samples]
+            if min(volts) < -1e-9 or max(volts) > 1 + 1e-9 or any(b < a - 1e-9 for a, b in zip(volts, volts[1:])):
+                raise ValueError("waveform failed passive range or monotonicity checks")
+            write_csv(args.trace, samples)
+        print(json.dumps(signals, indent=2, allow_nan=False))
         return 0
     except (ValueError, OverflowError, FloatingPointError, OSError) as exc:
         parser.exit(2, f"delay-ladder: {exc}\n")

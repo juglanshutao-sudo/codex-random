@@ -1,0 +1,32 @@
+[
+  {
+    "stages": 17,
+    "taper": 169.49821894442,
+    "evaluation": "phase_chain",
+    "minimum_V": 0.0,
+    "maximum_V": 0.9999999999999191,
+    "minimum_step_V": 3.9810526577387024e-20,
+    "max_trace_discrepancy_V": 7.105427357601002e-15,
+    "max_crossing_residual_V": 1.887379141862766e-15
+  },
+  {
+    "stages": 32,
+    "taper": 12,
+    "evaluation": "phase_chain",
+    "minimum_V": 0.0,
+    "maximum_V": 1.0000000000000027,
+    "minimum_step_V": -1.9984014443252818e-15,
+    "max_trace_discrepancy_V": 1.432187701766452e-14,
+    "max_crossing_residual_V": 3.4416913763379853e-15
+  },
+  {
+    "stages": 8,
+    "taper": 4,
+    "evaluation": "modal",
+    "minimum_V": 0.0,
+    "maximum_V": 0.9999266574972447,
+    "minimum_step_V": 1.907859537020329e-09,
+    "max_trace_discrepancy_V": 1.1287254568563833e-14,
+    "max_crossing_residual_V": 3.8441472227646045e-15
+  }
+]
