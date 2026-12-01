@@ -6,7 +6,28 @@
 
 ## 登记与验证进展
 
-远端已接纳 12 个槽位，提交 85ea44a71efcf7d94ab8ed7d95e9bee61cefc72d。已按远端回读逐文件比对。P07、P08、P10、P15 正重新避重。P01–P04 进入开发。此检查点的正式交付为 0/16，探索、需求合格数各为 0。候选档中的暂选或替代行以成功登记事件为准。
+协调分支接纳了全部 16 个槽位：十二项登记见 85ea44a71efcf7d94ab8ed7d95e9bee61cefc72d，随后四项见 369d2f4f36c263fe0c0fad0b79d75b5e7a3204c1。两次均从远端读取并逐文件核对。并发登记前后曾发现重复的 APNG 处置、VCD 驻留、时间差约束和形式概念格等方案，已让位于较早登记的团队，重新选择机制。
+
+P01–P06 进入首波实现。此检查点的合格交付为 0/16，探索和需求合格数各为 0。
+
+| 槽位 | 项目 | 类别 |
+| --- | --- | --- |
+| P01 | spin-window | F |
+| P02 | restart-horizon | F |
+| P03 | crofton-gauge | F |
+| P04 | alarm-runlength | F |
+| P05 | epoch-ribbon | C |
+| P06 | wellhead-compass | C |
+| P07 | catchcan-ledger | C |
+| P08 | strata-witness | C |
+| P09 | carbon-escrow | B |
+| P10 | slit-orchestra | A |
+| P11 | two-mouths-at-closing | A |
+| P12 | candle-invoice | B |
+| P13 | binder-trace | G |
+| P14 | shannon-ledger | G |
+| P15 | lift-pyramid | G |
+| P16 | hemisphere-topology | G |
 
 ## 复原
 

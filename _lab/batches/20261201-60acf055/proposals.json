@@ -163,64 +163,64 @@
       "category": "C"
     },
     {
-      "slug": "class-acreage",
-      "purpose": "土地覆盖制图者汇总两个年份的类别变化及其面积，区分真正的类别转换与任一期缺测。",
-      "action": "提供两张同网格分类栅格，选择经纬度网格或已知等面积米制网格，生成有向类别转移表及各年的面积边际和。",
-      "mechanism": "逐行读取配准分类栅格，按类别对交叉统计；对规则经纬网积分纬度带面积，在同网格上分别累计像元数、实际面积和两期缺测。",
-      "io": "两份 ESRI ASCII grids、坐标说明和可选类别映射 → 转移矩阵、有效面积、缺测分解和保守性检查 CSV/JSON。",
-      "difference": "历史分水岭图志在高程模型上追踪水流，本项目在两个分类栅格上按地表面积核算地类转换。共享登记 c3bb378 未见同类面积矩阵。",
+      "slug": "catchcan-ledger",
+      "purpose": "草坪和苗圃灌溉审计员用实测接水罐确定干区和平均施水速度。",
+      "action": "按分区导入接水罐编号、容积、罐口面积与试灌时间，查看最低四分之一或最低一半样本，比较分区及预设水深所需运行时间。",
+      "mechanism": "把每罐毫升除以受水面积换算毫米，按深度排序后核算干区均值与全区均值之比，再由分钟数计算平均和干区施水率。以同分处理与排除理由保留完整样本贡献。",
+      "io": "分区接水 CSV、罐口面积和运行分钟、可选目标水深 → 逐罐水深/最低组标志、DU、mm/h、运行时间及质量说明。",
+      "difference": "c704164 登记中 c7149f02/P09 的灌溉是集体决策游戏。此处按现场接水体积评估喷头覆盖，逐罐可复算。",
       "challenges": [
-        "北向首行与角点/中心原点的规范化；纬度行面积差异、极区和几何错位不能混为相同像元。",
-        "在两期重叠域做转移，另记仅一期、两期均缺测，确保行列总和可重建。"
+        "零值是未接到水的有效观察；空值、无效面积、倾倒的罐需另计，不能混入最低组。",
+        "非整四倍样本数和边界同值会改变低组成员，应公开截取策略及权重；完全无水时 DU 无定义。"
       ],
-      "uncertainty": "源分类体系或测量口径可能变更，单靠像元码无法判定真实土地变化，因此需要可审查的类别映射及明确有效域。",
-      "validation": "用可手算的微型栅格、等角度不同纬度带和缺测格，核对行列守恒、同类对角和面积公式；与 GRASS 的交叉分类计数及 terra 的逐像元面积比较并注明地球模型。",
-      "conditions": "本地 Python；明确同网格和 CRS，若采用球面面积须声明半径和相对椭球面积的差异。",
-      "value": "实用地理分析，避免把不同纬度的像元计数直接误当面积。",
+      "uncertainty": "单次样本能否代表整区与布点、风和地形有关；可计算收水率和已有目标的运行时间，不能仅此推出植物需水。",
+      "validation": "复算 NMSU Circular 660 的 24 罐示例；对等深、局部零值、边界同值、非四倍数量和全零输入做封闭式手算，核对不同容器口径及单位换算。",
+      "conditions": "本机 Python 与实测或教学 CSV；按普通等面积布点喷灌区使用，不能套用于绕枢轴的径向加权布点。",
+      "value": "真实需求，减少手工分组和面积换算，保留审计员可复核的每一个干区读数。",
       "refs": [
-        "https://pro.arcgis.com/en/pro-app/3.5/help/analysis/image-analyst/categorical-change-detection.htm",
-        "https://grass.osgeo.org/grass-stable/manuals/r.stats.html",
-        "https://rspatial.github.io/terra/reference/cellSize.html"
+        "https://pubs.nmsu.edu/_circulars/CR660/",
+        "https://pubs.nmsu.edu/_h/H510/index.html",
+        "https://content.ces.ncsu.edu/landscape-irrigation-auditing-made-simple"
       ],
       "ref_notes": [
-        "阅读 ArcGIS 分类变化向导，参照跨年月类别和持久类别的配置。",
-        "阅读 GRASS r.stats，参照多栅格类别组合与面积统计。",
-        "阅读 terra 按像元计算面积的说明，参照经纬网格纬度效应及投影坐标的限制。"
+        "NMSU Circular 660 给出 24 罐的具体验算、施水率和两种干区均匀度。",
+        "NMSU H510 现场流程示范用低半组均值除总均值，明确与低四分位区分。",
+        "NC State 介绍分区摆放容器、计时和换算覆盖的实地审计流程。"
       ],
-      "demand": "2026-12-01 查阅 https://pro.arcgis.com/en/pro-app/3.5/help/analysis/image-analyst/categorical-change-detection.htm ，该作业处理不同时期的分类栅格并核对哪些类别转为何种类别。terra 文档说明非等面积格的每格面积并不相等。推断单次生成计数、面积和缺测账目能减少手工换算。",
+      "demand": "2026-12-01 查阅 https://pubs.nmsu.edu/_h/H510/index.html ，指导人员逐罐采集、求总平均和低半平均，所举数字 29.8/42.9 得到约 70%。Circular 660 还讲解低四分位。推断可观察改善是还原每个分组的成员和单位，避免把两种统计混用。",
       "slot": "P07",
-      "project_path": "class-acreage--60acf055--p07",
+      "project_path": "catchcan-ledger--60acf055--p07",
       "owner": "/root/p07",
       "category": "C"
     },
     {
-      "slug": "vcd-dwell",
-      "purpose": "数字逻辑验证工程师从长仿真轨迹查看选定窗口内信号驻留、未知时间及确定翻转。",
-      "action": "给出 VCD、信号路径和时间范围，导出逐位零/一/X/Z 驻留时间与确定翻转计数。",
-      "mechanism": "流式读四态值变化；按上一有效值将相邻时间戳区间与查询窗口求交；以标识符共享别名状态，并区分已知二值翻转和涉及 X/Z 的状态变化。",
-      "io": "VCD 标量/位向量、层级信号选择及半开窗口 → 四态占时、已知翻转、未知转换、可用覆盖和别名表。",
-      "difference": "共享登记 43268cd3/P15 与 a9f31e/P14 模拟电路及门延迟。本项目读取外部仿真器已经产生的 VCD，统计可追溯的四态驻留，不模拟门电路。",
+      "slug": "strata-witness",
+      "purpose": "考古资料员在归档 Harris 地层关系矩阵前检查实地记录中的互斥先后关系和不必要的传递边。",
+      "action": "读取层位编号及带出处的早于、晚于、明确等同记录，定位矛盾并在可靠部分导出简化矩阵和证据链。",
+      "mechanism": "用并查集合并明确等同层位，在有向图上找自环与强连通分量；对无环图计算传递约简，逐条给出替代路径及原记录行。",
+      "io": "关系 CSV 与现场表编号 → 等同组、矛盾闭环、冗余关系的替代证据、DOT 与 JSON。",
+      "difference": "历史 sherd-room 拼接断片；fe49a5ab/P10 生成地质剖面。本项目校核考古人员录入的相对时序与等同信息。c704164 未检出 Harris 矩阵项目。",
       "challenges": [
-        "在窗口前恢复信号状态、处理重复同刻更新与向量缩写，避免凭空制造脉宽。",
-        "按唯一信号标识而非层级别名重复计量，长期轨迹内存占用不随事件数线性增长。"
+        "保留全部原始证据并回溯合并等同层位造成的矛盾；不同现场描述指向同一语义亦需识别。",
+        "只在明确无环的部分生成传递约简，并区分互不相连的层位与已知等同或同一时期。"
       ],
-      "uncertainty": "未初始化以及 $dumpoff 区段的解释会左右占空比，结果必须给出未知/停采及分母语义。",
-      "validation": "对手算方波、含 X/Z 的总线、别名和恰在边界处的事件逐位核对；与朴素离线积分器做随机差分，分别测固定信号数下不同长度的峰值内存。",
-      "conditions": "Python 可流式读取 VCD；演示可使用手写或本地 Verilog 模拟的 VCD。结果是轨迹统计，不估算芯片功耗。",
-      "value": "实用工程工具，让用户核查仿真激励在特定窗口的信号覆盖和活动。",
+      "uncertainty": "先后关系不能独立证成绝对年代，也不能自动判定两个互斥来源哪一个正确。",
+      "validation": "手算菱形、冗余跨层边、两种等同导致的自环、独立层组；验证无环约简前后的可达集合相等及每条争议路径可追回原行。",
+      "conditions": "Python、本地现场关系 CSV，DOT 可留作兼容输出；示例使用虚构发掘区。",
+      "value": "真实需求，提供可交回现场记录者核对的矛盾证据链。",
       "refs": [
-        "https://github.com/parallaxsw/OpenSTA/issues/158",
-        "https://pyvcd.readthedocs.io/en/latest/vcd.reader.html",
-        "https://gtkwave.github.io/gtkwave/"
+        "https://archgoodpractice.com/check-stratigraphic-relationships-correlations/",
+        "https://intarch.ac.uk/journal/issue55/8/full-text.html",
+        "https://harrismatrix.com/"
       ],
       "ref_notes": [
-        "阅读 OpenSTA 实际长轨迹内存反馈，参照在线聚合需求；此 issue 记录历史请求，不代表当前软件仍有此问题。",
-        "阅读 PyVCD 的流式 token 阅读接口，参照向量值和多种变更记录。",
-        "阅读 GTKWave 文档索引和波形查看流程；GUI 可逐事件人工核对，作为查样对照。"
+        "阅读考古实务指南中发掘与后续记录校核流程。",
+        "阅读 Internet Archaeology 关于地层关系、资料结构与之后归档复用的研究。",
+        "阅读 Harris Matrix 作者站的相对时序图定义。"
       ],
-      "demand": "2026-12-01 查阅 https://github.com/parallaxsw/OpenSTA/issues/158 ，用户报告对 6 GB 的缩减轨迹执行读入与功耗报告时峰值约 60 GB，明确提出边读边统计每个引脚转换的需求；数字属该用户的特定历史案例。推断独立的窗口四态审计能在设计评审前核对激励。",
+      "demand": "2026-12-01 查阅 https://archgoodpractice.com/check-stratigraphic-relationships-correlations/ ，其明确提出从原始记录和现场初稿复核地层关系、构建矩阵。推断有原记录行号的最短冲突证据有助于编辑复核。",
       "slot": "P08",
-      "project_path": "vcd-dwell--60acf055--p08",
+      "project_path": "strata-witness--60acf055--p08",
       "owner": "/root/p08",
       "category": "C"
     },
@@ -250,27 +250,27 @@
       "category": "B"
     },
     {
-      "slug": "after-the-avalanche",
-      "purpose": "《崩落以后的四种颜色》让观众在同一整数沙堆上刻出排水孔、撒入几次沙，再将最终静态地貌与累计崩落量做成一对版画。",
-      "action": "选择原作地形或移动漏口，加入定量颗粒，稳定后对照四级余粒与累计顶落印版。",
-      "mechanism": "带吸收边界及内置汇点的方格阿贝尔沙堆，整数批量顶落与每点计数，按局部守恒验证终态；余粒图及对数顶落图分别映射颜色。",
-      "io": "有限格、排水孔和每处投料 → 成对 PNG 印版、原配方、逐格顶落次数与总流失量",
-      "difference": "与 Gray–Scott 的连续时间双场分叉不同，本作研究一个离散的顺序无关终态，并让排水孔成为画面中的版印留白。",
+      "slug": "slit-orchestra",
+      "purpose": "《缝光乐团》是一首三乐章手绘光学声轨作品：售票窗的齿轮、夜场的长廊、末班散场。观众可以用眼辨认产生一段声音的墨迹。",
+      "action": "听完整作品，查看每个乐章的声轨图；在一段可编辑的实际图轨上抹去、加宽或替换图形，再通过读片器听出变化。",
+      "mechanism": "以时轴方向的像素行和横向黑白/灰度面积表示曝光，读片器直接打开成品图像，积分每行透光量，再以有限狭缝宽度进行纵向平均，去直流并输出 PCM。谱中梳齿、收束波带、锯口和留白以变长、叠合、疏密和回返构成三幕。",
+      "io": "带原创几何笔画和时间刻度的三幕图谱，或经用户编辑的声轨光栅 → 可听 WAV，实际参与解码的无损 PNG/PGM 条带，独立查看用的分镜印张与段落时码",
+      "difference": "剪纸打孔乐器把离散孔位映到音高，波表台插值周期音色，本作连续积分同一幅图像的透光面积，几何重复本身构成声波，可从仅有的光栅文件重新听到整部作品。",
       "challenges": [
-        "正确处理落在漏口上的初始投料与外缘流失。",
-        "让稀疏和密集顶落都有可辨识的版面层次，同时保持整数守恒可验。"
+        "限制画带尺寸和有效带宽，同时保留可查看的局部像素与准确的时轴标尺；明确接片的重叠或无缝顺序。",
+        "狭缝由窄变宽应使细纹对应的高频衰减；曝光增减引入的直流漂移、拼接突变、幅度量化需可听可测。"
       ],
-      "uncertainty": "初始底砂密度和漏口边界可能淹没两个面板的视觉差异。",
-      "validation": "同一输入用队列与独立逐粒同步方法核对终态及顶落次数，检验总投料、留存和流失守恒；实际生成并查看三组成对版画。",
-      "conditions": "使用有限、连通到吸收汇的格子，明确边缘与漏口行为；保留原始整数数组。",
-      "value": "一对具有不同可读层次的原创图版，并附能逐点核算的形成记录。",
+      "uncertainty": "高频墨纹在印刷缩略图中可能产生误导，原始条带需要附精确可读的局部放大和轨速说明。",
+      "validation": "用恒宽透明、已知周期黑白条、单个亮缝验证静音、频率与脉冲响应。删除一个时间区间的图样并从文件重新解码，确认目标区间受影响；实际导出并读回 WAV 与三幕条带，核查长度、峰值、带宽与成品版面。",
+      "conditions": "公开条带方向、像素速率、透光极性和狭缝尺寸。成品音频必须来自已写出的图像文件；明确印刷海报缩略与可解码的原始无损轨道之别。",
+      "value": "一首可播放的完整声音作品，以及一份能独立演奏、编辑和复读的原作图像总谱。",
       "refs": [
-        "https://arxiv.org/abs/cond-mat/9808047",
-        "https://www.math.cmu.edu/~wes/sandgallery.php",
-        "https://www.qc.cuny.edu/academics/math/made-gallery/"
+        "https://www.nfb.ca/film/pen_point_percussion/",
+        "https://www.daphneoram.org/oramicsmachine/",
+        "https://www.bfi.org.uk/features/all-about-film-sound-how-we-restore-it"
       ],
       "slot": "P10",
-      "project_path": "after-the-avalanche--60acf055--p10",
+      "project_path": "slit-orchestra--60acf055--p10",
       "owner": "/root/p10",
       "category": "A"
     },
@@ -387,32 +387,32 @@
       "category": "G"
     },
     {
-      "slug": "intent-lattice",
-      "purpose": "让档案学习者从对象与标记的二元表推导概念及严格蕴涵关系。",
-      "action": "加载二元表，从属性集合查询闭包；枚举概念和覆盖关系，查看一条候选蕴涵的反例对象。",
-      "mechanism": "对象—属性 Galois 对偶派生算子、NextClosure 字典序枚举意图，并按集合包含建立 Hasse 覆盖边。",
-      "io": "对象、属性和布尔关系 → 每个概念的外延/内涵、覆盖关系、蕴涵证明或具名反例。",
-      "difference": "数据库登记根据函数依赖求候选键和无损分解，本项目从观测到的二元关系生成实际的形式概念格和反例对象。",
+      "slug": "lift-pyramid",
+      "purpose": "让图像编码学习者从整数图像重建每个尺度，检验无损多分辨率表示。",
+      "action": "分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。",
+      "mechanism": "可逆整数 5/3 提升的预测与更新两步，可分离地处理行列；明确镜像边界、取整、子带打包次序与层级形状。",
+      "io": "整数灰度图、尺度数以及可选保留的子带 → 有形状元数据的系数金字塔、重建图、精确残差与能量统计。",
+      "difference": "已登记 wavelet matrix 是序列值域查询索引；本项目处理二维整数信号的多尺度子带编码，验证逐像素可逆性。",
       "challenges": [
-        "空对象或空外延仍有数学定义，不能丢弃顶和底",
-        "枚举须避免重复并控制概念爆炸，输出预算到达时标记不完整"
+        "奇长轴和单样本轴需要明确的边界与对称延拓约定",
+        "取负数时须按向下取整语义，逆序精确撤销各层行列提升"
       ],
-      "uncertainty": "格的覆盖边数量可能妨碍手工审读，须保留按属性查询的路径。",
-      "validation": "独立枚举小属性集的幂集计算闭包，比较全部概念；逐条检查覆盖中间无概念；验证空关系、满关系和反链。",
-      "conditions": "Python 3 标准库；有限二元表；显式概念预算。",
-      "value": "离散数学与可审计知识发现。",
+      "uncertainty": "不同资料的相位和边界约定会产生不同系数，需要公开一组手算核对向量。",
+      "validation": "枚举短整数向量做正反向及已知系数校验；含负数、奇偶、单行列、冲激和常量的小图逐像素相等；故意移除细节子带后独立重算残差。",
+      "conditions": "Python 3 标准库；PGM 或 JSON 矩阵；有限有符号整数。",
+      "value": "图像编码系统教学与逐步可验的无损变换。",
       "refs": [
-        "https://github.com/tomhanika/conexp-clj/blob/master/doc/Concept-Lattices.org",
-        "https://concepts.readthedocs.io/en/stable/",
-        "https://cloud.r-project.org/web/packages/fcaR/vignettes/concept_lattice.html"
+        "https://jpeg.org/jpeg2000/",
+        "https://github.com/uclouvain/openjpeg/blob/master/src/lib/openjp2/dwt.c",
+        "https://www.loc.gov/preservation/digital/formats/fdd/fdd000140.shtml"
       ],
       "ref_notes": [
-        "conexp-clj 的 NextClosure 枚举",
-        "concepts 的形式上下文与格遍历",
-        "fcaR 的格及蕴涵数据结构"
+        "JPEG 委员会的多分辨率编码背景",
+        "OpenJPEG 的整数 DWT 与边界处理实现",
+        "美国国会图书馆有关可逆 5/3 与不可逆 9/7 的格式说明"
       ],
       "slot": "P15",
-      "project_path": "intent-lattice--60acf055--p15",
+      "project_path": "lift-pyramid--60acf055--p15",
       "owner": "/root/p15",
       "category": "G"
     },
@@ -546,6 +546,60 @@
       "demand": "2026-12-01 查阅 https://apngdis.sourceforge.net/ ，维护者说明实际拆帧要处理混合和处置才能得到完整 RGBA 帧。推断动画编辑者在诊断残影时需要看到合成前后中间态，是否能减少排错时间尚待用户检验。"
     },
     {
+      "slug": "class-acreage",
+      "purpose": "土地覆盖制图者汇总两个年份的类别变化及其面积，区分真正的类别转换与任一期缺测。",
+      "action": "提供两张同网格分类栅格，选择经纬度网格或已知等面积米制网格，生成有向类别转移表及各年的面积边际和。",
+      "mechanism": "逐行读取配准分类栅格，按类别对交叉统计；对规则经纬网积分纬度带面积，在同网格上分别累计像元数、实际面积和两期缺测。",
+      "io": "两份 ESRI ASCII grids、坐标说明和可选类别映射 → 转移矩阵、有效面积、缺测分解和保守性检查 CSV/JSON。",
+      "difference": "历史分水岭图志在高程模型上追踪水流，本项目在两个分类栅格上按地表面积核算地类转换。共享登记 c3bb378 未见同类面积矩阵。",
+      "challenges": [
+        "北向首行与角点/中心原点的规范化；纬度行面积差异、极区和几何错位不能混为相同像元。",
+        "在两期重叠域做转移，另记仅一期、两期均缺测，确保行列总和可重建。"
+      ],
+      "uncertainty": "源分类体系或测量口径可能变更，单靠像元码无法判定真实土地变化，因此需要可审查的类别映射及明确有效域。",
+      "validation": "用可手算的微型栅格、等角度不同纬度带和缺测格，核对行列守恒、同类对角和面积公式；与 GRASS 的交叉分类计数及 terra 的逐像元面积比较并注明地球模型。",
+      "conditions": "本地 Python；明确同网格和 CRS，若采用球面面积须声明半径和相对椭球面积的差异。",
+      "value": "实用地理分析，避免把不同纬度的像元计数直接误当面积。",
+      "refs": [
+        "https://pro.arcgis.com/en/pro-app/3.5/help/analysis/image-analyst/categorical-change-detection.htm",
+        "https://grass.osgeo.org/grass-stable/manuals/r.stats.html",
+        "https://rspatial.github.io/terra/reference/cellSize.html"
+      ],
+      "ref_notes": [
+        "阅读 ArcGIS 分类变化向导，参照跨年月类别和持久类别的配置。",
+        "阅读 GRASS r.stats，参照多栅格类别组合与面积统计。",
+        "阅读 terra 按像元计算面积的说明，参照经纬网格纬度效应及投影坐标的限制。"
+      ],
+      "demand": "2026-12-01 查阅 https://pro.arcgis.com/en/pro-app/3.5/help/analysis/image-analyst/categorical-change-detection.htm ，该作业处理不同时期的分类栅格并核对哪些类别转为何种类别。terra 文档说明非等面积格的每格面积并不相等。推断单次生成计数、面积和缺测账目能减少手工换算。"
+    },
+    {
+      "slug": "vcd-dwell",
+      "purpose": "数字逻辑验证工程师从长仿真轨迹查看选定窗口内信号驻留、未知时间及确定翻转。",
+      "action": "给出 VCD、信号路径和时间范围，导出逐位零/一/X/Z 驻留时间与确定翻转计数。",
+      "mechanism": "流式读四态值变化；按上一有效值将相邻时间戳区间与查询窗口求交；以标识符共享别名状态，并区分已知二值翻转和涉及 X/Z 的状态变化。",
+      "io": "VCD 标量/位向量、层级信号选择及半开窗口 → 四态占时、已知翻转、未知转换、可用覆盖和别名表。",
+      "difference": "共享登记 43268cd3/P15 与 a9f31e/P14 模拟电路及门延迟。本项目读取外部仿真器已经产生的 VCD，统计可追溯的四态驻留，不模拟门电路。",
+      "challenges": [
+        "在窗口前恢复信号状态、处理重复同刻更新与向量缩写，避免凭空制造脉宽。",
+        "按唯一信号标识而非层级别名重复计量，长期轨迹内存占用不随事件数线性增长。"
+      ],
+      "uncertainty": "未初始化以及 $dumpoff 区段的解释会左右占空比，结果必须给出未知/停采及分母语义。",
+      "validation": "对手算方波、含 X/Z 的总线、别名和恰在边界处的事件逐位核对；与朴素离线积分器做随机差分，分别测固定信号数下不同长度的峰值内存。",
+      "conditions": "Python 可流式读取 VCD；演示可使用手写或本地 Verilog 模拟的 VCD。结果是轨迹统计，不估算芯片功耗。",
+      "value": "实用工程工具，让用户核查仿真激励在特定窗口的信号覆盖和活动。",
+      "refs": [
+        "https://github.com/parallaxsw/OpenSTA/issues/158",
+        "https://pyvcd.readthedocs.io/en/latest/vcd.reader.html",
+        "https://gtkwave.github.io/gtkwave/"
+      ],
+      "ref_notes": [
+        "阅读 OpenSTA 实际长轨迹内存反馈，参照在线聚合需求；此 issue 记录历史请求，不代表当前软件仍有此问题。",
+        "阅读 PyVCD 的流式 token 阅读接口，参照向量值和多种变更记录。",
+        "阅读 GTKWave 文档索引和波形查看流程；GUI 可逐事件人工核对，作为查样对照。"
+      ],
+      "demand": "2026-12-01 查阅 https://github.com/parallaxsw/OpenSTA/issues/158 ，用户报告对 6 GB 的缩减轨迹执行读入与功耗报告时峰值约 60 GB，明确提出边读边统计每个引脚转换的需求；数字属该用户的特定历史案例。推断独立的窗口四态审计能在设计评审前核对激励。"
+    },
+    {
       "slug": "floorless-stairwell",
       "purpose": "《楼梯没有楼层》是一首为耳机或双声道音箱创作的三乐章声音作品。上行声与下行声在中段相遇，最后听者回到起点。",
       "action": "聆听完整 WAV，在两处转折检查可循环片段；可改写一处走向或双声部交会时刻，重新渲染乐段与可读总谱。",
@@ -588,6 +642,27 @@
       ]
     },
     {
+      "slug": "after-the-avalanche",
+      "purpose": "《崩落以后的四种颜色》让观众在同一整数沙堆上刻出排水孔、撒入几次沙，再将最终静态地貌与累计崩落量做成一对版画。",
+      "action": "选择原作地形或移动漏口，加入定量颗粒，稳定后对照四级余粒与累计顶落印版。",
+      "mechanism": "带吸收边界及内置汇点的方格阿贝尔沙堆，整数批量顶落与每点计数，按局部守恒验证终态；余粒图及对数顶落图分别映射颜色。",
+      "io": "有限格、排水孔和每处投料 → 成对 PNG 印版、原配方、逐格顶落次数与总流失量",
+      "difference": "与 Gray–Scott 的连续时间双场分叉不同，本作研究一个离散的顺序无关终态，并让排水孔成为画面中的版印留白。",
+      "challenges": [
+        "正确处理落在漏口上的初始投料与外缘流失。",
+        "让稀疏和密集顶落都有可辨识的版面层次，同时保持整数守恒可验。"
+      ],
+      "uncertainty": "初始底砂密度和漏口边界可能淹没两个面板的视觉差异。",
+      "validation": "同一输入用队列与独立逐粒同步方法核对终态及顶落次数，检验总投料、留存和流失守恒；实际生成并查看三组成对版画。",
+      "conditions": "使用有限、连通到吸收汇的格子，明确边缘与漏口行为；保留原始整数数组。",
+      "value": "一对具有不同可读层次的原创图版，并附能逐点核算的形成记录。",
+      "refs": [
+        "https://arxiv.org/abs/cond-mat/9808047",
+        "https://www.math.cmu.edu/~wes/sandgallery.php",
+        "https://www.qc.cuny.edu/academics/math/made-gallery/"
+      ]
+    },
+    {
       "slug": "clockbound-proof",
       "purpose": "给需要对齐演出提示点的技术人员一个精确可复核的时间约束求解器。",
       "action": "写下事件 B 相对 A 的最小或最大偏移，求一组可行时间；查询任意两点的最紧时差，或重放冲突记录。",
@@ -615,31 +690,31 @@
       "need": "Unified Planning 已公开使用 STNPlan 表达计划中的时间弹性；演出提示点是拟采用的演示场景，尚无该行业访谈。"
     },
     {
-      "slug": "lift-pyramid",
-      "purpose": "让图像编码学习者从整数图像重建每个尺度，检验无损多分辨率表示。",
-      "action": "分解奇偶尺寸的灰度矩阵，查看四子带，重新合成；选择丢弃高频子带时测量逐像素误差。",
-      "mechanism": "可逆整数 5/3 提升的预测与更新两步，可分离地处理行列；明确镜像边界、取整、子带打包次序与层级形状。",
-      "io": "整数灰度图、尺度数以及可选保留的子带 → 有形状元数据的系数金字塔、重建图、精确残差与能量统计。",
-      "difference": "已登记 wavelet matrix 是序列值域查询索引；本项目处理二维整数信号的多尺度子带编码，验证逐像素可逆性。",
+      "slug": "intent-lattice",
+      "purpose": "让档案学习者从对象与标记的二元表推导概念及严格蕴涵关系。",
+      "action": "加载二元表，从属性集合查询闭包；枚举概念和覆盖关系，查看一条候选蕴涵的反例对象。",
+      "mechanism": "对象—属性 Galois 对偶派生算子、NextClosure 字典序枚举意图，并按集合包含建立 Hasse 覆盖边。",
+      "io": "对象、属性和布尔关系 → 每个概念的外延/内涵、覆盖关系、蕴涵证明或具名反例。",
+      "difference": "数据库登记根据函数依赖求候选键和无损分解，本项目从观测到的二元关系生成实际的形式概念格和反例对象。",
       "challenges": [
-        "奇长轴和单样本轴需要明确的边界与对称延拓约定",
-        "取负数时须按向下取整语义，逆序精确撤销各层行列提升"
+        "空对象或空外延仍有数学定义，不能丢弃顶和底",
+        "枚举须避免重复并控制概念爆炸，输出预算到达时标记不完整"
       ],
-      "uncertainty": "不同资料的相位和边界约定会产生不同系数，需要公开一组手算核对向量。",
-      "validation": "枚举短整数向量做正反向及已知系数校验；含负数、奇偶、单行列、冲激和常量的小图逐像素相等；故意移除细节子带后独立重算残差。",
-      "conditions": "Python 3 标准库；PGM 或 JSON 矩阵；有限有符号整数。",
-      "value": "图像编码系统教学与逐步可验的无损变换。",
+      "uncertainty": "格的覆盖边数量可能妨碍手工审读，须保留按属性查询的路径。",
+      "validation": "独立枚举小属性集的幂集计算闭包，比较全部概念；逐条检查覆盖中间无概念；验证空关系、满关系和反链。",
+      "conditions": "Python 3 标准库；有限二元表；显式概念预算。",
+      "value": "离散数学与可审计知识发现。",
       "refs": [
-        "https://jpeg.org/jpeg2000/",
-        "https://github.com/uclouvain/openjpeg/blob/master/src/lib/openjp2/dwt.c",
-        "https://www.loc.gov/preservation/digital/formats/fdd/fdd000140.shtml"
+        "https://github.com/tomhanika/conexp-clj/blob/master/doc/Concept-Lattices.org",
+        "https://concepts.readthedocs.io/en/stable/",
+        "https://cloud.r-project.org/web/packages/fcaR/vignettes/concept_lattice.html"
       ],
       "ref_notes": [
-        "JPEG 委员会的多分辨率编码背景",
-        "OpenJPEG 的整数 DWT 与边界处理实现",
-        "美国国会图书馆有关可逆 5/3 与不可逆 9/7 的格式说明"
+        "conexp-clj 的 NextClosure 枚举",
+        "concepts 的形式上下文与格遍历",
+        "fcaR 的格及蕴涵数据结构"
       ]
     }
   ],
-  "coordination_base": "d1e22379ebe43a925c73127280a957f9bbe5400c"
+  "coordination_base": "fc81f43bc280a67e5d27916558af1ee2b95f6edd"
 }
