@@ -1,0 +1,12 @@
+PERIODIC
+Firings per period: Pack=3  Frame=2
+Executed: 5 / 5
+Step | Actor | FIFO tokens
+   0 | initial | samples=0  credits=4
+   1 | Pack | samples=2  credits=2
+   2 | Pack | samples=4  credits=0
+   3 | Frame | samples=1  credits=3
+   4 | Pack | samples=3  credits=1
+   5 | Frame | samples=0  credits=4
+Final FIFO tokens: samples=0  credits=4
+Peak FIFO tokens for this prefix: samples=4  credits=4
