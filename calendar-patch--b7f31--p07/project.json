@@ -20,7 +20,7 @@
     "feed migration"
   ],
   "version": "V3",
-  "status": "awaiting_independent_retest",
+  "status": "研发及独立复验通过",
   "commands": {
     "demo": "python3 -B calendar_patch.py examples/before.rss examples/after.rss",
     "test": "python3 -B -m unittest -v",
@@ -36,5 +36,13 @@
     "evidence/v3-tests.log",
     "evidence/readiness.json",
     "evidence/readiness.txt"
-  ]
+  ],
+  "verified_commit": "8b0402bf312f86a6b00b50f6ec1074525e9c0ffe",
+  "verified_project_tree": "472550e238a5f22d10da05a230d4ba7d0e8192fe",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P07-root.md"
+  ],
+  "demo": "evidence/demo.txt",
+  "title": "播客迁移清单 · calendar-patch"
 }

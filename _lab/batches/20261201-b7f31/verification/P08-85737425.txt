@@ -1,0 +1,21 @@
+P08 source commit ece9fafdbd4699d58177cbff64d65501da388634 tree 85737425874eb2f5f9bb1a7b641cdd4b68daae16
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14
+$ python3 -B -m unittest -v
+test_boundary_locations_and_eof (test_milepost.ClockTest.test_boundary_locations_and_eof) ... ok
+test_cli_export_and_corruption (test_milepost.ClockTest.test_cli_export_and_corruption) ... ok
+test_crop_origin (test_milepost.ClockTest.test_crop_origin) ... ok
+test_decoded_oracle_and_concatenation (test_milepost.ClockTest.test_decoded_oracle_and_concatenation) ... ok
+test_family_one_three_link_pcm_oracle (test_milepost.ClockTest.test_family_one_three_link_pcm_oracle) ... ok
+test_invalid_packet (test_milepost.ClockTest.test_invalid_packet) ... ok
+test_invalid_timeline (test_milepost.ClockTest.test_invalid_timeline) ... ok
+test_lookup_with_long_preskip_crop_and_empty_link (test_milepost.ClockTest.test_lookup_with_long_preskip_crop_and_empty_link) ... ok
+test_multistream_requires_matching_substream_durations (test_milepost.ClockTest.test_multistream_requires_matching_substream_durations) ... ok
+test_single_page_trim_and_crop (test_milepost.ClockTest.test_single_page_trim_and_crop) ... ok
+test_split_first_audio_packet (test_milepost.ClockTest.test_split_first_audio_packet) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.878s
+
+OK
+
+exit 0

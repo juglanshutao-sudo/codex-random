@@ -5,7 +5,7 @@
   "name": "tariff-freeze",
   "category": "C",
   "version": "3.0.0",
-  "status": "v3-ready-for-independent-reverification",
+  "status": "研发及独立复验通过",
   "purpose": "从两份发布 tarball 定位不可复现的原因",
   "mechanism": "不解包，分块哈希并逐出现配对成员；通过最长递增子序列解释相对顺序",
   "commands": {
@@ -14,5 +14,16 @@
     "test": "python3 -m unittest -v"
   },
   "entrypoint": "tariff_freeze.py",
-  "owner": "/root/p05"
+  "owner": "/root/p05",
+  "project_path": "tariff-freeze--b7f31--p05",
+  "core_mechanism": "只读解析 tar 成员并按路径配对区分载荷、顺序、所有者、模式和时间差异，处理重复名",
+  "verified_commit": "eb36096c17f077b8f9abf4ff02e4add50781623c",
+  "verified_project_tree": "467dd4728a4eb8270576f6954aafce6b762cb1e6",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P05-p06.md",
+    "../_lab/batches/20261201-b7f31/reviews/P05-root.md"
+  ],
+  "demo": "evidence/v1-demo.json",
+  "title": "归档差异 · tariff-freeze"
 }

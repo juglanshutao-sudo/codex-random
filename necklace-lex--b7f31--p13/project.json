@@ -9,12 +9,23 @@
   "purpose": "符号动力系统学习者归并环词的旋转等价类",
   "mechanism": "双候选最小循环移位、原根整除周期、Lyndon 因子与独立后缀验算",
   "version": "V3",
-  "status": "ready_for_final_independent_retest",
+  "status": "研发及独立复验通过",
   "commands": {
     "demo": "python3 -B necklace.py group examples/observations.jsonl",
     "test": "python3 -B -m unittest -v",
     "oracle": "python3 -B check_core.py",
     "verify": "python3 -B necklace.py verify examples/certificates.jsonl --source examples/observations.jsonl",
     "ordered_demo": "python3 -B necklace.py verify examples/ordered-certificates.jsonl --source examples/ordered-words.jsonl --alphabet examples/reverse-binary.json"
-  }
+  },
+  "project_path": "necklace-lex--b7f31--p13",
+  "core_mechanism": "Lyndon 分解、最小循环移位与原根周期协同生成可重读的项链类规范证书",
+  "verified_commit": "18582cb108a4c615f7b8d3669fb78bb2f843d84f",
+  "verified_project_tree": "76ef49cfb2bed5ec68672c556c85c9cbfaa401ee",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P13-p03.md",
+    "../_lab/batches/20261201-b7f31/reviews/P13-root.md"
+  ],
+  "demo": "examples/certificates.jsonl",
+  "title": "环词证书 · necklace-lex"
 }

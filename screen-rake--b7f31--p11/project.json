@@ -9,7 +9,7 @@
   "project_path": "screen-rake--b7f31--p11",
   "purpose": "版画作者依图像灰阶控制平行排线",
   "main_user_action": "编辑纸幅、笔尖、色阶和角度配方，将灰阶画稿制为毫米制分层钢笔 SVG",
-  "core_mechanism": "以墨宽、线距估计叠层覆盖，通过线位次序与沿线曝光阈值交点形成连续笔划，再按半笔宽裁切",
+  "core_mechanism": "把局部曝光转换为有界连续笔画，按角度组交叉排线并导出绘图机矢量路径",
   "inputs_outputs": "JPEG、PNG、PGM/PPM、WebP 与 JSON 配方 → SVG 和纸上行程统计",
   "keywords": [
     "版画",
@@ -19,14 +19,21 @@
     "SVG"
   ],
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "研发及独立复验通过",
   "commands": {
     "run": "python screen_rake.py render examples/headland.rake.json my-print.svg",
     "test": "python -m unittest discover -s tests -v",
     "tone_check": "python evidence/check_tones.py",
     "route_check": "python evidence/check_route.py"
   },
-  "demo": "examples/headland.svg",
+  "demo": "examples/headland-proof.png",
   "preview": "examples/headland-proof.png",
-  "evidence": "evidence/stages.md"
+  "evidence": "evidence/stages.md",
+  "verified_commit": "976cee9ddbe29feca61fd69ef0ae8f572d6d999c",
+  "verified_project_tree": "7dba7cd1a45827c411cbd49b96b1ac625d1a5627",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P11-p09.md",
+    "../_lab/batches/20261201-b7f31/reviews/P11-root.md"
+  ]
 }
