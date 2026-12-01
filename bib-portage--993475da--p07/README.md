@@ -23,6 +23,29 @@ python3 /path/to/bibportage.py build/paper.aux --bib lib/abbrev.bib lib/group.bi
 
 `-o` 指定一个新目录，其父目录需已存在。成功返回 0。语法、依赖、输入或写入错误返回 2。遇到缺失父键时，诊断给出子条目的文件和行号；修正引用键或补全原库后，重跑相同命令即可。现有导出目录受到保护，输出文件在依赖检查和写入都成功后成组发布。
 
+## 归档迁移后的核验与恢复
+
+把交稿包与原库移到新的机器后，可以只用 Python 检验已有的 V1 或更新版本清单。在以下例子中，原库按原来的相对目录结构放在 `/archive/manuscript` 下。
+
+```sh
+python3 /path/to/bibportage.py verify submission-bib --source-root /archive/manuscript
+python3 /path/to/bibportage.py restore submission-bib recovered.bib --source-root /archive/manuscript
+```
+
+`verify` 将已交付的 `references.bib`、清单记录的整体散列和从源库记录重新拼接的散列三方核对。`restore` 从清单与原库生成一个新文件，适用于只剩清单、子库损坏或需要另存副本的情况。选择的目标文件必须尚未存在。
+
+两条命令在标准输出返回 JSON。退出码 0 表示核验或恢复成功。退出码 2 时，`issues` 中的稳定代码可区分源文件不可读（`source_unavailable`）、记录已修改（`record_changed`）、记录已消失（`record_missing`）、多个位置都匹配（`ambiguous_record`）、子库丢失或改动（`output_missing`、`output_changed`）以及重组整体散列不符（`recomposition_mismatch`）。
+
+例如，在源库开头添加编者按会移动记录。核验器优先检查原字节区间，随后按类型、键和 SHA-256 查找同一条原文；可唯一定位时，`relocated` 给出原区间与当前区间。已选记录有变动时，请恢复交稿时的源版本，或用当前 AUX 重新导出。核验的对象是清单所记录的交稿版本。清单本身的发布者身份，以及后续编辑改变的引用关系，需分别由可信归档和重新导出来确认。
+
+`--source-root` 默认使用当前目录，限于根目录内的相对路径。若文件改名、原清单含绝对路径或库原在根目录之外，使用 `--bib`，按清单中 `databases` 的顺序逐一对应。
+
+```sh
+python3 /path/to/bibportage.py verify submission-bib --bib ./moved/strings.bib ./new-library.bib
+```
+
+[完整的迁移、损坏诊断、恢复与真实 BibTeX 重编译记录](evidence/v3-workflow.json)
+
 ## 机制与取舍
 
 1. **引用入口**。读取常规 LaTeX 生成的 `\citation`、`\@input`、`\bibdata`、`\bibstyle` 记录。章节 AUX 的引用在出现 `\@input` 的位置展开；路径相对于主构建目录。识别 `\nocite{*}` 生成的通配引用。引用不存在、大小写相互冲突、AUX 包含回环、重复数据库键会得到诊断。
@@ -46,6 +69,7 @@ python3 /path/to/bibportage.py build/paper.aux --bib lib/abbrev.bib lib/group.bi
 
 ```sh
 python3 evidence/v0_probe.py
+python3 examples/recover.py
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 python3 examples/reproduce.py --save /tmp/bib-portage-evidence
 ```
@@ -56,6 +80,6 @@ python3 examples/reproduce.py --save /tmp/bib-portage-evidence
 
 ## 项目信息
 
-登记槽位 P07，类别 C（需求驱动的实用工具），目录 `bib-portage--993475da--p07`，负责人 `/root/p07`。重点难点是原文级保留、缩写重定义和跨库的父条目次序。原始不确定性是删除未用资料是否会使真实排版发生变化。当前状态为 V1 已实现、等待独立评审。复核及后续改动记录在阶段日志。
+登记槽位 P07，类别 C（需求驱动的实用工具），目录 `bib-portage--993475da--p07`，负责人 `/root/p07`。重点难点是原文级保留、缩写重定义和跨库的父条目次序。原始不确定性是删除未用资料是否会使真实排版发生变化。V1 独立审查发现的命令空白问题已修正。V3 已完成迁移核验和子库恢复，等待独立终验。[审查记录](reviews/acceptance.md) · [版本与复验记录](evidence/stages.md)
 
 源码、示例手稿和虚构文献均为本批原创。本项目未复制 JabRef、bibexport 或 BibTeX 的源码。TeX Live 的 `xampl.bib` 由测试在本机读取，版权和重分发条件见安装文件头；本目录不附其原文。使用工具为 Python 标准库、TeX Live、Poppler 和独立命令行测例。

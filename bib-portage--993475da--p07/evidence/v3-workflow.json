@@ -1,0 +1,324 @@
+[
+  {
+    "command": [
+      "bibportage.py",
+      "verify",
+      "received",
+      "--source-root",
+      "source archive"
+    ],
+    "exit": 0,
+    "result": {
+      "operation": "verify",
+      "verified_records": 8,
+      "relocated": [],
+      "issues": [],
+      "expected_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "output_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "recomposed_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "ok": true
+    }
+  },
+  {
+    "command": [
+      "bibportage.py",
+      "verify",
+      "received",
+      "--source-root",
+      "source archive"
+    ],
+    "exit": 0,
+    "result": {
+      "operation": "verify",
+      "verified_records": 8,
+      "relocated": [
+        {
+          "source": "library.bib",
+          "key": "atlas",
+          "kind": "book",
+          "recorded_bytes": [
+            0,
+            145
+          ],
+          "current_bytes": [
+            38,
+            183
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "north",
+          "kind": "inproceedings",
+          "recorded_bytes": [
+            146,
+            306
+          ],
+          "current_bytes": [
+            184,
+            344
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "south",
+          "kind": "inproceedings",
+          "recorded_bytes": [
+            307,
+            427
+          ],
+          "current_bytes": [
+            345,
+            465
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "tidal-24",
+          "kind": "proceedings",
+          "recorded_bytes": [
+            428,
+            575
+          ],
+          "current_bytes": [
+            466,
+            613
+          ]
+        }
+      ],
+      "issues": [],
+      "expected_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "output_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "recomposed_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "ok": true
+    }
+  },
+  {
+    "command": [
+      "bibportage.py",
+      "verify",
+      "received",
+      "--source-root",
+      "source archive"
+    ],
+    "exit": 2,
+    "result": {
+      "operation": "verify",
+      "verified_records": 8,
+      "relocated": [
+        {
+          "source": "library.bib",
+          "key": "atlas",
+          "kind": "book",
+          "recorded_bytes": [
+            0,
+            145
+          ],
+          "current_bytes": [
+            38,
+            183
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "north",
+          "kind": "inproceedings",
+          "recorded_bytes": [
+            146,
+            306
+          ],
+          "current_bytes": [
+            184,
+            344
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "south",
+          "kind": "inproceedings",
+          "recorded_bytes": [
+            307,
+            427
+          ],
+          "current_bytes": [
+            345,
+            465
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "tidal-24",
+          "kind": "proceedings",
+          "recorded_bytes": [
+            428,
+            575
+          ],
+          "current_bytes": [
+            466,
+            613
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "code": "output_missing"
+        }
+      ],
+      "expected_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "recomposed_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "ok": false
+    }
+  },
+  {
+    "command": [
+      "bibportage.py",
+      "restore",
+      "received",
+      "reconstructed.bib",
+      "--source-root",
+      "source archive"
+    ],
+    "exit": 0,
+    "result": {
+      "operation": "restore",
+      "verified_records": 8,
+      "relocated": [
+        {
+          "source": "library.bib",
+          "key": "atlas",
+          "kind": "book",
+          "recorded_bytes": [
+            0,
+            145
+          ],
+          "current_bytes": [
+            38,
+            183
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "north",
+          "kind": "inproceedings",
+          "recorded_bytes": [
+            146,
+            306
+          ],
+          "current_bytes": [
+            184,
+            344
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "south",
+          "kind": "inproceedings",
+          "recorded_bytes": [
+            307,
+            427
+          ],
+          "current_bytes": [
+            345,
+            465
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "tidal-24",
+          "kind": "proceedings",
+          "recorded_bytes": [
+            428,
+            575
+          ],
+          "current_bytes": [
+            466,
+            613
+          ]
+        }
+      ],
+      "issues": [],
+      "expected_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "recomposed_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "restored": "reconstructed.bib",
+      "ok": true
+    }
+  },
+  {
+    "command": [
+      "bibtex",
+      "paper"
+    ],
+    "exit": 0,
+    "stdout": "This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)\nThe top-level auxiliary file: paper.aux\nThe style file: plain.bst\nDatabase file #1: reconstructed.bib\n",
+    "bbl_sha256": "3d12f561b5e2ffdca9d35c907f439b949c023e3794219704e0731e78c7035f31"
+  },
+  {
+    "command": [
+      "bibportage.py",
+      "restore",
+      "received",
+      "failed.bib",
+      "--source-root",
+      "source archive"
+    ],
+    "exit": 2,
+    "result": {
+      "operation": "restore",
+      "verified_records": 7,
+      "relocated": [
+        {
+          "source": "library.bib",
+          "key": "north",
+          "kind": "inproceedings",
+          "recorded_bytes": [
+            146,
+            306
+          ],
+          "current_bytes": [
+            183,
+            343
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "south",
+          "kind": "inproceedings",
+          "recorded_bytes": [
+            307,
+            427
+          ],
+          "current_bytes": [
+            344,
+            464
+          ]
+        },
+        {
+          "source": "library.bib",
+          "key": "tidal-24",
+          "kind": "proceedings",
+          "recorded_bytes": [
+            428,
+            575
+          ],
+          "current_bytes": [
+            465,
+            612
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "code": "record_changed",
+          "source": "library.bib",
+          "key": "atlas",
+          "kind": "book",
+          "recorded_bytes": [
+            0,
+            145
+          ]
+        }
+      ],
+      "expected_sha256": "ad4272deab38347763b225e285a11d13107708ecebad1ffba7d9f5c43d54d571",
+      "ok": false
+    }
+  }
+]
