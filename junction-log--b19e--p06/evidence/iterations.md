@@ -20,3 +20,11 @@ sha256sum -c evidence/v1.sha256
 ```
 
 The example command returns 1 after it writes flagged records. The comparison succeeds on the shipped V1 export. The manifest binds the CLI, numerical kernel, probes, submitted example and its audit for the independent reviewer. The reported inverse tolerance is a numerical stopping criterion. The external examples and reference points test conversion accuracy independently of the round-trip checks.
+
+### V2 · 评审修正
+
+主智能体协助实现。评审发现仪器常用的负指数会被 CLI 当作选项，且显式空锚点能绕开单次核查。修正两项解析行为并保留 CSV 空锚点的既有约定。两条回归先在原版本失败，之后通过。[8 项测试](v2-tests.txt)
+
+### V3 · 从单值到仪表误差范围
+
+标称温度不足以解释电压与冷端双通道的输入公差。新增 bounds 入口，单调性使四个角点中的最小和最大值恰为同向两角。独立逐角运行 reading 比对，并检查一个越界端点仍可保留另一端。TI 算例在 ±0.01 mV 与 ±0.5 °C 条件下的区间为 622.8121—624.2394 °C。[9 项测试](v3-tests.txt) · [逐端点数据](ti-range.json)

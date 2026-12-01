@@ -35,6 +35,18 @@ class JunctionCLI(unittest.TestCase):
         self.assertEqual(run("reading", 0, 0, "--anchor-c", " ", "--tolerance-c", 0.1).returncode, 2)
         self.assertEqual(run("reading", 0, 0, "--unknown-flag").returncode, 2)
 
+    def test_bounds_agree_with_monotone_corners(self):
+        result = run("bounds", 24.904, 25, "--voltage-error-mv", 0.01, "--cold-error-c", 0.5)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        bounds = json.loads(result.stdout)
+        corners = [json.loads(run("reading", v, c).stdout)["hot_c"]
+                   for v in (24.894, 24.914) for c in (24.5, 25.5)]
+        self.assertAlmostEqual(bounds["lower"]["hot_c"], min(corners))
+        self.assertAlmostEqual(bounds["upper"]["hot_c"], max(corners))
+        at_edge = run("bounds", 0, 1372, "--voltage-error-mv", 0, "--cold-error-c", 1)
+        self.assertEqual(at_edge.returncode, 1)
+        self.assertEqual(json.loads(at_edge.stdout)["upper"]["status"], "cold_out_of_range")
+
     def test_table_and_endpoints(self):
         table = run("table")
         self.assertEqual(table.returncode, 0, table.stderr)

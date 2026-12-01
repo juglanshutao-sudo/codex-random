@@ -35,6 +35,16 @@ def tolerance(value):
     return result
 
 
+def nonnegative_bound(text):
+    try:
+        value = finite_number(text)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("expected a finite error bound") from error
+    if value < 0:
+        raise argparse.ArgumentTypeError("error bound must be nonnegative")
+    return value
+
+
 def evaluate(measured, cold, anchor=None, tolerance_c=None):
     """Return numeric intermediates available up to the first unusable input."""
     audit = dict.fromkeys(AUDIT)
@@ -147,6 +157,11 @@ def make_parser():
     reading.add_argument("cold_c", metavar="COLD_C")
     reading.add_argument("--anchor-c", metavar="C", help="independent hot-junction reference")
     reading.add_argument("--tolerance-c", type=tolerance, metavar="C", help="flag absolute anchor residual above C")
+    bounds = subs.add_parser("bounds", help="propagate bounded voltage and terminal-temperature errors")
+    bounds.add_argument("measured_mv", type=finite_number)
+    bounds.add_argument("cold_c", type=finite_number)
+    bounds.add_argument("--voltage-error-mv", type=nonnegative_bound, required=True)
+    bounds.add_argument("--cold-error-c", type=nonnegative_bound, required=True)
     batch = subs.add_parser("convert", help="append a row-by-row measurement audit to a logger CSV")
     batch.add_argument("input", type=Path)
     batch.add_argument("output", type=Path)
@@ -170,6 +185,17 @@ def main(argv=None):
             for temperature in range(args.start, args.stop + 1, args.step):
                 writer.writerow([temperature, emf_mv(temperature)])
             return 0
+        if args.command == "bounds":
+            # The Type K reference function is monotone in both independent inputs.
+            endpoints = []
+            for sign in (-1, 1):
+                reading = evaluate(args.measured_mv + sign * args.voltage_error_mv,
+                                   args.cold_c + sign * args.cold_error_c)
+                endpoints.append(reading)
+            body = {"lower": endpoints[0], "upper": endpoints[1],
+                    "voltage_error_mv": args.voltage_error_mv, "cold_error_c": args.cold_error_c}
+            print(json.dumps(body, ensure_ascii=False, allow_nan=False, indent=2))
+            return int(any(row["status"] != "ok" for row in endpoints))
         if args.command == "reading":
             if args.anchor_c is not None and not args.anchor_c.strip():
                 raise ValueError("--anchor-c requires a numeric reading")
