@@ -1,0 +1,332 @@
+{
+  "schema": "vessel-divvy/1",
+  "input_sha256": "63b620b62a196211425dee8cf8bca140fb9e6986576bad7d2d86a4c882c5ac27",
+  "steps": [
+    {
+      "action": "give",
+      "good": "Compass",
+      "to": "Ada",
+      "sources": [
+        "Ada",
+        "Bao",
+        "Cy",
+        "Dee",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Barometer",
+      "to": "Bao",
+      "sources": [
+        "Bao",
+        "Cy",
+        "Dee",
+        "Eli"
+      ]
+    },
+    {
+      "action": "rotate",
+      "cycle": [
+        "Ada",
+        "Bao"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Sextant",
+      "to": "Cy",
+      "sources": [
+        "Cy",
+        "Dee",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Lead line",
+      "to": "Dee",
+      "sources": [
+        "Dee",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Logbook",
+      "to": "Eli",
+      "sources": [
+        "Eli"
+      ]
+    },
+    {
+      "action": "rotate",
+      "cycle": [
+        "Bao",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Chronometer",
+      "to": "Dee",
+      "sources": [
+        "Dee",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Chart",
+      "to": "Ada",
+      "sources": [
+        "Ada",
+        "Bao",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Telescope",
+      "to": "Bao",
+      "sources": [
+        "Bao",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Astrolabe",
+      "to": "Eli",
+      "sources": [
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Sounder",
+      "to": "Cy",
+      "sources": [
+        "Cy"
+      ]
+    },
+    {
+      "action": "rotate",
+      "cycle": [
+        "Bao",
+        "Dee",
+        "Cy",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Almanac",
+      "to": "Ada",
+      "sources": [
+        "Ada",
+        "Bao",
+        "Cy",
+        "Dee",
+        "Eli"
+      ]
+    },
+    {
+      "action": "give",
+      "good": "Anemometer",
+      "to": "Bao",
+      "sources": [
+        "Bao",
+        "Cy",
+        "Dee",
+        "Eli"
+      ]
+    }
+  ],
+  "allocation": {
+    "Ada": [
+      "Barometer",
+      "Chart",
+      "Almanac"
+    ],
+    "Bao": [
+      "Lead line",
+      "Chronometer",
+      "Anemometer"
+    ],
+    "Cy": [
+      "Compass",
+      "Astrolabe"
+    ],
+    "Dee": [
+      "Sextant",
+      "Sounder"
+    ],
+    "Eli": [
+      "Logbook",
+      "Telescope"
+    ]
+  },
+  "ef1": [
+    {
+      "observer": "Ada",
+      "holder": "Bao",
+      "own": "22",
+      "other": "16",
+      "remove": null,
+      "after": "16"
+    },
+    {
+      "observer": "Ada",
+      "holder": "Cy",
+      "own": "22",
+      "other": "12",
+      "remove": null,
+      "after": "12"
+    },
+    {
+      "observer": "Ada",
+      "holder": "Dee",
+      "own": "22",
+      "other": "4",
+      "remove": null,
+      "after": "4"
+    },
+    {
+      "observer": "Ada",
+      "holder": "Eli",
+      "own": "22",
+      "other": "8",
+      "remove": null,
+      "after": "8"
+    },
+    {
+      "observer": "Bao",
+      "holder": "Ada",
+      "own": "17",
+      "other": "20",
+      "remove": "Chart",
+      "after": "11"
+    },
+    {
+      "observer": "Bao",
+      "holder": "Cy",
+      "own": "17",
+      "other": "9",
+      "remove": null,
+      "after": "9"
+    },
+    {
+      "observer": "Bao",
+      "holder": "Dee",
+      "own": "17",
+      "other": "9",
+      "remove": null,
+      "after": "9"
+    },
+    {
+      "observer": "Bao",
+      "holder": "Eli",
+      "own": "17",
+      "other": "15",
+      "remove": null,
+      "after": "15"
+    },
+    {
+      "observer": "Cy",
+      "holder": "Ada",
+      "own": "12",
+      "other": "15",
+      "remove": "Barometer",
+      "after": "8"
+    },
+    {
+      "observer": "Cy",
+      "holder": "Bao",
+      "own": "12",
+      "other": "12",
+      "remove": null,
+      "after": "12"
+    },
+    {
+      "observer": "Cy",
+      "holder": "Dee",
+      "own": "12",
+      "other": "10",
+      "remove": null,
+      "after": "10"
+    },
+    {
+      "observer": "Cy",
+      "holder": "Eli",
+      "own": "12",
+      "other": "9",
+      "remove": null,
+      "after": "9"
+    },
+    {
+      "observer": "Dee",
+      "holder": "Ada",
+      "own": "14",
+      "other": "11",
+      "remove": null,
+      "after": "11"
+    },
+    {
+      "observer": "Dee",
+      "holder": "Bao",
+      "own": "14",
+      "other": "10",
+      "remove": null,
+      "after": "10"
+    },
+    {
+      "observer": "Dee",
+      "holder": "Cy",
+      "own": "14",
+      "other": "7",
+      "remove": null,
+      "after": "7"
+    },
+    {
+      "observer": "Dee",
+      "holder": "Eli",
+      "own": "14",
+      "other": "8",
+      "remove": null,
+      "after": "8"
+    },
+    {
+      "observer": "Eli",
+      "holder": "Ada",
+      "own": "10",
+      "other": "10",
+      "remove": null,
+      "after": "10"
+    },
+    {
+      "observer": "Eli",
+      "holder": "Bao",
+      "own": "10",
+      "other": "12",
+      "remove": "Chronometer",
+      "after": "7"
+    },
+    {
+      "observer": "Eli",
+      "holder": "Cy",
+      "own": "10",
+      "other": "6",
+      "remove": null,
+      "after": "6"
+    },
+    {
+      "observer": "Eli",
+      "holder": "Dee",
+      "own": "10",
+      "other": "9",
+      "remove": null,
+      "after": "9"
+    }
+  ]
+}

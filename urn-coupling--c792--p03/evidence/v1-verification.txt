@@ -1,0 +1,32 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m unittest -v
+test_audit_recomputes_and_rejects_edited_summary (test_urn.FlowTest.test_audit_recomputes_and_rejects_edited_summary) ... ok
+test_inspect_external_input_and_fractions (test_urn.FlowTest.test_inspect_external_input_and_fractions) ... ok
+test_runs_are_reproducible_and_keep_existing_output (test_urn.FlowTest.test_runs_are_reproducible_and_keep_existing_output) ... ok
+test_single_repeat_is_rejected (test_urn.FlowTest.test_single_repeat_is_rejected) ... ok
+test_bad_input_is_rejected (test_urn.ModelTest.test_bad_input_is_rejected) ... ok
+test_counterexample_and_covariance (test_urn.ModelTest.test_counterexample_and_covariance) ... ok
+test_margins_match_all_fixtures_and_residual_branch (test_urn.ModelTest.test_margins_match_all_fixtures_and_residual_branch) ... ok
+test_payoff_cdf_attains_exhaustive_four_ticket_minimum (test_urn.ModelTest.test_payoff_cdf_attains_exhaustive_four_ticket_minimum) ... ok
+test_zero_variance_and_single_category (test_urn.ModelTest.test_zero_variance_and_single_category) ... ok
+test_probe_recovers_closed_form_ratios (test_urn.ProbeTest.test_probe_recovers_closed_form_ratios) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.540s
+
+OK
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 urn.py run --out /tmp/tmp7dy3zkth/rerun
+5 cases × 4 methods × 512 blocks × 128 draws
+/tmp/tmp7dy3zkth/rerun
+H1  supported
+H2  supported
+H3  supported
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 audit.py evidence/registered
+Verified 10240 blocks, their exact moments, and empirical paired summaries.
+
+Full rerun byte-identical: blocks.csv.gz
+
+Full rerun byte-identical: summary.json
+
+Full rerun byte-identical: manifest.json

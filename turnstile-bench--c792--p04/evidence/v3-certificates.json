@@ -1,0 +1,153 @@
+[
+  {
+    "graph": "path",
+    "max_chips": 509,
+    "tested_configurations": 33,
+    "checked_completions": 16797,
+    "all_phase_count_bound": "8/9",
+    "order_free_count_bound": "8/9",
+    "local_spans": {
+      "0,1": "1/9",
+      "0,2": "1/9",
+      "0,3": "1/9",
+      "0,4": "1/9",
+      "0,5": "1/9",
+      "0,6": "1/9",
+      "0,7": "1/9",
+      "0,8": "1/9"
+    },
+    "sampled_max_count_error": "8/9",
+    "witness": {
+      "method": "rotor-zero",
+      "key": 0,
+      "chips": 2,
+      "right": 0,
+      "signed_discrepancy": "-8/9"
+    }
+  },
+  {
+    "graph": "ladder",
+    "max_chips": 509,
+    "tested_configurations": 33,
+    "checked_completions": 16797,
+    "all_phase_count_bound": "76/45",
+    "order_free_count_bound": "76/45",
+    "local_spans": {
+      "0,1": "4/15",
+      "0,2": "2/9",
+      "0,3": "1/5",
+      "0,4": "7/45",
+      "1,0": "7/45",
+      "1,1": "1/5",
+      "1,2": "2/9",
+      "1,3": "4/15"
+    },
+    "sampled_max_count_error": "76/45",
+    "witness": {
+      "method": "rotor-zero",
+      "key": 0,
+      "chips": 88,
+      "right": 12,
+      "signed_discrepancy": "-76/45"
+    }
+  },
+  {
+    "graph": "grid",
+    "max_chips": 509,
+    "tested_configurations": 33,
+    "checked_completions": 16797,
+    "all_phase_count_bound": "154/47",
+    "order_free_count_bound": "154/47",
+    "local_spans": {
+      "0,1": "11/47",
+      "0,2": "13/94",
+      "0,3": "4/47",
+      "0,4": "2/47",
+      "1,0": "11/47",
+      "1,1": "9/47",
+      "1,2": "7/47",
+      "1,3": "11/94",
+      "1,4": "4/47",
+      "2,0": "13/94",
+      "2,1": "7/47",
+      "2,2": "7/47",
+      "2,3": "7/47",
+      "2,4": "13/94",
+      "3,0": "4/47",
+      "3,1": "11/94",
+      "3,2": "7/47",
+      "3,3": "9/47",
+      "3,4": "11/47",
+      "4,0": "2/47",
+      "4,1": "4/47",
+      "4,2": "13/94",
+      "4,3": "11/47"
+    },
+    "sampled_max_count_error": "131/47",
+    "witness": {
+      "method": "rotor-zero",
+      "key": 0,
+      "chips": 258,
+      "right": 107,
+      "signed_discrepancy": "-131/47"
+    }
+  },
+  {
+    "graph": "clustered",
+    "max_chips": 509,
+    "tested_configurations": 64,
+    "checked_completions": 32576,
+    "all_phase_count_bound": "16",
+    "order_free_count_bound": "16",
+    "local_spans": {
+      "S": "16"
+    },
+    "sampled_max_count_error": "16",
+    "witness": {
+      "method": "rotor-offset",
+      "key": 0,
+      "chips": 32,
+      "right": 0,
+      "signed_discrepancy": "-16"
+    }
+  },
+  {
+    "graph": "alternating",
+    "max_chips": 509,
+    "tested_configurations": 64,
+    "checked_completions": 32576,
+    "all_phase_count_bound": "1/2",
+    "order_free_count_bound": "16",
+    "local_spans": {
+      "S": "1/2"
+    },
+    "sampled_max_count_error": "1/2",
+    "witness": {
+      "method": "rotor-offset",
+      "key": 0,
+      "chips": 1,
+      "right": 0,
+      "signed_discrepancy": "-1/2"
+    }
+  },
+  {
+    "graph": "gate",
+    "max_chips": 509,
+    "tested_configurations": 33,
+    "checked_completions": 16797,
+    "all_phase_count_bound": "1/2",
+    "order_free_count_bound": "1/2",
+    "local_spans": {
+      "S": "1/2",
+      "G": "0"
+    },
+    "sampled_max_count_error": "1/2",
+    "witness": {
+      "method": "rotor-zero",
+      "key": 0,
+      "chips": 1,
+      "right": 1,
+      "signed_discrepancy": "1/2"
+    }
+  }
+]

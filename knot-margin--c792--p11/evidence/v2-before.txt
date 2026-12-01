@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_existing_edition_is_never_partially_replaced (test_knot.BorderTests.test_existing_edition_is_never_partially_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/knot-margin--c792--p11/test_knot.py", line 146, in test_existing_edition_is_never_partially_replaced
+    self.assertEqual(marker.read_text(),"Artist's marked-up proof")
+AssertionError: '<?xml version=\'1.0\' encoding=\'utf-8\'[15891 chars]g>\n' != "Artist's marked-up proof"
+Diff is 15974 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+FAILED (failures=1)

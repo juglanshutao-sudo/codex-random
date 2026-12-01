@@ -1,0 +1,37 @@
+{
+  "project_id": "20261201-c79237b0b4-P04",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "category": "F",
+  "purpose": "Discrete dynamics researchers",
+  "core_mechanism": "Rotor-router discrepancy vs IID harmonic hitting law on ordered graph rotors",
+  "main_user_action": "Route particles to absorbing boundaries",
+  "inputs_outputs": "graph and chip budgets → exact probabilities and occupancy errors",
+  "project_path": "turnstile-bench--c792--p04",
+  "title": "分流转盘实验台",
+  "status": "研发与独立复验通过",
+  "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P04-literature.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P04-method.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P04-reproduction.md"
+  ],
+  "claim": "20261201-c79237b0b4/P04/1",
+  "evidence": [
+    "evidence/demo-gate.txt",
+    "evidence/finite-budgets.png",
+    "evidence/tests-v1.txt",
+    "evidence/tests-v3.txt",
+    "evidence/v0.txt",
+    "evidence/v1/findings.txt",
+    "evidence/v1/graphs.json",
+    "evidence/v1/runs.csv",
+    "evidence/v1/summary.csv",
+    "evidence/v1-sha256.txt",
+    "evidence/v2-gate.json",
+    "evidence/v3-certificates.json",
+    "evidence/v3-sha256.txt"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "interval": "[start,stop)",
+  "unique_bytes": 10094,
+  "maps": [
+    {
+      "id": "init-0000",
+      "resource": "reel.mp4",
+      "start": 0,
+      "stop": 826
+    }
+  ],
+  "segments": [
+    {
+      "sequence": 72,
+      "discontinuity_sequence": 6,
+      "duration": "1.000000",
+      "title": "Closing",
+      "resource": "reel.mp4",
+      "start": 18644,
+      "stop": 27912,
+      "map": "init-0000"
+    }
+  ],
+  "physical": [
+    {
+      "resource": "reel.mp4",
+      "start": 0,
+      "stop": 826
+    },
+    {
+      "resource": "reel.mp4",
+      "start": 18644,
+      "stop": 27912
+    }
+  ],
+  "files": [
+    {
+      "file": "init-0000.mp4",
+      "bytes": 826,
+      "sha256": "b836d5becedfcf73a5baa6fb150ceea2a4dea2c1968e63f6641b56d51e1130e7"
+    },
+    {
+      "file": "seg-000072.m4s",
+      "bytes": 9268,
+      "sha256": "48be4e00c645e6d87fb98e96f2632e53e5644ecb82e5570a622e0bb7972992f7"
+    }
+  ]
+}

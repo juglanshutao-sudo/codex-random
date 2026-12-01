@@ -1,0 +1,37 @@
+{
+  "project_id": "20261201-c79237b0b4-P03",
+  "batch_id": "20261201-c79237b0b4",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "category": "F",
+  "purpose": "Simulation researchers",
+  "core_mechanism": "Maximal categorical coupling versus payoff-sorted quantile coupling",
+  "main_user_action": "Compare paired stochastic estimators",
+  "inputs_outputs": "two laws plus reward → exact and empirical variance",
+  "project_path": "urn-coupling--c792--p03",
+  "title": "配对抽样实验室",
+  "status": "研发与独立复验通过",
+  "source_revision": "ee56f2da58a466bff5184a7542e90ec49fb7d453",
+  "readme": "README.md",
+  "reviews": [
+    "_lab/batches/20261201-c79237b0b4/reviews/P03-literature.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P03-method.md",
+    "_lab/batches/20261201-c79237b0b4/reviews/P03-reproduction.md"
+  ],
+  "claim": "20261201-c79237b0b4/P03/1",
+  "evidence": [
+    "evidence/demo.txt",
+    "evidence/frontier-bends.json",
+    "evidence/frontier-middle.json",
+    "evidence/registered/blocks.csv.gz",
+    "evidence/registered/manifest.json",
+    "evidence/registered/summary.json",
+    "evidence/v0-probe.json",
+    "evidence/v1-digests.sha256",
+    "evidence/v1-verification.txt",
+    "evidence/v2-verification.txt",
+    "evidence/v3-digests.sha256",
+    "evidence/v3-verification.txt",
+    "evidence/variance.png"
+  ]
+}
