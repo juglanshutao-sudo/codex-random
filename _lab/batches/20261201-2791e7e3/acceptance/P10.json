@@ -1,0 +1,24 @@
+{
+  "slot": "P10",
+  "source_commit": "288361b26dd20ceafcc5e1b8954249bb2490db8b",
+  "source_tree": "7b4a70539bf2ef49604d95615c0655c4ebeda11f",
+  "commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "floe.py",
+      "debrief",
+      "9",
+      "EABC"
+    ]
+  ],
+  "exit_code": 0,
+  "output_sha256": "7cced07bd953d14372cb18431a9bb0a12eb351e5fe4c5427d4ccf9625ba7377a"
+}

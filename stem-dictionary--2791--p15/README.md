@@ -59,3 +59,5 @@ sh verify.sh
 脚本在临时目录重新生成音例、学习字典、导出所有 WAV，并与归档指标和波形对照。[实际验证输出](evidence/v3/verify.txt)记录运行结果。新增实验可单独运行 `OPENBLAS_NUM_THREADS=1 python3 study.py NEW_STUDY`。也可单独运行 `python3 evaluate.py examples NEW_OUTPUT`。按已知真值复跑三个合奏条件、三个独奏条件，以及完全相同字典的反例；分轨命令本身只读取模型与混音。输入哈希、种子、每个音符的时刻、音高、力度在[样本清单](examples/manifest.json)。训练为 15 个独立单音，测试为重新生成的演奏，熟悉音高的条件与训练共享乐器生成器。升调后部分音高仍在训练集合内。三个短乐段来自单一合成环境，结果不能外推到真实乐队。
 
 [方法与需求参照](docs/design.md) · [迭代与剩余问题](docs/iterations.md) · [V0 完整数值](evidence/v0/static.json)。本项目音频、各乐段编排和生成器均为本批原创，仓库使用者可复制、修改和再分发这些示例音频（CC0 1.0）。示例不含第三方音源；论文和软件文档链接供核对。
+
+[独立审查、冻结源码与最终复验](reviews/README.md)

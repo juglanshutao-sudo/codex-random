@@ -1,0 +1,12 @@
+Paired target Brier regret difference (PAV minus identity)
+scenario        fit     mean delta     MC 95% interval
+stable           32     +0.018848  [+0.012577, +0.025119]
+stable         1024     -0.011568  [-0.011786, -0.011351]
+tail_shift       32     +0.013892  [+0.007954, +0.019831]
+tail_shift     1024     -0.019161  [-0.019455, -0.018867]
+concept_shift    32     +0.031573  [+0.024645, +0.038501]
+concept_shift  1024     +0.013566  [+0.012552, +0.014580]
+calibrated       32     +0.028137  [+0.024456, +0.031819]
+calibrated     1024     +0.001842  [+0.001646, +0.002038]
+folded           32     -0.033244  [-0.037992, -0.028496]
+folded         1024     -0.060794  [-0.061029, -0.060559]

@@ -1,6 +1,6 @@
 # P16 独立评审 · /root/p13
 
-快照 `8f40480214cb381b6dc60625ce4697e4341132e4`。2026-12-01，评审人 /root/p13，未参与 P16 构思与实现。先看两张图并保存 [盲观](P16-blind-p13.md)，再将冻结源码复制至独立目录 `/tmp/p16-review-by-p13`。环境为 Linux、CPython 3.12.14、Pillow 13.0.0、ImageMagick 7.1.1-43 Q16。
+快照 `8f40480214cb381b6dc60625ce4697e4341132e4`。2026-12-01，评审人 /root/p13，未参与 P16 构思与实现。先看两张图并保存 [盲观](blind-p13.md)，再将冻结源码复制至独立目录 `/tmp/p16-review-by-p13`。环境为 Linux、CPython 3.12.14、Pillow 13.0.0、ImageMagick 7.1.1-43 Q16。
 
 ## 复现与正例
 

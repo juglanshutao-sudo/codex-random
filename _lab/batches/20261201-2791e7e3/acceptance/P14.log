@@ -1,0 +1,27 @@
+$ sh verify.sh
+test_bad_inputs (test_geneva.Geometry.test_bad_inputs) ... ok
+test_edges_are_one_sided (test_geneva.Geometry.test_edges_are_one_sided) ... ok
+test_four_slot_checkpoints (test_geneva.Geometry.test_four_slot_checkpoints) ... ok
+test_one_ulp_around_events (test_geneva.Geometry.test_one_ulp_around_events) ... ok
+test_slot_order_and_derivatives (test_geneva.Geometry.test_slot_order_and_derivatives) ... ok
+test_thousand_turn_window_is_inclusive (test_geneva.Geometry.test_thousand_turn_window_is_inclusive) ... ok
+test_units_and_event_sampling (test_geneva.Geometry.test_units_and_event_sampling) ... ok
+test_window_segments_against_hand_and_dense_grid (test_geneva.Geometry.test_window_segments_against_hand_and_dense_grid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.027s
+
+OK
+4 槽 | 中心距 80 mm | 主动轮 60 rpm
+每转 1 s | 分度 90° / 0.25 s | 停歇 270° / 0.75 s
+从动轮每转推进 -90° | 销半径 56.5685 mm
+时间窗 [0, 2] s | 73 行 | motion.csv · window.csv · sectors.csv · plate.png
+6 槽 | 中心距 80 mm | 主动轮 30 rpm
+每转 2 s | 分度 120° / 0.666667 s | 停歇 240° / 1.33333 s
+从动轮每转推进 -60° | 销半径 40 mm
+时间窗 [-0.4, 2.8] s | 6 行 | motion.csv · window.csv · sectors.csv · plate.png
+36 槽 | 中心距 80 mm | 主动轮 90 rpm
+每转 0.666667 s | 分度 170° / 0.314815 s | 停歇 190° / 0.351852 s
+从动轮每转推进 -10° | 销半径 6.97246 mm
+时间窗 [0, 0.666667] s | 50 行 | motion.csv · window.csv · sectors.csv · plate.png
+21 sweeps; 10,395 contact samples; 3 window tables reproduced; PNG generated.

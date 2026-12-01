@@ -13,7 +13,7 @@ class ScoreError(ValueError):
 
 def number(raw, name, positive=True):
     raw = str(raw).strip()
-    if len(raw) > 32 or not re.fullmatch(r'[+-]?\d+(?:\.\d+)?', raw):
+    if len(raw) > 32 or not re.fullmatch(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)', raw):
         raise ScoreError(f'{name}: expected a decimal number, found {raw!r}')
     value = F(raw)
     if positive and value <= 0:
@@ -53,6 +53,7 @@ class Measure:
     label: str
     length: F = F(0)
     notes: list = field(default_factory=list)
+    anchors: list = field(default_factory=list)
     tempos: dict = field(default_factory=dict)
     page: bool = False
     system: bool = False
@@ -133,7 +134,24 @@ def parse_measure(elem, label, divisions, override, warnings):
                 if item.find('rest') is None:
                     if item.find('pitch') is None and item.find('unpitched') is None:
                         raise ScoreError('note has no pitch, unpitched or rest')
-                    m.notes.append((start,start+duration))
+                    attack = number(item.get('attack','0'),'attack',False) / divisions
+                    release = number(item.get('release','0'),'release',False) / divisions
+                    ties = {t.get('type') for t in item.findall('tie')}
+                    if (attack and 'stop' in ties) or (release and 'start' in ties):
+                        raise ScoreError('attack/release conflicts with a tied continuation')
+                    onset, stop = start+attack, start+duration+release
+                    if stop <= onset:
+                        raise ScoreError('attack/release gives a nonpositive sounding duration')
+                    m.notes.append((onset,stop))
+                    step = item.findtext('pitch/step','')
+                    alter = item.findtext('pitch/alter','0')
+                    accidental = {'0':'','1':'#','-1':'b','2':'##','-2':'bb'}.get(alter,f'({alter})')
+                    pitch = step+accidental+item.findtext('pitch/octave','') if step else 'unpitched'
+                    m.anchors.append(dict(measure=label,voice=item.findtext('voice') or '?',
+                                          staff=item.findtext('staff') or '1',pitch=pitch,
+                                          sounding_note=len(m.notes)))
+                elif any(number(item.get(k,'0'),k,False) for k in ('attack','release')):
+                    raise ScoreError('attack/release on a rest requires manual review')
                 if not chord:
                     cursor += duration
                 prev = start
@@ -174,6 +192,8 @@ def parse_measure(elem, label, divisions, override, warnings):
                 m.tempos[cursor] = rate
     if not m.length:
         raise ScoreError('no measured duration')
+    if any(a < 0 or b > m.length for a,b in m.notes):
+        raise ScoreError('attack/release crosses a written measure boundary; review manually')
     return m, divisions
 
 

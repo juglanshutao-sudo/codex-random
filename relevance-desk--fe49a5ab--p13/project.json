@@ -1,0 +1,46 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P13",
+  "slot": "P13",
+  "name": "Relevance Desk",
+  "path": "relevance-desk--fe49a5ab--p13",
+  "category": "E",
+  "owner": "/root/p13",
+  "purpose": "资料研究者使用自己的相关性判断重新排序未读文献，复查每项依据。",
+  "operations": [
+    "检索原文",
+    "提交或修正决定",
+    "重放历史排名",
+    "在未见人工纳入判断上评测",
+    "对比任意两版的全库排名和词项贡献变化"
+  ],
+  "mechanism": "语料拟合 TF-IDF、受监督 Rocchio 反馈与逐词分解",
+  "form": "Python 标准库及 SQLite 离线 CLI",
+  "keywords": [
+    "retrieval",
+    "Rocchio",
+    "screening"
+  ],
+  "status": "独立复验通过",
+  "version": "V3",
+  "evidence": [
+    "evidence/session.txt",
+    "evidence/metrics.csv",
+    "evidence/heldout.csv",
+    "benchmark/SOURCES.md",
+    "evidence/creek-comparison.txt",
+    "evidence/revision-comparison.txt"
+  ],
+  "core_mechanism": "语料拟合 TF-IDF 与 Rocchio 反馈，保留标签、排名变化和原文证据",
+  "user_action": "资料研究人员通过标记相关及不相关文档重新训练检索排序",
+  "summary": "通过人工相关性标注查看检索排序如何变化，能回到历史版本核对原文。",
+  "run": "python -B desk.py new creek.sqlite examples/records.csv bank",
+  "demo": "evidence/revision-comparison.txt",
+  "review": "REVIEW.md",
+  "reviewed_code_commit": "9f52f62b7d039217b9ad8080e5ba2b502753ab83",
+  "verification_command": "python -B -m unittest -q",
+  "exploratory": false,
+  "documented_demand_quota": true,
+  "demand_evidence": "docs/design.md",
+  "batch_report": "../_lab/batches/20261201-fe49a5ab/report.md"
+}

@@ -12,12 +12,46 @@
   "inputs_outputs": "NMEA 文本→GeoJSON 和逐条异常清单",
   "project_path": "nmea-fixbook--2791--p07",
   "title": "航迹对钟簿",
-  "version": "V1",
-  "status": "独立审查中",
+  "version": "V3",
+  "status": "已完成",
   "exploratory": false,
-  "demo": "demo/midnight/fixes.geojson",
+  "demo": "demo/ambiguity/issues.jsonl",
   "run": "python fixbook.py fixtures/midnight.nmea --out OUTPUT",
-  "validation_evidence": "evidence/v1-ogr.txt",
+  "validation_evidence": "evidence/v3-public.txt",
   "v1_source_commit": "8367fa2c166ad8b2632b42c164ae01cdd9559c19",
-  "review": "reviews/review-p01.md"
+  "review": "reviews/README.md",
+  "final_recheck": "reviews/final-p08.md",
+  "verified_source_commit": "7edf8d945d87b15210557b19fab706c82d91eef1",
+  "verified_source_tree": "2bf676e50c010dc0a9ee05bfa6f97d005724dc85",
+  "independent_reviews": [
+    {
+      "task": "/root/p08",
+      "role": "最终复验",
+      "report": "reviews/final-p08.md"
+    },
+    {
+      "task": "/root/p01",
+      "role": "独立功能与边界审查",
+      "report": "reviews/review-p01.md"
+    }
+  ],
+  "acceptance_commands": [
+    [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    [
+      "python",
+      "-B",
+      "fixbook.py",
+      "fixtures/ambiguity.nmea",
+      "--out",
+      "verified"
+    ]
+  ],
+  "need_driven": true,
+  "need_evidence": "research/brief.md"
 }

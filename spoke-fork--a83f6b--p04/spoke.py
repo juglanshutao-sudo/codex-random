@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 from scipy.linalg import eigh
+from scipy.optimize import linprog
 
 
 def properties(diameter):
@@ -79,20 +80,66 @@ def fem_frequencies(length, mu, tension, rigidity, elements, support):
     return np.sqrt(eigenvalues) / (2 * np.pi)
 
 
+def bounded_parameters(length, mu, modes, hz, relative_bound):
+    """Extrema of nonnegative T and EI consistent with bounded multiplicative errors.
+
+    Inputs have already passed fit() validation. Calibrated L and mu are assumed.
+    Boundary values are included to distinguish unresolved stiffness from exclusion.
+    """
+    if not 0 <= relative_bound < 1:
+        raise ValueError('relative frequency error bound must be in [0, 1)')
+    indices = np.asarray(modes, dtype=float)
+    y = 4 * mu * length**2 * (np.asarray(hz) / indices)**2
+    # Normalize y and n² to keep both columns near unit scale in the LP.
+    scale_y = np.max(y)
+    scale_x = np.max(indices**2)
+    X = np.column_stack((np.ones(len(indices)), indices**2 / scale_x))
+    upper = y / scale_y / (1 - relative_bound)**2
+    lower = y / scale_y / (1 + relative_bound)**2
+    A = np.vstack((X, -X))
+    b = np.concatenate((upper, -lower))
+    bounds = {}
+    for key, axis, scale in [('tension_N', [1, 0], scale_y),
+                             ('rigidity_N_m2', [0, 1], scale_y * length**2 / (np.pi**2 * scale_x))]:
+        extrema = []
+        for sign in (1, -1):
+            sol = linprog(sign * np.array(axis), A_ub=A, b_ub=b, method='highs',
+                          options={'primal_feasibility_tolerance': 1e-9,
+                                   'dual_feasibility_tolerance': 1e-9})
+            if sol.status == 2:
+                return {'status': 'no_nonnegative_solution', 'relative_hz_bound': relative_bound}
+            if not sol.success:
+                raise ValueError('could not resolve bounded-error parameter intervals')
+            extrema.append(float(max(0., sol.fun * sign * scale)))
+        bounds[key] = extrema
+    return {'status': 'feasible', 'relative_hz_bound': relative_bound, **bounds,
+            'zero_rigidity_possible': bounds['rigidity_N_m2'][0] == 0.0}
+
+
 def main():
     parser = argparse.ArgumentParser(description='Estimate tension and flexural rigidity of a pinned uniform beam.')
     parser.add_argument('--length', type=float, required=True, help='free span, metres')
     parser.add_argument('--mu', type=float, required=True, help='linear density, kg/m')
     parser.add_argument('--modes', type=int, nargs='+', required=True)
     parser.add_argument('--hz', type=float, nargs='+', required=True)
+    parser.add_argument('--relative-hz-bound', type=float, metavar='FRACTION',
+                        help='optional maximum relative error per frequency, e.g. 0.005')
     args = parser.parse_args()
     try:
-        t, d, residual = fit(args.length, args.mu, args.modes, args.hz)
-    except ValueError as exc:
+        with np.errstate(over='raise', invalid='raise', divide='raise'):
+            t, d, residual = fit(args.length, args.mu, args.modes, args.hz)
+            intervals = (bounded_parameters(args.length, args.mu, args.modes, args.hz,
+                                            args.relative_hz_bound)
+                         if args.relative_hz_bound is not None else None)
+    except (ValueError, FloatingPointError, OverflowError) as exc:
         parser.error(str(exc))
     answer = dict(tension_N=t, rigidity_N_m2=d, nonphysical=bool(t <= 0 or d < 0),
                   max_relative_frequency_residual=residual,
                   residual_has_redundancy=len(args.modes) > 2)
+    answer['inadmissible_parameters'] = ([name for name, bad in
+        [('tension_N', t <= 0), ('rigidity_N_m2', d < 0)] if bad])
+    if intervals is not None:
+        answer['bounded_error_intervals'] = intervals
     if 1 in args.modes:
         answer['string_tension_N'] = 4 * args.mu * args.length**2 * args.hz[args.modes.index(1)]**2
     print(json.dumps(answer, indent=2, allow_nan=False))
