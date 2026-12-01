@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#222320"><title>Glyph Kiln — Print studio</title><link rel="stylesheet" href="studio.css"><script defer src="engine.js"></script><script defer src="studio.js"></script></head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 32 32"><path d="M0 0h15v15H0zm17 0h15v15H17zM0 17h15v15H0zm17 0h15v15H17z" fill="currentColor"/><path d="M0 15A15 15 0 0 0 15 0 M17 0l15 15 M0 32l15-15 M17 17a15 15 0 0 1 15 15" stroke="#252523" stroke-width="5" fill="none"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5h6l2 3h10l-3 11H3V7z"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 6 12 11 12h4m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-5m2-4c2-3 3-3 5-3h3m-4-4 4 4-4 4"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5-10-5zm1 5 9 5 9-5m-18 5 9 5 9-5"/></symbol>
+<symbol id="controls-icon" viewBox="0 0 24 24"><path d="M3 6h9m5 0h4M3 17h4m5 0h9"/><circle cx="14" cy="6" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+<symbol id="rulers" viewBox="0 0 24 24"><path d="M3 8h18v9H3zm4 0v4m4-4v3m4-3v4"/></symbol>
+</defs></svg>
+<header><div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><span>Glyph Kiln</span></div><div class="tag">Generative print studio</div><div class="head-actions"><button id="open"><svg><use href="#folder"/></svg><span>Open print</span></button><button id="exportBtn" title="Export a three-ink SVG with its editable recipe"><svg><use href="#export"/></svg><span>Export print</span></button><input id="file" type="file" accept=".svg,.json,image/svg+xml,application/json" hidden></div></header>
+<main>
+<div class="heading"><div><p class="eyebrow"><i></i> PRINTMAKING WORKSPACE</p><h1>Plate studio<span>.</span></h1></div><p class="intro">Build a print from a handful of glyphs.<br>Change the rules and pull a new impression.</p><a class="mobilejump" href="#press">Controls ↓</a></div>
+<div class="workspace">
+<section class="proof" aria-labelledby="proofTitle">
+<div class="bar"><h2 id="proofTitle"><span class="live"></span> Live proof</h2><span class="dim"><svg><use href="#rulers"/></svg> 360 × 258 mm</span></div>
+<div class="bed"><div class="sheet" id="sheet"></div></div>
+<div class="proof-foot"><span><svg><use href="#layers"/></svg> Preview inks</span><div id="plateChoices" class="plate-choices" role="group" aria-label="Preview an ink plate"></div></div>
+</section>
+<section id="press" class="press" aria-labelledby="pressTitle">
+<div class="press-head"><svg><use href="#controls-icon"/></svg><h2 id="pressTitle">Press controls</h2></div>
+<div class="tabs" role="group" aria-label="Control panels"><button id="composeTab" aria-pressed="true">Compose</button><button id="grammarTab" aria-pressed="false">Rule editor</button></div>
+<div id="composePanel">
+<div class="field"><label for="preset">Starting edition</label><select id="preset"></select></div>
+<div class="field"><label for="seed">Edition seed</label><div class="seed-row"><input type="number" id="seed" min="0" max="999999" step="1" inputmode="numeric"><button id="shuffleSeed" title="Generate a new seed" aria-label="Generate a new seed"><svg><use href="#shuffle"/></svg></button></div></div>
+<div class="field"><span class="label" id="passesLabel">Substitution passes</span><div class="steps" id="passes" role="group" aria-labelledby="passesLabel"></div></div>
+<div class="field"><span class="label" id="inkLabel">Ink set</span><div class="palettes" id="palettes" role="group" aria-labelledby="inkLabel"></div></div>
+</div>
+<form id="grammarPanel" hidden novalidate>
+<p class="hint">A–D expand on each pass. Lowercase stamps a glyph. Use <b>.</b> for paper and <b>/</b> for a new row.</p>
+<div class="field"><label for="printTitle">Print title</label><input id="printTitle" maxlength="60" autocomplete="off"></div>
+<div class="field"><label for="axiom">Starting grid <small>4 × 2</small></label><input class="mono" id="axiom" autocomplete="off" spellcheck="false"></div>
+<div class="field"><span class="label">Replacement rules <small>2 × 2</small></span><div class="rule-inputs" id="rules"></div></div>
+<button class="apply" type="submit">Apply rules <span>→</span></button>
+</form>
+<div class="films"><div class="films-title"><h3>Film positives</h3><svg aria-hidden="true"><use href="#export"/></svg></div><p>Download a black separation with registration marks.</p><div class="film-grid" id="films"></div></div>
+<p class="output-note">Export print saves all three inks and the editable recipe.</p>
+<p id="notice" role="status" aria-live="polite"></p>
+</section>
+</div>
+<section class="alphabet" aria-labelledby="libraryTitle"><div class="lib-heading"><p class="eyebrow">FORM LIBRARY</p><h2 id="libraryTitle">Glyph alphabet</h2></div><div class="glyphs" id="glyphs"></div></section>
+</main></body></html>

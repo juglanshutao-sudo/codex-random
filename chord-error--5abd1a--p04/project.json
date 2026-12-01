@@ -1,0 +1,41 @@
+{
+  "id": "P04",
+  "batch": "20261201-5abd1a",
+  "title": "弦差 · Chord Error",
+  "directory": "chord-error--5abd1a--p04",
+  "owner": "/root/p04",
+  "category": "F",
+  "status": "已通过独立评审",
+  "version": "V3",
+  "keywords": [
+    "Bézier",
+    "de Casteljau",
+    "curve flattening",
+    "fixed-output budget"
+  ],
+  "purpose": "比较三次平面曲线等线段数外形误差",
+  "operation": "运行命令重建曲线和折线并核对逐例误差",
+  "mechanism": "按有限弦距离进行二分，独立以几何距离评分",
+  "entry": "README.md",
+  "run": "python chord.py output",
+  "evidence": "evidence/final/summary.json",
+  "protocol": "PROTOCOL.md",
+  "result": "假设被反驳",
+  "figure": "evidence/witness.png",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p04-method.md",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P04",
+  "slot": "P04",
+  "project_path": "chord-error--5abd1a--p04",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p04-method.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p04-question.md",
+    "../_lab/batches/20261201-5abd1a/reviews/p04-repro.md"
+  ],
+  "core_mechanism": "在相同线段预算比较均匀参数与自适应 de Casteljau 细分",
+  "summary": "图形实现者比较定额折线近似误差",
+  "name": "ChordError",
+  "demo": "evidence/witness.png",
+  "verified_source_commit": "a07b09747cb8925e0a26b67594fb6b34ad411c4b",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
+}

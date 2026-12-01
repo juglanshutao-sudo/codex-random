@@ -1,0 +1,109 @@
+{
+  "schema": 2,
+  "tariff": "London teaching model",
+  "zone": "Europe/London",
+  "currency": "GBP",
+  "model": "uniform power within each input interval, energy charges only",
+  "totals": {
+    "readings": 1,
+    "elapsed_seconds": 7200,
+    "input_kwh": "2",
+    "allocated_kwh": "2",
+    "modeled_charge": "7/10",
+    "lower_charge": "2/5",
+    "upper_charge": "1"
+  },
+  "reading_audit": [
+    {
+      "csv_line": 2,
+      "utc_start": "2023-10-29T00:00:00+00:00",
+      "utc_end": "2023-10-29T02:00:00+00:00",
+      "input_kwh": "2",
+      "allocated_kwh": "2",
+      "modeled_charge": "7/10",
+      "lower_charge": "2/5",
+      "upper_charge": "1"
+    }
+  ],
+  "unmetered_gaps": [],
+  "segments": [
+    {
+      "csv_line": 2,
+      "utc_start": "2023-10-29T00:00:00+00:00",
+      "utc_end": "2023-10-29T00:15:00+00:00",
+      "local_start": "2023-10-29T01:00:00+01:00",
+      "local_end": "2023-10-29T01:15:00+01:00",
+      "start_fold": 0,
+      "band": "base",
+      "elapsed_seconds": 900,
+      "rate_per_kwh": "1/5",
+      "kwh": "1/4",
+      "charge": "1/20"
+    },
+    {
+      "csv_line": 2,
+      "utc_start": "2023-10-29T00:15:00+00:00",
+      "utc_end": "2023-10-29T00:45:00+00:00",
+      "local_start": "2023-10-29T01:15:00+01:00",
+      "local_end": "2023-10-29T01:45:00+01:00",
+      "start_fold": 0,
+      "band": "clock-window",
+      "elapsed_seconds": 1800,
+      "rate_per_kwh": "1/2",
+      "kwh": "1/2",
+      "charge": "1/4"
+    },
+    {
+      "csv_line": 2,
+      "utc_start": "2023-10-29T00:45:00+00:00",
+      "utc_end": "2023-10-29T01:00:00+00:00",
+      "local_start": "2023-10-29T01:45:00+01:00",
+      "local_end": "2023-10-29T01:00:00+00:00",
+      "start_fold": 0,
+      "band": "base",
+      "elapsed_seconds": 900,
+      "rate_per_kwh": "1/5",
+      "kwh": "1/4",
+      "charge": "1/20"
+    },
+    {
+      "csv_line": 2,
+      "utc_start": "2023-10-29T01:00:00+00:00",
+      "utc_end": "2023-10-29T01:15:00+00:00",
+      "local_start": "2023-10-29T01:00:00+00:00",
+      "local_end": "2023-10-29T01:15:00+00:00",
+      "start_fold": 1,
+      "band": "base",
+      "elapsed_seconds": 900,
+      "rate_per_kwh": "1/5",
+      "kwh": "1/4",
+      "charge": "1/20"
+    },
+    {
+      "csv_line": 2,
+      "utc_start": "2023-10-29T01:15:00+00:00",
+      "utc_end": "2023-10-29T01:45:00+00:00",
+      "local_start": "2023-10-29T01:15:00+00:00",
+      "local_end": "2023-10-29T01:45:00+00:00",
+      "start_fold": 1,
+      "band": "clock-window",
+      "elapsed_seconds": 1800,
+      "rate_per_kwh": "1/2",
+      "kwh": "1/2",
+      "charge": "1/4"
+    },
+    {
+      "csv_line": 2,
+      "utc_start": "2023-10-29T01:45:00+00:00",
+      "utc_end": "2023-10-29T02:00:00+00:00",
+      "local_start": "2023-10-29T01:45:00+00:00",
+      "local_end": "2023-10-29T02:00:00+00:00",
+      "start_fold": 1,
+      "band": "base",
+      "elapsed_seconds": 900,
+      "rate_per_kwh": "1/5",
+      "kwh": "1/4",
+      "charge": "1/20"
+    }
+  ]
+}

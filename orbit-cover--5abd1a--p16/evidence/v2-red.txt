@@ -1,0 +1,42 @@
+test_duplicate_fields_rejected_at_every_depth (test_review.ReviewRegressions.test_duplicate_fields_rejected_at_every_depth) ...
+  test_duplicate_fields_rejected_at_every_depth (test_review.ReviewRegressions.test_duplicate_fields_rejected_at_every_depth) (field='"board":') ... FAIL
+  test_duplicate_fields_rejected_at_every_depth (test_review.ReviewRegressions.test_duplicate_fields_rejected_at_every_depth) (field='"count":') ... FAIL
+test_mismatch_proof_survives_zero_budget (test_review.ReviewRegressions.test_mismatch_proof_survives_zero_budget) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_fields_rejected_at_every_depth (test_review.ReviewRegressions.test_duplicate_fields_rejected_at_every_depth) (field='"board":')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_review.py", line 34, in test_duplicate_fields_rejected_at_every_depth
+    self.assertEqual(result.returncode, 2, result.stdout)
+AssertionError: 0 != 2 : unique | 1 total | /tmp/tmpj0kp775s/result
+
+
+======================================================================
+FAIL: test_duplicate_fields_rejected_at_every_depth (test_review.ReviewRegressions.test_duplicate_fields_rejected_at_every_depth) (field='"count":')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_review.py", line 34, in test_duplicate_fields_rejected_at_every_depth
+    self.assertEqual(result.returncode, 2, result.stdout)
+AssertionError: 0 != 2 : unique | 1 total | /tmp/tmpq1kxh6lc/result
+
+
+======================================================================
+FAIL: test_mismatch_proof_survives_zero_budget (test_review.ReviewRegressions.test_mismatch_proof_survives_zero_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_review.py", line 27, in test_mismatch_proof_survives_zero_budget
+    self.assertEqual((facts["exhaustive"],facts["verdict"],facts["stop_reason"]), (True,"impossible","area_mismatch"))
+AssertionError: Tuples differ: (False, 'inconclusive', 'timeout') != (True, 'impossible', 'area_mismatch')
+
+First differing element 0:
+False
+True
+
+- (False, 'inconclusive', 'timeout')
++ (True, 'impossible', 'area_mismatch')
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.147s
+
+FAILED (failures=3)

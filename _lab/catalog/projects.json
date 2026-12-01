@@ -350,6 +350,21 @@
     "path": "canvas-folio--8fd9--p06"
   },
   {
+    "title": "剪辑字幕映射 · CaptionSplice",
+    "summary": "按保留区间分割字幕并重建时间轴与来源映射",
+    "category": "C",
+    "status": "已通过独立评审",
+    "source": "caption-splice--5abd1a--p05/project.json",
+    "source_sha256": "f1efc656bb6b924372be0d1dad0c8e9c31c037081cc8dadeeabc27359705aef8",
+    "project_id": "20261201-5abd1a-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p05-product.md",
+    "demo": "examples/highlights.mkv",
+    "run": "python3 caption_splice.py check examples/meter.srt examples/highlights.csv --duration 10",
+    "batch_id": "20261201-5abd1a",
+    "path": "caption-splice--5abd1a--p05"
+  },
+  {
     "title": "滑架信号",
     "summary": "周期错位、有限动作和可证最短解的货物交接",
     "category": "B",
@@ -408,6 +423,21 @@
     "path": "cellar-heat--a93e6c--p02"
   },
   {
+    "title": "可逆栈工坊 · CellarScript",
+    "summary": "可逆指令与组合块编译出正向逆向解释",
+    "category": "G",
+    "status": "已通过独立评审",
+    "source": "cellar-script--5abd1a--p15/project.json",
+    "source_sha256": "fdf650742f154dc76d47a793c92a24cf10766d6262435b52b0d71c2ac18180cc",
+    "project_id": "20261201-5abd1a-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p15-product.md",
+    "demo": "evidence/fibonacci-trace.jsonl",
+    "run": "python3 cellar.py roundtrip examples/fibonacci.cell '[0,1]' --trace",
+    "batch_id": "20261201-5abd1a",
+    "path": "cellar-script--5abd1a--p15"
+  },
+  {
     "title": "CF Lens",
     "summary": "按CF约定在存储域判断缺失/有效范围，再应用缩放偏移",
     "category": "C",
@@ -456,6 +486,21 @@
     "run": "python choir.py export examples/rehearsal.musicxml OUTPUT",
     "batch_id": "20261201-2791e7e3",
     "path": "choir-rehearsal--2791--p06"
+  },
+  {
+    "title": "弦差 · Chord Error",
+    "summary": "在相同线段预算比较均匀参数与自适应 de Casteljau 细分",
+    "category": "F",
+    "status": "已通过独立评审",
+    "source": "chord-error--5abd1a--p04/project.json",
+    "source_sha256": "840b6186ac422e174025c2e5b276d7b1813fe86cc8a73c99ea4710da0b43d2cb",
+    "project_id": "20261201-5abd1a-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p04-method.md",
+    "demo": "evidence/witness.png",
+    "run": "python chord.py output",
+    "batch_id": "20261201-5abd1a",
+    "path": "chord-error--5abd1a--p04"
   },
   {
     "title": "Clause Court",
@@ -1199,6 +1244,21 @@
     "path": "fringe-wash--c1d9afb7--p01"
   },
   {
+    "title": "模仿复调谱台 · FugueDeck",
+    "summary": "带倒影、逆行和移调的声部时间编译",
+    "category": "D",
+    "status": "已通过独立评审",
+    "source": "fugue-deck--5abd1a--p09/project.json",
+    "source_sha256": "d3ad71d69d15440afe331cf06223a6d891a06f3f351b4a286e2aa8fd47835ab9",
+    "project_id": "20261201-5abd1a-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p09-product.md",
+    "demo": "examples/tide-clock.mp3",
+    "run": "python3 fugue.py examples/tide-clock.fug my-study.zip",
+    "batch_id": "20261201-5abd1a",
+    "path": "fugue-deck--5abd1a--p09"
+  },
+  {
     "title": "缺测频稳谱",
     "summary": "按连续窗口计算重叠 Allan 偏差并与前值填充、压缩时间及完整真值对照",
     "category": "F",
@@ -1271,6 +1331,21 @@
     "demo": "evidence/v3-comparison.txt",
     "batch_id": "20261201-a93e6c",
     "path": "glaze-balance--a93e6c--p05"
+  },
+  {
+    "title": "Glyph Kiln · 字形印版工作室",
+    "summary": "整数网格的多尺度替换文法驱动矢量印版",
+    "category": "A",
+    "status": "已通过独立评审",
+    "source": "glyph-kiln--5abd1a--p11/project.json",
+    "source_sha256": "0e2d32eae6c3678fc6cffe95e4d580c15cc52af2257968565c25dde9cf36970c",
+    "project_id": "20261201-5abd1a-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p11-product.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261201-5abd1a",
+    "path": "glyph-kiln--5abd1a--p11"
   },
   {
     "title": "字模点验",
@@ -1409,6 +1484,21 @@
     "run": "python -B hduatlas.py cutout samples/kplr008644288-2009131105131_llc.fits APERTURE 4 3 7 5",
     "batch_id": "20261201-fe49a5ab",
     "path": "hduatlas--fe49a5ab--p07"
+  },
+  {
+    "title": "热传导步长实验 · HeatLedger",
+    "summary": "以直接显式模板及隐式三对角分解推进同一根杆，分别计算连续解误差与全谱稳定性。",
+    "category": "F",
+    "status": "已通过独立评审",
+    "source": "heat-ledger--5abd1a--p03/project.json",
+    "source_sha256": "cab85753bc1e4d17d5ca1ad1b2f4faa9adf1bf256b62a506ffb691dfa058cbd3",
+    "project_id": "20261201-5abd1a-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p03-method.md",
+    "demo": "evidence/refinement.png",
+    "run": "python3 -B experiment.py --out data",
+    "batch_id": "20261201-5abd1a",
+    "path": "heat-ledger--5abd1a--p03"
   },
   {
     "title": "Hex Strata · 固件档案地址核对",
@@ -1663,6 +1753,20 @@
     "run": "python invite.py examples/inbox/*.ics",
     "batch_id": "20261201-d87c50",
     "path": "invite-ledger--d87c50--p07"
+  },
+  {
+    "title": "Isotope Urn · 密封样本柜",
+    "summary": "不放回双滤镜抽样、精确后验与信息增益、共享预算战役",
+    "category": "B",
+    "status": "已通过独立评审",
+    "source": "isotope-urn--5abd1a--p10/project.json",
+    "source_sha256": "da1b174997b92c8ae37f68c79ef99888f71aa1e327b97301d7bc0a65b09a816e",
+    "project_id": "20261201-5abd1a-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p10-product.md",
+    "demo": "index.html",
+    "batch_id": "20261201-5abd1a",
+    "path": "isotope-urn--5abd1a--p10"
   },
   {
     "title": "Join Quota",
@@ -2290,6 +2394,21 @@
     "path": "oddweight-archive"
   },
   {
+    "title": "OrbitCover · 拼板印刷工坊",
+    "summary": "多格形旋转与镜像规范化、同形库存计数及精确覆盖枚举。",
+    "category": "D",
+    "status": "已通过独立评审",
+    "source": "orbit-cover--5abd1a--p16/project.json",
+    "source_sha256": "2678b64a5a59343b479872c84d2006786368b8eb58b930dfe21d2064bd6428a2",
+    "project_id": "20261201-5abd1a-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p16-product.md",
+    "demo": "examples/tidal-gate/puzzle.svg",
+    "run": "python3 orbitcover.py compile examples/tidal-gate.json --out /tmp/orbitcover-tide",
+    "batch_id": "20261201-5abd1a",
+    "path": "orbit-cover--5abd1a--p16"
+  },
+  {
     "title": "叠色印务 · Overprint Studio",
     "summary": "一间可以离线使用的三色套印工作室。把锦鲤的朱红色版向右移六格，鱼鳞边缘会露出底下的金墨。关掉靛蓝版，还能看到哪些轮廓是靠叠色印出来的。",
     "category": "历史",
@@ -2395,6 +2514,20 @@
     "source": "paper-pianola/README.md",
     "source_sha256": "aeee6dfdaa788097bc601804f20246327ca7c73e6275c98e61343e93d8fe05a8",
     "path": "paper-pianola"
+  },
+  {
+    "title": "ParcelVote · 排序票转移审计",
+    "summary": "精确有理数加权、以在场集合为键的分支图、聚合转移证书与独立重算",
+    "category": "F",
+    "status": "已通过独立评审",
+    "source": "parcel-vote--5abd1a--p13/project.json",
+    "source_sha256": "f9efe4240aa9bc5a7fff12d3fc392a5fc16a0ce7a26689f3b77ccebf625bc9f6",
+    "project_id": "20261201-5abd1a-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p13-product.md",
+    "demo": "evidence/ers22.txt",
+    "batch_id": "20261201-5abd1a",
+    "path": "parcel-vote--5abd1a--p13"
   },
   {
     "title": "Parquet Sieve",
@@ -2524,6 +2657,21 @@
     "run": "python phase.py render examples/tideline.json my-tideline",
     "batch_id": "20261201-1cb6b284",
     "path": "phase-score--1cb6--p12"
+  },
+  {
+    "title": "Phase Walk · 周期样带上的抽样反转",
+    "summary": "完整枚举随机起点、按层分解方差，并以有限总体校准，比较相同站点预算的三种设计。",
+    "category": "F",
+    "status": "已通过独立评审",
+    "source": "phase-walk--5abd1a--p01/project.json",
+    "source_sha256": "f2673a3ab4efc96ba252b939e846803b3f4039abc58e50e73ed195460989587a",
+    "project_id": "20261201-5abd1a-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p01-method.md",
+    "demo": "evidence/boundary.png",
+    "run": "python3 phase_walk.py study --out /tmp/phase-walk-main",
+    "batch_id": "20261201-5abd1a",
+    "path": "phase-walk--5abd1a--p01"
   },
   {
     "title": "Pip Parlor · 骰社",
@@ -3317,6 +3465,20 @@
     "path": "ramp-relaxation--228c491e5f--p04"
   },
   {
+    "title": "秩带 · RankRibbon",
+    "summary": "确定性摘要和种子蓄水池的秩误差对照",
+    "category": "G",
+    "status": "已通过独立评审",
+    "source": "rank-ribbon--5abd1a--p02/project.json",
+    "source_sha256": "48f5e1bce1a608d7b38455b6774b75282bfe6e18bc0191fa210e989d08b7725a",
+    "project_id": "20261201-5abd1a-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p02-method.md",
+    "demo": "evidence/primary/cells.csv",
+    "batch_id": "20261201-5abd1a",
+    "path": "rank-ribbon--5abd1a--p02"
+  },
+  {
     "title": "图幅落界",
     "summary": "六参 world file 像素中心仿射映射、半格边界和可逆性诊断",
     "category": "C",
@@ -3638,6 +3800,21 @@
     "run": "python atlas.py plan --fanin 2 --disk 1 1 2 5",
     "batch_id": "20261201-2791e7e3",
     "path": "run-merge-atlas--2791--p03"
+  },
+  {
+    "title": "SamLedger · SAM 坐标核对器",
+    "summary": "CIGAR 双游标核对与稀疏端点扫描，支持线性及圆形参考。",
+    "category": "C",
+    "status": "已通过独立评审",
+    "source": "sam-ledger--5abd1a--p07/project.json",
+    "source_sha256": "5240d5640a7fda2b8c4eb010aa24d6059cbce5a0aeb4d0545eefae9e26c2cf75",
+    "project_id": "20261201-5abd1a-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p07-product.md",
+    "demo": "README.md",
+    "run": "python3 samledger.py examples/toy.sam",
+    "batch_id": "20261201-5abd1a",
+    "path": "sam-ledger--5abd1a--p07"
   },
   {
     "title": "同岁线 · Ring Register",
@@ -4047,6 +4224,21 @@
     "path": "spoke-fork--a83f6b--p04"
   },
   {
+    "title": "SpoolPlan · 章节交付台",
+    "summary": "有理秒边界按目标格式量化，独立解析交换文件，与真实媒体的章节及 PCM 完整性对账。",
+    "category": "C",
+    "status": "已通过独立评审",
+    "source": "spool-plan--5abd1a--p14/project.json",
+    "source_sha256": "7c10e38c6fc750b6c593bca38aaa9d89f6b6d1d8510190668284dc6ff38b59be",
+    "project_id": "20261201-5abd1a-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p14-product.md",
+    "demo": "evidence/delivery/episode.mka",
+    "run": "python3 spoolplan.py audit examples/four-cues.tsv examples/four-cues.wav evidence/delivery",
+    "batch_id": "20261201-5abd1a",
+    "path": "spool-plan--5abd1a--p14"
+  },
+  {
     "title": "Sprite Quilt",
     "summary": "透明边界裁剪、消除重复帧、装箱和带偏移还原",
     "category": "D",
@@ -4369,6 +4561,20 @@
     "path": "tack-signals--1cb6--p10"
   },
   {
+    "title": "TariffFold · 分时电费区间台账",
+    "summary": "按 UTC 的实际经过时长切分，分开 offset 和 fold 状态，以有理数分摊电量并给出负荷形状未知时的费用上下界",
+    "category": "C",
+    "status": "已通过独立评审",
+    "source": "tariff-fold--5abd1a--p08/project.json",
+    "source_sha256": "2c455d295f083194ffdf5402c4e96399c474d7cdc3a6ce7fb11d312064e0b7a7",
+    "project_id": "20261201-5abd1a-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p08-product.md",
+    "demo": "README.md",
+    "batch_id": "20261201-5abd1a",
+    "path": "tariff-fold--5abd1a--p08"
+  },
+  {
     "title": "嵌色账簿 · Tessera Ledger",
     "summary": "《月下青蛾》的背景和翅缘合计需要 961 块松针绿。如果手里只有 480 块，哪些地方最值得保留原色？在嵌色账簿里输入现有砖数，整幅马赛克会重新配色。点一个方格，可以查出它的行列、原色和替代色。",
     "category": "历史",
@@ -4677,6 +4883,21 @@
     "path": "undertow-tricks--a9f31e--p15"
   },
   {
+    "title": "UnifyTrace · 一阶项合一与冲突定位",
+    "summary": "带 occurs check 的变量消去、共享项 DAG、自由等价类模型核验及冲突核删除检验",
+    "category": "G",
+    "status": "已通过独立评审",
+    "source": "unify-trace--5abd1a--p12/project.json",
+    "source_sha256": "21d963f5970c1a07f82808aba3c167974e414254ca89e5a2dc7bd6bd67e33dea",
+    "project_id": "20261201-5abd1a-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p12-product.md",
+    "demo": "evidence/typecheck.txt",
+    "run": "python3 unifytrace.py --explain examples/compose.eq",
+    "batch_id": "20261201-5abd1a",
+    "path": "unify-trace--5abd1a--p12"
+  },
+  {
     "title": "Unit Forge",
     "summary": "源码位置解析、量纲运算和绝对温度/温差类型语义",
     "category": "G",
@@ -4842,5 +5063,19 @@
     "source": "whale-lift/README.md",
     "source_sha256": "508978d0506016a5101d14101f894e5abe384c4017f48ad140d2cab7d3c31df8",
     "path": "whale-lift"
+  },
+  {
+    "title": "安装前清单 · WheelMap",
+    "summary": "校验 RECORD 并映射 wheel 安装方案",
+    "category": "C",
+    "status": "已通过独立评审",
+    "source": "wheel-map--5abd1a--p06/project.json",
+    "source_sha256": "4d84ebc77bba3d289fd1c5d1f2befca5bd3e6751ba636d950314217c24adc6e4",
+    "project_id": "20261201-5abd1a-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261201-5abd1a/reviews/p06-product.md",
+    "demo": "evidence/real-pair.json",
+    "batch_id": "20261201-5abd1a",
+    "path": "wheel-map--5abd1a--p06"
   }
 ]

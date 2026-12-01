@@ -1,0 +1,41 @@
+{
+  "runtime": "3.12.14",
+  "results": [
+    {
+      "compact": false,
+      "records": 12001,
+      "traced_peak_bytes": 5608129,
+      "json_bytes_compact_separators": 1912131,
+      "runs": [
+        [
+          0,
+          12000,
+          1
+        ],
+        [
+          1999999999,
+          2000000000,
+          1
+        ]
+      ]
+    },
+    {
+      "compact": true,
+      "records": 12001,
+      "traced_peak_bytes": 36078,
+      "json_bytes_compact_separators": 388,
+      "runs": [
+        [
+          0,
+          12000,
+          1
+        ],
+        [
+          1999999999,
+          2000000000,
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+test_certificate_downgrade_and_duplicate_forgery (test_audit.Audit.test_certificate_downgrade_and_duplicate_forgery) ... FAIL
+test_fixed_and_global_symmetry (test_audit.Audit.test_fixed_and_global_symmetry) ... FAIL
+test_incomplete_never_promoted (test_audit.Audit.test_incomplete_never_promoted) ... FAIL
+test_invalid_witness_geometry (test_audit.Audit.test_invalid_witness_geometry) ... FAIL
+
+======================================================================
+FAIL: test_certificate_downgrade_and_duplicate_forgery (test_audit.Audit.test_certificate_downgrade_and_duplicate_forgery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_audit.py", line 53, in test_certificate_downgrade_and_duplicate_forgery
+    self.assertIn("recount", result.stderr)
+AssertionError: 'recount' not found in "usage: orbitcover.py [-h] {compile} ...\norbitcover.py: error: argument {compile}: invalid choice: 'audit' (choose from compile)\n"
+
+======================================================================
+FAIL: test_fixed_and_global_symmetry (test_audit.Audit.test_fixed_and_global_symmetry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_audit.py", line 27, in test_fixed_and_global_symmetry
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: orbitcover.py [-h] {compile} ...
+orbitcover.py: error: argument {compile}: invalid choice: 'audit' (choose from compile)
+
+
+======================================================================
+FAIL: test_incomplete_never_promoted (test_audit.Audit.test_incomplete_never_promoted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_audit.py", line 37, in test_incomplete_never_promoted
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: orbitcover.py [-h] {compile} ...
+orbitcover.py: error: argument {compile}: invalid choice: 'audit' (choose from compile)
+
+
+======================================================================
+FAIL: test_invalid_witness_geometry (test_audit.Audit.test_invalid_witness_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab/orbit-cover--5abd1a--p16/tests/test_audit.py", line 62, in test_invalid_witness_geometry
+    self.assertIn("witness", result.stderr)
+AssertionError: 'witness' not found in "usage: orbitcover.py [-h] {compile} ...\norbitcover.py: error: argument {compile}: invalid choice: 'audit' (choose from compile)\n"
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.900s
+
+FAILED (failures=4)

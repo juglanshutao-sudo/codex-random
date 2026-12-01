@@ -1,0 +1,10 @@
+Conflict at line 5, columns 1 and 6 (path root)
+  ?z = pair(tip, node(box(?z)))
+  A variable occurs inside its own proposed image; a finite tree cannot satisfy this equation.
+Necessary equations in this conflict
+     3 | ?x = node(?y)
+     4 | ?y = box(?z)
+     5 | ?z = pair(tip, ?x)
+Bindings used in the derivation
+  line 3, path root: bind ?x
+  line 4, path root: bind ?y

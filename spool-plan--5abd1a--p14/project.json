@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-5abd1a",
+  "project_id": "20261201-5abd1a-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "name": "SpoolPlan",
+  "title": "SpoolPlan · 章节交付台",
+  "category": "C",
+  "project_path": "spool-plan--5abd1a--p14",
+  "summary": "从混合时基章节表和 PCM 母带编译本地音频与三份章节交换文件，以 ffprobe 和逐流摘要复核交付。",
+  "core_mechanism": "有理秒边界按目标格式量化，独立解析交换文件，与真实媒体的章节及 PCM 完整性对账。",
+  "entry": "README.md",
+  "run": "python3 spoolplan.py audit examples/four-cues.tsv examples/four-cues.wav evidence/delivery",
+  "preview": "evidence/delivery/episode.mka",
+  "sample": "examples/four-cues.wav",
+  "status": "已通过独立评审",
+  "research": false,
+  "demand_driven": true,
+  "keywords": [
+    "podcast",
+    "chapter",
+    "FFmetadata",
+    "Audacity",
+    "timebase",
+    "PCM"
+  ],
+  "runtime": "Python 3.10+, FFmpeg and ffprobe; verified on Python 3.12.14 and FFmpeg 7.1.5",
+  "versions": {
+    "V0": "evidence/v0.json",
+    "V1": "0ce1ef0",
+    "V2": "evidence/v2.sha256",
+    "V3": "evidence/v3.sha256"
+  },
+  "evidence": [
+    "evidence/delivery",
+    "evidence/v3.json",
+    "evidence/iterations.md",
+    "evidence/v3-tests.txt"
+  ],
+  "reviews": [
+    "../_lab/batches/20261201-5abd1a/reviews/p14-product.md"
+  ],
+  "source_sha256": "7ac5eed8391b4643fc1f95c7f502f1cb73bd6abe7930903359e5e3163d971f4d",
+  "version": "V3",
+  "review": "../_lab/batches/20261201-5abd1a/reviews/p14-product.md",
+  "review_reports": [
+    "../_lab/batches/20261201-5abd1a/reviews/p14-product.md"
+  ],
+  "demo": "evidence/delivery/episode.mka",
+  "verified_source_commit": "31aaf7db59872646def4c520d81bfc9ad941675c",
+  "registration_commit": "423745d37550be7bddb980a685633062058c80a6"
+}

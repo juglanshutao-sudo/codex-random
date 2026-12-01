@@ -1,5 +1,7 @@
 # codex-random
 
+[第 5abd1a 批交付报告与 16 项体验入口](_lab/batches/20261201-5abd1a/report.md)
+
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
 [批次 20261201-fe49a5ab 的 16 项作品、运行示例和独立复验](_lab/batches/20261201-fe49a5ab/report.md)
