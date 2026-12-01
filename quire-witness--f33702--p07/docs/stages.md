@@ -8,3 +8,7 @@
 
 新增命令行查询、CSV 对开与展纸表、来源索引及 A4 结构图。3 个新的导出和反查测试首先因缺少 CLI 而失败，完成后全套 6 项通过。执行 `python3 -B quire.py export examples/cabinet.json evidence/cabinet`；结果见目录。XML 重读获得 8 个材料节点、3 条边，双叶的展纸与实际翻阅次序分开输出。对公开记录执行 `python3 -B quire.py locate examples/jesus-qd2.json --folio 72`，返回第 11 帖第 3 位，无确证边。尚待独立审查与长帖打印核验。
 
+
+## V3 · 查找只有馆目编号的缺叶，重开交付包
+
+V1 留下的缺叶只能按位置查找。Cambridge UL MS Nn.2.41 将 503、509 留给已失叶；为这一实际编目习惯增加 absent_folio 字段、独立查询、纸面 †、可重新打开的 input.json。新增回归起初因未知选项/字段失败；实现后测试覆盖替换旧纸、重号、长帖分栏与冲突假说。执行 `python3 -B quire.py locate evidence/nn241/input.json --absent-folio 509` → 第 53 帖第 7 位，folio=null，证据 structure 和 numbering。完整套件 12 项通过，其中重开两份保存的完整包逐字节重建。两张实测 PDF 均为 A4 纵向且无裁边，详见[复核卡](verification.md)。本机验证止于打印文件，尚未进行实物装订核查。

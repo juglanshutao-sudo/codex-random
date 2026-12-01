@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "object": "Cambridge, University Library, MS Nn.2.41",
+  "sources": {
+    "structure": "Medieval Manuscripts in Cambridge Libraries: Cambridge, University Library, MS Nn.2.41, Vol. II, Collation, quire 53. Positions 1 and 7 lost in an eight-position gathering. https://medieval.lib.cam.ac.uk/catalogue/University%20Library/MS-NN-00002-00041",
+    "numbering": "Same catalogue, Physical Description / Foliation: the twentieth-century numbering reserves 503 and 509 for lost leaves. The six surviving labels are 504–508 and 510. https://medieval.lib.cam.ac.uk/catalogue/University%20Library/MS-NN-00002-00041"
+  },
+  "quires": [
+    {
+      "id": "53",
+      "materials": [
+        {
+          "id": "1",
+          "position": 1,
+          "status": "missing",
+          "folio": null,
+          "form": "unknown",
+          "remnant": "unrecorded",
+          "sources": [
+            "structure",
+            "numbering"
+          ],
+          "absent_folio": "503"
+        },
+        {
+          "id": "2",
+          "position": 2,
+          "status": "present",
+          "folio": "504",
+          "form": "unknown",
+          "remnant": "",
+          "sources": [
+            "structure",
+            "numbering"
+          ]
+        },
+        {
+          "id": "3",
+          "position": 3,
+          "status": "present",
+          "folio": "505",
+          "form": "unknown",
+          "remnant": "",
+          "sources": [
+            "structure",
+            "numbering"
+          ]
+        },
+        {
+          "id": "4",
+          "position": 4,
+          "status": "present",
+          "folio": "506",
+          "form": "unknown",
+          "remnant": "",
+          "sources": [
+            "structure",
+            "numbering"
+          ]
+        },
+        {
+          "id": "5",
+          "position": 5,
+          "status": "present",
+          "folio": "507",
+          "form": "unknown",
+          "remnant": "",
+          "sources": [
+            "structure",
+            "numbering"
+          ]
+        },
+        {
+          "id": "6",
+          "position": 6,
+          "status": "present",
+          "folio": "508",
+          "form": "unknown",
+          "remnant": "",
+          "sources": [
+            "structure",
+            "numbering"
+          ]
+        },
+        {
+          "id": "7",
+          "position": 7,
+          "status": "missing",
+          "folio": null,
+          "form": "unknown",
+          "remnant": "unrecorded",
+          "sources": [
+            "structure",
+            "numbering"
+          ],
+          "absent_folio": "509"
+        },
+        {
+          "id": "8",
+          "position": 8,
+          "status": "present",
+          "folio": "510",
+          "form": "unknown",
+          "remnant": "",
+          "sources": [
+            "structure",
+            "numbering"
+          ]
+        }
+      ],
+      "relations": [],
+      "openings": [
+        {
+          "left": "2",
+          "right": "3",
+          "between": []
+        },
+        {
+          "left": "3",
+          "right": "4",
+          "between": []
+        },
+        {
+          "left": "4",
+          "right": "5",
+          "between": []
+        },
+        {
+          "left": "5",
+          "right": "6",
+          "between": []
+        },
+        {
+          "left": "6",
+          "right": "8",
+          "between": [
+            "7"
+          ]
+        }
+      ]
+    }
+  ]
+}

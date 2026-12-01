@@ -79,7 +79,7 @@ def analyse(doc):
         for i, leaf in enumerate(items(q["leaves"], name + ".leaves"), 1):
             pos = str(i)
             at = f"quire {name}, position {pos}"
-            fields(leaf, ["status","folio","material","sources"], ["remnant","original"], at)
+            fields(leaf, ["status","folio","material","sources"], ["remnant","original","absent_folio"], at)
             status = choice(leaf["status"], ["present","added","replacement","missing"], at)
             folio = leaf["folio"]
             if folio is not None:
@@ -96,14 +96,20 @@ def analyse(doc):
                 remnant = choice(leaf["remnant"], ["stub","unseen","unrecorded"], at)
             materials[pos] = dict(id=pos, position=i, status=status, folio=folio,
                                   form=form, remnant=remnant, sources=citations(leaf, at))
+            if "absent_folio" in leaf:
+                if status != "missing":
+                    raise RecordError(f"{at}: absent_folio applies only to absent material")
+                materials[pos]["absent_folio"] = label(leaf["absent_folio"], at + ".absent_folio")
             position_order.append(pos)
             if status == "replacement":
                 original = leaf["original"]
-                fields(original, ["remnant","sources"], [], at + ".original")
+                fields(original, ["remnant","sources"], ["absent_folio"], at + ".original")
                 remnant = choice(original["remnant"], ["stub","unseen","unrecorded"], at)
                 key = pos + ".original"
                 materials[key] = dict(id=key, position=i, status="superseded", folio=None,
                                       form="unknown", remnant=remnant, sources=citations(original, at))
+                if "absent_folio" in original:
+                    materials[key]["absent_folio"] = label(original["absent_folio"], at + ".original.absent_folio")
         relations = []
         edges = set()
         partners = {}

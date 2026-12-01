@@ -57,6 +57,8 @@ def paper_files(report):
                     element(g,"line",x1=14,y1=y+7,x2=196,y2=y+7,stroke="#dae0e1",stroke_width=".25")
                     text_at(g,74,y+1,n["id"],3.2)
                     folio = n["folio"]
+                    if "absent_folio" in n:
+                        folio = "† " + n["absent_folio"]
                     if folio is None:
                         folio = "—" if n["status"] in ("missing","superseded") else "[unnumbered]"
                     text_at(g,106,y+1,short(folio,12),3.4)
@@ -90,6 +92,7 @@ def paper_files(report):
                     text_at(svg,x,y+3.7,short(", ".join(source_ids[s] for s in e["sources"]),32),2.6,fill="#4b5c63")
                 text_at(svg,14,265,"Solid line = attested fold     ·     Dashed line = proposed fold",3.3)
                 text_at(svg,14,272,"Hollow dot = absent or superseded material     ·     Arrow = line continues",3.1)
-                text_at(svg,14,280,"See materials.csv and sources.csv for complete labels and evidence.",3.1)
+                text_at(svg,14,276,"† = catalogue number assigned to absent material",2.9)
+                text_at(svg,14,283,"See materials.csv and sources.csv for complete labels and evidence.",3.1)
                 yield f"q{qi:03d}-{page:02d}.svg", ET.tostring(svg,encoding="utf-8",xml_declaration=True)
 

@@ -24,11 +24,12 @@ def save_table(path, header, rows):
         writer.writerows(rows)
 
 
-def export(report, dest):
+def export(doc, report, dest):
     if os.path.lexists(dest):
         raise RecordError(f"output already exists: {dest}; choose a new directory")
     staging = Path(tempfile.mkdtemp(prefix=".quire-",dir=dest.parent))
     try:
+        (staging / "input.json").write_text(json_text(doc),encoding="utf-8")
         (staging / "record.json").write_text(json_text(report),encoding="utf-8")
         sources = [(f"S{i}",k,v) for i,(k,v) in enumerate(report["sources"].items(),1)]
         source_ids = {k:i for i,k,_ in sources}
@@ -39,14 +40,14 @@ def export(report, dest):
                 return " ".join(source_ids[s] for s in n["sources"])
             by_id = {n["id"]:n for n in q["materials"]}
             for n in q["materials"]:
-                materials.append([q["id"],n["id"],n["position"],n["folio"],n["status"],n["form"],n["remnant"],refs(n)])
+                materials.append([q["id"],n["id"],n["position"],n["folio"],n.get("absent_folio"),n["status"],n["form"],n["remnant"],refs(n)])
             for e in q["relations"]:
                 a,b = e["ends"]
                 sheets.append([q["id"],e["id"],e["certainty"],a,b,b+".v",a+".r",a+".v",b+".r",refs(e)])
             for o in q["openings"]:
                 a,b = o["left"],o["right"]
                 openings.append([q["id"],a+".v",by_id[a]["folio"],b+".r",by_id[b]["folio"]," ".join(o["between"])])
-        save_table(staging / "materials.csv",["quire","material_id","position","folio","status","form","remnant","sources"],materials)
+        save_table(staging / "materials.csv",["quire","material_id","position","folio","absent_folio","status","form","remnant","sources"],materials)
         save_table(staging / "sheets.csv",["quire","relation","certainty","first","last","outer_left","outer_right","inner_left","inner_right","sources"],sheets)
         save_table(staging / "openings.csv",["quire","verso_material","verso_folio","recto_material","recto_folio","missing_between"],openings)
         for filename,data in paper_files(report):
@@ -64,7 +65,12 @@ def locate(report, args):
         if args.quire is not None and q["id"] != args.quire:
             continue
         for n in q["materials"]:
-            match = n["id"] == args.material if args.material is not None else n["folio"] == args.folio
+            if args.material is not None:
+                match = n["id"] == args.material
+            elif args.absent_folio is not None:
+                match = n.get("absent_folio") == args.absent_folio
+            else:
+                match = n["folio"] == args.folio
             if not match:
                 continue
             source_keys.update(n["sources"])
@@ -89,6 +95,7 @@ def main(argv=None):
         p.add_argument("record",type=Path)
     group = find.add_mutually_exclusive_group(required=True)
     group.add_argument("--folio",help="exact current folio label (return all matches)")
+    group.add_argument("--absent-folio",help="exact number assigned to missing or superseded material")
     group.add_argument("--material",help="position or original, e.g. 5.original; requires --quire")
     find.add_argument("--quire",help="exact quire identifier")
     dump.add_argument("directory",type=Path)
@@ -96,13 +103,14 @@ def main(argv=None):
     if args.action == "locate" and args.material is not None and args.quire is None:
         parser.error("--material requires --quire")
     try:
-        report = analyse(read_record(args.record))
+        doc = read_record(args.record)
+        report = analyse(doc)
         if args.action == "locate":
             result = locate(report,args)
             print(json_text(result),end="")
             return 0 if result["hits"] else 1
         if args.action == "export":
-            export(report,args.directory)
+            export(doc,report,args.directory)
             print(f"Exported {args.directory}")
         else:
             print(report["object"])
