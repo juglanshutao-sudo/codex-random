@@ -25,13 +25,11 @@ def interval(draws):
     return dict(zip(("lo95", "hi95"), np.quantile(draws, [.025, .975]).tolist()))
 
 
-def analyze(raw, directory, maps=32, reps=4, seed=SEED):
+def checked_surveys(raw, maps, reps, seed):
     if maps < 1 or reps < 1 or seed < 0:
         raise ValueError("require positive maps/reps and a nonnegative seed")
     regime_ids = {key: i for i,key in enumerate(regimes())}
     seen = set()
-    summaries = defaultdict(list)
-    paired = defaultdict(dict)
     with gzip.open(raw, "rt", newline="") as f:
         for row in csv.DictReader(f):
             regime = (row["boundary"], row["pattern"], row["margin"], int(row["plots"]))
@@ -45,16 +43,20 @@ def analyze(raw, directory, maps=32, reps=4, seed=SEED):
             if survey_id in seen:
                 raise ValueError(f"duplicate survey {survey_id}")
             seen.add(survey_id)
-            summaries[(*regime, design)].append(row)
-            if design in ("nearest", "stratified"):
-                surveys = paired[regime].setdefault(int(row["map_id"]), defaultdict(dict))
-                rep = int(row["rep"])
-                if rep in surveys[design]:
-                    raise ValueError("duplicate record in paired designs")
-                surveys[design][rep] = (float(row["observed_ae"]), float(row["chao2_ae"]))
+            yield regime, design, map_id, rep, row
     expected = len(regime_ids) * len(PLOTS) * maps * reps * len(DESIGNS)
     if len(seen) != expected:
         raise ValueError(f"incomplete factorial experiment: found {len(seen)} of {expected} surveys")
+
+
+def analyze(raw, directory, maps=32, reps=4, seed=SEED):
+    summaries = defaultdict(list)
+    paired = defaultdict(dict)
+    for regime,design,map_id,rep,row in checked_surveys(raw,maps,reps,seed):
+        summaries[(*regime,design)].append(row)
+        if design in ("nearest","stratified"):
+            surveys=paired[regime].setdefault(map_id,defaultdict(dict))
+            surveys[design][rep]=(float(row["observed_ae"]),float(row["chao2_ae"]))
     labels = ("boundary", "pattern", "margin", "plots", "design")
     summary = []
     for group, records in sorted(summaries.items()):

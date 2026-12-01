@@ -13,3 +13,7 @@ The full run added all registered sampling regimes, both occupancy distributions
 ## V2 · reject incomplete experiment input
 
 The reproduction reviewer removed paired records from one benchmark map. V1 silently omitted the map and generated changed confidence limits. Analysis now validates the full preregistered cross-product, including map, replicate, regime number, base seed, budget and all three designs. Deliberately nondefault experiment sizes can be supplied explicitly. Regressions remove both paired design records while keeping the comparison design, duplicate a uniform draw and splice a foreign seed. Verification recomputed the original primary table byte-for-byte; see evidence/v2-tests.txt.
+
+## V3 · compare plans under a travel budget
+
+V1 measured grid travel but fixed plot count across layouts. The new follow-up selects among the tested combinations using even-numbered maps and scores each chosen plan on the held-out odd maps. No held-out errors enter the selector. Mean budget, realized cost and realized violation fraction are separate. A constructed train/test reversal and a budget with no feasible plan are regression-tested. The 48-row result records regime-specific recommendations and the level of uncertainty about what actual field travel costs. The original complete-data gate and primary estimate were rerun and verified unchanged.
