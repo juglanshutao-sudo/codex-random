@@ -5,7 +5,7 @@
   "category": "F",
   "owner": "/root/p02",
   "version": "3.0",
-  "status": "awaiting_final_independent_retest",
+  "status": "研发及独立复验通过",
   "purpose": "检验把非均匀权重误当均匀时，集齐概率与分位预算的偏差",
   "mechanism": "带权子集整数动态规划、均匀计数链及种子化逐卡抽样",
   "commands": {
@@ -13,5 +13,17 @@
     "verify": "python3 -B verify.py",
     "experiment": "python3 experiment.py --out /tmp/coupon-cabinet-study",
     "audit": "python3 -B audit.py examples/museum.json --draws 23"
-  }
+  },
+  "batch_id": "20261201-b7f31",
+  "project_path": "coupon-cabinet--b7f31--p02",
+  "core_mechanism": "对非均匀有限卡组作子集动态规划求集齐时间分布，与均匀近似及模拟比对",
+  "verified_commit": "b6616c5d4df6be23aabfbfd8f178f7d7c7464e8a",
+  "verified_project_tree": "33eba9db732078d20f8cbc56d1cca9d53e1fa68f",
+  "review": "../_lab/batches/20261201-b7f31/report.md",
+  "independent_reviews": [
+    "../_lab/batches/20261201-b7f31/reviews/P02-p01.md",
+    "../_lab/batches/20261201-b7f31/reviews/P02-p03.md",
+    "../_lab/batches/20261201-b7f31/reviews/P02-p04.md"
+  ],
+  "demo": "README.md"
 }
