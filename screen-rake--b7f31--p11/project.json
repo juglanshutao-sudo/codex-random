@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261201-b7f31",
+  "project_id": "20261201-b7f31-P11",
+  "slot": "P11",
+  "name": "screen-rake",
+  "title": "Screen Rake · 排线制版",
+  "category": "D",
+  "owner": "/root/p11",
+  "project_path": "screen-rake--b7f31--p11",
+  "purpose": "版画作者依图像灰阶控制平行排线",
+  "main_user_action": "编辑纸幅、笔尖、色阶和角度配方，将灰阶画稿制为毫米制分层钢笔 SVG",
+  "core_mechanism": "以墨宽、线距估计叠层覆盖，通过线位次序与沿线曝光阈值交点形成连续笔划，再按半笔宽裁切",
+  "inputs_outputs": "JPEG、PNG、PGM/PPM、WebP 与 JSON 配方 → SVG 和纸上行程统计",
+  "keywords": ["版画", "绘图机", "排线", "灰阶", "SVG"],
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "commands": {
+    "run": "python screen_rake.py render examples/headland.rake.json my-print.svg",
+    "test": "python -m unittest discover -s tests -v",
+    "tone_check": "python evidence/check_tones.py"
+  },
+  "demo": "examples/headland.svg",
+  "preview": "examples/headland-proof.png",
+  "evidence": "evidence/stages.md"
+}
