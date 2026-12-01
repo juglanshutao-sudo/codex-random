@@ -5,6 +5,7 @@ import csv
 from dataclasses import dataclass
 import json
 import math
+import os
 from pathlib import Path
 import sys
 
@@ -60,6 +61,15 @@ def measure(png):
                 region.right = max(region.right, x)
                 region.bottom = y
     return regions
+
+
+def unique_object(pairs):
+    record = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError(f"duplicate JSON key: {key}")
+        record[key] = value
+    return record
 
 
 def table(dataset, key):
@@ -167,6 +177,7 @@ def audit(dataset, root, inventory=False):
     if not images:
         yield row("dataset", issues="empty_image_table")
     referenced = {}
+    inventory_names = set()
     for iid in sorted(images.keys() | annotations.keys()):
         annotation = annotations.get(iid)
         if annotation is None:
@@ -184,6 +195,7 @@ def audit(dataset, root, inventory=False):
         if path in referenced:
             yield row("image", iid, name, issues="reused_mask_file", detail=f"also used by image {referenced[path]}")
         referenced[path] = iid
+        inventory_names.add(Path(os.path.normpath(name)))
         try:
             shape, measured = read_mask(path)
         except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
@@ -201,7 +213,7 @@ def audit(dataset, root, inventory=False):
         yield from reconcile(iid, name, declared, measured, categories)
     if inventory:
         for path in sorted(root.rglob("*")):
-            if path.suffix.lower() == ".png" and path.is_file() and path.resolve() not in referenced:
+            if path.suffix.lower() == ".png" and (path.is_file() or path.is_symlink()) and path.relative_to(root) not in inventory_names:
                 yield row("file", name=str(path.relative_to(root)), issues="unreferenced_png")
 
 
@@ -216,7 +228,7 @@ def main():
         if not root.is_dir():
             raise ValueError("mask_directory must be a directory")
         with args.annotation_json.open(encoding="utf-8") as fp:
-            dataset = json.load(fp)
+            dataset = json.load(fp, object_pairs_hook=unique_object)
         writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         rows = bad = 0
@@ -224,8 +236,13 @@ def main():
             rows += 1
             bad += bool(record.get("issues"))
             writer.writerow(record)
+        sys.stdout.flush()
     except (OSError, ValueError, RuntimeError) as exc:
-        print(f"input error: {exc}", file=sys.stderr)
+        # After a buffered write error, prevent a second failing flush at exit.
+        if isinstance(exc, OSError):
+            with open(os.devnull, "wb") as sink:
+                os.dup2(sink.fileno(), sys.stdout.fileno())
+        print(f"audit error: {exc}", file=sys.stderr)
         return 2
     print(f"rows={rows} rows_with_issues={bad}", file=sys.stderr)
     return 1 if bad else 0
