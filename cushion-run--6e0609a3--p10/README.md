@@ -2,7 +2,7 @@
 
 在五张原创球台上调整白球出发角度与力度，依次穿过编号球靶。库边和木障会反弹，条纹陷阱会结束本局。带菱形的目标必须在本杆先碰过库边才能点亮。
 
-![真实桌面游玩画面](evidence/desktop.png)
+![真实桌面游玩画面](evidence/v2/desktop.png)
 
 ## 开始游玩
 
@@ -34,8 +34,9 @@ node tests/campaign.mjs
 python tests/browser.py http://127.0.0.1:3610
 ```
 
-- [可运行页面](index.html) · [手机画面](evidence/mobile.png) · [五台全清画面](evidence/finale.png)
+- [可运行页面](index.html) · [手机画面](evidence/v2/mobile.png) · [五台全清画面](evidence/v2/finale.png)
 - [V0 高速碰撞与角点算例](docs/V0.md) · [V1 浏览器功能和画面实测](docs/V1.md)
+- [V1 独立盲审](docs/reviews/blind-v1.md) · [V1 独立功能复核](docs/reviews/game-v1.md) · [V2 小屏修正与前后对照](docs/V2.md)
 - [四种设计取舍、三个公开参照及具体差距](docs/design.md) · [五台标准杆输入](tests/witnesses.json)
 
 ## 物理与复现边界

@@ -27,13 +27,14 @@ export function furniture(level){
 export function drawTargets(level,next){
  by('targets').innerHTML=level.targets.map((t,i)=>{
    const done=i<next,active=i===next;
-   const ring=active?'#f5c467':done?'#87aa89':'#d5dbc3';
-   const ink=active?'#604018':done?'#b2c9a8':'#2c513d';
+   const ring=active?'#f5c467':done?'#87aa89':'#123b32';
+   const ink=active?'#513513':done?'#b2c9a8':'#f4eed0';
    return `<g transform="translate(${t.x} ${t.y})">
    ${active?circle(0,0,27,'fill="none" stroke="#ffe1a1" opacity=".8" stroke-width="1.2" stroke-dasharray="4 5"'):''}
    ${circle(1,3,t.r+2,'fill="#123d2c" opacity=".65"')}${circle(0,0,t.r+1,'fill="'+ring+'" stroke="'+ink+'" stroke-width="2"')}${circle(0,0,t.r-3,'fill="none" stroke="'+ink+'" opacity=".6"')}
-   <text y="1" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="${ink}">${done?'✓':i+1}</text>
-   ${t.bank&&!done?'<path d="M0 -36l5 5 -5 5 -5 -5z" fill="#ffdfa0" stroke="#37583f"/>':''}</g>`;
+   ${!done&&!active?'<path class="future-frame" d="M-13 -23h-10v10 M13 -23h10v10 M-13 23h-10v-10 M13 23h10v-10" fill="none" stroke="#e8e5be" stroke-width="2.4"/>':''}
+   <text class="target-number" y="1" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="${ink}">${done?'✓':i+1}</text>
+   ${t.bank&&!done?'<path class="bank-symbol" d="M0 -40l7 7 -7 7 -7 -7z" fill="#ffdfa0" stroke="#37583f"/>':''}</g>`;
  }).join('');
 }
 export function drawBall(pos){

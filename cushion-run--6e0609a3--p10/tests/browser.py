@@ -8,7 +8,8 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:3610'
 WITNESSES = json.loads((ROOT/'tests/witnesses.json').read_text())
-OUT = ROOT/'evidence'
+OUT = Path(os.environ.get('CUSHION_EVIDENCE', ROOT/'evidence/v2'))
+OUT.mkdir(parents=True,exist_ok=True)
 
 def sliders(page, angle, power):
     for name, value, low, high in [('angle',angle,0,359),('power',power,1,100)]:
@@ -84,6 +85,10 @@ with sync_playwright() as pw:
     m=mobile.new_page();m.goto(URL);expect(m.locator('#level-name')).to_have_text('开球线')
     m.screenshot(path=OUT/'mobile.png',full_page=True)
     assert m.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    expect(m.locator('.legend')).to_contain_text('待命中靶')
+    assert m.locator('.target-number').nth(1).bounding_box()['height'] >= 13
+    assert m.locator('.future-frame').bounding_box()['width'] >= 19
+    assert m.locator('.scorecard').bounding_box()['y'] < m.locator('#note').bounding_box()['y']
     cdp=mobile.new_cdp_session(m)
     sx,sy=board_point(m,300,290)
     ex,ey=board_point(m,335,219)
