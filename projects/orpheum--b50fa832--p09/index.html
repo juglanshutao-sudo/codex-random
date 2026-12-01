@@ -4,9 +4,10 @@
 <header><div class="wrap mast"><div class="wordmark"><span class="monogram" aria-hidden="true">O</span> ORPHEUM <small>THEATRE</small></div><nav aria-label="演出工具"><button id="help">排练手册</button><button id="archive">场次与存档 ↗</button></nav></div></header>
 <main class="wrap">
 <section class="intro"><div><p class="kicker"><span></span> UNDERSTUDY AT THE ORPHEUM</p><h1>替场，开幕<span>。</span></h1><p class="lede">主演临场失声。你有两名场务、一把旧椅，要让替角演完《末班渡船》。</p></div><div class="ticket"><div><small>ADMIT ONE</small><strong>夜场演出</strong></div><b id="ticket-no"></b></div></section>
-<div class="layout">
+<div class="layout" id="layout" data-pane="desk">
+<div class="mobile-tabs" aria-label="演出面板"><button data-pane="desk" aria-pressed="true">叫场调度</button><button data-pane="next" aria-pressed="false">待命后三拍</button><button data-pane="line" aria-pressed="false">台上对白</button></div>
 <section class="stage-column" aria-labelledby="act-title">
-<div class="stage-card"><div class="stage-head"><div><span id="act-id" class="light-label"></span><h2 id="act-title"></h2></div><div class="pips" id="pips" aria-label="本幕进度"></div></div>
+<div class="stage-card"><div class="stage-head"><div><span id="act-id" class="light-label"></span><h2 id="act-title"></h2></div><div class="stage-tools"><button id="select-cast">选替角</button><div class="pips" id="pips" aria-label="本幕进度"></div></div></div>
 <div class="scene" role="img" id="scene"><div class="beam"></div><img class="player" src="assets/actor.png" alt=""><img class="prop" src="assets/chair.png" alt=""></div>
 <div id="stage-zones" class="zoneboard"></div></div>
 <div class="quoteplate"><span id="speech-label" class="kicker"></span><p id="line"></p><small id="stage-note"></small></div>
@@ -19,7 +20,7 @@
 <div class="crew"><div class="crew-title"><b>提词员 · 阿乔</b><span id="book-status"></span></div><div class="row"><button data-cmd="al">← 走位</button><button data-cmd="ar">走位 →</button><button data-cmd="book">温词 +1</button><button data-cmd="role">换角</button></div></div>
 <div class="crew"><div class="crew-title"><b>换景员 · 阿岑</b><span id="set-status"></span></div><div class="row"><button data-cmd="cl">← 搬椅</button><button data-cmd="cr">搬椅 →</button><button data-cmd="l0">灯 · 左岸</button><button data-cmd="l1">灯 · 台口</button><button data-cmd="l2">灯 · 右岸</button></div></div>
 <div class="rescue"><button data-cmd="extra">✦ 即兴续拍</button><span id="extra-note"></span></div>
-<div class="go-row"><button data-cmd="go" class="go"><strong>GO</strong><span>叫场执行</span><b>→</b></button><button id="undo">撤回</button></div><div id="verdict"></div>
+<div class="go-row"><button data-cmd="go" class="go"><strong>GO</strong><span>叫场执行</span><small id="call-state"></small><b>→</b></button><button id="undo">撤回</button></div><div id="verdict"></div>
 </div><div id="ending" hidden></div>
 <div class="stats"><div><strong id="clear-stat"></strong><small>准点提示</small></div><div><strong id="reveal-stat"></strong><small>保住揭示</small></div><button id="history">演出日志 ↗</button></div>
 </section></div></main>

@@ -8,3 +8,31 @@ dialog{border:1px solid var(--ink);border-top:5px solid var(--red);background:va
 @media(max-width:900px){.layout{gap:14px;grid-template-columns:minmax(0,1fr) minmax(305px,.93fr)}.desk{padding:14px}.wrap{width:94%}.stage-head{padding:9px 12px}}
 @media(max-width:700px){.wrap{width:92%}.mast{height:54px}.wordmark{font-size:17px;gap:6px}.monogram{width:21px;height:23px;font-size:17px}.wordmark small{display:none}nav{gap:8px}nav button{font-size:12px;padding:10px 0}.intro{margin:18px 0 16px}.ticket{display:none}.kicker{font-size:9px}h1{font-size:44px;margin:4px 0}.lede{font-size:13px;line-height:1.65}.layout{display:flex;flex-direction:column;gap:12px}.stage-column{display:contents}.stage-card{width:100%;order:0}.quoteplate{order:1;margin:0;width:100%;padding:5px 0 5px 10px}.quoteplate p{font-size:15px;line-height:1.6}.stage-head h2{font-size:19px}.stage-head{padding:6px 10px}.scene{aspect-ratio:960/405;background-size:100% 113%;background-position:center 75%}.zoneboard{padding:5px 3px}.desk{order:2;width:100%}.section-cap{order:3;width:100%;margin-top:9px}#preview{width:100%;order:4}.row button,.rescue button,.barbtn{min-height:44px}.stats button,#undo{min-height:44px}.go{min-height:48px}.desk-cap{margin-top:13px}.preview-item small{font-size:11px}.ticket,.mobilejump{display:none}footer{margin-top:20px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}[hidden]{display:none!important}
+
+.mobile-tabs,#call-state{display:none}
+.pips i{width:9px;height:14px;border-color:#d4cab5}.pips .past{background:#e0d4bb}.pips .current{background:#ff8265;border-color:#ff8265}
+.row button:disabled,.rescue button:disabled{color:#625e54;background:#e7e3d8;border-color:#b9b1a2}
+@media(max-width:700px){
+  body{padding-bottom:74px}
+  .intro{margin:12px 0}.intro h1{font-size:36px}.intro .lede{font-size:12px}.intro .kicker{font-size:8px}
+  .layout{gap:8px}.stage-head>div:first-child{display:flex;align-items:center;gap:10px}.stage-head h2{font-size:17px}
+  .scene{aspect-ratio:960/310;background-size:100% 148%;background-position:center 79%}
+  .scene .player{width:15%}.scene .prop{width:13%}.zoneboard>div{display:flex;justify-content:center;align-items:center;gap:5px}
+  .zoneboard b,.zoneboard small{font-size:10px}.zoneboard{padding:5px 2px}
+  .mobile-tabs{order:1;display:flex;position:sticky;top:0;z-index:4;width:100%;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .mobile-tabs button{flex:1;min-height:42px;background:transparent;border:0;border-bottom:3px solid transparent;font-size:13px;color:var(--muted)}
+  .mobile-tabs button[aria-pressed=true]{color:var(--red);font-weight:750;border-bottom-color:var(--red)}
+  .layout:not([data-pane=desk]) .desk,.layout:not([data-pane=line]) .quoteplate,.layout:not([data-pane=next]) .section-cap,.layout:not([data-pane=next]) #preview{display:none}
+  .quoteplate{order:2}.desk{padding:12px}.cue-kicker>span{font-size:10px}#cue-title{font-size:25px;margin:4px 0}
+  .desk-cap{margin-top:9px;padding:8px 0 3px}.crew{padding:7px 0}.rescue{padding:7px 0}.rescue button{min-height:38px}
+  .crew .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .crew+.crew .row{grid-template-columns:repeat(5,minmax(0,1fr))}.row button{font-size:12px;white-space:nowrap;padding:4px 1px}
+  .go-row{position:fixed;z-index:5;bottom:0;left:0;right:0;gap:12px;padding:7px 4% max(7px,env(safe-area-inset-bottom));border-top:1px solid #b8ac99;background:var(--page)}
+  #call-state{display:inline;margin-left:auto;font-size:11px}.go b{margin-left:0}#verdict{padding:4px 0 8px}
+}
+
+.stage-tools{display:flex;align-items:center;gap:12px}.stage-tools button{font:600 12px var(--sans);color:#f5dfb9;background:transparent;border:1px solid #a69b82;padding:5px 8px;border-radius:2px}
+.stage-tools button:hover{background:#494434}.cast-list{margin:10px 0;border:1px solid var(--line);padding:8px 12px}.cast-list legend{font:700 16px var(--serif);padding:0 5px}
+.cast-card{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:6px 1px}.cast-card+label{border-top:1px dotted var(--faint)}.cast-card input{accent-color:var(--red);margin-top:6px}
+.cast-card b,.cast-card small{display:block}.cast-card small{color:var(--muted);font-size:13px}
+@media(max-width:700px){.stage-tools{gap:6px}.stage-tools button{padding:3px 5px;font-size:11px}.pips{gap:3px}.pips i{width:6px;height:11px}}

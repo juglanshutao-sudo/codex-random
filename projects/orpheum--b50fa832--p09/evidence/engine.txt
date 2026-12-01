@@ -4,4 +4,12 @@ seed 3 双线并行 perfect 18 of 18; reveals 3 /3; idle closes at beat 12 ; ext
 seed 4 道具预置 perfect 18 of 18; reveals 3 /3; idle closes at beat 12 ; extensions 3
 seed 5 一人两角 perfect 18 of 18; reveals 3 /3; idle closes at beat 12 ; extensions 3
 seed 6 双线并行 perfect 18 of 18; reveals 3 /3; idle closes at beat 12 ; extensions 2
+alternate cast 余汀, seed 1 perfect 18 of 18; distinct from default script
+alternate cast 余汀, seed 2 perfect 18 of 18; distinct from default script
+alternate cast 余汀, seed 3 perfect 18 of 18; distinct from default script
+alternate cast 余汀, seed 4 perfect 18 of 18; distinct from default script
+alternate cast 余汀, seed 5 perfect 18 of 18; distinct from default script
+alternate cast 余汀, seed 6 perfect 18 of 18; distinct from default script
+Direct counterfactual #03: identical alternate action sequence with Yu wins 18/18 and 3/3; with Li loses at beat 18 with 12/18 and 1/3.
+PASS: six legacy v1 wins, v2 explicit cast, missing/fractional scenario rejection, cast-specific bank capacity, role refill and reveal voice.
 PASS: six different winning action streams; blocked road; crew exclusivity; act limit; altered dialogue; strict input checking; immutable reconstruction.
