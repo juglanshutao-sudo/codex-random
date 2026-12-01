@@ -31,6 +31,25 @@ class Interface(unittest.TestCase):
         self.assertIn('{"A, B"}', report.stdout)
         self.assertIn('{A, B}', report.stdout)
 
+    def test_witness_does_not_expand_full_join(self):
+        import tempfile
+        names = list("ABCDEF")
+        spec = {"attributes":names, "fds":[], "parts":[[c] for c in names]}
+        rows = [[i] * 6 for i in range(6)]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/"schema.json"
+            path.write_text(json.dumps(spec))
+            before = run("instance", path, "-", stdin=json.dumps(rows))
+            self.assertEqual(before.returncode, 2)
+            found = run("witness", path, "-", "--tuple", "[0,1,2,3,4,5]", stdin=json.dumps(rows))
+            self.assertEqual(found.returncode, 0, found.stderr)
+            result = json.loads(found.stdout)
+            self.assertTrue(result["lossy_witness"])
+            self.assertEqual([p["source_row"] for p in result["parts"]], list(range(1,7)))
+            for candidate, expected in [([0]*6,"original"),([9]*6,"absent")]:
+                out = run("witness", path, "-", "--tuple", json.dumps(candidate), stdin=json.dumps(rows))
+                self.assertEqual(json.loads(out.stdout)["classification"], expected)
+
     def test_input_errors(self):
         for raw in ('{', '{"attributes":[],"attributes":["A"]}', '[]'):
             got = run("analyze", "-", stdin=raw)

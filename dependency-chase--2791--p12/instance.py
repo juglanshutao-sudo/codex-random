@@ -2,15 +2,19 @@
 from desk import array, parse
 
 
-def inspect_instance(spec, raw_rows):
-    p = parse(spec)
-    rows = []
-    for n, row in enumerate(array(raw_rows, "rows", 0, 256), 1):
-        array(row, f"row {n}", len(p.attrs), len(p.attrs))
-        if any(type(v) not in (str, int) for v in row):
-            raise ValueError(f"row {n} 值须为字符串或整数")
-        rows.append(tuple(row))
-    rows = list(dict.fromkeys(rows))
+def typed_row(raw, width, label):
+    array(raw, label, width, width)
+    if any(type(value) not in (str, int) for value in raw):
+        raise ValueError(f"{label} 值须为字符串或整数")
+    return tuple(raw)
+
+
+def read_rows(raw, width):
+    return [typed_row(row, width, f"row {n}")
+            for n, row in enumerate(array(raw, "rows", 0, 256), 1)]
+
+
+def fd_violations(p, rows):
     violations = []
     for fd, (lhs, rhs) in enumerate(p.fds, 1):
         left, right = p.indices(lhs), p.indices(rhs)
@@ -23,6 +27,35 @@ def inspect_instance(spec, raw_rows):
                 break
             seen.setdefault(key, (value, i))
 
+    return violations
+
+
+def witness(spec, raw_rows, raw_candidate):
+    p = parse(spec)
+    rows = read_rows(raw_rows, len(p.attrs))
+    candidate = typed_row(raw_candidate, len(p.attrs), "tuple")
+    matches = []
+    for part in p.parts:
+        cols = p.indices(part)
+        target = tuple(candidate[c] for c in cols)
+        source = next((n for n,row in enumerate(rows, 1)
+                       if tuple(row[c] for c in cols) == target), None)
+        matches.append(dict(attributes=p.names(part), values=list(target), source_row=source))
+    if candidate in rows:
+        classification = "original"
+    elif all(m["source_row"] is not None for m in matches):
+        classification = "spurious"
+    else:
+        classification = "absent"
+    violations = fd_violations(p, rows)
+    return dict(classification=classification, legal=not violations, violations=violations,
+                lossy_witness=classification == "spurious" and not violations, parts=matches)
+
+
+def inspect_instance(spec, raw_rows):
+    p = parse(spec)
+    rows = list(dict.fromkeys(read_rows(raw_rows, len(p.attrs))))
+    violations = fd_violations(p, rows)
     # None is an internal "unfilled" marker; accepted data contains no null.
     joined = [tuple(None for _ in p.attrs)]
     covered = 0

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from desk import analyze, replay
-from instance import inspect_instance
+from instance import inspect_instance, witness
 
 
 def unique_keys(pairs):
@@ -81,6 +81,10 @@ def main():
     inst = commands.add_parser("instance", help="投影并自然连接给定行，列出伪元组")
     inst.add_argument("spec")
     inst.add_argument("rows")
+    member = commands.add_parser("witness", help="核对指定元组是否由局部投影拼接产生")
+    member.add_argument("spec")
+    member.add_argument("rows")
+    member.add_argument("--tuple", dest="candidate", required=True, help="JSON 行数组")
     args = parser.parse_args()
     try:
         spec = read(args.spec)
@@ -90,6 +94,9 @@ def main():
         elif args.command == "replay":
             replay(spec, read(args.report))
             print("重放通过，合并步骤、饱和表与判定一致。")
+        elif args.command == "witness":
+            result = witness(spec, read(args.rows), json.loads(args.candidate))
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             print(json.dumps(inspect_instance(spec, read(args.rows)), ensure_ascii=False, indent=2))
     except (OSError, ValueError, RecursionError) as e:

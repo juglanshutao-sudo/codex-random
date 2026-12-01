@@ -59,3 +59,13 @@ sh verify.sh
 - [V0 探查原始输出](evidence/v0.txt) · [V1 交叉核查](evidence/crosscheck.txt) · [整套测试原始输出](evidence/verify.txt)
 - [三表证书样本](evidence/textbook-report.json) · [对应终端报告](evidence/textbook.txt)
 - [闭包与 chase](desk.py) · [独立实例投影连接](instance.py) · [穷举程序](research/crosscheck.py) · [迭代记录](research/iterations.md)
+
+## 直接核对一个可疑元组
+
+```sh
+python3 main.py witness examples/lossy.json examples/lossy-rows.json --tuple '[0,0,1]'
+```
+
+对于指定元组，在每张子表找一行具有相同投影值的原始记录。结果列出各投影的属性、值及来源行（从 1 起）。只要全部投影都出现且整个元组从未出现，它就是这次连接新增的元组。源关系同时满足原约束时，`lossy_witness` 才为真。该检查逐子表扫描给定源行，无须先展开自然连接。本例从第 1、2 行取得两张子表的值。[逐表证据](evidence/v3/witness.json)
+
+V2 修正了合法属性名含逗号时的输出歧义。单一属性显示为 `{"A, B"}`，同名字符构成的复合键显示为 `{A, B}`。V3 在六个单列、每列六值的 46,656 行潜在连接上，直接定位一个新增元组的六条源行。原有全量连接上限仍适用于列举全部新增元组。[回归和交叉核验](evidence/v3/verify.txt)
