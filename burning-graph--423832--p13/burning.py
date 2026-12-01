@@ -53,29 +53,66 @@ class Graph:
         if any(type(h) is not int or h < 0 for h in self.chips.values()):
             raise ValueError("all chip heights must be nonnegative integers")
 
+    def _firing_batch(self, v, heights):
+        degree = self.degree[v]
+        loss = degree - self.adj[v].get(v, 0)
+        # k repetitions of (v,w) are legal if v can fire at each pair's
+        # start and w can fire after receiving the v--w bundle.
+        best_pair = None
+        best_repeats = 1
+        for w, copies in self.adj[v].items():
+            if w in (v, self.sink) or copies < 2:
+                continue
+            surplus_w = heights[w] + copies - self.degree[w]
+            if surplus_w < 0:
+                continue
+            external_v = loss - copies
+            external_w = self.degree[w] - self.adj[w].get(w, 0) - copies
+            limits = []
+            if external_v:
+                limits.append((heights[v] - degree) // external_v)
+            if external_w:
+                limits.append(surplus_w // external_w)
+            # Sink connectivity guarantees an external edge at one endpoint.
+            repeats = 1 + min(limits)
+            if repeats > best_repeats:
+                best_pair, best_repeats = w, repeats
+        if best_pair is not None:
+            return (v, best_pair), best_repeats
+        return (v,), 1 + (heights[v] - degree) // loss
+
     def stabilize(self):
         heights = dict(self.chips)
         fires = dict.fromkeys(self.sites, 0)
         queue = deque(v for v in self.sites if heights[v] >= self.degree[v])
+        scheduled = set(queue)
         flux = 0
+
+        def enqueue(v):
+            if heights[v] >= self.degree[v] and v not in scheduled:
+                scheduled.add(v)
+                queue.append(v)
+
         while queue:
             v = queue.popleft()
-            degree = self.degree[v]
-            loss = degree - self.adj[v].get(v, 0)
-            # Last legal firing starts with at least degree grains, even with loops.
-            batch = 1 + (heights[v] - degree) // loss
-            heights[v] -= batch * loss
-            fires[v] += batch
-            for w, count in self.adj[v].items():
-                if w == v:
-                    continue
-                if w == self.sink:
-                    flux += batch * count
-                    continue
-                old = heights[w]
-                heights[w] += batch * count
-                if old < self.degree[w] <= heights[w]:
-                    queue.append(w)
+            scheduled.remove(v)
+            if heights[v] < self.degree[v]:
+                continue  # Already stabilized as the second endpoint of a pair.
+            group, count = self._firing_batch(v, heights)
+            for site in group:
+                fires[site] += count
+                for w, copies in self.adj[site].items():
+                    if w in group:
+                        continue  # Internal transfers cancel after a complete batch.
+                    moved = count * copies
+                    heights[site] -= moved
+                    if w == self.sink:
+                        flux += moved
+                    else:
+                        heights[w] += moved
+                        enqueue(w)
+            for site in group:
+                enqueue(site)
         return heights, fires, flux
 
     def burn(self, heights):
