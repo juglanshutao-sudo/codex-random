@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停渡簿 · 六章散文</title><link rel="stylesheet" href="paper.css">
+<script defer src="wheel.js"></script><script defer src="score.js"></script><script defer src="reader.js"></script>
+</head><body>
+<header class="mast"><b>停渡簿</b><span>北岸渡口　/　末班交接</span><button type="button" id="print">打印此卷</button></header>
+<main>
+<aside><div class="jacket"><div class="cover-text"><p>北岸　—　南岸</p><h1>停渡簿</h1><p class="subtitle">末班船的六章散文</p></div><canvas id="ferry" width="720" height="280" aria-hidden="true"></canvas></div>
+<form id="compose"><label for="seed">种子</label><div class="seed"><input id="seed" required value="芦花白" autocomplete="off"><button type="button" id="random" title="换一枚种子，并生成新卷">换种子</button></div>
+<label for="motif">交接物</label><select id="motif"><option value="button">白瓷扣</option><option value="letter">渡字戳</option><option value="bell">铜铃舌</option></select>
+<button class="primary" type="submit">用这枚种子排印</button></form><p id="status" role="status"></p>
+</aside>
+<article aria-labelledby="title"><div class="topline"><span>停渡簿　/　六章</span><span id="edition"></span></div>
+<h2 id="title"></h2><p class="folio" id="folio"></p>
+<div class="paper-meta"><a href="#hinge" id="jump">到第五章决定去向 ↓</a><button type="button" id="save">下载本卷文本</button></div>
+<div id="pages"></div><footer id="colophon"></footer></article></main>
+<noscript>请启用 JavaScript，或在此目录运行 node cli.cjs 阅读。</noscript>
+</body></html>
