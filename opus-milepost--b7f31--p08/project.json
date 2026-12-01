@@ -6,11 +6,12 @@
   "name": "opus-milepost",
   "category": "C",
   "purpose": "为 Ogg Opus 音频归档出具逐链可播放样本数与字节边界账单",
-  "mechanism": "重组跨页包，以 libopus 解析编码帧，结合首末 granule 校验逐链 pre-skip 与尾部裁剪",
-  "version": "1.0",
-  "status": "V1 ready for independent review",
+  "mechanism": "逐页重组包并核对 granule；libopus 检查单流帧或实际解码族 1 多流包，按跨链可听时钟反查包所在物理页",
+  "version": "3.0",
+  "status": "V3 ready for independent re-verification",
   "commands": {
-    "demo": "python3 milepost.py examples/dialogue.opus",
-    "verify": "python3 -B -m unittest -v"
+    "demo": "python3 milepost.py examples/programme.opus --at 18720 --at 18721 --at 28584",
+    "verify": "python3 -B -m unittest -v",
+    "decode": "python3 verify_programme.py"
   }
 }
