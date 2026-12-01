@@ -1,0 +1,5 @@
+# Research record
+
+**V0 · Feasibility.** Could deterministic routing preserve old owners on a join while handling wrap and ties? A 64-key, three-node probe moved four keys, all to the entrant. A separate exhaustive 8-bit circle found zero mismatches against the clockwise-distance oracle over 256 positions, including an exact collision. Run `python evidence/v0_probe.py`. [Recorded output](v0.txt)
+
+**V1 · Complete trial.** Replaced the probe with shared-input HRW, nested token-ring settings and modulo placement. Added seed-level observations, node-level requests and keys, separate join/leave events, a sparse case and the 50% hot object. The eight fixed seeds and six-win threshold were chosen before the full study. The full run produced 240 observations and 3,840 node rows. All 8 standard seed pairs supported the uniform-key prediction. Four reversed under request weights. Ring and HRW had zero survivor moves. Modulo yielded 57,599 on the standard case. The initial report estimates logical work and primary ownership. [Experiment report](study/report.md)

@@ -1,0 +1,13 @@
+# Why this workflow exists
+
+Sources inspected on 2026-12-01 UTC. The example timbre, samples, code and measurements were created for Table Reed.
+
+A Vital user tried importing a single organ cycle, changed channel count and bit depth, and ultimately redrew its four tones. The replies identified the slot length as a relevant parameter. This is direct evidence of a specific musician's workflow. Our design inference was that a known cycle size, explicit packed-file boundaries, an editable harmonic source and a spectral reread would let the designer locate a framing mistake before loading a bank in a synth. The duplicate-free 1024-sample frames and the recovered recipe in the example are testable outcomes of that choice. There has been no user study. [Vital user discussion, 24–28 April 2025](https://forum.vital.audio/t/import-single-cycle-waveforms/17631)
+
+| Reference inspected | What it does | What Table Reed takes from it | Remaining difference |
+| --- | --- | --- | --- |
+| [Synthesis Technology / Andrew Belt, WaveEdit manual](https://github.com/AndrewBelt/WaveEdit/blob/master/doc/manual.html) | Lets a player design a spectrum, preview a pitch and move continuously between adjacent waves. Its bank view and hardware format make frame order meaningful. | Harmonics are explicit editable data. The same ordered bank drives single-cycle exports and the pitched scan. | Table Reed offers reproducible batch generation. WaveEdit has live controls, per-wave effects and hardware-oriented bank management. |
+| [Ableton, User Wavetables](https://help.ableton.com/hc/en-us/articles/360002719179-User-Wavetables) | Documents custom files, processing limits, optional phase alignment, fading and normalization when Raw is off. | Uses a 1024-sample example and common gain so relative frame levels can be preserved. Exports separate audition audio because ordinary one-shot playback has different semantics. | Host processing can still alter waveforms. Raw mode and the chosen import geometry matter. |
+| [Surge Synth Team, Surge XT User Manual, Wavetable Oscillator](https://surge-synthesizer.github.io/manual-xt/index.html) | Describes adjacent-wave mixing and cue, clm or smpl loop metadata. Unmarked WAVs may be taken as one-shots. | Writes RIFF cue records for every cycle start, plus a manifest and separately readable frames. Offers an explicit size when external files carry no regular marks. | Surge is a full real-time instrument. Table Reed exports assets and an offline audition. Surge's plugin UI and playback have not been exercised here. |
+
+The acceptance observations come from the shipped bank and local decoder tests. Format choices follow the sources above. There is no claim of universal host compatibility.

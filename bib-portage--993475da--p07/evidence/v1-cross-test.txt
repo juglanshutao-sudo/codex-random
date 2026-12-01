@@ -1,0 +1,23 @@
+$ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /workspace/lab-993475da/bib-portage--993475da--p07/bibportage.py paper.aux -o transfer
+transfer/references.bib: 8 of 10 records; provenance in sources.json
+$ bibtex paper
+This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)
+The top-level auxiliary file: paper.aux
+The style file: plain.bst
+Database file #1: abbreviations.bib
+Database file #2: library.bib
+$ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex
+$ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex
+$ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex
+$ bibtex paper
+This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)
+The top-level auxiliary file: paper.aux
+The style file: plain.bst
+Database file #1: references.bib
+$ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex
+$ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex
+$ pdftotext -layout paper.pdf -
+$ pdftotext -layout paper.pdf -
+matching bibliography SHA-256: 3d12f561b5e2ffdca9d35c907f439b949c023e3794219704e0731e78c7035f31
+matching extracted manuscript text SHA-256: baf031c427267dea64078b7642bcbc80f22c27711a25b06b52b7434a083cd512

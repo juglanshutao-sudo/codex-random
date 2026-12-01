@@ -1,0 +1,13 @@
+{
+  "id": "P04",
+  "batch": "20261201-993475da",
+  "name": "双列观察站 · Lotline",
+  "category": "探索研究",
+  "description": "用同一批顾客比较公共收银队与最短分列，重放每人等待，量化篮子差异和观测窗口对尾部的影响。",
+  "mechanism": "配对离散事件队列仿真、可见队长路由、重复级 bootstrap 与 Erlang-C 校准",
+  "entrypoint": "lotline.py",
+  "status": "V1 awaiting independent review",
+  "image": "evidence/p95.png",
+  "evidence": "evidence/study/summary.csv",
+  "owner": "P04"
+}

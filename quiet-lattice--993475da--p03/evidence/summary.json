@@ -1,0 +1,38 @@
+{
+  "seed": 993475,
+  "sample_rate": 16000,
+  "samples_per_trial": 16384,
+  "trials": 12,
+  "tone_bin": 503,
+  "phase_radians": 0.123,
+  "tone_hz": 491.2109375,
+  "plain_primary_harmonic_power": 0.015212427352467993,
+  "results": {
+    "tpdf": {
+      "harmonic_reduction_db": 18.100273501137416,
+      "h1_reduction_at_least_20db": false,
+      "max_abs_dc_mean": 0.0013834635416666667,
+      "max_dc_variance_gap": 0.0010197920103867664,
+      "h2_moments": true,
+      "max_dc_uniform_ks": 0.5011138916015626,
+      "zero_minus_half_near_zero_probability": 0.7495574951171875,
+      "h2_distribution": true,
+      "unclipped_error_power": 0.2497071588353915,
+      "overload_saturation_fraction": 0.1100616455078125,
+      "overload_error_variance": 0.6630797019492154
+    },
+    "sub": {
+      "harmonic_reduction_db": 23.150685046105302,
+      "h1_reduction_at_least_20db": true,
+      "max_abs_dc_mean": 0.001863762373424576,
+      "max_dc_variance_gap": 0.0003043847313150272,
+      "h2_moments": true,
+      "max_dc_uniform_ks": 0.003094330886705373,
+      "zero_minus_half_near_zero_probability": -0.0011494954427083148,
+      "h2_distribution": true,
+      "unclipped_error_power": 0.08321958979398088,
+      "overload_saturation_fraction": 0.11060587565104167,
+      "overload_error_variance": 0.526827970453323
+    }
+  }
+}
