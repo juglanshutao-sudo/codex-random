@@ -1,0 +1,7 @@
+# Younger tips lean left. Branches restore their original lateral bearing.
+axiom X
+angle 19
+heading 78
+step 1
+rule X -> F[+X][-X]F[+X]-X
+rule F -> FF
