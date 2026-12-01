@@ -1,0 +1,13 @@
+{
+  "id": "20261201-7ef6eccb27-P14",
+  "name": "铰链灯笼 · Hinge Lantern",
+  "category": "A",
+  "use": "Unfold two patterned lanterns, exchange hinges and save a replayable motion score.",
+  "mechanism": "A spanning tree of shared polygon edges propagates rigid rotations; valid cycle exchanges change the net and convex clipping detects endpoint overlaps.",
+  "status": "in_review",
+  "version": "V1",
+  "keywords": ["spatial art","polyhedron","hinge","net","choreography","SVG"],
+  "run": "python -m http.server 8014 --bind 127.0.0.1",
+  "demo": ["index.html","examples/amber-to-oblique.json"],
+  "evidence": ["evidence/v0.json","evidence/browser-v1.json","evidence/desktop.png","evidence/mobile.png","verify.py"]
+}
