@@ -56,6 +56,23 @@ def run_cli(*args, success=True):
     return result
 
 
+def verify_translation_scale_precision():
+    for location, scale in [(Fraction("1e18") + Fraction(".1"), Fraction(1)),
+                            (Fraction(".1"), Fraction("1e-20"))]:
+        raw = study.draw_sample("resolution-test", 15, Fraction(0), Fraction(1))
+        shifted = study.draw_sample("resolution-test", 15, location, scale)
+        assert shifted == [location + scale*z for z in raw], "affine transform lost dispersion"
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)/"custom"
+        run_cli("--out", out, "--sizes", 7, "--widths", 0,
+                "--location", ".1", "--scale", "1e-20", "--replicates", 20)
+        with gzip.open(out/"trials.csv.gz", "rt") as csvfile:
+            for row in csv.DictReader(csvfile):
+                low, high, target = (Fraction(row[k]) for k in ("lo_exact","hi_exact","latent_exact"))
+                assert low < high
+                assert int(low <= target <= high) == int(row["covers_latent"])
+
+
 def verify_release():
     source = HERE/"evidence/main"
     with tempfile.TemporaryDirectory() as tmp:
@@ -97,5 +114,6 @@ def verify_release():
 if __name__ == "__main__":
     verify_enumeration()
     verify_boundaries()
+    verify_translation_scale_precision()
     verify_release()
     print("PASS: enumeration, sign theory, boundary cases, input validation, paired data and full release replay")

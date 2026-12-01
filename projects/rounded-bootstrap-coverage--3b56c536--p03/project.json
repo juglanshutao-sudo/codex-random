@@ -8,8 +8,19 @@
   "mechanism": "Exact odd-sample bootstrap and sign ranks across paired normal samples quantized on shifted grids",
   "summary": "In the specified n=51, width=2, offset=0.4 normal cell, raw percentile coverage of the latent median exceeded rounded coverage by 86.7 percentage points across 1,000 paired samples.",
   "status": "review_pending",
-  "version": "V1",
+  "version": "V2",
   "entry": "README.md",
-  "evidence": ["evidence/v0-probe.json", "evidence/main/config.json", "evidence/main/trials.csv.gz", "evidence/main/summary.csv", "evidence/coverage.png", "docs/methods.md"],
-  "verify_argv": ["python", "-B", "verify.py"]
+  "evidence": [
+    "evidence/v0-probe.json",
+    "evidence/main/config.json",
+    "evidence/main/trials.csv.gz",
+    "evidence/main/summary.csv",
+    "evidence/coverage.png",
+    "docs/methods.md"
+  ],
+  "verify_argv": [
+    "python",
+    "-B",
+    "verify.py"
+  ]
 }
