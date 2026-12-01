@@ -22,6 +22,13 @@ with sync_playwright() as p:
     page.locator('#sheet svg').wait_for()
     page.screenshot(path=str(out/'desktop.png'))
     page.get_by_role('button', name='Rule editor').click()
+    for title in ['W'*30,'寬'*30,'🌿'*30]:
+        page.locator('#printTitle').fill(title);page.locator('.apply').click()
+        bounds=page.locator('#sheet text[font-style="italic"]').evaluate('(t)=>{const b=t.getBBox();return [b.x,b.x+b.width]}')
+        assert bounds[0]>25 and bounds[1]<615,(title,bounds)
+    page.locator('#printTitle').fill('Unapplied draft')
+    page.locator('#composeTab').click();page.locator('[data-pass="4"]').click()
+    page.locator('#grammarTab').click();assert page.locator('#printTitle').input_value()=='Unapplied draft'
     page.locator('#axiom').fill('bad');page.locator('.apply').click()
     assert 'Starting grid needs' in page.locator('#notice').inner_text()
     page.locator('#axiom').fill('DaAc/bCdd');page.locator('#ruleD').fill('ca/dA')
@@ -53,5 +60,5 @@ with sync_playwright() as p:
     mobile.get_by_text('Controls ↓').tap();mobile.locator('#shuffleSeed').tap()
     assert mobile.locator('#seed').input_value()!='214'
     assert not errors,errors
-    print(json.dumps({'chromium':browser.version,'desktop':[1440,950],'mobile':[390,844],'passed':['invalid grammar','new grammar + title','seed + passes + palette','plate isolation','editable layered export','SVG import','reload draft','invalid import preserves plate','390px no overflow','touch controls'],'pageErrors':errors},indent=2))
+    print(json.dumps({'chromium':browser.version,'desktop':[1440,950],'mobile':[390,844],'passed':['wide title fit (W, CJK, emoji)','grammar draft survives compose','invalid grammar','new grammar + title','seed + passes + palette','plate isolation','editable layered export','SVG import','reload draft','invalid import preserves plate','390px no overflow','touch controls'],'pageErrors':errors},indent=2))
     browser.close()

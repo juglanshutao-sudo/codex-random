@@ -24,7 +24,7 @@ function option(text,value){const o=document.createElement('option');o.value=val
 const presetSelect=$('preset');
 K.presets.forEach((p,i)=>presetSelect.add(option(p.title,i)));
 const custom=option('Edited print',-1);custom.disabled=true;presetSelect.add(custom);
-presetSelect.onchange=()=>{activePreset=Number(presetSelect.value);recipe=K.clone(K.presets[activePreset]);plate=0;draw();save('Edition loaded.');};
+presetSelect.onchange=()=>{activePreset=Number(presetSelect.value);recipe=K.clone(K.presets[activePreset]);plate=0;draw(true);save('Edition loaded.');};
 function button(text,click,parent){
   const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',click);parent.append(b);return b;
 }
@@ -56,11 +56,12 @@ function previewPlate(){
    if(i){b.querySelector('i').style.background=colors[i-1];$('sheet').querySelector('#ink-'+i).style.display=(plate===0||plate===i)?'':'none';}
  }
 }
-function draw(){
+function draw(syncDraft=false){
  $('sheet').innerHTML=K.render(recipe);previewPlate();
  presetSelect.value=activePreset;$('seed').value=recipe.seed;
  for(const b of $('passes').children)b.setAttribute('aria-pressed',String(Number(b.dataset.pass)===recipe.depth));
  for(const b of $('palettes').children)b.setAttribute('aria-pressed',String(b.dataset.palette===recipe.palette));
+ if(!syncDraft)return;
  $('printTitle').value=recipe.title;$('axiom').value=recipe.axiom;
  for(const a of K.alphabet)$('rule'+a).value=recipe.rules[a];
 }
@@ -79,7 +80,7 @@ $('grammarPanel').onsubmit=e=>{
  e.preventDefault();
  try{
    const rules=Object.fromEntries([...K.alphabet].map(a=>[a,$('rule'+a).value]));
-   recipe=K.validate({...recipe,title:$('printTitle').value,axiom:$('axiom').value,rules});edited();save('Rules applied.');
+   recipe=K.validate({...recipe,title:$('printTitle').value,axiom:$('axiom').value,rules});activePreset=-1;draw(true);save('Rules applied.');
  }catch(error){notify(error.message,true);}
 };
 $('exportBtn').onclick=()=>{
@@ -99,8 +100,8 @@ $('file').onchange=async()=>{
      data=node.textContent;
    }
    let parsed;try{parsed=JSON.parse(data);}catch{throw Error('The recipe is not valid JSON.');}
-   const next=K.validate(parsed);recipe=next;activePreset=-1;plate=0;draw();save('Print reopened. Its rules are editable.');
+   const next=K.validate(parsed);recipe=next;activePreset=-1;plate=0;draw(true);save('Print reopened. Its rules are editable.');
  }catch(e){notify(e.message,true);}
  finally{$('file').value='';}
 };
-draw();notify(storageIssue,!!storageIssue);
+draw(true);notify(storageIssue,!!storageIssue);

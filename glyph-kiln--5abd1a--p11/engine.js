@@ -19,7 +19,7 @@
   function validate(s) {
     if (!s || s.format!=='glyph-kiln' || s.version!==1) throw Error('Open a Glyph Kiln version 1 recipe.');
     if (typeof s.title!=='string' || !s.title.trim() || [...s.title].length>30 ||
-       /[\u0000-\u001f\u007f-\u009f\ud800-\udfff]/u.test(s.title)) throw Error('Use a title of 1–30 printable characters.');
+       /[\u0000-\u001f\u007f-\u009f\ud800-\udfff\ufffe\uffff]/u.test(s.title)) throw Error('Use a title of 1–30 printable characters.');
     if (!Number.isInteger(s.seed) || s.seed<0 || s.seed>999999) throw Error('Seed must be a whole number from 0 to 999999.');
     if (!Number.isInteger(s.depth) || s.depth<0 || s.depth>4) throw Error('Passes must be 0–4.');
     if (!Object.hasOwn(palettes,s.palette)) throw Error('Choose a listed ink set.');
@@ -82,7 +82,12 @@
     const n=String(s.seed).padStart(6,'0'), text=escapeXML(s.title);
     const reg='<path d="M16 25h10m-5 -5v10 M694 25h10m-5 -5v10 M16 493h10m-5 -5v10 M694 493h10m-5 -5v10" fill="none" stroke="currentColor" stroke-width="1"/>';
     const footer='<path fill="none" stroke="currentColor" d="M40 454H680"/><g font-family="monospace" font-size="10" letter-spacing="1.0"><text x="40" y="477">GLYPH KILN  /  MODULAR STUDIES</text><text x="680" y="477" text-anchor="end">SEED '+n+'  ·  P'+s.depth+'</text></g>';
-    const head='<g font-family="monospace" font-size="10" letter-spacing="1.25"><text x="40" y="37">GK  /  PRINT EDITION</text><text x="680" y="37" text-anchor="end">THREE-INK SERIES</text></g><text x="38" y="94" font-family="Georgia,serif" font-style="italic" font-size="'+Math.min(53,Math.floor(900/[...s.title].length))+'">'+text+'</text>';
+    // Explicit advance keeps the filename-independent title inside its reserved box
+    // across viewer fonts, wide capitals, emoji, and writing systems.
+    const advance=[...s.title].reduce((n,c)=>n+(/[ilI.,'!| ]/.test(c)?0.3:/[MW@]/.test(c)?0.96:/[A-Z]/.test(c)?0.71:/[a-z0-9]/.test(c)?0.53:1),0);
+    const titleSize=Math.min(53,550/Math.max(1,advance));
+    const titleWidth=(titleSize*advance).toFixed(2);
+    const head='<g font-family="monospace" font-size="10" letter-spacing="1.25"><text x="40" y="37">GK  /  PRINT EDITION</text><text x="680" y="37" text-anchor="end">THREE-INK SERIES</text></g><text x="38" y="94" font-family="Georgia,serif" font-style="italic" font-size="'+titleSize.toFixed(2)+'" textLength="'+titleWidth+'" lengthAdjust="spacingAndGlyphs">'+text+'</text>';
     const swatches=pal.colors.map((color,i)=>'<rect x="'+(625+i*18)+'" y="78" width="15" height="15" fill="'+color+'"/>');
     return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 720 516" width="360mm" height="258mm" role="img" aria-label="'+text+' generative print"><title>'+text+'</title><metadata id="glyph-kiln-recipe">'+escapeXML(JSON.stringify(s))+'</metadata>'+
       layer('paper','Paper',pal.paper,'<rect width="720" height="516"/>')+
