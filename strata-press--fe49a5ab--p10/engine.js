@@ -34,7 +34,7 @@ const Strata = (() => {
       if(!integer(e.amount,e.type==='fault'?-100:1,100)||e.amount===0) throw Error('Invalid amount at row '+(index+1)+'.');
       const event={id:e.id,type:e.type,amount:e.amount};
       if(e.type==='deposit'){
-        if(!Object.hasOwn(materials,e.material)) throw Error('Unknown material at row '+(index+1)+'.');
+        if(typeof e.material!=='string'||!Object.hasOwn(materials,e.material)) throw Error('Unknown material at row '+(index+1)+'.');
         event.material=e.material;
       } else {
         if(!integer(e.position,5,95)) throw Error('Position must be between 5 and 95 at row '+(index+1)+'.');

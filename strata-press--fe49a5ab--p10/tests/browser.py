@@ -33,8 +33,10 @@ def run():
         page.evaluate("document.fonts.ready")
         page.screenshot(path=str(EVIDENCE/"desktop.png"),full_page=True)
         page.locator("#play").click()
+        page.locator("#seed").fill("89123")
         page.wait_for_function("Number(document.querySelector('#frame').value) === 1")
         page.locator("#play").click()
+        assert page.locator("#seed").input_value()=="89123" and page.locator("#apply").is_visible()
         assert page.locator("#playlabel").inner_text()=="Play"
         page.locator("#frame").focus()
         page.keyboard.press("End")
@@ -63,9 +65,13 @@ def run():
         page.locator("#shuffle").click()
         page.locator("#file").set_input_files(str(recipe_path))
         page.wait_for_function("Number(document.querySelector('#seed').value) === 963")
-        page.locator("#file").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b"{}"})
+        invalid=json.loads(recipe_path.read_text())
+        invalid["events"][0]["material"]=["shale"]
+        before=page.locator("#print").inner_html()
+        page.locator("#file").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":json.dumps(invalid).encode()})
         page.wait_for_selector("#status.error")
-        assert page.locator("#seed").input_value()=="963"
+        assert "Unknown material" in page.locator("#status").inner_text()
+        assert page.locator("#seed").input_value()=="963" and before==page.locator("#print").inner_html()
         page.locator("#frame").focus()
         page.keyboard.press("Home");page.keyboard.press("ArrowRight")
         with page.expect_download() as download:
@@ -81,7 +87,7 @@ def run():
             canvas.set_content("<style>*{margin:0}svg{display:block}</style>"+source)
             f=Path(temp)/name; canvas.screenshot(path=str(f)); return Image.open(f).convert("RGB")
         assert ImageChops.difference(Image.open(actual).convert("RGB"),render_svg(vector.read_text(),"export.png")).getbbox() is None
-        log.append("Chromium "+browser.version+" desktop 1440×900: replay/pause, scrub, reverse and reorder a fault, append/edit deposit, seed, save, reload, restore JSON, invalid import retained work, exported scrubbed frame 1; SVG bytes exact and pixel difference zero at 960×502.")
+        log.append("Chromium "+browser.version+" desktop 1440×900: seed draft retained across playback ticks, replay/pause, scrub, reverse and reorder a fault, append/edit deposit, seed, save, reload, restore JSON, array-valued material rejected; existing plate unchanged, exported scrubbed frame 1; SVG bytes exact and pixel difference zero at 960×502.")
         mobile=browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=1,is_mobile=True,has_touch=True, reduced_motion="reduce")
         p=mobile.new_page();p.goto(url);p.evaluate("document.fonts.ready")
         p.screenshot(path=str(EVIDENCE/"mobile.png"),full_page=True)

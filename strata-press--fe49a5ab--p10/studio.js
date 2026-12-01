@@ -35,9 +35,11 @@
     $('frame').max=n;$('frame').value=step;$('frame').disabled=!n;$('play').disabled=!n;
     $('playlabel').textContent=timer?'Pause':step===n||step===0?'Replay':'Play';
     $('playicon').textContent=timer?'Ⅱ':'▷';
-    $('seed').value=recipe.seed;$('apply').hidden=true;
     $('events').innerHTML=recipe.events.map((e,i)=>'<li><button class="event '+(i>=step?'future':i===step-1?'current':'')+'" data-id="'+e.id+'" aria-label="Edit event '+(i+1)+', '+label(e)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+swatch(e)+'<span class="event-name">'+label(e)+'</span><span class="arrow" aria-hidden="true">›</span></button></li>').join('')||'<li class="empty">Basement exposed. Add the first event below.</li>';
     document.querySelectorAll('[data-add]').forEach(b=>b.disabled=n>=Strata.MAX_EVENTS);
+  }
+  function showCommittedSeed(){
+    $('seed').value=recipe.seed;$('apply').hidden=true;
   }
   function stop(){if(timer){clearInterval(timer);timer=null;}}
   function commit(){stop();step=recipe.events.length;render();persist();}
@@ -79,8 +81,8 @@
   };
   $('frame').oninput=()=>{stop();step=+$('frame').value;render();persist();};
   $('seed').oninput=()=>{$('apply').hidden=String(recipe.seed)===$('seed').value;};
-  $('seedform').onsubmit=e=>{e.preventDefault();recipe.seed=+$('seed').value;commit();message('Landscape seed applied.');};
-  $('shuffle').onclick=()=>{const arr=new Uint32Array(1);crypto.getRandomValues(arr);recipe.seed=(recipe.seed+1+arr[0]%999999)%1000000;commit();message('New landscape seed applied.');};
+  $('seedform').onsubmit=e=>{e.preventDefault();recipe.seed=+$('seed').value;showCommittedSeed();commit();message('Landscape seed applied.');};
+  $('shuffle').onclick=()=>{const arr=new Uint32Array(1);crypto.getRandomValues(arr);recipe.seed=(recipe.seed+1+arr[0]%999999)%1000000;showCommittedSeed();commit();message('New landscape seed applied.');};
   function download(content,type,filename){
     const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
   }
@@ -92,9 +94,9 @@
     try {
       if(file.size>65536) throw Error('Recipe files must be under 64 KiB.');
       const incoming=Strata.validate(JSON.parse(await file.text()));
-      recipe=incoming;commit();message('Opened '+file.name+'.');
+      recipe=incoming;showCommittedSeed();commit();message('Opened '+file.name+'.');
     }catch(err){message('Could not open recipe. '+err.message,true);}
     $('file').value='';
   };
-  render();
+  showCommittedSeed();render();
 })();

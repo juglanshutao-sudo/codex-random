@@ -24,3 +24,7 @@ test('seed, empty history, bounds and foreign data',()=>{
   assert.match(S.print({...r,events:[]}),/EVENT 00/);
   for(const bad of [{seed:-1},{events:Array(25).fill(r.events[0])},{events:[r.events[0],r.events[0]]},{events:[{id:2,type:'fault',amount:0,position:20}]},{events:[{id:2,type:'deposit',amount:12,material:'constructor'}]}]) assert.throws(()=>S.validate({...r,...bad}));
 });
+
+test('import rejects array-valued material even when its string conversion names a rock',()=>{
+  const r=S.defaults();r.events[0].material=['shale'];assert.throws(()=>S.validate(r),/material/);
+});
