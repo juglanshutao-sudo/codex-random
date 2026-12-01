@@ -16,7 +16,15 @@
   "demand": true,
   "docs": "docs/stages.md",
   "core_mechanism": "按分数时点与发声音高匹配独立的声音和印刷端点，保留重叠同音的歧义",
-  "review": "docs/reviews/p07.md",
+  "review": "docs/reviews/README.md",
   "reviewed_commit": "d7cf38828b141bb37d34ad7ce7b2334090185cab",
-  "version": "V3 + V2复验"
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "p07"
+  ],
+  "acceptance": {
+    "delivered": false,
+    "demand": true,
+    "research": false
+  }
 }

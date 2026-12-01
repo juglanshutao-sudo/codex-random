@@ -66,3 +66,5 @@ D(i, j) = sum(weight[i:j]) + min over i < k < j of ( D(i,k) + D(k,j) )
 区间加价是区间内正权重之和，随区间包含单调；四边形不等式在这里取等号。故相邻的较短区间可限定最优切点，使全部区间合计只需二次量级的切点评估，空间仍为二次量级。下列推导使用最右并列切点；将权重次序镜像即得本实现最左并列切点的对应界。[Knuth 优化成立条件及推导](https://cp-algorithms.com/dynamic_programming/knuth-optimization.html)
 
 重开码本时工具复算其声明的生成方法，核对确定性并列规则对应的每个码字。只改方法标签、仍满足 Kraft 等式的有效二叉树也能被检测。
+
+[独立评审、问题与复验](docs/reviews/README.md)

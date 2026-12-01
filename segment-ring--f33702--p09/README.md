@@ -56,3 +56,5 @@ python3 -B tiles.py examples/wide-rim.json wide-rim /tmp/wide-rim-A4.pdf
 - Blocklayer 的实际尺寸样板将屏幕校准、纸面打印、跨页输出分别处理。本项目用独立毫米视口和可量的标尺控制打印尺度。[公制分段样板](https://www.blocklayer.com/woodturning-segments)
 
 上述资料直接支持切段计算、按实测锯缝备料和拼样校对的需求。把几块已编号短料都派上用场、并留下逐片库存证据，是由这些流程推断的需求。当前没有木工现场试用或实物打印记录。示例轮廓、库存、代码、图形均为本项目原创；外部资料仅链接，未分发受限制的 Excel、图片或参考工程。详见[复核记录与局限](docs/stages.md)及[验证方法](docs/checks.md)。
+
+[独立评审、问题与复验](docs/reviews/README.md)

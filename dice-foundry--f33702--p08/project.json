@@ -1,8 +1,30 @@
 {
-  "batch_id":"20261201-f33702","project_id":"20261201-f33702-P08","slot":"P08",
-  "title":"Dice Foundry","category":"D","purpose":"桌游作者按库存配制有指定优势关系的自制骰组，并打印试玩。",
-  "mechanism":"多重集约束分配、逐面对精确胜和负证明、配对纸模接缝与重开审计。",
-  "path":"dice-foundry--f33702--p08","owner":"/root/p08","status":"in_review",
-  "run":"python3 demo.py","verify":"python3 -m unittest -v && python3 benchmarks.py",
-  "demo":"proof/table-kit/table-kit.pdf","research":false,"demand":true,"docs":"docs/stages.md"
+  "batch_id": "20261201-f33702",
+  "project_id": "20261201-f33702-P08",
+  "slot": "P08",
+  "title": "Dice Foundry",
+  "category": "D",
+  "purpose": "桌游作者按库存配制有指定优势关系的自制骰组，并打印试玩。",
+  "mechanism": "多重集约束分配、逐面对精确胜和负证明、配对纸模接缝与重开审计。",
+  "path": "dice-foundry--f33702--p08",
+  "owner": "/root/p08",
+  "status": "reviewed",
+  "run": "python3 demo.py",
+  "verify": "python3 -m unittest -v && python3 benchmarks.py",
+  "demo": "proof/table-kit/table-kit.pdf",
+  "research": false,
+  "demand": true,
+  "docs": "docs/stages.md",
+  "core_mechanism": "多重集约束分配、逐面对精确胜和负证明、配对纸模接缝与重开审计。",
+  "review": "docs/reviews/README.md",
+  "reviewed_commit": "fabc52eb73a2ed5ec9db7d47f5bafdf727c599fb",
+  "version": "V3 · 独立复验",
+  "reviewers": [
+    "p12"
+  ],
+  "acceptance": {
+    "delivered": false,
+    "demand": true,
+    "research": false
+  }
 }
