@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eeeadd">
+<title>Hinge Harbor · Cargo rotation puzzle</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 52 47"><path fill="currentColor" d="M1 44V31h9v-7h8v7h10V14h5v17h9v-7h8v20zM7 20l7-15h26l10 15h-6L37 9H17l-5 11z"/><circle cx="30.5" cy="7" r="6" fill="#ef6439"/></svg><span>Hinge Harbor</span></div>
+<button class="plain" id="help"><span class="help-icon">?</span> Field guide</button>
+</div></header>
+<main class="wrap">
+<section class="intro"><div><div class="kicker"><i></i> BERTH <b id="berth-n"></b> / 08</div><h1 id="title"></h1><p>Turn the marked hinges to put the cargo in numerical order.</p></div>
+<button id="campaign" class="campaign"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h4v4H2zM8 4h10v2H8zM2 11h4v4H2zM8 11h10v2H8z"/></svg> Berth list</button></section>
+<div class="work">
+<section class="basin" aria-label="Turning basin">
+<div class="basin-head"><span><b class="lamp"></b> TURNING BASIN</span><span id="geometry"></span></div>
+<div class="yard">
+<svg class="chart" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 720 420"><defs><pattern id="depth" width="36" height="24" patternUnits="userSpaceOnUse"><path d="M2 12q4-3 8 0t8 0" fill="none" stroke="#8baea0" opacity=".3"/></pattern><pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v10" stroke="#9db6a7" stroke-width="5"/></pattern></defs><rect width="720" height="420" fill="url(#depth)"/><g fill="none" stroke="#9ebdad" opacity=".52"><path d="M-20 26h115l27 24h111m-253-9H86l33 29h72M620-20v47h-35v26h-39m95-73v64h-40v30h-42M-20 355h70l52 78m-122-64h61l32 58M746 353h-75l-58 74m133-58h-68l-42 58"/><path d="M0 99h28v20H0m720 152h-29v23h29" fill="url(#stripe)"/></g></svg>
+<div class="deck"><div class="rails" aria-hidden="true"></div><div id="grid" class="grid" role="group" aria-label="Cargo and turning hinges"></div></div>
+</div>
+<div class="basin-foot"><span><i class="pin"></i> <span id="instruction">Press a hinge to turn four crates.</span></span><strong id="matched"></strong></div>
+</section>
+<aside class="manifest">
+<div class="label"><i></i> DOCK MANIFEST</div>
+<h2>Target order</h2>
+<div id="target" class="target" aria-label="Target cargo order"></div>
+<div class="stats"><div><small>Turns used</small><b id="count"></b></div><div><small>Par</small><b id="par"></b></div><div><small>Limit</small><b id="limit"></b></div></div>
+<div id="status" role="status"></div>
+<div class="commands"><button id="hint" class="primary">Show a hint</button><button id="undo">Undo turn</button><button id="reset">Restart berth</button></div>
+</aside>
+</div>
+<section class="log"><div><div class="label"><i></i> TURN RECORD</div><p id="history"></p></div><button id="replay" hidden>Replay best run <span>▷</span></button></section>
+</main>
+<dialog id="dialog"><div class="dialog-head"><div class="label"><i></i> HINGE HARBOR</div><button id="close" aria-label="Close dialog">×</button></div><div id="dialog-content"></div></dialog>
+<script src="src/engine.js"></script><script src="src/levels.js"></script><script src="src/game.js"></script>
+</body></html>

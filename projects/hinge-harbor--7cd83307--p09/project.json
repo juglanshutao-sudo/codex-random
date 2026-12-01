@@ -1,0 +1,13 @@
+{
+  "id": "20261201-7cd83307-P09",
+  "title": "Hinge Harbor",
+  "category": "B",
+  "status": "V1-ready-for-independent-review",
+  "version": "1.0.0",
+  "summary": "Eight offline cargo-rotation puzzles with exact par, turn budgets and locally saved best-run replay.",
+  "mechanism": "One-way quarter turns on overlapping four-cell rings; reverse BFS from the target supplies shortest-path hints, checked by independent forward search.",
+  "entrypoint": "index.html",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "evidence": ["evidence/v0.json","evidence/certificates.json","evidence/desktop.png","evidence/mobile.png","evidence/deepwater-cleared.png"],
+  "review": ["notes/design.md","notes/iterations.md"]
+}
