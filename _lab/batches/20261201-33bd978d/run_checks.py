@@ -1,6 +1,7 @@
 """Run the sixteen projects' native regression suites from a full checkout."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -13,6 +14,9 @@ def run(args):
     records = sorted((json.loads(p.read_text()) for p in ROOT.glob("*--33bd978d--p*/project.json")),
                      key=lambda r: r["slot"])
     known = {r["slot"] for r in records}
+    expected = {f"P{number:02}" for number in range(1, 17)}
+    if known != expected or len(records) != len(expected):
+        raise ValueError("the checkout does not contain all 16 project records")
     if selected - known:
         raise ValueError("unknown project: " + ", ".join(sorted(selected - known)))
     for record in records:
@@ -21,16 +25,16 @@ def run(args):
             continue
         project = ROOT / record["project_path"]
         if slot == "P09":
-            command = [args.node, "--test", "tests/check.mjs"]
+            command = [args.node, "tests/check.mjs"]
         elif slot == "P14":
-            command = [args.node, "--test", "tests/engine.test.mjs"]
+            command = [args.node, "tests/engine.test.mjs"]
         else:
             python = {"P07": args.calendar_python, "P13": args.gdal_python}.get(slot) or args.python
             command = [python, "-B", "-m", "unittest", "discover"]
             if (project / "tests").is_dir():
                 command.extend(["-s", "tests"])
         print(f"\n[{slot}] {project.name}  {' '.join(command)}", flush=True)
-        subprocess.run(command, cwd=project, check=True)
+        subprocess.run(command, cwd=project, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}, check=True)
     print(f"Verified {len(selected or known)} project suites.", flush=True)
 
 
