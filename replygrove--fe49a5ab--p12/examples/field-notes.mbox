@@ -1,0 +1,37 @@
+From studio@example.invalid Mon Jun  1 09:00:00 2026
+Message-ID: <leaf@field.invalid>
+References: <start@field.invalid>
+ <gap@field.invalid> <branch@field.invalid>
+In-Reply-To: <branch@field.invalid>
+Subject: Re: Survey notes, plate 8
+
+The pencilled scale is legible.
+From studio@example.invalid Mon Jun  1 09:01:00 2026
+Message-ID: <start@field.invalid>
+Subject: Survey notes
+
+A set of fictional field notes for testing.
+From studio@example.invalid Mon Jun  1 09:02:00 2026
+Message-ID: <branch@field.invalid>
+In-Reply-To: <alternate@field.invalid>
+Subject: Which survey?
+
+A conflicting declaration.
+From studio@example.invalid Mon Jun  1 09:03:00 2026
+Message-ID: <branch@field.invalid>
+References: <start@field.invalid>
+Subject: Archive copy with reused identifier
+
+Keep this separate.
+From studio@example.invalid Mon Jun  1 09:04:00 2026
+Message-ID: <alternate@field.invalid>
+In-Reply-To: <leaf@field.invalid>
+Subject: Circular cross-reference
+
+This claim closes the cycle.
+From studio@example.invalid Mon Jun  1 09:05:00 2026
+References: no usable identifier
+In-Reply-To: <"start"@field.invalid> <unused@field.invalid>
+Subject: Undated field note
+
+This message has no Message-ID.

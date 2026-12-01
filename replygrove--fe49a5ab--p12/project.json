@@ -1,0 +1,17 @@
+{
+  "batch_id": "20261201-fe49a5ab",
+  "project_id": "20261201-fe49a5ab-P12",
+  "slot": "P12",
+  "name": "Replygrove",
+  "path": "replygrove--fe49a5ab--p12",
+  "category": "C",
+  "owner": "/root/p12",
+  "purpose": "邮件档案编辑者从本地 mbox 恢复会话与原件映射",
+  "operations": ["打开本地档案", "追溯缺信或冲突边", "导出树或 JSON"],
+  "mechanism": "直接父项优先的祖先关系归并、并查集环检查与源字节偏移",
+  "form": "Python 标准库 CLI",
+  "keywords": ["mbox", "邮件归档", "References", "RFC 5256"],
+  "status": "review_pending",
+  "version": "V1",
+  "evidence": ["evidence/v0.txt", "evidence/demo.txt", "evidence/demo.json", "evidence/public-archive.md"]
+}
