@@ -98,7 +98,7 @@ def read_shard(path, coord):
         units = getattr(var, "units", "")
         base, scale = units_transform(units, calendar)
         def tick(value):
-            t = base + round(Fraction(value.item()) * scale)
+            t = round(base + Fraction(value.item()) * scale)
             if t < 0 or t >= 316224000000000000:
                 raise ValueError("time outside supported common-era range")
             if not 1 <= cftime.num2date(t, ORIGIN, calendar).year <= 9999:
