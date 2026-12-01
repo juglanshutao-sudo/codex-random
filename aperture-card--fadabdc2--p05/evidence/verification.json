@@ -1,0 +1,86 @@
+{
+  "passed": 20,
+  "sep_version": "1.4.1",
+  "checks": [
+    {
+      "name": "bundled WFPC2 bytes",
+      "detail": null
+    },
+    {
+      "name": "two real WFPC2 positions, including edge, against SEP",
+      "detail": 0.0
+    },
+    {
+      "name": "M67 photographic plate checksum",
+      "detail": null
+    },
+    {
+      "name": "three M67 apertures against SEP",
+      "detail": 1.1641532182693481e-10
+    },
+    {
+      "name": "known injected 300 plus constant sky plus contaminant",
+      "detail": 300.0
+    },
+    {
+      "name": "neighbor rejected by clipped sky",
+      "detail": null
+    },
+    {
+      "name": "analytic complete circular area",
+      "detail": null
+    },
+    {
+      "name": "pixel ledger reconstructs raw signal",
+      "detail": null
+    },
+    {
+      "name": "one excluded aperture pixel removes only its observed stellar signal",
+      "detail": null
+    },
+    {
+      "name": "invariance to a +4000 sky pedestal",
+      "detail": null
+    },
+    {
+      "name": "FITS one-based positions agree",
+      "detail": null
+    },
+    {
+      "name": "edge loss and nonfinite input area accounted independently",
+      "detail": null
+    },
+    {
+      "name": "outside source produces missing photometry",
+      "detail": null
+    },
+    {
+      "name": "insufficient sky preserves measurable raw sum",
+      "detail": null
+    },
+    {
+      "name": "CSV exports stable source and quality fields",
+      "detail": null
+    },
+    {
+      "name": "invalid center identified by CSV line",
+      "detail": null
+    },
+    {
+      "name": "empty primary HDU has actionable error",
+      "detail": null
+    },
+    {
+      "name": "out-of-range HDU has actionable error",
+      "detail": null
+    },
+    {
+      "name": "stored integer zero BLANK excluded before FITS scaling",
+      "detail": null
+    },
+    {
+      "name": "truncated image reported without traceback",
+      "detail": null
+    }
+  ]
+}

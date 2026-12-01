@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "image": "examples/wfpc2.fits",
+  "hdu": 1,
+  "extension": "SCI",
+  "shape_yx": [
+    40,
+    40
+  ],
+  "bunit": null,
+  "mask_hdu": null,
+  "input_origin": 0,
+  "reported_origin": 0,
+  "sigma": 3,
+  "iterations": 5,
+  "min_sky": 8,
+  "sources": [
+    {
+      "id": "patch-at-x28",
+      "x": 28.0,
+      "y": 23.0,
+      "radius": 2.5,
+      "sky_inner": 4.5,
+      "sky_outer": 7.0,
+      "aperture_area": {
+        "nominal": 19.634954084936208,
+        "on_image": 19.634954084936204,
+        "usable": 19.634954084936204,
+        "masked": 0.0,
+        "off_image": 3.552713678800501e-15
+      },
+      "sky_area": {
+        "nominal": 90.32078879070656,
+        "on_image": 90.32078879070656,
+        "usable": 90.32078879070656,
+        "masked": 0.0,
+        "off_image": 0.0
+      },
+      "sky_centers": 76,
+      "sky_invalid": 0,
+      "sky_used": 76,
+      "sky_rejected": 0,
+      "sky_median": 313.0,
+      "sky_mad_sigma": 1.482602218505602,
+      "raw_sum": 6142.937291509344,
+      "background_sum": 6145.740628585032,
+      "net_flux": -2.8033370756884324,
+      "flags": []
+    },
+    {
+      "id": "edge-at-x1",
+      "x": 1.0,
+      "y": 6.0,
+      "radius": 2.5,
+      "sky_inner": 4.5,
+      "sky_outer": 7.0,
+      "aperture_area": {
+        "nominal": 19.634954084936208,
+        "on_image": 16.83935897242613,
+        "usable": 16.83935897242613,
+        "masked": 0.0,
+        "off_image": 2.795595112510078
+      },
+      "sky_area": {
+        "nominal": 90.32078879070656,
+        "on_image": 51.21140916312272,
+        "usable": 51.21140916312272,
+        "masked": 0.0,
+        "off_image": 39.10937962758384
+      },
+      "sky_centers": 44,
+      "sky_invalid": 0,
+      "sky_used": 44,
+      "sky_rejected": 0,
+      "sky_median": 313.0,
+      "sky_mad_sigma": 1.482602218505602,
+      "raw_sum": 5273.779164702413,
+      "background_sum": 5270.719358369379,
+      "net_flux": 3.0598063330344303,
+      "flags": [
+        "APERTURE_EDGE",
+        "SKY_EDGE"
+      ]
+    }
+  ]
+}
