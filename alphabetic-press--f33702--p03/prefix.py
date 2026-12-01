@@ -13,18 +13,26 @@ def validate_weights(weights):
         raise ValueError("weights must be positive integers")
 
 
-def interval_tree(weights):
+def interval_solution(weights, *, bounded=True):
     """Weighted external path length, exact interval recurrence on [i, j)."""
     n = len(weights)
     prefix = list(accumulate(weights, initial=0))
     cost = [[0] * (n + 1) for _ in weights]
     cuts = [[0] * (n + 1) for _ in weights]
+    visits = 0
     for width in range(2, n + 1):
         for i in range(n - width + 1):
             j = i + width
-            best = i + 1
+            # Additive nonnegative interval weights satisfy the quadrangle
+            # inequality with equality. Leftmost optimal cuts are monotone:
+            # cut[i,j-1] <= cut[i,j] <= cut[i+1,j].
+            lower, upper = i + 1, j - 1
+            if bounded and width > 2:
+                lower, upper = cuts[i][j - 1], cuts[i + 1][j]
+            visits += upper - lower + 1
+            best = lower
             subcost = cost[i][best] + cost[best][j]
-            for k in range(i + 2, j):
+            for k in range(lower + 1, upper + 1):
                 candidate = cost[i][k] + cost[k][j]
                 if candidate < subcost:
                     best, subcost = k, candidate
@@ -37,7 +45,12 @@ def interval_tree(weights):
         k = cuts[i][j]
         return build(i, k), build(k, j)
 
-    return build(0, n)
+    return build(0, n), visits
+
+
+def interval_tree(weights):
+    tree, _ = interval_solution(weights)
+    return tree
 
 
 def greedy_tree(weights):
