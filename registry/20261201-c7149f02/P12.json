@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "claim_event_id": "20261201-c7149f02/P12/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 957,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "珠艺创作者",
+  "main_user_action": "将环形珠绳图稿转换为穿珠顺序后复原图案",
+  "core_mechanism": "按斜向螺旋穿珠顺序编译环状图案，生成可复核的串珠批单和反向预览",
+  "inputs_outputs": "带色图稿、围数→穿珠谱与展开图",
+  "distinct_from_related_projects": [
+    "区别于纺织经纬或纸带音乐，以单根珠链位置映射斜向接缝"
+  ],
+  "project_path": "bead-rung--c714--p12",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.306909+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "珠绳谱",
+  "category": "D",
+  "risks_and_verification": "周期闭合与接缝方向；逆编译和人读样例"
+}

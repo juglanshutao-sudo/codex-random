@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "claim_event_id": "20261201-c7149f02/P14/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 959,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "作曲与乐理学习者",
+  "main_user_action": "给定和弦序列与固定旋律生成四部配写并复查声部进行",
+  "core_mechanism": "限域搜索配平和弦音、声部音域与间距，列出平行五八度等代价和替代进路",
+  "inputs_outputs": "和弦与高音→四部配写 MIDI 与逐连接理由",
+  "distinct_from_related_projects": [
+    "区别于指板指法及节奏相位，优化纵向配和与声部进行"
+  ],
+  "project_path": "braille-musicbox--c714--p14",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.307081+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "和声翻页簿",
+  "category": "D",
+  "risks_and_verification": "规则冲突与最优路径；小规模穷举和 MIDI 回读"
+}

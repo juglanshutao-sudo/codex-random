@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "claim_event_id": "20261201-c7149f02/P16/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 961,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "版本存储学习者",
+  "main_user_action": "生成紧凑复制插入补丁并验证重建",
+  "core_mechanism": "对滚动块匹配产生 COPY/ADD 指令，按源和结果摘要验证、原子输出",
+  "inputs_outputs": "旧新字节→补丁→重建字节",
+  "distinct_from_related_projects": [
+    "区别于 BagIt 盘点，本作生成带校验的可移植差分"
+  ],
+  "project_path": "delta-vellum--c714--p16",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.307268+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "差分书页",
+  "category": "G",
+  "risks_and_verification": "重复块候选复杂度与边界完整性；随机往返及破损补丁"
+}

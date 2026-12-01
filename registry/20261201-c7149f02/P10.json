@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "claim_event_id": "20261201-c7149f02/P10/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 955,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "逻辑学习者",
+  "main_user_action": "输入命题公式获得可校验证明或反模型",
+  "core_mechanism": "无割经典命题序列演算，独立证明树检查器与反例赋值",
+  "inputs_outputs": "公式→证明树或反模型 JSON",
+  "distinct_from_related_projects": [
+    "区别于 Datalog 推导或 PEG 匹配，本作检验命题有效性"
+  ],
+  "project_path": "proof-loom--c714--p10",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.306658+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "序列推演机",
+  "category": "G",
+  "risks_and_verification": "分支完备性与证书可信度；真值表枚举和篡改检查"
+}

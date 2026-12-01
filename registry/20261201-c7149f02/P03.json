@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "claim_event_id": "20261201-c7149f02/P03/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 948,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "研究等待时间测量者",
+  "main_user_action": "比较同一条队列轨迹不同观测方式",
+  "core_mechanism": "在交替负载与更新到达过程中比较顾客到达采样和时间加权占用估计，含泊松对照",
+  "inputs_outputs": "到达与服务轨迹→配对偏差、占用直方图",
+  "distinct_from_related_projects": [
+    "区别于缓存准入或时刻表，测量排队观测偏差"
+  ],
+  "project_path": "queue-lens--c714--p03",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.305508+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "队列观察窗",
+  "category": "F",
+  "risks_and_verification": "事件同刻约定与稳态偏差；手算轨迹及跨重复对照"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P05",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "claim_event_id": "20261201-c7149f02/P05/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 950,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "日历迁移维护者",
+  "main_user_action": "比较导出日历中的提醒与事件时刻",
+  "core_mechanism": "解析非循环 VEVENT 的 VALARM 相对及绝对触发，展开重复提醒，输出迁移前后的错失提醒",
+  "inputs_outputs": "两份 ICS→触发时刻对应与差异",
+  "distinct_from_related_projects": [
+    "区别于跨时区排班，核对提醒迁移保真"
+  ],
+  "project_path": "ical-alarm--c714--p05",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.305711+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "提醒清单",
+  "category": "C",
+  "risks_and_verification": "结束相对时间与重复次数；标准示例与坏输入"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "claim_event_id": "20261201-c7149f02/P15/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 960,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "纸笔解谜玩家",
+  "main_user_action": "选择跨格方向和交件顺序，在潮线封路前送达",
+  "core_mechanism": "六角回合图受周期淹没，带取送先后约束及最短通关证书",
+  "inputs_outputs": "关卡、行动→回放和最优步数证书",
+  "distinct_from_related_projects": [
+    "区别于铁路调车与光线接力，本作依赖时间展开图和载件约束"
+  ],
+  "project_path": "hex-courier--c714--p15",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.307184+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "六角邮差",
+  "category": "B",
+  "risks_and_verification": "相位可达性与关卡难度；求解器核验并尝试非法行动"
+}

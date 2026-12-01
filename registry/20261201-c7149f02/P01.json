@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "claim_event_id": "20261201-c7149f02/P01/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 946,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "研究不规则观测者",
+  "main_user_action": "改变采样日历并读取混叠失败案例",
+  "core_mechanism": "在相同观测预算下比较周期采样与抖动采样的正弦频率辨识，保留配对试验和谱窗",
+  "inputs_outputs": "日历、频率、噪声→估计误差和混叠案例",
+  "distinct_from_related_projects": [
+    "区别于双通道延时或音级识别，辨识单序列欠采样频率"
+  ],
+  "project_path": "gap-estuary--c714--p01",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.305127+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "频谱缺口实验",
+  "category": "F",
+  "risks_and_verification": "谱窗混叠与噪声相互作用；在不同采样窗是否改善，用多种子网格检验"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "claim_event_id": "20261201-c7149f02/P02/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 947,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "统计教学研究者",
+  "main_user_action": "查看小样本估计区间的真实覆盖和失效样本",
+  "core_mechanism": "在可枚举二项分布下精确计算百分位自助区间与 Wilson 区间的覆盖和宽度，并分离蒙特卡洛离散误差",
+  "inputs_outputs": "样本数、比例、重复数→覆盖图表与漏盖见证",
+  "distinct_from_related_projects": [
+    "区别于最大序号区间与秩摘要，验证二项 bootstrap 边界退化"
+  ],
+  "project_path": "capture-band--c714--p02",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.305368+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "自助区间实验",
+  "category": "F",
+  "risks_and_verification": "离散分位约定和概率精度；独立枚举与极限情形"
+}

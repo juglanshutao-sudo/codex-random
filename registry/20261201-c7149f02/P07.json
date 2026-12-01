@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P07",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "claim_event_id": "20261201-c7149f02/P07/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 952,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "机构出版数据维护人员",
+  "main_user_action": "核对多个 Crossref 作品记录中作者标识、同名与姓名变体",
+  "core_mechanism": "校验 ORCID MOD 11-2，按作品署名位置建证据图，只以有效标识合并人名并呈现同名歧义",
+  "inputs_outputs": "Crossref JSON→署名变体、歧义表、可追溯 CSV",
+  "distinct_from_related_projects": [
+    "区别于书目依赖与版本清单，本作处理作者消歧及标识校验"
+  ],
+  "project_path": "orcid-roll--c714--p07",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.306285+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "署名核对簿",
+  "category": "C",
+  "risks_and_verification": "校验字符 X 与跨文字名字变体；用真实公开作品元数据及构造同名对照"
+}

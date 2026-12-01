@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "claim_event_id": "20261201-c7149f02/P13/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 958,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "数字化文档工作人员",
+  "main_user_action": "标注页图行带并训练文本行与页边附注分类器",
+  "core_mechanism": "从行投影及区域几何学习版面类型，输出来源可追的切图与人工覆写并重新合并",
+  "inputs_outputs": "页图与区域标签→训练模型、区域切片、复核清单",
+  "distinct_from_related_projects": [
+    "区别于 OCR 字符识别、通用文本分类或图像数字分类，本作按页面几何学习版面角色"
+  ],
+  "project_path": "margin-scribe--c714--p13",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.306994+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "页边分区器",
+  "category": "E",
+  "risks_and_verification": "跨页泄漏与邻近文字连通；按整页留出，手工更正后回读"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "claim_event_id": "20261201-c7149f02/P06/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 951,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "有声书发行制作者",
+  "main_user_action": "由多段音频与章标生成跨文件 DAISY 风格的 SMIL 导航片段并检验",
+  "core_mechanism": "累计各段时长，将逻辑章节切成有归属的局部片段，重开 SMIL 校验覆盖、序与总时长",
+  "inputs_outputs": "WAV 集合和锚点→SMIL 播放序列及逐段账本",
+  "distinct_from_related_projects": [
+    "区别于节目帧时钟、cue 标记归属或 EPUB spine，目标是跨物理文件的 SMIL 连续朗读章节"
+  ],
+  "project_path": "vtt-chapters--c714--p06",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.306074+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "音书章节账本",
+  "category": "C",
+  "risks_and_verification": "跨多个音轨与结束边界；回读输出对照样本时长"
+}

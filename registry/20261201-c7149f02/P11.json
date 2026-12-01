@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P11",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "claim_event_id": "20261201-c7149f02/P11/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 956,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "纸面艺术观者",
+  "main_user_action": "逐次折叠和刺孔后展开图案",
+  "core_mechanism": "以多边形半平面反射追踪叠层来源，反演每个针孔穿透的原始位置并排印",
+  "inputs_outputs": "折痕和孔位→成品矢量图和来源图层",
+  "distinct_from_related_projects": [
+    "区别于折页拼书及植物文法，本作追踪穿孔对称及裁切"
+  ],
+  "project_path": "carbon-rosette--c714--p11",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.306754+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "复写花盘",
+  "category": "A",
+  "risks_and_verification": "斜折与边界重合；对称样例和确定性回放"
+}

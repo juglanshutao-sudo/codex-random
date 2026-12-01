@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "claim_event_id": "20261201-c7149f02/P09/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 954,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "策略游戏玩家",
+  "main_user_action": "在干季安排汲盐、灌溉、修堤并争取村民同意",
+  "core_mechanism": "有预报信息的有限回合公共资源游戏，滞后盐度、收成和投票联合结算",
+  "inputs_outputs": "种子和行动序列→多种结局与可重放战报",
+  "distinct_from_related_projects": [
+    "区别于 Tidal Council 鸟群容量分配，盐度影响土地未来产出并影响村民表决"
+  ],
+  "project_path": "salt-council--c714--p09",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.306551+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "盐井议约",
+  "category": "B",
+  "risks_and_verification": "数值平衡与可玩分歧；搜索策略并真实跑通输赢"
+}

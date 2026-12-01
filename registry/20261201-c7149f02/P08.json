@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261201-c7149f02",
+  "project_id": "20261201-c7149f02-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "claim_event_id": "20261201-c7149f02/P08/1",
+  "transaction_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "attempt_id": "3f66b6b5-5119-45aa-9ce8-2d61615fd092",
+  "claim_sequence": 953,
+  "based_on_coordination_commit": "7067fe549cdf785ef3e0c9cf60271f27c39afc02",
+  "purpose": "广播文字编辑人员",
+  "main_user_action": "回放解码后的 RDS 2A/2B 组并按节目定位文字混接与截断",
+  "core_mechanism": "按 PI、地址、A/B 切换和 CR 管理 RadioText 缓冲，显示每字符来源及缺段，导出经核对的消息",
+  "inputs_outputs": "十六进制四块组→重组文字和逐段证据",
+  "distinct_from_related_projects": [
+    "不同于 MIDI 事件或字幕对齐，解决广播文字乱序片段重组"
+  ],
+  "project_path": "rds-typesetter--c714--p08",
+  "work_branch": "lab/batch-20261201-c7149f02",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-01T18:45:19.306367+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0/V1 owner development",
+  "title": "电台文字校样",
+  "category": "C",
+  "risks_and_verification": "跨电台隔离及版本切换；用标准样组和乱序回放对照"
+}
