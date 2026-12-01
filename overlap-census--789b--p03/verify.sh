@@ -27,3 +27,5 @@ for scenario in impossible badprob repeatout; do
     fi
 done
 cat "$work/checks.json"
+python3 odds_surface.py > "$work/odds-surface.csv"
+cmp "$work/odds-surface.csv" evidence/odds-surface.csv
