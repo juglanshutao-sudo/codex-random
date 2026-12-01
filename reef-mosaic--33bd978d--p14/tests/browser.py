@@ -62,13 +62,14 @@ with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
         assert len(storage()['moves'])==i+1
         if '共得' in page.locator('#report').inner_text() and not capture_seen:
             capture_seen=True
-            shot('capture-final.png')
+
         if not route_seen and '、' in page.locator('#report').inner_text():
             capture=page.evaluate("""async () => {
               const e=await import('./engine.mjs'),{board:b,state:s}=e.unpack(JSON.parse(localStorage.getItem('reef-mosaic.save.v1')));
               const m=s.moves.at(-1);return m.captured.find(i=>!b.edges[m.edge].faces.includes(i));
             }""")
             if capture is not None:
+                shot('capture-final.png')
                 page.locator('#route-box summary').click()
                 page.locator('#pool-choice').select_option(str(capture))
                 assert page.locator('.route-overlay [data-cut]').count()==1
