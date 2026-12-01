@@ -91,7 +91,6 @@ class Packet(unittest.TestCase):
                 self.assertGreaterEqual(float(b["balance_mm"]),0)
 
     def test_rectangular_one_piece_threshold_and_species(self):
-        # Three squares' diagonal half-blocks make a four-piece foot only if there are four pieces.
         # Reference one triangle's bounding rectangle: 40 mm long, two kerfs at 45°, one square.
         r = Ring("square","ash",4,20,0,6,0,0)
         required = 40 + 2*math.sqrt(2)*2 + 2

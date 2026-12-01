@@ -13,7 +13,17 @@ python3 -B press.py examples/copper-beech.json /tmp/segment-ring-demo
 python3 -B -m unittest discover -s tests -v
 ```
 
-输出路径须为空或尚未创建。第二次运行选用另一目录。示例输出为 `3 layers | 36 segments | 5 batches | 12 search nodes`。可直接打开[切段卡](examples/packet/cut-list.csv)、[板材用量](examples/packet/stock.csv)、[分批加工单](examples/packet/batches.csv)、[板边坐标](examples/packet/piece-positions.csv)及[腹层 1:1 拼样](examples/packet/layer-02-belly.svg)。图上的红虚线是车削目标圆，形块边线是粗坯拼接的位置。每层 SVG 的宽高带 mm 单位，选择实际大小／100%，预览是否裁边，大于纸幅时请用输出设备的海报分幅功能。打印后尺量下端两刻线中心，应为 50 mm。
+输出路径须为空或尚未创建。第二次运行选用另一目录。示例输出为 `3 layers | 36 segments | 5 batches | 12 search nodes`。可直接打开[切段卡](examples/packet/cut-list.csv)、[板材用量](examples/packet/stock.csv)、[分批加工单](examples/packet/batches.csv)、[板边坐标](examples/packet/piece-positions.csv)及[腹层 1:1 拼样](examples/packet/layer-02-belly.svg)。图上的红虚线是车削目标圆，形块边线是粗坯拼接的位置。每层 SVG 的宽高带 mm 单位，选择实际大小／100%，预览是否裁边，大于纸幅时可用下面的 A4 拼页。打印后尺量下端两刻线中心，应为 50 mm。
+
+## 家用打印机拼样
+
+直接打印[四页白蜡木宽口环](examples/wide-rim-A4.pdf)，或为自己的设计导出指定层。输入仍使用同一 JSON。拼样可以在备料前打印，不要求当前库存足够。
+
+```sh
+python3 -B tiles.py examples/wide-rim.json wide-rim /tmp/wide-rim-A4.pdf
+```
+
+选择 A4、实际大小／100%，关闭适应纸张。先量每页 50 mm 标尺，再按页眉 ROW／COLUMN 将页排成矩阵；将相邻两页上对应的两枚十字重合，重叠宽 10 mm，裁去遮住下一页的纸边后贴合。单层最多 100 张 A4，超限时原始毫米 SVG 仍可供大幅面打印。[拼页预览](evidence/A4-four-sheets.png) · [可复现的像素比对](evidence/check-print.py)
 
 ## 填写自己的设计
 

@@ -51,12 +51,14 @@ def template(path, ring, index, total):
     page_width = max(172, math.ceil(2*radius+24))
     page_height = math.ceil(2*radius+64)
     cx, cy = page_width/2, 30+radius
+    title_size = min(6, (page_width-60)/(len(ring.id)*1.15))
+    footer_size = min(3.5, (page_width-83)/((len(ring.species)+19)*.9))
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{page_width}mm" height="{page_height}mm" viewBox="0 0 {page_width} {page_height}">',
          f'<title>{ring.id} | Segment Ring Press | full-size assembly template</title>',
          '<style>text{font-family:DejaVu Sans,sans-serif;fill:#2b352f}.rule{stroke:#283c32;stroke-width:.25}.guide{fill:none;stroke:#a34026;stroke-width:.3;stroke-dasharray:2 1}</style>',
          f'<rect width="{page_width}" height="{page_height}" fill="white"/>',
          f'<text x="10" y="10" font-size="3" letter-spacing=".65">SEGMENT RING PRESS  /  ASSEMBLY</text>',
-         f'<text x="10" y="20" font-size="6" font-weight="bold">{ring.id}</text>',
+         f'<text x="10" y="20" font-size="{title_size:g}" font-weight="bold">{ring.id}</text>',
          f'<text x="{page_width-10}" y="19" text-anchor="end" font-size="3.4">LAYER {index:02} / {total:02}  ·  {ring.n} PCS</text>']
     for i, polygon in enumerate(ring.vertices(), 1):
         points = " ".join(f"{cx+x:.7f},{cy-y:.7f}" for x, y in polygon)
@@ -69,7 +71,7 @@ def template(path, ring, index, total):
     y = page_height-18
     s += [f'<path id="scale-50mm" d="M10,{y}h50 M10,{y-2}v4 M60,{y-2}v4" fill="none" class="rule"/>',
           f'<text x="10" y="{y+8}" font-size="3">50 mm  /  PRINT AT 100%</text>',
-          f'<text x="{page_width-10}" y="{y}" text-anchor="end" font-size="3.5">{ring.species}  ·  miter {math.degrees(ring.angle):.3f}°</text>',
+          f'<text x="{page_width-10}" y="{y}" text-anchor="end" font-size="{footer_size:g}">{ring.species}  ·  miter {math.degrees(ring.angle):.3f}°</text>',
           f'<text x="{page_width-10}" y="{y+8}" text-anchor="end" font-size="2.8">Dashed circles = turned profile</text>',
           '</svg>']
     path.write_text("\n".join(s)+"\n", encoding="utf-8")

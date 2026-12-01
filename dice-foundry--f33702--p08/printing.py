@@ -60,14 +60,14 @@ class Sheet:
         return ('\n'.join(stream)+'\n').encode('ascii')
 
 
-def cube(page, name, faces):
+def cube(page, die_number, faces):
     s, x0, y0 = 27, 36, 62
     sides = [(0,-1),(1,0),(0,1),(-1,0)]
     seams = {edge:(chr(65+i), j==0) for i,pair in enumerate(SEAMS) for j,edge in enumerate(pair)}
     for i, ((cx,cy), number) in enumerate(zip(CELLS, faces)):
         x,y = x0+s*cx, y0+s*cy
         corners = [(x,y),(x+s,y),(x+s,y+s),(x,y+s)]
-        page.text(x+2,y+4,f"{name} / {i+1:02}",2.2,color=BLUE)
+        page.text(x+2,y+4,f"D{die_number}-{i+1:02}",2.2,role="face-index",color=BLUE)
         page.text(x+2,y+19,number,8.8,role="face-value",bold=True)
         page.line([(x+2,y+20.5),(x+8,y+20.5)], "orientation", .32, color=BLUE)
         for d,(nx,ny) in enumerate(sides):
@@ -90,11 +90,11 @@ def cube(page, name, faces):
                 page.text(mx-2.2*nx-.8,my-2.2*ny+.8,letter,2.1,role="seam")
 
 
-def tokens(page, faces):
+def tokens(page, die_number, faces):
     for i,v in enumerate(faces):
         x,y = 20+(i%5)*25, 61+(i//5)*23
-        page.line([(x,y),(x+20,y),(x+20,y+20),(x,y+20),(x,y)])
-        page.text(x+2,y+5,f'{i+1:02}',2.7,color=BLUE)
+        page.line([(x,y),(x+20,y),(x+20,y+20),(x,y+20),(x,y)], "tile-cut")
+        page.text(x+2,y+5,f'D{die_number}-{i+1:02}',2.7,role='face-index',color=BLUE)
         page.text(x+2,y+15,v,6.6,role="face-value",bold=True)
 
 
@@ -109,11 +109,11 @@ def sheets(spec, faces, audit):
         paper_cube = size == 6
         page.text(16,45,("27 mm cube     /     6 faces" if paper_cube else f"20 mm draw tiles     /     {size} outcomes"),3.7)
         if paper_cube:
-            cube(page,name,faces[name])
+            cube(page,i,faces[name])
             notes = ["Cut the solid outline. Score dashed lines and fold the printing outward.",
                      "Glue each lettered flap inside the edge with the same letter."]
         else:
-            tokens(page,faces[name])
+            tokens(page,i,faces[name])
             notes = ["Cut each square. Use one opaque bag per named set. Draw one tile blindly.",
                      "Replace the tile and mix after each draw to keep the outcomes independent."]
         for j,note in enumerate(notes):

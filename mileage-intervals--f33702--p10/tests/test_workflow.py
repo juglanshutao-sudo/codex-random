@@ -77,3 +77,16 @@ class Workflow(unittest.TestCase):
         self.assertEqual(self.car, dict(car_name=name, cylinders=float(cyl), displacement=float(disp),
                          horsepower=float(hp), weight=float(wt), acceleration=float(acc),
                          model_year=1900+int(float(yr)), origin=float(origin)))
+
+    def test_level_audit_and_signed_misses(self):
+        from sensitivity import compare
+        levels = list(compare(self.bundle, [.8, .9, .95]))
+        self.assertEqual(len(levels), 6)
+        for row in levels:
+            self.assertEqual(row['hits']+row['below']+row['above'], row['n'])
+        self.assertEqual([(r['hits'], r['below'], r['above']) for r in levels
+                          if r['nominal']==.9], [(60, 1, 1), (57, 2, 30)])
+        for partition in ('historical', 'future'):
+            samples = [r for r in levels if r['partition']==partition]
+            self.assertEqual([r['rank'] for r in samples], [51, 57, 60])
+            self.assertEqual([r['hits'] for r in samples], sorted(r['hits'] for r in samples))

@@ -9,3 +9,5 @@ Run from the project root with Python 3.10+ and the standard library.
 5. Run `python -B mileage.py train --coverage .999 --out /tmp/mileage-impossible.json`. The 62 calibration scores allow at most 62/63 nominal coverage with a finite threshold. Expect exit 2 before a new model is saved.
 
 The CSV contains labels because it is an audit artifact. The JSON inference path rejects the target field. Altering the weight of an individual record tests model sensitivity and does not identify a causal effect.
+
+For the coverage diagnostic, run `python -B sensitivity.py > /tmp/mileage-sensitivity.csv`. Compare to [the shipped CSV](../evidence/sensitivity.csv). Each seed/partition has nondecreasing ranks, half-widths and hit counts as the nominal level rises. Hits + below + above = partition size. At seed 554 and 90% the historical miss directions are 1 below / 1 above; the later directions are 2 below / 30 above.

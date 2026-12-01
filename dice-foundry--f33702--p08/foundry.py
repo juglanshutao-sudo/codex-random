@@ -135,3 +135,49 @@ def audit(spec, faces):
     return {"target_met":ok, "matrix":matrix,
             "inventory":[{"label":x, "available":used[x], "allocated":used[x],
                           "by_die":{n:faces[n].count(x) for n in spec["sizes"]}} for x in sorted(used)]}
+
+
+def tune(spec, faces):
+    """Find a strict improvement among unchanged and all one-swap designs."""
+    from itertools import combinations
+    audit(spec, faces)
+    names = list(spec["sizes"])
+
+    @lru_cache(maxsize=8192)
+    def margin(left, right):
+        w,t,l = match(left,right)
+        if spec["rule"] == "majority":
+            return Fraction(w, w+t+l) - Fraction(1,2)
+        return Fraction(w, w+l) - Fraction(1,2) if w+l else Fraction(0)
+
+    def score(dice):
+        margins = sorted(margin(dice[a],dice[b]) for a,b in spec["edges"])
+        return sum(m > 0 for m in margins), tuple(margins)
+
+    def summary(value):
+        met, margins = value
+        return {"met":met,"sorted_margins_over_half":[str(m) for m in margins]}
+
+    base = {n:tuple(sorted(faces[n])) for n in names}
+    initial = best = score(base)
+    action = None
+    considered = 0
+    for a,b in combinations(names,2):
+        for x in sorted(set(base[a])):
+            for y in sorted(set(base[b])):
+                if x == y:
+                    continue
+                left,right = list(base[a]),list(base[b])
+                left[left.index(x)],right[right.index(y)] = y,x
+                trial = {**base,a:tuple(sorted(left)),b:tuple(sorted(right))}
+                value = score(trial)
+                considered += 1
+                if value > best:
+                    best = value
+                    action = {"a":a,"a_face":faces[a].index(x)+1,"a_value":x,
+                              "b":b,"b_face":faces[b].index(y)+1,"b_value":y}
+    output = {n:faces[n].copy() for n in names}
+    if action:
+        output[action["a"]][action["a_face"]-1] = action["b_value"]
+        output[action["b"]][action["b_face"]-1] = action["a_value"]
+    return output, {"considered":considered,"before":summary(initial),"after":summary(best),"swap":action}

@@ -11,3 +11,9 @@ Executed `python -B -m unittest discover -s tests -v`. Three tests passed: data 
 Added train, predict and audit commands, strict feature decoding, support warnings and distance-based abstention. The bundle contains its fitted preprocessing, parameters, source digest, fit IDs, ranked errors and 151 named test records. Source/license references and two input files ship with it.
 
 Executed the six-command README workflow, including the cross-process save/reload checks in the suite. Seven tests passed. The original Citroën record returned 17.84999 MPG and [13.29938, 22.40061]; the 300 lb lighter teaching edit returned 18.92649 MPG. Changing all held-out targets to 999.9 left every learned and calibrated field identical. Remaining gap at V1 is how sensitive coverage and misses are to the requested level and split seed, along with independent review.
+
+## Post-V1 / V3 deepening · Coverage level, split stability and direction of errors
+
+Implemented `sensitivity.py` to recompute finite-sample radii on the same ranked calibration scores at 80%, 90% and 95%, for split seeds 552–556. Export includes sample sizes, rank, radius, signed miss counts and median signed error for each cohort. This work proceeded while the independent V2 review of the frozen V1 was pending.
+
+Ran `python -B sensitivity.py > evidence/sensitivity.csv` and `python -B -m unittest discover -s tests -v`. The CSV has 30 rows; eight tests passed. At default seed/coverage, 30 future observations were above the interval and two below. The five nominal-90% future coverages ranged from 40/89 to 62/89; even the historical test had only 43/62 hits at seed 555. Repeated splits reuse the future cohort. These are sensitivity checks without independent replication populations.

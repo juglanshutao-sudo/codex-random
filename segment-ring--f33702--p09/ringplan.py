@@ -1,5 +1,6 @@
 """Geometry and finite-stock planning for circular segmented bowls. Units: mm."""
 from dataclasses import dataclass
+from decimal import Decimal
 import math
 import re
 from functools import lru_cache
@@ -107,7 +108,8 @@ class Board:
 
     @property
     def capacity(self):
-        return math.floor((self.length - 2*self.trim)*1000)
+        net = Decimal(str(self.length)) - 2*Decimal(str(self.trim))
+        return math.floor(net*1000)
 
     def fits(self, ring):
         return (self.species == ring.species and self.width >= ring.width
