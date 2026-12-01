@@ -1,6 +1,8 @@
 """Reproducible paired comparison of three small-sample line estimators."""
 import argparse
 import csv
+import errno
+import io
 from dataclasses import asdict, dataclass
 from itertools import combinations
 import json
@@ -8,6 +10,7 @@ import math
 from pathlib import Path
 import random
 from statistics import fmean, median
+from tempfile import TemporaryDirectory
 
 N = 41
 LEVELS = (8, 14, 22)
@@ -138,6 +141,41 @@ def to_json(obj):
     return json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
 
 
+def publish_results(out, rows, summary):
+    """Publish CSV and JSON together by renaming a fully written sibling directory."""
+    buf = io.StringIO(newline="")
+    writer = csv.DictWriter(buf, fieldnames=rows[0], lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    payloads = {"trials.csv": buf.getvalue().encode("utf-8"), "summary.json": to_json(summary).encode("utf-8")}
+
+    def already_published():
+        if out.is_symlink() or (out.exists() and not out.is_dir()):
+            raise ValueError(f"{out}: choose an ordinary output directory")
+        if not out.exists() or not any(out.iterdir()):
+            return False
+        for name, content in payloads.items():
+            file = out / name
+            if file.is_symlink() or not file.is_file() or file.read_bytes() != content:
+                raise ValueError(f"{out}: contains different or incomplete results; choose a fresh directory")
+        return True
+
+    if already_published():
+        return
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".calibration-", dir=out.parent) as tmp:
+        stage = Path(tmp) / "snapshot"
+        stage.mkdir()
+        for name, content in payloads.items():
+            (stage / name).write_bytes(content)
+        try:
+            stage.replace(out)
+        except OSError as exc:
+            # Another writer can finish the same deterministic snapshot first.
+            if exc.errno not in (errno.ENOTEMPTY, errno.EEXIST) or not already_published():
+                raise
+
+
 def experiment(out):
     rows = []
     for seed in range(100):
@@ -146,12 +184,7 @@ def experiment(out):
             lines = fits(design.sample(*case))
             rows.extend(metric_row(seed, case, name, line) for name, line in lines.items())
     summary = summarize(rows)
-    out.mkdir(parents=True, exist_ok=True)
-    with (out / "trials.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-    (out / "summary.json").write_text(to_json(summary), encoding="utf-8")
+    publish_results(out, rows, summary)
     return summary["hypotheses"]
 
 
@@ -176,7 +209,10 @@ def main():
     single.add_argument("--k", type=int, required=True)
     args = parser.parse_args()
     if args.action == "run":
-        print(to_json(experiment(args.out)), end="")
+        try:
+            print(to_json(experiment(args.out)), end="")
+        except (OSError, ValueError) as exc:
+            parser.exit(1, f"Could not publish experiment: {exc}\n")
     else:
         if (args.condition, args.k) not in CASES:
             parser.error("choose clean with k=0, or vertical/good/bad with k=8,14,22")
